@@ -1,0 +1,31 @@
+{
+  "receipt_summary": {
+    "receiver": "jl1edu",
+    "origin": "https://ubersdr.jl1edu.freeddns.org",
+    "frequency_hz": 3205000,
+    "drm_offset_hz": 0,
+    "started_utc": "2026-11-28T21:59:50.582404+00:00",
+    "sample_pairs": 26904960,
+    "sample_seconds": 560.52,
+    "iq_pcm_sha256": "746237c41814ce066adb9696057310d858d7c81b8695452c1c55fb63cc814f96",
+    "error": "ConnectionClosedError: no close frame received or sent",
+    "timestamp_jumps_over_one_sample": 0
+  },
+  "part_seconds": 300,
+  "parts": [
+    {
+      "file": "part-01.flac",
+      "first_sample_pair": 0,
+      "sample_pairs": 14400000,
+      "bytes": 43054271,
+      "sha256": "7644cffc606e03a500bb9861a071ba1477afc68b9dcd7713fc48dc98567b1f40"
+    },
+    {
+      "file": "part-02.flac",
+      "first_sample_pair": 14400000,
+      "sample_pairs": 12504960,
+      "bytes": 37424760,
+      "sha256": "567a63657e76cbca1be6fe5c82739a1fe3f089307c6a48fc9b78a381c3201eb1"
+    }
+  ]
+}
