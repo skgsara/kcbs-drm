@@ -86,7 +86,8 @@ def publish_once(sources, data, branch):
     done = 0
     for receipt_path in sorted(p for s in sources for p in s.glob("*.receipt.json")):
         receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
-        if not receipt.get("flac_pcm_hash_verified") or receipt.get("sample_seconds", 0) < MIN_SECONDS:
+        if (not receipt.get("flac_pcm_hash_verified") or receipt.get("sample_seconds", 0) < MIN_SECONDS
+                or receipt.get("decoder_state_reused")):
             continue
         stem = receipt_path.name[: -len(".wav.receipt.json")]
         dest = data / receipt_path.parent.name / stem

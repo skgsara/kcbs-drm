@@ -11,6 +11,7 @@ import argparse
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import sys
 import threading
@@ -91,7 +92,7 @@ def to_flac(wav, receipt):
     return flac, ok
 
 
-def record_receiver(out, name, carrier, until, decoder):
+def record_receiver(out, name, carrier, until, new_decoder):
     centre, offset = CARRIERS[carrier]
     while utc() < until:
         seconds = int(min(RECEIVERS[name]["segment_s"], (until - utc()).total_seconds()))
@@ -100,7 +101,8 @@ def record_receiver(out, name, carrier, until, decoder):
         wav = out / f"{name}-{centre // 1000}-{utc().strftime('%Y%m%dT%H%M%SZ')}.wav"
         log(out, kind="segment_start", receiver=name, carrier=carrier, centre_hz=centre,
             drm_offset_hz=offset, seconds=seconds, file=wav.name)
-        receipt = rec.record(RECEIVERS[name]["origin"], centre, seconds, wav, decoder, packet_timing=True)
+        # The UberSDR v4 decoder carries predictor and header state for exactly one connection.
+        receipt = rec.record(RECEIVERS[name]["origin"], centre, seconds, wav, new_decoder(), packet_timing=True)
         receipt.update(receiver=name, carrier=carrier, drm_offset_hz=offset)
         if receipt["sample_pairs"]:
             flac, ok = to_flac(wav, receipt)
@@ -127,7 +129,7 @@ def session(out, until, carriers, decoder_source, receivers):
             if good:
                 assigned[name] = max(good, key=good.get)
                 log(out, kind="assign", receiver=name, carrier=assigned[name], scores=scores)
-                t = threading.Thread(target=record_receiver, args=(out, name, assigned[name], until, decoder()),
+                t = threading.Thread(target=record_receiver, args=(out, name, assigned[name], until, decoder),
                                      daemon=False)
                 t.start()
         if len(assigned) < len(receivers):
@@ -150,6 +152,10 @@ def main():
     end = datetime.fromisoformat(a.end).astimezone(timezone.utc)
     a.out.mkdir(parents=True, exist_ok=True)
     receivers = a.receivers.split(",")
+    try:
+        os.nice(-15)  # keep the pure-Python stream decoder ahead of other work on a shared host
+    except OSError:
+        pass
     log(a.out, kind="scheduled", start=start.isoformat(), end=end.isoformat(), carriers=a.carriers,
         receivers=receivers)
     while utc() < start:
