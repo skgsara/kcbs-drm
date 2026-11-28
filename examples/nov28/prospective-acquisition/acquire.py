@@ -114,12 +114,12 @@ def record_receiver(out, name, carrier, until, decoder):
             time.sleep(10)
 
 
-def session(out, until, carriers, decoder_source):
+def session(out, until, carriers, decoder_source, receivers):
     out.mkdir(parents=True, exist_ok=True)
     decoder = lambda: rec.upstream_decoder(decoder_source)  # noqa: E731  one decoder per thread
     assigned = {}
-    while utc() < until and len(assigned) < len(RECEIVERS):
-        for name in RECEIVERS:
+    while utc() < until and len(assigned) < len(receivers):
+        for name in receivers:
             if name in assigned:
                 continue
             scores = {c: probe(out, name, c, decoder()) for c in carriers}
@@ -130,7 +130,7 @@ def session(out, until, carriers, decoder_source):
                 t = threading.Thread(target=record_receiver, args=(out, name, assigned[name], until, decoder()),
                                      daemon=False)
                 t.start()
-        if len(assigned) < len(RECEIVERS):
+        if len(assigned) < len(receivers):
             time.sleep(REPROBE_S)
     log(out, kind="probing_done", assigned=assigned)
 
@@ -142,14 +142,19 @@ def main():
     ap.add_argument("--end", required=True, help="UTC ISO time recording stops")
     ap.add_argument("--carriers", default="3205,6140")
     ap.add_argument("--ubersdr-source", type=Path, required=True)
+    ap.add_argument("--receivers", default=",".join(RECEIVERS),
+                    help="comma-separated subset; run one process per receiver so one stream's decoding "
+                         "cannot starve another's websocket keepalive")
     a = ap.parse_args()
     start = datetime.fromisoformat(a.start).astimezone(timezone.utc)
     end = datetime.fromisoformat(a.end).astimezone(timezone.utc)
     a.out.mkdir(parents=True, exist_ok=True)
-    log(a.out, kind="scheduled", start=start.isoformat(), end=end.isoformat(), carriers=a.carriers)
+    receivers = a.receivers.split(",")
+    log(a.out, kind="scheduled", start=start.isoformat(), end=end.isoformat(), carriers=a.carriers,
+        receivers=receivers)
     while utc() < start:
         time.sleep(min(30, (start - utc()).total_seconds()))
-    session(a.out, end, a.carriers.split(","), a.ubersdr_source)
+    session(a.out, end, a.carriers.split(","), a.ubersdr_source, receivers)
 
 
 if __name__ == "__main__":

@@ -19,6 +19,7 @@ import time
 import soundfile as sf
 
 PART_S = 300
+MIN_SECONDS = 30  # reconnect fragments shorter than this stay local; their receipts remain in the work tree
 RATE = 48000
 HERE = Path(__file__).resolve().parent
 TRAILER = ("\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
@@ -85,7 +86,7 @@ def publish_once(sources, data, branch):
     done = 0
     for receipt_path in sorted(p for s in sources for p in s.glob("*.receipt.json")):
         receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
-        if not receipt.get("flac_pcm_hash_verified"):
+        if not receipt.get("flac_pcm_hash_verified") or receipt.get("sample_seconds", 0) < MIN_SECONDS:
             continue
         stem = receipt_path.name[: -len(".wav.receipt.json")]
         dest = data / receipt_path.parent.name / stem
