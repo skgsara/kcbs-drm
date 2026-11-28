@@ -100,3 +100,28 @@ with the fill-crib class.
 
 On DEV, leave-one-capture-out runs of this tool agreed with the frozen labels
 in 623/623 and 365/365 overlapping groups, with no wrong key.
+
+## Acquisition notes (appended during session M; the procedure above is unchanged)
+
+- **20:10–20:27 UTC, stale decoder state.** Recordings that reconnected inside
+  one process reused the stream decoder, which holds state for a single
+  connection. Those fragments decoded to garbage. All 19 are flagged
+  `decoder_state_reused` and excluded. The 7 that had reached the data branch
+  were withdrawn in `eda100d`. Since `678e9b1`, every segment gets a fresh
+  decoder.
+- **Reconnects.** Both servers close the stream every 4–35 min. Each close
+  leaves a gap of about 10 s, recorded in `log.jsonl`. Gaps are never filled.
+- **21:37 UTC decodability check.** Short finished windows were run through
+  Dream and `salvage_msc_packets.py`. This check is not the registered label
+  build, and no mask method read its output.
+
+  | window | CRC-valid data units | complete groups |
+  |---|---:|---:|
+  | Edogawa 6140, 239 s | 552 | 182 |
+  | Edogawa 3205, 348 s | 431 | 117 |
+  | Yokohama 3205, 240 s | 1 | 0 |
+  | Yokohama 3205, 300 s | 24 | 4 |
+
+  Yokohama 3205 passed the probe gate at 18 dB but barely decodes. Its 6140
+  probe was 2.0 dB, below the gate. The registered assignment is kept. Nearly
+  all prospective groups from session M are expected to come from Edogawa.
