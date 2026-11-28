@@ -37,3 +37,17 @@
 {"utc": "2026-11-28T20:15:29.492150+00:00", "kind": "segment_recovered_after_restart", "receiver": "jl1edu", "file": "jl1edu-3205-20261128T195830Z.wav", "seconds": 1000.1075, "flac_ok": true}
 {"utc": "2026-11-28T20:15:29.845467+00:00", "kind": "scheduled", "start": "2026-11-28T20:15:29+00:00", "end": "2026-11-29T00:00:00+00:00", "carriers": "3205,6140", "receivers": ["7l4iou"]}
 {"utc": "2026-11-28T20:15:29.941361+00:00", "kind": "scheduled", "start": "2026-11-28T20:15:29+00:00", "end": "2026-11-29T00:00:00+00:00", "carriers": "3205,6140", "receivers": ["jl1edu"]}
+{"utc": "2026-11-28T20:15:43.532507+00:00", "kind": "probe", "receiver": "7l4iou", "carrier": "3205", "centre_hz": 3205000, "pairs": 576000, "error": null, "excess_db": 22.54847017558484}
+{"utc": "2026-11-28T20:15:46.082857+00:00", "kind": "probe", "receiver": "jl1edu", "carrier": "3205", "centre_hz": 3205000, "pairs": 576000, "error": null, "excess_db": 18.999217393571044}
+{"utc": "2026-11-28T20:15:57.695446+00:00", "kind": "probe", "receiver": "7l4iou", "carrier": "6140", "centre_hz": 6122000, "pairs": 576000, "error": null, "excess_db": 18.47549889182129}
+{"utc": "2026-11-28T20:15:57.695774+00:00", "kind": "assign", "receiver": "7l4iou", "carrier": "3205", "scores": {"3205": 22.54847017558484, "6140": 18.47549889182129}}
+{"utc": "2026-11-28T20:15:57.698223+00:00", "kind": "segment_start", "receiver": "7l4iou", "carrier": "3205", "centre_hz": 3205000, "drm_offset_hz": 0, "seconds": 3500, "file": "7l4iou-3205-20261128T201557Z.wav"}
+{"utc": "2026-11-28T20:15:57.702050+00:00", "kind": "probing_done", "assigned": {"7l4iou": "3205"}}
+{"utc": "2026-11-28T20:16:01.655476+00:00", "kind": "probe", "receiver": "jl1edu", "carrier": "6140", "centre_hz": 6122000, "pairs": 576000, "error": null, "excess_db": 13.96493071524334}
+{"utc": "2026-11-28T20:16:01.655899+00:00", "kind": "assign", "receiver": "jl1edu", "carrier": "3205", "scores": {"3205": 18.999217393571044, "6140": 13.96493071524334}}
+{"utc": "2026-11-28T20:16:01.657717+00:00", "kind": "segment_start", "receiver": "jl1edu", "carrier": "3205", "centre_hz": 3205000, "drm_offset_hz": 0, "seconds": 3600, "file": "jl1edu-3205-20261128T201601Z.wav"}
+{"utc": "2026-11-28T20:16:01.661877+00:00", "kind": "probing_done", "assigned": {"jl1edu": "3205"}}
+{"utc": "2026-11-28T20:19:15.074882+00:00", "kind": "segment_end", "receiver": "jl1edu", "file": "jl1edu-3205-20261128T201601Z.wav", "seconds": 191.04, "error": "ConnectionClosedError: no close frame received or sent", "flac_ok": true}
+{"utc": "2026-11-28T20:19:25.075692+00:00", "kind": "segment_start", "receiver": "jl1edu", "carrier": "3205", "centre_hz": 3205000, "drm_offset_hz": 0, "seconds": 3600, "file": "jl1edu-3205-20261128T201925Z.wav"}
+{"utc": "2026-11-28T20:20:07.861773+00:00", "kind": "segment_end", "receiver": "jl1edu", "file": "jl1edu-3205-20261128T201925Z.wav", "seconds": 5.32, "error": "ConnectionClosedError: sent 1011 (internal error) keepalive ping timeout; no close frame received", "flac_ok": true}
+{"utc": "2026-11-28T20:20:17.862489+00:00", "kind": "segment_start", "receiver": "jl1edu", "carrier": "3205", "centre_hz": 3205000, "drm_offset_hz": 0, "seconds": 3600, "file": "jl1edu-3205-20261128T202017Z.wav"}
