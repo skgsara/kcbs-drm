@@ -1,0 +1,45 @@
+{
+  "receipt_summary": {
+    "receiver": "jl1edu",
+    "origin": "https://ubersdr.jl1edu.freeddns.org",
+    "frequency_hz": 3205000,
+    "drm_offset_hz": 0,
+    "started_utc": "2026-11-28T19:58:30+00:00 (from file name)",
+    "sample_pairs": 48005160,
+    "sample_seconds": 1000.1075,
+    "iq_pcm_sha256": "80102f483163e6bcc64cba326c950eaba09bb0dfada3debe86957a94d000d093",
+    "error": "segment closed by a driver restart at about 20:16 UTC (fix for in-process websocket keepalive starvation); samples up to the stop are intact",
+    "timestamp_jumps_over_one_sample": null
+  },
+  "part_seconds": 300,
+  "parts": [
+    {
+      "file": "part-01.flac",
+      "first_sample_pair": 0,
+      "sample_pairs": 14400000,
+      "bytes": 43226406,
+      "sha256": "6c595fe5730bf0bbae2c9ef49ef9204fb63ad6d8209ff7084418c24d370a0d10"
+    },
+    {
+      "file": "part-02.flac",
+      "first_sample_pair": 14400000,
+      "sample_pairs": 14400000,
+      "bytes": 43925058,
+      "sha256": "d323108497e7806f4bbeb6d616d76d352f5c0d4b2f34fc61f18049ed94ce3e67"
+    },
+    {
+      "file": "part-03.flac",
+      "first_sample_pair": 28800000,
+      "sample_pairs": 14400000,
+      "bytes": 44080009,
+      "sha256": "2d5c38d81d1f3ec76c79ecb21ee4c7f655de0d0d13010762637429f6cb3ebb60"
+    },
+    {
+      "file": "part-04.flac",
+      "first_sample_pair": 43200000,
+      "sample_pairs": 4805160,
+      "bytes": 14789245,
+      "sha256": "2b56b8a7e745b5c7fa078dc4af4475b4b2063118ef34292da66b28b30d13f4ca"
+    }
+  ]
+}
