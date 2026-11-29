@@ -1,0 +1,3306 @@
+{
+ "format": "kcbs-session-M-score-runplan/1",
+ "created": "2026-11-29T01:27:58+00:00",
+ "written_before": "any method process touches pro-M-A or pro-M-B and before any scoring against their truth; no truth, key, provenance or seed file was opened to write it (hashes are of file bytes)",
+ "modelled_on": "work/catchup/next/S/run_plan.json (stage S, sha256 1374ebcdeecac6d8f0145f87d04e00d2fe608058c404845eecfb00d56d3eecfb)",
+ "git_head_at_plan": "f4b79a54837caf4a1633f407d7adf96a11637516",
+ "registration": {
+  "path": "work/catchup/next/registration.json",
+  "sha256": "a17a823a4f8baf507e832090c64767d1a1e1819828844ac4dd2b96b141c7cb13"
+ },
+ "thresholds": {
+  "path": "work/catchup/next/B/thresholds.json",
+  "sha256": "2a19cf5800dddc730c4bfaa17e38b76c2692e49c6cd36d2eecefbc862347cdaf",
+  "use": "registered item-4 T(m,u,p) = methods[m].primary.T, unchanged; T995 primary, T98 secondary; ModePrior bytes T = +inf (never called); uniform uses the floors 0.6 / 0.9 as stage S",
+  "values": {
+   "rule-prior": {
+    "bytes": {
+     "0.98": 0.9792021644724831,
+     "0.995": 0.9792021644724831
+    },
+    "bits": {
+     "0.98": 0.905347226521817,
+     "0.995": 0.9752547447594834
+    }
+   },
+   "params": {
+    "bytes": {
+     "0.98": 0.7588959172680071,
+     "0.995": 0.9862795757724351
+    },
+    "bits": {
+     "0.98": 0.9,
+     "0.995": 0.9723851806143975
+    }
+   },
+   "learned-disc": {
+    "bytes": {
+     "0.98": 0.9616764102571773,
+     "0.995": 0.9616764102571773
+    },
+    "bits": {
+     "0.98": 0.914230222674583,
+     "0.995": 0.9782426406350756
+    }
+   },
+   "acoustic": {
+    "bytes": {
+     "0.98": 0.6962614419898508,
+     "0.995": 0.6962614419898508
+    },
+    "bits": {
+     "0.98": 0.9737192837898205,
+     "0.995": 0.9978712821810856
+    }
+   },
+   "ModePrior": {
+    "bytes": {
+     "0.98": null,
+     "0.995": null
+    },
+    "bits": {
+     "0.98": 0.9999997645193179,
+     "0.995": 0.9999999999496523
+    }
+   }
+  }
+ },
+ "seals": {
+  "classA": {
+   "manifest": {
+    "path": "examples/nov28/prospective-acquisition/seal-M/classA-seal.json",
+    "sha256": "d303c2e2be714160cfffc0d92e834c51500dc4401962ada6cd4c4fa5888f74bb"
+   },
+   "procedure_readme_sha256_at_seal": "0910023ffaae814b55e8400c2a8b5d3a3792f1fb6d64f1a942f17f3c50cc68f3 (= README at 2154708)"
+  },
+  "classB": {
+   "manifest": {
+    "path": "examples/nov28/prospective-acquisition/seal-M/classB-seal.json",
+    "sha256": "ef06a3823d706a303345de4d8d4917e0c937b83c62a84d44d1c2fae3b1ef5cc6"
+   },
+   "procedure_readme_sha256_at_seal": "b668b87ade4b4c6d69c011b730070e290265162ea2c000416bd4b38066e8cc55 (= README at 924ddd8)"
+  },
+  "verified_now": {
+   "all_ok": true,
+   "files_checked": {
+    "classA": 9,
+    "classB": 38
+   },
+   "record": "work/acquire/score-M/hash_check.plan.json"
+  },
+  "sealed_files": {
+   "classA": {
+    "manifest": {
+     "path": "examples/nov28/prospective-acquisition/seal-M/classA-seal.json",
+     "sha256": "d303c2e2be714160cfffc0d92e834c51500dc4401962ada6cd4c4fa5888f74bb"
+    },
+    "files": {
+     "sealed.inputs": {
+      "path": "work/acquire/label-M/A/pro-M-A.T1.inputs.npz",
+      "sha256": "eaaec44f908d031a078f54f3b60fe220549978f24e45e7bfec51e69eb8419c9b"
+     },
+     "sealed.truth": {
+      "path": "work/acquire/label-M/A/pro-M-A.T1.truth.npz",
+      "sha256": "dc463a65882b48b230805471a4260aadad9fb8f6270c90201f6fd6f73542bc0b"
+     },
+     "sealed.classA_keys": {
+      "path": "work/acquire/label-M/A/classA_keys.npz",
+      "sha256": "3ae7ec6e0383485be3eda724a1abe22ac1f98124527ce66208ff1ecf2ddfb4b6"
+     },
+     "supporting.provenance.json": {
+      "path": "work/acquire/label-M/A/provenance.json",
+      "sha256": "c4353bf07c0bc732618d3d94073b8befc3fcf545221ca5f724d884c7e8bb3b07"
+     },
+     "supporting.build_report.json": {
+      "path": "work/acquire/label-M/A/build_report.json",
+      "sha256": "62623eb2548ee77081c68235ac179e07825332e822e123fa8e7d980d74724f6e"
+     },
+     "supporting.build.log": {
+      "path": "work/acquire/label-M/A/build.log",
+      "sha256": "cb4acc28a3eabb21f313195a6a60d0997b5e4877e5600e9d5f70f57388bd69ad"
+     },
+     "supporting.build_prospective.py": {
+      "path": "work/acquire/label-M/build_prospective.py",
+      "sha256": "007bb9b27edd48d4a87d4de2daafb7880220d4ef9309567bd86fd4fbe7c8a167"
+     },
+     "supporting.one_windowed.sh": {
+      "path": "work/acquire/label-M/demod/one_windowed.sh",
+      "sha256": "3ed7688a760eea311513caaa74e047daf412318b879e2aca64befbe4ef67a045"
+     },
+     "builder_imports": {
+      "path": "work/catchup/next/C/build_live.py",
+      "sha256": "6b48e653fc5770345709991c53d3757a0fb0d35bf63c35dd91bac9f2dbb0a531"
+     }
+    }
+   },
+   "classB": {
+    "manifest": {
+     "path": "examples/nov28/prospective-acquisition/seal-M/classB-seal.json",
+     "sha256": "ef06a3823d706a303345de4d8d4917e0c937b83c62a84d44d1c2fae3b1ef5cc6"
+    },
+    "files": {
+     "sealed.inputs": {
+      "path": "work/acquire/label-M/B/pro-M-B.T1.inputs.npz",
+      "sha256": "4d81c86c1b884aabf3cf1d963fea1788c0f421bbc1a7639b3f231d8cb433337c"
+     },
+     "sealed.truth": {
+      "path": "work/acquire/label-M/B/pro-M-B.T1.truth.npz",
+      "sha256": "d31d49fb241127e4d3c24ab245872bc5b79a51afccdbfa1c71ea7630db86b0bc"
+     },
+     "sealed.classB_keys": {
+      "path": "work/acquire/label-M/B/classB_keys.npz",
+      "sha256": "673431e3ebbdd4e4b8fdcfc1a3b29f8f3bf89dd7bb6cb17e25c8f2ed4a49aa53"
+     },
+     "sealed.run_keys.7l4iou-3205": {
+      "path": "work/acquire/label-M/B/run-7l4iou-3205/keys.npz",
+      "sha256": "dfa3f477ae5c8f66a3f0c0638322616dad1bf197219f71555d1d78e75f05839d"
+     },
+     "sealed.run_keys.7l4iou-6140": {
+      "path": "work/acquire/label-M/B/run-7l4iou-6140/keys.npz",
+      "sha256": "7138353908fefad5ada40f0f8d78f99aa4f0e84f26fc2338a1494fab7ff39805"
+     },
+     "sealed.run_keys.jl1edu-3205": {
+      "path": "work/acquire/label-M/B/run-jl1edu-3205/keys.npz",
+      "sha256": "0e1431a601f8fea0775f494a7efc9344e8af311df61cd7f81eb603de527a3b88"
+     },
+     "supporting.provenance.json": {
+      "path": "work/acquire/label-M/B/provenance.json",
+      "sha256": "b3323d7047d4909e31aeabb85abc9a61dc48d6248c3b62edbfc1f6ce674a6af7"
+     },
+     "supporting.build_report.json": {
+      "path": "work/acquire/label-M/B/build_report.json",
+      "sha256": "69f5bb7aae857e033faa9d2c0522acee280d2de6ce74304d77eb8d10aa1e35ce"
+     },
+     "supporting.build.log": {
+      "path": "work/acquire/label-M/B/build.log",
+      "sha256": "3af444aa33822613188448c3c8e7d043415dc1553a56a20e693f11d69821976a"
+     },
+     "supporting.excluded_counters.json": {
+      "path": "work/acquire/label-M/B/excluded_counters.json",
+      "sha256": "40f75a2713ff945d17bd348147d8461f20b4dc637a6642177661041d06af890c"
+     },
+     "supporting.build_classB.py": {
+      "path": "work/acquire/label-M/B/build_classB.py",
+      "sha256": "da833e89a3e032ee789477158959eda811fe3ed57b05763c36f2fca43aa397eb"
+     },
+     "supporting.seal_classB.py": {
+      "path": "work/acquire/label-M/B/seal_classB.py",
+      "sha256": "1dee86e7dc5eef551b5b903164878631f079c88f34b1ef95ee07c482d835ebe6"
+     },
+     "supporting.run_classB.sh": {
+      "path": "work/acquire/label-M/B/run_classB.sh",
+      "sha256": "d0dc86f74a0e4f25a7a7cbc7809c7e0601938dd3bc0d4e283da9c23a96231296"
+     },
+     "supporting.invocations.log": {
+      "path": "work/acquire/label-M/B/invocations.log",
+      "sha256": "7e826af5cd043fa995e4f054562460f8071e0432beea33708365a53d84cb12d2"
+     },
+     "supporting.inputs_manifest.json": {
+      "path": "work/acquire/label-M/B/inputs_manifest.json",
+      "sha256": "8f7873b408a84bd379185e8b2164eed85018987a9e0a9ace3c5219a4b0fec0a3"
+     },
+     "supporting.prepare_inputs.py": {
+      "path": "work/acquire/label-M/B/prepare_inputs.py",
+      "sha256": "878de38a6e903aba6e522a2157dd5c8e58e199e2d5ced35b1b6843bbfeedbdc8"
+     },
+     "supporting.du-7l4iou-3205.npz": {
+      "path": "work/acquire/label-M/B/du-7l4iou-3205.npz",
+      "sha256": "e62e2e6805d789f7793e62427a7b6f7c192e09fe1422aeeffdb100d7abb7ee86"
+     },
+     "supporting.du-7l4iou-6140.npz": {
+      "path": "work/acquire/label-M/B/du-7l4iou-6140.npz",
+      "sha256": "4cd6f5d7e6d224f8f6c17b5c355416bfb77fda5a258aea3e6c2aa0745b14c9df"
+     },
+     "supporting.du-jl1edu-3205.npz": {
+      "path": "work/acquire/label-M/B/du-jl1edu-3205.npz",
+      "sha256": "d2f9904e048ce82fc950980f08ae549b73f297ad09ab96df7f496a1c13e745dc"
+     },
+     "supporting.seeds-7l4iou-3205.npz": {
+      "path": "work/acquire/label-M/B/seeds-7l4iou-3205.npz",
+      "sha256": "13b8b6d6e64ccc2ee1c18a92def4c50722fbd604cc4097cf53f3fb1711930f07"
+     },
+     "supporting.seeds-7l4iou-6140.npz": {
+      "path": "work/acquire/label-M/B/seeds-7l4iou-6140.npz",
+      "sha256": "1644d5d175d7d8188ae37662db4434c6ec79ff8a14bf06f9dc5778aa10257a72"
+     },
+     "supporting.seeds-jl1edu-3205.npz": {
+      "path": "work/acquire/label-M/B/seeds-jl1edu-3205.npz",
+      "sha256": "310d66eb4ec138ca45d05c430e82f02eb911446a41dd7e1ffd61b5a7b35b5f0b"
+     },
+     "supporting.run-7l4iou-3205/report.json": {
+      "path": "work/acquire/label-M/B/run-7l4iou-3205/report.json",
+      "sha256": "8c41d90c540e92499d19b3be1aa628110e29f417b2e893817de34326ed80aa6d"
+     },
+     "supporting.run-7l4iou-6140/report.json": {
+      "path": "work/acquire/label-M/B/run-7l4iou-6140/report.json",
+      "sha256": "e38f79f57bdebc696b220d69fc7962609d2e1d46dbb740f472c06d97f65a3395"
+     },
+     "supporting.run-jl1edu-3205/report.json": {
+      "path": "work/acquire/label-M/B/run-jl1edu-3205/report.json",
+      "sha256": "553d69b2840b95da67ca2cf03a79d1a90b500ebb37207abf68268ffd60b7209e"
+     },
+     "supporting.run-7l4iou-3205.keyhash.json": {
+      "path": "work/acquire/label-M/B/run-7l4iou-3205.keyhash.json",
+      "sha256": "032918addce7a89e7020e548076927a65b7718d6c09eb482d81cfb35ba78349d"
+     },
+     "supporting.run-7l4iou-6140.keyhash.json": {
+      "path": "work/acquire/label-M/B/run-7l4iou-6140.keyhash.json",
+      "sha256": "e3cdb99d963693d85828f5a69e313a416ca6f5e624fc8bb8900353dc16541443"
+     },
+     "supporting.run-jl1edu-3205.keyhash.json": {
+      "path": "work/acquire/label-M/B/run-jl1edu-3205.keyhash.json",
+      "sha256": "8386f40e83901f4905ecf3ed9ce30eff2b615de2d64c48b7a84d73b9bad9949c"
+     },
+     "supporting.run-7l4iou-3205.stdout": {
+      "path": "work/acquire/label-M/B/run-7l4iou-3205.stdout",
+      "sha256": "49cd8bb1b020381d413059cadf5fb5205a0528f274f09642b0e88301649f5d05"
+     },
+     "supporting.run-7l4iou-6140.stdout": {
+      "path": "work/acquire/label-M/B/run-7l4iou-6140.stdout",
+      "sha256": "a07b01b4f343557696c57b814e705d5ecb91c37c93d40aeb56c2c814079ea801"
+     },
+     "supporting.run-jl1edu-3205.stdout": {
+      "path": "work/acquire/label-M/B/run-jl1edu-3205.stdout",
+      "sha256": "7260fbf682ea13a58cd62afe473b7a10d2c77f59b97836f91ecc962b51e18f4d"
+     },
+     "builder_imports.build_prospective": {
+      "path": "work/acquire/label-M/build_prospective.py",
+      "sha256": "007bb9b27edd48d4a87d4de2daafb7880220d4ef9309567bd86fd4fbe7c8a167"
+     },
+     "builder_imports.build_live": {
+      "path": "work/catchup/next/C/build_live.py",
+      "sha256": "6b48e653fc5770345709991c53d3757a0fb0d35bf63c35dd91bac9f2dbb0a531"
+     },
+     "classA.seal": {
+      "path": "work/acquire/label-M/A/seal.json",
+      "sha256": "d303c2e2be714160cfffc0d92e834c51500dc4401962ada6cd4c4fa5888f74bb"
+     },
+     "tool.scripts/recover_carousel_keys.py": {
+      "path": "scripts/recover_carousel_keys.py",
+      "sha256": "154ba5f3ec3ea4d9063dff442da202bed745c129160e02046dc0eee67eba6ad1"
+     },
+     "tool.scripts/parse_text_records.py": {
+      "path": "scripts/parse_text_records.py",
+      "sha256": "cb724e5c64413d41b2cfbd0289eebe075c9e0c8f336595d3a8ce0041be1be2f6"
+     },
+     "tool.scripts/tail_fill_audit.py": {
+      "path": "scripts/tail_fill_audit.py",
+      "sha256": "e488d2448c484e082c2ee1a06d6a1a79cd7aa38abac3db7ee45da9ebf7b09123"
+     },
+     "tool.run_script": {
+      "path": "work/acquire/label-M/B/run_classB.sh",
+      "sha256": "d0dc86f74a0e4f25a7a7cbc7809c7e0601938dd3bc0d4e283da9c23a96231296"
+     }
+    }
+   }
+  }
+ },
+ "sealed_sets": {
+  "pro-M-A": {
+   "class": "A (fill crib >= 15/16)",
+   "inputs": {
+    "path": "work/acquire/label-M/A/pro-M-A.T1.inputs.npz",
+    "sha256": "eaaec44f908d031a078f54f3b60fe220549978f24e45e7bfec51e69eb8419c9b"
+   },
+   "truth": {
+    "path": "work/acquire/label-M/A/pro-M-A.T1.truth.npz",
+    "sha256": "dc463a65882b48b230805471a4260aadad9fb8f6270c90201f6fd6f73542bc0b"
+   },
+   "groups_in_npz": 5976,
+   "labelled_groups": 1555,
+   "t1_items": 7775,
+   "captures": {
+    "pro-M-7l4iou-3205-s01": 45,
+    "pro-M-7l4iou-6140-s01": 1234,
+    "pro-M-jl1edu-3205-s01": 101,
+    "pro-M-jl1edu-3205-s02": 20,
+    "pro-M-jl1edu-3205-s03": 154,
+    "pro-M-jl1edu-3205-s04": 1
+   }
+  },
+  "pro-M-B": {
+   "class": "B (carousel-recovered)",
+   "inputs": {
+    "path": "work/acquire/label-M/B/pro-M-B.T1.inputs.npz",
+    "sha256": "4d81c86c1b884aabf3cf1d963fea1788c0f421bbc1a7639b3f231d8cb433337c"
+   },
+   "truth": {
+    "path": "work/acquire/label-M/B/pro-M-B.T1.truth.npz",
+    "sha256": "d31d49fb241127e4d3c24ab245872bc5b79a51afccdbfa1c71ea7630db86b0bc"
+   },
+   "groups_in_npz": 2530,
+   "labelled_groups": 262,
+   "t1_items": 1310,
+   "captures": {
+    "pro-M-B-7l4iou-6140-s01": 5,
+    "pro-M-B-7l4iou-6140-s02": 6,
+    "pro-M-B-jl1edu-3205-s01": 115,
+    "pro-M-B-jl1edu-3205-s02": 25,
+    "pro-M-B-jl1edu-3205-s03": 111
+   }
+  },
+  "truth_use": "opened only by the scorer (evaluator CLI + score_M.py) after every prediction file of a row exists and its sha256 is recorded; never passed to or named in any method command",
+  "truth_equivalent_never_given_to_methods": [
+   "*.truth.npz",
+   "A/classA_keys.npz",
+   "B/classB_keys.npz",
+   "B/seeds-*",
+   "B/du-*",
+   "A|B/provenance.json",
+   "B/run-*/keys.npz",
+   "msc dumps",
+   "work/acquire/quicklook"
+  ],
+  "classes_never_pooled": "pro-M-A and pro-M-B are scored and reported separately; 4 groups are targets in both"
+ },
+ "method_and_evaluator_hashes": {
+  "source": "work/acquire/score-M/check_hashes.py = the stage-S check_hashes.py registered set (method_scripts, evaluator_decoders_and_imports, method_models_and_runs, non-sealed dev_task_files: 75 files) + dev_label_files (rule-prior corpus, ModePrior training) + split.json (evaluator ModePrior captures); all equal the registration",
+  "evaluator": {
+   "path": "scripts/eval_mask_predictions.py",
+   "sha256": "2ed97232f2a8e3cadb7ff0c32de380a24ea732c039ce20a5bfb0bc0e2af955cb",
+   "note": "CURRENT HEAD file (tracked, unmodified); no patched evaluator from .claude/worktrees is used"
+  },
+  "files": {
+   "scripts/mask_method_rule_prior.py": "e8d2cbf7f19639173e49d25befcaa8e02d7f5a894d40cd0f07769b1726b12802",
+   "scripts/mask_method_params.py": "1cb1f7947a14dc69e6d9daace0cf8b7bbfd8b424ffde4068a49a3208a0e65922",
+   "scripts/mask_method_learned_disc.py": "ac2c1e717f05c8c173fbe4da68d654e2ab479dfa67c3ee15a81f7c7ab5456b1b",
+   "scripts/mask_method_acoustic.py": "c54a1289cd0b9bf86f6c65881bf68205a358f50cb8e93eafd07d81f551495d92",
+   "scripts/eval_mask_predictions.py": "2ed97232f2a8e3cadb7ff0c32de380a24ea732c039ce20a5bfb0bc0e2af955cb",
+   "scripts/evs_candidates.py": "1a9d83e747a531c13a23121de23aa5a524ecdcf20e447f42bad574b32a0c6e1d",
+   "work/evs_candidate/evs_candidate_decoder": "085cae3062658f97409829ae0384b322e8747f3c2f482b14fd7a28683b2a7a6e",
+   "scripts/build_evs_candidate_decoder.py": "de9fdf51c7b94171fd91cb5a988fff1835e1e1c5e68c9ff2a219a3e8d008ee51",
+   "scripts/tail_fill_audit.py": "e488d2448c484e082c2ee1a06d6a1a79cd7aa38abac3db7ee45da9ebf7b09123",
+   "work/evs_gcc_independent/EVS_dec": "3e81f98289a5083dbacb93ffb23524519974d5a68083f31d0d823c05ede60872",
+   "work/evs_gcc_independent/EVS_cod": "7c2b1467b51e44974ca1f04245d3c7ce48d3dba7f08ac802ccf8ca56862a82c0",
+   "work/benchmark/tools/evs_dec_traced/EVS_dec_traced": "5bdf681921cb27056c5ba9596d311ea5eaed968e434818ecc1e37c5a9a4d3709",
+   "scripts/evs_evidence.py": "8107835aff25964be3b59272e56ffc7fc2d83e14df6e3807552c30ff4c6fcedb",
+   "scripts/evs_core_history.py": "6705df52617bda6797ae9f182bdd3ff633302cb7f4017b01e22542ad6c68f403",
+   "scripts/evs_intra_word.py": "6ab28dd7a0f41324500c5d182553755aaa7100732ec6a9522c1e6c12cea8b6e6",
+   "scripts/evs_gsc_fields.py": "204b9b920134255a2507bdc656364283c1587db34a218a6ef5d8d92b54ad84e9",
+   "scripts/evs_hq_neighbors.py": "326dcbb0e8a040d7e849071830d54242f4e5ccafad7ffb0b904da093996786df",
+   "scripts/evs_transition_tags.py": "b0bd70993b25f2ccc74c2e4bf37cd4d4a842e0ff69c7cbf6e25876a682926821",
+   "scripts/check_evs_origin.py": "9c62f1e7fce30215e2ada9b0a52f5c0f2e983546d52e8e9fdf5a95c0898dc556",
+   "work/methods/rule-prior/freeze.json": "8fbb24bf1423084798fb5daa5a57d4c6ed98e845fb7fc49ec9a8eeaf6a1e8c15",
+   "work/methods/rule-prior/final/dev.T1.full.npz": "1097dc9bb0f6b962974da5af84b7a7a9b077942307b695f925508e6c7c7e4888",
+   "work/methods/rule-prior/final/dev.T1.full.metrics.json": "5fe26c26d499a5d61a58820d4c3563ad9a18642ca3e5591d54b6631de37adb57",
+   "work/methods/rule-prior/final/syn-dev.TH.full.npz": "eedd20a9cf232a15b021298abb168e10c6538836ac22dfd1240586680549012f",
+   "work/methods/rule-prior/final/dev.T1.wrong.npz": "0c71abb39a1b514d37216bd04007a4f289b4daa4081d88e473b5fcd338374675",
+   "work/methods/params/model.pkl": "097e61dba99e24644c8bc43f6f43f461ee3cc2a4358930241adb763080a68209",
+   "work/methods/params/weights.json": "f00d423972b5fffd7f9fdefae09d1017d708c41694c7043b1d53dab7bc33ea5d",
+   "work/methods/params/build/evs_param_decoder": "c26cb323cceb28d9d0bb1cb51ce3c100e8a34430b9b3f8962f76e68eb7aecb19",
+   "work/methods/params/build/build.json": "bfd6173194b5d01d236163eafbc76d491f85a9a6392de1de5087d44341605d0a",
+   "work/methods/params/corpus_syn.npz": "bdc5dec73bcb42ccf693b3273145be2433c177e4d1d52d0e433bde14022bdceb",
+   "work/methods/params/corpus_dev_role0.npz": "d821b0ed153a7d9a254dcf974ed3d46e144362e057aa8b0aad5c0f5ca8fc15cd",
+   "work/methods/params/fieldinfo.json": "7d7df93db9c4d6eefa7cb3d71389f65c39114c044acd0cdccb8ab3e53e608219",
+   "work/methods/params/freeze.json": "0ddec2182f327ca0c5e9ece1669726a8eb8fecd1a81f345895fa3ad1475af0ad",
+   "work/methods/params/run_final.sh": "94763ee440cc40dad8178407d584ae83ee1b6c6e562141e72adefe0e33c19087",
+   "work/methods/params/subset_eval.py": "9538aec2d3ea2764fa018b8278a38da2c0aed6bdb91c51c8bc9e1f64834c5e5a",
+   "work/methods/params/scratch/dev.T1.v3g120.npz": "474d035d5e771632ea579aacc91d08fd2edd4afb634b09d8572378d341866837",
+   "work/methods/params/scratch/dev.T1.v3g120.feat.npz": "e8aa9bf5d444a723644d16101d849b820b9f430b1dbe8c105616d6a3df144e7a",
+   "work/methods/params/final/dev.T1.npz": "fce19c623e091ed29e438ff8c912d1d82407eb99b512a1fce89e90333056852d",
+   "work/methods/learned-disc/model.npz": "363957cf140c2df7a50216e2246b0d83f9713da686596ddba82200e66f372a41",
+   "work/methods/learned-disc/models/full_final.npz": "363957cf140c2df7a50216e2246b0d83f9713da686596ddba82200e66f372a41",
+   "work/methods/learned-disc/models/ctx_final.npz": "3d3ba648941d18fbbbb11bf35d9a23ab530e2225827056b43ca380eefe9bfb6e",
+   "work/methods/learned-disc/models/dec_final.npz": "95ffc6fbe94483f7423d0384a118b6d9a4c05c1a30168244452f9974c75d5023",
+   "work/methods/learned-disc/freeze.json": "cb81548d0c69deeb6b75f37266e779a6582520d2f3642013f6ad99396b655603",
+   "work/methods/learned-disc/pred/dev.T1.full.npz": "39fe6d0eef75a6421c24440e6acadcc87cce35fc109e8f4b2e564ad5bf42717b",
+   "work/methods/learned-disc/pred/dev.T1.ctx.npz": "79f1e0260ff1a534fa502d4b7387529f65b3df009b71ef44355d0cb96a2dcca1",
+   "work/methods/learned-disc/pred/syn-dev.TH.ctx.npz": "a1a902cb6b53706322a1367f83711b383f2234540fa384b26dcd2ec96e4d8d1b",
+   "work/methods/learned-disc/feat/dev.T1.n500.s1.npz": "bbb37b1c8e8ae7c5aff63cb041678a1a995e4f9e8a3e197d44e1b04ba85a810a",
+   "work/methods/learned-disc/feat/pilot_dev.T1.npz": "fbd5f1621ccd781d4c9d113036b891b01c1937c60bcdbf8aeba7cda888b1608f",
+   "work/methods/learned-disc/feat/syn-dev.TH.n120.s1.npz": "58a3ecaa55c31618da66b3feb4e494abff0ddb182da00f35e7b87135411e70bf",
+   "work/methods/learned-disc/feat/pilot_syn-dev.TH.npz": "eb258e215d07e60c2754bb7b4e6f7f9b605c9e4f50ad54f0fef2e08e6988a60f",
+   "work/methods/learned-disc/feat/syn-dev.T1.n120.s1.npz": "1ebf3ee9fcdc06bb2c0f61ab198a29ee8851ddcd614960b07ffe591e218ddd3f",
+   "work/methods/learned-disc/feat/pilot_syn-dev.T1.npz": "e2fda43f26cdbd34d92aa77462462aeca287f150d52da5bfb06a3d3a90046f13",
+   "work/methods/learned-disc/feat/dev.T0.n80.s1.npz": "d562ef0503071a3c41bcb16489a831c2707bf7693606ad23845aaa37238fc6f4",
+   "work/methods/acoustic/model_T1.json": "8d18ab2720fa4cedaba9fecb4c2c724ea34c1ab29626ca41637debe489fa8caa",
+   "work/methods/acoustic/model_TH.json": "99d83bb1fa16740d85612c80f853dda2dec7740a45558425890bf7594369b995",
+   "work/methods/acoustic/model_T0.json": "91cca3603d4752d4ef22cd2c42a58d7f56457294842890bf4c136d81c4aca5cc",
+   "work/methods/acoustic/freeze.json": "8b96f374da64583cfd2cc30f3e28bfd8d441abc3b3dc2a48606a83e32a69fb7c",
+   "work/methods/acoustic/train_groups_dev.txt": "84804116eb3433088177a6c31418e74afd3296e628aaec79e780c912ca49463e",
+   "work/methods/acoustic/train_groups_syn.txt": "ded1ad5541828bc9295a1109a1beae794dea641abd6b6e6ff4b48acf857d6740",
+   "work/methods/acoustic/dev.T1.pred.npz": "9d88b9ff83353e0d50e21644c8ecadf5999acfb6a9bfaa2f13b527522636f5fa",
+   "work/benchmark/tasks/dev.T0.inputs.npz": "b21bdec285a47e32078fad91beef450a508680eac76ea8f7dac095b89699b2b7",
+   "work/benchmark/tasks/dev.T0.truth.npz": "92539217b5f150b71cec7ebd136df8bee56febe73aee8d17bccf1f6514db1436",
+   "work/benchmark/tasks/dev.T1.inputs.npz": "3a7d57b4526f42cb22472d050c8a05661ad57bbc43f329ecfa6b27dd125175d1",
+   "work/benchmark/tasks/dev.T1.truth.npz": "e574b3444dc3ee0a67be5ea3eec89ce6bc8f178db8880d0ef246bfaa7eea420e",
+   "work/benchmark/tasks/syn-dev.T0.inputs.npz": "3657d133e9d472610f99e0efa371fea93164e1bb782ffe5c33d7905a586b8b0c",
+   "work/benchmark/tasks/syn-dev.T0.truth.npz": "a1f4cb43e53de103f7e19fc5062b0d2beb0556557ae8c1515c476d89e2f00e8c",
+   "work/benchmark/tasks/syn-dev.T1.inputs.npz": "08c8daa90686ad8a087be7e7c01a8326c03ef2c16448b50ef3f78b4d39f8d910",
+   "work/benchmark/tasks/syn-dev.T1.truth.npz": "4d7c9ade62181788bb0875504eeaa0391d6c0d57663596ebe7c3af43bb8e45a5",
+   "work/benchmark/tasks/syn-dev.TH.inputs.npz": "a248dc1fdfa2d7aa80762f44085a2e3e4913d808dec7180cd0b00ad3cd1896f7",
+   "work/benchmark/tasks/syn-dev.TH.truth.npz": "987e30123064283cd58679a75b7c3a406c60025d3c27617c48413243dfdeb398",
+   "work/benchmark/tasks/nov27-dev.T0.inputs.npz": "a8e3857a9ae29e0c381ba68f60c623d6b61266abb70e85fdc1b895319c9e0eb8",
+   "work/benchmark/tasks/nov27-dev.T0.truth.npz": "7759e34072ebdf900327bc96e3fdc230b0a114b2afd55898c6572eda9c1ee8a6",
+   "work/benchmark/tasks/nov27-dev.T1.inputs.npz": "6e4344a0a22e51962fdd5ed9dd4e9b7a2b3ba42555effe1abafcbd6978e427a6",
+   "work/benchmark/tasks/nov27-dev.T1.truth.npz": "b38fee549a87a84a0c834c8c17465ce7efea571d725c7f07b3fbcad505c05177",
+   "work/benchmark/tasks/nov27-dev.TH.inputs.npz": "4547ebd0526b764cf564bc4f6dad12b2bd96ff75d914112685ba39dcad3040fa",
+   "work/benchmark/tasks/nov27-dev.TH.truth.npz": "5900dd51d495585ca5be7958c89f2cdbda8ee52b0ddf746574eef8fddc0c61b0",
+   "work/benchmark/real/nov25-0448+0457-3205-hik.npz": "675c0e6d7683eea45d86d734e03b4bbe3f259351058d1c67af589ca7ab9e6138",
+   "work/benchmark/real/nov25-1246-6140-merged.npz": "e7fed61d64dadbd81186cb84b2d7da4754fe057b1d42b8de1e14da2a44ce89cd",
+   "work/benchmark/synthetic/syn-dev.npz": "e57e548c37190fca58b3b1c932359eb2c02ff0d047749231bca49fca9be30eb2",
+   "work/benchmark/nov27/nov27-receiver.npz": "ec151b0061e475333671358a081e6d74e466395bce3f1188c3f1a8235e2e3eb4",
+   "examples/nov28/blind-mask-benchmark/split.json": "b9708ca4c58bce9f4dddad8ce7d3311bfde53731808b186f25e68d7634bfebeb"
+  },
+  "check_before_run": "python3 work/acquire/score-M/check_hashes.py work/acquire/score-M/hash_check.pre.json must exit 0 or nothing starts",
+  "check_after_run": "python3 work/acquire/score-M/check_hashes.py work/acquire/score-M/hash_check.post.json; any mismatch voids the readings"
+ },
+ "stage_S_machinery_reused": {
+  "work/catchup/next/S/run_plan.json": "1374ebcdeecac6d8f0145f87d04e00d2fe608058c404845eecfb00d56d3eecfb",
+  "work/catchup/next/S/runner.sh": "703daddb5106b0915443f7d52aa866be25ca96485ad0c621e4c9a214860cb58b",
+  "work/catchup/next/S/score_live.py": "72447bd4fb70b073ab04ad3f42bdf4fb197e265ac6cbe6a908a93696a7574070",
+  "work/catchup/next/S/panel_lib.py": "abf1fa0416f264ebcbdb061b89ab80beecc7b270904e02120896e3e4cd31291a",
+  "work/catchup/next/S/spec_live.json": "70b1df97834391ae13a44d108f4c4672aa56e4529e6c6d3f64cf3262b7e27256",
+  "work/catchup/next/S/build_report.py": "1d8eee930e4587f7fd6b52806f2773f38290d3ed1fcd7ec720e544b4ab4a533a",
+  "work/catchup/next/S/check_hashes.py": "60ec0f589f7558cf730e8e62f8d7e29a23b6e0a5f573254b3a84462bf73b774b",
+  "work/catchup/next/S/hash_check.json": "241df6d45f0294fe869f8bfb32fedd5f3bb316a0a3750ea5d220c19770ebcf6c",
+  "work/catchup/next/S/hash_check.post.json": "241df6d45f0294fe869f8bfb32fedd5f3bb316a0a3750ea5d220c19770ebcf6c",
+  "work/catchup/next/S/chunks/chunk01.groups.txt": "6ad0c3e0b1851c9f8e493372be42cead5c624f6d7b7840f2c2ffac61d25dc79a",
+  "work/catchup/next/S/chunks/chunk02.groups.txt": "35712f618cef6dca7bd66f67fb3c9f98cb53590100f3811473423f93fa3a0e74",
+  "work/catchup/next/S/chunks/chunk03.groups.txt": "da605da92e7c16085c7b9134b2ebd6d6a7a1c7ddf445f58f6063e459ada8e81f",
+  "work/catchup/next/S/chunks/chunk04.groups.txt": "98f58c50ab029fb1047bdc35f8187daa98893a33925d8e742935f00255cc78b2",
+  "work/catchup/next/S/chunks/chunk05.groups.txt": "84281a0474c6cd8583031e1b977879869f6069a6b258fc3d7c2d6bcc51f8dd1c",
+  "work/catchup/next/S/chunks/chunk06.groups.txt": "ac4f522d68696e70717084d86e663fc2edcaf7a7f07da1012381753a10628aa0",
+  "work/catchup/next/S/chunks/chunk07.groups.txt": "fd07668b5565a3b775882b8235e2f51b1511cfa8fcc51d6088ae489f4f4c0af0",
+  "work/catchup/next/S/chunks/chunk08.groups.txt": "2da378f2921c2a5c7a01b1eb3df3553f17f5f57e1a08fbf3d90c182271e8a86e",
+  "work/catchup/next/S/chunks/chunk09.groups.txt": "3e1c944e1598f122931f540894527557753e84ef44b87a03381e44afa4536ab7",
+  "work/catchup/next/S/chunks/chunk10.groups.txt": "60e1107078bf54aca4592e519b02d9cc2a9a3baa654873629a146dec0c27386e",
+  "work/catchup/next/S/chunks/chunk11.groups.txt": "9716490630788e725d227aa60de403bbf820f506ea190f834f164ba33dbf8444",
+  "work/catchup/next/S/chunks/chunk12.groups.txt": "99de7734edaf6950b5ba671bd0fd52125c596b3347e42280e6484dfe880355f0",
+  "work/catchup/next/S/chunks/chunk13.groups.txt": "f13be1fd77639eaec082ff7af8b91173eb502a93d6599228c320eaff90821829"
+ },
+ "environment": {
+  "cwd": "/home/user/kcbs-drm",
+  "nice": 5,
+  "PYTHONDONTWRITEBYTECODE": "1 (no writes outside score-M; does not change any computation)",
+  "launch": "nohup setsid bash score-M/runner.sh; polled with bash loops of timeout <= 590 s"
+ },
+ "methods": {
+  "rule-prior": {
+   "script": "scripts/mask_method_rule_prior.py",
+   "coverage": "all labelled groups of both sets",
+   "cmd": "nice -n 5 python3 scripts/mask_method_rule_prior.py --inputs INPUTS --out work/acquire/score-M/rule-prior/SPLIT.T1.pred.npz",
+   "control": "--control wrong-group (built-in: frames/present/known/counters/run_id of the row N//2 away) on all labelled groups"
+  },
+  "params": {
+   "script": "scripts/mask_method_params.py",
+   "coverage": "all labelled groups of both sets",
+   "cmd": "nice -n 5 python3 scripts/mask_method_params.py --inputs INPUTS --jobs 2 --out work/acquire/score-M/params/SPLIT.T1.pred.npz --features work/acquire/score-M/params/SPLIT.T1.feat.npz",
+   "control": "--groups N --seed 20261130 --control wrong-group (N = 300 pro-M-A / 100 pro-M-B)"
+  },
+  "learned-disc": {
+   "script": "scripts/mask_method_learned_disc.py",
+   "model": "work/methods/learned-disc/model.npz",
+   "coverage": "all labelled groups of both sets",
+   "cmd": "nice -n 5 python3 scripts/mask_method_learned_disc.py --inputs INPUTS --jobs 2 --model work/methods/learned-disc/model.npz --features work/acquire/score-M/learned-disc/SPLIT.T1.feat.npz --out work/acquire/score-M/learned-disc/SPLIT.T1.pred.npz",
+   "variant": "full (frozen panel method); 'all' sub-model for every pro-M capture; ctx variant not run",
+   "control": "--groups N --seed 20261130 --control wrong-group (own feature file)"
+  },
+  "acoustic": {
+   "script": "scripts/mask_method_acoustic.py",
+   "coverage": "fixed random subsample: 150 labelled groups of pro-M-A, 50 of pro-M-B (lists below)",
+   "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs INPUTS --jobs 2 --exclude work/acquire/score-M/chunks/acoustic.main.S.cNN.exclude.txt --out work/acquire/score-M/acoustic/SPLIT.T1.cNN.pred.npz",
+   "chunking": "10-group chunks in draw order (random); each group is solved independently (warm_up resets the decoder; neighbours come from the inputs), so chunked predictions equal a single run; chunk files are merged at scoring",
+   "control": "--control wrong-key on 38 of the 150 pro-M-A and 12 of the 50 pro-M-B acoustic groups"
+  },
+  "ModePrior": {
+   "cmd": "python3 scripts/eval_mask_predictions.py --truth TRUTH --inputs INPUTS --write-baseline-predictions work/acquire/score-M/modeprior --out work/acquire/score-M/modeprior/SPLIT.T1.baselines.metrics.json",
+   "when": "scoring stage only (the evaluator CLI needs --truth), after all method prediction files are hashed",
+   "note": "trained on the DEV captures in split.json; no pro-M capture is a training capture"
+  },
+  "uniform": {
+   "cmd": "same evaluator call (writes SPLIT.T1.uniform.npz)"
+  },
+  "unchanged": "no method, model, weight, threshold or evaluator change; main-row command lines are the stage-S ones with INPUTS/SPLIT/paths substituted, prefixed by nice -n 5; the only flags not in the corresponding stage-S command are --groups/--seed on the params and learned-disc wrong-group controls (fixed subsample) and the per-chunk --exclude lists of acoustic (as stage S used for acoustic); --jobs 2 everywhere as in stage S"
+ },
+ "deviations_from_stage_S": [
+  "acoustic covers a fixed random subsample (150 + 50 groups) instead of all groups, at 25-39 s/group; it is scored against every other method on the same items as a secondary row",
+  "params and learned-disc wrong-group controls run on a fixed subsample via their own --groups/--seed flags (--groups 300|100 --seed 20261130); the selected lists equal np.sort(default_rng(20261130).choice(labelled rows, N, replace=False)), recorded below; params pairs each group with the one half the SELECTED list away (built-in rule)",
+  "acoustic wrong-key on 50 of its 200 groups (38 A + 12 B, proportional, rounding A up)",
+  "three worker queues instead of two (4 cores, at most 3 method processes, decoder jobs 2 each as in stage S), nice -n 5",
+  "control top-1 for R4 is measured on the items of the groups the control actually ran on (stage S diluted subsample controls over all items)",
+  "acoustic derangement is within its own predicted groups (capture by capture), since it has no predictions elsewhere"
+ ],
+ "subsamples": {
+  "definition": "labelled rows = np.flatnonzero(inputs.target.any(1)) (== inputs.labelled), row order; a fresh np.random.default_rng(seed) per set; .choice(rows, N, replace=False)",
+  "acoustic": {
+   "A": {
+    "seed": 20261129,
+    "n": 150,
+    "file": {
+     "path": "work/acquire/score-M/lists/acoustic.A.groups.txt",
+     "n": 150,
+     "sha256": "eb607b5bf91f0d432c8b783815b5b581ef1216b1d2fd82d5456a58210da5aafd",
+     "order": "draw order"
+    },
+    "groups": [
+     "pro-M-7l4iou-6140-s01:43969932",
+     "pro-M-7l4iou-6140-s01:43975067",
+     "pro-M-jl1edu-3205-s01:43968091",
+     "pro-M-jl1edu-3205-s03:43973861",
+     "pro-M-7l4iou-6140-s01:43970514",
+     "pro-M-7l4iou-6140-s01:43978511",
+     "pro-M-7l4iou-6140-s01:43969916",
+     "pro-M-7l4iou-6140-s01:43977408",
+     "pro-M-jl1edu-3205-s01:43968734",
+     "pro-M-7l4iou-6140-s01:43971861",
+     "pro-M-7l4iou-6140-s01:43978878",
+     "pro-M-7l4iou-6140-s01:43974332",
+     "pro-M-7l4iou-6140-s01:43970504",
+     "pro-M-7l4iou-6140-s01:43978181",
+     "pro-M-7l4iou-6140-s01:43975888",
+     "pro-M-7l4iou-6140-s01:43974377",
+     "pro-M-7l4iou-6140-s01:43976086",
+     "pro-M-7l4iou-6140-s01:43974542",
+     "pro-M-jl1edu-3205-s01:43968596",
+     "pro-M-7l4iou-3205-s01:43968924",
+     "pro-M-7l4iou-6140-s01:43975851",
+     "pro-M-jl1edu-3205-s01:43968572",
+     "pro-M-jl1edu-3205-s01:43968569",
+     "pro-M-7l4iou-6140-s01:43970139",
+     "pro-M-7l4iou-6140-s01:43979010",
+     "pro-M-7l4iou-6140-s01:43969569",
+     "pro-M-7l4iou-6140-s01:43974424",
+     "pro-M-7l4iou-6140-s01:43975998",
+     "pro-M-7l4iou-6140-s01:43978439",
+     "pro-M-7l4iou-6140-s01:43970637",
+     "pro-M-7l4iou-6140-s01:43970840",
+     "pro-M-7l4iou-6140-s01:43970370",
+     "pro-M-7l4iou-6140-s01:43972160",
+     "pro-M-7l4iou-6140-s01:43979984",
+     "pro-M-7l4iou-6140-s01:43969457",
+     "pro-M-7l4iou-6140-s01:43978648",
+     "pro-M-7l4iou-6140-s01:43969452",
+     "pro-M-7l4iou-6140-s01:43978684",
+     "pro-M-7l4iou-6140-s01:43974477",
+     "pro-M-7l4iou-6140-s01:43973865",
+     "pro-M-7l4iou-6140-s01:43975920",
+     "pro-M-7l4iou-6140-s01:43969899",
+     "pro-M-7l4iou-6140-s01:43977330",
+     "pro-M-jl1edu-3205-s03:43972583",
+     "pro-M-7l4iou-6140-s01:43978341",
+     "pro-M-7l4iou-6140-s01:43969502",
+     "pro-M-7l4iou-6140-s01:43970847",
+     "pro-M-7l4iou-6140-s01:43969974",
+     "pro-M-7l4iou-6140-s01:43970789",
+     "pro-M-7l4iou-6140-s01:43977935",
+     "pro-M-7l4iou-6140-s01:43979335",
+     "pro-M-7l4iou-6140-s01:43970535",
+     "pro-M-7l4iou-6140-s01:43971905",
+     "pro-M-7l4iou-6140-s01:43969427",
+     "pro-M-7l4iou-6140-s01:43969913",
+     "pro-M-7l4iou-6140-s01:43970194",
+     "pro-M-7l4iou-6140-s01:43977684",
+     "pro-M-jl1edu-3205-s03:43973174",
+     "pro-M-7l4iou-6140-s01:43970390",
+     "pro-M-7l4iou-6140-s01:43979076",
+     "pro-M-7l4iou-6140-s01:43970396",
+     "pro-M-jl1edu-3205-s03:43973235",
+     "pro-M-7l4iou-6140-s01:43970366",
+     "pro-M-jl1edu-3205-s02:43971373",
+     "pro-M-7l4iou-6140-s01:43977426",
+     "pro-M-7l4iou-6140-s01:43976071",
+     "pro-M-7l4iou-6140-s01:43978124",
+     "pro-M-7l4iou-6140-s01:43972094",
+     "pro-M-7l4iou-6140-s01:43975824",
+     "pro-M-7l4iou-6140-s01:43972013",
+     "pro-M-7l4iou-6140-s01:43971914",
+     "pro-M-7l4iou-6140-s01:43979951",
+     "pro-M-jl1edu-3205-s03:43973195",
+     "pro-M-7l4iou-6140-s01:43977547",
+     "pro-M-jl1edu-3205-s03:43973209",
+     "pro-M-7l4iou-6140-s01:43969754",
+     "pro-M-7l4iou-6140-s01:43977262",
+     "pro-M-7l4iou-6140-s01:43970067",
+     "pro-M-7l4iou-6140-s01:43969579",
+     "pro-M-7l4iou-6140-s01:43971854",
+     "pro-M-7l4iou-6140-s01:43969706",
+     "pro-M-7l4iou-6140-s01:43978016",
+     "pro-M-7l4iou-6140-s01:43977429",
+     "pro-M-7l4iou-6140-s01:43970291",
+     "pro-M-7l4iou-6140-s01:43973872",
+     "pro-M-7l4iou-6140-s01:43978561",
+     "pro-M-7l4iou-6140-s01:43979652",
+     "pro-M-7l4iou-6140-s01:43976123",
+     "pro-M-7l4iou-6140-s01:43970518",
+     "pro-M-7l4iou-6140-s01:43978343",
+     "pro-M-7l4iou-6140-s01:43969525",
+     "pro-M-jl1edu-3205-s01:43968672",
+     "pro-M-jl1edu-3205-s03:43973426",
+     "pro-M-jl1edu-3205-s01:43968247",
+     "pro-M-7l4iou-6140-s01:43969801",
+     "pro-M-7l4iou-6140-s01:43975934",
+     "pro-M-7l4iou-6140-s01:43976035",
+     "pro-M-7l4iou-3205-s01:43968854",
+     "pro-M-7l4iou-6140-s01:43970810",
+     "pro-M-7l4iou-6140-s01:43979677",
+     "pro-M-7l4iou-6140-s01:43975803",
+     "pro-M-7l4iou-6140-s01:43970027",
+     "pro-M-7l4iou-6140-s01:43970005",
+     "pro-M-jl1edu-3205-s03:43973441",
+     "pro-M-7l4iou-6140-s01:43969576",
+     "pro-M-7l4iou-6140-s01:43970486",
+     "pro-M-7l4iou-3205-s01:43968904",
+     "pro-M-jl1edu-3205-s03:43973578",
+     "pro-M-7l4iou-6140-s01:43978382",
+     "pro-M-jl1edu-3205-s03:43973558",
+     "pro-M-7l4iou-6140-s01:43978027",
+     "pro-M-7l4iou-6140-s01:43970782",
+     "pro-M-7l4iou-6140-s01:43976060",
+     "pro-M-7l4iou-6140-s01:43978299",
+     "pro-M-jl1edu-3205-s03:43973265",
+     "pro-M-7l4iou-6140-s01:43977973",
+     "pro-M-7l4iou-6140-s01:43978749",
+     "pro-M-7l4iou-6140-s01:43970466",
+     "pro-M-7l4iou-6140-s01:43974221",
+     "pro-M-7l4iou-6140-s01:43970639",
+     "pro-M-7l4iou-6140-s01:43970672",
+     "pro-M-7l4iou-6140-s01:43974223",
+     "pro-M-7l4iou-6140-s01:43979522",
+     "pro-M-7l4iou-6140-s01:43969387",
+     "pro-M-7l4iou-6140-s01:43979526",
+     "pro-M-7l4iou-6140-s01:43969782",
+     "pro-M-7l4iou-6140-s01:43970130",
+     "pro-M-7l4iou-6140-s01:43979551",
+     "pro-M-7l4iou-6140-s01:43972162",
+     "pro-M-7l4iou-6140-s01:43970104",
+     "pro-M-7l4iou-6140-s01:43977298",
+     "pro-M-7l4iou-6140-s01:43977273",
+     "pro-M-7l4iou-6140-s01:43979069",
+     "pro-M-jl1edu-3205-s03:43972971",
+     "pro-M-7l4iou-6140-s01:43975764",
+     "pro-M-7l4iou-6140-s01:43976771",
+     "pro-M-7l4iou-6140-s01:43979575",
+     "pro-M-7l4iou-6140-s01:43971863",
+     "pro-M-7l4iou-6140-s01:43970451",
+     "pro-M-jl1edu-3205-s03:43973483",
+     "pro-M-7l4iou-6140-s01:43970562",
+     "pro-M-7l4iou-6140-s01:43978168",
+     "pro-M-7l4iou-6140-s01:43977471",
+     "pro-M-jl1edu-3205-s01:43968261",
+     "pro-M-jl1edu-3205-s03:43973816",
+     "pro-M-7l4iou-6140-s01:43978896",
+     "pro-M-7l4iou-6140-s01:43979722",
+     "pro-M-7l4iou-6140-s01:43970861",
+     "pro-M-7l4iou-6140-s01:43975103",
+     "pro-M-7l4iou-6140-s01:43979307"
+    ],
+    "sha256_of_list": "eb607b5bf91f0d432c8b783815b5b581ef1216b1d2fd82d5456a58210da5aafd",
+    "equals": "the set selected by --groups 150 --seed 20261129"
+   },
+   "B": {
+    "seed": 20261129,
+    "n": 50,
+    "file": {
+     "path": "work/acquire/score-M/lists/acoustic.B.groups.txt",
+     "n": 50,
+     "sha256": "4085d3f03129168d828e16b6540c2a9c52849a49ad4625d0e0dd7a1b07d9dd91",
+     "order": "draw order"
+    },
+    "groups": [
+     "pro-M-B-jl1edu-3205-s01:43968157",
+     "pro-M-B-jl1edu-3205-s01:43968663",
+     "pro-M-B-jl1edu-3205-s03:43973509",
+     "pro-M-B-jl1edu-3205-s01:43968053",
+     "pro-M-B-jl1edu-3205-s03:43973507",
+     "pro-M-B-jl1edu-3205-s01:43968265",
+     "pro-M-B-jl1edu-3205-s03:43973406",
+     "pro-M-B-jl1edu-3205-s01:43968360",
+     "pro-M-B-jl1edu-3205-s01:43968142",
+     "pro-M-B-jl1edu-3205-s01:43968665",
+     "pro-M-B-jl1edu-3205-s01:43968121",
+     "pro-M-B-jl1edu-3205-s03:43972967",
+     "pro-M-B-jl1edu-3205-s02:43971025",
+     "pro-M-B-jl1edu-3205-s03:43973220",
+     "pro-M-B-7l4iou-6140-s01:43970032",
+     "pro-M-B-jl1edu-3205-s01:43968153",
+     "pro-M-B-jl1edu-3205-s01:43968123",
+     "pro-M-B-jl1edu-3205-s01:43968124",
+     "pro-M-B-jl1edu-3205-s01:43968158",
+     "pro-M-B-7l4iou-6140-s01:43970438",
+     "pro-M-B-jl1edu-3205-s03:43973237",
+     "pro-M-B-jl1edu-3205-s01:43968591",
+     "pro-M-B-7l4iou-6140-s02:43973204",
+     "pro-M-B-jl1edu-3205-s03:43973344",
+     "pro-M-B-jl1edu-3205-s03:43973224",
+     "pro-M-B-jl1edu-3205-s03:43973210",
+     "pro-M-B-7l4iou-6140-s02:43973203",
+     "pro-M-B-jl1edu-3205-s02:43971026",
+     "pro-M-B-jl1edu-3205-s03:43973227",
+     "pro-M-B-jl1edu-3205-s02:43971343",
+     "pro-M-B-7l4iou-6140-s02:43973201",
+     "pro-M-B-jl1edu-3205-s03:43973462",
+     "pro-M-B-jl1edu-3205-s03:43973489",
+     "pro-M-B-jl1edu-3205-s03:43973347",
+     "pro-M-B-jl1edu-3205-s01:43968086",
+     "pro-M-B-jl1edu-3205-s02:43971289",
+     "pro-M-B-jl1edu-3205-s01:43968103",
+     "pro-M-B-jl1edu-3205-s03:43973211",
+     "pro-M-B-jl1edu-3205-s03:43973230",
+     "pro-M-B-jl1edu-3205-s01:43968597",
+     "pro-M-B-jl1edu-3205-s03:43973414",
+     "pro-M-B-7l4iou-6140-s01:43970439",
+     "pro-M-B-jl1edu-3205-s01:43968677",
+     "pro-M-B-jl1edu-3205-s03:43973207",
+     "pro-M-B-jl1edu-3205-s01:43968065",
+     "pro-M-B-jl1edu-3205-s03:43973467",
+     "pro-M-B-jl1edu-3205-s01:43968632",
+     "pro-M-B-jl1edu-3205-s01:43968079",
+     "pro-M-B-jl1edu-3205-s01:43968624",
+     "pro-M-B-jl1edu-3205-s01:43968284"
+    ],
+    "sha256_of_list": "4085d3f03129168d828e16b6540c2a9c52849a49ad4625d0e0dd7a1b07d9dd91",
+    "equals": "the set selected by --groups 50 --seed 20261129"
+   }
+  },
+  "wrong_group": {
+   "A": {
+    "seed": 20261130,
+    "n": 300,
+    "file": {
+     "path": "work/acquire/score-M/lists/wg.A.groups.txt",
+     "n": 300,
+     "sha256": "be1d85e088b70425ae7adb0eb66fa2bfa98f041e363bc4c70baa36c090379b21",
+     "order": "row order (sorted, as the methods select)"
+    },
+    "groups": [
+     "pro-M-7l4iou-3205-s01:43967991",
+     "pro-M-7l4iou-3205-s01:43968011",
+     "pro-M-7l4iou-3205-s01:43968018",
+     "pro-M-jl1edu-3205-s01:43968096",
+     "pro-M-jl1edu-3205-s01:43968098",
+     "pro-M-jl1edu-3205-s01:43968108",
+     "pro-M-jl1edu-3205-s01:43968110",
+     "pro-M-7l4iou-3205-s01:43968203",
+     "pro-M-jl1edu-3205-s01:43968259",
+     "pro-M-jl1edu-3205-s01:43968270",
+     "pro-M-jl1edu-3205-s01:43968277",
+     "pro-M-jl1edu-3205-s01:43968358",
+     "pro-M-jl1edu-3205-s01:43968393",
+     "pro-M-jl1edu-3205-s01:43968400",
+     "pro-M-jl1edu-3205-s01:43968407",
+     "pro-M-jl1edu-3205-s01:43968425",
+     "pro-M-jl1edu-3205-s01:43968579",
+     "pro-M-jl1edu-3205-s01:43968612",
+     "pro-M-jl1edu-3205-s01:43968660",
+     "pro-M-7l4iou-3205-s01:43968823",
+     "pro-M-7l4iou-3205-s01:43968895",
+     "pro-M-7l4iou-3205-s01:43968901",
+     "pro-M-7l4iou-3205-s01:43968904",
+     "pro-M-7l4iou-3205-s01:43968920",
+     "pro-M-7l4iou-3205-s01:43968938",
+     "pro-M-7l4iou-3205-s01:43968949",
+     "pro-M-7l4iou-6140-s01:43969387",
+     "pro-M-7l4iou-6140-s01:43969436",
+     "pro-M-7l4iou-6140-s01:43969471",
+     "pro-M-7l4iou-6140-s01:43969473",
+     "pro-M-7l4iou-6140-s01:43969513",
+     "pro-M-7l4iou-6140-s01:43969532",
+     "pro-M-7l4iou-6140-s01:43969603",
+     "pro-M-7l4iou-6140-s01:43969628",
+     "pro-M-7l4iou-6140-s01:43969654",
+     "pro-M-7l4iou-6140-s01:43969726",
+     "pro-M-7l4iou-6140-s01:43969761",
+     "pro-M-7l4iou-6140-s01:43969765",
+     "pro-M-7l4iou-6140-s01:43969792",
+     "pro-M-7l4iou-6140-s01:43969794",
+     "pro-M-7l4iou-6140-s01:43969798",
+     "pro-M-7l4iou-6140-s01:43969801",
+     "pro-M-7l4iou-6140-s01:43969803",
+     "pro-M-7l4iou-6140-s01:43969808",
+     "pro-M-7l4iou-6140-s01:43969838",
+     "pro-M-7l4iou-6140-s01:43969840",
+     "pro-M-7l4iou-6140-s01:43969846",
+     "pro-M-7l4iou-6140-s01:43969858",
+     "pro-M-7l4iou-6140-s01:43969875",
+     "pro-M-7l4iou-6140-s01:43969934",
+     "pro-M-7l4iou-6140-s01:43970027",
+     "pro-M-7l4iou-6140-s01:43970034",
+     "pro-M-7l4iou-6140-s01:43970041",
+     "pro-M-7l4iou-6140-s01:43970046",
+     "pro-M-7l4iou-6140-s01:43970053",
+     "pro-M-7l4iou-6140-s01:43970069",
+     "pro-M-7l4iou-6140-s01:43970088",
+     "pro-M-7l4iou-6140-s01:43970100",
+     "pro-M-7l4iou-6140-s01:43970120",
+     "pro-M-7l4iou-6140-s01:43970127",
+     "pro-M-7l4iou-6140-s01:43970191",
+     "pro-M-7l4iou-6140-s01:43970205",
+     "pro-M-7l4iou-6140-s01:43970236",
+     "pro-M-7l4iou-6140-s01:43970263",
+     "pro-M-7l4iou-6140-s01:43970287",
+     "pro-M-7l4iou-6140-s01:43970314",
+     "pro-M-7l4iou-6140-s01:43970345",
+     "pro-M-7l4iou-6140-s01:43970359",
+     "pro-M-7l4iou-6140-s01:43970380",
+     "pro-M-7l4iou-6140-s01:43970422",
+     "pro-M-7l4iou-6140-s01:43970433",
+     "pro-M-7l4iou-6140-s01:43970466",
+     "pro-M-7l4iou-6140-s01:43970488",
+     "pro-M-7l4iou-6140-s01:43970490",
+     "pro-M-7l4iou-6140-s01:43970504",
+     "pro-M-7l4iou-6140-s01:43970511",
+     "pro-M-7l4iou-6140-s01:43970518",
+     "pro-M-7l4iou-6140-s01:43970532",
+     "pro-M-7l4iou-6140-s01:43970541",
+     "pro-M-7l4iou-6140-s01:43970583",
+     "pro-M-7l4iou-6140-s01:43970586",
+     "pro-M-7l4iou-6140-s01:43970593",
+     "pro-M-7l4iou-6140-s01:43970625",
+     "pro-M-7l4iou-6140-s01:43970632",
+     "pro-M-7l4iou-6140-s01:43970648",
+     "pro-M-7l4iou-6140-s01:43970655",
+     "pro-M-7l4iou-6140-s01:43970665",
+     "pro-M-7l4iou-6140-s01:43970672",
+     "pro-M-7l4iou-6140-s01:43970705",
+     "pro-M-7l4iou-6140-s01:43970709",
+     "pro-M-7l4iou-6140-s01:43970721",
+     "pro-M-7l4iou-6140-s01:43970728",
+     "pro-M-7l4iou-6140-s01:43970743",
+     "pro-M-7l4iou-6140-s01:43970750",
+     "pro-M-7l4iou-6140-s01:43970757",
+     "pro-M-7l4iou-6140-s01:43970782",
+     "pro-M-7l4iou-6140-s01:43970785",
+     "pro-M-7l4iou-6140-s01:43970813",
+     "pro-M-7l4iou-6140-s01:43970834",
+     "pro-M-7l4iou-6140-s01:43970875",
+     "pro-M-7l4iou-6140-s01:43970882",
+     "pro-M-7l4iou-6140-s01:43970892",
+     "pro-M-7l4iou-6140-s01:43970916",
+     "pro-M-jl1edu-3205-s02:43971116",
+     "pro-M-jl1edu-3205-s02:43971119",
+     "pro-M-jl1edu-3205-s02:43971215",
+     "pro-M-jl1edu-3205-s02:43971330",
+     "pro-M-jl1edu-3205-s02:43971348",
+     "pro-M-jl1edu-3205-s02:43971363",
+     "pro-M-jl1edu-3205-s02:43971592",
+     "pro-M-7l4iou-6140-s01:43971602",
+     "pro-M-7l4iou-6140-s01:43971768",
+     "pro-M-7l4iou-6140-s01:43971806",
+     "pro-M-7l4iou-6140-s01:43971844",
+     "pro-M-7l4iou-6140-s01:43971865",
+     "pro-M-7l4iou-6140-s01:43971914",
+     "pro-M-7l4iou-6140-s01:43971924",
+     "pro-M-7l4iou-6140-s01:43971933",
+     "pro-M-7l4iou-6140-s01:43972006",
+     "pro-M-7l4iou-6140-s01:43972023",
+     "pro-M-7l4iou-6140-s01:43972046",
+     "pro-M-7l4iou-6140-s01:43972074",
+     "pro-M-7l4iou-6140-s01:43972085",
+     "pro-M-7l4iou-6140-s01:43972098",
+     "pro-M-jl1edu-3205-s03:43972593",
+     "pro-M-jl1edu-3205-s03:43972966",
+     "pro-M-jl1edu-3205-s03:43972971",
+     "pro-M-7l4iou-6140-s01:43972987",
+     "pro-M-jl1edu-3205-s03:43973174",
+     "pro-M-jl1edu-3205-s03:43973209",
+     "pro-M-jl1edu-3205-s03:43973223",
+     "pro-M-jl1edu-3205-s03:43973270",
+     "pro-M-jl1edu-3205-s03:43973277",
+     "pro-M-jl1edu-3205-s03:43973304",
+     "pro-M-jl1edu-3205-s03:43973330",
+     "pro-M-jl1edu-3205-s03:43973407",
+     "pro-M-jl1edu-3205-s03:43973409",
+     "pro-M-jl1edu-3205-s03:43973412",
+     "pro-M-jl1edu-3205-s03:43973426",
+     "pro-M-jl1edu-3205-s03:43973448",
+     "pro-M-jl1edu-3205-s03:43973473",
+     "pro-M-jl1edu-3205-s03:43973501",
+     "pro-M-jl1edu-3205-s03:43973508",
+     "pro-M-jl1edu-3205-s03:43973520",
+     "pro-M-jl1edu-3205-s03:43973568",
+     "pro-M-jl1edu-3205-s03:43973581",
+     "pro-M-jl1edu-3205-s03:43973670",
+     "pro-M-jl1edu-3205-s03:43973689",
+     "pro-M-jl1edu-3205-s03:43973724",
+     "pro-M-jl1edu-3205-s03:43973728",
+     "pro-M-jl1edu-3205-s03:43973820",
+     "pro-M-jl1edu-3205-s03:43973823",
+     "pro-M-jl1edu-3205-s03:43973850",
+     "pro-M-7l4iou-6140-s01:43973876",
+     "pro-M-jl1edu-3205-s03:43974014",
+     "pro-M-7l4iou-6140-s01:43974018",
+     "pro-M-7l4iou-6140-s01:43974021",
+     "pro-M-7l4iou-6140-s01:43974066",
+     "pro-M-7l4iou-6140-s01:43974113",
+     "pro-M-jl1edu-3205-s03:43974214",
+     "pro-M-7l4iou-6140-s01:43974219",
+     "pro-M-7l4iou-6140-s01:43974232",
+     "pro-M-7l4iou-6140-s01:43974246",
+     "pro-M-jl1edu-3205-s03:43974254",
+     "pro-M-7l4iou-6140-s01:43974261",
+     "pro-M-7l4iou-6140-s01:43974268",
+     "pro-M-7l4iou-6140-s01:43974340",
+     "pro-M-7l4iou-6140-s01:43974360",
+     "pro-M-7l4iou-6140-s01:43974424",
+     "pro-M-7l4iou-6140-s01:43974457",
+     "pro-M-7l4iou-6140-s01:43974466",
+     "pro-M-7l4iou-6140-s01:43974473",
+     "pro-M-7l4iou-6140-s01:43974491",
+     "pro-M-7l4iou-6140-s01:43974513",
+     "pro-M-7l4iou-6140-s01:43974520",
+     "pro-M-7l4iou-6140-s01:43974530",
+     "pro-M-7l4iou-6140-s01:43974582",
+     "pro-M-7l4iou-6140-s01:43974714",
+     "pro-M-7l4iou-6140-s01:43974730",
+     "pro-M-7l4iou-6140-s01:43974732",
+     "pro-M-7l4iou-6140-s01:43974847",
+     "pro-M-7l4iou-6140-s01:43974894",
+     "pro-M-7l4iou-6140-s01:43974937",
+     "pro-M-7l4iou-6140-s01:43974961",
+     "pro-M-7l4iou-6140-s01:43974981",
+     "pro-M-7l4iou-6140-s01:43974985",
+     "pro-M-7l4iou-6140-s01:43975067",
+     "pro-M-7l4iou-6140-s01:43975103",
+     "pro-M-7l4iou-6140-s01:43975146",
+     "pro-M-7l4iou-6140-s01:43975197",
+     "pro-M-7l4iou-6140-s01:43975285",
+     "pro-M-7l4iou-6140-s01:43975290",
+     "pro-M-7l4iou-6140-s01:43975319",
+     "pro-M-7l4iou-6140-s01:43975546",
+     "pro-M-7l4iou-6140-s01:43975582",
+     "pro-M-7l4iou-6140-s01:43975621",
+     "pro-M-7l4iou-6140-s01:43975632",
+     "pro-M-7l4iou-6140-s01:43975657",
+     "pro-M-7l4iou-6140-s01:43975693",
+     "pro-M-7l4iou-6140-s01:43975732",
+     "pro-M-7l4iou-6140-s01:43975744",
+     "pro-M-7l4iou-6140-s01:43975800",
+     "pro-M-7l4iou-6140-s01:43975821",
+     "pro-M-7l4iou-6140-s01:43975824",
+     "pro-M-7l4iou-6140-s01:43975862",
+     "pro-M-7l4iou-6140-s01:43975881",
+     "pro-M-7l4iou-6140-s01:43975888",
+     "pro-M-7l4iou-6140-s01:43975895",
+     "pro-M-7l4iou-6140-s01:43975927",
+     "pro-M-7l4iou-6140-s01:43975952",
+     "pro-M-7l4iou-6140-s01:43976022",
+     "pro-M-7l4iou-6140-s01:43976024",
+     "pro-M-7l4iou-6140-s01:43976053",
+     "pro-M-7l4iou-6140-s01:43976712",
+     "pro-M-7l4iou-6140-s01:43976719",
+     "pro-M-7l4iou-6140-s01:43976726",
+     "pro-M-7l4iou-6140-s01:43977039",
+     "pro-M-7l4iou-6140-s01:43977281",
+     "pro-M-7l4iou-6140-s01:43977284",
+     "pro-M-7l4iou-6140-s01:43977306",
+     "pro-M-7l4iou-6140-s01:43977345",
+     "pro-M-7l4iou-6140-s01:43977408",
+     "pro-M-7l4iou-6140-s01:43977424",
+     "pro-M-7l4iou-6140-s01:43977426",
+     "pro-M-7l4iou-6140-s01:43977446",
+     "pro-M-7l4iou-6140-s01:43977689",
+     "pro-M-7l4iou-6140-s01:43977694",
+     "pro-M-7l4iou-6140-s01:43977827",
+     "pro-M-7l4iou-6140-s01:43977852",
+     "pro-M-7l4iou-6140-s01:43977860",
+     "pro-M-7l4iou-6140-s01:43977863",
+     "pro-M-7l4iou-6140-s01:43977874",
+     "pro-M-7l4iou-6140-s01:43977882",
+     "pro-M-7l4iou-6140-s01:43977899",
+     "pro-M-7l4iou-6140-s01:43977921",
+     "pro-M-7l4iou-6140-s01:43978030",
+     "pro-M-7l4iou-6140-s01:43978036",
+     "pro-M-7l4iou-6140-s01:43978108",
+     "pro-M-7l4iou-6140-s01:43978119",
+     "pro-M-7l4iou-6140-s01:43978140",
+     "pro-M-7l4iou-6140-s01:43978175",
+     "pro-M-7l4iou-6140-s01:43978193",
+     "pro-M-7l4iou-6140-s01:43978228",
+     "pro-M-7l4iou-6140-s01:43978255",
+     "pro-M-7l4iou-6140-s01:43978266",
+     "pro-M-7l4iou-6140-s01:43978288",
+     "pro-M-7l4iou-6140-s01:43978292",
+     "pro-M-7l4iou-6140-s01:43978303",
+     "pro-M-7l4iou-6140-s01:43978402",
+     "pro-M-7l4iou-6140-s01:43978500",
+     "pro-M-7l4iou-6140-s01:43978515",
+     "pro-M-7l4iou-6140-s01:43978529",
+     "pro-M-7l4iou-6140-s01:43978532",
+     "pro-M-7l4iou-6140-s01:43978536",
+     "pro-M-7l4iou-6140-s01:43978567",
+     "pro-M-7l4iou-6140-s01:43978591",
+     "pro-M-7l4iou-6140-s01:43978603",
+     "pro-M-7l4iou-6140-s01:43978621",
+     "pro-M-7l4iou-6140-s01:43978637",
+     "pro-M-7l4iou-6140-s01:43978648",
+     "pro-M-7l4iou-6140-s01:43978651",
+     "pro-M-7l4iou-6140-s01:43978678",
+     "pro-M-7l4iou-6140-s01:43978720",
+     "pro-M-7l4iou-6140-s01:43978769",
+     "pro-M-7l4iou-6140-s01:43978772",
+     "pro-M-7l4iou-6140-s01:43978826",
+     "pro-M-7l4iou-6140-s01:43978829",
+     "pro-M-7l4iou-6140-s01:43978835",
+     "pro-M-7l4iou-6140-s01:43978842",
+     "pro-M-7l4iou-6140-s01:43978893",
+     "pro-M-7l4iou-6140-s01:43978896",
+     "pro-M-7l4iou-6140-s01:43978947",
+     "pro-M-7l4iou-6140-s01:43978961",
+     "pro-M-7l4iou-6140-s01:43978967",
+     "pro-M-7l4iou-6140-s01:43978974",
+     "pro-M-7l4iou-6140-s01:43979013",
+     "pro-M-7l4iou-6140-s01:43979079",
+     "pro-M-7l4iou-6140-s01:43979227",
+     "pro-M-7l4iou-6140-s01:43979312",
+     "pro-M-7l4iou-6140-s01:43979331",
+     "pro-M-7l4iou-6140-s01:43979413",
+     "pro-M-7l4iou-6140-s01:43979430",
+     "pro-M-7l4iou-6140-s01:43979447",
+     "pro-M-7l4iou-6140-s01:43979463",
+     "pro-M-7l4iou-6140-s01:43979475",
+     "pro-M-7l4iou-6140-s01:43979512",
+     "pro-M-7l4iou-6140-s01:43979526",
+     "pro-M-7l4iou-6140-s01:43979538",
+     "pro-M-7l4iou-6140-s01:43979575",
+     "pro-M-7l4iou-6140-s01:43979595",
+     "pro-M-7l4iou-6140-s01:43979607",
+     "pro-M-7l4iou-6140-s01:43979636",
+     "pro-M-7l4iou-6140-s01:43979727",
+     "pro-M-7l4iou-6140-s01:43979729",
+     "pro-M-7l4iou-6140-s01:43979769",
+     "pro-M-7l4iou-6140-s01:43979875",
+     "pro-M-7l4iou-6140-s01:43979958",
+     "pro-M-7l4iou-6140-s01:43979989",
+     "pro-M-7l4iou-6140-s01:43980010",
+     "pro-M-7l4iou-6140-s01:43980014"
+    ],
+    "sha256_of_list": "be1d85e088b70425ae7adb0eb66fa2bfa98f041e363bc4c70baa36c090379b21",
+    "check_at_scoring": "set(prediction groups) == this list, else the row is reported as deviating"
+   },
+   "B": {
+    "seed": 20261130,
+    "n": 100,
+    "file": {
+     "path": "work/acquire/score-M/lists/wg.B.groups.txt",
+     "n": 100,
+     "sha256": "ca03ed202dc1f08b5c13a22ce08c50972f9290bdca9fc6c8237dec9d9f7b0d5d",
+     "order": "row order (sorted, as the methods select)"
+    },
+    "groups": [
+     "pro-M-B-jl1edu-3205-s01:43968028",
+     "pro-M-B-jl1edu-3205-s01:43968042",
+     "pro-M-B-jl1edu-3205-s01:43968054",
+     "pro-M-B-jl1edu-3205-s01:43968055",
+     "pro-M-B-jl1edu-3205-s01:43968061",
+     "pro-M-B-jl1edu-3205-s01:43968077",
+     "pro-M-B-jl1edu-3205-s01:43968080",
+     "pro-M-B-jl1edu-3205-s01:43968097",
+     "pro-M-B-jl1edu-3205-s01:43968103",
+     "pro-M-B-jl1edu-3205-s01:43968121",
+     "pro-M-B-jl1edu-3205-s01:43968123",
+     "pro-M-B-jl1edu-3205-s01:43968132",
+     "pro-M-B-jl1edu-3205-s01:43968142",
+     "pro-M-B-jl1edu-3205-s01:43968144",
+     "pro-M-B-jl1edu-3205-s01:43968148",
+     "pro-M-B-jl1edu-3205-s01:43968154",
+     "pro-M-B-jl1edu-3205-s01:43968158",
+     "pro-M-B-jl1edu-3205-s01:43968160",
+     "pro-M-B-jl1edu-3205-s01:43968262",
+     "pro-M-B-jl1edu-3205-s01:43968285",
+     "pro-M-B-jl1edu-3205-s01:43968292",
+     "pro-M-B-jl1edu-3205-s01:43968293",
+     "pro-M-B-jl1edu-3205-s01:43968363",
+     "pro-M-B-jl1edu-3205-s01:43968402",
+     "pro-M-B-jl1edu-3205-s01:43968405",
+     "pro-M-B-jl1edu-3205-s01:43968424",
+     "pro-M-B-jl1edu-3205-s01:43968592",
+     "pro-M-B-jl1edu-3205-s01:43968597",
+     "pro-M-B-jl1edu-3205-s01:43968614",
+     "pro-M-B-jl1edu-3205-s01:43968622",
+     "pro-M-B-jl1edu-3205-s01:43968626",
+     "pro-M-B-jl1edu-3205-s01:43968627",
+     "pro-M-B-jl1edu-3205-s01:43968629",
+     "pro-M-B-jl1edu-3205-s01:43968630",
+     "pro-M-B-jl1edu-3205-s01:43968632",
+     "pro-M-B-jl1edu-3205-s01:43968633",
+     "pro-M-B-jl1edu-3205-s01:43968634",
+     "pro-M-B-jl1edu-3205-s01:43968651",
+     "pro-M-B-jl1edu-3205-s01:43968661",
+     "pro-M-B-jl1edu-3205-s01:43968663",
+     "pro-M-B-jl1edu-3205-s01:43968673",
+     "pro-M-B-jl1edu-3205-s01:43968675",
+     "pro-M-B-jl1edu-3205-s01:43968677",
+     "pro-M-B-7l4iou-6140-s01:43970032",
+     "pro-M-B-7l4iou-6140-s01:43970438",
+     "pro-M-B-7l4iou-6140-s01:43970439",
+     "pro-M-B-jl1edu-3205-s02:43971024",
+     "pro-M-B-jl1edu-3205-s02:43971026",
+     "pro-M-B-jl1edu-3205-s02:43971115",
+     "pro-M-B-jl1edu-3205-s02:43971325",
+     "pro-M-B-jl1edu-3205-s02:43971331",
+     "pro-M-B-jl1edu-3205-s02:43971332",
+     "pro-M-B-jl1edu-3205-s02:43971339",
+     "pro-M-B-jl1edu-3205-s02:43971344",
+     "pro-M-B-jl1edu-3205-s02:43971364",
+     "pro-M-B-jl1edu-3205-s02:43971366",
+     "pro-M-B-jl1edu-3205-s02:43971369",
+     "pro-M-B-jl1edu-3205-s03:43972582",
+     "pro-M-B-jl1edu-3205-s03:43972612",
+     "pro-M-B-jl1edu-3205-s03:43972955",
+     "pro-M-B-jl1edu-3205-s03:43972958",
+     "pro-M-B-jl1edu-3205-s03:43972967",
+     "pro-M-B-jl1edu-3205-s03:43972968",
+     "pro-M-B-jl1edu-3205-s03:43973168",
+     "pro-M-B-jl1edu-3205-s03:43973172",
+     "pro-M-B-jl1edu-3205-s03:43973173",
+     "pro-M-B-jl1edu-3205-s03:43973180",
+     "pro-M-B-jl1edu-3205-s03:43973190",
+     "pro-M-B-jl1edu-3205-s03:43973192",
+     "pro-M-B-7l4iou-6140-s02:43973200",
+     "pro-M-B-7l4iou-6140-s02:43973204",
+     "pro-M-B-7l4iou-6140-s02:43973205",
+     "pro-M-B-jl1edu-3205-s03:43973207",
+     "pro-M-B-jl1edu-3205-s03:43973214",
+     "pro-M-B-jl1edu-3205-s03:43973220",
+     "pro-M-B-jl1edu-3205-s03:43973222",
+     "pro-M-B-jl1edu-3205-s03:43973227",
+     "pro-M-B-jl1edu-3205-s03:43973236",
+     "pro-M-B-jl1edu-3205-s03:43973237",
+     "pro-M-B-jl1edu-3205-s03:43973241",
+     "pro-M-B-jl1edu-3205-s03:43973320",
+     "pro-M-B-jl1edu-3205-s03:43973344",
+     "pro-M-B-jl1edu-3205-s03:43973347",
+     "pro-M-B-jl1edu-3205-s03:43973348",
+     "pro-M-B-jl1edu-3205-s03:43973352",
+     "pro-M-B-jl1edu-3205-s03:43973375",
+     "pro-M-B-jl1edu-3205-s03:43973406",
+     "pro-M-B-jl1edu-3205-s03:43973427",
+     "pro-M-B-jl1edu-3205-s03:43973429",
+     "pro-M-B-jl1edu-3205-s03:43973449",
+     "pro-M-B-jl1edu-3205-s03:43973460",
+     "pro-M-B-jl1edu-3205-s03:43973461",
+     "pro-M-B-jl1edu-3205-s03:43973471",
+     "pro-M-B-jl1edu-3205-s03:43973472",
+     "pro-M-B-jl1edu-3205-s03:43973505",
+     "pro-M-B-jl1edu-3205-s03:43973510",
+     "pro-M-B-jl1edu-3205-s03:43973514",
+     "pro-M-B-jl1edu-3205-s03:43973515",
+     "pro-M-B-jl1edu-3205-s03:43973521",
+     "pro-M-B-jl1edu-3205-s03:43973530"
+    ],
+    "sha256_of_list": "ca03ed202dc1f08b5c13a22ce08c50972f9290bdca9fc6c8237dec9d9f7b0d5d",
+    "check_at_scoring": "set(prediction groups) == this list, else the row is reported as deviating"
+   }
+  },
+  "wrong_key": {
+   "A": {
+    "seed": 20261131,
+    "n": 38,
+    "drawn_from": "acoustic.A list (draw order), default_rng(20261131).choice(arange(150), 38, replace=False)",
+    "file": {
+     "path": "work/acquire/score-M/lists/wk.A.groups.txt",
+     "n": 38,
+     "sha256": "9be6fcb062230f5ebf88277d14f053008217d4792e1f9f48a83a58bcb49b862e",
+     "order": "draw order"
+    },
+    "groups": [
+     "pro-M-jl1edu-3205-s01:43968734",
+     "pro-M-jl1edu-3205-s01:43968261",
+     "pro-M-jl1edu-3205-s03:43973265",
+     "pro-M-7l4iou-6140-s01:43975888",
+     "pro-M-jl1edu-3205-s01:43968672",
+     "pro-M-7l4iou-6140-s01:43972013",
+     "pro-M-jl1edu-3205-s01:43968596",
+     "pro-M-7l4iou-6140-s01:43977684",
+     "pro-M-7l4iou-6140-s01:43978341",
+     "pro-M-7l4iou-6140-s01:43977426",
+     "pro-M-7l4iou-6140-s01:43970518",
+     "pro-M-7l4iou-6140-s01:43971854",
+     "pro-M-7l4iou-6140-s01:43972162",
+     "pro-M-7l4iou-6140-s01:43970370",
+     "pro-M-7l4iou-6140-s01:43976035",
+     "pro-M-7l4iou-6140-s01:43970486",
+     "pro-M-7l4iou-6140-s01:43975067",
+     "pro-M-7l4iou-6140-s01:43969576",
+     "pro-M-7l4iou-6140-s01:43978181",
+     "pro-M-7l4iou-6140-s01:43975764",
+     "pro-M-7l4iou-6140-s01:43970782",
+     "pro-M-7l4iou-6140-s01:43977429",
+     "pro-M-7l4iou-6140-s01:43977935",
+     "pro-M-7l4iou-6140-s01:43976071",
+     "pro-M-7l4iou-6140-s01:43970672",
+     "pro-M-7l4iou-6140-s01:43969387",
+     "pro-M-7l4iou-6140-s01:43975824",
+     "pro-M-7l4iou-6140-s01:43970639",
+     "pro-M-7l4iou-6140-s01:43970027",
+     "pro-M-7l4iou-6140-s01:43979526",
+     "pro-M-7l4iou-6140-s01:43978382",
+     "pro-M-7l4iou-6140-s01:43970847",
+     "pro-M-7l4iou-6140-s01:43970810",
+     "pro-M-7l4iou-6140-s01:43978343",
+     "pro-M-7l4iou-6140-s01:43977330",
+     "pro-M-7l4iou-6140-s01:43975103",
+     "pro-M-7l4iou-6140-s01:43975998",
+     "pro-M-7l4iou-6140-s01:43970291"
+    ],
+    "sha256_of_list": "9be6fcb062230f5ebf88277d14f053008217d4792e1f9f48a83a58bcb49b862e"
+   },
+   "B": {
+    "seed": 20261131,
+    "n": 12,
+    "drawn_from": "acoustic.B list (draw order), default_rng(20261131).choice(arange(50), 12, replace=False)",
+    "file": {
+     "path": "work/acquire/score-M/lists/wk.B.groups.txt",
+     "n": 12,
+     "sha256": "b891f0c2390185fa5d9d616dffe05a63eb25d707c7d77ff4f4a7a218ae2f3147",
+     "order": "draw order"
+    },
+    "groups": [
+     "pro-M-B-jl1edu-3205-s01:43968079",
+     "pro-M-B-jl1edu-3205-s01:43968065",
+     "pro-M-B-jl1edu-3205-s03:43973227",
+     "pro-M-B-jl1edu-3205-s03:43973414",
+     "pro-M-B-jl1edu-3205-s03:43973210",
+     "pro-M-B-jl1edu-3205-s01:43968624",
+     "pro-M-B-7l4iou-6140-s02:43973201",
+     "pro-M-B-jl1edu-3205-s03:43973467",
+     "pro-M-B-jl1edu-3205-s03:43972967",
+     "pro-M-B-jl1edu-3205-s03:43973509",
+     "pro-M-B-jl1edu-3205-s01:43968597",
+     "pro-M-B-jl1edu-3205-s03:43973489"
+    ],
+    "sha256_of_list": "b891f0c2390185fa5d9d616dffe05a63eb25d707c7d77ff4f4a7a218ae2f3147"
+   }
+  },
+  "learned_disc_self_donor": {
+   "A": {
+    "single_group_captures": [
+     "pro-M-jl1edu-3205-s04"
+    ],
+    "groups_in_set": [
+     "pro-M-jl1edu-3205-s04:43975549"
+    ],
+    "in_wg_subsample": []
+   },
+   "B": {
+    "single_group_captures": [],
+    "groups_in_set": [],
+    "in_wg_subsample": []
+   },
+   "rule": "learned-disc donor_groups returns the group itself in a capture with a single labelled group; such a group in the wg subsample is not a control: it is reported separately and left out of the R4 reading for wg:learned-disc"
+  }
+ },
+ "chunks": {
+  "acoustic.main.A.c01": {
+   "set": "A",
+   "kind": "main",
+   "groups": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.A.c01.groups.txt",
+    "n": 10,
+    "sha256": "3129df1899c55ffecd787045cc54e9a1c3530ad77902cf23c67c8a157feaea7a"
+   },
+   "exclude": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.A.c01.exclude.txt",
+    "n": 1545,
+    "sha256": "eb9c585c4bd01aa84ae5bcf9243b640fbcef21010b5d42ee380f9678755884fc"
+   }
+  },
+  "acoustic.main.A.c02": {
+   "set": "A",
+   "kind": "main",
+   "groups": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.A.c02.groups.txt",
+    "n": 10,
+    "sha256": "c0b9e92eae900caf9ac7637faf5b5121f3a0d89a89f2e4bd6893faf18eb726b5"
+   },
+   "exclude": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.A.c02.exclude.txt",
+    "n": 1545,
+    "sha256": "441a6eaf545504e106873c592e22dd6ea2455f5159ceaeb288f98583ebef22aa"
+   }
+  },
+  "acoustic.main.A.c03": {
+   "set": "A",
+   "kind": "main",
+   "groups": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.A.c03.groups.txt",
+    "n": 10,
+    "sha256": "19f5fe0a050538c010b9cb07d948be2123cf761395beb6d439c037a7f343a7f4"
+   },
+   "exclude": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.A.c03.exclude.txt",
+    "n": 1545,
+    "sha256": "a2561da7656a77fba64af2a95e60cc6c8c7d7775b540d21a22a93f97aeee6be6"
+   }
+  },
+  "acoustic.main.A.c04": {
+   "set": "A",
+   "kind": "main",
+   "groups": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.A.c04.groups.txt",
+    "n": 10,
+    "sha256": "f929f2770b8fa9e9737edf02a8f2b913163524b7d57dc7652307e18368560c4f"
+   },
+   "exclude": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.A.c04.exclude.txt",
+    "n": 1545,
+    "sha256": "63a5e5aa1b54bca560d0ca87b5ac2fdfb11f8e43dece1302a38c8a05a4880d61"
+   }
+  },
+  "acoustic.main.A.c05": {
+   "set": "A",
+   "kind": "main",
+   "groups": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.A.c05.groups.txt",
+    "n": 10,
+    "sha256": "8c163dcfeb4cb10ae0af6fc317f2a37427864f0f7632bc77024e70831bd3d4da"
+   },
+   "exclude": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.A.c05.exclude.txt",
+    "n": 1545,
+    "sha256": "1cb8b8605ca59b04dd131e79f92fb65b47b6720b3f5b678e9bc47f9aeedb4436"
+   }
+  },
+  "acoustic.main.A.c06": {
+   "set": "A",
+   "kind": "main",
+   "groups": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.A.c06.groups.txt",
+    "n": 10,
+    "sha256": "e7f0696a8e713bc83e00fd394ccec424261267ff664e4cfef0e4f2bdb84663ce"
+   },
+   "exclude": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.A.c06.exclude.txt",
+    "n": 1545,
+    "sha256": "35662596ff0b0656c57f22982515ecd72348908d5a48a010c89130b41891c2e4"
+   }
+  },
+  "acoustic.main.A.c07": {
+   "set": "A",
+   "kind": "main",
+   "groups": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.A.c07.groups.txt",
+    "n": 10,
+    "sha256": "e2fee4a6ecd6635d6c208aa9a5944a591424c990ffb166bbd36c490174b825b1"
+   },
+   "exclude": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.A.c07.exclude.txt",
+    "n": 1545,
+    "sha256": "ccf18ccd29636d6071a256dfcdd196d96e5e34c037ccc40f65c3ff0659174507"
+   }
+  },
+  "acoustic.main.A.c08": {
+   "set": "A",
+   "kind": "main",
+   "groups": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.A.c08.groups.txt",
+    "n": 10,
+    "sha256": "c0eeaad77dbc1a13314d1ea9e3b2c8e70acaa4ecb4286ace4b5f309c3469cccb"
+   },
+   "exclude": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.A.c08.exclude.txt",
+    "n": 1545,
+    "sha256": "c44097327170dea3409cae1b2cdd3f1ba33284b8028879cb2b5f2ef47dd71a23"
+   }
+  },
+  "acoustic.main.A.c09": {
+   "set": "A",
+   "kind": "main",
+   "groups": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.A.c09.groups.txt",
+    "n": 10,
+    "sha256": "be2dde224b430b14cc12cad099fe28b4f1a34f9586ea7cfeda971cb69ed1f049"
+   },
+   "exclude": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.A.c09.exclude.txt",
+    "n": 1545,
+    "sha256": "8a639f881ccec9a63d7f46fb77b1bad0ca81241a84b3613665700f5fb1395086"
+   }
+  },
+  "acoustic.main.A.c10": {
+   "set": "A",
+   "kind": "main",
+   "groups": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.A.c10.groups.txt",
+    "n": 10,
+    "sha256": "9dc2398a27fa75369a2e4cc80f9de3da67497b5781fdbc18b370562af2bc895a"
+   },
+   "exclude": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.A.c10.exclude.txt",
+    "n": 1545,
+    "sha256": "f63f2414c4399df28f5627050ec9ec978911aa0ceb1b1d0d931710ed89508271"
+   }
+  },
+  "acoustic.main.A.c11": {
+   "set": "A",
+   "kind": "main",
+   "groups": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.A.c11.groups.txt",
+    "n": 10,
+    "sha256": "ef2f59e3f8afbc7126befdde0afe8a1506df665c41d27f20a0236435c79f2995"
+   },
+   "exclude": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.A.c11.exclude.txt",
+    "n": 1545,
+    "sha256": "95f13e882324754b92e8462b027606f62961717cc28d92de8597999b7d842287"
+   }
+  },
+  "acoustic.main.A.c12": {
+   "set": "A",
+   "kind": "main",
+   "groups": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.A.c12.groups.txt",
+    "n": 10,
+    "sha256": "16add1754f9f4804e6221b16d8bbcdccaa28c194d2eec2613ad0ff79d628891c"
+   },
+   "exclude": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.A.c12.exclude.txt",
+    "n": 1545,
+    "sha256": "042ea6b5ed0cf208eb01ce8432e7ae3d84204e83b3bfdd2d7e473bba3727de6b"
+   }
+  },
+  "acoustic.main.A.c13": {
+   "set": "A",
+   "kind": "main",
+   "groups": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.A.c13.groups.txt",
+    "n": 10,
+    "sha256": "6fd191634c45e2556974a7fc95aa1b2bb38a2eda2833bc60dcec4121fd3fe4a0"
+   },
+   "exclude": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.A.c13.exclude.txt",
+    "n": 1545,
+    "sha256": "e3cb4a3b261dacf0924ba28ff883d4f7104927e17170eeae66dca598198bef99"
+   }
+  },
+  "acoustic.main.A.c14": {
+   "set": "A",
+   "kind": "main",
+   "groups": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.A.c14.groups.txt",
+    "n": 10,
+    "sha256": "d077eb86c13f46754e34cbe54f09ce3ec9347e920a340aa9ebb33d36d28c742e"
+   },
+   "exclude": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.A.c14.exclude.txt",
+    "n": 1545,
+    "sha256": "525d2e0a1b61322a1f6e4a6d86882c7af07034f755514641b19d39830323a762"
+   }
+  },
+  "acoustic.main.A.c15": {
+   "set": "A",
+   "kind": "main",
+   "groups": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.A.c15.groups.txt",
+    "n": 10,
+    "sha256": "3c6646f0bab0ad1d612a96f813ab9d1f667365c42ad951163b51aec86b1a0173"
+   },
+   "exclude": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.A.c15.exclude.txt",
+    "n": 1545,
+    "sha256": "568e8797d1b0d3344dee7ab6d307e01d85ebde184f6162afbc82c33f68be253a"
+   }
+  },
+  "acoustic.main.B.c01": {
+   "set": "B",
+   "kind": "main",
+   "groups": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.B.c01.groups.txt",
+    "n": 10,
+    "sha256": "ea199c2e9e44a6817885fead53d593363741c6237377a0ca4f40202640ac3baa"
+   },
+   "exclude": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.B.c01.exclude.txt",
+    "n": 252,
+    "sha256": "5e5d7b0f64d36cb03077ca36f7c56f955291aa050a2a65b8a1a0aa0e1a2da964"
+   }
+  },
+  "acoustic.main.B.c02": {
+   "set": "B",
+   "kind": "main",
+   "groups": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.B.c02.groups.txt",
+    "n": 10,
+    "sha256": "8beaa7436c26f8ad8992ebc5629befa668970a663bcbdfcf5b470e31d7039c3a"
+   },
+   "exclude": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.B.c02.exclude.txt",
+    "n": 252,
+    "sha256": "2ebfc5207a799555e5b406c0b880e64b4c6f56df9b679b3bdaefef8b61187775"
+   }
+  },
+  "acoustic.main.B.c03": {
+   "set": "B",
+   "kind": "main",
+   "groups": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.B.c03.groups.txt",
+    "n": 10,
+    "sha256": "e5f21d78f290ebf1c08c162f6002e88a0453bf1fbef802ddae95cab036759b35"
+   },
+   "exclude": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.B.c03.exclude.txt",
+    "n": 252,
+    "sha256": "9944e9fdf95540b5c57d09be5acd18d4bfdba95c5e953673098368e8deed955a"
+   }
+  },
+  "acoustic.main.B.c04": {
+   "set": "B",
+   "kind": "main",
+   "groups": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.B.c04.groups.txt",
+    "n": 10,
+    "sha256": "7765bce75fbee55dca62db112b922085cefb7afea77feabbff2036081870078c"
+   },
+   "exclude": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.B.c04.exclude.txt",
+    "n": 252,
+    "sha256": "c96661b0ba02b7cac4ac9b16e9ad03bf3b6d67af4a5d85f07a5800d95ace281f"
+   }
+  },
+  "acoustic.main.B.c05": {
+   "set": "B",
+   "kind": "main",
+   "groups": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.B.c05.groups.txt",
+    "n": 10,
+    "sha256": "dd6f9ce3170a4c279513060624296b493c899bffeaa4589c8f8c7fc34ecead24"
+   },
+   "exclude": {
+    "path": "work/acquire/score-M/chunks/acoustic.main.B.c05.exclude.txt",
+    "n": 252,
+    "sha256": "48c9a3b74a755a84aa508cc8d2dcd4282505649fde0d140c7fc79bfeb042c12c"
+   }
+  },
+  "acoustic.wk.A.c01": {
+   "set": "A",
+   "kind": "wk",
+   "groups": {
+    "path": "work/acquire/score-M/chunks/acoustic.wk.A.c01.groups.txt",
+    "n": 10,
+    "sha256": "e06822abf35d691e96e4821ef7078b112ed98abe5f27f25c8af28714acebb5ec"
+   },
+   "exclude": {
+    "path": "work/acquire/score-M/chunks/acoustic.wk.A.c01.exclude.txt",
+    "n": 1545,
+    "sha256": "ef4d0ff51a46827bd0505ca1d9c923c63878b6da9ee58c1225c6872c345e9391"
+   }
+  },
+  "acoustic.wk.A.c02": {
+   "set": "A",
+   "kind": "wk",
+   "groups": {
+    "path": "work/acquire/score-M/chunks/acoustic.wk.A.c02.groups.txt",
+    "n": 10,
+    "sha256": "fa07069fef114056c0930ec523285c57733882887ee97b4b48dbe0ab23e20ce6"
+   },
+   "exclude": {
+    "path": "work/acquire/score-M/chunks/acoustic.wk.A.c02.exclude.txt",
+    "n": 1545,
+    "sha256": "7df22d442585663f92d948faae8208aa64b09393e70cc61402cc201578694b50"
+   }
+  },
+  "acoustic.wk.A.c03": {
+   "set": "A",
+   "kind": "wk",
+   "groups": {
+    "path": "work/acquire/score-M/chunks/acoustic.wk.A.c03.groups.txt",
+    "n": 9,
+    "sha256": "c05294e1ede22b51bd4d1f362549b611a4ca32e608fd58c50588bb84eac153e2"
+   },
+   "exclude": {
+    "path": "work/acquire/score-M/chunks/acoustic.wk.A.c03.exclude.txt",
+    "n": 1546,
+    "sha256": "5005da840d1fb408fc4074a8361b87be7af5f9a62d554e9564166e6d7c002369"
+   }
+  },
+  "acoustic.wk.A.c04": {
+   "set": "A",
+   "kind": "wk",
+   "groups": {
+    "path": "work/acquire/score-M/chunks/acoustic.wk.A.c04.groups.txt",
+    "n": 9,
+    "sha256": "2bba678ec457a0c878e7b121d22408dcc430649b2764ccaab326773f0d78bcdb"
+   },
+   "exclude": {
+    "path": "work/acquire/score-M/chunks/acoustic.wk.A.c04.exclude.txt",
+    "n": 1546,
+    "sha256": "380548b5bcc3d8cfc2ed3bf9556675d564ad837a7a9b0daa0c45f80c3b1e7027"
+   }
+  },
+  "acoustic.wk.B.c01": {
+   "set": "B",
+   "kind": "wk",
+   "groups": {
+    "path": "work/acquire/score-M/chunks/acoustic.wk.B.c01.groups.txt",
+    "n": 6,
+    "sha256": "e99e5fd5de30c3a8012081b1deb0e16d8e223c363c359a95c71a07f83af113af"
+   },
+   "exclude": {
+    "path": "work/acquire/score-M/chunks/acoustic.wk.B.c01.exclude.txt",
+    "n": 256,
+    "sha256": "960795b2732571f4f857d285e5d1eb77f877a72fe1a9c88002d8a9e7e9d27edf"
+   }
+  },
+  "acoustic.wk.B.c02": {
+   "set": "B",
+   "kind": "wk",
+   "groups": {
+    "path": "work/acquire/score-M/chunks/acoustic.wk.B.c02.groups.txt",
+    "n": 6,
+    "sha256": "23c7eb0e9ea64cfdaeea90c7abe69db22a0c0fbbb98aecaee206944e107e09b2"
+   },
+   "exclude": {
+    "path": "work/acquire/score-M/chunks/acoustic.wk.B.c02.exclude.txt",
+    "n": 256,
+    "sha256": "999c335730b20a265b726afbeb8b6ace14b40facafa5dbf29ed2d6ae22613358"
+   }
+  }
+ },
+ "controls": {
+  "builtin": "rule-prior wrong-group on all labelled groups; params and learned-disc wrong-group on the wg lists; acoustic wrong-key on the wk lists",
+  "derangement": {
+   "rule": "stage-S derange(): within each capture (sorted), single-cycle derangement of the labelled groups by np.random.default_rng(20261128).permutation; captures with one group are skipped (their items carry no prediction: missing = uniform, never called)",
+   "rows": "derange:ModePrior, derange:rule-prior, derange:params, derange:learned-disc (universe: all labelled groups of the set) and derange:acoustic (universe: the acoustic groups with predictions)",
+   "donor_maps": {
+    "full.A": {
+     "path": "work/acquire/score-M/derange/donor.full.A.json",
+     "sha256": "b90089f8820ad6123ad727e9957a8cce86ef7ea38401771a012613c03f7e2370",
+     "deranged": 1554,
+     "skipped": [
+      "pro-M-jl1edu-3205-s04:43975549"
+     ]
+    },
+    "acoustic.A": {
+     "path": "work/acquire/score-M/derange/donor.acoustic.A.json",
+     "sha256": "2062a757014329c8e3c77ef456bc425a7ea24b6074f90bc297e186f80fe6c1f6",
+     "deranged": 149,
+     "skipped": [
+      "pro-M-jl1edu-3205-s02:43971373"
+     ]
+    },
+    "full.B": {
+     "path": "work/acquire/score-M/derange/donor.full.B.json",
+     "sha256": "01d6a7ef7a793fe79897e50c170a96e4eddce88b4828a12841ad147a8c4d1ecc",
+     "deranged": 262,
+     "skipped": []
+    },
+    "acoustic.B": {
+     "path": "work/acquire/score-M/derange/donor.acoustic.B.json",
+     "sha256": "7871ae1ad255cfdd27532c8ef37a3f47ad089c42b356e6a8bf4f0f0d9e239790",
+     "deranged": 50,
+     "skipped": []
+    }
+   },
+   "check_at_scoring": "truth target.any(1), capture and group_id arrays must equal the inputs ones used here; donor maps are recomputed by the scorer and must equal these files (acoustic: recomputed on its completed groups if a deadline cut it)"
+  }
+ },
+ "schedule": {
+  "workers": 3,
+  "decoder_jobs_per_method_process": 2,
+  "nice": 5,
+  "queue_rule": "one global ordered queue; each worker claims the next unclaimed job (atomic mkdir claim in work/acquire/score-M/claims/); priority 1 (main rows) is entirely before priority 2 (controls)",
+  "queue": [
+   "rule-prior.main.A",
+   "rule-prior.main.B",
+   "params.main.A",
+   "learned-disc.main.A",
+   "params.main.B",
+   "learned-disc.main.B",
+   "acoustic.main.A.c01",
+   "acoustic.main.A.c02",
+   "acoustic.main.A.c03",
+   "acoustic.main.B.c01",
+   "acoustic.main.A.c04",
+   "acoustic.main.A.c05",
+   "acoustic.main.A.c06",
+   "acoustic.main.B.c02",
+   "acoustic.main.A.c07",
+   "acoustic.main.A.c08",
+   "acoustic.main.A.c09",
+   "acoustic.main.B.c03",
+   "acoustic.main.A.c10",
+   "acoustic.main.A.c11",
+   "acoustic.main.A.c12",
+   "acoustic.main.B.c04",
+   "acoustic.main.A.c13",
+   "acoustic.main.A.c14",
+   "acoustic.main.A.c15",
+   "acoustic.main.B.c05",
+   "rule-prior.wg.A",
+   "rule-prior.wg.B",
+   "params.wg.A",
+   "learned-disc.wg.A",
+   "params.wg.B",
+   "learned-disc.wg.B",
+   "acoustic.wk.A.c01",
+   "acoustic.wk.B.c01",
+   "acoustic.wk.A.c02",
+   "acoustic.wk.A.c03",
+   "acoustic.wk.B.c02",
+   "acoustic.wk.A.c04"
+  ],
+  "jobs": [
+   {
+    "id": "rule-prior.main.A",
+    "priority": 1,
+    "method": "rule-prior",
+    "set": "A",
+    "kind": "main",
+    "groups": 1555,
+    "est_s_stage_S_rate": 64,
+    "cmd": "nice -n 5 python3 scripts/mask_method_rule_prior.py --inputs work/acquire/label-M/A/pro-M-A.T1.inputs.npz --out work/acquire/score-M/rule-prior/pro-M-A.T1.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/rule-prior/pro-M-A.T1.pred.npz"
+    ],
+    "note": ""
+   },
+   {
+    "id": "rule-prior.main.B",
+    "priority": 1,
+    "method": "rule-prior",
+    "set": "B",
+    "kind": "main",
+    "groups": 262,
+    "est_s_stage_S_rate": 36,
+    "cmd": "nice -n 5 python3 scripts/mask_method_rule_prior.py --inputs work/acquire/label-M/B/pro-M-B.T1.inputs.npz --out work/acquire/score-M/rule-prior/pro-M-B.T1.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/rule-prior/pro-M-B.T1.pred.npz"
+    ],
+    "note": ""
+   },
+   {
+    "id": "params.main.A",
+    "priority": 1,
+    "method": "params",
+    "set": "A",
+    "kind": "main",
+    "groups": 1555,
+    "est_s_stage_S_rate": 14255,
+    "cmd": "nice -n 5 python3 scripts/mask_method_params.py --inputs work/acquire/label-M/A/pro-M-A.T1.inputs.npz --jobs 2 --out work/acquire/score-M/params/pro-M-A.T1.pred.npz --features work/acquire/score-M/params/pro-M-A.T1.feat.npz",
+    "outputs": [
+     "work/acquire/score-M/params/pro-M-A.T1.pred.npz",
+     "work/acquire/score-M/params/pro-M-A.T1.feat.npz"
+    ],
+    "note": "single process over all labelled groups, exactly as stage S (no --exclude/--groups)"
+   },
+   {
+    "id": "learned-disc.main.A",
+    "priority": 1,
+    "method": "learned-disc",
+    "set": "A",
+    "kind": "main",
+    "groups": 1555,
+    "est_s_stage_S_rate": 10786,
+    "cmd": "nice -n 5 python3 scripts/mask_method_learned_disc.py --inputs work/acquire/label-M/A/pro-M-A.T1.inputs.npz --jobs 2 --model work/methods/learned-disc/model.npz --features work/acquire/score-M/learned-disc/pro-M-A.T1.feat.npz --out work/acquire/score-M/learned-disc/pro-M-A.T1.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/learned-disc/pro-M-A.T1.pred.npz",
+     "work/acquire/score-M/learned-disc/pro-M-A.T1.feat.npz"
+    ],
+    "note": "full variant; model.npz = models/full_final.npz; every pro-M capture is outside the training units, so apply_model uses the 'all' sub-model, as in stage S"
+   },
+   {
+    "id": "params.main.B",
+    "priority": 1,
+    "method": "params",
+    "set": "B",
+    "kind": "main",
+    "groups": 262,
+    "est_s_stage_S_rate": 2402,
+    "cmd": "nice -n 5 python3 scripts/mask_method_params.py --inputs work/acquire/label-M/B/pro-M-B.T1.inputs.npz --jobs 2 --out work/acquire/score-M/params/pro-M-B.T1.pred.npz --features work/acquire/score-M/params/pro-M-B.T1.feat.npz",
+    "outputs": [
+     "work/acquire/score-M/params/pro-M-B.T1.pred.npz",
+     "work/acquire/score-M/params/pro-M-B.T1.feat.npz"
+    ],
+    "note": "single process over all labelled groups, exactly as stage S (no --exclude/--groups)"
+   },
+   {
+    "id": "learned-disc.main.B",
+    "priority": 1,
+    "method": "learned-disc",
+    "set": "B",
+    "kind": "main",
+    "groups": 262,
+    "est_s_stage_S_rate": 1817,
+    "cmd": "nice -n 5 python3 scripts/mask_method_learned_disc.py --inputs work/acquire/label-M/B/pro-M-B.T1.inputs.npz --jobs 2 --model work/methods/learned-disc/model.npz --features work/acquire/score-M/learned-disc/pro-M-B.T1.feat.npz --out work/acquire/score-M/learned-disc/pro-M-B.T1.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/learned-disc/pro-M-B.T1.pred.npz",
+     "work/acquire/score-M/learned-disc/pro-M-B.T1.feat.npz"
+    ],
+    "note": "full variant; model.npz = models/full_final.npz; every pro-M capture is outside the training units, so apply_model uses the 'all' sub-model, as in stage S"
+   },
+   {
+    "id": "acoustic.main.A.c01",
+    "priority": 1,
+    "method": "acoustic",
+    "set": "A",
+    "kind": "main",
+    "groups": 10,
+    "est_s_stage_S_rate": 315,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/acquire/label-M/A/pro-M-A.T1.inputs.npz --jobs 2 --exclude work/acquire/score-M/chunks/acoustic.main.A.c01.exclude.txt --out work/acquire/score-M/acoustic/pro-M-A.T1.c01.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/acoustic/pro-M-A.T1.c01.pred.npz"
+    ],
+    "note": ""
+   },
+   {
+    "id": "acoustic.main.A.c02",
+    "priority": 1,
+    "method": "acoustic",
+    "set": "A",
+    "kind": "main",
+    "groups": 10,
+    "est_s_stage_S_rate": 315,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/acquire/label-M/A/pro-M-A.T1.inputs.npz --jobs 2 --exclude work/acquire/score-M/chunks/acoustic.main.A.c02.exclude.txt --out work/acquire/score-M/acoustic/pro-M-A.T1.c02.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/acoustic/pro-M-A.T1.c02.pred.npz"
+    ],
+    "note": ""
+   },
+   {
+    "id": "acoustic.main.A.c03",
+    "priority": 1,
+    "method": "acoustic",
+    "set": "A",
+    "kind": "main",
+    "groups": 10,
+    "est_s_stage_S_rate": 315,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/acquire/label-M/A/pro-M-A.T1.inputs.npz --jobs 2 --exclude work/acquire/score-M/chunks/acoustic.main.A.c03.exclude.txt --out work/acquire/score-M/acoustic/pro-M-A.T1.c03.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/acoustic/pro-M-A.T1.c03.pred.npz"
+    ],
+    "note": ""
+   },
+   {
+    "id": "acoustic.main.B.c01",
+    "priority": 1,
+    "method": "acoustic",
+    "set": "B",
+    "kind": "main",
+    "groups": 10,
+    "est_s_stage_S_rate": 315,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/acquire/label-M/B/pro-M-B.T1.inputs.npz --jobs 2 --exclude work/acquire/score-M/chunks/acoustic.main.B.c01.exclude.txt --out work/acquire/score-M/acoustic/pro-M-B.T1.c01.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/acoustic/pro-M-B.T1.c01.pred.npz"
+    ],
+    "note": ""
+   },
+   {
+    "id": "acoustic.main.A.c04",
+    "priority": 1,
+    "method": "acoustic",
+    "set": "A",
+    "kind": "main",
+    "groups": 10,
+    "est_s_stage_S_rate": 315,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/acquire/label-M/A/pro-M-A.T1.inputs.npz --jobs 2 --exclude work/acquire/score-M/chunks/acoustic.main.A.c04.exclude.txt --out work/acquire/score-M/acoustic/pro-M-A.T1.c04.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/acoustic/pro-M-A.T1.c04.pred.npz"
+    ],
+    "note": ""
+   },
+   {
+    "id": "acoustic.main.A.c05",
+    "priority": 1,
+    "method": "acoustic",
+    "set": "A",
+    "kind": "main",
+    "groups": 10,
+    "est_s_stage_S_rate": 315,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/acquire/label-M/A/pro-M-A.T1.inputs.npz --jobs 2 --exclude work/acquire/score-M/chunks/acoustic.main.A.c05.exclude.txt --out work/acquire/score-M/acoustic/pro-M-A.T1.c05.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/acoustic/pro-M-A.T1.c05.pred.npz"
+    ],
+    "note": ""
+   },
+   {
+    "id": "acoustic.main.A.c06",
+    "priority": 1,
+    "method": "acoustic",
+    "set": "A",
+    "kind": "main",
+    "groups": 10,
+    "est_s_stage_S_rate": 315,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/acquire/label-M/A/pro-M-A.T1.inputs.npz --jobs 2 --exclude work/acquire/score-M/chunks/acoustic.main.A.c06.exclude.txt --out work/acquire/score-M/acoustic/pro-M-A.T1.c06.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/acoustic/pro-M-A.T1.c06.pred.npz"
+    ],
+    "note": ""
+   },
+   {
+    "id": "acoustic.main.B.c02",
+    "priority": 1,
+    "method": "acoustic",
+    "set": "B",
+    "kind": "main",
+    "groups": 10,
+    "est_s_stage_S_rate": 315,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/acquire/label-M/B/pro-M-B.T1.inputs.npz --jobs 2 --exclude work/acquire/score-M/chunks/acoustic.main.B.c02.exclude.txt --out work/acquire/score-M/acoustic/pro-M-B.T1.c02.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/acoustic/pro-M-B.T1.c02.pred.npz"
+    ],
+    "note": ""
+   },
+   {
+    "id": "acoustic.main.A.c07",
+    "priority": 1,
+    "method": "acoustic",
+    "set": "A",
+    "kind": "main",
+    "groups": 10,
+    "est_s_stage_S_rate": 315,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/acquire/label-M/A/pro-M-A.T1.inputs.npz --jobs 2 --exclude work/acquire/score-M/chunks/acoustic.main.A.c07.exclude.txt --out work/acquire/score-M/acoustic/pro-M-A.T1.c07.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/acoustic/pro-M-A.T1.c07.pred.npz"
+    ],
+    "note": ""
+   },
+   {
+    "id": "acoustic.main.A.c08",
+    "priority": 1,
+    "method": "acoustic",
+    "set": "A",
+    "kind": "main",
+    "groups": 10,
+    "est_s_stage_S_rate": 315,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/acquire/label-M/A/pro-M-A.T1.inputs.npz --jobs 2 --exclude work/acquire/score-M/chunks/acoustic.main.A.c08.exclude.txt --out work/acquire/score-M/acoustic/pro-M-A.T1.c08.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/acoustic/pro-M-A.T1.c08.pred.npz"
+    ],
+    "note": ""
+   },
+   {
+    "id": "acoustic.main.A.c09",
+    "priority": 1,
+    "method": "acoustic",
+    "set": "A",
+    "kind": "main",
+    "groups": 10,
+    "est_s_stage_S_rate": 315,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/acquire/label-M/A/pro-M-A.T1.inputs.npz --jobs 2 --exclude work/acquire/score-M/chunks/acoustic.main.A.c09.exclude.txt --out work/acquire/score-M/acoustic/pro-M-A.T1.c09.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/acoustic/pro-M-A.T1.c09.pred.npz"
+    ],
+    "note": ""
+   },
+   {
+    "id": "acoustic.main.B.c03",
+    "priority": 1,
+    "method": "acoustic",
+    "set": "B",
+    "kind": "main",
+    "groups": 10,
+    "est_s_stage_S_rate": 315,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/acquire/label-M/B/pro-M-B.T1.inputs.npz --jobs 2 --exclude work/acquire/score-M/chunks/acoustic.main.B.c03.exclude.txt --out work/acquire/score-M/acoustic/pro-M-B.T1.c03.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/acoustic/pro-M-B.T1.c03.pred.npz"
+    ],
+    "note": ""
+   },
+   {
+    "id": "acoustic.main.A.c10",
+    "priority": 1,
+    "method": "acoustic",
+    "set": "A",
+    "kind": "main",
+    "groups": 10,
+    "est_s_stage_S_rate": 315,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/acquire/label-M/A/pro-M-A.T1.inputs.npz --jobs 2 --exclude work/acquire/score-M/chunks/acoustic.main.A.c10.exclude.txt --out work/acquire/score-M/acoustic/pro-M-A.T1.c10.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/acoustic/pro-M-A.T1.c10.pred.npz"
+    ],
+    "note": ""
+   },
+   {
+    "id": "acoustic.main.A.c11",
+    "priority": 1,
+    "method": "acoustic",
+    "set": "A",
+    "kind": "main",
+    "groups": 10,
+    "est_s_stage_S_rate": 315,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/acquire/label-M/A/pro-M-A.T1.inputs.npz --jobs 2 --exclude work/acquire/score-M/chunks/acoustic.main.A.c11.exclude.txt --out work/acquire/score-M/acoustic/pro-M-A.T1.c11.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/acoustic/pro-M-A.T1.c11.pred.npz"
+    ],
+    "note": ""
+   },
+   {
+    "id": "acoustic.main.A.c12",
+    "priority": 1,
+    "method": "acoustic",
+    "set": "A",
+    "kind": "main",
+    "groups": 10,
+    "est_s_stage_S_rate": 315,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/acquire/label-M/A/pro-M-A.T1.inputs.npz --jobs 2 --exclude work/acquire/score-M/chunks/acoustic.main.A.c12.exclude.txt --out work/acquire/score-M/acoustic/pro-M-A.T1.c12.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/acoustic/pro-M-A.T1.c12.pred.npz"
+    ],
+    "note": ""
+   },
+   {
+    "id": "acoustic.main.B.c04",
+    "priority": 1,
+    "method": "acoustic",
+    "set": "B",
+    "kind": "main",
+    "groups": 10,
+    "est_s_stage_S_rate": 315,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/acquire/label-M/B/pro-M-B.T1.inputs.npz --jobs 2 --exclude work/acquire/score-M/chunks/acoustic.main.B.c04.exclude.txt --out work/acquire/score-M/acoustic/pro-M-B.T1.c04.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/acoustic/pro-M-B.T1.c04.pred.npz"
+    ],
+    "note": ""
+   },
+   {
+    "id": "acoustic.main.A.c13",
+    "priority": 1,
+    "method": "acoustic",
+    "set": "A",
+    "kind": "main",
+    "groups": 10,
+    "est_s_stage_S_rate": 315,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/acquire/label-M/A/pro-M-A.T1.inputs.npz --jobs 2 --exclude work/acquire/score-M/chunks/acoustic.main.A.c13.exclude.txt --out work/acquire/score-M/acoustic/pro-M-A.T1.c13.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/acoustic/pro-M-A.T1.c13.pred.npz"
+    ],
+    "note": ""
+   },
+   {
+    "id": "acoustic.main.A.c14",
+    "priority": 1,
+    "method": "acoustic",
+    "set": "A",
+    "kind": "main",
+    "groups": 10,
+    "est_s_stage_S_rate": 315,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/acquire/label-M/A/pro-M-A.T1.inputs.npz --jobs 2 --exclude work/acquire/score-M/chunks/acoustic.main.A.c14.exclude.txt --out work/acquire/score-M/acoustic/pro-M-A.T1.c14.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/acoustic/pro-M-A.T1.c14.pred.npz"
+    ],
+    "note": ""
+   },
+   {
+    "id": "acoustic.main.A.c15",
+    "priority": 1,
+    "method": "acoustic",
+    "set": "A",
+    "kind": "main",
+    "groups": 10,
+    "est_s_stage_S_rate": 315,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/acquire/label-M/A/pro-M-A.T1.inputs.npz --jobs 2 --exclude work/acquire/score-M/chunks/acoustic.main.A.c15.exclude.txt --out work/acquire/score-M/acoustic/pro-M-A.T1.c15.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/acoustic/pro-M-A.T1.c15.pred.npz"
+    ],
+    "note": ""
+   },
+   {
+    "id": "acoustic.main.B.c05",
+    "priority": 1,
+    "method": "acoustic",
+    "set": "B",
+    "kind": "main",
+    "groups": 10,
+    "est_s_stage_S_rate": 315,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/acquire/label-M/B/pro-M-B.T1.inputs.npz --jobs 2 --exclude work/acquire/score-M/chunks/acoustic.main.B.c05.exclude.txt --out work/acquire/score-M/acoustic/pro-M-B.T1.c05.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/acoustic/pro-M-B.T1.c05.pred.npz"
+    ],
+    "note": ""
+   },
+   {
+    "id": "rule-prior.wg.A",
+    "priority": 2,
+    "method": "rule-prior",
+    "set": "A",
+    "kind": "control-builtin",
+    "groups": 1555,
+    "est_s_stage_S_rate": 64,
+    "cmd": "nice -n 5 python3 scripts/mask_method_rule_prior.py --inputs work/acquire/label-M/A/pro-M-A.T1.inputs.npz --control wrong-group --out work/acquire/score-M/rule-prior/pro-M-A.T1.wrong-group.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/rule-prior/pro-M-A.T1.wrong-group.pred.npz"
+    ],
+    "note": "all labelled groups"
+   },
+   {
+    "id": "rule-prior.wg.B",
+    "priority": 2,
+    "method": "rule-prior",
+    "set": "B",
+    "kind": "control-builtin",
+    "groups": 262,
+    "est_s_stage_S_rate": 36,
+    "cmd": "nice -n 5 python3 scripts/mask_method_rule_prior.py --inputs work/acquire/label-M/B/pro-M-B.T1.inputs.npz --control wrong-group --out work/acquire/score-M/rule-prior/pro-M-B.T1.wrong-group.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/rule-prior/pro-M-B.T1.wrong-group.pred.npz"
+    ],
+    "note": "all labelled groups"
+   },
+   {
+    "id": "params.wg.A",
+    "priority": 2,
+    "method": "params",
+    "set": "A",
+    "kind": "control-builtin",
+    "groups": 300,
+    "est_s_stage_S_rate": 2556,
+    "cmd": "nice -n 5 python3 scripts/mask_method_params.py --inputs work/acquire/label-M/A/pro-M-A.T1.inputs.npz --jobs 2 --groups 300 --seed 20261130 --control wrong-group --out work/acquire/score-M/params/pro-M-A.T1.wrong-group.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/params/pro-M-A.T1.wrong-group.pred.npz"
+    ],
+    "note": "subsample = lists/wg.A.groups.txt; donor = the group half the selected list away (built-in)"
+   },
+   {
+    "id": "learned-disc.wg.A",
+    "priority": 2,
+    "method": "learned-disc",
+    "set": "A",
+    "kind": "control-builtin",
+    "groups": 300,
+    "est_s_stage_S_rate": 2057,
+    "cmd": "nice -n 5 python3 scripts/mask_method_learned_disc.py --inputs work/acquire/label-M/A/pro-M-A.T1.inputs.npz --jobs 2 --model work/methods/learned-disc/model.npz --groups 300 --seed 20261130 --control wrong-group --features work/acquire/score-M/learned-disc/pro-M-A.T1.wrong-group.feat.npz --out work/acquire/score-M/learned-disc/pro-M-A.T1.wrong-group.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/learned-disc/pro-M-A.T1.wrong-group.pred.npz",
+     "work/acquire/score-M/learned-disc/pro-M-A.T1.wrong-group.feat.npz"
+    ],
+    "note": "subsample = lists/wg.A.groups.txt; donor = same-capture group half the capture list away (built-in, computed over ALL labelled groups, so subsampling does not change it)"
+   },
+   {
+    "id": "params.wg.B",
+    "priority": 2,
+    "method": "params",
+    "set": "B",
+    "kind": "control-builtin",
+    "groups": 100,
+    "est_s_stage_S_rate": 852,
+    "cmd": "nice -n 5 python3 scripts/mask_method_params.py --inputs work/acquire/label-M/B/pro-M-B.T1.inputs.npz --jobs 2 --groups 100 --seed 20261130 --control wrong-group --out work/acquire/score-M/params/pro-M-B.T1.wrong-group.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/params/pro-M-B.T1.wrong-group.pred.npz"
+    ],
+    "note": "subsample = lists/wg.B.groups.txt; donor = the group half the selected list away (built-in)"
+   },
+   {
+    "id": "learned-disc.wg.B",
+    "priority": 2,
+    "method": "learned-disc",
+    "set": "B",
+    "kind": "control-builtin",
+    "groups": 100,
+    "est_s_stage_S_rate": 686,
+    "cmd": "nice -n 5 python3 scripts/mask_method_learned_disc.py --inputs work/acquire/label-M/B/pro-M-B.T1.inputs.npz --jobs 2 --model work/methods/learned-disc/model.npz --groups 100 --seed 20261130 --control wrong-group --features work/acquire/score-M/learned-disc/pro-M-B.T1.wrong-group.feat.npz --out work/acquire/score-M/learned-disc/pro-M-B.T1.wrong-group.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/learned-disc/pro-M-B.T1.wrong-group.pred.npz",
+     "work/acquire/score-M/learned-disc/pro-M-B.T1.wrong-group.feat.npz"
+    ],
+    "note": "subsample = lists/wg.B.groups.txt; donor = same-capture group half the capture list away (built-in, computed over ALL labelled groups, so subsampling does not change it)"
+   },
+   {
+    "id": "acoustic.wk.A.c01",
+    "priority": 2,
+    "method": "acoustic",
+    "set": "A",
+    "kind": "control-builtin",
+    "groups": 10,
+    "est_s_stage_S_rate": 284,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/acquire/label-M/A/pro-M-A.T1.inputs.npz --jobs 2 --control wrong-key --exclude work/acquire/score-M/chunks/acoustic.wk.A.c01.exclude.txt --out work/acquire/score-M/acoustic/pro-M-A.T1.wrong-key.c01.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/acoustic/pro-M-A.T1.wrong-key.c01.pred.npz"
+    ],
+    "note": "donor = np.roll over ALL target groups, computed before --exclude (built-in)"
+   },
+   {
+    "id": "acoustic.wk.B.c01",
+    "priority": 2,
+    "method": "acoustic",
+    "set": "B",
+    "kind": "control-builtin",
+    "groups": 6,
+    "est_s_stage_S_rate": 170,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/acquire/label-M/B/pro-M-B.T1.inputs.npz --jobs 2 --control wrong-key --exclude work/acquire/score-M/chunks/acoustic.wk.B.c01.exclude.txt --out work/acquire/score-M/acoustic/pro-M-B.T1.wrong-key.c01.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/acoustic/pro-M-B.T1.wrong-key.c01.pred.npz"
+    ],
+    "note": "donor = np.roll over ALL target groups, computed before --exclude (built-in)"
+   },
+   {
+    "id": "acoustic.wk.A.c02",
+    "priority": 2,
+    "method": "acoustic",
+    "set": "A",
+    "kind": "control-builtin",
+    "groups": 10,
+    "est_s_stage_S_rate": 284,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/acquire/label-M/A/pro-M-A.T1.inputs.npz --jobs 2 --control wrong-key --exclude work/acquire/score-M/chunks/acoustic.wk.A.c02.exclude.txt --out work/acquire/score-M/acoustic/pro-M-A.T1.wrong-key.c02.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/acoustic/pro-M-A.T1.wrong-key.c02.pred.npz"
+    ],
+    "note": "donor = np.roll over ALL target groups, computed before --exclude (built-in)"
+   },
+   {
+    "id": "acoustic.wk.A.c03",
+    "priority": 2,
+    "method": "acoustic",
+    "set": "A",
+    "kind": "control-builtin",
+    "groups": 9,
+    "est_s_stage_S_rate": 255,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/acquire/label-M/A/pro-M-A.T1.inputs.npz --jobs 2 --control wrong-key --exclude work/acquire/score-M/chunks/acoustic.wk.A.c03.exclude.txt --out work/acquire/score-M/acoustic/pro-M-A.T1.wrong-key.c03.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/acoustic/pro-M-A.T1.wrong-key.c03.pred.npz"
+    ],
+    "note": "donor = np.roll over ALL target groups, computed before --exclude (built-in)"
+   },
+   {
+    "id": "acoustic.wk.B.c02",
+    "priority": 2,
+    "method": "acoustic",
+    "set": "B",
+    "kind": "control-builtin",
+    "groups": 6,
+    "est_s_stage_S_rate": 170,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/acquire/label-M/B/pro-M-B.T1.inputs.npz --jobs 2 --control wrong-key --exclude work/acquire/score-M/chunks/acoustic.wk.B.c02.exclude.txt --out work/acquire/score-M/acoustic/pro-M-B.T1.wrong-key.c02.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/acoustic/pro-M-B.T1.wrong-key.c02.pred.npz"
+    ],
+    "note": "donor = np.roll over ALL target groups, computed before --exclude (built-in)"
+   },
+   {
+    "id": "acoustic.wk.A.c04",
+    "priority": 2,
+    "method": "acoustic",
+    "set": "A",
+    "kind": "control-builtin",
+    "groups": 9,
+    "est_s_stage_S_rate": 255,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/acquire/label-M/A/pro-M-A.T1.inputs.npz --jobs 2 --control wrong-key --exclude work/acquire/score-M/chunks/acoustic.wk.A.c04.exclude.txt --out work/acquire/score-M/acoustic/pro-M-A.T1.wrong-key.c04.pred.npz",
+    "outputs": [
+     "work/acquire/score-M/acoustic/pro-M-A.T1.wrong-key.c04.pred.npz"
+    ],
+    "note": "donor = np.roll over ALL target groups, computed before --exclude (built-in)"
+   }
+  ],
+  "measured_stage_S_rates_s_per_group": {
+   "rule_prior": 0.022,
+   "params": 9.167,
+   "ld": 6.936,
+   "acoustic": 31.508,
+   "params_wg": 8.521,
+   "ld_wg": 6.857,
+   "acoustic_wk": 28.367
+  },
+  "estimate_note": "est_s_stage_S_rate uses the stage-S measured rates (2 concurrent method processes on 4 cores). With 3 concurrent processes (6 decoder workers on 4 cores) a contention factor of about 1.5 is expected.",
+  "projection_from_02:00Z": [
+   {
+    "contention_factor": 1.0,
+    "makespan_h": 4.04,
+    "projected_end": "2026-11-29T06:02:34Z"
+   },
+   {
+    "contention_factor": 1.5,
+    "makespan_h": 6.06,
+    "projected_end": "2026-11-29T08:03:51Z"
+   }
+  ],
+  "projection_jobs_f1.5": [
+   {
+    "job": "rule-prior.main.A",
+    "worker": 1,
+    "start": "02:00Z",
+    "end": "02:01Z"
+   },
+   {
+    "job": "rule-prior.main.B",
+    "worker": 2,
+    "start": "02:00Z",
+    "end": "02:00Z"
+   },
+   {
+    "job": "params.main.A",
+    "worker": 3,
+    "start": "02:00Z",
+    "end": "07:56Z"
+   },
+   {
+    "job": "learned-disc.main.A",
+    "worker": 2,
+    "start": "02:00Z",
+    "end": "06:30Z"
+   },
+   {
+    "job": "params.main.B",
+    "worker": 1,
+    "start": "02:01Z",
+    "end": "03:01Z"
+   },
+   {
+    "job": "learned-disc.main.B",
+    "worker": 1,
+    "start": "03:01Z",
+    "end": "03:47Z"
+   },
+   {
+    "job": "acoustic.main.A.c01",
+    "worker": 1,
+    "start": "03:47Z",
+    "end": "03:54Z"
+   },
+   {
+    "job": "acoustic.main.A.c02",
+    "worker": 1,
+    "start": "03:54Z",
+    "end": "04:02Z"
+   },
+   {
+    "job": "acoustic.main.A.c03",
+    "worker": 1,
+    "start": "04:02Z",
+    "end": "04:10Z"
+   },
+   {
+    "job": "acoustic.main.B.c01",
+    "worker": 1,
+    "start": "04:10Z",
+    "end": "04:18Z"
+   },
+   {
+    "job": "acoustic.main.A.c04",
+    "worker": 1,
+    "start": "04:18Z",
+    "end": "04:26Z"
+   },
+   {
+    "job": "acoustic.main.A.c05",
+    "worker": 1,
+    "start": "04:26Z",
+    "end": "04:34Z"
+   },
+   {
+    "job": "acoustic.main.A.c06",
+    "worker": 1,
+    "start": "04:34Z",
+    "end": "04:42Z"
+   },
+   {
+    "job": "acoustic.main.B.c02",
+    "worker": 1,
+    "start": "04:42Z",
+    "end": "04:50Z"
+   },
+   {
+    "job": "acoustic.main.A.c07",
+    "worker": 1,
+    "start": "04:50Z",
+    "end": "04:57Z"
+   },
+   {
+    "job": "acoustic.main.A.c08",
+    "worker": 1,
+    "start": "04:57Z",
+    "end": "05:05Z"
+   },
+   {
+    "job": "acoustic.main.A.c09",
+    "worker": 1,
+    "start": "05:05Z",
+    "end": "05:13Z"
+   },
+   {
+    "job": "acoustic.main.B.c03",
+    "worker": 1,
+    "start": "05:13Z",
+    "end": "05:21Z"
+   },
+   {
+    "job": "acoustic.main.A.c10",
+    "worker": 1,
+    "start": "05:21Z",
+    "end": "05:29Z"
+   },
+   {
+    "job": "acoustic.main.A.c11",
+    "worker": 1,
+    "start": "05:29Z",
+    "end": "05:37Z"
+   },
+   {
+    "job": "acoustic.main.A.c12",
+    "worker": 1,
+    "start": "05:37Z",
+    "end": "05:45Z"
+   },
+   {
+    "job": "acoustic.main.B.c04",
+    "worker": 1,
+    "start": "05:45Z",
+    "end": "05:53Z"
+   },
+   {
+    "job": "acoustic.main.A.c13",
+    "worker": 1,
+    "start": "05:53Z",
+    "end": "06:00Z"
+   },
+   {
+    "job": "acoustic.main.A.c14",
+    "worker": 1,
+    "start": "06:00Z",
+    "end": "06:08Z"
+   },
+   {
+    "job": "acoustic.main.A.c15",
+    "worker": 1,
+    "start": "06:08Z",
+    "end": "06:16Z"
+   },
+   {
+    "job": "acoustic.main.B.c05",
+    "worker": 1,
+    "start": "06:16Z",
+    "end": "06:24Z"
+   },
+   {
+    "job": "rule-prior.wg.A",
+    "worker": 1,
+    "start": "06:24Z",
+    "end": "06:26Z"
+   },
+   {
+    "job": "rule-prior.wg.B",
+    "worker": 1,
+    "start": "06:26Z",
+    "end": "06:27Z"
+   },
+   {
+    "job": "params.wg.A",
+    "worker": 1,
+    "start": "06:27Z",
+    "end": "07:30Z"
+   },
+   {
+    "job": "learned-disc.wg.A",
+    "worker": 2,
+    "start": "06:30Z",
+    "end": "07:21Z"
+   },
+   {
+    "job": "params.wg.B",
+    "worker": 2,
+    "start": "07:21Z",
+    "end": "07:43Z"
+   },
+   {
+    "job": "learned-disc.wg.B",
+    "worker": 1,
+    "start": "07:30Z",
+    "end": "07:48Z"
+   },
+   {
+    "job": "acoustic.wk.A.c01",
+    "worker": 2,
+    "start": "07:43Z",
+    "end": "07:50Z"
+   },
+   {
+    "job": "acoustic.wk.B.c01",
+    "worker": 1,
+    "start": "07:48Z",
+    "end": "07:52Z"
+   },
+   {
+    "job": "acoustic.wk.A.c02",
+    "worker": 2,
+    "start": "07:50Z",
+    "end": "07:57Z"
+   },
+   {
+    "job": "acoustic.wk.A.c03",
+    "worker": 1,
+    "start": "07:52Z",
+    "end": "07:58Z"
+   },
+   {
+    "job": "acoustic.wk.B.c02",
+    "worker": 3,
+    "start": "07:56Z",
+    "end": "08:00Z"
+   },
+   {
+    "job": "acoustic.wk.A.c04",
+    "worker": 2,
+    "start": "07:57Z",
+    "end": "08:03Z"
+   }
+  ],
+  "deadline": "2026-11-29T11:15:00Z",
+  "start_rule": "a job starts only if now <= 2026-11-29T11:15:00Z AND now + 1.5 x est_s_stage_S_rate <= 2026-11-29T12:05:00Z; otherwise it is logged SKIP(deadline) and never started",
+  "hard_stop": "any method process still running at 2026-11-29T12:05:00Z is terminated (process group SIGTERM) so the CPU is free for the 12:10Z IQ recording; a job without its output file is reported as not run (its items missing = abstention, never called)",
+  "deadline_cut_rule": "an incomplete acoustic chunk set is scored on its completed chunks (a random subsample by construction) with the rest missing, and as a subset row against every method on the same items",
+  "resume_rule": "a job is complete when all its output files exist and its prediction file loads with the expected groups; complete jobs are never re-run. A job that died without writing its prediction file (no prediction was ever written or seen) may be restarted once if the start rule allows; learned-disc reuses its own feature cache only when the script accepts it as matching (per-group complete). No method is re-run on groups it already predicted.",
+  "runner": "work/acquire/score-M/runner.sh (written in the run stage) executes exactly schedule.queue with jobs[].cmd; it refuses to start unless check_hashes.py exits 0 and sha256(run_plan.json) equals run_plan.sha256 and the committed copy examples/nov28/prospective-acquisition/score-M/run_plan.json; it logs its own sha256; method processes are given only the *.inputs.npz paths above",
+  "logging": "work/acquire/score-M/logs/runner.log (START/END/rc/seconds; plan sha256 at start); prediction sha256 recorded in work/acquire/score-M/predictions.sha256.json immediately after each job and before any scoring"
+ },
+ "scoring": {
+  "script": "work/acquire/score-M/score_M.py = work/catchup/next/S/score_live.py with only: TRUTH/INPUTS/split per set (split from the truth file, not 'live'), the pre-declared subsets below, the derangement universe parameter, and the subsample row reads; panel_lib.py copied unchanged (work/catchup/next/S/panel_lib.py sha256 abf1fa0416f264ebcbdb061b89ab80beecc7b270904e02120896e3e4cd31291a)",
+  "wrapper": "panel_lib.score_file: evaluator CLI (scripts/eval_mask_predictions.py at HEAD) with --frozen-thresholds (registered T) --frozen-key method --no-baselines; the frozen blocks metrics.method.bytes.frozen / metrics.method.bits.frozen of the full JSON are read and asserted equal to a per-item recomputation with the evaluator's own functions; missing items asserted never called",
+  "missing": "abstention: never called, uniform (8 bits) in log loss, counted",
+  "metrics": "tie-aware byte top-1; mean log2 loss; bytes called/correct/precision at T(bytes,0.995) [primary] and T(bytes,0.98); bits called/correct/precision and bits per group at T(bits,0.995) [primary] and T(bits,0.98); Clopper-Pearson 95% (two-sided; lower bound reported, one-sided stored)",
+  "bootstrap": "2,000 resamples over groups, np.random.default_rng(20261128); one index matrix per subset (fresh default_rng(20261128) each) shared by every row (paired); paired difference in mean log2 loss vs ModePrior",
+  "rows_per_set": [
+   "uniform",
+   "ModePrior",
+   "rule-prior",
+   "params",
+   "learned-disc",
+   "acoustic (merged chunks)",
+   "wg:rule-prior",
+   "wg:params",
+   "wg:learned-disc",
+   "wk:acoustic",
+   "derange:ModePrior",
+   "derange:rule-prior",
+   "derange:params",
+   "derange:learned-disc",
+   "derange:acoustic"
+  ],
+  "flags": {
+   "learned-disc": "thresholds in-sample on DEV",
+   "acoustic": "bytes threshold from a 26-group merged sample (failed on live: 57/71)"
+  },
+  "subsets": {
+   "pooled": "all labelled groups of the set (primary for every method except acoustic)",
+   "acoustic-sub": "the acoustic groups with predictions (all 150 / 50 unless cut): every row is also scored here; this is the primary subset for acoustic and the secondary comparison row for the others",
+   "wg-sub": "the wg list: reading subset for wg:params and wg:learned-disc (main rows also reported on it)",
+   "wk-sub": "the wk groups with predictions: reading subset for wk:acoustic",
+   "per capture": "each capture (descriptive)"
+  },
+  "pre_declared_strata": {
+   "note": "reported for every row, never used to choose anything; classes A and B never pooled",
+   "per_stream": "provenance complete_in_streams of each labelled group (A/provenance.json, B/provenance.json; read by the scorer only): 'Edogawa 6140' (7l4iou-6140), 'Yokohama 3205' (jl1edu-3205), 'Edogawa 3205' (7l4iou-3205); a group complete in two streams counts in both",
+   "mode_0x5x": {
+    "rule": "share of present role-1 frames (frames[g, 1::4, 0], present[g, 1::4]) whose mode byte is in 0x50-0x5F; >= 0.5 -> 5x, else rest (no present role-1 frame -> rest); inputs only, computed now",
+    "A": {
+     "groups_5x": 613,
+     "groups_rest": 942,
+     "no_present_role1": 0,
+     "list": {
+      "path": "work/acquire/score-M/lists/stratum.5x.A.groups.txt",
+      "n": 613,
+      "sha256": "d37ba357f217669a893bb1784c594b1e6d707112aeae3972461ae3990e5c4468"
+     },
+     "groups": [
+      "pro-M-7l4iou-3205-s01:43967998",
+      "pro-M-7l4iou-3205-s01:43968000",
+      "pro-M-7l4iou-3205-s01:43968119",
+      "pro-M-7l4iou-3205-s01:43968136",
+      "pro-M-7l4iou-3205-s01:43968138",
+      "pro-M-7l4iou-6140-s01:43969399",
+      "pro-M-7l4iou-6140-s01:43969403",
+      "pro-M-7l4iou-6140-s01:43969407",
+      "pro-M-7l4iou-6140-s01:43969493",
+      "pro-M-7l4iou-6140-s01:43969499",
+      "pro-M-7l4iou-6140-s01:43969502",
+      "pro-M-7l4iou-6140-s01:43969506",
+      "pro-M-7l4iou-6140-s01:43969509",
+      "pro-M-7l4iou-6140-s01:43969513",
+      "pro-M-7l4iou-6140-s01:43969518",
+      "pro-M-7l4iou-6140-s01:43969522",
+      "pro-M-7l4iou-6140-s01:43969525",
+      "pro-M-7l4iou-6140-s01:43969529",
+      "pro-M-7l4iou-6140-s01:43969532",
+      "pro-M-7l4iou-6140-s01:43969547",
+      "pro-M-7l4iou-6140-s01:43969554",
+      "pro-M-7l4iou-6140-s01:43969557",
+      "pro-M-7l4iou-6140-s01:43969561",
+      "pro-M-7l4iou-6140-s01:43969567",
+      "pro-M-7l4iou-6140-s01:43969569",
+      "pro-M-7l4iou-6140-s01:43969576",
+      "pro-M-7l4iou-6140-s01:43969579",
+      "pro-M-7l4iou-6140-s01:43969586",
+      "pro-M-7l4iou-6140-s01:43969589",
+      "pro-M-7l4iou-6140-s01:43969593",
+      "pro-M-7l4iou-6140-s01:43969596",
+      "pro-M-7l4iou-6140-s01:43969600",
+      "pro-M-7l4iou-6140-s01:43969603",
+      "pro-M-7l4iou-6140-s01:43969607",
+      "pro-M-7l4iou-6140-s01:43969614",
+      "pro-M-7l4iou-6140-s01:43969617",
+      "pro-M-7l4iou-6140-s01:43969624",
+      "pro-M-7l4iou-6140-s01:43969628",
+      "pro-M-7l4iou-6140-s01:43969631",
+      "pro-M-7l4iou-6140-s01:43969728",
+      "pro-M-7l4iou-6140-s01:43969923",
+      "pro-M-7l4iou-6140-s01:43970451",
+      "pro-M-7l4iou-6140-s01:43970456",
+      "pro-M-7l4iou-6140-s01:43970617",
+      "pro-M-7l4iou-6140-s01:43970679",
+      "pro-M-7l4iou-6140-s01:43970796",
+      "pro-M-7l4iou-6140-s01:43970817",
+      "pro-M-7l4iou-6140-s01:43970820",
+      "pro-M-7l4iou-6140-s01:43970827",
+      "pro-M-7l4iou-6140-s01:43970834",
+      "pro-M-7l4iou-6140-s01:43970840",
+      "pro-M-7l4iou-6140-s01:43970847",
+      "pro-M-7l4iou-6140-s01:43970850",
+      "pro-M-7l4iou-6140-s01:43970861",
+      "pro-M-7l4iou-6140-s01:43970864",
+      "pro-M-7l4iou-6140-s01:43970873",
+      "pro-M-7l4iou-6140-s01:43970878",
+      "pro-M-7l4iou-6140-s01:43970882",
+      "pro-M-7l4iou-6140-s01:43970889",
+      "pro-M-7l4iou-6140-s01:43970892",
+      "pro-M-7l4iou-6140-s01:43970898",
+      "pro-M-7l4iou-6140-s01:43971770",
+      "pro-M-7l4iou-6140-s01:43971779",
+      "pro-M-7l4iou-6140-s01:43971789",
+      "pro-M-7l4iou-6140-s01:43971791",
+      "pro-M-7l4iou-6140-s01:43971795",
+      "pro-M-7l4iou-6140-s01:43971799",
+      "pro-M-7l4iou-6140-s01:43971806",
+      "pro-M-7l4iou-6140-s01:43971821",
+      "pro-M-7l4iou-6140-s01:43971828",
+      "pro-M-7l4iou-6140-s01:43971835",
+      "pro-M-7l4iou-6140-s01:43971847",
+      "pro-M-7l4iou-6140-s01:43971851",
+      "pro-M-7l4iou-6140-s01:43971858",
+      "pro-M-7l4iou-6140-s01:43971863",
+      "pro-M-7l4iou-6140-s01:43971865",
+      "pro-M-7l4iou-6140-s01:43971898",
+      "pro-M-7l4iou-6140-s01:43971901",
+      "pro-M-7l4iou-6140-s01:43971905",
+      "pro-M-7l4iou-6140-s01:43971917",
+      "pro-M-7l4iou-6140-s01:43971921",
+      "pro-M-7l4iou-6140-s01:43971937",
+      "pro-M-7l4iou-6140-s01:43971988",
+      "pro-M-7l4iou-6140-s01:43971992",
+      "pro-M-7l4iou-6140-s01:43971995",
+      "pro-M-7l4iou-6140-s01:43971997",
+      "pro-M-7l4iou-6140-s01:43971999",
+      "pro-M-7l4iou-6140-s01:43972004",
+      "pro-M-7l4iou-6140-s01:43972006",
+      "pro-M-7l4iou-6140-s01:43972009",
+      "pro-M-7l4iou-6140-s01:43972023",
+      "pro-M-7l4iou-6140-s01:43972039",
+      "pro-M-7l4iou-6140-s01:43972046",
+      "pro-M-7l4iou-6140-s01:43972078",
+      "pro-M-7l4iou-6140-s01:43972085",
+      "pro-M-7l4iou-6140-s01:43972088",
+      "pro-M-7l4iou-6140-s01:43972094",
+      "pro-M-7l4iou-6140-s01:43972098",
+      "pro-M-7l4iou-6140-s01:43972157",
+      "pro-M-7l4iou-6140-s01:43972160",
+      "pro-M-7l4iou-6140-s01:43972982",
+      "pro-M-7l4iou-6140-s01:43972987",
+      "pro-M-7l4iou-6140-s01:43973863",
+      "pro-M-7l4iou-6140-s01:43973865",
+      "pro-M-7l4iou-6140-s01:43973868",
+      "pro-M-7l4iou-6140-s01:43973870",
+      "pro-M-7l4iou-6140-s01:43973872",
+      "pro-M-7l4iou-6140-s01:43973876",
+      "pro-M-7l4iou-6140-s01:43973898",
+      "pro-M-7l4iou-6140-s01:43973908",
+      "pro-M-7l4iou-6140-s01:43973919",
+      "pro-M-7l4iou-6140-s01:43974034",
+      "pro-M-7l4iou-6140-s01:43974038",
+      "pro-M-7l4iou-6140-s01:43974041",
+      "pro-M-7l4iou-6140-s01:43974050",
+      "pro-M-7l4iou-6140-s01:43974066",
+      "pro-M-7l4iou-6140-s01:43974085",
+      "pro-M-7l4iou-6140-s01:43974103",
+      "pro-M-7l4iou-6140-s01:43974106",
+      "pro-M-7l4iou-6140-s01:43974113",
+      "pro-M-7l4iou-6140-s01:43974134",
+      "pro-M-7l4iou-6140-s01:43974139",
+      "pro-M-7l4iou-6140-s01:43974164",
+      "pro-M-7l4iou-6140-s01:43974195",
+      "pro-M-7l4iou-6140-s01:43974198",
+      "pro-M-7l4iou-6140-s01:43974202",
+      "pro-M-7l4iou-6140-s01:43974205",
+      "pro-M-7l4iou-6140-s01:43974219",
+      "pro-M-7l4iou-6140-s01:43974221",
+      "pro-M-7l4iou-6140-s01:43974223",
+      "pro-M-7l4iou-6140-s01:43974232",
+      "pro-M-7l4iou-6140-s01:43974243",
+      "pro-M-7l4iou-6140-s01:43974246",
+      "pro-M-7l4iou-6140-s01:43974257",
+      "pro-M-7l4iou-6140-s01:43974261",
+      "pro-M-7l4iou-6140-s01:43974264",
+      "pro-M-7l4iou-6140-s01:43974268",
+      "pro-M-7l4iou-6140-s01:43974271",
+      "pro-M-7l4iou-6140-s01:43974276",
+      "pro-M-7l4iou-6140-s01:43974279",
+      "pro-M-7l4iou-6140-s01:43974283",
+      "pro-M-7l4iou-6140-s01:43974301",
+      "pro-M-7l4iou-6140-s01:43974308",
+      "pro-M-7l4iou-6140-s01:43974315",
+      "pro-M-7l4iou-6140-s01:43974318",
+      "pro-M-7l4iou-6140-s01:43974322",
+      "pro-M-7l4iou-6140-s01:43974329",
+      "pro-M-7l4iou-6140-s01:43974336",
+      "pro-M-7l4iou-6140-s01:43974340",
+      "pro-M-7l4iou-6140-s01:43974342",
+      "pro-M-7l4iou-6140-s01:43974360",
+      "pro-M-7l4iou-6140-s01:43974377",
+      "pro-M-7l4iou-6140-s01:43974380",
+      "pro-M-7l4iou-6140-s01:43974384",
+      "pro-M-7l4iou-6140-s01:43974400",
+      "pro-M-7l4iou-6140-s01:43974417",
+      "pro-M-7l4iou-6140-s01:43974424",
+      "pro-M-7l4iou-6140-s01:43974455",
+      "pro-M-7l4iou-6140-s01:43974457",
+      "pro-M-7l4iou-6140-s01:43974459",
+      "pro-M-7l4iou-6140-s01:43974462",
+      "pro-M-7l4iou-6140-s01:43974466",
+      "pro-M-7l4iou-6140-s01:43974469",
+      "pro-M-7l4iou-6140-s01:43974473",
+      "pro-M-7l4iou-6140-s01:43974477",
+      "pro-M-7l4iou-6140-s01:43974481",
+      "pro-M-7l4iou-6140-s01:43974484",
+      "pro-M-7l4iou-6140-s01:43974488",
+      "pro-M-7l4iou-6140-s01:43974491",
+      "pro-M-7l4iou-6140-s01:43974499",
+      "pro-M-7l4iou-6140-s01:43974509",
+      "pro-M-7l4iou-6140-s01:43974513",
+      "pro-M-7l4iou-6140-s01:43974520",
+      "pro-M-7l4iou-6140-s01:43974523",
+      "pro-M-7l4iou-6140-s01:43974530",
+      "pro-M-7l4iou-6140-s01:43974542",
+      "pro-M-7l4iou-6140-s01:43974552",
+      "pro-M-7l4iou-6140-s01:43974556",
+      "pro-M-7l4iou-6140-s01:43974569",
+      "pro-M-7l4iou-6140-s01:43974582",
+      "pro-M-7l4iou-6140-s01:43974587",
+      "pro-M-7l4iou-6140-s01:43974589",
+      "pro-M-7l4iou-6140-s01:43974598",
+      "pro-M-7l4iou-6140-s01:43974608",
+      "pro-M-7l4iou-6140-s01:43974615",
+      "pro-M-7l4iou-6140-s01:43974619",
+      "pro-M-7l4iou-6140-s01:43974622",
+      "pro-M-7l4iou-6140-s01:43974628",
+      "pro-M-7l4iou-6140-s01:43974635",
+      "pro-M-7l4iou-6140-s01:43974660",
+      "pro-M-7l4iou-6140-s01:43974664",
+      "pro-M-7l4iou-6140-s01:43974667",
+      "pro-M-7l4iou-6140-s01:43974679",
+      "pro-M-7l4iou-6140-s01:43974689",
+      "pro-M-7l4iou-6140-s01:43974697",
+      "pro-M-7l4iou-6140-s01:43974725",
+      "pro-M-7l4iou-6140-s01:43974728",
+      "pro-M-7l4iou-6140-s01:43974730",
+      "pro-M-7l4iou-6140-s01:43974732",
+      "pro-M-7l4iou-6140-s01:43974740",
+      "pro-M-7l4iou-6140-s01:43974754",
+      "pro-M-7l4iou-6140-s01:43974757",
+      "pro-M-7l4iou-6140-s01:43974810",
+      "pro-M-7l4iou-6140-s01:43974847",
+      "pro-M-7l4iou-6140-s01:43974880",
+      "pro-M-7l4iou-6140-s01:43974884",
+      "pro-M-7l4iou-6140-s01:43974894",
+      "pro-M-7l4iou-6140-s01:43974933",
+      "pro-M-7l4iou-6140-s01:43974937",
+      "pro-M-7l4iou-6140-s01:43974955",
+      "pro-M-7l4iou-6140-s01:43974961",
+      "pro-M-7l4iou-6140-s01:43974965",
+      "pro-M-7l4iou-6140-s01:43974968",
+      "pro-M-7l4iou-6140-s01:43974978",
+      "pro-M-7l4iou-6140-s01:43974981",
+      "pro-M-7l4iou-6140-s01:43974985",
+      "pro-M-7l4iou-6140-s01:43974997",
+      "pro-M-7l4iou-6140-s01:43975011",
+      "pro-M-7l4iou-6140-s01:43975045",
+      "pro-M-7l4iou-6140-s01:43975067",
+      "pro-M-7l4iou-6140-s01:43975092",
+      "pro-M-7l4iou-6140-s01:43975103",
+      "pro-M-7l4iou-6140-s01:43975593",
+      "pro-M-7l4iou-6140-s01:43975612",
+      "pro-M-7l4iou-6140-s01:43975659",
+      "pro-M-7l4iou-6140-s01:43975671",
+      "pro-M-7l4iou-6140-s01:43975690",
+      "pro-M-7l4iou-6140-s01:43975701",
+      "pro-M-7l4iou-6140-s01:43975751",
+      "pro-M-7l4iou-6140-s01:43975789",
+      "pro-M-7l4iou-6140-s01:43975791",
+      "pro-M-7l4iou-6140-s01:43975807",
+      "pro-M-7l4iou-6140-s01:43975821",
+      "pro-M-7l4iou-6140-s01:43975824",
+      "pro-M-7l4iou-6140-s01:43975837",
+      "pro-M-7l4iou-6140-s01:43975841",
+      "pro-M-7l4iou-6140-s01:43975862",
+      "pro-M-7l4iou-6140-s01:43975866",
+      "pro-M-7l4iou-6140-s01:43975869",
+      "pro-M-7l4iou-6140-s01:43975881",
+      "pro-M-7l4iou-6140-s01:43975884",
+      "pro-M-7l4iou-6140-s01:43975888",
+      "pro-M-7l4iou-6140-s01:43975891",
+      "pro-M-7l4iou-6140-s01:43975895",
+      "pro-M-7l4iou-6140-s01:43975899",
+      "pro-M-7l4iou-6140-s01:43975902",
+      "pro-M-7l4iou-6140-s01:43975909",
+      "pro-M-7l4iou-6140-s01:43975916",
+      "pro-M-7l4iou-6140-s01:43975920",
+      "pro-M-7l4iou-6140-s01:43975927",
+      "pro-M-7l4iou-6140-s01:43975930",
+      "pro-M-7l4iou-6140-s01:43975932",
+      "pro-M-7l4iou-6140-s01:43975937",
+      "pro-M-7l4iou-6140-s01:43975939",
+      "pro-M-7l4iou-6140-s01:43975942",
+      "pro-M-7l4iou-6140-s01:43975949",
+      "pro-M-7l4iou-6140-s01:43975952",
+      "pro-M-7l4iou-6140-s01:43975956",
+      "pro-M-7l4iou-6140-s01:43975962",
+      "pro-M-7l4iou-6140-s01:43975969",
+      "pro-M-7l4iou-6140-s01:43975972",
+      "pro-M-7l4iou-6140-s01:43975985",
+      "pro-M-7l4iou-6140-s01:43975989",
+      "pro-M-7l4iou-6140-s01:43975998",
+      "pro-M-7l4iou-6140-s01:43976008",
+      "pro-M-7l4iou-6140-s01:43976026",
+      "pro-M-7l4iou-6140-s01:43976035",
+      "pro-M-7l4iou-6140-s01:43976053",
+      "pro-M-7l4iou-6140-s01:43976057",
+      "pro-M-7l4iou-6140-s01:43976064",
+      "pro-M-7l4iou-6140-s01:43976086",
+      "pro-M-7l4iou-6140-s01:43976123",
+      "pro-M-7l4iou-6140-s01:43976170",
+      "pro-M-7l4iou-6140-s01:43976627",
+      "pro-M-7l4iou-6140-s01:43976668",
+      "pro-M-7l4iou-6140-s01:43976675",
+      "pro-M-7l4iou-6140-s01:43976680",
+      "pro-M-7l4iou-6140-s01:43976708",
+      "pro-M-7l4iou-6140-s01:43976712",
+      "pro-M-7l4iou-6140-s01:43976719",
+      "pro-M-7l4iou-6140-s01:43976726",
+      "pro-M-7l4iou-6140-s01:43976740",
+      "pro-M-7l4iou-6140-s01:43976744",
+      "pro-M-7l4iou-6140-s01:43976771",
+      "pro-M-7l4iou-6140-s01:43976881",
+      "pro-M-7l4iou-6140-s01:43977039",
+      "pro-M-7l4iou-6140-s01:43977101",
+      "pro-M-7l4iou-6140-s01:43977161",
+      "pro-M-7l4iou-6140-s01:43977251",
+      "pro-M-7l4iou-6140-s01:43977259",
+      "pro-M-7l4iou-6140-s01:43977262",
+      "pro-M-7l4iou-6140-s01:43977269",
+      "pro-M-7l4iou-6140-s01:43977273",
+      "pro-M-7l4iou-6140-s01:43977276",
+      "pro-M-7l4iou-6140-s01:43977281",
+      "pro-M-7l4iou-6140-s01:43977288",
+      "pro-M-7l4iou-6140-s01:43977302",
+      "pro-M-7l4iou-6140-s01:43977306",
+      "pro-M-7l4iou-6140-s01:43977309",
+      "pro-M-7l4iou-6140-s01:43977318",
+      "pro-M-7l4iou-6140-s01:43977320",
+      "pro-M-7l4iou-6140-s01:43977323",
+      "pro-M-7l4iou-6140-s01:43977325",
+      "pro-M-7l4iou-6140-s01:43977330",
+      "pro-M-7l4iou-6140-s01:43977341",
+      "pro-M-7l4iou-6140-s01:43977345",
+      "pro-M-7l4iou-6140-s01:43977365",
+      "pro-M-7l4iou-6140-s01:43977372",
+      "pro-M-7l4iou-6140-s01:43977382",
+      "pro-M-7l4iou-6140-s01:43977385",
+      "pro-M-7l4iou-6140-s01:43977401",
+      "pro-M-7l4iou-6140-s01:43977408",
+      "pro-M-7l4iou-6140-s01:43977415",
+      "pro-M-7l4iou-6140-s01:43977889",
+      "pro-M-7l4iou-6140-s01:43978320",
+      "pro-M-7l4iou-6140-s01:43978324",
+      "pro-M-7l4iou-6140-s01:43978334",
+      "pro-M-7l4iou-6140-s01:43978338",
+      "pro-M-7l4iou-6140-s01:43978532",
+      "pro-M-7l4iou-6140-s01:43978551",
+      "pro-M-7l4iou-6140-s01:43978558",
+      "pro-M-7l4iou-6140-s01:43978561",
+      "pro-M-7l4iou-6140-s01:43978567",
+      "pro-M-7l4iou-6140-s01:43978571",
+      "pro-M-7l4iou-6140-s01:43978574",
+      "pro-M-7l4iou-6140-s01:43978598",
+      "pro-M-7l4iou-6140-s01:43978603",
+      "pro-M-7l4iou-6140-s01:43978610",
+      "pro-M-7l4iou-6140-s01:43978617",
+      "pro-M-7l4iou-6140-s01:43978621",
+      "pro-M-7l4iou-6140-s01:43978624",
+      "pro-M-7l4iou-6140-s01:43978628",
+      "pro-M-7l4iou-6140-s01:43978631",
+      "pro-M-7l4iou-6140-s01:43978634",
+      "pro-M-7l4iou-6140-s01:43978637",
+      "pro-M-7l4iou-6140-s01:43978648",
+      "pro-M-7l4iou-6140-s01:43978651",
+      "pro-M-7l4iou-6140-s01:43978658",
+      "pro-M-7l4iou-6140-s01:43978662",
+      "pro-M-7l4iou-6140-s01:43978666",
+      "pro-M-7l4iou-6140-s01:43978669",
+      "pro-M-7l4iou-6140-s01:43978671",
+      "pro-M-7l4iou-6140-s01:43978673",
+      "pro-M-7l4iou-6140-s01:43978676",
+      "pro-M-7l4iou-6140-s01:43978678",
+      "pro-M-7l4iou-6140-s01:43978684",
+      "pro-M-7l4iou-6140-s01:43978688",
+      "pro-M-7l4iou-6140-s01:43978691",
+      "pro-M-7l4iou-6140-s01:43978695",
+      "pro-M-7l4iou-6140-s01:43978698",
+      "pro-M-7l4iou-6140-s01:43978704",
+      "pro-M-7l4iou-6140-s01:43978706",
+      "pro-M-7l4iou-6140-s01:43978709",
+      "pro-M-7l4iou-6140-s01:43978713",
+      "pro-M-7l4iou-6140-s01:43978716",
+      "pro-M-7l4iou-6140-s01:43978720",
+      "pro-M-7l4iou-6140-s01:43978727",
+      "pro-M-7l4iou-6140-s01:43978730",
+      "pro-M-7l4iou-6140-s01:43978734",
+      "pro-M-7l4iou-6140-s01:43978737",
+      "pro-M-7l4iou-6140-s01:43978741",
+      "pro-M-7l4iou-6140-s01:43978759",
+      "pro-M-7l4iou-6140-s01:43978763",
+      "pro-M-7l4iou-6140-s01:43978805",
+      "pro-M-7l4iou-6140-s01:43978808",
+      "pro-M-7l4iou-6140-s01:43978812",
+      "pro-M-7l4iou-6140-s01:43978815",
+      "pro-M-7l4iou-6140-s01:43978822",
+      "pro-M-7l4iou-6140-s01:43978826",
+      "pro-M-7l4iou-6140-s01:43978829",
+      "pro-M-7l4iou-6140-s01:43978831",
+      "pro-M-7l4iou-6140-s01:43978835",
+      "pro-M-7l4iou-6140-s01:43978842",
+      "pro-M-7l4iou-6140-s01:43978846",
+      "pro-M-7l4iou-6140-s01:43978856",
+      "pro-M-7l4iou-6140-s01:43978864",
+      "pro-M-7l4iou-6140-s01:43978867",
+      "pro-M-7l4iou-6140-s01:43978874",
+      "pro-M-7l4iou-6140-s01:43978878",
+      "pro-M-7l4iou-6140-s01:43978886",
+      "pro-M-7l4iou-6140-s01:43978889",
+      "pro-M-7l4iou-6140-s01:43978891",
+      "pro-M-7l4iou-6140-s01:43978893",
+      "pro-M-7l4iou-6140-s01:43978900",
+      "pro-M-7l4iou-6140-s01:43978911",
+      "pro-M-7l4iou-6140-s01:43978921",
+      "pro-M-7l4iou-6140-s01:43978925",
+      "pro-M-7l4iou-6140-s01:43979159",
+      "pro-M-7l4iou-6140-s01:43979185",
+      "pro-M-7l4iou-6140-s01:43979188",
+      "pro-M-7l4iou-6140-s01:43979199",
+      "pro-M-7l4iou-6140-s01:43979204",
+      "pro-M-7l4iou-6140-s01:43979208",
+      "pro-M-7l4iou-6140-s01:43979211",
+      "pro-M-7l4iou-6140-s01:43979218",
+      "pro-M-7l4iou-6140-s01:43979222",
+      "pro-M-7l4iou-6140-s01:43979225",
+      "pro-M-7l4iou-6140-s01:43979227",
+      "pro-M-7l4iou-6140-s01:43979232",
+      "pro-M-7l4iou-6140-s01:43979249",
+      "pro-M-7l4iou-6140-s01:43979259",
+      "pro-M-7l4iou-6140-s01:43979267",
+      "pro-M-7l4iou-6140-s01:43979274",
+      "pro-M-7l4iou-6140-s01:43979281",
+      "pro-M-7l4iou-6140-s01:43979289",
+      "pro-M-7l4iou-6140-s01:43979292",
+      "pro-M-7l4iou-6140-s01:43979307",
+      "pro-M-7l4iou-6140-s01:43979310",
+      "pro-M-7l4iou-6140-s01:43979312",
+      "pro-M-7l4iou-6140-s01:43979317",
+      "pro-M-7l4iou-6140-s01:43979328",
+      "pro-M-7l4iou-6140-s01:43979331",
+      "pro-M-7l4iou-6140-s01:43979335",
+      "pro-M-7l4iou-6140-s01:43979353",
+      "pro-M-7l4iou-6140-s01:43979357",
+      "pro-M-7l4iou-6140-s01:43979368",
+      "pro-M-7l4iou-6140-s01:43979390",
+      "pro-M-7l4iou-6140-s01:43979406",
+      "pro-M-7l4iou-6140-s01:43979409",
+      "pro-M-7l4iou-6140-s01:43979413",
+      "pro-M-7l4iou-6140-s01:43979416",
+      "pro-M-7l4iou-6140-s01:43979423",
+      "pro-M-7l4iou-6140-s01:43979427",
+      "pro-M-7l4iou-6140-s01:43979430",
+      "pro-M-7l4iou-6140-s01:43979432",
+      "pro-M-7l4iou-6140-s01:43979436",
+      "pro-M-7l4iou-6140-s01:43979447",
+      "pro-M-7l4iou-6140-s01:43979457",
+      "pro-M-7l4iou-6140-s01:43979463",
+      "pro-M-7l4iou-6140-s01:43979465",
+      "pro-M-7l4iou-6140-s01:43979472",
+      "pro-M-7l4iou-6140-s01:43979475",
+      "pro-M-7l4iou-6140-s01:43979479",
+      "pro-M-7l4iou-6140-s01:43979490",
+      "pro-M-7l4iou-6140-s01:43979494",
+      "pro-M-7l4iou-6140-s01:43979497",
+      "pro-M-7l4iou-6140-s01:43979505",
+      "pro-M-7l4iou-6140-s01:43979515",
+      "pro-M-7l4iou-6140-s01:43979522",
+      "pro-M-7l4iou-6140-s01:43979526",
+      "pro-M-7l4iou-6140-s01:43979533",
+      "pro-M-7l4iou-6140-s01:43979536",
+      "pro-M-7l4iou-6140-s01:43979538",
+      "pro-M-7l4iou-6140-s01:43979540",
+      "pro-M-7l4iou-6140-s01:43979543",
+      "pro-M-7l4iou-6140-s01:43979545",
+      "pro-M-7l4iou-6140-s01:43979551",
+      "pro-M-7l4iou-6140-s01:43979555",
+      "pro-M-7l4iou-6140-s01:43979558",
+      "pro-M-7l4iou-6140-s01:43979562",
+      "pro-M-7l4iou-6140-s01:43979565",
+      "pro-M-7l4iou-6140-s01:43979568",
+      "pro-M-7l4iou-6140-s01:43979571",
+      "pro-M-7l4iou-6140-s01:43979575",
+      "pro-M-7l4iou-6140-s01:43979578",
+      "pro-M-7l4iou-6140-s01:43979584",
+      "pro-M-7l4iou-6140-s01:43979588",
+      "pro-M-7l4iou-6140-s01:43979591",
+      "pro-M-7l4iou-6140-s01:43979595",
+      "pro-M-7l4iou-6140-s01:43979604",
+      "pro-M-7l4iou-6140-s01:43979607",
+      "pro-M-7l4iou-6140-s01:43979618",
+      "pro-M-7l4iou-6140-s01:43979628",
+      "pro-M-7l4iou-6140-s01:43979630",
+      "pro-M-7l4iou-6140-s01:43979636",
+      "pro-M-7l4iou-6140-s01:43979641",
+      "pro-M-7l4iou-6140-s01:43979652",
+      "pro-M-7l4iou-6140-s01:43979655",
+      "pro-M-7l4iou-6140-s01:43979659",
+      "pro-M-7l4iou-6140-s01:43979663",
+      "pro-M-7l4iou-6140-s01:43979666",
+      "pro-M-7l4iou-6140-s01:43979673",
+      "pro-M-7l4iou-6140-s01:43979677",
+      "pro-M-7l4iou-6140-s01:43979680",
+      "pro-M-7l4iou-6140-s01:43979685",
+      "pro-M-7l4iou-6140-s01:43979688",
+      "pro-M-7l4iou-6140-s01:43979692",
+      "pro-M-7l4iou-6140-s01:43979699",
+      "pro-M-7l4iou-6140-s01:43979702",
+      "pro-M-7l4iou-6140-s01:43979706",
+      "pro-M-7l4iou-6140-s01:43979710",
+      "pro-M-7l4iou-6140-s01:43979717",
+      "pro-M-7l4iou-6140-s01:43979720",
+      "pro-M-7l4iou-6140-s01:43979722",
+      "pro-M-7l4iou-6140-s01:43979724",
+      "pro-M-7l4iou-6140-s01:43979727",
+      "pro-M-7l4iou-6140-s01:43979729",
+      "pro-M-7l4iou-6140-s01:43979738",
+      "pro-M-7l4iou-6140-s01:43979741",
+      "pro-M-7l4iou-6140-s01:43979769",
+      "pro-M-7l4iou-6140-s01:43979773",
+      "pro-M-7l4iou-6140-s01:43979776",
+      "pro-M-7l4iou-6140-s01:43979789",
+      "pro-M-7l4iou-6140-s01:43979868",
+      "pro-M-7l4iou-6140-s01:43979871",
+      "pro-M-7l4iou-6140-s01:43979875",
+      "pro-M-7l4iou-6140-s01:43979878",
+      "pro-M-jl1edu-3205-s01:43968110",
+      "pro-M-jl1edu-3205-s01:43968112",
+      "pro-M-jl1edu-3205-s01:43968122",
+      "pro-M-jl1edu-3205-s01:43968129",
+      "pro-M-jl1edu-3205-s01:43968140",
+      "pro-M-jl1edu-3205-s01:43968358",
+      "pro-M-jl1edu-3205-s01:43968361",
+      "pro-M-jl1edu-3205-s01:43968371",
+      "pro-M-jl1edu-3205-s01:43968373",
+      "pro-M-jl1edu-3205-s01:43968383",
+      "pro-M-jl1edu-3205-s01:43968400",
+      "pro-M-jl1edu-3205-s01:43968404",
+      "pro-M-jl1edu-3205-s01:43968407",
+      "pro-M-jl1edu-3205-s01:43968409",
+      "pro-M-jl1edu-3205-s01:43968425",
+      "pro-M-jl1edu-3205-s01:43968437",
+      "pro-M-jl1edu-3205-s01:43968448",
+      "pro-M-jl1edu-3205-s01:43968458",
+      "pro-M-jl1edu-3205-s01:43968476",
+      "pro-M-jl1edu-3205-s02:43971112",
+      "pro-M-jl1edu-3205-s02:43971116",
+      "pro-M-jl1edu-3205-s02:43971119",
+      "pro-M-jl1edu-3205-s02:43971181",
+      "pro-M-jl1edu-3205-s02:43971208",
+      "pro-M-jl1edu-3205-s02:43971215",
+      "pro-M-jl1edu-3205-s02:43971326",
+      "pro-M-jl1edu-3205-s02:43971330",
+      "pro-M-jl1edu-3205-s02:43971335",
+      "pro-M-jl1edu-3205-s02:43971341",
+      "pro-M-jl1edu-3205-s02:43971348",
+      "pro-M-jl1edu-3205-s02:43971363",
+      "pro-M-jl1edu-3205-s02:43971370",
+      "pro-M-jl1edu-3205-s02:43971373",
+      "pro-M-jl1edu-3205-s02:43971592",
+      "pro-M-jl1edu-3205-s03:43972985",
+      "pro-M-jl1edu-3205-s03:43973316",
+      "pro-M-jl1edu-3205-s03:43973319",
+      "pro-M-jl1edu-3205-s03:43973326",
+      "pro-M-jl1edu-3205-s03:43973346",
+      "pro-M-jl1edu-3205-s03:43973349",
+      "pro-M-jl1edu-3205-s03:43973353",
+      "pro-M-jl1edu-3205-s03:43973356",
+      "pro-M-jl1edu-3205-s03:43973358",
+      "pro-M-jl1edu-3205-s03:43973360",
+      "pro-M-jl1edu-3205-s03:43973366",
+      "pro-M-jl1edu-3205-s03:43973380",
+      "pro-M-jl1edu-3205-s03:43973382",
+      "pro-M-jl1edu-3205-s03:43973396",
+      "pro-M-jl1edu-3205-s03:43973407",
+      "pro-M-jl1edu-3205-s03:43973409",
+      "pro-M-jl1edu-3205-s03:43973412",
+      "pro-M-jl1edu-3205-s03:43973419",
+      "pro-M-jl1edu-3205-s03:43973423",
+      "pro-M-jl1edu-3205-s03:43973428",
+      "pro-M-jl1edu-3205-s03:43973434",
+      "pro-M-jl1edu-3205-s03:43973441",
+      "pro-M-jl1edu-3205-s03:43973448",
+      "pro-M-jl1edu-3205-s03:43973466",
+      "pro-M-jl1edu-3205-s03:43973473",
+      "pro-M-jl1edu-3205-s03:43973490",
+      "pro-M-jl1edu-3205-s03:43973501",
+      "pro-M-jl1edu-3205-s03:43973504",
+      "pro-M-jl1edu-3205-s03:43973508",
+      "pro-M-jl1edu-3205-s03:43973520",
+      "pro-M-jl1edu-3205-s03:43973525",
+      "pro-M-jl1edu-3205-s03:43973531",
+      "pro-M-jl1edu-3205-s03:43973534",
+      "pro-M-jl1edu-3205-s03:43973538",
+      "pro-M-jl1edu-3205-s03:43973545",
+      "pro-M-jl1edu-3205-s03:43973552",
+      "pro-M-jl1edu-3205-s03:43973555",
+      "pro-M-jl1edu-3205-s03:43973561",
+      "pro-M-jl1edu-3205-s03:43973565",
+      "pro-M-jl1edu-3205-s03:43973568",
+      "pro-M-jl1edu-3205-s03:43973578",
+      "pro-M-jl1edu-3205-s03:43973581",
+      "pro-M-jl1edu-3205-s03:43973585",
+      "pro-M-jl1edu-3205-s03:43973608",
+      "pro-M-jl1edu-3205-s03:43973622",
+      "pro-M-jl1edu-3205-s03:43973626",
+      "pro-M-jl1edu-3205-s03:43973670",
+      "pro-M-jl1edu-3205-s03:43973682",
+      "pro-M-jl1edu-3205-s03:43973689",
+      "pro-M-jl1edu-3205-s03:43973724",
+      "pro-M-jl1edu-3205-s03:43973728",
+      "pro-M-jl1edu-3205-s03:43973731",
+      "pro-M-jl1edu-3205-s03:43973735",
+      "pro-M-jl1edu-3205-s03:43973739",
+      "pro-M-jl1edu-3205-s03:43973750",
+      "pro-M-jl1edu-3205-s03:43973802",
+      "pro-M-jl1edu-3205-s03:43973809",
+      "pro-M-jl1edu-3205-s03:43973813",
+      "pro-M-jl1edu-3205-s03:43973816",
+      "pro-M-jl1edu-3205-s03:43973820",
+      "pro-M-jl1edu-3205-s03:43973823",
+      "pro-M-jl1edu-3205-s03:43973826",
+      "pro-M-jl1edu-3205-s03:43973829",
+      "pro-M-jl1edu-3205-s03:43973840",
+      "pro-M-jl1edu-3205-s03:43973843",
+      "pro-M-jl1edu-3205-s03:43973850",
+      "pro-M-jl1edu-3205-s03:43973854",
+      "pro-M-jl1edu-3205-s03:43973861",
+      "pro-M-jl1edu-3205-s03:43973880",
+      "pro-M-jl1edu-3205-s03:43973883",
+      "pro-M-jl1edu-3205-s03:43973890",
+      "pro-M-jl1edu-3205-s03:43973926",
+      "pro-M-jl1edu-3205-s03:43973929",
+      "pro-M-jl1edu-3205-s03:43973933",
+      "pro-M-jl1edu-3205-s03:43973944",
+      "pro-M-jl1edu-3205-s03:43974179",
+      "pro-M-jl1edu-3205-s03:43974214",
+      "pro-M-jl1edu-3205-s03:43974254",
+      "pro-M-jl1edu-3205-s03:43974293",
+      "pro-M-jl1edu-3205-s03:43974297",
+      "pro-M-jl1edu-3205-s03:43974347",
+      "pro-M-jl1edu-3205-s03:43974354"
+     ]
+    },
+    "B": {
+     "groups_5x": 76,
+     "groups_rest": 186,
+     "no_present_role1": 0,
+     "list": {
+      "path": "work/acquire/score-M/lists/stratum.5x.B.groups.txt",
+      "n": 76,
+      "sha256": "166d8a110e2bf3d011422d1ca0ad02731b2c890dfafd0483a33f5cda8744b4ae"
+     },
+     "groups": [
+      "pro-M-B-jl1edu-3205-s01:43968111",
+      "pro-M-B-jl1edu-3205-s01:43968120",
+      "pro-M-B-jl1edu-3205-s01:43968121",
+      "pro-M-B-jl1edu-3205-s01:43968123",
+      "pro-M-B-jl1edu-3205-s01:43968124",
+      "pro-M-B-jl1edu-3205-s01:43968131",
+      "pro-M-B-jl1edu-3205-s01:43968132",
+      "pro-M-B-jl1edu-3205-s01:43968133",
+      "pro-M-B-jl1edu-3205-s01:43968359",
+      "pro-M-B-jl1edu-3205-s01:43968362",
+      "pro-M-B-jl1edu-3205-s01:43968363",
+      "pro-M-B-jl1edu-3205-s01:43968378",
+      "pro-M-B-jl1edu-3205-s01:43968379",
+      "pro-M-B-jl1edu-3205-s01:43968403",
+      "pro-M-B-jl1edu-3205-s01:43968406",
+      "pro-M-B-jl1edu-3205-s01:43968424",
+      "pro-M-B-jl1edu-3205-s01:43968705",
+      "pro-M-B-jl1edu-3205-s02:43971114",
+      "pro-M-B-jl1edu-3205-s02:43971115",
+      "pro-M-B-jl1edu-3205-s02:43971288",
+      "pro-M-B-jl1edu-3205-s02:43971289",
+      "pro-M-B-jl1edu-3205-s02:43971325",
+      "pro-M-B-jl1edu-3205-s02:43971331",
+      "pro-M-B-jl1edu-3205-s02:43971332",
+      "pro-M-B-jl1edu-3205-s02:43971334",
+      "pro-M-B-jl1edu-3205-s02:43971336",
+      "pro-M-B-jl1edu-3205-s02:43971339",
+      "pro-M-B-jl1edu-3205-s02:43971342",
+      "pro-M-B-jl1edu-3205-s02:43971343",
+      "pro-M-B-jl1edu-3205-s02:43971344",
+      "pro-M-B-jl1edu-3205-s02:43971364",
+      "pro-M-B-jl1edu-3205-s02:43971366",
+      "pro-M-B-jl1edu-3205-s02:43971367",
+      "pro-M-B-jl1edu-3205-s02:43971368",
+      "pro-M-B-jl1edu-3205-s02:43971369",
+      "pro-M-B-jl1edu-3205-s03:43973320",
+      "pro-M-B-jl1edu-3205-s03:43973321",
+      "pro-M-B-jl1edu-3205-s03:43973345",
+      "pro-M-B-jl1edu-3205-s03:43973347",
+      "pro-M-B-jl1edu-3205-s03:43973348",
+      "pro-M-B-jl1edu-3205-s03:43973350",
+      "pro-M-B-jl1edu-3205-s03:43973351",
+      "pro-M-B-jl1edu-3205-s03:43973352",
+      "pro-M-B-jl1edu-3205-s03:43973381",
+      "pro-M-B-jl1edu-3205-s03:43973398",
+      "pro-M-B-jl1edu-3205-s03:43973406",
+      "pro-M-B-jl1edu-3205-s03:43973408",
+      "pro-M-B-jl1edu-3205-s03:43973410",
+      "pro-M-B-jl1edu-3205-s03:43973424",
+      "pro-M-B-jl1edu-3205-s03:43973425",
+      "pro-M-B-jl1edu-3205-s03:43973427",
+      "pro-M-B-jl1edu-3205-s03:43973429",
+      "pro-M-B-jl1edu-3205-s03:43973449",
+      "pro-M-B-jl1edu-3205-s03:43973450",
+      "pro-M-B-jl1edu-3205-s03:43973459",
+      "pro-M-B-jl1edu-3205-s03:43973460",
+      "pro-M-B-jl1edu-3205-s03:43973461",
+      "pro-M-B-jl1edu-3205-s03:43973468",
+      "pro-M-B-jl1edu-3205-s03:43973471",
+      "pro-M-B-jl1edu-3205-s03:43973472",
+      "pro-M-B-jl1edu-3205-s03:43973479",
+      "pro-M-B-jl1edu-3205-s03:43973489",
+      "pro-M-B-jl1edu-3205-s03:43973500",
+      "pro-M-B-jl1edu-3205-s03:43973502",
+      "pro-M-B-jl1edu-3205-s03:43973503",
+      "pro-M-B-jl1edu-3205-s03:43973505",
+      "pro-M-B-jl1edu-3205-s03:43973506",
+      "pro-M-B-jl1edu-3205-s03:43973507",
+      "pro-M-B-jl1edu-3205-s03:43973512",
+      "pro-M-B-jl1edu-3205-s03:43973513",
+      "pro-M-B-jl1edu-3205-s03:43973514",
+      "pro-M-B-jl1edu-3205-s03:43973515",
+      "pro-M-B-jl1edu-3205-s03:43973519",
+      "pro-M-B-jl1edu-3205-s03:43973524",
+      "pro-M-B-jl1edu-3205-s03:43973526",
+      "pro-M-B-jl1edu-3205-s03:43973535"
+     ]
+    }
+   },
+   "classA_gate": "pro-M-A: class-A fill-crib gate score 16/16 vs 15/16 (A/provenance.json, scorer only)",
+   "classB_provenance": "pro-M-B: class-B key provenance phrase / fill / opening / xorlink, and B-only (258) vs A-overlap (4) (B/provenance.json, scorer only)"
+  },
+  "readings": {
+   "R1": "params pooled tie-aware top-1 on pro-M-A vs 0.40 (live K6 line) and 0.45 (draft TEST holds line), both reported: >= 0.45 holds; 0.40 <= x < 0.45 weakened (K6 not fired); < 0.40 K6 retraction",
+   "R2": "each method: called-byte precision at T(bytes,0.995) with CP95 lower bound (two-sided 95%): claim holds if CP95 lower >= 0.97; retracted if point < 0.97 with >= 30 calls; otherwise not evaluable (incl. 0 calls). acoustic on acoustic-sub, the others pooled",
+   "R3": "each method: called-bit precision at T(bits,0.995): holds if CP95 lower >= 0.99; retracted if point < 0.99; otherwise not evaluable / inconclusive (incl. 0 calls)",
+   "R4": "leakage flag if any control (built-in wrong-group / wrong-key, or derangement) has tie-aware top-1 > 0.05 on the items it provided predictions for (wg rows on wg-sub, wk on wk-sub, rule-prior wg on all labelled groups, derangements on their deranged groups); a flagged method's numbers on that set are leakage-suspect",
+   "R5": "R1-R4 computed on pro-M-B separately (never pooled with pro-M-A)",
+   "per_stratum_and_capture": "descriptive only"
+  },
+  "order": [
+   "all prediction files of a set exist and are hashed",
+   "post-run hash check",
+   "baselines written by the evaluator",
+   "score_M.py per set",
+   "report"
+  ],
+  "validity": "readings are stated only if the post-run hash check passes; a failed check is reported with the numbers marked void"
+ }
+}
