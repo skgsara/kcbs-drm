@@ -282,3 +282,11 @@ These rules are fixed before any score exists.
 - Run each method's wrong-group control as registered.
 - Never pool `s28-new` with any other set (DEV, live set C, `pro-M-A`, `pro-M-B`).
 - Before scoring, check that the label files still match the hashes in `seal.json`.
+
+## Scoring results
+
+- The four frozen mask methods were scored once on this set on 2026-11-29, under the run plan [`score/run_plan.json`](score/run_plan.json) (`dea1e3ab…af7c`, committed in `09efef1`). This updates "Methods run on the set: none" above. Full results: [`score/results.md`](score/results.md).
+- All 17 jobs finished with rc=0 between 07:01:46Z and 08:19:00Z. The 17 sealed files matched `seal.json` before the run, after it and after scoring. Truth was first read after every prediction file was hashed. An adversarial review re-derived the numbers: results stand, with corrections.
+- **R1 is retracted.** Params top-1 is 0.292 [0.252, 0.334], below the 0.40 line. Part of the drop is composition: 68% of the groups are 0x5x groups, where params scores 0.216 as on earlier sets. Outside them it scores 0.454, against 0.64–0.73 on earlier sets, on 52 groups mostly from one capture.
+- R2 is not evaluable for any method (params 39/39, CP95 lower 0.910). R3 holds for rule-prior, params and learned-disc; acoustic's is retracted on 10/11 bits. R4 raises no flag (highest control 0.025). The label check found no label that looks wrong.
+- Results are reported per capture and per time session, with the pooled total beside them. The set was not pooled with any other set, and the `origin/main` receiver workstream was not scored on it.
