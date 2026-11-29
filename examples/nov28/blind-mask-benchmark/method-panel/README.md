@@ -93,14 +93,21 @@ standard library. [Receipt audit](audit_dev.py)
 ## Independent controls
 
 **Scoring an abstention.** On an invented 200-item example, 199 predictions are
-certain and correct, and the last is missing. The registered evaluator assigns
-the missing item a uniform distribution. Its largest set with at least 99.5%
-empirical precision includes all 200 bytes and all 1,600 bits. A fixed 0.995
-confidence threshold includes 199 bytes and 1,592 bits. A reported bit-call
-count therefore needs its threshold definition and the number of supplied
-predictions. The CLI's short summary prints empirical counts, including when a
-frozen threshold is supplied. The full JSON carries the separate frozen result.
-[Statistical control](check_metric_control.py)
+certain and correct, and the last is missing. The registered evaluator
+(SHA-256 `2ed97232…955cb`) assigned the missing item a uniform distribution. Its
+largest set with at least 99.5% empirical precision included all 200 bytes and
+all 1,600 bits. A fixed 0.995 confidence threshold includes 199 bytes and 1,592
+bits. A reported bit-call count therefore needs its threshold definition and the
+number of supplied predictions. The registered CLI's short summary printed
+empirical counts, including when a frozen threshold was supplied; only the full
+JSON carried the frozen result.
+
+The readout patch of the evaluator treats a missing prediction as an abstention
+everywhere: it is uniform in log loss, never called (also by the empirical cut,
+which now gives 199 bytes and 1,592 bits), and counted as `missing` in every
+block. With `--frozen-thresholds` the short summary prints the frozen rows under
+`frozen` and oracle cuts only under `empirical`. Every frozen row carries a
+Clopper-Pearson 95% interval. [Statistical control](check_metric_control.py)
 
 **Decoder history.** Two stock synthetic encodes differ by one bit in frame
 205 and have 34 byte-identical frames after it. At 32 kHz their decoded PCM
