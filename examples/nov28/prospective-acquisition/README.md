@@ -201,3 +201,28 @@ in 623/623 and 365/365 overlapping groups, with no wrong key.
     class-B groups sit in Edogawa-6140-named captures although their keys came
     from the Yokohama run.
   - Methods receive only the `*.inputs.npz` files.
+
+## Session-M scoring results (2026-11-29)
+
+- **Run.** The registered plan ([`score-M/run_plan.json`](score-M/run_plan.json),
+  committed in `6501803` before any method run) was followed: all 38
+  registered jobs ran from 01:31:58Z to 06:12:05Z, and truth was first read at
+  06:12:48Z. An
+  adversarial review found that the *results stand, with corrections*. Full
+  results: [`score-M/results.md`](score-M/results.md).
+- **pro-M-A (class A, 1,555 groups).** Params top-1 is 0.468 [0.451, 0.485],
+  so R1 holds on its point estimate (bar 0.45). With 100-counter blocks the
+  interval is [0.418, 0.520], and 1,234 of the groups come from one Edogawa
+  6140 capture.
+- **Called bytes and bits.** Params holds on both sets: 1,288/1,291 (A) and
+  283/284 (B) bytes at T995, bits 0.9974 and 0.9964. Learned-disc's byte claim
+  (47/49) and acoustic's bit claim (34/35) are retracted on A under the
+  registered wording. Neither is statistically distinguishable from its target.
+- **pro-M-B (class B, 262 groups).** Params top-1 is 0.530 [0.489, 0.569]. The
+  gain over A is composition: within capture and mode class the sets agree.
+  There is no sign of class-B label errors.
+- **Controls.** R4 flags one control: the pro-M-B acoustic wrong-key control,
+  at 0.0667 on 60 items (4 hits in 12 groups; p = 0.018 against the ModePrior
+  rate). The flag is rule-mechanical and cannot be separated from a
+  key-independent channel at these counts. Every other control is at or below
+  0.0158.
