@@ -227,7 +227,7 @@ in 623/623 and 365/365 overlapping groups, with no wrong key.
   key-independent channel at these counts. Every other control is at or below
   0.0158.
 
-## Session-E label build: procedure registered 2026-11-29 ~22:10 UTC, before any session-E label is built
+## Session-E label build: procedure registered 2026-11-29 21:31 UTC (commit `5565561`), before any session-E label is built
 
 Session E was recorded for the common-clock check, but its 6140 kHz DRM channel is also prospective, out-of-time
 data for the frozen methods. Its groups are labelled with the session-M procedure, changed only as listed here.
