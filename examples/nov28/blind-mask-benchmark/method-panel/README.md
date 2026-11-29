@@ -13,6 +13,10 @@ published aggregates and their units. The frozen method runs have yet to be
 independently reproduced. The earlier registration separately documents label
 quality checks on the original archive. [Registered protocol](../protocol.md)
 
+**Update, November 28–29:** a registered re-measurement and an out-of-time live test of the four frozen
+methods are in [live-results.md](live-results.md). On 455 sealed live groups, params scores top-1 0.551
+with 459/461 called bytes correct; rule-prior's byte claim is retracted under its kill criterion.
+
 | method | script | idea |
 |---|---|---|
 | rule-prior | `scripts/mask_method_rule_prior.py` | consensus of the existing EVS field rules plus a context-conditioned byte prior |
