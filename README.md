@@ -29,6 +29,7 @@ python restore.py session-M/<recording> original.wav
 
 | recording | receiver | tuned Hz | DRM offset Hz | started (UTC) | seconds | parts | PCM SHA-256 |
 |---|---|---:|---:|---|---:|---:|---|
+| `session-E/7l4iou-6122-20261129T122127Z` | 7l4iou | 6122000 | +18000 | 2026-11-29T12:21:27.160091+00:00 | 3370.4 | 12 | `83c307dd9422756b…` |
 | `session-E/jl1edu-6122-20261129T122127Z` | jl1edu | 6122000 | +18000 | 2026-11-29T12:21:27.732646+00:00 | 2395.5 | 8 | `30c322e4f559f5d2…` |
 | `session-M/7l4iou-3205-20261128T195906Z` | 7l4iou | 3205000 | +0 | 2026-11-28T19:59:06.340397+00:00 | 277.6 | 1 | `4b5b9effd60d44ba…` |
 | `session-M/7l4iou-3205-20261128T201557Z` | 7l4iou | 3205000 | +0 | 2026-11-28T20:15:57.698346+00:00 | 348.4 | 2 | `5693aaecce590f49…` |
