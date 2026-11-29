@@ -345,7 +345,7 @@ No session-E label, key or truth file exists yet, and no mask method has read an
     captures.
   - Methods receive only the `*.inputs.npz` files.
 
-## Session-E scoring plan registered (2026-11-29 ~22:45 UTC, before any method run)
+## Session-E scoring plan registered (2026-11-29 22:17 UTC, commit `5326b0d`, before any method run)
 
 - **Plan.** [`score-E/run_plan.json`](score-E/run_plan.json), SHA-256 `6aa4cc4c…9268`, written from the sealed
   `*.inputs.npz` files only. It uses session M's scoring machinery, the frozen methods, the registered thresholds
