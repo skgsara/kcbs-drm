@@ -1,0 +1,122 @@
+{
+ "format": "kcbs-prospective-seal/1",
+ "stage": "label-E class A",
+ "created": "2026-11-29T21:54:00+00:00",
+ "procedure": {
+  "path": "examples/nov28/prospective-acquisition/README.md",
+  "sha256": "1e933e22fab77dc2ae2473ed3d50641cf83f2353ea9b17da33c07f8549aac038",
+  "registration_commit": "5565561",
+  "readme_commit_hashed": "a1276ed (5565561 plus a one-line correction of the registration time)"
+ },
+ "split": "pro-E-A",
+ "task": "T1",
+ "sealed": {
+  "inputs": {
+   "path": "work/acquire/label-E/A/pro-E-A.T1.inputs.npz",
+   "bytes": 3731680,
+   "sha256": "d329d05413c9eb97002300129581146f0f8a923bd9f693f7444827ed5199ea9a",
+   "content_sha256": "e794ac1e99307fe6821e286111744261814e5b3506a12485d3879aeb33ae48b6"
+  },
+  "truth": {
+   "path": "work/acquire/label-E/A/pro-E-A.T1.truth.npz",
+   "bytes": 16142,
+   "sha256": "e24544c5cd361c4eefbc7790200474618678644db1096806ae38b8139ac7ed54",
+   "content_sha256": "2b97c91fb2d6580aa32625315f4b8a17bf22907f6069210ce4bf99e926f5a18d"
+  },
+  "classA_keys": {
+   "path": "work/acquire/label-E/A/classA_keys.npz",
+   "bytes": 23566,
+   "sha256": "fb8d80aa4c87d6dd0a8d1e4f28ddd07e59f10967183672c941c84feb655c3f16",
+   "keys_content_sha256": "4da4a3d5b465b78149f30f06c928096ef67ecc27f72fbc9febb686356bec97ba",
+   "formula": "sha256(counters.astype('<u4').tobytes() + ks.tobytes())"
+  }
+ },
+ "supporting": {
+  "provenance.json": {
+   "path": "work/acquire/label-E/A/provenance.json",
+   "bytes": 730037,
+   "sha256": "8e34e6ba6cb1e4f089b5281c82a72e63cd1416a330d69e19a37f878811d20930"
+  },
+  "build_report.json": {
+   "path": "work/acquire/label-E/A/build_report.json",
+   "bytes": 222019,
+   "sha256": "7a04753143c9a04485585bd5012cde5b178bb091695c75a8c773bcde1712a2c3"
+  },
+  "build.log": {
+   "path": "work/acquire/label-E/A/build.log",
+   "bytes": 6119,
+   "sha256": "d971e4402e2841ce43de5a5dfa27a558ae69afe152e94b9f66832dc441218698"
+  },
+  "build_prospective_E.py": {
+   "path": "work/acquire/label-E/build_prospective_E.py",
+   "bytes": 50015,
+   "sha256": "62582a3ae78a6f0234e76194d879964d8cdb2bd88cb852441a9f41d85f3a6429"
+  },
+  "build_prospective.py (session-M original)": {
+   "path": "work/acquire/label-M/build_prospective.py",
+   "bytes": 48813,
+   "sha256": "007bb9b27edd48d4a87d4de2daafb7880220d4ef9309567bd86fd4fbe7c8a167"
+  },
+  "one_windowed.sh": {
+   "path": "work/acquire/label-E/demod/one_windowed.sh",
+   "bytes": 2799,
+   "sha256": "c73cd0820139fe7d5a03aab4190dc17e7e91cb5974cf3227403f8e62886573bd"
+  },
+  "demod-E/one.sh": {
+   "path": "work/acquire/demod-E/one.sh",
+   "bytes": 1084,
+   "sha256": "f534a962b39ac711950f8fbda3c6f65a398ab9c37cede7453f22489986122729"
+  }
+ },
+ "builder_imports": {
+  "path": "work/catchup/next/C/build_live.py",
+  "sha256": "6b48e653fc5770345709991c53d3757a0fb0d35bf63c35dd91bac9f2dbb0a531",
+  "functions": [
+   "parse_archive",
+   "parse_msc",
+   "du_fields_ok",
+   "du_crc_ok",
+   "fill_gate",
+   "plausible",
+   "sha256",
+   "now"
+  ],
+  "constants": {
+   "GATE": 15,
+   "SESSION_GAP": 750,
+   "FILL_CRIB_CODE": 6
+  }
+ },
+ "counts": {
+  "groups_in_npz": 1874,
+  "labelled_groups": 492,
+  "t1_items": 2460,
+  "sessions": 3,
+  "complete_groups": 1874,
+  "gate": {
+   "below_gate": 1382,
+   "admitted": 492
+  },
+  "conflict_counters_dropped": 0,
+  "excluded": 0,
+  "isolated_unlabelled_not_included": 0,
+  "labelled_rows_rechecked_against_keys": 492
+ },
+ "k5": {
+  "groups": 492,
+  "supplied": 7380,
+  "label_flagged": 0,
+  "groups_with_label_flags": 0,
+  "control_groups": 492,
+  "control_supplied": 7380,
+  "control_flagged": 2189,
+  "label_flag_rate": 0.0,
+  "control_flag_rate": 0.29661246612466124,
+  "label_flag_rate_max": 0.01,
+  "control_flag_rate_min": 0.1,
+  "stage_c_rule": "PASS",
+  "zero_label_flags": true,
+  "verdict": "PASS"
+ },
+ "methods_run_on_set": "none (sealed before any method run)"
+}

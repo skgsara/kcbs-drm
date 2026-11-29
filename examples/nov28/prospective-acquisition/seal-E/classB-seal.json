@@ -1,0 +1,718 @@
+{
+ "format": "kcbs-prospective-seal/1",
+ "stage": "label-E class B",
+ "created": "2026-11-29T21:54:00+00:00",
+ "procedure": {
+  "path": "examples/nov28/prospective-acquisition/README.md",
+  "sha256": "1e933e22fab77dc2ae2473ed3d50641cf83f2353ea9b17da33c07f8549aac038",
+  "amendment": "Class B, carousel-recovered (991b963)",
+  "deviation": "Session-M label build: deviations (924ddd8): --allow-sealed-input",
+  "session_E_registration": "Session-E label build (5565561)"
+ },
+ "split": "pro-E-B",
+ "task": "T1",
+ "sealed": {
+  "inputs": {
+   "path": "work/acquire/label-E/B/pro-E-B.T1.inputs.npz",
+   "bytes": 3732115,
+   "sha256": "1a4466e26ae0c7c79e78ed937077a2e9ba4adc81f73bb9a4d32bbecdc0ba6f80",
+   "content_sha256": "8a127e91e483fefb9b729349c3dc863ef499763f022c72f1a45e9dd554738009"
+  },
+  "truth": {
+   "path": "work/acquire/label-E/B/pro-E-B.T1.truth.npz",
+   "bytes": 16037,
+   "sha256": "b658dafd82bfacc87eed98932d16ae86e57ff5c15ab3bcf7aed005a1632a2f0e",
+   "content_sha256": "9becd2d360322de61b2a2e35ffaacb987f10b1b16555a25531d766fbfdaaf6e6"
+  },
+  "classB_keys": {
+   "path": "work/acquire/label-E/B/classB_keys.npz",
+   "bytes": 12427,
+   "sha256": "1a8f772ae99e03d85e2314550aad2913599dc03eaa63b82f7a4691615f30d611",
+   "keys_content_sha256": "755a4320f71c4363c0f9bdf9c927c4eaa9cc447dd765241548a15488dcc2d9e9",
+   "keys": 549,
+   "formula": "sha256(counters.astype('<u4').tobytes() + ks.tobytes())",
+   "note": "class-B keys after exclusions (tool provenance fill/opening/phrase/xorlink); in_npz flags the complete groups that are T1 labels"
+  },
+  "run_keys": {
+   "7l4iou-6140": {
+    "path": "work/acquire/label-E/B/run-7l4iou-6140/keys.npz",
+    "sha256": "c05e6449a2bd0bca5471ea356ef5de1444a3509d74dfdcc3fd99268cea80e657",
+    "content_sha256": "4df8eeacd92222e6dd479c77ccce17e7e99dad16d6359ddddb4f97181595a747",
+    "keys": 998,
+    "hashed_immediately_after_run": true,
+    "keyhash_record": "work/acquire/label-E/B/run-7l4iou-6140.keyhash.json",
+    "formula": "sha256(counters as u32 LE || ks (N,16) u8)",
+    "recorded_immediately_in": "work/acquire/label-E/B/run-7l4iou-6140.keyhash.json"
+   },
+   "jl1edu-6140": {
+    "path": "work/acquire/label-E/B/run-jl1edu-6140/keys.npz",
+    "sha256": "24f898db7dd55b9d8db9d5d5e080ec0180678e09ea6acedd01056fbdc4f28b9b",
+    "content_sha256": "6260b972c86b0b2e69fd0c6afafe320306835cc619e9538d508287201f66baab",
+    "keys": 45,
+    "hashed_immediately_after_run": true,
+    "keyhash_record": "work/acquire/label-E/B/run-jl1edu-6140.keyhash.json",
+    "formula": "sha256(counters as u32 LE || ks (N,16) u8)",
+    "recorded_immediately_in": "work/acquire/label-E/B/run-jl1edu-6140.keyhash.json"
+   }
+  }
+ },
+ "supporting": {
+  "provenance.json": {
+   "path": "work/acquire/label-E/B/provenance.json",
+   "bytes": 842552,
+   "sha256": "4b5611be8eddd4a6f65ad164f7ef98b4f7c666ddb6b84e89ed4f4fcd9ea49698"
+  },
+  "build_report.json": {
+   "path": "work/acquire/label-E/B/build_report.json",
+   "bytes": 103705,
+   "sha256": "fc5ec5e1f7c3f8a817bdb21ea100fb21df5f208e2995945a76e778b233ebe85f"
+  },
+  "build.log": {
+   "path": "work/acquire/label-E/B/build.log",
+   "bytes": 3856,
+   "sha256": "fb0ae095e204d657dc71959707fdf1a131820e35e4705d430dd5d55a80fcf4e2"
+  },
+  "excluded_counters.json": {
+   "path": "work/acquire/label-E/B/excluded_counters.json",
+   "bytes": 370,
+   "sha256": "40f75a2713ff945d17bd348147d8461f20b4dc637a6642177661041d06af890c"
+  },
+  "build_classB_E.py": {
+   "path": "work/acquire/label-E/B/build_classB_E.py",
+   "bytes": 39561,
+   "sha256": "4df5991b631dfe84c924d2ad70312aa0c9f4b191a4d0dd6e22854756b7b585f0"
+  },
+  "seal_classB_E.py": {
+   "path": "work/acquire/label-E/B/seal_classB_E.py",
+   "bytes": 10507,
+   "sha256": "20cac2c4c34262a59afd0569964eb1aff496f91e961431ce5fe36d7fde936a3b"
+  },
+  "run_classB_E.sh": {
+   "path": "work/acquire/label-E/B/run_classB_E.sh",
+   "bytes": 3271,
+   "sha256": "8b1fbe421d3ad18973a8b168ad5f9f6025d15a2e453eb4aa723b116b6a008a5f"
+  },
+  "invocations.log": {
+   "path": "work/acquire/label-E/B/invocations.log",
+   "bytes": 3169,
+   "sha256": "627acf8ea40f3a6ad81f1048cd7675b5031af34dbf76e36de895bc218daa2e84"
+  },
+  "attempt1-partial/NOTE.txt": {
+   "path": "work/acquire/label-E/B/attempt1-partial/NOTE.txt",
+   "bytes": 904,
+   "sha256": "4463ce5257d6ba2e28a199583f782a9a4b722cdd3af1fb486ee8d80ac9d6c41f"
+  },
+  "attempt1-partial/hashes.txt": {
+   "path": "work/acquire/label-E/B/attempt1-partial/hashes.txt",
+   "bytes": 543,
+   "sha256": "dce5e2ce0c230e0d6045532e42c31298508cb1b1a2c204e19cda4474f3e55047"
+  },
+  "inputs_manifest.json": {
+   "path": "work/acquire/label-E/B/inputs_manifest.json",
+   "bytes": 9950,
+   "sha256": "ab344531f0490167ae9786cad01058fc9c5f7e657b0b93986fda27fa255a7521"
+  },
+  "prepare_inputs_E.py": {
+   "path": "work/acquire/label-E/B/prepare_inputs_E.py",
+   "bytes": 10734,
+   "sha256": "ffcf8272e669824ab2693293e02ec53ffa70b4c0d0f43580ec421027d562c4e5"
+  },
+  "du-7l4iou-6140.npz": {
+   "path": "work/acquire/label-E/B/du-7l4iou-6140.npz",
+   "bytes": 4279618,
+   "sha256": "99fd1fce51232485ab9a422de99af6f7e35d5aba03ab1f99924cbaee64eecba4"
+  },
+  "du-jl1edu-6140.npz": {
+   "path": "work/acquire/label-E/B/du-jl1edu-6140.npz",
+   "bytes": 667675,
+   "sha256": "1ed592f47dbeb2980882187afe3d90502047c510663fe7797a7810ee45fdc557"
+  },
+  "seeds-7l4iou-6140.npz": {
+   "path": "work/acquire/label-E/B/seeds-7l4iou-6140.npz",
+   "bytes": 21155,
+   "sha256": "d51bc241765411a3d5ad841c0b1f0b9ca0b3ba97f167285ebf067253150c3f60"
+  },
+  "seeds-jl1edu-6140.npz": {
+   "path": "work/acquire/label-E/B/seeds-jl1edu-6140.npz",
+   "bytes": 3356,
+   "sha256": "fe2a8cc8bbf17c44c5e899bf2f62ec12a56d2ffe2276154cc11b940a435efb7b"
+  },
+  "run-7l4iou-6140/report.json": {
+   "path": "work/acquire/label-E/B/run-7l4iou-6140/report.json",
+   "bytes": 6707,
+   "sha256": "bc8f4b5b834cf7f7e4307f3831014868e3b24d2a0b5e48e4f2479fafcbdd441a"
+  },
+  "run-jl1edu-6140/report.json": {
+   "path": "work/acquire/label-E/B/run-jl1edu-6140/report.json",
+   "bytes": 6401,
+   "sha256": "ba12659bddda63629c7041bac6d0b5465048d7544a4b668f960eb2c8f33d48b6"
+  },
+  "run-7l4iou-6140.keyhash.json": {
+   "path": "work/acquire/label-E/B/run-7l4iou-6140.keyhash.json",
+   "bytes": 401,
+   "sha256": "b2c142d9e6224224de77978cf43c99792a3d5fb9b2e092460a39c34bf20c0ef4"
+  },
+  "run-jl1edu-6140.keyhash.json": {
+   "path": "work/acquire/label-E/B/run-jl1edu-6140.keyhash.json",
+   "bytes": 400,
+   "sha256": "ef9e7c5d858232477bbce8e67f7ac6e087dd086e26d872585519fe08ad485e63"
+  },
+  "run-7l4iou-6140.stdout": {
+   "path": "work/acquire/label-E/B/run-7l4iou-6140.stdout",
+   "bytes": 640,
+   "sha256": "625454a047db489d9537aaa7e65473de90a84a7302627f727458823b7cbc7368"
+  },
+  "run-jl1edu-6140.stdout": {
+   "path": "work/acquire/label-E/B/run-jl1edu-6140.stdout",
+   "bytes": 629,
+   "sha256": "c0012736c0b3a3ea1baa1e05d3eb914ef9f66762b5e473c2ccf42fd423e8583d"
+  }
+ },
+ "tool": {
+  "registered_commit": "996bbe4",
+  "files": {
+   "scripts/recover_carousel_keys.py": {
+    "working_tree_sha256": "154ba5f3ec3ea4d9063dff442da202bed745c129160e02046dc0eee67eba6ad1",
+    "registered_sha256": "154ba5f3ec3ea4d9063dff442da202bed745c129160e02046dc0eee67eba6ad1",
+    "identical": true
+   },
+   "scripts/parse_text_records.py": {
+    "working_tree_sha256": "cb724e5c64413d41b2cfbd0289eebe075c9e0c8f336595d3a8ce0041be1be2f6",
+    "registered_sha256": "cb724e5c64413d41b2cfbd0289eebe075c9e0c8f336595d3a8ce0041be1be2f6",
+    "identical": true
+   },
+   "scripts/tail_fill_audit.py": {
+    "working_tree_sha256": "e488d2448c484e082c2ee1a06d6a1a79cd7aa38abac3db7ee45da9ebf7b09123",
+    "registered_sha256": "e488d2448c484e082c2ee1a06d6a1a79cd7aa38abac3db7ee45da9ebf7b09123",
+    "identical": true
+   }
+  },
+  "pristine_copy_used": false,
+  "run_script": {
+   "path": "work/acquire/label-E/B/run_classB_E.sh",
+   "sha256": "8b1fbe421d3ad18973a8b168ad5f9f6025d15a2e453eb4aa723b116b6a008a5f"
+  },
+  "extra_flags": [
+   "--allow-sealed-input"
+  ],
+  "flags_note": "--workers 3 only sizes the optional EVS checker, which was not run (no --evs-check)"
+ },
+ "builder_imports": {
+  "build_prospective": {
+   "path": "work/acquire/label-E/build_prospective_E.py",
+   "sha256": "62582a3ae78a6f0234e76194d879964d8cdb2bd88cb852441a9f41d85f3a6429"
+  },
+  "build_live": {
+   "path": "work/catchup/next/C/build_live.py",
+   "sha256": "6b48e653fc5770345709991c53d3757a0fb0d35bf63c35dd91bac9f2dbb0a531"
+  },
+  "functions_used": [
+   "SESSION_GAP",
+   "fill_gate (report only)",
+   "TRACED",
+   "TRACED_SHA",
+   "bmb.unit_frames",
+   "bmb.runs_of",
+   "bmb.TASKS",
+   "bmb.role0_flag_check",
+   "bmb.npz_content_sha256"
+  ],
+  "constants": {
+   "SESSION_GAP": 750,
+   "CLASSB_TRUTH_SOURCE": 7
+  }
+ },
+ "classA": {
+  "seal": "work/acquire/label-E/A/seal.json",
+  "seal_sha256": "8c383cb8c253201483cc8cd90f543f21c9aa06a3232bb9db68ea81cdb9463392",
+  "rebuilt": false,
+  "groups_excluded": [],
+  "note": "class A untouched: no class-B key disagreed with a class-A key and no seed was contradicted"
+ },
+ "counts": {
+  "runs": 2,
+  "candidate_keys": 549,
+  "classB_conflicts_dropped": 0,
+  "keys_agreeing_in_two_runs": 2,
+  "ab_overlap": 4,
+  "ab_agree": 4,
+  "ab_disagree": 0,
+  "seed_audit_contradictions": 0,
+  "excluded_both_classes": 0,
+  "classA_groups_excluded": 0,
+  "classB_keys_after_exclusions": 549,
+  "classB_keys_not_complete_groups": 9,
+  "groups_in_npz": 1874,
+  "labelled_groups": 540,
+  "classB_only": 536,
+  "classA_overlap": 4,
+  "t1_items": 2700,
+  "sessions": 3,
+  "context_groups": 1334,
+  "complete_groups_not_included": 0,
+  "labelled_by_provenance": {
+   "xorlink": 33,
+   "phrase": 344,
+   "fill": 151,
+   "opening": 12
+  },
+  "labelled_by_assigned_stream": {
+   "7l4iou-6140": 535,
+   "jl1edu-6140": 5
+  },
+  "labelled_by_classA_status": {
+   "below_gate": 536,
+   "admitted": 4
+  },
+  "labelled_complete_in_producing_run_stream": 538,
+  "labelled_complete_in_two_streams": 45
+ },
+ "k5": {
+  "groups": 540,
+  "supplied": 8100,
+  "label_flagged": 0,
+  "groups_with_label_flags": 0,
+  "control_groups": 540,
+  "control_supplied": 8100,
+  "control_flagged": 2383,
+  "label_flag_rate": 0.0,
+  "control_flag_rate": 0.29419753086419753,
+  "label_flag_rate_max": 0.01,
+  "control_flag_rate_min": 0.1,
+  "stage_c_rule": "PASS",
+  "zero_label_flags": true,
+  "verdict": "PASS",
+  "by_provenance": {
+   "fill": {
+    "groups": 151,
+    "supplied": 2265,
+    "label_flagged": 0,
+    "groups_with_label_flags": 0,
+    "control_groups": 151,
+    "control_supplied": 2265,
+    "control_flagged": 680,
+    "label_flag_rate": 0.0,
+    "control_flag_rate": 0.30022075055187636
+   },
+   "opening": {
+    "groups": 12,
+    "supplied": 180,
+    "label_flagged": 0,
+    "groups_with_label_flags": 0,
+    "control_groups": 12,
+    "control_supplied": 180,
+    "control_flagged": 56,
+    "label_flag_rate": 0.0,
+    "control_flag_rate": 0.3111111111111111
+   },
+   "phrase": {
+    "groups": 344,
+    "supplied": 5160,
+    "label_flagged": 0,
+    "groups_with_label_flags": 0,
+    "control_groups": 344,
+    "control_supplied": 5160,
+    "control_flagged": 1561,
+    "label_flag_rate": 0.0,
+    "control_flag_rate": 0.30251937984496124
+   },
+   "xorlink": {
+    "groups": 33,
+    "supplied": 495,
+    "label_flagged": 0,
+    "groups_with_label_flags": 0,
+    "control_groups": 33,
+    "control_supplied": 495,
+    "control_flagged": 86,
+    "label_flag_rate": 0.0,
+    "control_flag_rate": 0.17373737373737375
+   }
+  },
+  "by_classA_overlap": {
+   "classA_overlap": {
+    "groups": 4,
+    "supplied": 60,
+    "label_flagged": 0,
+    "groups_with_label_flags": 0,
+    "control_groups": 4,
+    "control_supplied": 60,
+    "control_flagged": 8,
+    "label_flag_rate": 0.0,
+    "control_flag_rate": 0.13333333333333333
+   },
+   "classB_only": {
+    "groups": 536,
+    "supplied": 8040,
+    "label_flagged": 0,
+    "groups_with_label_flags": 0,
+    "control_groups": 536,
+    "control_supplied": 8040,
+    "control_flagged": 2375,
+    "label_flag_rate": 0.0,
+    "control_flag_rate": 0.29539800995024873
+   }
+  },
+  "limits": "role 0 only (ks[0..10]); cannot see ks[11..15], the T1 targets"
+ },
+ "per_rc": {
+  "7l4iou-6140": {
+   "status": "ok",
+   "received_groups": 2272,
+   "complete_groups": 1750,
+   "seeds_in": 458,
+   "seeds_used": 458,
+   "readme_admitted_pre_dedup": 458,
+   "classA_keyed_groups_of_other_streams_complete_here": 0,
+   "period": {
+    "detected": 682,
+    "confirmed": true,
+    "reason": null,
+    "records_scanned": 304,
+    "distance_histogram_top": [
+     [
+      682,
+      70
+     ],
+     [
+      1364,
+      66
+     ],
+     [
+      2046,
+      27
+     ],
+     [
+      1957,
+      18
+     ],
+     [
+      2639,
+      16
+     ],
+     [
+      2728,
+      8
+     ],
+     [
+      5367,
+      5
+     ],
+     [
+      3321,
+      5
+     ]
+    ],
+    "gate_a_recurring_records": {
+     "682": 273,
+     "1364": 194,
+     "2046": 141,
+     "1957": 40,
+     "2639": 60
+    },
+    "gate_a_controls": {
+     "-3": 0,
+     "-2": 0,
+     "-1": 0,
+     "+1": 0,
+     "+2": 0,
+     "+3": 0
+    },
+    "gate_a_score_at_period": 273,
+    "best_gate_a_control": 0,
+    "margin_ratio": "inf (no control recurrence)",
+    "rule": ">= 4 recurring records at P and more than twice the best of P-3/-2/-1/+1/+2/+3"
+   },
+   "xorlink": {
+    "enabled": true,
+    "blocked": false,
+    "links": 39,
+    "rounds": [
+     {
+      "round": 1,
+      "control_links": {
+       "-3": 0,
+       "-2": 0,
+       "-1": 0,
+       "+1": 0,
+       "+2": 0,
+       "+3": 0
+      }
+     },
+     {
+      "round": 2,
+      "control_links": {
+       "-3": 0,
+       "-2": 0,
+       "-1": 0,
+       "+1": 0,
+       "+2": 0,
+       "+3": 0
+      }
+     }
+    ],
+    "max_control_links_any_round": 0
+   },
+   "controls_link_at_wrong_period": false,
+   "registered_control_row": {
+    "at_period": 6,
+    "controls": {
+     "-3": 0,
+     "-2": 0,
+     "-1": 0,
+     "+1": 0,
+     "+2": 0,
+     "+3": 0
+    }
+   },
+   "diagnostic_rows_with_control_links": [
+    "strict|unfiltered",
+    "upstream|filtered",
+    "upstream|unfiltered"
+   ],
+   "seed_audit": {
+    "seeds_linked": 0,
+    "contradicted": 0,
+    "dropped": []
+   },
+   "proposals_by_class": {
+    "fill": 238,
+    "phrase": 970,
+    "opening": 40
+   },
+   "output_by_provenance": {
+    "seed": 458,
+    "fill": 148,
+    "opening": 12,
+    "phrase": 341,
+    "xorlink": 39
+   },
+   "new_keys": 540,
+   "new_keys_by_provenance": {
+    "xorlink": 39,
+    "phrase": 341,
+    "fill": 148,
+    "opening": 12
+   },
+   "classB_keys_discarded_by_amendment": false,
+   "classB_keys_after_exclusions": 540,
+   "classB_labelled_in_npz": 531,
+   "classB_keys_not_in_npz": 9,
+   "npz_groups_by_assigned_stream": {
+    "7l4iou-6140": 529,
+    "jl1edu-6140": 2
+   },
+   "classB_only_in_npz": 530,
+   "classA_overlap_in_npz": 1,
+   "ab_overlap_same_stream": {
+    "n": 0,
+    "note": "0 by construction: same-stream class-A keys are this run's seeds"
+   },
+   "ab_overlap_other_stream": {
+    "n": 1,
+    "agree": 1,
+    "disagree": 0,
+    "classA_streams": {
+     "jl1edu-6140": 1
+    },
+    "counters": [
+     44018089
+    ]
+   },
+   "classA_keyed_other_stream_complete_here_recovered": {
+    "complete_here": 0,
+    "recovered_by_classB": 0
+   },
+   "excluded_both_classes": 0,
+   "k5": {
+    "groups": 531,
+    "supplied": 7965,
+    "label_flagged": 0,
+    "groups_with_label_flags": 0,
+    "control_groups": 531,
+    "control_supplied": 7965,
+    "control_flagged": 2341,
+    "label_flag_rate": 0.0,
+    "control_flag_rate": 0.29391086001255495
+   }
+  },
+  "jl1edu-6140": {
+   "status": "ok",
+   "received_groups": 386,
+   "complete_groups": 267,
+   "seeds_in": 34,
+   "seeds_used": 34,
+   "readme_admitted_pre_dedup": 74,
+   "classA_keyed_groups_of_other_streams_complete_here": 40,
+   "period": {
+    "detected": 4685,
+    "confirmed": true,
+    "reason": null,
+    "records_scanned": 42,
+    "distance_histogram_top": [
+     [
+      4685,
+      2
+     ],
+     [
+      6049,
+      1
+     ],
+     [
+      1364,
+      1
+     ]
+    ],
+    "gate_a_recurring_records": {
+     "4685": 4,
+     "6049": 2,
+     "1364": 2
+    },
+    "gate_a_controls": {
+     "-3": 0,
+     "-2": 0,
+     "-1": 0,
+     "+1": 0,
+     "+2": 0,
+     "+3": 0
+    },
+    "gate_a_score_at_period": 4,
+    "best_gate_a_control": 0,
+    "margin_ratio": "inf (no control recurrence)",
+    "rule": ">= 4 recurring records at P and more than twice the best of P-3/-2/-1/+1/+2/+3"
+   },
+   "xorlink": {
+    "enabled": true,
+    "blocked": false,
+    "links": 0,
+    "rounds": [
+     {
+      "round": 1,
+      "control_links": {
+       "-3": 0,
+       "-2": 0,
+       "-1": 0,
+       "+1": 0,
+       "+2": 0,
+       "+3": 0
+      }
+     },
+     {
+      "round": 2,
+      "control_links": {
+       "-3": 0,
+       "-2": 0,
+       "-1": 0,
+       "+1": 0,
+       "+2": 0,
+       "+3": 0
+      }
+     }
+    ],
+    "max_control_links_any_round": 0
+   },
+   "controls_link_at_wrong_period": false,
+   "registered_control_row": {
+    "at_period": 0,
+    "controls": {
+     "-3": 0,
+     "-2": 0,
+     "-1": 0,
+     "+1": 0,
+     "+2": 0,
+     "+3": 0
+    }
+   },
+   "diagnostic_rows_with_control_links": [],
+   "seed_audit": {
+    "seeds_linked": 0,
+    "contradicted": 0,
+    "dropped": []
+   },
+   "proposals_by_class": {
+    "fill": 70,
+    "phrase": 135,
+    "opening": 5
+   },
+   "output_by_provenance": {
+    "seed": 34,
+    "fill": 6,
+    "opening": 0,
+    "phrase": 5,
+    "xorlink": 0
+   },
+   "new_keys": 11,
+   "new_keys_by_provenance": {
+    "fill": 6,
+    "phrase": 5
+   },
+   "classB_keys_discarded_by_amendment": false,
+   "classB_keys_after_exclusions": 11,
+   "classB_labelled_in_npz": 11,
+   "classB_keys_not_in_npz": 0,
+   "npz_groups_by_assigned_stream": {
+    "7l4iou-6140": 8,
+    "jl1edu-6140": 3
+   },
+   "classB_only_in_npz": 8,
+   "classA_overlap_in_npz": 3,
+   "ab_overlap_same_stream": {
+    "n": 0,
+    "note": "0 by construction: same-stream class-A keys are this run's seeds"
+   },
+   "ab_overlap_other_stream": {
+    "n": 3,
+    "agree": 3,
+    "disagree": 0,
+    "classA_streams": {
+     "7l4iou-6140": 3
+    },
+    "counters": [
+     44017997,
+     44018005,
+     44019567
+    ]
+   },
+   "classA_keyed_other_stream_complete_here_recovered": {
+    "complete_here": 40,
+    "recovered_by_classB": 3
+   },
+   "excluded_both_classes": 0,
+   "k5": {
+    "groups": 11,
+    "supplied": 165,
+    "label_flagged": 0,
+    "groups_with_label_flags": 0,
+    "control_groups": 11,
+    "control_supplied": 165,
+    "control_flagged": 43,
+    "label_flag_rate": 0.0,
+    "control_flag_rate": 0.2606060606060606
+   }
+  },
+  "7l4iou-3205": "not recorded, not run",
+  "jl1edu-3205": "not recorded, not run"
+ },
+ "invocations": [
+  {
+   "started_utc": "2026-11-29T21:36:06Z",
+   "rc": "7l4iou-6140",
+   "note": "(class B run; registered deviation 924ddd8 / session-E registration 5565561: --allow-sealed-input)",
+   "cmd": "nice -n 10 python3 -B scripts/recover_carousel_keys.py --data-units work/acquire/label-E/B/du-7l4iou-6140.npz --seeds work/acquire/label-E/B/seeds-7l4iou-6140.npz --workers 3 --allow-sealed-input --out work/acquire/label-E/B/run-7l4iou-6140/",
+   "exit": 0,
+   "wall_s": 15.7,
+   "end_utc": "2026-11-29T21:36:22Z",
+   "refused_by_path_guard": false
+  },
+  {
+   "started_utc": "2026-11-29T21:36:22Z",
+   "rc": "jl1edu-6140",
+   "note": "(class B run; registered deviation 924ddd8 / session-E registration 5565561: --allow-sealed-input)",
+   "cmd": "nice -n 10 python3 -B scripts/recover_carousel_keys.py --data-units work/acquire/label-E/B/du-jl1edu-6140.npz --seeds work/acquire/label-E/B/seeds-jl1edu-6140.npz --workers 3 --allow-sealed-input --out work/acquire/label-E/B/run-jl1edu-6140/",
+   "exit": 0,
+   "wall_s": 2.1,
+   "end_utc": "2026-11-29T21:36:24Z",
+   "refused_by_path_guard": false
+  }
+ ],
+ "methods_run_on_set": "none"
+}

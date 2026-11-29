@@ -283,3 +283,64 @@ No session-E label, key or truth file exists yet, and no mask method has read an
   - The two classes are scored separately, and never pooled with each other or with any other set.
   - Per-receiver results use each group's own streams.
 - **Null outcome.** If either class has too few groups for a reading, that reading is reported as not evaluable.
+
+## Session-E classes A and B sealed (2026-11-29 ~21:55 UTC, before any method read either class)
+
+- **Seals.** [`seal-E/classA-seal.json`](seal-E/classA-seal.json) and
+  [`seal-E/classB-seal.json`](seal-E/classB-seal.json) hold the file and content hashes of each sealed set, its keys
+  and supporting files. The class-B seal also records the run `keys.npz` hashes taken at run time.
+- **Demod timing (disclosed).** The registered 600 s / 60 s windowed demod started at 21:29:47, about 80 s before
+  the registration commit (21:31:10).
+  - Demod output carries no labels and is deterministic.
+  - Each long segment's first window is byte-identical to the earlier exploratory pass, which starts at the same
+    point.
+  - The label build ran after the commit, at 21:33.
+- **pro-E-A (class A).**
+  - 1,874 complete groups from 16 dumps; one Yokohama window decoded nothing.
+  - 492 groups are labelled at the ≥ 15/16 fill gate, giving 2,460 T1 items in 3 captures.
+  - 0 counters conflict and 0 are excluded. Every exclusion source (a)–(j) has 0 hits.
+  - 143 groups are complete in both streams. They are kept once, in the Edogawa stream.
+  - Admitted before de-duplication: Edogawa 458, Yokohama 74 (34 assigned to it plus 40 shared).
+  - K5 passed: 0 decoder flags on 7,380 role-0 frames, against 29.7% on the wrong-key control.
+- **pro-E-B (class B).**
+  - **Edogawa 6140.** Period 682 is confirmed: 273 recurring records, against 0 at every P±1..3 control. The run
+    gave 540 new keys: 341 phrase, 148 fill, 39 XOR-link and 12 opening.
+  - **Yokohama 6140.** The tool's period 4,685 passed the confirmation rule at its minimum. Its 4 records are two
+    record pairs recurring across a carousel edit, not the carousel period: 4,685 = 1,957 + 4 × 682, matching
+    Edogawa's recurrence distances on the same broadcast. The run gave 11 new keys (6 fill, 5 phrase):
+    - 5 agree with Edogawa keys on all 16 bytes;
+    - 6 are Yokohama-only.
+  - **Discard rules.** No registered discard rule fired. There are no XOR-link control links, no A-vs-B
+    disagreement and no seed contradiction.
+  - **Set size.** 549 class-B keys label 540 complete groups, giving 2,700 T1 items. 4 of these groups are also
+    labelled in class A, and all 4 agree. 536 are class-B only.
+  - K5 passed: 0 flags on 8,100 role-0 frames, against 29.4% on the control.
+- **Build note.** The first class-B build crashed while writing its report: a session-M script name was left in the
+  report code. Its outputs were deleted before anything read them. The rebuild produced byte-identical files. See
+  `work/acquire/label-E/B/attempt1-partial/NOTE.txt`, which is sealed.
+- **Verification.** Five independent verifiers, three for class A and two for class B, all returned
+  SEAL_WITH_NOTES, with no blocker.
+  - **Class A re-derives exactly with an independent parser and gate.**
+    - All 492 labels match.
+    - The 768 shared (counter, phase) DUs in the 60 s window overlaps are byte-identical.
+    - None of the exploratory 30 s-overlap dumps was used.
+  - **Amendment-1 section 10.3 text-repeat check on class A.**
+    - 455 of the 492 groups are confirmed, 19 have no informative block and 18 are unconfirmed.
+    - Wrong-key nulls confirm 0 blocks.
+    - One group (counter 44019563) rests on the gate alone; nothing contradicts it.
+    - With one fixed period, the 10.3 "contradicted" rule mis-flags 7 groups on this hour, because the carousel
+      changes during it. No audited-label readout is therefore registered for session E.
+  - **Class B.** 495 of 540 labels have key bytes 11–15 inside the CRC span of a recurring multi-group record
+    (session M: 246 of 258).
+    - Of the rest, 9 rest on zero padding, 29 on XOR-link agreement and 1 on a non-recurring CRC span.
+    - 5 fill labels rest only on the mandatory fill block that follows a recurring record. These are the weakest
+      labels in the set.
+    - A wrong-key null removes all of this evidence.
+  - **Copied report text.** One sentence of the class-B report text, copied from session M, says every labelled
+    group is complete in the stream of the run that keyed it. This holds for 538 of 540 groups.
+- **Scoring rules.** Classes A and B are scored separately and never pooled.
+  - Per-receiver results use each group's own streams. 8 Yokohama-run labels sit in the Edogawa-named capture, and
+    2 Edogawa-run labels sit in Yokohama captures.
+  - The three captures are one broadcast and are not independent samples. As in `pro-M-A`, `run_id` can span
+    captures.
+  - Methods receive only the `*.inputs.npz` files.
