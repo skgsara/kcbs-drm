@@ -622,6 +622,33 @@ class SealedGuardTest(unittest.TestCase):
                     self.assertTrue(report['frozen_thresholds']['in_sample_on_scored_truth'])
                     self.assertTrue(any('in-sample' in w for w in report['warnings']))
 
+    def test_baseline_only_call_on_sealed_split_needs_frozen_thresholds(self):
+        """The sealed-run driver's ModePrior equivalence check calls the baseline mode on the TEST truth copy:
+        without --frozen-thresholds that call is refused; with complete frozen thresholds it writes the
+        mode_prior baseline predictions (scripts/run_sealed_test.py relies on both)."""
+        rng = np.random.default_rng(5)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            truth, _ = toy_files(tmp, split='test', truth_name='copy.truth.npz', with_inputs=True)
+            inputs = tmp/'copy.inputs.npz'
+            prior = tmp/'prior.npz'
+            ModePriorTest().make_labels(prior, 'A', 3, rng)
+            r = run_cli('--truth', truth, '--inputs', inputs, '--prior-train', prior,
+                        '--write-baseline-predictions', tmp/'b1', '--out', tmp/'r1.json')
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn('protocol rule 3', r.stderr)
+            self.assertFalse((tmp/'b1').exists())
+            thr = write_thresholds(tmp/'t.json', {'0.995': None, '0.98': None}, {'0.995': 0.9999, '0.98': 0.999})
+            r = run_cli('--truth', truth, '--inputs', inputs, '--prior-train', prior, '--frozen-thresholds', thr,
+                        '--frozen-key', 'method', '--write-baseline-predictions', tmp/'b2', '--out', tmp/'r2.json')
+            self.assertEqual(r.returncode, 0, r.stderr)
+            with np.load(tmp/'b2'/'test.T1.mode_prior.npz') as d:
+                self.assertEqual(str(d['split']), 'test')
+                self.assertEqual(len(d['group']), 20)
+                self.assertEqual(d['logp'].shape, (20, 256))
+            report = json.loads((tmp/'r2.json').read_text())
+            self.assertIn('frozen', report['metrics']['baselines']['mode_prior']['bits'])
+
 
 class ExtraBlocksTest(unittest.TestCase):
     """(d) --exclude-items and --stratum mode-class add blocks without touching the main block."""
