@@ -344,3 +344,18 @@ No session-E label, key or truth file exists yet, and no mask method has read an
   - The three captures are one broadcast and are not independent samples. As in `pro-M-A`, `run_id` can span
     captures.
   - Methods receive only the `*.inputs.npz` files.
+
+## Session-E scoring plan registered (2026-11-29 ~22:45 UTC, before any method run)
+
+- **Plan.** [`score-E/run_plan.json`](score-E/run_plan.json), SHA-256 `6aa4cc4c…9268`, written from the sealed
+  `*.inputs.npz` files only. It uses session M's scoring machinery, the frozen methods, the registered thresholds
+  and readings R1–R5, and keeps pro-E-A and pro-E-B separate.
+- **Deviations from session M.** Every deviation is listed in the plan:
+  - the amendment-1 patched evaluator. Its method-facing API is identical to the registered one, and the scorer
+    re-scores stage S's live set exactly (15 of 15 rows).
+  - subsample sizes: acoustic 100 + 100 groups, wrong-group 250 + 250, wrong-key 25 + 25.
+  - a counter-block bootstrap with 100-counter blocks, reported beside the group bootstrap. It is descriptive.
+- **Review.** Two reviewers checked the plan and the ported scripts before this commit.
+  - They found one blocker: the new bootstrap code was handed row indices instead of group ids, which would have
+    crashed the scorer.
+  - That blocker and every other review item were fixed, unit-tested and re-reviewed.
