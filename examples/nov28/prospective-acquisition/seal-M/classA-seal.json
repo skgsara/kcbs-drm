@@ -1,0 +1,110 @@
+{
+ "format": "kcbs-prospective-seal/1",
+ "stage": "label-M class A",
+ "created": "2026-11-29T00:34:47+00:00",
+ "procedure": {
+  "path": "examples/nov28/prospective-acquisition/README.md",
+  "sha256": "0910023ffaae814b55e8400c2a8b5d3a3792f1fb6d64f1a942f17f3c50cc68f3"
+ },
+ "split": "pro-M-A",
+ "task": "T1",
+ "sealed": {
+  "inputs": {
+   "path": "work/acquire/label-M/A/pro-M-A.T1.inputs.npz",
+   "bytes": 11889493,
+   "sha256": "eaaec44f908d031a078f54f3b60fe220549978f24e45e7bfec51e69eb8419c9b",
+   "content_sha256": "ec6085ca713a9c7c32d0c1a276dbb042a1059acd80a5f2f581ece44f36dfbc29"
+  },
+  "truth": {
+   "path": "work/acquire/label-M/A/pro-M-A.T1.truth.npz",
+   "bytes": 46020,
+   "sha256": "dc463a65882b48b230805471a4260aadad9fb8f6270c90201f6fd6f73542bc0b",
+   "content_sha256": "08199ffd60cb30000fc2100b66d8c8525c4d2b23f47c8e2da9c9b98fb00559c0"
+  },
+  "classA_keys": {
+   "path": "work/acquire/label-M/A/classA_keys.npz",
+   "bytes": 68398,
+   "sha256": "3ae7ec6e0383485be3eda724a1abe22ac1f98124527ce66208ff1ecf2ddfb4b6",
+   "keys_content_sha256": "1308833d8881e5936a618c8fb7280e36dcf11f5435d11a2b0544997561323ade",
+   "formula": "sha256(counters.astype('<u4').tobytes() + ks.tobytes())"
+  }
+ },
+ "supporting": {
+  "provenance.json": {
+   "path": "work/acquire/label-M/A/provenance.json",
+   "bytes": 2284292,
+   "sha256": "c4353bf07c0bc732618d3d94073b8befc3fcf545221ca5f724d884c7e8bb3b07"
+  },
+  "build_report.json": {
+   "path": "work/acquire/label-M/A/build_report.json",
+   "bytes": 471770,
+   "sha256": "62623eb2548ee77081c68235ac179e07825332e822e123fa8e7d980d74724f6e"
+  },
+  "build.log": {
+   "path": "work/acquire/label-M/A/build.log",
+   "bytes": 8724,
+   "sha256": "cb4acc28a3eabb21f313195a6a60d0997b5e4877e5600e9d5f70f57388bd69ad"
+  },
+  "build_prospective.py": {
+   "path": "work/acquire/label-M/build_prospective.py",
+   "bytes": 48813,
+   "sha256": "007bb9b27edd48d4a87d4de2daafb7880220d4ef9309567bd86fd4fbe7c8a167"
+  },
+  "one_windowed.sh": {
+   "path": "work/acquire/label-M/demod/one_windowed.sh",
+   "bytes": 2759,
+   "sha256": "3ed7688a760eea311513caaa74e047daf412318b879e2aca64befbe4ef67a045"
+  }
+ },
+ "builder_imports": {
+  "path": "work/catchup/next/C/build_live.py",
+  "sha256": "6b48e653fc5770345709991c53d3757a0fb0d35bf63c35dd91bac9f2dbb0a531",
+  "functions": [
+   "parse_archive",
+   "parse_msc",
+   "du_fields_ok",
+   "du_crc_ok",
+   "fill_gate",
+   "plausible",
+   "sha256",
+   "now"
+  ],
+  "constants": {
+   "GATE": 15,
+   "SESSION_GAP": 750,
+   "FILL_CRIB_CODE": 6
+  }
+ },
+ "counts": {
+  "groups_in_npz": 5976,
+  "labelled_groups": 1555,
+  "t1_items": 7775,
+  "sessions": 6,
+  "complete_groups": 5976,
+  "gate": {
+   "below_gate": 4417,
+   "admitted": 1555,
+   "ambiguous": 4
+  },
+  "conflict_counters_dropped": 0,
+  "excluded": 0,
+  "isolated_unlabelled_not_included": 0
+ },
+ "k5": {
+  "groups": 1555,
+  "supplied": 23325,
+  "label_flagged": 0,
+  "groups_with_label_flags": 0,
+  "control_groups": 1554,
+  "control_supplied": 23310,
+  "control_flagged": 6817,
+  "label_flag_rate": 0.0,
+  "control_flag_rate": 0.29244959244959245,
+  "label_flag_rate_max": 0.01,
+  "control_flag_rate_min": 0.1,
+  "stage_c_rule": "PASS",
+  "zero_label_flags": true,
+  "verdict": "PASS"
+ },
+ "methods_run_on_set": "none (sealed before any method run)"
+}

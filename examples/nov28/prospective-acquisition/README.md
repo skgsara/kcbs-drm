@@ -125,3 +125,41 @@ in 623/623 and 365/365 overlapping groups, with no wrong key.
   Yokohama 3205 passed the probe gate at 18 dB but barely decodes. Its 6140
   probe was 2.0 dB, below the gate. The registered assignment is kept. Nearly
   all prospective groups from session M are expected to come from Edogawa.
+
+## Session-M label build: deviations registered 2026-11-29 ~00:55 UTC, before class B ran and before any method read either class
+
+- **Class A is sealed and its hashes are committed.** The manifest is
+  [`seal-M/classA-seal.json`](seal-M/classA-seal.json).
+  - 5,976 complete groups, 1,555 labelled at the ≥15/16 fill gate, 7,775 T1
+    items. 0 counters were excluded and 0 conflicted.
+  - K5 passed: 0 decoder flags on 23,325 role-0 frames. The wrong-key control
+    flagged 29.2%.
+  - Two independent verifiers re-derived every label. One used its own parser
+    on the raw dumps; the other re-derived counts, exclusions and hashes. Both
+    returned SEAL_WITH_NOTES.
+  - **No method may read `pro-M-A` until class B has run and its exclusions are
+    applied.**
+- **Demodulation windows.** `demod_iq_window.py` accepts at most 600 s.
+  Segments longer than that were demodulated in 600 s windows with 60 s overlap.
+  The extraction, Dream binary and settings are otherwise unchanged. A counter
+  is kept only where overlapping copies are byte-identical.
+- **Class B invocation.** The registered tool, unchanged since `996bbe4`, guards
+  its inputs against `*/work/acquire/*`, so all three default runs were refused
+  before reading anything.
+  - Class B is run with the single extra flag `--allow-sealed-input`.
+  - For these inputs the flag only lifts the path guard. The sealed-counter
+    check also passes without it: session-M counters 43,967,982–43,980,017 lie
+    outside 43,730,000–43,772,000. The capture-id split check is unused.
+  - All algorithm settings stay at their defaults: link rule, ambiguous-source
+    filter, P±1..3 controls, phrase corpus and its exclusions.
+- **Per-receiver reporting** uses the groups each stream decoded itself before
+  cross-stream de-duplication:
+
+  | stream | admitted groups |
+  |---|---:|
+  | Edogawa 3205 | 68 |
+  | Yokohama 3205 | 317 |
+  | Edogawa 6140 | 1,234 |
+
+  Of these, 64 groups are admitted in two streams. The two copies are
+  byte-identical, because 3205 and 6140 carry the same data units.
