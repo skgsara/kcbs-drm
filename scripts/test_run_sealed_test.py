@@ -7,11 +7,15 @@ import io
 import json
 import os
 from pathlib import Path
+import signal
 import stat
+import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
+from unittest import mock
 
 import numpy as np
 
@@ -442,8 +446,343 @@ class DryRunTest(unittest.TestCase):
         self.assertEqual(prot['work/benchmark/real'], '0o111')
         self.assertNotIn('work/benchmark/tasks/test.T1.inputs.npz', prot)
         self.assertNotIn('work/benchmark/real/nov25-0448+0457-3205-hik.npz', prot)
+        self.assertEqual(prot['work/benchmark/synthetic/syn-test.npz'], '0o000')
+        self.assertEqual(prot['work/carousel-port'], '0o000')
+        self.assertEqual(prot['.claude/worktrees'], '0o000')
+        self.assertNotIn('work/carousel-port/quarantine', prot)
+        reh = [j['name'] for j in doc['rehearsal']['jobs']]
+        self.assertEqual(reh, ['rehearsal:rule-prior:main', 'rehearsal:modeprior', 'rehearsal:params:main',
+                               'rehearsal:learned-disc:main', 'rehearsal:acoustic:main:01'])
+        self.assertEqual(doc['checks']['sealed_stage'], 'deferred (sealed files are not opened in this mode)')
         if 'EVALUATOR_SHA256_TBD' in (rs.REPO/rs.AMENDMENT_REL).read_text():
             self.assertFalse(doc['ready'])
+
+
+class LeakageClaimTest(unittest.TestCase):
+    def test_a_flagged_method_claims_are_not_established_and_retractions_stand(self):
+        c = rs.DEFAULT_CONSTANTS
+
+        def res(top1, bits, bytes_):
+            r = {'0.995': {'bits': dict(zip(('called', 'correct', 'precision', 'cp95_lower'), bits)),
+                           'bytes': dict(zip(('called', 'correct', 'precision', 'cp95_lower'), bytes_))}, 'top1': top1,
+                 'top1_on_provided': top1}
+            return {'rows': {'pooled': r, 'acoustic_completed': r}}
+        results = {'params': res(0.47, (10000, 9990, 0.999, 0.9983), (500, 498, 0.996, 0.9856)),
+                   'rule-prior': res(0.15, (2000, 1900, 0.95, 0.94), (12, 9, 0.75, 0.43)),
+                   'wg:params': res(0.08, (1, 1, 1.0, 0.1), (1, 1, 1.0, 0.1)),      # wrong-group control above 0.05
+                   'wg:rule-prior': res(0.20, (1, 1, 1.0, 0.1), (1, 1, 1.0, 0.1)),
+                   'derange:params': res(0.003, (1, 1, 1.0, 0.1), (1, 1, 1.0, 0.1))}
+        out = rs.decisions(results, c)
+        self.assertTrue(out['leakage']['params']['leakage_suspect'])
+        self.assertEqual(out['methods']['params']['bits']['verdict'], 'holds')       # the decision line itself
+        self.assertEqual(out['methods']['params']['bits']['claim'], rs.CLAIM_UNDER_LEAKAGE)
+        self.assertEqual(out['methods']['params']['bytes']['claim'], rs.CLAIM_UNDER_LEAKAGE)
+        self.assertEqual(out['params_top1']['claim'], rs.CLAIM_UNDER_LEAKAGE)
+        self.assertEqual(out['methods']['rule-prior']['bits']['claim'], 'retracted')  # a retraction stands
+        del results['wg:params']
+        out = rs.decisions(results, c)
+        self.assertFalse(out['leakage']['params']['leakage_suspect'])
+        self.assertEqual(out['methods']['params']['bits']['claim'], 'holds')
+        self.assertEqual(out['params_top1']['claim'], 'holds')
+
+
+def plan_of(names):
+    return dict(jobs=[dict(name=n) for n in names])
+
+
+class PreTruthGateTest(unittest.TestCase):
+    NAMES = ['rule-prior:main', 'modeprior', 'params:main', 'learned-disc:main', 'acoustic:main:01', 'params:wrong-group']
+
+    def rec(self, job, status=None, event='job-end'):
+        r = dict(event=event, job=job)
+        if status:
+            r['status'] = status
+        return r
+
+    def test_all_complete_passes(self):
+        recs = [self.rec(n, 'complete') for n in self.NAMES]
+        g = rs.pre_truth_gate(plan_of(self.NAMES), recs)
+        self.assertTrue(g['ok'], g)
+        self.assertEqual(g['reported_failed_or_missing'], [])
+
+    def test_primary_must_be_complete(self):
+        for st in ('failed', 'invalid-output'):
+            recs = [self.rec(n, 'complete') for n in self.NAMES if n != 'params:main']
+            recs += [self.rec('params:main', st), self.rec('params:main', st)]       # even after a second attempt
+            self.assertFalse(rs.pre_truth_gate(plan_of(self.NAMES), recs)['ok'])
+        recs = [self.rec(n, 'complete') for n in self.NAMES if n != 'params:main']
+        recs.append(self.rec('params:main', event='job-skip-deadline'))
+        g = rs.pre_truth_gate(plan_of(self.NAMES), recs)
+        self.assertFalse(g['ok'])
+        self.assertIn('primary', g['problems'][0])
+        self.assertFalse(rs.pre_truth_gate(plan_of(['rule-prior:main']), [self.rec('rule-prior:main', 'complete')])['ok'])
+        self.assertTrue(rs.pre_truth_gate(plan_of(['rule-prior:main']), [self.rec('rule-prior:main', 'complete')],
+                                          require_primary=False)['ok'])
+
+    def test_first_failure_stops_second_failure_or_deadline_is_reported(self):
+        base = [self.rec(n, 'complete') for n in self.NAMES if n != 'learned-disc:main']
+        g = rs.pre_truth_gate(plan_of(self.NAMES), base + [self.rec('learned-disc:main', 'failed')])
+        self.assertFalse(g['ok'])
+        g = rs.pre_truth_gate(plan_of(self.NAMES), base + [self.rec('learned-disc:main', 'failed'),
+                                                           self.rec('learned-disc:main', 'killed'),
+                                                           self.rec('learned-disc:main', 'invalid-output')])
+        self.assertTrue(g['ok'], g)                       # a killed attempt is not a failure; two failures are
+        self.assertEqual(g['reported_failed_or_missing'], ['learned-disc:main'])
+        g = rs.pre_truth_gate(plan_of(self.NAMES), base + [self.rec('learned-disc:main', 'failed'),
+                                                           self.rec('learned-disc:main', 'failed')])
+        self.assertTrue(g['ok'])
+        g = rs.pre_truth_gate(plan_of(self.NAMES), base + [self.rec('learned-disc:main', event='job-skip-deadline')])
+        self.assertTrue(g['ok'])
+        g = rs.pre_truth_gate(plan_of(self.NAMES), base + [self.rec('learned-disc:main', 'killed')])
+        self.assertFalse(g['ok'])
+        g = rs.pre_truth_gate(plan_of(self.NAMES), base)                # never ran
+        self.assertFalse(g['ok'])
+        g = rs.pre_truth_gate(plan_of(self.NAMES), base + [self.rec('learned-disc:main', 'failed'),
+                                                           self.rec('learned-disc:main', 'complete', event='job-end')])
+        self.assertTrue(g['ok'])
+        self.assertEqual(g['reported_failed_or_missing'], [])
+
+
+SIGTERM_IGNORING_CHILD = r'''
+import signal, sys, time
+signal.signal(signal.SIGTERM, signal.SIG_IGN)
+open(sys.argv[1], 'w').write('up')
+time.sleep(float(sys.argv[3]))
+try:
+    open(sys.argv[2], 'rb').read()
+    open(sys.argv[1], 'w').write('READ-PROTECTED-AFTER-RESTORE')
+except Exception as e:
+    open(sys.argv[1], 'w').write('denied ' + repr(e))
+'''
+
+
+@unittest.skipUnless(sys.platform.startswith('linux'), 'needs /proc and process groups')
+class SignalCleanupTest(unittest.TestCase):
+    def test_second_signal_during_cleanup_kills_children_before_restore(self):
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            (d/'prot').mkdir()
+            secret = d/'prot'/'truth.bin'
+            secret.write_bytes(b'truth')
+            os.chmod(secret, 0o644)
+            status = d/'child.status'
+            job = dict(name='j1', argv=[sys.executable, '-c', SIGTERM_IGNORING_CHILD, str(status), str(secret), '4'],
+                       out='jobs/j1/pred.npz', dir='jobs/j1', expect='all')
+            plan = dict(jobs=[job], deadline_epoch=time.time() + 600, workers=1)
+            run = d/'run'
+            log = rs.Logger(run, echo=False)
+            ctx = dict(run_dir=run, root=d, nice=0, emp=None, expect={'j1': {}}, split_name='x', task='T1', poll=0.05,
+                       kill_grace=1.5, protected=[(secret, 0o000, 'truth file', True)],
+                       canary_fail=[(str(secret), 'file')], canary_read=[])
+
+            def signals():
+                t_end = time.time() + 20
+                while not status.exists() and time.time() < t_end:
+                    time.sleep(0.05)
+                time.sleep(0.2)
+                os.kill(os.getpid(), signal.SIGINT)
+                time.sleep(0.5)                        # inside the SIGTERM grace period of the cleanup
+                os.kill(os.getpid(), signal.SIGINT)
+                time.sleep(0.3)
+                os.kill(os.getpid(), signal.SIGTERM)
+            th = threading.Thread(target=signals, daemon=True)
+            th.start()
+            with self.assertRaises(KeyboardInterrupt):
+                rs.method_phase(ctx, plan, log)
+            th.join(5)
+            pids = rs.ledger_job_leaders(log.records())
+            self.assertEqual(len(pids), 1)
+            self.assertEqual(rs.live_group_members(pids), [])      # the child is gone ...
+            self.assertEqual(stat.S_IMODE(os.stat(secret).st_mode), 0o644)
+            time.sleep(4.5)
+            self.assertEqual(status.read_text(), 'up')             # ... and never ran after the restore
+            ev = [r['event'] for r in log.records()]
+            self.assertLess(ev.index('jobs-stopped'), ev.index('restore'))
+            stopped = [r for r in log.records() if r['event'] == 'jobs-stopped'][0]
+            self.assertEqual(stopped['alive'], [])
+            sig = [r for r in log.records() if r['event'] == 'signals-during-method-phase'][0]
+            self.assertEqual(len(sig['signals']), 3)
+            self.assertTrue(rs.load_json(run/'protect.journal.json')['restored'])
+
+    def test_restore_and_resume_refuse_while_a_job_process_is_alive(self):
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            secret = d/'secret.bin'
+            secret.write_bytes(b'x')
+            os.chmod(secret, 0o640)
+            run = d/'run'
+            log = rs.Logger(run, echo=False)
+            rs.protect([(secret, 0o000, 'truth file', True)], run/'protect.journal.json', log)
+            p = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'], start_new_session=True)
+            try:
+                log.event('job-start', job='params:main', pid=p.pid, pgid=p.pid, argv=['x'])
+                err = io.StringIO()
+                with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+                    rc = rs.main(['--restore-permissions', str(run)])
+                self.assertEqual(rc, 3)
+                self.assertIn('still alive', err.getvalue())
+                self.assertEqual(stat.S_IMODE(os.stat(secret).st_mode), 0o000)
+                with self.assertRaises(rs.Refused):
+                    rs.refuse_if_processes_alive(run, '--resume')
+            finally:
+                p.kill()
+                p.wait()
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc = rs.main(['--restore-permissions', str(run)])
+            self.assertEqual(rc, 0)
+            self.assertEqual(stat.S_IMODE(os.stat(secret).st_mode), 0o640)
+
+    def test_run_lock_is_exclusive(self):
+        with tempfile.TemporaryDirectory() as td:
+            with rs.run_lock(td):
+                with self.assertRaises(rs.Refused):
+                    with rs.run_lock(td):
+                        pass
+            with rs.run_lock(td):
+                pass
+
+
+class PreflightStagesTest(unittest.TestCase):
+    def test_stage_one_blockers_mean_no_sealed_file_is_opened(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            split = rs.load_json(rs.REPO/rs.DEFAULT_CONSTANTS['split_json']['path'])
+            for rel in [rs.DEFAULT_CONSTANTS['registration']['path'], rs.DEFAULT_CONSTANTS['split_json']['path']] + \
+                    list(rs.FREEZE_FILES.values()):
+                (root/rel).parent.mkdir(parents=True, exist_ok=True)
+                (root/rel).write_bytes((rs.REPO/rel).read_bytes())
+            for k in ('inputs', 'truth'):                     # stand-ins at the sealed paths: touching them raises
+                p = root/rs.DEFAULT_CONSTANTS[k]
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_bytes(b'stand-in')
+            c = json.loads(json.dumps(rs.DEFAULT_CONSTANTS))
+            c['evaluator']['sha256'] = 'a'*64
+            ctx = dict(mode='run', repo=rs.REPO, root=root, constants=c, constants_diffs=[], split=split,
+                       amendment_sha256='0'*64, evaluator=root/'scripts/eval_mask_predictions.py')
+            with rs.sealed_guard(root, split):
+                checks, blockers = rs.preflight(ctx, open_sealed=True)
+            self.assertTrue(blockers)
+            sealed = [r for r in checks['manifest'] if r['sealed']]
+            self.assertEqual(len(sealed), 2)
+            self.assertTrue(all(r['status'] == 'not opened (stage-1 blockers)' for r in sealed), sealed)
+            self.assertIn('stage 2 not run', checks['sealed_stage'])
+
+    def test_stage_two_hashes_the_sealed_files_after_a_clean_stage_one(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root/'reg.json').write_text('{}')
+            (root/'plain.bin').write_bytes(b'plain')
+            (root/'sealed.bin').write_bytes(b'sealed')
+            rows = [dict(path='plain.bin', sha256=rs.sha256_bytes(b'plain'), source='t', sealed=False, required=True),
+                    dict(path='sealed.bin', sha256=rs.sha256_bytes(b'sealed'), source='t', sealed=True, required=True)]
+            c = json.loads(json.dumps(rs.DEFAULT_CONSTANTS))
+            c['registration']['path'] = 'reg.json'
+            calls = []
+            real_verify = rs.verify_manifest
+
+            def spy(root_, rows_, open_sealed):
+                calls.append((open_sealed, [r['path'] for r in rows_]))
+                return real_verify(root_, rows_, open_sealed)
+            ctx = dict(mode='self-test', repo=rs.REPO, root=root, constants=c, constants_diffs=[], split={},
+                       evaluator=Path(ev.__file__))
+            with mock.patch.object(rs, 'FREEZE_FILES', {}), \
+                    mock.patch.object(rs, 'build_manifest', lambda *a: (rows, [])), \
+                    mock.patch.object(rs, 'find_blob', lambda *a: (Path(ev.__file__).read_bytes(), 'HEAD')), \
+                    mock.patch.object(rs, 'verify_manifest', spy):
+                checks, blockers = rs.preflight(ctx, open_sealed=True)
+            self.assertEqual(blockers, [])
+            self.assertEqual(calls, [(False, ['plain.bin', 'sealed.bin']), (True, ['sealed.bin'])])
+            self.assertEqual([r['status'] for r in checks['manifest']], ['ok', 'ok'])
+            (root/'sealed.bin').write_bytes(b'changed')
+            with mock.patch.object(rs, 'FREEZE_FILES', {}), \
+                    mock.patch.object(rs, 'build_manifest', lambda *a: (rows, [])), \
+                    mock.patch.object(rs, 'find_blob', lambda *a: (Path(ev.__file__).read_bytes(), 'HEAD')):
+                checks, blockers = rs.preflight(ctx, open_sealed=True)
+            self.assertEqual(len(blockers), 1)
+            self.assertIn('sealed.bin: mismatch', blockers[0])
+
+
+def pinned_evaluator_bytes():
+    """The evaluator the amendment pins (from git history) when its hash is filled in, else the local one."""
+    sha = rs.parse_constants((rs.REPO/rs.AMENDMENT_REL).read_text(encoding='utf-8'))['evaluator']['sha256']
+    if rs.HEX64.match(sha):
+        data, _ = rs.find_blob(rs.REPO, rs.DEFAULT_CONSTANTS['evaluator']['path'], sha)
+        if data is not None:
+            return data, sha
+    data = Path(ev.__file__).read_bytes()
+    return data, rs.sha256_bytes(data)
+
+
+class SealedSplitModePriorTest(unittest.TestCase):
+    """The scorer's ModePrior equivalence call on a split='test' fixture, with the pinned (patched) evaluator,
+    which refuses a sealed split without frozen thresholds."""
+
+    def test_equivalence_runs_on_a_sealed_split(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            data, sha = pinned_evaluator_bytes()
+            evp = root/'scripts'/'eval_mask_predictions.py'
+            evp.parent.mkdir(parents=True)
+            evp.write_bytes(data)
+            sj = root/'examples/nov28/blind-mask-benchmark/split.json'
+            sj.parent.mkdir(parents=True)
+            sj.write_text(json.dumps({'splits': {'dev': {'captures': [{'id': 'devcap', 'output': {'path': 'work/dev.npz'}}]}}}))
+            rng = np.random.default_rng(1)
+            G = 12
+            (root/'work').mkdir()
+            mask = rng.integers(0, 256, (G, 44)).astype(np.int16)
+            np.savez_compressed(root/'work/dev.npz', capture='devcap', frames=rng.integers(0, 256, (G, 60, 33)).astype(np.uint8),
+                                present=np.ones((G, 60), bool), mask_label=mask, labelled=np.ones(G, bool))
+            n = 5
+            ip, tp = root/'test.T1.inputs.npz', root/'test.T1.truth.npz'
+            make_inputs(ip, list(range(n)), split='test', captures=['testcap']*n)
+            frames = rng.integers(0, 256, (n, 60, 33)).astype(np.uint8)
+            d = dict(np.load(ip))
+            d['frames'] = frames
+            np.savez_compressed(ip, **d)
+            truth = np.full((n, 44), -1, np.int16)
+            truth[:, T1] = rng.integers(0, 256, (n, 5))
+            np.savez_compressed(tp, split='test', task='T1', group_id=d['group_id'], capture=d['capture'],
+                                target=d['target'], truth=truth, strict=np.ones(n, bool))
+            mp = root/'mp.npz'
+            with contextlib.redirect_stdout(io.StringIO()):
+                rs.internal_modeprior(ip, evp, mp)
+            thr = rs.write_eval_thresholds(root/'thr.json', {'bytes': {'0.98': np.inf, '0.995': np.inf},
+                                                              'bits': {'0.98': 0.99, '0.995': 0.999}}, 2.0)
+            eq = rs.modeprior_equivalence(evp, tp, ip, mp, thr, root/'eq')
+            self.assertTrue(eq['checked'], eq)
+            self.assertTrue(eq['equivalent'], eq)
+            self.assertEqual(eq['max_abs_logp_diff'], 0.0)
+            if b'SEALED_SPLITS' in data:                  # the patched evaluator: the old call is refused
+                r = subprocess.run([sys.executable, str(evp), '--truth', str(tp), '--inputs', str(ip),
+                                    '--write-baseline-predictions', str(root/'old'), '--out', str(root/'old.json')],
+                                   capture_output=True, text=True)
+                self.assertNotEqual(r.returncode, 0)
+                self.assertIn('sealed', r.stderr)
+
+
+class VerifiedPredictionsTest(unittest.TestCase):
+    def test_a_changed_prediction_file_is_refused(self):
+        with tempfile.TemporaryDirectory() as td:
+            run = Path(td)
+            (run/'predictions').mkdir()
+            f = run/'predictions'/'params.npz'
+            f.write_bytes(b'pred')
+            doc = dict(predictions={'params': dict(path='predictions/params.npz', sha256=rs.sha256_bytes(b'pred')),
+                                    'acoustic': dict(path=None, sha256=None)})
+            rs.write_json(run/'predictions.json', doc)
+            msha = rs.sha256_file(run/'predictions.json')
+            (run/'predictions.sha256').write_text(f'{msha}  predictions.json\n')
+            rs.Logger(run, echo=False).event('predictions-hashed', sha256=msha)
+            got, sha = rs.verified_predictions(run)
+            self.assertEqual(sha, msha)
+            f.write_bytes(b'changed')
+            with self.assertRaises(rs.Refused):
+                rs.verified_predictions(run)
+            f.write_bytes(b'pred')
+            rs.write_json(run/'predictions.json', dict(doc, extra=1))
+            with self.assertRaises(rs.Refused):
+                rs.verified_predictions(run)
 
 
 if __name__ == '__main__':

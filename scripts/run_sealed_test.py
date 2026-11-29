@@ -11,29 +11,39 @@ Modes
                             labelled groups, rule-prior + ModePrior), with sandbox stand-ins for the
                             protected paths; no sealed or label path is touched
   --run                     the sealed run; needs --amendment-sha256 H and --confirm-sealed-run
-  --resume RUN_DIR          continue a killed run under the same plan hash
-  --restore-permissions RUN_DIR   undo protected-path modes from a run's journal
+  --resume RUN_DIR          continue a killed or stopped run under the same plan hash (refused once
+                            truth has been opened, or while a process of the run is still alive)
+  --rescore RUN_DIR         recompute the report of a run that has opened truth from its hashed
+                            predictions.json and plan; runs no method and cannot change a prediction
+  --restore-permissions RUN_DIR   undo protected-path modes from a run's journal (refused while a
+                            process of the run is still alive)
   --calibrate-audit-dev     the audited-label carousel-repeat check on the two DEV captures
   --threshold-bound         item-4 thresholds refitted on DEV with and without the audited DEV label
   --internal-modeprior      (started by the driver) ModePrior predictions from the inputs alone
 
 Phases of a run (each logged to RUN_DIR/ledger.jsonl and work/sealed-test/runs.jsonl)
-  1. preflight hash checks (amendment committed blob, driver, registration item 1, freezes,
-     thresholds, patched evaluator + method-facing identity with the registered evaluator,
-     TEST inputs/truth against split.json)
+  1. preflight, stage 1 (no sealed file is opened): amendment committed blob, driver, constants,
+     registration item 1, freezes, thresholds, patched evaluator + method-facing identity with the
+     registered evaluator; stage 2, only when stage 1 has no blocker: TEST inputs/truth against
+     split.json
   2. acoustic subsample drawn from the inputs, run plan written and hashed before any method run
-  3. protected paths made unreadable (journal first), canary check, method jobs run as children
-     without CAP_DAC_OVERRIDE / CAP_DAC_READ_SEARCH, permissions restored in ``finally``
+  3. protected paths made unreadable (journal first), canary check, rehearsal of every method on two
+     live groups under the same restriction, method jobs run as children without CAP_DAC_OVERRIDE /
+     CAP_DAC_READ_SEARCH; in ``finally`` a further SIGTERM/SIGINT/SIGHUP is recorded but cannot interrupt
+     the cleanup, every job process group is killed and reaped, and permissions are restored only when no
+     job process is alive
   4. acoustic chunks merged, ModePrior / uniform / derangement files written, every prediction
-     file hashed
+     file hashed; pre-truth gate (params main complete, no first-attempt job failure)
   5. truth opened once (bytes read, hashed, parsed); patched evaluator per prediction file with the
      registered item-4 thresholds; per-item recomputation asserted equal to the frozen blocks;
-     rows, bootstrap, audited-label readout, decision lines; report.json
+     rows, bootstrap, decision lines; report.json written; then the audited-label readout (guarded:
+     a failure is recorded and leaves the primary report intact) and report.json rewritten
 """
 import argparse
 import builtins
 import ctypes
 import datetime as dt
+import fcntl
 import hashlib
 import importlib.util
 import inspect
@@ -49,7 +59,7 @@ import sys
 import tempfile
 import time
 from collections import Counter, defaultdict
-from contextlib import contextmanager, redirect_stdout
+from contextlib import contextmanager, nullcontext, redirect_stdout
 from pathlib import Path
 
 import numpy as np
@@ -76,6 +86,10 @@ CAP_DAC_OVERRIDE, CAP_DAC_READ_SEARCH = 1, 2
 API_FUNCS = ('ModePrior', 'default_prior_files', 'normalise_logp', 'load_npz', 'file_record', 'sha256_file')
 API_CONSTS = ('PREDICTION_FORMAT', 'KEYED', 'BITS', 'PRIOR_ALPHA', 'MASK_BYTES')
 POLL_SECONDS = 2.0
+KILL_GRACE_SECONDS = 30.0
+SIGNALS = (signal.SIGTERM, signal.SIGINT, signal.SIGHUP)
+PRIMARY_JOB = 'params:main'
+FAILED_STATUSES = ('failed', 'invalid-output')
 
 DEFAULT_CONSTANTS = {
     'format': 'kcbs-sealed-run-constants/1',
@@ -111,8 +125,9 @@ DEFAULT_CONSTANTS = {
     'protected': {'dirs_000': ['contrib/kcbsdrm/keys', 'contrib/kcbsdrm/reference', 'work/benchmark/salvage',
                                'work/benchmark/diagnostics', 'dumps', 'work/acquire/label-M'],
                   'optional_dirs_000': ['work/quarantine', 'work/acquire/quarantine', 'work/catchup/quarantine',
-                                        'work/carousel-port/quarantine'],
+                                        'work/carousel-port', '.claude/worktrees'],
                   'dirs_search_only': ['work/benchmark/tasks', 'work/benchmark/real']},
+    'rehearsal': {'inputs': LIVE['inputs'][0], 'sha256': LIVE['inputs'][1], 'groups': 2, 'seed': 20261201},
 }
 
 # Stage S runner.sh / run_plan.json command lines, recorded in the plan next to the freeze text.
@@ -235,6 +250,101 @@ def log_run_index(root, rec):
         f.write(json.dumps(dict(t=now(), **rec), default=_json_default) + '\n')
 
 
+# --------------------------------------------------------------------------- processes and the run lock
+
+def proc_stat(pid):
+    """(state, process group, session, parent pid) of a process from /proc, or None if it is gone."""
+    try:
+        with open(f'/proc/{int(pid)}/stat', 'rb') as f:
+            s = f.read().decode('utf-8', 'replace')
+    except OSError:
+        return None
+    rest = s[s.rfind(')') + 2:].split()
+    return rest[0], int(rest[2]), int(rest[3]), int(rest[1])
+
+
+def own_session_children():
+    """Live direct children of this process that lead their own session (job and canary processes),
+    including one started an instant before an interrupt and not yet registered by the runner."""
+    me, out = os.getpid(), []
+    for d in os.listdir('/proc'):
+        if d.isdigit():
+            st = proc_stat(d)
+            if st and st[0] not in ('Z', 'X') and st[3] == me and st[2] == int(d):
+                out.append(int(d))
+    return out
+
+
+def live_group_members(leaders):
+    """Pids of live (non-zombie) processes whose process group or session is one of `leaders`.
+
+    Every job is started as a session leader (setsid), so its pid is the process group and session id of
+    the job and of every process it forks. Linux does not reuse a pid while it is in use as a process group
+    or session id, so a live member found here belongs to that job."""
+    leaders = {int(x) for x in leaders}
+    out = []
+    if not leaders:
+        return out
+    for d in os.listdir('/proc'):
+        if not d.isdigit():
+            continue
+        st = proc_stat(d)
+        if st and st[0] not in ('Z', 'X') and (st[1] in leaders or st[2] in leaders):
+            out.append(int(d))
+    return sorted(out)
+
+
+def describe_pids(pids):
+    out = []
+    for pid in pids:
+        try:
+            with open(f'/proc/{pid}/cmdline', 'rb') as f:
+                cmd = f.read().replace(b'\0', b' ').decode('utf-8', 'replace').strip()
+        except OSError:
+            cmd = '?'
+        st = proc_stat(pid)
+        out.append(dict(pid=pid, pgid=st[1] if st else None, cmdline=cmd[:300]))
+    return out
+
+
+def ledger_job_leaders(records):
+    """Pids of every job (and rehearsal job) process the ledger says was started."""
+    return sorted({int(r['pid']) for r in records if r.get('event') == 'job-start' and r.get('pid')})
+
+
+def refuse_if_processes_alive(run_dir, action):
+    """--restore-permissions / --resume: refuse while a process started by this run is alive. This covers a
+    driver killed with SIGKILL, whose job process groups outlive it and could read restored files."""
+    leaders = ledger_job_leaders(Logger(run_dir, echo=False).records())
+    alive = live_group_members(leaders)
+    if alive:
+        info = describe_pids(alive)
+        groups = sorted({x['pgid'] for x in info if x['pgid']})
+        raise Refused([f'{action} refused: {len(alive)} process(es) started by this run are still alive '
+                       f'(process groups {groups}); kill them first, e.g. kill -KILL -- -PGID'] +
+                      [f"pid {x['pid']} pgid {x['pgid']}: {x['cmdline']}" for x in info[:20]])
+    return leaders
+
+
+@contextmanager
+def run_lock(run_dir):
+    """Exclusive lock on RUN_DIR/driver.lock for the lifetime of one driver process (released by the kernel
+    when the process dies, also on SIGKILL). Job processes do not inherit the descriptor."""
+    run_dir = Path(run_dir)
+    run_dir.mkdir(parents=True, exist_ok=True)
+    fd = os.open(str(run_dir/'driver.lock'), os.O_RDWR | os.O_CREAT | os.O_CLOEXEC, 0o644)
+    try:
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise Refused(f'another driver process holds {run_dir}/driver.lock') from None
+        os.ftruncate(fd, 0)
+        os.write(fd, f'{os.getpid()}\n'.encode())
+        yield
+    finally:
+        os.close(fd)
+
+
 # --------------------------------------------------------------------------- sealed-path guard
 
 def sealed_patterns(split):
@@ -253,8 +363,16 @@ def sealed_patterns(split):
             for src in cap.get('inputs', []):
                 exact.add(src['path'])
             prefixes.add(f"work/benchmark/salvage/{cap['id']}")
+    for path in syn_test_sources(split):
+        exact.add(path)
     exact.add(split['receipts']['real']['path'])
     return exact, prefixes
+
+
+def syn_test_sources(split):
+    """The syn-test label source named in split.json (plaintext and mask of the sealed synthetic split)."""
+    out = split.get('splits', {}).get('syn-test', {}).get('output', {}).get('path')
+    return [out] if out else []
 
 
 @contextmanager
@@ -425,6 +543,7 @@ def build_manifest(root, constants, registration, split, freezes):
     add(c['registration']['path'], c['registration']['sha256'], 'amendment: stage-0 registration')
     add(c['split_json']['path'], c['split_json']['sha256'], 'amendment: split.json')
     add(c['thresholds']['path'], c['thresholds']['sha256'], 'amendment: item-4 thresholds')
+    add(c['rehearsal']['inputs'], c['rehearsal']['sha256'], 'amendment: rehearsal inputs (live.T1, not sealed)')
     h = registration['item1_input_hashes']
     for r in h['registrations']:
         name = Path(r['path']).name
@@ -615,11 +734,13 @@ def protected_entries(root, constants, split):
     for s in ('test', 'transfer'):
         for cap in split['splits'][s]['captures']:
             ents.append((root/cap['output']['path'], 0o000, f'{s} label file', True))
+    for path in syn_test_sources(split):
+        ents.append((root/path, 0o000, 'syn-test label source', True))
     ents.append((root/split['receipts']['real']['path'], 0o000, 'label build receipt', True))
     for d in c['protected']['dirs_000']:
         ents.append((root/d, 0o000, 'label source directory', True))
     for d in c['protected']['optional_dirs_000']:
-        ents.append((root/d, 0o000, 'quarantine (optional)', False))
+        ents.append((root/d, 0o000, 'optional directory (quarantine or label copies)', False))
     for d in c['protected']['dirs_search_only']:
         ents.append((root/d, 0o111, 'directory: no listing', True))
     return ents
@@ -807,6 +928,7 @@ class JobRunner:
         self.ctx, self.plan, self.log = ctx, plan, log
         self.run_dir = Path(ctx['run_dir'])
         self.running = {}
+        self.lingering = set()      # leaders of finished jobs whose process group still had live members
 
     def job_done(self, job, records):
         out = self.run_dir/job['out']
@@ -840,11 +962,15 @@ class JobRunner:
         p = subprocess.Popen(job['argv'], cwd=str(self.ctx['root']), stdin=subprocess.DEVNULL, stdout=logf,
                              stderr=subprocess.STDOUT, preexec_fn=make_preexec(self.ctx['nice']))
         self.running[job['name']] = (job, p, time.time(), logf)
-        self.log.event('job-start', job=job['name'], pid=p.pid, argv=job['argv'])
+        self.log.event('job-start', job=job['name'], pid=p.pid, pgid=p.pid, argv=job['argv'])
 
     def finish(self, name, rc):
         job, p, t0, logf = self.running.pop(name)
         logf.close()
+        left = live_group_members([p.pid])
+        if left:
+            self.lingering.add(p.pid)
+            self.log.event('job-processes-left', job=name, pids=left)
         out = self.run_dir/job['out']
         rec = dict(job=name, rc=rc, seconds=round(time.time() - t0, 1))
         if rc == 0 and out.exists():
@@ -855,26 +981,59 @@ class JobRunner:
             rec.update(status='failed')
         self.log.event('job-end', **rec)
 
-    def kill_all(self, reason):
-        for name, (job, p, t0, logf) in list(self.running.items()):
+    @staticmethod
+    def _signal_groups(leaders, sig):
+        for pid in leaders:
             try:
-                os.killpg(p.pid, signal.SIGTERM)
-            except ProcessLookupError:
+                os.killpg(pid, sig)
+            except (ProcessLookupError, PermissionError):
                 pass
-        deadline = time.time() + 30
+
+    def kill_all(self, reason, grace=None, extra_leaders=()):
+        """Stop every job process group: SIGTERM, then after `grace` seconds SIGKILL to every group (members can
+        outlive their leader), reap the leaders, and wait until no member is alive. Returns the pids still alive
+        (empty unless a process could not be killed). Called while a signal cannot interrupt it."""
+        grace = self.ctx.get('kill_grace', KILL_GRACE_SECONDS) if grace is None else grace
+        leaders = sorted({p.pid for (_, p, _, _) in self.running.values()} | self.lingering | set(extra_leaders))
+        if not leaders:
+            return []
+        self._signal_groups(leaders, signal.SIGTERM)
+        deadline = time.time() + grace
         for name, (job, p, t0, logf) in list(self.running.items()):
             try:
                 p.wait(timeout=max(0.1, deadline - time.time()))
             except subprocess.TimeoutExpired:
-                try:
-                    os.killpg(p.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-                p.wait()
+                pass
+        self._signal_groups(leaders, signal.SIGKILL)
+        for name, (job, p, t0, logf) in list(self.running.items()):
+            try:
+                p.wait(timeout=60)
+            except subprocess.TimeoutExpired:
+                pass
             logf.close()
             self.log.event('job-end', job=name, status='killed', rc=p.returncode, reason=reason,
                            seconds=round(time.time() - t0, 1))
             self.running.pop(name, None)
+        for pid in extra_leaders:          # unregistered direct children: reap them too
+            try:
+                os.waitpid(pid, os.WNOHANG)
+            except ChildProcessError:
+                pass
+        alive = live_group_members(leaders)
+        t_end = time.time() + 60
+        while alive and time.time() < t_end:
+            self._signal_groups(leaders, signal.SIGKILL)
+            time.sleep(0.2)
+            for pid in extra_leaders:
+                try:
+                    os.waitpid(pid, os.WNOHANG)
+                except ChildProcessError:
+                    pass
+            alive = live_group_members(leaders)
+        self.log.event('jobs-stopped', groups=leaders, alive=alive)
+        if not alive:
+            self.lingering.clear()
+        return alive
 
     def run(self):
         records = self.log.records()
@@ -902,6 +1061,50 @@ class JobRunner:
                     self.finish(name, rc)
             if self.running:
                 time.sleep(self.ctx.get('poll', POLL_SECONDS))
+
+
+def job_history(records, names):
+    """{job: dict(last=status, failures=n)} from the ledger. `last` is complete / failed / invalid-output /
+    killed / skipped-deadline, or None when the job never ran; `failures` counts failed and invalid-output
+    attempts (a job killed because the driver was interrupted is not counted)."""
+    h = {n: dict(last=None, failures=0) for n in names}
+    for r in records:
+        n = r.get('job')
+        if n not in h:
+            continue
+        if r['event'] == 'job-end':
+            h[n]['last'] = r.get('status')
+            if r.get('status') in FAILED_STATUSES:
+                h[n]['failures'] += 1
+        elif r['event'] == 'job-skip-deadline':
+            h[n]['last'] = 'skipped-deadline'
+        elif r['event'] == 'job-skip-complete':
+            h[n]['last'] = 'complete'
+    return h
+
+
+def pre_truth_gate(plan, records, primary=PRIMARY_JOB, require_primary=True):
+    """Amendment section 6, pre-truth gate. Truth is not opened unless the primary method's main job has a
+    complete output and no job ended in failure (nonzero exit, invalid output) in its first attempt.
+    A non-primary job that failed again in a resumed attempt, or that the deadline kept from (re)starting,
+    is reported as failed with all its items missing."""
+    names = [j['name'] for j in plan['jobs']]
+    h = job_history(records, names)
+    problems = []
+    if primary in h:
+        if h[primary]['last'] != 'complete':
+            problems.append(f"{primary} (primary method) has no complete output (last status {h[primary]['last']})")
+    elif require_primary:
+        problems.append(f'{primary} (primary method) is not in the plan')
+    for name, x in h.items():
+        if name == primary:
+            continue
+        if x['last'] in FAILED_STATUSES and x['failures'] < 2:
+            problems.append(f"{name} ended {x['last']} in its first attempt; --resume reruns it")
+        elif x['last'] in (None, 'killed'):
+            problems.append(f"{name} has no final status ({x['last']})")
+    reported_failed = sorted(n for n, x in h.items() if x['last'] != 'complete')
+    return dict(ok=not problems, problems=problems, jobs=h, reported_failed_or_missing=reported_failed)
 
 
 # --------------------------------------------------------------------------- ModePrior (internal job)
@@ -1353,8 +1556,9 @@ def mode_share(inputs, rows, high_nibble, role):
     return np.array([((f >> 4) == high_nibble)[p].mean() if p.any() else np.nan for f, p in zip(fr, pr)])
 
 
-def build_rows(items, truth, inputs, constants, split, sub_groups, audit_status, done_groups=()):
-    """Row masks over the truth items (amendment section 3.7)."""
+def build_rows(items, truth, inputs, constants, split, sub_groups, done_groups=()):
+    """Primary row masks over the truth items (amendment section 3.7). The audited-label row is added after the
+    primary report is written (score_all)."""
     n = len(items['value'])
     caps = items['capture'].astype(str)
     gids = items['group_id'].astype(str)
@@ -1371,8 +1575,6 @@ def build_rows(items, truth, inputs, constants, split, sub_groups, audit_status,
             for c in cap.get('label_check', {}).get('copy_contradicted_counters', []):
                 contradicted.add(f"{cap['id']}:{c}")
     rows['copy_contradicted_excluded'] = ~np.isin(gids, sorted(contradicted))
-    bad = {g for g, st in audit_status.items() if st == 'contradicted'}
-    rows['audited_label'] = ~np.isin(gids, sorted(bad))
     ms = constants['mode_stratum']
     share = mode_share(inputs, items['group'], ms['high_nibble'], ms['role'])
     hi = share >= ms['min_share']
@@ -1381,6 +1583,15 @@ def build_rows(items, truth, inputs, constants, split, sub_groups, audit_status,
     rows['acoustic_subsample'] = np.isin(gids, sorted(sub_groups))
     rows['acoustic_completed'] = np.isin(gids, sorted(done_groups))     # = subsample unless the deadline cut chunks
     return rows
+
+
+def audited_row(items, audit_status):
+    """Items of groups the carousel-repeat check does not contradict (amendment section 10)."""
+    bad = {g for g, st in audit_status.items() if st == 'contradicted'}
+    return ~np.isin(items['group_id'].astype(str), sorted(bad))
+
+
+CLAIM_UNDER_LEAKAGE = 'not established (leakage-suspect)'
 
 
 def decisions(results, constants):
@@ -1398,7 +1609,8 @@ def decisions(results, constants):
         res = results.get(m)
         row_name = 'acoustic_completed' if m == 'acoustic' else 'pooled'
         if not res or 'rows' not in res or t not in res['rows'].get(row_name, {}):
-            out['methods'][m] = dict(verdict='not evaluable (no predictions)')
+            why = res.get('status') if res and res.get('status') else 'no predictions'
+            out['methods'][m] = dict(verdict=f'not evaluable ({why})')
             continue
         row = res['rows'][row_name][t]
         b = row['bits']
@@ -1437,25 +1649,144 @@ def decisions(results, constants):
                 flags[name] = dict(top1_on_provided=r['top1_on_provided'],
                                    suspect=bool(r['top1_on_provided'] > d['leakage_top1']))
         out['leakage'][m] = dict(controls=flags, leakage_suspect=any(v['suspect'] for v in flags.values()))
+    # amendment section 4: a flagged method's claims that would hold, be weakened or be inconclusive are
+    # reported as not established; a retraction stands
+    for m, rec in out['methods'].items():
+        suspect = out['leakage'].get(m, {}).get('leakage_suspect', False)
+        rec['leakage_suspect'] = suspect
+        for unit in ('bits', 'bytes'):
+            if unit in rec:
+                v = rec[unit]['verdict']
+                rec[unit]['claim'] = CLAIM_UNDER_LEAKAGE if suspect and v in ('holds', 'inconclusive') else v
+    p = out['params_top1']
+    p['claim'] = (CLAIM_UNDER_LEAKAGE if out['leakage'].get('params', {}).get('leakage_suspect')
+                  and p['verdict'] in ('holds', 'weakened') else p['verdict'])
     return out
 
 
-def score_all(ctx, plan, preds, log):
-    """Truth is opened here, once, after every prediction file has been hashed."""
+def modeprior_equivalence(evaluator, truth, inputs, mp_pred, thr_path, out_dir):
+    """Compare the driver's ModePrior predictions with the evaluator's own mode_prior baseline file. The baseline
+    call passes the ModePrior frozen thresholds, which a sealed split requires (protocol rule 3)."""
+    out_dir = Path(out_dir)
+    bdir = out_dir/'evaluator-baselines'
+    cmd = [sys.executable, str(evaluator), '--truth', str(truth), '--inputs', str(inputs),
+           '--frozen-thresholds', str(thr_path), '--frozen-key', 'method',
+           '--write-baseline-predictions', str(bdir), '--out', str(out_dir/'evaluator-baselines.json')]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode:
+        return dict(checked=False, error=(r.stderr or r.stdout)[-500:])
+    ref = sorted(bdir.glob('*.mode_prior.npz'))
+    if not ref:
+        return dict(checked=False, error='the evaluator wrote no mode_prior baseline file')
+    a, b = load_pred_arrays(mp_pred), load_pred_arrays(ref[0])
+    same = (a['group'].tolist() == b['group'].tolist() and a['role'].tolist() == b['role'].tolist()
+            and a['j'].tolist() == b['j'].tolist())
+    diff = float(np.max(np.abs(a['logp'] - b['logp']))) if same and len(a['logp']) else None
+    return dict(checked=True, same_items=same, max_abs_logp_diff=diff,
+                equivalent=bool(same and diff is not None and diff <= 1e-9), reference=ref[0].name)
+
+
+def run_audit(ctx, c, items, inputs, truth, score_dir):
+    """The audited-label carousel-repeat check on the scored captures (secondary readout, section 10)."""
+    audit, audit_status = {}, {}
+    scored = set(items['capture'].astype(str).tolist())
+    for cap in ctx['split']['splits'].get(c['split'], {}).get('captures', []):
+        if cap['id'] not in scored:
+            continue
+        period = c['audit']['periods'].get(cap['id'])
+        labels, gid = labels_for_capture(inputs, truth, cap['id'])
+        if period is None:
+            audit[cap['id']] = dict(status='no declared period')
+            continue
+        r, st = audit_capture(ctx['root'], cap, period, labels, Path(score_dir)/'salvage'/cap['id'], c)
+        r['contradicted_group_ids'] = [gid[x] for x in r.get('contradicted', [])]
+        audit[cap['id']] = r
+        for cnt, v in st.items():
+            audit_status[gid[cnt]] = v
+    for cap in sorted(scored):
+        if cap not in audit:
+            audit[cap] = dict(status='not applicable (capture has no split.json superframe source)')
+    return audit, audit_status
+
+
+def score_one(ctx, name, rec, items, rows, bidx, thr_doc, inf_code, n_groups, score_dir):
+    """Evaluator call, frozen-block recomputation and every primary row for one prediction file."""
     c, emp, run_dir = ctx['constants'], ctx['emp'], Path(ctx['run_dir'])
-    score_dir = run_dir/'score'
+    pred = run_dir/rec['path']
+    if sha256_file(pred) != rec['sha256']:
+        raise RuntimeError(f'{pred} does not match its hash in predictions.json')
+    thr = thresholds_for(thr_doc, rec['thr'], c['thresholds']['block'])
+    tpath = write_eval_thresholds(score_dir/f'{name.replace(":", "_")}.thresholds.json', thr, inf_code)
+    mpath = score_dir/f'{name.replace(":", "_")}.metrics.json'
+    rep = evaluator_call(ctx['evaluator'], ctx['truth_snapshot'], ctx['inputs'], pred, tpath, mpath)
+    it = per_item(emp, pred, items)
+    s = frozen_readout(rep, it, thr, inf_code, n_groups, name)
+    s.update(kind=rec['kind'], threshold_key=rec['thr'], predictions=rec['path'], predictions_sha256=rec['sha256'],
+             metrics_json=rel_or_abs(mpath, run_dir), rows={})
+    gsum = {}
+    for k, sel in rows.items():
+        r = row_metrics(it, thr, sel, inf_code, items)
+        if sel.any():
+            _, ga = group_sums(it, thr, sel, inf_code, items)
+            gsum[k] = ga
+            r['bootstrap95'] = boot_ci(ga, bidx[k])
+        s['rows'][k] = r
+    P = s['rows']['pooled']
+    for t in TARGETS:
+        assert P[t]['bytes']['called'] == s['frozen'][t]['bytes']['called'], (name, t)
+        assert P[t]['bits']['called'] == s['frozen'][t]['bits']['called'], (name, t)
+    return s, it, thr, gsum
+
+
+def paired_vs_modeprior(results, gsum, rows, bidx, only=None):
+    if 'ModePrior' not in results or 'rows' not in results['ModePrior']:
+        return
+    for name, s in results.items():
+        if 'rows' not in s or name == 'ModePrior':
+            continue
+        s.setdefault('vs_modeprior', {})
+        for k in rows:
+            if only is not None and k not in only:
+                continue
+            a, ref = gsum.get((name, k)), gsum.get(('ModePrior', k))
+            if a is None or ref is None:
+                continue
+            idx = bidx[k]
+            diff = a['log2'][idx].sum(1)/a['n'][idx].sum(1) - ref['log2'][idx].sum(1)/ref['n'][idx].sum(1)
+            d0 = float(a['log2'].sum()/a['n'].sum() - ref['log2'].sum()/ref['n'].sum())
+            lo, hi = np.percentile(diff, [2.5, 97.5])
+            s['vs_modeprior'][k] = dict(diff_log2=round(d0, 4), diff_ci95=[round(float(lo), 4), round(float(hi), 4)],
+                                        beats=bool(d0 < 0))
+
+
+def boot_index(c, items, sel):
+    G = len(np.unique(items['group'][sel]))
+    return np.random.default_rng(c['bootstrap']['seed']).integers(0, max(G, 1), size=(c['bootstrap']['resamples'], G))
+
+
+def score_all(ctx, plan, preds, log, score_dir=None, report_path=None, extra_report=None):
+    """Truth is opened here, once, after every prediction file has been hashed.
+
+    Order: primary rows of every prediction file -> report.json written (status 'primary') -> audited-label
+    readout inside try/except -> report.json rewritten (status 'complete'). A failure in one prediction file, in
+    the ModePrior equivalence check or in the audit is recorded in the report and listed under `anomalies`; it
+    never prevents the report of the other numbers."""
+    c, emp, run_dir = ctx['constants'], ctx['emp'], Path(ctx['run_dir'])
+    score_dir = Path(score_dir or run_dir/'score')
+    report_path = Path(report_path or run_dir/'report.json')
     score_dir.mkdir(parents=True, exist_ok=True)
     truth_path = Path(ctx['truth'])
     with open(truth_path, 'rb') as f:
         truth_bytes = f.read()
     actual = sha256_bytes(truth_bytes)
     log.event('truth-open', path=rel_or_abs(truth_path, ctx['root']), sha256=actual, expected=ctx['truth_sha256'],
-              bytes=len(truth_bytes))
+              bytes=len(truth_bytes), purpose=ctx.get('score_purpose', 'score'))
     if actual != ctx['truth_sha256']:
         raise Refused(f'truth hash {actual} != expected {ctx["truth_sha256"]}')
     snap = score_dir/'truth.snapshot.npz'
     snap.write_bytes(truth_bytes)
     os.chmod(snap, 0o400)
+    ctx['truth_snapshot'] = snap
     try:
         with np.load(io.BytesIO(truth_bytes), allow_pickle=False) as d:
             truth = {k: d[k] for k in d.files}
@@ -1465,107 +1796,96 @@ def score_all(ctx, plan, preds, log):
         target_equal = bool(np.array_equal(inputs['target'], truth['target']))
         thr_doc = load_json(ctx['thresholds_path'])
         inf_code = c['thresholds']['inf_code']
-        # audited-label check (secondary readout)
-        audit, audit_status = {}, {}
-        for s in (c['split'],):
-            for cap in ctx['split']['splits'].get(s, {}).get('captures', []):
-                if cap['id'] not in set(items['capture'].astype(str).tolist()):
-                    continue
-                period = c['audit']['periods'].get(cap['id'])
-                labels, gid = labels_for_capture(inputs, truth, cap['id'])
-                if period is None:
-                    audit[cap['id']] = dict(status='no declared period')
-                    continue
-                r, st = audit_capture(ctx['root'], cap, period, labels, score_dir/'salvage'/cap['id'], c)
-                r['contradicted_group_ids'] = [gid[x] for x in r.get('contradicted', [])]
-                audit[cap['id']] = r
-                for cnt, v in st.items():
-                    audit_status[gid[cnt]] = v
-        for cap in sorted(set(items['capture'].astype(str).tolist())):
-            if cap not in audit:
-                audit[cap] = dict(status='not applicable (capture has no split.json superframe source)')
-        log.event('audit', captures={k: v.get('status') for k, v in audit.items()},
-                  contradicted=sorted(g for g, v in audit_status.items() if v == 'contradicted'))
+        anomalies = []
+        if not target_equal:
+            anomalies.append('the inputs target cells differ from the truth target cells')
         done_groups = []
         for d in preds.get('acoustic', {}).get('chunks_used') or []:
             done_groups += plan['acoustic_subsample']['chunks'][int(d.rsplit('-', 1)[1]) - 1]
-        rows = build_rows(items, truth, inputs, c, ctx['split'], plan['acoustic_subsample']['groups'], audit_status,
-                          done_groups)
-        bidx = {}
-        for k, sel in rows.items():
-            G = len(np.unique(items['group'][sel]))
-            bidx[k] = np.random.default_rng(c['bootstrap']['seed']).integers(0, max(G, 1), size=(c['bootstrap']['resamples'], G))
+        rows = build_rows(items, truth, inputs, c, ctx['split'], plan['acoustic_subsample']['groups'], done_groups)
+        n_contra = int((~rows['copy_contradicted_excluded']).sum())
+        if n_contra:
+            anomalies.append(f'{n_contra} scored items belong to copy-contradicted groups of split.json (expected 0)')
+        bidx = {k: boot_index(c, items, sel) for k, sel in rows.items()}
         n_groups = len(np.unique(items['group']))
-        results, gsum = {}, {}
+        results, gsum, per = {}, {}, {}
         for name, rec in preds.items():
             if rec.get('path') is None:
                 results[name] = dict(status=rec.get('status', 'no predictions'), kind=rec['kind'])
                 continue
-            pred = run_dir/rec['path']
-            thr = thresholds_for(thr_doc, rec['thr'], c['thresholds']['block'])
-            tpath = write_eval_thresholds(score_dir/f'{name.replace(":", "_")}.thresholds.json', thr, inf_code)
-            mpath = score_dir/f'{name.replace(":", "_")}.metrics.json'
-            rep = evaluator_call(ctx['evaluator'], snap, ctx['inputs'], pred, tpath, mpath)
-            it = per_item(emp, pred, items)
-            s = frozen_readout(rep, it, thr, inf_code, n_groups, name)
-            s.update(kind=rec['kind'], threshold_key=rec['thr'], predictions=rec['path'], predictions_sha256=rec['sha256'],
-                     metrics_json=rel_or_abs(mpath, run_dir), rows={})
-            for k, sel in rows.items():
-                r = row_metrics(it, thr, sel, inf_code, items)
-                if sel.any():
-                    _, ga = group_sums(it, thr, sel, inf_code, items)
-                    gsum[(name, k)] = ga
-                    r['bootstrap95'] = boot_ci(ga, bidx[k])
-                s['rows'][k] = r
-            P = s['rows']['pooled']
-            for t in TARGETS:
-                assert P[t]['bytes']['called'] == s['frozen'][t]['bytes']['called']
-                assert P[t]['bits']['called'] == s['frozen'][t]['bits']['called']
-            results[name] = s
-            log.event('scored', job=name, top1=s['top1'], provided=s['provided'])
-        for name, s in results.items():
-            if 'rows' not in s or name == 'ModePrior' or 'ModePrior' not in results or 'rows' not in results['ModePrior']:
+            try:
+                s, it, thr, gs = score_one(ctx, name, rec, items, rows, bidx, thr_doc, inf_code, n_groups, score_dir)
+            except Exception as ex:   # noqa: BLE001 - recorded per file; the other files are still reported
+                status = ('refused: the evaluator frozen block disagrees with the per-item recomputation'
+                          if isinstance(ex, AssertionError) else 'scoring failed')
+                results[name] = dict(status=status, kind=rec['kind'], error=repr(ex)[:2000], predictions=rec['path'],
+                                     predictions_sha256=rec.get('sha256'))
+                anomalies.append(f'{name}: {status}')
+                log.event('score-failed', job=name, status=status, reason=repr(ex)[:500])
                 continue
-            s['vs_modeprior'] = {}
-            for k in rows:
-                a, ref = gsum.get((name, k)), gsum.get(('ModePrior', k))
-                if a is None or ref is None:
-                    continue
-                idx = bidx[k]
-                diff = a['log2'][idx].sum(1)/a['n'][idx].sum(1) - ref['log2'][idx].sum(1)/ref['n'][idx].sum(1)
-                d0 = float(a['log2'].sum()/a['n'].sum() - ref['log2'].sum()/ref['n'].sum())
-                lo, hi = np.percentile(diff, [2.5, 97.5])
-                s['vs_modeprior'][k] = dict(diff_log2=round(d0, 4), diff_ci95=[round(float(lo), 4), round(float(hi), 4)],
-                                            beats=bool(d0 < 0))
-        # ModePrior equivalence with the evaluator's own baseline
-        eq = dict(checked=False)
+            results[name] = s
+            per[name] = (it, thr)
+            gsum.update({(name, k): v for k, v in gs.items()})
+            log.event('scored', job=name, top1=s['top1'], provided=s['provided'])
+        paired_vs_modeprior(results, gsum, rows, bidx)
+        # ModePrior equivalence with the evaluator's own baseline (sealed split: frozen thresholds required)
+        eq = dict(checked=False, error='no ModePrior predictions')
         if preds.get('ModePrior', {}).get('path'):
-            bdir = score_dir/'evaluator-baselines'
-            cmd = [sys.executable, str(ctx['evaluator']), '--truth', str(snap), '--inputs', str(ctx['inputs']),
-                   '--write-baseline-predictions', str(bdir), '--out', str(score_dir/'evaluator-baselines.json')]
-            r = subprocess.run(cmd, capture_output=True, text=True)
-            if r.returncode == 0:
-                ref = list(bdir.glob('*.mode_prior.npz'))
-                if ref:
-                    a = load_pred_arrays(run_dir/preds['ModePrior']['path'])
-                    b = load_pred_arrays(ref[0])
-                    same_keys = (a['group'].tolist() == b['group'].tolist() and a['j'].tolist() == b['j'].tolist())
-                    eq = dict(checked=True, same_items=same_keys,
-                              max_abs_logp_diff=float(np.max(np.abs(a['logp'] - b['logp']))) if same_keys else None)
-            else:
-                eq = dict(checked=False, error=r.stderr[-500:])
-        report = dict(format=FORMAT, mode=ctx['mode'], created=now(), plan_sha256=plan['plan_sha256'],
+            try:
+                tpath = score_dir/'ModePrior.thresholds.json'
+                if not tpath.exists():
+                    write_eval_thresholds(tpath, thresholds_for(thr_doc, preds['ModePrior']['thr'],
+                                                                c['thresholds']['block']), inf_code)
+                eq = modeprior_equivalence(ctx['evaluator'], snap, ctx['inputs'], run_dir/preds['ModePrior']['path'],
+                                           tpath, score_dir)
+            except Exception as ex:   # noqa: BLE001
+                eq = dict(checked=False, error=repr(ex)[:500])
+        if not eq.get('equivalent'):
+            anomalies.append(f'ModePrior equivalence with the evaluator baseline not established: {eq}')
+        for name, s in results.items():
+            if 'rows' in s and s.get('missing'):
+                anomalies.append(f"{name}: {s['missing']} of {s['missing'] + s['provided']} items missing (abstentions)")
+        report = dict(format=FORMAT, mode=ctx['mode'], created=now(), status='primary',
+                      plan_sha256=plan['plan_sha256'],
                       truth=dict(path=rel_or_abs(truth_path, ctx['root']), sha256=actual),
                       evaluator=dict(path=rel_or_abs(ctx['evaluator'], ctx['root']), sha256=sha256_file(ctx['evaluator'])),
+                      driver=dict(path=DRIVER_REL, sha256=sha256_file(Path(__file__).resolve())),
                       inputs_target_equals_truth_target=target_equal,
                       items=int(len(items['value'])), groups=int(n_groups),
                       rows={k: dict(items=int(v.sum()), groups=int(len(np.unique(items['group'][v])))) for k, v in rows.items()},
-                      audit=audit, modeprior_equivalence=eq, results=results,
-                      decisions=decisions(results, c))
+                      audit=dict(status='pending: run after the primary report'), modeprior_equivalence=eq,
+                      results=results, decisions=decisions(results, c), anomalies=anomalies, **(extra_report or {}))
         if ctx['mode'] != 'run':
             report['note'] = 'SELF-TEST on a live-set slice: not a TEST result.'
-        write_json(run_dir/'report.json', report)
-        log.event('report', path='report.json', sha256=sha256_file(run_dir/'report.json'))
+        write_json(report_path, report)
+        log.event('report', path=rel_or_abs(report_path, run_dir), stage='primary', sha256=sha256_file(report_path))
+        # secondary: audited-label readout; a failure here leaves every primary number in place
+        try:
+            audit, audit_status = run_audit(ctx, c, items, inputs, truth, score_dir)
+            sel = audited_row(items, audit_status)
+            bidx['audited_label'] = boot_index(c, items, sel)
+            report['rows']['audited_label'] = dict(items=int(sel.sum()), groups=int(len(np.unique(items['group'][sel]))))
+            for name, (it, thr) in per.items():
+                r = row_metrics(it, thr, sel, inf_code, items)
+                if sel.any():
+                    _, ga = group_sums(it, thr, sel, inf_code, items)
+                    gsum[(name, 'audited_label')] = ga
+                    r['bootstrap95'] = boot_ci(ga, bidx['audited_label'])
+                results[name]['rows']['audited_label'] = r
+            paired_vs_modeprior(results, gsum, {'audited_label': sel}, bidx, only={'audited_label'})
+            report['audit'] = audit
+            log.event('audit', captures={k: v.get('status') for k, v in audit.items()},
+                      contradicted=sorted(g for g, v in audit_status.items() if v == 'contradicted'))
+        except Exception as ex:   # noqa: BLE001 - the audited row is secondary (section 10)
+            report['audit'] = dict(status='audit failed', error=repr(ex)[:2000])
+            report['rows']['audited_label'] = dict(status='unavailable: audit failed')
+            for name in per:
+                results[name]['rows']['audited_label'] = dict(status='unavailable: audit failed')
+            anomalies.append(f'audited-label readout unavailable: audit failed ({ex!r})'[:500])
+            log.event('audit', status='audit failed', reason=repr(ex)[:500])
+        report['status'] = 'complete'
+        write_json(report_path, report)
+        log.event('report', path=rel_or_abs(report_path, run_dir), stage='complete', sha256=sha256_file(report_path))
         return report
     finally:
         try:
@@ -1584,10 +1904,11 @@ def build_predictions(ctx, plan, log):
     pdir = run_dir/'predictions'
     pdir.mkdir(parents=True, exist_ok=True)
     records = log.records()
-    done = {}
+    done, valid = {}, {}
     for r in records:
         if r['event'] == 'job-end':
             done[r['job']] = r.get('status') == 'complete'
+            valid[r['job']] = r.get('validation') or {}
     jobs = {j['name']: j for j in plan['jobs']}
     split, task = ctx['split_name'], ctx['task']
     preds = {}
@@ -1608,7 +1929,7 @@ def build_predictions(ctx, plan, log):
         if done.get(jn):
             dst = pdir/f'{name.replace(":", "_")}.npz'
             shutil.copyfile(run_dir/jobs[jn]['out'], dst)
-            add(name, dst, kind, thr, job=jn)
+            add(name, dst, kind, thr, job=jn, groups_missing=valid[jn].get('groups_missing'))
         else:
             add(name, None, kind, thr, job=jn, status='job did not complete: all items missing')
     for prefix, name, kind in (('acoustic:main:', 'acoustic', 'method'), ('acoustic:wrong-key:', 'wk:acoustic', 'control-builtin')):
@@ -1618,7 +1939,8 @@ def build_predictions(ctx, plan, log):
         have = [run_dir/j['out'] for j in chunk_jobs if done.get(j['name'])]
         if have:
             add(name, merge_chunks(have, pdir/f'{name.replace(":", "_")}.npz', name, split, task), kind, 'acoustic',
-                chunks_used=[Path(h).parent.name for h in have], chunks_planned=len(chunk_jobs))
+                chunks_used=[Path(h).parent.name for h in have], chunks_planned=len(chunk_jobs),
+                groups_missing=sum(valid[j['name']].get('groups_missing') or 0 for j in chunk_jobs if done.get(j['name'])))
         else:
             add(name, None, kind, 'acoustic', status='no chunk completed: all items missing', chunks_planned=len(chunk_jobs))
     donor, skipped = derangement_donors(inputs['group_id'], inputs['capture'], inputs['target'], c['derangement_seed'])
@@ -1639,20 +1961,27 @@ def build_predictions(ctx, plan, log):
 
 
 def preflight(ctx, open_sealed, log=None):
-    """All hash checks; returns (checks, blockers)."""
+    """All hash checks; returns (checks, blockers).
+
+    Stage 1 checks everything that is not sealed (constants, amendment, driver, evaluator hash and API
+    identity, every non-sealed manifest row). Stage 2 hashes the two sealed TEST files, and only when
+    `open_sealed` is set and stage 1 found no blocker, so a refused run has read no sealed byte."""
     root, repo, c = Path(ctx['root']), Path(ctx['repo']), ctx['constants']
     checks, blockers = {}, []
+    if ctx.get('constants_diffs'):
+        blockers.append(f"amendment constants differ from the driver: {ctx['constants_diffs']}")
     reg = load_json(root/c['registration']['path'])
     freezes = {m: load_json(root/p) for m, p in FREEZE_FILES.items()}
     rows, conflicts = build_manifest(root, c, reg, ctx['split'], freezes)
     if conflicts:
         blockers.append(f'conflicting expected hashes for {conflicts}')
-    ver = verify_manifest(root, rows, open_sealed)
+    ver = verify_manifest(root, rows, open_sealed=False)
     if ctx['mode'] == 'self-test':
         for r in ver:   # self-test: the evaluator in use is recorded, not pinned
             if r['path'] == c['evaluator']['path']:
-                r['sha256'] = r.get('actual') or sha256_file(root/r['path'])
+                r['sha256'] = sha256_file(ctx['evaluator'])
                 r['status'] = 'self-test (not pinned)'
+                r['evaluator_in_use'] = str(ctx['evaluator'])
     checks['manifest'] = ver
     for r in ver:
         if r['required'] and r['status'] not in ('ok', 'deferred to the real run', 'self-test (not pinned)'):
@@ -1662,16 +1991,41 @@ def preflight(ctx, open_sealed, log=None):
     if blob is None:
         checks['evaluator_api'] = dict(identical=False, error='registered evaluator blob not found in git history')
         blockers.append('registered evaluator blob not found in git history')
+    elif not Path(ctx['evaluator']).exists():
+        checks['evaluator_api'] = dict(identical=False, error=f"evaluator {ctx['evaluator']} missing")
+        blockers.append(f"evaluator {ctx['evaluator']} missing")
     else:
         with tempfile.TemporaryDirectory() as td:
             fp = Path(td)/'scripts'/'eval_mask_predictions.py'
             fp.parent.mkdir()
             fp.write_bytes(blob)
-            api = evaluator_api_identity(fp, root/c['evaluator']['path'])
+            api = evaluator_api_identity(fp, ctx['evaluator'])
         api['registered_blob_commit'] = rev
         checks['evaluator_api'] = api
         if not api['identical']:
             blockers.append(f"patched evaluator changes the method-facing API: {api['differences']}")
+    stage1_extra(ctx, checks, blockers)
+    # stage 2: the sealed files, only after a clean stage 1
+    sealed_idx = [i for i, r in enumerate(ver) if r['sealed']]
+    if open_sealed and not blockers:
+        ver2 = verify_manifest(root, [rows[i] for i in sealed_idx], open_sealed=True)
+        for i, r in zip(sealed_idx, ver2):
+            ver[i] = r
+            if r['required'] and r['status'] != 'ok':
+                blockers.append(f"{r['path']}: {r['status']} ({r['source']})")
+        checks['sealed_stage'] = 'stage 2: sealed files hashed after a clean stage 1'
+    elif open_sealed:
+        for i in sealed_idx:
+            ver[i]['status'] = 'not opened (stage-1 blockers)'
+        checks['sealed_stage'] = 'stage 2 not run: stage 1 has blockers, no sealed file was opened'
+    else:
+        checks['sealed_stage'] = 'deferred (sealed files are not opened in this mode)'
+    return checks, blockers
+
+
+def stage1_extra(ctx, checks, blockers):
+    """Amendment, driver, data root and placeholder checks (stage 1 of preflight)."""
+    root, repo, c = Path(ctx['root']), Path(ctx['repo']), ctx['constants']
     if ctx['mode'] == 'run' or ctx['mode'] == 'dry-run':
         am = amendment_status(repo, ctx.get('amendment_sha256'))
         checks['amendment'] = {k: v for k, v in am.items() if k != 'text'}
@@ -1690,7 +2044,6 @@ def preflight(ctx, open_sealed, log=None):
     else:
         am = amendment_status(repo, None)
         checks['amendment'] = {k: v for k, v in am.items() if k not in ('text',)}
-    return checks, blockers
 
 
 def read_constants(repo):
@@ -1738,33 +2091,117 @@ def write_plan(run_dir, plan):
     return sha
 
 
+def make_rehearsal_slice(root, constants, out_dir):
+    """Amendment section 5.2: live.T1 inputs (not sealed) with targets kept on `groups` drawn target groups only.
+    No truth is read. Returns (path, group ids)."""
+    r = constants['rehearsal']
+    src = Path(root)/r['inputs']
+    if sha256_file(src) != r['sha256']:
+        raise Refused(f"rehearsal inputs {r['inputs']} hash mismatch (expected {r['sha256']})")
+    with np.load(src) as d:
+        inp = {k: d[k] for k in d.files}
+    lab = np.flatnonzero(inp['target'].any(axis=1))
+    keep = np.sort(np.random.default_rng(r['seed']).choice(lab, size=min(r['groups'], len(lab)), replace=False))
+    mask = np.zeros(len(inp['group_id']), bool)
+    mask[keep] = True
+    inp['target'] = inp['target'] & mask[:, None]
+    if 'labelled' in inp:
+        inp['labelled'] = inp['labelled'] & mask
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir/'rehearsal.T1.inputs.npz'
+    np.savez_compressed(path, **inp)
+    return path, [str(inp['group_id'][i]) for i in keep]
+
+
+def build_rehearsal(c, root, run_dir, methods, driver_path, evaluator_arg, inputs_path, groups):
+    """Main-job command lines of every method (and the ModePrior job) on the rehearsal slice, with outputs
+    under RUN_DIR/rehearsal. Same argv shape, nice level and capability drop as the TEST jobs."""
+    rdir = Path(run_dir)/'rehearsal'
+    sub = dict(chunks=[list(groups)])
+    write_chunk_files(rdir, sub, list(groups))
+    jobs = []
+    for j in build_jobs(c, root, rel_or_abs(inputs_path, root), rdir, sub, methods, driver_path, evaluator_arg,
+                        list(groups)):
+        if j['kind'] == 'control':
+            continue
+        jobs.append(dict(j, name='rehearsal:' + j['name'], out='rehearsal/' + j['out'], dir='rehearsal/' + j['dir'],
+                         expect='all'))
+    return jobs
+
+
+def run_rehearsal(ctx, plan, log, runners):
+    reh = plan.get('rehearsal')
+    if not reh:
+        return
+    rctx = dict(ctx, split_name=reh['split'], expect=ctx['rehearsal_expect'])
+    rr = JobRunner(rctx, dict(jobs=reh['jobs'], deadline_epoch=plan['deadline_epoch'], workers=plan['workers']), log)
+    runners.append(rr)
+    rr.run()
+    records = log.records()
+    h = job_history(records, [j['name'] for j in reh['jobs']])
+    bad = {n: x['last'] for n, x in h.items() if x['last'] != 'complete'}
+    for r in records:                  # every rehearsal output must cover both groups
+        if r.get('event') == 'job-end' and r.get('job') in h and r.get('status') == 'complete' \
+                and (r.get('validation') or {}).get('groups_missing'):
+            bad[r['job']] = f"complete but {r['validation']['groups_missing']} rehearsal group(s) missing"
+    log.event('rehearsal', status='pass' if not bad else 'FAIL', failed=bad, jobs=len(reh['jobs']))
+    if bad:
+        raise Refused(f'rehearsal failed {bad}: a method cannot run under the protection; no TEST method job '
+                      f'was started and no truth was read; see RUN_DIR/rehearsal/jobs/*/job.log, then --resume')
+
+
 def method_phase(ctx, plan, log):
-    """Protect, canary, run jobs, always restore."""
+    """Protect, canary, rehearsal, run jobs; then always ignore signals, kill and reap every job process group,
+    and restore permissions only when no job process is alive."""
     run_dir = Path(ctx['run_dir'])
     journal = run_dir/'protect.journal.json'
-    runner = JobRunner(ctx, plan, log)
+    runners = []
     interrupted = []
+    state = dict(cleanup=False)
 
     def on_signal(signum, frame):
         interrupted.append(signum)
-        raise KeyboardInterrupt(f'signal {signum}')
-    old = {s: signal.signal(s, on_signal) for s in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP)}
+        if len(interrupted) == 1 and not state['cleanup']:
+            raise KeyboardInterrupt(f'signal {signum}')
+        # any later signal, and any signal during cleanup, is recorded only: it never interrupts the cleanup
+    old = {s: signal.signal(s, on_signal) for s in SIGNALS}
     try:
         protect(ctx['protected'], journal, log)
         run_canary(run_dir, ctx['canary_fail'], ctx['canary_read'], log)
+        run_rehearsal(ctx, plan, log, runners)
+        runner = JobRunner(ctx, plan, log)
+        runners.append(runner)
         runner.run()
     except BaseException as ex:
-        runner.kill_all(f'driver interrupted: {ex!r}')
-        log.event('method-phase-aborted', reason=repr(ex))
+        log.event('method-phase-aborted', reason=repr(ex), signals=list(interrupted))
         raise
     finally:
-        bad = restore(journal, log) if journal.exists() else []
+        state['cleanup'] = True            # from here on SIGTERM / SIGINT / SIGHUP cannot interrupt the cleanup
+        reason = f'method phase ended (signals {interrupted})' if interrupted else 'method phase ended'
+        registered = {p.pid for r in runners for (_, p, _, _) in r.running.values()}
+        extra = [pid for pid in own_session_children() if pid not in registered]
+        stopper = runners[-1] if runners else JobRunner(ctx, plan, log)
+        alive = []
+        for r in runners:
+            if r is not stopper:
+                alive += r.kill_all(reason)
+        alive += stopper.kill_all(reason, extra_leaders=extra)
+        if alive:
+            log.event('restore-withheld', reason='job processes still alive', pids=describe_pids(alive))
+        else:
+            bad = restore(journal, log) if journal.exists() else []
+            if bad:
+                log.event('restore-incomplete', paths=bad)
+        if interrupted:
+            log.event('signals-during-method-phase', signals=list(interrupted))
         for s, h in old.items():
             signal.signal(s, h)
-        if bad:
-            log.event('restore-incomplete', paths=bad)
+        if alive:
+            raise Refused(f'job processes {alive} could not be killed; permissions stay protected; kill them, '
+                          f'then run --restore-permissions {run_dir}')
     if interrupted:
-        raise KeyboardInterrupt
+        raise KeyboardInterrupt(f'signals {interrupted}')
 
 
 # --------------------------------------------------------------------------- self-test
@@ -1805,18 +2242,77 @@ def selftest_sandbox(run_dir, truth_path):
         ents.append((sb/d, 0o000, 'label source directory', True))
         must_fail.append((str(sb/d/'stand-in.bin'), 'file'))
     ents.append((sb/'quarantine', 0o000, 'quarantine (optional)', False))
-    for d in ('tasks', 'real'):
+    (sb/'carousel-port').mkdir(parents=True, exist_ok=True)
+    (sb/'carousel-port'/'stand-in.bin').write_bytes(b'stand-in label copies\n')
+    ents.append((sb/'carousel-port', 0o000, 'optional directory (quarantine or label copies)', False))
+    must_fail.append((str(sb/'carousel-port'/'stand-in.bin'), 'file'))
+    for d in ('tasks', 'real', 'synthetic'):
         (sb/d).mkdir(parents=True, exist_ok=True)
     (sb/'tasks'/'stand-in-sealed.T0.inputs.npz').write_bytes(b'sealed stand-in\n')
     (sb/'real'/'stand-in-test-label.npz').write_bytes(b'test label stand-in\n')
     (sb/'real'/'stand-in-dev-label.npz').write_bytes(b'dev label stand-in\n')
+    (sb/'synthetic'/'stand-in-syn-test.npz').write_bytes(b'syn-test stand-in\n')
     ents.insert(1, (sb/'tasks'/'stand-in-sealed.T0.inputs.npz', 0o000, 'sealed task file', True))
     ents.insert(2, (sb/'real'/'stand-in-test-label.npz', 0o000, 'test label file', True))
+    ents.insert(3, (sb/'synthetic'/'stand-in-syn-test.npz', 0o000, 'syn-test label source', True))
     ents += [(sb/'tasks', 0o111, 'directory: no listing', True), (sb/'real', 0o111, 'directory: no listing', True)]
     must_read.append(str(sb/'real'/'stand-in-dev-label.npz'))
     for p, mode, kind, _ in ents:
         must_fail.append((str(p), 'dir' if ('director' in kind or 'quarantine' in kind) else 'file'))
     return ents, must_fail, must_read
+
+
+def relabel_split(src, dst, split):
+    with np.load(src, allow_pickle=False) as d:
+        dd = {k: d[k] for k in d.files}
+    dd['split'] = np.array(split)
+    np.savez_compressed(dst, **dd)
+    return dst
+
+
+def sealed_split_check(ctx, preds, run_dir, log):
+    """Self-test only. The live slice has split 'live', which the evaluator does not treat as sealed. Here the
+    scorer's two evaluator calls (a frozen readout and the ModePrior baseline equivalence) are repeated on copies
+    of the slice truth, inputs and predictions relabelled split 'test' and named test.T1.*, so the sealed-split
+    paths of the evaluator (frozen thresholds required) are exercised."""
+    d = Path(run_dir)/'sealed-split-check'
+    d.mkdir(parents=True, exist_ok=True)
+    c, emp = ctx['constants'], ctx['emp']
+    out = dict(split='test', dir=rel_or_abs(d, run_dir))
+    try:
+        tp = relabel_split(ctx['truth'], d/'test.T1.truth.npz', 'test')
+        ip = relabel_split(ctx['inputs'], d/'test.T1.inputs.npz', 'test')
+        thr_doc = load_json(ctx['thresholds_path'])
+        inf_code = c['thresholds']['inf_code']
+        truth = emp.load_npz(tp)
+        items = emp.truth_items(truth)
+        n_groups = len(np.unique(items['group']))
+        readouts = {}
+        for name in ('ModePrior', 'rule-prior', 'params'):
+            rec = preds.get(name, {})
+            if not rec.get('path'):
+                continue
+            pp = relabel_split(Path(run_dir)/rec['path'], d/f'{name}.test.npz', 'test')
+            thr = thresholds_for(thr_doc, rec['thr'], c['thresholds']['block'])
+            tpath = write_eval_thresholds(d/f'{name}.thresholds.json', thr, inf_code)
+            rep = evaluator_call(ctx['evaluator'], tp, ip, pp, tpath, d/f'{name}.metrics.json')
+            s = frozen_readout(rep, per_item(emp, pp, items), thr, inf_code, n_groups, name)
+            readouts[name] = dict(top1=s['top1'], provided=s['provided'])
+        out['frozen_readouts'] = readouts
+        mp = d/'ModePrior.test.npz'
+        out['modeprior_equivalence'] = modeprior_equivalence(ctx['evaluator'], tp, ip, mp, d/'ModePrior.thresholds.json',
+                                                             d/'with-frozen')
+        r = subprocess.run([sys.executable, str(ctx['evaluator']), '--truth', str(tp), '--inputs', str(ip),
+                            '--write-baseline-predictions', str(d/'without-frozen'), '--out',
+                            str(d/'without-frozen.json')], capture_output=True, text=True)
+        out['baseline_call_without_frozen_thresholds'] = ('refused' if r.returncode else 'accepted (evaluator without '
+                                                          'sealed-split handling)')
+        out['ok'] = bool('ModePrior' in readouts and out['modeprior_equivalence'].get('equivalent'))
+    except Exception as ex:   # noqa: BLE001 - reported; the self-test then fails
+        out.update(ok=False, error=repr(ex)[:2000])
+    log.event('sealed-split-check', status='pass' if out.get('ok') else 'FAIL',
+              equivalence=out.get('modeprior_equivalence'), without_frozen=out.get('baseline_call_without_frozen_thresholds'))
+    return out
 
 
 # --------------------------------------------------------------------------- top-level modes
@@ -1842,8 +2338,6 @@ def cmd_dry_run(args):
     c = ctx['constants']
     with sealed_guard(ctx['root'], ctx['split']):
         checks, blockers = preflight(ctx, open_sealed=False)
-        if ctx['constants_diffs']:
-            blockers.append(f"amendment constants differ from the driver: {ctx['constants_diffs']}")
         run_dir = Path(args.run_dir) if args.run_dir else ctx['root']/'work/sealed-test'/'run-<UTC>'
         sub = dict(status='deferred: drawn from the TEST inputs at run time', seed=c['acoustic_subsample']['seed'],
                    per_capture=c['acoustic_subsample']['per_capture'], chunk_size=c['acoustic_subsample']['chunk_size'],
@@ -1853,7 +2347,10 @@ def cmd_dry_run(args):
         fake = dict(chunks=[[f'<chunk {i + 1} groups>'] for i in range(n_chunks)])
         inputs_arg = c['inputs']
         jobs = build_jobs(c, ctx['root'], inputs_arg, run_dir, fake, c['methods'], DRIVER_REL, c['evaluator']['path'], None)
-        flag_problems = check_job_flags(ctx['root'], jobs)
+        rjobs = [j for j in build_jobs(c, ctx['root'], f"{rel_or_abs(run_dir, ctx['root'])}/rehearsal/rehearsal.T1.inputs.npz",
+                                       Path(run_dir)/'rehearsal', dict(chunks=[['<rehearsal groups>']]), c['methods'],
+                                       DRIVER_REL, c['evaluator']['path'], None) if j['kind'] != 'control']
+        flag_problems = check_job_flags(ctx['root'], jobs + rjobs)
         blockers += flag_problems
         prot = protected_entries(ctx['root'], c, ctx['split'])
         tf = ctx['split']['task_files'][f"{c['split']}.{c['task']}"]
@@ -1863,6 +2360,7 @@ def cmd_dry_run(args):
                    test_counts=dict(groups=tf['groups'], target_groups=tf['target_groups'], items=tf['items'],
                                     strict_items=tf['strict_items']),
                    acoustic_subsample=sub, deadline_hours=c['deadline_hours'], workers=c['workers'],
+                   rehearsal=dict(c['rehearsal'], jobs=[dict(name='rehearsal:' + j['name'], argv=j['argv']) for j in rjobs]),
                    jobs=[dict(name=j['name'], argv=j['argv']) for j in jobs],
                    protected=[dict(path=rel_or_abs(p, ctx['root']), mode=format(m, '#05o'), kind=k, required=r) for p, m, k, r in prot],
                    checks=checks, blockers=blockers, ready=not blockers)
@@ -1870,10 +2368,13 @@ def cmd_dry_run(args):
         write_json(args.out, out)
     summary = dict(ready=not blockers, blockers=blockers,
                    manifest_status=dict(Counter(r['status'] for r in checks['manifest'])),
-                   evaluator_api=checks.get('evaluator_api', {}).get('identical'), jobs=len(jobs))
+                   evaluator_api=checks.get('evaluator_api', {}).get('identical'), jobs=len(jobs),
+                   rehearsal_jobs=len(rjobs))
     if args.verbose:
         print_json(out)
     else:
+        for j in rjobs:
+            print('REHEARSAL', j['name'], ' '.join(j['argv']))
         for j in jobs:
             print('JOB', j['name'], ' '.join(j['argv']))
         for p in out['protected']:
@@ -1891,68 +2392,116 @@ def selected_methods(args):
     return [m for m in args.self_test_methods.split(',') if m]
 
 
+def rehearsal_record(c, root, rp, rgroups, rinputs, rjobs):
+    return dict(source=c['rehearsal']['inputs'], source_sha256=c['rehearsal']['sha256'], inputs=rel_or_abs(rp, root),
+                inputs_sha256=sha256_file(rp), groups=rgroups, split=str(rinputs['split']), jobs=rjobs)
+
+
+def rehearsal_expect(plan, root, run_dir):
+    """Expected items of the rehearsal jobs, from the plan's rehearsal slice (hash-checked)."""
+    reh = plan.get('rehearsal')
+    if not reh:
+        return {}
+    p = Path(reh['inputs'])
+    p = p if p.is_absolute() else Path(root)/p
+    if sha256_file(p) != reh['inputs_sha256']:
+        raise Refused(f'rehearsal slice {p} does not match the plan')
+    with np.load(p) as d:
+        rin = {k: d[k] for k in d.files}
+    exp = expected_items(rin, reh['groups'])
+    return {j['name']: exp for j in reh['jobs']}
+
+
 def cmd_self_test(args):
     ctx = base_ctx(args, 'self-test')
     c = dict(ctx['constants'])
     stamp = dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     run_dir = Path(args.run_dir) if args.run_dir else ctx['root']/'work/sealed-test'/f'selftest-{stamp}'
-    if run_dir.exists() and any(run_dir.iterdir()):
+    if run_dir.exists() and any(x.name != 'driver.lock' for x in run_dir.iterdir()):
         raise Refused(f'{run_dir} is not empty')
-    log = Logger(run_dir)
-    ctx['run_dir'] = run_dir
-    log.event('self-test-start', root=str(ctx['root']), repo=str(ctx['repo']))
-    with sealed_guard(ctx['root'], ctx['split']):
-        checks, blockers = preflight(ctx, open_sealed=False)
-        if ctx['constants_diffs']:
-            blockers.append(f"amendment constants differ from the driver: {ctx['constants_diffs']}")
-        log.event('preflight', blockers=blockers, manifest=dict(Counter(r['status'] for r in checks['manifest'])),
-                  evaluator_api=checks['evaluator_api'].get('identical'))
-        write_json(run_dir/'preflight.json', dict(checks=checks, blockers=blockers))
-        if blockers:
-            raise Refused(blockers)
-        ip, tp, groups = make_selftest_slice(ctx['root'], run_dir/'slice', args.self_test_groups, args.self_test_seed)
-        ctx.update(inputs=ip, truth=tp, inputs_sha256=sha256_file(ip), truth_sha256=sha256_file(tp),
-                   split_name='live', task='T1')
-        emp = load_module(ctx['evaluator'], 'eval_mask_predictions_driver')
-        ctx['emp'] = emp
-        inputs = emp.load_npz(ip)
-        ctx['inputs_arrays'] = inputs
-        all_t = target_groups(inputs)
-        a = c['acoustic_subsample']
-        sub = draw_acoustic_subsample(inputs['group_id'], inputs['capture'], inputs['target'], a['seed'],
-                                      args.self_test_per_capture or a['per_capture'],
-                                      args.self_test_chunk_size or a['chunk_size'])
-        chunk_hashes = write_chunk_files(run_dir, sub, all_t)
-        methods = selected_methods(args)
-        jobs = build_jobs(c, ctx['root'], str(ip), run_dir, sub, methods, Path(__file__).resolve(), str(ctx['evaluator']), all_t)
-        problems = check_job_flags(ctx['root'], jobs)
-        if problems:
-            raise Refused(problems)
-        ctx['expect'] = {j['name']: expected_items(inputs, all_t if j['expect'] == 'all' else j['expect']) for j in jobs}
-        ents, must_fail, must_read = selftest_sandbox(run_dir, tp)
-        must_read = [str(ip)] + must_read + [str(ctx['root']/cap['output']['path'])
-                                              for cap in ctx['split']['splits']['dev']['captures']]
-        ctx.update(protected=ents, canary_fail=must_fail, canary_read=must_read)
-        deadline = time.time() + 3600*min(c['deadline_hours'], args.self_test_deadline_hours)
-        plan = make_plan(ctx, sub, jobs, chunk_hashes, deadline,
-                         dict(self_test=dict(groups=groups, methods=methods, source={k: v[0] for k, v in LIVE.items()})))
-        if args.self_test_workers:
-            plan['workers'] = args.self_test_workers
-        plan_sha = write_plan(run_dir, plan)
-        plan['plan_sha256'] = plan_sha
-        log.event('plan-written', sha256=plan_sha, jobs=len(jobs))
-        method_phase(ctx, plan, log)
-        preds = build_predictions(ctx, plan, log)
-        post = verify_manifest(ctx['root'], [r for r in checks['manifest'] if not r['sealed']], False)
-        log.event('post-run-hash-check', mismatches=[r['path'] for r in post if r['status'] not in ('ok', 'placeholder')
-                                                      and r['required'] and r['path'] != c['evaluator']['path']])
-        report = score_all(ctx, plan, preds, log)
-        cal = calibrate_audit_dev(ctx['root'], c, ctx['split'], run_dir/'audit-dev', log=log.say)
-        write_json(run_dir/'audit-dev.json', cal)
-        report['audit_dev_calibration'] = cal
-        write_json(run_dir/'report.json', report)
-    log.event('self-test-end', status='ok')
+    with run_lock(run_dir):
+        log = Logger(run_dir)
+        ctx['run_dir'] = run_dir
+        log.event('self-test-start', root=str(ctx['root']), repo=str(ctx['repo']), pid=os.getpid(),
+                  evaluator=str(ctx['evaluator']))
+        with sealed_guard(ctx['root'], ctx['split']):
+            checks, blockers = preflight(ctx, open_sealed=False)
+            log.event('preflight', blockers=blockers, manifest=dict(Counter(r['status'] for r in checks['manifest'])),
+                      evaluator_api=checks['evaluator_api'].get('identical'))
+            write_json(run_dir/'preflight.json', dict(checks=checks, blockers=blockers))
+            if blockers:
+                raise Refused(blockers)
+            ip, tp, groups = make_selftest_slice(ctx['root'], run_dir/'slice', args.self_test_groups, args.self_test_seed)
+            ctx.update(inputs=ip, truth=tp, inputs_sha256=sha256_file(ip), truth_sha256=sha256_file(tp),
+                       split_name='live', task='T1')
+            emp = load_module(ctx['evaluator'], 'eval_mask_predictions_driver')
+            ctx['emp'] = emp
+            inputs = emp.load_npz(ip)
+            ctx['inputs_arrays'] = inputs
+            all_t = target_groups(inputs)
+            a = c['acoustic_subsample']
+            sub = draw_acoustic_subsample(inputs['group_id'], inputs['capture'], inputs['target'], a['seed'],
+                                          args.self_test_per_capture or a['per_capture'],
+                                          args.self_test_chunk_size or a['chunk_size'])
+            chunk_hashes = write_chunk_files(run_dir, sub, all_t)
+            methods = selected_methods(args)
+            driver_path = Path(__file__).resolve()
+            jobs = build_jobs(c, ctx['root'], str(ip), run_dir, sub, methods, driver_path, str(ctx['evaluator']), all_t)
+            rp, rgroups = make_rehearsal_slice(ctx['root'], c, run_dir/'rehearsal')
+            rjobs = build_rehearsal(c, ctx['root'], run_dir, methods, driver_path, str(ctx['evaluator']), rp, rgroups)
+            rinputs = emp.load_npz(rp)
+            problems = check_job_flags(ctx['root'], jobs + rjobs)
+            if problems:
+                raise Refused(problems)
+            ctx['expect'] = {j['name']: expected_items(inputs, all_t if j['expect'] == 'all' else j['expect']) for j in jobs}
+            ents, must_fail, must_read = selftest_sandbox(run_dir, tp)
+            must_read = [str(ip), str(rp)] + must_read + [str(ctx['root']/cap['output']['path'])
+                                                          for cap in ctx['split']['splits']['dev']['captures']]
+            ctx.update(protected=ents, canary_fail=must_fail, canary_read=must_read)
+            deadline = time.time() + 3600*min(c['deadline_hours'], args.self_test_deadline_hours)
+            plan = make_plan(ctx, sub, jobs, chunk_hashes, deadline,
+                             dict(self_test=dict(groups=groups, methods=methods, source={k: v[0] for k, v in LIVE.items()}),
+                                  rehearsal=rehearsal_record(c, ctx['root'], rp, rgroups, rinputs, rjobs)))
+            if args.self_test_workers:
+                plan['workers'] = args.self_test_workers
+            plan_sha = write_plan(run_dir, plan)
+            plan['plan_sha256'] = plan_sha
+            ctx['rehearsal_expect'] = rehearsal_expect(plan, ctx['root'], run_dir)
+            log.event('plan-written', sha256=plan_sha, jobs=len(jobs), rehearsal_jobs=len(rjobs))
+            method_phase(ctx, plan, log)
+            preds = build_predictions(ctx, plan, log)
+            post = verify_manifest(ctx['root'], [r for r in checks['manifest'] if not r['sealed']], False)
+            log.event('post-run-hash-check', mismatches=[r['path'] for r in post if r['status'] not in ('ok', 'placeholder')
+                                                          and r['required'] and r['path'] != c['evaluator']['path']])
+            gate = pre_truth_gate(plan, log.records(), require_primary=False)
+            log.event('pre-truth-gate', status='pass' if gate['ok'] else 'would stop a real run',
+                      problems=gate['problems'], reported_failed=gate['reported_failed_or_missing'])
+            report = score_all(ctx, plan, preds, log, extra_report=dict(pre_truth_gate=gate))
+            ssc = sealed_split_check(ctx, preds, run_dir, log)
+            report['sealed_split_check'] = ssc
+            cal = calibrate_audit_dev(ctx['root'], c, ctx['split'], run_dir/'audit-dev', log=log.say)
+            write_json(run_dir/'audit-dev.json', cal)
+            report['audit_dev_calibration'] = cal
+            write_json(run_dir/'report.json', report)
+        names = [j['name'] for j in plan['jobs']] + [j['name'] for j in plan['rehearsal']['jobs']]
+        hist = job_history(log.records(), names)
+        failures = [f"job {n}: {x['last']}" for n, x in hist.items() if x['last'] != 'complete']
+        failures += [f'pre-truth gate: {p}' for p in gate['problems']]
+        failures += [f"{n}: {s['status']}" for n, s in report['results'].items()
+                     if s.get('status') and s['status'].startswith(('scoring failed', 'refused'))]
+        if not report['modeprior_equivalence'].get('equivalent'):
+            failures.append(f"ModePrior equivalence: {report['modeprior_equivalence']}")
+        if report['audit'].get('status') == 'audit failed':
+            failures.append(f"audit failed: {report['audit'].get('error')}")
+        if not ssc.get('ok'):
+            failures.append(f'sealed-split check failed: {ssc}')
+        log.event('self-test-end', status='ok' if not failures else 'FAIL', failures=failures)
     print_summary(report)
+    if failures:
+        print('SELF-TEST FAILED:', file=sys.stderr)
+        for f in failures:
+            print('  -', f, file=sys.stderr)
+        return 1
     return 0
 
 
@@ -1968,6 +2517,14 @@ def print_summary(report):
               f"bytes@995 {c.get('bytes', {}).get('called')}/{c.get('bytes', {}).get('correct')} "
               f"bits@995 {c.get('bits', {}).get('called')} ({c.get('bits', {}).get('precision')})")
     print(json.dumps(report['decisions'], indent=1, default=_json_default))
+    eq = report.get('modeprior_equivalence', {})
+    print(f"ModePrior equivalence with the evaluator baseline: checked={eq.get('checked')} "
+          f"equivalent={eq.get('equivalent')} max_abs_logp_diff={eq.get('max_abs_logp_diff')}")
+    audit = report.get('audit', {})
+    per_capture = {k: v.get('status') for k, v in audit.items() if isinstance(v, dict)}
+    print(f"audit: {audit.get('status') or 'per capture: ' + json.dumps(per_capture)}")
+    for a in report.get('anomalies', []):
+        print('ANOMALY', a)
 
 
 def cmd_run(args, resume_dir=None):
@@ -1980,79 +2537,202 @@ def cmd_run(args, resume_dir=None):
     root = ctx['root']
     if resume_dir:
         run_dir = Path(resume_dir)
+        if not (run_dir/'plan.json').exists():
+            raise Refused(f'{run_dir} has no plan.json')
+    else:
+        stamp = dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+        run_dir = Path(args.run_dir) if args.run_dir else root/'work/sealed-test'/f'run-{stamp}'
+        if run_dir.exists() and any(x.name != 'driver.lock' for x in run_dir.iterdir()):
+            raise Refused(f'{run_dir} is not empty')
+    with run_lock(run_dir):
+        if resume_dir:
+            plan = load_json(run_dir/'plan.json')
+            sha = (run_dir/'plan.sha256').read_text().split()[0]
+            if sha256_file(run_dir/'plan.json') != sha:
+                raise Refused('plan.json does not match plan.sha256')
+            if (run_dir/'report.json').exists() or any(r['event'] == 'truth-open' for r in Logger(run_dir, False).records()):
+                raise Refused('this run has already opened truth; it cannot be resumed (use --rescore to finish its report)')
+            refuse_if_processes_alive(run_dir, '--resume')
+            plan['plan_sha256'] = sha
+            ctx['amendment_sha256'] = plan['amendment']['sha256']
+        log = Logger(run_dir)
+        ctx['run_dir'] = run_dir
+        log.event('driver-start', pid=os.getpid(), mode='resume' if resume_dir else 'run')
+        log_run_index(root, dict(event='start', run_dir=str(run_dir), resume=bool(resume_dir),
+                                 amendment_sha256=ctx['amendment_sha256']))
+        status = 'refused'
+        try:
+            checks, blockers = preflight(ctx, open_sealed=True, log=log)
+            write_json(run_dir/('preflight.resume.json' if resume_dir else 'preflight.json'), dict(checks=checks, blockers=blockers))
+            log.event('preflight', blockers=blockers, manifest=dict(Counter(r['status'] for r in checks['manifest'])),
+                      sealed_stage=checks.get('sealed_stage'))
+            if blockers:
+                raise Refused(blockers)
+            tf = ctx['split']['task_files'][f"{c['split']}.{c['task']}"]
+            ctx.update(inputs=root/c['inputs'], truth=root/c['truth'], inputs_sha256=tf['inputs']['sha256'],
+                       truth_sha256=tf['truth']['sha256'], split_name=c['split'], task=c['task'])
+            emp = load_module(ctx['evaluator'], 'eval_mask_predictions_driver')
+            ctx['emp'] = emp
+            inputs = emp.load_npz(ctx['inputs'])
+            ctx['inputs_arrays'] = inputs
+            all_t = target_groups(inputs)
+            prot = protected_entries(root, c, ctx['split'])
+            fail, read = canary_targets(root, c, ctx['split'], prot)
+            if not resume_dir:
+                a = c['acoustic_subsample']
+                sub = draw_acoustic_subsample(inputs['group_id'], inputs['capture'], inputs['target'], a['seed'],
+                                              a['per_capture'], a['chunk_size'])
+                chunk_hashes = write_chunk_files(run_dir, sub, all_t)
+                jobs = build_jobs(c, root, c['inputs'], run_dir, sub, c['methods'], DRIVER_REL, c['evaluator']['path'], all_t)
+                rp, rgroups = make_rehearsal_slice(root, c, run_dir/'rehearsal')
+                rjobs = build_rehearsal(c, root, run_dir, c['methods'], DRIVER_REL, c['evaluator']['path'], rp, rgroups)
+                rinputs = emp.load_npz(rp)
+                problems = check_job_flags(root, jobs + rjobs)
+                if problems:
+                    raise Refused(problems)
+                deadline = time.time() + 3600*c['deadline_hours']
+                ctx.update(protected=prot)
+                plan = make_plan(ctx, sub, jobs, chunk_hashes, deadline,
+                                 dict(rehearsal=rehearsal_record(c, root, rp, rgroups, rinputs, rjobs)))
+                plan['plan_sha256'] = write_plan(run_dir, plan)
+                log.event('plan-written', sha256=plan['plan_sha256'], jobs=len(jobs), rehearsal_jobs=len(rjobs))
+            ctx.update(protected=prot, canary_fail=fail, canary_read=read + ([str(root/plan['rehearsal']['inputs'])]
+                                                                             if plan.get('rehearsal') else []))
+            ctx['rehearsal_expect'] = rehearsal_expect(plan, root, run_dir)
+            ctx['expect'] = {j['name']: expected_items(inputs, all_t if j['expect'] == 'all' else j['expect'])
+                             for j in plan['jobs']}
+            status = 'methods'
+            method_phase(ctx, plan, log)
+            preds = build_predictions(ctx, plan, log)
+            post = verify_manifest(root, [r for r in checks['manifest'] if r['path'] != c['truth']], True)
+            bad = [r['path'] for r in post if r['status'] != 'ok' and r['required']]
+            log.event('post-run-hash-check', mismatches=bad)
+            if bad:
+                raise Refused(f'inputs changed during the run: {bad}')
+            gate = pre_truth_gate(plan, log.records())
+            log.event('pre-truth-gate', status='pass' if gate['ok'] else 'stop', problems=gate['problems'],
+                      reported_failed=gate['reported_failed_or_missing'])
+            if not gate['ok']:
+                status = 'stopped before truth (pre-truth gate)'
+                raise Refused(['pre-truth gate: truth was not opened; the run stays resumable with --resume'] +
+                              gate['problems'])
+            status = 'scoring'
+            report = score_all(ctx, plan, preds, log, extra_report=dict(pre_truth_gate=gate))
+            status = 'complete'
+            print_summary(report)
+            return 0
+        except BaseException as ex:
+            status = f'{status} phase failed: {ex!r}'[:500] if not status.startswith('stopped') else status
+            raise
+        finally:
+            log_run_index(root, dict(event='end', run_dir=str(run_dir), status=status))
+
+
+def verified_predictions(run_dir):
+    """predictions.json of a run, checked against predictions.sha256, the ledger and every file hash."""
+    run_dir = Path(run_dir)
+    msha = sha256_file(run_dir/'predictions.json')
+    recorded = (run_dir/'predictions.sha256').read_text().split()[0]
+    ledger = [r['sha256'] for r in Logger(run_dir, echo=False).records() if r['event'] == 'predictions-hashed']
+    problems = []
+    if msha != recorded:
+        problems.append('predictions.json does not match predictions.sha256')
+    if not ledger or ledger[-1] != msha:
+        problems.append('predictions.json does not match the last predictions-hashed ledger record')
+    doc = load_json(run_dir/'predictions.json')
+    for name, rec in doc['predictions'].items():
+        if rec.get('path') and sha256_file(run_dir/rec['path']) != rec['sha256']:
+            problems.append(f"{rec['path']} does not match its hash in predictions.json")
+    if problems:
+        raise Refused(problems)
+    return doc, msha
+
+
+def cmd_rescore(args):
+    """Amendment section 12: recompute the report of a run that has opened truth. No method runs; every
+    prediction file is checked against the hashed predictions.json; the plan, constants and evaluator must be
+    those of the run. Each rescore writes RUN_DIR/rescore-N/report.json and never touches report.json."""
+    run_dir = Path(args.rescore)
+    if not (run_dir/'plan.json').exists():
+        raise Refused(f'{run_dir} has no plan.json')
+    with run_lock(run_dir):
         plan = load_json(run_dir/'plan.json')
         sha = (run_dir/'plan.sha256').read_text().split()[0]
         if sha256_file(run_dir/'plan.json') != sha:
             raise Refused('plan.json does not match plan.sha256')
-        if (run_dir/'report.json').exists() or any(r['event'] == 'truth-open' for r in Logger(run_dir, False).records()):
-            raise Refused('this run has already opened truth; it cannot be resumed')
         plan['plan_sha256'] = sha
-        ctx['amendment_sha256'] = plan['amendment']['sha256']
-    else:
-        stamp = dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
-        run_dir = Path(args.run_dir) if args.run_dir else root/'work/sealed-test'/f'run-{stamp}'
-        if run_dir.exists() and any(run_dir.iterdir()):
-            raise Refused(f'{run_dir} is not empty')
-    log = Logger(run_dir)
-    ctx['run_dir'] = run_dir
-    log_run_index(root, dict(event='start', run_dir=str(run_dir), resume=bool(resume_dir), amendment_sha256=ctx['amendment_sha256']))
-    status = 'refused'
-    try:
-        checks, blockers = preflight(ctx, open_sealed=True, log=log)
-        write_json(run_dir/('preflight.resume.json' if resume_dir else 'preflight.json'), dict(checks=checks, blockers=blockers))
-        log.event('preflight', blockers=blockers, manifest=dict(Counter(r['status'] for r in checks['manifest'])))
-        if blockers:
-            raise Refused(blockers)
-        tf = ctx['split']['task_files'][f"{c['split']}.{c['task']}"]
-        ctx.update(inputs=root/c['inputs'], truth=root/c['truth'], inputs_sha256=tf['inputs']['sha256'],
-                   truth_sha256=tf['truth']['sha256'], split_name=c['split'], task=c['task'])
-        emp = load_module(ctx['evaluator'], 'eval_mask_predictions_driver')
-        ctx['emp'] = emp
-        inputs = emp.load_npz(ctx['inputs'])
-        ctx['inputs_arrays'] = inputs
-        all_t = target_groups(inputs)
-        prot = protected_entries(root, c, ctx['split'])
-        fail, read = canary_targets(root, c, ctx['split'], prot)
-        ctx.update(protected=prot, canary_fail=fail, canary_read=read)
-        if not resume_dir:
-            a = c['acoustic_subsample']
-            sub = draw_acoustic_subsample(inputs['group_id'], inputs['capture'], inputs['target'], a['seed'],
-                                          a['per_capture'], a['chunk_size'])
-            chunk_hashes = write_chunk_files(run_dir, sub, all_t)
-            jobs = build_jobs(c, root, c['inputs'], run_dir, sub, c['methods'], DRIVER_REL, c['evaluator']['path'], all_t)
-            problems = check_job_flags(root, jobs)
-            if problems:
-                raise Refused(problems)
-            deadline = time.time() + 3600*c['deadline_hours']
-            plan = make_plan(ctx, sub, jobs, chunk_hashes, deadline, {})
-            plan['plan_sha256'] = write_plan(run_dir, plan)
-            log.event('plan-written', sha256=plan['plan_sha256'], jobs=len(jobs))
-        ctx['expect'] = {j['name']: expected_items(inputs, all_t if j['expect'] == 'all' else j['expect'])
-                         for j in plan['jobs']}
-        status = 'methods'
-        method_phase(ctx, plan, log)
-        preds = build_predictions(ctx, plan, log)
-        post = verify_manifest(root, [r for r in checks['manifest'] if r['path'] != c['truth']], True)
-        bad = [r['path'] for r in post if r['status'] != 'ok' and r['required']]
-        log.event('post-run-hash-check', mismatches=bad)
-        if bad:
-            raise Refused(f'inputs changed during the run: {bad}')
-        status = 'scoring'
-        report = score_all(ctx, plan, preds, log)
-        status = 'complete'
-        print_summary(report)
-        return 0
-    except BaseException as ex:
-        status = f'{status} phase failed: {ex!r}'[:500]
-        raise
-    finally:
-        log_run_index(root, dict(event='end', run_dir=str(run_dir), status=status))
+        records = Logger(run_dir, echo=False).records()
+        if not any(r['event'] == 'truth-open' for r in records):
+            raise Refused('this run has not opened truth; use --resume, not --rescore')
+        mode = plan['mode']
+        args.root = args.root or Path(plan['root'])
+        ctx = base_ctx(args, mode)
+        root = ctx['root']
+        problems = []
+        if str(Path(root).resolve()) != plan['root']:
+            problems.append(f"data root {root} is not the run's root {plan['root']}")
+        if plan['constants'] != ctx['constants']:
+            problems.append('the amendment constants differ from those in the plan')
+        if mode == 'self-test':
+            ev = Path(plan['evaluator']['path'])
+            ctx['evaluator'] = ev if ev.is_absolute() else root/ev
+        if sha256_file(ctx['evaluator']) != plan['evaluator']['sha256']:
+            problems.append(f"evaluator {ctx['evaluator']} differs from the run's ({plan['evaluator']['sha256']})")
+        dv = driver_status(ctx['repo'])
+        if mode == 'run':
+            problems += [f'driver: {p}' for p in dv['problems']]
+        if problems:
+            raise Refused(problems)
+        doc, msha = verified_predictions(run_dir)
+        k = 1 + sum(1 for _ in run_dir.glob('rescore-*'))
+        rdir = run_dir/f'rescore-{k}'
+        rdir.mkdir()
+        orig = load_json(run_dir/'preflight.json').get('checks', {}).get('driver', {}) if (run_dir/'preflight.json').exists() else {}
+        log = Logger(run_dir)
+        log.event('rescore-start', index=k, pid=os.getpid(), predictions_sha256=msha, driver_sha256=dv['working_sha256'])
+        index = (lambda rec: log_run_index(root, rec)) if mode == 'run' else (lambda rec: None)   # sealed runs only
+        index(dict(event='rescore-start', run_dir=str(run_dir), index=k, mode=mode))
+
+        def resolve(p):
+            p = Path(p)
+            return p if p.is_absolute() else root/p
+        ctx.update(run_dir=run_dir, inputs=resolve(plan['inputs']['path']), truth=resolve(plan['truth']['path']),
+                   inputs_sha256=plan['inputs']['sha256'], truth_sha256=plan['truth']['sha256'],
+                   split_name=None, task=plan['constants']['task'], score_purpose=f'rescore-{k}')
+        if sha256_file(ctx['inputs']) != ctx['inputs_sha256']:
+            raise Refused('inputs differ from the plan')
+        guard = sealed_guard(root, ctx['split']) if mode != 'run' else nullcontext()
+        with guard:
+            ctx['emp'] = load_module(ctx['evaluator'], 'eval_mask_predictions_driver')
+            extra = dict(rescore=dict(index=k, of_run=str(run_dir), predictions_sha256=msha,
+                                      driver_sha256=dv['working_sha256'],
+                                      run_driver_sha256=orig.get('committed_sha256') or orig.get('working_sha256'),
+                                      driver_changed=bool(orig) and dv['working_sha256'] != (orig.get('committed_sha256')
+                                                                                            or orig.get('working_sha256')),
+                                      original_report_exists=(run_dir/'report.json').exists()))
+            gates = [r for r in records if r['event'] == 'pre-truth-gate']
+            if gates:
+                extra['pre_truth_gate'] = {k: v for k, v in gates[-1].items() if k not in ('t', 'event')}
+            try:
+                report = score_all(ctx, plan, doc['predictions'], log, score_dir=rdir/'score',
+                                   report_path=rdir/'report.json', extra_report=extra)
+            except BaseException as ex:
+                index(dict(event='rescore-end', run_dir=str(run_dir), index=k, status=f'failed: {ex!r}'[:500]))
+                raise
+        log.event('rescore-end', index=k, report=rel_or_abs(rdir/'report.json', run_dir))
+        index(dict(event='rescore-end', run_dir=str(run_dir), index=k, status=report['status']))
+    print_summary(report)
+    return 0
 
 
 def cmd_restore(args):
     run_dir = Path(args.restore_permissions)
-    log = Logger(run_dir)
-    bad = restore(run_dir/'protect.journal.json', log)
+    if not (run_dir/'protect.journal.json').exists():
+        raise Refused(f'{run_dir} has no protect.journal.json')
+    with run_lock(run_dir):
+        refuse_if_processes_alive(run_dir, '--restore-permissions')
+        log = Logger(run_dir)
+        bad = restore(run_dir/'protect.journal.json', log)
     print_json(dict(restored=not bad, failed=bad))
     return 0 if not bad else 1
 
@@ -2089,6 +2769,7 @@ def main(argv=None):
     mode.add_argument('--self-test', action='store_true')
     mode.add_argument('--run', action='store_true')
     mode.add_argument('--resume', type=Path, metavar='RUN_DIR')
+    mode.add_argument('--rescore', type=Path, metavar='RUN_DIR')
     mode.add_argument('--restore-permissions', type=Path, metavar='RUN_DIR')
     mode.add_argument('--calibrate-audit-dev', action='store_true')
     mode.add_argument('--threshold-bound', action='store_true')
@@ -2122,6 +2803,8 @@ def main(argv=None):
             return cmd_run(a)
         if a.resume:
             return cmd_run(a, resume_dir=a.resume)
+        if a.rescore:
+            return cmd_rescore(a)
         if a.restore_permissions:
             return cmd_restore(a)
         if a.calibrate_audit_dev:

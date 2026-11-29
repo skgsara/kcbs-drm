@@ -6,9 +6,13 @@ This amendment governs the single sealed run of the frozen mask methods on `test
 - **When it takes effect.** It takes effect when it is committed, before any sealed file is opened. The committed
   blob is identified by its SHA-256, which the operator passes to the driver
   ([`scripts/run_sealed_test.py`](../../../scripts/run_sealed_test.py)) as `--amendment-sha256`. The driver refuses to
-  start if the working copy differs from the committed blob or still contains a `_TBD` placeholder.
-- **Placeholder.** The evaluator hash below is `EVALUATOR_SHA256_TBD`. The orchestrator fills it in after merging the
-  evaluator patch and commits the result. That later commit is the effective amendment.
+  start if the working copy differs from the committed blob or still contains a `_TBD` placeholder. It checks this,
+  and everything else that is not sealed, before it reads any byte of a sealed file (section 12).
+- **Evaluator hash.** The evaluator hash below,
+  `f207ff0e3135e4a99d8cce3167d7356f00c74dc81a7b978b96879b04c77fd3c5`, is the SHA-256 of
+  `scripts/eval_mask_predictions.py` at the evaluator patch commit `8803d01`. It holds once that commit is merged
+  unchanged. If the evaluator file changes again, the hash must be recomputed here and this file committed again;
+  the driver refuses to start on a mismatch.
 - **What it was written from.** The stage R draft (`work/catchup/next/R/draft_protocol_amendment.md`). Sections 1–8
   keep that draft's structure. The orchestrator decisions are in sections 9–12. Every change to the draft is listed
   in section 13 with its reason.
@@ -69,8 +73,8 @@ existed and were reproduced independently in stage R.
    (`metrics.method.bytes.frozen` / `metrics.method.bits.frozen`, pooled). The driver recomputes every number per item
    with the evaluator's own functions and refuses to report if the two disagree. The evaluator's printed short summary
    (empirical at-precision counts) is not a readout.
-2. **Evaluator.** The scorer is the patched `scripts/eval_mask_predictions.py` with SHA-256 `EVALUATOR_SHA256_TBD`.
-   Section 12 sets out what the patch may change.
+2. **Evaluator.** The scorer is the patched `scripts/eval_mask_predictions.py` with SHA-256
+   `f207ff0e3135e4a99d8cce3167d7356f00c74dc81a7b978b96879b04c77fd3c5`. Section 12 sets out what the patch may change.
 3. **Missing predictions are abstentions.** They are never called, enter log loss as uniform, score tie-aware top-1
    1/256, and are counted and reported. The driver asserts that no missing item is ever called.
 4. **Primary numbers, per method.** Bits per group called at T(bits, 0.995), with achieved precision and its
@@ -85,7 +89,7 @@ existed and were reproduced independently in stage R.
    - per (role, j) (`r1j0` … `r1j4`);
    - on the strict-label subset;
    - with the copy-contradicted TEST groups excluded (secondary; section 11);
-   - in the audited-label readout (secondary; section 10);
+   - in the audited-label readout (secondary; section 10; reported as unavailable if the audit fails);
    - in each mode-class stratum (item 8);
    - on the acoustic subsample (section 6), and on its completed chunks.
 8. **Pre-declared mode-class stratum.** A group is in the `0x5x` stratum when at least 50% of its present role-1
@@ -116,7 +120,9 @@ its completed-chunk subsample row).
 - **Leakage flag.** The built-in wrong-group control (acoustic: wrong-key) or the within-capture derangement scoring
   top-1 > 0.05 flags that method's TEST numbers as leakage-suspect. [Top-1 is taken over the items the control
   predicts. The acoustic wrong-key control covers 100 groups, and a derangement leaves captures with a single target
-  group unpredicted.]
+  group unpredicted.] [A flagged method's claims that the lines above would give as holding, weakened or
+  inconclusive are reported as **not established**; a retraction stands. The report keeps both the line's outcome
+  (`verdict`) and the claim (`claim`).]
 
 ## 5. Sealing in practice
 
@@ -131,22 +137,42 @@ TEST labels can be derived from tracked files (`contrib/kcbsdrm/keys`, `contrib/
      afterwards in a `finally` block. It logs both steps and keeps a journal of the original modes, so
      `--restore-permissions` can undo a hard kill. A journal that was never restored blocks any new protection,
      so mode 000 is never recorded as an original mode.
-   - On SIGTERM, SIGINT or SIGHUP, the running method process groups are killed before permissions are restored.
+   - On SIGTERM, SIGINT or SIGHUP the driver stops starting jobs and cleans up. A further signal during the cleanup
+     is recorded and cannot interrupt it. Every job process group (each job is started as its own session) gets
+     SIGTERM, then SIGKILL after 30 s, and is reaped. Permissions are restored only when no process of any job is
+     alive; otherwise they stay protected and the driver exits with status 3.
+   - `--restore-permissions` and `--resume` refuse while any process started by the run is alive (every job pid is
+     in the ledger; its process group and session are checked). This also covers a driver killed with SIGKILL,
+     whose jobs outlive it. A lock on `RUN_DIR/driver.lock` keeps a second driver process off the same run.
    - The run is made as root, and mode 000 does not stop root. Every method process is therefore started without
      `CAP_DAC_OVERRIDE` and `CAP_DAC_READ_SEARCH` (dropped from its capability bounding set), so it is bound by file
      modes like an ordinary owner.
    - Before the first method starts, a canary child under the same restriction must fail to open every protected
      path and must succeed on the inputs and the DEV corpus. Otherwise the run stops before any method starts.
-3. **Truth is opened once, by the scorer**, after every prediction file has been written and hashed. The driver
-   reads the truth file twice in all:
-   - at preflight (also at a resume's preflight), to check its SHA-256 against `split.json`. The bytes are hashed
-     and never parsed;
+   - **Rehearsal.** After the canary and before any TEST job, the main command of every method and the ModePrior
+     job run on a slice of `live.T1` (not sealed) with targets on 2 groups only, drawn with
+     `default_rng(20261201)` from the target groups of `work/catchup/next/C/live.T1.inputs.npz` (SHA-256
+     `7310a3fde315c2a33990278b2253d34283311d7464a51b03280c56d7f33c035c`). They run under the same capability drop,
+     nice level and protected set, with the same DEV files readable, and each output must be complete for both
+     groups. If any rehearsal job fails, the driver stops before any TEST job starts (exit status 3; no truth is
+     read; the run stays resumable). The rehearsal jobs and the slice hash are in the run plan.
+3. **Truth is opened once, by the scorer**, after every prediction file has been written and hashed and the
+   pre-truth gate (section 6) has passed. The driver reads the truth file twice in all:
+   - at preflight stage 2 (also at a resume's preflight), to check its SHA-256 against `split.json`. The bytes are
+     hashed and never parsed. Stage 2 runs only when stage 1, which opens no sealed file, has no blocker;
    - in the scoring step, where the bytes are read once, re-hashed and parsed. Every evaluator call reads a
      private copy of those bytes, and the copy is deleted after scoring.
+   A `--rescore` (section 12) reads truth once more in the same way, after truth has already been opened, and is
+   logged.
 4. **Every sealed run is logged**, including refused, failed or killed ones, in `work/sealed-test/runs.jsonl` and
    the run's own `ledger.jsonl`.
-5. **Resume.** A killed run may resume only from outputs that are verified complete per group: every expected target
-   group, all five T1 items, finite 256-way `logp`, no extra items. A job with such a recorded output is never rerun.
+5. **Resume.** A killed or stopped run may resume until truth is opened. A job output counts as complete when it is
+   complete per group: every group present in the file has exactly its five T1 items, each a valid 256-way
+   distribution (no NaN or +inf, at least one finite value), and the file has no group or item outside the job's
+   expected target groups. A target group that a completed output leaves out entirely counts as missing
+   (abstention: uniform, never called), is counted in the ledger (`groups_missing`) and in `predictions.json`, and
+   is not rerun. (The methods write their output file once, at the end, so a file left by a killed attempt is a
+   finished output.) A job with a complete recorded output is never rerun.
    - Params, learned-disc and rule-prior run as single whole-file jobs, exactly as in stage S, because their
      wrong-group donors depend on the selected group list. A killed whole-file job has written no predictions, so
      it is rerun from the start.
@@ -156,6 +182,7 @@ TEST labels can be derived from tracked files (`contrib/kcbsdrm/keys`, `contrib/
 |---|---|---|
 | `work/benchmark/tasks/test.T1.truth.npz` | 000 | the truth file |
 | every other sealed task file named in `split.json` (`test.T0.*`, `syn-test.*`, `transfer.*`) | 000 | sealed; T0 inputs are barred for a T1 method (rule 1) |
+| `work/benchmark/synthetic/syn-test.npz` (the syn-test source named in `split.json`) | 000 | syn-test plaintext and mask |
 | `work/benchmark/tasks/` (directory) | 0111 | no listing; files are opened by name only |
 | `contrib/kcbsdrm/keys/`, `contrib/kcbsdrm/reference/` | 000 | contributed keys and the text-bearing superframes |
 | `work/benchmark/real/` TEST and transfer label files named in `split.json`, and `receipt.json` | 000 | TEST labels |
@@ -163,7 +190,9 @@ TEST labels can be derived from tracked files (`contrib/kcbsdrm/keys`, `contrib/
 | `work/benchmark/salvage/`, `work/benchmark/diagnostics/` | 000 | salvaged data units with text tails |
 | `dumps/` | 000 | March transfer source |
 | `work/acquire/label-M/` | 000 | prospective labels |
-| `work/quarantine/`, `work/acquire/quarantine/`, `work/catchup/quarantine/`, `work/carousel-port/quarantine/` | 000 if present | quarantined keys; logged as absent otherwise |
+| `work/quarantine/`, `work/acquire/quarantine/`, `work/catchup/quarantine/` | 000 if present | quarantined keys; logged as absent otherwise |
+| `work/carousel-port/` (whole directory, including its `quarantine/`, `runs/` and `cache/`) | 000 if present | carousel-recovered keys and comparison tooling |
+| `.claude/worktrees/` | 000 if present | git worktrees hold tracked copies of `contrib/kcbsdrm/keys` and `reference`; remove them after merging, or they are unreadable for the run |
 
 The two DEV label files `work/benchmark/real/nov25-0448+0457-3205-hik.npz` and `…/nov25-1246-6140-merged.npz` stay
 readable. They are rule-prior's frozen training corpus and the DEV prior that learned-disc and ModePrior read
@@ -204,14 +233,24 @@ That is about 20 worker-hours, or 10–11 h of wall time on two workers. If cost
   - The derangement control is applied to every method's predictions and to ModePrior: a single-cycle derangement
     across target groups within each capture, `default_rng(20261128)`, captures in sorted order (stage S
     `derange()`).
-- **Order and deadline.** Jobs start in this order on two workers: rule-prior main and wrong-group; ModePrior;
-  params main; learned-disc main; acoustic main chunks 1–16; params wrong-group; learned-disc wrong-group; acoustic
-  wrong-key chunks 1–4.
+- **Order and deadline.** After the rehearsal (section 5.2), jobs start in this order on two workers: rule-prior
+  main and wrong-group; ModePrior; params main; learned-disc main; acoustic main chunks 1–16; params wrong-group;
+  learned-disc wrong-group; acoustic wrong-key chunks 1–4.
   - **Deadline:** no job starts later than 30 h after the run starts (`deadline_hours` below; the absolute time is
     written into the plan). Running jobs finish.
   - An acoustic chunk set that is incomplete at the deadline is scored on its completed chunks. The rest count as
     missing, and the acoustic-subsample row is reported on the completed chunks as well.
   - A method whose main job did not finish is reported as failed, with all its items missing. It is never dropped.
+- **Pre-truth gate.** After the method phase and before truth is opened, the driver stops with exit status 3, and
+  opens no truth, if:
+  - params main (the primary method) has no complete output, whatever the reason; or
+  - any job (main or control) ended in failure (nonzero exit or invalid output) in its first attempt.
+  The run then stays resumable: `--resume` reruns the failed jobs under the same plan and deadline. A job other
+  than params main that fails again in a resumed attempt, or that the deadline keeps from (re)starting, is reported
+  as failed with all its items missing (above). A job killed because the driver was interrupted does not count as a
+  failed attempt. If params main cannot complete before the deadline, the run cannot reach truth; it is logged as
+  stopped before truth, and because no truth was read, a new run under this amendment may then be started.
+  Resume promptly: a resume after the deadline starts no job.
 
 ## 7. Known limits to state with the result
 
@@ -220,6 +259,10 @@ That is about 20 worker-hours, or 10–11 h of wall time on two workers. If cost
 - learned-disc thresholds are in-sample on DEV.
 - TEST is out-of-capture, not out-of-time, for the byte-prior corpora of rule-prior and ModePrior. On DEV these
   priors were checked only leave-capture-out.
+- The called-bits decision line uses a Clopper-Pearson bound with n = called bits. It treats bits as independent.
+  The 8 bits of one byte come from one predicted distribution, and the bytes of a group share frames, so the bound is
+  optimistic under within-byte and within-group correlation. The group-bootstrap interval (section 3.9) is the guard
+  and is reported beside it. The decision line itself is unchanged.
 - The audited-label readout (section 10) can only remove labels that a confirmed carousel copy contradicts in two or
   more of key units 4–7. Wrong labels without such a copy stay in. A single wrong unit at the record CRC is
   indistinguishable from the pass-to-pass toggle and is deliberately not counted.
@@ -279,7 +322,9 @@ common subset and `dev.T1.truth.npz`.
 **TEST secondary audited-label readout (pre-declared).** After all predictions are written and hashed, the scorer
 applies the carousel-repeat text check of the stage R review (`work/catchup/next/R/attack_text.py`) to the TEST labels.
 It then reports every row again with the items whose labels the check contradicts excluded. It never changes a primary
-number. The check is defined as follows:
+number: the scorer writes `report.json` with every primary number first and runs this check afterwards inside a guard.
+If the check fails (for example a re-salvage error), the report records `audit failed` with the error, the audited
+row is marked unavailable, and every primary number stands. The check is defined as follows:
 
 1. **Inputs.**
    - Labels: key bytes 0–10 come from the inputs' visible role-0 bytes, and key bytes 11–15 from TEST truth.
@@ -335,7 +380,8 @@ with `split.json`.
 
 ## 12. Driver, hashes and the evaluator patch
 
-**Hashes checked before any method starts** (refuse on any mismatch):
+**Hashes checked before any method starts** (refuse on any mismatch). Stage 1 checks everything except the two
+sealed files and refuses there; stage 2 hashes the two sealed files only when stage 1 has no blocker:
 
 - this amendment: the committed blob equals the working copy, its SHA-256 equals `--amendment-sha256`, and no
   `_TBD` placeholder remains;
@@ -347,8 +393,10 @@ with `split.json`.
   patched one;
 - each method script against its freeze;
 - `B/thresholds.json`;
-- the patched evaluator against `EVALUATOR_SHA256_TBD`;
-- `test.T1.inputs.npz` and `test.T1.truth.npz` against `split.json` (real run only; deferred in `--dry-run`).
+- the rehearsal inputs `work/catchup/next/C/live.T1.inputs.npz` (section 5.2);
+- the patched evaluator against `f207ff0e3135e4a99d8cce3167d7356f00c74dc81a7b978b96879b04c77fd3c5`;
+- stage 2: `test.T1.inputs.npz` and `test.T1.truth.npz` against `split.json` (real run only; deferred in
+  `--dry-run`).
 
 The scorer additionally checks the TEST superframe files it re-salvages (section 10) against `split.json` before using
 them.
@@ -384,8 +432,13 @@ run directory):
 - `--dry-run` prints the plan and every hash check for the real run without opening sealed files. Sealed-file checks
   are listed as deferred.
 - `--self-test` runs the whole pipeline end to end on 10 labelled groups of `live.T1`, with rule-prior and
-  ModePrior. Sandbox copies stand in for the protected paths, so no sealed or label path is touched.
-  `--self-test-methods all` also runs params, learned-disc and acoustic (chunked) under the same sandbox.
+  ModePrior, including the rehearsal and the pre-truth gate (reported, not enforced). Sandbox copies stand in for
+  the protected paths, so no sealed or label path is touched. `--self-test-methods all` also runs params,
+  learned-disc and acoustic (chunked) under the same sandbox. The live slice has split `live`, which the evaluator
+  does not treat as sealed, so the self-test also repeats the scorer's evaluator calls (frozen readouts and the
+  ModePrior baseline equivalence) on copies relabelled split `test`. It exits non-zero if any planned or rehearsal
+  job did not complete, the gate would stop a real run, a prediction file failed to score, the ModePrior
+  equivalence was not established, the audit failed, or the sealed-split check failed.
 - Both modes run under an in-process guard that raises on any open, stat, listing or chmod of a sealed path named
   in `split.json`. This covers the sealed task files and the TEST and transfer label files, keys, superframes and
   salvage directories.
@@ -394,7 +447,23 @@ run directory):
 - `--calibrate-audit-dev` and `--threshold-bound` reproduce the DEV numbers in section 10. They read DEV files
   only and run under the same guard.
 - `--run --amendment-sha256 H --confirm-sealed-run` is the one sealed run.
-- `--resume RUN_DIR` continues a killed run under the same plan hash.
+- `--resume RUN_DIR` continues a killed or stopped run under the same plan hash. It is refused once truth has been
+  opened, and while any process of the run is alive.
+- **Report and `--rescore`.** The scorer scores every prediction file and writes `report.json` before it runs the
+  audited-label check, then rewrites it with the audited row. A failure in one prediction file, in the ModePrior
+  equivalence check or in the audit is recorded in the report under `anomalies` and does not stop the other
+  numbers. A disagreement between the evaluator's frozen block and the per-item recomputation is recorded as a
+  refusal for that file (section 3.1). If scoring nevertheless fails after truth was opened, `--rescore RUN_DIR`
+  finishes it. A rescore runs no method. It checks `predictions.json` against `predictions.sha256` and the ledger,
+  every prediction file against `predictions.json`, the plan against `plan.sha256`, and that the constants and the
+  evaluator are those of the run, so it can change no prediction. It reads truth as in section 5.3, writes
+  `RUN_DIR/rescore-N/report.json`, leaves `report.json` as it is, and is logged in the ledger and in
+  `work/sealed-test/runs.jsonl`. Its report records the driver hash and whether it differs from the run's driver;
+  a rescore with a changed driver is a deviation and is reported with the result. The result of the run is its
+  `report.json` when that is complete, otherwise the first complete rescore report; all reports are kept.
+- The ModePrior equivalence check calls the evaluator's baseline mode with the ModePrior frozen thresholds
+  (`--frozen-thresholds`, key `method`), which the patched evaluator requires on a sealed split. A check that does
+  not run, or does not find the two equal, is listed under `anomalies` in the report and its printed summary.
 
 The constants below are machine-read by the driver. The driver refuses to run if they differ from its built-in values
 in any field other than `evaluator.sha256`.
@@ -409,7 +478,7 @@ in any field other than `evaluator.sha256`.
  "truth": "work/benchmark/tasks/test.T1.truth.npz",
  "evaluator": {
   "path": "scripts/eval_mask_predictions.py",
-  "sha256": "EVALUATOR_SHA256_TBD",
+  "sha256": "f207ff0e3135e4a99d8cce3167d7356f00c74dc81a7b978b96879b04c77fd3c5",
   "registered_sha256": "2ed97232f2a8e3cadb7ff0c32de380a24ea732c039ce20a5bfb0bc0e2af955cb"
  },
  "registration": {
@@ -455,8 +524,14 @@ in any field other than `evaluator.sha256`.
   "dirs_000": ["contrib/kcbsdrm/keys", "contrib/kcbsdrm/reference", "work/benchmark/salvage",
                "work/benchmark/diagnostics", "dumps", "work/acquire/label-M"],
   "optional_dirs_000": ["work/quarantine", "work/acquire/quarantine", "work/catchup/quarantine",
-                        "work/carousel-port/quarantine"],
+                        "work/carousel-port", ".claude/worktrees"],
   "dirs_search_only": ["work/benchmark/tasks", "work/benchmark/real"]
+ },
+ "rehearsal": {
+  "inputs": "work/catchup/next/C/live.T1.inputs.npz",
+  "sha256": "7310a3fde315c2a33990278b2253d34283311d7464a51b03280c56d7f33c035c",
+  "groups": 2,
+  "seed": 20261201
  }
 }
 ```
@@ -486,3 +561,24 @@ in any field other than `evaluator.sha256`.
    identity check is added (section 12).
 9. **Sections 9–12** are new orchestrator decisions: the 474 carousel-recovered keys, the label audit and audited
    readout, the copy-contradicted row, and the driver and hashes.
+10. **Review of the driver before the sealed run** (stage R2). No decision line, threshold, method, row or seed of
+    sections 1–4 changed. Changed:
+    - Section 5.2: a second signal can no longer cut the cleanup short. Job process groups are killed and reaped
+      before permissions are restored, and `--restore-permissions` / `--resume` refuse while a job process is
+      alive. (A second SIGINT during the 30 s SIGTERM wait used to restore modes while a SIGTERM-ignoring job was
+      still running.)
+    - Section 5.2: the rehearsal on two live groups under the real protection, so an environmental failure of a
+      method shows before any TEST job.
+    - Sections 5.3 and 12: preflight in two stages, so a refused run has read no sealed byte.
+    - Section 6: the pre-truth gate. Before, a crashed primary job or a resume after the deadline went on to open
+      truth with that method failed.
+    - Sections 10 and 12: the primary report is written before the audit, the audit is guarded, and `--rescore`
+      finishes a run whose scoring failed after truth was opened.
+    - Section 12: the ModePrior equivalence call passes the ModePrior frozen thresholds. Without them the patched
+      evaluator refuses a sealed split, and the check would silently not have run on TEST. The self-test now
+      exercises the sealed-split path.
+    - Section 5, table: `syn-test.npz`, the whole of `work/carousel-port/` and `.claude/worktrees/` added.
+    - Section 5.5: the resume wording now matches the driver (missing whole groups are abstentions).
+    - Section 4: what a leakage flag does to a claim. Section 7: the independence assumption of the bit-level CP
+      bound.
+    - The evaluator hash is filled in (patch commit `8803d01`).
