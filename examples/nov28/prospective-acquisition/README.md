@@ -226,3 +226,60 @@ in 623/623 and 365/365 overlapping groups, with no wrong key.
   rate). The flag is rule-mechanical and cannot be separated from a
   key-independent channel at these counts. Every other control is at or below
   0.0158.
+
+## Session-E label build: procedure registered 2026-11-29 ~22:10 UTC, before any session-E label is built
+
+Session E was recorded for the common-clock check, but its 6140 kHz DRM channel is also prospective, out-of-time
+data for the frozen methods. Its groups are labelled with the session-M procedure, changed only as listed here.
+No session-E label, key or truth file exists yet, and no mask method has read any session-E data.
+
+- **Recordings.** Five segments on 6122 kHz (DRM at +18 kHz) recorded 12:21–13:20 UTC:
+  - Edogawa: 3,371 s and 122 s;
+  - Yokohama: 2,396 s, 942 s and 143 s.
+
+  The recorders were restarted at 12:20:42 after a container restart, so 12:10–12:21 was not recorded. No receipt
+  carries a decoder-state flag. The FLACs are on the data branch `data-nov29-prospective-iq`.
+- **Demodulation.** As in session M:
+  - Segments of 600 s or less use `work/acquire/demod-E/one.sh` as a single window. This is session M's `one.sh`
+    with only the paths changed.
+  - Longer segments use `work/acquire/label-E/demod/one_windowed.sh`. This is session M's `one_windowed.sh` with
+    only the paths changed: 600 s windows, 60 s overlap.
+  - An earlier exploratory windowed pass in `demod-E/` (30 s overlap) is not used.
+  - A (counter, phase) seen in two windows is kept only if both copies are byte-identical. Otherwise the counter
+    is dropped as a conflict.
+- **Class A.** `work/acquire/label-E/build_prospective_E.py` is session M's `build_prospective.py` with only these
+  changes:
+  - session-E paths;
+  - session window 12:10–13:20 UTC on 2026-11-29;
+  - split `pro-E-A` and capture ids `pro-E-<receiver>-<carrier>-sNN`.
+
+  It also has one added exclusion source (j). That source excludes every counter in `pro-M-A`, `pro-M-B` and
+  `s28-new`, read from the `counters` member of their sealed inputs.
+  - Session-E counters are expected near 44,017,000–44,020,000 by the receipt clock. That is about 37,000 above
+    the highest of these sets' counters (43,980,016), so no overlap is expected.
+  - The check is explicit because the general search skips `work/acquire/`.
+
+  Everything else is unchanged:
+  - the fill-crib gate of at least 15/16 with the ambiguity drop;
+  - conflict drop and per-stream completeness;
+  - a group complete in both streams is kept once;
+  - exclusion sources (a)–(i);
+  - the K5 decoder-flag check with its wrong-key control;
+  - the `dev.T1` layout.
+- **Class B.** `scripts/recover_carousel_keys.py`, hash-checked against `996bbe4`.
+  - It runs once per receiver/carrier stream (Edogawa 6140, Yokohama 6140), seeded only from session E's own
+    class-A keys.
+  - It runs with default settings plus `--allow-sealed-input`, the same deviation as session M.
+  - Each `keys.npz` is hashed on exit.
+  - A group whose class-B and class-A keys disagree is excluded from both classes.
+  - A stream whose controls link at a wrong period has its class-B keys discarded.
+  - The class-B set is `pro-E-B`.
+- **Verification and seal.**
+  - Before any method reads either class, two independent verifiers re-derive the labels, counts, exclusions and
+    hashes, as in session M.
+  - The seal manifests (`seal-E/classA-seal.json`, `seal-E/classB-seal.json`) are committed.
+- **Scoring.** A scoring plan for `pro-E-A` and `pro-E-B` is committed before any method runs.
+  - It reuses the frozen methods, the registered thresholds, and the score-M readings R1–R5 and their rules.
+  - The two classes are scored separately, and never pooled with each other or with any other set.
+  - Per-receiver results use each group's own streams.
+- **Null outcome.** If either class has too few groups for a reading, that reading is reported as not evaluable.
