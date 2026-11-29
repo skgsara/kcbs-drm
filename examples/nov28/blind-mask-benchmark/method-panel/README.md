@@ -17,6 +17,14 @@ quality checks on the original archive. [Registered protocol](../protocol.md)
 methods are in [live-results.md](live-results.md). On 455 sealed live groups, params scores top-1 0.551
 with 459/461 called bytes correct; rule-prior's byte claim is retracted under its kill criterion.
 
+**Update, November 29:** the single sealed TEST run under [amendment 1](../amendment-1.md) is reported in
+[../test-results.md](../test-results.md).
+- **Params top-1.** 0.426 over 9,015 items. This is **weakened** under the fixed line (0.40–0.45).
+  - Per capture it runs from 0.198 to 0.728, so the verdict is not robust to the capture mix.
+- **Params calls.** Its called bits (0.9971; CP95 lower 0.9964) and called bytes (1,228/1,229; CP95 lower 0.9955)
+  both **hold**.
+- **Leakage.** No control is flagged.
+
 | method | script | idea |
 |---|---|---|
 | rule-prior | `scripts/mask_method_rule_prior.py` | consensus of the existing EVS field rules plus a context-conditioned byte prior |
