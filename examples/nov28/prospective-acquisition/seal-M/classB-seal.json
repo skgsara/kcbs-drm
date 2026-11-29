@@ -1,0 +1,831 @@
+{
+ "format": "kcbs-prospective-seal/1",
+ "stage": "label-M class B",
+ "created": "2026-11-29T01:02:58+00:00",
+ "procedure": {
+  "path": "examples/nov28/prospective-acquisition/README.md",
+  "sha256": "b668b87ade4b4c6d69c011b730070e290265162ea2c000416bd4b38066e8cc55",
+  "amendment": "Class B, carousel-recovered (991b963)",
+  "deviation": "Session-M label build: deviations (924ddd8): --allow-sealed-input"
+ },
+ "split": "pro-M-B",
+ "task": "T1",
+ "sealed": {
+  "inputs": {
+   "path": "work/acquire/label-M/B/pro-M-B.T1.inputs.npz",
+   "bytes": 5023617,
+   "sha256": "4d81c86c1b884aabf3cf1d963fea1788c0f421bbc1a7639b3f231d8cb433337c",
+   "content_sha256": "a816ebf166647864fe34d2619f14d9f484c19af15b2cecb6fb66c9d0831d485b"
+  },
+  "truth": {
+   "path": "work/acquire/label-M/B/pro-M-B.T1.truth.npz",
+   "bytes": 15092,
+   "sha256": "d31d49fb241127e4d3c24ab245872bc5b79a51afccdbfa1c71ea7630db86b0bc",
+   "content_sha256": "1df5d4c22f5b45015dc55c8d7714b29d83c87c63ecf37187d2b7a2b3fd903de6"
+  },
+  "classB_keys": {
+   "path": "work/acquire/label-M/B/classB_keys.npz",
+   "bytes": 7086,
+   "sha256": "673431e3ebbdd4e4b8fdcfc1a3b29f8f3bf89dd7bb6cb17e25c8f2ed4a49aa53",
+   "keys_content_sha256": "878dd9cb57967b12159cbfe5234d5be29a5406e5a2255d6704540c3fb4998b1c",
+   "keys": 264,
+   "formula": "sha256(counters.astype('<u4').tobytes() + ks.tobytes())",
+   "note": "class-B keys after exclusions (tool provenance fill/opening/phrase/xorlink); in_npz flags the complete groups that are T1 labels"
+  },
+  "run_keys": {
+   "7l4iou-3205": {
+    "path": "work/acquire/label-M/B/run-7l4iou-3205/keys.npz",
+    "sha256": "dfa3f477ae5c8f66a3f0c0638322616dad1bf197219f71555d1d78e75f05839d",
+    "content_sha256": "cc463254d48399d51e202cf357374fa769bf433b1df9ac300224c9b825a5b411",
+    "keys": 45,
+    "hashed_immediately_after_run": true,
+    "keyhash_record": "work/acquire/label-M/B/run-7l4iou-3205.keyhash.json",
+    "formula": "sha256(counters as u32 LE || ks (N,16) u8)",
+    "recorded_immediately_in": "work/acquire/label-M/B/run-7l4iou-3205.keyhash.json"
+   },
+   "7l4iou-6140": {
+    "path": "work/acquire/label-M/B/run-7l4iou-6140/keys.npz",
+    "sha256": "7138353908fefad5ada40f0f8d78f99aa4f0e84f26fc2338a1494fab7ff39805",
+    "content_sha256": "a7ede53cc526afbfa55fe6ceeae936e9486e8fe9b3db420aea235746a9bda258",
+    "keys": 1234,
+    "hashed_immediately_after_run": true,
+    "keyhash_record": "work/acquire/label-M/B/run-7l4iou-6140.keyhash.json",
+    "formula": "sha256(counters as u32 LE || ks (N,16) u8)",
+    "recorded_immediately_in": "work/acquire/label-M/B/run-7l4iou-6140.keyhash.json"
+   },
+   "jl1edu-3205": {
+    "path": "work/acquire/label-M/B/run-jl1edu-3205/keys.npz",
+    "sha256": "0e1431a601f8fea0775f494a7efc9344e8af311df61cd7f81eb603de527a3b88",
+    "content_sha256": "9fa1f7bbe0e59ba6e06bcd8619c557e865c7635122697137fd35cc8ee2251d20",
+    "keys": 540,
+    "hashed_immediately_after_run": true,
+    "keyhash_record": "work/acquire/label-M/B/run-jl1edu-3205.keyhash.json",
+    "formula": "sha256(counters as u32 LE || ks (N,16) u8)",
+    "recorded_immediately_in": "work/acquire/label-M/B/run-jl1edu-3205.keyhash.json"
+   }
+  }
+ },
+ "supporting": {
+  "provenance.json": {
+   "path": "work/acquire/label-M/B/provenance.json",
+   "bytes": 1114984,
+   "sha256": "b3323d7047d4909e31aeabb85abc9a61dc48d6248c3b62edbfc1f6ce674a6af7"
+  },
+  "build_report.json": {
+   "path": "work/acquire/label-M/B/build_report.json",
+   "bytes": 70454,
+   "sha256": "69f5bb7aae857e033faa9d2c0522acee280d2de6ce74304d77eb8d10aa1e35ce"
+  },
+  "build.log": {
+   "path": "work/acquire/label-M/B/build.log",
+   "bytes": 4904,
+   "sha256": "3af444aa33822613188448c3c8e7d043415dc1553a56a20e693f11d69821976a"
+  },
+  "excluded_counters.json": {
+   "path": "work/acquire/label-M/B/excluded_counters.json",
+   "bytes": 370,
+   "sha256": "40f75a2713ff945d17bd348147d8461f20b4dc637a6642177661041d06af890c"
+  },
+  "build_classB.py": {
+   "path": "work/acquire/label-M/B/build_classB.py",
+   "bytes": 39277,
+   "sha256": "da833e89a3e032ee789477158959eda811fe3ed57b05763c36f2fca43aa397eb"
+  },
+  "seal_classB.py": {
+   "path": "work/acquire/label-M/B/seal_classB.py",
+   "bytes": 10117,
+   "sha256": "1dee86e7dc5eef551b5b903164878631f079c88f34b1ef95ee07c482d835ebe6"
+  },
+  "run_classB.sh": {
+   "path": "work/acquire/label-M/B/run_classB.sh",
+   "bytes": 3114,
+   "sha256": "d0dc86f74a0e4f25a7a7cbc7809c7e0601938dd3bc0d4e283da9c23a96231296"
+  },
+  "invocations.log": {
+   "path": "work/acquire/label-M/B/invocations.log",
+   "bytes": 9461,
+   "sha256": "7e826af5cd043fa995e4f054562460f8071e0432beea33708365a53d84cb12d2"
+  },
+  "inputs_manifest.json": {
+   "path": "work/acquire/label-M/B/inputs_manifest.json",
+   "bytes": 23154,
+   "sha256": "8f7873b408a84bd379185e8b2164eed85018987a9e0a9ace3c5219a4b0fec0a3"
+  },
+  "prepare_inputs.py": {
+   "path": "work/acquire/label-M/B/prepare_inputs.py",
+   "bytes": 10557,
+   "sha256": "878de38a6e903aba6e522a2157dd5c8e58e199e2d5ced35b1b6843bbfeedbdc8"
+  },
+  "du-7l4iou-3205.npz": {
+   "path": "work/acquire/label-M/B/du-7l4iou-3205.npz",
+   "bytes": 628407,
+   "sha256": "e62e2e6805d789f7793e62427a7b6f7c192e09fe1422aeeffdb100d7abb7ee86"
+  },
+  "du-7l4iou-6140.npz": {
+   "path": "work/acquire/label-M/B/du-7l4iou-6140.npz",
+   "bytes": 11296623,
+   "sha256": "4cd6f5d7e6d224f8f6c17b5c355416bfb77fda5a258aea3e6c2aa0745b14c9df"
+  },
+  "du-jl1edu-3205.npz": {
+   "path": "work/acquire/label-M/B/du-jl1edu-3205.npz",
+   "bytes": 2895544,
+   "sha256": "d2f9904e048ce82fc950980f08ae549b73f297ad09ab96df7f496a1c13e745dc"
+  },
+  "seeds-7l4iou-3205.npz": {
+   "path": "work/acquire/label-M/B/seeds-7l4iou-3205.npz",
+   "bytes": 3836,
+   "sha256": "13b8b6d6e64ccc2ee1c18a92def4c50722fbd604cc4097cf53f3fb1711930f07"
+  },
+  "seeds-7l4iou-6140.npz": {
+   "path": "work/acquire/label-M/B/seeds-7l4iou-6140.npz",
+   "bytes": 53595,
+   "sha256": "1644d5d175d7d8188ae37662db4434c6ec79ff8a14bf06f9dc5778aa10257a72"
+  },
+  "seeds-jl1edu-3205.npz": {
+   "path": "work/acquire/label-M/B/seeds-jl1edu-3205.npz",
+   "bytes": 13560,
+   "sha256": "310d66eb4ec138ca45d05c430e82f02eb911446a41dd7e1ffd61b5a7b35b5f0b"
+  },
+  "run-7l4iou-3205/report.json": {
+   "path": "work/acquire/label-M/B/run-7l4iou-3205/report.json",
+   "bytes": 3566,
+   "sha256": "8c41d90c540e92499d19b3be1aa628110e29f417b2e893817de34326ed80aa6d"
+  },
+  "run-7l4iou-6140/report.json": {
+   "path": "work/acquire/label-M/B/run-7l4iou-6140/report.json",
+   "bytes": 3953,
+   "sha256": "e38f79f57bdebc696b220d69fc7962609d2e1d46dbb740f472c06d97f65a3395"
+  },
+  "run-jl1edu-3205/report.json": {
+   "path": "work/acquire/label-M/B/run-jl1edu-3205/report.json",
+   "bytes": 6683,
+   "sha256": "553d69b2840b95da67ca2cf03a79d1a90b500ebb37207abf68268ffd60b7209e"
+  },
+  "run-7l4iou-3205.keyhash.json": {
+   "path": "work/acquire/label-M/B/run-7l4iou-3205.keyhash.json",
+   "bytes": 400,
+   "sha256": "032918addce7a89e7020e548076927a65b7718d6c09eb482d81cfb35ba78349d"
+  },
+  "run-7l4iou-6140.keyhash.json": {
+   "path": "work/acquire/label-M/B/run-7l4iou-6140.keyhash.json",
+   "bytes": 402,
+   "sha256": "e3cdb99d963693d85828f5a69e313a416ca6f5e624fc8bb8900353dc16541443"
+  },
+  "run-jl1edu-3205.keyhash.json": {
+   "path": "work/acquire/label-M/B/run-jl1edu-3205.keyhash.json",
+   "bytes": 401,
+   "sha256": "8386f40e83901f4905ecf3ed9ce30eff2b615de2d64c48b7a84d73b9bad9949c"
+  },
+  "run-7l4iou-3205.stdout": {
+   "path": "work/acquire/label-M/B/run-7l4iou-3205.stdout",
+   "bytes": 579,
+   "sha256": "49cd8bb1b020381d413059cadf5fb5205a0528f274f09642b0e88301649f5d05"
+  },
+  "run-7l4iou-6140.stdout": {
+   "path": "work/acquire/label-M/B/run-7l4iou-6140.stdout",
+   "bytes": 586,
+   "sha256": "a07b01b4f343557696c57b814e705d5ecb91c37c93d40aeb56c2c814079ea801"
+  },
+  "run-jl1edu-3205.stdout": {
+   "path": "work/acquire/label-M/B/run-jl1edu-3205.stdout",
+   "bytes": 635,
+   "sha256": "7260fbf682ea13a58cd62afe473b7a10d2c77f59b97836f91ecc962b51e18f4d"
+  }
+ },
+ "tool": {
+  "registered_commit": "996bbe4",
+  "files": {
+   "scripts/recover_carousel_keys.py": {
+    "working_tree_sha256": "154ba5f3ec3ea4d9063dff442da202bed745c129160e02046dc0eee67eba6ad1",
+    "registered_sha256": "154ba5f3ec3ea4d9063dff442da202bed745c129160e02046dc0eee67eba6ad1",
+    "identical": true
+   },
+   "scripts/parse_text_records.py": {
+    "working_tree_sha256": "cb724e5c64413d41b2cfbd0289eebe075c9e0c8f336595d3a8ce0041be1be2f6",
+    "registered_sha256": "cb724e5c64413d41b2cfbd0289eebe075c9e0c8f336595d3a8ce0041be1be2f6",
+    "identical": true
+   },
+   "scripts/tail_fill_audit.py": {
+    "working_tree_sha256": "e488d2448c484e082c2ee1a06d6a1a79cd7aa38abac3db7ee45da9ebf7b09123",
+    "registered_sha256": "e488d2448c484e082c2ee1a06d6a1a79cd7aa38abac3db7ee45da9ebf7b09123",
+    "identical": true
+   }
+  },
+  "pristine_copy_used": false,
+  "run_script": {
+   "path": "work/acquire/label-M/B/run_classB.sh",
+   "sha256": "d0dc86f74a0e4f25a7a7cbc7809c7e0601938dd3bc0d4e283da9c23a96231296"
+  },
+  "extra_flags": [
+   "--allow-sealed-input"
+  ],
+  "flags_note": "--workers 3 only sizes the optional EVS checker, which was not run (no --evs-check)"
+ },
+ "builder_imports": {
+  "build_prospective": {
+   "path": "work/acquire/label-M/build_prospective.py",
+   "sha256": "007bb9b27edd48d4a87d4de2daafb7880220d4ef9309567bd86fd4fbe7c8a167"
+  },
+  "build_live": {
+   "path": "work/catchup/next/C/build_live.py",
+   "sha256": "6b48e653fc5770345709991c53d3757a0fb0d35bf63c35dd91bac9f2dbb0a531"
+  },
+  "functions_used": [
+   "SESSION_GAP",
+   "fill_gate (report only)",
+   "TRACED",
+   "TRACED_SHA",
+   "bmb.unit_frames",
+   "bmb.runs_of",
+   "bmb.TASKS",
+   "bmb.role0_flag_check",
+   "bmb.npz_content_sha256"
+  ],
+  "constants": {
+   "SESSION_GAP": 750,
+   "CLASSB_TRUTH_SOURCE": 7
+  }
+ },
+ "classA": {
+  "seal": "work/acquire/label-M/A/seal.json",
+  "seal_sha256": "d303c2e2be714160cfffc0d92e834c51500dc4401962ada6cd4c4fa5888f74bb",
+  "rebuilt": false,
+  "groups_excluded": [],
+  "note": "class A untouched: no class-B key disagreed with a class-A key and no seed was contradicted"
+ },
+ "counts": {
+  "runs": 3,
+  "candidate_keys": 264,
+  "classB_conflicts_dropped": 0,
+  "keys_agreeing_in_two_runs": 0,
+  "ab_overlap": 4,
+  "ab_agree": 4,
+  "ab_disagree": 0,
+  "seed_audit_contradictions": 0,
+  "excluded_both_classes": 0,
+  "classA_groups_excluded": 0,
+  "classB_keys_after_exclusions": 264,
+  "classB_keys_not_complete_groups": 2,
+  "groups_in_npz": 2530,
+  "labelled_groups": 262,
+  "classB_only": 258,
+  "classA_overlap": 4,
+  "t1_items": 1310,
+  "sessions": 5,
+  "context_groups": 2268,
+  "complete_groups_not_included": 3446,
+  "labelled_by_provenance": {
+   "phrase": 186,
+   "fill": 69,
+   "opening": 3,
+   "xorlink": 4
+  },
+  "labelled_by_assigned_stream": {
+   "jl1edu-3205": 251,
+   "7l4iou-6140": 11
+  },
+  "labelled_by_classA_status": {
+   "below_gate": 256,
+   "ambiguous": 2,
+   "admitted": 4
+  },
+  "labelled_complete_in_producing_run_stream": 262,
+  "labelled_complete_in_two_streams": 40
+ },
+ "k5": {
+  "groups": 262,
+  "supplied": 3930,
+  "label_flagged": 0,
+  "groups_with_label_flags": 0,
+  "control_groups": 262,
+  "control_supplied": 3930,
+  "control_flagged": 1283,
+  "label_flag_rate": 0.0,
+  "control_flag_rate": 0.32646310432569975,
+  "label_flag_rate_max": 0.01,
+  "control_flag_rate_min": 0.1,
+  "stage_c_rule": "PASS",
+  "zero_label_flags": true,
+  "verdict": "PASS",
+  "by_provenance": {
+   "fill": {
+    "groups": 69,
+    "supplied": 1035,
+    "label_flagged": 0,
+    "groups_with_label_flags": 0,
+    "control_groups": 69,
+    "control_supplied": 1035,
+    "control_flagged": 343,
+    "label_flag_rate": 0.0,
+    "control_flag_rate": 0.3314009661835749
+   },
+   "opening": {
+    "groups": 3,
+    "supplied": 45,
+    "label_flagged": 0,
+    "groups_with_label_flags": 0,
+    "control_groups": 3,
+    "control_supplied": 45,
+    "control_flagged": 29,
+    "label_flag_rate": 0.0,
+    "control_flag_rate": 0.6444444444444445
+   },
+   "phrase": {
+    "groups": 186,
+    "supplied": 2790,
+    "label_flagged": 0,
+    "groups_with_label_flags": 0,
+    "control_groups": 186,
+    "control_supplied": 2790,
+    "control_flagged": 889,
+    "label_flag_rate": 0.0,
+    "control_flag_rate": 0.3186379928315412
+   },
+   "xorlink": {
+    "groups": 4,
+    "supplied": 60,
+    "label_flagged": 0,
+    "groups_with_label_flags": 0,
+    "control_groups": 4,
+    "control_supplied": 60,
+    "control_flagged": 22,
+    "label_flag_rate": 0.0,
+    "control_flag_rate": 0.36666666666666664
+   }
+  },
+  "by_classA_overlap": {
+   "classA_overlap": {
+    "groups": 4,
+    "supplied": 60,
+    "label_flagged": 0,
+    "groups_with_label_flags": 0,
+    "control_groups": 4,
+    "control_supplied": 60,
+    "control_flagged": 20,
+    "label_flag_rate": 0.0,
+    "control_flag_rate": 0.3333333333333333
+   },
+   "classB_only": {
+    "groups": 258,
+    "supplied": 3870,
+    "label_flagged": 0,
+    "groups_with_label_flags": 0,
+    "control_groups": 258,
+    "control_supplied": 3870,
+    "control_flagged": 1263,
+    "label_flag_rate": 0.0,
+    "control_flag_rate": 0.3263565891472868
+   }
+  },
+  "limits": "role 0 only (ks[0..10]); cannot see ks[11..15], the T1 targets"
+ },
+ "per_rc": {
+  "7l4iou-3205": {
+   "status": "no_confirmed_period",
+   "received_groups": 351,
+   "complete_groups": 241,
+   "seeds_in": 45,
+   "seeds_used": 45,
+   "readme_admitted_pre_dedup": 68,
+   "classA_keyed_groups_of_other_streams_complete_here": 23,
+   "period": {
+    "detected": 2691,
+    "confirmed": false,
+    "reason": null,
+    "records_scanned": 37,
+    "distance_histogram_top": [
+     [
+      2691,
+      1
+     ]
+    ],
+    "gate_a_recurring_records": {
+     "2691": 2
+    },
+    "gate_a_controls": {
+     "-3": 0,
+     "-2": 0,
+     "-1": 0,
+     "+1": 0,
+     "+2": 0,
+     "+3": 0
+    },
+    "gate_a_score_at_period": 2,
+    "best_gate_a_control": 0,
+    "margin_ratio": "inf (no control recurrence)",
+    "rule": ">= 4 recurring records at P and more than twice the best of P-3/-2/-1/+1/+2/+3"
+   },
+   "xorlink": {
+    "enabled": false,
+    "blocked": null,
+    "links": null,
+    "rounds": [],
+    "max_control_links_any_round": null
+   },
+   "controls_link_at_wrong_period": false,
+   "registered_control_row": null,
+   "diagnostic_rows_with_control_links": [],
+   "seed_audit": null,
+   "proposals_by_class": {
+    "fill": 54,
+    "phrase": 142,
+    "opening": 8
+   },
+   "output_by_provenance": {
+    "seed": 45,
+    "fill": 0,
+    "opening": 0,
+    "phrase": 0,
+    "xorlink": 0
+   },
+   "new_keys": 0,
+   "new_keys_by_provenance": {},
+   "classB_keys_discarded_by_amendment": false,
+   "classB_keys_after_exclusions": 0,
+   "classB_labelled_in_npz": 0,
+   "classB_keys_not_in_npz": 0,
+   "npz_groups_by_assigned_stream": {},
+   "classB_only_in_npz": 0,
+   "classA_overlap_in_npz": 0,
+   "ab_overlap_same_stream": {
+    "n": 0,
+    "note": "0 by construction: same-stream class-A keys are this run's seeds"
+   },
+   "ab_overlap_other_stream": {
+    "n": 0,
+    "agree": 0,
+    "disagree": 0,
+    "classA_streams": {},
+    "counters": []
+   },
+   "classA_keyed_other_stream_complete_here_recovered": {
+    "complete_here": 23,
+    "recovered_by_classB": 0
+   },
+   "excluded_both_classes": 0,
+   "k5": null
+  },
+  "7l4iou-6140": {
+   "status": "no_confirmed_period",
+   "received_groups": 5843,
+   "complete_groups": 4766,
+   "seeds_in": 1234,
+   "seeds_used": 1234,
+   "readme_admitted_pre_dedup": 1234,
+   "classA_keyed_groups_of_other_streams_complete_here": 0,
+   "period": {
+    "detected": 601,
+    "confirmed": false,
+    "reason": null,
+    "records_scanned": 938,
+    "distance_histogram_top": [
+     [
+      897,
+      265
+     ],
+     [
+      601,
+      199
+     ],
+     [
+      1202,
+      93
+     ],
+     [
+      1803,
+      75
+     ],
+     [
+      3588,
+      36
+     ],
+     [
+      4207,
+      22
+     ],
+     [
+      2404,
+      20
+     ],
+     [
+      3606,
+      19
+     ]
+    ],
+    "gate_a_recurring_records": {
+     "897": 395,
+     "601": 541,
+     "1202": 535,
+     "1803": 537,
+     "3588": 188
+    },
+    "gate_a_controls": {
+     "-3": 381,
+     "-2": 0,
+     "-1": 0,
+     "+1": 0,
+     "+2": 0,
+     "+3": 0
+    },
+    "gate_a_score_at_period": 541,
+    "best_gate_a_control": 381,
+    "margin_ratio": 1.42,
+    "rule": ">= 4 recurring records at P and more than twice the best of P-3/-2/-1/+1/+2/+3"
+   },
+   "xorlink": {
+    "enabled": false,
+    "blocked": null,
+    "links": null,
+    "rounds": [],
+    "max_control_links_any_round": null
+   },
+   "controls_link_at_wrong_period": false,
+   "registered_control_row": null,
+   "diagnostic_rows_with_control_links": [],
+   "seed_audit": null,
+   "proposals_by_class": {
+    "phrase": 2395,
+    "fill": 686,
+    "opening": 152
+   },
+   "output_by_provenance": {
+    "seed": 1234,
+    "fill": 0,
+    "opening": 0,
+    "phrase": 0,
+    "xorlink": 0
+   },
+   "new_keys": 0,
+   "new_keys_by_provenance": {},
+   "classB_keys_discarded_by_amendment": false,
+   "classB_keys_after_exclusions": 0,
+   "classB_labelled_in_npz": 0,
+   "classB_keys_not_in_npz": 0,
+   "npz_groups_by_assigned_stream": {},
+   "classB_only_in_npz": 0,
+   "classA_overlap_in_npz": 0,
+   "ab_overlap_same_stream": {
+    "n": 0,
+    "note": "0 by construction: same-stream class-A keys are this run's seeds"
+   },
+   "ab_overlap_other_stream": {
+    "n": 0,
+    "agree": 0,
+    "disagree": 0,
+    "classA_streams": {},
+    "counters": []
+   },
+   "classA_keyed_other_stream_complete_here_recovered": {
+    "complete_here": 0,
+    "recovered_by_classB": 0
+   },
+   "excluded_both_classes": 0,
+   "k5": null
+  },
+  "jl1edu-3205": {
+   "status": "ok",
+   "received_groups": 1521,
+   "complete_groups": 1220,
+   "seeds_in": 276,
+   "seeds_used": 276,
+   "readme_admitted_pre_dedup": 317,
+   "classA_keyed_groups_of_other_streams_complete_here": 41,
+   "period": {
+    "detected": 897,
+    "confirmed": true,
+    "reason": null,
+    "records_scanned": 244,
+    "distance_histogram_top": [
+     [
+      897,
+      32
+     ],
+     [
+      15249,
+      21
+     ],
+     [
+      601,
+      14
+     ],
+     [
+      1202,
+      14
+     ],
+     [
+      1794,
+      9
+     ],
+     [
+      8073,
+      9
+     ],
+     [
+      14352,
+      8
+     ],
+     [
+      6279,
+      7
+     ]
+    ],
+    "gate_a_recurring_records": {
+     "897": 146,
+     "15249": 54,
+     "601": 61,
+     "1202": 40,
+     "1794": 86
+    },
+    "gate_a_controls": {
+     "-3": 0,
+     "-2": 0,
+     "-1": 0,
+     "+1": 0,
+     "+2": 0,
+     "+3": 0
+    },
+    "gate_a_score_at_period": 146,
+    "best_gate_a_control": 0,
+    "margin_ratio": "inf (no control recurrence)",
+    "rule": ">= 4 recurring records at P and more than twice the best of P-3/-2/-1/+1/+2/+3"
+   },
+   "xorlink": {
+    "enabled": true,
+    "blocked": false,
+    "links": 5,
+    "rounds": [
+     {
+      "round": 1,
+      "control_links": {
+       "-3": 0,
+       "-2": 0,
+       "-1": 0,
+       "+1": 0,
+       "+2": 0,
+       "+3": 0
+      }
+     },
+     {
+      "round": 2,
+      "control_links": {
+       "-3": 0,
+       "-2": 0,
+       "-1": 0,
+       "+1": 0,
+       "+2": 0,
+       "+3": 0
+      }
+     }
+    ],
+    "max_control_links_any_round": 0
+   },
+   "controls_link_at_wrong_period": false,
+   "registered_control_row": {
+    "at_period": 0,
+    "controls": {
+     "-3": 0,
+     "-2": 0,
+     "-1": 0,
+     "+1": 0,
+     "+2": 0,
+     "+3": 0
+    }
+   },
+   "diagnostic_rows_with_control_links": [
+    "upstream|unfiltered"
+   ],
+   "seed_audit": {
+    "seeds_linked": 0,
+    "contradicted": 0,
+    "dropped": []
+   },
+   "proposals_by_class": {
+    "phrase": 627,
+    "fill": 207,
+    "opening": 38
+   },
+   "output_by_provenance": {
+    "seed": 276,
+    "fill": 70,
+    "opening": 3,
+    "phrase": 186,
+    "xorlink": 5
+   },
+   "new_keys": 264,
+   "new_keys_by_provenance": {
+    "phrase": 186,
+    "fill": 70,
+    "opening": 3,
+    "xorlink": 5
+   },
+   "classB_keys_discarded_by_amendment": false,
+   "classB_keys_after_exclusions": 264,
+   "classB_labelled_in_npz": 262,
+   "classB_keys_not_in_npz": 2,
+   "npz_groups_by_assigned_stream": {
+    "jl1edu-3205": 251,
+    "7l4iou-6140": 11
+   },
+   "classB_only_in_npz": 258,
+   "classA_overlap_in_npz": 4,
+   "ab_overlap_same_stream": {
+    "n": 0,
+    "note": "0 by construction: same-stream class-A keys are this run's seeds"
+   },
+   "ab_overlap_other_stream": {
+    "n": 4,
+    "agree": 4,
+    "disagree": 0,
+    "classA_streams": {
+     "7l4iou-6140": 4
+    },
+    "counters": [
+     43970030,
+     43970438,
+     43973202,
+     43973205
+    ]
+   },
+   "classA_keyed_other_stream_complete_here_recovered": {
+    "complete_here": 41,
+    "recovered_by_classB": 4
+   },
+   "excluded_both_classes": 0,
+   "k5": {
+    "groups": 262,
+    "supplied": 3930,
+    "label_flagged": 0,
+    "groups_with_label_flags": 0,
+    "control_groups": 262,
+    "control_supplied": 3930,
+    "control_flagged": 1283,
+    "label_flag_rate": 0.0,
+    "control_flag_rate": 0.32646310432569975
+   }
+  },
+  "jl1edu-6140": "not recorded, not run"
+ },
+ "invocations": [
+  {
+   "started_utc": "2026-11-29T00:39:24Z",
+   "rc": "7l4iou-6140",
+   "note": "",
+   "cmd": "nice -n 10 python3 -B scripts/recover_carousel_keys.py --data-units work/acquire/label-M/B/du-7l4iou-6140.npz --seeds work/acquire/label-M/B/seeds-7l4iou-6140.npz --workers 3 --out work/acquire/label-M/B/run-7l4iou-6140/",
+   "exit": 2,
+   "wall_s": null,
+   "end_utc": null,
+   "refused_by_path_guard": true
+  },
+  {
+   "started_utc": "2026-11-29T00:39:24Z",
+   "rc": "jl1edu-3205",
+   "note": "",
+   "cmd": "nice -n 10 python3 -B scripts/recover_carousel_keys.py --data-units work/acquire/label-M/B/du-jl1edu-3205.npz --seeds work/acquire/label-M/B/seeds-jl1edu-3205.npz --workers 3 --out work/acquire/label-M/B/run-jl1edu-3205/",
+   "exit": 2,
+   "wall_s": null,
+   "end_utc": null,
+   "refused_by_path_guard": true
+  },
+  {
+   "started_utc": "2026-11-29T00:39:24Z",
+   "rc": "7l4iou-3205",
+   "note": "",
+   "cmd": "nice -n 10 python3 -B scripts/recover_carousel_keys.py --data-units work/acquire/label-M/B/du-7l4iou-3205.npz --seeds work/acquire/label-M/B/seeds-7l4iou-3205.npz --workers 3 --out work/acquire/label-M/B/run-7l4iou-3205/",
+   "exit": 2,
+   "wall_s": null,
+   "end_utc": null,
+   "refused_by_path_guard": true
+  },
+  {
+   "started_utc": "2026-11-29T00:55:26Z",
+   "rc": "7l4iou-3205",
+   "note": "(class B run; registered deviation 924ddd8: --allow-sealed-input)",
+   "cmd": "nice -n 10 python3 -B scripts/recover_carousel_keys.py --data-units work/acquire/label-M/B/du-7l4iou-3205.npz --seeds work/acquire/label-M/B/seeds-7l4iou-3205.npz --workers 3 --allow-sealed-input --out work/acquire/label-M/B/run-7l4iou-3205/",
+   "exit": 0,
+   "wall_s": 4.5,
+   "end_utc": "2026-11-29T00:55:31Z",
+   "refused_by_path_guard": false
+  },
+  {
+   "started_utc": "2026-11-29T00:55:26Z",
+   "rc": "jl1edu-3205",
+   "note": "(class B run; registered deviation 924ddd8: --allow-sealed-input)",
+   "cmd": "nice -n 10 python3 -B scripts/recover_carousel_keys.py --data-units work/acquire/label-M/B/du-jl1edu-3205.npz --seeds work/acquire/label-M/B/seeds-jl1edu-3205.npz --workers 3 --allow-sealed-input --out work/acquire/label-M/B/run-jl1edu-3205/",
+   "exit": 0,
+   "wall_s": 12.4,
+   "end_utc": "2026-11-29T00:55:38Z",
+   "refused_by_path_guard": false
+  },
+  {
+   "started_utc": "2026-11-29T00:55:26Z",
+   "rc": "7l4iou-6140",
+   "note": "(class B run; registered deviation 924ddd8: --allow-sealed-input)",
+   "cmd": "nice -n 10 python3 -B scripts/recover_carousel_keys.py --data-units work/acquire/label-M/B/du-7l4iou-6140.npz --seeds work/acquire/label-M/B/seeds-7l4iou-6140.npz --workers 3 --allow-sealed-input --out work/acquire/label-M/B/run-7l4iou-6140/",
+   "exit": 0,
+   "wall_s": 44.8,
+   "end_utc": "2026-11-29T00:56:11Z",
+   "refused_by_path_guard": false
+  }
+ ],
+ "methods_run_on_set": "none"
+}

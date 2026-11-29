@@ -163,3 +163,41 @@ in 623/623 and 365/365 overlapping groups, with no wrong key.
 
   Of these, 64 groups are admitted in two streams. The two copies are
   byte-identical, because 3205 and 6140 carry the same data units.
+
+## Session-M class B sealed (2026-11-29 ~01:20 UTC, before any method read either class)
+
+- **Seal.** The manifest is [`seal-M/classB-seal.json`](seal-M/classB-seal.json).
+  It holds the content hashes of each run's `keys.npz`, recorded at run time,
+  and of the sealed `pro-M-B` files.
+- **Invocation.** Each receiver/carrier was run once. The tool equals `996bbe4`.
+  The flags were defaults plus `--allow-sealed-input`, as registered above, plus
+  `--workers 3`. `--workers` only sizes the optional EVS checker, which was not
+  run, so it has no effect.
+
+| stream | period | class-B keys |
+|---|---|---|
+| Yokohama 3205 | 897 confirmed: 146 recurring records, 0 at every P±1..3 control; XOR-link controls 0 in both rounds | 264 new: 186 phrase, 70 fill, 3 opening, 5 XOR-link |
+| Edogawa 6140 | not confirmed: 601 had 541 recurring records, but P−3 had 381 (needs >2×); 897, 1202 and 1803 also recur | 0 |
+| Edogawa 3205 | not confirmed: only 37 records in 626 s | 0 |
+
+  The Edogawa 6140 pattern suggests the carousel period changed during the
+  3.5 h stream. As registered, the run was not repeated.
+- **Class A vs class B.** 4 class-B keys fall on groups class A labelled. All 4
+  agree on all 16 bytes. Nothing was excluded and class A is unchanged.
+- **Sealed set `pro-M-B`.**
+  - 2,530 groups, 262 labelled, 1,310 T1 items. 258 of the labelled groups are
+    labelled only by class B; class A had them below its gate (256) or
+    ambiguous (2).
+  - K5 passed: 0 flags on 3,930 role-0 frames, with a wrong-key control of
+    32.6%.
+  - An independent re-derivation found ks[11..15] inside the CRC span of a
+    recurring multi-group record in 246 of the 258 class-B-only groups. The
+    other 12 rest on zero padding, the mandatory fill block, or two-displacement
+    agreement; they are reported by provenance.
+- **Scoring rules.**
+  - Classes A and B are scored and reported separately and never pooled; 4
+    groups are targets in both.
+  - Per-receiver results use each group's own streams, not its capture name. 11
+    class-B groups sit in Edogawa-6140-named captures although their keys came
+    from the Yokohama run.
+  - Methods receive only the `*.inputs.npz` files.
