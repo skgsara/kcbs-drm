@@ -1,0 +1,1878 @@
+{
+ "format": "kcbs-s28new-score-runplan/1",
+ "created": "2026-11-29T06:57:15+00:00",
+ "written_before": "any method process touches s28-new and before any scoring against its truth; no truth, key, provenance, census or quarantine file was opened to write it (their hashes are of file bytes)",
+ "modelled_on": "work/acquire/score-M/run_plan.json (session M, sha256 d38df699393b946296cdc4ccc11c2641dfa4497403f2080e8e87a91c998bac63; committed copy examples/nov28/prospective-acquisition/score-M/run_plan.json)",
+ "git_head_at_plan": "7cf7a686c95991a16e1306b6627bf2bc8e945d9b",
+ "registration": {
+  "path": "work/catchup/next/registration.json",
+  "sha256": "a17a823a4f8baf507e832090c64767d1a1e1819828844ac4dd2b96b141c7cb13"
+ },
+ "thresholds": {
+  "path": "work/catchup/next/B/thresholds.json",
+  "sha256": "2a19cf5800dddc730c4bfaa17e38b76c2692e49c6cd36d2eecefbc862347cdaf",
+  "use": "registered item-4 T(m,u,p) = methods[m].primary.T, unchanged; T995 primary, T98 secondary; ModePrior bytes T = +inf (never called); uniform uses the floors 0.6 / 0.9 as stage S and session M",
+  "values": {
+   "rule-prior": {
+    "bytes": {
+     "0.98": 0.9792021644724831,
+     "0.995": 0.9792021644724831
+    },
+    "bits": {
+     "0.98": 0.905347226521817,
+     "0.995": 0.9752547447594834
+    }
+   },
+   "params": {
+    "bytes": {
+     "0.98": 0.7588959172680071,
+     "0.995": 0.9862795757724351
+    },
+    "bits": {
+     "0.98": 0.9,
+     "0.995": 0.9723851806143975
+    }
+   },
+   "learned-disc": {
+    "bytes": {
+     "0.98": 0.9616764102571773,
+     "0.995": 0.9616764102571773
+    },
+    "bits": {
+     "0.98": 0.914230222674583,
+     "0.995": 0.9782426406350756
+    }
+   },
+   "acoustic": {
+    "bytes": {
+     "0.98": 0.6962614419898508,
+     "0.995": 0.6962614419898508
+    },
+    "bits": {
+     "0.98": 0.9737192837898205,
+     "0.995": 0.9978712821810856
+    }
+   },
+   "ModePrior": {
+    "bytes": {
+     "0.98": null,
+     "0.995": null
+    },
+    "bits": {
+     "0.98": 0.9999997645193179,
+     "0.995": 0.9999999999496523
+    }
+   }
+  }
+ },
+ "seal": {
+  "manifest": {
+   "path": "examples/nov28/release-sample-set/seal.json",
+   "sha256": "129f73db2182ec6384b929941f803efe5c5d92419ab0f3d593a7a53c9c9fc295"
+  },
+  "working_copy": {
+   "path": "work/s28new/seal.json",
+   "sha256": "129f73db2182ec6384b929941f803efe5c5d92419ab0f3d593a7a53c9c9fc295",
+   "byte_equal_to_committed": true
+  },
+  "readme": {
+   "path": "examples/nov28/release-sample-set/README.md",
+   "sha256_at_plan": "6aeff293979a7dc5fc1306591fa710a1d79976b0a2c402ae2a5af3384aae6c65",
+   "git_blob_at_plan": "e3757e533b73b0762dd4cf94159825c8fec7730f",
+   "binding": "section 'Scoring rules' (registered)"
+  },
+  "keys_digest": "932ff5a34e77f4c062101ba58daf6fd810180c20f26886c6280d11234257daca",
+  "verified_now": {
+   "all_ok": true,
+   "files_checked": 17,
+   "record": "work/acquire/score-S28/hash_check.plan.json",
+   "record_sha256": "1215787f0d561b3c52baacf69e5f521ea4b1cd88a506917263bf7c628ad32688",
+   "not_hashed": {
+    "sources": 7,
+    "quarantine": "never read",
+    "why": "census msc dumps / merged DU archives / release samples are truth-equivalent sources; no method or scorer reads them; the seal records their hashes"
+   }
+  },
+  "files": {
+   "sealed.inputs": {
+    "path": "work/s28new/s28-new.T1.inputs.npz",
+    "sha256": "b992190be6d89bdf44303de1f488457cadd453d0e0b12f7aa5d152f83087e834",
+    "bytes": 1157780
+   },
+   "sealed.truth": {
+    "path": "work/s28new/s28-new.T1.truth.npz",
+    "sha256": "465a1dc6401dc5f4b72b3248bf9aee949751108475ba6a8b3f4a1af5b5140d93",
+    "bytes": 6768
+   },
+   "sealed.classA_keys": {
+    "path": "work/s28new/s28-new.classA_keys.npz",
+    "sha256": "553b7e89350500756f34438e63274695c198d28f53482960c0227b94da402b9d",
+    "bytes": 9498
+   },
+   "supporting.provenance.json": {
+    "path": "work/s28new/provenance.json",
+    "sha256": "7a504b85b42911751913355fd2fc5a2dc6bfdcf9a7009af1cae1e24cf506f9e5",
+    "bytes": 696612
+   },
+   "supporting.build_report.json": {
+    "path": "work/s28new/build_report.json",
+    "sha256": "72379d5d9e5dc37f9e15fb8ffd7f640ff8a413cc24764a2f12bc54ff49928e48",
+    "bytes": 2528296
+   },
+   "supporting.build.log": {
+    "path": "work/s28new/build.log",
+    "sha256": "b93bce64e464573d368417886f400e0b4715cc37cc35d4b4c01303f06ecb1c17",
+    "bytes": 14725
+   },
+   "supporting.build.stdout": {
+    "path": "work/s28new/build.stdout",
+    "sha256": "bbc73eddc64e5c887a46b50b8ea52a704f766ee882ef8b60d891e53b8a9259bc",
+    "bytes": 14740
+   },
+   "supporting.build_s28new.py": {
+    "path": "work/s28new/build_s28new.py",
+    "sha256": "cb9e632447163218d6fdae2a756eec5e6a90fc6efd0d0b1f1758baac21f140ae",
+    "bytes": 145024
+   },
+   "supporting.seal_s28new.py": {
+    "path": "work/s28new/seal_s28new.py",
+    "sha256": "b789d166a67ebcfa6b89417c21ff4342a35394c3bf2d74653553d9ddca3da4a1",
+    "bytes": 33501
+   },
+   "supporting.s28_patterns.py": {
+    "path": "work/s28new/s28_patterns.py",
+    "sha256": "f86f97c1efe1dea18abc6d2f1c8b6fa0545d69618ef79e7730a48d0e9f7e2450",
+    "bytes": 38598
+   },
+   "supporting.quarantine_scan.py": {
+    "path": "work/s28new/quarantine_scan.py",
+    "sha256": "ef3e6722c7b160367482bc7418382012617d1df8c740b91e9c545aaa8d1079d7",
+    "bytes": 24935
+   },
+   "supporting.s28_patterns.qscan-v3.py": {
+    "path": "work/s28new/s28_patterns.qscan-v3.py",
+    "sha256": "4f6f15da44f12cf7f99b159d06fb31f500626e8101f1ce6dae57ba3a21769101",
+    "bytes": 25034
+   },
+   "supporting.quarantine_moves.json": {
+    "path": "work/s28new/quarantine_moves.json",
+    "sha256": "8706e28ddcf2039928a3cdc231f52d2a8a8249ccad683c4f656ba6091de57c4f",
+    "bytes": 28143
+   },
+   "supporting.quarantine_scan.v3.out": {
+    "path": "work/s28new/quarantine_scan.v3.out",
+    "sha256": "1bb2754935f93b87a94a4b0612a91cdaf2d296a9bbc1449182247b3851bddd7a",
+    "bytes": 35492
+   },
+   "supporting.quarantine_scan.v3.postmove.out": {
+    "path": "work/s28new/quarantine_scan.v3.postmove.out",
+    "sha256": "9ff12dbdf3f371c06ad1f87d0ae8bf586208bb8c111d8d10db2186f6a0834e9d",
+    "bytes": 21988
+   },
+   "builder_imports": {
+    "path": "work/catchup/next/C/build_live.py",
+    "sha256": "6b48e653fc5770345709991c53d3757a0fb0d35bf63c35dd91bac9f2dbb0a531"
+   },
+   "registration_in_seal": {
+    "path": "work/catchup/next/registration.json",
+    "sha256": "a17a823a4f8baf507e832090c64767d1a1e1819828844ac4dd2b96b141c7cb13"
+   }
+  }
+ },
+ "sealed_set": {
+  "split": "s28-new",
+  "task": "T1",
+  "class": "A (fill crib >= 15/16)",
+  "inputs": {
+   "path": "work/s28new/s28-new.T1.inputs.npz",
+   "sha256": "b992190be6d89bdf44303de1f488457cadd453d0e0b12f7aa5d152f83087e834",
+   "bytes": 1157780
+  },
+  "truth": {
+   "path": "work/s28new/s28-new.T1.truth.npz",
+   "sha256": "465a1dc6401dc5f4b72b3248bf9aee949751108475ba6a8b3f4a1af5b5140d93",
+   "bytes": 6768
+  },
+  "classA_keys": {
+   "path": "work/s28new/s28-new.classA_keys.npz",
+   "sha256": "553b7e89350500756f34438e63274695c198d28f53482960c0227b94da402b9d",
+   "bytes": 9498
+  },
+  "groups_in_npz": 580,
+  "labelled_groups": 163,
+  "t1_items": 815,
+  "captures": {
+   "s28-cs8-173139-s01": 1,
+   "s28-f8min-s01": 106,
+   "s28-kiwi-120034-6140-s01": 48,
+   "s28-kiwi-121122-3205-s01": 6,
+   "s28-kiwi-121502-3205-10min-s01": 2
+  },
+  "dominant_capture": "s28-f8min-s01",
+  "per_time_session": [
+   {
+    "session": "2026-11-19T09:35Z..09:35Z",
+    "captures": [
+     "s28-cs8-173139-s01"
+    ],
+    "groups": 6,
+    "labelled_groups": 1,
+    "t1_items": 5
+   },
+   {
+    "session": "2026-11-27T07:55Z..08:03Z",
+    "captures": [
+     "s28-f8min-s01"
+    ],
+    "groups": 383,
+    "labelled_groups": 106,
+    "t1_items": 530
+   },
+   {
+    "session": "2026-11-27T12:00Z..12:25Z",
+    "captures": [
+     "s28-kiwi-120034-6140-s01",
+     "s28-kiwi-121122-3205-s01",
+     "s28-kiwi-121502-3205-10min-s01"
+    ],
+    "groups": 191,
+    "labelled_groups": 56,
+    "t1_items": 280
+   }
+  ],
+  "truth_use": "opened only by the scorer (evaluator CLI baselines + score_S28.py) after every prediction file exists, its sha256 is recorded and the post-run hash check has passed; never passed to or named in any method command",
+  "methods_read_only": "work/s28new/s28-new.T1.inputs.npz",
+  "truth_equivalent_never_given_to_methods": [
+   "work/s28new/s28-new.T1.truth.npz",
+   "work/s28new/s28-new.classA_keys.npz",
+   "work/s28new/provenance.json",
+   "work/s28new/build_report.json",
+   "every other file under work/s28new/",
+   "work/samples-2026-11-28-census/",
+   "the 2026-11-28 release samples",
+   "/home/user/quarantine"
+  ],
+  "never_pooled": "s28-new is never pooled with any other set (DEV, live set C, pro-M-A, pro-M-B); the README forbids scoring the origin/main receiver workstream on it"
+ },
+ "method_and_evaluator_hashes": {
+  "source": "work/acquire/score-S28/check_hashes.py = the session-M check_hashes.py registered set (method_scripts, evaluator_decoders_and_imports, method_models_and_runs, non-sealed dev_task_files: 75 files) + dev_label_files + split.json; every row equals the registration except the evaluator row (expected, amendment 1)",
+  "evaluator": {
+   "path": "scripts/eval_mask_predictions.py",
+   "registered_sha256": "2ed97232f2a8e3cadb7ff0c32de380a24ea732c039ce20a5bfb0bc0e2af955cb",
+   "head_sha256": "f207ff0e3135e4a99d8cce3167d7356f00c74dc81a7b978b96879b04c77fd3c5",
+   "head_is": "the amendment-1 patched evaluator, merged in ca8332b (patch commit 8803d01); the patch leaves every old output key unchanged and the method-facing API identical; this is the only registered row whose current hash differs from the registration",
+   "registered_blob": {
+    "found_at_rev": "a1e0bfc97e60518ef64c926143120c67e348e7f6",
+    "copy": {
+     "path": "work/acquire/score-S28/eval_registered/scripts/eval_mask_predictions.py",
+     "sha256": "2ed97232f2a8e3cadb7ff0c32de380a24ea732c039ce20a5bfb0bc0e2af955cb"
+    }
+   },
+   "api_identity": {
+    "function": "scripts/run_sealed_test.py evaluator_api_identity() (imported; driver not run in any mode)",
+    "driver_sha256": "c8ecf3104c7bcc8f97b5d9daf864dea6b95856dedb7cb504a7493d3baab71172",
+    "identical": true,
+    "differences": [],
+    "compared": [
+     "ModePrior",
+     "default_prior_files",
+     "normalise_logp",
+     "load_npz",
+     "file_record",
+     "sha256_file",
+     "PREDICTION_FORMAT",
+     "KEYED",
+     "BITS",
+     "PRIOR_ALPHA",
+     "MASK_BYTES",
+     "SPLIT_JSON"
+    ],
+    "record": {
+     "path": "work/acquire/score-S28/eval_api_identity.json",
+     "sha256": "eaf0ef18f108a549c401616e958c9cc4712bb96e677984cdaa73327511f8ab7e"
+    }
+   },
+   "use": "HEAD evaluator for every row (scoring wrapper and baselines)"
+  },
+  "files": {
+   "scripts/mask_method_rule_prior.py": "e8d2cbf7f19639173e49d25befcaa8e02d7f5a894d40cd0f07769b1726b12802",
+   "scripts/mask_method_params.py": "1cb1f7947a14dc69e6d9daace0cf8b7bbfd8b424ffde4068a49a3208a0e65922",
+   "scripts/mask_method_learned_disc.py": "ac2c1e717f05c8c173fbe4da68d654e2ab479dfa67c3ee15a81f7c7ab5456b1b",
+   "scripts/mask_method_acoustic.py": "c54a1289cd0b9bf86f6c65881bf68205a358f50cb8e93eafd07d81f551495d92",
+   "scripts/eval_mask_predictions.py": "f207ff0e3135e4a99d8cce3167d7356f00c74dc81a7b978b96879b04c77fd3c5",
+   "scripts/evs_candidates.py": "1a9d83e747a531c13a23121de23aa5a524ecdcf20e447f42bad574b32a0c6e1d",
+   "work/evs_candidate/evs_candidate_decoder": "085cae3062658f97409829ae0384b322e8747f3c2f482b14fd7a28683b2a7a6e",
+   "scripts/build_evs_candidate_decoder.py": "de9fdf51c7b94171fd91cb5a988fff1835e1e1c5e68c9ff2a219a3e8d008ee51",
+   "scripts/tail_fill_audit.py": "e488d2448c484e082c2ee1a06d6a1a79cd7aa38abac3db7ee45da9ebf7b09123",
+   "work/evs_gcc_independent/EVS_dec": "3e81f98289a5083dbacb93ffb23524519974d5a68083f31d0d823c05ede60872",
+   "work/evs_gcc_independent/EVS_cod": "7c2b1467b51e44974ca1f04245d3c7ce48d3dba7f08ac802ccf8ca56862a82c0",
+   "work/benchmark/tools/evs_dec_traced/EVS_dec_traced": "5bdf681921cb27056c5ba9596d311ea5eaed968e434818ecc1e37c5a9a4d3709",
+   "scripts/evs_evidence.py": "8107835aff25964be3b59272e56ffc7fc2d83e14df6e3807552c30ff4c6fcedb",
+   "scripts/evs_core_history.py": "6705df52617bda6797ae9f182bdd3ff633302cb7f4017b01e22542ad6c68f403",
+   "scripts/evs_intra_word.py": "6ab28dd7a0f41324500c5d182553755aaa7100732ec6a9522c1e6c12cea8b6e6",
+   "scripts/evs_gsc_fields.py": "204b9b920134255a2507bdc656364283c1587db34a218a6ef5d8d92b54ad84e9",
+   "scripts/evs_hq_neighbors.py": "326dcbb0e8a040d7e849071830d54242f4e5ccafad7ffb0b904da093996786df",
+   "scripts/evs_transition_tags.py": "b0bd70993b25f2ccc74c2e4bf37cd4d4a842e0ff69c7cbf6e25876a682926821",
+   "scripts/check_evs_origin.py": "9c62f1e7fce30215e2ada9b0a52f5c0f2e983546d52e8e9fdf5a95c0898dc556",
+   "work/methods/rule-prior/freeze.json": "8fbb24bf1423084798fb5daa5a57d4c6ed98e845fb7fc49ec9a8eeaf6a1e8c15",
+   "work/methods/rule-prior/final/dev.T1.full.npz": "1097dc9bb0f6b962974da5af84b7a7a9b077942307b695f925508e6c7c7e4888",
+   "work/methods/rule-prior/final/dev.T1.full.metrics.json": "5fe26c26d499a5d61a58820d4c3563ad9a18642ca3e5591d54b6631de37adb57",
+   "work/methods/rule-prior/final/syn-dev.TH.full.npz": "eedd20a9cf232a15b021298abb168e10c6538836ac22dfd1240586680549012f",
+   "work/methods/rule-prior/final/dev.T1.wrong.npz": "0c71abb39a1b514d37216bd04007a4f289b4daa4081d88e473b5fcd338374675",
+   "work/methods/params/model.pkl": "097e61dba99e24644c8bc43f6f43f461ee3cc2a4358930241adb763080a68209",
+   "work/methods/params/weights.json": "f00d423972b5fffd7f9fdefae09d1017d708c41694c7043b1d53dab7bc33ea5d",
+   "work/methods/params/build/evs_param_decoder": "c26cb323cceb28d9d0bb1cb51ce3c100e8a34430b9b3f8962f76e68eb7aecb19",
+   "work/methods/params/build/build.json": "bfd6173194b5d01d236163eafbc76d491f85a9a6392de1de5087d44341605d0a",
+   "work/methods/params/corpus_syn.npz": "bdc5dec73bcb42ccf693b3273145be2433c177e4d1d52d0e433bde14022bdceb",
+   "work/methods/params/corpus_dev_role0.npz": "d821b0ed153a7d9a254dcf974ed3d46e144362e057aa8b0aad5c0f5ca8fc15cd",
+   "work/methods/params/fieldinfo.json": "7d7df93db9c4d6eefa7cb3d71389f65c39114c044acd0cdccb8ab3e53e608219",
+   "work/methods/params/freeze.json": "0ddec2182f327ca0c5e9ece1669726a8eb8fecd1a81f345895fa3ad1475af0ad",
+   "work/methods/params/run_final.sh": "94763ee440cc40dad8178407d584ae83ee1b6c6e562141e72adefe0e33c19087",
+   "work/methods/params/subset_eval.py": "9538aec2d3ea2764fa018b8278a38da2c0aed6bdb91c51c8bc9e1f64834c5e5a",
+   "work/methods/params/scratch/dev.T1.v3g120.npz": "474d035d5e771632ea579aacc91d08fd2edd4afb634b09d8572378d341866837",
+   "work/methods/params/scratch/dev.T1.v3g120.feat.npz": "e8aa9bf5d444a723644d16101d849b820b9f430b1dbe8c105616d6a3df144e7a",
+   "work/methods/params/final/dev.T1.npz": "fce19c623e091ed29e438ff8c912d1d82407eb99b512a1fce89e90333056852d",
+   "work/methods/learned-disc/model.npz": "363957cf140c2df7a50216e2246b0d83f9713da686596ddba82200e66f372a41",
+   "work/methods/learned-disc/models/full_final.npz": "363957cf140c2df7a50216e2246b0d83f9713da686596ddba82200e66f372a41",
+   "work/methods/learned-disc/models/ctx_final.npz": "3d3ba648941d18fbbbb11bf35d9a23ab530e2225827056b43ca380eefe9bfb6e",
+   "work/methods/learned-disc/models/dec_final.npz": "95ffc6fbe94483f7423d0384a118b6d9a4c05c1a30168244452f9974c75d5023",
+   "work/methods/learned-disc/freeze.json": "cb81548d0c69deeb6b75f37266e779a6582520d2f3642013f6ad99396b655603",
+   "work/methods/learned-disc/pred/dev.T1.full.npz": "39fe6d0eef75a6421c24440e6acadcc87cce35fc109e8f4b2e564ad5bf42717b",
+   "work/methods/learned-disc/pred/dev.T1.ctx.npz": "79f1e0260ff1a534fa502d4b7387529f65b3df009b71ef44355d0cb96a2dcca1",
+   "work/methods/learned-disc/pred/syn-dev.TH.ctx.npz": "a1a902cb6b53706322a1367f83711b383f2234540fa384b26dcd2ec96e4d8d1b",
+   "work/methods/learned-disc/feat/dev.T1.n500.s1.npz": "bbb37b1c8e8ae7c5aff63cb041678a1a995e4f9e8a3e197d44e1b04ba85a810a",
+   "work/methods/learned-disc/feat/pilot_dev.T1.npz": "fbd5f1621ccd781d4c9d113036b891b01c1937c60bcdbf8aeba7cda888b1608f",
+   "work/methods/learned-disc/feat/syn-dev.TH.n120.s1.npz": "58a3ecaa55c31618da66b3feb4e494abff0ddb182da00f35e7b87135411e70bf",
+   "work/methods/learned-disc/feat/pilot_syn-dev.TH.npz": "eb258e215d07e60c2754bb7b4e6f7f9b605c9e4f50ad54f0fef2e08e6988a60f",
+   "work/methods/learned-disc/feat/syn-dev.T1.n120.s1.npz": "1ebf3ee9fcdc06bb2c0f61ab198a29ee8851ddcd614960b07ffe591e218ddd3f",
+   "work/methods/learned-disc/feat/pilot_syn-dev.T1.npz": "e2fda43f26cdbd34d92aa77462462aeca287f150d52da5bfb06a3d3a90046f13",
+   "work/methods/learned-disc/feat/dev.T0.n80.s1.npz": "d562ef0503071a3c41bcb16489a831c2707bf7693606ad23845aaa37238fc6f4",
+   "work/methods/acoustic/model_T1.json": "8d18ab2720fa4cedaba9fecb4c2c724ea34c1ab29626ca41637debe489fa8caa",
+   "work/methods/acoustic/model_TH.json": "99d83bb1fa16740d85612c80f853dda2dec7740a45558425890bf7594369b995",
+   "work/methods/acoustic/model_T0.json": "91cca3603d4752d4ef22cd2c42a58d7f56457294842890bf4c136d81c4aca5cc",
+   "work/methods/acoustic/freeze.json": "8b96f374da64583cfd2cc30f3e28bfd8d441abc3b3dc2a48606a83e32a69fb7c",
+   "work/methods/acoustic/train_groups_dev.txt": "84804116eb3433088177a6c31418e74afd3296e628aaec79e780c912ca49463e",
+   "work/methods/acoustic/train_groups_syn.txt": "ded1ad5541828bc9295a1109a1beae794dea641abd6b6e6ff4b48acf857d6740",
+   "work/methods/acoustic/dev.T1.pred.npz": "9d88b9ff83353e0d50e21644c8ecadf5999acfb6a9bfaa2f13b527522636f5fa",
+   "work/benchmark/tasks/dev.T0.inputs.npz": "b21bdec285a47e32078fad91beef450a508680eac76ea8f7dac095b89699b2b7",
+   "work/benchmark/tasks/dev.T0.truth.npz": "92539217b5f150b71cec7ebd136df8bee56febe73aee8d17bccf1f6514db1436",
+   "work/benchmark/tasks/dev.T1.inputs.npz": "3a7d57b4526f42cb22472d050c8a05661ad57bbc43f329ecfa6b27dd125175d1",
+   "work/benchmark/tasks/dev.T1.truth.npz": "e574b3444dc3ee0a67be5ea3eec89ce6bc8f178db8880d0ef246bfaa7eea420e",
+   "work/benchmark/tasks/syn-dev.T0.inputs.npz": "3657d133e9d472610f99e0efa371fea93164e1bb782ffe5c33d7905a586b8b0c",
+   "work/benchmark/tasks/syn-dev.T0.truth.npz": "a1f4cb43e53de103f7e19fc5062b0d2beb0556557ae8c1515c476d89e2f00e8c",
+   "work/benchmark/tasks/syn-dev.T1.inputs.npz": "08c8daa90686ad8a087be7e7c01a8326c03ef2c16448b50ef3f78b4d39f8d910",
+   "work/benchmark/tasks/syn-dev.T1.truth.npz": "4d7c9ade62181788bb0875504eeaa0391d6c0d57663596ebe7c3af43bb8e45a5",
+   "work/benchmark/tasks/syn-dev.TH.inputs.npz": "a248dc1fdfa2d7aa80762f44085a2e3e4913d808dec7180cd0b00ad3cd1896f7",
+   "work/benchmark/tasks/syn-dev.TH.truth.npz": "987e30123064283cd58679a75b7c3a406c60025d3c27617c48413243dfdeb398",
+   "work/benchmark/tasks/nov27-dev.T0.inputs.npz": "a8e3857a9ae29e0c381ba68f60c623d6b61266abb70e85fdc1b895319c9e0eb8",
+   "work/benchmark/tasks/nov27-dev.T0.truth.npz": "7759e34072ebdf900327bc96e3fdc230b0a114b2afd55898c6572eda9c1ee8a6",
+   "work/benchmark/tasks/nov27-dev.T1.inputs.npz": "6e4344a0a22e51962fdd5ed9dd4e9b7a2b3ba42555effe1abafcbd6978e427a6",
+   "work/benchmark/tasks/nov27-dev.T1.truth.npz": "b38fee549a87a84a0c834c8c17465ce7efea571d725c7f07b3fbcad505c05177",
+   "work/benchmark/tasks/nov27-dev.TH.inputs.npz": "4547ebd0526b764cf564bc4f6dad12b2bd96ff75d914112685ba39dcad3040fa",
+   "work/benchmark/tasks/nov27-dev.TH.truth.npz": "5900dd51d495585ca5be7958c89f2cdbda8ee52b0ddf746574eef8fddc0c61b0",
+   "work/benchmark/real/nov25-0448+0457-3205-hik.npz": "675c0e6d7683eea45d86d734e03b4bbe3f259351058d1c67af589ca7ab9e6138",
+   "work/benchmark/real/nov25-1246-6140-merged.npz": "e7fed61d64dadbd81186cb84b2d7da4754fe057b1d42b8de1e14da2a44ce89cd",
+   "work/benchmark/synthetic/syn-dev.npz": "e57e548c37190fca58b3b1c932359eb2c02ff0d047749231bca49fca9be30eb2",
+   "work/benchmark/nov27/nov27-receiver.npz": "ec151b0061e475333671358a081e6d74e466395bce3f1188c3f1a8235e2e3eb4",
+   "examples/nov28/blind-mask-benchmark/split.json": "b9708ca4c58bce9f4dddad8ce7d3311bfde53731808b186f25e68d7634bfebeb"
+  },
+  "differences_from_registration": [
+   {
+    "path": "scripts/eval_mask_predictions.py",
+    "registered": "2ed97232f2a8e3cadb7ff0c32de380a24ea732c039ce20a5bfb0bc0e2af955cb",
+    "actual": "f207ff0e3135e4a99d8cce3167d7356f00c74dc81a7b978b96879b04c77fd3c5"
+   }
+  ],
+  "check_before_run": "python3 work/acquire/score-S28/check_hashes.py work/acquire/score-S28/hash_check.pre.json must exit 0 or nothing starts",
+  "check_after_run": "python3 work/acquire/score-S28/check_hashes.py work/acquire/score-S28/hash_check.post.json before truth is opened (README: label files still match seal.json); any mismatch voids the readings"
+ },
+ "scorer_validation": {
+  "what": "score_S28.py --validate-live re-scores the stage-S live set with the HEAD (patched) evaluator exactly as session M did (score_M.py --validate-live: same rows, same derangement over all labelled groups, pooled + captures, bootstrap 2,000 / default_rng(20261128)) and compares with work/catchup/next/S/scored_final.json",
+  "result": {
+   "rows": 15,
+   "rows_all_equal": 15,
+   "all_rows_equal": true,
+   "reference": {
+    "path": "work/catchup/next/S/scored_final.json",
+    "sha256": "c2ef4948b73063d872c5a4332f663b274aa6167855cbfe7ed6451156a26893ac"
+   },
+   "evaluator_sha256": "f207ff0e3135e4a99d8cce3167d7356f00c74dc81a7b978b96879b04c77fd3c5",
+   "score_S28_sha256": "3e43d70256cedb68f53dab7bcf769709f2d14fd0eddcf7e853ff12a515eea4bb",
+   "panel_lib_sha256": "abf1fa0416f264ebcbdb061b89ab80beecc7b270904e02120896e3e4cd31291a"
+  },
+  "record": {
+   "path": "work/acquire/score-S28/validate/validate-live.json",
+   "sha256": "74855a416c771e299776de043b778252896fbc5759233aca24ba237507ff26bd"
+  },
+  "mock_end_to_end": {
+   "what": "end-to-end run of score_S28.main() on a SYNTHETIC truth (uniform random bytes at the 815 target cells of the s28-new inputs layout) with synthetic predictions for every row, a simulated acoustic deadline cut (chunks c08, c09 missing) and a synthetic provenance; outputs in the session scratchpad only; the real truth, keys and provenance were never opened",
+   "ok": true,
+   "score_S28_sha256": "3e43d70256cedb68f53dab7bcf769709f2d14fd0eddcf7e853ff12a515eea4bb",
+   "record": {
+    "path": "work/acquire/score-S28/validate/mock_test.json",
+    "sha256": "354a5ea4766c1c3fc0c2227ac905771c6ed92a8812ac5ed133e9a842102ebd80"
+   },
+   "harness": {
+    "path": "work/acquire/score-S28/validate/mock_score.py",
+    "sha256": "2814272fd78b8642d7069ee20b0c04979b4ab114ebda3df87dcb415f2f206352"
+   }
+  }
+ },
+ "stage_S_machinery_reused": {
+  "work/catchup/next/S/run_plan.json": "1374ebcdeecac6d8f0145f87d04e00d2fe608058c404845eecfb00d56d3eecfb",
+  "work/catchup/next/S/runner.sh": "703daddb5106b0915443f7d52aa866be25ca96485ad0c621e4c9a214860cb58b",
+  "work/catchup/next/S/score_live.py": "72447bd4fb70b073ab04ad3f42bdf4fb197e265ac6cbe6a908a93696a7574070",
+  "work/catchup/next/S/panel_lib.py": "abf1fa0416f264ebcbdb061b89ab80beecc7b270904e02120896e3e4cd31291a",
+  "work/catchup/next/S/spec_live.json": "70b1df97834391ae13a44d108f4c4672aa56e4529e6c6d3f64cf3262b7e27256",
+  "work/catchup/next/S/build_report.py": "1d8eee930e4587f7fd6b52806f2773f38290d3ed1fcd7ec720e544b4ab4a533a",
+  "work/catchup/next/S/check_hashes.py": "60ec0f589f7558cf730e8e62f8d7e29a23b6e0a5f573254b3a84462bf73b774b",
+  "work/catchup/next/S/scored_final.json": "c2ef4948b73063d872c5a4332f663b274aa6167855cbfe7ed6451156a26893ac"
+ },
+ "session_M_machinery_reused": {
+  "work/acquire/score-M/run_plan.json": "d38df699393b946296cdc4ccc11c2641dfa4497403f2080e8e87a91c998bac63",
+  "work/acquire/score-M/runner.sh": "7f4b2c7c35e6ed375504dd8dbab00403b5ba2227c523070c2d8889e3c76fd0fb",
+  "work/acquire/score-M/job_record.py": "36976d506b8be922837062433b602707db4d6f04e1fc207b7274af1a8617bc14",
+  "work/acquire/score-M/verify_plan.py": "d6205d17c6020068acf17304afd40f978934db4596ce2af3e6a0185ef8cdd73a",
+  "work/acquire/score-M/verify_predictions.py": "8c13915c76242e998c186346c9528cc6c4f63d6b1a01b762d50f4e26956e1c41",
+  "work/acquire/score-M/check_hashes.py": "50975f19c9e050ad2517050fef02e07ac6bc1f0b01071c5ab40e2957acfe4687",
+  "work/acquire/score-M/score_all.sh": "ecd047ba5e1bc77b6a82d63d8d0b5cf219b2f3aa6324b2a2d531261695343056",
+  "work/acquire/score-M/score_M.py": "bdf1d25ca6c1d27181ee200442622e6aff08729e0d85c62578334229913a833e",
+  "work/acquire/score-M/panel_lib.py": "abf1fa0416f264ebcbdb061b89ab80beecc7b270904e02120896e3e4cd31291a",
+  "work/acquire/score-M/label_check_M.py": "dbcc244a8c34ada30ac7d660b36c95aa312d6ce022475bc14ac94514a7ea5d98",
+  "work/acquire/score-M/build_report_M.py": "3ec833c981246e2cde8da9dd6b3ceddf3b29cb2ab79eeb1a3d23ff254c53ef36",
+  "work/acquire/score-M/make_plan.py": "328343d7400ce7c9f2a1f58638eebe153d11466b23912a1874f69ac9999fd660"
+ },
+ "s28_machinery": {
+  "work/acquire/score-S28/check_hashes.py": "57a464d58f09473e3ad3bead7e238930293bc46ffb06b99fc733b2419c1b0745",
+  "work/acquire/score-S28/eval_api_check.py": "9ca62e7ce8fc9de9e562f44dacc40cad605d95f8116c9c3697b1025e882af3c8",
+  "work/acquire/score-S28/score_S28.py": "3e43d70256cedb68f53dab7bcf769709f2d14fd0eddcf7e853ff12a515eea4bb",
+  "work/acquire/score-S28/panel_lib.py": "abf1fa0416f264ebcbdb061b89ab80beecc7b270904e02120896e3e4cd31291a",
+  "work/acquire/score-S28/make_plan.py": "275523dac8b4b5d57be541f1c88713db21692705d6039a644fd0d4d8521d8732",
+  "work/acquire/score-S28/eval_registered/scripts/eval_mask_predictions.py": "2ed97232f2a8e3cadb7ff0c32de380a24ea732c039ce20a5bfb0bc0e2af955cb",
+  "note": "written and run before this plan: check_hashes.py (hash gate), eval_api_check.py (API identity), score_S28.py (scorer, validated on the stage-S live set), panel_lib.py (stage-S file, unchanged), make_plan.py (this plan). runner.sh, job_record.py, verify_plan.py, verify_predictions.py and score_all.sh are written in the run stage from the session-M files above with only the paths, plan hash, job ids and deadlines changed; label_check / report builders before truth is opened"
+ },
+ "environment": {
+  "cwd": "/home/user/kcbs-drm",
+  "nice": 5,
+  "PYTHONDONTWRITEBYTECODE": "1 (no writes outside score-S28; does not change any computation)",
+  "launch": "nohup setsid bash work/acquire/score-S28/runner.sh; polled with bash loops of timeout <= 590 s; no foreground command over 10 min"
+ },
+ "methods": {
+  "rule-prior": {
+   "script": "scripts/mask_method_rule_prior.py",
+   "coverage": "all 163 labelled groups",
+   "cmd": "nice -n 5 python3 scripts/mask_method_rule_prior.py --inputs work/s28new/s28-new.T1.inputs.npz --out work/acquire/score-S28/rule-prior/s28-new.T1.pred.npz",
+   "control": "nice -n 5 python3 scripts/mask_method_rule_prior.py --inputs work/s28new/s28-new.T1.inputs.npz --control wrong-group --out work/acquire/score-S28/rule-prior/s28-new.T1.wrong-group.pred.npz"
+  },
+  "params": {
+   "script": "scripts/mask_method_params.py",
+   "coverage": "all 163 labelled groups",
+   "cmd": "nice -n 5 python3 scripts/mask_method_params.py --inputs work/s28new/s28-new.T1.inputs.npz --jobs 2 --out work/acquire/score-S28/params/s28-new.T1.pred.npz --features work/acquire/score-S28/params/s28-new.T1.feat.npz",
+   "control": "nice -n 5 python3 scripts/mask_method_params.py --inputs work/s28new/s28-new.T1.inputs.npz --jobs 2 --groups 163 --seed 20261130 --control wrong-group --out work/acquire/score-S28/params/s28-new.T1.wrong-group.pred.npz"
+  },
+  "learned-disc": {
+   "script": "scripts/mask_method_learned_disc.py",
+   "model": "work/methods/learned-disc/model.npz",
+   "coverage": "all 163 labelled groups",
+   "cmd": "nice -n 5 python3 scripts/mask_method_learned_disc.py --inputs work/s28new/s28-new.T1.inputs.npz --jobs 2 --model work/methods/learned-disc/model.npz --features work/acquire/score-S28/learned-disc/s28-new.T1.feat.npz --out work/acquire/score-S28/learned-disc/s28-new.T1.pred.npz",
+   "variant": "full (frozen panel method), as session M ran it; 'all' sub-model for every s28-new capture; ctx variant not run",
+   "control": "nice -n 5 python3 scripts/mask_method_learned_disc.py --inputs work/s28new/s28-new.T1.inputs.npz --jobs 2 --model work/methods/learned-disc/model.npz --groups 163 --seed 20261130 --control wrong-group --features work/acquire/score-S28/learned-disc/s28-new.T1.wrong-group.feat.npz --out work/acquire/score-S28/learned-disc/s28-new.T1.wrong-group.pred.npz"
+  },
+  "acoustic": {
+   "script": "scripts/mask_method_acoustic.py",
+   "coverage": "all 163 labelled groups in 9 random-order chunks of 18-19 groups (subsamples.acoustic, chunks)",
+   "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/s28new/s28-new.T1.inputs.npz --jobs 2 --exclude work/acquire/score-S28/chunks/acoustic.main.cNN.exclude.txt --out work/acquire/score-S28/acoustic/s28-new.T1.cNN.pred.npz",
+   "chunking": "chunks in draw order (random); each group is solved independently (warm_up resets the decoder; neighbours come from the inputs), so chunked predictions equal a single run; chunk files are merged at scoring; a deadline cut leaves a random subsample",
+   "control": "--control wrong-key on the 40 groups of subsamples.wrong_key (2 chunks of 20)"
+  },
+  "ModePrior": {
+   "cmd": "nice -n 5 python3 scripts/eval_mask_predictions.py --truth work/s28new/s28-new.T1.truth.npz --inputs work/s28new/s28-new.T1.inputs.npz --write-baseline-predictions work/acquire/score-S28/modeprior --out work/acquire/score-S28/modeprior/s28-new.T1.baselines.metrics.json",
+   "when": "scoring stage only (the evaluator CLI needs --truth), after all method prediction files are hashed and the post-run hash check passed",
+   "note": "trained on the DEV captures in split.json; no s28-new capture is a training capture"
+  },
+  "uniform": {
+   "cmd": "same evaluator call (writes work/acquire/score-S28/modeprior/s28-new.T1.uniform.npz)"
+  },
+  "unchanged": "no method, model, weight, threshold or evaluator change; every command line is the session-M one with INPUTS/SPLIT/paths substituted, prefixed by nice -n 5, --jobs 2 everywhere as in session M and stage S; no re-run of a method on groups it already predicted"
+ },
+ "deviations_from_session_M": [
+  "one set (s28-new, class A) instead of pro-M-A / pro-M-B; reported per capture and per time session with the pooled total beside them (README scoring rules)",
+  "evaluator: the HEAD file is now the amendment-1 patched evaluator f207ff0e...c5 (session M used the pre-patch HEAD file 2ed97232...55cb); method-facing API identity and the stage-S live re-score are recorded above",
+  "acoustic covers ALL labelled groups (session M: fixed 150 + 50 subsample), in random-order chunks of 18-19 (session M: 10)",
+  "params and learned-disc wrong-group controls cover ALL labelled groups (--groups 163 --seed 20261130 selects every candidate, no draw); session M used 300 / 100-group subsamples",
+  "acoustic wrong-key on a fixed default_rng(20261131).choice(labelled rows, 40) draw (session M: 38 + 12 drawn from the acoustic lists)",
+  "timing: no job start after 2026-11-29T11:00:00Z unless now + 1.5 x est <= 2026-11-29T11:55:00Z; hard stop 2026-11-29T11:55:00Z (session M: 11:15Z / 12:05Z); jobs never started are resumed only after the sealed TEST report exists",
+  "capture-block bootstrap added beside the group bootstrap (declared below)",
+  "strata: 0x5x vs rest (inputs), gate score 16 vs 15 (provenance, scorer only), within 750 counters of a live-set-C capture vs rest (inputs + live-set-C inputs); per time session subsets",
+  "score_S28.py, check_hashes.py and eval_api_check.py were written, run and hashed BEFORE this plan (session M wrote its scorer after the plan commit)"
+ ],
+ "subsamples": {
+  "definition": "labelled rows = np.flatnonzero(inputs.target.any(1)) (== inputs.labelled), row order; a fresh np.random.default_rng(seed) per draw",
+  "acoustic": {
+   "seed": 20261129,
+   "n": 163,
+   "draw": "default_rng(20261129).choice(labelled rows, 163, replace=False) = a random order of all labelled groups",
+   "file": {
+    "path": "work/acquire/score-S28/lists/acoustic.groups.txt",
+    "n": 163,
+    "sha256": "f6e59d523328a2fd0b68621ad412f56e782bba2c1963d51201976c9193107530",
+    "order": "draw order = chunk order (random)"
+   },
+   "groups": [
+    "s28-f8min-s01:43860071",
+    "s28-kiwi-120034-6140-s01:43872182",
+    "s28-f8min-s01:43860109",
+    "s28-f8min-s01:43859881",
+    "s28-f8min-s01:43859852",
+    "s28-f8min-s01:43860131",
+    "s28-kiwi-120034-6140-s01:43872083",
+    "s28-kiwi-120034-6140-s01:43872150",
+    "s28-f8min-s01:43860081",
+    "s28-cs8-173139-s01:43288821",
+    "s28-f8min-s01:43860183",
+    "s28-f8min-s01:43860042",
+    "s28-f8min-s01:43860143",
+    "s28-f8min-s01:43860133",
+    "s28-f8min-s01:43860180",
+    "s28-f8min-s01:43860185",
+    "s28-kiwi-120034-6140-s01:43872194",
+    "s28-f8min-s01:43859825",
+    "s28-f8min-s01:43859979",
+    "s28-kiwi-120034-6140-s01:43872101",
+    "s28-kiwi-121122-3205-s01:43872726",
+    "s28-f8min-s01:43860102",
+    "s28-f8min-s01:43860153",
+    "s28-f8min-s01:43859931",
+    "s28-kiwi-120034-6140-s01:43872090",
+    "s28-f8min-s01:43859874",
+    "s28-kiwi-120034-6140-s01:43872099",
+    "s28-f8min-s01:43859985",
+    "s28-f8min-s01:43859872",
+    "s28-f8min-s01:43859960",
+    "s28-kiwi-120034-6140-s01:43872175",
+    "s28-f8min-s01:43860023",
+    "s28-f8min-s01:43859887",
+    "s28-f8min-s01:43860208",
+    "s28-kiwi-120034-6140-s01:43872051",
+    "s28-kiwi-120034-6140-s01:43872088",
+    "s28-f8min-s01:43860016",
+    "s28-f8min-s01:43860040",
+    "s28-f8min-s01:43859836",
+    "s28-f8min-s01:43860067",
+    "s28-f8min-s01:43860197",
+    "s28-f8min-s01:43860123",
+    "s28-f8min-s01:43859969",
+    "s28-kiwi-120034-6140-s01:43872106",
+    "s28-f8min-s01:43859958",
+    "s28-f8min-s01:43860037",
+    "s28-kiwi-120034-6140-s01:43872164",
+    "s28-f8min-s01:43860147",
+    "s28-kiwi-121122-3205-s01:43872740",
+    "s28-f8min-s01:43859867",
+    "s28-kiwi-120034-6140-s01:43872126",
+    "s28-f8min-s01:43859949",
+    "s28-kiwi-120034-6140-s01:43872208",
+    "s28-kiwi-120034-6140-s01:43872093",
+    "s28-f8min-s01:43860113",
+    "s28-f8min-s01:43860046",
+    "s28-f8min-s01:43860098",
+    "s28-kiwi-120034-6140-s01:43872153",
+    "s28-f8min-s01:43859939",
+    "s28-kiwi-120034-6140-s01:43872139",
+    "s28-f8min-s01:43860138",
+    "s28-f8min-s01:43860030",
+    "s28-f8min-s01:43860064",
+    "s28-kiwi-120034-6140-s01:43872130",
+    "s28-f8min-s01:43859898",
+    "s28-f8min-s01:43859870",
+    "s28-kiwi-120034-6140-s01:43872086",
+    "s28-kiwi-120034-6140-s01:43872157",
+    "s28-f8min-s01:43860160",
+    "s28-f8min-s01:43860085",
+    "s28-kiwi-120034-6140-s01:43872167",
+    "s28-kiwi-120034-6140-s01:43872108",
+    "s28-kiwi-121122-3205-s01:43872728",
+    "s28-kiwi-120034-6140-s01:43872185",
+    "s28-f8min-s01:43860212",
+    "s28-f8min-s01:43860048",
+    "s28-kiwi-120034-6140-s01:43872160",
+    "s28-kiwi-121122-3205-s01:43872737",
+    "s28-f8min-s01:43859972",
+    "s28-kiwi-120034-6140-s01:43872072",
+    "s28-f8min-s01:43859917",
+    "s28-kiwi-120034-6140-s01:43872058",
+    "s28-kiwi-120034-6140-s01:43872196",
+    "s28-f8min-s01:43860169",
+    "s28-f8min-s01:43860150",
+    "s28-kiwi-120034-6140-s01:43872075",
+    "s28-f8min-s01:43860140",
+    "s28-f8min-s01:43859839",
+    "s28-f8min-s01:43860091",
+    "s28-f8min-s01:43859995",
+    "s28-f8min-s01:43859946",
+    "s28-kiwi-120034-6140-s01:43872065",
+    "s28-f8min-s01:43859976",
+    "s28-kiwi-120034-6140-s01:43872055",
+    "s28-f8min-s01:43859912",
+    "s28-f8min-s01:43860136",
+    "s28-kiwi-121502-3205-10min-s01:43873269",
+    "s28-f8min-s01:43859877",
+    "s28-f8min-s01:43859914",
+    "s28-f8min-s01:43860120",
+    "s28-f8min-s01:43859819",
+    "s28-f8min-s01:43859924",
+    "s28-f8min-s01:43859822",
+    "s28-f8min-s01:43860033",
+    "s28-f8min-s01:43860156",
+    "s28-f8min-s01:43859829",
+    "s28-kiwi-120034-6140-s01:43872148",
+    "s28-f8min-s01:43860194",
+    "s28-f8min-s01:43860053",
+    "s28-kiwi-120034-6140-s01:43872110",
+    "s28-f8min-s01:43859894",
+    "s28-kiwi-120034-6140-s01:43872123",
+    "s28-f8min-s01:43860105",
+    "s28-kiwi-120034-6140-s01:43872201",
+    "s28-f8min-s01:43860074",
+    "s28-kiwi-120034-6140-s01:43872155",
+    "s28-f8min-s01:43859992",
+    "s28-f8min-s01:43860002",
+    "s28-f8min-s01:43860190",
+    "s28-kiwi-120034-6140-s01:43872192",
+    "s28-f8min-s01:43859921",
+    "s28-f8min-s01:43860205",
+    "s28-f8min-s01:43860078",
+    "s28-f8min-s01:43859854",
+    "s28-kiwi-120034-6140-s01:43872068",
+    "s28-f8min-s01:43860178",
+    "s28-f8min-s01:43859919",
+    "s28-f8min-s01:43860118",
+    "s28-kiwi-121122-3205-s01:43872721",
+    "s28-f8min-s01:43859928",
+    "s28-kiwi-120034-6140-s01:43872103",
+    "s28-f8min-s01:43859965",
+    "s28-f8min-s01:43859884",
+    "s28-kiwi-120034-6140-s01:43872189",
+    "s28-kiwi-120034-6140-s01:43872117",
+    "s28-f8min-s01:43860116",
+    "s28-kiwi-120034-6140-s01:43872205",
+    "s28-kiwi-120034-6140-s01:43872178",
+    "s28-kiwi-120034-6140-s01:43872173",
+    "s28-f8min-s01:43859999",
+    "s28-f8min-s01:43859956",
+    "s28-f8min-s01:43859903",
+    "s28-kiwi-120034-6140-s01:43872120",
+    "s28-kiwi-120034-6140-s01:43872212",
+    "s28-kiwi-120034-6140-s01:43872113",
+    "s28-f8min-s01:43860009",
+    "s28-f8min-s01:43859942",
+    "s28-f8min-s01:43860129",
+    "s28-kiwi-121502-3205-10min-s01:43873272",
+    "s28-kiwi-120034-6140-s01:43872061",
+    "s28-f8min-s01:43860026",
+    "s28-f8min-s01:43860095",
+    "s28-f8min-s01:43860215",
+    "s28-kiwi-121122-3205-s01:43872717",
+    "s28-f8min-s01:43859850",
+    "s28-f8min-s01:43859865",
+    "s28-f8min-s01:43859953",
+    "s28-f8min-s01:43860088",
+    "s28-kiwi-120034-6140-s01:43872079",
+    "s28-f8min-s01:43859857",
+    "s28-f8min-s01:43859890",
+    "s28-f8min-s01:43860187",
+    "s28-f8min-s01:43859832"
+   ],
+   "sha256_of_list": "f6e59d523328a2fd0b68621ad412f56e782bba2c1963d51201976c9193107530"
+  },
+  "wrong_group": {
+   "seed": 20261130,
+   "n": 163,
+   "file": {
+    "path": "work/acquire/score-S28/lists/wg.groups.txt",
+    "n": 163,
+    "sha256": "bcea63aa429daaf57b85aed66d1110a8e6b18af9dbbbffb75642504c24dbe17f",
+    "order": "row order (all labelled groups, as the methods select them)"
+   },
+   "groups": [
+    "s28-cs8-173139-s01:43288821",
+    "s28-f8min-s01:43859819",
+    "s28-f8min-s01:43859822",
+    "s28-f8min-s01:43859825",
+    "s28-f8min-s01:43859829",
+    "s28-f8min-s01:43859832",
+    "s28-f8min-s01:43859836",
+    "s28-f8min-s01:43859839",
+    "s28-f8min-s01:43859850",
+    "s28-f8min-s01:43859852",
+    "s28-f8min-s01:43859854",
+    "s28-f8min-s01:43859857",
+    "s28-f8min-s01:43859865",
+    "s28-f8min-s01:43859867",
+    "s28-f8min-s01:43859870",
+    "s28-f8min-s01:43859872",
+    "s28-f8min-s01:43859874",
+    "s28-f8min-s01:43859877",
+    "s28-f8min-s01:43859881",
+    "s28-f8min-s01:43859884",
+    "s28-f8min-s01:43859887",
+    "s28-f8min-s01:43859890",
+    "s28-f8min-s01:43859894",
+    "s28-f8min-s01:43859898",
+    "s28-f8min-s01:43859903",
+    "s28-f8min-s01:43859912",
+    "s28-f8min-s01:43859914",
+    "s28-f8min-s01:43859917",
+    "s28-f8min-s01:43859919",
+    "s28-f8min-s01:43859921",
+    "s28-f8min-s01:43859924",
+    "s28-f8min-s01:43859928",
+    "s28-f8min-s01:43859931",
+    "s28-f8min-s01:43859939",
+    "s28-f8min-s01:43859942",
+    "s28-f8min-s01:43859946",
+    "s28-f8min-s01:43859949",
+    "s28-f8min-s01:43859953",
+    "s28-f8min-s01:43859956",
+    "s28-f8min-s01:43859958",
+    "s28-f8min-s01:43859960",
+    "s28-f8min-s01:43859965",
+    "s28-f8min-s01:43859969",
+    "s28-f8min-s01:43859972",
+    "s28-f8min-s01:43859976",
+    "s28-f8min-s01:43859979",
+    "s28-f8min-s01:43859985",
+    "s28-f8min-s01:43859992",
+    "s28-f8min-s01:43859995",
+    "s28-f8min-s01:43859999",
+    "s28-f8min-s01:43860002",
+    "s28-f8min-s01:43860009",
+    "s28-f8min-s01:43860016",
+    "s28-f8min-s01:43860023",
+    "s28-f8min-s01:43860026",
+    "s28-f8min-s01:43860030",
+    "s28-f8min-s01:43860033",
+    "s28-f8min-s01:43860037",
+    "s28-f8min-s01:43860040",
+    "s28-f8min-s01:43860042",
+    "s28-f8min-s01:43860046",
+    "s28-f8min-s01:43860048",
+    "s28-f8min-s01:43860053",
+    "s28-f8min-s01:43860064",
+    "s28-f8min-s01:43860067",
+    "s28-f8min-s01:43860071",
+    "s28-f8min-s01:43860074",
+    "s28-f8min-s01:43860078",
+    "s28-f8min-s01:43860081",
+    "s28-f8min-s01:43860085",
+    "s28-f8min-s01:43860088",
+    "s28-f8min-s01:43860091",
+    "s28-f8min-s01:43860095",
+    "s28-f8min-s01:43860098",
+    "s28-f8min-s01:43860102",
+    "s28-f8min-s01:43860105",
+    "s28-f8min-s01:43860109",
+    "s28-f8min-s01:43860113",
+    "s28-f8min-s01:43860116",
+    "s28-f8min-s01:43860118",
+    "s28-f8min-s01:43860120",
+    "s28-f8min-s01:43860123",
+    "s28-f8min-s01:43860129",
+    "s28-f8min-s01:43860131",
+    "s28-f8min-s01:43860133",
+    "s28-f8min-s01:43860136",
+    "s28-f8min-s01:43860138",
+    "s28-f8min-s01:43860140",
+    "s28-f8min-s01:43860143",
+    "s28-f8min-s01:43860147",
+    "s28-f8min-s01:43860150",
+    "s28-f8min-s01:43860153",
+    "s28-f8min-s01:43860156",
+    "s28-f8min-s01:43860160",
+    "s28-f8min-s01:43860169",
+    "s28-f8min-s01:43860178",
+    "s28-f8min-s01:43860180",
+    "s28-f8min-s01:43860183",
+    "s28-f8min-s01:43860185",
+    "s28-f8min-s01:43860187",
+    "s28-f8min-s01:43860190",
+    "s28-f8min-s01:43860194",
+    "s28-f8min-s01:43860197",
+    "s28-f8min-s01:43860205",
+    "s28-f8min-s01:43860208",
+    "s28-f8min-s01:43860212",
+    "s28-f8min-s01:43860215",
+    "s28-kiwi-120034-6140-s01:43872051",
+    "s28-kiwi-120034-6140-s01:43872055",
+    "s28-kiwi-120034-6140-s01:43872058",
+    "s28-kiwi-120034-6140-s01:43872061",
+    "s28-kiwi-120034-6140-s01:43872065",
+    "s28-kiwi-120034-6140-s01:43872068",
+    "s28-kiwi-120034-6140-s01:43872072",
+    "s28-kiwi-120034-6140-s01:43872075",
+    "s28-kiwi-120034-6140-s01:43872079",
+    "s28-kiwi-120034-6140-s01:43872083",
+    "s28-kiwi-120034-6140-s01:43872086",
+    "s28-kiwi-120034-6140-s01:43872088",
+    "s28-kiwi-120034-6140-s01:43872090",
+    "s28-kiwi-120034-6140-s01:43872093",
+    "s28-kiwi-120034-6140-s01:43872099",
+    "s28-kiwi-120034-6140-s01:43872101",
+    "s28-kiwi-120034-6140-s01:43872103",
+    "s28-kiwi-120034-6140-s01:43872106",
+    "s28-kiwi-120034-6140-s01:43872108",
+    "s28-kiwi-120034-6140-s01:43872110",
+    "s28-kiwi-120034-6140-s01:43872113",
+    "s28-kiwi-120034-6140-s01:43872117",
+    "s28-kiwi-120034-6140-s01:43872120",
+    "s28-kiwi-120034-6140-s01:43872123",
+    "s28-kiwi-120034-6140-s01:43872126",
+    "s28-kiwi-120034-6140-s01:43872130",
+    "s28-kiwi-120034-6140-s01:43872139",
+    "s28-kiwi-120034-6140-s01:43872148",
+    "s28-kiwi-120034-6140-s01:43872150",
+    "s28-kiwi-120034-6140-s01:43872153",
+    "s28-kiwi-120034-6140-s01:43872155",
+    "s28-kiwi-120034-6140-s01:43872157",
+    "s28-kiwi-120034-6140-s01:43872160",
+    "s28-kiwi-120034-6140-s01:43872164",
+    "s28-kiwi-120034-6140-s01:43872167",
+    "s28-kiwi-120034-6140-s01:43872173",
+    "s28-kiwi-120034-6140-s01:43872175",
+    "s28-kiwi-120034-6140-s01:43872178",
+    "s28-kiwi-120034-6140-s01:43872182",
+    "s28-kiwi-120034-6140-s01:43872185",
+    "s28-kiwi-120034-6140-s01:43872189",
+    "s28-kiwi-120034-6140-s01:43872192",
+    "s28-kiwi-120034-6140-s01:43872194",
+    "s28-kiwi-120034-6140-s01:43872196",
+    "s28-kiwi-120034-6140-s01:43872201",
+    "s28-kiwi-120034-6140-s01:43872205",
+    "s28-kiwi-120034-6140-s01:43872208",
+    "s28-kiwi-120034-6140-s01:43872212",
+    "s28-kiwi-121122-3205-s01:43872717",
+    "s28-kiwi-121122-3205-s01:43872721",
+    "s28-kiwi-121122-3205-s01:43872726",
+    "s28-kiwi-121122-3205-s01:43872728",
+    "s28-kiwi-121122-3205-s01:43872737",
+    "s28-kiwi-121122-3205-s01:43872740",
+    "s28-kiwi-121502-3205-10min-s01:43873269",
+    "s28-kiwi-121502-3205-10min-s01:43873272"
+   ],
+   "sha256_of_list": "bcea63aa429daaf57b85aed66d1110a8e6b18af9dbbbffb75642504c24dbe17f",
+   "note": "all labelled groups; check_at_scoring: set(prediction groups) == this list, else the row is reported as deviating"
+  },
+  "wrong_key": {
+   "seed": 20261131,
+   "n": 40,
+   "draw": "default_rng(20261131).choice(labelled rows, 40, replace=False), draw order",
+   "file": {
+    "path": "work/acquire/score-S28/lists/wk.groups.txt",
+    "n": 40,
+    "sha256": "1924b0c60ae9580b86ab927f0a7c11f562d5a8ebbea636c41899f3a0ae75cb7d",
+    "order": "draw order"
+   },
+   "groups": [
+    "s28-kiwi-120034-6140-s01:43872173",
+    "s28-kiwi-120034-6140-s01:43872108",
+    "s28-kiwi-120034-6140-s01:43872139",
+    "s28-f8min-s01:43860138",
+    "s28-f8min-s01:43860178",
+    "s28-f8min-s01:43859852",
+    "s28-f8min-s01:43859887",
+    "s28-kiwi-120034-6140-s01:43872148",
+    "s28-f8min-s01:43859979",
+    "s28-f8min-s01:43859872",
+    "s28-kiwi-120034-6140-s01:43872075",
+    "s28-kiwi-120034-6140-s01:43872058",
+    "s28-f8min-s01:43860208",
+    "s28-f8min-s01:43860212",
+    "s28-kiwi-120034-6140-s01:43872157",
+    "s28-kiwi-120034-6140-s01:43872088",
+    "s28-f8min-s01:43860102",
+    "s28-kiwi-120034-6140-s01:43872099",
+    "s28-f8min-s01:43859921",
+    "s28-f8min-s01:43859992",
+    "s28-f8min-s01:43860150",
+    "s28-kiwi-120034-6140-s01:43872123",
+    "s28-f8min-s01:43859819",
+    "s28-f8min-s01:43860023",
+    "s28-f8min-s01:43860180",
+    "s28-f8min-s01:43860088",
+    "s28-f8min-s01:43860085",
+    "s28-kiwi-121502-3205-10min-s01:43873272",
+    "s28-f8min-s01:43860187",
+    "s28-kiwi-121122-3205-s01:43872737",
+    "s28-kiwi-120034-6140-s01:43872182",
+    "s28-f8min-s01:43860153",
+    "s28-f8min-s01:43859999",
+    "s28-f8min-s01:43859870",
+    "s28-f8min-s01:43860109",
+    "s28-kiwi-120034-6140-s01:43872093",
+    "s28-f8min-s01:43859969",
+    "s28-f8min-s01:43860185",
+    "s28-f8min-s01:43859939",
+    "s28-f8min-s01:43860048"
+   ],
+   "sha256_of_list": "1924b0c60ae9580b86ab927f0a7c11f562d5a8ebbea636c41899f3a0ae75cb7d"
+  },
+  "learned_disc_self_donor": {
+   "single_group_captures": [
+    "s28-cs8-173139-s01"
+   ],
+   "groups_in_set": [
+    "s28-cs8-173139-s01:43288821"
+   ],
+   "rule": "learned-disc donor_groups returns the group itself in a capture with a single labelled group; such a group is not a control: it is reported separately and left out of the R4 reading for wg:learned-disc (subset wg-sub-ld)"
+  }
+ },
+ "chunks": {
+  "acoustic.main.c01": {
+   "kind": "main",
+   "groups": {
+    "path": "work/acquire/score-S28/chunks/acoustic.main.c01.groups.txt",
+    "n": 19,
+    "sha256": "53ee05f7a708da484d8b645834cdd0b4f47e62066a36c8a139113f4ec89cea55"
+   },
+   "exclude": {
+    "path": "work/acquire/score-S28/chunks/acoustic.main.c01.exclude.txt",
+    "n": 144,
+    "sha256": "9d2e597cdd5df3efc469595c53f1283d6d34b5d01e464251dd2f51562d703fc2"
+   }
+  },
+  "acoustic.main.c02": {
+   "kind": "main",
+   "groups": {
+    "path": "work/acquire/score-S28/chunks/acoustic.main.c02.groups.txt",
+    "n": 18,
+    "sha256": "c8d9272d6f0bf6dcbe78a7f74a9924c18a579b87ed81081a04e488146a307810"
+   },
+   "exclude": {
+    "path": "work/acquire/score-S28/chunks/acoustic.main.c02.exclude.txt",
+    "n": 145,
+    "sha256": "169f05f80e71bafbd6d8abea394f15f4982baf5af65eea1aa32e6742c7afbd55"
+   }
+  },
+  "acoustic.main.c03": {
+   "kind": "main",
+   "groups": {
+    "path": "work/acquire/score-S28/chunks/acoustic.main.c03.groups.txt",
+    "n": 18,
+    "sha256": "1dadb0669bccc84a7bba207e86e42796d1044f3cf2bc0612f5a96dd367822e4a"
+   },
+   "exclude": {
+    "path": "work/acquire/score-S28/chunks/acoustic.main.c03.exclude.txt",
+    "n": 145,
+    "sha256": "84145d4465d066e8ae7ef153ec502cebde43bfda130269a4e5b9dff417f44776"
+   }
+  },
+  "acoustic.main.c04": {
+   "kind": "main",
+   "groups": {
+    "path": "work/acquire/score-S28/chunks/acoustic.main.c04.groups.txt",
+    "n": 18,
+    "sha256": "3a3f243ba9b44277d531bb3057ca9f938a5d72ffeeca6d933e774774cc14397e"
+   },
+   "exclude": {
+    "path": "work/acquire/score-S28/chunks/acoustic.main.c04.exclude.txt",
+    "n": 145,
+    "sha256": "f25762698307907d56090bdc9cb11ba047b82462ea1f99d38aa059edb5be6119"
+   }
+  },
+  "acoustic.main.c05": {
+   "kind": "main",
+   "groups": {
+    "path": "work/acquire/score-S28/chunks/acoustic.main.c05.groups.txt",
+    "n": 18,
+    "sha256": "b2630da784d0a877015589a9ddf4c92bf34a7f6c6687319cfff8a3a855897067"
+   },
+   "exclude": {
+    "path": "work/acquire/score-S28/chunks/acoustic.main.c05.exclude.txt",
+    "n": 145,
+    "sha256": "7f9fa0916e9f3b7682dcd75e39b2e257973cfd0be6a26f01ee8842c3f264232e"
+   }
+  },
+  "acoustic.main.c06": {
+   "kind": "main",
+   "groups": {
+    "path": "work/acquire/score-S28/chunks/acoustic.main.c06.groups.txt",
+    "n": 18,
+    "sha256": "337019fa2ecf865d172fb50ca7410623bc74ac1fc8290c41f52bdc8f9d10201f"
+   },
+   "exclude": {
+    "path": "work/acquire/score-S28/chunks/acoustic.main.c06.exclude.txt",
+    "n": 145,
+    "sha256": "6685386b9413771c1517854ca0d261d7d0058e49eb42ef765c4f747df9b97e33"
+   }
+  },
+  "acoustic.main.c07": {
+   "kind": "main",
+   "groups": {
+    "path": "work/acquire/score-S28/chunks/acoustic.main.c07.groups.txt",
+    "n": 18,
+    "sha256": "44bc7795315b2ccbdab0de2e8da1ed42fb741ce4494b210e760d9180d7e1d36e"
+   },
+   "exclude": {
+    "path": "work/acquire/score-S28/chunks/acoustic.main.c07.exclude.txt",
+    "n": 145,
+    "sha256": "ab9c1ecc3a0ae53e7bf38bcb733b9379ba0c760cdcbb5520d2fc539cf91b04a6"
+   }
+  },
+  "acoustic.main.c08": {
+   "kind": "main",
+   "groups": {
+    "path": "work/acquire/score-S28/chunks/acoustic.main.c08.groups.txt",
+    "n": 18,
+    "sha256": "38a8f177697f47ddc813a0154f458c1a8a57a2738b895a69b0a058b2dff811a6"
+   },
+   "exclude": {
+    "path": "work/acquire/score-S28/chunks/acoustic.main.c08.exclude.txt",
+    "n": 145,
+    "sha256": "a031b1d275be17664414912b3dff87521dde45f16ebd6fd634de40fde6e59d4a"
+   }
+  },
+  "acoustic.main.c09": {
+   "kind": "main",
+   "groups": {
+    "path": "work/acquire/score-S28/chunks/acoustic.main.c09.groups.txt",
+    "n": 18,
+    "sha256": "d694a715f158d7eb9c9ae18b6ecee829f98aa295163a7c2aa3eb01248e037318"
+   },
+   "exclude": {
+    "path": "work/acquire/score-S28/chunks/acoustic.main.c09.exclude.txt",
+    "n": 145,
+    "sha256": "8629fc0c1d273fbf6b438266c0713b6fa8be01280f5c0400b40566749444a0a4"
+   }
+  },
+  "acoustic.wk.c01": {
+   "kind": "wk",
+   "groups": {
+    "path": "work/acquire/score-S28/chunks/acoustic.wk.c01.groups.txt",
+    "n": 20,
+    "sha256": "4866b4d8da3975ad6287c645427f10138183e9be3703b3d10621b5131b6c82b5"
+   },
+   "exclude": {
+    "path": "work/acquire/score-S28/chunks/acoustic.wk.c01.exclude.txt",
+    "n": 143,
+    "sha256": "893f76206fed7296ee4aafab7a36b7557b8d4d79f37c2de050a0059be97a598a"
+   }
+  },
+  "acoustic.wk.c02": {
+   "kind": "wk",
+   "groups": {
+    "path": "work/acquire/score-S28/chunks/acoustic.wk.c02.groups.txt",
+    "n": 20,
+    "sha256": "afc5fd9791a1b70a592d8d09979f1607a82e309696b406edbe3f59832ea2a535"
+   },
+   "exclude": {
+    "path": "work/acquire/score-S28/chunks/acoustic.wk.c02.exclude.txt",
+    "n": 143,
+    "sha256": "d53d798a2cbc8ac7ee997b1bc0a1fe6a8be8b3283b05f015487036800408ba29"
+   }
+  }
+ },
+ "controls": {
+  "builtin": "rule-prior wrong-group, params wrong-group and learned-disc wrong-group on all labelled groups; acoustic wrong-key on the wk list",
+  "derangement": {
+   "rule": "stage-S derange(): within each capture (sorted), single-cycle derangement of the labelled groups by np.random.default_rng(20261128).permutation; captures with one group are skipped (their items carry no prediction: missing = uniform, never called)",
+   "rows": "derange:ModePrior, derange:rule-prior, derange:params, derange:learned-disc (universe: all labelled groups) and derange:acoustic (universe: the acoustic groups with predictions)",
+   "donor_maps": {
+    "full": {
+     "path": "work/acquire/score-S28/derange/donor.full.json",
+     "sha256": "863b8fba5d73c701935749d82d7c5eb650cdd097f95260e22c8002c82025f3a1",
+     "deranged": 162,
+     "skipped": [
+      "s28-cs8-173139-s01:43288821"
+     ]
+    },
+    "acoustic": {
+     "path": "work/acquire/score-S28/derange/donor.acoustic.json",
+     "sha256": "863b8fba5d73c701935749d82d7c5eb650cdd097f95260e22c8002c82025f3a1",
+     "deranged": 162,
+     "skipped": [
+      "s28-cs8-173139-s01:43288821"
+     ],
+     "note": "universe = the acoustic groups with predictions; equals donor.full when all 163 are predicted; recomputed on the completed chunks if a deadline cut them"
+    }
+   },
+   "check_at_scoring": "truth target.any(1), capture and group_id arrays must equal the inputs ones used here; donor maps are recomputed by the scorer and must equal these files (acoustic: recomputed on its completed groups if a deadline cut it)"
+  }
+ },
+ "schedule": {
+  "workers": 3,
+  "max_method_processes": 3,
+  "decoder_jobs_per_method_process": 2,
+  "nice": 5,
+  "cores": 4,
+  "queue_rule": "one global ordered queue served by 3 workers (at most 3 method processes); each worker claims the next unclaimed job (atomic mkdir claim in work/acquire/score-S28/claims/); priority 1 (main rows) is entirely before priority 2 (controls)",
+  "queue": [
+   "rule-prior.main",
+   "params.main",
+   "learned-disc.main",
+   "acoustic.main.c01",
+   "acoustic.main.c02",
+   "acoustic.main.c03",
+   "acoustic.main.c04",
+   "acoustic.main.c05",
+   "acoustic.main.c06",
+   "acoustic.main.c07",
+   "acoustic.main.c08",
+   "acoustic.main.c09",
+   "rule-prior.wg",
+   "params.wg",
+   "learned-disc.wg",
+   "acoustic.wk.c01",
+   "acoustic.wk.c02"
+  ],
+  "jobs": [
+   {
+    "id": "rule-prior.main",
+    "priority": 1,
+    "method": "rule-prior",
+    "set": "s28-new",
+    "kind": "main",
+    "groups": 163,
+    "est_s_session_M_rate": 30,
+    "cmd": "nice -n 5 python3 scripts/mask_method_rule_prior.py --inputs work/s28new/s28-new.T1.inputs.npz --out work/acquire/score-S28/rule-prior/s28-new.T1.pred.npz",
+    "outputs": [
+     "work/acquire/score-S28/rule-prior/s28-new.T1.pred.npz"
+    ],
+    "expect_groups": "labelled",
+    "note": "est = 30 s floor (session M measured 6-37 s per run)"
+   },
+   {
+    "id": "params.main",
+    "priority": 1,
+    "method": "params",
+    "set": "s28-new",
+    "kind": "main",
+    "groups": 163,
+    "est_s_session_M_rate": 1754,
+    "cmd": "nice -n 5 python3 scripts/mask_method_params.py --inputs work/s28new/s28-new.T1.inputs.npz --jobs 2 --out work/acquire/score-S28/params/s28-new.T1.pred.npz --features work/acquire/score-S28/params/s28-new.T1.feat.npz",
+    "outputs": [
+     "work/acquire/score-S28/params/s28-new.T1.pred.npz",
+     "work/acquire/score-S28/params/s28-new.T1.feat.npz"
+    ],
+    "expect_groups": "labelled",
+    "note": "single process over all labelled groups, exactly as session M / stage S (no --exclude/--groups)"
+   },
+   {
+    "id": "learned-disc.main",
+    "priority": 1,
+    "method": "learned-disc",
+    "set": "s28-new",
+    "kind": "main",
+    "groups": 163,
+    "est_s_session_M_rate": 1206,
+    "cmd": "nice -n 5 python3 scripts/mask_method_learned_disc.py --inputs work/s28new/s28-new.T1.inputs.npz --jobs 2 --model work/methods/learned-disc/model.npz --features work/acquire/score-S28/learned-disc/s28-new.T1.feat.npz --out work/acquire/score-S28/learned-disc/s28-new.T1.pred.npz",
+    "outputs": [
+     "work/acquire/score-S28/learned-disc/s28-new.T1.pred.npz",
+     "work/acquire/score-S28/learned-disc/s28-new.T1.feat.npz"
+    ],
+    "expect_groups": "labelled",
+    "note": "full variant; model.npz = models/full_final.npz; no s28-new capture is a training unit, so apply_model uses the 'all' sub-model, as in session M and stage S"
+   },
+   {
+    "id": "acoustic.main.c01",
+    "priority": 1,
+    "method": "acoustic",
+    "set": "s28-new",
+    "kind": "main",
+    "groups": 19,
+    "est_s_session_M_rate": 642,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/s28new/s28-new.T1.inputs.npz --jobs 2 --exclude work/acquire/score-S28/chunks/acoustic.main.c01.exclude.txt --out work/acquire/score-S28/acoustic/s28-new.T1.c01.pred.npz",
+    "outputs": [
+     "work/acquire/score-S28/acoustic/s28-new.T1.c01.pred.npz"
+    ],
+    "expect_groups": "chunk groups file",
+    "note": ""
+   },
+   {
+    "id": "acoustic.main.c02",
+    "priority": 1,
+    "method": "acoustic",
+    "set": "s28-new",
+    "kind": "main",
+    "groups": 18,
+    "est_s_session_M_rate": 608,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/s28new/s28-new.T1.inputs.npz --jobs 2 --exclude work/acquire/score-S28/chunks/acoustic.main.c02.exclude.txt --out work/acquire/score-S28/acoustic/s28-new.T1.c02.pred.npz",
+    "outputs": [
+     "work/acquire/score-S28/acoustic/s28-new.T1.c02.pred.npz"
+    ],
+    "expect_groups": "chunk groups file",
+    "note": ""
+   },
+   {
+    "id": "acoustic.main.c03",
+    "priority": 1,
+    "method": "acoustic",
+    "set": "s28-new",
+    "kind": "main",
+    "groups": 18,
+    "est_s_session_M_rate": 608,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/s28new/s28-new.T1.inputs.npz --jobs 2 --exclude work/acquire/score-S28/chunks/acoustic.main.c03.exclude.txt --out work/acquire/score-S28/acoustic/s28-new.T1.c03.pred.npz",
+    "outputs": [
+     "work/acquire/score-S28/acoustic/s28-new.T1.c03.pred.npz"
+    ],
+    "expect_groups": "chunk groups file",
+    "note": ""
+   },
+   {
+    "id": "acoustic.main.c04",
+    "priority": 1,
+    "method": "acoustic",
+    "set": "s28-new",
+    "kind": "main",
+    "groups": 18,
+    "est_s_session_M_rate": 608,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/s28new/s28-new.T1.inputs.npz --jobs 2 --exclude work/acquire/score-S28/chunks/acoustic.main.c04.exclude.txt --out work/acquire/score-S28/acoustic/s28-new.T1.c04.pred.npz",
+    "outputs": [
+     "work/acquire/score-S28/acoustic/s28-new.T1.c04.pred.npz"
+    ],
+    "expect_groups": "chunk groups file",
+    "note": ""
+   },
+   {
+    "id": "acoustic.main.c05",
+    "priority": 1,
+    "method": "acoustic",
+    "set": "s28-new",
+    "kind": "main",
+    "groups": 18,
+    "est_s_session_M_rate": 608,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/s28new/s28-new.T1.inputs.npz --jobs 2 --exclude work/acquire/score-S28/chunks/acoustic.main.c05.exclude.txt --out work/acquire/score-S28/acoustic/s28-new.T1.c05.pred.npz",
+    "outputs": [
+     "work/acquire/score-S28/acoustic/s28-new.T1.c05.pred.npz"
+    ],
+    "expect_groups": "chunk groups file",
+    "note": ""
+   },
+   {
+    "id": "acoustic.main.c06",
+    "priority": 1,
+    "method": "acoustic",
+    "set": "s28-new",
+    "kind": "main",
+    "groups": 18,
+    "est_s_session_M_rate": 608,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/s28new/s28-new.T1.inputs.npz --jobs 2 --exclude work/acquire/score-S28/chunks/acoustic.main.c06.exclude.txt --out work/acquire/score-S28/acoustic/s28-new.T1.c06.pred.npz",
+    "outputs": [
+     "work/acquire/score-S28/acoustic/s28-new.T1.c06.pred.npz"
+    ],
+    "expect_groups": "chunk groups file",
+    "note": ""
+   },
+   {
+    "id": "acoustic.main.c07",
+    "priority": 1,
+    "method": "acoustic",
+    "set": "s28-new",
+    "kind": "main",
+    "groups": 18,
+    "est_s_session_M_rate": 608,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/s28new/s28-new.T1.inputs.npz --jobs 2 --exclude work/acquire/score-S28/chunks/acoustic.main.c07.exclude.txt --out work/acquire/score-S28/acoustic/s28-new.T1.c07.pred.npz",
+    "outputs": [
+     "work/acquire/score-S28/acoustic/s28-new.T1.c07.pred.npz"
+    ],
+    "expect_groups": "chunk groups file",
+    "note": ""
+   },
+   {
+    "id": "acoustic.main.c08",
+    "priority": 1,
+    "method": "acoustic",
+    "set": "s28-new",
+    "kind": "main",
+    "groups": 18,
+    "est_s_session_M_rate": 608,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/s28new/s28-new.T1.inputs.npz --jobs 2 --exclude work/acquire/score-S28/chunks/acoustic.main.c08.exclude.txt --out work/acquire/score-S28/acoustic/s28-new.T1.c08.pred.npz",
+    "outputs": [
+     "work/acquire/score-S28/acoustic/s28-new.T1.c08.pred.npz"
+    ],
+    "expect_groups": "chunk groups file",
+    "note": ""
+   },
+   {
+    "id": "acoustic.main.c09",
+    "priority": 1,
+    "method": "acoustic",
+    "set": "s28-new",
+    "kind": "main",
+    "groups": 18,
+    "est_s_session_M_rate": 608,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/s28new/s28-new.T1.inputs.npz --jobs 2 --exclude work/acquire/score-S28/chunks/acoustic.main.c09.exclude.txt --out work/acquire/score-S28/acoustic/s28-new.T1.c09.pred.npz",
+    "outputs": [
+     "work/acquire/score-S28/acoustic/s28-new.T1.c09.pred.npz"
+    ],
+    "expect_groups": "chunk groups file",
+    "note": ""
+   },
+   {
+    "id": "rule-prior.wg",
+    "priority": 2,
+    "method": "rule-prior",
+    "set": "s28-new",
+    "kind": "control-builtin",
+    "groups": 163,
+    "est_s_session_M_rate": 30,
+    "cmd": "nice -n 5 python3 scripts/mask_method_rule_prior.py --inputs work/s28new/s28-new.T1.inputs.npz --control wrong-group --out work/acquire/score-S28/rule-prior/s28-new.T1.wrong-group.pred.npz",
+    "outputs": [
+     "work/acquire/score-S28/rule-prior/s28-new.T1.wrong-group.pred.npz"
+    ],
+    "expect_groups": "labelled",
+    "note": "all labelled groups; donor = frames/present/known/counters/run_id of the row N//2 = 290 away over all 580 rows (built-in; the donor row may be an unlabelled context group)"
+   },
+   {
+    "id": "params.wg",
+    "priority": 2,
+    "method": "params",
+    "set": "s28-new",
+    "kind": "control-builtin",
+    "groups": 163,
+    "est_s_session_M_rate": 1907,
+    "cmd": "nice -n 5 python3 scripts/mask_method_params.py --inputs work/s28new/s28-new.T1.inputs.npz --jobs 2 --groups 163 --seed 20261130 --control wrong-group --out work/acquire/score-S28/params/s28-new.T1.wrong-group.pred.npz",
+    "outputs": [
+     "work/acquire/score-S28/params/s28-new.T1.wrong-group.pred.npz"
+    ],
+    "expect_groups": "labelled",
+    "note": "--groups 163 = all labelled groups, so select_groups returns every candidate without a draw (session-M flag form kept); donor = the group half the selected list away ((i + 163//2) mod 163, built-in; may cross captures)"
+   },
+   {
+    "id": "learned-disc.wg",
+    "priority": 2,
+    "method": "learned-disc",
+    "set": "s28-new",
+    "kind": "control-builtin",
+    "groups": 163,
+    "est_s_session_M_rate": 1553,
+    "cmd": "nice -n 5 python3 scripts/mask_method_learned_disc.py --inputs work/s28new/s28-new.T1.inputs.npz --jobs 2 --model work/methods/learned-disc/model.npz --groups 163 --seed 20261130 --control wrong-group --features work/acquire/score-S28/learned-disc/s28-new.T1.wrong-group.feat.npz --out work/acquire/score-S28/learned-disc/s28-new.T1.wrong-group.pred.npz",
+    "outputs": [
+     "work/acquire/score-S28/learned-disc/s28-new.T1.wrong-group.pred.npz",
+     "work/acquire/score-S28/learned-disc/s28-new.T1.wrong-group.feat.npz"
+    ],
+    "expect_groups": "labelled",
+    "note": "--groups 163 = all labelled groups (no draw); donor = same-capture group half the capture list away (built-in); the single labelled group of a one-group capture is its own donor (see subsamples.learned_disc_self_donor)"
+   },
+   {
+    "id": "acoustic.wk.c01",
+    "priority": 2,
+    "method": "acoustic",
+    "set": "s28-new",
+    "kind": "control-builtin",
+    "groups": 20,
+    "est_s_session_M_rate": 655,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/s28new/s28-new.T1.inputs.npz --jobs 2 --control wrong-key --exclude work/acquire/score-S28/chunks/acoustic.wk.c01.exclude.txt --out work/acquire/score-S28/acoustic/s28-new.T1.wrong-key.c01.pred.npz",
+    "outputs": [
+     "work/acquire/score-S28/acoustic/s28-new.T1.wrong-key.c01.pred.npz"
+    ],
+    "expect_groups": "chunk groups file",
+    "note": "donor = np.roll over ALL target groups, computed before --exclude (built-in)"
+   },
+   {
+    "id": "acoustic.wk.c02",
+    "priority": 2,
+    "method": "acoustic",
+    "set": "s28-new",
+    "kind": "control-builtin",
+    "groups": 20,
+    "est_s_session_M_rate": 655,
+    "cmd": "nice -n 5 python3 scripts/mask_method_acoustic.py --inputs work/s28new/s28-new.T1.inputs.npz --jobs 2 --control wrong-key --exclude work/acquire/score-S28/chunks/acoustic.wk.c02.exclude.txt --out work/acquire/score-S28/acoustic/s28-new.T1.wrong-key.c02.pred.npz",
+    "outputs": [
+     "work/acquire/score-S28/acoustic/s28-new.T1.wrong-key.c02.pred.npz"
+    ],
+    "expect_groups": "chunk groups file",
+    "note": "donor = np.roll over ALL target groups, computed before --exclude (built-in)"
+   }
+  ],
+  "measured_session_M_rates": {
+   "source": "work/acquire/score-M/logs/runner.log (END lines; 3 concurrent method processes on 4 cores)",
+   "sha256": "3adecf936218b38c5e5d088d8ad04f6f04fffe0b7f1251841b01226b6d270acd",
+   "per_method_kind": {
+    "rule-prior|main": {
+     "seconds": 43,
+     "groups": 1817,
+     "jobs": 2,
+     "s_per_group": 0.024
+    },
+    "params|main": {
+     "seconds": 19552,
+     "groups": 1817,
+     "jobs": 2,
+     "s_per_group": 10.761
+    },
+    "learned-disc|main": {
+     "seconds": 13443,
+     "groups": 1817,
+     "jobs": 2,
+     "s_per_group": 7.398
+    },
+    "acoustic|main": {
+     "seconds": 6760,
+     "groups": 200,
+     "jobs": 20,
+     "s_per_group": 33.8
+    },
+    "rule-prior|control-builtin": {
+     "seconds": 40,
+     "groups": 1817,
+     "jobs": 2,
+     "s_per_group": 0.022
+    },
+    "learned-disc|control-builtin": {
+     "seconds": 3811,
+     "groups": 400,
+     "jobs": 2,
+     "s_per_group": 9.527
+    },
+    "params|control-builtin": {
+     "seconds": 4680,
+     "groups": 400,
+     "jobs": 2,
+     "s_per_group": 11.7
+    },
+    "acoustic|control-builtin": {
+     "seconds": 1637,
+     "groups": 50,
+     "jobs": 6,
+     "s_per_group": 32.74
+    }
+   }
+  },
+  "estimate_note": "est_s_session_M_rate = groups x the session-M measured s/group of that method and kind (rule-prior: 30 s floor). Those rates already include 3-process contention; f = 1.5 is the safety projection.",
+  "projection": [
+   {
+    "contention_factor": 1.0,
+    "makespan_h": 1.26,
+    "projected_end": "2026-11-29T08:42:23Z"
+   },
+   {
+    "contention_factor": 1.5,
+    "makespan_h": 1.88,
+    "projected_end": "2026-11-29T09:20:04Z"
+   }
+  ],
+  "projection_jobs_f1.5": [
+   {
+    "job": "rule-prior.main",
+    "worker": 1,
+    "start": "07:27Z",
+    "end": "07:27Z"
+   },
+   {
+    "job": "params.main",
+    "worker": 2,
+    "start": "07:27Z",
+    "end": "08:10Z"
+   },
+   {
+    "job": "learned-disc.main",
+    "worker": 3,
+    "start": "07:27Z",
+    "end": "07:57Z"
+   },
+   {
+    "job": "acoustic.main.c01",
+    "worker": 1,
+    "start": "07:27Z",
+    "end": "07:43Z"
+   },
+   {
+    "job": "acoustic.main.c02",
+    "worker": 1,
+    "start": "07:43Z",
+    "end": "07:59Z"
+   },
+   {
+    "job": "acoustic.main.c03",
+    "worker": 3,
+    "start": "07:57Z",
+    "end": "08:12Z"
+   },
+   {
+    "job": "acoustic.main.c04",
+    "worker": 1,
+    "start": "07:59Z",
+    "end": "08:14Z"
+   },
+   {
+    "job": "acoustic.main.c05",
+    "worker": 2,
+    "start": "08:10Z",
+    "end": "08:26Z"
+   },
+   {
+    "job": "acoustic.main.c06",
+    "worker": 3,
+    "start": "08:12Z",
+    "end": "08:27Z"
+   },
+   {
+    "job": "acoustic.main.c07",
+    "worker": 1,
+    "start": "08:14Z",
+    "end": "08:29Z"
+   },
+   {
+    "job": "acoustic.main.c08",
+    "worker": 2,
+    "start": "08:26Z",
+    "end": "08:41Z"
+   },
+   {
+    "job": "acoustic.main.c09",
+    "worker": 3,
+    "start": "08:27Z",
+    "end": "08:42Z"
+   },
+   {
+    "job": "rule-prior.wg",
+    "worker": 1,
+    "start": "08:29Z",
+    "end": "08:30Z"
+   },
+   {
+    "job": "params.wg",
+    "worker": 1,
+    "start": "08:30Z",
+    "end": "09:17Z"
+   },
+   {
+    "job": "learned-disc.wg",
+    "worker": 2,
+    "start": "08:41Z",
+    "end": "09:20Z"
+   },
+   {
+    "job": "acoustic.wk.c01",
+    "worker": 3,
+    "start": "08:42Z",
+    "end": "08:59Z"
+   },
+   {
+    "job": "acoustic.wk.c02",
+    "worker": 3,
+    "start": "08:59Z",
+    "end": "09:15Z"
+   }
+  ],
+  "timing_rule_verbatim": "CPU: 4 cores, at most 3 method processes, nice -n 5. TIMING IS BINDING: the IQ recording needs the CPU from 12:10Z and the sealed TEST run starts at 13:22Z. No job may start after 11:00Z unless now + 1.5 x estimate <= 11:55Z; any method process still running at 11:55Z is terminated (outputs missing = abstention). Jobs that never started are resumed only after the sealed TEST report exists (record this rule in the plan; do not resume them in this workflow).",
+  "last_unconditional_start": "2026-11-29T11:00:00Z",
+  "hard_stop": "2026-11-29T11:55:00Z",
+  "start_rule": "a job starts only if now + 1.5 x est_s_session_M_rate <= 2026-11-29T11:55:00Z; otherwise it is logged SKIP(deadline) and never started in this workflow. This implies the verbatim rule (no start after 2026-11-29T11:00:00Z unless now + 1.5 x estimate <= 2026-11-29T11:55:00Z) and, conservatively, also refuses before 2026-11-29T11:00:00Z a start that is projected to run past the hard stop.",
+  "hard_stop_rule": "any method process still running at 2026-11-29T11:55:00Z is terminated (process group SIGTERM, SIGKILL after 30 s) so the CPU is free for the 12:10Z IQ recording; a job without its output file is reported as not run (its items missing = abstention, never called)",
+  "deadline_cut_rule": "an incomplete acoustic chunk set is scored on its completed chunks (a random subsample by construction) with the rest missing, and on acoustic-sub against every method on the same items",
+  "resume_rule": "a job is complete when all its output files exist and its prediction file loads with the expected groups; complete jobs are never re-run. A job that ended without writing its prediction file before the hard stop (no prediction was ever written or seen) may be restarted once if the start rule allows. Jobs that never started (SKIP(deadline) or never reached) are resumed ONLY after the sealed TEST report exists (the sealed TEST run starts 13:22Z) - never in this workflow - with the same commands; their results are an addendum and never change the report written in this workflow. No method is re-run on groups it already predicted.",
+  "runner": "work/acquire/score-S28/runner.sh (run stage; from work/acquire/score-M/runner.sh) executes exactly schedule.queue with jobs[].cmd; it refuses to start unless check_hashes.py exits 0 and sha256(run_plan.json) equals run_plan.sha256 and the committed copy examples/nov28/release-sample-set/score/run_plan.json; it logs its own sha256; method processes are given only work/s28new/s28-new.T1.inputs.npz",
+  "logging": "work/acquire/score-S28/logs/runner.log (START/END/rc/seconds; plan sha256 at start); prediction sha256 recorded in work/acquire/score-S28/predictions.sha256.json immediately after each job and before any scoring"
+ },
+ "scoring": {
+  "script": {
+   "path": "work/acquire/score-S28/score_S28.py",
+   "sha256": "3e43d70256cedb68f53dab7bcf769709f2d14fd0eddcf7e853ff12a515eea4bb",
+   "derived_from": "work/acquire/score-M/score_M.py (sha256 bdf1d25ca6c1d27181ee200442622e6aff08729e0d85c62578334229913a833e)",
+   "changes": "evaluator hash (HEAD patched), one set, plan hash checked against sidecar and committed copy, subsets per capture / per time session / strata below, capture-block bootstrap, wrong-group rows on all labelled groups"
+  },
+  "panel_lib": {
+   "path": "work/acquire/score-S28/panel_lib.py",
+   "sha256": "abf1fa0416f264ebcbdb061b89ab80beecc7b270904e02120896e3e4cd31291a",
+   "equals": "work/catchup/next/S/panel_lib.py and work/acquire/score-M/panel_lib.py"
+  },
+  "wrapper": "panel_lib.score_file: evaluator CLI (scripts/eval_mask_predictions.py at HEAD, patched) with --frozen-thresholds (registered T) --frozen-key method --no-baselines; the frozen blocks metrics.method.bytes.frozen / metrics.method.bits.frozen of the full JSON are read and asserted equal to a per-item recomputation with the evaluator's own functions; missing items asserted never called",
+  "missing": "abstention: never called, uniform (8 bits) in log loss, counted",
+  "metrics": "tie-aware byte top-1; mean log2 loss; bytes called/correct/precision at T(bytes,0.995) [primary] and T(bytes,0.98) [secondary]; bits called/correct/precision and bits per group at T(bits,0.995) [primary] and T(bits,0.98) [secondary]; Clopper-Pearson 95% (two-sided; lower bound reported, one-sided stored)",
+  "bootstrap": "2,000 resamples over groups, np.random.default_rng(20261128); one index matrix per subset (fresh default_rng(20261128) each) shared by every row (paired); paired difference in mean log2 loss vs ModePrior",
+  "capture_block_bootstrap": {
+   "declared": "reported beside the group bootstrap for every row and subset; it decides no reading",
+   "resamples": 2000,
+   "seed": "fresh np.random.default_rng(20261128) per subset, shared by every row (paired)",
+   "rule": "each resample draws the subset's captures with replacement (as many draws as captures); each draw of the dominant capture draws its 20-counter blocks (of the subset's groups) with replacement, as many draws as blocks; each draw of any other capture contributes all its subset groups; statistics are the same ratio-of-sums as the group bootstrap (bits per group divides by the resampled group count); paired difference vs ModePrior on the same resample; a subset with a single non-dominant capture is degenerate (reported as such)",
+   "dominant_capture": "s28-f8min-s01",
+   "block": "(counter - 43859816) // 20; origin = first counter of s28-f8min-s01 in the inputs (= seal counter_first)",
+   "blocks": {
+    "path": "work/acquire/score-S28/lists/capture_block.blocks.json",
+    "sha256": "0a5e69b6470b2d5285d4657721d177e7c35d5e627e0076439a2d742da4cfc5c4"
+   },
+   "block_sizes_labelled": {
+    "0": 5,
+    "1": 5,
+    "2": 6,
+    "3": 6,
+    "4": 4,
+    "5": 6,
+    "6": 5,
+    "7": 6,
+    "8": 5,
+    "9": 3,
+    "10": 5,
+    "11": 6,
+    "12": 4,
+    "13": 6,
+    "14": 5,
+    "15": 7,
+    "16": 7,
+    "17": 3,
+    "18": 7,
+    "19": 5
+   },
+   "blocks_with_labelled_groups": 20
+  },
+  "rows": [
+   "uniform",
+   "ModePrior",
+   "rule-prior",
+   "params",
+   "learned-disc",
+   "acoustic (merged chunks)",
+   "wg:rule-prior",
+   "wg:params",
+   "wg:learned-disc",
+   "wk:acoustic",
+   "derange:ModePrior",
+   "derange:rule-prior",
+   "derange:params",
+   "derange:learned-disc",
+   "derange:acoustic"
+  ],
+  "flags": {
+   "learned-disc": "thresholds in-sample on DEV",
+   "acoustic": "bytes threshold from a 26-group merged sample (failed on live: 57/71)"
+  },
+  "subsets": {
+   "pooled": "all 163 labelled groups (primary for every method; acoustic too when all its chunks completed)",
+   "per capture": "each of the 5 captures (README: reported, pooled total beside)",
+   "per time session": "session:<label> for each seal.json per_session row (README: reported, pooled total beside)",
+   "acoustic-sub": "the acoustic groups with predictions (= pooled unless a deadline cut): every row is also scored here; the reading subset for acoustic if cut",
+   "wg-sub-ld": "labelled groups minus the learned-disc self-donor group(s): reading subset for wg:learned-disc",
+   "wk-sub": "the wk groups with predictions: reading subset for wk:acoustic",
+   "deranged-full / deranged-acoustic": "groups with a derangement donor: reading subsets for the derangement rows"
+  },
+  "reporting": "per capture and per time session with the pooled total beside them; never pooled with any other set (DEV, live set C, pro-M-A, pro-M-B); the receiver workstream on origin/main is not scored on this set",
+  "pre_declared_strata": {
+   "note": "reported for every row, never used to choose anything",
+   "mode_0x5x": {
+    "rule": "share of present role-1 frames (frames[g, 1::4, 0], present[g, 1::4]) whose mode byte is in 0x50-0x5F; >= 0.5 -> 5x, else rest (no present role-1 frame -> rest); inputs only, computed now",
+    "groups_5x": 111,
+    "groups_rest": 52,
+    "no_present_role1": 0,
+    "list": {
+     "path": "work/acquire/score-S28/lists/stratum.5x.groups.txt",
+     "n": 111,
+     "sha256": "40b19c9b89477c4df06726b2d96560aa223afe706abc52b95a058fffeff9ae97"
+    },
+    "groups": [
+     "s28-cs8-173139-s01:43288821",
+     "s28-f8min-s01:43859819",
+     "s28-f8min-s01:43859822",
+     "s28-f8min-s01:43859825",
+     "s28-f8min-s01:43859829",
+     "s28-f8min-s01:43859832",
+     "s28-f8min-s01:43859836",
+     "s28-f8min-s01:43859839",
+     "s28-f8min-s01:43859850",
+     "s28-f8min-s01:43859852",
+     "s28-f8min-s01:43859854",
+     "s28-f8min-s01:43859857",
+     "s28-f8min-s01:43859865",
+     "s28-f8min-s01:43859867",
+     "s28-f8min-s01:43859872",
+     "s28-f8min-s01:43859874",
+     "s28-f8min-s01:43859877",
+     "s28-f8min-s01:43859881",
+     "s28-f8min-s01:43859884",
+     "s28-f8min-s01:43859887",
+     "s28-f8min-s01:43859890",
+     "s28-f8min-s01:43859894",
+     "s28-f8min-s01:43859898",
+     "s28-f8min-s01:43860016",
+     "s28-f8min-s01:43860033",
+     "s28-f8min-s01:43860037",
+     "s28-f8min-s01:43860040",
+     "s28-f8min-s01:43860048",
+     "s28-f8min-s01:43860053",
+     "s28-f8min-s01:43860064",
+     "s28-f8min-s01:43860067",
+     "s28-f8min-s01:43860071",
+     "s28-f8min-s01:43860074",
+     "s28-f8min-s01:43860081",
+     "s28-f8min-s01:43860085",
+     "s28-f8min-s01:43860091",
+     "s28-f8min-s01:43860095",
+     "s28-f8min-s01:43860098",
+     "s28-f8min-s01:43860102",
+     "s28-f8min-s01:43860105",
+     "s28-f8min-s01:43860109",
+     "s28-f8min-s01:43860113",
+     "s28-f8min-s01:43860116",
+     "s28-f8min-s01:43860118",
+     "s28-f8min-s01:43860123",
+     "s28-f8min-s01:43860131",
+     "s28-f8min-s01:43860133",
+     "s28-f8min-s01:43860136",
+     "s28-f8min-s01:43860143",
+     "s28-f8min-s01:43860147",
+     "s28-f8min-s01:43860150",
+     "s28-f8min-s01:43860153",
+     "s28-f8min-s01:43860156",
+     "s28-f8min-s01:43860160",
+     "s28-f8min-s01:43860169",
+     "s28-f8min-s01:43860178",
+     "s28-f8min-s01:43860180",
+     "s28-f8min-s01:43860183",
+     "s28-f8min-s01:43860185",
+     "s28-f8min-s01:43860187",
+     "s28-f8min-s01:43860190",
+     "s28-f8min-s01:43860194",
+     "s28-f8min-s01:43860197",
+     "s28-f8min-s01:43860205",
+     "s28-f8min-s01:43860208",
+     "s28-f8min-s01:43860215",
+     "s28-kiwi-120034-6140-s01:43872051",
+     "s28-kiwi-120034-6140-s01:43872055",
+     "s28-kiwi-120034-6140-s01:43872058",
+     "s28-kiwi-120034-6140-s01:43872061",
+     "s28-kiwi-120034-6140-s01:43872065",
+     "s28-kiwi-120034-6140-s01:43872068",
+     "s28-kiwi-120034-6140-s01:43872072",
+     "s28-kiwi-120034-6140-s01:43872075",
+     "s28-kiwi-120034-6140-s01:43872079",
+     "s28-kiwi-120034-6140-s01:43872083",
+     "s28-kiwi-120034-6140-s01:43872086",
+     "s28-kiwi-120034-6140-s01:43872088",
+     "s28-kiwi-120034-6140-s01:43872090",
+     "s28-kiwi-120034-6140-s01:43872093",
+     "s28-kiwi-120034-6140-s01:43872101",
+     "s28-kiwi-120034-6140-s01:43872103",
+     "s28-kiwi-120034-6140-s01:43872106",
+     "s28-kiwi-120034-6140-s01:43872108",
+     "s28-kiwi-120034-6140-s01:43872110",
+     "s28-kiwi-120034-6140-s01:43872117",
+     "s28-kiwi-120034-6140-s01:43872120",
+     "s28-kiwi-120034-6140-s01:43872123",
+     "s28-kiwi-120034-6140-s01:43872126",
+     "s28-kiwi-120034-6140-s01:43872148",
+     "s28-kiwi-120034-6140-s01:43872150",
+     "s28-kiwi-120034-6140-s01:43872153",
+     "s28-kiwi-120034-6140-s01:43872155",
+     "s28-kiwi-120034-6140-s01:43872157",
+     "s28-kiwi-120034-6140-s01:43872167",
+     "s28-kiwi-120034-6140-s01:43872175",
+     "s28-kiwi-120034-6140-s01:43872182",
+     "s28-kiwi-120034-6140-s01:43872185",
+     "s28-kiwi-120034-6140-s01:43872189",
+     "s28-kiwi-120034-6140-s01:43872192",
+     "s28-kiwi-120034-6140-s01:43872196",
+     "s28-kiwi-120034-6140-s01:43872205",
+     "s28-kiwi-120034-6140-s01:43872208",
+     "s28-kiwi-120034-6140-s01:43872212",
+     "s28-kiwi-121122-3205-s01:43872717",
+     "s28-kiwi-121122-3205-s01:43872726",
+     "s28-kiwi-121122-3205-s01:43872728",
+     "s28-kiwi-121122-3205-s01:43872737",
+     "s28-kiwi-121122-3205-s01:43872740",
+     "s28-kiwi-121502-3205-10min-s01:43873269",
+     "s28-kiwi-121502-3205-10min-s01:43873272"
+    ]
+   },
+   "gate_score": {
+    "rule": "class-A fill-crib gate score 16/16 vs 15/16 = max over phases of gate_scores for the group (stage-C provenance layout: group_id + gate_scores lists)",
+    "source": "work/s28new/provenance.json",
+    "source_sha256": "7a504b85b42911751913355fd2fc5a2dc6bfdcf9a7009af1cae1e24cf506f9e5",
+    "when": "read by score_S28.py only, after truth is opened; the inputs carry no gate score; if the file has no such fields the stratum is reported as not computable"
+   },
+   "near_live_set_C": {
+    "rule": "labelled groups whose counter lies within 750 counters of the span (min..max counter of all groups) of any live-set-C capture, from the s28-new inputs and the live-set-C inputs; vs the rest",
+    "live_set_C_inputs": {
+     "path": "work/catchup/next/C/live.T1.inputs.npz",
+     "sha256": "7310a3fde315c2a33990278b2253d34283311d7464a51b03280c56d7f33c035c"
+    },
+    "per_C_capture_labelled": {
+     "live-s01-43288719": 1,
+     "live-s03-43872777": 56
+    },
+    "equals_seal_overlap": true,
+    "groups_within750": 57,
+    "groups_rest": 106,
+    "list": {
+     "path": "work/acquire/score-S28/lists/stratum.nearC.groups.txt",
+     "n": 57,
+     "sha256": "afa4e18b4f13ced7f1572dfb3f61dc06c79469e6d2ee1d1596dd23f2b8ca0148"
+    },
+    "groups": [
+     "s28-cs8-173139-s01:43288821",
+     "s28-kiwi-120034-6140-s01:43872051",
+     "s28-kiwi-120034-6140-s01:43872055",
+     "s28-kiwi-120034-6140-s01:43872058",
+     "s28-kiwi-120034-6140-s01:43872061",
+     "s28-kiwi-120034-6140-s01:43872065",
+     "s28-kiwi-120034-6140-s01:43872068",
+     "s28-kiwi-120034-6140-s01:43872072",
+     "s28-kiwi-120034-6140-s01:43872075",
+     "s28-kiwi-120034-6140-s01:43872079",
+     "s28-kiwi-120034-6140-s01:43872083",
+     "s28-kiwi-120034-6140-s01:43872086",
+     "s28-kiwi-120034-6140-s01:43872088",
+     "s28-kiwi-120034-6140-s01:43872090",
+     "s28-kiwi-120034-6140-s01:43872093",
+     "s28-kiwi-120034-6140-s01:43872099",
+     "s28-kiwi-120034-6140-s01:43872101",
+     "s28-kiwi-120034-6140-s01:43872103",
+     "s28-kiwi-120034-6140-s01:43872106",
+     "s28-kiwi-120034-6140-s01:43872108",
+     "s28-kiwi-120034-6140-s01:43872110",
+     "s28-kiwi-120034-6140-s01:43872113",
+     "s28-kiwi-120034-6140-s01:43872117",
+     "s28-kiwi-120034-6140-s01:43872120",
+     "s28-kiwi-120034-6140-s01:43872123",
+     "s28-kiwi-120034-6140-s01:43872126",
+     "s28-kiwi-120034-6140-s01:43872130",
+     "s28-kiwi-120034-6140-s01:43872139",
+     "s28-kiwi-120034-6140-s01:43872148",
+     "s28-kiwi-120034-6140-s01:43872150",
+     "s28-kiwi-120034-6140-s01:43872153",
+     "s28-kiwi-120034-6140-s01:43872155",
+     "s28-kiwi-120034-6140-s01:43872157",
+     "s28-kiwi-120034-6140-s01:43872160",
+     "s28-kiwi-120034-6140-s01:43872164",
+     "s28-kiwi-120034-6140-s01:43872167",
+     "s28-kiwi-120034-6140-s01:43872173",
+     "s28-kiwi-120034-6140-s01:43872175",
+     "s28-kiwi-120034-6140-s01:43872178",
+     "s28-kiwi-120034-6140-s01:43872182",
+     "s28-kiwi-120034-6140-s01:43872185",
+     "s28-kiwi-120034-6140-s01:43872189",
+     "s28-kiwi-120034-6140-s01:43872192",
+     "s28-kiwi-120034-6140-s01:43872194",
+     "s28-kiwi-120034-6140-s01:43872196",
+     "s28-kiwi-120034-6140-s01:43872201",
+     "s28-kiwi-120034-6140-s01:43872205",
+     "s28-kiwi-120034-6140-s01:43872208",
+     "s28-kiwi-120034-6140-s01:43872212",
+     "s28-kiwi-121122-3205-s01:43872717",
+     "s28-kiwi-121122-3205-s01:43872721",
+     "s28-kiwi-121122-3205-s01:43872726",
+     "s28-kiwi-121122-3205-s01:43872728",
+     "s28-kiwi-121122-3205-s01:43872737",
+     "s28-kiwi-121122-3205-s01:43872740",
+     "s28-kiwi-121502-3205-10min-s01:43873269",
+     "s28-kiwi-121502-3205-10min-s01:43873272"
+    ]
+   }
+  },
+  "readings": {
+   "R1": "params pooled tie-aware top-1 on s28-new: >= 0.45 holds; 0.40 <= x < 0.45 weakened; < 0.40 retracted (stage-S K6 line); not evaluable if params.main produced no prediction file",
+   "R2": "each method: called-byte precision at T(bytes,0.995) with CP95 lower bound (two-sided 95%): holds if CP95 lower >= 0.97; retracted if point < 0.97 with >= 30 calls; otherwise not evaluable (incl. 0 calls). Read on pooled (acoustic: pooled when complete, acoustic-sub if a deadline cut its chunks)",
+   "R3": "each method: called-bit precision at T(bits,0.995): holds if CP95 lower >= 0.99; retracted if point < 0.99; otherwise not evaluable (incl. 0 calls); same subsets as R2",
+   "R4": "leakage flag if any control (built-in wrong-group / wrong-key, or derangement) has tie-aware top-1 > 0.05 on the items it provided predictions for (wg:rule-prior and wg:params on all labelled groups, wg:learned-disc on wg-sub-ld, wk:acoustic on wk-sub, derangements on their deranged groups); a flagged method's numbers are leakage-suspect",
+   "per_capture_session_stratum": "descriptive only; the readings are pooled (README: per capture and per time session reported with the pooled total beside them)"
+  },
+  "order": [
+   "every planned job complete or reported not run; all prediction files hashed (verify_predictions)",
+   "post-run check_hashes.py (seal label files still match seal.json) and plan verification",
+   "baselines written by the evaluator (first truth read)",
+   "score_S28.py",
+   "label check (descriptive)",
+   "report"
+  ],
+  "validity": "readings are stated only if the post-run hash check passes; a failed check is reported with the numbers marked void"
+ }
+}
