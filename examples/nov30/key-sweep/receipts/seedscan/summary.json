@@ -287,7 +287,19 @@
   },
   {
    "generator": "glibc_random",
-   "status": "not run"
+   "returncode": 0,
+   "ran_full_range": true,
+   "seconds": 4110.6,
+   "planted": {
+    "seed": 3582884299,
+    "extraction": "low8",
+    "offset": 40,
+    "hex": "067f6cc89bda4fbacef8b9b33485c70a"
+   },
+   "planted_found": true,
+   "real_prefix_candidates": 6470,
+   "longest_real_match": 6,
+   "full_real_matches": []
   },
   {
    "generator": "mt19937_genrand",
@@ -302,7 +314,7 @@
    "status": "not run"
   }
  ],
- "generators_run": 14,
+ "generators_run": 15,
  "complete": false,
  "verdict": "incomplete",
  "controls_all_pass": true
