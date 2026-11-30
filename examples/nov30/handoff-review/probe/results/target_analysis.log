@@ -1,0 +1,114 @@
+{
+ "R0->R1": {
+  "cycles": [
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   14
+  ],
+  "frames": [
+   25,
+   29,
+   33,
+   37,
+   41,
+   45,
+   49,
+   57
+  ],
+  "cos_mean": 0.8508,
+  "baseline_mean": 0.6883,
+  "baseline_std": 0.0223,
+  "z": 7.29,
+  "rank_of_true_among_random": 1,
+  "random_decodes_valid": 2400,
+  "env_mad": 0.7398
+ },
+ "R1->R2": {
+  "cycles": [
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "frames": [
+   26,
+   30,
+   34,
+   38,
+   42,
+   46,
+   50,
+   54,
+   58
+  ],
+  "cos_mean": 0.8533,
+  "baseline_mean": 0.6902,
+  "baseline_std": 0.022,
+  "z": 7.41,
+  "rank_of_true_among_random": 1,
+  "random_decodes_valid": 2700,
+  "env_mad": 0.7394
+ },
+ "R2->R3": {
+  "cycles": [
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   13,
+   14
+  ],
+  "frames": [
+   27,
+   31,
+   35,
+   39,
+   43,
+   47,
+   55,
+   59
+  ],
+  "cos_mean": 0.8499,
+  "baseline_mean": 0.6768,
+  "baseline_std": 0.0216,
+  "z": 8.03,
+  "rank_of_true_among_random": 1,
+  "random_decodes_valid": 2400,
+  "env_mad": 0.8455
+ },
+ "R3[cyc14]->43752490 R0[cyc0]": {
+  "cos": 0.8974,
+  "env_mad": 0.6818
+ }
+}
+{
+ "inv_bins": 16308,
+ "inv_nonzero": 396,
+ "exact_det_bins": 13843,
+ "exact_det_nonzero": 357,
+ "inv_not_det": 2492,
+ "inv_not_det_nonzero": 66,
+ "det_not_inv": 27,
+ "inv_wrong": 29,
+ "inv_wrong_true_nonzero": 29,
+ "det_final_wrong": 17,
+ "frames": 27,
+ "det_raw_equal_true_all": true,
+ "Q0_equals_true_on_inv_all": false,
+ "inv_nonzero_per_frame_range": [
+  10,
+  22
+ ]
+}

@@ -1,0 +1,65 @@
+r1 j5  0a same=  1 ff=240 | prev   1(+0) ff   1 | next   1 | both   1 | self   1(+0) ff   1
+r1 j6  01 same=  1 ff=232 | prev   1(+0) ff   1 | next   1 | both   1 | self   1(+0) ff   1
+r1 j7  77 same=  1 ff=256 | prev   1(+0) ff   1 | next   1 | both   1 | self   1(+0) ff   1
+r1 j8  d2 same=  1 ff=256 | prev   1(+0) ff   1 | next   1 | both   1 | self   1(+0) ff   1
+r1 j9  2a same=  1 ff=256 | prev   1(+0) ff   1 | next   1 | both   1 | self   3(+0) ff   3
+r1 j10 e3 same=  8 ff=256 | prev  41(+7) ff  41 | next  45 | both  29 | self 141(+7) ff 141
+r2 j0  dd same=  1 ff= 48 | prev   1(+0) ff   1 | next   1 | both   1 | self   1(+0) ff   1
+r2 j1  7f same=  1 ff=246 | prev   1(+0) ff   1 | next   1 | both   1 | self   1(+0) ff   1
+r2 j2  c4 same=  1 ff=128 | prev   1(+0) ff   1 | next   1 | both   1 | self   1(+0) ff   1
+r2 j3  16 same=  1 ff=256 | prev   1(+0) ff   1 | next   1 | both   1 | self   1(+0) ff   1
+r2 j4  16 same=  1 ff=227 | prev   1(+0) ff   1 | next   1 | both   1 | self   1(+0) ff   1
+r2 j5  ee same=  1 ff=227 | prev   1(+0) ff   1 | next   1 | both   1 | self   1(+0) ff   1
+r2 j6  bf same=  1 ff=256 | prev   1(+0) ff   1 | next   1 | both   1 | self   1(+0) ff   1
+r2 j7  87 same=  1 ff=256 | prev   1(+0) ff   1 | next   1 | both   1 | self   1(+0) ff   1
+r2 j8  9a same=  1 ff=256 | prev   1(+0) ff   1 | next   1 | both   1 | self   1(+0) ff   1
+r2 j9  61 same=  1 ff=256 | prev   1(+0) ff   1 | next   1 | both   1 | self   1(+0) ff   1
+r2 j10 43 same=  6 ff=256 | prev  45(+5) ff  45 | next  45 | both  27 | self  69(+5) ff  69
+r3 j0  9a same=  1 ff=  8 | prev   1(+9) ff   1 | next   1 | both   1 | self   1(+9) ff   1
+r3 j1  09 same=  1 ff= 89 | prev   1(+0) ff   1 | next   1 | both   1 | self   1(+0) ff   1
+r3 j2  6b same=  1 ff=127 | prev   1(+0) ff   1 | next   1 | both   1 | self   1(+0) ff   1
+r3 j3  98 same=  1 ff=256 | prev   1(+0) ff   1 | next   1 | both   1 | self   1(+0) ff   1
+r3 j4  e7 same=  1 ff=232 | prev   1(+0) ff   1 | next   1 | both   1 | self   1(+0) ff   1
+r3 j5  a3 same=  1 ff=242 | prev   1(+0) ff   1 | next   1 | both   1 | self   1(+0) ff   1
+r3 j6  0d same=  1 ff=256 | prev   1(+0) ff   1 | next   1 | both   1 | self   1(+0) ff   1
+r3 j7  ba same=  1 ff=256 | prev   1(+0) ff   1 | next   1 | both   1 | self   1(+0) ff   1
+r3 j8  0d same=  1 ff=167 | prev   1(+0) ff   1 | next   1 | both   1 | self   1(+0) ff   1
+r3 j9  c0 same=  1 ff=256 | prev   3(+0) ff   3 | next   1 | both   1 | self   1(+0) ff   1
+{
+ "prev": {
+  "rank1": 24,
+  "rank_le3": 25,
+  "rank_le10": 25,
+  "worst": 45,
+  "median": 1.0,
+  "rank1_flagfree": 24
+ },
+ "next": {
+  "rank1": 25,
+  "rank_le3": 25,
+  "rank_le10": 25,
+  "worst": 45,
+  "median": 1.0,
+  "rank1_flagfree": 25
+ },
+ "both": {
+  "rank1": 25,
+  "rank_le3": 25,
+  "rank_le10": 25,
+  "worst": 29,
+  "median": 1.0,
+  "rank1_flagfree": 25
+ },
+ "self": {
+  "rank1": 24,
+  "rank_le3": 25,
+  "rank_le10": 25,
+  "worst": 141,
+  "median": 1.0,
+  "rank1_flagfree": 24
+ }
+}
+
+real	0m6.911s
+user	0m6.995s
+sys	0m0.206s

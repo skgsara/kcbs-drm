@@ -7,6 +7,8 @@
 
 The next work is in the [revised roadmap](iq-only-roadmap.md): A3.0 (confidence-gated partial decode) and B (text-key coverage). One background job is unfinished: the key sweep's seed scan.
 
+*Added later on November 30.* A group member's handoff claims a full blind key for one HQ music group. Our [review](handoff-review-2026-11-30.md) supports it, as locally unique, with evidence it did not use (all but 3 fine-gain bits), and adds A3.H, registered HQ whole-role recovery, to the plan.
+
 ## Where the results are
 
 | Study | Outcome | Page |
@@ -55,6 +57,7 @@ A hit would void A2's decision.
    Measure the steady state with A1's harness (`examples/nov30/byte-sensitivity/steady.py`) against the no-recovery baseline: role 1 filled from a neighbouring frame and roles 2–3 concealed (speech eSTOI 0.49). The gain must come from committed bytes. A3.0 can only gain in ACELP frames.
 2. **B, text-key coverage.** About 30% of complete groups live, against about 80% in archives. The means are a CRC-constrained record search, templates from the bulletin archive, and handling of carousel period changes.
 3. **A3.1, whole-role inference** for the late bytes (TCX20 j4–j8 first), then the A4 gate, as in the roadmap.
+4. **A3.H, HQ whole-role recovery** (pulse-domain continuity plus canonical TCQ termination), and A3.1 revised to test the same two evidence types on TCX20. See the [handoff review](handoff-review-2026-11-30.md#next-steps).
 
 ## Rules still in force
 

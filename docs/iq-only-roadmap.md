@@ -12,6 +12,8 @@ The first week's three registered studies answer the questions the roadmap hinge
 
   The registered outcome retires the per-group bit-exact milestone.
 
+*Added later on November 30:* a group member's HQ blind-recovery handoff, our [review of it](handoff-review-2026-11-30.md), and the A3.H track it adds.
+
 This page replaces the plan in the session notes. Where the work stopped, and how to pick it up, is in the [session handoff](iq-only-handoff-2026-11-30.md). Receiver integrations stay in [roadmap.md](roadmap.md). The mask-benchmark state is in the [mask-benchmark handoff](mask-benchmark-handoff-2026-11-30.md).
 
 ## Where each layer stands
@@ -118,6 +120,8 @@ Today's receiver, which conceals all hidden roles, is worse: eSTOI 0.32 and 62�
    - **Why there:** A2 says the information is there. The same scores reach 0.6–0.8 per byte when the later bytes are known.
    - **Output per role:** commit, fill or conceal, from calibrated confidence.
 3. **Gate and A4.** Register and freeze each step before it sees held-out data. Neither step touches sealed data until it beats the no-recovery baseline on synthetic dev data. The perceptual claim is then scored once on the still-sealed syn-test set, which has exact truth for the hidden bytes (A4). A prospective recording has no labels for the hidden bytes, so it can only test a method against reference audio where some exists.
+
+**A3.H · HQ whole-role recovery (added later on November 30).** A group member's pipeline scores pre-normalisation TCQ pulses by cross-role continuity and recovers whole HQ roles jointly. On its one demonstrated group, an exact encoder-consistency gate and a same-role continuity statistic, which it never selected on, both support the claimed key. All but 3 fine-gain bits are locally unique. It reaches 1.2% of groups with GSC frames and 26% in the pure-HQ extension. It needs its own registration, a measured false-accept rate, and held-out data. The same two evidence types, prefix-determined coefficients and encoder canonicality, are A3.1's hypothesis for TCX20. [Review and plan](handoff-review-2026-11-30.md).
 
 **B · Text-key coverage (start week 2).** Without `ks[0..15]` a group loses role 0 too, so coverage multiplies every gain above. The aim is to close the gap between about 30% live and about 80% in archives. The means:
 - a CRC-constrained record search with a language model;
