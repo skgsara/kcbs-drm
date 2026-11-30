@@ -1,0 +1,563 @@
+{
+ "summary": {
+  "true_prefix_pass_per_frame": [
+   1152,
+   128,
+   1560,
+   6128,
+   44,
+   8,
+   5888,
+   11,
+   3584,
+   1024,
+   3520,
+   5248
+  ],
+  "random_prefix_pass_per_frame": [
+   256,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   65536,
+   0,
+   0,
+   0,
+   2048,
+   0,
+   2496,
+   0,
+   12288,
+   0,
+   2208,
+   0,
+   9472,
+   10496,
+   1792,
+   0,
+   0,
+   0,
+   3840,
+   0,
+   0,
+   2048
+  ],
+  "random_prefix_noovf_per_frame": [
+   5120,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   32,
+   0,
+   0,
+   0,
+   0,
+   0,
+   65536,
+   0,
+   0,
+   0,
+   23564,
+   0,
+   15771,
+   0,
+   64768,
+   0,
+   25774,
+   65536,
+   54115,
+   58624,
+   17960,
+   65536,
+   65536,
+   65536,
+   38504,
+   65536,
+   65536,
+   22272
+  ],
+  "candidates_per_frame": 65536,
+  "random_prefix_survivors_all_frames": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "true_prefix_survivors_all_frames": [
+   128,
+   2,
+   128
+  ],
+  "truth_survives": [
+   true,
+   true,
+   true
+  ]
+ },
+ "items": [
+  {
+   "src": "librosa-fishin",
+   "g": 27,
+   "prefix_kind": "true",
+   "per_frame": [
+    {
+     "ok": 1152,
+     "term": 22846,
+     "lastnz": 61181,
+     "noovf": 5782,
+     "hm": 0
+    },
+    {
+     "ok": 128,
+     "term": 27934,
+     "lastnz": 65222,
+     "noovf": 462,
+     "hm": 0
+    },
+    {
+     "ok": 1560,
+     "term": 29244,
+     "lastnz": 58502,
+     "noovf": 9973,
+     "hm": 0
+    },
+    {
+     "ok": 6128,
+     "term": 31645,
+     "lastnz": 35606,
+     "noovf": 40900,
+     "hm": 0
+    }
+   ],
+   "survivors_all_frames": 128,
+   "truth_survives": true
+  },
+  {
+   "src": "librosa-fishin",
+   "g": 27,
+   "prefix_kind": "random",
+   "per_frame": [
+    {
+     "ok": 256,
+     "term": 21482,
+     "lastnz": 61440,
+     "noovf": 5120,
+     "hm": 0
+    },
+    {
+     "ok": 0,
+     "term": 34102,
+     "lastnz": 65536,
+     "noovf": 0,
+     "hm": 0
+    },
+    {
+     "ok": 0,
+     "term": 20042,
+     "lastnz": 65536,
+     "noovf": 0,
+     "hm": 0
+    },
+    {
+     "ok": 0,
+     "term": 25765,
+     "lastnz": 65536,
+     "noovf": 0,
+     "hm": 0
+    }
+   ],
+   "survivors_all_frames": 0,
+   "truth_survives": null
+  },
+  {
+   "src": "librosa-fishin",
+   "g": 27,
+   "prefix_kind": "random",
+   "per_frame": [
+    {
+     "ok": 0,
+     "term": 26368,
+     "lastnz": 65536,
+     "noovf": 0,
+     "hm": 0
+    },
+    {
+     "ok": 0,
+     "term": 24619,
+     "lastnz": 65536,
+     "noovf": 0,
+     "hm": 0
+    },
+    {
+     "ok": 0,
+     "term": 21036,
+     "lastnz": 65536,
+     "noovf": 0,
+     "hm": 0
+    },
+    {
+     "ok": 0,
+     "term": 25176,
+     "lastnz": 65536,
+     "noovf": 0,
+     "hm": 0
+    }
+   ],
+   "survivors_all_frames": 0,
+   "truth_survives": null
+  },
+  {
+   "src": "librosa-fishin",
+   "g": 27,
+   "prefix_kind": "random",
+   "per_frame": [
+    {
+     "ok": 0,
+     "term": 22887,
+     "lastnz": 65504,
+     "noovf": 32,
+     "hm": 0
+    },
+    {
+     "ok": 0,
+     "term": 31541,
+     "lastnz": 65536,
+     "noovf": 0,
+     "hm": 0
+    },
+    {
+     "ok": 0,
+     "term": 21220,
+     "lastnz": 65536,
+     "noovf": 0,
+     "hm": 0
+    },
+    {
+     "ok": 0,
+     "term": 27422,
+     "lastnz": 65536,
+     "noovf": 0,
+     "hm": 0
+    }
+   ],
+   "survivors_all_frames": 0,
+   "truth_survives": null
+  },
+  {
+   "src": "librosa-fishin",
+   "g": 15,
+   "prefix_kind": "true",
+   "per_frame": [
+    {
+     "ok": 44,
+     "term": 28314,
+     "lastnz": 64449,
+     "noovf": 1180,
+     "hm": 0
+    },
+    {
+     "ok": 8,
+     "term": 24832,
+     "lastnz": 65458,
+     "noovf": 94,
+     "hm": 0
+    },
+    {
+     "ok": 5888,
+     "term": 30002,
+     "lastnz": 41003,
+     "noovf": 32213,
+     "hm": 0
+    },
+    {
+     "ok": 11,
+     "term": 35299,
+     "lastnz": 65418,
+     "noovf": 144,
+     "hm": 0
+    }
+   ],
+   "survivors_all_frames": 2,
+   "truth_survives": true
+  },
+  {
+   "src": "librosa-fishin",
+   "g": 15,
+   "prefix_kind": "random",
+   "per_frame": [
+    {
+     "ok": 0,
+     "term": 32768,
+     "lastnz": 65536,
+     "noovf": 0,
+     "hm": 0
+    },
+    {
+     "ok": 0,
+     "term": 25259,
+     "lastnz": 65536,
+     "noovf": 0,
+     "hm": 0
+    },
+    {
+     "ok": 65536,
+     "term": 65536,
+     "lastnz": 65536,
+     "noovf": 65536,
+     "hm": 0
+    },
+    {
+     "ok": 0,
+     "term": 21763,
+     "lastnz": 65536,
+     "noovf": 0,
+     "hm": 0
+    }
+   ],
+   "survivors_all_frames": 0,
+   "truth_survives": null
+  },
+  {
+   "src": "librosa-fishin",
+   "g": 15,
+   "prefix_kind": "random",
+   "per_frame": [
+    {
+     "ok": 0,
+     "term": 26812,
+     "lastnz": 65536,
+     "noovf": 0,
+     "hm": 0
+    },
+    {
+     "ok": 0,
+     "term": 23266,
+     "lastnz": 65536,
+     "noovf": 0,
+     "hm": 0
+    },
+    {
+     "ok": 2048,
+     "term": 25092,
+     "lastnz": 46593,
+     "noovf": 23564,
+     "hm": 0
+    },
+    {
+     "ok": 0,
+     "term": 24010,
+     "lastnz": 65536,
+     "noovf": 0,
+     "hm": 0
+    }
+   ],
+   "survivors_all_frames": 0,
+   "truth_survives": null
+  },
+  {
+   "src": "librosa-fishin",
+   "g": 15,
+   "prefix_kind": "random",
+   "per_frame": [
+    {
+     "ok": 2496,
+     "term": 29845,
+     "lastnz": 53998,
+     "noovf": 15771,
+     "hm": 0
+    },
+    {
+     "ok": 0,
+     "term": 26724,
+     "lastnz": 65536,
+     "noovf": 0,
+     "hm": 0
+    },
+    {
+     "ok": 12288,
+     "term": 30720,
+     "lastnz": 27904,
+     "noovf": 64768,
+     "hm": 0
+    },
+    {
+     "ok": 0,
+     "term": 30916,
+     "lastnz": 65536,
+     "noovf": 0,
+     "hm": 0
+    }
+   ],
+   "survivors_all_frames": 0,
+   "truth_survives": null
+  },
+  {
+   "src": "librosa-vibeace",
+   "g": 2,
+   "prefix_kind": "true",
+   "per_frame": [
+    {
+     "ok": 3584,
+     "term": 43061,
+     "lastnz": 51015,
+     "noovf": 20054,
+     "hm": 0
+    },
+    {
+     "ok": 1024,
+     "term": 32611,
+     "lastnz": 46705,
+     "noovf": 23563,
+     "hm": 0
+    },
+    {
+     "ok": 3520,
+     "term": 30544,
+     "lastnz": 43398,
+     "noovf": 27085,
+     "hm": 0
+    },
+    {
+     "ok": 5248,
+     "term": 30961,
+     "lastnz": 34799,
+     "noovf": 39396,
+     "hm": 0
+    }
+   ],
+   "survivors_all_frames": 128,
+   "truth_survives": true
+  },
+  {
+   "src": "librosa-vibeace",
+   "g": 2,
+   "prefix_kind": "random",
+   "per_frame": [
+    {
+     "ok": 2208,
+     "term": 34563,
+     "lastnz": 46279,
+     "noovf": 25774,
+     "hm": 0
+    },
+    {
+     "ok": 0,
+     "term": 65536,
+     "lastnz": 0,
+     "noovf": 65536,
+     "hm": 0
+    },
+    {
+     "ok": 9472,
+     "term": 32857,
+     "lastnz": 28667,
+     "noovf": 54115,
+     "hm": 0
+    },
+    {
+     "ok": 10496,
+     "term": 33792,
+     "lastnz": 26624,
+     "noovf": 58624,
+     "hm": 0
+    }
+   ],
+   "survivors_all_frames": 0,
+   "truth_survives": null
+  },
+  {
+   "src": "librosa-vibeace",
+   "g": 2,
+   "prefix_kind": "random",
+   "per_frame": [
+    {
+     "ok": 1792,
+     "term": 43316,
+     "lastnz": 50136,
+     "noovf": 17960,
+     "hm": 0
+    },
+    {
+     "ok": 0,
+     "term": 0,
+     "lastnz": 0,
+     "noovf": 65536,
+     "hm": 0
+    },
+    {
+     "ok": 0,
+     "term": 65536,
+     "lastnz": 0,
+     "noovf": 65536,
+     "hm": 0
+    },
+    {
+     "ok": 0,
+     "term": 0,
+     "lastnz": 41984,
+     "noovf": 65536,
+     "hm": 0
+    }
+   ],
+   "survivors_all_frames": 0,
+   "truth_survives": null
+  },
+  {
+   "src": "librosa-vibeace",
+   "g": 2,
+   "prefix_kind": "random",
+   "per_frame": [
+    {
+     "ok": 3840,
+     "term": 35746,
+     "lastnz": 37528,
+     "noovf": 38504,
+     "hm": 0
+    },
+    {
+     "ok": 0,
+     "term": 65536,
+     "lastnz": 0,
+     "noovf": 65536,
+     "hm": 0
+    },
+    {
+     "ok": 0,
+     "term": 65536,
+     "lastnz": 0,
+     "noovf": 65536,
+     "hm": 0
+    },
+    {
+     "ok": 2048,
+     "term": 25824,
+     "lastnz": 47616,
+     "noovf": 22272,
+     "hm": 0
+    }
+   ],
+   "survivors_all_frames": 0,
+   "truth_survives": null
+  }
+ ],
+ "note": "frames = first gate frames of each role (frames without ctx-HM first)"
+}

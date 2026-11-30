@@ -1,0 +1,46 @@
+# Verifier's report: `tcx20-value`
+
+Written out from the adversarial verifier's structured return (2026-11-30). The raw build and verifier returns are in
+`workflow_return.json` in this folder. Where this report and the study README disagree, this report holds. Paths of the
+form `work/a3h2/...` in the returns refer to the untracked scratch directory that this folder was copied from.
+
+**Verdict:** partly.
+
+## Corrected headline
+
+Oracle-exact TCX20 commits, with everything else concealed, cut music equivalent erasure (LSD below 8 kHz) from about 64% by a median 52.6 points (CI above zero in 9/9; about 55 with a denser calibration). The cut is 27.0 [20.6, 33.9] in the one broadcast-like-mix source (nov27). These sources are 82% TCX20, so the gain on broadcast is not measured.
+
+A wrong j10 (random and gate-passing are equivalent, because the gate never pins j10) gives back about 20% of the frame-level gain, 16% under whole-role output and 14% for role 1 alone. A new-seed rerun reproduces this (20% / 16.5% / 14%). That is several times HQ's fill cost: 1–4% frame-level and 3–8% whole-role.
+
+j9 must be gate-resolved. A random j9 adds about 40% of the gain on top of the j10 cost. A gate-passing j9, where the gate leaves one, adds about 3.5%.
+
+Role 1 alone never reaches the 25% line.
+
+On DEV broadcast role 0, a wrong j10 costs as much as concealing about 21% of the TCX20 frames in the 3205 kHz capture. At 6140 kHz the figure is about 5–6% and poorly conditioned. Both lie inside or below the syn-dev range (13–32%), so A1's 'guess acceptable' tier transfers, and a larger broadcast cost is not shown.
+
+Frames where a wrong j10 changes |x| (escape LSBs) take 2.0–2.8x the damage, a within-frame effect. In the one escape-LSB-heavy syn-dev source (vibeace) those frames carry most of the higher j10 cost: 27% frame-level, 21% whole-role. With one source, this cannot be generalized to escape-LSB-heavy content.
+
+## Claim checks
+
+| Claim | Status | Evidence |
+|---|---|---|
+| Frame-level TCX20 commits cut equivalent erasure (LSD below 8 kHz) from about 64% by a median 52.6 points; 48.9–58.3 in 8 sources; nov27 27.0 [20.6, 33.9]; CI above zero in 9/9 | confirmed | Independent recompute from rows_main_eval.json: conceal median 64.25, gain median 52.61, range 48.85–58.34, nov27 27.03 (verify/results/recompute.json). Independent new-seed block bootstrap: nov27 [20.6, 34.1]. The deterministic conditions rebuilt independently are bit-identical (max diff 0.0). Sensitivity: with a denser new-seed calibration (60/65/70% added) conceal rises to 66.9 and the gain to 55.1 (nov27 29.6). This is inside the disclosed 'coarse above 50%' limit (rerun_analysis.json). |
+| tcx_exact_conceal median 11.9% (6.3–17.6; nov27 38.3); tcx_role_k5 median 1.3% (0–5.0; nov27 28.0); tcxhq_role_k5 0–0.8%, nov27 2.8%; whole-role gain median 63.1 | confirmed | Recomputed 11.90 / 6.33–17.57 / 38.33; 1.31 / 0–5.05 / 27.99; 0–0.79 / 2.75; 63.08 (recompute.json). |
+| Role 1 alone: gain 12.3 frame-level (7.7–14.7), 15.2 whole-role; equivalent erasure 50.2–57.6% / 47.8–55.2%; never reaches 25% | confirmed | Recomputed 12.28 (7.71–14.69), 15.15, 50.17–57.64, 47.81–55.21; 0/9 below 25% on LSD or ESR (recompute.json). |
+| The j10 fill costs a median 20% of the frame-level gain (18–27%, 10.4 points), 16% whole-role (14–21%), 14% role 1; 'costly but positive' (D2) | confirmed | Recomputed 19.8% (18.3–27.2%), 10.45 points; 16.3% (13.6–20.9%); 14.0%. A new-seed rerun (3 draws, 9 sources) gives 19.9% (gate), 20.1% (random), 16.5% (whole-role random), 14.3% (role-1 random). With denser calibration it is 19.2% / 16.1%. Gate classes re-enumerated with the probe match the plan in 3 sources (0 mismatches), and the current plan.py reproduces the cached plan bit-for-bit (gate_check.json, plan_repro.json). |
+| Unlike HQ (1–4%), the j10 fill is not cheap | overstated | HQ's 1–4% (a1-value verifier) is the frame-level gate-class fill. HQ's whole-role fill cost was 2.8–8.3% of its gain. The headline sets that frame-level figure next to TCX20's whole-role 16%. The qualitative point stands, since TCX20 is 2–6x HQ in either mode. |
+| Random j9 (no gate) costs 59% of the gain | overstated | 59% is tcx_j9j10rand, where j9 and j10 are both random. On top of a random j10 (20%), a random j9 adds a median 39.7% of the gain (20.6 points; 20% in vibeace). A gate-passing j9 where the gate leaves one adds a median 3.5% (verify/results/j9_increment.json). 'Never guess j9 blind' still follows. |
+| The exact gate never pins j10 (0/1,404 role-groups, CP upper 0.26%), random j10 passes 98.6%; it pins j9 in 1,432/2,106 (68%), random j9 passes 2.3% | confirmed | Re-summed from plan_eval.json. Independent probe re-enumeration of all 255 XORs in vibeace, nov27 and brahms: j10 pinned 0/210, class bits identical to the plan, every study gate draw inside its class. j9 pinning is concentrated in role-groups with 11–15 TCX20 frames (gate_check.json). |
+| D3: frame-level commits reach 25% in 8/9 (robust on LSD); with j10 fill 7/9 (6 on LSD); whole-role with j10 fill 8/9 robust; nov27 only with TCX20+HQ | confirmed | Point counts recomputed (recompute.json → D3_point). New-seed fills give the same lists: frame level 6 on LSD plus vibeace on ESR; whole-role random j10 8/9 on LSD. |
+| Q4: a wrong j10 on DEV role 0 equals concealing 21.1% [20.1, 22.0] of TCX20 frames (3205) and 6.2% (6140); syn-dev median 16.7 (13.0–32.4); ESR 18.0 / 12.2; D4a transfers, D4b mixed | confirmed | Recomputed 21.06 / 6.21, ESR 18.03 / 12.16, median 16.70, range 13.0–32.4. Study J10g draw 0, C_25 seed 0 and C_5 seed 0 rebuilt bit-identically. New-seed random j10: 21.1 (3205) and 6.0 (6140). With C_15/C_20 added: 3205 20.9, syn-dev 12.7–31.4 (median 16.0), D4b still 'mixed'. The 6140 C_2/C_5 points vary 2.2–4.1 dB across seeds, so that figure is ill-conditioned, as disclosed (5.1–6.2 depending on calibration). D4a's '<100%' rule matches A1's tier definition but is a weak test, since the values are 6–21%. |
+| In every stream, frames where j10 changes \|x\| take about twice the damage (5.5–6.3 vs 2.8–3.2 dB) | confirmed | The strata recompute. The effect is within-frame, not content: paired over the 5 draws of the same frame, draws where \|x\| changes do 2.0–2.8x the damage (+2.8 to +3.8 dB, CI above 0) in all 7 streams tested, including both captures (perframe_check.json). Caveat: 'every stream' includes brahms, whose changed stratum has about 1 frame per draw. |
+| The broadcast-like syn-dev source vibeace gives back 27% [24, 30] frame-level and 21% whole-role; j10 costs 21–27% on escape-LSB-heavy content | overstated | The vibeace numbers recompute (27.2%, 20.9%; new seed 27.6% / 21.8%). A mechanism split within vibeace supports the cause: \|x\|-changing wrong frames are 42% of wrong frames but carry 9.5 of 13.4 points (18.5 vs 6.0 points per 1,000 wrong frames; rerun_analysis.json → mechanism_split). Generalizing to 'escape-LSB-heavy content' rests on n=1, though. In Q4 units, escape-LSB share does not order the streams: vibeace (50%) sits at the syn-dev median (16.3; 14.9 with denser calibration), nov27 (10%) is highest (32.4), and the 3205 capture (60%) is inside the syn-dev range. |
+| Harness controls: all_exact bit-identical 9/9; A1 steady.json rows 110/110 identical; calibration monotone | confirmed | main_eval.json controls. My independent conceal rebuild matches the study's rows exactly. |
+| Protocol and decision rules fixed before the evaluation runs, unchanged | confirmed | protocol.md mtime 19:13:22. Analysis scripts last modified by 19:19:30. First evaluation decode about 19:24 (rows_main_eval seconds). No amendment. tables.py (19:36) only formats. plan.py was edited 45 s after the eval plan run started, but the current version reproduces the cached plan bit-for-bit (plan_repro.json). |
+| DEV files each read exactly once; no TEST/sealed reads | overstated | The code is clean: no sealed or TEST path in any script, broadcast_prep reads a hard-coded DEV list, capture_file_reads is 1 per file, imports do no I/O, and every __pycache__ outside the study predates it. However, the disclosed `find ... contrib examples -newer protocol.md` walk stat-ed the March dump(s) and the TEST files. The hard rule forbids stat-ing sealed data, so this is a metadata-only violation (no content read, honestly disclosed). |
+
+## Leakage, oracle and sealed-data notes
+
+- Sealed-data rule breach (metadata only, self-disclosed): one `find work/a3h work/handoff-check examples scripts contrib -newer protocol.md -type f` stat-ed every file under contrib/ and examples/. That includes the March transfer dump(s) and the TEST captures and keys, and any syn-test file under examples/. The rule forbids stat-ing sealed data. No content was opened; the study's code reads only the five DEV files, once each.
+- No unlabelled oracle leakage found. Selection of TCX20/HQ frames and K5/HQ eligibility uses clear mode bytes (verified independently, identical to the study). Gate classes, the fill wrongness and the truth fallback when the gate pins j9 are all labelled ORACLE. That fallback is realizable once j0..j8 are exact.
+- Tuning source wjs-01 shares the album and production with 5 evaluation sources (disclosed). No threshold was tuned on it, and the protocol predates the pilot.

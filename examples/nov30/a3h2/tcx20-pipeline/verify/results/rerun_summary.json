@@ -1,0 +1,342 @@
+{
+ "note": "verifier rerun: 76 evaluation-source base-pool roles NOT in the study sample, new masks (salt 9), frozen primary rule k=5, z*=2.0; independent rule implementation",
+ "run": {
+  "done": 76,
+  "complement": 76,
+  "seconds": 666.9,
+  "sampling_check": {
+   "base_pool": 176,
+   "reconstructed": 100,
+   "equals_study_records": true,
+   "case_index_match": true
+  },
+  "probe_sha256": "05f429ebd81479182f9ddc45a0aee6b80579b2bd6f12ffdfe7ba9a80c9574759"
+ },
+ "fresh": {
+  "n": 76,
+  "eligible_ngate2": 76,
+  "accept": {
+   "k": 61,
+   "n": 76,
+   "ci95": [
+    0.6954,
+    0.8851
+   ]
+  },
+  "exact58": {
+   "k": 61,
+   "n": 76,
+   "ci95": [
+    0.6954,
+    0.8851
+   ]
+  },
+  "correct_class": {
+   "k": 59,
+   "n": 76,
+   "ci95": [
+    0.6662,
+    0.864
+   ]
+  },
+  "unique59": {
+   "k": 41,
+   "n": 76,
+   "ci95": [
+    0.4213,
+    0.6545
+   ]
+  },
+  "false_accept": {
+   "k": 2,
+   "n": 76,
+   "ci95": [
+    0.0032,
+    0.0918
+   ]
+  },
+  "false_accept_among_accepts": {
+   "k": 2,
+   "n": 61,
+   "ci95": [
+    0.004,
+    0.1135
+   ]
+  },
+  "false_accept_wrong_j5_j8": {
+   "k": 0,
+   "n": 76,
+   "ci95": [
+    0.0,
+    0.0474
+   ],
+   "upper95_one_sided": 0.0387
+  },
+  "false_accept_wrong_j5_j8_among_accepts": {
+   "k": 0,
+   "n": 61,
+   "ci95": [
+    0.0,
+    0.0587
+   ],
+   "upper95_one_sided": 0.0479
+  },
+  "false_accept_j9_only": 2,
+  "false_accept_rows": [
+   {
+    "src": "librosa-vibeace",
+    "g": 25,
+    "n_gate": 8,
+    "z": 6.39,
+    "wrong58": false,
+    "n_classes": 7,
+    "margin": 0.000274
+   },
+   {
+    "src": "librosa-brahms",
+    "g": 28,
+    "n_gate": 7,
+    "z": 6.39,
+    "wrong58": false,
+    "n_classes": 2,
+    "margin": 0.000207
+   }
+  ],
+  "abstain_reasons": {
+   "empty_beam_lost": 7,
+   "empty_truth_fails_gate": 2,
+   "empty_other": 0,
+   "disagree": 6,
+   "below_floor": 0
+  },
+  "truth_in_beam": {
+   "k": 68,
+   "n": 76,
+   "ci95": [
+    0.8031,
+    0.9534
+   ]
+  },
+  "positive_control_truth_passes_gate": {
+   "k": 74,
+   "n": 76,
+   "ci95": [
+    0.9082,
+    0.9968
+   ]
+  },
+  "wrong_beam_prefixes": {
+   "enumerated": 312,
+   "with_survivors": 1
+  },
+  "wrong_prefix_survivor_cases": [
+   {
+    "src": "nov27-programme",
+    "g": 18,
+    "n_tcx": 8,
+    "n_hm": 6,
+    "n_gate": 2,
+    "truth_in_beam": false,
+    "wrong_beam_prefix_survivors": [
+     [
+      [
+       53,
+       121,
+       138
+      ],
+      21
+     ]
+    ],
+    "neighbour_survivors": [
+     [
+      [
+       53,
+       126,
+       138
+      ],
+      2,
+      false
+     ],
+     [
+      [
+       53,
+       121,
+       141
+      ],
+      61,
+      false
+     ],
+     [
+      [
+       53,
+       121,
+       198
+      ],
+      124,
+      true
+     ]
+    ],
+    "main": {
+     "status": "ok",
+     "correct": false,
+     "agree": false,
+     "z": 5.390003996193269,
+     "passes_floor": true,
+     "wrong58": true,
+     "decision": "abstain"
+    },
+    "wrong_j8_classes_under_true_prefix_in_ext": 68,
+    "ext": {
+     "correct": false,
+     "agree": false,
+     "z": 6.474092529131822,
+     "wrong58": false,
+     "decision": "abstain"
+    },
+    "ext_noTP": {
+     "correct": false,
+     "agree": false,
+     "z": 5.88620946213195,
+     "wrong58": true,
+     "decision": "abstain"
+    }
+   }
+  ],
+  "neighbours": {
+   "prefixes": 268,
+   "with_survivors": 3,
+   "truth_prefix_among": 1,
+   "ext_decision_changed": 0
+  },
+  "wrong_j8_survivors_under_true_prefix": 0,
+  "noTP": {
+   "cases": 68,
+   "accepts": {
+    "k": 0,
+    "n": 68,
+    "ci95": [
+     0.0,
+     0.0528
+    ],
+    "upper95_one_sided": 0.0431
+   },
+   "nonempty": 0
+  },
+  "noT_stress": {
+   "cases": 66,
+   "wrong_accepts": {
+    "k": 11,
+    "n": 66,
+    "ci95": [
+     0.0862,
+     0.2787
+    ]
+   },
+   "wrong58_accepts": 0,
+   "nonempty": 13
+  },
+  "j9_cautious_posthoc": {
+   "j9_committed": 56,
+   "false_accept": {
+    "k": 0,
+    "n": 76,
+    "ci95": [
+     0.0,
+     0.0474
+    ],
+    "upper95_one_sided": 0.0387
+   }
+  },
+  "accepted_multi_class_pools": {
+   "n": 8,
+   "truth_class_selected": 6
+  },
+  "by_n_gate": {
+   "2-3": {
+    "n": 4,
+    "accept": 1,
+    "fa": 0,
+    "fa58": 0
+   },
+   "4-5": {
+    "n": 3,
+    "accept": 1,
+    "fa": 0,
+    "fa58": 0
+   },
+   "6-7": {
+    "n": 8,
+    "accept": 5,
+    "fa": 1,
+    "fa58": 0
+   },
+   "8-10": {
+    "n": 21,
+    "accept": 16,
+    "fa": 1,
+    "fa58": 0
+   },
+   "11-15": {
+    "n": 40,
+    "accept": 38,
+    "fa": 0,
+    "fa58": 0
+   }
+  },
+  "by_source": {
+   "librosa-brahms": {
+    "n": 12,
+    "accept": 9,
+    "fa": 1
+   },
+   "librosa-fishin": {
+    "n": 34,
+    "accept": 29,
+    "fa": 0
+   },
+   "librosa-vibeace": {
+    "n": 21,
+    "accept": 18,
+    "fa": 1
+   },
+   "nov27-programme": {
+    "n": 9,
+    "accept": 5,
+    "fa": 0
+   }
+  }
+ },
+ "pooled_with_study_eval": {
+  "wrong_j5_j8_per_role": {
+   "k": 0,
+   "n": 176,
+   "ci95": [
+    0.0,
+    0.0207
+   ],
+   "upper95_one_sided": 0.0169
+  },
+  "wrong_j5_j8_per_accept": {
+   "k": 0,
+   "n": 133,
+   "ci95": [
+    0.0,
+    0.0274
+   ],
+   "upper95_one_sided": 0.0223
+  },
+  "any_wrong_per_accept": {
+   "k": 6,
+   "n": 133,
+   "ci95": [
+    0.0167,
+    0.0956
+   ]
+  },
+  "study_recomputed": {
+   "accept": 72,
+   "fa": 4,
+   "fa58": 0
+  }
+ }
+}

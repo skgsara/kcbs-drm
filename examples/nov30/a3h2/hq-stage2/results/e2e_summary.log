@@ -1,0 +1,167 @@
+{
+ "tuning": {
+  "with_floor": {
+   "n_roles": 14,
+   "main": {
+    "exact": 1,
+    "wrong_accept": 0,
+    "abstain": 13,
+    "truth_prefix_handed_on": 13,
+    "false_accepts_per_accept": 0.0,
+    "wrong_accept_cp95_upper_per_role": 0.19263617565013527
+   },
+   "truth_prefix_removed": {
+    "n": 13,
+    "wrong_accept": 0,
+    "cp95_upper": 0.20581666518655062
+   },
+   "truth_prefix_absent_in_main": {
+    "n": 1,
+    "wrong_accept": 0
+   },
+   "null_wrong_reference": {
+    "n": 5,
+    "exact": 0,
+    "wrong_accept": 0,
+    "abstain": 5,
+    "accept_cp95_upper": 0.450719728346941
+   },
+   "all_decisions_without_truth_or_any": {
+    "note": "main + removed + null decisions; exact accepts in null runs counted as accepts under a wrong reference",
+    "n": 32,
+    "accepts_wrong_or_null": 0
+   }
+  },
+  "without_floor": {
+   "n_roles": 14,
+   "main": {
+    "exact": 2,
+    "wrong_accept": 0,
+    "abstain": 12,
+    "truth_prefix_handed_on": 13,
+    "false_accepts_per_accept": 0.0,
+    "wrong_accept_cp95_upper_per_role": 0.19263617565013527
+   },
+   "truth_prefix_removed": {
+    "n": 13,
+    "wrong_accept": 0,
+    "cp95_upper": 0.20581666518655062
+   },
+   "truth_prefix_absent_in_main": {
+    "n": 1,
+    "wrong_accept": 0
+   },
+   "null_wrong_reference": {
+    "n": 5,
+    "exact": 0,
+    "wrong_accept": 0,
+    "abstain": 5,
+    "accept_cp95_upper": 0.450719728346941
+   },
+   "all_decisions_without_truth_or_any": {
+    "note": "main + removed + null decisions; exact accepts in null runs counted as accepts under a wrong reference",
+    "n": 32,
+    "accepts_wrong_or_null": 0
+   }
+  },
+  "stage2_truth_rank": [
+   1,
+   1,
+   3,
+   2,
+   2,
+   null,
+   1,
+   12,
+   9,
+   1,
+   1,
+   3,
+   1,
+   6
+  ]
+ },
+ "evaluation": {
+  "with_floor": {
+   "n_roles": 14,
+   "main": {
+    "exact": 1,
+    "wrong_accept": 0,
+    "abstain": 13,
+    "truth_prefix_handed_on": 11,
+    "false_accepts_per_accept": 0.0,
+    "wrong_accept_cp95_upper_per_role": 0.19263617565013527
+   },
+   "truth_prefix_removed": {
+    "n": 11,
+    "wrong_accept": 0,
+    "cp95_upper": 0.2384041903808526
+   },
+   "truth_prefix_absent_in_main": {
+    "n": 3,
+    "wrong_accept": 0
+   },
+   "null_wrong_reference": {
+    "n": 5,
+    "exact": 0,
+    "wrong_accept": 0,
+    "abstain": 5,
+    "accept_cp95_upper": 0.450719728346941
+   },
+   "all_decisions_without_truth_or_any": {
+    "note": "main + removed + null decisions; exact accepts in null runs counted as accepts under a wrong reference",
+    "n": 30,
+    "accepts_wrong_or_null": 0
+   }
+  },
+  "without_floor": {
+   "n_roles": 14,
+   "main": {
+    "exact": 4,
+    "wrong_accept": 0,
+    "abstain": 10,
+    "truth_prefix_handed_on": 11,
+    "false_accepts_per_accept": 0.0,
+    "wrong_accept_cp95_upper_per_role": 0.19263617565013527
+   },
+   "truth_prefix_removed": {
+    "n": 11,
+    "wrong_accept": 0,
+    "cp95_upper": 0.2384041903808526
+   },
+   "truth_prefix_absent_in_main": {
+    "n": 3,
+    "wrong_accept": 0
+   },
+   "null_wrong_reference": {
+    "n": 5,
+    "exact": 0,
+    "wrong_accept": 0,
+    "abstain": 5,
+    "accept_cp95_upper": 0.450719728346941
+   },
+   "all_decisions_without_truth_or_any": {
+    "note": "main + removed + null decisions; exact accepts in null runs counted as accepts under a wrong reference",
+    "n": 30,
+    "accepts_wrong_or_null": 0
+   }
+  },
+  "stage2_truth_rank": [
+   null,
+   1,
+   3,
+   1,
+   1,
+   null,
+   1,
+   1,
+   1,
+   1,
+   null,
+   1,
+   1,
+   1
+  ]
+ },
+ "floor": 0.85152
+}
