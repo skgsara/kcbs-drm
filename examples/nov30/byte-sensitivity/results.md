@@ -5,7 +5,9 @@
 - **ACELP speech families** (35% of broadcast frames): a single wrong late byte costs about 1–6 erased frames, but one byte, payload byte 6 (j = 2), must be exact.
 - **Census-weighted**, 42% of masked byte positions are must-exact, 46% can be guessed, and 12% are indifferent.
 
-The run followed the registration in [protocol.md](protocol.md) (commit `32b10d9`). The steady-state operational run, which supplies the milestone input, is reported separately below when it completes.
+The run followed the registration in [protocol.md](protocol.md) (commit `32b10d9`).
+
+**Steady-state milestone input: exact bytes are required.** With every group in the real receiver state, no strategy short of exact bytes gets below 25% equivalent frame erasure on ESR or LSD. For speech intelligibility, though, exact *early* bytes with filled late bytes recover most of it: eSTOI 0.76, against 0.32 when the hidden roles are concealed.
 
 ## What was run
 
@@ -104,3 +106,52 @@ The family is the majority family of the role's 15 frames, with ≥ 60% purity. 
 - HQ and VOI-TBE rows rest on 17 groups each.
 - The impulse design measures one corrupted group in a clean history. The operational state, where every group has unknown bytes, is in the steady-state run.
 - EERF is an energy- and spectrum-based scale. No listening test was done.
+
+## Steady-state operational run
+
+**What was run.**
+- Whole streams are decoded from reset by the stock decoder (`EVS_dec -q 32`), with every group in the receiver's real state:
+  - role 0 and role-1 bytes j = 0..4 exact;
+  - the 27 hidden bytes handled by each strategy.
+- A wrong mask value is one random XOR per (group, role, byte), as a wrong mask byte would act.
+- Results are expressed as the **equivalent i.i.d. frame-erasure rate**, read off each source's calibration decodes at 0–75% random erasure.
+- The table gives medians over sources: four speech sources (eSTOI) and five music sources.
+
+**Reproduce.**
+
+```bash
+python examples/nov30/byte-sensitivity/steady.py work/phase1/streams work/a1/steady --workers 2
+```
+
+The receipt is [steady.json](steady.json).
+
+**Control.** The calibration is monotone for every source and metric except the high-band LSD of one speech source. That metric is withdrawn for that source, as registered.
+
+| Strategy (hidden bytes) | Speech eSTOI | Speech eq. erasure (eSTOI) | Speech eq. erasure (LSD) | Music eq. erasure (LSD) |
+|---|---:|---:|---:|---:|
+| Conceal roles 1–3 (about today's receiver) | 0.317 | 69% | 62% | 64% |
+| Role 1 from a neighbouring frame, roles 2–3 concealed | 0.490 | 54% | 51% | 68% |
+| Role 1 random, roles 2–3 concealed | 0.476 | 55% | 55% | 68% |
+| Everything random | 0.344 | 67% | 54% | > 75% |
+| *Oracle:* role 1 exact, roles 2–3 concealed | 0.553 | 47% | 45% | 48% |
+| *Oracle:* roles 1–2 exact, role 3 concealed | 0.775 | 23% | 25% | 27% |
+| *Oracle early bytes:* j ≤ 4 exact, later bytes from a neighbouring frame | 0.758 | 25% | 26% | 65% |
+| *Oracle early bytes:* j ≤ 4 exact, later bytes random | 0.717 | 29% | 33% | 65% |
+| *Oracle prefix:* j ≤ 6 exact, rest random | 0.762 | 25% | 24% | 55% |
+| *Oracle prefix:* j ≤ 7 exact | 0.815 | 19% | 16% | 50% |
+| *Oracle prefix:* j ≤ 8 exact | 0.830 | 17% | 14% | 36% |
+| *Oracle prefix:* j ≤ 9 exact (only role 3 j=10 random, which is clear on air anyway) | 0.999 | 0% | 3% | 10% |
+
+**Registered milestone input.**
+- No strategy without exact bytes reaches 25% on ESR or LSD. Conceal and fill strategies sit at 51–68%, and guessing everything is worse.
+- So under the registered rule, **exact bytes are required** for a perceptual milestone at these levels.
+
+**Speech and music differ, and that shapes the next method.**
+- **Speech.** Exact early bytes (j ≤ 4) of the hidden roles, with the late bytes filled from a neighbouring frame, give eSTOI 0.76 (25% equivalent erasure). Concealment gives 0.32. Getting only the early bytes right recovers most speech intelligibility.
+- **Music.** The same strategy is no better than concealment (65% vs 64%). TCX and HQ need nearly the whole role exact.
+- **Oracle role 1 alone.** It improves speech only from 0.32 to 0.55 eSTOI; recovering more roles matters more.
+
+**Limits.**
+- The five music and four speech sources are synthetic encodes.
+- eSTOI ignores everything above 8 kHz.
+- The mode-aware per-frame policy suggested by the impulse map was not run here. It would conceal TCX/HQ role frames and decode ACELP role frames with exact early bytes.
