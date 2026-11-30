@@ -1,0 +1,3567 @@
+{
+ "condition_A_end_to_end": {
+  "oracle": "reference role r-1 = true role r-1 (ORACLE)",
+  "cases": [
+   {
+    "id": 262,
+    "role": 3,
+    "source": "prior/wjs-10-return-voyage",
+    "n_lr": 5,
+    "n_scored": 5,
+    "n_self_pairs": 4,
+    "stage1_rank": 58,
+    "stage2_rank": null,
+    "lost": "stage1->2 (not in top-P1)",
+    "outcome": "abstain",
+    "n_classes": 2354,
+    "reason": "self does not rank the prev-selected class first",
+    "outcome_with_truth_prefix": "abstain",
+    "seconds": 113.8
+   },
+   {
+    "id": 308,
+    "role": 3,
+    "source": "prior/wjs-13-cuckoos",
+    "n_lr": 5,
+    "n_scored": 5,
+    "n_self_pairs": 0,
+    "stage1_rank": 1,
+    "stage2_rank": null,
+    "lost": "stage2",
+    "outcome": "abstain",
+    "n_classes": 2512,
+    "reason": "no self pair",
+    "outcome_with_truth_prefix": "abstain",
+    "seconds": 106.3
+   },
+   {
+    "id": 79,
+    "role": 3,
+    "source": "eval/librosa-vibeace",
+    "n_lr": 5,
+    "n_scored": 5,
+    "n_self_pairs": 3,
+    "stage1_rank": 38,
+    "stage2_rank": null,
+    "lost": "stage1->2 (not in top-P1)",
+    "outcome": "abstain",
+    "n_classes": 2405,
+    "reason": "self does not rank the prev-selected class first",
+    "outcome_with_truth_prefix": "exact",
+    "seconds": 112.5
+   },
+   {
+    "id": 108,
+    "role": 3,
+    "source": "eval/librosa-fishin",
+    "n_lr": 5,
+    "n_scored": 5,
+    "n_self_pairs": 3,
+    "stage1_rank": 12,
+    "stage2_rank": null,
+    "lost": "stage2",
+    "outcome": "abstain",
+    "n_classes": 1952,
+    "reason": "self does not rank the prev-selected class first",
+    "outcome_with_truth_prefix": "abstain",
+    "seconds": 115.4
+   },
+   {
+    "id": 134,
+    "role": 3,
+    "source": "prior/wjs-04-merry-laughter",
+    "n_lr": 7,
+    "n_scored": 5,
+    "n_self_pairs": 3,
+    "stage1_rank": 58,
+    "stage2_rank": null,
+    "lost": "stage1->2 (not in top-P1)",
+    "outcome": "abstain",
+    "n_classes": 447,
+    "reason": "self does not rank the prev-selected class first",
+    "outcome_with_truth_prefix": "abstain",
+    "seconds": 114.4
+   },
+   {
+    "id": 93,
+    "role": 3,
+    "source": "eval/librosa-brahms",
+    "n_lr": 9,
+    "n_scored": 8,
+    "n_self_pairs": 8,
+    "stage1_rank": 26,
+    "stage2_rank": null,
+    "lost": "stage2",
+    "outcome": "abstain",
+    "n_classes": 65,
+    "reason": "self does not rank the prev-selected class first",
+    "outcome_with_truth_prefix": "exact",
+    "seconds": 159.6
+   },
+   {
+    "id": 5,
+    "role": 3,
+    "source": "eval/nov27-programme",
+    "n_lr": 15,
+    "n_scored": 14,
+    "n_self_pairs": 12,
+    "stage1_rank": 1,
+    "stage2_rank": null,
+    "lost": "stage2",
+    "outcome": "abstain",
+    "n_classes": 0,
+    "reason": "no gate survivor",
+    "outcome_with_truth_prefix": "exact",
+    "seconds": 254.6
+   },
+   {
+    "id": 234,
+    "role": 3,
+    "source": "prior/wjs-07-wellside",
+    "n_lr": 9,
+    "n_scored": 9,
+    "n_self_pairs": 8,
+    "stage1_rank": 1,
+    "stage2_rank": null,
+    "lost": "stage2",
+    "outcome": "abstain",
+    "n_classes": 16,
+    "reason": "self does not rank the prev-selected class first",
+    "outcome_with_truth_prefix": "exact",
+    "seconds": 164.7
+   }
+  ],
+  "outcomes": {
+   "n_cases": 8,
+   "counts": {
+    "abstain": 8
+   },
+   "exact_role_rate": {
+    "k": 0,
+    "n": 8,
+    "frac": 0.0
+   },
+   "coverage": {
+    "k": 0,
+    "n": 8,
+    "frac": 0.0
+   },
+   "false_accept_rate": {
+    "k": 0,
+    "n": 0,
+    "frac": null
+   }
+  },
+  "lost": {
+   "stage1->2 (not in top-P1)": 3,
+   "stage2": 5
+  },
+  "stage1": {
+   "n": 8,
+   "survive_all_steps_B64": {
+    "k": 8,
+    "n": 8,
+    "frac": 1.0
+   },
+   "survive_per_step_B64": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "survive_all_steps_B128": {
+    "k": 8,
+    "n": 8,
+    "frac": 1.0
+   },
+   "survive_per_step_B128": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "survive_all_steps_B256": {
+    "k": 8,
+    "n": 8,
+    "frac": 1.0
+   },
+   "survive_per_step_B256": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "truth_final_rank": [
+    58,
+    1,
+    38,
+    12,
+    58,
+    26,
+    1,
+    1
+   ],
+   "truth_in_top1": {
+    "k": 3,
+    "n": 8,
+    "frac": 0.375
+   },
+   "truth_in_top4": {
+    "k": 3,
+    "n": 8,
+    "frac": 0.375
+   },
+   "truth_in_top16": {
+    "k": 4,
+    "n": 8,
+    "frac": 0.5
+   },
+   "truth_in_top32": {
+    "k": 5,
+    "n": 8,
+    "frac": 0.625
+   },
+   "lost_steps": {
+    "none": 8
+   },
+   "seconds_median": 4.05
+  },
+  "stage2": {
+   "n": 8,
+   "sim": {
+    "P1_B16": {
+     "n": 8,
+     "survive_per_step": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P1_B32": {
+     "n": 8,
+     "survive_per_step": [
+      2,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P1_B64": {
+     "n": 8,
+     "survive_per_step": [
+      3,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P1_B128": {
+     "n": 8,
+     "survive_per_step": [
+      3,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P1_B256": {
+     "n": 8,
+     "survive_per_step": [
+      3,
+      1,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P4_B16": {
+     "n": 8,
+     "survive_per_step": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P4_B32": {
+     "n": 8,
+     "survive_per_step": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P4_B64": {
+     "n": 8,
+     "survive_per_step": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P4_B128": {
+     "n": 8,
+     "survive_per_step": [
+      2,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P4_B256": {
+     "n": 8,
+     "survive_per_step": [
+      3,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P16_B16": {
+     "n": 8,
+     "survive_per_step": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P16_B32": {
+     "n": 8,
+     "survive_per_step": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P16_B64": {
+     "n": 8,
+     "survive_per_step": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P16_B128": {
+     "n": 8,
+     "survive_per_step": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P16_B256": {
+     "n": 8,
+     "survive_per_step": [
+      2,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P32_B16": {
+     "n": 8,
+     "survive_per_step": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P32_B32": {
+     "n": 8,
+     "survive_per_step": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P32_B64": {
+     "n": 8,
+     "survive_per_step": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P32_B128": {
+     "n": 8,
+     "survive_per_step": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P32_B256": {
+     "n": 8,
+     "survive_per_step": [
+      2,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    }
+   },
+   "truth_sibling_rank_by_step": {
+    "j4": {
+     "n": 5,
+     "median": 25.0,
+     "top1": 1,
+     "top16": 2,
+     "values": [
+      1,
+      4,
+      25,
+      54,
+      26
+     ]
+    },
+    "j5": {
+     "n": 2,
+     "median": 30.5,
+     "top1": 0,
+     "top16": 1,
+     "values": [
+      7,
+      54
+     ]
+    }
+   },
+   "seconds_median": 83.0
+  },
+  "stage4": {
+   "n": 8,
+   "prefixes": [
+    {
+     "id": 262,
+     "n_lr": 5,
+     "n_enumerated": 65536,
+     "n_survivors": 759,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 5.5,
+     "within": null
+    },
+    {
+     "id": 262,
+     "n_lr": 5,
+     "n_enumerated": 65536,
+     "n_survivors": 748,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 5.5,
+     "within": null
+    },
+    {
+     "id": 262,
+     "n_lr": 5,
+     "n_enumerated": 65536,
+     "n_survivors": 847,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 5.6,
+     "within": null
+    },
+    {
+     "id": 262,
+     "n_lr": 5,
+     "n_enumerated": 65536,
+     "n_survivors": 759,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 5.5,
+     "within": null
+    },
+    {
+     "id": 262,
+     "n_lr": 5,
+     "n_enumerated": 65536,
+     "n_survivors": 794,
+     "is_truth_prefix": true,
+     "diag": true,
+     "seconds": 5.8,
+     "within": {
+      "truth_in_part": true,
+      "n_classes": 794,
+      "truth_prev_rank": 1,
+      "truth_self_rank": 76,
+      "truth_prev_margin": 0.0015,
+      "truth_self_margin": -0.032
+     }
+    },
+    {
+     "id": 308,
+     "n_lr": 5,
+     "n_enumerated": 65536,
+     "n_survivors": 640,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 5.3,
+     "within": null
+    },
+    {
+     "id": 308,
+     "n_lr": 5,
+     "n_enumerated": 65536,
+     "n_survivors": 630,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 5.2,
+     "within": null
+    },
+    {
+     "id": 308,
+     "n_lr": 5,
+     "n_enumerated": 65536,
+     "n_survivors": 632,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 5.2,
+     "within": null
+    },
+    {
+     "id": 308,
+     "n_lr": 5,
+     "n_enumerated": 65536,
+     "n_survivors": 610,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 5.3,
+     "within": null
+    },
+    {
+     "id": 308,
+     "n_lr": 5,
+     "n_enumerated": 65536,
+     "n_survivors": 319,
+     "is_truth_prefix": true,
+     "diag": true,
+     "seconds": 4.2,
+     "within": {
+      "truth_in_part": true,
+      "n_classes": 319,
+      "truth_prev_rank": 1,
+      "truth_self_rank": null,
+      "truth_prev_margin": 0.0226,
+      "truth_self_margin": null
+     }
+    },
+    {
+     "id": 79,
+     "n_lr": 5,
+     "n_enumerated": 65536,
+     "n_survivors": 604,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 5.4,
+     "within": null
+    },
+    {
+     "id": 79,
+     "n_lr": 5,
+     "n_enumerated": 65536,
+     "n_survivors": 620,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 5.3,
+     "within": null
+    },
+    {
+     "id": 79,
+     "n_lr": 5,
+     "n_enumerated": 65536,
+     "n_survivors": 564,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 5.1,
+     "within": null
+    },
+    {
+     "id": 79,
+     "n_lr": 5,
+     "n_enumerated": 65536,
+     "n_survivors": 617,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 5.3,
+     "within": null
+    },
+    {
+     "id": 79,
+     "n_lr": 5,
+     "n_enumerated": 65536,
+     "n_survivors": 1250,
+     "is_truth_prefix": true,
+     "diag": true,
+     "seconds": 5.6,
+     "within": {
+      "truth_in_part": true,
+      "n_classes": 1250,
+      "truth_prev_rank": 1,
+      "truth_self_rank": 1,
+      "truth_prev_margin": 0.0197,
+      "truth_self_margin": 0.0098
+     }
+    },
+    {
+     "id": 108,
+     "n_lr": 5,
+     "n_enumerated": 65536,
+     "n_survivors": 511,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 5.6,
+     "within": null
+    },
+    {
+     "id": 108,
+     "n_lr": 5,
+     "n_enumerated": 65536,
+     "n_survivors": 484,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 5.9,
+     "within": null
+    },
+    {
+     "id": 108,
+     "n_lr": 5,
+     "n_enumerated": 65536,
+     "n_survivors": 476,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 5.9,
+     "within": null
+    },
+    {
+     "id": 108,
+     "n_lr": 5,
+     "n_enumerated": 65536,
+     "n_survivors": 481,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 5.5,
+     "within": null
+    },
+    {
+     "id": 108,
+     "n_lr": 5,
+     "n_enumerated": 65536,
+     "n_survivors": 496,
+     "is_truth_prefix": true,
+     "diag": true,
+     "seconds": 5.5,
+     "within": {
+      "truth_in_part": true,
+      "n_classes": 496,
+      "truth_prev_rank": 1,
+      "truth_self_rank": 260,
+      "truth_prev_margin": 0.0066,
+      "truth_self_margin": -0.0792
+     }
+    },
+    {
+     "id": 134,
+     "n_lr": 7,
+     "n_enumerated": 65536,
+     "n_survivors": 113,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 5.5,
+     "within": null
+    },
+    {
+     "id": 134,
+     "n_lr": 7,
+     "n_enumerated": 65536,
+     "n_survivors": 114,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 5.5,
+     "within": null
+    },
+    {
+     "id": 134,
+     "n_lr": 7,
+     "n_enumerated": 65536,
+     "n_survivors": 115,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 5.7,
+     "within": null
+    },
+    {
+     "id": 134,
+     "n_lr": 7,
+     "n_enumerated": 65536,
+     "n_survivors": 105,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 5.4,
+     "within": null
+    },
+    {
+     "id": 134,
+     "n_lr": 7,
+     "n_enumerated": 65536,
+     "n_survivors": 123,
+     "is_truth_prefix": true,
+     "diag": true,
+     "seconds": 5.1,
+     "within": {
+      "truth_in_part": true,
+      "n_classes": 123,
+      "truth_prev_rank": 1,
+      "truth_self_rank": 2,
+      "truth_prev_margin": 0.013,
+      "truth_self_margin": -0.0055
+     }
+    },
+    {
+     "id": 93,
+     "n_lr": 9,
+     "n_enumerated": 65536,
+     "n_survivors": 11,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 4.8,
+     "within": null
+    },
+    {
+     "id": 93,
+     "n_lr": 9,
+     "n_enumerated": 65536,
+     "n_survivors": 8,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 4.9,
+     "within": null
+    },
+    {
+     "id": 93,
+     "n_lr": 9,
+     "n_enumerated": 65536,
+     "n_survivors": 19,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 5.2,
+     "within": null
+    },
+    {
+     "id": 93,
+     "n_lr": 9,
+     "n_enumerated": 65536,
+     "n_survivors": 27,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 5.2,
+     "within": null
+    },
+    {
+     "id": 93,
+     "n_lr": 9,
+     "n_enumerated": 65536,
+     "n_survivors": 34,
+     "is_truth_prefix": true,
+     "diag": true,
+     "seconds": 4.7,
+     "within": {
+      "truth_in_part": true,
+      "n_classes": 34,
+      "truth_prev_rank": 1,
+      "truth_self_rank": 1,
+      "truth_prev_margin": 0.0549,
+      "truth_self_margin": 0.0191
+     }
+    },
+    {
+     "id": 5,
+     "n_lr": 15,
+     "n_enumerated": 65536,
+     "n_survivors": 0,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 5.2,
+     "within": null
+    },
+    {
+     "id": 5,
+     "n_lr": 15,
+     "n_enumerated": 65536,
+     "n_survivors": 0,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 5.5,
+     "within": null
+    },
+    {
+     "id": 5,
+     "n_lr": 15,
+     "n_enumerated": 65536,
+     "n_survivors": 0,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 5.3,
+     "within": null
+    },
+    {
+     "id": 5,
+     "n_lr": 15,
+     "n_enumerated": 65536,
+     "n_survivors": 0,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 5.2,
+     "within": null
+    },
+    {
+     "id": 5,
+     "n_lr": 15,
+     "n_enumerated": 65536,
+     "n_survivors": 1,
+     "is_truth_prefix": true,
+     "diag": true,
+     "seconds": 4.9,
+     "within": {
+      "truth_in_part": true,
+      "n_classes": 1,
+      "truth_prev_rank": 1,
+      "truth_self_rank": 1,
+      "truth_prev_margin": null,
+      "truth_self_margin": null
+     }
+    },
+    {
+     "id": 234,
+     "n_lr": 9,
+     "n_enumerated": 65536,
+     "n_survivors": 4,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 4.3,
+     "within": null
+    },
+    {
+     "id": 234,
+     "n_lr": 9,
+     "n_enumerated": 65536,
+     "n_survivors": 3,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 4.5,
+     "within": null
+    },
+    {
+     "id": 234,
+     "n_lr": 9,
+     "n_enumerated": 65536,
+     "n_survivors": 4,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 4.5,
+     "within": null
+    },
+    {
+     "id": 234,
+     "n_lr": 9,
+     "n_enumerated": 65536,
+     "n_survivors": 5,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 4.2,
+     "within": null
+    },
+    {
+     "id": 234,
+     "n_lr": 9,
+     "n_enumerated": 65536,
+     "n_survivors": 23,
+     "is_truth_prefix": true,
+     "diag": true,
+     "seconds": 5.2,
+     "within": {
+      "truth_in_part": true,
+      "n_classes": 23,
+      "truth_prev_rank": 1,
+      "truth_self_rank": 1,
+      "truth_prev_margin": 0.081,
+      "truth_self_margin": 0.0453
+     }
+    }
+   ],
+   "truth_within_own_prefix": {
+    "n": 8,
+    "prev_rank1": 8,
+    "self_rank1": 4,
+    "both_rank1": 4,
+    "rows": [
+     {
+      "truth_in_part": true,
+      "n_classes": 794,
+      "truth_prev_rank": 1,
+      "truth_self_rank": 76,
+      "truth_prev_margin": 0.0015,
+      "truth_self_margin": -0.032
+     },
+     {
+      "truth_in_part": true,
+      "n_classes": 319,
+      "truth_prev_rank": 1,
+      "truth_self_rank": null,
+      "truth_prev_margin": 0.0226,
+      "truth_self_margin": null
+     },
+     {
+      "truth_in_part": true,
+      "n_classes": 1250,
+      "truth_prev_rank": 1,
+      "truth_self_rank": 1,
+      "truth_prev_margin": 0.0197,
+      "truth_self_margin": 0.0098
+     },
+     {
+      "truth_in_part": true,
+      "n_classes": 496,
+      "truth_prev_rank": 1,
+      "truth_self_rank": 260,
+      "truth_prev_margin": 0.0066,
+      "truth_self_margin": -0.0792
+     },
+     {
+      "truth_in_part": true,
+      "n_classes": 123,
+      "truth_prev_rank": 1,
+      "truth_self_rank": 2,
+      "truth_prev_margin": 0.013,
+      "truth_self_margin": -0.0055
+     },
+     {
+      "truth_in_part": true,
+      "n_classes": 34,
+      "truth_prev_rank": 1,
+      "truth_self_rank": 1,
+      "truth_prev_margin": 0.0549,
+      "truth_self_margin": 0.0191
+     },
+     {
+      "truth_in_part": true,
+      "n_classes": 1,
+      "truth_prev_rank": 1,
+      "truth_self_rank": 1,
+      "truth_prev_margin": null,
+      "truth_self_margin": null
+     },
+     {
+      "truth_in_part": true,
+      "n_classes": 23,
+      "truth_prev_rank": 1,
+      "truth_self_rank": 1,
+      "truth_prev_margin": 0.081,
+      "truth_self_margin": 0.0453
+     }
+    ]
+   },
+   "with_truth_prefix_outcomes": {
+    "n_cases": 8,
+    "counts": {
+     "abstain": 4,
+     "exact": 4
+    },
+    "exact_role_rate": {
+     "k": 4,
+     "n": 8,
+     "frac": 0.5
+    },
+    "coverage": {
+     "k": 4,
+     "n": 8,
+     "frac": 0.5
+    },
+    "false_accept_rate": {
+     "k": 0,
+     "n": 4,
+     "frac": 0.0
+    }
+   },
+   "with_truth_prefix_rows": [
+    {
+     "id": 262,
+     "n_lr": 5,
+     "outcome": "abstain",
+     "n_classes": 3148,
+     "truth_prev_rank": 29,
+     "truth_self_rank": 187,
+     "reason": "self does not rank the prev-selected class first"
+    },
+    {
+     "id": 308,
+     "n_lr": 5,
+     "outcome": "abstain",
+     "n_classes": 2831,
+     "truth_prev_rank": 1,
+     "truth_self_rank": null,
+     "reason": "no self pair"
+    },
+    {
+     "id": 79,
+     "n_lr": 5,
+     "outcome": "exact",
+     "n_classes": 3655,
+     "truth_prev_rank": 1,
+     "truth_self_rank": 1,
+     "reason": null
+    },
+    {
+     "id": 108,
+     "n_lr": 5,
+     "outcome": "abstain",
+     "n_classes": 2448,
+     "truth_prev_rank": 1,
+     "truth_self_rank": 1209,
+     "reason": "self does not rank the prev-selected class first"
+    },
+    {
+     "id": 134,
+     "n_lr": 7,
+     "outcome": "abstain",
+     "n_classes": 570,
+     "truth_prev_rank": 1,
+     "truth_self_rank": 10,
+     "reason": "self does not rank the prev-selected class first"
+    },
+    {
+     "id": 93,
+     "n_lr": 9,
+     "outcome": "exact",
+     "n_classes": 99,
+     "truth_prev_rank": 1,
+     "truth_self_rank": 1,
+     "reason": null
+    },
+    {
+     "id": 5,
+     "n_lr": 15,
+     "outcome": "exact",
+     "n_classes": 1,
+     "truth_prev_rank": 1,
+     "truth_self_rank": 1,
+     "reason": null
+    },
+    {
+     "id": 234,
+     "n_lr": 9,
+     "outcome": "exact",
+     "n_classes": 39,
+     "truth_prev_rank": 1,
+     "truth_self_rank": 1,
+     "reason": null
+    }
+   ],
+   "seconds_median": 21.15
+  },
+  "seconds_total": 1141.3,
+  "stage2_tie_groups": {
+   "rows": [
+    {
+     "id": 262,
+     "n_lr": 5,
+     "top_tie_group": 6,
+     "truth_rank": null,
+     "truth_distinct_score_rank": null,
+     "truth_tie_group": null
+    },
+    {
+     "id": 308,
+     "n_lr": 5,
+     "top_tie_group": 1,
+     "truth_rank": null,
+     "truth_distinct_score_rank": null,
+     "truth_tie_group": null
+    },
+    {
+     "id": 79,
+     "n_lr": 5,
+     "top_tie_group": 1,
+     "truth_rank": null,
+     "truth_distinct_score_rank": null,
+     "truth_tie_group": null
+    },
+    {
+     "id": 108,
+     "n_lr": 5,
+     "top_tie_group": 1,
+     "truth_rank": null,
+     "truth_distinct_score_rank": null,
+     "truth_tie_group": null
+    },
+    {
+     "id": 134,
+     "n_lr": 7,
+     "top_tie_group": 2,
+     "truth_rank": null,
+     "truth_distinct_score_rank": null,
+     "truth_tie_group": null
+    },
+    {
+     "id": 93,
+     "n_lr": 9,
+     "top_tie_group": 2,
+     "truth_rank": null,
+     "truth_distinct_score_rank": null,
+     "truth_tie_group": null
+    },
+    {
+     "id": 5,
+     "n_lr": 15,
+     "top_tie_group": 1,
+     "truth_rank": null,
+     "truth_distinct_score_rank": null,
+     "truth_tie_group": null
+    },
+    {
+     "id": 234,
+     "n_lr": 9,
+     "top_tie_group": 1,
+     "truth_rank": null,
+     "truth_distinct_score_rank": null,
+     "truth_tie_group": null
+    }
+   ],
+   "truth_in_top_tie_group": 0,
+   "truth_distinct_rank_le4": 0,
+   "n": 8
+  }
+ },
+ "condition_A_role2_stage1_2": {
+  "cases": [
+   {
+    "id": 120,
+    "role": 2,
+    "source": "prior/wjs-01-happy-country",
+    "n_lr": 9,
+    "n_scored": 7,
+    "n_self_pairs": 5,
+    "stage1_rank": 8,
+    "stage2_rank": null,
+    "lost": "stage2",
+    "outcome": "abstain",
+    "n_classes": 0,
+    "reason": "no gate survivor",
+    "outcome_with_truth_prefix": null,
+    "seconds": 115.3
+   },
+   {
+    "id": 69,
+    "role": 2,
+    "source": "eval/wangjaesan-02-seashore",
+    "n_lr": 7,
+    "n_scored": 7,
+    "n_self_pairs": 5,
+    "stage1_rank": 13,
+    "stage2_rank": null,
+    "lost": "stage2",
+    "outcome": "abstain",
+    "n_classes": 0,
+    "reason": "no gate survivor",
+    "outcome_with_truth_prefix": null,
+    "seconds": 111.3
+   },
+   {
+    "id": 230,
+    "role": 2,
+    "source": "prior/wjs-07-wellside",
+    "n_lr": 5,
+    "n_scored": 5,
+    "n_self_pairs": 4,
+    "stage1_rank": 1,
+    "stage2_rank": null,
+    "lost": "stage2",
+    "outcome": "abstain",
+    "n_classes": 0,
+    "reason": "no gate survivor",
+    "outcome_with_truth_prefix": null,
+    "seconds": 80.1
+   },
+   {
+    "id": 313,
+    "role": 2,
+    "source": "prior/wjs-13-cuckoos",
+    "n_lr": 6,
+    "n_scored": 5,
+    "n_self_pairs": 5,
+    "stage1_rank": 1,
+    "stage2_rank": null,
+    "lost": "stage2",
+    "outcome": "abstain",
+    "n_classes": 0,
+    "reason": "no gate survivor",
+    "outcome_with_truth_prefix": null,
+    "seconds": 79.8
+   }
+  ],
+  "lost": {
+   "stage2": 4
+  },
+  "stage1": {
+   "n": 4,
+   "survive_all_steps_B64": {
+    "k": 4,
+    "n": 4,
+    "frac": 1.0
+   },
+   "survive_per_step_B64": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "survive_all_steps_B128": {
+    "k": 4,
+    "n": 4,
+    "frac": 1.0
+   },
+   "survive_per_step_B128": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "survive_all_steps_B256": {
+    "k": 4,
+    "n": 4,
+    "frac": 1.0
+   },
+   "survive_per_step_B256": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "truth_final_rank": [
+    8,
+    13,
+    1,
+    1
+   ],
+   "truth_in_top1": {
+    "k": 2,
+    "n": 4,
+    "frac": 0.5
+   },
+   "truth_in_top4": {
+    "k": 2,
+    "n": 4,
+    "frac": 0.5
+   },
+   "truth_in_top16": {
+    "k": 4,
+    "n": 4,
+    "frac": 1.0
+   },
+   "truth_in_top32": {
+    "k": 4,
+    "n": 4,
+    "frac": 1.0
+   },
+   "lost_steps": {
+    "none": 4
+   },
+   "seconds_median": 3.75
+  },
+  "stage2": {
+   "n": 4,
+   "sim": {
+    "P1_B16": {
+     "n": 4,
+     "survive_per_step": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P1_B32": {
+     "n": 4,
+     "survive_per_step": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P1_B64": {
+     "n": 4,
+     "survive_per_step": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P1_B128": {
+     "n": 4,
+     "survive_per_step": [
+      2,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P1_B256": {
+     "n": 4,
+     "survive_per_step": [
+      2,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P4_B16": {
+     "n": 4,
+     "survive_per_step": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P4_B32": {
+     "n": 4,
+     "survive_per_step": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P4_B64": {
+     "n": 4,
+     "survive_per_step": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P4_B128": {
+     "n": 4,
+     "survive_per_step": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P4_B256": {
+     "n": 4,
+     "survive_per_step": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P16_B16": {
+     "n": 4,
+     "survive_per_step": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P16_B32": {
+     "n": 4,
+     "survive_per_step": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P16_B64": {
+     "n": 4,
+     "survive_per_step": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P16_B128": {
+     "n": 4,
+     "survive_per_step": [
+      1,
+      1,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P16_B256": {
+     "n": 4,
+     "survive_per_step": [
+      3,
+      1,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P32_B16": {
+     "n": 4,
+     "survive_per_step": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P32_B32": {
+     "n": 4,
+     "survive_per_step": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P32_B64": {
+     "n": 4,
+     "survive_per_step": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P32_B128": {
+     "n": 4,
+     "survive_per_step": [
+      1,
+      1,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    },
+    "P32_B256": {
+     "n": 4,
+     "survive_per_step": [
+      1,
+      1,
+      0,
+      0
+     ],
+     "survive_all": 0,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 0,
+     "truth_in_top4": 0,
+     "truth_in_top8": 0,
+     "truth_in_top16": 0,
+     "truth_in_top32": 0
+    }
+   },
+   "truth_sibling_rank_by_step": {
+    "j4": {
+     "n": 4,
+     "median": 29.0,
+     "top1": 1,
+     "top16": 2,
+     "values": [
+      1,
+      6,
+      52,
+      114
+     ]
+    },
+    "j5": {
+     "n": 1,
+     "median": 36.0,
+     "top1": 0,
+     "top16": 0,
+     "values": [
+      36
+     ]
+    },
+    "j6": {
+     "n": 1,
+     "median": 44.0,
+     "top1": 0,
+     "top16": 0,
+     "values": [
+      44
+     ]
+    }
+   },
+   "seconds_median": 91.95
+  },
+  "seconds_total": 386.5
+ },
+ "condition_A_stage1_all": {
+  "n": 36,
+  "survive_all_steps_B64": {
+   "k": 32,
+   "n": 36,
+   "frac": 0.889
+  },
+  "survive_per_step_B64": [
+   36,
+   34,
+   34,
+   32
+  ],
+  "survive_all_steps_B128": {
+   "k": 34,
+   "n": 36,
+   "frac": 0.944
+  },
+  "survive_per_step_B128": [
+   36,
+   35,
+   35,
+   34
+  ],
+  "survive_all_steps_B256": {
+   "k": 34,
+   "n": 36,
+   "frac": 0.944
+  },
+  "survive_per_step_B256": [
+   36,
+   35,
+   35,
+   34
+  ],
+  "truth_final_rank": [
+   58,
+   1,
+   38,
+   12,
+   58,
+   26,
+   1,
+   1,
+   8,
+   13,
+   1,
+   1,
+   1,
+   1,
+   1,
+   119,
+   28,
+   8,
+   1,
+   4,
+   1,
+   30,
+   8,
+   11,
+   1,
+   42,
+   null,
+   15,
+   2,
+   null,
+   13,
+   4,
+   12,
+   1,
+   1,
+   2
+  ],
+  "truth_in_top1": {
+   "k": 13,
+   "n": 36,
+   "frac": 0.361
+  },
+  "truth_in_top4": {
+   "k": 17,
+   "n": 36,
+   "frac": 0.472
+  },
+  "truth_in_top16": {
+   "k": 26,
+   "n": 36,
+   "frac": 0.722
+  },
+  "truth_in_top32": {
+   "k": 29,
+   "n": 36,
+   "frac": 0.806
+  },
+  "lost_steps": {
+   "none": 34,
+   "j1": 1,
+   "j3": 1
+  },
+  "seconds_median": 4.1
+ },
+ "condition_B_stage2": {
+  "oracle": "none beyond broadcast",
+  "cases": [
+   {
+    "id": 18,
+    "role": 1,
+    "source": "eval/nov27-programme",
+    "n_lr": 5,
+    "n_scored": 5,
+    "n_self_pairs": 4,
+    "stage1_rank": null,
+    "stage2_rank": 19,
+    "lost": "stage2->4 (not in top-K)",
+    "outcome": "abstain",
+    "n_classes": 0,
+    "reason": "no gate survivor",
+    "outcome_with_truth_prefix": null,
+    "seconds": 48.3
+   },
+   {
+    "id": 312,
+    "role": 1,
+    "source": "prior/wjs-13-cuckoos",
+    "n_lr": 5,
+    "n_scored": 5,
+    "n_self_pairs": 4,
+    "stage1_rank": null,
+    "stage2_rank": 2,
+    "lost": "stage2->4 (not in top-K)",
+    "outcome": "abstain",
+    "n_classes": 0,
+    "reason": "no gate survivor",
+    "outcome_with_truth_prefix": null,
+    "seconds": 51.1
+   },
+   {
+    "id": 66,
+    "role": 1,
+    "source": "eval/wangjaesan-02-seashore",
+    "n_lr": 6,
+    "n_scored": 5,
+    "n_self_pairs": 2,
+    "stage1_rank": null,
+    "stage2_rank": null,
+    "lost": "stage2",
+    "outcome": "abstain",
+    "n_classes": 0,
+    "reason": "no gate survivor",
+    "outcome_with_truth_prefix": null,
+    "seconds": 47.2
+   },
+   {
+    "id": 75,
+    "role": 1,
+    "source": "eval/librosa-vibeace",
+    "n_lr": 7,
+    "n_scored": 6,
+    "n_self_pairs": 5,
+    "stage1_rank": null,
+    "stage2_rank": 74,
+    "lost": "stage2->4 (not in top-K)",
+    "outcome": "abstain",
+    "n_classes": 0,
+    "reason": "no gate survivor",
+    "outcome_with_truth_prefix": null,
+    "seconds": 64.9
+   },
+   {
+    "id": 106,
+    "role": 1,
+    "source": "eval/librosa-fishin",
+    "n_lr": 6,
+    "n_scored": 5,
+    "n_self_pairs": 3,
+    "stage1_rank": null,
+    "stage2_rank": 5,
+    "lost": "stage2->4 (not in top-K)",
+    "outcome": "abstain",
+    "n_classes": 0,
+    "reason": "no gate survivor",
+    "outcome_with_truth_prefix": null,
+    "seconds": 51.7
+   },
+   {
+    "id": 267,
+    "role": 1,
+    "source": "prior/wjs-10-return-voyage",
+    "n_lr": 7,
+    "n_scored": 6,
+    "n_self_pairs": 5,
+    "stage1_rank": null,
+    "stage2_rank": 2,
+    "lost": null,
+    "outcome": "exact",
+    "n_classes": 2594,
+    "reason": null,
+    "outcome_with_truth_prefix": "exact",
+    "seconds": 506.2
+   },
+   {
+    "id": 124,
+    "role": 1,
+    "source": "prior/wjs-01-happy-country",
+    "n_lr": 6,
+    "n_scored": 5,
+    "n_self_pairs": 3,
+    "stage1_rank": null,
+    "stage2_rank": 13,
+    "lost": "stage2->4 (not in top-K)",
+    "outcome": "abstain",
+    "n_classes": 0,
+    "reason": "no gate survivor",
+    "outcome_with_truth_prefix": null,
+    "seconds": 48.1
+   },
+   {
+    "id": 235,
+    "role": 1,
+    "source": "prior/wjs-07-wellside",
+    "n_lr": 7,
+    "n_scored": 7,
+    "n_self_pairs": 4,
+    "stage1_rank": null,
+    "stage2_rank": 113,
+    "lost": "stage2->4 (not in top-K)",
+    "outcome": "abstain",
+    "n_classes": 0,
+    "reason": "no gate survivor",
+    "outcome_with_truth_prefix": null,
+    "seconds": 70.5
+   },
+   {
+    "id": 147,
+    "role": 1,
+    "source": "prior/wjs-04-merry-laughter",
+    "n_lr": 10,
+    "n_scored": 7,
+    "n_self_pairs": 7,
+    "stage1_rank": null,
+    "stage2_rank": 36,
+    "lost": "stage2->4 (not in top-K)",
+    "outcome": "abstain",
+    "n_classes": 125,
+    "reason": "self does not rank the prev-selected class first",
+    "outcome_with_truth_prefix": "exact",
+    "seconds": 535.7
+   }
+  ],
+  "stage2": {
+   "n": 9,
+   "sim": {
+    "P1_B16": {
+     "n": 9,
+     "survive_per_step": [
+      5,
+      2,
+      1
+     ],
+     "survive_all": 1,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      2,
+      null,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 1,
+     "truth_in_top4": 1,
+     "truth_in_top8": 1,
+     "truth_in_top16": 1,
+     "truth_in_top32": 1
+    },
+    "P1_B32": {
+     "n": 9,
+     "survive_per_step": [
+      6,
+      3,
+      2
+     ],
+     "survive_all": 2,
+     "final_rank": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      2,
+      13,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 1,
+     "truth_in_top4": 1,
+     "truth_in_top8": 1,
+     "truth_in_top16": 2,
+     "truth_in_top32": 2
+    },
+    "P1_B64": {
+     "n": 9,
+     "survive_per_step": [
+      6,
+      4,
+      3
+     ],
+     "survive_all": 3,
+     "final_rank": [
+      null,
+      null,
+      null,
+      28,
+      null,
+      2,
+      13,
+      null,
+      null
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 1,
+     "truth_in_top4": 1,
+     "truth_in_top8": 1,
+     "truth_in_top16": 2,
+     "truth_in_top32": 3
+    },
+    "P1_B128": {
+     "n": 9,
+     "survive_per_step": [
+      9,
+      8,
+      7
+     ],
+     "survive_all": 7,
+     "final_rank": [
+      19,
+      null,
+      null,
+      28,
+      5,
+      2,
+      13,
+      113,
+      36
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 1,
+     "truth_in_top4": 1,
+     "truth_in_top8": 2,
+     "truth_in_top16": 3,
+     "truth_in_top32": 5
+    },
+    "P1_B256": {
+     "n": 9,
+     "survive_per_step": [
+      9,
+      9,
+      8
+     ],
+     "survive_all": 8,
+     "final_rank": [
+      19,
+      2,
+      null,
+      74,
+      5,
+      2,
+      13,
+      113,
+      36
+     ],
+     "truth_in_top1": 0,
+     "truth_in_top2": 2,
+     "truth_in_top4": 2,
+     "truth_in_top8": 3,
+     "truth_in_top16": 4,
+     "truth_in_top32": 5
+    }
+   },
+   "truth_sibling_rank_by_step": {
+    "j5": {
+     "n": 9,
+     "median": 3.0,
+     "top1": 4,
+     "top16": 5,
+     "values": [
+      72,
+      97,
+      1,
+      1,
+      71,
+      1,
+      20,
+      3,
+      1
+     ]
+    },
+    "j6": {
+     "n": 9,
+     "median": 10.0,
+     "top1": 1,
+     "top16": 5,
+     "values": [
+      20,
+      10,
+      60,
+      21,
+      1,
+      9,
+      10,
+      5,
+      89
+     ]
+    },
+    "j7": {
+     "n": 9,
+     "median": 11.0,
+     "top1": 4,
+     "top16": 6,
+     "values": [
+      16,
+      1,
+      45,
+      27,
+      1,
+      1,
+      11,
+      113,
+      1
+     ]
+    }
+   },
+   "seconds_median": 51.7
+  },
+  "seconds_total": 1487.2,
+  "tie_groups": {
+   "rows": [
+    {
+     "id": 18,
+     "n_lr": 5,
+     "top_tie_group": 2,
+     "truth_rank": 19,
+     "truth_distinct_score_rank": 6,
+     "truth_tie_group": 7
+    },
+    {
+     "id": 312,
+     "n_lr": 5,
+     "top_tie_group": 4,
+     "truth_rank": 2,
+     "truth_distinct_score_rank": 1,
+     "truth_tie_group": 4
+    },
+    {
+     "id": 66,
+     "n_lr": 6,
+     "top_tie_group": 23,
+     "truth_rank": null,
+     "truth_distinct_score_rank": null,
+     "truth_tie_group": null
+    },
+    {
+     "id": 75,
+     "n_lr": 7,
+     "top_tie_group": 2,
+     "truth_rank": 74,
+     "truth_distinct_score_rank": 34,
+     "truth_tie_group": 4
+    },
+    {
+     "id": 106,
+     "n_lr": 6,
+     "top_tie_group": 30,
+     "truth_rank": 5,
+     "truth_distinct_score_rank": 1,
+     "truth_tie_group": 30
+    },
+    {
+     "id": 267,
+     "n_lr": 7,
+     "top_tie_group": 2,
+     "truth_rank": 2,
+     "truth_distinct_score_rank": 1,
+     "truth_tie_group": 2
+    },
+    {
+     "id": 124,
+     "n_lr": 6,
+     "top_tie_group": 1,
+     "truth_rank": 13,
+     "truth_distinct_score_rank": 5,
+     "truth_tie_group": 7
+    },
+    {
+     "id": 235,
+     "n_lr": 7,
+     "top_tie_group": 4,
+     "truth_rank": 113,
+     "truth_distinct_score_rank": 54,
+     "truth_tie_group": 2
+    },
+    {
+     "id": 147,
+     "n_lr": 10,
+     "top_tie_group": 41,
+     "truth_rank": 36,
+     "truth_distinct_score_rank": 1,
+     "truth_tie_group": 41
+    }
+   ],
+   "truth_in_top_tie_group": 4,
+   "truth_distinct_rank_le4": 4,
+   "n": 9
+  }
+ },
+ "condition_B_end_to_end": {
+  "cases": [
+   {
+    "id": 147,
+    "role": 1,
+    "source": "prior/wjs-04-merry-laughter",
+    "n_lr": 10,
+    "n_scored": 7,
+    "n_self_pairs": 7,
+    "stage1_rank": null,
+    "stage2_rank": 36,
+    "lost": "stage2->4 (not in top-K)",
+    "outcome": "abstain",
+    "n_classes": 125,
+    "reason": "self does not rank the prev-selected class first",
+    "outcome_with_truth_prefix": "exact",
+    "seconds": 535.7
+   },
+   {
+    "id": 267,
+    "role": 1,
+    "source": "prior/wjs-10-return-voyage",
+    "n_lr": 7,
+    "n_scored": 6,
+    "n_self_pairs": 5,
+    "stage1_rank": null,
+    "stage2_rank": 2,
+    "lost": null,
+    "outcome": "exact",
+    "n_classes": 2594,
+    "reason": null,
+    "outcome_with_truth_prefix": "exact",
+    "seconds": 506.2
+   }
+  ],
+  "outcomes": {
+   "n_cases": 2,
+   "counts": {
+    "abstain": 1,
+    "exact": 1
+   },
+   "exact_role_rate": {
+    "k": 1,
+    "n": 2,
+    "frac": 0.5
+   },
+   "coverage": {
+    "k": 1,
+    "n": 2,
+    "frac": 0.5
+   },
+   "false_accept_rate": {
+    "k": 0,
+    "n": 1,
+    "frac": 0.0
+   }
+  },
+  "stage4": {
+   "n": 2,
+   "prefixes": [
+    {
+     "id": 147,
+     "n_lr": 10,
+     "n_enumerated": 4194304,
+     "n_survivors": 125,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 227.9,
+     "within": null
+    },
+    {
+     "id": 147,
+     "n_lr": 10,
+     "n_enumerated": 4194304,
+     "n_survivors": 135,
+     "is_truth_prefix": true,
+     "diag": true,
+     "seconds": 235.3,
+     "within": {
+      "truth_in_part": true,
+      "n_classes": 135,
+      "truth_prev_rank": 1,
+      "truth_self_rank": 1,
+      "truth_prev_margin": 0.0483,
+      "truth_self_margin": 0.0172
+     }
+    },
+    {
+     "id": 267,
+     "n_lr": 7,
+     "n_enumerated": 4194304,
+     "n_survivors": 1265,
+     "is_truth_prefix": false,
+     "diag": false,
+     "seconds": 218.6,
+     "within": null
+    },
+    {
+     "id": 267,
+     "n_lr": 7,
+     "n_enumerated": 4194304,
+     "n_survivors": 1329,
+     "is_truth_prefix": true,
+     "diag": false,
+     "seconds": 225.0,
+     "within": {
+      "truth_in_part": true,
+      "n_classes": 1329,
+      "truth_prev_rank": 1,
+      "truth_self_rank": 1,
+      "truth_prev_margin": 0.0035,
+      "truth_self_margin": 0.0056
+     }
+    }
+   ],
+   "truth_within_own_prefix": {
+    "n": 2,
+    "prev_rank1": 2,
+    "self_rank1": 2,
+    "both_rank1": 2,
+    "rows": [
+     {
+      "truth_in_part": true,
+      "n_classes": 135,
+      "truth_prev_rank": 1,
+      "truth_self_rank": 1,
+      "truth_prev_margin": 0.0483,
+      "truth_self_margin": 0.0172
+     },
+     {
+      "truth_in_part": true,
+      "n_classes": 1329,
+      "truth_prev_rank": 1,
+      "truth_self_rank": 1,
+      "truth_prev_margin": 0.0035,
+      "truth_self_margin": 0.0056
+     }
+    ]
+   },
+   "with_truth_prefix_outcomes": {
+    "n_cases": 2,
+    "counts": {
+     "exact": 2
+    },
+    "exact_role_rate": {
+     "k": 2,
+     "n": 2,
+     "frac": 1.0
+    },
+    "coverage": {
+     "k": 2,
+     "n": 2,
+     "frac": 1.0
+    },
+    "false_accept_rate": {
+     "k": 0,
+     "n": 2,
+     "frac": 0.0
+    }
+   },
+   "with_truth_prefix_rows": [
+    {
+     "id": 147,
+     "n_lr": 10,
+     "outcome": "exact",
+     "n_classes": 260,
+     "truth_prev_rank": 1,
+     "truth_self_rank": 1,
+     "reason": null
+    },
+    {
+     "id": 267,
+     "n_lr": 7,
+     "outcome": "exact",
+     "n_classes": 2594,
+     "truth_prev_rank": 1,
+     "truth_self_rank": 1,
+     "reason": null
+    }
+   ],
+   "seconds_median": 335.75
+  },
+  "lost": {
+   "stage2->4 (not in top-K)": 1,
+   "null": 1
+  }
+ },
+ "null_A": {
+  "cases": [
+   {
+    "id": 262,
+    "role": 3,
+    "source": "prior/wjs-10-return-voyage",
+    "n_lr": 5,
+    "n_scored": 5,
+    "n_self_pairs": 4,
+    "stage1_rank": null,
+    "stage2_rank": null,
+    "lost": "stage1",
+    "outcome": "abstain",
+    "n_classes": 0,
+    "reason": "no gate survivor",
+    "outcome_with_truth_prefix": null,
+    "seconds": 109.0
+   },
+   {
+    "id": 79,
+    "role": 3,
+    "source": "eval/librosa-vibeace",
+    "n_lr": 5,
+    "n_scored": 5,
+    "n_self_pairs": 3,
+    "stage1_rank": null,
+    "stage2_rank": null,
+    "lost": "stage1",
+    "outcome": "abstain",
+    "n_classes": 0,
+    "reason": "no gate survivor",
+    "outcome_with_truth_prefix": null,
+    "seconds": 97.4
+   },
+   {
+    "id": 93,
+    "role": 3,
+    "source": "eval/librosa-brahms",
+    "n_lr": 9,
+    "n_scored": 9,
+    "n_self_pairs": 8,
+    "stage1_rank": null,
+    "stage2_rank": null,
+    "lost": "stage1",
+    "outcome": "abstain",
+    "n_classes": 0,
+    "reason": "no gate survivor",
+    "outcome_with_truth_prefix": null,
+    "seconds": 177.2
+   },
+   {
+    "id": 5,
+    "role": 3,
+    "source": "eval/nov27-programme",
+    "n_lr": 15,
+    "n_scored": 14,
+    "n_self_pairs": 12,
+    "stage1_rank": null,
+    "stage2_rank": null,
+    "lost": "stage1",
+    "outcome": "abstain",
+    "n_classes": 0,
+    "reason": "no gate survivor",
+    "outcome_with_truth_prefix": null,
+    "seconds": 258.0
+   }
+  ],
+  "outcomes": {
+   "n_cases": 4,
+   "counts": {
+    "abstain": 4
+   },
+   "exact_role_rate": {
+    "k": 0,
+    "n": 4,
+    "frac": 0.0
+   },
+   "coverage": {
+    "k": 0,
+    "n": 4,
+    "frac": 0.0
+   },
+   "false_accept_rate": {
+    "k": 0,
+    "n": 0,
+    "frac": null
+   }
+  },
+  "accepts": 0,
+  "accepted_truth": 0
+ },
+ "null_B": {
+  "cases": [
+   {
+    "id": 147,
+    "role": 1,
+    "source": "prior/wjs-04-merry-laughter",
+    "n_lr": 10,
+    "n_scored": 10,
+    "n_self_pairs": 7,
+    "stage1_rank": null,
+    "stage2_rank": null,
+    "lost": "stage2",
+    "outcome": "abstain",
+    "n_classes": 127,
+    "reason": "self does not rank the prev-selected class first",
+    "outcome_with_truth_prefix": null,
+    "seconds": 326.5
+   }
+  ],
+  "outcomes": {
+   "n_cases": 1,
+   "counts": {
+    "abstain": 1
+   },
+   "exact_role_rate": {
+    "k": 0,
+    "n": 1,
+    "frac": 0.0
+   },
+   "coverage": {
+    "k": 0,
+    "n": 1,
+    "frac": 0.0
+   },
+   "false_accept_rate": {
+    "k": 0,
+    "n": 0,
+    "frac": null
+   }
+  },
+  "accepts": 0,
+  "accepted_truth": 0
+ },
+ "compute_seconds_total": 4113.3,
+ "compute_accounting_seconds": {
+  "pipeline_rows": 4113.3,
+  "stage2_tuning": 39.3,
+  "stage1_sweep_single_process": 186.1,
+  "pilots_in_results_pilot": 257,
+  "case86_stopped_no_row": 684,
+  "small_diagnostics_and_checks": 70,
+  "note": "pilots, case 86 and diagnostics are wall-clock estimates from the session log, not receipts",
+  "total": 5349.7
+ },
+ "stage1_fill_validity_sweep": {
+  "1.0": {
+   "n": 36,
+   "top1": 13,
+   "top4": 17,
+   "top32": 29,
+   "in_beam256": 34,
+   "median": 8.0
+  },
+  "hard": {
+   "n": 36,
+   "top1": 13,
+   "top4": 17,
+   "top32": 29,
+   "in_beam256": 34,
+   "median": 8.0
+  }
+ },
+ "det_bins_check": {
+  "n_records": 4026,
+  "n_pulses_valid": 4026,
+  "horizons": {
+   "104": {
+    "equal": true,
+    "mean_det_bins": 173.3
+   },
+   "128": {
+    "equal": true,
+    "mean_det_bins": 390.9
+   },
+   "152": {
+    "equal": true,
+    "mean_det_bins": 459.6
+   },
+   "176": {
+    "equal": true,
+    "mean_det_bins": 497.4
+   },
+   "200": {
+    "equal": true,
+    "mean_det_bins": 520.4
+   },
+   "224": {
+    "equal": true,
+    "mean_det_bins": 536.5
+   },
+   "248": {
+    "equal": true,
+    "mean_det_bins": 551.4
+   },
+   "256": {
+    "equal": true,
+    "mean_det_bins": 558.8
+   }
+  }
+ },
+ "stage2_tuning": {
+  "all": {
+   "j4": {
+    "masked": {
+     "top1": 3,
+     "top4": 5,
+     "top16": 14,
+     "median": 18.0,
+     "n": 30
+    },
+    "fullref": {
+     "top1": 3,
+     "top4": 4,
+     "top16": 11,
+     "median": 33.5,
+     "n": 30
+    },
+    "sum": {
+     "top1": 3,
+     "top4": 5,
+     "top16": 14,
+     "median": 18.5,
+     "n": 30
+    }
+   },
+   "j5": {
+    "masked": {
+     "top1": 5,
+     "top4": 10,
+     "top16": 13,
+     "median": 20.5,
+     "n": 30
+    },
+    "fullref": {
+     "top1": 4,
+     "top4": 9,
+     "top16": 13,
+     "median": 25.5,
+     "n": 30
+    },
+    "sum": {
+     "top1": 4,
+     "top4": 10,
+     "top16": 13,
+     "median": 20.5,
+     "n": 30
+    }
+   },
+   "j6": {
+    "masked": {
+     "top1": 0,
+     "top4": 8,
+     "top16": 17,
+     "median": 9.0,
+     "n": 30
+    },
+    "fullref": {
+     "top1": 0,
+     "top4": 7,
+     "top16": 17,
+     "median": 11.5,
+     "n": 30
+    },
+    "sum": {
+     "top1": 0,
+     "top4": 9,
+     "top16": 18,
+     "median": 11.0,
+     "n": 30
+    }
+   },
+   "j7": {
+    "masked": {
+     "top1": 0,
+     "top4": 5,
+     "top16": 11,
+     "median": 29.0,
+     "n": 30
+    },
+    "fullref": {
+     "top1": 0,
+     "top4": 4,
+     "top16": 10,
+     "median": 29.5,
+     "n": 30
+    },
+    "sum": {
+     "top1": 0,
+     "top4": 4,
+     "top16": 10,
+     "median": 30.5,
+     "n": 30
+    }
+   },
+   "j8": {
+    "masked": {
+     "top1": 0,
+     "top4": 1,
+     "top16": 3,
+     "median": 82.5,
+     "n": 30
+    },
+    "fullref": {
+     "top1": 1,
+     "top4": 2,
+     "top16": 3,
+     "median": 84.5,
+     "n": 30
+    },
+    "sum": {
+     "top1": 1,
+     "top4": 2,
+     "top16": 3,
+     "median": 84.5,
+     "n": 30
+    }
+   },
+   "j9": {
+    "masked": {
+     "top1": 0,
+     "top4": 0,
+     "top16": 1,
+     "median": 85.0,
+     "n": 30
+    },
+    "fullref": {
+     "top1": 0,
+     "top4": 0,
+     "top16": 1,
+     "median": 87.5,
+     "n": 30
+    },
+    "sum": {
+     "top1": 0,
+     "top4": 0,
+     "top16": 1,
+     "median": 87.5,
+     "n": 30
+    }
+   }
+  },
+  "1": {
+   "j4": {
+    "masked": {
+     "top1": 1,
+     "top4": 2,
+     "top16": 6,
+     "median": 12.0,
+     "n": 10
+    },
+    "fullref": {
+     "top1": 1,
+     "top4": 1,
+     "top16": 5,
+     "median": 16.0,
+     "n": 10
+    },
+    "sum": {
+     "top1": 1,
+     "top4": 2,
+     "top16": 6,
+     "median": 12.0,
+     "n": 10
+    }
+   },
+   "j5": {
+    "masked": {
+     "top1": 2,
+     "top4": 3,
+     "top16": 3,
+     "median": 24.5,
+     "n": 10
+    },
+    "fullref": {
+     "top1": 2,
+     "top4": 3,
+     "top16": 4,
+     "median": 20.5,
+     "n": 10
+    },
+    "sum": {
+     "top1": 2,
+     "top4": 3,
+     "top16": 3,
+     "median": 20.5,
+     "n": 10
+    }
+   },
+   "j6": {
+    "masked": {
+     "top1": 0,
+     "top4": 2,
+     "top16": 4,
+     "median": 30.5,
+     "n": 10
+    },
+    "fullref": {
+     "top1": 0,
+     "top4": 0,
+     "top16": 4,
+     "median": 25.0,
+     "n": 10
+    },
+    "sum": {
+     "top1": 0,
+     "top4": 2,
+     "top16": 4,
+     "median": 29.0,
+     "n": 10
+    }
+   },
+   "j7": {
+    "masked": {
+     "top1": 0,
+     "top4": 4,
+     "top16": 6,
+     "median": 9.5,
+     "n": 10
+    },
+    "fullref": {
+     "top1": 0,
+     "top4": 3,
+     "top16": 5,
+     "median": 19.0,
+     "n": 10
+    },
+    "sum": {
+     "top1": 0,
+     "top4": 3,
+     "top16": 5,
+     "median": 18.5,
+     "n": 10
+    }
+   },
+   "j8": {
+    "masked": {
+     "top1": 0,
+     "top4": 0,
+     "top16": 1,
+     "median": 59.5,
+     "n": 10
+    },
+    "fullref": {
+     "top1": 0,
+     "top4": 0,
+     "top16": 1,
+     "median": 63.0,
+     "n": 10
+    },
+    "sum": {
+     "top1": 0,
+     "top4": 0,
+     "top16": 1,
+     "median": 59.5,
+     "n": 10
+    }
+   },
+   "j9": {
+    "masked": {
+     "top1": 0,
+     "top4": 0,
+     "top16": 0,
+     "median": 97.5,
+     "n": 10
+    },
+    "fullref": {
+     "top1": 0,
+     "top4": 0,
+     "top16": 0,
+     "median": 97.5,
+     "n": 10
+    },
+    "sum": {
+     "top1": 0,
+     "top4": 0,
+     "top16": 0,
+     "median": 97.5,
+     "n": 10
+    }
+   }
+  },
+  "2": {
+   "j4": {
+    "masked": {
+     "top1": 0,
+     "top4": 0,
+     "top16": 4,
+     "median": 30.5,
+     "n": 10
+    },
+    "fullref": {
+     "top1": 0,
+     "top4": 0,
+     "top16": 3,
+     "median": 37.5,
+     "n": 10
+    },
+    "sum": {
+     "top1": 0,
+     "top4": 0,
+     "top16": 4,
+     "median": 30.5,
+     "n": 10
+    }
+   },
+   "j5": {
+    "masked": {
+     "top1": 2,
+     "top4": 3,
+     "top16": 5,
+     "median": 18.0,
+     "n": 10
+    },
+    "fullref": {
+     "top1": 2,
+     "top4": 3,
+     "top16": 4,
+     "median": 41.5,
+     "n": 10
+    },
+    "sum": {
+     "top1": 2,
+     "top4": 3,
+     "top16": 5,
+     "median": 21.0,
+     "n": 10
+    }
+   },
+   "j6": {
+    "masked": {
+     "top1": 0,
+     "top4": 4,
+     "top16": 7,
+     "median": 5.0,
+     "n": 10
+    },
+    "fullref": {
+     "top1": 0,
+     "top4": 4,
+     "top16": 8,
+     "median": 5.5,
+     "n": 10
+    },
+    "sum": {
+     "top1": 0,
+     "top4": 4,
+     "top16": 8,
+     "median": 5.5,
+     "n": 10
+    }
+   },
+   "j7": {
+    "masked": {
+     "top1": 0,
+     "top4": 0,
+     "top16": 3,
+     "median": 27.5,
+     "n": 10
+    },
+    "fullref": {
+     "top1": 0,
+     "top4": 0,
+     "top16": 3,
+     "median": 36.0,
+     "n": 10
+    },
+    "sum": {
+     "top1": 0,
+     "top4": 0,
+     "top16": 3,
+     "median": 33.0,
+     "n": 10
+    }
+   },
+   "j8": {
+    "masked": {
+     "top1": 0,
+     "top4": 0,
+     "top16": 1,
+     "median": 68.5,
+     "n": 10
+    },
+    "fullref": {
+     "top1": 1,
+     "top4": 1,
+     "top16": 1,
+     "median": 79.0,
+     "n": 10
+    },
+    "sum": {
+     "top1": 1,
+     "top4": 1,
+     "top16": 1,
+     "median": 79.0,
+     "n": 10
+    }
+   },
+   "j9": {
+    "masked": {
+     "top1": 0,
+     "top4": 0,
+     "top16": 1,
+     "median": 80.0,
+     "n": 10
+    },
+    "fullref": {
+     "top1": 0,
+     "top4": 0,
+     "top16": 1,
+     "median": 85.5,
+     "n": 10
+    },
+    "sum": {
+     "top1": 0,
+     "top4": 0,
+     "top16": 1,
+     "median": 85.5,
+     "n": 10
+    }
+   }
+  },
+  "3": {
+   "j4": {
+    "masked": {
+     "top1": 2,
+     "top4": 3,
+     "top16": 4,
+     "median": 37.5,
+     "n": 10
+    },
+    "fullref": {
+     "top1": 2,
+     "top4": 3,
+     "top16": 3,
+     "median": 44.5,
+     "n": 10
+    },
+    "sum": {
+     "top1": 2,
+     "top4": 3,
+     "top16": 4,
+     "median": 37.5,
+     "n": 10
+    }
+   },
+   "j5": {
+    "masked": {
+     "top1": 1,
+     "top4": 4,
+     "top16": 5,
+     "median": 13.5,
+     "n": 10
+    },
+    "fullref": {
+     "top1": 0,
+     "top4": 3,
+     "top16": 5,
+     "median": 17.5,
+     "n": 10
+    },
+    "sum": {
+     "top1": 0,
+     "top4": 4,
+     "top16": 5,
+     "median": 15.0,
+     "n": 10
+    }
+   },
+   "j6": {
+    "masked": {
+     "top1": 0,
+     "top4": 2,
+     "top16": 6,
+     "median": 9.0,
+     "n": 10
+    },
+    "fullref": {
+     "top1": 0,
+     "top4": 3,
+     "top16": 5,
+     "median": 11.5,
+     "n": 10
+    },
+    "sum": {
+     "top1": 0,
+     "top4": 3,
+     "top16": 6,
+     "median": 8.5,
+     "n": 10
+    }
+   },
+   "j7": {
+    "masked": {
+     "top1": 0,
+     "top4": 1,
+     "top16": 2,
+     "median": 40.0,
+     "n": 10
+    },
+    "fullref": {
+     "top1": 0,
+     "top4": 1,
+     "top16": 2,
+     "median": 31.0,
+     "n": 10
+    },
+    "sum": {
+     "top1": 0,
+     "top4": 1,
+     "top16": 2,
+     "median": 39.5,
+     "n": 10
+    }
+   },
+   "j8": {
+    "masked": {
+     "top1": 0,
+     "top4": 1,
+     "top16": 1,
+     "median": 146.5,
+     "n": 10
+    },
+    "fullref": {
+     "top1": 0,
+     "top4": 1,
+     "top16": 1,
+     "median": 127.5,
+     "n": 10
+    },
+    "sum": {
+     "top1": 0,
+     "top4": 1,
+     "top16": 1,
+     "median": 146.5,
+     "n": 10
+    }
+   },
+   "j9": {
+    "masked": {
+     "top1": 0,
+     "top4": 0,
+     "top16": 0,
+     "median": 89.5,
+     "n": 10
+    },
+    "fullref": {
+     "top1": 0,
+     "top4": 0,
+     "top16": 0,
+     "median": 89.5,
+     "n": 10
+    },
+    "sum": {
+     "top1": 0,
+     "top4": 0,
+     "top16": 0,
+     "median": 89.5,
+     "n": 10
+    }
+   }
+  }
+ }
+}

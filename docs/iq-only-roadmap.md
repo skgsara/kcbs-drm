@@ -12,6 +12,8 @@ The first week's three registered studies answer the questions the roadmap hinge
 
   The registered outcome retires the per-group bit-exact milestone.
 
+*Added later on November 30:* a group member's HQ blind-recovery handoff, our [review of it](handoff-review-2026-11-30.md), and the A3.H track it adds. That evening's development studies ([results](handoff-review-2026-11-30.md#results-of-plan-steps-24)) found that continuity on prefix-determined lines identifies TCX20 j5–j8 far better than A2's scores. TCX20 moves to the front of A3.1. A second round ([results](handoff-review-2026-11-30.md#round-2-results)) built a blind TCX20 role-1 pipeline. On synthetic music it commits exact j5–j8 in 132 of 170 roles with at least 4 gate frames (n_gate ≥ 4, a scope set after the results), with no wrong j5–j8 (95% upper bound 1.75% per role, 2.2% per commit). With fewer gate frames, wrong j5–j8 commits occurred in stress tests.
+
 This page replaces the plan in the session notes. Where the work stopped, and how to pick it up, is in the [session handoff](iq-only-handoff-2026-11-30.md). Receiver integrations stay in [roadmap.md](roadmap.md). The mask-benchmark state is in the [mask-benchmark handoff](mask-benchmark-handoff-2026-11-30.md).
 
 ## Where each layer stands
@@ -117,12 +119,35 @@ Today's receiver, which conceals all hidden roles, is worse: eSTOI 0.32 and 62�
    - **In scope:** TCX20 j4–j8, and the other families' must-exact bytes.
    - **Why there:** A2 says the information is there. The same scores reach 0.6–0.8 per byte when the later bytes are known.
    - **Output per role:** commit, fill or conceal, from calibrated confidence.
+   - **Development result (evening of November 30).** A new score was tested on syn-dev role 1 at L2: continuity, against the text-known role 0, on the spectral lines that the bytes before the target already fix. It ranks the true byte first for j5–j8 in 0.78 / 0.87 / 0.82 / 0.68 of items. A2's best L2 scores reached 0.04 / 0.02 / 0.10 / 0.31, on different items.
+     - The verifier's exploratory blind sequential beam (width 5, no gate) got all four bytes right in 70 of 100 syn-dev role-1 cases.
+     - The TCX20 arithmetic coder's exact termination gives a joint j4–j8 constraint on frames without ctx-HM. It is weak for j9 and gives nothing for j10.
+   - **Round 2 (late November 30): a blind role-1 pipeline, A3.1-T.** It runs a beam over j5–j7, then every (j8, j9) under the exact gate, then selects on cross-role continuity and accepts only if same-role continuity agrees. As frozen it ran at n_gate ≥ 2. The verifier found it safe only for roles with at least 4 TCX20 frames free of ctx-HM (n_gate ≥ 4), a scope set after the results. On those syn-dev roles, pooling the study and the verifier's rerun, it committed exact j5–j8 in 132 of 170 and abstained on the rest, with no wrong j5–j8 (95% upper bound 1.75% per role, 2.2% per commit). [Results](handoff-review-2026-11-30.md#round-2-results)
+     - j9 was wrong in 6 of those 132 commits, so commit it only when no other gate-surviving class shares the selected j5–j8. j10 stays unresolved.
+     - At n_gate 2–3, wrong prefixes get through the gate (1 of 6 natural roles), and in a stress test 2 of 58 truncated runs committed a wrong j5–j8 past every check.
+     - A separate value study used oracle-exact commits in A1's harness. Role 1 alone never reaches the 25% line. With oracle-exact TCX20 commits on roles 1–3, a wrong j10 on roles 1–2 (role 3's j10 is clear) gives back a median 20% of the gain at frame level and 16% under whole-role output (14% for role 1 alone). HQ's j10 fill costs far less (1–4% at frame level). Even a fully random HQ j10 cost only 3–5% of the frame-level HQ gain in the first studies, because j10 matters far less in HQ frames than in TCX20 frames, where it changes decoded magnitudes.
+     - Next: freeze version 2, then roles 2–3 with the recovered role 1 as reference, then evidence for j10. [Plan](handoff-review-2026-11-30.md#next-steps)
 3. **Gate and A4.** Register and freeze each step before it sees held-out data. Neither step touches sealed data until it beats the no-recovery baseline on synthetic dev data. The perceptual claim is then scored once on the still-sealed syn-test set, which has exact truth for the hidden bytes (A4). A prospective recording has no labels for the hidden bytes, so it can only test a method against reference audio where some exists.
+
+**A3.H · HQ whole-role recovery (added later on November 30).** A group member's pipeline scores pre-normalisation TCQ pulses by cross-role continuity and recovers whole HQ roles jointly. On its one demonstrated group, an exact encoder-consistency gate and a same-role continuity statistic, which it never selected on, both support the claimed key. All but 3 fine-gain bits are locally unique. It reaches 1.2% of groups with GSC frames and 26% in the pure-HQ extension. It needs its own registration, a measured false-accept rate, and held-out data. The same two evidence types, prefix-determined coefficients and encoder canonicality, are A3.1's hypothesis for TCX20. [Review and plan](handoff-review-2026-11-30.md).
+
+*Status after the first development studies (evening of November 30).*
+- **The blind pure-HQ pipeline does not work as specified.** Its byte-wise Stage 2 lost the truth in all 9 roles that reached it with an oracle previous role. Without that oracle (role 1), it put the truth in its top 2 in only 2 of 9. The bands that carry continuity are decoded last. Stage 2 must be replaced before a freeze.
+- **The final selection rule made no wrong accept while the truth's prefix was in the pool** (0 of 26 synthetic cases with competition, oracle front end). It selects on cross-role continuity and accepts only if same-role continuity agrees. It still needs an absolute floor.
+- **In A1's harness, exact HQ commits cut music equivalent erasure.** The commits are an oracle, with no false accepts priced, compared against the same all-conceal policy without them. The cut is 5–10 points in HQ-sparse sources and 39 points in one HQ-heavy source. Filling the 3 fine-gain bits costs a few percent of that gain.
+
+*Status after round 2 (late November 30).* All of it is development evidence on syn-dev role 1 in condition B (true j0–j4, text-known role 0).
+- **Stage 4 is now cheap.** A probe that checkpoints the reference TCQ decoder enumerates a role-1 prefix in 6–9 s on one process, against about 220 s on two, and is bit-exact.
+- **Stage 2 is better but not fixed.** A Stage 2 that defers each byte's decision by one byte ("d2") hands the truth to Stage 4 in 13 of 20 evaluation roles, against 7 of 20 for the old beam on the same 20 roles, each handing its top 16 prefixes to Stage 4. All 5 librosa-brahms roles were lost.
+- **Acceptance is the new blocker.** End to end, over 20 roles, the rule gave 1 exact, 0 wrong and 19 abstentions with the absolute floor, and 4, 1 and 15 without it. Same-role agreement usually fails by chance in large pools, so the rule needs a redesign. The floor has to stay until a replacement beats it.
+- A3.H now sits behind A3.1-T.
 
 **B · Text-key coverage (start week 2).** Without `ks[0..15]` a group loses role 0 too, so coverage multiplies every gain above. The aim is to close the gap between about 30% live and about 80% in archives. The means:
 - a CRC-constrained record search with a language model;
 - templates from the bulletin archive;
 - handling of carousel period changes.
+
+CRC support does not guarantee a correct key. The exact TCX20 and HQ gates fail on half or more of the role-0 frames in 11 of 1,700 DEV groups, so B should run them as a key audit.
 
 **D · Reference audio (whenever matching windows exist).** Wrong values almost never decode identically, so a good enough reference could separate them. Reference audio is the evidence type the six A2 scores lack.
 

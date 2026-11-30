@@ -1,0 +1,81 @@
+{
+ "l2_role1_det_top1": {
+  "j5": 0.78,
+  "j6": 0.87,
+  "j7": 0.82,
+  "j8": 0.68
+ },
+ "l2_role1_items_per_byte": 100,
+ "l2_source": "work/a3h/tcx20/results/l2_test.json (summary.jN.1.det.top1); L2 = true earlier bytes (oracle)",
+ "verifier_seq_role1": {
+  "cases": 100,
+  "beam_width": 5,
+  "beam_top1_all_j5_j8": 0.7,
+  "beam_contains_truth": 0.81,
+  "greedy_all_j5_j8": 0.5,
+  "source": "work/a3h/tcx20/verify/seq_role1.json (no gate in the loop)"
+ },
+ "stage4_tcx_oracle_j8j9": {
+  "survivors_strict": [
+   0,
+   2,
+   0,
+   0,
+   63,
+   0,
+   0,
+   0,
+   0,
+   11
+  ],
+  "distinct_false_survivors": [
+   0,
+   2,
+   0,
+   0,
+   32,
+   0,
+   0,
+   0,
+   0,
+   4
+  ],
+  "source": "work/a3h/tcx20/results/stage4_tcx.json (true bytes elsewhere: oracle)"
+ },
+ "gate_single_wrong_byte_pass_rate_strict": {
+  "j4": {
+   "hm": 0.8539,
+   "no_hm": 0.0582
+  },
+  "j5": {
+   "hm": 0.9455,
+   "no_hm": 0.0462
+  },
+  "j6": {
+   "hm": 0.9602,
+   "no_hm": 0.0378
+  },
+  "j7": {
+   "hm": 0.9699,
+   "no_hm": 0.0296
+  },
+  "j8": {
+   "hm": 0.9729,
+   "no_hm": 0.0355
+  },
+  "j9": {
+   "hm": 0.9261,
+   "no_hm": 0.5003
+  },
+  "j10": {
+   "hm": 1.0,
+   "no_hm": 0.9977
+  }
+ },
+ "j10_changes_absx_share": {
+  "syn_dev_music": 0.0595,
+  "broadcast_dev_role0": 0.467,
+  "source": "work/a3h/tcx20/verify/j10_absx.json (share of frames where some j10 value changes |x|; other bytes true)"
+ },
+ "gate_source": "work/a3h/tcx20/results/layout_termination.json negative.B_single_jN.strict.all.{hm,no_hm}.pass_rate (one wrong byte, all other bytes true; pooled syn-dev + DEV broadcast frames)"
+}

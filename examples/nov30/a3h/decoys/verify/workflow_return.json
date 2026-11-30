@@ -1,0 +1,177 @@
+{
+ "build_summary": {
+  "study": "A3.H decoys: Stage 4 on wrong-prefix completions (plan step 2), synthetic labelled cases plus real group 43752489",
+  "completed": true,
+  "decision": "While the truth (or the claim) is in the pool, the gate plus the two-statistic rule (select on prev, accept only if self also ranks the same candidate first) never accepted a wrong-prefix key: 0 false accepts in 31 synthetic cases with self pairs (17 correct accepts, 14 abstentions), and the claimed key is accepted in all 3 real roles. A wrong prefix did outscore the truth on both statistics once: 1 of 32 cases, 1 of 108,006 wrong-prefix gate survivors, a decoy one byte off at j7, 5 LR frames. The rule abstained there because self pointed to another candidate. Prev margins (truth minus best wrong-prefix survivor): at least +0.023 for Stage-3 decoys (153 enumerations with survivors). For one-byte-off decoys the margin fell to -0.003 and -0.017 in 2 of 174, both at 5 LR frames. On the real group, every wrong-prefix survivor is at least +0.075 behind the claim on prev and at least +0.012 on self. Self alone is weak: the best wrong-prefix survivor beat the truth on self in 107 of 320 enumerations. The rule is not safe when the true prefix is missing from the pool: it then accepted a wrong key in 2/26 (decoy pool) and 3/25 (one-byte-off pool) synthetic cases, and in real role 3 with the extended pool. A3.H therefore needs an absolute acceptance floor and a beam that keeps the truth.",
+  "headline": "The gate cannot see wrong prefixes: they leave as many survivors as the true prefix (median ratio 1.00). Continuity still ranked the truth first among all candidates in 30 of 32 synthetic cases, never accepted a wrong-prefix key while the truth was in the pool, and showed a one-byte-off double-beat in 1 of 32 cases. With the true prefix absent, the rule accepts wrong keys in about 10% of cases.",
+  "key_numbers": [
+   {
+    "name": "Synthetic wrong-prefix enumerations with >=1 canonical-termination survivor",
+    "value": "327/378 (Stage-3 decoys 128/160; at <=10 LR frames 122/125, at 11-15 frames 6/35)",
+    "control_or_baseline": "truth-prefix enumeration 26/32; decoy/truth-prefix survivor-count ratio median 1.00 (p10 0.69, p90 1.40)"
+   },
+   {
+    "name": "Best wrong-prefix survivor beats truth on prev",
+    "value": "2/327 (both one-byte-off j7 decoys at 5 LR frames: -0.0032, -0.0171); Stage-3 decoys 0/153",
+    "control_or_baseline": "truth prefix, wrong (j8,j9): 1/26 (-0.011)"
+   },
+   {
+    "name": "Best wrong-prefix survivor beats truth on self",
+    "value": "107/320",
+    "control_or_baseline": "truth prefix: 12/25"
+   },
+   {
+    "name": "Any single wrong-prefix survivor beats truth on both",
+    "value": "1/327 enumerations (1 of 108,006 survivors; case 69, near_j7, 5 LR frames: prev 0.8385 vs 0.8353, self 0.785 vs 0.693)",
+    "control_or_baseline": "truth prefix: 0/26 (0 of 7,873 survivors)"
+   },
+   {
+    "name": "Prev margin truth - best survivor (synthetic)",
+    "value": "Stage-3 decoys min +0.023 / median +0.096; one-byte-off min -0.017 / median ~+0.06; all wrong-prefix median +0.077",
+    "control_or_baseline": "truth-prefix wrong suffixes min -0.011 / median +0.031"
+   },
+   {
+    "name": "Decision rule, truth in pool (synthetic, main pools)",
+    "value": "17 correct accept, 0 false accept, 14 abstain, 1 no self pairs (of 32); with near extension 10/0/15 of 25",
+    "control_or_baseline": "abstentions concentrate at 5 LR frames (8 of 10)"
+   },
+   {
+    "name": "Decision rule, truth prefix removed (synthetic)",
+    "value": "false accept 2/26 (decoy pool), 3/25 (one-byte-off pool), 0/25 (full extended pool)",
+    "control_or_baseline": "accepted keys prev 0.685-0.777 vs missing truth 0.80-0.84"
+   },
+   {
+    "name": "Absolute floor: prev z vs per-case random-key null (synthetic)",
+    "value": "truth median 6.0 (1.1-10.5, n=32); best wrong-prefix survivor median 3.9 (1.5-5.4, n=27); 10 truths below 5.4",
+    "control_or_baseline": "floor z>=5: truths 23/32 pass, best wrong-prefix 2/27 pass (post hoc, illustrative)"
+   },
+   {
+    "name": "Real 43752489: wrong-prefix survivors beating claim (prev/self/both)",
+    "value": "0/0/0 across 58 wrong-prefix enumerations (48 with survivors, 867 survivors)",
+    "control_or_baseline": "claim-prefix control reproduces real_stage4.json: 30/9/5 survivors, margins +0.060/+0.057/+0.055 prev"
+   },
+   {
+    "name": "Real: smallest margins over wrong-prefix survivors (roles 1/2/3)",
+    "value": "prev +0.078/+0.075/+0.077; self +0.012/+0.039/+0.050",
+    "control_or_baseline": "claim prev/self 0.851/0.853/0.850 and 0.792/0.797/0.800"
+   },
+   {
+    "name": "Real: best wrong-prefix z vs mdct step3 null",
+    "value": "prev z 3.8/4.4/4.4, self z 3.7/2.6/2.4",
+    "control_or_baseline": "claim prev z 7.2/7.75/7.9, self z 4.1/4.2/4.15"
+   },
+   {
+    "name": "Real: rule with claim prefix removed",
+    "value": "roles 1-2 abstain; role 3 accepts a wrong key (prev 0.773, z 4.4; self 0.750, z 2.4)",
+    "control_or_baseline": "with claim in pool: claim accepted in 3/3 roles (pools 634/215/65)"
+   },
+   {
+    "name": "Compute",
+    "value": "471 gated 2^16 enumerations (410 synthetic, 61 real) in about 52 min wall with 2 workers (early-exit gate, about 6.5 s each)",
+    "control_or_baseline": "early-exit survivor set identical to full decode by construction; stop_at_pulses gate and pulses identical on 36,864 test frames"
+   }
+  ],
+  "method_summary": "(a) Synthetic: 32 of the 80 Stage-3 cases in work/handoff-check/synthetic, the first 16 per role (2, 3) in stage3.pick_rows order. Stage 3 was recomputed with the unchanged stage3.py functions (truth plus 2,000 random (j4,j5,j6), probe suffixes on j7..j10). Decoys were the top-5 wrong triples (160), the top-2 with j7 also wrong on 16 cases (32), and one-byte-off prefixes: the best wrong j6 and j7 by a byte-wise Stage-3 score (64 in the main run, plus the 2nd-4th best in an extension, 122). For each prefix, and for the true prefix as baseline, all 65,536 (j8,j9) were decoded on every LR frame with the true context and gated with canonical_termination on all LR frames, using a frame-by-frame early exit that leaves the survivor set unchanged. Survivors were scored by prev (smooth3 cosine to the true same-cycle role r-1, stationary F8 pairs) and self (same role, consecutive cycles, both stationary F8) and compared with the truth. The decision rule (argmax prev, accept only if also argmax self) was simulated on the pooled survivors per case, both with and without the truth's prefix in the pool. Per-case random-key nulls (2,000 draws) gave z-scores for an absolute-floor check. (b) Real group 43752489, decode model of real_stage4.py: for roles 1-3, a Stage-3-like score against the claimed role r-1 over 10,000 random triples ((j5,j6,j7) for role 1; (j4,j5,j6) for roles 2-3). The top-10 wrong triples, 2 j7-wrong variants (roles 2-3), and the 1st-4th best one-byte-off j6/j7 values became decoys. (j8,j9) were enumerated under the gate and compared with the claim's prev/self. The claim-prefix enumeration was the control. The z-scores use the mdct/step3.json nulls.",
+  "oracle_conditions": "Synthetic:\n- True j0..j3 in every Stage-3 pool, enumeration and null.\n- True j7 in the decoy and near_j6 families.\n- True j0..j5 or j0..j6 in the one-byte-off decoys.\n- True j10 for role 2; role 3 j10 is clear.\n- True in-stream LIGHT context for every candidate frame.\n- The prev reference is the true role r-1 pulses.\n- The LR frame set and the stationary-F8 pairs come from the true decode.\n- The truth is placed in the pool for the main decision-rule simulation; a separate run removes it.\n\nReal:\n- The handoff's claimed key stands in for truth. It is a hypothesis with no ground truth, and it was selected on prev.\n- The prev reference is the claimed role r-1 (role 0 is exact, text-keyed).\n- Candidates use the claimed context.\n- All non-varied bytes, including j10, are held at the claim.\n- The z-scores use the mdct step3 nulls, which hold claimed j0..j3 (role 1: j0..j4).",
+  "test_capture_reads": "TEST capture nov26-0500-3205-hl5ntr only, explicitly allowed for part (b):\n- real_decoys.py and near_ext.py --real each called work/handoff-check/load.py once. It parses contrib/kcbsdrm/reference/sf_2026-11-26_0500KST_3205_hl5ntr.bin (the whole dump is parsed; only group 43752489 is used) and loads contrib/kcbsdrm/keys/keys_2026-11-26_0500KST_3205_hl5ntr.npz (not used further). That is 2 reads of each file.\n- analyze.py reads derived null statistics for the same group from work/handoff-check/mdct/results/step3.json.\n\nNo other TEST capture, no sealed benchmark file, no syn-test.npz, and build_mask_benchmark.py was not run. All of this is development evidence only.",
+  "skipped_or_limits": [
+   "Synthetic sample: 32 of 80 Stage-3 cases and 5 Stage-3 decoys per case (task suggested 4-8). The j7-wrong variant ran on 16 cases x 2 decoys. The near extension ran only on the 25 cases whose true prefix left survivors. Cases with 11-15 LR frames rarely leave survivors and test little.",
+   "Oracle front end: j0..j3 true everywhere in (a), so no envelope-stage decoys and no wrong j0..j3 combinations were tested. j7 is true in most families.",
+   "Only (j8,j9) were enumerated. j10 was held true (synthetic role 2) or at the claim (real roles 1-2); a three-byte search has about 256x more survivors per prefix.",
+   "Pools held at most about 15 wrong prefixes per case. A real top-32 beam gives more chances to beat the truth, so the 0/31 false-accept figure is for these pools only.",
+   "No full-group 48 kHz flag/clip re-check of decoy survivors; in the old Stage 4 it removed 11 of 7,270.",
+   "The absolute-floor thresholds were chosen after seeing the data, are illustrative, and are not calibrated.",
+   "Argmax ties resolve toward the truth. No exact ties were seen; pulse-identical candidates are excluded.",
+   "The real-group evidence is partly circular (claim selected on prev, decoys built around it), one group, spent TEST capture.",
+   "The early-exit enumeration loses the no-gate rank of the truth among all 65,536 candidates; that was not needed here."
+  ],
+  "readme_path": "/home/user/kcbs-drm/work/a3h/decoys/README.md",
+  "recommendations": [
+   "Add an absolute acceptance floor to A3.H: a z-score against a per-group random-key null on prev, and probably self. Calibrate it on held-out synthetic data and measure its coverage cost. Here the truth's z went down to 1.1 and 3.8 (librosa Brahms) and wrong-prefix survivors reached 5.4.",
+   "Abstain by default on roles with 5-6 LR frames unless the runner-up margin is large. Survivor counts, abstentions and both prev losses concentrate there.",
+   "Put one-byte-off neighbours of the selected key (at least the top 4 wrong values of j6 and of j7) into Stage 4 explicitly, and require a runner-up margin over them. They are the closest competitors observed, and a byte-by-byte beam produces them anyway.",
+   "Report runner-up margins on prev and self with every accepted role. On 43752489 the smallest are +0.055 (prev, role 3) and +0.012 (self, role 1).",
+   "Before freezing A3.H, rerun this decoy test with a fully blind front end: no oracle j0..j3, a beam-generated top-32 pool and envelope-stage decoys. Only that measures the end-to-end false-accept rate, which depends on how often the truth's prefix drops out of the beam.",
+   "Reuse decoylib.enumerate_gate (early exit, about 6.5 s per 2^16 enumeration with 2 workers) for future Stage-4 work. It makes beam-scale decoy tests affordable."
+  ]
+ },
+ "verifier": {
+  "study": "A3.H decoys: Stage 4 on wrong-prefix completions (work/a3h/decoys). Verifier receipts are in /home/user/kcbs-drm/work/a3h/decoys/verify/: recompute.py and recompute.json (key numbers recomputed from the raw npz scores, without analyze.py), rerun_case69.py and rerun_case69.json (an independent full-decode rerun with no early exit, 2 workers, 37 s), and extra_checks.py and extra_checks.json.",
+  "verdict": "partly",
+  "checks": [
+   {
+    "claim": "Synthetic wrong-prefix enumerations: 327/378 leave at least 1 gate survivor (Stage-3 decoys 128/160; at 10 or fewer LR frames 122/125, at 11-15 frames 6/35); 108,006 wrong-prefix survivors; truth-prefix control 26/32 with 7,873 survivors",
+    "status": "confirmed",
+    "evidence": "recompute.json syn_wrong_prefix_totals gives enumerations 378, with_survivor 327 and survivors 108006. The per-family counts match: decoy 128/160, decoy_j7 25/32, near_j6 26/32, near_j7 26/32, ext 122/122. Truth prefix: 26/32, 7,873. summary.json by_n_lr for the decoy family gives 122/125 and 6/35."
+   },
+   {
+    "claim": "Best wrong-prefix survivor beats truth on prev in 2/327 enumerations (near_j7, cases 69 and 70, 5 LR frames, -0.0032 and -0.0171) and in 0/153 for Stage-3 decoys; on self in 107/320 (truth-prefix control 12/25)",
+    "status": "confirmed",
+    "evidence": "Recomputed from syn_decoys_scores.npz and near_ext_syn_scores.npz: best_beats_prev 2, best_beats_self 107 of 320 enumerations with self values. Stage-3 decoys with survivors: 128+25=153, minimum prev margin +0.0227. One-byte-off enumerations with survivors: 174, minimum -0.0171, median +0.0587. All 10 prev margins below 0.015 are one-byte-off decoys at 5-6 LR frames."
+   },
+   {
+    "claim": "Exactly one wrong-prefix survivor (1 of 108,006) beats truth on both statistics: case 69, near_j7, 5 LR frames, 'prev 0.8385 vs 0.8353, self 0.785 vs 0.693'",
+    "status": "overstated",
+    "evidence": "The count of 1 is confirmed, and an independent full-decode rerun reproduces it (rerun_case69.json). The self value is misreported. The survivor that beats on both has prev 0.8385 and self 0.734. The 0.785 is the best self value among that decoy's 504 survivors, and it belongs to a different candidate with prev 0.782, which does not beat the truth on prev. The README and summary.json key_numbers mix the best-prev and best-self survivors. extra_checks.json case69_near_j7 has the values."
+   },
+   {
+    "claim": "Early-exit gate plus stop_at_pulses leaves the survivor set unchanged ('identical on 36,864 test frames')",
+    "status": "confirmed",
+    "evidence": "The study's directory holds no receipt for the 36,864-frame check; it is described only as a scratch test. My rerun independently decoded all 65,536 (j8,j9) candidates on all 5 LR frames of case 69 with the full LIGHT decode, no early exit, for the truth prefix and for the near_j7 decoy (655,360 frames). Both survivor sets are identical to the study's npz (496 and 504). prev and self agree to within 3e-8."
+   },
+   {
+    "claim": "Decision rule with truth in pool: 17 correct accepts, 0 false accepts, 14 abstentions, 1 case with no self pairs (of 32); with the extension 10/0/15 of 25",
+    "status": "confirmed",
+    "evidence": "Recomputed from npz: truth_in_all 17/14/1, truth_in_all_ext 10 correct, 15 abstain, 0 false. One caveat: in 5 of the 17 correct accepts the pool held only the truth, because no wrong candidate survived the gate. All 5 are cases with 13-15 LR frames, so the rule had nothing to reject. The informative denominator is 26 cases: 12 correct, 14 abstain, 0 false. With 0/26 the 95% upper bound is about 11%."
+   },
+   {
+    "claim": "Headline: 'Continuity still ranked the truth first among all candidates in 30 of 32 synthetic cases'",
+    "status": "overstated",
+    "evidence": "Only prev was used, and only among the pooled gate survivors (truth-prefix survivors plus at most about 9 wrong prefixes in the main pools), not among all candidates. With the extension pools the truth is argmax prev in 22 of 25 cases (case 48 lost to a truth-prefix survivor; cases 69 and 70 to wrong prefixes), which is 29 of 32 overall (recompute.json truth_in_all_ext)."
+   },
+   {
+    "claim": "Truth prefix removed: false accept 2/26 (decoy pool), 3/25 (one-byte-off pool), 0/25 (full extended pool); headline 'about 10%'",
+    "status": "overstated",
+    "evidence": "2/26 and 3/25 recompute exactly. The 0/25 is on a different case set: the extension ran only on cases where the truth prefix left survivors, which drops case 197. In case 197 the rule accepts a wrong key in every pool, because its pool holds a single wrong candidate and the rule cannot abstain. On the same 26 cases, all pools give 1/26 (recompute.json all_ext_plus_main_for_nonext). One of the two decoy-pool false accepts is that single-candidate case. The rate depends on the pool and rests on small samples (0-12%). 'About 10%' is a loose summary."
+   },
+   {
+    "claim": "Gate cannot see wrong prefixes: median decoy/truth-prefix survivor ratio 1.00 (p10 0.69, p90 1.40); interpretation 'the gate gives no protection against wrong prefixes'",
+    "status": "overstated",
+    "evidence": "The ratio is confirmed over the 26 cases with truth-prefix wrong survivors. It is the mean decoy survivor count over the wrong-suffix survivor count. The ratio supports 'the gate does not distinguish a wrong prefix from a wrong suffix'. 'No protection' is too strong: at 11-15 LR frames the gate removed 29 of 35 Stage-3 decoy prefixes outright (extra_checks.json), and in 5 cases no wrong candidate survived at all."
+   },
+   {
+    "claim": "Real group 43752489: 0/0/0 wrong-prefix survivors beat the claim on prev/self/both over 58 enumerations (48 with survivors, 867 survivors). Smallest margins prev +0.078/+0.075/+0.077 and self +0.012/+0.039/+0.050. The claim is accepted in 3/3 roles (pools 634/215/65). With the claim prefix removed, roles 1-2 abstain and role 3 accepts a wrong key (prev 0.773, self 0.750)",
+    "status": "confirmed",
+    "evidence": "Recomputed from real_decoys_scores.npz and near_ext_real_scores.npz: 58, 48, 867. Per role 603/205/59 survivors, 0 beats on either statistic. Minimum margins 0.0779/0.0751/0.0768 and 0.0117/0.0392/0.0505. Full-pool rule: correct accept in all 3 roles. Prefix-absent rule: role 3 FALSE_ACCEPT (0.7731/0.7496). In the main pool, all 3 roles abstain. The claim-prefix control matches real_stage4.json (30/9/5 survivors, margins 0.0595/0.0574/0.055)."
+   },
+   {
+    "claim": "z-scores: synthetic truth prev z median 6.0 (1.1-10.5), best wrong-prefix median 3.9 (1.5-5.4); floor z>=5 passes 23/32 truths and 2/27 best wrong-prefix survivors. Real best wrong-prefix prev z 3.8/4.4/4.4 against claim 7.2/7.75/7.9",
+    "status": "confirmed",
+    "evidence": "nullz.json summary matches, and 10 truths fall below 5.4. Real z values recompute from mdct/step3.json nulls (null mean 0.685/0.680/0.674, sd 0.023/0.0224/0.0224). The step3 null uses the same pairs: its claimed values equal 0.8508/0.8533/0.8499. The floors were chosen after seeing the data, as the study says."
+   },
+   {
+    "claim": "Oracle conditions fully labelled",
+    "status": "confirmed",
+    "evidence": "The labels match the code: true j0..j3 (and j7, j10 where stated), true context, true role r-1 reference, LR set and stationary pairs from the true decode, ties to truth, and pulse-identical exclusion (0 cases for wrong prefixes and for truth-prefix wrong survivors). The claim 'fixed by j0 and the mode byte' holds: the transient flag is p0 & 0x80 (probe README). Two small items are disclosed in the method but missing from the oracle list. First, Stage-3 scored_cycles come from the true decode. Second, the extension's cases were chosen by the truth-prefix survivor count. Neither changes the reported comparisons. near_ext.py compares against truth values rounded to 4 decimals. No candidate within 5e-5 of the truth affects any count or rule outcome."
+   },
+   {
+    "claim": "Sealed data: no sealed task files, syn-test, transfer or build_mask_benchmark; every TEST-capture read reported",
+    "status": "overstated",
+    "evidence": "No sealed path appears in any study script or imported helper (grep). The run times show no overlapping runs and term_pool(2) throughout. The TEST-capture read list says each of the two runs read the dump and the key file once. In fact real_decoys.py also hashes both files with sha256(DUMP) and sha256(KEYS), so each file was read 3 times, not 2. The hashes are disclosed in the Files section but not in the read list. The roughly 160 s of test runs are not itemised, so any further load.py calls during testing cannot be checked."
+   },
+   {
+    "claim": "Compute: 471 gated enumerations (410 synthetic, 61 real) in about 52 min with 2 workers",
+    "status": "confirmed",
+    "evidence": "Meta: syn 288 enumerations in 1811 s, real 43 in 301 s, ext 122 in 681 s and 18 in 108 s, nullz 35 s. Total 471 enumerations and 2936 s, plus the stated 160 s of tests."
+   }
+  ],
+  "leakage_or_sealed_issues": [
+   "No unlabelled oracle leakage affects the reported comparisons. All synthetic tests use true j0..j3, the true context, the true role r-1 reference and the true LR/stationary sets, and the study labels all of these. Its numbers therefore bound an oracle front end, not a blind A3.H.",
+   "Two minor items are disclosed in the method but not in the oracle list. Stage-3 decoy scoring uses scored_cycles from the true decode, inherited from handoff-check. The near-extension cases were chosen by whether the truth-prefix enumeration left survivors. The second choice also removes case 197 from the '0/25' truth-absent figure.",
+   "Ties in argmax resolve toward the truth, and pulse-identical candidates are excluded using the truth's pulses. Both are disclosed. No tie or pulse-identical wrong candidate occurred (0 in all receipts).",
+   "TEST-capture reads are undercounted. real_decoys.py parses and also sha256-hashes both nov26-0500 files (dump and key file), so each file was read 3 times across the runs, not the 2 the README lists. The roughly 160 s of test runs are not itemised. No other TEST capture and no sealed benchmark file, syn-test.npz or build_mask_benchmark.py appears in the code.",
+   "Verifier's own reads: none of TEST capture data. The rerun used only syn-dev groups.npz and the study's receipts. It read the study's real-group npz/JSON results and work/handoff-check/real_stage4.json and mdct/step3.json, all derived statistics."
+  ],
+  "corrected_headline": "The gate does not tell a wrong prefix from a wrong suffix. Per case, wrong prefixes leave about as many survivors as wrong suffixes behind the true prefix (median ratio 1.00, 26 cases); at 11-15 LR frames it removes most of both (29 of 35 Stage-3 decoy prefixes leave no survivor). Among the pooled gate survivors, prev ranked the truth first in 30 of 32 cases with the main pools and 22 of 25 with the extension. With the truth in the pool, the select-on-prev, accept-only-if-self-agrees rule never accepted a wrong key: 0 false accepts in the 26 cases whose pool held any wrong candidate (12 correct, 14 abstain; 95% upper bound about 11%). In 5 more cases only the truth survived the gate. One one-byte-off j7 survivor beat the truth on both statistics (case 69, 5 LR frames: prev 0.8385 vs 0.8353, self 0.734 vs 0.693), and the rule abstained. With the true prefix removed, the rule accepted a wrong key in 2/26 (decoy pool, one of them a single-candidate pool), 3/25 (one-byte-off pool) and 1/26 (all pools, same cases) synthetic cases, and in real role 3 with the extended pool. On real group 43752489, no wrong-prefix survivor beat the claimed key on either statistic, and the claim is accepted in all 3 roles. That shows only that no nearby completion does better; it does not show the claim is true. All synthetic results use an oracle front end (true j0..j3, true context, true role r-1 reference)."
+ }
+}

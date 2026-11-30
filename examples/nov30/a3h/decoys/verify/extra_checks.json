@@ -1,0 +1,79 @@
+{
+ "rule_all_outcomes_split_by_trivial_pool": {
+  "correct_accept|pool_is_truth_only": 5,
+  "abstain": 14,
+  "correct_accept": 12,
+  "no_self_pairs": 1
+ },
+ "cases_with_any_wrong_candidate_and_self_pairs": 26,
+ "truth_absent_cases_not_in_extension": [
+  {
+   "id": 62,
+   "n_lr": 15,
+   "truth_prefix_wrong_survivors": 0,
+   "wrong_prefix_survivors": 0
+  },
+  {
+   "id": 18,
+   "n_lr": 15,
+   "truth_prefix_wrong_survivors": 0,
+   "wrong_prefix_survivors": 0
+  },
+  {
+   "id": 15,
+   "n_lr": 15,
+   "truth_prefix_wrong_survivors": 0,
+   "wrong_prefix_survivors": 0
+  },
+  {
+   "id": 197,
+   "n_lr": 15,
+   "truth_prefix_wrong_survivors": 0,
+   "wrong_prefix_survivors": 1
+  },
+  {
+   "id": 206,
+   "n_lr": 5,
+   "truth_prefix_wrong_survivors": 318,
+   "wrong_prefix_survivors": 2464
+  },
+  {
+   "id": 65,
+   "n_lr": 15,
+   "truth_prefix_wrong_survivors": 0,
+   "wrong_prefix_survivors": 0
+  },
+  {
+   "id": 11,
+   "n_lr": 13,
+   "truth_prefix_wrong_survivors": 0,
+   "wrong_prefix_survivors": 0
+  }
+ ],
+ "case69_near_j7": {
+  "double_beat_prev": 0.8384638428688049,
+  "double_beat_self": 0.7340378165245056,
+  "best_self_in_enum": 0.7850268483161926,
+  "prev_of_best_self": 0.7820029854774475,
+  "truth_prev": 0.8353,
+  "truth_self": 0.693,
+  "reported_self_in_summary": 0.785
+ },
+ "stage3_decoys_11_15_lr": {
+  "enumerations": 35,
+  "eliminated_outright": 29
+ },
+ "test_capture_reads_in_code": {
+  "real_decoys_py": [
+   "load.load_groups: parse dump + np.load keys",
+   "sha256(DUMP)",
+   "sha256(KEYS)"
+  ],
+  "near_ext_py_real": [
+   "load.load_groups: parse dump + np.load keys"
+  ],
+  "per_file_total": 3,
+  "reported_per_file": 2,
+  "note": "test runs (~160 s) not enumerated; whether they called load.py is not recorded"
+ }
+}

@@ -1,0 +1,218 @@
+{
+ "build": {
+  "study": "A3.1-T: blind TCX20 role-1 pipeline on syn-dev, with decoys and an absolute acceptance floor (work/a3h2/tcx20-pipeline)",
+  "completed": true,
+  "headline": "The blind role-1 TCX20 pipeline (beam j5-j7, then exhaustive (j8,j9) under the strict gate, then select-on-continuity) was run on 100 held-out syn-dev roles from 4 sources disjoint from calibration. It committed exact j5..j8 in 72 and abstained on 28. It never committed a wrong j5..j8 byte: 0/100, one-sided 95% upper bound 2.9%. All 4 false accepts (4/72 accepts, 95% CI 1.5-13.6%) are j9-only errors, where the truth's class trailed by 0.0002-0.0003 in X. The exact gate does the work, not the floor. No wrong j5..j7 prefix survived the gate in any evaluation role: 419 wrong beam prefixes, 308 one-byte-off neighbours, 40 null-reference runs. The z-floor calibrated to its minimum and never acted.",
+  "decision": "Go for j5..j8 as a blind role-1 output on base-pool roles (n_tcx>=4, n_gate>=2). Its safety comes from the exact TCX20 gate, which removed every wrong prefix in evaluation. No-go for committing j9 under the frozen rule: 4 of 72 accepts had a wrong j9, at margins about 1e-4 that no z-floor can separate. Treat the random-key z-floor as ineffective here. Before any freeze for held-out or broadcast use, (1) freeze a j9-cautious output and (2) add adaptive beam widening on empty pools, then test both on new held-out data. Both look promising post hoc: 64 j9 commits with 0 wrong; 6 of 23 empty-pool roles recovered with 0 wrong.",
+  "key_numbers": [
+   {
+    "name": "Exact j5..j8, primary rule, k=5 (eval, 100 roles)",
+    "value": "72/100 (95% CI 62.1-80.5%)",
+    "control_or_baseline": "verifier's exploratory no-gate beam: 70/100 all of j5-j8 right at top-1 (context_quoted.json; it always commits, no abstention)"
+   },
+   {
+    "name": "False accepts with a wrong j5..j8 byte, k=5",
+    "value": "0/100 (one-sided 95% upper bound 2.9%)",
+    "control_or_baseline": "same rule with no acceptance checks at all: 77 accepts, 5 false (all j9)"
+   },
+   {
+    "name": "False accepts, any committed j5..j9 bit wrong, k=5",
+    "value": "4/100 (1.1-9.9%); 4/72 of accepts (1.5-13.6%); all 4 j9-only",
+    "control_or_baseline": "pre-declared rule (n_tcx>=4, z*=10.15): 0/100 FA but only 5/100 accepted"
+   },
+   {
+    "name": "Correct j5..j9 up to flagged j9 bits / j9 fully pinned, k=5",
+    "value": "68/100 / 52/100",
+    "control_or_baseline": "accepted 72/100; abstained 28/100"
+   },
+   {
+    "name": "k=10: accepted / exact j5..j8 / false accepts",
+    "value": "74 / 74 / 4 of 100",
+    "control_or_baseline": "k=5: 72 / 72 / 4"
+   },
+   {
+    "name": "Truth in final beam",
+    "value": "81/100 (k=5), 83/100 (k=10)",
+    "control_or_baseline": "verifier's no-gate width-5 beam: 81/100 (context_quoted.json)"
+   },
+   {
+    "name": "Abstention reasons (k=5)",
+    "value": "19 beam lost truth (empty pool); 4 truth fails gate because j10 is held fixed; 5 same-role disagreement (4 of them correct selections); 0 below floor",
+    "control_or_baseline": "positive control: truth passes gate on all TCX20 frames in 96/100"
+   },
+   {
+    "name": "(i) Truth prefix removed: wrong accepts",
+    "value": "0/81 (upper bound 3.6%); all 81 pools empty",
+    "control_or_baseline": "natural beam-lost cases: 0/19 accepts (upper bound 14.6%)"
+   },
+   {
+    "name": "(i) Stress: truth's own class removed, truth prefix kept",
+    "value": "13/77 wrong accepts (9.3-27.1%), all j5..j8 right, j9 wrong",
+    "control_or_baseline": "pre-declared rule: 1/77"
+   },
+   {
+    "name": "(ii) One-byte-off neighbours at j6/j7",
+    "value": "308 neighbour prefixes, 0 gate survivors, 0 decisions changed",
+    "control_or_baseline": "wrong beam prefixes: 419 at k=5 and 917 at k=10, 0 survivors"
+   },
+   {
+    "name": "(iii) Null reference (role 0 from another source)",
+    "value": "0/40 accepts (upper bound 7.2%); all pools empty",
+    "control_or_baseline": "real reference: 72/100 accepts"
+   },
+   {
+    "name": "Calibration (in-sample, 60 roles, Wangjaesan album)",
+    "value": "primary K=2 gate frames, z*=2.0: 50/58 accepted, 0 false; pre-declared n_tcx K=4, z*=10.15: 14/60",
+    "control_or_baseline": "z*=10.15 was set by one case with 1 gate frame (14 of 15 TCX20 frames ctx-HM)"
+   },
+   {
+    "name": "Low-n_gate stress (24 truncated roles per m, base pool n_tcx>=4 waived)",
+    "value": "m=2: wrong-prefix survivors in 3/24, 1 wrong-j5..j8 accept (z=2.7, n_tcx=2); m=3: 1 j9-only FA; m=4: 0/24 FA; truth in beam 1/24, 5/24, 6/24",
+    "control_or_baseline": "floor stopped one wrong selection (z=1.69)"
+   },
+   {
+    "name": "Exploratory j9-cautious output (post hoc)",
+    "value": "j9 committed in 64 accepts, 0/100 false accepts on any committed byte (upper bound 2.9%)",
+    "control_or_baseline": "frozen rule: 4/100 false accepts"
+   },
+   {
+    "name": "Exploratory beam widening k=25 on empty pools (post hoc)",
+    "value": "6/23 recovered, all correct, 0 false accepts (upper bound 12.2%)",
+    "control_or_baseline": "k=5: 0/23 accepted"
+   },
+   {
+    "name": "DEV broadcast role-1 eligibility (no accuracy claimed)",
+    "value": "866 of 1,689 groups with ks[0..15] CRC-supported (51%) meet n_gate>=2; 874 meet n_tcx>=4; 454 eligible roles are mixed",
+    "control_or_baseline": "1,995 DEV groups; 11 wrong-key groups excluded; 659 keyed groups have no role-1 TCX20 frame"
+   },
+   {
+    "name": "Role-0 j5 transfer check (same-role 80 ms reference)",
+    "value": "DEV top-1 0.627 / top-5 0.855 (738 items); syn-dev 0.377 / 0.667 (300 items)",
+    "control_or_baseline": "shuffled reference: DEV 0.22/0.28, syn-dev 0.03/0.10"
+   }
+  ],
+  "method_summary": "Syn-dev music role-1 cases, split by source and by album. Calibration: 5 wjs tracks plus wangjaesan-02, 60 roles sampled from 619. Evaluation: nov27-programme, librosa vibeace, brahms and fishin, 100 roles sampled from 176. Each case draws a random true mask m5..m10, and candidates are absolute mask values, so ties cannot favour the truth.\n\nPipeline:\n- Beam j5->j6->j7 (k=5; k=10 also reported), scored by the det score of work/a3h/tcx20/scripts/l2_test.py: continuity against the text-known role 0 on prefix-determined lines.\n- Every final prefix: all 65,536 (j8,j9) under the strict exact TCX20 gate on every TCX20 frame, with early exit.\n- Survivors grouped into evidence classes (identical |x| on lines independent of j10).\n- Select argmax cross-role X; exact ties are merged and only bits constant across them are committed.\n- Accept only if same-role continuity S also ranks the selection first and z vs a per-case 400-random-key null >= z*.\n- j10 held at mask 0 and reported unresolved; j9 bits that vary within the class are flagged unresolved.\n\nCalibration procedure (fixed before calibration results were seen): z*(K) = max(2, max z of calibration wrong selections passing (a) + 0.5), with K chosen to maximise correct accepts.\n\nAfter calibration and before evaluation, eligibility was refined from n_tcx to n_gate (TCX20 frames without ctx-HM, blind), because both calibration failures had 1 gate frame. Both rules were frozen in protocol.md section 7 and both are reported.\n\nControls: truth-prefix-removed pools; natural beam-lost cases; a truth-class-removed stress test; 2+2 one-byte-off neighbours at j6/j7; a null reference from another source (40 runs); a positive control.\n\nPost hoc (labelled): a low-n_gate truncation stress test, a j9-cautious output policy, beam widening to k=25 on empty pools, and a gate pass-count diagnostic.\n\nDEV: eligibility counts from clear and known bytes, plus a role-0 j5 transfer check with a same-role previous-cycle reference.\n\nCompute: at most 2 probe processes; about 55 min of probe runs in all.",
+  "oracle_conditions": "Pipeline inputs carry no oracle.\n- Inputs are role-1 j0..j4 and all of role 0 (text-known in KCBS); clear mode bytes; frame bit 8 and the ctx-HM flag (both in known bytes); and role 0's own decode status (role 0 is fully known).\n- The truth only labels outcomes.\n\nAssumptions a real receiver may violate:\n- The text-side keys are exact. In the simulation they are true; on DEV, 11 of 1,700 CRC-supported key sets fail the exact gates.\n- Frames arrive with no channel errors.\n- Content is stock-EVS-encoded syn-dev music, where j10 rarely carries escape LSBs: 6% of syn-dev frames vs 47% of DEV frames, per the earlier verifier.\n\nTruth is used to build control pools only (noTP, noT, ext_noTP), never in the pipeline.\n\nThe post-hoc analyses (j9-cautious policy, widening, stress test) were designed after seeing evaluation results; they are labelled exploratory.\n\nThe DEV transfer check uses only text-known data; ks[5] only labels.\n\nQuoted earlier-study figures (L2, stage-4) used oracle bytes and are context only.",
+  "test_capture_reads": "None. No TEST capture or TEST key file was opened, listed, stat'ed or hashed (sf_2026-11-25_2242*, sf_2026-11-26_*, keys_2026-11-25_2242*, keys_2026-11-26_*). No sealed data was touched either: nothing under work/benchmark/, no syn-test.npz, no March dump, and build_mask_benchmark.py was not run.\n\nDEV captures were read only by one run of scripts/dev_broadcast.py, twice per file (one parse or np.load, one sha256):\n- sf_2026-11-25_0448KST_3205_hik.bin: 2\n- sf_2026-11-25_0457KST_3205_hik.bin: 2\n- sf_2026-11-25_1246KST_6140_merged.bin: 2\n- keys_2026-11-25.npz: 2\n- keys_2026-11-25_1246KST_merged.npz: 2\n\nThese reads are recorded in results/dev_broadcast.json -> capture_reads. A smoke test of that script beforehand used syn-dev stand-in data and read no capture.",
+  "skipped_or_limits": [
+   "Scope cut for CPU sharing with another study (set before calibration results were seen): calibration 90->60 roles, evaluation 120->100 (of 176 eligible), null-reference control 50->40.",
+   "k=10 was not run on calibration; it uses the k=5 thresholds.",
+   "The eligibility variable changed from n_tcx to n_gate after the calibration run (before evaluation). The pre-declared rule is reported too: 5/100 accepted, 0 false.",
+   "Metric bug fixed after evaluation: exact j5..j8 had required the whole class correct, contrary to protocol section 4. The fix moved 4 j9-only false accepts into exact j5..j8 (68->72). No decision changed. calibration.json was regenerated, so its sha256 differs from protocol section 7; chosen values are unchanged.",
+   "The z-floor never bound on the primary rule: z*=2.0, the pre-declared minimum. Its value as a safeguard is untested apart from one stop in the stress test.",
+   "j9 is unreliable: all 4 false accepts are j9-only. j10 is unresolved, and holding it fixed makes the truth fail the gate in 4/100 roles. On broadcast, j10 affects |x| far more often.",
+   "Synthetic data only. Calibration used one album; evaluation used 4 sources with 9-41 roles each and wide per-source spread (j9 pinned 7/29 on vibeace vs 14/21 on brahms). Low-frame bins have 12 roles each.",
+   "Role 1 only. Roles 2-3 with a recovered reference are untested.",
+   "ctx-HM frames are unconstrained (strict gate). The near-exact gate and the HQ/ACELP frames of mixed roles were not used.",
+   "The stress test waived the n_tcx>=4 base-pool condition. 22 of its 24 roles at m=2 would not be eligible under the frozen rule.",
+   "Exploratory post-hoc analyses are not validated: the j9-cautious policy, k=25 widening and the gate diagnostic were run after evaluation.",
+   "DEV: eligibility and one transfer statistic only. There are no labels for role-1 j5+, so no accuracy is claimed. The transfer check uses an 80 ms same-role reference, not the pipeline's 20 ms cross-role one, and DEV's shuffled control is high (0.22).",
+   "Not receipted: the discarded runs (3-case debug, 8-case first calibration attempt, a stress run stopped after 18 runs) and a few interactive diagnostics, a few minutes in all."
+  ],
+  "readme_path": "work/a3h2/tcx20-pipeline/README.md",
+  "recommendations": [
+   "Freeze a j9-cautious output: commit j9 only when no other gate-surviving class shares the selected j5..j8, or above an X/S margin; otherwise output j5..j8 and flag j9. Test it on a new held-out set (post hoc here: 64 j9 commits, 0 wrong).",
+   "Add adaptive beam widening when the pool is empty (an empty pool is a blind signal that the beam lost the truth). Post hoc, k=25 recovered 6 of 23 at about 27 s per role with 0 false accepts. Freeze and test it.",
+   "Keep both eligibility conditions, n_tcx>=4 and n_gate>=2. The stress test shows wrong prefixes survive the gate at 2 gate frames, and its one wrong-j5..j8 accept came from a 2-frame role.",
+   "Drop or redesign the random-key z-floor. It cannot separate wrong-j9 neighbours (z 4.9-9.8), and wrong prefixes are already removed by the gate. A margin to the runner-up class targets the actual failure mode.",
+   "Address j10 at the gate. 4/100 truths fail the gate under a fixed j10. Try enumerating j10 only on frames where the gate's region reaches it, or relaxing the j10-dependent parts of the gate. This matters more on broadcast, where j10 carries escape LSBs in about 47% of frames.",
+   "Next: roles 2-3 using this role-1 output as the recovered reference; the near-exact gate on ctx-HM frames; HQ gates on the HQ frames of mixed roles (68% of evaluation roles and 454 of 866 eligible DEV roles are mixed).",
+   "For a registered test, build a sealed broadcast-like synthetic set large enough to bound wrong j5..j8 commits near 1% (about 300 decisions)."
+  ]
+ },
+ "verify": {
+  "study": "A3.1-T: blind TCX20 role-1 pipeline on syn-dev (work/a3h2/tcx20-pipeline). Verifier outputs are in work/a3h2/tcx20-pipeline/verify/ (README.md, protocol.md, scripts/, results/).",
+  "verdict": "partly",
+  "checks": [
+   {
+    "claim": "Exact j5..j8: 72/100 accepted (k=5), 74/100 (k=10); correct class 68, j9 pinned 52; abstentions 28 (19 beam lost, 4 truth fails gate, 5 S disagree, 0 floor); truth in beam 81/83",
+    "status": "confirmed",
+    "evidence": "Recomputed with independent code from eval_records.jsonl. All counts match (verify/results/recompute.json: primary_k5, primary_k10)."
+   },
+   {
+    "claim": "0/100 false accepts with a wrong j5..j8 byte (one-sided 95% upper bound 2.9%)",
+    "status": "overstated",
+    "evidence": "Count confirmed. The 2.9% bound uses all 100 roles as the denominator, including 28 abstentions that could not fail. Per accept it is 0/72, upper bound 4.1% (recompute.json primary_k5_cp.fa58_among_accepts). The safety comes almost entirely from roles with n_gate>=4: 98 of the 100 evaluation roles. See the n_gate 2-3 check below."
+   },
+   {
+    "claim": "4 false accepts (4/72 accepts, 1.5-13.6%), all j9-only; truth class trailed by 0.0002-0.0003 in X; z 4.9-9.8, so no z-floor could separate them",
+    "status": "confirmed",
+    "evidence": "X deficits 0.000176-0.000297, z 4.87-9.76. Correct accepts have z 5.06-13.1, and 62 of 68 lie below 9.76. Extra finding: in the 10 accepted pools with more than one class, X picked the truth's class only 6 times, and 4 of 8 when the margin was nonzero. Margins of right and wrong picks overlap (4e-5 to 5e-4 vs 1e-4 to 3e-4). So X choosing j9 among gate survivors is close to chance, and a runner-up margin rule would amount to the j9-cautious policy."
+   },
+   {
+    "claim": "No wrong j5..j7 prefix survived the gate in any evaluation role: 419 wrong beam prefixes (917 at k=10), 308 neighbours, 40 null-reference runs; noTP 0/81",
+    "status": "confirmed",
+    "evidence": "All recompute exactly. However, noTP (81), ext_noTP (77) and null-reference (40) pools were all empty, so none of these controls ever reached the accept rule. They test the gate only."
+   },
+   {
+    "claim": "Fresh replication of the central experiment (new seed)",
+    "status": "confirmed",
+    "evidence": "Verifier rerun: the 76 evaluation-source base-pool roles not in the study's sample, new masks (salt 9), frozen primary rule. Results: 61/76 accepted, all exact j5..j8; 0 wrong j5..j8 (upper bound 3.9%); 2 j9-only false accepts (2/61); floor never acted. The j9-cautious policy made 56 j9 commits with 0 wrong. Pooled with the study: 0/176 wrong j5..j8 (upper bound 1.7%) and 6/133 accepts with a wrong j9 (rerun_summary.json)."
+   },
+   {
+    "claim": "Gate removes every wrong prefix for base-pool roles with n_gate>=2; Go for j5..j8 on (n_tcx>=4, n_gate>=2); keeping n_tcx>=4 with n_gate>=2 is enough",
+    "status": "refuted",
+    "evidence": "Fresh rerun: nov27-programme g18 (n_tcx 8, n_gate 2, eligible under the frozen rule) kept 21 wrong-beam-prefix survivors, 2 wrong neighbour prefixes with survivors, and 68 wrong-j8 classes under the true prefix. It selected a wrong j7/j8 at z=5.39, above z*=2.0; only S disagreement stopped it. The study's own stress records contain fishin 9 at m=2 with n_tcx=4 (frozen-eligible): 144 wrong-prefix survivors, wrong selection at z=2.2, stopped only by S. The README omits this. Verifier stress test with frozen-eligible truncations (n_tcx>=4 kept, m=2/3 gate frames): wrong-prefix survivors in 5 of 58 runs, and 2/58 wrong j5..j8 commits (95% CI 0.4-11.9%) that passed both the floor and S. These were fishin 30 at m=2 (z 4.03) and fishin 9 at m=3 (z 3.45); stress_eligible_summary.json. Natural roles at n_gate>=4 (study 98 + fresh 72): 0/170 wrong j5..j8 and 0 with wrong-prefix survivors. On DEV, 42 of 866 eligible roles have n_gate 2-3."
+   },
+   {
+    "claim": "The z-floor calibrated to its minimum (2.0) and never acted",
+    "status": "confirmed",
+    "evidence": "Smallest z of any non-empty selection is 4.70. The floor also never acted in the fresh rerun or the eligible stress test. The n_gate refinement after calibration excluded no evaluation role (all 100 have n_gate>=2); its only effect was to lower z* from 10.15 to 2.0."
+   },
+   {
+    "claim": "Calibration: primary K=2, z*=2.0, 50/58 accepted, 0 false; pre-declared K=4, z*=10.1542, 14/60",
+    "status": "confirmed",
+    "evidence": "Reimplemented protocol section 6 independently and got the same K and z*. Omission: in-sample, the calibration noT stress already gave 4/50 wrong j9 accepts at z*=2.0 (calibration.json). noT is excluded from calibration by protocol, and the README does not mention this."
+   },
+   {
+    "claim": "noT stress 13/77 wrong accepts, all j9-only (pre-declared 1/77)",
+    "status": "confirmed",
+    "evidence": "Recomputed. Fresh rerun: 11/66, also all j9-only."
+   },
+   {
+    "claim": "64 of the 72 accepted pools held a single class",
+    "status": "overstated",
+    "evidence": "62 held a single class. The other 2 had several classes tied exactly in X and merged. The study's single_class_pool field counts pools with no runner-up."
+   },
+   {
+    "claim": "Low-n_gate stress (m=2: 3/24 roles with survivors, 1 wrong-j5..j8 accept excluded by n_tcx>=4; m=3: 1 j9-only; m=4: 0)",
+    "status": "overstated",
+    "evidence": "Numbers match. The truth was rebuilt from seeds for all 72 records and is consistent. But the README frames the n_tcx>=4 condition as protective and omits that one of the two frozen-eligible m=2 roles had 144 wrong-prefix survivors and a wrong selection above the floor."
+   },
+   {
+    "claim": "Exploratory widening: k=25 recovered 6/23, 0 false; j9-cautious policy 64 commits, 0 wrong",
+    "status": "confirmed",
+    "evidence": "Receipts match and both are labelled post hoc. The j9-cautious policy holds on the fresh 76 roles (56 commits, 0 wrong), but those roles come from the same sources."
+   },
+   {
+    "claim": "DEV: 866 of 1,689 eligible (n_gate>=2), 874 base, 454 mixed; role-0 j5 transfer DEV 0.627/0.855 vs syn-dev 0.377/0.667",
+    "status": "confirmed",
+    "evidence": "Matches dev_broadcast.json. The ctx-HM flag is blind: 0 changes over 10,082 role-1 TCX20 frames with j5..j10 randomized, in each of 3 draws (ctxhm_check.json). DEV's shuffled reference comes from the same capture, while syn-dev's comes from another source, so the two shuffled baselines are not comparable."
+   },
+   {
+    "claim": "Sampling, sources and oracle use are blind and disjoint",
+    "status": "confirmed",
+    "evidence": "The evaluation sample rebuilds exactly from seed 202 (same 100 roles and case indices). Calibration and evaluation sources do not overlap. Truth is used only for labels and control pools. Ties and the beam operate on absolute mask values under a random mask."
+   },
+   {
+    "claim": "Sealed-data and TEST-capture compliance; DEV reads 2 per file",
+    "status": "confirmed",
+    "evidence": "A grep of all study scripts finds no benchmark, syn-test, March dump, TEST capture/key or glob of reference/. Only dev_broadcast.py touches DEV captures (one parse and one sha256 per file), matching capture_reads. The imported helpers have no file reading at import. No study writes in work/a3h or work/handoff-check after 17:30. The verifier read no capture file."
+   },
+   {
+    "claim": "Rules frozen in protocol.md before evaluation",
+    "status": "unverified",
+    "evidence": "protocol.md was rewritten after the evaluation (mtime 20:33), and there is no hash of sections 1-7 from before it. File times fit the stated order but are tight: calibration ended 19:28:23 and evaluation started about 19:30:31. pipelib.py and run_cases.py (19:19) predate both runs. My independent decision rule reproduces every decision."
+   }
+  ],
+  "leakage_or_sealed_issues": [
+   "No oracle leakage found. Truth enters only labels, the control pools (noTP, noT, ext_noTP), truth_gate and the truth ranks. The ctx-HM flag used for n_gate is blind: 0 changes in 10,082 frames with j5..j10 randomized.",
+   "No sealed-data or TEST-capture access found in code or receipts. DEV capture reads (2 per file, 5 files) match the code and dev_broadcast.json capture_reads. The verifier read no capture or key file.",
+   "Several controls never reached the accept rule because all their pools were empty: noTP 0/81, ext_noTP 0/77, null reference 0/40. They test the gate only. The acceptance checks were exercised only by the noT stress (13 of 15 non-empty wrong pools accepted) and the stress tests.",
+   "The pre-evaluation freeze cannot be verified: protocol.md was edited after the evaluation, and no pre-evaluation hash of sections 1-7 exists. The timeline is consistent but tight (about 2 minutes between the end of calibration and the start of evaluation).",
+   "The post-calibration switch from n_tcx to n_gate excluded no evaluation role. In effect it only lowered z* from 10.15 to 2.0, a floor that never binds.",
+   "Omission in the README: the study's own stress records contain a frozen-eligible n_gate=2 role (fishin 9, n_tcx=4) with 144 wrong-prefix survivors and a wrong selection above the floor, stopped only by S. The README instead credits n_tcx>=4 with protection."
+  ],
+  "corrected_headline": "On 100 held-out syn-dev roles, and on a fresh replication over the 76 remaining evaluation-source roles, the frozen blind role-1 TCX20 pipeline committed exact j5..j8 in 72% and 80% of roles, with no wrong j5..j8 commit (0/176). That is 0/170 at n_gate>=4 (upper bound 1.75%) and 0/133 per accept. 6 of 133 accepts had a wrong j9, and the z-floor never acted. Safety comes from the exact gate, but only when a role has enough frames without ctx-HM. At n_gate 2-3, roles that meet the frozen eligibility rule (n_tcx>=4, n_gate>=2) let wrong prefixes through the gate: 1 of 6 natural roles and 5 of 58 truncated runs. They also produced wrong j5..j8 commits that passed every acceptance check (2/58). The Go for j5..j8 is supported for n_gate>=4, not n_gate>=2. j9 should be committed only when it is uncontested."
+ }
+}
