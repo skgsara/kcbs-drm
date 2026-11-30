@@ -22,18 +22,18 @@
 #include <string.h>
 
 #define NOUT 84
-#define MAXT 10
+#define MAXT 12
 #define MAXOFF 64
 
 enum { G_GLIBC_RANDOM, G_GLIBC_RAND_R, G_MSVC, G_ANSI, G_BORLAND, G_DELPHI, G_MINSTD16807, G_MINSTD48271,
        G_DRAND48, G_MT_GENRAND, G_MT_PYTHON, G_JAVA, G_DOTNET, G_XORSHIFT32, G_XORSHIFT128, G_SPLITMIX64,
-       G_XOSHIRO256SS, G_COUNT };
+       G_XOSHIRO256SS, G_MT_SEEDSEQ, G_COUNT };
 static const char *GEN_NAMES[G_COUNT] = {
     "glibc_random", "glibc_rand_r", "msvc_rand", "ansi_rand", "borland_rand", "delphi_random", "minstd16807",
     "minstd48271", "drand48_mrand", "mt19937_genrand", "mt19937_python", "java_random", "dotnet_random",
-    "xorshift32", "xorshift128", "splitmix64", "xoshiro256ss"};
+    "xorshift32", "xorshift128", "splitmix64", "xoshiro256ss", "mt19937_seedseq"};
 /* output width in bits: decides which extraction rules make sense */
-static const int GEN_BITS[G_COUNT] = {31, 31, 15, 15, 15, 32, 31, 31, 32, 32, 32, 32, 31, 32, 32, 64, 64};
+static const int GEN_BITS[G_COUNT] = {31, 31, 15, 15, 15, 32, 31, 31, 32, 32, 32, 32, 31, 32, 32, 64, 64, 32};
 
 static uint32_t mt_py_base[624]; /* init_genrand(19650218), shared by every Python-style seeding */
 
@@ -109,6 +109,27 @@ static void gen(int g, uint32_t seed, uint64_t *o) {
         mt[0] = 0x80000000u;
         mt_outputs(mt, out, NOUT);
         for (int k = 0; k < NOUT; k++) { o[k] = out[k]; } break; }
+    case G_MT_SEEDSEQ: { /* std::mt19937 g(std::seed_seq{seed}) (C++11 [rand.util.seedseq]); also QRandomGenerator(seed) */
+        enum { N = 624, P = 306, Q = 317 };
+        uint32_t b[N], out[NOUT];
+        for (int i = 0; i < N; i++) b[i] = 0x8b8b8b8bu;
+        #define TT(x_) ((x_) ^ ((x_) >> 27))
+        for (int k = 0; k < N; k++) {
+            uint32_t x = b[k % N] ^ b[(k + P) % N] ^ b[(k + N - 1) % N];
+            uint32_t r1 = 1664525u * TT(x);
+            uint32_t r2 = r1 + (k == 0 ? 1u : (k == 1 ? (uint32_t)k + seed : (uint32_t)k));
+            b[(k + P) % N] += r1; b[(k + Q) % N] += r2; b[k % N] = r2;
+        }
+        for (int k = N; k < 2 * N; k++) {
+            uint32_t x = b[k % N] + b[(k + P) % N] + b[(k + N - 1) % N];
+            uint32_t r3 = 1566083941u * TT(x);
+            uint32_t r4 = r3 - (uint32_t)(k % N);
+            b[(k + P) % N] ^= r3; b[(k + Q) % N] ^= r4; b[k % N] = r4;
+        }
+        if ((b[0] & 0x80000000u) == 0) { int zero = 1; for (int i = 1; i < N && zero; i++) zero = b[i] == 0; if (zero) b[0] = 0x80000000u; }
+        mt_outputs(b, out, NOUT);
+        for (int k = 0; k < NOUT; k++) { o[k] = out[k]; }
+        break; }
     case G_JAVA: { uint64_t s = ((uint64_t)(int64_t)(int32_t)seed ^ 0x5deece66dULL) & 0xffffffffffffULL;
         for (int k = 0; k < NOUT; k++) { s = (s * 0x5deece66dULL + 0xbULL) & 0xffffffffffffULL; o[k] = (uint32_t)(s >> 16); }
         break; }

@@ -25,6 +25,10 @@ KNOWN = {  # independent published first outputs
     ('dotnet_random', 1): [534011718],
     ('xorshift32', 0): [723471715],
     ('splitmix64', 0): [0xE220A8397B1DCDAF],
+    # std::mt19937(std::seed_seq{s}) from libstdc++ (g++ 13) on this machine
+    ('mt19937_seedseq', 1): [853323747, 2396352728, 3025954838],
+    ('mt19937_seedseq', 42): [2614276261, 2440701700, 3212928052],
+    ('mt19937_seedseq', 0): [1529278401, 1377812627, 18815962],
 }
 
 

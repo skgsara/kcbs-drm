@@ -5,7 +5,8 @@
 
 Targets per generator: one planted key (that generator, a seed/extraction/offset/stride derived from its name) and seven
 real targets: two March 16 idle-tail keys (exact labels) and one November key, chosen by fixed corpus position, plus
-the complemented and bit-reversed forms of the first March key and of the November key.
+the complemented and bit-reversed forms of the first March key and of the November key, and the first 16
+bytes of the phase-0 and phase-1 trailer fragments of the first March group.
 A generator run passes its control only if the planted key is reported with all 16 bytes at the planted seed.
 """
 import hashlib
@@ -21,12 +22,12 @@ ROOT = Path(__file__).resolve().parents[3]
 BIN = ROOT / 'work/key-sweep/seedscan'
 GENS = ['msvc_rand', 'ansi_rand', 'borland_rand', 'delphi_random', 'xorshift32', 'xorshift128', 'glibc_rand_r',
         'minstd16807', 'minstd48271', 'drand48_mrand', 'splitmix64', 'xoshiro256ss', 'java_random', 'dotnet_random',
-        'glibc_random', 'mt19937_genrand', 'mt19937_python']
+        'glibc_random', 'mt19937_genrand', 'mt19937_python', 'mt19937_seedseq']
 EXT = {15: ['low8', 'top8', 'le16'], 31: ['low8', 'top8', 'le32', 'be32'], 32: ['low8', 'top8', 'le32', 'py_randrange'],
        64: ['low8', 'top8', 'le32', 'be32']}
 BITS = dict(msvc_rand=15, ansi_rand=15, borland_rand=15, delphi_random=32, xorshift32=32, xorshift128=32, glibc_rand_r=31,
             minstd16807=31, minstd48271=31, drand48_mrand=32, splitmix64=64, xoshiro256ss=64, java_random=32,
-            dotnet_random=31, glibc_random=31, mt19937_genrand=32, mt19937_python=32)
+            dotnet_random=31, glibc_random=31, mt19937_genrand=32, mt19937_python=32, mt19937_seedseq=32)
 
 
 def targets():
@@ -40,6 +41,9 @@ def targets():
     for r in (rows[0], rows[2]):  # complemented and bit-reversed output conventions
         out.append(dict(row=r, counter=int(z['counter'][r]), form='complement', hex=bytes(255 - z['ks'][r]).hex()))
         out.append(dict(row=r, counter=int(z['counter'][r]), form='bitreverse', hex=bytes(rev[z['ks'][r]]).hex()))
+    r = rows[0]  # the trailer as a second per-group target (a per-group nonce from a weak PRNG would show here)
+    for name, a in (('trailer_p0', 0), ('trailer_p1', 30)):
+        out.append(dict(row=r, counter=int(z['counter'][r]), form=name, hex=bytes(z['trailer'][r][a:a + 16]).hex()))
     return out
 
 
