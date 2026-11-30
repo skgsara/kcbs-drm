@@ -332,8 +332,10 @@ No session-E label, key or truth file exists yet, and no mask method has read an
       changes during it. No audited-label readout is therefore registered for session E.
   - **Class B.** 495 of 540 labels have key bytes 11–15 inside the CRC span of a recurring multi-group record
     (session M: 246 of 258).
-    - Of the rest, 9 rest on zero padding, 29 on XOR-link agreement and 1 on a non-recurring CRC span.
-    - 5 fill labels rest only on the mandatory fill block that follows a recurring record. These are the weakest
+    - Of the rest, by the verifier's tally (corrected 2026-11-30; the first version of this line mixed
+      categories and summed to 539): 1 rests on a non-recurring CRC span, 15 on zero padding or a record's
+      mandatory fill block, 25 on two-displacement XOR agreement, and 4 on a block equal to a class-A-keyed copy.
+    - The 5 labels resting only on the mandatory fill block that follows a recurring record are the weakest
       labels in the set.
     - A wrong-key null removes all of this evidence.
   - **Copied report text.** One sentence of the class-B report text, copied from session M, says every labelled
@@ -359,3 +361,28 @@ No session-E label, key or truth file exists yet, and no mask method has read an
   - They found one blocker: the new bootstrap code was handed row indices instead of group ids, which would have
     crashed the scorer.
   - That blocker and every other review item were fixed, unit-tested and re-reviewed.
+
+## Session-E scoring results (2026-11-30)
+
+- **Run.** The registered plan ([`score-E/run_plan.json`](score-E/run_plan.json), committed in `5326b0d`) was
+  followed.
+  - All 38 jobs ran from 22:18:01Z to 00:26:39Z with rc=0, none skipped or retried.
+  - Truth was first read at 00:27:01Z, after every prediction file was hashed.
+  - Every hash check passed, with 0 mismatches.
+  - Full results: [`score-E/results.md`](score-E/results.md).
+- **Review.** Three reviewers checked the page, then a final check. One reviewer re-scored independently with its
+  own scorer and reproduced every number.
+- **pro-E-A (class A, 492 groups).** Params top-1 is 0.456 [0.426, 0.487], so R1 holds on its point estimate by
+  0.006 (15 of 2,460 items).
+  - The descriptive counter-block interval is [0.358, 0.548].
+  - *Post hoc,* 45% of block resamples fall below 0.45, so holds and weakened cannot be separated.
+- **pro-E-B (class B, 540 groups).** Params scores 0.484 [0.456, 0.512]; the counter-block interval is
+  [0.388, 0.577]. It is the same hour as pro-E-A, not an independent confirmation.
+- **Called bytes and bits.**
+  - Params' called bytes hold on both sets: 351/352 and 431/433 at T995.
+  - The called bits of params, learned-disc and rule-prior hold on both sets.
+  - Every other byte line, and acoustic's bits, is not evaluable.
+- **Controls and labels.** No control is flagged; the highest is wrong-key acoustic at 0.016. No wrong called
+  byte points to a label error.
+- **Mode class.** Params scores about 0.22 on `0x5x` groups, as on every set. The drop from live is mostly
+  outside that class: standardised to the live mix, pro-E-A would score 0.472.
