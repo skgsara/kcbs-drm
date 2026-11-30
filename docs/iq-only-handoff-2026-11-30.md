@@ -13,9 +13,9 @@ The next work is in the [revised roadmap](iq-only-roadmap.md): A3.0 (confidence-
 - exact HQ commits are worth having in HQ-heavy music.
 
 A second round late that evening ([results](handoff-review-2026-11-30.md#round-2-results), receipts in [examples/nov30/a3h2](../examples/nov30/a3h2/README.md)) found three more, again on synthetic music:
-- a blind TCX20 role-1 pipeline commits exact j5–j8 in 132 of 170 eligible roles (those with at least 4 TCX20 frames free of ctx-HM), with no wrong j5–j8; j9 must be committed only when uncontested;
-- role 1 alone cannot reach A1's 25% line, and a wrong TCX20 j10 gives back 16–20% of the gain;
-- HQ Stage 4 is now cheap and bit-exact, but the HQ pipeline's acceptance rule abstains on almost everything.
+- a blind TCX20 role-1 pipeline commits exact j5–j8 in 132 of 170 evaluation roles that have at least 4 TCX20 frames free of ctx-HM (n_gate ≥ 4; a scope set after the results), with no wrong j5–j8. j9 must be committed only when no other gate-surviving class shares the selected j5–j8;
+- even oracle-exact role-1 bytes cannot reach A1's 25% line, and with oracle-exact commits a wrong TCX20 j10 gives back a median 20% of the gain at frame level and 16% under whole-role output (up to 27% in one source);
+- HQ Stage 4 is now cheap and bit-exact. A new Stage 2 hands the truth on in 13 of 20 roles, which is better but not fixed. Acceptance abstains on 19 of 20 with the absolute floor, and without it a fully wrong key got through.
 
 ## Where the results are
 
@@ -65,7 +65,7 @@ A hit would void A2's decision.
    Measure the steady state with A1's harness (`examples/nov30/byte-sensitivity/steady.py`) against the no-recovery baseline: role 1 filled from a neighbouring frame and roles 2–3 concealed (speech eSTOI 0.49). The gain must come from committed bytes. A3.0 can only gain in ACELP frames.
 2. **B, text-key coverage.** About 30% of complete groups live, against about 80% in archives. The means are a CRC-constrained record search, templates from the bulletin archive, and handling of carousel period changes.
 3. **A3.1, whole-role inference** for the late bytes (TCX20 j4–j8 first), then the A4 gate, as in the roadmap.
-4. **A3.1-T, then A3.H.** A3.1-T is a TCX20 role-1 pipeline built on prefix-determined continuity and the exact termination gate, and it is first in A3.1. Next: freeze version 2 (eligibility n_gate ≥ 4, j9 only when uncontested), extend it to roles 2–3 with the recovered role 1 as reference, and look for evidence that resolves j10. A3.H needs a new acceptance rule before a freeze. Both need registration and held-out data. See the [handoff review](handoff-review-2026-11-30.md#next-steps).
+4. **A3.1-T, then A3.H.** A3.1-T is a TCX20 role-1 pipeline built on prefix-determined continuity and the exact termination gate, and it is first in A3.1. Next: freeze version 2 (eligibility n_gate ≥ 4, j9 only when uncontested), extend it to roles 2–3 with the recovered role 1 as reference, and look for evidence that resolves j10. A3.H needs wider d2 cut-offs and a new acceptance rule, calibrated on prefix-absent pools, before a freeze. Both need a measured false-accept rate, registration and held-out data. See the [handoff review](handoff-review-2026-11-30.md#next-steps).
 
 ## Rules still in force
 

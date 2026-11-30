@@ -5,7 +5,9 @@
 > - **d2 does not "fix" Stage 2.** On 6 fresh evaluation-source roles it handed the truth to Stage 4 in 2. Pooled over 20 evaluation roles it is 13/20, and all 5 librosa-brahms roles were lost (13/15 without that source). It does beat the baseline beam: the verifier ran the missing control, 11/14 against 6/14 at N = 16 on this study's evaluation roles and 2/6 against 1/6 on the new ones.
 > - **"The rule does not make wrong accepts" is not shown, and dropping the floor is refuted.** Under the floored rule the controls could hardly fail: only 4 of 11 truth-prefix-removed pools and 0 of 5 null runs reached the floor, and those 4 pools hold at least 127,780 classes each. On a fresh role (case 100, librosa-brahms) the truth's prefix was lost at the S176 cut, and the no-floor rule accepted a key wrong in all six hidden bytes; the floor blocked it. Pooled over 20 evaluation roles: 1 exact / 0 wrong / 19 abstain with the floor, 4 / 1 / 15 without.
 > - The one exact accept under the frozen rule (case 57) comes from wangjaesan-02-seashore, track 02 of the same album as all five tuning tracks. 3 of the 4 no-floor exacts are nov27-programme roles.
-> - The baseline beam reaches 10/14 at N = 128, not only at N = 256.
+> - On the 14 tuning roles the baseline beam reaches 10/14 at N = 128, not only at N = 256. On the evaluation roles it reaches 10 only at N = 256.
+> - The secondary rule top100, credited below with "6 exact without the floor", also accepted wrong keys on 2 of the 6 fresh roles (cases 100 and 62) without the floor.
+> - The truth was first on cross-role continuity in 8 of 11 evaluation pools, but was selected in 7: case 75's tie went to the other class.
 > - This study did not validate the 4-byte S224 score mode that d2's final ranking uses. The verifier did: 24,750 scores, max absolute difference 0.0.
 > - The Stage-4 speed-up is 35–42× in wall time (70–84× in process-seconds).
 > - Class tie-breaks use Python `hash()`, which varies with `PYTHONHASHSEED`. No outcome changed here.

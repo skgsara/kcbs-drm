@@ -2,7 +2,7 @@
 
 > **Verified 2026-11-30, verdict: partly.** Corrections are in [`verify/report.md`](verify/report.md) and [`verify/README.md`](verify/README.md).
 >
-> - **The Go holds for roles with n_gate ≥ 4, not n_gate ≥ 2.** At n_gate 2–3, wrong prefixes get through the gate even in roles that meet the frozen eligibility rule (n_tcx ≥ 4, n_gate ≥ 2). In the verifier's fresh rerun, nov27-programme g18 kept 21 wrong-prefix survivors and selected a wrong j7/j8 above the floor; this study's own stress records hold a similar role (fishin 9). Only the same-role check stopped them. In the verifier's stress test with eligible truncations, 2 of 58 runs committed a wrong j5..j8 that passed every acceptance check. The credit this README gives to n_tcx ≥ 4 is wrong. On DEV, 42 of the 866 eligible roles have n_gate 2–3.
+> - **The Go holds for roles with n_gate ≥ 4, not n_gate ≥ 2.** At n_gate 2–3, wrong prefixes get through the gate even in roles that meet the frozen eligibility rule (n_tcx ≥ 4, n_gate ≥ 2). In the verifier's fresh rerun, nov27-programme g18 (n_gate 2) kept 21 survivors under one wrong beam prefix, 2 and 61 under two wrong neighbour prefixes, and 68 wrong-j8 classes under the true prefix, and selected a wrong j7/j8 at z = 5.39, above the floor; this study's own stress records hold a similar role (fishin 9). Only the same-role check stopped them. In the verifier's stress test with eligible truncations, 2 of 58 runs committed a wrong j5..j8 that passed every acceptance check. The credit this README gives to n_tcx ≥ 4 is wrong. On DEV, 42 of the 866 eligible roles have n_gate 2–3.
 > - **Fresh replication.** On the 76 evaluation-source roles this study did not sample, with new masks, the frozen rule accepted 61, all with exact j5..j8, and 2 had a wrong j9. Pooled with this study: 0/176 wrong j5..j8 (0/170 at n_gate ≥ 4, one-sided 95% upper bound 1.75%), and 6 of 133 accepts with a wrong j9.
 > - The 2.9% bound below counts the 28 abstentions. Per accept it is 0/72, upper bound 4.1%.
 > - The truth-prefix-removed, null-reference and neighbour controls never reached the accept rule: every pool was empty. They test the gate only. The acceptance checks were exercised only by the truth-class-removed stress test and the low-n_gate stress tests.
@@ -10,6 +10,8 @@
 > - 62 of the 72 accepted pools held a single class, not 64.
 > - Calibration had already shown the j9 weakness in-sample (4 of 50 wrong-j9 accepts in its truth-class-removed pools); this README does not say so.
 > - The switch from n_tcx to n_gate after calibration excluded no evaluation role. Its only effect was to lower z* from 10.15 to 2.0.
+> - The DEV role-0 j5 transfer check is not comparable with syn-dev: DEV's shuffled reference comes from the same capture, syn-dev's from another source. So "stronger on broadcast" is not shown.
+> - The post-hoc j9-cautious rule held on the 76 fresh roles (56 commits, 0 wrong), but those roles come from the same sources.
 > - The pre-evaluation freeze of `protocol.md` cannot be verified: the file was edited after the evaluation and no earlier hash exists. The verifier's independent decision rule reproduces every decision.
 
 Study directory `work/a3h2/tcx20-pipeline/` (untracked). No tracked file was edited and nothing was written outside
