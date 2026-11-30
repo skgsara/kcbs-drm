@@ -69,7 +69,9 @@
    "planted_found": true,
    "real_prefix_candidates": 1874,
    "longest_real_match": 4,
-   "full_real_matches": []
+   "full_real_matches": [],
+   "ran_full_range": true,
+   "hit_log": "not kept; row carried from the earlier summary.json"
   },
   {
    "generator": "ansi_rand",
@@ -84,7 +86,9 @@
    "planted_found": true,
    "real_prefix_candidates": 1412,
    "longest_real_match": 4,
-   "full_real_matches": []
+   "full_real_matches": [],
+   "ran_full_range": true,
+   "hit_log": "not kept; row carried from the earlier summary.json"
   },
   {
    "generator": "borland_rand",
@@ -99,7 +103,9 @@
    "planted_found": true,
    "real_prefix_candidates": 2188,
    "longest_real_match": 4,
-   "full_real_matches": []
+   "full_real_matches": [],
+   "ran_full_range": true,
+   "hit_log": "not kept; row carried from the earlier summary.json"
   },
   {
    "generator": "delphi_random",
@@ -114,7 +120,9 @@
    "planted_found": true,
    "real_prefix_candidates": 3044,
    "longest_real_match": 5,
-   "full_real_matches": []
+   "full_real_matches": [],
+   "ran_full_range": true,
+   "hit_log": "not kept; row carried from the earlier summary.json"
   },
   {
    "generator": "xorshift32",
@@ -129,11 +137,25 @@
    "planted_found": true,
    "real_prefix_candidates": 6409,
    "longest_real_match": 5,
-   "full_real_matches": []
+   "full_real_matches": [],
+   "ran_full_range": true,
+   "hit_log": "not kept; row carried from the earlier summary.json"
   },
   {
    "generator": "xorshift128",
-   "status": "not run"
+   "returncode": 0,
+   "ran_full_range": true,
+   "seconds": 2625.5,
+   "planted": {
+    "seed": 2180340536,
+    "extraction": "low8/s3",
+    "offset": 1,
+    "hex": "6827a24288c62d3f9330cc3e84035d07"
+   },
+   "planted_found": true,
+   "real_prefix_candidates": 6879,
+   "longest_real_match": 5,
+   "full_real_matches": []
   },
   {
    "generator": "glibc_rand_r",
@@ -184,6 +206,8 @@
    "status": "not run"
   }
  ],
- "verdict": "null",
+ "generators_run": 6,
+ "complete": false,
+ "verdict": "incomplete",
  "controls_all_pass": true
 }
