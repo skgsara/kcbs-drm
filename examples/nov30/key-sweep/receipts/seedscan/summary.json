@@ -239,7 +239,19 @@
   },
   {
    "generator": "xoshiro256ss",
-   "status": "not run"
+   "returncode": 0,
+   "ran_full_range": true,
+   "seconds": 2076.8,
+   "planted": {
+    "seed": 3340516402,
+    "extraction": "top8/s3",
+    "offset": 2,
+    "hex": "ba87671e81a75d46932497eed2a42a97"
+   },
+   "planted_found": true,
+   "real_prefix_candidates": 6386,
+   "longest_real_match": 5,
+   "full_real_matches": []
   },
   {
    "generator": "java_random",
@@ -266,7 +278,7 @@
    "status": "not run"
   }
  ],
- "generators_run": 11,
+ "generators_run": 12,
  "complete": false,
  "verdict": "incomplete",
  "controls_all_pass": true
