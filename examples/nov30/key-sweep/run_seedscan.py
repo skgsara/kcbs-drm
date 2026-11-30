@@ -9,6 +9,7 @@ the complemented and bit-reversed forms of the first March key and of the Novemb
 bytes of the phase-0 and phase-1 trailer fragments of the first March group.
 A generator run passes its control only if the planted key is reported with all 16 bytes at the planted seed.
 """
+import gzip
 import hashlib
 import json
 import subprocess
@@ -78,8 +79,23 @@ def run(out, threads, gens):
         print(g, 'rc', r.returncode, round(time.time() - t0), 's', flush=True)
 
 
+def read_hits(out, g):
+    """The generator's hit log, as written by `run` (GEN.txt) or as committed to receipts (GEN.txt.gz); None if absent."""
+    if (out / f'{g}.txt').exists():
+        text = (out / f'{g}.txt').read_text()
+    elif (out / f'{g}.txt.gz').exists():
+        text = gzip.decompress((out / f'{g}.txt.gz').read_bytes()).decode()
+    else:
+        return None
+    return [line.split() for line in text.splitlines() if line.strip()]
+
+
 def summary(out):
     real = json.loads((out / 'targets.json').read_text())
+    # The five generators finished before the 2026-11-30 resume kept no hit log in git; their rows are carried
+    # from the earlier summary.json, unchanged, and marked as such.
+    prior = json.loads((out / 'summary.json').read_text()) if (out / 'summary.json').exists() else {}
+    carried = {r['generator']: r for r in prior.get('generators', []) if 'planted_found' in r}
     report = []
     for g in GENS:
         meta = out / f'{g}.json'
@@ -87,7 +103,12 @@ def summary(out):
             report.append(dict(generator=g, status='not run'))
             continue
         m = json.loads(meta.read_text())
-        hits = [line.split() for line in (out / f'{g}.txt').read_text().splitlines() if line.strip()]
+        hits = read_hits(out, g)
+        if hits is None:
+            if g not in carried:
+                raise FileNotFoundError(f'{g}: no hit log and no earlier summary row')
+            report.append(dict(carried[g], hit_log='not kept; row carried from the earlier summary.json'))
+            continue
         planted_found = any(h[4] == '0' and int(h[5]) == 16 and int(h[3]) == m['planted']['seed'] and h[1] == m['planted']['extraction'] for h in hits)
         real_hits = [h for h in hits if h[4] != '0']
         best = max((int(h[5]) for h in real_hits), default=0)
