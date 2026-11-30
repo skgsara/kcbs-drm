@@ -175,7 +175,19 @@
   },
   {
    "generator": "minstd16807",
-   "status": "not run"
+   "returncode": 0,
+   "ran_full_range": true,
+   "seconds": 2526.0,
+   "planted": {
+    "seed": 3367390373,
+    "extraction": "be32",
+    "offset": 12,
+    "hex": "6837cea827e0ad0c0f8103485efe73eb"
+   },
+   "planted_found": true,
+   "real_prefix_candidates": 9834,
+   "longest_real_match": 4,
+   "full_real_matches": []
   },
   {
    "generator": "minstd48271",
@@ -218,7 +230,7 @@
    "status": "not run"
   }
  ],
- "generators_run": 7,
+ "generators_run": 8,
  "complete": false,
  "verdict": "incomplete",
  "controls_all_pass": true
