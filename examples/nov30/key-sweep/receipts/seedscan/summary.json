@@ -159,7 +159,19 @@
   },
   {
    "generator": "glibc_rand_r",
-   "status": "not run"
+   "returncode": 0,
+   "ran_full_range": true,
+   "seconds": 2435.7,
+   "planted": {
+    "seed": 2400479885,
+    "extraction": "top8",
+    "offset": 4,
+    "hex": "0148f712b8bd6b457c3caf35813d77c7"
+   },
+   "planted_found": true,
+   "real_prefix_candidates": 5888,
+   "longest_real_match": 4,
+   "full_real_matches": []
   },
   {
    "generator": "minstd16807",
@@ -206,7 +218,7 @@
    "status": "not run"
   }
  ],
- "generators_run": 6,
+ "generators_run": 7,
  "complete": false,
  "verdict": "incomplete",
  "controls_all_pass": true
