@@ -1,0 +1,1380 @@
+{
+ "rows": 865,
+ "capture": "march16-idle",
+ "counter_range": [
+  25463783,
+  25464737
+ ],
+ "dictionary_keys": 472,
+ "family_size": 21112560,
+ "tests_per_hypothesis": 288,
+ "bonferroni_m": 6080417280,
+ "engine_path_mismatches": 0,
+ "kat_ok": {
+  "128-EEA1 (SNOW 3G)": true,
+  "128-EEA2 (AES-128-CTR)": true,
+  "128-EEA3 (ZUC)": true,
+  "UEA1 (KASUMI f8)": true,
+  "SRTP AES-CM (RFC 3711)": true
+ },
+ "constructions": {
+  "128-EEA1 (SNOW 3G)": {
+   "hypotheses": 3806208,
+   "kat_passed": true,
+   "seconds": 331.5,
+   "real": {
+    "flagged": 0,
+    "exact16_ge2": 0,
+    "max_exact16": 0,
+    "strongest": {
+     "hypothesis": {
+      "construction": "128-EEA1 (SNOW 3G)",
+      "key": "sha1('Juche'.utf-16be)",
+      "transform": "bitrev8",
+      "extraction": "KS[2::3]",
+      "count": "3c+1",
+      "bearer": 23,
+      "direction": 0
+     },
+     "exact16": 0,
+     "max_byte_or_perm_equal": 20,
+     "max_xor_or_add_const": 12,
+     "p_raw": 5.380941443513349e-10,
+     "p_bonferroni": 1.0,
+     "match_score": {
+      "rows": 865,
+      "exact16": 0,
+      "byte_equal_total": 46,
+      "byte_equal_expected": 54.1,
+      "strongest": {
+       "stat": "perm_equal",
+       "where": [
+        10,
+        11
+       ],
+       "count": 20,
+       "p_raw": 5.380941443513349e-10,
+       "p_bonferroni": 1.0
+      },
+      "flag": false
+     }
+    },
+    "max_byte_or_perm_equal": 20,
+    "max_xor_or_add_const": 21,
+    "flagged_examples": []
+   },
+   "negative_derangement": {
+    "flagged": 0,
+    "exact16_ge2": 0,
+    "max_exact16": 0,
+    "strongest": {
+     "hypothesis": {
+      "construction": "128-EEA1 (SNOW 3G)",
+      "key": "sha1('\uc870\uc120\uc911\uc559\uc81c2\ub77c\uc9c0\uc624\ubc29\uc1a1'.utf-16be)",
+      "transform": "bitrev8",
+      "extraction": "KS[2::3]",
+      "count": "3c",
+      "bearer": 2,
+      "direction": 1
+     },
+     "exact16": 0,
+     "max_byte_or_perm_equal": 9,
+     "max_xor_or_add_const": 22,
+     "p_raw": 3.217808139351785e-09,
+     "p_bonferroni": 1.0,
+     "match_score": {
+      "rows": 865,
+      "exact16": 0,
+      "byte_equal_total": 66,
+      "byte_equal_expected": 54.1,
+      "strongest": {
+       "stat": "add_const",
+       "where": 4,
+       "count": 22,
+       "p_raw": 3.217808139351785e-09,
+       "p_bonferroni": 1.0
+      },
+      "flag": false
+     }
+    },
+    "max_byte_or_perm_equal": 19,
+    "max_xor_or_add_const": 22,
+    "flagged_examples": []
+   },
+   "planted": {
+    "flagged": 16,
+    "exact16_ge2": 1,
+    "max_exact16": 865,
+    "strongest": {
+     "hypothesis": {
+      "construction": "128-EEA1 (SNOW 3G)",
+      "key": "sha256('KCBS-2'.utf-16be)",
+      "transform": "bswap32-words",
+      "extraction": "KS[0::3]",
+      "count": "3c+2",
+      "bearer": 11,
+      "direction": 0
+     },
+     "exact16": 865,
+     "max_byte_or_perm_equal": 865,
+     "max_xor_or_add_const": 865,
+     "p_raw": 0.0,
+     "p_bonferroni": 0.0,
+     "match_score": {
+      "rows": 865,
+      "exact16": 865,
+      "byte_equal_total": 13840,
+      "byte_equal_expected": 54.1,
+      "strongest": {
+       "stat": "byte_equal",
+       "where": 0,
+       "count": 865,
+       "p_raw": 0.0,
+       "p_bonferroni": 0.0
+      },
+      "flag": true
+     }
+    },
+    "max_byte_or_perm_equal": 865,
+    "max_xor_or_add_const": 865,
+    "flagged_examples": [
+     {
+      "construction": "128-EEA1 (SNOW 3G)",
+      "key": "sha256('KCBS-2'.utf-16be)",
+      "transform": "identity",
+      "extraction": "KS[0:16]",
+      "count": "3c+2",
+      "bearer": 11,
+      "direction": 0,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA1 (SNOW 3G)",
+      "key": "sha256('KCBS-2'.utf-16be)",
+      "transform": "identity",
+      "extraction": "KS[16:32]",
+      "count": "3c+2",
+      "bearer": 11,
+      "direction": 0,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA1 (SNOW 3G)",
+      "key": "sha256('KCBS-2'.utf-16be)",
+      "transform": "identity",
+      "extraction": "KS[44:60]",
+      "count": "3c+2",
+      "bearer": 11,
+      "direction": 0,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA1 (SNOW 3G)",
+      "key": "sha256('KCBS-2'.utf-16be)",
+      "transform": "identity",
+      "extraction": "KS[0::3]",
+      "count": "3c+2",
+      "bearer": 11,
+      "direction": 0,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA1 (SNOW 3G)",
+      "key": "sha256('KCBS-2'.utf-16be)",
+      "transform": "identity",
+      "extraction": "KS[1::3]",
+      "count": "3c+2",
+      "bearer": 11,
+      "direction": 0,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA1 (SNOW 3G)",
+      "key": "sha256('KCBS-2'.utf-16be)",
+      "transform": "identity",
+      "extraction": "KS[2::3]",
+      "count": "3c+2",
+      "bearer": 11,
+      "direction": 0,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA1 (SNOW 3G)",
+      "key": "sha256('KCBS-2'.utf-16be)",
+      "transform": "bswap32-words",
+      "extraction": "KS[0:16]",
+      "count": "3c+2",
+      "bearer": 11,
+      "direction": 0,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA1 (SNOW 3G)",
+      "key": "sha256('KCBS-2'.utf-16be)",
+      "transform": "bswap32-words",
+      "extraction": "KS[16:32]",
+      "count": "3c+2",
+      "bearer": 11,
+      "direction": 0,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA1 (SNOW 3G)",
+      "key": "sha256('KCBS-2'.utf-16be)",
+      "transform": "bswap32-words",
+      "extraction": "KS[44:60]",
+      "count": "3c+2",
+      "bearer": 11,
+      "direction": 0,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA1 (SNOW 3G)",
+      "key": "sha256('KCBS-2'.utf-16be)",
+      "transform": "bswap32-words",
+      "extraction": "KS[0::3]",
+      "count": "3c+2",
+      "bearer": 11,
+      "direction": 0,
+      "exact16": 865
+     },
+     {
+      "construction": "128-EEA1 (SNOW 3G)",
+      "key": "sha256('KCBS-2'.utf-16be)",
+      "transform": "bitrev8",
+      "extraction": "KS[0:16]",
+      "count": "3c+2",
+      "bearer": 11,
+      "direction": 0,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA1 (SNOW 3G)",
+      "key": "sha256('KCBS-2'.utf-16be)",
+      "transform": "bitrev8",
+      "extraction": "KS[16:32]",
+      "count": "3c+2",
+      "bearer": 11,
+      "direction": 0,
+      "exact16": 0
+     }
+    ],
+    "planted_hypothesis": {
+     "construction": "128-EEA1 (SNOW 3G)",
+     "key": "sha256('KCBS-2'.utf-16be)",
+     "transform": "bswap32-words",
+     "extraction": "KS[0::3]",
+     "count": "3c+2",
+     "bearer": 11,
+     "direction": 0
+    },
+    "planted_exact16": 865,
+    "planted_found": true,
+    "other_exact16_ge2": 0
+   },
+   "planted_whitened_match_score": {
+    "rows": 865,
+    "exact16": 0,
+    "byte_equal_total": 0,
+    "byte_equal_expected": 54.1,
+    "strongest": {
+     "stat": "xor_const",
+     "where": 0,
+     "count": 865,
+     "p_raw": 0.0,
+     "p_bonferroni": 0.0
+    },
+    "flag": true
+   },
+   "c_vs_python_stat_mismatches_of_75": 0,
+   "verdict": "null"
+  },
+  "128-EEA2 (AES-128-CTR)": {
+   "hypotheses": 3806208,
+   "kat_passed": true,
+   "seconds": 365.6,
+   "real": {
+    "flagged": 0,
+    "exact16_ge2": 0,
+    "max_exact16": 0,
+    "strongest": {
+     "hypothesis": {
+      "construction": "128-EEA2 (AES-128-CTR)",
+      "key": "bswap32w(sha256('Pyongyang'.utf-16le))",
+      "transform": "bitrev8",
+      "extraction": "KS[0:16]",
+      "count": "c+1",
+      "bearer": 2,
+      "direction": 1
+     },
+     "exact16": 0,
+     "max_byte_or_perm_equal": 19,
+     "max_xor_or_add_const": 12,
+     "p_raw": 3.2743747585862026e-09,
+     "p_bonferroni": 1.0,
+     "match_score": {
+      "rows": 865,
+      "exact16": 0,
+      "byte_equal_total": 76,
+      "byte_equal_expected": 54.1,
+      "strongest": {
+       "stat": "perm_equal",
+       "where": [
+        0,
+        12
+       ],
+       "count": 19,
+       "p_raw": 3.2743747585862026e-09,
+       "p_bonferroni": 1.0
+      },
+      "flag": false
+     }
+    },
+    "max_byte_or_perm_equal": 19,
+    "max_xor_or_add_const": 21,
+    "flagged_examples": []
+   },
+   "negative_derangement": {
+    "flagged": 0,
+    "exact16_ge2": 0,
+    "max_exact16": 0,
+    "strongest": {
+     "hypothesis": {
+      "construction": "128-EEA2 (AES-128-CTR)",
+      "key": "sha256('KCBS2'.utf-8)",
+      "transform": "identity",
+      "extraction": "KS[44:60]",
+      "count": "c-1",
+      "bearer": 31,
+      "direction": 0
+     },
+     "exact16": 0,
+     "max_byte_or_perm_equal": 18,
+     "max_xor_or_add_const": 18,
+     "p_raw": 1.892641676090953e-08,
+     "p_bonferroni": 1.0,
+     "match_score": {
+      "rows": 865,
+      "exact16": 0,
+      "byte_equal_total": 51,
+      "byte_equal_expected": 54.1,
+      "strongest": {
+       "stat": "byte_equal",
+       "where": 15,
+       "count": 18,
+       "p_raw": 1.892641676090953e-08,
+       "p_bonferroni": 1.0
+      },
+      "flag": false
+     }
+    },
+    "max_byte_or_perm_equal": 18,
+    "max_xor_or_add_const": 21,
+    "flagged_examples": []
+   },
+   "planted": {
+    "flagged": 16,
+    "exact16_ge2": 1,
+    "max_exact16": 865,
+    "strongest": {
+     "hypothesis": {
+      "construction": "128-EEA2 (AES-128-CTR)",
+      "key": "sha256('Juche'.utf-8)",
+      "transform": "bswap32-words",
+      "extraction": "KS[1::3]",
+      "count": "bswap32(c)",
+      "bearer": 4,
+      "direction": 1
+     },
+     "exact16": 865,
+     "max_byte_or_perm_equal": 865,
+     "max_xor_or_add_const": 865,
+     "p_raw": 0.0,
+     "p_bonferroni": 0.0,
+     "match_score": {
+      "rows": 865,
+      "exact16": 865,
+      "byte_equal_total": 13840,
+      "byte_equal_expected": 54.1,
+      "strongest": {
+       "stat": "byte_equal",
+       "where": 0,
+       "count": 865,
+       "p_raw": 0.0,
+       "p_bonferroni": 0.0
+      },
+      "flag": true
+     }
+    },
+    "max_byte_or_perm_equal": 865,
+    "max_xor_or_add_const": 865,
+    "flagged_examples": [
+     {
+      "construction": "128-EEA2 (AES-128-CTR)",
+      "key": "sha256('Juche'.utf-8)",
+      "transform": "identity",
+      "extraction": "KS[0:16]",
+      "count": "bswap32(c)",
+      "bearer": 4,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA2 (AES-128-CTR)",
+      "key": "sha256('Juche'.utf-8)",
+      "transform": "identity",
+      "extraction": "KS[16:32]",
+      "count": "bswap32(c)",
+      "bearer": 4,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA2 (AES-128-CTR)",
+      "key": "sha256('Juche'.utf-8)",
+      "transform": "identity",
+      "extraction": "KS[44:60]",
+      "count": "bswap32(c)",
+      "bearer": 4,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA2 (AES-128-CTR)",
+      "key": "sha256('Juche'.utf-8)",
+      "transform": "identity",
+      "extraction": "KS[0::3]",
+      "count": "bswap32(c)",
+      "bearer": 4,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA2 (AES-128-CTR)",
+      "key": "sha256('Juche'.utf-8)",
+      "transform": "identity",
+      "extraction": "KS[1::3]",
+      "count": "bswap32(c)",
+      "bearer": 4,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA2 (AES-128-CTR)",
+      "key": "sha256('Juche'.utf-8)",
+      "transform": "identity",
+      "extraction": "KS[2::3]",
+      "count": "bswap32(c)",
+      "bearer": 4,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA2 (AES-128-CTR)",
+      "key": "sha256('Juche'.utf-8)",
+      "transform": "bswap32-words",
+      "extraction": "KS[0:16]",
+      "count": "bswap32(c)",
+      "bearer": 4,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA2 (AES-128-CTR)",
+      "key": "sha256('Juche'.utf-8)",
+      "transform": "bswap32-words",
+      "extraction": "KS[16:32]",
+      "count": "bswap32(c)",
+      "bearer": 4,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA2 (AES-128-CTR)",
+      "key": "sha256('Juche'.utf-8)",
+      "transform": "bswap32-words",
+      "extraction": "KS[44:60]",
+      "count": "bswap32(c)",
+      "bearer": 4,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA2 (AES-128-CTR)",
+      "key": "sha256('Juche'.utf-8)",
+      "transform": "bswap32-words",
+      "extraction": "KS[1::3]",
+      "count": "bswap32(c)",
+      "bearer": 4,
+      "direction": 1,
+      "exact16": 865
+     },
+     {
+      "construction": "128-EEA2 (AES-128-CTR)",
+      "key": "sha256('Juche'.utf-8)",
+      "transform": "bitrev8",
+      "extraction": "KS[0:16]",
+      "count": "bswap32(c)",
+      "bearer": 4,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA2 (AES-128-CTR)",
+      "key": "sha256('Juche'.utf-8)",
+      "transform": "bitrev8",
+      "extraction": "KS[16:32]",
+      "count": "bswap32(c)",
+      "bearer": 4,
+      "direction": 1,
+      "exact16": 0
+     }
+    ],
+    "planted_hypothesis": {
+     "construction": "128-EEA2 (AES-128-CTR)",
+     "key": "sha256('Juche'.utf-8)",
+     "transform": "bswap32-words",
+     "extraction": "KS[1::3]",
+     "count": "bswap32(c)",
+     "bearer": 4,
+     "direction": 1
+    },
+    "planted_exact16": 865,
+    "planted_found": true,
+    "other_exact16_ge2": 0
+   },
+   "planted_whitened_match_score": {
+    "rows": 865,
+    "exact16": 0,
+    "byte_equal_total": 0,
+    "byte_equal_expected": 54.1,
+    "strongest": {
+     "stat": "xor_const",
+     "where": 0,
+     "count": 865,
+     "p_raw": 0.0,
+     "p_bonferroni": 0.0
+    },
+    "flag": true
+   },
+   "c_vs_python_stat_mismatches_of_75": 0,
+   "verdict": "null"
+  },
+  "128-EEA3 (ZUC)": {
+   "hypotheses": 3806208,
+   "kat_passed": true,
+   "seconds": 501.6,
+   "real": {
+    "flagged": 0,
+    "exact16_ge2": 0,
+    "max_exact16": 0,
+    "strongest": {
+     "hypothesis": {
+      "construction": "128-EEA3 (ZUC)",
+      "key": "zpad('Pyongyang'.utf-16le)",
+      "transform": "identity",
+      "extraction": "KS[2::3]",
+      "count": "bswap32(c)",
+      "bearer": 9,
+      "direction": 1
+     },
+     "exact16": 0,
+     "max_byte_or_perm_equal": 9,
+     "max_xor_or_add_const": 22,
+     "p_raw": 3.217808139351785e-09,
+     "p_bonferroni": 1.0,
+     "match_score": {
+      "rows": 865,
+      "exact16": 0,
+      "byte_equal_total": 51,
+      "byte_equal_expected": 54.1,
+      "strongest": {
+       "stat": "xor_const",
+       "where": 2,
+       "count": 22,
+       "p_raw": 3.217808139351785e-09,
+       "p_bonferroni": 1.0
+      },
+      "flag": false
+     }
+    },
+    "max_byte_or_perm_equal": 18,
+    "max_xor_or_add_const": 22,
+    "flagged_examples": []
+   },
+   "negative_derangement": {
+    "flagged": 0,
+    "exact16_ge2": 0,
+    "max_exact16": 0,
+    "strongest": {
+     "hypothesis": {
+      "construction": "128-EEA3 (ZUC)",
+      "key": "bswap32w(md5('DRM'.utf-8))",
+      "transform": "identity",
+      "extraction": "KS[0:16]",
+      "count": "bswap32(c)",
+      "bearer": 25,
+      "direction": 1
+     },
+     "exact16": 0,
+     "max_byte_or_perm_equal": 19,
+     "max_xor_or_add_const": 13,
+     "p_raw": 3.2743747585862026e-09,
+     "p_bonferroni": 1.0,
+     "match_score": {
+      "rows": 865,
+      "exact16": 0,
+      "byte_equal_total": 55,
+      "byte_equal_expected": 54.1,
+      "strongest": {
+       "stat": "perm_equal",
+       "where": [
+        7,
+        15
+       ],
+       "count": 19,
+       "p_raw": 3.2743747585862026e-09,
+       "p_bonferroni": 1.0
+      },
+      "flag": false
+     }
+    },
+    "max_byte_or_perm_equal": 19,
+    "max_xor_or_add_const": 21,
+    "flagged_examples": []
+   },
+   "planted": {
+    "flagged": 14,
+    "exact16_ge2": 1,
+    "max_exact16": 865,
+    "strongest": {
+     "hypothesis": {
+      "construction": "128-EEA3 (ZUC)",
+      "key": "bswap32w(testkey(3GPP TS 35.203 V19.0.0 section 4 test set 5))",
+      "transform": "bitrev8",
+      "extraction": "KS[0::3]",
+      "count": "bswap32(c)",
+      "bearer": 18,
+      "direction": 1
+     },
+     "exact16": 865,
+     "max_byte_or_perm_equal": 865,
+     "max_xor_or_add_const": 865,
+     "p_raw": 0.0,
+     "p_bonferroni": 0.0,
+     "match_score": {
+      "rows": 865,
+      "exact16": 865,
+      "byte_equal_total": 13840,
+      "byte_equal_expected": 54.1,
+      "strongest": {
+       "stat": "byte_equal",
+       "where": 0,
+       "count": 865,
+       "p_raw": 0.0,
+       "p_bonferroni": 0.0
+      },
+      "flag": true
+     }
+    },
+    "max_byte_or_perm_equal": 865,
+    "max_xor_or_add_const": 865,
+    "flagged_examples": [
+     {
+      "construction": "128-EEA3 (ZUC)",
+      "key": "bswap32w(testkey(3GPP TS 35.203 V19.0.0 section 4 test set 5))",
+      "transform": "identity",
+      "extraction": "KS[0:16]",
+      "count": "bswap32(c)",
+      "bearer": 18,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA3 (ZUC)",
+      "key": "bswap32w(testkey(3GPP TS 35.203 V19.0.0 section 4 test set 5))",
+      "transform": "identity",
+      "extraction": "KS[16:32]",
+      "count": "bswap32(c)",
+      "bearer": 18,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA3 (ZUC)",
+      "key": "bswap32w(testkey(3GPP TS 35.203 V19.0.0 section 4 test set 5))",
+      "transform": "identity",
+      "extraction": "KS[44:60]",
+      "count": "bswap32(c)",
+      "bearer": 18,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA3 (ZUC)",
+      "key": "bswap32w(testkey(3GPP TS 35.203 V19.0.0 section 4 test set 5))",
+      "transform": "identity",
+      "extraction": "KS[0::3]",
+      "count": "bswap32(c)",
+      "bearer": 18,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA3 (ZUC)",
+      "key": "bswap32w(testkey(3GPP TS 35.203 V19.0.0 section 4 test set 5))",
+      "transform": "bswap32-words",
+      "extraction": "KS[0:16]",
+      "count": "bswap32(c)",
+      "bearer": 18,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA3 (ZUC)",
+      "key": "bswap32w(testkey(3GPP TS 35.203 V19.0.0 section 4 test set 5))",
+      "transform": "bswap32-words",
+      "extraction": "KS[16:32]",
+      "count": "bswap32(c)",
+      "bearer": 18,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA3 (ZUC)",
+      "key": "bswap32w(testkey(3GPP TS 35.203 V19.0.0 section 4 test set 5))",
+      "transform": "bswap32-words",
+      "extraction": "KS[44:60]",
+      "count": "bswap32(c)",
+      "bearer": 18,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA3 (ZUC)",
+      "key": "bswap32w(testkey(3GPP TS 35.203 V19.0.0 section 4 test set 5))",
+      "transform": "bswap32-words",
+      "extraction": "KS[0::3]",
+      "count": "bswap32(c)",
+      "bearer": 18,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA3 (ZUC)",
+      "key": "bswap32w(testkey(3GPP TS 35.203 V19.0.0 section 4 test set 5))",
+      "transform": "bswap32-words",
+      "extraction": "KS[1::3]",
+      "count": "bswap32(c)",
+      "bearer": 18,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA3 (ZUC)",
+      "key": "bswap32w(testkey(3GPP TS 35.203 V19.0.0 section 4 test set 5))",
+      "transform": "bswap32-words",
+      "extraction": "KS[2::3]",
+      "count": "bswap32(c)",
+      "bearer": 18,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA3 (ZUC)",
+      "key": "bswap32w(testkey(3GPP TS 35.203 V19.0.0 section 4 test set 5))",
+      "transform": "bitrev8",
+      "extraction": "KS[0:16]",
+      "count": "bswap32(c)",
+      "bearer": 18,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "128-EEA3 (ZUC)",
+      "key": "bswap32w(testkey(3GPP TS 35.203 V19.0.0 section 4 test set 5))",
+      "transform": "bitrev8",
+      "extraction": "KS[16:32]",
+      "count": "bswap32(c)",
+      "bearer": 18,
+      "direction": 1,
+      "exact16": 0
+     }
+    ],
+    "planted_hypothesis": {
+     "construction": "128-EEA3 (ZUC)",
+     "key": "bswap32w(testkey(3GPP TS 35.203 V19.0.0 section 4 test set 5))",
+     "transform": "bitrev8",
+     "extraction": "KS[0::3]",
+     "count": "bswap32(c)",
+     "bearer": 18,
+     "direction": 1
+    },
+    "planted_exact16": 865,
+    "planted_found": true,
+    "other_exact16_ge2": 0
+   },
+   "planted_whitened_match_score": {
+    "rows": 865,
+    "exact16": 0,
+    "byte_equal_total": 0,
+    "byte_equal_expected": 54.1,
+    "strongest": {
+     "stat": "xor_const",
+     "where": 0,
+     "count": 865,
+     "p_raw": 0.0,
+     "p_bonferroni": 0.0
+    },
+    "flag": true
+   },
+   "c_vs_python_stat_mismatches_of_75": 0,
+   "verdict": "null"
+  },
+  "UEA1 (KASUMI f8)": {
+   "hypotheses": 3806208,
+   "kat_passed": true,
+   "seconds": 744.0,
+   "real": {
+    "flagged": 0,
+    "exact16_ge2": 0,
+    "max_exact16": 0,
+    "strongest": {
+     "hypothesis": {
+      "construction": "UEA1 (KASUMI f8)",
+      "key": "zpad('\uc870\uc120\uc911\uc559\uc81c2\ub77c\uc9c0\uc624\ubc29\uc1a1'.utf-8)",
+      "transform": "identity",
+      "extraction": "KS[44:60]",
+      "count": "3c+1",
+      "bearer": 3,
+      "direction": 1
+     },
+     "exact16": 0,
+     "max_byte_or_perm_equal": 18,
+     "max_xor_or_add_const": 11,
+     "p_raw": 1.892641676090953e-08,
+     "p_bonferroni": 1.0,
+     "match_score": {
+      "rows": 865,
+      "exact16": 0,
+      "byte_equal_total": 57,
+      "byte_equal_expected": 54.1,
+      "strongest": {
+       "stat": "perm_equal",
+       "where": [
+        8,
+        11
+       ],
+       "count": 18,
+       "p_raw": 1.892641676090953e-08,
+       "p_bonferroni": 1.0
+      },
+      "flag": false
+     }
+    },
+    "max_byte_or_perm_equal": 18,
+    "max_xor_or_add_const": 21,
+    "flagged_examples": []
+   },
+   "negative_derangement": {
+    "flagged": 0,
+    "exact16_ge2": 0,
+    "max_exact16": 0,
+    "strongest": {
+     "hypothesis": {
+      "construction": "UEA1 (KASUMI f8)",
+      "key": "zpad('A00002'.utf-16be)",
+      "transform": "bitrev8",
+      "extraction": "KS[0:16]",
+      "count": "3c+1",
+      "bearer": 28,
+      "direction": 1
+     },
+     "exact16": 0,
+     "max_byte_or_perm_equal": 19,
+     "max_xor_or_add_const": 12,
+     "p_raw": 3.2743747585862026e-09,
+     "p_bonferroni": 1.0,
+     "match_score": {
+      "rows": 865,
+      "exact16": 0,
+      "byte_equal_total": 58,
+      "byte_equal_expected": 54.1,
+      "strongest": {
+       "stat": "perm_equal",
+       "where": [
+        4,
+        9
+       ],
+       "count": 19,
+       "p_raw": 3.2743747585862026e-09,
+       "p_bonferroni": 1.0
+      },
+      "flag": false
+     }
+    },
+    "max_byte_or_perm_equal": 19,
+    "max_xor_or_add_const": 21,
+    "flagged_examples": []
+   },
+   "planted": {
+    "flagged": 14,
+    "exact16_ge2": 1,
+    "max_exact16": 865,
+    "strongest": {
+     "hypothesis": {
+      "construction": "UEA1 (KASUMI f8)",
+      "key": "md5('Juche'.utf-16be)",
+      "transform": "bitrev8",
+      "extraction": "KS[1::3]",
+      "count": "c+1",
+      "bearer": 18,
+      "direction": 1
+     },
+     "exact16": 865,
+     "max_byte_or_perm_equal": 865,
+     "max_xor_or_add_const": 865,
+     "p_raw": 0.0,
+     "p_bonferroni": 0.0,
+     "match_score": {
+      "rows": 865,
+      "exact16": 865,
+      "byte_equal_total": 13840,
+      "byte_equal_expected": 54.1,
+      "strongest": {
+       "stat": "byte_equal",
+       "where": 0,
+       "count": 865,
+       "p_raw": 0.0,
+       "p_bonferroni": 0.0
+      },
+      "flag": true
+     }
+    },
+    "max_byte_or_perm_equal": 865,
+    "max_xor_or_add_const": 865,
+    "flagged_examples": [
+     {
+      "construction": "UEA1 (KASUMI f8)",
+      "key": "md5('Juche'.utf-16be)",
+      "transform": "identity",
+      "extraction": "KS[0:16]",
+      "count": "c+1",
+      "bearer": 18,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "UEA1 (KASUMI f8)",
+      "key": "md5('Juche'.utf-16be)",
+      "transform": "identity",
+      "extraction": "KS[16:32]",
+      "count": "c+1",
+      "bearer": 18,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "UEA1 (KASUMI f8)",
+      "key": "md5('Juche'.utf-16be)",
+      "transform": "identity",
+      "extraction": "KS[44:60]",
+      "count": "c+1",
+      "bearer": 18,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "UEA1 (KASUMI f8)",
+      "key": "md5('Juche'.utf-16be)",
+      "transform": "identity",
+      "extraction": "KS[1::3]",
+      "count": "c+1",
+      "bearer": 18,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "UEA1 (KASUMI f8)",
+      "key": "md5('Juche'.utf-16be)",
+      "transform": "bswap32-words",
+      "extraction": "KS[0:16]",
+      "count": "c+1",
+      "bearer": 18,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "UEA1 (KASUMI f8)",
+      "key": "md5('Juche'.utf-16be)",
+      "transform": "bswap32-words",
+      "extraction": "KS[16:32]",
+      "count": "c+1",
+      "bearer": 18,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "UEA1 (KASUMI f8)",
+      "key": "md5('Juche'.utf-16be)",
+      "transform": "bswap32-words",
+      "extraction": "KS[44:60]",
+      "count": "c+1",
+      "bearer": 18,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "UEA1 (KASUMI f8)",
+      "key": "md5('Juche'.utf-16be)",
+      "transform": "bswap32-words",
+      "extraction": "KS[0::3]",
+      "count": "c+1",
+      "bearer": 18,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "UEA1 (KASUMI f8)",
+      "key": "md5('Juche'.utf-16be)",
+      "transform": "bswap32-words",
+      "extraction": "KS[1::3]",
+      "count": "c+1",
+      "bearer": 18,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "UEA1 (KASUMI f8)",
+      "key": "md5('Juche'.utf-16be)",
+      "transform": "bswap32-words",
+      "extraction": "KS[2::3]",
+      "count": "c+1",
+      "bearer": 18,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "UEA1 (KASUMI f8)",
+      "key": "md5('Juche'.utf-16be)",
+      "transform": "bitrev8",
+      "extraction": "KS[0:16]",
+      "count": "c+1",
+      "bearer": 18,
+      "direction": 1,
+      "exact16": 0
+     },
+     {
+      "construction": "UEA1 (KASUMI f8)",
+      "key": "md5('Juche'.utf-16be)",
+      "transform": "bitrev8",
+      "extraction": "KS[16:32]",
+      "count": "c+1",
+      "bearer": 18,
+      "direction": 1,
+      "exact16": 0
+     }
+    ],
+    "planted_hypothesis": {
+     "construction": "UEA1 (KASUMI f8)",
+     "key": "md5('Juche'.utf-16be)",
+     "transform": "bitrev8",
+     "extraction": "KS[1::3]",
+     "count": "c+1",
+     "bearer": 18,
+     "direction": 1
+    },
+    "planted_exact16": 865,
+    "planted_found": true,
+    "other_exact16_ge2": 0
+   },
+   "planted_whitened_match_score": {
+    "rows": 865,
+    "exact16": 0,
+    "byte_equal_total": 0,
+    "byte_equal_expected": 54.1,
+    "strongest": {
+     "stat": "xor_const",
+     "where": 0,
+     "count": 865,
+     "p_raw": 0.0,
+     "p_bonferroni": 0.0
+    },
+    "flag": true
+   },
+   "c_vs_python_stat_mismatches_of_75": 0,
+   "verdict": "null"
+  },
+  "SRTP AES-CM (RFC 3711)": {
+   "hypotheses": 5887728,
+   "kat_passed": true,
+   "seconds": 644.0,
+   "real": {
+    "flagged": 0,
+    "exact16_ge2": 0,
+    "max_exact16": 0,
+    "strongest": {
+     "hypothesis": {
+      "construction": "SRTP AES-CM (RFC 3711)",
+      "key": "zpad('KCBS-2'.utf-8)",
+      "transform": "identity",
+      "extraction": "KS[44:60]",
+      "kdf": "direct(salt 0)",
+      "ssrc": 26,
+      "index": "3c+1"
+     },
+     "exact16": 0,
+     "max_byte_or_perm_equal": 20,
+     "max_xor_or_add_const": 12,
+     "p_raw": 5.380941443513349e-10,
+     "p_bonferroni": 1.0,
+     "match_score": {
+      "rows": 865,
+      "exact16": 0,
+      "byte_equal_total": 55,
+      "byte_equal_expected": 54.1,
+      "strongest": {
+       "stat": "perm_equal",
+       "where": [
+        3,
+        1
+       ],
+       "count": 20,
+       "p_raw": 5.380941443513349e-10,
+       "p_bonferroni": 1.0
+      },
+      "flag": false
+     }
+    },
+    "max_byte_or_perm_equal": 20,
+    "max_xor_or_add_const": 21,
+    "flagged_examples": []
+   },
+   "negative_derangement": {
+    "flagged": 0,
+    "exact16_ge2": 0,
+    "max_exact16": 0,
+    "strongest": {
+     "hypothesis": {
+      "construction": "SRTP AES-CM (RFC 3711)",
+      "key": "bswap32w(zpad('A00002'.utf-16be))",
+      "transform": "bswap32-words",
+      "extraction": "KS[0:16]",
+      "kdf": "kdf-srtp(labels 0,2)",
+      "ssrc": 30,
+      "index": "c"
+     },
+     "exact16": 0,
+     "max_byte_or_perm_equal": 9,
+     "max_xor_or_add_const": 22,
+     "p_raw": 3.217808139351785e-09,
+     "p_bonferroni": 1.0,
+     "match_score": {
+      "rows": 865,
+      "exact16": 0,
+      "byte_equal_total": 54,
+      "byte_equal_expected": 54.1,
+      "strongest": {
+       "stat": "xor_const",
+       "where": 7,
+       "count": 22,
+       "p_raw": 3.217808139351785e-09,
+       "p_bonferroni": 1.0
+      },
+      "flag": false
+     }
+    },
+    "max_byte_or_perm_equal": 19,
+    "max_xor_or_add_const": 22,
+    "flagged_examples": []
+   },
+   "planted": {
+    "flagged": 12,
+    "exact16_ge2": 1,
+    "max_exact16": 865,
+    "strongest": {
+     "hypothesis": {
+      "construction": "SRTP AES-CM (RFC 3711)",
+      "key": "zpad('DRM'.utf-8)",
+      "transform": "bitrev8",
+      "extraction": "KS[0:16]",
+      "kdf": "direct(salt 0)",
+      "ssrc": 9,
+      "index": "c+1"
+     },
+     "exact16": 865,
+     "max_byte_or_perm_equal": 865,
+     "max_xor_or_add_const": 865,
+     "p_raw": 0.0,
+     "p_bonferroni": 0.0,
+     "match_score": {
+      "rows": 865,
+      "exact16": 865,
+      "byte_equal_total": 13840,
+      "byte_equal_expected": 54.1,
+      "strongest": {
+       "stat": "byte_equal",
+       "where": 0,
+       "count": 865,
+       "p_raw": 0.0,
+       "p_bonferroni": 0.0
+      },
+      "flag": true
+     }
+    },
+    "max_byte_or_perm_equal": 865,
+    "max_xor_or_add_const": 865,
+    "flagged_examples": [
+     {
+      "construction": "SRTP AES-CM (RFC 3711)",
+      "key": "zpad('DRM'.utf-8)",
+      "transform": "identity",
+      "extraction": "KS[0:16]",
+      "kdf": "direct(salt 0)",
+      "ssrc": 9,
+      "index": "c+1",
+      "exact16": 0
+     },
+     {
+      "construction": "SRTP AES-CM (RFC 3711)",
+      "key": "zpad('DRM'.utf-8)",
+      "transform": "identity",
+      "extraction": "KS[0::3]",
+      "kdf": "direct(salt 0)",
+      "ssrc": 9,
+      "index": "c+1",
+      "exact16": 0
+     },
+     {
+      "construction": "SRTP AES-CM (RFC 3711)",
+      "key": "zpad('DRM'.utf-8)",
+      "transform": "identity",
+      "extraction": "KS[1::3]",
+      "kdf": "direct(salt 0)",
+      "ssrc": 9,
+      "index": "c+1",
+      "exact16": 0
+     },
+     {
+      "construction": "SRTP AES-CM (RFC 3711)",
+      "key": "zpad('DRM'.utf-8)",
+      "transform": "identity",
+      "extraction": "KS[2::3]",
+      "kdf": "direct(salt 0)",
+      "ssrc": 9,
+      "index": "c+1",
+      "exact16": 0
+     },
+     {
+      "construction": "SRTP AES-CM (RFC 3711)",
+      "key": "zpad('DRM'.utf-8)",
+      "transform": "bswap32-words",
+      "extraction": "KS[0:16]",
+      "kdf": "direct(salt 0)",
+      "ssrc": 9,
+      "index": "c+1",
+      "exact16": 0
+     },
+     {
+      "construction": "SRTP AES-CM (RFC 3711)",
+      "key": "zpad('DRM'.utf-8)",
+      "transform": "bswap32-words",
+      "extraction": "KS[0::3]",
+      "kdf": "direct(salt 0)",
+      "ssrc": 9,
+      "index": "c+1",
+      "exact16": 0
+     },
+     {
+      "construction": "SRTP AES-CM (RFC 3711)",
+      "key": "zpad('DRM'.utf-8)",
+      "transform": "bswap32-words",
+      "extraction": "KS[1::3]",
+      "kdf": "direct(salt 0)",
+      "ssrc": 9,
+      "index": "c+1",
+      "exact16": 0
+     },
+     {
+      "construction": "SRTP AES-CM (RFC 3711)",
+      "key": "zpad('DRM'.utf-8)",
+      "transform": "bswap32-words",
+      "extraction": "KS[2::3]",
+      "kdf": "direct(salt 0)",
+      "ssrc": 9,
+      "index": "c+1",
+      "exact16": 0
+     },
+     {
+      "construction": "SRTP AES-CM (RFC 3711)",
+      "key": "zpad('DRM'.utf-8)",
+      "transform": "bitrev8",
+      "extraction": "KS[0:16]",
+      "kdf": "direct(salt 0)",
+      "ssrc": 9,
+      "index": "c+1",
+      "exact16": 865
+     },
+     {
+      "construction": "SRTP AES-CM (RFC 3711)",
+      "key": "zpad('DRM'.utf-8)",
+      "transform": "bitrev8",
+      "extraction": "KS[0::3]",
+      "kdf": "direct(salt 0)",
+      "ssrc": 9,
+      "index": "c+1",
+      "exact16": 0
+     },
+     {
+      "construction": "SRTP AES-CM (RFC 3711)",
+      "key": "zpad('DRM'.utf-8)",
+      "transform": "bitrev8",
+      "extraction": "KS[1::3]",
+      "kdf": "direct(salt 0)",
+      "ssrc": 9,
+      "index": "c+1",
+      "exact16": 0
+     },
+     {
+      "construction": "SRTP AES-CM (RFC 3711)",
+      "key": "zpad('DRM'.utf-8)",
+      "transform": "bitrev8",
+      "extraction": "KS[2::3]",
+      "kdf": "direct(salt 0)",
+      "ssrc": 9,
+      "index": "c+1",
+      "exact16": 0
+     }
+    ],
+    "planted_hypothesis": {
+     "construction": "SRTP AES-CM (RFC 3711)",
+     "key": "zpad('DRM'.utf-8)",
+     "transform": "bitrev8",
+     "extraction": "KS[0:16]",
+     "kdf": "direct(salt 0)",
+     "ssrc": 9,
+     "index": "c+1"
+    },
+    "planted_exact16": 865,
+    "planted_found": true,
+    "other_exact16_ge2": 0
+   },
+   "planted_whitened_match_score": {
+    "rows": 865,
+    "exact16": 0,
+    "byte_equal_total": 0,
+    "byte_equal_expected": 54.1,
+    "strongest": {
+     "stat": "xor_const",
+     "where": 0,
+     "count": 865,
+     "p_raw": 0.0,
+     "p_bonferroni": 0.0
+    },
+    "flag": true
+   },
+   "c_vs_python_stat_mismatches_of_75": 0,
+   "verdict": "null"
+  }
+ }
+}

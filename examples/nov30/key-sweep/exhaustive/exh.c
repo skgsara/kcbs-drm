@@ -36,7 +36,7 @@
 #include <immintrin.h>
 #include "sm4_sbox.h"
 
-#define MAXT 8
+#define MAXT 10
 #define MAXC 4
 #define MAXP 8
 #define ZT 9
@@ -130,17 +130,31 @@ static void slow_ppt(uint64_t idx, int p) {
 static inline int popc(uint32_t m) { return __builtin_popcount(m); }
 static inline uint32_t eqmask(__m128i a, __m128i b) { return (uint32_t)_mm_movemask_epi8(_mm_cmpeq_epi8(a, b)); }
 
+/* near-miss tracking: per thread, the largest zero/0xFF byte count per (target, dir) and the largest equal-byte
+ * count per (consistency pair, dir), with the first key index that reached it; merged after the run */
+static __thread int t_maxs[MAXT][2], t_maxc[MAXC][2];
+static __thread uint64_t t_args[MAXT][2], t_argc[MAXC][2];
+static int g_maxs[MAXT][2], g_maxc[MAXC][2];
+static uint64_t g_args[MAXT][2], g_argc[MAXC][2];
+
 /* X[t] = D_K(y_t), Z[t] = E_K(y_t) for one key */
 static inline void check_lane(uint64_t idx, const __m128i *X, const __m128i *Z) {
     const __m128i zero = _mm_setzero_si128(), ones = _mm_set1_epi8(-1);
     for (int t = 0; t < NT; t++) {
-        if (__builtin_expect(popc(eqmask(X[t], zero)) >= ZT || popc(eqmask(X[t], ones)) >= ZT, 0)) slow_struct(idx, t, 0, X[t]);
-        if (__builtin_expect(popc(eqmask(Z[t], zero)) >= ZT || popc(eqmask(Z[t], ones)) >= ZT, 0)) slow_struct(idx, t, 1, Z[t]);
+        int a = popc(eqmask(X[t], zero)), a1 = popc(eqmask(X[t], ones));
+        int b = popc(eqmask(Z[t], zero)), b1 = popc(eqmask(Z[t], ones));
+        a = a > a1 ? a : a1; b = b > b1 ? b : b1;
+        if (__builtin_expect(a > t_maxs[t][0], 0)) { t_maxs[t][0] = a; t_args[t][0] = idx; }
+        if (__builtin_expect(b > t_maxs[t][1], 0)) { t_maxs[t][1] = b; t_args[t][1] = idx; }
+        if (__builtin_expect(a >= ZT, 0)) slow_struct(idx, t, 0, X[t]);
+        if (__builtin_expect(b >= ZT, 0)) slow_struct(idx, t, 1, Z[t]);
     }
     for (int c = 0; c < NC; c++) {
-        int e;
-        if (__builtin_expect((e = popc(eqmask(X[CP[c].i], X[CP[c].j]))) >= ZT, 0)) slow_consist(idx, c, 0, X[CP[c].i], X[CP[c].j], e);
-        if (__builtin_expect((e = popc(eqmask(Z[CP[c].i], Z[CP[c].j]))) >= ZT, 0)) slow_consist(idx, c, 1, Z[CP[c].i], Z[CP[c].j], e);
+        int e = popc(eqmask(X[CP[c].i], X[CP[c].j])), f = popc(eqmask(Z[CP[c].i], Z[CP[c].j]));
+        if (__builtin_expect(e > t_maxc[c][0], 0)) { t_maxc[c][0] = e; t_argc[c][0] = idx; }
+        if (__builtin_expect(f > t_maxc[c][1], 0)) { t_maxc[c][1] = f; t_argc[c][1] = idx; }
+        if (__builtin_expect(e >= ZT, 0)) slow_consist(idx, c, 0, X[CP[c].i], X[CP[c].j], e);
+        if (__builtin_expect(f >= ZT, 0)) slow_consist(idx, c, 1, Z[CP[c].i], Z[CP[c].j], f);
     }
     for (int p = 0; p < NP; p++) {
         __m128i v = PP[p].dir ? Z[PP[p].t] : X[PP[p].t];
@@ -284,6 +298,12 @@ static void *worker(void *arg) {
         __atomic_fetch_add(&res->done, e - s, __ATOMIC_RELAXED);
     }
     (void)done;
+    pthread_mutex_lock(&g_mu);
+    for (int t = 0; t < NT; t++) for (int d = 0; d < 2; d++)
+        if (t_maxs[t][d] > g_maxs[t][d]) { g_maxs[t][d] = t_maxs[t][d]; g_args[t][d] = t_args[t][d]; }
+    for (int c = 0; c < NC; c++) for (int d = 0; d < 2; d++)
+        if (t_maxc[c][d] > g_maxc[c][d]) { g_maxc[c][d] = t_maxc[c][d]; g_argc[c][d] = t_argc[c][d]; }
+    pthread_mutex_unlock(&g_mu);
     return NULL;
 }
 static int hex2bin(const char *h, uint8_t *out, int n) {
@@ -410,6 +430,10 @@ int main(int argc, char **argv) {
         }
         for (int i = 0; i < nth; i++) pthread_join(th[i], NULL);
         total = 0; for (int i = 0; i < nth; i++) total += res[i].done;
+        for (int t = 0; t < NT; t++) for (int d = 0; d < 2; d++)
+            printf("MAXSTRUCT %s %c %d %llu\n", TG[t].label, "ED"[d], g_maxs[t][d], (unsigned long long)g_args[t][d]);
+        for (int c = 0; c < NC; c++) for (int d = 0; d < 2; d++)
+            printf("MAXCONSIST %s %s %c %d %llu\n", TG[CP[c].i].label, TG[CP[c].j].label, "ED"[d], g_maxc[c][d], (unsigned long long)g_argc[c][d]);
         printf("DONE %s %s %llu %llu keys=%llu seconds=%.1f\n", CNAME[g_cipher], KSNAME[g_keyset], (unsigned long long)g_lo,
                (unsigned long long)g_hi, (unsigned long long)total, now() - t0);
         return total == g_hi - g_lo ? 0 : 1;

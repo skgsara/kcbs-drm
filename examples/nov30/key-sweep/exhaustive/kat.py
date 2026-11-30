@@ -41,7 +41,7 @@ def fips197():
     for m in re.finditer(r'^\s+(\d+)\s+[0-9a-f]{8}\b.*\s([0-9a-f]{8})\s*$', a1, re.M):
         w[int(m.group(1))] = m.group(2)
     assert sorted(w) == list(range(44)), sorted(w)
-    c1 = t[t.index('C.1    AES-128 (Nk=4, Nr=10)'):t.index('C.2    AES-192')]
+    c1 = t[t.index('C.1    AES-128 (Nk=4, Nr=10)'):t.index('C.2   AES-192')]
     pt = re.search(r'PLAINTEXT:\s+([0-9a-f]{32})', c1).group(1)
     k = re.search(r'KEY:\s+([0-9a-f]{32})', c1).group(1)
     ct = re.search(r'round\[10\]\.output\s+([0-9a-f]{32})', c1).group(1)
@@ -90,6 +90,7 @@ def sm4_draft():
     vec, iters = [], []
     s = sec['A.1.1.  Example 1']
     k, p, c = _hexblock(s, 'Encryption key:'), _hexblock(s, 'Plaintext:'), _hexblock(s, 'Ciphertext:')
+    key_ex1 = k
     rks = [v.lower() for _, v in sorted(((int(i), v) for i, v in re.findall(r'rk_(\d+)\s*=\s*([0-9A-F]{8})', s)))]
     assert len(rks) == 32
     vec.append(dict(source='GB/T 32907-2016 Example 1 encryption (draft-ribose-cfrg-sm4-10 A.1.1)', op='E', key=k, inp=p, out=c))
@@ -115,7 +116,7 @@ def sm4_draft():
         for j in range(0, 64, 32):
             vec.append(dict(source=f'draft-ribose-cfrg-sm4-10 {h.split()[0]} SM4-ECB block {j // 32}', op='E', key=k,
                             inp=p[j:j + 32], out=c[j:j + 32]))
-    return k, rks, vec, iters, sec['A.1.1.  Example 1']
+    return key_ex1, rks, vec, iters, sec['A.1.1.  Example 1']
 
 
 def botan_sm4():

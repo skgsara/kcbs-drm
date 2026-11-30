@@ -1,0 +1,2884 @@
+{
+ "family_size": 1770298,
+ "n_stats_per_hypothesis": 288,
+ "march_rows": 865,
+ "kat_failed": [],
+ "kat_primitives": 71,
+ "per_sweep": {
+  "dict16": {
+   "hypotheses": 531552,
+   "seconds": 582,
+   "true_min_p_raw": 3.2743747585862026e-09,
+   "true_min_p_bonf": 1.0,
+   "true_best": "AES-256|\"\uc870\uc120\uc911\uc559\ubc29\uc1a1\"/utf-16-le/zpad|u32be@12/00|D|2c",
+   "neg_min_p_raw": 1.892641676090953e-08,
+   "neg_min_p_bonf": 1.0,
+   "true_exact_rows": 0,
+   "neg_exact_rows": 0,
+   "classes": 9
+  },
+  "dict8": {
+   "hypotheses": 842940,
+   "seconds": 1237,
+   "true_min_p_raw": 3.2743747585862026e-09,
+   "true_min_p_bonf": 1.0,
+   "true_best": "GOST-cpB-BE|\"\uc870\uc120\uc911\uc559\ubc29\uc1a1\"/utf-8/zpad|reple|D|chain",
+   "neg_min_p_raw": 1.892641676090953e-08,
+   "neg_min_p_bonf": 1.0,
+   "true_exact_rows": 0,
+   "neg_exact_rows": 0,
+   "classes": 33
+  },
+  "keyfc": {
+   "hypotheses": 135002,
+   "seconds": 202,
+   "true_min_p_raw": 1.0364678561782478e-07,
+   "true_min_p_bonf": 1.0,
+   "true_best": "XTEA-BE|k:u32le@4/00|E|ECB(P16=\"Juche\"/zpad)",
+   "neg_min_p_raw": 1.0364678561782478e-07,
+   "neg_min_p_bonf": 1.0,
+   "true_exact_rows": 0,
+   "neg_exact_rows": 0,
+   "classes": 40
+  },
+  "hash": {
+   "hypotheses": 105300,
+   "seconds": 72,
+   "true_min_p_raw": 1.0364678561782478e-07,
+   "true_min_p_bonf": 1.0,
+   "true_best": "sha512|u32le|suffix:bcd20260101|first16",
+   "neg_min_p_raw": 1.0364678561782478e-07,
+   "neg_min_p_bonf": 1.0,
+   "true_exact_rows": 0,
+   "neg_exact_rows": 0,
+   "classes": 21
+  },
+  "hmac": {
+   "hypotheses": 67284,
+   "seconds": 98,
+   "true_min_p_raw": 1.0364678561782478e-07,
+   "true_min_p_bonf": 1.0,
+   "true_best": "hmac-sm3|\"DRM\"/rep(16)|u32le(c-1)|first16",
+   "neg_min_p_raw": 1.3775210095394173e-07,
+   "neg_min_p_bonf": 1.0,
+   "true_exact_rows": 0,
+   "neg_exact_rows": 0,
+   "classes": 4
+  },
+  "rc4": {
+   "hypotheses": 88220,
+   "seconds": 163,
+   "true_min_p_raw": 1.892641676090953e-08,
+   "true_min_p_bonf": 1.0,
+   "true_best": "RC4|dict^enc@end|u24be|\"12345678\"/md5(16)|drop0+44",
+   "neg_min_p_raw": 1.892641676090953e-08,
+   "neg_min_p_bonf": 1.0,
+   "true_exact_rows": 0,
+   "neg_exact_rows": 0,
+   "classes": 1
+  }
+ },
+ "true_flagged": [],
+ "neg_flagged": [],
+ "true_exact": [],
+ "neg_exact": [],
+ "strongest_rescored": [
+  {
+   "sweep": "dict16",
+   "label": "AES-256|\"\uc870\uc120\uc911\uc559\ubc29\uc1a1\"/utf-16-le/zpad|u32be@12/00|D|2c",
+   "match_score": {
+    "rows": 865,
+    "exact16": 0,
+    "byte_equal_total": 80,
+    "byte_equal_expected": 54.1,
+    "strongest": {
+     "stat": "byte_equal",
+     "where": 7,
+     "count": 19,
+     "p_raw": 3.2743747585862026e-09,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "match_score_deranged": {
+    "rows": 865,
+    "exact16": 0,
+    "byte_equal_total": 40,
+    "byte_equal_expected": 54.1,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      6,
+      11
+     ],
+     "count": 10,
+     "p_raw": 0.0025340904115118083,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   }
+  },
+  {
+   "sweep": "dict8",
+   "label": "GOST-cpB-BE|\"\uc870\uc120\uc911\uc559\ubc29\uc1a1\"/utf-8/zpad|reple|D|chain",
+   "match_score": {
+    "rows": 865,
+    "exact16": 0,
+    "byte_equal_total": 58,
+    "byte_equal_expected": 54.1,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      15,
+      5
+     ],
+     "count": 19,
+     "p_raw": 3.2743747585862026e-09,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "match_score_deranged": {
+    "rows": 865,
+    "exact16": 0,
+    "byte_equal_total": 57,
+    "byte_equal_expected": 54.1,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      1,
+      6
+     ],
+     "count": 10,
+     "p_raw": 0.0025340904115118083,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   }
+  },
+  {
+   "sweep": "dict16",
+   "label": "Camellia-128|u16be(6140)/zpad|u32le@12/FF|D|c-1",
+   "match_score": {
+    "rows": 865,
+    "exact16": 0,
+    "byte_equal_total": 53,
+    "byte_equal_expected": 54.1,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      9,
+      6
+     ],
+     "count": 18,
+     "p_raw": 1.892641676090953e-08,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "match_score_deranged": {
+    "rows": 865,
+    "exact16": 0,
+    "byte_equal_total": 55,
+    "byte_equal_expected": 54.1,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      12,
+      7
+     ],
+     "count": 9,
+     "p_raw": 0.007856057832268715,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   }
+  },
+  {
+   "sweep": "dict8",
+   "label": "Blowfish-16|bcd19420216/md5|u32be@0/FF|E|off16c(2c,2c+1)",
+   "match_score": {
+    "rows": 865,
+    "exact16": 0,
+    "byte_equal_total": 64,
+    "byte_equal_expected": 54.1,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      3,
+      14
+     ],
+     "count": 18,
+     "p_raw": 1.892641676090953e-08,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "match_score_deranged": {
+    "rows": 865,
+    "exact16": 0,
+    "byte_equal_total": 55,
+    "byte_equal_expected": 54.1,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      11,
+      9
+     ],
+     "count": 8,
+     "p_raw": 0.02210800092519415,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   }
+  },
+  {
+   "sweep": "dict8",
+   "label": "Blowfish-32|bcd19420216/md5|u32be@0/FF|E|off16c(2c,2c+1)",
+   "match_score": {
+    "rows": 865,
+    "exact16": 0,
+    "byte_equal_total": 64,
+    "byte_equal_expected": 54.1,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      3,
+      14
+     ],
+     "count": 18,
+     "p_raw": 1.892641676090953e-08,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "match_score_deranged": {
+    "rows": 865,
+    "exact16": 0,
+    "byte_equal_total": 55,
+    "byte_equal_expected": 54.1,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      11,
+      9
+     ],
+     "count": 8,
+     "p_raw": 0.02210800092519415,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   }
+  }
+ ],
+ "strongest_neg": [
+  {
+   "p_raw": 1.892641676090953e-08,
+   "p_bonf": 1.0,
+   "sweep": "dict16",
+   "label": "Kuznyechik|\"password\"/md5|dec/leftsp|E|c-1"
+  },
+  {
+   "p_raw": 1.892641676090953e-08,
+   "p_bonf": 1.0,
+   "sweep": "dict8",
+   "label": "Blowfish-16|\"0123456789ABCDEF\"/zpad|u32le@0/FF|E|off44c"
+  },
+  {
+   "p_raw": 1.892641676090953e-08,
+   "p_bonf": 1.0,
+   "sweep": "dict8",
+   "label": "Blowfish-32|\"0123456789ABCDEF\"/rep|u32le@0/FF|E|off44c"
+  }
+ ],
+ "controls": {
+  "block": {
+   "AES-192|\"Juche\"/sha256|u32le@8/FF|E|ctr44c": {
+    "hypotheses_in_planted_run": 59976,
+    "top": {
+     "cls": "dict:AES-192",
+     "label": "AES-192|\"Juche\"/sha256|u32le@8/FF|E|ctr44c",
+     "p_raw": 0.0,
+     "p_bonferroni": 0.0,
+     "exact16": 865,
+     "max_equal_count": 865,
+     "max_const_bin": 865
+    },
+    "exact_full_rows": true,
+    "neg_strongest": {
+     "cls": "dict:AES-192",
+     "label": "AES-192|desc|u32le@8/FF|D|c",
+     "p_raw": 5.362295877317578e-07,
+     "p_bonferroni": 1.0,
+     "exact16": 0,
+     "max_equal_count": 16,
+     "max_const_bin": 12
+    },
+    "match_score_top": [
+     {
+      "cls": "dict:AES-192",
+      "label": "AES-192|\"Juche\"/sha256|u32le@8/FF|E|ctr44c",
+      "match_score": {
+       "rows": 865,
+       "exact16": 865,
+       "byte_equal_total": 13840,
+       "byte_equal_expected": 54.1,
+       "strongest": {
+        "stat": "byte_equal",
+        "where": 0,
+        "count": 865,
+        "p_raw": 0.0,
+        "p_bonferroni": 0.0
+       },
+       "flag": true
+      }
+     }
+    ]
+   },
+   "GOST-cpA-LE|\"KCBS-2\"/md5|dec/right0|D|chain": {
+    "hypotheses_in_planted_run": 27720,
+    "top": {
+     "cls": "dict:GOST-cpA-LE",
+     "label": "GOST-cpA-LE|\"KCBS-2\"/md5|dec/right0|D|chain",
+     "p_raw": 0.0,
+     "p_bonferroni": 0.0,
+     "exact16": 865,
+     "max_equal_count": 865,
+     "max_const_bin": 865
+    },
+    "exact_full_rows": true,
+    "neg_strongest": {
+     "cls": "dict:GOST-cpA-LE",
+     "label": "GOST-cpA-LE|\"3205\"/zpad|u32le@4/FF|E|off64c",
+     "p_raw": 1.0364678561782478e-07,
+     "p_bonferroni": 0.8274496024299176,
+     "exact16": 0,
+     "max_equal_count": 17,
+     "max_const_bin": 16
+    },
+    "match_score_top": [
+     {
+      "cls": "dict:GOST-cpA-LE",
+      "label": "GOST-cpA-LE|\"KCBS-2\"/md5|dec/right0|D|chain",
+      "match_score": {
+       "rows": 865,
+       "exact16": 865,
+       "byte_equal_total": 13840,
+       "byte_equal_expected": 54.1,
+       "strongest": {
+        "stat": "byte_equal",
+        "where": 0,
+        "count": 865,
+        "p_raw": 0.0,
+        "p_bonferroni": 0.0
+       },
+       "flag": true
+      }
+     }
+    ]
+   },
+   "SEED|k:u32le@4/FF|D|P=\"DPRK\"/zpad": {
+    "hypotheses_in_planted_run": 1804,
+    "top": {
+     "cls": "keyfc:SEED",
+     "label": "SEED|k:u32le@4/FF|D|P=\"DPRK\"/zpad",
+     "p_raw": 0.0,
+     "p_bonferroni": 0.0,
+     "exact16": 865,
+     "max_equal_count": 865,
+     "max_const_bin": 865
+    },
+    "exact_full_rows": true,
+    "neg_strongest": {
+     "cls": "keyfc:SEED",
+     "label": "SEED|k:dec/leftnul|E|P=\"12345678\"/zpad",
+     "p_raw": 5.362295877317578e-07,
+     "p_bonferroni": 0.27859915476521024,
+     "exact16": 0,
+     "max_equal_count": 16,
+     "max_const_bin": 12
+    },
+    "match_score_top": [
+     {
+      "cls": "keyfc:SEED",
+      "label": "SEED|k:u32le@4/FF|D|P=\"DPRK\"/zpad",
+      "match_score": {
+       "rows": 865,
+       "exact16": 865,
+       "byte_equal_total": 13840,
+       "byte_equal_expected": 54.1,
+       "strongest": {
+        "stat": "byte_equal",
+        "where": 0,
+        "count": 865,
+        "p_raw": 0.0,
+        "p_bonferroni": 0.0
+       },
+       "flag": true
+      }
+     }
+    ]
+   },
+   "NEARMISS TEA-BE|\"DPRK\"/zpad|u32be@4/00|E|off16c(2c,2c+1) xor 5A": {
+    "hypotheses_in_planted_run": 26460,
+    "top": {
+     "cls": "dict:TEA-BE",
+     "label": "TEA-BE|\"DPRK\"/zpad|u32be@4/00|E|off16c(2c,2c+1)",
+     "p_raw": 0.0,
+     "p_bonferroni": 0.0,
+     "exact16": 0,
+     "max_equal_count": 8,
+     "max_const_bin": 865
+    },
+    "exact_full_rows": false,
+    "neg_strongest": {
+     "cls": "dict:TEA-BE",
+     "label": "TEA-BE|bcd19480909/zpad|u32be@0/FF|E|chain",
+     "p_raw": 1.0364678561782478e-07,
+     "p_bonferroni": 0.7898382568649214,
+     "exact16": 0,
+     "max_equal_count": 17,
+     "max_const_bin": 13
+    },
+    "match_score_top": [
+     {
+      "cls": "dict:TEA-BE",
+      "label": "TEA-BE|\"DPRK\"/zpad|u32be@4/00|E|off16c(2c,2c+1)",
+      "match_score": {
+       "rows": 865,
+       "exact16": 0,
+       "byte_equal_total": 0,
+       "byte_equal_expected": 54.1,
+       "strongest": {
+        "stat": "xor_const",
+        "where": 0,
+        "count": 865,
+        "p_raw": 0.0,
+        "p_bonferroni": 0.0
+       },
+       "flag": true
+      }
+     }
+    ]
+   }
+  },
+  "hash": {
+   "sha3_256|dec(c+1)|prefix:\"Pyongyang\"|last16": {
+    "hypotheses_in_planted_run": 5400,
+    "top": {
+     "cls": "hash:sha3_256",
+     "label": "sha3_256|dec(c+1)|prefix:\"Pyongyang\"|last16",
+     "p_raw": 0.0,
+     "p_bonferroni": 0.0,
+     "exact16": 865,
+     "max_equal_count": 865,
+     "max_const_bin": 865
+    },
+    "neg_strongest": {
+     "cls": "hash:sha3_256",
+     "label": "sha3_256|dec010|prefix:u16be(6140)|first16",
+     "p_raw": 5.362295877317578e-07,
+     "p_bonferroni": 0.8339442548404297,
+     "exact16": 0,
+     "max_equal_count": 16,
+     "max_const_bin": 12
+    },
+    "match_score_top": [
+     {
+      "cls": "hash:sha3_256",
+      "label": "sha3_256|dec(c+1)|prefix:\"Pyongyang\"|last16",
+      "match_score": {
+       "rows": 865,
+       "exact16": 865,
+       "byte_equal_total": 13840,
+       "byte_equal_expected": 54.1,
+       "strongest": {
+        "stat": "byte_equal",
+        "where": 0,
+        "count": 865,
+        "p_raw": 0.0,
+        "p_bonferroni": 0.0
+       },
+       "flag": true
+      }
+     }
+    ]
+   },
+   "hmac-sm3|\"A00002\"/md5(16)|u64be|first16": {
+    "hypotheses_in_planted_run": 19224,
+    "top": {
+     "cls": "hmac:hmac-sm3",
+     "label": "hmac-sm3|\"A00002\"/md5(16)|u64be|first16",
+     "p_raw": 0.0,
+     "p_bonferroni": 0.0,
+     "exact16": 865,
+     "max_equal_count": 865,
+     "max_const_bin": 865
+    },
+    "neg_strongest": {
+     "cls": "hmac:hmac-sm3",
+     "label": "hmac-sm3|\"19480909\"/sha256(32)|dec010|first16",
+     "p_raw": 1.0364678561782478e-07,
+     "p_bonferroni": 0.5738416723345143,
+     "exact16": 0,
+     "max_equal_count": 17,
+     "max_const_bin": 13
+    },
+    "match_score_top": [
+     {
+      "cls": "hmac:hmac-sm3",
+      "label": "hmac-sm3|\"A00002\"/md5(16)|u64be|first16",
+      "match_score": {
+       "rows": 865,
+       "exact16": 865,
+       "byte_equal_total": 13840,
+       "byte_equal_expected": 54.1,
+       "strongest": {
+        "stat": "byte_equal",
+        "where": 0,
+        "count": 865,
+        "p_raw": 0.0,
+        "p_bonferroni": 0.0
+       },
+       "flag": true
+      }
+     }
+    ]
+   },
+   "RC4|enc||dict|u24be|\"KCBS\"/zpad(13)|drop768+44": {
+    "hypotheses_in_planted_run": 88220,
+    "top": {
+     "cls": "rc4",
+     "label": "RC4|enc||dict|u24be|\"KCBS\"/zpad(13)|drop768+44",
+     "p_raw": 0.0,
+     "p_bonferroni": 0.0,
+     "exact16": 865,
+     "max_equal_count": 865,
+     "max_const_bin": 865
+    },
+    "neg_strongest": {
+     "cls": "rc4",
+     "label": "RC4|enc||dict|u24be|\"3250\"/rep(5)|drop1024+0",
+     "p_raw": 1.892641676090953e-08,
+     "p_bonferroni": 0.48087028415446237,
+     "exact16": 0,
+     "max_equal_count": 18,
+     "max_const_bin": 12
+    },
+    "match_score_top": [
+     {
+      "cls": "rc4",
+      "label": "RC4|enc||dict|u24be|\"KCBS\"/zpad(13)|drop768+44",
+      "match_score": {
+       "rows": 865,
+       "exact16": 865,
+       "byte_equal_total": 13840,
+       "byte_equal_expected": 54.1,
+       "strongest": {
+        "stat": "byte_equal",
+        "where": 0,
+        "count": 865,
+        "p_raw": 0.0,
+        "p_bonferroni": 0.0
+       },
+       "flag": true
+      }
+     }
+    ]
+   }
+  },
+  "trailer": {
+   "cipher_keys": 294,
+   "totals": {
+    "sub8": 188698020,
+    "sub4": 698843880,
+    "any8": 2272,
+    "related8": 2272,
+    "related8_der": 28,
+    "ctr": 128,
+    "ctr_der": 3
+   },
+   "ctr_matches_by_d": {
+    "-8": 0,
+    "-7": 0,
+    "-6": 0,
+    "-5": 0,
+    "-4": 1,
+    "-3": 1,
+    "-2": 125,
+    "-1": 0,
+    "0": 0,
+    "1": 0,
+    "2": 1,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0
+   },
+   "expected_ctr_matches": 2.7661085966974497,
+   "p_ctr_excess": 6.042370092361609e-161,
+   "expected_related8": 1.6571531061444766e-09,
+   "expected_any8": 7.963541315638735e-08,
+   "hits8": [
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463790,
+     "window": 37,
+     "pos": 0,
+     "key_counter": 25463787,
+     "key_pos": 0,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463790,
+     "window": 37,
+     "pos": 1,
+     "key_counter": 25463787,
+     "key_pos": 1,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463790,
+     "window": 37,
+     "pos": 2,
+     "key_counter": 25463787,
+     "key_pos": 2,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463790,
+     "window": 37,
+     "pos": 3,
+     "key_counter": 25463787,
+     "key_pos": 3,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463790,
+     "window": 37,
+     "pos": 4,
+     "key_counter": 25463787,
+     "key_pos": 4,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463790,
+     "window": 37,
+     "pos": 5,
+     "key_counter": 25463787,
+     "key_pos": 5,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463790,
+     "window": 37,
+     "pos": 6,
+     "key_counter": 25463787,
+     "key_pos": 6,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463790,
+     "window": 37,
+     "pos": 7,
+     "key_counter": 25463787,
+     "key_pos": 7,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463790,
+     "window": 37,
+     "pos": 8,
+     "key_counter": 25463787,
+     "key_pos": 8,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463797,
+     "window": 37,
+     "pos": 0,
+     "key_counter": 25463794,
+     "key_pos": 0,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463797,
+     "window": 37,
+     "pos": 1,
+     "key_counter": 25463794,
+     "key_pos": 1,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463797,
+     "window": 37,
+     "pos": 2,
+     "key_counter": 25463794,
+     "key_pos": 2,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463797,
+     "window": 37,
+     "pos": 3,
+     "key_counter": 25463794,
+     "key_pos": 3,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463797,
+     "window": 37,
+     "pos": 4,
+     "key_counter": 25463794,
+     "key_pos": 4,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463797,
+     "window": 37,
+     "pos": 5,
+     "key_counter": 25463794,
+     "key_pos": 5,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463797,
+     "window": 37,
+     "pos": 6,
+     "key_counter": 25463794,
+     "key_pos": 6,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463797,
+     "window": 37,
+     "pos": 7,
+     "key_counter": 25463794,
+     "key_pos": 7,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463797,
+     "window": 37,
+     "pos": 8,
+     "key_counter": 25463794,
+     "key_pos": 8,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463804,
+     "window": 37,
+     "pos": 0,
+     "key_counter": 25463801,
+     "key_pos": 0,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463804,
+     "window": 37,
+     "pos": 1,
+     "key_counter": 25463801,
+     "key_pos": 1,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463804,
+     "window": 37,
+     "pos": 2,
+     "key_counter": 25463801,
+     "key_pos": 2,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463804,
+     "window": 37,
+     "pos": 3,
+     "key_counter": 25463801,
+     "key_pos": 3,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463804,
+     "window": 37,
+     "pos": 4,
+     "key_counter": 25463801,
+     "key_pos": 4,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463804,
+     "window": 37,
+     "pos": 5,
+     "key_counter": 25463801,
+     "key_pos": 5,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463804,
+     "window": 37,
+     "pos": 6,
+     "key_counter": 25463801,
+     "key_pos": 6,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463804,
+     "window": 37,
+     "pos": 7,
+     "key_counter": 25463801,
+     "key_pos": 7,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463804,
+     "window": 37,
+     "pos": 8,
+     "key_counter": 25463801,
+     "key_pos": 8,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463812,
+     "window": 37,
+     "pos": 0,
+     "key_counter": 25463809,
+     "key_pos": 0,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463812,
+     "window": 37,
+     "pos": 1,
+     "key_counter": 25463809,
+     "key_pos": 1,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463812,
+     "window": 37,
+     "pos": 2,
+     "key_counter": 25463809,
+     "key_pos": 2,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463812,
+     "window": 37,
+     "pos": 3,
+     "key_counter": 25463809,
+     "key_pos": 3,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463812,
+     "window": 37,
+     "pos": 4,
+     "key_counter": 25463809,
+     "key_pos": 4,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463812,
+     "window": 37,
+     "pos": 5,
+     "key_counter": 25463809,
+     "key_pos": 5,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463812,
+     "window": 37,
+     "pos": 6,
+     "key_counter": 25463809,
+     "key_pos": 6,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463812,
+     "window": 37,
+     "pos": 7,
+     "key_counter": 25463809,
+     "key_pos": 7,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463812,
+     "window": 37,
+     "pos": 8,
+     "key_counter": 25463809,
+     "key_pos": 8,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463819,
+     "window": 37,
+     "pos": 0,
+     "key_counter": 25463816,
+     "key_pos": 0,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463819,
+     "window": 37,
+     "pos": 1,
+     "key_counter": 25463816,
+     "key_pos": 1,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463819,
+     "window": 37,
+     "pos": 2,
+     "key_counter": 25463816,
+     "key_pos": 2,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463819,
+     "window": 37,
+     "pos": 3,
+     "key_counter": 25463816,
+     "key_pos": 3,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463819,
+     "window": 37,
+     "pos": 4,
+     "key_counter": 25463816,
+     "key_pos": 4,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463819,
+     "window": 37,
+     "pos": 5,
+     "key_counter": 25463816,
+     "key_pos": 5,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463819,
+     "window": 37,
+     "pos": 6,
+     "key_counter": 25463816,
+     "key_pos": 6,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463819,
+     "window": 37,
+     "pos": 7,
+     "key_counter": 25463816,
+     "key_pos": 7,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463819,
+     "window": 37,
+     "pos": 8,
+     "key_counter": 25463816,
+     "key_pos": 8,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463826,
+     "window": 37,
+     "pos": 0,
+     "key_counter": 25463823,
+     "key_pos": 0,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463826,
+     "window": 37,
+     "pos": 1,
+     "key_counter": 25463823,
+     "key_pos": 1,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463826,
+     "window": 37,
+     "pos": 2,
+     "key_counter": 25463823,
+     "key_pos": 2,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463826,
+     "window": 37,
+     "pos": 3,
+     "key_counter": 25463823,
+     "key_pos": 3,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463826,
+     "window": 37,
+     "pos": 4,
+     "key_counter": 25463823,
+     "key_pos": 4,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463826,
+     "window": 37,
+     "pos": 5,
+     "key_counter": 25463823,
+     "key_pos": 5,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463826,
+     "window": 37,
+     "pos": 6,
+     "key_counter": 25463823,
+     "key_pos": 6,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463826,
+     "window": 37,
+     "pos": 7,
+     "key_counter": 25463823,
+     "key_pos": 7,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463826,
+     "window": 37,
+     "pos": 8,
+     "key_counter": 25463823,
+     "key_pos": 8,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463833,
+     "window": 37,
+     "pos": 0,
+     "key_counter": 25463830,
+     "key_pos": 0,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463833,
+     "window": 37,
+     "pos": 1,
+     "key_counter": 25463830,
+     "key_pos": 1,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463833,
+     "window": 37,
+     "pos": 2,
+     "key_counter": 25463830,
+     "key_pos": 2,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463833,
+     "window": 37,
+     "pos": 3,
+     "key_counter": 25463830,
+     "key_pos": 3,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463833,
+     "window": 37,
+     "pos": 4,
+     "key_counter": 25463830,
+     "key_pos": 4,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463833,
+     "window": 37,
+     "pos": 5,
+     "key_counter": 25463830,
+     "key_pos": 5,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463833,
+     "window": 37,
+     "pos": 6,
+     "key_counter": 25463830,
+     "key_pos": 6,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463833,
+     "window": 37,
+     "pos": 7,
+     "key_counter": 25463830,
+     "key_pos": 7,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463833,
+     "window": 37,
+     "pos": 8,
+     "key_counter": 25463830,
+     "key_pos": 8,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463840,
+     "window": 37,
+     "pos": 0,
+     "key_counter": 25463837,
+     "key_pos": 0,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463840,
+     "window": 37,
+     "pos": 1,
+     "key_counter": 25463837,
+     "key_pos": 1,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463840,
+     "window": 37,
+     "pos": 2,
+     "key_counter": 25463837,
+     "key_pos": 2,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463840,
+     "window": 37,
+     "pos": 3,
+     "key_counter": 25463837,
+     "key_pos": 3,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463840,
+     "window": 37,
+     "pos": 4,
+     "key_counter": 25463837,
+     "key_pos": 4,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463840,
+     "window": 37,
+     "pos": 5,
+     "key_counter": 25463837,
+     "key_pos": 5,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463840,
+     "window": 37,
+     "pos": 6,
+     "key_counter": 25463837,
+     "key_pos": 6,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463840,
+     "window": 37,
+     "pos": 7,
+     "key_counter": 25463837,
+     "key_pos": 7,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463840,
+     "window": 37,
+     "pos": 8,
+     "key_counter": 25463837,
+     "key_pos": 8,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463847,
+     "window": 37,
+     "pos": 0,
+     "key_counter": 25463844,
+     "key_pos": 0,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463847,
+     "window": 37,
+     "pos": 1,
+     "key_counter": 25463844,
+     "key_pos": 1,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463847,
+     "window": 37,
+     "pos": 2,
+     "key_counter": 25463844,
+     "key_pos": 2,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463847,
+     "window": 37,
+     "pos": 3,
+     "key_counter": 25463844,
+     "key_pos": 3,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463847,
+     "window": 37,
+     "pos": 4,
+     "key_counter": 25463844,
+     "key_pos": 4,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463847,
+     "window": 37,
+     "pos": 5,
+     "key_counter": 25463844,
+     "key_pos": 5,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463847,
+     "window": 37,
+     "pos": 6,
+     "key_counter": 25463844,
+     "key_pos": 6,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463847,
+     "window": 37,
+     "pos": 7,
+     "key_counter": 25463844,
+     "key_pos": 7,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463847,
+     "window": 37,
+     "pos": 8,
+     "key_counter": 25463844,
+     "key_pos": 8,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463867,
+     "window": 37,
+     "pos": 0,
+     "key_counter": 25463864,
+     "key_pos": 0,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463867,
+     "window": 37,
+     "pos": 1,
+     "key_counter": 25463864,
+     "key_pos": 1,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463867,
+     "window": 37,
+     "pos": 2,
+     "key_counter": 25463864,
+     "key_pos": 2,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463867,
+     "window": 37,
+     "pos": 3,
+     "key_counter": 25463864,
+     "key_pos": 3,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463867,
+     "window": 37,
+     "pos": 4,
+     "key_counter": 25463864,
+     "key_pos": 4,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463867,
+     "window": 37,
+     "pos": 5,
+     "key_counter": 25463864,
+     "key_pos": 5,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463867,
+     "window": 37,
+     "pos": 6,
+     "key_counter": 25463864,
+     "key_pos": 6,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463867,
+     "window": 37,
+     "pos": 7,
+     "key_counter": 25463864,
+     "key_pos": 7,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463867,
+     "window": 37,
+     "pos": 8,
+     "key_counter": 25463864,
+     "key_pos": 8,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463882,
+     "window": 37,
+     "pos": 0,
+     "key_counter": 25463879,
+     "key_pos": 0,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463882,
+     "window": 37,
+     "pos": 1,
+     "key_counter": 25463879,
+     "key_pos": 1,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463882,
+     "window": 37,
+     "pos": 2,
+     "key_counter": 25463879,
+     "key_pos": 2,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463882,
+     "window": 37,
+     "pos": 3,
+     "key_counter": 25463879,
+     "key_pos": 3,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463882,
+     "window": 37,
+     "pos": 4,
+     "key_counter": 25463879,
+     "key_pos": 4,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463882,
+     "window": 37,
+     "pos": 5,
+     "key_counter": 25463879,
+     "key_pos": 5,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463882,
+     "window": 37,
+     "pos": 6,
+     "key_counter": 25463879,
+     "key_pos": 6,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463882,
+     "window": 37,
+     "pos": 7,
+     "key_counter": 25463879,
+     "key_pos": 7,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463882,
+     "window": 37,
+     "pos": 8,
+     "key_counter": 25463879,
+     "key_pos": 8,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463889,
+     "window": 37,
+     "pos": 0,
+     "key_counter": 25463886,
+     "key_pos": 0,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463889,
+     "window": 37,
+     "pos": 1,
+     "key_counter": 25463886,
+     "key_pos": 1,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463889,
+     "window": 37,
+     "pos": 2,
+     "key_counter": 25463886,
+     "key_pos": 2,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463889,
+     "window": 37,
+     "pos": 3,
+     "key_counter": 25463886,
+     "key_pos": 3,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463889,
+     "window": 37,
+     "pos": 4,
+     "key_counter": 25463886,
+     "key_pos": 4,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463889,
+     "window": 37,
+     "pos": 5,
+     "key_counter": 25463886,
+     "key_pos": 5,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463889,
+     "window": 37,
+     "pos": 6,
+     "key_counter": 25463886,
+     "key_pos": 6,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463889,
+     "window": 37,
+     "pos": 7,
+     "key_counter": 25463886,
+     "key_pos": 7,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463889,
+     "window": 37,
+     "pos": 8,
+     "key_counter": 25463886,
+     "key_pos": 8,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463896,
+     "window": 37,
+     "pos": 0,
+     "key_counter": 25463893,
+     "key_pos": 0,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463896,
+     "window": 37,
+     "pos": 1,
+     "key_counter": 25463893,
+     "key_pos": 1,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463896,
+     "window": 37,
+     "pos": 2,
+     "key_counter": 25463893,
+     "key_pos": 2,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463896,
+     "window": 37,
+     "pos": 3,
+     "key_counter": 25463893,
+     "key_pos": 3,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463896,
+     "window": 37,
+     "pos": 4,
+     "key_counter": 25463893,
+     "key_pos": 4,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463896,
+     "window": 37,
+     "pos": 5,
+     "key_counter": 25463893,
+     "key_pos": 5,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463896,
+     "window": 37,
+     "pos": 6,
+     "key_counter": 25463893,
+     "key_pos": 6,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463896,
+     "window": 37,
+     "pos": 7,
+     "key_counter": 25463893,
+     "key_pos": 7,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463896,
+     "window": 37,
+     "pos": 8,
+     "key_counter": 25463893,
+     "key_pos": 8,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463903,
+     "window": 37,
+     "pos": 0,
+     "key_counter": 25463900,
+     "key_pos": 0,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463903,
+     "window": 37,
+     "pos": 1,
+     "key_counter": 25463900,
+     "key_pos": 1,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463903,
+     "window": 37,
+     "pos": 2,
+     "key_counter": 25463900,
+     "key_pos": 2,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463903,
+     "window": 37,
+     "pos": 3,
+     "key_counter": 25463900,
+     "key_pos": 3,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463903,
+     "window": 37,
+     "pos": 4,
+     "key_counter": 25463900,
+     "key_pos": 4,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463903,
+     "window": 37,
+     "pos": 5,
+     "key_counter": 25463900,
+     "key_pos": 5,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463903,
+     "window": 37,
+     "pos": 6,
+     "key_counter": 25463900,
+     "key_pos": 6,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463903,
+     "window": 37,
+     "pos": 7,
+     "key_counter": 25463900,
+     "key_pos": 7,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463903,
+     "window": 37,
+     "pos": 8,
+     "key_counter": 25463900,
+     "key_pos": 8,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463910,
+     "window": 37,
+     "pos": 0,
+     "key_counter": 25463907,
+     "key_pos": 0,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463910,
+     "window": 37,
+     "pos": 1,
+     "key_counter": 25463907,
+     "key_pos": 1,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463910,
+     "window": 37,
+     "pos": 2,
+     "key_counter": 25463907,
+     "key_pos": 2,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463910,
+     "window": 37,
+     "pos": 3,
+     "key_counter": 25463907,
+     "key_pos": 3,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463910,
+     "window": 37,
+     "pos": 4,
+     "key_counter": 25463907,
+     "key_pos": 4,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463910,
+     "window": 37,
+     "pos": 5,
+     "key_counter": 25463907,
+     "key_pos": 5,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463910,
+     "window": 37,
+     "pos": 6,
+     "key_counter": 25463907,
+     "key_pos": 6,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463910,
+     "window": 37,
+     "pos": 7,
+     "key_counter": 25463907,
+     "key_pos": 7,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463910,
+     "window": 37,
+     "pos": 8,
+     "key_counter": 25463907,
+     "key_pos": 8,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463917,
+     "window": 37,
+     "pos": 0,
+     "key_counter": 25463914,
+     "key_pos": 0,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463917,
+     "window": 37,
+     "pos": 1,
+     "key_counter": 25463914,
+     "key_pos": 1,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463917,
+     "window": 37,
+     "pos": 2,
+     "key_counter": 25463914,
+     "key_pos": 2,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463917,
+     "window": 37,
+     "pos": 3,
+     "key_counter": 25463914,
+     "key_pos": 3,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463917,
+     "window": 37,
+     "pos": 4,
+     "key_counter": 25463914,
+     "key_pos": 4,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463917,
+     "window": 37,
+     "pos": 5,
+     "key_counter": 25463914,
+     "key_pos": 5,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463917,
+     "window": 37,
+     "pos": 6,
+     "key_counter": 25463914,
+     "key_pos": 6,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463917,
+     "window": 37,
+     "pos": 7,
+     "key_counter": 25463914,
+     "key_pos": 7,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463917,
+     "window": 37,
+     "pos": 8,
+     "key_counter": 25463914,
+     "key_pos": 8,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463924,
+     "window": 37,
+     "pos": 0,
+     "key_counter": 25463921,
+     "key_pos": 0,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463924,
+     "window": 37,
+     "pos": 1,
+     "key_counter": 25463921,
+     "key_pos": 1,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463924,
+     "window": 37,
+     "pos": 2,
+     "key_counter": 25463921,
+     "key_pos": 2,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463924,
+     "window": 37,
+     "pos": 3,
+     "key_counter": 25463921,
+     "key_pos": 3,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463924,
+     "window": 37,
+     "pos": 4,
+     "key_counter": 25463921,
+     "key_pos": 4,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463924,
+     "window": 37,
+     "pos": 5,
+     "key_counter": 25463921,
+     "key_pos": 5,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463924,
+     "window": 37,
+     "pos": 6,
+     "key_counter": 25463921,
+     "key_pos": 6,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463924,
+     "window": 37,
+     "pos": 7,
+     "key_counter": 25463921,
+     "key_pos": 7,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463924,
+     "window": 37,
+     "pos": 8,
+     "key_counter": 25463921,
+     "key_pos": 8,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463931,
+     "window": 37,
+     "pos": 0,
+     "key_counter": 25463928,
+     "key_pos": 0,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463931,
+     "window": 37,
+     "pos": 1,
+     "key_counter": 25463928,
+     "key_pos": 1,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463931,
+     "window": 37,
+     "pos": 2,
+     "key_counter": 25463928,
+     "key_pos": 2,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463931,
+     "window": 37,
+     "pos": 3,
+     "key_counter": 25463928,
+     "key_pos": 3,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463931,
+     "window": 37,
+     "pos": 4,
+     "key_counter": 25463928,
+     "key_pos": 4,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463931,
+     "window": 37,
+     "pos": 5,
+     "key_counter": 25463928,
+     "key_pos": 5,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463931,
+     "window": 37,
+     "pos": 6,
+     "key_counter": 25463928,
+     "key_pos": 6,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463931,
+     "window": 37,
+     "pos": 7,
+     "key_counter": 25463928,
+     "key_pos": 7,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463931,
+     "window": 37,
+     "pos": 8,
+     "key_counter": 25463928,
+     "key_pos": 8,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463938,
+     "window": 37,
+     "pos": 0,
+     "key_counter": 25463935,
+     "key_pos": 0,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463938,
+     "window": 37,
+     "pos": 1,
+     "key_counter": 25463935,
+     "key_pos": 1,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463938,
+     "window": 37,
+     "pos": 2,
+     "key_counter": 25463935,
+     "key_pos": 2,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463938,
+     "window": 37,
+     "pos": 3,
+     "key_counter": 25463935,
+     "key_pos": 3,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463938,
+     "window": 37,
+     "pos": 4,
+     "key_counter": 25463935,
+     "key_pos": 4,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463938,
+     "window": 37,
+     "pos": 5,
+     "key_counter": 25463935,
+     "key_pos": 5,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463938,
+     "window": 37,
+     "pos": 6,
+     "key_counter": 25463935,
+     "key_pos": 6,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463938,
+     "window": 37,
+     "pos": 7,
+     "key_counter": 25463935,
+     "key_pos": 7,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463938,
+     "window": 37,
+     "pos": 8,
+     "key_counter": 25463935,
+     "key_pos": 8,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463945,
+     "window": 37,
+     "pos": 0,
+     "key_counter": 25463942,
+     "key_pos": 0,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463945,
+     "window": 37,
+     "pos": 1,
+     "key_counter": 25463942,
+     "key_pos": 1,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463945,
+     "window": 37,
+     "pos": 2,
+     "key_counter": 25463942,
+     "key_pos": 2,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463945,
+     "window": 37,
+     "pos": 3,
+     "key_counter": 25463942,
+     "key_pos": 3,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463945,
+     "window": 37,
+     "pos": 4,
+     "key_counter": 25463942,
+     "key_pos": 4,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463945,
+     "window": 37,
+     "pos": 5,
+     "key_counter": 25463942,
+     "key_pos": 5,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463945,
+     "window": 37,
+     "pos": 6,
+     "key_counter": 25463942,
+     "key_pos": 6,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463945,
+     "window": 37,
+     "pos": 7,
+     "key_counter": 25463942,
+     "key_pos": 7,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463945,
+     "window": 37,
+     "pos": 8,
+     "key_counter": 25463942,
+     "key_pos": 8,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463987,
+     "window": 37,
+     "pos": 0,
+     "key_counter": 25463984,
+     "key_pos": 0,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463987,
+     "window": 37,
+     "pos": 1,
+     "key_counter": 25463984,
+     "key_pos": 1,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463987,
+     "window": 37,
+     "pos": 2,
+     "key_counter": 25463984,
+     "key_pos": 2,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463987,
+     "window": 37,
+     "pos": 3,
+     "key_counter": 25463984,
+     "key_pos": 3,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463987,
+     "window": 37,
+     "pos": 4,
+     "key_counter": 25463984,
+     "key_pos": 4,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463987,
+     "window": 37,
+     "pos": 5,
+     "key_counter": 25463984,
+     "key_pos": 5,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463987,
+     "window": 37,
+     "pos": 6,
+     "key_counter": 25463984,
+     "key_pos": 6,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463987,
+     "window": 37,
+     "pos": 7,
+     "key_counter": 25463984,
+     "key_pos": 7,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25463987,
+     "window": 37,
+     "pos": 8,
+     "key_counter": 25463984,
+     "key_pos": 8,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25464008,
+     "window": 37,
+     "pos": 0,
+     "key_counter": 25464005,
+     "key_pos": 0,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25464008,
+     "window": 37,
+     "pos": 1,
+     "key_counter": 25464005,
+     "key_pos": 1,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25464008,
+     "window": 37,
+     "pos": 2,
+     "key_counter": 25464005,
+     "key_pos": 2,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25464008,
+     "window": 37,
+     "pos": 3,
+     "key_counter": 25464005,
+     "key_pos": 3,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25464008,
+     "window": 37,
+     "pos": 4,
+     "key_counter": 25464005,
+     "key_pos": 4,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25464008,
+     "window": 37,
+     "pos": 5,
+     "key_counter": 25464005,
+     "key_pos": 5,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25464008,
+     "window": 37,
+     "pos": 6,
+     "key_counter": 25464005,
+     "key_pos": 6,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25464008,
+     "window": 37,
+     "pos": 7,
+     "key_counter": 25464005,
+     "key_pos": 7,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25464008,
+     "window": 37,
+     "pos": 8,
+     "key_counter": 25464005,
+     "key_pos": 8,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25464015,
+     "window": 37,
+     "pos": 0,
+     "key_counter": 25464012,
+     "key_pos": 0,
+     "related": true
+    },
+    {
+     "label": "Camellia-128|\"KCBS2\"/zpad|ECB",
+     "trailer_counter": 25464015,
+     "window": 37,
+     "pos": 1,
+     "key_counter": 25464012,
+     "key_pos": 1,
+     "related": true
+    }
+   ],
+   "planted": {
+    "ecb16": 118,
+    "cbc16": 121,
+    "ctr": 124,
+    "ecb8": 121
+   },
+   "planted_found": {
+    "related8": 2272,
+    "ctr_d_minus2": 125
+   },
+   "planted_hit_kinds": [
+    [
+     "Camellia-128",
+     "ECB",
+     37,
+     3
+    ]
+   ]
+  },
+  "numeric_aes_9_planted": {
+   "algo": "aes",
+   "minlen": 9,
+   "maxlen": 9,
+   "keys_tested": 1000000000,
+   "targets": [
+    {
+     "kind": "real",
+     "pt": "u32be@12",
+     "mode": "e"
+    },
+    {
+     "kind": "deranged",
+     "pt": "u32be@12",
+     "mode": "e"
+    },
+    {
+     "kind": "real",
+     "pt": "u32be@12",
+     "mode": "d"
+    },
+    {
+     "kind": "deranged",
+     "pt": "u32be@12",
+     "mode": "d"
+    },
+    {
+     "kind": "real",
+     "pt": "u32be@0",
+     "mode": "e"
+    },
+    {
+     "kind": "deranged",
+     "pt": "u32be@0",
+     "mode": "e"
+    },
+    {
+     "kind": "real",
+     "pt": "u32be@0",
+     "mode": "d"
+    },
+    {
+     "kind": "deranged",
+     "pt": "u32be@0",
+     "mode": "d"
+    },
+    {
+     "kind": "real",
+     "pt": "u32le@0",
+     "mode": "e"
+    },
+    {
+     "kind": "deranged",
+     "pt": "u32le@0",
+     "mode": "e"
+    },
+    {
+     "kind": "real",
+     "pt": "u32le@0",
+     "mode": "d"
+    },
+    {
+     "kind": "deranged",
+     "pt": "u32le@0",
+     "mode": "d"
+    },
+    {
+     "kind": "real",
+     "pt": "u32le@12",
+     "mode": "e"
+    },
+    {
+     "kind": "deranged",
+     "pt": "u32le@12",
+     "mode": "e"
+    },
+    {
+     "kind": "real",
+     "pt": "u32le@12",
+     "mode": "d"
+    },
+    {
+     "kind": "deranged",
+     "pt": "u32le@12",
+     "mode": "d"
+    },
+    {
+     "kind": "planted",
+     "pt": "u32be@0",
+     "mode": "e",
+     "key": "830165927"
+    }
+   ],
+   "real_tuples": 8000000000,
+   "matches": [
+    {
+     "kind": "planted",
+     "pt": "u32be@0",
+     "mode": "e",
+     "key": "830165927",
+     "rows_reproduced": 865
+    }
+   ],
+   "seconds": 133.6568672657013,
+   "returncode": 0,
+   "stderr": "len 9 keys 1000000000\n",
+   "planted_found": true,
+   "real_hits": [],
+   "deranged_hits": [],
+   "expected_false_matches": 4.995850990994722e-29,
+   "planted_key": "830165927"
+  }
+ },
+ "numeric": [
+  {
+   "algo": "aes",
+   "minlen": 1,
+   "maxlen": 8,
+   "keys_tested": 111111110,
+   "targets": [
+    {
+     "kind": "real",
+     "pt": "u32be@12",
+     "mode": "e"
+    },
+    {
+     "kind": "deranged",
+     "pt": "u32be@12",
+     "mode": "e"
+    },
+    {
+     "kind": "real",
+     "pt": "u32be@12",
+     "mode": "d"
+    },
+    {
+     "kind": "deranged",
+     "pt": "u32be@12",
+     "mode": "d"
+    },
+    {
+     "kind": "real",
+     "pt": "u32be@0",
+     "mode": "e"
+    },
+    {
+     "kind": "deranged",
+     "pt": "u32be@0",
+     "mode": "e"
+    },
+    {
+     "kind": "real",
+     "pt": "u32be@0",
+     "mode": "d"
+    },
+    {
+     "kind": "deranged",
+     "pt": "u32be@0",
+     "mode": "d"
+    },
+    {
+     "kind": "real",
+     "pt": "u32le@0",
+     "mode": "e"
+    },
+    {
+     "kind": "deranged",
+     "pt": "u32le@0",
+     "mode": "e"
+    },
+    {
+     "kind": "real",
+     "pt": "u32le@0",
+     "mode": "d"
+    },
+    {
+     "kind": "deranged",
+     "pt": "u32le@0",
+     "mode": "d"
+    },
+    {
+     "kind": "real",
+     "pt": "u32le@12",
+     "mode": "e"
+    },
+    {
+     "kind": "deranged",
+     "pt": "u32le@12",
+     "mode": "e"
+    },
+    {
+     "kind": "real",
+     "pt": "u32le@12",
+     "mode": "d"
+    },
+    {
+     "kind": "deranged",
+     "pt": "u32le@12",
+     "mode": "d"
+    },
+    {
+     "kind": "planted",
+     "pt": "u32be@0",
+     "mode": "e",
+     "key": "73019284"
+    }
+   ],
+   "real_tuples": 888888880,
+   "matches": [
+    {
+     "kind": "planted",
+     "pt": "u32be@0",
+     "mode": "e",
+     "key": "73019284",
+     "rows_reproduced": 865
+    }
+   ],
+   "seconds": 17.130162239074707,
+   "returncode": 0,
+   "planted_found": true,
+   "real_hits": [],
+   "deranged_hits": [],
+   "expected_false_matches": 5.5509454900402356e-30
+  },
+  {
+   "algo": "aes",
+   "minlen": 9,
+   "maxlen": 10,
+   "keys_tested": 11000000000,
+   "targets": [
+    {
+     "kind": "real",
+     "pt": "u32be@12",
+     "mode": "e"
+    },
+    {
+     "kind": "deranged",
+     "pt": "u32be@12",
+     "mode": "e"
+    },
+    {
+     "kind": "real",
+     "pt": "u32be@12",
+     "mode": "d"
+    },
+    {
+     "kind": "deranged",
+     "pt": "u32be@12",
+     "mode": "d"
+    },
+    {
+     "kind": "real",
+     "pt": "u32be@0",
+     "mode": "e"
+    },
+    {
+     "kind": "deranged",
+     "pt": "u32be@0",
+     "mode": "e"
+    },
+    {
+     "kind": "real",
+     "pt": "u32be@0",
+     "mode": "d"
+    },
+    {
+     "kind": "deranged",
+     "pt": "u32be@0",
+     "mode": "d"
+    },
+    {
+     "kind": "real",
+     "pt": "u32le@0",
+     "mode": "e"
+    },
+    {
+     "kind": "deranged",
+     "pt": "u32le@0",
+     "mode": "e"
+    },
+    {
+     "kind": "real",
+     "pt": "u32le@0",
+     "mode": "d"
+    },
+    {
+     "kind": "deranged",
+     "pt": "u32le@0",
+     "mode": "d"
+    },
+    {
+     "kind": "real",
+     "pt": "u32le@12",
+     "mode": "e"
+    },
+    {
+     "kind": "deranged",
+     "pt": "u32le@12",
+     "mode": "e"
+    },
+    {
+     "kind": "real",
+     "pt": "u32le@12",
+     "mode": "d"
+    },
+    {
+     "kind": "deranged",
+     "pt": "u32le@12",
+     "mode": "d"
+    },
+    {
+     "kind": "planted",
+     "pt": "u32be@0",
+     "mode": "e",
+     "key": "73019284"
+    }
+   ],
+   "real_tuples": 88000000000,
+   "matches": [],
+   "seconds": 1590.5872313976288,
+   "returncode": 0,
+   "planted_found": false,
+   "real_hits": [],
+   "deranged_hits": [],
+   "expected_false_matches": 5.495436090094194e-28
+  },
+  {
+   "algo": "sm4",
+   "minlen": 1,
+   "maxlen": 8,
+   "keys_tested": 111111110,
+   "targets": [
+    {
+     "kind": "real",
+     "pt": "u32be@12",
+     "mode": "e"
+    },
+    {
+     "kind": "deranged",
+     "pt": "u32be@12",
+     "mode": "e"
+    },
+    {
+     "kind": "real",
+     "pt": "u32be@12",
+     "mode": "d"
+    },
+    {
+     "kind": "deranged",
+     "pt": "u32be@12",
+     "mode": "d"
+    },
+    {
+     "kind": "real",
+     "pt": "u32be@0",
+     "mode": "e"
+    },
+    {
+     "kind": "deranged",
+     "pt": "u32be@0",
+     "mode": "e"
+    },
+    {
+     "kind": "real",
+     "pt": "u32be@0",
+     "mode": "d"
+    },
+    {
+     "kind": "deranged",
+     "pt": "u32be@0",
+     "mode": "d"
+    },
+    {
+     "kind": "planted",
+     "pt": "u32be@12",
+     "mode": "d",
+     "key": "4417"
+    }
+   ],
+   "real_tuples": 444444440,
+   "matches": [
+    {
+     "kind": "planted",
+     "pt": "u32be@12",
+     "mode": "d",
+     "key": "4417",
+     "rows_reproduced": 865
+    }
+   ],
+   "seconds": 209.3882782459259,
+   "returncode": 0,
+   "planted_found": true,
+   "real_hits": [],
+   "deranged_hits": [],
+   "expected_false_matches": 2.93873584766836e-30
+  }
+ ],
+ "trailer": {
+  "cipher_keys": 6039,
+  "totals": {
+   "sub8": 2229878310,
+   "sub4": 11338831740,
+   "any8": 0,
+   "related8": 0,
+   "related8_der": 0,
+   "ctr": 39,
+   "ctr_der": 41
+  },
+  "ctr_matches_by_d": {
+   "-8": 2,
+   "-7": 0,
+   "-6": 2,
+   "-5": 0,
+   "-4": 1,
+   "-3": 2,
+   "-2": 1,
+   "-1": 4,
+   "0": 0,
+   "1": 6,
+   "2": 2,
+   "3": 2,
+   "4": 2,
+   "5": 4,
+   "6": 3,
+   "7": 7,
+   "8": 1
+  },
+  "expected_ctr_matches": 44.88046736922115,
+  "p_ctr_excess": 0.8291576445459847,
+  "expected_related8": 1.958287515545047e-08,
+  "expected_any8": 9.410659449702588e-07,
+  "seconds": 565.6159460544586
+ },
+ "tuples": {
+  "scored": 1770298,
+  "numeric": 89333333320,
+  "trailer_cipher_key_modes": 12078,
+  "total": 89335115696
+ }
+}

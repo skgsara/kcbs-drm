@@ -1,0 +1,857 @@
+{
+ "family": "exhaustive",
+ "exh_sha256": "eda7e5df4f42774379ca1ab8cffbcff45600222446d8e8434db785f592a956e5",
+ "kat": {
+  "all_passed": true,
+  "exh_sha256_at_kat": "eda7e5df4f42774379ca1ab8cffbcff45600222446d8e8434db785f592a956e5",
+  "primitives": {
+   "AES-128 exh.c (AES-NI)": {
+    "n": 571,
+    "passed": 571,
+    "ok": true
+   },
+   "AES-128 cryptography/OpenSSL": {
+    "n": 570,
+    "passed": 570,
+    "ok": true
+   },
+   "SM4 exh.c (table-based)": {
+    "n": 579,
+    "passed": 579,
+    "ok": true
+   },
+   "SM4 cryptography/OpenSSL": {
+    "n": 578,
+    "passed": 578,
+    "ok": true
+   }
+  },
+  "sources": {
+   "fips-197.pdf": {
+    "url": "https://csrc.nist.gov/files/pubs/fips/197/final/docs/fips-197.pdf",
+    "sha256": "89c6da9e6cb81ffb7c115752b789ff3dc205acb2b13d6a36ff55acc79e87f61e"
+   },
+   "KAT_AES.zip": {
+    "url": "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/aes/KAT_AES.zip",
+    "sha256": "a203b16c9246b2ebae31dee5de21a606be80cf78ceabaca37150236fa098eb60"
+   },
+   "draft-ribose-cfrg-sm4-10.txt": {
+    "url": "https://www.ietf.org/archive/id/draft-ribose-cfrg-sm4-10.txt",
+    "sha256": "1bb196406ea727e32e57ef65137735f217f8effbece84c08d262b0db9fcfa20b"
+   },
+   "botan_sm4.vec": {
+    "url": "https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/block/sm4.vec",
+    "sha256": "1887f3926d427bc021b31c6a9b0628d0c0618a07aacb20bae32ec7c4316099e5"
+   }
+  }
+ },
+ "controls": {
+  "aes/o0": {
+   "ok": true,
+   "window": [
+    3103784960,
+    3120562176
+   ],
+   "expectations": [
+    [
+     "HIT",
+     "plantedE",
+     true
+    ],
+    [
+     "HIT",
+     "plantedD",
+     true
+    ],
+    [
+     "NEG",
+     "plantedE_deranged",
+     true
+    ],
+    [
+     "CONSIST",
+     "nonceE0",
+     true
+    ],
+    [
+     "CONSIST",
+     "nonceD0",
+     true
+    ]
+   ],
+   "spurious": 0,
+   "match_score": {
+    "planted_exact16": 865,
+    "planted_flag": true,
+    "deranged_flag": false,
+    "deranged_p_bonf": 1.0,
+    "vs_real_flag": false
+   }
+  },
+  "aes/o4": {
+   "ok": true,
+   "window": [
+    654311424,
+    671088640
+   ],
+   "expectations": [
+    [
+     "HIT",
+     "plantedE",
+     true
+    ],
+    [
+     "HIT",
+     "plantedD",
+     true
+    ],
+    [
+     "NEG",
+     "plantedE_deranged",
+     true
+    ],
+    [
+     "CONSIST",
+     "nonceE0",
+     true
+    ],
+    [
+     "CONSIST",
+     "nonceD0",
+     true
+    ]
+   ],
+   "spurious": 0,
+   "match_score": {
+    "planted_exact16": 865,
+    "planted_flag": true,
+    "deranged_flag": false,
+    "deranged_p_bonf": 0.8807130898173858,
+    "vs_real_flag": false
+   }
+  },
+  "aes/o8": {
+   "ok": true,
+   "window": [
+    1291845632,
+    1308622848
+   ],
+   "expectations": [
+    [
+     "HIT",
+     "plantedE",
+     true
+    ],
+    [
+     "HIT",
+     "plantedD",
+     true
+    ],
+    [
+     "NEG",
+     "plantedE_deranged",
+     true
+    ],
+    [
+     "CONSIST",
+     "nonceE0",
+     true
+    ],
+    [
+     "CONSIST",
+     "nonceD0",
+     true
+    ]
+   ],
+   "spurious": 0,
+   "match_score": {
+    "planted_exact16": 865,
+    "planted_flag": true,
+    "deranged_flag": false,
+    "deranged_p_bonf": 0.7298180385154007,
+    "vs_real_flag": false
+   }
+  },
+  "aes/o12": {
+   "ok": true,
+   "window": [
+    1124073472,
+    1140850688
+   ],
+   "expectations": [
+    [
+     "HIT",
+     "plantedE",
+     true
+    ],
+    [
+     "HIT",
+     "plantedD",
+     true
+    ],
+    [
+     "NEG",
+     "plantedE_deranged",
+     true
+    ],
+    [
+     "CONSIST",
+     "nonceE0",
+     true
+    ],
+    [
+     "CONSIST",
+     "nonceD0",
+     true
+    ]
+   ],
+   "spurious": 0,
+   "match_score": {
+    "planted_exact16": 865,
+    "planted_flag": true,
+    "deranged_flag": false,
+    "deranged_p_bonf": 0.7298180385154007,
+    "vs_real_flag": false
+   }
+  },
+  "aes/r4": {
+   "ok": true,
+   "window": [
+    2332033024,
+    2348810240
+   ],
+   "expectations": [
+    [
+     "HIT",
+     "plantedE",
+     true
+    ],
+    [
+     "HIT",
+     "plantedD",
+     true
+    ],
+    [
+     "NEG",
+     "plantedE_deranged",
+     true
+    ],
+    [
+     "CONSIST",
+     "nonceE0",
+     true
+    ],
+    [
+     "CONSIST",
+     "nonceD0",
+     true
+    ]
+   ],
+   "spurious": 0,
+   "match_score": {
+    "planted_exact16": 865,
+    "planted_flag": true,
+    "deranged_flag": false,
+    "deranged_p_bonf": 0.7298180385154007,
+    "vs_real_flag": false
+   }
+  },
+  "aes/hexl": {
+   "ok": true,
+   "window": [
+    1459617792,
+    1476395008
+   ],
+   "expectations": [
+    [
+     "HIT",
+     "plantedE",
+     true
+    ],
+    [
+     "HIT",
+     "plantedD",
+     true
+    ],
+    [
+     "NEG",
+     "plantedE_deranged",
+     true
+    ],
+    [
+     "CONSIST",
+     "nonceE0",
+     true
+    ],
+    [
+     "CONSIST",
+     "nonceD0",
+     true
+    ]
+   ],
+   "spurious": 0,
+   "match_score": {
+    "planted_exact16": 865,
+    "planted_flag": true,
+    "deranged_flag": false,
+    "deranged_p_bonf": 1.0,
+    "vs_real_flag": false
+   }
+  },
+  "aes/hexu": {
+   "ok": true,
+   "window": [
+    2449473536,
+    2466250752
+   ],
+   "expectations": [
+    [
+     "HIT",
+     "plantedE",
+     true
+    ],
+    [
+     "HIT",
+     "plantedD",
+     true
+    ],
+    [
+     "NEG",
+     "plantedE_deranged",
+     true
+    ],
+    [
+     "CONSIST",
+     "nonceE0",
+     true
+    ],
+    [
+     "CONSIST",
+     "nonceD0",
+     true
+    ]
+   ],
+   "spurious": 0,
+   "match_score": {
+    "planted_exact16": 865,
+    "planted_flag": true,
+    "deranged_flag": false,
+    "deranged_p_bonf": 1.0,
+    "vs_real_flag": false
+   }
+  },
+  "aes/hexl2": {
+   "ok": true,
+   "window": [
+    1811939328,
+    1828716544
+   ],
+   "expectations": [
+    [
+     "HIT",
+     "plantedE",
+     true
+    ],
+    [
+     "HIT",
+     "plantedD",
+     true
+    ],
+    [
+     "NEG",
+     "plantedE_deranged",
+     true
+    ],
+    [
+     "CONSIST",
+     "nonceE0",
+     true
+    ],
+    [
+     "CONSIST",
+     "nonceD0",
+     true
+    ]
+   ],
+   "spurious": 0,
+   "match_score": {
+    "planted_exact16": 865,
+    "planted_flag": true,
+    "deranged_flag": false,
+    "deranged_p_bonf": 0.7298180385154007,
+    "vs_real_flag": false
+   }
+  },
+  "aes/hexu2": {
+   "ok": true,
+   "window": [
+    2600468480,
+    2617245696
+   ],
+   "expectations": [
+    [
+     "HIT",
+     "plantedE",
+     true
+    ],
+    [
+     "HIT",
+     "plantedD",
+     true
+    ],
+    [
+     "NEG",
+     "plantedE_deranged",
+     true
+    ],
+    [
+     "CONSIST",
+     "nonceE0",
+     true
+    ],
+    [
+     "CONSIST",
+     "nonceD0",
+     true
+    ]
+   ],
+   "spurious": 0,
+   "match_score": {
+    "planted_exact16": 865,
+    "planted_flag": true,
+    "deranged_flag": false,
+    "deranged_p_bonf": 1.0,
+    "vs_real_flag": false
+   }
+  },
+  "sm4/o0": {
+   "ok": true,
+   "window": [
+    234881024,
+    251658240
+   ],
+   "expectations": [
+    [
+     "HIT",
+     "plantedE",
+     true
+    ],
+    [
+     "HIT",
+     "plantedD",
+     true
+    ],
+    [
+     "NEG",
+     "plantedE_deranged",
+     true
+    ],
+    [
+     "CONSIST",
+     "nonceE0",
+     true
+    ],
+    [
+     "CONSIST",
+     "nonceD0",
+     true
+    ]
+   ],
+   "spurious": 0,
+   "match_score": {
+    "planted_exact16": 865,
+    "planted_flag": true,
+    "deranged_flag": false,
+    "deranged_p_bonf": 1.0,
+    "vs_real_flag": false
+   }
+  }
+ },
+ "forward": {
+  "completed": [
+   "aes/o0",
+   "aes/o4",
+   "aes/o8",
+   "aes/o12",
+   "aes/r4",
+   "aes/hexl",
+   "aes/hexu",
+   "aes/hexl2",
+   "aes/hexu2"
+  ],
+  "incomplete_or_missing": [
+   "sm4/o0",
+   "sm4/o4",
+   "sm4/o8",
+   "sm4/o12",
+   "sm4/r4",
+   "sm4/hexl",
+   "sm4/hexu",
+   "sm4/hexl2",
+   "sm4/hexu2"
+  ],
+  "totals": {
+   "exact_form_tuples": 1855425871872,
+   "registered_form_tuples": 927712935936,
+   "blocks_struct": 463856467968,
+   "blocks_consist": 231928233984,
+   "keys": 38654705664
+  },
+  "real_lines": [],
+  "negatives_on_real_targets": [],
+  "positive_controls": {
+   "aes/o0": {
+    "planted": {
+     "plantedE": true,
+     "plantedD": true
+    },
+    "ppt": {
+     "ppt0E": true,
+     "ppt1D": true,
+     "ppt2E": true,
+     "ppt3D": true,
+     "ppt4E": true,
+     "ppt5D": true
+    },
+    "ok": true
+   },
+   "aes/o4": {
+    "planted": {
+     "plantedE": true,
+     "plantedD": true
+    },
+    "ppt": {
+     "ppt0E": true,
+     "ppt1D": true,
+     "ppt2E": true,
+     "ppt3D": true,
+     "ppt4E": true,
+     "ppt5D": true
+    },
+    "ok": true
+   },
+   "aes/o8": {
+    "planted": {
+     "plantedE": true,
+     "plantedD": true
+    },
+    "ppt": {
+     "ppt0E": true,
+     "ppt1D": true,
+     "ppt2E": true,
+     "ppt3D": true,
+     "ppt4E": true,
+     "ppt5D": true
+    },
+    "ok": true
+   },
+   "aes/o12": {
+    "planted": {
+     "plantedE": true,
+     "plantedD": true
+    },
+    "ppt": {
+     "ppt0E": true,
+     "ppt1D": true,
+     "ppt2E": true,
+     "ppt3D": true,
+     "ppt4E": true,
+     "ppt5D": true
+    },
+    "ok": true
+   },
+   "aes/r4": {
+    "planted": {
+     "plantedE": true,
+     "plantedD": true
+    },
+    "ppt": {
+     "ppt0E": true,
+     "ppt1D": true,
+     "ppt2E": true,
+     "ppt3D": true,
+     "ppt4E": true,
+     "ppt5D": true
+    },
+    "ok": true
+   },
+   "aes/hexl": {
+    "planted": {
+     "plantedE": true,
+     "plantedD": true
+    },
+    "ppt": {
+     "ppt0E": true,
+     "ppt1D": true,
+     "ppt2E": true,
+     "ppt3D": true,
+     "ppt4E": true,
+     "ppt5D": true
+    },
+    "ok": true
+   },
+   "aes/hexu": {
+    "planted": {
+     "plantedE": true,
+     "plantedD": true
+    },
+    "ppt": {
+     "ppt0E": true,
+     "ppt1D": true,
+     "ppt2E": true,
+     "ppt3D": true,
+     "ppt4E": true,
+     "ppt5D": true
+    },
+    "ok": true
+   },
+   "aes/hexl2": {
+    "planted": {
+     "plantedE": true,
+     "plantedD": true
+    },
+    "ppt": {
+     "ppt0E": true,
+     "ppt1D": true,
+     "ppt2E": true,
+     "ppt3D": true,
+     "ppt4E": true,
+     "ppt5D": true
+    },
+    "ok": true
+   },
+   "aes/hexu2": {
+    "planted": {
+     "plantedE": true,
+     "plantedD": true
+    },
+    "ppt": {
+     "ppt0E": true,
+     "ppt1D": true,
+     "ppt2E": true,
+     "ppt3D": true,
+     "ppt4E": true,
+     "ppt5D": true
+    },
+    "ok": true
+   }
+  },
+  "strongest_struct": {
+   "target": "real1_id",
+   "dir": "D",
+   "max": 6,
+   "idx": 3862655806,
+   "run": "aes/o0",
+   "p_one_block": 5.50241526421057e-11,
+   "p_bonferroni": 1.0,
+   "match_score_of_key": {
+    "key": "e63b733e000000000000000000000000",
+    "key_ints": {
+     "be": 3862655806,
+     "le": 1047739366
+    },
+    "extraction": "id",
+    "dirs": {
+     "E": {
+      "groups_with_ge9_struct": 0,
+      "max_struct": 2,
+      "best_form": {
+       "form": "be12",
+       "score": {
+        "rows": 865,
+        "exact16": 0,
+        "byte_equal_total": 62,
+        "byte_equal_expected": 54.1,
+        "strongest": {
+         "stat": "perm_equal",
+         "where": [
+          3,
+          1
+         ],
+         "count": 11,
+         "p_raw": 0.0007475789949753731,
+         "p_bonferroni": 0.21530275055290746,
+         "p_bonferroni_family": 1.0
+        },
+        "flag": false
+       }
+      }
+     },
+     "D": {
+      "groups_with_ge9_struct": 0,
+      "max_struct": 6,
+      "best_form": {
+       "form": "be12",
+       "score": {
+        "rows": 865,
+        "exact16": 0,
+        "byte_equal_total": 42,
+        "byte_equal_expected": 54.1,
+        "strongest": {
+         "stat": "xor_const",
+         "where": 0,
+         "count": 15,
+         "p_raw": 0.0006688325216969303,
+         "p_bonferroni": 0.1926237662487159,
+         "p_bonferroni_family": 1.0
+        },
+        "flag": false
+       }
+      }
+     }
+    }
+   }
+  },
+  "strongest_consist": {
+   "ti": "real0_rev",
+   "tj": "real1_rev",
+   "dir": "E",
+   "max": 6,
+   "idx": 195278699,
+   "run": "aes/o4",
+   "p_one_block": 2.751207632105285e-11,
+   "p_bonferroni": 1.0
+  }
+ },
+ "reverse": {
+  "ok": true,
+  "hypotheses": 204,
+  "screen_flagged": [],
+  "negative_flagged": [],
+  "planted": [
+   {
+    "cipher": "aes",
+    "dir": "E",
+    "keyenc": "hexu2",
+    "ext": "bsw",
+    "pt_set": "o4",
+    "k": 664189335,
+    "P": "000000002796b9970000000000000000",
+    "found": true,
+    "n_int32": 865,
+    "n_dup": 1,
+    "exact16": 864,
+    "flag": true,
+    "deranged_flag": false,
+    "deranged_exact16": 0
+   },
+   {
+    "cipher": "aes",
+    "dir": "D",
+    "keyenc": "le4",
+    "ext": "id",
+    "pt_set": "hexl2",
+    "k": 1034709210,
+    "P": "33646163363864613364616336386461",
+    "found": true,
+    "n_int32": 865,
+    "n_dup": 1,
+    "exact16": 864,
+    "flag": true,
+    "deranged_flag": false,
+    "deranged_exact16": 0
+   },
+   {
+    "cipher": "sm4",
+    "dir": "E",
+    "keyenc": "rep4le",
+    "ext": "rev",
+    "pt_set": "hexu",
+    "k": 3200759642,
+    "P": "42454337423735410000000000000000",
+    "found": true,
+    "n_int32": 865,
+    "n_dup": 1,
+    "exact16": 864,
+    "flag": true,
+    "deranged_flag": false,
+    "deranged_exact16": 0
+   },
+   {
+    "cipher": "sm4",
+    "dir": "D",
+    "keyenc": "hexl2",
+    "ext": "bsw",
+    "pt_set": "o8",
+    "k": 3479073504,
+    "P": "0000000000000000cf5e72e000000000",
+    "found": true,
+    "n_int32": 865,
+    "n_dup": 1,
+    "exact16": 864,
+    "flag": true,
+    "deranged_flag": false,
+    "deranged_exact16": 0
+   }
+  ],
+  "strongest": {
+   "hypothesis": "aes/be0/id/E",
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 47,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      8,
+      6
+     ],
+     "count": 11,
+     "p_raw": 0.0007406540612288526,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "max_struct": 2
+  },
+  "max_struct": 3,
+  "november": {
+   "2026-11-25": {
+    "rows": 1114,
+    "flagged": 0
+   },
+   "2026-11-25_1246KST_merged": {
+    "rows": 586,
+    "flagged": 0
+   },
+   "2026-11-25_2242KST_3205_hl5ntr": {
+    "rows": 599,
+    "flagged": 0
+   },
+   "2026-11-26_0500KST_3205_hl5ntr": {
+    "rows": 221,
+    "flagged": 0
+   },
+   "2026-11-26_0642KST_merged": {
+    "rows": 387,
+    "flagged": 0
+   },
+   "2026-11-26_1008KST_merged": {
+    "rows": 610,
+    "flagged": 0
+   },
+   "nov27-receiver": {
+    "rows": 0,
+    "flagged": 0
+   }
+  },
+  "cross_check": {
+   "aes": {
+    "n": 102,
+    "agree": 102
+   },
+   "sm4": {
+    "n": 102,
+    "agree": 102
+   }
+  },
+  "tuples": {
+   "per_hypothesis_int32": 38654705664,
+   "int32_tuples": 7885559955456,
+   "registered_int32_tuples": 309237645312,
+   "note": "registered: 2 ciphers x 6 counter-key encodings x 2 dirs x {o0,o12,r4} x 2^32, extraction id; int32_tuples counts all encodings, extractions and the 9 plaintext key sets"
+  }
+ },
+ "verdict": "null"
+}

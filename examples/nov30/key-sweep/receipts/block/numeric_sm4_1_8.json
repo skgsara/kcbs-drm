@@ -1,0 +1,71 @@
+{
+ "algo": "sm4",
+ "minlen": 1,
+ "maxlen": 8,
+ "keys_tested": 111111110,
+ "targets": [
+  {
+   "kind": "real",
+   "pt": "u32be@12",
+   "mode": "e"
+  },
+  {
+   "kind": "deranged",
+   "pt": "u32be@12",
+   "mode": "e"
+  },
+  {
+   "kind": "real",
+   "pt": "u32be@12",
+   "mode": "d"
+  },
+  {
+   "kind": "deranged",
+   "pt": "u32be@12",
+   "mode": "d"
+  },
+  {
+   "kind": "real",
+   "pt": "u32be@0",
+   "mode": "e"
+  },
+  {
+   "kind": "deranged",
+   "pt": "u32be@0",
+   "mode": "e"
+  },
+  {
+   "kind": "real",
+   "pt": "u32be@0",
+   "mode": "d"
+  },
+  {
+   "kind": "deranged",
+   "pt": "u32be@0",
+   "mode": "d"
+  },
+  {
+   "kind": "planted",
+   "pt": "u32be@12",
+   "mode": "d",
+   "key": "4417"
+  }
+ ],
+ "real_tuples": 444444440,
+ "matches": [
+  {
+   "kind": "planted",
+   "pt": "u32be@12",
+   "mode": "d",
+   "key": "4417",
+   "rows_reproduced": 865
+  }
+ ],
+ "seconds": 209.3882782459259,
+ "returncode": 0,
+ "stderr": "len 1 keys 10\nlen 2 keys 100\nlen 3 keys 1000\nlen 4 keys 10000\nlen 5 keys 100000\nlen 6 keys 1000000\nlen 7 keys 10000000\nlen 8 keys 100000000\n",
+ "planted_found": true,
+ "real_hits": [],
+ "deranged_hits": [],
+ "expected_false_matches": 2.93873584766836e-30
+}

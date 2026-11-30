@@ -1,0 +1,7834 @@
+{
+ "family_size": 204,
+ "hypotheses": 204,
+ "key_encodings": [
+  "be0",
+  "be4",
+  "be8",
+  "be12",
+  "le0",
+  "le4",
+  "le8",
+  "le12",
+  "rep4be",
+  "rep4le",
+  "hexl",
+  "hexu",
+  "hexl2",
+  "hexu2",
+  "dec",
+  "dec10",
+  "dec16"
+ ],
+ "registered_key_encodings": [
+  "be0",
+  "le0",
+  "be12",
+  "le12",
+  "rep4be",
+  "rep4le"
+ ],
+ "plaintext_sets": [
+  "o0",
+  "o4",
+  "o8",
+  "o12",
+  "r4",
+  "hexl",
+  "hexu",
+  "hexl2",
+  "hexu2"
+ ],
+ "extractions": [
+  "id",
+  "bsw",
+  "rev"
+ ],
+ "screen": {
+  "aes/be0/id/E": {
+   "cipher": "aes",
+   "keyenc": "be0",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 47,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      8,
+      6
+     ],
+     "count": 11,
+     "p_raw": 0.0007406540612288526,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/be0/id/D": {
+   "cipher": "aes",
+   "keyenc": "be0",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 53,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      5,
+      6
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/be0/bsw/E": {
+   "cipher": "aes",
+   "keyenc": "be0",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 59,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      15,
+      12
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/be0/bsw/D": {
+   "cipher": "aes",
+   "keyenc": "be0",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 63,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      9,
+      7
+     ],
+     "count": 8,
+     "p_raw": 0.02197619104687809,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/be0/rev/E": {
+   "cipher": "aes",
+   "keyenc": "be0",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 62,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      7,
+      4
+     ],
+     "count": 8,
+     "p_raw": 0.02197619104687809,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/be0/rev/D": {
+   "cipher": "aes",
+   "keyenc": "be0",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 55,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      3,
+      12
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/be4/id/E": {
+   "cipher": "aes",
+   "keyenc": "be4",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 51,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      4,
+      15
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/be4/id/D": {
+   "cipher": "aes",
+   "keyenc": "be4",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 70,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "byte_equal",
+     "where": 14,
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/be4/bsw/E": {
+   "cipher": "aes",
+   "keyenc": "be4",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 55,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      13,
+      7
+     ],
+     "count": 12,
+     "p_raw": 0.00020091904682628922,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/be4/bsw/D": {
+   "cipher": "aes",
+   "keyenc": "be4",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 70,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "byte_equal",
+     "where": 14,
+     "count": 13,
+     "p_raw": 5.0463501961783575e-05,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/be4/rev/E": {
+   "cipher": "aes",
+   "keyenc": "be4",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 49,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      10,
+      9
+     ],
+     "count": 12,
+     "p_raw": 0.00020091904682628922,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/be4/rev/D": {
+   "cipher": "aes",
+   "keyenc": "be4",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 63,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      8,
+      4
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/be8/id/E": {
+   "cipher": "aes",
+   "keyenc": "be8",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 59,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      3,
+      5
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/be8/id/D": {
+   "cipher": "aes",
+   "keyenc": "be8",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 54,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      7,
+      0
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/be8/bsw/E": {
+   "cipher": "aes",
+   "keyenc": "be8",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 57,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      1,
+      7
+     ],
+     "count": 11,
+     "p_raw": 0.0007406540612288526,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/be8/bsw/D": {
+   "cipher": "aes",
+   "keyenc": "be8",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 44,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      1,
+      9
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/be8/rev/E": {
+   "cipher": "aes",
+   "keyenc": "be8",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 51,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      4,
+      6
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/be8/rev/D": {
+   "cipher": "aes",
+   "keyenc": "be8",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 67,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      4,
+      2
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/be12/id/E": {
+   "cipher": "aes",
+   "keyenc": "be12",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 1,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 63,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      14,
+      2
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/be12/id/D": {
+   "cipher": "aes",
+   "keyenc": "be12",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 59,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      12,
+      7
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/be12/bsw/E": {
+   "cipher": "aes",
+   "keyenc": "be12",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 53,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      15,
+      10
+     ],
+     "count": 12,
+     "p_raw": 0.00020091904682628922,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/be12/bsw/D": {
+   "cipher": "aes",
+   "keyenc": "be12",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 1,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 63,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      3,
+      14
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/be12/rev/E": {
+   "cipher": "aes",
+   "keyenc": "be12",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 46,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      1,
+      9
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/be12/rev/D": {
+   "cipher": "aes",
+   "keyenc": "be12",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 49,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      0,
+      13
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/le0/id/E": {
+   "cipher": "aes",
+   "keyenc": "le0",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 52,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      12,
+      13
+     ],
+     "count": 11,
+     "p_raw": 0.0007406540612288526,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/le0/id/D": {
+   "cipher": "aes",
+   "keyenc": "le0",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 50,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      15,
+      0
+     ],
+     "count": 12,
+     "p_raw": 0.00020091904682628922,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/le0/bsw/E": {
+   "cipher": "aes",
+   "keyenc": "le0",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 45,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      0,
+      15
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/le0/bsw/D": {
+   "cipher": "aes",
+   "keyenc": "le0",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 46,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "byte_equal",
+     "where": 6,
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/le0/rev/E": {
+   "cipher": "aes",
+   "keyenc": "le0",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 44,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      2,
+      10
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/le0/rev/D": {
+   "cipher": "aes",
+   "keyenc": "le0",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 68,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      12,
+      11
+     ],
+     "count": 11,
+     "p_raw": 0.0007406540612288526,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/le4/id/E": {
+   "cipher": "aes",
+   "keyenc": "le4",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 55,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      7,
+      6
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/le4/id/D": {
+   "cipher": "aes",
+   "keyenc": "le4",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 58,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      0,
+      1
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/le4/bsw/E": {
+   "cipher": "aes",
+   "keyenc": "le4",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 44,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      3,
+      14
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/le4/bsw/D": {
+   "cipher": "aes",
+   "keyenc": "le4",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 65,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      3,
+      11
+     ],
+     "count": 12,
+     "p_raw": 0.00020091904682628922,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/le4/rev/E": {
+   "cipher": "aes",
+   "keyenc": "le4",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 54,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      5,
+      10
+     ],
+     "count": 12,
+     "p_raw": 0.00020091904682628922,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/le4/rev/D": {
+   "cipher": "aes",
+   "keyenc": "le4",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 52,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      2,
+      13
+     ],
+     "count": 11,
+     "p_raw": 0.0007406540612288526,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/le8/id/E": {
+   "cipher": "aes",
+   "keyenc": "le8",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 50,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      1,
+      7
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/le8/id/D": {
+   "cipher": "aes",
+   "keyenc": "le8",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 55,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      3,
+      7
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/le8/bsw/E": {
+   "cipher": "aes",
+   "keyenc": "le8",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 45,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      4,
+      5
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/le8/bsw/D": {
+   "cipher": "aes",
+   "keyenc": "le8",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 56,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      1,
+      3
+     ],
+     "count": 8,
+     "p_raw": 0.02197619104687809,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/le8/rev/E": {
+   "cipher": "aes",
+   "keyenc": "le8",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 59,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      0,
+      10
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/le8/rev/D": {
+   "cipher": "aes",
+   "keyenc": "le8",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 61,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      13,
+      8
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/le12/id/E": {
+   "cipher": "aes",
+   "keyenc": "le12",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 59,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      5,
+      4
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/le12/id/D": {
+   "cipher": "aes",
+   "keyenc": "le12",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 52,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      9,
+      11
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/le12/bsw/E": {
+   "cipher": "aes",
+   "keyenc": "le12",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 64,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      7,
+      13
+     ],
+     "count": 11,
+     "p_raw": 0.0007406540612288526,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/le12/bsw/D": {
+   "cipher": "aes",
+   "keyenc": "le12",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 60,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "xor_const",
+     "where": 3,
+     "count": 14,
+     "p_raw": 0.0030193624444527956,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/le12/rev/E": {
+   "cipher": "aes",
+   "keyenc": "le12",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 58,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      15,
+      7
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/le12/rev/D": {
+   "cipher": "aes",
+   "keyenc": "le12",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 63,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "add_const",
+     "where": 15,
+     "count": 13,
+     "p_raw": 0.012918656502216595,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/rep4be/id/E": {
+   "cipher": "aes",
+   "keyenc": "rep4be",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 53,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      5,
+      12
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/rep4be/id/D": {
+   "cipher": "aes",
+   "keyenc": "rep4be",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 56,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "byte_equal",
+     "where": 3,
+     "count": 8,
+     "p_raw": 0.02197619104687809,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/rep4be/bsw/E": {
+   "cipher": "aes",
+   "keyenc": "rep4be",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 56,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "xor_const",
+     "where": 6,
+     "count": 14,
+     "p_raw": 0.0030193624444527956,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/rep4be/bsw/D": {
+   "cipher": "aes",
+   "keyenc": "rep4be",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 39,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      1,
+      6
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/rep4be/rev/E": {
+   "cipher": "aes",
+   "keyenc": "rep4be",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 53,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      0,
+      12
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/rep4be/rev/D": {
+   "cipher": "aes",
+   "keyenc": "rep4be",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 41,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      10,
+      4
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/rep4le/id/E": {
+   "cipher": "aes",
+   "keyenc": "rep4le",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 63,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      5,
+      8
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/rep4le/id/D": {
+   "cipher": "aes",
+   "keyenc": "rep4le",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 64,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      2,
+      12
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/rep4le/bsw/E": {
+   "cipher": "aes",
+   "keyenc": "rep4le",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 39,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      14,
+      7
+     ],
+     "count": 8,
+     "p_raw": 0.02197619104687809,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/rep4le/bsw/D": {
+   "cipher": "aes",
+   "keyenc": "rep4le",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 65,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      10,
+      5
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/rep4le/rev/E": {
+   "cipher": "aes",
+   "keyenc": "rep4le",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 55,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      13,
+      6
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/rep4le/rev/D": {
+   "cipher": "aes",
+   "keyenc": "rep4le",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 1,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 65,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      6,
+      12
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/hexl/id/E": {
+   "cipher": "aes",
+   "keyenc": "hexl",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 48,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      14,
+      5
+     ],
+     "count": 11,
+     "p_raw": 0.0007406540612288526,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/hexl/id/D": {
+   "cipher": "aes",
+   "keyenc": "hexl",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 53,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      0,
+      7
+     ],
+     "count": 8,
+     "p_raw": 0.02197619104687809,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/hexl/bsw/E": {
+   "cipher": "aes",
+   "keyenc": "hexl",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 1,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 55,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      8,
+      0
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/hexl/bsw/D": {
+   "cipher": "aes",
+   "keyenc": "hexl",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 3,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 64,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "byte_equal",
+     "where": 0,
+     "count": 8,
+     "p_raw": 0.02197619104687809,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/hexl/rev/E": {
+   "cipher": "aes",
+   "keyenc": "hexl",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 50,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      13,
+      15
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/hexl/rev/D": {
+   "cipher": "aes",
+   "keyenc": "hexl",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 52,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      6,
+      3
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/hexu/id/E": {
+   "cipher": "aes",
+   "keyenc": "hexu",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 64,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      13,
+      7
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/hexu/id/D": {
+   "cipher": "aes",
+   "keyenc": "hexu",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 66,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      7,
+      2
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/hexu/bsw/E": {
+   "cipher": "aes",
+   "keyenc": "hexu",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 49,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      1,
+      14
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/hexu/bsw/D": {
+   "cipher": "aes",
+   "keyenc": "hexu",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 1,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 60,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "byte_equal",
+     "where": 9,
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/hexu/rev/E": {
+   "cipher": "aes",
+   "keyenc": "hexu",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 61,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "xor_const",
+     "where": 0,
+     "count": 13,
+     "p_raw": 0.012918656502216595,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/hexu/rev/D": {
+   "cipher": "aes",
+   "keyenc": "hexu",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 48,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      7,
+      14
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/hexl2/id/E": {
+   "cipher": "aes",
+   "keyenc": "hexl2",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 56,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      7,
+      12
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/hexl2/id/D": {
+   "cipher": "aes",
+   "keyenc": "hexl2",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 47,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "xor_const",
+     "where": 9,
+     "count": 14,
+     "p_raw": 0.0030193624444527956,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/hexl2/bsw/E": {
+   "cipher": "aes",
+   "keyenc": "hexl2",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 1,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 43,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      5,
+      7
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/hexl2/bsw/D": {
+   "cipher": "aes",
+   "keyenc": "hexl2",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 63,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      7,
+      13
+     ],
+     "count": 11,
+     "p_raw": 0.0007406540612288526,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/hexl2/rev/E": {
+   "cipher": "aes",
+   "keyenc": "hexl2",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 60,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      14,
+      4
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/hexl2/rev/D": {
+   "cipher": "aes",
+   "keyenc": "hexl2",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 52,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      3,
+      7
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/hexu2/id/E": {
+   "cipher": "aes",
+   "keyenc": "hexu2",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 47,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      13,
+      2
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/hexu2/id/D": {
+   "cipher": "aes",
+   "keyenc": "hexu2",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 1,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 43,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      6,
+      7
+     ],
+     "count": 12,
+     "p_raw": 0.00020091904682628922,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/hexu2/bsw/E": {
+   "cipher": "aes",
+   "keyenc": "hexu2",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 45,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      6,
+      5
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/hexu2/bsw/D": {
+   "cipher": "aes",
+   "keyenc": "hexu2",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 56,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      14,
+      6
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/hexu2/rev/E": {
+   "cipher": "aes",
+   "keyenc": "hexu2",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 35,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "add_const",
+     "where": 10,
+     "count": 13,
+     "p_raw": 0.012918656502216595,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/hexu2/rev/D": {
+   "cipher": "aes",
+   "keyenc": "hexu2",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 52,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      0,
+      7
+     ],
+     "count": 11,
+     "p_raw": 0.0007406540612288526,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/dec/id/E": {
+   "cipher": "aes",
+   "keyenc": "dec",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 3,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 55,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      15,
+      11
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/dec/id/D": {
+   "cipher": "aes",
+   "keyenc": "dec",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 57,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      3,
+      0
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/dec/bsw/E": {
+   "cipher": "aes",
+   "keyenc": "dec",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 70,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      2,
+      3
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/dec/bsw/D": {
+   "cipher": "aes",
+   "keyenc": "dec",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 58,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      13,
+      3
+     ],
+     "count": 12,
+     "p_raw": 0.00020091904682628922,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/dec/rev/E": {
+   "cipher": "aes",
+   "keyenc": "dec",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 67,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      7,
+      6
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/dec/rev/D": {
+   "cipher": "aes",
+   "keyenc": "dec",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 68,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "byte_equal",
+     "where": 7,
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/dec10/id/E": {
+   "cipher": "aes",
+   "keyenc": "dec10",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 58,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      6,
+      1
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/dec10/id/D": {
+   "cipher": "aes",
+   "keyenc": "dec10",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 50,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      2,
+      8
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/dec10/bsw/E": {
+   "cipher": "aes",
+   "keyenc": "dec10",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 64,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "add_const",
+     "where": 13,
+     "count": 14,
+     "p_raw": 0.0030193624444527956,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/dec10/bsw/D": {
+   "cipher": "aes",
+   "keyenc": "dec10",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 73,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      15,
+      1
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/dec10/rev/E": {
+   "cipher": "aes",
+   "keyenc": "dec10",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 57,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "add_const",
+     "where": 1,
+     "count": 14,
+     "p_raw": 0.0030193624444527956,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/dec10/rev/D": {
+   "cipher": "aes",
+   "keyenc": "dec10",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 61,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      5,
+      8
+     ],
+     "count": 11,
+     "p_raw": 0.0007406540612288526,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/dec16/id/E": {
+   "cipher": "aes",
+   "keyenc": "dec16",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 70,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "byte_equal",
+     "where": 4,
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/dec16/id/D": {
+   "cipher": "aes",
+   "keyenc": "dec16",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 53,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      8,
+      4
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/dec16/bsw/E": {
+   "cipher": "aes",
+   "keyenc": "dec16",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 35,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      3,
+      11
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/dec16/bsw/D": {
+   "cipher": "aes",
+   "keyenc": "dec16",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 67,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "byte_equal",
+     "where": 2,
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/dec16/rev/E": {
+   "cipher": "aes",
+   "keyenc": "dec16",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 62,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      9,
+      11
+     ],
+     "count": 11,
+     "p_raw": 0.0007406540612288526,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "aes/dec16/rev/D": {
+   "cipher": "aes",
+   "keyenc": "dec16",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 50,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "xor_const",
+     "where": 0,
+     "count": 15,
+     "p_raw": 0.0006596147572939669,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/be0/id/E": {
+   "cipher": "sm4",
+   "keyenc": "be0",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 3,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 48,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      15,
+      11
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/be0/id/D": {
+   "cipher": "sm4",
+   "keyenc": "be0",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 54,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      11,
+      15
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/be0/bsw/E": {
+   "cipher": "sm4",
+   "keyenc": "be0",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 55,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      3,
+      14
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/be0/bsw/D": {
+   "cipher": "sm4",
+   "keyenc": "be0",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 48,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      0,
+      7
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/be0/rev/E": {
+   "cipher": "sm4",
+   "keyenc": "be0",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 59,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "byte_equal",
+     "where": 7,
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/be0/rev/D": {
+   "cipher": "sm4",
+   "keyenc": "be0",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 1,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 62,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      12,
+      7
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/be4/id/E": {
+   "cipher": "sm4",
+   "keyenc": "be4",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 47,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      3,
+      13
+     ],
+     "count": 13,
+     "p_raw": 5.0463501961783575e-05,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/be4/id/D": {
+   "cipher": "sm4",
+   "keyenc": "be4",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 57,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      5,
+      9
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/be4/bsw/E": {
+   "cipher": "sm4",
+   "keyenc": "be4",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 65,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      9,
+      1
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/be4/bsw/D": {
+   "cipher": "sm4",
+   "keyenc": "be4",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 61,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      2,
+      1
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/be4/rev/E": {
+   "cipher": "sm4",
+   "keyenc": "be4",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 50,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      15,
+      2
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/be4/rev/D": {
+   "cipher": "sm4",
+   "keyenc": "be4",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 45,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      1,
+      0
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/be8/id/E": {
+   "cipher": "sm4",
+   "keyenc": "be8",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 49,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      11,
+      2
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/be8/id/D": {
+   "cipher": "sm4",
+   "keyenc": "be8",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 51,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      13,
+      15
+     ],
+     "count": 11,
+     "p_raw": 0.0007406540612288526,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/be8/bsw/E": {
+   "cipher": "sm4",
+   "keyenc": "be8",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 53,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      13,
+      4
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/be8/bsw/D": {
+   "cipher": "sm4",
+   "keyenc": "be8",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 45,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "add_const",
+     "where": 8,
+     "count": 14,
+     "p_raw": 0.0030193624444527956,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/be8/rev/E": {
+   "cipher": "sm4",
+   "keyenc": "be8",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 64,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      14,
+      8
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/be8/rev/D": {
+   "cipher": "sm4",
+   "keyenc": "be8",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 52,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      12,
+      10
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/be12/id/E": {
+   "cipher": "sm4",
+   "keyenc": "be12",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 58,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      8,
+      10
+     ],
+     "count": 8,
+     "p_raw": 0.02197619104687809,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/be12/id/D": {
+   "cipher": "sm4",
+   "keyenc": "be12",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 63,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      7,
+      10
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/be12/bsw/E": {
+   "cipher": "sm4",
+   "keyenc": "be12",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 54,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      1,
+      4
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/be12/bsw/D": {
+   "cipher": "sm4",
+   "keyenc": "be12",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 53,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      15,
+      3
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/be12/rev/E": {
+   "cipher": "sm4",
+   "keyenc": "be12",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 51,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      15,
+      8
+     ],
+     "count": 11,
+     "p_raw": 0.0007406540612288526,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/be12/rev/D": {
+   "cipher": "sm4",
+   "keyenc": "be12",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 65,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "add_const",
+     "where": 7,
+     "count": 15,
+     "p_raw": 0.0006596147572939669,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/le0/id/E": {
+   "cipher": "sm4",
+   "keyenc": "le0",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 46,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      7,
+      6
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/le0/id/D": {
+   "cipher": "sm4",
+   "keyenc": "le0",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 53,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      2,
+      13
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/le0/bsw/E": {
+   "cipher": "sm4",
+   "keyenc": "le0",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 50,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      11,
+      5
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/le0/bsw/D": {
+   "cipher": "sm4",
+   "keyenc": "le0",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 3,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 52,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "byte_equal",
+     "where": 3,
+     "count": 8,
+     "p_raw": 0.02197619104687809,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/le0/rev/E": {
+   "cipher": "sm4",
+   "keyenc": "le0",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 54,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      11,
+      7
+     ],
+     "count": 11,
+     "p_raw": 0.0007406540612288526,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/le0/rev/D": {
+   "cipher": "sm4",
+   "keyenc": "le0",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 53,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      14,
+      9
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/le4/id/E": {
+   "cipher": "sm4",
+   "keyenc": "le4",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 3,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 52,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      2,
+      13
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/le4/id/D": {
+   "cipher": "sm4",
+   "keyenc": "le4",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 55,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "xor_const",
+     "where": 3,
+     "count": 14,
+     "p_raw": 0.0030193624444527956,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/le4/bsw/E": {
+   "cipher": "sm4",
+   "keyenc": "le4",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 45,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      2,
+      11
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/le4/bsw/D": {
+   "cipher": "sm4",
+   "keyenc": "le4",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 62,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "byte_equal",
+     "where": 0,
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/le4/rev/E": {
+   "cipher": "sm4",
+   "keyenc": "le4",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 52,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      1,
+      8
+     ],
+     "count": 11,
+     "p_raw": 0.0007406540612288526,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/le4/rev/D": {
+   "cipher": "sm4",
+   "keyenc": "le4",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 67,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      8,
+      6
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/le8/id/E": {
+   "cipher": "sm4",
+   "keyenc": "le8",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 3,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 50,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      12,
+      11
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/le8/id/D": {
+   "cipher": "sm4",
+   "keyenc": "le8",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 53,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      10,
+      1
+     ],
+     "count": 11,
+     "p_raw": 0.0007406540612288526,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/le8/bsw/E": {
+   "cipher": "sm4",
+   "keyenc": "le8",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 57,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "byte_equal",
+     "where": 0,
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/le8/bsw/D": {
+   "cipher": "sm4",
+   "keyenc": "le8",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 49,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      1,
+      13
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/le8/rev/E": {
+   "cipher": "sm4",
+   "keyenc": "le8",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 64,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "byte_equal",
+     "where": 5,
+     "count": 8,
+     "p_raw": 0.02197619104687809,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/le8/rev/D": {
+   "cipher": "sm4",
+   "keyenc": "le8",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 57,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      14,
+      8
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/le12/id/E": {
+   "cipher": "sm4",
+   "keyenc": "le12",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 57,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      7,
+      11
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/le12/id/D": {
+   "cipher": "sm4",
+   "keyenc": "le12",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 55,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      4,
+      11
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/le12/bsw/E": {
+   "cipher": "sm4",
+   "keyenc": "le12",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 55,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      13,
+      5
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/le12/bsw/D": {
+   "cipher": "sm4",
+   "keyenc": "le12",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 56,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      0,
+      4
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/le12/rev/E": {
+   "cipher": "sm4",
+   "keyenc": "le12",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 49,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      3,
+      10
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/le12/rev/D": {
+   "cipher": "sm4",
+   "keyenc": "le12",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 47,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      6,
+      1
+     ],
+     "count": 12,
+     "p_raw": 0.00020091904682628922,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/rep4be/id/E": {
+   "cipher": "sm4",
+   "keyenc": "rep4be",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 3,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 43,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "xor_const",
+     "where": 12,
+     "count": 14,
+     "p_raw": 0.0030193624444527956,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/rep4be/id/D": {
+   "cipher": "sm4",
+   "keyenc": "rep4be",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 29,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      1,
+      11
+     ],
+     "count": 8,
+     "p_raw": 0.02197619104687809,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/rep4be/bsw/E": {
+   "cipher": "sm4",
+   "keyenc": "rep4be",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 55,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      6,
+      14
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/rep4be/bsw/D": {
+   "cipher": "sm4",
+   "keyenc": "rep4be",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 42,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      7,
+      0
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/rep4be/rev/E": {
+   "cipher": "sm4",
+   "keyenc": "rep4be",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 56,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "add_const",
+     "where": 14,
+     "count": 17,
+     "p_raw": 2.6107330823058668e-05,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/rep4be/rev/D": {
+   "cipher": "sm4",
+   "keyenc": "rep4be",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 45,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      3,
+      1
+     ],
+     "count": 8,
+     "p_raw": 0.02197619104687809,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/rep4le/id/E": {
+   "cipher": "sm4",
+   "keyenc": "rep4le",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 67,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      4,
+      9
+     ],
+     "count": 11,
+     "p_raw": 0.0007406540612288526,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/rep4le/id/D": {
+   "cipher": "sm4",
+   "keyenc": "rep4le",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 52,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      0,
+      2
+     ],
+     "count": 8,
+     "p_raw": 0.02197619104687809,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/rep4le/bsw/E": {
+   "cipher": "sm4",
+   "keyenc": "rep4le",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 45,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      5,
+      0
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/rep4le/bsw/D": {
+   "cipher": "sm4",
+   "keyenc": "rep4le",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 44,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      0,
+      7
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/rep4le/rev/E": {
+   "cipher": "sm4",
+   "keyenc": "rep4le",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 57,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      9,
+      5
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/rep4le/rev/D": {
+   "cipher": "sm4",
+   "keyenc": "rep4le",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 51,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      9,
+      14
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/hexl/id/E": {
+   "cipher": "sm4",
+   "keyenc": "hexl",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 57,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      3,
+      10
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/hexl/id/D": {
+   "cipher": "sm4",
+   "keyenc": "hexl",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 1,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 56,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      6,
+      0
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/hexl/bsw/E": {
+   "cipher": "sm4",
+   "keyenc": "hexl",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 53,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      2,
+      3
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/hexl/bsw/D": {
+   "cipher": "sm4",
+   "keyenc": "hexl",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 48,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "xor_const",
+     "where": 7,
+     "count": 14,
+     "p_raw": 0.0030193624444527956,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/hexl/rev/E": {
+   "cipher": "sm4",
+   "keyenc": "hexl",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 60,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      9,
+      3
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/hexl/rev/D": {
+   "cipher": "sm4",
+   "keyenc": "hexl",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 66,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      12,
+      0
+     ],
+     "count": 11,
+     "p_raw": 0.0007406540612288526,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/hexu/id/E": {
+   "cipher": "sm4",
+   "keyenc": "hexu",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 47,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      3,
+      12
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/hexu/id/D": {
+   "cipher": "sm4",
+   "keyenc": "hexu",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 70,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      9,
+      1
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/hexu/bsw/E": {
+   "cipher": "sm4",
+   "keyenc": "hexu",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 51,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "xor_const",
+     "where": 5,
+     "count": 14,
+     "p_raw": 0.0030193624444527956,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/hexu/bsw/D": {
+   "cipher": "sm4",
+   "keyenc": "hexu",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 1,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 42,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      0,
+      11
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/hexu/rev/E": {
+   "cipher": "sm4",
+   "keyenc": "hexu",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 62,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      8,
+      10
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/hexu/rev/D": {
+   "cipher": "sm4",
+   "keyenc": "hexu",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 59,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "add_const",
+     "where": 9,
+     "count": 12,
+     "p_raw": 0.05143527598753004,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/hexl2/id/E": {
+   "cipher": "sm4",
+   "keyenc": "hexl2",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 52,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      3,
+      0
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/hexl2/id/D": {
+   "cipher": "sm4",
+   "keyenc": "hexl2",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 41,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      13,
+      8
+     ],
+     "count": 11,
+     "p_raw": 0.0007406540612288526,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/hexl2/bsw/E": {
+   "cipher": "sm4",
+   "keyenc": "hexl2",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 49,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      7,
+      10
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/hexl2/bsw/D": {
+   "cipher": "sm4",
+   "keyenc": "hexl2",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 57,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "byte_equal",
+     "where": 14,
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/hexl2/rev/E": {
+   "cipher": "sm4",
+   "keyenc": "hexl2",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 1,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 56,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "xor_const",
+     "where": 6,
+     "count": 13,
+     "p_raw": 0.012918656502216595,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/hexl2/rev/D": {
+   "cipher": "sm4",
+   "keyenc": "hexl2",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 55,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      5,
+      14
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/hexu2/id/E": {
+   "cipher": "sm4",
+   "keyenc": "hexu2",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 57,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "byte_equal",
+     "where": 6,
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/hexu2/id/D": {
+   "cipher": "sm4",
+   "keyenc": "hexu2",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 49,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      3,
+      2
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/hexu2/bsw/E": {
+   "cipher": "sm4",
+   "keyenc": "hexu2",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 60,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      0,
+      5
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/hexu2/bsw/D": {
+   "cipher": "sm4",
+   "keyenc": "hexu2",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 60,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      11,
+      15
+     ],
+     "count": 11,
+     "p_raw": 0.0007406540612288526,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/hexu2/rev/E": {
+   "cipher": "sm4",
+   "keyenc": "hexu2",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 3,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 55,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "byte_equal",
+     "where": 13,
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/hexu2/rev/D": {
+   "cipher": "sm4",
+   "keyenc": "hexu2",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 3,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 50,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      7,
+      9
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/dec/id/E": {
+   "cipher": "sm4",
+   "keyenc": "dec",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 51,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      6,
+      14
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/dec/id/D": {
+   "cipher": "sm4",
+   "keyenc": "dec",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 48,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      0,
+      14
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/dec/bsw/E": {
+   "cipher": "sm4",
+   "keyenc": "dec",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 51,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      9,
+      0
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/dec/bsw/D": {
+   "cipher": "sm4",
+   "keyenc": "dec",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 48,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      15,
+      1
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/dec/rev/E": {
+   "cipher": "sm4",
+   "keyenc": "dec",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 49,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      8,
+      2
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/dec/rev/D": {
+   "cipher": "sm4",
+   "keyenc": "dec",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 52,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      7,
+      15
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/dec10/id/E": {
+   "cipher": "sm4",
+   "keyenc": "dec10",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 55,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      1,
+      11
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/dec10/id/D": {
+   "cipher": "sm4",
+   "keyenc": "dec10",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 52,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      13,
+      14
+     ],
+     "count": 11,
+     "p_raw": 0.0007406540612288526,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/dec10/bsw/E": {
+   "cipher": "sm4",
+   "keyenc": "dec10",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 74,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      14,
+      13
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/dec10/bsw/D": {
+   "cipher": "sm4",
+   "keyenc": "dec10",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 60,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      11,
+      6
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/dec10/rev/E": {
+   "cipher": "sm4",
+   "keyenc": "dec10",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 61,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "xor_const",
+     "where": 9,
+     "count": 13,
+     "p_raw": 0.012918656502216595,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/dec10/rev/D": {
+   "cipher": "sm4",
+   "keyenc": "dec10",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 1,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 59,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "byte_equal",
+     "where": 4,
+     "count": 8,
+     "p_raw": 0.02197619104687809,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/dec16/id/E": {
+   "cipher": "sm4",
+   "keyenc": "dec16",
+   "ext": "id",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 68,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "add_const",
+     "where": 13,
+     "count": 13,
+     "p_raw": 0.012918656502216595,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/dec16/id/D": {
+   "cipher": "sm4",
+   "keyenc": "dec16",
+   "ext": "id",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 42,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      4,
+      11
+     ],
+     "count": 9,
+     "p_raw": 0.007800684760838877,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/dec16/bsw/E": {
+   "cipher": "sm4",
+   "keyenc": "dec16",
+   "ext": "bsw",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 59,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      8,
+      10
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/dec16/bsw/D": {
+   "cipher": "sm4",
+   "keyenc": "dec16",
+   "ext": "bsw",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 46,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      11,
+      3
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/dec16/rev/E": {
+   "cipher": "sm4",
+   "keyenc": "dec16",
+   "ext": "rev",
+   "dir": "E",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 53,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      8,
+      10
+     ],
+     "count": 10,
+     "p_raw": 0.0025134371003379757,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  },
+  "sm4/dec16/rev/D": {
+   "cipher": "sm4",
+   "keyenc": "dec16",
+   "ext": "rev",
+   "dir": "D",
+   "rows": 865,
+   "int32": [],
+   "n_int32": 0,
+   "fixed128_duplicates": [],
+   "n_dup": 0,
+   "max_struct": 2,
+   "score": {
+    "rows": 864,
+    "exact16": 0,
+    "byte_equal_total": 60,
+    "byte_equal_expected": 54.0,
+    "strongest": {
+     "stat": "perm_equal",
+     "where": [
+      5,
+      11
+     ],
+     "count": 11,
+     "p_raw": 0.0007406540612288526,
+     "p_bonferroni": 1.0
+    },
+    "flag": false
+   },
+   "flag": false
+  }
+ },
+ "confirm": {
+  "2026-11-25": {
+   "rows": 1114,
+   "flagged": [],
+   "max_struct": 3
+  },
+  "2026-11-25_1246KST_merged": {
+   "rows": 586,
+   "flagged": [],
+   "max_struct": 3
+  },
+  "2026-11-25_2242KST_3205_hl5ntr": {
+   "rows": 599,
+   "flagged": [],
+   "max_struct": 3
+  },
+  "2026-11-26_0500KST_3205_hl5ntr": {
+   "rows": 221,
+   "flagged": [],
+   "max_struct": 3
+  },
+  "2026-11-26_0642KST_merged": {
+   "rows": 387,
+   "flagged": [],
+   "max_struct": 3
+  },
+  "2026-11-26_1008KST_merged": {
+   "rows": 610,
+   "flagged": [],
+   "max_struct": 3
+  },
+  "nov27-receiver": {
+   "rows": 0,
+   "flagged": [],
+   "max_struct": null,
+   "note": "excluded: no has_trailer rows (all-zero trailer rows are always masked)"
+  }
+ },
+ "negative": {
+  "aes/be0/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/be0/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 1,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/be0/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/be0/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/be0/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/be0/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/be4/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/be4/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/be4/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/be4/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/be4/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/be4/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/be8/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/be8/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/be8/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/be8/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 1,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/be8/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/be8/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/be12/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/be12/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/be12/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/be12/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/be12/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/be12/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/le0/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/le0/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/le0/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/le0/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/le0/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/le0/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/le4/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/le4/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/le4/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 1,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/le4/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/le4/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/le4/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/le8/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/le8/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/le8/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/le8/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/le8/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 3,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/le8/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/le12/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 3,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/le12/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/le12/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/le12/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/le12/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/le12/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/rep4be/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/rep4be/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/rep4be/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/rep4be/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/rep4be/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/rep4be/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/rep4le/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/rep4le/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/rep4le/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/rep4le/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/rep4le/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/rep4le/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/hexl/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/hexl/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/hexl/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/hexl/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/hexl/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/hexl/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/hexu/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/hexu/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/hexu/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/hexu/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/hexu/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/hexu/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/hexl2/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/hexl2/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/hexl2/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/hexl2/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/hexl2/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/hexl2/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/hexu2/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 3,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/hexu2/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/hexu2/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 1,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/hexu2/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 1,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/hexu2/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 1,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/hexu2/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/dec/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/dec/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/dec/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/dec/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/dec/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 3,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/dec/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/dec10/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/dec10/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/dec10/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/dec10/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/dec10/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/dec10/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/dec16/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/dec16/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/dec16/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/dec16/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/dec16/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "aes/dec16/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/be0/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/be0/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/be0/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/be0/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/be0/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/be0/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/be4/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/be4/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/be4/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/be4/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/be4/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/be4/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/be8/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/be8/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/be8/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 3,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/be8/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/be8/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/be8/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/be12/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/be12/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 3,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/be12/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/be12/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/be12/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/be12/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/le0/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/le0/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/le0/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/le0/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/le0/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/le0/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/le4/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/le4/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/le4/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 3,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/le4/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/le4/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/le4/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/le8/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/le8/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/le8/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/le8/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/le8/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/le8/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/le12/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/le12/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/le12/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/le12/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/le12/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/le12/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/rep4be/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/rep4be/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/rep4be/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 1,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/rep4be/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/rep4be/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/rep4be/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/rep4le/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/rep4le/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/rep4le/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/rep4le/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/rep4le/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/rep4le/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/hexl/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/hexl/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/hexl/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/hexl/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/hexl/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/hexl/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/hexu/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/hexu/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/hexu/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/hexu/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/hexu/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 3,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/hexu/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/hexl2/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/hexl2/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/hexl2/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/hexl2/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/hexl2/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/hexl2/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/hexu2/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 1,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/hexu2/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 3,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/hexu2/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/hexu2/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/hexu2/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/hexu2/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/dec/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/dec/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/dec/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/dec/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/dec/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/dec/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/dec10/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/dec10/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/dec10/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/dec10/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/dec10/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/dec10/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 3,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/dec16/id/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/dec16/id/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/dec16/bsw/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/dec16/bsw/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/dec16/rev/E": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  },
+  "sm4/dec16/rev/D": {
+   "flag": false,
+   "n_int32": 0,
+   "n_dup": 0,
+   "max_struct": 2,
+   "p_bonferroni": 1.0,
+   "exact16": 0
+  }
+ },
+ "planted": [
+  {
+   "cipher": "aes",
+   "dir": "E",
+   "keyenc": "hexu2",
+   "ext": "bsw",
+   "pt_set": "o4",
+   "k": 664189335,
+   "P": "000000002796b9970000000000000000",
+   "found": true,
+   "n_int32": 865,
+   "n_dup": 1,
+   "exact16": 864,
+   "flag": true,
+   "deranged_flag": false,
+   "deranged_exact16": 0
+  },
+  {
+   "cipher": "aes",
+   "dir": "D",
+   "keyenc": "le4",
+   "ext": "id",
+   "pt_set": "hexl2",
+   "k": 1034709210,
+   "P": "33646163363864613364616336386461",
+   "found": true,
+   "n_int32": 865,
+   "n_dup": 1,
+   "exact16": 864,
+   "flag": true,
+   "deranged_flag": false,
+   "deranged_exact16": 0
+  },
+  {
+   "cipher": "sm4",
+   "dir": "E",
+   "keyenc": "rep4le",
+   "ext": "rev",
+   "pt_set": "hexu",
+   "k": 3200759642,
+   "P": "42454337423735410000000000000000",
+   "found": true,
+   "n_int32": 865,
+   "n_dup": 1,
+   "exact16": 864,
+   "flag": true,
+   "deranged_flag": false,
+   "deranged_exact16": 0
+  },
+  {
+   "cipher": "sm4",
+   "dir": "D",
+   "keyenc": "hexl2",
+   "ext": "bsw",
+   "pt_set": "o8",
+   "k": 3479073504,
+   "P": "0000000000000000cf5e72e000000000",
+   "found": true,
+   "n_int32": 865,
+   "n_dup": 1,
+   "exact16": 864,
+   "flag": true,
+   "deranged_flag": false,
+   "deranged_exact16": 0
+  }
+ ],
+ "screen_flagged": [],
+ "negative_flagged": [],
+ "strongest": {
+  "hypothesis": "aes/be0/id/E",
+  "score": {
+   "rows": 864,
+   "exact16": 0,
+   "byte_equal_total": 47,
+   "byte_equal_expected": 54.0,
+   "strongest": {
+    "stat": "perm_equal",
+    "where": [
+     8,
+     6
+    ],
+    "count": 11,
+    "p_raw": 0.0007406540612288526,
+    "p_bonferroni": 1.0
+   },
+   "flag": false
+  },
+  "max_struct": 2
+ },
+ "max_struct_overall": 3,
+ "cross_check_exh_vs_library": {
+  "aes": {
+   "n": 102,
+   "agree": 102
+  },
+  "sm4": {
+   "n": 102,
+   "agree": 102
+  }
+ },
+ "tuples": {
+  "per_hypothesis_int32": 38654705664,
+  "int32_tuples": 7885559955456,
+  "registered_int32_tuples": 309237645312,
+  "note": "registered: 2 ciphers x 6 counter-key encodings x 2 dirs x {o0,o12,r4} x 2^32, extraction id; int32_tuples counts all encodings, extractions and the 9 plaintext key sets"
+ },
+ "ok": true
+}

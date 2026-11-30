@@ -1,0 +1,112 @@
+{
+ "algo": "aes",
+ "minlen": 9,
+ "maxlen": 9,
+ "keys_tested": 1000000000,
+ "targets": [
+  {
+   "kind": "real",
+   "pt": "u32be@12",
+   "mode": "e"
+  },
+  {
+   "kind": "deranged",
+   "pt": "u32be@12",
+   "mode": "e"
+  },
+  {
+   "kind": "real",
+   "pt": "u32be@12",
+   "mode": "d"
+  },
+  {
+   "kind": "deranged",
+   "pt": "u32be@12",
+   "mode": "d"
+  },
+  {
+   "kind": "real",
+   "pt": "u32be@0",
+   "mode": "e"
+  },
+  {
+   "kind": "deranged",
+   "pt": "u32be@0",
+   "mode": "e"
+  },
+  {
+   "kind": "real",
+   "pt": "u32be@0",
+   "mode": "d"
+  },
+  {
+   "kind": "deranged",
+   "pt": "u32be@0",
+   "mode": "d"
+  },
+  {
+   "kind": "real",
+   "pt": "u32le@0",
+   "mode": "e"
+  },
+  {
+   "kind": "deranged",
+   "pt": "u32le@0",
+   "mode": "e"
+  },
+  {
+   "kind": "real",
+   "pt": "u32le@0",
+   "mode": "d"
+  },
+  {
+   "kind": "deranged",
+   "pt": "u32le@0",
+   "mode": "d"
+  },
+  {
+   "kind": "real",
+   "pt": "u32le@12",
+   "mode": "e"
+  },
+  {
+   "kind": "deranged",
+   "pt": "u32le@12",
+   "mode": "e"
+  },
+  {
+   "kind": "real",
+   "pt": "u32le@12",
+   "mode": "d"
+  },
+  {
+   "kind": "deranged",
+   "pt": "u32le@12",
+   "mode": "d"
+  },
+  {
+   "kind": "planted",
+   "pt": "u32be@0",
+   "mode": "e",
+   "key": "830165927"
+  }
+ ],
+ "real_tuples": 8000000000,
+ "matches": [
+  {
+   "kind": "planted",
+   "pt": "u32be@0",
+   "mode": "e",
+   "key": "830165927",
+   "rows_reproduced": 865
+  }
+ ],
+ "seconds": 133.6568672657013,
+ "returncode": 0,
+ "stderr": "len 9 keys 1000000000\n",
+ "planted_found": true,
+ "real_hits": [],
+ "deranged_hits": [],
+ "expected_false_matches": 4.995850990994722e-29,
+ "planted_key": "830165927"
+}

@@ -103,6 +103,11 @@ def main():
     rep['scan_log'] = tail
     rep['keys_scanned'] = args.hi
     rep['tuples_tested'] = args.hi * 4 * 7 * 2 * 2 * 2 * 3
+    # over the full 32-bit range the LE placements enumerate the same 16-byte keys as the BE placements
+    # (K <-> bswap32(K)), so the distinct keys are the 2^33 - 1 keys with one nonzero 4-byte end word
+    full = args.hi == 2**32
+    rep['distinct_keys'] = 2 * args.hi - 1 if full else None
+    rep['distinct_tuples'] = (2 * args.hi - 1) * 7 * 2 * 2 * 2 * 3 if full else None
     rep['hits'] = hits
     pl = [h for h in hits if h['target'] == 'planted']
     rep['planted_found'] = any(h['K'] == Kp and h['placement'] == pp and h['count_variant'] == vp and h['bearer'] == bp
