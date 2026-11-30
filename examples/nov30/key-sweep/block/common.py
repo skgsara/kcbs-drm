@@ -114,7 +114,7 @@ def message_encodings():
     M = {}
     for w in (3, 4, 8, 16):
         for en in ('big', 'little'):
-            M[f'u{8 * w}{en[0]}e'] = lambda c, w=w, en=en: int(c).to_bytes(w, en)
+            M[f'u{8 * w}{en[0]}e'] = lambda c, w=w, en=en: (int(c) & ((1 << (8 * w)) - 1)).to_bytes(w, en)
     M['dec'] = lambda c: str(int(c)).encode()
     for w in (8, 10, 12, 16):
         M[f'dec0{w}'] = lambda c, w=w: b'%0*d' % (w, int(c))
@@ -216,27 +216,13 @@ class Scorer:
         self.sf256 = np.minimum(1.0, 256 * self.sf)
 
     def stats(self, P):
-        P = np.ascontiguousarray(P, np.uint8)
-        H, N, _ = P.shape
-        T = self.T
-        eq = P == T[None]
-        exact = eq.all(2).sum(1)
-        be = eq.sum(1)                                     # (H, 16)
-        base = ((np.arange(H)[:, None, None] * 16 + np.arange(16)[None, None, :]) * 256)
-        xc = np.bincount((base + (P ^ T[None])).ravel(), minlength=H * 4096).reshape(H, 16, 256).max(2)
-        ac = np.bincount((base + (T[None] - P)).ravel(), minlength=H * 4096).reshape(H, 16, 256).max(2)
-        perm = np.empty((H, 16, 16), np.int64)
-        for j in range(16):
-            perm[:, :, j] = (P == T[None, :, j:j + 1]).sum(1)
-        idx = np.arange(16)
-        perm[:, idx, idx] = 0
-        m_eq = np.maximum(be.max(1), perm.reshape(H, -1).max(1))
-        m_c = np.maximum(xc.max(1), ac.max(1))
+        import prims
+        exact, m_eq, m_c, bt = prims.score_batch(P, self.T)
         p_eq = self.sf[m_eq]
         p_c = self.sf256[m_c]
         p_raw = np.minimum(p_eq, p_c)
-        which = np.where(p_eq <= p_c, 0, 1)
-        return dict(exact16=exact, p_raw=p_raw, byte_equal_total=be.sum(1), max_eq=m_eq, max_const=m_c, which=which)
+        return dict(exact16=exact, p_raw=p_raw, byte_equal_total=bt, max_eq=m_eq, max_const=m_c,
+                    which=np.where(p_eq <= p_c, 0, 1))
 
 
 def check_equivalence(scorer, P, family_size=1):
@@ -271,13 +257,13 @@ class Recorder:
         assert P.shape == (len(labels), self.true.n, 16), P.shape
         self.n += len(labels)
         c = self.classes.setdefault(cls, dict(n=0, true_min_p=1.0, neg_min_p=1.0, true_exact_rows=0, neg_exact_rows=0,
-                                              true_p_lt_1e-4=0, neg_p_lt_1e-4=0))
+                                              true_p_lt_1em4=0, neg_p_lt_1em4=0))
         c['n'] += len(labels)
         for tag, sc in (('true', self.true), ('neg', self.neg)):
             s = sc.stats(P)
             c[f'{tag}_min_p'] = float(min(c[f'{tag}_min_p'], s['p_raw'].min()))
             c[f'{tag}_exact_rows'] += int(s['exact16'].sum())
-            c[f'{tag}_p_lt_1e-4'] += int((s['p_raw'] < 1e-4).sum())
+            c[f'{tag}_p_lt_1em4'] += int((s['p_raw'] < 1e-4).sum())
             for h in np.flatnonzero(s['exact16'] > 0):
                 self.exact[tag].append(dict(cls=cls, label=labels[h], exact16=int(s['exact16'][h])))
             order = np.argsort(s['p_raw'])[:self.top]

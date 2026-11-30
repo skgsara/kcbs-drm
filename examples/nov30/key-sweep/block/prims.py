@@ -30,7 +30,7 @@ def _lib():
     OUT.mkdir(parents=True, exist_ok=True)
     src = HERE / 'blockc.c'
     if not SO.exists() or SO.stat().st_mtime < src.stat().st_mtime:
-        subprocess.check_call(['gcc', '-O2', '-shared', '-fPIC', '-o', str(SO), str(src)])
+        subprocess.check_call(['gcc', '-O3', '-march=native', '-shared', '-fPIC', '-o', str(SO), str(src)])
     lib = ctypes.CDLL(str(SO))
     lib.kuz_init(bytes(KUZ_PI))
     return lib
@@ -196,3 +196,14 @@ def rc4_extract(keys, offs):
     LIB.rc4_extract(keys.ctypes.data_as(ctypes.c_void_p), ctypes.c_int(keys.shape[1]), ctypes.c_size_t(len(keys)),
                     offs.ctypes.data_as(ctypes.c_void_p), ctypes.c_int(len(offs)), out.ctypes.data_as(ctypes.c_void_p))
     return out
+
+
+def score_batch(P, T):
+    """C replica of match.score counts for H hypotheses: returns exact16, max_eq, max_const, byte_equal_total (H,) int32."""
+    P = np.ascontiguousarray(P, np.uint8)
+    T = np.ascontiguousarray(T, np.uint8)
+    H, N, _ = P.shape
+    outs = [np.empty(H, np.int32) for _ in range(4)]
+    LIB.score_batch(P.ctypes.data_as(ctypes.c_void_p), T.ctypes.data_as(ctypes.c_void_p), ctypes.c_size_t(H),
+                    ctypes.c_size_t(N), *[o.ctypes.data_as(ctypes.c_void_p) for o in outs])
+    return outs

@@ -218,3 +218,35 @@ void rc4_extract(const uint8_t *keys, int klen, size_t n, const int *offs, int n
         for (int q = 0; q < noffs; q++) memcpy(out + ((size_t)i * noffs + q) * 16, ks + offs[q], 16);
     }
 }
+
+/* ------------------------------------------------------------------ batch scoring (replica of match.score counts)
+ * P: H x N x 16 predictions, T: N x 16 truth. Per hypothesis: exact16 rows, sum of per-position equality,
+ * max over the full 16x16 equality matrix (diagonal = byte_equal, off-diagonal = perm_equal) and the max bin of
+ * pred^true and (true-pred) mod 256 over all positions. Checked against match.score in common.check_equivalence. */
+void score_batch(const uint8_t *P, const uint8_t *T, size_t H, size_t N,
+                 int32_t *exact, int32_t *maxeq, int32_t *maxconst, int32_t *betotal) {
+    static int32_t xh[16][256], ah[16][256];
+    for (size_t h = 0; h < H; h++) {
+        int32_t perm[16][16]; memset(perm, 0, sizeof perm); memset(xh, 0, sizeof xh); memset(ah, 0, sizeof ah);
+        int32_t ex = 0;
+        const uint8_t *ph = P + h * N * 16;
+        for (size_t n = 0; n < N; n++) {
+            const uint8_t *p = ph + n * 16, *t = T + n * 16;
+            int all = 1;
+            for (int i = 0; i < 16; i++) {
+                uint8_t v = p[i];
+                xh[i][v ^ t[i]]++; ah[i][(uint8_t)(t[i] - v)]++;
+                all &= (v == t[i]);
+                for (int j = 0; j < 16; j++) perm[i][j] += (v == t[j]);
+            }
+            ex += all;
+        }
+        int32_t me = 0, mc = 0, bt = 0;
+        for (int i = 0; i < 16; i++) {
+            bt += perm[i][i];
+            for (int j = 0; j < 16; j++) if (perm[i][j] > me) me = perm[i][j];
+            for (int b = 0; b < 256; b++) { if (xh[i][b] > mc) mc = xh[i][b]; if (ah[i][b] > mc) mc = ah[i][b]; }
+        }
+        exact[h] = ex; maxeq[h] = me; maxconst[h] = mc; betotal[h] = bt;
+    }
+}
