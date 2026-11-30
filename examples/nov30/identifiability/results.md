@@ -64,7 +64,8 @@ The run followed the registration in [protocol.md](protocol.md), with the deviat
   - the run summary and the registered analysis;
   - the float32 resolution, the re-decode check and the decision;
   - the params summary, the confusability tables, the fit and the n-frame curves;
-  - SHA-256 hashes of the uncommitted inputs.
+  - SHA-256 hashes of the uncommitted inputs;
+  - the adversarial review record (`review.json`), whose confirmed findings are applied here.
 
   The per-item score file (`items.npz`, 40 MB) is not committed; the commands above rebuild it.
 
@@ -161,7 +162,7 @@ The outcome does not hinge on choosing one score. Two post hoc checks, not part 
 | Keep: all-27 > 50% and L2 all-11 > 30% | 0.000 and 0.000 | no |
 | Controls: null, planted, sanity | pass, pass, pass | |
 
-**Outcome: retire.** The per-group bit-exact milestone is retired as "not attainable from codec redundancy with these evidence types". This is conditional on the key sweep (C) staying null. It is null so far, with two scans still running ([key-sweep results](../key-sweep/results.md)).
+**Outcome: retire.** The per-group bit-exact milestone is retired as "not attainable from codec redundancy with these evidence types". This is conditional on the key sweep (C) staying null. It is null so far, with the seed scan still running ([key-sweep results](../key-sweep/results.md)).
 
 ## A1 × A2: sensitive and unidentifiable bytes
 

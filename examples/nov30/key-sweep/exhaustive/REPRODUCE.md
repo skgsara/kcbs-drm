@@ -13,4 +13,4 @@ Steps:
 8. Full family (sequential, 2 threads, nice 5): `bash driver.sh work/key-sweep/exhaustive/steps.txt work/key-sweep/exhaustive/driver.log`. This runs, in order: control and run for aes on o0, o12, r4, o4, o8, hexl, hexu, hexl2, hexu2; then `reverse.py` (queued right after aes o0); then sm4 on o0, o12, r4, hexl, hexu, o4, o8, hexl2, hexu2. Individual steps can be run as `python3 sweep.py run aes o0`.
 9. Aggregate: `python3 report.py`, which writes work/key-sweep/exhaustive/summary.json.
 
-Note: the driver is probably still running in the background (started 2026-11-30 03:53 UTC with nohup). Stop it with `pkill -f exhaustive/driver.sh; pkill -f 'exh run'`. To pick up results, re-run `report.py` after it finishes. Completed steps are listed in steps.txt.done.
+Note: the driver ran from 2026-11-30 03:53 to 08:42 UTC and completed all 18 forward runs and the reverse role. AES runs took 302–562 s and SM4 runs 982–1,982 s each on 2 threads of a shared 4-core machine. Completed steps are listed in steps.txt.done.

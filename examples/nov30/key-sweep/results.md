@@ -1,7 +1,7 @@
 # C results · weak-construction key sweep
 
 **No hit so far.** No enumerated construction reproduces the revealed keystream bytes `ks[0..15]`.
-- **Scale.** About 3.76 × 10^12 (construction, key, encoding, extraction) tuples were checked across four cipher and generator families. Stage 0 and the unfinished scans are not counted.
+- **Scale.** About 5.0 × 10^12 (construction, key, encoding, extraction) tuples were checked across four cipher and generator families: 4,995,886,734,089 as enumerated, or 4,979,877,048,009 with the exhaustive family's overlapping key sets removed. Stage 0 and the unfinished seed scan are not counted.
 - **Known-answer tests.** Every primitive passed its known-answer tests.
   - Most of these use published vectors.
   - Some check only against the installed library: java.util.Random, CPython and NumPy seeding, libstdc++ distributions and `std::seed_seq`.
@@ -9,13 +9,11 @@
   - The Delphi generator is checked against its documented constants, because no published output sequence exists.
 - **Planted controls.** Every reviewed family found keys planted by its own construction at the real counters. The reviewers' independently built plants were also found. The seed scan finds one planted key per finished generator.
 - **Review.** Each of the four families was reviewed adversarially by an independent reviewer, who re-ran parts with their own plants. All four reviews conclude that the null stands within the stated coverage, with two qualifications:
-  - For the exhaustive family, the review covers AES-128 and the reverse role only, because SM4 is unfinished.
+  - For the exhaustive family, AES-128 and the reverse role were reviewed first. SM4 was reviewed separately after it finished, and its null stands (see the exhaustive section).
   - For the stateful family, the null stands with one negative-control exception, described below.
   - Stage 0 and the seed scan have not been reviewed.
 
-**Two long scans are still running and are reported as partial:**
-- the 2^32 seed scan over 18 library generators, with 4 complete at the time of writing;
-- the SM4 half of the exhaustive 32-bit-key family, with 1 of 9 key sets complete.
+**One long scan is still running and is reported as partial:** the 2^32 seed scan over 18 library generators, with 4 complete at the time of writing. The SM4 half of the exhaustive family finished at 08:42 UTC with no match.
 
 The run followed [protocol.md](protocol.md). Stage 0 ran before the protocol was committed, so it is exploratory.
 
@@ -40,8 +38,8 @@ The run followed [protocol.md](protocol.md). Stage 0 ran before the protocol was
 | 3gpp | 128-EEA1/2/3, KASUMI f8 and SRTP AES-CM under a 472-key dictionary; 128-EEA2 under every 32-bit integer key | 1.443 × 10^12 | 15 primitives, all pass | 5/5 found; reviewer's own plants found | clean | null stands | **null** |
 | block | 42 block-cipher configs, 21 hashes, 4 HMACs and RC4 under a key dictionary and counter-derived keys; AES with 1–10-digit and SM4 with 1–8-digit numeric keys; trailer windows decrypted | 8.9 × 10^10 | 71 primitives, all pass | all found; 14/14 reviewer plants found | clean | null stands | **null** |
 | stateful | MT19937 and MT19937-64 continuous streams (GF(2) solve), 48-bit LCG state recovery, time seeds wider than 32 bits | 3.7 × 10^11 | 16, all pass (several against the installed library only) | all found; reviewer's own plants found | one flag in 11 LCG derangements (see below) | null stands | **null** |
-| exhaustive, AES-128 | All 2^32 keys in 9 key encodings, 8 counter plaintext forms, both directions, 3 output conventions; counter-derived keys with a fixed plaintext | 1.855 × 10^12 | 571 + 570 vectors | all found | clean (the forward negative is weak; the reverse role carries it) | null stands | **null** |
-| exhaustive, SM4 | As AES, but with 2 output conventions (no whole-block reversal), 9 key encodings | 1 of 9 key sets done (o0, no match) | 579 + 578 vectors | o0 and o12 controls pass; full runs carry planted plaintexts | | | *running* |
+| exhaustive, AES-128 | All 2^32 keys in 9 key encodings, 8 counter plaintext forms, both directions, 3 output conventions; counter-derived keys with a fixed plaintext | 1.855 × 10^12 (1.846 × 10^12 distinct) | 571 + 570 vectors | all found | clean (the forward negative is weak; the reverse role carries it) | null stands | **null** |
+| exhaustive, SM4 | As AES, but with 2 output conventions (no whole-block reversal), 9 key encodings | 1.237 × 10^12 (1.231 × 10^12 distinct) | 579 + 578 vectors, GB/T 32907 included | 36/36 planted plaintexts in the full runs; 9/9 control windows; 9/9 reviewer plants | clean (forward negative weak, as for AES) | null stands | **null** |
 | seed scan | All 2^32 seeds of 18 library PRNGs (17 registered, plus `std::seed_seq` seeding added before the run), up to 8 extraction rules by output width, plain/complemented/bit-reversed keys and two trailer fragments. Offsets 0..64 at stride 1 and 0..38 at stride 3 (0..34 for word streams); the Python `randrange` stream reaches about 0..26 at stride 1 and is not reached at stride 3 | 4 of 18 generators done | 0 mismatches for all 18 generators: libc, CPython, NumPy, libstdc++, published values; Delphi against documented constants | found for all 4 finished generators | | none | *running* |
 
 The tuple counts add unlike units:
@@ -165,7 +163,7 @@ The receipts are in [receipts/exhaustive/](receipts/exhaustive/).
 
 **AES-128 forward role: complete, null.**
 - All 2^32 keys in 9 key encodings: the counter-sized integer at offsets 0, 4, 8 and 12, repeated, and four hex-ASCII forms.
-- Tested against March groups c0 and c0 + 1, with 8 counter plaintext forms × 2 directions × 3 output conventions: 1,855,425,871,872 exact-form tuples.
+- Tested against March groups c0 and c0 + 1, with 8 counter plaintext forms × 2 directions × 3 output conventions: 1,855,425,871,872 exact-form tuples as enumerated. The nine key sets overlap (hexl and hexu agree when all digits are 0–9, as do hexl2 and hexu2; the zero key is in five sets; 121,072 doubled-hex keys are also r4 keys), so 1,845,820,060,224 are distinct.
 - The same runs exclude two broader cases for those keys:
   - any plaintext with ≤ 7 nonzero bytes;
   - any plaintext of the form fixed nonce ⊕ f(c), where f changes ≤ 7 bytes between c0 and c0 + 1.
@@ -176,11 +174,16 @@ The receipts are in [receipts/exhaustive/](receipts/exhaustive/).
 - AES and SM4, on all 865 March rows and 6 November captures.
 - 0 of 204 flagged; planted 4/4.
 
-**SM4 forward role: running.**
-- The KATs, the o0 and o12 controls and a 2^22 smoke run pass.
-- Key set o0 has finished all 2^32 keys with no match. The other eight are queued at about 35–40 minutes each.
-- SM4 is tested under two output conventions (as-is and word-byte-swapped), not three.
-- It stays "not finished" until every run JSON shows complete=True.
+**SM4 forward role: complete, null.**
+- All 2^32 keys in the same 9 encodings, against the same groups and plaintext forms, under two output conventions (as-is and word-byte-swapped), not three: 1,236,950,581,248 exact-form tuples as enumerated, 1,230,546,706,816 distinct.
+- All 9 runs finished (complete=True, 16–33 minutes each), with no real-target line. The largest zero/FF and consistency counts were 5–6 of 16, at chance.
+- **Positive controls.** Over the full range, each run carries 4 planted plaintexts, and all 36 were found. The exact-form hit path, the deranged negative and the nonce-consistency path are tested in one 2^24-key control window per key set (9/9 pass), not over the full range. The code path does not depend on the range.
+- **Independent review: the null stands.**
+  - The reviewer confirmed the KATs against GB/T 32907-2016, including the 1,000,000-fold vector, and the S-box against an independent source. A 20,000-pair differential test against the `cryptography` library found 0 mismatches.
+  - The binary's SHA-256 in all 9 run files equals the KAT'd binary.
+  - The reviewer planted 9 keys of their own, one per key set, and all were found. Whole-block-reversed plants were missed, as disclosed.
+- The review record is [receipts/exhaustive/sm4_review.json](receipts/exhaustive/sm4_review.json).
+- **Disclosure.** The control files do not record the binary's SHA-256. They are tied to the KAT'd binary by file times and by the unchanged SHA that the interleaved run files record. The AES controls have the same gap.
 
 **Caveat from review.** The forward role's in-run derangement only exercises the final exact comparison, so the reverse role carries the family's true derangement negative.
 
@@ -217,11 +220,14 @@ The remaining 14 generators are running at low priority, at about 1–2 hours ea
 
 ## Null statement
 
-> None of the N = 3,758,936,152,841 enumerated (construction, key, encoding, extraction) tuples reproduces `ks[0..15]`. N per family:
-> - 3gpp: 1,443,130,123,680 distinct tuples;
-> - block: 89,335,115,696;
+> None of the N = 4,995,886,734,089 enumerated (construction, key, encoding, extraction) tuples reproduces `ks[0..15]`. N per family, as each family's report counts it:
+> - 3gpp: 1,443,130,123,680 (distinct; the zero key's duplicate was removed);
+> - block: 89,335,115,696 (enumerated; its 1,770,298 dictionary hypotheses hold about 1.68 M distinct);
 > - stateful: 371,045,041,593;
-> - exhaustive, AES-128: 1,855,425,871,872.
+> - exhaustive, AES-128: 1,855,425,871,872 enumerated, 1,845,820,060,224 distinct;
+> - exhaustive, SM4: 1,236,950,581,248 enumerated, 1,230,546,706,816 distinct.
+>
+> With the exhaustive family's key-set overlaps removed, N is 4,979,877,048,009.
 
 Stage 0 (exploratory) and the 204 reverse-role hypotheses are statistical tests, not counted in N; none flagged.
 
@@ -237,7 +243,7 @@ Stage 0 (exploratory) and the 204 reverse-role hypotheses are statistical tests,
   - modes other than those listed (OFB, CFB, non-zero IVs);
   - SNOW 3G, ZUC, KASUMI and SRTP under integer keys;
   - 128-EEA2 integer keys with BEARER above 1, or with the offset-44 and stride-3 extractions;
-  - SM4 with whole-block-reversed output under integer keys.
+  - SM4 with whole-block-reversed or word-order-reversed output (the final reversal R omitted, with little- or big-endian word I/O) under integer keys.
 - **Generators and seeds:**
   - time seeds at µs or ns resolution, or in KST local time at ms;
   - NumPy `RandomState` legacy seeding with wide seeds;
@@ -245,9 +251,7 @@ Stage 0 (exploratory) and the 204 reverse-role hypotheses are statistical tests,
   - generators other than those listed;
   - per-group variable stream consumption.
 
-Until their runs finish, these are also not covered:
-- the SM4 forward role for the 8 remaining key sets;
-- 14 of the 18 seed-scan generators.
+Until its run finishes, this is also not covered: 14 of the 18 seed-scan generators.
 
 ## Reproduce
 
