@@ -24,7 +24,7 @@ OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / 'work/key-sweep/block/k
 NUMSWEEP = ROOT / 'work/key-sweep/block/numsweep'
 
 SOURCES = {
-    'fips197-2001.txt': 'FIPS PUB 197 (2001) Appendix C, https://csrc.nist.gov/files/pubs/fips/197/final/docs/fips-197.pdf',
+    'fips197-2001.pdf': 'FIPS PUB 197 (2001) Appendix C, https://csrc.nist.gov/files/pubs/fips/197/final/docs/fips-197.pdf',
     'draft-ribose-cfrg-sm4.txt': 'GB/T 32907-2016 Appendix A examples as reproduced in draft-ribose-cfrg-sm4-10, https://www.ietf.org/archive/id/draft-ribose-cfrg-sm4-10.txt',
     'rfc4269.txt': 'RFC 4269 Appendix B (SEED), https://www.rfc-editor.org/rfc/rfc4269.txt',
     'rfc3713.txt': 'RFC 3713 Appendix A (Camellia), https://www.rfc-editor.org/rfc/rfc3713.txt',
@@ -126,8 +126,8 @@ def kat_block():
             ('000102030405060708090a0b0c0d0e0f1011121314151617', '00112233445566778899aabbccddeeff', 'dda97ca4864cdfe06eaf70a0ec0d7191'),
             ('000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f', '00112233445566778899aabbccddeeff', '8ea2b7ca516745bfeafc49904b496089')]
     for (k, p, c), name in zip(fips, ('AES-128', 'AES-192', 'AES-256')):
-        ok, s = block_vectors(C[name], [(k, p, c)], SOURCES['fips197-2001.txt'], 'fips197-2001.txt')
-        record(name, ok, 1, SOURCES['fips197-2001.txt'], s)
+        ok, s = block_vectors(C[name], [(k, p, c)], SOURCES['fips197-2001.pdf'], 'fips197-2001.pdf')
+        record(name, ok, 1, SOURCES['fips197-2001.pdf'], s)
     bv = botan('botan_aes.vec')
     for sec, name in (('AES-128', 'AES-128'), ('AES-192', 'AES-192'), ('AES-256', 'AES-256')):
         vecs = [(v['Key'], v['In'], v['Out']) for v in bv[sec]]
@@ -289,7 +289,7 @@ def kat_numsweep():
             kk, pp = rng.bytes(16).hex(), rng.bytes(16).hex()
             ee, dd = subprocess.run([str(NUMSWEEP), 'kat', algo, kk, pp], capture_output=True, text=True).stdout.split()
             ok &= ee == lib.ecb(H(kk), H(pp)).hex() and dd == lib.ecb(H(kk), H(pp), dec=True).hex()
-        src = SOURCES['fips197-2001.txt'] if algo == 'aes' else SOURCES['draft-ribose-cfrg-sm4.txt']
+        src = SOURCES['fips197-2001.pdf'] if algo == 'aes' else SOURCES['draft-ribose-cfrg-sm4.txt']
         record(name, ok, 51, src + ' (+50 random cross-checks vs KAT-verified library)', [dict(key=k, pt=p, ct=c, ok=ok)])
 
 
