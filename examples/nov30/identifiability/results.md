@@ -98,10 +98,10 @@ Strict rank 1 (ties never count) for all 27 hidden bytes of a group, and for all
 | prior | 0 / 0 / 0 | 0 / 0 / 0 | 1 (5) |
 | diag | 0 / 0 / 0 (upper bracket 0.53 / 0.59 / 0.34) | 0 / 0 / 0 (upper bracket 0.60 / 0.59 / 0.39) | 0 (18) |
 | acoustic | 0 / 0 / 0 | 0 / 0 / 0 | 6 (22) |
-| combined | 0 / 0 / 0 | 0 / 0 / 0 | COMBINED_MEDIAN |
+| combined | 0 / 0 / 0 | 0 / 0 / 0 | 7 (23) |
 | params | 0 / 0 / 0 | 0 / 0 / 0 | 8 (13) |
 
-The best group reaches 22–24 of 27 hidden bytes with the acoustic or combined score, but no group reaches 27. Params never gets more than 13 in a group: it is strong on early bytes and weak on late ones (its top-1 at L1, over all scored roles, is 0.58–0.84 for j0–j3 and 0.02–0.18 for j4–j10).
+The best group reaches 22–23 of 27 hidden bytes with the acoustic or combined score, but no group reaches 27. Params never gets more than 13 in a group: it is strong on early bytes and weak on late ones (its top-1 at L1, over all scored roles, is 0.58–0.84 for j0–j3 and 0.02–0.18 for j4–j10).
 
 ## Decision
 
@@ -113,7 +113,7 @@ The best group reaches 22–24 of 27 hidden bytes with the acoustic or combined 
 **Resolution.** `diag` is the only score whose bracket ends differ, and its float32 values can be recovered exactly:
 - **Exact inversion.** Each of the 28 mode bytes in the run has at most 40 possible per-frame float32 values, and no two of them share a float16 value. So each stored value identifies its float32 value. `resolve_diag.py` rebuilds every item's float32 scores this way and sums them as `oracle.py` did.
 - **Check against the run's own figures.** The rebuilt scores reproduce `summary.json`'s float32 `diag` top-1 in all 198 cells, which `analyze.py`'s float16 recount missed in 16.
-- **Independent check by re-decoding.** `resolve_l0.py` re-decoded the RESOLVE_L0_ITEMS hidden-byte L0 items of the 22 joint groups from the streams. RESOLVE_L0_CHECK
+- **Independent check by re-decoding.** `resolve_l0.py` re-decoded the 594 hidden-byte L0 items of the 22 joint groups from the streams. All 594 reproduce the stored run bit for bit (float16 components and ESR). The inverted `diag` agrees with the re-decoded float32 `diag` on strict rank 1 and on ties at the top in all 594. The re-decoded float32 all-27 is 0 of 22 for `flags`, `prior`, `diag`, `acoustic` and `combined`.
 - **Result.** `diag`'s exact all-27 is 0 of 22 at every level, and its all-11 is 0 at every level. The lower bracket was exact.
 
 **Registered rules on the resolved figures** (`decide.py`):
