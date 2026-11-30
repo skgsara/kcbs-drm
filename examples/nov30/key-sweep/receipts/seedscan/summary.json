@@ -303,7 +303,19 @@
   },
   {
    "generator": "mt19937_genrand",
-   "status": "not run"
+   "returncode": 0,
+   "ran_full_range": true,
+   "seconds": 4040.2,
+   "planted": {
+    "seed": 3113903375,
+    "extraction": "py_randrange",
+    "offset": 0,
+    "hex": "c744570be7e1508726518b900df82106"
+   },
+   "planted_found": true,
+   "real_prefix_candidates": 6643,
+   "longest_real_match": 5,
+   "full_real_matches": []
   },
   {
    "generator": "mt19937_python",
@@ -314,7 +326,7 @@
    "status": "not run"
   }
  ],
- "generators_run": 15,
+ "generators_run": 16,
  "complete": false,
  "verdict": "incomplete",
  "controls_all_pass": true
