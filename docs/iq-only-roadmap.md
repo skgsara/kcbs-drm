@@ -120,7 +120,7 @@ Today's receiver, which conceals all hidden roles, is worse: eSTOI 0.32 and 62�
    - **Why there:** A2 says the information is there. The same scores reach 0.6–0.8 per byte when the later bytes are known.
    - **Output per role:** commit, fill or conceal, from calibrated confidence.
    - **Development result (evening of November 30).** A new score was tested on syn-dev role 1 at L2: continuity, against the text-known role 0, on the spectral lines that the bytes before the target already fix. It ranks the true byte first for j5–j8 in 0.78 / 0.87 / 0.82 / 0.68 of items. A2's best L2 scores reached 0.04 / 0.02 / 0.10 / 0.31, on different items.
-     - A blind sequential beam got all four bytes right in 70 of 100 role-1 cases.
+     - The verifier's exploratory blind sequential beam (width 5, no gate) got all four bytes right in 70 of 100 syn-dev role-1 cases.
      - The TCX20 arithmetic coder's exact termination gives a joint j4–j8 constraint on frames without ctx-HM. It is weak for j9 and gives nothing for j10.
      - Next: a role-1 pipeline with a measured false-accept rate (A3.1-T), then roles 2–3 with a recovered reference. [Plan](handoff-review-2026-11-30.md#next-steps)
 3. **Gate and A4.** Register and freeze each step before it sees held-out data. Neither step touches sealed data until it beats the no-recovery baseline on synthetic dev data. The perceptual claim is then scored once on the still-sealed syn-test set, which has exact truth for the hidden bytes (A4). A prospective recording has no labels for the hidden bytes, so it can only test a method against reference audio where some exists.
@@ -128,9 +128,9 @@ Today's receiver, which conceals all hidden roles, is worse: eSTOI 0.32 and 62�
 **A3.H · HQ whole-role recovery (added later on November 30).** A group member's pipeline scores pre-normalisation TCQ pulses by cross-role continuity and recovers whole HQ roles jointly. On its one demonstrated group, an exact encoder-consistency gate and a same-role continuity statistic, which it never selected on, both support the claimed key. All but 3 fine-gain bits are locally unique. It reaches 1.2% of groups with GSC frames and 26% in the pure-HQ extension. It needs its own registration, a measured false-accept rate, and held-out data. The same two evidence types, prefix-determined coefficients and encoder canonicality, are A3.1's hypothesis for TCX20. [Review and plan](handoff-review-2026-11-30.md).
 
 *Status after the first development studies (evening of November 30).*
-- **The blind pure-HQ pipeline does not work as specified.** Its byte-wise Stage 2 lost the truth in 9 of 9 roles: the bands that carry continuity are decoded last. Stage 2 must be replaced before a freeze.
-- **The final selection rule made no wrong accept while the truth's prefix was in the pool.** It selects on cross-role continuity and accepts only if same-role continuity agrees. Its rule still needs an absolute floor.
-- **In A1's harness, exact HQ commits cut music equivalent erasure** by 5–10 points in HQ-sparse sources and by 39 points in one HQ-heavy source. Filling the 3 fine-gain bits costs a few percent of that gain.
+- **The blind pure-HQ pipeline does not work as specified.** Its byte-wise Stage 2 lost the truth in all 9 roles that reached it with an oracle previous role. Without that oracle (role 1), it put the truth in its top 2 in only 2 of 9. The bands that carry continuity are decoded last. Stage 2 must be replaced before a freeze.
+- **The final selection rule made no wrong accept while the truth's prefix was in the pool** (0 of 26 synthetic cases with competition, oracle front end). It selects on cross-role continuity and accepts only if same-role continuity agrees. It still needs an absolute floor.
+- **In A1's harness, exact HQ commits cut music equivalent erasure.** The commits are an oracle, with no false accepts priced, compared against the same all-conceal policy without them. The cut is 5–10 points in HQ-sparse sources and 39 points in one HQ-heavy source. Filling the 3 fine-gain bits costs a few percent of that gain.
 
 **B · Text-key coverage (start week 2).** Without `ks[0..15]` a group loses role 0 too, so coverage multiplies every gain above. The aim is to close the gap between about 30% live and about 80% in archives. The means:
 - a CRC-constrained record search with a language model;

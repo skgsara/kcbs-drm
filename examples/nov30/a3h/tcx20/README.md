@@ -1,6 +1,12 @@
 # TCX20 kill test (plan step 4, A3.1 revised)
 
-> **Verified 2026-11-30, verdict: partly.** Corrections are in [`verify/report.md`](verify/report.md) and [`verify/README.md`](verify/README.md). "All 256 j10 values give identical |x|" holds on the enumerated syn-dev cases only: j10 changes |x| through escape LSBs in 47% of DEV broadcast frames. The gate's rejection without ctx-HM is lower on DEV broadcast (pass 0.04–0.09) than the pooled figure. The like-for-like comparison with A2 is the role-1 column, because roles 2–3 here get a true reference.
+> **Verified 2026-11-30, verdict: partly.** Corrections are in [`verify/report.md`](verify/report.md) and [`verify/README.md`](verify/README.md).
+>
+> - "All 256 j10 values give identical \|x\|" holds on the enumerated syn-dev cases only. j10 changes \|x\| through escape LSBs in 47% of DEV broadcast frames.
+> - The gate's rejection without ctx-HM is lower on DEV broadcast (pass 0.04–0.09) than the pooled figure, and the pass rates are single-error rates with all other bytes true.
+> - The like-for-like comparison with A2 is the role-1 column, because roles 2–3 here get a true reference.
+> - "Truth first in 9/10" in the joint (j8, j9) search counts 7 cases with no competitor. Among the cases that had one, it is 2 of 3.
+> - To rebuild the probe from a fresh checkout, first run `probe/tools/apply_hooks.py`. The patched `src/dec_prm.c` and `src/ACcontextMapping_dec.c` are not in git, and `build.py` only checks them.
 
 Study directory `work/a3h/tcx20/` (untracked; nothing committed, no tracked file edited). Date 2026-11-30, repo HEAD `75d6fe1`. Every number below comes from a JSON file in `results/`.
 

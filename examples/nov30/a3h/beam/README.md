@@ -1,6 +1,13 @@
 # A3.H: blind pure-HQ pipeline on labelled synthetic roles (plan step 2)
 
-> **Verified 2026-11-30, verdict: partly.** Corrections are in [`verify/report.md`](verify/report.md). The smaller-beam "exact sub-simulation" rows (P1 = 1, P1 = 16) are not exact: real P1 = 1 reruns disagree in 4/4 roles, and the truth still never survives Stage 2. Condition A uses an oracle previous role, so "blind" in the headline means blind only in the hidden role. The 0 wrong accepts in 24 decisions is not a false-accept rate: only 8 decisions could have made one. The 9-or-more-LR-frames split was chosen after the fact (Fisher p of about 0.07).
+> **Verified 2026-11-30, verdict: partly.** Corrections are in [`verify/report.md`](verify/report.md).
+>
+> - The smaller-beam "exact sub-simulation" rows (P1 = 1, P1 = 16) are not exact. Real P1 = 1 reruns disagree with them in 4/4 condition-A roles, and in those reruns the truth still never survives to j7.
+> - Condition A uses an oracle previous role, so "blind" in the headline means blind only in the hidden role.
+> - The 0 wrong accepts in 24 decisions is not a false-accept rate. 7 decisions could not accept anything. Only 8 had a non-empty pool without the truth, and in those a rule with no truth signal would expect 0.3 wrong accepts (P(0) about 0.72). The 4 condition-A null runs left no gate survivor, so they tested the gate, not the accept rule.
+> - The random-pick baseline is 1/39 to 1/3,655 in pools that held the truth and a competitor. The 1/16 pool (case 234, blind) did not hold the truth.
+> - "The best siblings beat the truth by 0.003–0.013 in cosine" has no receipt: `tune_stage2.json` stores sibling ranks only.
+> - The 9-or-more-LR-frames split was chosen after the fact (Fisher p of about 0.07).
 
 Study directory: `work/a3h/beam/` (untracked; nothing committed, no tracked file edited). Date 2026-11-30, repo HEAD
 `75d6fe1e`. Every number below comes from a JSON file in `results/`. `results/summary.json` collects them

@@ -1,6 +1,11 @@
 # A3.H value study: what HQ-role recovery buys in A1's steady-state harness
 
-> **Verified 2026-11-30, verdict: partly.** Corrections are in [`verify/report.md`](verify/report.md). The baseline called "A1 no-recovery policy" here is A1's role-1 donor fill, which A1 found worse than concealment for music. With concealment on both sides the gain is 5.2–9.5 and 38.9 points (CI above 0 in 5/5). The fine-gain cost uses the pulse-identical class only; a wrong value from the full gate-passing class costs 0.16–0.37 points (1–4% of the gain), and under whole-role output the fill costs 3–8% and a random j10 7.7–14.4% of the whole-role gain.
+> **Verified 2026-11-30, verdict: partly.** Corrections are in [`verify/report.md`](verify/report.md).
+>
+> - The baseline called "A1 no-recovery policy" here is A1's role-1 donor fill, which A1 found worse than concealment for music. With concealment on both sides the gain is 5.2–9.5 and 38.9 points (CI above 0 in 5/5). Against today's all-conceal receiver with donor fill kept, only 3/5 CIs exclude zero.
+> - The fine-gain cost here uses the pulse-identical class only. A wrong value from the full gate-passing class, about 6 times larger, costs 0.16–0.37 points (1–4% of the gain).
+> - Under whole-role output, the pulse-identical fill costs 3–8% of the whole-role gain, and a random j10 on all 15 frames 7.7–14.4%. "At most 1.2 points" holds for HQ frames only.
+> - The 25% line is passed only in nov27 with whole-role output, as an LSD point estimate (21.2%, CI 11.2–33.4; ESR-equivalent 38.7%). Frame-level HQ commits stay above it (29.2%).
 
 **Status: a development measurement under A1's steady-state harness. It is not a registered A1 re-run.** It is plan step 3 of [docs/handoff-review-2026-11-30.md](../../../../docs/handoff-review-2026-11-30.md). Date 2026-11-30, repo HEAD `75d6fe1`. Directory: `work/a3h/a1-value/` (untracked; no tracked file edited, nothing committed).
 

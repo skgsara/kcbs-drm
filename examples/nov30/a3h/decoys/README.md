@@ -1,6 +1,12 @@
 # A3.H decoys: Stage 4 on wrong prefixes
 
-> **Verified 2026-11-30, verdict: partly.** Two of this README's figures are corrected in [`verify/report.md`](verify/report.md). The survivor that beats the truth on both statistics has self 0.734, not 0.785. "30 of 32" is the truth's prev rank among the pooled gate survivors, not among all candidates (29 of 32 with the extension pools). The 0/25 truth-absent figure is on a different case set (1/26 on the same cases), and "the gate gives no protection against wrong prefixes" is too strong.
+> **Verified 2026-11-30, verdict: partly.** Corrections are in [`verify/report.md`](verify/report.md).
+>
+> - The survivor that beats the truth on both statistics (case 69) has self 0.734, not 0.785. The 0.785 belongs to a different survivor of the same decoy.
+> - The 0 false accepts with the truth in the pool are informative in 26 cases (12 correct, 14 abstain; 95% upper bound about 11%), not 31. In 5 more cases only the truth survived the gate.
+> - The build summary's headline (not this README) said continuity "ranked the truth first among all candidates in 30 of 32" cases. That is prev rank among the pooled gate survivors only: 29 of 32 with the extension pools. The Stage-3 "30 of 32" below is a different figure and stands.
+> - The truth-absent 0/25 for the full extended pool is on a different case set; on the same 26 cases it is 1/26. "The gate gives no protection against wrong prefixes" is too strong: at 11–15 LR frames it removed 29 of 35 Stage-3 decoy prefixes outright.
+> - The TEST-capture read list undercounts. `real_decoys.py` also SHA-256-hashed both nov26-0500 files, so each was read three times (two parses, one hash), not twice.
 
 Study directory: `work/a3h/decoys/` (untracked scratch). Date: 2026-11-30, repo HEAD `75d6fe1`. Nothing was committed
 and no tracked file was edited. The tools in `work/handoff-check/` were imported read-only. Every number below

@@ -8,7 +8,7 @@
 The next work is in the [revised roadmap](iq-only-roadmap.md): A3.0 (confidence-gated partial decode) and B (text-key coverage). One background job is unfinished: the key sweep's seed scan.
 
 *Added later on November 30.* A group member's handoff claims a full blind key for one HQ music group. Our [review](handoff-review-2026-11-30.md) supports it, as locally unique, with evidence it did not use (all but 3 fine-gain bits), and adds A3.H, registered HQ whole-role recovery, to the plan. Four development studies that evening ([results](handoff-review-2026-11-30.md#results-of-plan-steps-24), receipts in [examples/nov30/a3h](../examples/nov30/a3h/README.md)) found three things:
-- TCX20 j5–j8 are identifiable from continuity on prefix-determined lines;
+- on synthetic music, TCX20 role-1 j5–j8 are identifiable from continuity on prefix-determined lines;
 - the blind pure-HQ pipeline fails at its Stage 2;
 - exact HQ commits are worth having in HQ-heavy music.
 
