@@ -14,7 +14,7 @@
   - Stage 0 and the seed scan have not been reviewed.
 
 **Two long scans are still running and are reported as partial:**
-- the 2^32 seed scan over 18 library generators, with 2 complete at the time of writing;
+- the 2^32 seed scan over 18 library generators, with 4 complete at the time of writing;
 - the SM4 half of the exhaustive 32-bit-key family, with 1 of 9 key sets complete.
 
 The run followed [protocol.md](protocol.md). Stage 0 ran before the protocol was committed, so it is exploratory.
@@ -27,6 +27,7 @@ The run followed [protocol.md](protocol.md). Stage 0 ran before the protocol was
 - The dictionary and stateful screens used the 865 March 16 idle keys, which have exact labels.
 - The integer-key and numeric-key screens used one or two March groups (see each section). A true key must reproduce every group, so one group suffices for a null.
 - November keys are confirm-only, and no family had a candidate to confirm.
+- As registered, the corpus includes keys from the benchmark TEST captures and from the transfer split (the March dumps). The sweep reads keys, counters, trailers and text tails, never audio frames. A hit would have ended those sets' use as held-out data for mask methods; with no hit, their status is unchanged.
 
 **Exceptions.**
 - Stage 0 (exploratory) ran on the whole 4,406-row corpus, which is mostly November.
@@ -41,7 +42,7 @@ The run followed [protocol.md](protocol.md). Stage 0 ran before the protocol was
 | stateful | MT19937 and MT19937-64 continuous streams (GF(2) solve), 48-bit LCG state recovery, time seeds wider than 32 bits | 3.7 × 10^11 | 16, all pass (several against the installed library only) | all found; reviewer's own plants found | one flag in 11 LCG derangements (see below) | null stands | **null** |
 | exhaustive, AES-128 | All 2^32 keys in 9 key encodings, 8 counter plaintext forms, both directions, 3 output conventions; counter-derived keys with a fixed plaintext | 1.855 × 10^12 | 571 + 570 vectors | all found | clean (the forward negative is weak; the reverse role carries it) | null stands | **null** |
 | exhaustive, SM4 | As AES, but with 2 output conventions (no whole-block reversal), 9 key encodings | 1 of 9 key sets done (o0, no match) | 579 + 578 vectors | o0 and o12 controls pass; full runs carry planted plaintexts | | | *running* |
-| seed scan | All 2^32 seeds of 18 library PRNGs (17 registered, plus `std::seed_seq` seeding added before the run), up to 8 extraction rules by output width, plain/complemented/bit-reversed keys and two trailer fragments. Offsets 0..64 at stride 1 and 0..38 at stride 3 (0..34 for word streams); the Python `randrange` stream reaches about 0..26 at stride 1 and is not reached at stride 3 | 2 of 18 generators done | 0 mismatches for all 18 generators: libc, CPython, NumPy, libstdc++, published values; Delphi against documented constants | found for both finished generators | | none | *running* |
+| seed scan | All 2^32 seeds of 18 library PRNGs (17 registered, plus `std::seed_seq` seeding added before the run), up to 8 extraction rules by output width, plain/complemented/bit-reversed keys and two trailer fragments. Offsets 0..64 at stride 1 and 0..38 at stride 3 (0..34 for word streams); the Python `randrange` stream reaches about 0..26 at stride 1 and is not reached at stride 3 | 4 of 18 generators done | 0 mismatches for all 18 generators: libc, CPython, NumPy, libstdc++, published values; Delphi against documented constants | found for all 4 finished generators | | none | *running* |
 
 The tuple counts add unlike units:
 - Dictionary hypotheses are scored on all 865 groups with near-miss statistics.
@@ -205,14 +206,14 @@ The protocol registered 17 generators; `std::mt19937` with `std::seed_seq` was a
 - xoshiro256** and xorshift128 are checked against Python cores, which were themselves confirmed on published vectors: state [1, 2, 3, 4] for xoshiro256**, and Marsaglia's default state for xor128.
 - Delphi is checked against its documented constants.
 
-**Finished so far: `msvc_rand` and `ansi_rand`.**
-- Both found their planted key at the planted seed, extraction and offset.
-- The longest real-target match was 4 bytes.
+**Finished so far (as of 08:41 UTC): `msvc_rand`, `ansi_rand`, `borland_rand` and `delphi_random`.**
+- All four found their planted key at the planted seed, extraction and offset.
+- None reproduces a real target. The longest real-target match is 4 bytes, and 5 for Delphi; all 16 are needed. Matches of 5 bytes are expected by chance at this scale (about 2^32 seeds × up to 8 extractions × about 100 offsets × 9 targets, each matching 5 given bytes with probability 2^-40).
 - Each plant is found many times. This is expected for a 2^32-modulus LCG that outputs state bits 16..30:
   - `msvc_rand` (plant: low byte, stride 1) is found 16,640 times. The low output byte depends only on the low 24 seed bits, so 256 seeds match at each of the 65 offsets.
   - `ansi_rand` (plant: top byte, stride 3) is found 78 times. The top output byte depends on 31 seed bits, so 2 seeds match at each of the 39 stride-3 offsets (0..38).
 
-The remaining 16 generators are running at low priority. This section will be updated with the summary from `python run_seedscan.py summary work/key-sweep/scan-out`.
+The remaining 14 generators are running at low priority, at about 1–2 hours each. This section will be updated with the summary from `python run_seedscan.py summary work/key-sweep/scan-out`.
 
 ## Null statement
 
@@ -246,7 +247,7 @@ Stage 0 (exploratory) and the 204 reverse-role hypotheses are statistical tests,
 
 Until their runs finish, these are also not covered:
 - the SM4 forward role for the 8 remaining key sets;
-- 16 of the 18 seed-scan generators.
+- 14 of the 18 seed-scan generators.
 
 ## Reproduce
 

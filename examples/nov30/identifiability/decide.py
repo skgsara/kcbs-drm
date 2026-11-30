@@ -4,8 +4,9 @@
 
 analyze.py brackets every joint figure (lower: certainly strict in float32; upper: possibly strict). Where the two
 ends agree the figure is exact. Where they differ, the exact float32 value comes from resolve_diag.py (diag is the
-only score whose per-frame values can be inverted from float16; it is also the only score whose ends differ, which
-this script checks). The rules, controls and best-score choice are those of analyze.py and protocol.md.
+only score whose per-frame values can be inverted from float16; it is also the only score whose all-27 and
+all-11 ends differ, which this script checks). Per-group counts are not used by the rules. The rules, controls
+and best-score choice are those of analyze.py and protocol.md.
 """
 import json
 import sys

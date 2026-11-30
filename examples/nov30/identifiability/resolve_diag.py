@@ -121,7 +121,8 @@ def main():
     hidden = set(HIDDEN)
     hid_top1 = {cond: weighted_block([r for r in rows if r['cond'] == cond and (r['role'], r['j']) in hidden],
                                      lambda r: r['top1']) for cond in ('L0', 'L1', 'L2')}
-    out = dict(mode_bytes=len(luts), values_not_in_table=missing, cells=len(cells), cell_top1_mismatches=cell_bad,
+    out = dict(mode_bytes=len(luts), possible_values_per_mode={str(k): len(v) for k, v in luts.items()},
+               max_possible_values_per_mode=max(len(v) for v in luts.values()), values_not_in_table=missing, cells=len(cells), cell_top1_mismatches=cell_bad,
                check_vs_resolve_l0=check, hidden_27_top1=hid_top1, joint=joint)
     Path(a.out).write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
