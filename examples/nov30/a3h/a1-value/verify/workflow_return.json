@@ -1,0 +1,156 @@
+{
+ "build_summary": {
+  "study": "A3.H value study (plan step 3): what HQ-role recovery buys in listening terms, measured with A1's steady-state harness. This is a development measurement, not a registered A1 re-run.",
+  "completed": true,
+  "decision": "HQ recovery is worth building into the receiver, on two conditions. First, A3.H's false-accept rate must be near zero; this study prices exact commits only, not wrong-prefix or wrong j8/j9 commits. Second, the commits should be paired with concealment, not donor fill, for the remaining music frames. Exact HQ bytes improve equivalent erasure in every music source, and the gain grows with the HQ share: about 40 points in HQ-heavy material and about 3-10 points in HQ-sparse music. The fine-gain bits can be filled rather than resolved. A wrong gate-passing fill costs 1.0-2.1% of the HQ gain, and even a fully random j10 byte costs at most 1.2 points. HQ recovery alone does not reach A1's 25% line except in HQ-heavy material with whole-role output (nov27: 21.2%), so it is one component of the music answer alongside TCX20.",
+  "headline": "Exact HQ bytes cut music equivalent erasure (LSD below 8 kHz) by 4.4-8.7 points in four sources where 9-18% of hidden-role frames are HQ, and by 39.6 points in nov27-programme, where 56% are (68.9% to 29.2%). The paired 95% CI excludes zero in 5 of 5 sources, which works out to about 5-7 points per 10 points of HQ share. Filling the unresolvable fine-gain bits with a wrong gate-passing value costs 0.05-0.40 points (median 0.09), which is 1-2% of the gain.",
+  "key_numbers": [
+   {
+    "name": "HQ gain: no-recovery (A1 r1_donor) minus hq_exact, equivalent-erasure points, LSD below 8 kHz, 95% CI",
+    "value": "brahms 8.7 [4.4,14.3]; fishin 4.4 [3.3,5.7]; vibeace 6.9 [5.3,9.0]; nov27 39.6 [29.9,49.1]; seashore 6.3 [4.9,7.8]; median 6.9; CI above 0 in 5/5 sources",
+    "control_or_baseline": "A1 no-recovery policy (role 1 donor, roles 2-3 concealed): 61.7-71.5%, median 68.3%"
+   },
+   {
+    "name": "hq_exact equivalent erasure",
+    "value": "59.6 / 59.4 / 54.8 / 29.2 / 65.2% (median 59.4%)",
+    "control_or_baseline": "today's receiver (all hidden roles concealed): 63.2-65.6%, median 64.3%; all_exact 0% (bit-identical in 5/5 sources)"
+   },
+   {
+    "name": "Fine-gain cost: hq_fg_wrong minus hq_exact (free bits of mask[r,10] wrong, inside the canonical class)",
+    "value": "0.18 [0.08,0.32] / 0.05 [0.03,0.09] / 0.09 [0.06,0.13] / 0.40 [0.20,0.61] / 0.08 [0.06,0.11]; median 0.09; 1.0-2.1% of the HQ gain",
+    "control_or_baseline": "paired against hq_exact; the wrong values were verified to keep pulses identical and pass canonical termination in 10,030/10,030 modified LR frames"
+   },
+   {
+    "name": "Fine-gain cost on a clean background (all other hidden bytes exact)",
+    "value": "0.21-0.93 points (median 0.68); whole-stream ESR -37 to -46 dB",
+    "control_or_baseline": "all_exact = 0% (bit-identical to the clean decode)"
+   },
+   {
+    "name": "Worst case: whole j10 random on HQ frames, minus hq_exact",
+    "value": "0.22-1.20 points (median 0.36); on a clean background 0.38-1.22 (median 0.82)",
+    "control_or_baseline": "hq_exact; a random j10 passes the gate on 2,659/14,560 frames (18.3%)"
+   },
+   {
+    "name": "Fallback fill, low 3 bits random, minus hq_exact",
+    "value": "0.08-0.62 points (median 0.10)",
+    "control_or_baseline": "hq_exact"
+   },
+   {
+    "name": "HQ share of hidden-role frames in these sources",
+    "value": "17.7 / 9.3 / 13.6 / 56.3 / 11.1%; pooled 2,189/14,130 = 15.5%",
+    "control_or_baseline": "broadcast census: HQ F8-FB = 22.5% of frames pooled, 0.3-80.7% per session; Track-A K5 eligibility 26.1% of groups pooled (0-87% per session) vs 35/314 = 11.1% here"
+   },
+   {
+    "name": "HQ gain per 10 points of HQ share",
+    "value": "4.9 / 4.75 / 5.1 / 7.05 / 5.6 points",
+    "control_or_baseline": "descriptive ratio; the scale is nonlinear"
+   },
+   {
+    "name": "A3.H scope, whole roles with at least 5 F8 frames exact (hq_role_k5), gain over no-recovery",
+    "value": "9.8 / 3.1 / 6.0 / 47.7 / 5.1 points (nov27 reaches 21.2%)",
+    "control_or_baseline": "HQ frames only in the same roles (hq_exact_k5): 6.8 / 1.0 / 2.3 / 31.2 / 2.2; whole-role bonus 2.0-16.5, CI above 0 in 5/5"
+   },
+   {
+    "name": "Donor fill vs concealment around the HQ commits (hq_exact minus hq_exact_conceal)",
+    "value": "+4.9 / +1.4 / -0.9 / +2.8 / +6.7 points; donor fill worse in 4/5 sources",
+    "control_or_baseline": "hq_exact_conceal (HQ frames exact, all other hidden frames erased)"
+   },
+   {
+    "name": "Harness reproduction control",
+    "value": "115/115 of A1's steady.json rows (conceal, r1_donor, calibration) reproduced exactly (max abs diff 0.0); calibration monotone in 5/5 sources on all metrics",
+    "control_or_baseline": "A1 steady.json"
+   }
+  ],
+  "method_summary": "The study imports A1's steady.py unmodified. Its strategy_frames supplies the baselines and the erasure calibration with A1's own seeds, and its decode and metrics are used as is.\n- **Decoding:** whole streams are decoded from reset with stock EVS_dec -q 32, in A1's receiver knowledge state (role 0 exact, role 1 j0-j4 exact, role 3 j10 clear).\n- **Data:** A1's five syn-dev music sources, 314 groups and 377 s in all.\n- **HQ frames:** hidden-role frames on the LR-MDCT path, from the probe's kind 1 (term_probe LIGHT chain over the clean stream). This set equals clear mode byte F8-FB in 5/5 sources.\n- **Fine-gain free bits:** the bits of mask[r,10] at frame positions at or after the largest TCQ block end among the role's LR frames in the group.\n- **Wrong values:** 10 seeded draws per random condition. The fine-gain values are nonzero XORs on the free bits, probe-verified to keep pulses identical and pass canonical termination.\n- **Conditions:** conceal, r1_donor, hq_exact, hq_fg_wrong, hq_j10_random and all_exact. Secondary: hq_fg_low3, hq_exact_conceal, hq_exact_k5, hq_role_k5, hq_role_k5_fg, plus clean-background fine-gain and j10 variants.\n- **Metric:** A1's equivalent i.i.d. erasure mapping on LSD below 8 kHz (primary), with LSD above 8 kHz and ESR as secondary.\n- **Intervals:** a 95% bootstrap that jointly resamples 1.2 s blocks, draws and calibration seeds. Differences are paired. Pooled figures are the median over sources plus a hierarchical bootstrap of the mean.\n- **Compute:** 685 decodes with 2 workers, about 8 minutes in all.",
+  "oracle_conditions": "These inputs use truth a blind receiver would not have:\n- **Committed bytes:** the HQ conditions use true bytes on the committed frames (A3.H assumed exact, zero false accepts). ORACLE.\n- **Fully exact conditions:** clean_bg_* and all_exact use every hidden byte true. ORACLE.\n- **Fine-gain free bits:** read from the true TCQ block ends. ORACLE, but available to a receiver that already has the rest of the role exact.\n- **Wrong values:** truth only ensures each wrong value differs from the true one (nonzero XOR). The fine-gain verification decodes in the true context.\n- **Reference:** every metric is measured against the clean decode, as in A1.\n\nThese inputs are available to a blind receiver:\n- HQ frame selection (clear mode byte F8-FB);\n- K5 eligibility (count of clear F8 mode bytes);\n- donor fill (the role-0 plaintext is known);\n- concealment.",
+  "test_capture_reads": "None. No TEST capture, DEV capture or contrib dump was read. No sealed task file, syn-test source or transfer data was opened, and scripts/build_mask_benchmark.py was not run. The only data read were the five syn-dev eval music npz files in work/phase1/streams/eval and their receipt, A1's steady.py and steady.json, and the census summary numbers.",
+  "skipped_or_limits": [
+   "Only five synthetic stock-encoder music streams were used (A1's set). Four are HQ-sparse (9-18%); only nov27 resembles the HQ-heavy broadcast sessions. Five sources are too few for a population interval: the per-source CIs cover content, draw and calibration-seed variation only.",
+   "The equivalent-erasure scale is coarse where most conditions sit. In four sources they fall at 55-72%, where A1's calibration has only the 50% and 75% levels. The clean-background sensitivity conditions were added to price the fine-gain cost where the scale is fine.",
+   "ESR is above 75% (saturated) for every hidden-role condition except nov27's HQ conditions, so it cannot rank them.",
+   "Frame-level hq_exact commits every HQ frame, which is an upper bound for frame-level commits; A3.H needs several HQ frames per role. The K5 variants model A3.H's scope using the census rule.",
+   "A3.H false accepts (wrong prefix, wrong j8/j9 that pass the gate) were not priced. Only exact commits and j10 errors were. A1's impulse map shows wrong early HQ bytes are worse than concealment.",
+   "The task text says the free bits lie after the role's 'smallest' TCQ block end. I used the largest block end: bits between the two change the pulses of some frame, so the evidence can resolve them. This rule reproduces the real group's j10 classes.",
+   "There was no listening test, and eSTOI was not used for music. The results are not reweighted to the census beyond per-source HQ shares and the per-10-point ratio.",
+   "Nothing was dropped for compute: 685 decodes, about 8 minutes."
+  ],
+  "readme_path": "/home/user/kcbs-drm/work/a3h/a1-value/README.md",
+  "recommendations": [
+   "Build HQ commits into the receiver, gated on A3.H's measured false-accept rate. Before relying on them, price wrong-prefix and wrong-j8/j9 gate-passing commits in this same harness.",
+   "Fill the fine-gain bits; do not resolve them. A3.H should report them as unresolved and fill them with any gate-passing value. For HQ frames, j10 as a whole is a low-value byte (at most 1.2 points even when fully random).",
+   "Output whole roles: decode all 15 frames of a recovered role, TCX frames included. That adds 2.0-16.5 points over HQ frames alone.",
+   "Replace A1's role-1 donor fill with concealment for TCX and HQ music role frames (a mode-aware policy, keeping donor or guessed late bytes for ACELP). Donor fill around the HQ commits was worse in 4 of 5 sources, by 1.4-6.7 points.",
+   "For a registered version: use held-out, HQ-heavier music sources that resemble the broadcast; add calibration levels at 55-70% erasure; include the A3.H false-accept conditions.",
+   "Treat HQ recovery as one component of the music answer. It reaches A1's 25% line only in HQ-heavy material with whole-role output, so TCX20 (A3.1) remains necessary."
+  ]
+ },
+ "verifier": {
+  "study": "A3.H value study (plan step 3), /home/user/kcbs-drm/work/a3h/a1-value. Verifier outputs are in /home/user/kcbs-drm/work/a3h/a1-value/verify/: README.md, recompute.py/json, rerun.py/json, gate_class.py/json.",
+  "verdict": "partly",
+  "checks": [
+   {
+    "claim": "HQ gain (r1_donor minus hq_exact, equivalent erasure on LSD below 8 kHz) is 8.7 / 4.4 / 6.9 / 39.6 / 6.3 points, and the 95% CI excludes zero in 5/5 sources",
+    "status": "confirmed",
+    "evidence": "Recomputed from results/rows.json with A1's own steady.equivalent_erasure: 8.678 / 4.435 / 6.935 / 39.642 / 6.249. The largest deviation from the study's points is 0.005 (mean of per-draw eq vs eq of the mean). An independent blocks-and-draws bootstrap gives CIs [4.40,13.23] [3.34,5.62] [5.34,8.58] [31.61,47.27] [4.93,7.69], all above 0, close to the study's. Re-decoding nov27 r1_donor and hq_exact reproduced rows.json exactly (verify/rerun.json, 10/10 rows, max diff 0.0)."
+   },
+   {
+    "claim": "The baseline is 'A1 no-recovery policy (r1_donor)', and the headline gain is the appropriate comparison",
+    "status": "overstated",
+    "evidence": "A1 never calls r1_donor its no-recovery policy. A1's results.md finds it worse than concealment for music (68% vs 64%) and suggests concealing TCX/HQ role frames. The plan step says 'compare with concealment'. Against today's receiver (conceal minus hq_exact) the gain is 4.6 [-0.6,11.0] / 3.8 / 9.3 / 36.1 / 0.4 [-1.5,2.4]: the CI excludes zero in only 3/5 sources. With concealment as the fill on both sides (conceal minus hq_exact_conceal) it is 9.5 / 5.2 / 8.3 / 38.9 / 7.1, CI above 0 in 5/5. The headline's numbers therefore stand, but its baseline is unnamed and mislabelled."
+   },
+   {
+    "claim": "A wrong gate-passing fine-gain fill costs 0.05-0.40 points (median 0.09), 1.0-2.1% of the HQ gain",
+    "status": "overstated",
+    "evidence": "The arithmetic is confirmed (0.179/0.055/0.090/0.396/0.082; 0.999-2.06% of the gain). But the fg values are restricted to the pulse-identical 'free-bit' class, not the gate-passing class. The verifier enumerated all 255 nonzero j10 XORs (371,280 probe calls, true context and all other bytes exact, the same oracle as the study's own verification). Gate-passing values total 8,066 over 384 role-groups. Only 1,388 (17%) are in the free-bit class, and 6,198 (77%) change pulses. 265/384 role-groups admit pulse-changing gate-passers. A uniform wrong fill from the real gate-passing class costs 0.22/0.17/0.26/0.37/0.16 points, 0.9-3.9% of the gain (verify/gate_class.json). Under the whole-role output the study recommends, its own hq_role_k5_fg row gives 0.29/0.14/0.50/1.32/0.20 points, 2.8-8.3% of the whole-role gain."
+   },
+   {
+    "claim": "Even a fully random j10 byte costs at most 1.2 points (HQ frames)",
+    "status": "overstated",
+    "evidence": "The number holds for hq_j10_random, where the wrong j10 hits HQ frames only: 0.22-1.20 points, confirmed. The verifier also ran hq_role_k5_j10: the study's random j10 applied to all 15 frames of the role, as a wrong mask[r,10] acts under whole-role output. It costs 0.85/0.32/0.86/3.69/0.54 points, 7.7-14.4% of the whole-role gain; nov27 goes from 21.2% to 24.9% (verify/rerun.json, 5 draws). The decision text states 'at most 1.2 points' without the HQ-frames-only qualifier."
+   },
+   {
+    "claim": "HQ recovery reaches A1's 25% line in HQ-heavy material with whole-role output (nov27: 21.2%)",
+    "status": "overstated",
+    "evidence": "This rests on one source and a point estimate. hq_role_k5 in nov27 has CI [11.2,33.4], which straddles 25. Its ESR-equivalent is 38.7%, and A1's line is defined on 'ESR or LSD'. With the fine-gain fill it is 22.5%; with a random j10 under whole-role output, 24.9% (verifier)."
+   },
+   {
+    "claim": "The gain grows with HQ share: about 40 points in HQ-heavy material, 3-10 points in HQ-sparse music, about 5-7 points per 10 points of HQ share",
+    "status": "overstated",
+    "evidence": "The ratios are confirmed: 4.90/4.75/5.09/7.05/5.62. 'HQ-heavy material' is n=1 (nov27). The trend rests on 5 sources, with HQ share confounded with content. The headline says the 5/5 CI exclusion 'works out to' the per-10-point ratio, which does not follow."
+   },
+   {
+    "claim": "Donor fill around the HQ commits is worse than concealment in 4/5 sources (+4.9/+1.4/-0.9/+2.8/+6.7)",
+    "status": "confirmed",
+    "evidence": "Recomputed 4.91/1.39/-0.93/2.76/6.65. The independent bootstrap excludes zero in the same direction in 4/5, with vibeace donor-better at CI [-1.76,-0.11]."
+   },
+   {
+    "claim": "Whole-role K5 gain 9.8/3.1/6.0/47.7/5.1; HQ-frames-only K5 6.8/1.0/2.3/31.2/2.2",
+    "status": "confirmed",
+    "evidence": "Recomputed 9.81/3.06/5.96/47.68/5.06 and 6.83/1.02/2.25/31.16/2.19. nov27 hq_role_k5 and hq_role_k5_fg were re-decoded exactly."
+   },
+   {
+    "claim": "Harness reproduction: 115/115 A1 steady.json rows identical; all_exact bit-identical in 5/5",
+    "status": "confirmed",
+    "evidence": "An independent comparison of rows.json against steady.json found 115 compared, 0 mismatched. The all_exact flags are true in 5/5. Input hashes (five npz, receipt 8d730078..., steady.py f09b2cd1..., steady.json b75a93fa...) match."
+   },
+   {
+    "claim": "Receipt counts: HQ share 2,189/14,130 = 15.5%; fg verification 10,030/10,030; random j10 gate pass 2,659/14,560 (18.3%); K5 groups 35/314; HQ set equals clear mode F8-FB in 5/5",
+    "status": "confirmed",
+    "evidence": "Re-summed from plan.json. A plan.npz structure check confirmed lr == mode F8-FB, fg values inside the free mask and nonzero iff the mask is nonzero, and roles 0 and 3 never perturbed (verify/recompute.json)."
+   },
+   {
+    "claim": "Clean-background fine-gain cost 0.21-0.93 points, ESR -37 to -46 dB, with 'all other hidden bytes exact'",
+    "status": "overstated",
+    "evidence": "The numbers are confirmed (ESR -37.1 to -45.6 dB). However, clean_bg_fg_wrong puts the wrong bits on HQ frames only, while the role's TCX/ACELP frames keep the true j10. No single shared mask byte produces that state, so it understates a realizable receiver. The README does describe the construction."
+   }
+  ],
+  "leakage_or_sealed_issues": [
+   "No unlabelled oracle leakage was found in the headline conditions. HQ selection equals the clear mode byte F8-FB (verified 5/5), K5 uses clear F8 counts, and donor fill uses role-0 plaintext; all three are blind. Committed bytes, all_exact/clean_bg, free-bit identification, draw wrongness and the clean reference are all labelled ORACLE.",
+   "One oracle note is understated. The free bits are said to be 'available to a receiver that already has the rest of the role exact'. That holds only once A3.H has also eliminated pulse-changing j10 alternatives, which the gate alone leaves open in 265/384 role-groups (verify/gate_class.json).",
+   "Sealed data is compliant. The study's code reads only the five syn-dev eval npz files (pool 'eval', hashes match), the stream receipt, A1's steady.py/json and the probe binary. A grep finds no reference to work/benchmark, syn-test, transfer, contrib or build_mask_benchmark. nov27-programme comes from examples/nov27/programme.192.gz, a syn-dev source and not a TEST capture.",
+   "Informational: the census context figures (22.5% HQ, 0.3-80.7% per session, 26.1% K5) are hard-coded from work/handoff-check/census/summary.json. That census pools all local archives, including the TEST Nov 26 10:08 session. This is a derived-summary read, not a capture read, so it is not a violation, but those context numbers are not TEST-free.",
+   "Verifier hygiene: no TEST, DEV or contrib capture and no sealed file was read. Importing run.py created __pycache__/run.cpython-313.pyc in the study directory; the verifier deleted it, leaving the directory as it was. All other verifier writes are under verify/."
+  ],
+  "corrected_headline": "This is an oracle measurement: every HQ hidden-role frame gets exact bytes, with zero false accepts. Against A1's role-1-donor fill (which A1 found worse than concealment for music), it cuts equivalent erasure (LSD below 8 kHz) by 4.4-8.7 points in four HQ-sparse synthetic music sources (9-18% HQ). In the single HQ-heavy source, nov27 (56% HQ), the cut is 39.6 points (68.9% to 29.2%). The 95% CIs exclude zero in 5/5. With concealment as the fill on both sides, the gain is 5.2-9.5 and 38.9 points (5/5). Against today's all-conceal receiver with donor fill kept, only 3/5 CIs exclude zero. At frame level the unresolved j10 bits are cheap to fill. A wrong value in the pulse-identical free-bit class costs 0.05-0.40 points (1-2% of the gain). A wrong value drawn from the full gate-passing class, which is about 6 times larger, costs 0.16-0.37 points (1-4%; verifier). Under the whole-role output the study recommends, the fill costs 0.14-1.32 points (3-8% of the whole-role gain), and a random j10 costs 0.3-3.7 points (verifier). Only nov27 with whole-role output falls below 25% (21.2%, CI 11-33, LSD only)."
+ }
+}

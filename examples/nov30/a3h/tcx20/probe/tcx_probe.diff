@@ -1,0 +1,238 @@
+--- a/lib_dec/dec_prm.c
++++ b/lib_dec/dec_prm.c
+@@ -11,6 +11,7 @@
+ #include "cnst.h"
+ #include "rom_com.h"
+ #include "prot.h"
++#include "tcx_probe_hooks.h"
+ 
+ /*-----------------------------------------------------------------*
+  * dec_prm_hm()
+@@ -98,6 +99,7 @@
+      *--------------------------------------------------------------------------------*/
+ 
+     hm_cfg.indexBuffer = indexBuffer;
++    probe_prm_mark(st, 0);
+ 
+     if (st->mdct_sw == MODE1)
+     {
+@@ -180,6 +182,7 @@
+             /* 2 bits instead of 3 as TCX is already signaled */
+             st->core = TCX_20_CORE;
+             st->tcx_cfg.coder_type = get_next_indice(st, 2);
++            probe_prm_mark(st, 1); probe_prm_val(0, st->tcx_cfg.coder_type);
+             *coder_type = st->tcx_cfg.coder_type;
+         }
+         else
+@@ -268,6 +271,7 @@
+     if( !(st->core == ACELP_CORE && st->tcx_cfg.lfacNext<=0) && !st->use_partial_copy )
+     {
+         st->last_core_bs = get_next_indice(st, 1);
++        probe_prm_mark(st, 2); probe_prm_val(1, st->last_core_bs);
+ 
+         /* 
+            need to introduce special error handling for lost transition frames from CNG:
+@@ -339,6 +343,7 @@
+             }
+         }
+ 
++        probe_prm_mark(st, 3); probe_prm_val(2, st->tcx_cfg.tcx_curr_overlap_mode);
+         /* SIDE INFO. DECODING */
+         if( st->enableGplc )
+         {
+@@ -377,6 +382,7 @@
+         }
+     }
+ 
++    probe_prm_mark(st, 4);
+     /*--------------------------------------------------------------------------------*
+      * LPC PARAMETERS
+      *--------------------------------------------------------------------------------*/
+@@ -452,6 +458,7 @@
+         }
+     }
+ 
++    probe_prm_mark(st, 5);
+     bits_common = st->next_bit_pos - start_bit_pos;
+ 
+     /*--------------------------------------------------------------------------------*
+@@ -625,11 +632,14 @@
+             st->tonality_flag = get_next_indice(st, 1);
+         }
+ 
++        probe_prm_mark(st, 6);
+         /* TCX Gain = 7 bits */
+         prm[j++] = get_next_indice(st, 7);
++        probe_prm_mark(st, 7); probe_prm_val(3, prm[j-1]);
+ 
+         /* TCX Noise Filling = NBITS_NOISE_FILL_LEVEL bits */
+         prm[j++] = get_next_indice(st, NBITS_NOISE_FILL_LEVEL);
++        probe_prm_mark(st, 8); probe_prm_val(4, prm[j-1]);
+ 
+         /* LTP data */
+         if ( st->tcxltp || st->sr_core > 25600 )  /* PLC pitch info for HB */
+@@ -651,6 +661,7 @@
+                                       : -1);
+         }
+ 
++        probe_prm_mark(st, 9); probe_prm_val(5, prm[j]); probe_prm_val(6, prm[j] ? prm[j+1] : -1); probe_prm_val(7, prm[j] ? prm[j+2] : -1);
+         j += 3;
+ 
+         /* TCX spectral data */
+@@ -682,6 +693,7 @@
+             j += nTnsParams;
+         }
+ 
++        probe_prm_mark(st, 10); probe_prm_val(8, nTnsBits);
+         hm_size = (int)(2.0f*st->TcxBandwidth*(float)lg);
+ 
+         if( st->tcx_lpc_shaped_ari && st->last_core_bs != ACELP_CORE)
+@@ -689,6 +701,7 @@
+             dec_prm_hm(st, &prm[j], hm_size );
+         }
+ 
++        probe_prm_mark(st, 11);
+         nbits_tcx = ( st->bits_frame_core -  (st->next_bit_pos - start_bit_pos) );
+ 
+         /*Context HM flag*/
+@@ -713,6 +726,7 @@
+                 nbits_tcx-=NumIndexBits;
+             }
+         }
++        probe_prm_mark(st, 12); probe_prm_val(9, flag_ctx_hm); probe_prm_val(10, flag_ctx_hm ? prm[j+1] : -1);
+         j += NPRM_CTX_HM;
+         /* read IGF payload */
+         if (st->igf)
+@@ -720,10 +734,12 @@
+             n = st->next_bit_pos;
+ 
+             IGFDecReadLevel( &st->hIGFDec, st, (st->last_core_bs == ACELP_CORE)?IGF_GRID_LB_TRAN:IGF_GRID_LB_NORM, 1 );
++            probe_prm_mark(st, 13); probe_prm_val(11, st->hIGFDec.infoIGFAllZero);
+ 
+             IGFDecReadData( &st->hIGFDec, st, (st->last_core_bs == ACELP_CORE)?IGF_GRID_LB_TRAN:IGF_GRID_LB_NORM, 1 );
+ 
+             nbits_tcx  -= (st->next_bit_pos - n);
++            probe_prm_mark(st, 14);
+         }
+ 
+         nbits_tcx = ( st->bits_frame_core -  (st->next_bit_pos - start_bit_pos) );
+@@ -744,11 +760,13 @@
+         else
+         {
+ 
++            probe_prm_mark(st, 15); probe_prm_val(12, lg); probe_prm_val(13, lgFB); probe_prm_val(14, nbits_tcx);
+             st->resQBits[0] = ACcontextMapping_decode2_no_mem_s17_LC( st, prm+j,lgFB,
+                               nbits_tcx, NPRM_RESQ*st->tcx_cfg.resq, flag_ctx_hm ? &hm_cfg : NULL );
+             j += lg;
+         }
+     }
++    probe_prm_tcx20_done(st);
+     if( st->rf_frame_type >= RF_TCXFD && st->rf_frame_type <= RF_TCXTD2 && st->use_partial_copy == 1 )
+     {
+         /* classification */
+@@ -955,6 +973,7 @@
+             st->BER_detect = 1;
+             st->next_bit_pos = start_bit_pos + *total_nbbits - bitsRead[0];
+         }
++    probe_prm_exit(st);
+         bitsRead[0] = st->next_bit_pos - start_bit_pos;
+     }
+     return;
+--- a/lib_dec/ACcontextMapping_dec.c
++++ b/lib_dec/ACcontextMapping_dec.c
+@@ -6,6 +6,7 @@
+ #include "cnst.h"
+ #include "rom_com.h"
+ #include "prot.h"
++#include "tcx_probe_hooks.h"
+ 
+ /*-------------------------------------------------------------------*
+ * ACcontextMapping_decode2_no_mem_s17_LC()
+@@ -64,6 +65,7 @@
+         k = k<<1;
+     }
+     n = get_next_indice(st, n) + 1;
++    probe_ac_begin(st, x, nt, nbbits, resQMaxBits, start_bit_pos, n, hm_cfg != NULL);
+ 
+     /* Init */
+     c[0] = c[1] = 0;
+@@ -74,6 +76,7 @@
+     if (lastnz > nt || st->BER_detect)
+     {
+         st->BER_detect = 1;
++        probe_ac_ber(st, 1, 0);
+         return 0;
+     }
+ 
+@@ -128,6 +131,7 @@
+ 
+         /* Get context */
+         ctx = &c[p1 | p2];
++        probe_ac_tuple(k, a1_i, b1_i, p1, p2, idx1, idx2, lsbs_bit_pos);
+ 
+         t = *ctx + rateFlag;
+         t -= ((nt_half - idx) >> (sizeof(int)*8-1)) << NBITS_CONTEXT;
+@@ -137,6 +141,7 @@
+         if (t < 0 || lsbs_bit_pos <= 0)
+         {
+             st->BER_detect = 1;
++            probe_ac_ber(st, 2, k);
+             return 0;
+         }
+ 
+@@ -146,6 +151,7 @@
+         {
+             esc_nb = min(lev, 3);
+             pki = ari_lookup_s17_LC[t + (esc_nb << (NBITS_CONTEXT + NBITS_RATEQ))];
++            probe_ac_sym(st);
+             ari_decode_14bits_s17_ext(st,&r,&as,ari_pk_s17_LC_ext[pki]);
+ 
+             if (r<VAL_ESC)
+@@ -161,6 +167,7 @@
+         if ( (lsbs_bit_pos < -1 && r >= VAL_ESC) || (lev > 14) )
+         {
+             x[a1_i] = 0;
++            probe_ac_ber(st, 3, k);
+             x[b1_i] = 0;
+             st->BER_detect = 1;
+             return 0;
+@@ -182,6 +189,7 @@
+ 
+         if (st->next_bit_pos-start_bit_pos+rest_bits>0)
+         {
++            probe_ac_overflow(st, k, a, b, a1, b1, lev);
+             /* Roll back bit-stream position to overflow_bit_pos */
+             get_next_indice_tmp(st, overflow_bit_pos - st->next_bit_pos);
+             rest_bits = rest_bits_overflow;
+@@ -196,6 +204,7 @@
+         /* Store decoded data */
+         x[a1_i] = a;
+         x[b1_i] = b;
++        probe_ac_store(st, &as, k, a, b, a1, b1, lev, esc_nb);
+ 
+         /* Update context for next 2-tuple */
+         if (p1 == p2)
+@@ -244,6 +253,7 @@
+         get_next_indice_tmp(st, (start_bit_pos+nbbits-rest_bits)-st->next_bit_pos);
+     }
+ 
++    probe_ac_signs_start(st, k, lastnz);
+     /* Decode signs */
+     if (hm_cfg)
+     {
+@@ -262,6 +272,7 @@
+         }
+     }
+ 
++    probe_ac_signs_end(st, x, n);
+     /*Decode Residual Q*/
+     resQBits = min(resQMaxBits, lsbs_bit_pos+1 - st->next_bit_pos);
+ 
+@@ -270,6 +281,7 @@
+         x[nt+k] = get_indice_1(st, lsbs_bit_pos - k);
+     }
+ 
++    probe_ac_end(st, x, nt, resQBits, lsbs_bit_pos);
+     /* Set bit-stream pointer to end of buffer */
+     get_next_indice_tmp(st, (start_bit_pos+nbbits)-st->next_bit_pos);
+ 

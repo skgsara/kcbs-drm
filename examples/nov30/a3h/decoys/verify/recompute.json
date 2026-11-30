@@ -1,0 +1,334 @@
+{
+ "syn_family_stats_from_npz": {
+  "truth": {
+   "enum": 32,
+   "with_surv": 26,
+   "surv": 7873,
+   "beat_prev": 1,
+   "beat_self": 12,
+   "self_n": 25,
+   "beat_both_enum": 0,
+   "beat_both_surv": 0,
+   "mprev_min": -0.0113,
+   "mprev_median": 0.0308,
+   "mself_min": -0.0801
+  },
+  "decoy": {
+   "enum": 160,
+   "with_surv": 128,
+   "surv": 39326,
+   "beat_prev": 0,
+   "beat_self": 35,
+   "self_n": 123,
+   "beat_both_enum": 0,
+   "beat_both_surv": 0,
+   "mprev_min": 0.0227,
+   "mprev_median": 0.0965,
+   "mself_min": -0.1085
+  },
+  "decoy_j7": {
+   "enum": 32,
+   "with_surv": 25,
+   "surv": 9487,
+   "beat_prev": 0,
+   "beat_self": 4,
+   "self_n": 25,
+   "beat_both_enum": 0,
+   "beat_both_surv": 0,
+   "mprev_min": 0.0227,
+   "mprev_median": 0.0952,
+   "mself_min": -0.1203
+  },
+  "near_j6": {
+   "enum": 32,
+   "with_surv": 26,
+   "surv": 7631,
+   "beat_prev": 0,
+   "beat_self": 9,
+   "self_n": 25,
+   "beat_both_enum": 0,
+   "beat_both_surv": 0,
+   "mprev_min": 0.0211,
+   "mprev_median": 0.0792,
+   "mself_min": -0.1166
+  },
+  "near_j7": {
+   "enum": 32,
+   "with_surv": 26,
+   "surv": 7730,
+   "beat_prev": 1,
+   "beat_self": 7,
+   "self_n": 25,
+   "beat_both_enum": 1,
+   "beat_both_surv": 1,
+   "mprev_min": -0.0032,
+   "mprev_median": 0.0532,
+   "mself_min": -0.1059
+  },
+  "ext": {
+   "enum": 122,
+   "with_surv": 122,
+   "surv": 43832,
+   "beat_prev": 1,
+   "beat_self": 52,
+   "self_n": 122,
+   "beat_both_enum": 0,
+   "beat_both_surv": 0,
+   "mprev_min": -0.0171,
+   "mprev_median": 0.0583,
+   "mself_min": -0.1305
+  }
+ },
+ "syn_wrong_prefix_totals": {
+  "enumerations": 378,
+  "with_survivor": 327,
+  "survivors": 108006,
+  "best_beats_prev": 2,
+  "best_beats_self": 107,
+  "self_denominator": 320,
+  "enum_with_double_beat": 1,
+  "survivors_double_beat": 1,
+  "double_beat_cases": [
+   {
+    "id": 69,
+    "kind": "near_j7",
+    "n_lr": 5,
+    "k": 0,
+    "value": null,
+    "n": 1
+   }
+  ],
+  "stage3_decoy_enums_with_surv": 153,
+  "one_byte_off_enums_with_surv": 174
+ },
+ "syn_truth_prefix_total_wrong_survivors_excl_true_idx": 7873,
+ "syn_rule_truth_in_pool": {
+  "truth_in_main": {
+   "outcomes": {
+    "correct_accept": 17,
+    "abstain": 14,
+    "no_self_pairs": 1
+   },
+   "prev_argmax": {
+    "truth": 31,
+    "other": 1
+   }
+  },
+  "truth_in_all": {
+   "outcomes": {
+    "correct_accept": 17,
+    "abstain": 14,
+    "no_self_pairs": 1
+   },
+   "prev_argmax": {
+    "truth": 30,
+    "other": 2
+   }
+  },
+  "truth_in_all_ext": {
+   "outcomes": {
+    "abstain": 15,
+    "correct_accept": 10
+   },
+   "prev_argmax": {
+    "truth": 22,
+    "other": 3
+   }
+  }
+ },
+ "syn_rule_truth_prefix_absent": {
+  "decoy": {
+   "outcomes": {
+    "empty": 5,
+    "abstain": 24,
+    "FALSE_ACCEPT": 2,
+    "no_self_pairs": 1
+   },
+   "false_accepts": [
+    {
+     "id": 35,
+     "n_lr": 11,
+     "pool": 14,
+     "prev": 0.6989,
+     "self": 0.6945,
+     "truth_prev": 0.828
+    },
+    {
+     "id": 197,
+     "n_lr": 15,
+     "pool": 1,
+     "prev": 0.6848,
+     "self": 0.6463,
+     "truth_prev": 0.8018
+    }
+   ],
+   "pool_size_median": 435.0,
+   "pools_of_size_1": 1
+  },
+  "all_main": {
+   "outcomes": {
+    "empty": 5,
+    "abstain": 24,
+    "FALSE_ACCEPT": 2,
+    "no_self_pairs": 1
+   },
+   "false_accepts": [
+    {
+     "id": 35,
+     "n_lr": 11,
+     "pool": 20,
+     "prev": 0.7422,
+     "self": 0.6953,
+     "truth_prev": 0.828
+    },
+    {
+     "id": 197,
+     "n_lr": 15,
+     "pool": 1,
+     "prev": 0.6848,
+     "self": 0.6463,
+     "truth_prev": 0.8018
+    }
+   ],
+   "pool_size_median": 716.0,
+   "pools_of_size_1": 1
+  },
+  "near_only": {
+   "outcomes": {
+    "empty": 6,
+    "abstain": 22,
+    "FALSE_ACCEPT": 3,
+    "no_self_pairs": 1
+   },
+   "false_accepts": [
+    {
+     "id": 54,
+     "n_lr": 8,
+     "pool": 38,
+     "prev": 0.7767,
+     "self": 0.7485,
+     "truth_prev": 0.8256
+    },
+    {
+     "id": 35,
+     "n_lr": 11,
+     "pool": 5,
+     "prev": 0.7422,
+     "self": 0.6953,
+     "truth_prev": 0.828
+    },
+    {
+     "id": 93,
+     "n_lr": 9,
+     "pool": 47,
+     "prev": 0.7576,
+     "self": 0.7453,
+     "truth_prev": 0.8369
+    }
+   ],
+   "pool_size_median": 193.0,
+   "pools_of_size_1": 0
+  },
+  "all_ext_25": {
+   "outcomes": {
+    "abstain": 25
+   },
+   "false_accepts": [],
+   "pool_size_median": 1227.0,
+   "pools_of_size_1": 0
+  },
+  "all_ext_plus_main_for_nonext": {
+   "outcomes": {
+    "empty": 5,
+    "abstain": 25,
+    "FALSE_ACCEPT": 1,
+    "no_self_pairs": 1
+   },
+   "false_accepts": [
+    {
+     "id": 197,
+     "n_lr": 15,
+     "pool": 1,
+     "prev": 0.6848,
+     "self": 0.6463,
+     "truth_prev": 0.8018
+    }
+   ],
+   "pool_size_median": 1042.0,
+   "pools_of_size_1": 1
+  }
+ },
+ "real": {
+  "1": {
+   "wrong_prefix_enums": 18,
+   "with_survivor": 18,
+   "wrong_prefix_survivors": 603,
+   "beat_prev": 0,
+   "beat_self": 0,
+   "beat_both": 0,
+   "min_margin_prev": 0.0779,
+   "min_margin_self": 0.0117,
+   "claim_prefix_wrong_survivors": 30,
+   "rule_full_pool": {
+    "pool": 634,
+    "outcome": "correct_accept"
+   },
+   "rule_claim_prefix_absent": {
+    "pool": 603,
+    "outcome": "abstain",
+    "sel_prev": 0.7729,
+    "sel_self": 0.715
+   },
+   "rule_claim_prefix_absent_main_only": null
+  },
+  "2": {
+   "wrong_prefix_enums": 20,
+   "with_survivor": 20,
+   "wrong_prefix_survivors": 205,
+   "beat_prev": 0,
+   "beat_self": 0,
+   "beat_both": 0,
+   "min_margin_prev": 0.0751,
+   "min_margin_self": 0.0392,
+   "claim_prefix_wrong_survivors": 9,
+   "rule_full_pool": {
+    "pool": 215,
+    "outcome": "correct_accept"
+   },
+   "rule_claim_prefix_absent": {
+    "pool": 205,
+    "outcome": "abstain",
+    "sel_prev": 0.7782,
+    "sel_self": 0.7222
+   },
+   "rule_claim_prefix_absent_main_only": null
+  },
+  "3": {
+   "wrong_prefix_enums": 20,
+   "with_survivor": 10,
+   "wrong_prefix_survivors": 59,
+   "beat_prev": 0,
+   "beat_self": 0,
+   "beat_both": 0,
+   "min_margin_prev": 0.0768,
+   "min_margin_self": 0.0505,
+   "claim_prefix_wrong_survivors": 5,
+   "rule_full_pool": {
+    "pool": 65,
+    "outcome": "correct_accept"
+   },
+   "rule_claim_prefix_absent": {
+    "pool": 59,
+    "outcome": "FALSE_ACCEPT",
+    "sel_prev": 0.7731,
+    "sel_self": 0.7496
+   },
+   "rule_claim_prefix_absent_main_only": null
+  }
+ },
+ "real_totals": {
+  "enums": 58,
+  "with_survivor": 48,
+  "survivors": 867
+ }
+}

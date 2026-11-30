@@ -1,0 +1,66 @@
+{
+ "oracle": "all bytes other than j10 are TRUE (oracle base); truth only defines the base frame",
+ "syn_dev_music": {
+  "frames": 2000,
+  "frames_where_some_j10_value_changes_absx": 119,
+  "share": 0.0595,
+  "mean_share_of_255_wrong_values_changing_absx": 0.0509,
+  "median_wrong_values_changing_absx_when_any": 192.0,
+  "frames_lsb_region_reaches_j10": 119,
+  "frames_with_nonzero_line_dep_on_j10": 136,
+  "changes_without_dep10_flag": 0
+ },
+ "broadcast_dev_role0": {
+  "frames": 1000,
+  "frames_where_some_j10_value_changes_absx": 467,
+  "share": 0.467,
+  "mean_share_of_255_wrong_values_changing_absx": 0.46,
+  "median_wrong_values_changing_absx_when_any": 255.0,
+  "frames_lsb_region_reaches_j10": 467,
+  "frames_with_nonzero_line_dep_on_j10": 470,
+  "changes_without_dep10_flag": 0
+ },
+ "stage4_mode_B_cases": [
+  {
+   "src": "wjs-10-return-voyage",
+   "g": 96,
+   "r": 1,
+   "tcx20_frames": 13,
+   "frames_where_j10_changes_absx": 0,
+   "study_truth_class_size": 256
+  },
+  {
+   "src": "wjs-04-merry-laughter",
+   "g": 98,
+   "r": 1,
+   "tcx20_frames": 14,
+   "frames_where_j10_changes_absx": 0,
+   "study_truth_class_size": 256
+  },
+  {
+   "src": "wangjaesan-02-seashore",
+   "g": 100,
+   "r": 1,
+   "tcx20_frames": 13,
+   "frames_where_j10_changes_absx": 0,
+   "study_truth_class_size": 256
+  },
+  {
+   "src": "wjs-04-merry-laughter",
+   "g": 5,
+   "r": 2,
+   "tcx20_frames": 15,
+   "frames_where_j10_changes_absx": 0,
+   "study_truth_class_size": 256
+  },
+  {
+   "src": "librosa-fishin",
+   "g": 68,
+   "r": 2,
+   "tcx20_frames": 15,
+   "frames_where_j10_changes_absx": 0,
+   "study_truth_class_size": 512
+  }
+ ],
+ "seconds": 26.6
+}

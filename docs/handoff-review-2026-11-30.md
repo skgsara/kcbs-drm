@@ -4,6 +4,12 @@
 
 **It is still one group with no ground truth, checked only for local uniqueness. The "six gates" have no measured false-pass rate. The demonstrated pipeline reaches 1.2% of groups, and the pure-HQ extension it proposes would reach 26%.**
 
+*Update, evening of November 30.* Plan steps 2–4 ran as four development studies, each checked by an independent verifier ([results](#results-of-plan-steps-24)):
+- **TCX20 has both evidence types.** Continuity on prefix-determined lines identifies role 1's j5–j8 far better than A2's scores did. This is now the strongest lead.
+- **The blind pure-HQ pipeline fails at Stage 2,** before its sound final stage.
+- **Exact HQ commits are worth having in HQ-heavy music,** and the fine-gain bits can be filled rather than resolved.
+- **On 43752489, no nearby wrong-prefix completion beats the claimed key.**
+
 A group member's handoff ([in Chinese](received-hq-blind-recovery-handoff-2026-11-30.zh.md), unedited) describes a five-stage blind pipeline. It claims to have recovered all 43 mask bytes of one group, 43752489, from the pre-normalisation TCQ pulses of the EVS 13.2 kbps HQ (LR-MDCT) frames. We checked it on our own archives with an independent probe built from the ETSI reference source. The work ran as seven studies, several of them labelled tests the handoff did not run. The receipts are in [examples/nov30/handoff-review](../examples/nov30/handoff-review/README.md).
 
 - **What holds.**
@@ -16,7 +22,7 @@ A group member's handoff ([in Chinese](received-hq-blind-recovery-handoff-2026-1
   - **The j10 classes.** The gate alone narrows the last byte to exactly the handoff's classes, e0–e3 and 42/43.
 - **What does not hold, or is not shown.**
   - **"43 exact bytes" is 3 bits short, as the handoff's own notes admit.** The 3 bits are role 1 j10's low 2 bits and role 2 j10's low bit: fine-gain bits after the TCQ block. No pulse-domain evidence can resolve them, and the alternatives change the PCM (about 33 dB difference SNR).
-  - **The enumerations show local uniqueness only.** A wrong prefix with a wrong suffix has not been ruled out, and the margins are small: cosine 0.03–0.06.
+  - **The enumerations show local uniqueness only.** The margins are small: cosine 0.03–0.06. The later decoy test (step 2 below) found no nearby wrong prefix whose completions beat the claim. That test is still local, and partly circular, because its decoys were built around the claim.
   - None of the six "independent gates" has a false-pass rate. Gates 2, 3 and 5 are expected to pass almost any decodable key. Gate 1 is real but weak, worth 1.3–2.4 bits per frame in its exact form.
   - Two of the pipeline's premises are false in a measurable share of frames.
   - The evidence is one group with no ground truth, and that group sits in the spent TEST capture.
@@ -50,7 +56,7 @@ A group member's handoff ([in Chinese](received-hq-blind-recovery-handoff-2026-1
 **Verdict.**
 - **Supported, as locally unique:** all 27 hidden bytes except 3 low bits of p30. Evidence: the exact gate plus two continuity statistics, one of which the key was never selected on. Before the gate, role 1 j9 and role 3 j9 ranked third on one statistic each. Among the survivors they rank first on both.
 - **Unresolvable by this evidence:** the 3 fine-gain bits.
-- **Not proven:** there is no ground truth, wrong-prefix completions are untested, and the key is not a validated output of a frozen method.
+- **Not proven:** there is no ground truth, and the key is not a validated output of a frozen method. Wrong-prefix completions were later tested only for nearby prefixes: 58 enumerations with 867 gate survivors, none beating the claim on either statistic.
 
 ## Claims that are overstated or wrong
 
@@ -100,46 +106,75 @@ Stationarity cannot be checked in roles 2–3 without their bytes, so 0xF8 count
   - from the 05:00 capture, the probe's 221-group history test and the 1,544 broadcast frames in the canonical-termination positive control;
   - all four TEST captures, in the census decoder check.
 
-  Everything in this review is therefore development evidence.
+  Everything in this review is therefore development evidence. Of the later studies (steps 2–4), only the decoy test read TEST: the same 05:00 dump and key file, for the same group. The other three used syn-dev streams, and the TCX20 test also used the DEV captures.
 - **No still-sealed material was used.** No sealed task file, syn-test source or transfer truth was read. The census read only counters, CRCs and clear mode bytes of the March transfer dumps, and reports them separately.
+
+## Results of plan steps 2–4
+
+Each study was built by one agent and then checked by a second whose job was to refute it. All four verdicts were "partly": the numbers reproduce and the oracle conditions are labelled, but some wording went further than the receipts. The figures here are the verifiers' corrected ones. The receipts, with a verifier's report per study, are in [examples/nov30/a3h](../examples/nov30/a3h/README.md). Everything here is development evidence, not a registered or held-out result.
+
+| Step | Question | Answer | Conditions |
+|---|---|---|---|
+| 2 · Decoy prefixes | After the exact gate, can a wrong prefix plus a wrong suffix outscore the truth? | **Rarely, and the two-statistic rule then abstains.** The rule: select on cross-role continuity, accept only if same-role continuity agrees. The gate does not tell a wrong prefix from a wrong suffix (survivor-count ratio median 1.00), though at 11–15 LR frames it removes most of both. With the truth in the pool: 0 wrong accepts in 26 synthetic cases with competition (12 correct, 14 abstain; 95% upper bound about 11%). One one-byte-off survivor beat the truth on both statistics (1 of 108,006, 5 LR frames), and the rule abstained. With the truth's prefix removed, the rule accepted a wrong key in 1–3 of 25–26 cases, depending on the pool, and in real role 3. On 43752489: 0 of 867 nearby wrong-prefix survivors beat the claim, with margins of at least +0.075 cross-role and +0.012 same-role | Synthetic: an oracle front end (true j0–j3, context and reference). Real: one group, decoys built around the claim |
+| 2 · Blind pure-HQ pipeline | Can whole HQ roles be recovered with no GSC frames and no oracle prefix? | **Not as specified.** With an oracle previous role, 0 of 8 role-3 roles were recovered: 8 abstentions, no wrong accepts. **Stage 2 is the blocker.** Stage 2 is the byte-wise beam over j4–j7 on prefix-determined bins. It lost the truth in 9 of 9 roles, and in 4 of 4 reruns seeded with only the true Stage-1 prefix. The bands that carry continuity are decoded last, and become prefix-determined only after p27–p30. Role 1 with no oracle: the truth reached Stage 2's top 2 in 2 of 9 roles, and one hand-picked role was recovered exactly. Given the true prefix, Stage 4 accepted the truth in 6 of 10 pools. The 0 wrong accepts in 24 decisions is not a false-accept rate: only 8 decisions could have made one, and a rule with no signal would expect 0.3 | Syn-dev roles. Small samples |
+| 3 · What HQ recovery buys | Value of exact HQ commits in A1's steady-state harness, and the cost of filling the fine-gain bits | **Large in HQ-heavy music, modest elsewhere.** Compared with the same policy without the commits (concealment for every uncommitted frame), equivalent erasure (LSD below 8 kHz) falls by 5.2–9.5 points in four sources where 9–18% of hidden-role frames are HQ. In nov27, where 56% are, it falls by 38.9 points, from 65.4% to 26.5%. The CI is above zero in 5 of 5 sources. Whole-role output adds 2.0–16.5 points. Filling the fine-gain bits from the gate-passing class costs 1–4% of the gain at frame level, and 3–8% under whole-role output. A wrong j10 on all 15 frames of a role costs 8–14% of the whole-role gain. Only nov27 with whole-role output gets near A1's 25% line: 21.2%, CI 11–33 | An oracle: exact bytes on every HQ frame, no false accepts priced. Five synthetic sources, one of them HQ-heavy |
+| 4 · TCX20 kill test | Do HQ's two evidence types exist for TCX20 (33% of frames)? | **Yes, both.** *Continuity on prefix-determined lines:* for role 1 at L2, the true byte ranks first for j5–j8 in 0.78 / 0.87 / 0.82 / 0.68 of items. A2's best L2 scores reached 0.04 / 0.02 / 0.10 / 0.31. A shuffled reference gives 0.01–0.11. j4 (0.51) is no better than A2. The verifier's blind sequential run on 100 role-1 cases got all of j5–j8 right in 50 (greedy) and 70 (beam width 5). *Exact termination:* passes all 40,333 genuine syn-dev frames. On DEV broadcast frames without ctx-HM, a wrong j4–j8 value passes 4–9% of frames. ctx-HM frames (13% of broadcast) are nearly unconstrained, j9 only weakly (0.60–0.72), and j10 not at all (0.998). j10 changes the decoded magnitudes, through escape LSBs, on 47% of DEV broadcast frames, against 6% of syn-dev music | Syn-dev music, 10 sources, 300 items per byte. L2 means the role's earlier bytes are true; role 1's reference, role 0, is text-known. A2's items differ. No false-accept rate yet |
+
+**A side finding for B.** CRC support does not guarantee a correct text key. In 11 of the 1,700 DEV groups, the exact gates fail on half or more of the text-keyed role-0 frames: 7 groups on the TCX20 gate, 7 on the HQ gate, 3 on both. That is consistent with wrong keys.
+
+**What it changes.**
+- **TCX20 moves to the front.** Continuity on prefix-determined lines is the new evidence type that A2's caveat left room for, and it works where A2's scores failed: TCX20 j5–j8 at L2. It does not reopen the bit-exact milestone:
+  - the labels are synthetic;
+  - j9 and j10 stay unresolved;
+  - roles 2–3 are untested with a recovered reference;
+  - no false-accept rate exists yet.
+- **A3.H is blocked at Stage 2, not Stage 4.**
+  - Stage 4's rule is sound while the truth's prefix is in the pool.
+  - It needs an absolute acceptance floor for when the prefix is not.
+- **HQ recovery is worth building for HQ-heavy programmes.** Fill the fine-gain bits rather than resolve them, and output whole roles.
 
 ## Next steps
 
-In priority order. Steps 1–3 and 5 can start this week. Steps 2–3 run alongside A3.0, which is unchanged.
+Revised after steps 2–4. Step 1 is done on our side. Steps 2, 3 and 5 can run in parallel, alongside A3.0, which is unchanged.
 
-1. **Reply to the author.**
-   - Send this review together with our probe (`examples/nov30/handoff-review/probe`).
-   - Ask for their six tools, the intermediate pools (the 1,784 and 5,668 prefix lists and the Stage-4 survivors), the number of complete keys that reached Stage 5, and each gate's false-pass rate on rejected survivors.
-   - Ask for the outcomes of every other group they tried, accepted or not.
-   - Tell them their j10 classes reproduce from canonical termination alone.
-
-   The questions, in English and Chinese, are in [questions-for-author.md](../examples/nov30/handoff-review/questions-for-author.md).
-2. **A3.H: HQ whole-role recovery, registered (the handoff's Track A).** Build it from the parts that tested well, register and freeze it, and score it on held-out data.
-   - **The pipeline:**
-     - exact envelope decoding (`role0-labelled/envdec.c`), beam width ≥ 256, with fill validity as a soft penalty;
-     - Stage-3 pre-ranking on exact prefix-determined bins;
-     - canonical termination as the only hard gate;
-     - selection on cross-role continuity and *acceptance* only if same-role continuity independently ranks the result first;
-     - otherwise abstain.
-   - **What it commits:** only bits that are provably determined. Fine-gain bits after the TCQ block are reported as unresolved.
-   - **Start with role 1.** Its j0–j4 are text-revealed, so only six bytes are hidden, and role 0 gives an exact reference.
-   - **Missing experiments, before any freeze:**
-     - a fully blind end-to-end run on synthetic music with planted masks, without the oracle prefix the current tests give;
-     - Stage 4 on decoy prefixes, to see whether wrong-prefix completions can outscore the truth;
-     - a no-GSC replacement for Stage 2: a byte-by-byte beam over p12 → p21 on exact determined bins, as the handoff proposes.
-   - **The metrics:** exact-role rate, false-accept rate and coverage. False accepts must be close to zero, because A1 shows HQ near misses are worse than concealment.
-   - **Held-out data.** TEST is spent, and syn-test is reserved for A4. A3.H therefore needs its own sealed synthetic set from new music sources, plus the new prospective recording.
-3. **Measure what HQ recovery buys, in A1's harness.** Commit the recovered bytes of HQ roles and fill the unresolved fine-gain bits with any member of the gate-passing class, then compare with concealment.
-   - If the fill costs little, a role with only fine-gain bits unresolved is usable audio. A1's "g" tier for late HQ bytes and the 33 dB difference SNR above both point that way.
-   - This decides whether A3.H's output is worth building into the receiver.
-4. **A3.1 revised: carry both evidence types to TCX20 (the handoff's Track C).** TCX20 is 33% of frames, and A2's open gap is there: j4–j8 rank well only when the later bytes are known.
-   - **Hypothesis (a):** the spectral lines that the arithmetic decoder fixes before it reaches an unknown byte, scored by cross-role continuity, close that gap.
-   - **Hypothesis (b):** the TCX20 arithmetic coder's termination and padding give exact late-byte constraints, as canonical termination does for HQ.
-   - **First step, a cheap kill test:** source analysis of the 13.2 kbps TCX20 bit layout. Does an exact termination or padding constraint exist at all, or do leftover bits go to residual quantisation? Then build a probe and run a labelled syn-dev test.
-5. **B · Text-key coverage, unchanged.** It multiplies everything above. A3.H needs `ks[0..15]` for role 0, which is the reference for role 1.
+1. **Reply to the author.** The questions, in English and Chinese, are in [questions-for-author.md](../examples/nov30/handoff-review/questions-for-author.md). They are ready to send, together with this review and our probe (`examples/nov30/handoff-review/probe`).
+2. **A3.1-T: a TCX20 role-1 pipeline (new top priority).**
+   - **The design:**
+     - a byte-by-byte beam over j5–j8 (width about 5), scored by continuity on prefix-determined lines;
+     - an exhaustive (j8, j9) search under the exact gate across the role's TCX20 frames;
+     - select on continuity; accept only if same-role continuity agrees and an absolute floor passes; otherwise abstain;
+     - j10, and j9's sign and residual bits, reported as unresolved.
+   - **Measure it on syn-dev role 1:**
+     - exact-role, false-accept and abstention rates;
+     - decoy prefixes, as in step 2 above.
+   - **Then:**
+     - error propagation into roles 2–3 with a recovered reference;
+     - continuity across TCX20 and HQ frames, for mixed roles;
+     - what it buys in A1's harness, including the j9/j10 fill, on content where j10 carries escape LSBs, as broadcast does.
+   - **Broadcast cannot label it.** Role 1's j5 onward have no broadcast labels, so broadcast can only test whether the method transfers, on role 1 j4 and role 0.
+3. **A3.H: replace Stage 2 before anything else.**
+   - **Stage 2 candidates:**
+     - hand Stage 4 the whole top tie group;
+     - deferred two-byte scoring with a wider beam;
+     - same-role continuity on determined bins;
+     - GSC frames where they exist.
+   - **Supporting work:**
+     - a probe that checkpoints the TCQ decoder, to make 2^22–2^24 enumerations cheap;
+     - eligibility limited to roles with at least 9 LR frames, judged blind from the clear mode bytes, with the cost to reach measured;
+     - an absolute acceptance floor, calibrated on held-out synthetic data;
+     - the decoy test rerun with a blind front end.
+4. **Registration and held-out data, for both pipelines.**
+   - Freeze each pipeline before it sees held-out data.
+   - **Held-out data:**
+     - a sealed synthetic set from new music, HQ-heavier and closer to broadcast, with enough decisions to bound false accepts (about 300 decisions with none wrong gives a 95% upper bound near 1%);
+     - the new prospective recording.
+   - TEST is spent, and syn-test is reserved for A4.
+5. **B · Text-key coverage, plus a key audit.**
+   - Coverage multiplies everything above, and both pipelines need role 0 as their reference.
+   - Run the exact TCX20 and HQ gates over every text-key set as a cheap audit before any key enters a dataset.
 6. **C, then the handoff's Track B.**
    - Finish the paused seed scan first.
    - Turn the ad-hoc aux96 public-key check from the key sweep into a receipted script.
-   - Build a dataset of full 43-byte keys only after A3.H has a measured false-accept rate. Each key is an unverified label until then.
+   - Build a dataset of full 43-byte keys only after a pipeline has a measured false-accept rate. Each key is an unverified label until then.
    - Then test what C could not: relations between `ks[16..42]` and `ks[0..15]` over many labels, second-counter-block constructions, and whether aux96 depends on the full mask.
 7. **D (reference audio) and E (receiver).** Unchanged from the [IQ-only roadmap](iq-only-roadmap.md).

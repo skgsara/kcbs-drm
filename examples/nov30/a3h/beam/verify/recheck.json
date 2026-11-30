@@ -1,0 +1,810 @@
+{
+ "condition_B_stage2_recomputed": {
+  "18": {
+   "n_lr": 5,
+   "ranks_by_step_recomputed": [
+    73,
+    22,
+    19
+   ],
+   "jsonl_ranks": [
+    73,
+    22,
+    19
+   ],
+   "final_rank_jsonl": 19,
+   "top_tie_group": 2,
+   "truth_in_top_tie": false,
+   "B64_subbeam_j6_members_not_in_main_j6_beam": 16
+  },
+  "312": {
+   "n_lr": 5,
+   "ranks_by_step_recomputed": [
+    97,
+    156,
+    2
+   ],
+   "jsonl_ranks": [
+    97,
+    156,
+    2
+   ],
+   "final_rank_jsonl": 2,
+   "top_tie_group": 4,
+   "truth_in_top_tie": true,
+   "B64_subbeam_j6_members_not_in_main_j6_beam": 0
+  },
+  "66": {
+   "n_lr": 6,
+   "ranks_by_step_recomputed": [
+    4,
+    74,
+    5455
+   ],
+   "jsonl_ranks": [
+    4,
+    74,
+    5455
+   ],
+   "final_rank_jsonl": null,
+   "top_tie_group": 23,
+   "truth_in_top_tie": false,
+   "B64_subbeam_j6_members_not_in_main_j6_beam": 0
+  },
+  "75": {
+   "n_lr": 7,
+   "ranks_by_step_recomputed": [
+    12,
+    38,
+    74
+   ],
+   "jsonl_ranks": [
+    12,
+    38,
+    74
+   ],
+   "final_rank_jsonl": 74,
+   "top_tie_group": 2,
+   "truth_in_top_tie": false,
+   "B64_subbeam_j6_members_not_in_main_j6_beam": 0
+  },
+  "106": {
+   "n_lr": 6,
+   "ranks_by_step_recomputed": [
+    71,
+    1,
+    5
+   ],
+   "jsonl_ranks": [
+    71,
+    1,
+    5
+   ],
+   "final_rank_jsonl": 5,
+   "top_tie_group": 30,
+   "truth_in_top_tie": true,
+   "B64_subbeam_j6_members_not_in_main_j6_beam": 50
+  },
+  "267": {
+   "n_lr": 7,
+   "ranks_by_step_recomputed": [
+    1,
+    9,
+    2
+   ],
+   "jsonl_ranks": [
+    1,
+    9,
+    2
+   ],
+   "final_rank_jsonl": 2,
+   "top_tie_group": 2,
+   "truth_in_top_tie": true,
+   "B64_subbeam_j6_members_not_in_main_j6_beam": 0
+  },
+  "124": {
+   "n_lr": 6,
+   "ranks_by_step_recomputed": [
+    20,
+    11,
+    13
+   ],
+   "jsonl_ranks": [
+    20,
+    11,
+    13
+   ],
+   "final_rank_jsonl": 13,
+   "top_tie_group": 1,
+   "truth_in_top_tie": false,
+   "B64_subbeam_j6_members_not_in_main_j6_beam": 0
+  },
+  "235": {
+   "n_lr": 7,
+   "ranks_by_step_recomputed": [
+    3,
+    7,
+    113
+   ],
+   "jsonl_ranks": [
+    3,
+    7,
+    113
+   ],
+   "final_rank_jsonl": 113,
+   "top_tie_group": 4,
+   "truth_in_top_tie": false,
+   "B64_subbeam_j6_members_not_in_main_j6_beam": 0
+  },
+  "147": {
+   "n_lr": 10,
+   "ranks_by_step_recomputed": [
+    1,
+    89,
+    36
+   ],
+   "jsonl_ranks": [
+    1,
+    89,
+    36
+   ],
+   "final_rank_jsonl": 36,
+   "top_tie_group": 41,
+   "truth_in_top_tie": true,
+   "B64_subbeam_j6_members_not_in_main_j6_beam": 0
+  }
+ },
+ "condition_B_summary": {
+  "final_ranks": [
+   2,
+   2,
+   5,
+   13,
+   19,
+   36,
+   74,
+   113
+  ],
+  "lost": 1,
+  "top2": 2,
+  "top4": 2,
+  "truth_in_top_tie": 4,
+  "tie_group_sizes_where_truth_ties_first": [
+   2,
+   4,
+   30,
+   41
+  ],
+  "roles_where_B64_subsim_is_not_exact": 2,
+  "n": 9
+ },
+ "condition_A_stage2": {
+  "262": {
+   "role": 3,
+   "stage1_rank": 58,
+   "entered_stage2": false,
+   "lost_at": null,
+   "truth_code_scored_per_step": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "P1_B256_sim": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "P1_sim_artefact": null
+  },
+  "308": {
+   "role": 3,
+   "stage1_rank": 1,
+   "entered_stage2": true,
+   "lost_at": "j4",
+   "truth_code_scored_per_step": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "P1_B256_sim": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "P1_sim_artefact": "P1_B256 sim keeps truth at j4 but its children at step 1 were never scored by the main run"
+  },
+  "79": {
+   "role": 3,
+   "stage1_rank": 38,
+   "entered_stage2": false,
+   "lost_at": null,
+   "truth_code_scored_per_step": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "P1_B256_sim": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "P1_sim_artefact": null
+  },
+  "108": {
+   "role": 3,
+   "stage1_rank": 12,
+   "entered_stage2": true,
+   "lost_at": "j5",
+   "truth_code_scored_per_step": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "P1_B256_sim": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "P1_sim_artefact": null
+  },
+  "134": {
+   "role": 3,
+   "stage1_rank": 58,
+   "entered_stage2": false,
+   "lost_at": null,
+   "truth_code_scored_per_step": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "P1_B256_sim": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "P1_sim_artefact": null
+  },
+  "93": {
+   "role": 3,
+   "stage1_rank": 26,
+   "entered_stage2": true,
+   "lost_at": "j4",
+   "truth_code_scored_per_step": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "P1_B256_sim": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "P1_sim_artefact": null
+  },
+  "5": {
+   "role": 3,
+   "stage1_rank": 1,
+   "entered_stage2": true,
+   "lost_at": "j4",
+   "truth_code_scored_per_step": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "P1_B256_sim": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "P1_sim_artefact": "P1_B256 sim keeps truth at j4 but its children at step 1 were never scored by the main run"
+  },
+  "234": {
+   "role": 3,
+   "stage1_rank": 1,
+   "entered_stage2": true,
+   "lost_at": "j5",
+   "truth_code_scored_per_step": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "P1_B256_sim": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "P1_sim_artefact": "P1_B256 sim keeps truth at j5 but its children at step 2 were never scored by the main run"
+  },
+  "120": {
+   "role": 2,
+   "stage1_rank": 8,
+   "entered_stage2": true,
+   "lost_at": "j6",
+   "truth_code_scored_per_step": [
+    true,
+    true,
+    true,
+    false
+   ],
+   "P1_B256_sim": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "P1_sim_artefact": null
+  },
+  "69": {
+   "role": 2,
+   "stage1_rank": 13,
+   "entered_stage2": true,
+   "lost_at": "j4",
+   "truth_code_scored_per_step": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "P1_B256_sim": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "P1_sim_artefact": null
+  },
+  "230": {
+   "role": 2,
+   "stage1_rank": 1,
+   "entered_stage2": true,
+   "lost_at": "j4",
+   "truth_code_scored_per_step": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "P1_B256_sim": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "P1_sim_artefact": "P1_B256 sim keeps truth at j4 but its children at step 1 were never scored by the main run"
+  },
+  "313": {
+   "role": 2,
+   "stage1_rank": 1,
+   "entered_stage2": true,
+   "lost_at": "j4",
+   "truth_code_scored_per_step": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "P1_B256_sim": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "P1_sim_artefact": "P1_B256 sim keeps truth at j4 but its children at step 1 were never scored by the main run"
+  }
+ },
+ "condition_A_stage2_summary": {
+  "entered": 9,
+  "lost": 9,
+  "lost_by_role_step": {
+   "role3_j4": 3,
+   "role3_j5": 2,
+   "role2_j6": 1,
+   "role2_j4": 3
+  },
+  "P1_sim_artefacts": 5
+ },
+ "stage4_recomputed": {
+  "e2e_A_262": {
+   "n_lr": 5,
+   "wrong_survivors_per_prefix": [
+    759,
+    748,
+    847,
+    759
+   ],
+   "blind": {
+    "n_classes": 2354,
+    "decision": "abstain",
+    "selected_is_truth": false,
+    "truth_in_pool": false,
+    "selected_self_rank": 279,
+    "spearman_prev_self": 0.33532808696109323
+   },
+   "jsonl_blind": "abstain:self does not rank the prev-selected class first",
+   "with_truth_prefix": {
+    "n_classes": 3148,
+    "decision": "abstain",
+    "selected_is_truth": false,
+    "truth_in_pool": true,
+    "selected_self_rank": 450,
+    "spearman_prev_self": 0.32625488032333044
+   },
+   "jsonl_with_truth_prefix": "abstain"
+  },
+  "e2e_A_308": {
+   "n_lr": 5,
+   "wrong_survivors_per_prefix": [
+    640,
+    630,
+    632,
+    610
+   ],
+   "blind": {
+    "n_classes": 2512,
+    "decision": "abstain_noself",
+    "selected_is_truth": false,
+    "truth_in_pool": false,
+    "selected_self_rank": null,
+    "spearman_prev_self": null
+   },
+   "jsonl_blind": "abstain:no self pair",
+   "with_truth_prefix": {
+    "n_classes": 2831,
+    "decision": "abstain_noself",
+    "selected_is_truth": true,
+    "truth_in_pool": true,
+    "selected_self_rank": null,
+    "spearman_prev_self": null
+   },
+   "jsonl_with_truth_prefix": "abstain"
+  },
+  "e2e_A_79": {
+   "n_lr": 5,
+   "wrong_survivors_per_prefix": [
+    604,
+    620,
+    564,
+    617
+   ],
+   "blind": {
+    "n_classes": 2405,
+    "decision": "abstain",
+    "selected_is_truth": false,
+    "truth_in_pool": false,
+    "selected_self_rank": 1407,
+    "spearman_prev_self": 0.3097133990204973
+   },
+   "jsonl_blind": "abstain:self does not rank the prev-selected class first",
+   "with_truth_prefix": {
+    "n_classes": 3655,
+    "decision": "accept",
+    "selected_is_truth": true,
+    "truth_in_pool": true,
+    "selected_self_rank": 1,
+    "spearman_prev_self": 0.43526392302168554
+   },
+   "jsonl_with_truth_prefix": "exact"
+  },
+  "e2e_A_108": {
+   "n_lr": 5,
+   "wrong_survivors_per_prefix": [
+    511,
+    484,
+    476,
+    481
+   ],
+   "blind": {
+    "n_classes": 1952,
+    "decision": "abstain",
+    "selected_is_truth": false,
+    "truth_in_pool": false,
+    "selected_self_rank": 112,
+    "spearman_prev_self": 0.2267780198221231
+   },
+   "jsonl_blind": "abstain:self does not rank the prev-selected class first",
+   "with_truth_prefix": {
+    "n_classes": 2448,
+    "decision": "abstain",
+    "selected_is_truth": true,
+    "truth_in_pool": true,
+    "selected_self_rank": 1209,
+    "spearman_prev_self": 0.2069746658528534
+   },
+   "jsonl_with_truth_prefix": "abstain"
+  },
+  "e2e_A_134": {
+   "n_lr": 7,
+   "wrong_survivors_per_prefix": [
+    113,
+    114,
+    115,
+    105
+   ],
+   "blind": {
+    "n_classes": 447,
+    "decision": "abstain",
+    "selected_is_truth": false,
+    "truth_in_pool": false,
+    "selected_self_rank": 168,
+    "spearman_prev_self": 0.09234704242247052
+   },
+   "jsonl_blind": "abstain:self does not rank the prev-selected class first",
+   "with_truth_prefix": {
+    "n_classes": 570,
+    "decision": "abstain",
+    "selected_is_truth": true,
+    "truth_in_pool": true,
+    "selected_self_rank": 10,
+    "spearman_prev_self": 0.10105038310691211
+   },
+   "jsonl_with_truth_prefix": "abstain"
+  },
+  "e2e_A_93": {
+   "n_lr": 9,
+   "wrong_survivors_per_prefix": [
+    11,
+    8,
+    19,
+    27
+   ],
+   "blind": {
+    "n_classes": 65,
+    "decision": "abstain",
+    "selected_is_truth": false,
+    "truth_in_pool": false,
+    "selected_self_rank": 22,
+    "spearman_prev_self": 0.23308566433566433
+   },
+   "jsonl_blind": "abstain:self does not rank the prev-selected class first",
+   "with_truth_prefix": {
+    "n_classes": 99,
+    "decision": "accept",
+    "selected_is_truth": true,
+    "truth_in_pool": true,
+    "selected_self_rank": 1,
+    "spearman_prev_self": 0.38675324675324674
+   },
+   "jsonl_with_truth_prefix": "exact"
+  },
+  "e2e_A_5": {
+   "n_lr": 15,
+   "wrong_survivors_per_prefix": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "blind": {
+    "decision": "abstain_nosurvivor",
+    "n_classes": 0
+   },
+   "jsonl_blind": "abstain:no gate survivor",
+   "with_truth_prefix": {
+    "n_classes": 1,
+    "decision": "accept",
+    "selected_is_truth": true,
+    "truth_in_pool": true,
+    "selected_self_rank": 1,
+    "spearman_prev_self": null
+   },
+   "jsonl_with_truth_prefix": "exact"
+  },
+  "e2e_A_234": {
+   "n_lr": 9,
+   "wrong_survivors_per_prefix": [
+    4,
+    3,
+    4,
+    5
+   ],
+   "blind": {
+    "n_classes": 16,
+    "decision": "abstain",
+    "selected_is_truth": false,
+    "truth_in_pool": false,
+    "selected_self_rank": 13,
+    "spearman_prev_self": 0.19999999999999998
+   },
+   "jsonl_blind": "abstain:self does not rank the prev-selected class first",
+   "with_truth_prefix": {
+    "n_classes": 39,
+    "decision": "accept",
+    "selected_is_truth": true,
+    "truth_in_pool": true,
+    "selected_self_rank": 1,
+    "spearman_prev_self": 0.2374493927125506
+   },
+   "jsonl_with_truth_prefix": "exact"
+  },
+  "e2e_B_147": {
+   "n_lr": 10,
+   "wrong_survivors_per_prefix": [
+    125
+   ],
+   "blind": {
+    "n_classes": 125,
+    "decision": "abstain",
+    "selected_is_truth": false,
+    "truth_in_pool": false,
+    "selected_self_rank": 6,
+    "spearman_prev_self": 0.38106912442396307
+   },
+   "jsonl_blind": "abstain:self does not rank the prev-selected class first",
+   "with_truth_prefix": {
+    "n_classes": 260,
+    "decision": "accept",
+    "selected_is_truth": true,
+    "truth_in_pool": true,
+    "selected_self_rank": 1,
+    "spearman_prev_self": 0.3894609273919618
+   },
+   "jsonl_with_truth_prefix": "exact"
+  },
+  "e2e_B_k2_267": {
+   "n_lr": 7,
+   "wrong_survivors_per_prefix": [
+    1265,
+    1329
+   ],
+   "blind": {
+    "n_classes": 2594,
+    "decision": "accept",
+    "selected_is_truth": true,
+    "truth_in_pool": true,
+    "selected_self_rank": 1,
+    "spearman_prev_self": 0.43583076793623704
+   },
+   "jsonl_blind": "accept"
+  },
+  "e2e_A_null_262": {
+   "n_lr": 5,
+   "wrong_survivors_per_prefix": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "blind": {
+    "decision": "abstain_nosurvivor",
+    "n_classes": 0
+   },
+   "jsonl_blind": "abstain:no gate survivor"
+  },
+  "e2e_A_null_79": {
+   "n_lr": 5,
+   "wrong_survivors_per_prefix": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "blind": {
+    "decision": "abstain_nosurvivor",
+    "n_classes": 0
+   },
+   "jsonl_blind": "abstain:no gate survivor"
+  },
+  "e2e_A_null_93": {
+   "n_lr": 9,
+   "wrong_survivors_per_prefix": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "blind": {
+    "decision": "abstain_nosurvivor",
+    "n_classes": 0
+   },
+   "jsonl_blind": "abstain:no gate survivor"
+  },
+  "e2e_A_null_5": {
+   "n_lr": 15,
+   "wrong_survivors_per_prefix": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "blind": {
+    "decision": "abstain_nosurvivor",
+    "n_classes": 0
+   },
+   "jsonl_blind": "abstain:no gate survivor"
+  },
+  "e2e_B_null_147": {
+   "n_lr": 10,
+   "wrong_survivors_per_prefix": [
+    127
+   ],
+   "blind": {
+    "n_classes": 127,
+    "decision": "abstain",
+    "selected_is_truth": false,
+    "truth_in_pool": false,
+    "selected_self_rank": 14,
+    "spearman_prev_self": 0.3409319928758905
+   },
+   "jsonl_blind": "abstain:self does not rank the prev-selected class first"
+  }
+ },
+ "decision_census": {
+  "total": 24,
+  "vacuous_no_survivor": 5,
+  "vacuous_no_self_pair": 2,
+  "truth_absent_nonvacuous": 8,
+  "truth_present_nonvacuous": 9,
+  "accepts": 6,
+  "wrong_accepts": 0
+ },
+ "accept_rule_baseline_truth_absent": {
+  "pools": [
+   {
+    "tag": "e2e_A_262",
+    "n_classes": 2354,
+    "selected_self_rank": 279,
+    "spearman_prev_self": 0.33532808696109323
+   },
+   {
+    "tag": "e2e_A_79",
+    "n_classes": 2405,
+    "selected_self_rank": 1407,
+    "spearman_prev_self": 0.3097133990204973
+   },
+   {
+    "tag": "e2e_A_108",
+    "n_classes": 1952,
+    "selected_self_rank": 112,
+    "spearman_prev_self": 0.2267780198221231
+   },
+   {
+    "tag": "e2e_A_134",
+    "n_classes": 447,
+    "selected_self_rank": 168,
+    "spearman_prev_self": 0.09234704242247052
+   },
+   {
+    "tag": "e2e_A_93",
+    "n_classes": 65,
+    "selected_self_rank": 22,
+    "spearman_prev_self": 0.23308566433566433
+   },
+   {
+    "tag": "e2e_A_234",
+    "n_classes": 16,
+    "selected_self_rank": 13,
+    "spearman_prev_self": 0.19999999999999998
+   },
+   {
+    "tag": "e2e_B_147",
+    "n_classes": 125,
+    "selected_self_rank": 6,
+    "spearman_prev_self": 0.38106912442396307
+   },
+   {
+    "tag": "e2e_B_null_147",
+    "n_classes": 127,
+    "selected_self_rank": 14,
+    "spearman_prev_self": 0.3409319928758905
+   }
+  ],
+  "expected_wrong_accepts_if_prev_self_independent": 0.097,
+  "n_pools": 8
+ }
+}

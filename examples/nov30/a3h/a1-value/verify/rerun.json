@@ -1,0 +1,179 @@
+{
+ "note": "verifier rerun; hq_role_k5_j10 is a verifier condition, not part of the study",
+ "reproduction": {
+  "rows": [
+   {
+    "key": [
+     "nov27-programme",
+     "r1_donor",
+     0
+    ],
+    "max_abs_diff": 0.0
+   },
+   {
+    "key": [
+     "nov27-programme",
+     "conceal",
+     0
+    ],
+    "max_abs_diff": 0.0
+   },
+   {
+    "key": [
+     "nov27-programme",
+     "hq_exact",
+     0
+    ],
+    "max_abs_diff": 0.0
+   },
+   {
+    "key": [
+     "nov27-programme",
+     "hq_exact_conceal",
+     0
+    ],
+    "max_abs_diff": 0.0
+   },
+   {
+    "key": [
+     "nov27-programme",
+     "hq_fg_wrong",
+     0
+    ],
+    "max_abs_diff": 0.0
+   },
+   {
+    "key": [
+     "nov27-programme",
+     "hq_fg_wrong",
+     7
+    ],
+    "max_abs_diff": 0.0
+   },
+   {
+    "key": [
+     "nov27-programme",
+     "hq_j10_random",
+     4
+    ],
+    "max_abs_diff": 0.0
+   },
+   {
+    "key": [
+     "nov27-programme",
+     "hq_role_k5",
+     0
+    ],
+    "max_abs_diff": 0.0
+   },
+   {
+    "key": [
+     "nov27-programme",
+     "hq_role_k5_fg",
+     2
+    ],
+    "max_abs_diff": 0.0
+   },
+   {
+    "key": [
+     "librosa-fishin",
+     "hq_fg_wrong",
+     5
+    ],
+    "max_abs_diff": 0.0
+   }
+  ],
+  "max_abs_diff": 0.0,
+  "n": 10
+ },
+ "hq_role_k5_j10": {
+  "librosa-brahms": {
+   "draws": 5,
+   "j10_modified_frames": 240,
+   "eq_hq_role_k5": 58.48,
+   "eq_hq_role_k5_j10": 59.33,
+   "cost_j10_whole_role": 0.85,
+   "gain_hq_role_k5_vs_r1_donor": 9.81,
+   "cost_share_of_whole_role_gain_pct": 8.6,
+   "study_cost_j10_hq_frames_only": 0.38,
+   "per_draw_eq": [
+    59.31,
+    59.4,
+    59.35,
+    59.21,
+    59.37
+   ]
+  },
+  "librosa-fishin": {
+   "draws": 5,
+   "j10_modified_frames": 135,
+   "eq_hq_role_k5": 60.74,
+   "eq_hq_role_k5_j10": 61.07,
+   "cost_j10_whole_role": 0.32,
+   "gain_hq_role_k5_vs_r1_donor": 3.06,
+   "cost_share_of_whole_role_gain_pct": 10.6,
+   "study_cost_j10_hq_frames_only": 0.22,
+   "per_draw_eq": [
+    61.05,
+    61.08,
+    61.1,
+    61.04,
+    61.07
+   ]
+  },
+  "librosa-vibeace": {
+   "draws": 5,
+   "j10_modified_frames": 210,
+   "eq_hq_role_k5": 55.77,
+   "eq_hq_role_k5_j10": 56.62,
+   "cost_j10_whole_role": 0.86,
+   "gain_hq_role_k5_vs_r1_donor": 5.95,
+   "cost_share_of_whole_role_gain_pct": 14.4,
+   "study_cost_j10_hq_frames_only": 0.36,
+   "per_draw_eq": [
+    56.65,
+    56.59,
+    56.58,
+    56.66,
+    56.64
+   ]
+  },
+  "nov27-programme": {
+   "draws": 5,
+   "j10_modified_frames": 555,
+   "eq_hq_role_k5": 21.21,
+   "eq_hq_role_k5_j10": 24.89,
+   "cost_j10_whole_role": 3.69,
+   "gain_hq_role_k5_vs_r1_donor": 47.67,
+   "cost_share_of_whole_role_gain_pct": 7.7,
+   "study_cost_j10_hq_frames_only": 1.2,
+   "per_draw_eq": [
+    24.84,
+    24.95,
+    25.19,
+    24.6,
+    24.92
+   ]
+  },
+  "wangjaesan-02-seashore": {
+   "draws": 5,
+   "j10_modified_frames": 330,
+   "eq_hq_role_k5": 66.44,
+   "eq_hq_role_k5_j10": 66.98,
+   "cost_j10_whole_role": 0.54,
+   "gain_hq_role_k5_vs_r1_donor": 5.06,
+   "cost_share_of_whole_role_gain_pct": 10.8,
+   "study_cost_j10_hq_frames_only": 0.24,
+   "per_draw_eq": [
+    66.99,
+    66.99,
+    66.99,
+    66.95,
+    66.99
+   ]
+  }
+ },
+ "seconds": 21.9,
+ "workers": 2,
+ "decodes": 35
+}
