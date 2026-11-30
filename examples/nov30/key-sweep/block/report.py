@@ -69,6 +69,7 @@ def main():
     rep['strongest_rescored'] = rescored
     rep['strongest_neg'] = [dict(p_raw=b[0], p_bonf=min(1.0, b[0] * C.N_STATS * F), sweep=b[1], label=b[3]) for b in neg_all[:3]]
     rep['controls'] = {k: load(f'controls_{k}.json') for k in ('block', 'hash', 'trailer')}
+    rep['controls']['numeric_aes_9_planted'] = load('control_numeric_aes_9_planted.json')
     nums = sorted(OUT.glob('numeric_*.json'))
     rep['numeric'] = [json.loads(p.read_text()) for p in nums]
     for n in rep['numeric']:

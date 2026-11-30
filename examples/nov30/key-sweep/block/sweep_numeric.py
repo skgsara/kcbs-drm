@@ -31,7 +31,8 @@ def pt_forms(c, algo):
     return f
 
 
-def main(algo, minlen, maxlen, threads, out=None):
+def main(algo, minlen, maxlen, threads, out=None, planted_key=None):
+    """planted_key overrides the planted numeric key (use one inside MINLEN..MAXLEN for a control run)."""
     minlen, maxlen, threads = int(minlen), int(maxlen), int(threads)
     d = C.load()
     counters, ks = d['counter'], d['ks']
@@ -46,6 +47,7 @@ def main(algo, minlen, maxlen, threads, out=None):
             targets.append(f'{mode}:{pt.hex()}:{ks[der[0]].tobytes().hex()}')
             meta.append(dict(kind='deranged', pt=name, mode=mode))
     pk, pform, pmode = PLANTED[algo]
+    pk = planted_key or pk
     pkey = pk.encode() + bytes(16 - len(pk))
     ppt = pt_forms(c0, algo)[pform]
     pout = lib.ecb(pkey, ppt, dec=pmode == 'd')
@@ -82,6 +84,7 @@ def main(algo, minlen, maxlen, threads, out=None):
                real_hits=[m for m in matches if m['kind'] == 'real'],
                deranged_hits=[m for m in matches if m['kind'] == 'deranged'],
                expected_false_matches=(keys_tested or 0) * len(targets) * 2.0 ** -128)
+    res['planted_key'] = pk
     C.dump(res, out or C.OUT / f'numeric_{algo}_{minlen}_{maxlen}.json')
     print(json.dumps({k: v for k, v in res.items() if k not in ('targets', 'stderr')}, indent=1))
 
