@@ -34,6 +34,7 @@ def main():
     ap.add_argument('--jobs', type=int, default=2)
     ap.add_argument('--model', default=str(MODEL))
     ap.add_argument('--out', default=str(OUT/'dev_sanity'))
+    ap.add_argument('--rescore', action='store_true', help='re-score an existing dev.T1.pred.npz (no decoding)')
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -51,9 +52,16 @@ def main():
     keep = set(d['group_id'][sub].tolist())
     exclude = [g for g in all_targets.tolist() if g not in keep]
     t0 = time.time()
-    pred = mp.predict(inputs, out/'dev.T1.pred.npz', model_path=Path(a.model), weights=frozen_weight_vector(),
-                      jobs=a.jobs, exclude=exclude, log=lambda m: print(m, flush=True))
-    elapsed = time.time() - t0
+    prev = json.loads((out/'dev_sanity.json').read_text()) if (out/'dev_sanity.json').exists() else {}
+    if a.rescore:
+        pred = dict(np.load(out/'dev.T1.pred.npz'))
+        if sorted(set(pred['group'].tolist())) != sorted(keep):
+            raise SystemExit('existing predictions are for other groups')
+        elapsed = prev.get('seconds', float('nan'))
+    else:
+        pred = mp.predict(inputs, out/'dev.T1.pred.npz', model_path=Path(a.model), weights=frozen_weight_vector(),
+                          jobs=a.jobs, exclude=exclude, log=lambda m: print(m, flush=True))
+        elapsed = time.time() - t0
     t = np.load(truth_path)
     gid = {g: i for i, g in enumerate(t['group_id'])}
     y = np.array([t['truth'][gid[g], 11*r + j] for g, r, j in zip(pred['group'], pred['role'], pred['j'])])
@@ -64,10 +72,18 @@ def main():
     top1 = np.where(greater == 0, 1.0/ties, 0.0)
     loss = -lt/np.log(2)
     cap = np.array([g.split(':')[0] for g in pred['group']])
+    groups, gi = np.unique(pred['group'], return_inverse=True)
+    cnt, tot = np.bincount(gi), np.bincount(gi, top1)
+    brng = np.random.default_rng(20261128)
+    boot = [tot[k].sum()/cnt[k].sum() for k in (brng.integers(0, len(groups), len(groups)) for _ in range(2000))]
+    conf = np.exp(lp.max(1))
     res = dict(inputs=str(inputs), model=str(a.model), model_sha256=sha256(a.model),
                v3g120_reproduced=sel7 == v3, g20_reproduced=sel1 == g20,
                evaluation_set='select_groups(dev.T1, 200, seed 11, exclude v3g120) -> seeded subset',
                subset_seed=a.seed, groups=int(len(sub)), items=int(len(y)), top1=float(top1.mean()),
+               top1_group_bootstrap_95ci=[float(x) for x in np.quantile(boot, [0.025, 0.975])],
+               called_at_conf={str(th): dict(called=int((conf >= th).sum()),
+                                             correct=int((top1[conf >= th] == 1).sum())) for th in (0.98, 0.995)},
                mean_log2_loss=float(loss.mean()), seconds=round(elapsed, 1),
                seconds_per_item=round(elapsed/max(1, len(y)), 2),
                per_capture={c: dict(items=int((cap == c).sum()), top1=float(top1[cap == c].mean()),
