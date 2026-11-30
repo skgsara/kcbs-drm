@@ -53,10 +53,12 @@ def ulp16(x):
 def load_items(full):
     z = np.load(Path(full) / 'items.npz')
     meta = [json.loads(m) for m in z['meta']]
+    pf = {k: z[f'pf_{k}'] for k in SCORES}   # load each array once: z[...] re-reads the whole array on every access
+    esr = z['esr']
     items = []
     for i, m in enumerate(meta):
-        m['per_frame'] = {k: z[f'pf_{k}'][i].astype(np.float32) for k in SCORES}
-        m['esr'] = z['esr'][i]
+        m['per_frame'] = {k: pf[k][i].astype(np.float32) for k in SCORES}
+        m['esr'] = esr[i].copy()               # a copy, so no item keeps the full array alive
         m['families'] = [mode_family(int(x)) for x in m['modes']]
         items.append(m)
     return items
