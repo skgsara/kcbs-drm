@@ -6,6 +6,14 @@ DRM service information, checks received data packets, recovers Korean
 scrolling text and decodes supported audio frames using the 3GPP EVS reference
 decoder. Recovery varies with radio reception and the available text evidence.
 
+**November 28 handoff.** The receiver can verify frame positions on air. Recovering all 60 clear EVS words at a previously unseen broadcast counter remains open. [Verified results, recordings and the next field test](docs/receiver-handoff-2026-11-28.md)
+
+Download the **23 original radio recordings** individually from the November 28 collection.
+The JSON index gives each recording’s original name, size, SHA-256 and direct download URL.
+[Sample release](https://github.com/skgsara/kcbs-drm/releases/tag/samples-2026-11-28) · [Recording index](https://github.com/skgsara/kcbs-drm/releases/download/samples-2026-11-28/samples.json)
+
+For the simultaneous 06:17 UTC recordings on 3205 and 6140 kHz, the contributor also supplied the capture settings and CRC-checked MSC packets. [Download the capture companions](https://github.com/skgsara/kcbs-drm/releases/download/samples-2026-11-28/KCBS2_20261127T061722Z_companions.zip)
+
 This work builds on KoryoFront’s KCBS-2 receiver and Martyn’s independent
 KCBS DRM analysis. KoryoFront documented the transport layout and shared
 the March recordings in collaboration with Martyn. Martyn (martynw) contributed the variable-length text
@@ -62,6 +70,18 @@ to recover all 60 EVS words of an unseen, CRC-good counter. The November 15
 test fixes the target. Its protocol covers checks against evidence held
 back from the same broadcast and an optional comparison with a clear export.
 [Four-position milestone and target receipt](examples/nov15/validation/README.md)
+
+At counter **43288750**, two disjoint sets of recorded IQ samples each recovered all 60
+physical slots. Both receptions agreed on the 10,560 directly carried bits. The 5,280
+opaque bits per group still lack clear labels. The same receiver can now read the group's
+mono 6140 kHz recording directly using its 6 kHz intermediate frequency.
+[Disjoint-sample test and per-slot results](examples/receiver-control/sign-iq/README.md) ·
+[Mono real-IF controls](examples/receiver-control/real-if/README.md)
+
+The TCX previous-core rule matched 252/252 bits on a clear radio test and 778/778
+on clean official discontinuous-transmission vectors. Always predicting one scored
+244 and 772 on those same slots. Broadcast counter 43288750 still lacks clear labels
+for its 48 conditional bits. [Known-sender checks and a new 6140 kHz field test](examples/receiver-control/known-field-checks/README.md)
 
 A member's **22m48s recording at 3205 kHz** yielded 1,102 complete groups in
 the frozen receiver. A second pass recovered one additional group from the
