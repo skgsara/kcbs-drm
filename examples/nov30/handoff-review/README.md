@@ -9,8 +9,10 @@ binaries, and regenerate the large intermediates.
 - the ETSI EVS reference source (`work/ref/evs/src/c-code`, TS 26.443 v19.0.0);
 - the built probes (`probe/hq_pulse_probe`, `synthetic/probe_term/hq_pulse_probe_term`) and their object files;
 - `.npz`/`.npy` intermediates, among them the 20,000-draw null set (`mdct/results/step3_nulls.npz`), the synthetic
-  test signals (`probe/synth/`) and the Stage-4 per-candidate arrays;
-- the received handoff document.
+  test signals (`probe/synth/`) and the Stage-4 per-candidate arrays.
+
+The received handoff is in [docs/received-hq-blind-recovery-handoff-2026-11-30.zh.md](../../../docs/received-hq-blind-recovery-handoff-2026-11-30.zh.md),
+and our questions for its author are in [questions-for-author.md](questions-for-author.md).
 
 `probe/build.py` rebuilds the probe from the reference source plus `probe/hq_probe.diff`. It also checks that
 the reference plus the diff reproduces the patched copies exactly. The hooks are read-only.
