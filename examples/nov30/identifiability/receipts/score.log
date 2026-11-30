@@ -1,0 +1,66 @@
+eval/librivox-en-spc160-anticipation: 344 items 1156 s
+eval/librivox-en-spc160-duringmusic: 344 items 1062 s
+eval/librivox-en-spc160-withaflower: 344 items 1418 s
+eval/librivox-ko-hyun-01: 844 items 3914 s
+eval/librosa-brahms: 344 items 1027 s
+eval/librosa-fishin: 555 items 1666 s
+eval/librosa-vibeace: 366 items 1135 s
+eval/nov27-programme: 189 items 557 s
+eval/wangjaesan-02-seashore: 844 items 2464 s
+{
+ "items": 4174,
+ "joint": {
+  "L0": {
+   "role_cells": 136,
+   "all11": 0.0,
+   "groups": 22,
+   "all27": 0.0
+  },
+  "L1": {
+   "role_cells": 136,
+   "all11": 0.0,
+   "groups": 22,
+   "all27": 0.0
+  },
+  "L2": {
+   "role_cells": 104,
+   "all11": 0.0,
+   "groups": 22,
+   "all27": 0.0
+  }
+ },
+ "null": {
+  "NULL|L0": {
+   "items": 38,
+   "sources": 9,
+   "evaluable": true,
+   "flags": {
+    "top1": 0.004,
+    "mean_log2_rank": 6.98
+   },
+   "prior": {
+    "top1": 0.0,
+    "mean_log2_rank": 6.6
+   },
+   "diag": {
+    "top1": 0.028,
+    "mean_log2_rank": 6.6
+   },
+   "acoustic": {
+    "top1": 0.026,
+    "mean_log2_rank": 6.39
+   },
+   "combined": {
+    "top1": 0.026,
+    "mean_log2_rank": 6.31
+   },
+   "truth_audio": {
+    "top1": 1.0,
+    "mean_log2_rank": 0.0
+   },
+   "equivalent_candidates_median": 0.0,
+   "wrong_better_than_conceal_median": 0.708,
+   "best_scoring_wrong_minus_conceal_db_median": -1.91
+  }
+ }
+}

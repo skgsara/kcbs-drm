@@ -1,0 +1,178 @@
+{
+ "placements": [
+  "K BE in bytes 0..3",
+  "K LE in bytes 0..3",
+  "K BE in bytes 12..15 (128-bit integer)",
+  "K LE in bytes 12..15"
+ ],
+ "count_variants": [
+  "c",
+  "c-1",
+  "c+1",
+  "3c",
+  "3c+1",
+  "3c+2",
+  "bswap32(c)"
+ ],
+ "bearers": [
+  0,
+  1
+ ],
+ "directions": [
+  0,
+  1
+ ],
+ "blocks": [
+  "KS[0:16] (T1)",
+  "KS[16:32] (T2)"
+ ],
+ "transforms": [
+  "identity",
+  "bswap32-words",
+  "bitrev8"
+ ],
+ "kat": [
+  {
+   "primitive": "AES-128 VAES path / 128-EEA2",
+   "source": "3GPP TS 33.401 V19.2.0 Annex C.1 test set 1 keystream blocks 1-2",
+   "key": "d3c5d592327fb11c4035c6680af8c6d1",
+   "count": "398a59b4",
+   "expected": [
+    "71e57e24710ea81e6398b52bda5f3f94",
+    "3eede9f611328620231f3f1b328b3f88"
+   ],
+   "got": [
+    "71e57e24710ea81e6398b52bda5f3f94",
+    "3eede9f611328620231f3f1b328b3f88"
+   ],
+   "passed": true
+  },
+  {
+   "primitive": "AES-128 VAES path / 128-EEA2",
+   "source": "3GPP TS 33.401 V19.2.0 Annex C.1 test set 2 keystream blocks 1-2",
+   "key": "2bd6459f82c440e0952c49104805ff48",
+   "count": "c675a64b",
+   "expected": [
+    "27a7722127fdbabde67d5d3444bd9d78",
+    "7695ef703d743aa3d242fc6a268a0b5d"
+   ],
+   "got": [
+    "27a7722127fdbabde67d5d3444bd9d78",
+    "7695ef703d743aa3d242fc6a268a0b5d"
+   ],
+   "passed": true
+  },
+  {
+   "primitive": "AES-128 VAES path / 128-EEA2",
+   "source": "3GPP TS 33.401 V19.2.0 Annex C.1 test set 3 keystream blocks 1-2",
+   "key": "0a8b6bd8d9b08b08d64e32d1817777fb",
+   "count": "544d49cd",
+   "expected": [
+    "8835a92a83b1bdc1aa8ba14b2691367b",
+    "737eee3287777c9a9c4ad8263a44db65"
+   ],
+   "got": [
+    "8835a92a83b1bdc1aa8ba14b2691367b",
+    "737eee3287777c9a9c4ad8263a44db65"
+   ],
+   "passed": true
+  },
+  {
+   "primitive": "AES-128 VAES path / 128-EEA2",
+   "source": "3GPP TS 33.401 V19.2.0 Annex C.1 test set 4 keystream blocks 1-2",
+   "key": "aa1f95aea533bcb32eb63bf52d8f831a",
+   "count": "72d8c671",
+   "expected": [
+    "24afd6697bcdeafb0728abd549368fe7",
+    "cff4c44adf954e9ee34041a25d428c58"
+   ],
+   "got": [
+    "24afd6697bcdeafb0728abd549368fe7",
+    "cff4c44adf954e9ee34041a25d428c58"
+   ],
+   "passed": true
+  },
+  {
+   "primitive": "AES-128 VAES path / 128-EEA2",
+   "source": "3GPP TS 33.401 V19.2.0 Annex C.1 test set 5 keystream blocks 1-2",
+   "key": "9618ae46891f86578eebe90ef7a1202e",
+   "count": "c675a64b",
+   "expected": [
+    "1c369b8278628c59fb87dfff0e6dc8bc",
+    "eea7d8e73e0211da44a91a2ae3169673"
+   ],
+   "got": [
+    "1c369b8278628c59fb87dfff0e6dc8bc",
+    "eea7d8e73e0211da44a91a2ae3169673"
+   ],
+   "passed": true
+  },
+  {
+   "primitive": "AES-128 VAES path / 128-EEA2",
+   "source": "3GPP TS 33.401 V19.2.0 Annex C.1 test set 6 keystream blocks 1-2",
+   "key": "54f4e2e04c83786eec8fb5abe8e36566",
+   "count": "aca4f50f",
+   "expected": [
+    "1c2f37c85ecb94ee2467b0cad7fecb8d",
+    "d65d92ebfd4cc1e26c3361958c29aeb9"
+   ],
+   "got": [
+    "1c2f37c85ecb94ee2467b0cad7fecb8d",
+    "d65d92ebfd4cc1e26c3361958c29aeb9"
+   ],
+   "passed": true
+  }
+ ],
+ "first_group_counter": 25463783,
+ "planted": {
+  "K": 4291123122,
+  "placement": 3,
+  "count_variant": "bswap32(c)",
+  "bearer": 1,
+  "direction": 0,
+  "block": 0,
+  "transform": "bswap32-words"
+ },
+ "planted_window_hits": [
+  {
+   "K": 4291123122,
+   "placement": 3,
+   "count_variant": 6,
+   "bearer": 1,
+   "direction": 0,
+   "block": 0,
+   "target": "planted"
+  }
+ ],
+ "scan_seconds": 2014.8,
+ "scan_log": "done 4294967296 keys x 4 placements x 56 blocks in 2014.8 s",
+ "keys_scanned": 4294967296,
+ "tuples_tested": 2886218022912,
+ "hits": [
+  {
+   "K": 2992096767,
+   "placement": 2,
+   "count_variant": 6,
+   "bearer": 1,
+   "direction": 0,
+   "block": 0,
+   "target": "planted"
+  },
+  {
+   "K": 4291123122,
+   "placement": 3,
+   "count_variant": 6,
+   "bearer": 1,
+   "direction": 0,
+   "block": 0,
+   "target": "planted"
+  }
+ ],
+ "planted_found": true,
+ "negative_hits": [],
+ "real_hits_rescored": [],
+ "verdict": "null",
+ "distinct_keys": 8589934591,
+ "distinct_tuples": 1443109011288,
+ "note_post_hoc": "distinct_keys/distinct_tuples added after the run (same formula now in int32.py); the second planted hit (K=2992096767, placement 2) is the same 16-byte key as the planted K=4291123122 placement 3"
+}

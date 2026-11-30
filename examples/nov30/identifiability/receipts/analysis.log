@@ -1,0 +1,152 @@
+{
+ "controls": {
+  "null": {
+   "items": 38,
+   "prior_top1": 0.0,
+   "prior_mean_log2_rank": 6.6,
+   "top1_hits_float16_recount": 0,
+   "float16_recount": {
+    "top1": 0.0,
+    "mean_log2_rank": 6.598
+   },
+   "chance_of_failing_by_one_hit": 0.138,
+   "note": "summary.json rounds top-1 to 3 d.p. and log2 rank to 2 d.p.; the gate uses those values",
+   "pass": true
+  },
+  "planted": {
+   "items": 4174,
+   "failures": 0,
+   "passed": true
+  }
+ },
+ "decision": {
+  "outcome": "undetermined (lower and upper brackets disagree)",
+  "ungated_outcome": "undetermined (lower and upper brackets disagree)",
+  "by_bracket": {
+   "lower": {
+    "best_score_L0": "combined",
+    "all27_L0_census_common_groups": 0.0,
+    "all27_L0_census_all_groups": {
+     "flags": 0.0,
+     "prior": 0.0,
+     "diag": 0.0,
+     "acoustic": 0.0,
+     "combined": 0.0,
+     "params": 0.0
+    },
+    "L2_all11_census_of_best": 0.0,
+    "L2_note": null,
+    "L2_all11_census_max_over_scores_sensitivity": 0.0,
+    "outcome": "retire"
+   },
+   "upper": {
+    "best_score_L0": "diag",
+    "all27_L0_census_common_groups": 0.53,
+    "all27_L0_census_all_groups": {
+     "flags": 0.0,
+     "prior": 0.0,
+     "diag": 0.53,
+     "acoustic": 0.0,
+     "combined": 0.0,
+     "params": 0.0
+    },
+    "L2_all11_census_of_best": 0.392,
+    "L2_note": null,
+    "L2_all11_census_max_over_scores_sensitivity": 0.392,
+    "outcome": "keep"
+   }
+  },
+  "census_share_of_families_with_invariant_directions_or_equivalents": 96.3,
+  "census_share_with_min_D_below_1_at_all_11_bytes": 59.9,
+  "sanity_L1_hidden_top1_raw": {
+   "flags": 0.018,
+   "prior": 0.065,
+   "diag": 0.062,
+   "acoustic": 0.276,
+   "combined": 0.331,
+   "params": 0.303
+  },
+  "sanity_pass": true,
+  "sanity_params_L1_hidden": {
+   "top1": 0.303,
+   "n": 1022,
+   "reaches_0_219": true
+  },
+  "selection_note": "best of six single scores chosen on these items, on the groups every score covers (optimistic); the L2 clause uses the same score"
+ },
+ "joint_check": {
+  "L0": {
+   "summary_combined": {
+    "role_cells": 136,
+    "all11": 0.0,
+    "groups": 22,
+    "all27": 0.0
+   },
+   "here_combined_lower_raw": {
+    "all27": 0.0,
+    "all11": 0.0
+   },
+   "summary_prior": {
+    "role_cells": 136,
+    "all11": 0.0,
+    "groups": 22,
+    "all27": 0.0
+   },
+   "here_prior_lower_raw": {
+    "all27": 0.0,
+    "all11": 0.0
+   }
+  },
+  "L1": {
+   "summary_combined": {
+    "role_cells": 136,
+    "all11": 0.0,
+    "groups": 22,
+    "all27": 0.0
+   },
+   "here_combined_lower_raw": {
+    "all27": 0.0,
+    "all11": 0.0
+   },
+   "summary_prior": {
+    "role_cells": 136,
+    "all11": 0.0,
+    "groups": 22,
+    "all27": 0.0
+   },
+   "here_prior_lower_raw": {
+    "all27": 0.0,
+    "all11": 0.0
+   }
+  },
+  "L2": {
+   "summary_combined": {
+    "role_cells": 104,
+    "all11": 0.0,
+    "groups": 22,
+    "all27": 0.0
+   },
+   "here_combined_lower_raw": {
+    "all27": 0.0,
+    "all11": 0.0
+   },
+   "summary_prior": {
+    "role_cells": 104,
+    "all11": 0.0,
+    "groups": 22,
+    "all27": 0.0
+   },
+   "here_prior_lower_raw": {
+    "all27": 0.0,
+    "all11": 0.0
+   }
+  }
+ },
+ "params_items_matched": 4136,
+ "float16_mismatches": 20,
+ "common_groups": {
+  "L0": 22,
+  "L1": 22,
+  "L2": 22
+ }
+}

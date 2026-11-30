@@ -24,7 +24,7 @@ framing. Amateur operators contributed the November 19 and November 27
 recordings used below. [KoryoFront’s original decoder](https://github.com/KoryoFront/kcbs2-drm-decode) ·
 [Martyn’s KCBSDRM](https://github.com/martynw/KCBSDRM) · [Credits](docs/CREDITS.md)
 
-Planned receiver integrations are listed in the [KiwiSDR, Dream and DecDRM roadmap](docs/roadmap.md).
+Planned receiver integrations are listed in the [KiwiSDR, Dream and DecDRM roadmap](docs/roadmap.md). The plan for decoding the hidden audio roles from raw IQ alone, with the results of its first decision gates, is in the [IQ-only roadmap](docs/iq-only-roadmap.md).
 
 We compared 3250/6100 kHz AM and 3205/6140 kHz DRM using simultaneous
 four-channel IQ. The November 27 11:05 handoff also supports a shared AM/DRM

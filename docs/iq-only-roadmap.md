@@ -1,0 +1,145 @@
+# Decoding KCBS-2 DRM from raw IQ only · roadmap and week-1 decision gates (2026-11-30)
+
+**Raw IQ already gives the service, the text and exact audio for role 0. The blocker is the 27 keystream bytes per 1.2 s group that the text never reveals.**
+
+The first week's three registered studies answer the questions the roadmap hinged on:
+- **No keystream shortcut found.** The key sweep (C) found no weak or trivially keyed construction behind the revealed keystream bytes, within its enumerated families. One scan, over library random-number generators, is paused at 5 of 18 generators. The project therefore treats the hidden bytes as not derivable from the counter.
+- **In music, wrong hidden bytes cost more than missing ones.** The byte-sensitivity map (A1) shows that in music frames almost every masked byte must be exact, and that nothing short of exact bytes gets the stream below 25% equivalent frame erasure. Speech is more forgiving: filled late bytes beat concealment, and exact early bytes alone recover most intelligibility.
+- **Whole groups cannot be singled out byte by byte (A2).** No evidence type put all 27 hidden bytes of a group at rank 1, in any of 22 groups, even with every other byte of the stream known. Single bytes often can be:
+  - TCX20's first four bytes, when the role's other bytes are known, and mostly from the prefix alone;
+  - bytes 4–8 only when the role's later bytes are known;
+  - bytes 9–10 not at all.
+
+  The registered outcome retires the per-group bit-exact milestone.
+
+This page replaces the plan in the session notes. Where the work stopped, and how to pick it up, is in the [session handoff](iq-only-handoff-2026-11-30.md). Receiver integrations stay in [roadmap.md](roadmap.md). The mask-benchmark state is in the [mask-benchmark handoff](mask-benchmark-handoff-2026-11-30.md).
+
+## Where each layer stands
+
+| Layer | From raw IQ today | Evidence |
+|---|---|---|
+| RF → MSC packets | Works. How many groups come through depends heavily on the receiver | Session M, admitted groups per stream: Edogawa 6140 1,234, Yokohama 3205 317, Edogawa 3205 68. An early short Yokohama window barely decoded |
+| Transport (counter, phase, groups) | Solved | 600/600 words on the clear test service, across a counter rollover; two receivers agree on all 10,560 directly carried bits |
+| Text tail → `ks[0..15]` | Works when the text cooperates | Live, under the strict gates: about 30% of complete groups. Long archives with full carousel repeats: about 80%. Predicting the five role-1 bytes the text reveals (key bytes 11–15, benchmark T1), params scores 0.29–0.65 top-1 on real sets and 0.20–0.23 on `0x5x` mode groups |
+| Role-0 audio (15 of 60 frames) | Exact wherever `ks[0..15]` is known | |
+| The 27 hidden bytes (`ks[16..42]`) | **The blocker** | Params, the best frozen method: 0.22 top-1 per byte on the syn-dev hidden bytes (non-oracle, development set). In A2's oracle mode: 0.31 at L1 and 0.26 at L2. No group fully resolved |
+| The keystream itself | No weak construction found so far | [Key sweep](../examples/nov30/key-sweep/results.md): about 5.0 × 10^12 tuples tested in four reviewed families, all null; the seed scan is paused at 5 of 18 generators |
+
+## Week-1 decision gates
+
+### C · Is the keystream a weak construction?
+
+**No hit so far.**
+- 3GPP ciphers, 42 block-cipher configurations, hashes, HMAC and RC4 were tried under dictionary and counter-derived keys.
+- So were AES-128 and SM4 under every 32-bit key in nine encodings, MT19937 and 48-bit LCG streams, and time seeds wider than 32 bits.
+- None reproduces `ks[0..15]` on the 865 exact-label March keys.
+- Each of these four families passed known-answer tests, found planted keys and was reviewed independently.
+- The stateful family's counter-derangement negative control flagged once. The review read this as a chance extreme, and the report discloses it.
+
+The SM4 half of the 32-bit-key search finished after the first write-up, with no match, and its independent review says the null stands. One scan is unfinished: the 2^32 seed scan over 18 library generators. 5 generators are done, none matching. It stopped when the session's container was reclaimed, and can be resumed from where it stopped. It will be added to the report and reviewed before C closes.
+
+As registered, the screening corpus includes keys from the benchmark TEST captures and from the transfer split (the March dumps). The sweep reads keys, counters and text, never audio. A hit would have ended those sets' use as held-out data for mask methods. With no hit, their status is unchanged, and no mask method has read them.
+
+**Decision.** Treat the keystream as sound unless the seed scan, once finished, hits. The routes to the hidden bytes are:
+- codec redundancy (A2, A3);
+- external reference audio (D), for which the November 27 FM/CD masks are the precedent;
+- outside this project's scope, a key from an authorised receiver.
+
+The details are in [the key-sweep results](../examples/nov30/key-sweep/results.md).
+
+### A1 · How much does a wrong hidden byte hurt?
+
+**Impulse map (one corrupted role in a clean history):**
+- **TCX20** (35% of broadcast frames) is exact-or-conceal up to byte 9: a near miss is worse than concealing the role.
+- **HQ** (27%) needs bytes 1–5 exact.
+- **ACELP speech families** (35%) hinge on payload byte 6 (j = 2). Single late bytes cost little, but jointly about six exact bytes are needed before guessing beats concealment.
+
+**Steady state (every group in the receiver's real state):**
+- Concealing the hidden roles gives 62–69% equivalent i.i.d. frame erasure, which is about today's receiver.
+- No strategy without exact bytes reaches 25%.
+- The best strategy without any exact hidden byte fills role 1 from a neighbouring frame and conceals roles 2–3. In speech it gives eSTOI 0.49 and 51–54% equivalent erasure.
+- In speech, exact bytes j ≤ 4 of the hidden roles, with the late bytes filled from a neighbouring frame, give eSTOI 0.76 against 0.32 for concealment. In music the same gives nothing.
+
+**Decision (registered rule).** Exact bytes are required for any perceptual milestone at these levels, so the next method must recover bytes exactly, not approximately. A receiver can still choose per frame from the clear mode byte: conceal TCX and HQ role frames it cannot resolve, and decode ACELP frames once their early bytes are right.
+
+The details are in [the A1 results](../examples/nov30/byte-sensitivity/results.md).
+
+### A2 · Can the hidden bytes be singled out?
+
+**Oracle ladder.** All 256 values of one hidden byte were decoded and ranked by six scores that use no reference audio. Three levels of what else is known:
+- **L0:** every other byte of the stream;
+- **L1:** the other hidden roles erased, as in a receiver, but the target role's own other bytes known, including its later hidden bytes;
+- **L2:** only the bytes before this one in the role.
+
+| | L0 | L1 | L2 |
+|---|---|---|---|
+| Hidden byte at rank 1, best single score (census-weighted) | 0.44 (combined) | 0.33 (combined) | 0.26 (params) |
+| All 27 hidden bytes of a group at rank 1, any score | 0 of 22 | 0 of 22 | 0 of 22 |
+| All 11 bytes of a role at rank 1, any score | 0 of 136 | 0 of 136 | 0 of 104 |
+
+**What else it shows:**
+- **Not a codec limit.** Wrong values almost never decode identically to the truth: 24 of 4,136 items have any bit-identical wrong candidate. The bytes are there to find. What is missing is a way to tell the right decode from 255 wrong ones without reference audio.
+- **Late bytes need the later bytes.** In TCX20, bytes 4–8 are must-exact in A1. These scores identify them 0.62–0.81 of the time at L1, but only 0.02–0.50 at L2. Byte-by-byte recovery with these scores cannot get them. Inferring a role's late bytes jointly might.
+- **Confident calls are reliable.** Params' calls at a maximum probability of at least 0.98 cover 11% of the hidden bytes at L1, and all 111 were right. At L2, where the role's later bytes are unknown, they cover 5.7%, and all 44 were right. On the benchmark sets, params' byte calls at the registered T(bytes, 0.995) threshold, on role-1 bytes j0–j4, were wrong at most 3 times per set ([mask-benchmark handoff](mask-benchmark-handoff-2026-11-30.md)).
+
+**Decision (registered rule): retire.** The per-group bit-exact (60/60) milestone is not attainable from codec redundancy with these evidence types. The rule is conditional on C staying null.
+
+How the outcome was reached:
+- **The registered analysis was undetermined.** Float16 storage left the ties of one discrete score unresolved.
+- **The registered rules on exact float32 values give retire.** The float32 values come from an unregistered but exact resolution step, checked by re-decoding 594 items.
+
+Two caveats:
+- **It is a lower bound.** A joint method or a new evidence type could do better.
+- **Small joint sample.** The joint figure rests on 22 groups from 9 sources, so rates of about 13–16% or more are not excluded.
+
+The details are in [the A2 results](../examples/nov30/identifiability/results.md).
+
+## Revised roadmap
+
+**The milestone changes from bit-exact to perceptual.** The target becomes listenable audio, measured as A1 measured it:
+- equivalent i.i.d. frame erasure;
+- for speech, eSTOI.
+
+**The baseline to beat** is the best strategy that recovers no hidden byte. Measured in A1's harness, it fills role 1 from a neighbouring frame and conceals roles 2–3:
+- **speech:** eSTOI 0.49, 51–54% equivalent erasure;
+- **music:** concealment's 64%.
+
+Today's receiver, which conceals all hidden roles, is worse: eSTOI 0.32 and 62–69%. Every A3 step must show a gain that comes from committed hidden bytes, so it is compared with the same policy with its commits removed. Exact bytes stay the means, because A1 shows that near misses in TCX and HQ are worse than concealing.
+
+**A3 · Confidence-gated partial decode, then whole-role inference (weeks 2–6).**
+1. **A3.0, the cheap step (week 2).** Decode with what is already reliable, conceal the rest, and measure the steady state with A1's tools. The policy, chosen per role frame from the clear mode byte:
+   - commit params' calls at ≥ 0.98 on hidden bytes;
+   - decode ACELP role frames once their early bytes (j ≤ 4) are committed, with the late bytes filled from a neighbouring frame;
+   - conceal TCX20 and HQ role frames whose must-exact bytes are not all committed.
+
+   A3.0 can gain only in ACELP role frames. Params never makes a confident call on TCX20 j5–j9, so TCX20 and HQ hidden-role frames stay concealed until A3.1. The committed TCX20 j0–j3 become the prefix that A3.1 conditions on.
+2. **A3.1, whole-role inference for the late bytes.** Search a role's late bytes jointly across its 15 frames, or marginalise over them, scored with params-style field priors plus the acoustic evidence.
+   - **In scope:** TCX20 j4–j8, and the other families' must-exact bytes.
+   - **Why there:** A2 says the information is there. The same scores reach 0.6–0.8 per byte when the later bytes are known.
+   - **Output per role:** commit, fill or conceal, from calibrated confidence.
+3. **Gate and A4.** Register and freeze each step before it sees held-out data. Neither step touches sealed data until it beats the no-recovery baseline on synthetic dev data. The perceptual claim is then scored once on the still-sealed syn-test set, which has exact truth for the hidden bytes (A4). A prospective recording has no labels for the hidden bytes, so it can only test a method against reference audio where some exists.
+
+**B · Text-key coverage (start week 2).** Without `ks[0..15]` a group loses role 0 too, so coverage multiplies every gain above. The aim is to close the gap between about 30% live and about 80% in archives. The means:
+- a CRC-constrained record search with a language model;
+- templates from the bulletin archive;
+- handling of carousel period changes.
+
+**D · Reference audio (whenever matching windows exist).** Wrong values almost never decode identically, so a good enough reference could separate them. Reference audio is the evidence type the six A2 scores lack.
+
+What exists already:
+- **A positive precedent.** On November 27, FM and CD copies of the same performance recovered seven full TCX masks, 105 frames ([mask validation](nov27-mask-validation.md)).
+- **AM as a weaker reference.** Simultaneous AM sits on the same clock in one IQ stream, but it is degraded, and it carries the same programme only in some windows.
+- **The one direct AM test was unresolved.** A group member scored two hidden low bits against AM, with four candidates per test. The correct value came uniquely first in 3/15 and 1/15 held-out groups.
+
+The next measurement:
+- AM-referenced identifiability on matched windows;
+- an automatic detector that turns the mode on only when role-0 audio matches AM.
+
+**E · Receiver (once A3.0 beats the no-recovery baseline).** The pieces:
+- one command from IQ to text, audio and a coverage report;
+- streaming with a persistent decoder;
+- soft-decision combining across receivers.
+
+The KiwiSDR, Dream and DecDRM integrations in [roadmap.md](roadmap.md) follow.
+
+**C · Closed unless the seed scan hits.** The 2^32 seed scan has 13 generators left, at about 1–2 hours each. It will be resumed in a background session and reviewed when it finishes. A hit would void A2's decision and skip straight to E. Otherwise the key side stops here.

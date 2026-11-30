@@ -1,0 +1,1367 @@
+{
+ "AES-128": {
+  "passed": true,
+  "vectors": 386,
+  "sources": [
+   "FIPS PUB 197 (2001) Appendix C, https://csrc.nist.gov/files/pubs/fips/197/final/docs/fips-197.pdf",
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/block/aes.vec"
+  ],
+  "samples": [
+   {
+    "key": "000102030405060708090a0b0c0d0e0f",
+    "pt": "00112233445566778899aabbccddeeff",
+    "ct": "69c4e0d86a7b0430d8cdb78070b4c55a",
+    "ok": true
+   }
+  ]
+ },
+ "AES-192": {
+  "passed": true,
+  "vectors": 453,
+  "sources": [
+   "FIPS PUB 197 (2001) Appendix C, https://csrc.nist.gov/files/pubs/fips/197/final/docs/fips-197.pdf",
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/block/aes.vec"
+  ],
+  "samples": [
+   {
+    "key": "000102030405060708090a0b0c0d0e0f1011121314151617",
+    "pt": "00112233445566778899aabbccddeeff",
+    "ct": "dda97ca4864cdfe06eaf70a0ec0d7191",
+    "ok": true
+   }
+  ]
+ },
+ "AES-256": {
+  "passed": true,
+  "vectors": 517,
+  "sources": [
+   "FIPS PUB 197 (2001) Appendix C, https://csrc.nist.gov/files/pubs/fips/197/final/docs/fips-197.pdf",
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/block/aes.vec"
+  ],
+  "samples": [
+   {
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "pt": "00112233445566778899aabbccddeeff",
+    "ct": "8ea2b7ca516745bfeafc49904b496089",
+    "ok": true
+   }
+  ]
+ },
+ "SM4": {
+  "passed": true,
+  "vectors": 24,
+  "sources": [
+   "GB/T 32907-2016 Appendix A examples as reproduced in draft-ribose-cfrg-sm4-10, https://www.ietf.org/archive/id/draft-ribose-cfrg-sm4-10.txt",
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/block/sm4.vec"
+  ],
+  "samples": [
+   {
+    "key": "0123456789abcdeffedcba9876543210",
+    "pt": "0123456789abcdeffedcba9876543210",
+    "ct": "681edf34d206965e86b3e94f536e4246",
+    "ok": true
+   },
+   {
+    "key": "0123456789abcdeffedcba9876543210",
+    "pt": "0123456789abcdeffedcba9876543210",
+    "ct": "595298c7c6fd271f0402f804c33d3f66",
+    "note": "10^6 iterations",
+    "ok": true
+   }
+  ]
+ },
+ "SEED": {
+  "passed": true,
+  "vectors": 4,
+  "sources": [
+   "RFC 4269 Appendix B (SEED), https://www.rfc-editor.org/rfc/rfc4269.txt"
+  ],
+  "samples": [
+   {
+    "key": "00000000000000000000000000000000",
+    "pt": "000102030405060708090A0B0C0D0E0F",
+    "ct": "5EBAC6E0054E166819AFF1CC6D346CDB",
+    "ok": true
+   },
+   {
+    "key": "000102030405060708090A0B0C0D0E0F",
+    "pt": "00000000000000000000000000000000",
+    "ct": "C11F22F20140505084483597E4370F43",
+    "ok": true
+   },
+   {
+    "key": "4706480851E61BE85D74BFB3FD956185",
+    "pt": "83A2F8A288641FB9A4E9A5CC2F131C7D",
+    "ct": "EE54D13EBCAE706D226BC3142CD40D4A",
+    "ok": true
+   }
+  ]
+ },
+ "Camellia-128": {
+  "passed": true,
+  "vectors": 8,
+  "sources": [
+   "RFC 3713 Appendix A (Camellia), https://www.rfc-editor.org/rfc/rfc3713.txt",
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/block/camellia.vec"
+  ],
+  "samples": [
+   {
+    "key": "0123456789abcdeffedcba9876543210",
+    "pt": "0123456789abcdeffedcba9876543210",
+    "ct": "67673138549669730857065648eabe43",
+    "ok": true
+   }
+  ]
+ },
+ "Camellia-192": {
+  "passed": true,
+  "vectors": 5,
+  "sources": [
+   "RFC 3713 Appendix A (Camellia), https://www.rfc-editor.org/rfc/rfc3713.txt",
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/block/camellia.vec"
+  ],
+  "samples": [
+   {
+    "key": "0123456789abcdeffedcba98765432100011223344556677",
+    "pt": "0123456789abcdeffedcba9876543210",
+    "ct": "b4993401b3e996f84ee5cee7d79b09b9",
+    "ok": true
+   }
+  ]
+ },
+ "Camellia-256": {
+  "passed": true,
+  "vectors": 7,
+  "sources": [
+   "RFC 3713 Appendix A (Camellia), https://www.rfc-editor.org/rfc/rfc3713.txt",
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/block/camellia.vec"
+  ],
+  "samples": [
+   {
+    "key": "0123456789abcdeffedcba987654321000112233445566778899aabbccddeeff",
+    "pt": "0123456789abcdeffedcba9876543210",
+    "ct": "9acc237dff16d76c20ef7c919e3a7509",
+    "ok": true
+   }
+  ]
+ },
+ "Kuznyechik": {
+  "passed": true,
+  "vectors": 66,
+  "sources": [
+   "RFC 7801 section 5.5 (Kuznyechik), https://www.rfc-editor.org/rfc/rfc7801.txt",
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/block/kuznyechik.vec"
+  ],
+  "samples": [
+   {
+    "key": "8899aabbccddeeff0011223344556677fedcba98765432100123456789abcdef",
+    "pt": "1122334455667700ffeeddccbbaa9988",
+    "ct": "7f679d90bebc24305a468d42b9d4edcd",
+    "ok": true
+   }
+  ]
+ },
+ "DES": {
+  "passed": true,
+  "vectors": 258,
+  "sources": [
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/block/des.vec [DES]"
+  ],
+  "samples": [
+   {
+    "key": "0113B970FD34F2CE",
+    "pt": "059B5E0851CF143A",
+    "ct": "86A560F10EC6D85B",
+    "ok": true
+   },
+   {
+    "key": "0123456789ABCDEF",
+    "pt": "4E6F772069732074",
+    "ct": "3FA40E8A984D4815",
+    "ok": true
+   },
+   {
+    "key": "0123456789ABCDEF",
+    "pt": "666F7220616C6C2068652074696D6520",
+    "ct": "893D51EC4B563B536A271787AB8883F9",
+    "ok": true
+   }
+  ]
+ },
+ "3DES-2key": {
+  "passed": true,
+  "vectors": 18,
+  "sources": [
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/block/des.vec [TripleDES]"
+  ],
+  "samples": [
+   {
+    "key": "0123456789ABCDEFFEDCBA9876543210",
+    "pt": "0123456789ABCDE7",
+    "ct": "7F1D0A77826B8AFF",
+    "ok": true
+   },
+   {
+    "key": "0123456789ABCDEF0123456789ABCDEF",
+    "pt": "4E6F772069732074",
+    "ct": "3FA40E8A984D4815",
+    "ok": true
+   },
+   {
+    "key": "04B915BA43FEB5B604B915BA43FEB5B6",
+    "pt": "42FD443059577FA2",
+    "ct": "AF37FB421F8C4095",
+    "ok": true
+   }
+  ]
+ },
+ "3DES-3key": {
+  "passed": true,
+  "vectors": 39,
+  "sources": [
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/block/des.vec [TripleDES]"
+  ],
+  "samples": [
+   {
+    "key": "04B915BA43FEB5B604B915BA43FEB5B604B915BA43FEB5B6",
+    "pt": "42FD443059577FA2",
+    "ct": "AF37FB421F8C4095",
+    "ok": true
+   },
+   {
+    "key": "0123456789ABCDEF5555555555555555FEDCBA9876543210",
+    "pt": "736F6D6564617461",
+    "ct": "18D748E563620572",
+    "ok": true
+   },
+   {
+    "key": "0352020767208217860287665908219864056ABDFEA93457",
+    "pt": "7371756967676C65",
+    "ct": "C07D2A0FA566FA30",
+    "ok": true
+   }
+  ]
+ },
+ "Blowfish-8": {
+  "passed": true,
+  "vectors": 118,
+  "sources": [
+   "Eric Young Blowfish test vectors on schneier.com, https://www.schneier.com/wp-content/uploads/2015/12/vectors-2.txt",
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/block/blowfish.vec"
+  ],
+  "samples": [
+   {
+    "key": "0000000000000000",
+    "pt": "0000000000000000",
+    "ct": "4EF997456198DD78",
+    "ok": true
+   },
+   {
+    "key": "FFFFFFFFFFFFFFFF",
+    "pt": "FFFFFFFFFFFFFFFF",
+    "ct": "51866FD5B85ECB8A",
+    "ok": true
+   },
+   {
+    "key": "3000000000000000",
+    "pt": "1000000000000001",
+    "ct": "7D856F9A613063F2",
+    "ok": true
+   }
+  ]
+ },
+ "Blowfish-16": {
+  "passed": true,
+  "vectors": 118,
+  "sources": [
+   "Eric Young Blowfish test vectors on schneier.com, https://www.schneier.com/wp-content/uploads/2015/12/vectors-2.txt",
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/block/blowfish.vec"
+  ],
+  "samples": [
+   {
+    "key": "0000000000000000",
+    "pt": "0000000000000000",
+    "ct": "4EF997456198DD78",
+    "ok": true
+   },
+   {
+    "key": "FFFFFFFFFFFFFFFF",
+    "pt": "FFFFFFFFFFFFFFFF",
+    "ct": "51866FD5B85ECB8A",
+    "ok": true
+   },
+   {
+    "key": "3000000000000000",
+    "pt": "1000000000000001",
+    "ct": "7D856F9A613063F2",
+    "ok": true
+   }
+  ]
+ },
+ "Blowfish-32": {
+  "passed": true,
+  "vectors": 118,
+  "sources": [
+   "Eric Young Blowfish test vectors on schneier.com, https://www.schneier.com/wp-content/uploads/2015/12/vectors-2.txt",
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/block/blowfish.vec"
+  ],
+  "samples": [
+   {
+    "key": "0000000000000000",
+    "pt": "0000000000000000",
+    "ct": "4EF997456198DD78",
+    "ok": true
+   },
+   {
+    "key": "FFFFFFFFFFFFFFFF",
+    "pt": "FFFFFFFFFFFFFFFF",
+    "ct": "51866FD5B85ECB8A",
+    "ok": true
+   },
+   {
+    "key": "3000000000000000",
+    "pt": "1000000000000001",
+    "ct": "7D856F9A613063F2",
+    "ok": true
+   }
+  ]
+ },
+ "Blowfish-56": {
+  "passed": true,
+  "vectors": 118,
+  "sources": [
+   "Eric Young Blowfish test vectors on schneier.com, https://www.schneier.com/wp-content/uploads/2015/12/vectors-2.txt",
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/block/blowfish.vec"
+  ],
+  "samples": [
+   {
+    "key": "0000000000000000",
+    "pt": "0000000000000000",
+    "ct": "4EF997456198DD78",
+    "ok": true
+   },
+   {
+    "key": "FFFFFFFFFFFFFFFF",
+    "pt": "FFFFFFFFFFFFFFFF",
+    "ct": "51866FD5B85ECB8A",
+    "ok": true
+   },
+   {
+    "key": "3000000000000000",
+    "pt": "1000000000000001",
+    "ct": "7D856F9A613063F2",
+    "ok": true
+   }
+  ]
+ },
+ "Blowfish-raw": {
+  "passed": true,
+  "vectors": 118,
+  "sources": [
+   "Eric Young Blowfish test vectors on schneier.com, https://www.schneier.com/wp-content/uploads/2015/12/vectors-2.txt",
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/block/blowfish.vec"
+  ],
+  "samples": [
+   {
+    "key": "0000000000000000",
+    "pt": "0000000000000000",
+    "ct": "4EF997456198DD78",
+    "ok": true
+   },
+   {
+    "key": "FFFFFFFFFFFFFFFF",
+    "pt": "FFFFFFFFFFFFFFFF",
+    "ct": "51866FD5B85ECB8A",
+    "ok": true
+   },
+   {
+    "key": "3000000000000000",
+    "pt": "1000000000000001",
+    "ct": "7D856F9A613063F2",
+    "ok": true
+   }
+  ]
+ },
+ "CAST5-5": {
+  "passed": true,
+  "vectors": 51,
+  "sources": [
+   "RFC 2144 Appendix B.1 (CAST-128), https://www.rfc-editor.org/rfc/rfc2144.txt",
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/block/cast128.vec"
+  ],
+  "samples": [
+   {
+    "key": "0123456712345678234567893456789A",
+    "pt": "0123456789ABCDEF",
+    "ct": "238B4FE5847E44B2",
+    "ok": true
+   },
+   {
+    "key": "01234567123456782345",
+    "pt": "0123456789ABCDEF",
+    "ct": "EB6A711A2C02271B",
+    "ok": true
+   },
+   {
+    "key": "0123456712",
+    "pt": "0123456789ABCDEF",
+    "ct": "7AC816D16E9B302E",
+    "ok": true
+   }
+  ]
+ },
+ "CAST5-8": {
+  "passed": true,
+  "vectors": 51,
+  "sources": [
+   "RFC 2144 Appendix B.1 (CAST-128), https://www.rfc-editor.org/rfc/rfc2144.txt",
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/block/cast128.vec"
+  ],
+  "samples": [
+   {
+    "key": "0123456712345678234567893456789A",
+    "pt": "0123456789ABCDEF",
+    "ct": "238B4FE5847E44B2",
+    "ok": true
+   },
+   {
+    "key": "01234567123456782345",
+    "pt": "0123456789ABCDEF",
+    "ct": "EB6A711A2C02271B",
+    "ok": true
+   },
+   {
+    "key": "0123456712",
+    "pt": "0123456789ABCDEF",
+    "ct": "7AC816D16E9B302E",
+    "ok": true
+   }
+  ]
+ },
+ "CAST5-16": {
+  "passed": true,
+  "vectors": 51,
+  "sources": [
+   "RFC 2144 Appendix B.1 (CAST-128), https://www.rfc-editor.org/rfc/rfc2144.txt",
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/block/cast128.vec"
+  ],
+  "samples": [
+   {
+    "key": "0123456712345678234567893456789A",
+    "pt": "0123456789ABCDEF",
+    "ct": "238B4FE5847E44B2",
+    "ok": true
+   },
+   {
+    "key": "01234567123456782345",
+    "pt": "0123456789ABCDEF",
+    "ct": "EB6A711A2C02271B",
+    "ok": true
+   },
+   {
+    "key": "0123456712",
+    "pt": "0123456789ABCDEF",
+    "ct": "7AC816D16E9B302E",
+    "ok": true
+   }
+  ]
+ },
+ "CAST5-raw": {
+  "passed": true,
+  "vectors": 51,
+  "sources": [
+   "RFC 2144 Appendix B.1 (CAST-128), https://www.rfc-editor.org/rfc/rfc2144.txt",
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/block/cast128.vec"
+  ],
+  "samples": [
+   {
+    "key": "0123456712345678234567893456789A",
+    "pt": "0123456789ABCDEF",
+    "ct": "238B4FE5847E44B2",
+    "ok": true
+   },
+   {
+    "key": "01234567123456782345",
+    "pt": "0123456789ABCDEF",
+    "ct": "EB6A711A2C02271B",
+    "ok": true
+   },
+   {
+    "key": "0123456712",
+    "pt": "0123456789ABCDEF",
+    "ct": "7AC816D16E9B302E",
+    "ok": true
+   }
+  ]
+ },
+ "IDEA": {
+  "passed": true,
+  "vectors": 542,
+  "sources": [
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/block/idea.vec"
+  ],
+  "samples": [
+   {
+    "key": "ED1BCC9E9267925F3132BA3A8CF9B764",
+    "pt": "7409000000000000",
+    "ct": "E18315C171B83765",
+    "ok": true
+   },
+   {
+    "key": "729A27ED8F5C3E8BAF16560D14C90B43",
+    "pt": "D53FABBF94FF8B5F",
+    "ct": "1D0CB2AF1654820A",
+    "ok": true
+   },
+   {
+    "key": "729A27ED8F5C3E8BAF16560D14C90B43",
+    "pt": "848F836780938169",
+    "ct": "D7E0468226D0FC56",
+    "ok": true
+   }
+  ]
+ },
+ "TEA-BE": {
+  "passed": true,
+  "vectors": 64,
+  "sources": [
+   "Crypto++ TestVectors/tea.txt (source: klockstone teavect.htm), https://raw.githubusercontent.com/weidai11/cryptopp/master/TestVectors/tea.txt"
+  ],
+  "samples": [
+   {
+    "key": "00000000000000000000000000000000",
+    "pt": "0000000000000000",
+    "ct": "41ea3a0a94baa940",
+    "rounds": 32,
+    "ok": true
+   },
+   {
+    "key": "00000000000000000000000041ea3a0a",
+    "pt": "94baa94000000000",
+    "ct": "4e8e78297d8236d8",
+    "rounds": 32,
+    "ok": true
+   }
+  ]
+ },
+ "TEA-LE": {
+  "passed": true,
+  "vectors": 64,
+  "sources": [
+   "Crypto++ TestVectors/tea.txt (source: klockstone teavect.htm), https://raw.githubusercontent.com/weidai11/cryptopp/master/TestVectors/tea.txt (LE byte order = per-word byte reversal of the same vectors)"
+  ],
+  "samples": [
+   {
+    "key": "00000000000000000000000000000000",
+    "pt": "0000000000000000",
+    "ct": "41ea3a0a94baa940",
+    "rounds": 32,
+    "ok": true
+   },
+   {
+    "key": "00000000000000000000000041ea3a0a",
+    "pt": "94baa94000000000",
+    "ct": "4e8e78297d8236d8",
+    "rounds": 32,
+    "ok": true
+   }
+  ]
+ },
+ "XTEA-BE": {
+  "passed": true,
+  "vectors": 64,
+  "sources": [
+   "Crypto++ TestVectors/tea.txt (source: klockstone teavect.htm), https://raw.githubusercontent.com/weidai11/cryptopp/master/TestVectors/tea.txt"
+  ],
+  "samples": [
+   {
+    "key": "00000000000000000000000000000000",
+    "pt": "0000000000000000",
+    "ct": "000000009e3779b9",
+    "rounds": 1,
+    "ok": true
+   },
+   {
+    "key": "00000000000000000000000000000000",
+    "pt": "9e3779b900000000",
+    "ct": "ec01a1deaaa0256d",
+    "rounds": 2,
+    "ok": true
+   }
+  ]
+ },
+ "XTEA-LE": {
+  "passed": true,
+  "vectors": 64,
+  "sources": [
+   "Crypto++ TestVectors/tea.txt (source: klockstone teavect.htm), https://raw.githubusercontent.com/weidai11/cryptopp/master/TestVectors/tea.txt (LE byte order = per-word byte reversal of the same vectors)"
+  ],
+  "samples": [
+   {
+    "key": "00000000000000000000000000000000",
+    "pt": "0000000000000000",
+    "ct": "000000009e3779b9",
+    "rounds": 1,
+    "ok": true
+   },
+   {
+    "key": "00000000000000000000000000000000",
+    "pt": "9e3779b900000000",
+    "ct": "ec01a1deaaa0256d",
+    "rounds": 2,
+    "ok": true
+   }
+  ]
+ },
+ "GOST-Z-LE": {
+  "passed": true,
+  "vectors": 1,
+  "sources": [
+   "libgcrypt tests/basic.c check_gost28147_cipher_basic, https://raw.githubusercontent.com/gpg/libgcrypt/master/tests/basic.c OID 1.2.643.7.1.2.5.1.1"
+  ],
+  "samples": [
+   {
+    "key": "8182838485868788898a8b8c8d8e8f80d1d2d3d4d5d6d7d8d9dadbdcdddedfd0",
+    "pt": "0102030405060708",
+    "ct": "ce5a5ed7e0577a5f",
+    "ok": true
+   }
+  ]
+ },
+ "GOST-Z-BE": {
+  "passed": true,
+  "vectors": 2,
+  "sources": [
+   "libgcrypt tests/basic.c check_gost28147_cipher_basic, https://raw.githubusercontent.com/gpg/libgcrypt/master/tests/basic.c OID 1.2.643.7.1.2.5.1.1 (BE layout mapping)",
+   "RFC 8891 Appendix A.3-A.4 (Magma), https://www.rfc-editor.org/rfc/rfc8891.txt"
+  ],
+  "samples": [
+   {
+    "key": "ffeeddccbbaa99887766554433221100f0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+    "pt": "fedcba9876543210",
+    "ct": "4ee901e5c2d8ca3d",
+    "ok": true
+   }
+  ]
+ },
+ "GOST-test-LE": {
+  "passed": true,
+  "vectors": 1,
+  "sources": [
+   "libgcrypt tests/basic.c check_gost28147_cipher_basic, https://raw.githubusercontent.com/gpg/libgcrypt/master/tests/basic.c OID 1.2.643.2.2.31.0"
+  ],
+  "samples": [
+   {
+    "key": "8182838485868788898a8b8c8d8e8f80d1d2d3d4d5d6d7d8d9dadbdcdddedfd0",
+    "pt": "0102030405060708",
+    "ct": "9856cf8bfcc282f4",
+    "ok": true
+   }
+  ]
+ },
+ "GOST-test-BE": {
+  "passed": true,
+  "vectors": 1,
+  "sources": [
+   "libgcrypt tests/basic.c check_gost28147_cipher_basic, https://raw.githubusercontent.com/gpg/libgcrypt/master/tests/basic.c OID 1.2.643.2.2.31.0 (BE layout mapping)"
+  ],
+  "samples": []
+ },
+ "GOST-cpA-LE": {
+  "passed": true,
+  "vectors": 1,
+  "sources": [
+   "libgcrypt tests/basic.c check_gost28147_cipher_basic, https://raw.githubusercontent.com/gpg/libgcrypt/master/tests/basic.c OID 1.2.643.2.2.31.1"
+  ],
+  "samples": [
+   {
+    "key": "8182838485868788898a8b8c8d8e8f80d1d2d3d4d5d6d7d8d9dadbdcdddedfd0",
+    "pt": "0102030405060708",
+    "ct": "668184aedc48c917",
+    "ok": true
+   }
+  ]
+ },
+ "GOST-cpA-BE": {
+  "passed": true,
+  "vectors": 1,
+  "sources": [
+   "libgcrypt tests/basic.c check_gost28147_cipher_basic, https://raw.githubusercontent.com/gpg/libgcrypt/master/tests/basic.c OID 1.2.643.2.2.31.1 (BE layout mapping)"
+  ],
+  "samples": []
+ },
+ "GOST-cpB-LE": {
+  "passed": true,
+  "vectors": 1,
+  "sources": [
+   "libgcrypt tests/basic.c check_gost28147_cipher_basic, https://raw.githubusercontent.com/gpg/libgcrypt/master/tests/basic.c OID 1.2.643.2.2.31.2"
+  ],
+  "samples": [
+   {
+    "key": "8182838485868788898a8b8c8d8e8f80d1d2d3d4d5d6d7d8d9dadbdcdddedfd0",
+    "pt": "0102030405060708",
+    "ct": "dbee81147b74b0f2",
+    "ok": true
+   }
+  ]
+ },
+ "GOST-cpB-BE": {
+  "passed": true,
+  "vectors": 1,
+  "sources": [
+   "libgcrypt tests/basic.c check_gost28147_cipher_basic, https://raw.githubusercontent.com/gpg/libgcrypt/master/tests/basic.c OID 1.2.643.2.2.31.2 (BE layout mapping)"
+  ],
+  "samples": []
+ },
+ "GOST-cpC-LE": {
+  "passed": true,
+  "vectors": 1,
+  "sources": [
+   "libgcrypt tests/basic.c check_gost28147_cipher_basic, https://raw.githubusercontent.com/gpg/libgcrypt/master/tests/basic.c OID 1.2.643.2.2.31.3"
+  ],
+  "samples": [
+   {
+    "key": "8182838485868788898a8b8c8d8e8f80d1d2d3d4d5d6d7d8d9dadbdcdddedfd0",
+    "pt": "0102030405060708",
+    "ct": "31a3859d0aeeb80e",
+    "ok": true
+   }
+  ]
+ },
+ "GOST-cpC-BE": {
+  "passed": true,
+  "vectors": 1,
+  "sources": [
+   "libgcrypt tests/basic.c check_gost28147_cipher_basic, https://raw.githubusercontent.com/gpg/libgcrypt/master/tests/basic.c OID 1.2.643.2.2.31.3 (BE layout mapping)"
+  ],
+  "samples": []
+ },
+ "GOST-cpD-LE": {
+  "passed": true,
+  "vectors": 1,
+  "sources": [
+   "libgcrypt tests/basic.c check_gost28147_cipher_basic, https://raw.githubusercontent.com/gpg/libgcrypt/master/tests/basic.c OID 1.2.643.2.2.31.4"
+  ],
+  "samples": [
+   {
+    "key": "8182838485868788898a8b8c8d8e8f80d1d2d3d4d5d6d7d8d9dadbdcdddedfd0",
+    "pt": "0102030405060708",
+    "ct": "b1323e0b2173cbd1",
+    "ok": true
+   }
+  ]
+ },
+ "GOST-cpD-BE": {
+  "passed": true,
+  "vectors": 1,
+  "sources": [
+   "libgcrypt tests/basic.c check_gost28147_cipher_basic, https://raw.githubusercontent.com/gpg/libgcrypt/master/tests/basic.c OID 1.2.643.2.2.31.4 (BE layout mapping)"
+  ],
+  "samples": []
+ },
+ "GOST-r3411test-LE": {
+  "passed": true,
+  "vectors": 19,
+  "sources": [
+   "libgcrypt tests/basic.c check_gost28147_cipher_basic, https://raw.githubusercontent.com/gpg/libgcrypt/master/tests/basic.c OID 1.2.643.2.2.30.0",
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/block/gost_28147.vec"
+  ],
+  "samples": [
+   {
+    "key": "8182838485868788898a8b8c8d8e8f80d1d2d3d4d5d6d7d8d9dadbdcdddedfd0",
+    "pt": "0102030405060708",
+    "ct": "ced52a7ff7f260d5",
+    "ok": true
+   }
+  ]
+ },
+ "GOST-r3411test-BE": {
+  "passed": true,
+  "vectors": 1,
+  "sources": [
+   "libgcrypt tests/basic.c check_gost28147_cipher_basic, https://raw.githubusercontent.com/gpg/libgcrypt/master/tests/basic.c OID 1.2.643.2.2.30.0 (BE layout mapping)"
+  ],
+  "samples": []
+ },
+ "GOST-r3411cp-LE": {
+  "passed": true,
+  "vectors": 11,
+  "sources": [
+   "libgcrypt tests/basic.c check_gost28147_cipher_basic, https://raw.githubusercontent.com/gpg/libgcrypt/master/tests/basic.c OID 1.2.643.2.2.30.1",
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/block/gost_28147.vec"
+  ],
+  "samples": [
+   {
+    "key": "8182838485868788898a8b8c8d8e8f80d1d2d3d4d5d6d7d8d9dadbdcdddedfd0",
+    "pt": "0102030405060708",
+    "ct": "e42175e16922d0a8",
+    "ok": true
+   }
+  ]
+ },
+ "GOST-r3411cp-BE": {
+  "passed": true,
+  "vectors": 1,
+  "sources": [
+   "libgcrypt tests/basic.c check_gost28147_cipher_basic, https://raw.githubusercontent.com/gpg/libgcrypt/master/tests/basic.c OID 1.2.643.2.2.30.1 (BE layout mapping)"
+  ],
+  "samples": []
+ },
+ "numsweep-AES-128": {
+  "passed": true,
+  "vectors": 51,
+  "sources": [
+   "FIPS PUB 197 (2001) Appendix C, https://csrc.nist.gov/files/pubs/fips/197/final/docs/fips-197.pdf (+50 random cross-checks vs KAT-verified library)"
+  ],
+  "samples": [
+   {
+    "key": "000102030405060708090a0b0c0d0e0f",
+    "pt": "00112233445566778899aabbccddeeff",
+    "ct": "69c4e0d86a7b0430d8cdb78070b4c55a",
+    "ok": true
+   }
+  ]
+ },
+ "numsweep-SM4": {
+  "passed": true,
+  "vectors": 51,
+  "sources": [
+   "GB/T 32907-2016 Appendix A examples as reproduced in draft-ribose-cfrg-sm4-10, https://www.ietf.org/archive/id/draft-ribose-cfrg-sm4-10.txt (+50 random cross-checks vs KAT-verified library)"
+  ],
+  "samples": [
+   {
+    "key": "0123456789abcdeffedcba9876543210",
+    "pt": "0123456789abcdeffedcba9876543210",
+    "ct": "681edf34d206965e86b3e94f536e4246",
+    "ok": true
+   }
+  ]
+ },
+ "RC4": {
+  "passed": true,
+  "vectors": 252,
+  "sources": [
+   "RFC 6229 (RC4 keystream test vectors), https://www.rfc-editor.org/rfc/rfc6229.txt"
+  ],
+  "samples": [
+   {
+    "key": "0102030405",
+    "offset": 0,
+    "keystream": "b2396305f03dc027ccc3524a0a1118a8",
+    "ok": true
+   },
+   {
+    "key": "0102030405",
+    "offset": 16,
+    "keystream": "6982944f18fc82d589c403a47a0d0919",
+    "ok": true
+   },
+   {
+    "key": "0102030405",
+    "offset": 240,
+    "keystream": "28cb1132c96ce286421dcaadb8b69eae",
+    "ok": true
+   }
+  ]
+ },
+ "RC4-C": {
+  "passed": true,
+  "vectors": 252,
+  "sources": [
+   "RFC 6229 (RC4 keystream test vectors), https://www.rfc-editor.org/rfc/rfc6229.txt"
+  ],
+  "samples": []
+ },
+ "md5": {
+  "passed": true,
+  "vectors": 82,
+  "sources": [
+   "RFC 1321 A.5 (MD5 test suite), https://www.rfc-editor.org/rfc/rfc1321.txt",
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/hash/_md5.vec"
+  ],
+  "samples": [
+   {
+    "msg": "",
+    "digest": "d41d8cd98f00b204e9800998ecf8427e",
+    "ok": true
+   },
+   {
+    "msg": "abc",
+    "digest": "900150983cd24fb0d6963f7d28e17f72",
+    "ok": true
+   },
+   {
+    "msg": "message digest",
+    "digest": "f96b697d7cb7938d525a2f31aaf161d0",
+    "ok": true
+   },
+   {
+    "msg": "12345678901234567890123456789012345678901234567890123456789012345678901234567890",
+    "digest": "57edf4a22be3c955ac49da2e2107b67a",
+    "ok": true
+   }
+  ]
+ },
+ "sha1": {
+  "passed": true,
+  "vectors": 80,
+  "sources": [
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/hash/_sha1.vec"
+  ],
+  "samples": [
+   {
+    "msg": "",
+    "digest": "DA39A3EE5E6B4B0D3255BFEF95601890AFD80709",
+    "ok": true
+   },
+   {
+    "msg": "A9",
+    "digest": "19DA91F2603889267DFD77786E07A5B8F067D62A",
+    "ok": true
+   }
+  ]
+ },
+ "sha224": {
+  "passed": true,
+  "vectors": 3,
+  "sources": [
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/hash/_sha2_32.vec"
+  ],
+  "samples": [
+   {
+    "msg": "",
+    "digest": "D14A028C2A3A2BC9476102BB288234C415A2B01F828EA62AC5B3E42F",
+    "ok": true
+   },
+   {
+    "msg": "61",
+    "digest": "ABD37534C7D9A2EFB9465DE931CD7055FFDB8879563AE98078D6D6D5",
+    "ok": true
+   }
+  ]
+ },
+ "sha256": {
+  "passed": true,
+  "vectors": 392,
+  "sources": [
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/hash/_sha2_32.vec"
+  ],
+  "samples": [
+   {
+    "msg": "",
+    "digest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "ok": true
+   },
+   {
+    "msg": "61",
+    "digest": "CA978112CA1BBDCAFAC231B39A23DC4DA786EFF8147C4E72B9807785AFEE48BB",
+    "ok": true
+   }
+  ]
+ },
+ "sha384": {
+  "passed": true,
+  "vectors": 7,
+  "sources": [
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/hash/_sha2_64.vec"
+  ],
+  "samples": [
+   {
+    "msg": "",
+    "digest": "38B060A751AC96384CD9327EB1B1E36A21FDB71114BE07434C0CC7BF63F6E1DA274EDEBFE76F65FBD51AD2F14898B95B",
+    "ok": true
+   },
+   {
+    "msg": "61",
+    "digest": "54A59B9F22B0B80880D8427E548B7C23ABD873486E1F035DCE9CD697E85175033CAA88E6D57BC35EFAE0B5AFD3145F31",
+    "ok": true
+   }
+  ]
+ },
+ "sha512": {
+  "passed": true,
+  "vectors": 138,
+  "sources": [
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/hash/_sha2_64.vec"
+  ],
+  "samples": [
+   {
+    "msg": "61",
+    "digest": "1F40FC92DA241694750979EE6CF582F2D5D7D28E18335DE05ABC54D0560E0F5302860C652BF08D560252AA5E74210546F369FBBBCE8C12CFC7957B2652FE9A75",
+    "ok": true
+   },
+   {
+    "msg": "616263",
+    "digest": "DDAF35A193617ABACC417349AE20413112E6FA4E89A97EA20A9EEEE64B55D39A2192992A274FC1A836BA3C23A3FEEBBD454D4423643CE80E2A9AC94FA54CA49F",
+    "ok": true
+   }
+  ]
+ },
+ "sha512_256": {
+  "passed": true,
+  "vectors": 2,
+  "sources": [
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/hash/_sha2_64.vec"
+  ],
+  "samples": [
+   {
+    "msg": "",
+    "digest": "C672B8D1EF56ED28AB87C3622C5114069BDD3AD7B8F9737498D0C01ECEF0967A",
+    "ok": true
+   },
+   {
+    "msg": "6D65737361676520646967657374",
+    "digest": "0CF471FD17ED69D990DAF3433C89B16D63DEC1BB9CB42A6094604EE5D7B4E9FB",
+    "ok": true
+   }
+  ]
+ },
+ "sha3_224": {
+  "passed": true,
+  "vectors": 101,
+  "sources": [
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/hash/_sha3.vec"
+  ],
+  "samples": [
+   {
+    "msg": "",
+    "digest": "6b4e03423667dbb73b6e15454f0eb1abd4597f9a1b078e3f5b5a6bc7",
+    "ok": true
+   },
+   {
+    "msg": "01",
+    "digest": "488286d9d32716e5881ea1ee51f36d3660d70f0db03b3f612ce9eda4",
+    "ok": true
+   }
+  ]
+ },
+ "sha3_256": {
+  "passed": true,
+  "vectors": 101,
+  "sources": [
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/hash/_sha3.vec"
+  ],
+  "samples": [
+   {
+    "msg": "",
+    "digest": "a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a",
+    "ok": true
+   },
+   {
+    "msg": "e9",
+    "digest": "f0d04dd1e6cfc29a4460d521796852f25d9ef8d28b44ee91ff5b759d72c1e6d6",
+    "ok": true
+   }
+  ]
+ },
+ "sha3_384": {
+  "passed": true,
+  "vectors": 101,
+  "sources": [
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/hash/_sha3.vec"
+  ],
+  "samples": [
+   {
+    "msg": "",
+    "digest": "0c63a75b845e4f7d01107d852e4c2485c51a50aaaa94fc61995e71bbee983a2ac3713831264adb47fb6bd1e058d5f004",
+    "ok": true
+   },
+   {
+    "msg": "80",
+    "digest": "7541384852e10ff10d5fb6a7213a4a6c15ccc86d8bc1068ac04f69277142944f4ee50d91fdc56553db06b2f5039c8ab7",
+    "ok": true
+   }
+  ]
+ },
+ "sha3_512": {
+  "passed": true,
+  "vectors": 101,
+  "sources": [
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/hash/_sha3.vec"
+  ],
+  "samples": [
+   {
+    "msg": "",
+    "digest": "a69f73cca23a9ac5c8b567dc185a756e97c982164fe25859e0d1dcc1475c80a615b2123af1f5f94c11e3e9402c3ac558f500199d95b6d3e301758586281dcd26",
+    "ok": true
+   },
+   {
+    "msg": "e5",
+    "digest": "150240baf95fb36f8ccb87a19a41767e7aed95125075a2b2dbba6e565e1ce8575f2b042b62e29a04e9440314a821c6224182964d8b557b16a492b3806f4c39c1",
+    "ok": true
+   }
+  ]
+ },
+ "sm3": {
+  "passed": true,
+  "vectors": 141,
+  "sources": [
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/hash/_sm3.vec",
+   "GB/T 32905-2016 Appendix A examples as reproduced in draft-sca-cfrg-sm3-02, https://www.ietf.org/archive/id/draft-sca-cfrg-sm3-02.txt"
+  ],
+  "samples": [
+   {
+    "msg": "0090414C494345313233405941484F4F2E434F4D787968B4FA32C3FD2417842E",
+    "digest": "F4A38489E32B45B6F876E3AC2168CA392362DC8F23459C1D1146FC3DBFB7BC9A",
+    "ok": true
+   },
+   {
+    "msg": "616263",
+    "digest": "66C7F0F462EEEDD9D1F2D46BDC10E4E24167C4875CF2F7A2297DA02B8F4BA8E0",
+    "ok": true
+   },
+   {
+    "msg": "abc",
+    "digest": "66c7f0f462eeedd9d1f2d46bdc10e4e24167c4875cf2f7a2297da02b8f4ba8e0",
+    "ok": true
+   },
+   {
+    "msg": "abcd*16",
+    "digest": "debe9ff92275b8a138604889c18e5a4d6fdb70e5387e5765293dcba39c0c5732",
+    "ok": true
+   }
+  ]
+ },
+ "blake2b512": {
+  "passed": true,
+  "vectors": 258,
+  "sources": [
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/hash/_blake2b.vec",
+   "RFC 7693 Appendix A/B (BLAKE2b-512, BLAKE2s-256 of \"abc\"), https://www.rfc-editor.org/rfc/rfc7693.txt"
+  ],
+  "samples": [
+   {
+    "msg": "",
+    "digest": "786A02F742015903C6C6FD852552D272912F4740E15847618A86E217F71F5419D25E1031AFEE585313896444934EB04B903A685B1448B755D56F701AFE9BE2CE",
+    "ok": true
+   },
+   {
+    "msg": "00",
+    "digest": "2FA3F686DF876995167E7C2E5D74C4C7B6E48F8068FE0E44208344D480F7904C36963E44115FE3EB2A3AC8694C28BCB4F5A0F3276F2E79487D8219057A506E4B",
+    "ok": true
+   },
+   {
+    "msg": "abc",
+    "digest": "ba80a53f981c4d0d6a2797b69f12f6e94c212f14685ac4b74b12bb6fdbffa2d17d87c5392aab792dc252d5de4533cc9518d38aa8dbf1925ab92386edd4009923",
+    "ok": true
+   }
+  ]
+ },
+ "blake2b384": {
+  "passed": true,
+  "vectors": 257,
+  "sources": [
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/hash/_blake2b.vec"
+  ],
+  "samples": [
+   {
+    "msg": "",
+    "digest": "B32811423377F52D7862286EE1A72EE540524380FDA1724A6F25D7978C6FD3244A6CAF0498812673C5E05EF583825100",
+    "ok": true
+   },
+   {
+    "msg": "00",
+    "digest": "CC01088536F784F0BB769E41C4957B6D0CDE1FCC8CF1D91FC477D4DD6E3FBFCD43D1698D146F348B2C36A339682BEC3F",
+    "ok": true
+   }
+  ]
+ },
+ "blake2b256": {
+  "passed": true,
+  "vectors": 257,
+  "sources": [
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/hash/_blake2b.vec"
+  ],
+  "samples": [
+   {
+    "msg": "",
+    "digest": "0E5751C026E543B2E8AB2EB06099DAA1D1E5DF47778F7787FAAB45CDF12FE3A8",
+    "ok": true
+   },
+   {
+    "msg": "00",
+    "digest": "03170A2E7597B7B7E3D84C05391D139A62B157E78786D8C082F29DCF4C111314",
+    "ok": true
+   }
+  ]
+ },
+ "blake2s256": {
+  "passed": true,
+  "vectors": 258,
+  "sources": [
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/hash/_blake2s.vec",
+   "RFC 7693 Appendix A/B (BLAKE2b-512, BLAKE2s-256 of \"abc\"), https://www.rfc-editor.org/rfc/rfc7693.txt"
+  ],
+  "samples": [
+   {
+    "msg": "616263",
+    "digest": "508c5e8c327c14e2e1a72ba34eeb452f37458b209ed63a294d999b4c86675982",
+    "ok": true
+   },
+   {
+    "msg": "",
+    "digest": "69217a3079908094e11121d042354a7c1f55b6482ca1a51e1b250dfd1ed0eef9",
+    "ok": true
+   },
+   {
+    "msg": "abc",
+    "digest": "508c5e8c327c14e2e1a72ba34eeb452f37458b209ed63a294d999b4c86675982",
+    "ok": true
+   }
+  ]
+ },
+ "shake128_16": {
+  "passed": true,
+  "vectors": 212,
+  "sources": [
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/hash/_shake.vec"
+  ],
+  "samples": [
+   {
+    "msg": "",
+    "digest": "7f9c2ba4e88f827d616045507605853e",
+    "ok": true
+   },
+   {
+    "msg": "0e",
+    "digest": "fa996dafaa208d72287c23bc4ed4bfd5",
+    "ok": true
+   }
+  ]
+ },
+ "shake256_64": {
+  "passed": true,
+  "vectors": 4,
+  "sources": [
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/hash/_shake.vec",
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/hash/shake.vec SHAKE-256(2000)"
+  ],
+  "samples": [
+   {
+    "msg": "",
+    "digest": "46b9dd2b0ba88d13233b3feb743eeb243fcd52ea62b81b82b50c27646ed5762f",
+    "ok": true
+   },
+   {
+    "msg": "104fefe89f08d15d36a2233f42a7defa917c5ad2642e06cac56d5cc51ad914ec",
+    "digest": "46293a63c235750d58a24edca5ba637b96cae74325c6c8122c4155c0d15805e6",
+    "ok": true
+   }
+  ]
+ },
+ "shake128_32": {
+  "passed": true,
+  "vectors": 213,
+  "sources": [
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/hash/shake.vec SHAKE-128(1120)",
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/hash/shake.vec SHAKE-128(128) prefix"
+  ],
+  "samples": []
+ },
+ "shake256_16": {
+  "passed": true,
+  "vectors": 3,
+  "sources": [
+   "Botan src/tests/data/{block,hash}/*.vec, https://raw.githubusercontent.com/randombit/botan/master/src/tests/data/hash/shake.vec SHAKE-256(256) prefix"
+  ],
+  "samples": []
+ },
+ "sha512_224": {
+  "passed": true,
+  "vectors": 1,
+  "sources": [
+   "NIST CSRC example values SHA512_224.pdf, https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Standards-and-Guidelines/documents/examples/SHA512_224.pdf"
+  ],
+  "samples": [
+   {
+    "msg": "abc",
+    "digest": "4634270f707b6a54daae7530460842e20e37ed265ceee9a43e8924aa",
+    "ok": true
+   }
+  ]
+ },
+ "hmac-md5": {
+  "passed": true,
+  "vectors": 7,
+  "sources": [
+   "RFC 2202 (HMAC-MD5, HMAC-SHA1), https://www.rfc-editor.org/rfc/rfc2202.txt"
+  ],
+  "samples": [
+   {
+    "key": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+    "data": "Hi There",
+    "mac": "9294727a3638bb1c13f48ef8158bfc9d",
+    "ok": true
+   },
+   {
+    "key": "4a656665",
+    "data": "what do ya want for nothing?",
+    "mac": "750c783e6ab0b503eaa86e310a5db738",
+    "ok": true
+   }
+  ]
+ },
+ "hmac-sha1": {
+  "passed": true,
+  "vectors": 7,
+  "sources": [
+   "RFC 2202 (HMAC-MD5, HMAC-SHA1), https://www.rfc-editor.org/rfc/rfc2202.txt"
+  ],
+  "samples": [
+   {
+    "key": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+    "data": "Hi There",
+    "mac": "b617318655057264e28bc0b6fb378c8ef146be00",
+    "ok": true
+   },
+   {
+    "key": "4a656665",
+    "data": "what do ya want for nothing?",
+    "mac": "effcdf6ae5eb2fa2d27416d5f184df9c259a7c79",
+    "ok": true
+   }
+  ]
+ },
+ "hmac-sha256": {
+  "passed": true,
+  "vectors": 7,
+  "sources": [
+   "RFC 4231 (HMAC-SHA-256), https://www.rfc-editor.org/rfc/rfc4231.txt"
+  ],
+  "samples": [
+   {
+    "key": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+    "data": "4869205468657265",
+    "mac": "b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7",
+    "ok": true
+   },
+   {
+    "key": "4a656665",
+    "data": "7768617420646f2079612077616e7420666f72206e6f7468696e673f",
+    "mac": "5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843",
+    "ok": true
+   }
+  ]
+ },
+ "hmac-sm3": {
+  "passed": true,
+  "vectors": 174,
+  "sources": [
+   "Wycheproof hmac_sm3_test.json, https://raw.githubusercontent.com/C2SP/wycheproof/main/testvectors_v1/hmac_sm3_test.json"
+  ],
+  "samples": [
+   {
+    "key": "1e225cafb90339bba1b24076d4206c3e79c355805d851682bc818baa4f5a7779",
+    "msg": "",
+    "tag": "f9938b1b2515117f25dcd636c9a6a0e7f00bccaf5347e0e0df435cfca736cfc1",
+    "ok": true
+   },
+   {
+    "key": "8159fd15133cd964c9a6964c94f0ea269a806fd9f43f0da58b6cd1b33d189b2a",
+    "msg": "77",
+    "tag": "51aaf64843b6d2fc7a244ab9cda9b7b57164ce6a865f9808c01931b46195411d",
+    "ok": true
+   }
+  ]
+ }
+}

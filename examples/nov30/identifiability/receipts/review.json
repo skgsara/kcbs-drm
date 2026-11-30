@@ -1,0 +1,699 @@
+[
+ {
+  "key": "method",
+  "cleared": [
+   "Float32 inversion of diag (resolve_diag.py): airtight as far as checkable. Accumulation matches DiagPrior.logp_frames (float64, 0.0 + next_bit_pos + clas_dec + coder_type, then float32); count 0 and modes absent from the table are covered (`| {0}`, empty table gives n = 0); the float16 collision test raises on any ambiguity; frame sum is a float32 sum over a C-contiguous (256, 15) array as in oracle.totals. Re-ran it to /tmp/claude-0/a2review/rd.json: byte-identical to work/a2/resolve_diag.json and to the receipts copy (28 mode bytes, max 40 values, values_not_in_table 0, 0 of 198 cell mismatches).",
+   "Post-hoc resolution is not outcome-selectable: it is an exact recovery, not a modelling choice, and the lower bracket already gave retire. It is disclosed as unregistered (Deviations item 3). The only gap is M8.",
+   "decide.py applies the registered rules as analyze.py does: best score = highest census all-27 at L0 (tie-break on hidden top-1, immaterial since all are 0), retire < 5% and coverage >= 25, keep > 50% and L2 all-11 > 30% of the same score, control gating in the registered order. 'Bracket ends agree' is a valid exactness test here because every agreeing figure is 0 at both ends.",
+   "Robustness of 'retire' to the best-score choice: computed from items.npz and the params shards, the per-byte union over all non-diag scores (truth possibly strict under ANY score, upper bracket) still gives 0 of 22 groups at L0, L1 and L2 (best group 26, 24 and 14 of 27). A post-hoc hybrid (params for j0-3, combined for j4-10) also gives 0 of 22. No score-selection argument overturns the outcome.",
+   "Deviations: stride 8, null every 2nd target group, the float32 resolution and the analyze.py memory fix are all disclosed. Commit 2c733da changes only array loading in load_items (no logic). Item counts check: 22 x 44 + 48 x 11 = 1,496 at L0/L1, 1,144 at L2, 38 null, 4,174 total, 70 target groups, 22 four-role groups, 136/136/104 role cells.",
+   "Controls: null (prior top-1 0.000, mean log2 rank 6.60 vs 6.578; 13.8% = 1 - (255/256)^38 is right), planted 4,174/4,174, sanity passes on raw and census figures. Protocol's '\u2248 6.56' vs the exact 6.578 is immaterial to the gate.",
+   "Figures confirmed against receipts: hidden-byte top-1 table (all 18 cells and intervals), diag exact values, upper-bracket figures 0.53/0.59/0.34 and 0.60/0.59/0.39, per-group median (max) for flags, prior, diag, acoustic, params, '22-24 of 27', 96.3% = 34.7 + 26.5 + 16.1 + 9.9 + 9.1, float16 recount mismatches (16 diag, 3 acoustic, 1 combined; 4-50 items; max difference 0.125), params per-j ranges 0.58-0.84 and 0.02-0.18, n-frame table (all 36 entries), A1 x A2 table values, 12.7% arithmetic.",
+   "TCX20 j0-j3 'params resolves them operationally': holds on the hidden-role subset too (L1 params 0.97, 0.90, 0.97, 0.97 on 39 hidden items per byte), so pooling revealed roles into the 68-item rows does not flatter it.",
+   "Params confident-call counts on the hidden 27 (167/167, 111/111, 44/44) are correct, and also hold at thresholds 0.95 and 0.995 (see M2 for the one exception outside the hidden 27).",
+   "Key-sweep conditionality is stated in results.md and the roadmap, and matches examples/nov30/key-sweep/results.md (null so far; SM4 and seed scans still running).",
+   "Receipt hashes: sha256.txt verifies for items.npz, model.pkl and all 8 params shards when run from the repository root.",
+   "Not checked: resolve_l0.py output (still running; placeholders intentionally unfilled), the params bridge's no-leak review, and anything requiring audio decoding."
+  ],
+  "confirmed": [
+   {
+    "id": "M1",
+    "severity": "wrong-figure",
+    "location": "examples/nov30/identifiability/results.md, lead bullet: \"The median number of candidates that decode bit-identically to the truth is 0 in every cell.\"",
+    "problem": "Not true for every cell. Six of the 198 (family, j, condition) cells have a median of 1 or more equivalent candidates. All six are non-evaluable cells (2 sources), which is why the decision clause ignores them, but the sentence says 'every cell'.",
+    "evidence": "work/a2/analysis.json cells with equivalent_median > 0: HQ/SWB|10|L0 = 1.0, HQ/SWB|10|L1 = 1.0, HQ/SWB|10|L2 = 1.5, SWB INA(GSC)|1|L0 = 1.0, SWB INA(GSC)|1|L1 = 7.0, SWB INA(GSC)|1|L2 = 7.0. 66 of 198 cells are evaluable; the median is 0 in all of those. Per item on hidden bytes (items.npz meta), 0.4% of L0 items have any equivalent candidate (max 4).",
+    "fix": "Say 'is 0 in every evaluable cell (and in 192 of 198 cells overall; the exceptions are HQ j10 and INA j1, from 2 sources each)'. Optionally add the per-item figure: 0.4% of hidden-byte items have any equivalent candidate.",
+    "verdict": {
+     "id": "M1",
+     "real": true,
+     "reason": "Confirmed. In work/a2/analysis.json, 6 of 198 cells have equivalent_median > 0: HQ/SWB|10|L0 1.0, |L1 1.0, |L2 1.5, and SWB INA(GSC)|1|L0 1.0, |L1 7.0, |L2 7.0. I recomputed the per-cell median of the 'identical' (bit-identical) count from items.npz meta and got the same six cells. All 66 evaluable cells have median 0. Per item, 0.39% of hidden-byte L0 items (and of L1 items) have any identical candidate, with a maximum of 4 at L0. So 'is 0 in every cell' is false as written. One detail in the proposed fix is wrong: HQ/SWB|10|L2 has 4 items from 1 source, not 2.",
+     "corrected_fix": "Say 'is 0 in every evaluable cell (and in 192 of 198 cells overall; the exceptions are the non-evaluable HQ j10 and INA j1 cells, 4-5 items from 1-2 sources each)'. Optionally add: 0.4% of hidden-byte items have any bit-identical wrong candidate."
+    }
+   },
+   {
+    "id": "M2",
+    "severity": "misleading",
+    "location": "examples/nov30/identifiability/results.md, lead bullet heading: \"Params' confident calls are always right in this sample.\" Also docs/iq-only-roadmap.md line 74: \"Confident calls are reliable ... all 111 were right.\"",
+    "problem": "The heading generalises beyond the hidden-27 subset it then quotes. The same run has one confident wrong call by params, on role 3 j10 (a scored byte that is neither in the hidden 27 nor in the revealed 16). It is wrong at probability 0.998 at L0 and 0.992 at L1 and L2. The write-up does not mention it.",
+    "evidence": "work/a2/params_summary.json: by_condition.L0.all called_0.98 = [293, 292], called_0.995 = [249, 248]; role_3_j10 called_0.98 = [1, 0] at L0, L1 and L2, called_0.995 = [1, 0] at L0; L1.all called_0.98 = [194, 193]. Recomputed from the params shards: the item is librivox-ko-hyun-01 group 34, role 3, j10. The hidden-27 figures themselves are confirmed: 167/167, 111/111, 44/44.",
+    "fix": "Scope the heading to the hidden bytes and disclose the exception: 'On the 27 hidden bytes, all confident calls were right (111/111 at L1 ...). Over all scored bytes there is one confident wrong call (role 3 j10, p = 0.998 at L0): 292 of 293 at L0, 193 of 194 at L1.' Apply the same to the roadmap line.",
+    "verdict": {
+     "id": "M2",
+     "real": true,
+     "reason": "Confirmed in part. params_summary.json gives L0 all called_0.98 = [293, 292] and called_0.995 = [249, 248]; role_3_j10 called_0.98 = [1, 0] at L0, L1 and L2; L1 all = [194, 193]. The hidden-27 figures are confirmed: 167/167, 111/111, 44/44. So the results.md heading 'always right in this sample' is literally contradicted by a p >= 0.995 miss in the same run. Two mitigating facts: (a) role 3 j10 (mask index 43) is clear on air (A1 results line 143; params_bridge/score.py treats index 43 as known operationally), so a receiver never calls it and it lies outside the domain where the 0.98 rule would be used; (b) the roadmap sentence (actually line 73, not 74) already says 'cover 11% of the hidden bytes at L1, and all 111 were right', which is correctly scoped and needs no change. The problem is the unscoped results.md heading.",
+     "corrected_fix": "In results.md only, scope the heading: 'On the hidden bytes, params' confident calls were all right in this sample.' Optionally add: 'Over all scored bytes there is one confident miss (p = 0.998 at L0) on role 3 j10, a byte that is clear on air: 292 of 293 at L0, 193 of 194 at L1.' Leave the roadmap line unchanged; it is already scoped to hidden bytes."
+    }
+   },
+   {
+    "id": "M3",
+    "severity": "misleading",
+    "location": "examples/nov30/identifiability/results.md, A1 x A2 section: \"Sequential decoding byte by byte cannot recover these; any method has to infer the role's late bytes jointly.\" Also docs/iq-only-roadmap.md line 72: \"Recovering bytes one at a time in bitstream order cannot get them.\"",
+    "problem": "An impossibility claim drawn from an achievability measurement. L2 scores each candidate with the role's later bytes XORed by one random wrong mask value (oracle.py make_window), using these six scores. It shows these scores fail under one arbitrary wrong suffix. It does not show that no sequential method can work, for example one that marginalises over the suffix or scores only the fields that depend on the prefix. It also contradicts the write-up's own 'It is a lower bound' caveat and protocol.md ('a lower bound on the true identifiability ceiling').",
+    "evidence": "oracle.py lines 176-178: `if cond == 'L2': for jj in range(j + 1, 11): win[roles, 1 + KEYED[jj]] ^= np.uint8(rng.integers(1, 256))`. That is one random draw per later byte, with no marginalisation. protocol.md: 'A low result means these evidence types cannot reach bit-exact operationally.'",
+    "fix": "Reword to: 'With these scores, and with the later bytes set to one random wrong value, TCX20 j4-j8 fall to 0.02-0.50. Sequential recovery with these scores does not work. A method that infers the late bytes jointly, or marginalises over them, is not tested here.' Apply the same to the roadmap line.",
+    "verdict": {
+     "id": "M3",
+     "real": true,
+     "reason": "Confirmed. oracle.py make_window lines 176-178 draw one random nonzero XOR per later byte jj and apply it to all 15 role frames. There is no marginalisation and no prefix-only field scoring. L2 therefore measures these six scores under one random wrong suffix. It does not show that every sequential method fails. 'Sequential decoding byte by byte cannot recover these; any method has to infer the role's late bytes jointly' (results.md) and 'Recovering bytes one at a time in bitstream order cannot get them' (roadmap line 72) are impossibility claims. They conflict with protocol.md ('achievability ... a lower bound') and with results.md's own 'It is a lower bound' caveat. The 0.02-0.50 range in the proposed fix matches the A1 x A2 table at L2 (j4 params 0.50 ... j6 acoustic 0.02)."
+    }
+   },
+   {
+    "id": "M4",
+    "severity": "misleading",
+    "location": "docs/iq-only-roadmap.md line 105: \"A2's planted control shows that a clean reference ranks the truth first among all non-identical candidates.\"",
+    "problem": "The planted control scores candidates by ESR against the truth decode itself, so the truth has zero error by construction. protocol.md registers it only as a check of candidate construction and ranking. It is not evidence about a clean source-audio reference, and still less about a degraded AM reference. No reference-based score was measured in A2.",
+    "evidence": "oracle.py line 202: `e = ((pcm[:256] - pcm[0]) ** 2).sum(axis=(1, 2))`, and truth_audio = -esr; pcm[0] is the truth candidate's own decode. protocol.md control 2: 'This checks candidate construction and ranking.'",
+    "fix": "Replace with: 'A2 shows the 256 candidates almost always decode to different audio (0.4% of hidden-byte items have any bit-identical wrong candidate), so a sufficiently good reference could in principle separate them. Whether AM is good enough is unmeasured; that is the next measurement.' Do not cite the planted control as evidence.",
+    "verdict": {
+     "id": "M4",
+     "real": true,
+     "reason": "Confirmed. oracle.py line 202 computes e = ((pcm[:256] - pcm[0])**2), and truth_audio = -esr, where pcm[0] is the truth candidate's own decode. The truth has ESR 0 by construction, so 'ranks the truth first among all non-identical candidates' is a tautology. protocol.md control 2 calls it a check of candidate construction and ranking. A 'clean reference' in the sense of source audio, or an AM reference, would not give the truth zero error, so the roadmap line 105 cites a construction check as evidence for track D. The informative fact is the low identical-candidate rate. I verified it from items.npz meta: 0.39% of hidden-byte L0/L1 items and 0.52% of L2 items have any bit-identical wrong candidate."
+    }
+   },
+   {
+    "id": "M5",
+    "severity": "wrong-figure",
+    "location": "examples/nov30/identifiability/results.md, under the A1 x A2 table: \"68 items from 5 sources per row.\"",
+    "problem": "The L2 column rests on 52 items per row, not 68, because L2 is run on every 2nd target group. The L0/L1 and L2 columns are therefore on different item sets. This is why TCX20 j3 params reads 0.99 at L1 but 1.00 at L2.",
+    "evidence": "work/a2/analysis.json cells: TCX20/SWB|j|L0 items = 68, |L1 items = 68, |L2 items = 52, for every j in 0..10 (5 sources each).",
+    "fix": "Say '68 items per row at L0 and L1, 52 at L2 (a subset of the same groups), from 5 sources.'",
+    "verdict": {
+     "id": "M5",
+     "real": true,
+     "reason": "Confirmed. In analysis.json, TCX20/SWB|j|L0 and |L1 have items = 68 and |L2 has items = 52, 5 sources each, for every j. This follows from the L2 plan running on every 2nd target group only (oracle.py eval_plan, n % l2_every == 0), so the L2 items are a subset of the same groups. The sentence '68 items from 5 sources per row' is therefore wrong for the L2 column. Because the item sets differ, j4 params reads 0.25 at L1 but 0.50 at L2, and j3 reads 0.985 at L1 but 1.0 at L2."
+    }
+   },
+   {
+    "id": "M6",
+    "severity": "misleading",
+    "location": "examples/nov30/identifiability/results.md, last section: \"0 of 22 gives a one-sided 95% upper bound of 12.7% on the true all-27 rate for these scores.\" Also docs/iq-only-roadmap.md line 79: \"rates up to 12.7% are not excluded.\"",
+    "problem": "12.7% is the bound for 22 independent, equally weighted groups (1 - 0.05^(1/22) = 0.1273; the arithmetic is right). The decision figure is census-reweighted, and the receipt gives an effective sample size of 16.9 for it. The 22 groups also come from only 9 sources. The bound that matches the registered census-weighted quantity is looser.",
+    "evidence": "work/a2/resolve_diag.json and analysis.json joint.L0.*.all27: n = 22, ess = 16.892. 1 - 0.05^(1/16.892) = 0.163. The 22 groups are clustered in 9 sources (work/a2/full.log).",
+    "fix": "State both: '12.7% treating the 22 groups as independent and equally weighted; about 16% at the census-weighted effective sample size of 16.9; looser still if groups within a source are dependent (9 sources).' The outcome is unchanged, since the rule is on the point estimate.",
+    "verdict": {
+     "id": "M6",
+     "real": true,
+     "reason": "Confirmed, minor. resolve_diag.json and analysis.json joint.L0.*.all27 give n = 22 and ess = 16.892. 1 - 0.05^(1/22) = 0.1273 and 1 - 0.05^(1/16.892) = 0.1625. From items.npz meta, the 22 four-role groups come from 9 sources (4, 4, 3, 2, 2, 2, 2, 2, 1). The quoted 12.7% assumes 22 independent groups with equal weight. The registered quantity is census-weighted (protocol.md: 'These apply to census-reweighted figures'), and source clustering loosens the bound further. 'A rate a little above the 5% line' therefore understates the uncertainty. The outcome is unchanged, since the rule is on the point estimate. The same applies to roadmap line 79."
+    }
+   },
+   {
+    "id": "M9",
+    "severity": "misleading",
+    "location": "examples/nov30/identifiability/results.md, lead bullet heading: \"Wrong values do not sound the same.\"",
+    "problem": "The supporting statistic is a count of bit-identical decodes, which says nothing about audibility. For the last byte the stored ESR shows most wrong values are close to the truth, and the write-up's own A1 x A2 section calls TCX20 j9-j10 'guess-acceptable'.",
+    "evidence": "From items.npz esr on hidden-byte L0 items: at j10 the median number of wrong candidates within -20 dB ESR of the truth decode is 215 of 255 (10 at L1, 12 at L2). Overall, 0.6% of wrong candidates are below -40 dB and 3.6% of items have at least one. results.md A1 x A2: 'Unidentifiable but guess-acceptable: TCX20 j9-j10. A1 says a wrong value here costs little.'",
+    "fix": "Change the heading to 'Wrong values almost never decode identically' and keep audibility out of it, or add: 'for the last byte (j10) most wrong values are within -20 dB of the truth decode, consistent with A1's guess-acceptable tier.'",
+    "verdict": {
+     "id": "M9",
+     "real": true,
+     "reason": "Confirmed, minor. The heading 'Wrong values do not sound the same' makes a perceptual claim, but the only supporting statistic is a count of bit-identical decodes. From items.npz esr on hidden-byte items at j10, the median number of wrong candidates within -20 dB ESR of the truth decode is 215 of 255 at L0, 10 at L1 and 12 at L2. Over L0 hidden items, 0.60% of wrong candidates are below -40 dB, and 3.6% of items have at least one. The write-up's own A1 x A2 section calls TCX20 j9-j10 guess-acceptable ('a wrong value here costs little'), which conflicts with the heading for the last byte."
+    }
+   },
+   {
+    "id": "M10",
+    "severity": "minor",
+    "location": "examples/nov30/identifiability/results.md, Controls table: \"Sanity: some score's L1 hidden top-1 >= 0.219 | pass: params 0.303, combined 0.331, acoustic 0.276\"; and the sentence 'These apply to census-reweighted figures' context / Hidden-byte top-1 table.",
+    "problem": "Two small undisclosed analysis details. (1) The sanity row quotes raw means while the table directly below quotes census-weighted means for the same quantities (params 0.306, combined 0.325), without saying so. (2) The census table in analyze.py has no entry for 'SWB GEN BWE', so 2.3-2.8% of eval frames get weight 0 in every census-weighted figure; results.md does not mention it.",
+    "evidence": "analysis.json decision.sanity_L1_hidden_top1_raw = {params 0.303, combined 0.331, acoustic 0.276}; hidden_27_top1.L1 census = params 0.306, combined 0.325. analysis.json eval_frame_share_weight0 = 0.023 to 0.028; frame-family count over scored items includes 'SWB GEN BWE': 1562; analyze.py CENSUS has 7 families summing to 99.9.",
+    "fix": "Label the sanity figures 'raw (unweighted)' (both raw and census values pass 0.219). Add one line: 'Frames of families outside the broadcast census table (SWB GEN BWE, about 2.5% of eval frames) carry weight 0 in census-weighted figures.'",
+    "verdict": {
+     "id": "M10",
+     "real": true,
+     "reason": "Part (1) confirmed, part (2) refuted. (1) analysis.json decision.sanity_L1_hidden_top1_raw = params 0.303, combined 0.331, acoustic 0.276, while the census-weighted table below gives params 0.306 and combined 0.325. The sanity row does not say it is raw, although the write-up labels raw figures elsewhere ('These are raw (not census-weighted) means'). Both versions pass 0.219. (2) The broadcast census in the brief has no GEN-BWE entry (examples/nov28/blind-mask-benchmark/protocol.md census row: GEN-BWE '\u2013'; analyze.py CENSUS sums to 99.9). So weight 0 for SWB GEN BWE frames (1,562 frames, 2.5% of scored frames, matching eval_frame_share_weight0 0.023-0.028) is what census weighting means, not an omission.",
+     "corrected_fix": "Label the sanity figures 'raw (unweighted)'; the census-weighted values also pass. Drop the GEN-BWE disclosure, or at most note that GEN-BWE, which is absent from the broadcast census, gets weight 0 by construction."
+    }
+   },
+   {
+    "id": "M11",
+    "severity": "minor",
+    "location": "examples/nov30/identifiability/results.md, section 'Hidden-byte top-1' and the per-cell reporting generally",
+    "problem": "protocol.md registers five per-(family, j, condition) metrics. results.md reports top-1 and the equivalent-candidate count, but never reports the mean log2 tie-aware rank, 'the share of wrong values that are better than concealment' or 'the damage of the best-scoring wrong value, relative to concealment', and does not say where they are. They exist only in the receipts.",
+    "evidence": "protocol.md 'Metrics, per (family, j, condition)'. analysis.json cells carry mean_log2_rank, wrong_better_than_conceal_median and best_combined_wrong_minus_conceal_db_median; results.md has no mention of them (grep for 'conceal' finds only the candidate description).",
+    "fix": "Add a short table or a sentence with the registered metrics for the evaluable cells (TCX20, mixed), or point explicitly to receipts/analysis.json `cells` for them.",
+    "verdict": {
+     "id": "M11",
+     "real": true,
+     "reason": "Confirmed, minor. protocol.md 'Metrics, per (family, j, condition)' registers the mean log2 tie-aware rank, the share of wrong values better than concealment, and the best-scoring wrong value's damage relative to concealment. grep of results.md finds 'conceal' only in the candidate description (line 15), and 'log2 rank' only for the null control. analysis.json cells carry mean_log2_rank, wrong_better_than_conceal_median and best_combined_wrong_minus_conceal_db_median; for example, TCX20/SWB|5|L1 has 0.0 and +1.89 dB. The write-up neither reports these registered metrics nor points to where they are. The only general pointer is 'the registered analysis' in the receipts list. These metrics bear on the commit-or-conceal policy in the roadmap."
+    }
+   }
+  ],
+  "refuted": [
+   {
+    "id": "M7",
+    "problem": "The protocol does not say how 'median min-D < 1' is aggregated over the 11 byte positions of a family. analyze.py uses the median over j of the per-(family, j) medians. Under that choice HQ and INA are flagged although 2 of their 11 bytes have median min-D above 1 (HQ j0 = 1.032, j2 = 1.113). The stricter reading (all 11 bytes below 1) gives 59.9%, which the receipt computes but results.md does not report. Both pass the 25% line, so the outcome does not change, but the analyst's choice and the alternative figure are not disclosed. Separately, the equivalence half of the clause is evaluated only for TCX20; it is null for every other family because their cells are not evaluable.",
+    "why": "No figure, claim or decision is wrong here. The protocol's clause says 'median min-D < 1', and analyze.py implements a median: the median over j of per-(family, j) medians. The aggregation is recorded in the receipt (analysis.json confusability_by_family.aggregation). HQ j0 = 1.032 and j2 = 1.113 are confirmed (confusability.log), but 9 of 11 HQ bytes are near 0.3, so any median-based reading flags HQ. The strict all-11 reading (59.9% = 34.7 + 16.1 + 9.1) also meets the 25% line, which the finding itself concedes. The decision-table row lists the qualifying families, and all of them qualify through min-D. It does not claim the equivalence alternative was evaluated for non-TCX families, so nothing there misleads. The protocol does not require disclosing this aggregation. A robustness sentence would be a nicety, not a correction."
+   },
+   {
+    "id": "M8",
+    "problem": "The independent re-decode (resolve_l0.py) covers L0 only, and it has not finished: decision.json and resolve_diag.json both carry check_vs_resolve_l0 = null. diag's upper bracket also triggered at L1 (0.59) and L2 (0.34 / all-11 0.39, the Keep clause's L2 term). Those levels rest on the look-up-table inversion and the 198-cell top-1 match only. The write-up does not say that the re-decode check does not cover L1/L2, and 'checked against the run' is not yet true for resolve_l0.",
+    "why": "Already handled. Commit fc0a582 (08:23, after the finding was written) completed resolve_l0 and reran resolve_diag --check and decide.py. work/a2/ and receipts/ resolve_diag.json now carry check_vs_resolve_l0 = {items 594, mismatches 0}, decision.json diag_checks.vs_resolve_l0 carries the same, and results.md fills the placeholders. I reran resolve_diag.py --check against work/a2/resolve_l0.json myself (output in /tmp/claude-0/a2review/resolve_diag_check.json) and got items 594, mismatches 0, values_not_in_table 0, cell_top1_mismatches []. The text already scopes the re-decode to L0 twice: Deviations item 3 says 're-decodes the joint groups' L0 items', and the Resolution bullet says 're-decoded the 594 hidden-byte L0 items'. The L1/L2 diag figures rest on the exact inversion plus the 198-cell match, which is also stated. They cannot flip the decision: retire uses L0, and Keep also requires L0 all-27 > 50%, which is resolved at 0."
+   }
+  ]
+ },
+ {
+  "key": "code",
+  "cleared": [
+   "analyze.py load_items change (2c733da): it only loads each array once and copies esr[i]; per_frame is still float16 cast to float32. No logic change, so the 'No logic changed' claim (results.md deviation 4) holds.",
+   "resolve_diag reproduces oracle's float32 diag bit for bit. Terms follow DIAG_KEYS order and are built from np.log(c+0.5)-np.log(n+32.0), accumulated in float64 as ((0.0+a)+b)+c and then cast to float32, exactly like logp_frames. The term sets include count 0, and an empty table gives just the count-0 term, as in oracle. arr is a C-contiguous (256,15) float32 array summed over axis 1, the same layout as diag_f.astype(float32). The mode column (col 0) is never altered by make_window, the null replacement or the candidates, so meta['modes'] equals the modes logp_frames saw. Rerunning resolve_diag.py into /tmp/claude-0/a2review gives output byte-identical to work/a2/resolve_diag.json and receipts/resolve_diag.json.",
+   "resolve_diag's uniqueness check is sound. Each mode's possible-value set is complete by construction (every distinct count plus 0), so an injective float16 map means exact recovery. NaN, inf and -0.0 cannot occur: every term is strictly negative and stored pf_diag lies in [-28.86, -0.0126] with no nan or inf. pf_diag is float16, so view(np.uint16) is valid. np.float16(scalar) rounds the same way as astype, confirmed by values_not_in_table = 0.",
+   "Independent consistency test (/tmp/claude-0/a2review/check1.py): across all 4174 items, resolved float32 diag strictness lies inside analyze's float16 bracket (lower 189 <= exact 193 <= upper 2865, zero violations), and |float16 total - float32 total| <= eps in every item.",
+   "resolve_diag's joint grouping (source, group, cond), all-27 over HIDDEN, all-11 per role, strict test (s[1:] < s[0]).all() on float32, and census weighting via analyze.weighted_block all match analyze.py and oracle.joint: n = 22/22/22 groups and 136/136/104 role cells. The cell top-1 check is like for like: same tie_top1 on float32 cast to float64, same item order, same round(...,3), and it passes in 198/198 cells.",
+   "decide.py's rules (retire: a27 < 0.05 and cover >= 25; keep: a27 > 0.5 and L2 all-11 > 0.3), the gating order (null, planted, sanity) and the best-score tie-break all match analyze.py and protocol.md. Rerunning it reproduces decision.json exactly. The outcome does not depend on which score is picked as best, since all six are 0 at L0. Combined's all-27 and all-11 of 0 at every level are also confirmed by summary.json's in-memory float32 joint figures.",
+   "The lo == up bracket-agreement test is valid: lower implies upper per group, the group lists are the same, and the weights are non-negative, so equal weighted means imply equal per-group indicators. Analyze's combined eps is conservative with respect to diag's float16 error (/tmp/claude-0/a2review/check2.py and check3.py: maximum diag-induced gap error / 2*eps = 0.44, no strictness flips, and no items where float16 diag std is 0 but float32 totals differ).",
+   "resolve_l0 reproduces L0 items deterministically. make_window draws from the rng only for L2 and score_item only for the null, and rng=None is passed for L0. Feed chunking does not matter because FEED commits frames in sequence and is documented as bit-identical to decoding from scratch. The jobs count only parallelises EVAL. weights is asserted equal to summary.json, and family is taken from meta for combined. The reproduction check (float16 per-frame values for all four components plus exact float32 ESR for all 256 candidates) is meaningful; 324 items so far show 0 failures. The running process started at 07:57:23, after the file's mtime of 07:57:13, so it runs the committed code. resolve_diag --check reads the strict and ties_at_top fields with the same semantics resolve_l0 writes.",
+   "results.md figures for diag (hidden top-1 0.074/0.053/0.013 with CIs, 0 (18), upper brackets 0.53/0.59/0.34 and 0.60/0.59/0.39), 28 mode bytes with at most 40 values each, item counts (1496/1496/1144/38, 70 groups, null from 9 sources), and the '4 cells (3 acoustic, 1 combined), 4\u201350 items, at most 0.125' recount statement all match the receipts."
+  ],
+  "confirmed": [
+   {
+    "id": "F1",
+    "severity": "misleading",
+    "location": "examples/nov30/identifiability/results.md line 113: \"**Resolution.** `diag` is the only score whose bracket ends differ\"; line 93: \"All values are exact float32 figures. For every score except `diag` the two ends of the registered float16 bracket agree\"; line 104: \"The best group reaches 22\u201324 of 27 hidden bytes with the acoustic or combined score\". The same overbroad claim is in the decide.py docstring: \"it is also the only score whose ends differ, which this script checks\".",
+    "problem": "The bracket ends agree for the six decision metrics only (all-27 on common groups and all-11). They do not agree for every figure. For combined, the per-group count of hidden bytes at rank 1 differs between the ends at every level, and so does acoustic's at L1 and L2. The '22\u201324' on line 104 is the lower and upper ends of combined's L0 bracket (acoustic is exactly 22), yet the section header says every value in it is exact float32. decide.py checks only the six metric pairs, so its 'which this script checks' covers that narrower claim and nothing more.",
+    "evidence": "From work/a2/analysis.json joint[cond][score][lower|upper]: L0 combined hidden_bytes_at_rank1 median 6.5 vs 8.5, max 22 vs 24; L1 combined 5.5/20 vs 6.0/21; L2 combined 2.0/6 vs 3.0/8; L1 acoustic median 4.5 vs 5.5; L2 acoustic 1.0 vs 1.5. The all27/all11 census_unrounded values are equal at both ends for every score except diag.",
+    "fix": "Line 113: write \"diag is the only score whose all-27 / all-11 bracket ends differ\". Line 93: limit the 'exact' claim to the all-27 and all-11 columns. Line 104: say acoustic's maximum is 22 (exact) and combined's lies in 22\u201324 until resolve_l0 fills it, alongside COMBINED_MEDIAN. Make the same correction to the decide.py docstring.",
+    "verdict": {
+     "id": "F1",
+     "real": true,
+     "reason": "Partly confirmed, partly out of date. Checked work/a2/analysis.json joint[cond][score][lower|upper]. The all27_on_common_groups and all11 census_unrounded values are equal at both ends for every score except diag. But combined's L0 per-group hidden-bytes-at-rank-1 differs between the ends: median 6.5 vs 8.5, max 22 vs 24. So do L1 combined (5.5/20 vs 6.0/21), L2 combined (2.0/6 vs 3.0/8), L1 acoustic (median 4.5 vs 5.5) and L2 acoustic (1.0 vs 1.5). The L0 column of the joint table therefore holds a combined figure whose bracket ends do NOT agree. Yet line 93 says \"For every score except `diag` the two ends of the registered float16 bracket agree\", and line 113 says \"`diag` is the only score whose bracket ends differ\". The current text (commit fc0a582, after the reviewer's snapshot) shows combined as \"7 (23)\". That is resolve_l0.json hidden_bytes_at_strict_rank1.combined = {median 7.0, max 23}, an exact float32 re-decode, so line 93's \"All values are exact float32 figures\" now holds. But the stated reason (bracket agreement) is wrong for that cell, and the Resolution bullet discloses only the re-decoded all-27, not where combined's per-group count came from. The line-104 part of the finding is stale: the line now reads \"22\u201323\", which is exact (acoustic 22 from agreeing ends, combined 23 from resolve_l0), so the proposed line-104 fix (\"22\u201324 until resolve_l0 fills it\") no longer applies. The decide.py docstring (lines 6-8, not elsewhere) overstates in the same way: the script checks only the all27_on_common_groups and all11 pairs.",
+     "corrected_fix": "Line 93: \"In the all-27 and all-11 columns the two ends of the float16 bracket agree for every score except `diag`. In the per-group column, `combined`'s L0 bracket was 6.5\u20138.5 (median) and 22\u201324 (max). 7 (23) is the float32 re-decode from `resolve_l0.py`, and `diag`'s 0 (18) is from `resolve_diag.py`.\" Line 113: \"`diag` is the only score whose all-27 / all-11 bracket ends differ\". decide.py docstring: \"the only score whose all-27 and all-11 ends differ, which this script checks\". Leave line 104 as it stands (\"22\u201323\" is now exact)."
+    }
+   },
+   {
+    "id": "F2",
+    "severity": "minor",
+    "location": "examples/nov30/identifiability/results.md line 115: \"The rebuilt scores reproduce `summary.json`'s float32 `diag` top-1 in all 198 cells, which `analyze.py`'s float16 recount missed in 16.\"",
+    "problem": "The two counts use different standards. resolve_diag's 198/198 is exact equality at 3 d.p. (tolerance 1e-9). The 16 is analyze.py's count of cells off by more than 0.0015. Under the same exact-3-d.p. standard, the float16 recount differs from summary.json in 22 diag cells. (The 'all but 4 cells (3 acoustic, 1 combined)' figure on line 78 is correct at both standards.)",
+    "evidence": "Over work/a2/analysis.json cells, comparing row[k]['top1'] with row[k]['top1_float32']: diff > 1e-9 gives diag 22, acoustic 3, combined 1; diff > 0.0015 gives diag 16, acoustic 3, combined 1.",
+    "fix": "\"...which analyze.py's float16 recount differed from in 22 cells (16 by more than 0.0015).\"",
+    "verdict": {
+     "id": "F2",
+     "real": true,
+     "reason": "Confirmed. resolve_diag.py line 92 flags a cell only when abs(summary - round(mean,3)) > 1e-9, i.e. exact equality at 3 d.p., and work/a2/resolve_diag.json has cells 198 with cell_top1_mismatches []. analyze.py line 230 counts a mismatch only above 0.0015, and analysis.json float16_vs_float32_cell_top1_mismatches lists diag 16, acoustic 3, combined 1. Recounting over analysis.json cells (top1 vs top1_float32): diff > 1e-9 gives diag 22, acoustic 3, combined 1; diff > 0.0015 gives diag 16, acoustic 3, combined 1. So under resolve_diag's own exact standard the float16 recount differs in 22 diag cells, not 16. Line 78's \"all but 4 cells (3 acoustic, 1 combined)\" is the same at both tolerances (prior is 0 at both), so it stands. The understatement does not touch the decision.",
+     "corrected_fix": "Line 115: \"...reproduce summary.json's float32 diag top-1 exactly in all 198 cells. analyze.py's float16 recount differs in 22 of them (16 by more than its 0.0015 threshold).\""
+    }
+   },
+   {
+    "id": "F5",
+    "severity": "minor",
+    "location": "examples/nov30/identifiability/results.md line 72: \"Sanity: some score's L1 hidden top-1 \u2265 0.219 | **pass**: params 0.303, combined 0.331, acoustic 0.276\"",
+    "problem": "These are raw (unweighted) L1 hidden top-1 values, taken from analysis.json decision.sanity_L1_hidden_top1_raw. The hidden-byte table a few lines below gives census-weighted values for the same items: combined 0.325, params 0.306. Neither row says which weighting it uses, so the same quantity seems to have two values.",
+    "evidence": "analysis.json decision.sanity_L1_hidden_top1_raw = {combined: 0.331, params: 0.303, acoustic: 0.276}; hidden_27_top1.L1 census: combined 0.325, params 0.306.",
+    "fix": "Write \"raw (unweighted) L1 hidden top-1\" in the sanity row. Applying the gate to raw values is consistent with analyze.py.",
+    "verdict": {
+     "id": "F5",
+     "real": true,
+     "reason": "Confirmed. analysis.json decision.sanity_L1_hidden_top1_raw = {combined 0.331, params 0.303, acoustic 0.276}, from analyze.py line 338, which uses v.get('raw'). These are the numbers in results.md line 72. The hidden-byte table, labelled census-weighted, gives hidden_27_top1.L1 census values combined 0.325, params 0.306, acoustic 0.276. So two unlabelled values appear for the same quantity. The document labels raw figures elsewhere (n-frame section: \"These are raw (not census-weighted) means\"). protocol.md control 4 does not fix the weighting, and both weightings pass 0.219 by a wide margin, so this is a labelling fix only. The proposed fix is correct."
+    }
+   }
+  ],
+  "refuted": [
+   {
+    "id": "F3",
+    "problem": "The keys do not match. For every other score the all-27 figure comes from analyze's 'all27_on_common_groups' (groups that all six scores cover, with census importance computed on that subset). For diag it is replaced by resolve_diag's 'all27', which covers every group where diag is complete. If params, or any score, missed some items, diag would be judged on a different group set and weighting from the rest, with nothing to flag it. In this run the two sets coincide, so no figure or outcome changes; the problem is latent.",
+    "why": "Latent only, which the finding itself concedes. No figure or decision changes, so it fails the review bar (a code error that changes a figure or the decision). Checked: analysis.json common_all27_groups = {L0:22, L1:22, L2:22}. For every score at every level, joint[c][k][lower].all27.n = all27_on_common_groups.n = 22. resolve_diag.json joint[c].all27.n = 22, and all11 n = 136/136/104 in both files. With identical group sets the census weights are identical, and every value is 0.0. Also, the cited lines (decide.py 153-160) do not exist: decide.py has 63 lines and the quoted code is at lines 22-28. An n-equality assert would be reasonable hardening, but it is not a defect in this run's receipts or write-up."
+   },
+   {
+    "id": "F4",
+    "problem": "decide.py treats resolve_diag's figures as exact and prints a final outcome without gating on resolve_diag's own checks. values_not_in_table > 0, a non-empty cell_top1_mismatches, a check_vs_resolve_l0 with mismatches, or a missing check would all still yield 'retire'. resolve_diag also replaces an unmatched value with NaN instead of stopping. NaN makes `(s[1:] < s[0]).all()` False, so any miss would quietly push diag's strict counts toward retire. All checks pass today, but the committed decision.json says 'retire' with vs_resolve_l0 null. The receipts resolve_diag.json and decision.json were made without --check, unlike the Reproduce command on line 42 of results.md, and sha256.txt has no entries for them.",
+    "why": "The concrete part is stale, and the rest is latent with no effect on any figure. Commit fc0a582 (08:23) regenerated both receipts with --check. receipts/resolve_diag.json now has check_vs_resolve_l0 = {items 594, mismatches 0, first []}, and receipts/decision.json diag_checks has vs_resolve_l0 = {items 594, mismatches 0} (git diff f716367 fc0a582 shows the null replaced). values_not_in_table = 0 and cell_top1_mismatches = [] (198 cells), all recorded in the decision receipt where a reader can see them, so the NaN path never ran. The sha256.txt point is wrong as framed: that file holds hashes only of the inputs (items.npz, model.pkl, the params shards) and of no receipt at all (not analysis.json or summary.json either), so missing entries for resolve_diag/decision are not a gap specific to them. Gating decide.py on the checks, and exiting in resolve_diag when missing > 0, would be sensible hardening, but no figure or outcome is affected."
+   }
+  ]
+ },
+ {
+  "key": "numbers",
+  "cleared": [
+   "Hidden-byte top-1 table (results.md): all 18 census values and bootstrap CIs match analysis.json hidden_27_top1, with diag taken from resolve_diag.json (0.074/0.053/0.013, CIs 0.011\u20130.148, 0.007\u20130.103, 0.005\u20130.023); n = 1,022/1,022/770 is correct.",
+   "Lead figures: 0.44 (combined L0, 0.4379), 0.33 (combined L1, 0.3255), 0.09 (combined L2), 0.26 (params L2) and TCX20 j0\u2013j3 at L1 0.81\u20130.99 all match receipts; the roadmap A2 table (0.44/0.33/0.26, 0 of 22, 0 of 136/136/104) matches results.md.",
+   "Item counts: 4,174 = 1,496 L0 + 1,496 L1 + 1,144 L2 + 38 null; 70 target groups, 22 four-role groups, 136/136/104 roles; null 38 items from 9 sources; planted 4,174/4,174 (items.npz meta, summary.json).",
+   "Null control: mean log2 rank 6.60, top-1 0.000; uniform 6.578 recomputed exactly; 13.8% = 1\u2212(255/256)^38 recomputed.",
+   "Float16 recount mismatches: 20 of 990 cell-scores = 16 diag + 3 acoustic + 1 combined; the 4 non-diag cells have 4\u201350 items and max diff 0.125; resolve_diag reproduces all 198 diag cells, 16 of which the float16 recount missed.",
+   "Joint table: every all-27/all-11 rate is 0 at every level for every score (decision.json exact block); diag upper bracket 0.53/0.59/0.34 and 0.60/0.59/0.39 (census) match; per-group medians/max flags 0(2), prior 1(5), diag 0(18), acoustic 6(22), params 8(13), and 'params never more than 13' all correct; 594 = 22\u00d727 L0 hidden items for resolve_l0, consistent with resolve_l0.log.",
+   "Decision table and outcome: best score combined, 0.000 all-27, 0.000 L2 all-11, confusability coverage 96.3% = 34.7+26.5+16.1+9.9+9.1 (all five families have median min-D < 1), controls pass, outcome retire (decision.json).",
+   "Params confident calls on hidden bytes: 111/1,022 (10.9%, roadmap 11%) at L1, 167/167 at L0 and 44/44 at L2 (params_summary.json); params j0\u2013j3 at L1 over all roles is 0.58\u20130.84.",
+   "A1\u00d7A2 table: A1 tiers and median EERF match impulse-analysis/A1 results; every other best-score and params cell is correctly rounded from exact counts; the best-score choice was rechecked against all six scores per cell; 'L2 falls to 0.02\u20130.50' (results) and 'L1 0.62\u20130.81' (roadmap) are correct.",
+   "n-frame table: all cells other than the three in N9 match nframes.json and round correctly; 'raw, not census-weighted' is correct (L0 all n=15 = 0.433 raw).",
+   "Upper bound 12.7% = 1\u22120.05^(1/22) is arithmetically correct (wording issue only, N10); 'lose three quarters from L1 to L2' (acoustic \u221273%, combined \u221271%) is fine.",
+   "A1 figures used in the roadmap and A2 docs (62\u201369% concealment erasure, eSTOI 0.32 vs 0.76, 25% line, family shares 35/27/35%) match byte-sensitivity/results.md; roadmap '0.22 synthetic, 0.43\u20130.65 real, 0.20\u20130.23 on 0x5x' traces to the handoff and the method-panel README.",
+   "Receipts in examples/nov30/identifiability/receipts/ are byte-identical to work/a2 outputs (analysis, decision, resolve_diag, params_summary, nframes, summary, confusability, fit); items.npz sha256 matches sha256.txt; items.npz is 40.7 MB as stated."
+  ],
+  "confirmed": [
+   {
+    "id": "N1",
+    "severity": "misleading",
+    "location": "examples/nov30/identifiability/results.md, lead bullet 2: \"The median number of candidates that decode bit-identically to the truth is 0 in every cell. The codec does not hide the bytes\" (also docs/iq-only-roadmap.md A2: \"median 0 equivalent candidates per byte\")",
+    "problem": "Six of the 198 cells have a non-zero median, so the claim fails. HQ j10 is 1 / 1 / 1.5 at L0 / L1 / L2, and INA j1 is 1 / 7 / 7. In INA j1 at L1 and L2, three of the five items have 7 bit-identical candidates, so in that cell the codec does hide the byte.",
+    "evidence": "full/summary.json table[...]['equivalent_candidates_median']: 'HQ/SWB|10|L0'=1.0, '|L1'=1.0, '|L2'=1.5; 'SWB INA(GSC)|1|L0'=1.0, '|L1'=7.0, '|L2'=7.0. Recomputed from items.npz meta: INA j1 L1 identical list [0,1,7,7,7]; HQ j10 L0 [0,1,1,2,4]. Overall, 24 of the 4,136 non-null items have at least one identical candidate.",
+    "fix": "Write \"0 in every evaluable cell (TCX20 and mixed); among the non-evaluable cells, HQ j10 (median 1\u20131.5) and INA j1 (median 1\u20137) are exceptions\". In the roadmap, \"almost no wrong value\" can stay, but drop \"per byte\" or add the same qualifier.",
+    "verdict": {
+     "id": "N1",
+     "real": true,
+     "reason": "Confirmed. In full/summary.json, six cells have a non-zero equivalent_candidates_median: HQ/SWB|10 at L0/L1/L2 = 1/1/1.5 and SWB INA(GSC)|1 at L0/L1/L2 = 1/7/7. None of the six is evaluable (4\u20135 items, 1\u20132 sources). I recounted from items.npz meta, using oracle.py's cell key (family if family_share >= 0.6, else mixed). INA j1 at L1 gives equivalent counts [0,1,7,7,7] and HQ j10 at L0 gives [0,1,1,2,4]. 24 of the 4,136 non-null items have at least one identical candidate. So 'is 0 in every cell' is false. The roadmap's 'median 0 equivalent candidates per byte' is literally true as a pooled median over all bytes, so it does not strictly need changing.",
+     "corrected_fix": "results.md: 'The median ... is 0 in every evaluable cell (TCX20 and mixed) and over all bytes pooled (24 of 4,136 items have any). The exceptions are two non-evaluable cells: HQ j10 (median 1\u20131.5) and INA j1 (median 1\u20137).' The roadmap can stay as written, or add 'pooled'."
+    }
+   },
+   {
+    "id": "N2",
+    "severity": "wrong-figure",
+    "location": "examples/nov30/identifiability/results.md, Deviations item 1: \"This halves the item count; the joint metrics rest on 22 groups, not about 44.\"",
+    "problem": "The registered design would have given 38 four-role groups, not about 44. 44 is just 2 \u00d7 22. With stride 4 and all roles in every 4th target group, the joint count is ceil(T4/4) per source, which totals 38. The item count would have been 245\u2013254 roles against 136 actual, so 'halves' is only approximate.",
+    "evidence": "T8 per source from items.npz meta: 16,16,9,6,5,5,5,5,3 (70 target groups, 22 joint, matching the doc). T4 is 2\u00b7T8\u22121 or 2\u00b7T8. Summing ceil(T4/4) over sources gives 8+8+5+3+3+3+3+3+2 = 38 whichever value T4 takes. Roles at stride 4: T4 + 3\u00b7J4 = 245\u2013254.",
+    "fix": "Replace with \"the joint metrics rest on 22 groups, not the 38 the registered stride would have given\".",
+    "verdict": {
+     "id": "N2",
+     "real": true,
+     "reason": "Confirmed. eval_plan in oracle.py makes target n a joint group when n % all_roles_every == 0. Target groups per source in items.npz are 5,5,5,16,5,9,6,3,16 (70 in total), with 22 joint groups. At stride 4 the count per source is T4 = ceil(L/4), which is 2*T8-1 or 2*T8, and the joint count is ceil(T4/4). That gives 3,3,3,8,3,5,3,2,8 = 38 for either parity, not about 44. 'Halves' is roughly right for items (136 roles against about 245\u2013254).",
+     "corrected_fix": "'... the joint metrics rest on 22 groups, not the 38 the registered stride would have given.'"
+    }
+   },
+   {
+    "id": "N3",
+    "severity": "misleading",
+    "location": "docs/iq-only-roadmap.md, A2 'What else it shows': \"and all 111 were right. The same held on every benchmark set in the mask-benchmark handoff.\"",
+    "problem": "The handoff does not report every confident call as right. Its calls are at T995, not 0.98, and it says they 'were wrong at most 3 times per set': 258/259, 459/461, 1,288/1,291, 1,228/1,229, 351/352, 431/433. A2's own 0.98 calls are also not all right outside the hidden bytes (see N4).",
+    "evidence": "docs/mask-benchmark-handoff-2026-11-30.md lines 15 and 38\u201339 (\"params' byte calls at T995 were wrong at most 3 times per set\") and the called-bytes column of its table.",
+    "fix": "Replace with \"On the benchmark sets, params' calls at 0.995 were wrong at most 3 times per set (mask-benchmark handoff).\"",
+    "verdict": {
+     "id": "N3",
+     "real": true,
+     "reason": "Confirmed. In docs/mask-benchmark-handoff-2026-11-30.md, the table (lines 20\u201327) lists 258/259, 459/461, 1,288/1,291, 283/284, 1,228/1,229, 351/352 and 431/433, and s28-new as 'not evaluable'. Lines 38\u201339 say the calls 'were wrong at most 3 times per set'. Those calls are at T(bytes, 0.995), not 0.98. Read straight after 'all 111 were right', 'The same held on every benchmark set' claims something the handoff contradicts.",
+     "corrected_fix": "'On the benchmark sets, params' byte calls at the registered T(bytes, 0.995) threshold were wrong at most 3 times per set, on the group's own ciphertext (mask-benchmark handoff).'"
+    }
+   },
+   {
+    "id": "N4",
+    "severity": "misleading",
+    "location": "examples/nov30/identifiability/results.md, lead bullet 3 headline: \"Params' confident calls are always right in this sample.\"",
+    "problem": "The body of the bullet counts hidden bytes only, but the headline covers the whole sample. At \u22650.98, params also made one call per level on role-3 j10, and all three were wrong. Over all bytes the 0.98 calls are 292/293 at L0, 193/194 at L1 and 71/72 at L2.",
+    "evidence": "work/a2/params_summary.json by_condition.*.all.called_0.98 = [293,292], [194,193], [72,71]; role_3_j10.called_0.98 = [1,0] at L0, L1 and L2. hidden_27 = [167,167], [111,111], [44,44].",
+    "fix": "Change the headline to \"Params' confident calls on the hidden bytes are always right in this sample\", or disclose the 3 wrong role-3 j10 calls.",
+    "verdict": {
+     "id": "N4",
+     "real": true,
+     "reason": "Confirmed in work/a2/params_summary.json (identical to the receipt). all.called_0.98 is [293,292], [194,193] and [72,71] at L0/L1/L2. role_3_j10.called_0.98 is [1,0] at every level. hidden_27 is [167,167], [111,111] and [44,44]. text_revealed_16 is all correct. The bullet body is scoped to hidden bytes, but the bold headline says confident calls are 'always right in this sample', which is false over the sample's calls: there is one wrong role-3 j10 call per level. Minor, but the claim as written is false.",
+     "corrected_fix": "Headline: 'Params' confident calls on the hidden bytes are always right in this sample.' Optionally add that its single 0.98 call per level on role-3 j10, which is outside the 27, was wrong."
+    }
+   },
+   {
+    "id": "N5",
+    "severity": "misleading",
+    "location": "examples/nov30/identifiability/results.md, A1 \u00d7 A2 bullets: \"Identifiable and must-exact: TCX20 j0\u2013j3.\"",
+    "problem": "The table directly above gives j1 as A1 tier g (guess-acceptable, median EERF 4), not must-exact. Only j0, j2 and j3 are M.",
+    "evidence": "results.md A1\u00d7A2 table row j1 reads 'g (4)'. analysis.json a1_x_a2['TCX20/SWB|1'].a1_tier = 'guess_acceptable', a1_median_eerf 4.09. A1 results.md TCX20 row reads '4 g'.",
+    "fix": "Write \"Identifiable: TCX20 j0\u2013j3 (j0, j2, j3 must-exact; j1 guess-acceptable).\"",
+    "verdict": {
+     "id": "N5",
+     "real": true,
+     "reason": "Confirmed. analysis.json a1_x_a2['TCX20/SWB|1'] has a1_tier 'guess_acceptable' and a1_median_eerf 4.09. The results table row j1 reads 'g (4)', and the A1 results.md TCX20 row reads '4 g'. Only j0, j2 and j3 are M, so 'Identifiable and must-exact: TCX20 j0\u2013j3' contradicts the table directly above it.",
+     "corrected_fix": "'Identifiable: TCX20 j0\u2013j3 (j0, j2, j3 must-exact; j1 guess-acceptable).'"
+    }
+   },
+   {
+    "id": "N6",
+    "severity": "misleading",
+    "location": "examples/nov30/identifiability/results.md, A1 \u00d7 A2 bullets: \"Unidentifiable but guess-acceptable: TCX20 j9\u2013j10. A1 says a wrong value here costs little.\"",
+    "problem": "True for j10 (median EERF 2) but not for j9. A wrong j9 costs a median 14 EERF, close to the 15 of concealing the whole role. A1 classes it g only because a wrong value is not worse than concealment.",
+    "evidence": "analysis.json a1_x_a2['TCX20/SWB|9'].a1_median_eerf = 14.36 and ['TCX20/SWB|10'] = 2.15. A1 results.md prefix-curve note: '15 = concealing the role'.",
+    "fix": "Write \"A1 says a wrong j10 costs little (2 EERF); a wrong j9 costs about as much as concealing the role (14 vs 15) but no more.\"",
+    "verdict": {
+     "id": "N6",
+     "real": true,
+     "reason": "Confirmed. analysis.json a1_x_a2 gives TCX20 j9 a1_median_eerf 14.36 and j10 2.15. A1 results.md defines 15 EERF as 'as bad as concealing every frame of the role'. A wrong j9 therefore costs about as much as concealing the role, which is not 'little'. It is g only because it is not reliably worse than concealment (the M criterion).",
+     "corrected_fix": "'A1 says a wrong j10 costs little (median 2 EERF). A wrong j9 costs about as much as concealing the role (14 against 15 EERF), but not reliably more.'"
+    }
+   },
+   {
+    "id": "N7",
+    "severity": "wrong-figure",
+    "location": "examples/nov30/identifiability/results.md, Joint metrics paragraph: \"(its top-1 at L1, over all scored roles, is 0.58\u20130.84 for j0\u2013j3 and 0.02\u20130.18 for j4\u2013j10)\"",
+    "problem": "The lower end was rounded twice. Params' L1 top-1 at j5 is 2/136 = 0.0147, which rounds to 0.01. The receipt's 3-d.p. value 0.015 was rounded again to 0.02.",
+    "evidence": "params_summary.json L1 per_j['5'] = 0.015. Exact count from the params shards: 2 hits of 136, and params top-1 takes only the values 0 and 1, so there are no fractional ties.",
+    "fix": "Write \"0.01\u20130.18 for j4\u2013j10\".",
+    "verdict": {
+     "id": "N7",
+     "real": true,
+     "reason": "Confirmed from the params shards (8 npz files, merged as summarize.py does). top1 takes only the values 0 and 1. L1 per-j hits out of 136 are j4 21, j5 2, j6 3, j7 20, j8 4, j9 18, j10 24. j5 = 2/136 = 0.0147, which rounds to 0.01, not 0.02. The upper end, 24/136 = 0.176 -> 0.18, and the j0\u2013j3 range 0.58\u20130.84 are correct.",
+     "corrected_fix": "'... 0.58\u20130.84 for j0\u2013j3 and 0.01\u20130.18 for j4\u2013j10'."
+    }
+   },
+   {
+    "id": "N8",
+    "severity": "wrong-figure",
+    "location": "examples/nov30/identifiability/results.md, A1 \u00d7 A2 table: row j9, 'L1 params' = \"0.02\"; row j6, 'L1 best' = \"acoustic 0.77\"",
+    "problem": "Both cells were rounded twice. TCX20 j9 L1 params is 1/68 = 0.0147, which rounds to 0.01. TCX20 j6 L1 acoustic is 52/68 = 0.7647, which rounds to 0.76. The receipt values 0.015 and 0.765 were rounded up again.",
+    "evidence": "analysis.json a1_x_a2['TCX20/SWB|9'].L1_params_top1 = 0.015 and ['TCX20/SWB|6'].L1_best_top1 = 0.765. Exact sums: params shards give 1 hit of 68 for TCX20 j9 L1. The tie-aware acoustic sum from items.npz is exactly 52/68 for j6 L1, and summary.json's float32 0.765 agrees.",
+    "fix": "j9 L1 params \u2192 0.01; j6 L1 best \u2192 acoustic 0.76. The roadmap's '0.62\u20130.81' is unaffected.",
+    "verdict": {
+     "id": "N8",
+     "real": true,
+     "reason": "Confirmed. Params shards matched to the TCX20 cell (family_share >= 0.6) give 1 hit out of 68 for j9 at L1 = 0.0147 -> 0.01. The tie-aware acoustic top-1 for TCX20 j6 at L1 from items.npz is 52 of 68 with no ties (all values 0 or 1), and the same in float64: 0.7647 -> 0.76. summary.json's float32 0.765 agrees. The table shows 0.02 and 0.77, which are double-rounded from 0.015 and 0.765. I checked the other cells in the table and they are fine.",
+     "corrected_fix": "Row j9, L1 params: 0.01. Row j6, L1 best: acoustic 0.76."
+    }
+   },
+   {
+    "id": "N9",
+    "severity": "wrong-figure",
+    "location": "examples/nov30/identifiability/results.md, n-frame table: 'L0, HQ' n=3 \"0.17\"; 'L1, all' n=1 \"0.05\"; 'L2, all' n=1 \"0.02\"",
+    "problem": "Three cells were rounded twice from the receipt's 3-d.p. values (0.165, 0.045, 0.015). The unrounded means are 0.1648, 0.0445 and 0.0148, which round to 0.16, 0.04 and 0.01. The HQ row also rests on only 44 items from 5 roles in 3 sources, and the doc does not say so, yet 'for HQ they flatten by 8' is drawn from it.",
+    "evidence": "I replicated nframes.py's RNG and combined score, using the same float16 data and seeds (scratch script /tmp/claude-0/a2review/num/nf.py). L0 ALL n=15 reproduces 0.4335, matching the receipt's 0.433. Results: L0 HQ n=3 = 0.164773; L1 ALL n=1 = 0.044521; L1 ALL n=3 = 0.125 exactly; L2 ALL n=1 = 0.014773; L2 ALL n=11 = 0.075487. The HQ counts come from items.npz: L0 HQ hidden items 44, roles 5, sources 3.",
+    "fix": "Use 0.16, 0.04 and 0.01, round from unrounded means, and give the item/role counts per row (or mark the HQ row as resting on 5 roles).",
+    "verdict": {
+     "id": "N9",
+     "real": true,
+     "reason": "Confirmed by replicating nframes.py exactly (same seeds, same float16 data; script /tmp/claude-0/a2review/skeptic/nf.py). L0 ALL n=15 = 443/1022 = 0.4335, matching the receipt's 0.433. L0 HQ n=3 = 58/352 = 0.1648 -> 0.16 (table 0.17). L1 ALL n=1 = 364/8176 = 0.0445 -> 0.04 (table 0.05). L2 ALL n=1 = 91/6160 = 0.0148 -> 0.01 (table 0.02). All other cells round correctly; L1 ALL n=3 is exactly 0.125. The nframes 'HQ' row (core family of the plurality family) rests on 44 L0 hidden items from 5 roles in 3 sources, and the 'flatten by 8' remark draws on it without saying so.",
+     "corrected_fix": "Use 0.16, 0.04 and 0.01. Give the item/role/source counts for the HQ row (44 items, 5 roles, 3 sources at L0), or flag the 'HQ flattens by 8' remark as resting on 5 roles."
+    }
+   },
+   {
+    "id": "N10",
+    "severity": "misleading",
+    "location": "examples/nov30/identifiability/results.md, 'What this does and does not show': \"0 of 22 gives a one-sided 95% upper bound of 12.7% ... the data alone cannot exclude a rate a little above the 5% line.\"",
+    "problem": "12.7% is the exact binomial bound only if the 22 groups are independent and unweighted. It is 2.5 times the 5% line, not 'a little above'. The registered rule uses the census-weighted figure, whose effective sample size is 16.9 groups, and the groups cluster in 9 sources (4,4,3,2,2,2,2,2,1). On that basis the bound is about 16%.",
+    "evidence": "1-0.05**(1/22) = 0.1273. analysis.json joint.L0.*.lower.all27.ess = 16.892, and 1-0.05**(1/16.892) = 0.1625. Joint groups per source from items.npz: hyun 4, seashore 4, fishin 3, five sources with 2, nov27 1.",
+    "fix": "Write \"0 of 22 excludes rates above 12.7% only if the groups are independent (about 16% at the census-weighted effective size of 16.9, and wider given clustering by source), 2.5\u20133 times the 5% line.\" Mirror this in the roadmap caveat \"rates up to 12.7% are not excluded\".",
+    "verdict": {
+     "id": "N10",
+     "real": true,
+     "reason": "Partly confirmed. 1-0.05**(1/22) = 0.1273 is correct for 22 independent, unweighted groups. But results.md then says the data 'cannot exclude a rate a little above the 5% line', which understates a bound 2.5 times the line. The registered rule is on census-weighted figures: analysis.json joint.L0.*.all27.ess = 16.892, which gives 1-0.05**(1/16.892) = 0.162. The 22 joint groups also cluster in 9 sources (4,4,3,2,2,2,2,2,1, recounted from items.npz), which widens the bound further. The roadmap's 'rates up to 12.7% are not excluded' is accurate under independence, but it should carry the same qualifier.",
+     "corrected_fix": "'0 of 22 gives a one-sided 95% upper bound of 12.7% if the groups are independent, and about 16% at the census-weighted effective size of 16.9 groups, wider still given clustering in 9 sources. That is 2.5\u20133 times the 5% line. The registered rule is on the point estimate, so the outcome stands.' Roadmap: 'rates up to about 13\u201316% are not excluded'."
+    }
+   },
+   {
+    "id": "N11",
+    "severity": "minor",
+    "location": "examples/nov30/identifiability/results.md, Joint metrics: \"All values are exact float32 figures. For every score except `diag` the two ends of the registered float16 bracket agree\" and \"Census weighting changes nothing here, since every rate is 0\"; table cell \"(upper bracket 0.53 / 0.59 / 0.34)\" and \"(upper bracket 0.60 / 0.59 / 0.39)\"",
+    "problem": "(a) The bracket ends agree for the joint rates, but not for the table's per-group column. For combined at L0 the ends are median 6.5 vs 8.5 and max 22 vs 24, which is why COMBINED_MEDIAN is a placeholder and the text says '22\u201324'. (b) The diag upper-bracket figures are census-weighted and differ from the raw values, which contradicts 'census weighting changes nothing here'. The header '(22 groups each)' invites reading 0.53 as a share of 22 groups.",
+    "evidence": "analysis.json joint.L0.combined: lower hidden_bytes_at_rank1_median 6.5, max 22; upper 8.5, max 24. joint.L*.diag.upper.all27 raw 0.5 / 0.545 / 0.409 vs census 0.53 / 0.588 / 0.337; all11 raw 0.588 / 0.581 / 0.404 vs census 0.596 / 0.586 / 0.392.",
+    "fix": "Scope the sentence to the all-27 and all-11 rates, state that combined's per-group count is bracketed (median 6.5\u20138.5, max 22\u201324) pending resolve_l0, and label the diag upper-bracket figures 'census-weighted'.",
+    "verdict": {
+     "id": "N11",
+     "real": true,
+     "reason": "Part (a) stands, but the finding is partly stale. resolve_l0 has finished (commit fc0a582), and the table now reads combined '7 (23)' with '22\u201323' in the text. So the placeholder and '22\u201324' no longer exist. Still, 'For every score except diag the two ends of the registered float16 bracket agree' is false for the table's per-group column. analysis.json joint.L0.combined gives median 6.5 at the lower end against 8.5 at the upper, and max 22 against 24. The doc never says that combined's 7 (23) comes from the re-decoded float32 in resolve_l0.json (hidden_bytes_at_strict_rank1.combined = {median 7, max 23}). Part (b) is weak. 'Census weighting changes nothing here' refers to the exact rates, which are all 0, so it is not contradicted. The diag upper-bracket figures are census-weighted (raw 0.5/0.545/0.409 and 0.588/0.581/0.404), and labelling them would only help clarity.",
+     "corrected_fix": "Scope the sentence to the rates: 'For the all-27 and all-11 rates, the two ends of the float16 bracket agree for every score except diag.' Add: 'Combined's per-group count at L0 was bracketed (median 6.5\u20138.5, max 22\u201324). The table gives the re-decoded float32 value from resolve_l0.py (7, 23).' Optionally label the diag upper-bracket figures 'census-weighted'."
+    }
+   },
+   {
+    "id": "N12",
+    "severity": "minor",
+    "location": "examples/nov30/identifiability/results.md, Controls table: \"Sanity ... pass: params 0.303, combined 0.331, acoustic 0.276\"",
+    "problem": "These are raw (unweighted) figures, but the label does not say so. The hidden-byte table just below gives census-weighted values for the same quantities (params 0.306, combined 0.325), so the two disagree with no explanation.",
+    "evidence": "analysis.json decision.sanity_L1_hidden_top1_raw = {params 0.303, combined 0.331, acoustic 0.276}; hidden_27_top1.L1 census: params 0.306, combined 0.325, acoustic 0.276.",
+    "fix": "Write \"pass (raw): params 0.303, combined 0.331, acoustic 0.276\".",
+    "verdict": {
+     "id": "N12",
+     "real": true,
+     "reason": "Confirmed. analysis.json decision.sanity_L1_hidden_top1_raw = {params 0.303, combined 0.331, acoustic 0.276}, while hidden_27_top1.L1 census = params 0.306, combined 0.325, acoustic 0.276. The two adjacent tables give different values for the same quantity, with no label. Minor; the pass verdict is unaffected.",
+     "corrected_fix": "'pass (raw, unweighted): params 0.303, combined 0.331, acoustic 0.276'."
+    }
+   },
+   {
+    "id": "N13",
+    "severity": "minor",
+    "location": "examples/nov30/identifiability/results.md, after the A1 \u00d7 A2 table: \"68 items from 5 sources per row.\"; Controls/Cells row: \"TCX20 (5 sources) and the mixed roles (6 sources) ... HQ, GEN-TBE, INA and VOI-TBE pure-family roles come from 2 sources each\"",
+    "problem": "These counts hold at L0 and L1 only. The L2 column of the A1 \u00d7 A2 table rests on 52 items. At L2, mixed has 5 sources, and HQ, GEN-TBE and VOI-TBE come from 1 source each (with 4, 2 and 2 items).",
+    "evidence": "full/summary.json: TCX20/SWB|j|L2 items 52 sources 5; mixed|j|L2 items 39 sources 5; HQ/SWB|j|L2 4 items 1 source; SWB GEN TBE|j|L2 2 items 1 source; SWB VOI TBE|j|L2 2 items 1 source.",
+    "fix": "Write \"68 items (52 at L2) from 5 sources per row\" and add the L2 source counts to the Cells row.",
+    "verdict": {
+     "id": "N13",
+     "real": true,
+     "reason": "Confirmed from full/summary.json. TCX20/SWB is 68 items from 5 sources at L0/L1 but 52 items at L2. mixed is 50 items from 6 sources at L0/L1 but 39 items from 5 sources at L2. HQ/SWB at L2 is 4 items from 1 source, GEN-TBE 2 from 1 and VOI-TBE 2 from 1 (INA stays at 5 items from 2 sources). '68 items from 5 sources per row' and the Cells row's source counts therefore hold only at L0/L1. Minor.",
+     "corrected_fix": "'68 items (52 at L2) from 5 sources per row.' In the Cells row, add that at L2 mixed comes from 5 sources and the HQ, GEN-TBE and VOI-TBE pure-family roles from 1 source each."
+    }
+   },
+   {
+    "id": "N14",
+    "severity": "misleading",
+    "location": "docs/iq-only-roadmap.md, lead bullet A2: \"Single bytes often can be: TCX20's first four bytes operationally, and the rest only when the role's later bytes are known.\"",
+    "problem": "'The rest' includes TCX20 j9\u2013j10, which are not identifiable even at L0: best score 0.25 and 0.06 at L0, 0.15 and 0.03 at L1. results.md limits the claim to j4\u2013j8.",
+    "evidence": "analysis.json a1_x_a2 TCX20 j9 L0_best_top1 0.25, L1 0.147; j10 L0 0.059, L1 0.029.",
+    "fix": "Write \"... and bytes 4\u20138 only when the role's later bytes are known\".",
+    "verdict": {
+     "id": "N14",
+     "real": true,
+     "reason": "Confirmed. analysis.json a1_x_a2 gives TCX20 j9 a best top-1 of 0.25 at L0 and 0.147 at L1, and j10 0.059 and 0.029. These bytes are not identifiable even with everything known, so 'the rest only when the role's later bytes are known' overstates. results.md and the roadmap's own A2 section limit the claim to bytes 4\u20138.",
+     "corrected_fix": "'... TCX20's first four bytes operationally, bytes 4\u20138 only when the role's later bytes are known, and bytes 9\u201310 not at all.'"
+    }
+   },
+   {
+    "id": "N15",
+    "severity": "missing-disclosure",
+    "location": "examples/nov30/identifiability/results.md (whole document)",
+    "problem": "protocol.md registers two more per-cell metrics: 'the share of wrong values that are better than concealment' and 'the damage of the best-scoring wrong value, relative to concealment'. results.md reports neither. They bear directly on the A3.0 'conceal unless confident' plan: for TCX20 j4\u2013j8 the best-scoring wrong value is a median 0.6\u20132.8 dB worse than concealment at L0.",
+    "evidence": "summary.json table[...].wrong_better_than_conceal_median and best_scoring_wrong_minus_conceal_db_median. Examples: TCX20 j4 L0 (0.0, +1.9 dB), j5 L0 (0.0, +2.77), j9 L0 (0.58, \u22121.56). grep for 'conceal' in results.md finds only the Candidates line.",
+    "fix": "Add a short table or sentence with these two registered metrics for the evaluable cells, at least TCX20 and mixed per level.",
+    "verdict": {
+     "id": "N15",
+     "real": true,
+     "reason": "Confirmed. protocol.md lines 55\u201356 register 'the share of wrong values that are better than concealment' and 'the damage of the best-scoring wrong value, relative to concealment' as per-cell metrics. results.md mentions concealment only on line 15 and reports neither metric. summary.json has both: TCX20 j4 L0 (0.0, +1.9), j5 L0 (0.0, +2.77), j9 L0 (0.58, -1.56). The evidence has one small error: at L0 the TCX20 j4\u2013j8 range is +0.76 to +2.77 dB, not 0.6\u20132.8; 0.6 is the L1 j8 value.",
+     "corrected_fix": "Add a short table or sentence with both registered metrics for TCX20 and mixed per level. For example: at L0 the best-scoring wrong value for TCX20 j4\u2013j8 is a median 0.8\u20132.8 dB worse than concealment (0.6\u20131.9 at L1), and almost no wrong value beats concealment there. For the mixed roles most wrong values beat concealment."
+    }
+   },
+   {
+    "id": "N16",
+    "severity": "minor",
+    "location": "examples/nov30/identifiability/results.md, Decision/Resolution: \"Each of the 28 mode bytes in the run has at most 40 possible per-frame float32 values\"; Receipts: \"the float32 resolution and re-decode check\"",
+    "problem": "(a) The figure 40 appears only in resolve_diag.py's stdout. It is not in resolve_diag.json or any committed log, so no receipt supports it, although it is correct. (b) The committed resolve_diag.json and decision.json have check_vs_resolve_l0 / vs_resolve_l0 = null: they were produced without --check, unlike the documented Reproduce command, and the re-decode check receipt does not exist yet.",
+    "evidence": "resolve_diag.json keys: mode_bytes 28 and no LUT-size field; receipts/ holds no resolve_diag log. Recomputed from model.pkl with a restricted unpickler and the same table logic: 28 modes, max 40 values, 0 float16 collisions. resolve_diag.json.check_vs_resolve_l0 = null; decision.json.diag_checks.vs_resolve_l0 = null; work/a2/resolve_l0.json is absent.",
+    "fix": "Store the per-mode LUT sizes (or the max) in resolve_diag.json. Once resolve_l0 finishes, rerun resolve_diag.py with --check and then decide.py, and recopy both receipts so the check fields are not null.",
+    "verdict": {
+     "id": "N16",
+     "real": true,
+     "reason": "Only part (a) stands. Part (b) is stale: resolve_l0 has finished. work/a2/resolve_diag.json and the receipt copy are identical and contain check_vs_resolve_l0 = {items 594, mismatches 0}. decision.json has diag_checks.vs_resolve_l0 = {items 594, mismatches 0}, and receipts/resolve_l0.json and resolve_l0.log exist. Part (a) holds. I ran resolve_diag.mode_tables on model.pkl and got 28 modes with a maximum of 40 values, so the figure is correct. But it is printed only to stdout (resolve_diag.py line 67) and is not in resolve_diag.json or any receipt; the JSON stores only mode_bytes = 28. This is a minor provenance gap.",
+     "corrected_fix": "Drop part (b). For (a), store the per-mode LUT sizes (or their maximum) in resolve_diag.json, or commit resolve_diag's stdout log to receipts/, so the 'at most 40' figure has a receipt."
+    }
+   }
+  ],
+  "refuted": []
+ },
+ {
+  "key": "roadmap",
+  "cleared": [
+   "Every relative link and anchor in docs/iq-only-roadmap.md, docs/roadmap.md, the handoff and the three results pages resolves to an existing file or heading (link-check script found none broken; results.md#decision exists).",
+   "A2 table figures match receipts: hidden top-1 L0 0.44 (combined census 0.4379), L1 0.33 (0.3255), L2 0.26 (params 0.2575); all-27 0/22 at every level and all-11 0/136/136/104 (resolve_diag.json, decision.json exact block).",
+   "The 0-of-22 one-sided 95% bound of 12.7% is correct (1 - 0.05^(1/22) = 0.127).",
+   "TCX20 j4\u2013j8 at 0.62\u20130.81 (L1) and 0.02\u20130.50 (L2) match analysis.json a1_x_a2.",
+   "Params' 111/1,022 confident hidden-byte calls at L1, all correct, reproduced from the params shards (167/167 L0, 44/44 L2).",
+   "A1 figures in the roadmap (TCX 35%, HQ 27%, ACELP 35%; conceal 62\u201369%; eSTOI 0.76 vs 0.32; none below 25%) match steady.json and A1 results. The A1 decision matches the A1 protocol's milestone rule.",
+   "C figures (3.76e12 tuples, four reviewed families, two scans running) match key-sweep results. The 'treat as sound cipher' decision matches the C protocol. A2 retire is stated as conditional on C and as a lower bound.",
+   "The A2 retire outcome is now backed by the completed re-decode check (decision.json vs_resolve_l0: 594 items, 0 mismatches).",
+   "The roadmap proposes no use of TEST (spent) or of opened prospective sets as held-out. Syn-test is described as still sealed, consistent with test-results.md.",
+   "The transport row (600/600 words on the file-only test service, across a counter rollover; two sites agree on 10,560 bits) is supported by receiver-handoff-2026-11-28.md and same-6140-1232. The text-key coverage of about 30% live and about 80% archive is roughly consistent with class-A rates (~26%) and archive label shares (75\u201385% for the larger captures).",
+   "docs/roadmap.md and the iq-only roadmap agree on receiver integrations (KiwiSDR, Dream, DecDRM)."
+  ],
+  "confirmed": [
+   {
+    "id": "R1",
+    "severity": "decision-changing",
+    "location": "docs/iq-only-roadmap.md:89 \"The baseline to beat is role 0 plus concealment: 62\u201369% equivalent erasure, and eSTOI 0.32 in speech.\" and :98 \"Neither step touches sealed data until it beats role 0 plus concealment on synthetic dev data.\" (also :109 \"E \u00b7 Receiver (once A3.0 shows a gain)\")",
+    "problem": "The gate's baseline is weaker than a strategy A1 already measured that recovers no hidden byte. Filling role 1's late bytes from a neighbouring frame, with j0\u2013j4 already known from the text, beats concealment in speech. A3.0's own rule \"decode ACELP frames once their early bytes are committed\" applies to role 1 automatically, because role 1's early bytes are text-revealed. So A3.0 passes the gate, unlocks syn-test and triggers E even if params commits no hidden byte at all. The gate does not test what it is meant to test.",
+    "evidence": "nice python over examples/nov30/byte-sensitivity/steady.json (median over the 4 librivox speech sources): conceal eSTOI 0.317, eq. erasure 68.6% (eSTOI) / 62.1% (LSD); r1_donor eSTOI 0.490, 53.6% / 50.9%. The results.md table shows the same row: 'Role 1 from a neighbouring frame, roles 2\u20133 concealed | 0.490 | 54% | 51%'. A1 steady design: 'role 0 and role-1 bytes j = 0..4 exact'. Params' \u22650.98 hidden-byte calls (recount from work/a2/params/a2run/*_shard*.npz) all fall on roles 2\u20133. Role 1's hidden bytes j5\u2013j10 get none.",
+    "fix": "Set the baseline to the best no-recovery strategy A1 measured: role-1 neighbour fill for speech/ACELP and concealment for TCX/HQ. Better still, require the gain to be attributable to committed hidden bytes, for example by comparing A3.0 against the same policy with params' commits removed. Apply the same baseline to the E trigger.",
+    "verdict": {
+     "id": "R1",
+     "real": true,
+     "reason": "Confirmed. In steady.py, r1_donor copies role 1's hidden bytes j5-j10 from the preceding role-0 frame (plaintext the receiver already has) and conceals roles 2-3. It recovers no hidden byte. I recomputed per-source medians over the 4 librivox speech sources from steady.json: conceal gives eSTOI 0.317 and 68.6% equivalent erasure (eSTOI) / 62.1% (LSD); r1_donor gives 0.490 and 53.6% / 50.9%. Role 1's j0-j4 are text-revealed (steady.py docstring; A1 steady design), so A3.0's 'decode ACELP frames once their early bytes are committed' covers role-1 ACELP frames without any params call. A3.0 can therefore beat 'role 0 plus concealment' in speech with zero hidden-byte commits, and that alone passes the gate at roadmap :98 and the E trigger at :109. One small error in the evidence: my recount of the params shards finds one >=0.98 hidden-byte call on role 1 at L0 (j10). At L1 and L2 all calls are on roles 2-3. This does not change the argument.",
+     "corrected_fix": "Make the baseline the same A3.0 policy with params' hidden-byte commits removed, measured in the same harness: role-1 ACELP frames decoded with j0-j4 from text and j5-j10 filled from the neighbouring frame, all other hidden-role frames concealed. The gate (and E's trigger) then requires a gain attributable to committed hidden bytes. A1 did not measure this mode-aware policy. Until it is measured, quote r1_donor (speech eSTOI 0.49, 54%/51%) as the best measured no-recovery figure in speech and concealment (64%) in music."
+    }
+   },
+   {
+    "id": "R2",
+    "severity": "misleading",
+    "location": "docs/iq-only-roadmap.md:92-96, A3.0 bullets \"commit TCX20 bytes 0\u20133 where params is confident;\" \u2026 \"conceal TCX and HQ role frames whose must-exact bytes are not all committed.\"",
+    "problem": "Under A3.0's own conceal rule, the TCX20 j0\u20133 bullet cannot change any output. TCX20's must-exact bytes are j0 and j2\u2013j8, and HQ's are j1\u2013j5. Params never makes a \u22650.98 call on j5\u2013j9 at any level, so every hidden TCX and HQ role frame is concealed regardless (61% of broadcast frames). The bullet's threshold ('where params is confident') is also undefined: either it repeats the \u22650.98 bullet or it is a second, unstated threshold.",
+    "evidence": "Recount of params shards (hidden bytes, max prob \u22650.98): L0 167 calls, by j {0:43,1:43,2:37,3:39,4:4,10:1}; L1 111, by j {0:19,1:18,2:33,3:37,4:4}; L2 44, by j {0:3,1:5,2:4,3:29,4:3}. There are zero calls at j5\u2013j9. A1 tiers: TCX20 j0,j2\u2013j8 M; HQ j1\u2013j5 M. A1 prefix curve: TCX with j\u22643 exact = 33 EERF, worse than concealment (15).",
+    "fix": "State that A3.0 can gain only in ACELP role frames, and that TCX/HQ frames stay concealed until A3.1 recovers their late bytes. Drop the TCX20 j0\u20133 bullet, or give it a defined threshold and a stated purpose (for example, as a prefix input to A3.1).",
+    "verdict": {
+     "id": "R2",
+     "real": true,
+     "reason": "Confirmed. A1's table makes TCX20 must-exact at j0 and j2-j8, and HQ at j1-j5. My recount of >=0.98 params calls on hidden bytes by j: L0 {0:43,1:43,2:37,3:39,4:4,10:1}; L1 {0:19,1:18,2:33,3:37,4:4}; L2 {0:3,1:5,2:4,3:29,4:3}. No call falls on j5-j9 at any level. So under A3.0's rule 'conceal TCX and HQ role frames whose must-exact bytes are not all committed', every hidden-role TCX20/HQ frame is concealed (34.7% + 26.5% = 61% of broadcast frames), and committing TCX20 j0-3 changes no output. A1's TCX prefix curve also shows k=3 at 33 EERF, against 15 for concealment. 'Where params is confident' defines no threshold distinct from the >=0.98 bullet.",
+     "corrected_fix": "Say that A3.0 can gain only in ACELP role frames, and that TCX20/HQ hidden-role frames stay concealed until A3.1 recovers their late bytes. Drop the TCX20 j0-3 bullet, or recast it as the committed prefix that A3.1 will condition on, using the same >=0.98 threshold."
+    }
+   },
+   {
+    "id": "R3",
+    "severity": "misleading",
+    "location": "docs/iq-only-roadmap.md:98 \"Then freeze and score once on the still-sealed syn-test set and a new prospective recording (A4).\"",
+    "problem": "The roadmap's milestone metrics (A1's equivalent i.i.d. erasure and eSTOI) are computed against the clean decode. A real prospective recording has no clean decode of the hidden roles, because the 27 hidden bytes have no labels on real data. As written, A4 on a prospective recording cannot be scored with the stated metric, and no alternative metric is given. The gate also omits the registration step that the handoff requires of any new method.",
+    "evidence": "examples/nov30/byte-sensitivity/protocol.md: 'Damage is measured against the clean decode: ESR, LSD, overshoot, and eSTOI'. examples/nov28/blind-mask-benchmark/protocol.md:37: 'TH is the real goal and has exact truth only on synthetic data.' The prospective labels (class A/B) are 16-byte keys only. docs/mask-benchmark-handoff-2026-11-30.md:91: 'What a new method needs. A registration and freeze before it sees any held-out data.'",
+    "fix": "Say 'register and freeze'. Name the metric used on the prospective recording, for example a reference-based score or a role-0/role-1-j0\u20134 proxy, or limit the perceptual A4 claim to syn-test.",
+    "verdict": {
+     "id": "R3",
+     "real": true,
+     "reason": "Confirmed. byte-sensitivity/protocol.md:60: 'Damage is measured against the clean decode'. The roadmap's milestone metrics (equivalent erasure, eSTOI, :85-87) need a clean decode of the hidden roles. On a real recording the labels are only the 16-byte text keys (handoff :86-87, class A/B), so no clean decode of roles 2-3 or of role 1 j5-j10 exists. The roadmap names no other metric for A4. The handoff (:91) requires 'A registration and freeze before it sees any held-out data'; roadmap :98 says only 'freeze'."
+    }
+   },
+   {
+    "id": "R4",
+    "severity": "wrong-figure",
+    "location": "docs/iq-only-roadmap.md:20, row 'The 27 hidden bytes (`ks[16..42]`)': \"Best frozen method (params): 0.22 top-1 per byte on synthetic hidden bytes; 0.43\u20130.65 on real sets, with about 0.20\u20130.23 on `0x5x` mode groups\"",
+    "problem": "The real-set figures do not measure hidden bytes. They are benchmark T1 scores on key bytes 11\u201315 (role-1 j0\u2013j4), which are text-revealed early bytes where params is strong. The range also leaves out s28-new (0.292), where the R1 claim was retracted. The 0.22 is the syn-dev (development) TH figure: the registered syn-test TH run never took place.",
+    "evidence": "Handoff line 83: 'The benchmark's T1 task scores the five role-1 mask bytes (key bytes 11\u201315)'. Handoff table: s28-new 0.292 'retracted', TEST 0.426, DEV 0.647. method-panel/README.md:61 'syn-dev.TH | params | 1080 | 0.219'. test-results.md:26 'Syn-test (TH) \u2026 was not run and stays sealed.'",
+    "fix": "Move the real-set figures to the text-key row, or relabel them as 'role-1 j0\u2013j4 (T1): 0.29\u20130.65 on real sets'. Label 0.22 as 'syn-dev TH (development)'. For the hidden bytes, cite A2's figures (L1 params 0.31, L2 0.26).",
+    "verdict": {
+     "id": "R4",
+     "real": true,
+     "reason": "Confirmed. Handoff :83: 'The benchmark's T1 task scores the five role-1 mask bytes (key bytes 11\u201315)'. These are inside ks[0..15], which the text reveals, so they are not among the 27 hidden bytes. The 0.43-0.65 range matches TEST 0.426 and DEV 0.647 in the handoff table, and leaves out s28-new at 0.292, which is also a real set. The 0x5x figure (0.20-0.23) is also T1. method-panel/README.md:61 gives 0.219 as 'syn-dev.TH | params'. The registered syn-test TH run was not done (test-results.md:26).",
+     "corrected_fix": "In the hidden-bytes row, keep '0.22 top-1 on syn-dev TH (non-oracle, development set)' and add A2's figures labelled as oracle mode on syn-dev (params 0.31 at L1, 0.26 at L2). Move the real-set numbers to the text-key row or label them 'T1, role-1 j0\u2013j4: 0.29\u20130.65 on real sets (0.20\u20130.23 on 0x5x groups)'."
+    }
+   },
+   {
+    "id": "R5",
+    "severity": "misleading",
+    "location": "docs/iq-only-roadmap.md:73 \"Confident calls are reliable. \u2026 all 111 were right. The same held on every benchmark set in the [mask-benchmark handoff](\u2026).\"",
+    "problem": "'The same' did not hold. The handoff's calls use a different, calibrated threshold (T(bytes,0.995), not raw \u22650.98). They are on T1 bytes 11\u201315, not hidden bytes. They were wrong 1\u20133 times per set, and s28-new was not evaluable.",
+    "evidence": "Handoff table 'params called bytes @T995': DEV 258/259, live 459/461, pro-M-A 1,288/1,291, pro-M-B 283/284, s28-new '39/39 not evaluable', TEST 1,228/1,229, pro-E-A 351/352, pro-E-B 431/433. Handoff: 'wrong at most 3 times per set'.",
+    "fix": "Rewrite as: 'On the benchmark sets, params' T995 calls on role-1 j0\u2013j4 were wrong at most 3 times per set (s28-new not evaluable).'",
+    "verdict": {
+     "id": "R5",
+     "real": true,
+     "reason": "Confirmed from the handoff. Its calls are at the registered T(bytes, 0.995), not raw >=0.98, and are on T1 bytes 11-15, not hidden bytes. They were wrong 1-3 times per set: DEV 258/259, live 459/461, pro-M-A 1,288/1,291, pro-M-B 283/284, TEST 1,228/1,229, pro-E-A 351/352, pro-E-B 431/433. s28-new is marked 'not evaluable'. The handoff says calls 'held on every set with enough calls' (the R2 line) and 'were wrong at most 3 times per set'. After 'all 111 were right', 'The same held on every benchmark set' reads as all-correct on every set, and that is false."
+    }
+   },
+   {
+    "id": "R6",
+    "severity": "misleading",
+    "location": "docs/iq-only-roadmap.md:61 \"- **L1:** operational, with the other hidden roles erased;\" and :8 \"Single bytes often can be: TCX20's first four bytes operationally\"",
+    "problem": "L1 also gives the target role's other 10 bytes, including its hidden later bytes. That is oracle knowledge a receiver does not have. The L1 gloss leaves this out, so L1 figures read as operational: 0.33 top-1, 11% confident coverage, and TCX20 j0\u20133 at 0.81\u20130.99. For j0 of roles 2\u20133, L2 is the true operational state, and there params gets TCX20 j0 right 0.42 of the time. Confident coverage at L2 is 5.7%, not 11%.",
+    "evidence": "oracle.py docstring and make_window: L1 '\u2026 the target role's other bytes known'. protocol.md L1 row: 'the target role's other bytes are known'. analysis.json a1_x_a2 'TCX20/SWB|0': L1_params_top1 0.853, L2_best_top1 0.423. params_summary.json hidden_27: L1 called_0.98 111/1022, L2 44/770.",
+    "fix": "Define L1 as 'other hidden roles erased; this role's other bytes known (oracle)'. Replace 'operationally' with 'at L1', or quote the L2 figures (TCX20 j0\u20133: 0.42/0.65/0.69/1.00; confident coverage 5.7%) as the operational ones.",
+    "verdict": {
+     "id": "R6",
+     "real": true,
+     "reason": "Confirmed. protocol.md:35 defines L1 as 'Operational. ... the frames of roles other than 0 and r are erased; the target role's other bytes are known'. Roadmap :61 drops the last clause. So 'TCX20's first four bytes operationally' (:8) and '11% ... at L1' (:73) rest on oracle knowledge of the target role's own hidden later bytes. analysis.json a1_x_a2 TCX20 j0-j3: L1 params 0.853/0.809/0.926/0.985, L2 best 0.423/0.654/0.692/1.000. params_summary hidden_27 called_0.98: L1 111/1022 (10.9%), L2 44/770 (5.7%). Roadmap :72 and :97 imply the distinction elsewhere, but the definition and the :8 headline mislead."
+    }
+   },
+   {
+    "id": "R7",
+    "severity": "misleading",
+    "location": "docs/iq-only-roadmap.md:37 \"The only routes to the hidden bytes are codec redundancy (A2, A3) and, outside this project's scope, a key from an authorised receiver.\"",
+    "problem": "This contradicts the roadmap's own D (AM as an external reference, which is not codec redundancy). It also contradicts the project's earlier recovery of full hidden-role masks with external reference audio.",
+    "evidence": "docs/iq-only-roadmap.md:105 (D: AM as a reference). docs/nov27-mask-validation.md: masks for positions 3\u20134 inferred using 'the earlier Pyongyang FM broadcast and a Wangjaesan CD'; 'This TCX-only rule accepted seven of 15 eligible group/position pairs, or 105 frames'. blind-mask-benchmark/protocol.md:151: 'These labels were inferred with FM/CD reference audio'.",
+    "fix": "Rewrite as: 'The routes are codec redundancy (A2, A3), external reference audio (D; cf. the Nov 27 FM/CD masks), and, outside scope, an authorised key.'",
+    "verdict": {
+     "id": "R7",
+     "real": true,
+     "reason": "Confirmed. Roadmap :37 says the only routes are codec redundancy and an authorised key. The roadmap's own :71 and :105 treat a reference as evidence the codec-redundancy scores lack, and D pursues AM as a reference. docs/nov27-mask-validation.md:13-19 records full hidden-position masks recovered with FM/CD reference audio ('accepted seven of 15 eligible group/position pairs, or 105 frames'). blind-mask-benchmark protocol: 'These labels were inferred with FM/CD reference audio'."
+    }
+   },
+   {
+    "id": "R8",
+    "severity": "misleading",
+    "location": "docs/iq-only-roadmap.md:105 \"A2's planted control shows that a clean reference ranks the truth first among all non-identical candidates. \u2026 Simultaneous AM is a degraded reference of the same programme, on the same clock in one IQ stream.\"",
+    "problem": "The planted control scores candidates against the exact truth decode, so the truth ranks first by construction. It checks candidate construction and says nothing about a degraded AM reference. The roadmap also leaves out the project's one direct test of AM-referenced byte scoring, which was at or below chance. The repo's evidence that AM carries the same programme is intermittent, not general.",
+    "evidence": "protocol.md control 2: 'truth_audio, minus the ESR against the truth decode \u2026 This checks candidate construction and ranking.' examples/nov28/four-frequency/README.md: 'Joint AM scoring put the correct value uniquely first in 3/15 and 1/15 held-out groups' (4 candidates) and '\u2026 leave the byte choices unresolved'; 'different AM and DRM programmes at the time of listening'. member-100239/README.md: 1 of 3 windows passed. common-clock-6122/README.md: 'a digital simulcast remain unconfirmed'.",
+    "fix": "Drop the planted-control argument, or call it a construction check. Cite the 3/15 and 1/15 AM result and the Nov 27 FM/CD result as the prior evidence. Say AM is the same programme only in qualified windows.",
+    "verdict": {
+     "id": "R8",
+     "real": true,
+     "reason": "Confirmed. protocol.md control 2 scores truth_audio as minus the ESR against the truth decode and 'checks candidate construction and ranking'. The truth has ESR 0, so it ranks first among non-identical candidates by construction, which is no evidence for a degraded AM reference. four-frequency/README.md reports 'different AM and DRM programmes at the time of listening'. It also reports that a group member's AM-scored test of hidden low bits put the correct value 'uniquely first in 3/15 and 1/15' held-out groups with four candidates each (chance about 3.75/15), 'leav[ing] the byte choices unresolved'. Programme matches are window-specific: member-100239 passed 1 held-out window and failed 2. The roadmap's heading ('whenever matching AM windows exist') and its detector bullet already partly qualify the 'same programme' claim. One correction to the finding: the 3/15 and 1/15 test was a group member's report, not the project's own test.",
+     "corrected_fix": "Call the planted control a construction check and drop it as evidence for D. Cite prior evidence instead: Nov 27 FM/CD reference masks (positive, clean reference) and the group member's AM test (3/15 and 1/15 with 4 candidates, ties not reported). Say AM carries the same programme only in qualified windows."
+    }
+   },
+   {
+    "id": "R9",
+    "severity": "misleading",
+    "location": "docs/iq-only-roadmap.md:6 \"**The keystream has no shortcut.** The key sweep (C) found no weak or trivially keyed construction behind the revealed keystream bytes, so the hidden bytes cannot be derived from the counter.\" and :31 \"Every family passed known-answer tests, found planted keys and was reviewed independently.\"",
+    "problem": "This overstates C. C is null 'so far', within the enumerated coverage. Two scans are still running, and the seed scan and the SM4 half are unreviewed, although the protocol requires review. The stateful family's negative control flagged once, so a registered validity requirement was not strictly met, and the roadmap omits this.",
+    "evidence": "key-sweep/results.md: 'No hit so far'; 'Stage 0 and the seed scan have not been reviewed'; seed scan '2 of 18 generators done', SM4 '1 of 9 key sets'; 'the registered requirement that the negative never flags was not strictly met'; a long 'Not covered' list. key-sweep/protocol.md: 'Negative control \u2026 must not flag'; 'Review. Each family's result is then reviewed'.",
+    "fix": "Rewrite as: 'No weak construction found so far within the enumerated families (two scans running, not yet reviewed), so the project treats the hidden bytes as not derivable from the counter.' Note the stateful negative-control exception, and add the pending reviews to C's closure.",
+    "verdict": {
+     "id": "R9",
+     "real": true,
+     "reason": "Partly confirmed. Roadmap :31 is accurate. The families it lists at :28-30 (3gpp, block, exhaustive AES-128, stateful) are exactly the four the key-sweep results call reviewed. The unreviewed seed scan and SM4 half are listed separately at :33-35 as still running, and Stage 0 is not claimed. Omitting the stateful negative-control exception makes no false statement, because the roadmap does not claim the negative controls were clean. The real problem is :6. 'found no weak or trivially keyed construction ..., so the hidden bytes cannot be derived from the counter' turns a null-so-far within enumerated coverage into a statement of impossibility. key-sweep/results.md says 'No hit so far' and frames non-derivability as a planning assumption ('For planning, the project treats ...').",
+     "corrected_fix": "Change only :6, e.g. 'The key sweep (C) found no weak or trivially keyed construction so far within the enumerated families (two scans still running), so the project treats the hidden bytes as not derivable from the counter.' Leave :31 as is. Optionally note in the C section that the stateful family's counter-derangement negative flagged once (read as a chance extreme in review), and that the two running scans still need review before C closes."
+    }
+   },
+   {
+    "id": "R10",
+    "severity": "misleading",
+    "location": "docs/iq-only-roadmap.md:7 \"**Wrong hidden bytes cost more than missing ones.**\"",
+    "problem": "A1 shows this holds for TCX and HQ (music) but not for speech. In speech, random or neighbour-filled hidden bytes beat concealment, and single wrong late ACELP bytes cost less than concealing the role.",
+    "evidence": "steady.json medians (speech): conceal eSTOI 0.317 / 69% eq. erasure; r1_random 0.476 (results.md) / 55%; all_random LSD eq. erasure 54% vs conceal 62%. byte-sensitivity/results.md: ACELP 'Most other single bytes cost 1\u20137' EERF, against 15 for concealment.",
+    "fix": "Rewrite as: 'In music (TCX/HQ), wrong hidden bytes cost more than missing ones; in speech, filled late bytes beat concealment.'",
+    "verdict": {
+     "id": "R10",
+     "real": true,
+     "reason": "Confirmed. A1's own headline is 'in speech frames most late bytes can be guessed'. Speech medians recomputed from steady.json: r1_random eSTOI 0.48 (55% eq. erasure) and all_random 0.344 (LSD eq. erasure 53.5%) both beat conceal at 0.317 (62.1% LSD). The impulse map has single wrong late ACELP bytes at 1-7 EERF, against 15 for concealment. The roadmap's unqualified bold claim holds for TCX/HQ (music all_random >75% vs 64%) but not for speech."
+    }
+   },
+   {
+    "id": "R11",
+    "severity": "missing-disclosure",
+    "location": "docs/iq-only-roadmap.md:75 \"**Decision (registered rule): retire.**\"",
+    "problem": "The roadmap does not disclose that the registered analysis came out 'undetermined', or that retire depends on an unregistered post-hoc float32 resolution step. The re-decode check has now finished and passes, so the roadmap can cite it.",
+    "evidence": "receipts/decision.json: 'registered_analysis_outcome': 'undetermined (lower and upper brackets disagree)'. results.md deviation 3: 'Both steps are deterministic and checked against the run, but neither was registered.' Updated decision.json diag_checks.vs_resolve_l0: {items: 594, mismatches: 0}.",
+    "fix": "Add one line: 'The registered analysis was undetermined because of float16 ties in diag. The registered rules applied to post-hoc exact float32 values (unregistered step; re-decode check 594/594) give retire.'",
+    "verdict": {
+     "id": "R11",
+     "real": true,
+     "reason": "Confirmed. receipts/decision.json has 'registered_analysis_outcome': 'undetermined (lower and upper brackets disagree)' and diag_checks.vs_resolve_l0 {items: 594, mismatches: 0}. results.md discloses this as deviation 3 ('neither was registered'). Roadmap :75 presents 'Decision (registered rule): retire' with two caveats and does not mention that the registered analysis was undetermined or that retire depends on a post-hoc float32 resolution. The protocol does not itself require disclosure in the roadmap, so this is a summary-level omission, minor but material for a registered decision."
+    }
+   },
+   {
+    "id": "R12",
+    "severity": "wrong-figure",
+    "location": "docs/iq-only-roadmap.md:16 \"Session M: Edogawa 6140 gave 1,234 groups; Yokohama 3205 passed the power check but barely decoded\"",
+    "problem": "Over the full session, Yokohama 3205 decoded well. 'Barely decoded' comes from a short pre-build check, not from the session.",
+    "evidence": "examples/nov28/prospective-acquisition/README.md per-receiver table: 'Yokohama 3205 | 317' admitted groups (Edogawa 3205: 68); Yokohama 3205 class B: '264 new' keys. score-M/results.md:339: 'pro-M-B is one stream. Every group is complete in Yokohama 3205'. 'Barely decodes' is from the 21:37 short-window check (0 and 4 complete groups).",
+    "fix": "Rewrite as: 'Edogawa 6140 gave 1,234 groups and Yokohama 3205 gave 317, after an early short window barely decoded.'",
+    "verdict": {
+     "id": "R12",
+     "real": true,
+     "reason": "Confirmed. In prospective-acquisition/README.md, 'barely decodes' (line 125) comes from the 21:37 UTC short-window check (Yokohama 3205: 0 and 4 complete groups). The per-receiver table for the full session (lines 158-162) gives admitted groups Edogawa 3205 68, Yokohama 3205 317, Edogawa 6140 1,234. Yokohama 3205 also yielded 264 new class-B keys, and score-M/results.md:339 says every pro-M-B group is complete in Yokohama 3205.",
+     "corrected_fix": "'Session M (admitted groups per stream): Edogawa 6140 1,234, Yokohama 3205 317, Edogawa 3205 68.' Optionally add that an early short Yokohama window barely decoded."
+    }
+   },
+   {
+    "id": "R13",
+    "severity": "missing-disclosure",
+    "location": "docs/mask-benchmark-handoff-2026-11-30.md:3 \"The four frozen mask methods have now been scored on every planned set.\" and :58 \"**Syn-test and transfer.** Still sealed.\"",
+    "problem": "The registered syn-test (TH) run of the frozen methods was planned and has not been done. The transfer split's labels have been read: C rebuilt the 865 March 16 keys from dumps/*.msc.bin, which amendment 1 lists as the protected 'March transfer source'. The C protocol accepts this, but the handoff should say so.",
+    "evidence": "blind-mask-benchmark/protocol.md rule 4: primary numbers 'on TEST (T1) and syn-test (TH)'. method-panel/README.md:150: '5. Score once on test and syn-test.' test-results.md:26: 'Syn-test (TH) \u2026 was not run and stays sealed.' key-sweep/corpus.py: 'March 16: dumps/*.msc.bin. ks = phase-0 tail XOR 0xFF'. amendment-1.md table: '`dumps/` | 000 | March transfer source'. key-sweep/protocol.md: 'The corpus includes keys \u2026 from the transfer split.'",
+    "fix": "Rewrite as 'scored on every planned set except the registered syn-test (TH) run'. Add: 'Transfer labels (March keys) were read by the C key sweep; no mask method has read them.'",
+    "verdict": {
+     "id": "R13",
+     "real": true,
+     "reason": "Confirmed, with context. The syn-test TH run was planned (method-panel README step 5 'Score once on test and syn-test'; test-results.md:26 'Syn-test (TH) ... was not run and stays sealed'), so 'scored on every planned set' (:3) is inaccurate. Handoff :58 partly discloses this by saying syn-test is still sealed. For transfer: key-sweep/corpus.py reads dumps/*.msc.bin (March 16), which amendment-1.md:191 lists as '`dumps/` | 000 | March transfer source'. key-sweep/protocol.md:15 says the corpus includes transfer-split keys, and dumps/ is now readable (drwxr-xr-x). The handoff (commit fce3d99, 00:56 UTC) predates the C registration (32b10d9, 02:18 UTC), so it is stale rather than wrong when written. Neither it nor the roadmap/key-sweep results now discloses that the transfer labels were read.",
+     "corrected_fix": "In the handoff, or in a note in the roadmap that points to it: 'scored on every planned set except the registered syn-test (TH) run'; and 'Transfer: the C key sweep rebuilt the March 16 keys from dumps/ under its protocol (no hit); no mask method has read them.'"
+    }
+   },
+   {
+    "id": "R16",
+    "severity": "minor",
+    "location": "examples/nov30/identifiability/results.md:6 \"The median number of candidates that decode bit-identically to the truth is 0 in every cell.\"",
+    "problem": "6 of the 198 cells have nonzero medians. All 6 are non-evaluable cells.",
+    "evidence": "analysis.json cells equivalent_median: HQ/SWB|10|L0 1.0, |L1 1.0, |L2 1.5; SWB INA(GSC)|1|L0 1.0, |L1 7.0, |L2 7.0.",
+    "fix": "Rewrite as: '0 in every evaluable cell (and in 192 of 198 cells)'.",
+    "verdict": {
+     "id": "R16",
+     "real": true,
+     "reason": "Confirmed. In receipts/analysis.json, 6 of 198 cells have a nonzero equivalent_median: HQ/SWB|10 at L0/L1/L2 (1.0, 1.0, 1.5) and SWB INA(GSC)|1 at L0/L1/L2 (1.0, 7.0, 7.0). All 6 have evaluable=false. results.md:6 says 0 'in every cell'."
+    }
+   },
+   {
+    "id": "R17",
+    "severity": "minor",
+    "location": "examples/nov30/identifiability/results.md:7 \"**Params' confident calls are always right in this sample.**\"",
+    "problem": "Over all scored items, one \u22650.98 call per level was wrong, on role-3 j10 (a byte that is clear on air). Only the hidden-byte subset is 100% right.",
+    "evidence": "receipts/params_summary.json: all-items called_0.98 [293, 292] at L0, [194, 193] at L1, [72, 71] at L2; role_3_j10 called_0.98 [1, 0] at each level.",
+    "fix": "Rewrite as: 'Params' confident calls on hidden bytes are always right in this sample (one wrong call on the clear role-3 j10 byte at each level).'",
+    "verdict": {
+     "id": "R17",
+     "real": true,
+     "reason": "Confirmed. receipts/params_summary.json: all-items called_0.98 is [293, 292] at L0, [194, 193] at L1 and [72, 71] at L2. role_3_j10 called_0.98 is [1, 0] at each level. My recount from the shards finds the single wrong call at (role 3, j10) at each level. Hidden-byte calls are 167/167, 111/111 and 44/44. The bold claim at results.md:7 ('always right in this sample') is true only for the hidden-byte subset. Minor, because role-3 j10 is clear on air."
+    }
+   }
+  ],
+  "refuted": [
+   {
+    "id": "R14",
+    "problem": "This sits under 'Decision (registered rule)', but it is not part of A1's registered rule and the policy was never measured.",
+    "why": "Placement or style. The sentence ('A receiver can still choose per frame ...') states a feasibility, separated from the rule by 'still'. It does not claim to be the rule's output or a measured result. A1's own 'Consequences for the roadmap' makes the same suggestion, and A1's steady-state speech result (j<=4 exact plus neighbour-filled late bytes: eSTOI 0.758) supports decoding ACELP frames once early bytes are right. No figure or decision depends on where the sentence sits."
+   },
+   {
+    "id": "R15",
+    "problem": "This states impossibility, but A2 is a lower bound for six named scores, as the roadmap itself says at :78.",
+    "why": "Already handled in the text. The sentence summarises the measured L2 figures for these scores. The same A2 section's caveat at :78 ('It is a lower bound. A joint method or a new evidence type could do better.') explicitly covers a better sequential scorer. results.md:151 makes the same statement with the same lower-bound framing at :171."
+   }
+  ]
+ }
+]

@@ -1,0 +1,246 @@
+{
+ "inputs": [
+  "work/a2/params/a2run/joint_shard0.npz",
+  "work/a2/params/a2run/joint_shard1.npz",
+  "work/a2/params/a2run/joint_shard2.npz",
+  "work/a2/params/a2run/joint_shard3.npz",
+  "work/a2/params/a2run/rest_shard0.npz",
+  "work/a2/params/a2run/rest_shard1.npz",
+  "work/a2/params/a2run/rest_shard2.npz",
+  "work/a2/params/a2run/rest_shard3.npz"
+ ],
+ "items": 4136,
+ "by_condition": {
+  "L0": {
+   "all": {
+    "n": 1496,
+    "top1": 0.365,
+    "mean_log2_rank": 3.251,
+    "mean_log2_loss": 4.845,
+    "called_0.98": [
+     293,
+     292
+    ],
+    "called_0.995": [
+     249,
+     248
+    ]
+   },
+   "text_revealed_16": {
+    "n": 437,
+    "top1": 0.4851,
+    "mean_log2_rank": 2.545,
+    "mean_log2_loss": 3.828,
+    "called_0.98": [
+     125,
+     125
+    ],
+    "called_0.995": [
+     109,
+     109
+    ]
+   },
+   "hidden_27": {
+    "n": 1022,
+    "top1": 0.319,
+    "mean_log2_rank": 3.536,
+    "mean_log2_loss": 5.243,
+    "called_0.98": [
+     167,
+     167
+    ],
+    "called_0.995": [
+     139,
+     139
+    ]
+   },
+   "role_3_j10": {
+    "n": 37,
+    "top1": 0.2162,
+    "mean_log2_rank": 3.743,
+    "mean_log2_loss": 5.87,
+    "called_0.98": [
+     1,
+     0
+    ],
+    "called_0.995": [
+     1,
+     0
+    ]
+   },
+   "per_j": {
+    "0": 0.985,
+    "1": 0.956,
+    "2": 0.735,
+    "3": 0.61,
+    "4": 0.154,
+    "5": 0.022,
+    "6": 0.029,
+    "7": 0.14,
+    "8": 0.029,
+    "9": 0.125,
+    "10": 0.228
+   },
+   "per_role": {
+    "0": 0.335,
+    "1": 0.357,
+    "2": 0.359,
+    "3": 0.398
+   }
+  },
+  "L1": {
+   "all": {
+    "n": 1496,
+    "top1": 0.3262,
+    "mean_log2_rank": 3.427,
+    "mean_log2_loss": 5.194,
+    "called_0.98": [
+     194,
+     193
+    ],
+    "called_0.995": [
+     158,
+     158
+    ]
+   },
+   "text_revealed_16": {
+    "n": 437,
+    "top1": 0.3913,
+    "mean_log2_rank": 2.939,
+    "mean_log2_loss": 4.626,
+    "called_0.98": [
+     82,
+     82
+    ],
+    "called_0.995": [
+     68,
+     68
+    ]
+   },
+   "hidden_27": {
+    "n": 1022,
+    "top1": 0.3033,
+    "mean_log2_rank": 3.623,
+    "mean_log2_loss": 5.412,
+    "called_0.98": [
+     111,
+     111
+    ],
+    "called_0.995": [
+     90,
+     90
+    ]
+   },
+   "role_3_j10": {
+    "n": 37,
+    "top1": 0.1892,
+    "mean_log2_rank": 3.769,
+    "mean_log2_loss": 5.881,
+    "called_0.98": [
+     1,
+     0
+    ],
+    "called_0.995": [
+     0,
+     0
+    ]
+   },
+   "per_j": {
+    "0": 0.838,
+    "1": 0.794,
+    "2": 0.699,
+    "3": 0.581,
+    "4": 0.154,
+    "5": 0.015,
+    "6": 0.022,
+    "7": 0.147,
+    "8": 0.029,
+    "9": 0.132,
+    "10": 0.176
+   },
+   "per_role": {
+    "0": 0.157,
+    "1": 0.359,
+    "2": 0.34,
+    "3": 0.378
+   }
+  },
+  "L2": {
+   "all": {
+    "n": 1144,
+    "top1": 0.2579,
+    "mean_log2_rank": 3.684,
+    "mean_log2_loss": 5.438,
+    "called_0.98": [
+     72,
+     71
+    ],
+    "called_0.995": [
+     59,
+     59
+    ]
+   },
+   "text_revealed_16": {
+    "n": 352,
+    "top1": 0.2784,
+    "mean_log2_rank": 3.381,
+    "mean_log2_loss": 5.236,
+    "called_0.98": [
+     27,
+     27
+    ],
+    "called_0.995": [
+     26,
+     26
+    ]
+   },
+   "hidden_27": {
+    "n": 770,
+    "top1": 0.2519,
+    "mean_log2_rank": 3.809,
+    "mean_log2_loss": 5.492,
+    "called_0.98": [
+     44,
+     44
+    ],
+    "called_0.995": [
+     33,
+     33
+    ]
+   },
+   "role_3_j10": {
+    "n": 22,
+    "top1": 0.1364,
+    "mean_log2_rank": 4.149,
+    "mean_log2_loss": 6.775,
+    "called_0.98": [
+     1,
+     0
+    ],
+    "called_0.995": [
+     0,
+     0
+    ]
+   },
+   "per_j": {
+    "0": 0.308,
+    "1": 0.702,
+    "2": 0.577,
+    "3": 0.606,
+    "4": 0.26,
+    "5": 0.01,
+    "6": 0.01,
+    "7": 0.096,
+    "8": 0.019,
+    "9": 0.106,
+    "10": 0.144
+   },
+   "per_role": {
+    "0": 0.157,
+    "1": 0.293,
+    "2": 0.28,
+    "3": 0.285
+   }
+  }
+ }
+}

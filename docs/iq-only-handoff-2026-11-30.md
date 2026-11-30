@@ -1,0 +1,68 @@
+# IQ-only decoding · session handoff (2026-11-30)
+
+**All three week-1 decision gates are decided:**
+- **Key sweep (C):** null so far.
+- **Byte sensitivity (A1):** exact bytes are needed.
+- **Identifiability (A2):** retire the per-group bit-exact milestone.
+
+The next work is in the [revised roadmap](iq-only-roadmap.md): A3.0 (confidence-gated partial decode) and B (text-key coverage). One background job is unfinished: the key sweep's seed scan.
+
+## Where the results are
+
+| Study | Outcome | Page |
+|---|---|---|
+| C · weak-construction key sweep | No hit in about 5.0 × 10^12 tuples across four reviewed families. The seed scan is paused at 5 of 18 generators | [key-sweep results](../examples/nov30/key-sweep/results.md) |
+| A1 · byte sensitivity | Music needs almost every masked byte exact. In speech, exact early bytes recover most intelligibility | [A1 results](../examples/nov30/byte-sensitivity/results.md) |
+| A2 · identifiability | Retire. No score put all 27 hidden bytes of a group at rank 1 (0 of 22 groups), but single bytes are often identifiable | [A2 results](../examples/nov30/identifiability/results.md) |
+
+Each study has a registered `protocol.md`, a reviewed results page, and receipts next to it. All three were reviewed adversarially; the review records for A2 and the SM4 half of C are in their `receipts/` folders.
+
+## What is in git, and what is not
+
+`work/` is not tracked. A fresh clone has none of these, and they must be rebuilt before anything decodes audio:
+- **The EVS reference.** The 3GPP TS 26.443 floating-point source belongs at `work/ref/evs/src/c-code`. Then build:
+  - the reference decoder: `python scripts/build_evs_gcc_independent.py --out work/evs_gcc_independent`;
+  - the candidate decoder: `python scripts/build_evs_candidate_decoder.py`.
+- **The A1/A2 streams.** `python examples/nov30/common/prepare_streams.py work/phase1/streams`.
+- **The key-sweep corpus and binaries.** See the Reproduce section of the key-sweep results and each family's `REPRODUCE.md`.
+- **The A2 run.** `items.npz` (40 MB) is rebuilt by the commands in the A2 results. Its SHA-256 is in `receipts/sha256.txt`.
+
+The committed receipts hold every figure quoted on the results pages.
+
+## Unfinished: the seed scan
+
+The 2^32 seed scan over 18 library generators stopped at about 09:00 UTC, when the container was reclaimed:
+- **Finished, none matching:** `msvc_rand`, `ansi_rand`, `borland_rand`, `delphi_random` and `xorshift32`. Every planted key was found.
+- **Remaining:** 13 generators, at about 1–2 hours each with 3 threads. `xorshift128` was part-way through and restarts from the beginning.
+- **To resume:**
+  1. Rebuild `seedscan` and the corpus as in the key-sweep Reproduce section.
+  2. Copy `examples/nov30/key-sweep/receipts/seedscan/*.json` into `work/key-sweep/scan-out/`.
+  3. Run `python examples/nov30/key-sweep/run_seedscan.py run work/key-sweep/scan-out --threads 3`. It skips every generator that already has a result file.
+- **When it finishes:**
+  - update the seed-scan section and null statement of the key-sweep results;
+  - review it adversarially, as the other families were;
+  - close C in the roadmap.
+
+A hit would void A2's decision.
+
+## Next steps (from the roadmap)
+
+1. **A3.0, confidence-gated partial decode.** Register the policy before measuring:
+   - commit params' ≥ 0.98 calls on hidden bytes;
+   - decode ACELP role frames once their early bytes are committed;
+   - conceal TCX20 and HQ role frames whose must-exact bytes are not all committed.
+
+   Measure the steady state with A1's harness (`examples/nov30/byte-sensitivity/steady.py`) against the no-recovery baseline: role 1 filled from a neighbouring frame and roles 2–3 concealed (speech eSTOI 0.49). The gain must come from committed bytes. A3.0 can only gain in ACELP frames.
+2. **B, text-key coverage.** About 30% of complete groups live, against about 80% in archives. The means are a CRC-constrained record search, templates from the bulletin archive, and handling of carousel period changes.
+3. **A3.1, whole-role inference** for the late bytes (TCX20 j4–j8 first), then the A4 gate, as in the roadmap.
+
+## Rules still in force
+
+- The syn-test sources, the transfer split and TEST truth stay sealed for mask methods. Do not run `build_mask_benchmark.py` tasks.
+- TEST is spent for the frozen mask methods. A new method needs its own registration and freeze, and new prospective held-out data.
+- The key sweep's registered corpus read keys, counters and text (never audio) from the TEST captures and the transfer split's March dumps. There was no hit, so their status for mask methods is unchanged.
+
+## Small follow-ups found in review (not done)
+
+- The exhaustive family's `sweep.py control()` should record the binary's SHA-256. `report.py` should check it, and should require every control file to exist.
+- The A2 score run should store per-frame components in float32 next time, so that joint metrics need no bracket.

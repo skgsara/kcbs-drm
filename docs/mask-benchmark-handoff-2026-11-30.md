@@ -1,6 +1,6 @@
 # KCBS-2 mask-benchmark handoff · November 30, 2026
 
-**The four frozen mask methods have now been scored on every planned set.** Params is the only method with a
+**The four frozen mask methods have now been scored on every planned set except the registered syn-test (TH) run, which was not done.** Params is the only method with a
 usable top-1. Its high-confidence byte calls held on every set with enough calls. Its top-1 depends strongly on
 the audio mode class. The next research topic is whole-role mask recovery. Any new or changed method needs its
 own registration and its own sealed sets: the TEST split is spent for these methods.
@@ -58,6 +58,10 @@ every set below.
 - **Syn-test and transfer.** Still sealed. Their files are protected by the conventions in
   [the protocol](../examples/nov28/blind-mask-benchmark/protocol.md) and
   [amendment 1](../examples/nov28/blind-mask-benchmark/amendment-1.md).
+  - *Note added later on November 30.* The registered C key sweep
+    ([protocol](../examples/nov30/key-sweep/protocol.md)) read keys, counters and text, never audio, from the
+    transfer split's March dumps and from the TEST captures. A hit would have ended their use as held-out sets.
+    There was no hit, and no mask method has read them.
 - **Opened sets.** s28-new, pro-M-A/B and pro-E-A/B have been scored, so their truth has been opened. Use them
   for development, not as held-out tests.
 - **New held-out data.** It needs a new prospective recording, labelled and sealed by the registered procedure
