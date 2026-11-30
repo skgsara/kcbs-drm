@@ -162,7 +162,7 @@ The outcome does not hinge on choosing one score. Two post hoc checks, not part 
 | Keep: all-27 > 50% and L2 all-11 > 30% | 0.000 and 0.000 | no |
 | Controls: null, planted, sanity | pass, pass, pass | |
 
-**Outcome: retire.** The per-group bit-exact milestone is retired as "not attainable from codec redundancy with these evidence types". This is conditional on the key sweep (C) staying null. It is null so far, with the seed scan still running ([key-sweep results](../key-sweep/results.md)).
+**Outcome: retire.** The per-group bit-exact milestone is retired as "not attainable from codec redundancy with these evidence types". This is conditional on the key sweep (C) staying null. It is null so far, with the seed scan paused at 5 of 18 generators ([key-sweep results](../key-sweep/results.md)).
 
 ## A1 × A2: sensitive and unidentifiable bytes
 

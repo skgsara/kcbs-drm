@@ -13,7 +13,7 @@
   - For the stateful family, the null stands with one negative-control exception, described below.
   - Stage 0 and the seed scan have not been reviewed.
 
-**One long scan is still running and is reported as partial:** the 2^32 seed scan over 18 library generators, with 4 complete at the time of writing. The SM4 half of the exhaustive family finished at 08:42 UTC with no match.
+**One long scan is unfinished and is reported as partial:** the 2^32 seed scan over 18 library generators. 5 generators are complete, none matching. The scan stopped at about 09:00 UTC, when the session's container was reclaimed, and resumes from the next generator (see [Seed scan](#seed-scan-232-seeds--18-generators)). The SM4 half of the exhaustive family finished at 08:42 UTC with no match.
 
 The run followed [protocol.md](protocol.md). Stage 0 ran before the protocol was committed, so it is exploratory.
 
@@ -40,7 +40,7 @@ The run followed [protocol.md](protocol.md). Stage 0 ran before the protocol was
 | stateful | MT19937 and MT19937-64 continuous streams (GF(2) solve), 48-bit LCG state recovery, time seeds wider than 32 bits | 3.7 × 10^11 | 16, all pass (several against the installed library only) | all found; reviewer's own plants found | one flag in 11 LCG derangements (see below) | null stands | **null** |
 | exhaustive, AES-128 | All 2^32 keys in 9 key encodings, 8 counter plaintext forms, both directions, 3 output conventions; counter-derived keys with a fixed plaintext | 1.855 × 10^12 (1.846 × 10^12 distinct) | 571 + 570 vectors | all found | clean (the forward negative is weak; the reverse role carries it) | null stands | **null** |
 | exhaustive, SM4 | As AES, but with 2 output conventions (no whole-block reversal), 9 key encodings | 1.237 × 10^12 (1.231 × 10^12 distinct) | 579 + 578 vectors, GB/T 32907 included | 36/36 planted plaintexts in the full runs; 9/9 control windows; 9/9 reviewer plants | clean (forward negative weak, as for AES) | null stands | **null** |
-| seed scan | All 2^32 seeds of 18 library PRNGs (17 registered, plus `std::seed_seq` seeding added before the run), up to 8 extraction rules by output width, plain/complemented/bit-reversed keys and two trailer fragments. Offsets 0..64 at stride 1 and 0..38 at stride 3 (0..34 for word streams); the Python `randrange` stream reaches about 0..26 at stride 1 and is not reached at stride 3 | 4 of 18 generators done | 0 mismatches for all 18 generators: libc, CPython, NumPy, libstdc++, published values; Delphi against documented constants | found for all 4 finished generators | | none | *running* |
+| seed scan | All 2^32 seeds of 18 library PRNGs (17 registered, plus `std::seed_seq` seeding added before the run), up to 8 extraction rules by output width, plain/complemented/bit-reversed keys and two trailer fragments. Offsets 0..64 at stride 1 and 0..38 at stride 3 (0..34 for word streams); the Python `randrange` stream reaches about 0..26 at stride 1 and is not reached at stride 3 | 5 of 18 generators done | 0 mismatches for all 18 generators: libc, CPython, NumPy, libstdc++, published values; Delphi against documented constants | found for all 5 finished generators | | none | *paused, 13 to go* |
 
 The tuple counts add unlike units:
 - Dictionary hypotheses are scored on all 865 groups with near-miss statistics.
@@ -209,14 +209,16 @@ The protocol registered 17 generators; `std::mt19937` with `std::seed_seq` was a
 - xoshiro256** and xorshift128 are checked against Python cores, which were themselves confirmed on published vectors: state [1, 2, 3, 4] for xoshiro256**, and Marsaglia's default state for xor128.
 - Delphi is checked against its documented constants.
 
-**Finished so far (as of 08:41 UTC): `msvc_rand`, `ansi_rand`, `borland_rand` and `delphi_random`.**
-- All four found their planted key at the planted seed, extraction and offset.
-- None reproduces a real target. The longest real-target match is 4 bytes, and 5 for Delphi; all 16 are needed. Matches of 5 bytes are expected by chance at this scale (about 2^32 seeds × up to 8 extractions × about 100 offsets × 9 targets, each matching 5 given bytes with probability 2^-40).
+**Finished: `msvc_rand`, `ansi_rand`, `borland_rand`, `delphi_random` and `xorshift32`.**
+- All five found their planted key at the planted seed, extraction and offset.
+- None reproduces a real target. The longest real-target match is 4 bytes, and 5 for Delphi and xorshift32; all 16 are needed. Matches of 5 bytes are expected by chance at this scale (about 2^32 seeds × up to 8 extractions × about 100 offsets × 9 targets, each matching 5 given bytes with probability 2^-40).
 - Each plant is found many times. This is expected for a 2^32-modulus LCG that outputs state bits 16..30:
   - `msvc_rand` (plant: low byte, stride 1) is found 16,640 times. The low output byte depends only on the low 24 seed bits, so 256 seeds match at each of the 65 offsets.
   - `ansi_rand` (plant: top byte, stride 3) is found 78 times. The top output byte depends on 31 seed bits, so 2 seeds match at each of the 39 stride-3 offsets (0..38).
 
-The remaining 14 generators are running at low priority, at about 1–2 hours each. This section will be updated with the summary from `python run_seedscan.py summary work/key-sweep/scan-out`.
+**Paused.** The scan stopped at about 09:00 UTC, when the session's container was reclaimed, part-way through `xorshift128`. The remaining 13 generators take about 1–2 hours each.
+- `run_seedscan.py run` skips every generator that already has a result file in its output directory. Resuming means rebuilding `seedscan` and the corpus as under [Reproduce](#reproduce), copying [receipts/seedscan/](receipts/seedscan/) into `work/key-sweep/scan-out/`, and re-running the `run` command; `xorshift128` restarts from the beginning.
+- This section will then be updated with the summary from `python run_seedscan.py summary work/key-sweep/scan-out`, and the seed scan reviewed.
 
 ## Null statement
 
@@ -251,7 +253,7 @@ Stage 0 (exploratory) and the 204 reverse-role hypotheses are statistical tests,
   - generators other than those listed;
   - per-group variable stream consumption.
 
-Until its run finishes, this is also not covered: 14 of the 18 seed-scan generators.
+Until the scan is resumed and finishes, this is also not covered: 13 of the 18 seed-scan generators.
 
 ## Reproduce
 
