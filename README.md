@@ -8,6 +8,8 @@ decoder. Recovery varies with radio reception and the available text evidence.
 
 **November 28 handoff.** The receiver can verify frame positions on air. Recovering all 60 clear EVS words at a previously unseen broadcast counter remains open. [Verified results, recordings and the next field test](docs/receiver-handoff-2026-11-28.md)
 
+**November 30 mask-benchmark handoff.** The four frozen mask methods have been scored on live, prospective and sealed sets, including the one sealed TEST run. Params' high-confidence byte calls held on every set with enough calls. Its top-1 (0.29–0.55 on held-out sets) tracks the audio mode class. Whole-role mask recovery is next. [Results, sealed-data status and next steps](docs/mask-benchmark-handoff-2026-11-30.md)
+
 Download the **23 original radio recordings** individually from the November 28 collection.
 The JSON index gives each recording’s original name, size, SHA-256 and direct download URL.
 [Sample release](https://github.com/skgsara/kcbs-drm/releases/tag/samples-2026-11-28) · [Recording index](https://github.com/skgsara/kcbs-drm/releases/download/samples-2026-11-28/samples.json)
