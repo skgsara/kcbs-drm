@@ -207,7 +207,19 @@
   },
   {
    "generator": "drand48_mrand",
-   "status": "not run"
+   "returncode": 0,
+   "ran_full_range": true,
+   "seconds": 2706.3,
+   "planted": {
+    "seed": 645794472,
+    "extraction": "le32",
+    "offset": 35,
+    "hex": "de507163cf588a07f79f7816361f2ba9"
+   },
+   "planted_found": true,
+   "real_prefix_candidates": 4016,
+   "longest_real_match": 5,
+   "full_real_matches": []
   },
   {
    "generator": "splitmix64",
@@ -242,7 +254,7 @@
    "status": "not run"
   }
  ],
- "generators_run": 9,
+ "generators_run": 10,
  "complete": false,
  "verdict": "incomplete",
  "controls_all_pass": true
