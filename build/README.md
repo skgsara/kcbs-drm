@@ -41,6 +41,8 @@ DREAM_FILE_OFFLINE=1 KCBS_DUMP_MSC="$PWD/work/direct-dump/msc.bin" \
 
 KCBS-2 signals a data service. `KCBS_DUMP_MSC` selects its dump file. The separate audio-service hook uses `KCBS_DUMP_AUD` if Dream routes a service through its audio decoder. Without overrides, the hooks write `kcbs_msc.bin` and `kcbs_aud.bin` respectively when called. The optional `KCBS_ID` log records service and multiplex signalling.
 
+The build also includes the [FAC/SDC signalling observer](../examples/nov28/yokohama-1300/signalling-observer.patch.gz). Set `KCBS_SIGNALLING_BITS` to a fresh absolute output path when demodulating to retain the control-channel bits and their transmitted checksums. Run `python scripts/inspect_drm_signalling.py PATH` on that trace to identify services and inspect CRC counts. The [declared-clear IQ replay](../examples/receiver-control/counter-discovery/README.md) exercises this build and checks recovered EVS words against the sender.
+
 On little-endian systems each dump record starts with the four-byte payload length. In the bundled capture that length is 728 bytes, comprising four 182-byte packets. Each packet’s final two bytes hold its big-endian CRC over the preceding 180 bytes. The salvage tool also checks the CRC of the reassembled 716-byte data unit.
 
 ## Build EVS for audio

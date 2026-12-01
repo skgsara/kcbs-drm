@@ -1,0 +1,91 @@
+"""Regression checks for same-IQ diversity and service identity."""
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+import wave
+
+import receive_drm_iq as receiver
+from test_salvage_msc_packets import row
+
+
+KCBS = dict(service_id="A00002", short_id=0, service="data", audio_ca=0, data_ca=0, count=4)
+CLEAR = dict(KCBS, service_id="EF0201")
+
+
+class DiversityTests(unittest.TestCase):
+    def test_kcbs_identity(self):
+        self.assertTrue(receiver.kcbs_identity([KCBS, dict(KCBS, count=2)]))
+        for fac in ([], [CLEAR], [KCBS, CLEAR], [dict(KCBS, short_id=1)],
+                    [dict(KCBS, service="audio")], [dict(KCBS, data_ca=1)], [dict(KCBS, audio_ca=1)]):
+            with self.subTest(services=fac):
+                self.assertFalse(receiver.kcbs_identity(fac))
+
+    def receive(self, services, diversity=True):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / "iq.wav"
+            with wave.open(str(source), "wb") as wav:
+                wav.setparams((2, 2, 12000, 0, "NONE", "not compressed"))
+                wav.writeframes(bytes(4 * 120))
+            dream = root / "dream"
+            dream.write_bytes(b"KCBS_SIGNALLING_BITS KCBS_DUMP_MSC Reached end of input in offline mode.")
+            passes = []
+
+            def demodulate(command, **kwargs):
+                runner = next(i for i, part in enumerate(command) if Path(part).name == "demod_iq_window.py")
+                self.assertEqual(Path(command[runner + 1]), source)
+                rf = Path(command[runner + 2])
+                rf.mkdir(parents=True)
+                profile = command[command.index("--reception-profile") + 1]
+                passes.append(profile)
+                count = len(passes)
+                (rf / "msc.bin").write_bytes(b"".join(row(phase, count) for phase in range(3)))
+                (rf / "manifest.json").write_text(json.dumps(dict(returncode=0, start_sample=0, sample_count=120, source_frames=120)))
+                (rf / "dream.log").write_text("Reached end of input in offline mode.")
+                Path(kwargs["env"]["KCBS_SIGNALLING_BITS"]).touch()
+
+            signals = [dict(fac_services=states, sdc_entities=[]) for states in services]
+            with patch.object(receiver.subprocess, "run", side_effect=demodulate), \
+                 patch.object(receiver, "inspect_file", side_effect=signals), \
+                 patch.object(receiver, "salvage", wraps=receiver.salvage) as salvage:
+                report = receiver.receive(source, root / "run", dream, root / "evs", diversity=diversity)
+            group_sizes = [len(call.args[0]) for call in salvage.call_args_list]
+            return report, passes, group_sizes
+
+    def test_clear_service_and_unknown_service_skip_extra_passes(self):
+        # The authored ID alone cannot establish its clear format without SDC.
+        for states in ([CLEAR], [], [KCBS, CLEAR]):
+            with self.subTest(services=states):
+                report, passes, assemblies = self.receive([states])
+                self.assertEqual(passes, ["wiener"])
+                self.assertEqual(assemblies, [1])
+                self.assertEqual(report["unique_complete_counters"], 1)
+
+    def test_extra_pass_with_conflicting_identity_cannot_join_primary(self):
+        report, _, assemblies = self.receive([[KCBS], [KCBS], [CLEAR]])
+        self.assertEqual(report["diversity"]["status"], "skipped")
+        self.assertNotIn("unique_complete_counters", report["diversity"])
+        self.assertNotIn(3, assemblies)
+        self.assertNotIn(2, assemblies)
+        self.assertEqual(report["unique_complete_counters"], 1)
+
+    def test_matching_passes_combine_without_replacing_primary_counts(self):
+        report, passes, assemblies = self.receive([[KCBS], [KCBS], [KCBS]])
+        self.assertEqual(passes, ["wiener", "linear-time", "linear-time-modmetric"])
+        self.assertIn(3, assemblies)
+        self.assertEqual(report["diversity"]["unique_complete_counters"], 3)
+        self.assertEqual(report["diversity"]["crc_valid_assigned_units"], 9)
+        self.assertEqual(report["unique_complete_counters"], 1)
+        self.assertEqual(report["crc_valid_assigned_units"], 3)
+
+    def test_default_uses_one_native_pass(self):
+        report, passes, assemblies = self.receive([[KCBS]], diversity=False)
+        self.assertEqual(passes, ["wiener"])
+        self.assertEqual(assemblies, [1])
+        self.assertEqual(report["status"], "transport_only")
+
+
+if __name__ == "__main__":
+    unittest.main()

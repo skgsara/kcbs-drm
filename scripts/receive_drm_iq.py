@@ -1,0 +1,173 @@
+"""Receive one centered DRM channel from up to ten minutes of stereo IQ."""
+import argparse
+from contextlib import redirect_stdout
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+import soundfile as sf
+
+from build_evs_gcc_independent import linux
+from clear_service_audio import decode_clear_service, fixture_service
+from drm_row_alignment import ROW_BYTES, read_msc, valid_packets
+from extract_iq_channel import extract
+from inspect_drm_signalling import inspect_file
+from salvage_msc_packets import salvage
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def save(path, value):
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def kcbs_identity(services):
+    """Only admit unambiguous FAC observations of the KCBS-2 data service."""
+    return bool(services) and all(
+        service.get("service_id") == "A00002" and service.get("service") == "data"
+        and service.get("short_id") == 0 and service.get("audio_ca") == 0
+        and service.get("data_ca") == 0 for service in services)
+
+
+def native_pass(iq, out, dream, profile, iterations):
+    """Each estimator starts a fresh receiver and consumes the complete recording."""
+    rf = out / "rf"
+    trace = rf / "signalling.bits"
+    env = dict(os.environ, KCBS_DREAM=str(dream), KCBS_SIGNALLING_BITS=linux(trace))
+    with (out / "demod.log").open("wb") as log:
+        subprocess.run([sys.executable, "-B", str(ROOT / "scripts/demod_iq_window.py"),
+                        str(iq), str(rf), "--seconds", "600", "--mlc-iterations", str(iterations),
+                        "--reception-profile", profile], env=env,
+                       stdout=log, stderr=subprocess.STDOUT, check=True)
+    manifest = json.loads((rf / "manifest.json").read_bytes())
+    if (manifest["returncode"] != 0 or manifest["sample_count"] != manifest["source_frames"]
+            or manifest["start_sample"] != 0
+            or b"Reached end of input in offline mode." not in (rf / "dream.log").read_bytes()):
+        raise ValueError(f"{profile} receiver did not confirm a complete, single pass")
+    signals = inspect_file(trace) if trace.exists() else None
+    if signals is not None:
+        save(out / "signalling.json", signals)
+    msc = rf / "msc.bin"
+    rows = read_msc(msc) if msc.exists() else []
+    counts = dict(services=signals["fac_services"] if signals else [],
+                  service_labels=[e["label"] for e in
+                                  (signals["sdc_entities"] if signals else []) if "label" in e],
+                  native_rows=len(rows), rows_728_bytes=sum(len(r) == ROW_BYTES for r in rows),
+                  crc_valid_packets=sum(len(valid_packets(r)) for r in rows))
+    return signals, counts
+
+
+def assemble(dumps, out):
+    if not dumps:
+        return dict(crc_valid_assigned_units=0, unique_complete_counters=0)
+    with (out / "transport.log").open("w") as log, redirect_stdout(log):
+        salvage(dumps, out / "transport", transport_only=True, save_packets=True)
+    transport = json.loads((out / "transport/report.json").read_bytes())
+    return dict(crc_valid_assigned_units=transport["crc_good_data_units"],
+                unique_complete_counters=transport["salvaged_complete_groups"])
+
+
+def combine_profiles(iq, out, dream, primary, initial_stat):
+    result = dict(status="skipped", passes=[])
+    if not kcbs_identity(primary["services"]):
+        result["reason"] = "primary pass lacks an unambiguous A00002 data service"
+        return result
+    directory = out / "diversity"
+    directory.mkdir()
+    passes = [dict(profile="wiener", mlc_iterations=1, directory=".", **primary)]
+    for profile in ("linear-time", "linear-time-modmetric"):
+        dest = directory / profile
+        dest.mkdir()
+        _, counts = native_pass(iq, dest, dream, profile, 2)
+        passes.append(dict(profile=profile, mlc_iterations=2, directory=str(dest.relative_to(out)), **counts))
+    result["passes"] = passes
+    final_stat = iq.stat()
+    if any(getattr(initial_stat, key) != getattr(final_stat, key)
+           for key in ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns")):
+        raise ValueError("IQ input changed during diversity demodulation")
+    if not all(kcbs_identity(p["services"]) for p in passes):
+        result["reason"] = "the three passes did not independently identify the A00002 data service"
+        return result
+    dumps = [out / p["directory"] / "rf/msc.bin" for p in passes if p["native_rows"]]
+    result.update(status="combined", **assemble(dumps, directory))
+    if dumps:
+        result["transport_directory"] = "diversity/transport"
+    return result
+
+
+def receive(source, out, dream, decoder, *, diversity=False):
+    source = source.resolve(strict=True)
+    out = out.resolve()
+    dream = dream.resolve(strict=True)
+    binary = dream.read_bytes()
+    if not all(tag in binary for tag in (b"KCBS_SIGNALLING_BITS", b"KCBS_DUMP_MSC", b"Reached end of input in offline mode.")):
+        raise ValueError("build Dream with build/build.sh for finite IQ input, signalling and MSC output")
+    info = sf.info(source)
+    if info.channels != 2 or not 0 < info.frames <= 600 * info.samplerate:
+        raise ValueError("supply a nonempty stereo IQ recording of at most 600 seconds")
+    out.mkdir(parents=True, exist_ok=False)
+    report = dict(status="receiving", source=str(source), sample_pairs=info.frames,
+                  sample_rate_hz=info.samplerate, dream=str(dream))
+    receipt = out / "report.json"
+    save(receipt, report)
+    try:
+        with TemporaryDirectory(dir=out) as tmp:
+            iq = source
+            if abs(info.samplerate - 12000) > 3 and info.samplerate != 48000:
+                iq = Path(tmp) / "channel.wav"
+                channel = extract(source, iq, 0)
+                channel.pop("output")  # intermediate exists only during demodulation
+                save(out / "channel.json", channel)
+            initial_stat = iq.stat()
+            signals, counts = native_pass(iq, out, dream, "wiener", 1)
+            report.update(counts)
+            if diversity:
+                report["diversity"] = combine_profiles(iq, out, dream, counts, initial_stat)
+        msc = out / "rf/msc.bin"
+        has_rows = bool(report["native_rows"])
+        services = report["services"]
+        report.update(assemble([msc] if has_rows else [], out))
+        report["audio"] = dict(supplied_words=0, pcm_samples=0, runs=[])
+        if not has_rows:
+            status = "signalling_only" if services else "no_msc_output"
+        elif not services:
+            status = "msc_without_service_identity"
+        else:
+            try:
+                fixture_service(signals)
+            except ValueError as error:
+                status = "transport_only"
+                report["audio"]["reason"] = str(error)
+            else:
+                report["audio"] = decode_clear_service(msc, signals, decoder, out / "audio")
+                status = "clear_audio" if report["audio"]["supplied_words"] else "no_clear_groups"
+        report["status"] = status
+    except Exception as error:
+        report.update(status="failed", error=str(error))
+        raise
+    finally:
+        save(receipt, report)
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("iq", type=Path, help="stereo I/Q WAV, or 12/48 kHz I/Q FLAC")
+    parser.add_argument("out", type=Path, help="new output directory")
+    parser.add_argument("--dream", type=Path, default=os.getenv("KCBS_DREAM", ROOT / "build/dream-src/dream"))
+    parser.add_argument("--decoder", type=Path, default=ROOT / "work/evs_gcc_independent/EVS_dec")
+    parser.add_argument("--diversity", action="store_true",
+                        help="combine CRC-checked A00002 transport from three native estimators of the same IQ")
+    args = parser.parse_args()
+    try:
+        report = receive(args.iq, args.out, args.dream, args.decoder, diversity=args.diversity)
+    except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
+        parser.exit(1, f"{parser.prog}: {error}\n")
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

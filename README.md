@@ -6,6 +6,24 @@ DRM service information, checks received data packets, recovers Korean
 scrolling text and decodes supported audio frames using the 3GPP EVS reference
 decoder. Recovery varies with radio reception and the available text evidence.
 
+## Receive a recording from IQ
+
+From the repository root in Linux or WSL, install the Python requirements and build the [finite-input Dream receiver](build/README.md). Run the receiver on a centered stereo I/Q recording of up to ten minutes, using a new output directory each time.
+
+```sh
+python scripts/receive_drm_iq.py recording.wav work/my-reception
+```
+
+Open `work/my-reception/report.json` for the CRC-checked service identity, label, native packet count, complete counters and number of decoded audio samples. The `rf/` directory holds the native MSC and reception log. For KCBS service `A00002`, `transport/` contains the assembled data units, packet receipt flags and provenance. A `transport_only` result means this command recovered radio data and produced no programme audio.
+
+For weak reception, add `--diversity`. The receiver demodulates the same IQ with three channel-estimator settings and combines CRC-valid packets when all three identify KCBS. The additional counts are in the report’s `diversity` section.
+
+The same command decodes the authored clear-service recording with the [EVS reference decoder](docs/iq-only-handoff-2026-11-30.md#what-is-in-git-and-what-is-not). It writes a separate 16 kHz WAV for each continuous run and records why rows were withheld in the audio catalog. The fixture provides an [independent sender comparison](examples/receiver-control/counter-discovery/README.md).
+
+```sh
+python scripts/receive_drm_iq.py examples/receiver-control/counter-discovery/iq48.flac work/my-control
+```
+
 **November 28 handoff.** The receiver can verify frame positions on air. Recovering all 60 clear EVS words at a previously unseen broadcast counter remains open. [Verified results, recordings and the next field test](docs/receiver-handoff-2026-11-28.md)
 
 **November 30 review of a group member's HQ blind-recovery handoff.** Its claimed key for one HQ music group survives an exact encoder-consistency gate and a continuity statistic it never selected on. Only the 3 fine-gain bits it flags itself remain open. It is still one group with no ground truth, and its six gates have no false-pass rates. The pure-HQ extension would reach about 26% of groups. Follow-up development studies found three things. On synthetic music, TCX20 role-1 bytes j5–j8 can be identified from continuity on prefix-determined spectral lines, far better than A2's scores managed. The blind pure-HQ pipeline fails at its Stage 2. Exact HQ commits are worth having in HQ-heavy music. A second round built a blind TCX20 role-1 pipeline. On synthetic music it commits exact j5–j8 in 132 of 170 roles with at least 4 gate frames (n_gate ≥ 4, a scope chosen after the results; the frozen n_gate ≥ 2 let wrong j5–j8 through in stress tests), with no wrong j5–j8. A value study found that even oracle-exact role-1 bytes do not reach A1's 25% line. A new HQ Stage 2 hands the truth on in 13 of 20 roles, but the HQ acceptance rule now abstains on almost all of them. [Review, results and next steps](docs/handoff-review-2026-11-30.md)
