@@ -1,0 +1,36 @@
+{
+ "note": "code check on spent development records; not evidence for v2",
+ "v1_vs_v2_decision_mismatches": [],
+ "all_roles_k5": {
+  "roles": 100,
+  "accept": 72,
+  "exact58": 72,
+  "wrong58": 0,
+  "j9_committed": 64,
+  "j9_wrong_bits": 0,
+  "abstain_empty": 23,
+  "abstain_disagree": 5
+ },
+ "n_gate_ge4_k5": {
+  "roles": 98,
+  "accept": 72,
+  "exact58": 72,
+  "wrong58": 0,
+  "j9_committed": 64,
+  "j9_wrong_bits": 0,
+  "abstain_empty": 21,
+  "abstain_disagree": 5
+ },
+ "widen_k25_on_empty_n_gate_ge4": {
+  "cases": 21,
+  "accept": 6,
+  "correct": 6
+ },
+ "expected_from_round2": {
+  "v1_primary_accepts_k5": 72,
+  "j9_cautious_commits": 64,
+  "j9_cautious_wrong": 0,
+  "widen_recovered": 6,
+  "widen_false": 0
+ }
+}
