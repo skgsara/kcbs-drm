@@ -1,4 +1,4 @@
-# Protocol: mode-aware role-1 fill and A3.S Stage 1, the speech bit budget (registration DRAFT, 2026-12-01, revised after two review rounds)
+# Protocol: mode-aware role-1 fill and A3.S Stage 1, the speech bit budget (registration DRAFT, 2026-12-01, revised after three review rounds)
 
 **Status: DRAFT, not registered.** This protocol stays a registration draft until its `MANIFEST.sha256` is committed. Until that commit, nothing here is registered and no registered measurement may run. The operator writes and commits the manifest (section 14). The authors of this draft do not.
 
@@ -19,13 +19,13 @@ The two commands then check:
   - the same E1 gate passes;
   - every registered result file and FAILED file recorded exactly the current protocol and manifest, by SHA-256.
 
-  The summary stores the gate receipt (`registration_gate`).
+  The summary stores the summarizer's own gate receipts (`registration_gate`, `summary_e1_gate`). Beside them it copies the driver's gate receipts from the result files, the FAILED files and the run log (`driver_gate_receipts`, section 9).
 
-**Not frozen yet.** Commits `0394a2a` ("Design drafts in progress (NOT registered)"), `0394c66` ("Design drafts after review (NOT registered)") and `e1fb858` ("Side tracks: post-review drafts …") hold earlier snapshots of this draft. None is a freeze: none has a manifest, and the protocol and scripts changed after all three.
+**Not frozen yet.** Commits `0394a2a` ("Design drafts in progress (NOT registered)"), `0394c66` ("Design drafts after review (NOT registered)"), `e1fb858` ("Side tracks: post-review drafts …") and `141b14e` ("Side tracks: round-2 fixes after the independent checks …") hold earlier snapshots of this draft. None is a freeze: none has a manifest, and the protocol and scripts changed after all four.
 
 **When it runs.** The registered run happens only when all three hold:
 - the freeze commit exists;
-- the registered E1 run (`examples/dec01/a3t-v2-e1`, 3 workers) has finished, which keeps the memo's cap of 3 concurrent workers. Finished means that E1's driver is no longer running and that E1's completion receipt, `examples/dec01/a3t-v2-e1/results/dev_summary.json`, exists. An E1 killed by a container restart has not finished;
+- the registered E1 run (`examples/dec01/a3t-v2-e1`, 3 workers) has finished, which keeps the memo's cap of 3 concurrent workers. Finished means that E1's driver is no longer running and that E1's completion receipt, `examples/dec01/a3t-v2-e1/results/dev_summary.json`, exists. E1's summary step writes that receipt, and E1's operator runs it only after every PLAN instance of E1 is recorded, the descriptive 6140 arm included. So the receipt marks E1's completion. An E1 killed by a container restart has not finished, and neither has one whose summary step has not been run;
 - the user has given the go-ahead.
 
 Both registered commands enforce the E1 condition: they refuse while E1's driver runs and until its completion receipt exists (section 5). E1 is not resumed while a registered a3s-fill run is in progress (section 5).
@@ -219,7 +219,10 @@ PYTHONDONTWRITEBYTECODE=1 python3 examples/dec01/a3s-fill/scripts/summarize_fill
 - **Refusal (enforced).** The driver refuses unless the freeze conditions above hold. Sources are the nine above, by explicit path, each hash-checked again before it is read. Each source writes `results/registered/<source>.json` atomically and never overwrites one. The summarizer requires a result or a FAILED file for all nine, with one manifest hash and one protocol hash, both equal to the committed files.
 - **E1 gate (enforced).** Registered runs wait until E1 has finished. Both registered commands refuse unless both of these hold:
   - **No E1 driver process is running.** An E1 driver process is a Python process (the basename of its `argv[0]` is `python`, `python3` or `python3.N`) with an argument whose basename is exactly `e1_adapter.py`. The command itself and its ancestors are excluded (`run_fill.e1_driver_script`, `e1_processes`). Helper processes do not match, so they do not block: E1's launcher shell, a `tail` of its log, a wait loop, and E1's summarizer.
-  - **E1's completion receipt exists.** The receipt is `examples/dec01/a3t-v2-e1/results/dev_summary.json`, checked at that explicit path (`run_fill.e1_receipt_exists`). Only its existence is checked; the file is never opened or hashed. Container restarts have killed E1 twice, and it was resumed by hand both times. A killed E1 leaves no receipt, so the gate keeps refusing until E1 has been resumed and has completed.
+  - **E1's completion receipt exists.** The receipt is `examples/dec01/a3t-v2-e1/results/dev_summary.json`, checked at that explicit path (`run_fill.e1_receipt_exists`). Only its existence is checked; the file is never opened or hashed.
+    - **What the receipt means.** E1's driver does not write it; E1's separate summary step does. E1's operator runs that step only after every PLAN instance of E1 is recorded, the descriptive 6140 arm included. So the receipt marks E1's completion.
+    - **An absent receipt after E1's driver has exited** means that E1 has not finished. Either the driver was killed, or E1's summary step has not been run yet. Container restarts have killed E1 twice, and it was resumed by hand both times. In both cases the gate keeps refusing until E1 has completed and its summary step has written the receipt.
+    - **What the gate relies on.** It relies on that order. A receipt written before every PLAN instance is recorded would let the gate pass while E1 is unfinished. So E1's summary step is not run early. If it ever was, the registered run waits until E1's driver has completed every PLAN instance. Both are operator rules; the gate cannot see E1's progress.
 
   They also refuse if either check cannot be made: the process table cannot be read, or the receipt's path cannot be checked. Each gate receipt records the E1 driver processes found (pid, interpreter and script path only) and whether E1's receipt existed.
   - `--allow-beside-e1` bypasses both conditions and permits `--workers 1` only. It is recorded in the `start` line of `results/registered/run_log.jsonl` and in the registration block of every file that invocation writes. The summary lists it under `run_departures` and in its headline.
@@ -372,9 +375,9 @@ INVALID is evaluated first; the other rows follow in table order.
 **Controls:**
 - C1: values compared, the largest deviation and where it occurs, missing rows;
 - C2: the monotone flags for every source and metric;
-- C3: per-strategy check results;
+- C3: per source, every strategy's pre-decode check result, the failing properties of any failing strategy, and the leak-test positive control;
 - C4: identity flags;
-- completeness: every FAILED source with its reason, detail and logged errors.
+- completeness: every FAILED source with its reason, detail, the number of logged errors and the last line of each.
 
 **Part (i):**
 - the outcome, its consequence and, for NO_SHIP_MUSIC, the Dm reading;
@@ -397,16 +400,21 @@ INVALID is evaluated first; the other rows follow in table order.
 
 **Per source:**
 - every strategy's draw-averaged raw metrics and equivalent erasures;
-- the mode census;
-- the run time of every decode.
+- the mode census and the fill diagnostics (`describe`);
+- the run time of every decode (`decode_seconds`).
 
 **Provenance:**
-- the manifest and protocol hashes, and the git HEADs;
-- the versions;
-- the registration-gate receipt (preflight included) from the driver and again from the summarizer;
-- the E1-gate receipts of the driver and the summarizer: the E1 driver processes found, whether E1's completion receipt existed, and whether `--allow-beside-e1` was given;
+- the manifest and protocol hashes the files recorded, the git HEADs they recorded, and the HEAD at summary time (`registration`);
+- the versions the files recorded: each distinct set, with the sources that recorded it (`versions`);
+- the summarizer's own receipts: its registration-gate receipt, preflight included (`registration_gate`), and its E1-gate receipt (`summary_e1_gate`);
+- the driver's receipts (`driver_gate_receipts`), copied from every registered result file and FAILED file and from the `start` lines of `run_log.jsonl`:
+  - each distinct registration-gate receipt of the driver, preflight included, with the sources that recorded it;
+  - each distinct E1-gate receipt of the driver, with the sources and the run-log start lines that recorded it. An E1-gate receipt lists the E1 driver processes found (pid, interpreter and script path only), whether E1's completion receipt existed, and whether `--allow-beside-e1` was given;
+  - for each run-log start line: its time, workers and sources, and the hashes and git HEAD it recorded;
 - the `run_log.jsonl` digest: invocations, attempts and errors per source, and lines cut by a kill;
 - `run_departures`.
+
+**The INVALID summary.** When a source has a FAILED record, the summary carries a headline with both outcomes (INVALID), the failed sources, the departures and the number of reruns; the completeness list; and every provenance item above. It carries no part (i) or part (ii) quantity.
 
 ## 10. Departures from the next-steps memo (and from the task text that set up this track)
 
@@ -493,12 +501,17 @@ The reruns after each review round gave the same values (section 13).
   - two reported quantities for `a3sr_`: the gain over `fill0` and the music change against `r1_mode`;
   - the code checks;
   - the text (section 15).
+- The third round, before the freeze, changed:
+  - the summarizer's provenance: the summary now copies the driver's gate receipts and the recorded versions, and carries every quantity section 9 lists;
+  - the text on what E1's completion receipt means;
+  - the code checks;
+  - the text (section 15).
 
 **The superseded outputs.** `results/attempt1-stale/` holds the first attempt's four code-check outputs. They stay in the tree, labelled superseded, by the operator's decision; a `README.md` there says so.
 - They are byte-identical to the files of the same names under `results/` in commit `0394a2a`, for example `git show 0394a2a:examples/dec01/a3s-fill/results/codecheck_prior-speech-10g.json`.
 - The second attempt's outputs were written over those paths in the working tree, so git showed them as modified, not deleted. The designer's earlier note said "deleted"; that was wrong.
 - The second attempt's outputs (`results/codecheck_static.json`, `codecheck_prior-speech-10g.json`, `codecheck_prior-music-10g.json` and `codecheck_summary_prior.json`) are in turn superseded by the post-review receipts (`*-postreview.json`, section 13).
-- The post-review receipts were refreshed in the second review round under the same names. The first round's versions are in commit `e1fb858`, for example `git show e1fb858:examples/dec01/a3s-fill/results/codecheck_static-postreview.json`.
+- The post-review receipts were refreshed in the second review round and again in the third, under the same names. The first round's versions are in commit `e1fb858`, for example `git show e1fb858:examples/dec01/a3s-fill/results/codecheck_static-postreview.json`, and the second round's are in commit `141b14e`.
 - The A1 reproduction files are the exception: they were not rerun and remain current.
 
 ## 12. Known limits
@@ -518,14 +531,14 @@ The reruns after each review round gave the same values (section 13).
 
 ## 13. Code checks before registration
 
-**Current round, after the second review round.**
-- **When and where.** The checks ran on 2026-12-01 after this text was finished, so the preflight snapshots in the static and prior-slice receipts record this file's final hash. The code-check summary carries no snapshot. They ran on the git HEAD recorded in the prior-slice receipts (`git_head`), plus the uncommitted changes to this folder.
+**Current round, the third (before the freeze).**
+- **When and where.** The checks ran on 2026-12-01 after this text was finished, so the preflight snapshots in the static and prior-slice receipts record this file's final hash and the final hash of every pinned file. The code-check summary carries no snapshot. They ran on the git HEAD recorded in the prior-slice receipts (`git_head`), plus the uncommitted changes to this folder.
 - **Script versions.** The SHA-256 prefixes recorded in the receipts' preflight snapshots are:
   - `fill_lib.py` `eb61ce71`, unchanged since the A1 reproduction;
-  - `run_fill.py` `f76a50f3`;
-  - `summarize_fill.py` `a2fcf8c2`;
+  - `run_fill.py` `34d83713`;
+  - `summarize_fill.py` `03be2e4f`;
   - `preflight.py` `433f8418`, unchanged since the first review round;
-  - `codecheck.py` `607a0c97`.
+  - `codecheck.py` `964259cc`.
 - **Load.** 1 process at a time, at `nice -n 19`, with BLAS threads pinned to 1, beside E1 without touching it. `TMPDIR` and `--tmp` pointed outside the repository; two checks use self-removing temporary folders inside `results/`.
 - **Status.** Every output is in `results/`, and none is a registered measurement.
 
@@ -551,9 +564,15 @@ The reruns after each review round gave the same values (section 13).
      - Both NO_SHIP_MUSIC readings occur.
    - **`summarize()` end to end** on fully synthetic records for all nine sources, with a synthetic A1 receipt:
      - the valid baseline gives NO_SHIP_MUSIC (Dm 2.0) and the dense-grid flag (the dense outcome is SHIP);
-     - the `a3sr_` gain over `a3sr_fill0` and the `a3sr_` music change against `r1_mode` are reported for the 8 wrong-mask classes and take their expected values;
+     - the wrong-mask (`a3sr_`) quantities of the 8 wrong-mask classes take their expected values: the median eSTOI, the paired gain over `r1_mode` per source and in the median, the gain over `a3sr_fill0`, and the music change against `r1_mode`;
+     - **the wrong-mask check discriminates.** The synthetic `a3sr_` eSTOI and `lsd_lo` differ from `a3s_` by class, so values taken from the donor fill would fail. Four mutants of the summarizer each take one wrong-mask quantity from the donor fill (its source edited and run in memory), and all four are caught (`summarize_synthetic.wrongmask_mutants`);
      - a 1e-5 change to one A1 row fails C1 and turns both outcomes INVALID;
      - one non-identical `erasure_0` decode fails C4 and turns both outcomes INVALID.
+   - **`registered_summary()` end to end** (`registered_summary`). It runs on a temporary folder in the system temporary directory, with synthetic records, a synthetic run log and synthetic gate receipts; no gate, preflight or E1 check runs. The run log holds three invocations: one ordinary, one with `--allow-beside-e1` while E1 runs, and a rerun with nothing left to do.
+     - The summary carries the summarizer's two receipts. Copied from the files and the run log, it also carries the driver's two distinct registration-gate receipts, each with its preflight, and the driver's three distinct E1-gate receipts, each with the processes found, the receipt flag and the `--allow-beside-e1` flag, and with the sources and start lines that recorded it.
+     - It carries every key section 9 lists, the recorded versions, the run time of every decode, the per-strategy C3 results, the departure and the rerun count.
+     - With one FAILED file, the INVALID summary carries the same receipts, with the FAILED file's, and the last line of the logged error.
+     - A file that recorded another protocol hash, and a missing source, are refused.
    - **Incomplete-run rule**, tested on `run_fill.one_source` with dummy stand-in files in a temporary folder (no eval stream opened):
      - three logged attempts give a FAILED record with reason `incomplete`;
      - a hash mismatch gives `sha256_mismatch` at once;
@@ -574,8 +593,8 @@ The reruns after each review round gave the same values (section 13).
      - **Live.** It found E1's Python driver only (its launcher shell, whose command line also names `e1_adapter.py`, was not counted), found no receipt, and refused.
 2. **Pipeline check on tiny prior-pool slices** → `results/codecheck_prior-speech-10g-postreview.json` and `results/codecheck_prior-music-10g-postreview.json`, from `run_fill.py --codecheck NAME --pool prior --source S --groups 10`.
    - All 59 plan rows were decoded on the first 10 groups (600 frames, 12 s) of `librivox-ko-hyun-02` and `wjs-01-happy-country`, against the decode of the unmodified slice. The construction checks passed first, on the slices. The wall times are in the receipts (`seconds`).
-   - **Against the first review round's receipts** (commit `e1fb858`): ESR, segmental SNR, overshoot and both LSDs are identical on all 59 rows of both slices. eSTOI agrees to within 1e-15, which is pystoi's floating-point noise.
-   - **Summary.** The summarizer ran on both slices → `results/codecheck_summary_prior-postreview.json`, labelled CODECHECK. Both rules applied end to end, and the values are those of section 11. Apart from that noise, it equals the first round's summary plus the two new `a3sr_` quantities.
+   - **Against the second review round's receipts** (commit `141b14e`): ESR, segmental SNR, overshoot and both LSDs are identical on all 59 rows of both slices. eSTOI agrees to within 1e-15, which is pystoi's floating-point noise.
+   - **Summary.** The summarizer ran on both slices → `results/codecheck_summary_prior-postreview.json`, labelled CODECHECK. Both rules applied end to end, and the values are those of section 11. Apart from that noise, it equals the second round's summary plus the keys added in the third round. The noise is at most 4e-16 in eSTOI values and 3e-14 in eSTOI equivalent erasure, where the calibration slope magnifies it. The added keys are `versions`, `decode_seconds`, the per-strategy C3 results (`C3_construction.per_source`) and the per-source wrong-mask gains over `r1_mode`.
      - With one music source the bootstrap interval cannot be computed, and the interval flag says so.
      - The music slice has 14 filled role-1 ACELP frames.
 3. **A1 reproduction (C1, C4)** → `results/codecheck_a1repro.json`, from `results/codecheck_a1repro-nov27.json` and `results/codecheck_a1repro-duringmusic.json` (`run_fill.py --codecheck NAME --pool eval --source S --a1-only`).
@@ -586,6 +605,7 @@ The reruns after each review round gave the same values (section 13).
    - Section 11 discloses that these were whole eval streams, and the operator accepted that disclosure.
 
 **Earlier rounds (superseded).**
+- The second review round's checks ran 04:46–04:47 UTC at HEAD `690357b` plus uncommitted changes, with this file at `1e90fc31`, `run_fill.py` `f76a50f3`, `summarize_fill.py` `a2fcf8c2` and `codecheck.py` `607a0c97`. Their receipts had the same `*-postreview.json` names and were replaced by this round's. They are in commit `141b14e`.
 - The first review round's checks ran 03:28–03:30 UTC at HEAD `77237af` plus uncommitted changes, with `run_fill.py` `8c6d0f1d`, `summarize_fill.py` `1fd17a60` and `codecheck.py` `c4a65891`. Their receipts had the same `*-postreview.json` names, recorded an earlier draft's hash for this file, and were replaced by this round's. They are in commit `e1fb858`.
 - The second attempt's checks ran 02:28–02:32 UTC, on `0394a2a` plus uncommitted changes → `results/codecheck_static.json`, `codecheck_prior-speech-10g.json`, `codecheck_prior-music-10g.json` and `codecheck_summary_prior.json`.
 - The first attempt's outputs are in `results/attempt1-stale/` (section 11).
@@ -606,7 +626,7 @@ Not run: no new strategy on any eval stream, and nothing with `--registered`.
   The operator has accepted the disclosure in section 11 (the A1 reproduction on two whole eval streams). The acceptance is recorded in `addenda.md` at the freeze. That file exists with a header only, and the operator writes the freeze entry.
 - **Run:** after E1 has finished. Both registered commands refuse otherwise (section 5).
   - **Waiting for E1.** Wait on the pid of E1's Python driver (the `python3 … e1_adapter.py` process), for example `while kill -0 PID 2>/dev/null; do sleep 300; done`. Do not wait with a `pgrep -f e1_adapter` loop run through `bash -c`: the loop's own shell matches that pattern, so the loop never ends.
-  - **Then check the receipt.** `examples/dec01/a3t-v2-e1/results/dev_summary.json` must exist. If it does not, E1 was killed rather than finished. E1's operator then resumes it, and the a3s-fill run waits until E1 has completed and written its receipt.
+  - **Then check the receipt.** `examples/dec01/a3t-v2-e1/results/dev_summary.json` must exist. If it does not, E1 has not finished: its driver was killed, or E1's summary step has not been run. E1's operator tells which from E1's own records. If every PLAN instance is recorded, the descriptive 6140 arm included, E1's operator runs E1's summary step, which writes the receipt. Otherwise E1's operator resumes E1. The a3s-fill run waits until the receipt exists.
   - Helper processes, such as E1's launcher shell, tails and wait loops, need not be ended: the gate ignores them.
   - Do not resume E1 while a registered a3s-fill invocation is running (section 5).
 - **Run time at 1 worker: about 14 CPU-minutes (range 12–25).**
@@ -677,3 +697,29 @@ An independent checker verified the round-1 fixes and found one should-fix item 
 - NOT_RUN is a protocol rule, not code (section 5).
 
 Not changed in round 2: no class definition, threshold, fill, seed, plan row or calibration point. `fill_lib.py` (`eb61ce71`) and `preflight.py` (`433f8418`) are unchanged.
+
+### Round 3: before the freeze
+
+A second independent check of the round-2 fixes rated the draft ready to freeze and found three nits. The operator's round-3 list applied all three and added two items. Every point is listed below.
+
+| # | Severity | Point | What changed |
+|---|---|---|---|
+| R3-1 | nit | Section 9 listed the driver's registration-gate receipt (preflight included) and the driver's E1-gate receipts among the summary's provenance, but the summary copied only the hashes and git HEADs from the files, beside the summarizer's own receipts. The driver's receipts were only in each file's `registration` block and in the run log's `start` lines | Operator decision: the summary carries what section 9 lists. `summarize_fill.registered_summary` now copies the driver's receipts from every result and FAILED file and from the run log's `start` lines into `driver_gate_receipts`: each distinct registration-gate receipt with its preflight, each distinct E1-gate receipt (the E1 driver processes found, whether E1's completion receipt existed, whether `--allow-beside-e1` was given), and each start line. They sit beside the summarizer's own `registration_gate` and `summary_e1_gate`. A check of every section-9 item against the summary found four more gaps, now closed: the recorded versions (`versions`), the run time of every decode (`decode_seconds`), the per-strategy C3 results (`C3_construction.per_source`) and the per-source wrong-mask gains over `r1_mode`. An INVALID summary also gives the last line of each logged error. Section 9 names each key. Code check: `registered_summary` (section 13) |
+| R3-2 | nit | Sections 5 and 14 read an absent receipt as "E1 was killed". But E1's separate summary step writes the receipt, not E1's driver, so an absent receipt after the driver exits can also mean the summary step has not been run. The gate also relies on that step running only after E1 has completed | Sections 5 and 14 and the header reworded, as the operator stated it. An absent receipt after E1's driver exits means E1 is not finished: it was killed, or its summary step has not been run. E1's operator runs E1's summary only after every PLAN instance is recorded, the descriptive 6140 arm included, so the receipt marks E1's completion. Section 5 states that the gate relies on this order, and section 14 says how E1's operator tells the two cases apart. The driver's refusal message and docstring say the same (`run_fill.e1_gate`) |
+| R3-3 | nit | The synthetic `a3sr_` check could not fail if the code used the donor fill's values: synthetic `a3sr_` eSTOI was `a3s_` minus 0.01 for every class, and both had `r1_mode`'s music `lsd_lo` | The synthetic `a3sr_` eSTOI and `lsd_lo` now differ from `a3s_` by class (`codecheck.SYN_SR_ESTOI_OFFSET`, `SYN_SR_LSD_DELTA`). The expected values are computed from the synthetic construction and differ from the donor fill's. Four in-memory mutants of the summarizer, each taking one wrong-mask quantity from the donor fill, are all caught (`summarize_synthetic.wrongmask_mutants`) |
+| R3-4 | — | Hygiene text | `hygiene.md` (not pinned) now cites the handoff's items: its round-2 items are recorded in `docs/handoff-2026-12-01.md` items 10 and 13, or were reads by explicit path. A round-3 section lists this round's items |
+| R3-5 | — | Receipts must record the final hashes | This text was finished first. Then the cheap code checks were rerun, and the four `*-postreview.json` receipts were refreshed under the same names. The static and prior-slice receipts record the final hash of every pinned file (section 13) |
+
+**Operator decisions applied in round 3** (binding):
+- The summary carries what section 9 lists (R3-1).
+- The receipt semantics as stated in R3-2.
+- The synthetic `a3sr_` check is made discriminating (R3-3).
+- The standing decisions are not reopened: the registered run comes after E1, and `--allow-beside-e1` needs the owner's explicit OK; the memo's thresholds stay, with the robustness checks as headline flags; the "previous frame" donor stays (departure 1); `results/attempt1-stale/` stays, labelled superseded.
+
+**Still open:**
+- C1 has been reproduced on 2 of the 9 sources only. The risk is stated in section 8.
+- Keeping `--workers 2` within the memo's 3-worker total across studies is the operator's rule (section 5).
+- NOT_RUN is a protocol rule, not code (section 5).
+- The E1 gate relies on E1's summary step running only after E1 has completed (section 5). That is E1's operator rule.
+
+Not changed in round 3: no class definition, threshold, fill, seed, plan row, calibration point, decision rule, headline flag or gate condition. `fill_lib.py` (`eb61ce71`) and `preflight.py` (`433f8418`) are unchanged.

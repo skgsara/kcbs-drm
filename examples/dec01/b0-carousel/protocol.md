@@ -2,11 +2,15 @@
 
 **Track.** B, text-key coverage. Next-steps memo (`docs/next-steps-memo-2026-12-01.md`), section 3 step 5 and section 4 (3).
 
-**Status: DRAFT. This protocol is a draft until its `MANIFEST.sha256` is committed.** The operator freezes it: `scripts/preflight.py --write` writes `MANIFEST.sha256`, and one commit adds this file, the manifest, `scripts/`, `tests/`, `.gitignore` and `results/codecheck_postreview.json` (the code-check receipt, section 8) together. That commit is the registration. The design snapshots `0394a2a` and `0394c66` ("NOT registered") hold earlier drafts and register nothing. The driver refuses the registered run unless this file and the manifest are committed and unmodified.
+**Status: DRAFT. This protocol is a draft until its `MANIFEST.sha256` is committed.** The operator freezes it: `scripts/preflight.py --write` writes `MANIFEST.sha256`, and one commit adds this file, the manifest, `scripts/`, `tests/`, `.gitignore` and `results/codecheck_postreview.json` (the code-check receipt, section 8) together. The registration is that commit, the one that adds `MANIFEST.sha256`. Every earlier commit of this folder is an unregistered draft snapshot and registers nothing: `0394a2a` and `0394c66` (design drafts, "NOT registered"), `e1fb858` (post-review drafts) and `141b14e` (round-2 fixes), and so is any later snapshot without the manifest. The driver refuses the registered run unless this file and the manifest are committed and unmodified.
 
-Revised 2026-12-01 after the adversarial design review (`design_review.json`; section 12.1 lists each finding and what changed), and again after an independent check of those fixes (section 12.2). Nothing in this folder has read a DEV capture, a DEV key file or a DEV phrase-corpus file. Section 11 lists what the design phase did read.
+Revised 2026-12-01 after the adversarial design review (`design_review.json`; section 12.1 lists each finding and what changed), again after an independent check of those fixes (section 12.2), and once more before the freeze after a second independent check (section 12.3). Nothing in this folder has read a DEV capture, a DEV key file or a DEV phrase-corpus file. Section 11 lists what the design phase did read.
 
-**Scheduling.** The registered run is scheduled **after E1 finishes** (`examples/dec01/a3t-v2-e1`, 3 workers), so the memo's cap of 3 concurrent workers holds. The driver refuses to start while a python process whose argv names `e1_adapter.py` is running (read from `/proc`; this process and its ancestors are never counted, so a shell or wait loop that mentions `e1_adapter` cannot block B0). The flag `--allow-beside-e1` overrides this; it is recorded in `results/b0_run.json`, the summarizer lists it, and it is a departure that needs the owner's explicit OK (section 7). No such start is planned.
+**Scheduling.** The registered run is scheduled **after E1 finishes** (`examples/dec01/a3t-v2-e1`, 3 workers), so the memo's cap of 3 concurrent workers holds. The driver refuses to start unless E1 has finished, which it checks in two ways (section 3.1, step 0):
+- **No E1 process.** No python process whose argv names `e1_adapter.py` is running. This is read from `/proc`. This process and its ancestors are never counted, so a shell or wait loop that mentions `e1_adapter` cannot block B0. A `/proc` that cannot be read, or that does not list this process (one of another PID namespace), refuses.
+- **E1's completion receipt exists.** That is `examples/dec01/a3t-v2-e1/results/dev_summary.json`. The driver checks its existence only and never opens or hashes it. An absent receipt means E1 has not finished, for example when E1 was killed and has not yet been resumed.
+
+The flag `--allow-beside-e1` bypasses both checks. It is recorded in `results/b0_run.json`, the summarizer lists it, and it is a departure that needs the owner's explicit OK (section 7). No such start is planned. **Do not resume E1 while a registered B0 run is in progress** (section 10).
 
 ## 1. Question
 
@@ -59,7 +63,10 @@ These two files are exactly the default corpus deployed for class B in sessions 
   - **A hard-coded March input.** `pair_crcfix2.py` weights an audio model "(model trained on March programme)" (line 24). `pair_text_lm.py`'s `AudioCheck` (lines 109-111) trains that model on a March 3205 dump named in the code. Those line numbers come from the round-2 check (section 12.2); the lines were not reopened for this protocol, and the dump was never opened, listed or hashed. So a model trained on March audio may have helped decide which DEV records were recovered.
 
   The environment used to build either items file, the merged 1246 file in particular, is not recorded.
-- **Why no TEST or transfer text enters anyway.** The tool reads only rows with `ok` (`recover_carousel_keys.py:204`). An `ok` row is a record whose CRC-16 verifies against the DEV capture's own ciphertext under the recovered key. Its text is therefore DEV broadcast plaintext, up to CRC-16 collisions that also pass the structure and text checks. Such collisions are possible under a CRC search: the project has found one, in a supplied DEV key (section 9). Language models (the March-trained audio check included), LM keys and seeds affect only *which* DEV records got recovered. They do not change what an accepted record says, again up to such collisions. A model trained on other text or audio could at worst have helped recover a DEV record. If a DEV broadcast carried the same text as a later TEST broadcast, that overlap is a property of the broadcasts, not a leak from a TEST file. B0 runs only on the two DEV captures, so the question for B0 is only whether the corpus holds non-DEV text, and it does not.
+- **What reaches the tool.** The tool reads only rows with `ok` (`recover_carousel_keys.py:204`). Rows without `ok` are never read, and their content is not established. An `ok` row is a record whose CRC-16 verifies against the DEV capture's own ciphertext under the recovered key.
+  - **Which records.** The models, LM keys and seeds listed above shaped *which* DEV records were recovered. Among them are a March-trained model (the audio check) and possibly a March-text-trained one: `pair_crcfix2.py`'s LM, whose training files are not recorded and may have held March text.
+  - **What they say.** An accepted record's content is what the DEV broadcast said, up to CRC-16 collisions that also pass the structure and text checks. Such collisions are possible under a CRC search: the project has found one, in a supplied DEV key (section 9). Through such a collision an accepted record could carry text a model proposed, March text included, in place of the broadcast's.
+  - **So** TEST, transfer or March text can reach the tool only through such a collision. B0 claims no more than that, and the two files were not opened to check it. If a DEV broadcast carried the same text as a later TEST broadcast, that overlap is a property of the broadcasts, not a leak from a TEST file. B0 scores only the two DEV captures, so such text could at most help or hinder v1 on DEV; B0 produces no TEST result.
 - Both file names pass the tool's hard-coded exclusion list. The tool's test `test_default_corpus_is_the_two_dev_item_files` (`scripts/test_recover_carousel_keys.py:554-562`) asserts that its default glob resolves to exactly these two files once exclusions are applied.
 
 **Run-time checks.** Before the tool reads either file, the driver checks:
@@ -74,7 +81,7 @@ The driver then records its sha256 and its `tag` field. The tag is compared with
 - `bulletin_2026-11-25_all.txt`, merged over all 2026-11-25 captures including nov25-2242;
 - `KCBS2_text_*`, final plaintext assembled across captures;
 - the `sidechannel_text_*` LM-key files, whose provenance is not established;
-- anything from the March transfer captures. No March text is in the two files. A March-trained audio check may have shaped which DEV records were recovered, as described above, and that is not a text input;
+- anything from the March transfer captures, as a corpus source. A March-trained or March-text-trained model may have shaped which DEV records the two files hold (above). Accepted content is what the DEV broadcast said, up to CRC-16 collisions that also pass the structure and text checks, so March text can reach the tool at most through such a collision (the tool reads only `ok` rows);
 - the live sources (member 3205, Edogawa late-payload or swb-gsc);
 - the prospective sessions M and E (`work/acquire`).
 
@@ -130,7 +137,11 @@ The other in-capture rows (dropped, or partly supported) are kept as a *referenc
 
 Each step refuses on failure before the next reads anything.
 
-0. **E1 guard.** No running python process whose argv names `e1_adapter.py` (this process and its ancestors excluded), unless `--allow-beside-e1` (recorded; a departure needing the owner's explicit OK). If `/proc` cannot be read, the guard refuses.
+0. **E1 guard.** E1 has finished, checked two ways:
+   - **No E1 process.** No running python process (argv[0] basename `python`, `python3` or `python3.N`, the rule of a3s-fill's gate) has an argument whose basename is `e1_adapter.py`. This process and its ancestors are excluded. If `/proc` cannot be read, or does not list this process (a `/proc` of another PID namespace), the guard refuses.
+   - **E1's completion receipt exists.** `examples/dec01/a3t-v2-e1/results/dev_summary.json` must exist as a regular file. The driver checks existence only and never opens or hashes it. If the receipt is absent, or its existence cannot be checked, the guard refuses.
+
+   `--allow-beside-e1` bypasses both checks. The start record keeps the E1 pids found and the receipt's status, and the flag is a departure needing the owner's explicit OK (section 7, departure 11).
 1. **Preflight.**
    - `protocol.md` and `MANIFEST.sha256` are committed and unmodified.
    - Every manifest entry matches (`scripts/preflight.py`): this folder's scripts and tests (including `tests/probe_predict.py`); the four frozen scripts and the tool's two test fixtures; split.json; the suspect receipt; Python and numpy versions.
@@ -371,7 +382,7 @@ The binding predictions are the ones the driver records from the real present ti
 ### 5.1 Halts before any tool run
 
 Any refusal in steps 0–5 of section 3.1 ends the run with no verdict and no tool output. The causes are:
-- E1 running (without `--allow-beside-e1`);
+- E1 not finished, without `--allow-beside-e1`: an E1 process running, E1's completion receipt absent, or either check impossible;
 - a hash, size, blob or registration mismatch (the corpus tag is descriptive and never halts);
 - a salvage failure;
 - a group, candidate, label or dropped-counter count that differs from split.json.
@@ -495,13 +506,16 @@ For each wrong key, `addenda.md` reports:
 1. The run, the counter, the provenance (fill, opening, phrase, xorlink), the `suspect` flag, and which bytes differ: ks[0..10], the role-0 mask bytes, against ks[11..15], the role-1 bytes j = 0..4.
 2. **For a suspect group:** the role-0 gate evidence for both keys. That is the same exact TCX20-gate and HQ-gate check on the group's role-0 frames that produced `wrong_key_check.json`, run under the label key and under v1's key.
    - **The pinned check.** `examples/nov30/a3h/tcx20/scripts/wrong_key_check.py`, git blob `f57faccb4a01df563d31f88c3b03ce7a4d981d6a`. It was committed together with the receipt in `61704de`. The a3h README (`examples/nov30/a3h/tcx20/README.md:228`) runs the same blob from `work/a3h/tcx20/scripts/`.
-   - **What it imports.** The tracked `examples/nov30/a3h/tcx20/scripts/common.py` (blob `c8aa58ce9f21aff22581e52e66252b043d072a5f`), and two untracked inputs: the HQ gate module `work/handoff-check/synthetic/common.py`, and the HQ termination binary whose sha256 the receipt records (`hq_term_binary_sha256`, `1a7563c8…0864`).
-   - **How it is run.** The script scores label keys only, in a single `main()`. The diagnosis therefore runs a copy that substitutes v1's key for the group and leaves the gate code unchanged. The addendum gives that copy's diff against the pinned blob and the sha256 of the two untracked inputs, and checks the binary's sha256 against the receipt's. It also checks that the copy's label-key rows for the group equal the receipt's.
+   - **What it imports.** The tracked `examples/nov30/a3h/tcx20/scripts/common.py` (blob `c8aa58ce9f21aff22581e52e66252b043d072a5f`), and two untracked inputs:
+     - the HQ gate module `work/handoff-check/synthetic/common.py`, pinned here by its git blob `ee87767945e9dd1269d02d26fe43d239807e2c5c` (`git hash-object`, 2026-12-01);
+     - the HQ termination binary, whose sha256 the receipt records (`hq_term_binary_sha256`, `1a7563c8…0864`).
+   - **How it is run.** The script scores label keys only, in a single `main()`. The diagnosis therefore runs a copy that substitutes v1's key for the group and leaves the gate code unchanged. The addendum gives that copy's diff against the pinned blob.
+   - **Unchanged inputs.** The addendum must show both untracked inputs unchanged: the module's `git hash-object` equal to the pin above, and the binary's sha256 equal to the receipt's. If either differs, the addendum says so, and every classification it makes is `unresolved`. It also checks that the copy's label-key rows for the group equal the receipt's.
    - **What it reads.** A DEV capture, the TCX20 probe and the HQ gate in `work/`, nothing beyond what the receipt used.
 3. **A classification**, with the evidence table:
    - `label_error_likely`: v1's key passes the gates on frames where the label key fails, and fails on none where the label key passes;
    - `tool_error_likely`: the reverse;
-   - `unresolved`: anything else, including groups with no gate-eligible frame.
+   - `unresolved`: anything else, including groups with no gate-eligible frame and any diagnosis whose untracked inputs differ from their pins.
 
    For a non-suspect group, step 2 is run as well, and the classification is reported the same way.
 4. The summary's `wrong_keys_on_suspect_groups` and `wrong_key_count`.
@@ -513,7 +527,7 @@ The STOP and its consequences stand whatever the classification. A `label_error_
 `results/b0_summary.json` and the printed table report all of the following. The raw per-run records are in `results/b0_records.jsonl`, and the tool outputs in `results/runs/<id>/`.
 
 **Inputs and starts** (from `results/b0_run.json`):
-- every start and resume (`starts`), with the E1 check, the preflight, kept and dropped records, removed folders and the determinism check;
+- every start and resume (`starts`), with the E1 check (E1 pids and the completion receipt's status), the preflight, kept and dropped records, removed folders and the determinism check;
 - halts (`halts`: kind, time and reason; a streak halt adds the counted runs and their inputs, a disk halt the next run);
 - per capture:
   - salvage report counts and array-content hashes;
@@ -586,13 +600,13 @@ The STOP and its consequences stand whatever the classification. A `label_error_
 8. **Salvage uses `--transport-only --save-packets`.** These are the benchmark's own settings, needed to rebuild the benchmark's group and label set. The memo names no flags.
 9. **Labels are rebuilt from the key files.** split.json's `labelled` set is rebuilt from the registered key files, its dropped counters and the salvaged packets, with exact count checks. The benchmark's `work/benchmark/real/*.npz` files are not rebuilt in this checkout and are not used.
 10. **Added: resume, retry and environment halts** (sections 3.4 and 3.5), because the container restarts.
-11. **Scheduling.** B0 runs after E1 finishes, so the memo's cap of 3 concurrent workers holds. A start with `--allow-beside-e1` would add a fourth worker beside E1's three. **That is a departure needing the owner's explicit OK**, and the summarizer lists any such start under `departures_needing_owner_ok`. None is planned.
+11. **Scheduling.** B0 runs after E1 finishes, so the memo's cap of 3 concurrent workers holds. A start with `--allow-beside-e1` bypasses both E1 checks, so it could add a fourth worker beside E1's three or start before E1 has finished. **That is a departure needing the owner's explicit OK**, and the summarizer lists any such start under `departures_needing_owner_ok`. None is planned.
 
 ## 8. Code checks before registration
 
 Every check ran on synthetic data or on code only, with `nice -n 19` and one process at a time while E1 ran. No DEV capture, key or corpus file was opened, stat'd or hashed.
 
-- **The test suite: 50 tests, all passing, in about 25 s** (rerun after the round-2 changes, 2026-12-01; receipt in `results/codecheck_postreview.json`).
+- **The test suite: 55 tests, all passing, in about 25 s** (rerun after the round-3 changes, 2026-12-01; receipt in `results/codecheck_postreview.json`).
   ```
   TMPDIR=<scratch> PYTHONDONTWRITEBYTECODE=1 nice -n 19 python3 -m unittest examples/dec01/b0-carousel/tests/test_b0.py
   ```
@@ -613,15 +627,17 @@ Every check ran on synthetic data or on code only, with `nice -n 19` and one pro
   - **Scoring, sides, held-out subset, cell classes, the session-M signature and the planted-control helper.**
   - **Frozen code.** The four scripts equal their commits' blobs.
   - **E1 guard.**
-    - With the process lookup replaced: a running E1 refuses the registered run, and so does an unreadable `/proc`. `--allow-beside-e1` passes that check only, and it is recorded.
-    - The argv rule counts `python3 …/e1_adapter.py …` and rejects shells, wait loops, `pgrep`, `grep` and other python commands that mention `e1_adapter`.
+    - **Both lookups replaced.** The registered run is refused while E1 runs, when `/proc` cannot be read or does not list this process, when E1's completion receipt is absent, and when its existence cannot be checked. When there are two reasons, both are given. `--allow-beside-e1` passes that check only, whatever the lookups return. It is recorded with the pids and the receipt's status, and the summarizer lists it.
+    - **The argv rule.** It counts `python3 …/e1_adapter.py …`. It rejects shells, wait loops, `pgrep`, `grep`, `python3-config`, `e1_adapter.py.bak` and other python commands that mention `e1_adapter`.
+    - **Synthetic process tables.** A table that cannot be listed, or that does not list this process (another PID namespace), gives "cannot check" (refuse). In a table that lists it, only python E1 processes count, and never this process. A shell naming `e1_adapter.py` and a python process running `e1_summarize.py` do not count.
+    - **Synthetic receipt paths.** Only an existing regular file counts. An absent path, a directory or a path below a file does not. A stat error gives "cannot check" (refuse). No test stats or opens E1's real receipt.
     - The real lookup counts a short-lived stand-in (a python process running a temporary `e1_adapter.py`). It never counts this process, nor an ancestor that is itself a python process running a temporary `e1_adapter.py`.
     - `--resume` without `--registered` is refused.
   - **Plan mode.** It gives 138 runs, by arm, in execution order, with the salvage flags.
   - **Corpus pins.** They equal HEAD's tree entries (a metadata read only), and the file names carry the expected tags.
   - **Argument plumbing.** Every flag the driver passes, and every forbidden flag, exists in the frozen tool's `--help`. Salvage's `--help` lists `--transport-only` and `--save-packets`.
   - **`holdout_half` equals the tool's `holdout_split`.**
-  - **Refusal path.** The registered run is refused before any data is read while E1 runs or protocol.md is not committed.
+  - **Refusal path.** With the E1 lookups replaced, the registered run is refused before any data is read when E1's receipt is absent, and, with E1 finished, when protocol.md is not committed.
   - **End to end on synthetic data.** The whole driver runs on synthetic dumps made from the frozen tool's synthetic Carousel fixture:
     - the corpus is committed to a throwaway git repository, so the blob check runs for real;
     - salvage and the tool run as subprocesses;
@@ -638,6 +654,11 @@ Every check ran on synthetic data or on code only, with `nice -n 19` and one pro
     - **One input.** R1, R1b and R2 of capture A, R1 of capture B, and E, M, SE and SM of one cell fail. There is no halt. All 26 runs are recorded, and each failure has two attempts and kind `exit`. The summary is FAIL_REPRO ("R1/R1b failed twice"), with that cell and its split row NOT_EVALUABLE.
     - **Distinct inputs.** N, S-pre and one E run of capture A fail in a row. The driver halts after the ninth record and records the three runs and their inputs. A resume with the failures unchanged drops the three and reruns them; they fail again and do not count. It halts again only on three new distinct inputs (the same three runs of capture B). The next resume completes all 26 runs, with 2 halts and 3 starts. The summary is PASS / REPRODUCED_I1, with those cells and the split rows NOT_EVALUABLE and N-A reported as failed.
     - **Disk.** Free disk reported as 1 byte before the sixth run halts the driver before that run, with 5 records. The resume keeps the 5, repeats run 5 identically and completes with keys and inputs identical to the uninterrupted run.
+    - **A not-built record inside a streak, and the streak a resume rebuilds.** N and S-pre of capture A fail, and the four runs of one cell are recorded as not built. Free disk then halts the driver before the next run. The resume keeps all 12 records, because the failures are not trailing, and rebuilds a streak of two. The next failure, on a distinct input (E of another cell), halts at once, naming the three runs.
+  - **The streak rule on fabricated records (`next_streak`).**
+    - A not-built record neither counts nor ends a streak; a completed run ends it.
+    - A failure that shares an input with a counted run is not counted: the cell or arm input (R1, R1b and R2 count once), the data-unit path, or its array content under another group.
+    - An input named in an earlier halt never counts again, also when another run has the same content.
   - **Resume.**
     - After a partly written record line, the resume keeps 9 records, deletes the partial run folder and repeats run 9 identically. It completes all 26 runs with keys and inputs identical to the uninterrupted run, and the summary is PASS with 2 starts.
     - Without `work/` and after a trailing failed record, the resume re-salvages to identical content, drops the failed record, reruns it and completes identically.
@@ -646,8 +667,8 @@ Every check ran on synthetic data or on code only, with `nice -n 19` and one pro
     - It reaches every overall, edit, signature and split branch. There is no rescue by capture order.
     - `REPRODUCED_I2_ONLY` is FAIL_REPRO. Failed-twice runs count per arm as in section 5.2.
     - HANDLED cells below 0.75 are not beyond design. The diagnosis fields, the departures list and the HALT outcome are reported.
-- **Construction check on the reviewer's synthetic carousels** (`tests/probe_predict.py construction`, seconds; rerun in round 2 with the final code; receipt in `results/codecheck_postreview.json`). At 4.2, 2.9 and 2.1 passes, all 72 cells (3 f × 2 op × 4 k × 3 captures) pass with the right P0. P0 ± 7 and 2·P0 fail at every pass count. The worst sub-multiple ratio with the right P0 is 0.05; with P0 doubled it is at least 0.34.
-- **Prediction against the frozen tool** (`tests/probe_predict.py tool <scratch dir>`: synthetic, 21 cells, 42 tool runs, 3–8 s per cell, about 2 min of tool time beside E1; receipt in `results/codecheck_postreview.json`; rerun in round 2 against the final `b0lib.py`, whose only change is a comment, with every result identical apart from run times). See section 4.6: 13 definite predictions agree, 8 are UNCERTAIN, and no run made a wrong key. In the decisive cells at 4.2 passes the tool's control ratio was 1.5–2.0 where the prediction was 1.46–1.58, all unconfirmed with the signature. For k = 5 the observed pre ratio was 0.36–0.37 against a mechanical 0.45–0.46.
+- **Construction check on the reviewer's synthetic carousels** (`tests/probe_predict.py construction`, seconds; rerun in round 3 with the final code; receipt in `results/codecheck_postreview.json`). At 4.2, 2.9 and 2.1 passes, all 72 cells (3 f × 2 op × 4 k × 3 captures) pass with the right P0. P0 ± 7 and 2·P0 fail at every pass count. The worst sub-multiple ratio with the right P0 is 0.05; with P0 doubled it is at least 0.34.
+- **Prediction against the frozen tool** (`tests/probe_predict.py tool <scratch dir>`: synthetic, 21 cells, 42 tool runs, 3–8 s per cell, about 2 min of tool time beside E1; receipt in `results/codecheck_postreview.json`; rerun in round 2 against the final `b0lib.py`, whose only change is a comment, with every result identical apart from run times; `b0lib.py` and `tests/probe_predict.py` are unchanged since). See section 4.6: 13 definite predictions agree, 8 are UNCERTAIN, and no run made a wrong key. In the decisive cells at 4.2 passes the tool's control ratio was 1.5–2.0 where the prediction was 1.46–1.58, all unconfirmed with the signature. For k = 5 the observed pre ratio was 0.36–0.37 against a mechanical 0.45–0.46.
 - **Earlier receipts, still valid:**
   - One frozen-tool run on a DEV-sized synthetic carousel (1,459 groups, period 1,018, a corpus of 12,951 eight-unit phrases) took 25 s and recovered 913 keys, 0 wrong.
   - On it, del k = 3 at f = 0.5 confirmed nothing, with 0 keys and the session-M signature (the +3 control, P0, had 75 against 106). ins k = 5 at f = 0.25 confirmed 1,023 and was HANDLED. Both match the mechanical prediction.
@@ -674,11 +695,18 @@ Every check ran on synthetic data or on code only, with `nice -n 19` and one pro
    python3 examples/dec01/b0-carousel/scripts/preflight.py --write
    ```
    Then commit `protocol.md`, `MANIFEST.sha256`, `scripts/`, `tests/`, `.gitignore` and `results/codecheck_postreview.json` (the code-check receipt of section 8) together. Until that commit this protocol is a draft. The committed receipt does not block a fresh start: the driver refuses a fresh start only if `results/b0_records.jsonl`, `b0_run.json`, `b0_plan.json`, `results/runs/` or `work/run/` exists.
-2. **Run, after E1 has finished.** The driver refuses while a python process whose argv names `e1_adapter.py` is running. This process and its ancestors are never counted, so the start command may sit in a shell line or wait loop that mentions `e1_adapter`:
-   ```
-   PYTHONDONTWRITEBYTECODE=1 nice -n 10 python3 examples/dec01/b0-carousel/scripts/run_b0.py --registered
-   ```
-   It uses one process and one tool subprocess at a time. `--allow-beside-e1` is not to be used without the owner's explicit OK (section 7, departure 11).
+2. **Run, after E1 has finished.** The driver refuses unless E1 has finished: no python process whose argv names `e1_adapter.py` is running, and E1's completion receipt `examples/dec01/a3t-v2-e1/results/dev_summary.json` exists. This process and its ancestors are never counted, so a start command placed after a wait loop is not blocked by the loop's own command line. To wait:
+   - Find E1's driver pid once. It is the python process running `e1_adapter.py` whose parent is not itself such a process. `pgrep -a -f '[e]1_adapter.py'` lists E1's launcher shell, driver and workers.
+   - Wait on that pid, then check the receipt, then start:
+     ```
+     while kill -0 PID; do sleep 60; done
+     test -f examples/dec01/a3t-v2-e1/results/dev_summary.json && \
+       PYTHONDONTWRITEBYTECODE=1 nice -n 10 python3 examples/dec01/b0-carousel/scripts/run_b0.py --registered
+     ```
+     If E1 exited without its receipt (killed, for example by a container restart), it has not finished: resume E1, wait again, and start B0 only once the receipt exists. The driver refuses meanwhile.
+   - **Do not wait with a `pgrep -f e1_adapter` loop.** Run as `sh -c '…'` or from a script, as in `while pgrep -f e1_adapter.py; do sleep 60; done; python3 …/run_b0.py …`, the loop's own shell has `e1_adapter` in its command line. `pgrep -f` then matches the loop itself, and the loop never exits. That fails safe, since B0 never starts, but it stalls. A pgrep pattern must not match itself, for example `pgrep -f '[e]1_adapter.py'`.
+
+   It uses one process and one tool subprocess at a time. `--allow-beside-e1` is not to be used without the owner's explicit OK (section 7, departure 11). **Do not resume E1 while a registered B0 run is in progress**: that would put E1's 3 workers beside B0. If E1 must be resumed, let B0 finish or halt first.
 3. **After an interruption** (container restart, environment halt), check the cause, note it in `addenda.md` if it was not a plain restart, and resume:
    ```
    PYTHONDONTWRITEBYTECODE=1 nice -n 10 python3 examples/dec01/b0-carousel/scripts/run_b0.py --registered --resume
@@ -740,22 +768,36 @@ Synthetic checks ran in the scratchpad, one process at a time at `nice -n 19`. N
 
 `pair_crcfix2.py` and `pair_text_lm.py` were not reopened: section 2.2 cites the round-2 check's line numbers. The new E1-lookup test starts two short-lived python processes that run a temporary file named `e1_adapter.py` from the scratch folder, for a second or two. Another track's E1 gate that runs at that moment would see it and refuse, which is the safe direction.
 
-**Disclosures:**
-- **File names printed (first round).** `git show --stat 2fe3e43`, run to find the corpus files' provenance, printed the names (not the contents) of every file that commit added, including sealed TEST items and text files and the March transfer dumps. `test_recover_carousel_keys.py` lines 500–640, read for the corpus test, also list sealed file names in its exclusion test.
-- **File names printed (fix round).** Reading `test_recover_carousel_keys.py` lines 550–565 printed the test's assertion set of excluded names, which includes one sealed TEST items file name (nov25-2242) and two `titles_*` names. These were names only, and the name is not repeated here.
-- **The killed attempt's draft** pinned sha256 values for the two corpus files without recording where they came from. They were removed and replaced by blob pins. Whether that attempt hashed the corpus files is not known; they are neither capture nor key files.
-- **One hash line printed (first round).** A search for "623" over `docs/` and the top level of `scripts/` printed one line of `scripts/run_sealed_test.py`: a sha256 value from its file list. The script was not run.
-- **Names printed (round 2, this fix round).**
-  - Lines 220–240 of the a3h tcx20 README include its "Sealed data" line, which names the four sealed TEST capture ids (ids only, no file names). The same ids appear in section 2.2.
-  - `wrong_key_check.json`'s `captures` block printed the two DEV capture ids with group counts.
-  - The non-recursive listing of `examples/nov30/a3h/` printed sub-folder names only.
-- **Names printed (round 2, the independent check, as it reported).** While checking the provenance citations, the checker printed code lines of `contrib/kcbsdrm/scripts/pair_segments.py`, `pair_crcfix2.py`, `pair_records.py` and `pair_text_lm.py`, screened for sealed capture ids. `pair_text_lm.py:110` names a March 3205 transfer-period dump. The checker saw the name only and did not open, list or hash the file; the name is not repeated here. It printed `test_recover_carousel_keys.py` lines 554–558 and 561–563 only, skipping lines 559–560, which hold sealed-like names.
-- **Nothing printed or hashed:** no DEV capture, DEV key file, TEST, transfer or session-M/E file was opened, listed or hashed. No glob or walk ran under `contrib/` or `examples/`.
+**Round-3 fix round (this round; read by explicit path):**
+- this folder (plain non-recursive `ls -a` of it, `scripts/`, `tests/` and `results/`), and the round-3 point list in the session scratchpad;
+- `docs/handoff-2026-12-01.md`: its headings, and lines 44–86 (the data-hygiene disclosures), to cite item numbers;
+- `examples/dec01/a3s-fill/scripts/run_fill.py`: lines 1–20 and 128–225 (its E1 gate), and grep lines for `e1`, `E1`, `proc` and `python`;
+- git metadata only: `git hash-object` and `git ls-files` for the untracked `work/handoff-check/synthetic/common.py`, `git log --oneline` (the last 8 commits, and those touching this folder's files, by explicit path), `git diff --stat HEAD` on this folder's files by explicit path, and `git show --stat` of `8a1b998` and `d500140` restricted to the handoff's path.
 
-**For the project's pending hygiene record** (memo section 3 step 0; the record is kept with the handoff's data-hygiene disclosures). This folder cannot write there, so the operator copies these three items in. They are still pending with the operator:
-1. Files were written outside any track folder around the killed B0 attempt: `scripts/__pycache__/recover_carousel_keys.cpython-313.pyc` (01:57 UTC) and the `.pyc` files of `test_recover_carousel_keys` / `test_text_records` (about 02:00 UTC). They are gitignored. Which session wrote them is not established, and they are not to be deleted until that is checked.
-2. A design-phase `git show --stat 2fe3e43` printed the names of sealed TEST and transfer files (names only).
-3. In round 2, the independent check of B0 printed `contrib/kcbsdrm/scripts/pair_text_lm.py:110`, which names a March transfer-period dump (name only; the file was not opened, listed or hashed).
+No `git status` and no glob ran. `pair_crcfix2.py`, `pair_text_lm.py`, the a3h README and `wrong_key_check.json` were not reopened. The new tests write synthetic process tables and receipt files under the scratch `TMPDIR` only. No test stats or opens E1's real completion receipt. The real process lookup reads `/proc`, as in round 2.
+
+**Disclosures:**
+- **File names printed (first round).** `git show --stat 2fe3e43`, run to find the corpus files' provenance, printed the names (not the contents) of every file that commit added, including sealed TEST items and text files and the March transfer dumps. `test_recover_carousel_keys.py` lines 500–640, read for the corpus test, also list sealed file names in its exclusion test. Both are recorded as handoff item 6.
+- **File names printed (fix round).** Reading `test_recover_carousel_keys.py` lines 550–565 printed the test's assertion set of excluded names, which includes one sealed TEST items file name (nov25-2242) and two `titles_*` names. These were names only, and the name is not repeated here. Recorded as handoff item 6.
+- **DEV file hashes printed (fix round).** The `inputs_sha256` block of `wrong_key_check.json`, already pinned in `b0lib.py`. Recorded as handoff item 9.
+- **The killed attempt's draft** pinned sha256 values for the two corpus files without recording where they came from. They were removed and replaced by blob pins. Whether that attempt hashed the corpus files is not known; they are neither capture nor key files.
+- **One hash line printed (first round).** A search for "623" over `docs/` and the top level of `scripts/` printed one line of `scripts/run_sealed_test.py`: a sha256 value from its file list. The script was not run. Recorded as handoff item 7.
+- **Names printed (round 2, the fix round).**
+  - Lines 220–240 of the a3h tcx20 README include its "Sealed data" line, which names the four sealed TEST capture ids (ids only, no file names). The same ids appear in section 2.2. Recorded as handoff item 11.
+  - `wrong_key_check.json`'s `captures` block printed the two DEV capture ids with group counts. Recorded as handoff item 11.
+  - The non-recursive listing of `examples/nov30/a3h/` printed sub-folder names only.
+- **Names printed (round 2, the independent check, as it reported).** While checking the provenance citations, the checker printed code lines of `contrib/kcbsdrm/scripts/pair_segments.py`, `pair_crcfix2.py`, `pair_records.py` and `pair_text_lm.py`, screened for sealed capture ids. `pair_text_lm.py:110` names a March 3205 transfer-period dump. The checker saw the name only and did not open, list or hash the file; the name is not repeated here. It printed `test_recover_carousel_keys.py` lines 554–558 and 561–563 only, skipping lines 559–560, which hold sealed-like names. Recorded as handoff item 6.
+- **One-level globs (round 2, the independent check).** `sha256sum scripts/*.py tests/*.py` inside this folder, expanding only to this track's own files. Recorded as handoff item 10.
+- **Process table and the E1 receipt.** The E1 guard reads `/proc/<pid>/cmdline` and `stat` of every process, as `pgrep -f` does. Its tests do the same and start short-lived stand-in processes. The round-1 fix round's `pgrep -f e1_adapter` printed process ids only. From round 3 the registered driver also stats E1's completion receipt, for existence only. Handoff item 13 records this for a3s-fill's gate, which does the same.
+- **Files written outside any track folder** around the killed B0 attempt: `scripts/__pycache__/recover_carousel_keys.cpython-313.pyc` (01:57 UTC) and the `.pyc` files of `test_recover_carousel_keys` / `test_text_records` (about 02:00 UTC). They are gitignored. Which session wrote them is not established, and they are not to be deleted until that is checked. Recorded as handoff item 8.
+- **Nothing printed or hashed:** no DEV capture, DEV key file, TEST, transfer or session-M/E file was opened, listed or hashed. No glob or walk ran under `contrib/` or `examples/` in any B0 fixer round. The round-2 checker's one-level glob expanded only inside this folder (item 10).
+
+**Where these are recorded.** The session hygiene record is `docs/handoff-2026-12-01.md`, section "Data-hygiene disclosures", which the operator maintains. This folder cannot write there. The three items earlier listed here as pending with the operator are recorded there: the `.pyc` files as item 8, and the `git show --stat 2fe3e43` names and the round-2 checker's print of `pair_text_lm.py:110` as item 6 (copied in `8a1b998`). Items 10–13, from the second fix round, were added in `d500140`. The disclosures above give each one's item number; none is pending with the operator any more.
+
+**New in round 3, for the operator to add to that record** (names only):
+1. Reading the handoff's lines 44–86 printed its item 4 text. That text names the derived seed-scan receipt holding a key inside the TEST counter window, and gives that key's counter, with no key value. The receipt was not opened, listed or stat-ed. This is the same kind of print as item 12.
+2. A grep for `e1` and `E1` over this folder's scripts matched seven lines of `scripts/b0lib.py` and printed them, because the hex values on them contain "e1". They hold the 6140 dump's sha256, its key file's sha256 and npz content hash, and blob or sha256 pins of frozen scripts and of the 6140 corpus file. These DEV hashes are the ones already pinned in `b0lib.py` (as item 9).
+3. Reading this folder's `protocol.md` printed its own text, as every earlier round's reading did. That text includes the DEV capture and key file names of section 2.1 and the four TEST capture ids of section 2.2's excluded list. These were names and ids only, and the files were not opened.
 
 ## 12. Changes after review
 
@@ -770,13 +812,13 @@ The review (`design_review.json`) reported no blocker, 7 should-fix findings and
 | 3 | The 40–75 min run is not resumable despite container restarts (should-fix) | Resume added on E1's pattern (section 3.5, `--resume`): it verifies inputs, salvage content, labels, predictions and records against the first start; keeps valid records; deletes a partial run folder; repeats the last completed run as a determinism check; continues in plan order. Every start is logged, records are fsynced, and receipts are written atomically. The INCOMPLETE row now says resume first. Two end-to-end resume tests. |
 | 4 | PASS was read as certifying the seeded path that sessions M and E used (should-fix) | "Strictest form" dropped. Sections 1, 5.2, 5.5 and 7 (departure 1) and the summarizer's consequence text state that B0 certifies the seedless path only and that the session-M run's own held-out-seed check covers the seeded path. The signature rows note that session M was seeded. Per the operator, there is no seeded arm; it is recorded as a possible future extension that needs the owner's OK. |
 | 5 | A fourth worker beside E1 breaks the memo's 3-worker cap and is not listed (should-fix) | Per the operator, B0 is scheduled after E1 (Status, section 10). The driver refuses while an E1 process runs (round 2 narrowed the lookup to python processes running `e1_adapter.py`, ancestors excluded; section 12.2), unless `--allow-beside-e1` is given. The flag is recorded in `b0_run.json`, listed by the summarizer under `departures_needing_owner_ok`, and is section 7's departure 11. Tests cover it. |
-| 6 | The corpus provenance argument omits the LM-key, LM-corpus and seed inputs of the pair pipeline (should-fix) | Section 2.2 now lists `KCBS_SC_LMKEYS` (default `sidechannel_text_2026-11-25.txt`), `KCBS_SC_CORPUS` and `KCBS_SC_SEEDS`, says the environment used is unrecorded, argues that `ok` rows are CRC-verified DEV plaintext so no TEST or transfer text can enter whatever helped recover them, and notes that the two files are the deployed corpus of sessions M and E. |
+| 6 | The corpus provenance argument omits the LM-key, LM-corpus and seed inputs of the pair pipeline (should-fix) | Section 2.2 now lists `KCBS_SC_LMKEYS` (default `sidechannel_text_2026-11-25.txt`), `KCBS_SC_CORPUS` and `KCBS_SC_SEEDS`, says the environment used is unrecorded, argues that `ok` rows are CRC-verified DEV plaintext so no TEST or transfer text can enter whatever helped recover them (qualified in rounds 2 and 3: up to CRC-16 collisions that also pass the structure and text checks; sections 12.2 and 12.3), and notes that the two files are the deployed corpus of sessions M and E. |
 | 7 | A PASS through I2 alone would certify a configuration that matches neither the receipt's procedure nor session M (should-fix) | I1 is binding, with the tool's test at `test_recover_carousel_keys.py:554-562` cited as its evidence. Only-I2 reproduction is the distinct status `REPRODUCED_I2_ONLY`, a FAIL_REPRO with its own stated consequence (sections 2.2, 5.2 and 5.5). Summarizer and tests changed. |
 | 8 | The corpus tag check repeats the blob pin and could halt on correct content (nit) | The tag is recorded descriptively (`tag_matches_name`) and never halts (sections 2.2 and 5.1). |
 | 9 | The receipt's label set is unnamed; a higher count with 0 wrong also gives FAIL_REPRO without a diagnosis path (nit) | Registered beforehand: a held-out half of size 553/294 confirms L, and a mismatch is a label-set difference. R runs are also scored against the candidate set, with its own half. The summary carries registered diagnosis fields for a FAIL_REPRO (section 5.2). |
 | 10 | A disagreement on a suspect label stops track B with no stated diagnosis (nit) | STOP kept as the memo requires. Section 5.7 registers the diagnosis: bytes differing, role-0 TCX20 and HQ gate evidence for both keys, a classification, and how it is reported. It never reverses the STOP. The summary counts wrong keys on suspect groups. |
 | 11 | Planted edits are easier on recall than real edits (nit) | Section 4.2 lists correct fill proposals from inserted fill, old text covered by the I1 corpus, and labelled-only groups, and what that means for reading HANDLED against FAILED cells. |
-| 12 | Two items belong in the project's pending hygiene record (nit) | Section 11 states both for the operator to copy into the pending hygiene record, which this folder cannot write. The `.pyc` files are left alone. |
+| 12 | Two items belong in the project's pending hygiene record (nit) | Section 11 states both for the operator to copy into the pending hygiene record, which this folder cannot write. The `.pyc` files are left alone. (Copied since: handoff items 6 and 8; section 12.3.) |
 | 13 | "Fix the environment only" assumes every failure is environmental (nit) | A failed tool run is retried once at once. A run that fails twice is recorded as failed reproducibly and counts per arm (R1/R1b: FAIL_REPRO; E/M: the cell is NOT_EVALUABLE with the reason; R2, N, S: reported), plus an addendum (sections 3.4 and 5.2). Three consecutive such runs, or low disk, halted the run for a resume. Round 2 changed the streak rule to count only distinct inputs (section 12.2). |
 
 Not changed: the reproduction targets, the label rebuild, the 48-cell design, the 0.5 class ratio, the evaluability floor and arm S. The thresholds named above were set on code and synthetic data only, before any DEV run.
@@ -790,10 +832,10 @@ An independent checker reran the code checks (46/46 tests, the plan, the probe c
 | A deterministic failure on three adjacent runs halts the run, and a resume drops and reruns them, so it halts again. B0 can then end only INCOMPLETE, and the registered FAIL_REPRO / NOT_EVALUABLE outcomes become unreachable, e.g. when R1, R1b and R2 of 3205 all fail (should-fix; also round-1 finding 13, partly) | Option (b). The failure streak counts only runs with pairwise distinct inputs (data-unit file and cell or arm input; `run_b0.input_identity`, `same_input`, `next_streak`). A failure on an input already counted is recorded and the driver goes on, so a deterministic failure on one input reaches its registered outcome. Inputs named in an earlier halt never count again. A resume rebuilds the streak from the kept records. A resume therefore cannot halt again on the same input, and there are at most 18 streak halts. The disk halt is kept. A streak halt records `streak_inputs`. Sections 3.4, 3.5 step 3, 5.2 and 10 step 3. Three new tests run through `execute`: one-input failures (no halt, FAIL_REPRO, cell NOT_EVALUABLE); distinct-input failures (halt; a resume with the failures unchanged halts only on new inputs; the next completes, PASS); and the disk halt and its resume (section 8). |
 | The short-side wording in section 7 (departure 5) and section 8 is wrong for a short post side (nit) | Departure 5 now says that a short pre side is absorbed (HANDLED) and a short post side is FAILED with the signature or ONE_SIDED, with the mechanism and the synthetic observations, and that neither binds because the ceiling argument needs two passes on each side. The section 8 test line says the same. `test_short_sides` asserts both. |
 | The provenance list omits the March-trained audio check, and "never what an accepted record says" ignores CRC-16 collisions (nit) | Section 2.2 lists the audio model `pair_crcfix2.py:24` weights and `pair_text_lm.py:109-111` (`AudioCheck`) trains on a March dump: an input that may have affected which DEV records were recovered, not their content. The claim now reads "up to CRC-16 collisions that also pass the structure and text checks", citing the collision the project found in a DEV key. The excluded-sources line for the March captures says the same. The conclusion is unchanged. |
-| The E1 lookup counts an ancestor shell whose command line mentions `e1_adapter`. This fails safe, as a refusal (nit) | `e1_processes` counts only python processes whose argv names `e1_adapter.py` (`is_e1_argv`), and skips this process and its ancestors (`ancestors`, walking `/proc/<pid>/stat`), as a3s-fill does. An unreadable `/proc` refuses. Sections 1 (Scheduling), 3.1 step 0 and 10 step 2. Tests: the argv rule, and real lookups on short-lived stand-in processes (a sibling counted, an ancestor not). |
+| The E1 lookup counts an ancestor shell whose command line mentions `e1_adapter`. This fails safe, as a refusal (nit) | `e1_processes` counts only python processes whose argv names `e1_adapter.py` (`is_e1_argv`), and skips this process and its ancestors (`ancestors`, walking `/proc/<pid>/stat`), as a3s-fill does. An unreadable `/proc` refuses. (Round 3 added a3s-fill's own-pid check, its python rule and the completion-receipt check; section 12.3.) Sections 1 (Scheduling), 3.1 step 0 and 10 step 2. Tests: the argv rule, and real lookups on short-lived stand-in processes (a sibling counted, an ancestor not). |
 | The registration commit list omits `results/codecheck_postreview.json` (nit) | Added to the Status line and section 10 step 1, which also notes that the committed receipt does not block a fresh start. |
 | Mid-run commits of the records alone do not survive a lost container, because a resume needs `runs/<id>/` (nit) | Section 10 step 3 now commits `results/` during the run: records, receipts, `runs/`, `logs/` and `resume/`. Sizes were measured: 6.4 KB per synthetic run folder, 11–16 KB at DEV size, and logs under 1 KB (section 8), a few MB in all. It also says that without `runs/` a fresh-clone resume reruns everything. |
-| Round-1 finding 12: the hygiene items are still pending with the operator (partly) | Unchanged: the operator copies them. Section 11 now holds three items, the third being the round-2 checker's print of a line naming a March dump, plus this round's reads and disclosures. |
+| Round-1 finding 12: the hygiene items are still pending with the operator (partly) | Unchanged: the operator copies them. Section 11 now holds three items, the third being the round-2 checker's print of a line naming a March dump, plus this round's reads and disclosures. (Since copied into the handoff; section 11 cites the item numbers; section 12.3.) |
 | Fixer's remaining issue: section 5.7's wrong-key diagnosis does not pin its script (operator decision) | Section 5.7 pins `examples/nov30/a3h/tcx20/scripts/wrong_key_check.py` (blob `f57faccb…`, committed with the receipt in `61704de`) and its tracked `common.py` (blob `c8aa58ce…`). It names the two untracked inputs (the HQ gate module and the HQ termination binary, whose sha256 the receipt records), and says how a v1-key copy is run and checked. |
 
 **Code checks rerun after these changes** (receipt `results/codecheck_postreview.json`, refreshed with the final file hashes):
@@ -803,3 +845,26 @@ An independent checker reran the code checks (46/46 tests, the plan, the probe c
 - `probe_predict.py tool`: identical apart from run times.
 
 Not changed in round 2: the questions, the inputs, the label rebuild, the 48-cell design, the predictions and their bounds, the class ratios, the decision rules and their consequences. No DEV data was read.
+
+### 12.3 Second independent check (round 3, before the freeze)
+
+The second checker reran the code checks (50/50 tests, the plan, the probe construction; all matching the round-2 receipt) and judged the draft ready to freeze, with no blocker or should-fix. It reported seven optional nits. The operator assigned all seven, and the hygiene transfer, to this round, and added one decision: the E1 guard also requires E1's completion receipt, as a3s-fill's gate does. These decisions are binding.
+
+| point (severity) | what changed |
+|---|---|
+| "No March text is in the two files" is not established, because the files were never opened. It also contradicts the collision caveat: `pair_crcfix2.py`'s LM trains on an environment-chosen list of earlier `*_crc.txt` files, which may hold March text, and non-`ok` rows are unknown (nit) | The sentence is gone. Section 2.2 now says a March-trained or March-text-trained model shaped which records were recovered. Accepted content is what the broadcast said, up to CRC-16 collisions that also pass the structure and text checks. TEST, transfer or March text can reach the tool only through such a collision, and rows without `ok` are never read and are unknown. The excluded-sources line says the same. |
+| Section 11's "still pending with the operator" is stale: the items are already in the handoff (nit; the operator's hygiene transfer) | Section 11 cites the handoff item numbers for every disclosure (items 6, 7, 8, 9, 10, 11 and 13) and the commits that copied them (`8a1b998`, `d500140`). This round's new prints are listed for the operator. |
+| `e1_processes` lacks a3s-fill's own-pid check, so a `/proc` of another PID namespace would let B0 start beside E1 (nit) | (a) `e1_processes` returns None (refuse) when the process table does not list this process. The python rule is a3s-fill's: argv[0] basename `python`, `python3` or `python3.N`. (b) Operator decision: the registered driver also requires E1's completion receipt `examples/dec01/a3t-v2-e1/results/dev_summary.json` to exist, checked for existence only and never opened or hashed. An absent receipt means E1 has not finished. `--allow-beside-e1` bypasses both, and the start record keeps the pids and the receipt's status. The summarizer lists the departure with the receipt's status. Run rule: do not resume E1 while a registered B0 run is in progress. Sections Scheduling, 3.1 step 0, 5.1, 6, 7 (departure 11) and 10 step 2. Tests: synthetic process tables and receipt paths, and the guard with both lookups replaced (section 8). |
+| A `pgrep -f e1_adapter` wait loop matches its own `sh -c` command line and never exits (nit) | Section 10 step 2 has the operator find E1's driver pid, wait with `while kill -0 PID; do sleep 60; done`, then check the receipt and start. It warns that a `pgrep -f e1_adapter` wait loop matches itself. |
+| Two registered branches of the streak rule have no test (nit) | Three unit tests of `next_streak` on fabricated records: a not-built record neither counts nor ends a streak; inputs shared by group, path or content count once; a halted input never counts again. One end-to-end test through `execute`: two failures, then the not-built runs of one cell, then a disk halt. The resume keeps the failures, rebuilds a streak of two, and halts on the next distinct failure (section 8). |
+| The untracked HQ gate module of section 5.7 is named but not pinned (nit) | Section 5.7 pins `work/handoff-check/synthetic/common.py` by its git blob `ee877679…2c5c`. The addendum must show it unchanged, and the binary's sha256 equal to the receipt's; otherwise its classifications are `unresolved`. |
+| The Status line names only two of the draft snapshots (nit) | It lists all unregistered draft snapshots (`0394a2a`, `0394c66`, `e1fb858`, `141b14e`) and says the registration is the commit that adds `MANIFEST.sha256`. |
+
+**Code checks rerun after these changes** (receipt `results/codecheck_postreview.json`, refreshed with the final file hashes):
+- the unit tests: 55/55;
+- `run_b0.py --plan`: 138 runs, frozen code and split.json OK;
+- `probe_predict.py construction`: identical to the round-2 receipt.
+
+`probe_predict.py tool` was not rerun. Its results depend only on `b0lib.py`, `tests/probe_predict.py` and the frozen tool, and none of them changed in round 3: the receipt shows their sha256 unchanged.
+
+Not changed in round 3: the questions, the inputs, the label rebuild, the 48-cell design, the predictions and their bounds, the class ratios, the decision rules and their consequences, `b0lib.py`, `preflight.py` and `tests/probe_predict.py`. Changed: this file, `scripts/run_b0.py` (the E1 guard), `scripts/summarize_b0.py` (one field in the departure list), `tests/test_b0.py` and the receipt. No DEV data was read.

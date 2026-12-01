@@ -6,7 +6,10 @@
         3. mutation tests: deliberately broken builders must be caught by the construction checks;
         4. decision-rule self-test on synthetic tables: every outcome branch of both decisions is reached, every
            headline flag fires, and summarize() itself gives INVALID on a C1 or a C4 failure and flags a dense-grid
-           outcome change (fully synthetic records and a synthetic A1 receipt);
+           outcome change (fully synthetic records and a synthetic A1 receipt); the wrong-mask (a3sr_) quantities
+           take values that the donor fill's values cannot give; registered_summary() on a temporary folder carries
+           the summarizer's gate receipts beside the driver's (from records, FAILED files and run-log start lines)
+           and every key protocol section 9 lists;
         5. the incomplete-run rule: FAILED records for 3 unfinished attempts, a stream hash mismatch and an error on
            the third attempt (dummy stand-in files in a temporary folder; no eval stream is opened), and the
            INVALID summary they give;
@@ -286,15 +289,25 @@ def check_decisions():
                 ok=bool(ok and cover and every_outcome_has_consequence and readings_ok))
 
 
+SYN_LSD_CAL = {0: 1.0, 2: 1.2, 5: 1.5, 10: 2.0, 25: 3.5, 50: 6.0, 60: 6.2, 65: 6.4, 70: 6.6, 75: 8.5}
+SYN_ESTOI = dict(fill0=0.40, ina_b1=0.41, j2hi=0.45, j2hi_inab1=0.46, j0hi_j2hi=0.50, j2=0.48, j0j2=0.55, j0to4=0.65,
+                 acelp_exact=0.77)
+# a3sr_<c> differs from a3s_<c> by class, in speech eSTOI and in lsd_lo, so that the wrong-mask quantities take
+# values the donor fill's values cannot give (offsets below 0.03, so no wrong-mask flag fires)
+SYN_SR_ESTOI_OFFSET = dict(fill0=-0.010, ina_b1=0.005, j2hi=-0.020, j2hi_inab1=0.015, j0hi_j2hi=-0.025, j2=0.020,
+                           j0j2=-0.005, j0to4=0.010)
+SYN_SR_LSD_DELTA = dict(fill0=0.05, ina_b1=0.10, j2hi=-0.05, j2hi_inab1=0.15, j0hi_j2hi=0.20, j2=-0.10, j0j2=0.25,
+                        j0to4=0.30)
+
+
 def synth_records():
     """Fully synthetic registered records for all nine sources (every plan row) and a synthetic A1 receipt that
     they reproduce exactly.  Calibration: linear on A1's grid, flatter at the dense points 60-70 (so the dense grid
     moves music equivalent erasure).  Music: r1_donor lsd_lo 6.6 (A1 grid 56.0, dense 70.0), r1_mode 6.4 (54.0,
     65.0): Dm 2.0 -> NO_SHIP_MUSIC on A1's grid, 5.0 -> SHIP on the dense grid.  Speech: r1_mode eSTOI 0.485;
-    Stage 1 classes below 0.60 except j0to4 -> DROP_J0TO4_ONLY."""
-    lsd_cal = {0: 1.0, 2: 1.2, 5: 1.5, 10: 2.0, 25: 3.5, 50: 6.0, 60: 6.2, 65: 6.4, 70: 6.6, 75: 8.5}
-    st_estoi = dict(fill0=0.40, ina_b1=0.41, j2hi=0.45, j2hi_inab1=0.46, j0hi_j2hi=0.50, j2=0.48, j0j2=0.55,
-                    j0to4=0.65, acelp_exact=0.77)
+    Stage 1 classes below 0.60 except j0to4 -> DROP_J0TO4_ONLY.  a3s_<c>: eSTOI SYN_ESTOI[c], lsd_lo 6.4 (as
+    r1_mode).  a3sr_<c>: eSTOI SYN_ESTOI[c] + SYN_SR_ESTOI_OFFSET[c], lsd_lo 6.4 + SYN_SR_LSD_DELTA[c]."""
+    lsd_cal, st_estoi = SYN_LSD_CAL, SYN_ESTOI
     recs = []
     for src in fl.SOURCES:
         speech = src.startswith(fl.SPEECH)
@@ -308,12 +321,14 @@ def synth_records():
                     m.update(estoi=0.95 - 0.008 * q, estoi_6s_median=0.95 - 0.008 * q)
             else:
                 lo = dict(r1_donor=6.6, r1_mode=6.4, conceal=6.3, r1_exact=6.0).get(s, 6.4)
+                if s.startswith('a3sr_'):
+                    lo += SYN_SR_LSD_DELTA[s.split('_', 1)[1]]
                 m = dict(esr_db=-10.0, segsnr=5.0, over_p95=1.0, over_max=2.0, lsd_lo=lo, lsd_hi=8.0)
                 if speech:
                     e = dict(r1_donor=0.49, r1_mode=0.485, conceal=0.32, r1_exact=0.60).get(s)
                     if e is None:
                         c = s.split('_', 1)[1]
-                        e = st_estoi[c] - (0.01 if s.startswith('a3sr_') else 0.0)
+                        e = st_estoi[c] + (SYN_SR_ESTOI_OFFSET[c] if s.startswith('a3sr_') else 0.0)
                     m.update(estoi=e, estoi_6s_median=e)
             rows.append(dict(source=src, strategy=s, draw=d, seconds=0.0, identical_to_ref=(s == 'erasure_0'), **m))
         recs.append(dict(source=src, rows=rows, construction_ok=True, leak_positive_control_ok=True,
@@ -325,14 +340,31 @@ def synth_records():
     return recs, receipt
 
 
-def check_summarize_synthetic():
-    """summarize() end to end on synthetic records: a valid baseline (with the dense-grid flag), a C1 failure and a
-    C4 failure (both must relabel both outcomes INVALID)."""
+WRONGMASK_MUTANTS = {   # summarize_fill source edits that take a wrong-mask (a3sr_) quantity from the donor fill (a3s_)
+    'estoi_median_from_donor': ("Er = {c: med([tab[s]['a3sr_' + c]['estoi']",
+                                "Er = {c: med([tab[s]['a3s_' + c]['estoi']"),
+    'gain_vs_r1_mode_from_donor': ("gain_r = {c: {s: tab[s]['a3sr_' + c]['estoi']",
+                                   "gain_r = {c: {s: tab[s]['a3s_' + c]['estoi']"),
+    'gain_over_fill0_from_donor': ("_wrongmask_rest={c: Er[c] - Er['fill0'] for c in Er}",
+                                   "_wrongmask_rest={c: E[c] - E['fill0'] for c in Er}"),
+    'music_delta_from_donor': ("c: med([fdiff(tab[s]['a3sr_' + c]['eq_erasure_lsd_lo']",
+                               "c: med([fdiff(tab[s]['a3s_' + c]['eq_erasure_lsd_lo']"),
+}
+
+
+def check_summarize_synthetic(S=None):
+    """summarize() end to end on synthetic records: a valid baseline (with the dense-grid flag and the wrong-mask
+    quantities at their expected values), a C1 failure and a C4 failure (both must relabel both outcomes INVALID).
+    S: a summarize_fill module (default: the real one).  With the real one, each of WRONGMASK_MUTANTS (a copy of
+    summarize_fill's source with one wrong-mask quantity taken from the donor fill, executed in memory) must fail."""
     import copy as _copy
+    import types
+    mutate = S is None
+    S = S or sf
     sp, mu = list(fl.SPEECH_SOURCES), list(fl.MUSIC_SOURCES)
     recs, receipt = synth_records()
     out = {}
-    base = sf.summarize(_copy.deepcopy(recs), 'REGISTERED', sp, mu, a1_receipt=receipt)
+    base = S.summarize(_copy.deepcopy(recs), 'REGISTERED', sp, mu, a1_receipt=receipt)
     f, st = base['part_i_mode_aware_fill'], base['part_ii_stage1']
     g0r = st['speech_estoi_median_gain_over_fill0_wrongmask_rest']
     mdr = st['music_eq_lsd_lo_delta_vs_r1_mode_wrongmask_rest']
@@ -341,11 +373,31 @@ def check_summarize_synthetic():
                            part_ii=st['outcome'], c1=base['controls']['C1_a1_reproduction']['max_abs_deviation'],
                            acelp_filled=f['music_role1_acelp_frames_filled'],
                            gain_over_fill0_wrongmask_rest=g0r, music_delta_wrongmask_rest=mdr)
-    # a3sr_ quantities (both fill kinds): synthetic a3sr_ eSTOI is a3s_ minus 0.01 and its music lsd_lo equals
-    # r1_mode's, so the gain over a3sr_fill0 equals the donor fill's gain and the music change is 0
-    sr_ok = (set(g0r) == set(fl.CLASSES) - {'acelp_exact'} and
-             all(abs(g0r[c] - st['speech_estoi_median_gain_over_fill0'][c]) < 1e-9 for c in g0r) and
-             set(mdr) == set(g0r) and all(abs(v) < 1e-9 for v in mdr.values()))
+    # a3sr_ quantities.  The synthetic a3sr_ values differ from a3s_ by class (SYN_SR_*), so the expected values,
+    # computed here from the synthetic construction (eSTOI offsets; lsd_lo through the synthetic A1-grid calibration,
+    # linear interpolation), differ from what the donor fill's values give: code that used a3s_ values would fail.
+    wm = [c for c in fl.CLASSES if c != 'acelp_exact']
+    ee = lambda x: float(np.interp(x, [SYN_LSD_CAL[q] for q in fl.ERASURE], fl.ERASURE))   # noqa: E731
+    exp_e = {c: SYN_ESTOI[c] + SYN_SR_ESTOI_OFFSET[c] for c in wm}
+    exp_g0 = {c: exp_e[c] - exp_e['fill0'] for c in wm}
+    exp_gb = {c: exp_e[c] - 0.485 for c in wm}
+    exp_md = {c: ee(6.4 + SYN_SR_LSD_DELTA[c]) - ee(6.4) for c in wm}
+    don_g0, don_md = st['speech_estoi_median_gain_over_fill0'], st['music_eq_lsd_lo_delta_vs_r1_mode']
+    er, gbr = st['speech_estoi_median_wrongmask_rest'], st['speech_estoi_gain_vs_r1_mode_median_wrongmask_rest']
+    gbr_src = st['speech_estoi_gain_vs_r1_mode_per_source_wrongmask_rest']
+    sr = dict(classes=set(g0r) == set(mdr) == set(er) == set(gbr) == set(gbr_src) == set(wm),
+              estoi_expected=all(abs(er[c] - exp_e[c]) < 1e-9 for c in wm),
+              gain_over_fill0_expected=all(abs(g0r[c] - exp_g0[c]) < 1e-9 for c in wm),
+              gain_vs_r1_mode_expected=all(abs(gbr[c] - exp_gb[c]) < 1e-9 and
+                                           all(abs(v - exp_gb[c]) < 1e-9 for v in gbr_src[c].values()) and
+                                           set(gbr_src[c]) == set(sp) for c in wm),
+              music_delta_expected=all(abs(mdr[c] - exp_md[c]) < 1e-9 for c in wm),
+              discriminating=(all(abs(exp_e[c] - SYN_ESTOI[c]) > 1e-3 for c in wm) and
+                              all(abs(exp_g0[c] - don_g0[c]) > 1e-3 for c in wm if c != 'fill0') and
+                              all(abs(exp_md[c] - don_md[c]) > 1e-3 for c in wm)),
+              no_wrongmask_flag=not any('wrong-mask' in x for x in st['flags']))
+    sr_ok = all(sr.values())
+    out['wrongmask_quantities'] = dict(sr, expected_music_delta=exp_md, expected_gain_over_fill0=exp_g0)
     base_ok = (base['valid'] and f['outcome'] == 'NO_SHIP_MUSIC' and abs(f['Dm'] - 2.0) < 1e-9
                and base['part_i_dense_calibration_sensitivity']['outcome'] == 'SHIP'
                and any(x.startswith('the dense calibration grid gives a different outcome') for x in f['flags'])
@@ -354,13 +406,13 @@ def check_summarize_synthetic():
                and set(f['music_role1_acelp_frames_filled'].values()) == {12} and sr_ok)
     r1 = _copy.deepcopy(recs)                          # C1: one A1 row of one source perturbed by 1e-5
     next(r for r in r1[0]['rows'] if r['strategy'] == 'r1_donor')['lsd_lo'] += 1e-5
-    s1 = sf.summarize(r1, 'REGISTERED', sp, mu, a1_receipt=receipt)
+    s1 = S.summarize(r1, 'REGISTERED', sp, mu, a1_receipt=receipt)
     out['c1_failure'] = dict(valid=s1['valid'], c1_ok=s1['controls']['C1_a1_reproduction']['ok'],
                              part_i=s1['part_i_mode_aware_fill']['outcome'], part_ii=s1['part_ii_stage1']['outcome'],
                              part_i_if_valid=s1['part_i_mode_aware_fill'].get('outcome_if_valid'))
     r4 = _copy.deepcopy(recs)                          # C4: one erasure_0 decode not identical to the clean decode
     next(r for r in r4[-1]['rows'] if r['strategy'] == 'erasure_0')['identical_to_ref'] = False
-    s4 = sf.summarize(r4, 'REGISTERED', sp, mu, a1_receipt=receipt)
+    s4 = S.summarize(r4, 'REGISTERED', sp, mu, a1_receipt=receipt)
     out['c4_failure'] = dict(valid=s4['valid'], c4_ok=s4['controls']['C4_zero_change']['ok'],
                              part_i=s4['part_i_mode_aware_fill']['outcome'], part_ii=s4['part_ii_stage1']['outcome'])
     out['ok'] = bool(base_ok and
@@ -370,6 +422,178 @@ def check_summarize_synthetic():
                      out['c4_failure']['valid'] is False and out['c4_failure']['c4_ok'] is False and
                      out['c4_failure']['part_i'] == out['c4_failure']['part_ii'] == 'INVALID')
     out['baseline_ok'] = bool(base_ok)
+    if mutate:
+        src, caught = Path(sf.__file__).read_text(), {}
+        for label, (old, new) in WRONGMASK_MUTANTS.items():
+            if src.count(old) != 1:
+                caught[label] = dict(applied=False, caught=False)
+                continue
+            m = types.ModuleType('summarize_fill_mutant')
+            m.__file__ = sf.__file__
+            exec(compile(src.replace(old, new), 'summarize_fill_mutant', 'exec'), m.__dict__)
+            r = check_summarize_synthetic(m)
+            caught[label] = dict(applied=True, caught=not r['ok'],
+                                 failed=sorted(k for k, v in r['wrongmask_quantities'].items() if v is False))
+        out['wrongmask_mutants'] = dict(cases=caught, ok=all(v['caught'] for v in caught.values()))
+        out['ok'] = bool(out['ok'] and out['wrongmask_mutants']['ok'])
+    return out
+
+
+def check_registered_summary():
+    """summarize_fill.registered_summary end to end on a temporary registered folder (system temporary directory)
+    with fully synthetic records, a synthetic run log and synthetic gate receipts (no gate, preflight or E1 check is
+    run here).  The summary must carry the summarizer's own receipts beside the driver's, copied from the records,
+    FAILED files and run-log start lines: each distinct registration-gate receipt with its preflight, and each
+    distinct E1-gate receipt (E1 driver processes found, receipt existed, --allow-beside-e1); plus every other key
+    section 9 lists.  A FAILED file, a hash mismatch and a missing source are tested too."""
+    import copy as _copy
+    import tempfile
+    import run_fill
+    recs, receipt = synth_records()
+    pre = dict(frozen=True, manifest_sha256='m', entries=24, mismatches={}, entries_not_in_manifest=[],
+               manifest_entries_not_frozen=[])
+    fake_e1 = [dict(pid=4242, interpreter='python3', script='examples/dec01/a3t-v2-e1/scripts/e1_adapter.py')]
+
+    def driver_reg(utc, allow, procs, rcpt, head):
+        e1 = run_fill.e1_gate(allow, 1, procs, rcpt)          # the real receipt builder (it passes for these inputs)
+        e1['checked_utc'] = utc
+        return dict(protocol=run_fill.PROTOCOL, protocol_sha256='p', manifest_sha256='m', git_head=head,
+                    committed_unmodified_checked=[run_fill.PROTOCOL], preflight=dict(pre), e1_gate=e1)
+    inv = dict(A=driver_reg('2026-12-02T10:00:00Z', False, [], True, 'h1'),
+               B=driver_reg('2026-12-02T11:00:00Z', True, fake_e1, False, 'h2'),   # --allow-beside-e1, E1 running
+               C=driver_reg('2026-12-02T12:00:00Z', False, [], True, 'h2'))         # a rerun with nothing left to do
+    srcs = list(fl.SOURCES)
+    who = {s: ('A' if i < 6 else 'B') for i, s in enumerate(srcs)}
+    vers = dict(python='3.x', numpy='n', scipy='s', pystoi='p', evs_dec_sha256='e')
+    for r in recs:
+        r['registration'] = _copy.deepcopy(inv[who[r['source']]])
+        r['versions'] = dict(vers)
+        r['construction'] = {'%s/%d' % sd: dict(determinism=True, ok=True) for sd in fl.plan(r['source'])}
+    gate = dict(protocol=run_fill.PROTOCOL, protocol_sha256='p', manifest_sha256='m', git_head='h3',
+                committed_unmodified_checked=[run_fill.PROTOCOL], preflight=dict(pre))
+    e1_sum = run_fill.e1_gate(False, 1, [], True)
+    e1_sum['checked_utc'] = '2026-12-02T13:00:00Z'
+    out = {}
+
+    def write_dir(d, records, failed=None):
+        d.mkdir()
+        for r in records:
+            (d / ('%s.json' % r['source'])).write_text(json.dumps(r))
+        for name, f in (failed or {}).items():
+            (d / ('%s.FAILED.json' % name)).write_text(json.dumps(f))
+        with open(d / 'run_log.jsonl', 'w') as fh:
+            for k, names in (('A', srcs[:6]), ('B', srcs[6:]), ('C', srcs)):
+                g = inv[k]
+                fh.write(json.dumps(dict(event='start', utc=g['e1_gate']['checked_utc'], pid=1, sources=names,
+                                         workers=1, git_head=g['git_head'], manifest_sha256='m', protocol_sha256='p',
+                                         allow_beside_e1=g['e1_gate']['allow_beside_e1'], e1_gate=g['e1_gate'])) + '\n')
+                fh.write(json.dumps(dict(event='end', utc=g['e1_gate']['checked_utc'], pid=1, status={})) + '\n')
+
+    def refused(d):
+        try:
+            sf.registered_summary(d, gate, e1_sum, a1_receipt=receipt)
+            return None
+        except SystemExit as x:
+            return str(x.code)[:200]
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        write_dir(td / 'ok', recs)
+        s = sf.registered_summary(td / 'ok', gate, e1_sum, a1_receipt=receipt)
+        dg = s['driver_gate_receipts']
+        regs = {x['receipt']['git_head']: x for x in dg['registration_gate']}
+        e1s = {x['receipt']['checked_utc'][11:13]: x for x in dg['e1_gate']}
+        tA, tB, tC = (inv[k]['e1_gate']['checked_utc'] for k in 'ABC')
+        drv = dict(
+            summarizer_receipts=s['registration_gate'] == gate and s['summary_e1_gate'] == e1_sum,
+            registration_gate_distinct=sorted(regs) == ['h1', 'h2'] and regs['h1']['sources'] == srcs[:6] and
+            regs['h2']['sources'] == srcs[6:],
+            registration_gate_preflight=all(x['receipt']['preflight'] == pre and 'e1_gate' not in x['receipt']
+                                            for x in regs.values()),
+            e1_gate_distinct=sorted(e1s) == ['10', '11', '12'] and
+            e1s['10']['sources'] == srcs[:6] and e1s['10']['run_log_start_utc'] == [tA] and
+            e1s['11']['sources'] == srcs[6:] and e1s['11']['run_log_start_utc'] == [tB] and
+            e1s['12']['sources'] == [] and e1s['12']['run_log_start_utc'] == [tC],
+            e1_gate_fields=(e1s['11']['receipt']['e1_processes'] == fake_e1 and
+                            e1s['11']['receipt']['e1_receipt_exists'] is False and
+                            e1s['11']['receipt']['allow_beside_e1'] is True and
+                            e1s['10']['receipt']['e1_processes'] == [] and
+                            e1s['10']['receipt']['e1_receipt_exists'] is True and
+                            e1s['10']['receipt']['allow_beside_e1'] is False),
+            run_log_starts=[x['utc'] for x in dg['run_log_starts']] == [tA, tB, tC],
+            departure=len(s['run_departures']) == 1 and tB in s['run_departures'][0] and
+            s['headline']['run_departures'] == s['run_departures'],
+            reruns=s['run_log']['invocations'] == 3 and s['headline']['restarts_or_reruns'] == 2,
+            registration=s['registration']['git_heads'] == ['h1', 'h2'] and
+            s['registration']['git_head_at_summary'] == 'h3',
+            versions=s['versions'] == [dict(receipt=vers, sources=srcs)],
+            decode_seconds=all(len(s['decode_seconds'][x]) == len(fl.plan(x)) for x in srcs),
+            c3_per_strategy=all(v['strategies_checked'] == len(fl.plan(x)) and v['failing'] == {} and
+                                all(v['strategy_ok'].values())
+                                for x, v in s['controls']['C3_construction']['per_source'].items()),
+            outcomes=s['valid'] and s['headline']['part_i'] == 'NO_SHIP_MUSIC' and
+            s['headline']['part_ii'] == 'DROP_J0TO4_ONLY')
+        # every key section 9 lists
+        p1, p2 = s['part_i_mode_aware_fill'], s['part_ii_stage1']
+        need = dict(
+            top=('headline', 'controls', 'part_i_mode_aware_fill', 'part_i_dense_calibration_sensitivity',
+                 'part_ii_stage1', 'strategy_medians', 'strategy_medians_dense_calibration', 'per_source', 'describe',
+                 'decode_seconds', 'registration', 'versions', 'registration_gate', 'summary_e1_gate',
+                 'driver_gate_receipts', 'run_log', 'run_departures'),
+            headline=('part_i', 'part_ii', 'part_i_Dm', 'part_i_Sa', 'part_i_flags', 'part_ii_flags',
+                      'part_i_music_role1_acelp_frames_filled', 'part_ii_target', 'run_departures',
+                      'restarts_or_reruns'),
+            controls=('C1_a1_reproduction', 'C2_calibration_monotone', 'C3_construction', 'C4_zero_change'),
+            part_i=('outcome', 'consequence', 'Dm', 'speech_estoi_mode_aware', 'Cm', 'difference_of_medians_A1_style',
+                    'music_sources_aware_better', 'speech_estoi_aware_minus_blind_median', 'Dm_bootstrap_ci',
+                    'robustness', 'music_role1_acelp_frames_filled', 'speech_role1_mdct_frames_concealed',
+                    'music_per_source', 'speech_per_source', 'flags', 'Dm_reading'),
+            part_ii=('outcome', 'target', 'gate_class_order', 'report_only_classes', 'reaching_060',
+                     'reaching_060_wrongmask_rest', 'speech_estoi_median', 'speech_estoi_median_wrongmask_rest',
+                     'speech_estoi_per_source', 'speech_estoi_per_source_wrongmask_rest', 'speech_estoi_base_r1_mode',
+                     'speech_estoi_gain_vs_r1_mode_per_source',
+                     'speech_estoi_gain_vs_r1_mode_per_source_wrongmask_rest',
+                     'speech_estoi_gain_vs_r1_mode_median', 'speech_estoi_gain_vs_r1_mode_median_wrongmask_rest',
+                     'speech_estoi_median_gain_over_fill0', 'speech_estoi_median_gain_over_fill0_wrongmask_rest',
+                     'music_eq_lsd_lo_delta_vs_r1_mode', 'music_eq_lsd_lo_delta_vs_r1_mode_wrongmask_rest', 'flags'),
+            registration=('manifest_sha256', 'protocol_sha256', 'git_heads', 'git_head_at_summary'),
+            describe=('census', 'role1_acelp_with_mdct_donor'))
+        where = dict(top=s, headline=s['headline'], controls=s['controls'], part_i=p1, part_ii=p2,
+                     registration=s['registration'], describe=s['describe'][srcs[0]])
+        absent = {k: [x for x in keys if x not in where[k]] for k, keys in need.items()}
+        drv['section9_keys'] = not any(absent.values())
+        # a FAILED file (an error on the third attempt, written by invocation B): the INVALID summary carries the
+        # same receipts, and the FAILED file's driver receipts are copied too
+        tb = 'Traceback (most recent call last):\n  ...\nRuntimeError: synthetic decoder crash'
+        fname = srcs[-1]
+        failed = dict(study='a3s-fill', mode='registered', source=fname, failure_reason='error', detail='x',
+                      attempt=3, errors=[tb], registration=_copy.deepcopy(inv['B']), versions=dict(vers))
+        write_dir(td / 'failed', recs[:-1], {fname: failed})
+        sfail = sf.registered_summary(td / 'failed', gate, e1_sum, a1_receipt=receipt)
+        e1f = {x['receipt']['checked_utc'][11:13]: x for x in sfail['driver_gate_receipts']['e1_gate']}
+        drv['failed_file'] = (sfail['headline']['part_i'] == sfail['headline']['part_ii'] == 'INVALID' and
+                              sfail['failed_sources'][fname]['errors_last_line'] ==
+                              ['RuntimeError: synthetic decoder crash'] and
+                              sfail['registration_gate'] == gate and sfail['summary_e1_gate'] == e1_sum and
+                              fname in e1f['11']['sources'] and len(sfail['run_departures']) == 1 and
+                              sfail['versions'] == [dict(receipt=vers, sources=srcs)] and
+                              sfail['registration'] == dict(protocol_sha256='p', manifest_sha256='m',
+                                                            git_head_at_summary='h3', git_heads=['h1', 'h2']) and
+                              all(k in sfail for k in ('headline', 'failed_sources', 'registration',
+                                                       'registration_gate', 'summary_e1_gate', 'driver_gate_receipts',
+                                                       'versions', 'run_log', 'run_departures')) and
+                              all(k in sfail['headline'] for k in ('run_departures', 'restarts_or_reruns')))
+        # refusals: a file that recorded another protocol hash; a source with neither file
+        bad = _copy.deepcopy(recs)
+        bad[0]['registration']['protocol_sha256'] = 'p-other'
+        write_dir(td / 'mismatch', bad)
+        write_dir(td / 'missing', recs[1:])
+        ref = dict(mismatch=refused(td / 'mismatch'), missing=refused(td / 'missing'))
+        drv['refusals'] = bool(ref['mismatch'] and 'protocol_sha256' in ref['mismatch'] and ref['missing'] and
+                               'incomplete' in ref['missing'])
+    out = dict(checks=drv, section9_keys_absent=absent, refusal_messages=ref,
+               driver_gate_receipts_example=dict(registration_gate=len(dg['registration_gate']),
+                                                 e1_gate=len(dg['e1_gate']), run_log_starts=len(dg['run_log_starts'])))
+    out['ok'] = all(drv.values())
     return out
 
 
@@ -645,10 +869,12 @@ def main():
         import preflight
         res = dict(copies=check_copies(), construction_prior=check_construction_prior(), mutations=check_mutations(),
                    decisions=check_decisions(), summarize_synthetic=check_summarize_synthetic(),
+                   registered_summary=check_registered_summary(),
                    incomplete_rule=check_incomplete_rule(), refusals=check_refusals(),
                    preflight=preflight.check(strict=False))
         res['ok'] = all(res[k]['ok'] for k in ('copies', 'construction_prior', 'mutations', 'decisions',
-                                               'summarize_synthetic', 'incomplete_rule', 'refusals'))
+                                               'summarize_synthetic', 'registered_summary', 'incomplete_rule',
+                                               'refusals'))
     else:
         res = a1repro(a.files)
     tmp = dest.with_suffix(dest.suffix + '.partial')

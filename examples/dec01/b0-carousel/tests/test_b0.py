@@ -11,8 +11,10 @@ interrupted runs that are resumed; the driver refuses any repository path in suc
 own test module is imported only for its synthetic Carousel fixture; it is not run (one of its tests globs contrib/).
 The failure-streak and disk halts are exercised through run_b0.execute with run_tool replaced by a replay of the
 finished synthetic run's tool outputs (named runs fail instead), so retry, records, halts and resume run for real.
-The E1 guard is exercised with the process lookup replaced; the real lookup is called on a short-lived stand-in
-process named e1_adapter.py in a temporary directory (and on an ancestor so named), never acted on.
+The E1 guard is exercised with the process lookup and the receipt check replaced, and on synthetic process tables and
+synthetic receipt paths in a temporary directory; the real lookup is called on a short-lived stand-in process named
+e1_adapter.py in a temporary directory (and on an ancestor so named), never acted on.  No test stats or opens E1's
+real completion receipt.
 """
 import contextlib
 import io
@@ -308,6 +310,63 @@ class ScoreTest(unittest.TestCase):
         self.assertFalse(B.tool_summary(rep)['signature_m'])
 
 
+class StreakRuleTest(unittest.TestCase):
+    """run_b0.next_streak on fabricated records (protocol section 3.4)."""
+
+    @staticmethod
+    def p(rid, arm, cell=None):
+        return dict(run_id=rid, arm=arm, short='A', **({'cell': cell} if cell else {}))
+
+    @staticmethod
+    def failed(path, content):
+        return dict(run=dict(failed_reproducibly=True), input=dict(path=path, content_sha256=content))
+
+    def ids(self, streak):
+        return [x['run_id'] for x in streak]
+
+    def test_a_not_built_record_neither_counts_nor_ends_a_streak(self):
+        nb = dict(status='not_built', reason='P0 too short')
+        st = run_b0.next_streak([], self.p('N-A', 'null'), self.failed('w/N-A.npz', 'n'), [])
+        st = run_b0.next_streak(st, self.p('E-A-del-k5-f25', 'edit', 'C-A-del-k5-f25'), dict(self.p(
+            'E-A-del-k5-f25', 'edit', 'C-A-del-k5-f25'), **nb), [])
+        self.assertEqual(self.ids(st), ['N-A'])                       # not counted, and the streak goes on
+        st = run_b0.next_streak(st, self.p('S-pre-A-f50', 'split_pre'), self.failed('w/S-pre-A-f50.npz', 's'), [])
+        st = run_b0.next_streak(st, self.p('M-A-del-k5-f25', 'mnull', 'C-A-del-k5-f25'), dict(nb), [])
+        self.assertEqual(self.ids(st), ['N-A', 'S-pre-A-f50'])
+        st = run_b0.next_streak(st, self.p('E-A-ins-k1-f25', 'edit', 'C-A-ins-k1-f25'),
+                                self.failed('w/E-A-ins-k1-f25.npz', 'e'), [])
+        self.assertEqual(len(st), B.MAX_FAILED_STREAK)                 # three distinct inputs: the driver halts
+        done = dict(run=dict(failed_reproducibly=False), input=dict(path='w/M.npz', content_sha256='m'), score={})
+        self.assertEqual(run_b0.next_streak(st, self.p('M-A-ins-k1-f25', 'mnull', 'C-A-ins-k1-f25'), done, []), [])
+
+    def test_an_input_shared_by_group_path_or_content_counts_once(self):
+        st = run_b0.next_streak([], self.p('E-A-del-k3-f50', 'edit', 'C-A-del-k3-f50'),
+                                self.failed('w/E-A-del-k3-f50.npz', 'e'), [])
+        cases = [  # (planned run, its record): each shares an input with the counted run, so it is not counted
+            (self.p('M-A-del-k3-f50', 'mnull', 'C-A-del-k3-f50'), self.failed('w/M-A-del-k3-f50.npz', 'm')),  # cell
+            (self.p('N-A', 'null'), self.failed('w/N-A.npz', 'e')),                    # same content, other group
+            (self.p('S-pre-A-f50', 'split_pre'), self.failed('w/E-A-del-k3-f50.npz', 's')),  # same path
+        ]
+        for p, rec in cases:
+            self.assertEqual(self.ids(run_b0.next_streak(st, p, rec, [])), ['E-A-del-k3-f50'], p['run_id'])
+        r = [self.p(f'{a}-A', a, None) for a in ('R1', 'R1b', 'R2')]                  # R1, R1b, R2: one arm input
+        st = []
+        for i, p in enumerate(r):
+            st = run_b0.next_streak(st, p, self.failed(f'w/salvage/A/data_units-{i}.npz', f'du{i}'), [])
+        self.assertEqual(self.ids(st), ['R1-A'])
+
+    def test_a_halted_input_never_counts_again(self):
+        halted = [run_b0.input_identity(self.p('S-pre-A-f50', 'split_pre'),
+                                        self.failed('w/S-pre-A-f50.npz', 's'))]
+        rerun = run_b0.next_streak([], self.p('S-pre-A-f50', 'split_pre'), self.failed('w/S-pre-A-f50.npz', 's'),
+                                   halted)
+        self.assertEqual(rerun, [])
+        same_content = run_b0.next_streak([], self.p('N-A', 'null'), self.failed('w/N-A.npz', 's'), halted)
+        self.assertEqual(same_content, [])
+        new = run_b0.next_streak([], self.p('N-A', 'null'), self.failed('w/N-A.npz', 'n'), halted)
+        self.assertEqual(self.ids(new), ['N-A'])
+
+
 class LabelsTest(unittest.TestCase):
     def test_registered_checks_in_order(self):
         rng = np.random.default_rng(9)
@@ -344,6 +403,15 @@ class LabelsTest(unittest.TestCase):
                 B.load_labels(td/'garbage.npz', '0' * 64, '0' * 64, dropped=[], groups=[])
 
 
+@contextlib.contextmanager
+def e1_state(pids, receipt):
+    """The E1 guard's two lookups replaced: e1_processes returns pids and e1_receipt_exists returns receipt (no test
+    stats or opens E1's real completion receipt)."""
+    with mock.patch.object(run_b0, 'e1_processes', return_value=pids), \
+            mock.patch.object(run_b0, 'e1_receipt_exists', return_value=receipt):
+        yield
+
+
 class FrozenCodeAndRefusalTest(unittest.TestCase):
     def test_frozen_tool_and_dependencies_equal_their_commits(self):
         ok, rows = B.check_frozen_code()
@@ -351,13 +419,17 @@ class FrozenCodeAndRefusalTest(unittest.TestCase):
         self.assertEqual({r['path'] for r in rows}, set(B.FROZEN_CODE))
 
     def test_registered_run_is_refused_before_any_data_is_read(self):
+        with e1_state([], False), contextlib.redirect_stdout(io.StringIO()):          # E1 not finished
+            with self.assertRaisesRegex(SystemExit, 'refusing the registered run: E1.s completion receipt'):
+                run_b0.main(['--registered'])
         if B.committed_unmodified(run_b0.PROTOCOL) and B.committed_unmodified(run_b0.MANIFEST):
             self.skipTest('protocol and manifest are committed; refusal path not reachable')
-        with contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(SystemExit, 'refusing the registered'):
-            run_b0.main(['--registered'])
+        with e1_state([], True), contextlib.redirect_stdout(io.StringIO()):           # E1 finished
+            with self.assertRaisesRegex(SystemExit, 'refusing the registered run: examples/dec01/b0-carousel/'):
+                run_b0.main(['--registered'])
 
     def test_e1_guard(self):
-        with mock.patch.object(run_b0, 'e1_processes', return_value=[4242]):
+        with e1_state([4242], True):
             with self.assertRaisesRegex(SystemExit, 'e1_adapter.py process is running'):
                 run_b0.check_e1(False)
             rec = run_b0.check_e1(True)
@@ -365,12 +437,32 @@ class FrozenCodeAndRefusalTest(unittest.TestCase):
             if not (B.committed_unmodified(run_b0.PROTOCOL) and B.committed_unmodified(run_b0.MANIFEST)):
                 with self.assertRaisesRegex(SystemExit, 'refusing the registered run: examples'):
                     run_b0.main(['--registered', '--allow-beside-e1'])      # the flag passes the E1 check only
-        with mock.patch.object(run_b0, 'e1_processes', return_value=[]):
+        with e1_state([], True):                    # E1 finished: no process, and its receipt exists
             rec = run_b0.check_e1(False)
-            self.assertEqual((rec['allow_beside_e1'], rec['ran_beside_e1']), (False, False))
-        with mock.patch.object(run_b0, 'e1_processes', return_value=None):          # /proc not readable
-            with self.assertRaisesRegex(SystemExit, 'cannot check'):
+            self.assertEqual((rec['allow_beside_e1'], rec['ran_beside_e1'], rec['e1_receipt_exists']),
+                             (False, False, True))
+            self.assertEqual(rec['e1_receipt'], 'examples/dec01/a3t-v2-e1/results/dev_summary.json')
+        with e1_state(None, True):                  # /proc not readable, or it does not list this process
+            with self.assertRaisesRegex(SystemExit, 'cannot check for a running E1'):
                 run_b0.check_e1(False)
+        with e1_state([], False):                   # no E1 process, but no receipt: E1 has not finished
+            with self.assertRaisesRegex(SystemExit, 'completion receipt .* does not exist'):
+                run_b0.check_e1(False)
+        with e1_state([], None):                    # the receipt cannot be checked
+            with self.assertRaisesRegex(SystemExit, 'cannot check for E1.s completion receipt'):
+                run_b0.check_e1(False)
+        with e1_state([4242], False):               # both reasons are given
+            with self.assertRaisesRegex(SystemExit, 'process is running .*; E1.s completion receipt'):
+                run_b0.check_e1(False)
+        for pids, receipt in ((None, None), ([], False), ([7], False)):     # --allow-beside-e1 bypasses both
+            with e1_state(pids, receipt):
+                rec = run_b0.check_e1(True)
+                self.assertEqual((rec['allow_beside_e1'], rec['e1_pids'], rec['e1_receipt_exists']),
+                                 (True, pids, receipt))
+                rc = dict(halts=[], starts=[dict(at='t0', e1=rec)])
+                dep = S.departures(rc)
+                self.assertEqual([(d['departure'], d['e1_receipt_exists']) for d in dep],
+                                 [('--allow-beside-e1 given', receipt)])
         pids = run_b0.e1_processes()                     # the real lookup: a list of ints, never this process
         self.assertTrue(all(isinstance(p, int) for p in pids))
         self.assertNotIn(os.getpid(), pids)
@@ -383,6 +475,7 @@ class FrozenCodeAndRefusalTest(unittest.TestCase):
                                            'dev', '--workers', '3']))
         self.assertTrue(run_b0.is_e1_argv(['/usr/bin/python3.13', 'e1_adapter.py']))
         for argv in (['bash', '-c', 'pgrep -f e1_adapter || python3 run_b0.py --registered'],
+                     ['python3-config', 'e1_adapter.py'], ['python3', 'e1_adapter.py.bak'],
                      ['/bin/sh', '-c', 'while pgrep -f e1_adapter.py; do sleep 60; done; python3 run_b0.py'],
                      ['python3', 'examples/dec01/b0-carousel/scripts/run_b0.py', '--registered'],
                      ['pgrep', '-f', 'e1_adapter.py'], ['grep', 'e1_adapter.py', 'protocol.md'], []):
@@ -414,6 +507,44 @@ class FrozenCodeAndRefusalTest(unittest.TestCase):
             finally:
                 sibling.kill()
                 sibling.wait()
+
+    def test_e1_lookup_and_receipt_on_synthetic_paths(self):
+        """The process lookup on synthetic process tables (protocol section 3.1 step 0): it refuses (None) when the
+        table cannot be listed or does not list this process, as a /proc of another PID namespace would not; it
+        counts python e1_adapter.py processes only and never this process.  The receipt check on synthetic paths:
+        existence of a regular file only."""
+        def table(root, rows):
+            for pid, argv in rows.items():
+                (root/str(pid)).mkdir(parents=True)
+                (root/str(pid)/'cmdline').write_bytes(b''.join(a.encode() + b'\0' for a in argv))
+            return root
+        e1 = ['python3', 'examples/dec01/a3t-v2-e1/scripts/e1_adapter.py', '--arm', 'dev', '--workers', '3']
+        free = [n for n in range(4_000_000, 4_000_100) if n not in run_b0.ancestors()][:3]
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            self.assertIsNone(run_b0.e1_processes(td/'no-such-proc'))
+            other_ns = table(td/'ns', {free[0]: e1, free[1]: ['bash']})      # this process is not listed
+            self.assertIsNone(run_b0.e1_processes(other_ns))
+            ours = table(td/'ours', {os.getpid(): e1, free[0]: e1, free[1]: ['/bin/sh', '-c', ' '.join(e1)],
+                                     free[2]: ['/usr/bin/python3.13', 'e1_summarize.py']})
+            (ours/'self').mkdir()                                             # non-numeric entries are ignored
+            self.assertEqual(run_b0.e1_processes(ours), [free[0]])            # never this process
+            ours_clean = table(td/'clean', {os.getpid(): ['python3', 'run_b0.py', '--registered']})
+            self.assertEqual(run_b0.e1_processes(ours_clean), [])
+            receipt = td/'a3t-v2-e1'/'results'/'dev_summary.json'
+            self.assertIs(run_b0.e1_receipt_exists(receipt), False)             # absent: E1 has not finished
+            receipt.parent.mkdir(parents=True)
+            self.assertIs(run_b0.e1_receipt_exists(receipt), False)
+            receipt.mkdir()
+            self.assertIs(run_b0.e1_receipt_exists(receipt), False)             # a directory is not the receipt
+            receipt.rmdir()
+            receipt.write_text('{}', encoding='utf-8')
+            self.assertIs(run_b0.e1_receipt_exists(receipt), True)
+            self.assertIs(run_b0.e1_receipt_exists(receipt/'below-a-file'), False)
+            with mock.patch.object(run_b0.os, 'stat', side_effect=PermissionError('denied')):
+                self.assertIsNone(run_b0.e1_receipt_exists(receipt))           # cannot be checked: refuses
+        self.assertEqual(Path(B.ROOT)/run_b0.E1_RECEIPT,
+                         ROOT/'examples'/'dec01'/'a3t-v2-e1'/'results'/'dev_summary.json')   # path only, never stat'd
 
     def test_plan_mode(self):
         out = io.StringIO()
@@ -943,6 +1074,49 @@ class EndToEndSyntheticTest(unittest.TestCase):
         shutil.copytree(self.cfg['results'], res)
         with contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(SystemExit, 'plan differs'):
             run_b0.execute(dict(self.cfg, results=res, work=td/'w-plan', ks=[2]), {}, resume=True)
+
+    def test_a_resume_rebuilds_a_non_empty_streak_across_not_built_records(self):
+        """A not-built record inside a streak neither counts nor ends it, and a resume rebuilds the streak from the kept
+        records.  Two runs on distinct inputs fail, the four runs of one cell are not built, and the run is
+        interrupted (here by a disk halt).  The resume keeps the failures (they are not trailing), so the rebuilt
+        streak holds two runs, and one more failure on a distinct input halts (protocol sections 3.4 and 3.5)."""
+        td = Path(self.tmp.name)
+        ids = [p['run_id'] for p in self.plan['runs']]
+        cfg = dict(self.cfg, results=td/'r-rebuild', work=td/'w-rebuild')
+        fail = ['N-A', 'S-pre-A-f50', 'E-A-ins-k3-f50']
+        orig = run_b0.Runner.prepare
+
+        def prepare(runner, p, edits):                  # the cell C-A-del-k3-f50 is not built
+            if p.get('cell') == 'C-A-del-k3-f50':
+                return dict(not_built=dict(p, status='not_built', P0=None, E=None, reason='test: not built'))
+            return orig(runner, p, edits)
+        stop = ids.index('E-A-ins-k3-f50')
+        self.assertEqual(ids[stop - 6:stop], ['N-A', 'S-pre-A-f50', 'E-A-del-k3-f50', 'M-A-del-k3-f50',
+                                              'SE-A-del-k3-f50', 'SM-A-del-k3-f50'])
+        calls = []
+
+        def disk(path):                                  # low only before E-A-ins-k3-f50 at the first start
+            calls.append(path)
+            return SimpleNamespace(total=10 ** 12, used=0, free=1 if len(calls) == stop + 1 else 10 ** 12)
+        with self.replay(fail), mock.patch.object(run_b0.Runner, 'prepare', prepare):
+            with mock.patch.object(run_b0.shutil, 'disk_usage', disk), contextlib.redirect_stdout(io.StringIO()):
+                with self.assertRaisesRegex(SystemExit, 'environment halt before E-A-ins-k3-f50'):
+                    run_b0.execute(cfg, {})
+            got = read_records(td/'r-rebuild'/'b0_records.jsonl')
+            self.assertEqual([r['run_id'] for r in got], ids[:stop])
+            self.assertEqual([r.get('status') for r in got[-4:]], ['not_built'] * 4)
+            self.assertEqual([r['run_id'] for r in got if (r.get('run') or {}).get('failed_reproducibly')],
+                             fail[:2])
+            with contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(SystemExit, 'distinct inputs'):
+                run_b0.execute(cfg, {}, resume=True)
+        rr = json.loads((td/'r-rebuild'/'b0_run.json').read_text(encoding='utf-8'))
+        res = rr['starts'][1]['resume']
+        self.assertEqual((res['kept'], res['dropped']), (stop, []))            # the two failures were kept
+        self.assertEqual(res['determinism']['run_id'], 'R2-B')
+        self.assertTrue(res['determinism']['identical'])
+        self.assertEqual([(h['kind'], h.get('failed_streak')) for h in rr['halts']],
+                         [('environment', None), ('environment', fail)])   # the rebuilt streak held N-A, S-pre-A
+        self.assertEqual([r['run_id'] for r in read_records(td/'r-rebuild'/'b0_records.jsonl')], ids[:stop + 1])
 
     def test_split_arm_records(self):
         recs = {r['run_id']: r for r in self.records}

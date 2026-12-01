@@ -1,9 +1,12 @@
 """B0 driver: frozen carousel tool v1 on DEV (reproduction arm R, planted-edit arm E, oracle-split arm S).
 
-Registered run.  B0 is scheduled after E1 finishes (protocol section 10): the driver refuses to start while a python
-process whose argv names e1_adapter.py is running (read from /proc; this process and its ancestors are never counted)
-unless --allow-beside-e1 is given; that flag is recorded in results/b0_run.json and listed by the summarizer as a
-departure that needs the owner's explicit OK.  The run is refused unless protocol.md and MANIFEST.sha256 are committed
+Registered run.  B0 is scheduled after E1 finishes (protocol section 10): the driver refuses to start unless BOTH
+(a) no python process (argv[0] basename python, python3 or python3.N) whose argv names e1_adapter.py is running (read
+from /proc; this process and its ancestors are never counted; a /proc that does not list this process, such as one of
+another PID namespace, refuses) AND (b) E1's completion receipt examples/dec01/a3t-v2-e1/results/dev_summary.json
+exists (existence only: never opened or hashed).  --allow-beside-e1 bypasses both; it is recorded in
+results/b0_run.json and listed by the summarizer as a departure that needs the owner's explicit OK.  Do not resume E1
+while a registered B0 run is in progress.  The run is refused unless protocol.md and MANIFEST.sha256 are committed
 and unmodified and every pinned hash matches.  One process, one tool subprocess at a time, about 40-75 min:
     PYTHONDONTWRITEBYTECODE=1 nice -n 10 python3 examples/dec01/b0-carousel/scripts/run_b0.py --registered
 After an interruption (container restart, environment halt) resume it with (protocol section 3.5)
@@ -14,7 +17,8 @@ Plan only (reads scripts, git and split.json; no capture, key or corpus file):
     python3 examples/dec01/b0-carousel/scripts/run_b0.py --plan
 
 Order of a registered run (each step refuses on failure before the next reads anything; protocol.md section 3):
-  0. no python process running e1_adapter.py (or --allow-beside-e1, recorded).
+  0. E1 has finished: no python process running e1_adapter.py and E1's completion receipt exists (or
+     --allow-beside-e1, recorded as a departure).
   1. preflight: protocol.md and MANIFEST.sha256 committed and unmodified; every manifest entry matches
      (scripts/preflight.py); the four frozen scripts equal their commits' blobs (996bbe4 for the tool and its two
      imports, 9ad95df for salvage); split.json has its registered sha256; no earlier results or work folder (a resume
@@ -48,7 +52,9 @@ import datetime as dt
 import json
 import os
 import platform
+import re
 import shutil
+import stat
 import subprocess
 import sys
 import time
@@ -66,7 +72,11 @@ import preflight  # noqa: E402
 PROTOCOL = 'examples/dec01/b0-carousel/protocol.md'
 MANIFEST = 'examples/dec01/b0-carousel/MANIFEST.sha256'
 E1_SCRIPT = 'e1_adapter.py'
-E1_METHOD = '/proc: python processes whose argv names e1_adapter.py, excluding this process and its ancestors'
+E1_RECEIPT = 'examples/dec01/a3t-v2-e1/results/dev_summary.json'    # E1's completion receipt (existence only)
+E1_METHOD = ('/proc: python processes (argv[0] basename python, python3 or python3.N) whose argv names e1_adapter.py, '
+             'excluding this process and its ancestors (refused if /proc does not list this process); and the '
+             'existence (os.stat only) of E1\'s completion receipt ' + E1_RECEIPT)
+_PYTHON = re.compile(r'python[0-9.]*$')
 
 
 def now():
@@ -97,19 +107,23 @@ def ancestors():
 
 def is_e1_argv(argv):
     """True for a python process whose argv names e1_adapter.py (the registered E1 run's command line,
-    `python3 examples/dec01/a3t-v2-e1/scripts/e1_adapter.py --arm dev --workers 3`, and its forked workers)."""
-    return bool(argv) and Path(argv[0]).name.startswith('python') and any(Path(a).name == E1_SCRIPT
-                                                                            for a in argv[1:])
+    `python3 examples/dec01/a3t-v2-e1/scripts/e1_adapter.py --arm dev --workers 3`, and its forked workers): argv[0]'s
+    basename is python, python3 or python3.N (as a3s-fill's gate) and a later argument's basename is e1_adapter.py."""
+    return (bool(argv) and bool(_PYTHON.match(Path(argv[0]).name))
+            and any(Path(a).name == E1_SCRIPT for a in argv[1:]))
 
 
-def e1_processes():
-    """PIDs of running E1 processes: python processes whose argv names e1_adapter.py (read from /proc/<pid>/cmdline),
-    other than this process and its ancestors.  None if /proc cannot be read (the check then refuses)."""
-    skip = ancestors()
+def e1_processes(proc='/proc'):
+    """PIDs of running E1 processes: python processes whose argv names e1_adapter.py (read from <proc>/<pid>/cmdline),
+    other than this process and its ancestors.  None if the check cannot be made (it then refuses): the process table
+    cannot be listed, or it does not list this process (for example a /proc of another PID namespace)."""
     try:
-        entries = [d for d in Path('/proc').iterdir() if d.name.isdigit()]
+        entries = [d for d in Path(proc).iterdir() if d.name.isdigit()]
     except OSError:
         return None
+    if os.getpid() not in {int(d.name) for d in entries}:
+        return None
+    skip = ancestors()
     pids = []
     for d in entries:
         if int(d.name) in skip:
@@ -123,18 +137,41 @@ def e1_processes():
     return sorted(pids)
 
 
+def e1_receipt_exists(path=None):
+    """True if E1's completion receipt (E1_RECEIPT under the repository root, or path) exists as a regular file,
+    False if it does not, None if that cannot be checked.  Existence only (os.stat): never opened or hashed."""
+    path = Path(path) if path is not None else Path(B.ROOT)/E1_RECEIPT
+    try:
+        return stat.S_ISREG(os.stat(path).st_mode)
+    except (FileNotFoundError, NotADirectoryError):
+        return False
+    except OSError:
+        return None
+
+
 def check_e1(allow):
-    """Refuse while E1 runs, unless --allow-beside-e1 (a departure needing the owner's OK).  Returns the record."""
+    """Step 0: refuse unless E1 has finished, that is BOTH no E1 process runs AND E1's completion receipt exists,
+    unless --allow-beside-e1 (bypasses both; a departure needing the owner's explicit OK).  Returns the record."""
     pids = e1_processes()
-    if pids is None and not allow:
-        sys.exit('refusing the registered run: cannot check for a running E1 (/proc is not readable). B0 is '
-                 'scheduled after E1 finishes (protocol section 10).')
-    if pids and not allow:
-        sys.exit(f'refusing the registered run: an e1_adapter.py process is running (pids {pids}). B0 is scheduled '
-                 'after E1 finishes (protocol section 10); --allow-beside-e1 overrides this only with the owner\'s '
-                 'explicit OK, and it is recorded and listed as a departure.')
-    return dict(checked=now(), method=E1_METHOD, e1_pids=pids, allow_beside_e1=bool(allow),
-                ran_beside_e1=bool(pids))
+    receipt = e1_receipt_exists()
+    rec = dict(checked=now(), method=E1_METHOD, e1_pids=pids, e1_receipt=E1_RECEIPT, e1_receipt_exists=receipt,
+               allow_beside_e1=bool(allow), ran_beside_e1=bool(pids))
+    if allow:
+        return rec
+    why = []
+    if pids is None:
+        why.append('cannot check for a running E1 (/proc is not readable or does not list this process)')
+    elif pids:
+        why.append(f'an e1_adapter.py process is running (pids {pids})')
+    if receipt is None:
+        why.append(f'cannot check for E1\'s completion receipt {E1_RECEIPT}')
+    elif not receipt:
+        why.append(f'E1\'s completion receipt {E1_RECEIPT} does not exist (E1 has not finished)')
+    if why:
+        sys.exit('refusing the registered run: ' + '; '.join(why) + '. B0 is scheduled after E1 finishes (protocol '
+                 'section 10); --allow-beside-e1 bypasses this only with the owner\'s explicit OK, and it is recorded '
+                 'and listed as a departure.')
+    return rec
 
 
 # ----------------------------------------------------------------------------------------------- configuration
@@ -731,7 +768,8 @@ def execute(cfg, receipt, resume=False, e1=None):
     start = dict(at=now(), mode='resume' if resume else 'fresh', pid=os.getpid(), python=platform.python_version(),
                  numpy=np.__version__, git_head=receipt.get('git_head'), preflight=receipt.get('preflight'),
                  frozen_code_ok=receipt.get('frozen_code_ok'),
-                 e1=e1 or dict(checked=None, method=None, e1_pids=None, allow_beside_e1=False, ran_beside_e1=False))
+                 e1=e1 or dict(checked=None, method=None, e1_pids=None, e1_receipt=None, e1_receipt_exists=None,
+                               allow_beside_e1=False, ran_beside_e1=False))
     if not resume:
         for p in (results/'b0_records.jsonl', results/'b0_run.json', results/'b0_plan.json', results/'runs', work):
             if p.exists():
@@ -898,8 +936,9 @@ def main(argv=None):
     ap.add_argument('--resume', action='store_true',
                     help='with --registered: continue an interrupted registered run (protocol section 3.5)')
     ap.add_argument('--allow-beside-e1', action='store_true',
-                    help='start although an e1_adapter.py process is running: a departure that needs the owner\'s '
-                         'explicit OK; recorded in results/b0_run.json and listed by the summarizer')
+                    help='start although E1 has not finished (an e1_adapter.py process is running, or E1\'s '
+                         'completion receipt is absent): a departure that needs the owner\'s explicit OK; recorded in '
+                         'results/b0_run.json and listed by the summarizer')
     a = ap.parse_args(argv)
     if a.resume and not a.registered:
         sys.exit('--resume needs --registered')

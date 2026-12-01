@@ -9,10 +9,13 @@ Registered run (protocol.md section 5; refuses unless the study is frozen and co
     unless BOTH (a) no E1 driver process is running: a python process (argv[0] basename python, python3, python3.N)
     with an argument whose basename is exactly e1_adapter.py, this process and its ancestors excluded (helper
     shells, tails of E1's log, wait loops and E1's summarizer do not match), AND (b) E1's completion receipt
-    examples/dec01/a3t-v2-e1/results/dev_summary.json exists (existence only; never opened or hashed).  Refuses
-    too if either check cannot be made.  --allow-beside-e1 bypasses both (then only --workers 1); it is recorded
-    in run_log.jsonl and in every record written by that invocation, and it is departure 13, which needs the
-    owner's explicit OK (protocol section 10).  Do not resume E1 while a registered run is in progress;
+    examples/dec01/a3t-v2-e1/results/dev_summary.json exists (existence only; never opened or hashed).  E1's
+    summary step writes the receipt, and E1's operator runs it only after every PLAN instance (the descriptive
+    6140 arm included) is recorded, so the receipt marks E1's completion; absent after E1's driver has exited, it
+    means E1 was killed or its summary step has not been run.  Refuses too if either check cannot be made.
+    --allow-beside-e1 bypasses both (then only --workers 1); it is recorded in run_log.jsonl and in every record
+    written by that invocation, and it is departure 13, which needs the owner's explicit OK (protocol section 10).
+    Do not resume E1 while a registered run is in progress;
   * sources: the nine registered syn-dev eval streams only (default all), read by explicit path;
   * before any decoding, the construction checks (fill_lib.check_construction) and the leak-test positive control
     must pass on the source; otherwise nothing is decoded and results/registered/<source>.FAILED.json is written;
@@ -212,8 +215,8 @@ def e1_gate(allow, workers, procs, receipt):
     if receipt is None:
         why.append('cannot check for E1\'s completion receipt %s' % E1_RECEIPT_REL)
     elif not receipt:
-        why.append('E1\'s completion receipt %s does not exist (E1 has not finished, or was killed and has not '
-                   'been resumed and completed)' % E1_RECEIPT_REL)
+        why.append('E1\'s completion receipt %s does not exist (E1 has not finished: its driver is running or was '
+                   'killed, or its summary step has not been run)' % E1_RECEIPT_REL)
     if why:
         sys.exit('registered run refused: %s. Registered runs wait until E1 has finished (protocol section 5); '
                  '--allow-beside-e1 bypasses this with --workers 1 only, and is departure 13, which needs the '

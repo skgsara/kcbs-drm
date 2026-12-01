@@ -266,6 +266,7 @@ def departures(receipt):
         if e1.get('allow_beside_e1'):
             out.append(dict(start=i, at=st.get('at'), departure='--allow-beside-e1 given',
                             e1_pids=e1.get('e1_pids'), ran_beside_e1=e1.get('ran_beside_e1'),
+                            e1_receipt_exists=e1.get('e1_receipt_exists'),
                             needs='the owner\'s explicit OK (protocol sections 7 and 10)'))
     return out
 

@@ -10,7 +10,11 @@
         the current protocol and manifest (by SHA-256).  Reads results/registered/<source>.json for all nine
         registered sources (each must have a result or a FAILED record), computes equivalent erasure exactly as A1
         (and on the dense calibration grid), runs controls C1-C4, applies the decision rules, writes the summary
-        with the gate receipts and a digest of run_log.jsonl.  If any source has
+        with its own gate receipts (registration_gate, preflight included; summary_e1_gate), the driver's gate
+        receipts copied from the records, FAILED files and run_log.jsonl start lines (driver_gate_receipts: each
+        distinct registration-gate receipt, preflight included, and each distinct E1-gate receipt: E1 driver
+        processes found, whether E1's completion receipt existed, whether --allow-beside-e1 was given), the
+        recorded versions and a digest of run_log.jsonl (protocol section 9).  If any source has
         results/registered/<source>.FAILED.json (pre-decode checks failed, stream hash mismatch, error on the last
         attempt, or not completed after 3 attempts), the summary is written with both outcomes INVALID (protocol
         sections 5 and 8).
@@ -261,6 +265,7 @@ def decide_stage1(tab, speech, music):
                speech_estoi_per_source_wrongmask_rest={c: {s: tab[s]['a3sr_' + c]['estoi'] for s in speech} for c in Er},
                speech_estoi_gain_vs_r1_mode_per_source=gain,
                speech_estoi_gain_vs_r1_mode_median={c: med(list(v.values())) for c, v in gain.items()},
+               speech_estoi_gain_vs_r1_mode_per_source_wrongmask_rest=gain_r,
                speech_estoi_gain_vs_r1_mode_median_wrongmask_rest={c: med(list(v.values())) for c, v in gain_r.items()},
                speech_estoi_median_gain_over_fill0={c: E[c] - E['fill0'] for c in fl.CLASSES},
                # wrong-mask rest: the same quantity within that fill kind (a3sr_<c> against a3sr_fill0)
@@ -332,6 +337,28 @@ def role1_counts(describe):
                 role1_acelp_with_mdct_donor=describe.get('role1_acelp_with_mdct_donor'))
 
 
+def construction_digest(rec):
+    """C3 per source: every strategy's pre-decode check result, the failing properties of any failing strategy, and
+    the leak-test positive control."""
+    rep = rec.get('construction') or {}
+    return dict(construction_ok=rec.get('construction_ok'),
+                leak_positive_control_ok=rec.get('leak_positive_control_ok'), strategies_checked=len(rep),
+                strategy_ok={k: bool(v.get('ok')) for k, v in rep.items()},
+                failing={k: sorted(p for p, x in v.items() if x is False) for k, v in rep.items() if not v.get('ok')})
+
+
+def distinct_receipts(items, key):
+    """The distinct values of item[key] over items, each with the sources that recorded it (in first-seen order)."""
+    seen = {}
+    for r in items:
+        val = r.get(key)
+        if val is None:
+            continue
+        k = json.dumps(val, sort_keys=True, default=str)
+        seen.setdefault(k, dict(receipt=val, sources=[]))['sources'].append(r.get('source'))
+    return list(seen.values())
+
+
 def summarize(recs, label, speech, music, a1_receipt=None):
     rows = [r for rec in recs for r in rec['rows']]
     rows_a1, cal_a1 = with_eq(rows, fl.ERASURE)
@@ -343,6 +370,7 @@ def summarize(recs, label, speech, music, a1_receipt=None):
     c3 = dict(construction_ok=all(r['construction_ok'] for r in recs),
               leak_positive_control_ok=all(r['leak_positive_control_ok'] for r in recs))
     c3['ok'] = c3['construction_ok'] and c3['leak_positive_control_ok']
+    c3['per_source'] = {r['source']: construction_digest(r) for r in recs}      # per-strategy results (section 9)
     c4 = control_c4(rows) if label == 'REGISTERED' else None
     controls = dict(C1_a1_reproduction=c1, C2_calibration_monotone=cal_a1,
                     C2_failures=[k for k, v in cal_a1.items() if not v], C3_construction=c3, C4_zero_change=c4)
@@ -381,7 +409,10 @@ def summarize(recs, label, speech, music, a1_receipt=None):
     out['strategy_medians'] = strategy_table(tab, speech, music)
     out['strategy_medians_dense_calibration'] = strategy_table(tab_dense, speech, music)
     out['per_source'] = tab
+    out['decode_seconds'] = {r['source']: {'%s/%d' % (x['strategy'], x['draw']): x.get('seconds') for x in r['rows']}
+                             for r in recs}
     out['describe'] = {r['source']: r.get('describe') for r in recs}
+    out['versions'] = distinct_receipts(recs, 'versions')
     return out
 
 
@@ -400,10 +431,17 @@ def load_registered(reg_dir):
     return recs, failed, missing
 
 
+def last_line(text):
+    """The last line of a logged traceback (at most 300 characters)."""
+    lines = (text or '').strip().splitlines()
+    return lines[-1][:300] if lines else ''
+
+
 def invalid_summary(failed, recs):
     """Summary when a source has a FAILED record (protocol sections 5 and 8): both outcomes INVALID."""
     why = {s: dict(failure_reason=r.get('failure_reason', 'construction'), detail=r.get('detail'),
                    attempt=r.get('attempt'), errors_logged=len(r.get('errors') or []),
+                   errors_last_line=[last_line(e) for e in (r.get('errors') or [])],
                    construction_ok=r.get('construction_ok'), leak_positive_control_ok=r.get('leak_positive_control_ok'),
                    failing=sorted(k for k, v in (r.get('construction') or {}).items() if not v.get('ok', True)))
            for s, r in failed.items()}
@@ -448,6 +486,39 @@ def run_departures(recs_and_failed, digest, summary_e1_gate):
     return out
 
 
+def driver_gate_receipts(recs_and_failed, log_lines):
+    """The driver's gate receipts (protocol section 9), copied into the summary from every registered record and
+    FAILED file and from the start lines of run_log.jsonl:
+      registration_gate: each distinct registration-gate receipt of the driver (run_fill.registered_gate: the
+                         committed-and-unmodified check and the strict preflight receipt), with the sources that
+                         recorded it;
+      e1_gate:           each distinct E1-gate receipt of the driver (run_fill.e1_gate: the E1 driver processes found,
+                         whether E1's completion receipt existed, whether --allow-beside-e1 was given), with the
+                         sources and the run-log start lines (by utc) that recorded it;
+      run_log_starts:    per start line, its time, workers, sources and the recorded hashes and git HEAD."""
+    regs, e1s = [], {}
+    for r in recs_and_failed:
+        reg = dict(r.get('registration') or {})
+        e1 = reg.pop('e1_gate', None)
+        regs.append(dict(source=r.get('source'), registration=reg))
+        if e1 is not None:
+            k = json.dumps(e1, sort_keys=True, default=str)
+            e1s.setdefault(k, dict(receipt=e1, sources=[], run_log_start_utc=[]))['sources'].append(r.get('source'))
+    starts = []
+    for e in log_lines:
+        if e.get('event') != 'start':
+            continue
+        starts.append(dict(utc=e.get('utc'), workers=e.get('workers'), sources=e.get('sources'),
+                           git_head=e.get('git_head'), manifest_sha256=e.get('manifest_sha256'),
+                           protocol_sha256=e.get('protocol_sha256'), allow_beside_e1=e.get('allow_beside_e1')))
+        if e.get('e1_gate') is not None:
+            k = json.dumps(e['e1_gate'], sort_keys=True, default=str)
+            e1s.setdefault(k, dict(receipt=e['e1_gate'], sources=[], run_log_start_utc=[]))[
+                'run_log_start_utc'].append(e.get('utc'))
+    return dict(registration_gate=distinct_receipts(regs, 'registration'), e1_gate=list(e1s.values()),
+                run_log_starts=starts)
+
+
 def registered_provenance(recs_and_failed, gate=None):
     """Refuse unless the registration gate passes now (run_fill.registered_gate: manifest and every pinned tracked
     file committed and unmodified, strict preflight), and every registered file recorded exactly the current
@@ -464,6 +535,37 @@ def registered_provenance(recs_and_failed, gate=None):
     return now
 
 
+def registered_summary(reg_dir, gate, e1, a1_receipt=None):
+    """The registered summary of the files in reg_dir, given the summarizer's own registration-gate receipt (gate,
+    from run_fill.registered_gate) and E1-gate receipt (e1, from run_fill.e1_gate).  Refuses (exits) if a source has
+    neither a result nor a FAILED file, or if a file recorded another protocol or manifest hash than the gate's.  The
+    summary carries both of the summarizer's receipts beside the driver's (driver_gate_receipts), the recorded
+    versions, the run-log digest and the departures (protocol section 9)."""
+    import run_fill
+    recs, failed, missing = load_registered(reg_dir)
+    if missing:
+        sys.exit('the registered run is incomplete; missing: %s. Rerun the driver: a source that cannot complete '
+                 'in %d attempts gets a FAILED record (protocol section 5).' % (', '.join(missing),
+                                                                                run_fill.MAX_ATTEMPTS))
+    allrec = recs + list(failed.values())
+    now = registered_provenance(allrec, gate)
+    if failed:
+        out = invalid_summary(failed, recs)
+        out['registration'] = dict(now, git_heads=sorted({str((r.get('registration') or {}).get('git_head'))
+                                                          for r in allrec}))
+    else:
+        out = summarize(recs, 'REGISTERED', list(fl.SPEECH_SOURCES), list(fl.MUSIC_SOURCES), a1_receipt=a1_receipt)
+        out['registration'].update(now)
+    digest = run_log_digest(reg_dir)
+    out.update(registration_gate=gate, summary_e1_gate=e1,
+               driver_gate_receipts=driver_gate_receipts(allrec, run_fill.read_log(reg_dir)),
+               versions=distinct_receipts(allrec, 'versions'), run_log=digest,
+               run_departures=run_departures(allrec, digest, e1))
+    out['headline']['run_departures'] = out['run_departures']
+    out['headline']['restarts_or_reruns'] = digest['restarts_or_reruns']
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--registered', action='store_true')
@@ -477,23 +579,7 @@ def main():
         import run_fill
         e1 = run_fill.e1_gate(a.allow_beside_e1, 1, run_fill.e1_processes(), run_fill.e1_receipt_exists())
         gate = run_fill.registered_gate()
-        recs, failed, missing = load_registered(run_fill.REG_DIR)
-        if missing:
-            sys.exit('the registered run is incomplete; missing: %s. Rerun the driver: a source that cannot complete '
-                     'in %d attempts gets a FAILED record (protocol section 5).' % (', '.join(missing),
-                                                                                    run_fill.MAX_ATTEMPTS))
-        now = registered_provenance(recs + list(failed.values()), gate)
-        if failed:
-            out = invalid_summary(failed, recs)
-            out['registration'] = now
-        else:
-            out = summarize(recs, 'REGISTERED', list(fl.SPEECH_SOURCES), list(fl.MUSIC_SOURCES))
-            out['registration'].update(now)
-        digest = run_log_digest(run_fill.REG_DIR)
-        out.update(registration_gate=gate, summary_e1_gate=e1, run_log=digest,
-                   run_departures=run_departures(recs + list(failed.values()), digest, e1))
-        out['headline']['run_departures'] = out['run_departures']
-        out['headline']['restarts_or_reruns'] = digest['restarts_or_reruns']
+        out = registered_summary(run_fill.REG_DIR, gate, e1)
         dest = Path(a.out) if a.out else fl.STUDY / 'results/summary.json'
     else:
         if a.allow_beside_e1:

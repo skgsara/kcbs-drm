@@ -548,23 +548,52 @@
    },
    "gain_over_fill0_wrongmask_rest": {
     "fill0": 0.0,
-    "ina_b1": 0.009999999999999953,
-    "j2hi": 0.04999999999999999,
-    "j2hi_inab1": 0.06,
-    "j0hi_j2hi": 0.09999999999999998,
-    "j2": 0.07999999999999996,
-    "j0j2": 0.15000000000000002,
-    "j0to4": 0.25
+    "ina_b1": 0.024999999999999967,
+    "j2hi": 0.03999999999999998,
+    "j2hi_inab1": 0.08500000000000002,
+    "j0hi_j2hi": 0.08499999999999996,
+    "j2": 0.10999999999999999,
+    "j0j2": 0.15500000000000003,
+    "j0to4": 0.27
    },
    "music_delta_wrongmask_rest": {
+    "fill0": 0.5,
+    "ina_b1": 1.0,
+    "j2hi": -0.4999999999999929,
+    "j2hi_inab1": 1.500000000000007,
+    "j0hi_j2hi": 2.000000000000007,
+    "j2": -0.9999999999999929,
+    "j0j2": 2.5,
+    "j0to4": 3.0
+   }
+  },
+  "wrongmask_quantities": {
+   "classes": true,
+   "estoi_expected": true,
+   "gain_over_fill0_expected": true,
+   "gain_vs_r1_mode_expected": true,
+   "music_delta_expected": true,
+   "discriminating": true,
+   "no_wrongmask_flag": true,
+   "expected_music_delta": {
+    "fill0": 0.5,
+    "ina_b1": 1.0,
+    "j2hi": -0.4999999999999929,
+    "j2hi_inab1": 1.500000000000007,
+    "j0hi_j2hi": 2.000000000000007,
+    "j2": -0.9999999999999929,
+    "j0j2": 2.5,
+    "j0to4": 3.0
+   },
+   "expected_gain_over_fill0": {
     "fill0": 0.0,
-    "ina_b1": 0.0,
-    "j2hi": 0.0,
-    "j2hi_inab1": 0.0,
-    "j0hi_j2hi": 0.0,
-    "j2": 0.0,
-    "j0j2": 0.0,
-    "j0to4": 0.0
+    "ina_b1": 0.024999999999999967,
+    "j2hi": 0.03999999999999998,
+    "j2hi_inab1": 0.08500000000000002,
+    "j0hi_j2hi": 0.08499999999999996,
+    "j2": 0.10999999999999999,
+    "j0j2": 0.15500000000000003,
+    "j0to4": 0.27
    }
   },
   "c1_failure": {
@@ -581,7 +610,80 @@
    "part_ii": "INVALID"
   },
   "ok": true,
-  "baseline_ok": true
+  "baseline_ok": true,
+  "wrongmask_mutants": {
+   "cases": {
+    "estoi_median_from_donor": {
+     "applied": true,
+     "caught": true,
+     "failed": [
+      "estoi_expected",
+      "gain_over_fill0_expected"
+     ]
+    },
+    "gain_vs_r1_mode_from_donor": {
+     "applied": true,
+     "caught": true,
+     "failed": [
+      "gain_vs_r1_mode_expected"
+     ]
+    },
+    "gain_over_fill0_from_donor": {
+     "applied": true,
+     "caught": true,
+     "failed": [
+      "gain_over_fill0_expected"
+     ]
+    },
+    "music_delta_from_donor": {
+     "applied": true,
+     "caught": true,
+     "failed": [
+      "music_delta_expected"
+     ]
+    }
+   },
+   "ok": true
+  }
+ },
+ "registered_summary": {
+  "checks": {
+   "summarizer_receipts": true,
+   "registration_gate_distinct": true,
+   "registration_gate_preflight": true,
+   "e1_gate_distinct": true,
+   "e1_gate_fields": true,
+   "run_log_starts": true,
+   "departure": true,
+   "reruns": true,
+   "registration": true,
+   "versions": true,
+   "decode_seconds": true,
+   "c3_per_strategy": true,
+   "outcomes": true,
+   "section9_keys": true,
+   "failed_file": true,
+   "refusals": true
+  },
+  "section9_keys_absent": {
+   "top": [],
+   "headline": [],
+   "controls": [],
+   "part_i": [],
+   "part_ii": [],
+   "registration": [],
+   "describe": []
+  },
+  "refusal_messages": {
+   "mismatch": "registered summary refused: protocol_sha256 recorded ['p', 'p-other'], current p",
+   "missing": "the registered run is incomplete; missing: librivox-en-spc160-anticipation. Rerun the driver: a source that cannot complete in 3 attempts gets a FAILED record (protocol section 5)."
+  },
+  "driver_gate_receipts_example": {
+   "registration_gate": 2,
+   "e1_gate": 3,
+   "run_log_starts": 3
+  },
+  "ok": true
  },
  "incomplete_rule": {
   "three_attempts": {
@@ -645,7 +747,7 @@
   },
   "summarize_registered": {
    "returncode": 1,
-   "message": "registered run refused: the E1 driver is running (pid 198); E1's completion receipt examples/dec01/a3t-v2-e1/results/dev_summary.json does not exist (E1 has not finished, or was killed and has not been resumed and completed). Registered runs wait until E1 has finished (protocol section 5); --allow-beside-e1 bypasses this with --workers 1 only, and is departure 13, which needs the owner's explicit ",
+   "message": "registered run refused: the E1 driver is running (pid 198); E1's completion receipt examples/dec01/a3t-v2-e1/results/dev_summary.json does not exist (E1 has not finished: its driver is running or was killed, or its summary step has not been run). Registered runs wait until E1 has finished (protocol section 5); --allow-beside-e1 bypasses this with --workers 1 only, and is departure 13, which needs ",
    "refused": true
   },
   "summarize_provenance_gate": {
@@ -720,7 +822,7 @@
     "gate_on_paths": {
      "absent": {
       "refused": true,
-      "message": "registered run refused: E1's completion receipt examples/dec01/a3t-v2-e1/results/dev_summary.json does not exist (E1 has not finished, or was killed and has not been resumed and completed). Registered runs wait until E1 has finished (protocol section 5); --allow-beside-e1 bypasses this with --worker"
+      "message": "registered run refused: E1's completion receipt examples/dec01/a3t-v2-e1/results/dev_summary.json does not exist (E1 has not finished: its driver is running or was killed, or its summary step has not been run). Registered runs wait until E1 has finished (protocol section 5); --allow-beside-e1 bypass"
      },
      "present": {
       "refused": false,
@@ -733,7 +835,7 @@
     "cases": {
      "e1_running_receipt_absent": {
       "refused": true,
-      "message": "registered run refused: the E1 driver is running (pid 999999); E1's completion receipt examples/dec01/a3t-v2-e1/results/dev_summary.json does not exist (E1 has not finished, or was killed and has not been resumed and completed). Registered runs wait until E1 has finished (protocol section 5); --allo",
+      "message": "registered run refused: the E1 driver is running (pid 999999); E1's completion receipt examples/dec01/a3t-v2-e1/results/dev_summary.json does not exist (E1 has not finished: its driver is running or was killed, or its summary step has not been run). Registered runs wait until E1 has finished (protoc",
       "ok": true
      },
      "e1_running_receipt_present": {
@@ -743,7 +845,7 @@
      },
      "killed_by_restart": {
       "refused": true,
-      "message": "registered run refused: E1's completion receipt examples/dec01/a3t-v2-e1/results/dev_summary.json does not exist (E1 has not finished, or was killed and has not been resumed and completed). Registered runs wait until E1 has finished (protocol section 5); --allow-beside-e1 bypasses this with --worker",
+      "message": "registered run refused: E1's completion receipt examples/dec01/a3t-v2-e1/results/dev_summary.json does not exist (E1 has not finished: its driver is running or was killed, or its summary step has not been run). Registered runs wait until E1 has finished (protocol section 5); --allow-beside-e1 bypass",
       "ok": true
      },
      "processes_unknown": {
@@ -802,7 +904,7 @@
   },
   "preflight_write_existing": {
    "refused": true,
-   "message": "preflight: /home/user/kcbs-drm/examples/dec01/a3s-fill/results/tmpvu92d762/MANIFEST.sha256 exists; refusing to overwrite it (pass --force only for a deliberate re-freeze, which is a new registration)",
+   "message": "preflight: /home/user/kcbs-drm/examples/dec01/a3s-fill/results/tmp9tqcze_z/MANIFEST.sha256 exists; refusing to overwrite it (pass --force only for a deliberate re-freeze, which is a new registration)",
    "stand_in_unchanged": true
   },
   "manifest_absent": true,
@@ -812,12 +914,12 @@
  "preflight": {
   "frozen": false,
   "current": {
-   "examples/dec01/a3s-fill/protocol.md": "1e90fc31eb7aeb142c058f8074e466272a3256d4d90ce2ed255c91e99e2a6d0c",
+   "examples/dec01/a3s-fill/protocol.md": "90d73032ffa345fc0e88e87d28151327ce8f6b154f8ec590d9fb1d18aff86cdf",
    "examples/dec01/a3s-fill/scripts/fill_lib.py": "eb61ce711659919524a312378c65891a1c143fde4e3dd177f52b001abfbcdede",
-   "examples/dec01/a3s-fill/scripts/run_fill.py": "f76a50f349f80b560def9ab2dbcf509a20d5d4161ec9866ed9ea118665feecc9",
-   "examples/dec01/a3s-fill/scripts/summarize_fill.py": "a2fcf8c2d7553e583dba09f9d029d97c4b977b14192baf932393301d72508699",
+   "examples/dec01/a3s-fill/scripts/run_fill.py": "34d83713272d4c6412eee478592981ae85f3ffbdffd76309c9ea11c6b5774988",
+   "examples/dec01/a3s-fill/scripts/summarize_fill.py": "03be2e4f8bfbcc955ff6f89a94ab7b1839968f355f6e1c96d261c3ed86857901",
    "examples/dec01/a3s-fill/scripts/preflight.py": "433f8418f7a65b9b524523f0560aaa1893d2989bb3846f40da0ce83db9632da8",
-   "examples/dec01/a3s-fill/scripts/codecheck.py": "607a0c978e5f831fa9f0cdd5adeb8ffe15cdadd082eb6610f8345f67cdb46dfa",
+   "examples/dec01/a3s-fill/scripts/codecheck.py": "964259ccc248ea4c4cbd5c628961035180a28be8bb794be1459fefe815a06580",
    "examples/nov30/byte-sensitivity/steady.py": "f09b2cd1d23d189f0b98e0a99082190a03a80431997d7fb1400e90cf9cc287f3",
    "examples/nov30/byte-sensitivity/steady.json": "b75a93fa30a32034f9162dd39c9f4caaaaafa2b354a9843f20e2861879371f2f",
    "scripts/evs_candidates.py": "1a9d83e747a531c13a23121de23aa5a524ecdcf20e447f42bad574b32a0c6e1d",

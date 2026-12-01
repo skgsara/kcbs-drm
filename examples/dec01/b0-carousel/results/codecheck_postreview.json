@@ -1,25 +1,36 @@
 {
- "note": "Code checks after round 2 (the independent check of the design-review fixes; registration draft; synthetic data and code only; no DEV capture, key or corpus file read).  Commit this file with the registration (protocol Status line and section 10 step 1).",
- "date": "2026-12-01T04:49:50+00:00",
- "round": 2,
- "git_head": "690357ba9b68a75f46b4de13ae249fca32cbc63d",
+ "note": "Code checks after round 3 (the second independent check, before the freeze; registration draft; synthetic data and code only; no DEV capture, key or corpus file read; E1's completion receipt never stat'd or opened by any check).  Commit this file with the registration (protocol Status line and section 10 step 1).",
+ "date": "2026-12-01T05:31:06+00:00",
+ "round": 3,
+ "git_head": "73a6cd3800ea1724a5e907c918be88476fdf776b",
  "python": "3.13.18",
  "numpy": "2.5.3",
  "conditions": "nice -n 19, one process at a time, E1 running beside (3 workers), TMPDIR in the session scratchpad",
  "files_sha256": {
-  "protocol.md": "0ccd7028cfcfa9caa292b0db57d2be8b725d72faa271766c791b8f66c5a4134c",
+  "protocol.md": "cbff93aae5773a43e7b0d710053f6bdad7255b569ed5cac02e3c7330ac1126bf",
   "scripts/b0lib.py": "415fb1854b61c50b859eab484273da20d15ccd6a4c6b4b7daca3cb2ca6e6befa",
-  "scripts/run_b0.py": "184000b6c041489355efcbd6ee6b1445f50e0acffe5c11670fb0de7b131608c8",
-  "scripts/summarize_b0.py": "ad1dee8d0047905cb1a302d6782a28fd49dda9506f80e01f8f2abf1f871760e3",
+  "scripts/run_b0.py": "98047e1ab421fd63af4e7b32139088679c8cfb0152d732bd517e31febc27b4b1",
+  "scripts/summarize_b0.py": "33cdda06eb2664471df9085cc607c51c75856e0d0c9e07d6614db802096b5195",
   "scripts/preflight.py": "a9c0cf9a63194d37dce89e8c8191ffa2cd4ae7031f18f47c6b5c079cbc7ef2c7",
-  "tests/test_b0.py": "c2204132a5582467be93bcd3b53a3ed1e796a880da962c88a5fe547c607d381d",
+  "tests/test_b0.py": "0667a4aefa9343273a8a6e03af57d88c119ec8ae94d05514aeda13c863074b4e",
   "tests/probe_predict.py": "233f67fa97de2a5a98d104474a36e1bd37b7a6b243c7f58ecb79d30ed5b18a35"
  },
+ "round3_changed_files": [
+  "protocol.md",
+  "scripts/run_b0.py",
+  "scripts/summarize_b0.py",
+  "tests/test_b0.py"
+ ],
+ "round3_unchanged_files": [
+  "scripts/b0lib.py",
+  "scripts/preflight.py",
+  "tests/probe_predict.py"
+ ],
  "unittest": {
   "command": "TMPDIR=<scratch> PYTHONDONTWRITEBYTECODE=1 nice -n 19 python3 -m unittest examples/dec01/b0-carousel/tests/test_b0.py",
   "output_tail": [
    "----------------------------------------------------------------------",
-   "Ran 50 tests in 23.890s",
+   "Ran 55 tests in 26.915s",
    "",
    "OK"
   ]
@@ -114,7 +125,8 @@
     "min_submultiple_ratio_doubled_P0": 3.257
    }
   ],
-  "identical_to_round1_receipt": true
+  "identical_to_round1_receipt": true,
+  "identical_to_round2_receipt": true
  },
  "prediction": {
   "command": "PYTHONDONTWRITEBYTECODE=1 nice -n 19 python3 examples/dec01/b0-carousel/tests/probe_predict.py tool <scratch dir>",
@@ -757,7 +769,8 @@
    }
   ],
   "rerun": "round 2, against the final b0lib.py (whose only change is a comment on MAX_FAILED_STREAK)",
-  "identical_to_round1_receipt_except_seconds": true
+  "identical_to_round1_receipt_except_seconds": true,
+  "not_rerun_in_round3": "its results depend only on scripts/b0lib.py, tests/probe_predict.py and the frozen tool, all unchanged since round 2 (sha256 in files_sha256 equal to round2_files_sha256)"
  },
  "output_sizes": {
   "note": "for the mid-run commits of protocol section 10 step 3",
@@ -786,6 +799,15 @@
    "keys_npz_bytes_max": 10540,
    "report_json_bytes_max": 5945
   }
+ },
+ "round2_files_sha256": {
+  "protocol.md": "0ccd7028cfcfa9caa292b0db57d2be8b725d72faa271766c791b8f66c5a4134c",
+  "scripts/b0lib.py": "415fb1854b61c50b859eab484273da20d15ccd6a4c6b4b7daca3cb2ca6e6befa",
+  "scripts/run_b0.py": "184000b6c041489355efcbd6ee6b1445f50e0acffe5c11670fb0de7b131608c8",
+  "scripts/summarize_b0.py": "ad1dee8d0047905cb1a302d6782a28fd49dda9506f80e01f8f2abf1f871760e3",
+  "scripts/preflight.py": "a9c0cf9a63194d37dce89e8c8191ffa2cd4ae7031f18f47c6b5c079cbc7ef2c7",
+  "tests/test_b0.py": "c2204132a5582467be93bcd3b53a3ed1e796a880da962c88a5fe547c607d381d",
+  "tests/probe_predict.py": "233f67fa97de2a5a98d104474a36e1bd37b7a6b243c7f58ecb79d30ed5b18a35"
  },
  "round1_files_sha256": {
   "protocol.md": "5d740a2f1bbb74b57c583241e0e2880b2a2b3fdc4603b7632f2dacf5ff9a006e",
