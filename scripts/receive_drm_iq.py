@@ -17,6 +17,8 @@ from drm_row_alignment import ROW_BYTES, read_msc, valid_packets
 from extract_iq_channel import extract
 from inspect_drm_signalling import inspect_file
 from project_evs_group import save_packet_projection
+from received_acoustic_fields import export_acoustic_fields
+from received_innovation import export_innovation
 from render_continuous import MODE_POSITIONS
 from salvage_msc_packets import salvage
 
@@ -90,6 +92,12 @@ def add_broadcast_outputs(report, out, transport_dir):
         projection = transport_dir / "direct-slots.npz"
         summary = save_packet_projection(snapshot, projection)
         report["direct_slots"] = dict(file=str(projection.relative_to(out)), **summary)
+        acoustic_path = transport_dir / "acoustic-fields.csv"
+        fields = export_acoustic_fields(projection, acoustic_path)
+        report["direct_acoustics"] = dict(file=str(acoustic_path.relative_to(out)), **fields)
+        innovation_path = transport_dir / "direct-innovation.npz"
+        innovation = export_innovation(projection, innovation_path)
+        report["direct_innovation"] = dict(file=str(innovation_path.relative_to(out)), **innovation)
 
 
 def combine_profiles(iq, out, dream, primary, initial_stat):

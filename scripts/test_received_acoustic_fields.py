@@ -1,0 +1,110 @@
+import csv
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+import numpy as np
+
+from received_acoustic_fields import export_acoustic_fields, gsc_parameters
+
+
+class AcousticFieldTests(unittest.TestCase):
+    def test_noisy_gsc_requires_direct_mode_and_band_before_energy(self):
+        word = np.zeros(33, np.uint8)
+        known = np.zeros(33, bool)
+        word[[0, 5, 6]] = [0x68, 0b10011011, 0x80]  # noisy, band 3, energy index 7
+        known[[0, 5, 6]] = True
+        fields = gsc_parameters(word, known)
+        self.assertEqual((fields["pitch_band_index"], fields["pitch_band_edge_hz"]), (3, 2375))
+        self.assertEqual(fields["energy_index"], 7)
+        known[6] = False
+        self.assertEqual(gsc_parameters(word, known), {k: v for k, v in fields.items()
+                                                       if k not in ("energy_index", "scaled_innovation_energy_db")})
+        known[5] = False
+        self.assertEqual(gsc_parameters(word, known), {})
+        known[5] = True
+        word[5] = 0xff
+        self.assertEqual(gsc_parameters(word, known), {})
+
+    def test_gsc_no_pitch_and_group_coordinate(self):
+        ticks = np.array([302], dtype=np.int64)
+        words = np.zeros((1, 20, 33), np.uint8)
+        known = np.zeros_like(words, bool)
+        words[0, 17, [0, 5, 6]] = [0x74, 0xc0, 0xfc]
+        known[0, 17, [0, 5, 6]] = True
+        words[0, 18] = words[0, 17]  # no observations on this slot
+        with TemporaryDirectory() as tmp:
+            projection = Path(tmp) / "direct-slots.npz"
+            dest = Path(tmp) / "fields.csv"
+            np.savez(projection, ticks=ticks, direct_octets=words, direct_octet_mask=known)
+            report = export_acoustic_fields(projection, dest)
+            with dest.open() as stream:
+                row, = csv.DictReader(stream)
+        self.assertEqual((report["slots_with_observed_mode"], report["slots_with_fields"]), (1, 1))
+        self.assertEqual([row[k] for k in ("counter", "phase", "cycle", "position")], ["100", "2", "4", "2"])
+        self.assertEqual(row["mean_gain_index"], "63")
+        self.assertEqual(row["pitch_band_index"], "0")
+        self.assertEqual(row["pitch_band_edge_hz"], "")
+        self.assertEqual(row["scaled_innovation_energy_db"], "")
+
+    def test_sparse_joint_gains_require_their_index_octets_and_mode(self):
+        words = np.full((1, 20, 33), 0xff, np.uint8)
+        words[0, :4, 0] = [0x50, 0x58, 0x58, 0x50]
+        known = np.zeros_like(words, bool)
+        known[0, 0, [0, 11, 12]] = True  # GENERIC sf0
+        known[0, 1, [0, 17, 18]] = True  # VOICED sf1, with no sf0 observation
+        known[0, 2, [17, 18]] = True     # gain bytes alone, no mode
+        known[0, 3, :] = True            # full-word control for sf2 and sf3
+        with TemporaryDirectory() as tmp:
+            source, dest = Path(tmp) / "direct.npz", Path(tmp) / "fields.csv"
+            np.savez(source, ticks=[4], direct_octets=words, direct_octet_mask=known)
+            report = export_acoustic_fields(source, dest)
+            with dest.open() as stream:
+                rows = list(csv.DictReader(stream))
+        self.assertEqual([r["position"] for r in rows], ["1", "2", "4"])
+        self.assertEqual([r["branch"] for r in rows], ["swb_generic_tbe", "swb_voiced_tbe", "swb_generic_tbe"])
+        for row, expected in zip(rows, ({0}, {1}, {0, 1, 2, 3}), strict=True):
+            for sub in range(4):
+                columns = [row[f"{name}_sf{sub}"] for name in ("joint_gain_index", "pitch_gain", "innovation_factor")]
+                if sub in expected:
+                    self.assertEqual(columns[0], "63")
+                    self.assertAlmostEqual(float(columns[1]), 1.1911, places=5)
+                    self.assertAlmostEqual(float(columns[2]), 0.6722, places=5)
+                else:
+                    self.assertEqual(columns, ["", "", ""])
+        self.assertEqual(report["by_field"]["joint_gain_index_sf0"], 2)
+
+    def test_export_preserves_fractional_pitch_period(self):
+        words = np.zeros((1, 20, 33), np.uint8)
+        known = np.zeros_like(words, bool)
+        words[0, 0, [0, 6, 17, 18]] = [0x50, 1, 0, 8]
+        known[0, 0, [0, 6, 17, 18]] = True
+        with TemporaryDirectory() as tmp:
+            projection = Path(tmp) / "direct-slots.npz"
+            dest = Path(tmp) / "fields.csv"
+            np.savez(projection, ticks=[0], direct_octets=words, direct_octet_mask=known)
+            export_acoustic_fields(projection, dest)
+            with dest.open() as stream:
+                row, = csv.DictReader(stream)
+        self.assertEqual(float(row["midframe_lag_samples"]), 34.25)
+        self.assertAlmostEqual(float(row["midframe_pitch_hz"]), 12800 / 34.25)
+
+    def test_direct_transform_headers_and_missing_mode(self):
+        words = np.zeros((1, 20, 33), np.uint8)
+        known = np.zeros_like(words, bool)
+        words[0, :8, 0] = [0xfc, 0xfd, 0xfe, 0xff, 0xf8, 0xfa, 0xfc, 0xf8]
+        known[0, :6, 0] = True
+        with TemporaryDirectory() as tmp:
+            projection = Path(tmp) / "direct-slots.npz"
+            dest = Path(tmp) / "fields.csv"
+            np.savez(projection, ticks=[0], direct_octets=words, direct_octet_mask=known)
+            report = export_acoustic_fields(projection, dest)
+            with dest.open() as stream:
+                rows = list(csv.DictReader(stream))
+        self.assertEqual(report["slots_with_observed_mode"], 6)
+        self.assertEqual(report["by_branch"], {"swb_tcx20": 4, "swb_hq": 1})
+        self.assertEqual(report["by_field"], {"tcx_coder_type": 4, "tcx_vad": 4, "hq_class_high_bit": 1})
+        self.assertEqual([(r["mode_hex"], r["tcx_coder_type"], r["tcx_vad"], r["hq_class_high_bit"])
+                          for r in rows],
+                         [("FC", "inactive", "0", ""), ("FD", "unvoiced", "1", ""),
+                          ("FE", "voiced", "1", ""), ("FF", "generic", "1", ""), ("F8", "", "", "0")])

@@ -1,0 +1,77 @@
+{
+  "receivers": {
+    "3205": {
+      "projection_sha256": "14278c29def1ddaaf3a56a9e9b3ba6c6751873c444c4f3cc88aa11880ef3ff06",
+      "supplied_in_overlap": 990,
+      "modes": {
+        "FF": 606,
+        "F8": 187,
+        "FE": 157,
+        "FD": 13,
+        "FC": 27
+      },
+      "fields": {
+        "slots_with_observed_mode": 1320,
+        "slots_with_fields": 1320,
+        "by_branch": {
+          "swb_hq": 305,
+          "swb_tcx20": 1015
+        },
+        "by_field": {
+          "hq_class_high_bit": 305,
+          "tcx_coder_type": 1015,
+          "tcx_vad": 1015
+        }
+      },
+      "comparisons": {
+        "TCX_eligible": 803,
+        "TCX_match": 803,
+        "VAD_eligible": 803,
+        "VAD_match": 803,
+        "HQ_eligible": 187,
+        "HQ_match": 187
+      },
+      "mismatches": []
+    },
+    "6140": {
+      "projection_sha256": "8b4cd5ad3caa7ca69fe1240158d1d437df0ab35d3fa78e7a1312deaede12346c",
+      "supplied_in_overlap": 1005,
+      "modes": {
+        "FF": 607,
+        "F8": 195,
+        "FE": 163,
+        "FD": 13,
+        "FC": 27
+      },
+      "fields": {
+        "slots_with_observed_mode": 1340,
+        "slots_with_fields": 1340,
+        "by_branch": {
+          "swb_hq": 317,
+          "swb_tcx20": 1023
+        },
+        "by_field": {
+          "hq_class_high_bit": 317,
+          "tcx_coder_type": 1023,
+          "tcx_vad": 1023
+        }
+      },
+      "comparisons": {
+        "TCX_eligible": 810,
+        "TCX_match": 810,
+        "VAD_eligible": 810,
+        "VAD_match": 810,
+        "HQ_eligible": 195,
+        "HQ_match": 195
+      },
+      "mismatches": []
+    }
+  },
+  "union_in_ledger": "6140 covers 3205 in this receiver pair; see iq-projection-score.json",
+  "decoder_trace_binary_sha256": "b2d232b00f20ee276cd952a4c5058a859516f6199624e777f839940d415de3de",
+  "published_g192_sha256": "2ae4c7d6f186558db6f96cfc9c4c613e4d9702175f3980c855784fb3b4b32738",
+  "published_frame_ledger_sha256": "fef5176e472eb830ed9c1686476a7ec5b0bc47d578ff83e33bfe35c574209e5a",
+  "decoded_pcm_sha256": "fd777a6aab598bbeedcb226078a551e46a2b065ecdb4f290a5a79455a9e96194",
+  "published_pcm_sha256": "fd777a6aab598bbeedcb226078a551e46a2b065ecdb4f290a5a79455a9e96194",
+  "scope": "TCX two-bit coder type, derived VAD, and directly received high bit of HQ class. Other transform fields have no independently checkable values here. Published programme includes inferred frames and erasures."
+}

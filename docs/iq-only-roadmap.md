@@ -4,6 +4,8 @@
 
 The plan follows the [next-steps memo](next-steps-memo-2026-12-01.md). The memo came from four independent proposals, each checked by a verifier told to refute it. Changes since November 30:
 
+The receiver can now read part of the speech excitation directly from IQ. A four-source development test synthesized speech from the directly carried octets and scored a median 0.245 eSTOI against the 0.60 listening gate. Providing the same synthesizer with the true spectral envelope from the reference PCM raised the median to 0.663. Estimating the envelope from IQ remains an open part of the speech roadmap. [Receiver results and controls](../examples/dec01/direct-acoustics/README.md)
+
 | Track | Status | Next | Decision point |
 |---|---|---|---|
 | **A3.1-T · TCX20 role 1** | **v2 frozen** ([protocol](../examples/dec01/a3t-v2/protocol.md), commit `3d19258`). On syn-dev at n_gate ≥ 4: 132 of 170 roles exact j5–j8, 0 wrong. Its j9 rule is safe only while the truth's class survives the gate: in truth-removed pools, all 16 of its j9 commits were wrong | **E1 about half done** ([protocol](../examples/dec01/a3t-v2-e1/protocol.md), commit `39eba87`): v2's gate on text-labelled DEV role 0 at 4–7 gate frames, 2,441 instances. 1,297 were recorded when it was stopped at the end of the December 1 session; about 7 h of run time remain. [Resume steps](handoff-2026-12-01.md#start-here-next-session) | E1's verdict chooses among v2, v2.1 (no widened beam, the expected outcome) and a v3. j9 on broadcast only if the whole-role truth failure rate is low |

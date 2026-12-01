@@ -63,6 +63,7 @@ class DiversityTests(unittest.TestCase):
                 self.assertEqual(assemblies, [1])
                 self.assertNotIn("coverage", report)
                 self.assertNotIn("direct_slots", report)
+                self.assertNotIn("direct_acoustics", report)
                 self.assertEqual(report["unique_complete_counters"], 1)
 
     def test_extra_pass_with_conflicting_identity_cannot_join_primary(self):
@@ -71,6 +72,7 @@ class DiversityTests(unittest.TestCase):
         self.assertNotIn("unique_complete_counters", report["diversity"])
         self.assertNotIn("coverage", report["diversity"])
         self.assertNotIn("direct_slots", report["diversity"])
+        self.assertNotIn("direct_acoustics", report["diversity"])
         self.assertNotIn(3, assemblies)
         self.assertNotIn(2, assemblies)
         self.assertEqual(report["unique_complete_counters"], 1)
@@ -86,6 +88,11 @@ class DiversityTests(unittest.TestCase):
         self.assertEqual(combined["confirmed_direct_bits"], 3 * 10560)
         self.assertEqual(combined["file"], "diversity/transport/direct-slots.npz")
         self.assertEqual(combined["full_clear_words"], 0)
+        for result, prefix in ((report, ""), (report["diversity"], "diversity/")):
+            fields = result["direct_acoustics"]
+            self.assertEqual(fields["file"], prefix + "transport/acoustic-fields.csv")
+            self.assertEqual(sum(fields["by_branch"].values()), fields["slots_with_fields"])
+            self.assertLessEqual(fields["slots_with_fields"], fields["slots_with_observed_mode"])
         self.assertEqual(report["unique_complete_counters"], 1)
         self.assertEqual(report["crc_valid_assigned_units"], 3)
 

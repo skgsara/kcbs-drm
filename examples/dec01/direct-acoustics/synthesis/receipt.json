@@ -1,0 +1,100 @@
+{
+  "method": "Leave-one-source-out direct-acoustic regression and noise vocoder",
+  "hashes": {
+    "examples/dec01/direct-acoustics/synthesis/protocol.md": "7e87a7c0bc815f99070d76c5307223c25a776ea2e0830694718982da1c9afb85",
+    "examples/dec01/direct-acoustics/synthesis/score.py": "3aa3db0376e80f2b9f481f222729b1792111d977e57cd702cb5be7e220b6506f",
+    "examples/dec01/direct-acoustics/score.py": "9ba0b9820b516299d3385d6e951e5840e63d4793565f65d368d6603e08a8fe24",
+    "scripts/evs_direct_acoustics.py": "e6eb56615c6ac524da8c23379f7d11cb298ad0e13614c79441f47b91e5f7d370",
+    "work/evs_gcc_independent/EVS_dec": "e07384175dad995379fb738a79e949cd2d25b002f65ad0fa6bda6b8f7a1f0184",
+    "work/evs_gcc_independent/EVS_cod": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7"
+  },
+  "folds": [
+    {
+      "target": "librivox-ko-hyun-01",
+      "donors": [
+        "librivox-en-spc160-duringmusic",
+        "librivox-en-spc160-withaflower",
+        "librivox-en-spc160-anticipation"
+      ],
+      "frames": 7500,
+      "samples": 4800000,
+      "donor_frames": 7118,
+      "active_columns": 14052,
+      "max_solver_iterations": 61,
+      "source_sha256": "ed452141858a7573edca5254cf4ba1150dfb22d32dbb57f688a6ee424aa78c02",
+      "stream_sha256": "b4c2bfb0b5d55bc439e1ca05ad2cdb24079229e290916e1cce4704b534f1cbf3",
+      "pcm_sha256": "8106cd8a71d2cdb6c98f1ac4f198cddc6705860e0d4def939a9a80a44f6dcf28",
+      "estoi": {
+        "observed": 0.08603178775283245,
+        "shuffled": 0.004414335885060186
+      },
+      "difference": 0.08161745186777226
+    },
+    {
+      "target": "librivox-en-spc160-duringmusic",
+      "donors": [
+        "librivox-ko-hyun-01",
+        "librivox-en-spc160-withaflower",
+        "librivox-en-spc160-anticipation"
+      ],
+      "frames": 2284,
+      "samples": 1461760,
+      "donor_frames": 12334,
+      "active_columns": 16029,
+      "max_solver_iterations": 76,
+      "source_sha256": "ff853bd1263f8fed9f727ad78c716c964fa1f2ad8d61c4c6061dec6402500b10",
+      "stream_sha256": "e32be02b138700c038a2fdaec058795e62cf7492d76fee8204c0d38a9252dbf7",
+      "pcm_sha256": "99fa684dae568fe1eaa6c6fe76dbf11d6b53d93fb54b6e252d502028426f8e1e",
+      "estoi": {
+        "observed": 0.2594379635165466,
+        "shuffled": -0.016649018590350097
+      },
+      "difference": 0.2760869821068967
+    },
+    {
+      "target": "librivox-en-spc160-withaflower",
+      "donors": [
+        "librivox-ko-hyun-01",
+        "librivox-en-spc160-duringmusic",
+        "librivox-en-spc160-anticipation"
+      ],
+      "frames": 2412,
+      "samples": 1543680,
+      "donor_frames": 12206,
+      "active_columns": 16014,
+      "max_solver_iterations": 75,
+      "source_sha256": "f76de68d452937db825456a3cfc7f76a248fb73dcb1e6ce441114652a1855e14",
+      "stream_sha256": "54767e310b47bca2f62c6f9f252aac581d275439424eea245134206db18608ff",
+      "pcm_sha256": "2be88a1f155b0b404a1423c49e400aef128259633e56281f349f6dfc7a5e713c",
+      "estoi": {
+        "observed": 0.22999889356572684,
+        "shuffled": -0.006821865176054581
+      },
+      "difference": 0.2368207587417814
+    },
+    {
+      "target": "librivox-en-spc160-anticipation",
+      "donors": [
+        "librivox-ko-hyun-01",
+        "librivox-en-spc160-duringmusic",
+        "librivox-en-spc160-withaflower"
+      ],
+      "frames": 2422,
+      "samples": 1550080,
+      "donor_frames": 12196,
+      "active_columns": 16011,
+      "max_solver_iterations": 77,
+      "source_sha256": "02201621eb172d9969a3d4a735ae7f680520663ddc112963399109d3792b5618",
+      "stream_sha256": "7e04d59a58dff251f128891501d12105133e170f22c5e09357415fc4cc16769b",
+      "pcm_sha256": "2e2fdce7980c2826e86a2adaba69068519453a7c8bbff90e102268788fe0e8de",
+      "estoi": {
+        "observed": 0.25903619619097634,
+        "shuffled": -0.0037407881357287387
+      },
+      "difference": 0.2627769843267051
+    }
+  ],
+  "median_estoi": 0.2445175448783516,
+  "median_paired_difference": 0.24979887153424324,
+  "broadcast_demonstration_eligible": false
+}
