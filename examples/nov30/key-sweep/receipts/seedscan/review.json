@@ -1,0 +1,79 @@
+{
+ "verdict": "FINAL: the seed scan's null stands within its stated coverage. All 18 generators ran the whole 2^32 seed range (exit 0 and the done line) and found their planted key. No real target is matched in all 16 bytes; the longest match is 6 bytes, in one line, at chance. summary.json (18 run, complete, controls pass, verdict null) equals my independent recomputation. All 85,258 real-target lines in the 13 kept logs are confirmed by my own generator implementations, and 27 re-scanned windows reproduce the logs exactly. The decoy negative is clean and consistent with the full logs. The binary is the committed source, unchanged throughout. All six phase-2 findings are fixed in the final draft, which is faithful to the receipts. Five small new items remain (N1–N5, all minor wording); none affects the result.",
+ "checked_for_18th_generator": [
+  "mt19937_seedseq.json: returncode 0; stderr 'done mt19937_seedseq 0..4294967296'; seconds 9745.8 (162 min); seed_lo 0, seed_hi 4294967296, threads 3; seedscan_sha256 91bf6019…890d (= the binary, = a fresh build of the committed seedscan.c); planted (3784886501, low8/s3, 1, 433a609a…) equals the resume-check plant, sha256(name)[:4] and my reference stream.",
+  "mt19937_seedseq.txt.gz is byte-identical to scan-out/mt19937_seedseq.txt: 7451 lines, no malformed or duplicate lines; plant found exactly once at 16 bytes (787 plant lines, 786 of them 4–15-byte prefix collisions); 6664 real-target lines, lengths {'4': 6636, '5': 28}, no 16-byte line.",
+  "Line-level check with my ref.py: 6664 lines, 0 length mismatches; 6664 distinct events (no clumping); ≥5-byte events 28 vs 26.03 expected, ≥6 0 vs 0.1017.",
+  "Window re-scans (production binary, 4 threads now allowed, the full run's target list with the plant first): random window [4230060453, 4234254757]: 3 lines, equal True; plant window [3782789349, 3786983653]: 7 lines, equal True; top-edge window [4290772992, 4294967296]: 8 lines, equal True. The top-edge window ends at 2^32.",
+  "summary.json recomputed by my own code (receipts_check.py): {'generators_run': 18, 'complete': True, 'controls_all_pass': True, 'verdict': 'null'}, equal to the committed values {'generators_run': 18, 'complete': True, 'controls_all_pass': True, 'verdict': 'null'}. Per-generator fields equal for all 13 logged generators. The 5 carried rows equal the rows verified in phase 1.",
+  "decoy_negative.json (4 threads, SHA 91bf6019…): my independently computed windows and decoys equal its own. For all 18 generators, window, real/decoy counts by target, length histograms and decoy full matches equal the prelim. 0 decoy full matches. full_log_consistent is True for the 13 kept-log generators and None for the 5 carried. Real 69–104 (mean 84.4), decoys 58–216 (mean 101), 9/9 inside. My own count for mt19937_seedseq's decoy window against its log agrees (47 four-byte lines, same per-target counts).",
+  "events.json and seedscan_events.py: the grouping (target, 16 window bytes from seedscan --plant) over lines of 5+ bytes is the definition I used. Per-generator events equal mine (e.g. dotnet 11, minstd48271 1, glibc_random 18 with one ≥6), totalling 209 and 1. The script is correct.",
+  "Expected values: conditional on the observed distinct 4-byte events (56,748 in the 13 logs) and on each target's next-byte values, ≥5-byte events 221.08 (observed 209) and ≥6-byte 0.866 (observed 1). The draft's 'about 221' is right; 'about 0.86' should be 0.87. The coordinator's method (195.05 + 26.15) differs slightly from mine (195.05 + 26.03) because mt19937_seedseq's 4-byte count came in below its prior expectation; the rounding is the same.",
+  "All 13 kept logs: 85258 real-target lines, 0 mismatches against my reference; length totals 85,021 / 236 / 1 at 4 / 5 / 6 bytes; 0–28 five-byte lines per log; total 19.6 h; all equal the draft."
+ ],
+ "p2_findings_status": {
+  "P2-F1": "fixed. 'as enumerated' and 'about 2.7 × 10^13 distinct' appear in the top block, table row, 'What was compared' and null statement. The reduced seed spaces (rand_r 2^27, 15-bit LCGs 2^31, .NET 2^31, MINSTD 2^31−1), shift equivalence and low-bit periodicity are named. The chance figure is now 'at most about 10^-24'.",
+  "P2-F2": "fixed. The rand_r (7 events, 64 seeds × 39 offsets) and MINSTD (rotation, 520 lines, 116 events) explanation, with P(no 5-byte event) 0.97 / 0.65, plus the mrand48 low-count explanation.",
+  "P2-F3": "fixed. make_results.py computes the plant count (sum of planted_found), the longest match with its line and generator count, the 5-byte range, kept-log plant counts, the inside-range count and the no-SHA list. With --final it asserts verdict null, complete, controls pass, 18 plants, no full real match, 0 decoy full matches, 13 consistent logs, 9/9 inside and the Borland 78/132 shape before writing. The receipts satisfy every assertion (checked independently above).",
+  "P2-F4": "fixed. 'Several plants are found many times, for structural reasons', with the kept-log counts (Java 9,984; rand_r 2,080; minstd48271 520; minstd16807 34; .NET 2; the other eight once). Verified against the logs.",
+  "P2-F5": "fixed. The 'Result: null' bullet says that for the five carried runs the full-run test matched seed and extraction only, and the offset was checked in both resume checks' windows.",
+  "P2-F6": "fixed. (a) The decoy control was 'added during the scan, after the phase-1 review, and is not in the registration'. (b) The partial mt19937_seedseq log is 'not kept; checked just before the relaunch'. (c) Plants are found 'at the real counters where the construction uses them'.",
+  "phase-1": "F1 and F8 fixed in run_seedscan.py. F10 fixed for future runs and disclosed for the 17 result files without a SHA. F2, F3, F4, F11 and the minor items F5–F7 and F9 are disclosed on the results page. F5–F7 and F9 also appear as follow-ups in the handoff patch."
+ },
+ "cleared": [
+  "Final draft results page (only {{REVIEW}} open), every number re-checked against the receipts.",
+  "Top block: 5.24 × 10^13 as enumerated with ≈2.7 × 10^13 distinct; 18 of 18 plants; the planted-controls wording; five reviewed families with the seed-scan qualification; timeline (finish 04:38 UTC = the mt19937_seedseq result file and commit time; 9,745.8 s after the 01:55 relaunch).",
+  "Table row: coverage text, 18/18, reviewer's 18 + 0/5, decoy cell, 'null stands', '**null**'.",
+  "Seed-scan section: the receipts list; 'Result: null'; the generator list with the Java int-seed note; 'What was compared' (412/716, 51,436,528,336,896, 27.0/0.70, 9.5 × 10^11, 5.24 × 10^13, the repeat causes); the per-generator table (plants, minutes, candidate counts, longest matches) equal to the result files and summary.json; match lengths; Plants; the decoy section; interruptions; the binary; the disclosure (17 without SHA); deviations; minor items.",
+  "Null statement and Not-covered additions: consistent with phase 1 and phase 2.",
+  "make_docs.py patches apply cleanly to git HEAD (run in check-only mode, which writes nothing; texts inspected in memory). Roadmap: 'C is closed', 'No hit. C is closed.', the five-family bullet, the decision 'Treat the keystream as sound', the 'C · Closed' paragraph, and the stride-3/randrange shortfall noted. Handoff: 'null; closed', the results-table row, '18/18 plants found' in both resume checks, the follow-up list (matching my findings). No stale 'so far', 'paused' or '5 of 18' text remains in either patched document. Exceptions: N1, N2, N4."
+ ],
+ "confirmed": [
+  {
+   "id": "N1",
+   "severity": "minor",
+   "location": "make_docs.py, handoff 'The seed scan (finished)', 'Re-running from scratch'",
+   "problem": "'The full run takes about 17 hours with 3 threads.' That was the 17-generator total; with mt19937_seedseq (162 min) the generators took 19.6 hours.",
+   "evidence": "Sum of 'seconds' over the 18 result files = 70,572.5 s = 19.6 h (receipts_check.py); the results draft says 19.6 hours.",
+   "fix": "'about 20 hours with 3 threads'."
+  },
+  {
+   "id": "N2",
+   "severity": "minor",
+   "location": "make_docs.py, roadmap C section bullet 'The seed scan tried every 32-bit seed … at offsets 0..64'",
+   "problem": "The offset range is stated without its limits. 0..64 holds at stride 1 only; stride 3 reaches 0..38 (0..34 for word streams) and the Python randrange stream reaches 0..n−16. The next paragraph says the stride-3 and randrange coverage is shorter than registered, so this is wording, not a hidden gap.",
+   "evidence": "phase-1 coverage map (out_coverage.json); results page 'Offsets' deviation.",
+   "fix": "'at offsets 0..64 at stride 1 (less at stride 3 and in the Python randrange stream)'."
+  },
+  {
+   "id": "N3",
+   "severity": "minor",
+   "location": "results draft, Match lengths: '… 1 of 6 or more against about 0.86'",
+   "problem": "The expected ≥6-byte count over the 13 logs is 0.866, which rounds to 0.87. The text also does not say where the expected values come from (they are conditional on the observed distinct 4-byte events).",
+   "evidence": "linecheck.py over 13 logs: ge5_exp 221.08, ge6_exp 0.8662.",
+   "fix": "'against about 221 expected and 1 of 6 or more against about 0.87 (the review's estimate, given the observed 4-byte events)'."
+  },
+  {
+   "id": "N4",
+   "severity": "minor",
+   "location": "results draft receipts bullet; make_docs.py handoff 'Receipts' bullet",
+   "problem": "The results page lists the review records as 'review_phase1.json, review.json', but review_phase2.json will also be committed. The handoff says 'the two-phase review record' (there are three files) and 'per-generator result files and hit logs' (hit logs exist for 13 of 18).",
+   "evidence": "Coordinator's plan: commit review.json and keep review_phase2.json; receipts/seedscan has 13 .txt.gz.",
+   "fix": "List review_phase1.json, review_phase2.json and review.json. In the handoff: 'hit logs for the 13 generators run after the first resume' and 'the review records (phase 1, phase 2, final)'."
+  },
+  {
+   "id": "N5",
+   "severity": "minor",
+   "location": "results draft, Match lengths, rand_r sub-bullet",
+   "problem": "'rand_r's output depends only on the seed modulo 2^27 … one event can appear at 64 seeds × 39 offsets.' The 64 comes from byte 1 (and the low 16 bits) depending on the seed modulo 2^26; modulo 2^27 alone gives 32. Optional precision.",
+   "evidence": "Largest rand_r clump: byte1/s3, 2,496 lines = 64 seeds × 39 offsets, 39 residues mod 2^26 (phase 2).",
+   "fix": "'… depends only on the seed modulo 2^27 (byte 1 and the low 16 bits modulo 2^26) …'."
+  }
+ ],
+ "refuted": [
+  "mt19937_seedseq's 28 five-byte lines (the joint maximum per log) being suspicious: they are 28 distinct events against 26.0 expected, and the generator has no clumping.",
+  "The final decoy run with 4 threads differing from the 1-thread prelim: every per-generator field is identical, as expected for a deterministic scan.",
+  "Carried rows drifting in the final summary.json: they still equal the phase-1 verified rows."
+ ],
+ "summary_for_results_page": "An independent reviewer checked the seed scan in two phases: the code and coverage while it ran, and the receipts and this text after all 18 generators finished. All 18 generators were reimplemented from library sources and specifications, and compared with glibc, CPython, NumPy, libstdc++ and the JVM over 63 seeds, including the edges (0 mismatches). The binary is byte-identical to the committed source. The reviewer's own 18 plants inside the stated coverage were all found, and none of 5 outside it. Every real-target line in the 13 kept hit logs (85,258) was re-derived with the reviewer's own generators, and re-scanned windows reproduce the logs exactly. summary.json was recomputed independently and agrees. Grouped into distinct events, the 5- and 6-byte matches are at chance: 209 against about 221 expected, and 1 against about 0.87. The decoy negative is clean. The review's verdict: the null stands within the stated coverage. Its limits are disclosed above: the stride-3 and Python randrange offsets fall short of the registration, several byte-draw idioms are outside the streams, the 5.24 × 10^13 windows are an enumerated count (about half repeat), and the five earliest runs have no hit logs. The review records are review_phase1.json, review_phase2.json and review.json."
+}
