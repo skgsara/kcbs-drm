@@ -1,0 +1,889 @@
+{
+ "arm": "syn",
+ "starts": [
+  {
+   "utc": "2026-12-01T01:16:47+00:00",
+   "argv": [
+    "examples/dec01/a3t-v2-e1/scripts/e1_adapter.py",
+    "--arm",
+    "syn",
+    "--limit",
+    "2",
+    "--ms",
+    "4,7",
+    "--workers",
+    "3",
+    "--tag",
+    "codecheck"
+   ],
+   "git_head": "d47a3512b061be288816d4b9bbe0a61d9c70e8a4",
+   "preflight_v2": {
+    "frozen": true,
+    "manifest_sha256": "591ef08661a0b452b034082fd43de16711d553741cb3b918321bb929ebe486ab",
+    "entries": 21,
+    "mismatches": {},
+    "entries_not_in_manifest": []
+   },
+   "preflight_e1": {
+    "frozen": false,
+    "current": {
+     "examples/dec01/a3t-v2-e1/protocol.md": "c1b883b53e4980dd61891a73f323dc4c05f65743f3dbe8d97c2bd3c959ae41af",
+     "examples/dec01/a3t-v2-e1/scripts/e1_adapter.py": "2377c8af7921ab226153003a55c80403f838eba28e9cb2cc9e2003d140c80a39",
+     "examples/dec01/a3t-v2-e1/scripts/e1_summarize.py": "0d4fc041cf36b1264740783e193207c496f521645eb525481ed9e1793e45cf4b",
+     "examples/dec01/a3t-v2-e1/scripts/test_e1_summarize.py": "86388d2416a33be9b65d7c5197b0aca4a7e6fec3aee0c8bceed991cf2ed624ee",
+     "examples/dec01/a3t-v2/MANIFEST.sha256": "591ef08661a0b452b034082fd43de16711d553741cb3b918321bb929ebe486ab",
+     "examples/nov28/blind-mask-benchmark/split.json": "b9708ca4c58bce9f4dddad8ce7d3311bfde53731808b186f25e68d7634bfebeb",
+     "examples/nov30/a3h/tcx20/results/wrong_key_check.json": "67f0a61c546a1d4e050b72ddd33de87adce332c399e9020a87006faab4ccb7a7",
+     "contrib/kcbsdrm/scripts/pair_analyze.py": "e5fcefdd72f71bad4e3e17300ca35f564dbc4ae0de4221045dca1620bd7dcb1e",
+     "scripts/evs_candidates.py": "1a9d83e747a531c13a23121de23aa5a524ecdcf20e447f42bad574b32a0c6e1d",
+     "scripts/render_continuous.py": "803978808649436ab494c4e6b0b5d4986a64c47161d74fdd37008313ffd71e10",
+     "scripts/build_evs_gcc_independent.py": "d69cf9e3b5eaa514bac5edb3925227502d7b17a3ab59b940635fef781281d308"
+    }
+   },
+   "loaded_modules": {
+    "pipelib": "/home/user/kcbs-drm/examples/dec01/a3t-v2/scripts/pipelib.py",
+    "v2rule": "/home/user/kcbs-drm/examples/dec01/a3t-v2/scripts/v2rule.py",
+    "tcxprobe": "/home/user/kcbs-drm/work/a3h/tcx20/probe/tcxprobe.py"
+   },
+   "numpy": "2.5.3",
+   "python": "3.13.18",
+   "inputs_sha256": {},
+   "exclusions": {},
+   "reads": {},
+   "probe_sha256": "05f429ebd81479182f9ddc45a0aee6b80579b2bd6f12ffdfe7ba9a80c9574759",
+   "plan": [
+    {
+     "src": "nov27-programme",
+     "m": 4,
+     "groups": 2,
+     "instances": 0
+    },
+    {
+     "src": "wangjaesan-02-seashore",
+     "m": 4,
+     "groups": 2,
+     "instances": 1
+    },
+    {
+     "src": "librosa-vibeace",
+     "m": 4,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "librosa-brahms",
+     "m": 4,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "librosa-fishin",
+     "m": 4,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "wjs-01-happy-country",
+     "m": 4,
+     "groups": 2,
+     "instances": 1
+    },
+    {
+     "src": "wjs-04-merry-laughter",
+     "m": 4,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "wjs-07-wellside",
+     "m": 4,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "wjs-10-return-voyage",
+     "m": 4,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "wjs-13-cuckoos",
+     "m": 4,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "nov27-programme",
+     "m": 7,
+     "groups": 2,
+     "instances": 0
+    },
+    {
+     "src": "wangjaesan-02-seashore",
+     "m": 7,
+     "groups": 2,
+     "instances": 1
+    },
+    {
+     "src": "librosa-vibeace",
+     "m": 7,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "librosa-brahms",
+     "m": 7,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "librosa-fishin",
+     "m": 7,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "wjs-01-happy-country",
+     "m": 7,
+     "groups": 2,
+     "instances": 1
+    },
+    {
+     "src": "wjs-04-merry-laughter",
+     "m": 7,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "wjs-07-wellside",
+     "m": 7,
+     "groups": 2,
+     "instances": 1
+    },
+    {
+     "src": "wjs-10-return-voyage",
+     "m": 7,
+     "groups": 2,
+     "instances": 0
+    },
+    {
+     "src": "wjs-13-cuckoos",
+     "m": 7,
+     "groups": 2,
+     "instances": 2
+    }
+   ],
+   "instances": {
+    "nov27-programme/m4": [],
+    "wangjaesan-02-seashore/m4": [
+     1
+    ],
+    "librosa-vibeace/m4": [
+     0,
+     1
+    ],
+    "librosa-brahms/m4": [
+     0,
+     1
+    ],
+    "librosa-fishin/m4": [
+     0,
+     1
+    ],
+    "wjs-01-happy-country/m4": [
+     1
+    ],
+    "wjs-04-merry-laughter/m4": [
+     0,
+     1
+    ],
+    "wjs-07-wellside/m4": [
+     0,
+     1
+    ],
+    "wjs-10-return-voyage/m4": [
+     0,
+     1
+    ],
+    "wjs-13-cuckoos/m4": [
+     0,
+     1
+    ],
+    "nov27-programme/m7": [],
+    "wangjaesan-02-seashore/m7": [
+     1
+    ],
+    "librosa-vibeace/m7": [
+     0,
+     1
+    ],
+    "librosa-brahms/m7": [
+     0,
+     1
+    ],
+    "librosa-fishin/m7": [
+     0,
+     1
+    ],
+    "wjs-01-happy-country/m7": [
+     1
+    ],
+    "wjs-04-merry-laughter/m7": [
+     0,
+     1
+    ],
+    "wjs-07-wellside/m7": [
+     1
+    ],
+    "wjs-10-return-voyage/m7": [],
+    "wjs-13-cuckoos/m7": [
+     0,
+     1
+    ]
+   },
+   "groups": {
+    "nov27-programme": [
+     0,
+     1
+    ],
+    "wangjaesan-02-seashore": [
+     0,
+     1
+    ],
+    "librosa-vibeace": [
+     0,
+     1
+    ],
+    "librosa-brahms": [
+     0,
+     1
+    ],
+    "librosa-fishin": [
+     0,
+     1
+    ],
+    "wjs-01-happy-country": [
+     0,
+     1
+    ],
+    "wjs-04-merry-laughter": [
+     0,
+     1
+    ],
+    "wjs-07-wellside": [
+     0,
+     1
+    ],
+    "wjs-10-return-voyage": [
+     0,
+     1
+    ],
+    "wjs-13-cuckoos": [
+     0,
+     1
+    ]
+   },
+   "finished_utc": "2026-12-01T01:26:37+00:00",
+   "seconds": 590.7
+  },
+  {
+   "utc": "2026-12-01T01:26:56+00:00",
+   "argv": [
+    "examples/dec01/a3t-v2-e1/scripts/e1_adapter.py",
+    "--arm",
+    "syn",
+    "--limit",
+    "2",
+    "--ms",
+    "4,7",
+    "--workers",
+    "3",
+    "--tag",
+    "codecheck"
+   ],
+   "git_head": "d47a3512b061be288816d4b9bbe0a61d9c70e8a4",
+   "preflight_v2": {
+    "frozen": true,
+    "manifest_sha256": "591ef08661a0b452b034082fd43de16711d553741cb3b918321bb929ebe486ab",
+    "entries": 21,
+    "mismatches": {},
+    "entries_not_in_manifest": []
+   },
+   "preflight_e1": {
+    "frozen": false,
+    "current": {
+     "examples/dec01/a3t-v2-e1/protocol.md": "c1b883b53e4980dd61891a73f323dc4c05f65743f3dbe8d97c2bd3c959ae41af",
+     "examples/dec01/a3t-v2-e1/scripts/e1_adapter.py": "2377c8af7921ab226153003a55c80403f838eba28e9cb2cc9e2003d140c80a39",
+     "examples/dec01/a3t-v2-e1/scripts/e1_summarize.py": "0d4fc041cf36b1264740783e193207c496f521645eb525481ed9e1793e45cf4b",
+     "examples/dec01/a3t-v2-e1/scripts/test_e1_summarize.py": "86388d2416a33be9b65d7c5197b0aca4a7e6fec3aee0c8bceed991cf2ed624ee",
+     "examples/dec01/a3t-v2/MANIFEST.sha256": "591ef08661a0b452b034082fd43de16711d553741cb3b918321bb929ebe486ab",
+     "examples/nov28/blind-mask-benchmark/split.json": "b9708ca4c58bce9f4dddad8ce7d3311bfde53731808b186f25e68d7634bfebeb",
+     "examples/nov30/a3h/tcx20/results/wrong_key_check.json": "67f0a61c546a1d4e050b72ddd33de87adce332c399e9020a87006faab4ccb7a7",
+     "contrib/kcbsdrm/scripts/pair_analyze.py": "e5fcefdd72f71bad4e3e17300ca35f564dbc4ae0de4221045dca1620bd7dcb1e",
+     "scripts/evs_candidates.py": "1a9d83e747a531c13a23121de23aa5a524ecdcf20e447f42bad574b32a0c6e1d",
+     "scripts/render_continuous.py": "803978808649436ab494c4e6b0b5d4986a64c47161d74fdd37008313ffd71e10",
+     "scripts/build_evs_gcc_independent.py": "d69cf9e3b5eaa514bac5edb3925227502d7b17a3ab59b940635fef781281d308"
+    }
+   },
+   "loaded_modules": {
+    "pipelib": "/home/user/kcbs-drm/examples/dec01/a3t-v2/scripts/pipelib.py",
+    "v2rule": "/home/user/kcbs-drm/examples/dec01/a3t-v2/scripts/v2rule.py",
+    "tcxprobe": "/home/user/kcbs-drm/work/a3h/tcx20/probe/tcxprobe.py"
+   },
+   "numpy": "2.5.3",
+   "python": "3.13.18",
+   "inputs_sha256": {},
+   "exclusions": {},
+   "reads": {},
+   "probe_sha256": "05f429ebd81479182f9ddc45a0aee6b80579b2bd6f12ffdfe7ba9a80c9574759",
+   "plan": [
+    {
+     "src": "nov27-programme",
+     "m": 4,
+     "groups": 2,
+     "instances": 0
+    },
+    {
+     "src": "wangjaesan-02-seashore",
+     "m": 4,
+     "groups": 2,
+     "instances": 1
+    },
+    {
+     "src": "librosa-vibeace",
+     "m": 4,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "librosa-brahms",
+     "m": 4,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "librosa-fishin",
+     "m": 4,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "wjs-01-happy-country",
+     "m": 4,
+     "groups": 2,
+     "instances": 1
+    },
+    {
+     "src": "wjs-04-merry-laughter",
+     "m": 4,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "wjs-07-wellside",
+     "m": 4,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "wjs-10-return-voyage",
+     "m": 4,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "wjs-13-cuckoos",
+     "m": 4,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "nov27-programme",
+     "m": 7,
+     "groups": 2,
+     "instances": 0
+    },
+    {
+     "src": "wangjaesan-02-seashore",
+     "m": 7,
+     "groups": 2,
+     "instances": 1
+    },
+    {
+     "src": "librosa-vibeace",
+     "m": 7,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "librosa-brahms",
+     "m": 7,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "librosa-fishin",
+     "m": 7,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "wjs-01-happy-country",
+     "m": 7,
+     "groups": 2,
+     "instances": 1
+    },
+    {
+     "src": "wjs-04-merry-laughter",
+     "m": 7,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "wjs-07-wellside",
+     "m": 7,
+     "groups": 2,
+     "instances": 1
+    },
+    {
+     "src": "wjs-10-return-voyage",
+     "m": 7,
+     "groups": 2,
+     "instances": 0
+    },
+    {
+     "src": "wjs-13-cuckoos",
+     "m": 7,
+     "groups": 2,
+     "instances": 2
+    }
+   ],
+   "instances": {
+    "nov27-programme/m4": [],
+    "wangjaesan-02-seashore/m4": [
+     1
+    ],
+    "librosa-vibeace/m4": [
+     0,
+     1
+    ],
+    "librosa-brahms/m4": [
+     0,
+     1
+    ],
+    "librosa-fishin/m4": [
+     0,
+     1
+    ],
+    "wjs-01-happy-country/m4": [
+     1
+    ],
+    "wjs-04-merry-laughter/m4": [
+     0,
+     1
+    ],
+    "wjs-07-wellside/m4": [
+     0,
+     1
+    ],
+    "wjs-10-return-voyage/m4": [
+     0,
+     1
+    ],
+    "wjs-13-cuckoos/m4": [
+     0,
+     1
+    ],
+    "nov27-programme/m7": [],
+    "wangjaesan-02-seashore/m7": [
+     1
+    ],
+    "librosa-vibeace/m7": [
+     0,
+     1
+    ],
+    "librosa-brahms/m7": [
+     0,
+     1
+    ],
+    "librosa-fishin/m7": [
+     0,
+     1
+    ],
+    "wjs-01-happy-country/m7": [
+     1
+    ],
+    "wjs-04-merry-laughter/m7": [
+     0,
+     1
+    ],
+    "wjs-07-wellside/m7": [
+     1
+    ],
+    "wjs-10-return-voyage/m7": [],
+    "wjs-13-cuckoos/m7": [
+     0,
+     1
+    ]
+   },
+   "groups": {
+    "nov27-programme": [
+     0,
+     1
+    ],
+    "wangjaesan-02-seashore": [
+     0,
+     1
+    ],
+    "librosa-vibeace": [
+     0,
+     1
+    ],
+    "librosa-brahms": [
+     0,
+     1
+    ],
+    "librosa-fishin": [
+     0,
+     1
+    ],
+    "wjs-01-happy-country": [
+     0,
+     1
+    ],
+    "wjs-04-merry-laughter": [
+     0,
+     1
+    ],
+    "wjs-07-wellside": [
+     0,
+     1
+    ],
+    "wjs-10-return-voyage": [
+     0,
+     1
+    ],
+    "wjs-13-cuckoos": [
+     0,
+     1
+    ]
+   },
+   "determinism_check": [
+    {
+     "src": "wjs-13-cuckoos",
+     "g": 0,
+     "m": 7,
+     "identical": true
+    },
+    {
+     "src": "wjs-13-cuckoos",
+     "g": 1,
+     "m": 7,
+     "identical": true
+    }
+   ],
+   "finished_utc": "2026-12-01T01:27:47+00:00",
+   "seconds": 51.1
+  },
+  {
+   "utc": "2026-12-01T01:27:47+00:00",
+   "argv": [
+    "examples/dec01/a3t-v2-e1/scripts/e1_adapter.py",
+    "--arm",
+    "syn",
+    "--limit",
+    "2",
+    "--ms",
+    "4,7",
+    "--workers",
+    "3",
+    "--tag",
+    "codecheck"
+   ],
+   "git_head": "d47a3512b061be288816d4b9bbe0a61d9c70e8a4",
+   "preflight_v2": {
+    "frozen": true,
+    "manifest_sha256": "591ef08661a0b452b034082fd43de16711d553741cb3b918321bb929ebe486ab",
+    "entries": 21,
+    "mismatches": {},
+    "entries_not_in_manifest": []
+   },
+   "preflight_e1": {
+    "frozen": false,
+    "current": {
+     "examples/dec01/a3t-v2-e1/protocol.md": "c1b883b53e4980dd61891a73f323dc4c05f65743f3dbe8d97c2bd3c959ae41af",
+     "examples/dec01/a3t-v2-e1/scripts/e1_adapter.py": "2377c8af7921ab226153003a55c80403f838eba28e9cb2cc9e2003d140c80a39",
+     "examples/dec01/a3t-v2-e1/scripts/e1_summarize.py": "0d4fc041cf36b1264740783e193207c496f521645eb525481ed9e1793e45cf4b",
+     "examples/dec01/a3t-v2-e1/scripts/test_e1_summarize.py": "86388d2416a33be9b65d7c5197b0aca4a7e6fec3aee0c8bceed991cf2ed624ee",
+     "examples/dec01/a3t-v2/MANIFEST.sha256": "591ef08661a0b452b034082fd43de16711d553741cb3b918321bb929ebe486ab",
+     "examples/nov28/blind-mask-benchmark/split.json": "b9708ca4c58bce9f4dddad8ce7d3311bfde53731808b186f25e68d7634bfebeb",
+     "examples/nov30/a3h/tcx20/results/wrong_key_check.json": "67f0a61c546a1d4e050b72ddd33de87adce332c399e9020a87006faab4ccb7a7",
+     "contrib/kcbsdrm/scripts/pair_analyze.py": "e5fcefdd72f71bad4e3e17300ca35f564dbc4ae0de4221045dca1620bd7dcb1e",
+     "scripts/evs_candidates.py": "1a9d83e747a531c13a23121de23aa5a524ecdcf20e447f42bad574b32a0c6e1d",
+     "scripts/render_continuous.py": "803978808649436ab494c4e6b0b5d4986a64c47161d74fdd37008313ffd71e10",
+     "scripts/build_evs_gcc_independent.py": "d69cf9e3b5eaa514bac5edb3925227502d7b17a3ab59b940635fef781281d308"
+    }
+   },
+   "loaded_modules": {
+    "pipelib": "/home/user/kcbs-drm/examples/dec01/a3t-v2/scripts/pipelib.py",
+    "v2rule": "/home/user/kcbs-drm/examples/dec01/a3t-v2/scripts/v2rule.py",
+    "tcxprobe": "/home/user/kcbs-drm/work/a3h/tcx20/probe/tcxprobe.py"
+   },
+   "numpy": "2.5.3",
+   "python": "3.13.18",
+   "dropped_partial_line": true,
+   "inputs_sha256": {},
+   "exclusions": {},
+   "reads": {},
+   "probe_sha256": "05f429ebd81479182f9ddc45a0aee6b80579b2bd6f12ffdfe7ba9a80c9574759",
+   "plan": [
+    {
+     "src": "nov27-programme",
+     "m": 4,
+     "groups": 2,
+     "instances": 0
+    },
+    {
+     "src": "wangjaesan-02-seashore",
+     "m": 4,
+     "groups": 2,
+     "instances": 1
+    },
+    {
+     "src": "librosa-vibeace",
+     "m": 4,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "librosa-brahms",
+     "m": 4,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "librosa-fishin",
+     "m": 4,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "wjs-01-happy-country",
+     "m": 4,
+     "groups": 2,
+     "instances": 1
+    },
+    {
+     "src": "wjs-04-merry-laughter",
+     "m": 4,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "wjs-07-wellside",
+     "m": 4,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "wjs-10-return-voyage",
+     "m": 4,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "wjs-13-cuckoos",
+     "m": 4,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "nov27-programme",
+     "m": 7,
+     "groups": 2,
+     "instances": 0
+    },
+    {
+     "src": "wangjaesan-02-seashore",
+     "m": 7,
+     "groups": 2,
+     "instances": 1
+    },
+    {
+     "src": "librosa-vibeace",
+     "m": 7,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "librosa-brahms",
+     "m": 7,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "librosa-fishin",
+     "m": 7,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "wjs-01-happy-country",
+     "m": 7,
+     "groups": 2,
+     "instances": 1
+    },
+    {
+     "src": "wjs-04-merry-laughter",
+     "m": 7,
+     "groups": 2,
+     "instances": 2
+    },
+    {
+     "src": "wjs-07-wellside",
+     "m": 7,
+     "groups": 2,
+     "instances": 1
+    },
+    {
+     "src": "wjs-10-return-voyage",
+     "m": 7,
+     "groups": 2,
+     "instances": 0
+    },
+    {
+     "src": "wjs-13-cuckoos",
+     "m": 7,
+     "groups": 2,
+     "instances": 2
+    }
+   ],
+   "instances": {
+    "nov27-programme/m4": [],
+    "wangjaesan-02-seashore/m4": [
+     1
+    ],
+    "librosa-vibeace/m4": [
+     0,
+     1
+    ],
+    "librosa-brahms/m4": [
+     0,
+     1
+    ],
+    "librosa-fishin/m4": [
+     0,
+     1
+    ],
+    "wjs-01-happy-country/m4": [
+     1
+    ],
+    "wjs-04-merry-laughter/m4": [
+     0,
+     1
+    ],
+    "wjs-07-wellside/m4": [
+     0,
+     1
+    ],
+    "wjs-10-return-voyage/m4": [
+     0,
+     1
+    ],
+    "wjs-13-cuckoos/m4": [
+     0,
+     1
+    ],
+    "nov27-programme/m7": [],
+    "wangjaesan-02-seashore/m7": [
+     1
+    ],
+    "librosa-vibeace/m7": [
+     0,
+     1
+    ],
+    "librosa-brahms/m7": [
+     0,
+     1
+    ],
+    "librosa-fishin/m7": [
+     0,
+     1
+    ],
+    "wjs-01-happy-country/m7": [
+     1
+    ],
+    "wjs-04-merry-laughter/m7": [
+     0,
+     1
+    ],
+    "wjs-07-wellside/m7": [
+     1
+    ],
+    "wjs-10-return-voyage/m7": [],
+    "wjs-13-cuckoos/m7": [
+     0,
+     1
+    ]
+   },
+   "groups": {
+    "nov27-programme": [
+     0,
+     1
+    ],
+    "wangjaesan-02-seashore": [
+     0,
+     1
+    ],
+    "librosa-vibeace": [
+     0,
+     1
+    ],
+    "librosa-brahms": [
+     0,
+     1
+    ],
+    "librosa-fishin": [
+     0,
+     1
+    ],
+    "wjs-01-happy-country": [
+     0,
+     1
+    ],
+    "wjs-04-merry-laughter": [
+     0,
+     1
+    ],
+    "wjs-07-wellside": [
+     0,
+     1
+    ],
+    "wjs-10-return-voyage": [
+     0,
+     1
+    ],
+    "wjs-13-cuckoos": [
+     0,
+     1
+    ]
+   },
+   "determinism_check": [
+    {
+     "src": "wjs-13-cuckoos",
+     "g": 0,
+     "m": 7,
+     "identical": true
+    },
+    {
+     "src": "wjs-13-cuckoos",
+     "g": 1,
+     "m": 7,
+     "identical": true
+    }
+   ],
+   "finished_utc": "2026-12-01T01:28:38+00:00",
+   "seconds": 50.7
+  }
+ ]
+}

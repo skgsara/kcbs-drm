@@ -1,0 +1,120 @@
+{
+ "note": "code check on spent development records; not evidence for v2",
+ "zstar_v1": 2.0,
+ "study": {
+  "v1_vs_v2_decision_mismatches_k5": [],
+  "all_roles_k5": {
+   "roles": 100,
+   "accept": 72,
+   "commit": 72,
+   "partial": 0,
+   "exact58": 72,
+   "wrong58": 0,
+   "j9_committed": 64,
+   "j9_committed_bits": 490,
+   "j9_wrong_bits": 0,
+   "j9_roles_with_wrong_bit": 0,
+   "abstain_empty": 23,
+   "abstain_disagree": 5
+  },
+  "n_gate_ge4_k5": {
+   "roles": 98,
+   "accept": 72,
+   "commit": 72,
+   "partial": 0,
+   "exact58": 72,
+   "wrong58": 0,
+   "j9_committed": 64,
+   "j9_committed_bits": 490,
+   "j9_wrong_bits": 0,
+   "j9_roles_with_wrong_bit": 0,
+   "abstain_empty": 21,
+   "abstain_disagree": 5
+  },
+  "n_gate_ge4_truth_class_removed_noT": {
+   "roles": 77,
+   "accept": 13,
+   "commit": 13,
+   "partial": 0,
+   "exact58": 13,
+   "wrong58": 0,
+   "j9_committed": 8,
+   "j9_committed_bits": 57,
+   "j9_wrong_bits": 16,
+   "j9_roles_with_wrong_bit": 8,
+   "abstain_empty": 62,
+   "abstain_disagree": 2
+  },
+  "truth_fails_gate_n_gate_ge4": 4
+ },
+ "verifier_rerun": {
+  "v1_vs_v2_decision_mismatches_k5": [],
+  "all_roles_k5": {
+   "roles": 76,
+   "accept": 61,
+   "commit": 61,
+   "partial": 0,
+   "exact58": 61,
+   "wrong58": 0,
+   "j9_committed": 56,
+   "j9_committed_bits": 407,
+   "j9_wrong_bits": 0,
+   "j9_roles_with_wrong_bit": 0,
+   "abstain_empty": 9,
+   "abstain_disagree": 6
+  },
+  "n_gate_ge4_k5": {
+   "roles": 72,
+   "accept": 60,
+   "commit": 60,
+   "partial": 0,
+   "exact58": 60,
+   "wrong58": 0,
+   "j9_committed": 55,
+   "j9_committed_bits": 399,
+   "j9_wrong_bits": 0,
+   "j9_roles_with_wrong_bit": 0,
+   "abstain_empty": 7,
+   "abstain_disagree": 5
+  },
+  "n_gate_ge4_truth_class_removed_noT": {
+   "roles": 65,
+   "accept": 11,
+   "commit": 11,
+   "partial": 0,
+   "exact58": 11,
+   "wrong58": 0,
+   "j9_committed": 8,
+   "j9_committed_bits": 59,
+   "j9_wrong_bits": 9,
+   "j9_roles_with_wrong_bit": 8,
+   "abstain_empty": 52,
+   "abstain_disagree": 2
+  },
+  "truth_fails_gate_n_gate_ge4": 2
+ },
+ "widen_k25_on_empty_n_gate_ge4": {
+  "roles": 21,
+  "accept": 6,
+  "commit": 6,
+  "partial": 0,
+  "exact58": 6,
+  "wrong58": 0,
+  "j9_committed": 6,
+  "j9_committed_bits": 45,
+  "j9_wrong_bits": 0,
+  "j9_roles_with_wrong_bit": 0,
+  "abstain_empty": 14,
+  "abstain_disagree": 1,
+  "j9_status_uncertain": 0
+ },
+ "expected_from_round2": {
+  "study_v1_primary_accepts_k5": 72,
+  "study_j9_cautious_commits": 64,
+  "verifier_rerun_accepts": 61,
+  "verifier_rerun_j9_cautious_commits": 56,
+  "j9_cautious_wrong": 0,
+  "widen_recovered": 6,
+  "widen_false": 0
+ }
+}

@@ -14,6 +14,8 @@ decoder. Recovery varies with radio reception and the available text evidence.
 
 **December 1: the key sweep (C) is closed.** No weak or trivially keyed construction reproduces the revealed keystream bytes. That covers about 5.0 × 10^12 tuples in four cipher and generator families, and every 32-bit seed of 18 library random-number generators (5.24 × 10^13 windows as enumerated). All are null and independently reviewed, so the 27 hidden bytes per group are treated as not derivable from the counter. [Key-sweep results](examples/nov30/key-sweep/results.md) · [IQ-only roadmap](docs/iq-only-roadmap.md)
 
+**December 1 session.** The blind TCX20 role-1 rule, A3.1-T version 2, is frozen with a recorded hash. So is E1, its test on broadcast DEV captures with simulated masks. E1 has 1,297 of 2,441 planned instances and is to be resumed; no verdict yet. A mode-aware role-1 fill is also frozen, a carousel-edit test is ready to freeze, and a roles 2–3 design note is complete. The fill and carousel-edit runs wait for E1 and the user's go-ahead. [Start here: status, resume steps and open decisions](docs/handoff-2026-12-01.md)
+
 Download the **23 original radio recordings** individually from the November 28 collection.
 The JSON index gives each recording’s original name, size, SHA-256 and direct download URL.
 [Sample release](https://github.com/skgsara/kcbs-drm/releases/tag/samples-2026-11-28) · [Recording index](https://github.com/skgsara/kcbs-drm/releases/download/samples-2026-11-28/samples.json)

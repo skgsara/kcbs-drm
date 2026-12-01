@@ -1,0 +1,679 @@
+{
+ "study": "a3s-fill",
+ "mode": "codecheck",
+ "name": "a1repro-duringmusic",
+ "pool": "eval",
+ "source": "librivox-en-spc160-duringmusic",
+ "groups": 0,
+ "stream": "work/phase1/streams/eval/librivox-en-spc160-duringmusic.npz",
+ "stream_sha256": "e82f2824c58a06f5896358cf5d79c9ec9e077e3675475ca70297c28a2a04f567",
+ "preflight": {
+  "frozen": false,
+  "current": {
+   "examples/dec01/a3s-fill/protocol.md": "57174bde87880c8ce30ae96e80ab21fca1e22ceb46a8ca51669554d292e76860",
+   "examples/dec01/a3s-fill/scripts/fill_lib.py": "eb61ce711659919524a312378c65891a1c143fde4e3dd177f52b001abfbcdede",
+   "examples/dec01/a3s-fill/scripts/run_fill.py": "d1da4822f5de5e5473e41b06e246ab14de58ef1341f55f7f9fe205e83992e8dc",
+   "examples/dec01/a3s-fill/scripts/summarize_fill.py": "1085c05c6c8bf94735a903456a2fc17e2ebe6f5481e00ee2cb70c138b2e38e9d",
+   "examples/dec01/a3s-fill/scripts/preflight.py": "2451c772d05f98d0b74a11f1d41dff5cc78d628a1ae53ec1134f4a6b6c7f56fb",
+   "examples/dec01/a3s-fill/scripts/codecheck.py": "e0ff059cead985e4e3d7f760ae67e30210dabe6372298ea072ca9774e8c99f63",
+   "examples/nov30/byte-sensitivity/steady.py": "f09b2cd1d23d189f0b98e0a99082190a03a80431997d7fb1400e90cf9cc287f3",
+   "examples/nov30/byte-sensitivity/steady.json": "b75a93fa30a32034f9162dd39c9f4caaaaafa2b354a9843f20e2861879371f2f",
+   "scripts/evs_candidates.py": "1a9d83e747a531c13a23121de23aa5a524ecdcf20e447f42bad574b32a0c6e1d",
+   "work/evs_gcc_independent/EVS_dec": "3e81f98289a5083dbacb93ffb23524519974d5a68083f31d0d823c05ede60872",
+   "work/phase1/streams/eval/librivox-en-spc160-anticipation.npz": "b63c93c180d26a916436386fec0ead7d761fdd2773363115ebc40123fd8b2c9e",
+   "work/phase1/streams/eval/librivox-en-spc160-duringmusic.npz": "e82f2824c58a06f5896358cf5d79c9ec9e077e3675475ca70297c28a2a04f567",
+   "work/phase1/streams/eval/librivox-en-spc160-withaflower.npz": "6ea7cb862ceaeafafc3020fae0f7c2712b3b3a91eb8ed2219022c59aaefec6a9",
+   "work/phase1/streams/eval/librivox-ko-hyun-01.npz": "23e3759fbb8374c0823158cb2eb60c81592c6c314f2c4804c36ba0ead80b3a69",
+   "work/phase1/streams/eval/librosa-brahms.npz": "e06838c0f9f5f6b15b6cc74db8b98a5475eb2dcb983996cd2aac7907025c93be",
+   "work/phase1/streams/eval/librosa-fishin.npz": "7da4d3521b3e3c35ef91959aaba56657422cb471dc6fd35b1d5a4b731a7f8413",
+   "work/phase1/streams/eval/librosa-vibeace.npz": "728e35f586e51a2ae77d3229854f6dfa30ee580436f8b564cb081e0e171b6476",
+   "work/phase1/streams/eval/nov27-programme.npz": "932ac6533cecbcafd72e8ee3246fed3a1fe3f5cd8b6227b9e74c816b18f53484",
+   "work/phase1/streams/eval/wangjaesan-02-seashore.npz": "fb2e422cea76e439e5fea79f0954b8acb1cc3bc34d8c81d98830721719d4f12d",
+   "env:python": "3.13.18",
+   "env:numpy": "2.5.3",
+   "env:scipy": "1.18.1",
+   "env:pystoi": "0.4.1",
+   "kat:rng": "1,1,0,1,1"
+  }
+ },
+ "git_head": "67a8656b755596aaa5d6ce8b20ca0a9d62914a6b",
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pystoi": "0.4.1",
+  "evs_dec_sha256": "3e81f98289a5083dbacb93ffb23524519974d5a68083f31d0d823c05ede60872"
+ },
+ "construction_ok": true,
+ "leak_positive_control_ok": true,
+ "construction": {
+  "conceal/0": {
+   "determinism": true,
+   "known_unchanged": true,
+   "no_truth_leak": true,
+   "erase_set": true,
+   "ok": true
+  },
+  "r1_donor/0": {
+   "determinism": true,
+   "known_unchanged": true,
+   "no_truth_leak": true,
+   "erase_set": true,
+   "ok": true
+  },
+  "r1_exact/0": {
+   "determinism": true,
+   "known_unchanged": true,
+   "no_truth_leak": false,
+   "erase_set": true,
+   "ok": true
+  },
+  "erasure_0/0": {
+   "determinism": true,
+   "known_unchanged": true,
+   "no_truth_leak": false,
+   "erase_set": true,
+   "ok": true
+  },
+  "erasure_0/1": {
+   "determinism": true,
+   "known_unchanged": true,
+   "no_truth_leak": false,
+   "erase_set": true,
+   "ok": true
+  },
+  "erasure_0/2": {
+   "determinism": true,
+   "known_unchanged": true,
+   "no_truth_leak": false,
+   "erase_set": true,
+   "ok": true
+  },
+  "erasure_2/0": {
+   "determinism": true,
+   "known_unchanged": true,
+   "no_truth_leak": false,
+   "erase_set": true,
+   "ok": true
+  },
+  "erasure_2/1": {
+   "determinism": true,
+   "known_unchanged": true,
+   "no_truth_leak": false,
+   "erase_set": true,
+   "ok": true
+  },
+  "erasure_2/2": {
+   "determinism": true,
+   "known_unchanged": true,
+   "no_truth_leak": false,
+   "erase_set": true,
+   "ok": true
+  },
+  "erasure_5/0": {
+   "determinism": true,
+   "known_unchanged": true,
+   "no_truth_leak": false,
+   "erase_set": true,
+   "ok": true
+  },
+  "erasure_5/1": {
+   "determinism": true,
+   "known_unchanged": true,
+   "no_truth_leak": false,
+   "erase_set": true,
+   "ok": true
+  },
+  "erasure_5/2": {
+   "determinism": true,
+   "known_unchanged": true,
+   "no_truth_leak": false,
+   "erase_set": true,
+   "ok": true
+  },
+  "erasure_10/0": {
+   "determinism": true,
+   "known_unchanged": true,
+   "no_truth_leak": false,
+   "erase_set": true,
+   "ok": true
+  },
+  "erasure_10/1": {
+   "determinism": true,
+   "known_unchanged": true,
+   "no_truth_leak": false,
+   "erase_set": true,
+   "ok": true
+  },
+  "erasure_10/2": {
+   "determinism": true,
+   "known_unchanged": true,
+   "no_truth_leak": false,
+   "erase_set": true,
+   "ok": true
+  },
+  "erasure_25/0": {
+   "determinism": true,
+   "known_unchanged": true,
+   "no_truth_leak": false,
+   "erase_set": true,
+   "ok": true
+  },
+  "erasure_25/1": {
+   "determinism": true,
+   "known_unchanged": true,
+   "no_truth_leak": false,
+   "erase_set": true,
+   "ok": true
+  },
+  "erasure_25/2": {
+   "determinism": true,
+   "known_unchanged": true,
+   "no_truth_leak": false,
+   "erase_set": true,
+   "ok": true
+  },
+  "erasure_50/0": {
+   "determinism": true,
+   "known_unchanged": true,
+   "no_truth_leak": false,
+   "erase_set": true,
+   "ok": true
+  },
+  "erasure_50/1": {
+   "determinism": true,
+   "known_unchanged": true,
+   "no_truth_leak": false,
+   "erase_set": true,
+   "ok": true
+  },
+  "erasure_50/2": {
+   "determinism": true,
+   "known_unchanged": true,
+   "no_truth_leak": false,
+   "erase_set": true,
+   "ok": true
+  },
+  "erasure_75/0": {
+   "determinism": true,
+   "known_unchanged": true,
+   "no_truth_leak": false,
+   "erase_set": true,
+   "ok": true
+  },
+  "erasure_75/1": {
+   "determinism": true,
+   "known_unchanged": true,
+   "no_truth_leak": false,
+   "erase_set": true,
+   "ok": true
+  },
+  "erasure_75/2": {
+   "determinism": true,
+   "known_unchanged": true,
+   "no_truth_leak": false,
+   "erase_set": true,
+   "ok": true
+  }
+ },
+ "describe": {
+  "frames": 2284,
+  "full_group_frames": 2280,
+  "groups": 38,
+  "census": {
+   "role0": {
+    "acelp": 394,
+    "ina": 166,
+    "mdct": 10,
+    "unknown": 0
+   },
+   "role1": {
+    "acelp": 390,
+    "ina": 170,
+    "mdct": 10,
+    "unknown": 0
+   },
+   "role2": {
+    "acelp": 397,
+    "ina": 163,
+    "mdct": 10,
+    "unknown": 0
+   },
+   "role3": {
+    "acelp": 395,
+    "ina": 165,
+    "mdct": 10,
+    "unknown": 0
+   }
+  },
+  "role1_acelp_with_mdct_donor": 1,
+  "role23_acelp_fill": {
+   "role2": {
+    "acelp_frames": 560,
+    "same_family_donor": {
+     "j0": 0.7892857142857143,
+     "j1": 0.7892857142857143,
+     "j2": 0.7892857142857143,
+     "j3": 0.7892857142857143,
+     "j4": 0.7892857142857143,
+     "j5": 0.7642857142857142,
+     "j6": 0.7642857142857142,
+     "j7": 0.7642857142857142,
+     "j8": 0.7642857142857142,
+     "j9": 0.7642857142857142,
+     "j10": 0.7642857142857142
+    },
+    "byte_equal": {
+     "j0": 0.007142857142857143,
+     "j1": 0.007142857142857143,
+     "j2": 0.008928571428571428,
+     "j3": 0.005357142857142857,
+     "j4": 0.005357142857142857,
+     "j5": 0.0035714285714285713,
+     "j6": 0.005357142857142857,
+     "j7": 0.010714285714285714,
+     "j8": 0.0035714285714285713,
+     "j9": 0.01607142857142857,
+     "j10": 0.1
+    },
+    "bits_e0_equal_j0": 0.30892857142857144,
+    "bits_e0_equal_j2": 0.2714285714285714,
+    "bit1_equal_j2": 0.5785714285714286
+   },
+   "role3": {
+    "acelp_frames": 560,
+    "same_family_donor": {
+     "j0": 0.8035714285714286,
+     "j1": 0.8035714285714286,
+     "j2": 0.8035714285714286,
+     "j3": 0.8035714285714286,
+     "j4": 0.8035714285714286,
+     "j5": 0.8035714285714286,
+     "j6": 0.8035714285714286,
+     "j7": 0.8035714285714286,
+     "j8": 0.8035714285714286,
+     "j9": 0.8035714285714286
+    },
+    "byte_equal": {
+     "j0": 0.01607142857142857,
+     "j1": 0.007142857142857143,
+     "j2": 0.01607142857142857,
+     "j3": 0.0017857142857142857,
+     "j4": 0.008928571428571428,
+     "j5": 0.005357142857142857,
+     "j6": 0.0017857142857142857,
+     "j7": 0.008928571428571428,
+     "j8": 0.0,
+     "j9": 0.0035714285714285713
+    },
+    "bits_e0_equal_j0": 0.30357142857142855,
+    "bits_e0_equal_j2": 0.22678571428571428,
+    "bit1_equal_j2": 0.5982142857142857
+   }
+  }
+ },
+ "rows": [
+  {
+   "source": "librivox-en-spc160-duringmusic",
+   "strategy": "conceal",
+   "draw": 0,
+   "seconds": 1.655,
+   "identical_to_ref": false,
+   "esr_db": 0.4068359434604645,
+   "segsnr": -0.31710687279701233,
+   "over_p95": 4.626031875610352,
+   "over_max": 31.986495971679688,
+   "lsd_lo": 13.985422134399414,
+   "lsd_hi": 14.220486640930176,
+   "estoi": 0.3160283961329584,
+   "estoi_6s_median": 0.3004451398032573
+  },
+  {
+   "source": "librivox-en-spc160-duringmusic",
+   "strategy": "r1_donor",
+   "draw": 0,
+   "seconds": 1.222,
+   "identical_to_ref": false,
+   "esr_db": 1.9660084247589111,
+   "segsnr": -0.7380227446556091,
+   "over_p95": 6.034203052520752,
+   "over_max": 21.14520835876465,
+   "lsd_lo": 10.525604248046875,
+   "lsd_hi": 10.388077735900879,
+   "estoi": 0.5051266704128046,
+   "estoi_6s_median": 0.5322208327800882
+  },
+  {
+   "source": "librivox-en-spc160-duringmusic",
+   "strategy": "r1_exact",
+   "draw": 0,
+   "seconds": 1.213,
+   "identical_to_ref": false,
+   "esr_db": 0.2539350390434265,
+   "segsnr": 1.5068912506103516,
+   "over_p95": 3.4278364181518555,
+   "over_max": 17.772218704223633,
+   "lsd_lo": 9.564032554626465,
+   "lsd_hi": 10.30990219116211,
+   "estoi": 0.556357837268573,
+   "estoi_6s_median": 0.5759225888752234
+  },
+  {
+   "source": "librivox-en-spc160-duringmusic",
+   "strategy": "erasure_0",
+   "draw": 0,
+   "seconds": 1.208,
+   "identical_to_ref": true,
+   "esr_db": -160.19151306152344,
+   "segsnr": 35.0,
+   "over_p95": 0.0,
+   "over_max": 0.0,
+   "lsd_lo": 0.0,
+   "lsd_hi": 0.0,
+   "estoi": 1.0,
+   "estoi_6s_median": 1.0
+  },
+  {
+   "source": "librivox-en-spc160-duringmusic",
+   "strategy": "erasure_0",
+   "draw": 1,
+   "seconds": 1.198,
+   "identical_to_ref": true,
+   "esr_db": -160.19151306152344,
+   "segsnr": 35.0,
+   "over_p95": 0.0,
+   "over_max": 0.0,
+   "lsd_lo": 0.0,
+   "lsd_hi": 0.0,
+   "estoi": 1.0,
+   "estoi_6s_median": 1.0
+  },
+  {
+   "source": "librivox-en-spc160-duringmusic",
+   "strategy": "erasure_0",
+   "draw": 2,
+   "seconds": 1.188,
+   "identical_to_ref": true,
+   "esr_db": -160.19151306152344,
+   "segsnr": 35.0,
+   "over_p95": 0.0,
+   "over_max": 0.0,
+   "lsd_lo": 0.0,
+   "lsd_hi": 0.0,
+   "estoi": 1.0,
+   "estoi_6s_median": 1.0
+  },
+  {
+   "source": "librivox-en-spc160-duringmusic",
+   "strategy": "erasure_2",
+   "draw": 0,
+   "seconds": 1.187,
+   "identical_to_ref": false,
+   "esr_db": -9.613021850585938,
+   "segsnr": 24.3237247467041,
+   "over_p95": 0.17302033305168152,
+   "over_max": 5.66047477722168,
+   "lsd_lo": 3.4267656803131104,
+   "lsd_hi": 6.363041400909424,
+   "estoi": 0.9880533844915093,
+   "estoi_6s_median": 0.9960191742136755
+  },
+  {
+   "source": "librivox-en-spc160-duringmusic",
+   "strategy": "erasure_2",
+   "draw": 1,
+   "seconds": 1.184,
+   "identical_to_ref": false,
+   "esr_db": -15.354927062988281,
+   "segsnr": 32.36937713623047,
+   "over_p95": 0.10601487755775452,
+   "over_max": 5.46815824508667,
+   "lsd_lo": 0.8476144075393677,
+   "lsd_hi": 2.447387456893921,
+   "estoi": 0.9787138887179078,
+   "estoi_6s_median": 0.971435319943736
+  },
+  {
+   "source": "librivox-en-spc160-duringmusic",
+   "strategy": "erasure_2",
+   "draw": 2,
+   "seconds": 1.198,
+   "identical_to_ref": false,
+   "esr_db": -14.170816421508789,
+   "segsnr": 30.965476989746094,
+   "over_p95": 0.12848252058029175,
+   "over_max": 2.851078987121582,
+   "lsd_lo": 1.0369151830673218,
+   "lsd_hi": 2.6185007095336914,
+   "estoi": 0.9738960132982063,
+   "estoi_6s_median": 0.9747230309001201
+  },
+  {
+   "source": "librivox-en-spc160-duringmusic",
+   "strategy": "erasure_5",
+   "draw": 0,
+   "seconds": 1.282,
+   "identical_to_ref": false,
+   "esr_db": -9.549488067626953,
+   "segsnr": 20.92791748046875,
+   "over_p95": 0.45184755325317383,
+   "over_max": 11.408095359802246,
+   "lsd_lo": 3.9952495098114014,
+   "lsd_hi": 6.648252010345459,
+   "estoi": 0.9465477377306506,
+   "estoi_6s_median": 0.9446321466826918
+  },
+  {
+   "source": "librivox-en-spc160-duringmusic",
+   "strategy": "erasure_5",
+   "draw": 1,
+   "seconds": 1.205,
+   "identical_to_ref": false,
+   "esr_db": -9.541888236999512,
+   "segsnr": 21.016815185546875,
+   "over_p95": 0.4714107811450958,
+   "over_max": 8.868626594543457,
+   "lsd_lo": 3.958430528640747,
+   "lsd_hi": 6.630615234375,
+   "estoi": 0.9542755160266493,
+   "estoi_6s_median": 0.9501514820764034
+  },
+  {
+   "source": "librivox-en-spc160-duringmusic",
+   "strategy": "erasure_5",
+   "draw": 2,
+   "seconds": 1.186,
+   "identical_to_ref": false,
+   "esr_db": -7.527775287628174,
+   "segsnr": 24.447647094726562,
+   "over_p95": 0.4038999080657959,
+   "over_max": 8.187732696533203,
+   "lsd_lo": 2.8482437133789062,
+   "lsd_hi": 5.008568286895752,
+   "estoi": 0.9568520580209634,
+   "estoi_6s_median": 0.9531783782504297
+  },
+  {
+   "source": "librivox-en-spc160-duringmusic",
+   "strategy": "erasure_10",
+   "draw": 0,
+   "seconds": 1.197,
+   "identical_to_ref": false,
+   "esr_db": -6.458569526672363,
+   "segsnr": 18.65680694580078,
+   "over_p95": 0.8221593499183655,
+   "over_max": 8.449329376220703,
+   "lsd_lo": 4.244032382965088,
+   "lsd_hi": 6.47762393951416,
+   "estoi": 0.9099252305331814,
+   "estoi_6s_median": 0.9050910766962175
+  },
+  {
+   "source": "librivox-en-spc160-duringmusic",
+   "strategy": "erasure_10",
+   "draw": 1,
+   "seconds": 1.208,
+   "identical_to_ref": false,
+   "esr_db": -6.416778087615967,
+   "segsnr": 22.402177810668945,
+   "over_p95": 1.3012200593948364,
+   "over_max": 12.69904613494873,
+   "lsd_lo": 2.7651500701904297,
+   "lsd_hi": 4.103615760803223,
+   "estoi": 0.9007383348100911,
+   "estoi_6s_median": 0.9205440811614305
+  },
+  {
+   "source": "librivox-en-spc160-duringmusic",
+   "strategy": "erasure_10",
+   "draw": 2,
+   "seconds": 1.182,
+   "identical_to_ref": false,
+   "esr_db": -6.807966709136963,
+   "segsnr": 16.326854705810547,
+   "over_p95": 1.204669713973999,
+   "over_max": 11.106587409973145,
+   "lsd_lo": 4.764068603515625,
+   "lsd_hi": 7.082551002502441,
+   "estoi": 0.8929723521663774,
+   "estoi_6s_median": 0.8957697122610713
+  },
+  {
+   "source": "librivox-en-spc160-duringmusic",
+   "strategy": "erasure_25",
+   "draw": 0,
+   "seconds": 1.189,
+   "identical_to_ref": false,
+   "esr_db": -2.588225841522217,
+   "segsnr": 8.386951446533203,
+   "over_p95": 1.9492995738983154,
+   "over_max": 12.69858169555664,
+   "lsd_lo": 6.620857238769531,
+   "lsd_hi": 8.201398849487305,
+   "estoi": 0.7567109505962969,
+   "estoi_6s_median": 0.7534572887075145
+  },
+  {
+   "source": "librivox-en-spc160-duringmusic",
+   "strategy": "erasure_25",
+   "draw": 1,
+   "seconds": 1.196,
+   "identical_to_ref": false,
+   "esr_db": -3.470515012741089,
+   "segsnr": 10.555734634399414,
+   "over_p95": 1.9878393411636353,
+   "over_max": 20.312517166137695,
+   "lsd_lo": 6.244366645812988,
+   "lsd_hi": 7.6612229347229,
+   "estoi": 0.7758777998208847,
+   "estoi_6s_median": 0.7861855830909044
+  },
+  {
+   "source": "librivox-en-spc160-duringmusic",
+   "strategy": "erasure_25",
+   "draw": 2,
+   "seconds": 1.212,
+   "identical_to_ref": false,
+   "esr_db": -3.0643229484558105,
+   "segsnr": 9.420248985290527,
+   "over_p95": 2.81002140045166,
+   "over_max": 30.75699234008789,
+   "lsd_lo": 6.849183559417725,
+   "lsd_hi": 8.297311782836914,
+   "estoi": 0.760673167164212,
+   "estoi_6s_median": 0.7576460988036452
+  },
+  {
+   "source": "librivox-en-spc160-duringmusic",
+   "strategy": "erasure_50",
+   "draw": 0,
+   "seconds": 1.224,
+   "identical_to_ref": false,
+   "esr_db": -0.4517901539802551,
+   "segsnr": 2.5952672958374023,
+   "over_p95": 3.5159335136413574,
+   "over_max": 23.921052932739258,
+   "lsd_lo": 10.820629119873047,
+   "lsd_hi": 11.37658405303955,
+   "estoi": 0.5200608664223859,
+   "estoi_6s_median": 0.49233002276610804
+  },
+  {
+   "source": "librivox-en-spc160-duringmusic",
+   "strategy": "erasure_50",
+   "draw": 1,
+   "seconds": 1.218,
+   "identical_to_ref": false,
+   "esr_db": -0.6486377120018005,
+   "segsnr": 2.9312660694122314,
+   "over_p95": 3.208629608154297,
+   "over_max": 30.97887420654297,
+   "lsd_lo": 11.180562973022461,
+   "lsd_hi": 11.805015563964844,
+   "estoi": 0.49324182061937233,
+   "estoi_6s_median": 0.5204655961658126
+  },
+  {
+   "source": "librivox-en-spc160-duringmusic",
+   "strategy": "erasure_50",
+   "draw": 2,
+   "seconds": 1.218,
+   "identical_to_ref": false,
+   "esr_db": -0.6033643484115601,
+   "segsnr": 2.881730556488037,
+   "over_p95": 3.212660312652588,
+   "over_max": 22.51559829711914,
+   "lsd_lo": 10.791736602783203,
+   "lsd_hi": 11.267754554748535,
+   "estoi": 0.5191329363648546,
+   "estoi_6s_median": 0.5216297059688974
+  },
+  {
+   "source": "librivox-en-spc160-duringmusic",
+   "strategy": "erasure_75",
+   "draw": 0,
+   "seconds": 1.222,
+   "identical_to_ref": false,
+   "esr_db": 0.03169429674744606,
+   "segsnr": 0.18458877503871918,
+   "over_p95": 3.4981417655944824,
+   "over_max": 32.70842742919922,
+   "lsd_lo": 16.369478225708008,
+   "lsd_hi": 16.187238693237305,
+   "estoi": 0.2480031193768732,
+   "estoi_6s_median": 0.23417443328298637
+  },
+  {
+   "source": "librivox-en-spc160-duringmusic",
+   "strategy": "erasure_75",
+   "draw": 1,
+   "seconds": 1.167,
+   "identical_to_ref": false,
+   "esr_db": -0.05380142107605934,
+   "segsnr": 0.4080786406993866,
+   "over_p95": 4.780540466308594,
+   "over_max": 30.82024574279785,
+   "lsd_lo": 17.273868560791016,
+   "lsd_hi": 16.70020866394043,
+   "estoi": 0.23596752696629286,
+   "estoi_6s_median": 0.2630846893971535
+  },
+  {
+   "source": "librivox-en-spc160-duringmusic",
+   "strategy": "erasure_75",
+   "draw": 2,
+   "seconds": 1.175,
+   "identical_to_ref": false,
+   "esr_db": -0.08712824434041977,
+   "segsnr": 0.25019362568855286,
+   "over_p95": 3.8827803134918213,
+   "over_max": 25.377609252929688,
+   "lsd_lo": 17.330623626708984,
+   "lsd_hi": 17.098278045654297,
+   "estoi": 0.26444396329535497,
+   "estoi_6s_median": 0.2674634955105685
+  }
+ ],
+ "info": {},
+ "seconds": 29.5
+}

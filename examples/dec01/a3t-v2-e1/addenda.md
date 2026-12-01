@@ -1,0 +1,21 @@
+# Addenda to the E1 protocol
+
+Notes written after the freeze go here. This file is not in `MANIFEST.sha256`. Nothing here changes a decision rule.
+
+## 1. Interruptions of the DEV run on 1 December (written 2026-12-01, about 12:45 UTC, by the registering session)
+
+Every start below is logged in `results/dev_run.json`. Each resume followed section 4 ("Restarts"): the start was logged before any data was read, both preflights were clean, and the determinism check on the last two records was identical.
+
+| Start (UTC) | Cause of the preceding stop | Determinism check |
+|---|---|---|
+| 01:30 | First start | (none) |
+| 01:53 | Container restart at about 01:48; `work/` survived | identical (2 of 2) |
+| 02:18 | Container restart at about 02:17; `work/` survived | identical (2 of 2) |
+| 08:34 | Container reclaimed at about 06:44, while the session was idle. The driver ran under `nohup`, which the harness did not count as activity. About 1 h 50 min of run time was lost. | identical (2 of 2) |
+
+**Operator stop at 12:35 UTC.** The session was ending, so the operator stopped the driver (pid 192, running since 08:34) with SIGTERM to its process group.
+- At the stop there were 1,297 records, committed in `c54dd45`: m = 4 624/624, m = 7 514/514, m = 5 159/572, m = 6 0/544, and 6140 0/187.
+- Every line parses. No record holds an error.
+- To E1, this stop is the same as a container reclaim. Nothing in the protocol, scripts or plan changed.
+
+**Operator for the rest of the run.** Section 4 names "the Claude Code session that registered E1, under the repository owner's account" as the operator, and that session ended with E1 unfinished. A later session under the same account may resume the run unchanged only with the user's confirmation, recorded here as the next entry. No decision rule depends on the operator. Interim results have printed throughout the run, as section 4 allows.

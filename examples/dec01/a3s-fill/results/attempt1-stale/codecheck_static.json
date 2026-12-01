@@ -1,0 +1,421 @@
+{
+ "copies": {
+  "a1_strategy_frames_ast_equal": true,
+  "decode_ast_equal": true,
+  "metrics_ast_equal": true,
+  "equivalent_erasure_ast_equal": true,
+  "constants_ast_equal": {
+   "RATE": true,
+   "KEYED": true,
+   "SPEECH": true,
+   "HIDDEN": true,
+   "ERASURE": true
+  },
+  "L_equal": true,
+  "evs_dec_path_equal": true,
+  "write_g192_same_object": true,
+  "mode_names_equal": true,
+  "mode_family_ast_equal": true,
+  "mode_family_all_256_equal": true,
+  "mode_class_counts": {
+   "acelp": 144,
+   "ina": 24,
+   "mdct": 24,
+   "unknown": 64
+  },
+  "is_acelp_consistent": true,
+  "ok": true
+ },
+ "construction_prior": {
+  "librivox-ko-hyun-02": {
+   "ok": true,
+   "strategies": 59,
+   "failures": {},
+   "a1_identical_all": true,
+   "a1_other_strategies_identical": {
+    "r1_random/0": true,
+    "early_late_rand/0": true,
+    "early_late_donor/0": true,
+    "all_random/1": true,
+    "prefix_6/0": true
+   },
+   "leak_positive_control": true,
+   "describe": {
+    "frames": 7500,
+    "full_group_frames": 7500,
+    "groups": 125,
+    "census": {
+     "role0": {
+      "acelp": 1497,
+      "ina": 171,
+      "mdct": 207,
+      "unknown": 0
+     },
+     "role1": {
+      "acelp": 1505,
+      "ina": 167,
+      "mdct": 203,
+      "unknown": 0
+     },
+     "role2": {
+      "acelp": 1498,
+      "ina": 169,
+      "mdct": 208,
+      "unknown": 0
+     },
+     "role3": {
+      "acelp": 1496,
+      "ina": 169,
+      "mdct": 210,
+      "unknown": 0
+     }
+    },
+    "role1_acelp_with_mdct_donor": 25,
+    "role23_acelp_fill": {
+     "role2": {
+      "acelp_frames": 1667,
+      "same_family_donor": {
+       "j0": 0.7420515896820636,
+       "j1": 0.7420515896820636,
+       "j2": 0.7420515896820636,
+       "j3": 0.7420515896820636,
+       "j4": 0.7420515896820636,
+       "j5": 0.6664667066586683,
+       "j6": 0.6664667066586683,
+       "j7": 0.6664667066586683,
+       "j8": 0.6664667066586683,
+       "j9": 0.6664667066586683,
+       "j10": 0.6664667066586683
+      },
+      "byte_equal": {
+       "j0": 0.011397720455908818,
+       "j1": 0.004799040191961607,
+       "j2": 0.016796640671865627,
+       "j3": 0.003599280143971206,
+       "j4": 0.0023995200959808036,
+       "j5": 0.007798440311937612,
+       "j6": 0.003599280143971206,
+       "j7": 0.010797840431913617,
+       "j8": 0.002999400119976005,
+       "j9": 0.007198560287942412,
+       "j10": 0.021595680863827234
+      },
+      "bits_e0_equal_j0": 0.26754649070185965,
+      "bits_e0_equal_j2": 0.28494301139772044,
+      "bit1_equal_j2": 0.5740851829634073
+     },
+     "role3": {
+      "acelp_frames": 1665,
+      "same_family_donor": {
+       "j0": 0.7561561561561562,
+       "j1": 0.7561561561561562,
+       "j2": 0.7561561561561562,
+       "j3": 0.7561561561561562,
+       "j4": 0.7561561561561562,
+       "j5": 0.7561561561561562,
+       "j6": 0.7561561561561562,
+       "j7": 0.7561561561561562,
+       "j8": 0.7561561561561562,
+       "j9": 0.7561561561561562
+      },
+      "byte_equal": {
+       "j0": 0.012612612612612612,
+       "j1": 0.007207207207207207,
+       "j2": 0.021021021021021023,
+       "j3": 0.006006006006006006,
+       "j4": 0.0018018018018018018,
+       "j5": 0.0018018018018018018,
+       "j6": 0.003003003003003003,
+       "j7": 0.011411411411411412,
+       "j8": 0.003003003003003003,
+       "j9": 0.006006006006006006
+      },
+      "bits_e0_equal_j0": 0.27507507507507506,
+      "bits_e0_equal_j2": 0.30930930930930933,
+      "bit1_equal_j2": 0.578978978978979
+     }
+    }
+   }
+  },
+  "wjs-01-happy-country": {
+   "ok": true,
+   "strategies": 59,
+   "failures": {},
+   "a1_identical_all": true,
+   "a1_other_strategies_identical": {
+    "r1_random/0": true,
+    "early_late_rand/0": true,
+    "early_late_donor/0": true,
+    "all_random/1": true,
+    "prefix_6/0": true
+   },
+   "leak_positive_control": true,
+   "describe": {
+    "frames": 6000,
+    "full_group_frames": 6000,
+    "groups": 100,
+    "census": {
+     "role0": {
+      "acelp": 5,
+      "ina": 12,
+      "mdct": 1483,
+      "unknown": 0
+     },
+     "role1": {
+      "acelp": 5,
+      "ina": 11,
+      "mdct": 1484,
+      "unknown": 0
+     },
+     "role2": {
+      "acelp": 5,
+      "ina": 11,
+      "mdct": 1484,
+      "unknown": 0
+     },
+     "role3": {
+      "acelp": 5,
+      "ina": 12,
+      "mdct": 1483,
+      "unknown": 0
+     }
+    },
+    "role1_acelp_with_mdct_donor": 0,
+    "role23_acelp_fill": {
+     "role2": {
+      "acelp_frames": 16,
+      "same_family_donor": {
+       "j0": 0.8125,
+       "j1": 0.8125,
+       "j2": 0.8125,
+       "j3": 0.8125,
+       "j4": 0.8125,
+       "j5": 0.75,
+       "j6": 0.75,
+       "j7": 0.75,
+       "j8": 0.75,
+       "j9": 0.75,
+       "j10": 0.75
+      },
+      "byte_equal": {
+       "j0": 0.0625,
+       "j1": 0.6875,
+       "j2": 0.0625,
+       "j3": 0.6875,
+       "j4": 0.0,
+       "j5": 0.0,
+       "j6": 0.0,
+       "j7": 0.0625,
+       "j8": 0.0,
+       "j9": 0.0625,
+       "j10": 0.75
+      },
+      "bits_e0_equal_j0": 0.75,
+      "bits_e0_equal_j2": 0.1875,
+      "bit1_equal_j2": 0.9375
+     },
+     "role3": {
+      "acelp_frames": 17,
+      "same_family_donor": {
+       "j0": 0.8235294117647058,
+       "j1": 0.8235294117647058,
+       "j2": 0.8235294117647058,
+       "j3": 0.8235294117647058,
+       "j4": 0.8235294117647058,
+       "j5": 0.8235294117647058,
+       "j6": 0.8235294117647058,
+       "j7": 0.8235294117647058,
+       "j8": 0.8235294117647058,
+       "j9": 0.8235294117647058
+      },
+      "byte_equal": {
+       "j0": 0.058823529411764705,
+       "j1": 0.5882352941176471,
+       "j2": 0.11764705882352941,
+       "j3": 0.7058823529411765,
+       "j4": 0.11764705882352941,
+       "j5": 0.0,
+       "j6": 0.058823529411764705,
+       "j7": 0.0,
+       "j8": 0.0,
+       "j9": 0.0
+      },
+      "bits_e0_equal_j0": 0.7058823529411765,
+      "bits_e0_equal_j2": 0.11764705882352941,
+      "bit1_equal_j2": 0.9411764705882353
+     }
+    }
+   }
+  },
+  "ok": true
+ },
+ "mutations": {
+  "rx_leak": {
+   "check_failed": true,
+   "caught_by": "no_rx_leak",
+   "strategies_flagged": [
+    "a3s_j2hi/0",
+    "a3s_fill0/0"
+   ],
+   "caught": true
+  },
+  "truth_leak": {
+   "check_failed": true,
+   "caught_by": "no_truth_leak",
+   "strategies_flagged": [
+    "a3s_j2hi/0",
+    "a3s_fill0/0"
+   ],
+   "caught": true
+  },
+  "no_mdct_erase": {
+   "check_failed": true,
+   "caught_by": "erase_set",
+   "strategies_flagged": [
+    "r1_mode/0",
+    "a3s_j2hi/0",
+    "a3s_fill0/0",
+    "a3sr_j0j2/0"
+   ],
+   "caught": true
+  },
+  "class_wrong": {
+   "check_failed": true,
+   "caught_by": "class_exact",
+   "strategies_flagged": [
+    "a3s_j2hi/0"
+   ],
+   "caught": true
+  },
+  "ok": true
+ },
+ "decisions": {
+  "cases": [
+   {
+    "rule": "fill",
+    "want": "SHIP",
+    "got": "SHIP",
+    "Dm": 3.0
+   },
+   {
+    "rule": "fill",
+    "want": "NO_SHIP_MUSIC",
+    "got": "NO_SHIP_MUSIC",
+    "Dm": 2.989999999999995
+   },
+   {
+    "rule": "fill",
+    "want": "NO_SHIP_SPEECH",
+    "got": "NO_SHIP_SPEECH",
+    "Dm": 5.0
+   },
+   {
+    "rule": "fill",
+    "want": "INCONCLUSIVE_CAL",
+    "got": "INCONCLUSIVE_CAL",
+    "Dm": null
+   },
+   {
+    "rule": "fill",
+    "want": "SHIP",
+    "got": "SHIP",
+    "Dm": 5.0
+   },
+   {
+    "rule": "fill",
+    "want": "SHIP",
+    "got": "SHIP",
+    "Dm": 4.0
+   },
+   {
+    "rule": "stage1",
+    "want": "FILL_SUFFICES",
+    "want_target": null,
+    "got": "FILL_SUFFICES",
+    "got_target": null
+   },
+   {
+    "rule": "stage1",
+    "want": "STAGE2_PILOT",
+    "want_target": "ina_b1",
+    "got": "STAGE2_PILOT",
+    "got_target": "ina_b1"
+   },
+   {
+    "rule": "stage1",
+    "want": "STAGE2_PILOT",
+    "want_target": "j2",
+    "got": "STAGE2_PILOT",
+    "got_target": "j2"
+   },
+   {
+    "rule": "stage1",
+    "want": "STAGE2_PILOT",
+    "want_target": "j0j2",
+    "got": "STAGE2_PILOT",
+    "got_target": "j0j2"
+   },
+   {
+    "rule": "stage1",
+    "want": "DROP_J0TO4_ONLY",
+    "want_target": null,
+    "got": "DROP_J0TO4_ONLY",
+    "got_target": null
+   },
+   {
+    "rule": "stage1",
+    "want": "DROP_NONE",
+    "want_target": null,
+    "got": "DROP_NONE",
+    "got_target": null
+   }
+  ],
+  "all_branches_reached": true,
+  "consequences_defined": true,
+  "ok": true
+ },
+ "refusals": {
+  "run_fill_registered": {
+   "returncode": 1,
+   "message": "registered run refused: not committed in git or modified since HEAD: examples/dec01/a3s-fill/MANIFEST.sha256, examples/dec01/a3s-fill/protocol.md, examples/dec01/a3s-fill/scripts/fill_lib.py, examples/dec01/a3s-fill/scripts/run_fill.py, examples/dec01/a3s-fill/scripts/summarize_fill.py, examples/dec01/a3s-fill/scripts/preflight.py, examples/dec01/a3s-fill/scripts/codecheck.py",
+   "refused": true
+  },
+  "summarize_registered": {
+   "returncode": 1,
+   "message": "missing /home/user/kcbs-drm/examples/dec01/a3s-fill/results/registered/librivox-en-spc160-anticipation.json: the registered run is incomplete",
+   "refused": true
+  },
+  "registered_dir_absent": true,
+  "ok": true
+ },
+ "preflight": {
+  "frozen": false,
+  "current": {
+   "examples/dec01/a3s-fill/protocol.md": "57174bde87880c8ce30ae96e80ab21fca1e22ceb46a8ca51669554d292e76860",
+   "examples/dec01/a3s-fill/scripts/fill_lib.py": "10ae11cc071b572e0975114e3be08b57830c6af02f8a19b24a71b21fa17bab42",
+   "examples/dec01/a3s-fill/scripts/run_fill.py": "99bec9cf4e323d73d6d5a330ee54c9abb92a737eb33ce1cfcfd7bfaf1ad57a14",
+   "examples/dec01/a3s-fill/scripts/summarize_fill.py": "1085c05c6c8bf94735a903456a2fc17e2ebe6f5481e00ee2cb70c138b2e38e9d",
+   "examples/dec01/a3s-fill/scripts/preflight.py": "2451c772d05f98d0b74a11f1d41dff5cc78d628a1ae53ec1134f4a6b6c7f56fb",
+   "examples/dec01/a3s-fill/scripts/codecheck.py": "e0ff059cead985e4e3d7f760ae67e30210dabe6372298ea072ca9774e8c99f63",
+   "examples/nov30/byte-sensitivity/steady.py": "f09b2cd1d23d189f0b98e0a99082190a03a80431997d7fb1400e90cf9cc287f3",
+   "examples/nov30/byte-sensitivity/steady.json": "b75a93fa30a32034f9162dd39c9f4caaaaafa2b354a9843f20e2861879371f2f",
+   "scripts/evs_candidates.py": "1a9d83e747a531c13a23121de23aa5a524ecdcf20e447f42bad574b32a0c6e1d",
+   "work/evs_gcc_independent/EVS_dec": "3e81f98289a5083dbacb93ffb23524519974d5a68083f31d0d823c05ede60872",
+   "work/phase1/streams/eval/librivox-en-spc160-anticipation.npz": "b63c93c180d26a916436386fec0ead7d761fdd2773363115ebc40123fd8b2c9e",
+   "work/phase1/streams/eval/librivox-en-spc160-duringmusic.npz": "e82f2824c58a06f5896358cf5d79c9ec9e077e3675475ca70297c28a2a04f567",
+   "work/phase1/streams/eval/librivox-en-spc160-withaflower.npz": "6ea7cb862ceaeafafc3020fae0f7c2712b3b3a91eb8ed2219022c59aaefec6a9",
+   "work/phase1/streams/eval/librivox-ko-hyun-01.npz": "23e3759fbb8374c0823158cb2eb60c81592c6c314f2c4804c36ba0ead80b3a69",
+   "work/phase1/streams/eval/librosa-brahms.npz": "e06838c0f9f5f6b15b6cc74db8b98a5475eb2dcb983996cd2aac7907025c93be",
+   "work/phase1/streams/eval/librosa-fishin.npz": "7da4d3521b3e3c35ef91959aaba56657422cb471dc6fd35b1d5a4b731a7f8413",
+   "work/phase1/streams/eval/librosa-vibeace.npz": "728e35f586e51a2ae77d3229854f6dfa30ee580436f8b564cb081e0e171b6476",
+   "work/phase1/streams/eval/nov27-programme.npz": "932ac6533cecbcafd72e8ee3246fed3a1fe3f5cd8b6227b9e74c816b18f53484",
+   "work/phase1/streams/eval/wangjaesan-02-seashore.npz": "fb2e422cea76e439e5fea79f0954b8acb1cc3bc34d8c81d98830721719d4f12d",
+   "env:python": "3.13.18",
+   "env:numpy": "2.5.3",
+   "env:scipy": "1.18.1",
+   "env:pystoi": "0.4.1",
+   "kat:rng": "1,1,0,1,1"
+  }
+ },
+ "ok": true
+}

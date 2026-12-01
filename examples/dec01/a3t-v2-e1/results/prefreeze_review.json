@@ -1,0 +1,206 @@
+{
+ "note": "Adversarial pre-freeze review of the E1 draft (commit d47a351), two independent reviewers (code-vs-protocol; methodology). Every finding was addressed before the freeze; see protocol.md sections 2-7 and the scripts.",
+ "reviews": [
+  {
+   "lens": "code",
+   "overall": "I found no blocker. The core mechanics match protocol section 3 and use v2's code unchanged. I checked each of the following by reading the code and with offline tests (scripts are in /tmp/claude-0/-home-user-kcbs-drm/19d9c1bf-5b36-53c1-a81a-424e4b475762/scratchpad/e1review/):\n- Block scan: a=0..14, b=a..14, first block with exactly m non-ctx-HM TCX20 frames, n_sc>=2 and n_self>=1.\n- sc requires target c to be non-transition TCX20 and the TRUE frame c-1 to be non-transition TCX20 with KIND_SPEC. ref is |x| of true c-1 at NC=320. selfp lies inside the block.\n- Role-1 slot placement: CaseRun XORs exactly frame bytes 16, 19, 22, 25, 28 and 31 (j5..j10). Truth arm (a) reproduces the plaintext exactly, and truth arm (b) differs only at byte 31 (j10).\n- ctx-HM flag: its marks lie at frame bits 52-69, before j5 at bit 128. It flipped 0 times over 3,080 syn TCX20 frames with j5..j10 randomised, and n_tcx - n_hm = m in all 16 codecheck records.\n- Wrong prefixes are the final beam minus the truth prefix, at k5 and k25. Survivors are counted over all 65,536 (j8, j9) on every TCX20 frame of the block, with j10 at mask 0.\n- Seed string matches the protocol. Reusing the caches in v2rule.run cannot change results: everything is deterministic and no RNG draw follows the mask.\n- The resume key is (src, g, m), and counts are recomputed on every start.\n- Every e1_summarize branch fires as written in protocol section 5, including the 2% boundary (6/300 is not more than 2%).\n- No NaN risk: the only float in a record is 'seconds', and cp() returns finite values.\n- The codecheck figures quoted in section 6.1 match the committed records, and the adapter and summarizer hashes match the codecheck receipt.\n\nThe defects are elsewhere, in four groups:\n1. One confirmed case where the output contradicts the protocol: the j9 rule compares a rounded rate.\n2. The summarizer has no check that the record set is complete, unique and from the registered run.\n3. The audit trail is weak: a crashed start is never logged, and freeze and input checks are looser than the protocol says.\n4. The protocol text has gaps: a claim about the reference that the data do not support, a truth-(b) criterion measured on blocks smaller than operational roles, a widening rule with no sample-size requirement, and departures from v2 that are not declared.\n\nAll of these can be fixed before the freeze.\n\nHygiene disclosure: I ran one 'git status --short examples/dec01/', which walks examples/dec01 for untracked files, and a few non-recursive ls listings of the E1 and v2 folders. For the ctx-HM check I decoded 200 groups of one spent syn-dev source (librosa-vibeace). I opened no DEV capture or key file, did not run e1_adapter, and wrote nothing to the repository.",
+   "findings": [
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2-e1/scripts/e1_summarize.py:78-80 (with examples/dec01/a3t-v2/scripts/evalib.py:47)",
+     "problem": "The j9 rule compares the truth-arm-(b) failure rate after cp() has rounded it to 4 decimals. The verdict can therefore allow j9 when the actual rate is above 4%, which contradicts protocol section 5.4 ('at most 4%').",
+     "evidence": "Offline test: 824 included m=4 primary instances with 33 truth-(b) failures (33/824 = 0.040049) gives truth_b_fail_rate_m4 = 0.04 and j9_on_broadcast = true. This can happen whenever n = 25k - 1 with n >= 800 or so. A DEV primary arm of about 1,100 groups can reach that N.",
+     "fix": "Decide on the unrounded integers, e.g. j9 allowed only if 25*k <= n (k = truth-(b) failures, n = included). Keep the rounded rate for display only."
+    },
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2-e1/scripts/e1_summarize.py:91-95",
+     "problem": "The summarizer accepts any JSONL file. It does not check for duplicate (src, g, m) records or that the pass is complete against the counts in dev_run.json. It also does not check that the records come from a strict, frozen DEV run. The protocol says 'the first complete pass over all instances is the result', but a partial or doubled file still produces a binding-looking verdict.",
+     "evidence": "Offline tests: 150 records duplicated (300 lines) give PASS with N=300. A file holding only m=4 records, with S4>=1, gives FAIL_M4_M7_UNDERPOWERED although m=7 has not run yet. Nothing in e1_summarize opens dev_run.json.",
+     "fix": "Read results/dev_run.json. Require arm='dev', ms=[4,7,5,6], and every start frozen with the same E1 and v2 manifest hashes and no mismatches. Require (src, g, m) to be unique, and for each of the 8 (capture, m) keys the record count to equal counts[key]['instances']. Refuse to write a verdict otherwise."
+    },
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2-e1/scripts/e1_adapter.py:240-249, 279-282 (protocol.md:25, :67)",
+     "problem": "Restart and logging do not do what the protocol claims. (1) run.json is written only after a pass finishes, so a crashed start is never logged, and neither are its DEV capture reads. That makes 'every start is logged' and 'the reads are logged' false exactly when they matter. (2) capture_reads, inputs_sha256, counts and exclusions are overwritten by each start, so earlier starts' reads are lost. Each start re-reads all 5 files, so 'read once to parse and once to hash' holds per start only. (3) A truncated last JSONL line makes json.loads raise, so the restart crashes instead of 'resuming after the last complete record'. (4) On resume, nothing checks that the existing records were produced under the current manifests. (5) Resuming departs from v2 protocol section 5's run rule ('A crashed run is restarted from scratch with the same salt, and both are reported'), and E1 section 6 does not declare this departure.",
+     "evidence": "run_path.write_text appears only at line 282, after the instance loop. Line 249 appends the start to an in-memory log. Line 279 log.update(... capture_reads=READS ...) replaces the earlier values. Line 244 calls json.loads(line) with no handling for a partial line. v2 protocol.md section 5, 'Run rules', bullet 4.",
+     "fix": "Write the start entry to run.json before load_dev, with argv, UTC time, git HEAD and both preflight receipts, and update it per start with that start's reads. Drop and log a trailing partial line. Refuse to resume if an earlier start's manifest hashes differ. Then either follow v2's rule (restart from scratch into a new file and diff it against the old partial records as a determinism check) or declare resume as departure 4 in section 6."
+    },
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2-e1/scripts/e1_adapter.py:54-74, 224-228 (protocol.md:3-8)",
+     "problem": "The code enforces the freeze less strictly than the protocol says. committed_unmodified() is checked only for protocol.md, which is already committed in pre-freeze draft commit d47a351. The DEV arm would therefore run with a MANIFEST.sha256 that exists on disk but was never committed, which breaks 'immutable from the commit that adds the manifest'. Also, v2's manifest file is never checked against the stated SHA-256 591ef086\u2026: v2pre.check only checks that its entries match. And E1_FROZEN does not include v2's manifest.",
+     "evidence": "'git cat-file -e HEAD:examples/dec01/a3t-v2-e1/protocol.md' succeeds and 'git diff --quiet HEAD' is clean, so the only commit check would pass today. 'HEAD:examples/dec01/a3t-v2-e1/MANIFEST.sha256' does not exist, and nothing requires it to.",
+     "fix": "For the DEV arm, require committed_unmodified() for MANIFEST.sha256 and for every E1_FROZEN file. Assert sha256(examples/dec01/a3t-v2/MANIFEST.sha256) == '591ef086\u2026' and add that file to E1_FROZEN and the manifest. Record git HEAD in each start."
+    },
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2-e1/scripts/e1_adapter.py:46-49, 85-128",
+     "problem": "Several inputs that decide the data set are neither pinned nor checked before use. wrong_key_check.json sets the exclusions but is not hashed. The DEV file hashes are not compared with split.json's registered values (the protocol cites 4f09ba2d\u2026 and 719f10b1\u2026); they are only recorded afterwards, and each key file is parsed with np.load before it is hashed. The parse chain (contrib/kcbsdrm/scripts/pair_analyze.py, scripts/evs_candidates.py, scripts/render_continuous.py, scripts/build_evs_gcc_independent.py) sets which groups and frames exist, but is in neither manifest and its hashes are not recorded.",
+     "evidence": "In load_dev, line 97 calls np.load(keys/keyf) before line 99 calls sha256. WRONG_KEY is read at line 94 with no hash. E1_FROZEN lists only the 3 E1 files. The parse-chain files are tracked and clean today but unpinned.",
+     "fix": "Pin wrong_key_check.json and the 4 parse modules in the E1 manifest. Hash every DEV file first, compare with split.json splits.dev captures[*].inputs/keys sha256, and abort before parsing on any mismatch."
+    },
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2-e1/protocol.md:53-54",
+     "problem": "The protocol says the reference choice makes the test conservative, but the evidence does not support that. It calls the true same-role frame 80 ms earlier 'stronger than a receiver would have for role 1' and says it makes beam prefixes 'more truth-like, which is the harder case for the gate'. A receiver's role-1 reference is the fully known role-0 frame 20 ms earlier, so E1 swaps a 20 ms cross-role reference for an 80 ms same-role one; it does not add information. The codecheck beams are not unusually truth-like. A PASS would be read as conservative without support.",
+     "evidence": "Codecheck: truth in the k5 beam in 3/16 instances, in k25 in 5/16. Of 77 wrong k5 prefixes, 42 share the true j5 and 27 share j5 and j6. Round 2 (a3h2 README): truth in final beam 81% on natural roles, and 6/24 in the m=4 stress test with the cross-role reference. Round 2's one-byte-off neighbour test had 0 survivors among 308 prefixes, so truth-likeness may not drive gate survival at all.",
+     "fix": "Rewrite this as a stated difference (an 80 ms same-role true reference instead of 20 ms cross-role) with no claim of direction. Add descriptives to the summary: truth-in-beam rate, and how many wrong prefixes share the true j5 or j5-j6."
+    },
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2-e1/protocol.md:84-86, 95; e1_summarize.py:78-80",
+     "problem": "Criterion 2 of the j9 rule (truth arm (b) fails in at most 4% of instances) is measured on m=4 blocks, which hold about 4-6 TCX20 frames. Operational v2 roles run the gate on every TCX20 frame of the role (v2's development bins at n_gate>=4 were mostly 8-15 frames). The chance that the truth fails with j10 wrong grows with the number of frames, so the m=4 rate understates the rate the j9 safety argument needs (the 0.45% of eligible roles in the rationale).",
+     "evidence": "Codecheck m=4 instances have n_tcx 4-11, median about 5. Round 1: a wrong j10 passes 0.998 per frame, so failure is roughly proportional to the frame count. v2 protocol section 2 bins: 32/44/51/43 roles at 4-7/8-10/11-13/14-15 frames.",
+     "fix": "Add a whole-role truth-(b) arm (true j5..j9 and j10 at mask 0 on all TCX20 frames of the group's role 0; one decode per group) and apply the 4% limit to it. At minimum, also report the per-frame failure rate."
+    },
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2-e1/protocol.md:83; e1_summarize.py:77",
+     "problem": "The widening decision has no sample-size requirement, so 'kept' can be declared on any N. E2's version (v2 or v2.1) depends on this decision.",
+     "evidence": "Offline test: 20 included instances with 0 width-25 leaks gives verdict INCONCLUSIVE_UNDERPOWERED with widening_kept = true. The codecheck already showed 1 leak in 16 instances.",
+     "fix": "Keep widening only if there are 0 width-25 leaks AND N >= 300 included m=4 primary instances (otherwise freeze v2.1), or add an explicit 'undetermined' outcome for widening and say what E2 runs then."
+    },
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2-e1/protocol.md:44-55, 99-110; e1_adapter.py:157",
+     "problem": "Some departures from v2's planned E1 design are not declared in section 6. (a) Block choice adds n_sc>=2 and n_self>=1 to v2's 'first contiguous run holding exactly m', which changes which block counts as first. (b) For c = a >= 1, the reference is true frame a-1, outside the block. That frame can itself be a non-ctx-HM TCX20 frame left out of the gate count. The protocol allows this only implicitly, while line 50 says 'The beam and the gate see only the TCX20 frames inside [a, b]'. (c) v2 section 5 requires each registration to fix 'who runs it'; E1 does not.",
+     "evidence": "Brute force with a stub probe on a broadcast-like frame mix: 134 of 1,543 m=4 instances (9%) score a cycle whose reference lies outside the block. Example: spec ATTAAAAAtATATTA at m=5 gives block (2,13) and sc [2,13], so frame 1 (non-ctx-HM TCX20) is the reference but not a gate frame.",
+     "fix": "List (a) and (b) in section 6. Change line 50 to say that references may come from frame a-1. Name the operator."
+    },
+    {
+     "severity": "nit",
+     "where": "examples/dec01/a3t-v2-e1/scripts/e1_summarize.py:33-54",
+     "problem": "v2's planned design says truth-not-in-beam instances are 'reported separately'. The summary gives only a count (truth_not_in_k5); it does not split wrong-prefix-survivor instances by truth in or out of the beam.",
+     "evidence": "arm() reports truth_not_in_k5 but computes wrong_k5_survivor_instances and wrong_k25_survivor_instances over all included instances only.",
+     "fix": "Add the S5 and S25 counts with their Clopper-Pearson intervals, split by truth_in_k5 and truth_in_k25."
+    },
+    {
+     "severity": "nit",
+     "where": "examples/dec01/a3t-v2-e1/scripts/e1_summarize.py:34, 60-66; protocol.md:72, 87",
+     "problem": "(a) The code applies the key-audit exclusion to every capture, while the protocol says 'On the primary capture'. (b) The early returns (no primary instances, KEY_AUDIT) leave out widening_kept and j9_on_broadcast. (c) j9 criterion 3 does not say 'primary', although the code uses primary only.",
+     "evidence": "arm() filters truth_a_pass for every (src, m). verdict() returns before setting widening_kept or j9_on_broadcast.",
+     "fix": "Make the protocol and the code agree on (a). Always emit j9_on_broadcast=false and widening_kept=null with a reason. Add 'primary' to criterion 3."
+    },
+    {
+     "severity": "nit",
+     "where": "examples/dec01/a3t-v2-e1/scripts/e1_summarize.py:3; protocol.md:68",
+     "problem": "The summary command gives the script path relative to the repo root but the record paths relative to the study folder. Run from the repo root, it reads ROOT/results/dev_records.jsonl.",
+     "evidence": "Docstring: 'python3 examples/dec01/a3t-v2-e1/scripts/e1_summarize.py results/dev_records.jsonl --out results/dev_summary.json'.",
+     "fix": "Use repo-root-relative paths throughout: examples/dec01/a3t-v2-e1/results/dev_records.jsonl and examples/dec01/a3t-v2-e1/results/dev_summary.json."
+    },
+    {
+     "severity": "nit",
+     "where": "examples/dec01/a3t-v2-e1/scripts/e1_adapter.py:97, 112, 234-235",
+     "problem": "Three small gaps. Groups whose counter has no entry in the key file are dropped silently and are not counted in exclusions. The NpzFile is never closed. Unlike run_v2.py, the adapter does not check or record the paths that pipelib, v2rule and tcxprobe were loaded from. v2rule is first imported after load_dev puts contrib/kcbsdrm/scripts and scripts/ ahead of v2's scripts folder on sys.path. No shadowing module exists today.",
+     "evidence": "Line 112: 'if c in seen or c not in ks: continue' with no counter. run_v2.py lines 117-121 compare loaded module paths; the adapter has no equivalent.",
+     "fix": "Count groups with no key entry in exclusions. Use 'with np.load(...) as z'. Record module __file__ paths and assert they are the pinned ones."
+    },
+    {
+     "severity": "nit",
+     "where": "examples/dec01/a3t-v2-e1/protocol.md:37, 75, 94",
+     "problem": "Truth arm (a) is known in advance. Round 1 ran the same strict gate on these frames and found all 81 broadcast TCX20 truth failures inside 7 of the 11 excluded groups, so INCONCLUSIVE_KEY_AUDIT can fire only through a code error. The protocol also does not mention split.json's label-check drops (for example 3205 counter 43679536, a copy contradiction), which E1 does not exclude.",
+     "evidence": "examples/nov30/a3h/tcx20/README.md lines 98-101: 10,589 of 10,670 broadcast TCX20 truth frames pass, and all failures sit in 7 groups. split.json splits.dev captures[0].label_check.copy_contradicted_counters = [43679536].",
+     "fix": "State that the expected truth-(a) count is 0 by construction (so the branch acts as a code-integrity check). Say whether the label-check drops are deliberately kept."
+    }
+   ]
+  },
+  {
+   "lens": "method",
+   "findings": [
+    {
+     "severity": "blocker",
+     "where": "protocol.md sec 3 'Reference' (line 54); e1_adapter.py make_case ref=|R['x'][sc-1]| (line 166); e1_summarize.py arm() (line 45)",
+     "problem": "The protocol says the 80 ms same-role true reference is 'stronger than a receiver would have' and that it makes wrong prefixes 'more truth-like, which is the harder case for the gate'. Nothing supports this, and the evidence points the other way. v2's operational reference is the role-0 frame 20 ms before the target, the adjacent frame with overlapping MDCT windows. E1's reference is 80 ms away. A weaker reference on a truncated block seldom puts the truth in the beam. So the gate is tested mostly on wrong prefixes far from the truth. The wrong prefixes most likely to slip past a termination/padding gate are those whose decode stays close to the truth: differences only in raw sign or LSB bits, which leave |x| unchanged, or late in the arithmetic-coded data. Those score almost the same as the truth and travel with it in the beam. E1 therefore under-samples exactly the hard cases, and a PASS is plausibly anti-conservative. That is the opposite of the stated direction, and PASS is the outcome that licenses use on broadcast.",
+     "evidence": "Round 2's dev_broadcast.py docstring (lines 13-18) says the 80 ms same-role reference 'is NOT the pipeline's cross-role (20 ms) reference'. dev_broadcast.json syn-dev role-0 j5 top-1 with the 80 ms reference is 0.377. Round 1 README L2 j5 top-1 with the true role r-1 (20 ms) reference is 0.77, and 0.78 for role 1 with the role-0 reference. E1's own code check has truth_in_k5 = 3/16 and truth_in_k25 = 6/16; sec 6.1 does not report either. My allowed review run (--arm syn --ms 7 --limit 1 --tag review-m7, outputs deleted, copy in scratchpad e1review/) had the truth in k5 in 1/5 instances even with 5-8 scored cycles. v1's evaluation had only 23/100 empty width-5 pools (v2 sec 2). Round 2's truncated m=4 stress with the 20 ms reference already had truth-in-beam 6/24, so E1 adds a weaker reference on top of the truncation penalty.",
+     "fix": "Delete the 'stronger / harder case' sentence and state that the direction of the bias is unknown and plausibly favours PASS. Pre-register S4 (and the width-25 count) split by truth_in_k5, as v2 sec 5 requires ('truth-not-in-beam instances reported separately'), and report the truth-in-beam stratum's k/n and bound next to the verdict. Add a cheap bracketing arm: a second width-5 beam scored against |x| of the true target frame c itself, an oracle that makes wrong prefixes as truth-like as possible, with all its wrong prefixes gated. Make PASS require S4 = 0 in that arm too, or report it as co-primary. Report truth-in-beam in sec 6.1."
+    },
+    {
+     "severity": "blocker",
+     "where": "protocol.md sec 5 step 2 (lines 76-82); e1_summarize.py verdict() lines 69-70",
+     "problem": "PASS depends only on S4. A wrong prefix that survives at m = 5, 6 or 7 while S4 = 0 still yields PASS and j9_on_broadcast = True. Such a survivor directly falsifies v2's n_gate >= 4 cut-off, which sec 1 says E1 tests over m = 4-7. Masks are drawn independently per m, and the larger-m blocks are supersets of the m = 4 block, so a leak at m = 7 is a fresh and stricter test that the rule throws away.",
+     "evidence": "Synthetic run of verdict() (scratchpad e1review/vtest.py): 300 clean m = 4 records plus one m = 7 record with wrong_k5_with_survivors = 1 gives {'verdict': 'PASS', 'j9_on_broadcast': True}. Review run: the m = 7 blocks [0,8], [0,13], [0,13], [0,13], [0,14] contain the same groups' m = 4 blocks [0,5], [0,7], [0,10], [0,9], [0,11]. The seed includes m.",
+     "fix": "PASS requires S_m = 0 for every m = 4-7 on the primary capture. If S4 = 0 but some S_m >= 1 at m = 5-7, give a distinct FAIL verdict with a stated consequence, e.g. the KILL consequence, or a v3 cut-off above the largest leaking m. The run order already computes every m before the summary."
+    },
+    {
+     "severity": "should-fix",
+     "where": "protocol.md sec 5 'Why these thresholds' (line 92); e1_summarize.py (no clustering bound)",
+     "problem": "The power statement ('about 1% per instance... optimistic') gives no number under clustering, although v2 sec 4 registered a clustering sensitivity method (DEFF = 1 + (m\u0304 - 1)\u03c1, \u03c1 = 0.1, m\u0304 = decisions per source). E1 is one programme, i.e. one source, in two dumps of consecutive 1.2 s windows. Under v2's own convention, a PASS supports a much weaker bound than the text implies. Positive correlation also makes S4 = 0 more likely under a nonzero true rate.",
+     "evidence": "N = 300 with k = 0: independence gives a one-sided 95% upper bound of 0.99%. With one source (m\u0304 = 300), DEFF = 30.9, n_eff = 9.7 and the bound is about 27%. With the dump as cluster (m\u0304 = 150) it is about 15%; with about 50 groups per minute as cluster, about 6%. For N7 = 100 the bound goes from 3% to 16-28%.",
+     "fix": "Have e1_summarize report v2's DEFF bound with a pre-stated cluster unit (source primary; dump or minute as sensitivity) next to every zero-count verdict. Reword the threshold rationale so that any PASS statement quotes the clustered bound."
+    },
+    {
+     "severity": "should-fix",
+     "where": "protocol.md sec 5 step 4 and line 95; e1_summarize.py lines 78-80; e1_adapter.py run_instance (truth_gate on gate_cyc only)",
+     "problem": "The j9 criterion is mis-scaled and partly rests on a descriptive output. (1) Truth arm (b) is measured only on the TCX20 frames of the m = 4 block. v2 step 3 gates every TCX20 frame of the role, and most broadcast-eligible roles have n_gate >= 8. A wrong j10 fails per frame, so the role-level failure rate is several times the m = 4 block rate, and the 4% limit is anti-conservative. (2) The 0.45% figure multiplies a block-level rate by a role-level conditional; it also uses a point estimate where an upper bound is needed. (3) Criterion 3 uses the v2 adapter decision, which sec 3 calls descriptive only, and v2 sec 5 says E1 'says nothing about steps 4-6'. In the code check that decision ran on widened pools in 13/16 instances, i.e. on v2 rather than the v2.1 that E1 will probably leave standing.",
+     "evidence": "'16 of 142' is correct: study 8/77 + verifier rerun 8/65 roles with a wrong j9 bit (check_v1_records.json n_gate_ge4_truth_class_removed_noT). 16/142 \u00d7 0.04 = 0.45% is arithmetically right. Round 1 README: a wrong j10 passes 0.998 of frames, so about 1% failure for a 5-frame block against about 3% for 15 frames. dev_broadcast.json role-1 n_gate_hist_base: only 237 of 874 broadcast base roles are at n_gate 4-7. Code check: 13/16 widened.",
+     "fix": "Also compute truth arm (b) on all TCX20 frames of each group's role 0 (one gate call per group, no beam). Apply the 4% limit to that role-level rate, preferably to its 95% upper bound, and restate the 0.45% derivation in the same units. Drop criterion 3, or evaluate it only on non-widened instances (equivalent to v2.1) and label it secondary."
+    },
+    {
+     "severity": "should-fix",
+     "where": "protocol.md sec 5 steps 1-3; e1_summarize.py verdict() lines 60-66",
+     "problem": "The protocol says every outcome is covered, but not every outcome has a consequence, and E2's version is not unambiguous. INCONCLUSIVE_KEY_AUDIT and 'no primary instances' return before widening_kept and j9 are computed. INCONCLUSIVE_UNDERPOWERED has no stated consequence. FAIL_M4_PASS_M7 creates a v3 for E3, while v2 sec 5 says E2 runs 'v2, or v2.1': it is unclear which runs on E2 then. After a KILL, v2 said E2 still runs; E1 does not restate this. Widening will very probably fail, so v2.1 is the likely E2 version, yet its scope is not defined.",
+     "evidence": "Synthetic run: more than 2% audit failures returns only {'verdict': 'INCONCLUSIVE_KEY_AUDIT', ...}, with no widening_kept. The code check had 1/16 instances with 2 of 389 wrong width-25 prefixes surviving; at N >= 300 roughly 19 failing instances are expected.",
+     "fix": "Add a table mapping verdict \u00d7 widening_kept to: E2 version (v2 or v2.1), broadcast status (exploratory, j5-j8 or j5-j9), and next step. Define v2.1 as v2 with step-3 widening deleted and nothing else changed. Compute widening_kept in every branch, or state what E2 runs when it is undefined."
+    },
+    {
+     "severity": "should-fix",
+     "where": "protocol.md sec 4 'Restarts' (line 67) and sec 6",
+     "problem": "Sec 6 does not list all departures from v2 sec 5, which requires that departures be stated. Missing: (a) resume-after-last-record replaces v2's 'a crashed run is restarted from scratch with the same salt, and both are reported'; (b) 'who runs it', which v2 requires every registration to fix, is absent; (c) v2's 'truth-not-in-beam instances reported separately' is reduced to a count, with no S4 or width-25 split and truth_in_k25 not summarized; (d) the binding j9 rule uses step 4-6 output that v2 says E1 does not address; (e) the block conditions (>= 2 scored cycles, >= 1 pair, scan a then b) refine v2's 'first contiguous run'.",
+     "evidence": "v2 protocol sec 5 'Run rules' and its registration list. e1_summarize.py arm() reports only truth_not_in_k5.",
+     "fix": "List each item in sec 6 with its reason, or conform to v2 (e.g. restart from scratch)."
+    },
+    {
+     "severity": "should-fix",
+     "where": "e1_adapter.py main() lines 246-282; protocol.md sec 2 'Reading discipline' and sec 4",
+     "problem": "Logging, read discipline and completion rules break down on any crash. log['starts'] and capture_reads are written only at the very end, so a crashed start is never logged, contrary to 'every start is logged'. Each restart re-runs load_dev(), so every DEV file is parsed and hashed again, contrary to 'read once to parse and once to hash', and capture_reads keeps only the last start. A truncated final JSONL line makes json.loads crash on resume. There is no runtime estimate, no cap, and no rule for an instance that crashes deterministically, in which case 'the first complete pass over all instances' never exists. The verdict also waits on the descriptive 6140 and m = 5-6 arms.",
+     "evidence": "run_path.write_text is called only after the loops finish. The code check took 17-21 s per instance with 3 workers. DEV has about 1,104 + 585 keyed groups (dev_broadcast.json) \u00d7 4 values of m, roughly 15-20 h.",
+     "fix": "Write each start entry (preflight receipts, then read receipts after load_dev) to dev_run.json immediately. Log re-reads on resume and amend the protocol text to match. Tolerate a partial last line. State the expected runtime and a fallback: the verdict can be computed once the m = 4 and m = 7 primary instances are complete. Record a deterministically crashing instance as an error and say how many errors make the result INCONCLUSIVE."
+    },
+    {
+     "severity": "should-fix",
+     "where": "protocol.md sec 5 'Key-audit exclusion' and line 94; e1_summarize.py arm() line 34",
+     "problem": "The truth arm (a) exclusion is effectively predetermined and conditions on the gate under test. The '3\u00d7 0.65%' rationale refers to key sets that are already excluded. A single block frame failing removes the instance from every arm, including any surviving wrong prefixes, and the summary reports nothing about excluded instances. A gate false-reject would be counted as a key failure and could trip INCONCLUSIVE_KEY_AUDIT. There is no audit check at m = 7. The code also excludes 6140 instances, although the text says 'on the primary capture'.",
+     "evidence": "Round 1 README: the strict gate passes 10,589 of 10,670 broadcast role-0 TCX20 frames, and all 81 failures are in the 7 groups now excluded, so the expected arm (a) failure count is about 0. Round 1's near-exact variant rejected 2 of 7 broadcast ctx-HM overflow frames. Synthetic run: an excluded instance with 3 surviving wrong prefixes still gives PASS, and the survivors appear nowhere.",
+     "fix": "State the round-1 prior (0 of 10,589 kept frames) and call arm (a) a consistency check. Define a key failure at group level, e.g. round 1's criterion of at least half of the group's role-0 TCX20 frames failing, computed once per group, rather than per block frame. Report the excluded instances' S4, width-25 and truth (b) results. Make the text and the code agree on 6140."
+    },
+    {
+     "severity": "should-fix",
+     "where": "protocol.md sec 3 'Block'; e1_adapter.py make_case lines 153-168",
+     "problem": "The first-block rule anchors every instance at the start of its group and nests the arms for different m. Instances come mostly from truncated TCX-rich roles, a different population from v2's natural n_gate 4-7 roles, which are sparse mixed roles with more ACELP-to-TCX transition frames among their gate frames. Cycles after the first block are never tested. No split by these factors is pre-registered, and the transition-frame count is not recorded at all; make_case computes 'mixed' but does not output it.",
+     "evidence": "All 16 code-check blocks and all 5 review-run m = 7 blocks start at a = 0. Code-check n_gate_role is mostly 8-15. Round 2's stress_lowgate.py drew a random block, not the first. dev_broadcast.json: 237 of 874 broadcast base roles have n_gate 4-7.",
+     "fix": "Pre-register descriptive S4 splits by n_gate_role (natural 4-7 vs truncated), mixed vs pure, n_hm in the block and block length. Record the number of transition frames in the gate set. State that the m arms are nested and not independent, and justify the first-block rule against round 2's random block."
+    },
+    {
+     "severity": "should-fix",
+     "where": "e1_adapter.py run_instance (survivors counted per prefix only); protocol.md sec 5 step 2",
+     "problem": "S4 counts any surviving wrong prefix, including survivors whose |x| on the D10 lines of the used frames equals the truth's. v2's class step merges those with the truth's class and leaves the varying byte uncommitted. A FAIL or KILL could therefore come from survivors that cannot cause a wrong j5-j8 commit, and the records do not let a reader tell the two apart.",
+     "evidence": "Round 1 README: false (j8, j9) survivors of 2, 11 and 63 shrink to 2, 4 and 32 when only survivors with |x| different from the truth are counted. pipelib.classes() keys classes on |x|\u00b7D10 plus D10.",
+     "fix": "Keep S4 as v2 defined it. For each surviving wrong prefix, also record whether any survivor differs from the truth's |x|\u00b7D10 on the used frames (decode_used on the few survivors plus the truth), and report S4_distinct next to S4 so that a FAIL can be interpreted."
+    },
+    {
+     "severity": "should-fix",
+     "where": "protocol.md line 8 and sec 2 table; e1_adapter.py main() lines 224-228 and load_dev()",
+     "problem": "The protocol claims checks the code does not make. v2's preflight records manifest_sha256 but nothing compares it with 591ef086\u2026. Only protocol.md must be committed and unmodified; E1's manifest and scripts need not be. load_dev records the input hashes but never checks them against split.json or round 1's inputs before parsing, yet the exclusion of the 11 groups by counter is valid only for those exact files.",
+     "evidence": "preflight.check returns manifest_sha256 without comparing it. committed_unmodified is called only for protocol.md. split.json DEV hashes: 5d1630fd, c0ff7cfb (3205 dumps), 4f09ba2d (3205 keys), d2568929 (6140 dump), 719f10b1 (6140 keys).",
+     "fix": "Hard-code and enforce the v2 manifest hash. Require E1's manifest and both scripts to be committed and unmodified. Verify each input's hash against split.json before parsing and refuse to run on a mismatch."
+    },
+    {
+     "severity": "nit",
+     "where": "protocol.md sec 5 step 3 and sec 6.1",
+     "problem": "The widening arm is almost certain to fail and is not aligned with how v2 uses widening, which happens only on empty width-5 pools. The width-25 beam is also not a superset of the width-5 beam. None of this is stated.",
+     "evidence": "Code check: vibeace g1 had 2 surviving wrong width-25 prefixes, yet the v2 adapter accepted the exact answer. wjs-10-return-voyage g0 has the truth in k5 but not in k25.",
+     "fix": "Say that dropping widening is the expected outcome. Pre-register the operational descriptive: among instances where v2 widened, wrong width-25 survivors, wrong j5-j8 and wrong j9."
+    },
+    {
+     "severity": "nit",
+     "where": "e1_adapter.py / e1_summarize.py; protocol.md sec 2 and sec 5 'Descriptive'",
+     "problem": "Smaller gaps. (1) n_gate(cr) == m is not asserted: the block's ctx-HM flag is computed on plaintext, CaseRun's on masked frames. (2) Groups with no key entry are skipped silently and not counted. (3) The expected N is not stated; round 2's role-1 proxy is 649 base roles of 1,104 keyed 3205 groups. (4) The verdict names say 'broadcast', but only 3205 counts, and 6140 survivors do not qualify a PASS. (5) The code check reached only the 'no primary instances' branch of verdict(), so no branch logic has been exercised.",
+     "evidence": "make_case vs CaseRun.__init__ ctx-HM computation. load_dev line 112. Committed summary verdict: INCONCLUSIVE_UNDERPOWERED, 'no primary instances at m = 4'.",
+     "fix": "Add the assertion, count the skipped groups, state the expected N, require 6140 survivors to be reported alongside and qualify any PASS, and commit a unit test of verdict() over all branches."
+    }
+   ],
+   "overall": "Do not freeze E1 as it stands. It largely follows the E1 design v2 planned, and its numbers check out: '16 of 142' is correct (study 8/77 + verifier rerun 8/65 roles with a wrong j9 bit), and 16/142 \u00d7 0.04 = 0.45% is arithmetically right. The 1% and 3% zero-count bounds are right under independence. The section 6.1 code-check figures reproduce exactly from the records, and rerunning e1_summarize into scratch reproduces the committed summary. The adapter does gate every wrong prefix of both beams on every instance.\n\nTwo blockers make a PASS potentially misleading:\n1. The registration says the 80 ms same-role reference makes the test harder for the gate. That is unsupported, and round 2's own evidence plus the code check (truth in the width-5 beam in 3 of 16 instances) point the other way. A PASS may therefore be anti-conservative, and nothing in the design brackets or stratifies this risk.\n2. PASS ignores wrong-prefix survivors at m = 5-7.\n\nA referee would also require:\n- the clustered bound under v2's own DEFF convention (about 15-27%, not 1%);\n- a j9 criterion measured at role level, not on the m = 4 block, and not resting on the descriptive adapter decision;\n- a full verdict-to-E2-version table;\n- the missing departures declared: resume instead of restart, 'who runs it', and the truth-not-in-beam split;\n- crash-safe logging, a runtime fallback and enforced input-hash checks;\n- a key-audit rule that is not decided by an already-known gate outcome and that reports what it excludes.\n\nReview hygiene: the parent committed the draft as d47a351 during this review. The reviewed files are hash-identical (protocol c1b883b5, adapter c31e865b, summarizer f0eb5aad). My only run was `--arm syn --ms 7 --limit 1 --tag review-m7`, about 100 s. I deleted its two result files from the repository; a copy and the verdict test script are in /tmp/claude-0/-home-user-kcbs-drm/19d9c1bf-5b36-53c1-a81a-424e4b475762/scratchpad/e1review/. No DEV capture or key file was opened, and no directory under contrib/ or examples/ was walked."
+  }
+ ]
+}

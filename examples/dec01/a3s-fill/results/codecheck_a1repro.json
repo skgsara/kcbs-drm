@@ -1,0 +1,65 @@
+{
+ "nov27-programme": {
+  "file": "examples/dec01/a3s-fill/results/codecheck_a1repro-nov27.json",
+  "rows": 24,
+  "C1": {
+   "compared_values": 240,
+   "max_abs_deviation": 0.0,
+   "worst_at": null,
+   "missing_rows": [],
+   "tolerance": 1e-06,
+   "ok": true
+  },
+  "C4": {
+   "erasure0_identical": {
+    "nov27-programme/0": true,
+    "nov27-programme/1": true,
+    "nov27-programme/2": true
+   },
+   "ok": true
+  },
+  "calibration_monotone": {
+   "nov27-programme:esr_db": true,
+   "nov27-programme:lsd_lo": true,
+   "nov27-programme:lsd_hi": true,
+   "nov27-programme:segsnr": true
+  },
+  "construction_ok": true,
+  "seconds": 11.0
+ },
+ "librivox-en-spc160-duringmusic": {
+  "file": "examples/dec01/a3s-fill/results/codecheck_a1repro-duringmusic.json",
+  "rows": 24,
+  "C1": {
+   "compared_values": 312,
+   "max_abs_deviation": 1.4210854715202004e-14,
+   "worst_at": [
+    "librivox-en-spc160-duringmusic",
+    "erasure_10",
+    2,
+    "eq_erasure_estoi"
+   ],
+   "missing_rows": [],
+   "tolerance": 1e-06,
+   "ok": true
+  },
+  "C4": {
+   "erasure0_identical": {
+    "librivox-en-spc160-duringmusic/0": true,
+    "librivox-en-spc160-duringmusic/1": true,
+    "librivox-en-spc160-duringmusic/2": true
+   },
+   "ok": true
+  },
+  "calibration_monotone": {
+   "librivox-en-spc160-duringmusic:esr_db": true,
+   "librivox-en-spc160-duringmusic:lsd_lo": true,
+   "librivox-en-spc160-duringmusic:lsd_hi": false,
+   "librivox-en-spc160-duringmusic:segsnr": true,
+   "librivox-en-spc160-duringmusic:estoi": true
+  },
+  "construction_ok": true,
+  "seconds": 29.5
+ },
+ "ok": true
+}

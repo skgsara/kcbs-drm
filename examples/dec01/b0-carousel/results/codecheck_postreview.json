@@ -1,0 +1,821 @@
+{
+ "note": "Code checks after round 3 (the second independent check, before the freeze; registration draft; synthetic data and code only; no DEV capture, key or corpus file read; E1's completion receipt never stat'd or opened by any check).  Commit this file with the registration (protocol Status line and section 10 step 1).",
+ "date": "2026-12-01T05:31:06+00:00",
+ "round": 3,
+ "git_head": "73a6cd3800ea1724a5e907c918be88476fdf776b",
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "conditions": "nice -n 19, one process at a time, E1 running beside (3 workers), TMPDIR in the session scratchpad",
+ "files_sha256": {
+  "protocol.md": "cbff93aae5773a43e7b0d710053f6bdad7255b569ed5cac02e3c7330ac1126bf",
+  "scripts/b0lib.py": "415fb1854b61c50b859eab484273da20d15ccd6a4c6b4b7daca3cb2ca6e6befa",
+  "scripts/run_b0.py": "98047e1ab421fd63af4e7b32139088679c8cfb0152d732bd517e31febc27b4b1",
+  "scripts/summarize_b0.py": "33cdda06eb2664471df9085cc607c51c75856e0d0c9e07d6614db802096b5195",
+  "scripts/preflight.py": "a9c0cf9a63194d37dce89e8c8191ffa2cd4ae7031f18f47c6b5c079cbc7ef2c7",
+  "tests/test_b0.py": "0667a4aefa9343273a8a6e03af57d88c119ec8ae94d05514aeda13c863074b4e",
+  "tests/probe_predict.py": "233f67fa97de2a5a98d104474a36e1bd37b7a6b243c7f58ecb79d30ed5b18a35"
+ },
+ "round3_changed_files": [
+  "protocol.md",
+  "scripts/run_b0.py",
+  "scripts/summarize_b0.py",
+  "tests/test_b0.py"
+ ],
+ "round3_unchanged_files": [
+  "scripts/b0lib.py",
+  "scripts/preflight.py",
+  "tests/probe_predict.py"
+ ],
+ "unittest": {
+  "command": "TMPDIR=<scratch> PYTHONDONTWRITEBYTECODE=1 nice -n 19 python3 -m unittest examples/dec01/b0-carousel/tests/test_b0.py",
+  "output_tail": [
+   "----------------------------------------------------------------------",
+   "Ran 55 tests in 26.915s",
+   "",
+   "OK"
+  ]
+ },
+ "plan": {
+  "frozen_code_ok": true,
+  "split_sha256_ok": true,
+  "protocol_committed_unmodified": false,
+  "manifest_committed_unmodified": false,
+  "planned_runs": 138,
+  "runs_by_arm": {
+   "R1": 2,
+   "R1b": 2,
+   "R2": 2,
+   "edit": 48,
+   "mnull": 48,
+   "null": 2,
+   "split_edit": 16,
+   "split_mnull": 16,
+   "split_pre": 2
+  },
+  "first_runs": [
+   "R1-3205",
+   "R1b-3205",
+   "R2-3205",
+   "R1-6140",
+   "R1b-6140",
+   "R2-6140",
+   "N-3205",
+   "S-pre-3205-f50"
+  ],
+  "tool_flags": [
+   "--holdout",
+   "0.5"
+  ],
+  "salvage_flags": [
+   "--transport-only",
+   "--save-packets"
+  ],
+  "corpus": {
+   "3205": {
+    "I1": [
+     "contrib/kcbsdrm/reference/items_2026-11-25_1246KST_merged.json"
+    ],
+    "I2": [
+     "contrib/kcbsdrm/reference/items_2026-11-25.json",
+     "contrib/kcbsdrm/reference/items_2026-11-25_1246KST_merged.json"
+    ]
+   },
+   "6140": {
+    "I1": [
+     "contrib/kcbsdrm/reference/items_2026-11-25.json"
+    ],
+    "I2": [
+     "contrib/kcbsdrm/reference/items_2026-11-25.json",
+     "contrib/kcbsdrm/reference/items_2026-11-25_1246KST_merged.json"
+    ]
+   }
+  }
+ },
+ "construction": {
+  "command": "PYTHONDONTWRITEBYTECODE=1 nice -n 19 python3 examples/dec01/b0-carousel/tests/probe_predict.py construction",
+  "results": [
+   {
+    "passes": 4.2,
+    "period": 805,
+    "P0": 805,
+    "cells": 24,
+    "failed_with_right_P0": 0,
+    "wrong_P0_passing": 0,
+    "worst_submultiple_ratio_right_P0": 0.036,
+    "min_submultiple_ratio_doubled_P0": 0.336
+   },
+   {
+    "passes": 2.9,
+    "period": 805,
+    "P0": 805,
+    "cells": 24,
+    "failed_with_right_P0": 0,
+    "wrong_P0_passing": 0,
+    "worst_submultiple_ratio_right_P0": 0.051,
+    "min_submultiple_ratio_doubled_P0": 0.587
+   },
+   {
+    "passes": 2.1,
+    "period": 805,
+    "P0": 805,
+    "cells": 24,
+    "failed_with_right_P0": 0,
+    "wrong_P0_passing": 0,
+    "worst_submultiple_ratio_right_P0": 0.039,
+    "min_submultiple_ratio_doubled_P0": 3.257
+   }
+  ],
+  "identical_to_round1_receipt": true,
+  "identical_to_round2_receipt": true
+ },
+ "prediction": {
+  "command": "PYTHONDONTWRITEBYTECODE=1 nice -n 19 python3 examples/dec01/b0-carousel/tests/probe_predict.py tool <scratch dir>",
+  "results": [
+   {
+    "passes": 4.2,
+    "cell": "del3 f0.25",
+    "decisive": false,
+    "predicted": "HANDLED",
+    "predicted_signature": false,
+    "observed": "HANDLED",
+    "observed_signature": false,
+    "ratios": [
+     0.92,
+     1.1
+    ],
+    "mechanical_pre": 0.93,
+    "scores": [
+     64,
+     2505
+    ],
+    "tool": {
+     "period": 802,
+     "confirmed": true,
+     "recurring": 135,
+     "best_control": 4,
+     "offset": "+3"
+    },
+    "wrong": [
+     0,
+     0
+    ],
+    "seconds": 5.7
+   },
+   {
+    "passes": 4.2,
+    "cell": "ins5 f0.25",
+    "decisive": false,
+    "predicted": "HANDLED",
+    "predicted_signature": false,
+    "observed": "HANDLED",
+    "observed_signature": false,
+    "ratios": [
+     0.94,
+     0.95
+    ],
+    "mechanical_pre": 0.93,
+    "scores": [
+     64,
+     2498
+    ],
+    "tool": {
+     "period": 810,
+     "confirmed": true,
+     "recurring": 121,
+     "best_control": 0,
+     "offset": "-3"
+    },
+    "wrong": [
+     0,
+     0
+    ],
+    "seconds": 7.8
+   },
+   {
+    "passes": 4.2,
+    "cell": "del2 f0.5",
+    "decisive": true,
+    "predicted": "FAILED",
+    "predicted_signature": true,
+    "observed": "FAILED",
+    "observed_signature": true,
+    "ratios": [
+     0.0,
+     0.0
+    ],
+    "mechanical_pre": 0.45,
+    "scores": [
+     1247,
+     1881
+    ],
+    "tool": {
+     "period": 803,
+     "confirmed": false,
+     "recurring": 91,
+     "best_control": 56,
+     "offset": "+1"
+    },
+    "wrong": [
+     0,
+     0
+    ],
+    "seconds": 6.1
+   },
+   {
+    "passes": 4.2,
+    "cell": "del3 f0.5",
+    "decisive": true,
+    "predicted": "FAILED",
+    "predicted_signature": true,
+    "observed": "FAILED",
+    "observed_signature": true,
+    "ratios": [
+     0.0,
+     0.0
+    ],
+    "mechanical_pre": 0.45,
+    "scores": [
+     1247,
+     1837
+    ],
+    "tool": {
+     "period": 802,
+     "confirmed": false,
+     "recurring": 84,
+     "best_control": 56,
+     "offset": "+1"
+    },
+    "wrong": [
+     0,
+     0
+    ],
+    "seconds": 5.8
+   },
+   {
+    "passes": 4.2,
+    "cell": "del5 f0.5",
+    "decisive": true,
+    "predicted": "UNCERTAIN",
+    "predicted_signature": false,
+    "observed": "ONE_SIDED",
+    "observed_signature": false,
+    "ratios": [
+     0.37,
+     0.89
+    ],
+    "mechanical_pre": 0.45,
+    "scores": [
+     1247,
+     1825
+    ],
+    "tool": {
+     "period": 800,
+     "confirmed": true,
+     "recurring": 80,
+     "best_control": 0,
+     "offset": "-3"
+    },
+    "wrong": [
+     0,
+     0
+    ],
+    "seconds": 7.2
+   },
+   {
+    "passes": 4.2,
+    "cell": "ins1 f0.5",
+    "decisive": true,
+    "predicted": "FAILED",
+    "predicted_signature": true,
+    "observed": "FAILED",
+    "observed_signature": true,
+    "ratios": [
+     0.0,
+     0.0
+    ],
+    "mechanical_pre": 0.46,
+    "scores": [
+     1247,
+     1970
+    ],
+    "tool": {
+     "period": 806,
+     "confirmed": false,
+     "recurring": 101,
+     "best_control": 51,
+     "offset": "-1"
+    },
+    "wrong": [
+     0,
+     0
+    ],
+    "seconds": 7.2
+   },
+   {
+    "passes": 4.2,
+    "cell": "ins3 f0.5",
+    "decisive": true,
+    "predicted": "FAILED",
+    "predicted_signature": true,
+    "observed": "FAILED",
+    "observed_signature": true,
+    "ratios": [
+     0.0,
+     0.0
+    ],
+    "mechanical_pre": 0.45,
+    "scores": [
+     1247,
+     1820
+    ],
+    "tool": {
+     "period": 808,
+     "confirmed": false,
+     "recurring": 86,
+     "best_control": 52,
+     "offset": "-1"
+    },
+    "wrong": [
+     0,
+     0
+    ],
+    "seconds": 5.7
+   },
+   {
+    "passes": 4.2,
+    "cell": "ins5 f0.5",
+    "decisive": true,
+    "predicted": "UNCERTAIN",
+    "predicted_signature": false,
+    "observed": "ONE_SIDED",
+    "observed_signature": false,
+    "ratios": [
+     0.36,
+     0.69
+    ],
+    "mechanical_pre": 0.46,
+    "scores": [
+     1247,
+     1807
+    ],
+    "tool": {
+     "period": 810,
+     "confirmed": true,
+     "recurring": 76,
+     "best_control": 0,
+     "offset": "-3"
+    },
+    "wrong": [
+     0,
+     0
+    ],
+    "seconds": 7.9
+   },
+   {
+    "passes": 4.2,
+    "cell": "del1 f0.75",
+    "decisive": false,
+    "predicted": "UNCERTAIN",
+    "predicted_signature": null,
+    "observed": "FAILED",
+    "observed_signature": true,
+    "ratios": [
+     0.0,
+     0.0
+    ],
+    "mechanical_pre": 0.27,
+    "scores": [
+     2116,
+     1171
+    ],
+    "tool": {
+     "period": 805,
+     "confirmed": false,
+     "recurring": 110,
+     "best_control": 56,
+     "offset": "-1"
+    },
+    "wrong": [
+     0,
+     0
+    ],
+    "seconds": 6.9
+   },
+   {
+    "passes": 4.2,
+    "cell": "del2 f0.75",
+    "decisive": false,
+    "predicted": "UNCERTAIN",
+    "predicted_signature": null,
+    "observed": "ONE_SIDED",
+    "observed_signature": false,
+    "ratios": [
+     0.86,
+     0.0
+    ],
+    "mechanical_pre": 0.26,
+    "scores": [
+     2116,
+     1123
+    ],
+    "tool": {
+     "period": 805,
+     "confirmed": true,
+     "recurring": 111,
+     "best_control": 52,
+     "offset": "-1"
+    },
+    "wrong": [
+     0,
+     0
+    ],
+    "seconds": 6.2
+   },
+   {
+    "passes": 4.2,
+    "cell": "del5 f0.75",
+    "decisive": false,
+    "predicted": "ONE_SIDED",
+    "predicted_signature": false,
+    "observed": "ONE_SIDED",
+    "observed_signature": false,
+    "ratios": [
+     0.91,
+     0.0
+    ],
+    "mechanical_pre": 0.25,
+    "scores": [
+     2116,
+     1065
+    ],
+    "tool": {
+     "period": 805,
+     "confirmed": true,
+     "recurring": 110,
+     "best_control": 0,
+     "offset": "-3"
+    },
+    "wrong": [
+     0,
+     0
+    ],
+    "seconds": 6.7
+   },
+   {
+    "passes": 4.2,
+    "cell": "ins2 f0.75",
+    "decisive": false,
+    "predicted": "UNCERTAIN",
+    "predicted_signature": null,
+    "observed": "ONE_SIDED",
+    "observed_signature": false,
+    "ratios": [
+     0.87,
+     0.0
+    ],
+    "mechanical_pre": 0.26,
+    "scores": [
+     2116,
+     1125
+    ],
+    "tool": {
+     "period": 805,
+     "confirmed": true,
+     "recurring": 110,
+     "best_control": 52,
+     "offset": "+2"
+    },
+    "wrong": [
+     0,
+     0
+    ],
+    "seconds": 5.8
+   },
+   {
+    "passes": 4.2,
+    "cell": "ins5 f0.75",
+    "decisive": false,
+    "predicted": "ONE_SIDED",
+    "predicted_signature": false,
+    "observed": "ONE_SIDED",
+    "observed_signature": false,
+    "ratios": [
+     0.89,
+     0.0
+    ],
+    "mechanical_pre": 0.24,
+    "scores": [
+     2116,
+     1057
+    ],
+    "tool": {
+     "period": 805,
+     "confirmed": true,
+     "recurring": 110,
+     "best_control": 0,
+     "offset": "-3"
+    },
+    "wrong": [
+     0,
+     0
+    ],
+    "seconds": 7.1
+   },
+   {
+    "passes": 2.9,
+    "cell": "ins2 f0.25",
+    "decisive": false,
+    "predicted": "HANDLED",
+    "predicted_signature": false,
+    "observed": "HANDLED",
+    "observed_signature": false,
+    "ratios": [
+     0.93,
+     1.05
+    ],
+    "mechanical_pre": 1.0,
+    "scores": [
+     0,
+     1629
+    ],
+    "tool": {
+     "period": 807,
+     "confirmed": true,
+     "recurring": 67,
+     "best_control": 0,
+     "offset": "-3"
+    },
+    "wrong": [
+     0,
+     0
+    ],
+    "seconds": 4.6
+   },
+   {
+    "passes": 2.9,
+    "cell": "del1 f0.5",
+    "decisive": false,
+    "predicted": "UNCERTAIN",
+    "predicted_signature": null,
+    "observed": "FAILED",
+    "observed_signature": true,
+    "ratios": [
+     0.0,
+     0.0
+    ],
+    "mechanical_pre": 0.61,
+    "scores": [
+     538,
+     1379
+    ],
+    "tool": {
+     "period": 804,
+     "confirmed": false,
+     "recurring": 49,
+     "best_control": 26,
+     "offset": "+1"
+    },
+    "wrong": [
+     0,
+     0
+    ],
+    "seconds": 5.1
+   },
+   {
+    "passes": 2.9,
+    "cell": "ins5 f0.5",
+    "decisive": false,
+    "predicted": "UNCERTAIN",
+    "predicted_signature": false,
+    "observed": "ONE_SIDED",
+    "observed_signature": false,
+    "ratios": [
+     0.4,
+     0.86
+    ],
+    "mechanical_pre": 0.59,
+    "scores": [
+     538,
+     1245
+    ],
+    "tool": {
+     "period": 810,
+     "confirmed": true,
+     "recurring": 37,
+     "best_control": 0,
+     "offset": "-3"
+    },
+    "wrong": [
+     0,
+     0
+    ],
+    "seconds": 5.9
+   },
+   {
+    "passes": 2.9,
+    "cell": "del3 f0.75",
+    "decisive": false,
+    "predicted": "UNCERTAIN",
+    "predicted_signature": null,
+    "observed": "ONE_SIDED",
+    "observed_signature": false,
+    "ratios": [
+     0.86,
+     0.0
+    ],
+    "mechanical_pre": 0.22,
+    "scores": [
+     1318,
+     632
+    ],
+    "tool": {
+     "period": 805,
+     "confirmed": true,
+     "recurring": 55,
+     "best_control": 10,
+     "offset": "-3"
+    },
+    "wrong": [
+     0,
+     0
+    ],
+    "seconds": 3.7
+   },
+   {
+    "passes": 2.1,
+    "cell": "del2 f0.5",
+    "decisive": false,
+    "predicted": "HANDLED",
+    "predicted_signature": false,
+    "observed": "HANDLED",
+    "observed_signature": false,
+    "ratios": [
+     1.15,
+     1.56
+    ],
+    "mechanical_pre": 0.93,
+    "scores": [
+     64,
+     1032
+    ],
+    "tool": {
+     "period": 803,
+     "confirmed": true,
+     "recurring": 39,
+     "best_control": 4,
+     "offset": "+1"
+    },
+    "wrong": [
+     0,
+     0
+    ],
+    "seconds": 3.1
+   },
+   {
+    "passes": 2.1,
+    "cell": "ins5 f0.5",
+    "decisive": false,
+    "predicted": "HANDLED",
+    "predicted_signature": false,
+    "observed": "HANDLED",
+    "observed_signature": false,
+    "ratios": [
+     0.7,
+     0.78
+    ],
+    "mechanical_pre": 0.94,
+    "scores": [
+     64,
+     966
+    ],
+    "tool": {
+     "period": 810,
+     "confirmed": true,
+     "recurring": 32,
+     "best_control": 0,
+     "offset": "-3"
+    },
+    "wrong": [
+     0,
+     0
+    ],
+    "seconds": 3.8
+   },
+   {
+    "passes": 2.1,
+    "cell": "del1 f0.75",
+    "decisive": false,
+    "predicted": "FAILED",
+    "predicted_signature": true,
+    "observed": "FAILED",
+    "observed_signature": true,
+    "ratios": [
+     0.0,
+     0.0
+    ],
+    "mechanical_pre": 0.35,
+    "scores": [
+     604,
+     610
+    ],
+    "tool": {
+     "period": 804,
+     "confirmed": false,
+     "recurring": 28,
+     "best_control": 18,
+     "offset": "+1"
+    },
+    "wrong": [
+     0,
+     0
+    ],
+    "seconds": 3.7
+   },
+   {
+    "passes": 2.1,
+    "cell": "ins5 f0.75",
+    "decisive": false,
+    "predicted": "ONE_SIDED",
+    "predicted_signature": false,
+    "observed": "ONE_SIDED",
+    "observed_signature": false,
+    "ratios": [
+     0.36,
+     0.82
+    ],
+    "mechanical_pre": 0.33,
+    "scores": [
+     604,
+     550
+    ],
+    "tool": {
+     "period": 810,
+     "confirmed": true,
+     "recurring": 22,
+     "best_control": 0,
+     "offset": "-3"
+    },
+    "wrong": [
+     0,
+     0
+    ],
+    "seconds": 3.6
+   },
+   {
+    "cells": 21,
+    "definite": 13,
+    "agreeing": 13,
+    "wrong_keys": 0
+   }
+  ],
+  "rerun": "round 2, against the final b0lib.py (whose only change is a comment on MAX_FAILED_STREAK)",
+  "identical_to_round1_receipt_except_seconds": true,
+  "not_rerun_in_round3": "its results depend only on scripts/b0lib.py, tests/probe_predict.py and the frozen tool, all unchanged since round 2 (sha256 in files_sha256 equal to round2_files_sha256)"
+ },
+ "output_sizes": {
+  "note": "for the mid-run commits of protocol section 10 step 3",
+  "synthetic_end_to_end": {
+   "groups_per_capture": [
+    222,
+    219
+   ],
+   "run_folders": 26,
+   "run_folder_bytes_mean": 6425,
+   "run_folder_bytes_max": 9842,
+   "keys_npz_bytes_max": 4099,
+   "report_json_bytes_max": 5743,
+   "log_files": 52,
+   "log_bytes_total": 18003,
+   "log_bytes_max": 720,
+   "records_jsonl_bytes": 103279,
+   "run_json_bytes": 12873
+  },
+  "probe_dev_sized": {
+   "period": 805,
+   "approx_groups": 1100,
+   "run_folders": 42,
+   "run_folder_bytes_mean": 11035,
+   "run_folder_bytes_max": 16141,
+   "keys_npz_bytes_max": 10540,
+   "report_json_bytes_max": 5945
+  }
+ },
+ "round2_files_sha256": {
+  "protocol.md": "0ccd7028cfcfa9caa292b0db57d2be8b725d72faa271766c791b8f66c5a4134c",
+  "scripts/b0lib.py": "415fb1854b61c50b859eab484273da20d15ccd6a4c6b4b7daca3cb2ca6e6befa",
+  "scripts/run_b0.py": "184000b6c041489355efcbd6ee6b1445f50e0acffe5c11670fb0de7b131608c8",
+  "scripts/summarize_b0.py": "ad1dee8d0047905cb1a302d6782a28fd49dda9506f80e01f8f2abf1f871760e3",
+  "scripts/preflight.py": "a9c0cf9a63194d37dce89e8c8191ffa2cd4ae7031f18f47c6b5c079cbc7ef2c7",
+  "tests/test_b0.py": "c2204132a5582467be93bcd3b53a3ed1e796a880da962c88a5fe547c607d381d",
+  "tests/probe_predict.py": "233f67fa97de2a5a98d104474a36e1bd37b7a6b243c7f58ecb79d30ed5b18a35"
+ },
+ "round1_files_sha256": {
+  "protocol.md": "5d740a2f1bbb74b57c583241e0e2880b2a2b3fdc4603b7632f2dacf5ff9a006e",
+  "scripts/b0lib.py": "2ff6df94c0874dce58f93a6244cac17a863d8d032934d476d7d0166ec6c638b3",
+  "scripts/run_b0.py": "2e3142642c249c48d3471d16ed5a433356d27eeae11d50d5850aa588153a073f",
+  "scripts/summarize_b0.py": "ad1dee8d0047905cb1a302d6782a28fd49dda9506f80e01f8f2abf1f871760e3",
+  "scripts/preflight.py": "a9c0cf9a63194d37dce89e8c8191ffa2cd4ae7031f18f47c6b5c079cbc7ef2c7",
+  "tests/test_b0.py": "4587a04a3cd1f5b35f67d7cc39013e9c49807d43280ae9dd9d1576ba9dcb65fe",
+  "tests/probe_predict.py": "233f67fa97de2a5a98d104474a36e1bd37b7a6b243c7f58ecb79d30ed5b18a35"
+ }
+}
