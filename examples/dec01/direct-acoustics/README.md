@@ -10,6 +10,7 @@ The receiver uses the packet layout previously verified on both November 27 freq
 | Scaled innovation energy values | 2,962 | 7,028 |
 | GENERIC mid-frame pitch indices | 1,481 | 2,625 |
 | Unambiguous mid-frame pitch periods | 638 | 343 |
+| Additional exact periods in GENERIC subframe 3 | 638 | 343 |
 | Subframes with a directly observed gain pair | 4,439 | 10,411 |
 | Slots with signed excitation pulse tracks | 2,960 | 6,518 |
 | Complete pulse tracks | 19,240 | 41,727 |
@@ -35,6 +36,12 @@ A separate experiment estimated 32 spectral bands from three adjacent frames of 
 
 The energy and speech synthesis scores use development audio only. A setup source-code search displayed held-out filenames.
 
+A1 calibrates each speech recording by dropping a known percentage of whole EVS frames at random and decoding with stock concealment. The predicted-band scores correspond to 72.8% and 74.0% equivalent erasure on two recordings. The other two fell below the lowest measured score at 75% erasure. Even with the reference band energies, this noise vocoder corresponds to 32.4%–39.2% equivalent erasure across the four sources. The roadmap target is 25%. [Per-source calibration](speech-calibration.json)
+
+Keeping the directly carried pulses in a stock decoder supplied with the clean LPC, pitch and gain information gave 0.782–0.851 eSTOI across the four development sources. That is 15.4%–23.1% equivalent erasure. Suppressing those pulses on the same eligible subframes gave 0.393–0.569. A practical follow-up used the observed pulse timing to drive the phase of the predicted-band synthesizer. It reached median 0.260, with a median gain of 0.002 over shuffling the pulse frames within each mode. The broadcast demonstration threshold remained 0.60. [Known-parameter experiment](pulse-ablation/README.md) · [Direct-input phase experiment](pulse-synthesis/receipt.json)
+
+Following the December 1 group handoff, the receiver also reports directly carried differential pitch indices for later speech subframes and an exact physical period where the possible decoder states agree. The handoff’s partial speech decoder was separately tested with known early spectral and pitch octets. [Issue #4 results](../../../docs/issue-4-handoff.md)
+
 ## Reproduction
 
 With the project's finite-input Dream build, Python dependencies and stock EVS codec available, run the following from the repository root. The second command independently checks counts, slot coordinates and output hashes.
@@ -46,6 +53,7 @@ python examples/dec01/direct-acoustics/score.py --baseline work/dec01-iq/a1-base
 EVS_DIRECT_STOCK=1 python -m unittest discover -s scripts -p test_evs_direct_acoustics.py
 EVS_DIRECT_STOCK=1 python -m unittest discover -s scripts -p test_evs_direct_pulses.py
 EVS_DIRECT_STOCK=1 python -m unittest discover -s scripts -p test_evs_direct_gains.py
+EVS_DIRECT_STOCK=1 python -m unittest discover -s scripts -p test_evs_direct_subframe_pitch.py
 ```
 
 To reproduce the spectral synthesis experiment, the research scorer also uses scikit-learn (1.8.0 in this run), and the four source files and A1 receipts used above. Run `python examples/dec01/direct-acoustics/synthesis/score.py --output work/synthesis-score.json`, followed by `python examples/dec01/direct-acoustics/synthesis/oracle_bands.py --registered work/synthesis-score.json --output work/synthesis-oracle.json`.

@@ -89,6 +89,39 @@ class AcousticFieldTests(unittest.TestCase):
         self.assertEqual(float(row["midframe_lag_samples"]), 34.25)
         self.assertAlmostEqual(float(row["midframe_pitch_hz"]), 12800 / 34.25)
 
+    def test_relative_pitch_indices_and_absolute_sample_periods_have_separate_columns(self):
+        words = np.zeros((1, 20, 33), np.uint8)
+        known = np.zeros_like(words, bool)
+        # Two copies of a final GENERIC subframe index, only one with its
+        # pitch window determined by the preceding subframe (lag 160).
+        words[0, :2, 0] = 0x50
+        words[0, :2, 23] = 0x2c
+        words[0, 1, [6, 17, 18]] = [1, 13, 192]
+        known[0, :2, 0] = known[0, :2, 23] = True
+        known[0, 1, [6, 17, 18]] = True
+        # For VOICED the raw index of subframe 2 is differential.
+        words[0, 2, [0, 18]] = [0x58, 0x7c]
+        known[0, 2, [0, 18]] = True
+        # With no mode an otherwise readable index supplies no CSV row.
+        words[0, 3] = words[0, 1]
+        known[0, 3, 23] = True
+        with TemporaryDirectory() as tmp:
+            source, dest = Path(tmp) / "direct.npz", Path(tmp) / "fields.csv"
+            np.savez(source, ticks=[67], direct_octets=words, direct_octet_mask=known)
+            report = export_acoustic_fields(source, dest)
+            with dest.open() as stream:
+                unknown_window, known_window, voiced = csv.DictReader(stream)
+        self.assertEqual(unknown_window["relative_pitch_index_sf3"], "11")
+        self.assertEqual((unknown_window["pitch_lag_samples_sf3"], unknown_window["pitch_hz_sf3"]), ("", ""))
+        self.assertEqual(known_window["midframe_pitch_index"], "440")
+        self.assertEqual(known_window["relative_pitch_index_sf2"], "")
+        self.assertEqual(float(known_window["pitch_lag_samples_sf3"]), 154.75)
+        self.assertAlmostEqual(float(known_window["pitch_hz_sf3"]), 12800 / 154.75)
+        self.assertEqual(voiced["relative_pitch_index_sf2"], "31")
+        self.assertEqual((voiced["midframe_pitch_index"], voiced["pitch_lag_samples_sf2"]), ("", ""))
+        self.assertEqual(report["by_field"]["relative_pitch_index_sf3"], 2)
+        self.assertEqual(report["by_field"]["pitch_lag_samples_sf3"], 1)
+
     def test_direct_transform_headers_and_missing_mode(self):
         words = np.zeros((1, 20, 33), np.uint8)
         known = np.zeros_like(words, bool)

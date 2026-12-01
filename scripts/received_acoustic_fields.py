@@ -6,8 +6,9 @@ from pathlib import Path
 import numpy as np
 
 from evs_direct_gains import joint_gains
+from evs_direct_subframe_pitch import subframe_pitch
 from evs_hq_switch_gain import hq_switch_fields
-from evs_direct_acoustics import ENERGY_DB_4BIT, generic_midframe_pitch, scaled_innovation_energy
+from evs_direct_acoustics import ENERGY_DB_4BIT, scaled_innovation_energy
 
 
 def gsc_parameters(word, known):
@@ -47,15 +48,20 @@ def export_acoustic_fields(projection, output):
     if words.shape != (len(ticks), 20, 33) or known.shape != words.shape:
         raise ValueError("inconsistent direct-slot projection dimensions")
     indices, energy = scaled_innovation_energy(words, known)
-    pitch_indices, lags, frequencies = generic_midframe_pitch(words, known)
+    pitch_indices, lags, frequencies = subframe_pitch(words, known)
     gain_indices, pitch_gains, innovation_factors = joint_gains(words, known)
     gain_columns = [(f"joint_gain_index_sf{s}", f"pitch_gain_sf{s}", f"innovation_factor_sf{s}")
                     for s in range(4)]
+    # GENERIC subframe 2 retains its original midframe_* column names.
+    # VOICED uses a relative index in that same subframe.
+    pitch_columns = [("absolute_pitch_index_sf0" if s == 0 else f"relative_pitch_index_sf{s}",
+                      f"pitch_lag_samples_sf{s}", f"pitch_hz_sf{s}") for s in range(4)]
+    midframe_columns = ("midframe_pitch_index", "midframe_lag_samples", "midframe_pitch_hz")
     columns = ("counter", "phase", "cycle", "position", "mode_hex", "branch", "energy_index",
                "scaled_innovation_energy_db", "pitch_band_index", "pitch_band_edge_hz", "mean_gain_index",
-               "midframe_pitch_index", "midframe_lag_samples", "midframe_pitch_hz",
+               *midframe_columns,
                "switch_bwe_gain_index", "switch_bwe_gain", "switch_excitation_filter", "tcx_coder_type", "tcx_vad",
-               "hq_class_high_bit") + tuple(name for names in gain_columns for name in names)
+               "hq_class_high_bit") + tuple(name for names in gain_columns + pitch_columns for name in names)
     by_branch, by_field = Counter(), Counter()
     with Path(output).open("x", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, columns)
@@ -86,12 +92,17 @@ def export_acoustic_fields(projection, output):
                         fields["branch"] = "swb_hq_switch"
                 else:
                     fields = gsc_parameters(word, mask)
-                pitch_index = int(pitch_indices[row, slot])
-                if pitch_index >= 0:
-                    fields.update(branch="swb_generic_tbe", midframe_pitch_index=pitch_index)
-                    if np.isfinite(lags[row, slot]):
-                        fields.update(midframe_lag_samples=float(lags[row, slot]),
-                                      midframe_pitch_hz=float(frequencies[row, slot]))
+                for subframe, names in enumerate(pitch_columns):
+                    pitch_index = int(pitch_indices[row, slot, subframe])
+                    if pitch_index < 0:
+                        continue
+                    generic = mode >> 3 == 10
+                    fields["branch"] = "swb_generic_tbe" if generic else "swb_voiced_tbe"
+                    index_name, lag_name, hz_name = midframe_columns if generic and subframe == 2 else names
+                    fields[index_name] = pitch_index
+                    if np.isfinite(lags[row, slot, subframe]):
+                        fields[lag_name] = float(lags[row, slot, subframe])
+                        fields[hz_name] = float(frequencies[row, slot, subframe])
                 for subframe, names in enumerate(gain_columns):
                     gain_index = int(gain_indices[row, slot, subframe])
                     if gain_index >= 0:

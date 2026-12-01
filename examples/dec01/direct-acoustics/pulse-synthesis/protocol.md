@@ -1,0 +1,16 @@
+# Direct innovation pulses as a synthesis phase carrier
+
+## Development comparison
+
+Repeat the four original speech folds in ../synthesis/protocol.md. Keep the training and predicted 32 log-band magnitudes identical for all arms. Recompute the original random-phase output and require its four eSTOI scores to match the published receipt within 1e-8 before interpreting differences. Retain every frame in each fold. Only locally encoded open speech and its stock-decoded donor labels/scoring references enter this evaluation. A target's reference audio never enters its predictions or synthesis.
+
+## Phase and time convention
+
+1. Extract the signed, pre-shaping fixed-codebook pulses for directly observed GENERIC or VOICED tracks via fixed_codebook_pulses. Use the same observable-octet mask as the original predictor (all roles, without the role-3 exception). On unavailable tracks, leave the carrier at zero. Concatenate the four 64-sample subframes in on-air order. There is no estimate of pitch, gain, LP filter, missing pulses or missing payload bits in the carrier.
+2. Resample the contiguous 12.8 kHz signed carrier to 32 kHz using scipy.signal.resample_poly, up=5, down=2 and its default centered Kaiser(5) low-pass. Frame i starts at 640i on the nominal output grid; apply zero additional offset. The stock 32 kHz decoder delays lower-band synthesis by the CLDFB and extension stages (1.25 ms plus 1.0625 ms) and its default output compensation removes 2.3125 ms. Centered polyphase conversion has no added bulk delay. This nominal mapping does not model any frequency-dependent phase from omitted shaping, synthesis, and postfilters. No lag search.
+3. At the 40-ms window centered on each frame as in the registered noise vocoder, multiply the resampled carrier by its square-root periodic Hann window and take the FFT. For a center frame containing at least one known track, use its carrier phase in bins with 0 < frequency <= 6000 Hz whose magnitude exceeds max(1e-9, 1e-6 times the largest window bin magnitude). The upper cutoff lies below the 12.8 kHz core Nyquist. The DC bin, high bins, negligible bins and unsupported center frames retain the original seeded noise phases. Keep the magnitudes, random phase generator and overlap-add identical across arms. This is waveform synthesis; no constructed codec input is decoded.
+4. Paired negative control: permute whole 256-sample carrier frames within each eligible exact mode octet and target source with PCG64 seed [20261204, target ordinal, mode octet]. Preserve the eligibility pattern, marginal pulse vectors, per-mode distribution and predicted spectra; rerun the same resampling and synthesis. The target's ordered pulse arm and its shuffled arm use the same random fallback phases.
+
+## Decision
+
+Score all three waveforms against each target's default-delay compensated stock reference via whole-source 32 kHz eSTOI. Report per-source eSTOI, paired differences, observed frame/bin coverage and the Korean score. A broadcast demonstration requires median ordered-pulse eSTOI >= 0.60, median improvement of at least 0.02 vs original and 0.02 vs shuffled pulses, with positive differences vs both on every source. The 0.60 threshold is consistent with the original speech roadmap test. No selection, retuning or follow-up broadcast run after a failed condition.
