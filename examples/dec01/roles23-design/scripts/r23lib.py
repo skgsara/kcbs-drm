@@ -119,11 +119,15 @@ def masked_byte_of_bit(pos):
 
 def det_score(rc, ref, j, role3):
     """Round 1/2 det score: mean over scored frames of cos(smooth3(|x|*D), smooth3(|ref|*D)), D = lines
-    determined by bytes <= j; a decode with a BER exit forced by bytes <= j scores -2.  rc: (n, S)."""
+    determined by bytes <= j; a decode with a BER exit forced by bytes <= j scores -2.  rc: (n, S).
+    For role 3, j10 is clear on air, so it counts as known in both D and the forced-BER test (design
+    review nit: before 2026-12-01 03:40 the forced-BER test treated role 3's j10 as unknown)."""
     lvl = j + 1
     x = np.abs(rc['x'].astype(np.float64))
     D = determined(rc, lvl, role3=role3)
     known_mask = (1 << lvl) - 1
+    if role3:
+        known_mask |= 1 << 10                # role 3's j10 = ks[43] is clear (as in determined(role3=True))
     forced = (rc['kind'] != 1) & (((rc['ber_prm'] != 0) & (rc['ac_ber_code'] == 0)) |
                                   ((rc['ac_ber_code'] > 0) &
                                    ((rc['ac_ber_dep'].astype(int) & ~known_mask & 0x7FF) == 0)))

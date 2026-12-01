@@ -5,20 +5,39 @@ strict exact gate, classes scored by cross-role X and same-role S) reject WRONG 
 A handful of role-3 cases from the ten spent round-2 sources.  Each case draws a random true mask m0..m9 for
 role 3 (j10 is clear on air) and builds the ciphertext.  Prefix hypotheses for j0..j4 (mask values):
   T      true m0..m4
-  Tinv   true spectrum-visible bits, wrong invisible bits (j0 bits 2..7 and all of j1 randomised): decoded
-         only, to check that the integer spectrum and gate outcome are identical to T on every frame
+  Tinv   true role-visible bits, wrong role-invisible bits: j0 bits 2..7 and all of j1 randomised (14 bits).
+         Decoded only, to check that the integer spectrum and gate outcome are identical to T on every frame
   W4a/b  j4 replaced by a random wrong value
   W3     j3 replaced by a random wrong value
   W2     j2 bit 7 flipped (the ctx-HM flag position on LTP-on frames)
   W0     j0 bit 1 flipped (the first overlap-code bit)
+  WL     j2 bit 4 flipped: adjacent TCX-LTP lag index on LTP-on frames         } added after the design review:
+  WG     j2 bit 6 flipped: the other LTP gain index on the same side of the     } near-equivalent wrong V, which
+         ctx-HM threshold 0.46 (gain = (idx+1)*0.15625; {0,1} below, {2,3} above)  can be spectrum-identical
 For each hypothesis (except Tinv): width-5 det beam over j5 -> j7 against the FOLLOWING role 0 (c = 0..13),
 then all 65,536 (j8, j9) through the strict gate on every role-3 TCX20 frame (frames without ctx-HM under that
-hypothesis first), then evidence classes (identical |x| on all lines of the used frames), X against the
-following role 0 and S over same-role pairs.  The pooled classes of all hypotheses are then selected as in
-v2 (max X; accept iff S agrees).  Also: random-suffix gate pass rates per hypothesis (2,000 draws), i.e. how
-often a prefix survives the gate jointly with WRONG later bytes.
+hypothesis first), then evidence classes (identical |x| on all lines of the used frames, plus the
+determined-line pattern), X against the following role 0 and S over same-role pairs.
 
-Usage: PYTHONDONTWRITEBYTECODE=1 python3 explore_prefix_gate.py [--cases 4] [--max-seconds 420]
+Selection (design.md section 6.3, as revised after the design review):
+  - classes of ALL hypotheses are merged on the class key (identical |x|*D and D), so spectrum-identical V
+    collapse into one merged class;
+  - select by the largest X over merged classes; accept iff same-role S agrees (v2);
+  - commit rule: a j0..j4 bit is committed only if every member of the selected merged class(es) has the same
+    value AND the bit is role-visible under the selected hypothesis (flipping it on all of the role's TCX20
+    frames changes |x| or the decode kind on at least one frame); a j5..j8 byte is committed when every member
+    agrees on it; j9 bits when every member agrees and no other gate-surviving class shares the selected j5..j8
+    (v2's uncontested rule).  Everything else is flagged unresolved;
+  - outcome: wrong if any committed bit differs from the truth; exact if not wrong and every role-visible
+    j0..j4 bit and j5..j8 are committed; partial otherwise; abstain if not accepted; empty if there is no class.
+  Controls on the same stored pools: P = truth prefix (hypothesis T) removed; N = the merged class holding the
+  true j0..j9 removed.  In P and N an outcome is a wrong commit iff a committed bit differs from the truth.
+The pre-review pooled selection (per-hypothesis classes, no V commit rule) is kept as 'pooled' for comparison.
+Also: random-suffix gate pass rates per hypothesis (2,000 draws), i.e. how often a prefix survives the gate
+jointly with WRONG later bytes.  det_score treats role 3's j10 as known (review nit; r23lib.det_score).
+
+Usage: PYTHONDONTWRITEBYTECODE=1 nice -n 19 python3 explore_prefix_gate.py [--cases 4] [--max-seconds 540]
+(--max-seconds is checked before every hypothesis, so one run stays under about 10 minutes.)
 """
 import argparse
 import time
@@ -124,13 +143,29 @@ class Role3:
         for i in range(n):
             keys.setdefault(q[i].tobytes() + np.packbits(D[i]).tobytes(), []).append(i)
         out = []
-        for idx in keys.values():
+        for key, idx in keys.items():
             mem = cands[idx]
             out.append(dict(hyp=label, X=float(Xs[idx[0]]), S=float(Ss[idx[0]]), n=len(idx),
                             has_truth=bool(truth_suffix is not None and
                                            any(tuple(int(u) for u in r) == truth_suffix for r in mem)),
-                            v58=sorted(set(tuple(int(u) for u in r[:4]) for r in mem))[:4]))
+                            v58=sorted(set(tuple(int(u) for u in r[:4]) for r in mem))[:4],
+                            key=key, members=np.concatenate([np.tile(np.array(pre, int), (len(idx), 1)),
+                                                             mem.astype(int)], 1)))
         return out
+
+    def role_visible(self, full):
+        """Role-level visibility of the 40 bits of j0..j4 under a full hypothesis (10 mask values): flip each
+        bit on all of the role's TCX20 frames; visible iff |x| or the decode kind changes on >= 1 frame.
+        Receiver-computable: it uses only the hypothesis and the ciphertext."""
+        tc = np.where(self.tcx)[0]
+        base = self.frames(tc, [int(v) for v in full[:5]], {j: int(full[j]) for j in range(5, 10)})
+        b = self.tp.light(base, compact=L.NL_FULL)
+        X = np.repeat(base[None], 40, 0)
+        for j in range(5):
+            for bt in range(8):
+                X[8*j + bt, :, 1 + 3*j] ^= np.uint8(0x80 >> bt)
+        rc = self.tp.light(X.reshape(-1, 33), compact=L.NL_FULL).reshape(40, len(tc))
+        return ((rc['kind'] != b['kind'][None]) | (np.abs(rc['x']) != np.abs(b['x'])[None]).any(-1)).any(1)
 
     def random_suffix_pass(self, pre, st, n=2000):
         V = self.rng.integers(0, 256, (n, 5)).astype(np.uint8)
@@ -148,10 +183,64 @@ class Role3:
                     joint_first4_nohm=float(ok[:, :4].all(1).mean()) if st['n_gate'] >= 4 else None)
 
 
+def select(case, pooled, truth, drop_hyps=(), drop_truth_class=False):
+    """Merged-class selection and commit rule (see the module docstring).  truth: 10 true mask values."""
+    merged = {}
+    for c in pooled:
+        if c['hyp'] in drop_hyps:
+            continue
+        d = merged.setdefault(c['key'], dict(X=c['X'], S=c['S'], members=[], hyps=set()))
+        d['members'].append(c['members'])
+        d['hyps'].add(c['hyp'])
+    M = []
+    for d in merged.values():
+        d['members'] = np.concatenate(d['members'])
+        d['has_truth'] = bool((d['members'] == truth[None]).all(1).any())
+        if not (drop_truth_class and d['has_truth']):
+            M.append(d)
+    if not M:
+        return dict(outcome='empty', n_merged=0)
+    Xp = np.array([d['X'] for d in M])
+    Sp = np.array([d['S'] for d in M])
+    top = int(np.argmax(Xp))
+    T_ = np.abs(Xp - Xp[top]) <= 1e-12
+    agree = bool((~T_).sum() == 0 or np.nanmax(Sp[T_]) > np.nanmax(Sp[~T_]))
+    sel_i = [int(i) for i in np.where(T_)[0]]
+    sel = [M[i] for i in sel_i]
+    out = dict(n_merged=len(M), n_selected=len(sel), selected_hyps=sorted(set().union(*[d['hyps'] for d in sel])),
+               selected_has_truth=any(d['has_truth'] for d in sel), agree=agree, X_sel=float(Xp[top]),
+               merged_classes_spanning_hyps=int(sum(1 for d in M if len(d['hyps']) > 1)))
+    if not agree:
+        out['outcome'] = 'abstain'
+        return out
+    mem = np.concatenate([d['members'] for d in sel]).astype(np.uint8)
+    bits = np.unpackbits(mem, axis=1)                                 # (n, 80): j0..j9, MSB first
+    tb = np.unpackbits(np.asarray(truth, np.uint8))
+    same = (bits == bits[:1]).all(0)
+    vis = case.role_visible(mem[0].astype(int))
+    com = np.zeros(80, bool)
+    com[:40] = same[:40] & vis
+    for j in range(5, 9):
+        if same[8*j:8*j + 8].all():
+            com[8*j:8*j + 8] = True
+    sel58 = set(map(tuple, mem[:, 5:9].tolist()))
+    contested = any(tuple(r) in sel58 for i, d in enumerate(M) if i not in sel_i
+                    for r in d['members'][:, 5:9].tolist())
+    if not contested:
+        com[72:80] = same[72:80]
+    wrong_bits = int((com & (bits[0] != tb)).sum())
+    full = bool(com[:40][vis].all() and com[40:72].all())
+    out.update(committed_v_bits=int(com[:40].sum()), role_visible_v_bits=int(vis.sum()),
+               unresolved_v_bits=int((~com[:40]).sum()), committed_j58_bytes=int(com[40:72].sum()//8),
+               committed_j9_bits=int(com[72:].sum()), j9_contested=bool(contested), wrong_committed_bits=wrong_bits,
+               outcome='wrong' if wrong_bits else ('exact' if full else 'partial'))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--cases', type=int, default=4)
-    ap.add_argument('--max-seconds', type=float, default=420)
+    ap.add_argument('--max-seconds', type=float, default=540)
     a = ap.parse_args()
     t0 = time.time()
     rng = np.random.default_rng(7)
@@ -181,6 +270,8 @@ def main():
                 if 4 <= ng <= 10 and sc >= 5:
                     pool.append((name, g, ng))
         res['eligible_pool_size'] = len(pool)
+        res['case_selection'] = 'one case per source, fixed seed 7, from role-3 roles with 4 <= n_gate <= 10 and ' \
+                                '>= 5 scored cycles against the following role 0 (truth-labelled)'
         # one case per source, fixed seed
         picked, seen = [], set()
         for i in rng.permutation(len(pool)):
@@ -206,6 +297,8 @@ def main():
             hyps['W2'] = hyps['T'][:2] + [int(m[2]) ^ 0x01] + hyps['T'][3:]          # bit 7 = LSB of the byte
             hyps['W0'] = [int(m[0]) ^ 0x40] + hyps['T'][1:]                           # bit 1 (second MSB)
             tinv = [int(m[0]) ^ int(case.rng.integers(1, 64)), int(case.rng.integers(256))] + hyps['T'][2:]
+            hyps['WL'] = hyps['T'][:2] + [int(m[2]) ^ 0x08] + hyps['T'][3:]          # bit 4: lag LSB (adjacent lag)
+            hyps['WG'] = hyps['T'][:2] + [int(m[2]) ^ 0x02] + hyps['T'][3:]          # bit 6: gain LSB (same side)
             truth_suffix = tuple(int(v) for v in m[5:10])
             rec = dict(src=name, g=g, n_gate_true=ng, hyps={}, mask=[int(v) for v in m])
             # Tinv: identical spectra and gate outcome on every role-3 TCX20 frame, true suffix
@@ -213,13 +306,24 @@ def main():
             suf = {j: int(m[j]) for j in range(5, 10)}
             fa, fb = case.frames(tc, hyps['T'], suf), case.frames(tc, tinv, suf)
             ra, rb = tp.light(fa, compact=L.NL_FULL), tp.light(fb, compact=L.NL_FULL)
+            rec['Tinv_randomised_bits'] = 'j0 b2-b7 and j1 (14 bits)'
             rec['Tinv_identical_x_all_frames'] = bool((ra['x'] == rb['x']).all() and (ra['kind'] == rb['kind']).all())
             rec['Tinv_identical_gate'] = bool((L.canonical(ra, fa)['ok'] == L.canonical(rb, fb)['ok']).all())
             rec['T_truth_passes_gate'] = bool(L.canonical(ra, fa)['ok'].all())
+            vis_t = case.role_visible(np.array([int(v) for v in m], int))
+            rec['role_visible_bits_truth'] = int(vis_t.sum())
+            rec['role_invisible_bits_truth'] = ['j%d.b%d' % (q // 8, q % 8) for q in range(40) if not vis_t[q]]
             pooled = []
             for label, pre in hyps.items():
+                if time.time() - t0 > a.max_seconds:
+                    rec.setdefault('skipped_hyps', []).append(label)
+                    res['stopped_early'] = 'time budget reached in case %d' % ci
+                    continue
+                dq = [8*j + bt for j in range(5) for bt in range(8) if ((pre[j] ^ int(m[j])) >> (7 - bt)) & 1]
                 st = case.setup(pre)
-                h = dict(n_gate=st['n_gate'], n_hm=st['n_hm'], n_sc=int(len(st['sc'])), n_self=int(len(st['selfp'])))
+                h = dict(n_gate=st['n_gate'], n_hm=st['n_hm'], n_sc=int(len(st['sc'])), n_self=int(len(st['selfp'])),
+                         differs_in=['j%d.b%d' % (q // 8, q % 8) for q in dq],
+                         differs_only_in_role_invisible_bits=bool(dq) and not any(vis_t[q] for q in dq))
                 h['random_suffix_gate'] = case.random_suffix_pass(pre, st)
                 if len(st['sc']) < 2:
                     h['note'] = 'fewer than 2 scored cycles under this hypothesis'
@@ -227,6 +331,7 @@ def main():
                     continue
                 beams = case.beam(pre, st)
                 h['truth_in_beam'] = bool(label == 'T' and any(tuple(b) == truth_suffix[:3] for b in beams))
+                h['true_j5_j7_in_beam'] = bool(any(tuple(b) == truth_suffix[:3] for b in beams))
                 rows, curves = [], []
                 for p in beams:
                     alive, curve = case.enumerate(pre, p, st)
@@ -248,7 +353,11 @@ def main():
                 print('  %s g%d %-4s n_gate %2d surv %6d classes %4d bestX %s  %.0fs' %
                       (name, g, label, st['n_gate'], len(cands), len(cl),
                        'None' if h['best_X'] is None else '%.4f' % h['best_X'], time.time() - t0), flush=True)
-            # pooled selection over all hypotheses (v2-style: max X, accept iff S agrees)
+            # merged-class selection with the V commit rule, and the P / N controls on the same pools
+            truth = np.array([int(v) for v in m], int)
+            rec['selection'] = dict(B=select(case, pooled, truth), P=select(case, pooled, truth, drop_hyps=('T',)),
+                                    N=select(case, pooled, truth, drop_truth_class=True))
+            # pre-review pooled selection (v2-style over per-hypothesis classes: max X, accept iff S agrees)
             if pooled:
                 Xp = np.array([c['X'] for c in pooled])
                 Sp = np.array([c['S'] for c in pooled])
@@ -261,6 +370,7 @@ def main():
                                      X_best_wrong_hyp=max((c['X'] for c in pooled if c['hyp'] != 'T'), default=None))
             else:
                 rec['pooled'] = dict(n_classes=0)
+            print('  selection', {k: v.get('outcome') for k, v in rec['selection'].items()}, flush=True)
             res['cases'].append(rec)
             res['seconds'] = time.time() - t0
             L.jdump(res, 'exploratory_prefix_gate.json')                     # incremental, atomic

@@ -19,6 +19,8 @@
      "n_hm": 0,
      "n_sc": 8,
      "n_self": 8,
+     "differs_in": [],
+     "differs_only_in_role_invisible_bits": false,
      "random_suffix_gate": {
       "per_frame_nohm": 0.021944444444444444,
       "per_frame_hm": null,
@@ -26,6 +28,7 @@
       "joint_first4_nohm": 0.0
      },
      "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
      "gate_survivors": 0,
      "survivor_curves": [
       [
@@ -55,6 +58,15 @@
      "n_hm": 0,
      "n_sc": 8,
      "n_self": 8,
+     "differs_in": [
+      "j4.b0",
+      "j4.b1",
+      "j4.b2",
+      "j4.b3",
+      "j4.b6",
+      "j4.b7"
+     ],
+     "differs_only_in_role_invisible_bits": false,
      "random_suffix_gate": {
       "per_frame_nohm": 0.04727777777777778,
       "per_frame_hm": null,
@@ -62,6 +74,7 @@
       "joint_first4_nohm": 0.0
      },
      "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
      "gate_survivors": 0,
      "survivor_curves": [
       [
@@ -93,6 +106,14 @@
      "n_hm": 0,
      "n_sc": 8,
      "n_self": 8,
+     "differs_in": [
+      "j4.b0",
+      "j4.b1",
+      "j4.b2",
+      "j4.b6",
+      "j4.b7"
+     ],
+     "differs_only_in_role_invisible_bits": false,
      "random_suffix_gate": {
       "per_frame_nohm": 0.03294444444444444,
       "per_frame_hm": null,
@@ -100,6 +121,7 @@
       "joint_first4_nohm": 0.0
      },
      "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
      "gate_survivors": 0,
      "survivor_curves": [
       [
@@ -131,6 +153,11 @@
      "n_hm": 0,
      "n_sc": 8,
      "n_self": 8,
+     "differs_in": [
+      "j3.b5",
+      "j3.b6"
+     ],
+     "differs_only_in_role_invisible_bits": false,
      "random_suffix_gate": {
       "per_frame_nohm": 0.03372222222222222,
       "per_frame_hm": null,
@@ -138,6 +165,7 @@
       "joint_first4_nohm": 0.0
      },
      "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
      "gate_survivors": 0,
      "survivor_curves": [
       [
@@ -165,6 +193,10 @@
      "n_hm": 0,
      "n_sc": 8,
      "n_self": 8,
+     "differs_in": [
+      "j2.b7"
+     ],
+     "differs_only_in_role_invisible_bits": false,
      "random_suffix_gate": {
       "per_frame_nohm": 0.012611111111111111,
       "per_frame_hm": null,
@@ -172,6 +204,7 @@
       "joint_first4_nohm": 0.0
      },
      "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
      "gate_survivors": 0,
      "survivor_curves": [
       [
@@ -199,6 +232,10 @@
      "n_hm": 0,
      "n_sc": 8,
      "n_self": 8,
+     "differs_in": [
+      "j0.b1"
+     ],
+     "differs_only_in_role_invisible_bits": false,
      "random_suffix_gate": {
       "per_frame_nohm": 0.0,
       "per_frame_hm": null,
@@ -206,6 +243,88 @@
       "joint_first4_nohm": 0.0
      },
      "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
+    },
+    "WL": {
+     "n_gate": 9,
+     "n_hm": 0,
+     "n_sc": 8,
+     "n_self": 8,
+     "differs_in": [
+      "j2.b4"
+     ],
+     "differs_only_in_role_invisible_bits": false,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.012555555555555556,
+      "per_frame_hm": null,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       192,
+       0
+      ],
+      [
+       0
+      ],
+      [
+       480,
+       0
+      ],
+      [
+       768,
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
+    },
+    "WG": {
+     "n_gate": 9,
+     "n_hm": 0,
+     "n_sc": 8,
+     "n_self": 8,
+     "differs_in": [
+      "j2.b6"
+     ],
+     "differs_only_in_role_invisible_bits": false,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.005555555555555556,
+      "per_frame_hm": null,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
      "gate_survivors": 0,
      "survivor_curves": [
       [
@@ -241,9 +360,41 @@
     0,
     227
    ],
+   "Tinv_randomised_bits": "j0 b2-b7 and j1 (14 bits)",
    "Tinv_identical_x_all_frames": true,
    "Tinv_identical_gate": true,
    "T_truth_passes_gate": true,
+   "role_visible_bits_truth": 26,
+   "role_invisible_bits_truth": [
+    "j0.b2",
+    "j0.b3",
+    "j0.b4",
+    "j0.b5",
+    "j0.b6",
+    "j0.b7",
+    "j1.b0",
+    "j1.b1",
+    "j1.b2",
+    "j1.b3",
+    "j1.b4",
+    "j1.b5",
+    "j1.b6",
+    "j1.b7"
+   ],
+   "selection": {
+    "B": {
+     "outcome": "empty",
+     "n_merged": 0
+    },
+    "P": {
+     "outcome": "empty",
+     "n_merged": 0
+    },
+    "N": {
+     "outcome": "empty",
+     "n_merged": 0
+    }
+   },
    "pooled": {
     "n_classes": 0
    }
@@ -258,6 +409,8 @@
      "n_hm": 9,
      "n_sc": 14,
      "n_self": 14,
+     "differs_in": [],
+     "differs_only_in_role_invisible_bits": false,
      "random_suffix_gate": {
       "per_frame_nohm": 0.02025,
       "per_frame_hm": 0.9833333333333333,
@@ -265,6 +418,7 @@
       "joint_first4_nohm": 0.0
      },
      "truth_in_beam": true,
+     "true_j5_j7_in_beam": true,
      "gate_survivors": 1,
      "survivor_curves": [
       [
@@ -308,6 +462,13 @@
      "n_hm": 9,
      "n_sc": 14,
      "n_self": 14,
+     "differs_in": [
+      "j4.b4",
+      "j4.b5",
+      "j4.b6",
+      "j4.b7"
+     ],
+     "differs_only_in_role_invisible_bits": false,
      "random_suffix_gate": {
       "per_frame_nohm": 0.021833333333333333,
       "per_frame_hm": 0.9639444444444445,
@@ -315,6 +476,7 @@
       "joint_first4_nohm": 0.0
      },
      "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
      "gate_survivors": 0,
      "survivor_curves": [
       [
@@ -342,6 +504,16 @@
      "n_hm": 9,
      "n_sc": 14,
      "n_self": 14,
+     "differs_in": [
+      "j4.b1",
+      "j4.b2",
+      "j4.b3",
+      "j4.b4",
+      "j4.b5",
+      "j4.b6",
+      "j4.b7"
+     ],
+     "differs_only_in_role_invisible_bits": false,
      "random_suffix_gate": {
       "per_frame_nohm": 0.03191666666666667,
       "per_frame_hm": 0.9418888888888889,
@@ -349,6 +521,7 @@
       "joint_first4_nohm": 0.0
      },
      "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
      "gate_survivors": 0,
      "survivor_curves": [
       [
@@ -381,6 +554,13 @@
      "n_hm": 9,
      "n_sc": 14,
      "n_self": 14,
+     "differs_in": [
+      "j3.b0",
+      "j3.b1",
+      "j3.b4",
+      "j3.b6"
+     ],
+     "differs_only_in_role_invisible_bits": false,
      "random_suffix_gate": {
       "per_frame_nohm": 0.020083333333333335,
       "per_frame_hm": 0.8881666666666667,
@@ -388,6 +568,7 @@
       "joint_first4_nohm": 0.0
      },
      "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
      "gate_survivors": 0,
      "survivor_curves": [
       [
@@ -415,6 +596,10 @@
      "n_hm": 7,
      "n_sc": 14,
      "n_self": 14,
+     "differs_in": [
+      "j2.b7"
+     ],
+     "differs_only_in_role_invisible_bits": false,
      "random_suffix_gate": {
       "per_frame_nohm": 0.047625,
       "per_frame_hm": 0.5609285714285714,
@@ -422,6 +607,7 @@
       "joint_first4_nohm": 0.0
      },
      "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
      "gate_survivors": 0,
      "survivor_curves": [
       [
@@ -449,6 +635,10 @@
      "n_hm": 0,
      "n_sc": 14,
      "n_self": 14,
+     "differs_in": [
+      "j0.b1"
+     ],
+     "differs_only_in_role_invisible_bits": false,
      "random_suffix_gate": {
       "per_frame_nohm": 0.013233333333333333,
       "per_frame_hm": null,
@@ -456,6 +646,7 @@
       "joint_first4_nohm": 0.0
      },
      "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
      "gate_survivors": 0,
      "survivor_curves": [
       [
@@ -482,6 +673,89 @@
      "n_classes": 0,
      "best_X": null,
      "truth_class_in_pool": false
+    },
+    "WL": {
+     "n_gate": 6,
+     "n_hm": 9,
+     "n_sc": 14,
+     "n_self": 14,
+     "differs_in": [
+      "j2.b4"
+     ],
+     "differs_only_in_role_invisible_bits": false,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.022166666666666668,
+      "per_frame_hm": 0.9799444444444444,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       4,
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       12,
+       0
+      ],
+      [
+       28,
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
+    },
+    "WG": {
+     "n_gate": 6,
+     "n_hm": 9,
+     "n_sc": 14,
+     "n_self": 14,
+     "differs_in": [
+      "j2.b6"
+     ],
+     "differs_only_in_role_invisible_bits": false,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.022583333333333334,
+      "per_frame_hm": 0.8744444444444445,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       42,
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       173,
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
     }
    },
    "mask": [
@@ -496,9 +770,56 @@
     143,
     14
    ],
+   "Tinv_randomised_bits": "j0 b2-b7 and j1 (14 bits)",
    "Tinv_identical_x_all_frames": true,
    "Tinv_identical_gate": true,
    "T_truth_passes_gate": true,
+   "role_visible_bits_truth": 26,
+   "role_invisible_bits_truth": [
+    "j0.b2",
+    "j0.b3",
+    "j0.b4",
+    "j0.b5",
+    "j0.b6",
+    "j0.b7",
+    "j1.b0",
+    "j1.b1",
+    "j1.b2",
+    "j1.b3",
+    "j1.b4",
+    "j1.b5",
+    "j1.b6",
+    "j1.b7"
+   ],
+   "selection": {
+    "B": {
+     "n_merged": 1,
+     "n_selected": 1,
+     "selected_hyps": [
+      "T"
+     ],
+     "selected_has_truth": true,
+     "agree": true,
+     "X_sel": 0.8703809523961965,
+     "merged_classes_spanning_hyps": 0,
+     "committed_v_bits": 26,
+     "role_visible_v_bits": 26,
+     "unresolved_v_bits": 14,
+     "committed_j58_bytes": 4,
+     "committed_j9_bits": 8,
+     "j9_contested": false,
+     "wrong_committed_bits": 0,
+     "outcome": "exact"
+    },
+    "P": {
+     "outcome": "empty",
+     "n_merged": 0
+    },
+    "N": {
+     "outcome": "empty",
+     "n_merged": 0
+    }
+   },
    "pooled": {
     "n_classes": 1,
     "selected_hyp": [
@@ -520,6 +841,8 @@
      "n_hm": 5,
      "n_sc": 13,
      "n_self": 12,
+     "differs_in": [],
+     "differs_only_in_role_invisible_bits": false,
      "random_suffix_gate": {
       "per_frame_nohm": 0.0038888888888888888,
       "per_frame_hm": 0.8488,
@@ -527,6 +850,7 @@
       "joint_first4_nohm": 0.0
      },
      "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
      "gate_survivors": 0,
      "survivor_curves": [
       [
@@ -555,6 +879,14 @@
      "n_hm": 5,
      "n_sc": 13,
      "n_self": 12,
+     "differs_in": [
+      "j4.b0",
+      "j4.b1",
+      "j4.b4",
+      "j4.b6",
+      "j4.b7"
+     ],
+     "differs_only_in_role_invisible_bits": false,
      "random_suffix_gate": {
       "per_frame_nohm": 0.014888888888888889,
       "per_frame_hm": 0.7516,
@@ -562,6 +894,7 @@
       "joint_first4_nohm": 0.0
      },
      "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
      "gate_survivors": 0,
      "survivor_curves": [
       [
@@ -590,6 +923,12 @@
      "n_hm": 5,
      "n_sc": 13,
      "n_self": 12,
+     "differs_in": [
+      "j4.b2",
+      "j4.b4",
+      "j4.b5"
+     ],
+     "differs_only_in_role_invisible_bits": false,
      "random_suffix_gate": {
       "per_frame_nohm": 0.011333333333333334,
       "per_frame_hm": 0.8077,
@@ -597,6 +936,7 @@
       "joint_first4_nohm": 0.0
      },
      "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
      "gate_survivors": 0,
      "survivor_curves": [
       [
@@ -625,6 +965,11 @@
      "n_hm": 5,
      "n_sc": 13,
      "n_self": 12,
+     "differs_in": [
+      "j3.b1",
+      "j3.b4"
+     ],
+     "differs_only_in_role_invisible_bits": false,
      "random_suffix_gate": {
       "per_frame_nohm": 0.0010555555555555555,
       "per_frame_hm": 0.4,
@@ -632,6 +977,7 @@
       "joint_first4_nohm": 0.0
      },
      "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
      "gate_survivors": 0,
      "survivor_curves": [
       [
@@ -659,6 +1005,10 @@
      "n_hm": 9,
      "n_sc": 13,
      "n_self": 12,
+     "differs_in": [
+      "j2.b7"
+     ],
+     "differs_only_in_role_invisible_bits": false,
      "random_suffix_gate": {
       "per_frame_nohm": 0.0489,
       "per_frame_hm": 0.35583333333333333,
@@ -666,6 +1016,7 @@
       "joint_first4_nohm": 0.0
      },
      "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
      "gate_survivors": 0,
      "survivor_curves": [
       [
@@ -693,6 +1044,10 @@
      "n_hm": 3,
      "n_sc": 13,
      "n_self": 12,
+     "differs_in": [
+      "j0.b1"
+     ],
+     "differs_only_in_role_invisible_bits": false,
      "random_suffix_gate": {
       "per_frame_nohm": 0.012772727272727272,
       "per_frame_hm": 0.6618333333333334,
@@ -700,6 +1055,7 @@
       "joint_first4_nohm": 0.0
      },
      "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
      "gate_survivors": 0,
      "survivor_curves": [
       [
@@ -721,6 +1077,86 @@
      "n_classes": 0,
      "best_X": null,
      "truth_class_in_pool": false
+    },
+    "WL": {
+     "n_gate": 9,
+     "n_hm": 5,
+     "n_sc": 13,
+     "n_self": 12,
+     "differs_in": [
+      "j2.b4"
+     ],
+     "differs_only_in_role_invisible_bits": false,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.0038888888888888888,
+      "per_frame_hm": 0.8446,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
+    },
+    "WG": {
+     "n_gate": 9,
+     "n_hm": 5,
+     "n_sc": 13,
+     "n_self": 12,
+     "differs_in": [
+      "j2.b6"
+     ],
+     "differs_only_in_role_invisible_bits": true,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.003833333333333333,
+      "per_frame_hm": 0.8459,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
     }
    },
    "mask": [
@@ -735,9 +1171,42 @@
     35,
     204
    ],
+   "Tinv_randomised_bits": "j0 b2-b7 and j1 (14 bits)",
    "Tinv_identical_x_all_frames": true,
    "Tinv_identical_gate": true,
    "T_truth_passes_gate": true,
+   "role_visible_bits_truth": 25,
+   "role_invisible_bits_truth": [
+    "j0.b2",
+    "j0.b3",
+    "j0.b4",
+    "j0.b5",
+    "j0.b6",
+    "j0.b7",
+    "j1.b0",
+    "j1.b1",
+    "j1.b2",
+    "j1.b3",
+    "j1.b4",
+    "j1.b5",
+    "j1.b6",
+    "j1.b7",
+    "j2.b6"
+   ],
+   "selection": {
+    "B": {
+     "outcome": "empty",
+     "n_merged": 0
+    },
+    "P": {
+     "outcome": "empty",
+     "n_merged": 0
+    },
+    "N": {
+     "outcome": "empty",
+     "n_merged": 0
+    }
+   },
    "pooled": {
     "n_classes": 0
    }
@@ -752,6 +1221,8 @@
      "n_hm": 1,
      "n_sc": 9,
      "n_self": 7,
+     "differs_in": [],
+     "differs_only_in_role_invisible_bits": false,
      "random_suffix_gate": {
       "per_frame_nohm": 0.03155,
       "per_frame_hm": 0.998,
@@ -759,6 +1230,7 @@
       "joint_first4_nohm": 0.0
      },
      "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
      "gate_survivors": 0,
      "survivor_curves": [
       [
@@ -786,6 +1258,12 @@
      "n_hm": 1,
      "n_sc": 9,
      "n_self": 7,
+     "differs_in": [
+      "j4.b2",
+      "j4.b5",
+      "j4.b7"
+     ],
+     "differs_only_in_role_invisible_bits": false,
      "random_suffix_gate": {
       "per_frame_nohm": 0.0572,
       "per_frame_hm": 0.9855,
@@ -793,6 +1271,7 @@
       "joint_first4_nohm": 0.0
      },
      "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
      "gate_survivors": 0,
      "survivor_curves": [
       [
@@ -821,6 +1300,13 @@
      "n_hm": 1,
      "n_sc": 9,
      "n_self": 7,
+     "differs_in": [
+      "j4.b2",
+      "j4.b4",
+      "j4.b5",
+      "j4.b6"
+     ],
+     "differs_only_in_role_invisible_bits": false,
      "random_suffix_gate": {
       "per_frame_nohm": 0.06315,
       "per_frame_hm": 0.9725,
@@ -828,6 +1314,7 @@
       "joint_first4_nohm": 0.0
      },
      "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
      "gate_survivors": 0,
      "survivor_curves": [
       [
@@ -860,6 +1347,14 @@
      "n_hm": 1,
      "n_sc": 9,
      "n_self": 7,
+     "differs_in": [
+      "j3.b0",
+      "j3.b1",
+      "j3.b4",
+      "j3.b5",
+      "j3.b7"
+     ],
+     "differs_only_in_role_invisible_bits": false,
      "random_suffix_gate": {
       "per_frame_nohm": 0.0003,
       "per_frame_hm": 0.9955,
@@ -867,6 +1362,7 @@
       "joint_first4_nohm": 0.0
      },
      "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
      "gate_survivors": 0,
      "survivor_curves": [
       [
@@ -894,6 +1390,10 @@
      "n_hm": 9,
      "n_sc": 9,
      "n_self": 7,
+     "differs_in": [
+      "j2.b7"
+     ],
+     "differs_only_in_role_invisible_bits": false,
      "random_suffix_gate": {
       "per_frame_nohm": 0.02475,
       "per_frame_hm": 0.5274444444444445,
@@ -901,6 +1401,7 @@
       "joint_first4_nohm": null
      },
      "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
      "gate_survivors": 0,
      "survivor_curves": [
       [
@@ -931,6 +1432,10 @@
      "n_hm": 1,
      "n_sc": 9,
      "n_self": 7,
+     "differs_in": [
+      "j0.b1"
+     ],
+     "differs_only_in_role_invisible_bits": false,
      "random_suffix_gate": {
       "per_frame_nohm": 0.0,
       "per_frame_hm": 1.0,
@@ -938,6 +1443,85 @@
       "joint_first4_nohm": 0.0
      },
      "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
+    },
+    "WL": {
+     "n_gate": 10,
+     "n_hm": 1,
+     "n_sc": 9,
+     "n_self": 7,
+     "differs_in": [
+      "j2.b4"
+     ],
+     "differs_only_in_role_invisible_bits": false,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.0309,
+      "per_frame_hm": 0.9975,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
+    },
+    "WG": {
+     "n_gate": 10,
+     "n_hm": 1,
+     "n_sc": 9,
+     "n_self": 7,
+     "differs_in": [
+      "j2.b6"
+     ],
+     "differs_only_in_role_invisible_bits": false,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.0328,
+      "per_frame_hm": 0.0,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": false,
+     "true_j5_j7_in_beam": false,
      "gate_survivors": 0,
      "survivor_curves": [
       [
@@ -973,14 +1557,47 @@
     193,
     97
    ],
+   "Tinv_randomised_bits": "j0 b2-b7 and j1 (14 bits)",
    "Tinv_identical_x_all_frames": true,
    "Tinv_identical_gate": true,
    "T_truth_passes_gate": true,
+   "role_visible_bits_truth": 26,
+   "role_invisible_bits_truth": [
+    "j0.b2",
+    "j0.b3",
+    "j0.b4",
+    "j0.b5",
+    "j0.b6",
+    "j0.b7",
+    "j1.b0",
+    "j1.b1",
+    "j1.b2",
+    "j1.b3",
+    "j1.b4",
+    "j1.b5",
+    "j1.b6",
+    "j1.b7"
+   ],
+   "selection": {
+    "B": {
+     "outcome": "empty",
+     "n_merged": 0
+    },
+    "P": {
+     "outcome": "empty",
+     "n_merged": 0
+    },
+    "N": {
+     "outcome": "empty",
+     "n_merged": 0
+    }
+   },
    "pooled": {
     "n_classes": 0
    }
   }
  ],
  "eligible_pool_size": 199,
- "seconds": 337.7142503261566
+ "case_selection": "one case per source, fixed seed 7, from role-3 roles with 4 <= n_gate <= 10 and >= 5 scored cycles against the following role 0 (truth-labelled)",
+ "seconds": 470.6857478618622
 }

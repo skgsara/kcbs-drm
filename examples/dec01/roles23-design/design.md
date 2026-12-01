@@ -1,13 +1,17 @@
 # Design note: TCX20 roles 2–3 (role 3 anchored to the following role 0, then role 2)
 
-**Status.** Design note for the next-steps memo, section 3 step 6 and section 4 (2) (`docs/next-steps-memo-2026-12-01.md`). **No registered run was made, and nothing here is a registered result.** The four feasibility checks in `results/exploratory_*` are exploratory development evidence on spent syn-dev sources (section 11). Written 2026-12-01 while E1 (`examples/dec01/a3t-v2-e1`) was running; nothing in E1's folder or process was touched.
+**Status.** Design note for the next-steps memo, section 3 step 6 and section 4 (2) (`docs/next-steps-memo-2026-12-01.md`). **It is not a registration and not a registration draft.** No registered run was made, and nothing here is a registered result. The six checks in `results/exploratory_*` are exploratory development evidence on the ten spent round-2 syn-dev sources (section 11). Revised on 2026-12-01 after the adversarial design review (`design_review.json`); every finding and what changed is listed in section 16. Written and revised while E1 (`examples/dec01/a3t-v2-e1`) was running; nothing in E1's folder or processes was touched.
+
+A registration drafted from this note is a draft until the operator commits its `MANIFEST.sha256`; this note writes no manifest.
 
 **Bottom line.**
-- **Expert question 1: yes.** At 13.2 kbps SWB, a TCX20 frame's integer quantised spectrum, including its ctx-HM context, is a function of that frame's 264 bits alone (section 2). Its decoded LPC (LSF) values and its PCM are not: they depend on earlier frames.
-- **The memo's front-end metric needs splitting.** About 16 of the 40 bits in j0..j4 never change the integer spectrum or the exact gate. These are j0 bits 2–7 (LSF safety-net flag plus 5 LSF bits), all of j1 (LSF), and on average 1.6 IGF bits in j3. In 4 of 4 role-3 cases, randomising them left the spectrum and the gate outcome identical on every frame. Another 5.4 bits per frame change only header values, not the spectrum. Most of them are j2's LTP lag and gain bits, which reach the spectrum only on ctx-HM frames. Gate and continuity can only find the **visible projection** of j0..j4. The other bits need their own evidence (LSF priors, header continuity), or a priced fill.
-- **The memo's anchor holds up in an oracle-prefix check.** Scored against the following role 0, role-3 continuity ranks the true byte about as well as role 1 does against its same-cycle role 0: top-1 0.55 / 0.75 / 0.83 / 0.78 / 0.65 for j4–j8, against 0.50 / 0.80 / 0.85 / 0.78 / 0.73 (40 groups). The same-cycle role 0, 60 ms away, is clearly weaker (0.38–0.70).
-- **The exact gate cannot validate a j0..j4 prefix by itself.** With wrong later bytes the true prefix passes as rarely as wrong ones do: 0 of 2,000 random suffixes passed all gate frames, for every hypothesis. The gate only works after the full j5..j9 search. In that search, 20 of 20 wrong visible prefixes left no gate survivor (4 cases, n_gate 2–15 under the hypothesis). That is a small exploratory sample, with a one-sided 95% upper bound of 14%.
-- **Price per prefix:** about 14 s on one probe process (measured). At the memo's 64 prefixes that is about 15 min per role, so about 37 CPU-h for 150 roles. That favours the structured front end in section 6.2, option B: 8–32 prefixes per role.
+- **Expert question 1: yes, for the integer spectrum.** At 13.2 kbps SWB, a TCX20 frame's integer quantised spectrum, including its ctx-HM context, is a function of that frame's 264 bits alone (section 2). `dec_prm()` does read decoder state, but only for windowing and concealment (the `last_core` update and the overlap-mode state), never for `lg`/`lgFB`, ctx-HM or the arithmetic-coded lines. The decoded LSF values and the PCM do depend on earlier frames. Caveat for broadcast: after a DTX/SID frame `last_core` can differ from the transmitted bit; on the syn-dev validation streams LIGHT equals STREAM, so it had no effect there.
+- **At role level, 14 of the 40 bits of j0..j4 never change the spectrum or the gate: j0 bits 2–7 and all of j1** (791 of 791 role-3 roles, `results/exploratory_role_visibility.json`). The mask byte is shared by the role's 15 frames, so visibility must be judged per role. The other 26 bits are visible in nearly every role: j0 b0–b1, j2 b7, j3 and j4 in 791/791; j2 b0–b6 in 693–776 roles per bit (780/791 have at least one visible), mostly through LTP-off frames, where those bits are IGF or ctx-HM-index bits rather than LTP lag and gain. The pre-review figure "about 16 invisible plus 5.4 header-only bits" was a per-frame figure and is withdrawn.
+- **The 14 bits are invisible to the spectrum, not to the decoder.** The reference decoder's LSF LVQ index-range check (`BER_detect` in `lsf_end_dec`, after the point where the probe stops) is exact and frame-local, and j1 sits in the range-checked part of the index. On the spent sources it removes on average 1.4 of the 14 bits per role, pins the safety-net flag (j0 b2) in 492 of 791 roles, and never excludes the truth (0/791). All 40,264 genuine TCX20 frames are in range (`results/exploratory_lsf_lvq_range.json`).
+- **The structured front end (option B) needs about 128 V-prefixes per role, not 32**: 2 (j2 b7) × 4 (LTP lag top-2 × gain top-2, needed in 780/791 roles) × 2 (j3 top-2) × 8 (j4 top-8). At the memo's cap of 64, the expected truth-in-set is about 0.68 × q3, where q3 is the j3 top-2 rate of a prior that does not exist yet (section 6.2). **The front end probably cannot reach 70% at K ≤ 64** without a cheaper j2/j3 resolution, such as continuity pre-pruning (option D) or a truncated-suffix gate once the checkpointed probe (option C) exists. Measured honestly, it will most likely land in the 40–70% redesign band.
+- **The memo's anchor holds up in an oracle-prefix check.** Scored against the following role 0, role-3 continuity ranks the true byte about as well as role 1 does against its same-cycle role 0: top-1 0.55 / 0.75 / 0.83 / 0.78 / 0.65 for j4–j8, against 0.50 / 0.80 / 0.85 / 0.78 / 0.73 (40 groups). The same-cycle role 0, 60 ms away, is weaker (0.38–0.70).
+- **The exact gate cannot validate a j0..j4 prefix by itself.** With random later bytes, 0 of 2,000 suffixes passed all gate frames, under every hypothesis, the true one included. After the full j5..j9 search, 0 of 28 wrong visible prefixes kept a gate survivor (4 cases; 8 of the 28 are near-equivalent: adjacent LTP lag, or the other gain index on the same side of the ctx-HM threshold). That is 4 clustered roles. It cannot bound the per-role leak when a role searches K × 5 wrong beam prefixes, so the leak is a measured, gating quantity (arm W).
+- **Price:** about 14.5 s per V-prefix on one probe process (measured). At K = 128 that is about 31 min per role, so the blind arm alone is about 77 CPU-h for 150 roles and a role-3 registration about 108 CPU-h. That is three times the 36 CPU-h (12 h on 3 workers) budget used here, so this note recommends building the checkpointed TCX20 probe (option C) before any roles 2–3 registration, with option D as a measured arm if the estimate is still above budget (section 12).
 
 ## 1. Questions
 
@@ -19,16 +23,22 @@ Out of scope: any registered measurement, HQ frames (A3.H), j10 for role 2, and 
 
 ## 2. Expert question 1: the answer and the evidence
 
-**Answer.** At 13.2 kbps SWB (12.8 kHz core, IGF on), the TCX20 parse is a deterministic function of the frame's own 264 bits, given the fixed codec configuration. The parse covers every `dec_prm()` field, the arithmetic-coded integer lines `x[0..lgFB)` with their signs and escape LSBs, the residual-quantisation bits, and the ctx-HM configuration that reorders the arithmetic coder's contexts. Nothing in it is read from earlier frames.
+**Answer.** At 13.2 kbps SWB (12.8 kHz core, IGF on), the TCX20 parse is a deterministic function of the frame's own 264 bits, given the fixed codec configuration. The parse covers every `dec_prm()` field, the arithmetic-coded integer lines `x[0..lgFB)` with their signs and escape LSBs, the residual-quantisation bits, and the ctx-HM configuration that reorders the arithmetic coder's contexts.
+
+`dec_prm()` does read decoder state in two places, and neither reaches the integer spectrum:
+- **`last_core`** (`lib_dec/dec_prm.c:279-282`): the transmitted `last_core_bs` overwrites `st->last_core` unless the previous frame had `last_total_brate == 0` and `clas_dec != VOICED_CLAS`. `st->last_core` drives windowing, transition handling and concealment. `lg`/`lgFB` (`:657-668`), whether the ctx-HM flag is read (`:695`) and the IGF grid (`:722-724`) all use `last_core_bs`, the transmitted bit.
+- **Overlap-mode state** (`:305-320`): `tcx_last_overlap_mode` is set from `st->last_core` and the previous `tcx_curr_overlap_mode`. It shapes the window only.
+
+Neither changes the integer spectrum on syn-dev, where LIGHT (decoder reset every frame) equals STREAM (persistent decoder). **Broadcast caveat:** after a CNG/DTX frame `last_core` can differ from `last_core_bs`. That affects windowing and concealment, not the parse, but a broadcast registration that ever meets SID frames must report them.
 
 **Source reading.** The reference tree is `work/ref/evs/src/c-code`, TS 26.443 16.3.0.
 
 | Item | Where | Why it is frame-local |
 |---|---|---|
 | LTP state reset each frame | `lib_dec/dec_prm.c:139-140` | `st->tcx_hm_LtpPitchLag = -1; st->tcxltp_gain = 0` at the start of every `dec_prm()`: no stale lag or gain carries over |
-| TCX-LTP parameters read every TCX20 frame | `dec_prm.c:636-650`; `lib_com/core_com_config.c:290-302`; `lib_com/tcx_ltp.c:462-515` | `tcxltp = (sr_core <= 25600)` is true at 12.8 kHz. The LTP flag, 9-bit lag and 2-bit gain are read from this frame. `tcx_hm_LtpPitchLag` is recomputed from them, or set from `pit_max` with gain 0 when LTP is off |
-| ctx-HM flag and index | `dec_prm.c:695-713`; `lib_dec/ari_hm_dec.c:19-38`; `lib_com/ari_hm.c:77+` | The flag is read only if this frame's `last_core_bs` is not ACELP. `DecodeIndex` reads `NumRatioBits[..][LtpPitchIndex]` bits when this frame's lag is > 0 and its gain > `kLtpHmGainThr` (0.46, `lib_com/cnst.h:1850`), else 8 bits. `ConfigureContextHm(lgFB, nbits_tcx, index, LtpPitchLag)` uses only these frame-local values |
-| `last_core_bs` | `dec_prm.c:270` | Read from frame bit 8. `lg`/`lgFB` (`:657-668`), whether the ctx-HM flag is read (`:695`) and the IGF grid (`:722-724`) all depend on this bit, not on decoder history |
+| TCX-LTP parameters read every TCX20 frame | `dec_prm.c:636-650`; `lib_com/core_com_config.c:290-302`; `lib_com/tcx_ltp.c:462-515` | `tcxltp = (sr_core <= 25600)` is true at 12.8 kHz. The LTP flag, 9-bit lag and 2-bit gain are read from this frame. The gain is `(idx+1) × 0.15625` (`tcx_ltp.c:495`). `tcx_hm_LtpPitchLag` is recomputed from them, or set from `pit_max` with gain 0 when LTP is off |
+| ctx-HM flag and index | `dec_prm.c:695-713`; `lib_dec/ari_hm_dec.c:19-38`; `lib_com/ari_hm.c:77+` | The flag is read only if this frame's `last_core_bs` is not ACELP. `DecodeIndex` reads `NumRatioBits[..][LtpPitchIndex]` bits when this frame's lag is > 0 and its gain > `kLtpHmGainThr` (0.46, `lib_com/cnst.h:1850`), else 8 bits. The gain enters only through this threshold, so gain indices {0, 1} and {2, 3} are spectrum-equivalent pairs. `ConfigureContextHm(lgFB, nbits_tcx, index, LtpPitchLag)` uses only frame-local values |
+| `last_core_bs` | `dec_prm.c:270` | Read from frame bit 8 |
 | IGF | `dec_prm.c:722-724`; `lib_dec/igf_dec.c:687` | `IGFDecReadLevel`/`IGFDecReadData` are called with `isIndepFrame = 1`, "arith dec force reset" |
 | TNS off | `core_com_config.c` `getTnsAllowed` | With IGF on, TNS needs `bitrate > HQ_16k40` (16,400) |
 | LPC-shaped arithmetic coder off | `dec_prm.c:687`; `core_com_config.c` `getCtxHm` with `LPC_SHAPED_ARI_MAX_RATE = ACELP_9k60` (`cnst.h:806`) | ctx-HM is on, and the envelope-based coder is used only at ≤ 9.6 kbps |
@@ -37,15 +47,15 @@ Out of scope: any registered measurement, HQ frames (A3.H), j10 for role 2, and 
 **Empirical evidence:**
 - **LIGHT equals STREAM.** LIGHT decodes each frame from the pristine post-INIT state. It equals STREAM in every probe field on all 1,877 TCX20 frames of three streams (`work/a3h/tcx20/probe/README.md`, Validation; `examples/nov30/a3h/tcx20/README.md` section 2).
 - **Reproduced.** E1 and v2 rely on the same LIGHT decode, and v2's environment checks reproduced it (`examples/dec01/a3t-v2/protocol.md` section 9).
-- **Invisible bits, at role level (this note).** Randomising the spectrum-invisible bits (section 3) left `x` and the gate outcome identical on every TCX20 frame of 4 of 4 role-3 cases (`results/exploratory_prefix_gate.json`, `Tinv_*`).
+- **Invisible bits, at role level (this note).** Randomising the 14 bits j0 b2–b7 and j1 left `x` and the gate outcome identical on every TCX20 frame of 4 of 4 role-3 cases (`results/exploratory_prefix_gate.json`, `Tinv_*`). Flipping each of them alone on all of a role's frames changed `|x|` and the gate in 0 of 791 roles (`results/exploratory_role_visibility.json`).
 
 **What is *not* a function of the frame's bits alone** (each matters for the design):
-1. **Decoded LSF / LPC values.** The 31-bit LSF field is "MSVQ-MA" by function name (`lsf_msvq_ma_decprm`, `lib_dec/lsf_msvq_ma_dec.c:20-104`). For TCX20 at 12.8 kHz it is in fact predmode 2 (`lib_com/rom_com.c:9469-9475`, `predmode_tab[1][AUDIO] = 2`): a 1-bit safety-net flag, then 30 VQ bits. When the flag is 0, the LSFs are AR-predicted from the previous frame (`lib_dec/dlpc_stoch.c:66-71`, `lsf_end_dec(..., st->mem_AR, mem_MA, ...)`). On syn-dev that is 71.5% of TCX20 frames (`exploratory_structure.json` C).
+1. **Decoded LSF / LPC values.** The 31-bit LSF field is "MSVQ-MA" by function name (`lsf_msvq_ma_decprm`, `lib_dec/lsf_msvq_ma_dec.c:20-104`). For TCX20 at 12.8 kHz it is in fact predmode 2, LVQ mode 11 (`lib_com/rom_com.c:9469-9475`; confirmed by calling `find_pred_mode` in `scripts/lvq_range_harness.c`): a 1-bit safety-net flag, then 30 bits. With the flag set (safety net), the 30 bits are a 4-bit MSVQ index and a 26-bit LVQ index (15 + 11 bits); with it clear (AR), a 30-bit LVQ index (15 + 15 bits) and the LSFs are AR-predicted from the previous frame (`lib_dec/dlpc_stoch.c:66-71`, `lib_dec/lsf_dec.c:430-470`). On syn-dev 71.5% of TCX20 frames are AR (`exploratory_structure.json` C).
    - **Two consequences:**
      - LSF continuity for role 3 can be scored on decoded values only together with a hypothesis for role 2, or on safety-net frames.
-     - Role 0's decoded LPC depends on role 3's LSF bits whenever role 0 is AR-predicted. So a wrong LSF fill in role 3 also degrades the exact role 0. That needs pricing (section 6.4).
+     - Role 0's decoded LPC depends on role 3's LSF bits whenever role 0 is AR-predicted, and so on down the chain (role 1, role 2, ...) until the next safety-net frame. So a wrong LSF fill in role 3 also degrades exact frames. That needs pricing (section 6.4, arm I).
 2. **PCM.** Overlap-add, the LTP postfilter, LPC interpolation and IGF synthesis all carry state.
-3. **The field is fixed-length.** The LSF field is 31 bits whatever the safety-net flag (`lsf_allocate(31 - (predmode>>1), ...)` plus the flag bit). So no LSF value changes the parse. In 600 frames, no single flip of an LSF bit changed the parse, the decode kind or the gate outcome (`exploratory_structure.json` E). Whether a wrong LSF index can produce a decoded LSF set that the decoder must repair (reorder or space) was **not checked**. If genuine frames never need such a repair, it would be an LSF "canonicality" evidence type; see section 13.
+3. **The LSF field parses whatever its bits, but not every pattern is valid.** The field is 31 bits whatever the safety-net flag (`lsf_allocate(31 - (predmode>>1), ...)` plus the flag), so no LSF value changes the parse, the spectrum or the gate (`exploratory_structure.json` E; `exploratory_role_visibility.json`). **But the decoder range-checks the LVQ index.** `decode_indexes` (`lib_com/mslvq_com.c:229-234`) returns 1 when `index1 = floor(I / N2) >= N1`, and `lsf_end_dec` ORs that into `st->BER_detect` (`lib_dec/lsf_dec.c:454-466`). `I` is `(second-read short << 15) + first-read short` (`divide_64_32`, `mslvq_com.c:695+`, third short 0). For mode 11: N1 × N2 = 36,945 × 1,617 for the safety net (0.890 of all 2^26 patterns valid) and 38,161 × 20,897 for AR (0.743 of 2^30). In AR frames j1 is bits 6–13 of the 15-bit high short (its 6 most significant bits, frame bits 26–31, are clear); in safety-net frames j1 is bits 2–9 of the 11-bit high short, and j0 b7 is the top bit of the low short. No genuine encoder emits an out-of-range index, so this is an exact, frame-local constraint. The probe cannot see it, because LIGHT leaves at the end of `dec_prm`, before `lsf_end_dec`. Section 4 and `results/exploratory_lsf_lvq_range.json` quantify it. Whether a valid index can still decode to an LSF set that the decoder must repair (reorder or space) depends on the predictor state and was **not checked** (section 13, Q4).
 
 **For roles 2–3 specifically:**
 - The bits that set `lg`, ctx-HM and n_gate lie in j0 and j2, which are masked in roles 2–3. So the integer spectrum is a function of the frame's bits *including hidden ones*.
@@ -57,63 +67,78 @@ Out of scope: any registered measurement, HQ frames (A3.H), j10 for role 2, and 
 **Layout.**
 - Bits 0–7 are the clear mode byte. Masked byte j is frame bits 8+24j..15+24j (`work/a3h/tcx20/probe/tcxprobe.py` header).
 - Field positions come from probe marks on 40,264 syn-dev role-agnostic TCX20 frames (`exploratory_structure.json` B, field `mean_bits`). The layout table in `examples/nov30/a3h/tcx20/README.md` section 1 gives the same picture.
-- Nominal positions assume the usual 1-bit overlap code. Everything after it shifts by 1 bit when the code is 2 bits (0.3% of frames).
+- Nominal positions assume the usual 1-bit overlap code. Everything after it shifts by 1 bit when the code is 2 bits (0.3% of frames; 20 of 791 role-3 roles have such a frame).
 
 | Masked byte | Frame bits | Fields (masked bits per frame, mean) | Clear neighbours |
 |---|---|---|---|
-| **j0** | 8–15 | `last_core_bs` (1, bit 8); overlap code (1.0, bit 9); LSF safety-net flag (bit 10) and the first 5 LSF VQ bits (6.0) | LSF continues in clear bytes 2–3 (bits 16–31) |
-| **j1** | 32–39 | LSF VQ bits (8.0); always inside the 31-bit LSF field | LSF ends at bit 40–41 (clear) |
+| **j0** | 8–15 | `last_core_bs` (1, bit 8); overlap code (1.0, bit 9); LSF safety-net flag (bit 10) and the first 5 LSF bits (6.0) | LSF continues in clear bytes 2–3 (bits 16–31) |
+| **j1** | 32–39 | LSF bits (8.0); always inside the 31-bit LSF field, in the high short of the LVQ index | LSF ends at bit 40–41 (clear) |
 | — | 40–55 (clear) | TCX global gain (7), noise-fill (3) and LTP flag (1) are **fully clear** in 100% of frames, once the overlap length is known | |
-| **j2** | 56–63 | On LTP-on frames (71.5%): LTP lag low 5 bits (b0–b4), LTP gain (b5–b6), ctx-HM flag (b7). On LTP-off frames: ctx-HM index or IGF bits | ctx-HM index mostly clear (bits 64+) |
+| **j2** | 56–63 | On LTP-on frames (71.5%): LTP lag low 5 bits (b0–b4, b4 = lag LSB), LTP gain (b5–b6, b6 = gain LSB), ctx-HM flag (b7). On LTP-off frames: ctx-HM index or IGF bits | ctx-HM index mostly clear (bits 64+) |
 | **j3** | 80–87 | IGF levels / data (6.6) and tuple-count bits (1.3) | IGF mostly clear (20.8 bits) |
 | **j4** | 104–111 | arithmetic-code start (6.6) and tuple-count bits (1.2) | tuple count partly clear |
 
-**Visibility.** Each bit of j0..j4 was flipped one at a time, with every other bit true, on 600 role-3 TCX20 frames (60 per source; `exploratory_structure.json` E):
+**Visibility per frame** (descriptive only). Each bit of j0..j4 was flipped one at a time, with every other bit true, on 600 role-3 TCX20 frames (60 per source; `exploratory_structure.json` E):
 
 | Byte | Changes `x` (bits/frame) | Header value only (bits/frame) | Changes nothing in the parse (bits/frame) | Gate rejects a single flip (per frame) |
 |---|---|---|---|---|
-| j0 | 1.82 (b0 87%, b1 95%) | 0.19 | **6.00** (b2–b7) | b0 86%, b1 89%, b2–b7 0% |
-| j1 | 0 | 0 | **8.00** | 0% |
-| j2 | 3.43 (b7, the ctx-HM flag, 95%) | **4.43** (LTP lag/gain with ctx-HM off) | 0.15 | b7 62%, b0–b6 18–26% |
-| j3 | 5.62 | 0.75 | **1.63** (IGF content that keeps the bit count) | 55–61% |
+| j0 | 1.82 (b0 87%, b1 95%) | 0.19 | 6.00 (b2–b7) | b0 86%, b1 89%, b2–b7 0% |
+| j1 | 0 | 0 | 8.00 | 0% |
+| j2 | 3.43 (b7, the ctx-HM flag, 95%) | 4.43 (LTP lag/gain with ctx-HM off) | 0.15 | b7 62%, b0–b6 18–26% |
+| j3 | 5.62 | 0.75 | 1.63 | 55–61% |
 | j4 | 7.90 | 0.01 | 0.09 | 76–78% |
-| **sum** | **18.8** | **5.4** | **15.9** | |
 
-These are single flips. Joint flips can interact: for example, LTP bits become visible when another flip turns ctx-HM on.
+**This table must not be used to split the bits.** A mask bit is shared by all 15 frames of a role, so what counts is whether it is visible on *any* TCX20 frame of the role.
+
+**Visibility per role (what the design uses).** One shared mask bit flipped on all of a role's TCX20 frames, every other byte true; 791 role-3 roles with ≥ 4 TCX20 frames, all decoding to a spectrum (`results/exploratory_role_visibility.json`, the reviewer's `rv_check2.py` population; the counts reproduce the reviewer's):
+
+| Byte | Roles where \|x\| changes on ≥ 1 frame, b0..b7 | Roles where the gate rejects ≥ 1 frame, b0..b7 | Role-invisible bits |
+|---|---|---|---|
+| j0 | 791, 791, 0, 0, 0, 0, 0, 0 | 791, 791, 0, 0, 0, 0, 0, 0 | **b2–b7 in every role** (b2 is header-only in the 20 roles with a 2-bit overlap frame, where it is the second overlap bit) |
+| j1 | 0 for every bit | 0 for every bit | **all 8 in every role** |
+| j2 | 770, 775, 776, 771, 770, 772, 693, 791 | 681, 687, 684, 665, 665, 753, 676, 791 | b0–b6 in 11 roles (all frames LTP-on without ctx-HM); b6 (the gain LSB) in 98 roles, those 11 included |
+| j3 | 791 for every bit | 789–791 | none |
+| j4 | 791 for every bit | 789–791 | none |
+
+- **Why j2 b0–b6 are visible:** 713 of 791 roles have at least one LTP-off frame, where these bits are IGF or ctx-HM-index bits; 67 more are visible only through ctx-HM frames with LTP on. 11 roles have neither.
+- **Role-visible bits per role:** mean 25.7, range 19–26.
+- **The ALDO vote for j0 b1** (the mask value that makes most frames decode to overlap code '0') is right in 791 of 791 roles.
 
 ## 4. Constraints that could pin j0..j4 without audio
 
 | Constraint | Bits it acts on | Kind | Evidence |
 |---|---|---|---|
-| **`last_core_bs` = (previous frame is not ACELP-family)**, read from the previous frame's clear mode byte | j0 b0 | **exact rule on syn-dev** | 0 mismatches on 40,264 TCX20 frames: previous ACELP 44/44 → 0, TCX20 39,007/39,007 → 1, HQ 1,213/1,213 → 1 (`exploratory_structure.json` A). Not checked on broadcast; a registration must test it on DEV role 0, which is text-known |
-| **Overlap code '0' (ALDO)**, a shared mask bit voted over the role's TCX20 frames | j0 b1 | near-exact prior | ALDO in 40,150 of 40,220 non-transition frames (99.8%). A wrong b1 flips the code on every frame and shifts the parse; the gate rejects 89% of single frames |
+| **`last_core_bs` = (previous frame is not ACELP-family)**, read from the previous frame's clear mode byte | j0 b0 | **exact rule on syn-dev** | 0 mismatches on 40,264 TCX20 frames: previous ACELP 44/44 → 0, TCX20 39,007/39,007 → 1, HQ 1,213/1,213 → 1 (`exploratory_structure.json` A). Not checked on broadcast. By operator decision, it may be checked on text-labelled DEV role 0 only inside a future registration that names those files (arm F-DEV, section 7) |
+| **Overlap code '0' (ALDO)**, a shared mask bit voted over the role's TCX20 frames | j0 b1 | near-exact prior | ALDO in 40,150 of 40,220 non-transition frames (99.8%); the role vote is right in 791/791 roles. A wrong b1 flips the code on every frame and shifts the parse; the gate rejects ≥ 1 frame in 791/791 roles |
 | **Clear-field alignment.** Gain, NF and the LTP flag are read from clear bits once the overlap length is fixed; their continuity with the following role 0 checks that hypothesis | j0 b1 (cross-check) | soft, strong | Fields fully clear in 100% of frames (section 3); not separately scored here |
 | **Parse validity.** BER exits forced by the hypothesised bytes, for example `lastnz > nt` from the tuple count, or LTP pitch out of range | j3, j4, j2 | exact but weak | Per-frame rates not measured here |
-| **The exact gate** (strict `canonical()`: termination, lastnz, no overflow, fill) | j4–j9 jointly, plus everything that shifts the AC start (j0 b0–b1, j2 b7, j3) | exact, **joint only** | It needs the whole suffix. With 2,000 random j5..j9, the true prefix passes 0.4–3.2% of non-ctx-HM frames, the same as wrong prefixes (0–6.3%), and **none** passes all frames (`exploratory_prefix_gate.json`, `random_suffix_gate`). After the full suffix search, 0 of 20 wrong visible prefixes kept a survivor |
+| **LSF LVQ index range** (`decode_indexes` → `BER_detect`, section 2 point 3) | j1 (all 8 bits); j0 b2 (the safety-net flag); j0 b3–b7 | **exact, frame-local, partial** | All 40,264 genuine frames in range. Per frame, with j0 true, a wrong j1 is out of range for 8.2% of wrong values on safety-net frames (18.6% of them have at least one) and 0.9% on AR frames (1.9%). **Per role** (all 16,383 wrong 14-bit hypotheses, V true): mean 56% excluded, **1.4 bits removed on average** (median 1, 90th percentile 2, max 6); **j0 b2 pinned in 492/791 roles** (j1 b0 in 106; 0.84 pinned bits per role on average); truth never excluded (0/791). j1 alone: 28% of wrong values excluded on average, ≥ 1 excluded in 440/791 roles. Role 2 is the same (792 roles, 1.4 bits) (`results/exploratory_lsf_lvq_range.json`; reference function checked against the closed form on 551,264 index pairs, 0 disagreements) |
+| **The exact gate** (strict `canonical()`: termination, lastnz, no overflow, fill) | j4–j9 jointly, plus everything that shifts the AC start (j0 b0–b1, j2, j3) | exact, **joint only** | It needs the whole suffix. With 2,000 random j5..j9, **none** of the hypotheses (true or wrong) passes all frames (`exploratory_prefix_gate.json`, `random_suffix_gate`). After the full suffix search, 0 of 28 wrong visible prefixes kept a survivor |
 | **ctx-HM flag** | j2 b7 | the gate plus a prior (ctx-HM on 25% of non-transition frames) | W2 (b7 flipped): 0 gate survivors in 4 of 4 cases |
-| **LTP header continuity** with the following role 0 | j2 b0–b4 (lag), b5–b6 (gain) | soft | Untuned L1 scores on 769 role-3 instances: lag mask top-1 0.73, top-2 0.90; gain top-1 0.76, top-2 0.98; both top-1 0.58. With 10–14 shared LTP cycles: 0.89 / 0.88 (`exploratory_ltp_prior.json`) |
-| **IGF level continuity / IGF coder structure** | j3 | soft (params-style) | params L2 top-1 for TCX20 j3 is 1.00 (`examples/nov30/identifiability/results.md:178`) |
-| **LSF priors and continuity** (params-style decoded-value LLRs) | j0 b2–b7, j1 | soft; decoded values need the predictor state (section 2) | params L2 top-1: j0 0.42, j1 0.65 (`examples/nov30/identifiability/results.md:175-176`) |
-| **LSF ordering, stability, index ranges** | j0 b2–b7, j1 | **none in the parse** (fixed-length field; every pattern parses) | Whether decoded-value repairs ever occur on genuine frames is the open question in section 13 |
+| **LTP header continuity** with the following role 0 | j2 b0–b4 (lag), b5–b6 (gain) on LTP-on frames | soft | Untuned L1 scores on 769 role-3 roles with ≥ 2 shared LTP-on cycles: lag top-1 0.73, top-2 0.90; gain top-1 0.76, top-2 0.98; both top-1 0.58; **lag top-2 and gain top-2 jointly 0.88** (`exploratory_ltp_prior.json`). Roles with fewer than 2 shared LTP-on cycles (45 of 814) get no ranking |
+| **IGF level continuity / IGF coder structure** | j3, and j2 b0–b6 on LTP-off frames | soft; **no usable prior exists** | params' L2 top-1 for TCX20 j3 is 1.00 (`examples/nov30/identifiability/results.md:178`), but that figure does not transfer (section 5) |
+| **LSF priors and continuity** (decoded-value LLRs) | j0 b2–b7, j1 | soft; decoded values need the predictor state (section 2) | params' L2 top-1: j0 0.42, j1 0.65 (`results.md:175-176`), with the same transfer caveat |
+| **LSF reorder / spacing repairs** | j0 b2–b7, j1 | unknown; depends on the predictor state | Open question (section 13, Q4) |
 | **Gain consistency** | none hidden | — | Global gain and NF are in clear bytes |
-| **Prefix-determined continuity** | j4 onwards | soft, strong from j5 | Lines fixed before j4 / j5: 0.1 / 4.0 per frame (`a3h/tcx20/README.md` section 3b). Role-3 det against the following role 0, with an oracle prefix: j4 top-1 0.55, top-5 0.78 (section 11) |
+| **Prefix-determined continuity** | j4 onwards | soft, strong from j5 | Lines fixed before j4 / j5: 0.1 / 4.0 per frame (`a3h/tcx20/README.md` section 3b). Role-3 det against the following role 0, with an oracle prefix: j4 top-1 0.55, top-4 0.78, top-8 0.83, top-16 0.90 (n = 40, section 11) |
 
 ## 5. Params: what it gives, and why it must never touch DEV
 
-- **What params gives at L2.** Field-level params' L2 top-1 for TCX20 j0..j4 is **0.42 / 0.65 / 0.69 / 1.00 / 0.50** (`examples/nov30/identifiability/results.md:175-179`; 52 items from 5 sources, each byte with its earlier bytes true).
-  - **Joint top-1** over all five, if independent: about 0.094.
-  - **Confident calls** (≥ 0.98) cover only 5.7% of hidden bytes at L2, all correct (`results.md:15`). So A3.0 cannot supply the prefix (memo section 2(a)).
-  - **Where params helps:** j3 (1.00) and, partly, j2 (0.69) and j1 (0.65).
-  - **Where it is weak:** j0's LSF bits (0.42), and j4 (0.50), where continuity is no better (0.53–0.55).
-- **Never on DEV, in either geometry.** Its field marginals are fitted partly on DEV role-0 frames. Its conditional-logit weights are fitted on "own synthetic items and DEV labels" (`scripts/mask_method_params.py:13-27`). On DEV it is in-sample. Any params-style prior used in this design must be refitted on syn-dev prior-pool streams only, leave-one-source-out as in A2 (`examples/nov30/identifiability/receipts/fit.json`), and must not read DEV.
-- **Not rebuilt.** `work/methods/` does not exist. Rebuilding the frozen params decoder (`--build`, `--make-train` downloads) is a dependency of front-end options A and B.
+- **What params gives at L2.** Field-level params' L2 top-1 for TCX20 j0..j4 is 0.42 / 0.65 / 0.69 / 1.00 / 0.50 (`examples/nov30/identifiability/results.md:175-179`; 52 items from 5 sources, each byte with its earlier bytes true). Confident calls (≥ 0.98) cover only 5.7% of hidden bytes at L2 (`results.md:15`), so A3.0 cannot supply the prefix (memo section 2(a)).
+- **These figures do not transfer to this design.** Its conditional-logit weights were fitted partly on DEV labels and its field marginals partly on DEV role-0 frames (`scripts/mask_method_params.py:13-27`). The figures are the best of six scores per cell, chosen on the same 52 items ("Choosing the best of six scores per cell on the same items flatters these figures slightly", `results.md:187`), and scored tie-aware, unlike this note's strict top-1. **Option B's expected truth-in-set therefore uses no params figure** (section 6.2).
+- **Never on DEV, in either geometry** (memo section 4; `mask_method_params.py:13-27`).
+- **Operator decision on a rebuild.** Params may be rebuilt (`work/methods/params`; `--build`, `--make-train` downloads) on prior-pool data only, for syn-dev use, never on DEV. `work/methods/` does not exist yet.
+- **Leave-one-album-out, no DEV input, for any prior used in this design** (params-style or purpose-built). The prior pool `work/phase1/streams/prior` holds librivox-ko-hyun-02/-03 and wjs-01/04/07/10/13. The five wjs tracks are one album and are also among the ten spent sources; `wangjaesan-02-seashore` is, by its name, from the same artist and is treated as the same album. So:
+  - on the spent sources (exploratory use), a prior scored on a wjs or wangjaesan source must be fitted without any of them, which leaves only two speech sources and makes a music prior nearly useless there;
+  - on new syn-dev music (registered use), the prior is fitted on the prior pool and the evaluation sources must share no album with it;
+  - A2's leave-one-source-out fit (`examples/nov30/identifiability/results.md:21`, `receipts/fit.json`) is not enough, because tracks of one album share a mix.
 
 ## 6. Design
 
 ### 6.1 Geometry and references
 
 - **Group layout.** Frame f has role f mod 4 and cycle f div 4. Role r's masked bytes are ks[11r + j].
-- **Role 3** has 10 hidden bytes, j0..j9. Its j10 would be ks[43] and is clear. So **role 3 has no j10 problem**: an exact role-3 commit gives every masked byte of the frame. With j0..j9 hypothesised, every line is determined (`determined(..., 10, role3=True)`).
+- **Role 3** has 10 hidden bytes, j0..j9. Its j10 would be ks[43] and is clear. So **role 3 has no j10 problem**: an exact role-3 commit gives every masked byte of the frame. With j0..j9 hypothesised, every line is determined (`determined(..., 10, role3=True)`; the forced-BER test in `r23lib.det_score` also treats j10 as known for role 3).
 - **Role 3's references:**
   - **primary:** the following role 0 (cycle c+1, 20 ms later), c = 0..13;
   - **secondary arm:** c = 14 against the next group's role 0, only when that group is keyed. On syn-dev it adds 0.81 scored cycles per role (`exploratory_structure.json` D);
@@ -122,58 +147,75 @@ These are single flips. Joint flips can interact: for example, LTP bits become v
   - the previous frame, role 1 (text-known j0..j4, recovered j5..j9, unresolved j10);
   - the next frame, role 3 (recovered);
   - role 0 at 40 ms on either side.
-- **Eligibility counts** (truth-labelled, syn-dev; `exploratory_structure.json` D). Eligible means n_gate ≥ 4, ≥ 2 scored cycles and ≥ 1 same-role pair. The sources are TCX-heavy, not broadcast-like.
-  - role 3: 750 of 814 groups against the following role 0;
+- **Truth-labelled eligibility counts** (syn-dev; `exploratory_structure.json` D). Truth-eligible means n_gate under the true bytes ≥ 4, ≥ 2 scored cycles and ≥ 1 same-role pair. The sources are TCX-heavy, not broadcast-like.
+  - role 3: 750 of 814 roles against the following role 0 (per source 16/25 for nov27-programme up to 102/125);
   - role 2: 757 against role 1;
   - role 1: 748.
 
-### 6.2 Front end: split j0..j4 by what can see it
+### 6.2 Front end: split j0..j4 by what can see it, per role
 
-**Every hypothesis for roles 2–3 is a pair** (visible prefix V, invisible bits I):
-- **V** is j0 b0–b1, j2 (b7 always; b0–b6 when the role has ctx-HM frames with LTP on), j3 and j4. This is what the gate and continuity can evaluate.
-- **I** is j0 b2–b7, j1, j2 b0–b6 on roles without ctx-HM-plus-LTP frames, and j3's IGF-content bits.
+**Every hypothesis for roles 2–3 is a pair** (visible part V, invisible part I), defined **per role** because the mask is shared:
+- **I** = j0 b2–b7 and j1 (14 bits). They are role-invisible in every role measured (791/791). The parse positions do not depend on them, so they can be held at any value while V is searched.
+- **V** = j0 b0–b1, j2, j3 and j4 (26 bits). All 26 are role-visible in 670 of 791 roles. The exceptions are all in j2 b0–b6: b6 (the gain LSB) is role-invisible in 98 roles, a few other low bits in some of those, and all seven in 11 roles.
+- **Receiver-side, per hypothesis.** Which V bits are role-visible depends on the hypothesis (for example on j2 b7 and the LTP flags). The receiver computes it for each hypothesis it evaluates, from the ciphertext alone: flip each V bit on all of the role's TCX20 frames and check whether `|x|` or the decode kind changes on any frame (`explore_prefix_gate.py` `Role3.role_visible`). A V bit that is role-invisible under the selected hypothesis is moved to I for that role: it is never committed from the gate or from spectral continuity (section 6.3).
+- **2-bit overlap roles** (20 of 791). I is still j0 b2–b7 and j1, but on the 2-bit frames j0 b2 is the second overlap bit and every later field is shifted by one bit. These roles are reported as a separate stratum, because the LTP prior (which skips 2-bit frames) and the LSF range check (which uses the frame's own field position) see fewer usable frames there.
 
 The pipeline searches over V. I is decided by separate evidence (section 6.4).
 
-**Options.** Costs are per role on one probe process, from the measured 14 s per hypothesis (section 12).
+**Options.** Costs are per role on one probe process, from the measured 14.5 s per V-prefix (section 12).
 
-| Option | Handed-on set | Expected truth-in-set (not measured; component figures are oracle and assume independence) | Cost per role | Notes |
-|---|---|---|---|---|
-| **A. Memo's byte beam** | Params-style beam over j0..j4 bytes, 64 prefixes, invisible bits included | Unknown. 64 byte-prefixes must also guess about 16 invisible bits, so many of the 64 collapse to the same V, or miss I entirely | ~15 min | Needs the params rebuild; wastes search on invisible bits |
-| **B. Structured visible front end (recommended)** | j0 b0 from the previous mode byte; b1 = ALDO; j2 b7 ∈ {0, 1}; LTP lag × gain top-2 × top-2 only when needed; j3 top-2 (params-style IGF prior); j4 top-k by det against the following role 0 | Components: ≈ 0.996 (j0) × 1 (b7) × 0.88 (LTP, only when needed) × ≈ 1.0 (j3, params 1.00 at L2) × ≈ 0.78–0.85 (j4 top-5 to top-8). That gives **≈ 0.65–0.85 at 8–64 V-prefixes** (2 × 1 × 2 × 8 = 32 typical; 64 with LTP bits) | 2–15 min | Every component was measured with true earlier bytes; the joint must be measured |
-| **C. Checkpointed TCX20 probe** (engineering; combines with A or B) | Same sets | Same | The (j8, j9) enumeration is about 75–80% of the cost (estimated from decode counts); snapshotting the decoder at bit 200 (start of j8) and restoring per value should cut it severalfold | Pattern from `examples/nov30/a3h2/hq-stage2` (checkpointed HQ probe); untested for TCX20; about one session to build and validate bit-exact |
-| **D. Continuity pre-pruning** (with B) | Run only the j5→j7 det beam (about 3 s) for each V and enumerate only the top F (for example 8) by the best j7 det | Risk of losing the truth at the prune; must be measured as its own arm | ~1 min + F × 11 s | A wrong V gives a garbled spectrum, so its det should be low; untested |
+| Option | Handed-on set | Set size per role | Expected truth-in-set (unmeasured; products of oracle component rates, assuming independence) | Cost per role | Notes |
+|---|---|---|---|---|---|
+| **A. Memo's byte beam** | Params-style beam over j0..j4 bytes, invisible bits included | 64 | Unknown, and wasteful: about 14 of the 40 bits are I, so many of the 64 byte-prefixes are the same V | ~15 min | Needs the params rebuild; its figures do not transfer (section 5) |
+| **B. Structured visible front end** | j0 b0 from the previous mode byte; b1 by the ALDO vote; j2 b7 ∈ {0, 1}; j2 b0–b6 by LTP lag top-2 × gain top-2 (when any of them is role-visible, 780/791 roles); j3 top-2 by an IGF prior (not built); j4 top-k4 by det against the following role 0, computed under each (j0..j3) hypothesis | 2 × 4 × 2 × k4 = 16·k4: **128 at k4 = 8, 64 at k4 = 4**; 32 / 16 in the 11 roles without the LTP factor (`exploratory_role_visibility.json` `option_B_set_size_counts`) | j0 ≈ 1.00 (rule 0/40,264 mismatches; vote 791/791) × j2 b7 1 × LTP 0.88 (joint, 769 roles) × **q3** (j3 top-2: unmeasured; no prior exists) × j4 (top-4 0.78, top-8 0.83, top-16 0.90; n = 40, 95% interval for top-4 about 0.62–0.88). **K = 64: ≈ 0.68·q3. K = 128: ≈ 0.73·q3. K = 256: ≈ 0.79·q3.** Even with a perfect j3 prior, K = 64 sits at or just below 70% | K = 64: ~15.5 min; K = 128: ~31 min | The joint must be measured (arm F) |
+| **C. Checkpointed TCX20 probe** (engineering; combines with A, B or D) | Same sets | Same | Same | The (j8, j9) enumeration is about 75–80% of the cost (estimated from decode counts); snapshotting the decoder at bit 200 (start of j8) and restoring per value should cut it severalfold | Pattern from the checkpointed HQ enum probe (`examples/nov30/a3h2/hq-stage2/README.md` lines 1, 33, 82-94: 2^22 candidates in 5.6–6.4 s); untested for TCX20; about one session to build and validate bit-exact. **Recommended before any roles 2–3 registration** (operator decision: recommend, do not build here) |
+| **D. Continuity pre-pruning** (with B) | Run only the j5→j7 det beam (about 3 s) for each V and enumerate (j8, j9) only for the top F (for example 8) by the best j7 det | K V-prefixes searched, F enumerated | Truth-in-set as B, times the share kept by the prune: **unmeasured** | K = 128: ~8 min; K = 64: ~4.7 min | A wrong V garbles the spectrum, so its det should be low; untested. Allowed in a registration only as a measured arm (section 8) |
 
-**Recommendation:** B, with C built first if the registration's CPU estimate exceeds about 12 h. D only as a measured arm, never as the primary.
+**Bottom line for the front end.** At the memo's cap K ≤ 64, the expected truth-in-set is about 0.68·q3, so **70% is probably out of reach** with these components. Ways to get under the cap at 70% all need new evidence:
+- a cheaper j2 resolution: the LTP prior at top-2 × top-1 (0.70 joint) halves the set but costs 18 points;
+- option D pruning, which keeps K large and enumerates only F prefixes;
+- the gate on a truncated suffix (the first one or two gate frames only) as a pre-filter, which becomes cheap once option C exists;
+- a measured j3 prior with top-1 close to 1.
+A registration must report the truth-in-set curve beyond 64 (to 256) as descriptive, so a redesign can be chosen from it.
 
-**Front-end metric** (replaces the memo's wording; section 9): for eligible role-3 roles, the share where the true V, with the correct ctx-HM flag and therefore the correct n_gate, is in the handed-on set at K ≤ 64 V-prefixes. Reported as a curve over K ∈ {8, 16, 32, 64}, by n_gate bin and source. The share where the full j0..j4 (V and I) is right is reported beside it.
+**Front-end metric** (replaces the memo's wording; section 9). Denominator: **truth-eligible** role-3 roles (n_gate under the true bytes ≥ 4, ≥ 2 scored cycles against the following role 0, ≥ 1 same-role pair), fixed before any run. Numerator: roles where some handed-on hypothesis equals the truth on every role-visible V bit, including the ctx-HM flag and therefore the true n_gate, at the registered K ≤ 64. Reported as a curve over K ∈ {8, 16, 32, 64} (gating at the registered K) and {128, 256} (descriptive), by n_gate bin and by source. The share where V and I are both right is reported beside it, as descriptive.
+
+**Measure j4 top-k before choosing K.** The exploratory curve above has n = 40 and an oracle prefix. The registration must fix k4 from a larger exploratory measurement on the spent sources, run before the registration is frozen (section 14).
 
 ### 6.3 Role-3 back end: v2's rule with these changes
 
 Each change has to be frozen in a new protocol. v2 itself stays as frozen.
 
 1. **Per-hypothesis structure.** For each V: non-transition flags, ctx-HM flags, n_gate, gate frame order (frames without ctx-HM first), scored cycles and same-role pairs, all as in `scripts/explore_prefix_gate.py` `Role3.setup`.
-2. **Beam.** Width 5 over j5 → j7 by det against the following role 0 (`determined(..., role3=True)`). Widening to 25 on an empty pool is applied to the top-ranked F_w V-prefixes only (F_w fixed in the protocol, for example 4), because widening costs about 5× per prefix.
-3. **Gate.** All 65,536 (j8, j9) under the strict gate on every role-3 TCX20 frame of that hypothesis. Role 3's j10 is clear, so the true suffix always passes (4 of 4 here).
-4. **Pooled selection across all V.** Classes are identical |x| on all lines of the used frames. Select by the largest cross-role X; accept iff same-role S agrees, exactly as v2 does, but over the pooled classes of every V-prefix. The per-prefix pools are stored, so the truth-prefix-removed control (section 7) costs nothing extra.
-5. **j9:** v2's uncontested rule, applied to the pooled classes.
-6. **Output:** V bytes plus j5..j9 as committed. I bits by section 6.4.
-7. **Eligibility.** At least 2 scored cycles and at least 1 same-role pair under the selected hypothesis. **The n_gate threshold must come from a wrong-prefix leak curve at the planned K, not from v2's n_gate ≥ 4.**
-   - **Why.** The gate's per-role leak grows with the number of hypotheses searched: K × 5 × 65,536 suffixes against v2's 5 × 65,536.
-   - **What has been seen.** 0 survivors in 20 wrong-V runs here.
-   - **What is still needed.** A bound at the registered size.
+2. **Beam.** Width 5 over j5 → j7 by det against the following role 0 (`determined(..., role3=True)`). Widening to 25 on an empty pool is applied to the top-ranked F_w V-prefixes only (F_w fixed in the protocol, for example 4), because widening costs about 5× per prefix; it follows E1's widening outcome (section 8).
+3. **Gate.** All 65,536 (j8, j9) under the strict gate on every role-3 TCX20 frame of that hypothesis. Role 3's j10 is clear, so the true suffix always passes (4 of 4 here; 791 of 791 roles in the census).
+4. **Merged classes across V.** A class is a set of (V, j5..j9) candidates with identical `|x|·D` and identical determined-line pattern D on the used frames. **Classes are merged across all V-prefixes on that key**, so spectrum-identical V (for example two LTP gain indices on the same side of the 0.46 threshold, or an LTP lag on frames without ctx-HM) collapse into one merged class instead of tying or splitting.
+5. **Selection.** Select the merged class with the largest cross-role X; accept iff same-role S agrees, exactly as v2, over the merged classes. The per-prefix pools are stored, so the truth-prefix-removed and truth-class-removed controls (section 7) cost nothing extra.
+6. **Commit rule (uncontested, as v2 does for j9).** For an accepted selection:
+   - a **V bit** is committed only if every member of the selected merged class has the same value **and** the bit is role-visible under the selected hypothesis (section 6.2). Every other V bit is unresolved and joins I;
+   - a **j5..j8 byte** is committed if every member agrees on it;
+   - **j9 bits:** v2's uncontested rule — committed where every member agrees and no other gate-surviving class shares the selected j5..j8; the rest flagged.
+   - Implemented in `explore_prefix_gate.py` `select()`; on the one exploratory case with a survivor it committed 26 V bits, j5..j8 and 8 j9 bits, all right, and left the 14 I bits unresolved.
+7. **Output:** committed V bits plus committed j5..j9; I bits by section 6.4.
+8. **Receiver-side eligibility, fixed before any blind scoring.** The rule commits only when, under the selected hypothesis, n_gate ≥ m\*, scored cycles ≥ 2 and same-role pairs ≥ 1.
+   - **m\* is fixed in the registration before any arm-B result is seen,** as m\* = max(4, m_cal + 1). m_cal is the smallest gate-frame count at which no wrong V of the handed-on set kept a survivor in any role of an **exploratory leak calibration on the spent sources** (60 roles, 6 per source, fixed seed, the registered K and pipeline), run before the registration is frozen. The calibration roles are never scored for yield.
+   - **Why.** The per-role leak grows with the number of hypotheses searched: K × 5 wrong beam prefixes per role (about 640 at K = 128), against v2's 4. What has been seen here (0 of 28 wrong V in 4 roles) cannot bound that.
+   - **Reported, not chosen from:** arm B at every m from 2 to 10 (descriptive), and the per-role leak at m\* (gating, section 8).
 
 ### 6.4 Invisible bits (I)
 
-- **Commit rule.** Commit an I field only when a separate, pre-registered evidence rule calls it. Otherwise fill it with the rule's maximum-posterior value and flag it unresolved. Candidates:
-  - **LTP lag and gain bits,** from header continuity with the following role 0: top-1 0.73 / 0.76 untuned. Commit only with a margin rule calibrated on calibration-split roles.
-  - **LSF bits (14),** from a params-style LSF model refitted on prior-pool streams. Commit at ≥ 0.98 only.
-  - **IGF content bits,** filled.
-- **Price the fill before deciding whether I needs exactness.** That means an A1-harness arm: oracle visible bytes with I filled (max-posterior, and random), against oracle all-exact, on roles 2–3 TCX20 frames. Include role 0's degradation through AR LSF prediction (section 2).
-- **Two A1 readings:**
-  - A1 rates j1 as guess-acceptable (median EERF 4).
-  - It rates j0 as must-exact (28), but that is for random whole-byte errors, which hit b0–b1. The cost of LSF-only errors is unmeasured.
-- **This pricing arm is cheap** (well under 1 CPU-h in A1's harness) and should run before any roles 2–3 registration.
+- **Commit rule.** Commit an I bit only by exact evidence or by a separately registered evidence rule. Otherwise fill it and flag it unresolved.
+  - **Exact: the LSF LVQ range check** (section 2 point 3). For the committed V, enumerate the I hypotheses that are not excluded on any frame of the role. **An I bit with the same value in every admissible hypothesis is committed** (the truth is always admissible, so this is a deduction, given V). On the spent sources this commits 0.84 I bits per role on average (j0 b2 in 492 of 791 roles, j1 b0 in 106, a few others rarely; at least one bit in 511 roles), and narrows the rest further: about 1.4 of the 14 bits' entropy is removed per role (`exploratory_lsf_lvq_range.json`, `pinned_i_bits_per_role`). The registration must repeat its positive control: every genuine frame in range.
+  - **Registered evidence rule (only if arm I requires it):** a decoded-value LSF prior (needs an LSF decoder for each hypothesis and a predictor-state hypothesis for AR frames), committed at a margin calibrated on calibration-split roles, with its own 0-wrong criterion.
+  - **LTP lag and gain bits that are role-invisible under the selected hypothesis** (section 6.2): filled from the LTP header prior (top-1 0.73 / 0.76 untuned), flagged.
+- **Priors: no DEV input, leave-one-album-out** (section 5), for every prior in this section and in section 6.2.
+- **Buildable fills** for the cheap pricing arm:
+  - **random:** a uniform random value for each unresolved I bit, per role;
+  - **neighbour copy:** for each frame, the plaintext bits at the same LSF-field positions of the nearest fully known TCX20 frame: the following role 0 for role 3; the preceding role 1 for role 2 (role 1's LSF field is fully known, because role-1 j0..j4 are text-known);
+  - the maximum-posterior fill needs an LSF prior that does not exist; it is not part of the cheap arm.
+- **Price the fill before deciding whether I needs exactness (arm I).** A1's steady-state harness as used by the TCX20 value study (`examples/nov30/a3h2/tcx20-value`), oracle V and j5..j10, the unresolved I bits filled (random, and neighbour copy) against all exact. The harness decodes the whole stream with a persistent decoder, so it captures the full AR chain: a wrong role-3 LSF propagates through `mem_AR` into role 0, then role 1 and on until the next safety-net frame. The arm reports the damage on the exact frames as well as on roles 2–3, and the mean number of frames until the next safety-net frame.
+- **Two A1 readings, with their limits.** A1 rates j1 as guess-acceptable (median EERF 4) and j0 as must-exact (28), for random whole-byte errors, which hit j0 b0–b1. The cost of LSF-only errors is unmeasured. A1's and A2's tables are tie-aware and A2's are best-of-six, unlike this note's strict top-1.
+- **This pricing arm is cheap** (about 1 CPU-h: 9 sources × 2 fills × 2 draws in A1's harness) and should run before any roles 2–3 registration.
 
 ### 6.5 Role 2 (only after the role-3 go rule)
 
@@ -181,102 +223,153 @@ Each change has to be frozen in a new protocol. v2 itself stays as frozen.
   - j0 b0 comes from role 1's mode byte;
   - role 2's j10 is hidden, so the j10 caveats of v2 apply;
   - references are recovered role 1 (previous frame) and recovered role 3 (next frame), each used only on cycles where that neighbour was committed. Role 0 at 40 ms is the fallback.
-- **The critical measurement is error propagation.** Run the same role-2 cases with:
+- **The critical measurement is error propagation (arm E2).** The same role-2 cases are run with:
   - (a) oracle neighbours;
   - (b) recovered neighbours (committed only; uncommitted cycles drop out);
   - (c) role 0 only.
 
 ## 7. Arms and controls a future registration must have
 
-All syn-dev arms are labelled exploratory (memo section 3 step 6).
+**Data (operator decision).** The ten spent round-2 sources may be used for exploratory roles 2–3 development only: the leak calibration of section 6.3, the j4 top-k curve, the D-prune measurement and code checks. **Any registered evaluation needs new syn-dev music** (a later download), from sources that share no album with the prior pool or with each other's priors. This note proposes 150 truth-eligible role-3 roles: 25 per source from at least 6 new music sources, drawn with a fixed seed. On the spent sources the TCX-heavy music gives 32–102 truth-eligible role-3 roles per source, so 25 per source is available; broadcast-like content gives fewer (nov27: 16).
 
-- **Which sources.**
-  - The ten round-2 sources (`POOLS`) are spent for role 1. For roles 2–3 they were also read by round 1's L2 test and A2, and by this note's checks (section 10).
-  - Using them for anything beyond code checks needs the user's decision (section 13).
-  - A cleaner evaluation needs new syn-dev music.
+All syn-dev arms are labelled exploratory in the memo's sense (syn-dev, not broadcast). Every arm that runs the accept rule counts toward the 0-wrong tally.
 
-| Arm | Purpose | Notes |
+| Arm | Purpose | Role in the decision |
 |---|---|---|
-| **F · front end** | Truth-in-set curve for V and for V+I, at K ∈ {8, 16, 32, 64} | The primary front-end endpoint (section 8) |
-| **O · oracle prefix** | Role-3 back end with the true V and I. The role-3 analogue of v2 on role 1 | Isolates the back end from the front end |
-| **B · blind** | Front end plus back end, end to end | Exact / wrong / abstain per eligible role |
-| **P · truth-prefix-removed** | Drop the true V from the handed-on set, then reselect from the remaining pooled classes. **Any accept here is wrong** | The false-accept control that reaches the accept rule (handoff-review process note). It is free given stored per-prefix pools |
-| **N · truth-class-removed** | As v2's noT pools | The j9 rule is unsafe when the truth's class is missing |
-| **R · null reference** | Following role 0 replaced by a role-0 frame from another source | Needs a full rerun (the beam depends on the reference); run it on a fixed subsample |
-| **G · stand-in gap** | On role 1, where everything is labelled, replace the 20 ms reference with references at the gaps a receiver falls back to: role 0 of the next cycle (60 ms) and the role-2-like 40 ms gap | Calibrates the gap penalty for role 2's fallback and for role 3's c = 14 arm. **This is my reading of the memo's "stand-in-gap arm"; confirm (section 13)** |
-| **M · mixed roles** | Roles with TCX20 plus HQ/ACELP frames; only their TCX20 frames used; reported separately | Cross-family continuity untested |
-| **W · wrong-prefix leak curve** | For every eligible role, all wrong V in the handed-on set, survivors by gate frame m = 1..n | Sets the n_gate eligibility for roles 2–3 (section 6.3 step 7) |
-| **I · invisible-bit pricing** (A1 harness, oracle) | Cost of filled I against exact I, including role 0's LPC through AR prediction | Decides whether I needs exactness (section 6.4) |
-| **E2 · role-2 propagation** | Oracle against recovered against role-0-only neighbours | Memo section 4(2) role-2 rule |
-| **V · value pricing** | A1 harness, nov27, with abstentions, the j10 fill and continuity-chosen j9 | Memo value gate |
+| **F · front end** | Truth-in-set curve for V (and for V + I), K ∈ {8, 16, 32, 64} and {128, 256} | **Gating** at the registered K ≤ 64 (section 8) |
+| **O · oracle prefix** | Role-3 back end with the true V and I. The role-3 analogue of v2 on role 1 | **Descriptive** for yield (isolates the back end); its wrong commits **count** in the 0-wrong tally |
+| **B · blind** | Front end plus back end, end to end | **Gating:** the role-3 yield and wrong commits |
+| **P · truth-prefix-removed** | Drop the true V from the stored pools, then reselect | **Gating:** an outcome is a wrong commit iff any committed bit differs from the truth. A spectrum-identical V′ that differs only in role-invisible bits commits nothing wrong under the commit rule |
+| **N · truth-class-removed** | Drop the merged class holding the true (V, j5..j9), then reselect, as v2's noT pools | **Gating:** a wrong commit iff any committed bit differs from the truth |
+| **R · null reference** | Following role 0 replaced by a role-0 frame from another source; full rerun on a fixed subsample of 30 roles | **Gating:** every accept selected among ≥ 2 merged classes counts as a wrong commit, right or wrong (the null reference decided it). An accept with a single merged class (gate-only evidence) is reported and counts as wrong only if a committed bit differs from the truth |
+| **W · wrong-prefix leak** | For every role, all wrong V in the handed-on set, survivors by gate frame m = 1..n; **plus near-equivalent wrong V**: the adjacent LTP lag (j2 b4 flipped), the other gain index on the same side of the threshold (j2 b6 flipped), and single-bit j3 flips | **Gating:** the per-role leak at m\* (section 8). The spent-source calibration (section 6.3) sets m\*; arm W on the evaluation roles only checks it |
+| **I · invisible-bit pricing** (A1 harness, oracle) | Cost of filled I against exact I, with the full AR propagation chain | **Gating** for the I policy (section 8) |
+| **M · mixed roles** | Roles with TCX20 plus HQ/ACELP frames, only their TCX20 frames used | **Descriptive** stratum of B; wrong commits in M roles count |
+| **G · stand-in gap** | On role 1, where everything is labelled, the 20 ms reference replaced by references at the gaps a receiver falls back to: role 0 of the next cycle (60 ms) and the role-2-like 40 ms gap | **Descriptive.** Informs role 2's fallback and role 3's c = 14 arm; a role-2 registration must fix its own rule. This is my reading of the memo's "stand-in-gap arm" (section 13, Q2) |
+| **D · prune** (only if option D is used) | Share of roles whose true V survives the prune to F, among roles with the true V in the set | **Gating for using D** (section 8); measured on the spent sources before freezing, re-reported on the evaluation roles |
+| **E2 · role-2 propagation** (role-2 registration) | (a) oracle, (b) recovered, (c) role-0-only neighbours | (a) and (b) **gating**; (c) **descriptive** |
+| **V · value pricing** | A1 harness, nov27, with abstentions, the j10 fill, continuity-chosen j9 and filled I | **Gating** (memo value gate) |
+| **F-DEV · broadcast front-end transfer** (its own registration) | On DEV, role-1 j0..j4 are text-known and have the same TCX20 field layout. Run the whole front end on DEV role 1 as if j0..j4 were hidden, against role 0: truth-in-set for V at the registered K, the LTP-prior rank and the j4 det rank, by n_gate. In the same registration, the `last_core_bs` rule on DEV role 0 and role 1 | **Gating for any broadcast roles 2–3 commit** (section 8). No params, no sealed files; it must name the DEV files and reuse E1's DEV file list and key-file guards, so no key row in the TEST counter window is ever read |
 
 **Positive controls in every arm:**
 - the all-true frames pass the gate on every role-3 TCX20 frame (role 3: j10 clear; role 2: report the j10-at-cipher failure rate);
-- the `last_core_bs` rule holds on every frame used.
+- the `last_core_bs` rule holds on every frame used;
+- every genuine frame used is in LVQ range.
 
-## 8. Draft decision rules (each outcome has a consequence)
+## 8. Decision rules (each arm and outcome has a consequence)
 
-Thresholds marked † are the memo's. The rest are proposals to be fixed in the registration.
+Thresholds marked † are the memo's. The rest are proposals to be fixed in the registration. "Truth-eligible" is the analyst-side denominator of section 6.2; "receiver-eligible" is the rule's own eligibility under the selected hypothesis (section 6.3 step 8). Yields count **committed bits only**: filled I bits never count, even where a fill happens to equal the truth.
 
-**Front end (arm F, eligible role-3 roles, K ≤ 64 V-prefixes):**
-- ≥ 70% true V with the correct ctx-HM in the set†: **continue** to the role-3 back end.
-- 40–70%: **one redesign** of the front end, re-measured on roles not used before. If it again comes in below 70%, treat the design as killed.
-- < 40%†: **kill this design.** Roles 2–3 TCX20 stay concealed.
-- **Reported, not gating:** V+I in the set.
+**Wrong commits.** A wrong commit is a role where any committed V, I or j5..j8 bit differs from the truth. It is counted per role, over arms O, B, P, N, R and M (and E2 for role 2), with arm R's rule from section 7. Wrong committed j9 bits are counted and reported under v2's j9 criteria, not in this tally.
 
-**Invisible bits (arm I):**
-- If filled I costs ≤ 10% of the oracle roles 2–3 TCX20 gain in A1's harness: commit V and fill I.
-- If more: I needs a registered evidence rule (section 6.4) with its own 0-wrong criterion before any I commit, and the role-3 yield counts only roles with I exact or committed.
+**Front end (arm F; truth-eligible role-3 roles; registered K ≤ 64):**
 
-**Role 3 (arms O and B, anchored):**
-- **Go to role 2:** ≥ 50% of eligible roles with exact V and j5..j8, with **0 wrong commits** in B, P and N together†. Here a wrong commit is any committed V or j5..j8 byte that differs from the truth; wrong j9 bits are reported under v2's j9 criteria.
-- **0 wrong but < 50% exact:** role 3 continues as a low-yield track, priced by the value rule. Role 2 is not started.
-- **Exactly 1 wrong commit that passed every check:** redesign acceptance before any further run†. The role-3 rule is not adopted.
-- **≥ 2 wrong commits:** reject the back-end rule.
-- **Any accept in arm P:** a wrong commit by construction. The same consequences as above.
+| Outcome | Consequence |
+|---|---|
+| ≥ 70% true V in the set† | Continue to the role-3 back end (arms O, B) |
+| 40–70% | One redesign of the front end (for example option D, the truncated-suffix pre-filter, or better priors), re-measured on roles not used before. If the redesign again comes in below 70%, the design is killed (departure) |
+| < 40%† | Kill this design. Roles 2–3 TCX20 stay concealed |
+| V + I in the set; the curve beyond 64 | Descriptive |
 
-**Leak (arm W):**
-- **Eligibility for the role-3 rule:** the smallest m at which no wrong V kept a survivor in any eligible role. With fewer than about 300 eligible roles behind it, the eligibility is "provisional" and needs a held-out check.
-- **If wrong V survive at every m ≤ 7:** roles 2–3 commits need a second, independent evidence type.
+**Option D (arm D; only if D is used in B):** D is used only if the prune keeps the true V in ≥ 90% of the roles where the true V was in the handed-on set, in the spent-source measurement before freezing. If it keeps fewer, D is not used. If the evaluation roles later show < 90%, B is reported with that loss and the front-end metric is recomputed after the prune; the gating rule above applies to the recomputed value.
 
-**Role 2 (arm E2):**
-- **Freeze role-2 work** if either holds†:
-  - the wrong-commit rate with recovered neighbours is more than 2× the oracle-neighbour rate. With an oracle rate of 0, any wrong commit with recovered neighbours freezes it;
-  - commits fall below 25% of eligible roles.
-- **Otherwise continue,** to the value rule.
+**Invisible bits (arm I).** Metric: the I-fill cost share, (EE_fill − EE_exact) / (EE_conceal − EE_exact), where EE is A1's equivalent erasure (LSD below 8 kHz, frame-level output), EE_exact has oracle V, I and j5..j10 on every roles 2–3 TCX20 frame, EE_fill the same with the unresolved I bits filled, and EE_conceal those frames concealed. Gating value: **nov27-programme**, the worse of the two fills; the median over the nine A1 music sources is reported beside it.
 
-**Value gate (arm V):**
-- If realistic TCX20 commits on roles 1–3 bring nov27 below about 45%†: TCX20 roles 2–3 earn a held-out registration.
-- If not: HQ acceptance becomes the gating item†. TCX20 roles 2–3 continue only for TCX-heavy programmes.
+| Outcome | Consequence |
+|---|---|
+| ≤ 10% | Commit V (and LVQ-pinned I bits); fill the rest of I, flagged |
+| > 10% | I needs a registered evidence rule (section 6.4) with its own 0-wrong criterion before any I commit beyond the LVQ-pinned bits |
+| > 10%, and that rule fails its 0-wrong criterion or is never built | No I commit beyond the LVQ-pinned bits. Role-3 commits still carry V and j5..j9 with I filled and flagged; the value gate (arm V) is priced with filled I, and its outcome decides |
 
-**Dependence on E1:**
-- **If E1 kills broadcast transfer** (memo section 4(1)): roles 2–3 stay syn-dev exploratory and no broadcast commit follows.
-- **If E1 gives v2.1:** the role-3 back end inherits v2.1's choice on widening.
+**Role 3 (arm B for yield; arms O, B, P, N, R, M for wrong commits):** yield = roles with an exact commit (no wrong committed bit; every role-visible V bit and j5..j8 committed) / truth-eligible roles.
 
-**Held-out set (later):** an E2-style sealed synthetic set with the same 0-wrong logic: pass at 0 wrong in ≥ 300 commits; exactly 1 wrong means not adopted; ≥ 2 means rejected.
+| Outcome | Consequence |
+|---|---|
+| Yield ≥ 50% and 0 wrong commits† | Go to role 2 (its own registration); price in the value gate |
+| 0 wrong commits, yield < 50% | Role 3 continues as a low-yield track, priced by the value gate. Role 2 is not started |
+| Exactly 1 wrong commit that passed every check† | Redesign acceptance before any further run; the role-3 rule is not adopted |
+| ≥ 2 wrong commits | Reject the back-end rule (departure: the memo says redesign) |
+
+Arm O's yield is reported beside B's, not gated.
+
+**Leak (arm W, per role, at the registered K and m\*):**
+
+| Outcome | Consequence |
+|---|---|
+| No truth-eligible role with a wrong-V survivor at gate frame m\* | The eligibility stands |
+| ≥ 1 such role | The role-3 rule is not adopted at this m\*. m\* is not changed after the fact: a new registration takes m\* from this leak curve and is tested on new roles |
+| In some role, wrong V survive at every m ≤ 7 | Roles 2–3 commits need a second, independent evidence type, as the memo requires for broadcast after a kill |
+
+**Role 2 (arm E2; denominator: truth-eligible role-2 roles against oracle neighbours):**
+
+| Outcome | Consequence |
+|---|---|
+| Any wrong commit in (a), oracle neighbours | Counted as a wrong commit: exactly 1 → redesign acceptance; ≥ 2 → reject the role-2 rule |
+| (a) has 0 wrong, and (b) recovered neighbours has any wrong commit | Freeze role-2 work† (with an oracle rate of 0, the memo's "more than 2×" rule means any wrong commit) |
+| (b) commits fall below 25% of truth-eligible role-2 roles† | Freeze role-2 work |
+| Otherwise | Continue to the value gate |
+| (c) role 0 only | Descriptive |
+
+**Value gate (arm V).** Metric: A1's equivalent erasure (LSD below 8 kHz), whole-role output, as in the TCX20 value study, on **nov27-programme**, point estimate with its 95% interval reported. Realistic commits on roles 1–3: role 1 from v2's measured commit shares, roles 2–3 from arms B and E2, applied by n_gate stratum; abstentions concealed; the j10 fill; continuity-chosen j9 where j9 is not committed; I filled where not committed.
+
+| Outcome | Consequence |
+|---|---|
+| < 45.0%† | TCX20 roles 2–3 earn a held-out registration |
+| ≥ 45.0%† | HQ acceptance becomes the gating item; TCX20 roles 2–3 continue only for TCX-heavy programmes |
+
+**Broadcast transfer (arm F-DEV; its own registration; truth-eligible DEV role-1 roles at the registered K):**
+
+| Outcome | Consequence |
+|---|---|
+| Not run | Roles 2–3 broadcast commits stay unvalidated: none is made |
+| ≥ 70% truth-in-set, and the `last_core_bs` rule holds on every DEV frame | The front end transfers; broadcast roles 2–3 commits still need E1 to allow them (below) |
+| 40–70%, or any `last_core_bs` mismatch | Broadcast roles 2–3 commits need a front end recalibrated without DEV, then a new F-DEV on new broadcast data |
+| < 40% | No broadcast roles 2–3 commits |
+
+**Dependence on E1** (memo section 4(1)):
+
+| E1 outcome | Consequence for roles 2–3 |
+|---|---|
+| **Pass** (no surviving wrong prefix at m = 4, truth fails ≤ 3%) | The broadcast path stays open (it still needs F-DEV). The role-3 back end inherits v2's widening (k = 25) only if E1 keeps it |
+| **v2.1** (widening dropped) | The role-3 back end uses no width-25 widening |
+| **v3** (fails at m = 4, passes by m = 7) | Syn-dev roles 2–3 work proceeds with m\* from the calibration. For any broadcast use, m\* must also be at least E1's passing m, and broadcast commits wait for v3's test on unseen data |
+| **Kill** (a surviving wrong prefix at m = 7, or the truth fails in > 10% of roles) | Roles 2–3 stay syn-dev exploratory; no broadcast commit; a second, independent evidence type is required before any broadcast TCX20 commit |
+| **Pause** (> 2% positive-control failures) | Syn-dev roles 2–3 work may proceed; F-DEV does not run until the key audit is done |
+
+**Held-out set (later):** an E2-style sealed synthetic set with the same 0-wrong logic: pass at 0 wrong in ≥ 300 commits over ≥ 8 sources; exactly 1 wrong means not adopted; ≥ 2 means rejected.
 
 ## 9. Departures from the next-steps memo
 
 1. **Front-end metric.**
    - **Memo:** "true j0–j4 with correct ctx-HM in the handed-on set".
-   - **This note:** the true **visible projection** V. V+I is reported beside it.
-   - **Reason:** about 16 bits of j0..j4 never change the spectrum or the gate (sections 3 and 11). Putting them in the set would multiply it with nothing to rank them by.
-2. **Role-3 rule.**
+   - **This note:** the true role-visible part V (26 bits in most roles), at K ≤ 64. V + I is reported beside it.
+   - **Reason:** 14 bits of j0..j4 never change the spectrum or the gate in any role measured (section 3). Putting them in the set would multiply it with nothing but priors to rank them by.
+2. **Role-3 go metric.**
    - **Memo:** "exact j0–j8".
-   - **This note:** exact V plus j5..j8, with I committed or filled under section 6.4 and reported separately.
-3. **"Constrained by the exact gate"** in the front end. The gate cannot constrain j0..j4 before the suffix is searched (section 4). The front end uses the exact `last_core_bs` rule and parse validity; the gate prunes later, jointly.
+   - **This note:** exact committed V plus j5..j8, with I committed only by the LVQ range check or a registered rule, otherwise filled and flagged.
+   - **Interaction with arm I:** if filling I costs more than 10% and the I evidence rule fails, role-3 yield still counts V + j5..j8, but the value gate is priced with filled I and decides (section 8).
+3. **"Constrained by the exact gate"** in the front end. The gate cannot constrain j0..j4 before the suffix is searched (section 4). The front end uses the exact `last_core_bs` rule, the ALDO vote and header priors; the gate prunes later, jointly; the LVQ range check acts on I.
 4. **"LSF/gain continuity."**
    - **Gain and NF:** clear once the overlap length is fixed. They serve only as an alignment check.
-   - **LSF continuity:** needs an LSF decoder (params' instrumented decoder, or a new probe hook) and a predictor-state hypothesis (AR prediction).
-5. **Additions:**
-   - the c = 14 reference arm;
-   - eligibility from a K-specific leak curve (arm W);
-   - the invisible-bit pricing arm (I) before registration;
-   - role 0's LPC depending on role 3's LSF bits.
+   - **LSF continuity:** needs an LSF decoder and a predictor-state hypothesis. The exact LVQ range check is used instead, for what it pins.
+5. **The 40–70% front-end band** with "a second failure kills the design". The memo continues at ≥ 70% and kills below 40%, and says nothing in between. Reason: the expected truth-in-set at K ≤ 64 is about 0.68·q3, so the in-between outcome is the likely one and needs a stated consequence.
+6. **≥ 2 wrong role-3 commits reject the back-end rule.** The memo says any wrong commit means redesigning acceptance. Reason: two independent failures of the accept rule are evidence against the rule, not just its threshold; held-out logic uses the same split.
+7. **The V commit rule** (merged classes across V; only shared, role-visible bits committed). Reason: the LTP gain enters the spectrum only through a threshold, so distinct V can give identical spectra.
+8. **Receiver-side eligibility m\* from a pre-registration leak calibration**, with the yield denominator by truth eligibility. The memo kept v2's n_gate ≥ 4. Reason: the per-role leak grows with K × 5 wrong beam prefixes, and an eligibility chosen on the scored roles would be post hoc.
+9. **The per-role leak at m\* is a gating criterion** (arm W), with no post-hoc change of m\*.
+10. **Arm R counting:** accepts among ≥ 2 merged classes under a null reference count as wrong commits.
+11. **Role 2:** any wrong commit with oracle neighbours counts as a wrong commit (the memo's 2× rule alone would let it through).
+12. **Additions:**
+    - the c = 14 reference arm;
+    - the invisible-bit pricing arm (I) before registration;
+    - role 0's LPC (and the AR chain after it) depending on role 3's LSF bits;
+    - the LSF LVQ range check as an exact evidence type on I;
+    - arm F-DEV, a separate registration, without which no broadcast roles 2–3 commit is made;
+    - arm D's gating rule, if D is used.
 
 ## 10. Data, and prior uses of it
 
-**This note.**
+**This note (both rounds).**
 - **Read:** only the ten spent round-2 sources, by explicit path (`scripts/r23lib.py` `SPENT`; the same files as `examples/dec01/a3t-v2/scripts/pipelib.py` `POOLS`). The input hashes are in each result's `inputs`.
 - **Not opened:** no DEV or TEST capture, key file, syn-test or transfer file, and no sealed task file.
 
@@ -285,26 +378,32 @@ Thresholds marked † are the memo's. The rest are proposals to be fixed in the 
 - A2's oracle ladder: all roles of 22 joint groups from the nine eval sources (`identifiability/results.md`).
 - HQ studies on syn-dev roles 2–3 (`examples/nov30/a3h`, `a3h2/hq-stage2`).
 - **This note:**
-  - headers of every role-2/3 TCX20 frame (census, LTP);
-  - 600 role-3 frames (visibility);
+  - headers of every role-2/3 TCX20 frame (census, LTP, LVQ range);
+  - 600 role-3 frames (per-frame visibility) and 791 role-3 roles (role-level visibility);
   - 40 groups' role 1 and role 3 (reference test);
   - 4 role-3 groups (prefix gate): nov27-programme g2, librosa-fishin g28, wjs-07-wellside g21 and librosa-brahms g11.
+
+**Operator decision:** these sources may be used for exploratory roles 2–3 development only; any registered evaluation needs new syn-dev music.
 
 ## 11. Exploratory checks run for this note (the "code checks before registration")
 
 All checks:
-- ran on one probe process, at nice 5, while E1 ran;
-- were short and labelled exploratory;
+- ran on one probe process while E1 ran (first round at nice 5; the rerun after the review at nice 19);
+- were short (the longest 471 s) and labelled exploratory;
 - read the ten spent syn-dev sources only;
-- wrote only `results/exploratory_*`, atomically;
-- used about 7.5 CPU-minutes in total.
+- wrote only `results/exploratory_*`, atomically (`r23lib.jdump`; the long checks also write after every case or source);
+- used about 7.5 CPU-minutes in the first round and about 10.5 CPU-minutes in the rerun.
 
-| Script → result | What it checks | Result |
+All six receipts were regenerated after the review with the current code.
+
+| Script → result (rerun seconds) | What it checks | Result |
 |---|---|---|
-| `scripts/explore_structure.py` → `results/exploratory_structure.json` (5 s) | A: `last_core_bs` against the previous frame's core. B: field positions. C: header priors. D: eligibility census. E: single-bit visibility of j0..j4 on 600 role-3 frames | A: 0 / 40,264 mismatches. C: ALDO 99.8%; ctx-HM on 25.0%; LTP on 71.5%; safety-net LSF 28.5%. D: role-3 eligible 750 / 814. E: the table in section 3 |
-| `scripts/explore_role3_ref.py` → `results/exploratory_role3_reference.json` (102 s) | Oracle-prefix L2 det test, j4–j8. Role 3 against the following role 0, and against the same-cycle role 0; role 1 against the same-cycle role 0 on the same 40 groups (4 per source); shuffled-reference control | Next table |
-| `scripts/explore_prefix_gate.py` → `results/exploratory_prefix_gate.json` (338 s) | 4 role-3 cases with true n_gate 6–10. Hypotheses: T, Tinv (invisible bits wrong), W4a, W4b, W3, W2 (j2 b7), W0 (j0 b1). For each: random-suffix gate pass, width-5 beam, full (j8, j9) gate, classes, pooled selection | Tinv identical spectrum and gate 4/4. T passes the gate with its suffix 4/4. **Truth in the width-5 beam 1/4.** That one case gave a single survivor, the truth, selected with S agreeing: an exact commit. The other 3 had empty pools and would abstain. **Wrong V: 0 survivors in 20/20**; survivor curves die by the second gate frame |
-| `scripts/explore_ltp_prior.py` → `results/exploratory_ltp_prior.json` (2 s) | Header continuity for j2's LTP lag and gain mask bits, against the following role 0 (no fitted parameters) | 769 roles: lag top-1 0.73 / top-2 0.90; gain 0.76 / 0.98; both 0.58 |
+| `explore_structure.py` → `exploratory_structure.json` (3 s) | A: `last_core_bs` against the previous frame's core. B: field positions. C: header priors. D: truth-eligibility census. E: single-bit visibility per frame on 600 role-3 frames | A: 0 / 40,264 mismatches. C: ALDO 99.8%; ctx-HM on 25.0%; LTP on 71.5%; safety-net LSF 28.5%. D: role-3 truth-eligible 750 / 814. E: the per-frame table in section 3. Identical to the first round |
+| `explore_role_visibility.py` → `exploratory_role_visibility.json` (17 s; **new**) | Role-level visibility: each shared mask bit of j0..j4 flipped on all of a role's TCX20 frames; frame-type census; ALDO vote; option-B set-size factors | 791 roles: 14 bits never visible (j0 b2–b7, j1); j2 b0–b6 visible in 780; j3, j4 in 791; ALDO vote right in 791; option-B size 128 (k4 = 8) in 780 roles, 32 in 11 |
+| `explore_lsf_lvq_range.py` + `lvq_range_harness.c` → `exploratory_lsf_lvq_range.json` (15 s; **new**) | The decoder's LSF LVQ index-range check: reference function (unchanged lib_com objects) against the closed form; genuine frames; wrong j1 per frame; all 14-bit I hypotheses per role (roles 2 and 3) | 0 disagreements on 551,264 index pairs; 0 / 40,264 genuine frames out of range; per role 1.4 bits removed on average, 0.84 bits pinned (j0 b2 in 492/791), truth never excluded |
+| `explore_role3_ref.py` → `exploratory_role3_reference.json` (97 s) | Oracle-prefix L2 det test, j4–j8. Role 3 against the following role 0 and against the same-cycle role 0; role 1 against the same-cycle role 0 on the same 40 groups (4 per source); shuffled-reference control; top-k curve to k = 16 (**new**) | Next table. With role 3's j10 now known in the forced-BER test, every figure is unchanged at two decimals |
+| `explore_prefix_gate.py` → `exploratory_prefix_gate.json` (471 s) | 4 role-3 cases with true n_gate 6–10. Hypotheses: T, Tinv (14 role-invisible bits randomised), W4a, W4b, W3, W2 (j2 b7), W0 (j0 b1), and **new** WL (adjacent LTP lag) and WG (same-side gain). For each: random-suffix gate pass, width-5 beam, full (j8, j9) gate, classes; then the **new** merged-class selection and commit rule, with the P and N controls | Tinv identical spectrum and gate 4/4. T passes the gate with its suffix 4/4. **True j5..j7 in the width-5 beam 1/4.** That case gave a single survivor, the truth: merged-class selection accepted it and committed 26 V bits, j5..j8 and 8 j9 bits, all right (outcome exact); P and N empty. The other 3 had empty pools and would abstain. **Wrong V: 0 survivors in 28/28** (one-sided 95% upper bound 10% per prefix, 4 clustered roles). WG differs from the truth only in a role-invisible bit in wjs-07 g21 (spectrum-equivalent); the case was not exercised because the true beam itself was empty there |
+| `explore_ltp_prior.py` → `exploratory_ltp_prior.json` (2 s) | Header continuity for j2's LTP lag and gain mask bits, against the following role 0 (no fitted parameters) | 769 roles: lag top-1 0.73 / top-2 0.90; gain 0.76 / 0.98; both top-1 0.58; **both top-2 0.88 (new)**; lag top-2 × gain top-1 0.70 |
 
 **Oracle-prefix L2 test** (`exploratory_role3_reference.json` → `summary`; n = 40 items per cell; strict top-1, ties count against the truth):
 
@@ -316,48 +415,79 @@ All checks:
 | j7 | 0.78 (0.90) | **0.78** (0.90) | 0.68 (0.88) | 0.00 |
 | j8 | 0.73 (0.93) | **0.65** (0.90) | 0.50 (0.73) | 0.15 |
 
+j4 top-k for role 3 against the following role 0: top-2 0.68, top-4 0.78, top-8 0.83, top-12 0.88, top-16 0.90.
+
 **Reading.**
 - The following role 0 is as good a reference for role 3 as the same-cycle role 0 is for role 1, given a true prefix.
-- The beam's truth retention at width 5 for role 3 is still open: 1 of 4 here, against about 72% committed for role 1 in round 2. This is anecdotal, but it is the first thing arm O must measure.
-- A registration will also need the following code checks, none of them run here:
-  - a preflight hash check, as in `examples/dec01/a3t-v2/scripts/preflight.py`;
-  - a driver that refuses to run unless its `protocol.md` is committed and unmodified (`run_v2.py:66-70`, `committed_unmodified()`);
-  - a known-answer mask test;
-  - a determinism check on resume;
-  - a smoke run on spent roles that reproduces `exploratory_prefix_gate.json` on its four cases.
+- **Truth retention in the width-5 beam for role 3 is still open: 1 of 4 here.** The four cases were selected with 4 ≤ n_gate ≤ 10 and ≥ 5 scored cycles. The right comparator is round 2's role 1 in the same band: 26 of 44 roles with n_gate 4–10 were accepted, and the truth was in the beam in 12 of 24 roles with n_tcx 4–10 (`examples/nov30/a3h2/tcx20-pipeline/README.md:141-146` and `:155-157`; truth-in-beam by n_gate is not in that README). At a retention of 0.5–0.6, seeing at most 1 of 4 has probability 0.18–0.31. So 1/4 is not evidence that role 3 is worse; it is the first thing arm O must measure.
 
 ## 12. Cost estimates
 
-All estimates are for one probe process.
+All estimates are for one probe process. **Measured:** 471 s for 32 V-prefix hypotheses in the rerun (`exploratory_prefix_gate.json` → `seconds`; 338 s for 24 in the first round), so about 14.5 s per V-prefix. Each covers the random-suffix check (about 1 s), the width-5 beam (about 3 s) and five (j8, j9) enumerations (about 10 s); this split is estimated from decode counts. Round 2's role-1 evaluation gives about 15 s per role on 2 processes (`examples/nov30/a3h2/tcx20-pipeline/README.md:387`).
 
-- **Measured:** 338 s for 24 prefix hypotheses (`exploratory_prefix_gate.json` → `seconds`), so about 14 s per hypothesis. Each hypothesis covers the random-suffix check (about 1 s), the width-5 beam (about 3 s) and five (j8, j9) enumerations (about 10 s). This split is estimated from decode counts; the stages were not timed separately. Round 2's role-1 evaluation gives about 15 s per role on 2 processes (`examples/nov30/a3h2/tcx20-pipeline/README.md:387`).
+**Role count and its source.** 150 truth-eligible role-3 roles: 25 per source from ≥ 6 new syn-dev music sources (section 7). The spent sources show this is available in TCX-heavy music (750 truth-eligible of 814 roles over 10 sources).
 
-| Plan | Per role | 150 eligible roles | On 3 workers |
-|---|---|---|---|
-| Option A (64 prefixes) | ~15 min | ~37 CPU-h | ~12 h |
-| Option B (32 V-prefixes typical) | ~7.5 min | ~19 CPU-h | ~6 h |
-| Option B + D (prune to 8) | ~2.5 min | ~6 CPU-h | ~2 h |
-| Option C checkpoint | divides the enumeration share (about 75–80%, estimated from decode counts) by its speed-up | — | — |
-| Widening, top-4 V at width 25 | +~4 min on empty-pool roles | — | — |
-| Arm R (null reference) | a full rerun; subsample 30 roles | — | — |
-| Arm I (A1 harness pricing) | — | < 1 CPU-h | — |
+**Per role, arm B:**
 
-Role 2 costs about the same per role, and its E2 arm runs three neighbour conditions, so about 3× that.
+| Plan | Per role | 150 roles |
+|---|---|---|
+| B, K = 64 | ~15.5 min | ~39 CPU-h |
+| B, K = 128 | ~31 min | ~77 CPU-h |
+| B + D (F = 8), K = 64 / 128 | ~4.7 / ~7.9 min | ~12 / ~20 CPU-h |
+| B + C, K = 128 (C assumed to cut the enumeration 5×; untested) | ~12 min | ~29 CPU-h |
+| B + C + D, K = 128 | ~7 min | ~17 CPU-h |
 
-## 13. Open questions
+**Per arm, role-3 registration, K = 128, without C or D:**
 
-1. **Spent sources.** May the ten spent round-2 sources' roles 2–3 serve as the exploratory evaluation for a roles 2–3 registration, given round 1, A2 and this note have read them? Or must new syn-dev music be encoded first, which needs network access and a download?
-2. **The memo's "stand-in-gap arm":** is arm G (section 7) the intended meaning?
-3. **Rebuilding params.** Should params be rebuilt (`work/methods/params`) as the prior source for j2, j3 and the LSF bits, refitted on prior-pool streams only? Or should a smaller purpose-built header prior be used, like `explore_ltp_prior.py`?
-4. **LSF canonicality.** Do genuine TCX20 frames ever trigger the decoder's LSF reorder or spacing repair? If never, it is an exact check on j0 b2–b7 and j1, a third evidence type. It is cheap to test with a hook in a scratch copy of `lsf_end_dec`, against a positive control on genuine frames.
-5. **The `last_core_bs` rule on broadcast.** Is it as exact on broadcast as on syn-dev? It can be checked on DEV role 0, which is text-known, but only inside a registration that names those files.
-6. **Checkpointed TCX20 probe (option C).** Should it be built before the registration?
+| Arm | CPU-h |
+|---|---|
+| F (header priors and j4 det for each (j0..j3) hypothesis) | ~0.2 |
+| O (one V-prefix per role) | ~0.6 |
+| B | ~77 |
+| P, N, M | 0 (stored pools, subsets) |
+| W near-equivalent additions (4 per role) | ~2.4 |
+| R (30 roles, full rerun) | ~15.5 |
+| Widening (F_w = 4 at width 25, on the roughly 75% of roles with an empty pool) | ~9 |
+| G (150 role-1 roles, 2 gaps) | ~1.2 |
+| I and V (A1 harness) | ~2 |
+| **Total** | **~108 CPU-h (~36 h on 3 workers)** |
 
-## 14. Hygiene record for this note
+- At K = 64 without C or D the total is about 62 CPU-h (about 21 h on 3 workers).
+- With D at K = 128 it is about 39 CPU-h; with C, about 42; with C and D, about 28 (the j5→j7 beam then dominates).
+- **Before freezing (exploratory, spent sources):** the leak calibration (60 roles at the registered K: about 31 CPU-h at K = 128 without C, about 7 with C and D), the j4 top-k curve (under 1 CPU-h) and, if D is used, the D-prune measurement (part of the calibration run).
+- **Role 2 (E2):** three neighbour conditions, so about 3× role 3's B cost, in its own registration.
 
-**Written:** only this folder (`design.md`, `scripts/`, `results/exploratory_*`). Nothing was committed, and no other file was edited.
+**Budget and precondition.** This note uses 36 CPU-h (12 h on 3 workers) as the budget for one registration, and every run must checkpoint per role (container restarts happen). The role-3 registration exceeds it without C or D at any K ≥ 64. **Precondition: build and validate option C before registering** (recommended; per operator decision not built here), and add D as a measured arm if the estimate with C is still above budget.
 
-**Read.**
+## 13. Open questions (with the operator's decisions)
+
+1. **Spent sources** — *decided:* the ten spent round-2 sources may be used for exploratory roles 2–3 development only; any registered evaluation needs new syn-dev music (a later download).
+2. **The memo's "stand-in-gap arm"** — *open:* is arm G (section 7) the intended meaning?
+3. **Rebuilding params** — *decided:* it may be rebuilt on prior-pool data only, for syn-dev use, never on DEV. This note adds: leave-one-album-out (section 5), and no params figure is used for option B's expected truth-in-set.
+4. **LSF canonicality** — *partly answered, partly open:* the LVQ index-range part is answered (section 2 point 3; an exact, partial check). Still open: do genuine TCX20 frames ever trigger the decoder's LSF reorder or spacing repair? That depends on the predictor state; a cheap test is a hook in a scratch copy of `lsf_end_dec`, with a positive control on genuine frames.
+5. **The `last_core_bs` rule on broadcast** — *decided:* it may be checked on DEV role 0 only inside a future registration that names those files. This note puts it in arm F-DEV.
+6. **Checkpointed TCX20 probe (option C)** — *decided:* recommended before a roles 2–3 registration, not built here.
+7. **New:** which prior should rank j3 (and j2 on LTP-off frames)? No usable one exists. A purpose-built IGF-level continuity score against the following role 0, like `explore_ltp_prior.py`, is the cheapest candidate; it should be measured exploratorily on the spent sources before a registration fixes K.
+
+## 14. What a future roles 2–3 registration needs (not written here)
+
+- **Draft status:** its protocol is a draft until the operator commits its `MANIFEST.sha256`.
+- **Scheduling beside E1:** any registered run starts after E1 finishes. Its driver must refuse to start while an `e1_adapter.py` process is running (`pgrep -f e1_adapter`) unless an explicit `--allow-beside-e1` flag is given; the flag must be recorded in the run log and listed as a departure needing the owner's explicit OK (the operator's rule for this session's other tracks, applied here too).
+- **Code checks before freezing:**
+  - a preflight hash check, as in `examples/dec01/a3t-v2/scripts/preflight.py`;
+  - a driver that refuses to run unless its `protocol.md` is committed and unmodified (`run_v2.py:66-70`, `committed_unmodified()`);
+  - a known-answer mask test;
+  - a determinism check on resume, with per-role checkpoints;
+  - a smoke run on spent roles that reproduces `exploratory_prefix_gate.json` on its four cases, including the merged-class selection outcomes;
+  - the LVQ positive control and the closed-form check of `explore_lsf_lvq_range.py`.
+- **Exploratory steps on the spent sources, before freezing:** the leak calibration that sets m\*; the j4 top-k curve that sets k4; the j3 prior's top-k; the D-prune share if D is used; arm I in A1's harness.
+- **Option C built and validated** (section 12).
+
+## 15. Hygiene record for this note
+
+**Written:** only this folder (`design.md`, `scripts/`, `results/exploratory_*`). Nothing was committed or added to git, and no other file was edited. The review round added `scripts/explore_role_visibility.py`, `scripts/explore_lsf_lvq_range.py`, `scripts/lvq_range_harness.c` and their two results, edited the other scripts, and regenerated every result. The harness binary is built in a temporary directory (here under the session scratchpad) and deleted by the script. A one-off test build in the scratchpad (`lvqtest/`) was deleted. No bytecode files are left in `scripts/`.
+
+**First round — read:**
 - **Docs:**
   - the memo, the 2026-12-01 handoff, the roadmap, the 2026-11-30 handoff review;
   - `examples/nov30/a3h/tcx20/README.md`;
@@ -369,11 +499,34 @@ Role 2 costs about the same per role, and its E2 arm runs three neighbour condit
   - `work/a3h/tcx20/probe/README.md` and `tcxprobe.py`;
   - EVS reference sources under `work/ref/evs/src/c-code`.
 - **Data:** the ten spent syn-dev streams, by explicit path.
+- **Cited in the first round but not read then** (review finding 14): `examples/nov30/identifiability/receipts/fit.json`, `examples/nov30/a3h2/hq-stage2` and `work/a3h/tcx20/scripts/l2_test.py`. Verified in the review round (below).
 
-**Directories listed.** `ls` of single named directories only: `examples/dec01`, `examples/dec01/a3t-v2`, its `scripts`, `examples/nov30/a3h2/tcx20-pipeline`, and parts of `work/`.
+**Review round — read:** `design_review.json`; the memo in full; `examples/nov30/byte-sensitivity/results.md` (lines 120–160 and a grep for EERF); `examples/nov30/a3h2/tcx20-value/README.md` (lines 1–40); `examples/nov30/a3h2/tcx20-pipeline/README.md` (lines 30–40 and 136–165); `examples/nov30/identifiability/receipts/fit.json` (first 1,500 bytes and a grep), `examples/nov30/identifiability/results.md` (a grep: line 21 states the leave-one-source-out fit); `examples/nov30/a3h2/hq-stage2/README.md` (a grep for "checkpoint": lines 1, 33, 82–94, 146); `work/a3h/tcx20/scripts/l2_test.py` (lines 1–25); `work/a3h/tcx20/probe/build.py` (lines 25–110), `build.log` (head) and `tcxprobe.py` (record layout, `canonical`, `determined`); EVS sources `lib_com/mslvq_com.c`, `lib_com/lsf_tools.c`, `lib_dec/lsf_msvq_ma_dec.c`, `lib_dec/lsf_dec.c`, `lib_dec/dlpc_stoch.c`, `lib_dec/dec_prm.c` (lines 262–325, 650–730), and greps of `tcx_ltp.c`, `cnst.h`, `stat_dec.h`, `prot.h`, `rom_com.h`; the reviewer's scratch scripts `rv_check1.py` and `rv_check2.py` in the session scratchpad. **Data:** the ten spent syn-dev streams only, by explicit path.
+
+**Directories listed:** first round: `ls` of single named directories only (`examples/dec01`, `examples/dec01/a3t-v2`, its `scripts`, `examples/nov30/a3h2/tcx20-pipeline`, parts of `work/`). Review round: this track folder and its `results/` and `scripts/`; `docs/`; `work/phase1/streams/prior`; `work/a3h/tcx20/probe` and its `obj/` (piped through `grep`/`head`); the reviewer's scratch folder. `ls -la` of three explicitly named, non-sealed files (the cited files above). `pgrep -fa e1_adapter` (process list only). No git command was run in the review round.
 
 **Disclosures.**
-1. At the start of the session, `git status --short | head -30` was run. Git stats every tracked file in the working tree and walks untracked directories, including `contrib/` and `examples/`. It printed 12 lines: the modified and untracked names under `examples/dec01` (other tracks' drafts and E1's records file). This was metadata only; no file content was opened or printed.
-2. A `wc -l` with a glob under `examples/dec01/a3t-v2/scripts/` was refused by the permission system before it ran. It was re-done with explicit paths.
+1. First round: at the start of the session, `git status --short | head -30` was run. Git stats every tracked file in the working tree and walks untracked directories, including `contrib/` and `examples/`. It printed 12 lines: the modified and untracked names under `examples/dec01` (other tracks' drafts and E1's records file). This was metadata only; no file content was opened or printed. **Pending for the session hygiene record** (outside this folder, so not written here): this walk belongs there with the session's earlier metadata-only breaches.
+2. First round: a `wc -l` with a glob under `examples/dec01/a3t-v2/scripts/` was refused by the permission system before it ran. It was re-done with explicit paths.
 
 **Never opened, listed, stat-ed or hashed:** any DEV or TEST capture or key file, syn-test source, transfer dump or sealed task file.
+
+## 16. Changes after the design review
+
+Each finding of `design_review.json` (in its order) and what changed.
+
+1. **Blocker — V/I split per frame instead of per role.** Added `explore_role_visibility.py` (role-level census; it reproduces the reviewer's counts). V and I are now defined per role: I = j0 b2–b7 and j1 (14 bits), V = the other 26, with role-invisible V bits under the selected hypothesis moved to I by a receiver-side check; 2-bit overlap roles are a separate stratum (section 6.2). The bottom line now says 14 role-level invisible bits and withdraws "16 + 5.4". Option B's set is redone (128 at k4 = 8; 64 at k4 = 4; the old "2 × 1 × 2 × 8 = 32" is gone), its expected truth-in-set at K = 64 is about 0.68·q3, and the cost table is redone (sections 6.2, 12). The note says plainly that K ≤ 64 at 70% is probably out of reach without a cheaper j2/j3 resolution (option D, a truncated-suffix pre-filter once C exists, or a near-perfect j3 prior).
+2. **No commit rule for spectrum-equivalent V.** Added merged classes across V on identical `|x|·D` and D, and an uncontested commit rule: only V bits shared by every member and role-visible are committed (section 6.3 steps 4–6). Arm P now counts a wrong commit only on committed bits. Arm W adds near-equivalent wrong V (adjacent lag, same-side gain, single j3 bits). `explore_prefix_gate.py` implements the rule (`select()`), the P and N controls, and the WL and WG hypotheses.
+3. **"LSF bits: none in the parse" was wrong.** Sections 2 and 4 now describe the LVQ index-range check (`decode_indexes` → `BER_detect`) and where j1 and j0 b7 sit in the index. Added `explore_lsf_lvq_range.py` with `lvq_range_harness.c`, which calls the reference functions unchanged: 1.4 of 14 bits removed per role on average, j0 b2 pinned in 492/791 roles, truth never excluded, all genuine frames in range. Added as an exact evidence type on I (section 6.4). The reorder/spacing question stays open (Q4).
+4. **Post-hoc, circular eligibility.** Eligibility is now split: the yield denominator is truth-eligible (fixed before any run); the rule's receiver-side m\* is fixed before any blind scoring from an exploratory leak calibration on the spent sources (m\* = max(4, m_cal + 1)); B is reported at every m; the leak is reported per role at the registered K and gates (sections 6.3, 8). The circular definition is gone.
+5. **Decision rules did not cover every outcome.** Section 8 is rewritten as outcome tables: every arm is gating or descriptive; arm I's metric is defined (fill-cost share of A1's equivalent erasure on nov27-programme, worse fill) with the "rule fails" branch; the arm and denominator are named for the 50% and 25% thresholds; accepts in P, N and R count as wrong commits (R by the multi-class rule); M, G and E2(c) are descriptive; a wrong commit in role-2 arm (a) counts; the value gate is 45.0% equivalent erasure (LSD below 8 kHz, whole-role) on nov27-programme; every E1 outcome (pass, v2.1, v3, kill, pause) is mapped; yields count committed bits only; front-end and back-end eligibility are named separately.
+6. **Option B used non-transferable figures; the refit leaked.** Option B's expected truth-in-set no longer uses params' j3 figure: j3 is an explicit unmeasured factor q3. Leave-one-album-out (wjs tracks and wangjaesan-02 as one album) and no DEV input are required, in sections 5 and 6.4. The j4 top-k curve is now measured to k = 16 (exploratory, n = 40), and the registration must fix k4 from a larger pre-freeze measurement.
+7. **Tinv claim overstated.** Restated everywhere as "14 bits (j0 b2–b7, j1) randomised, identical `|x|` and gate in 4/4", with the 791/791 role-level census beside it; the script records the randomised bits.
+8. **No broadcast check of the front end.** Added arm F-DEV, a separately registered front-end run on DEV role 1 as pseudo-hidden bytes against role 0 (with the `last_core_bs` rule on DEV), with its outcome table; without it no broadcast roles 2–3 commit is made (sections 7, 8).
+9. **CPU estimates on the wrong K, no total.** Section 12 now gives per-role and per-arm figures at the corrected K, a registration total (about 108 CPU-h at K = 128 without C or D), the role count and its source (150 = 25 × 6 new sources), the pre-freeze calibration cost, and makes option C (and D if needed) a precondition above the 36 CPU-h budget.
+10. **Misleading truth-in-beam comparator (nit).** Section 11 now compares with round 2's role 1 in the same band (26/44 accepted at n_gate 4–10; truth-in-beam 12/24 at n_tcx 4–10) and states the selection; at 0.5–0.6, 1/4 has probability 0.18–0.31.
+11. **det_score treated role 3's j10 as unknown (nit).** Fixed in `r23lib.det_score` (bit 10 ORed into the known mask for role 3). The reference test and the prefix-gate check were rerun; the reference figures are unchanged at two decimals, and the four prefix-gate cases give the same gate-survivor counts and survivor-curve lengths as before.
+12. **Departures list incomplete (nit).** Section 9 now lists the 40–70% band, the ≥ 2-wrong rejection, the go-metric interaction with arm I, and the new departures of this round (V commit rule, m\* calibration, leak gating, arm R counting, role-2 arm (a), F-DEV, D gating).
+13. **"Nothing in it is read from earlier frames" (nit).** Section 2 now names the two state reads in `dec_prm()` (the `last_core` guard and the overlap-mode state), says they affect windowing and concealment only, and adds the DTX/SID caveat for broadcast.
+14. **Hygiene and citation gaps (nit).** The `git status` walk is marked pending for the session hygiene record (section 15; that record is outside this folder, so the operator has to transfer it). The three cited files were read in this round and are listed; the citations now point at the lines that support them (`identifiability/results.md:21`, `hq-stage2/README.md` lines 1, 33, 82–94).
+15. **Arm I not cheap or fully scoped as written (nit).** The cheap arm now names buildable fills (random, neighbour copy); the maximum-posterior fill is excluded until an LSF prior exists; the arm reports the full AR propagation chain, which the harness's stream decode captures; the tie-aware / best-of-six difference of A1 and A2 tables is stated (section 6.4).

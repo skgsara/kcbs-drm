@@ -1,18 +1,27 @@
 """Driver for the A3.S-fill study (mode-aware role-1 fill + A3.S Stage 1) in A1's steady-state harness.
 
-Registered run (protocol.md section 5; refuses unless the study is frozen and committed):
+Registered run (protocol.md section 5; refuses unless the study is frozen and committed, and while E1 runs):
     PYTHONDONTWRITEBYTECODE=1 python3 examples/dec01/a3s-fill/scripts/run_fill.py --registered \
-        [--sources a,b,...] [--workers 1] [--tmp DIR]
+        [--sources a,b,...] [--workers 1] [--tmp DIR] [--allow-beside-e1]
   * protocol.md, MANIFEST.sha256 and every pinned tracked file must be committed in git and unmodified, and the
     strict hash preflight (scripts/preflight.py) must pass;
+  * E1 gate: refuses while any process whose command line contains 'e1_adapter' is running (pgrep -f e1_adapter;
+    this process and its ancestors excluded).  Registered runs are scheduled after E1 finishes, so the memo's cap
+    of 3 concurrent workers holds.  --allow-beside-e1 overrides the gate (then only --workers 1); it is recorded in
+    run_log.jsonl and in every record written by that invocation, and it is a departure that needs the owner's
+    explicit OK (protocol section 10);
   * sources: the nine registered syn-dev eval streams only (default all), read by explicit path;
   * before any decoding, the construction checks (fill_lib.check_construction) and the leak-test positive control
-    must pass on the source; otherwise nothing is decoded, results/registered/<source>.FAILED.json is written and
-    the driver exits nonzero;
+    must pass on the source; otherwise nothing is decoded and results/registered/<source>.FAILED.json is written;
   * writes results/registered/<source>.json per source (atomically) and never overwrites one.  A crash or container
     restart loses at most the sources in progress: rerunning the same command decodes only the sources without a
-    file (every source is deterministic).  Each invocation appends start and end lines to
-    results/registered/run_log.jsonl.  summarize_fill.py requires all nine with the same manifest and protocol hashes.
+    file (every source is deterministic);
+  * incomplete-run rule (protocol section 5): every start of a source is logged as an 'attempt' line in
+    results/registered/run_log.jsonl.  A source whose stream hash does not match gets a FAILED record at once.  A
+    source that raises an error has the traceback logged; a source that has not completed after MAX_ATTEMPTS (3)
+    attempts (errors, or kills by container restarts) gets a FAILED record (reason and tracebacks).  Any FAILED
+    record makes both outcomes INVALID in the summary.
+  Each invocation appends start and end lines to results/registered/run_log.jsonl.
 
 Code checks (before the freeze; never a registered measurement):
     run_fill.py --codecheck NAME --pool prior --source librivox-ko-hyun-02 --groups 10 [--tmp DIR]
@@ -30,7 +39,9 @@ import subprocess
 import sys
 import tempfile
 import time
+import traceback
 from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures.process import BrokenProcessPool
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -44,8 +55,15 @@ import fill_lib as fl  # noqa: E402
 import preflight  # noqa: E402
 
 RESULTS = fl.STUDY / 'results'
+REG_DIR = RESULTS / 'registered'
 PROTOCOL = preflight.REL + '/protocol.md'
 MANIFEST_REL = preflight.REL + '/MANIFEST.sha256'
+MAX_ATTEMPTS = 3                  # a source not completed after 3 attempts gets a FAILED record (protocol section 5)
+E1_PATTERN = 'e1_adapter'         # the registered E1 run (examples/dec01/a3t-v2-e1/scripts/e1_adapter.py)
+
+
+def utc():
+    return time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
 
 
 def git(*args):
@@ -84,7 +102,8 @@ def versions():
 
 def registered_gate():
     """Refuse unless the study is frozen: protocol, manifest and pinned tracked files committed and unmodified,
-    and the strict preflight passing.  Returns the registration receipt."""
+    and the strict preflight passing.  Returns the registration receipt.  Used by the driver and by the registered
+    summarizer."""
     need = [MANIFEST_REL] + [e for e in preflight.FROZEN if e.startswith(preflight.TRACKED_PREFIXES)]
     assert PROTOCOL in need
     bad = [p for p in need if not committed_unmodified(p)]
@@ -93,40 +112,150 @@ def registered_gate():
     pre = preflight.check(strict=True)
     return dict(protocol=PROTOCOL, protocol_sha256=preflight.sha256(fl.ROOT / PROTOCOL),
                 manifest_sha256=pre['manifest_sha256'], git_head=git('rev-parse', 'HEAD').stdout.strip(),
-                preflight=pre)
+                committed_unmodified_checked=need, preflight=pre)
+
+
+# ------------------------------------------------------------------------------------------------- E1 gate
+def _ancestors():
+    """PIDs of this process and its ancestors (they are never counted as an E1 process)."""
+    out, pid = set(), os.getpid()
+    while pid > 1 and pid not in out:
+        out.add(pid)
+        try:
+            pid = int(Path('/proc/%d/stat' % pid).read_text().rsplit(')', 1)[1].split()[1])
+        except (OSError, ValueError, IndexError):
+            break
+    return out
+
+
+def e1_processes():
+    """Processes matching `pgrep -f e1_adapter` other than this process and its ancestors, as
+    [{pid, cmdline}], or None if the check cannot be made (pgrep missing or failing)."""
+    try:
+        p = subprocess.run(['pgrep', '-f', E1_PATTERN], capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if p.returncode not in (0, 1):                     # 1: no process matched
+        return None
+    skip = _ancestors()
+    out = []
+    for tok in p.stdout.split():
+        pid = int(tok)
+        if pid in skip:
+            continue
+        try:
+            cmd = Path('/proc/%d/cmdline' % pid).read_bytes().replace(b'\0', b' ').decode(errors='replace').strip()
+        except OSError:
+            continue                                   # exited meanwhile
+        out.append(dict(pid=pid, cmdline=cmd[:300]))
+    return out
+
+
+def e1_gate(allow, workers, procs):
+    """Registered runs are scheduled after E1 finishes (protocol section 5).  Refuse while E1 runs unless allow
+    (--allow-beside-e1, a departure needing the owner's explicit OK), and then only with 1 worker.  procs is the
+    output of e1_processes() (None = the check could not be made, which also refuses without allow)."""
+    rec = dict(checked_utc=utc(), pattern='pgrep -f ' + E1_PATTERN, e1_processes=procs, allow_beside_e1=bool(allow),
+               departure=bool(allow))
+    if allow:
+        rec['departure_text'] = ('--allow-beside-e1 was given: this run may overlap E1, beyond the memo\'s cap of 3 '
+                                 'concurrent workers. A departure that needs the owner\'s explicit OK.')
+    if procs is None and not allow:
+        sys.exit('registered run refused: cannot check for a running E1 (pgrep -f %s failed). Registered runs are '
+                 'scheduled after E1 finishes (protocol section 5).' % E1_PATTERN)
+    if procs and not allow:
+        sys.exit('registered run refused: E1 is running (%s). Registered runs are scheduled after E1 finishes '
+                 '(protocol section 5); --allow-beside-e1 overrides this and is a departure that needs the owner\'s '
+                 'explicit OK.' % ', '.join('pid %d' % p['pid'] for p in procs))
+    if allow and workers != 1:
+        sys.exit('registered run refused: --allow-beside-e1 permits --workers 1 only')
+    return rec
+
+
+# ------------------------------------------------------------------------------------------------- run log
+def log_event(reg_dir, event, **kw):
+    """Append one JSON line to run_log.jsonl (one write call per line)."""
+    line = json.dumps(dict(event=event, utc=utc(), pid=os.getpid(), **kw), default=enc) + '\n'
+    with open(Path(reg_dir) / 'run_log.jsonl', 'a') as fh:
+        fh.write(line)
+
+
+def read_log(reg_dir):
+    p = Path(reg_dir) / 'run_log.jsonl'
+    if not p.exists():
+        return []
+    out = []
+    for line in p.read_text().splitlines():
+        try:
+            out.append(json.loads(line))
+        except ValueError:
+            out.append(dict(event='unreadable_line', text=line[:200]))   # a line cut by a kill; kept, counted
+    return out
+
+
+def attempts_of(reg_dir, name):
+    """(attempt count, logged tracebacks) of source `name` so far."""
+    lines = read_log(reg_dir)
+    n = sum(1 for e in lines if e.get('event') == 'attempt' and e.get('source') == name)
+    errs = [e.get('traceback') for e in lines if e.get('event') == 'attempt_error' and e.get('source') == name]
+    return n, errs
+
+
+def write_failed(reg_dir, name, reg, reason, detail, attempt, errors=(), **extra):
+    rec = dict(study='a3s-fill', mode='registered', source=name, failure_reason=reason, detail=detail,
+               attempt=attempt, errors=list(errors), registration=reg, versions=versions(), written_utc=utc())
+    rec.update(extra)
+    write_json(Path(reg_dir) / ('%s.FAILED.json' % name), rec)
+    return name, 'FAILED (%s): %s' % (reason, detail)
 
 
 def one_source(args):
-    name, reg, tmp_root = args
-    out = RESULTS / 'registered' / ('%s.json' % name)
-    failed = RESULTS / 'registered' / ('%s.FAILED.json' % name)
+    name, reg, tmp_root, reg_dir = args
+    reg_dir = Path(reg_dir)
+    out = reg_dir / ('%s.json' % name)
+    failed = reg_dir / ('%s.FAILED.json' % name)
     if failed.exists():
         return name, 'failed earlier (%s)' % failed.name
     if out.exists():
         return name, 'exists'
-    path = fl.STREAMS_EVAL / ('%s.npz' % name)
-    sha = preflight.sha256(path)
-    if sha != fl.SOURCE_SHA256[name]:
-        return name, 'sha256 mismatch %s' % sha
-    t0 = time.time()
-    frames = np.load(path)['frames']
-    strategies = fl.plan(name)
-    ok, report = fl.check_construction(frames, name, strategies)
-    pos = fl.leak_positive_control(frames, name)
-    rec = dict(study='a3s-fill', mode='registered', source=name, stream=str(path.relative_to(fl.ROOT)),
-               stream_sha256=sha, registration=reg, versions=versions(), construction_ok=ok,
-               leak_positive_control_ok=pos, construction=report, started_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ',
-                                                                                          time.gmtime()))
-    if not (ok and pos):
-        write_json(failed, rec)
-        return name, 'construction checks failed; nothing decoded'
-    rec['describe'] = fl.describe(frames)
-    with tempfile.TemporaryDirectory(dir=tmp_root) as tmp:
-        rows, info = fl.run_source(name, path, tmp, strategies)
-    rec.update(rows=rows, info=info, seconds=round(time.time() - t0, 1),
-               finished_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()))
-    write_json(out, rec)
-    return name, 'ok %.1fs' % rec['seconds']
+    prior, errs = attempts_of(reg_dir, name)
+    if prior >= MAX_ATTEMPTS:
+        return write_failed(reg_dir, name, reg, 'incomplete', 'not completed after %d attempts' % prior, prior, errs)
+    attempt = prior + 1
+    log_event(reg_dir, 'attempt', source=name, attempt=attempt)
+    try:
+        path = fl.STREAMS_EVAL / ('%s.npz' % name)
+        sha = preflight.sha256(path)
+        if sha != fl.SOURCE_SHA256[name]:
+            return write_failed(reg_dir, name, reg, 'sha256_mismatch', 'stream sha256 %s != registered %s'
+                                % (sha, fl.SOURCE_SHA256[name]), attempt, errs, stream_sha256=sha)
+        t0 = time.time()
+        frames = np.load(path)['frames']
+        strategies = fl.plan(name)
+        ok, report = fl.check_construction(frames, name, strategies)
+        pos = fl.leak_positive_control(frames, name)
+        rec = dict(study='a3s-fill', mode='registered', source=name, stream=str(path.relative_to(fl.ROOT)),
+                   stream_sha256=sha, registration=reg, versions=versions(), construction_ok=ok,
+                   leak_positive_control_ok=pos, construction=report, attempt=attempt, started_utc=utc())
+        if not (ok and pos):
+            rec.update(failure_reason='construction', detail='pre-decode checks failed; nothing decoded',
+                       errors=errs, written_utc=utc())
+            write_json(failed, rec)
+            return name, 'FAILED (construction): pre-decode checks failed; nothing decoded'
+        rec['describe'] = fl.describe(frames)
+        with tempfile.TemporaryDirectory(dir=tmp_root) as tmp:
+            rows, info = fl.run_source(name, path, tmp, strategies)
+        rec.update(rows=rows, info=info, seconds=round(time.time() - t0, 1), finished_utc=utc())
+        write_json(out, rec)
+        return name, 'ok %.1fs (attempt %d)' % (rec['seconds'], attempt)
+    except Exception:
+        tb = traceback.format_exc()
+        log_event(reg_dir, 'attempt_error', source=name, attempt=attempt, traceback=tb[-4000:])
+        if attempt >= MAX_ATTEMPTS:
+            return write_failed(reg_dir, name, reg, 'error', 'error on attempt %d of %d' % (attempt, MAX_ATTEMPTS),
+                                attempt, errs + [tb[-4000:]])
+        return name, 'error on attempt %d of %d (rerun the same command): %s' % (
+            attempt, MAX_ATTEMPTS, tb.strip().splitlines()[-1][:200])
 
 
 def codecheck(a):
@@ -176,6 +305,8 @@ def main():
     ap.add_argument('--sources', default='')
     ap.add_argument('--workers', type=int, default=1)
     ap.add_argument('--tmp', default=None, help='parent directory for temporary decoder files (default: system)')
+    ap.add_argument('--allow-beside-e1', action='store_true',
+                    help='run although E1 is running (1 worker only); a departure needing the owner\'s explicit OK')
     ap.add_argument('--codecheck', default='')
     ap.add_argument('--pool', default='')
     ap.add_argument('--source', default='')
@@ -185,29 +316,32 @@ def main():
     if a.registered == bool(a.codecheck):
         sys.exit('choose exactly one of --registered or --codecheck NAME')
     if a.codecheck:
+        if a.allow_beside_e1:
+            sys.exit('--allow-beside-e1 applies to --registered only')
         return codecheck(a)
+    if not 1 <= a.workers <= 2:
+        sys.exit('--workers 1 or 2 (2 only after E1 has finished)')
     reg = registered_gate()
+    reg['e1_gate'] = e1_gate(a.allow_beside_e1, a.workers, e1_processes())
     names = [s for s in a.sources.split(',') if s] or list(fl.SOURCES)
     if not set(names) <= set(fl.SOURCES) or len(set(names)) != len(names):
         sys.exit('--sources must be distinct registered sources: %s' % ', '.join(fl.SOURCES))
-    if not 1 <= a.workers <= 2:
-        sys.exit('--workers 1 or 2')
-    (RESULTS / 'registered').mkdir(parents=True, exist_ok=True)
-    log_path = RESULTS / 'registered' / 'run_log.jsonl'      # append-only: one line per invocation start and end
-
-    def log(event, **kw):
-        with open(log_path, 'a') as fh:
-            fh.write(json.dumps(dict(event=event, utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
-                                     pid=os.getpid(), **kw)) + '\n')
-    log('start', sources=names, workers=a.workers, git_head=reg['git_head'], manifest_sha256=reg['manifest_sha256'],
-        protocol_sha256=reg['protocol_sha256'])
-    jobs = [(n, reg, a.tmp) for n in names]
+    REG_DIR.mkdir(parents=True, exist_ok=True)
+    log_event(REG_DIR, 'start', sources=names, workers=a.workers, git_head=reg['git_head'],
+              manifest_sha256=reg['manifest_sha256'], protocol_sha256=reg['protocol_sha256'],
+              allow_beside_e1=bool(a.allow_beside_e1), e1_gate=reg['e1_gate'])
+    jobs = [(n, reg, a.tmp, str(REG_DIR)) for n in names]
     status = {}
-    with ProcessPoolExecutor(a.workers) as ex:
-        for name, st in ex.map(one_source, jobs):
-            status[name] = st
-            print(name, st, flush=True)
-    log('end', status=status)
+    try:
+        with ProcessPoolExecutor(a.workers) as ex:
+            for name, st in ex.map(one_source, jobs):
+                status[name] = st
+                print(name, st, flush=True)
+    except BrokenProcessPool as e:          # a worker was killed (e.g. out of memory); its attempt is logged
+        log_event(REG_DIR, 'end', status=status, error='worker pool broken: %s' % e)
+        sys.exit('a worker process died; rerun the same command (attempts are counted, protocol section 5): %s'
+                 % json.dumps(status))
+    log_event(REG_DIR, 'end', status=status)
     if any(not (st.startswith('ok') or st == 'exists') for st in status.values()):
         sys.exit('not every source completed: %s' % json.dumps(status))
 

@@ -17,6 +17,11 @@ Each output tick is then re-encrypted with the key of its own group t // 3.  A t
 received, its own group is labelled (and not excluded), and its source plaintext is known (source tick received,
 source group labelled); an inserted fill block needs only the first two.  The matched null of a cell keeps exactly
 the edited cell's present ticks but takes s(t) = t, so it differs from the edited cell only by the edit.
+
+Mechanical prediction (protocol section 4.6, predict_cell).  v1 picks ONE period per capture and gate A matches
+records by offset mod P, so on a capture with a period change it can serve one side only.  predict_cell states, from
+the present ticks alone and before the tool runs, which period v1 should pick, whether it should confirm it, and the
+class that follows; the driver records it for every cell before any tool run.
 """
 import binascii
 from collections import Counter, defaultdict
@@ -56,9 +61,11 @@ SPLIT_SHA256 = 'b9708ca4c58bce9f4dddad8ce7d3311bfde53731808b186f25e68d7634bfebeb
 SUSPECT_RECEIPT = 'examples/nov30/a3h/tcx20/results/wrong_key_check.json'
 SUSPECT_SHA256 = '67f0a61c546a1d4e050b72ddd33de87adce332c399e9020a87006faab4ccb7a7'
 # The two DEV phrase sources.  Pinned by git blob id (from `git ls-tree HEAD -- <path>`, a metadata read; their
-# content was not opened or hashed while B0 was designed).  The driver checks, before the tool reads them, that each
-# is tracked, unmodified against HEAD and has this blob id, then records its sha256 and its 'tag' field, which must
-# equal the file-name tag (contrib/kcbsdrm/scripts/pair_records.py writes items_<TAG>.json with tag=<TAG>).
+# content was not opened or hashed while B0 was designed; the blobs are the same at 996bbe4 and at HEAD).  The driver
+# checks, before the tool reads them, that each is tracked, unmodified against HEAD and has this blob id, then records
+# its sha256 and its 'tag' field.  The tag is recorded descriptively and compared with the file-name tag
+# (contrib/kcbsdrm/scripts/pair_records.py writes items_<TAG>.json with tag=<TAG>); a mismatch does not halt, because
+# the blob pin already fixes the content 996bbe4 used (design review, finding 8).
 CORPUS_3205 = 'contrib/kcbsdrm/reference/items_2026-11-25.json'
 CORPUS_6140 = 'contrib/kcbsdrm/reference/items_2026-11-25_1246KST_merged.json'
 CORPUS_BLOB = {
@@ -109,7 +116,29 @@ SPLIT_FRACTION = 0.50             # the oracle-split arm S (descriptive) is run 
 MIN_PERIOD_DISTANCE = 60          # as the tool: repeat distances below this are not carousel periods
 MIN_SIDE_KEYS = 10                # a cell is evaluable when its matched null has >= this many correct keys per side
 HANDLED_RATIO = 0.5               # a side survives when edited correct keys >= this share of the matched null's
+# The decisive set (protocol sections 4.6 and 5.4): cells with at least two passes of present data on each side of
+# the edit, the regime of a long stream such as session M.  There v1's single-period design predicts at most about
+# 1/pre_passes (<= 0.5) of the matched null's keys on the side whose period it does not pick, so EDIT_HANDLED needs
+# both side ratios >= DECISIVE_RATIO, clear of that ceiling.
+DECISIVE_MIN_PASSES = 2.0         # pre_passes and post_passes (span of present ticks / period) both at least this
+DECISIVE_MIN_MULTI = 0.5          # and at least this share of each side's ticks has a copy on its own side
+DECISIVE_RATIO = 0.75             # both side ratios >= this in every evaluable decisive cell: EDIT_HANDLED
+MIN_DECISIVE_CELLS = 4            # fewer evaluable decisive cells: EDIT_NOT_EVALUABLE
+# The frozen tool's period rule (recover_carousel_keys.py:76-77, 489-524), restated for the mechanical prediction.
+TOOL_MIN_CONFIRM = 4              # MIN_CONFIRM_RECORDS
+TOOL_CONTROL_SPAN = 3             # CONTROL_OFFSETS = -3..+3: a planted period within 3 of P0 is one of P0's controls
+PRED_CONFIRM_YES = 3.0            # predicted score ratio (picked / other) >= this: confirmed
+PRED_CONFIRM_NO = 1.6             # <= this: not confirmed; in between: uncertain (the tool's own rule is > 2; the
+                                  # tick-based ratio is a proxy for the tool's record counts, off by up to ~1.4x in
+                                  # the synthetic code check, which set these bounds)
+PRED_WINNER_MARGIN = 0.15         # relative score difference below this: either period may be picked
+PRED_SIDE_BAND = (0.4, 0.6)       # a predicted side ratio inside this band may fall on either side of HANDLED_RATIO
+CONSTRUCTION_WINDOW = 10          # construction check: repeat distances within P0 +- this only
+CONSTRUCTION_SUBMULTIPLE = 0.2    # and the best distance near P0/2 or P0/3 below this share of the planted count
 TOOL_TIMEOUT_S = 600              # no single tool or salvage run may exceed 10 minutes
+TOOL_ATTEMPTS = 2                 # a failed tool run is retried once at once; failing twice = failed reproducibly
+MAX_FAILED_STREAK = 3             # this many consecutive runs failed reproducibly: environment halt (resumable)
+MIN_FREE_BYTES = 200 * 2 ** 20    # less free disk than this before a run: environment halt (resumable)
 TOOL_FLAGS = ('--holdout', '0.5')  # the memo's flag; a no-op without --seeds (protocol section 7, departure 1)
 SALVAGE_FLAGS = ('--transport-only', '--save-packets')   # = build_mask_benchmark.assemble_capture's call
 FORBIDDEN_FLAGS = ('--allow-sealed-input', '--seeds', '--capture-id', '--evs-check', '--proposal-cache',
@@ -233,9 +262,25 @@ def benchmark_groups(packets_npz):
 
 # ----------------------------------------------------------------------------------------------- labels
 
+class SealedWindowHalt(SystemExit):
+    """A key file holds rows in a sealed TEST counter window.  Raised before any key byte is read; the driver
+    records it as the HALT_SEALED_WINDOW outcome (protocol section 5.1) and B0 stops."""
+
+    def __init__(self, message, rows=0, path=None):
+        super().__init__(message)
+        self.rows, self.path = int(rows), path
+
+
 def in_sealed_window(counters):
     counters = np.asarray(counters, np.int64)
     return int(sum(((counters >= lo) & (counters <= hi)).sum() for lo, hi in SEALED_WINDOWS))
+
+
+def labels_sha256(labels):
+    """Content hash of a label set {counter: key} (counters sorted), in the tool's content_sha256 form."""
+    cs = sorted(labels)
+    ks = np.stack([labels[c] for c in cs]) if cs else np.zeros((0, 16), np.uint8)
+    return keys_content_sha256(cs, ks)
 
 
 def load_labels(path, sha256, content_sha256, dropped, groups):
@@ -255,7 +300,8 @@ def load_labels(path, sha256, content_sha256, dropped, groups):
         counters = z['counters'].astype(np.int64)
         inside = in_sealed_window(counters)
         if inside:
-            raise SystemExit(f'{path}: {inside} rows have counters in a sealed TEST window; key bytes not read')
+            raise SealedWindowHalt(f'{path}: {inside} rows have counters in a sealed TEST window; key bytes not read',
+                                   rows=inside, path=str(path))
         ks = z['ks'].astype(np.uint8)
         sup = z['crc_supported'].astype(bool)
     content = npz_content_sha256(path)
@@ -395,12 +441,172 @@ def planted_period(P0, op, k):
     return P0 if (op is None or k == 0) else (P0 - k if op == 'del' else P0 + k)
 
 
-def construction_check(edited_plain, E, P0, op, k):
-    """The post-edit region's own repeat-distance mode must be the planted period P0 -/+ k when it recurs at all."""
+def post_edit_distances(plain, E, centre, window=CONSTRUCTION_WINDOW):
+    """Histogram of d = b - a over pairs of identical non-fill, non-zero blocks at ticks a < b with b >= E and
+    |d - centre| <= window.  The earlier copy may lie before E, so the last pre-edit pass pairs with the first
+    post-edit pass at the planted period even when the post-edit region is about one pass long."""
+    positions = defaultdict(list)
+    for t in sorted(plain):
+        blk = plain[t]
+        if np.array_equal(blk, FILL) or np.array_equal(blk, ZERO):
+            continue
+        positions[blk.tobytes()].append(t)
+    hist = Counter()
+    lo_d, hi_d = centre - window, centre + window
+    for ts in positions.values():
+        for i, b in enumerate(ts):
+            if b < E:
+                continue
+            for a in reversed(ts[:i]):
+                d = b - a
+                if d > hi_d:
+                    break
+                if d >= lo_d:
+                    hist[d] += 1
+    return hist
+
+
+def construction_check(edited_plain, E, P0, op, k, window=CONSTRUCTION_WINDOW):
+    """The planted period P0 -/+ k must be the most common repeat distance (ties: the smaller) among pairs whose
+    later copy lies at or after E, within P0 +- window (design review, finding 2: the earlier check counted only
+    pairs with both copies after E and failed by artefact when the post-edit region was about one pass long)."""
     want = planted_period(P0, op, k)
-    got, top = period_from_plaintext(edited_plain, lo=E)
-    status = 'not_applicable' if got is None else ('ok' if got == want else 'failed')
-    return dict(expected_post_period=int(want), post_period=got, post_histogram_top=top, status=status)
+    hist = post_edit_distances(edited_plain, E, P0, window)
+    top = [[int(d), int(c)] for d, c in sorted(hist.items(), key=lambda kv: (-kv[1], kv[0]))[:8]]
+    got = int(max(hist.items(), key=lambda kv: (kv[1], -kv[0]))[0]) if hist else None
+    at_want = int(hist.get(want, 0))
+    # P0 must not be a multiple of the true period (the window around P0 alone cannot see that): the strongest
+    # distance near P0/2 and P0/3 must stay below CONSTRUCTION_SUBMULTIPLE of the count at the planted period
+    # (synthetic code check: at most 0.05 with the right P0, at least 0.34 with P0 doubled).
+    sub = {}
+    for m in (2, 3):
+        c = int(round(P0 / m))
+        if c >= MIN_PERIOD_DISTANCE:
+            h = post_edit_distances(edited_plain, E, c, window)
+            sub[str(m)] = int(max(h.values())) if h else 0
+    sub_bad = bool(sub) and max(sub.values()) >= CONSTRUCTION_SUBMULTIPLE * max(at_want, 1)
+    status = ('not_applicable' if got is None else
+              ('ok' if got == want and not sub_bad else 'failed'))
+    return dict(expected_post_period=int(want), post_period=got, post_histogram_top=top, window=int(window),
+                count_at_expected=at_want, submultiple_best=sub, status=status)
+
+
+def cell_ticks(ticks, labelled, plain_ticks, E, P0, op, k):
+    """The present ticks of a cell under build_cell's rule, without building DU rows.  ticks: received ticks;
+    labelled: the label set's counters; plain_ticks: received ticks of labelled groups (known plaintext)."""
+    out = []
+    for t in sorted(ticks):
+        if t // 3 not in labelled:
+            continue
+        s = source_of(t, E, P0, op, k)
+        if s is None or s in plain_ticks:
+            out.append(t)
+    return out
+
+
+def _recurring(ticks, period):
+    """Ticks whose position mod period is shared with another present tick (a same-content copy exists)."""
+    c = Counter(t % period for t in ticks)
+    return {t for t in ticks if c[t % period] >= 2}
+
+
+def _side_states(r):
+    lo, hi = PRED_SIDE_BAND
+    return {True} if r >= hi else ({False} if r < lo else {True, False})
+
+
+def predict_cell(ticks, E, P0, op, k):
+    """Registered mechanical prediction for one planted-edit cell (protocol section 4.6), from present ticks only.
+
+    v1 (recover_carousel_keys.choose_period and gate_a) picks one period P per capture, by gate-A recurrence, and
+    confirms it only with >= 4 recurring records and more than twice the best of P+-1..3.  On a cell:
+      s_old = pre-edit ticks with a same-content copy among pre-edit ticks at P0 (gate-A recurrence at P0);
+      s_new = ticks with a copy at the planted period P1 among the post-edit content ticks and the last pre-edit pass
+              (whose blocks reappear in the first post-edit pass exactly P1 later);
+    the larger wins (ties: the smaller period, as the tool).  If |P1 - P0| <= 3 the other period is one of the
+    winner's controls, so confirmation needs a clear majority; otherwise the winner is confirmed.  A confirmed P0
+    serves the pre-edit side only; a confirmed P1 serves the post-edit side and the last pre-edit pass (about
+    1/pre_passes of the pre-edit side).  An unconfirmed period gives no key: FAILED, with the session-M signature
+    when the other period is a control.  Ratios are expressed against the matched null's recurring share per side.
+    Scenarios the margins leave open (PRED_* constants) are all enumerated; the class is UNCERTAIN unless they agree.
+    """
+    P1 = planted_period(P0, op, k)
+    ticks = sorted(ticks)
+    if not ticks:
+        return dict(predicted_class='UNCERTAIN', reason='no present ticks', decisive=False)
+    pre = [t for t in ticks if t < E]
+    post = [t for t in ticks if t >= E]
+    content = [t for t in post if source_of(t, E, P0, op, k) is not None]
+    last = [u for u in pre if u + P1 >= E and source_of(u + P1, E, P0, op, k) == u + P0]
+    old = _recurring(pre, P0)
+    new = _recurring(last + content, P1)
+    s_old, s_new = len(old), len(new)
+    null = _recurring(ticks, P0)
+    null_pre = sum(t in null for t in pre) / len(pre) if pre else 0.0
+    null_post = sum(t in null for t in post) / len(post) if post else 0.0
+    pre_passes = (E - ticks[0]) / P0
+    post_passes = (ticks[-1] - E + 1) / P1
+    pre_multi = len(old) / len(pre) if pre else 0.0
+    post_multi = len(_recurring(content, P1)) / len(content) if content else 0.0
+    decisive = bool(pre_passes >= DECISIVE_MIN_PASSES and post_passes >= DECISIVE_MIN_PASSES
+                    and pre_multi >= DECISIVE_MIN_MULTI and post_multi >= DECISIVE_MIN_MULTI)
+    controlled = abs(P1 - P0) <= TOOL_CONTROL_SPAN
+    margin = abs(s_new - s_old) / max(s_new, s_old, 1)
+    main = 'planted' if (s_new > s_old or (s_new == s_old and P1 < P0)) else 'old'
+    winners = ['planted', 'old'] if margin < PRED_WINNER_MARGIN else [main]
+
+    def ratio(share, base):
+        return share / base if base else 0.0
+
+    def scenario(winner):
+        s_win, s_lose = (s_new, s_old) if winner == 'planted' else (s_old, s_new)
+        if s_win < TOOL_MIN_CONFIRM:
+            conf = 'no'
+        elif controlled:
+            q = s_win / max(s_lose, 1)
+            conf = 'yes' if q >= PRED_CONFIRM_YES else ('no' if q <= PRED_CONFIRM_NO else 'uncertain')
+        else:
+            conf = 'yes'
+        if winner == 'old':
+            pre_share, post_share = (len(old) / len(pre) if pre else 0.0), 0.0
+        else:
+            pre_share = sum(u in new for u in last) / len(pre) if pre else 0.0
+            post_share = sum(t in new for t in content) / len(post) if post else 0.0
+        return dict(winner=winner, confirmed=conf, ratio_pre=ratio(pre_share, null_pre),
+                    ratio_post=ratio(post_share, null_post),
+                    signature_m=(None if conf == 'uncertain' else bool(conf == 'no' and controlled
+                                                                       and s_win >= TOOL_MIN_CONFIRM)))
+
+    classes, scen = set(), []
+    for w in winners:
+        sc = scenario(w)
+        scen.append(sc)
+        for confirmed in {'yes': (True,), 'no': (False,), 'uncertain': (True, False)}[sc['confirmed']]:
+            if not confirmed:
+                classes.add('FAILED')
+                continue
+            for a in _side_states(sc['ratio_pre']):
+                for b in _side_states(sc['ratio_post']):
+                    classes.add({2: 'HANDLED', 1: 'ONE_SIDED', 0: 'FAILED'}[int(a) + int(b)])
+    sigs = {s['signature_m'] for s in scen}
+    planted = scenario('planted')
+    return dict(predicted_class=classes.pop() if len(classes) == 1 else 'UNCERTAIN',
+                predicted_period=(P1 if winners == ['planted'] else P0 if winners == ['old'] else None),
+                predicted_confirmed=(scen[0]['confirmed'] if len(scen) == 1 else 'uncertain'),
+                predicted_signature_m=(sigs.pop() if len(sigs) == 1 else None),
+                scenarios=scen, s_old=s_old, s_new=s_new, score_margin=round(margin, 4),
+                planted_within_controls=controlled,
+                mechanical_pre_ratio_if_planted=planted['ratio_pre'],
+                mechanical_post_ratio_if_planted=planted['ratio_post'],
+                null_recurring_share=dict(pre=null_pre, post=null_post),
+                pre_passes=round(pre_passes, 3), post_passes=round(post_passes, 3),
+                pre_multi=round(pre_multi, 3), post_multi=round(post_multi, 3), decisive=decisive,
+                pre_ticks=len(pre), post_ticks=len(post), last_pass_ticks=len(last))
+
+
+def beyond_design(extra, ratio=DECISIVE_RATIO):
+    """A decisive cell counts as handled when both side ratios reach DECISIVE_RATIO (protocol section 5.4)."""
+    return bool(extra.get('ratio_pre', 0) >= ratio and extra.get('ratio_post', 0) >= ratio)
 
 
 # ----------------------------------------------------------------------------------------------- scoring

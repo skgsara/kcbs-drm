@@ -4,8 +4,14 @@
         1. the copied A1 code and the copied mode table match their originals (ast) and behave identically;
         2. construction checks and the leak-test positive control on two whole PRIOR-pool streams (no decoding);
         3. mutation tests: deliberately broken builders must be caught by the construction checks;
-        4. decision-rule self-test on synthetic tables: every outcome branch of both decisions is reached;
-        5. the registered driver and the registered summarizer refuse to run before the freeze.
+        4. decision-rule self-test on synthetic tables: every outcome branch of both decisions is reached, every
+           headline flag fires, and summarize() itself gives INVALID on a C1 or a C4 failure and flags a dense-grid
+           outcome change (fully synthetic records and a synthetic A1 receipt);
+        5. the incomplete-run rule: FAILED records for 3 unfinished attempts, a stream hash mismatch and an error on
+           the third attempt (dummy stand-in files in a temporary folder; no eval stream is opened), and the
+           INVALID summary they give;
+        6. refusals: the registered driver's and summarizer's gates refuse before the freeze, the E1 gate refuses
+           while E1 runs (and on synthetic process lists), and preflight --write refuses an existing manifest.
     python3 examples/dec01/a3s-fill/scripts/codecheck.py a1repro FILE [FILE ...] --out results/codecheck_a1repro.json
         control C1 on run_fill.py --codecheck --pool eval --a1-only files: A1's published rows reproduced.
 """
@@ -166,7 +172,8 @@ def check_mutations():
     return res
 
 
-def synth_tab(music_blind, music_aware, music_conceal, speech_aware, stage_estoi, speech_blind=0.49):
+def synth_tab(music_blind, music_aware, music_conceal, speech_aware, stage_estoi, speech_blind=0.49,
+              stage_estoi_r=None):
     sp, mu = list(fl.SPEECH_SOURCES), list(fl.MUSIC_SOURCES)
     tab = {}
     for i, s in enumerate(mu):
@@ -179,82 +186,259 @@ def synth_tab(music_blind, music_aware, music_conceal, speech_aware, stage_estoi
         tab[s] = {'r1_donor': {'estoi': speech_blind}, 'r1_mode': {'estoi': speech_aware}, 'conceal': {'estoi': 0.32}}
         for c in fl.CLASSES:
             tab[s]['a3s_' + c] = {'estoi': stage_estoi.get(c, 0.5)}
-            tab[s]['a3sr_' + c] = {'estoi': stage_estoi.get(c, 0.5) - 0.01}
+            tab[s]['a3sr_' + c] = {'estoi': (stage_estoi_r or {}).get(c, stage_estoi.get(c, 0.5) - 0.01)}
     return tab, sp, mu
 
 
 def check_decisions():
-    """Every outcome of both decision rules is reached on synthetic tables, at and around the thresholds."""
+    """Every outcome of both decision rules is reached on synthetic tables, at and around the thresholds, and every
+    headline flag fires where it should (and not where it should not)."""
     cal_ok = {'%s:lsd_lo' % s: True for s in fl.MUSIC_SOURCES}
     cal_bad = dict(cal_ok, **{'librosa-brahms:lsd_lo': False, 'librosa-fishin:lsd_lo': False})
     cal_one = dict(cal_ok, **{'librosa-brahms:lsd_lo': False})
     b = [68.0, 64.0, 62.0, 69.0, 71.0]
+    rob_d = [5.0, 5.0, 3.0, -1.0, -1.0]               # median 3 (SHIP) but only 3 of 5 positive: robustness flags
+    # (want outcome, kwargs, calibration, flags that must appear (prefixes), flags that must not appear)
     cases = [
-        ('SHIP', dict(music_blind=b, music_aware=[x - 3.0 for x in b], music_conceal=b, speech_aware=0.48), cal_ok),
-        ('NO_SHIP_MUSIC', dict(music_blind=b, music_aware=[x - 2.99 for x in b], music_conceal=b, speech_aware=0.6), cal_ok),
-        ('NO_SHIP_SPEECH', dict(music_blind=b, music_aware=[x - 5 for x in b], music_conceal=b, speech_aware=0.4799), cal_ok),
-        ('INCONCLUSIVE_CAL', dict(music_blind=b, music_aware=[x - 5 for x in b], music_conceal=b, speech_aware=0.5), cal_bad),
-        ('SHIP', dict(music_blind=b, music_aware=[x - 5 for x in b], music_conceal=b, speech_aware=0.5), cal_one),
+        ('SHIP', dict(music_blind=b, music_aware=[x - 3.0 for x in b], music_conceal=b, speech_aware=0.48), cal_ok,
+         ['ROBUSTNESS: the bootstrap 95% interval of Dm [3.00, 3.00] includes 3'], ['ROBUSTNESS: only']),
+        ('NO_SHIP_MUSIC', dict(music_blind=b, music_aware=[x - 2.99 for x in b], music_conceal=b, speech_aware=0.6),
+         cal_ok, [], ['ROBUSTNESS']),
+        ('NO_SHIP_SPEECH', dict(music_blind=b, music_aware=[x - 5 for x in b], music_conceal=b, speech_aware=0.4799),
+         cal_ok, [], []),
+        ('INCONCLUSIVE_CAL', dict(music_blind=b, music_aware=[x - 5 for x in b], music_conceal=b, speech_aware=0.5),
+         cal_bad, [], []),
+        ('SHIP', dict(music_blind=b, music_aware=[x - 5 for x in b], music_conceal=b, speech_aware=0.5), cal_one,
+         [], ['ROBUSTNESS']),
         ('SHIP', dict(music_blind=[float('inf')] + b[1:], music_aware=[70.0] + [x - 4 for x in b[1:]],
-                      music_conceal=b, speech_aware=0.5), cal_ok),
+                      music_conceal=b, speech_aware=0.5), cal_ok, [], ['ROBUSTNESS: only']),
+        ('SHIP', dict(music_blind=b, music_aware=[x - d for x, d in zip(b, rob_d)], music_conceal=b, speech_aware=0.5),
+         cal_ok, ['ROBUSTNESS: only 3 of 5', 'ROBUSTNESS: the bootstrap'], []),
+        ('NO_SHIP_MUSIC', dict(music_blind=b, music_aware=[x + 1 for x in b], music_conceal=[x - 4 for x in b],
+                               speech_aware=0.5), cal_ok,
+         ['ROBUSTNESS: only 0 of 5', 'mode-aware fill is worse than all-conceal'], []),
+        ('NO_SHIP_MUSIC', dict(music_blind=[68.0, 64.0, 62.0, 69.0, 71.0], music_aware=[58.0, 54.0, 62.0, 68.0, 70.0],
+                               music_conceal=b, speech_aware=0.5), cal_ok,
+         ['A1-style difference of medians'], []),
     ]
     res, ok = [], True
-    for want, kw, cal in cases:
+    for want, kw, cal, must, mustnot in cases:
         tab, sp, mu = synth_tab(stage_estoi={}, **kw)
         got = sf.decide_fill(tab, cal, sp, mu)
-        res.append(dict(rule='fill', want=want, got=got['outcome'], Dm=got.get('Dm')))
-        ok &= got['outcome'] == want
+        fl_ = got.get('flags', [])
+        f_ok = all(any(f.startswith(m) for f in fl_) for m in must) and \
+            not any(f.startswith(m) for f in fl_ for m in mustnot)
+        res.append(dict(rule='fill', want=want, got=got['outcome'], Dm=got.get('Dm'), reading=got.get('Dm_reading'),
+                        flags=fl_, flags_ok=f_ok))
+        ok &= got['outcome'] == want and f_ok
     base = dict(music_blind=b, music_aware=b, music_conceal=b, speech_aware=0.5)
     st_cases = [
-        ('FILL_SUFFICES', None, {'fill0': 0.60, 'j2': 0.7}),
-        ('STAGE2_PILOT', 'ina_b1', {'fill0': 0.55, 'ina_b1': 0.60, 'j2hi': 0.61, 'j0to4': 0.7}),
-        ('STAGE2_PILOT', 'j2', {'fill0': 0.5, 'j2': 0.61, 'j0j2': 0.65, 'j0to4': 0.7}),
-        ('STAGE2_PILOT', 'j0j2', {'fill0': 0.5, 'j2': 0.5999, 'j0j2': 0.62, 'j0to4': 0.7}),
-        ('DROP_J0TO4_ONLY', None, {'fill0': 0.5, 'j0j2': 0.5999, 'j0to4': 0.60, 'acelp_exact': 0.8}),
-        ('DROP_NONE', None, {'fill0': 0.5, 'j0to4': 0.5999, 'acelp_exact': 0.8}),
+        ('FILL_SUFFICES', None, {'fill0': 0.60, 'j2': 0.72}, None, ['under FILL_SUFFICES, class j2 adds'], []),
+        ('FILL_SUFFICES', None, {'fill0': 0.60, 'j2': 0.65}, None, [], ['under FILL_SUFFICES']),
+        ('STAGE2_PILOT', 'ina_b1', {'fill0': 0.55, 'ina_b1': 0.60, 'j2hi': 0.61, 'j0to4': 0.7}, None, [], []),
+        ('STAGE2_PILOT', 'j2', {'fill0': 0.5, 'j2': 0.61, 'j0j2': 0.65, 'j0to4': 0.7}, None, [], []),
+        ('STAGE2_PILOT', 'j0j2', {'fill0': 0.5, 'j2': 0.5999, 'j0j2': 0.62, 'j0to4': 0.7}, None, [], []),
+        # the report-only union class never becomes the target
+        ('STAGE2_PILOT', 'j0hi_j2hi', {'fill0': 0.5, 'j2hi_inab1': 0.61, 'j0hi_j2hi': 0.62, 'j0to4': 0.7}, None,
+         [], ['report-only']),
+        ('DROP_J0TO4_ONLY', None, {'fill0': 0.5, 'j2hi_inab1': 0.61, 'j0to4': 0.7}, None,
+         ['report-only class j2hi_inab1 reaches 0.60'], []),
+        ('DROP_J0TO4_ONLY', None, {'fill0': 0.5, 'j0j2': 0.5999, 'j0to4': 0.60, 'acelp_exact': 0.8}, None, [], []),
+        ('DROP_NONE', None, {'fill0': 0.5, 'j0to4': 0.5999, 'acelp_exact': 0.8}, None, [], []),
+        # the wrong-mask rest reaches 0.60 for j2: flagged, the outcome stands
+        ('DROP_NONE', None, {'fill0': 0.5, 'j2': 0.58, 'j0to4': 0.59}, {'j2': 0.62},
+         ['class j2: wrong-mask rest beats', 'class j2 reaches 0.60 only with the wrong-mask rest'], []),
     ]
-    for want, target, est in st_cases:
-        tab, sp, mu = synth_tab(stage_estoi=est, **base)
+    for want, target, est, est_r, must, mustnot in st_cases:
+        tab, sp, mu = synth_tab(stage_estoi=est, stage_estoi_r=est_r, **base)
         got = sf.decide_stage1(tab, sp, mu)
-        res.append(dict(rule='stage1', want=want, want_target=target, got=got['outcome'], got_target=got['target']))
-        ok &= got['outcome'] == want and got['target'] == target
+        fl_ = got['flags']
+        f_ok = all(any(f.startswith(m) for f in fl_) for m in must) and \
+            not any(f.startswith(m) for f in fl_ for m in mustnot)
+        res.append(dict(rule='stage1', want=want, want_target=target, got=got['outcome'], got_target=got['target'],
+                        flags=fl_, flags_ok=f_ok))
+        ok &= got['outcome'] == want and got['target'] == target and f_ok
     covered_fill = {r['got'] for r in res if r['rule'] == 'fill'}
     covered_st = {r['got'] for r in res if r['rule'] == 'stage1'}
     cover = covered_fill == {'SHIP', 'NO_SHIP_MUSIC', 'NO_SHIP_SPEECH', 'INCONCLUSIVE_CAL'} and \
         covered_st == {'FILL_SUFFICES', 'STAGE2_PILOT', 'DROP_J0TO4_ONLY', 'DROP_NONE'}
     every_outcome_has_consequence = all(k in sf.CONSEQUENCES for k in covered_fill | covered_st | {'INVALID'})
-    # INVALID paths: (a) a validity control fails -> summarize() relabels both outcomes; (b) a source failed its
-    # pre-decode checks -> load_registered() reports it and invalid_summary() gives INVALID for both parts.
-    import tempfile
-    with tempfile.TemporaryDirectory(dir=fl.STUDY / 'results') as td:
-        reg = Path(td)
-        for s in fl.SOURCES[:-1]:
-            (reg / ('%s.json' % s)).write_text(json.dumps(dict(source=s, registration={})))
-        bad = fl.SOURCES[-1]
-        (reg / ('%s.FAILED.json' % bad)).write_text(json.dumps(dict(
-            source=bad, construction_ok=False, leak_positive_control_ok=True, registration={},
-            construction={'a3s_j2/0': dict(ok=False, no_truth_leak=False)})))
-        recs, failed, missing = sf.load_registered(reg)
-        inv = sf.invalid_summary(failed, recs)
-        (reg / ('%s.json' % fl.SOURCES[0])).unlink()
-        _, _, missing2 = sf.load_registered(reg)
-    invalid_path = dict(failed=sorted(failed), missing=missing, part_i=inv['part_i_mode_aware_fill']['outcome'],
-                        part_ii=inv['part_ii_stage1']['outcome'], failing=inv['failed_sources'][bad]['failing'],
-                        missing_after_unlink=missing2)
-    invalid_ok = (sorted(failed) == [bad] and not missing and inv['valid'] is False
-                  and invalid_path['part_i'] == invalid_path['part_ii'] == 'INVALID'
-                  and invalid_path['failing'] == ['a3s_j2/0'] and missing2 == [fl.SOURCES[0]])
+    readings = {r['reading'] for r in res if r['rule'] == 'fill' and r['got'] == 'NO_SHIP_MUSIC'}
+    readings_ok = readings == {'small gain, below threshold', 'no gain'}
     return dict(cases=res, all_branches_reached=cover, consequences_defined=every_outcome_has_consequence,
-                invalid_failed_source_path=invalid_path, invalid_failed_source_path_ok=bool(invalid_ok),
-                ok=bool(ok and cover and every_outcome_has_consequence and invalid_ok))
+                no_ship_music_readings=sorted(readings), no_ship_music_readings_ok=readings_ok,
+                ok=bool(ok and cover and every_outcome_has_consequence and readings_ok))
+
+
+def synth_records():
+    """Fully synthetic registered records for all nine sources (every plan row) and a synthetic A1 receipt that
+    they reproduce exactly.  Calibration: linear on A1's grid, flatter at the dense points 60-70 (so the dense grid
+    moves music equivalent erasure).  Music: r1_donor lsd_lo 6.6 (A1 grid 56.0, dense 70.0), r1_mode 6.4 (54.0,
+    65.0): Dm 2.0 -> NO_SHIP_MUSIC on A1's grid, 5.0 -> SHIP on the dense grid.  Speech: r1_mode eSTOI 0.485;
+    Stage 1 classes below 0.60 except j0to4 -> DROP_J0TO4_ONLY."""
+    lsd_cal = {0: 1.0, 2: 1.2, 5: 1.5, 10: 2.0, 25: 3.5, 50: 6.0, 60: 6.2, 65: 6.4, 70: 6.6, 75: 8.5}
+    st_estoi = dict(fill0=0.40, ina_b1=0.41, j2hi=0.45, j2hi_inab1=0.46, j0hi_j2hi=0.50, j2=0.48, j0j2=0.55,
+                    j0to4=0.65, acelp_exact=0.77)
+    recs = []
+    for src in fl.SOURCES:
+        speech = src.startswith(fl.SPEECH)
+        rows = []
+        for s, d in fl.plan(src):
+            if s.startswith('erasure_'):
+                q = int(s.split('_')[1])
+                m = dict(esr_db=-40 + 0.5 * q, segsnr=30 - 0.3 * q, over_p95=1.0, over_max=2.0, lsd_lo=lsd_cal[q],
+                         lsd_hi=2 + q / 10)
+                if speech:
+                    m.update(estoi=0.95 - 0.008 * q, estoi_6s_median=0.95 - 0.008 * q)
+            else:
+                lo = dict(r1_donor=6.6, r1_mode=6.4, conceal=6.3, r1_exact=6.0).get(s, 6.4)
+                m = dict(esr_db=-10.0, segsnr=5.0, over_p95=1.0, over_max=2.0, lsd_lo=lo, lsd_hi=8.0)
+                if speech:
+                    e = dict(r1_donor=0.49, r1_mode=0.485, conceal=0.32, r1_exact=0.60).get(s)
+                    if e is None:
+                        c = s.split('_', 1)[1]
+                        e = st_estoi[c] - (0.01 if s.startswith('a3sr_') else 0.0)
+                    m.update(estoi=e, estoi_6s_median=e)
+            rows.append(dict(source=src, strategy=s, draw=d, seconds=0.0, identical_to_ref=(s == 'erasure_0'), **m))
+        recs.append(dict(source=src, rows=rows, construction_ok=True, leak_positive_control_ok=True,
+                         registration=dict(manifest_sha256='m', protocol_sha256='p', git_head='h'),
+                         describe=dict(census={'role1': dict(acelp=10, ina=2, mdct=100, unknown=0)},
+                                       role1_acelp_with_mdct_donor=1)))
+    a1_rows, _ = sf.with_eq([r for rec in recs for r in rec['rows']], fl.ERASURE)
+    receipt = dict(rows=[r for r in a1_rows if r['strategy'] in fl.A1_STRATEGIES or r['strategy'].startswith('erasure_')])
+    return recs, receipt
+
+
+def check_summarize_synthetic():
+    """summarize() end to end on synthetic records: a valid baseline (with the dense-grid flag), a C1 failure and a
+    C4 failure (both must relabel both outcomes INVALID)."""
+    import copy as _copy
+    sp, mu = list(fl.SPEECH_SOURCES), list(fl.MUSIC_SOURCES)
+    recs, receipt = synth_records()
+    out = {}
+    base = sf.summarize(_copy.deepcopy(recs), 'REGISTERED', sp, mu, a1_receipt=receipt)
+    f, st = base['part_i_mode_aware_fill'], base['part_ii_stage1']
+    out['baseline'] = dict(valid=base['valid'], part_i=f['outcome'], Dm=f['Dm'], reading=f.get('Dm_reading'),
+                           dense=base['part_i_dense_calibration_sensitivity'], flags=f['flags'],
+                           part_ii=st['outcome'], c1=base['controls']['C1_a1_reproduction']['max_abs_deviation'],
+                           acelp_filled=f['music_role1_acelp_frames_filled'])
+    base_ok = (base['valid'] and f['outcome'] == 'NO_SHIP_MUSIC' and abs(f['Dm'] - 2.0) < 1e-9
+               and base['part_i_dense_calibration_sensitivity']['outcome'] == 'SHIP'
+               and any(x.startswith('the dense calibration grid gives a different outcome') for x in f['flags'])
+               and st['outcome'] == 'DROP_J0TO4_ONLY' and base['controls']['C1_a1_reproduction']['ok']
+               and base['controls']['C4_zero_change']['ok']
+               and set(f['music_role1_acelp_frames_filled'].values()) == {12})
+    r1 = _copy.deepcopy(recs)                          # C1: one A1 row of one source perturbed by 1e-5
+    next(r for r in r1[0]['rows'] if r['strategy'] == 'r1_donor')['lsd_lo'] += 1e-5
+    s1 = sf.summarize(r1, 'REGISTERED', sp, mu, a1_receipt=receipt)
+    out['c1_failure'] = dict(valid=s1['valid'], c1_ok=s1['controls']['C1_a1_reproduction']['ok'],
+                             part_i=s1['part_i_mode_aware_fill']['outcome'], part_ii=s1['part_ii_stage1']['outcome'],
+                             part_i_if_valid=s1['part_i_mode_aware_fill'].get('outcome_if_valid'))
+    r4 = _copy.deepcopy(recs)                          # C4: one erasure_0 decode not identical to the clean decode
+    next(r for r in r4[-1]['rows'] if r['strategy'] == 'erasure_0')['identical_to_ref'] = False
+    s4 = sf.summarize(r4, 'REGISTERED', sp, mu, a1_receipt=receipt)
+    out['c4_failure'] = dict(valid=s4['valid'], c4_ok=s4['controls']['C4_zero_change']['ok'],
+                             part_i=s4['part_i_mode_aware_fill']['outcome'], part_ii=s4['part_ii_stage1']['outcome'])
+    out['ok'] = bool(base_ok and
+                     out['c1_failure']['valid'] is False and out['c1_failure']['c1_ok'] is False and
+                     out['c1_failure']['part_i'] == out['c1_failure']['part_ii'] == 'INVALID' and
+                     out['c1_failure']['part_i_if_valid'] == 'NO_SHIP_MUSIC' and
+                     out['c4_failure']['valid'] is False and out['c4_failure']['c4_ok'] is False and
+                     out['c4_failure']['part_i'] == out['c4_failure']['part_ii'] == 'INVALID')
+    out['baseline_ok'] = bool(base_ok)
+    return out
+
+
+def check_incomplete_rule():
+    """The incomplete-run rule of protocol section 5, on run_fill.one_source with a temporary registered folder and
+    dummy stand-in stream files (fill_lib's stream folder and hash table are patched for the test and restored; no
+    eval stream is opened).  Also the INVALID summary from FAILED records and the run-log digest."""
+    import tempfile
+    import preflight
+    import run_fill
+    name = fl.SOURCES[0]
+    reg = dict(manifest_sha256='m', protocol_sha256='p', git_head='h')
+    saved_dir, saved_sha = fl.STREAMS_EVAL, dict(fl.SOURCE_SHA256)
+    out = {}
+    with tempfile.TemporaryDirectory(dir=fl.STUDY / 'results') as td:
+        td = Path(td)
+        streams = td / 'streams'
+        streams.mkdir()
+        try:
+            fl.STREAMS_EVAL = streams
+            # (1) three attempts already logged (e.g. killed by container restarts): FAILED 'incomplete', nothing read
+            d1 = td / 'r1'
+            d1.mkdir()
+            for k in (1, 2, 3):
+                run_fill.log_event(d1, 'attempt', source=name, attempt=k)
+            st1 = run_fill.one_source((name, reg, None, str(d1)))
+            f1 = json.loads((d1 / ('%s.FAILED.json' % name)).read_text())
+            out['three_attempts'] = dict(status=st1[1], failure_reason=f1['failure_reason'], detail=f1['detail'])
+            # (2) stream hash mismatch (a dummy file): FAILED 'sha256_mismatch' at once
+            dummy = streams / ('%s.npz' % name)
+            dummy.write_bytes(b'not a stream')
+            d2 = td / 'r2'
+            d2.mkdir()
+            st2 = run_fill.one_source((name, reg, None, str(d2)))
+            f2 = json.loads((d2 / ('%s.FAILED.json' % name)).read_text())
+            out['hash_mismatch'] = dict(status=st2[1], failure_reason=f2['failure_reason'])
+            # (3) an error (the dummy's hash registered, so loading it raises): attempts 1 and 2 log the traceback and
+            #     write no FAILED; attempt 3 writes FAILED 'error' with all three tracebacks; a 4th call reports it
+            fl.SOURCE_SHA256[name] = preflight.sha256(dummy)
+            d3 = td / 'r3'
+            d3.mkdir()
+            st3 = []
+            for _ in range(3):
+                st3.append(run_fill.one_source((name, reg, None, str(d3)))[1])
+                st3.append((d3 / ('%s.FAILED.json' % name)).exists())
+            st3.append(run_fill.one_source((name, reg, None, str(d3)))[1])
+            f3 = json.loads((d3 / ('%s.FAILED.json' % name)).read_text())
+            with open(d3 / 'run_log.jsonl', 'a') as fh:
+                fh.write('{"event": "attempt", "sou')          # a line cut by a kill
+            dig = sf.run_log_digest(d3)
+            out['error_path'] = dict(statuses=st3, failure_reason=f3['failure_reason'], errors=len(f3['errors']),
+                                     digest=dig)
+            # (4) the INVALID summary: the other eight sources have (dummy) results
+            for s in fl.SOURCES[1:]:
+                (d1 / ('%s.json' % s)).write_text(json.dumps(dict(source=s, registration={})))
+            recs, failed, missing = sf.load_registered(d1)
+            inv = sf.invalid_summary(failed, recs)
+            out['invalid_summary'] = dict(failed=sorted(failed), missing=missing,
+                                          part_i=inv['part_i_mode_aware_fill']['outcome'],
+                                          part_ii=inv['part_ii_stage1']['outcome'],
+                                          reason=inv['failed_sources'][name]['failure_reason'])
+            (d1 / ('%s.json' % fl.SOURCES[1])).unlink()
+            out['missing_after_unlink'] = sf.load_registered(d1)[2]
+        finally:
+            fl.STREAMS_EVAL = saved_dir
+            fl.SOURCE_SHA256.clear()
+            fl.SOURCE_SHA256.update(saved_sha)
+    out['restored'] = fl.STREAMS_EVAL == saved_dir and fl.SOURCE_SHA256 == saved_sha
+    e = out['error_path']
+    out['ok'] = bool(
+        out['three_attempts']['failure_reason'] == 'incomplete' and
+        out['hash_mismatch']['failure_reason'] == 'sha256_mismatch' and
+        e['statuses'][0].startswith('error on attempt 1 of 3') and e['statuses'][1] is False and
+        e['statuses'][2].startswith('error on attempt 2 of 3') and e['statuses'][3] is False and
+        e['statuses'][4].startswith('FAILED (error)') and e['statuses'][5] is True and
+        e['statuses'][6].startswith('failed earlier') and e['failure_reason'] == 'error' and e['errors'] == 3 and
+        e['digest']['attempts_per_source'] == {name: 3} and e['digest']['errors_per_source'] == {name: [1, 2, 3]} and
+        e['digest']['unreadable_lines'] == 1 and
+        out['invalid_summary']['failed'] == [name] and not out['invalid_summary']['missing'] and
+        out['invalid_summary']['part_i'] == out['invalid_summary']['part_ii'] == 'INVALID' and
+        out['invalid_summary']['reason'] == 'incomplete' and out['missing_after_unlink'] == [fl.SOURCES[1]] and
+        out['restored'])
+    return out
 
 
 def check_refusals():
-    """The registered gate must refuse before the freeze.  The gate is called in-process and no run is ever started
-    from here, so this check is safe to repeat after the freeze (where it reports refused: false).  The registered
-    summarizer is run as a subprocess; with no registered files it must refuse, and it can write nothing because
-    its --out points into a directory that does not exist."""
+    """The registered gates must refuse before the freeze.  The gates are called in-process and no run is ever
+    started from here, so this check is safe to repeat after the freeze (where the freeze gates report refused:
+    false).  The registered summarizer is run as a subprocess; it must refuse, and it can write nothing because its
+    --out points into a directory that does not exist."""
     import os
+    import tempfile
+    import preflight
     import run_fill
     out = {}
     try:
@@ -268,13 +452,53 @@ def check_refusals():
                        cwd=str(fl.ROOT), timeout=300)
     msg = (p.stderr or p.stdout).strip().splitlines()[-1:] or ['']
     out['summarize_registered'] = dict(returncode=p.returncode, message=msg[0][:400], refused=p.returncode != 0)
-    # The registered summarizer's provenance check refuses on its own, before the freeze, even given records.
-    import summarize_fill
+    # The registered summarizer's gate (run_fill.registered_gate: manifest, every pinned tracked file, strict
+    # preflight) refuses on its own, before the freeze, even given records.
     try:
-        summarize_fill.registered_provenance([dict(registration=dict(protocol_sha256='x', manifest_sha256='y'))])
+        sf.registered_provenance([dict(registration=dict(protocol_sha256='x', manifest_sha256='y'))])
         out['summarize_provenance_gate'] = dict(refused=False, message='provenance gate passed')
     except SystemExit as e:
         out['summarize_provenance_gate'] = dict(refused=True, message=str(e.code)[:400])
+    # E1 gate on synthetic process lists, and live.
+    fake = [dict(pid=999999, cmdline='python3 examples/dec01/a3t-v2-e1/scripts/e1_adapter.py --arm dev')]
+    e1 = {}
+    for label, allow, workers, procs, want_refuse in (
+            ('e1_running', False, 1, fake, True), ('cannot_check', False, 1, None, True),
+            ('allow_two_workers', True, 2, fake, True), ('allow_one_worker', True, 1, fake, False),
+            ('no_e1', False, 1, [], False), ('no_e1_two_workers', False, 2, [], False)):
+        try:
+            rec = run_fill.e1_gate(allow, workers, procs)
+            e1[label] = dict(refused=False, departure=rec['departure'], ok=not want_refuse)
+        except SystemExit as x:
+            e1[label] = dict(refused=True, message=str(x.code)[:300], ok=want_refuse)
+    e1['departure_recorded_with_allow'] = e1['allow_one_worker'].get('departure') is True and \
+        e1['no_e1'].get('departure') is False
+    live = run_fill.e1_processes()
+    try:
+        run_fill.e1_gate(False, 1, live)
+        live_refused = False
+    except SystemExit:
+        live_refused = True
+    e1['live'] = dict(e1_processes=live, refused=live_refused, consistent=live_refused == bool(live or live is None))
+    out['e1_gate'] = dict(cases=e1, refused=all(v['ok'] for k, v in e1.items() if isinstance(v, dict) and 'ok' in v)
+                          and e1['departure_recorded_with_allow'] and e1['live']['consistent'])
+    # preflight --write refuses an existing manifest (tested on a temporary stand-in; the real path is restored)
+    saved = preflight.MANIFEST
+    with tempfile.TemporaryDirectory(dir=fl.STUDY / 'results') as td:
+        stand_in = Path(td) / 'MANIFEST.sha256'
+        stand_in.write_text('existing\n')
+        try:
+            preflight.MANIFEST = stand_in
+            preflight.write(force=False)
+            w = dict(refused=False)
+        except SystemExit as x:
+            w = dict(refused=True, message=str(x.code)[:300])
+        finally:
+            preflight.MANIFEST = saved
+        w['stand_in_unchanged'] = stand_in.read_text() == 'existing\n'
+    w['refused'] = w['refused'] and w['stand_in_unchanged']
+    out['preflight_write_existing'] = w
+    out['manifest_absent'] = not preflight.MANIFEST.exists()
     out['registered_dir_absent'] = not (fl.STUDY / 'results/registered').exists()
     out['ok'] = all(v['refused'] for k, v in out.items() if isinstance(v, dict)) and out['registered_dir_absent']
     return out
@@ -311,11 +535,16 @@ def main():
     if a.what == 'static':
         import preflight
         res = dict(copies=check_copies(), construction_prior=check_construction_prior(), mutations=check_mutations(),
-                   decisions=check_decisions(), refusals=check_refusals(), preflight=preflight.check(strict=False))
-        res['ok'] = all(res[k]['ok'] for k in ('copies', 'construction_prior', 'mutations', 'decisions', 'refusals'))
+                   decisions=check_decisions(), summarize_synthetic=check_summarize_synthetic(),
+                   incomplete_rule=check_incomplete_rule(), refusals=check_refusals(),
+                   preflight=preflight.check(strict=False))
+        res['ok'] = all(res[k]['ok'] for k in ('copies', 'construction_prior', 'mutations', 'decisions',
+                                               'summarize_synthetic', 'incomplete_rule', 'refusals'))
     else:
         res = a1repro(a.files)
-    dest.write_text(json.dumps(res, indent=1, default=lambda o: o.tolist() if hasattr(o, 'tolist') else str(o)))
+    tmp = dest.with_suffix(dest.suffix + '.partial')
+    tmp.write_text(json.dumps(res, indent=1, default=lambda o: o.tolist() if hasattr(o, 'tolist') else str(o)))
+    os.replace(tmp, dest)
     print(json.dumps({k: (v['ok'] if isinstance(v, dict) and 'ok' in v else v) for k, v in res.items()}, indent=1))
 
 

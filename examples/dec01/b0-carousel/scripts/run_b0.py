@@ -1,40 +1,51 @@
 """B0 driver: frozen carousel tool v1 on DEV (reproduction arm R, planted-edit arm E, oracle-split arm S).
 
-Registered run (refused unless protocol.md and MANIFEST.sha256 are committed and unmodified and every pinned hash
-matches; one process; about 1 h):
-    PYTHONDONTWRITEBYTECODE=1 python3 examples/dec01/b0-carousel/scripts/run_b0.py --registered
+Registered run.  B0 is scheduled after E1 finishes (protocol section 10): the driver refuses to start while an
+e1_adapter.py process is running (`pgrep -f e1_adapter`) unless --allow-beside-e1 is given; that flag is recorded in
+results/b0_run.json and listed by the summarizer as a departure that needs the owner's explicit OK.  The run is
+refused unless protocol.md and MANIFEST.sha256 are committed and unmodified and every pinned hash matches.  One
+process, one tool subprocess at a time, about 40-75 min:
+    PYTHONDONTWRITEBYTECODE=1 nice -n 10 python3 examples/dec01/b0-carousel/scripts/run_b0.py --registered
+After an interruption (container restart, environment halt) resume it with (protocol section 3.5)
+    PYTHONDONTWRITEBYTECODE=1 nice -n 10 python3 examples/dec01/b0-carousel/scripts/run_b0.py --registered --resume
 then
     python3 examples/dec01/b0-carousel/scripts/summarize_b0.py
 Plan only (reads scripts, git and split.json; no capture, key or corpus file):
     python3 examples/dec01/b0-carousel/scripts/run_b0.py --plan
 
 Order of a registered run (each step refuses on failure before the next reads anything; protocol.md section 3):
+  0. no e1_adapter.py process (or --allow-beside-e1, recorded).
   1. preflight: protocol.md and MANIFEST.sha256 committed and unmodified; every manifest entry matches
      (scripts/preflight.py); the four frozen scripts equal their commits' blobs (996bbe4 for the tool and its two
-     imports, 9ad95df for salvage); split.json has its registered sha256; no earlier results or work folder.
+     imports, 9ad95df for salvage); split.json has its registered sha256; no earlier results or work folder (a resume
+     instead needs them, an unchanged plan and an unchanged manifest).
   2. inputs, checked before they are parsed: each DEV dump's name, size and sha256 against split.json and b0lib;
      the key files' registration (path, sha256, content hash) against split.json; each corpus file tracked,
-     unmodified and equal to its pinned git blob (then its sha256 and 'tag' are recorded); the suspect-key receipt
-     against its pinned sha256.
+     unmodified and equal to its pinned git blob (then its sha256 and 'tag' are recorded; the tag is descriptive);
+     the suspect-key receipt against its pinned sha256.
   3. salvage each DEV capture with scripts/salvage_msc_packets.py (explicit file names, --transport-only
      --save-packets, as build_mask_benchmark.py did); the benchmark group set must have split.json's size.
   4. labels: each key file's sha256 (before np.load), its counters against the sealed TEST window (before its key
-     bytes are read), its content hash; candidates and labels must equal split.json's.
-  5. arm R: per capture, the tool seedless with the I1 corpus (the other capture's items file) at PYTHONHASHSEED 0
-     and 1, and with the I2 corpus (both DEV items files, i.e. the default corpus listed explicitly) at 0.
-  6. arm E: per capture, the labelled-only null, then for every fraction, op and k the edited capture and its
-     matched null, each through the tool with the I1 corpus.  Arm S (descriptive): at f = 0.5, the part before
-     the edit point once, and the part from the edit point of every edited capture and of its matched null.
-The tool is always run as a subprocess of the frozen file with only --data-units, --phrase-corpus (explicit files),
---holdout 0.5 and --out; never --allow-sealed-input or --seeds.  Every tool run has a 600 s timeout.
-Writes results/b0_plan.json, results/b0_records.jsonl, results/b0_run.json, results/runs/<id>/ (the tool's
-keys.npz and report.json) and results/logs/; bulky intermediates go to work/run/ (gitignored).
+     bytes are read: a hit is the HALT_SEALED_WINDOW outcome, recorded, and B0 stops), its content hash; candidates
+     and labels must equal split.json's.
+  5. edit setup for both captures: P0, the edit points and the mechanical prediction of every cell (b0lib.
+     predict_cell), written to results/b0_run.json before any tool run.
+  6. the planned runs in plan order: arm R for both captures (I1 corpus at PYTHONHASHSEED 0 and 1, I2 at 0); then per
+     capture the labelled-only null, the split-arm pre part, and per (f, op, k) the edited capture, its matched null
+     and (at f = 0.5) their parts from the edit point.
+A failed tool run (non-zero exit, timeout, no report) is retried once at once; failing twice it is recorded as failed
+reproducibly and the driver goes on.  MAX_FAILED_STREAK consecutive such runs, or too little free disk, halt the run
+(resumable).  The tool is always run as a subprocess of the frozen file with only --data-units, --phrase-corpus
+(explicit files), --holdout 0.5 and --out; never --allow-sealed-input or --seeds.  Every tool run has a 600 s timeout.
+Writes results/b0_plan.json, results/b0_records.jsonl, results/b0_run.json, results/runs/<id>/ (the tool's keys.npz
+and report.json), results/logs/ and results/resume/<n>/; bulky intermediates go to work/run/ (gitignored).
 """
 import argparse
 import datetime as dt
 import json
 import os
 import platform
+import shutil
 import subprocess
 import sys
 import time
@@ -51,6 +62,7 @@ import preflight  # noqa: E402
 
 PROTOCOL = 'examples/dec01/b0-carousel/protocol.md'
 MANIFEST = 'examples/dec01/b0-carousel/MANIFEST.sha256'
+E1_PATTERN = 'e1_adapter'
 
 
 def now():
@@ -62,6 +74,42 @@ def tool_module(root):
     sys.path.insert(0, str(Path(root)/'scripts'))
     import recover_carousel_keys as R
     return R
+
+
+# ----------------------------------------------------------------------------------------------- E1 guard
+
+def e1_processes():
+    """PIDs of processes whose command line contains 'e1_adapter' (`pgrep -f e1_adapter`; /proc if pgrep is
+    unavailable).  This process is never counted."""
+    me = os.getpid()
+    try:
+        r = subprocess.run(['pgrep', '-f', E1_PATTERN], capture_output=True, text=True, timeout=30)
+        if r.returncode in (0, 1):
+            return sorted(int(x) for x in r.stdout.split() if x.isdigit() and int(x) != me)
+    except (OSError, subprocess.SubprocessError):
+        pass
+    pids = []
+    for d in Path('/proc').iterdir():
+        if not d.name.isdigit() or int(d.name) == me:
+            continue
+        try:
+            cmd = (d/'cmdline').read_bytes()
+        except OSError:
+            continue
+        if E1_PATTERN.encode() in cmd:
+            pids.append(int(d.name))
+    return sorted(pids)
+
+
+def check_e1(allow):
+    """Refuse while E1 runs, unless --allow-beside-e1 (a departure needing the owner's OK).  Returns the record."""
+    pids = e1_processes()
+    if pids and not allow:
+        sys.exit(f'refusing the registered run: an e1_adapter.py process is running (pids {pids}). B0 is scheduled '
+                 'after E1 finishes (protocol section 10); --allow-beside-e1 overrides this only with the owner\'s '
+                 'explicit OK, and it is recorded and listed as a departure.')
+    return dict(checked=now(), method=f'pgrep -f {E1_PATTERN}', e1_pids=pids, allow_beside_e1=bool(allow),
+                ran_beside_e1=bool(pids))
 
 
 # ----------------------------------------------------------------------------------------------- configuration
@@ -101,30 +149,33 @@ def cell_id(kind, short, op, k, f):
 
 
 def plan(cfg):
+    """The planned runs in execution order (protocol section 3.1): arm R for every capture; then per capture the
+    labelled-only null, the split-arm pre part, and per (f, op, k) the edited capture, its matched null and, at the
+    split fraction, their parts from the edit point."""
     runs = []
     sf = cfg.get('split_fraction')
+    split = sf is not None and sf in cfg['fractions']
     for c in cfg['captures']:
         s = c['short']
         runs += [dict(run_id=f'R1-{s}', arm='R1', capture=c['id'], short=s, interpretation='I1', hashseed=0),
                  dict(run_id=f'R1b-{s}', arm='R1b', capture=c['id'], short=s, interpretation='I1', hashseed=1),
-                 dict(run_id=f'R2-{s}', arm='R2', capture=c['id'], short=s, interpretation='I2', hashseed=0),
-                 dict(run_id=f'N-{s}', arm='null', capture=c['id'], short=s, interpretation='I1', hashseed=0)]
+                 dict(run_id=f'R2-{s}', arm='R2', capture=c['id'], short=s, interpretation='I2', hashseed=0)]
+    for c in cfg['captures']:
+        s = c['short']
+        runs.append(dict(run_id=f'N-{s}', arm='null', capture=c['id'], short=s, interpretation='I1', hashseed=0))
+        if split:
+            runs.append(dict(run_id=f'S-pre-{s}-{B.frac_tag(sf)}', arm='split_pre', capture=c['id'], short=s,
+                             interpretation='I1', hashseed=0, f=sf))
         for f in cfg['fractions']:
             for op in cfg['ops']:
                 for k in cfg['ks']:
-                    for kind, arm in (('E', 'edit'), ('M', 'mnull')):
+                    kinds = [('E', 'edit'), ('M', 'mnull')]
+                    if split and f == sf:
+                        kinds += [('SE', 'split_edit'), ('SM', 'split_mnull')]
+                    for kind, arm in kinds:
                         runs.append(dict(run_id=cell_id(kind, s, op, k, f), arm=arm, capture=c['id'], short=s,
                                          interpretation='I1', hashseed=0, op=op, k=k, f=f,
                                          cell=cell_id('C', s, op, k, f)))
-        if sf is not None and sf in cfg['fractions']:
-            runs.append(dict(run_id=f'S-pre-{s}-{B.frac_tag(sf)}', arm='split_pre', capture=c['id'], short=s,
-                             interpretation='I1', hashseed=0, f=sf))
-            for op in cfg['ops']:
-                for k in cfg['ks']:
-                    for kind, arm in (('SE', 'split_edit'), ('SM', 'split_mnull')):
-                        runs.append(dict(run_id=cell_id(kind, s, op, k, sf), arm=arm, capture=c['id'], short=s,
-                                         interpretation='I1', hashseed=0, op=op, k=k, f=sf,
-                                         cell=cell_id('C', s, op, k, sf)))
     return runs
 
 
@@ -206,10 +257,10 @@ def check_static_inputs(cfg, R):
         ok, row = B.check_corpus_blob(p, blob, root=cfg['corpus_root'])
         if not ok:
             sys.exit(f'{p}: not the pinned committed file: {json.dumps(row)}')
-        tag = json.loads(path.read_text(encoding='utf-8')).get('tag')
-        if tag != cfg['corpus_tag'][p]:
-            sys.exit(f'{p}: tag {tag!r} != {cfg["corpus_tag"][p]!r}')
-        rows.append(dict(row, sha256=B.sha256_file(path), tag=tag))
+        data = json.loads(path.read_text(encoding='utf-8'))
+        tag = data.get('tag') if isinstance(data, dict) else None
+        want = cfg['corpus_tag'].get(p)
+        rows.append(dict(row, sha256=B.sha256_file(path), tag=tag, tag_from_name=want, tag_matches_name=tag == want))
     p, h = cfg['suspect_receipt']
     sha = B.sha256_file(path_of(cfg, p))
     if sha != h:
@@ -218,29 +269,99 @@ def check_static_inputs(cfg, R):
     return rows
 
 
-# ----------------------------------------------------------------------------------------------- steps
+# ----------------------------------------------------------------------------------------------- files
 
-def salvage(cfg, cap, receipt):
-    out = Path(cfg['work'])/'salvage'/cap['short']
+def to_json(o):
+    if isinstance(o, np.integer):
+        return int(o)
+    if isinstance(o, np.floating):
+        return float(o)
+    if isinstance(o, np.ndarray):
+        return o.tolist()
+    if isinstance(o, (set, frozenset)):
+        return sorted(o)
+    if isinstance(o, Path):
+        return str(o)
+    return str(o)
+
+
+def normal(o):
+    """o as it reads back from JSON (for comparisons with a stored receipt)."""
+    return json.loads(json.dumps(o, ensure_ascii=False, default=to_json))
+
+
+def write_json(path, obj):
+    """Write whole or not at all (a container restart never leaves a half-written receipt)."""
+    path = Path(path)
+    tmp = path.with_name(path.name + '.tmp')
+    tmp.write_text(json.dumps(obj, indent=1, ensure_ascii=False, default=to_json), encoding='utf-8')
+    os.replace(tmp, path)
+
+
+def append(cfg, rec):
+    with open(Path(cfg['results'])/'b0_records.jsonl', 'a', encoding='utf-8') as f:
+        f.write(json.dumps(rec, ensure_ascii=False, default=to_json) + '\n')
+        f.flush()
+        os.fsync(f.fileno())
+
+
+def input_info(cfg, path, extra):
+    return dict(path=shown(cfg, path), sha256=B.sha256_file(path), content_sha256=B.npz_content_sha256(path),
+                **extra)
+
+
+def log_line(rid, meta, rec, extra=''):
+    sc = rec.get('score') or {}
+    t = rec.get('tool') or {}
+    print(f'[{now()}] {rid}: rc={meta["returncode"]} {meta["seconds"]}s period={t.get("period")} '
+          f'confirmed={t.get("confirmed")} agree={sc.get("agree")}/{sc.get("in_truth")} wrong={sc.get("wrong")}'
+          f'{" FAILED twice (" + str(meta.get("failure_kind")) + ")" if meta.get("failed_reproducibly") else ""}'
+          f'{extra}', flush=True)
+
+
+# ----------------------------------------------------------------------------------------------- salvage
+
+def salvage(cfg, cap, receipt, resume=False):
+    """Step 3.  On a resume, salvage outputs whose array content equals the first start's are reused; otherwise
+    salvage reruns and must give the same array content (npz files carry write times, so contents are compared)."""
+    s = cap['short']
+    out = Path(cfg['work'])/'salvage'/s
+    du, pk = out/'data_units.npz', out/'packets.npz'
+    if resume:
+        want = receipt['salvage'][s]
+        if (du.exists() and pk.exists() and B.npz_content_sha256(du) == want['data_units']['content_sha256']
+                and B.npz_content_sha256(pk) == want['packets']['content_sha256']):
+            return du, pk
+        if out.exists():
+            shutil.rmtree(out)
     argv = [sys.executable, str(path_of(cfg, B.SALVAGE))]
     argv += [str(path_of(cfg, p)) for p, _, _ in cap['dumps']] + ['--out', str(out)] + list(B.SALVAGE_FLAGS)
     r = subprocess.run(argv, cwd=cfg['root'], capture_output=True, text=True, timeout=B.TOOL_TIMEOUT_S,
                        env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1'))
     if r.returncode:
         sys.exit(f'salvage of {cap["id"]} failed:\n{r.stderr[-2000:]}')
+    row = dict(data_units=dict(path=shown(cfg, du), sha256=B.sha256_file(du), content_sha256=B.npz_content_sha256(du)),
+               packets=dict(path=shown(cfg, pk), sha256=B.sha256_file(pk), content_sha256=B.npz_content_sha256(pk)))
+    if resume:
+        want = receipt['salvage'][s]
+        if (row['data_units']['content_sha256'], row['packets']['content_sha256']) != (
+                want['data_units']['content_sha256'], want['packets']['content_sha256']):
+            sys.exit(f'resume refused: salvage of {cap["id"]} gives other content than at the first start')
+        want.setdefault('resalvaged', []).append(now())
+        return du, pk
     report = json.loads((out/'report.json').read_text(encoding='utf-8'))
-    du = out/'data_units.npz'
-    receipt['salvage'][cap['short']] = dict(argv=[shown(cfg, a) if os.sep in a else a for a in argv[1:]],
-                                            report={k: v for k, v in report.items()
-                                                    if k not in ('missing_baseline_groups', 'conflicting_data_units')},
-                                            missing_baseline_groups=len(report.get('missing_baseline_groups', [])),
-                                            conflicting_data_units=len(report.get('conflicting_data_units', [])),
-                                            data_units=dict(path=shown(cfg, du), sha256=B.sha256_file(du)))
-    return du, out/'packets.npz'
+    receipt['salvage'][s] = dict(argv=[shown(cfg, a) if os.sep in a else a for a in argv[1:]],
+                                 report={k: v for k, v in report.items()
+                                         if k not in ('missing_baseline_groups', 'conflicting_data_units')},
+                                 missing_baseline_groups=len(report.get('missing_baseline_groups', [])),
+                                 conflicting_data_units=len(report.get('conflicting_data_units', [])), **row)
+    return du, pk
 
 
-def run_tool(cfg, R, run_id, data_units, corpus, hashseed):
-    out = Path(cfg['results'])/'runs'/run_id
+# ----------------------------------------------------------------------------------------------- tool runs
+
+def run_tool(cfg, R, run_id, data_units, corpus, hashseed, out_root=None, log_root=None, attempt=1):
+    out = Path(out_root or Path(cfg['results'])/'runs')/run_id
     if out.exists():
         sys.exit(f'{out} exists; a registered run never overwrites')
     argv = [sys.executable, str(path_of(cfg, B.TOOL)), '--data-units', str(data_units), '--phrase-corpus']
@@ -261,65 +382,278 @@ def run_tool(cfg, R, run_id, data_units, corpus, hashseed):
         dec = (lambda b: b.decode('utf-8', 'replace') if isinstance(b, bytes) else (b or ''))
         rc, so, se = 'timeout', dec(x.stdout), dec(x.stderr)
     secs = round(time.time() - t0, 2)
-    logs = Path(cfg['results'])/'logs'
+    logs = Path(log_root or Path(cfg['results'])/'logs')
     logs.mkdir(parents=True, exist_ok=True)
-    (logs/f'{run_id}.stdout.txt').write_text(so, encoding='utf-8')
-    (logs/f'{run_id}.stderr.txt').write_text(se, encoding='utf-8')
+    suffix = '' if attempt == 1 else f'.attempt{attempt}'
+    (logs/f'{run_id}{suffix}.stdout.txt').write_text(so, encoding='utf-8')
+    (logs/f'{run_id}{suffix}.stderr.txt').write_text(se, encoding='utf-8')
     report = None
-    if rc == 0 and (out/'report.json').exists():
+    if rc == 0 and (out/'report.json').exists() and (out/'keys.npz').exists():
         report = json.loads((out/'report.json').read_text(encoding='utf-8'))
     meta = dict(argv=[shown(cfg, a) if os.sep in a else a for a in argv[1:]], hashseed=hashseed, returncode=rc,
-                seconds=secs, out=shown(cfg, out))
+                seconds=secs, out=shown(cfg, out), attempt=attempt, stderr_tail=se[-600:] if report is None else '')
     return meta, report, out
 
 
-def to_json(o):
-    if isinstance(o, np.integer):
-        return int(o)
-    if isinstance(o, np.floating):
-        return float(o)
-    if isinstance(o, np.ndarray):
-        return o.tolist()
-    if isinstance(o, (set, frozenset)):
-        return sorted(o)
-    if isinstance(o, Path):
-        return str(o)
-    return str(o)
+def failure_kind(rc, report):
+    if rc == 'timeout':
+        return 'timeout'
+    if isinstance(rc, int) and rc < 0:
+        return 'signal'
+    if rc != 0:
+        return 'exit'
+    return 'no_report' if report is None else None
 
 
-def append(cfg, rec):
-    with open(Path(cfg['results'])/'b0_records.jsonl', 'a', encoding='utf-8') as f:
-        f.write(json.dumps(rec, ensure_ascii=False, default=to_json) + '\n')
+def run_tool_retry(cfg, R, run_id, data_units, corpus, hashseed, out_root=None, log_root=None):
+    """A failed run is retried once at once (protocol section 3.4).  The failed attempt's folder is kept as
+    <id>.failed-<n>.  Failing twice: failed_reproducibly, with the kind of the last failure."""
+    attempts, kind = [], None
+    for attempt in range(1, B.TOOL_ATTEMPTS + 1):
+        meta, report, out = run_tool(cfg, R, run_id, data_units, corpus, hashseed, out_root, log_root, attempt)
+        kind = failure_kind(meta['returncode'], report)
+        attempts.append(dict(attempt=attempt, returncode=meta['returncode'], seconds=meta['seconds'], failure=kind,
+                             stderr_tail=meta['stderr_tail']))
+        if kind is None:
+            break
+        if out.exists():
+            n = 1
+            while (out.parent/f'{run_id}.failed-{n}').exists():
+                n += 1
+            shutil.move(str(out), str(out.parent/f'{run_id}.failed-{n}'))
+    meta.update(attempts=attempts, failed_reproducibly=kind is not None, failure_kind=kind)
+    return meta, (report if kind is None else None), out
 
 
-def input_info(cfg, path, extra):
-    return dict(path=shown(cfg, path), sha256=B.sha256_file(path), **extra)
+class Runner:
+    """Builds the input of a planned run, runs the tool and makes its record (protocol sections 3-4)."""
+
+    def __init__(self, cfg, R, units, labels, reference, candidates, held, suspects, setups, nulls):
+        self.cfg, self.R = cfg, R
+        self.units, self.labels, self.reference, self.candidates = units, labels, reference, candidates
+        self.held, self.suspects, self.setups, self.nulls = held, suspects, setups, nulls
+        self.caps = {c['short']: c for c in cfg['captures']}
+        self._cell = (None, None)
+
+    def cell(self, s, op, k, f):
+        key = (s, op, k, f)
+        if self._cell[0] != key:
+            setup = self.setups[s]
+            E = setup['edit_points'][B.frac_tag(f)]
+            P0 = setup['P0']
+            lab = self.nulls[s]['lab']
+            edited, mnull, eplain, counts = B.build_cell(self.units[s], lab, E, P0, op, k)
+            if set(edited) != set(mnull):
+                sys.exit('internal error: edited and matched null differ in present ticks')
+            pred = setup['predictions'][cell_id('C', s, op, k, f)]
+            if pred is not None and sorted(edited) != B.cell_ticks(self.units[s], set(lab), self.nulls[s]['plain'],
+                                                                    E, P0, op, k):
+                sys.exit('internal error: the cell differs from the ticks its prediction used')
+            check = B.construction_check(eplain, E, P0, op, k)
+            p_new = check['expected_post_period']
+            common = dict(P0=P0, E=E, planted_period=p_new, construction=check, counts=counts,
+                          post_passes=round((max(edited) - E + 1) / p_new, 3) if edited else None,
+                          pre_passes=round((E - min(edited)) / P0, 3) if edited else None,
+                          prediction=pred)
+            self._cell = (key, (edited, mnull, common))
+        return self._cell[1]
+
+    def prepare(self, p, edits):
+        """A job dict, or a not_built record."""
+        s, arm, rid = p['short'], p['arm'], p['run_id']
+        cap, lab = self.caps[s], self.nulls[s]['lab']
+        if arm in ('R1', 'R1b', 'R2'):
+            du = Path(self.cfg['work'])/'salvage'/s/'data_units.npz'
+            return dict(path=du, winfo=dict(ticks=len(self.units[s])), write=None,
+                        corpus=cap['corpus_i1'] if arm != 'R2' else cap['corpus_i2'], hashseed=p['hashseed'],
+                        truth=self.labels[s], E=None, subset=self.held[s]['L'], reproduction=True,
+                        common=dict(expected_overlap=self.cfg['expected_overlap'].get(s),
+                                    expected_holdout_groups=self.cfg['expected_holdout'].get(s)))
+        setup = self.setups[s]
+        P0 = setup['P0']
+        null_units = self.nulls[s]['units']
+        if arm == 'null':
+            return dict(path=edits/f'{rid}.npz', write=null_units, corpus=cap['corpus_i1'], hashseed=0,
+                        truth={c: lab[c] for c in {t // 3 for t in null_units}}, E=None, common=dict(P0=P0))
+        E = setup['edit_points'][B.frac_tag(p['f'])]
+        if arm == 'split_pre':
+            pre = B.split_at(null_units, E)[0] if E is not None else {}
+            if P0 is None or not pre:
+                return dict(not_built=dict(p, status='not_built', P0=P0, E=E, reason='no label-derived period'
+                                           if P0 is None else 'no ticks before the edit point'))
+            return dict(path=edits/f'{rid}.npz', write=pre, corpus=cap['corpus_i1'], hashseed=0,
+                        truth={c: lab[c] for c in {t // 3 for t in pre}}, E=None, common=dict(P0=P0, E=E))
+        op, k = p['op'], p['k']
+        if P0 is None or E is None or (op == 'del' and P0 - k < B.MIN_PERIOD_DISTANCE):
+            return dict(not_built=dict(p, status='not_built', P0=P0, E=E,
+                                       reason='no label-derived period' if P0 is None else 'P0 too short'))
+        edited, mnull, common = self.cell(s, op, k, p['f'])
+        cells = edited if arm in ('edit', 'split_edit') else mnull
+        if arm in ('edit', 'mnull'):
+            return dict(path=edits/f'{rid}.npz', write=cells, corpus=cap['corpus_i1'], hashseed=0,
+                        truth={c: lab[c] for c in {t // 3 for t in cells}}, E=E, common=common)
+        post = B.split_at(cells, E)[1]
+        return dict(path=edits/f'{rid}.npz', write=post, corpus=cap['corpus_i1'], hashseed=0,
+                    truth={c: lab[c] for c in {t // 3 for t in post}}, E=None, common=common)
+
+    def execute(self, p, job, out_root=None, log_root=None):
+        """Run one prepared job; returns its record (not yet appended)."""
+        if 'not_built' in job:
+            return job['not_built']
+        s, rid = p['short'], p['run_id']
+        winfo = B.write_units(job['path'], job['write']) if job.get('write') is not None else job['winfo']
+        meta, report, out = run_tool_retry(self.cfg, self.R, rid, job['path'], job['corpus'], job['hashseed'],
+                                           out_root, log_root)
+        rec = dict(p, corpus=list(job['corpus']), input=input_info(self.cfg, job['path'], winfo), run=meta,
+                   tool=B.tool_summary(report) if report else None, **job['common'])
+        if report:
+            rec['score'] = B.score_keys(out/'keys.npz', job['truth'], E=job['E'], suspect=self.suspects,
+                                        subset=job.get('subset'))
+            if job.get('reproduction'):
+                rec['outside'] = B.compare_outside(out/'keys.npz', job['truth'], self.reference[s])
+                rec['score_candidates'] = B.score_keys(out/'keys.npz', self.candidates[s], suspect=self.suspects,
+                                                       subset=self.held[s]['candidates'])
+            if job['common'].get('planted_period') is not None:
+                rec['planted_control'] = B.planted_control(rec['tool'], job['common']['planted_period'])
+        return rec
 
 
-def log_line(rid, meta, rec, extra=''):
-    sc = rec.get('score') or {}
-    t = rec.get('tool') or {}
-    print(f'[{now()}] {rid}: rc={meta["returncode"]} {meta["seconds"]}s period={t.get("period")} '
-          f'confirmed={t.get("confirmed")} agree={sc.get("agree")}/{sc.get("in_truth")} wrong={sc.get("wrong")}'
-          f'{extra}', flush=True)
+# ----------------------------------------------------------------------------------------------- setup and resume
+
+def edit_setups(cfg, units, labels, suspects):
+    """Step 5: P0, edit points and the mechanical prediction of every cell, per capture (before any tool run)."""
+    setups, nulls = {}, {}
+    for cap in cfg['captures']:
+        s = cap['short']
+        lab = {c: k for c, k in labels[s].items() if c not in suspects}
+        null_units, _, null_plain, counts = B.build_cell(units[s], lab, 0, 0, None, 0)
+        P0, hist = B.period_from_plaintext(null_plain)
+        ticks = sorted(null_units)
+        eps = {B.frac_tag(f): (B.edit_point(ticks, f) if ticks else None) for f in cfg['fractions']}
+        plain_ticks = set(null_plain)
+        preds = {}
+        for f in cfg['fractions']:
+            E = eps[B.frac_tag(f)]
+            for op in cfg['ops']:
+                for k in cfg['ks']:
+                    cid = cell_id('C', s, op, k, f)
+                    if P0 is None or E is None or (op == 'del' and P0 - k < B.MIN_PERIOD_DISTANCE):
+                        preds[cid] = None
+                        continue
+                    preds[cid] = B.predict_cell(B.cell_ticks(units[s], set(lab), plain_ticks, E, P0, op, k),
+                                                E, P0, op, k)
+        setups[s] = normal(dict(labels_used=len(lab), suspects_excluded=sorted(set(labels[s]) & set(suspects)),
+                                null=dict(counts), P0=P0, P0_histogram_top=hist,
+                                tick_min=ticks[0] if ticks else None, tick_max=ticks[-1] if ticks else None,
+                                edit_points=eps, predictions=preds))
+        nulls[s] = dict(lab=lab, units=null_units, plain=plain_ticks)
+    return setups, nulls
 
 
-def edit_run(cfg, R, by_id, rid, cells, truth, corpus, edits, common, E=None, suspects=()):
-    path = edits/f'{rid}.npz'
-    winfo = B.write_units(path, cells)
-    meta, report, out = run_tool(cfg, R, rid, path, corpus, 0)
-    rec = dict(by_id[rid], corpus=list(corpus), input=input_info(cfg, path, winfo), run=meta,
-               tool=B.tool_summary(report) if report else None, **common)
-    if report:
-        rec['score'] = B.score_keys(out/'keys.npz', truth, E=E, suspect=suspects)
-        if common.get('planted_period') is not None:
-            rec['planted_control'] = B.planted_control(rec['tool'], common['planted_period'])
-    append(cfg, rec)
-    log_line(rid, meta, rec)
-    return rec
+def record_valid(cfg, rec):
+    """A record kept on resume: not built, failed reproducibly, or a run whose keys.npz and report.json are present
+    and carry the record's content hash."""
+    if rec.get('status') == 'not_built':
+        return True, None
+    run = rec.get('run')
+    if not run:
+        return False, 'no run block'
+    if run.get('failed_reproducibly'):
+        return True, None
+    if not rec.get('score'):
+        return False, 'no score'
+    out = Path(cfg['results'])/'runs'/rec['run_id']
+    if not ((out/'keys.npz').exists() and (out/'report.json').exists()):
+        return False, 'tool output missing'
+    try:
+        counters, ks, _, content = B.load_keys_npz(out/'keys.npz')
+        report = json.loads((out/'report.json').read_text(encoding='utf-8'))
+    except (OSError, ValueError, KeyError) as exc:
+        return False, f'tool output unreadable ({type(exc).__name__})'
+    if not (B.keys_content_sha256(counters, ks) == content == rec['score']['content_sha256']
+            == (report.get('output') or {}).get('content_sha256')):
+        return False, 'content hash differs'
+    return True, None
 
 
-def execute(cfg, receipt):
+def verify_records(cfg, planned):
+    """Resume: the longest prefix of the plan whose records are valid, minus trailing failed runs."""
+    path = Path(cfg['results'])/'b0_records.jsonl'
+    lines = path.read_text(encoding='utf-8').split('\n') if path.exists() else []
+    kept, dropped, stop = [], [], None
+    for i, line in enumerate(lines):
+        if not line.strip():
+            continue
+        if stop is not None:
+            dropped.append(dict(line=i + 1, reason=f'after line {stop}'))
+            continue
+        try:
+            rec = json.loads(line)
+        except json.JSONDecodeError:
+            dropped.append(dict(line=i + 1, reason='unparsable (partial write)'))
+            stop = i + 1
+            continue
+        j = len(kept)
+        if j >= len(planned) or rec.get('run_id') != planned[j]['run_id']:
+            dropped.append(dict(line=i + 1, run_id=rec.get('run_id'), reason='out of plan order'))
+            stop = i + 1
+            continue
+        ok, why = record_valid(cfg, rec)
+        if not ok:
+            dropped.append(dict(line=i + 1, run_id=rec['run_id'], reason=why))
+            stop = i + 1
+            continue
+        kept.append(rec)
+    while kept and (kept[-1].get('run') or {}).get('failed_reproducibly'):
+        dropped.append(dict(run_id=kept[-1]['run_id'], reason='trailing failed run: rerun after the interruption'))
+        kept.pop()
+    return kept, dropped
+
+
+def resume_records(cfg, planned, runner, receipt, n):
+    """Resume steps after the inputs, labels and setups have been verified: keep the valid records, delete partial
+    run folders, repeat the last completed run as a determinism check, rewrite the records file."""
+    results = Path(cfg['results'])
+    kept, dropped = verify_records(cfg, planned)
+    kept_ids = {r['run_id'] for r in kept}
+    removed = []
+    for p in planned:
+        d = results/'runs'/p['run_id']
+        if p['run_id'] not in kept_ids and d.exists():
+            shutil.rmtree(d)
+            removed.append(p['run_id'])
+    rdir = results/'resume'/str(n)
+    rdir.mkdir(parents=True, exist_ok=False)
+    info = dict(index=n, kept=len(kept), dropped=dropped, removed_partial_run_folders=removed, determinism=None)
+    last = next((r for r in reversed(kept) if r.get('score')), None)
+    if last is not None:
+        p = next(q for q in planned if q['run_id'] == last['run_id'])
+        job = runner.prepare(p, Path(cfg['work'])/f'resume-{n}'/'edits')
+        again = runner.execute(p, job, out_root=rdir/'runs', log_root=rdir/'logs')
+        same = bool(again.get('score') and again['score']['content_sha256'] == last['score']['content_sha256']
+                    and again['input']['content_sha256'] == last['input']['content_sha256'])
+        info['determinism'] = dict(run_id=last['run_id'], identical=same,
+                                   first=dict(keys=last['score']['content_sha256'],
+                                              input=last['input']['content_sha256']),
+                                   repeat=dict(keys=(again.get('score') or {}).get('content_sha256'),
+                                               input=again['input']['content_sha256']))
+    receipt['starts'][-1]['resume'] = info
+    write_json(results/'b0_run.json', receipt)
+    if info['determinism'] is not None and not info['determinism']['identical']:
+        sys.exit(f'resume refused: the determinism check on {last["run_id"]} differs; no verdict, the user decides '
+                 '(protocol section 3.5)')
+    path = results/'b0_records.jsonl'
+    if path.exists():
+        shutil.copy2(path, rdir/'b0_records.before.jsonl')
+    tmp = path.with_name(path.name + '.tmp')
+    tmp.write_text(''.join(json.dumps(r, ensure_ascii=False, default=to_json) + '\n' for r in kept), encoding='utf-8')
+    os.replace(tmp, path)
+    return kept_ids
+
+
+# ----------------------------------------------------------------------------------------------- execute
+
+def execute(cfg, receipt, resume=False, e1=None):
     """Steps 2-6.  cfg is registered_config() (after registered_preflight) or a synthetic configuration whose
     files all lie outside the repository (code checks)."""
     if cfg['registered'] and not (receipt.get('frozen_code_ok') and receipt.get('preflight', {}).get('frozen')
@@ -327,22 +661,49 @@ def execute(cfg, receipt):
         sys.exit('execute: a registered configuration needs a passed preflight receipt')
     guard_paths(cfg)
     results, work = Path(cfg['results']), Path(cfg['work'])
-    for p in (results/'b0_records.jsonl', results/'b0_run.json', results/'b0_plan.json', results/'runs', work):
-        if p.exists():
-            sys.exit(f'{p} exists; move the earlier attempt away first (a registered run never overwrites)')
-    results.mkdir(parents=True, exist_ok=True)
-    work.mkdir(parents=True)
-    R = tool_module(cfg['root'])
     planned = plan(cfg)
-    (results/'b0_plan.json').write_text(json.dumps(dict(created=now(), runs=planned), indent=1, default=to_json),
-                                        encoding='utf-8')
-    receipt.update(started=now(), python=platform.python_version(), numpy=np.__version__,
-                   platform=platform.platform(), salvage={}, labels={}, inputs={}, edit_setup={})
-    t_start = time.time()
 
     def save_receipt():
-        (results/'b0_run.json').write_text(json.dumps(receipt, indent=1, ensure_ascii=False, default=to_json),
-                                           encoding='utf-8')
+        write_json(results/'b0_run.json', receipt)
+
+    start = dict(at=now(), mode='resume' if resume else 'fresh', pid=os.getpid(), python=platform.python_version(),
+                 numpy=np.__version__, git_head=receipt.get('git_head'), preflight=receipt.get('preflight'),
+                 frozen_code_ok=receipt.get('frozen_code_ok'),
+                 e1=e1 or dict(checked=None, method=None, e1_pids=None, allow_beside_e1=False, ran_beside_e1=False))
+    if not resume:
+        for p in (results/'b0_records.jsonl', results/'b0_run.json', results/'b0_plan.json', results/'runs', work):
+            if p.exists():
+                sys.exit(f'{p} exists; resume with --resume, or move the earlier attempt away first '
+                         '(a registered run never overwrites)')
+        results.mkdir(parents=True, exist_ok=True)
+        work.mkdir(parents=True)
+        write_json(results/'b0_plan.json', dict(created=now(), runs=planned))
+        receipt.update(started=now(), python=platform.python_version(), numpy=np.__version__,
+                       platform=platform.platform(), salvage={}, labels={}, inputs={}, edit_setup={}, halts=[],
+                       starts=[start])
+        save_receipt()                  # every start is logged, even one that stops at an input check
+    else:
+        if not ((results/'b0_run.json').exists() and (results/'b0_plan.json').exists()):
+            sys.exit('resume refused: no earlier start to resume (results/b0_run.json or b0_plan.json missing)')
+        prior = json.loads((results/'b0_run.json').read_text(encoding='utf-8'))
+        if any(h.get('kind') == 'sealed_window' for h in prior.get('halts', [])):
+            sys.exit('resume refused: HALT_SEALED_WINDOW is final (protocol section 5.1)')
+        if json.loads((results/'b0_plan.json').read_text(encoding='utf-8'))['runs'] != normal(planned):
+            sys.exit('resume refused: the plan differs from the first start')
+        if cfg['registered'] and (prior.get('preflight') or {}).get('manifest_sha256') != \
+                (receipt.get('preflight') or {}).get('manifest_sha256'):
+            sys.exit('resume refused: MANIFEST.sha256 differs from the first start')
+        if len(prior.get('labels', {})) != len(cfg['captures']):
+            sys.exit('resume refused: the first start stopped before its labels and edit setup were recorded; '
+                     'move results/ and work/ aside and start afresh (nothing was run)')
+        start['resume_index'] = len(prior['starts'])
+        prior['starts'].append(start)
+        prior.setdefault('halts', [])
+        receipt = prior
+        save_receipt()                  # the resume is logged before anything else is read
+        work.mkdir(parents=True, exist_ok=True)
+    R = tool_module(cfg['root'])
+    t_start = time.time()
 
     # step 2: inputs ---------------------------------------------------------------------------------------
     entries = dev_entries(cfg)
@@ -351,16 +712,21 @@ def execute(cfg, receipt):
         if cap['id'] not in entries:
             sys.exit(f'{cap["id"]} is not a DEV capture in split.json')
         rows, dropped[cap['short']] = check_capture_inputs(cfg, cap, entries[cap['id']])
-        receipt['inputs'][cap['short']] = dict(dumps=rows)
-    receipt['inputs']['static'] = check_static_inputs(cfg, R)
+        if not resume:
+            receipt['inputs'][cap['short']] = dict(dumps=rows)
+        elif normal(rows) != receipt['inputs'][cap['short']]['dumps']:
+            sys.exit(f'resume refused: {cap["id"]} inputs differ from the first start')
+    static = check_static_inputs(cfg, R)
+    if not resume:
+        receipt['inputs']['static'] = static
     suspects = B.suspects_from_receipt(path_of(cfg, cfg['suspect_receipt'][0]))
     receipt['suspects'] = sorted(suspects)
 
     # steps 3-4: salvage, benchmark groups, labels ----------------------------------------------------------
-    units, labels, reference = {}, {}, {}
+    units, labels, reference, candidates, held = {}, {}, {}, {}, {}
     for cap in cfg['captures']:
         s = cap['short']
-        du, packets = salvage(cfg, cap, receipt)
+        du, packets = salvage(cfg, cap, receipt, resume)
         try:
             _, u, conflicts = R.load_data_units([du])
         except PermissionError as exc:
@@ -370,100 +736,82 @@ def execute(cfg, receipt):
             sys.exit(f'{cap["id"]}: salvage gives {len(groups)} benchmark groups, split.json registers '
                      f'{cap["groups"]}; labels not read')
         kp, ksha, kcontent = cap['keys']
-        L, ref, info = B.load_labels(path_of(cfg, kp), ksha, kcontent, dropped[s], groups)
+        try:
+            L, ref, info = B.load_labels(path_of(cfg, kp), ksha, kcontent, dropped[s], groups)
+        except B.SealedWindowHalt as h:
+            receipt.setdefault('halts', []).append(dict(kind='sealed_window', at=now(), capture=cap['id'],
+                                                        key_file=kp, rows_in_window=h.rows, message=str(h)))
+            save_receipt()
+            sys.exit(f'HALT_SEALED_WINDOW: {h} B0 stops here with no verdict (protocol section 5.1).')
         info['path'] = kp
         if (info['candidates'], info['labels'], info['dropped_applied']) != (
                 cap['candidates'], cap['labelled'], cap['candidates'] - cap['labelled']):
             sys.exit(f'{cap["id"]}: {info["candidates"]} candidates / {info["labels"]} labels / '
                      f'{info["dropped_applied"]} dropped differ from the registered {cap["candidates"]} / '
                      f'{cap["labelled"]} / {cap["candidates"] - cap["labelled"]}')
-        units[s], labels[s], reference[s] = u, L, ref
         du_groups = {t // 3 for t in u}
-        receipt['labels'][s] = info
-        receipt['salvage'][s].update(
-            ticks=len(u), du_groups=len(du_groups), benchmark_groups=len(groups), du_conflicts=len(conflicts),
-            counter_min=min(du_groups), counter_max=max(du_groups),
-            labels_with_du=len(set(L) & du_groups),
-            labels_ge2_phases=sum(1 for c in L if sum((3 * c + p) in u for p in range(3)) >= 2))
+        cand = dict(L)
+        cand.update({c: r['key'] for c, r in ref.items() if r['full']})
+        held[s] = dict(L=B.holdout_half(L, du_groups), candidates=B.holdout_half(cand, du_groups))
+        info.update(labels_sha256=B.labels_sha256(L), candidates_sha256=B.labels_sha256(cand),
+                    held_out_half_L=len(held[s]['L']), held_out_half_candidates=len(held[s]['candidates']))
+        if resume:
+            if receipt['labels'][s].get('labels_sha256') != info['labels_sha256']:
+                sys.exit(f'resume refused: {cap["id"]} labels differ from the first start')
+        else:
+            receipt['labels'][s] = info
+            receipt['salvage'][s].update(
+                ticks=len(u), du_groups=len(du_groups), benchmark_groups=len(groups), du_conflicts=len(conflicts),
+                counter_min=min(du_groups), counter_max=max(du_groups),
+                labels_with_du=len(set(L) & du_groups),
+                labels_ge2_phases=sum(1 for c in L if sum((3 * c + p) in u for p in range(3)) >= 2))
+        units[s], labels[s], reference[s], candidates[s] = u, L, ref, cand
     save_receipt()
 
-    # step 5: arm R ----------------------------------------------------------------------------------------
-    by_id = {r['run_id']: r for r in planned}
-    for cap in cfg['captures']:
-        s = cap['short']
-        du = Path(cfg['work'])/'salvage'/s/'data_units.npz'
-        held = B.holdout_half(labels[s], {t // 3 for t in units[s]})
-        for arm, corpus, seed in (('R1', cap['corpus_i1'], 0), ('R1b', cap['corpus_i1'], 1),
-                                  ('R2', cap['corpus_i2'], 0)):
-            rid = f'{arm}-{s}'
-            meta, report, out = run_tool(cfg, R, rid, du, corpus, seed)
-            rec = dict(by_id[rid], corpus=list(corpus), input=input_info(cfg, du, dict(ticks=len(units[s]))),
-                       run=meta, tool=B.tool_summary(report) if report else None,
-                       expected_overlap=cfg['expected_overlap'].get(s),
-                       expected_holdout_groups=cfg['expected_holdout'].get(s))
-            if report:
-                rec['score'] = B.score_keys(out/'keys.npz', labels[s], suspect=suspects, subset=held)
-                rec['outside'] = B.compare_outside(out/'keys.npz', labels[s], reference[s])
-            append(cfg, rec)
-            log_line(rid, meta, rec, f' held-out half {len(held)}')
+    # step 5: edit setup and the registered predictions, before any tool run --------------------------------
+    setups, nulls = edit_setups(cfg, units, labels, suspects)
+    if resume and receipt.get('edit_setup'):
+        if setups != receipt['edit_setup']:
+            sys.exit('resume refused: P0, edit points or predictions differ from the first start')
+    else:                       # a first start that stopped before this point ran no tool
+        receipt['edit_setup'] = setups
+        receipt['predictions_recorded'] = now()
+    save_receipt()
 
-    # step 6: arms E and S ---------------------------------------------------------------------------------
-    edits = Path(cfg['work'])/'edits'
-    sf = cfg.get('split_fraction')
-    for cap in cfg['captures']:
-        s = cap['short']
-        u = units[s]
-        corpus = cap['corpus_i1']
-        lab = {c: k for c, k in labels[s].items() if c not in suspects}
-        null_units, _, null_plain, counts = B.build_cell(u, lab, 0, 0, None, 0)
-        P0, hist = B.period_from_plaintext(null_plain)
-        setup = dict(labels_used=len(lab), suspects_excluded=sorted(set(labels[s]) & set(suspects)),
-                     null=dict(counts), P0=P0, P0_histogram_top=hist,
-                     tick_min=min(null_units) if null_units else None,
-                     tick_max=max(null_units) if null_units else None,
-                     edit_points={B.frac_tag(f): (B.edit_point(sorted(null_units), f) if null_units else None)
-                                  for f in cfg['fractions']})
-        receipt['edit_setup'][s] = setup
-        save_receipt()
-        truth_all = {c: lab[c] for c in {t // 3 for t in null_units}}
-        edit_run(cfg, R, by_id, f'N-{s}', null_units, truth_all, corpus, edits, dict(P0=P0), suspects=suspects)
-        if sf is not None and sf in cfg['fractions']:
-            E = setup['edit_points'][B.frac_tag(sf)]
-            rid = f'S-pre-{s}-{B.frac_tag(sf)}'
-            pre, _ = B.split_at(null_units, E) if E is not None else ({}, {})
-            if P0 is None or not pre:
-                append(cfg, dict(by_id[rid], status='not_built', P0=P0, E=E, reason='no label-derived period'))
-            else:
-                edit_run(cfg, R, by_id, rid, pre, {c: lab[c] for c in {t // 3 for t in pre}}, corpus, edits,
-                         dict(P0=P0, E=E), suspects=suspects)
-        for f in cfg['fractions']:
-            E = setup['edit_points'][B.frac_tag(f)]
-            for op in cfg['ops']:
-                for k in cfg['ks']:
-                    ids = [cell_id('E', s, op, k, f), cell_id('M', s, op, k, f)]
-                    split_ids = ([cell_id('SE', s, op, k, f), cell_id('SM', s, op, k, f)] if f == sf else [])
-                    if P0 is None or E is None or (op == 'del' and P0 - k < B.MIN_PERIOD_DISTANCE):
-                        for rid in ids + split_ids:
-                            append(cfg, dict(by_id[rid], status='not_built', P0=P0, E=E,
-                                             reason='no label-derived period' if P0 is None else 'P0 too short'))
-                        continue
-                    edited, mnull, eplain, counts = B.build_cell(u, lab, E, P0, op, k)
-                    if set(edited) != set(mnull):
-                        sys.exit('internal error: edited and matched null differ in present ticks')
-                    check = B.construction_check(eplain, E, P0, op, k)
-                    truth = {c: lab[c] for c in {t // 3 for t in edited}}
-                    last = max(edited) if edited else E
-                    p_new = check['expected_post_period']
-                    common = dict(P0=P0, E=E, planted_period=p_new, construction=check, counts=counts,
-                                  post_passes=round((last - E + 1) / p_new, 3),
-                                  pre_passes=round((E - min(edited)) / P0, 3) if edited else None)
-                    for rid, cells in zip(ids, (edited, mnull)):
-                        edit_run(cfg, R, by_id, rid, cells, truth, corpus, edits, common, E=E, suspects=suspects)
-                    for rid, cells in zip(split_ids, (edited, mnull)):
-                        _, post = B.split_at(cells, E)
-                        edit_run(cfg, R, by_id, rid, post, {c: lab[c] for c in {t // 3 for t in post}}, corpus,
-                                 edits, common, suspects=suspects)
-    receipt.update(finished=now(), seconds=round(time.time() - t_start, 1))
+    runner = Runner(cfg, R, units, labels, reference, candidates, held, suspects, setups, nulls)
+    done = set()
+    if resume:
+        done = resume_records(cfg, planned, runner, receipt, receipt['starts'][-1]['resume_index'])
+
+    # step 6: the planned runs, in plan order --------------------------------------------------------------
+    edits = work/'edits'
+    streak = []
+    for p in planned:
+        rid = p['run_id']
+        if rid in done:
+            continue
+        free = shutil.disk_usage(results).free
+        if free < B.MIN_FREE_BYTES:
+            receipt['halts'].append(dict(kind='environment', at=now(), reason=f'free disk {free} bytes', next=rid))
+            save_receipt()
+            sys.exit(f'environment halt before {rid}: only {free} bytes free; fix it and resume with --resume')
+        job = runner.prepare(p, edits)
+        rec = runner.execute(p, job)
+        append(cfg, rec)
+        if 'run' in rec:
+            log_line(rid, rec['run'], rec, f" held-out half {len(held[p['short']]['L'])}"
+                     if p['arm'] in ('R1', 'R1b', 'R2') else '')
+        else:
+            print(f'[{now()}] {rid}: not built ({rec.get("reason")})', flush=True)
+        streak = streak + [rid] if (rec.get('run') or {}).get('failed_reproducibly') else []
+        if len(streak) >= B.MAX_FAILED_STREAK:
+            receipt['halts'].append(dict(kind='environment', at=now(), reason='consecutive failed runs',
+                                         failed_streak=streak))
+            save_receipt()
+            sys.exit(f'environment halt: {len(streak)} consecutive runs failed twice ({streak}); find the cause, '
+                     'note it in addenda.md and resume with --resume (protocol section 3.5)')
+    receipt['starts'][-1]['seconds'] = round(time.time() - t_start, 1)
+    receipt['finished'] = now()
     save_receipt()
     return receipt
 
@@ -472,12 +820,19 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     mode = ap.add_mutually_exclusive_group(required=True)
     mode.add_argument('--registered', action='store_true',
-                      help='the registered B0 run (refused unless protocol.md and MANIFEST.sha256 are committed, '
-                           'unmodified and every pinned hash matches)')
+                      help='the registered B0 run (refused while E1 runs, and unless protocol.md and MANIFEST.sha256 '
+                           'are committed, unmodified and every pinned hash matches)')
     mode.add_argument('--plan', action='store_true',
                       help='print the planned runs and check the frozen scripts and split.json only; reads no '
                            'capture, key or corpus file')
+    ap.add_argument('--resume', action='store_true',
+                    help='with --registered: continue an interrupted registered run (protocol section 3.5)')
+    ap.add_argument('--allow-beside-e1', action='store_true',
+                    help='start although an e1_adapter.py process is running: a departure that needs the owner\'s '
+                         'explicit OK; recorded in results/b0_run.json and listed by the summarizer')
     a = ap.parse_args(argv)
+    if a.resume and not a.registered:
+        sys.exit('--resume needs --registered')
     cfg = registered_config()
     if a.plan:
         ok, code = B.check_frozen_code()
@@ -488,12 +843,14 @@ def main(argv=None):
                               manifest_committed_unmodified=B.committed_unmodified(MANIFEST),
                               planned_runs=len(runs), runs_by_arm={a: sum(r['arm'] == a for r in runs)
                                                                     for a in sorted({r['arm'] for r in runs})},
+                              first_runs=[r['run_id'] for r in runs[:8]],
                               tool_flags=list(B.TOOL_FLAGS), salvage_flags=list(B.SALVAGE_FLAGS),
                               corpus={c['short']: dict(I1=c['corpus_i1'], I2=c['corpus_i2'])
                                       for c in cfg['captures']}), indent=1))
         return 0
+    e1 = check_e1(a.allow_beside_e1)
     receipt = registered_preflight(cfg)
-    execute(cfg, receipt)
+    execute(cfg, receipt, resume=a.resume, e1=e1)
     print('done; now run: python3 examples/dec01/b0-carousel/scripts/summarize_b0.py')
     return 0
 

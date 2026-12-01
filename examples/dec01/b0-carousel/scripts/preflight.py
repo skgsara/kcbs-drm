@@ -28,6 +28,7 @@ FROZEN = [
     'examples/dec01/b0-carousel/scripts/summarize_b0.py',
     'examples/dec01/b0-carousel/scripts/preflight.py',
     'examples/dec01/b0-carousel/tests/test_b0.py',
+    'examples/dec01/b0-carousel/tests/probe_predict.py',
     'scripts/recover_carousel_keys.py',
     'scripts/parse_text_records.py',
     'scripts/tail_fill_audit.py',

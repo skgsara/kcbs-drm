@@ -1,23 +1,62 @@
-# Protocol: mode-aware role-1 fill and A3.S Stage 1, the speech bit budget (registration draft, 2026-12-01)
+# Protocol: mode-aware role-1 fill and A3.S Stage 1, the speech bit budget (registration DRAFT, 2026-12-01, revised after the design review)
 
-**How the freeze works.** The study is frozen by `MANIFEST.sha256` in this folder, written by `scripts/preflight.py --write`. The commit that adds the manifest, together with this file and the scripts, is the freeze. The manifest pins this file, so the file is immutable from that commit on. Notes written after the freeze go to `addenda.md`, which is not pinned. Changing anything the manifest pins means a new registration.
+**Status: DRAFT, not registered.** This protocol stays a registration draft until its `MANIFEST.sha256` is committed. Until that commit, nothing here is registered and no registered measurement may run. The operator writes and commits the manifest (section 14). The authors of this draft do not.
 
-**What enforces it.** `scripts/run_fill.py --registered` refuses to run unless all of these hold:
-- this file, the manifest and every pinned tracked file are committed in git and unmodified since HEAD;
-- the strict hash preflight passes for every pinned entry: the scripts, A1's harness and receipt, `scripts/evs_candidates.py`, the `EVS_dec` binary, the nine stream files, the Python, numpy, scipy and pystoi versions, and an RNG known-answer test.
+**How the freeze works.**
+- The study is frozen by `MANIFEST.sha256` in this folder, written by `scripts/preflight.py --write`. That command refuses if a manifest already exists, unless `--force` is given, and a deliberate re-freeze is a new registration.
+- The commit that adds the manifest, together with this file and the scripts, is the freeze.
+- The manifest pins this file, so the file cannot change from that commit on. Notes written after the freeze go to `addenda.md`, which is not pinned.
+- Changing anything the manifest pins means a new registration.
 
-`scripts/summarize_fill.py --registered` refuses unless this file and the manifest are committed and unmodified and equal, by SHA-256, to the protocol and manifest that every registered result file recorded.
+**What enforces it.** Both registered commands share one registration gate, `run_fill.registered_gate`. It requires two things:
+- the manifest and every pinned tracked file are committed in git and unmodified since HEAD. The pinned tracked files are this file, `scripts/fill_lib.py`, `run_fill.py`, `summarize_fill.py`, `preflight.py` and `codecheck.py`, A1's `steady.py` and `steady.json`, and `scripts/evs_candidates.py`;
+- the strict hash preflight passes for every pinned entry: those files, the `EVS_dec` binary, the nine stream files, the Python, numpy, scipy and pystoi versions, and an RNG known-answer test.
 
-**Not frozen yet.** Commit `0394a2a` ("Design drafts in progress (NOT registered)") holds an earlier snapshot of this draft. It is not a freeze: it has no manifest, and the protocol and scripts changed after it. Only the commit that adds `MANIFEST.sha256` freezes the study.
+The two commands then check:
+- `scripts/run_fill.py --registered` refuses unless the gate passes and E1 is not running (section 5).
+- `scripts/summarize_fill.py --registered` refuses unless:
+  - the same gate passes at summary time, so the thresholds, the decision functions and `fill_lib.equivalent_erasure` cannot be edited after the run without the summary refusing;
+  - E1 is not running;
+  - every registered result file and FAILED file recorded exactly the current protocol and manifest, by SHA-256.
 
-**What has run so far.** No registered measurement. Section 13 lists the code checks: static checks, a pipeline check on two 10-group prior-pool slices, and a reproduction of A1's published rows on two eval streams.
+  The summary stores the gate receipt (`registration_gate`).
+
+**Not frozen yet.** Commits `0394a2a` ("Design drafts in progress (NOT registered)") and `0394c66` ("Design drafts after review (NOT registered)") hold earlier snapshots of this draft. Neither is a freeze: neither has a manifest, and the protocol and scripts changed after both.
+
+**When it runs.** The registered run happens only when all three hold:
+- the freeze commit exists;
+- the registered E1 run (`examples/dec01/a3t-v2-e1`, 3 workers) has finished, which keeps the memo's cap of 3 concurrent workers;
+- the user has given the go-ahead.
+
+Both registered commands enforce the E1 condition (section 5).
+
+**What has run so far.** No registered measurement. Section 13 lists the code checks.
 
 ## 1. Question
 
 This study replaces A3.0, which the next-steps memo shows to be nearly null. It asks two questions in A1's steady-state harness, in A1's units and on A1's calibration.
 
-1. **Mode-aware role-1 fill.** Today's receiver fills role 1's six hidden bytes whatever the frame's mode. Suppose instead it fills role-1 frames whose clear mode byte says ACELP (INA included) and conceals role-1 TCX20/HQ frames, with roles 2–3 concealed. Does that beat the mode-blind fill by at least 3 equivalent-erasure points on music, while speech eSTOI stays at 0.48 or above? It is also compared with all-conceal.
-2. **A3.S Stage 1, the speech bit budget.** On role-2/3 ACELP frames, which small classes of early mask bits must be exact for intelligibility? Here everything else is filled only from frames a receiver has: role 2 from role-1 j0–j4 and role 0, role 3 from the following role 0, never an oracle donor. Does any small class reach median speech eSTOI 0.60?
+1. **Mode-aware role-1 fill.** Today's receiver fills role 1's six hidden bytes whatever the frame's mode. The mode-aware alternative works like this:
+   - it fills role-1 frames whose clear mode byte says ACELP (INA included);
+   - it conceals role-1 TCX20/HQ frames;
+   - roles 2–3 stay concealed.
+
+   Does it beat the mode-blind fill (`role1_donor`) by at least 3 equivalent-erasure points on music, while speech eSTOI stays at 0.48 or above? It is also compared with all-conceal.
+2. **A3.S Stage 1, the speech bit budget.** On role-2/3 ACELP frames, which small classes of early mask bits must be exact for intelligibility? Everything else is filled only from frames a receiver has, never from an oracle donor:
+   - role 2 from role-1 j0–j4 and role 0;
+   - role 3 from the following role 0.
+
+   Does any of the memo's small classes reach median speech eSTOI 0.60?
+
+**What part (i) can add.** Part (i) mostly re-measures A1's contrast between concealment and the donor fill:
+- On music, role 1 is 94.0–99.5% MDCT, so `r1_mode` is nearly `conceal`.
+- On speech, role 1 is 95.5–99.3% ACELP-core, so `r1_mode` is nearly `r1_donor`.
+
+Its only new information lies in two groups of frames:
+- the 8–58 role-1 ACELP-core frames per music source, which it fills instead of concealing;
+- the 0.7–4.5% of speech role-1 frames that are MDCT, which it conceals instead of filling.
+
+A1's rows already put the music statistic near the 3-point line (section 6).
 
 ## 2. Background
 
@@ -30,13 +69,17 @@ This study replaces A3.0, which the next-steps memo shows to be nearly null. It 
   | Oracle j ≤ 4 exact, late bytes from the clean neighbouring frame | 0.758 | 65% |
   | Oracle j ≤ 4 exact, late bytes random | 0.717 | 65% |
 
-  The 0.758 row cannot be built by a receiver for roles 2–3: its late bytes copy hidden bytes of the clean preceding frame.
-- **Which bits matter.** In A1's impulse map (`impulse-analysis.json`, bit-flip medians in equivalent erased role frames):
-  - in GEN/VOI frames, flips of j2 bits 5–7 cost 21–61 and flips of j0 bits 5–7 cost 8–20;
+  A receiver cannot build the 0.758 row for roles 2–3: its late bytes copy hidden bytes of the clean preceding frame.
+- **Which bits matter.** A1's impulse map (`impulse-analysis.json`) gives bit-flip medians in equivalent erased role frames:
+  - in GEN/VOI frames, flips of j2 bits 5–7 cost 21–61, and flips of j0 bits 5–7 cost 8–20;
   - in INA(GSC) frames, only j2 bit 1 matters (61); every other j2 bit costs 2 or less.
 
   These motivate the memo's classes.
-- **The shipped receiver.** `scripts/kcbs_decode_audio.py` fills role 1 whatever the mode: `role1_donor` copies the six positions from the preceding role-0 frame (`scripts/partial_frame_quality.py` `apply_strategy`), or `role1_smooth` for runs of 60 groups or fewer. A1's `r1_donor` is the same fill as `role1_donor`.
+- **The shipped receiver.** `scripts/kcbs_decode_audio.py` fills role 1 whatever the mode.
+  - Its default fill is `role1_smooth`, a per-group byte search.
+  - When a run has more than 60 keyed groups in total (`len(counters) > 60`), it uses `role1_donor` instead, for cost (lines 407–427).
+  - `role1_donor` copies the six hidden positions from the preceding role-0 frame (`scripts/partial_frame_quality.py`, `apply_strategy`). A1's `r1_donor` is the same fill.
+  - This study compares only with `role1_donor`. `role1_smooth` is not implemented in A1's harness and is not compared (section 12).
 - **The plan.** The memo is `docs/next-steps-memo-2026-12-01.md`: section 1 "Side item", section 3 step 4, and section 4 "Side item".
 
 ## 3. Data
@@ -55,15 +98,24 @@ This study replaces A3.0, which the next-steps memo shows to be nearly null. It 
 | `work/phase1/streams/eval/nov27-programme.npz` | music | 1,500 (30.0) | `932ac653…` |
 | `work/phase1/streams/eval/wangjaesan-02-seashore.npz` | music | 7,500 (150.0) | `fb2e422c…` |
 
-Full hashes are in `scripts/fill_lib.py` (`SOURCE_SHA256`) and in the manifest. Speech means a name starting with `librivox` (A1's rule). The unit of analysis is the source. Every median is over the 4 speech or the 5 music sources.
+Full hashes are in `scripts/fill_lib.py` (`SOURCE_SHA256`) and in the manifest. A source counts as speech if its name starts with `librivox` (A1's rule). The unit of analysis is the source, and every median is over the 4 speech or the 5 music sources.
 
-**Nothing else is read by the registered run.** No DEV or TEST capture, no key file, no syn-test source, no transfer data. Code checks also read two prior-pool streams: `work/phase1/streams/prior/librivox-ko-hyun-02.npz` (`4ff65bb2…`) and `work/phase1/streams/prior/wjs-01-happy-country.npz` (`1b163507…`).
+**Nothing else is read by the registered run.** No DEV or TEST capture, no key file, no syn-test source, no transfer data. The code checks also read two prior-pool streams: `work/phase1/streams/prior/librivox-ko-hyun-02.npz` (`4ff65bb2…`) and `work/phase1/streams/prior/wjs-01-happy-country.npz` (`1b163507…`).
 
-**Mode mix.** These are input properties, counted in this design phase from the clear mode bytes only.
-- **Music:** role 1 is 94–100% MDCT (TCX20/HQ) in all five sources (brahms 95%, fishin 95%, vibeace 94%, nov27 98%, seashore 100%). Role-1 ACELP-core frames (INA included) are 0–6%.
-- **Speech:** role 1 is 1–4% MDCT.
-- **Roles 2–3** follow the same mix. In speech, 96–100% of their frames are ACELP-core (INA included), and 17–38% are INA. In music they are 94–100% MDCT.
+**Mode mix.** These are input properties, counted in the design phase from the clear mode bytes only. Role-1 counts are over the full groups.
+- **Music:** role 1 is 94.0–99.5% MDCT (TCX20/HQ). The role-1 ACELP-core frames (INA included) that the mode-aware fill fills are:
+
+  | Source | Role-1 ACELP-core frames | MDCT share |
+  |---|---:|---:|
+  | brahms | 31 of 570 | 94.6% |
+  | fishin | 58 of 1,125 | 94.8% |
+  | vibeace | 46 of 765 | 94.0% |
+  | nov27 | 8 of 375 | 97.9% |
+  | seashore | 9 of 1,875 | 99.5% |
+- **Speech:** role 1 is 0.7–4.5% MDCT, so 95.5–99.3% ACELP-core.
+- **Roles 2–3** follow the same mix. In speech, 96–100% of their frames are ACELP-core (INA included), and 17–38% are INA. In music they are mostly MDCT, like role 1.
 - No frame of the nine streams has an unknown mode index (21–28).
+- **This is not a broadcast mix.** These sources are near-pure: music is nearly all MDCT and speech nearly all ACELP. The broadcast is about 35% ACELP-family (section 12).
 
 ## 4. Method
 
@@ -78,22 +130,33 @@ Full hashes are in `scripts/fill_lib.py` (`SOURCE_SHA256`) and in the manifest. 
   - the 27 hidden bytes (role 1 j5–j10, role 2 j0–j10, role 3 j0–j9) set by the strategy.
 - **Decoding.** Whole streams are decoded from reset and compared with the stored clean decode. Frames after the last full group are left as A1 leaves them: unmodified and decoded.
 
-**Mode classes**, from the clear mode byte. The index is mode >> 3, and the table is `MODE_NAMES` from `scripts/build_mask_benchmark.py`, copied verbatim and checked, never imported.
+**Mode classes**, from the clear mode byte. The index is mode >> 3. The table is `MODE_NAMES` from `scripts/build_mask_benchmark.py`, copied verbatim and checked, never imported.
 - **MDCT:** index 29 or above (TCX20 if bit 2 is set, otherwise HQ).
-- **ACELP:** index 20 or below. This covers GEN, VOI, TRA, AUD(GSC), INA(GSC) and the BWE variants. **INA** is the subset whose table name contains "INA". The task text says "ACELP (or inactive/INA)"; transition (TRA) and audio-GSC (AUD) frames are ACELP-core coder types, so they count as ACELP here (departure 11).
+- **ACELP:** index 20 or below. This covers GEN, VOI, TRA, AUD(GSC), INA(GSC) and the BWE variants.
+  - **INA** is the subset whose table name contains "INA".
+  - The task text says "ACELP (or inactive/INA)". Transition (TRA) and audio-GSC (AUD) frames are ACELP-core coder types, so they count as ACELP here (departure 11).
 - **Unknown:** indices 21–28. These are treated as non-ACELP (concealed) and counted. None occur in these streams.
-- The mode byte is clear on air for every frame of every role: the receiver reads it from a separate position in the data unit, outside the scrambled packet bytes (`scripts/kcbs_decode_audio.py`, `MODE_POSITIONS`).
+- The mode byte is clear on air for every frame of every role. The receiver reads it from a separate position in the data unit, outside the scrambled packet bytes (`scripts/kcbs_decode_audio.py`, `MODE_POSITIONS`).
 
 **Strategies.** A "donor" is a frame the receiver knows at that byte position. Fills read a receiver view in which every hidden byte is scrambled. Class bits are the only truth used.
 
 | Name | Role 1 | Roles 2–3 | Status |
 |---|---|---|---|
 | `conceal` | erased | erased | A1 row, reproduced (today's receiver without substitutes) |
-| `r1_donor` | j5–j10 from the preceding frame (role 0), every mode | erased | A1 row, reproduced (**mode-blind fill**) |
+| `r1_donor` | j5–j10 from the preceding frame (role 0), every mode | erased | A1 row, reproduced (**mode-blind fill**, the receiver's `role1_donor`) |
 | `r1_exact` | exact | erased | A1 oracle row, reproduced (reference only) |
-| `r1_mode` | ACELP frames: j5–j10 from the preceding frame (role 0), as `r1_donor`; MDCT and unknown frames erased | erased | **mode-aware fill**, part (i) |
-| `a3s_<class>` | as `r1_mode` | MDCT frames erased. ACELP frames are decoded with the class's mask bits exact; every other hidden bit comes from the buildable donor: role 2 j0–j4 from the role-1 frame just before it, role 2 j5–j10 from the same cycle's role-0 frame, role 3 j0–j9 from the following role-0 frame (the same cycle's role-0 frame in the last cycle of the stream) | part (ii), primary |
-| `a3sr_<class>` | as `r1_mode` | as `a3s_<class>`, but every non-class hidden bit gets a wrong mask value: one uniform nonzero value over the non-class bits per (group, role, j), as A1's random strategies. 2 draws | part (ii), secondary comparator |
+| `r1_mode` | ACELP frames: j5–j10 from the preceding frame (role 0), as `r1_donor`. MDCT and unknown frames: erased | erased | **mode-aware fill**, part (i) |
+| `a3s_<class>` | as `r1_mode` | MDCT frames erased. ACELP frames are decoded with the class's mask bits exact, and every other hidden bit comes from the buildable donor (below) | part (ii), primary (**the memo's donor fill**) |
+| `a3sr_<class>` | as `r1_mode` | as `a3s_<class>`, but every non-class hidden bit gets a wrong mask value: one uniform nonzero value over the non-class bits per (group, role, j), as A1's random strategies. 2 draws | part (ii), secondary comparator. It never counts for the gate |
+
+The buildable donor for `a3s_<class>`:
+- role 2 j0–j4 from the role-1 frame just before it;
+- role 2 j5–j10 from the same cycle's role-0 frame;
+- role 3 j0–j9 from the following role-0 frame. In the last cycle of the stream, which has no following frame, it is the same cycle's role-0 frame.
+
+**The wrong-mask arm (`a3sr_`).** Each non-class hidden bit of a role-2/3 ACELP frame is the plaintext XOR a value v, drawn per (group, role, j). The draw is uniform over the nonzero values whose class bits are zero. Applying a guessed mask byte to the ciphertext gives the same result when the guess is right on the class bits and wrong elsewhere. So a receiver could build this arm, apart from that conditioning. Two consequences follow:
+- **It conditions on a wrong guess.** A real random guess over the k non-class bits of a byte is right with probability 1/2^k: 1/16 for j2 under `j2hi_inab1`, and 1/256 for a byte without class bits. The arm excludes that case, as A1's random strategies do (`integers(1, 256)`). It is therefore slightly pessimistic compared with a real random guess.
+- **It is not the memo's fill.** The memo's Stage 2 condition (section 3 step 4, section 4) names the buildable donor fill. So `a3sr_` is reported and flagged but never counts for the part (ii) gate (section 7).
 
 **Classes.** A class is a set of mask bits, known per (group, role, j). A mask byte is shared by a role's 15 frames, so a known mask bit is exact on every ACELP frame of that role. Bit b is value 1 << b, as in A1's bit flips.
 
@@ -102,19 +165,22 @@ Full hashes are in `scripts/fill_lib.py` (`SOURCE_SHA256`) and in the manifest. 
 | `fill0` | none | 0 | control: buildable fill alone |
 | `ina_b1` | j2 bit 1 | 1 | memo "INA bit 1" |
 | `j2hi` | j2 bits 5–7 | 3 | memo |
-| `j2hi_inab1` | j2 bits 1, 5–7 | 4 | added: the union of the two smallest memo classes |
+| `j2hi_inab1` | j2 bits 1, 5–7 | 4 | added: the union of the two smallest memo classes. **Report-only**, not a gate class |
 | `j0hi_j2hi` | j0 bits 5–7, j2 bits 5–7 | 6 | memo |
 | `j2` | all of j2 | 8 | memo |
 | `j0j2` | all of j0 and j2 | 16 | memo |
 | `j0to4` | all of j0–j4 | 40 | memo |
 | `acelp_exact` | every hidden byte | 88 (80 for role 3) | added ceiling (no `a3sr_` variant) |
 
-**Small classes** are `ina_b1`, `j2hi`, `j2hi_inab1`, `j0hi_j2hi`, `j2` and `j0j2`, in that registered order (by exact bits per role). `j0to4` is the full early prefix. `fill0` is a control and `acelp_exact` a ceiling; neither is a class for the Stage 2 rule.
+**Gate classes.** The gate's small classes are the memo's five: `ina_b1`, `j2hi`, `j0hi_j2hi`, `j2` and `j0j2`. Their registered order is by exact bits per role (`summarize_fill.GATE_CLASS_ORDER`).
+- The added union `j2hi_inab1` is measured and reported in every table, but it is report-only: it can never be the Stage 2 target. `fill_lib.SMALL_CLASS_ORDER` lists all six for reporting, and the summarizer asserts that removing `j2hi_inab1` from it gives the gate order.
+- `j0to4` is the full early prefix.
+- `fill0` is a control and `acelp_exact` a ceiling. Neither is a class for the Stage 2 rule.
 
 **Calibration.**
 - **A1's grid:** decodes with i.i.d. random frame erasures at p = 0, 2, 5, 10, 25, 50 and 75%, 3 seeds each, with A1's seeding. The calibration is therefore identical to A1's, as control C1 checks.
-- **Sensitivity grid:** 60, 65 and 70% (3 seeds each) added. The tcx20-value verifier showed A1's grid is coarse above 50%, where every music strategy here lies.
-- **Equivalent erasure:** computed by A1's `equivalent_erasure`, on A1's grid for every decision and on the dense grid for sensitivity only. A value worse than the 75% point is infinite. In a difference, two infinite values count as 0.
+- **Sensitivity grid:** 60, 65 and 70% added (3 seeds each). The tcx20-value verifier showed that A1's grid is coarse above 50%, where every music strategy here lies.
+- **Equivalent erasure:** computed by A1's `equivalent_erasure`. Every decision uses A1's grid; the dense grid is for sensitivity only. A value worse than the 75% point is infinite. In a difference, two infinite values count as 0.
 
 **Seeds.**
 - A1 rows and every erasure row: `default_rng([20261130, draw, Σord(source), Σord(strategy)])`, A1's formula.
@@ -127,7 +193,7 @@ Full hashes are in `scripts/fill_lib.py` (`SOURCE_SHA256`) and in the manifest. 
 - segmental SNR;
 - LSD below 8 kHz (`lsd_lo`) and above 8 kHz;
 - overshoot;
-- for speech, eSTOI (pystoi, extended) over the whole excerpt (`estoi`, the primary speech metric, A1's table column) and the median over 6 s windows.
+- for speech, eSTOI (pystoi, extended) over the whole excerpt (`estoi`, the primary speech metric and A1's table column), and the median over 6 s windows.
 
 For `a3sr_` rows, each source's metric is the mean of its two draws before any median is taken.
 
@@ -142,7 +208,7 @@ For `a3sr_` rows, each source's metric is the mean of its two draws before any m
 
 Total: 531 decodes over the nine sources.
 
-**Run.**
+**Run** (after E1 has finished):
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 examples/dec01/a3s-fill/scripts/run_fill.py --registered --workers 1
 PYTHONDONTWRITEBYTECODE=1 python3 examples/dec01/a3s-fill/scripts/summarize_fill.py --registered
@@ -150,32 +216,58 @@ PYTHONDONTWRITEBYTECODE=1 python3 examples/dec01/a3s-fill/scripts/summarize_fill
 `--tmp DIR` sets where the temporary decoder files go (default: the system temporary directory).
 
 **Run rules.**
-- **Refusal (enforced).** The driver refuses unless the freeze conditions above hold. Sources are the nine above, by explicit path, each hash-checked again before it is read. Each source writes `results/registered/<source>.json` atomically and never overwrites one. The summarizer requires all nine files, with one manifest hash and one protocol hash, both equal to the committed files.
+- **Refusal (enforced).** The driver refuses unless the freeze conditions above hold. Sources are the nine above, by explicit path, each hash-checked again before it is read. Each source writes `results/registered/<source>.json` atomically and never overwrites one. The summarizer requires a result or a FAILED file for all nine, with one manifest hash and one protocol hash, both equal to the committed files.
+- **E1 gate (enforced).** Registered runs are scheduled after E1 finishes.
+  - Both registered commands refuse while `pgrep -f e1_adapter` lists any process other than the command itself and its ancestors. A shell that launched E1 also matches; it normally exits with E1.
+  - They also refuse if the check cannot be made.
+  - `--allow-beside-e1` overrides the gate and permits `--workers 1` only. It is recorded in the `start` line of `results/registered/run_log.jsonl` and in the registration block of every file that invocation writes. The summary lists it under `run_departures` and in its headline.
+  - Using `--allow-beside-e1` is a departure that needs the owner's explicit OK (section 10, departure 13).
+- **Workers.** One process per decode, with BLAS threads pinned to 1. 1 worker by default. `--workers 2` is allowed only after E1 has finished, and only if all registered jobs running at the same time stay within the memo's cap of 3 workers. That last condition is the operator's rule; the driver cannot see other studies' jobs.
 - **Pre-decode checks (enforced).** Before anything of a source is decoded, two things must pass on that source:
-  - the construction checks: determinism; known bytes unchanged; no read of a hidden position in the receiver view; no use of truth beyond the class bits; class bits exact; erased frames exactly as defined; role 1 identical to `r1_mode` and, on ACELP frames, to A1's `r1_donor`;
+  - the construction checks:
+    - determinism;
+    - known bytes unchanged;
+    - no read of a hidden position in the receiver view;
+    - no use of truth beyond the class bits;
+    - class bits exact;
+    - erased frames exactly as defined;
+    - role 1 identical to `r1_mode` and, on ACELP frames, to A1's `r1_donor`;
   - the leak-test positive control: A1's `early_late_donor` must be flagged and `r1_donor` must pass.
 
-  Otherwise nothing is decoded and `results/registered/<source>.FAILED.json` is written. The summarizer then writes a summary with both outcomes INVALID (section 8).
-- **One process per decode.** BLAS threads are pinned to 1. 1 worker by default, at most 2.
-- **Crashes and container restarts.** Every source is deterministic: fixed seeds, a fixed decoder binary and fixed inputs, all pinned. A crash therefore loses only the sources in progress, which have no file. The operator reruns the same command, which decodes only the sources without a file. This gives the same decoder output as one uninterrupted run, and metrics equal to within about 1e-16 (pystoi's floating-point noise, section 8). Every invocation appends start and end lines to `results/registered/run_log.jsonl`, and the write-up reports every restart. No completed source file is deleted, edited or rerun. Leftover `*.partial` files from an interrupted write are ignored and overwritten.
-- **Who and when.** Any session, after the freeze commit and with the user's go-ahead. With 1 worker it can run beside E1 (section 14).
+  If either fails, nothing is decoded and `results/registered/<source>.FAILED.json` is written (reason `construction`).
+- **Crashes, restarts and the incomplete-run rule (enforced).** Every source is deterministic: fixed seeds, a fixed decoder binary and fixed inputs, all pinned. A crash therefore loses only the sources in progress. The operator reruns the same command, which decodes only the sources without a result or FAILED file. This gives the same decoder output as one uninterrupted run, and metrics equal to within about 1e-16 (pystoi's floating-point noise, section 8). Every invocation appends `start` and `end` lines to `results/registered/run_log.jsonl`, and every start of a source appends an `attempt` line. Then:
+  - **Hash mismatch.** A stream whose SHA-256 does not match gets `<source>.FAILED.json` at once (reason `sha256_mismatch`), and nothing of it is decoded.
+  - **Errors.** An error in a source appends an `attempt_error` line with the traceback, and the source is retried on the next invocation. Errors include a decoder crash or nonzero exit, a memory error raised as an exception, and any other exception.
+  - **Three attempts.** A source that has not completed after 3 attempts gets a FAILED record that carries the logged tracebacks. The attempts may have ended in errors, or in kills by container restarts or by the system. On a third error the record is written at once (reason `error`); otherwise it is written by the next invocation (reason `incomplete`).
+  - **Killed worker.** A worker killed outright ends the invocation with an `end` line that names the broken pool. Its attempt is counted.
+
+  The run is complete when each of the nine sources has a result or a FAILED file, and the summarizer refuses until then. Any FAILED record makes both outcomes INVALID (section 8). No completed source file is deleted, edited or rerun. Leftover `*.partial` files from an interrupted write are ignored and overwritten. The write-up reports every invocation, attempt and error, from the summary's `run_log` digest.
+- **If the gate cannot pass after the freeze.** This covers a pinned file or the environment changing in a way that cannot be restored. Then nothing is measured:
+  - both parts are reported NOT_RUN;
+  - the receiver keeps its current fills;
+  - a repeat needs a new registration.
+- **Who and when.** Any session, after the freeze commit, after E1 has finished, and with the user's go-ahead.
 
 ## 6. Part (i): mode-aware fill. Quantities and decision rule
 
 **Primary statistics** (unrounded values):
-- **Dm** = the median over music sources of [EE_lsd_lo(`r1_donor`) − EE_lsd_lo(`r1_mode`)], A1's grid, a paired per-source difference. A positive value means mode-aware is better.
+- **Dm** = the median over music sources of [EE_lsd_lo(`r1_donor`) − EE_lsd_lo(`r1_mode`)]. It is a paired per-source difference on A1's grid; a positive value means mode-aware is better.
 - **Sa** = the median over the 4 speech sources of eSTOI(`r1_mode`).
 
 Music sources whose `lsd_lo` calibration is non-monotone (control C2) are left out of Dm.
 
+**Reported next to Dm:**
+- per music source, the role-1 ACELP-core frames the fill fills (`music_role1_acelp_frames_filled`). The census gives 31, 58, 46, 8 and 9 for brahms, fishin, vibeace, nov27 and seashore;
+- per speech source, the role-1 MDCT frames it conceals (`speech_role1_mdct_frames_concealed`).
+
 **Also reported:**
 - **Cm** = the median music [EE(`conceal`) − EE(`r1_mode`)];
-- A1's style of difference, the difference of the two strategies' medians;
+- A1's style of difference: the difference of the two strategies' medians;
 - the number of music sources where mode-aware is better;
 - the paired speech eSTOI difference, mode-aware minus mode-blind, per source and its median;
-- a source-resampling bootstrap 95% interval for Dm (descriptive, coarse with 5 sources);
+- a source-resampling bootstrap 95% interval for Dm;
 - Dm on the dense grid;
-- per source and in medians, for `conceal`, `r1_donor`, `r1_mode` and `r1_exact`:
+- for `conceal`, `r1_donor`, `r1_mode` and `r1_exact`, per source and in medians:
   - speech eSTOI, eSTOI over 6 s windows, and equivalent erasure (eSTOI and LSD);
   - music equivalent erasure (LSD < 8 kHz, and ESR);
 - the role-1 mode census, and the role-1 ACELP frames whose donor is an MDCT frame.
@@ -184,34 +276,53 @@ The rows are evaluated in this order: INVALID first, then INCONCLUSIVE_CAL, then
 
 | Outcome | Condition | Consequence |
 |---|---|---|
-| **SHIP** | Dm ≥ 3.0 and Sa ≥ 0.48 | Recommend the mode-aware fill as the receiver default. The change to `scripts/kcbs_decode_audio.py` / `partial_frame_quality.py` is a separate, reviewed change, not made by this study. It becomes the no-recovery baseline for A3 value comparisons in speech and music. |
-| **NO_SHIP_MUSIC** | Dm < 3.0 (Sa any) | The receiver keeps the mode-blind fill. The baselines stay as in A1: the role-1 neighbour fill for speech, concealment for music. Dm is reported: "small gain, below threshold" if 0 < Dm < 3, "no gain" if Dm ≤ 0. |
-| **NO_SHIP_SPEECH** | Dm ≥ 3.0 and Sa < 0.48 | Not shipped. The receiver keeps the mode-blind fill, and the speech cost of concealing role-1 MDCT frames is reported. A content-switched policy needs its own registration. |
-| **INCONCLUSIVE_CAL** | `lsd_lo` calibration non-monotone in 2 or more music sources | No ship decision. The receiver keeps the mode-blind fill. A denser-calibration repeat may be registered. |
-| **INVALID** | control C1 or C4 fails, or any source fails its pre-decode checks | No decision (section 8). |
+| **SHIP** | Dm ≥ 3.0 and Sa ≥ 0.48 | Recommend replacing `role1_donor` with the mode-aware fill (details below the table). |
+| **NO_SHIP_MUSIC** | Dm < 3.0 (Sa any) | The receiver keeps its current fills: `role1_smooth` for runs of 60 keyed groups or fewer, `role1_donor` above that. The baselines stay as in A1: the role-1 neighbour fill for speech, concealment for music. Dm is reported with its reading: "small gain, below threshold" if 0 < Dm < 3, "no gain" if Dm ≤ 0. |
+| **NO_SHIP_SPEECH** | Dm ≥ 3.0 and Sa < 0.48 | Not shipped. The receiver keeps its current fills, and the speech cost of concealing role-1 MDCT frames is reported. A content-switched policy needs its own registration. |
+| **INCONCLUSIVE_CAL** | `lsd_lo` calibration non-monotone in 2 or more music sources | No ship decision. The receiver keeps its current fills. A denser-calibration repeat may be registered. |
+| **INVALID** | control C1 or C4 fails, or any source has a FAILED record | No decision (section 8). |
 
-**Flags, which never change the outcome but must appear in the headline of any write-up:**
-- Cm ≤ −3: mode-aware is worse than all-conceal on music;
-- the A1-style difference of medians falls on the other side of 3 points from Dm;
-- the dense grid gives a different outcome from A1's grid.
+**What SHIP recommends, and its limits:**
+- **What is replaced.** `role1_donor` is the fill compared here. It is A1's `r1_donor`, and the receiver uses it when a run has more than 60 keyed groups in total.
+- **Content.** The change is justified on near-pure content only (section 12). Broadcast mixes were not tested.
+- **Not compared.** `role1_smooth`, the receiver's default for runs of 60 keyed groups or fewer, was not compared. Replacing it, or making it mode-aware (conceal role-1 MDCT frames, smooth the ACELP ones), needs its own check.
+- **The receiver change.** It is a separate, reviewed change to `scripts/kcbs_decode_audio.py` and `partial_frame_quality.py`. This study does not make it.
+- **Baseline.** In A1's harness, the mode-aware fill becomes the no-recovery baseline for A3 value comparisons in speech and music.
+
+**Headline flags.** These never change the outcome. Every write-up must state them in its headline next to the verdict (the summary's `headline.part_i_flags`). The memo's thresholds decide as registered; the robustness checks are flags, not co-criteria (operator decision).
+- **ROBUSTNESS, sign count:** more than one of the music sources used has a paired difference ≤ 0. With all 5 used, that means fewer than 4 of 5 favour mode-aware.
+- **ROBUSTNESS, interval:** the bootstrap 95% interval of Dm includes 0 or 3, or cannot be computed. It resamples sources 10,000 times with seed 20261201 and uses finite differences only.
+- Cm ≤ −3: mode-aware is worse than all-conceal on music.
+- The A1-style difference of medians falls on the other side of 3 points from Dm.
+- The dense grid gives a different outcome from A1's grid.
 
 **Expected from A1's receipts, stated before the run.**
-- Music role 1 is 94–100% MDCT, so on music `r1_mode` is close to `conceal`.
-- In A1's `steady.json`, `r1_donor` − `conceal` per music source is: brahms +4.05, fishin +0.65, vibeace −2.33, nov27 +3.52, seashore +5.85. The median is 3.52.
-- So Dm is expected near the 3-point threshold. The outcome will turn on the few role-1 ACELP frames in music (0–6%).
-- **Speech.** A1's `r1_donor` gives per-source eSTOI 0.478–0.505 (median 0.490), and `r1_mode` differs from it only on the 1–4% of role-1 frames that are MDCT. So Sa is expected near A1's 0.490, close to the 0.48 line. On the prior-pool code-check slice, whose role 1 is 11% MDCT, `r1_mode` was 0.02 below `r1_donor`.
-- The memo's 3-point threshold was itself set after A1's 68% against 64% was known.
+- **Music.** Role 1 is 94.0–99.5% MDCT, so on music `r1_mode` is close to `conceal`.
+  - In A1's `steady.json`, `r1_donor` − `conceal` per music source is: brahms +4.05, fishin +0.65, vibeace −2.33, nov27 +3.52, seashore +5.85. The median is 3.52, and the A1-style difference of medians is 68.29 − 64.25 = 4.05.
+  - So Dm is expected near the 3-point line, and a SHIP would rest on the third-ranked of five sources. In two of the five (fishin, vibeace), the mode-blind fill is about as good or better.
+  - The outcome will turn on the 8–58 role-1 ACELP-core frames per music source.
+- **Robustness flags.** On these proxies, the interval flag is expected to fire whatever the outcome: the bootstrap interval of the five A1 differences is [−2.33, 5.85], which includes 0 and 3. The sign-count flag is borderline: 4 of 5 are positive, with fishin at +0.65.
+- **Speech.** A1's `r1_donor` gives per-source eSTOI 0.478–0.505 (median 0.490).
+  - `r1_mode` differs from it only on the 0.7–4.5% of role-1 frames that are MDCT, so Sa is expected near A1's 0.490, close to the 0.48 line.
+  - On the prior-pool code-check slice, `r1_mode` was 0.02 below `r1_donor`. That slice's role 1 is 12.7% MDCT (19 of 150 frames; 10.8% over the whole stream).
+- **Threshold.** The memo's 3-point threshold was itself set after A1's 68% against 64% was known.
 
 ## 7. Part (ii): A3.S Stage 1. Quantities and decision rule
 
 **Primary statistic.** E(c) = the median over the 4 speech sources of eSTOI(`a3s_<c>`), whole excerpt.
 
+**What counts for the gate.** Only the memo's donor fill counts (memo section 3 step 4: role 2 from role-1 j0–j4 and role 0, role 3 from the following role 0). Two things do not count:
+- the wrong-mask rest (`a3sr_`): it conditions on the guess being wrong, and it is not the memo's fill (section 4);
+- the report-only class `j2hi_inab1`.
+
 **Also reported, for every class and both fill kinds:**
 - speech eSTOI per source and the median;
 - eSTOI over 6 s windows;
 - speech equivalent erasure (eSTOI and LSD < 8 kHz);
-- the eSTOI gain over `r1_mode` (paired, per source, and its median), for both fill kinds;
-- music equivalent erasure (LSD < 8 kHz) and its paired change against `r1_mode`, which is descriptive.
+- the eSTOI gain over `r1_mode` (paired, per source, and its median);
+- the median eSTOI gain over `fill0`;
+- music equivalent erasure (LSD < 8 kHz) and its paired change against `r1_mode`, which is descriptive;
+- the classes reaching 0.60 with each fill kind.
 
 **Fill diagnostics, without decoding**, on role-2/3 ACELP frames per role:
 - the share whose donor has the same coder family;
@@ -222,15 +333,17 @@ INVALID is evaluated first; the other rows follow in table order.
 
 | Outcome | Condition (evaluated in this order) | Consequence |
 |---|---|---|
-| **FILL_SUFFICES** | E(`fill0`) ≥ 0.60 | No hidden-byte recovery is needed for the 0.60 line. Stage 2 is not run. The roles 2–3 ACELP fill becomes a receiver candidate for its own registered test. |
-| **STAGE2_PILOT (class X)** | some small class has E ≥ 0.60; X is the first in the registered order | X is the Stage 2 target. Next is a separately registered syn-dev pilot in the true geometry, testing whether X can be told apart from receiver-available evidence. Stage 2 runs only if that pilot passes (memo section 4). Every class reaching 0.60 is listed. |
-| **DROP_J0TO4_ONLY** | no small class reaches 0.60, E(`j0to4`) ≥ 0.60 | Drop speech hidden-byte recovery (memo kill). A3.S closes, and speech stays at the no-recovery baseline. |
-| **DROP_NONE** | E(`j0to4`) < 0.60 as well | Drop speech hidden-byte recovery. A3.S closes. The contrast with A1's oracle-donor (0.758) and random-late (0.717) rows is reported. |
-| **INVALID** | control C1 or C4 fails, or any source fails its pre-decode checks | No decision (section 8). |
+| **FILL_SUFFICES** | E(`fill0`) ≥ 0.60 | No hidden-byte recovery is needed for the 0.60 line. Stage 2 is not run under this registration. A small class adding 0.10 or more over the fill is flagged, and a later registration may still propose Stage 2. The roles 2–3 ACELP fill becomes a receiver candidate for its own registered test. |
+| **STAGE2_PILOT (class X)** | some memo small class has E ≥ 0.60; X is the first in the gate order | X is the Stage 2 target. Next is a separately registered syn-dev pilot in the true geometry, testing whether X can be told apart from receiver-available evidence. Stage 2 runs only if that pilot passes (memo section 4). Every class reaching 0.60 is listed. |
+| **DROP_J0TO4_ONLY** | no memo small class reaches 0.60, but E(`j0to4`) ≥ 0.60 | Drop speech hidden-byte recovery (memo kill). A3.S closes, and speech stays at the no-recovery baseline. Reopening it, for example with a random-mask fill or the union class, needs a new registration. |
+| **DROP_NONE** | E(`j0to4`) < 0.60 as well | Drop speech hidden-byte recovery. A3.S closes. The contrast with A1's oracle-donor (0.758) and random-late (0.717) rows is reported. Reopening it needs a new registration. |
+| **INVALID** | control C1 or C4 fails, or any source has a FAILED record | No decision (section 8). |
 
-**Flags, which never change the outcome:**
-- **Wrong-mask rest beats the donor fill** by 0.03 eSTOI or more for a class. A Stage 2 pilot, if any, must then compare both fills.
-- **A small class reaches 0.60 only with the wrong-mask rest.** The registered gate is not met. Stage 2 stays gated, and adopting another fill needs a new registration.
+**Headline flags.** These never change the outcome. Every write-up states them next to the verdict (`headline.part_ii_flags`).
+- **The wrong-mask rest beats the donor fill** by 0.03 eSTOI or more for a class. A Stage 2 pilot, if any, must then compare both fills.
+- **A small class (memo or union) reaches 0.60 only with the wrong-mask rest.** That does not meet the gate, and the outcome stands. Under DROP_*, A3.S closes unless a new registration adopts a random-mask fill.
+- **The report-only class `j2hi_inab1` reaches 0.60 while no memo small class does.** The outcome stands, and testing that class needs a new registration.
+- **Under FILL_SUFFICES, a small class adds 0.10 eSTOI or more over `fill0`.** Stage 2 is not run here, but a later registration may still propose it.
 - **The target class worsens median music** equivalent erasure by 3 points or more against `r1_mode`. The pilot registration must then include a music guard.
 
 `acelp_exact` is reported as the ceiling for any role-2/3 ACELP recovery under this policy.
@@ -239,65 +352,87 @@ INVALID is evaluated first; the other rows follow in table order.
 
 | Control | Test | If it fails |
 |---|---|---|
-| **C1 · A1 reproduction** | Every `conceal`, `r1_donor` and `r1_exact` row, and every A1-grid erasure row, of all nine sources, equals A1's `steady.json` on every raw metric and A1-grid equivalent erasure, within 1e-6 absolute. Decoder output is bit-exact, but pystoi's eSTOI varies at about 1e-16 between identical runs (seen in the code checks), hence a tolerance rather than equality | **INVALID**: the run is not in A1's units. Investigate before any decision |
+| **C1 · A1 reproduction** | All nine sources: every `conceal`, `r1_donor` and `r1_exact` row and every A1-grid erasure row equals A1's `steady.json` within 1e-6 absolute, on every raw metric and on A1-grid equivalent erasure. Decoder output is bit-exact, but pystoi's eSTOI varies at about 1e-16 between identical runs (seen in the code checks), so a tolerance is used rather than equality | **INVALID**: the run is not in A1's units. Investigate before any decision |
 | **C2 · Calibration monotone** | A1's rule, per source and metric | That metric is withdrawn for that source, as in A1. For music `lsd_lo`, part (i) uses the remaining sources, and 2 or more withdrawals give INCONCLUSIVE_CAL. Speech decisions use raw eSTOI and need no calibration |
-| **C3 · Construction** | The pre-decode checks of section 5, plus the leak-test positive control, on every source | The source is not decoded. The summarizer writes an **INVALID** summary that lists the failing checks |
+| **C3 · Construction** | The pre-decode checks of section 5, plus the leak-test positive control, on every source | The source is not decoded and gets a FAILED record. The summarizer writes an **INVALID** summary that lists the failing checks |
 | **C4 · Zero change** | Every `erasure_0` decode is sample-identical to the stored clean decode | **INVALID** |
+| **Completeness** | Each of the nine sources has a result file and none has a FAILED record. A FAILED record comes from a failed pre-decode check, a stream hash mismatch, an error on the third attempt, or 3 attempts without completing (section 5) | **INVALID**. The summary lists every FAILED source with its reason |
+
+**C1's remaining risk.** C1 has so far been reproduced on 2 of the 9 sources (section 13): `nov27-programme` (largest deviation 0) and `librivox-en-spc160-duringmusic` (1.4e-14). The other 7 have not been reproduced. A C1 failure on any of them makes the run INVALID and needs an amended registration. The risk looks low: the A1 code is a copy with an identical syntax tree, and the decoder binary, streams and versions are pinned.
 
 ## 9. Every reported quantity (all from `summarize_fill.py`; anything else is labelled exploratory)
+
+**Headline** (`headline`): both outcomes, Dm, Sa, the part (i) and part (ii) flags, the filled role-1 ACELP frames per music source, the Stage 2 target, departures that happened in the run, and the number of reruns.
 
 **Controls:**
 - C1: values compared, the largest deviation and where it occurs, missing rows;
 - C2: the monotone flags for every source and metric;
 - C3: per-strategy check results;
-- C4: identity flags.
+- C4: identity flags;
+- completeness: every FAILED source with its reason, detail and logged errors.
 
 **Part (i):**
-- the outcome and its consequence;
+- the outcome, its consequence and, for NO_SHIP_MUSIC, the Dm reading;
 - Dm, Sa, Cm, A1's style of difference, the number of music sources where mode-aware is better, the paired speech eSTOI difference, and the bootstrap interval for Dm;
+- the robustness block (sources used, sources better, interval, and whether it includes 0 or 3);
+- the role-1 counts per source (ACELP-core filled, MDCT concealed, ACELP with an MDCT donor);
 - the dense-grid Dm and outcome;
 - the per-source table of section 6;
 - the flags.
 
 **Part (ii):**
-- the outcome, the target, and every class reaching 0.60;
+- the outcome, the target, the gate order, the report-only class, and every class reaching 0.60 with each fill kind;
 - E(c) and the wrong-mask E(c) for every class, per source and in medians;
-- the base eSTOI (`r1_mode`) and the paired gains over it, per source and in medians, for both fill kinds;
+- the base eSTOI (`r1_mode`) and the paired gains over it, per source and in medians, for both fill kinds; the gains over `fill0`;
 - the median music change against `r1_mode`;
 - the fill diagnostics;
 - the flags.
 
-**Strategy table.** For every strategy: speech eSTOI, 6 s eSTOI, equivalent erasure (eSTOI, LSD) and music equivalent erasure (LSD, ESR), as medians, on A1's grid and on the dense grid.
+**Strategy table.** For every strategy, as medians on A1's grid and on the dense grid: speech eSTOI, 6 s eSTOI, equivalent erasure (eSTOI, LSD), and music equivalent erasure (LSD, ESR).
 
 **Per source:**
 - every strategy's draw-averaged raw metrics and equivalent erasures;
 - the mode census;
 - the run time of every decode.
 
-**Provenance:** the manifest and protocol hashes, the git HEADs, the versions and the preflight receipt.
+**Provenance:**
+- the manifest and protocol hashes, and the git HEADs;
+- the versions;
+- the registration-gate receipt (preflight included) from the driver and again from the summarizer;
+- the E1-gate receipts;
+- the `run_log.jsonl` digest: invocations, attempts and errors per source, and lines cut by a kill;
+- `run_departures`.
 
 ## 10. Departures from the next-steps memo (and from the task text that set up this track)
 
-1. **"Previous frame."** The fill takes j5–j10 from the preceding frame of the same cycle, which is the role-0 frame. That is what A1's `r1_donor` and the receiver's `role1_donor` do; the memo says "the previous frame". The task text said "the previous frame of the same role". A previous role-1 frame's j5–j10 are hidden themselves, so that reading is not receiver-buildable.
-2. **The comparator.** The mode-blind comparator is `role1_donor` (A1's `r1_donor`), not `role1_smooth`. The receiver uses `role1_smooth` by default for runs of 60 groups or fewer; it is a per-group search that A1's harness does not implement. This is a limit.
+1. **"Previous frame."** The fill takes j5–j10 from the preceding frame of the same cycle, which is the role-0 frame. That is what A1's `r1_donor` and the receiver's `role1_donor` do.
+   - The memo says "the previous frame". The task text said "the previous frame of the same role".
+   - A receiver cannot build the previous role-1 frame, because that frame's j5–j10 are hidden themselves.
+   - The operator confirmed this reading for this registration.
+2. **The comparator.** The mode-blind comparator is `role1_donor` (A1's `r1_donor`), not `role1_smooth`. The receiver uses `role1_smooth` by default, for runs of 60 keyed groups or fewer. It is a per-group search that A1's harness does not implement. SHIP is therefore limited to replacing `role1_donor` (section 6).
 3. **"3 points" made precise.** It is the median of paired per-source differences in A1-grid equivalent erasure (LSD < 8 kHz), unrounded. The A1-style difference of medians is reported beside it.
 4. **"2 draws".** Deterministic strategies run once, because a second draw is bit-identical, as checked. Two draws are used where there is randomness: the `a3sr_` arm. Calibration keeps A1's 3 seeds.
 5. **Added rows:**
    - the `fill0` control;
-   - the `j2hi_inab1` union class;
+   - the `j2hi_inab1` union class (report-only);
    - the `acelp_exact` ceiling;
-   - the `a3sr_` wrong-mask comparator;
+   - the `a3sr_` wrong-mask comparator (never counts for the gate);
    - the `r1_exact` reference;
    - the dense-calibration sensitivity grid.
 
-   Two of them can change a decision: `fill0`, which decides FILL_SUFFICES, and `j2hi_inab1`, one of the six small classes. The others are reported only.
-6. **Classes are mask bits per role, not per frame.** "INA bit 1" means j2 mask bit 1 of the role, exact on all of the role's ACELP frames (it only matters on INA frames, per A1). j2 and j0 bits 5–7 likewise apply to INA frames too.
+   Only `fill0` can change a decision, by deciding FILL_SUFFICES. The others are reported and may raise headline flags.
+6. **Classes are mask bits per role, not per frame.** "INA bit 1" means j2 mask bit 1 of the role, exact on all of the role's ACELP frames (per A1, it only matters on INA frames). Likewise, j2 and j0 bits 5–7 apply to INA frames too.
 7. **Role 1 in part (ii)** is in the mode-aware state; the memo does not say. Roles 2–3 MDCT frames are concealed in every `a3s_` and `a3sr_` strategy.
 8. **The last cycle of each stream.** Role 3 takes its donor from the same cycle's role-0 frame there, because no following frame lies inside the full groups.
-9. **Compute.** 1 worker and about 15 CPU-minutes (section 14), against the memo's "2 workers, under 1 CPU-hour".
-10. **Not run here.** The syn-dev pilot that the memo's Stage 2 gate also needs ("the class can be told apart") is not part of this study.
-11. **What counts as ACELP.** The memo and the task text say "ACELP/INA". Every ACELP-core coder type in the mode table counts, which includes transition (TRA) and audio-GSC (AUD) frames, not only GEN, VOI and INA.
-12. **"0.60" made precise.** It is the median over the 4 speech sources of whole-excerpt eSTOI (A1's speech column), unrounded, with the class's mask bits exact and the buildable donor fill for every other hidden bit. The 6 s window median is reported, not used.
+9. **Compute and timing.** 1 worker and about 14 CPU-minutes (section 14), against the memo's "2 workers, under 1 CPU-hour". The memo says this side item "can run now". It is scheduled after E1 instead, to keep the memo's cap of 3 concurrent workers (operator decision).
+10. **Not run here.** The memo's Stage 2 gate also needs a syn-dev pilot ("the class can be told apart"). That pilot is not part of this study.
+11. **What counts as ACELP.** The memo and the task text say "ACELP/INA". Here every ACELP-core coder type in the mode table counts, which includes transition (TRA) and audio-GSC (AUD) frames, not only GEN, VOI and INA.
+12. **"0.60" made precise.** It is the median over the 4 speech sources of whole-excerpt eSTOI (A1's speech column), unrounded. The class's mask bits are exact and every other hidden bit comes from the buildable donor fill. The 6 s window median is reported, not used.
+13. **`--allow-beside-e1`, if used.** Running beside E1 exceeds the memo's 3-worker cap, because E1 uses 3 workers. The flag exists only for an explicit OK from the owner.
+    - If it is used, the run log, the records and the summary record it.
+    - The write-up must then list it as a departure and cite the owner's OK.
+    - It is not used by default.
+14. **Robustness flags.** The memo's rule has no robustness requirement. The sign-count and interval checks are added as headline flags only, and the memo's thresholds decide (operator decision).
 
 ## 11. Prior uses of the data (this is not held-out data)
 
@@ -308,44 +443,85 @@ INVALID is evaluated first; the other rows follow in table order.
 - the round-1 and round-2 TCX20 studies (the five music sources, now spent for A3.1-T v2);
 - the tcx20-value study and the HQ value studies, both in A1's harness on all nine.
 
-So every result here is a development measurement. Its decisions choose a receiver default and gate a further pilot. Neither is a held-out claim.
+So every result here is a development measurement. Its decisions choose a receiver default and gate a further pilot; neither is a held-out claim.
 
-**What this design phase looked at:**
-- A1's published per-source rows (`steady.json`) for `conceal`, `r1_donor`, `r1_exact`, `early_late_donor` and `early_late_rand`, which give section 6's expectation;
+**What the design phase looked at:**
+- A1's published per-source rows (`steady.json`) for `conceal`, `r1_donor`, `r1_exact`, `early_late_donor` and `early_late_rand`. These give section 6's expectation, including the bootstrap interval of the five A1 differences, computed in this revision from those published values.
 - A1's impulse bit-flip medians for the ACELP families (`impulse-analysis.json`);
 - the mode census per role of the nine streams, from the clear mode bytes only (column 0 of `frames`; no decoding, no hidden byte);
 - the A1 reproduction (section 13): A1's three published strategies and A1's 21 calibration decodes on the whole `nov27-programme` and `librivox-en-spc160-duringmusic` streams.
 
-**Disclosure: the A1 reproduction ran on whole eval streams.** The design-phase rule allowed code checks on tiny inputs only. The reproduction decoded two whole eval streams (30 s and 46 s), though only with strategies whose values A1 had already published. It matched `steady.json` to within 1.4e-14 on every compared value. So it revealed nothing beyond A1's receipt, apart from per-decode timings. No new strategy (`r1_mode`, `a3s_`, `a3sr_`, the dense calibration points) has been decoded on any eval stream.
+**Disclosure: the A1 reproduction ran on whole eval streams.** The design-phase rule allowed code checks on tiny inputs only.
+- The reproduction decoded two whole eval streams (30 s and 46 s), but only with strategies whose values A1 had already published.
+- It matched `steady.json` to within 1.4e-14 on every compared value. So it revealed nothing beyond A1's receipt, apart from per-decode timings.
+- No new strategy (`r1_mode`, `a3s_`, `a3sr_`, or the dense calibration points) has been decoded on any eval stream.
+- The operator must accept this disclosure explicitly at the freeze (section 14).
 
-**The code checks did decode every new strategy on the first 10 groups (12 s) of two prior-pool streams**, and those values are in `results/codecheck_*`. They come from different sources (the prior pool), but they were seen before registration and are stated here so that no one mistakes them for a prediction made blind. They are CODECHECK values, not results:
-- **speech** (`librivox-ko-hyun-02`, whose role 1 is 11% MDCT, more than any eval speech source):
+**The code checks decoded every new strategy on the first 10 groups (12 s) of two prior-pool streams.** Those values are in `results/codecheck_*`. They come from other sources (the prior pool), but they were seen before registration. They are stated here so that no one mistakes them for a prediction made blind. They are CODECHECK values, not results:
+- **speech** (`librivox-ko-hyun-02`; the slice's role 1 is 12.7% MDCT, 19 of 150 frames, and 10.8% over the whole stream, more than any eval speech source):
   - `r1_mode` 0.454 against `r1_donor` 0.474;
   - `fill0` 0.369, below `r1_mode`;
-  - small classes from 0.371 (`ina_b1`) to 0.529 (`j0j2`);
+  - small classes from 0.371 (`ina_b1`) to 0.529 (`j0j2`), with `j2hi_inab1` at 0.399;
   - `j0to4` 0.646 and `acelp_exact` 0.768;
 - **music** (`wjs-01-happy-country`): `r1_mode` was close to `conceal`.
 
-The classes and thresholds come from the memo. The 59-row plan in the current scripts is identical to the plan in the earliest preserved code-check output (`results/attempt1-stale/codecheck_prior-speech-10g.json`, from the previous attempt at this design, which a container restart killed). This attempt changed no class, threshold, fill or ordering. It changed only the run rules, the summarizer's provenance and INVALID handling, the reported quantities, and the protocol text.
+The rerun after the review gave the same values (section 13).
+
+**History of the plan.**
+- The classes and thresholds come from the memo.
+- The 59-row plan in the current scripts is identical to the plan in the earliest preserved code-check output, `results/attempt1-stale/codecheck_prior-speech-10g.json`. That output comes from the first attempt at this design, which a container restart killed.
+- The union class `j2hi_inab1` was already in that plan, so it was not added after any Stage 1 value was seen. It is report-only in this revision anyway.
+- No revision changed a class definition, a threshold, a fill, or the order of the memo's classes.
+- The second attempt changed the run rules, the summarizer's provenance and INVALID handling, the reported quantities, and the text.
+- This revision changed:
+  - the gate (the union class is now report-only);
+  - the run rules (the E1 gate and the incomplete-run rule);
+  - the summarizer's gate;
+  - the headline flags;
+  - the SHIP consequence;
+  - the text (section 15).
+
+**The superseded outputs.** `results/attempt1-stale/` holds the first attempt's four code-check outputs. They stay in the tree, labelled superseded, by the operator's decision; a `README.md` there says so.
+- They are byte-identical to the files of the same names under `results/` in commit `0394a2a`, for example `git show 0394a2a:examples/dec01/a3s-fill/results/codecheck_prior-speech-10g.json`.
+- The second attempt's outputs were written over those paths in the working tree, so git showed them as modified, not deleted. The designer's earlier note said "deleted"; that was wrong.
+- The second attempt's outputs (`results/codecheck_static.json`, `codecheck_prior-speech-10g.json`, `codecheck_prior-music-10g.json` and `codecheck_summary_prior.json`) are in turn superseded by the post-review receipts (`*-postreview.json`, section 13).
+- The A1 reproduction files are the exception: they were not rerun and remain current.
 
 ## 12. Known limits
 
 - **Synthetic encodes.** The nine sources are synthetic encodes, and families are confounded with content: MDCT comes from music, ACELP from speech.
-- **Speech share.** The broadcast is about 35% ACELP-family. The speech sources are 96–100% ACELP-core, so speech results apply to speech programmes, not to the broadcast mix.
+- **Near-pure content only; mixed-mode content is never tested.** Music role 1 is 94.0–99.5% MDCT and speech role 1 is 95.5–99.3% ACELP-core, while the broadcast is about 35% ACELP-family.
+  - The ACELP half of the mode-aware policy is barely exercised on music: 8 frames on nov27 and 9 on seashore.
+  - Generalising either part to broadcast mixes is an assumption. A SHIP is justified on near-pure content only.
+  - The filled role-1 ACELP frames are reported next to Dm for this reason.
+- **`role1_smooth` is not compared.** The receiver's default for runs of 60 keyed groups or fewer is outside this study (departure 2).
+- **Part (i) is nearly settled by A1's rows.** Its new information lies in few frames (section 1), and its expected Dm sits near the threshold (section 6).
+- **Speech share.** The speech sources are 96–100% ACELP-core in roles 2–3, so the part (ii) results apply to speech programmes, not to the broadcast mix.
 - **eSTOI** ignores everything above 8 kHz. No listening test is done.
-- **Steady state.** Every group is assumed keyed. Role 3's following role-0 donor lies in the next group for one of its 15 frames (the frame in the group's last cycle), which needs that group's key on air.
-- **Classes are oracle bits.** Stage 1 prices exact bits only; whether a receiver can find them is Stage 2's pilot.
-- **The 0.48 and 0.60 thresholds and the 3-point margin** come from the memo. They were set after A1's results were known.
+- **Steady state.** Every group is assumed keyed. For one of role 3's 15 frames per group (the frame in the group's last cycle), the following role-0 donor lies in the next group. Using it needs that group's key on air.
+- **Classes are oracle bits.** Stage 1 prices exact bits only. Whether a receiver can find them is the question for Stage 2's pilot.
+- **Thresholds.** The 0.48 and 0.60 thresholds and the 3-point margin come from the memo, and they were set after A1's results were known.
 
 ## 13. Code checks before registration
 
-The code checks below ran on 2026-12-01 between 02:20 and 02:40 UTC, on commit `0394a2a` plus the uncommitted changes to this folder. They used 1 process with BLAS threads pinned to 1, beside E1, without touching it. Every output is in `results/`, and none is a registered measurement. The outputs of the previous attempt that predate its last script edits are kept in `results/attempt1-stale/` and superseded.
+**Current round, after the design review.**
+- **When and where.** The checks ran on 2026-12-01 between 03:28 and 03:30 UTC, at HEAD `77237af` (an E1 snapshot commit on top of `0394c66`) plus the uncommitted changes to this folder's scripts.
+- **Script versions.** The SHA-256 prefixes recorded in the receipts' preflight snapshots are:
+  - `fill_lib.py` `eb61ce71`, unchanged since the A1 reproduction;
+  - `run_fill.py` `8c6d0f1d`;
+  - `summarize_fill.py` `1fd17a60`;
+  - `preflight.py` `433f8418`;
+  - `codecheck.py` `c4a65891`.
 
-1. **Static checks** → `results/codecheck_static.json` (`scripts/codecheck.py static`). All passed.
+  This protocol text was finished after the checks, so the receipts record an earlier draft's hash for this file.
+- **Load.** 1 process at a time, at `nice -n 19`, with BLAS threads pinned to 1, beside E1 without touching it.
+- **Status.** Every output is in `results/`, and none is a registered measurement.
+
+1. **Static checks** → `results/codecheck_static-postreview.json` (`scripts/codecheck.py static`). All passed.
    - **Copies:**
-     - the AST of the copied A1 functions (`strategy_frames` as `a1_strategy_frames`, `decode`, `metrics`, `equivalent_erasure`) and constants equals `steady.py`'s;
+     - the syntax trees of the copied A1 functions (`strategy_frames` as `a1_strategy_frames`, `decode`, `metrics`, `equivalent_erasure`) and constants equal `steady.py`'s;
      - `write_g192` is the same object as `scripts/evs_candidates.py`'s;
-     - the copied `MODE_NAMES` and `mode_family` equal `scripts/build_mask_benchmark.py`'s, read through the AST without importing or running that module, on all 256 mode bytes.
+     - the copied `MODE_NAMES` and `mode_family` equal `scripts/build_mask_benchmark.py`'s on all 256 mode bytes. That module is read through its syntax tree, never imported or run.
    - **Construction checks** on two whole prior-pool streams (`librivox-ko-hyun-02`, 7,500 frames; `wjs-01-happy-country`, 6,000 frames), for all 59 plan rows each:
      - every property held;
      - A1's strategies, including 5 that are not in the plan, are bit-identical to the original `steady.strategy_frames`;
@@ -355,18 +531,45 @@ The code checks below ran on 2026-12-01 between 02:20 and 02:40 UTC, on commit `
      - copying a truth byte (`no_truth_leak`);
      - forgetting to conceal role-1 MDCT frames (`erase_set`);
      - taking class bits from the donor (`class_exact`).
-   - **Decision self-test.** Synthetic tables reach every outcome of both rules, at and around each threshold, including an infinite equivalent erasure and one or two withdrawn calibrations. A synthetic registered folder with one `FAILED` source gives INVALID for both parts, and a missing source is reported as missing.
-   - **Refusals.** The registered driver's gate refused (no manifest; files modified since HEAD). The registered summarizer refused twice: with no registered files, and separately at its provenance gate. No `results/registered/` folder exists.
-2. **Pipeline check on tiny prior-pool slices** → `results/codecheck_prior-speech-10g.json` and `results/codecheck_prior-music-10g.json`, from `run_fill.py --codecheck NAME --pool prior --source S --groups 10`.
-   - All 59 plan rows were decoded on the first 10 groups (600 frames, 12 s) of `librivox-ko-hyun-02` and `wjs-01-happy-country`, against the decode of the unmodified slice. The construction checks passed first, on the slices.
-   - Wall time 32.6 s (speech) and 15.0 s (music).
-   - The summarizer ran on both → `results/codecheck_summary_prior.json`, labelled CODECHECK. Its values are listed in section 11. They are not results.
-   - Against the previous attempt's run of the same plan (on an earlier `fill_lib.py`), all 59 rows had identical ESR, LSD, segmental SNR and overshoot, so the decoder output was the same. eSTOI differed by at most 2.2e-16.
+   - **Decision self-test.** 19 synthetic tables reach every outcome of both rules, at and around each threshold, including an infinite equivalent erasure and one or two withdrawn calibrations.
+     - Every headline flag fires where it should and nowhere else: the sign-count and interval robustness flags, Cm, the A1-style flag, both wrong-mask flags, the report-only flag and the FILL_SUFFICES flag.
+     - The union class never becomes the target.
+     - Both NO_SHIP_MUSIC readings occur.
+   - **`summarize()` end to end** on fully synthetic records for all nine sources, with a synthetic A1 receipt:
+     - the valid baseline gives NO_SHIP_MUSIC (Dm 2.0) and the dense-grid flag (the dense outcome is SHIP);
+     - a 1e-5 change to one A1 row fails C1 and turns both outcomes INVALID;
+     - one non-identical `erasure_0` decode fails C4 and turns both outcomes INVALID.
+   - **Incomplete-run rule**, tested on `run_fill.one_source` with dummy stand-in files in a temporary folder (no eval stream opened):
+     - three logged attempts give a FAILED record with reason `incomplete`;
+     - a hash mismatch gives `sha256_mismatch` at once;
+     - an error logs tracebacks on attempts 1 and 2 without a FAILED record, and gives `error` on attempt 3;
+     - a fourth call reports "failed earlier";
+     - the run-log digest counts attempts, errors and a line cut by a kill;
+     - the INVALID summary gives the reason, and a missing source is reported as missing.
+   - **Refusals:**
+     - the registered driver's gate refused (manifest missing; scripts modified since HEAD);
+     - the registered summarizer refused when run as a subprocess (at its E1 gate, since E1 is running), and refused at its registration gate when called in-process (manifest missing, files modified);
+     - the E1 gate refused on synthetic process lists: E1 running; the check impossible; `--allow-beside-e1` with 2 workers;
+     - it passed with `--allow-beside-e1` and 1 worker (departure recorded) and with no E1 process;
+     - it refused live (E1's processes running);
+     - `preflight.py --write` refused an existing manifest, tested on a temporary stand-in that was left unchanged;
+     - no `MANIFEST.sha256` and no `results/registered/` folder exist.
+2. **Pipeline check on tiny prior-pool slices** → `results/codecheck_prior-speech-10g-postreview.json` and `results/codecheck_prior-music-10g-postreview.json`, from `run_fill.py --codecheck NAME --pool prior --source S --groups 10`.
+   - All 59 plan rows were decoded on the first 10 groups (600 frames, 12 s) of `librivox-ko-hyun-02` and `wjs-01-happy-country`, against the decode of the unmodified slice. The construction checks passed first, on the slices. Wall time was 32.1 s (speech) and 15.5 s (music).
+   - **Against the second attempt's receipts** (`results/codecheck_prior-*-10g.json`): ESR, segmental SNR, overshoot and both LSDs are identical on all 59 rows of both slices. eSTOI differs by at most 3.3e-16 (speech), which is pystoi's floating-point noise.
+   - **Summary.** The summarizer ran on both slices → `results/codecheck_summary_prior-postreview.json`, labelled CODECHECK. Both rules applied end to end, and the values are those of section 11.
+     - With one music source the bootstrap interval cannot be computed, and the interval flag says so.
+     - The music slice has 14 filled role-1 ACELP frames.
 3. **A1 reproduction (C1, C4)** → `results/codecheck_a1repro.json`, from `results/codecheck_a1repro-nov27.json` and `results/codecheck_a1repro-duringmusic.json` (`run_fill.py --codecheck NAME --pool eval --source S --a1-only`).
-   - It ran in the previous attempt, on the current `scripts/fill_lib.py` (SHA-256 prefix `eb61ce71`, recorded in those files), and it was not rerun.
-   - Only A1's three published strategies and A1's 21 calibration decodes ran, on the whole `nov27-programme` and `librivox-en-spc160-duringmusic` streams, compared with A1's `steady.json`.
-   - C1 passed: 240 and 312 values compared, largest deviation 0 and 1.4e-14, no missing rows. C4 passed: every `erasure_0` decode was sample-identical to the stored clean decode.
+   - **When.** It ran once, on 2026-12-01 at about 02:16 UTC (file times 02:16:09–02:16:39). It was not rerun.
+   - **Versions recorded in the files:** git HEAD `67a8656`, `run_fill.py` `d1da4822`, `fill_lib.py` `eb61ce71`, `summarize_fill.py` `1085c05c`, `codecheck.py` `e0ff059c`. `fill_lib.py` is unchanged since, so the reproduction applies to the current harness. The driver's `--pool eval --a1-only` path is unchanged apart from surrounding code.
+   - **What ran.** Only A1's three published strategies and A1's 21 calibration decodes, on the whole `nov27-programme` and `librivox-en-spc160-duringmusic` streams, compared with A1's `steady.json`.
+   - **Result.** C1 passed: 240 and 312 values compared, largest deviation 0 and 1.4e-14, no missing rows. C4 passed: every `erasure_0` decode was sample-identical to the stored clean decode.
    - Section 11 discloses that these were whole eval streams.
+
+**Earlier rounds (superseded).**
+- The second attempt's checks ran 02:28–02:32 UTC, on `0394a2a` plus uncommitted changes → `results/codecheck_static.json`, `codecheck_prior-speech-10g.json`, `codecheck_prior-music-10g.json` and `codecheck_summary_prior.json`.
+- The first attempt's outputs are in `results/attempt1-stale/` (section 11).
 
 Not run: no new strategy on any eval stream, and nothing with `--registered`.
 
@@ -377,14 +580,47 @@ Not run: no new strategy on any eval stream, and nothing with `--registered`.
   - `EVS_dec`, SHA-256 `3e81f982…`, the benchmark registration's binary;
   - the streams, with `examples/nov30/common/prepare_streams.py work/phase1/streams`.
 - **Freeze** (the operator, with the user's go-ahead):
-  1. `python3 examples/dec01/a3s-fill/scripts/preflight.py --write`;
-  2. commit this folder's protocol, scripts and `MANIFEST.sha256`;
+  1. `python3 examples/dec01/a3s-fill/scripts/preflight.py --write`. It refuses if a manifest exists.
+  2. Commit this folder's protocol, scripts and `MANIFEST.sha256`.
   3. `python3 examples/dec01/a3s-fill/scripts/preflight.py` must report no mismatch.
+
+  At the freeze, the operator also accepts or rejects the disclosure in section 11 (the A1 reproduction on two whole eval streams).
+- **Run:** after E1 has finished. Both registered commands refuse otherwise (section 5).
 - **Run time at 1 worker: about 14 CPU-minutes (range 12–25).**
-  - Measured rates, full-stream decodes during the A1 reproduction, with E1 using 3 of the 4 cores:
+  - The rates were measured on full-stream decodes during the A1 reproduction, with E1 using 3 of the 4 cores:
     - music, 0.0151 s per audio-second per decode (nov27: 24 decodes of 30.0 s in 10.9 s);
     - speech with eSTOI, 0.0267 s per audio-second per decode (duringmusic: 24 decodes of 45.7 s in 29.3 s).
   - The plan is 59 decodes per source, over 377.3 s of music and 292.4 s of speech. That gives 377.3 × 59 × 0.0151 ≈ 337 s for music and 292.4 × 59 × 0.0267 ≈ 461 s for speech, about 800 s in all.
-  - The construction checks add about 10 s. They take about 4 s for two whole prior streams.
+  - The construction checks add about 10 s.
   - The longest source, `librivox-ko-hyun-01` (150 s of speech), takes about 4 minutes.
+  - After E1 has finished, the run should be no slower.
 - **Summary.** The summarizer takes seconds.
+
+## 15. Changes after the design review
+
+The review (`design_review.json`) found no blocker, seven should-fix items and seven nits. Every finding is listed below, together with the operator decisions that bind this revision.
+
+| # | Severity | Finding | What changed |
+|---|---|---|---|
+| 1 | should-fix | The registered summarizer checked only the protocol and manifest, not its own file, `fill_lib.py` or the preflight | `summarize_fill.py --registered` now calls `run_fill.registered_gate()`: the manifest and every pinned tracked file must be committed and unmodified, and the strict preflight must pass. Only then does it compare the recorded hashes. The receipt is stored as `registration_gate`. Code check: `refusals.summarize_provenance_gate`. "What enforces it" is rewritten |
+| 2 | should-fix | The part (ii) wrong-mask flag contradicted the DROP consequences; `a3sr_` was not explained | Section 7 now states that only the memo's donor fill counts. Section 4 explains `a3sr_`: a guessed mask, conditioned on being wrong, and not the memo's fill. The flag now says the outcome stands (under DROP_*, A3.S closes unless a new registration adopts a random-mask fill), and the DROP consequences say that reopening needs a new registration. In code: the `decide_stage1` flags and `CONSEQUENCES` |
+| 3 | should-fix | Part (i) is nearly settled by A1's rows; no robustness requirement | Thresholds kept (operator decision). Two headline flags added, the sign count and the bootstrap interval (`decide_fill`, `robustness` block, `ROBUSTNESS:` flags, `headline`). Section 1 says what part (i) can add. Section 6 states before the run that the interval flag is expected to fire |
+| 4 | should-fix | The SHIP consequence claimed more than the study tests | SHIP is limited to replacing `role1_donor`. Replacing `role1_smooth`, or a mode-aware `role1_smooth`, needs its own check. The wording of the switch is fixed to total keyed groups (`len(counters) > 60`) in sections 2, 6 and 10 and in `CONSEQUENCES` |
+| 5 | should-fix | Mixed-mode content is never tested | Limit added (section 12). The per-source filled role-1 ACELP frames are reported next to Dm (`music_role1_acelp_frames_filled`, also in the headline), and the concealed speech role-1 MDCT frames likewise. SHIP says the change is justified on near-pure content only |
+| 6 | should-fix | A planned run beside E1 would exceed the memo's 3-worker cap | Operator decision: the run comes after E1. Both registered commands refuse while `pgrep -f e1_adapter` lists a process (`run_fill.e1_gate`). `--allow-beside-e1` permits 1 worker only, is recorded in the run log, the records and the summary, and is departure 13. `--workers 2` is allowed only after E1, within the cap |
+| 7 | should-fix | No rule for a run that cannot complete | Incomplete-run rule (section 5), implemented in `run_fill.one_source`: `attempt` and `attempt_error` lines, try/except, and FAILED reasons `sha256_mismatch`, `error` and `incomplete`, plus handling of a broken worker pool. Completeness control in section 8. The INVALID summary lists the reasons, and a NOT_RUN rule covers a gate that can no longer pass. Code check: `incomplete_rule` |
+| 8 | nit | The self-test never reached INVALID through C1 or C4, or the dense flag | New `check_summarize_synthetic`: `summarize()` on synthetic records with a C1 failure, a C4 failure and a dense-grid outcome change |
+| 9 | nit | Numeric and record inaccuracies | (a) Speech role-1 MDCT is 0.7–4.5% (sections 1, 3 and 6). (b) The prior slice is 12.7% (19 of 150), the whole stream 10.8%. (c) 14 CPU-minutes throughout. (d) Section 13 item 3 has its own date, HEAD and script hashes. Also, the music census is given exactly (seashore 99.5%, not 100%) |
+| 10 | nit | `results/attempt1-stale/` duplicates git history | Not removed, by operator decision: the folder is kept and labelled superseded (`README.md` added). The designer's note is corrected (the old paths were modified, not deleted), and section 11 cites `git show 0394a2a:…` |
+| 11 | nit | `j2hi_inab1` and FILL_SUFFICES widen the Stage 2 gate | `j2hi_inab1` is now report-only, and the gate is the memo's five classes (`GATE_CLASS_ORDER`). The protocol states the class was in the earliest preserved plan. FILL_SUFFICES now flags a class adding 0.10 or more, and its consequence no longer excludes Stage 2 from a later registration |
+| 12 | nit | The `a3sr_` arm conditions on a wrong guess | Disclosed in section 4 (A1's convention; slightly pessimistic) |
+| 13 | nit | `preflight.py --write` overwrote an existing manifest | It now refuses unless `--force` is given. Tested in `refusals.preflight_write_existing` |
+| 14 | nit | The whole-stream A1 reproduction needs explicit acceptance; C1 has residual risk | C1's remaining risk is stated in section 8. Section 14 asks the operator to accept or reject the disclosure at the freeze |
+
+**Operator decisions applied** (binding for this round):
+- The run is scheduled after E1, with the E1 gate and `--allow-beside-e1` as a recorded departure.
+- The memo's thresholds are kept, with the robustness checks as headline flags only.
+- The "previous frame" reading is kept as departure 1, with its reason.
+- `results/attempt1-stale/` is kept and labelled superseded.
+
+Not changed: no class definition, threshold, fill, seed, plan row or calibration point. `fill_lib.py` is unchanged (`eb61ce71`).

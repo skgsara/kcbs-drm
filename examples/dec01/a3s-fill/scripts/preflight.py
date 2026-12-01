@@ -1,7 +1,8 @@
 """Hash preflight for the A3.S-fill study: refuse a registered run unless every pinned entry matches MANIFEST.sha256.
 
     python3 examples/dec01/a3s-fill/scripts/preflight.py          # check and print (strict if the manifest exists)
-    python3 examples/dec01/a3s-fill/scripts/preflight.py --write  # (freeze only) write MANIFEST.sha256
+    python3 examples/dec01/a3s-fill/scripts/preflight.py --write  # (freeze only) write MANIFEST.sha256; refuses
+                                                                  # if it exists, unless --force is also given
 
 MANIFEST lines are "<value>  <entry>":
   <sha256>   <repo-relative path>   a file
@@ -123,7 +124,12 @@ def check(strict=True):
     return rec
 
 
-def write():
+def write(force=False):
+    """Write MANIFEST.sha256 (the operator, at the freeze).  Refuses if it already exists, unless force: an
+    accidental re-freeze must not silently replace the committed manifest."""
+    if MANIFEST.exists() and not force:
+        sys.exit('preflight: %s exists; refusing to overwrite it (pass --force only for a deliberate re-freeze, '
+                 'which is a new registration)' % MANIFEST)
     lines = ['%s  %s' % (current(e), e) for e in FROZEN]
     MANIFEST.write_text('\n'.join(lines) + '\n')
     print(MANIFEST.read_text())
@@ -131,7 +137,7 @@ def write():
 
 if __name__ == '__main__':
     if '--write' in sys.argv:
-        write()
+        write(force='--force' in sys.argv)
         print(json.dumps(check(strict=True), indent=1))
     else:
         print(json.dumps(check(strict=MANIFEST.exists()), indent=1))

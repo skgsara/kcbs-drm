@@ -1,10 +1,12 @@
-# B0 · Carousel-period check on DEV (registered protocol)
+# B0 · Carousel-period check on DEV (registration draft)
 
 **Track.** B, text-key coverage. Next-steps memo (`docs/next-steps-memo-2026-12-01.md`), section 3 step 5 and section 4 (3).
-**Status.** Written 2026-12-01 for registration. It is frozen by the commit that adds this file together with
-`MANIFEST.sha256` (written by `scripts/preflight.py --write`), the scripts and the tests. The driver refuses the
-registered run unless this file and the manifest are committed and unmodified. Nothing in this folder has read a
-DEV capture, a DEV key file or a DEV phrase-corpus file. Section 11 lists what the design phase did read.
+
+**Status: DRAFT. This protocol is a draft until its `MANIFEST.sha256` is committed.** The operator freezes it: `scripts/preflight.py --write` writes `MANIFEST.sha256`, and one commit adds this file, the manifest, `scripts/`, `tests/` and `.gitignore` together. That commit is the registration. The design snapshots `0394a2a` and `0394c66` ("NOT registered") hold earlier drafts and register nothing. The driver refuses the registered run unless this file and the manifest are committed and unmodified.
+
+Revised 2026-12-01 after the adversarial design review (`design_review.json`; section 12 lists each finding and what changed). Nothing in this folder has read a DEV capture, a DEV key file or a DEV phrase-corpus file. Section 11 lists what the design phase did read.
+
+**Scheduling.** The registered run is scheduled **after E1 finishes** (`examples/dec01/a3t-v2-e1`, 3 workers), so the memo's cap of 3 concurrent workers holds. The driver refuses to start while an `e1_adapter.py` process is running (`pgrep -f e1_adapter`). The flag `--allow-beside-e1` overrides this; it is recorded in `results/b0_run.json`, the summarizer lists it, and it is a departure that needs the owner's explicit OK (section 7). No such start is planned.
 
 ## 1. Question
 
@@ -16,8 +18,10 @@ The shortfall in session M is attributed to the Edogawa 6140 stream, whose carou
 
 The pattern suggests the carousel period changed during the 3.5 h stream (`examples/nov28/prospective-acquisition/README.md`, session-M class B). B0 asks, on DEV data already in git:
 
-- **Q1, reproduction (binding).** Does the frozen carousel tool v1 (`scripts/recover_carousel_keys.py` at `996bbe4`) reproduce its recorded DEV result in this environment? The result is seedless leave-one-capture-out runs agreeing with the frozen labels on 623/623 (3205) and 365/365 (6140) overlapping groups, with no wrong key. Every labelled group is held out, because no seed is loaded.
-- **Q2, planted edits (binding).** On DEV captures re-encrypted with a planted carousel edit, where k ∈ {1, 2, 3, 5} plaintext blocks are deleted or inserted in every pass after an edit point (a period change by −k or +k), does v1 keep its keys on both sides of the edit, with 0 wrong keys? Memo 4(3): if v1 handles the planted edits, the period-change explanation loses support and v2 is skipped.
+- **Q1, reproduction (binding).** Does the frozen carousel tool v1 (`scripts/recover_carousel_keys.py` at `996bbe4`) reproduce its recorded DEV result in this environment? The result is seedless leave-one-capture-out runs agreeing with the frozen labels on 623/623 (3205) and 365/365 (6140) overlapping groups, with no wrong key. **B0 certifies v1's seedless path only.** Sessions M and E ran v1 seeded from their own class-A (fill-crib) keys (`examples/nov28/prospective-acquisition/README.md:86-87`): seeds enter period detection (`recover_carousel_keys.py:760-764`), the seed audit (775-783) and XOR-links from seeds. B0 never runs that path. The session-M run's own "held-out seeds with 0 wrong" check (memo 4(3)) is what covers it.
+- **Q2, planted edits.** DEV captures are re-encrypted with a planted carousel edit: k ∈ {1, 2, 3, 5} plaintext blocks are deleted or inserted in every pass after an edit point, which changes the period by −k or +k. Q2 has two binding parts.
+  - **Q2a, safety.** Does v1 make 0 wrong keys on every planted-edit, matched-null and split capture? Any wrong key stops track B (section 5.2). This is the part that bears on `pro-M-B` and `pro-E-B`, which v1 produced on streams that may hold carousel edits.
+  - **Q2b, mechanism.** v1 picks **one** period per capture (`choose_period`, `recover_carousel_keys.py:489-524`). Gate A matches record families by offset mod P (441-448). So no single P explains a capture with about two or more passes on each side of a period change. For k ≤ 3 the other period is one of the ±3 controls, so v1 confirms nothing (the session-M signature). For k = 5 it confirms one side's period and keeps the other side's keys only where they link across the edit (about 1/pre_passes of the pre-edit side). **v1's design therefore predicts EDIT_NOT_HANDLED** on cells with at least two passes on each side (the *decisive set*, section 4.6), the regime of a 3.5 h stream. Section 4.6 states the mechanical prediction for every cell; the driver records it before any tool run. Q2b asks whether the session-M signature reproduces at DEV pass counts. It also asks whether v1 beats its own design there: EDIT_HANDLED needs at least 0.75 of the matched null's keys on both sides of every evaluable decisive cell. EDIT_HANDLED is not expected. **B0 most likely leaves the memo's default (v2 not skipped) unchanged.** Memo 4(3)'s "skip v2" branch stays reachable only through that surprise.
 - **Q3, oracle split (descriptive).** With the edited capture cut at the edit point, does v1 run separately on each part recover both sides? This is the per-segment use the memo plans for session M.
 
 ## 2. Data
@@ -38,23 +42,30 @@ The full hashes are in `scripts/b0lib.py` (`CAPTURES`) and are checked against s
 
 The frozen tool's default `--phrase-corpus` is a glob over `contrib/kcbsdrm/reference/` (`recover_carousel_keys.py:83`). B0 never uses it. It passes an explicit file list taken from these two files only:
 
-| file | git blob (pinned) | what it is |
+| file | git blob (pinned; the same at 996bbe4 and HEAD) | what it is |
 |---|---|---|
 | `contrib/kcbsdrm/reference/items_2026-11-25.json` | `dd691ca7…3713` | CRC-verified text records of the DEV 3205 capture |
 | `contrib/kcbsdrm/reference/items_2026-11-25_1246KST_merged.json` | `91947121…be1` | CRC-verified text records of the DEV 6140 capture |
 
-**Provenance (checked in code, without opening the files).**
-- `contrib/kcbsdrm/scripts/pair_records.py` writes `items_<TAG>.json` with `tag=<TAG>`.
-- `contrib/kcbsdrm/scripts/pair_segments.py` defaults to `KCBS_SC_FILES` = the two `sf_2026-11-25_0448/0457KST_3205_hik.bin` dumps (one capture) and to `KCBS_SC_TAG = 2026-11-25`.
-- The 1246 file carries that capture's tag.
-- Both file names pass the tool's hard-coded exclusion list. The tool's own test `test_default_corpus_is_the_two_dev_item_files` asserts that its default glob resolves to exactly these two files once exclusions are applied.
+These two files are exactly the default corpus deployed for class B in sessions M and E. That is the corpus that matters for reproduction.
+
+**Provenance (read from code, without opening the files).**
+- `contrib/kcbsdrm/scripts/pair_records.py` writes `items_<TAG>.json` with `tag=<TAG>` (449). Each record carries `ok = a in oks`, i.e. its own CRC verified on that capture's stream, and its text decoded from that stream.
+- `contrib/kcbsdrm/scripts/pair_segments.py` defaults to `KCBS_SC_FILES` = the two `sf_2026-11-25_0448/0457KST_3205_hik.bin` dumps (one capture) and to `KCBS_SC_TAG = 2026-11-25` (18-20). The 1246 file carries that capture's tag.
+- **Inputs chosen by the environment, not established for these files:**
+  - `pair_segments.py` starts by default from LM keys in `reference/sidechannel_text_2026-11-25.txt` (`KCBS_SC_LMKEYS`, lines 4 and 21). That is the `sidechannel_text_*` family excluded below because its provenance is not established.
+  - `pair_crcfix2.py` trains its language model on CRC-verified segments of an environment-chosen list of earlier `*_crc.txt` files (`KCBS_SC_CORPUS`, 26-29).
+  - `pair_records.py` can take earlier `*_crc.txt` or `items_*.json` files as seeds (`KCBS_SC_SEEDS`, 58-63).
+
+  The environment used to build either items file, the merged 1246 file in particular, is not recorded.
+- **Why no TEST or transfer text enters anyway.** The tool reads only rows with `ok` (`recover_carousel_keys.py:204`). An `ok` row is a record whose CRC-16 verifies against the DEV capture's own ciphertext under the recovered key. Its text is therefore DEV broadcast plaintext. Language models, LM keys and seeds affect only *which* DEV records got recovered, never what an accepted record says. A model trained on other text could at worst have helped recover a DEV record. If a DEV broadcast carried the same text as a later TEST broadcast, that overlap is a property of the broadcasts, not a leak from a TEST file. B0 runs only on the two DEV captures, so the question for B0 is only whether the corpus holds non-DEV text, and it does not.
+- Both file names pass the tool's hard-coded exclusion list. The tool's test `test_default_corpus_is_the_two_dev_item_files` (`scripts/test_recover_carousel_keys.py:554-562`) asserts that its default glob resolves to exactly these two files once exclusions are applied.
 
 **Run-time checks.** Before the tool reads either file, the driver checks:
 - it is tracked and unmodified against HEAD;
-- both HEAD's blob and the working file's blob equal the pin;
-- its `tag` field equals the tag in its file name.
+- both HEAD's blob and the working file's blob equal the pin.
 
-The driver then records its sha256.
+The driver then records its sha256 and its `tag` field. The tag is compared with the tag in the file name **descriptively** (`tag_matches_name`): the blob pin already fixes the content 996bbe4 used, so a tag mismatch does not halt the run.
 
 **Excluded, with the reason** (the tool's `EXCLUDED_SOURCES` and the project hygiene rules):
 - every `items_*` / `titles_*` / text file of the sealed TEST captures nov25-2242, nov26-0500, nov26-0642 and nov26-1008;
@@ -68,17 +79,17 @@ The driver then records its sha256.
 
 Syn-dev and syn-test sources are synthetic audio and carry no text, so none can enter.
 
-**Two readings of "leave-one-capture-out".** 996bbe4's commit message is the only receipt for 623/623 and 365/365, and it does not list the corpus.
-- **I1 (primary, the receipt's wording).** Each capture is run with the other capture's items file only: 3205 with the 1246 file, 6140 with the 2026-11-25 file.
-- **I2 (alternative).** Both files: the tool's default corpus, as deployed in sessions M and E, listed explicitly. For DEV this puts the target's own decoded text in the corpus.
+**Two readings of "leave-one-capture-out".** 996bbe4's commit message is the only receipt for 623/623 and 365/365. It does not list the corpus.
+- **I1 (binding, the receipt's procedure).** Each capture is run with the other capture's items file only: 3205 with the 1246 file, 6140 with the 2026-11-25 file. The tool's own test shows that this is what "leave-one-capture-out" means: `resolve_corpus(extra_excludes=['*items_2026-11-25.json'])` leaves only the 1246 file (`test_recover_carousel_keys.py:561-562`). I1 is also the analogue of the session-M use, where the corpus held DEV text and none of the target's own text.
+- **I2 (limited).** Both files: the tool's default corpus, listed explicitly. For DEV this puts the target's own decoded text, decoded with the DEV labels, into the corpus. A reproduction under I2 alone is the distinct status `REPRODUCED_I2_ONLY`, a FAIL_REPRO with its own consequence (sections 5.2 and 5.5). Otherwise I2 is reported descriptively.
 
 ### 2.3 Labels (truth)
 
-Keys are used only as labels, to score recovered keys and to build the planted edits. They are **never** passed to the tool: no `--seeds`, and `load_seeds` is never called.
+Keys are used only as labels, to score recovered keys and to build the planted edits. They are **never** passed to the tool: no `--seeds`, and `load_seeds` is never called. A seeded arm is not part of B0 (section 7, departure 1).
 
 **Order of checks for each key file.**
 1. Its sha256, before it is opened.
-2. Its `counters` member alone, against the sealed TEST counter window 43,730,000–43,772,000. Any row inside the window halts the run before any key byte is read (section 5.1). The memo warns that `keys_2026-11-25.npz` might hold nov25-2242 rows.
+2. Its `counters` member alone, against the sealed TEST counter window 43,730,000–43,772,000. Any row inside the window raises `SealedWindowHalt` before any key byte is read: the outcome HALT_SEALED_WINDOW (section 5.1). The memo warns that `keys_2026-11-25.npz` might hold nov25-2242 rows.
 3. Its npz content hash.
 
 **The label set.** It is rebuilt exactly as `build_mask_benchmark.build_real` built split.json's `labelled` set:
@@ -92,16 +103,16 @@ Keys are used only as labels, to score recovered keys and to build the planted e
 - |L| = 1,104 / 582.
 - Every registered dropped counter is a candidate.
 
-The other in-capture rows (dropped, or partly supported) are kept as a *reference*. They are compared descriptively with any recovered key on those groups and never scored.
+The other in-capture rows (dropped, or partly supported) are kept as a *reference*. They are compared descriptively with any recovered key on those groups and never scored. The content hash of L and of the candidate set is recorded (`labels_sha256`, `candidates_sha256`).
 
-**The held-out half (descriptive).**
-- **Definition.** The groups that the tool's `holdout_split` would hold out at fraction 0.5 and salt `carousel-holdout` (the tool's default), had L been passed as seeds. Like the tool, it is restricted to groups with a received data unit.
-- **Its use.** Its size is compared with the seeded-holdout denominators of the receipt (553 and 294). v1's seedless recovery on it is reported.
+**The held-out half (registered check of the label set).**
+- **Definition.** The groups that the tool's `holdout_split` would hold out at fraction 0.5 and salt `carousel-holdout` (the tool's default), had L been passed as seeds. Like the tool, it is restricted to groups with a received data unit. The same half is also computed for the candidate set.
+- **Registered reading.** The receipt does not name the label set it scored against. If |held-out half of L| equals the receipt's seeded-holdout denominators (553 for 3205, 294 for 6140), that confirms the receipt used L. A mismatch is reported as a label-set difference, with the candidate set's half size beside it. v1's seedless recovery on the half is reported.
 
 ### 2.4 Suspect groups
 
-`examples/nov30/a3h/tcx20/results/wrong_key_check.json` (sha256 `67f0a61c…b7a7`) lists 11 DEV groups whose role-0 frames fail the exact TCX20 or HQ gates, so their labels are suspect.
-- **Arm R.** They stay in L. A disagreement on one still counts as a wrong key, and is flagged `suspect`.
+`examples/nov30/a3h/tcx20/results/wrong_key_check.json` (sha256 `67f0a61c…b7a7`) lists 11 DEV groups whose role-0 frames fail the exact TCX20 or HQ gates under their label key, so their labels are suspect (10 in 3205, for example 43679637 with 15 of 15 TCX20 frames failing; 1 in 6140).
+- **Arm R.** They stay in L. A disagreement on one still counts as a wrong key and stops track B, as the memo requires. It is flagged `suspect` and diagnosed by the registered procedure in section 5.7.
 - **Arms E and S.** They are removed from the label set before construction, so suspect plaintext is never moved.
 
 ### 2.5 Hygiene
@@ -109,18 +120,19 @@ The other in-capture rows (dropped, or partly supported) are kept as a *referenc
 - **Files.** All files are named explicitly; nothing under `contrib/` or `examples/` is globbed or walked.
 - **Flags.** `--allow-sealed-input` is never passed. The driver refuses any command line containing it or any other flag in `FORBIDDEN_FLAGS`.
 - **The tool's guards stay active.** Its path guard checks every `--data-units` path; its sealed-counter check covers every data unit.
-- **Tool inputs.** Planted-edit files are written under `examples/dec01/b0-carousel/work/run/` (gitignored), with names built from `f25`/`f50`/`f75` tags. The test suite checks that these names pass the tool's path guard.
+- **Tool inputs.** Planted-edit files are written under `examples/dec01/b0-carousel/work/run/` (gitignored), with names built from `f25`/`f50`/`f75` tags. The test suite checks that these names, and the resume names (`work/run/resume-<n>/edits/`, `results/resume/<n>/runs/`), pass the tool's path guard.
 - **Untouched data.** No sealed data, session-M/E data, TEST or transfer file is read.
 
-## 3. Run order and the reproduction arm
+## 3. Run order, the reproduction arm, failures and resume
 
 ### 3.1 Order (`scripts/run_b0.py --registered`)
 
 Each step refuses on failure before the next reads anything.
 
+0. **E1 guard.** No running `e1_adapter.py` process, unless `--allow-beside-e1` (recorded; a departure needing the owner's explicit OK).
 1. **Preflight.**
    - `protocol.md` and `MANIFEST.sha256` are committed and unmodified.
-   - Every manifest entry matches (`scripts/preflight.py`): this folder's scripts and tests; the four frozen scripts and the tool's two test fixtures; split.json; the suspect receipt; Python and numpy versions.
+   - Every manifest entry matches (`scripts/preflight.py`): this folder's scripts and tests (including `tests/probe_predict.py`); the four frozen scripts and the tool's two test fixtures; split.json; the suspect receipt; Python and numpy versions.
    - The four frozen scripts equal their commits' blobs:
 
      | script | commit | blob |
@@ -131,12 +143,13 @@ Each step refuses on failure before the next reads anything.
      | `salvage_msc_packets.py` | 9ad95df (the benchmark's `git_head`; same blob at 996bbe4) | `2033fc98…` |
 
    - split.json has its registered sha256.
-   - No earlier `results/` records or `work/run/` folder exist.
+   - A fresh start needs no earlier `results/` records or `work/run/` folder. A resume needs them (section 3.5).
+   - `results/b0_run.json` is written at once, so every start is logged.
 2. **Inputs.** Dumps (names, sizes, sha256) and the key-file registration against split.json; the corpus pins (section 2.2); the suspect receipt.
 3. **Salvage** (section 3.2) and the benchmark group check.
 4. **Labels** (section 2.3).
-5. **Arm R** (section 3.3).
-6. **Arms E and S** (section 4).
+5. **Edit setup and predictions.** For both captures: P0, the edit points and the mechanical prediction of all 48 cells (section 4.6), written to `results/b0_run.json` **before any tool run**.
+6. **The planned runs, in plan order:** arm R for both captures, then per capture the labelled-only null, the split-arm pre part, and per (f, op, k) the edited capture, its matched null and, at f = 0.5, their parts from the edit point. `run_b0.py --plan` prints the plan; the records follow it exactly.
 
 ### 3.2 Salvage
 
@@ -144,7 +157,7 @@ For each capture:
 ```
 python3 scripts/salvage_msc_packets.py <dumps in split.json order> --out work/run/salvage/<3205|6140> --transport-only --save-packets
 ```
-This is the call `build_mask_benchmark.assemble_capture` made (`transport_only=True, save_packets=True`). `--save-packets` adds `packets.npz`, which defines the benchmark groups. `data_units.npz` is identical with or without it. A salvage run that fails or takes longer than 600 s halts the run.
+This is the call `build_mask_benchmark.assemble_capture` made (`transport_only=True, save_packets=True`). `--save-packets` adds `packets.npz`, which defines the benchmark groups. `data_units.npz` is identical with or without it. A salvage run that fails or takes longer than 600 s halts the run. The array-content sha256 of `data_units.npz` and `packets.npz` is recorded; npz files carry write times, so contents rather than file hashes are compared on a resume.
 
 ### 3.3 Arm R (reproduction)
 
@@ -164,17 +177,55 @@ Per capture there are three runs:
 | `R1b-<cap>` | I1 | 1, determinism check |
 | `R2-<cap>` | I2 | 0 |
 
-### 3.4 Scoring a run
+Each R run is scored against L (binding) and, descriptively, against the candidate set (L plus the dropped fully supported rows), with the held-out half of each.
+
+### 3.4 Failed tool runs
+
+- A tool run fails when it exits non-zero, times out (600 s) or leaves no `report.json` / `keys.npz`.
+- **A failed run is retried once at once**, with the same input and command. The failed attempt's output folder is kept as `results/runs/<id>.failed-<n>`, and its logs as `logs/<id>[.attempt2].std{out,err}.txt`.
+- If the retry succeeds, the run counts normally. It is listed under `retried_runs`.
+- If it fails again, the record carries `failed_reproducibly` and the failure kind (`exit`, `timeout`, `signal`, `no_report`), and the driver goes on. Section 5 says how such a run counts.
+- **Environment halts (resumable).** If three consecutive planned runs fail reproducibly, or if less than 200 MiB of disk is free before a run, the driver records the halt in `b0_run.json` and stops. The operator finds the cause, notes it in `addenda.md` and resumes.
+
+### 3.5 Resume after an interruption
+
+A container restart kills the driver. This container restarted twice within about 30 min during E1. The registered run is therefore resumable, following E1's pattern:
+```
+PYTHONDONTWRITEBYTECODE=1 nice -n 10 python3 examples/dec01/b0-carousel/scripts/run_b0.py --registered --resume
+```
+A resume repeats steps 0–5 and then:
+1. **Refusals.** It refuses if:
+   - `b0_run.json` or `b0_plan.json` is missing;
+   - a HALT_SEALED_WINDOW was recorded;
+   - the plan differs from the first start's;
+   - `MANIFEST.sha256` differs from the first start's;
+   - the first start stopped before all labels were recorded (then nothing was run: move `results/` and `work/run/` aside and start afresh).
+2. **Inputs and labels.** The inputs must equal the first start's records. Salvage outputs are reused when their array content equals the recorded content. Otherwise salvage reruns and must give the same content. The label hash, P0, the edit points and every prediction must equal the first start's.
+3. **Records.** It keeps the longest prefix of the plan whose records are valid. A valid record is one of these:
+   - not built;
+   - failed reproducibly;
+   - a run whose `keys.npz` and `report.json` exist and carry the record's content hash.
+
+   A partly written last line ends the prefix. Failed-reproducibly records at the end of the prefix are dropped and rerun, because they immediately preceded the interruption and may be its symptom.
+4. **Cleanup.** It deletes the run folders of planned runs without a kept record (a partial last run).
+5. **Determinism check.** It repeats the last kept completed run into `results/resume/<n>/runs/`, rebuilding its input. The keys' content hash and the input's array-content hash must be identical. If they differ, the resume is refused: no verdict, and the user decides.
+6. **Rewrite and continue.** It rewrites `b0_records.jsonl` with the kept records, keeping the old file as `results/resume/<n>/b0_records.before.jsonl`, and continues in plan order.
+
+Every start and resume is logged in `b0_run.json` (`starts`: time, mode, E1 check, preflight, records kept and dropped, folders removed, determinism check). There is no limit on resumes after interruptions. A resume never changes the protocol, the code or the inputs.
+
+### 3.6 Scoring a run
 
 A recovered key on a counter in the truth set is **correct** if all 16 bytes equal the truth, and **wrong** otherwise. Keys on counters outside the truth set are counted as `outside` and never scored. For arm R:
 - **overlap** is the number of recovered keys on labelled groups;
 - **agree** is the number that are correct.
 
+Disagreements with dropped rows in the descriptive candidate-set score are not wrong keys.
+
 ## 4. Planted-edit arm E and oracle-split arm S
 
 ### 4.1 The labelled-only null and P0
 
-**The null capture.** For each capture, the labelled-only null keeps every received tick of a labelled, non-suspect group, unchanged; unlabelled groups are missing. It runs through the tool as `N-<cap>` with the I1 corpus.
+**The null capture.** For each capture, the labelled-only null keeps every received tick of a labelled, non-suspect group, unchanged; unlabelled groups are missing. It runs through the tool as `N-<cap>` with the I1 corpus. The N run is descriptive: it reports v1's period and keys on the null and enters no class.
 
 **The edit points.**
 - P0 is the most common repeat distance (at least 60 blocks; ties go to the smaller) between identical non-fill, non-zero plaintext blocks of the null.
@@ -200,7 +251,11 @@ An inserted fill block needs only the first two. Unlabelled groups are missing.
 
 **Consequences of the construction.**
 - **One broken record per pass.** The edit falls at an arbitrary tick, so one record per post-edit pass is broken. Real edits replace whole records.
-- **Inserted fill.** Inserted blocks are fill, the carousel's own mandatory separator. Their true key is the group's key, so they cannot make a fill proposal wrong.
+- **Inserted fill.** Inserted blocks are fill, the carousel's own mandatory separator. Their true key is the group's key, so they cannot make a fill proposal wrong. They also give *correct* fill proposals, which real inserted content would not.
+- **Old text after the edit.** Post-edit content is old text that the I1 corpus covers, whereas a real edit brings new text. Phrase proposals are easier after a planted edit than after a real one.
+- **Only labelled groups.** Only fill-crib-labelled groups are present, so the edited capture is sparser than a broadcast but its present groups are the well-behaved ones.
+
+These points make planted edits easier on recall than real edits. They act alike on an edited capture and on its matched null, so they barely move the matched ratios. They do mean that a HANDLED cell is weaker evidence about real edits than a FAILED cell. The safety reading (Q2a) is unaffected: every present key is a label key.
 
 ### 4.3 Cells and matched nulls
 
@@ -210,7 +265,7 @@ A cell is (capture, f, op ∈ {del, ins}, k ∈ {1, 2, 3, 5}): 2 × 3 × 2 × 4 
 
 Both are run with the I1 corpus and scored against their own label keys.
 
-A cell is built only if P0 exists and P0 − k ≥ 60. Otherwise it is recorded as `not_built`, and counts as not evaluable.
+A delete cell is built only if P0 exists and P0 − k ≥ 60; an insert cell only if P0 exists. Otherwise the cell is recorded as `not_built` and counts as not evaluable.
 
 ### 4.4 Sides and the construction check
 
@@ -221,7 +276,11 @@ A cell is built only if P0 exists and P0 − k ≥ 60. Otherwise it is recorded 
 
 Straddle groups are reported but not classified.
 
-**Construction check.** The repeat-distance mode of the edited plaintext from E on must equal the planted period P0 ∓ k when it recurs at all. If it does not, the cell is not evaluable.
+**Construction check** (`b0lib.construction_check`). It counts pairs of identical non-fill, non-zero plaintext blocks at ticks a < b with **b ≥ E**, at distances within P0 ± 10. The earlier copy may lie before E, so the last pre-edit pass pairs with the first post-edit pass at the planted period even when the post-edit region is about one pass long. The check passes when both of these hold:
+- the most common such distance (ties: the smaller) is the planted period P0 ∓ k;
+- the strongest distance near P0/2 and near P0/3 (± 10) stays below 0.2 of the count at the planted period. This catches a P0 that is a multiple of the true period, which the window around P0 alone cannot see.
+
+If no pair falls in the window, the status is `not_applicable`. A `failed` check makes the cell not evaluable.
 
 **Recorded per run:**
 - the tool's chosen period, whether it was confirmed, and its recurring count;
@@ -230,7 +289,8 @@ Straddle groups are reported but not classified.
 - which period it chose relative to P0 and the planted period, and the control count at the planted period when that lies within ±3;
 - XOR-link blocking;
 - keys by provenance;
-- pre and post passes.
+- pre and post passes;
+- the cell's registered prediction (section 4.6).
 
 ### 4.5 Arm S (oracle split, descriptive)
 
@@ -241,7 +301,51 @@ At f = 0.50 only:
 
 Each is run with the I1 corpus and scored against its labels.
 
-### 4.6 Size
+### 4.6 Mechanical prediction and the decisive set (`b0lib.predict_cell`)
+
+For every cell, the driver computes the prediction from the cell's present ticks alone and records it before any tool run (step 5 of section 3.1). It restates v1's period rule (`MIN_CONFIRM_RECORDS = 4`, `CONTROL_OFFSETS = ±1..3`; the test suite checks both against the frozen tool):
+
+- **s_old**: pre-edit ticks with a same-content copy among the pre-edit ticks at P0 (gate-A recurrence at P0).
+- **s_new**: ticks with a copy at the planted period P1 among the post-edit content ticks and the last pre-edit pass. The last pre-edit pass reappears in the first post-edit pass exactly P1 later.
+- **The period v1 picks.** The larger score wins (ties: the smaller period, as the tool). If the two scores are within 15% of each other, either may be picked.
+- **Confirmation.** If |P1 − P0| ≤ 3, the other period is one of the winner's controls. The picked period is then predicted confirmed if s_win / s_lose ≥ 3.0, not confirmed if ≤ 1.6, and uncertain in between. (The tool's rule is "> 2". The tick-based ratio is a proxy for its record counts, off by up to about 1.4× in the synthetic check.) For k = 5 the winner is confirmed, given at least 4 recurring ticks.
+- **Keys per side.**
+  - A confirmed P0 serves the pre-edit side only.
+  - A confirmed P1 serves the post-edit side and the last pre-edit pass. That is about 1/pre_passes of the pre-edit side: the *mechanical pre ratio*, reported for every cell.
+  - An unconfirmed period gives no key: FAILED, with the session-M signature when the other period is a control.
+
+  Side ratios are taken against the matched null's recurring share on that side.
+- **Class.** HANDLED / ONE_SIDED / FAILED at the 0.5 ratio. A side ratio within 0.4–0.6 may fall either way. All scenarios the margins leave open are enumerated, and the predicted class is UNCERTAIN unless they agree.
+
+**The decisive set.** A cell is *decisive* when it has at least two passes of present data on each side: pre_passes = (E − first present tick)/P0 ≥ 2, post_passes = (last present tick − E + 1)/P1 ≥ 2, and at least half of each side's ticks have a copy on their own side. In decisive cells v1's design keeps at most about 1/pre_passes ≤ 0.5 of the losing side, and for k ≤ 3 it is predicted to confirm nothing. The binding planted-edit verdict (section 5.4) is taken over the decisive set.
+
+**Illustrative predictions.** P0 and the counter spans of the DEV captures are unknown at design time. The tool's docstring cites periods of 969 and 700. Assuming every tick is present and the counter span is 3 × the benchmark groups, the predictions are as follows (`*` = session-M signature; `?` = UNCERTAIN):
+
+| capture (assumed P0) | f | pre / post passes | decisive | del k = 1 2 3 5 | ins k = 1 2 3 5 |
+|---|---|---|---|---|---|
+| 6140 (969) | 0.25 | 0.52 / 1.57 | no | H H H H | H H H H |
+| 6140 (969) | 0.5 | 1.05 / 1.04 | no | H H H H | H H H H |
+| 6140 (969) | 0.75 | 1.57 / 0.52 | no | F* F* F* O | F* F* F* O |
+| 6140 (700) | 0.25 | 0.72 / 2.16 | no | H H H H | H H H H |
+| 6140 (700) | 0.5 | 1.45 / 1.44 | no | ? ? ? H | ? ? ? H |
+| 6140 (700) | 0.75 | 2.17 / 0.72 | no | F* F* F* O | F* F* F* O |
+| 3205 (969) | 0.25 | 1.05 / 3.13 | no | H H H H | H H H H |
+| 3205 (969) | 0.5 | 2.10 / 2.09 | **yes** | F* F* F* ? | F* F* F* ? |
+| 3205 (969) | 0.75 | 3.15 / 1.04 | no | F* F* F* O | F* F* F* O |
+| 3205 (700) | 0.25 | 1.45 / 4.32 | no | H H H H | H H H H |
+| 3205 (700) | 0.5 | 2.90 / 2.88 | **yes** | F* F* F* O | F* F* F* O |
+| 3205 (700) | 0.75 | 4.35 / 1.44 | no | ? ? ? O | ? ? ? O |
+
+So, on these assumptions:
+- the decisive set is the eight 3205 cells at f = 0.5;
+- those cells are predicted FAILED with the signature (k ≤ 3) or ONE_SIDED / UNCERTAIN (k = 5);
+- the expected planted-edit verdict is EDIT_NOT_HANDLED with the signature REPRODUCED.
+
+The binding predictions are the ones the driver records from the real present ticks. Gaps in reception, the 85% label coverage and the real P0 change them.
+
+**Calibration (synthetic, section 8; `tests/probe_predict.py`).** 21 synthetic cells were run through the frozen tool at 4.2, 2.9 and 2.1 passes. 13 predictions were definite, and all 13 agreed with the observed class and signature; the other 8 were UNCERTAIN. Those same cells set the upper confirmation bound: at the first setting, 2.5, one of 14 definite predictions was wrong (2.9 passes, del k = 1, f = 0.5: predicted ratio 2.56, tool 49 against 26, not confirmed). Prediction agreement on DEV is descriptive.
+
+### 4.7 Size
 
 | arm | runs |
 |---|---|
@@ -257,54 +361,96 @@ Each is run with the I1 corpus and scored against its labels.
 
 ### 5.1 Halts before any tool run
 
-Any refusal in steps 1–4 of section 3.1 ends the run with no verdict and no tool output. The causes are:
-- a hash, size, blob, tag or registration mismatch;
+Any refusal in steps 0–5 of section 3.1 ends the run with no verdict and no tool output. The causes are:
+- E1 running (without `--allow-beside-e1`);
+- a hash, size, blob or registration mismatch (the corpus tag is descriptive and never halts);
 - a salvage failure;
 - a group, candidate, label or dropped-counter count that differs from split.json.
 
-The operator reports the message to the user. A retry needs a dated addendum explaining the cause, since it means a registered assumption about the inputs was wrong.
+The operator reports the message to the user. Apart from the E1 guard, a retry needs a dated addendum explaining the cause, since it means a registered assumption about the inputs was wrong.
 
-A sealed-window hit in a key file (section 2.3) is a **hygiene halt**:
-- the key bytes are not read;
-- B0 is not retried with that file;
-- the user decides how to proceed.
+**HALT_SEALED_WINDOW (explicit outcome).** If a key file, for example `keys_2026-11-25.npz`, has any row in the sealed TEST counter window, the driver stops before reading any of its key bytes. It records the halt in `results/b0_run.json` (`halts`: kind, capture, file, number of rows in the window), and the summarizer reports the overall outcome HALT_SEALED_WINDOW. B0 then stops:
+- no verdict, and nothing is run;
+- the halt is final: a resume is refused, and B0 is not retried with that file;
+- track B is told that B0 cannot run on the registered labels;
+- the memo's session-M thresholds and the v2 decision are unchanged;
+- the user decides how to proceed. One possibility is a key file cut to the DEV counters by someone with the owner's OK, under a new registration.
 
 ### 5.2 Overall verdict (`summarize_b0.py`)
 
 The rules are checked in this order, and the first that holds applies:
 
-1. **STOP.** Any run of any arm (R, null, E, M, S) has a wrong key.
-2. **INCOMPLETE.** A planned run is missing or failed (non-zero exit, timeout, no report), or a record is duplicated. A run whose report shows seeds or a `holdout` block counts as failed: it would mean the configuration was not seedless.
-3. **FAIL_REPRO.** Reproduction fails: neither I1 nor I2 gives, for both captures, 0 wrong and agree = overlap = 623 (3205) and 365 (6140) exactly. FAIL_REPRO also covers R1 and R1b giving different keys (content sha256).
-4. **PASS.** Otherwise. The reproduction status is `REPRODUCED_I1`, or `REPRODUCED_I2` if only I2 reproduces.
+1. **HALT_SEALED_WINDOW.** Section 5.1.
+2. **STOP.** Any run of any arm (R, null, E, M, S) has a wrong key against its truth set. This holds even if every wrong key lies on a suspect group (diagnosis: section 5.7).
+3. **INCOMPLETE.** Any of these:
+   - a planned run has no record, or a record is duplicated;
+   - a failed run lacks the registered retry (section 3.4);
+   - a report shows seeds or a `holdout` block. That is a configuration error: the run was not seedless.
+4. **FAIL_REPRO.** Any of these:
+   - R1 or R1b failed reproducibly: a tool error on DEV input;
+   - the reproduction status is not `REPRODUCED_I1`;
+   - R1 and R1b give different keys (content sha256).
 
-PASS implies:
-- 0 wrong keys over all 138 runs;
-- the frozen v1 reproduces 623/623 and 365/365 seedless.
+   The reproduction status is one of:
+   - `REPRODUCED_I1`: for both captures under I1, 0 wrong and agree = overlap = 623 (3205) and 365 (6140) exactly, with no rescue by capture order;
+   - `REPRODUCED_I2_ONLY`: only I2 meets that;
+   - `NOT_REPRODUCED`: neither does.
+5. **PASS.** Otherwise.
 
-In a seedless run every labelled group is held out, so this is the memo's "recovers held-out seeds with 0 wrong" in its strictest form: 100% held out.
+**Failed reproducibly, by arm.** Such a run carries no key, so how it counts cannot depend on the result.
+- R1 or R1b: FAIL_REPRO.
+- R2: reported; I2 is then not assessed.
+- N: reported; N enters no class.
+- E or M: that cell is NOT_EVALUABLE, with the reason.
+- S-pre, SE or SM: the split rows that need it are NOT_EVALUABLE.
+
+The failure is described in `addenda.md`.
+
+**PASS implies:**
+- 0 wrong keys in every run that completed;
+- the frozen v1 reproduces 623/623 and 365/365 seedless under I1, and R1 equals R1b.
+
+In a seedless run every labelled group is held out. PASS certifies the seedless path only (section 1); the memo's "recovers held-out seeds with 0 wrong" for the seeded path is left to the session-M run's own check.
+
+**Registered diagnosis fields for a FAIL_REPRO** (in the summary, per capture under I1). They let a FAIL_REPRO be diagnosed without an amendment:
+- the label set: `L_confirmed` when |held-out half| = 553 / 294; `label_set_difference` otherwise; `label_set_difference_candidates_half_matches` when the candidate set's half has the receipt's size;
+- the count: `exact`, `candidate_set_count_matches` (the receipt may have scored the candidate set), `higher_zero_wrong` or `lower_zero_wrong`.
+
+A count that is higher than the receipt's, with 0 wrong keys, is still FAIL_REPRO. The diagnosis then says so, and a B0.1 may register the corrected reading.
 
 ### 5.3 Cell classes
 
 | class | condition |
 |---|---|
 | WRONG | the edited capture or its matched null has a wrong key |
-| NOT_EVALUABLE | the cell was not built; or the construction check failed; or the matched null has fewer than 10 correct keys on the pre or on the post side |
+| NOT_EVALUABLE | the cell was not built; or the construction check failed; or a run of the cell failed reproducibly; or the matched null has fewer than 10 correct keys on the pre or on the post side |
 | HANDLED | the edited capture has at least 0.5 × the matched null's correct keys on **both** sides |
 | ONE_SIDED | the same holds on exactly one side |
 | FAILED | it holds on neither side |
+
+Each evaluable cell also reports `beyond_design`: both side ratios ≥ 0.75. It reports its predicted class and whether it agrees, and its pre ratio against the mechanical pre ratio (`ratio_pre_minus_mechanical`). For k = 5 that comparison, not the flat 0.5, is the reading of the pre side.
 
 ### 5.4 Planted-edit verdict
 
 | verdict | condition |
 |---|---|
+| EDIT_NONE | no planted-edit run took place (HALT_SEALED_WINDOW) |
 | EDIT_WRONG | any WRONG cell, or a wrong key in N or S |
-| EDIT_INCOMPLETE | any E, M, N or S run missing or failed |
-| EDIT_NOT_EVALUABLE | fewer than half of the 48 cells evaluable, or some k with no evaluable cell |
-| EDIT_HANDLED | every evaluable cell HANDLED |
+| EDIT_INCOMPLETE | any E, M, N or S record missing, or failed without the registered retry |
+| EDIT_NOT_EVALUABLE | fewer than 4 evaluable **decisive** cells |
+| EDIT_HANDLED | every evaluable decisive cell is `beyond_design` (both side ratios ≥ 0.75) |
 | EDIT_NOT_HANDLED | otherwise |
 
-The edit verdict binds the v2 decision only when the overall verdict is PASS. The summary lists the cells with the session-M signature.
+**Session-M signature status**, over the evaluable decisive cells with k ≤ 3:
+
+| status | condition |
+|---|---|
+| REPRODUCED | at least half of them show the signature |
+| PARTIAL | some do, but fewer than half |
+| ABSENT | none does |
+| NOT_TESTABLE | there are none |
+
+The edit verdict binds the v2 decision only when the overall verdict is PASS. The summary also lists every cell with the signature and the agreement of the predictions.
 
 ### 5.5 Consequences
 
@@ -312,13 +458,14 @@ The session-M rebuild needs the user's go-ahead (network access, the multi-GB IQ
 
 | overall | edit | consequence |
 |---|---|---|
-| STOP | any | **Track B stops.** No session-M rebuild with v1, no new v1 labels, no v2 written on this evidence. The user is told that the class-B sets v1 produced (`pro-M-B`, `pro-E-B`) need an audit caveat before any further use. Each wrong key is diagnosed afterwards in `addenda.md` (label error, suspect group, or tool error). A diagnosis may motivate a new registration (v1.1 or B0.1) but never reverses the stop. |
-| INCOMPLETE | any | No verdict. Fix the environment only, never the tool, the protocol or the inputs. Record the cause in `addenda.md`, move the partial `results/` aside as `results/attempt-<n>/`, and repeat the whole registered run once. A second INCOMPLETE ends B0 without a verdict, and the user decides. |
-| FAIL_REPRO | any (descriptive) | v1 is not certified in this environment. The session-M rebuild with v1 is not proposed until an unregistered diagnosis explains the difference (salvage outputs, versions, corpus reading) and a B0.1 is registered and passes. The v2 decision is deferred to B0.1. |
-| PASS | EDIT_HANDLED | **Skip v2.** The period-change explanation of the Edogawa 6140 shortfall loses support. v1 may be used for the memo's per-segment session-M run once the user approves the rebuild. If that run still confirms no period, v2 is not written: take the memo's KILL route (template and CRC-constrained record search) and look for another cause, such as stream quality or too few records per pass. Before projecting B's gain, read the per-stream denominators from the session-M seal manifests (with the user's OK). |
-| PASS | EDIT_NOT_HANDLED, signature M in at least one cell | **v2 is not skipped.** The period-change explanation gains direct support on DEV: v1 fails on a planted period change exactly as it did in session M. This makes it a sufficient mechanism, not proof that it happened in session M. The memo's order stands: the per-segment v1 run on session M first (user's OK); if no segment confirms a period, write the one minimal v2 (per-window confirmation stricter than 4 records, consistency between adjacent windows, no XOR-links across an edit) and run it once. B0's planted edits are then v2's development data and cannot be its test. v2 needs freshly registered planted edits (new edit points) and session E. |
-| PASS | EDIT_NOT_HANDLED, no signature-M cell | **v2 is not skipped.** v1 fails differently from session M, so the period-change explanation is neither supported nor refuted. The same order applies, and v2's design must also address the failure mode observed here (reported per cell). |
-| PASS | EDIT_NOT_EVALUABLE | The planted-edit question stays open. The v2 decision is left to the session-M per-segment run, as in memo 4(3). |
+| HALT_SEALED_WINDOW | EDIT_NONE | Section 5.1. B0 stops with no verdict; final; the user decides. |
+| STOP | any | **Track B stops.** No session-M rebuild with v1, no new v1 labels, no v2 written on this evidence. The user is told that the class-B sets v1 produced (`pro-M-B`, `pro-E-B`) need an audit caveat before any further use. Each wrong key is diagnosed afterwards in `addenda.md` (section 5.7). A diagnosis may motivate a new registration (v1.1 or B0.1) but never reverses the stop. |
+| INCOMPLETE | any | No verdict. After an interruption, resume (section 3.5). Otherwise fix the environment only, never the tool, the protocol or the inputs. Record the cause in `addenda.md`, move `results/` and `work/run/` aside as `attempt-<n>`, and repeat the whole registered run once. A second INCOMPLETE ends B0 without a verdict, and the user decides. |
+| FAIL_REPRO | any (descriptive) | v1 is not certified in this environment. The session-M rebuild with v1 is not proposed until an unregistered diagnosis explains the difference, starting from the registered diagnosis fields (salvage outputs, versions, label set, corpus reading), and a B0.1 is registered and passes. With `REPRODUCED_I2_ONLY` the receipt's numbers came from a corpus holding the target's own text. That is a receipt-description mismatch: it certifies v1 seedless only under an own-text corpus, which does not match session M, and B0.1 must say which reading it registers. The v2 decision is deferred to B0.1. |
+| PASS | EDIT_HANDLED | **Skip v2.** In every evaluable decisive cell v1 kept at least 0.75 of the matched null's keys on both sides, which its single-period design does not predict. The period-change explanation of the Edogawa 6140 shortfall loses support. v1 may be used for the memo's per-segment session-M run once the user approves the rebuild. If that run still confirms no period, v2 is not written: take the memo's KILL route (template and CRC-constrained record search) and look for another cause, such as stream quality or too few records per pass. Before projecting B's gain, read the per-stream denominators from the session-M seal manifests (with the user's OK). |
+| PASS | EDIT_NOT_HANDLED, signature REPRODUCED or PARTIAL | **v2 is not skipped; B0 leaves the memo's default unchanged.** The period-change explanation gains direct support on DEV, at DEV pass counts: v1 fails on a planted period change with the signature seen in session M. This makes it a sufficient mechanism, not proof that it happened in session M. B0 was seedless and session M was seeded, so the signature's reproduction does not depend on seeds, but the seeded path was not exercised. The memo's order stands: the per-segment v1 run on session M first (user's OK); if no segment confirms a period, write the one minimal v2 (per-window confirmation stricter than 4 records, consistency between adjacent windows, no XOR-links across an edit) and run it once. B0's planted edits are then v2's development data and cannot be its test. v2 needs freshly registered planted edits (new edit points) and session E. |
+| PASS | EDIT_NOT_HANDLED, signature ABSENT or NOT_TESTABLE | **v2 is not skipped.** v1 fails differently from session M, so the period-change explanation is neither supported nor refuted. The same order applies, and v2's design must also address the failure mode observed here (reported per cell). |
+| PASS | EDIT_NOT_EVALUABLE | The planted-edit question stays open and B0 leaves the memo's default (v2 not skipped) unchanged. The v2 decision is left to the session-M per-segment run, as in memo 4(3). |
 
 ### 5.6 Arm S (descriptive)
 
@@ -327,112 +474,160 @@ The session-M rebuild needs the user's go-ahead (network access, the multi-GB IQ
 - **SPLIT_ONE_SIDED:** exactly one of these holds;
 - **SPLIT_FAILED:** neither holds.
 
-The SM counts give the cost of segmentation itself. A wrong key in any S run makes the overall verdict STOP. Otherwise arm S changes no verdict.
+A split row whose runs failed reproducibly is NOT_EVALUABLE. The SM counts give the cost of segmentation itself. A wrong key in any S run makes the overall verdict STOP. Otherwise arm S changes no verdict.
 
 It may be cited as follows:
 - **With SPLIT_HANDLED, alongside EDIT_NOT_HANDLED:** evidence that per-segment runs work when a segment does not straddle an edit.
 - **With SPLIT_FAILED, alongside a confirmed null:** evidence that half a capture, about two passes, is too short for v1 to confirm a period. This bounds the segment length for the session-M per-segment run.
 
+### 5.7 Diagnosing a wrong key (after a STOP; never reverses it)
+
+For each wrong key, `addenda.md` reports:
+1. The run, the counter, the provenance (fill, opening, phrase, xorlink), the `suspect` flag, and which bytes differ: ks[0..10], the role-0 mask bytes, against ks[11..15], the role-1 bytes j = 0..4.
+2. **For a suspect group:** the role-0 gate evidence for both keys. That is the same exact TCX20-gate and HQ-gate check on the group's role-0 frames that produced `wrong_key_check.json`, run under the label key and under v1's key. The addendum names the script and its commit. This reads a DEV capture and the TCX20 probe in `work/`, and needs nothing beyond what that receipt used.
+3. **A classification**, with the evidence table:
+   - `label_error_likely`: v1's key passes the gates on frames where the label key fails, and fails on none where the label key passes;
+   - `tool_error_likely`: the reverse;
+   - `unresolved`: anything else, including groups with no gate-eligible frame.
+
+   For a non-suspect group, step 2 is run as well, and the classification is reported the same way.
+4. The summary's `wrong_keys_on_suspect_groups` and `wrong_key_count`.
+
+The STOP and its consequences stand whatever the classification. A `label_error_likely` result on every wrong key may motivate a B0.1 with corrected labels, registered afresh.
+
 ## 6. Reported quantities
 
 `results/b0_summary.json` and the printed table report all of the following. The raw per-run records are in `results/b0_records.jsonl`, and the tool outputs in `results/runs/<id>/`.
 
-**Inputs** (from `results/b0_run.json`):
+**Inputs and starts** (from `results/b0_run.json`):
+- every start and resume (`starts`), with the E1 check, the preflight, kept and dropped records, removed folders and the determinism check;
+- halts (`halts`);
 - per capture:
-  - salvage report counts;
+  - salvage report counts and array-content hashes;
   - DU ticks, DU groups and benchmark groups;
   - counter range;
   - label counts: rows, rows outside the capture, candidates, dropped applied, labels, labels with a DU, labels with at least 2 phases;
-- the corpus sha256 and tags;
+  - label and candidate-set hashes, and both held-out half sizes;
+- the corpus sha256 and tags (with `tag_matches_name`);
 - the suspects;
-- P0 and the edit points.
+- P0, the edit points and the 48 registered predictions (`edit_setup`).
 
 **Arm R**, per capture and corpus reading:
 - overlap, agree and wrong;
 - keys, keys outside the labels, and keys by provenance;
 - outside keys compared with the dropped or partial reference rows (descriptive);
+- overlap and agreement against the candidate set (descriptive);
 - the chosen period, whether it was confirmed, the recurring count and the controls;
 - XOR-link blocking;
 - whether the tool emitted a `holdout` block (it must not, since there are no seeds);
-- the held-out half: its size against 553/294, and recovered, agree and wrong on it;
-- determinism (R1 against R1b).
+- the held-out half: its size against 553/294 (`size_matches`), and recovered, agree and wrong on it;
+- determinism (R1 against R1b);
+- the FAIL_REPRO reasons and diagnosis fields.
 
 **Arm E:**
 - per cell:
-  - class and ratios;
+  - class, ratios and `beyond_design`;
   - correct keys per side (pre, straddle, post), edited against matched null;
+  - the registered prediction (class, period, signature, decisive, pass counts, mechanical pre ratio) and whether it agrees;
   - the tool's period, confirmation, recurring count, best control and its offset;
   - the signature-M flag, the chosen-planted flag and the control at the planted period;
   - XOR-link blocking;
   - the construction status;
   - pre and post passes;
   - the null's period;
+- the decisive cells, the number beyond design, and the signature status;
 - tallies by capture, op, k and f;
 - the evaluable count per k;
 - the N runs.
 
 **Arm S:** per cell, the class and the counts listed in section 5.6.
 
-**Verdicts:** the overall verdict, the reproduction status and the edit verdict, with the consequence text; the lists of wrong keys (counter, provenance, bytes differing, suspect flag), missing runs and failed runs.
+**Verdicts:** the overall verdict, the reproduction status and the edit verdict, with the consequence text and the seedless scope. Also:
+- the lists of wrong keys (counter, provenance, bytes differing, suspect flag);
+- missing runs, failed runs, runs failed twice and retried runs;
+- departures needing the owner's OK.
 
 ## 7. Departures from the next-steps memo
 
-1. **`--holdout 0.5` without seeds.** The memo asks for "seedless, with `--holdout 0.5`". In the frozen tool, `--holdout` acts only on `--seeds`, so in a seedless run it is a no-op. It is passed as written. The summarizer treats any run whose report shows seeds or a holdout block as failed (section 5.2). The memo's "recovers held-out seeds with 0 wrong" is read as "0 wrong keys with every labelled group held out", the seedless case. The receipt's seeded 50% holdout (423/553, 226/294) is **not** reproduced, because B0 loads no seeds. In its place B0 reports the denominator check and the seedless recovery on the same held-out half (descriptive).
+1. **`--holdout 0.5` without seeds; seedless certification only.** The memo asks for "seedless, with `--holdout 0.5`". In the frozen tool, `--holdout` acts only on `--seeds`, so in a seedless run it is a no-op. It is passed as written, and the summarizer treats any run whose report shows seeds or a holdout block as a configuration error (INCOMPLETE). The memo's "recovers held-out seeds with 0 wrong" is read as "0 wrong keys with every labelled group held out", the seedless case. **This does not cover v1's seeded path**, which sessions M and E used (section 1). The receipt's seeded 50% holdout (423/553, 226/294) is **not** reproduced. In its place B0 reports the held-out half's size as a check of the label set (section 2.3) and the seedless recovery on it. **No seeded arm.** Loading key files as seeds needs the owner's OK. A possible future extension, with that OK and under its own registration: the driver writes a benchmark-labels npz holding only the checked L rows and passes it with `--seeds` and `--holdout 0.5`, so `load_seeds` never reads a contrib key file. That would reproduce 423/553 and 226/294.
 2. **Key files as labels, never as seeds.** The memo's warning that `load_seeds` reads every row is handled in two ways:
    - B0 never calls `load_seeds`;
-   - before any key byte is read, it refuses a key file with any row in the sealed TEST counter window (section 2.3).
-3. **The corpus is an explicit list, read two ways.** I1 is primary. I2 is the deployed default corpus, run because the receipt does not state the corpus.
+   - before any key byte is read, it refuses a key file with any row in the sealed TEST counter window: the explicit outcome HALT_SEALED_WINDOW (section 5.1).
+3. **The corpus is an explicit list, read two ways.** I1 is binding and is the receipt's procedure. I2, the deployed default corpus, is run because the receipt does not state the corpus. A reproduction under I2 alone is FAIL_REPRO (`REPRODUCED_I2_ONLY`) with its own consequence.
 4. **Planted-edit details the memo leaves open**, all fixed here:
    - the edit position rule: edits at the start of every pass after E;
    - inserted blocks are 0xBB fill;
    - three edit fractions;
    - a matched null per cell;
    - suspects excluded;
-   - the side rule and the 0.5 survival ratio;
+   - the side rule and the 0.5 class ratio;
    - the evaluability floor of 10 correct keys per side;
-   - the construction check.
-5. **Added: arm S** (oracle split at the edit point), descriptive, for the session-M per-segment plan.
-6. **Added: a PYTHONHASHSEED determinism check** (R1b).
-7. **Salvage uses `--transport-only --save-packets`.** These are the benchmark's own settings, needed to rebuild the benchmark's group and label set. The memo names no flags.
-8. **Labels are rebuilt from the key files.** split.json's `labelled` set is rebuilt from the registered key files, its dropped counters and the salvaged packets, with exact count checks. The benchmark's `work/benchmark/real/*.npz` files are not rebuilt in this checkout and are not used.
+   - the construction check (section 4.4).
+5. **Q2 is recast (design review, finding 1).** v1's single-period design predicts the planted-edit outcome, so B0 states the prediction per cell (section 4.6). Q2's binding content is (a) 0 wrong keys and (b) the decisive-set verdict and the signature status. The memo's "if v1 handles the planted edits … skip v2" is read over the decisive set (at least two passes per side, the regime of a long stream) with a 0.75 ratio on both sides, clear of the single-period ceiling of about 1/pre_passes ≤ 0.5. Cells with a short side are reported but do not bind: v1 handles them trivially by linking the short side across the edit.
+6. **Added: arm S** (oracle split at the edit point), descriptive, for the session-M per-segment plan.
+7. **Added: a PYTHONHASHSEED determinism check** (R1b).
+8. **Salvage uses `--transport-only --save-packets`.** These are the benchmark's own settings, needed to rebuild the benchmark's group and label set. The memo names no flags.
+9. **Labels are rebuilt from the key files.** split.json's `labelled` set is rebuilt from the registered key files, its dropped counters and the salvaged packets, with exact count checks. The benchmark's `work/benchmark/real/*.npz` files are not rebuilt in this checkout and are not used.
+10. **Added: resume, retry and environment halts** (sections 3.4 and 3.5), because the container restarts.
+11. **Scheduling.** B0 runs after E1 finishes, so the memo's cap of 3 concurrent workers holds. A start with `--allow-beside-e1` would add a fourth worker beside E1's three. **That is a departure needing the owner's explicit OK**, and the summarizer lists any such start under `departures_needing_owner_ok`. None is planned.
 
 ## 8. Code checks before registration
 
-Every check ran on synthetic data or on code only. No DEV capture, key or corpus file was opened, stat'd or hashed.
+Every check ran on synthetic data or on code only, with `nice -n 19` and one process at a time while E1 ran. No DEV capture, key or corpus file was opened, stat'd or hashed.
 
-- **The test suite: 31 tests, all passing, in about 10 s.**
+- **The test suite: 46 tests, all passing, in about 20–25 s** (rerun after the design-review changes, 2026-12-01; receipt in `results/codecheck_postreview.json`).
   ```
-  TMPDIR=<scratch> PYTHONDONTWRITEBYTECODE=1 python3 -m unittest examples/dec01/b0-carousel/tests/test_b0.py
+  TMPDIR=<scratch> PYTHONDONTWRITEBYTECODE=1 nice -n 19 python3 -m unittest examples/dec01/b0-carousel/tests/test_b0.py
   ```
   - **Source map (`source_of`).** It is the identity before E. Delete skips exactly k blocks per pass, giving period P0 − k. Insert adds exactly k fill slots per pass, using every source once and in order, giving period P0 + k. Bad arguments raise.
-  - **Cell builder on synthetic byte arrays.** Edited ticks are re-encrypted with their own group's key and carry the planted period. The matched null equals the original. Absent ticks are absent only for the stated reasons. The construction check flags a wrong P0. Written files load in the frozen tool's loader, and a corrupted CRC is refused.
-  - **Label loader.** Its checks run in order: sha256 before opening; the sealed-window refusal before any key byte; the content hash. Rows outside the capture's groups are not kept. Candidates, L and the reference rows are computed correctly.
+  - **Cell builder on synthetic byte arrays.**
+    - Edited ticks are re-encrypted with their own group's key and carry the planted period. The matched null equals the original.
+    - Absent ticks are absent only for the stated reasons, and `cell_ticks` equals the builder's present ticks.
+    - Written files load in the frozen tool's loader, and a corrupted CRC is refused.
+  - **Construction check.** It flags P0 + 7, P0 − 7 and 2·P0. On a capture with about 0.65 pass after E and within-pass repeats 75 blocks apart, the old check's mode is 75 (the reviewer's artefact) and the new check passes for all eight (op, k).
+  - **Mechanical prediction.**
+    - At 4.2 passes and f = 0.5, k ≤ 3 is FAILED with the signature and decisive.
+    - k = 5 confirms the planted period and keeps about 1/pre_passes of the pre side (ONE_SIDED at 2.9 passes per side, UNCERTAIN at 2.1).
+    - A short side is HANDLED and not decisive. The decisive bounds and `beyond_design` hold.
+    - The tool's `MIN_CONFIRM_RECORDS` and `CONTROL_OFFSETS` equal the restated constants.
+  - **Label loader.**
+    - Its checks run in order: sha256 before opening; the sealed-window refusal (`SealedWindowHalt`, with the row count) before any key byte; the content hash.
+    - Rows outside the capture's groups are not kept. Candidates, L, the reference rows and the label hash are computed correctly.
   - **Scoring, sides, held-out subset, cell classes, the session-M signature and the planted-control helper.**
   - **Frozen code.** The four scripts equal their commits' blobs.
-  - **Plan mode.** It gives 138 runs and the salvage flags.
+  - **E1 guard** (process lookup replaced).
+    - A running E1 refuses the registered run. `--allow-beside-e1` passes that check only, and it is recorded. The real lookup never counts this process.
+    - `--resume` without `--registered` is refused.
+  - **Plan mode.** It gives 138 runs, by arm, in execution order, with the salvage flags.
   - **Corpus pins.** They equal HEAD's tree entries (a metadata read only), and the file names carry the expected tags.
   - **Argument plumbing.** Every flag the driver passes, and every forbidden flag, exists in the frozen tool's `--help`. Salvage's `--help` lists `--transport-only` and `--save-packets`.
   - **`holdout_half` equals the tool's `holdout_split`.**
-  - **Refusal path.** The registered run is refused before any data is read while protocol.md is not committed.
+  - **Refusal path.** The registered run is refused before any data is read while E1 runs or protocol.md is not committed.
   - **End to end on synthetic data.** The whole driver runs on synthetic dumps made from the frozen tool's synthetic Carousel fixture:
     - the corpus is committed to a throwaway git repository, so the blob check runs for real;
     - salvage and the tool run as subprocesses;
-    - all three arms run, and every planned run has one record, exit 0 and 0 wrong keys;
-    - R1 equals R1b;
-    - the summarizer gives PASS;
+    - all three arms run, and the records follow plan order;
+    - every planned run has one record, exit 0, one attempt and 0 wrong keys;
+    - every cell's prediction is in the receipt and in its E record;
+    - R1 equals R1b, and the summarizer gives PASS and lists the recorded `--allow-beside-e1` start;
     - a corpus blob mismatch is refused before salvage;
-    - a label-count mismatch stops after salvage and before any tool run;
+    - a label-count mismatch stops after salvage and before any tool run, and its resume is refused;
     - no overwrite is allowed, and repository paths are refused in a synthetic configuration.
-  - **The summarizer on fabricated records.** It reaches every overall, edit and split branch, and refuses rescue by capture order.
-- **Timing.** One frozen-tool run on a DEV-sized synthetic carousel (1,459 groups, period 1,018, a corpus of 12,951 eight-unit phrases) took 25 s and recovered 913 keys, 0 wrong.
-- **Power check on the same synthetic carousel** (85% of groups labelled):
-
-  | cell | the tool's period | outcome |
-  |---|---|---|
-  | del k=3, f=0.50 | chose the planted 1,015; not confirmed (the +3 control = P0 had 75 against 106) | 0 keys, session-M signature; matched null: 1,018 confirmed, 321 pre / 253 post correct |
-  | ins k=5, f=0.25 | chose the planted 1,023; confirmed | 126 / 299 correct, against the matched null's 133 / 338: HANDLED |
-
-  No run made a wrong key. So the planted-edit control can distinguish handled from failed cells. Synthetic carousels are cleaner than DEV, so this predicts nothing about the DEV verdict.
+  - **Sealed-window halt, end to end.** A synthetic key archive carries a made-up row at counter 43,750,000. The driver records the halt, runs nothing and refuses a resume. The summarizer gives HALT_SEALED_WINDOW / EDIT_NONE.
+  - **Retry.** A tool run on a missing input fails twice and is recorded as failed reproducibly (`exit`), with both attempts' logs.
+  - **Resume.**
+    - After a partly written record line, the resume keeps 9 records, deletes the partial run folder and repeats run 9 identically. It completes all 26 runs with keys and inputs identical to the uninterrupted run, and the summary is PASS with 2 starts.
+    - Without `work/` and after a trailing failed record, the resume re-salvages to identical content, drops the failed record, reruns it and completes identically.
+    - A resume with no earlier start, or with a changed plan, is refused.
+  - **The summarizer on fabricated records.**
+    - It reaches every overall, edit, signature and split branch. There is no rescue by capture order.
+    - `REPRODUCED_I2_ONLY` is FAIL_REPRO. Failed-twice runs count per arm as in section 5.2.
+    - HANDLED cells below 0.75 are not beyond design. The diagnosis fields, the departures list and the HALT outcome are reported.
+- **Construction check on the reviewer's synthetic carousels** (`tests/probe_predict.py construction`, seconds; receipt in `results/codecheck_postreview.json`). At 4.2, 2.9 and 2.1 passes, all 72 cells (3 f × 2 op × 4 k × 3 captures) pass with the right P0. P0 ± 7 and 2·P0 fail at every pass count. The worst sub-multiple ratio with the right P0 is 0.05; with P0 doubled it is at least 0.34.
+- **Prediction against the frozen tool** (`tests/probe_predict.py tool <scratch dir>`: synthetic, 21 cells, 42 tool runs, 3–8 s per cell, about 2 min of tool time beside E1; receipt in `results/codecheck_postreview.json`). See section 4.6: 13 definite predictions agree, 8 are UNCERTAIN, and no run made a wrong key. In the decisive cells at 4.2 passes the tool's control ratio was 1.5–2.0 where the prediction was 1.46–1.58, all unconfirmed with the signature. For k = 5 the observed pre ratio was 0.36–0.37 against a mechanical 0.45–0.46.
+- **Earlier receipts, still valid:**
+  - One frozen-tool run on a DEV-sized synthetic carousel (1,459 groups, period 1,018, a corpus of 12,951 eight-unit phrases) took 25 s and recovered 913 keys, 0 wrong.
+  - On it, del k = 3 at f = 0.5 confirmed nothing, with 0 keys and the session-M signature (the +3 control, P0, had 75 against 106). ins k = 5 at f = 0.25 confirmed 1,023 and was HANDLED. Both match the mechanical prediction.
 - **Not run:** anything on DEV data; the registered run; `preflight.py --write`.
 
 ## 9. Prior uses of the data
@@ -445,6 +640,7 @@ Every check ran on synthetic data or on code only. No DEV capture, key or corpus
 - **The phrase-corpus files** were:
   - the default corpus of sessions M and E (class B);
   - used in v1's development.
+- **The prediction's bounds** were set on synthetic carousels only (section 4.6), never on DEV.
 - **Not touched:** sessions M and E, the TEST captures, the transfer split and syn-test. B0 uses none of them.
 
 ## 10. Running it
@@ -453,29 +649,32 @@ Every check ran on synthetic data or on code only. No DEV capture, key or corpus
    ```
    python3 examples/dec01/b0-carousel/scripts/preflight.py --write
    ```
-   Then commit `protocol.md`, `MANIFEST.sha256`, `scripts/`, `tests/` and `.gitignore` together.
-2. **Run.** It must not overlap E1 beyond one worker:
+   Then commit `protocol.md`, `MANIFEST.sha256`, `scripts/`, `tests/` and `.gitignore` together. Until that commit this protocol is a draft.
+2. **Run, after E1 has finished.** The driver refuses while an `e1_adapter.py` process runs:
    ```
    PYTHONDONTWRITEBYTECODE=1 nice -n 10 python3 examples/dec01/b0-carousel/scripts/run_b0.py --registered
    ```
-   It uses one process and one tool subprocess at a time.
-3. **Summarize:**
+   It uses one process and one tool subprocess at a time. `--allow-beside-e1` is not to be used without the owner's explicit OK (section 7, departure 11).
+3. **After an interruption** (container restart, environment halt), check the cause, note it in `addenda.md` if it was not a plain restart, and resume:
+   ```
+   PYTHONDONTWRITEBYTECODE=1 nice -n 10 python3 examples/dec01/b0-carousel/scripts/run_b0.py --registered --resume
+   ```
+   Commit `results/b0_records.jsonl`, `b0_run.json` and `b0_plan.json` now and then during the run (as E1 does), so that a lost container does not lose the records.
+4. **Summarize:**
    ```
    python3 examples/dec01/b0-carousel/scripts/summarize_b0.py
    ```
-   Then commit `results/` (records, run receipt, summary and the tool outputs); `work/` stays untracked.
+   Then commit `results/`: the records, the run receipt, the summary, the tool outputs and `resume/`. `work/` stays untracked.
 
 **Run time.**
-- **Estimate: about 40–75 min in one process**, plus about 1 min of salvage.
+- **Estimate: about 40–75 min in one process**, plus about 1 min of salvage and a few seconds of predictions.
 - The basis: 138 tool runs at 25 s for the DEV-sized synthetic capture; 3205 runs take about 20–30 s, 6140 runs about half that, and split runs about half again.
-- The upper end allows a DEV corpus up to twice the synthetic one.
+- The upper end allows a DEV corpus up to twice the synthetic one. A resume adds one repeated run.
 - No single run is expected to exceed 1 min; the hard limit is 600 s.
-
-**Container restarts.** The run is not resumable. An interrupted run is INCOMPLETE (section 5.5): move `results/` aside as `results/attempt-<n>/`, delete `work/run/`, note it in `addenda.md`, and rerun once from the start.
 
 ## 11. Design-phase hygiene record
 
-**Read by explicit path:**
+**First design round (read by explicit path):**
 - the memo, the handoff, the roadmap and the handoff review;
 - `examples/nov28/prospective-acquisition/README.md`;
 - `examples/nov28/blind-mask-benchmark/split.json`: the top-level keys, and only the `dev` split printed;
@@ -486,10 +685,49 @@ Every check ran on synthetic data or on code only. No DEV capture, key or corpus
 - `contrib/kcbsdrm/README.md` and `contrib/kcbsdrm/scripts/pair_records.py`, `pair_segments.py` and `pair_crcfix.py`, as grep lines of code;
 - grep lines of `contrib/kcbsdrm/scripts/pair_fill.py`, `pair_plaintext.py` and `pair_analyze.py`.
 
-**Git metadata only:** `git ls-tree`, `git cat-file -s` (sizes) and `git log` for the two corpus files.
+**First round, git metadata only:** `git ls-tree`, `git cat-file -s` (sizes) and `git log` for the two corpus files.
+
+**Fix round after the design review (read by explicit path):**
+- this folder, including `design_review.json`, and the reviewer's synthetic probe scripts in the session scratchpad;
+- the memo (section 3 steps 0 and 5, section 4 (3)) and the handoff (the E1 resume pattern and the data-hygiene disclosures);
+- `scripts/recover_carousel_keys.py`: the docstring and lines 190–215, 420–540 and 700–860;
+- `scripts/test_recover_carousel_keys.py`: the Carousel fixture (36–96) and lines 550–565;
+- `contrib/kcbsdrm/scripts/pair_segments.py` 1–25, `pair_crcfix2.py` 1–35, `pair_crcfix.py` 10–25, and `pair_records.py` 55–64 and 440–452 (code only);
+- `examples/nov30/a3h/tcx20/results/wrong_key_check.json`: its top-level keys, the `inputs_sha256` block (DEV file hashes, already pinned in `b0lib.py`), `captures`, `summary` and one group row;
+- `scripts/salvage_msc_packets.py`: a grep for its output-folder handling;
+- `pgrep -f e1_adapter`, which printed process ids only.
+
+Synthetic checks ran in the scratchpad, one process at a time at `nice -n 19`. No `__pycache__` was written. E1's folder and process were not touched.
 
 **Disclosures:**
-- **File names printed.** `git show --stat 2fe3e43`, run to find the corpus files' provenance, printed the names (not the contents) of every file that commit added, including sealed TEST items and text files and the March transfer dumps. `test_recover_carousel_keys.py` lines 500–640, read for the corpus test, also list sealed file names in its exclusion test.
+- **File names printed (first round).** `git show --stat 2fe3e43`, run to find the corpus files' provenance, printed the names (not the contents) of every file that commit added, including sealed TEST items and text files and the March transfer dumps. `test_recover_carousel_keys.py` lines 500–640, read for the corpus test, also list sealed file names in its exclusion test.
+- **File names printed (fix round).** Reading `test_recover_carousel_keys.py` lines 550–565 printed the test's assertion set of excluded names, which includes one sealed TEST items file name (nov25-2242) and two `titles_*` names. These were names only, and the name is not repeated here.
 - **The killed attempt's draft** pinned sha256 values for the two corpus files without recording where they came from. They were removed and replaced by blob pins. Whether that attempt hashed the corpus files is not known; they are neither capture nor key files.
-- **One hash line printed.** A search for "623" over `docs/` and the top level of `scripts/` printed one line of `scripts/run_sealed_test.py`: a sha256 value from its file list. The script was not run.
+- **One hash line printed (first round).** A search for "623" over `docs/` and the top level of `scripts/` printed one line of `scripts/run_sealed_test.py`: a sha256 value from its file list. The script was not run.
 - **Nothing printed or hashed:** no DEV capture, DEV key file, TEST, transfer or session-M/E file was opened, listed or hashed. No glob or walk ran under `contrib/` or `examples/`.
+
+**For the project's pending hygiene record** (memo section 3 step 0; the record is kept with the handoff's data-hygiene disclosures). This folder cannot write there, so the operator copies these two items in:
+1. Files were written outside any track folder around the killed B0 attempt: `scripts/__pycache__/recover_carousel_keys.cpython-313.pyc` (01:57 UTC) and the `.pyc` files of `test_recover_carousel_keys` / `test_text_records` (about 02:00 UTC). They are gitignored. Which session wrote them is not established, and they are not to be deleted until that is checked.
+2. A design-phase `git show --stat 2fe3e43` printed the names of sealed TEST and transfer files (names only).
+
+## 12. Changes after the design review
+
+The review (`design_review.json`) reported no blocker, 7 should-fix findings and 6 nits. Each is listed with what changed. The operator's decisions for this round are binding: B0 runs after E1, no seeded arm, and an explicit outcome for a sealed-window hit.
+
+| # | finding (severity) | what changed |
+|---|---|---|
+| 1 | The planted-edit verdict follows from v1's single-period design; EDIT_HANDLED is practically unreachable; "predicts nothing about the DEV verdict" is wrong (should-fix) | Q2 recast as Q2a safety and Q2b mechanism (section 1). `b0lib.predict_cell` states each cell's predicted period, confirmation, signature and class from its present ticks; the driver records all 48 predictions before any tool run (sections 3.1 step 5 and 4.6), with an illustrative table and a synthetic calibration (13 of 13 definite predictions agree). The binding edit verdict is taken over the decisive set (at least two passes per side), where EDIT_HANDLED needs ≥ 0.75 on both sides (sections 5.4 and 7, departure 5). The protocol says plainly that EDIT_NOT_HANDLED is expected and that B0 most likely leaves the memo's default unchanged. A signature status is added (REPRODUCED / PARTIAL / ABSENT / NOT_TESTABLE). The k = 5 pre ratio is reported against the mechanical pre ratio (`ratio_pre_minus_mechanical`). The "predicts nothing" sentence is gone. |
+| 2 | The construction check fails by artefact when the post-edit region is about one pass long (should-fix) | `construction_check` now counts pairs whose later copy is at or after E, so pre-to-post pairs count, within P0 ± 10. A sub-multiple guard (near P0/2 and P0/3) still catches a doubled P0 (section 4.4). New tests: the reviewer's short-region scenario passes; P0 ± 7 and 2·P0 fail. All 72 cells of the reviewer's synthetic carousels pass. |
+| 3 | The 40–75 min run is not resumable despite container restarts (should-fix) | Resume added on E1's pattern (section 3.5, `--resume`): it verifies inputs, salvage content, labels, predictions and records against the first start; keeps valid records; deletes a partial run folder; repeats the last completed run as a determinism check; continues in plan order. Every start is logged, records are fsynced, and receipts are written atomically. The INCOMPLETE row now says resume first. Two end-to-end resume tests. |
+| 4 | PASS was read as certifying the seeded path that sessions M and E used (should-fix) | "Strictest form" dropped. Sections 1, 5.2, 5.5 and 7 (departure 1) and the summarizer's consequence text state that B0 certifies the seedless path only and that the session-M run's own held-out-seed check covers the seeded path. The signature rows note that session M was seeded. Per the operator, there is no seeded arm; it is recorded as a possible future extension that needs the owner's OK. |
+| 5 | A fourth worker beside E1 breaks the memo's 3-worker cap and is not listed (should-fix) | Per the operator, B0 is scheduled after E1 (Status, section 10). The driver refuses while `pgrep -f e1_adapter` finds a process, unless `--allow-beside-e1` is given. The flag is recorded in `b0_run.json`, listed by the summarizer under `departures_needing_owner_ok`, and is section 7's departure 11. Tests cover it. |
+| 6 | The corpus provenance argument omits the LM-key, LM-corpus and seed inputs of the pair pipeline (should-fix) | Section 2.2 now lists `KCBS_SC_LMKEYS` (default `sidechannel_text_2026-11-25.txt`), `KCBS_SC_CORPUS` and `KCBS_SC_SEEDS`, says the environment used is unrecorded, argues that `ok` rows are CRC-verified DEV plaintext so no TEST or transfer text can enter whatever helped recover them, and notes that the two files are the deployed corpus of sessions M and E. |
+| 7 | A PASS through I2 alone would certify a configuration that matches neither the receipt's procedure nor session M (should-fix) | I1 is binding, with the tool's test at `test_recover_carousel_keys.py:554-562` cited as its evidence. Only-I2 reproduction is the distinct status `REPRODUCED_I2_ONLY`, a FAIL_REPRO with its own stated consequence (sections 2.2, 5.2 and 5.5). Summarizer and tests changed. |
+| 8 | The corpus tag check repeats the blob pin and could halt on correct content (nit) | The tag is recorded descriptively (`tag_matches_name`) and never halts (sections 2.2 and 5.1). |
+| 9 | The receipt's label set is unnamed; a higher count with 0 wrong also gives FAIL_REPRO without a diagnosis path (nit) | Registered beforehand: a held-out half of size 553/294 confirms L, and a mismatch is a label-set difference. R runs are also scored against the candidate set, with its own half. The summary carries registered diagnosis fields for a FAIL_REPRO (section 5.2). |
+| 10 | A disagreement on a suspect label stops track B with no stated diagnosis (nit) | STOP kept as the memo requires. Section 5.7 registers the diagnosis: bytes differing, role-0 TCX20 and HQ gate evidence for both keys, a classification, and how it is reported. It never reverses the STOP. The summary counts wrong keys on suspect groups. |
+| 11 | Planted edits are easier on recall than real edits (nit) | Section 4.2 lists correct fill proposals from inserted fill, old text covered by the I1 corpus, and labelled-only groups, and what that means for reading HANDLED against FAILED cells. |
+| 12 | Two items belong in the project's pending hygiene record (nit) | Section 11 states both for the operator to copy into the pending hygiene record, which this folder cannot write. The `.pyc` files are left alone. |
+| 13 | "Fix the environment only" assumes every failure is environmental (nit) | A failed tool run is retried once at once. A run that fails twice is recorded as failed reproducibly and counts per arm (R1/R1b: FAIL_REPRO; E/M: the cell is NOT_EVALUABLE with the reason; R2, N, S: reported), plus an addendum (sections 3.4 and 5.2). Three consecutive such runs, or low disk, halt the run for a resume. |
+
+Not changed: the reproduction targets, the label rebuild, the 48-cell design, the 0.5 class ratio, the evaluability floor and arm S. The thresholds named above were set on code and synthetic data only, before any DEV run.

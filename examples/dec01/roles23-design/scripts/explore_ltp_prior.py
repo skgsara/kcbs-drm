@@ -70,6 +70,10 @@ def main():
     res['summary'] = dict(roles=len(r), lag_top1=float((lr == 1).mean()), lag_top2=float((lr <= 2).mean()),
                           gain_top1=float((gr == 1).mean()), gain_top2=float((gr <= 2).mean()),
                           both_top1=float(((lr == 1) & (gr == 1)).mean()),
+                          # added after the design review: the joint the option-B set needs (lag top-2 x gain top-2)
+                          both_top2=float(((lr <= 2) & (gr <= 2)).mean()),
+                          lag_top2_gain_top1=float(((lr <= 2) & (gr == 1)).mean()),
+                          lag_top1_gain_top2=float(((lr == 1) & (gr <= 2)).mean()),
                           by_cycles={'2-4': dict(n=int(((nc >= 2) & (nc <= 4)).sum()),
                                                  lag_top1=float((lr[(nc >= 2) & (nc <= 4)] == 1).mean()) if ((nc >= 2) & (nc <= 4)).any() else None,
                                                  gain_top1=float((gr[(nc >= 2) & (nc <= 4)] == 1).mean()) if ((nc >= 2) & (nc <= 4)).any() else None),
