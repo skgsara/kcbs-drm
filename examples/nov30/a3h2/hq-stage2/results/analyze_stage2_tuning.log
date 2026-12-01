@@ -1,0 +1,11 @@
+n = 14
+base (control: byte-wise beam, width 256, hash tie-break)                                  [0, 3, 4, 5, 6, 7, 9, 10, 10]
+tie (baseline ranking, whole tie groups handed on; cost = tie-inclusive count)             [0, 2, 3, 5, 5, 7, 9, 10, 10]
+defer (S176 exhaustive -> top 4096 -> S200 over 1,048,576 children)                        [0, 3, 4, 6, 7, 8, 10, 11, 11]
+defer, tie-inclusive                                                                       [0, 2, 3, 5, 6, 8, 10, 11, 11]
+self lam=0.25 (defer top-2048 re-ranked by S200 + lam*SELF200)                             [0, 2, 3, 4, 6, 6, 10, 11, 11]
+self lam=0.50 (defer top-2048 re-ranked by S200 + lam*SELF200)                             [1, 2, 3, 3, 4, 6, 8, 8, 11]
+self lam=1.00 (defer top-2048 re-ranked by S200 + lam*SELF200)                             [1, 2, 3, 3, 5, 5, 6, 6, 9]
+d224 (defer top-256 re-ranked by max_j8 S224)                                              [6, 9, 10, 11, 11, 11, 11, 11, 11]
+d224, tie-inclusive                                                                        [6, 9, 10, 11, 11, 11, 11, 11, 11]
+{'base: truth not among the 256 (j5,j6) kept': 2, 'defer: truth (j5,j6) not in the top 4096 by S176': 1}

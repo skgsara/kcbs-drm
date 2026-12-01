@@ -1,0 +1,66 @@
+1 5 0a rank 1 ties 0 margin 0.1104 ff rank 1 ff margin 0.11035536101426335
+1 6 01 rank 1 ties 0 margin 0.1015 ff rank 1 ff margin 0.10151761254158675
+1 7 77 rank 1 ties 0 margin 0.0844 ff rank 1 ff margin 0.08438084179963712
+1 8 d2 rank 1 ties 0 margin 0.0418 ff rank 1 ff margin 0.04177506335304093
+1 9 2a rank 1 ties 0 margin 0.0085 ff rank 1 ff margin 0.00851529509984239
+1 10 e3 rank 29 ties 7 margin -0.0007 ff rank 29 ff margin -0.0007365698051173819
+2 0 dd rank 1 ties 0 margin 0.0393 ff rank 1 ff margin 0.03933695950224059
+2 1 7f rank 1 ties 0 margin 0.1295 ff rank 1 ff margin 0.12950377253421053
+2 2 c4 rank 1 ties 0 margin 0.0816 ff rank 1 ff margin 0.08161125425794924
+2 3 16 rank 1 ties 0 margin 0.0965 ff rank 1 ff margin 0.09646544797672707
+2 4 16 rank 1 ties 0 margin 0.1090 ff rank 1 ff margin 0.10898737237161527
+2 5 ee rank 1 ties 0 margin 0.1018 ff rank 1 ff margin 0.10178700674729724
+2 6 bf rank 1 ties 0 margin 0.1019 ff rank 1 ff margin 0.1019269065123165
+2 7 87 rank 1 ties 0 margin 0.0645 ff rank 1 ff margin 0.06448735980226772
+2 8 9a rank 1 ties 0 margin 0.0329 ff rank 1 ff margin 0.03293334913529522
+2 9 61 rank 1 ties 0 margin 0.0161 ff rank 1 ff margin 0.016055179495956806
+2 10 43 rank 27 ties 5 margin -0.0011 ff rank 27 ff margin -0.0010568576653555706
+3 0 9a rank 1 ties 9 margin 0.0000 ff rank 1 ff margin 0.0
+3 1 09 rank 1 ties 0 margin 0.1117 ff rank 1 ff margin 0.11172962899914773
+3 2 6b rank 1 ties 0 margin 0.0905 ff rank 1 ff margin 0.09053529079839939
+3 3 98 rank 1 ties 0 margin 0.1082 ff rank 1 ff margin 0.10816923816681623
+3 4 e7 rank 1 ties 0 margin 0.1244 ff rank 1 ff margin 0.12443356019455121
+3 5 a3 rank 1 ties 0 margin 0.0893 ff rank 1 ff margin 0.08934484379922636
+3 6 0d rank 1 ties 0 margin 0.0850 ff rank 1 ff margin 0.08504712038972906
+3 7 ba rank 1 ties 0 margin 0.0852 ff rank 1 ff margin 0.08515986428886291
+3 8 0d rank 1 ties 0 margin 0.0324 ff rank 1 ff margin 0.032411589494895976
+3 9 c0 rank 3 ties 0 margin -0.0028 ff rank 3 ff margin -0.0027677299476580597
+{
+ "R0->R1": {
+  "S_claim": 0.8508199630706852,
+  "baseline_mean": 0.6863367666095553,
+  "baseline_sd": 0.021844262842224425,
+  "z": 7.529812182226075,
+  "baseline_max": 0.7391961481931522,
+  "n_cycles": 8,
+  "mad_claim": 0.7397710680961609
+ },
+ "R1->R2": {
+  "S_claim": 0.8532994792726302,
+  "baseline_mean": 0.6876044471837888,
+  "baseline_sd": 0.023241893192640233,
+  "z": 7.1291538393830285,
+  "baseline_max": 0.7468014242582847,
+  "n_cycles": 9,
+  "mad_claim": 0.7393931746482849
+ },
+ "R2->R3": {
+  "S_claim": 0.849895950722868,
+  "baseline_mean": 0.6766721014730219,
+  "baseline_sd": 0.021943619443344744,
+  "z": 7.8940418055045605,
+  "baseline_max": 0.73686873204036,
+  "n_cycles": 8,
+  "mad_claim": 0.845455527305603
+ },
+ "R3[c14]->next R0[c0]": {
+  "next_r0_c0_mode": "f8",
+  "valid": true,
+  "is_transient_next": 0,
+  "S_claim": 0.8973842556480754,
+  "mad_claim": 0.6818098425865173,
+  "baseline_mean": 0.7173265146125217,
+  "baseline_sd": 0.05760514306720406,
+  "z": 3.1257233546923477
+ }
+}

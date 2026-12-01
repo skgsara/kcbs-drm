@@ -1,0 +1,1973 @@
+===== primary {'var': 'n_gate', 'K': 2, 'zstar': 2.0, 'source': 'results/calibration.json (protocol.md section 7)'}
+{
+ "sampled": 100,
+ "eligible": 100,
+ "sampled_below_K": 0,
+ "eligible_mixed_roles": 68,
+ "eligible_by_source": {
+  "librosa-brahms": 21,
+  "librosa-fishin": 41,
+  "librosa-vibeace": 29,
+  "nov27-programme": 9
+ },
+ "positive_control_truth_passes_gate": {
+  "k": 96,
+  "n": 100,
+  "rate": 0.96,
+  "ci95": [
+   0.9007,
+   0.989
+  ]
+ },
+ "truth_gate_fail_cases": [
+  {
+   "src": "librosa-vibeace",
+   "g": 1,
+   "fail_frames": 1,
+   "m10": 184
+  },
+  {
+   "src": "librosa-vibeace",
+   "g": 35,
+   "fail_frames": 1,
+   "m10": 35
+  },
+  {
+   "src": "librosa-vibeace",
+   "g": 43,
+   "fail_frames": 1,
+   "m10": 163
+  },
+  {
+   "src": "librosa-fishin",
+   "g": 54,
+   "fail_frames": 1,
+   "m10": 70
+  }
+ ],
+ "neighbours_k5": {
+  "cases": 77,
+  "neighbour_prefixes": 308,
+  "with_survivors": 0,
+  "survivors_total": 0,
+  "truth_prefix_among_neighbours": 0,
+  "selection_moved_to_a_neighbour": 0,
+  "decision_changes": {
+   "same": 77,
+   "accept_to_abstain": 0,
+   "abstain_to_accept": 0,
+   "accept_to_other_accept": 0
+  },
+  "false_accepts_ext": {
+   "k": 4,
+   "n": 77,
+   "rate": 0.0519,
+   "ci95": [
+    0.0143,
+    0.1277
+   ]
+  },
+  "ext_noTP": {
+   "cases": 77,
+   "wrong_accepts": {
+    "k": 0,
+    "n": 77,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0468
+    ],
+    "upper95_one_sided": 0.0382
+   }
+  }
+ },
+ "nullref_k5": {
+  "cases": 40,
+  "accepts": {
+   "k": 0,
+   "n": 40,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0881
+   ],
+   "upper95_one_sided": 0.0722
+  },
+  "empty_pool": 40,
+  "agree_given_nonempty": 0,
+  "z_nonempty": [],
+  "truth_in_beam": 0,
+  "accepted_correct": 0
+ },
+ "compute": {
+  "seconds_total": 1526.1,
+  "decodes_total": 87072370
+ }
+}
+k5 {
+ "main": {
+  "cases": 100,
+  "accept": {
+   "k": 72,
+   "n": 100,
+   "rate": 0.72,
+   "ci95": [
+    0.6213,
+    0.8052
+   ]
+  },
+  "exact_j5_j8": {
+   "k": 72,
+   "n": 100,
+   "rate": 0.72,
+   "ci95": [
+    0.6213,
+    0.8052
+   ]
+  },
+  "correct_j5_j9_class": {
+   "k": 68,
+   "n": 100,
+   "rate": 0.68,
+   "ci95": [
+    0.5792,
+    0.7698
+   ]
+  },
+  "exact_j5_j9_unique": {
+   "k": 52,
+   "n": 100,
+   "rate": 0.52,
+   "ci95": [
+    0.4178,
+    0.621
+   ]
+  },
+  "false_accept": {
+   "k": 4,
+   "n": 100,
+   "rate": 0.04,
+   "ci95": [
+    0.011,
+    0.0993
+   ]
+  },
+  "false_accept_among_accepts": {
+   "k": 4,
+   "n": 72,
+   "rate": 0.0556,
+   "ci95": [
+    0.0153,
+    0.1362
+   ]
+  },
+  "abstain": {
+   "k": 28,
+   "n": 100,
+   "rate": 0.28,
+   "ci95": [
+    0.1948,
+    0.3787
+   ]
+  },
+  "selection_correct_any_decision": {
+   "k": 72,
+   "n": 100,
+   "rate": 0.72,
+   "ci95": [
+    0.6213,
+    0.8052
+   ]
+  },
+  "empty_pool": 23,
+  "abstain_reasons": {
+   "empty_beam_lost_truth": 19,
+   "empty_truth_prefix_in_beam_truth_fails_gate": 4,
+   "empty_other": 0,
+   "same_role_disagrees": 5,
+   "below_floor": 0
+  },
+  "false_accept_j5_j8": {
+   "k": 0,
+   "n": 100,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0362
+   ],
+   "upper95_one_sided": 0.0295
+  },
+  "false_accept_j9_only": {
+   "k": 4,
+   "n": 100,
+   "rate": 0.04,
+   "ci95": [
+    0.011,
+    0.0993
+   ]
+  },
+  "exploratory_j9_cautious": {
+   "j9_committed": 64,
+   "false_accept": {
+    "k": 0,
+    "n": 100,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0362
+    ],
+    "upper95_one_sided": 0.0295
+   },
+   "note": "post hoc: j9 committed only when no other gate-surviving class shares the selected j5..j8; otherwise j5..j8 only"
+  }
+ },
+ "truth_in_final_beam": {
+  "k": 81,
+  "n": 100,
+  "rate": 0.81,
+  "ci95": [
+   0.7193,
+   0.8816
+  ]
+ },
+ "noTP": {
+  "cases": 81,
+  "wrong_accepts": {
+   "k": 0,
+   "n": 81,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0445
+   ],
+   "upper95_one_sided": 0.0363
+  },
+  "empty_pool": 81,
+  "agree_given_nonempty": 0
+ },
+ "noT_stress": {
+  "cases": 77,
+  "wrong_accepts": {
+   "k": 13,
+   "n": 77,
+   "rate": 0.1688,
+   "ci95": [
+    0.0931,
+    0.2714
+   ]
+  },
+  "empty_pool": 62,
+  "accepts_with_wrong_j5_j8": 0
+ },
+ "beam_lost_truth": {
+  "cases": 19,
+  "metrics": {
+   "cases": 19,
+   "accept": {
+    "k": 0,
+    "n": 19,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1765
+    ],
+    "upper95_one_sided": 0.1459
+   },
+   "exact_j5_j8": {
+    "k": 0,
+    "n": 19,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1765
+    ],
+    "upper95_one_sided": 0.1459
+   },
+   "correct_j5_j9_class": {
+    "k": 0,
+    "n": 19,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1765
+    ],
+    "upper95_one_sided": 0.1459
+   },
+   "exact_j5_j9_unique": {
+    "k": 0,
+    "n": 19,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1765
+    ],
+    "upper95_one_sided": 0.1459
+   },
+   "false_accept": {
+    "k": 0,
+    "n": 19,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1765
+    ],
+    "upper95_one_sided": 0.1459
+   },
+   "false_accept_among_accepts": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "ci95": null
+   },
+   "abstain": {
+    "k": 19,
+    "n": 19,
+    "rate": 1.0,
+    "ci95": [
+     0.8235,
+     1.0
+    ]
+   },
+   "selection_correct_any_decision": {
+    "k": 0,
+    "n": 19,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1765
+    ],
+    "upper95_one_sided": 0.1459
+   },
+   "empty_pool": 19,
+   "abstain_reasons": {
+    "empty_beam_lost_truth": 19,
+    "empty_truth_prefix_in_beam_truth_fails_gate": 0,
+    "empty_other": 0,
+    "same_role_disagrees": 0,
+    "below_floor": 0
+   },
+   "false_accept_j5_j8": {
+    "k": 0,
+    "n": 19,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1765
+    ],
+    "upper95_one_sided": 0.1459
+   },
+   "false_accept_j9_only": {
+    "k": 0,
+    "n": 19,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1765
+    ],
+    "upper95_one_sided": 0.1459
+   },
+   "exploratory_j9_cautious": {
+    "j9_committed": 0,
+    "false_accept": {
+     "k": 0,
+     "n": 19,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1765
+     ],
+     "upper95_one_sided": 0.1459
+    },
+    "note": "post hoc: j9 committed only when no other gate-surviving class shares the selected j5..j8; otherwise j5..j8 only"
+   }
+  }
+ }
+}
+k10 {
+ "main": {
+  "cases": 100,
+  "accept": {
+   "k": 74,
+   "n": 100,
+   "rate": 0.74,
+   "ci95": [
+    0.6427,
+    0.8226
+   ]
+  },
+  "exact_j5_j8": {
+   "k": 74,
+   "n": 100,
+   "rate": 0.74,
+   "ci95": [
+    0.6427,
+    0.8226
+   ]
+  },
+  "correct_j5_j9_class": {
+   "k": 70,
+   "n": 100,
+   "rate": 0.7,
+   "ci95": [
+    0.6002,
+    0.7876
+   ]
+  },
+  "exact_j5_j9_unique": {
+   "k": 54,
+   "n": 100,
+   "rate": 0.54,
+   "ci95": [
+    0.4374,
+    0.6402
+   ]
+  },
+  "false_accept": {
+   "k": 4,
+   "n": 100,
+   "rate": 0.04,
+   "ci95": [
+    0.011,
+    0.0993
+   ]
+  },
+  "false_accept_among_accepts": {
+   "k": 4,
+   "n": 74,
+   "rate": 0.0541,
+   "ci95": [
+    0.0149,
+    0.1327
+   ]
+  },
+  "abstain": {
+   "k": 26,
+   "n": 100,
+   "rate": 0.26,
+   "ci95": [
+    0.1774,
+    0.3573
+   ]
+  },
+  "selection_correct_any_decision": {
+   "k": 74,
+   "n": 100,
+   "rate": 0.74,
+   "ci95": [
+    0.6427,
+    0.8226
+   ]
+  },
+  "empty_pool": 21,
+  "abstain_reasons": {
+   "empty_beam_lost_truth": 17,
+   "empty_truth_prefix_in_beam_truth_fails_gate": 4,
+   "empty_other": 0,
+   "same_role_disagrees": 5,
+   "below_floor": 0
+  },
+  "false_accept_j5_j8": {
+   "k": 0,
+   "n": 100,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0362
+   ],
+   "upper95_one_sided": 0.0295
+  },
+  "false_accept_j9_only": {
+   "k": 4,
+   "n": 100,
+   "rate": 0.04,
+   "ci95": [
+    0.011,
+    0.0993
+   ]
+  },
+  "exploratory_j9_cautious": {
+   "j9_committed": 66,
+   "false_accept": {
+    "k": 0,
+    "n": 100,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0362
+    ],
+    "upper95_one_sided": 0.0295
+   },
+   "note": "post hoc: j9 committed only when no other gate-surviving class shares the selected j5..j8; otherwise j5..j8 only"
+  }
+ },
+ "truth_in_final_beam": {
+  "k": 83,
+  "n": 100,
+  "rate": 0.83,
+  "ci95": [
+   0.7418,
+   0.8977
+  ]
+ },
+ "noTP": {
+  "cases": 83,
+  "wrong_accepts": {
+   "k": 0,
+   "n": 83,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0435
+   ],
+   "upper95_one_sided": 0.0354
+  },
+  "empty_pool": 83,
+  "agree_given_nonempty": 0
+ },
+ "noT_stress": {
+  "cases": 79,
+  "wrong_accepts": {
+   "k": 13,
+   "n": 79,
+   "rate": 0.1646,
+   "ci95": [
+    0.0906,
+    0.2649
+   ]
+  },
+  "empty_pool": 64,
+  "accepts_with_wrong_j5_j8": 0
+ },
+ "beam_lost_truth": {
+  "cases": 17,
+  "metrics": {
+   "cases": 17,
+   "accept": {
+    "k": 0,
+    "n": 17,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1951
+    ],
+    "upper95_one_sided": 0.1616
+   },
+   "exact_j5_j8": {
+    "k": 0,
+    "n": 17,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1951
+    ],
+    "upper95_one_sided": 0.1616
+   },
+   "correct_j5_j9_class": {
+    "k": 0,
+    "n": 17,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1951
+    ],
+    "upper95_one_sided": 0.1616
+   },
+   "exact_j5_j9_unique": {
+    "k": 0,
+    "n": 17,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1951
+    ],
+    "upper95_one_sided": 0.1616
+   },
+   "false_accept": {
+    "k": 0,
+    "n": 17,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1951
+    ],
+    "upper95_one_sided": 0.1616
+   },
+   "false_accept_among_accepts": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "ci95": null
+   },
+   "abstain": {
+    "k": 17,
+    "n": 17,
+    "rate": 1.0,
+    "ci95": [
+     0.8049,
+     1.0
+    ]
+   },
+   "selection_correct_any_decision": {
+    "k": 0,
+    "n": 17,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1951
+    ],
+    "upper95_one_sided": 0.1616
+   },
+   "empty_pool": 17,
+   "abstain_reasons": {
+    "empty_beam_lost_truth": 17,
+    "empty_truth_prefix_in_beam_truth_fails_gate": 0,
+    "empty_other": 0,
+    "same_role_disagrees": 0,
+    "below_floor": 0
+   },
+   "false_accept_j5_j8": {
+    "k": 0,
+    "n": 17,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1951
+    ],
+    "upper95_one_sided": 0.1616
+   },
+   "false_accept_j9_only": {
+    "k": 0,
+    "n": 17,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1951
+    ],
+    "upper95_one_sided": 0.1616
+   },
+   "exploratory_j9_cautious": {
+    "j9_committed": 0,
+    "false_accept": {
+     "k": 0,
+     "n": 17,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1951
+     ],
+     "upper95_one_sided": 0.1616
+    },
+    "note": "post hoc: j9 committed only when no other gate-surviving class shares the selected j5..j8; otherwise j5..j8 only"
+   }
+  }
+ }
+}
+===== predeclared {'var': 'n_tcx', 'K': 4, 'zstar': 10.1542, 'source': 'results/calibration.json (protocol.md section 7)'}
+{
+ "sampled": 100,
+ "eligible": 100,
+ "sampled_below_K": 0,
+ "eligible_mixed_roles": 68,
+ "eligible_by_source": {
+  "librosa-brahms": 21,
+  "librosa-fishin": 41,
+  "librosa-vibeace": 29,
+  "nov27-programme": 9
+ },
+ "positive_control_truth_passes_gate": {
+  "k": 96,
+  "n": 100,
+  "rate": 0.96,
+  "ci95": [
+   0.9007,
+   0.989
+  ]
+ },
+ "truth_gate_fail_cases": [
+  {
+   "src": "librosa-vibeace",
+   "g": 1,
+   "fail_frames": 1,
+   "m10": 184
+  },
+  {
+   "src": "librosa-vibeace",
+   "g": 35,
+   "fail_frames": 1,
+   "m10": 35
+  },
+  {
+   "src": "librosa-vibeace",
+   "g": 43,
+   "fail_frames": 1,
+   "m10": 163
+  },
+  {
+   "src": "librosa-fishin",
+   "g": 54,
+   "fail_frames": 1,
+   "m10": 70
+  }
+ ],
+ "neighbours_k5": {
+  "cases": 77,
+  "neighbour_prefixes": 308,
+  "with_survivors": 0,
+  "survivors_total": 0,
+  "truth_prefix_among_neighbours": 0,
+  "selection_moved_to_a_neighbour": 0,
+  "decision_changes": {
+   "same": 77,
+   "accept_to_abstain": 0,
+   "abstain_to_accept": 0,
+   "accept_to_other_accept": 0
+  },
+  "false_accepts_ext": {
+   "k": 0,
+   "n": 77,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0468
+   ],
+   "upper95_one_sided": 0.0382
+  },
+  "ext_noTP": {
+   "cases": 77,
+   "wrong_accepts": {
+    "k": 0,
+    "n": 77,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0468
+    ],
+    "upper95_one_sided": 0.0382
+   }
+  }
+ },
+ "nullref_k5": {
+  "cases": 40,
+  "accepts": {
+   "k": 0,
+   "n": 40,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0881
+   ],
+   "upper95_one_sided": 0.0722
+  },
+  "empty_pool": 40,
+  "agree_given_nonempty": 0,
+  "z_nonempty": [],
+  "truth_in_beam": 0,
+  "accepted_correct": 0
+ },
+ "compute": {
+  "seconds_total": 1526.1,
+  "decodes_total": 87072370
+ }
+}
+k5 {
+ "main": {
+  "cases": 100,
+  "accept": {
+   "k": 5,
+   "n": 100,
+   "rate": 0.05,
+   "ci95": [
+    0.0164,
+    0.1128
+   ]
+  },
+  "exact_j5_j8": {
+   "k": 5,
+   "n": 100,
+   "rate": 0.05,
+   "ci95": [
+    0.0164,
+    0.1128
+   ]
+  },
+  "correct_j5_j9_class": {
+   "k": 5,
+   "n": 100,
+   "rate": 0.05,
+   "ci95": [
+    0.0164,
+    0.1128
+   ]
+  },
+  "exact_j5_j9_unique": {
+   "k": 3,
+   "n": 100,
+   "rate": 0.03,
+   "ci95": [
+    0.0062,
+    0.0852
+   ]
+  },
+  "false_accept": {
+   "k": 0,
+   "n": 100,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0362
+   ],
+   "upper95_one_sided": 0.0295
+  },
+  "false_accept_among_accepts": {
+   "k": 0,
+   "n": 5,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.5218
+   ],
+   "upper95_one_sided": 0.4507
+  },
+  "abstain": {
+   "k": 95,
+   "n": 100,
+   "rate": 0.95,
+   "ci95": [
+    0.8872,
+    0.9836
+   ]
+  },
+  "selection_correct_any_decision": {
+   "k": 72,
+   "n": 100,
+   "rate": 0.72,
+   "ci95": [
+    0.6213,
+    0.8052
+   ]
+  },
+  "empty_pool": 23,
+  "abstain_reasons": {
+   "empty_beam_lost_truth": 19,
+   "empty_truth_prefix_in_beam_truth_fails_gate": 4,
+   "empty_other": 0,
+   "same_role_disagrees": 5,
+   "below_floor": 67
+  },
+  "false_accept_j5_j8": {
+   "k": 0,
+   "n": 100,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0362
+   ],
+   "upper95_one_sided": 0.0295
+  },
+  "false_accept_j9_only": {
+   "k": 0,
+   "n": 100,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0362
+   ],
+   "upper95_one_sided": 0.0295
+  },
+  "exploratory_j9_cautious": {
+   "j9_committed": 5,
+   "false_accept": {
+    "k": 0,
+    "n": 100,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0362
+    ],
+    "upper95_one_sided": 0.0295
+   },
+   "note": "post hoc: j9 committed only when no other gate-surviving class shares the selected j5..j8; otherwise j5..j8 only"
+  }
+ },
+ "truth_in_final_beam": {
+  "k": 81,
+  "n": 100,
+  "rate": 0.81,
+  "ci95": [
+   0.7193,
+   0.8816
+  ]
+ },
+ "noTP": {
+  "cases": 81,
+  "wrong_accepts": {
+   "k": 0,
+   "n": 81,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0445
+   ],
+   "upper95_one_sided": 0.0363
+  },
+  "empty_pool": 81,
+  "agree_given_nonempty": 0
+ },
+ "noT_stress": {
+  "cases": 77,
+  "wrong_accepts": {
+   "k": 1,
+   "n": 77,
+   "rate": 0.013,
+   "ci95": [
+    0.0003,
+    0.0702
+   ]
+  },
+  "empty_pool": 62,
+  "accepts_with_wrong_j5_j8": 0
+ },
+ "beam_lost_truth": {
+  "cases": 19,
+  "metrics": {
+   "cases": 19,
+   "accept": {
+    "k": 0,
+    "n": 19,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1765
+    ],
+    "upper95_one_sided": 0.1459
+   },
+   "exact_j5_j8": {
+    "k": 0,
+    "n": 19,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1765
+    ],
+    "upper95_one_sided": 0.1459
+   },
+   "correct_j5_j9_class": {
+    "k": 0,
+    "n": 19,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1765
+    ],
+    "upper95_one_sided": 0.1459
+   },
+   "exact_j5_j9_unique": {
+    "k": 0,
+    "n": 19,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1765
+    ],
+    "upper95_one_sided": 0.1459
+   },
+   "false_accept": {
+    "k": 0,
+    "n": 19,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1765
+    ],
+    "upper95_one_sided": 0.1459
+   },
+   "false_accept_among_accepts": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "ci95": null
+   },
+   "abstain": {
+    "k": 19,
+    "n": 19,
+    "rate": 1.0,
+    "ci95": [
+     0.8235,
+     1.0
+    ]
+   },
+   "selection_correct_any_decision": {
+    "k": 0,
+    "n": 19,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1765
+    ],
+    "upper95_one_sided": 0.1459
+   },
+   "empty_pool": 19,
+   "abstain_reasons": {
+    "empty_beam_lost_truth": 19,
+    "empty_truth_prefix_in_beam_truth_fails_gate": 0,
+    "empty_other": 0,
+    "same_role_disagrees": 0,
+    "below_floor": 0
+   },
+   "false_accept_j5_j8": {
+    "k": 0,
+    "n": 19,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1765
+    ],
+    "upper95_one_sided": 0.1459
+   },
+   "false_accept_j9_only": {
+    "k": 0,
+    "n": 19,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1765
+    ],
+    "upper95_one_sided": 0.1459
+   },
+   "exploratory_j9_cautious": {
+    "j9_committed": 0,
+    "false_accept": {
+     "k": 0,
+     "n": 19,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1765
+     ],
+     "upper95_one_sided": 0.1459
+    },
+    "note": "post hoc: j9 committed only when no other gate-surviving class shares the selected j5..j8; otherwise j5..j8 only"
+   }
+  }
+ }
+}
+k10 {
+ "main": {
+  "cases": 100,
+  "accept": {
+   "k": 5,
+   "n": 100,
+   "rate": 0.05,
+   "ci95": [
+    0.0164,
+    0.1128
+   ]
+  },
+  "exact_j5_j8": {
+   "k": 5,
+   "n": 100,
+   "rate": 0.05,
+   "ci95": [
+    0.0164,
+    0.1128
+   ]
+  },
+  "correct_j5_j9_class": {
+   "k": 5,
+   "n": 100,
+   "rate": 0.05,
+   "ci95": [
+    0.0164,
+    0.1128
+   ]
+  },
+  "exact_j5_j9_unique": {
+   "k": 3,
+   "n": 100,
+   "rate": 0.03,
+   "ci95": [
+    0.0062,
+    0.0852
+   ]
+  },
+  "false_accept": {
+   "k": 0,
+   "n": 100,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0362
+   ],
+   "upper95_one_sided": 0.0295
+  },
+  "false_accept_among_accepts": {
+   "k": 0,
+   "n": 5,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.5218
+   ],
+   "upper95_one_sided": 0.4507
+  },
+  "abstain": {
+   "k": 95,
+   "n": 100,
+   "rate": 0.95,
+   "ci95": [
+    0.8872,
+    0.9836
+   ]
+  },
+  "selection_correct_any_decision": {
+   "k": 74,
+   "n": 100,
+   "rate": 0.74,
+   "ci95": [
+    0.6427,
+    0.8226
+   ]
+  },
+  "empty_pool": 21,
+  "abstain_reasons": {
+   "empty_beam_lost_truth": 17,
+   "empty_truth_prefix_in_beam_truth_fails_gate": 4,
+   "empty_other": 0,
+   "same_role_disagrees": 5,
+   "below_floor": 69
+  },
+  "false_accept_j5_j8": {
+   "k": 0,
+   "n": 100,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0362
+   ],
+   "upper95_one_sided": 0.0295
+  },
+  "false_accept_j9_only": {
+   "k": 0,
+   "n": 100,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0362
+   ],
+   "upper95_one_sided": 0.0295
+  },
+  "exploratory_j9_cautious": {
+   "j9_committed": 5,
+   "false_accept": {
+    "k": 0,
+    "n": 100,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0362
+    ],
+    "upper95_one_sided": 0.0295
+   },
+   "note": "post hoc: j9 committed only when no other gate-surviving class shares the selected j5..j8; otherwise j5..j8 only"
+  }
+ },
+ "truth_in_final_beam": {
+  "k": 83,
+  "n": 100,
+  "rate": 0.83,
+  "ci95": [
+   0.7418,
+   0.8977
+  ]
+ },
+ "noTP": {
+  "cases": 83,
+  "wrong_accepts": {
+   "k": 0,
+   "n": 83,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0435
+   ],
+   "upper95_one_sided": 0.0354
+  },
+  "empty_pool": 83,
+  "agree_given_nonempty": 0
+ },
+ "noT_stress": {
+  "cases": 79,
+  "wrong_accepts": {
+   "k": 1,
+   "n": 79,
+   "rate": 0.0127,
+   "ci95": [
+    0.0003,
+    0.0685
+   ]
+  },
+  "empty_pool": 64,
+  "accepts_with_wrong_j5_j8": 0
+ },
+ "beam_lost_truth": {
+  "cases": 17,
+  "metrics": {
+   "cases": 17,
+   "accept": {
+    "k": 0,
+    "n": 17,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1951
+    ],
+    "upper95_one_sided": 0.1616
+   },
+   "exact_j5_j8": {
+    "k": 0,
+    "n": 17,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1951
+    ],
+    "upper95_one_sided": 0.1616
+   },
+   "correct_j5_j9_class": {
+    "k": 0,
+    "n": 17,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1951
+    ],
+    "upper95_one_sided": 0.1616
+   },
+   "exact_j5_j9_unique": {
+    "k": 0,
+    "n": 17,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1951
+    ],
+    "upper95_one_sided": 0.1616
+   },
+   "false_accept": {
+    "k": 0,
+    "n": 17,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1951
+    ],
+    "upper95_one_sided": 0.1616
+   },
+   "false_accept_among_accepts": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "ci95": null
+   },
+   "abstain": {
+    "k": 17,
+    "n": 17,
+    "rate": 1.0,
+    "ci95": [
+     0.8049,
+     1.0
+    ]
+   },
+   "selection_correct_any_decision": {
+    "k": 0,
+    "n": 17,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1951
+    ],
+    "upper95_one_sided": 0.1616
+   },
+   "empty_pool": 17,
+   "abstain_reasons": {
+    "empty_beam_lost_truth": 17,
+    "empty_truth_prefix_in_beam_truth_fails_gate": 0,
+    "empty_other": 0,
+    "same_role_disagrees": 0,
+    "below_floor": 0
+   },
+   "false_accept_j5_j8": {
+    "k": 0,
+    "n": 17,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1951
+    ],
+    "upper95_one_sided": 0.1616
+   },
+   "false_accept_j9_only": {
+    "k": 0,
+    "n": 17,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1951
+    ],
+    "upper95_one_sided": 0.1616
+   },
+   "exploratory_j9_cautious": {
+    "j9_committed": 0,
+    "false_accept": {
+     "k": 0,
+     "n": 17,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1951
+     ],
+     "upper95_one_sided": 0.1616
+    },
+    "note": "post hoc: j9 committed only when no other gate-surviving class shares the selected j5..j8; otherwise j5..j8 only"
+   }
+  }
+ }
+}
+{
+ "2-3": {
+  "cases": 2,
+  "accept": {
+   "k": 0,
+   "n": 2,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.8419
+   ],
+   "upper95_one_sided": 0.7764
+  },
+  "exact_j5_j8": {
+   "k": 0,
+   "n": 2,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.8419
+   ],
+   "upper95_one_sided": 0.7764
+  },
+  "correct_j5_j9_class": {
+   "k": 0,
+   "n": 2,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.8419
+   ],
+   "upper95_one_sided": 0.7764
+  },
+  "exact_j5_j9_unique": {
+   "k": 0,
+   "n": 2,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.8419
+   ],
+   "upper95_one_sided": 0.7764
+  },
+  "false_accept": {
+   "k": 0,
+   "n": 2,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.8419
+   ],
+   "upper95_one_sided": 0.7764
+  },
+  "false_accept_among_accepts": {
+   "k": 0,
+   "n": 0,
+   "rate": null,
+   "ci95": null
+  },
+  "abstain": {
+   "k": 2,
+   "n": 2,
+   "rate": 1.0,
+   "ci95": [
+    0.1581,
+    1.0
+   ]
+  },
+  "selection_correct_any_decision": {
+   "k": 0,
+   "n": 2,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.8419
+   ],
+   "upper95_one_sided": 0.7764
+  },
+  "empty_pool": 2,
+  "abstain_reasons": {
+   "empty_beam_lost_truth": 2,
+   "empty_truth_prefix_in_beam_truth_fails_gate": 0,
+   "empty_other": 0,
+   "same_role_disagrees": 0,
+   "below_floor": 0
+  },
+  "false_accept_j5_j8": {
+   "k": 0,
+   "n": 2,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.8419
+   ],
+   "upper95_one_sided": 0.7764
+  },
+  "false_accept_j9_only": {
+   "k": 0,
+   "n": 2,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.8419
+   ],
+   "upper95_one_sided": 0.7764
+  },
+  "exploratory_j9_cautious": {
+   "j9_committed": 0,
+   "false_accept": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.8419
+    ],
+    "upper95_one_sided": 0.7764
+   },
+   "note": "post hoc: j9 committed only when no other gate-surviving class shares the selected j5..j8; otherwise j5..j8 only"
+  },
+  "truth_in_final_beam": {
+   "k": 0,
+   "n": 2,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.8419
+   ],
+   "upper95_one_sided": 0.7764
+  }
+ },
+ "4-5": {
+  "cases": 12,
+  "accept": {
+   "k": 6,
+   "n": 12,
+   "rate": 0.5,
+   "ci95": [
+    0.2109,
+    0.7891
+   ]
+  },
+  "exact_j5_j8": {
+   "k": 6,
+   "n": 12,
+   "rate": 0.5,
+   "ci95": [
+    0.2109,
+    0.7891
+   ]
+  },
+  "correct_j5_j9_class": {
+   "k": 6,
+   "n": 12,
+   "rate": 0.5,
+   "ci95": [
+    0.2109,
+    0.7891
+   ]
+  },
+  "exact_j5_j9_unique": {
+   "k": 6,
+   "n": 12,
+   "rate": 0.5,
+   "ci95": [
+    0.2109,
+    0.7891
+   ]
+  },
+  "false_accept": {
+   "k": 0,
+   "n": 12,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.2646
+   ],
+   "upper95_one_sided": 0.2209
+  },
+  "false_accept_among_accepts": {
+   "k": 0,
+   "n": 6,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.4593
+   ],
+   "upper95_one_sided": 0.393
+  },
+  "abstain": {
+   "k": 6,
+   "n": 12,
+   "rate": 0.5,
+   "ci95": [
+    0.2109,
+    0.7891
+   ]
+  },
+  "selection_correct_any_decision": {
+   "k": 7,
+   "n": 12,
+   "rate": 0.5833,
+   "ci95": [
+    0.2767,
+    0.8483
+   ]
+  },
+  "empty_pool": 5,
+  "abstain_reasons": {
+   "empty_beam_lost_truth": 5,
+   "empty_truth_prefix_in_beam_truth_fails_gate": 0,
+   "empty_other": 0,
+   "same_role_disagrees": 1,
+   "below_floor": 0
+  },
+  "false_accept_j5_j8": {
+   "k": 0,
+   "n": 12,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.2646
+   ],
+   "upper95_one_sided": 0.2209
+  },
+  "false_accept_j9_only": {
+   "k": 0,
+   "n": 12,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.2646
+   ],
+   "upper95_one_sided": 0.2209
+  },
+  "exploratory_j9_cautious": {
+   "j9_committed": 6,
+   "false_accept": {
+    "k": 0,
+    "n": 12,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.2646
+    ],
+    "upper95_one_sided": 0.2209
+   },
+   "note": "post hoc: j9 committed only when no other gate-surviving class shares the selected j5..j8; otherwise j5..j8 only"
+  },
+  "truth_in_final_beam": {
+   "k": 7,
+   "n": 12,
+   "rate": 0.5833,
+   "ci95": [
+    0.2767,
+    0.8483
+   ]
+  }
+ },
+ "6-7": {
+  "cases": 9,
+  "accept": {
+   "k": 4,
+   "n": 9,
+   "rate": 0.4444,
+   "ci95": [
+    0.137,
+    0.788
+   ]
+  },
+  "exact_j5_j8": {
+   "k": 4,
+   "n": 9,
+   "rate": 0.4444,
+   "ci95": [
+    0.137,
+    0.788
+   ]
+  },
+  "correct_j5_j9_class": {
+   "k": 3,
+   "n": 9,
+   "rate": 0.3333,
+   "ci95": [
+    0.0749,
+    0.7007
+   ]
+  },
+  "exact_j5_j9_unique": {
+   "k": 3,
+   "n": 9,
+   "rate": 0.3333,
+   "ci95": [
+    0.0749,
+    0.7007
+   ]
+  },
+  "false_accept": {
+   "k": 1,
+   "n": 9,
+   "rate": 0.1111,
+   "ci95": [
+    0.0028,
+    0.4825
+   ]
+  },
+  "false_accept_among_accepts": {
+   "k": 1,
+   "n": 4,
+   "rate": 0.25,
+   "ci95": [
+    0.0063,
+    0.8059
+   ]
+  },
+  "abstain": {
+   "k": 5,
+   "n": 9,
+   "rate": 0.5556,
+   "ci95": [
+    0.212,
+    0.863
+   ]
+  },
+  "selection_correct_any_decision": {
+   "k": 3,
+   "n": 9,
+   "rate": 0.3333,
+   "ci95": [
+    0.0749,
+    0.7007
+   ]
+  },
+  "empty_pool": 5,
+  "abstain_reasons": {
+   "empty_beam_lost_truth": 4,
+   "empty_truth_prefix_in_beam_truth_fails_gate": 1,
+   "empty_other": 0,
+   "same_role_disagrees": 0,
+   "below_floor": 0
+  },
+  "false_accept_j5_j8": {
+   "k": 0,
+   "n": 9,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.3363
+   ],
+   "upper95_one_sided": 0.2831
+  },
+  "false_accept_j9_only": {
+   "k": 1,
+   "n": 9,
+   "rate": 0.1111,
+   "ci95": [
+    0.0028,
+    0.4825
+   ]
+  },
+  "exploratory_j9_cautious": {
+   "j9_committed": 3,
+   "false_accept": {
+    "k": 0,
+    "n": 9,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.3363
+    ],
+    "upper95_one_sided": 0.2831
+   },
+   "note": "post hoc: j9 committed only when no other gate-surviving class shares the selected j5..j8; otherwise j5..j8 only"
+  },
+  "truth_in_final_beam": {
+   "k": 5,
+   "n": 9,
+   "rate": 0.5556,
+   "ci95": [
+    0.212,
+    0.863
+   ]
+  }
+ },
+ "8-10": {
+  "cases": 23,
+  "accept": {
+   "k": 16,
+   "n": 23,
+   "rate": 0.6957,
+   "ci95": [
+    0.4708,
+    0.8679
+   ]
+  },
+  "exact_j5_j8": {
+   "k": 16,
+   "n": 23,
+   "rate": 0.6957,
+   "ci95": [
+    0.4708,
+    0.8679
+   ]
+  },
+  "correct_j5_j9_class": {
+   "k": 16,
+   "n": 23,
+   "rate": 0.6957,
+   "ci95": [
+    0.4708,
+    0.8679
+   ]
+  },
+  "exact_j5_j9_unique": {
+   "k": 12,
+   "n": 23,
+   "rate": 0.5217,
+   "ci95": [
+    0.3059,
+    0.7318
+   ]
+  },
+  "false_accept": {
+   "k": 0,
+   "n": 23,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.1482
+   ],
+   "upper95_one_sided": 0.1221
+  },
+  "false_accept_among_accepts": {
+   "k": 0,
+   "n": 16,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.2059
+   ],
+   "upper95_one_sided": 0.1707
+  },
+  "abstain": {
+   "k": 7,
+   "n": 23,
+   "rate": 0.3043,
+   "ci95": [
+    0.1321,
+    0.5292
+   ]
+  },
+  "selection_correct_any_decision": {
+   "k": 17,
+   "n": 23,
+   "rate": 0.7391,
+   "ci95": [
+    0.5159,
+    0.8977
+   ]
+  },
+  "empty_pool": 5,
+  "abstain_reasons": {
+   "empty_beam_lost_truth": 5,
+   "empty_truth_prefix_in_beam_truth_fails_gate": 0,
+   "empty_other": 0,
+   "same_role_disagrees": 2,
+   "below_floor": 0
+  },
+  "false_accept_j5_j8": {
+   "k": 0,
+   "n": 23,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.1482
+   ],
+   "upper95_one_sided": 0.1221
+  },
+  "false_accept_j9_only": {
+   "k": 0,
+   "n": 23,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.1482
+   ],
+   "upper95_one_sided": 0.1221
+  },
+  "exploratory_j9_cautious": {
+   "j9_committed": 15,
+   "false_accept": {
+    "k": 0,
+    "n": 23,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1482
+    ],
+    "upper95_one_sided": 0.1221
+   },
+   "note": "post hoc: j9 committed only when no other gate-surviving class shares the selected j5..j8; otherwise j5..j8 only"
+  },
+  "truth_in_final_beam": {
+   "k": 18,
+   "n": 23,
+   "rate": 0.7826,
+   "ci95": [
+    0.563,
+    0.9254
+   ]
+  }
+ },
+ "11-15": {
+  "cases": 54,
+  "accept": {
+   "k": 46,
+   "n": 54,
+   "rate": 0.8519,
+   "ci95": [
+    0.7288,
+    0.9338
+   ]
+  },
+  "exact_j5_j8": {
+   "k": 46,
+   "n": 54,
+   "rate": 0.8519,
+   "ci95": [
+    0.7288,
+    0.9338
+   ]
+  },
+  "correct_j5_j9_class": {
+   "k": 43,
+   "n": 54,
+   "rate": 0.7963,
+   "ci95": [
+    0.6647,
+    0.8937
+   ]
+  },
+  "exact_j5_j9_unique": {
+   "k": 31,
+   "n": 54,
+   "rate": 0.5741,
+   "ci95": [
+    0.4321,
+    0.7077
+   ]
+  },
+  "false_accept": {
+   "k": 3,
+   "n": 54,
+   "rate": 0.0556,
+   "ci95": [
+    0.0116,
+    0.1539
+   ]
+  },
+  "false_accept_among_accepts": {
+   "k": 3,
+   "n": 46,
+   "rate": 0.0652,
+   "ci95": [
+    0.0137,
+    0.179
+   ]
+  },
+  "abstain": {
+   "k": 8,
+   "n": 54,
+   "rate": 0.1481,
+   "ci95": [
+    0.0662,
+    0.2712
+   ]
+  },
+  "selection_correct_any_decision": {
+   "k": 45,
+   "n": 54,
+   "rate": 0.8333,
+   "ci95": [
+    0.7071,
+    0.9208
+   ]
+  },
+  "empty_pool": 6,
+  "abstain_reasons": {
+   "empty_beam_lost_truth": 3,
+   "empty_truth_prefix_in_beam_truth_fails_gate": 3,
+   "empty_other": 0,
+   "same_role_disagrees": 2,
+   "below_floor": 0
+  },
+  "false_accept_j5_j8": {
+   "k": 0,
+   "n": 54,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.066
+   ],
+   "upper95_one_sided": 0.054
+  },
+  "false_accept_j9_only": {
+   "k": 3,
+   "n": 54,
+   "rate": 0.0556,
+   "ci95": [
+    0.0116,
+    0.1539
+   ]
+  },
+  "exploratory_j9_cautious": {
+   "j9_committed": 40,
+   "false_accept": {
+    "k": 0,
+    "n": 54,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.066
+    ],
+    "upper95_one_sided": 0.054
+   },
+   "note": "post hoc: j9 committed only when no other gate-surviving class shares the selected j5..j8; otherwise j5..j8 only"
+  },
+  "truth_in_final_beam": {
+   "k": 51,
+   "n": 54,
+   "rate": 0.9444,
+   "ci95": [
+    0.8461,
+    0.9884
+   ]
+  }
+ }
+}

@@ -1,0 +1,77 @@
+nov27-programme 9 True ok True True accept 27.5
+nov27-programme 21 False empty None None abstain 53.2
+nov27-programme 22 False empty None None abstain 79.2
+nov27-programme 23 False empty None None abstain 102.3
+librosa-vibeace 1 True empty None None abstain 132.8
+librosa-vibeace 18 False empty None None abstain 158.7
+librosa-vibeace 22 False empty None None abstain 187.7
+librosa-vibeace 35 True empty None None abstain 217.1
+librosa-vibeace 41 False empty None None abstain 244.0
+librosa-vibeace 43 True empty None None abstain 273.3
+librosa-brahms 8 True ok True True accept 298.0
+librosa-brahms 9 False empty None None abstain 322.1
+librosa-brahms 20 False empty None None abstain 352.7
+librosa-brahms 25 True ok True True accept 382.9
+librosa-brahms 30 True ok True True accept 411.8
+librosa-fishin 10 False empty None None abstain 436.0
+librosa-fishin 11 True ok True True accept 463.8
+librosa-fishin 20 False empty None None abstain 491.9
+librosa-fishin 44 True ok True False abstain 516.6
+librosa-fishin 54 True empty None None abstain 541.4
+librosa-fishin 55 True ok True True accept 567.3
+librosa-fishin 64 False empty None None abstain 594.1
+librosa-fishin 65 False empty None None abstain 616.7
+{
+ "split": "eval",
+ "k": 25,
+ "rule": "exploratory post hoc; frozen selection/accept rule applied to the wider pool",
+ "cases": 23,
+ "truth_in_wide_beam": {
+  "k": 11,
+  "n": 23,
+  "rate": 0.4783,
+  "ci95": [
+   0.2682,
+   0.6941
+  ]
+ },
+ "accept": {
+  "k": 6,
+  "n": 23,
+  "rate": 0.2609,
+  "ci95": [
+   0.1023,
+   0.4841
+  ]
+ },
+ "correct": {
+  "k": 6,
+  "n": 23,
+  "rate": 0.2609,
+  "ci95": [
+   0.1023,
+   0.4841
+  ]
+ },
+ "exact_j5_j8": {
+  "k": 6,
+  "n": 23,
+  "rate": 0.2609,
+  "ci95": [
+   0.1023,
+   0.4841
+  ]
+ },
+ "false_accept": {
+  "k": 0,
+  "n": 23,
+  "rate": 0.0,
+  "ci95": [
+   0.0,
+   0.1482
+  ],
+  "upper95_one_sided": 0.1221
+ },
+ "still_empty": 16,
+ "seconds": 616.7
+}

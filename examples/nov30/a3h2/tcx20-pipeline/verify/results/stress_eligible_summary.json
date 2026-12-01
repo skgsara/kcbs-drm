@@ -1,0 +1,351 @@
+{
+ "note": "verifier stress: eval-source roles truncated to exactly m gate frames with n_tcx >= 4 kept (meets the frozen eligibility n_tcx>=4, n_gate>=2); frozen primary rule k=5, z*=2.0; new masks",
+ "pool_size": 60,
+ "summary": {
+  "m=2": {
+   "cases": 28,
+   "skipped": 2,
+   "all_meet_frozen_eligibility": true,
+   "truth_in_beam": {
+    "k": 15,
+    "n": 28,
+    "ci95": [
+     0.3387,
+     0.7249
+    ]
+   },
+   "roles_with_wrong_prefix_survivors": {
+    "k": 4,
+    "n": 28,
+    "ci95": [
+     0.0403,
+     0.3267
+    ]
+   },
+   "accept": {
+    "k": 10,
+    "n": 28,
+    "ci95": [
+     0.1864,
+     0.5593
+    ]
+   },
+   "false_accept": {
+    "k": 3,
+    "n": 28,
+    "ci95": [
+     0.0227,
+     0.2823
+    ]
+   },
+   "false_accept_wrong_j5_j8": {
+    "k": 1,
+    "n": 28,
+    "ci95": [
+     0.0009,
+     0.1835
+    ]
+   },
+   "wrong_selection_passing_floor_stopped_by_S": [
+    {
+     "src": "librosa-brahms",
+     "g": 21,
+     "z": 8.11
+    },
+    {
+     "src": "librosa-brahms",
+     "g": 25,
+     "z": 6.55
+    },
+    {
+     "src": "librosa-fishin",
+     "g": 9,
+     "z": 2.17
+    },
+    {
+     "src": "librosa-fishin",
+     "g": 18,
+     "z": 5.74
+    },
+    {
+     "src": "librosa-fishin",
+     "g": 37,
+     "z": 4.15
+    }
+   ],
+   "wrong_selections": [
+    {
+     "src": "librosa-brahms",
+     "g": 21,
+     "n_tcx": 8,
+     "n_hm": 6,
+     "z": 8.11,
+     "agree": false,
+     "wrong58": false,
+     "wrong_prefix_survivors": 0
+    },
+    {
+     "src": "librosa-brahms",
+     "g": 25,
+     "n_tcx": 5,
+     "n_hm": 3,
+     "z": 6.55,
+     "agree": false,
+     "wrong58": false,
+     "wrong_prefix_survivors": 0
+    },
+    {
+     "src": "librosa-fishin",
+     "g": 9,
+     "n_tcx": 4,
+     "n_hm": 2,
+     "z": 2.17,
+     "agree": false,
+     "wrong58": true,
+     "wrong_prefix_survivors": 148
+    },
+    {
+     "src": "librosa-fishin",
+     "g": 18,
+     "n_tcx": 7,
+     "n_hm": 5,
+     "z": 5.74,
+     "agree": false,
+     "wrong58": false,
+     "wrong_prefix_survivors": 1642
+    },
+    {
+     "src": "librosa-fishin",
+     "g": 28,
+     "n_tcx": 5,
+     "n_hm": 3,
+     "z": 5.75,
+     "agree": true,
+     "wrong58": false,
+     "wrong_prefix_survivors": 0
+    },
+    {
+     "src": "librosa-fishin",
+     "g": 30,
+     "n_tcx": 7,
+     "n_hm": 5,
+     "z": 4.03,
+     "agree": true,
+     "wrong58": true,
+     "wrong_prefix_survivors": 640
+    },
+    {
+     "src": "librosa-fishin",
+     "g": 37,
+     "n_tcx": 5,
+     "n_hm": 3,
+     "z": 4.15,
+     "agree": false,
+     "wrong58": false,
+     "wrong_prefix_survivors": 0
+    },
+    {
+     "src": "librosa-fishin",
+     "g": 42,
+     "n_tcx": 5,
+     "n_hm": 3,
+     "z": 5.57,
+     "agree": true,
+     "wrong58": false,
+     "wrong_prefix_survivors": 0
+    }
+   ]
+  },
+  "m=3": {
+   "cases": 30,
+   "skipped": 0,
+   "all_meet_frozen_eligibility": true,
+   "truth_in_beam": {
+    "k": 12,
+    "n": 30,
+    "ci95": [
+     0.2266,
+     0.594
+    ]
+   },
+   "roles_with_wrong_prefix_survivors": {
+    "k": 1,
+    "n": 30,
+    "ci95": [
+     0.0008,
+     0.1722
+    ]
+   },
+   "accept": {
+    "k": 12,
+    "n": 30,
+    "ci95": [
+     0.2266,
+     0.594
+    ]
+   },
+   "false_accept": {
+    "k": 3,
+    "n": 30,
+    "ci95": [
+     0.0211,
+     0.2653
+    ]
+   },
+   "false_accept_wrong_j5_j8": {
+    "k": 1,
+    "n": 30,
+    "ci95": [
+     0.0008,
+     0.1722
+    ]
+   },
+   "wrong_selection_passing_floor_stopped_by_S": [
+    {
+     "src": "librosa-brahms",
+     "g": 21,
+     "z": 8.45
+    }
+   ],
+   "wrong_selections": [
+    {
+     "src": "librosa-brahms",
+     "g": 21,
+     "n_tcx": 8,
+     "n_hm": 5,
+     "z": 8.45,
+     "agree": false,
+     "wrong58": false,
+     "wrong_prefix_survivors": 0
+    },
+    {
+     "src": "librosa-fishin",
+     "g": 9,
+     "n_tcx": 6,
+     "n_hm": 3,
+     "z": 3.45,
+     "agree": true,
+     "wrong58": true,
+     "wrong_prefix_survivors": 5
+    },
+    {
+     "src": "librosa-fishin",
+     "g": 28,
+     "n_tcx": 9,
+     "n_hm": 6,
+     "z": 7.03,
+     "agree": true,
+     "wrong58": false,
+     "wrong_prefix_survivors": 0
+    },
+    {
+     "src": "librosa-fishin",
+     "g": 63,
+     "n_tcx": 6,
+     "n_hm": 3,
+     "z": 6.0,
+     "agree": true,
+     "wrong58": false,
+     "wrong_prefix_survivors": 0
+    }
+   ]
+  }
+ },
+ "pooled_m2_m3": {
+  "runs": 58,
+  "distinct_roles": 30,
+  "accept": {
+   "k": 22,
+   "n": 58,
+   "ci95": [
+    0.2551,
+    0.5163
+   ]
+  },
+  "wrong_j5_j8_accepts": {
+   "k": 2,
+   "n": 58,
+   "ci95": [
+    0.0042,
+    0.1191
+   ]
+  },
+  "wrong_j5_j8_among_accepts": {
+   "k": 2,
+   "n": 22,
+   "ci95": [
+    0.0112,
+    0.2916
+   ]
+  },
+  "any_false_accept": {
+   "k": 6,
+   "n": 58,
+   "ci95": [
+    0.0389,
+    0.2117
+   ]
+  },
+  "distinct_roles_with_wrong_j5_j8_accept": [
+   "librosa-fishin/30",
+   "librosa-fishin/9"
+  ],
+  "wrong_j5_j8_accept_rows": [
+   {
+    "src": "librosa-fishin",
+    "g": 9,
+    "m": 3,
+    "n_tcx": 6,
+    "n_hm": 3,
+    "z": 3.45,
+    "agree": true,
+    "wrong_prefix_survivors": 5,
+    "truth_in_beam": false
+   },
+   {
+    "src": "librosa-fishin",
+    "g": 30,
+    "m": 2,
+    "n_tcx": 7,
+    "n_hm": 5,
+    "z": 4.03,
+    "agree": true,
+    "wrong_prefix_survivors": 640,
+    "truth_in_beam": false
+   }
+  ],
+  "note": "m=2 and m=3 runs are truncations of the same 30 roles, so runs are not independent"
+ },
+ "natural_roles_eval_plus_rerun_by_n_gate": {
+  "n_gate_2_3": {
+   "roles": 6,
+   "study_eval": 2,
+   "accept": 1,
+   "wrong_j5_j8": {
+    "k": 0,
+    "n": 6,
+    "ci95": [
+     0.0,
+     0.4593
+    ],
+    "upper95_one_sided": 0.393
+   },
+   "roles_with_wrong_prefix_survivors": 1
+  },
+  "n_gate_ge_4": {
+   "roles": 170,
+   "study_eval": 98,
+   "accept": 132,
+   "wrong_j5_j8": {
+    "k": 0,
+    "n": 170,
+    "ci95": [
+     0.0,
+     0.0215
+    ],
+    "upper95_one_sided": 0.0175
+   },
+   "roles_with_wrong_prefix_survivors": 0
+  }
+ }
+}

@@ -1,0 +1,121 @@
+{
+ "split": "eval",
+ "ks": [
+  5,
+  10
+ ],
+ "neighbours": true,
+ "nullref": 40,
+ "sampled": 100,
+ "sample": {
+  "total": 100,
+  "seed": 202
+ },
+ "census": {
+  "all_cases": 189,
+  "base_pool": 176,
+  "by_source": {
+   "nov27-programme": {
+    "cases": 25,
+    "base": 18,
+    "base_mixed": 17,
+    "n_tcx_hist": [
+     4,
+     1,
+     0,
+     1,
+     3,
+     3,
+     2,
+     1,
+     3,
+     2,
+     3,
+     1,
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   "librosa-vibeace": {
+    "cases": 51,
+    "base": 50,
+    "base_mixed": 38,
+    "n_tcx_hist": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     2,
+     0,
+     1,
+     5,
+     3,
+     5,
+     10,
+     4,
+     8,
+     12
+    ]
+   },
+   "librosa-brahms": {
+    "cases": 38,
+    "base": 33,
+    "base_mixed": 16,
+    "n_tcx_hist": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     0,
+     1,
+     2,
+     1,
+     0,
+     2,
+     7,
+     17
+    ]
+   },
+   "librosa-fishin": {
+    "cases": 75,
+    "base": 75,
+    "base_mixed": 50,
+    "n_tcx_hist": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     1,
+     0,
+     3,
+     1,
+     2,
+     8,
+     6,
+     10,
+     16,
+     25
+    ]
+   }
+  }
+ },
+ "inputs_sha256": {
+  "work/phase1/streams/eval/nov27-programme.npz": "932ac6533cecbcafd72e8ee3246fed3a1fe3f5cd8b6227b9e74c816b18f53484",
+  "work/phase1/streams/eval/librosa-vibeace.npz": "728e35f586e51a2ae77d3229854f6dfa30ee580436f8b564cb081e0e171b6476",
+  "work/phase1/streams/eval/librosa-brahms.npz": "e06838c0f9f5f6b15b6cc74db8b98a5475eb2dcb983996cd2aac7907025c93be",
+  "work/phase1/streams/eval/librosa-fishin.npz": "7da4d3521b3e3c35ef91959aaba56657422cb471dc6fd35b1d5a4b731a7f8413"
+ },
+ "probe_sha256": "05f429ebd81479182f9ddc45a0aee6b80579b2bd6f12ffdfe7ba9a80c9574759",
+ "nc": 320,
+ "seconds": 1526.6
+}

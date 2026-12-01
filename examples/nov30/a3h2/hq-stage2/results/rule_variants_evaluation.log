@@ -1,0 +1,8 @@
+nofloor all {'main': {'abstain': 10, 'exact': 4}, 'removed': {'abstain': 11}, 'null': {'abstain': 5}}
+nofloor prefix {'main': {'abstain': 10, 'exact': 4}, 'removed': {'abstain': 9, 'wrong_accept': 2}, 'null': {'abstain': 4, 'wrong_accept': 1}}
+nofloor top10 {'main': {'abstain': 8, 'exact': 6}, 'removed': {'abstain': 10, 'wrong_accept': 1}, 'null': {'abstain': 5}}
+nofloor top100 {'main': {'abstain': 8, 'exact': 6}, 'removed': {'abstain': 10, 'wrong_accept': 1}, 'null': {'abstain': 5}}
+floor all {'main': {'abstain': 13, 'exact': 1}, 'removed': {'abstain': 11}, 'null': {'abstain': 5}}
+floor prefix {'main': {'abstain': 13, 'exact': 1}, 'removed': {'abstain': 11}, 'null': {'abstain': 5}}
+floor top10 {'main': {'abstain': 11, 'exact': 3}, 'removed': {'abstain': 11}, 'null': {'abstain': 5}}
+floor top100 {'main': {'abstain': 11, 'exact': 3}, 'removed': {'abstain': 11}, 'null': {'abstain': 5}}

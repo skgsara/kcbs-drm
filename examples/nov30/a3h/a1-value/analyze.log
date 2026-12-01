@@ -1,0 +1,32 @@
+librosa-brahms hq share 0.177 {'conceal': 64.25, 'r1_donor': 68.29, 'hq_exact': 59.62, 'hq_fg_wrong': 59.8, 'hq_j10_random': 59.99, 'all_exact': 0.0, 'hq_fg_low3': 59.8, 'hq_exact_conceal': 54.7, 'hq_exact_k5': 61.47, 'hq_role_k5': 58.48, 'hq_role_k5_fg': 58.77, 'clean_bg_fg_wrong': 0.48, 'clean_bg_j10_random': 0.67} {'gain_hq_exact_vs_no_recovery': 8.68, 'cost_fine_gain_wrong': 0.18, 'cost_j10_random': 0.38}
+librosa-fishin hq share 0.093 {'conceal': 63.15, 'r1_donor': 63.81, 'hq_exact': 59.37, 'hq_fg_wrong': 59.43, 'hq_j10_random': 59.6, 'all_exact': 0.0, 'hq_fg_low3': 59.45, 'hq_exact_conceal': 57.99, 'hq_exact_k5': 62.78, 'hq_role_k5': 60.74, 'hq_role_k5_fg': 60.88, 'clean_bg_fg_wrong': 0.21, 'clean_bg_j10_random': 0.38} {'gain_hq_exact_vs_no_recovery': 4.43, 'cost_fine_gain_wrong': 0.05, 'cost_j10_random': 0.22}
+librosa-vibeace hq share 0.136 {'conceal': 64.05, 'r1_donor': 61.72, 'hq_exact': 54.79, 'hq_fg_wrong': 54.88, 'hq_j10_random': 55.15, 'all_exact': 0.0, 'hq_fg_low3': 54.89, 'hq_exact_conceal': 55.72, 'hq_exact_k5': 59.47, 'hq_role_k5': 55.77, 'hq_role_k5_fg': 56.26, 'clean_bg_fg_wrong': 0.93, 'clean_bg_j10_random': 1.07} {'gain_hq_exact_vs_no_recovery': 6.93, 'cost_fine_gain_wrong': 0.09, 'cost_j10_random': 0.36}
+nov27-programme hq share 0.563 {'conceal': 65.36, 'r1_donor': 68.88, 'hq_exact': 29.24, 'hq_fg_wrong': 29.63, 'hq_j10_random': 30.44, 'all_exact': 0.0, 'hq_fg_low3': 29.86, 'hq_exact_conceal': 26.48, 'hq_exact_k5': 37.72, 'hq_role_k5': 21.21, 'hq_role_k5_fg': 22.53, 'clean_bg_fg_wrong': 0.68, 'clean_bg_j10_random': 1.22} {'gain_hq_exact_vs_no_recovery': 39.64, 'cost_fine_gain_wrong': 0.4, 'cost_j10_random': 1.2}
+wangjaesan-02-seashore hq share 0.111 {'conceal': 65.64, 'r1_donor': 71.49, 'hq_exact': 65.24, 'hq_fg_wrong': 65.33, 'hq_j10_random': 65.48, 'all_exact': 0.0, 'hq_fg_low3': 65.32, 'hq_exact_conceal': 58.59, 'hq_exact_k5': 69.3, 'hq_role_k5': 66.44, 'hq_role_k5_fg': 66.64, 'clean_bg_fg_wrong': 0.7, 'clean_bg_j10_random': 0.82} {'gain_hq_exact_vs_no_recovery': 6.25, 'cost_fine_gain_wrong': 0.08, 'cost_j10_random': 0.24}
+{
+ "all_exact_bit_identical": {
+  "passed": 5,
+  "of": 5,
+  "per_source": {
+   "librosa-brahms": true,
+   "librosa-fishin": true,
+   "librosa-vibeace": true,
+   "nov27-programme": true,
+   "wangjaesan-02-seashore": true
+  }
+ },
+ "reproduces_A1_steady_rows": {
+  "rows_compared": 115,
+  "max_abs_diff": 0.0,
+  "identical": 115
+ },
+ "perframe_aggregate_vs_A1_metric_max_abs_diff_lsd_lo": 0.0
+}
+gain_hq_exact_vs_no_recovery {"per_source": {"librosa-brahms": 8.68, "librosa-fishin": 4.43, "librosa-vibeace": 6.93, "nov27-programme": 39.64, "wangjaesan-02-seashore": 6.25}, "median_over_sources": 6.93, "mean_over_sources": 13.19, "mean_hier_ci95": {"ci": [5.26, 27.01], "finite_share": 0.9985}, "sources_ci_excludes_zero_positive": 5, "sources_ci_excludes_zero_negative": 0}
+cost_fine_gain_wrong {"per_source": {"librosa-brahms": 0.18, "librosa-fishin": 0.05, "librosa-vibeace": 0.09, "nov27-programme": 0.4, "wangjaesan-02-seashore": 0.08}, "median_over_sources": 0.09, "mean_over_sources": 0.16, "mean_hier_ci95": {"ci": [0.07, 0.32], "finite_share": 1.0}, "sources_ci_excludes_zero_positive": 5, "sources_ci_excludes_zero_negative": 0}
+cost_j10_random {"per_source": {"librosa-brahms": 0.38, "librosa-fishin": 0.22, "librosa-vibeace": 0.36, "nov27-programme": 1.2, "wangjaesan-02-seashore": 0.24}, "median_over_sources": 0.36, "mean_over_sources": 0.48, "mean_hier_ci95": {"ci": [0.24, 0.88], "finite_share": 1.0}, "sources_ci_excludes_zero_positive": 5, "sources_ci_excludes_zero_negative": 0}
+cost_fine_gain_low3 {"per_source": {"librosa-brahms": 0.18, "librosa-fishin": 0.08, "librosa-vibeace": 0.1, "nov27-programme": 0.62, "wangjaesan-02-seashore": 0.08}, "median_over_sources": 0.1, "mean_over_sources": 0.21, "mean_hier_ci95": {"ci": [0.08, 0.43], "finite_share": 1.0}, "sources_ci_excludes_zero_positive": 5, "sources_ci_excludes_zero_negative": 0}
+cost_fine_gain_wrong_clean_bg {"per_source": {"librosa-brahms": 0.48, "librosa-fishin": 0.21, "librosa-vibeace": 0.93, "nov27-programme": 0.68, "wangjaesan-02-seashore": 0.7}, "median_over_sources": 0.68, "mean_over_sources": 0.6, "mean_hier_ci95": {"ci": [0.37, 0.86], "finite_share": 1.0}, "sources_ci_excludes_zero_positive": 5, "sources_ci_excludes_zero_negative": 0}
+cost_j10_random_clean_bg {"per_source": {"librosa-brahms": 0.67, "librosa-fishin": 0.38, "librosa-vibeace": 1.07, "nov27-programme": 1.22, "wangjaesan-02-seashore": 0.82}, "median_over_sources": 0.82, "mean_over_sources": 0.83, "mean_hier_ci95": {"ci": [0.56, 1.15], "finite_share": 1.0}, "sources_ci_excludes_zero_positive": 5, "sources_ci_excludes_zero_negative": 0}
+gain_hq_role_k5_vs_no_recovery {"per_source": {"librosa-brahms": 9.81, "librosa-fishin": 3.06, "librosa-vibeace": 5.95, "nov27-programme": 47.67, "wangjaesan-02-seashore": 5.06}, "median_over_sources": 5.95, "mean_over_sources": 14.31, "mean_hier_ci95": {"ci": [3.77, 32.69], "finite_share": 0.9975}, "sources_ci_excludes_zero_positive": 5, "sources_ci_excludes_zero_negative": 0}
+gain_hq_exact_k5_vs_no_recovery {"per_source": {"librosa-brahms": 6.83, "librosa-fishin": 1.02, "librosa-vibeace": 2.25, "nov27-programme": 31.16, "wangjaesan-02-seashore": 2.19}, "median_over_sources": 2.25, "mean_over_sources": 8.69, "mean_hier_ci95": {"ci": [1.54, 20.91], "finite_share": 0.9965}, "sources_ci_excludes_zero_positive": 5, "sources_ci_excludes_zero_negative": 0}

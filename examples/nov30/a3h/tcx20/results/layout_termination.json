@@ -1,0 +1,4687 @@
+{
+ "inputs_sha256": {
+  "work/phase1/streams/eval/nov27-programme.npz": "932ac6533cecbcafd72e8ee3246fed3a1fe3f5cd8b6227b9e74c816b18f53484",
+  "work/phase1/streams/eval/wangjaesan-02-seashore.npz": "fb2e422cea76e439e5fea79f0954b8acb1cc3bc34d8c81d98830721719d4f12d",
+  "work/phase1/streams/eval/librosa-vibeace.npz": "728e35f586e51a2ae77d3229854f6dfa30ee580436f8b564cb081e0e171b6476",
+  "work/phase1/streams/eval/librosa-brahms.npz": "e06838c0f9f5f6b15b6cc74db8b98a5475eb2dcb983996cd2aac7907025c93be",
+  "work/phase1/streams/eval/librosa-fishin.npz": "7da4d3521b3e3c35ef91959aaba56657422cb471dc6fd35b1d5a4b731a7f8413",
+  "work/phase1/streams/prior/wjs-01-happy-country.npz": "1b16350767c42c486ac11162e40c7e71a56d83017c442daccee3b1191e4a2cbf",
+  "work/phase1/streams/prior/wjs-04-merry-laughter.npz": "48a41497348fd21ce785f49528dc5fecd286caf12e9a261e327de2e8b67f6b47",
+  "work/phase1/streams/prior/wjs-07-wellside.npz": "7d63330224c0cf34d70d116821e90ad9009a53c54b450ff23d5dcc3a8c840256",
+  "work/phase1/streams/prior/wjs-10-return-voyage.npz": "479e111b2caa06e5445772ede78211f069324ac587b2268594a88f8432e778d9",
+  "work/phase1/streams/prior/wjs-13-cuckoos.npz": "3a1571afb7f4390ddc992b5bf1c5eab0648e087f6e817e7395021cc38b0d9045",
+  "work/phase1/streams/eval/librivox-en-spc160-anticipation.npz": "b63c93c180d26a916436386fec0ead7d761fdd2773363115ebc40123fd8b2c9e",
+  "work/phase1/streams/eval/librivox-en-spc160-duringmusic.npz": "e82f2824c58a06f5896358cf5d79c9ec9e077e3675475ca70297c28a2a04f567",
+  "work/phase1/streams/eval/librivox-en-spc160-withaflower.npz": "6ea7cb862ceaeafafc3020fae0f7c2712b3b3a91eb8ed2219022c59aaefec6a9",
+  "work/phase1/streams/eval/librivox-ko-hyun-01.npz": "23e3759fbb8374c0823158cb2eb60c81592c6c314f2c4804c36ba0ead80b3a69",
+  "work/phase1/streams/prior/librivox-ko-hyun-02.npz": "4ff65bb2c03e3ea38295210d841ff4ecb473df1ba402e4da6bba401d4e82015c",
+  "work/phase1/streams/prior/librivox-ko-hyun-03.npz": "1a6b76d0df61f59dacf26f1559c302897fe38e838e13d3bf43570e6563d506af",
+  "keys_2026-11-25.npz": "4f09ba2ddf55c9b03a39a5f634bcbbf2d415fcf257e2fcb350724fad38afece8",
+  "sf_2026-11-25_0448KST_3205_hik.bin": "5d1630fdeb585b343f1d7e6a7134741f39deef3f96ebc714777c348390740be0",
+  "sf_2026-11-25_0457KST_3205_hik.bin": "c0ff7cfb023c45e065ec3745d90a3accac35aa873f1fa5244906409da36a811e",
+  "keys_2026-11-25_1246KST_merged.npz": "719f10b1570a56b4b32f588adade78e0be32d204e17eeea6ecec0e7f29d6cbe6",
+  "sf_2026-11-25_1246KST_6140_merged.bin": "d25689296e129309890bd6e19518a30a5b3d25599d903c0470d9a38862ebd321"
+ },
+ "probe_sha256": "05f429ebd81479182f9ddc45a0aee6b80579b2bd6f12ffdfe7ba9a80c9574759",
+ "frames": {
+  "broadcast:nov25-0448+0457-3205-hik": 8449,
+  "broadcast:nov25-1246-6140-merged": 2221,
+  "music": 40264,
+  "speech": 69
+ },
+ "positive": {
+  "broadcast:nov25-0448+0457-3205-hik": {
+   "frames": 8449,
+   "ok": 8383,
+   "term": 8406,
+   "lastnz": 8423,
+   "noovf": 8412,
+   "fill": 8446,
+   "hm": 930,
+   "overflow": 42,
+   "filler_frames": 25,
+   "ok_near_exact": 8382
+  },
+  "broadcast:nov25-1246-6140-merged": {
+   "frames": 2221,
+   "ok": 2206,
+   "term": 2214,
+   "lastnz": 2217,
+   "noovf": 2210,
+   "fill": 2221,
+   "hm": 470,
+   "overflow": 13,
+   "filler_frames": 6,
+   "ok_near_exact": 2205
+  },
+  "music": {
+   "frames": 40264,
+   "ok": 40264,
+   "term": 40264,
+   "lastnz": 40264,
+   "noovf": 40264,
+   "fill": 40264,
+   "hm": 10055,
+   "overflow": 28,
+   "filler_frames": 79,
+   "ok_near_exact": 40264
+  },
+  "speech": {
+   "frames": 69,
+   "ok": 69,
+   "term": 69,
+   "lastnz": 69,
+   "noovf": 69,
+   "fill": 69,
+   "hm": 6,
+   "overflow": 0,
+   "filler_frames": 0,
+   "ok_near_exact": 69
+  },
+  "all": {
+   "frames": 51003,
+   "ok": 50922,
+   "ok_near_exact": 50920
+  },
+  "broadcast_failing_groups": {
+   "43679637": {
+    "tcx20_frames": 15,
+    "failing": 15
+   },
+   "43679960": {
+    "tcx20_frames": 13,
+    "failing": 13
+   },
+   "43680283": {
+    "tcx20_frames": 15,
+    "failing": 13
+   },
+   "43680491": {
+    "tcx20_frames": 8,
+    "failing": 7
+   },
+   "43680493": {
+    "tcx20_frames": 6,
+    "failing": 3
+   },
+   "43680505": {
+    "tcx20_frames": 15,
+    "failing": 15
+   },
+   "43703640": {
+    "tcx20_frames": 15,
+    "failing": 15
+   }
+  },
+  "broadcast_groups_total": 1042
+ },
+ "excluded_from_statistics": {
+  "broadcast:nov25-0448+0457-3205-hik": 66,
+  "broadcast:nov25-1246-6140-merged": 15,
+  "music": 0,
+  "speech": 0
+ },
+ "layout": {
+  "mark_prm_enter": {
+   "0": 6.0,
+   "5": 6.0,
+   "50": 6.0,
+   "95": 6.0,
+   "100": 6.0
+  },
+  "mark_after_coder_type": {
+   "0": 8.0,
+   "5": 8.0,
+   "50": 8.0,
+   "95": 8.0,
+   "100": 8.0
+  },
+  "mark_after_last_core_bs": {
+   "0": 9.0,
+   "5": 9.0,
+   "50": 9.0,
+   "95": 9.0,
+   "100": 9.0
+  },
+  "mark_after_overlap": {
+   "0": 10.0,
+   "5": 10.0,
+   "50": 10.0,
+   "95": 10.0,
+   "100": 11.0
+  },
+  "mark_before_lpc": {
+   "0": 10.0,
+   "5": 10.0,
+   "50": 10.0,
+   "95": 10.0,
+   "100": 11.0
+  },
+  "mark_after_lpc": {
+   "0": 41.0,
+   "5": 41.0,
+   "50": 41.0,
+   "95": 41.0,
+   "100": 42.0
+  },
+  "mark_before_gain": {
+   "0": 41.0,
+   "5": 41.0,
+   "50": 41.0,
+   "95": 41.0,
+   "100": 42.0
+  },
+  "mark_after_gain": {
+   "0": 48.0,
+   "5": 48.0,
+   "50": 48.0,
+   "95": 48.0,
+   "100": 49.0
+  },
+  "mark_after_nf": {
+   "0": 51.0,
+   "5": 51.0,
+   "50": 51.0,
+   "95": 51.0,
+   "100": 52.0
+  },
+  "mark_after_ltp": {
+   "0": 52.0,
+   "5": 52.0,
+   "50": 63.0,
+   "95": 63.0,
+   "100": 64.0
+  },
+  "mark_after_tns": {
+   "0": 52.0,
+   "5": 52.0,
+   "50": 63.0,
+   "95": 63.0,
+   "100": 64.0
+  },
+  "mark_before_ctx_hm": {
+   "0": 52.0,
+   "5": 52.0,
+   "50": 63.0,
+   "95": 63.0,
+   "100": 64.0
+  },
+  "mark_after_ctx_hm": {
+   "0": 52.0,
+   "5": 53.0,
+   "50": 64.0,
+   "95": 69.0,
+   "100": 72.0
+  },
+  "mark_after_igf_level": {
+   "0": 64.0,
+   "5": 75.0,
+   "50": 88.0,
+   "95": 100.0,
+   "100": 123.0
+  },
+  "mark_after_igf_data": {
+   "0": 67.0,
+   "5": 80.0,
+   "50": 93.0,
+   "95": 104.0,
+   "100": 127.0
+  },
+  "mark_ac_start": {
+   "0": 67.0,
+   "5": 80.0,
+   "50": 93.0,
+   "95": 104.0,
+   "100": 127.0
+  },
+  "val_coder_type": {
+   "0": 285,
+   "1": 726,
+   "2": 20136,
+   "3": 29775
+  },
+  "val_last_core_bs": {
+   "0": 70,
+   "1": 50852
+  },
+  "val_overlap_mode": {
+   "0": 70,
+   "2": 33,
+   "3": 41,
+   "4": 50778
+  },
+  "val_gain_idx": {
+   "0": 16.0,
+   "5": 52.0,
+   "50": 93.0,
+   "95": 108.0,
+   "100": 126.0
+  },
+  "val_nf_idx": {
+   "0": 15,
+   "1": 11125,
+   "2": 25713,
+   "3": 12136,
+   "4": 1801,
+   "5": 131,
+   "7": 1
+  },
+  "val_ltp_on": {
+   "0": 13327,
+   "1": 37595
+  },
+  "val_ltp_lag_idx": {
+   "0": -1.0,
+   "5": -1.0,
+   "50": 246.0,
+   "95": 499.0,
+   "100": 511.0
+  },
+  "val_ltp_gain_idx": {
+   "-1": 13327,
+   "0": 221,
+   "1": 4005,
+   "2": 16650,
+   "3": 16719
+  },
+  "val_tns_bits": {
+   "0": 50922
+  },
+  "val_ctx_hm_flag": {
+   "0": 39463,
+   "1": 11459
+  },
+  "val_ctx_hm_idx": {
+   "0": -1.0,
+   "5": -1.0,
+   "50": -1.0,
+   "95": 2309.0,
+   "100": 8450.0
+  },
+  "val_igf_all_zero": {
+   "0": 50920,
+   "1": 2
+  },
+  "val_lg": {
+   "256": 50852,
+   "320": 70
+  },
+  "val_lgFB": {
+   "640": 50852,
+   "800": 70
+  },
+  "val_nbits_tcx": {
+   "0": 137.0,
+   "5": 160.0,
+   "50": 171.0,
+   "95": 184.0,
+   "100": 197.0
+  },
+  "ac_start": {
+   "0": 67.0,
+   "5": 80.0,
+   "50": 93.0,
+   "95": 104.0,
+   "100": 127.0
+  },
+  "ac_nbits": {
+   "0": 137.0,
+   "5": 160.0,
+   "50": 171.0,
+   "95": 184.0,
+   "100": 197.0
+  },
+  "ac_lastnz": {
+   "0": 6.0,
+   "5": 66.0,
+   "50": 152.0,
+   "95": 240.0,
+   "100": 448.0
+  },
+  "ac_end": {
+   "0": 112.0,
+   "5": 210.0,
+   "50": 227.0,
+   "95": 235.0,
+   "100": 243.0
+  },
+  "signs_start": {
+   "0": 112.0,
+   "5": 210.0,
+   "50": 227.0,
+   "95": 235.0,
+   "100": 243.0
+  },
+  "signs_end": {
+   "0": 113.0,
+   "5": 235.0,
+   "50": 255.0,
+   "95": 260.0,
+   "100": 264.0
+  },
+  "n_signs": {
+   "0": 1.0,
+   "5": 21.0,
+   "50": 27.0,
+   "95": 33.0,
+   "100": 45.0
+  },
+  "lsb_next": {
+   "0": 233.0,
+   "5": 243.0,
+   "50": 259.0,
+   "95": 261.0,
+   "100": 263.0
+  },
+  "n_lsbs": {
+   "0": 0.0,
+   "5": 2.0,
+   "50": 4.0,
+   "95": 20.0,
+   "100": 30.0
+  },
+  "resq_bits": {
+   "0": -4.0,
+   "5": 0.0,
+   "50": 3.0,
+   "95": 22.0,
+   "100": 100.0
+  },
+  "nz": {
+   "0": 1.0,
+   "5": 21.0,
+   "50": 27.0,
+   "95": 33.0,
+   "100": 45.0
+  },
+  "ac_block_end": {
+   "0": 264.0,
+   "5": 264.0,
+   "50": 264.0,
+   "95": 264.0,
+   "100": 264.0
+  },
+  "ctx_hm_frames": 11459,
+  "transition_frames_last_core_acelp": 70
+ },
+ "byte_regions": {
+  "j0": {
+   "frame_bits": "8-15",
+   "hdr": 0.2502,
+   "lpc": 0.7498,
+   "unassigned": 0.0
+  },
+  "j1": {
+   "frame_bits": "32-39",
+   "lpc": 1.0,
+   "unassigned": 0.0
+  },
+  "j2": {
+   "frame_bits": "56-63",
+   "ltp": 0.6461,
+   "ctx_hm": 0.115,
+   "igf": 0.2389,
+   "unassigned": 0.0
+  },
+  "j3": {
+   "frame_bits": "80-87",
+   "igf": 0.8527,
+   "ac_ntup": 0.1419,
+   "ac_msb": 0.0054,
+   "unassigned": 0.0
+  },
+  "j4": {
+   "frame_bits": "104-111",
+   "igf": 0.0194,
+   "ac_ntup": 0.1558,
+   "ac_msb": 0.8248,
+   "unassigned": 0.0
+  },
+  "j5": {
+   "frame_bits": "128-135",
+   "ac_ntup": 0.0003,
+   "ac_msb": 0.9995,
+   "signs": 0.0001,
+   "filler": 0.0002,
+   "unassigned": 0.0
+  },
+  "j6": {
+   "frame_bits": "152-159",
+   "ac_msb": 0.9981,
+   "signs": 0.0006,
+   "filler": 0.0012,
+   "unassigned": 0.0
+  },
+  "j7": {
+   "frame_bits": "176-183",
+   "ac_msb": 0.9942,
+   "signs": 0.0024,
+   "resq": 0.0034,
+   "unassigned": 0.0
+  },
+  "j8": {
+   "frame_bits": "200-207",
+   "ac_msb": 0.9744,
+   "signs": 0.0165,
+   "resq": 0.0091,
+   "unassigned": 0.0
+  },
+  "j9": {
+   "frame_bits": "224-231",
+   "ac_msb": 0.4106,
+   "signs": 0.5609,
+   "resq": 0.0285,
+   "unassigned": 0.0
+  },
+  "j10": {
+   "frame_bits": "248-255",
+   "signs": 0.6285,
+   "resq": 0.258,
+   "lsb": 0.1135,
+   "unassigned": 0.0
+  },
+  "p31_clear": {
+   "frame_bits": "256-263",
+   "signs": 0.1234,
+   "resq": 0.2732,
+   "lsb": 0.6034
+  }
+ },
+ "negative": {
+  "A_random_j6_to_j10": {
+   "strict": {
+    "all": {
+     "all": {
+      "frames": 50922,
+      "trials": 203688,
+      "pass_rate": 0.2445,
+      "bits_per_frame": 2.032,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.4522,
+      "fail_lastnz": 0.1209,
+      "fail_noovf": 0.5973,
+      "fail_fill": 0.0014,
+      "pass_term_only": 0.5478
+     },
+     "hm": {
+      "frames": 11459,
+      "trials": 45836,
+      "pass_rate": 0.9606,
+      "bits_per_frame": 0.058,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0368,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0026,
+      "pass_term_only": 0.9632
+     },
+     "no_hm": {
+      "frames": 39463,
+      "trials": 157852,
+      "pass_rate": 0.0366,
+      "bits_per_frame": 4.773,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5728,
+      "fail_lastnz": 0.1561,
+      "fail_noovf": 0.7707,
+      "fail_fill": 0.0011,
+      "pass_term_only": 0.4272
+     }
+    },
+    "broadcast:nov25-0448+0457-3205-hik": {
+     "all": {
+      "frames": 8383,
+      "trials": 33532,
+      "pass_rate": 0.1969,
+      "bits_per_frame": 2.344,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.4821,
+      "fail_lastnz": 0.3502,
+      "fail_noovf": 0.358,
+      "fail_fill": 0.0007,
+      "pass_term_only": 0.5179
+     },
+     "hm": {
+      "frames": 928,
+      "trials": 3712,
+      "pass_rate": 0.9566,
+      "bits_per_frame": 0.064,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0423,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0011,
+      "pass_term_only": 0.9577
+     },
+     "no_hm": {
+      "frames": 7455,
+      "trials": 29820,
+      "pass_rate": 0.1024,
+      "bits_per_frame": 3.288,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5369,
+      "fail_lastnz": 0.3938,
+      "fail_noovf": 0.4026,
+      "fail_fill": 0.0007,
+      "pass_term_only": 0.4631
+     }
+    },
+    "broadcast:nov25-1246-6140-merged": {
+     "all": {
+      "frames": 2206,
+      "trials": 8824,
+      "pass_rate": 0.2172,
+      "bits_per_frame": 2.203,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.472,
+      "fail_lastnz": 0.0483,
+      "fail_noovf": 0.7183,
+      "fail_fill": 0.0005,
+      "pass_term_only": 0.528
+     },
+     "hm": {
+      "frames": 470,
+      "trials": 1880,
+      "pass_rate": 0.9723,
+      "bits_per_frame": 0.04,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0255,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0021,
+      "pass_term_only": 0.9745
+     },
+     "no_hm": {
+      "frames": 1736,
+      "trials": 6944,
+      "pass_rate": 0.0128,
+      "bits_per_frame": 6.286,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5929,
+      "fail_lastnz": 0.0613,
+      "fail_noovf": 0.9127,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.4071
+     }
+    },
+    "music": {
+     "all": {
+      "frames": 40264,
+      "trials": 161056,
+      "pass_rate": 0.2562,
+      "bits_per_frame": 1.965,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.4447,
+      "fail_lastnz": 0.0774,
+      "fail_noovf": 0.64,
+      "fail_fill": 0.0017,
+      "pass_term_only": 0.5553
+     },
+     "hm": {
+      "frames": 10055,
+      "trials": 40220,
+      "pass_rate": 0.9604,
+      "bits_per_frame": 0.058,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0368,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0028,
+      "pass_term_only": 0.9632
+     },
+     "no_hm": {
+      "frames": 30209,
+      "trials": 120836,
+      "pass_rate": 0.0218,
+      "bits_per_frame": 5.521,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5805,
+      "fail_lastnz": 0.1031,
+      "fail_noovf": 0.853,
+      "fail_fill": 0.0013,
+      "pass_term_only": 0.4195
+     }
+    },
+    "speech": {
+     "all": {
+      "frames": 69,
+      "trials": 276,
+      "pass_rate": 0.0942,
+      "bits_per_frame": 3.408,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5326,
+      "fail_lastnz": 0.029,
+      "fail_noovf": 0.8659,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.4674
+     },
+     "hm": {
+      "frames": 6,
+      "trials": 24,
+      "pass_rate": 1.0,
+      "bits_per_frame": -0.0,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 1.0
+     },
+     "no_hm": {
+      "frames": 63,
+      "trials": 252,
+      "pass_rate": 0.0079,
+      "bits_per_frame": 6.977,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5833,
+      "fail_lastnz": 0.0317,
+      "fail_noovf": 0.9484,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.4167
+     }
+    }
+   },
+   "near_exact": {
+    "all": {
+     "all": {
+      "frames": 50922,
+      "trials": 203688,
+      "pass_rate": 0.0898,
+      "bits_per_frame": 3.477,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5759,
+      "fail_lastnz": 0.1209,
+      "fail_noovf": 0.5973,
+      "fail_fill": 0.1177,
+      "pass_term_only": 0.4241
+     },
+     "hm": {
+      "frames": 11459,
+      "trials": 45836,
+      "pass_rate": 0.2732,
+      "bits_per_frame": 1.872,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5866,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.5193,
+      "pass_term_only": 0.4134
+     },
+     "no_hm": {
+      "frames": 39463,
+      "trials": 157852,
+      "pass_rate": 0.0366,
+      "bits_per_frame": 4.773,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5728,
+      "fail_lastnz": 0.1561,
+      "fail_noovf": 0.7707,
+      "fail_fill": 0.0011,
+      "pass_term_only": 0.4272
+     }
+    },
+    "broadcast:nov25-0448+0457-3205-hik": {
+     "all": {
+      "frames": 8383,
+      "trials": 33532,
+      "pass_rate": 0.1218,
+      "bits_per_frame": 3.037,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5421,
+      "fail_lastnz": 0.3502,
+      "fail_noovf": 0.358,
+      "fail_fill": 0.0573,
+      "pass_term_only": 0.4579
+     },
+     "hm": {
+      "frames": 928,
+      "trials": 3712,
+      "pass_rate": 0.278,
+      "bits_per_frame": 1.847,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5841,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.5124,
+      "pass_term_only": 0.4159
+     },
+     "no_hm": {
+      "frames": 7455,
+      "trials": 29820,
+      "pass_rate": 0.1024,
+      "bits_per_frame": 3.288,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5369,
+      "fail_lastnz": 0.3938,
+      "fail_noovf": 0.4026,
+      "fail_fill": 0.0007,
+      "pass_term_only": 0.4631
+     }
+    },
+    "broadcast:nov25-1246-6140-merged": {
+     "all": {
+      "frames": 2206,
+      "trials": 8824,
+      "pass_rate": 0.0689,
+      "bits_per_frame": 3.859,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5915,
+      "fail_lastnz": 0.0483,
+      "fail_noovf": 0.7183,
+      "fail_fill": 0.1124,
+      "pass_term_only": 0.4085
+     },
+     "hm": {
+      "frames": 470,
+      "trials": 1880,
+      "pass_rate": 0.2761,
+      "bits_per_frame": 1.857,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5862,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.5277,
+      "pass_term_only": 0.4138
+     },
+     "no_hm": {
+      "frames": 1736,
+      "trials": 6944,
+      "pass_rate": 0.0128,
+      "bits_per_frame": 6.286,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5929,
+      "fail_lastnz": 0.0613,
+      "fail_noovf": 0.9127,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.4071
+     }
+    },
+    "music": {
+     "all": {
+      "frames": 40264,
+      "trials": 161056,
+      "pass_rate": 0.0844,
+      "bits_per_frame": 3.566,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5821,
+      "fail_lastnz": 0.0774,
+      "fail_noovf": 0.64,
+      "fail_fill": 0.1307,
+      "pass_term_only": 0.4179
+     },
+     "hm": {
+      "frames": 10055,
+      "trials": 40220,
+      "pass_rate": 0.2726,
+      "bits_per_frame": 1.875,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5868,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.5196,
+      "pass_term_only": 0.4132
+     },
+     "no_hm": {
+      "frames": 30209,
+      "trials": 120836,
+      "pass_rate": 0.0218,
+      "bits_per_frame": 5.521,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5805,
+      "fail_lastnz": 0.1031,
+      "fail_noovf": 0.853,
+      "fail_fill": 0.0013,
+      "pass_term_only": 0.4195
+     }
+    },
+    "speech": {
+     "all": {
+      "frames": 69,
+      "trials": 276,
+      "pass_rate": 0.0254,
+      "bits_per_frame": 5.301,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5906,
+      "fail_lastnz": 0.029,
+      "fail_noovf": 0.8659,
+      "fail_fill": 0.0435,
+      "pass_term_only": 0.4094
+     },
+     "hm": {
+      "frames": 6,
+      "trials": 24,
+      "pass_rate": 0.2083,
+      "bits_per_frame": 2.263,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.6667,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.5,
+      "pass_term_only": 0.3333
+     },
+     "no_hm": {
+      "frames": 63,
+      "trials": 252,
+      "pass_rate": 0.0079,
+      "bits_per_frame": 6.977,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5833,
+      "fail_lastnz": 0.0317,
+      "fail_noovf": 0.9484,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.4167
+     }
+    }
+   }
+  },
+  "B_single_j4": {
+   "strict": {
+    "all": {
+     "all": {
+      "frames": 50922,
+      "trials": 101844,
+      "pass_rate": 0.2373,
+      "bits_per_frame": 2.075,
+      "fail_kind_or_ber": 0.0181,
+      "fail_term": 0.4497,
+      "fail_lastnz": 0.1914,
+      "fail_noovf": 0.4835,
+      "fail_fill": 0.0195,
+      "pass_term_only": 0.5322
+     },
+     "hm": {
+      "frames": 11459,
+      "trials": 22918,
+      "pass_rate": 0.8539,
+      "bits_per_frame": 0.228,
+      "fail_kind_or_ber": 0.0531,
+      "fail_term": 0.0853,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.016,
+      "pass_term_only": 0.8615
+     },
+     "no_hm": {
+      "frames": 39463,
+      "trials": 78926,
+      "pass_rate": 0.0582,
+      "bits_per_frame": 4.102,
+      "fail_kind_or_ber": 0.008,
+      "fail_term": 0.5555,
+      "fail_lastnz": 0.247,
+      "fail_noovf": 0.6239,
+      "fail_fill": 0.0206,
+      "pass_term_only": 0.4366
+     }
+    },
+    "broadcast:nov25-0448+0457-3205-hik": {
+     "all": {
+      "frames": 8383,
+      "trials": 16766,
+      "pass_rate": 0.1897,
+      "bits_per_frame": 2.398,
+      "fail_kind_or_ber": 0.0079,
+      "fail_term": 0.4812,
+      "fail_lastnz": 0.408,
+      "fail_noovf": 0.2642,
+      "fail_fill": 0.0827,
+      "pass_term_only": 0.5109
+     },
+     "hm": {
+      "frames": 928,
+      "trials": 1856,
+      "pass_rate": 0.8319,
+      "bits_per_frame": 0.266,
+      "fail_kind_or_ber": 0.049,
+      "fail_term": 0.1067,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0242,
+      "pass_term_only": 0.8443
+     },
+     "no_hm": {
+      "frames": 7455,
+      "trials": 14910,
+      "pass_rate": 0.1098,
+      "bits_per_frame": 3.187,
+      "fail_kind_or_ber": 0.0028,
+      "fail_term": 0.5278,
+      "fail_lastnz": 0.4588,
+      "fail_noovf": 0.297,
+      "fail_fill": 0.0899,
+      "pass_term_only": 0.4693
+     }
+    },
+    "broadcast:nov25-1246-6140-merged": {
+     "all": {
+      "frames": 2206,
+      "trials": 4412,
+      "pass_rate": 0.1895,
+      "bits_per_frame": 2.4,
+      "fail_kind_or_ber": 0.0578,
+      "fail_term": 0.4465,
+      "fail_lastnz": 0.1204,
+      "fail_noovf": 0.5857,
+      "fail_fill": 0.0129,
+      "pass_term_only": 0.4957
+     },
+     "hm": {
+      "frames": 470,
+      "trials": 940,
+      "pass_rate": 0.7936,
+      "bits_per_frame": 0.333,
+      "fail_kind_or_ber": 0.1213,
+      "fail_term": 0.0755,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0255,
+      "pass_term_only": 0.8032
+     },
+     "no_hm": {
+      "frames": 1736,
+      "trials": 3472,
+      "pass_rate": 0.0259,
+      "bits_per_frame": 5.27,
+      "fail_kind_or_ber": 0.0406,
+      "fail_term": 0.5469,
+      "fail_lastnz": 0.1529,
+      "fail_noovf": 0.7442,
+      "fail_fill": 0.0095,
+      "pass_term_only": 0.4124
+     }
+    },
+    "music": {
+     "all": {
+      "frames": 40264,
+      "trials": 80528,
+      "pass_rate": 0.2501,
+      "bits_per_frame": 2.0,
+      "fail_kind_or_ber": 0.018,
+      "fail_term": 0.4432,
+      "fail_lastnz": 0.1505,
+      "fail_noovf": 0.523,
+      "fail_fill": 0.0068,
+      "pass_term_only": 0.5388
+     },
+     "hm": {
+      "frames": 10055,
+      "trials": 20110,
+      "pass_rate": 0.8588,
+      "bits_per_frame": 0.22,
+      "fail_kind_or_ber": 0.0501,
+      "fail_term": 0.0839,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0148,
+      "pass_term_only": 0.866
+     },
+     "no_hm": {
+      "frames": 30209,
+      "trials": 60418,
+      "pass_rate": 0.0475,
+      "bits_per_frame": 4.397,
+      "fail_kind_or_ber": 0.0073,
+      "fail_term": 0.5627,
+      "fail_lastnz": 0.2006,
+      "fail_noovf": 0.6971,
+      "fail_fill": 0.0041,
+      "pass_term_only": 0.4299
+     }
+    },
+    "speech": {
+     "all": {
+      "frames": 69,
+      "trials": 138,
+      "pass_rate": 0.0652,
+      "bits_per_frame": 3.939,
+      "fail_kind_or_ber": 0.0435,
+      "fail_term": 0.5145,
+      "fail_lastnz": 0.058,
+      "fail_noovf": 0.8188,
+      "fail_fill": 0.0145,
+      "pass_term_only": 0.442
+     },
+     "hm": {
+      "frames": 6,
+      "trials": 12,
+      "pass_rate": 0.6667,
+      "bits_per_frame": 0.585,
+      "fail_kind_or_ber": 0.3333,
+      "fail_term": 0.0,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.6667
+     },
+     "no_hm": {
+      "frames": 63,
+      "trials": 126,
+      "pass_rate": 0.0079,
+      "bits_per_frame": 6.977,
+      "fail_kind_or_ber": 0.0159,
+      "fail_term": 0.5635,
+      "fail_lastnz": 0.0635,
+      "fail_noovf": 0.8968,
+      "fail_fill": 0.0159,
+      "pass_term_only": 0.4206
+     }
+    }
+   },
+   "near_exact": {
+    "all": {
+     "all": {
+      "frames": 50922,
+      "trials": 101844,
+      "pass_rate": 0.1054,
+      "bits_per_frame": 3.247,
+      "fail_kind_or_ber": 0.0181,
+      "fail_term": 0.5558,
+      "fail_lastnz": 0.1914,
+      "fail_noovf": 0.4835,
+      "fail_fill": 0.1207,
+      "pass_term_only": 0.426
+     },
+     "hm": {
+      "frames": 11459,
+      "trials": 22918,
+      "pass_rate": 0.2677,
+      "bits_per_frame": 1.901,
+      "fail_kind_or_ber": 0.0531,
+      "fail_term": 0.5572,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.4657,
+      "pass_term_only": 0.3897
+     },
+     "no_hm": {
+      "frames": 39463,
+      "trials": 78926,
+      "pass_rate": 0.0582,
+      "bits_per_frame": 4.102,
+      "fail_kind_or_ber": 0.008,
+      "fail_term": 0.5555,
+      "fail_lastnz": 0.247,
+      "fail_noovf": 0.6239,
+      "fail_fill": 0.0206,
+      "pass_term_only": 0.4366
+     }
+    },
+    "broadcast:nov25-0448+0457-3205-hik": {
+     "all": {
+      "frames": 8383,
+      "trials": 16766,
+      "pass_rate": 0.1272,
+      "bits_per_frame": 2.975,
+      "fail_kind_or_ber": 0.0079,
+      "fail_term": 0.5322,
+      "fail_lastnz": 0.408,
+      "fail_noovf": 0.2642,
+      "fail_fill": 0.1295,
+      "pass_term_only": 0.4599
+     },
+     "hm": {
+      "frames": 928,
+      "trials": 1856,
+      "pass_rate": 0.2667,
+      "bits_per_frame": 1.907,
+      "fail_kind_or_ber": 0.049,
+      "fail_term": 0.5673,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.4477,
+      "pass_term_only": 0.3836
+     },
+     "no_hm": {
+      "frames": 7455,
+      "trials": 14910,
+      "pass_rate": 0.1098,
+      "bits_per_frame": 3.187,
+      "fail_kind_or_ber": 0.0028,
+      "fail_term": 0.5278,
+      "fail_lastnz": 0.4588,
+      "fail_noovf": 0.297,
+      "fail_fill": 0.0899,
+      "pass_term_only": 0.4693
+     }
+    },
+    "broadcast:nov25-1246-6140-merged": {
+     "all": {
+      "frames": 2206,
+      "trials": 4412,
+      "pass_rate": 0.0752,
+      "bits_per_frame": 3.732,
+      "fail_kind_or_ber": 0.0578,
+      "fail_term": 0.5365,
+      "fail_lastnz": 0.1204,
+      "fail_noovf": 0.5857,
+      "fail_fill": 0.1006,
+      "pass_term_only": 0.4057
+     },
+     "hm": {
+      "frames": 470,
+      "trials": 940,
+      "pass_rate": 0.2574,
+      "bits_per_frame": 1.958,
+      "fail_kind_or_ber": 0.1213,
+      "fail_term": 0.4979,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.4372,
+      "pass_term_only": 0.3809
+     },
+     "no_hm": {
+      "frames": 1736,
+      "trials": 3472,
+      "pass_rate": 0.0259,
+      "bits_per_frame": 5.27,
+      "fail_kind_or_ber": 0.0406,
+      "fail_term": 0.5469,
+      "fail_lastnz": 0.1529,
+      "fail_noovf": 0.7442,
+      "fail_fill": 0.0095,
+      "pass_term_only": 0.4124
+     }
+    },
+    "music": {
+     "all": {
+      "frames": 40264,
+      "trials": 80528,
+      "pass_rate": 0.1026,
+      "bits_per_frame": 3.284,
+      "fail_kind_or_ber": 0.018,
+      "fail_term": 0.5618,
+      "fail_lastnz": 0.1505,
+      "fail_noovf": 0.523,
+      "fail_fill": 0.1201,
+      "pass_term_only": 0.4202
+     },
+     "hm": {
+      "frames": 10055,
+      "trials": 20110,
+      "pass_rate": 0.2684,
+      "bits_per_frame": 1.897,
+      "fail_kind_or_ber": 0.0501,
+      "fail_term": 0.5589,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.4686,
+      "pass_term_only": 0.3909
+     },
+     "no_hm": {
+      "frames": 30209,
+      "trials": 60418,
+      "pass_rate": 0.0475,
+      "bits_per_frame": 4.397,
+      "fail_kind_or_ber": 0.0073,
+      "fail_term": 0.5627,
+      "fail_lastnz": 0.2006,
+      "fail_noovf": 0.6971,
+      "fail_fill": 0.0041,
+      "pass_term_only": 0.4299
+     }
+    },
+    "speech": {
+     "all": {
+      "frames": 69,
+      "trials": 138,
+      "pass_rate": 0.0072,
+      "bits_per_frame": 7.109,
+      "fail_kind_or_ber": 0.0435,
+      "fail_term": 0.5725,
+      "fail_lastnz": 0.058,
+      "fail_noovf": 0.8188,
+      "fail_fill": 0.0652,
+      "pass_term_only": 0.3841
+     },
+     "hm": {
+      "frames": 6,
+      "trials": 12,
+      "pass_rate": 0.0,
+      "bits_per_frame": 29.897,
+      "fail_kind_or_ber": 0.3333,
+      "fail_term": 0.6667,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.5833,
+      "pass_term_only": 0.0
+     },
+     "no_hm": {
+      "frames": 63,
+      "trials": 126,
+      "pass_rate": 0.0079,
+      "bits_per_frame": 6.977,
+      "fail_kind_or_ber": 0.0159,
+      "fail_term": 0.5635,
+      "fail_lastnz": 0.0635,
+      "fail_noovf": 0.8968,
+      "fail_fill": 0.0159,
+      "pass_term_only": 0.4206
+     }
+    }
+   }
+  },
+  "B_single_j5": {
+   "strict": {
+    "all": {
+     "all": {
+      "frames": 50922,
+      "trials": 101844,
+      "pass_rate": 0.2486,
+      "bits_per_frame": 2.008,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.4534,
+      "fail_lastnz": 0.1489,
+      "fail_noovf": 0.5537,
+      "fail_fill": 0.004,
+      "pass_term_only": 0.5466
+     },
+     "hm": {
+      "frames": 11459,
+      "trials": 22918,
+      "pass_rate": 0.9455,
+      "bits_per_frame": 0.081,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0539,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0007,
+      "pass_term_only": 0.9461
+     },
+     "no_hm": {
+      "frames": 39463,
+      "trials": 78926,
+      "pass_rate": 0.0462,
+      "bits_per_frame": 4.437,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5695,
+      "fail_lastnz": 0.1921,
+      "fail_noovf": 0.7144,
+      "fail_fill": 0.0049,
+      "pass_term_only": 0.4305
+     }
+    },
+    "broadcast:nov25-0448+0457-3205-hik": {
+     "all": {
+      "frames": 8383,
+      "trials": 16766,
+      "pass_rate": 0.2009,
+      "bits_per_frame": 2.315,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.4826,
+      "fail_lastnz": 0.3677,
+      "fail_noovf": 0.3206,
+      "fail_fill": 0.0221,
+      "pass_term_only": 0.5174
+     },
+     "hm": {
+      "frames": 928,
+      "trials": 1856,
+      "pass_rate": 0.9294,
+      "bits_per_frame": 0.106,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0706,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.9294
+     },
+     "no_hm": {
+      "frames": 7455,
+      "trials": 14910,
+      "pass_rate": 0.1103,
+      "bits_per_frame": 3.181,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5339,
+      "fail_lastnz": 0.4135,
+      "fail_noovf": 0.3606,
+      "fail_fill": 0.0248,
+      "pass_term_only": 0.4661
+     }
+    },
+    "broadcast:nov25-1246-6140-merged": {
+     "all": {
+      "frames": 2206,
+      "trials": 4412,
+      "pass_rate": 0.2155,
+      "bits_per_frame": 2.214,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.4612,
+      "fail_lastnz": 0.0791,
+      "fail_noovf": 0.6804,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.5388
+     },
+     "hm": {
+      "frames": 470,
+      "trials": 940,
+      "pass_rate": 0.9521,
+      "bits_per_frame": 0.071,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0479,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.9521
+     },
+     "no_hm": {
+      "frames": 1736,
+      "trials": 3472,
+      "pass_rate": 0.0161,
+      "bits_per_frame": 5.954,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5732,
+      "fail_lastnz": 0.1005,
+      "fail_noovf": 0.8646,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.4268
+     }
+    },
+    "music": {
+     "all": {
+      "frames": 40264,
+      "trials": 80528,
+      "pass_rate": 0.2606,
+      "bits_per_frame": 1.94,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.4467,
+      "fail_lastnz": 0.1073,
+      "fail_noovf": 0.5947,
+      "fail_fill": 0.0004,
+      "pass_term_only": 0.5533
+     },
+     "hm": {
+      "frames": 10055,
+      "trials": 20110,
+      "pass_rate": 0.9466,
+      "bits_per_frame": 0.079,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0527,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0007,
+      "pass_term_only": 0.9473
+     },
+     "no_hm": {
+      "frames": 30209,
+      "trials": 60418,
+      "pass_rate": 0.0322,
+      "bits_per_frame": 4.957,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5779,
+      "fail_lastnz": 0.143,
+      "fail_noovf": 0.7926,
+      "fail_fill": 0.0003,
+      "pass_term_only": 0.4221
+     }
+    },
+    "speech": {
+     "all": {
+      "frames": 69,
+      "trials": 138,
+      "pass_rate": 0.087,
+      "bits_per_frame": 3.524,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.587,
+      "fail_lastnz": 0.0362,
+      "fail_noovf": 0.8623,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.413
+     },
+     "hm": {
+      "frames": 6,
+      "trials": 12,
+      "pass_rate": 1.0,
+      "bits_per_frame": -0.0,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 1.0
+     },
+     "no_hm": {
+      "frames": 63,
+      "trials": 126,
+      "pass_rate": 0.0,
+      "bits_per_frame": 29.897,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.6429,
+      "fail_lastnz": 0.0397,
+      "fail_noovf": 0.9444,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.3571
+     }
+    }
+   },
+   "near_exact": {
+    "all": {
+     "all": {
+      "frames": 50922,
+      "trials": 101844,
+      "pass_rate": 0.0968,
+      "bits_per_frame": 3.368,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5765,
+      "fail_lastnz": 0.1489,
+      "fail_noovf": 0.5537,
+      "fail_fill": 0.1201,
+      "pass_term_only": 0.4235
+     },
+     "hm": {
+      "frames": 11459,
+      "trials": 22918,
+      "pass_rate": 0.2712,
+      "bits_per_frame": 1.882,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.6007,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.5168,
+      "pass_term_only": 0.3993
+     },
+     "no_hm": {
+      "frames": 39463,
+      "trials": 78926,
+      "pass_rate": 0.0462,
+      "bits_per_frame": 4.437,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5695,
+      "fail_lastnz": 0.1921,
+      "fail_noovf": 0.7144,
+      "fail_fill": 0.0049,
+      "pass_term_only": 0.4305
+     }
+    },
+    "broadcast:nov25-0448+0457-3205-hik": {
+     "all": {
+      "frames": 8383,
+      "trials": 16766,
+      "pass_rate": 0.1281,
+      "bits_per_frame": 2.964,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5424,
+      "fail_lastnz": 0.3677,
+      "fail_noovf": 0.3206,
+      "fail_fill": 0.077,
+      "pass_term_only": 0.4576
+     },
+     "hm": {
+      "frames": 928,
+      "trials": 1856,
+      "pass_rate": 0.2716,
+      "bits_per_frame": 1.881,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.6105,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.4962,
+      "pass_term_only": 0.3895
+     },
+     "no_hm": {
+      "frames": 7455,
+      "trials": 14910,
+      "pass_rate": 0.1103,
+      "bits_per_frame": 3.181,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5339,
+      "fail_lastnz": 0.4135,
+      "fail_noovf": 0.3606,
+      "fail_fill": 0.0248,
+      "pass_term_only": 0.4661
+     }
+    },
+    "broadcast:nov25-1246-6140-merged": {
+     "all": {
+      "frames": 2206,
+      "trials": 4412,
+      "pass_rate": 0.0694,
+      "bits_per_frame": 3.85,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5809,
+      "fail_lastnz": 0.0791,
+      "fail_noovf": 0.6804,
+      "fail_fill": 0.1145,
+      "pass_term_only": 0.4191
+     },
+     "hm": {
+      "frames": 470,
+      "trials": 940,
+      "pass_rate": 0.266,
+      "bits_per_frame": 1.911,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.6096,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.5372,
+      "pass_term_only": 0.3904
+     },
+     "no_hm": {
+      "frames": 1736,
+      "trials": 3472,
+      "pass_rate": 0.0161,
+      "bits_per_frame": 5.954,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5732,
+      "fail_lastnz": 0.1005,
+      "fail_noovf": 0.8646,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.4268
+     }
+    },
+    "music": {
+     "all": {
+      "frames": 40264,
+      "trials": 80528,
+      "pass_rate": 0.0919,
+      "bits_per_frame": 3.443,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5832,
+      "fail_lastnz": 0.1073,
+      "fail_noovf": 0.5947,
+      "fail_fill": 0.1295,
+      "pass_term_only": 0.4168
+     },
+     "hm": {
+      "frames": 10055,
+      "trials": 20110,
+      "pass_rate": 0.2715,
+      "bits_per_frame": 1.881,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5993,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.5177,
+      "pass_term_only": 0.4007
+     },
+     "no_hm": {
+      "frames": 30209,
+      "trials": 60418,
+      "pass_rate": 0.0322,
+      "bits_per_frame": 4.957,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5779,
+      "fail_lastnz": 0.143,
+      "fail_noovf": 0.7926,
+      "fail_fill": 0.0003,
+      "pass_term_only": 0.4221
+     }
+    },
+    "speech": {
+     "all": {
+      "frames": 69,
+      "trials": 138,
+      "pass_rate": 0.0217,
+      "bits_per_frame": 5.524,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.6522,
+      "fail_lastnz": 0.0362,
+      "fail_noovf": 0.8623,
+      "fail_fill": 0.0507,
+      "pass_term_only": 0.3478
+     },
+     "hm": {
+      "frames": 6,
+      "trials": 12,
+      "pass_rate": 0.25,
+      "bits_per_frame": 2.0,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.75,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.5833,
+      "pass_term_only": 0.25
+     },
+     "no_hm": {
+      "frames": 63,
+      "trials": 126,
+      "pass_rate": 0.0,
+      "bits_per_frame": 29.897,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.6429,
+      "fail_lastnz": 0.0397,
+      "fail_noovf": 0.9444,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.3571
+     }
+    }
+   }
+  },
+  "B_single_j6": {
+   "strict": {
+    "all": {
+     "all": {
+      "frames": 50922,
+      "trials": 101844,
+      "pass_rate": 0.2453,
+      "bits_per_frame": 2.027,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.4555,
+      "fail_lastnz": 0.1209,
+      "fail_noovf": 0.5956,
+      "fail_fill": 0.0015,
+      "pass_term_only": 0.5445
+     },
+     "hm": {
+      "frames": 11459,
+      "trials": 22918,
+      "pass_rate": 0.9602,
+      "bits_per_frame": 0.059,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0372,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0027,
+      "pass_term_only": 0.9628
+     },
+     "no_hm": {
+      "frames": 39463,
+      "trials": 78926,
+      "pass_rate": 0.0378,
+      "bits_per_frame": 4.727,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5769,
+      "fail_lastnz": 0.1561,
+      "fail_noovf": 0.7686,
+      "fail_fill": 0.0011,
+      "pass_term_only": 0.4231
+     }
+    },
+    "broadcast:nov25-0448+0457-3205-hik": {
+     "all": {
+      "frames": 8383,
+      "trials": 16766,
+      "pass_rate": 0.1987,
+      "bits_per_frame": 2.332,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.4785,
+      "fail_lastnz": 0.3485,
+      "fail_noovf": 0.3557,
+      "fail_fill": 0.0007,
+      "pass_term_only": 0.5215
+     },
+     "hm": {
+      "frames": 928,
+      "trials": 1856,
+      "pass_rate": 0.9585,
+      "bits_per_frame": 0.061,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0404,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0011,
+      "pass_term_only": 0.9596
+     },
+     "no_hm": {
+      "frames": 7455,
+      "trials": 14910,
+      "pass_rate": 0.1041,
+      "bits_per_frame": 3.264,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5331,
+      "fail_lastnz": 0.3919,
+      "fail_noovf": 0.3999,
+      "fail_fill": 0.0007,
+      "pass_term_only": 0.4669
+     }
+    },
+    "broadcast:nov25-1246-6140-merged": {
+     "all": {
+      "frames": 2206,
+      "trials": 4412,
+      "pass_rate": 0.2155,
+      "bits_per_frame": 2.214,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.4676,
+      "fail_lastnz": 0.0496,
+      "fail_noovf": 0.7174,
+      "fail_fill": 0.0007,
+      "pass_term_only": 0.5324
+     },
+     "hm": {
+      "frames": 470,
+      "trials": 940,
+      "pass_rate": 0.9628,
+      "bits_per_frame": 0.055,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.034,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0032,
+      "pass_term_only": 0.966
+     },
+     "no_hm": {
+      "frames": 1736,
+      "trials": 3472,
+      "pass_rate": 0.0132,
+      "bits_per_frame": 6.238,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.585,
+      "fail_lastnz": 0.0631,
+      "fail_noovf": 0.9116,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.415
+     }
+    },
+    "music": {
+     "all": {
+      "frames": 40264,
+      "trials": 80528,
+      "pass_rate": 0.2569,
+      "bits_per_frame": 1.961,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.4496,
+      "fail_lastnz": 0.0776,
+      "fail_noovf": 0.6385,
+      "fail_fill": 0.0017,
+      "pass_term_only": 0.5504
+     },
+     "hm": {
+      "frames": 10055,
+      "trials": 20110,
+      "pass_rate": 0.9602,
+      "bits_per_frame": 0.059,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.037,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0028,
+      "pass_term_only": 0.963
+     },
+     "no_hm": {
+      "frames": 30209,
+      "trials": 60418,
+      "pass_rate": 0.0228,
+      "bits_per_frame": 5.452,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5869,
+      "fail_lastnz": 0.1034,
+      "fail_noovf": 0.8511,
+      "fail_fill": 0.0013,
+      "pass_term_only": 0.4131
+     }
+    },
+    "speech": {
+     "all": {
+      "frames": 69,
+      "trials": 138,
+      "pass_rate": 0.1014,
+      "bits_per_frame": 3.301,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.6739,
+      "fail_lastnz": 0.0507,
+      "fail_noovf": 0.8333,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.3261
+     },
+     "hm": {
+      "frames": 6,
+      "trials": 12,
+      "pass_rate": 1.0,
+      "bits_per_frame": -0.0,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 1.0
+     },
+     "no_hm": {
+      "frames": 63,
+      "trials": 126,
+      "pass_rate": 0.0159,
+      "bits_per_frame": 5.977,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.7381,
+      "fail_lastnz": 0.0556,
+      "fail_noovf": 0.9127,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.2619
+     }
+    }
+   },
+   "near_exact": {
+    "all": {
+     "all": {
+      "frames": 50922,
+      "trials": 101844,
+      "pass_rate": 0.0878,
+      "bits_per_frame": 3.509,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5822,
+      "fail_lastnz": 0.1209,
+      "fail_noovf": 0.5956,
+      "fail_fill": 0.1224,
+      "pass_term_only": 0.4178
+     },
+     "hm": {
+      "frames": 11459,
+      "trials": 22918,
+      "pass_rate": 0.2602,
+      "bits_per_frame": 1.942,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.6005,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.5404,
+      "pass_term_only": 0.3995
+     },
+     "no_hm": {
+      "frames": 39463,
+      "trials": 78926,
+      "pass_rate": 0.0378,
+      "bits_per_frame": 4.727,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5769,
+      "fail_lastnz": 0.1561,
+      "fail_noovf": 0.7686,
+      "fail_fill": 0.0011,
+      "pass_term_only": 0.4231
+     }
+    },
+    "broadcast:nov25-0448+0457-3205-hik": {
+     "all": {
+      "frames": 8383,
+      "trials": 16766,
+      "pass_rate": 0.1232,
+      "bits_per_frame": 3.021,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.539,
+      "fail_lastnz": 0.3485,
+      "fail_noovf": 0.3557,
+      "fail_fill": 0.0585,
+      "pass_term_only": 0.461
+     },
+     "hm": {
+      "frames": 928,
+      "trials": 1856,
+      "pass_rate": 0.2769,
+      "bits_per_frame": 1.852,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5867,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.5226,
+      "pass_term_only": 0.4133
+     },
+     "no_hm": {
+      "frames": 7455,
+      "trials": 14910,
+      "pass_rate": 0.1041,
+      "bits_per_frame": 3.264,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5331,
+      "fail_lastnz": 0.3919,
+      "fail_noovf": 0.3999,
+      "fail_fill": 0.0007,
+      "pass_term_only": 0.4669
+     }
+    },
+    "broadcast:nov25-1246-6140-merged": {
+     "all": {
+      "frames": 2206,
+      "trials": 4412,
+      "pass_rate": 0.0639,
+      "bits_per_frame": 3.968,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5945,
+      "fail_lastnz": 0.0496,
+      "fail_noovf": 0.7174,
+      "fail_fill": 0.114,
+      "pass_term_only": 0.4055
+     },
+     "hm": {
+      "frames": 470,
+      "trials": 940,
+      "pass_rate": 0.2511,
+      "bits_per_frame": 1.994,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.6298,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.5351,
+      "pass_term_only": 0.3702
+     },
+     "no_hm": {
+      "frames": 1736,
+      "trials": 3472,
+      "pass_rate": 0.0132,
+      "bits_per_frame": 6.238,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.585,
+      "fail_lastnz": 0.0631,
+      "fail_noovf": 0.9116,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.415
+     }
+    },
+    "music": {
+     "all": {
+      "frames": 40264,
+      "trials": 80528,
+      "pass_rate": 0.0819,
+      "bits_per_frame": 3.611,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5903,
+      "fail_lastnz": 0.0776,
+      "fail_noovf": 0.6385,
+      "fail_fill": 0.1363,
+      "pass_term_only": 0.4097
+     },
+     "hm": {
+      "frames": 10055,
+      "trials": 20110,
+      "pass_rate": 0.2592,
+      "bits_per_frame": 1.948,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.6004,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.5421,
+      "pass_term_only": 0.3996
+     },
+     "no_hm": {
+      "frames": 30209,
+      "trials": 60418,
+      "pass_rate": 0.0228,
+      "bits_per_frame": 5.452,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5869,
+      "fail_lastnz": 0.1034,
+      "fail_noovf": 0.8511,
+      "fail_fill": 0.0013,
+      "pass_term_only": 0.4131
+     }
+    },
+    "speech": {
+     "all": {
+      "frames": 69,
+      "trials": 138,
+      "pass_rate": 0.029,
+      "bits_per_frame": 5.109,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.7246,
+      "fail_lastnz": 0.0507,
+      "fail_noovf": 0.8333,
+      "fail_fill": 0.0652,
+      "pass_term_only": 0.2754
+     },
+     "hm": {
+      "frames": 6,
+      "trials": 12,
+      "pass_rate": 0.1667,
+      "bits_per_frame": 2.585,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5833,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.75,
+      "pass_term_only": 0.4167
+     },
+     "no_hm": {
+      "frames": 63,
+      "trials": 126,
+      "pass_rate": 0.0159,
+      "bits_per_frame": 5.977,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.7381,
+      "fail_lastnz": 0.0556,
+      "fail_noovf": 0.9127,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.2619
+     }
+    }
+   }
+  },
+  "B_single_j7": {
+   "strict": {
+    "all": {
+     "all": {
+      "frames": 50922,
+      "trials": 101844,
+      "pass_rate": 0.2412,
+      "bits_per_frame": 2.052,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.457,
+      "fail_lastnz": 0.0951,
+      "fail_noovf": 0.6368,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.543
+     },
+     "hm": {
+      "frames": 11459,
+      "trials": 22918,
+      "pass_rate": 0.9699,
+      "bits_per_frame": 0.044,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0301,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.9699
+     },
+     "no_hm": {
+      "frames": 39463,
+      "trials": 78926,
+      "pass_rate": 0.0296,
+      "bits_per_frame": 5.077,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5809,
+      "fail_lastnz": 0.1227,
+      "fail_noovf": 0.8218,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.4191
+     }
+    },
+    "broadcast:nov25-0448+0457-3205-hik": {
+     "all": {
+      "frames": 8383,
+      "trials": 16766,
+      "pass_rate": 0.1729,
+      "bits_per_frame": 2.532,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.4936,
+      "fail_lastnz": 0.2706,
+      "fail_noovf": 0.4945,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.5064
+     },
+     "hm": {
+      "frames": 928,
+      "trials": 1856,
+      "pass_rate": 0.9671,
+      "bits_per_frame": 0.048,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0329,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.9671
+     },
+     "no_hm": {
+      "frames": 7455,
+      "trials": 14910,
+      "pass_rate": 0.074,
+      "bits_per_frame": 3.755,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.551,
+      "fail_lastnz": 0.3043,
+      "fail_noovf": 0.556,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.449
+     }
+    },
+    "broadcast:nov25-1246-6140-merged": {
+     "all": {
+      "frames": 2206,
+      "trials": 4412,
+      "pass_rate": 0.2162,
+      "bits_per_frame": 2.209,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.4626,
+      "fail_lastnz": 0.044,
+      "fail_noovf": 0.7282,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.5374
+     },
+     "hm": {
+      "frames": 470,
+      "trials": 940,
+      "pass_rate": 0.9798,
+      "bits_per_frame": 0.029,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0202,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.9798
+     },
+     "no_hm": {
+      "frames": 1736,
+      "trials": 3472,
+      "pass_rate": 0.0095,
+      "bits_per_frame": 6.717,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5824,
+      "fail_lastnz": 0.0559,
+      "fail_noovf": 0.9254,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.4176
+     }
+    },
+    "music": {
+     "all": {
+      "frames": 40264,
+      "trials": 80528,
+      "pass_rate": 0.2571,
+      "bits_per_frame": 1.96,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.4488,
+      "fail_lastnz": 0.0614,
+      "fail_noovf": 0.6611,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.5512
+     },
+     "hm": {
+      "frames": 10055,
+      "trials": 20110,
+      "pass_rate": 0.9697,
+      "bits_per_frame": 0.044,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0303,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.9697
+     },
+     "no_hm": {
+      "frames": 30209,
+      "trials": 60418,
+      "pass_rate": 0.0199,
+      "bits_per_frame": 5.651,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5881,
+      "fail_lastnz": 0.0818,
+      "fail_noovf": 0.8812,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.4119
+     }
+    },
+    "speech": {
+     "all": {
+      "frames": 69,
+      "trials": 138,
+      "pass_rate": 0.087,
+      "bits_per_frame": 3.524,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.558,
+      "fail_lastnz": 0.058,
+      "fail_noovf": 0.8551,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.442
+     },
+     "hm": {
+      "frames": 6,
+      "trials": 12,
+      "pass_rate": 1.0,
+      "bits_per_frame": -0.0,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 1.0
+     },
+     "no_hm": {
+      "frames": 63,
+      "trials": 126,
+      "pass_rate": 0.0,
+      "bits_per_frame": 29.897,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.6111,
+      "fail_lastnz": 0.0635,
+      "fail_noovf": 0.9365,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.3889
+     }
+    }
+   },
+   "near_exact": {
+    "all": {
+     "all": {
+      "frames": 50922,
+      "trials": 101844,
+      "pass_rate": 0.081,
+      "bits_per_frame": 3.626,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5868,
+      "fail_lastnz": 0.0951,
+      "fail_noovf": 0.6368,
+      "fail_fill": 0.1231,
+      "pass_term_only": 0.4132
+     },
+     "hm": {
+      "frames": 11459,
+      "trials": 22918,
+      "pass_rate": 0.2578,
+      "bits_per_frame": 1.955,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.6073,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.5469,
+      "pass_term_only": 0.3927
+     },
+     "no_hm": {
+      "frames": 39463,
+      "trials": 78926,
+      "pass_rate": 0.0296,
+      "bits_per_frame": 5.077,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5809,
+      "fail_lastnz": 0.1227,
+      "fail_noovf": 0.8218,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.4191
+     }
+    },
+    "broadcast:nov25-0448+0457-3205-hik": {
+     "all": {
+      "frames": 8383,
+      "trials": 16766,
+      "pass_rate": 0.0904,
+      "bits_per_frame": 3.467,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5588,
+      "fail_lastnz": 0.2706,
+      "fail_noovf": 0.4945,
+      "fail_fill": 0.0624,
+      "pass_term_only": 0.4412
+     },
+     "hm": {
+      "frames": 928,
+      "trials": 1856,
+      "pass_rate": 0.222,
+      "bits_per_frame": 2.171,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.6218,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.5636,
+      "pass_term_only": 0.3782
+     },
+     "no_hm": {
+      "frames": 7455,
+      "trials": 14910,
+      "pass_rate": 0.074,
+      "bits_per_frame": 3.755,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.551,
+      "fail_lastnz": 0.3043,
+      "fail_noovf": 0.556,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.449
+     }
+    },
+    "broadcast:nov25-1246-6140-merged": {
+     "all": {
+      "frames": 2206,
+      "trials": 4412,
+      "pass_rate": 0.0653,
+      "bits_per_frame": 3.937,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5805,
+      "fail_lastnz": 0.044,
+      "fail_noovf": 0.7282,
+      "fail_fill": 0.1188,
+      "pass_term_only": 0.4195
+     },
+     "hm": {
+      "frames": 470,
+      "trials": 940,
+      "pass_rate": 0.2713,
+      "bits_per_frame": 1.882,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5734,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.5574,
+      "pass_term_only": 0.4266
+     },
+     "no_hm": {
+      "frames": 1736,
+      "trials": 3472,
+      "pass_rate": 0.0095,
+      "bits_per_frame": 6.717,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5824,
+      "fail_lastnz": 0.0559,
+      "fail_noovf": 0.9254,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.4176
+     }
+    },
+    "music": {
+     "all": {
+      "frames": 40264,
+      "trials": 80528,
+      "pass_rate": 0.08,
+      "bits_per_frame": 3.644,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.593,
+      "fail_lastnz": 0.0614,
+      "fail_noovf": 0.6611,
+      "fail_fill": 0.1361,
+      "pass_term_only": 0.407
+     },
+     "hm": {
+      "frames": 10055,
+      "trials": 20110,
+      "pass_rate": 0.2605,
+      "bits_per_frame": 1.941,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.6076,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.5449,
+      "pass_term_only": 0.3924
+     },
+     "no_hm": {
+      "frames": 30209,
+      "trials": 60418,
+      "pass_rate": 0.0199,
+      "bits_per_frame": 5.651,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5881,
+      "fail_lastnz": 0.0818,
+      "fail_noovf": 0.8812,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.4119
+     }
+    },
+    "speech": {
+     "all": {
+      "frames": 69,
+      "trials": 138,
+      "pass_rate": 0.0217,
+      "bits_per_frame": 5.524,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.6087,
+      "fail_lastnz": 0.058,
+      "fail_noovf": 0.8551,
+      "fail_fill": 0.0507,
+      "pass_term_only": 0.3913
+     },
+     "hm": {
+      "frames": 6,
+      "trials": 12,
+      "pass_rate": 0.25,
+      "bits_per_frame": 2.0,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5833,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.5833,
+      "pass_term_only": 0.4167
+     },
+     "no_hm": {
+      "frames": 63,
+      "trials": 126,
+      "pass_rate": 0.0,
+      "bits_per_frame": 29.897,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.6111,
+      "fail_lastnz": 0.0635,
+      "fail_noovf": 0.9365,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.3889
+     }
+    }
+   }
+  },
+  "B_single_j8": {
+   "strict": {
+    "all": {
+     "all": {
+      "frames": 50922,
+      "trials": 101844,
+      "pass_rate": 0.2464,
+      "bits_per_frame": 2.021,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.45,
+      "fail_lastnz": 0.0892,
+      "fail_noovf": 0.6413,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.55
+     },
+     "hm": {
+      "frames": 11459,
+      "trials": 22918,
+      "pass_rate": 0.9729,
+      "bits_per_frame": 0.04,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0271,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.9729
+     },
+     "no_hm": {
+      "frames": 39463,
+      "trials": 78926,
+      "pass_rate": 0.0355,
+      "bits_per_frame": 4.818,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5728,
+      "fail_lastnz": 0.1151,
+      "fail_noovf": 0.8275,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.4272
+     }
+    },
+    "broadcast:nov25-0448+0457-3205-hik": {
+     "all": {
+      "frames": 8383,
+      "trials": 16766,
+      "pass_rate": 0.1455,
+      "bits_per_frame": 2.781,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5005,
+      "fail_lastnz": 0.1557,
+      "fail_noovf": 0.6668,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.4995
+     },
+     "hm": {
+      "frames": 928,
+      "trials": 1856,
+      "pass_rate": 0.9741,
+      "bits_per_frame": 0.038,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0259,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.9741
+     },
+     "no_hm": {
+      "frames": 7455,
+      "trials": 14910,
+      "pass_rate": 0.0424,
+      "bits_per_frame": 4.56,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5596,
+      "fail_lastnz": 0.1751,
+      "fail_noovf": 0.7498,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.4404
+     }
+    },
+    "broadcast:nov25-1246-6140-merged": {
+     "all": {
+      "frames": 2206,
+      "trials": 4412,
+      "pass_rate": 0.2296,
+      "bits_per_frame": 2.123,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.4594,
+      "fail_lastnz": 0.0594,
+      "fail_noovf": 0.694,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.5406
+     },
+     "hm": {
+      "frames": 470,
+      "trials": 940,
+      "pass_rate": 0.9777,
+      "bits_per_frame": 0.033,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0223,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.9777
+     },
+     "no_hm": {
+      "frames": 1736,
+      "trials": 3472,
+      "pass_rate": 0.0271,
+      "bits_per_frame": 5.207,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5778,
+      "fail_lastnz": 0.0755,
+      "fail_noovf": 0.8819,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.4222
+     }
+    },
+    "music": {
+     "all": {
+      "frames": 40264,
+      "trials": 80528,
+      "pass_rate": 0.2686,
+      "bits_per_frame": 1.897,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.439,
+      "fail_lastnz": 0.0769,
+      "fail_noovf": 0.6329,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.561
+     },
+     "hm": {
+      "frames": 10055,
+      "trials": 20110,
+      "pass_rate": 0.9726,
+      "bits_per_frame": 0.04,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0274,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.9726
+     },
+     "no_hm": {
+      "frames": 30209,
+      "trials": 60418,
+      "pass_rate": 0.0342,
+      "bits_per_frame": 4.869,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.576,
+      "fail_lastnz": 0.1026,
+      "fail_noovf": 0.8436,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.424
+     }
+    },
+    "speech": {
+     "all": {
+      "frames": 69,
+      "trials": 138,
+      "pass_rate": 0.1159,
+      "bits_per_frame": 3.109,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.442,
+      "fail_lastnz": 0.1304,
+      "fail_noovf": 0.7464,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.558
+     },
+     "hm": {
+      "frames": 6,
+      "trials": 12,
+      "pass_rate": 1.0,
+      "bits_per_frame": -0.0,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 1.0
+     },
+     "no_hm": {
+      "frames": 63,
+      "trials": 126,
+      "pass_rate": 0.0317,
+      "bits_per_frame": 4.977,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.4841,
+      "fail_lastnz": 0.1429,
+      "fail_noovf": 0.8175,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.5159
+     }
+    }
+   },
+   "near_exact": {
+    "all": {
+     "all": {
+      "frames": 50922,
+      "trials": 101844,
+      "pass_rate": 0.0921,
+      "bits_per_frame": 3.441,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5749,
+      "fail_lastnz": 0.0892,
+      "fail_noovf": 0.6413,
+      "fail_fill": 0.1188,
+      "pass_term_only": 0.4251
+     },
+     "hm": {
+      "frames": 11459,
+      "trials": 22918,
+      "pass_rate": 0.2871,
+      "bits_per_frame": 1.8,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5821,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.5279,
+      "pass_term_only": 0.4179
+     },
+     "no_hm": {
+      "frames": 39463,
+      "trials": 78926,
+      "pass_rate": 0.0355,
+      "bits_per_frame": 4.818,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5728,
+      "fail_lastnz": 0.1151,
+      "fail_noovf": 0.8275,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.4272
+     }
+    },
+    "broadcast:nov25-0448+0457-3205-hik": {
+     "all": {
+      "frames": 8383,
+      "trials": 16766,
+      "pass_rate": 0.0688,
+      "bits_per_frame": 3.862,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5628,
+      "fail_lastnz": 0.1557,
+      "fail_noovf": 0.6668,
+      "fail_fill": 0.0581,
+      "pass_term_only": 0.4372
+     },
+     "hm": {
+      "frames": 928,
+      "trials": 1856,
+      "pass_rate": 0.2807,
+      "bits_per_frame": 1.833,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5884,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.5248,
+      "pass_term_only": 0.4116
+     },
+     "no_hm": {
+      "frames": 7455,
+      "trials": 14910,
+      "pass_rate": 0.0424,
+      "bits_per_frame": 4.56,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5596,
+      "fail_lastnz": 0.1751,
+      "fail_noovf": 0.7498,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.4404
+     }
+    },
+    "broadcast:nov25-1246-6140-merged": {
+     "all": {
+      "frames": 2206,
+      "trials": 4412,
+      "pass_rate": 0.0832,
+      "bits_per_frame": 3.588,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5789,
+      "fail_lastnz": 0.0594,
+      "fail_noovf": 0.694,
+      "fail_fill": 0.1099,
+      "pass_term_only": 0.4211
+     },
+     "hm": {
+      "frames": 470,
+      "trials": 940,
+      "pass_rate": 0.2904,
+      "bits_per_frame": 1.784,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.583,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.516,
+      "pass_term_only": 0.417
+     },
+     "no_hm": {
+      "frames": 1736,
+      "trials": 3472,
+      "pass_rate": 0.0271,
+      "bits_per_frame": 5.207,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5778,
+      "fail_lastnz": 0.0755,
+      "fail_noovf": 0.8819,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.4222
+     }
+    },
+    "music": {
+     "all": {
+      "frames": 40264,
+      "trials": 80528,
+      "pass_rate": 0.0975,
+      "bits_per_frame": 3.359,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5773,
+      "fail_lastnz": 0.0769,
+      "fail_noovf": 0.6329,
+      "fail_fill": 0.132,
+      "pass_term_only": 0.4227
+     },
+     "hm": {
+      "frames": 10055,
+      "trials": 20110,
+      "pass_rate": 0.2876,
+      "bits_per_frame": 1.798,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5814,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.5286,
+      "pass_term_only": 0.4186
+     },
+     "no_hm": {
+      "frames": 30209,
+      "trials": 60418,
+      "pass_rate": 0.0342,
+      "bits_per_frame": 4.869,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.576,
+      "fail_lastnz": 0.1026,
+      "fail_noovf": 0.8436,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.424
+     }
+    },
+    "speech": {
+     "all": {
+      "frames": 69,
+      "trials": 138,
+      "pass_rate": 0.0507,
+      "bits_per_frame": 4.301,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.5,
+      "fail_lastnz": 0.1304,
+      "fail_noovf": 0.7464,
+      "fail_fill": 0.058,
+      "pass_term_only": 0.5
+     },
+     "hm": {
+      "frames": 6,
+      "trials": 12,
+      "pass_rate": 0.25,
+      "bits_per_frame": 2.0,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.6667,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.6667,
+      "pass_term_only": 0.3333
+     },
+     "no_hm": {
+      "frames": 63,
+      "trials": 126,
+      "pass_rate": 0.0317,
+      "bits_per_frame": 4.977,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.4841,
+      "fail_lastnz": 0.1429,
+      "fail_noovf": 0.8175,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.5159
+     }
+    }
+   }
+  },
+  "B_single_j9": {
+   "strict": {
+    "all": {
+     "all": {
+      "frames": 50922,
+      "trials": 101844,
+      "pass_rate": 0.5961,
+      "bits_per_frame": 0.746,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.2783,
+      "fail_lastnz": 0.1327,
+      "fail_noovf": 0.1867,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.7217
+     },
+     "hm": {
+      "frames": 11459,
+      "trials": 22918,
+      "pass_rate": 0.9261,
+      "bits_per_frame": 0.111,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0739,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.9261
+     },
+     "no_hm": {
+      "frames": 39463,
+      "trials": 78926,
+      "pass_rate": 0.5003,
+      "bits_per_frame": 0.999,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.3376,
+      "fail_lastnz": 0.1712,
+      "fail_noovf": 0.2409,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.6624
+     }
+    },
+    "broadcast:nov25-0448+0457-3205-hik": {
+     "all": {
+      "frames": 8383,
+      "trials": 16766,
+      "pass_rate": 0.7828,
+      "bits_per_frame": 0.353,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.1486,
+      "fail_lastnz": 0.0713,
+      "fail_noovf": 0.0969,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.8514
+     },
+     "hm": {
+      "frames": 928,
+      "trials": 1856,
+      "pass_rate": 0.931,
+      "bits_per_frame": 0.103,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.069,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.931
+     },
+     "no_hm": {
+      "frames": 7455,
+      "trials": 14910,
+      "pass_rate": 0.7644,
+      "bits_per_frame": 0.388,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.1586,
+      "fail_lastnz": 0.0801,
+      "fail_noovf": 0.1089,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.8414
+     }
+    },
+    "broadcast:nov25-1246-6140-merged": {
+     "all": {
+      "frames": 2206,
+      "trials": 4412,
+      "pass_rate": 0.4703,
+      "bits_per_frame": 1.088,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.3536,
+      "fail_lastnz": 0.1859,
+      "fail_noovf": 0.2498,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.6464
+     },
+     "hm": {
+      "frames": 470,
+      "trials": 940,
+      "pass_rate": 0.9404,
+      "bits_per_frame": 0.089,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0596,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.9404
+     },
+     "no_hm": {
+      "frames": 1736,
+      "trials": 3472,
+      "pass_rate": 0.343,
+      "bits_per_frame": 1.544,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.4332,
+      "fail_lastnz": 0.2362,
+      "fail_noovf": 0.3174,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.5668
+     }
+    },
+    "music": {
+     "all": {
+      "frames": 40264,
+      "trials": 80528,
+      "pass_rate": 0.5642,
+      "bits_per_frame": 0.826,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.3011,
+      "fail_lastnz": 0.1424,
+      "fail_noovf": 0.202,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.6989
+     },
+     "hm": {
+      "frames": 10055,
+      "trials": 20110,
+      "pass_rate": 0.925,
+      "bits_per_frame": 0.112,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.075,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.925
+     },
+     "no_hm": {
+      "frames": 30209,
+      "trials": 60418,
+      "pass_rate": 0.4441,
+      "bits_per_frame": 1.171,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.3763,
+      "fail_lastnz": 0.1898,
+      "fail_noovf": 0.2692,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.6237
+     }
+    },
+    "speech": {
+     "all": {
+      "frames": 69,
+      "trials": 138,
+      "pass_rate": 0.5362,
+      "bits_per_frame": 0.899,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.3188,
+      "fail_lastnz": 0.1957,
+      "fail_noovf": 0.1594,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.6812
+     },
+     "hm": {
+      "frames": 6,
+      "trials": 12,
+      "pass_rate": 0.8333,
+      "bits_per_frame": 0.263,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.1667,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.8333
+     },
+     "no_hm": {
+      "frames": 63,
+      "trials": 126,
+      "pass_rate": 0.5079,
+      "bits_per_frame": 0.977,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.3333,
+      "fail_lastnz": 0.2143,
+      "fail_noovf": 0.1746,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.6667
+     }
+    }
+   },
+   "near_exact": {
+    "all": {
+     "all": {
+      "frames": 50922,
+      "trials": 101844,
+      "pass_rate": 0.5035,
+      "bits_per_frame": 0.99,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.3551,
+      "fail_lastnz": 0.1327,
+      "fail_noovf": 0.1867,
+      "fail_fill": 0.0733,
+      "pass_term_only": 0.6449
+     },
+     "hm": {
+      "frames": 11459,
+      "trials": 22918,
+      "pass_rate": 0.5147,
+      "bits_per_frame": 0.958,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.415,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.3257,
+      "pass_term_only": 0.585
+     },
+     "no_hm": {
+      "frames": 39463,
+      "trials": 78926,
+      "pass_rate": 0.5003,
+      "bits_per_frame": 0.999,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.3376,
+      "fail_lastnz": 0.1712,
+      "fail_noovf": 0.2409,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.6624
+     }
+    },
+    "broadcast:nov25-0448+0457-3205-hik": {
+     "all": {
+      "frames": 8383,
+      "trials": 16766,
+      "pass_rate": 0.7428,
+      "bits_per_frame": 0.429,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.182,
+      "fail_lastnz": 0.0713,
+      "fail_noovf": 0.0969,
+      "fail_fill": 0.0324,
+      "pass_term_only": 0.818
+     },
+     "hm": {
+      "frames": 928,
+      "trials": 1856,
+      "pass_rate": 0.5695,
+      "bits_per_frame": 0.812,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.3702,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.2931,
+      "pass_term_only": 0.6298
+     },
+     "no_hm": {
+      "frames": 7455,
+      "trials": 14910,
+      "pass_rate": 0.7644,
+      "bits_per_frame": 0.388,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.1586,
+      "fail_lastnz": 0.0801,
+      "fail_noovf": 0.1089,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.8414
+     }
+    },
+    "broadcast:nov25-1246-6140-merged": {
+     "all": {
+      "frames": 2206,
+      "trials": 4412,
+      "pass_rate": 0.3785,
+      "bits_per_frame": 1.402,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.4306,
+      "fail_lastnz": 0.1859,
+      "fail_noovf": 0.2498,
+      "fail_fill": 0.0752,
+      "pass_term_only": 0.5694
+     },
+     "hm": {
+      "frames": 470,
+      "trials": 940,
+      "pass_rate": 0.5096,
+      "bits_per_frame": 0.973,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.4213,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.3532,
+      "pass_term_only": 0.5787
+     },
+     "no_hm": {
+      "frames": 1736,
+      "trials": 3472,
+      "pass_rate": 0.343,
+      "bits_per_frame": 1.544,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.4332,
+      "fail_lastnz": 0.2362,
+      "fail_noovf": 0.3174,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.5668
+     }
+    },
+    "music": {
+     "all": {
+      "frames": 40264,
+      "trials": 80528,
+      "pass_rate": 0.4605,
+      "bits_per_frame": 1.119,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.387,
+      "fail_lastnz": 0.1424,
+      "fail_noovf": 0.202,
+      "fail_fill": 0.0818,
+      "pass_term_only": 0.613
+     },
+     "hm": {
+      "frames": 10055,
+      "trials": 20110,
+      "pass_rate": 0.5099,
+      "bits_per_frame": 0.972,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.4189,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.3275,
+      "pass_term_only": 0.5811
+     },
+     "no_hm": {
+      "frames": 30209,
+      "trials": 60418,
+      "pass_rate": 0.4441,
+      "bits_per_frame": 1.171,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.3763,
+      "fail_lastnz": 0.1898,
+      "fail_noovf": 0.2692,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.6237
+     }
+    },
+    "speech": {
+     "all": {
+      "frames": 69,
+      "trials": 138,
+      "pass_rate": 0.5145,
+      "bits_per_frame": 0.959,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.3406,
+      "fail_lastnz": 0.1957,
+      "fail_noovf": 0.1594,
+      "fail_fill": 0.0217,
+      "pass_term_only": 0.6594
+     },
+     "hm": {
+      "frames": 6,
+      "trials": 12,
+      "pass_rate": 0.5833,
+      "bits_per_frame": 0.778,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.4167,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.25,
+      "pass_term_only": 0.5833
+     },
+     "no_hm": {
+      "frames": 63,
+      "trials": 126,
+      "pass_rate": 0.5079,
+      "bits_per_frame": 0.977,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.3333,
+      "fail_lastnz": 0.2143,
+      "fail_noovf": 0.1746,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.6667
+     }
+    }
+   }
+  },
+  "B_single_j10": {
+   "strict": {
+    "all": {
+     "all": {
+      "frames": 50922,
+      "trials": 101844,
+      "pass_rate": 0.9982,
+      "bits_per_frame": 0.003,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.001,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0018,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.999
+     },
+     "hm": {
+      "frames": 11459,
+      "trials": 22918,
+      "pass_rate": 1.0,
+      "bits_per_frame": -0.0,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 1.0
+     },
+     "no_hm": {
+      "frames": 39463,
+      "trials": 78926,
+      "pass_rate": 0.9977,
+      "bits_per_frame": 0.003,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0013,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0023,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.9987
+     }
+    },
+    "broadcast:nov25-0448+0457-3205-hik": {
+     "all": {
+      "frames": 8383,
+      "trials": 16766,
+      "pass_rate": 0.9941,
+      "bits_per_frame": 0.009,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0035,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0059,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.9965
+     },
+     "hm": {
+      "frames": 928,
+      "trials": 1856,
+      "pass_rate": 1.0,
+      "bits_per_frame": -0.0,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 1.0
+     },
+     "no_hm": {
+      "frames": 7455,
+      "trials": 14910,
+      "pass_rate": 0.9934,
+      "bits_per_frame": 0.01,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0039,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0066,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.9961
+     }
+    },
+    "broadcast:nov25-1246-6140-merged": {
+     "all": {
+      "frames": 2206,
+      "trials": 4412,
+      "pass_rate": 0.9998,
+      "bits_per_frame": 0.0,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0002,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0002,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.9998
+     },
+     "hm": {
+      "frames": 470,
+      "trials": 940,
+      "pass_rate": 1.0,
+      "bits_per_frame": -0.0,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 1.0
+     },
+     "no_hm": {
+      "frames": 1736,
+      "trials": 3472,
+      "pass_rate": 0.9997,
+      "bits_per_frame": 0.0,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0003,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0003,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.9997
+     }
+    },
+    "music": {
+     "all": {
+      "frames": 40264,
+      "trials": 80528,
+      "pass_rate": 0.999,
+      "bits_per_frame": 0.001,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0006,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.001,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.9994
+     },
+     "hm": {
+      "frames": 10055,
+      "trials": 20110,
+      "pass_rate": 1.0,
+      "bits_per_frame": -0.0,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 1.0
+     },
+     "no_hm": {
+      "frames": 30209,
+      "trials": 60418,
+      "pass_rate": 0.9986,
+      "bits_per_frame": 0.002,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0007,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0014,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.9993
+     }
+    },
+    "speech": {
+     "all": {
+      "frames": 69,
+      "trials": 138,
+      "pass_rate": 1.0,
+      "bits_per_frame": -0.0,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 1.0
+     },
+     "hm": {
+      "frames": 6,
+      "trials": 12,
+      "pass_rate": 1.0,
+      "bits_per_frame": -0.0,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 1.0
+     },
+     "no_hm": {
+      "frames": 63,
+      "trials": 126,
+      "pass_rate": 1.0,
+      "bits_per_frame": -0.0,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 1.0
+     }
+    }
+   },
+   "near_exact": {
+    "all": {
+     "all": {
+      "frames": 50922,
+      "trials": 101844,
+      "pass_rate": 0.9976,
+      "bits_per_frame": 0.004,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0015,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0018,
+      "fail_fill": 0.0005,
+      "pass_term_only": 0.9985
+     },
+     "hm": {
+      "frames": 11459,
+      "trials": 22918,
+      "pass_rate": 0.9971,
+      "bits_per_frame": 0.004,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0021,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0022,
+      "pass_term_only": 0.9979
+     },
+     "no_hm": {
+      "frames": 39463,
+      "trials": 78926,
+      "pass_rate": 0.9977,
+      "bits_per_frame": 0.003,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0013,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0023,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.9987
+     }
+    },
+    "broadcast:nov25-0448+0457-3205-hik": {
+     "all": {
+      "frames": 8383,
+      "trials": 16766,
+      "pass_rate": 0.9918,
+      "bits_per_frame": 0.012,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.005,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0059,
+      "fail_fill": 0.0019,
+      "pass_term_only": 0.995
+     },
+     "hm": {
+      "frames": 928,
+      "trials": 1856,
+      "pass_rate": 0.9795,
+      "bits_per_frame": 0.03,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.014,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0172,
+      "pass_term_only": 0.986
+     },
+     "no_hm": {
+      "frames": 7455,
+      "trials": 14910,
+      "pass_rate": 0.9934,
+      "bits_per_frame": 0.01,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0039,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0066,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.9961
+     }
+    },
+    "broadcast:nov25-1246-6140-merged": {
+     "all": {
+      "frames": 2206,
+      "trials": 4412,
+      "pass_rate": 0.9993,
+      "bits_per_frame": 0.001,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0007,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0002,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.9993
+     },
+     "hm": {
+      "frames": 470,
+      "trials": 940,
+      "pass_rate": 0.9979,
+      "bits_per_frame": 0.003,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0021,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.9979
+     },
+     "no_hm": {
+      "frames": 1736,
+      "trials": 3472,
+      "pass_rate": 0.9997,
+      "bits_per_frame": 0.0,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0003,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0003,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.9997
+     }
+    },
+    "music": {
+     "all": {
+      "frames": 40264,
+      "trials": 80528,
+      "pass_rate": 0.9986,
+      "bits_per_frame": 0.002,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0008,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.001,
+      "fail_fill": 0.0002,
+      "pass_term_only": 0.9992
+     },
+     "hm": {
+      "frames": 10055,
+      "trials": 20110,
+      "pass_rate": 0.9987,
+      "bits_per_frame": 0.002,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0009,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0009,
+      "pass_term_only": 0.9991
+     },
+     "no_hm": {
+      "frames": 30209,
+      "trials": 60418,
+      "pass_rate": 0.9986,
+      "bits_per_frame": 0.002,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0007,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0014,
+      "fail_fill": 0.0,
+      "pass_term_only": 0.9993
+     }
+    },
+    "speech": {
+     "all": {
+      "frames": 69,
+      "trials": 138,
+      "pass_rate": 1.0,
+      "bits_per_frame": -0.0,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 1.0
+     },
+     "hm": {
+      "frames": 6,
+      "trials": 12,
+      "pass_rate": 1.0,
+      "bits_per_frame": -0.0,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 1.0
+     },
+     "no_hm": {
+      "frames": 63,
+      "trials": 126,
+      "pass_rate": 1.0,
+      "bits_per_frame": -0.0,
+      "fail_kind_or_ber": 0.0,
+      "fail_term": 0.0,
+      "fail_lastnz": 0.0,
+      "fail_noovf": 0.0,
+      "fail_fill": 0.0,
+      "pass_term_only": 1.0
+     }
+    }
+   }
+  }
+ },
+ "determined": {
+  "all": {
+   "frames": 50922,
+   "nonzero_lines": {
+    "0": 1.0,
+    "5": 21.0,
+    "50": 27.0,
+    "95": 33.0,
+    "100": 45.0
+   },
+   "j4_exact": {
+    "mean": 0.04,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.0,
+    "100": 5.0,
+    "zero_frames": 49454
+   },
+   "j4_msb": {
+    "mean": 0.04,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.0,
+    "100": 5.0,
+    "zero_frames": 49454
+   },
+   "j4_exact_role3": {
+    "mean": 0.04,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.0,
+    "100": 5.0,
+    "zero_frames": 49454
+   },
+   "new_by_j4_exact": {
+    "mean": 3.75,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 4.0,
+    "95": 8.0,
+    "100": 13.0,
+    "zero_frames": 4086
+   },
+   "new_by_j4_msb": {
+    "mean": 3.76,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 4.0,
+    "95": 8.0,
+    "100": 13.0,
+    "zero_frames": 4086
+   },
+   "j5_exact": {
+    "mean": 3.79,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 4.0,
+    "95": 8.0,
+    "100": 13.0,
+    "zero_frames": 4086
+   },
+   "j5_msb": {
+    "mean": 3.8,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 4.0,
+    "95": 8.0,
+    "100": 13.0,
+    "zero_frames": 4086
+   },
+   "j5_exact_role3": {
+    "mean": 3.8,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 4.0,
+    "95": 8.0,
+    "100": 13.0,
+    "zero_frames": 4086
+   },
+   "new_by_j5_exact": {
+    "mean": 6.48,
+    "0": 0.0,
+    "5": 4.0,
+    "50": 6.0,
+    "95": 9.0,
+    "100": 14.0,
+    "zero_frames": 10
+   },
+   "new_by_j5_msb": {
+    "mean": 6.52,
+    "0": 0.0,
+    "5": 4.0,
+    "50": 6.0,
+    "95": 9.0,
+    "100": 14.0,
+    "zero_frames": 6
+   },
+   "j6_exact": {
+    "mean": 10.27,
+    "0": 0.0,
+    "5": 6.0,
+    "50": 10.0,
+    "95": 15.0,
+    "100": 23.0,
+    "zero_frames": 5
+   },
+   "j6_msb": {
+    "mean": 10.32,
+    "0": 0.0,
+    "5": 6.0,
+    "50": 10.0,
+    "95": 15.0,
+    "100": 23.0,
+    "zero_frames": 5
+   },
+   "j6_exact_role3": {
+    "mean": 10.32,
+    "0": 0.0,
+    "5": 6.0,
+    "50": 10.0,
+    "95": 15.0,
+    "100": 23.0,
+    "zero_frames": 5
+   },
+   "new_by_j6_exact": {
+    "mean": 5.5,
+    "0": 0.0,
+    "5": 3.0,
+    "50": 5.0,
+    "95": 8.0,
+    "100": 13.0,
+    "zero_frames": 58
+   },
+   "new_by_j6_msb": {
+    "mean": 5.54,
+    "0": 0.0,
+    "5": 3.0,
+    "50": 5.0,
+    "95": 8.0,
+    "100": 13.0,
+    "zero_frames": 51
+   },
+   "j7_exact": {
+    "mean": 15.78,
+    "0": 1.0,
+    "5": 11.0,
+    "50": 16.0,
+    "95": 21.0,
+    "100": 31.0,
+    "zero_frames": 0
+   },
+   "j7_msb": {
+    "mean": 15.86,
+    "0": 1.0,
+    "5": 11.0,
+    "50": 16.0,
+    "95": 21.0,
+    "100": 31.0,
+    "zero_frames": 0
+   },
+   "j7_exact_role3": {
+    "mean": 15.86,
+    "0": 1.0,
+    "5": 11.0,
+    "50": 16.0,
+    "95": 21.0,
+    "100": 31.0,
+    "zero_frames": 0
+   },
+   "new_by_j7_exact": {
+    "mean": 4.68,
+    "0": 0.0,
+    "5": 2.0,
+    "50": 5.0,
+    "95": 7.0,
+    "100": 14.0,
+    "zero_frames": 508
+   },
+   "new_by_j7_msb": {
+    "mean": 4.9,
+    "0": 0.0,
+    "5": 3.0,
+    "50": 5.0,
+    "95": 7.0,
+    "100": 14.0,
+    "zero_frames": 217
+   },
+   "j8_exact": {
+    "mean": 20.46,
+    "0": 1.0,
+    "5": 14.0,
+    "50": 20.0,
+    "95": 27.0,
+    "100": 37.0,
+    "zero_frames": 0
+   },
+   "j8_msb": {
+    "mean": 20.76,
+    "0": 1.0,
+    "5": 15.0,
+    "50": 21.0,
+    "95": 27.0,
+    "100": 37.0,
+    "zero_frames": 0
+   },
+   "j8_exact_role3": {
+    "mean": 20.77,
+    "0": 1.0,
+    "5": 15.0,
+    "50": 21.0,
+    "95": 27.0,
+    "100": 37.0,
+    "zero_frames": 0
+   },
+   "new_by_j8_exact": {
+    "mean": 4.11,
+    "0": 0.0,
+    "5": 2.0,
+    "50": 4.0,
+    "95": 7.0,
+    "100": 12.0,
+    "zero_frames": 941
+   },
+   "new_by_j8_msb": {
+    "mean": 4.27,
+    "0": 0.0,
+    "5": 2.0,
+    "50": 4.0,
+    "95": 7.0,
+    "100": 12.0,
+    "zero_frames": 882
+   },
+   "j9_exact": {
+    "mean": 24.58,
+    "0": 1.0,
+    "5": 18.0,
+    "50": 25.0,
+    "95": 31.0,
+    "100": 45.0,
+    "zero_frames": 0
+   },
+   "j9_msb": {
+    "mean": 25.03,
+    "0": 1.0,
+    "5": 19.0,
+    "50": 25.0,
+    "95": 32.0,
+    "100": 45.0,
+    "zero_frames": 0
+   },
+   "j9_exact_role3": {
+    "mean": 25.04,
+    "0": 1.0,
+    "5": 19.0,
+    "50": 25.0,
+    "95": 32.0,
+    "100": 45.0,
+    "zero_frames": 0
+   }
+  },
+  "music": {
+   "frames": 40264,
+   "nonzero_lines": {
+    "0": 1.0,
+    "5": 21.0,
+    "50": 27.0,
+    "95": 34.0,
+    "100": 45.0
+   },
+   "j4_exact": {
+    "mean": 0.05,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.0,
+    "100": 3.0,
+    "zero_frames": 38803
+   },
+   "j4_msb": {
+    "mean": 0.05,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.0,
+    "100": 3.0,
+    "zero_frames": 38803
+   },
+   "j4_exact_role3": {
+    "mean": 0.05,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.0,
+    "100": 3.0,
+    "zero_frames": 38803
+   },
+   "new_by_j4_exact": {
+    "mean": 3.94,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 4.0,
+    "95": 8.0,
+    "100": 13.0,
+    "zero_frames": 3193
+   },
+   "new_by_j4_msb": {
+    "mean": 3.95,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 4.0,
+    "95": 8.0,
+    "100": 13.0,
+    "zero_frames": 3193
+   },
+   "j5_exact": {
+    "mean": 4.0,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 4.0,
+    "95": 9.0,
+    "100": 13.0,
+    "zero_frames": 3193
+   },
+   "j5_msb": {
+    "mean": 4.01,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 4.0,
+    "95": 9.0,
+    "100": 13.0,
+    "zero_frames": 3193
+   },
+   "j5_exact_role3": {
+    "mean": 4.01,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 4.0,
+    "95": 9.0,
+    "100": 13.0,
+    "zero_frames": 3193
+   },
+   "new_by_j5_exact": {
+    "mean": 6.52,
+    "0": 0.0,
+    "5": 4.0,
+    "50": 6.0,
+    "95": 9.0,
+    "100": 14.0,
+    "zero_frames": 10
+   },
+   "new_by_j5_msb": {
+    "mean": 6.57,
+    "0": 0.0,
+    "5": 4.0,
+    "50": 7.0,
+    "95": 9.0,
+    "100": 14.0,
+    "zero_frames": 6
+   },
+   "j6_exact": {
+    "mean": 10.52,
+    "0": 0.0,
+    "5": 6.0,
+    "50": 10.0,
+    "95": 15.0,
+    "100": 23.0,
+    "zero_frames": 5
+   },
+   "j6_msb": {
+    "mean": 10.57,
+    "0": 0.0,
+    "5": 6.0,
+    "50": 10.0,
+    "95": 15.0,
+    "100": 23.0,
+    "zero_frames": 5
+   },
+   "j6_exact_role3": {
+    "mean": 10.57,
+    "0": 0.0,
+    "5": 6.0,
+    "50": 10.0,
+    "95": 15.0,
+    "100": 23.0,
+    "zero_frames": 5
+   },
+   "new_by_j6_exact": {
+    "mean": 5.46,
+    "0": 0.0,
+    "5": 3.0,
+    "50": 5.0,
+    "95": 8.0,
+    "100": 13.0,
+    "zero_frames": 55
+   },
+   "new_by_j6_msb": {
+    "mean": 5.51,
+    "0": 0.0,
+    "5": 3.0,
+    "50": 5.0,
+    "95": 8.0,
+    "100": 13.0,
+    "zero_frames": 48
+   },
+   "j7_exact": {
+    "mean": 15.98,
+    "0": 1.0,
+    "5": 11.0,
+    "50": 16.0,
+    "95": 22.0,
+    "100": 30.0,
+    "zero_frames": 0
+   },
+   "j7_msb": {
+    "mean": 16.08,
+    "0": 1.0,
+    "5": 11.0,
+    "50": 16.0,
+    "95": 22.0,
+    "100": 30.0,
+    "zero_frames": 0
+   },
+   "j7_exact_role3": {
+    "mean": 16.08,
+    "0": 1.0,
+    "5": 11.0,
+    "50": 16.0,
+    "95": 22.0,
+    "100": 30.0,
+    "zero_frames": 0
+   },
+   "new_by_j7_exact": {
+    "mean": 4.9,
+    "0": 0.0,
+    "5": 3.0,
+    "50": 5.0,
+    "95": 7.0,
+    "100": 14.0,
+    "zero_frames": 216
+   },
+   "new_by_j7_msb": {
+    "mean": 4.94,
+    "0": 0.0,
+    "5": 3.0,
+    "50": 5.0,
+    "95": 7.0,
+    "100": 14.0,
+    "zero_frames": 196
+   },
+   "j8_exact": {
+    "mean": 20.89,
+    "0": 1.0,
+    "5": 15.0,
+    "50": 21.0,
+    "95": 27.0,
+    "100": 37.0,
+    "zero_frames": 0
+   },
+   "j8_msb": {
+    "mean": 21.02,
+    "0": 1.0,
+    "5": 15.0,
+    "50": 21.0,
+    "95": 27.0,
+    "100": 37.0,
+    "zero_frames": 0
+   },
+   "j8_exact_role3": {
+    "mean": 21.02,
+    "0": 1.0,
+    "5": 15.0,
+    "50": 21.0,
+    "95": 27.0,
+    "100": 37.0,
+    "zero_frames": 0
+   },
+   "new_by_j8_exact": {
+    "mean": 4.14,
+    "0": 0.0,
+    "5": 2.0,
+    "50": 4.0,
+    "95": 7.0,
+    "100": 12.0,
+    "zero_frames": 768
+   },
+   "new_by_j8_msb": {
+    "mean": 4.15,
+    "0": 0.0,
+    "5": 2.0,
+    "50": 4.0,
+    "95": 7.0,
+    "100": 12.0,
+    "zero_frames": 733
+   },
+   "j9_exact": {
+    "mean": 25.02,
+    "0": 1.0,
+    "5": 18.0,
+    "50": 25.0,
+    "95": 32.0,
+    "100": 45.0,
+    "zero_frames": 0
+   },
+   "j9_msb": {
+    "mean": 25.17,
+    "0": 1.0,
+    "5": 19.0,
+    "50": 25.0,
+    "95": 32.0,
+    "100": 45.0,
+    "zero_frames": 0
+   },
+   "j9_exact_role3": {
+    "mean": 25.18,
+    "0": 1.0,
+    "5": 19.0,
+    "50": 25.0,
+    "95": 32.0,
+    "100": 45.0,
+    "zero_frames": 0
+   }
+  },
+  "speech": {
+   "frames": 69,
+   "nonzero_lines": {
+    "0": 19.0,
+    "5": 19.4,
+    "50": 26.0,
+    "95": 33.0,
+    "100": 42.0
+   },
+   "j4_exact": {
+    "mean": 0.04,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.0,
+    "100": 2.0,
+    "zero_frames": 67
+   },
+   "j4_msb": {
+    "mean": 0.04,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.0,
+    "100": 2.0,
+    "zero_frames": 67
+   },
+   "j4_exact_role3": {
+    "mean": 0.04,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.0,
+    "100": 2.0,
+    "zero_frames": 67
+   },
+   "new_by_j4_exact": {
+    "mean": 3.83,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 4.0,
+    "95": 8.0,
+    "100": 9.0,
+    "zero_frames": 13
+   },
+   "new_by_j4_msb": {
+    "mean": 3.9,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 4.0,
+    "95": 8.0,
+    "100": 9.0,
+    "zero_frames": 13
+   },
+   "j5_exact": {
+    "mean": 3.87,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 4.0,
+    "95": 8.0,
+    "100": 10.0,
+    "zero_frames": 13
+   },
+   "j5_msb": {
+    "mean": 3.94,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 4.0,
+    "95": 8.0,
+    "100": 10.0,
+    "zero_frames": 13
+   },
+   "j5_exact_role3": {
+    "mean": 3.94,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 4.0,
+    "95": 8.0,
+    "100": 10.0,
+    "zero_frames": 13
+   },
+   "new_by_j5_exact": {
+    "mean": 6.07,
+    "0": 2.0,
+    "5": 3.0,
+    "50": 6.0,
+    "95": 9.0,
+    "100": 12.0,
+    "zero_frames": 0
+   },
+   "new_by_j5_msb": {
+    "mean": 6.29,
+    "0": 2.0,
+    "5": 3.0,
+    "50": 6.0,
+    "95": 9.0,
+    "100": 12.0,
+    "zero_frames": 0
+   },
+   "j6_exact": {
+    "mean": 9.94,
+    "0": 4.0,
+    "5": 4.4,
+    "50": 10.0,
+    "95": 16.19999999999999,
+    "100": 20.0,
+    "zero_frames": 0
+   },
+   "j6_msb": {
+    "mean": 10.23,
+    "0": 4.0,
+    "5": 5.0,
+    "50": 10.0,
+    "95": 16.19999999999999,
+    "100": 20.0,
+    "zero_frames": 0
+   },
+   "j6_exact_role3": {
+    "mean": 10.23,
+    "0": 4.0,
+    "5": 5.0,
+    "50": 10.0,
+    "95": 16.19999999999999,
+    "100": 20.0,
+    "zero_frames": 0
+   },
+   "new_by_j6_exact": {
+    "mean": 5.58,
+    "0": 1.0,
+    "5": 2.4000000000000004,
+    "50": 6.0,
+    "95": 9.0,
+    "100": 11.0,
+    "zero_frames": 0
+   },
+   "new_by_j6_msb": {
+    "mean": 5.68,
+    "0": 1.0,
+    "5": 3.0,
+    "50": 6.0,
+    "95": 9.0,
+    "100": 11.0,
+    "zero_frames": 0
+   },
+   "j7_exact": {
+    "mean": 15.52,
+    "0": 7.0,
+    "5": 9.0,
+    "50": 15.0,
+    "95": 24.19999999999999,
+    "100": 31.0,
+    "zero_frames": 0
+   },
+   "j7_msb": {
+    "mean": 15.91,
+    "0": 8.0,
+    "5": 9.0,
+    "50": 15.0,
+    "95": 24.19999999999999,
+    "100": 31.0,
+    "zero_frames": 0
+   },
+   "j7_exact_role3": {
+    "mean": 15.91,
+    "0": 8.0,
+    "5": 9.0,
+    "50": 15.0,
+    "95": 24.19999999999999,
+    "100": 31.0,
+    "zero_frames": 0
+   },
+   "new_by_j7_exact": {
+    "mean": 4.67,
+    "0": 1.0,
+    "5": 2.0,
+    "50": 5.0,
+    "95": 8.0,
+    "100": 9.0,
+    "zero_frames": 0
+   },
+   "new_by_j7_msb": {
+    "mean": 4.8,
+    "0": 1.0,
+    "5": 2.0,
+    "50": 5.0,
+    "95": 8.0,
+    "100": 9.0,
+    "zero_frames": 0
+   },
+   "j8_exact": {
+    "mean": 20.19,
+    "0": 12.0,
+    "5": 13.0,
+    "50": 19.0,
+    "95": 28.599999999999994,
+    "100": 35.0,
+    "zero_frames": 0
+   },
+   "j8_msb": {
+    "mean": 20.71,
+    "0": 13.0,
+    "5": 14.0,
+    "50": 20.0,
+    "95": 28.599999999999994,
+    "100": 35.0,
+    "zero_frames": 0
+   },
+   "j8_exact_role3": {
+    "mean": 20.71,
+    "0": 13.0,
+    "5": 14.0,
+    "50": 20.0,
+    "95": 28.599999999999994,
+    "100": 35.0,
+    "zero_frames": 0
+   },
+   "new_by_j8_exact": {
+    "mean": 3.75,
+    "0": 0.0,
+    "5": 1.0,
+    "50": 4.0,
+    "95": 7.0,
+    "100": 7.0,
+    "zero_frames": 3
+   },
+   "new_by_j8_msb": {
+    "mean": 3.75,
+    "0": 0.0,
+    "5": 1.0,
+    "50": 4.0,
+    "95": 7.0,
+    "100": 7.0,
+    "zero_frames": 3
+   },
+   "j9_exact": {
+    "mean": 23.94,
+    "0": 16.0,
+    "5": 17.0,
+    "50": 24.0,
+    "95": 31.599999999999994,
+    "100": 41.0,
+    "zero_frames": 0
+   },
+   "j9_msb": {
+    "mean": 24.46,
+    "0": 16.0,
+    "5": 19.0,
+    "50": 24.0,
+    "95": 31.599999999999994,
+    "100": 41.0,
+    "zero_frames": 0
+   },
+   "j9_exact_role3": {
+    "mean": 24.46,
+    "0": 16.0,
+    "5": 19.0,
+    "50": 24.0,
+    "95": 31.599999999999994,
+    "100": 41.0,
+    "zero_frames": 0
+   }
+  },
+  "broadcast": {
+   "frames": 10589,
+   "nonzero_lines": {
+    "0": 3.0,
+    "5": 21.0,
+    "50": 26.0,
+    "95": 32.0,
+    "100": 42.0
+   },
+   "j4_exact": {
+    "mean": 0.0,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.0,
+    "100": 5.0,
+    "zero_frames": 10584
+   },
+   "j4_msb": {
+    "mean": 0.0,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.0,
+    "100": 5.0,
+    "zero_frames": 10584
+   },
+   "j4_exact_role3": {
+    "mean": 0.0,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.0,
+    "100": 5.0,
+    "zero_frames": 10584
+   },
+   "new_by_j4_exact": {
+    "mean": 3.0,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 3.0,
+    "95": 7.0,
+    "100": 11.0,
+    "zero_frames": 880
+   },
+   "new_by_j4_msb": {
+    "mean": 3.0,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 3.0,
+    "95": 7.0,
+    "100": 11.0,
+    "zero_frames": 880
+   },
+   "j5_exact": {
+    "mean": 3.0,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 3.0,
+    "95": 7.0,
+    "100": 12.0,
+    "zero_frames": 880
+   },
+   "j5_msb": {
+    "mean": 3.0,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 3.0,
+    "95": 7.0,
+    "100": 12.0,
+    "zero_frames": 880
+   },
+   "j5_exact_role3": {
+    "mean": 3.0,
+    "0": 0.0,
+    "5": 0.0,
+    "50": 3.0,
+    "95": 7.0,
+    "100": 12.0,
+    "zero_frames": 880
+   },
+   "new_by_j5_exact": {
+    "mean": 6.33,
+    "0": 1.0,
+    "5": 4.0,
+    "50": 6.0,
+    "95": 9.0,
+    "100": 13.0,
+    "zero_frames": 0
+   },
+   "new_by_j5_msb": {
+    "mean": 6.33,
+    "0": 1.0,
+    "5": 4.0,
+    "50": 6.0,
+    "95": 9.0,
+    "100": 13.0,
+    "zero_frames": 0
+   },
+   "j6_exact": {
+    "mean": 9.33,
+    "0": 1.0,
+    "5": 6.0,
+    "50": 9.0,
+    "95": 14.0,
+    "100": 20.0,
+    "zero_frames": 0
+   },
+   "j6_msb": {
+    "mean": 9.33,
+    "0": 1.0,
+    "5": 6.0,
+    "50": 9.0,
+    "95": 14.0,
+    "100": 20.0,
+    "zero_frames": 0
+   },
+   "j6_exact_role3": {
+    "mean": 9.33,
+    "0": 1.0,
+    "5": 6.0,
+    "50": 9.0,
+    "95": 14.0,
+    "100": 20.0,
+    "zero_frames": 0
+   },
+   "new_by_j6_exact": {
+    "mean": 5.66,
+    "0": 0.0,
+    "5": 3.0,
+    "50": 6.0,
+    "95": 8.0,
+    "100": 12.0,
+    "zero_frames": 3
+   },
+   "new_by_j6_msb": {
+    "mean": 5.69,
+    "0": 0.0,
+    "5": 3.0,
+    "50": 6.0,
+    "95": 8.0,
+    "100": 12.0,
+    "zero_frames": 3
+   },
+   "j7_exact": {
+    "mean": 14.99,
+    "0": 3.0,
+    "5": 10.0,
+    "50": 15.0,
+    "95": 20.0,
+    "100": 28.0,
+    "zero_frames": 0
+   },
+   "j7_msb": {
+    "mean": 15.02,
+    "0": 3.0,
+    "5": 11.0,
+    "50": 15.0,
+    "95": 20.0,
+    "100": 28.0,
+    "zero_frames": 0
+   },
+   "j7_exact_role3": {
+    "mean": 15.02,
+    "0": 3.0,
+    "5": 11.0,
+    "50": 15.0,
+    "95": 20.0,
+    "100": 28.0,
+    "zero_frames": 0
+   },
+   "new_by_j7_exact": {
+    "mean": 3.85,
+    "0": 0.0,
+    "5": 1.0,
+    "50": 4.0,
+    "95": 7.0,
+    "100": 12.0,
+    "zero_frames": 292
+   },
+   "new_by_j7_msb": {
+    "mean": 4.76,
+    "0": 0.0,
+    "5": 2.0,
+    "50": 5.0,
+    "95": 7.0,
+    "100": 12.0,
+    "zero_frames": 21
+   },
+   "j8_exact": {
+    "mean": 18.84,
+    "0": 3.0,
+    "5": 14.0,
+    "50": 19.0,
+    "95": 25.0,
+    "100": 35.0,
+    "zero_frames": 0
+   },
+   "j8_msb": {
+    "mean": 19.78,
+    "0": 3.0,
+    "5": 15.0,
+    "50": 20.0,
+    "95": 25.0,
+    "100": 35.0,
+    "zero_frames": 0
+   },
+   "j8_exact_role3": {
+    "mean": 19.78,
+    "0": 3.0,
+    "5": 15.0,
+    "50": 20.0,
+    "95": 25.0,
+    "100": 35.0,
+    "zero_frames": 0
+   },
+   "new_by_j8_exact": {
+    "mean": 4.04,
+    "0": 0.0,
+    "5": 2.0,
+    "50": 4.0,
+    "95": 7.0,
+    "100": 11.0,
+    "zero_frames": 170
+   },
+   "new_by_j8_msb": {
+    "mean": 4.71,
+    "0": 0.0,
+    "5": 2.0,
+    "50": 5.0,
+    "95": 8.0,
+    "100": 11.0,
+    "zero_frames": 146
+   },
+   "j9_exact": {
+    "mean": 22.88,
+    "0": 3.0,
+    "5": 17.0,
+    "50": 23.0,
+    "95": 29.0,
+    "100": 41.0,
+    "zero_frames": 0
+   },
+   "j9_msb": {
+    "mean": 24.49,
+    "0": 3.0,
+    "5": 19.0,
+    "50": 24.0,
+    "95": 30.0,
+    "100": 41.0,
+    "zero_frames": 0
+   },
+   "j9_exact_role3": {
+    "mean": 24.5,
+    "0": 3.0,
+    "5": 19.0,
+    "50": 24.0,
+    "95": 30.0,
+    "100": 41.0,
+    "zero_frames": 0
+   }
+  }
+ },
+ "validation": {
+  "j4": {
+   "trials": 12000,
+   "decodable": 11756,
+   "ber_exits": 244,
+   "exact_violations_in_ber_exits": 0,
+   "exact_violations": 0,
+   "msb_violations": 0,
+   "det_lines_checked": 5174952
+  },
+  "j5": {
+   "trials": 12000,
+   "decodable": 12000,
+   "ber_exits": 0,
+   "exact_violations_in_ber_exits": 0,
+   "exact_violations": 0,
+   "msb_violations": 0,
+   "det_lines_checked": 7818464
+  },
+  "j6": {
+   "trials": 12000,
+   "decodable": 12000,
+   "ber_exits": 0,
+   "exact_violations_in_ber_exits": 0,
+   "exact_violations": 0,
+   "msb_violations": 0,
+   "det_lines_checked": 7989480
+  },
+  "j7": {
+   "trials": 12000,
+   "decodable": 12000,
+   "ber_exits": 0,
+   "exact_violations_in_ber_exits": 0,
+   "exact_violations": 0,
+   "msb_violations": 0,
+   "det_lines_checked": 8227072
+  },
+  "j8": {
+   "trials": 12000,
+   "decodable": 12000,
+   "ber_exits": 0,
+   "exact_violations_in_ber_exits": 0,
+   "exact_violations": 0,
+   "msb_violations": 0,
+   "det_lines_checked": 8568448
+  },
+  "j9": {
+   "trials": 12000,
+   "decodable": 12000,
+   "ber_exits": 0,
+   "exact_violations_in_ber_exits": 0,
+   "exact_violations": 0,
+   "msb_violations": 0,
+   "det_lines_checked": 9096296
+  }
+ },
+ "seconds": 41.2
+}

@@ -1,0 +1,169 @@
+{
+ "build_summary": {
+  "study": "TCX20 kill test (plan step 4, A3.1 revised): do the HQ evidence types (exact termination/padding; prefix-determined coefficients scored by cross-role continuity) exist and carry information for 13.2 kbps SWB TCX20 frames?",
+  "completed": true,
+  "decision": "(i) Exact termination/padding: GO for j4-j8 as a joint late-byte hard gate (weak for j9). NO-GO for j10, and of no use byte by byte at L2. Residual quantisation (up to 100 bits, any pattern valid) takes the HQ-style zero padding. What remains is exact: a 2-bit termination check in the coder register, last tuple nonzero, no decoder overflow (frames without ctx-HM), and zero filler when the gap exceeds 100 bits. These constrain only bytes inside the arithmetic code. (ii) Prefix-determined lines + cross-role continuity: GO for j5-j8, with a large gain over A2 at L2. No gain for j4, which only matches A2's params.",
+  "headline": "TCX20 has both evidence types, in different strengths. (ii) Continuity on prefix-determined lines ranks the true byte first at L2 in 0.77/0.87/0.86/0.76 of items for j5-j8, against A2's best of 0.04/0.02/0.10/0.31 (300 items per byte, shuffled-reference control 0.01-0.11). j4 is 0.53 against A2's 0.50. (i) Exact termination checks pass every genuine frame. They reject 94-97% of wrong j4-j8 values per frame on frames without ctx-HM, but leave j10 completely unconstrained (pass 0.998; all 256 j10 values give identical |x|).",
+  "key_numbers": [
+   {
+    "name": "Exact gate, positive control, syn-dev genuine TCX20 frames",
+    "value": "40,333 / 40,333 pass",
+    "control_or_baseline": "broadcast DEV role-0: 10,589 / 10,670; all 81 failures in 7 whole-failing groups (wrong text keys; the 3 of them with HQ frames also fail the independent HQ gate)"
+   },
+   {
+    "name": "Exact gate, per-frame pass rate of one wrong j4..j8 value (strict)",
+    "value": "0.237-0.249 on all frames (about 2.0 bits/frame); 0.030-0.058 without ctx-HM (77.5% of frames, 4.1-5.1 bits); 0.85-0.97 on ctx-HM frames",
+    "control_or_baseline": "HQ canonical termination: wrong (p24,p27) pair passes 0.32-0.48 per frame; 101,844 trials per byte"
+   },
+   {
+    "name": "Exact gate, per-frame pass rate, random j6..j10",
+    "value": "0.244 strict (0.037 without ctx-HM); 0.090 near-exact",
+    "control_or_baseline": "203,688 trials; near-exact falsely rejects 2 of 50,922 genuine frames"
+   },
+   {
+    "name": "Exact gate, per-frame pass rate of wrong j9 / j10",
+    "value": "j9 0.596; j10 0.998",
+    "control_or_baseline": "j10 is 63% signs, 26% residual bits, 11% LSBs"
+   },
+   {
+    "name": "Joint (j8,j9) enumeration with gate, 10 syn-dev cases",
+    "value": "0 false survivors in 7/10; 2, 11, 63 in the others; truth first among distinct survivors in 9/10",
+    "control_or_baseline": "(j9,j10): 255-511 survivors in 5/5; all 256 j10 values give identical |x|"
+   },
+   {
+    "name": "Nonzero lines determined before j4/j5/j6/j7/j8 (syn-dev music mean)",
+    "value": "0.1 / 4.0 / 10.5 / 16.0 / 20.9 (about 27 nonzero per frame); new per byte j4..j8: 3.9 / 6.5 / 5.5 / 4.9 / 4.1",
+    "control_or_baseline": "broadcast role 0: 0.0 / 3.0 / 9.3 / 15.0 / 18.8; masks validated, 0 violations in 72,000 random-completion decodes"
+   },
+   {
+    "name": "L2 labelled syn-dev, truth top-1 for j4..j8 (det score)",
+    "value": "0.53 / 0.77 / 0.87 / 0.86 / 0.76 (300 items per byte, 10 sources); top-5 0.74 / 0.94 / 0.97 / 0.96 / 0.92",
+    "control_or_baseline": "A2 best L2 top-1 0.50 / 0.04 / 0.02 / 0.10 / 0.31; shuffled reference 0.11 / 0.04 / 0.01 / 0.01 / 0.11; decoy 0.000"
+   },
+   {
+    "name": "L2, role 1 only (text-known role-0 reference)",
+    "value": "0.51 / 0.78 / 0.87 / 0.82 / 0.68",
+    "control_or_baseline": "A2 best L2 0.50 / 0.04 / 0.02 / 0.10 / 0.31"
+   },
+   {
+    "name": "Real broadcast role 1 j4, no oracle (805 items, DEV)",
+    "value": "top-1 0.39, top-5 0.60, median rank 3",
+    "control_or_baseline": "shuffled reference 0.08; A2 params j4 at L2 0.50 (syn-dev)"
+   },
+   {
+    "name": "Probe exactness",
+    "value": "STREAM PCM bit-identical to stock EVS_dec (3 x 1,500 frames); LIGHT == STREAM in every field on 1,877 TCX20 frames",
+    "control_or_baseline": "stock work/evs_gcc_independent/EVS_dec"
+   }
+  ],
+  "method_summary": "Source analysis of the ETSI reference (work/ref/evs/src/c-code), citing file:line: decision_matrix_core_dec / mdct_switching_dec, dec_prm, ACcontextMapping_decode2/encode2_no_mem_s17_LC, ari_done_encoding_14bits, tcx_res_Q_* and core_com_config. Built a read-only probe (work/a3h/tcx20/probe) following the HQ probe's method: hook calls in copies of dec_prm.c and ACcontextMapping_dec.c, a checked diff, and a STREAM/LIGHT harness. Per TCX20 frame it exports field bit positions, the arithmetic-code start and end, signs, residual and LSB regions, the coder's end state, the integer lines before noise filling and gains, and a per-line dependency mask over the 11 masked bytes. The mask covers the MSB-symbol prefix, own escape LSBs read from the block end, ctx-HM context taint and overflow-decision taint. Implemented canonical() with exact encoder-derived tests: termination register top-2 bits, last tuple nonzero, no decoder overflow without ctx-HM, filler zeros. Strict mode exempts ctx-HM overflow frames because of a stale-context desync in the reference encoder's overflow branch; near-exact mode does not. Measured positive and negative controls on 40,333 syn-dev and 10,670 DEV broadcast role-0 TCX20 frames, counted determined nonzero lines per level, and ran a Stage-4 analogue: exhaustive (j8,j9) and (j9,j10) enumerations. Ran a labelled L2 test: 300 syn-dev music cases x j4..j8, 256 candidates, earlier bytes true, later bytes one random wrong value, scored by the cosine of smooth3 magnitudes on the candidate's own determined lines against the role r-1 frame, with shuffled-reference and decoy controls. Added an oracle-free real-broadcast check on role 1 j4. About 25 min compute with at most 2 workers.",
+  "oracle_conditions": "L2 test (l2_test.json): the target role's bytes before j are true (A2 L2 oracle); the reference is the true role r-1 frame of the same cycle, an oracle for roles 2 and 3 (role 1's reference, role 0, is text-known in KCBS); case selection uses the true TCX20/non-transition status of target frames (mode byte clear, transition bit inside j0). Negative controls and joint enumerations (layout_termination.json, stage4_tcx.json): all bytes other than the tested ones are true (oracle base), and the joint search ranks with the true r-1 reference. Determined-line counts and the positive controls use no oracle. The broadcast role-1 j4 check uses no oracle: role 0 and role 1 j0-j3 are text-known, and truth ks[15] is used only as the label. The broadcast positive control and the wrong-key exclusion use text-side CRC-supported keys.",
+  "test_capture_reads": "None. No TEST capture (nov25-2242, nov26-0500, nov26-0642, nov26-1008) was read. No sealed file (work/benchmark/tasks/*, syn-test.npz) was opened, listed or hashed, and build_mask_benchmark.py was not run. Data used: syn-dev pools work/phase1/streams/{eval,prior} and the DEV captures nov25-0448+0457-3205-hik and nov25-1246-6140-merged with their key files.",
+  "skipped_or_limits": [
+   "L2 is an oracle condition (true earlier bytes). No sequential or beam decoder with estimated earlier bytes was tested; under independence, all of j5-j8 correct at top-1 would be about 0.44.",
+   "The cross-role reference is the true role r-1 frame (oracle for roles 2-3); error propagation from a recovered reference is untested.",
+   "Labels for j5-j8 come from syn-dev music only (10 clustered sources). Real broadcast labels exist only for role 1 j4 (0.39, below the syn-dev 0.53 and A2's params 0.50).",
+   "Scoring needs TCX20 in both target and reference frames; mixed HQ/TCX and ACELP neighbours were not scored, and cross-family continuity on the shared 25 Hz grid is untested. Speech has only 69 TCX20 frames.",
+   "The A2 comparison uses different items: A2 had 52 items/5 sources, picked the best of six scores per cell, and erased the other roles. The role-1 column is the cleaner comparison.",
+   "The strict gate exempts ctx-HM overflow frames, which leaves ctx-HM frames (22.5%) nearly unconstrained by (i). The near-exact variant has 2/50,922 false rejects; the exemption rests on reading the encoder, not on an encoder replay.",
+   "Broadcast positive-control failures are attributed to wrong text keys from whole-group patterns plus independent HQ-gate failures in 3 of 7 groups; the 4 groups without HQ frames rest on the pattern only.",
+   "Dependency masks are conservative upper bounds, validated empirically (0 violations), not proven tight.",
+   "Joint enumerations were limited to 10 (j8,j9) and 5 (j9,j10) cases; total compute was about 25 minutes, so nothing else was dropped."
+  ],
+  "readme_path": "/home/user/kcbs-drm/work/a3h/tcx20/README.md",
+  "recommendations": [
+   "Register TCX20 j5-j8 as an A3.1 track: a byte-by-byte beam (k of about 5; top-5 is 0.92-0.97) on prefix-determined continuity, then an exhaustive (j8,j9) search under the exact gate on all of the role's TCX20 frames, ranked by continuity. Report j10 and sign/residual-only j9 bits as unresolved (A1 rates them guess-acceptable).",
+   "First missing experiment: a blind sequential run on role 1 (syn-dev and DEV broadcast). Its j0-j4 and its reference role 0 are text-known, so a j5-to-j8 beam involves no oracle. Measure exact-role and false-accept rates, with same-role continuity as the independent acceptance check.",
+   "Test error propagation for roles 2-3 with a recovered (not true) reference.",
+   "For j4, combine this score with A2's params score and measure on the oracle-free broadcast role-1 j4 set (805 items).",
+   "Test cross-family continuity (TCX20 vs HQ, both 640 coefficients on a 25 Hz grid) to cover mixed roles.",
+   "Tell track B that CRC support does not guarantee correct text keys: at least 11 of 1,700 DEV groups fail exact codec gates (wrong_key_check.json). The TCX20 and HQ gates make a cheap key-set audit.",
+   "Use the near-exact gate (ctx-HM frames included) only with its measured false-reject rate; otherwise treat ctx-HM frames as unconstrained by evidence (i)."
+  ]
+ },
+ "verifier": {
+  "study": "work/a3h/tcx20: TCX20 kill test (plan step 4, A3.1 revised). Verifier output is in /home/user/kcbs-drm/work/a3h/tcx20/verify/ (README.md, verdict.json and the receipts listed below).",
+  "verdict": "partly",
+  "checks": [
+   {
+    "claim": "L2 labelled syn-dev, det top-1 for j4..j8 is 0.53/0.77/0.87/0.86/0.76 (300 items per byte), top-5 0.74/0.94/0.97/0.96/0.92, shuffled reference 0.11/0.04/0.01/0.01/0.11",
+    "status": "confirmed",
+    "evidence": "I recounted these from the study's per-item records (results/l2_items.npz) and every figure matches the summary (verify/recount_receipts.json, l2_recount_matches_summary=true). The result is not driven by a few sources: all 10 sources have j5-j8 top-1 of at least 0.50."
+   },
+   {
+    "claim": "Role 1 only (reference is the text-known role 0): 0.51/0.78/0.87/0.82/0.68",
+    "status": "confirmed",
+    "evidence": "The recount from l2_items.npz matches. This is the only L2 column where the reference is not an oracle."
+   },
+   {
+    "claim": "A2's best L2 top-1 is 0.50/0.04/0.02/0.10/0.31, so the new score is a large gain at L2",
+    "status": "overstated",
+    "evidence": "The A2 values match examples/nov30/identifiability/receipts/analysis.json (TCX20 L2 cells, 52 items, 5 sources). But in 200 of the 300 items per byte (roles 2-3) the study gives the true role r-1 frame as reference, and A2's L2 had those roles erased (protocol.md). The items also differ (10 sources against 5). The README says this, but the headline compares the all-roles figures directly with A2. The like-for-like figures are role 1: 0.78/0.87/0.82/0.68."
+   },
+   {
+    "claim": "Exact gate positive control: 40,333/40,333 syn-dev frames pass; DEV broadcast 10,589/10,670; near-exact falsely rejects 2/50,922",
+    "status": "confirmed",
+    "evidence": "I reran a copy of layout_termination.py with a new seed (777) and got identical counts (verify/rerun_layout_termination.json). The strict pass on all syn-dev frames partly depends on exempting ctx-HM overflow frames (28 of them on syn-dev). The near-exact variant also passes all syn-dev frames."
+   },
+   {
+    "claim": "All 81 broadcast failures sit in 7 whole-failing groups, i.e. wrong text keys; at least 11 of 1,700 DEV key sets look wrong",
+    "status": "overstated",
+    "evidence": "The groups fail 15/15, 13/13, 15/15, 15/15, 13/15, 7/8 and 3/6 of their TCX20 frames, so they are not all whole-failing. 3 of the 7 also fail the independent HQ gate. The wrong-key explanation is plausible but inferred: '11 groups fail exact codec gates, consistent with wrong keys' is what the receipts show. The 6 frames from these groups that pass the gate stay in the negative-control statistics; the effect is negligible."
+   },
+   {
+    "claim": "A wrong j4..j8 value passes 0.237-0.249 of frames overall (about 2 bits/frame), and 0.030-0.058 of frames without ctx-HM (rejects 94-97%, 4.1-5.1 bits)",
+    "status": "overstated",
+    "evidence": "The new-seed rerun reproduces the pooled rates to within 0.003. But syn-dev music makes up 30,209 of the 39,463 pooled frames without ctx-HM. On DEV broadcast frames without ctx-HM, a wrong j4..j8 passes 0.040-0.094 (rejects 91-96%, 3.4-4.7 bits). On capture 0448 alone it is 0.042-0.110; on capture 1246, 0.010-0.027. Random j6..j10 passes 0.086 on broadcast (3.5 bits), against 0.037 (4.8 bits) in the headline. Over all frames broadcast is slightly stronger (0.16-0.20), because only 13% of broadcast frames have ctx-HM, against 25% of syn-dev (verify/recount_receipts.json)."
+   },
+   {
+    "claim": "Wrong j9 passes 0.596 and wrong j10 passes 0.998 per frame",
+    "status": "confirmed",
+    "evidence": "The rerun gives 0.597 and 0.998. On DEV broadcast, j9 passes 0.68-0.72, which makes it even weaker there."
+   },
+   {
+    "claim": "All 256 j10 values give identical |x|; j10 is only signs, residual bits and a few LSBs",
+    "status": "refuted",
+    "evidence": "This holds in the 5 enumerated syn-dev cases; I reproduced them and 0 frames change. Across frames it does not hold. With all 256 j10 values decoded and every other byte true, j10 changes |x| in 119 of 2,000 syn-dev music frames (6%) and in 467 of 1,000 genuine DEV broadcast role-0 frames (47%) (verify/j10_absx.json). In DEV capture 0448+0457, j10 is 56% escape-LSB bits and LSBs reach j10 in 5,042 of 8,383 frames, against 2.6% on syn-dev music (verify/byte_regions_by_source.json). The study's pooled '11% LSBs' hides this. The gate claim itself (j10 unconstrained) stands."
+   },
+   {
+    "claim": "Joint (j8,j9) search: 0 false survivors in 7/10 cases; 2, 11 and 63 in the others; truth first among distinct survivors in 9/10",
+    "status": "overstated",
+    "evidence": "The survivor counts match stage4_tcx.json. But 7 of the 9 'truth first' cases had no distinct competitor. Among the 3 cases that had one, the truth ranks first in 2. The joint search uses true bytes everywhere else and a true reference; both are labelled as oracle."
+   },
+   {
+    "claim": "Determined nonzero lines before j4..j8: syn-dev music 0.1/4.0/10.5/16.0/20.9, broadcast 0.0/3.0/9.3/15.0/18.8; masks give 0 violations in 72,000 random completions",
+    "status": "confirmed",
+    "evidence": "The rerun gives identical counts. With a new seed the masks again show 0 violations in 72,000 decodes, 183 of them BER exits at j4. A minor side claim, that the role-3 counts are the same, holds on syn-dev only; on broadcast, role 3's clear j10 adds about 1 line at j8 (19.8 against 18.8)."
+   },
+   {
+    "claim": "Real broadcast role 1 j4, no oracle: 805 items, top-1 0.39, top-5 0.60, median rank 3, shuffled 0.08",
+    "status": "confirmed",
+    "evidence": "Matches results/l2_broadcast_role1.json. Recounted from its items by number of frames: 0.24 (132 items with 5-7 frames), 0.39 (119 with 8-10), 0.43 (554 with 11-15). All inputs are text-known; truth only labels. Role 1 j4 is itself text-known in KCBS, so this tests transfer of the method, not recovery of a hidden byte."
+   },
+   {
+    "claim": "Probe exactness: STREAM PCM is bit-identical to stock EVS_dec on 3 x 1,500 frames, and LIGHT equals STREAM on 1,877 TCX20 frames",
+    "status": "confirmed",
+    "evidence": "I reran a copy of validate_probe.py and got the same result (verify/rerun_validate_probe.json). The tcx_probe and EVS_dec hashes match the receipts."
+   },
+   {
+    "claim": "(ii) Go for j5-j8 (the L2 figures, which need true earlier bytes, would hold up in a real sequential decoder)",
+    "status": "confirmed",
+    "evidence": "Verifier exploratory run, not a rerun (verify/seq_role1.json): a blind sequential j5 to j8 run on 100 syn-dev role-1 cases. It uses no oracle input: role 1 j0-j4 and role 0 are text-known, and j9-j10 are random wrong values. Greedy gets all four bytes right in 50/100; a width-5 beam gets them right at top-1 in 70/100, and the truth is in the final beam in 81/100. Both are above the study's own independence estimate (0.38 from its role-1 figures). Roles 2-3, which need a recovered reference, and real broadcast remain untested."
+   },
+   {
+    "claim": "No TEST capture and no sealed file was read",
+    "status": "confirmed",
+    "evidence": "The inputs_sha256 blocks list only the syn-dev npz files and the DEV dumps and keys. The DEV key files' counters (43679422-43680790 and 43703353-43704033) are DEV only. No script names a TEST capture, sealed task, syn-test or transfer file. This verification read only the same DEV and syn-dev inputs. Provenance note: the 'independent HQ gate' was validated in the earlier review on data that included 1,544 TEST-capture frames. That read was already reported there and is not a new one."
+   }
+  ],
+  "leakage_or_sealed_issues": [
+   "No unlabelled oracle leakage found. The L2 test uses true earlier bytes, a true role r-1 reference and true TCX20/transition status, and all three are labelled. Later bytes are random wrong values. Determined sets and BER rejection come from each candidate's own decode.",
+   "The headline compares the L2 figures with A2 without saying that 200 of the 300 items per byte (roles 2-3) use a true reference frame, which is an oracle and which A2's L2 erased. The caveat is in the README and the oracle_conditions, but not in the headline.",
+   "Negative controls and joint enumerations use true bytes everywhere else. They are labelled 'oracle base', so the per-frame rejection rates are single-error rates, not rates under a blind search.",
+   "Frames passing the gate from the 7 suspected wrong-key groups (6 frames) stay in the 'genuine' statistics, while those groups are excluded elsewhere. The effect is negligible.",
+   "Sealed data: compliant. Nothing sealed and no TEST capture was read by the study or by this verification. The HQ gate's earlier validation included TEST frames, already reported by the handoff review.",
+   "Verifier housekeeping: my first runs of three scripts wrote their JSON into the study's scripts/ folder, because the star import from its common.py overrode my output path, and one import created scripts/__pycache__/layout_termination.cpython-313.pyc. I moved the three JSON files into verify/ and deleted the .pyc. No study file was modified."
+  ],
+  "corrected_headline": "TCX20 has both evidence types, in different strengths. (ii) On syn-dev music in A2's L2 condition (true earlier bytes; the true role r-1 frame as reference, which is an oracle for roles 2-3), continuity on prefix-determined lines ranks the true byte first for j5-j8 in 0.77/0.87/0.86/0.76 of 300 items per byte. With only role 1, whose reference is text-known, the figures are 0.78/0.87/0.82/0.68, against A2's best L2 of 0.04/0.02/0.10/0.31 on different items without that reference; the shuffled-reference control gives 0.01-0.11. A verifier's blind sequential run on 100 syn-dev role-1 cases gets all of j5-j8 right in 50 (greedy) and 70 (width-5 beam). j4 is 0.53 against A2's 0.50, and 0.39 on real broadcast role 1 (shuffled 0.08). (i) The exact termination gate passes all 40,333 syn-dev frames and 10,589 of 10,670 DEV broadcast frames; the 81 failures sit in 7 groups, which are probably wrong text keys. With all other bytes true, a wrong j4-j8 value passes 0.24 of frames. On frames without ctx-HM it passes 0.03-0.06 pooled (mostly syn-dev) and 0.04-0.09 on DEV broadcast. In strict mode ctx-HM frames are nearly unconstrained, and j9 is weak (0.60, and 0.68-0.72 on broadcast). The gate leaves j10 unconstrained (pass 0.998). j10 leaves |x| unchanged on most syn-dev music frames, but changes |x| through escape LSBs on about 47% of DEV broadcast role-0 frames."
+ }
+}

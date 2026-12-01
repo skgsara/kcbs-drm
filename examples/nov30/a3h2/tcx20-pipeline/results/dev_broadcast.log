@@ -1,0 +1,377 @@
+nov25-0448+0457-3205-hik {'groups': 1316, 'wrong_key_excluded': 10, 'ks0_10_crc': 1104, 'ks0_15_crc': 1104, 'base': 649, 'eligible_K': 649, 'eligible_K_mixed': 262, 'eligible_primary': 644, 'eligible_primary_mixed': 257, 'n_tcx_hist': [370, 23, 31, 31, 24, 21, 26, 25, 20, 18, 26, 21, 32, 18, 31, 387], 'n_tcx_hist_base': [0, 0, 0, 0, 24, 21, 26, 25, 20, 18, 26, 21, 32, 18, 31, 387], 'n_gate_hist_base': [0, 5, 9, 17, 34, 37, 35, 34, 23, 31, 28, 24, 21, 20, 36, 295], 'tcx20_frames_base': 8202, 'hm_frames_base': 911} r0 items 583 156
+nov25-1246-6140-merged {'groups': 679, 'wrong_key_excluded': 1, 'ks0_10_crc': 585, 'ks0_15_crc': 585, 'base': 225, 'eligible_K': 225, 'eligible_K_mixed': 200, 'eligible_primary': 222, 'eligible_primary_mixed': 197, 'n_tcx_hist': [289, 19, 28, 24, 19, 26, 22, 20, 14, 23, 16, 16, 18, 14, 12, 25], 'n_tcx_hist_base': [0, 0, 0, 0, 19, 26, 22, 20, 14, 23, 16, 16, 18, 14, 12, 25], 'n_gate_hist_base': [0, 3, 6, 10, 24, 31, 24, 18, 32, 20, 22, 15, 7, 8, 5, 0], 'tcx20_frames_base': 2074, 'hm_frames_base': 429} r0 items 155 190
+{
+ "K": 4,
+ "Kg": 2,
+ "eligibility": {
+  "per_capture": {
+   "nov25-0448+0457-3205-hik": {
+    "groups": 1316,
+    "wrong_key_excluded": 10,
+    "ks0_10_crc": 1104,
+    "ks0_15_crc": 1104,
+    "base": 649,
+    "eligible_K": 649,
+    "eligible_K_mixed": 262,
+    "eligible_primary": 644,
+    "eligible_primary_mixed": 257,
+    "n_tcx_hist": [
+     370,
+     23,
+     31,
+     31,
+     24,
+     21,
+     26,
+     25,
+     20,
+     18,
+     26,
+     21,
+     32,
+     18,
+     31,
+     387
+    ],
+    "n_tcx_hist_base": [
+     0,
+     0,
+     0,
+     0,
+     24,
+     21,
+     26,
+     25,
+     20,
+     18,
+     26,
+     21,
+     32,
+     18,
+     31,
+     387
+    ],
+    "n_gate_hist_base": [
+     0,
+     5,
+     9,
+     17,
+     34,
+     37,
+     35,
+     34,
+     23,
+     31,
+     28,
+     24,
+     21,
+     20,
+     36,
+     295
+    ],
+    "tcx20_frames_base": 8202,
+    "hm_frames_base": 911
+   },
+   "nov25-1246-6140-merged": {
+    "groups": 679,
+    "wrong_key_excluded": 1,
+    "ks0_10_crc": 585,
+    "ks0_15_crc": 585,
+    "base": 225,
+    "eligible_K": 225,
+    "eligible_K_mixed": 200,
+    "eligible_primary": 222,
+    "eligible_primary_mixed": 197,
+    "n_tcx_hist": [
+     289,
+     19,
+     28,
+     24,
+     19,
+     26,
+     22,
+     20,
+     14,
+     23,
+     16,
+     16,
+     18,
+     14,
+     12,
+     25
+    ],
+    "n_tcx_hist_base": [
+     0,
+     0,
+     0,
+     0,
+     19,
+     26,
+     22,
+     20,
+     14,
+     23,
+     16,
+     16,
+     18,
+     14,
+     12,
+     25
+    ],
+    "n_gate_hist_base": [
+     0,
+     3,
+     6,
+     10,
+     24,
+     31,
+     24,
+     18,
+     32,
+     20,
+     22,
+     15,
+     7,
+     8,
+     5,
+     0
+    ],
+    "tcx20_frames_base": 2074,
+    "hm_frames_base": 429
+   }
+  },
+  "total": {
+   "groups": 1995,
+   "wrong_key_excluded": 11,
+   "ks0_10_crc": 1689,
+   "ks0_15_crc": 1689,
+   "base": 874,
+   "eligible_K": 874,
+   "eligible_K_mixed": 462,
+   "eligible_primary": 866,
+   "eligible_primary_mixed": 454,
+   "tcx20_frames_base": 10276,
+   "hm_frames_base": 1340,
+   "n_tcx_hist": [
+    659,
+    42,
+    59,
+    55,
+    43,
+    47,
+    48,
+    45,
+    34,
+    41,
+    42,
+    37,
+    50,
+    32,
+    43,
+    412
+   ],
+   "n_tcx_hist_base": [
+    0,
+    0,
+    0,
+    0,
+    43,
+    47,
+    48,
+    45,
+    34,
+    41,
+    42,
+    37,
+    50,
+    32,
+    43,
+    412
+   ],
+   "n_gate_hist_base": [
+    0,
+    8,
+    15,
+    27,
+    58,
+    68,
+    59,
+    52,
+    55,
+    51,
+    50,
+    39,
+    28,
+    28,
+    41,
+    295
+   ]
+  },
+  "rule": "role 1: ks[0..15] all CRC-supported; base pool n_tcx >= 4, n_sc >= 2, n_self >= 1; primary rule n_gate >= Kg; pre-declared rule n_tcx >= K; wrong-key groups excluded; no accuracy claimed (no labels for j5+)"
+ },
+ "inputs_sha256": {
+  "keys_2026-11-25.npz": "4f09ba2ddf55c9b03a39a5f634bcbbf2d415fcf257e2fcb350724fad38afece8",
+  "sf_2026-11-25_0448KST_3205_hik.bin": "5d1630fdeb585b343f1d7e6a7134741f39deef3f96ebc714777c348390740be0",
+  "sf_2026-11-25_0457KST_3205_hik.bin": "c0ff7cfb023c45e065ec3745d90a3accac35aa873f1fa5244906409da36a811e",
+  "keys_2026-11-25_1246KST_merged.npz": "719f10b1570a56b4b32f588adade78e0be32d204e17eeea6ecec0e7f29d6cbe6",
+  "sf_2026-11-25_1246KST_6140_merged.bin": "d25689296e129309890bd6e19518a30a5b3d25599d903c0470d9a38862ebd321"
+ },
+ "capture_reads": {
+  "keys_2026-11-25.npz": [
+   "np.load",
+   "sha256"
+  ],
+  "sf_2026-11-25_0448KST_3205_hik.bin": [
+   "sha256",
+   "records() parse"
+  ],
+  "sf_2026-11-25_0457KST_3205_hik.bin": [
+   "sha256",
+   "records() parse"
+  ],
+  "keys_2026-11-25_1246KST_merged.npz": [
+   "np.load",
+   "sha256"
+  ],
+  "sf_2026-11-25_1246KST_6140_merged.bin": [
+   "sha256",
+   "records() parse"
+  ]
+ },
+ "excluded_wrong_key_groups": [
+  43679637,
+  43679845,
+  43679847,
+  43679859,
+  43679960,
+  43680283,
+  43680491,
+  43680493,
+  43680505,
+  43680606,
+  43703640
+ ],
+ "seconds": 265.0
+}
+{
+ "reference": "role-0 frame of the previous cycle (same role, 80 ms; all bytes known)",
+ "oracle": "none: role 0 is text-known; truth ks[5] only labels",
+ "dev_all": {
+  "items": 738,
+  "top1": 0.627,
+  "top5": 0.855,
+  "top10": 0.897,
+  "median_rank": 1.0,
+  "shuffled_top1": 0.22,
+  "shuffled_top5": 0.282,
+  "by_frames": {
+   "5-7": {
+    "items": 135,
+    "top1": 0.311,
+    "top5": 0.6
+   },
+   "8-10": {
+    "items": 111,
+    "top1": 0.532,
+    "top5": 0.784
+   },
+   "11-15": {
+    "items": 492,
+    "top1": 0.736,
+    "top5": 0.941
+   }
+  }
+ },
+ "dev_by_capture": {
+  "nov25-0448+0457-3205-hik": {
+   "items": 583,
+   "top1": 0.672,
+   "top5": 0.895,
+   "top10": 0.93,
+   "median_rank": 1.0,
+   "shuffled_top1": 0.262,
+   "shuffled_top5": 0.317,
+   "by_frames": {
+    "5-7": {
+     "items": 79,
+     "top1": 0.329,
+     "top5": 0.658
+    },
+    "8-10": {
+     "items": 64,
+     "top1": 0.5,
+     "top5": 0.766
+    },
+    "11-15": {
+     "items": 440,
+     "top1": 0.759,
+     "top5": 0.957
+    }
+   }
+  },
+  "nov25-1246-6140-merged": {
+   "items": 155,
+   "top1": 0.458,
+   "top5": 0.703,
+   "top10": 0.774,
+   "median_rank": 2.0,
+   "shuffled_top1": 0.058,
+   "shuffled_top5": 0.148,
+   "by_frames": {
+    "5-7": {
+     "items": 56,
+     "top1": 0.286,
+     "top5": 0.518
+    },
+    "8-10": {
+     "items": 47,
+     "top1": 0.574,
+     "top5": 0.809
+    },
+    "11-15": {
+     "items": 52,
+     "top1": 0.538,
+     "top5": 0.808
+    }
+   }
+  }
+ },
+ "syn_dev_role0": {
+  "items": 300,
+  "top1": 0.377,
+  "top5": 0.667,
+  "top10": 0.773,
+  "median_rank": 2.0,
+  "shuffled_top1": 0.03,
+  "shuffled_top5": 0.1,
+  "by_frames": {
+   "5-7": {
+    "items": 33,
+    "top1": 0.303,
+    "top5": 0.545
+   },
+   "8-10": {
+    "items": 73,
+    "top1": 0.301,
+    "top5": 0.562
+   },
+   "11-15": {
+    "items": 194,
+    "top1": 0.418,
+    "top5": 0.727
+   }
+  }
+ },
+ "syn_dev_sources": [
+  "librosa-brahms",
+  "librosa-fishin",
+  "librosa-vibeace",
+  "nov27-programme",
+  "wangjaesan-02-seashore",
+  "wjs-01-happy-country",
+  "wjs-04-merry-laughter",
+  "wjs-07-wellside",
+  "wjs-10-return-voyage",
+  "wjs-13-cuckoos"
+ ]
+}

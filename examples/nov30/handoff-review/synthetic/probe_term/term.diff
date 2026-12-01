@@ -1,0 +1,128 @@
+--- a/lib_dec/hq_lr_dec.c
++++ b/lib_dec/hq_lr_dec.c
+@@ -9,6 +9,7 @@
+ #include "prot.h"
+ #include "stl.h"
+ #include "basop_util.h"
++#include "hq_probe_hooks.h"   /* HQ_PROBE */
+ 
+ /*--------------------------------------------------------------------------*
+  * Local functions
+@@ -32,7 +33,7 @@
+  * HQ low rate decoding routine
+  *-------------------------------------------------------------------*/
+ 
+-void hq_lr_dec(
++void hq_lr_dec_ref(   /* HQ_PROBE: reference body renamed; hq_lr_dec() wrapper at end of file */
+     Decoder_State *st,            /* i/o: decoder state structure         */
+     float yout[],         /* o  : transform-domain output coefs.  */
+     const short inner_frame,    /* i  : inner frame length              */
+@@ -110,6 +111,7 @@
+         *is_transient = (short)get_next_indice( st, 1 );
+         num_bits--;
+     }
++    probe_hq_header( st, hqswb_clas, *is_transient ); /* HQ_PROBE */
+ 
+ 
+     /* Configure decoder for different bandwidths, bit rates, etc. */
+@@ -148,6 +150,7 @@
+ 
+     /* Spectral energy calculation/quantization */
+     ebits = band_energy_dequant( st, band_energy, bands, L_qint, eref_fx, *is_transient );
++    probe_hq_env( st, band_energy, bands, ebits ); /* HQ_PROBE */
+ 
+     /* simple check: band_energy is too large, Abnormal Situation of bit errors */
+     for( k=0; k<bands; k++ )
+@@ -771,6 +774,8 @@
+         bit_budget     = 0;
+     }
+ 
++    probe_hq_alloc( st, bit_budget, bands, band_start, band_end, band_width, p2a_flags, flag_spt,
++                    org_band_start, org_band_width, Rk_fx ); /* HQ_PROBE */
+     tcq_core_LR_dec( st, inp_vector, bit_budget, bands, band_start, band_width, Rk_fx, npulses, k_sort,
+                      p2a_flags, p2a_bands, last_bitalloc_max_band, inner_frame, adjustFlag, is_transient );
+ 
+@@ -780,6 +785,7 @@
+         Rk[k] = WORD322FL_SCALE( Rk_fx[k], SWB_BWE_LR_QRk - 1);
+     }
+ 
++    probe_hq_pulses( inp_vector, inner_frame, npulses, k_sort, bands ); /* HQ_PROBE */
+     /* Denormalize the coded MDCT spectrum */
+     mdct_spectrum_denorm( inp_vector, y2, band_start, band_end, band_width, band_energy, npulses, bands, ld_slope, pd_thresh );
+ 
+@@ -1290,3 +1296,18 @@
+ 
+     return;
+ }
++
++
++/* HQ_PROBE: wrapper with the reference signature (lib_com/prot.h); see hq_probe_hooks.h */
++void hq_lr_dec(
++    Decoder_State *st,            /* i/o: decoder state structure         */
++    float yout[],         /* o  : transform-domain output coefs.  */
++    const short inner_frame,    /* i  : inner frame length              */
++    short num_bits,       /* i  : number of available bits        */
++    short *is_transient   /* o  : transient flag                  */
++)
++{
++    probe_hq_enter( st, inner_frame, num_bits );
++    hq_lr_dec_ref( st, yout, inner_frame, num_bits, is_transient );
++    probe_hq_exit( st, *is_transient );
++}
+--- a/lib_dec/tcq_core_dec.c
++++ b/lib_dec/tcq_core_dec.c
+@@ -10,6 +10,7 @@
+ #include "prot.h"
+ #include "basop_util.h"
+ #include "basop_proto_func.h"
++#include "hq_probe_hooks.h"   /* HQ_PROBE */
+ 
+ /*---------------------------------------------------------------------*
+  * tcq_core_LR_enc()
+@@ -140,6 +141,7 @@
+     srt_vec_ind_fx( Rk_fx, Rk_sort_fx, k_sort, BANDS);
+ 
+     /*read the bits*/
++    probe_tcq_start( st, bit_budget ); /* HQ_PROBE */
+     nb_bytes = bit_budget >> 3;
+     k = bit_budget - (nb_bytes << 3);
+     for( i = 0; i < nb_bytes; i++ )
+@@ -279,6 +281,7 @@
+                 }
+ 
+                 npulses[k_sort[k]] = pulsesnum;
++                probe_tcq_band( k_sort[k], pbs ); /* HQ_PROBE */
+ 
+                 if( Rk_fx[k_sort[k]] > 0 && surplus_fx < 0 )
+                 {
+@@ -355,6 +358,7 @@
+                         }
+                     }
+                     npulses[k_sort[k]] = pulsesnum;
++                    probe_tcq_band( k_sort[k], pbs ); /* HQ_PROBE */
+                 }
+             }
+         }
+@@ -385,6 +389,7 @@
+             }
+ 
+             npulses[k_sort[k]] = pulsesnum;
++            probe_tcq_band( k_sort[k], pbs ); /* HQ_PROBE */
+ 
+             /* surplus distribution */
+             if ( surplus_fx > 0 && nzbands > 0 )
+@@ -395,11 +400,14 @@
+         }
+     }
+     /* Load TCQ path from bitstream */
++    probe_tcq_raw( inp_vector, pbs ); /* HQ_PROBE */
+     LoadTCQdata( pardec, dpath, lsbtcq_bits);
+ 
+     TCQLSBdec( dpath, mbuffer, 2*lsbtcq_bits );
+ 
++    probe_tcq_term( pardec ); /* HQ_PROBE_TERM */
+     ar_decoder_done( pardec );
++    probe_tcq_end( pbs ); /* HQ_PROBE */
+ 
+     /* Restore TCQ */
+     if( !flag_wbnb )

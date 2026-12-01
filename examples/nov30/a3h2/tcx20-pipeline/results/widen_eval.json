@@ -1,0 +1,794 @@
+{
+ "split": "eval",
+ "k": 25,
+ "rule": "exploratory post hoc; frozen selection/accept rule applied to the wider pool",
+ "cases": 23,
+ "truth_in_wide_beam": {
+  "k": 11,
+  "n": 23,
+  "rate": 0.4783,
+  "ci95": [
+   0.2682,
+   0.6941
+  ]
+ },
+ "accept": {
+  "k": 6,
+  "n": 23,
+  "rate": 0.2609,
+  "ci95": [
+   0.1023,
+   0.4841
+  ]
+ },
+ "correct": {
+  "k": 6,
+  "n": 23,
+  "rate": 0.2609,
+  "ci95": [
+   0.1023,
+   0.4841
+  ]
+ },
+ "exact_j5_j8": {
+  "k": 6,
+  "n": 23,
+  "rate": 0.2609,
+  "ci95": [
+   0.1023,
+   0.4841
+  ]
+ },
+ "false_accept": {
+  "k": 0,
+  "n": 23,
+  "rate": 0.0,
+  "ci95": [
+   0.0,
+   0.1482
+  ],
+  "upper95_one_sided": 0.1221
+ },
+ "still_empty": 16,
+ "rows": [
+  {
+   "src": "nov27-programme",
+   "g": 9,
+   "truth": [
+    196,
+    213,
+    251,
+    2,
+    193
+   ],
+   "n_tcx": 10,
+   "n_gate": 10,
+   "truth_in_beam": true,
+   "truth_beam_rank": 1,
+   "nonempty_prefixes": 1,
+   "sel": {
+    "status": "ok",
+    "n_classes": 1,
+    "n_cands": 1,
+    "n_tied": 1,
+    "X": 0.7834536738179352,
+    "S": 0.7821076787286191,
+    "z": 6.701969299668416,
+    "agree": true,
+    "X2": null,
+    "correct": true,
+    "v58": [
+     [
+      196,
+      213,
+      251,
+      2
+     ]
+    ],
+    "j9": [
+     193
+    ],
+    "j9_unresolved_bits": 0,
+    "j9_unresolved_mask": 0,
+    "v58_unique": true,
+    "class_size": 1,
+    "sel_prefixes": [
+     [
+      196,
+      213,
+      251
+     ]
+    ],
+    "truth_in_pool": true,
+    "truth_rank_X": 1,
+    "truth_rank_S": 1
+   },
+   "decision": "accept",
+   "seconds": 27.5
+  },
+  {
+   "src": "nov27-programme",
+   "g": 21,
+   "truth": [
+    150,
+    74,
+    70,
+    75,
+    199
+   ],
+   "n_tcx": 9,
+   "n_gate": 5,
+   "truth_in_beam": false,
+   "truth_beam_rank": null,
+   "nonempty_prefixes": 0,
+   "sel": {
+    "status": "empty",
+    "n_classes": 0
+   },
+   "decision": "abstain",
+   "seconds": 53.2
+  },
+  {
+   "src": "nov27-programme",
+   "g": 22,
+   "truth": [
+    192,
+    234,
+    75,
+    79,
+    4
+   ],
+   "n_tcx": 5,
+   "n_gate": 5,
+   "truth_in_beam": false,
+   "truth_beam_rank": null,
+   "nonempty_prefixes": 0,
+   "sel": {
+    "status": "empty",
+    "n_classes": 0
+   },
+   "decision": "abstain",
+   "seconds": 79.2
+  },
+  {
+   "src": "nov27-programme",
+   "g": 23,
+   "truth": [
+    162,
+    172,
+    81,
+    213,
+    208
+   ],
+   "n_tcx": 4,
+   "n_gate": 2,
+   "truth_in_beam": false,
+   "truth_beam_rank": null,
+   "nonempty_prefixes": 0,
+   "sel": {
+    "status": "empty",
+    "n_classes": 0
+   },
+   "decision": "abstain",
+   "seconds": 102.3
+  },
+  {
+   "src": "librosa-vibeace",
+   "g": 1,
+   "truth": [
+    181,
+    56,
+    50,
+    118,
+    24
+   ],
+   "n_tcx": 15,
+   "n_gate": 15,
+   "truth_in_beam": true,
+   "truth_beam_rank": 1,
+   "nonempty_prefixes": 0,
+   "sel": {
+    "status": "empty",
+    "n_classes": 0
+   },
+   "decision": "abstain",
+   "seconds": 132.8
+  },
+  {
+   "src": "librosa-vibeace",
+   "g": 18,
+   "truth": [
+    245,
+    13,
+    188,
+    37,
+    36
+   ],
+   "n_tcx": 9,
+   "n_gate": 9,
+   "truth_in_beam": false,
+   "truth_beam_rank": null,
+   "nonempty_prefixes": 0,
+   "sel": {
+    "status": "empty",
+    "n_classes": 0
+   },
+   "decision": "abstain",
+   "seconds": 158.7
+  },
+  {
+   "src": "librosa-vibeace",
+   "g": 22,
+   "truth": [
+    192,
+    98,
+    168,
+    87,
+    58
+   ],
+   "n_tcx": 6,
+   "n_gate": 6,
+   "truth_in_beam": false,
+   "truth_beam_rank": null,
+   "nonempty_prefixes": 0,
+   "sel": {
+    "status": "empty",
+    "n_classes": 0
+   },
+   "decision": "abstain",
+   "seconds": 187.7
+  },
+  {
+   "src": "librosa-vibeace",
+   "g": 35,
+   "truth": [
+    27,
+    57,
+    226,
+    252,
+    198
+   ],
+   "n_tcx": 12,
+   "n_gate": 12,
+   "truth_in_beam": true,
+   "truth_beam_rank": 1,
+   "nonempty_prefixes": 0,
+   "sel": {
+    "status": "empty",
+    "n_classes": 0
+   },
+   "decision": "abstain",
+   "seconds": 217.1
+  },
+  {
+   "src": "librosa-vibeace",
+   "g": 41,
+   "truth": [
+    245,
+    47,
+    8,
+    113,
+    251
+   ],
+   "n_tcx": 11,
+   "n_gate": 11,
+   "truth_in_beam": false,
+   "truth_beam_rank": null,
+   "nonempty_prefixes": 0,
+   "sel": {
+    "status": "empty",
+    "n_classes": 0
+   },
+   "decision": "abstain",
+   "seconds": 244.0
+  },
+  {
+   "src": "librosa-vibeace",
+   "g": 43,
+   "truth": [
+    10,
+    186,
+    217,
+    197,
+    36
+   ],
+   "n_tcx": 15,
+   "n_gate": 15,
+   "truth_in_beam": true,
+   "truth_beam_rank": 1,
+   "nonempty_prefixes": 0,
+   "sel": {
+    "status": "empty",
+    "n_classes": 0
+   },
+   "decision": "abstain",
+   "seconds": 273.3
+  },
+  {
+   "src": "librosa-brahms",
+   "g": 8,
+   "truth": [
+    54,
+    25,
+    231,
+    85,
+    134
+   ],
+   "n_tcx": 7,
+   "n_gate": 7,
+   "truth_in_beam": true,
+   "truth_beam_rank": 5,
+   "nonempty_prefixes": 1,
+   "sel": {
+    "status": "ok",
+    "n_classes": 2,
+    "n_cands": 2,
+    "n_tied": 2,
+    "X": 0.8274118273956126,
+    "S": 0.7838565599940063,
+    "z": 4.589203531708351,
+    "agree": true,
+    "X2": null,
+    "correct": true,
+    "v58": [
+     [
+      54,
+      25,
+      231,
+      85
+     ]
+    ],
+    "j9": [
+     134,
+     136
+    ],
+    "j9_unresolved_bits": 3,
+    "j9_unresolved_mask": 14,
+    "v58_unique": true,
+    "class_size": 2,
+    "sel_prefixes": [
+     [
+      54,
+      25,
+      231
+     ]
+    ],
+    "truth_in_pool": true,
+    "truth_rank_X": 1,
+    "truth_rank_S": 1
+   },
+   "decision": "accept",
+   "seconds": 298.0
+  },
+  {
+   "src": "librosa-brahms",
+   "g": 9,
+   "truth": [
+    66,
+    199,
+    64,
+    217,
+    181
+   ],
+   "n_tcx": 6,
+   "n_gate": 5,
+   "truth_in_beam": false,
+   "truth_beam_rank": null,
+   "nonempty_prefixes": 0,
+   "sel": {
+    "status": "empty",
+    "n_classes": 0
+   },
+   "decision": "abstain",
+   "seconds": 322.1
+  },
+  {
+   "src": "librosa-brahms",
+   "g": 20,
+   "truth": [
+    226,
+    47,
+    74,
+    88,
+    162
+   ],
+   "n_tcx": 15,
+   "n_gate": 12,
+   "truth_in_beam": false,
+   "truth_beam_rank": null,
+   "nonempty_prefixes": 0,
+   "sel": {
+    "status": "empty",
+    "n_classes": 0
+   },
+   "decision": "abstain",
+   "seconds": 352.7
+  },
+  {
+   "src": "librosa-brahms",
+   "g": 25,
+   "truth": [
+    127,
+    14,
+    169,
+    7,
+    16
+   ],
+   "n_tcx": 15,
+   "n_gate": 10,
+   "truth_in_beam": true,
+   "truth_beam_rank": 1,
+   "nonempty_prefixes": 1,
+   "sel": {
+    "status": "ok",
+    "n_classes": 1,
+    "n_cands": 1,
+    "n_tied": 1,
+    "X": 0.8042849682835963,
+    "S": 0.7027224546614708,
+    "z": 9.406870434386727,
+    "agree": true,
+    "X2": null,
+    "correct": true,
+    "v58": [
+     [
+      127,
+      14,
+      169,
+      7
+     ]
+    ],
+    "j9": [
+     16
+    ],
+    "j9_unresolved_bits": 0,
+    "j9_unresolved_mask": 0,
+    "v58_unique": true,
+    "class_size": 1,
+    "sel_prefixes": [
+     [
+      127,
+      14,
+      169
+     ]
+    ],
+    "truth_in_pool": true,
+    "truth_rank_X": 1,
+    "truth_rank_S": 1
+   },
+   "decision": "accept",
+   "seconds": 382.9
+  },
+  {
+   "src": "librosa-brahms",
+   "g": 30,
+   "truth": [
+    49,
+    143,
+    110,
+    9,
+    43
+   ],
+   "n_tcx": 14,
+   "n_gate": 11,
+   "truth_in_beam": true,
+   "truth_beam_rank": 17,
+   "nonempty_prefixes": 1,
+   "sel": {
+    "status": "ok",
+    "n_classes": 1,
+    "n_cands": 1,
+    "n_tied": 1,
+    "X": 0.7831939655412187,
+    "S": 0.7079112314470399,
+    "z": 8.275215950826656,
+    "agree": true,
+    "X2": null,
+    "correct": true,
+    "v58": [
+     [
+      49,
+      143,
+      110,
+      9
+     ]
+    ],
+    "j9": [
+     43
+    ],
+    "j9_unresolved_bits": 0,
+    "j9_unresolved_mask": 0,
+    "v58_unique": true,
+    "class_size": 1,
+    "sel_prefixes": [
+     [
+      49,
+      143,
+      110
+     ]
+    ],
+    "truth_in_pool": true,
+    "truth_rank_X": 1,
+    "truth_rank_S": 1
+   },
+   "decision": "accept",
+   "seconds": 411.8
+  },
+  {
+   "src": "librosa-fishin",
+   "g": 10,
+   "truth": [
+    7,
+    157,
+    173,
+    89,
+    134
+   ],
+   "n_tcx": 5,
+   "n_gate": 3,
+   "truth_in_beam": false,
+   "truth_beam_rank": null,
+   "nonempty_prefixes": 0,
+   "sel": {
+    "status": "empty",
+    "n_classes": 0
+   },
+   "decision": "abstain",
+   "seconds": 436.0
+  },
+  {
+   "src": "librosa-fishin",
+   "g": 11,
+   "truth": [
+    63,
+    205,
+    184,
+    230,
+    197
+   ],
+   "n_tcx": 12,
+   "n_gate": 8,
+   "truth_in_beam": true,
+   "truth_beam_rank": 9,
+   "nonempty_prefixes": 1,
+   "sel": {
+    "status": "ok",
+    "n_classes": 1,
+    "n_cands": 1,
+    "n_tied": 1,
+    "X": 0.8696453355596073,
+    "S": 0.8528816489277093,
+    "z": 6.3203024493175075,
+    "agree": true,
+    "X2": null,
+    "correct": true,
+    "v58": [
+     [
+      63,
+      205,
+      184,
+      230
+     ]
+    ],
+    "j9": [
+     197
+    ],
+    "j9_unresolved_bits": 0,
+    "j9_unresolved_mask": 0,
+    "v58_unique": true,
+    "class_size": 1,
+    "sel_prefixes": [
+     [
+      63,
+      205,
+      184
+     ]
+    ],
+    "truth_in_pool": true,
+    "truth_rank_X": 1,
+    "truth_rank_S": 1
+   },
+   "decision": "accept",
+   "seconds": 463.8
+  },
+  {
+   "src": "librosa-fishin",
+   "g": 20,
+   "truth": [
+    166,
+    35,
+    34,
+    98,
+    65
+   ],
+   "n_tcx": 9,
+   "n_gate": 6,
+   "truth_in_beam": false,
+   "truth_beam_rank": null,
+   "nonempty_prefixes": 0,
+   "sel": {
+    "status": "empty",
+    "n_classes": 0
+   },
+   "decision": "abstain",
+   "seconds": 491.9
+  },
+  {
+   "src": "librosa-fishin",
+   "g": 44,
+   "truth": [
+    184,
+    214,
+    135,
+    82,
+    66
+   ],
+   "n_tcx": 8,
+   "n_gate": 8,
+   "truth_in_beam": true,
+   "truth_beam_rank": 1,
+   "nonempty_prefixes": 1,
+   "sel": {
+    "status": "ok",
+    "n_classes": 2,
+    "n_cands": 2,
+    "n_tied": 1,
+    "X": 0.8449115679071841,
+    "S": 0.7694989020003599,
+    "z": 2.513282652812091,
+    "agree": false,
+    "X2": 0.8446445692035869,
+    "correct": true,
+    "v58": [
+     [
+      184,
+      214,
+      135,
+      82
+     ]
+    ],
+    "j9": [
+     66
+    ],
+    "j9_unresolved_bits": 0,
+    "j9_unresolved_mask": 0,
+    "v58_unique": true,
+    "class_size": 1,
+    "sel_prefixes": [
+     [
+      184,
+      214,
+      135
+     ]
+    ],
+    "truth_in_pool": true,
+    "truth_rank_X": 1,
+    "truth_rank_S": 1
+   },
+   "decision": "abstain",
+   "seconds": 516.6
+  },
+  {
+   "src": "librosa-fishin",
+   "g": 54,
+   "truth": [
+    233,
+    160,
+    142,
+    17,
+    63
+   ],
+   "n_tcx": 8,
+   "n_gate": 7,
+   "truth_in_beam": true,
+   "truth_beam_rank": 2,
+   "nonempty_prefixes": 0,
+   "sel": {
+    "status": "empty",
+    "n_classes": 0
+   },
+   "decision": "abstain",
+   "seconds": 541.4
+  },
+  {
+   "src": "librosa-fishin",
+   "g": 55,
+   "truth": [
+    177,
+    111,
+    16,
+    124,
+    152
+   ],
+   "n_tcx": 11,
+   "n_gate": 7,
+   "truth_in_beam": true,
+   "truth_beam_rank": 1,
+   "nonempty_prefixes": 1,
+   "sel": {
+    "status": "ok",
+    "n_classes": 1,
+    "n_cands": 1,
+    "n_tied": 1,
+    "X": 0.8109073613387525,
+    "S": 0.7261614412064776,
+    "z": 5.887699420687301,
+    "agree": true,
+    "X2": null,
+    "correct": true,
+    "v58": [
+     [
+      177,
+      111,
+      16,
+      124
+     ]
+    ],
+    "j9": [
+     152
+    ],
+    "j9_unresolved_bits": 0,
+    "j9_unresolved_mask": 0,
+    "v58_unique": true,
+    "class_size": 1,
+    "sel_prefixes": [
+     [
+      177,
+      111,
+      16
+     ]
+    ],
+    "truth_in_pool": true,
+    "truth_rank_X": 1,
+    "truth_rank_S": 1
+   },
+   "decision": "accept",
+   "seconds": 567.3
+  },
+  {
+   "src": "librosa-fishin",
+   "g": 64,
+   "truth": [
+    22,
+    213,
+    109,
+    29,
+    184
+   ],
+   "n_tcx": 11,
+   "n_gate": 5,
+   "truth_in_beam": false,
+   "truth_beam_rank": null,
+   "nonempty_prefixes": 0,
+   "sel": {
+    "status": "empty",
+    "n_classes": 0
+   },
+   "decision": "abstain",
+   "seconds": 594.1
+  },
+  {
+   "src": "librosa-fishin",
+   "g": 65,
+   "truth": [
+    238,
+    95,
+    5,
+    68,
+    236
+   ],
+   "n_tcx": 5,
+   "n_gate": 4,
+   "truth_in_beam": false,
+   "truth_beam_rank": null,
+   "nonempty_prefixes": 0,
+   "sel": {
+    "status": "empty",
+    "n_classes": 0
+   },
+   "decision": "abstain",
+   "seconds": 616.7
+  }
+ ],
+ "seconds": 616.7
+}

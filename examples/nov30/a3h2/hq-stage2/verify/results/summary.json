@@ -1,0 +1,390 @@
+{
+ "evaluation_baseline_control": {
+  "ids": [
+   83,
+   106,
+   80,
+   22,
+   63,
+   103,
+   109,
+   74,
+   15,
+   57,
+   97,
+   75,
+   12,
+   59
+  ],
+  "base_rank": [
+   null,
+   5,
+   null,
+   6,
+   32,
+   null,
+   12,
+   9,
+   11,
+   201,
+   null,
+   74,
+   17,
+   4
+  ],
+  "d2_rank_study": [
+   null,
+   1,
+   3,
+   1,
+   1,
+   null,
+   1,
+   1,
+   1,
+   1,
+   null,
+   1,
+   1,
+   1
+  ],
+  "survival_N": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32,
+   64,
+   128,
+   256
+  ],
+  "base_survival": [
+   0,
+   0,
+   1,
+   3,
+   6,
+   8,
+   8,
+   9,
+   10
+  ],
+  "d2_survival_study": [
+   10,
+   10,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11
+  ],
+  "rank56_S176_reproduced": 14,
+  "n": 14
+ },
+ "new_roles": {
+  "ids": [
+   94,
+   36,
+   56,
+   100,
+   28,
+   62
+  ],
+  "sources": [
+   "eval/librosa-brahms",
+   "eval/nov27-programme",
+   "eval/wangjaesan-02-seashore",
+   "eval/librosa-brahms",
+   "eval/nov27-programme",
+   "eval/wangjaesan-02-seashore"
+  ],
+  "n_lr": [
+   15,
+   5,
+   6,
+   15,
+   15,
+   5
+  ],
+  "tie_seed_offset": 104729,
+  "selection_seed": 9091,
+  "d2_rank": [
+   null,
+   1,
+   null,
+   null,
+   2,
+   null
+  ],
+  "base_rank": [
+   null,
+   13,
+   null,
+   null,
+   202,
+   null
+  ],
+  "rank56_S176": [
+   8890,
+   133,
+   1183,
+   28811,
+   6,
+   2347
+  ],
+  "rank56_maxS200": [
+   null,
+   1,
+   36,
+   null,
+   4,
+   59
+  ],
+  "d2_survival": [
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "base_survival": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   2
+  ],
+  "handed_on": 2,
+  "handed_on_cp95": [
+   0.043271868292741676,
+   0.7772219044964879
+  ],
+  "n": 6,
+  "outcomes": {
+   "all_floor": {
+    "main": {
+     "exact": 0,
+     "wrong_accept": 0,
+     "abstain": 6
+    },
+    "removed": {
+     "exact": 0,
+     "wrong_accept": 0,
+     "abstain": 2
+    }
+   },
+   "all_nofloor": {
+    "main": {
+     "exact": 0,
+     "wrong_accept": 1,
+     "abstain": 5
+    },
+    "removed": {
+     "exact": 0,
+     "wrong_accept": 0,
+     "abstain": 2
+    }
+   },
+   "top100_floor": {
+    "main": {
+     "exact": 0,
+     "wrong_accept": 0,
+     "abstain": 6
+    },
+    "removed": {
+     "exact": 0,
+     "wrong_accept": 0,
+     "abstain": 2
+    }
+   },
+   "top100_nofloor": {
+    "main": {
+     "exact": 0,
+     "wrong_accept": 2,
+     "abstain": 4
+    },
+    "removed": {
+     "exact": 0,
+     "wrong_accept": 0,
+     "abstain": 2
+    }
+   }
+  },
+  "n_classes": [
+   17,
+   125713,
+   86482,
+   7,
+   32,
+   100989
+  ],
+  "selected_prev": [
+   0.7193,
+   0.8283,
+   0.8152,
+   0.6825,
+   0.7298,
+   0.8056
+  ],
+  "truth_prev_rank": [
+   null,
+   1,
+   null,
+   null,
+   1,
+   null
+  ],
+  "truth_self_rank": [
+   null,
+   62026,
+   null,
+   null,
+   9,
+   null
+  ],
+  "removed_selected_self_rank_all": [
+   null,
+   86618,
+   null,
+   null,
+   6,
+   null
+  ],
+  "removed_n_classes": [
+   null,
+   117775,
+   null,
+   null,
+   30,
+   null
+  ],
+  "class_member_dev_max": 0.0,
+  "stage4_seconds_range": [
+   5.8,
+   9.3
+  ],
+  "seconds_total": 966.0
+ },
+ "pooled_evaluation_handon": {
+  "k": 13,
+  "n": 20,
+  "cp95": [
+   0.40781146546717184,
+   0.8460907952154588
+  ],
+  "librosa_brahms": {
+   "ids": [
+    83,
+    103,
+    97,
+    94,
+    100
+   ],
+   "handed_on": 0
+  },
+  "non_brahms": {
+   "k": 13,
+   "n": 15
+  }
+ },
+ "pooled_evaluation_outcomes": {
+  "all_floor": {
+   "exact": 1,
+   "wrong_accept": 0,
+   "abstain": 19,
+   "n": 20,
+   "wrong_cp95_upper": 0.13910834066826516
+  },
+  "all_nofloor": {
+   "exact": 4,
+   "wrong_accept": 1,
+   "abstain": 15,
+   "n": 20,
+   "wrong_cp95_upper": 0.24873276277202777
+  }
+ },
+ "validate_slice": {
+  "s224_n": 24750,
+  "s224_nonzero": 24750,
+  "s224_maxabs": 0.0,
+  "s224_mismatch_1e6": 0,
+  "s200_n": 8250,
+  "s200_maxabs": 0.0,
+  "s176_n": 8250,
+  "s176_maxabs": 0.0,
+  "gate_wrongpref_n": 21480,
+  "gate_wrongpref_mismatch": 0,
+  "gate_wrongpref_pass": 3843,
+  "pulses_wrongpref_n": 21480,
+  "pulses_wrongpref_mismatch": 0,
+  "gate_truthpref_n": 21480,
+  "gate_truthpref_mismatch": 0,
+  "truth_tuple_pass": 179,
+  "truth_tuple_n": 179,
+  "frames_scored": 165,
+  "frames_lr": 179,
+  "late_tcq_start_frames": 0,
+  "ids": [
+   83,
+   106,
+   80,
+   22,
+   63,
+   103,
+   109,
+   74,
+   15,
+   57,
+   97,
+   75,
+   12,
+   59,
+   94,
+   36,
+   56,
+   100,
+   28,
+   62
+  ],
+  "seed": 4711,
+  "all_exact": true,
+  "seconds": 12.4
+ },
+ "data_access_audit": {
+  "logs": [
+   {
+    "log": "strace_rerun.log",
+    "syscall_lines": 3012,
+    "sealed_or_capture_hits": 0,
+    "contrib_paths": [
+     "/home/user/kcbs-drm/contrib/kcbsdrm/scripts",
+     "/home/user/kcbs-drm/contrib/kcbsdrm/scripts/__pycache__/pair_analyze.cpython-313.pyc",
+     "/home/user/kcbs-drm/contrib/kcbsdrm/scripts/pair_analyze.py"
+    ]
+   },
+   {
+    "log": "strace_validate.log",
+    "syscall_lines": 2331,
+    "sealed_or_capture_hits": 0,
+    "contrib_paths": [
+     "/home/user/kcbs-drm/contrib/kcbsdrm/scripts",
+     "/home/user/kcbs-drm/contrib/kcbsdrm/scripts/__pycache__/pair_analyze.cpython-313.pyc",
+     "/home/user/kcbs-drm/contrib/kcbsdrm/scripts/pair_analyze.py"
+    ]
+   }
+  ],
+  "hits": [],
+  "note": "strace -f --seccomp-bpf -e trace=%file over the verifier runs (rerun base/new, validate_slice); contrib paths touched are code only (contrib/kcbsdrm/scripts, imported by work/handoff-check/role0-labelled/common.py via a3hlib)"
+ }
+}
