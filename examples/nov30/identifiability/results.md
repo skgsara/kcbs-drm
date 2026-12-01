@@ -1,6 +1,6 @@
 # A2 results · identifiability of the hidden mask bytes (oracle ladder)
 
-**No evidence type singled out all 27 hidden bytes of a group: 0 of 22 four-role groups, at every oracle level and for every score.** The registered outcome is **retire**: the per-group bit-exact milestone is not attainable from codec redundancy with these evidence types, byte by byte. This is conditional on the key sweep (C) staying null, which it is so far. The registered analysis itself came out undetermined because of float16 storage. The outcome comes from an unregistered but exact float32 resolution step, checked by re-decoding (see [Decision](#decision)).
+**No evidence type singled out all 27 hidden bytes of a group: 0 of 22 four-role groups, at every oracle level and for every score.** The registered outcome is **retire**: the per-group bit-exact milestone is not attainable from codec redundancy with these evidence types, byte by byte. This was conditional on the key sweep (C) staying null; C closed with a null on 2026-12-01. The registered analysis itself came out undetermined because of float16 storage. The outcome comes from an unregistered but exact float32 resolution step, checked by re-decoding (see [Decision](#decision)).
 
 - **Single bytes are often identifiable.** The oracle levels differ in what else is known:
 
@@ -162,7 +162,7 @@ The outcome does not hinge on choosing one score. Two post hoc checks, not part 
 | Keep: all-27 > 50% and L2 all-11 > 30% | 0.000 and 0.000 | no |
 | Controls: null, planted, sanity | pass, pass, pass | |
 
-**Outcome: retire.** The per-group bit-exact milestone is retired as "not attainable from codec redundancy with these evidence types". This is conditional on the key sweep (C) staying null. It is null so far, with the seed scan paused at 5 of 18 generators ([key-sweep results](../key-sweep/results.md)).
+**Outcome: retire.** The per-group bit-exact milestone is retired as "not attainable from codec redundancy with these evidence types". This was conditional on the key sweep (C) staying null. C closed with a null on 2026-12-01, when its seed scan over 18 library generators finished without a match and was reviewed ([key-sweep results](../key-sweep/results.md)). The outcome stands.
 
 ## A1 × A2: sensitive and unidentifiable bytes
 

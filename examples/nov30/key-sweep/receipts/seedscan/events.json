@@ -1,0 +1,73 @@
+{
+ "min_bytes": 5,
+ "generators": {
+  "dotnet_random": {
+   "lines_ge5": 22,
+   "events_ge5": 11,
+   "events_ge6": 0
+  },
+  "drand48_mrand": {
+   "lines_ge5": 12,
+   "events_ge5": 12,
+   "events_ge6": 0
+  },
+  "glibc_rand_r": {
+   "lines_ge5": 0,
+   "events_ge5": 0,
+   "events_ge6": 0
+  },
+  "glibc_random": {
+   "lines_ge5": 18,
+   "events_ge5": 18,
+   "events_ge6": 1
+  },
+  "java_random": {
+   "lines_ge5": 16,
+   "events_ge5": 16,
+   "events_ge6": 0
+  },
+  "minstd16807": {
+   "lines_ge5": 0,
+   "events_ge5": 0,
+   "events_ge6": 0
+  },
+  "minstd48271": {
+   "lines_ge5": 18,
+   "events_ge5": 1,
+   "events_ge6": 0
+  },
+  "mt19937_genrand": {
+   "lines_ge5": 27,
+   "events_ge5": 27,
+   "events_ge6": 0
+  },
+  "mt19937_python": {
+   "lines_ge5": 23,
+   "events_ge5": 23,
+   "events_ge6": 0
+  },
+  "mt19937_seedseq": {
+   "lines_ge5": 28,
+   "events_ge5": 28,
+   "events_ge6": 0
+  },
+  "splitmix64": {
+   "lines_ge5": 28,
+   "events_ge5": 28,
+   "events_ge6": 0
+  },
+  "xorshift128": {
+   "lines_ge5": 19,
+   "events_ge5": 19,
+   "events_ge6": 0
+  },
+  "xoshiro256ss": {
+   "lines_ge5": 26,
+   "events_ge5": 26,
+   "events_ge6": 0
+  }
+ },
+ "logs": 13,
+ "events_ge5": 209,
+ "events_ge6": 1
+}

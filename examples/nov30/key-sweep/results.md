@@ -1,23 +1,30 @@
 # C results · weak-construction key sweep
 
-**No hit so far.** No enumerated construction reproduces the revealed keystream bytes `ks[0..15]`.
-- **Scale.** About 5.0 × 10^12 (construction, key, encoding, extraction) tuples were checked across four cipher and generator families: 4,995,886,734,089 as enumerated, or 4,979,877,048,009 with the exhaustive family's overlapping key sets removed. Stage 0 and the unfinished seed scan are not counted.
+**No hit.** No enumerated construction reproduces the revealed keystream bytes `ks[0..15]`.
+- **Scale.**
+  - About 5.0 × 10^12 (construction, key, encoding, extraction) tuples were checked across four cipher and generator families: 4,995,886,734,089 as enumerated, or 4,979,877,048,009 with the exhaustive family's overlapping key sets removed.
+  - The 2^32 seed scan over 18 library generators compared a further 5.24 × 10^13 (generator, seed, extraction, stride, offset) windows as enumerated, each against nine real targets. About half of them repeat because of equivalent seeds, leaving roughly 2.7 × 10^13 distinct.
+  - Stage 0 is not counted.
 - **Known-answer tests.** Every primitive passed its known-answer tests.
   - Most of these use published vectors.
   - Some check only against the installed library: java.util.Random, CPython and NumPy seeding, libstdc++ distributions and `std::seed_seq`.
   - The MT GF(2) solver and the LCG lattice solver rest on planted controls.
   - The Delphi generator is checked against its documented constants, because no published output sequence exists.
-- **Planted controls.** Every reviewed family found keys planted by its own construction at the real counters. The reviewers' independently built plants were also found. The seed scan finds one planted key per finished generator.
-- **Review.** Each of the four families was reviewed adversarially by an independent reviewer, who re-ran parts with their own plants. All four reviews conclude that the null stands within the stated coverage, with two qualifications:
+- **Planted controls.** Every reviewed family found keys planted by its own construction, at the real counters where the construction uses them. The reviewers' independently built plants were also found. The seed scan found its planted key for 18 of 18 generators.
+- **Review.** Each of the five families was reviewed adversarially by an independent reviewer, who re-ran parts with their own plants. All five reviews conclude that the null stands within the stated coverage, with these qualifications:
   - For the exhaustive family, AES-128 and the reverse role were reviewed first. SM4 was reviewed separately after it finished, and its null stands (see the exhaustive section).
   - For the stateful family, the null stands with one negative-control exception, described below.
-  - Stage 0 and the seed scan have not been reviewed.
+  - For the seed scan, stride 3 and the Python `randrange` stream fall short of the registered offsets, and decoy targets replace the counter-derangement negative, which does not apply (see the seed-scan section).
+  - Stage 0 has not been reviewed.
 
-**One long scan is unfinished and is reported as partial:** the 2^32 seed scan over 18 library generators. 5 generators are complete, none matching. The scan stopped at about 09:00 UTC, when the session's container was reclaimed, and resumes from the next generator (see [Seed scan](#seed-scan-232-seeds--18-generators)). The SM4 half of the exhaustive family finished at 08:42 UTC with no match.
+**Timeline.**
+- The SM4 half of the exhaustive family finished at 08:42 UTC on 2026-11-30, with no match.
+- The seed scan was interrupted twice when the session's container went away: at about 09:00 UTC on 2026-11-30 and at 01:54 UTC on 2026-12-01.
+- Each time it resumed from the first unfinished generator, which restarted from seed 0. It finished at 04:38 UTC on 2026-12-01.
 
 The run followed [protocol.md](protocol.md). Stage 0 ran before the protocol was committed, so it is exploratory.
 
-**What this means for the roadmap:** C is null so far, so the A2 decision rules apply. For planning, the project treats the keystream as a sound cipher whose 27 hidden bytes per group cannot be derived from the counter or the trailer.
+**What this means for the roadmap:** C is closed with a null, so the A2 decision rules apply. For planning, the project treats the keystream as a sound cipher whose 27 hidden bytes per group cannot be derived from the counter or the trailer.
 
 ## Summary by family
 
@@ -40,7 +47,7 @@ The run followed [protocol.md](protocol.md). Stage 0 ran before the protocol was
 | stateful | MT19937 and MT19937-64 continuous streams (GF(2) solve), 48-bit LCG state recovery, time seeds wider than 32 bits | 3.7 × 10^11 | 16, all pass (several against the installed library only) | all found; reviewer's own plants found | one flag in 11 LCG derangements (see below) | null stands | **null** |
 | exhaustive, AES-128 | All 2^32 keys in 9 key encodings, 8 counter plaintext forms, both directions, 3 output conventions; counter-derived keys with a fixed plaintext | 1.855 × 10^12 (1.846 × 10^12 distinct) | 571 + 570 vectors | all found | clean (the forward negative is weak; the reverse role carries it) | null stands | **null** |
 | exhaustive, SM4 | As AES, but with 2 output conventions (no whole-block reversal), 9 key encodings | 1.237 × 10^12 (1.231 × 10^12 distinct) | 579 + 578 vectors, GB/T 32907 included | 36/36 planted plaintexts in the full runs; 9/9 control windows; 9/9 reviewer plants | clean (forward negative weak, as for AES) | null stands | **null** |
-| seed scan | All 2^32 seeds of 18 library PRNGs (17 registered, plus `std::seed_seq` seeding added before the run), up to 8 extraction rules by output width, plain/complemented/bit-reversed keys and two trailer fragments. Offsets 0..64 at stride 1 and 0..38 at stride 3 (0..34 for word streams); the Python `randrange` stream reaches about 0..26 at stride 1 and is not reached at stride 3 | 5 of 18 generators done | 0 mismatches for all 18 generators: libc, CPython, NumPy, libstdc++, published values; Delphi against documented constants | found for all 5 finished generators | | none | *paused, 13 to go* |
+| seed scan | All 2^32 seeds of 18 library PRNGs (17 registered, plus `std::seed_seq` seeding added before the run), up to 8 extraction rules by output width, plain/complemented/bit-reversed keys and two trailer fragments. Offsets 0..64 at stride 1, and 0..38 at stride 3 (0..34 for 80-byte word streams); the Python `randrange` stream reaches 0..n−16 at stride 1 and, for about 22% of seeds, 0..n−46 at stride 3 | 5.24 × 10^13 windows as enumerated (about 2.7 × 10^13 distinct), each against 9 targets | 0 mismatches for all 18 generators: libc, CPython, NumPy, libstdc++, published values; Delphi against documented constants | 18/18 found; reviewer's 18 in-coverage plants found, 0 of 5 outside | n/a (counters unused); 12 decoy targets: no full match, real targets' candidate counts inside the decoy range | null stands | **null** |
 
 The tuple counts add unlike units:
 - Dictionary hypotheses are scored on all 865 groups with near-miss statistics.
@@ -189,7 +196,16 @@ The receipts are in [receipts/exhaustive/](receipts/exhaustive/).
 
 ## Seed scan (2^32 seeds × 18 generators)
 
-The code is `seedscan.c` and `run_seedscan.py`, with KATs in `selftest.py`.
+The code is `seedscan.c` and `run_seedscan.py`, with KATs in `selftest.py`. The receipts are in [receipts/seedscan/](receipts/seedscan/):
+- one result file per generator (`GEN.json`), with the hit logs (`GEN.txt.gz`) of the 13 generators run after the first resume;
+- `summary.json`, from `run_seedscan.py summary`;
+- the resume checks (`resume_check.json`, `resume_check_2.json`), the decoy negative (`decoy_negative.json`), the distinct-event counts (`events.json`, from `seedscan_events.py`) and the review records (`review_phase1.json`, `review_phase2.json`, `review.json`).
+
+**Result: null.**
+- All 18 generators ran the whole seed range: exit 0 and a `done GEN 0..4294967296` line.
+- All 18 found their planted key at the planted seed, extraction and offset. For the five carried runs, the full-run test of that time matched seed and extraction only; the offset was checked in the windows of both resume checks.
+- No real target is reproduced. The longest real-target match is 6 bytes, in one line (`glibc_random`); all 16 are needed.
+- `summary.json` reads verdict `null`, complete, and controls all pass.
 
 **Generators.**
 - MSVC, ANSI C, Borland, Delphi
@@ -197,7 +213,7 @@ The code is `seedscan.c` and `run_seedscan.py`, with KATs in `selftest.py`.
 - glibc `rand_r` and `random`, `mrand48`
 - MINSTD 16807 and 48271
 - splitmix64, xoshiro256**
-- java.util.Random, .NET Random
+- java.util.Random (int seeds, sign-extended as `new Random(int)` does), .NET Random
 - MT19937 (`init_genrand`, CPython seeding) and `std::mt19937` with `std::seed_seq`
 
 The protocol registered 17 generators; `std::mt19937` with `std::seed_seq` was added before the scan started.
@@ -209,16 +225,117 @@ The protocol registered 17 generators; `std::mt19937` with `std::seed_seq` was a
 - xoshiro256** and xorshift128 are checked against Python cores, which were themselves confirmed on published vectors: state [1, 2, 3, 4] for xoshiro256**, and Marsaglia's default state for xor128.
 - Delphi is checked against its documented constants.
 
-**Finished: `msvc_rand`, `ansi_rand`, `borland_rand`, `delphi_random` and `xorshift32`.**
-- All five found their planted key at the planted seed, extraction and offset.
-- None reproduces a real target. The longest real-target match is 4 bytes, and 5 for Delphi and xorshift32; all 16 are needed. Matches of 5 bytes are expected by chance at this scale (about 2^32 seeds × up to 8 extractions × about 100 offsets × 9 targets, each matching 5 given bytes with probability 2^-40).
-- Each plant is found many times. This is expected for a 2^32-modulus LCG that outputs state bits 16..30:
+**What was compared.** Each seed gives 84 outputs per generator. Extraction rules turn them into byte streams by output width:
+- every generator: low byte, byte 1 and top byte of each output (84 bytes each), and the low 16 bits of outputs 0..39, little-endian (80 bytes);
+- 31-, 32- and 64-bit generators, also: byte 2 (84 bytes), and outputs 0..19 as little- and big-endian 32-bit words (80 bytes each). For splitmix64 and xoshiro256** the `le32`/`be32` streams are outputs 0..9 as 64-bit words, and the top byte is bits 56..63;
+- 32-bit generators, also: Python's `randrange(256)` rule (`getrandbits(9)`, rejected at 256 or above), which keeps n ~ Bin(84, 1/2) bytes per seed.
+
+Each stream is searched at offsets 0..64 at stride 1 and, at stride 3, as far as the stream allows: 0..38 for 84-byte streams, 0..34 for 80-byte streams, 0..n−46 for `randrange`.
+
+That is 412 windows per seed for the 15-bit generators and 716 for the others, or 51,436,528,336,896 fixed-length (generator, seed, extraction, stride, offset) windows as enumerated. The `randrange` streams add about 9.5 × 10^11 more: 27.0 stride-1 and 0.70 stride-3 windows per seed on average. The total is about 5.24 × 10^13 windows as enumerated. Each is compared with all nine real targets in all 16 bytes.
+
+About half of these windows repeat, leaving roughly 2.7 × 10^13 distinct (the review's estimate). Three things cause the repeats:
+- **Reduced seed spaces.** Some generators use fewer than 2^32 distinct seeds:
+  - glibc `rand_r` depends only on the seed modulo 2^27;
+  - MSVC, ANSI C and Borland on the seed modulo 2^31;
+  - .NET on the absolute value of the int32 seed (2^31 values);
+  - MINSTD on the seed modulo 2^31−1.
+- **Shift equivalence.** Where the state is the seed (the 2^32 LCGs, xorshift32, `rand_r`, MINSTD), a window at a later offset is the offset-0 window of another seed.
+- **Low-bit periodicity.** Some low-bit streams depend only on part of the seed:
+  - Delphi's and `mrand48`'s low byte, byte 1 and low 16 bits, on the seed modulo 2^8 or 2^16;
+  - the 15-bit LCGs' and Java's low byte, on the seed modulo 2^24.
+
+A chance 16-byte match anywhere in the scan has probability at most about 10^-24.
+
+**Per generator.** In all, the generators took 19.6 hours with 3 threads. The five marked * ran before the first interruption. Their hit logs were not kept, and their rows are carried unchanged from the earlier `summary.json`.
+
+| Generator | Minutes | Plant (seed, extraction, offset) | Plant found | Real-target candidates | Longest real match |
+|---|---:|---|---|---:|---:|
+| `msvc_rand` * | 64 | 4100226354, `low8`, 8 | yes | 1,874 | 4 |
+| `ansi_rand` * | 67 | 2750106597, `top8/s3`, 2 | yes | 1,412 | 4 |
+| `borland_rand` * | 69 | 3386977269, `low8/s3`, 2 | yes | 2,188 | 4 |
+| `delphi_random` * | 107 | 2025076425, `le32/s3`, 0 | yes | 3,044 | 5 |
+| `xorshift32` * | 72 | 1065190238, `low8/s3`, 1 | yes | 6,409 | 5 |
+| `xorshift128` | 44 | 2180340536, `low8/s3`, 1 | yes | 6,879 | 5 |
+| `glibc_rand_r` | 41 | 2400479885, `top8`, 4 | yes | 5,888 | 4 |
+| `minstd16807` | 42 | 3367390373, `be32`, 12 | yes | 9,834 | 4 |
+| `minstd48271` | 41 | 3932986570, `top8`, 41 | yes | 6,902 | 5 |
+| `drand48_mrand` | 45 | 645794472, `le32`, 35 | yes | 4,016 | 5 |
+| `splitmix64` | 33 | 545188879, `be32/s3`, 0 | yes | 6,461 | 5 |
+| `xoshiro256ss` | 35 | 3340516402, `top8/s3`, 2 | yes | 6,386 | 5 |
+| `java_random` | 46 | 1062372548, `low8/s3`, 1 | yes | 5,671 | 5 |
+| `dotnet_random` | 54 | 1245400811, `top8`, 1 | yes | 6,680 | 5 |
+| `glibc_random` | 69 | 3582884299, `low8`, 40 | yes | 6,470 | 6 |
+| `mt19937_genrand` | 67 | 3113903375, `py_randrange`, 0 | yes | 6,643 | 5 |
+| `mt19937_python` | 119 | 1014626113, `low8`, 26 | yes | 6,764 | 5 |
+| `mt19937_seedseq` | 162 | 3784886501, `low8/s3`, 1 | yes | 6,664 | 5 |
+
+**Match lengths.**
+- Real-target lines in the 13 kept logs: 85,021 at 4 bytes, 236 at 5 bytes, 1 at 6 bytes.
+- Lines are clumped, not independent events. A chance match in an LCG or xorshift stream reappears at shift-equivalent seeds and other offsets. The low-byte streams of the 15-bit LCGs repeat every 2^24 seeds, so one occurrence becomes 65 × 256 lines.
+- If every window were independent, chance would give these lines:
+  - per 15-bit generator, about 2,900 of 4 or more bytes and 10 of 5 or more;
+  - per wider generator, about 6,400–6,700 and 25–26;
+  - over all 18, about 1.65 lines of 6 bytes.
+
+  Because lines clump, the observed counts scatter around these: 0 to 28 lines of 5 or more bytes per kept log. Grouped into distinct events (same target, same 16 stream bytes; [events.json](receipts/seedscan/events.json)), the kept logs hold 209 events of 5 or more bytes against about 221 expected, and 1 of 6 or more against about 0.87 (expected values conditional on the observed 4-byte events), which is chance.
+- `glibc_rand_r` and `minstd16807` have no 5-byte line, because their lines are a few distinct events repeated many times.
+  - `rand_r`'s output depends only on the seed modulo 2^27, and every state is a seed. Its 5,888 lines are 7 events, and one event can appear at 64 seeds × 39 offsets (byte 1 depends on the seed modulo 2^26).
+  - In MINSTD 16807, multiplying by 2^8 mod 2^31−1 rotates the state. So one event appears in all four byte streams, at 2 seeds and 65 offsets (520 lines). Its 9,834 lines are 116 events.
+  - Having no 5-byte event has probability 0.97 and 0.65 respectively.
+- `mrand48`'s low byte, byte 1 and low 16 bits depend on the seed modulo 2^8 or 2^16. Those streams add no line unless a match occurs, and then a very large clump. Hence its lower count of 4,016 lines.
+- The 6-byte line (`glibc_random`, `le16`, offset 34, seed 162,664,277, the complemented November key) was reproduced from glibc's `random()`: `b01399e93969` matches, and the 7th byte differs.
+
+**Plants.** Several plants are found many times, for structural reasons:
+- In LCGs that output state bits 16..30, the repeats come from the low seed bits:
   - `msvc_rand` (plant: low byte, stride 1) is found 16,640 times. The low output byte depends only on the low 24 seed bits, so 256 seeds match at each of the 65 offsets.
   - `ansi_rand` (plant: top byte, stride 3) is found 78 times. The top output byte depends on 31 seed bits, so 2 seeds match at each of the 39 stride-3 offsets (0..38).
+- In the kept logs: `java_random` 9,984 (256 seeds × 39 offsets); `glibc_rand_r` 2,080 (32 seeds × 65 offsets); `minstd48271` 520; `minstd16807` 34; `dotnet_random` 2 (the seed and its negative); the other eight once.
 
-**Paused.** The scan stopped at about 09:00 UTC, when the session's container was reclaimed, part-way through `xorshift128`. The remaining 13 generators take about 1–2 hours each.
-- `run_seedscan.py run` skips every generator that already has a result file in its output directory. Resuming means rebuilding `seedscan` and the corpus as under [Reproduce](#reproduce), copying [receipts/seedscan/](receipts/seedscan/) into `work/key-sweep/scan-out/`, and re-running the `run` command; `xorshift128` restarts from the beginning.
-- This section will then be updated with the summary from `python run_seedscan.py summary work/key-sweep/scan-out`, and the seed scan reviewed.
+**Negative control (decoys).** The protocol's counter-derangement negative does not apply here, because the scan never reads counters. The decoy control was added during the scan, after the phase-1 review, and is not in the registration.
+
+Instead, `decoy_check.py` scans each generator over a 2^25-seed window twice: once with the nine real targets, and once with 12 decoy targets (SHA-256 of `seedscan-decoy-i`). Real keystream that is not PRNG output should collect prefix candidates like random strings do. Result ([receipts/seedscan/decoy_negative.json](receipts/seedscan/decoy_negative.json)):
+- No decoy reached 16 bytes (0 full matches).
+- Per-target candidate totals: real 69–104 (mean 84); decoys 58–216 (mean 101). All nine real totals lie inside the decoy range. The decoy mean is higher because two decoys each hit a 2^24-periodic Borland low-byte stream once: 130 lines at stride 1 and 78 at stride 3.
+- The real-target lines found in the windows equal the full runs' logs there, line for line, for the 13 generators whose logs were kept.
+
+**Interruptions and resumes.**
+- **First interruption.** The scan stopped at about 09:00 UTC on 2026-11-30, when the session's container was reclaimed, part-way through `xorshift128`. It was resumed in a fresh container the same day, and `xorshift128` restarted from seed 0.
+- **Checks before resuming.** `resume_check.py` confirmed:
+  - the rebuilt corpus has the registered SHA-256, and the targets equal the committed `targets.json`;
+  - `selftest.py` passes;
+  - all 18 plants equal the committed ones, and each is found in a 2^20-seed window ([receipts/seedscan/resume_check.json](receipts/seedscan/resume_check.json)).
+- **Second interruption.** The container restarted at 01:54 UTC on 2026-12-01, part-way through `mt19937_seedseq`. Its partial log was not kept; checked just before the relaunch, it had 4,796 candidate lines and no full match. The work directory survived, `resume_check.py` passed again ([receipts/seedscan/resume_check_2.json](receipts/seedscan/resume_check_2.json)), and `mt19937_seedseq` restarted from seed 0.
+- **Binary.** The binary (SHA-256 `91bf6019…890d`) is byte-identical to a fresh build of the committed `seedscan.c`, which is unchanged since before the scan began. It was built at 13:12 UTC on 2026-11-30, before the resumed runs, and has the same SHA-256 in both resume checks and in the decoy run after the scan.
+- **Disclosure.** The result files of 17 generators do not record the binary's SHA-256, the thread count or the range; the range is in their `done` line. `run_seedscan.py` now records all three, and the result file of `mt19937_seedseq` has them. The five runs from before the first interruption were built in the earlier container, and their binary is not recorded.
+
+**Deviations from the registration and other limits (from review).**
+- **Offsets.** The registration says offsets 0..64 at stride 1 and 3. Because the streams are 84 or 80 bytes, stride 3 reaches only 0..38 (0..34 for word streams). The `randrange` stream reaches 0..n−16 at stride 1, about 0..12 to 0..40 depending on the seed. At stride 3 it is reached for only about 22% of seeds, at 0..n−46.
+  - So offset 44, a key drawn after the 44 audio-mask bytes, is not covered at stride 3 or in the `randrange` stream.
+  - No other family covers 32-bit-seeded `randrange` keys at offset 44 either.
+- **Idioms outside the streams:**
+  - byte draws at stride 2: CPython `int(random()*256)`, and Python 2's `randrange`, `randint` and `choice`;
+  - `getrandbits(128).to_bytes(16, 'big')`, which reverses the word order;
+  - 32-bit halves of the 64-bit generators' outputs, for example Rust `rand`'s `next_u32`.
+
+  These are listed under Not covered.
+- **Java seeds.** Seeds given as positive longs in [2^31, 2^32) are not in this scan, which sign-extends int seeds. The stateful family's 48-bit LCG state recovery covers java.util.Random for any seed, so this is not a gap in the overall null.
+- **Minor (no effect on these runs):**
+  - The .NET seeding relies on signed overflow, which GCC 13 wraps as C# does.
+  - `selftest.py` covers few seeds and no seed of 2^31 or above. The review checked 63 seeds, including the edges, against the libraries.
+  - Targets beyond 12 would be dropped silently. The runs pass 10.
+  - The built-in plants never reach the coverage edges or the `byte1`/`byte2` rules. The reviewer's own plants did.
+
+**Review.** An independent reviewer checked the seed scan in two phases: the code and coverage while it ran, and the receipts and this text after all 18 generators finished ([review_phase1.json](receipts/seedscan/review_phase1.json), [review_phase2.json](receipts/seedscan/review_phase2.json), [review.json](receipts/seedscan/review.json)).
+- **Generators and binary.** All 18 generators were reimplemented from library sources and specifications, and compared with glibc, CPython, NumPy, libstdc++ and the JVM over 63 seeds, including the edges: 0 mismatches. The binary is byte-identical to the committed source.
+- **Plants.** The reviewer's own 18 plants inside the stated coverage were all found, and none of 5 outside it.
+- **Logs and summary.** Every real-target line in the 13 kept hit logs (85,258) was re-derived with the reviewer's own generators, and re-scanned windows reproduce the logs exactly. `summary.json` was recomputed independently and agrees.
+- **Statistics and decoys.** Grouped into distinct events, the 5- and 6-byte matches are at chance. The decoy negative is clean.
+- **Verdict.** The null stands within the stated coverage. Its limits are disclosed above:
+  - the stride-3 and Python `randrange` offsets fall short of the registration;
+  - several byte-draw idioms are outside the streams;
+  - the 5.24 × 10^13 windows are an enumerated count, and about half repeat;
+  - the five earliest runs have no hit logs.
 
 ## Null statement
 
@@ -230,6 +347,8 @@ The protocol registered 17 generators; `std::mt19937` with `std::seed_seq` was a
 > - exhaustive, SM4: 1,236,950,581,248 enumerated, 1,230,546,706,816 distinct.
 >
 > With the exhaustive family's key-set overlaps removed, N is 4,979,877,048,009.
+>
+> The seed scan is counted separately, because its unit differs. None of its 51,436,528,336,896 fixed-length (generator, seed, extraction, stride, offset) windows as enumerated, nor about 9.5 × 10^11 windows of the Python `randrange` streams (about 5.24 × 10^13 in all, roughly 2.7 × 10^13 distinct), matches any of its nine real targets in all 16 bytes.
 
 Stage 0 (exploratory) and the 204 reverse-role hypotheses are statistical tests, not counted in N; none flagged.
 
@@ -251,9 +370,9 @@ Stage 0 (exploratory) and the 204 reverse-role hypotheses are statistical tests,
   - NumPy `RandomState` legacy seeding with wide seeds;
   - Java `nextLong` at byte alignments other than 0 and 4;
   - generators other than those listed;
-  - per-group variable stream consumption.
-
-Until the scan is resumed and finishes, this is also not covered: 13 of the 18 seed-scan generators.
+  - per-group variable stream consumption;
+  - in the seed scan's generators: byte draws at stride 2 (CPython `int(random()*256)`; Python 2 `randrange`, `randint` and `choice`), `getrandbits(128).to_bytes(16, 'big')`, and 32-bit halves of the 64-bit generators' outputs (for example Rust `rand`'s `next_u32`);
+  - seed-scan keys at stride-3 offsets past 38 (past 34 in word streams), or in the `randrange` stream past its per-seed length. Offset 44, a key drawn after the 44 audio-mask bytes, is among them.
 
 ## Reproduce
 
@@ -280,9 +399,21 @@ python examples/nov30/key-sweep/selftest.py work/key-sweep/seedscan
 ```
 
 ```bash
+python examples/nov30/key-sweep/resume_check.py work/key-sweep/resume_check.json --threads 4
+```
+
+```bash
 python examples/nov30/key-sweep/run_seedscan.py run work/key-sweep/scan-out --threads 3
 ```
 
 ```bash
 python examples/nov30/key-sweep/run_seedscan.py summary work/key-sweep/scan-out
+```
+
+```bash
+python examples/nov30/key-sweep/decoy_check.py work/key-sweep/decoy_negative.json --threads 4 --logs work/key-sweep/scan-out
+```
+
+```bash
+python examples/nov30/key-sweep/seedscan_events.py work/key-sweep/events.json
 ```

@@ -3,7 +3,7 @@
 **Raw IQ already gives the service, the text and exact audio for role 0. The blocker is the 27 keystream bytes per 1.2 s group that the text never reveals.**
 
 The first week's three registered studies answer the questions the roadmap hinged on:
-- **No keystream shortcut found.** The key sweep (C) found no weak or trivially keyed construction behind the revealed keystream bytes, within its enumerated families. One scan, over library random-number generators, is paused at 5 of 18 generators. The project therefore treats the hidden bytes as not derivable from the counter.
+- **No keystream shortcut found.** The key sweep (C) found no weak or trivially keyed construction behind the revealed keystream bytes, within its enumerated families, and its 2^32 seed scan over 18 library random-number generators found none either. C is closed. The project therefore treats the hidden bytes as not derivable from the counter.
 - **In music, wrong hidden bytes cost more than missing ones.** The byte-sensitivity map (A1) shows that in music frames almost every masked byte must be exact, and that nothing short of exact bytes gets the stream below 25% equivalent frame erasure. Speech is more forgiving: filled late bytes beat concealment, and exact early bytes alone recover most intelligibility.
 - **Whole groups cannot be singled out byte by byte (A2).** No evidence type put all 27 hidden bytes of a group at rank 1, in any of 22 groups, even with every other byte of the stream known. Single bytes often can be:
   - TCX20's first four bytes, when the role's other bytes are known, and mostly from the prefix alone;
@@ -25,24 +25,27 @@ This page replaces the plan in the session notes. Where the work stopped, and ho
 | Text tail → `ks[0..15]` | Works when the text cooperates | Live, under the strict gates: about 30% of complete groups. Long archives with full carousel repeats: about 80%. Predicting the five role-1 bytes the text reveals (key bytes 11–15, benchmark T1), params scores 0.29–0.65 top-1 on real sets and 0.20–0.23 on `0x5x` mode groups |
 | Role-0 audio (15 of 60 frames) | Exact wherever `ks[0..15]` is known | |
 | The 27 hidden bytes (`ks[16..42]`) | **The blocker** | Params, the best frozen method: 0.22 top-1 per byte on the syn-dev hidden bytes (non-oracle, development set). In A2's oracle mode: 0.31 at L1 and 0.26 at L2. No group fully resolved |
-| The keystream itself | No weak construction found so far | [Key sweep](../examples/nov30/key-sweep/results.md): about 5.0 × 10^12 tuples tested in four reviewed families, all null; the seed scan is paused at 5 of 18 generators |
+| The keystream itself | No weak construction found (C closed) | [Key sweep](../examples/nov30/key-sweep/results.md): about 5.0 × 10^12 tuples in four families and 5.24 × 10^13 seed-scan windows (as enumerated) over 18 library generators, all null and all reviewed |
 
 ## Week-1 decision gates
 
 ### C · Is the keystream a weak construction?
 
-**No hit so far.**
+**No hit. C is closed.**
 - 3GPP ciphers, 42 block-cipher configurations, hashes, HMAC and RC4 were tried under dictionary and counter-derived keys.
 - So were AES-128 and SM4 under every 32-bit key in nine encodings, MT19937 and 48-bit LCG streams, and time seeds wider than 32 bits.
 - None reproduces `ks[0..15]` on the 865 exact-label March keys.
-- Each of these four families passed known-answer tests, found planted keys and was reviewed independently.
+- The seed scan tried every 32-bit seed of 18 library generators under up to 8 byte-extraction rules, at offsets 0..64 at stride 1 (less at stride 3 and in the Python `randrange` stream). The generators include MSVC, glibc, MINSTD, java.util.Random, .NET, MT19937 with three seedings, xorshift, splitmix64 and xoshiro256**. None reproduces any of its nine real targets.
+- Each of these five families passed known-answer tests, found planted keys and was reviewed independently.
 - The stateful family's counter-derangement negative control flagged once. The review read this as a chance extreme, and the report discloses it.
 
-The SM4 half of the 32-bit-key search finished after the first write-up, with no match, and its independent review says the null stands. One scan is unfinished: the 2^32 seed scan over 18 library generators. 5 generators are done, none matching. It stopped when the session's container was reclaimed, and can be resumed from where it stopped. It will be added to the report and reviewed before C closes.
+The SM4 half of the 32-bit-key search finished after the first write-up, with no match, and its independent review says the null stands.
+
+The seed scan was interrupted twice by container restarts and resumed each time. It finished at 04:38 UTC on 2026-12-01, with no match, and its independent review says the null stands. Its stride-3 and Python `randrange` coverage is shorter than registered, which the report discloses with the other gaps.
 
 As registered, the screening corpus includes keys from the benchmark TEST captures and from the transfer split (the March dumps). The sweep reads keys, counters and text, never audio. A hit would have ended those sets' use as held-out data for mask methods. With no hit, their status is unchanged, and no mask method has read them.
 
-**Decision.** Treat the keystream as sound unless the seed scan, once finished, hits. The routes to the hidden bytes are:
+**Decision.** Treat the keystream as sound. The routes to the hidden bytes are:
 - codec redundancy (A2, A3);
 - external reference audio (D), for which the November 27 FM/CD masks are the precedent;
 - outside this project's scope, a key from an authorised receiver.
@@ -167,4 +170,4 @@ The next measurement:
 
 The KiwiSDR, Dream and DecDRM integrations in [roadmap.md](roadmap.md) follow.
 
-**C · Closed unless the seed scan hits.** The 2^32 seed scan has 13 generators left, at about 1–2 hours each. It will be resumed in a background session and reviewed when it finishes. A hit would void A2's decision and skip straight to E. Otherwise the key side stops here.
+**C · Closed.** The 2^32 seed scan finished with no match and was reviewed, so A2's decision stands and the key side stops here. Optional follow-ups from the seed-scan review are listed in the [session handoff](iq-only-handoff-2026-11-30.md).

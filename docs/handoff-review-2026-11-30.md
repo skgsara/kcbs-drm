@@ -192,7 +192,7 @@ Revised after round 2. Step 1 is prepared: the questions are written but not yet
    - Coverage multiplies everything above, and both pipelines need role 0 as their reference.
    - Run the exact TCX20 and HQ gates over every text-key set as a cheap audit before any key enters a dataset.
 7. **C, then the handoff's Track B.**
-   - Finish the paused seed scan first.
+   - *Done 2026-12-01:* the seed scan finished with no match and was reviewed, so C is closed ([key-sweep results](../examples/nov30/key-sweep/results.md)).
    - Turn the ad-hoc aux96 public-key check from the key sweep into a receipted script.
    - Build a dataset of full 43-byte keys only after a pipeline has a measured false-accept rate. Each key is an unverified label until then.
    - Then test what C could not: relations between `ks[16..42]` and `ks[0..15]` over many labels, second-counter-block constructions, and whether aux96 depends on the full mask.

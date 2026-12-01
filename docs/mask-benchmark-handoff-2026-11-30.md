@@ -61,7 +61,8 @@ every set below.
   - *Note added later on November 30.* The registered C key sweep
     ([protocol](../examples/nov30/key-sweep/protocol.md)) read keys, counters and text, never audio, from the
     transfer split's March dumps and from the TEST captures. A hit would have ended their use as held-out sets.
-    There was no hit, and no mask method has read them.
+    There was no hit in any family, including the seed scan that finished on 2026-12-01, and no mask method
+    has read them.
 - **Opened sets.** s28-new, pro-M-A/B and pro-E-A/B have been scored, so their truth has been opened. Use them
   for development, not as held-out tests.
 - **New held-out data.** It needs a new prospective recording, labelled and sealed by the registered procedure

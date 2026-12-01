@@ -69,7 +69,9 @@
    "planted_found": true,
    "real_prefix_candidates": 1874,
    "longest_real_match": 4,
-   "full_real_matches": []
+   "full_real_matches": [],
+   "ran_full_range": true,
+   "hit_log": "not kept; row carried from the earlier summary.json"
   },
   {
    "generator": "ansi_rand",
@@ -84,7 +86,9 @@
    "planted_found": true,
    "real_prefix_candidates": 1412,
    "longest_real_match": 4,
-   "full_real_matches": []
+   "full_real_matches": [],
+   "ran_full_range": true,
+   "hit_log": "not kept; row carried from the earlier summary.json"
   },
   {
    "generator": "borland_rand",
@@ -99,7 +103,9 @@
    "planted_found": true,
    "real_prefix_candidates": 2188,
    "longest_real_match": 4,
-   "full_real_matches": []
+   "full_real_matches": [],
+   "ran_full_range": true,
+   "hit_log": "not kept; row carried from the earlier summary.json"
   },
   {
    "generator": "delphi_random",
@@ -114,7 +120,9 @@
    "planted_found": true,
    "real_prefix_candidates": 3044,
    "longest_real_match": 5,
-   "full_real_matches": []
+   "full_real_matches": [],
+   "ran_full_range": true,
+   "hit_log": "not kept; row carried from the earlier summary.json"
   },
   {
    "generator": "xorshift32",
@@ -129,61 +137,221 @@
    "planted_found": true,
    "real_prefix_candidates": 6409,
    "longest_real_match": 5,
-   "full_real_matches": []
+   "full_real_matches": [],
+   "ran_full_range": true,
+   "hit_log": "not kept; row carried from the earlier summary.json"
   },
   {
    "generator": "xorshift128",
-   "status": "not run"
+   "returncode": 0,
+   "ran_full_range": true,
+   "seconds": 2625.5,
+   "planted": {
+    "seed": 2180340536,
+    "extraction": "low8/s3",
+    "offset": 1,
+    "hex": "6827a24288c62d3f9330cc3e84035d07"
+   },
+   "planted_found": true,
+   "real_prefix_candidates": 6879,
+   "longest_real_match": 5,
+   "full_real_matches": []
   },
   {
    "generator": "glibc_rand_r",
-   "status": "not run"
+   "returncode": 0,
+   "ran_full_range": true,
+   "seconds": 2435.7,
+   "planted": {
+    "seed": 2400479885,
+    "extraction": "top8",
+    "offset": 4,
+    "hex": "0148f712b8bd6b457c3caf35813d77c7"
+   },
+   "planted_found": true,
+   "real_prefix_candidates": 5888,
+   "longest_real_match": 4,
+   "full_real_matches": []
   },
   {
    "generator": "minstd16807",
-   "status": "not run"
+   "returncode": 0,
+   "ran_full_range": true,
+   "seconds": 2526.0,
+   "planted": {
+    "seed": 3367390373,
+    "extraction": "be32",
+    "offset": 12,
+    "hex": "6837cea827e0ad0c0f8103485efe73eb"
+   },
+   "planted_found": true,
+   "real_prefix_candidates": 9834,
+   "longest_real_match": 4,
+   "full_real_matches": []
   },
   {
    "generator": "minstd48271",
-   "status": "not run"
+   "returncode": 0,
+   "ran_full_range": true,
+   "seconds": 2456.4,
+   "planted": {
+    "seed": 3932986570,
+    "extraction": "top8",
+    "offset": 41,
+    "hex": "0c4f19396f6ca1c68369ff8aca9d24ac"
+   },
+   "planted_found": true,
+   "real_prefix_candidates": 6902,
+   "longest_real_match": 5,
+   "full_real_matches": []
   },
   {
    "generator": "drand48_mrand",
-   "status": "not run"
+   "returncode": 0,
+   "ran_full_range": true,
+   "seconds": 2706.3,
+   "planted": {
+    "seed": 645794472,
+    "extraction": "le32",
+    "offset": 35,
+    "hex": "de507163cf588a07f79f7816361f2ba9"
+   },
+   "planted_found": true,
+   "real_prefix_candidates": 4016,
+   "longest_real_match": 5,
+   "full_real_matches": []
   },
   {
    "generator": "splitmix64",
-   "status": "not run"
+   "returncode": 0,
+   "ran_full_range": true,
+   "seconds": 1968.4,
+   "planted": {
+    "seed": 545188879,
+    "extraction": "be32/s3",
+    "offset": 0,
+    "hex": "1ec3323681e8eba36018c6e7e5789f4a"
+   },
+   "planted_found": true,
+   "real_prefix_candidates": 6461,
+   "longest_real_match": 5,
+   "full_real_matches": []
   },
   {
    "generator": "xoshiro256ss",
-   "status": "not run"
+   "returncode": 0,
+   "ran_full_range": true,
+   "seconds": 2076.8,
+   "planted": {
+    "seed": 3340516402,
+    "extraction": "top8/s3",
+    "offset": 2,
+    "hex": "ba87671e81a75d46932497eed2a42a97"
+   },
+   "planted_found": true,
+   "real_prefix_candidates": 6386,
+   "longest_real_match": 5,
+   "full_real_matches": []
   },
   {
    "generator": "java_random",
-   "status": "not run"
+   "returncode": 0,
+   "ran_full_range": true,
+   "seconds": 2738.9,
+   "planted": {
+    "seed": 1062372548,
+    "extraction": "low8/s3",
+    "offset": 1,
+    "hex": "7e6ad9ef21275e0cd2664b16ebd39332"
+   },
+   "planted_found": true,
+   "real_prefix_candidates": 5671,
+   "longest_real_match": 5,
+   "full_real_matches": []
   },
   {
    "generator": "dotnet_random",
-   "status": "not run"
+   "returncode": 0,
+   "ran_full_range": true,
+   "seconds": 3235.6,
+   "planted": {
+    "seed": 1245400811,
+    "extraction": "top8",
+    "offset": 1,
+    "hex": "20fc69aabb7492015547a7d9bb3bc2ba"
+   },
+   "planted_found": true,
+   "real_prefix_candidates": 6680,
+   "longest_real_match": 5,
+   "full_real_matches": []
   },
   {
    "generator": "glibc_random",
-   "status": "not run"
+   "returncode": 0,
+   "ran_full_range": true,
+   "seconds": 4110.6,
+   "planted": {
+    "seed": 3582884299,
+    "extraction": "low8",
+    "offset": 40,
+    "hex": "067f6cc89bda4fbacef8b9b33485c70a"
+   },
+   "planted_found": true,
+   "real_prefix_candidates": 6470,
+   "longest_real_match": 6,
+   "full_real_matches": []
   },
   {
    "generator": "mt19937_genrand",
-   "status": "not run"
+   "returncode": 0,
+   "ran_full_range": true,
+   "seconds": 4040.2,
+   "planted": {
+    "seed": 3113903375,
+    "extraction": "py_randrange",
+    "offset": 0,
+    "hex": "c744570be7e1508726518b900df82106"
+   },
+   "planted_found": true,
+   "real_prefix_candidates": 6643,
+   "longest_real_match": 5,
+   "full_real_matches": []
   },
   {
    "generator": "mt19937_python",
-   "status": "not run"
+   "returncode": 0,
+   "ran_full_range": true,
+   "seconds": 7143.4,
+   "planted": {
+    "seed": 1014626113,
+    "extraction": "low8",
+    "offset": 26,
+    "hex": "afd3a0f3449a83bf93734c1992508537"
+   },
+   "planted_found": true,
+   "real_prefix_candidates": 6764,
+   "longest_real_match": 5,
+   "full_real_matches": []
   },
   {
    "generator": "mt19937_seedseq",
-   "status": "not run"
+   "returncode": 0,
+   "ran_full_range": true,
+   "seconds": 9745.8,
+   "planted": {
+    "seed": 3784886501,
+    "extraction": "low8/s3",
+    "offset": 1,
+    "hex": "433a609a2a073d7e6e9f63449e220cc8"
+   },
+   "planted_found": true,
+   "real_prefix_candidates": 6664,
+   "longest_real_match": 5,
+   "full_real_matches": []
   }
  ],
+ "generators_run": 18,
+ "complete": true,
  "verdict": "null",
  "controls_all_pass": true
 }
