@@ -9,8 +9,10 @@ Registered run (protocol.md section 5; refuses unless the study is frozen and co
   * before any decoding, the construction checks (fill_lib.check_construction) and the leak-test positive control
     must pass on the source; otherwise nothing is decoded, results/registered/<source>.FAILED.json is written and
     the driver exits nonzero;
-  * writes results/registered/<source>.json per source and never overwrites one.  Sources can be run in separate
-    invocations; summarize_fill.py requires all nine with the same manifest and protocol hashes.
+  * writes results/registered/<source>.json per source (atomically) and never overwrites one.  A crash or container
+    restart loses at most the sources in progress: rerunning the same command decodes only the sources without a
+    file (every source is deterministic).  Each invocation appends start and end lines to
+    results/registered/run_log.jsonl.  summarize_fill.py requires all nine with the same manifest and protocol hashes.
 
 Code checks (before the freeze; never a registered measurement):
     run_fill.py --codecheck NAME --pool prior --source librivox-ko-hyun-02 --groups 10 [--tmp DIR]
@@ -191,12 +193,21 @@ def main():
     if not 1 <= a.workers <= 2:
         sys.exit('--workers 1 or 2')
     (RESULTS / 'registered').mkdir(parents=True, exist_ok=True)
+    log_path = RESULTS / 'registered' / 'run_log.jsonl'      # append-only: one line per invocation start and end
+
+    def log(event, **kw):
+        with open(log_path, 'a') as fh:
+            fh.write(json.dumps(dict(event=event, utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+                                     pid=os.getpid(), **kw)) + '\n')
+    log('start', sources=names, workers=a.workers, git_head=reg['git_head'], manifest_sha256=reg['manifest_sha256'],
+        protocol_sha256=reg['protocol_sha256'])
     jobs = [(n, reg, a.tmp) for n in names]
     status = {}
     with ProcessPoolExecutor(a.workers) as ex:
         for name, st in ex.map(one_source, jobs):
             status[name] = st
             print(name, st, flush=True)
+    log('end', status=status)
     if any(not (st.startswith('ok') or st == 'exists') for st in status.values()):
         sys.exit('not every source completed: %s' % json.dumps(status))
 

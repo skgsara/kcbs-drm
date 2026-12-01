@@ -1,0 +1,986 @@
+{
+ "label": "EXPLORATORY: spent syn-dev sources only; a handful of role-3 cases; not a registered measurement",
+ "inputs": {
+  "work/phase1/streams/eval/nov27-programme.npz": "932ac6533cecbcafd72e8ee3246fed3a1fe3f5cd8b6227b9e74c816b18f53484",
+  "work/phase1/streams/eval/librosa-vibeace.npz": "728e35f586e51a2ae77d3229854f6dfa30ee580436f8b564cb081e0e171b6476",
+  "work/phase1/streams/eval/librosa-brahms.npz": "e06838c0f9f5f6b15b6cc74db8b98a5475eb2dcb983996cd2aac7907025c93be",
+  "work/phase1/streams/eval/librosa-fishin.npz": "7da4d3521b3e3c35ef91959aaba56657422cb471dc6fd35b1d5a4b731a7f8413",
+  "work/phase1/streams/eval/wangjaesan-02-seashore.npz": "fb2e422cea76e439e5fea79f0954b8acb1cc3bc34d8c81d98830721719d4f12d",
+  "work/phase1/streams/prior/wjs-07-wellside.npz": "7d63330224c0cf34d70d116821e90ad9009a53c54b450ff23d5dcc3a8c840256"
+ },
+ "cases": [
+  {
+   "src": "nov27-programme",
+   "g": 2,
+   "n_gate_true": 9,
+   "hyps": {
+    "T": {
+     "n_gate": 9,
+     "n_hm": 0,
+     "n_sc": 8,
+     "n_self": 8,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.021944444444444444,
+      "per_frame_hm": null,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       0
+      ],
+      [
+       64,
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       144,
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
+    },
+    "W4a": {
+     "n_gate": 9,
+     "n_hm": 0,
+     "n_sc": 8,
+     "n_self": 8,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.04727777777777778,
+      "per_frame_hm": null,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       0
+      ],
+      [
+       9884,
+       0
+      ],
+      [
+       3856,
+       0
+      ],
+      [
+       8246,
+       0
+      ],
+      [
+       1920,
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
+    },
+    "W4b": {
+     "n_gate": 9,
+     "n_hm": 0,
+     "n_sc": 8,
+     "n_self": 8,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.03294444444444444,
+      "per_frame_hm": null,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       321,
+       0
+      ],
+      [
+       713,
+       0
+      ],
+      [
+       0
+      ],
+      [
+       64,
+       0
+      ],
+      [
+       287,
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
+    },
+    "W3": {
+     "n_gate": 9,
+     "n_hm": 0,
+     "n_sc": 8,
+     "n_self": 8,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.03372222222222222,
+      "per_frame_hm": null,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
+    },
+    "W2": {
+     "n_gate": 9,
+     "n_hm": 0,
+     "n_sc": 8,
+     "n_self": 8,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.012611111111111111,
+      "per_frame_hm": null,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
+    },
+    "W0": {
+     "n_gate": 9,
+     "n_hm": 0,
+     "n_sc": 8,
+     "n_self": 8,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.0,
+      "per_frame_hm": null,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
+    }
+   },
+   "mask": [
+    16,
+    54,
+    61,
+    205,
+    84,
+    54,
+    61,
+    64,
+    0,
+    227
+   ],
+   "Tinv_identical_x_all_frames": true,
+   "Tinv_identical_gate": true,
+   "T_truth_passes_gate": true,
+   "pooled": {
+    "n_classes": 0
+   }
+  },
+  {
+   "src": "librosa-fishin",
+   "g": 28,
+   "n_gate_true": 6,
+   "hyps": {
+    "T": {
+     "n_gate": 6,
+     "n_hm": 9,
+     "n_sc": 14,
+     "n_self": 14,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.02025,
+      "per_frame_hm": 0.9833333333333333,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": true,
+     "gate_survivors": 1,
+     "survivor_curves": [
+      [
+       117,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       28,
+       0
+      ],
+      [
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "n_classes": 1,
+     "best_X": 0.8703809523961965,
+     "truth_class_in_pool": true
+    },
+    "W4a": {
+     "n_gate": 6,
+     "n_hm": 9,
+     "n_sc": 14,
+     "n_self": 14,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.021833333333333333,
+      "per_frame_hm": 0.9639444444444445,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
+    },
+    "W4b": {
+     "n_gate": 6,
+     "n_hm": 9,
+     "n_sc": 14,
+     "n_self": 14,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.03191666666666667,
+      "per_frame_hm": 0.9418888888888889,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       74,
+       0
+      ],
+      [
+       47,
+       0
+      ],
+      [
+       18,
+       0
+      ],
+      [
+       273,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
+    },
+    "W3": {
+     "n_gate": 6,
+     "n_hm": 9,
+     "n_sc": 14,
+     "n_self": 14,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.020083333333333335,
+      "per_frame_hm": 0.8881666666666667,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
+    },
+    "W2": {
+     "n_gate": 8,
+     "n_hm": 7,
+     "n_sc": 14,
+     "n_self": 14,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.047625,
+      "per_frame_hm": 0.5609285714285714,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
+    },
+    "W0": {
+     "n_gate": 15,
+     "n_hm": 0,
+     "n_sc": 14,
+     "n_self": 14,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.013233333333333333,
+      "per_frame_hm": null,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       3120,
+       0
+      ],
+      [
+       408,
+       0
+      ],
+      [
+       4008,
+       0
+      ],
+      [
+       1554,
+       0
+      ],
+      [
+       305,
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
+    }
+   },
+   "mask": [
+    206,
+    125,
+    30,
+    111,
+    15,
+    45,
+    203,
+    228,
+    143,
+    14
+   ],
+   "Tinv_identical_x_all_frames": true,
+   "Tinv_identical_gate": true,
+   "T_truth_passes_gate": true,
+   "pooled": {
+    "n_classes": 1,
+    "selected_hyp": [
+     "T"
+    ],
+    "selected_has_truth": true,
+    "agree": true,
+    "X_sel": 0.8703809523961965,
+    "X_best_wrong_hyp": null
+   }
+  },
+  {
+   "src": "wjs-07-wellside",
+   "g": 21,
+   "n_gate_true": 9,
+   "hyps": {
+    "T": {
+     "n_gate": 9,
+     "n_hm": 5,
+     "n_sc": 13,
+     "n_self": 12,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.0038888888888888888,
+      "per_frame_hm": 0.8488,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
+    },
+    "W4a": {
+     "n_gate": 9,
+     "n_hm": 5,
+     "n_sc": 13,
+     "n_self": 12,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.014888888888888889,
+      "per_frame_hm": 0.7516,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       15,
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
+    },
+    "W4b": {
+     "n_gate": 9,
+     "n_hm": 5,
+     "n_sc": 13,
+     "n_self": 12,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.011333333333333334,
+      "per_frame_hm": 0.8077,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
+    },
+    "W3": {
+     "n_gate": 9,
+     "n_hm": 5,
+     "n_sc": 13,
+     "n_self": 12,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.0010555555555555555,
+      "per_frame_hm": 0.4,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
+    },
+    "W2": {
+     "n_gate": 5,
+     "n_hm": 9,
+     "n_sc": 13,
+     "n_self": 12,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.0489,
+      "per_frame_hm": 0.35583333333333333,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
+    },
+    "W0": {
+     "n_gate": 11,
+     "n_hm": 3,
+     "n_sc": 13,
+     "n_self": 12,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.012772727272727272,
+      "per_frame_hm": 0.6618333333333334,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
+    }
+   },
+   "mask": [
+    52,
+    42,
+    245,
+    11,
+    201,
+    7,
+    12,
+    95,
+    35,
+    204
+   ],
+   "Tinv_identical_x_all_frames": true,
+   "Tinv_identical_gate": true,
+   "T_truth_passes_gate": true,
+   "pooled": {
+    "n_classes": 0
+   }
+  },
+  {
+   "src": "librosa-brahms",
+   "g": 11,
+   "n_gate_true": 10,
+   "hyps": {
+    "T": {
+     "n_gate": 10,
+     "n_hm": 1,
+     "n_sc": 9,
+     "n_self": 7,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.03155,
+      "per_frame_hm": 0.998,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
+    },
+    "W4a": {
+     "n_gate": 10,
+     "n_hm": 1,
+     "n_sc": 9,
+     "n_self": 7,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.0572,
+      "per_frame_hm": 0.9855,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
+    },
+    "W4b": {
+     "n_gate": 10,
+     "n_hm": 1,
+     "n_sc": 9,
+     "n_self": 7,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.06315,
+      "per_frame_hm": 0.9725,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       24,
+       0
+      ],
+      [
+       11,
+       0
+      ],
+      [
+       151,
+       0
+      ],
+      [
+       363,
+       0
+      ],
+      [
+       242,
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
+    },
+    "W3": {
+     "n_gate": 10,
+     "n_hm": 1,
+     "n_sc": 9,
+     "n_self": 7,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.0003,
+      "per_frame_hm": 0.9955,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
+    },
+    "W2": {
+     "n_gate": 2,
+     "n_hm": 9,
+     "n_sc": 9,
+     "n_self": 7,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.02475,
+      "per_frame_hm": 0.5274444444444445,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": null
+     },
+     "truth_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       12188,
+       0
+      ],
+      [
+       14592,
+       0
+      ],
+      [
+       0
+      ],
+      [
+       14080,
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
+    },
+    "W0": {
+     "n_gate": 10,
+     "n_hm": 1,
+     "n_sc": 9,
+     "n_self": 7,
+     "random_suffix_gate": {
+      "per_frame_nohm": 0.0,
+      "per_frame_hm": 1.0,
+      "joint_all_frames": 0.0,
+      "joint_first4_nohm": 0.0
+     },
+     "truth_in_beam": false,
+     "gate_survivors": 0,
+     "survivor_curves": [
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "n_classes": 0,
+     "best_X": null,
+     "truth_class_in_pool": false
+    }
+   },
+   "mask": [
+    58,
+    7,
+    62,
+    81,
+    18,
+    122,
+    213,
+    153,
+    193,
+    97
+   ],
+   "Tinv_identical_x_all_frames": true,
+   "Tinv_identical_gate": true,
+   "T_truth_passes_gate": true,
+   "pooled": {
+    "n_classes": 0
+   }
+  }
+ ],
+ "eligible_pool_size": 199,
+ "seconds": 337.7142503261566
+}

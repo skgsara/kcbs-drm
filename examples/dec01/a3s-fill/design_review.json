@@ -1,0 +1,143 @@
+{
+ "note": "Design-phase adversarial review (unregistered draft). Findings are addressed before registration.",
+ "design": {
+  "track": "examples/dec01/a3s-fill/ \u2014 mode-aware role-1 fill + A3.S Stage 1 (replaces A3.0)",
+  "files_written": [
+   "/home/user/kcbs-drm/examples/dec01/a3s-fill/protocol.md",
+   "/home/user/kcbs-drm/examples/dec01/a3s-fill/scripts/fill_lib.py",
+   "/home/user/kcbs-drm/examples/dec01/a3s-fill/scripts/run_fill.py",
+   "/home/user/kcbs-drm/examples/dec01/a3s-fill/scripts/summarize_fill.py",
+   "/home/user/kcbs-drm/examples/dec01/a3s-fill/scripts/preflight.py",
+   "/home/user/kcbs-drm/examples/dec01/a3s-fill/scripts/codecheck.py",
+   "/home/user/kcbs-drm/examples/dec01/a3s-fill/results/codecheck_static.json",
+   "/home/user/kcbs-drm/examples/dec01/a3s-fill/results/codecheck_prior-speech-10g.json",
+   "/home/user/kcbs-drm/examples/dec01/a3s-fill/results/codecheck_prior-music-10g.json",
+   "/home/user/kcbs-drm/examples/dec01/a3s-fill/results/codecheck_summary_prior.json",
+   "/home/user/kcbs-drm/examples/dec01/a3s-fill/results/codecheck_a1repro.json",
+   "/home/user/kcbs-drm/examples/dec01/a3s-fill/results/codecheck_a1repro-nov27.json",
+   "/home/user/kcbs-drm/examples/dec01/a3s-fill/results/codecheck_a1repro-duringmusic.json",
+   "/home/user/kcbs-drm/examples/dec01/a3s-fill/results/attempt1-stale/"
+  ],
+  "summary": "The study uses a copy of A1's steady-state harness (scripts/fill_lib.py). Its A1 parts are verbatim, which a syntax-tree comparison confirms, and it is decoded whole-stream with stock EVS_dec on A1's 9 syn-dev sources (4 speech, 5 music).\n\nPart (i) compares three things:\n- r1_mode: role-1 frames whose clear mode byte is ACELP-core, INA included, take j5..j10 from the preceding role-0 frame, exactly as A1's r1_donor and the receiver's role1_donor do. Role-1 TCX20/HQ frames and roles 2-3 are concealed.\n- the mode-blind r1_donor;\n- conceal.\n\nDecision rule: SHIP if Dm >= 3 and speech eSTOI Sa >= 0.48. Dm is the median over music sources of the paired drop in equivalent erasure (LSD below 8 kHz) from r1_donor to r1_mode, on A1's grid.\n\nPart (ii) prices role-2/3 ACELP frames with each memo class oracle-exact as mask bits (j2 bits 5-7, j0+j2 bits 5-7, INA bit 1, j2, j0+j2, j0..j4, plus an added union class, a fill0 control and an acelp_exact ceiling). Every other hidden bit comes from a receiver-buildable donor: role 2 from role-1 j0..j4 and role 0, role 3 from the following role 0. A wrong-mask rest is the secondary arm.\n\nRule order for part (ii): FILL_SUFFICES, then STAGE2_PILOT (the first small class with median speech eSTOI >= 0.60), then DROP_J0TO4_ONLY, then DROP_NONE. INVALID applies on any failed control or failed pre-decode check. Every outcome has a stated consequence.\n\nValidity controls:\n- C1: A1's rows reproduced within 1e-6.\n- C2: monotone calibration.\n- C3: construction checks before any decode (no leak from hidden bytes or the truth, class bits exact).\n- C4: the zero-erasure decode identical to the stored clean decode.\n\nThe driver refuses unless protocol, manifest and pinned files are committed and unmodified and the hash preflight passes. It resumes per source after restarts and logs every invocation. The summarizer re-checks the git state and the recorded hashes, and applies the rules.\n\nThis attempt fixed the previous draft's wrong census (roles 2-3 in speech are 96-100% ACELP-core, not 81-99%) and replaced its contradictory restart rule. It also added INVALID handling for a failed source, the paired gains, and disclosures.",
+  "code_checks": [
+   "codecheck.py static (results/codecheck_static.json), all pass: syntax-tree identity of the copied A1 functions, constants and mode table; construction checks on two whole prior-pool streams (59 plan rows each; A1 strategies bit-identical to the original steady.py); leak-test positive control; 4 deliberately broken builders all caught; decision self-test reaching every outcome of both rules, including INVALID from a FAILED source; registered driver and summarizer both refuse before the freeze; no results/registered/ folder created.",
+   "run_fill.py --codecheck on the first 10 groups (12 s) of prior-pool librivox-ko-hyun-02 and wjs-01-happy-country: all 59 rows decoded, construction checks passed, 32.6 s and 15.0 s wall time.",
+   "summarize_fill.py --codecheck on both slices (results/codecheck_summary_prior.json, labelled CODECHECK): both decision rules apply end to end. Values seen, disclosed in protocol section 11: speech r1_mode 0.454 vs r1_donor 0.474; fill0 0.369; small classes 0.371-0.529; j0to4 0.646.",
+   "A1 reproduction (previous attempt, on the current fill_lib.py, hash eb61ce71): A1-published strategies plus calibration on whole nov27-programme and librivox-en-spc160-duringmusic. C1 passes (max deviation 1.4e-14); C4 passes.",
+   "Determinism: rerunning the slices gave identical ESR, LSD, segmental SNR and overshoot on all 59 rows; pystoi eSTOI varies at <= 2.2e-16 between runs (absorbed by C1's 1e-6 tolerance; documented).",
+   "Mode census of the 9 eval streams from clear mode bytes only (no decoding), used to correct the protocol's data section."
+  ],
+  "estimated_registered_runtime": "About 14 CPU-minutes at 1 worker (range 12-25 depending on load): 531 decodes in total. Music runs at about 0.015 s and speech with eSTOI at about 0.027 s per audio-second per decode, measured alongside E1's 3 workers. That gives about 337 s for 377 s of music audio and about 461 s for 292 s of speech, plus about 10 s of construction checks. The longest source (librivox-ko-hyun-01) takes about 4 minutes. The summarizer takes seconds.",
+  "hygiene_notes": "Files read outside the repo docs:\n- examples/nov30/byte-sensitivity/{protocol.md, results.md, steady.py, steady.json, impulse-analysis.json}, by explicit path.\n- examples/dec01/a3t-v2/scripts/run_v2.py: a grep for committed_unmodified, plus non-recursive ls of examples/dec01/, examples/dec01/a3t-v2/ and its scripts/.\n- Sections of scripts/kcbs_decode_audio.py, scripts/partial_frame_quality.py and scripts/role1_smooth_fill.py.\n- scripts/build_mask_benchmark.py: parsed through its syntax tree by codecheck.py, never imported or run.\n- Non-recursive ls of scripts/__pycache__: it holds no bytecode from this track (its 02:00 entries belong to the carousel tests).\n- The prior-pool streams librivox-ko-hyun-02 and wjs-01-happy-country, hash-checked.\n- Column 0 (mode bytes) of the 9 eval streams, for the census.\nNothing under contrib/ was opened, no directory was walked recursively, and no DEV/TEST capture, key file, syn-test, transfer or sealed file was opened.\n\nBorderline items:\n- (a) The previous attempt decoded two whole eval streams (A1-published strategies only) for the A1 reproduction. That is beyond \"tiny inputs\", though it only reproduced published values. It is disclosed in protocol section 11.\n- (b) The operator committed the previous draft at 0394a2a. I moved its stale outputs to results/attempt1-stale/, so git shows them deleted at their old paths (still in history).\n- (c) py_compile created examples/dec01/a3s-fill/scripts/__pycache__; I removed it.\n- (d) Decoder temp files went to the session scratchpad.\nNo git add, commit or push. E1 was not touched.",
+  "open_questions_for_user": [
+   "The task text says role-1 ACELP frames take j5..j10 from 'the previous frame of the same role'. That frame's j5..j10 are hidden, so a receiver can't build it. I used the preceding role-0 frame instead, which is what A1's r1_donor and the receiver's role1_donor do (departure 1). Is that the intended reading?",
+   "May the operator freeze the study (preflight.py --write, then commit protocol, scripts and MANIFEST.sha256) and run it at 1 worker beside E1 (about 14 CPU-minutes)?",
+   "Both decisions are expected to be close calls, as the protocol states before the run. A1's paired music difference has median 3.52 against the 3-point line, and the mode-blind speech eSTOI is 0.490 against the 0.48 line. Should the memo's thresholds stand as registered?",
+   "Is the previous attempt's whole-stream A1 reproduction on two eval streams acceptable as disclosed (A1-published strategies only, matched within 1.4e-14)?",
+   "Commit 0394a2a holds the previous draft's stale code-check outputs. This attempt moved them to results/attempt1-stale/. Should the next commit record that move, or should they be dropped from the tree?"
+  ]
+ },
+ "review": {
+  "findings": [
+   {
+    "severity": "should-fix",
+    "where": "scripts/summarize_fill.py registered_provenance() lines 325-339 and main() lines 350-359; protocol.md 'What enforces it' (line 9)",
+    "problem": "In --registered mode the summarizer only checks that protocol.md and MANIFEST.sha256 are committed, unmodified and match the run records. It never re-runs the strict preflight and never checks its own file or fill_lib.py against git or the manifest. The thresholds (SHIP_MUSIC_POINTS, SHIP_SPEECH_ESTOI, STAGE2_ESTOI), the decision functions, and the equivalent_erasure it imports from fill_lib could all be edited after the run, and the registered summary would still be written without complaint.",
+    "evidence": "registered_provenance loops over (run_fill.PROTOCOL, run_fill.MANIFEST_REL) only. No call to preflight.check(strict=True) or to committed_unmodified on preflight.FROZEN. The manifest pins summarize_fill.py, but nothing checks that pin at summary time.",
+    "fix": "In --registered mode, reuse run_fill.registered_gate(): committed_unmodified on MANIFEST plus every tracked FROZEN entry, then preflight.check(strict=True). Store the receipt in summary.json, add a refusal code check for it, and update the protocol's enforcement paragraph to match."
+   },
+   {
+    "severity": "should-fix",
+    "where": "protocol.md section 7 flags (line 233) vs outcomes DROP_J0TO4_ONLY / DROP_NONE (lines 227-228); summarize_fill.py decide_stage1 flags",
+    "problem": "Two consequences contradict each other. If a small class reaches 0.60 only with the wrong-mask rest, the flag says 'Stage 2 stays gated, and adopting another fill needs a new registration'. The outcome row that applies in that case (DROP_*) says 'A3.S closes'. There is a second problem. The a3sr rest is the ciphertext with a guessed mask applied (plaintext XOR a per-role constant), which a receiver can build. Leaving it unexplained invites the reading that the memo's condition, 'a small byte class with a buildable fill reaches 0.60', was met.",
+    "evidence": "fill_lib.build a3sr: f = frames ^ v with v from nonclass_values (uniform nonzero over the non-class bits). That is exactly what applying a wrong mask byte to the ciphertext produces, apart from the conditioning that excludes a correct guess. Codecheck slice: a3sr was below a3s for every class, so this is moot today but not ruled out.",
+    "fix": "State explicitly that only the memo's donor fill (memo section 3 step 4) counts for the gate. Say that a3sr is excluded because it conditions on the guess being wrong and is not the memo's fill. Then reword the flag so it agrees with the DROP consequence ('outcome stands; A3.S closes unless a new registration adopts a random-mask fill'), or add an explicit outcome row such as RANDOM_REST_ONLY with its own consequence."
+   },
+   {
+    "severity": "should-fix",
+    "where": "protocol.md section 6 (decision table and 'Expected'); summarize_fill.py decide_fill",
+    "problem": "Part (i) is nearly settled by A1's published rows. On music, r1_mode is almost the same as conceal: role 1 is 94-99.5% MDCT, with 8-58 ACELP frames per source. So Dm is roughly A1's paired r1_donor minus conceal: 4.05, 0.65, -2.33, 3.52, 5.85, median 3.52 against a 3.0 threshold that was set after A1. SHIP would rest on the third-ranked of 5 sources. In 2 of the 5 (fishin, vibeace), mode-blind is about as good or better. The rule has no robustness requirement. The count of sources where mode-aware is better and the bootstrap CI are descriptive only, and neither is a headline flag.",
+    "evidence": "Recomputed from steady.json: per-source r1_donor-conceal LSD-EE = brahms 4.05, fishin 0.65, vibeace -2.33, nov27 3.52, seashore 5.85; paired median 3.524; difference of medians 68.29-64.25 = 4.05. Census: music role-1 ACELP frames brahms 31, fishin 58, vibeace 46, nov27 8, seashore 9.",
+    "fix": "Keep the memo threshold if the user wants it, but add headline flags (or, with the user's OK, a co-criterion): 'fewer than 4 of 5 music sources with paired difference > 0' and 'bootstrap 95% CI of Dm includes 0 or 3'. Say plainly in section 1 that part (i) mostly confirms A1's conceal-vs-donor contrast, and that its only new information is the music role-1 ACELP frames and the speech role-1 MDCT frames."
+   },
+   {
+    "severity": "should-fix",
+    "where": "protocol.md section 6 SHIP consequence (line 187), departure 2 (line 282); summarize_fill.py CONSEQUENCES['SHIP']",
+    "problem": "The SHIP consequence recommends the mode-aware fill 'as the receiver default' and says it replaces 'the mode-blind fill'. But the receiver's default is role1_smooth, which is used whenever there are 60 keyed groups or fewer. It is not mode-aware and it is not compared here. The study compares only with role1_donor, the path used for more than 60 groups. The consequence claims more than the study tests.",
+    "evidence": "kcbs_decode_audio.py:407-427: role1_smooth unless fill=='role1_smooth' and len(counters)>60, in which case role1_donor. role1_smooth_fill.py has no mode logic. The protocol itself calls this a limit (departure 2).",
+    "fix": "Limit SHIP to replacing role1_donor (the fill actually compared). State that a mode-aware role1_smooth (conceal role-1 MDCT frames, smooth the ACELP ones), or replacing role1_smooth, needs its own check. Also fix the wording: the switch depends on the total keyed groups (len(counters)), not on 'runs of 60 groups or fewer'."
+   },
+   {
+    "severity": "should-fix",
+    "where": "protocol.md section 12 Known limits; section 6 consequences",
+    "problem": "The policy is never tested on mixed-mode content. Music sources are 94-99.5% MDCT in role 1, and speech sources are 95.5-99.3% ACELP-core, while the broadcast is about one-third ACELP-family. The ACELP-fill half of the mode-aware policy is barely exercised on music (8 frames on nov27, 9 on seashore). Yet a SHIP outcome would change the receiver default for broadcast audio. The limits section discusses speech share only for part (ii).",
+    "evidence": "Census from clear mode bytes, recounted in this review: role-1 MDCT share brahms 94.6%, fishin 94.8%, vibeace 94.0%, nov27 97.9%, seashore 99.5%; speech 0.7-4.5%. Memo section 2: syn-dev sources are 77-82% TCX20, against about a third on broadcast.",
+    "fix": "Add a limit stating that generalising to broadcast mixes is an assumption. Report the per-source count of filled role-1 ACELP frames next to Dm. Make SHIP's consequence say the change is justified on near-pure content only."
+   },
+   {
+    "severity": "should-fix",
+    "where": "protocol.md section 5 'Who and when' (line 161), section 14; run_fill.py main() '--workers 1 or 2'",
+    "problem": "The protocol plans the registered run 'beside E1' at 1 worker and allows 2. E1 already uses 3 workers, and the memo caps concurrent jobs at 3 (section 3 step 0). The protocol does not list this as a departure.",
+    "evidence": "Memo section 3 step 0: 'Cap concurrent jobs at 3 workers.' Task context: E1 uses 3 of 4 cores. run_fill.py line 193 allows --workers 2.",
+    "fix": "Either schedule the run after E1 finishes, or list it as a departure needing the user's explicit go-ahead. Allow only --workers 1 while E1 is running."
+   },
+   {
+    "severity": "should-fix",
+    "where": "run_fill.py one_source() lines 107-110 and main() lines 206-212; summarize_fill.py main() lines 351-353; protocol.md section 5",
+    "problem": "No rule covers a registered run that cannot complete for reasons other than the construction checks: a decoder crash or nonzero exit, OOM, repeated container restarts, or a hash mismatch in one_source. A hash mismatch returns a status string but writes no FAILED file. A decode exception kills the pool and writes no end log line. The summarizer then refuses ('incomplete') and gives no outcome, although the protocol claims every outcome maps to a consequence.",
+    "evidence": "one_source: 'return name, \"sha256 mismatch %s\" % sha' with no write. The summarizer calls sys.exit when anything is missing. There is no attempt limit.",
+    "fix": "Register a rule such as: a source that has not completed after 3 invocations, or that hits a hash mismatch, gets a FAILED record (reason and traceback), and the summary is INVALID with the stated consequence. Implement it with try/except in one_source and record the attempt count in run_log."
+   },
+   {
+    "severity": "nit",
+    "where": "scripts/codecheck.py check_decisions(); protocol.md section 13 item 1",
+    "problem": "The decision self-test never exercises INVALID through a C1 or C4 failure (only through a FAILED source), and never exercises the dense-grid 'different outcome' flag. Yet section 13 says 'every outcome' of both rules is reached.",
+    "evidence": "check_decisions calls decide_fill/decide_stage1 and invalid_summary directly. summarize() relabelling on valid=False and the dense flag are never called with synthetic records.",
+    "fix": "Add a synthetic summarize() case with a perturbed A1 row (C1 failure), one with identical_to_ref=False (C4), and one where the dense outcome differs."
+   },
+   {
+    "severity": "nit",
+    "where": "protocol.md sections 3, 6, 10.9, 13, 14",
+    "problem": "Several small numeric and record inaccuracies.",
+    "evidence": "(a) Speech role-1 MDCT is 0.7-4.5%, not '1-4%' (lines 64 and 202). (b) The prior speech slice's role 1 is 19/150 = 12.7% MDCT; the 11% (10.8%) is the whole stream (lines 202 and 322). (c) Departure 9 says 'about 15 CPU-minutes', section 14 says 14. (d) Section 13 says the checks ran 02:20-02:40 on 0394a2a, but the A1 reproduction files record git_head 67a8656, run_fill d1da4822 and mtime 02:16. The cited A1, impulse and census figures otherwise check out.",
+    "fix": "Correct the figures, and give item 3 its own date, HEAD and driver hash."
+   },
+   {
+    "severity": "nit",
+    "where": "results/attempt1-stale/; designer's hygiene note (b)",
+    "problem": "The note says the old outputs were moved, so git shows them deleted at their old paths. In fact the old paths are modified (new outputs written over them), and the four attempt1-stale files are byte-identical to the blobs in 0394a2a. They duplicate git history.",
+    "evidence": "git status shows ' M' at the old paths and '??' for attempt1-stale; sha256 of each attempt1-stale file equals that of git show 0394a2a:<path>.",
+    "fix": "Remove attempt1-stale from the tree and cite 'git show 0394a2a:examples/dec01/a3s-fill/results/codecheck_prior-speech-10g.json' in section 11."
+   },
+   {
+    "severity": "nit",
+    "where": "fill_lib.CLASSES / SMALL_CLASS_ORDER; protocol departure 5",
+    "problem": "The added class j2hi_inab1 and the fill0 rule (FILL_SUFFICES) widen the memo's Stage 2 gate (more chances to cross 0.60). FILL_SUFFICES also stops Stage 2 even if a class would add a lot on top of the fill. Both are disclosed; the codecheck makes them moot today (fill0 0.369).",
+    "evidence": "STAGE2_PILOT takes the first SMALL_CLASS_ORDER entry with E >= 0.60, and that order includes j2hi_inab1.",
+    "fix": "Either make j2hi_inab1 report-only, or state that it was fixed before any value was seen (the attempt-1 plan already had it). Optionally phrase FILL_SUFFICES so Stage 2 is not excluded when a class adds 0.10 or more."
+   },
+   {
+    "severity": "nit",
+    "where": "fill_lib.nonclass_values / a3sr description in protocol section 4",
+    "problem": "The wrong-mask arm excludes a correct guess on the non-class bits. That is a mild oracle conditioning that makes it pessimistic compared with a real random guess (for example 1/16 for j2 under j2hi_inab1).",
+    "evidence": "cand = [x for x in range(1, 256) if x & m == 0]",
+    "fix": "Disclose it in section 4 (it is A1's convention)."
+   },
+   {
+    "severity": "nit",
+    "where": "scripts/preflight.py write()",
+    "problem": "--write silently overwrites an existing MANIFEST.sha256. committed_unmodified would catch it later, but an accidental re-freeze is easy.",
+    "evidence": "write() calls MANIFEST.write_text with no existence check.",
+    "fix": "Refuse when MANIFEST exists unless a --force flag is passed."
+   },
+   {
+    "severity": "nit",
+    "where": "protocol.md section 11 disclosure; control C1",
+    "problem": "The whole-stream A1 reproduction on two eval streams went beyond the 'tiny inputs' design rule. It used A1-published strategies only and matched to 1.4e-14, so no new information leaked; it is disclosed, and the operator should accept it explicitly. C1 still requires 1e-6 agreement on all 9 sources, 7 of which have not been reproduced. Any failure gives INVALID and an amendment, though the risk looks low.",
+    "evidence": "codecheck_a1repro.json: nov27 maximum deviation 0, duringmusic 1.4e-14; the other 7 sources were not reproduced.",
+    "fix": "The user decides whether to accept the disclosure. No change needed beyond noting the C1 residual risk in section 8."
+   }
+  ],
+  "overall": "Register after fixes. No blocker found. I reimplemented every r1_mode and a3s_<class> fill from the protocol text on a prior-pool slice and got identical decoder input. All role-2/3 donors sit at positions a receiver knows. The construction checks also catch a truth-dependent donor-selection mutant I added. So there is no hidden oracle beyond the declared class bits. Cited A1, impulse-map and census numbers are correct apart from rounding nits. Stream hashes match work/phase1/streams/receipt.json. Hygiene is respected in code: explicit file lists, no globs or traversal, no sealed paths, and the driver refuses before the freeze. The CPU estimate (about 14 minutes at 1 worker, 531 decodes) is plausible. Fix before freezing: make the registered summarizer verify scripts and manifest; resolve the part (ii) flag-versus-DROP contradiction and say why the random-mask rest does not count as a buildable fill; narrow the SHIP consequence (role1_smooth was never compared, mixed content never tested) and add robustness flags, since part (i) is nearly settled by A1 rows at a median of 3.52 against 3; register a rule for an incomplete run; and do not run beside E1 unless the user approves exceeding the memo's 3-worker cap."
+ }
+}

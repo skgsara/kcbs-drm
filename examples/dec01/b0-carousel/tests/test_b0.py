@@ -3,15 +3,19 @@
     TMPDIR=<scratch> PYTHONDONTWRITEBYTECODE=1 python3 -m unittest examples/dec01/b0-carousel/tests/test_b0.py -v
 
 Everything runs on synthetic byte arrays and synthetic carousels (counters 5000-9999, far from DEV and from the
-sealed TEST window) in temporary directories.  The end-to-end check runs the frozen tool and salvage scripts as
+sealed TEST window) in temporary directories; the synthetic phrase corpus is committed to a throwaway git repository
+in the temporary directory so that the driver's blob check runs for real.  The end-to-end check runs the frozen tool and salvage scripts as
 subprocesses on synthetic dumps through run_b0.execute with a synthetic configuration; the driver refuses any
 repository path in such a configuration.  The frozen tool's own test module is imported only for its synthetic
 Carousel fixture; it is not run (one of its tests globs contrib/).
 """
 import contextlib
+import hashlib
 import io
 import json
+import os
 import struct
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -236,22 +240,26 @@ class LabelsTest(unittest.TestCase):
             sup[3, 5] = False
             np.savez_compressed(td/'keys.npz', counters=counters, ks=ks, crc_supported=sup)
             sha, content = B.sha256_file(td/'keys.npz'), B.npz_content_sha256(td/'keys.npz')
-            L, ref, info = B.load_labels(td/'keys.npz', sha, content, dropped=[5007, 5003])
-            self.assertEqual((len(L), info['all16_supported'], info['dropped_applied']), (18, 19, 1))
+            groups = set(range(5000, 5018))                   # rows 5018, 5019 are not in the capture
+            L, ref, info = B.load_labels(td/'keys.npz', sha, content, dropped=[5007, 5003, 5019], groups=groups)
+            self.assertEqual((len(L), info['candidates'], info['dropped_applied'], info['rows_not_in_capture_groups']),
+                             (16, 17, 1, 2))
             self.assertEqual(sorted(ref), [5003, 5007])
             self.assertTrue(ref[5007]['dropped'] and not ref[5003]['full'])
+            self.assertEqual(info['dropped_not_candidates'], [5003, 5019])
+            self.assertFalse({5018, 5019} & (set(L) | set(ref)))
             with self.assertRaisesRegex(SystemExit, 'refusing to open'):
-                B.load_labels(td/'keys.npz', '0' * 64, content, dropped=[])
+                B.load_labels(td/'keys.npz', '0' * 64, content, dropped=[], groups=groups)
             with self.assertRaisesRegex(SystemExit, 'content'):
-                B.load_labels(td/'keys.npz', sha, '0' * 64, dropped=[])
+                B.load_labels(td/'keys.npz', sha, '0' * 64, dropped=[], groups=groups)
             # counters in the sealed window: refused before the key bytes are read (here there are none)
             np.savez_compressed(td/'sealed.npz', counters=np.array([5000, 43_757_000], np.uint32))
             with self.assertRaisesRegex(SystemExit, 'sealed TEST window'):
-                B.load_labels(td/'sealed.npz', B.sha256_file(td/'sealed.npz'), '0' * 64, dropped=[])
+                B.load_labels(td/'sealed.npz', B.sha256_file(td/'sealed.npz'), '0' * 64, dropped=[], groups=[5000])
             # a non-npz file with the wrong hash is refused before np.load ever sees it
             (td/'garbage.npz').write_bytes(b'not a zip')
             with self.assertRaisesRegex(SystemExit, 'refusing to open'):
-                B.load_labels(td/'garbage.npz', '0' * 64, '0' * 64, dropped=[])
+                B.load_labels(td/'garbage.npz', '0' * 64, '0' * 64, dropped=[], groups=[])
 
 
 class FrozenCodeAndRefusalTest(unittest.TestCase):
@@ -272,7 +280,10 @@ class FrozenCodeAndRefusalTest(unittest.TestCase):
             self.assertEqual(run_b0.main(['--plan']), 0)
         d = json.loads(out.getvalue())
         self.assertTrue(d['frozen_code_ok'] and d['split_sha256_ok'])
-        self.assertEqual(d['planned_runs'], 2 * (4 + len(B.FRACTIONS) * len(B.OPS) * len(B.KS) * 2))
+        self.assertEqual(d['planned_runs'], 2 * (4 + len(B.FRACTIONS) * len(B.OPS) * len(B.KS) * 2
+                                                 + 1 + len(B.OPS) * len(B.KS) * 2))
+        self.assertEqual(d['planned_runs'], 138)
+        self.assertEqual(d['salvage_flags'], ['--transport-only', '--save-packets'])
         self.assertEqual(d['corpus']['3205']['I1'], [B.CORPUS_6140])
         self.assertEqual(d['corpus']['6140']['I1'], [B.CORPUS_3205])
 
@@ -287,8 +298,58 @@ class FrozenCodeAndRefusalTest(unittest.TestCase):
                 self.assertIsNone(R.excluded_reason(fake/p), p)
         for f in B.FRACTIONS:
             self.assertIsNone(R.excluded_reason(f'/x/E-3205-del-k5-{B.frac_tag(f)}.npz'))
+        cfg = run_b0.registered_config()
+        for r in run_b0.plan(cfg):                    # every registered tool input/output name passes the guard
+            for p in (Path(cfg['work'])/'edits'/f"{r['run_id']}.npz", Path(cfg['results'])/'runs'/r['run_id']):
+                self.assertIsNone(R.excluded_reason(p), p)
+        for c in cfg['captures']:
+            self.assertIsNone(R.excluded_reason(Path(cfg['work'])/'salvage'/c['short']/'data_units.npz'))
         self.assertEqual(B.SEALED_WINDOWS[0][:2], R.SEALED_COUNTER_WINDOWS[0][:2])
         self.assertTrue(set(B.FORBIDDEN_FLAGS).isdisjoint(B.TOOL_FLAGS))
+        self.assertIn(f"'--holdout-salt', default='{B.HOLDOUT_SALT}'", (ROOT/B.TOOL).read_text(encoding='utf-8'))
+        # corpus pins: HEAD's tree entry (metadata only; the files are not read) equals the pinned blob id
+        for rel_path, blob in B.CORPUS_BLOB.items():
+            self.assertEqual(B.git('rev-parse', f'HEAD:{rel_path}').stdout.strip(), blob, rel_path)
+            self.assertEqual(Path(rel_path).name, f'items_{B.CORPUS_TAG[rel_path]}.json')
+        self.assertEqual({c['short']: c['groups'] - c['candidates'] >= 0 for c in B.CAPTURES},
+                         {'3205': True, '6140': True})
+
+
+class ArgumentPlumbingTest(unittest.TestCase):
+    """Every flag the driver passes exists in the frozen scripts' --help, and every forbidden flag is real."""
+
+    @staticmethod
+    def help_text(script):
+        r = subprocess.run([sys.executable, str(ROOT/script), '--help'], capture_output=True, text=True,
+                           cwd=str(ROOT), env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1'), timeout=120)
+        assert r.returncode == 0, r.stderr
+        return r.stdout
+
+    def test_tool_flags(self):
+        h = self.help_text(B.TOOL)
+        for flag in ('--data-units', '--phrase-corpus', '--out') + B.TOOL_FLAGS[:1] + B.FORBIDDEN_FLAGS:
+            self.assertIn(flag, h)
+
+    def test_salvage_flags(self):
+        h = self.help_text(B.SALVAGE)
+        for flag in ('--out',) + B.SALVAGE_FLAGS:
+            self.assertIn(flag, h)
+
+    def test_holdout_half_matches_the_tool(self):
+        rng = np.random.default_rng(3)
+        labels = {c: rng.integers(0, 256, 16, dtype=np.uint8) for c in range(5000, 6200)}
+        received = set(range(5000, 6200, 1)) - set(range(5000, 6200, 7))
+        seeds = {c: k for c, k in labels.items() if c in received}
+        kept, held = R.holdout_split(seeds, B.HOLDOUT_FRACTION, B.HOLDOUT_SALT)
+        self.assertEqual(B.holdout_half(labels, received), set(held))
+        self.assertTrue(400 < len(held) < 640)
+
+    def test_planted_control(self):
+        summary = dict(period=700, controls={'-3': 40, '+3': 2})
+        self.assertEqual(B.planted_control(summary, 697),
+                         dict(chose_planted=False, offset_to_planted=-3, control_at_planted=40))
+        self.assertEqual(B.planted_control(dict(period=697, controls={}), 697)['chose_planted'], True)
+        self.assertIsNone(B.planted_control(dict(period=None), 697)['chose_planted'])
 
 
 def dump_bytes(rows):
@@ -303,7 +364,7 @@ def dump_bytes(rows):
 
 
 def synthetic_capture(td, name, first, seed, n_dumps, rng):
-    """Synthetic dumps, key archive, items corpus and split entry for one capture (all in td)."""
+    """Synthetic dumps, key archive, items corpus (in td/corpusrepo) and split entry for one capture (all in td)."""
     car = T.Carousel(seed=seed, items=6, passes=4.3, first=first)
     groups = sorted(car.keys)
     lost = {g for g in groups if rng.random() < 0.05}
@@ -323,65 +384,81 @@ def synthetic_capture(td, name, first, seed, n_dumps, rng):
         p.parent.mkdir(exist_ok=True)
         p.write_bytes(dump_bytes(part))
         dumps.append((str(p), p.stat().st_size, B.sha256_file(p)))
-    keyed = [g for g in groups if rng.random() < 0.85]
+    received = set(groups) - lost
+    keyed = [g for g in groups if rng.random() < 0.85]          # some keyed groups were not received
     sup = np.ones((len(keyed), 16), bool)
     sup[rng.random(len(keyed)) < 0.06, 2] = False
     kp = td/'keys'/f'keys_{name}.npz'
     kp.parent.mkdir(exist_ok=True)
     np.savez_compressed(kp, counters=np.array(keyed, np.uint32), ks=np.stack([car.keys[g] for g in keyed]),
                         crc_supported=sup)
-    full = [g for g, s in zip(keyed, sup) if s.all()]
+    full = [g for g, s in zip(keyed, sup) if s.all() and g in received]
     dropped = full[5:8]
-    corpus = td/'corpus'/f'items_{name}.json'
-    corpus.parent.mkdir(exist_ok=True)
+    rel_corpus = f'corpus/items_syn-{name}.json'
+    corpus = td/'corpusrepo'/rel_corpus
+    corpus.parent.mkdir(parents=True, exist_ok=True)
     corpus.write_text(json.dumps(dict(tag=f'syn-{name}', items=[[dict(text=t, ok=True) for t in it['texts']]
                                                                 for it in car.items]), ensure_ascii=False),
                       encoding='utf-8')
     entry = dict(id=f'syn-{name}', inputs=[dict(path=p, bytes=n, sha256=h) for p, n, h in dumps],
                  keys=dict(path=str(kp), sha256=B.sha256_file(kp), content_sha256=B.npz_content_sha256(kp)),
-                 labelled=len(full) - len(dropped),
+                 groups=len(received), labelled=len(full) - len(dropped),
                  label_check=dict(candidates=len(full), dropped_counters=dropped))
-    return car, dumps, corpus, entry, full, dropped
+    return car, dumps, rel_corpus, entry, full, dropped
+
+
+def commit_corpus(repo):
+    """git init + commit of the synthetic corpus in a throwaway repository; returns {rel path: blob id}."""
+    def g(*a):
+        r = subprocess.run(['git', '-C', str(repo)] + list(a), capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr
+        return r.stdout.strip()
+    g('init', '-q')
+    g('add', 'corpus')
+    g('-c', 'user.name=b0-test', '-c', 'user.email=b0-test@example.invalid', 'commit', '-q', '-m', 'synthetic')
+    return {line.split('\t')[1]: line.split()[2] for line in g('ls-tree', '-r', 'HEAD', 'corpus').splitlines()}
 
 
 class EndToEndSyntheticTest(unittest.TestCase):
-    """The whole driver on synthetic dumps: salvage, labels, arm R, arm E, records, then the summarizer."""
+    """The whole driver on synthetic dumps: salvage, labels, arms R, E and S, records, then the summarizer."""
 
     @classmethod
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         td = Path(cls.tmp.name)
         rng = np.random.default_rng(12)
-        caps, entries, corpus_sha, corpus_tag = [], [], {}, {}
+        caps, entries = [], []
         built = {}
         for name, first, nd in (('A', 5000, 2), ('B', 8000, 1)):
-            car, dumps, corpus, entry, full, dropped = synthetic_capture(td, name, first, 31, nd, rng)
-            built[name] = (car, corpus, entry, full, dropped)
+            car, dumps, rel_corpus, entry, full, dropped = synthetic_capture(td, name, first, 31, nd, rng)
+            built[name] = (car, rel_corpus, entry, full, dropped)
             entries.append(entry)
-            corpus_sha[str(corpus)] = B.sha256_file(corpus)
-            corpus_tag[str(corpus)] = f'syn-{name}'
+        blobs = commit_corpus(td/'corpusrepo')
         for name, other in (('A', 'B'), ('B', 'A')):
-            car, corpus, entry, full, dropped = built[name]
+            car, rel_corpus, entry, full, dropped = built[name]
             caps.append(dict(id=entry['id'], short=name, dumps=[(i['path'], i['bytes'], i['sha256'])
                                                                 for i in entry['inputs']],
                              keys=(entry['keys']['path'], entry['keys']['sha256'], entry['keys']['content_sha256']),
-                             candidates=entry['label_check']['candidates'], labelled=entry['labelled'],
-                             corpus_i1=[str(built[other][1])], corpus_i2=[str(built['A'][1]), str(built['B'][1])]))
+                             groups=entry['groups'], candidates=entry['label_check']['candidates'],
+                             labelled=entry['labelled'],
+                             corpus_i1=[built[other][1]], corpus_i2=[built['A'][1], built['B'][1]]))
         split = td/'split.json'
         split.write_text(json.dumps(dict(splits=dict(dev=dict(captures=entries)))), encoding='utf-8')
         suspect_label = built['A'][3][10]
         receipt = td/'wrong_key_check.json'
         receipt.write_text(json.dumps(dict(groups={str(suspect_label): dict(capture='syn-A')})), encoding='utf-8')
         cls.suspect = suspect_label
-        cls.cfg = dict(registered=False, root=ROOT, split=str(split), split_sha256=B.sha256_file(split),
-                       captures=caps, corpus_sha256=corpus_sha, corpus_tag=corpus_tag,
+        cls.cfg = dict(registered=False, root=ROOT, corpus_root=td/'corpusrepo', split=str(split),
+                       split_sha256=B.sha256_file(split), captures=caps, corpus_blob=blobs,
+                       corpus_tag={built[n][1]: f'syn-{n}' for n in ('A', 'B')},
                        suspect_receipt=(str(receipt), B.sha256_file(receipt)),
-                       expected_overlap={'A': -1, 'B': -1}, ks=[3], ops=['del', 'ins'], fractions=[0.5],
+                       expected_overlap={'A': -1, 'B': -1}, expected_holdout={'A': -1, 'B': -1},
+                       ks=[3], ops=['del', 'ins'], fractions=[0.5], split_fraction=0.5,
                        results=td/'results', work=td/'work')
         cls.built = built
         with contextlib.redirect_stdout(io.StringIO()):
             cls.receipt = run_b0.execute(cls.cfg, {})
-        cls.plan, cls.records, _ = S.load(td/'results')
+        cls.plan, cls.records = S.load(td/'results')
 
     @classmethod
     def tearDownClass(cls):
@@ -390,7 +467,7 @@ class EndToEndSyntheticTest(unittest.TestCase):
     def test_every_planned_run_has_one_record_and_ran(self):
         ids = [r['run_id'] for r in self.records]
         self.assertEqual(sorted(ids), sorted(p['run_id'] for p in self.plan['runs']))
-        self.assertEqual(len(ids), 2 * (4 + 1 * 2 * 1 * 2))
+        self.assertEqual(len(ids), 2 * (4 + 1 * 2 * 1 * 2 + 1 + 2 * 1 * 2))
         for r in self.records:
             self.assertEqual(r['run']['returncode'], 0, r['run_id'])
             self.assertEqual(r['score']['wrong'], 0, r['run_id'])
@@ -404,7 +481,10 @@ class EndToEndSyntheticTest(unittest.TestCase):
         for name in ('A', 'B'):
             car, corpus, entry, full, dropped = self.built[name]
             info = self.receipt['labels'][name]
-            self.assertEqual((info['all16_supported'], info['labels']), (len(full), len(full) - len(dropped)))
+            self.assertEqual((info['candidates'], info['labels']), (len(full), len(full) - len(dropped)))
+            self.assertGreater(info['rows_not_in_capture_groups'], 0)
+            self.assertEqual(self.receipt['salvage'][name]['benchmark_groups'], entry['groups'])
+            self.assertIn('--save-packets', self.receipt['salvage'][name]['argv'])
             self.assertEqual(self.receipt['salvage'][name]['du_conflicts'], 0)
             self.assertEqual(self.receipt['edit_setup'][name]['P0'], car.period)
         self.assertEqual(self.receipt['edit_setup']['A']['suspects_excluded'], [self.suspect])
@@ -437,36 +517,90 @@ class EndToEndSyntheticTest(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, 'preflight'):
             run_b0.execute(dict(self.cfg, registered=True), {})
 
+    def test_corpus_blob_mismatch_is_refused_before_salvage(self):
+        td = Path(self.tmp.name)
+        blobs = {p: '0' * 40 for p in self.cfg['corpus_blob']}
+        cfg = dict(self.cfg, corpus_blob=blobs, results=td/'r-blob', work=td/'w-blob')
+        with contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(SystemExit, 'pinned committed'):
+            run_b0.execute(cfg, {})
+        self.assertFalse((td/'w-blob'/'salvage').exists())
+        self.assertFalse((td/'r-blob'/'runs').exists())
+
+    def test_label_count_mismatch_stops_before_any_tool_run(self):
+        td = Path(self.tmp.name)
+        split = json.loads(Path(self.cfg['split']).read_text(encoding='utf-8'))
+        e = split['splits']['dev']['captures'][0]
+        e['label_check']['candidates'] += 1
+        e['labelled'] += 1
+        sp = td/'split-mismatch.json'
+        sp.write_text(json.dumps(split), encoding='utf-8')
+        caps = [dict(c) for c in self.cfg['captures']]
+        caps[0]['candidates'] += 1
+        caps[0]['labelled'] += 1
+        cfg = dict(self.cfg, split=str(sp), split_sha256=B.sha256_file(sp), captures=caps,
+                   results=td/'r-lab', work=td/'w-lab')
+        with contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(SystemExit, 'differ from the registered'):
+            run_b0.execute(cfg, {})
+        self.assertTrue((td/'w-lab'/'salvage'/'A'/'packets.npz').exists())
+        self.assertFalse((td/'r-lab'/'runs').exists())
+        self.assertFalse((td/'r-lab'/'b0_records.jsonl').exists())
+
+    def test_split_arm_records(self):
+        recs = {r['run_id']: r for r in self.records}
+        pre = recs['S-pre-A-f50']
+        self.assertEqual(pre['run']['returncode'], 0)
+        self.assertLess(max(pre['input']['ticks'], 0), recs['N-A']['input']['ticks'])
+        for op in ('del', 'ins'):
+            se, sm = recs[f'SE-A-{op}-k3-f50'], recs[f'SM-A-{op}-k3-f50']
+            self.assertEqual(se['planted_period'], recs[f'E-A-{op}-k3-f50']['planted_period'])
+            self.assertEqual(se['input']['ticks'], sm['input']['ticks'])
+            self.assertEqual(se['input']['ticks'] + pre['input']['ticks'], recs[f'E-A-{op}-k3-f50']['input']['ticks'])
+            self.assertIn('planted_control', se)
+
 
 class SummarizerLogicTest(unittest.TestCase):
-    """Every overall and edit verdict branch on fabricated records (no tool runs)."""
+    """Every overall, edit and split verdict branch on fabricated records (no tool runs)."""
 
     def make(self, overlap=(623, 365), wrong=0, edit=(50, 50, 60, 60), edit_wrong=0, det=True, fail=None,
-             not_built=False):
-        plan = run_b0.plan(dict(captures=[dict(id='c3205', short='3205'), dict(id='c6140', short='6140')],
-                                fractions=[0.5], ops=['del'], ks=[1, 2, 3, 5]))
+             not_built=False, split=False, split_wrong=0, i2_overlap=None, null_wrong=0):
+        cfg = dict(captures=[dict(id='c3205', short='3205'), dict(id='c6140', short='6140')],
+                   fractions=[0.5], ops=['del'], ks=[1, 2, 3, 5])
+        if split:
+            cfg['split_fraction'] = 0.5
+        plan = run_b0.plan(cfg)
         recs = []
         for p in plan:
             r = dict(p, run=dict(returncode=0))
             tool = dict(period=700, confirmed=True, recurring_at_period=100, controls={}, xorlink_blocked=False,
-                        holdout_block=False, corpus_files=[], seeds=None, signature_m=False, best_control=0)
+                        holdout_block=False, corpus_files=[], seeds=None, signature_m=False, best_control=0,
+                        best_control_offset=None)
             if p['arm'] in ('R1', 'R1b', 'R2', 'null'):
-                n = overlap[0] if p['short'] == '3205' else overlap[1]
+                ov = i2_overlap if (p['arm'] == 'R2' and i2_overlap) else overlap
+                n = ov[0] if p['short'] == '3205' else ov[1]
                 sha = 'a' if (det or p['arm'] != 'R1b') else 'b'
-                r.update(tool=tool, score=dict(in_truth=n, agree=n - wrong, wrong=wrong, keys=n, outside_truth=0,
+                w = null_wrong if p['arm'] == 'null' else wrong
+                r.update(tool=tool, score=dict(in_truth=n, agree=n - w, wrong=w, keys=n, outside_truth=0,
                                                by_provenance={}, content_sha256=sha + p['short'],
-                                               wrong_list=[{}] * wrong))
-            else:
+                                               wrong_list=[{}] * w,
+                                               subset=dict(groups=n // 2, recovered=n // 3, agree=n // 3, wrong=0)),
+                         expected_holdout_groups=553)
+            elif p['arm'] in ('edit', 'mnull'):
                 pre, post = (edit[0], edit[1]) if p['arm'] == 'edit' else (edit[2], edit[3])
                 w = edit_wrong if p['arm'] == 'edit' else 0
                 r.update(tool=dict(tool, signature_m=(p['arm'] == 'edit' and edit[0] == 0)),
                          score=dict(in_truth=pre + post, agree=pre + post, wrong=w, keys=pre + post,
                                     outside_truth=0, content_sha256='x', wrong_list=[{}] * w,
-                                    by_side=dict(pre=dict(agree=pre), post=dict(agree=post))),
+                                    by_side=dict(pre=dict(agree=pre), straddle=dict(agree=0),
+                                                 post=dict(agree=post))),
                          P0=700, E=1000, planted_period=699, post_passes=2.0, pre_passes=2.0,
-                         construction=dict(status='ok'))
+                         construction=dict(status='ok'), planted_control=dict(chose_planted=False,
+                                                                              control_at_planted=40))
                 if not_built:
                     r = dict(p, status='not_built', reason='no label-derived period')
+            else:                                   # split arms
+                w = split_wrong if p['arm'] == 'split_edit' else 0
+                r.update(tool=tool, score=dict(in_truth=55, agree=55 - w, wrong=w, keys=55, outside_truth=0,
+                                               content_sha256='y', wrong_list=[{}] * w))
             if fail == p['run_id']:
                 r['run'] = dict(returncode=1)
                 r.pop('score', None)
@@ -481,12 +615,18 @@ class SummarizerLogicTest(unittest.TestCase):
             (dict(edit=(50, 50, 5, 60)), 'PASS', 'EDIT_NOT_EVALUABLE'),
             (dict(not_built=True), 'PASS', 'EDIT_NOT_EVALUABLE'),
             (dict(overlap=(622, 365)), 'FAIL_REPRO', 'EDIT_HANDLED'),
-            (dict(overlap=(365, 623)), 'PASS', 'EDIT_HANDLED'),               # swapped capture order
+            (dict(overlap=(365, 623)), 'FAIL_REPRO', 'EDIT_HANDLED'),            # no capture-order rescue
+            (dict(overlap=(622, 365), i2_overlap=(623, 365)), 'PASS', 'EDIT_HANDLED'),   # I2 reproduces
             (dict(det=False), 'FAIL_REPRO', 'EDIT_HANDLED'),
             (dict(wrong=1), 'STOP', 'EDIT_HANDLED'),
             (dict(edit_wrong=1), 'STOP', 'EDIT_WRONG'),
+            (dict(null_wrong=1), 'STOP', 'EDIT_WRONG'),
             (dict(fail='R2-6140'), 'INCOMPLETE', 'EDIT_HANDLED'),
             (dict(fail='E-3205-del-k3-f50'), 'INCOMPLETE', 'EDIT_INCOMPLETE'),
+            (dict(split=True), 'PASS', 'EDIT_HANDLED'),
+            (dict(split=True, split_wrong=1), 'STOP', 'EDIT_WRONG'),
+            (dict(split=True, fail='SM-6140-del-k5-f50'), 'INCOMPLETE', 'EDIT_INCOMPLETE'),
+            (dict(split=True, fail='S-pre-3205-f50'), 'INCOMPLETE', 'EDIT_INCOMPLETE'),
         ]
         for kwargs, overall, edit in cases:
             with self.subTest(**{k: str(v) for k, v in kwargs.items()}):
@@ -494,10 +634,23 @@ class SummarizerLogicTest(unittest.TestCase):
                 s = S.summarize(plan, recs)
                 self.assertEqual((s['overall'], s['edit']), (overall, edit))
                 self.assertEqual(s['edit_binding_for_v2_decision'], overall == 'PASS')
+                self.assertIn(s['overall'], S.CONSEQUENCES)
+                self.assertIn(s['edit'], S.EDIT_CONSEQUENCES)
         plan, recs = self.make(edit=(0, 0, 60, 60))
         self.assertEqual(len(S.summarize(plan, recs)['edit_signature_m_cells']), 8)
         plan, recs = self.make()
         self.assertEqual(S.summarize(plan, recs[:-1])['overall'], 'INCOMPLETE')   # a missing record
+        plan, recs = self.make()
+        self.assertEqual(S.summarize(plan, recs + recs[:1])['overall'], 'INCOMPLETE')   # a duplicated record
+
+    def test_split_classes(self):
+        plan, recs = self.make(split=True)
+        s = S.summarize(plan, recs)
+        self.assertEqual(s['split_classes'], {'SPLIT_HANDLED': 8})
+        plan, recs = self.make(split=True, edit=(50, 50, 200, 60))
+        self.assertEqual(S.summarize(plan, recs)['split_classes'], {'SPLIT_ONE_SIDED': 8})
+        held = S.summarize(*self.make())['reproduction_detail']['I1']['per_capture']['3205']['held_out_half']
+        self.assertEqual((held['groups'], held['expected_groups']), (311, 553))
 
 
 if __name__ == '__main__':

@@ -1,0 +1,139 @@
+{
+ "note": "Design-phase adversarial review (unregistered draft). Findings are addressed before registration.",
+ "design": {
+  "track": "B0 - carousel-period check on DEV (text-key coverage; memo section 3 step 5 and section 4 (3)); folder examples/dec01/b0-carousel/",
+  "files_written": [
+   "/home/user/kcbs-drm/examples/dec01/b0-carousel/protocol.md",
+   "/home/user/kcbs-drm/examples/dec01/b0-carousel/scripts/b0lib.py",
+   "/home/user/kcbs-drm/examples/dec01/b0-carousel/scripts/run_b0.py",
+   "/home/user/kcbs-drm/examples/dec01/b0-carousel/scripts/summarize_b0.py",
+   "/home/user/kcbs-drm/examples/dec01/b0-carousel/scripts/preflight.py",
+   "/home/user/kcbs-drm/examples/dec01/b0-carousel/tests/test_b0.py",
+   "/home/user/kcbs-drm/examples/dec01/b0-carousel/.gitignore (kept from draft, unchanged)"
+  ],
+  "summary": "B0 tests the frozen carousel tool v1 (recover_carousel_keys.py at 996bbe4) on the two registered DEV captures; nothing has run on DEV yet. The driver refuses to run unless protocol.md and MANIFEST.sha256 are committed and unmodified. Before anything is parsed it checks the frozen scripts against their commits, the dumps against split.json, and the two corpus files against pinned git blob ids.\n\nIt salvages the three named dumps as the benchmark did (--transport-only --save-packets) and rebuilds split.json's label set exactly: 1104 labels for 3205 and 582 for 6140. Before a key file's key bytes are read, its counters are checked against the sealed TEST window. Key files are used only as labels, never as seeds, and --allow-sealed-input is never passed.\n\nArm R (binding) runs the tool seedless with --holdout 0.5 and an explicit corpus list, under two readings: the other capture's items file (primary) and both DEV items files (the deployed default). It also repeats one run with a second hash seed. It must reproduce 623/623 and 365/365 with 0 wrong keys.\n\nArm E (binding) decrypts the labelled groups, deletes or inserts k = 1, 2, 3 or 5 blocks per pass after an edit point (three positions), re-encrypts each group with its own key and drops unlabelled groups. Each of the 48 cells is compared with a matched null that differs only by the edit.\n\nArm S (descriptive) cuts the edited capture at the edit point and runs each part separately, which is the per-segment use planned for session M.\n\nVerdicts: any wrong key in any arm stops track B. Otherwise the outcome is INCOMPLETE, FAIL_REPRO or PASS, crossed with EDIT_HANDLED (skip v2), EDIT_NOT_HANDLED (with or without the session-M signature) or EDIT_NOT_EVALUABLE. Each combination has a stated consequence, including for the session-M rebuild, which needs the user's OK and is not part of B0. Departures from the memo, prior uses of the data and the hygiene record are in protocol sections 7, 9 and 11.",
+  "code_checks": [
+   "unittest examples/dec01/b0-carousel/tests/test_b0.py: 31 tests, all OK, about 10 s, synthetic data only (TMPDIR in scratchpad)",
+   "Planted-edit source map: identity before E; delete skips exactly k blocks per pass (period P0-k); insert adds exactly k fill slots per pass and uses every source once, in order (period P0+k); bad arguments raise",
+   "build_cell on synthetic byte arrays: each tick re-encrypted with its own group's key, DU CRC recomputed, matched null equals the original, absent ticks absent only for the stated reasons, construction check flags a wrong P0, written files load in the frozen tool's loader, a corrupted CRC is refused",
+   "load_labels: sha256 checked before opening, sealed-window refusal before key bytes, content hash; rows outside the capture's groups not kept; candidates, labels and dropped counters computed correctly",
+   "Scoring by side and on the held-out subset; cell classes; session-M signature; planted-control helper",
+   "Frozen code: the tool, parse_text_records and tail_fill_audit equal their 996bbe4 blobs, and salvage equals its 9ad95df blob, with matching sha256",
+   "Corpus pins: equal HEAD's tree entries (git rev-parse HEAD:path, metadata only); file names carry the expected tags",
+   "Argument plumbing: every flag the driver passes and every forbidden flag exists in the frozen tool's --help; salvage --help lists --transport-only and --save-packets",
+   "holdout_half matches the tool's holdout_split",
+   "Every registered tool input and output path passes the tool's path guard",
+   "run_b0.py --plan: frozen_code_ok, split_sha256_ok, 138 planned runs (R 6, null 2, E+M 96, S 34)",
+   "Registered run refused before any data is read while protocol.md is uncommitted (unit test only; my direct --registered call was blocked by the permission system before it ran)",
+   "End to end on synthetic dumps (the frozen tool's Carousel fixture, corpus committed to a throwaway git repo): salvage and tool run as subprocesses, all three arms, every planned run recorded with rc 0 and 0 wrong keys, the two hash seeds agree, summarizer gives PASS; corpus blob mismatch refused before salvage; label-count mismatch stops after salvage and before any tool run; no overwrite; repository paths refused in synthetic configurations",
+   "Summarizer on fabricated records: every overall, edit and split branch; no capture-order rescue; seeded or holdout-block reports count as failed",
+   "Timing: one frozen-tool run on a DEV-sized synthetic carousel (1459 groups, period 1018, 12951 phrases) took 25 s, 913 keys, 0 wrong",
+   "Synthetic power check: del k=3 at f=0.5 -> period 1015 chosen but not confirmed (control +3 = P0 had 75 against 106), 0 keys, session-M signature; ins k=5 at f=0.25 -> 1023 confirmed, 126/299 against the matched null's 133/338 (HANDLED); 0 wrong keys"
+  ],
+  "estimated_registered_runtime": "About 40-75 min in one process: 138 frozen-tool runs, each about 10-30 s and none expected over 1 min (hard timeout 600 s), plus about 1 min of salvage. Not resumable: an interrupted run is INCOMPLETE and is rerun once from the start.",
+  "hygiene_notes": "Files read outside docs/ and the top-level scripts/: examples/nov28/prospective-acquisition/README.md; examples/nov28/blind-mask-benchmark/split.json (top-level keys, and only the dev split printed; sha256 taken); seal-M/classB-seal.json and seal-E/classB-seal.json (searched for corpus fields and hashes); examples/nov30/a3h/tcx20/results/wrong_key_check.json (structure, one row, sha256); examples/dec01/a3t-v2/scripts/run_v2.py (committed_unmodified) and the head of its MANIFEST; contrib/kcbsdrm/README.md and contrib/kcbsdrm/scripts pair_records.py, pair_segments.py, pair_crcfix.py, pair_fill.py, pair_plaintext.py, pair_analyze.py (grep lines of code only, to trace corpus provenance). Non-recursive ls of examples/dec01/, examples/dec01/a3t-v2/ and its scripts/, and my own folder.\n\nGit metadata only: ls-tree, cat-file -s and log for the two corpus files.\n\nBorderline items: (1) git show --stat 2fe3e43 printed the names (not contents) of files that commit added, including sealed TEST items/text files and March transfer dumps. (2) Lines 500-640 of scripts/test_recover_carousel_keys.py list sealed file names in its exclusion test. (3) grep -rn 623 over docs/ and scripts/*.py printed one sha256 line of scripts/run_sealed_test.py; nothing was run. (4) The killed attempt's draft pinned corpus sha256 values of unknown provenance; I removed them, and whether that attempt hashed the corpus files is unknown. (5) A direct run_b0.py --registered call was blocked by the permission classifier before it ran; it would have refused at the protocol check.\n\nNo DEV capture, DEV key file or corpus file was opened, stat'd or hashed; no TEST, transfer, syn-test or session M/E data was touched; no glob or walk under contrib/ or examples/; no --allow-sealed-input. Timing and power checks used synthetic data in the scratchpad (one process at a time, under 10 min each). E1's folder and process untouched; no git add, commit or push. I removed only the __pycache__ folders my own py_compile created.\n\nNote: the snapshot commit 0394a2a, 'Design drafts in progress (NOT registered)', contains an intermediate version of the B0 scripts. My working tree is newer, and protocol.md is untracked, so registration must be a new commit.",
+  "open_questions_for_user": [
+   "Approve the freeze (preflight.py --write, then commit protocol.md, MANIFEST.sha256, scripts/, tests/ and .gitignore together) and the registered run (about 40-75 min, one process at nice 10) while E1 uses 3 cores?",
+   "996bbe4's commit message is the only receipt for 623/623 and 365/365 and does not name the corpus. Is it acceptable that reproduction counts under either reading (each capture with the other's items file, or both files), with 0 wrong keys required under both?",
+   "If keys_2026-11-25.npz has any row in the sealed TEST counter window 43,730,000-43,772,000, the driver halts before reading key bytes. How should B0 proceed in that case?",
+   "The seeded 50% holdout (423/553, 226/294) is not reproduced because B0 loads no seeds; only the denominator and the seedless recovery on that half are reported. Do you want a seeded arm that passes the DEV labels as seeds? That would need your explicit OK.",
+   "The snapshot commit 0394a2a contains an intermediate draft of the B0 scripts. Should registration supersede it with a fresh commit, as the protocol assumes?"
+  ]
+ },
+ "review": {
+  "findings": [
+   {
+    "severity": "should-fix",
+    "where": "protocol.md s1 Q2, s5.3-5.5, s8 (line 435 'predicts nothing about the DEV verdict'); b0lib.py HANDLED_RATIO (l.111)",
+    "problem": "The binding planted-edit verdict follows from v1's design, not from data. choose_period picks one period per capture, and gate A matches record families by offset mod P, so no single P explains a capture that has about 2 or more passes on each side of a period change. For k<=3 the old period is one of the +-3 controls, so the run confirms nothing and recovers 0 keys (the session-M signature). For k=5 the planted period is confirmed, but only the last pre-edit pass survives. Every f=0.5 cell on 3205 (about 4 passes) is therefore FAILED or ONE_SIDED, so EDIT_HANDLED, the memo's 'skip v2' branch, is practically unreachable, and EDIT_NOT_HANDLED with signature M is close to certain. HANDLED appears only where one side has about 1 pass or less, and the k=5 class depends on pass count (the surviving pre-edit share is about 1/pre_passes), right at the 0.5 threshold. The protocol presents Q2 as an open test and says the synthetic check 'predicts nothing about the DEV verdict'; both are wrong.",
+    "evidence": "scripts/recover_carousel_keys.py:441-448 (family = offset mod P), 489-524 (one period, +-3 controls, confirmation needs more than 2x the best control). The designer's own power check: del k=3 f=0.5 gave 0 keys with signature M. Reviewer probe on a synthetic carousel (frozen tool, 4.2 passes, P0=805; /tmp/claude-0/-home-user-kcbs-drm/19d9c1bf-5b36-53c1-a81a-424e4b475762/scratchpad/review-b0/probe_cells.py): ins5 f0.5 -> ONE_SIDED (pre ratio 0.36, post 0.69; period 810 confirmed); del1 f0.5 -> FAILED, signature M (804 not confirmed, +1 control 51 against 102); ins2 f0.25 (1.05 pre passes) -> HANDLED (0.95/0.89). 0 wrong keys in every run.",
+    "fix": "State the predicted class for each cell from pre_passes and post_passes before the run, and remove the 'predicts nothing' sentence. Recast the binding content of Q2 as two things: (a) 0 wrong keys across planted edits, the safety claim that bears on pro-M-B and pro-E-B; (b) whether the session-M signature reproduces at DEV pass counts. Either say plainly that EDIT_HANDLED is effectively unreachable, so B0 leaves the memo's default (v2 not skipped) unchanged, or define 'handled' only over cells with at least 2 passes per side. Report the k=5 ratios against the mechanical expectation (1/pre_passes) rather than a flat 0.5."
+   },
+   {
+    "severity": "should-fix",
+    "where": "b0lib.construction_check (l.398-403), period_from_plaintext(..., lo=E); protocol s4.4 and s5.3 NOT_EVALUABLE",
+    "problem": "The construction check counts only repeat pairs with both copies at or after E. When the post-edit region is about 1.1 passes or less, almost no true-period pairs exist, and short within-pass repeats of 60 blocks or more (common phrases, per-item blocks) win the mode, so the check reports 'failed'. Every f=0.75 cell then becomes NOT_EVALUABLE by artefact, and so would the f=0.5 cells of any DEV capture with about 2 passes (P0 is unknown at design time; the tool's docstring cites 969 and 700, and 682 groups at P0=969 is about 2.1 passes). That wastes about a third of the 96 E/M runs and can push the design toward the EDIT_NOT_EVALUABLE threshold (fewer than 24 of 48 evaluable).",
+    "evidence": "Reviewer probe (/tmp/claude-0/-home-user-kcbs-drm/19d9c1bf-5b36-53c1-a81a-424e4b475762/scratchpad/review-b0/probe_check.py, synthetic): 4.2 passes, f=0.75 -> 7 of 8 cells 'failed' (mode distance 80 with 5-9 counts, against 5-8 at the planted period); 2.9 passes, f=0.75 -> 8 of 8 'failed'. All f=0.25 and f=0.5 cells were 'ok'. In probe_cells.py, del2 f0.75 was classed NOT_EVALUABLE for this reason, although the edited capture was built correctly.",
+    "fix": "Count pairs whose later copy is at or after E, so that pre-to-post pairs (distance P0-k or P0+k for the first post pass) count; or restrict the histogram to |d-P0| <= 10; or replace the check with a direct check of the source map (source_of is already unit-tested). Alternatively drop f=0.75 and say so. Rerun the code checks after the change."
+   },
+   {
+    "severity": "should-fix",
+    "where": "protocol s10 'Container restarts' and s5.5 INCOMPLETE row; run_b0.execute (refuses if results or work exist; no resume)",
+    "problem": "The registered run takes 40-75 min, cannot resume, and is retried once; a second INCOMPLETE ends B0 without a verdict. This container restarted twice within about 30 min during E1 (01:48 and 02:17 UTC), and both restarts killed background processes. As registered, B0 has a high chance of ending without a verdict, which would force an unplanned amendment to add resume logic.",
+    "evidence": "docs/handoff-2026-12-01.md:28 (two restarts; E1 resumed with a determinism check). protocol.md lines 474 and 316. run_b0.py:329-334.",
+    "fix": "Make the run resumable now, before registration (E1 pattern): verify salvage outputs and labels against the hashes in b0_run.json; keep only runs whose record and keys.npz content hash agree; delete a partial last run folder; continue in plan order; repeat the last completed run as a determinism check. Register this, and allow resumes after environment interruptions instead of 'rerun once'."
+   },
+   {
+    "severity": "should-fix",
+    "where": "protocol s5.2 (line 285 'strictest form'), s5.5 PASS rows, s7 departure 1",
+    "problem": "B0 never runs v1's seeded path: seeds in period detection, audit_seeds, and XOR-link from seeds. That is the configuration actually deployed for class B in sessions M and E (seeded from class A), and the memo's session-M GO rule includes 'held-out seeds with 0 wrong'. Calling the seedless run the 'strictest form' of the held-out-seed criterion misreads it. PASS then certifies v1 for the session-M run, a seeded use, without the seeded code ever running here. Arm E's comparison with session M also sets a seedless run beside a seeded one.",
+    "evidence": "examples/nov28/prospective-acquisition/README.md:86-87 ('seeded only from this acquisition's own class-A (fill-crib) keys'). recover_carousel_keys.py:760-764 (seeds enter `start` for choose_period) and 775-783 (seed audit). protocol.md:285 and 318-319.",
+    "fix": "Drop 'strictest form'. State in s1, s5.5 and s7 that B0 certifies the seedless path only, and that the session-M run's own held-out-seed check covers the seeded path. Note in the signature-M rows that session M was seeded. Optionally, with the user's OK, add a seeded arm: the driver writes a benchmark-labels npz holding only the checked L rows and passes it with --seeds/--holdout 0.5, so load_seeds never reads the contrib key file. This would reproduce 423/553 and 226/294."
+   },
+   {
+    "severity": "should-fix",
+    "where": "protocol s10 step 2 ('must not overlap E1 beyond one worker'); s7 (not listed)",
+    "problem": "Running B0 alongside E1 means 4 concurrent workers, while the memo caps concurrent jobs at 3. The protocol treats the overlap as allowed and does not list it as a departure.",
+    "evidence": "docs/next-steps-memo-2026-12-01.md s3 step 0: 'Cap concurrent jobs at 3 workers.' E1 runs e1_adapter.py with --workers 3 (handoff:27).",
+    "fix": "Either schedule B0 after E1 finishes, or list the fourth worker as a departure that needs the user's explicit OK."
+   },
+   {
+    "severity": "should-fix",
+    "where": "protocol s2.2 'Provenance (checked in code, without opening the files)'",
+    "problem": "The provenance argument leaves out that the pair pipeline which produced items_*.json starts by default from LM keys in reference/sidechannel_text_2026-11-25.txt, the file family s2.2 itself excludes because its provenance is not established. It also leaves out that pair_crcfix2 trains its language model on an environment-chosen list of earlier *_crc.txt files (KCBS_SC_CORPUS). The environment used for the 1246 merged file is unknown. The conclusion (no TEST text in the corpus) is probably still right, because the tool reads only CRC-verified ok rows, which are DEV broadcast plaintext. But the stated argument does not establish it.",
+    "evidence": "contrib/kcbsdrm/scripts/pair_segments.py:4, 21 (default LMKEYS = ../reference/sidechannel_text_2026-11-25.txt); contrib/kcbsdrm/scripts/pair_crcfix2.py:26-28 (KCBS_SC_CORPUS); pair_records.py:60, 449 (verified records, tag=TAG from pair_segments via pair_crcfix:19); recover_carousel_keys.py:204 (only rows with ok).",
+    "fix": "Add these facts to s2.2. Argue explicitly that ok rows are CRC-verified DEV plaintext, so no TEST or transfer text enters even if a model trained on such text helped recover it. Note that these two files are exactly the deployed default corpus of sessions M and E, which is the corpus that matters for reproduction."
+   },
+   {
+    "severity": "should-fix",
+    "where": "protocol s2.2 I1/I2 (l.71-73), s5.2 rule 3-4 (REPRODUCED_I2 counts as PASS)",
+    "problem": "The receipt says 'leave-one-capture-out', and the tool's own test shows what that means: --phrase-exclude on the target capture's items file, which leaves the other file (I1). I2 puts the target's own text in the corpus, and that text was decoded with the DEV labels. A PASS through I2 alone would mean the receipt's described procedure did not reproduce, and it would certify a configuration (corpus containing the target's text) that does not match session M. Yet the verdict and consequence are the same as for I1.",
+    "evidence": "scripts/test_recover_carousel_keys.py:554-562 (resolve_corpus(extra_excludes=['*items_2026-11-25.json']) -> the 1246 file only). summarize_b0.reproduction(): PASS if either I1 or I2 reproduces.",
+    "fix": "Cite that test as the evidence for I1. Make REPRODUCED_I2 a distinct outcome with a stated, limited consequence, for example 'receipt description mismatch; seedless certification only under an own-text corpus; diagnosis note before session-M use'. Or report I2 descriptively only."
+   },
+   {
+    "severity": "nit",
+    "where": "run_b0.check_static_inputs (corpus 'tag' check); protocol s2.2 run-time checks",
+    "problem": "The tag check repeats what the blob pin already guarantees. If the merged file's tag string differed from its name, the run would halt on a file whose content is exactly what 996bbe4 used.",
+    "evidence": "Both corpus blobs are identical at 996bbe4 and HEAD (git rev-parse 996bbe4:<path> == HEAD:<path>: dd691ca7..., 91947121...). The tag is set by the KCBS_SC_TAG environment variable (pair_segments.py:20), not checked against content.",
+    "fix": "Record the tag descriptively instead of halting on it, or state why a tag mismatch should invalidate a blob-pinned file."
+   },
+   {
+    "severity": "nit",
+    "where": "protocol s2.3 held-out half, s5.2 FAIL_REPRO",
+    "problem": "The receipt does not name the label set it scored against (L, strict, or all fully supported rows). The rule needs agree = overlap = 623/365 against L exactly, and the held-out-half size, the one quantity that can confirm L (553/294), is descriptive only. A count that is higher with 0 wrong keys also ends in FAIL_REPRO and a B0.1 cycle.",
+    "evidence": "996bbe4 commit message; split.json dev: strict 1027/513 against labelled 1104/582; b0lib.EXPECTED_HOLDOUT_GROUPS is used only for display.",
+    "fix": "Register beforehand: |held-out half| equal to 553/294 confirms the receipt used L; a mismatch is reported as a label-set difference. Also report the overlap against all fully supported rows including dropped ones (the outside comparison already allows this), so a FAIL_REPRO can be diagnosed without an amendment."
+   },
+   {
+    "severity": "nit",
+    "where": "protocol s2.4 and s5.2 STOP (suspects kept in L for arm R)",
+    "problem": "A disagreement on one of the 11 suspect labels counts as a wrong key and stops track B irreversibly, even though these labels are suspect (10 of them are 3205 groups with all 15 TCX20 role-0 frames failing the exact gate).",
+    "evidence": "examples/nov30/a3h/tcx20/results/wrong_key_check.json: 11 groups (10 in 3205, 1 in 6140), e.g. 43679637 with tcx20_failing 15/15.",
+    "fix": "Keep STOP as the memo requires, but pre-register how a disagreement on a suspect group will be diagnosed (for example with role-0 gate evidence for both keys) and how that diagnosis is reported."
+   },
+   {
+    "severity": "nit",
+    "where": "protocol s4.2 consequences of the construction",
+    "problem": "Planted edits are easier on recall than real edits. Inserted 0xBB blocks give correct fill proposals. Post-edit content is old text that the I1 corpus covers, whereas real edits bring new text. Only labelled (fill-crib-keyed) groups are present. None of this affects matched ratios much, but it should be stated.",
+    "evidence": "b0lib.build_cell (FILL for inserted slots); recover_carousel_keys.propose (fill proposals when the following block is a header, or by trigrams).",
+    "fix": "Add these points to the consequences list."
+   },
+   {
+    "severity": "nit",
+    "where": "protocol s11 hygiene record",
+    "problem": "Two items belong in the project's pending hygiene record, not only in s11. First, files were written outside any track folder around the killed attempt: scripts/__pycache__/recover_carousel_keys.cpython-313.pyc (01:57 UTC) and test_recover_carousel_keys/test_text_records .pyc (02:00 UTC). They are gitignored, and which session wrote them is not established. Second, the `git show --stat 2fe3e43` listing printed the names of sealed TEST and transfer files.",
+    "evidence": "ls --full-time scripts/__pycache__; protocol.md:492.",
+    "fix": "Record both in the pending hygiene record (memo s3 step 0). Do not delete the .pyc files without checking which session created them."
+   },
+   {
+    "severity": "nit",
+    "where": "protocol s5.5 INCOMPLETE row",
+    "problem": "'Fix the environment only' assumes every failure comes from the environment. A deterministic non-zero exit of the tool on one constructed capture would recur on the retry and end B0 without a verdict.",
+    "evidence": "summarize_b0: any rc != 0 counts as an error, which gives INCOMPLETE.",
+    "fix": "Say how a failure that reproduces on the retry is reported (for example the cell counts as NOT_EVALUABLE, with the reason, plus an addendum)."
+   }
+  ],
+  "overall": "Register after fixes. I found no blocker. Hygiene enforcement in code is sound: protocol.md and MANIFEST must be committed and unmodified; the frozen tool, its two imports and salvage are blob- and sha-checked (verified: eb5e60d4, 9a8a451c, c3d63a41, 2033fc98); dumps are checked against split.json before parsing; the sealed-window check runs before key bytes are read; the corpus is an explicit list; --allow-sealed-input and --seeds are refused. Cited numbers match split.json, the README and the 996bbe4 commit message, and the corpus blobs are unchanged since 996bbe4. I reran the 31 tests and they pass. Four things must be fixed before freezing. (1) State the planted-edit verdict v1's single-period design predicts, and recast Q2, because EDIT_HANDLED is practically unreachable. (2) Fix the construction check, which makes every f=0.75 cell NOT_EVALUABLE by artefact. (3) Make the 40-75 min run resumable, given two container restarts in 30 min. (4) Limit the PASS claims to the seedless path, since sessions M and E ran v1 seeded. Also list the fourth worker alongside E1 as a departure (or wait for E1), complete the corpus-provenance argument, and caveat any reproduction that passes only under I2."
+ }
+}

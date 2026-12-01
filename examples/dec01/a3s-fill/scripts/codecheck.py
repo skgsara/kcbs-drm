@@ -223,8 +223,30 @@ def check_decisions():
     cover = covered_fill == {'SHIP', 'NO_SHIP_MUSIC', 'NO_SHIP_SPEECH', 'INCONCLUSIVE_CAL'} and \
         covered_st == {'FILL_SUFFICES', 'STAGE2_PILOT', 'DROP_J0TO4_ONLY', 'DROP_NONE'}
     every_outcome_has_consequence = all(k in sf.CONSEQUENCES for k in covered_fill | covered_st | {'INVALID'})
+    # INVALID paths: (a) a validity control fails -> summarize() relabels both outcomes; (b) a source failed its
+    # pre-decode checks -> load_registered() reports it and invalid_summary() gives INVALID for both parts.
+    import tempfile
+    with tempfile.TemporaryDirectory(dir=fl.STUDY / 'results') as td:
+        reg = Path(td)
+        for s in fl.SOURCES[:-1]:
+            (reg / ('%s.json' % s)).write_text(json.dumps(dict(source=s, registration={})))
+        bad = fl.SOURCES[-1]
+        (reg / ('%s.FAILED.json' % bad)).write_text(json.dumps(dict(
+            source=bad, construction_ok=False, leak_positive_control_ok=True, registration={},
+            construction={'a3s_j2/0': dict(ok=False, no_truth_leak=False)})))
+        recs, failed, missing = sf.load_registered(reg)
+        inv = sf.invalid_summary(failed, recs)
+        (reg / ('%s.json' % fl.SOURCES[0])).unlink()
+        _, _, missing2 = sf.load_registered(reg)
+    invalid_path = dict(failed=sorted(failed), missing=missing, part_i=inv['part_i_mode_aware_fill']['outcome'],
+                        part_ii=inv['part_ii_stage1']['outcome'], failing=inv['failed_sources'][bad]['failing'],
+                        missing_after_unlink=missing2)
+    invalid_ok = (sorted(failed) == [bad] and not missing and inv['valid'] is False
+                  and invalid_path['part_i'] == invalid_path['part_ii'] == 'INVALID'
+                  and invalid_path['failing'] == ['a3s_j2/0'] and missing2 == [fl.SOURCES[0]])
     return dict(cases=res, all_branches_reached=cover, consequences_defined=every_outcome_has_consequence,
-                ok=bool(ok and cover and every_outcome_has_consequence))
+                invalid_failed_source_path=invalid_path, invalid_failed_source_path_ok=bool(invalid_ok),
+                ok=bool(ok and cover and every_outcome_has_consequence and invalid_ok))
 
 
 def check_refusals():
@@ -246,6 +268,13 @@ def check_refusals():
                        cwd=str(fl.ROOT), timeout=300)
     msg = (p.stderr or p.stdout).strip().splitlines()[-1:] or ['']
     out['summarize_registered'] = dict(returncode=p.returncode, message=msg[0][:400], refused=p.returncode != 0)
+    # The registered summarizer's provenance check refuses on its own, before the freeze, even given records.
+    import summarize_fill
+    try:
+        summarize_fill.registered_provenance([dict(registration=dict(protocol_sha256='x', manifest_sha256='y'))])
+        out['summarize_provenance_gate'] = dict(refused=False, message='provenance gate passed')
+    except SystemExit as e:
+        out['summarize_provenance_gate'] = dict(refused=True, message=str(e.code)[:400])
     out['registered_dir_absent'] = not (fl.STUDY / 'results/registered').exists()
     out['ok'] = all(v['refused'] for k, v in out.items() if isinstance(v, dict)) and out['registered_dir_absent']
     return out

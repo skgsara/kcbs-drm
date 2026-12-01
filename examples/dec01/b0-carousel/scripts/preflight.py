@@ -7,7 +7,8 @@ MANIFEST lines are "<value>  <entry>":
   <sha256>   <repo-relative path>   a file
   <version>  env:<module>           python or numpy version string
 The DEV dumps and key files are not listed: the driver checks them against split.json (pinned here) and b0lib,
-and hashes them only during the registered run.
+and hashes them only during the registered run.  The two DEV phrase-corpus files are not listed either: b0lib pins
+them by git blob id and the driver checks those (and records their sha256) during the registered run.
 """
 import hashlib
 import json
@@ -31,9 +32,9 @@ FROZEN = [
     'scripts/parse_text_records.py',
     'scripts/tail_fill_audit.py',
     'scripts/salvage_msc_packets.py',
+    'scripts/test_recover_carousel_keys.py',
+    'scripts/test_text_records.py',
     'examples/nov28/blind-mask-benchmark/split.json',
-    'contrib/kcbsdrm/reference/items_2026-11-25.json',
-    'contrib/kcbsdrm/reference/items_2026-11-25_1246KST_merged.json',
     'examples/nov30/a3h/tcx20/results/wrong_key_check.json',
     'env:python',
     'env:numpy',

@@ -34,8 +34,9 @@ ROOT = STUDY.parents[2]
 # ----------------------------------------------------------------------------------------------- registered inputs
 
 TOOL = 'scripts/recover_carousel_keys.py'
+SALVAGE = 'scripts/salvage_msc_packets.py'
 # path: (commit it must equal, git blob id, sha256).  The tool imports the next two; the benchmark salvaged DEV with
-# salvage_msc_packets.py at split.json's git_head 9ad95df, and it is unchanged since.
+# salvage_msc_packets.py at split.json's git_head 9ad95df, and it is unchanged since (its blob is the same at 996bbe4).
 FROZEN_CODE = {
     'scripts/recover_carousel_keys.py': ('996bbe4fcee4e075c243f4839feba72b35a8df5c',
                                          'eb5e60d4b96526d2bf410758fe2441a4b28ce48d',
@@ -54,11 +55,15 @@ SPLIT = 'examples/nov28/blind-mask-benchmark/split.json'
 SPLIT_SHA256 = 'b9708ca4c58bce9f4dddad8ce7d3311bfde53731808b186f25e68d7634bfebeb'
 SUSPECT_RECEIPT = 'examples/nov30/a3h/tcx20/results/wrong_key_check.json'
 SUSPECT_SHA256 = '67f0a61c546a1d4e050b72ddd33de87adce332c399e9020a87006faab4ccb7a7'
+# The two DEV phrase sources.  Pinned by git blob id (from `git ls-tree HEAD -- <path>`, a metadata read; their
+# content was not opened or hashed while B0 was designed).  The driver checks, before the tool reads them, that each
+# is tracked, unmodified against HEAD and has this blob id, then records its sha256 and its 'tag' field, which must
+# equal the file-name tag (contrib/kcbsdrm/scripts/pair_records.py writes items_<TAG>.json with tag=<TAG>).
 CORPUS_3205 = 'contrib/kcbsdrm/reference/items_2026-11-25.json'
 CORPUS_6140 = 'contrib/kcbsdrm/reference/items_2026-11-25_1246KST_merged.json'
-CORPUS_SHA256 = {
-    CORPUS_3205: '67ff049a9ea1511d0125ed89cc0dd84063d69bd6934418877290269a86fb81a0',
-    CORPUS_6140: 'a282808a4e65e7a7baaeac999915075acc11fcc73c545982b44a1308e9cfeeb8',
+CORPUS_BLOB = {
+    CORPUS_3205: 'dd691ca767197592bf7e02494be73e3f564a3713',
+    CORPUS_6140: '91947121f87b0e9dc4a5ad4fe58b0fbf28119be1',
 }
 CORPUS_TAG = {CORPUS_3205: '2026-11-25', CORPUS_6140: '2026-11-25_1246KST_merged'}
 # Same window as recover_carousel_keys.SEALED_COUNTER_WINDOWS (sealed TEST captures nov25-2242 .. nov26-1008).
@@ -74,7 +79,7 @@ CAPTURES = (
          keys=('contrib/kcbsdrm/keys/keys_2026-11-25.npz',
                '4f09ba2ddf55c9b03a39a5f634bcbbf2d415fcf257e2fcb350724fad38afece8',
                '8cec166f740ab877cc8ad2cda986fbcc79bf6b8184d6f550f68863c58c6c5ec0'),
-         candidates=1114, labelled=1104,
+         groups=1357, candidates=1114, labelled=1104,
          corpus_i1=(CORPUS_6140,), corpus_i2=(CORPUS_3205, CORPUS_6140)),
     dict(id='nov25-1246-6140-merged', short='6140',
          dumps=(('contrib/kcbsdrm/reference/sf_2026-11-25_1246KST_6140_merged.bin', 1498404,
@@ -82,26 +87,35 @@ CAPTURES = (
          keys=('contrib/kcbsdrm/keys/keys_2026-11-25_1246KST_merged.npz',
                '719f10b1570a56b4b32f588adade78e0be32d204e17eeea6ecec0e7f29d6cbe6',
                'fa6dd54ca73b04cb46215c2ee10d5f25ff0d85f74b57f02e2fcd95b4588c3288'),
-         candidates=586, labelled=582,
+         groups=682, candidates=586, labelled=582,
          corpus_i1=(CORPUS_3205,), corpus_i2=(CORPUS_3205, CORPUS_6140)),
 )
-# Reported by 996bbe4's commit message: leave-one-capture-out seedless runs agree with the frozen labels on
-# 623/623 and 365/365 overlapping groups, no wrong key.  The capture order is inferred (protocol section 3).
+# Reported by 996bbe4's commit message (the only receipt): "leave-one-capture-out seedless runs agree with the
+# frozen labels on 623/623 and 365/365 overlapping groups with no wrong key; 50% holdout recovers 423/553 and
+# 226/294 held-out groups, none wrong."  623 exceeds the 6140 capture's 582 labels, so 623 is the 3205 capture.
 EXPECTED_OVERLAP = {'3205': 623, '6140': 365}
+# Denominators of the seeded 50% holdout (seeds were the benchmark labels; B0 loads no seeds).  B0 reports only the
+# denominator check and its seedless recovery on the same held-out half (descriptive).
+EXPECTED_HOLDOUT_GROUPS = {'3205': 553, '6140': 294}
+HOLDOUT_FRACTION = 0.5
+HOLDOUT_SALT = 'carousel-holdout'      # the tool's default --holdout-salt
 
 # ----------------------------------------------------------------------------------------------- design constants
 
 KS = (1, 2, 3, 5)
 OPS = ('del', 'ins')
 FRACTIONS = (0.25, 0.50, 0.75)
+SPLIT_FRACTION = 0.50             # the oracle-split arm S (descriptive) is run at this fraction only
 MIN_PERIOD_DISTANCE = 60          # as the tool: repeat distances below this are not carousel periods
 MIN_SIDE_KEYS = 10                # a cell is evaluable when its matched null has >= this many correct keys per side
 HANDLED_RATIO = 0.5               # a side survives when edited correct keys >= this share of the matched null's
-TOOL_TIMEOUT_S = 600              # no single tool run may exceed 10 minutes
-TOOL_FLAGS = ('--holdout', '0.5')  # the memo's flag; a no-op without --seeds (protocol section 6, departure 1)
+TOOL_TIMEOUT_S = 600              # no single tool or salvage run may exceed 10 minutes
+TOOL_FLAGS = ('--holdout', '0.5')  # the memo's flag; a no-op without --seeds (protocol section 7, departure 1)
+SALVAGE_FLAGS = ('--transport-only', '--save-packets')   # = build_mask_benchmark.assemble_capture's call
 FORBIDDEN_FLAGS = ('--allow-sealed-input', '--seeds', '--capture-id', '--evs-check', '--proposal-cache',
                    '--period', '--no-phrases', '--link-rule', '--no-xorlink', '--keep-ambiguous-sources',
-                   '--link-any-trusted-source', '--no-seed-audit')
+                   '--link-any-trusted-source', '--no-seed-audit', '--phrase-exclude', '--min-period-distance',
+                   '--rounds', '--holdout-salt', '--split-json')
 FILL = np.full(16, 0xBB, np.uint8)
 ZERO = np.zeros(16, np.uint8)
 TAIL = slice(698, 714)
@@ -140,15 +154,15 @@ def keys_content_sha256(counters, ks):
                           + np.ascontiguousarray(ks, np.uint8).tobytes()).hexdigest()
 
 
-def git(*args):
-    return subprocess.run(['git', '-C', str(ROOT)] + list(args), capture_output=True, text=True)
+def git(*args, root=None):
+    return subprocess.run(['git', '-C', str(root or ROOT)] + list(args), capture_output=True, text=True)
 
 
-def committed_unmodified(rel):
+def committed_unmodified(rel, root=None):
     """True if rel is tracked, present in HEAD and identical to HEAD in the working tree (run_v2.py pattern)."""
-    return (git('ls-files', '--error-unmatch', rel).returncode == 0 and
-            git('cat-file', '-e', 'HEAD:' + rel).returncode == 0 and
-            git('diff', '--quiet', 'HEAD', '--', rel).returncode == 0)
+    return (git('ls-files', '--error-unmatch', rel, root=root).returncode == 0 and
+            git('cat-file', '-e', 'HEAD:' + rel, root=root).returncode == 0 and
+            git('diff', '--quiet', 'HEAD', '--', rel, root=root).returncode == 0)
 
 
 def check_frozen_code():
@@ -163,6 +177,17 @@ def check_frozen_code():
         rows.append(dict(path=rel, commit=commit, blob_at_commit=at_commit, blob_worktree=worktree,
                          sha256=got_sha, expected_blob=blob, expected_sha256=sha, ok=good))
     return ok, rows
+
+
+def check_corpus_blob(rel, blob, root=None):
+    """Before a corpus file is read: tracked, unmodified against HEAD, HEAD's blob and the working file's blob both
+    equal the pinned id.  Returns (ok, receipt row)."""
+    head_blob = git('rev-parse', f'HEAD:{rel}', root=root).stdout.strip()
+    work_blob = git('hash-object', rel, root=root).stdout.strip()
+    unmodified = committed_unmodified(rel, root=root)
+    ok = unmodified and head_blob == blob and work_blob == blob
+    return ok, dict(path=rel, expected_blob=blob, head_blob=head_blob, worktree_blob=work_blob,
+                    committed_unmodified=unmodified, ok=ok)
 
 
 # ----------------------------------------------------------------------------------------------- CRC and DUs
@@ -199,6 +224,13 @@ def write_units(path, units):
                 groups_ge2_phases=sum(1 for n in Counter(t // 3 for t in ticks).values() if n >= 2))
 
 
+def benchmark_groups(packets_npz):
+    """build_mask_benchmark.assemble_capture's group set: every counter with any CRC-good packet (packets.npz)."""
+    with np.load(packets_npz, allow_pickle=False) as d:
+        ticks = d['ticks'].astype(np.int64)
+    return {int(c) for c in np.unique(ticks // 3)}
+
+
 # ----------------------------------------------------------------------------------------------- labels
 
 def in_sealed_window(counters):
@@ -206,13 +238,15 @@ def in_sealed_window(counters):
     return int(sum(((counters >= lo) & (counters <= hi)).sum() for lo, hi in SEALED_WINDOWS))
 
 
-def load_labels(path, sha256, content_sha256, dropped):
+def load_labels(path, sha256, content_sha256, dropped, groups):
     """Labels from a contrib key archive, after the registered checks (protocol section 2.3).
 
-    The file's sha256 is checked before it is opened; its counters are checked against the sealed TEST window
-    before its key bytes are read; then its content hash.  L = rows whose 16 bytes are all crc_supported, minus
-    split.json's dropped counters.  Returns (L, reference, info): reference holds every other row (dropped or
-    partially supported) for descriptive comparison only.
+    Order: the file's sha256 is checked before it is opened; its counters are checked against the sealed TEST window
+    before its key bytes are read; then its content hash.  As build_mask_benchmark.build_real does, only rows whose
+    counter is one of the capture's benchmark groups (`groups`) take part; other rows are counted, never kept.
+    candidates = those rows with all 16 bytes crc_supported; L = candidates minus split.json's dropped counters.
+    Returns (L, reference, info): reference holds the other in-capture rows (dropped or partially supported) for
+    descriptive comparison only.
     """
     got = sha256_file(path)
     if got != sha256:
@@ -230,19 +264,34 @@ def load_labels(path, sha256, content_sha256, dropped):
     if len(set(counters.tolist())) != len(counters):
         raise SystemExit(f'{path}: duplicate counters')
     dropped = set(int(c) for c in dropped)
+    groups = set(int(c) for c in groups)
     full = sup.all(axis=1)
     L, reference = {}, {}
+    not_received = candidates = dropped_applied = 0
     for c, k, s, f in zip(counters.tolist(), ks, sup, full):
+        if c not in groups:
+            not_received += 1
+            continue
+        candidates += int(f)
         if f and c not in dropped:
             L[c] = k.copy()
         else:
+            dropped_applied += int(f and c in dropped)
             reference[c] = dict(key=k.copy(), supported=s.copy(), dropped=c in dropped, full=bool(f))
     info = dict(path=str(path), sha256=got, content_sha256=content, rows=int(len(counters)),
-                all16_supported=int(full.sum()), dropped_registered=len(dropped),
-                dropped_applied=int(sum(1 for c, f in zip(counters.tolist(), full) if f and c in dropped)),
-                labels=len(L), counter_min=int(counters.min()) if len(counters) else None,
-                counter_max=int(counters.max()) if len(counters) else None)
+                rows_not_in_capture_groups=not_received, candidates=candidates,
+                dropped_registered=len(dropped), dropped_applied=dropped_applied,
+                dropped_not_candidates=sorted(dropped - set(L) - {c for c, r in reference.items() if r['full']}),
+                labels=len(L))
     return L, reference, info
+
+
+def holdout_half(labels, received, fraction=HOLDOUT_FRACTION, salt=HOLDOUT_SALT):
+    """The groups recover_carousel_keys.holdout_split would hold out had `labels` (restricted to the DU-received
+    groups, as the tool restricts seeds) been passed as seeds.  Same hash rule as the tool."""
+    seeds = {c for c in labels if c in received}
+    return {c for c in seeds
+            if int.from_bytes(hashlib.sha256(f'{salt}:{c}'.encode()).digest()[:8], 'big') < fraction * 2 ** 64}
 
 
 # ----------------------------------------------------------------------------------------------- planted edits
@@ -294,6 +343,11 @@ def build_cell(units, labels, E, P0, op, k):
     return edited, null, edited_plain, dict(n)
 
 
+def split_at(units, E):
+    """Oracle segmentation for arm S: (ticks < E, ticks >= E)."""
+    return ({t: r for t, r in units.items() if t < E}, {t: r for t, r in units.items() if t >= E})
+
+
 def repeat_distances(plain, min_distance=MIN_PERIOD_DISTANCE, lo=None):
     """Histogram of distances from each block to its next identical copy >= min_distance away (fill and zero
     blocks skipped).  With lo, only blocks at ticks >= lo take part."""
@@ -337,9 +391,13 @@ def side_of(counter, E):
     return 'straddle'
 
 
+def planted_period(P0, op, k):
+    return P0 if (op is None or k == 0) else (P0 - k if op == 'del' else P0 + k)
+
+
 def construction_check(edited_plain, E, P0, op, k):
     """The post-edit region's own repeat-distance mode must be the planted period P0 -/+ k when it recurs at all."""
-    want = P0 if (op is None or k == 0) else (P0 - k if op == 'del' else P0 + k)
+    want = planted_period(P0, op, k)
     got, top = period_from_plaintext(edited_plain, lo=E)
     status = 'not_applicable' if got is None else ('ok' if got == want else 'failed')
     return dict(expected_post_period=int(want), post_period=got, post_histogram_top=top, status=status)
@@ -353,9 +411,10 @@ def load_keys_npz(path):
                 [str(p) for p in z['provenance']], str(z['content_sha256']))
 
 
-def score_keys(path, truth, E=None, suspect=()):
+def score_keys(path, truth, E=None, suspect=(), subset=None):
     """Score a tool keys.npz against truth {counter: key}.  A key on a truth counter that differs in any byte is
-    wrong.  With E, also split by side of the edit point (pre, straddle, post)."""
+    wrong.  With E, also split by side of the edit point (pre, straddle, post).  With subset (a set of counters),
+    also report the keys on that subset (the held-out half)."""
     counters, ks, prov, content = load_keys_npz(path)
     if keys_content_sha256(counters, ks) != content:
         raise ValueError(f'{path}: content_sha256 does not match its arrays')
@@ -363,6 +422,7 @@ def score_keys(path, truth, E=None, suspect=()):
     out = dict(keys=len(counters), in_truth=0, agree=0, wrong=0, outside_truth=0, content_sha256=content,
                by_provenance={}, wrong_list=[])
     sides = {s: dict(keys=0, agree=0, wrong=0) for s in ('pre', 'straddle', 'post')} if E is not None else None
+    sub = dict(groups=len(subset), recovered=0, agree=0, wrong=0) if subset is not None else None
     for c, key, p in zip(counters, ks, prov):
         bp = out['by_provenance'].setdefault(p, dict(keys=0, agree=0, wrong=0, outside_truth=0))
         bp['keys'] += 1
@@ -381,14 +441,19 @@ def score_keys(path, truth, E=None, suspect=()):
             s = sides[side_of(c, E)]
             s['keys'] += 1
             s['agree' if ok else 'wrong'] += 1
+        if sub is not None and c in subset:
+            sub['recovered'] += 1
+            sub['agree' if ok else 'wrong'] += 1
     if sides is not None:
         out['by_side'] = sides
+    if sub is not None:
+        out['subset'] = sub
     return out
 
 
 def compare_outside(path, truth, reference):
-    """Descriptive: tool keys on groups outside truth, compared with the key file's other rows (dropped or
-    partially supported).  Never counted as right or wrong."""
+    """Descriptive: tool keys on groups outside truth, compared with the key file's other in-capture rows (dropped
+    or partially supported).  Never counted as right or wrong."""
     counters, ks, _, _ = load_keys_npz(path)
     n = Counter()
     for c, key in zip(counters, ks):
@@ -413,6 +478,7 @@ def tool_summary(report):
     ctl = period.get('gate_a_controls') or {}
     at_p = rec.get(str(p)) if p is not None else None
     best_ctl = max(ctl.values()) if ctl else None
+    best_off = (max(ctl, key=lambda o: (ctl[o], o)) if ctl else None)
     signature_m = bool(report.get('status') == 'no_confirmed_period' and at_p and best_ctl is not None
                        and best_ctl >= 0.5 * at_p)
     xl = report.get('xorlink', {}) or {}
@@ -420,7 +486,7 @@ def tool_summary(report):
     return dict(status=report.get('status'), received_groups=report.get('received_groups'),
                 proposals=report.get('proposals'), proposals_by_class=report.get('proposals_by_class'),
                 period=p, confirmed=period.get('confirmed'), period_reason=period.get('reason'),
-                recurring_at_period=at_p, controls=ctl, best_control=best_ctl,
+                recurring_at_period=at_p, controls=ctl, best_control=best_ctl, best_control_offset=best_off,
                 candidates_recurring=rec, distance_histogram_top=period.get('distance_histogram_top'),
                 signature_m=signature_m,
                 xorlink_blocked=xl.get('blocked'), xorlink_links=xl.get('links'),
@@ -430,6 +496,16 @@ def tool_summary(report):
                 corpus_files=[f.get('path') for f in (report.get('corpus', {}) or {}).get('files', [])],
                 corpus_phrases=(report.get('corpus', {}) or {}).get('phrases'),
                 inputs=report.get('inputs'), git_head=report.get('git_head'))
+
+
+def planted_control(summary, planted):
+    """Which period the tool chose relative to P0 and the planted period, and the control count at the other one
+    when it lies within the tool's +-3 controls (the session-M mechanism).  Descriptive."""
+    p = summary.get('period')
+    if p is None or planted is None:
+        return dict(chose_planted=None, offset_to_planted=None, control_at_planted=None)
+    return dict(chose_planted=(p == planted), offset_to_planted=planted - p,
+                control_at_planted=(summary.get('controls') or {}).get(f'{planted - p:+d}'))
 
 
 def classify_cell(edit_score, null_score, min_side=MIN_SIDE_KEYS, ratio=HANDLED_RATIO, construction='ok'):

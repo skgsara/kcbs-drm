@@ -372,18 +372,36 @@
   ],
   "all_branches_reached": true,
   "consequences_defined": true,
+  "invalid_failed_source_path": {
+   "failed": [
+    "wangjaesan-02-seashore"
+   ],
+   "missing": [],
+   "part_i": "INVALID",
+   "part_ii": "INVALID",
+   "failing": [
+    "a3s_j2/0"
+   ],
+   "missing_after_unlink": [
+    "librivox-en-spc160-anticipation"
+   ]
+  },
+  "invalid_failed_source_path_ok": true,
   "ok": true
  },
  "refusals": {
-  "run_fill_registered": {
-   "returncode": 1,
-   "message": "registered run refused: not committed in git or modified since HEAD: examples/dec01/a3s-fill/MANIFEST.sha256, examples/dec01/a3s-fill/protocol.md, examples/dec01/a3s-fill/scripts/fill_lib.py, examples/dec01/a3s-fill/scripts/run_fill.py, examples/dec01/a3s-fill/scripts/summarize_fill.py, examples/dec01/a3s-fill/scripts/preflight.py, examples/dec01/a3s-fill/scripts/codecheck.py",
-   "refused": true
+  "run_fill_registered_gate": {
+   "refused": true,
+   "message": "registered run refused: not committed in git or modified since HEAD: examples/dec01/a3s-fill/MANIFEST.sha256, examples/dec01/a3s-fill/protocol.md, examples/dec01/a3s-fill/scripts/run_fill.py, examples/dec01/a3s-fill/scripts/summarize_fill.py, examples/dec01/a3s-fill/scripts/codecheck.py"
   },
   "summarize_registered": {
    "returncode": 1,
-   "message": "missing /home/user/kcbs-drm/examples/dec01/a3s-fill/results/registered/librivox-en-spc160-anticipation.json: the registered run is incomplete",
+   "message": "the registered run is incomplete; missing: librivox-en-spc160-anticipation, librivox-en-spc160-duringmusic, librivox-en-spc160-withaflower, librivox-ko-hyun-01, librosa-brahms, librosa-fishin, librosa-vibeace, nov27-programme, wangjaesan-02-seashore",
    "refused": true
+  },
+  "summarize_provenance_gate": {
+   "refused": true,
+   "message": "registered summary refused: examples/dec01/a3s-fill/protocol.md is not committed in git or is modified since HEAD"
   },
   "registered_dir_absent": true,
   "ok": true
@@ -391,12 +409,12 @@
  "preflight": {
   "frozen": false,
   "current": {
-   "examples/dec01/a3s-fill/protocol.md": "57174bde87880c8ce30ae96e80ab21fca1e22ceb46a8ca51669554d292e76860",
-   "examples/dec01/a3s-fill/scripts/fill_lib.py": "10ae11cc071b572e0975114e3be08b57830c6af02f8a19b24a71b21fa17bab42",
-   "examples/dec01/a3s-fill/scripts/run_fill.py": "99bec9cf4e323d73d6d5a330ee54c9abb92a737eb33ce1cfcfd7bfaf1ad57a14",
-   "examples/dec01/a3s-fill/scripts/summarize_fill.py": "1085c05c6c8bf94735a903456a2fc17e2ebe6f5481e00ee2cb70c138b2e38e9d",
+   "examples/dec01/a3s-fill/protocol.md": "4a9d1b615d100023c65e33288937a3580e6bbbb6ae997755915a2e99f98bd24d",
+   "examples/dec01/a3s-fill/scripts/fill_lib.py": "eb61ce711659919524a312378c65891a1c143fde4e3dd177f52b001abfbcdede",
+   "examples/dec01/a3s-fill/scripts/run_fill.py": "a811b90560ec9613be48f2711c5694d45b86fcf3e38976797f06d751843fd2eb",
+   "examples/dec01/a3s-fill/scripts/summarize_fill.py": "ed31e043bda770cb51227d4ff0f6b9fb8e42a878dbc0563d795d8ab42f5799f1",
    "examples/dec01/a3s-fill/scripts/preflight.py": "2451c772d05f98d0b74a11f1d41dff5cc78d628a1ae53ec1134f4a6b6c7f56fb",
-   "examples/dec01/a3s-fill/scripts/codecheck.py": "e0ff059cead985e4e3d7f760ae67e30210dabe6372298ea072ca9774e8c99f63",
+   "examples/dec01/a3s-fill/scripts/codecheck.py": "05f4ea37fe10c39a35e2e9e4dafb890cd82efa9082a17ae23fad27dccbe5b29f",
    "examples/nov30/byte-sensitivity/steady.py": "f09b2cd1d23d189f0b98e0a99082190a03a80431997d7fb1400e90cf9cc287f3",
    "examples/nov30/byte-sensitivity/steady.json": "b75a93fa30a32034f9162dd39c9f4caaaaafa2b354a9843f20e2861879371f2f",
    "scripts/evs_candidates.py": "1a9d83e747a531c13a23121de23aa5a524ecdcf20e447f42bad574b32a0c6e1d",
