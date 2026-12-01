@@ -61,6 +61,32 @@ def check_gsc(directory, fields):
                 upper_band_absolute_slots=int(absolute[:, 8:].all(axis=1).sum()), longest_low_shape_run_slots=int(lengths.max()))
 
 
+def check_hq_switch(directory, assembly):
+    summary = assembly["direct_hq_switch"]
+    path = directory / summary["file"]
+    with np.load(directory / assembly["direct_slots"]["file"], allow_pickle=False) as raw:
+        ticks, words, known = (raw[key] for key in ("ticks", "direct_octets", "direct_octet_mask"))
+    switching = known[..., 0] & (words[..., 0] == 0xfa)
+    track0 = switching & known[..., 26] & known[..., 27] & known[..., 30]
+    track3 = switching & known[..., 29] & known[..., 30]
+    row, slot = np.nonzero(track0 | track3)
+    expected_tracks = np.zeros((len(slot), 4), bool)
+    expected_tracks[:, 0], expected_tracks[:, 3] = track0[row, slot], track3[row, slot]
+    with np.load(path, allow_pickle=False) as data:
+        samples, tracks = data["pulses"], data["known_tracks"]
+        if (not np.array_equal(data["ticks"], ticks[row]) or not np.array_equal(data["slots"], slot)
+                or tracks.dtype != bool or not np.array_equal(tracks, expected_tracks)
+                or samples.shape != (len(slot), 64) or samples.dtype != np.int8
+                or np.any(samples.reshape(len(slot), 16, 4) * ~tracks[:, None, :])):
+            raise ValueError(f"HQ transition samples or coordinates disagree in {path}")
+    counts = dict(fa_slots=int(switching.sum()), slots_with_tracks=len(slot), tracks_by_number=tracks.sum(0).tolist(),
+                  known_samples=int(16 * tracks.sum()), occupied_samples=int(np.count_nonzero(samples)),
+                  signed_unit_pulses=int(np.abs(samples).sum()))
+    if any(summary[k] != v for k, v in counts.items()):
+        raise ValueError(f"HQ transition counts disagree in {path}")
+    return dict(sha256=sha256(path), **counts)
+
+
 def check(directory, assembly):
     fields = assembly["direct_acoustics"]
     table = directory / fields["file"]
@@ -119,19 +145,41 @@ def check(directory, assembly):
                 innovation_sha256=sha256(archive), verified_words=assembly["coverage"]["supplied_audio_words"])
     if "direct_gsc_envelope" in assembly:
         result["gsc"] = check_gsc(directory, assembly["direct_gsc_envelope"])
+    if "direct_hq_switch" in assembly:
+        result["hq_switch"] = check_hq_switch(directory, assembly)
     return result
 
 
-def receipt(directory):
+def receipt(directory, default_run=None):
     report_file = directory / "report.json"
     report = json.loads(report_file.read_bytes())
     iq = Path(report["source"])
-    return dict(iq_name=iq.name, iq_sha256=sha256(iq), report_sha256=sha256(report_file),
-                primary=check(directory, report), diversity=check(directory, report["diversity"]))
+    result = dict(iq_name=iq.name, iq_sha256=sha256(iq), report_sha256=sha256(report_file),
+                  primary=check(directory, report), diversity=check(directory, report["diversity"]))
+    if default_run is not None:
+        default_report = json.loads((default_run / "report.json").read_bytes())
+        if default_report != {key: val for key, val in report.items() if key != "diversity"}:
+            raise ValueError("the two-argument receiver's primary report differs from the diversity run")
+        files = ["rf/msc.bin", "rf/signalling.bits"]
+        files.extend(default_report[key]["file"] for key in ("direct_slots", "direct_acoustics", "direct_innovation",
+                                                              "direct_gsc_envelope", "direct_hq_switch"))
+        digests = {file: sha256(default_run / file) for file in files}
+        if any(sha256(directory / file) != digest for file, digest in digests.items()):
+            raise ValueError("the two-argument receiver has a different primary output")
+        result["default_command"] = dict(report_sha256=sha256(default_run / "report.json"),
+                                         consumed_sample_pairs=default_report["consumed_sample_pairs"],
+                                         status=default_report["status"], pcm_samples=default_report["audio"]["pcm_samples"],
+                                         matching_primary_files=digests)
+    return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("receptions", type=Path, nargs="+", help="directories produced by receive_drm_iq.py --diversity")
+    parser.add_argument("--default-runs", type=Path, nargs="+", help="matching directories from the two-argument command")
     args = parser.parse_args()
-    print(json.dumps([receipt(path) for path in args.receptions], indent=2, ensure_ascii=False))
+    if args.default_runs is not None and len(args.receptions) != len(args.default_runs):
+        parser.error("supply one default run per diversity reception, in the same order")
+    defaults = args.default_runs or [None] * len(args.receptions)
+    print(json.dumps([receipt(path, default) for path, default in zip(args.receptions, defaults, strict=True)],
+                     indent=2, ensure_ascii=False))

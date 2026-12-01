@@ -17,11 +17,18 @@ The receiver uses the packet layout previously verified on both November 27 freq
 | Slots with directly observed superhigh-band controls | 3,069 | 6,770 |
 | Slots with complete relative 0–2.8 kHz GSC excitation shape | 0 | 511 |
 | Slots with complete absolute 2.8–6.4 kHz GSC excitation targets | 1,281 | 1,264 |
+| Frames with all 16 nominal speech-filter interpolation weights | 3,072 | 6,776 |
+| Subframes with an exact adaptive excitation filter selector | 9,210 | 20,330 |
+| TCX20 frames with both possible initial gain indices | 2,704 | 4 |
+| TCX20 frames with an exact long-term prediction flag | 1,721 | 1 |
+| HQ switching frames with two complete signed pulse tracks | 11 | 5 |
 | Complete 264-bit words | 0 | 0 |
 
 The report counts each slot once per assembly. Field rows can include CRC-valid packets from an incomplete unit. Primary reception and diversity overlap. The receipt includes both assemblies, the IQ hashes, the CSV and pulse-archive hashes, and counts recomputed from both exports. [Recording receipts](reception.json)
 
 ## Reading the exports
+
+In speech frames the transmitted midpoint index selects the weights with which EVS would combine the current and previous endpoint frequencies. The endpoint values themselves are unavailable. In TCX20 music frames the two possible gain indices follow directly from the two overlap-dependent bit offsets. Exact values and flags carry separate columns in the CSV. A separate archive holds the directly read 5 ms excitation tracks on `FA` transitions. [Speech weights](lsf-visible/README.md) · [Adaptive excitation filters](acelp-observed-extra/README.md) · [TCX20 music](tcx-observed/README.md) · [HQ transitions](hq-observed/README.md)
 
 The receiver now recognizes the unsharpened GENERIC layout as well as the sharpened version. Both carry the same ACELP core indices in the fields below. The pulse archive saves the original received mode. For three layout families, the CSV also exports four temporal gains, a frame gain and one quantized spectral coordinate for the superhigh-band extension. The values describe the extension before decoder history and synthesis filtering are applied. [Core-layout validation](unsharpened-generic/README.md) · [Extension replay test](../../../scripts/test_evs_direct_tbe.py)
 
@@ -57,7 +64,8 @@ With the project's finite-input Dream build, Python dependencies and stock EVS c
 
 ```sh
 python scripts/receive_drm_iq.py recording.wav work/my-reception --diversity
-python examples/dec01/direct-acoustics/check_reception.py work/my-reception
+python scripts/receive_drm_iq.py recording.wav work/my-default-reception
+python examples/dec01/direct-acoustics/check_reception.py work/my-reception --default-runs work/my-default-reception
 python examples/dec01/direct-acoustics/score.py --baseline work/dec01-iq/a1-baseline --output work/energy-score.json
 EVS_DIRECT_STOCK=1 python -m unittest discover -s scripts -p test_evs_direct_acoustics.py
 EVS_DIRECT_STOCK=1 python -m unittest discover -s scripts -p test_evs_direct_pulses.py

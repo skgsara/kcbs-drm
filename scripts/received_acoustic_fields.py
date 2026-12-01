@@ -5,10 +5,13 @@ from pathlib import Path
 
 import numpy as np
 
+from evs_direct_adaptive_filter import adaptive_excitation_filter
 from evs_direct_gains import joint_gains
+from evs_direct_lsf import midpoint_lsf_weights
 from evs_direct_subframe_pitch import subframe_pitch
 from receiver_acelp_layout import LAYOUT_VERSION, core_field_words
 from evs_direct_tbe import superhighband_first_lsf, superhighband_gains
+from evs_direct_tcx import tcx_envelope_fields
 from evs_hq_switch_gain import hq_switch_fields
 from evs_direct_acoustics import ENERGY_DB_4BIT, scaled_innovation_energy
 
@@ -60,6 +63,8 @@ def export_acoustic_fields(projection, output):
     indices, energy = scaled_innovation_energy(core_words, known)
     pitch_indices, lags, frequencies = subframe_pitch(core_words, known)
     gain_indices, pitch_gains, innovation_factors = joint_gains(core_words, known)
+    excitation_filters = adaptive_excitation_filter(words, known)
+    midpoint_indices, midpoint_weights = midpoint_lsf_weights(words, known)
     shape_idx, frame_idx, subgains, frame_gain = superhighband_gains(words, known)
     lsf_idx, first_lsf = superhighband_first_lsf(words, known)
     tbe_slots = (shape_idx >= 0) | (lsf_idx >= 0)
@@ -71,13 +76,19 @@ def export_acoustic_fields(projection, output):
     pitch_columns = [("absolute_pitch_index_sf0" if s == 0 else f"relative_pitch_index_sf{s}",
                       f"pitch_lag_samples_sf{s}", f"pitch_hz_sf{s}") for s in range(4)]
     midframe_columns = ("midframe_pitch_index", "midframe_lag_samples", "midframe_pitch_hz")
+    filter_columns = tuple(f"adaptive_excitation_full_band_sf{s}" for s in range(4))
+    weight_columns = tuple(f"midpoint_lsf_weight_{i}" for i in range(16))
+    tcx_columns = ("gain_index_low", "gain_index_high", "gain_index_known_mask", "gain_index_known_value",
+                   "gain_index", "noise_index_low", "noise_index_high", "noise_index_known_mask",
+                   "noise_index_known_value", "noise_index", "noise_filling_factor", "ltp_enabled")
     columns = ("counter", "phase", "cycle", "position", "mode_hex", "branch", "energy_index",
                "scaled_innovation_energy_db", "pitch_band_index", "pitch_band_edge_hz", "mean_gain_index",
                *midframe_columns,
                "switch_bwe_gain_index", "switch_bwe_gain", "switch_excitation_filter", "tcx_coder_type", "tcx_vad",
                "hq_class_high_bit") + tuple(name for names in gain_columns + pitch_columns for name in names) + (
                "shb_shape_index", *subgain_columns, "shb_frame_gain_index", "shb_frame_gain",
-               "shb_first_prototype_lsf_index", "shb_first_prototype_lsf_cycles_per_sample")
+               "shb_first_prototype_lsf_index", "shb_first_prototype_lsf_cycles_per_sample",
+               *filter_columns, "midpoint_lsf_weight_index", *weight_columns, *("tcx_" + k for k in tcx_columns))
     by_branch, by_field = Counter(), Counter()
     with Path(output).open("x", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, columns)
@@ -99,6 +110,7 @@ def export_acoustic_fields(projection, output):
                     fields = dict(branch="swb_tcx20",
                                   tcx_coder_type=("inactive", "unvoiced", "voiced", "generic")[coder_type],
                                   tcx_vad=int(coder_type != 0))
+                    fields.update(("tcx_" + key, value) for key, value in tcx_envelope_fields(word, mask).items())
                 elif mode == 0xf8:
                     # The HQ class starts at bit 7. Its low bit is in the next octet.
                     fields = dict(branch="swb_hq", hq_class_high_bit=mode & 1)
@@ -138,6 +150,17 @@ def export_acoustic_fields(projection, output):
                     if lsf_idx[row, slot] >= 0:
                         fields["shb_first_prototype_lsf_index"] = int(lsf_idx[row, slot])
                         fields["shb_first_prototype_lsf_cycles_per_sample"] = float(first_lsf[row, slot])
+                if (mode & 0xfc) in _TBE_BRANCHES:
+                    for column, selector in zip(filter_columns, excitation_filters[row, slot], strict=True):
+                        if selector >= 0:
+                            fields["branch"] = _TBE_BRANCHES[mode & 0xfc]
+                            fields[column] = int(selector)
+                    if midpoint_indices[row, slot] >= 0:
+                        fields["branch"] = _TBE_BRANCHES[mode & 0xfc]
+                        fields["midpoint_lsf_weight_index"] = int(midpoint_indices[row, slot])
+                        # The stock tables specify four decimal places for every weight.
+                        weights = (f"{value:.4f}" for value in midpoint_weights[row, slot])
+                        fields.update(zip(weight_columns, weights, strict=True))
                 if not fields:
                     continue
                 by_branch[fields["branch"]] += 1
@@ -147,4 +170,27 @@ def export_acoustic_fields(projection, output):
                                      mode_hex=f"{mode:02X}", **fields))
     return dict(core_layout_version=LAYOUT_VERSION, slots_with_observed_mode=int(known[:, :, 0].sum()), slots_with_fields=sum(by_branch.values()),
                 slots_with_direct_shb_parameters=int(tbe_slots.sum()),
+                subframes_with_direct_adaptive_excitation_filter=int((excitation_filters >= 0).sum()),
+                slots_with_direct_midpoint_lsf=int((midpoint_indices >= 0).sum()),
+                field_definitions={
+                    "tcx_gain_index, tcx_noise_index": (
+                        "The low and high columns give the two possible values read at the EVS overlap-dependent "
+                        "offsets. The unqualified index is present only when the two readings agree. A known_mask "
+                        "selects invariant index bits in known_value. The initial gain multiplier is 10^(index/28) "
+                        "before normalization and refinement. The noise filling factor is 0.75*index/8."
+                    ),
+                    "tcx_ltp_enabled": "Long-term predictor enable bit, when both layouts agree.",
+                    "adaptive_excitation_full_band_sf0..3": (
+                        "5 ms subframe selector. 0 applies centered [0.18, 0.64, 0.18] to the "
+                        "adaptive excitation at 12.8 kHz. 1 passes the excitation through unchanged."
+                    ),
+                    "midpoint_lsf_weight_index": (
+                        "Index in the GENERIC 5-bit or VOICED 4-bit stock midpoint LSF table, by branch."
+                    ),
+                    "midpoint_lsf_weight_0..15": (
+                        "Dimensionless nominal weights in core LSF order. Each weights the current "
+                        "endpoint, with 1 minus that weight on the previous endpoint. Loss handling "
+                        "can override this interpolation."
+                    ),
+                },
                 by_branch=dict(sorted(by_branch.items())), by_field=dict(sorted(by_field.items())))

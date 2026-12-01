@@ -2,7 +2,7 @@
   {
     "iq_name": "web888.web-sdr.net_2026-11-15T10_58_00Z_3205.00_iq.wav",
     "iq_sha256": "39d8c862b82af3797531f4df53c374c220f89e6d95e8c1746000c445633959f0",
-    "report_sha256": "5ad77b2fc28efe4329c607bb22e0c5acf798be3b5bac5a3664ee417cb12814a7",
+    "report_sha256": "ba2b719d2addd0a00b6fb312447442d05286f021afb756143d5cbce429963657",
     "primary": {
       "complete_groups": 109,
       "complete_group_modes": {
@@ -17,6 +17,15 @@
         "slots_with_observed_mode": 7556,
         "slots_with_fields": 7216,
         "slots_with_direct_shb_parameters": 2969,
+        "subframes_with_direct_adaptive_excitation_filter": 8910,
+        "slots_with_direct_midpoint_lsf": 2970,
+        "field_definitions": {
+          "tcx_gain_index, tcx_noise_index": "The low and high columns give the two possible values read at the EVS overlap-dependent offsets. The unqualified index is present only when the two readings agree. A known_mask selects invariant index bits in known_value. The initial gain multiplier is 10^(index/28) before normalization and refinement. The noise filling factor is 0.75*index/8.",
+          "tcx_ltp_enabled": "Long-term predictor enable bit, when both layouts agree.",
+          "adaptive_excitation_full_band_sf0..3": "5 ms subframe selector. 0 applies centered [0.18, 0.64, 0.18] to the adaptive excitation at 12.8 kHz. 1 passes the excitation through unchanged.",
+          "midpoint_lsf_weight_index": "Index in the GENERIC 5-bit or VOICED 4-bit stock midpoint LSF table, by branch.",
+          "midpoint_lsf_weight_0..15": "Dimensionless nominal weights in core LSF order. Each weights the current endpoint, with 1 minus that weight on the previous endpoint. Loss handling can override this interpolation."
+        },
         "by_branch": {
           "swb_generic_tbe": 1443,
           "swb_generic_tbe_unsharpened": 91,
@@ -27,6 +36,10 @@
           "swb_voiced_tbe": 1437
         },
         "by_field": {
+          "adaptive_excitation_full_band_sf0": 1533,
+          "adaptive_excitation_full_band_sf1": 1437,
+          "adaptive_excitation_full_band_sf2": 2970,
+          "adaptive_excitation_full_band_sf3": 2970,
           "energy_index": 2970,
           "hq_class_high_bit": 459,
           "innovation_factor_sf0": 2970,
@@ -37,6 +50,23 @@
           "midframe_lag_samples": 652,
           "midframe_pitch_hz": 652,
           "midframe_pitch_index": 1533,
+          "midpoint_lsf_weight_0": 2970,
+          "midpoint_lsf_weight_1": 2970,
+          "midpoint_lsf_weight_10": 2970,
+          "midpoint_lsf_weight_11": 2970,
+          "midpoint_lsf_weight_12": 2970,
+          "midpoint_lsf_weight_13": 2970,
+          "midpoint_lsf_weight_14": 2970,
+          "midpoint_lsf_weight_15": 2970,
+          "midpoint_lsf_weight_2": 2970,
+          "midpoint_lsf_weight_3": 2970,
+          "midpoint_lsf_weight_4": 2970,
+          "midpoint_lsf_weight_5": 2970,
+          "midpoint_lsf_weight_6": 2970,
+          "midpoint_lsf_weight_7": 2970,
+          "midpoint_lsf_weight_8": 2970,
+          "midpoint_lsf_weight_9": 2970,
+          "midpoint_lsf_weight_index": 2970,
           "pitch_band_edge_hz": 1119,
           "pitch_band_index": 1247,
           "pitch_gain_sf0": 2970,
@@ -60,10 +90,21 @@
           "switch_bwe_gain_index": 9,
           "switch_excitation_filter": 9,
           "tcx_coder_type": 2530,
+          "tcx_gain_index_high": 2518,
+          "tcx_gain_index_known_mask": 2459,
+          "tcx_gain_index_known_value": 2459,
+          "tcx_gain_index_low": 2518,
+          "tcx_ltp_enabled": 1644,
+          "tcx_noise_filling_factor": 1,
+          "tcx_noise_index": 1,
+          "tcx_noise_index_high": 2518,
+          "tcx_noise_index_known_mask": 1730,
+          "tcx_noise_index_known_value": 1730,
+          "tcx_noise_index_low": 2518,
           "tcx_vad": 2530
         }
       },
-      "csv_sha256": "dc3db87d1f1e57000c68b0c4e3532b1f46873d560adb36ace0fda4a5d5a6d6c1",
+      "csv_sha256": "80ff5542aeb4bf6a31f53dd578b6b5c78a2b50a14898c519dc741bf39fd73bae",
       "slots_with_tracks": 2970,
       "known_tracks": 19352,
       "signed_unit_pulses": 28261,
@@ -77,6 +118,20 @@
         "low_band_absolute_slots": 0,
         "upper_band_absolute_slots": 1243,
         "longest_low_shape_run_slots": 0
+      },
+      "hq_switch": {
+        "sha256": "73528b059ff6ffd86d3cd499dd63eb9d3d23b1297caac263799711ece32415b9",
+        "fa_slots": 9,
+        "slots_with_tracks": 9,
+        "tracks_by_number": [
+          9,
+          0,
+          0,
+          9
+        ],
+        "known_samples": 288,
+        "occupied_samples": 36,
+        "signed_unit_pulses": 36
       }
     },
     "diversity": {
@@ -93,6 +148,15 @@
         "slots_with_observed_mode": 7902,
         "slots_with_fields": 7554,
         "slots_with_direct_shb_parameters": 3069,
+        "subframes_with_direct_adaptive_excitation_filter": 9210,
+        "slots_with_direct_midpoint_lsf": 3072,
+        "field_definitions": {
+          "tcx_gain_index, tcx_noise_index": "The low and high columns give the two possible values read at the EVS overlap-dependent offsets. The unqualified index is present only when the two readings agree. A known_mask selects invariant index bits in known_value. The initial gain multiplier is 10^(index/28) before normalization and refinement. The noise filling factor is 0.75*index/8.",
+          "tcx_ltp_enabled": "Long-term predictor enable bit, when both layouts agree.",
+          "adaptive_excitation_full_band_sf0..3": "5 ms subframe selector. 0 applies centered [0.18, 0.64, 0.18] to the adaptive excitation at 12.8 kHz. 1 passes the excitation through unchanged.",
+          "midpoint_lsf_weight_index": "Index in the GENERIC 5-bit or VOICED 4-bit stock midpoint LSF table, by branch.",
+          "midpoint_lsf_weight_0..15": "Dimensionless nominal weights in core LSF order. Each weights the current endpoint, with 1 minus that weight on the previous endpoint. Loss handling can override this interpolation."
+        },
         "by_branch": {
           "swb_generic_tbe": 1481,
           "swb_generic_tbe_unsharpened": 110,
@@ -103,6 +167,10 @@
           "swb_voiced_tbe": 1482
         },
         "by_field": {
+          "adaptive_excitation_full_band_sf0": 1591,
+          "adaptive_excitation_full_band_sf1": 1479,
+          "adaptive_excitation_full_band_sf2": 3070,
+          "adaptive_excitation_full_band_sf3": 3070,
           "energy_index": 3072,
           "hq_class_high_bit": 480,
           "innovation_factor_sf0": 3070,
@@ -113,6 +181,23 @@
           "midframe_lag_samples": 666,
           "midframe_pitch_hz": 666,
           "midframe_pitch_index": 1591,
+          "midpoint_lsf_weight_0": 3072,
+          "midpoint_lsf_weight_1": 3072,
+          "midpoint_lsf_weight_10": 3072,
+          "midpoint_lsf_weight_11": 3072,
+          "midpoint_lsf_weight_12": 3072,
+          "midpoint_lsf_weight_13": 3072,
+          "midpoint_lsf_weight_14": 3072,
+          "midpoint_lsf_weight_15": 3072,
+          "midpoint_lsf_weight_2": 3072,
+          "midpoint_lsf_weight_3": 3072,
+          "midpoint_lsf_weight_4": 3072,
+          "midpoint_lsf_weight_5": 3072,
+          "midpoint_lsf_weight_6": 3072,
+          "midpoint_lsf_weight_7": 3072,
+          "midpoint_lsf_weight_8": 3072,
+          "midpoint_lsf_weight_9": 3072,
+          "midpoint_lsf_weight_index": 3072,
           "pitch_band_edge_hz": 1147,
           "pitch_band_index": 1281,
           "pitch_gain_sf0": 3070,
@@ -136,10 +221,21 @@
           "switch_bwe_gain_index": 11,
           "switch_excitation_filter": 11,
           "tcx_coder_type": 2709,
+          "tcx_gain_index_high": 2704,
+          "tcx_gain_index_known_mask": 2643,
+          "tcx_gain_index_known_value": 2643,
+          "tcx_gain_index_low": 2704,
+          "tcx_ltp_enabled": 1721,
+          "tcx_noise_filling_factor": 1,
+          "tcx_noise_index": 1,
+          "tcx_noise_index_high": 2704,
+          "tcx_noise_index_known_mask": 1897,
+          "tcx_noise_index_known_value": 1897,
+          "tcx_noise_index_low": 2704,
           "tcx_vad": 2709
         }
       },
-      "csv_sha256": "b235090d2eafa818b189fb3e3c5572d280be97fe847bd1189251615d35a65889",
+      "csv_sha256": "0d4cbdcb8e2dd505b3d15e678a3099d40aa53cded1105ec19853bb45b3ef9107",
       "slots_with_tracks": 3070,
       "known_tracks": 20010,
       "signed_unit_pulses": 29219,
@@ -153,13 +249,42 @@
         "low_band_absolute_slots": 0,
         "upper_band_absolute_slots": 1281,
         "longest_low_shape_run_slots": 0
+      },
+      "hq_switch": {
+        "sha256": "5e0e619900f63710d3142d332830d959d778b265e9655a219367dd5c71a644e5",
+        "fa_slots": 11,
+        "slots_with_tracks": 11,
+        "tracks_by_number": [
+          11,
+          0,
+          0,
+          11
+        ],
+        "known_samples": 352,
+        "occupied_samples": 44,
+        "signed_unit_pulses": 44
+      }
+    },
+    "default_command": {
+      "report_sha256": "264af5e88693eeaf24834961123c307af9ce7b2c795c71de3937bd6fed49bbba",
+      "consumed_sample_pairs": 2398720,
+      "status": "transport_only",
+      "pcm_samples": 0,
+      "matching_primary_files": {
+        "rf/msc.bin": "20c95c2ca9e58f127f6e7fa88dc38bafa9e06b16272ba2e9a7ed7a088f392b45",
+        "rf/signalling.bits": "d2d66167d5496dc3c942daf5401184dc86d6c30c29ff7107fa0d68ee0abcfd1d",
+        "transport/direct-slots.npz": "6d52203d3606a48e80ca2fc2bd61bcd2efaa8aafb6cf7b3ee26e7d9b1c81d9d7",
+        "transport/acoustic-fields.csv": "80ff5542aeb4bf6a31f53dd578b6b5c78a2b50a14898c519dc741bf39fd73bae",
+        "transport/direct-innovation.npz": "8f8582c63f3ff2ebd3b560a72854de6204d78115e8075dd6df3614e34d93646b",
+        "transport/direct-gsc-envelope.npz": "8a58c185e78ab74a97591604bba2872701ce004b3f8c9e54d748ec4270d52554",
+        "transport/direct-hq-switch.npz": "73528b059ff6ffd86d3cd499dd63eb9d3d23b1297caac263799711ece32415b9"
       }
     }
   },
   {
     "iq_name": "6140you.wav",
     "iq_sha256": "b89fe1a2e518064c59fbd8fa4c97a8f297337ab8ac49044879d7d6d3c7c6718b",
-    "report_sha256": "82a35d424e4ee61f75c9ad152a9d0c788d59a22683a31316b7c1156a27535844",
+    "report_sha256": "484eb35dbd35d3f3bd4fd9ca4c0f3c40994932d87a08fbc53ed7e9a8172f7d72",
     "primary": {
       "complete_groups": 118,
       "complete_group_modes": {
@@ -174,6 +299,15 @@
         "slots_with_observed_mode": 8453,
         "slots_with_fields": 7932,
         "slots_with_direct_shb_parameters": 6082,
+        "subframes_with_direct_adaptive_excitation_filter": 18269,
+        "slots_with_direct_midpoint_lsf": 6091,
+        "field_definitions": {
+          "tcx_gain_index, tcx_noise_index": "The low and high columns give the two possible values read at the EVS overlap-dependent offsets. The unqualified index is present only when the two readings agree. A known_mask selects invariant index bits in known_value. The initial gain multiplier is 10^(index/28) before normalization and refinement. The noise filling factor is 0.75*index/8.",
+          "tcx_ltp_enabled": "Long-term predictor enable bit, when both layouts agree.",
+          "adaptive_excitation_full_band_sf0..3": "5 ms subframe selector. 0 applies centered [0.18, 0.64, 0.18] to the adaptive excitation at 12.8 kHz. 1 passes the excitation through unchanged.",
+          "midpoint_lsf_weight_index": "Index in the GENERIC 5-bit or VOICED 4-bit stock midpoint LSF table, by branch.",
+          "midpoint_lsf_weight_0..15": "Dimensionless nominal weights in core LSF order. Each weights the current endpoint, with 1 minus that weight on the previous endpoint. Loss handling can override this interpolation."
+        },
         "by_branch": {
           "swb_generic_tbe": 2385,
           "swb_generic_tbe_unsharpened": 120,
@@ -185,6 +319,10 @@
           "swb_voiced_tbe": 3590
         },
         "by_field": {
+          "adaptive_excitation_full_band_sf0": 2504,
+          "adaptive_excitation_full_band_sf1": 3589,
+          "adaptive_excitation_full_band_sf2": 6088,
+          "adaptive_excitation_full_band_sf3": 6088,
           "energy_index": 6569,
           "hq_class_high_bit": 187,
           "innovation_factor_sf0": 6088,
@@ -195,6 +333,23 @@
           "midframe_lag_samples": 344,
           "midframe_pitch_hz": 344,
           "midframe_pitch_index": 2499,
+          "midpoint_lsf_weight_0": 6091,
+          "midpoint_lsf_weight_1": 6091,
+          "midpoint_lsf_weight_10": 6091,
+          "midpoint_lsf_weight_11": 6091,
+          "midpoint_lsf_weight_12": 6091,
+          "midpoint_lsf_weight_13": 6091,
+          "midpoint_lsf_weight_14": 6091,
+          "midpoint_lsf_weight_15": 6091,
+          "midpoint_lsf_weight_2": 6091,
+          "midpoint_lsf_weight_3": 6091,
+          "midpoint_lsf_weight_4": 6091,
+          "midpoint_lsf_weight_5": 6091,
+          "midpoint_lsf_weight_6": 6091,
+          "midpoint_lsf_weight_7": 6091,
+          "midpoint_lsf_weight_8": 6091,
+          "midpoint_lsf_weight_9": 6091,
+          "midpoint_lsf_weight_index": 6091,
           "pitch_band_edge_hz": 1489,
           "pitch_band_index": 1641,
           "pitch_gain_sf0": 6088,
@@ -218,10 +373,19 @@
           "switch_bwe_gain_index": 5,
           "switch_excitation_filter": 5,
           "tcx_coder_type": 4,
+          "tcx_gain_index_high": 4,
+          "tcx_gain_index_known_mask": 4,
+          "tcx_gain_index_known_value": 4,
+          "tcx_gain_index_low": 4,
+          "tcx_ltp_enabled": 1,
+          "tcx_noise_index_high": 4,
+          "tcx_noise_index_known_mask": 3,
+          "tcx_noise_index_known_value": 3,
+          "tcx_noise_index_low": 4,
           "tcx_vad": 4
         }
       },
-      "csv_sha256": "5ac98ff5a39b68efb8643b40f7249dbe0bece5fcaaee20160049af07edf7df60",
+      "csv_sha256": "2454add1d5fb36c16e775254add67a3964ec3e9019e55eefe133d7ca594040ae",
       "slots_with_tracks": 6088,
       "known_tracks": 39021,
       "signed_unit_pulses": 57279,
@@ -235,6 +399,20 @@
         "low_band_absolute_slots": 0,
         "upper_band_absolute_slots": 1161,
         "longest_low_shape_run_slots": 79
+      },
+      "hq_switch": {
+        "sha256": "35ace8a2d5cd53b7ca960a9d8711458e9294557fb4e8dc3da56403dd47f562fc",
+        "fa_slots": 5,
+        "slots_with_tracks": 5,
+        "tracks_by_number": [
+          5,
+          0,
+          0,
+          5
+        ],
+        "known_samples": 160,
+        "occupied_samples": 20,
+        "signed_unit_pulses": 20
       }
     },
     "diversity": {
@@ -251,6 +429,15 @@
         "slots_with_observed_mode": 9332,
         "slots_with_fields": 8757,
         "slots_with_direct_shb_parameters": 6770,
+        "subframes_with_direct_adaptive_excitation_filter": 20330,
+        "slots_with_direct_midpoint_lsf": 6776,
+        "field_definitions": {
+          "tcx_gain_index, tcx_noise_index": "The low and high columns give the two possible values read at the EVS overlap-dependent offsets. The unqualified index is present only when the two readings agree. A known_mask selects invariant index bits in known_value. The initial gain multiplier is 10^(index/28) before normalization and refinement. The noise filling factor is 0.75*index/8.",
+          "tcx_ltp_enabled": "Long-term predictor enable bit, when both layouts agree.",
+          "adaptive_excitation_full_band_sf0..3": "5 ms subframe selector. 0 applies centered [0.18, 0.64, 0.18] to the adaptive excitation at 12.8 kHz. 1 passes the excitation through unchanged.",
+          "midpoint_lsf_weight_index": "Index in the GENERIC 5-bit or VOICED 4-bit stock midpoint LSF table, by branch.",
+          "midpoint_lsf_weight_0..15": "Dimensionless nominal weights in core LSF order. Each weights the current endpoint, with 1 minus that weight on the previous endpoint. Loss handling can override this interpolation."
+        },
         "by_branch": {
           "swb_generic_tbe": 2627,
           "swb_generic_tbe_unsharpened": 259,
@@ -262,6 +449,10 @@
           "swb_voiced_tbe": 3896
         },
         "by_field": {
+          "adaptive_excitation_full_band_sf0": 2885,
+          "adaptive_excitation_full_band_sf1": 3893,
+          "adaptive_excitation_full_band_sf2": 6776,
+          "adaptive_excitation_full_band_sf3": 6776,
           "energy_index": 7287,
           "hq_class_high_bit": 187,
           "innovation_factor_sf0": 6776,
@@ -272,6 +463,23 @@
           "midframe_lag_samples": 432,
           "midframe_pitch_hz": 432,
           "midframe_pitch_index": 2883,
+          "midpoint_lsf_weight_0": 6776,
+          "midpoint_lsf_weight_1": 6776,
+          "midpoint_lsf_weight_10": 6776,
+          "midpoint_lsf_weight_11": 6776,
+          "midpoint_lsf_weight_12": 6776,
+          "midpoint_lsf_weight_13": 6776,
+          "midpoint_lsf_weight_14": 6776,
+          "midpoint_lsf_weight_15": 6776,
+          "midpoint_lsf_weight_2": 6776,
+          "midpoint_lsf_weight_3": 6776,
+          "midpoint_lsf_weight_4": 6776,
+          "midpoint_lsf_weight_5": 6776,
+          "midpoint_lsf_weight_6": 6776,
+          "midpoint_lsf_weight_7": 6776,
+          "midpoint_lsf_weight_8": 6776,
+          "midpoint_lsf_weight_9": 6776,
+          "midpoint_lsf_weight_index": 6776,
           "pitch_band_edge_hz": 1603,
           "pitch_band_index": 1779,
           "pitch_gain_sf0": 6776,
@@ -295,10 +503,19 @@
           "switch_bwe_gain_index": 5,
           "switch_excitation_filter": 5,
           "tcx_coder_type": 4,
+          "tcx_gain_index_high": 4,
+          "tcx_gain_index_known_mask": 4,
+          "tcx_gain_index_known_value": 4,
+          "tcx_gain_index_low": 4,
+          "tcx_ltp_enabled": 1,
+          "tcx_noise_index_high": 4,
+          "tcx_noise_index_known_mask": 3,
+          "tcx_noise_index_known_value": 3,
+          "tcx_noise_index_low": 4,
           "tcx_vad": 4
         }
       },
-      "csv_sha256": "2df81a4b20f0a5b270a4bfd9e7aade4ec37a7de1f1d1bf7886f1eb95822909d1",
+      "csv_sha256": "52326d3a627904908eba370e18b1a8352b947a678f7d0a8c4f18333b130f42d8",
       "slots_with_tracks": 6776,
       "known_tracks": 43533,
       "signed_unit_pulses": 63855,
@@ -312,6 +529,35 @@
         "low_band_absolute_slots": 0,
         "upper_band_absolute_slots": 1264,
         "longest_low_shape_run_slots": 79
+      },
+      "hq_switch": {
+        "sha256": "35ace8a2d5cd53b7ca960a9d8711458e9294557fb4e8dc3da56403dd47f562fc",
+        "fa_slots": 5,
+        "slots_with_tracks": 5,
+        "tracks_by_number": [
+          5,
+          0,
+          0,
+          5
+        ],
+        "known_samples": 160,
+        "occupied_samples": 20,
+        "signed_unit_pulses": 20
+      }
+    },
+    "default_command": {
+      "report_sha256": "20d9edb54f3020e475989a348dceb59b67181b7d91db4a9e5e1ec0ecf4c0e42e",
+      "consumed_sample_pairs": 6979584,
+      "status": "transport_only",
+      "pcm_samples": 0,
+      "matching_primary_files": {
+        "rf/msc.bin": "8ead27963d804f36cc3acfdaeba05e66daca7f94f83c3003e1794dd7f7cd6ea6",
+        "rf/signalling.bits": "e0ecc3f6a2ae26e0d04d47a46354e84e00fa1ff6da36d627f953e3f017e7bd35",
+        "transport/direct-slots.npz": "9eb543f204207dbf7886d07f34c32558a0f4448ccdb7d0fe721e6fa63e4bb33b",
+        "transport/acoustic-fields.csv": "2454add1d5fb36c16e775254add67a3964ec3e9019e55eefe133d7ca594040ae",
+        "transport/direct-innovation.npz": "ad157eefcc40eb8c7041a5de6ccaa8e0cd860d72cd39f99e45b8e9839b1738eb",
+        "transport/direct-gsc-envelope.npz": "564cb6b7c4de59a38ce6cd8a9676c2456bfe614a96c5b5d833478e07cca30296",
+        "transport/direct-hq-switch.npz": "35ace8a2d5cd53b7ca960a9d8711458e9294557fb4e8dc3da56403dd47f562fc"
       }
     }
   }

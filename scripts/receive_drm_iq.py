@@ -15,6 +15,7 @@ from clear_service_audio import decode_clear_service, fixture_service
 from direct_kcbs_text import kcbs_identity, scan_direct_text
 from drm_row_alignment import ROW_BYTES, read_msc, valid_packets
 from evs_direct_gsc_envelope import export_gsc_envelope
+from evs_direct_hq_switch import export_hq_switch_tracks
 from extract_iq_channel import extract
 from inspect_drm_signalling import inspect_file
 from project_evs_group import save_packet_projection
@@ -24,6 +25,22 @@ from render_continuous import MODE_POSITIONS
 from salvage_msc_packets import salvage
 
 ROOT = Path(__file__).resolve().parents[1]
+_DREAM_MARKERS = (b"KCBS_SIGNALLING_BITS", b"KCBS_DUMP_MSC", b"Reached end of input in offline mode.")
+
+
+def offline_dream(requested):
+    """Select a local build that supports complete, finite IQ replay."""
+    if requested is not None:
+        candidates = [Path(requested).resolve(strict=True)]
+    else:
+        candidates = [ROOT / path for path in ("build/dream-src/dream", "work/dream-build/dream",
+                                               "work/dream-clear-control/dream")]
+    for candidate in candidates:
+        if candidate.is_file():
+            binary = candidate.read_bytes()
+            if all(marker in binary for marker in _DREAM_MARKERS):
+                return candidate
+    raise ValueError("build Dream with build/build.sh for finite IQ input, signalling and MSC output")
 
 
 def save(path, value):
@@ -105,6 +122,9 @@ def add_broadcast_outputs(report, out, transport_dir):
         innovation_path = transport_dir / "direct-innovation.npz"
         innovation = export_innovation(projection, innovation_path)
         report["direct_innovation"] = dict(file=str(innovation_path.relative_to(out)), **innovation)
+        switch_path = transport_dir / "direct-hq-switch.npz"
+        switch = export_hq_switch_tracks(projection, switch_path)
+        report["direct_hq_switch"] = dict(file=str(switch_path.relative_to(out)), **switch)
 
 
 def combine_profiles(iq, out, dream, primary, initial_stat):
@@ -139,10 +159,7 @@ def combine_profiles(iq, out, dream, primary, initial_stat):
 def receive(source, out, dream, decoder, *, diversity=False):
     source = source.resolve(strict=True)
     out = out.resolve()
-    dream = dream.resolve(strict=True)
-    binary = dream.read_bytes()
-    if not all(tag in binary for tag in (b"KCBS_SIGNALLING_BITS", b"KCBS_DUMP_MSC", b"Reached end of input in offline mode.")):
-        raise ValueError("build Dream with build/build.sh for finite IQ input, signalling and MSC output")
+    dream = offline_dream(dream)
     source_stat = source.stat()
     info = sf.info(source)
     if info.channels != 2 or info.frames <= 0:
@@ -214,7 +231,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("iq", type=Path, help="stereo I/Q WAV, or 12/48 kHz I/Q FLAC")
     parser.add_argument("out", type=Path, help="new output directory")
-    parser.add_argument("--dream", type=Path, default=os.getenv("KCBS_DREAM", ROOT / "build/dream-src/dream"))
+    parser.add_argument("--dream", type=Path, default=os.getenv("KCBS_DREAM"),
+                        help="finite-input Dream binary (default: KCBS_DREAM or a compatible local build)")
     parser.add_argument("--decoder", type=Path, default=ROOT / "work/evs_gcc_independent/EVS_dec")
     parser.add_argument("--diversity", action="store_true",
                         help="combine CRC-checked A00002 transport from three native estimators of the same IQ")

@@ -9,6 +9,47 @@ from received_acoustic_fields import export_acoustic_fields, gsc_parameters
 
 
 class AcousticFieldTests(unittest.TestCase):
+    def test_direct_midpoint_lsf_and_adaptive_excitation_have_independent_evidence(self):
+        words = np.zeros((1, 20, 33), np.uint8)
+        known = np.zeros_like(words, bool)
+        # GENERIC, only its 5-bit midpoint index. Stock table row 1 ends below zero.
+        words[0, 0, [0, 5]] = [0x9b, 1]
+        known[0, 0, [0, 5]] = True
+        # GENERIC, only a full-band selector for subframe 0.
+        words[0, 1, [0, 8]] = [0x50, 0x80]
+        known[0, 1, [0, 8]] = True
+        # VOICED, midpoint index zero and two independently observed low-pass selectors.
+        words[0, 2, 0] = 0x59
+        known[0, 2, [0, 5, 12, 18]] = True
+        words[0, 3, 0] = 0x58
+        known[0, 3, [5, 8, 12, 18]] = True  # no mode
+        words[0, 4, 0] = 0x60
+        known[0, 4, [0, 5, 8, 12, 18]] = True  # TRANSITION
+        with TemporaryDirectory() as tmp:
+            source, dest = Path(tmp) / "direct.npz", Path(tmp) / "fields.csv"
+            np.savez(source, ticks=[0], direct_octets=words, direct_octet_mask=known)
+            report = export_acoustic_fields(source, dest)
+            with dest.open() as stream:
+                midpoint, adaptive, voiced = csv.DictReader(stream)
+        self.assertEqual([r["mode_hex"] for r in (midpoint, adaptive, voiced)], ["9B", "50", "59"])
+        self.assertEqual([r["branch"] for r in (midpoint, adaptive, voiced)],
+                         ["swb_generic_tbe_unsharpened", "swb_generic_tbe", "swb_voiced_tbe"])
+        self.assertEqual(midpoint["midpoint_lsf_weight_index"], "1")
+        self.assertEqual(voiced["midpoint_lsf_weight_index"], "0")
+        self.assertEqual([float(midpoint[f"midpoint_lsf_weight_{i}"]) for i in range(16)],
+                         [0.4612, 0.2591, 0.4370, 0.5153, 0.3171, 0.5653, 0.3472, 0.5987,
+                          0.6648, 0.5528, 0.6331, 0.7603, 0.7581, 0.6949, 0.7584, -0.5701])
+        self.assertEqual(float(voiced["midpoint_lsf_weight_15"]), 1.4353)
+        self.assertEqual(adaptive["midpoint_lsf_weight_index"], "")
+        self.assertTrue(all(adaptive[f"midpoint_lsf_weight_{i}"] == "" for i in range(16)))
+        for row, expected in ((midpoint, [""]*4), (adaptive, ["1", "", "", ""]),
+                              (voiced, ["", "0", "0", ""])):
+            self.assertEqual([row[f"adaptive_excitation_full_band_sf{s}"] for s in range(4)], expected)
+        self.assertEqual(report["subframes_with_direct_adaptive_excitation_filter"], 3)
+        self.assertEqual(report["slots_with_direct_midpoint_lsf"], 2)
+        self.assertEqual(report["by_field"].get("energy_index", 0), 0)
+        self.assertEqual(report["by_field"]["midpoint_lsf_weight_15"], 2)
+
     def test_noisy_gsc_requires_direct_mode_and_band_before_energy(self):
         word = np.zeros(33, np.uint8)
         known = np.zeros(33, bool)
@@ -151,6 +192,25 @@ class AcousticFieldTests(unittest.TestCase):
         self.assertEqual((voiced["midframe_pitch_index"], voiced["pitch_lag_samples_sf2"]), ("", ""))
         self.assertEqual(report["by_field"]["relative_pitch_index_sf3"], 2)
         self.assertEqual(report["by_field"]["pitch_lag_samples_sf3"], 1)
+
+    def test_tcx_fields_preserve_layout_ambiguity_and_missing_octets(self):
+        words = np.zeros((1, 20, 33), np.uint8)
+        known = np.zeros_like(words, bool)
+        words[0, :3, 0] = 0xff
+        words[0, :3, 5:7] = [[0x22, 0x60], [0xff, 0xff], [0xff, 0xff]]
+        known[0, :3, [0, 5, 6]] = True
+        known[0, 2, 5] = False
+        with TemporaryDirectory() as tmp:
+            src, dest = Path(tmp) / "projection.npz", Path(tmp) / "fields.csv"
+            np.savez(src, ticks=[0], direct_octets=words, direct_octet_mask=known)
+            report = export_acoustic_fields(src, dest)
+            with dest.open() as stream:
+                ambiguous, exact, partial = csv.DictReader(stream)
+        self.assertEqual((ambiguous["tcx_gain_index_low"], ambiguous["tcx_gain_index_high"],
+                          ambiguous["tcx_gain_index"]), ("34", "68", ""))
+        self.assertEqual((exact["tcx_gain_index"], exact["tcx_noise_filling_factor"]), ("127", "0.65625"))
+        self.assertEqual((partial["tcx_gain_index_low"], partial["tcx_noise_index"]), ("", "7"))
+        self.assertEqual(report["by_field"]["tcx_gain_index"], 1)
 
     def test_direct_transform_headers_and_missing_mode(self):
         words = np.zeros((1, 20, 33), np.uint8)

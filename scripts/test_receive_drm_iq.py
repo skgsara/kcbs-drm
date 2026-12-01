@@ -15,6 +15,25 @@ CLEAR = dict(KCBS, service_id="EF0201")
 
 
 class DiversityTests(unittest.TestCase):
+    def test_default_dream_selects_finite_build_but_respects_explicit_override(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            old = root / "work/dream-build/dream"
+            finite = root / "work/dream-clear-control/dream"
+            for path in (old, finite):
+                path.parent.mkdir(parents=True)
+            old.write_bytes(b"KCBS_DUMP_MSC")
+            finite.write_bytes(b" ".join(receiver._DREAM_MARKERS))
+            with patch.object(receiver, "ROOT", root):
+                self.assertEqual(receiver.offline_dream(None), finite)
+                with self.assertRaisesRegex(ValueError, "finite IQ"):
+                    receiver.offline_dream(old)
+                primary = root / "build/dream-src/dream"
+                primary.parent.mkdir(parents=True)
+                primary.write_bytes(finite.read_bytes())
+                self.assertEqual(receiver.offline_dream(None), primary)
+                self.assertEqual(receiver.offline_dream(finite), finite)
+
     def test_kcbs_identity(self):
         self.assertTrue(receiver.kcbs_identity([KCBS, dict(KCBS, count=2)]))
         for fac in ([], [CLEAR], [KCBS, CLEAR], [dict(KCBS, short_id=1)],

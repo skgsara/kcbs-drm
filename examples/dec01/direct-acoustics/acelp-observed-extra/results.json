@@ -1,0 +1,299 @@
+{
+  "stock": {
+    "total_authored_frames": 4200,
+    "verification": {
+      "direct_selectors_matching_stock": 3651,
+      "samples_matching_expected_kernel": 311552,
+      "low_pass_subframes_changing_at_least_one_sample": 3452
+    },
+    "full": {
+      "generic": {
+        "words": 923,
+        "low_pass_by_subframe": [
+          650,
+          607,
+          648,
+          620
+        ],
+        "full_band_by_subframe": [
+          273,
+          316,
+          275,
+          303
+        ],
+        "unavailable_by_subframe": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "generic_unsharpened": {
+        "words": 81,
+        "low_pass_by_subframe": [
+          54,
+          42,
+          53,
+          54
+        ],
+        "full_band_by_subframe": [
+          27,
+          39,
+          28,
+          27
+        ],
+        "unavailable_by_subframe": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "voiced": {
+        "words": 213,
+        "low_pass_by_subframe": [
+          183,
+          184,
+          180,
+          177
+        ],
+        "full_band_by_subframe": [
+          30,
+          29,
+          33,
+          36
+        ],
+        "unavailable_by_subframe": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "direct": {
+      "generic": {
+        "words": 923,
+        "low_pass_by_subframe": [
+          650,
+          0,
+          648,
+          620
+        ],
+        "full_band_by_subframe": [
+          273,
+          0,
+          275,
+          303
+        ],
+        "unavailable_by_subframe": [
+          0,
+          923,
+          0,
+          0
+        ]
+      },
+      "generic_unsharpened": {
+        "words": 81,
+        "low_pass_by_subframe": [
+          54,
+          0,
+          53,
+          54
+        ],
+        "full_band_by_subframe": [
+          27,
+          0,
+          28,
+          27
+        ],
+        "unavailable_by_subframe": [
+          0,
+          81,
+          0,
+          0
+        ]
+      },
+      "voiced": {
+        "words": 213,
+        "low_pass_by_subframe": [
+          0,
+          184,
+          180,
+          177
+        ],
+        "full_band_by_subframe": [
+          0,
+          29,
+          33,
+          36
+        ],
+        "unavailable_by_subframe": [
+          213,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "sha256": {
+      "examples/dec01/direct-acoustics/unsharpened-generic/verify.py": "abd94bc3f8e13d89ba18639327c84c74dfc579ff2395419e631ab6576e66cb4d",
+      "examples/dec01/direct-acoustics/acelp-observed-extra/observe.c": "edf16f72e47df3cb845c5e0347adca5910dd04a002d7918d6b66c1160d6f8279",
+      "scripts/evs_direct_adaptive_filter.py": "da88219dcc8d1c3d6b8c368b81916617e7f5b37a0c4a31fcea2b17de15ffa832",
+      "work/evs_gcc_independent/EVS_cod": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7",
+      "work/evs_gcc_independent/EVS_dec": "e07384175dad995379fb738a79e949cd2d25b002f65ad0fa6bda6b8f7a1f0184",
+      "work/ref/evs/src/c-code/lib_dec/lp_exc_d.c": "55d0151def97c1befbaf0018749a081f7a1887eec52a35ff6391224da93130c3",
+      "work/ref/evs/src/c-code/lib_dec/dec_gen_voic.c": "3597fef6e6f12761b17197af9cc558d32e22c5303a8cef77fac024d58f12631f",
+      "in.pcm": "3ba658d409c2043c1ef9251275917295ff1e3861f9e12671e60a7fd00993e56f",
+      "source.192": "c8202052b06dc46598eec66468898fe8357569be69c4a5f779daa9995bfc4ba8",
+      "stock.pcm": "00cff88ce9cb8e46abe2a433fb26dd8a99612405c3107be79b29a1e07ac7dcfc",
+      "observer.pcm": "00cff88ce9cb8e46abe2a433fb26dd8a99612405c3107be79b29a1e07ac7dcfc"
+    }
+  },
+  "capture_census": {
+    "3205": {
+      "source": "work/dec01-iq/spectrum-3205/diversity/transport/direct-slots.npz",
+      "sha256": "67c6f12e518df4dd527b81f320e3d4eece326558d24d5cd921b1b01f0cde7575",
+      "by_layout": {
+        "generic": {
+          "words": 1482,
+          "low_pass_by_subframe": [
+            978,
+            0,
+            1027,
+            980
+          ],
+          "full_band_by_subframe": [
+            503,
+            0,
+            454,
+            501
+          ],
+          "unavailable_by_subframe": [
+            1,
+            1482,
+            1,
+            1
+          ]
+        },
+        "generic_unsharpened": {
+          "words": 110,
+          "low_pass_by_subframe": [
+            91,
+            0,
+            89,
+            84
+          ],
+          "full_band_by_subframe": [
+            19,
+            0,
+            21,
+            26
+          ],
+          "unavailable_by_subframe": [
+            0,
+            110,
+            0,
+            0
+          ]
+        },
+        "voiced": {
+          "words": 1485,
+          "low_pass_by_subframe": [
+            0,
+            655,
+            613,
+            653
+          ],
+          "full_band_by_subframe": [
+            0,
+            824,
+            866,
+            826
+          ],
+          "unavailable_by_subframe": [
+            1485,
+            6,
+            6,
+            6
+          ]
+        }
+      },
+      "available_subframes": 9210,
+      "low_pass": 5170,
+      "full_band": 4040
+    },
+    "6140": {
+      "source": "work/dec01-iq/spectrum-6140/diversity/transport/direct-slots.npz",
+      "sha256": "96ec815251963172dff7db90391ad0127b8bcbe6671f4570b788366a2057e716",
+      "by_layout": {
+        "generic": {
+          "words": 2634,
+          "low_pass_by_subframe": [
+            1957,
+            0,
+            1929,
+            1923
+          ],
+          "full_band_by_subframe": [
+            669,
+            0,
+            696,
+            702
+          ],
+          "unavailable_by_subframe": [
+            8,
+            2634,
+            9,
+            9
+          ]
+        },
+        "generic_unsharpened": {
+          "words": 259,
+          "low_pass_by_subframe": [
+            176,
+            0,
+            193,
+            190
+          ],
+          "full_band_by_subframe": [
+            83,
+            0,
+            65,
+            68
+          ],
+          "unavailable_by_subframe": [
+            0,
+            259,
+            1,
+            1
+          ]
+        },
+        "voiced": {
+          "words": 3909,
+          "low_pass_by_subframe": [
+            0,
+            2167,
+            2062,
+            2217
+          ],
+          "full_band_by_subframe": [
+            0,
+            1726,
+            1831,
+            1676
+          ],
+          "unavailable_by_subframe": [
+            3909,
+            16,
+            16,
+            16
+          ]
+        }
+      },
+      "available_subframes": 20330,
+      "low_pass": 12814,
+      "full_band": 7516
+    }
+  }
+}

@@ -1,0 +1,499 @@
+{
+  "iterations": 32,
+  "fft_width": 1280,
+  "hop": 640,
+  "sample_rate": 32000,
+  "baseline_receipt_sha256": "e806f6f204281ee1dab2cb67ff847e8046a5082e0d9c4a37a2a58592714c459f",
+  "folds": [
+    {
+      "target": "librosa-brahms",
+      "frames": 2292,
+      "samples": 1466880,
+      "input_sha256": "8e93ff0182a93168b15346c497b164cb49d2a97bf1e987a1149ea579e914532e",
+      "encoder_stream_sha256": "2d07174e4e1d31c8c4b2db7a03207386ce11e37a72821caffc6b9770e0e95503",
+      "reference_pcm_sha256": "b663f4d3ed4d2bcaf51b1ec6564eabb752a5f0f8e5df0ad88f861d82b9a6d214",
+      "identity": {
+        "lsd_lo_db": 0.0,
+        "equivalent_erasure_percent": 0.0,
+        "saturated_fraction": 0.0,
+        "pcm_sha256": "b663f4d3ed4d2bcaf51b1ec6564eabb752a5f0f8e5df0ad88f861d82b9a6d214"
+      },
+      "erasure_curve_lsd_lo_db": [
+        0.0,
+        0.366680105527242,
+        0.8222471475601196,
+        1.581440011660258,
+        3.6163811683654785,
+        6.575536251068115,
+        10.687943458557129
+      ],
+      "conditions": {
+        "all_magnitudes_noise": {
+          "magnitude_sha256": "2989087e5ffafa23838f08d87164aa635fd752b7fc0f3be2faffd33ba17fba46",
+          "random_phase": {
+            "lsd_lo_db": 7.358620643615723,
+            "equivalent_erasure_percent": 54.76049885771009,
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "41963bd3a0e1f8318273be143142ecd9ff9148fff0f5657d15a342f8f56854e8"
+          },
+          "griffin_lim": {
+            "lsd_lo_db": 5.252750396728516,
+            "equivalent_erasure_percent": 38.8246322229631,
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "44cd348939de389b7019315f4e572ffb4320c425b3dcf66b311ec7a80be9e2fc"
+          },
+          "improvement_db": 2.105870246887207
+        },
+        "true_bands": {
+          "magnitude_sha256": "7d49c878d561d46a2836279e2a8a213b09abca022d06fd239729dd29d60e60fe",
+          "random_phase": {
+            "lsd_lo_db": 9.422741889953613,
+            "equivalent_erasure_percent": 67.30863150966978,
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "7232a467fb03ef304c2045aba95166dfa26ab1a51bd358266873a9f208e11fef"
+          },
+          "griffin_lim": {
+            "lsd_lo_db": 9.708399772644043,
+            "equivalent_erasure_percent": 69.04519277584392,
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "1441fd8ddb53b6952ca6c01ce70901fb8ab733d0d51628f6b227387f9d7af4ca"
+          },
+          "improvement_db": -0.2856578826904297
+        },
+        "ordered": {
+          "magnitude_sha256": "ad4b30c8f990c17d90f7dcaadd7d72874d31b36e6a695825bb58369c829b4fb6",
+          "random_phase": {
+            "lsd_lo_db": 11.849092483520508,
+            "equivalent_erasure_percent": ">75",
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "29473e9a1fe9f46f1a8313ea48dc335f3efd79ea4c95a179bfb5011efad61214"
+          },
+          "griffin_lim": {
+            "lsd_lo_db": 12.254348754882812,
+            "equivalent_erasure_percent": ">75",
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "2f4a7bee16bd61611b7556143b4f284769524d0bb8299f68a58e6f3b19bd025c"
+          },
+          "improvement_db": -0.4052562713623047
+        },
+        "within_mode_shuffle": {
+          "magnitude_sha256": "136e524abcd68cad3e09d8a6248e732674360f459b327ee55d2ca3a07ee7d2f1",
+          "random_phase": {
+            "lsd_lo_db": 13.920711517333984,
+            "equivalent_erasure_percent": ">75",
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "424d85292b10ed940d10d8632858a109f3925eaff1ca7dedfd4d2965f275de6b"
+          },
+          "griffin_lim": {
+            "lsd_lo_db": 16.21693229675293,
+            "equivalent_erasure_percent": ">75",
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "f6ac2c6be111ab89ba97f9cfcde546ec08f1cc192c0f6bb80ecfeb9933dc0164"
+          },
+          "improvement_db": -2.2962207794189453
+        }
+      }
+    },
+    {
+      "target": "librosa-fishin",
+      "frames": 4500,
+      "samples": 2880000,
+      "input_sha256": "85901bde0bc5f2cad28acb83487ccf99bd6908d7359f1a449fd799d8bebb3319",
+      "encoder_stream_sha256": "2e939343505d5c68d39c0081b2985d9915c3dc70b0123c349f4c40cb5c2d8103",
+      "reference_pcm_sha256": "8bb60ce156ffa4f5ca23fdde0a8252603cb80bad8bba2a568762dcfad09c249e",
+      "identity": {
+        "lsd_lo_db": 0.0,
+        "equivalent_erasure_percent": 0.0,
+        "saturated_fraction": 0.0,
+        "pcm_sha256": "8bb60ce156ffa4f5ca23fdde0a8252603cb80bad8bba2a568762dcfad09c249e"
+      },
+      "erasure_curve_lsd_lo_db": [
+        0.0,
+        0.4560122887293498,
+        0.9096149007479349,
+        1.6228599945704143,
+        3.738294760386149,
+        6.814450105031331,
+        11.438356399536133
+      ],
+      "conditions": {
+        "all_magnitudes_noise": {
+          "magnitude_sha256": "73b1a8876f5b7c41b973c8925e9f931b032de9522a55f10188cbf5619524ed58",
+          "random_phase": {
+            "lsd_lo_db": 7.391808986663818,
+            "equivalent_erasure_percent": 53.12159700510497,
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "806df0de22ffaae3c3281e6361a353853392b81c56766b95736e97b2dbe1f302"
+          },
+          "griffin_lim": {
+            "lsd_lo_db": 5.354803085327148,
+            "equivalent_erasure_percent": 38.13740809412418,
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "dd2c647ee4bd9f7d41ddb3947580ba7e9baabed7a58391622648dfd9725b027d"
+          },
+          "improvement_db": 2.03700590133667
+        },
+        "true_bands": {
+          "magnitude_sha256": "13dbb2db688f1e9f19e9ca296fc75c5182aa2a57cf1b7646017e20525c7b12d9",
+          "random_phase": {
+            "lsd_lo_db": 9.042990684509277,
+            "equivalent_erasure_percent": 62.04901460766201,
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "facc92c05dcb616a888a2c9424246b195e1bf0df7fe077a5565619591b34598c"
+          },
+          "griffin_lim": {
+            "lsd_lo_db": 9.09279727935791,
+            "equivalent_erasure_percent": 62.318303125185736,
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "4a622330d28a1d52416a72936283c4cdcbcaf4b16e7c39c0f146b5abd5336303"
+          },
+          "improvement_db": -0.04980659484863281
+        },
+        "ordered": {
+          "magnitude_sha256": "220e665ef25cdfe4ef06165a9da26ab8b941b0d4ce4e31efb34bf989d42c30ef",
+          "random_phase": {
+            "lsd_lo_db": 12.683538436889648,
+            "equivalent_erasure_percent": ">75",
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "6df4ee619ac5d89774fc17fb2b74a14b1924ef6a6817f504e56332866f4902b9"
+          },
+          "griffin_lim": {
+            "lsd_lo_db": 12.41769790649414,
+            "equivalent_erasure_percent": ">75",
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "4dee502baaaf5a3d4e81150b211485a7502467a061fb9ff492e2f962f02c76d4"
+          },
+          "improvement_db": 0.2658405303955078
+        },
+        "within_mode_shuffle": {
+          "magnitude_sha256": "5637ab90754ded4baa439e4fb7526ecb6dadabcb07024678b4d6a884725a15f0",
+          "random_phase": {
+            "lsd_lo_db": 13.573995590209961,
+            "equivalent_erasure_percent": ">75",
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "3be4810ed51891d961bac5708fd1b9d43038a8a9ef2e5c890296316aa68cb7bc"
+          },
+          "griffin_lim": {
+            "lsd_lo_db": 14.786331176757812,
+            "equivalent_erasure_percent": ">75",
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "80c6635310e1353b80d930acf67a47009eb96686362737e16ccf5bea2e0f8045"
+          },
+          "improvement_db": -1.2123355865478516
+        }
+      }
+    },
+    {
+      "target": "librosa-vibeace",
+      "frames": 3073,
+      "samples": 1966720,
+      "input_sha256": "73d6443ef90a7c022f164e5aa90e56c2291585930b39b1656d0765abbc1f1779",
+      "encoder_stream_sha256": "4e067f24567a358e0192d0dfb06c08d76533776802443a04e1a3da580ffb5393",
+      "reference_pcm_sha256": "edf96b72446a0eac97fda2e29adff21c8620a6dbb2e62f81d94b80c2dd07d31d",
+      "identity": {
+        "lsd_lo_db": 0.0,
+        "equivalent_erasure_percent": 0.0,
+        "saturated_fraction": 0.0,
+        "pcm_sha256": "edf96b72446a0eac97fda2e29adff21c8620a6dbb2e62f81d94b80c2dd07d31d"
+      },
+      "erasure_curve_lsd_lo_db": [
+        0.0,
+        1.0352599223454793,
+        1.3881913026173909,
+        2.1891189416249595,
+        4.2481913566589355,
+        7.280171553293864,
+        11.962782541910807
+      ],
+      "conditions": {
+        "all_magnitudes_noise": {
+          "magnitude_sha256": "ec403b10a6143b754299cf34fb395fda1fb2336ad1b8853bda833ab9754cb0b6",
+          "random_phase": {
+            "lsd_lo_db": 7.409125804901123,
+            "equivalent_erasure_percent": 50.68847407952922,
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "d1898bb52aaaa89afd923ebd1e6aa907a2eeec847cfe3022ab0c8e0700697a20"
+          },
+          "griffin_lim": {
+            "lsd_lo_db": 5.598987579345703,
+            "equivalent_erasure_percent": 36.13790439813856,
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "2814fb16a942588553f1d71e64bc78f3b6513758ea1e654aa524a8d03d37b548"
+          },
+          "improvement_db": 1.81013822555542
+        },
+        "true_bands": {
+          "magnitude_sha256": "f3d5b0983667ed252bb8ad496d3e4dc39ccad6bdb48f7c8c3869dee3244a8889",
+          "random_phase": {
+            "lsd_lo_db": 8.600391387939453,
+            "equivalent_erasure_percent": 57.04852398509581,
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "bf6048dbfa5611d4289d2d3d25ed60640c621935f25a4e3014596605a2cf5d62"
+          },
+          "griffin_lim": {
+            "lsd_lo_db": 8.468461036682129,
+            "equivalent_erasure_percent": 56.344160801937754,
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "ef39289ff7e486644212703e54507ea67900956966ddb51bbe6ca93a05cb4768"
+          },
+          "improvement_db": 0.13193035125732422
+        },
+        "ordered": {
+          "magnitude_sha256": "7ea97fb967daf83b3cc3f050ef70a8844394c9f9355b9fcab2a7a8211358608d",
+          "random_phase": {
+            "lsd_lo_db": 14.785835266113281,
+            "equivalent_erasure_percent": ">75",
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "f71ccc5b172468aa5c83996df41497fd4f7326eb688149e3925bd6170eec0850"
+          },
+          "griffin_lim": {
+            "lsd_lo_db": 16.070026397705078,
+            "equivalent_erasure_percent": ">75",
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "63c84f1e64f19966503d3d0fae485901ef317a6c200308b5b4c74c5a9fe7c24a"
+          },
+          "improvement_db": -1.2841911315917969
+        },
+        "within_mode_shuffle": {
+          "magnitude_sha256": "a2fda046873cb50e90207d238f08e7643dab0ff2da8d7e63b280ecc2d92aaf34",
+          "random_phase": {
+            "lsd_lo_db": 16.329439163208008,
+            "equivalent_erasure_percent": ">75",
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "aa3c9cd4b27e4486e89606f4faab0247b9024a6d3779d2008e9ba5fe5415382f"
+          },
+          "griffin_lim": {
+            "lsd_lo_db": 18.367448806762695,
+            "equivalent_erasure_percent": ">75",
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "b370d774026f011e657e94f7c81fb636301811ade762eac1952c6639ee3d77c9"
+          },
+          "improvement_db": -2.0380096435546875
+        }
+      }
+    },
+    {
+      "target": "wangjaesan-02-seashore",
+      "frames": 7500,
+      "samples": 4800000,
+      "input_sha256": "a4428f06910046eebe0a008d75d48055d0db06753f896dce2255e3feb9781c36",
+      "encoder_stream_sha256": "df73b15499c1b94fd9ecee3e869c7a65177021055dc841db4b25c52c94948546",
+      "reference_pcm_sha256": "083ac015de7bd87b6277e98a3cb20b3b149ca6a04b59a0214d41e1cb28d4cb57",
+      "identity": {
+        "lsd_lo_db": 0.0,
+        "equivalent_erasure_percent": 0.0,
+        "saturated_fraction": 0.0,
+        "pcm_sha256": "083ac015de7bd87b6277e98a3cb20b3b149ca6a04b59a0214d41e1cb28d4cb57"
+      },
+      "erasure_curve_lsd_lo_db": [
+        0.0,
+        0.5107862850030264,
+        1.0295053919156392,
+        1.730039914449056,
+        3.7486721674601235,
+        6.716233094533284,
+        10.624360720316568
+      ],
+      "conditions": {
+        "all_magnitudes_noise": {
+          "magnitude_sha256": "9d9ff1843385bb76ede3763f41f51d394023d10194865ff7beca341e537d63b9",
+          "random_phase": {
+            "lsd_lo_db": 7.324312210083008,
+            "equivalent_erasure_percent": 53.8898366031985,
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "dc7e052e0e6d9ad9d95aa39f6739f53cc292803edc0d6fc98db690989ed84189"
+          },
+          "griffin_lim": {
+            "lsd_lo_db": 5.258202075958252,
+            "equivalent_erasure_percent": 37.716924315914085,
+            "saturated_fraction": 2.0833333333333333e-07,
+            "pcm_sha256": "2dc4c70e83a82c0a90c0a30f6c0ee1332801259655f322cb79d931b3102f4b0a"
+          },
+          "improvement_db": 2.066110134124756
+        },
+        "true_bands": {
+          "magnitude_sha256": "7ce995a5d155e23bc8e68b5d9930f8d7360445128f9c27a84db4ae27c45fbfeb",
+          "random_phase": {
+            "lsd_lo_db": 9.874173164367676,
+            "equivalent_erasure_percent": 70.20110633670429,
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "aff6bae7250bbc5558aa30168ff67f14d41de146fa25488d2e645925d0702510"
+          },
+          "griffin_lim": {
+            "lsd_lo_db": 10.282977104187012,
+            "equivalent_erasure_percent": 72.81619455134135,
+            "saturated_fraction": 1.25e-06,
+            "pcm_sha256": "74eb2a2a404a63ea8a8fb83cae1fa8ba808b86f71554eccd76026ea67dc73d38"
+          },
+          "improvement_db": -0.40880393981933594
+        },
+        "ordered": {
+          "magnitude_sha256": "8490a6ec6c864e61070d61362a91f0ddb64fe9b3d5439fc1a33df50adc3f5003",
+          "random_phase": {
+            "lsd_lo_db": 12.95141887664795,
+            "equivalent_erasure_percent": ">75",
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "9df82f3d32f88bb300660ccd6ed151d0f3615dad98dc2d503ab13a9e56076038"
+          },
+          "griffin_lim": {
+            "lsd_lo_db": 13.575896263122559,
+            "equivalent_erasure_percent": ">75",
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "eda2cd50b1bf552a8fdccc0469845348085c679f37bf6041c8fceafb8f8d55e7"
+          },
+          "improvement_db": -0.6244773864746094
+        },
+        "within_mode_shuffle": {
+          "magnitude_sha256": "1389d5dfab9bf680738d5603ef2dab084bd4d150c803fe88e5dd59582b72f276",
+          "random_phase": {
+            "lsd_lo_db": 14.820354461669922,
+            "equivalent_erasure_percent": ">75",
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "68104e427841b1c8d6190e9fe0b51f906aad8a6570cf3e5eddf2de67dd63bf9b"
+          },
+          "griffin_lim": {
+            "lsd_lo_db": 16.989192962646484,
+            "equivalent_erasure_percent": ">75",
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "2e94b4204bcd965a1b7f6b55dbc62a489f78f821f9c8bf1b74af7734b702fcce"
+          },
+          "improvement_db": -2.1688385009765625
+        }
+      }
+    },
+    {
+      "target": "nov27-programme",
+      "frames": 1500,
+      "samples": 960000,
+      "input_sha256": "e707cb157345d5638920a1ca37c27f4b8b8c6b309864166f70914af15daffbc9",
+      "encoder_stream_sha256": "44c9718388fb6cacfd15a5b2e8c0a55922f2dd2ad94f2d1c9955bb43200607a5",
+      "reference_pcm_sha256": "e12c1ea72cbe78d3c6e985108633c132dcfb1adabb06085c427f981740ffb667",
+      "identity": {
+        "lsd_lo_db": 0.0,
+        "equivalent_erasure_percent": 0.0,
+        "saturated_fraction": 0.0,
+        "pcm_sha256": "e12c1ea72cbe78d3c6e985108633c132dcfb1adabb06085c427f981740ffb667"
+      },
+      "erasure_curve_lsd_lo_db": [
+        0.0,
+        0.4218807915846507,
+        0.8950822750727335,
+        1.6497757037480671,
+        3.761073430379232,
+        6.839046955108643,
+        10.167187054951986
+      ],
+      "conditions": {
+        "all_magnitudes_noise": {
+          "magnitude_sha256": "6d1117876479a22f0df498fa15b411c580dfb3bcc4268d585c8e453b1293d2b5",
+          "random_phase": {
+            "lsd_lo_db": 7.408273220062256,
+            "equivalent_erasure_percent": 54.27585864684908,
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "054cc37a4cab9716cffa4ad1ed57e467e9f819e14b15cff5d23b8d0423d78509"
+          },
+          "griffin_lim": {
+            "lsd_lo_db": 5.330512046813965,
+            "equivalent_erasure_percent": 37.74733687461383,
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "e9af655429455a4d0bf25aeef7fd1329c0c456847e5a9e7155c79f70dcbf0dc1"
+          },
+          "improvement_db": 2.077761173248291
+        },
+        "true_bands": {
+          "magnitude_sha256": "e41f9ff37b41bdc86db3f6eda8e8151a803a76c346def45b3a6566401a165011",
+          "random_phase": {
+            "lsd_lo_db": 9.311294555664062,
+            "equivalent_erasure_percent": 68.57078973832704,
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "c55fa7175f944cf8b134449e4a55aa2388fba0a3748213f5b9372c59bf3fd106"
+          },
+          "griffin_lim": {
+            "lsd_lo_db": 9.466939926147461,
+            "equivalent_erasure_percent": 69.73995153601342,
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "5cb7723c670b4cf4b353d0393b9f6a03210667641c77c92e68ff4fee86b9fa50"
+          },
+          "improvement_db": -0.15564537048339844
+        },
+        "ordered": {
+          "magnitude_sha256": "ce6ec72b1d44503c52aa5f601ae82f7bccb21cb13a434ce9998cf2559a872aa4",
+          "random_phase": {
+            "lsd_lo_db": 13.174362182617188,
+            "equivalent_erasure_percent": ">75",
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "8a24db218f4023f692a09aa80e0ae77290ac42840ae1558ab6c64234c64db388"
+          },
+          "griffin_lim": {
+            "lsd_lo_db": 13.530109405517578,
+            "equivalent_erasure_percent": ">75",
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "3fd0e75f62b2cf93bf3f66ef52b82bb22a7af6cb315b05167fa03746506fcceb"
+          },
+          "improvement_db": -0.3557472229003906
+        },
+        "within_mode_shuffle": {
+          "magnitude_sha256": "3d518c6e44d1c5f9b9793762d57cf4b0fa4e6cdb0304994f48ee6e4c52e7d7d8",
+          "random_phase": {
+            "lsd_lo_db": 14.20911693572998,
+            "equivalent_erasure_percent": ">75",
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "aae32aa202f67e442c5b6525b8b4e3811d4665409abc437017f27b4fc3827fbb"
+          },
+          "griffin_lim": {
+            "lsd_lo_db": 16.516080856323242,
+            "equivalent_erasure_percent": ">75",
+            "saturated_fraction": 0.0,
+            "pcm_sha256": "c9f3d434fc6360eca370e164a68c264865f71ade06a5c3807ef2cddaa6528c7f"
+          },
+          "improvement_db": -2.3069639205932617
+        }
+      }
+    }
+  ],
+  "medians": {
+    "all_magnitudes_noise": {
+      "lsd_lo_db": 5.330512046813965,
+      "equivalent_erasure_percent": 37.74733687461383,
+      "sources_below_25": 0
+    },
+    "true_bands": {
+      "lsd_lo_db": 9.466939926147461,
+      "equivalent_erasure_percent": 69.04519277584392,
+      "sources_below_25": 0
+    },
+    "ordered": {
+      "lsd_lo_db": 13.530109405517578,
+      "equivalent_erasure_percent": ">75",
+      "sources_below_25": 0
+    },
+    "within_mode_shuffle": {
+      "lsd_lo_db": 16.516080856323242,
+      "equivalent_erasure_percent": ">75",
+      "sources_below_25": 0
+    }
+  },
+  "below_25_median_and_nov27": {
+    "all_magnitudes_noise": false,
+    "true_bands": false,
+    "ordered": false,
+    "within_mode_shuffle": false
+  },
+  "paired_ordered_benefit_over_shuffle_db": [
+    3.962583541870117,
+    2.368633270263672,
+    2.297422409057617,
+    3.413296699523926,
+    2.985971450805664
+  ],
+  "broadcast_demonstration_eligible": false,
+  "sha256": {
+    "examples/dec01/direct-acoustics/music-phase/evaluate.py": "7211d1e37740088e5f6c166f509562f777b2ca326a95fdf74f18b9a4cad73e9c",
+    "examples/dec01/direct-acoustics/music-phase/protocol.md": "a48825d4a5f39f0c94eaed383db047ecfec483a315f41f7d5943e46af8ac7681",
+    "examples/dec01/direct-acoustics/music-spectrum/evaluate.py": "e58168e7b042f78b4a9272cfb438b67b8299c7bff2e9836b2fae2865230a2a02",
+    "examples/dec01/direct-acoustics/band-resynthesis/evaluate.py": "b946121f4dae076037d12d3b3b4a8e82d556173920eda933c9fb578d184c4b93",
+    "examples/dec01/direct-acoustics/synthesis/score.py": "3aa3db0376e80f2b9f481f222729b1792111d977e57cd702cb5be7e220b6506f",
+    "work/evs_gcc_independent/EVS_cod": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7",
+    "work/evs_gcc_independent/EVS_dec": "e07384175dad995379fb738a79e949cd2d25b002f65ad0fa6bda6b8f7a1f0184"
+  }
+}
