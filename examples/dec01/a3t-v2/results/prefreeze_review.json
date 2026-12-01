@@ -1,0 +1,283 @@
+{
+ "note": "Adversarial pre-freeze review of the A3.1-T v2 draft (commit 572dd40), two independent reviewers (code-vs-protocol; methodology). Every finding was addressed before the freeze: see protocol.md sections 2-6 and 9, and the scripts. Verdicts: both \"freeze after fixes\".",
+ "reviews": [
+  {
+   "lens": "code",
+   "findings": [
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2/protocol.md:81-97",
+     "problem": "Section 6 leaves outcomes undefined, and sections 1-8 cannot be amended after the freeze. E2: Pass needs 0 wrong j5-j8 in >=300 commits; Reject needs >=2 wrong within the 'first 150 commits'. Exactly 1 wrong commit, >=2 wrong only after commit 150, <300 commits, or <8 sources all match neither rule. 'First 150' also needs a commit order that is never defined (case order? source order? run order?). E1 has the same kind of gap: truth gate failures between 3% and 10% with no wrong survivor is neither Pass nor Kill, and the 'passes by m=7' branch does not cover it. E1 also says 'v2's 4 wrong width-5 beam prefixes', which assumes the truth prefix is in the beam; otherwise all 5 are wrong.",
+     "evidence": "Read protocol.md section 6 against section 3's statement that nothing in sections 1-8 changes after the freeze, and section 5's 'v2's rule cannot change for any of these'.",
+     "fix": "Before writing the manifest, make each decision rule exhaustive: add an explicit 'inconclusive / v2.1 required' outcome for every remaining case. Define commit order for E2 (for example the sealed case order fixed in the E2 protocol). Reword E1 as 'every wrong width-5 prefix (4 or 5)'."
+    },
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2/protocol.md:54-59,95 ; scripts/v2rule.py:87-100",
+     "problem": "'Commit' is never defined, yet E2's '300 commits' and the 'per commit' intervals depend on it. score() can return accept=True with exact58=False and wrong58=False: a partial commit, where some j5-j8 bytes are None because tied classes differ. In principle it can even commit no j5-j8 byte at all. Section 4 has no category for these. Read literally, an accept that commits nothing counts toward the 300 commits with 0 wrong. j9 has the same problem: score() sets j9_committed=True even when unresolved_mask=0xFF (zero bits committed), and it never returns the number of committed j9 bits, which is the denominator of E2's '1% of committed j9 bits' criterion.",
+     "evidence": "Offline edge test (scratchpad/prefreeze/edge.py): two classes tied in X with j8 4 vs 5 gave decision accept, j5_j8=[1,2,3,None], outcome exact58=False, wrong58=False. A selection with j9 values {0x00, 0xFF} gave j9={'value':0,'unresolved_mask':255}, j9_committed=True. Round 2 had 0 partial accepts (independent recompute: partial=0), so this branch has never been exercised.",
+     "fix": "In section 4, define commit = accepted with all four j5-j8 bytes committed (or state the partial rule explicitly), and add a 'partial' outcome. Count a j9 commit only when at least one bit is committed. Have score() return j9_committed_bits = popcount(~unresolved_mask & 0xFF)."
+    },
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2/scripts/v2rule.py:58-67 ; protocol.md:47",
+     "problem": "j9 is committed whenever it is uncontested, even if the selection merges tied classes with different j5-j8, so that j5-j8 are only partly committed. j9 is then the set of bits common to j9 values that sit under different j5-j8 continuations. None of the development evidence for the j9 policy (64 + 56 commits, 0 wrong bits) includes such a case. v1/round-2 accepts with merged, non-unique v58 numbered 0.",
+     "evidence": "Edge test case 1: accept, j5_j8=[1,2,3,None], and j9 still committed (value 0x10, unresolved_mask 1). Independent recompute on eval_records.jsonl: 72 accepts, partial 0. All 6 widening accepts have v58_unique=True.",
+     "fix": "Require v58_unique (all four j5-j8 committed) for any j9 commit. Otherwise state in section 3.7 that this branch has no development evidence, and report it separately."
+    },
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2/protocol.md:3 vs scripts/run_v2.py:162-166",
+     "problem": "The protocol says 'Every v2 driver runs scripts/preflight.py first and refuses to run on any mismatch.' run_v2.py --dev-smoke calls preflight.check(strict=False) and runs on any mismatch. After the freeze it would run modified code and only note the mismatches in _run.json. check_v1_records.py, also a pinned script, never calls preflight. The frozen text would be false about the frozen code. The smoke label exists only in _run.json (preflight.dev_smoke). The records file is unlabelled and the --set name is free, though the docstring says it 'labels its output as a smoke run'.",
+     "evidence": "Read run_v2.py lines 162-168 and preflight.check(). smoke-prefreeze_run.json holds preflight={frozen:false, dev_smoke:true}. The records jsonl has no smoke field.",
+     "fix": "Either state the --dev-smoke exception in protocol section 3/8, or make --dev-smoke strict too once the MANIFEST exists. Write smoke=true into every record, and force set names to start with 'smoke-' under --dev-smoke."
+    },
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2/scripts/run_v2.py:150-168,215-219 ; protocol.md:63",
+     "problem": "Section 5 requires every evaluation set to have its own protocol.md with a recorded hash before any of its runs. The driver neither requires nor records a set protocol, a case list or a source-list hash. A strict post-freeze run is accepted on any streams. That includes the unspent syn-dev streams in work/phase1/streams (librivox-en-*, librivox-ko-hyun-*), which the protocol rules out for E2 ('none of syn-dev'). Such a run would produce non-smoke v2 records outside any registration. It also allows non-smoke runs on the 10 spent sources, the default when --stream-root is omitted. --pool is not written to _run.json either; it is visible only inside the inputs_sha256 keys.",
+     "evidence": "Listed work/phase1/streams/{eval,prior}: 7 syn-dev librivox streams not in POOLS or SPENT_DEV. run_v2 has no option for a set protocol, and its only source check is the --dev-smoke one.",
+     "fix": "Add a required --set-protocol PATH (or set manifest). Refuse to run unless that file is git-committed, then record its sha256 and the git HEAD in _run.json. Refuse non-smoke runs on SPENT_DEV and on any work/phase1/streams source. Record --pool."
+    },
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2/scripts/run_v2.py:180-195",
+     "problem": "--cases entries that match no (src, g) of the given sources are silently skipped. A registered case list can therefore run short without any error. Lines are also only filtered against the sources, with no check that every listed src is in --sources.",
+     "evidence": "Code read: want is a set, and the loop only does 'continue' for cases not in want. Nothing compares counts['cases'] with len(want).",
+     "fix": "After the loop, exit nonzero, or at least record missing_cases in _run.json, when any wanted pair was not found. Record len(want) and the sha256 of the cases file."
+    },
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2/scripts/run_v2.py:174 ; scripts/pipelib.py:81",
+     "problem": "A --stream-root outside the repository (absolute path, or a symlink that resolves elsewhere) crashes in build_cases at p.relative_to(ROOT) with ValueError. In practice, sealed E2 streams would have to be placed inside the repo tree, where repo-wide tools (git status/grep, globs) can touch sealed data. That conflicts with the project's hygiene rules. The crash is fail-safe: the records file is opened later, so nothing is written.",
+     "evidence": "Code read: STREAMS=(ROOT/a.stream_root).resolve(), and inputs[str(p.relative_to(ROOT))] is computed for every source before records are opened.",
+     "fix": "Record the absolute path when p is outside ROOT (try relative_to, fall back to str(p)), so that sealed data can live outside the working tree."
+    },
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2/scripts/preflight.py:59-64 ; protocol.md:117-129",
+     "problem": "Before the freeze, check(strict=False) returns only {frozen: False} and no hashes. The section-9 smoke receipt therefore does not identify the code it ran, and any fix made after this review leaves the smoke and check receipts describing older code. The last two bullets of section 9 have no receipt in the study folder: probe PCM validation, and 'five round-2 v1 evaluation roles rerun with run_cases.py reproducing their records exactly'. The only build receipt is the untracked work/a3h/tcx20/probe/build.json.",
+     "evidence": "smoke-prefreeze_run.json preflight={frozen:false,dev_smoke:true}, with no script hashes. The smoke cases_file points into the session scratchpad, which is not durable. No receipt exists for the env checks under examples/dec01/a3t-v2/results. I verified the smoke claim myself (scratchpad/prefreeze/cmp_smoke.py): g2/4/5 match round 2 in beams, sel (all fields except z) and classes; g9 matches widen_eval's sel. I also checked that check_v1_records reproduces byte-identical JSON.",
+     "fix": "Make check(strict=False) always return the current hash of every FROZEN entry and record it in _run.json. After any script fix, rerun check_v1_records and the smoke and commit them. Commit the smoke cases file. Add receipts, or tracked copies, for the probe PCM validation and the five-role run_cases.py rerun, or drop those claims."
+    },
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2/scripts/preflight.py:19-36",
+     "problem": "Section 5 says a run whose code differs from the manifest is void, but the numerical environment is not pinned or checked. Numpy (2.5.3, which drives smooth3/cosine/mean and PCG64 mask draws), Python 3.13.18 and the system libm/libc that the probe binary links dynamically are all unchecked. Beam membership uses exact float ties and k-th place cut-offs, so a different numpy build could change beams in near-ties, and default_rng streams are not guaranteed across numpy versions. run_v2 only records numpy and Python and checks nothing.",
+     "evidence": "ldd work/a3h/tcx20/probe/tcx_probe shows libm.so.6 and libc.so.6. smoke run.json records numpy 2.5.3 and python 3.13.18. Neither appears in FROZEN or in check().",
+     "fix": "Pin numpy (and scipy for evalib) and Python versions in the manifest, and make preflight refuse on mismatch, or at least make it a documented void condition. Add the masks' construction to the protocol (see nit) so that a numpy change can be detected with a known-answer test (e.g., crc32('nov27-programme/2/0') -> truth [115,106,35,51,115], m10 74)."
+    },
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2/protocol.md:52-59",
+     "problem": "No v2 metrics/analysis script is frozen. Section 4's reporting (Clopper-Pearson per role and per commit, n_gate bins, 'cluster-robust bounds by source' when there are 'few sources') will be written after the freeze. The cluster-robust method and the meaning of 'few' are unspecified, which leaves analyst degrees of freedom on the E2 headline.",
+     "evidence": "The scripts dir contains only pipelib, evalib (cp, bin_of), v2rule, run_v2, preflight and check_v1_records. Nothing turns *_records.jsonl into section-4 outcomes.",
+     "fix": "Add and pin a metrics script (built on evalib.cp/bin_of) that computes every section-4 and section-6 quantity. Specify the cluster-robust method (e.g., source-level bootstrap or a design-effect CP) and the source-count threshold."
+    },
+    {
+     "severity": "nit",
+     "where": "examples/dec01/a3t-v2/scripts/check_v1_records.py:146-148 ; protocol.md:119,123",
+     "problem": "Section 9 says the check 'applies v2's decision and output code' and lists the widening result among its outputs. The widening part never calls decide()/score(): it counts round 2's sel['agree'] and v1's sel['correct'] (truth in class), and checks no j9. The figures are nevertheless right.",
+     "evidence": "Independent recompute (scratchpad/prefreeze/indep.py): all 6 widen accepts have n_classes == n_tied (uncontested), v58_unique, v58 equal to the truth and the truth's j9 in the class, so v2 would give 6 exact, 6 j9 commits and 0 wrong bits.",
+     "fix": "Apply decide()/score() to the widen rows (with no classes outside the selection, contested is False) and report exact58/j9 there, or reword section 9."
+    },
+    {
+     "severity": "nit",
+     "where": "examples/dec01/a3t-v2/scripts/pipelib.py:89 ; protocol.md:32",
+     "problem": "The code's n_sc also requires the role-0 frame's true decode to be KIND_SPEC (R0['kind']==1). Section 3.1, like v1, lists only the TCX20 and non-transition conditions. The extra condition never fires on syn-dev but could on broadcast frames or frames keyed with errors.",
+     "evidence": "scratchpad/prefreeze/kind.py over all 814 cases of the 10 spent sources: 0 of 10,035 role-0 TCX20 non-transition frames have kind!=1, so n_sc and in_base are unchanged.",
+     "fix": "Add 'and role 0 decodes as a TCX spectrum frame (no BER)' to the n_sc bullet."
+    },
+    {
+     "severity": "nit",
+     "where": "examples/dec01/a3t-v2/protocol.md:40-44",
+     "problem": "Three wording mismatches with the code. (a) The class key is identical |x|*D10 AND an identical D10 mask (pipelib.py:276-279); the protocol says only 'identical |x| on the level-10-determined lines'. (b) X is defined 'as in step 2 with D at level 10', which includes the forced-BER -2 clause, but cross_score has none. This is moot because every survivor passed ok_kind on every used frame. (c) 'Accept also when the pool holds no other class': the code also accepts multi-class pools in which every class ties in X, i.e. no class outside the selection.",
+     "evidence": "Code read of pipelib classes()/cross_score()/select(). Edge test: all-tied two-class pool gives agree=True.",
+     "fix": "Reword: '...identical D10 and identical |x| on it'; 'X = mean cos over scored cycles with D10 (no BER term)'; 'accept also when no class lies outside the selection'."
+    },
+    {
+     "severity": "nit",
+     "where": "examples/dec01/a3t-v2/protocol.md:28",
+     "problem": "The mask construction is under-specified: 'draws ... from crc32(...)'. The code does numpy.random.default_rng(crc32('%s/%d/%d')).integers(0,256,11) and uses m[5..10]. Reproducing it requires that exact call.",
+     "evidence": "Recomputed with that exact call: 0 of 100 mismatches against eval_records truth/m10, so salt 0 does reproduce round 2.",
+     "fix": "State the exact call in section 3, with one known-answer example."
+    },
+    {
+     "severity": "nit",
+     "where": "examples/dec01/a3t-v2/scripts/v2rule.py:81 ; run_v2.py:210",
+     "problem": "select(cls, 0, 0) makes z NaN, and json.dumps writes the literal NaN. The records are therefore not valid JSON for strict parsers such as jq or JS. Decisions are unaffected: z is unused, and S/X cannot be NaN because n_self>=1 and cosine() returns 0 for zero norms.",
+     "evidence": "smoke records contain \"z\": NaN. The edge test confirmed that a NaN X would abstain with the mislabelled reason same_role_disagrees, but this cannot happen given cosine's guard.",
+     "fix": "Drop z from v2 records, or write null (allow_nan=False and sanitise)."
+    },
+    {
+     "severity": "nit",
+     "where": "examples/dec01/a3t-v2/scripts/pipelib.py:28 ; run_v2.py:178",
+     "problem": "preflight hashes files by path but does not confirm that those are the modules actually loaded. pipelib puts the unpinned directory work/a3h/tcx20/probe at sys.path[0], and v2rule is imported afterwards. A v2rule.py (or a stale/planted __pycache__) in that directory would be loaded instead of the pinned file without preflight noticing.",
+     "evidence": "After 'import pipelib', sys.path[0] is /home/user/kcbs-drm/work/a3h/tcx20/probe (edge.py output). That directory is not tree-pinned. Only tcxprobe.py and tcx_probe are pinned.",
+     "fix": "In run_v2 after the imports, assert that pipelib.__file__, v2rule.__file__ and tcxprobe.__file__ resolve to the pinned paths, and record them."
+    },
+    {
+     "severity": "nit",
+     "where": "examples/dec01/a3t-v2/scripts/v2rule.py:71-84",
+     "problem": "When a role is widened, the record keeps only the width-25 beams. The width-5 beams, and whether the truth was in them, are lost, although E1 and the widening diagnostics reason about width-5 versus width-25 prefixes.",
+     "evidence": "smoke g9 record: beams has 25 entries and no k5 beams.",
+     "fix": "Also store beams_k5 (and survivors per prefix) in the record."
+    },
+    {
+     "severity": "nit",
+     "where": "examples/dec01/a3t-v2/scripts/run_v2.py:186-187,219 ; check_v1_records.py:156",
+     "problem": "The overwrite guard covers only <set>_records.jsonl: <set>_run.json is overwritten without a check. check_v1_records.py, a pinned script, overwrites its section-9 receipt every time it runs. The protocol header already says 'Status: frozen.' in the committed pre-freeze draft (572dd40).",
+     "evidence": "Code read; git show HEAD.",
+     "fix": "Guard _run.json and the check receipt too, or write them to new names. Keep the status line as 'pre-freeze draft' until the manifest commit."
+    }
+   ],
+   "overall": "Freeze after fixes. The core rule code implements sections 3-4 faithfully, and I found no truth leak. Checks behind that: masks reproduce round 2 for 100 of 100 records at salt 0. The smoke records match round 2's beams, selections and classes, and the widened role matches widen_eval. check_v1_records reproduces byte-identical JSON. My independent recompute gives 72 accepts, 72 exact, 0 wrong, 64 j9 commits and 0 wrong bits. n_gate equals v1's n_tcx - n_hm and is blind: the ctx-HM flag sits at frame bits 52-72, before j5 at bit 128, on all 10,082 role-1 TCX20 frames, and n_gate did not change between salt 0 and salt 9 on 63 roles. j9_contested matches evaluate.py's j9_competitor. Widening reruns only on an empty width-5 pool and replaces it. decide() accepts exactly when same-role S agrees. Tie-breaks are stable and lean neither way on the truth. Rows with no TCX20 frames run without error. Every FROZEN entry exists, and the pinned probe copies match. The problems are elsewhere, and they matter because sections 1-8 cannot change after the freeze. The E1 and E2 decision rules leave outcomes undefined. 'Commit' and partial accepts are undefined, and j9 can be committed over a partly committed j5-j8 with no evidence for that case. The protocol's preflight claim contradicts --dev-smoke. The driver does not enforce the per-set registration that section 5 promises, and it silently drops missing --cases. The environment (numpy, Python, libm) is not pinned. The section-9 receipts carry no code hashes, and two of its claims have no receipt. Fix the protocol text and driver first. Then rerun check_v1_records and the smoke with hash-bearing receipts, and only then write MANIFEST.sha256."
+  },
+  {
+   "lens": "method",
+   "findings": [
+    {
+     "severity": "blocker",
+     "where": "examples/dec01/a3t-v2/protocol.md:70,81-87",
+     "problem": "E1's frozen decision rule has no defined unit of analysis. (1) The heading says \"300 instances\" but the pass rule counts roles. If an instance is a role\u00d7prefix pair (75 roles \u00d7 4) or one of several frame subsets per role, the stated bound of about 1% no longer holds. (2) The rule refers to \"v2's 4 wrong width-5 prefixes\", but a role has 5 wrong prefixes whenever the beam loses the truth. Nothing says whether such roles count all 5, count 4, or are dropped. (3) Section 5 measures \"the extra prefixes width 25 exposes\", while section 6 tests \"the wrong width-25 prefixes\". Nor does it say whether widening is tested on every role or only on roles whose width-5 pool is empty, the only roles v2 widens. That changes n by about 5x and the number of prefixes by about 24x. (4) The m-truncation is unspecified: first m frames, a contiguous block or random frames; whether the beam is truncated too (round 2's stress test truncated the whole pipeline); and whether ctx-HM and transition frames inside the block go through the gate. v2's n_gate counts only non-ctx-HM frames, but the gate runs on all TCX20 frames. All of this is left to a later E1 protocol, written by people who have already seen DEV role-0 gate statistics. Yet the thresholds are frozen now and cannot be clarified after the freeze without a v2.1.",
+     "evidence": "In round-2 eval_records, 19 of 100 roles have 5 wrong width-5 prefixes (truth not in the beam). Composition: 340 of 419 wrong prefixes are wrong in j7 only, and 97 of 100 beams share j5-j6. Width 25 is not a superset of width 5. In smoke g9, round 2's width-5 beam is (196,160,{84,87,98,86,4}), while the width-25 beam in smoke-prefreeze_records.jsonl is 25 prefixes, all (196,213,*). So 'extra' prefixes are undefined. Round-2 stress_lowgate used contiguous blocks with the pipeline truncated (README 'Low-n_gate stress test').",
+     "fix": "Before the freeze, write into section 6: instance = one DEV role, counted once; one pre-specified block per role (for example, the first contiguous block holding exactly m non-ctx-HM TCX20 frames); the beam and the gate both see only the TCX20 frames inside the block; count every wrong prefix of the final beam (4 or 5) and report truth-not-in-beam roles separately; the widening arm uses all wrong prefixes of the width-25 beam on every instance (or say explicitly that it covers empty-pool instances only, and give that n). Drop the word 'extra'."
+    },
+    {
+     "severity": "blocker",
+     "where": "examples/dec01/a3t-v2/protocol.md:84,89,91",
+     "problem": "The thresholds for truth failing the gate contradict each other and ignore a known baseline. Pause fires above 2% of instances, but Pass allows up to 3% of roles, so a rate of 2-3% both passes and pauses. Between 3% and 10% the outcome is neither pass nor kill, and is undefined. The m at which the truth arm is judged (the m=4 block or all of the role's TCX20 frames) is not stated. With j10 at mask 0, some truth failures are built into the design, not a key or gate defect: round 2 already shows this rate at or above both thresholds. The response 'audit the keys first' has no pre-specified exclusion criterion or re-analysis path, so it invites post hoc removal of instances and an unplanned amendment. The comparator '11 of 1,700 (0.65%)' is a different quantity: groups with half or more of their frames failing, with the TRUE j10, on the TCX20 or the HQ gate (only 7 failed the TCX20 gate).",
+     "evidence": "Truth fails the gate (j10 at mask 0, all frames): round 2 study 4 of 100 and verifier rerun 2 of 76 (rerun_summary.json positive_control 74/76), so 6/176 = 3.4%. 3 of the 4 study failures are in librosa-vibeace (3/29), the escape-LSB-heavy syn-dev source (42-50%); DEV 3205 is at 59-60% (tcx20-value README). Round 1 layout_termination: DEV broadcast truth with true j10 has 81 failures, all in 7 groups, so after exclusion 0 of 10,589. A random j10 passes 0.998 per frame (round-1 negative-control table). wrong_key_check.json summary: groups_failing_tcx20=7, hq_only=4.",
+     "fix": "Judge the truth arm on the same m-frame block, and split it into (a) true j10, a key audit whose expected rate is about 0 and (b) j10 at its cipher value, the operational case whose prior is about 0.2% per frame. Use non-overlapping thresholds that cover every outcome, justify each one from those priors, and pre-specify what a key audit may exclude and how the rule is then re-applied. Replace the 0.65% comparator with the TCX20-only, per-frame figure."
+    },
+    {
+     "severity": "blocker",
+     "where": "examples/dec01/a3t-v2/protocol.md:93-97,54-57",
+     "problem": "E2's decision rule leaves gaps in its outcomes, and its unit is undefined. Exactly 1 wrong j5-j8 commit, or 2 or more after the 150th commit, is neither Pass (which needs 0) nor Reject, although it is the most informative likely outcome. 'Commit' is undefined. v2rule.decide() can accept a merged selection with j5_j8 containing None (a partial commit), which section 4 classes as neither exact nor wrong. The order that defines 'the first 150 commits' is unspecified. There is no fixed sample size or stopping rule: 'at least 300 \u2026 over at least 8 sources' permits adding sources until 300 clean commits accumulate.",
+     "evidence": "v2rule.py:36-38 committed_bytes returns None for bytes that vary across the selection, and v2rule.py:57 still accepts. Section 4 defines only exact (all four committed) and wrong. P(\u22652 wrong in 150 | p=0.5%) \u2248 0.17, so Reject alone leaves most failure modes unresolved.",
+     "fix": "Define commit = accept with all four j5-j8 bytes committed (count partial accepts separately, and count any wrong byte in them as wrong). Fix the commit order (the sealed source order, then g), and fix the sample size or a stopping rule in advance. Add an explicit outcome for 1 wrong commit (for example 'not passed; v2 not adopted for E2's population'). State whether the j9 criterion is a point estimate or a bound."
+    },
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2/protocol.md:20; examples/dec01/a3t-v2/scripts/v2rule.py:41-47",
+     "problem": "The case for the j9 change hides its failure mode. The uncontested-only policy protects only while the truth's class is in the pool. When the truth fails the gate (3.4% of syn-dev roles; higher where escape LSBs reach j10), the wrong-j9 neighbour is left uncontested and v2 commits it. Section 2 reports '64 + 56 commits with no wrong bit' without this, and section 7 does not list it.",
+     "evidence": "I applied v2rule.decide()/score() offline to round-2 noT pools (truth's class removed, truth prefix kept; round 2's stand-in for the truth failing the gate) at n_gate\u22654. Result: 13 accepts of 77, 0 wrong j5-j8, 8 j9 commits, all 8 with wrong bits (1-5 bits each). The main pools give 72/0/64/0, matching the protocol. Script: /tmp/claude-0/-home-user-kcbs-drm/19d9c1bf-5b36-53c1-a81a-424e4b475762/scratchpad/prefreeze/v2_on_round2_pools.py",
+     "fix": "Add this to section 2's j9 row and to section 7: the policy's 0 wrong bits holds on truth-present pools only; on truth-absent pools it committed a wrong j9 in 8 of 77. Require E2 to report j9 errors split by truth_gate_pass."
+    },
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2/protocol.md:19",
+     "problem": "The reason given for dropping the z floor does not support dropping it. 'The smallest z of any non-empty selection was 4.70' holds only for the 77 non-empty natural pools of the study's evaluation. In round 2's stress tests, wrong selections had z of 2.2, 2.7, 3.45 and 4.03. Both wrong j5-j8 commits in the eligible stress test (z 4.03 and 3.45) lay below every natural correct accept (minimum 5.06). The floor never acted only because z* had been calibrated down to 2.0. Removing it (and the random-key null) is a choice, and it drops the one remaining check besides S that would catch a gate leak if E1 finds one.",
+     "evidence": "eval_records: minimum z over the 77 non-empty pools = 4.696. verify/report.md: stress wrong selections at z 2.2 (fishin 9, m=2), 4.03 (fishin 30, m=2), 3.45 (fishin 9, m=3); correct accepts z 5.06-13.1. Round-2 README: a brahms 2 wrong accept at z=2.7.",
+     "fix": "Scope the 4.70 figure ('natural evaluation pools'). State the removal as a design choice (simplicity and compute), and note that the stress-test wrong commits had z below every natural correct accept."
+    },
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2/protocol.md:17",
+     "problem": "The '170 natural roles' cited for n_gate \u2265 4 mostly lie well above the threshold. Direct evidence near 4 is thin, and broadcast puts more roles there, so the provenance overstates support for the cut-off itself.",
+     "evidence": "n_gate 4-7: 21 of 98 study roles (n_gate 4:4, 5:8, 6:4, 7:5) plus 11 of 72 fresh roles (rerun_summary by_n_gate 4-5:3, 6-7:8) = 32 of 170. Only about 15 are at n_gate 4-5. Plus 24 truncated m=4 stress runs (n_tcx waived; truth in the beam in only 6). DEV role-1 n_gate_hist_base: 237 of 824 n_gate\u22654 roles (29%) are at 4-7, against 19% on syn-dev.",
+     "fix": "Give the n_gate-bin breakdown of the 170 roles and the m=4 stress count in section 2. Consider a pre-specified per-bin report and an E2 criterion for the 4-7 bin."
+    },
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2/protocol.md:66-69; examples/dec01/a3t-v2/scripts/pipelib.py:85-95,147",
+     "problem": "'E1 tests steps 1 and 3' is overstated. E1 cannot run v2's code: build_cases and CaseRun hard-code role 1 (r1 = grp[1::4]) and the same-cycle role-0 reference, and DEV captures are not npz streams. E1 therefore needs new adapter code outside v2's manifest. Its wrong prefixes come from a beam with a different reference: same role, previous cycle, 80 ms back, instead of the other role in the same cycle, 20 ms back. So it tests the gate and the n_gate cut-off against an adapter's prefixes, not 'v2's 4 wrong prefixes'. It also says nothing on steps 4-6, since X and S coincide when the reference is the same role. The paired syn-dev role-0 arm has no sources named and no decision weight, and if it uses the ten spent sources it conflicts with section 2 ('code checks only').",
+     "evidence": "pipelib.py:147 `r1 = case['grp'][1::4]`; build_cases sets ref from the role 0 of the same cycle. dev_broadcast.json: role-0 j5 with the previous-cycle reference, DEV 3205 top-1 0.672 (shuffled 0.262), against syn-dev role-1 L2 0.78. The composition of wrong prefixes therefore need not match v2's role-1 composition (81% j7-only).",
+     "fix": "Reword: E1 tests the step-3 gate and the n_gate \u2265 4 cut-off on broadcast frames, against an adapter beam. Require the adapter to import frozen pipelib/v2rule unchanged and override only case construction (role, reference, block); hash it in E1's manifest. Report the composition of wrong prefixes (which bytes are wrong) next to syn-dev role 1. Name the paired-arm sources and give that arm a stated role."
+    },
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2/protocol.md:66-68",
+     "problem": "E1 is presented as a falsification test, but DEV 3205 role 0 is not fresh. Round 1 ran the exact gate on the truth of every DEV role-0 TCX20 frame and used the result to choose the 11 excluded groups, which makes the truth arm partly circular. Round 1 also measured single-byte gate pass rates on these frames. Round 2 ran the same previous-cycle role-0 beam step (j5) on 583 DEV 3205 items, and the j10 cost check also used them. The undisclosed prior use bears on how E1 should be read.",
+     "evidence": "examples/nov30/a3h/tcx20/README.md \u00a73a: broadcast positive control 10,589/10,670, all failures in 7 groups; negative-control table on DEV frames. dev_broadcast.json transfer_role0_j5: 583 items on 3205. tcx20-value README: q4_bcast on DEV role 0.",
+     "fix": "Add a sentence listing earlier uses of DEV 3205 role 0. State what E1 measures that is new (wrong-prefix survival under a blind beam at fixed m). Note that the truth arm, with true j10, is already known to be about 0 after the exclusion."
+    },
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2/protocol.md:59,83,95",
+     "problem": "Clustering and power are not handled. E1's 300+ roles come from two captures of one morning; adjacent 1.2 s groups share programme content, so 0/300 does not give an upper bound of about 1%. E2 requires 'at least 8 sources' but caps no source's share. A 'cluster-robust bound by source' with zero events has zero variance, so it is degenerate, and neither its method nor what counts as 'few sources' is given. The operating characteristics of both zero-failure tests are not stated.",
+     "evidence": "With 0 events, a source-level one-sided 95% bound over 8 sources is 1-0.05^(1/8) = 31%. P(E2 pass | true wrong rate 0.3%) = 0.997^300 \u2248 0.41; at 0.1%, about 0.74. P(E1 width-5 arm passes | per-prefix leak 0.1%, about 1,200 prefixes) \u2248 0.30.",
+     "fix": "Pre-specify a cluster method (for example a design-effect-inflated CP bound with a stated ICC, or a block bootstrap by programme segment for E1 and by source for E2) and cap each source's share of commits. State the OC curve, so that pass and fail are read as properties of the test."
+    },
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2/protocol.md:81-97",
+     "problem": "The decision tree leaves several paths open, and each would force an unplanned amendment. Missing cases: DEV 3205 has fewer than 300 qualifying instances at m=4; the sample size of the m=7 kill test; the wrong-prefix arm passes but the truth arm lands at 3-10%; m=4 fails and widening also fails. The rules also never say whether E2 runs v2 (or v2.1) when E1 fails at m=4 or kills broadcast transfer.",
+     "evidence": "Section 6 covers only: pass at m=4; fail at m=4 but pass by m=7 \u2192 v3 on E3; kill; pause; widening \u2192 v2.1.",
+     "fix": "Add an explicit row for each case, and one sentence fixing the dependency between E1 and E2."
+    },
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2/protocol.md:74",
+     "problem": "'47% of DEV broadcast frames, against 6% of syn-dev' is a pooled figure that hides the structure E2's strata are meant to capture. The round-2 value study itself calls the pooled 47% a mix of 59% (3205) and 3% (6140). Syn-dev runs 0.2-10.2% except vibeace at 42-50%.",
+     "evidence": "examples/nov30/a3h2/tcx20-value/README.md: 'escape LSBs reach j10 in 60.2% \u2026 a wrong j10 changes a decoded magnitude in 59.1%; in the 6140 kHz capture only 3.0% and 2.7%. The verifier's pooled 47% mixes the two. The syn-dev sources sit at 0.2\u201310.2%, except vibeace (49.8% / 42.4%).' The handoff's next step 5 targets 'an escape-LSB share like the 3205 kHz capture's'.",
+     "fix": "Cite the per-capture figures and the vibeace exception, and name the target share of E2's strata (3205-like)."
+    },
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2/protocol.md:9,52-59",
+     "problem": "Section 1 asks for abstention rates, but section 4 reports only per eligible role. The share of roles that are ineligible (they abstain without running) is not a registered output, and no denominator is fixed: eligible roles, all role-1 instances with TCX20 frames, or all keyed groups. On broadcast, about half of keyed groups have no eligible role 1, so this decides how the headline reads.",
+     "evidence": "run_v2.py records eligible:false cases but section 4 lists no ineligible share. dev_broadcast.json: 824 of 1,689 keyed groups have role-1 n_gate \u2265 4.",
+     "fix": "Register reporting of the ineligible share (by reason: base pool or n_gate) and of exact, wrong and abstain over all role-1 instances as well as over eligible ones."
+    },
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2/protocol.md:3; examples/dec01/a3t-v2/scripts/preflight.py:19-21",
+     "problem": "The protocol says nothing in sections 1-8 changes, which implies section 9 may, but preflight hashes the whole of protocol.md. Any later edit, even a typo fix or a note added after the freeze, breaks every strict run and forces an unplanned v2.1. Separately, 'every v2 driver \u2026 refuses to run on any mismatch' is false for --dev-smoke (non-strict), and check_v1_records.py runs no preflight.",
+     "evidence": "preflight.py FROZEN includes 'examples/dec01/a3t-v2/protocol.md'. run_v2.py:65 `preflight.check(strict=False)` under --dev-smoke.",
+     "fix": "State that protocol.md is immutable in full and that notes after the freeze go to a separate addenda file outside the manifest. Qualify the sentence about drivers (smoke runs are allowed with mismatches recorded)."
+    },
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2/scripts/preflight.py:19-36; examples/dec01/a3t-v2/protocol.md:59",
+     "problem": "No analysis script is frozen. run_v2.py writes per-case records only. The Clopper-Pearson, per-commit, cluster-robust, n_gate-bin and by-source summaries that the decision rules depend on will be written later, outside the manifest, which leaves room for choices made after seeing the results.",
+     "evidence": "FROZEN lists no summarize or evaluate script for v2. evalib.py has cp() but no cluster method.",
+     "fix": "Freeze a summarize_v2.py that maps records to every section-4 and section-6 quantity and verdict, or require one in each E-set's hashed manifest before its run."
+    },
+    {
+     "severity": "should-fix",
+     "where": "examples/dec01/a3t-v2/scripts/run_v2.py:71-76,115-118; examples/dec01/a3t-v2/protocol.md:75-76",
+     "problem": "Run hygiene is unregistered. run_v2 records inputs_sha256 but does not check inputs against E2's sealed hash list. 'A run whose code differs from the manifest is void' covers neither data mismatches, aborted or crashed runs that are rerun, nor runs with several salts. Round 2 had a hand-stopped stress run that was rerun. The heading 'Who runs it' does not say who runs it, or whether that person is blind.",
+     "evidence": "run_v2.py only records sha256 of the npz inputs; there is no comparison. Round-2 README: 'One earlier stress run was stopped by hand after 18 truncated runs \u2026 then rerun in full.'",
+     "fix": "Require the driver to refuse inputs missing from the sealed list. Register that every run is logged and the first complete run counts, that the salt is fixed in E2's protocol, and who runs E2 and with what access."
+    },
+    {
+     "severity": "nit",
+     "where": "examples/dec01/a3t-v2/protocol.md:91,104",
+     "problem": "'11 of 1,700' mixes the two gates (7 TCX20, 4 HQ-only) and uses ks[0..10] CRC support. Round 2's DEV eligibility uses 1,689 groups (ks[0..15]). The choice of denominator is unexplained.",
+     "evidence": "wrong_key_check.json summary; dev_broadcast.json total ks0_15_crc 1689.",
+     "fix": "Say which figure is meant, and use the TCX20-only count where the TCX20 gate is the comparator."
+    },
+    {
+     "severity": "nit",
+     "where": "examples/dec01/a3t-v2/protocol.md:40; examples/dec01/a3t-v2/scripts/pipelib.py:276-279",
+     "problem": "The class definition in the text differs slightly from the code. The code keys on identical |x|\u00b7D10 AND an identical D10 mask (packbits(D)); the text says 'identical |x| on the level-10-determined lines'.",
+     "evidence": "pipelib.py:278 `kk = q[i].tobytes() + np.packbits(D[i]).tobytes()`.",
+     "fix": "Add 'and the same set of determined lines'."
+    },
+    {
+     "severity": "nit",
+     "where": "examples/dec01/a3t-v2/protocol.md:126-129; examples/dec01/a3t-v2/results/smoke-prefreeze_run.json",
+     "problem": "Section 9's environment checks (probe PCM validation, five v1 roles rerun with run_cases.py) cite no receipt in the study folder. The smoke receipt's cases_file points to an ephemeral scratchpad path.",
+     "evidence": "smoke-prefreeze_run.json cases_file '/tmp/claude-0/.../scratchpad/smoke_cases.jsonl'. No receipt paths are given for the environment checks.",
+     "fix": "Commit or cite receipts (for example build.json or a validation JSON, and the rerun records), and list the smoke (src, g) pairs inline."
+    },
+    {
+     "severity": "nit",
+     "where": "examples/dec01/a3t-v2/scripts/preflight.py:19-36",
+     "problem": "The numerical environment is recorded but not enforced. The exact-tie merge (|\u0394X| \u2264 1e-12) and stable sorts on float det scores can flip under a different numpy or BLAS build; scipy (evalib) is unpinned.",
+     "evidence": "smoke run_info records numpy 2.5.3 and python 3.13.18; preflight checks neither.",
+     "fix": "Pin, or require reporting of, numpy, scipy and python versions in each E-set manifest, and treat a mismatch as a reported deviation."
+    },
+    {
+     "severity": "nit",
+     "where": "examples/dec01/a3t-v2/protocol.md:96",
+     "problem": "E2's j9 criterion counts bits, which allows about 1% of commits to carry an entirely wrong j9 (8 bits). Bits within a role are strongly correlated, so a per-bit rate overstates the precision.",
+     "evidence": "The wrong-j9 cases in round 2 had 1-5 wrong bits per role (noT recount).",
+     "fix": "Add a per-commit criterion (roles with any wrong committed j9 bit) alongside the bit rate."
+    }
+   ],
+   "overall": "Freeze after fixes. The v2 rule itself (section 3) is fully specified. The code matches it, and the claims I checked against receipts hold: 1/6 and 2/58; 170 roles; 6/23 and 6/21; z 4.70; 64+56; 6/132; 0.0002-0.0003; 13%; 11/1,700 = 0.65%; 81.6% and 74-91%. pipelib.py and evalib.py are byte-identical to round 2's. check_v1_records.json and the four smoke roles reproduce round 2 exactly. The problems are in sections 5-6 and in a few provenance sentences. Those sections are frozen together with the rule, and any fix after the freeze would force a v2.1, so they must be fixed first. (1) E1's decision rule has no defined unit (instances vs roles, 4 vs 5 wrong prefixes, what widening covers, how frames are truncated). (2) The truth-gate thresholds contradict each other (pause at 2% sits below pass at 3%, and 3-10% is undefined). They also sit at or below the j10-induced failure rate already seen on syn-dev (3.4%, 10% in the escape-LSB-heavy source). (3) E2 has no outcome for a single wrong commit and never defines 'commit'. Should-fix items include: the j9 policy commits a wrong j9 in 8 of 77 truth-absent (noT) pools, which section 2 omits; the 4.70-z rationale for dropping the floor holds only for natural pools; only 32 of the 170 roles lie near the n_gate threshold; E1 tests an adapter rather than v2's code, on DEV data already used in rounds 1-2; there is no clustering or power statement; the pooled 47% escape-LSB figure is misleading; no analysis script is frozen. Nothing in the repository was modified. The one scratch file is /tmp/claude-0/-home-user-kcbs-drm/19d9c1bf-5b36-53c1-a81a-424e4b475762/scratchpad/prefreeze/v2_on_round2_pools.py."
+  }
+ ]
+}

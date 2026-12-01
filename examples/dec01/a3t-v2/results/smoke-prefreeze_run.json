@@ -1,12 +1,37 @@
 {
  "version": "a3t-v2",
  "set": "smoke-prefreeze",
+ "smoke": true,
+ "registration": {},
  "sources": [
   "nov27-programme"
  ],
  "stream_root": "work/phase1/streams",
+ "pool": "pipelib.POOLS",
  "salt": 0,
- "cases_file": "/tmp/claude-0/-home-user-kcbs-drm/19d9c1bf-5b36-53c1-a81a-424e4b475762/scratchpad/smoke_cases.jsonl",
+ "cases": {
+  "path": "examples/dec01/a3t-v2/results/smoke-prefreeze_cases.jsonl",
+  "sha256": "abdc8cde5d5f5861b601c211b7865542ef929a0505176db8f8889930a3acdcf6",
+  "n": 4,
+  "pairs": [
+   [
+    "nov27-programme",
+    2
+   ],
+   [
+    "nov27-programme",
+    4
+   ],
+   [
+    "nov27-programme",
+    5
+   ],
+   [
+    "nov27-programme",
+    9
+   ]
+  ]
+ },
  "counts": {
   "cases": 4,
   "eligible": 4
@@ -15,11 +40,38 @@
   "work/phase1/streams/eval/nov27-programme.npz": "932ac6533cecbcafd72e8ee3246fed3a1fe3f5cd8b6227b9e74c816b18f53484"
  },
  "probe_sha256": "05f429ebd81479182f9ddc45a0aee6b80579b2bd6f12ffdfe7ba9a80c9574759",
+ "loaded_modules": {
+  "pipelib": "/home/user/kcbs-drm/examples/dec01/a3t-v2/scripts/pipelib.py",
+  "v2rule": "/home/user/kcbs-drm/examples/dec01/a3t-v2/scripts/v2rule.py",
+  "tcxprobe": "/home/user/kcbs-drm/work/a3h/tcx20/probe/tcxprobe.py"
+ },
  "preflight": {
   "frozen": false,
-  "dev_smoke": true
+  "current": {
+   "examples/dec01/a3t-v2/protocol.md": "8a34a56bc66f7a7b67e7f8de73998eb2a271eb8bd55c94e2b94275e77b9b3dc4",
+   "examples/dec01/a3t-v2/scripts/pipelib.py": "a8d82f164740a05157b0df2db17c1d558f7af794335ee46d7a082d0b13b5574a",
+   "examples/dec01/a3t-v2/scripts/evalib.py": "36603630ba5d7bd90ed13df1dd6ecd487cf5013cda22ac03cd6e07773dac19ba",
+   "examples/dec01/a3t-v2/scripts/v2rule.py": "ccf473406c7ff49f7c5cac877a8e8545b442c3afd7b490f8fd121d8215b1482a",
+   "examples/dec01/a3t-v2/scripts/run_v2.py": "37ce2eaa22c7a92ea6204be9d7f25b001b7f20adbb8d8ab5cdd8bcbbbc8e3bbd",
+   "examples/dec01/a3t-v2/scripts/summarize_v2.py": "0540456de41772d2acbcbf3470272ca9bdf8ab81e5d0567a4dbabcb19b2d0735",
+   "examples/dec01/a3t-v2/scripts/preflight.py": "6f7629a0c07d73992040a0817b79daafe8b42655546de59465a487847985536d",
+   "examples/dec01/a3t-v2/scripts/check_v1_records.py": "6bccd222f68d01b87674241565886c6545b1cb1393ee5df2c132610d9c07b553",
+   "examples/nov30/a3h/tcx20/probe/tcxprobe.py": "c07a1e9446c4bb4e48c8c2ffa906a9cb5f61f253c2db7bc99412eef5c5fb2a7b",
+   "examples/nov30/a3h/tcx20/probe/build.py": "7916aa4069568e8897a5583ba5e066ab57cb18099643ac1919867e16fe6de077",
+   "examples/nov30/a3h/tcx20/probe/tcx_probe.diff": "185aa3bd93964228037abdd487db23328570f93bdad84071fabaa7267fea3b9e",
+   "examples/nov30/a3h/tcx20/probe/src/tcx_probe.c": "85b2194058209542e8dbac5c1f507e976757db7a5dda451148ba0863f66b65ff",
+   "examples/nov30/a3h/tcx20/probe/src/tcx_probe_hooks.h": "a55023d6d234d441c631edc5fd162620f351c746f5dd24bbceb3bfb5e3c3ca6f",
+   "examples/nov30/a3h/tcx20/probe/tools/apply_hooks.py": "4ace5cc7aa6cd7a3fb8e57c9f68d7c2f9af4e4f58764448b65da6a90f2a032e5",
+   "work/a3h/tcx20/probe/tcxprobe.py": "c07a1e9446c4bb4e48c8c2ffa906a9cb5f61f253c2db7bc99412eef5c5fb2a7b",
+   "work/a3h/tcx20/probe/tcx_probe": "05f429ebd81479182f9ddc45a0aee6b80579b2bd6f12ffdfe7ba9a80c9574759",
+   "tree:work/ref/evs/src/c-code": "c5f63a39af44b89c5bf0a8c5f13f03b3b04a84dd87a9aab50b87d53e8ef17a28",
+   "env:python": "3.13.18",
+   "env:numpy": "2.5.3",
+   "env:scipy": "1.18.1",
+   "kat:mask": "115,106,35,51,115,74"
+  }
  },
  "numpy": "2.5.3",
  "python": "3.13.18",
- "seconds": 44.0
+ "seconds": 44.4
 }

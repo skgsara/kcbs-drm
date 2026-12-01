@@ -1,0 +1,139 @@
+{
+ "note": "environment checks made before the v2 freeze (2026-12-01); development data only",
+ "evs_reference": {
+  "archive": "https://www.3gpp.org/ftp/Specs/archive/26_series/26.443/26443-g30.zip",
+  "archive_sha256": "ca1db258a951adc2f47f841b111ac0766cd03299cf86b7b3f0d22124b7575334",
+  "version_string": "EVS Codec 3GPP TS26.443 Nov 04, 2021. Version 12.14.0 / 13.10.0 / 14.6.0 / 15.4.0 / 16.3.0",
+  "EVS_dec_sha256_matches_benchmark_registration": true,
+  "EVS_cod_sha256_matches_benchmark_registration": true
+ },
+ "tcx_probe": {
+  "sha256": "05f429ebd81479182f9ddc45a0aee6b80579b2bd6f12ffdfe7ba9a80c9574759",
+  "round1_sha256": "05f429ebd81479182f9ddc45a0aee6b80579b2bd6f12ffdfe7ba9a80c9574759",
+  "identical": true
+ },
+ "tcx_probe_validation": {
+  "nov27-programme": {
+   "stream_pcm_equals_EVS_dec": true,
+   "light_equals_stream_all_fields": true,
+   "npz_sha256": "932ac6533cecbcafd72e8ee3246fed3a1fe3f5cd8b6227b9e74c816b18f53484"
+  },
+  "librivox-ko-hyun-01": {
+   "stream_pcm_equals_EVS_dec": true,
+   "light_equals_stream_all_fields": true,
+   "npz_sha256": "23e3759fbb8374c0823158cb2eb60c81592c6c314f2c4804c36ba0ead80b3a69"
+  },
+  "wjs-07-wellside": {
+   "stream_pcm_equals_EVS_dec": true,
+   "light_equals_stream_all_fields": true,
+   "npz_sha256": "7d63330224c0cf34d70d116821e90ad9009a53c54b450ff23d5dcc3a8c840256"
+  }
+ },
+ "v1_run_cases_rerun": {
+  "command": "PYTHONDONTWRITEBYTECODE=1 python3 run_cases.py --split eval --ks 5 --limit 5 --tag smoke (in work/a3h2/tcx20-pipeline/scripts, restored by git archive)",
+  "compared_with": "examples/nov30/a3h2/tcx20-pipeline/results/eval_records.jsonl",
+  "roles": [
+   {
+    "src": "nov27-programme",
+    "g": 2,
+    "identical": true,
+    "fields": {
+     "truth": true,
+     "m10": true,
+     "truth_gate_pass": true,
+     "null_mu": true,
+     "null_sd": true,
+     "n_hm": true,
+     "main": true,
+     "noTP": true,
+     "noT": true,
+     "ext": true,
+     "ext_noTP": true,
+     "beams": true,
+     "classes": true
+    }
+   },
+   {
+    "src": "nov27-programme",
+    "g": 4,
+    "identical": true,
+    "fields": {
+     "truth": true,
+     "m10": true,
+     "truth_gate_pass": true,
+     "null_mu": true,
+     "null_sd": true,
+     "n_hm": true,
+     "main": true,
+     "noTP": true,
+     "noT": true,
+     "ext": true,
+     "ext_noTP": true,
+     "beams": true,
+     "classes": true
+    }
+   },
+   {
+    "src": "nov27-programme",
+    "g": 5,
+    "identical": true,
+    "fields": {
+     "truth": true,
+     "m10": true,
+     "truth_gate_pass": true,
+     "null_mu": true,
+     "null_sd": true,
+     "n_hm": true,
+     "main": true,
+     "noTP": true,
+     "noT": true,
+     "ext": true,
+     "ext_noTP": true,
+     "beams": true,
+     "classes": true
+    }
+   },
+   {
+    "src": "nov27-programme",
+    "g": 8,
+    "identical": true,
+    "fields": {
+     "truth": true,
+     "m10": true,
+     "truth_gate_pass": true,
+     "null_mu": true,
+     "null_sd": true,
+     "n_hm": true,
+     "main": true,
+     "noTP": true,
+     "noT": true,
+     "ext": true,
+     "ext_noTP": true,
+     "beams": true,
+     "classes": true
+    }
+   },
+   {
+    "src": "nov27-programme",
+    "g": 9,
+    "identical": true,
+    "fields": {
+     "truth": true,
+     "m10": true,
+     "truth_gate_pass": true,
+     "null_mu": true,
+     "null_sd": true,
+     "n_hm": true,
+     "main": true,
+     "noTP": true,
+     "noT": true,
+     "ext": true,
+     "ext_noTP": true,
+     "beams": true,
+     "classes": true
+    }
+   }
+  ],
+  "all_identical": true
+ }
+}
