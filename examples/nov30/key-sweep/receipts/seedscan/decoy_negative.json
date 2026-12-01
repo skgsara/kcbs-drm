@@ -1,0 +1,861 @@
+{
+ "seedscan_sha256": "91bf6019dee28e2032dd5f9ba6ec5a5967443466173fa0e289f2b3d05f22890d",
+ "window_seeds": 33554432,
+ "threads": 4,
+ "decoys": [
+  "c80817eb0d24ee7bd49cc543264ab8f0",
+  "2726fc4e9dce28f507fa4952a0d42b43",
+  "b3994c4244a96cd066ed6677c8893b70",
+  "996eb4d1ffc5b055f8af181bfc38bb17",
+  "6532a6c7b108368fb3f6f2ad164a9025",
+  "dbfeee445d788970a37d79d67325ca04",
+  "2bfd7c3622162a32c3701201d0dad718",
+  "b40b991e4ba49c64d34783523d1c7dd4",
+  "0456ef12fdce26481a97012571eec991",
+  "77e120023c0b88a2f7ecf2a3eced2837",
+  "64057854e2869e8f7893cf7e9e29f422",
+  "4bb73b8eb20cc9021d9cc64daeec1b53"
+ ],
+ "generators": [
+  {
+   "generator": "msvc_rand",
+   "window": [
+    1952151141,
+    1985705573
+   ],
+   "real_lines": 13,
+   "real_per_target": 1.44,
+   "real_lengths": {
+    "4": 13
+   },
+   "real_by_target": [
+    0,
+    0,
+    1,
+    3,
+    2,
+    0,
+    2,
+    1,
+    4
+   ],
+   "decoy_lines": 25,
+   "decoy_per_target": 2.08,
+   "decoy_lengths": {
+    "4": 25
+   },
+   "decoy_by_target": [
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    1,
+    2,
+    11,
+    1
+   ],
+   "decoy_full_matches": [],
+   "full_log_consistent": null
+  },
+  {
+   "generator": "ansi_rand",
+   "window": [
+    3852033331,
+    3885587763
+   ],
+   "real_lines": 14,
+   "real_per_target": 1.56,
+   "real_lengths": {
+    "4": 14
+   },
+   "real_by_target": [
+    0,
+    1,
+    3,
+    4,
+    1,
+    0,
+    2,
+    0,
+    3
+   ],
+   "decoy_lines": 43,
+   "decoy_per_target": 3.58,
+   "decoy_lengths": {
+    "4": 43
+   },
+   "decoy_by_target": [
+    1,
+    5,
+    0,
+    0,
+    2,
+    0,
+    0,
+    1,
+    2,
+    5,
+    21,
+    6
+   ],
+   "decoy_full_matches": [],
+   "full_log_consistent": null
+  },
+  {
+   "generator": "borland_rand",
+   "window": [
+    3861656071,
+    3895210503
+   ],
+   "real_lines": 20,
+   "real_per_target": 2.22,
+   "real_lengths": {
+    "4": 20
+   },
+   "real_by_target": [
+    4,
+    1,
+    2,
+    0,
+    4,
+    0,
+    3,
+    2,
+    4
+   ],
+   "decoy_lines": 256,
+   "decoy_per_target": 21.33,
+   "decoy_lengths": {
+    "4": 256
+   },
+   "decoy_by_target": [
+    78,
+    1,
+    0,
+    1,
+    1,
+    4,
+    5,
+    6,
+    132,
+    2,
+    25,
+    1
+   ],
+   "decoy_full_matches": [],
+   "full_log_consistent": null
+  },
+  {
+   "generator": "delphi_random",
+   "window": [
+    2384951618,
+    2418506050
+   ],
+   "real_lines": 18,
+   "real_per_target": 2.0,
+   "real_lengths": {
+    "4": 18
+   },
+   "real_by_target": [
+    4,
+    5,
+    0,
+    2,
+    2,
+    2,
+    0,
+    2,
+    1
+   ],
+   "decoy_lines": 26,
+   "decoy_per_target": 2.17,
+   "decoy_lengths": {
+    "4": 25,
+    "5": 1
+   },
+   "decoy_by_target": [
+    1,
+    2,
+    0,
+    3,
+    4,
+    2,
+    0,
+    3,
+    1,
+    8,
+    2,
+    0
+   ],
+   "decoy_full_matches": [],
+   "full_log_consistent": null
+  },
+  {
+   "generator": "xorshift32",
+   "window": [
+    2345772666,
+    2379327098
+   ],
+   "real_lines": 58,
+   "real_per_target": 6.44,
+   "real_lengths": {
+    "4": 57,
+    "5": 1
+   },
+   "real_by_target": [
+    10,
+    7,
+    1,
+    4,
+    5,
+    12,
+    3,
+    6,
+    10
+   ],
+   "decoy_lines": 61,
+   "decoy_per_target": 5.08,
+   "decoy_lengths": {
+    "4": 61
+   },
+   "decoy_by_target": [
+    5,
+    9,
+    8,
+    4,
+    9,
+    1,
+    1,
+    8,
+    5,
+    5,
+    1,
+    5
+   ],
+   "decoy_full_matches": [],
+   "full_log_consistent": null
+  },
+  {
+   "generator": "xorshift128",
+   "window": [
+    1305952865,
+    1339507297
+   ],
+   "real_lines": 58,
+   "real_per_target": 6.44,
+   "real_lengths": {
+    "4": 58
+   },
+   "real_by_target": [
+    8,
+    5,
+    5,
+    5,
+    6,
+    7,
+    4,
+    8,
+    10
+   ],
+   "decoy_lines": 67,
+   "decoy_per_target": 5.58,
+   "decoy_lengths": {
+    "4": 67
+   },
+   "decoy_by_target": [
+    4,
+    2,
+    7,
+    7,
+    6,
+    10,
+    7,
+    3,
+    6,
+    3,
+    7,
+    5
+   ],
+   "decoy_full_matches": [],
+   "full_log_consistent": true
+  },
+  {
+   "generator": "glibc_rand_r",
+   "window": [
+    1404947746,
+    1438502178
+   ],
+   "real_lines": 35,
+   "real_per_target": 3.89,
+   "real_lengths": {
+    "4": 35
+   },
+   "real_by_target": [
+    4,
+    8,
+    6,
+    0,
+    0,
+    3,
+    14,
+    0,
+    0
+   ],
+   "decoy_lines": 76,
+   "decoy_per_target": 6.33,
+   "decoy_lengths": {
+    "4": 61,
+    "5": 15
+   },
+   "decoy_by_target": [
+    1,
+    3,
+    35,
+    18,
+    0,
+    0,
+    14,
+    0,
+    0,
+    5,
+    0,
+    0
+   ],
+   "decoy_full_matches": [],
+   "full_log_consistent": true
+  },
+  {
+   "generator": "minstd16807",
+   "window": [
+    3742734849,
+    3776289281
+   ],
+   "real_lines": 83,
+   "real_per_target": 9.22,
+   "real_lengths": {
+    "4": 83
+   },
+   "real_by_target": [
+    22,
+    4,
+    10,
+    12,
+    2,
+    7,
+    12,
+    11,
+    3
+   ],
+   "decoy_lines": 65,
+   "decoy_per_target": 5.42,
+   "decoy_lengths": {
+    "4": 65
+   },
+   "decoy_by_target": [
+    8,
+    7,
+    2,
+    9,
+    10,
+    0,
+    4,
+    5,
+    11,
+    2,
+    2,
+    5
+   ],
+   "decoy_full_matches": [],
+   "full_log_consistent": true
+  },
+  {
+   "generator": "minstd48271",
+   "window": [
+    579730904,
+    613285336
+   ],
+   "real_lines": 62,
+   "real_per_target": 6.89,
+   "real_lengths": {
+    "4": 62
+   },
+   "real_by_target": [
+    1,
+    8,
+    12,
+    2,
+    7,
+    11,
+    3,
+    12,
+    6
+   ],
+   "decoy_lines": 67,
+   "decoy_per_target": 5.58,
+   "decoy_lengths": {
+    "4": 66,
+    "5": 1
+   },
+   "decoy_by_target": [
+    4,
+    7,
+    6,
+    2,
+    8,
+    1,
+    7,
+    5,
+    7,
+    8,
+    11,
+    1
+   ],
+   "decoy_full_matches": [],
+   "full_log_consistent": true
+  },
+  {
+   "generator": "drand48_mrand",
+   "window": [
+    3356374417,
+    3389928849
+   ],
+   "real_lines": 35,
+   "real_per_target": 3.89,
+   "real_lengths": {
+    "4": 35
+   },
+   "real_by_target": [
+    4,
+    2,
+    5,
+    1,
+    3,
+    6,
+    6,
+    3,
+    5
+   ],
+   "decoy_lines": 49,
+   "decoy_per_target": 4.08,
+   "decoy_lengths": {
+    "4": 49
+   },
+   "decoy_by_target": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    8,
+    5,
+    7,
+    5,
+    1,
+    3,
+    5
+   ],
+   "decoy_full_matches": [],
+   "full_log_consistent": true
+  },
+  {
+   "generator": "splitmix64",
+   "window": [
+    3235443398,
+    3268997830
+   ],
+   "real_lines": 47,
+   "real_per_target": 5.22,
+   "real_lengths": {
+    "4": 47
+   },
+   "real_by_target": [
+    9,
+    1,
+    4,
+    1,
+    8,
+    7,
+    6,
+    7,
+    4
+   ],
+   "decoy_lines": 61,
+   "decoy_per_target": 5.08,
+   "decoy_lengths": {
+    "4": 61
+   },
+   "decoy_by_target": [
+    6,
+    8,
+    4,
+    7,
+    7,
+    5,
+    4,
+    3,
+    4,
+    4,
+    4,
+    5
+   ],
+   "decoy_full_matches": [],
+   "full_log_consistent": true
+  },
+  {
+   "generator": "xoshiro256ss",
+   "window": [
+    1777635918,
+    1811190350
+   ],
+   "real_lines": 44,
+   "real_per_target": 4.89,
+   "real_lengths": {
+    "4": 44
+   },
+   "real_by_target": [
+    4,
+    5,
+    3,
+    5,
+    9,
+    4,
+    6,
+    4,
+    4
+   ],
+   "decoy_lines": 59,
+   "decoy_per_target": 4.92,
+   "decoy_lengths": {
+    "4": 59
+   },
+   "decoy_by_target": [
+    4,
+    5,
+    7,
+    4,
+    6,
+    2,
+    4,
+    5,
+    7,
+    7,
+    5,
+    3
+   ],
+   "decoy_full_matches": [],
+   "full_log_consistent": true
+  },
+  {
+   "generator": "java_random",
+   "window": [
+    1891780898,
+    1925335330
+   ],
+   "real_lines": 37,
+   "real_per_target": 4.11,
+   "real_lengths": {
+    "4": 37
+   },
+   "real_by_target": [
+    2,
+    4,
+    4,
+    2,
+    5,
+    4,
+    5,
+    5,
+    6
+   ],
+   "decoy_lines": 65,
+   "decoy_per_target": 5.42,
+   "decoy_lengths": {
+    "4": 64,
+    "5": 1
+   },
+   "decoy_by_target": [
+    7,
+    5,
+    7,
+    7,
+    7,
+    6,
+    2,
+    7,
+    5,
+    7,
+    3,
+    2
+   ],
+   "decoy_full_matches": [],
+   "full_log_consistent": true
+  },
+  {
+   "generator": "dotnet_random",
+   "window": [
+    1251435331,
+    1284989763
+   ],
+   "real_lines": 41,
+   "real_per_target": 4.56,
+   "real_lengths": {
+    "4": 41
+   },
+   "real_by_target": [
+    8,
+    2,
+    4,
+    3,
+    7,
+    7,
+    3,
+    3,
+    4
+   ],
+   "decoy_lines": 54,
+   "decoy_per_target": 4.5,
+   "decoy_lengths": {
+    "4": 54
+   },
+   "decoy_by_target": [
+    4,
+    5,
+    4,
+    3,
+    5,
+    4,
+    3,
+    1,
+    11,
+    4,
+    8,
+    2
+   ],
+   "decoy_full_matches": [],
+   "full_log_consistent": true
+  },
+  {
+   "generator": "glibc_random",
+   "window": [
+    2347134275,
+    2380688707
+   ],
+   "real_lines": 45,
+   "real_per_target": 5.0,
+   "real_lengths": {
+    "4": 45
+   },
+   "real_by_target": [
+    3,
+    6,
+    2,
+    11,
+    7,
+    4,
+    5,
+    3,
+    4
+   ],
+   "decoy_lines": 59,
+   "decoy_per_target": 4.92,
+   "decoy_lengths": {
+    "4": 58,
+    "5": 1
+   },
+   "decoy_by_target": [
+    2,
+    5,
+    3,
+    3,
+    11,
+    4,
+    8,
+    5,
+    2,
+    7,
+    2,
+    7
+   ],
+   "decoy_full_matches": [],
+   "full_log_consistent": true
+  },
+  {
+   "generator": "mt19937_genrand",
+   "window": [
+    1347493751,
+    1381048183
+   ],
+   "real_lines": 52,
+   "real_per_target": 5.78,
+   "real_lengths": {
+    "4": 52
+   },
+   "real_by_target": [
+    9,
+    3,
+    4,
+    7,
+    6,
+    6,
+    4,
+    7,
+    6
+   ],
+   "decoy_lines": 53,
+   "decoy_per_target": 4.42,
+   "decoy_lengths": {
+    "4": 53
+   },
+   "decoy_by_target": [
+    0,
+    5,
+    5,
+    4,
+    9,
+    3,
+    2,
+    4,
+    4,
+    7,
+    5,
+    5
+   ],
+   "decoy_full_matches": [],
+   "full_log_consistent": true
+  },
+  {
+   "generator": "mt19937_python",
+   "window": [
+    3501371241,
+    3534925673
+   ],
+   "real_lines": 51,
+   "real_per_target": 5.67,
+   "real_lengths": {
+    "4": 51
+   },
+   "real_by_target": [
+    3,
+    8,
+    10,
+    2,
+    6,
+    10,
+    5,
+    3,
+    4
+   ],
+   "decoy_lines": 52,
+   "decoy_per_target": 4.33,
+   "decoy_lengths": {
+    "4": 52
+   },
+   "decoy_by_target": [
+    2,
+    4,
+    3,
+    5,
+    4,
+    2,
+    9,
+    5,
+    2,
+    7,
+    5,
+    4
+   ],
+   "decoy_full_matches": [],
+   "full_log_consistent": true
+  },
+  {
+   "generator": "mt19937_seedseq",
+   "window": [
+    1184895209,
+    1218449641
+   ],
+   "real_lines": 47,
+   "real_per_target": 5.22,
+   "real_lengths": {
+    "4": 47
+   },
+   "real_by_target": [
+    9,
+    3,
+    6,
+    5,
+    8,
+    5,
+    4,
+    4,
+    3
+   ],
+   "decoy_lines": 74,
+   "decoy_per_target": 6.17,
+   "decoy_lengths": {
+    "4": 74
+   },
+   "decoy_by_target": [
+    9,
+    7,
+    9,
+    5,
+    2,
+    6,
+    4,
+    5,
+    11,
+    4,
+    5,
+    7
+   ],
+   "decoy_full_matches": [],
+   "full_log_consistent": true
+  }
+ ],
+ "real_target_totals": [
+  104,
+  73,
+  82,
+  69,
+  88,
+  95,
+  87,
+  81,
+  81
+ ],
+ "decoy_target_totals": [
+  142,
+  84,
+  103,
+  85,
+  94,
+  58,
+  82,
+  76,
+  216,
+  88,
+  120,
+  64
+ ],
+ "real_per_target_mean": 84.44,
+ "decoy_per_target_mean": 101.0,
+ "decoy_total_range": [
+  58,
+  216
+ ],
+ "real_totals_inside_decoy_range": 9,
+ "real_lengths": {
+  "4": 759,
+  "5": 1
+ },
+ "decoy_lengths": {
+  "4": 1193,
+  "5": 19
+ },
+ "decoy_full_matches": 0,
+ "full_logs_consistent": true
+}
