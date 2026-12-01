@@ -1,6 +1,14 @@
 {
- "label": "Roles 2-3 design note, round 3: generating-file hashes for the exploratory receipts (not a registration receipt)",
- "written_utc": "2026-12-01T05:44:00+00:00",
+ "label": "Roles 2-3 design note, round 4: generating-file hashes for the exploratory receipts (not a registration receipt)",
+ "written_utc": "2026-12-01T06:17:42+00:00",
+ "generator": {
+  "path": "examples/dec01/roles23-design/scripts/make_receipt_scripts.py",
+  "sha256": "174df7af5bb86e8a82eea45539ef28c21571aac586a6dff30210e515f5ef874b",
+  "tracked": false,
+  "equals_HEAD": null,
+  "mtime_utc": "2026-12-01T06:17:34+00:00",
+  "note": "This file was written by the generator named here; its sha256 is of the generator as run. Round 3 ran an identical-logic copy from the session scratchpad; round 4 moved it into the track and added this entry, the HEAD-equality wording and the round-4 label and notes."
+ },
  "files": {
   "explore_structure": {
    "path": "examples/dec01/roles23-design/scripts/explore_structure.py",
@@ -71,7 +79,7 @@
    "sha256": "c07a1e9446c4bb4e48c8c2ffa906a9cb5f61f253c2db7bc99412eef5c5fb2a7b",
    "tracked": false,
    "mtime_utc": "2026-12-01T00:18:51+00:00",
-   "note": "untracked rebuilt toolchain (work/); no git history to compare against"
+   "note": "untracked rebuilt toolchain (work/, gitignored); no git history to compare against"
   },
   "tcx_probe_binary": {
    "path": "work/a3h/tcx20/probe/tcx_probe",
@@ -80,6 +88,12 @@
    "mtime_utc": "2026-12-01T00:19:05+00:00",
    "build_json_sha256": "05f429ebd81479182f9ddc45a0aee6b80579b2bd6f12ffdfe7ba9a80c9574759",
    "equals_build_json": true
+  },
+  "tcx_probe_build_record": {
+   "path": "work/a3h/tcx20/probe/build.json",
+   "sha256": "db2bae13de91f0862b8330768c1eb09620bfc58b14d556e4d60cb65b1d43ae09",
+   "tracked": false,
+   "mtime_utc": "2026-12-01T00:19:05+00:00"
   }
  },
  "receipts": [
@@ -269,12 +283,15 @@
   ],
   "lines_added": 6,
   "lines_removed": 0,
-  "note": "The only change since the version committed with results/exploratory_prefix_gate.json (e1fb858) is a six-line note in the module docstring (round 2, commit 141b14e); no code line changed. The working tree equals HEAD (141b14e) for this file."
+  "working_tree_equals_HEAD": true,
+  "last_commit": "141b14e",
+  "note": "The only change since the version committed with results/exploratory_prefix_gate.json (e1fb858) is a six-line note in the module docstring (round 2, commit 141b14e); no code line changed. working_tree_equals_HEAD and last_commit say whether the file has changed since."
  },
  "notes": [
   "The six exploratory receipts record their input-data hashes; only exploratory_lsf_lvq_range.json also records a code hash (the LVQ harness source, plus the lib_com objects and the harness binary). None records the sha256 of its generating Python script, r23lib.py or tcxprobe.py. This file supplies those hashes as they are now and as committed with each receipt.",
-  "same_now and file_mtime_before_receipt are evidence that the receipt was written by the listed version; they are not proof (a file can be edited and restored between a run and a commit). The round-2 checker reran explore_structure.py, explore_ltp_prior.py, explore_role_visibility.py and explore_lsf_lvq_range.py and reproduced the committed receipts exactly apart from seconds.",
-  "tcxprobe.py and the probe binary are untracked (work/ is rebuilt); only their current hashes and mtimes can be given. The binary hash is compared with the probe build record (build.json).",
-  "A registration built on this design note must record, inside each receipt, the sha256 of its generating script and of every pinned file (r23lib.py, tcxprobe.py, the probe binary, the LVQ harness source and its objects), and list protocol.md in MANIFEST.sha256."
+  "same_now and file_mtime_before_receipt are evidence that the receipt was written by the listed version; they are not proof (a file can be edited and restored between a run and a commit). The round-2 checker reran explore_structure.py, explore_ltp_prior.py, explore_role_visibility.py and explore_lsf_lvq_range.py and reproduced the committed receipts exactly apart from seconds; the round-3 checker reproduced five exploratory receipts exactly.",
+  "tcxprobe.py, the probe binary and build.json are under work/, which .gitignore line 1 ignores, so they are in no commit; only their current hashes and mtimes can be given. The binary hash is compared with the probe build record (build.json).",
+  "The generator entry names the script that wrote this file and its sha256 as run (round 4).",
+  "A registration built on this design note must record, inside each receipt, the sha256 of its generating script and of every pinned file (r23lib.py, tcxprobe.py, the probe binary, the LVQ harness source and its objects), list protocol.md in MANIFEST.sha256, and either commit copies of tcxprobe.py and the probe build record into its track or rebuild the probe from the hashed reference tree inside the run and check the binary hash against its manifest (design.md section 14)."
  ]
 }
