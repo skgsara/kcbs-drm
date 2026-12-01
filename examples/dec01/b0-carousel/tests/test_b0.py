@@ -9,7 +9,10 @@ in the temporary directory so that the driver's blob check runs for real.  The e
 and salvage scripts as subprocesses on synthetic dumps through run_b0.execute with a synthetic configuration, including
 interrupted runs that are resumed; the driver refuses any repository path in such a configuration.  The frozen tool's
 own test module is imported only for its synthetic Carousel fixture; it is not run (one of its tests globs contrib/).
-The E1 guard is exercised with the process lookup replaced; the real lookup is only called, never acted on.
+The failure-streak and disk halts are exercised through run_b0.execute with run_tool replaced by a replay of the
+finished synthetic run's tool outputs (named runs fail instead), so retry, records, halts and resume run for real.
+The E1 guard is exercised with the process lookup replaced; the real lookup is called on a short-lived stand-in
+process named e1_adapter.py in a temporary directory (and on an ancestor so named), never acted on.
 """
 import contextlib
 import io
@@ -20,8 +23,10 @@ import struct
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 import numpy as np
@@ -224,12 +229,20 @@ class PredictTest(unittest.TestCase):
         p = self.pred(4.2, 0.75, 'del', 5)
         self.assertEqual((p['predicted_class'], p['predicted_period']), ('ONE_SIDED', 500))
 
-    def test_one_short_side_is_absorbed(self):
+    def test_short_sides(self):
+        # a short pre side is absorbed (also when both sides are short): HANDLED, not decisive
         for op, k in (('ins', 5), ('del', 1), ('ins', 2)):
             p = self.pred(4.2, 0.25, op, k)
             self.assertEqual((p['predicted_class'], p['decisive']), ('HANDLED', False), (op, k))
         self.assertEqual(self.pred(2.1, 0.5, 'del', 2)['predicted_class'], 'HANDLED')
-        self.assertEqual(self.pred(4.2, 0.75, 'del', 2)['predicted_class'], 'FAILED')
+        # a short post side is FAILED with the signature (k <= 3) or ONE_SIDED (k = 5), not decisive either
+        for op in B.OPS:
+            for k in (1, 2, 3):
+                p = self.pred(4.2, 0.75, op, k)
+                self.assertEqual((p['predicted_class'], p['predicted_signature_m'], p['decisive']),
+                                 ('FAILED', True, False), (op, k))
+            p = self.pred(4.2, 0.75, op, 5)
+            self.assertEqual((p['predicted_class'], p['decisive']), ('ONE_SIDED', False), op)
 
     def test_decisive_needs_two_passes_on_each_side(self):
         self.assertFalse(self.pred(3.9, 0.5, 'del', 1)['decisive'])
@@ -355,12 +368,52 @@ class FrozenCodeAndRefusalTest(unittest.TestCase):
         with mock.patch.object(run_b0, 'e1_processes', return_value=[]):
             rec = run_b0.check_e1(False)
             self.assertEqual((rec['allow_beside_e1'], rec['ran_beside_e1']), (False, False))
+        with mock.patch.object(run_b0, 'e1_processes', return_value=None):          # /proc not readable
+            with self.assertRaisesRegex(SystemExit, 'cannot check'):
+                run_b0.check_e1(False)
         pids = run_b0.e1_processes()                     # the real lookup: a list of ints, never this process
         self.assertTrue(all(isinstance(p, int) for p in pids))
         self.assertNotIn(os.getpid(), pids)
         with self.assertRaisesRegex(SystemExit, 'needs --registered'):
             with contextlib.redirect_stdout(io.StringIO()):
                 run_b0.main(['--plan', '--resume'])
+
+    def test_e1_lookup_counts_python_e1_only_and_never_an_ancestor(self):
+        self.assertTrue(run_b0.is_e1_argv(['python3', 'examples/dec01/a3t-v2-e1/scripts/e1_adapter.py', '--arm',
+                                           'dev', '--workers', '3']))
+        self.assertTrue(run_b0.is_e1_argv(['/usr/bin/python3.13', 'e1_adapter.py']))
+        for argv in (['bash', '-c', 'pgrep -f e1_adapter || python3 run_b0.py --registered'],
+                     ['/bin/sh', '-c', 'while pgrep -f e1_adapter.py; do sleep 60; done; python3 run_b0.py'],
+                     ['python3', 'examples/dec01/b0-carousel/scripts/run_b0.py', '--registered'],
+                     ['pgrep', '-f', 'e1_adapter.py'], ['grep', 'e1_adapter.py', 'protocol.md'], []):
+            self.assertFalse(run_b0.is_e1_argv(argv), argv)
+        self.assertTrue({os.getpid(), os.getppid()} <= run_b0.ancestors())
+        probe = ('import json, os, sys; sys.dont_write_bytecode = True; sys.path.insert(0, %r); import run_b0; '
+                 'print(json.dumps([run_b0.e1_processes(), os.getppid()]))' % str(STUDY/'scripts'))
+        env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1')
+        with tempfile.TemporaryDirectory() as td:
+            fake = Path(td)/'e1_adapter.py'              # a stand-in: python, argv names e1_adapter.py
+            fake.write_text('import subprocess, sys, time\n'
+                            'if sys.argv[1:] == ["parent"]:\n'
+                            '    subprocess.run([sys.executable, "-c", %r], check=True)\n'
+                            'else:\n'
+                            '    time.sleep(60)\n' % probe, encoding='utf-8')
+            sibling = subprocess.Popen([sys.executable, str(fake)], env=env)
+            try:
+                for _ in range(100):                     # until the stand-in has exec'd
+                    if sibling.pid in (run_b0.e1_processes() or []):
+                        break
+                    time.sleep(0.05)
+                self.assertIn(sibling.pid, run_b0.e1_processes())
+                # the probe's parent is a python process running e1_adapter.py: an ancestor, so never counted
+                r = subprocess.run([sys.executable, str(fake), 'parent'], env=env, capture_output=True, text=True,
+                                   timeout=60)
+                pids, parent = json.loads(r.stdout)
+                self.assertNotIn(parent, pids)
+                self.assertIn(sibling.pid, pids)
+            finally:
+                sibling.kill()
+                sibling.wait()
 
     def test_plan_mode(self):
         out = io.StringIO()
@@ -709,6 +762,121 @@ class EndToEndSyntheticTest(unittest.TestCase):
         self.assertTrue((td/'fx-logs'/'X-missing-input.stderr.txt').exists())
         self.assertTrue((td/'fx-logs'/'X-missing-input.attempt2.stderr.txt').exists())
         self.assertFalse((td/'fx'/'X-missing-input').exists())
+
+    def replay(self, fail=()):
+        """A stand-in for run_b0.run_tool: replays the finished synthetic run's tool output for each run id, and fails
+        (exit 1, no output) for the run ids in fail.  Inputs, retry, records, the failure streak, halts and resume
+        all run for real through run_b0.execute."""
+        src, fail = Path(self.cfg['results'])/'runs', set(fail)
+
+        def fake(cfg, R_, run_id, data_units, corpus, hashseed, out_root=None, log_root=None, attempt=1):
+            out = Path(out_root or Path(cfg['results'])/'runs')/run_id
+            assert not out.exists(), out
+            report = None
+            if run_id not in fail:
+                shutil.copytree(src/run_id, out)
+                report = json.loads((out/'report.json').read_text(encoding='utf-8'))
+            return (dict(argv=['replay', run_id], hashseed=hashseed, returncode=0 if report else 1, seconds=0.0,
+                         out=str(out), attempt=attempt, stderr_tail='' if report else 'replayed failure'),
+                    report, out)
+        return mock.patch.object(run_b0, 'run_tool', fake)
+
+    def expected_overlap(self):
+        return {r['run_id'][3:]: r['score']['in_truth'] for r in self.records if r['arm'] == 'R1'}
+
+    def test_failures_on_one_input_never_halt(self):
+        """Adjacent runs on one input that fail reproducibly (R1, R1b and R2 of one capture; E, M, SE and SM of one
+        cell) are recorded and the run reaches its registered outcome (protocol sections 3.4 and 5.2)."""
+        td = Path(self.tmp.name)
+        fail = ['R1-A', 'R1b-A', 'R2-A', 'R1-B', 'E-A-del-k3-f50', 'M-A-del-k3-f50', 'SE-A-del-k3-f50',
+                'SM-A-del-k3-f50']
+        cfg = dict(self.cfg, results=td/'r-same', work=td/'w-same')
+        with self.replay(fail), contextlib.redirect_stdout(io.StringIO()):
+            receipt = run_b0.execute(cfg, {})
+        self.assertTrue(receipt['finished'])
+        self.assertEqual(receipt['halts'], [])
+        got = read_records(td/'r-same'/'b0_records.jsonl')
+        self.assertEqual([r['run_id'] for r in got], [p['run_id'] for p in self.plan['runs']])
+        failed = [r for r in got if r['run']['failed_reproducibly']]
+        self.assertEqual([r['run_id'] for r in failed], fail)
+        for r in failed:
+            self.assertEqual((r['run']['failure_kind'], len(r['run']['attempts'])), ('exit', 2), r['run_id'])
+        s = S.summarize(*S.load(td/'r-same')[:2], ks=[3], receipt=receipt, expected_overlap=self.expected_overlap())
+        self.assertEqual(s['overall'], 'FAIL_REPRO')
+        self.assertTrue(s['fail_repro_reasons'][0].startswith('R1/R1b failed twice'))
+        row = {r['cell']: r for r in s['edit_table']}['C-A-del-k3-f50']
+        self.assertEqual((row['class'], row['reason']), ('NOT_EVALUABLE', 'tool run failed twice (exit, exit)'))
+        self.assertEqual({r['cell']: r for r in s['split_table']}['C-A-del-k3-f50']['class'], 'NOT_EVALUABLE')
+        self.assertNotIn('failed twice', str({r['cell']: r for r in s['edit_table']}['C-A-ins-k3-f50'].get('reason')))
+
+    def test_failures_on_distinct_inputs_halt_and_a_resume_cannot_halt_on_them_again(self):
+        """Three runs in a row on distinct inputs that fail reproducibly halt the run.  A resume reruns them; when they
+        fail again they stay failed reproducibly and do not count, so only new inputs can halt again, and the run
+        completes (protocol sections 3.4 and 3.5)."""
+        td = Path(self.tmp.name)
+        first = ['N-A', 'S-pre-A-f50', 'E-A-del-k3-f50']
+        second = ['N-B', 'S-pre-B-f50', 'E-B-del-k3-f50']
+        ids = [p['run_id'] for p in self.plan['runs']]
+        cfg = dict(self.cfg, results=td/'r-streak', work=td/'w-streak')
+        runjson = td/'r-streak'/'b0_run.json'
+        with self.replay(first + second):
+            with contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(SystemExit, 'distinct inputs'):
+                run_b0.execute(cfg, {})
+            rr = json.loads(runjson.read_text(encoding='utf-8'))
+            self.assertEqual([h['failed_streak'] for h in rr['halts']], [first])
+            self.assertEqual([x['group'] for x in rr['halts'][0]['streak_inputs']],
+                             ['N-A', 'S-pre-A-f50', 'C-A-del-k3-f50'])
+            self.assertEqual([r['run_id'] for r in read_records(td/'r-streak'/'b0_records.jsonl')],
+                             ids[:ids.index(first[-1]) + 1])
+            # the failures persist (no environmental cause): the halted inputs fail again and do not count
+            with contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(SystemExit, 'distinct inputs'):
+                run_b0.execute(cfg, {}, resume=True)
+            rr = json.loads(runjson.read_text(encoding='utf-8'))
+            self.assertEqual([h['failed_streak'] for h in rr['halts']], [first, second])
+            res = rr['starts'][1]['resume']
+            self.assertEqual([d['run_id'] for d in res['dropped']], first[::-1])
+            self.assertTrue(res['determinism']['identical'])
+            with contextlib.redirect_stdout(io.StringIO()):
+                receipt = run_b0.execute(cfg, {}, resume=True)
+        self.assertTrue(receipt['finished'])
+        self.assertEqual((len(receipt['halts']), len(receipt['starts'])), (2, 3))
+        got = read_records(td/'r-streak'/'b0_records.jsonl')
+        self.assertEqual([r['run_id'] for r in got], ids)
+        self.assertEqual([r['run_id'] for r in got if r['run']['failed_reproducibly']],
+                         [i for i in ids if i in first + second])
+        s = S.summarize(*S.load(td/'r-streak')[:2], ks=[3], receipt=receipt,
+                        expected_overlap=self.expected_overlap())
+        self.assertEqual((s['overall'], s['reproduction']), ('PASS', 'REPRODUCED_I1'))
+        self.assertNotEqual(s['edit'], 'EDIT_INCOMPLETE')
+        cls = {r['cell']: r['class'] for r in s['edit_table']}
+        self.assertEqual((cls['C-A-del-k3-f50'], cls['C-B-del-k3-f50']), ('NOT_EVALUABLE', 'NOT_EVALUABLE'))
+        self.assertEqual(set(s['split_classes']), {'NOT_EVALUABLE'})          # S-pre failed on both captures
+        self.assertIsNone(s['null_runs']['A'])
+
+    def test_low_disk_halts_before_a_run_and_resumes(self):
+        td = Path(self.tmp.name)
+        ids = [p['run_id'] for p in self.plan['runs']]
+        cfg = dict(self.cfg, results=td/'r-disk', work=td/'w-disk')
+        calls = []
+
+        def disk(path):                                  # low only before the sixth planned run
+            calls.append(path)
+            return SimpleNamespace(total=10 ** 12, used=0, free=1 if len(calls) == 6 else 10 ** 12)
+        with self.replay():
+            with mock.patch.object(run_b0.shutil, 'disk_usage', disk), contextlib.redirect_stdout(io.StringIO()):
+                with self.assertRaisesRegex(SystemExit, f'environment halt before {ids[5]}'):
+                    run_b0.execute(cfg, {})
+            rr = json.loads((td/'r-disk'/'b0_run.json').read_text(encoding='utf-8'))
+            self.assertEqual([(h['kind'], h['reason'], h['next']) for h in rr['halts']],
+                             [('environment', 'free disk 1 bytes', ids[5])])
+            self.assertEqual(len(read_records(td/'r-disk'/'b0_records.jsonl')), 5)
+            with contextlib.redirect_stdout(io.StringIO()):
+                receipt = run_b0.execute(cfg, {}, resume=True)
+        self.assert_complete_and_equal(cfg)
+        res = receipt['starts'][-1]['resume']
+        self.assertEqual((res['kept'], res['determinism']['run_id'], res['determinism']['identical']),
+                         (5, ids[4], True))
+        self.assertTrue(receipt['finished'])
 
     def resume_copy(self, tag, keep_lines, keep_work=True, partial_line=False, fail_last=False):
         """Copy the finished synthetic run, cut its records back as an interruption would, resume it."""

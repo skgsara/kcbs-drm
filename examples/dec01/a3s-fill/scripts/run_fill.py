@@ -1,15 +1,18 @@
 """Driver for the A3.S-fill study (mode-aware role-1 fill + A3.S Stage 1) in A1's steady-state harness.
 
-Registered run (protocol.md section 5; refuses unless the study is frozen and committed, and while E1 runs):
+Registered run (protocol.md section 5; refuses unless the study is frozen and committed and E1 has finished):
     PYTHONDONTWRITEBYTECODE=1 python3 examples/dec01/a3s-fill/scripts/run_fill.py --registered \
         [--sources a,b,...] [--workers 1] [--tmp DIR] [--allow-beside-e1]
   * protocol.md, MANIFEST.sha256 and every pinned tracked file must be committed in git and unmodified, and the
     strict hash preflight (scripts/preflight.py) must pass;
-  * E1 gate: refuses while any process whose command line contains 'e1_adapter' is running (pgrep -f e1_adapter;
-    this process and its ancestors excluded).  Registered runs are scheduled after E1 finishes, so the memo's cap
-    of 3 concurrent workers holds.  --allow-beside-e1 overrides the gate (then only --workers 1); it is recorded in
-    run_log.jsonl and in every record written by that invocation, and it is a departure that needs the owner's
-    explicit OK (protocol section 10);
+  * E1 gate: registered runs wait until E1 has finished, so the memo's cap of 3 concurrent workers holds.  Refuses
+    unless BOTH (a) no E1 driver process is running: a python process (argv[0] basename python, python3, python3.N)
+    with an argument whose basename is exactly e1_adapter.py, this process and its ancestors excluded (helper
+    shells, tails of E1's log, wait loops and E1's summarizer do not match), AND (b) E1's completion receipt
+    examples/dec01/a3t-v2-e1/results/dev_summary.json exists (existence only; never opened or hashed).  Refuses
+    too if either check cannot be made.  --allow-beside-e1 bypasses both (then only --workers 1); it is recorded
+    in run_log.jsonl and in every record written by that invocation, and it is departure 13, which needs the
+    owner's explicit OK (protocol section 10).  Do not resume E1 while a registered run is in progress;
   * sources: the nine registered syn-dev eval streams only (default all), read by explicit path;
   * before any decoding, the construction checks (fill_lib.check_construction) and the leak-test positive control
     must pass on the source; otherwise nothing is decoded and results/registered/<source>.FAILED.json is written;
@@ -35,6 +38,8 @@ import argparse
 import json
 import os
 import platform
+import re
+import stat
 import subprocess
 import sys
 import tempfile
@@ -59,7 +64,12 @@ REG_DIR = RESULTS / 'registered'
 PROTOCOL = preflight.REL + '/protocol.md'
 MANIFEST_REL = preflight.REL + '/MANIFEST.sha256'
 MAX_ATTEMPTS = 3                  # a source not completed after 3 attempts gets a FAILED record (protocol section 5)
-E1_PATTERN = 'e1_adapter'         # the registered E1 run (examples/dec01/a3t-v2-e1/scripts/e1_adapter.py)
+E1_SCRIPT = 'e1_adapter.py'       # the registered E1 driver (examples/dec01/a3t-v2-e1/scripts/e1_adapter.py)
+E1_RECEIPT_REL = 'examples/dec01/a3t-v2-e1/results/dev_summary.json'   # E1's completion receipt (existence only)
+E1_RECEIPT = fl.ROOT / E1_RECEIPT_REL
+E1_MATCH = ('a python process (argv[0] basename python, python3 or python3.N) with an argument whose basename is '
+            'exactly e1_adapter.py, other than this process and its ancestors')
+_PYTHON = re.compile(r'python[0-9.]*$')
 
 
 def utc():
@@ -128,47 +138,86 @@ def _ancestors():
     return out
 
 
-def e1_processes():
-    """Processes matching `pgrep -f e1_adapter` other than this process and its ancestors, as
-    [{pid, cmdline}], or None if the check cannot be made (pgrep missing or failing)."""
-    try:
-        p = subprocess.run(['pgrep', '-f', E1_PATTERN], capture_output=True, text=True, timeout=30)
-    except (OSError, subprocess.SubprocessError):
+def e1_driver_script(argv):
+    """The argument naming the E1 driver script if argv is the python E1 driver, else None.  The interpreter must be
+    python (argv[0]'s basename python, python3, python3.N) and a later argument's basename must be exactly
+    e1_adapter.py.  So E1's launcher shell (bash -c '... python3 .../e1_adapter.py ...'), a tail of E1's log, a wait
+    loop (for example `until ! pgrep -f e1_adapter; do ...`) and E1's summarizer (e1_summarize.py) do not match."""
+    if not argv or not _PYTHON.match(os.path.basename(argv[0])):
         return None
-    if p.returncode not in (0, 1):                     # 1: no process matched
+    for a in argv[1:]:
+        if os.path.basename(a) == E1_SCRIPT:
+            return a
+    return None
+
+
+def e1_processes(proc=None):
+    """The running E1 driver processes (e1_driver_script) other than this process and its ancestors, as
+    [{pid, interpreter, script}] (no other argument is recorded), or None if the check cannot be made: the process
+    table (/proc) cannot be listed or does not show this process."""
+    proc = Path(proc) if proc is not None else Path('/proc')
+    try:
+        pids = sorted(int(d.name) for d in proc.iterdir() if d.name.isdigit())
+    except OSError:
+        return None
+    if os.getpid() not in pids:
         return None
     skip = _ancestors()
     out = []
-    for tok in p.stdout.split():
-        pid = int(tok)
+    for pid in pids:
         if pid in skip:
             continue
         try:
-            cmd = Path('/proc/%d/cmdline' % pid).read_bytes().replace(b'\0', b' ').decode(errors='replace').strip()
+            raw = (proc / str(pid) / 'cmdline').read_bytes()
         except OSError:
             continue                                   # exited meanwhile
-        out.append(dict(pid=pid, cmdline=cmd[:300]))
+        argv = [x.decode(errors='replace') for x in raw.split(b'\0') if x]
+        script = e1_driver_script(argv)
+        if script:
+            out.append(dict(pid=pid, interpreter=os.path.basename(argv[0]), script=script[:200]))
     return out
 
 
-def e1_gate(allow, workers, procs):
-    """Registered runs are scheduled after E1 finishes (protocol section 5).  Refuse while E1 runs unless allow
-    (--allow-beside-e1, a departure needing the owner's explicit OK), and then only with 1 worker.  procs is the
-    output of e1_processes() (None = the check could not be made, which also refuses without allow)."""
-    rec = dict(checked_utc=utc(), pattern='pgrep -f ' + E1_PATTERN, e1_processes=procs, allow_beside_e1=bool(allow),
-               departure=bool(allow))
+def e1_receipt_exists(path=None):
+    """True if E1's completion receipt (E1_RECEIPT, or path) exists as a regular file, False if it does not, None if
+    that cannot be checked.  Existence only (os.stat): the file is never opened or hashed."""
+    path = Path(path) if path is not None else E1_RECEIPT
+    try:
+        return stat.S_ISREG(os.stat(path).st_mode)
+    except (FileNotFoundError, NotADirectoryError):
+        return False
+    except OSError:
+        return None
+
+
+def e1_gate(allow, workers, procs, receipt):
+    """Registered runs wait until E1 has finished (protocol section 5).  Refuse unless BOTH (a) no E1 driver process
+    is running (procs: output of e1_processes(); None = the check could not be made) AND (b) E1's completion receipt
+    exists (receipt: output of e1_receipt_exists(); None = could not be checked).  allow (--allow-beside-e1)
+    bypasses both, permits 1 worker only, and is departure 13, which needs the owner's explicit OK."""
+    rec = dict(checked_utc=utc(), match=E1_MATCH, e1_processes=procs, e1_receipt=E1_RECEIPT_REL,
+               e1_receipt_exists=receipt, allow_beside_e1=bool(allow), departure=bool(allow))
     if allow:
-        rec['departure_text'] = ('--allow-beside-e1 was given: this run may overlap E1, beyond the memo\'s cap of 3 '
-                                 'concurrent workers. A departure that needs the owner\'s explicit OK.')
-    if procs is None and not allow:
-        sys.exit('registered run refused: cannot check for a running E1 (pgrep -f %s failed). Registered runs are '
-                 'scheduled after E1 finishes (protocol section 5).' % E1_PATTERN)
-    if procs and not allow:
-        sys.exit('registered run refused: E1 is running (%s). Registered runs are scheduled after E1 finishes '
-                 '(protocol section 5); --allow-beside-e1 overrides this and is a departure that needs the owner\'s '
-                 'explicit OK.' % ', '.join('pid %d' % p['pid'] for p in procs))
-    if allow and workers != 1:
-        sys.exit('registered run refused: --allow-beside-e1 permits --workers 1 only')
+        rec['departure_text'] = ('--allow-beside-e1 was given: the E1 gate was bypassed, so this run may overlap E1, '
+                                 'beyond the memo\'s cap of 3 concurrent workers. Departure 13, which needs the '
+                                 'owner\'s explicit OK.')
+        if workers != 1:
+            sys.exit('registered run refused: --allow-beside-e1 permits --workers 1 only')
+        return rec
+    why = []
+    if procs is None:
+        why.append('cannot check for a running E1 driver (the process table cannot be read)')
+    elif procs:
+        why.append('the E1 driver is running (%s)' % ', '.join('pid %d' % p['pid'] for p in procs))
+    if receipt is None:
+        why.append('cannot check for E1\'s completion receipt %s' % E1_RECEIPT_REL)
+    elif not receipt:
+        why.append('E1\'s completion receipt %s does not exist (E1 has not finished, or was killed and has not '
+                   'been resumed and completed)' % E1_RECEIPT_REL)
+    if why:
+        sys.exit('registered run refused: %s. Registered runs wait until E1 has finished (protocol section 5); '
+                 '--allow-beside-e1 bypasses this with --workers 1 only, and is departure 13, which needs the '
+                 'owner\'s explicit OK.' % '; '.join(why))
     return rec
 
 
@@ -306,7 +355,8 @@ def main():
     ap.add_argument('--workers', type=int, default=1)
     ap.add_argument('--tmp', default=None, help='parent directory for temporary decoder files (default: system)')
     ap.add_argument('--allow-beside-e1', action='store_true',
-                    help='run although E1 is running (1 worker only); a departure needing the owner\'s explicit OK')
+                    help='bypass the E1 gate (E1 running, or its completion receipt absent); 1 worker only; '
+                         'departure 13, needing the owner\'s explicit OK')
     ap.add_argument('--codecheck', default='')
     ap.add_argument('--pool', default='')
     ap.add_argument('--source', default='')
@@ -322,7 +372,7 @@ def main():
     if not 1 <= a.workers <= 2:
         sys.exit('--workers 1 or 2 (2 only after E1 has finished)')
     reg = registered_gate()
-    reg['e1_gate'] = e1_gate(a.allow_beside_e1, a.workers, e1_processes())
+    reg['e1_gate'] = e1_gate(a.allow_beside_e1, a.workers, e1_processes(), e1_receipt_exists())
     names = [s for s in a.sources.split(',') if s] or list(fl.SOURCES)
     if not set(names) <= set(fl.SOURCES) or len(set(names)) != len(names):
         sys.exit('--sources must be distinct registered sources: %s' % ', '.join(fl.SOURCES))

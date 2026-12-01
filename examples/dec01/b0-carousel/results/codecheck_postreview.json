@@ -1,24 +1,25 @@
 {
- "note": "Code checks after the design review (registration draft; synthetic data and code only; no DEV capture, key or corpus file read).",
- "date": "2026-12-01T03:53:42+00:00",
- "git_head": "77237afe747e8577c2007d437093aca8c4ea7d72",
+ "note": "Code checks after round 2 (the independent check of the design-review fixes; registration draft; synthetic data and code only; no DEV capture, key or corpus file read).  Commit this file with the registration (protocol Status line and section 10 step 1).",
+ "date": "2026-12-01T04:49:50+00:00",
+ "round": 2,
+ "git_head": "690357ba9b68a75f46b4de13ae249fca32cbc63d",
  "python": "3.13.18",
  "numpy": "2.5.3",
  "conditions": "nice -n 19, one process at a time, E1 running beside (3 workers), TMPDIR in the session scratchpad",
  "files_sha256": {
-  "protocol.md": "5d740a2f1bbb74b57c583241e0e2880b2a2b3fdc4603b7632f2dacf5ff9a006e",
-  "scripts/b0lib.py": "2ff6df94c0874dce58f93a6244cac17a863d8d032934d476d7d0166ec6c638b3",
-  "scripts/run_b0.py": "2e3142642c249c48d3471d16ed5a433356d27eeae11d50d5850aa588153a073f",
+  "protocol.md": "0ccd7028cfcfa9caa292b0db57d2be8b725d72faa271766c791b8f66c5a4134c",
+  "scripts/b0lib.py": "415fb1854b61c50b859eab484273da20d15ccd6a4c6b4b7daca3cb2ca6e6befa",
+  "scripts/run_b0.py": "184000b6c041489355efcbd6ee6b1445f50e0acffe5c11670fb0de7b131608c8",
   "scripts/summarize_b0.py": "ad1dee8d0047905cb1a302d6782a28fd49dda9506f80e01f8f2abf1f871760e3",
   "scripts/preflight.py": "a9c0cf9a63194d37dce89e8c8191ffa2cd4ae7031f18f47c6b5c079cbc7ef2c7",
-  "tests/test_b0.py": "4587a04a3cd1f5b35f67d7cc39013e9c49807d43280ae9dd9d1576ba9dcb65fe",
+  "tests/test_b0.py": "c2204132a5582467be93bcd3b53a3ed1e796a880da962c88a5fe547c607d381d",
   "tests/probe_predict.py": "233f67fa97de2a5a98d104474a36e1bd37b7a6b243c7f58ecb79d30ed5b18a35"
  },
  "unittest": {
   "command": "TMPDIR=<scratch> PYTHONDONTWRITEBYTECODE=1 nice -n 19 python3 -m unittest examples/dec01/b0-carousel/tests/test_b0.py",
   "output_tail": [
    "----------------------------------------------------------------------",
-   "Ran 46 tests in 24.960s",
+   "Ran 50 tests in 23.890s",
    "",
    "OK"
   ]
@@ -112,7 +113,8 @@
     "worst_submultiple_ratio_right_P0": 0.039,
     "min_submultiple_ratio_doubled_P0": 3.257
    }
-  ]
+  ],
+  "identical_to_round1_receipt": true
  },
  "prediction": {
   "command": "PYTHONDONTWRITEBYTECODE=1 nice -n 19 python3 examples/dec01/b0-carousel/tests/probe_predict.py tool <scratch dir>",
@@ -145,7 +147,7 @@
      0,
      0
     ],
-    "seconds": 6.1
+    "seconds": 5.7
    },
    {
     "passes": 4.2,
@@ -175,7 +177,7 @@
      0,
      0
     ],
-    "seconds": 7.7
+    "seconds": 7.8
    },
    {
     "passes": 4.2,
@@ -205,7 +207,7 @@
      0,
      0
     ],
-    "seconds": 6.8
+    "seconds": 6.1
    },
    {
     "passes": 4.2,
@@ -235,7 +237,7 @@
      0,
      0
     ],
-    "seconds": 5.9
+    "seconds": 5.8
    },
    {
     "passes": 4.2,
@@ -265,7 +267,7 @@
      0,
      0
     ],
-    "seconds": 7.6
+    "seconds": 7.2
    },
    {
     "passes": 4.2,
@@ -295,7 +297,7 @@
      0,
      0
     ],
-    "seconds": 7.0
+    "seconds": 7.2
    },
    {
     "passes": 4.2,
@@ -325,7 +327,7 @@
      0,
      0
     ],
-    "seconds": 5.8
+    "seconds": 5.7
    },
    {
     "passes": 4.2,
@@ -355,7 +357,7 @@
      0,
      0
     ],
-    "seconds": 8.3
+    "seconds": 7.9
    },
    {
     "passes": 4.2,
@@ -385,7 +387,7 @@
      0,
      0
     ],
-    "seconds": 7.2
+    "seconds": 6.9
    },
    {
     "passes": 4.2,
@@ -415,7 +417,7 @@
      0,
      0
     ],
-    "seconds": 6.3
+    "seconds": 6.2
    },
    {
     "passes": 4.2,
@@ -445,7 +447,7 @@
      0,
      0
     ],
-    "seconds": 6.9
+    "seconds": 6.7
    },
    {
     "passes": 4.2,
@@ -475,7 +477,7 @@
      0,
      0
     ],
-    "seconds": 6.4
+    "seconds": 5.8
    },
    {
     "passes": 4.2,
@@ -505,7 +507,7 @@
      0,
      0
     ],
-    "seconds": 6.9
+    "seconds": 7.1
    },
    {
     "passes": 2.9,
@@ -565,7 +567,7 @@
      0,
      0
     ],
-    "seconds": 4.8
+    "seconds": 5.1
    },
    {
     "passes": 2.9,
@@ -595,7 +597,7 @@
      0,
      0
     ],
-    "seconds": 5.7
+    "seconds": 5.9
    },
    {
     "passes": 2.9,
@@ -625,7 +627,7 @@
      0,
      0
     ],
-    "seconds": 4.1
+    "seconds": 3.7
    },
    {
     "passes": 2.1,
@@ -655,7 +657,7 @@
      0,
      0
     ],
-    "seconds": 3.2
+    "seconds": 3.1
    },
    {
     "passes": 2.1,
@@ -685,7 +687,7 @@
      0,
      0
     ],
-    "seconds": 4.4
+    "seconds": 3.8
    },
    {
     "passes": 2.1,
@@ -715,7 +717,7 @@
      0,
      0
     ],
-    "seconds": 4.1
+    "seconds": 3.7
    },
    {
     "passes": 2.1,
@@ -745,7 +747,7 @@
      0,
      0
     ],
-    "seconds": 3.8
+    "seconds": 3.6
    },
    {
     "cells": 21,
@@ -753,6 +755,45 @@
     "agreeing": 13,
     "wrong_keys": 0
    }
-  ]
+  ],
+  "rerun": "round 2, against the final b0lib.py (whose only change is a comment on MAX_FAILED_STREAK)",
+  "identical_to_round1_receipt_except_seconds": true
+ },
+ "output_sizes": {
+  "note": "for the mid-run commits of protocol section 10 step 3",
+  "synthetic_end_to_end": {
+   "groups_per_capture": [
+    222,
+    219
+   ],
+   "run_folders": 26,
+   "run_folder_bytes_mean": 6425,
+   "run_folder_bytes_max": 9842,
+   "keys_npz_bytes_max": 4099,
+   "report_json_bytes_max": 5743,
+   "log_files": 52,
+   "log_bytes_total": 18003,
+   "log_bytes_max": 720,
+   "records_jsonl_bytes": 103279,
+   "run_json_bytes": 12873
+  },
+  "probe_dev_sized": {
+   "period": 805,
+   "approx_groups": 1100,
+   "run_folders": 42,
+   "run_folder_bytes_mean": 11035,
+   "run_folder_bytes_max": 16141,
+   "keys_npz_bytes_max": 10540,
+   "report_json_bytes_max": 5945
+  }
+ },
+ "round1_files_sha256": {
+  "protocol.md": "5d740a2f1bbb74b57c583241e0e2880b2a2b3fdc4603b7632f2dacf5ff9a006e",
+  "scripts/b0lib.py": "2ff6df94c0874dce58f93a6244cac17a863d8d032934d476d7d0166ec6c638b3",
+  "scripts/run_b0.py": "2e3142642c249c48d3471d16ed5a433356d27eeae11d50d5850aa588153a073f",
+  "scripts/summarize_b0.py": "ad1dee8d0047905cb1a302d6782a28fd49dda9506f80e01f8f2abf1f871760e3",
+  "scripts/preflight.py": "a9c0cf9a63194d37dce89e8c8191ffa2cd4ae7031f18f47c6b5c079cbc7ef2c7",
+  "tests/test_b0.py": "4587a04a3cd1f5b35f67d7cc39013e9c49807d43280ae9dd9d1576ba9dcb65fe",
+  "tests/probe_predict.py": "233f67fa97de2a5a98d104474a36e1bd37b7a6b243c7f58ecb79d30ed5b18a35"
  }
 }

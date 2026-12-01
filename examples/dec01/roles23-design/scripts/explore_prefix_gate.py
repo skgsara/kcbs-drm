@@ -32,6 +32,12 @@ Selection (design.md section 6.3, as revised after the design review):
     j0..j4 bit and j5..j8 are committed; partial otherwise; abstain if not accepted; empty if there is no class.
   Controls on the same stored pools: P = truth prefix (hypothesis T) removed; N = the merged class holding the
   true j0..j9 removed.  In P and N an outcome is a wrong commit iff a committed bit differs from the truth.
+  Round-2 note (docstring only; the code and its committed result are unchanged): design.md now specifies, for
+  a registration, (a) the truth class found on the role-visible V bits plus j5..j9, not on all ten bytes as
+  select() does here (that works here only because hypothesis T carries the true I), and (b) ANY accept in N
+  counted as a wrong commit.  On the four cases of results/exploratory_prefix_gate.json both rules give the same
+  outcomes: N never accepted, and among the pooled hypotheses only T and a spectrum-identical WG (no survivor)
+  carry the true visible V.
 The pre-review pooled selection (per-hypothesis classes, no V commit rule) is kept as 'pooled' for comparison.
 Also: random-suffix gate pass rates per hypothesis (2,000 draws), i.e. how often a prefix survives the gate
 jointly with WRONG later bytes.  det_score treats role 3's j10 as known (review nit; r23lib.det_score).

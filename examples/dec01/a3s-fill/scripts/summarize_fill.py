@@ -2,16 +2,18 @@
 
     python3 examples/dec01/a3s-fill/scripts/summarize_fill.py --registered [--out results/summary.json]
                                                               [--allow-beside-e1]
-        refuses unless (1) no E1 process is running (the driver's E1 gate; --allow-beside-e1 overrides it and is a
-        departure needing the owner's explicit OK), (2) the driver's registration gate passes: MANIFEST.sha256 and
-        every pinned tracked file (this script, fill_lib.py, the driver, ...) committed in git and unmodified, and
-        the strict hash preflight passing, and (3) every registered file recorded exactly the current protocol and
-        manifest (by SHA-256).  Reads results/registered/<source>.json for all nine registered sources (each must
-        have a result or a FAILED record), computes equivalent erasure exactly as A1 (and on the dense calibration
-        grid), runs controls C1-C4, applies the decision rules, writes the summary with the gate receipts and a
-        digest of run_log.jsonl.  If any source has results/registered/<source>.FAILED.json (pre-decode checks
-        failed, stream hash mismatch, error on the last attempt, or not completed after 3 attempts), the summary is
-        written with both outcomes INVALID (protocol sections 5 and 8).
+        refuses unless (1) the driver's E1 gate passes: no E1 driver process is running AND E1's completion
+        receipt examples/dec01/a3t-v2-e1/results/dev_summary.json exists (existence only; --allow-beside-e1
+        bypasses both and is departure 13, needing the owner's explicit OK), (2) the driver's registration gate
+        passes: MANIFEST.sha256 and every pinned tracked file (this script, fill_lib.py, the driver, ...) committed
+        in git and unmodified, and the strict hash preflight passing, and (3) every registered file recorded exactly
+        the current protocol and manifest (by SHA-256).  Reads results/registered/<source>.json for all nine
+        registered sources (each must have a result or a FAILED record), computes equivalent erasure exactly as A1
+        (and on the dense calibration grid), runs controls C1-C4, applies the decision rules, writes the summary
+        with the gate receipts and a digest of run_log.jsonl.  If any source has
+        results/registered/<source>.FAILED.json (pre-decode checks failed, stream hash mismatch, error on the last
+        attempt, or not completed after 3 attempts), the summary is written with both outcomes INVALID (protocol
+        sections 5 and 8).
     python3 examples/dec01/a3s-fill/scripts/summarize_fill.py --codecheck FILE [FILE ...] --out results/codecheck_X.json
         the same computations on code-check files (labelled CODECHECK; no decision is a result).
 
@@ -261,6 +263,8 @@ def decide_stage1(tab, speech, music):
                speech_estoi_gain_vs_r1_mode_median={c: med(list(v.values())) for c, v in gain.items()},
                speech_estoi_gain_vs_r1_mode_median_wrongmask_rest={c: med(list(v.values())) for c, v in gain_r.items()},
                speech_estoi_median_gain_over_fill0={c: E[c] - E['fill0'] for c in fl.CLASSES},
+               # wrong-mask rest: the same quantity within that fill kind (a3sr_<c> against a3sr_fill0)
+               speech_estoi_median_gain_over_fill0_wrongmask_rest={c: Er[c] - Er['fill0'] for c in Er},
                class_exact_bits_per_role=fl.CLASS_BITS, gate_class_order=list(GATE_CLASS_ORDER),
                report_only_classes=list(REPORT_ONLY_CLASSES),
                reaching_060=[c for c in fl.CLASSES if E[c] >= STAGE2_ESTOI],
@@ -296,6 +300,9 @@ def decide_stage1(tab, speech, music):
     music_delta = {c: med([fdiff(tab[s]['a3s_' + c]['eq_erasure_lsd_lo'], tab[s]['r1_mode']['eq_erasure_lsd_lo'])
                            for s in music]) for c in fl.CLASSES} if music else {}
     out['music_eq_lsd_lo_delta_vs_r1_mode'] = music_delta
+    out['music_eq_lsd_lo_delta_vs_r1_mode_wrongmask_rest'] = {      # descriptive; never decisive
+        c: med([fdiff(tab[s]['a3sr_' + c]['eq_erasure_lsd_lo'], tab[s]['r1_mode']['eq_erasure_lsd_lo']) for s in music])
+        for c in Er} if music else {}
     if out['target'] and music_delta and music_delta[out['target']] >= MUSIC_GUARD_POINTS:
         flags.append('target class worsens music by >= 3 points: the pilot registration must include a music guard')
     out['flags'] = flags
@@ -468,7 +475,7 @@ def main():
         sys.exit('choose --registered or --codecheck FILE ...')
     if a.registered:
         import run_fill
-        e1 = run_fill.e1_gate(a.allow_beside_e1, 1, run_fill.e1_processes())
+        e1 = run_fill.e1_gate(a.allow_beside_e1, 1, run_fill.e1_processes(), run_fill.e1_receipt_exists())
         gate = run_fill.registered_gate()
         recs, failed, missing = load_registered(run_fill.REG_DIR)
         if missing:

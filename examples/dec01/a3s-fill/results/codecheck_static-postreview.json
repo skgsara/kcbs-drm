@@ -384,11 +384,23 @@
     "flags_ok": true
    },
    {
+    "rule": "fill",
+    "want": "SHIP",
+    "got": "SHIP",
+    "Dm": Infinity,
+    "reading": null,
+    "flags": [
+     "ROBUSTNESS: the bootstrap 95% interval of Dm is not computable (1 finite paired differences)"
+    ],
+    "flags_ok": true
+   },
+   {
     "rule": "stage1",
     "want": "FILL_SUFFICES",
     "want_target": null,
     "got": "FILL_SUFFICES",
     "got_target": null,
+    "music_delta_target": null,
     "flags": [
      "under FILL_SUFFICES, class j2 adds 0.120 eSTOI over the fill alone: Stage 2 is not run here but is not excluded from a later registration"
     ],
@@ -400,6 +412,7 @@
     "want_target": null,
     "got": "FILL_SUFFICES",
     "got_target": null,
+    "music_delta_target": null,
     "flags": [],
     "flags_ok": true
    },
@@ -409,6 +422,7 @@
     "want_target": "ina_b1",
     "got": "STAGE2_PILOT",
     "got_target": "ina_b1",
+    "music_delta_target": 0.0,
     "flags": [],
     "flags_ok": true
    },
@@ -418,6 +432,7 @@
     "want_target": "j2",
     "got": "STAGE2_PILOT",
     "got_target": "j2",
+    "music_delta_target": 0.0,
     "flags": [],
     "flags_ok": true
    },
@@ -427,6 +442,7 @@
     "want_target": "j0j2",
     "got": "STAGE2_PILOT",
     "got_target": "j0j2",
+    "music_delta_target": 0.0,
     "flags": [],
     "flags_ok": true
    },
@@ -436,6 +452,7 @@
     "want_target": "j0hi_j2hi",
     "got": "STAGE2_PILOT",
     "got_target": "j0hi_j2hi",
+    "music_delta_target": 0.0,
     "flags": [],
     "flags_ok": true
    },
@@ -445,6 +462,7 @@
     "want_target": null,
     "got": "DROP_J0TO4_ONLY",
     "got_target": null,
+    "music_delta_target": null,
     "flags": [
      "report-only class j2hi_inab1 reaches 0.60 although no memo small class does; it is not part of the gate, the outcome stands, and testing it needs a new registration"
     ],
@@ -456,6 +474,7 @@
     "want_target": null,
     "got": "DROP_J0TO4_ONLY",
     "got_target": null,
+    "music_delta_target": null,
     "flags": [],
     "flags_ok": true
    },
@@ -465,6 +484,7 @@
     "want_target": null,
     "got": "DROP_NONE",
     "got_target": null,
+    "music_delta_target": null,
     "flags": [],
     "flags_ok": true
    },
@@ -474,9 +494,22 @@
     "want_target": null,
     "got": "DROP_NONE",
     "got_target": null,
+    "music_delta_target": null,
     "flags": [
      "class j2: wrong-mask rest beats the donor fill by 0.040 eSTOI; a Stage 2 pilot, if any, must compare both fills",
      "class j2 reaches 0.60 only with the wrong-mask rest. Only the memo's donor fill counts for the gate, so this does not meet it; the outcome stands (under DROP_*, A3.S closes unless a new registration adopts a random-mask fill)"
+    ],
+    "flags_ok": true
+   },
+   {
+    "rule": "stage1",
+    "want": "STAGE2_PILOT",
+    "want_target": "j2hi",
+    "got": "STAGE2_PILOT",
+    "got_target": "j2hi",
+    "music_delta_target": 4.0,
+    "flags": [
+     "target class worsens music by >= 3 points: the pilot registration must include a music guard"
     ],
     "flags_ok": true
    }
@@ -512,6 +545,26 @@
     "librosa-vibeace": 12,
     "nov27-programme": 12,
     "wangjaesan-02-seashore": 12
+   },
+   "gain_over_fill0_wrongmask_rest": {
+    "fill0": 0.0,
+    "ina_b1": 0.009999999999999953,
+    "j2hi": 0.04999999999999999,
+    "j2hi_inab1": 0.06,
+    "j0hi_j2hi": 0.09999999999999998,
+    "j2": 0.07999999999999996,
+    "j0j2": 0.15000000000000002,
+    "j0to4": 0.25
+   },
+   "music_delta_wrongmask_rest": {
+    "fill0": 0.0,
+    "ina_b1": 0.0,
+    "j2hi": 0.0,
+    "j2hi_inab1": 0.0,
+    "j0hi_j2hi": 0.0,
+    "j2": 0.0,
+    "j0j2": 0.0,
+    "j0to4": 0.0
    }
   },
   "c1_failure": {
@@ -588,70 +641,168 @@
  "refusals": {
   "run_fill_registered_gate": {
    "refused": true,
-   "message": "registered run refused: not committed in git or modified since HEAD: examples/dec01/a3s-fill/MANIFEST.sha256, examples/dec01/a3s-fill/scripts/run_fill.py, examples/dec01/a3s-fill/scripts/summarize_fill.py, examples/dec01/a3s-fill/scripts/preflight.py, examples/dec01/a3s-fill/scripts/codecheck.py"
+   "message": "registered run refused: not committed in git or modified since HEAD: examples/dec01/a3s-fill/MANIFEST.sha256, examples/dec01/a3s-fill/protocol.md, examples/dec01/a3s-fill/scripts/run_fill.py, examples/dec01/a3s-fill/scripts/summarize_fill.py, examples/dec01/a3s-fill/scripts/codecheck.py"
   },
   "summarize_registered": {
    "returncode": 1,
-   "message": "registered run refused: E1 is running (pid 195, pid 198). Registered runs are scheduled after E1 finishes (protocol section 5); --allow-beside-e1 overrides this and is a departure that needs the owner's explicit OK.",
+   "message": "registered run refused: the E1 driver is running (pid 198); E1's completion receipt examples/dec01/a3t-v2-e1/results/dev_summary.json does not exist (E1 has not finished, or was killed and has not been resumed and completed). Registered runs wait until E1 has finished (protocol section 5); --allow-beside-e1 bypasses this with --workers 1 only, and is departure 13, which needs the owner's explicit ",
    "refused": true
   },
   "summarize_provenance_gate": {
    "refused": true,
-   "message": "registered run refused: not committed in git or modified since HEAD: examples/dec01/a3s-fill/MANIFEST.sha256, examples/dec01/a3s-fill/scripts/run_fill.py, examples/dec01/a3s-fill/scripts/summarize_fill.py, examples/dec01/a3s-fill/scripts/preflight.py, examples/dec01/a3s-fill/scripts/codecheck.py"
+   "message": "registered run refused: not committed in git or modified since HEAD: examples/dec01/a3s-fill/MANIFEST.sha256, examples/dec01/a3s-fill/protocol.md, examples/dec01/a3s-fill/scripts/run_fill.py, examples/dec01/a3s-fill/scripts/summarize_fill.py, examples/dec01/a3s-fill/scripts/codecheck.py"
   },
   "e1_gate": {
-   "cases": {
-    "e1_running": {
-     "refused": true,
-     "message": "registered run refused: E1 is running (pid 999999). Registered runs are scheduled after E1 finishes (protocol section 5); --allow-beside-e1 overrides this and is a departure that needs the owner's explicit OK.",
-     "ok": true
+   "argv_match": {
+    "cases": {
+     "driver": {
+      "match": true,
+      "ok": true
+     },
+     "driver_abs_python_u": {
+      "match": true,
+      "ok": true
+     },
+     "driver_plain_python": {
+      "match": true,
+      "ok": true
+     },
+     "launcher_shell": {
+      "match": false,
+      "ok": true
+     },
+     "tail_of_log": {
+      "match": false,
+      "ok": true
+     },
+     "pgrep_wait_loop": {
+      "match": false,
+      "ok": true
+     },
+     "python_wait_loop": {
+      "match": false,
+      "ok": true
+     },
+     "e1_summarizer": {
+      "match": false,
+      "ok": true
+     },
+     "other_script": {
+      "match": false,
+      "ok": true
+     },
+     "timeout_wrapper": {
+      "match": false,
+      "ok": true
+     },
+     "empty": {
+      "match": false,
+      "ok": true
+     }
     },
-    "cannot_check": {
-     "refused": true,
-     "message": "registered run refused: cannot check for a running E1 (pgrep -f e1_adapter failed). Registered runs are scheduled after E1 finishes (protocol section 5).",
-     "ok": true
+    "ok": true
+   },
+   "process_table": {
+    "found": [
+     102,
+     105
+    ],
+    "without_own_pid": null,
+    "missing_dir": null,
+    "ok": true
+   },
+   "receipt": {
+    "absent_folder": false,
+    "absent": false,
+    "directory": false,
+    "present": true,
+    "under_a_file": false,
+    "gate_on_paths": {
+     "absent": {
+      "refused": true,
+      "message": "registered run refused: E1's completion receipt examples/dec01/a3t-v2-e1/results/dev_summary.json does not exist (E1 has not finished, or was killed and has not been resumed and completed). Registered runs wait until E1 has finished (protocol section 5); --allow-beside-e1 bypasses this with --worker"
+     },
+     "present": {
+      "refused": false,
+      "receipt": true
+     }
     },
-    "allow_two_workers": {
-     "refused": true,
-     "message": "registered run refused: --allow-beside-e1 permits --workers 1 only",
-     "ok": true
-    },
-    "allow_one_worker": {
-     "refused": false,
-     "departure": true,
-     "ok": true
-    },
-    "no_e1": {
-     "refused": false,
-     "departure": false,
-     "ok": true
-    },
-    "no_e1_two_workers": {
-     "refused": false,
-     "departure": false,
-     "ok": true
+    "ok": true
+   },
+   "combinations": {
+    "cases": {
+     "e1_running_receipt_absent": {
+      "refused": true,
+      "message": "registered run refused: the E1 driver is running (pid 999999); E1's completion receipt examples/dec01/a3t-v2-e1/results/dev_summary.json does not exist (E1 has not finished, or was killed and has not been resumed and completed). Registered runs wait until E1 has finished (protocol section 5); --allo",
+      "ok": true
+     },
+     "e1_running_receipt_present": {
+      "refused": true,
+      "message": "registered run refused: the E1 driver is running (pid 999999). Registered runs wait until E1 has finished (protocol section 5); --allow-beside-e1 bypasses this with --workers 1 only, and is departure 13, which needs the owner's explicit OK.",
+      "ok": true
+     },
+     "killed_by_restart": {
+      "refused": true,
+      "message": "registered run refused: E1's completion receipt examples/dec01/a3t-v2-e1/results/dev_summary.json does not exist (E1 has not finished, or was killed and has not been resumed and completed). Registered runs wait until E1 has finished (protocol section 5); --allow-beside-e1 bypasses this with --worker",
+      "ok": true
+     },
+     "processes_unknown": {
+      "refused": true,
+      "message": "registered run refused: cannot check for a running E1 driver (the process table cannot be read). Registered runs wait until E1 has finished (protocol section 5); --allow-beside-e1 bypasses this with --workers 1 only, and is departure 13, which needs the owner's explicit OK.",
+      "ok": true
+     },
+     "receipt_unknown": {
+      "refused": true,
+      "message": "registered run refused: cannot check for E1's completion receipt examples/dec01/a3t-v2-e1/results/dev_summary.json. Registered runs wait until E1 has finished (protocol section 5); --allow-beside-e1 bypasses this with --workers 1 only, and is departure 13, which needs the owner's explicit OK.",
+      "ok": true
+     },
+     "finished": {
+      "refused": false,
+      "departure": false,
+      "ok": true
+     },
+     "finished_two_workers": {
+      "refused": false,
+      "departure": false,
+      "ok": true
+     },
+     "allow_two_workers": {
+      "refused": true,
+      "message": "registered run refused: --allow-beside-e1 permits --workers 1 only",
+      "ok": true
+     },
+     "allow_one_worker_e1_running": {
+      "refused": false,
+      "departure": true,
+      "ok": true
+     },
+     "allow_one_worker_killed": {
+      "refused": false,
+      "departure": true,
+      "ok": true
+     }
     },
     "departure_recorded_with_allow": true,
-    "live": {
-     "e1_processes": [
-      {
-       "pid": 195,
-       "cmdline": "/bin/bash -c source /root/.claude/shell-snapshots/snapshot-bash-1796091480385-6lddgr.sh 2>/dev/null || true && \\builtin export BUN_OPTIONS=\"--smol${BUN_OPTIONS:+ $BUN_OPTIONS}\" && \\builtin shopt -u extglob 2>/dev/null || true && { \\builtin unalias -- 'which'; \\builtin unset -f -- 'which'; } >/dev/nu"
-      },
-      {
-       "pid": 198,
-       "cmdline": "python3 examples/dec01/a3t-v2-e1/scripts/e1_adapter.py --arm dev --workers 3"
-      }
-     ],
-     "refused": true,
-     "consistent": true
-    }
+    "ok": true
    },
-   "refused": true
+   "live": {
+    "e1_processes": [
+     {
+      "pid": 198,
+      "interpreter": "python3",
+      "script": "examples/dec01/a3t-v2-e1/scripts/e1_adapter.py"
+     }
+    ],
+    "e1_receipt_exists": false,
+    "refused": true,
+    "consistent": true
+   },
+   "refused": true,
+   "ok": true
   },
   "preflight_write_existing": {
    "refused": true,
-   "message": "preflight: /home/user/kcbs-drm/examples/dec01/a3s-fill/results/tmp4e21_5hd/MANIFEST.sha256 exists; refusing to overwrite it (pass --force only for a deliberate re-freeze, which is a new registration)",
+   "message": "preflight: /home/user/kcbs-drm/examples/dec01/a3s-fill/results/tmpvu92d762/MANIFEST.sha256 exists; refusing to overwrite it (pass --force only for a deliberate re-freeze, which is a new registration)",
    "stand_in_unchanged": true
   },
   "manifest_absent": true,
@@ -661,12 +812,12 @@
  "preflight": {
   "frozen": false,
   "current": {
-   "examples/dec01/a3s-fill/protocol.md": "4a9d1b615d100023c65e33288937a3580e6bbbb6ae997755915a2e99f98bd24d",
+   "examples/dec01/a3s-fill/protocol.md": "1e90fc31eb7aeb142c058f8074e466272a3256d4d90ce2ed255c91e99e2a6d0c",
    "examples/dec01/a3s-fill/scripts/fill_lib.py": "eb61ce711659919524a312378c65891a1c143fde4e3dd177f52b001abfbcdede",
-   "examples/dec01/a3s-fill/scripts/run_fill.py": "8c6d0f1df94fd0009dce209121bdfb66212ec9161db8ec655a8a817fde82acc6",
-   "examples/dec01/a3s-fill/scripts/summarize_fill.py": "1fd17a6023d7e7a1558efe0dfa3b6a27b2a9b05388f12225ac4875226f7e7f46",
+   "examples/dec01/a3s-fill/scripts/run_fill.py": "f76a50f349f80b560def9ab2dbcf509a20d5d4161ec9866ed9ea118665feecc9",
+   "examples/dec01/a3s-fill/scripts/summarize_fill.py": "a2fcf8c2d7553e583dba09f9d029d97c4b977b14192baf932393301d72508699",
    "examples/dec01/a3s-fill/scripts/preflight.py": "433f8418f7a65b9b524523f0560aaa1893d2989bb3846f40da0ce83db9632da8",
-   "examples/dec01/a3s-fill/scripts/codecheck.py": "c4a65891db85a80a50bbae0b9c2e1916c1cfc028d2722ee353f06c5c901d4a82",
+   "examples/dec01/a3s-fill/scripts/codecheck.py": "607a0c978e5f831fa9f0cdd5adeb8ffe15cdadd082eb6610f8345f67cdb46dfa",
    "examples/nov30/byte-sensitivity/steady.py": "f09b2cd1d23d189f0b98e0a99082190a03a80431997d7fb1400e90cf9cc287f3",
    "examples/nov30/byte-sensitivity/steady.json": "b75a93fa30a32034f9162dd39c9f4caaaaafa2b354a9843f20e2861879371f2f",
    "scripts/evs_candidates.py": "1a9d83e747a531c13a23121de23aa5a524ecdcf20e447f42bad574b32a0c6e1d",

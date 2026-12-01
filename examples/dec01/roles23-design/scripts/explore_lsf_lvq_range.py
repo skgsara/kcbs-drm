@@ -21,13 +21,35 @@ Method.
      when any frame of the role is out of range.  Reported: excluded share, survivors, bits removed
      (log2(16384 / survivors)), j1-only hypotheses, and the I bits that take one value in every admissible
      hypothesis (the bits design.md section 6.4 commits by this exact rule).
+  6. Fills (round 2, design.md section 6.4).  How often would an UNCONSTRAINED fill of the 14 I bits put a
+     frame out of range (BER_detect, which conceals the following frame), and what do the fills drawn from the
+     admissible set look like?  Per role (V true, as in step 5):
+     - random, unconstrained: share of all 16,384 values that are excluded; and with the LVQ-pinned bits held at
+       their committed value (random over the unpinned bits only);
+     - neighbour copy, unconstrained, per frame: the I positions of each frame take the plaintext bits at the
+       same LSF-field offsets of the nearest fully known TCX20 frame of the same group (role 0 or role 1; ties
+       to the earlier frame), so the following role 0 for role 3 and the preceding role 1 for role 2 whenever
+       those are TCX20; reported per frame and per role (any frame out of range);
+     - neighbour copy, role-level majority: the per-bit majority of the mask values the per-frame copies imply
+       (ties and bits without a copy by a seeded coin); excluded or not;
+     - admissible fills (what the design uses): random = uniform over the admissible set; neighbour copy = the
+       admissible value with the fewest frame-bit disagreements with the per-frame copies (ties by the seeded
+       coin).  Both are in range on every frame by construction; reported: I bits equal to the truth
+       (descriptive only: fills are never commits).
+
+Build hygiene (round 2): the harness is built in a fresh subdirectory of --build-dir, which must lie under
+$TMPDIR and outside the repository, and is deleted afterwards.  The sha256 of every linked lib_com object, the
+gcc version and the harness binary's sha256 are recorded in the result.
 
 Reads only the ten spent round-2 sources (r23lib.SPENT); one probe process.  Writes
 results/exploratory_lsf_lvq_range.json.
 
-Usage: PYTHONDONTWRITEBYTECODE=1 nice -n 19 python3 explore_lsf_lvq_range.py
+Usage: PYTHONDONTWRITEBYTECODE=1 TMPDIR=<scratch> nice -n 19 python3 explore_lsf_lvq_range.py --build-dir <dir under TMPDIR>
 """
+import argparse
+import hashlib
 import json
+import os
 import subprocess
 import tempfile
 import time
@@ -42,15 +64,36 @@ OBJ = L.PROBE_DIR/'obj'
 FLAGS = ['-O2', '-std=gnu99', '-fno-strict-aliasing', '-fwrapv', '-ffp-contract=off']
 
 
+def build_root(arg):
+    """The explicit build directory: must be under $TMPDIR and outside the repository."""
+    tmpdir = os.environ.get('TMPDIR')
+    if not tmpdir:
+        raise SystemExit('TMPDIR is not set: set it to a scratch folder outside the repository')
+    t = Path(tmpdir).resolve()
+    b = Path(arg).resolve()
+    if b != t and t not in b.parents:
+        raise SystemExit('--build-dir %s is not under TMPDIR %s' % (b, t))
+    if b == L.ROOT or L.ROOT in b.parents or t == L.ROOT or L.ROOT in t.parents:
+        raise SystemExit('--build-dir and TMPDIR must lie outside the repository')
+    b.mkdir(parents=True, exist_ok=True)
+    return b
+
+
 def build(tmp):
-    objs = sorted(str(p) for p in OBJ.glob('lib_com_*.o'))
+    objs = sorted(OBJ.glob('lib_com_*.o'))
     exe = tmp/'lvq_range_harness'
     cmd = ['gcc', *FLAGS] + ['-I' + str(REF/s) for s in ('lib_com', 'lib_dec', 'lib_enc')] + \
-        [str(L.HERE/'lvq_range_harness.c'), *objs, '-lm', '-o', str(exe)]
+        [str(L.HERE/'lvq_range_harness.c'), *map(str, objs), '-lm', '-o', str(exe)]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode:
         raise SystemExit('harness build failed:\n' + r.stderr[-3000:])
-    return exe, len(objs)
+    hashes = {p.name: L.sha256(p) for p in objs}
+    combined = hashlib.sha256(''.join('%s  %s\n' % (h, n) for n, h in sorted(hashes.items())).encode()).hexdigest()
+    gcc = subprocess.run(['gcc', '--version'], capture_output=True, text=True).stdout.splitlines()[0]
+    rec = dict(count=len(objs), dir=str(OBJ.relative_to(L.ROOT)), sha256=hashes,
+               combined_sha256=combined, combined_rule='sha256 of the sorted "sha256  name\\n" lines',
+               gcc=gcc, flags=FLAGS, harness_binary_sha256=L.sha256(exe), build_dir_outside_repo=True)
+    return exe, rec
 
 
 def harness_check(exe, tmp, sf, i0, i1):
@@ -103,16 +146,44 @@ def field_value(frame_bits, start):
     return v
 
 
+def neighbour_of(f, pos, good):
+    """Index (into the TCX20 arrays) of the nearest fully known TCX20 frame of f's group: role 0 or role 1
+    (role-1 j0..j4 are text-known, so its LSF field is known), with a 31-bit LSF field; ties to the earlier
+    frame.  None if the group has none."""
+    g0 = f - f % 60
+    best = None
+    for d in range(1, 60):
+        for f2 in (f - d, f + d):                       # earlier frame first: ties go to it
+            if g0 <= f2 < g0 + 60 and f2 % 4 in (0, 1) and f2 in pos and good[pos[f2]]:
+                best = pos[f2]
+                break
+        if best is not None:
+            break
+    return best
+
+
+def popcount14(h):
+    h = np.asarray(h, np.int64)
+    return sum((h >> b) & 1 for b in range(14))
+
+
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--build-dir', required=True,
+                    help='explicit build directory under $TMPDIR, outside the repository')
+    args = ap.parse_args()
+    broot = build_root(args.build_dir)
     t0 = time.time()
     rng = np.random.default_rng(20261201)
+    coin = np.random.default_rng(20261202)        # tie-breaks of the fills (step 6); separate stream
     res = dict(label='EXPLORATORY: spent syn-dev sources only; LSF LVQ index-range check; not a registered '
                      'measurement', inputs={})
-    with tempfile.TemporaryDirectory() as td:
+    with tempfile.TemporaryDirectory(dir=broot) as td:
         tmp = Path(td)
-        exe, nobj = build(tmp)
+        exe, objrec = build(tmp)
         info = json.loads(subprocess.run([str(exe), 'info'], capture_output=True, text=True, check=True).stdout)
-        res['harness'] = dict(info=info, lib_com_objects=nobj, source='scripts/lvq_range_harness.c',
+        res['harness'] = dict(info=info, lib_com_objects=objrec['count'], lib_com_object_record=objrec,
+                              source='scripts/lvq_range_harness.c',
                               harness_sha256=L.sha256(L.HERE/'lvq_range_harness.c'))
         lay = Layout(info)
         res['valid_share_of_all_patterns'] = {
@@ -195,13 +266,59 @@ def main():
                         nsurv13 = int((~b2ok).sum())
                         adm = hyp[~excl]                        # admissible hypotheses (truth = 0 always among them)
                         pinned = [b for b in range(14) if not ((adm >> (13 - b)) & 1).any()]
+                        # ---- 6. fills (hypothesis value = XOR difference from the true I bits; 0 = truth)
+                        cons = np.ones(1 << 14, bool)           # pinned bits held at their committed (true) value
+                        for b in pinned:
+                            cons &= ((hyp >> (13 - b)) & 1) == 0
+                        c1, c0 = np.zeros(14, np.int64), np.zeros(14, np.int64)
+                        nb_frames = nb_out = nb_none = 0
+                        for k in ks:
+                            k2 = neighbour_of(int(idx[k]), pos, good)
+                            if k2 is None:
+                                nb_none += 1
+                                continue
+                            dfield = 0
+                            for b, p in enumerate(mbits):
+                                if st[k] <= p < en[k]:
+                                    sh = 30 - (p - st[k])
+                                    d = int((fields[k2] >> sh) & 1) ^ int((fields[k] >> sh) & 1)
+                                    dfield |= d << sh
+                                    if d:
+                                        c1[b] += 1
+                                    else:
+                                        c0[b] += 1
+                            nb_frames += 1
+                            nb_out += int(lay.invalid(np.array([int(fields[k]) ^ dfield], np.int64))[0])
+                        tie = coin.integers(0, 2, 14)
+                        maj = np.where(c1 > c0, 1, np.where(c0 > c1, 0, tie))
+                        h_maj = int(sum(int(maj[b]) << (13 - b) for b in range(14)))
+                        cost = np.zeros(1 << 14, np.int64)
+                        for b in range(14):
+                            cost += np.where((hyp >> (13 - b)) & 1, c0[b], c1[b])
+                        cost_adm = np.where(excl, np.iinfo(np.int64).max, cost)
+                        best = np.where(cost_adm == cost_adm.min())[0]
+                        h_nbc = int(best[coin.integers(0, len(best))])
+                        assert not excl[h_nbc]
+                        n_unp = 14 - len(pinned)
+                        unp = int(sum(1 << (13 - b) for b in range(14) if b not in pinned))
                         roles[r].append(dict(src=name, g=g, n_tcx=len(ks), n_sn=int(sum(sn[k] for k in ks)),
                                              excluded_14=int(excl[1:].sum()), survivors_14=nsurv,
                                              bits_removed_14=float(np.log2((1 << 14)/max(nsurv, 1))),
                                              truth_excluded=bool(excl[0]), excluded_j1=int(excl_j1[1:].sum()),
                                              sn_flag_pinned=bool(excl[1 << 13:].all()),
                                              pinned_bits=pinned,     # 0..5 = j0 b2..b7, 6..13 = j1 b0..b7
-                                             bits_removed_13_given_b2=float(np.log2((1 << 13)/max(nsurv13, 1)))))
+                                             bits_removed_13_given_b2=float(np.log2((1 << 13)/max(nsurv13, 1))),
+                                             fill=dict(
+                                                 random_out_share_14=float(excl.sum()/(1 << 14)),
+                                                 random_out_share_unpinned=float(excl[cons].mean()),
+                                                 nb_frames=nb_frames, nb_frames_out=nb_out,
+                                                 nb_frames_without_neighbour=nb_none,
+                                                 nb_majority_excluded=bool(excl[h_maj]),
+                                                 unpinned_bits=n_unp,
+                                                 right_unpinned_random_admissible=float(
+                                                     n_unp - popcount14(adm).mean()),
+                                                 right_unpinned_nb_admissible=int(n_unp - popcount14(h_nbc)),
+                                                 right_unpinned_nb_majority=int(n_unp - popcount14(h_maj & unp)))))
                 print('%-24s frames %6d  %.0fs' % (name, n_frames, time.time() - t0), flush=True)
     res['positive_control'] = dict(genuine_tcx20_frames=n_frames, out_of_range=n_genuine_bad,
                                    frames_without_31_bit_field=field_len_bad)
@@ -233,6 +350,33 @@ def main():
                 mean=float(np.mean([x['bits_removed_13_given_b2'] for x in rows])),
                 median=float(np.median([x['bits_removed_13_given_b2'] for x in rows])),
                 p90=float(np.quantile([x['bits_removed_13_given_b2'] for x in rows], 0.9))))
+    for r, rows in roles.items():
+        F = [x['fill'] for x in rows]
+        nbf = sum(f['nb_frames'] for f in F)
+        summ['role%d' % r]['fills'] = dict(
+            note='unconstrained fills would set BER_detect on an out-of-range frame (design.md 2.3, 6.4); the design '
+                 'draws both fills from the admissible set, which is in range on every frame by construction',
+            random_unconstrained_out_of_range=dict(
+                mean=float(np.mean([f['random_out_share_14'] for f in F])),
+                median=float(np.median([f['random_out_share_14'] for f in F]))),
+            random_unpinned_only_out_of_range=dict(
+                mean=float(np.mean([f['random_out_share_unpinned'] for f in F])),
+                median=float(np.median([f['random_out_share_unpinned'] for f in F]))),
+            neighbour_copy_per_frame=dict(
+                frames=int(nbf), frames_out_of_range=int(sum(f['nb_frames_out'] for f in F)),
+                share_frames_out_of_range=float(sum(f['nb_frames_out'] for f in F)/max(nbf, 1)),
+                roles_with_any_frame_out_of_range=int(sum(1 for f in F if f['nb_frames_out'] > 0)),
+                share_roles_with_any_frame_out_of_range=float(np.mean([f['nb_frames_out'] > 0 for f in F])),
+                frames_without_neighbour=int(sum(f['nb_frames_without_neighbour'] for f in F)),
+                roles_with_a_frame_without_neighbour=int(sum(1 for f in F if f['nb_frames_without_neighbour']))),
+            neighbour_copy_majority=dict(
+                roles_excluded=int(sum(f['nb_majority_excluded'] for f in F)),
+                share_roles_excluded=float(np.mean([f['nb_majority_excluded'] for f in F]))),
+            right_unpinned_bits_mean=dict(
+                unpinned_bits=float(np.mean([f['unpinned_bits'] for f in F])),
+                random_admissible=float(np.mean([f['right_unpinned_random_admissible'] for f in F])),
+                neighbour_admissible=float(np.mean([f['right_unpinned_nb_admissible'] for f in F])),
+                neighbour_majority_unconstrained=float(np.mean([f['right_unpinned_nb_majority'] for f in F]))))
     res['per_role'] = summ
     res['roles'] = roles
     res['seconds'] = time.time() - t0

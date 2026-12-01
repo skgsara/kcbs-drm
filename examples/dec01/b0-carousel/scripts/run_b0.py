@@ -1,10 +1,10 @@
 """B0 driver: frozen carousel tool v1 on DEV (reproduction arm R, planted-edit arm E, oracle-split arm S).
 
-Registered run.  B0 is scheduled after E1 finishes (protocol section 10): the driver refuses to start while an
-e1_adapter.py process is running (`pgrep -f e1_adapter`) unless --allow-beside-e1 is given; that flag is recorded in
-results/b0_run.json and listed by the summarizer as a departure that needs the owner's explicit OK.  The run is
-refused unless protocol.md and MANIFEST.sha256 are committed and unmodified and every pinned hash matches.  One
-process, one tool subprocess at a time, about 40-75 min:
+Registered run.  B0 is scheduled after E1 finishes (protocol section 10): the driver refuses to start while a python
+process whose argv names e1_adapter.py is running (read from /proc; this process and its ancestors are never counted)
+unless --allow-beside-e1 is given; that flag is recorded in results/b0_run.json and listed by the summarizer as a
+departure that needs the owner's explicit OK.  The run is refused unless protocol.md and MANIFEST.sha256 are committed
+and unmodified and every pinned hash matches.  One process, one tool subprocess at a time, about 40-75 min:
     PYTHONDONTWRITEBYTECODE=1 nice -n 10 python3 examples/dec01/b0-carousel/scripts/run_b0.py --registered
 After an interruption (container restart, environment halt) resume it with (protocol section 3.5)
     PYTHONDONTWRITEBYTECODE=1 nice -n 10 python3 examples/dec01/b0-carousel/scripts/run_b0.py --registered --resume
@@ -14,7 +14,7 @@ Plan only (reads scripts, git and split.json; no capture, key or corpus file):
     python3 examples/dec01/b0-carousel/scripts/run_b0.py --plan
 
 Order of a registered run (each step refuses on failure before the next reads anything; protocol.md section 3):
-  0. no e1_adapter.py process (or --allow-beside-e1, recorded).
+  0. no python process running e1_adapter.py (or --allow-beside-e1, recorded).
   1. preflight: protocol.md and MANIFEST.sha256 committed and unmodified; every manifest entry matches
      (scripts/preflight.py); the four frozen scripts equal their commits' blobs (996bbe4 for the tool and its two
      imports, 9ad95df for salvage); split.json has its registered sha256; no earlier results or work folder (a resume
@@ -34,9 +34,12 @@ Order of a registered run (each step refuses on failure before the next reads an
      capture the labelled-only null, the split-arm pre part, and per (f, op, k) the edited capture, its matched null
      and (at f = 0.5) their parts from the edit point.
 A failed tool run (non-zero exit, timeout, no report) is retried once at once; failing twice it is recorded as failed
-reproducibly and the driver goes on.  MAX_FAILED_STREAK consecutive such runs, or too little free disk, halt the run
-(resumable).  The tool is always run as a subprocess of the frozen file with only --data-units, --phrase-corpus
-(explicit files), --holdout 0.5 and --out; never --allow-sealed-input or --seeds.  Every tool run has a 600 s timeout.
+reproducibly and the driver goes on.  An unbroken run of such failures halts the run (resumable) once MAX_FAILED_STREAK
+of them have pairwise distinct inputs (data-unit file and cell or arm input; protocol section 3.4), so a deterministic
+failure on one input never halts; inputs named in an earlier halt never count again, so a resume cannot halt again on
+them.  Too little free disk before a run also halts (resumable).  The tool is always run as a subprocess of the frozen
+file with only --data-units, --phrase-corpus (explicit files), --holdout 0.5 and --out; never --allow-sealed-input or
+--seeds.  Every tool run has a 600 s timeout.
 Writes results/b0_plan.json, results/b0_records.jsonl, results/b0_run.json, results/runs/<id>/ (the tool's keys.npz
 and report.json), results/logs/ and results/resume/<n>/; bulky intermediates go to work/run/ (gitignored).
 """
@@ -62,7 +65,8 @@ import preflight  # noqa: E402
 
 PROTOCOL = 'examples/dec01/b0-carousel/protocol.md'
 MANIFEST = 'examples/dec01/b0-carousel/MANIFEST.sha256'
-E1_PATTERN = 'e1_adapter'
+E1_SCRIPT = 'e1_adapter.py'
+E1_METHOD = '/proc: python processes whose argv names e1_adapter.py, excluding this process and its ancestors'
 
 
 def now():
@@ -78,25 +82,43 @@ def tool_module(root):
 
 # ----------------------------------------------------------------------------------------------- E1 guard
 
+def ancestors():
+    """PIDs of this process and its ancestors (walking the ppid field of /proc/<pid>/stat).  They are never counted
+    as E1, so a shell or wait loop whose command line mentions e1_adapter cannot block B0."""
+    out, pid = set(), os.getpid()
+    while pid > 1 and pid not in out:
+        out.add(pid)
+        try:
+            pid = int(Path(f'/proc/{pid}/stat').read_text().rsplit(')', 1)[1].split()[1])
+        except (OSError, ValueError, IndexError):
+            break
+    return out
+
+
+def is_e1_argv(argv):
+    """True for a python process whose argv names e1_adapter.py (the registered E1 run's command line,
+    `python3 examples/dec01/a3t-v2-e1/scripts/e1_adapter.py --arm dev --workers 3`, and its forked workers)."""
+    return bool(argv) and Path(argv[0]).name.startswith('python') and any(Path(a).name == E1_SCRIPT
+                                                                            for a in argv[1:])
+
+
 def e1_processes():
-    """PIDs of processes whose command line contains 'e1_adapter' (`pgrep -f e1_adapter`; /proc if pgrep is
-    unavailable).  This process is never counted."""
-    me = os.getpid()
+    """PIDs of running E1 processes: python processes whose argv names e1_adapter.py (read from /proc/<pid>/cmdline),
+    other than this process and its ancestors.  None if /proc cannot be read (the check then refuses)."""
+    skip = ancestors()
     try:
-        r = subprocess.run(['pgrep', '-f', E1_PATTERN], capture_output=True, text=True, timeout=30)
-        if r.returncode in (0, 1):
-            return sorted(int(x) for x in r.stdout.split() if x.isdigit() and int(x) != me)
-    except (OSError, subprocess.SubprocessError):
-        pass
+        entries = [d for d in Path('/proc').iterdir() if d.name.isdigit()]
+    except OSError:
+        return None
     pids = []
-    for d in Path('/proc').iterdir():
-        if not d.name.isdigit() or int(d.name) == me:
+    for d in entries:
+        if int(d.name) in skip:
             continue
         try:
-            cmd = (d/'cmdline').read_bytes()
+            raw = (d/'cmdline').read_bytes()
         except OSError:
-            continue
-        if E1_PATTERN.encode() in cmd:
+            continue                    # exited meanwhile, or not readable
+        if is_e1_argv([a.decode('utf-8', 'replace') for a in raw.split(b'\0') if a]):
             pids.append(int(d.name))
     return sorted(pids)
 
@@ -104,11 +126,14 @@ def e1_processes():
 def check_e1(allow):
     """Refuse while E1 runs, unless --allow-beside-e1 (a departure needing the owner's OK).  Returns the record."""
     pids = e1_processes()
+    if pids is None and not allow:
+        sys.exit('refusing the registered run: cannot check for a running E1 (/proc is not readable). B0 is '
+                 'scheduled after E1 finishes (protocol section 10).')
     if pids and not allow:
         sys.exit(f'refusing the registered run: an e1_adapter.py process is running (pids {pids}). B0 is scheduled '
                  'after E1 finishes (protocol section 10); --allow-beside-e1 overrides this only with the owner\'s '
                  'explicit OK, and it is recorded and listed as a departure.')
-    return dict(checked=now(), method=f'pgrep -f {E1_PATTERN}', e1_pids=pids, allow_beside_e1=bool(allow),
+    return dict(checked=now(), method=E1_METHOD, e1_pids=pids, allow_beside_e1=bool(allow),
                 ran_beside_e1=bool(pids))
 
 
@@ -576,6 +601,43 @@ def record_valid(cfg, rec):
     return True, None
 
 
+def input_identity(p, rec):
+    """What a run read (protocol section 3.4): its data-unit file (path and array content) and its cell or arm input.
+    R1, R1b and R2 of a capture share the arm input (the capture's salvaged data units); N and S-pre are each their
+    own; E, M, SE and SM share their cell's."""
+    group = p.get('cell') or (f"R-{p['short']}" if p['arm'] in ('R1', 'R1b', 'R2') else p['run_id'])
+    inp = rec.get('input') or {}
+    return dict(run_id=p['run_id'], group=group, path=inp.get('path'), content_sha256=inp.get('content_sha256'))
+
+
+def same_input(a, b):
+    """Two runs share an input when they share the cell or arm input, the data-unit file or its array content."""
+    return (a['group'] == b['group'] or (a['path'] is not None and a['path'] == b['path'])
+            or (a['content_sha256'] is not None and a['content_sha256'] == b['content_sha256']))
+
+
+def next_streak(streak, p, rec, halted):
+    """The failure streak after one more record (protocol section 3.4).  streak lists the counted runs' input
+    identities; halted lists the inputs named by earlier environment halts.  A completed run ends the streak; a
+    not-built record neither counts nor ends it.  A run that failed reproducibly is counted only when its input is
+    distinct from every counted run's and from every halted input; otherwise it is recorded and the streak stays as it
+    was, so a deterministic failure on one input never halts and a resume cannot halt again on the same input."""
+    if rec.get('status') == 'not_built':
+        return streak
+    if not (rec.get('run') or {}).get('failed_reproducibly'):
+        return []
+    ident = input_identity(p, rec)
+    if any(same_input(ident, x) for x in list(streak) + list(halted)):
+        return streak
+    return streak + [ident]
+
+
+def halted_inputs(receipt):
+    """The inputs named by earlier failure-streak halts (they never count again)."""
+    return [x for h in receipt.get('halts') or [] if h.get('kind') == 'environment'
+            for x in h.get('streak_inputs') or []]
+
+
 def verify_records(cfg, planned):
     """Resume: the longest prefix of the plan whose records are valid, minus trailing failed runs."""
     path = Path(cfg['results'])/'b0_records.jsonl'
@@ -648,7 +710,7 @@ def resume_records(cfg, planned, runner, receipt, n):
     tmp = path.with_name(path.name + '.tmp')
     tmp.write_text(''.join(json.dumps(r, ensure_ascii=False, default=to_json) + '\n' for r in kept), encoding='utf-8')
     os.replace(tmp, path)
-    return kept_ids
+    return kept
 
 
 # ----------------------------------------------------------------------------------------------- execute
@@ -779,13 +841,18 @@ def execute(cfg, receipt, resume=False, e1=None):
     save_receipt()
 
     runner = Runner(cfg, R, units, labels, reference, candidates, held, suspects, setups, nulls)
+    by_id = {p['run_id']: p for p in planned}
+    halted = halted_inputs(receipt)     # inputs of earlier failure-streak halts never count again (section 3.4)
+    streak = []                         # the counted runs of the current failure streak (pairwise distinct inputs)
     done = set()
     if resume:
-        done = resume_records(cfg, planned, runner, receipt, receipt['starts'][-1]['resume_index'])
+        kept = resume_records(cfg, planned, runner, receipt, receipt['starts'][-1]['resume_index'])
+        done = {r['run_id'] for r in kept}
+        for r in kept:                  # the streak as it stood after the kept records
+            streak = next_streak(streak, by_id[r['run_id']], r, halted)
 
     # step 6: the planned runs, in plan order --------------------------------------------------------------
     edits = work/'edits'
-    streak = []
     for p in planned:
         rid = p['run_id']
         if rid in done:
@@ -803,13 +870,16 @@ def execute(cfg, receipt, resume=False, e1=None):
                      if p['arm'] in ('R1', 'R1b', 'R2') else '')
         else:
             print(f'[{now()}] {rid}: not built ({rec.get("reason")})', flush=True)
-        streak = streak + [rid] if (rec.get('run') or {}).get('failed_reproducibly') else []
+        streak = next_streak(streak, p, rec, halted)
         if len(streak) >= B.MAX_FAILED_STREAK:
-            receipt['halts'].append(dict(kind='environment', at=now(), reason='consecutive failed runs',
-                                         failed_streak=streak))
+            ids = [x['run_id'] for x in streak]
+            receipt['halts'].append(dict(kind='environment', at=now(),
+                                         reason='failed reproducibly on distinct inputs in a row',
+                                         failed_streak=ids, streak_inputs=streak, last=rid))
             save_receipt()
-            sys.exit(f'environment halt: {len(streak)} consecutive runs failed twice ({streak}); find the cause, '
-                     'note it in addenda.md and resume with --resume (protocol section 3.5)')
+            sys.exit(f'environment halt: {len(streak)} runs in a row failed twice on distinct inputs ({ids}); look '
+                     'for the cause, note it in addenda.md and resume with --resume (protocol sections 3.4-3.5). '
+                     'A resume reruns them; if they fail again they stay failed reproducibly and cannot halt again.')
     receipt['starts'][-1]['seconds'] = round(time.time() - t_start, 1)
     receipt['finished'] = now()
     save_receipt()

@@ -137,7 +137,8 @@ CONSTRUCTION_WINDOW = 10          # construction check: repeat distances within 
 CONSTRUCTION_SUBMULTIPLE = 0.2    # and the best distance near P0/2 or P0/3 below this share of the planted count
 TOOL_TIMEOUT_S = 600              # no single tool or salvage run may exceed 10 minutes
 TOOL_ATTEMPTS = 2                 # a failed tool run is retried once at once; failing twice = failed reproducibly
-MAX_FAILED_STREAK = 3             # this many consecutive runs failed reproducibly: environment halt (resumable)
+MAX_FAILED_STREAK = 3             # failed-reproducibly runs in a row with pairwise distinct inputs: environment
+                                  # halt (resumable; protocol 3.4; run_b0.next_streak)
 MIN_FREE_BYTES = 200 * 2 ** 20    # less free disk than this before a run: environment halt (resumable)
 TOOL_FLAGS = ('--holdout', '0.5')  # the memo's flag; a no-op without --seeds (protocol section 7, departure 1)
 SALVAGE_FLAGS = ('--transport-only', '--save-packets')   # = build_mask_benchmark.assemble_capture's call

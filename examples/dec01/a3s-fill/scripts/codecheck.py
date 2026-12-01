@@ -10,8 +10,10 @@
         5. the incomplete-run rule: FAILED records for 3 unfinished attempts, a stream hash mismatch and an error on
            the third attempt (dummy stand-in files in a temporary folder; no eval stream is opened), and the
            INVALID summary they give;
-        6. refusals: the registered driver's and summarizer's gates refuse before the freeze, the E1 gate refuses
-           while E1 runs (and on synthetic process lists), and preflight --write refuses an existing manifest.
+        6. refusals: the registered driver's and summarizer's gates refuse before the freeze; the E1 gate refuses
+           unless no E1 driver process runs AND E1's completion receipt exists (synthetic argument lists, a synthetic
+           process table, synthetic receipt paths, and live), and --allow-beside-e1 bypasses both with 1 worker
+           only; preflight --write refuses an existing manifest.
     python3 examples/dec01/a3s-fill/scripts/codecheck.py a1repro FILE [FILE ...] --out results/codecheck_a1repro.json
         control C1 on run_fill.py --codecheck --pool eval --a1-only files: A1's published rows reproduced.
 """
@@ -173,14 +175,16 @@ def check_mutations():
 
 
 def synth_tab(music_blind, music_aware, music_conceal, speech_aware, stage_estoi, speech_blind=0.49,
-              stage_estoi_r=None):
+              stage_estoi_r=None, stage_music=None):
+    """stage_music: {class: points} added to the a3s_<class> music equivalent erasure (worse by that much than
+    r1_mode); default 0."""
     sp, mu = list(fl.SPEECH_SOURCES), list(fl.MUSIC_SOURCES)
     tab = {}
     for i, s in enumerate(mu):
         tab[s] = {'r1_donor': {'eq_erasure_lsd_lo': music_blind[i]}, 'r1_mode': {'eq_erasure_lsd_lo': music_aware[i]},
                   'conceal': {'eq_erasure_lsd_lo': music_conceal[i]}}
         for c in fl.CLASSES:
-            tab[s]['a3s_' + c] = {'eq_erasure_lsd_lo': music_aware[i]}
+            tab[s]['a3s_' + c] = {'eq_erasure_lsd_lo': music_aware[i] + (stage_music or {}).get(c, 0.0)}
             tab[s]['a3sr_' + c] = {'eq_erasure_lsd_lo': music_aware[i]}
     for s in sp:
         tab[s] = {'r1_donor': {'estoi': speech_blind}, 'r1_mode': {'estoi': speech_aware}, 'conceal': {'estoi': 0.32}}
@@ -220,6 +224,12 @@ def check_decisions():
         ('NO_SHIP_MUSIC', dict(music_blind=[68.0, 64.0, 62.0, 69.0, 71.0], music_aware=[58.0, 54.0, 62.0, 68.0, 70.0],
                                music_conceal=b, speech_aware=0.5), cal_ok,
          ['A1-style difference of medians'], []),
+        # four infinite paired differences (mode-blind beyond the 75% point on four sources): one finite difference
+        # is left, so the bootstrap interval cannot be computed and the interval flag says so
+        ('SHIP', dict(music_blind=[float('inf')] * 4 + [68.0], music_aware=[60.0, 56.0, 54.0, 61.0, 65.0],
+                      music_conceal=b, speech_aware=0.5), cal_ok,
+         ['ROBUSTNESS: the bootstrap 95% interval of Dm is not computable (1 finite'],
+         ['ROBUSTNESS: only', 'ROBUSTNESS: the bootstrap 95% interval of Dm [']),
     ]
     res, ok = [], True
     for want, kw, cal, must, mustnot in cases:
@@ -235,7 +245,8 @@ def check_decisions():
     st_cases = [
         ('FILL_SUFFICES', None, {'fill0': 0.60, 'j2': 0.72}, None, ['under FILL_SUFFICES, class j2 adds'], []),
         ('FILL_SUFFICES', None, {'fill0': 0.60, 'j2': 0.65}, None, [], ['under FILL_SUFFICES']),
-        ('STAGE2_PILOT', 'ina_b1', {'fill0': 0.55, 'ina_b1': 0.60, 'j2hi': 0.61, 'j0to4': 0.7}, None, [], []),
+        ('STAGE2_PILOT', 'ina_b1', {'fill0': 0.55, 'ina_b1': 0.60, 'j2hi': 0.61, 'j0to4': 0.7}, None, [],
+         ['target class worsens music']),
         ('STAGE2_PILOT', 'j2', {'fill0': 0.5, 'j2': 0.61, 'j0j2': 0.65, 'j0to4': 0.7}, None, [], []),
         ('STAGE2_PILOT', 'j0j2', {'fill0': 0.5, 'j2': 0.5999, 'j0j2': 0.62, 'j0to4': 0.7}, None, [], []),
         # the report-only union class never becomes the target
@@ -249,13 +260,18 @@ def check_decisions():
         ('DROP_NONE', None, {'fill0': 0.5, 'j2': 0.58, 'j0to4': 0.59}, {'j2': 0.62},
          ['class j2: wrong-mask rest beats', 'class j2 reaches 0.60 only with the wrong-mask rest'], []),
     ]
-    for want, target, est, est_r, must, mustnot in st_cases:
-        tab, sp, mu = synth_tab(stage_estoi=est, stage_estoi_r=est_r, **base)
+    # the music guard: the target's donor fill worsens music by 4 points against r1_mode (flagged; outcome stands)
+    st_cases = [c + ({},) for c in st_cases] + [
+        ('STAGE2_PILOT', 'j2hi', {'fill0': 0.5, 'j2hi': 0.61, 'j0to4': 0.7}, None,
+         ['target class worsens music by >= 3 points'], [], {'j2hi': 4.0})]
+    for want, target, est, est_r, must, mustnot, mus in st_cases:
+        tab, sp, mu = synth_tab(stage_estoi=est, stage_estoi_r=est_r, stage_music=mus, **base)
         got = sf.decide_stage1(tab, sp, mu)
         fl_ = got['flags']
         f_ok = all(any(f.startswith(m) for f in fl_) for m in must) and \
             not any(f.startswith(m) for f in fl_ for m in mustnot)
         res.append(dict(rule='stage1', want=want, want_target=target, got=got['outcome'], got_target=got['target'],
+                        music_delta_target=got['music_eq_lsd_lo_delta_vs_r1_mode'].get(target) if target else None,
                         flags=fl_, flags_ok=f_ok))
         ok &= got['outcome'] == want and got['target'] == target and f_ok
     covered_fill = {r['got'] for r in res if r['rule'] == 'fill'}
@@ -318,16 +334,24 @@ def check_summarize_synthetic():
     out = {}
     base = sf.summarize(_copy.deepcopy(recs), 'REGISTERED', sp, mu, a1_receipt=receipt)
     f, st = base['part_i_mode_aware_fill'], base['part_ii_stage1']
+    g0r = st['speech_estoi_median_gain_over_fill0_wrongmask_rest']
+    mdr = st['music_eq_lsd_lo_delta_vs_r1_mode_wrongmask_rest']
     out['baseline'] = dict(valid=base['valid'], part_i=f['outcome'], Dm=f['Dm'], reading=f.get('Dm_reading'),
                            dense=base['part_i_dense_calibration_sensitivity'], flags=f['flags'],
                            part_ii=st['outcome'], c1=base['controls']['C1_a1_reproduction']['max_abs_deviation'],
-                           acelp_filled=f['music_role1_acelp_frames_filled'])
+                           acelp_filled=f['music_role1_acelp_frames_filled'],
+                           gain_over_fill0_wrongmask_rest=g0r, music_delta_wrongmask_rest=mdr)
+    # a3sr_ quantities (both fill kinds): synthetic a3sr_ eSTOI is a3s_ minus 0.01 and its music lsd_lo equals
+    # r1_mode's, so the gain over a3sr_fill0 equals the donor fill's gain and the music change is 0
+    sr_ok = (set(g0r) == set(fl.CLASSES) - {'acelp_exact'} and
+             all(abs(g0r[c] - st['speech_estoi_median_gain_over_fill0'][c]) < 1e-9 for c in g0r) and
+             set(mdr) == set(g0r) and all(abs(v) < 1e-9 for v in mdr.values()))
     base_ok = (base['valid'] and f['outcome'] == 'NO_SHIP_MUSIC' and abs(f['Dm'] - 2.0) < 1e-9
                and base['part_i_dense_calibration_sensitivity']['outcome'] == 'SHIP'
                and any(x.startswith('the dense calibration grid gives a different outcome') for x in f['flags'])
                and st['outcome'] == 'DROP_J0TO4_ONLY' and base['controls']['C1_a1_reproduction']['ok']
                and base['controls']['C4_zero_change']['ok']
-               and set(f['music_role1_acelp_frames_filled'].values()) == {12})
+               and set(f['music_role1_acelp_frames_filled'].values()) == {12} and sr_ok)
     r1 = _copy.deepcopy(recs)                          # C1: one A1 row of one source perturbed by 1e-5
     next(r for r in r1[0]['rows'] if r['strategy'] == 'r1_donor')['lsd_lo'] += 1e-5
     s1 = sf.summarize(r1, 'REGISTERED', sp, mu, a1_receipt=receipt)
@@ -431,6 +455,113 @@ def check_incomplete_rule():
     return out
 
 
+def check_e1_gate():
+    """The E1 gate (protocol section 5): refuse unless (a) no E1 driver process runs AND (b) E1's completion receipt
+    exists; --allow-beside-e1 bypasses both with 1 worker only.  Tested on synthetic argument lists, a synthetic
+    process table, synthetic receipt paths (temporary folder), every combination of the two conditions, and live
+    (the live receipt check is existence only, as in the registered commands)."""
+    import tempfile
+    import run_fill
+    out = {}
+    # (1) which processes count as the E1 driver: only python running e1_adapter.py
+    E1 = 'examples/dec01/a3t-v2-e1/scripts/e1_adapter.py'
+    argvs = (
+        ('driver', ['python3', E1, '--workers', '3'], True),
+        ('driver_abs_python_u', ['/usr/bin/python3.11', '-u', '/abs/path/' + E1], True),
+        ('driver_plain_python', ['python', 'e1_adapter.py'], True),
+        ('launcher_shell', ['bash', '-c', 'cd /x && python3 %s --workers 3 > e1.log 2>&1' % E1], False),
+        ('tail_of_log', ['tail', '-f', 'e1_adapter.log'], False),
+        ('pgrep_wait_loop', ['bash', '-c', 'until ! pgrep -f e1_adapter; do sleep 60; done'], False),
+        ('python_wait_loop', ['python3', '-c', 'import subprocess; subprocess.run(["pgrep", "-f", "e1_adapter.py"])'],
+         False),
+        ('e1_summarizer', ['python3', 'examples/dec01/a3t-v2-e1/scripts/e1_summarize.py', '--name', 'x'], False),
+        ('other_script', ['python3', 'e1_adapter.py.bak'], False),
+        ('timeout_wrapper', ['timeout', '600', 'python3', E1], False),
+        ('empty', [], False))
+    m = {k: dict(match=bool(run_fill.e1_driver_script(a)), ok=bool(run_fill.e1_driver_script(a)) == want)
+         for k, a, want in argvs}
+    out['argv_match'] = dict(cases=m, ok=all(v['ok'] for v in m.values()))
+    # (2) the process table: a synthetic /proc; this process and its parent are excluded even if they match
+    with tempfile.TemporaryDirectory() as td:
+        proc = Path(td) / 'proc'
+        table = {os.getpid(): ['python3', 'codecheck.py'], os.getppid(): ['python3', E1],
+                 101: ['bash', '-c', 'python3 %s' % E1], 102: ['python3', E1, '--workers', '3'],
+                 103: ['tail', '-f', 'e1_adapter.log'], 104: ['bash', '-c', 'until ! pgrep -f e1_adapter; do :; done'],
+                 105: ['/usr/bin/python3.11', '-u', E1], 106: ['sleep', '60']}
+        for pid, argv in table.items():
+            (proc / str(pid)).mkdir(parents=True)
+            (proc / str(pid) / 'cmdline').write_bytes(b''.join(a.encode() + b'\0' for a in argv))
+        (proc / 'self').mkdir()
+        got = run_fill.e1_processes(proc)
+        (proc / str(os.getpid()) / 'cmdline').unlink()
+        (proc / str(os.getpid())).rmdir()
+        without_self = run_fill.e1_processes(proc)
+        missing = run_fill.e1_processes(Path(td) / 'no-such-proc')
+    out['process_table'] = dict(found=[p['pid'] for p in got], without_own_pid=without_self, missing_dir=missing,
+                                ok=[p['pid'] for p in got] == [102, 105] and without_self is None and missing is None)
+    # (3) the receipt: existence only, on synthetic paths
+    with tempfile.TemporaryDirectory() as td:
+        rp = Path(td) / 'results' / 'dev_summary.json'
+        r = dict(absent_folder=run_fill.e1_receipt_exists(rp))
+        rp.parent.mkdir()
+        r['absent'] = run_fill.e1_receipt_exists(rp)
+        rp.mkdir()
+        r['directory'] = run_fill.e1_receipt_exists(rp)
+        rp.rmdir()
+        rp.write_text('{}')
+        r['present'] = run_fill.e1_receipt_exists(rp)
+        r['under_a_file'] = run_fill.e1_receipt_exists(rp / 'x')
+        gate = {}
+        for label, path in (('absent', Path(td) / 'results' / 'other.json'), ('present', rp)):
+            try:
+                rec = run_fill.e1_gate(False, 1, [], run_fill.e1_receipt_exists(path))
+                gate[label] = dict(refused=False, receipt=rec['e1_receipt_exists'])
+            except SystemExit as x:
+                gate[label] = dict(refused=True, message=str(x.code)[:300])
+    r['gate_on_paths'] = gate
+    r['ok'] = (r['absent_folder'] is False and r['absent'] is False and r['directory'] is False and
+               r['present'] is True and r['under_a_file'] is False and gate['absent']['refused'] and
+               not gate['present']['refused'])
+    out['receipt'] = r
+    # (4) every combination: (allow, workers, processes, receipt) -> refuse?
+    fake = [dict(pid=999999, interpreter='python3', script=E1)]
+    combos = {}
+    for label, allow, workers, procs, receipt, want_refuse in (
+            ('e1_running_receipt_absent', False, 1, fake, False, True),
+            ('e1_running_receipt_present', False, 1, fake, True, True),
+            ('killed_by_restart', False, 1, [], False, True),        # no E1 process and no receipt: E1 not finished
+            ('processes_unknown', False, 1, None, True, True),
+            ('receipt_unknown', False, 1, [], None, True),
+            ('finished', False, 1, [], True, False),
+            ('finished_two_workers', False, 2, [], True, False),
+            ('allow_two_workers', True, 2, fake, False, True),
+            ('allow_one_worker_e1_running', True, 1, fake, False, False),
+            ('allow_one_worker_killed', True, 1, [], False, False)):
+        try:
+            rec = run_fill.e1_gate(allow, workers, procs, receipt)
+            combos[label] = dict(refused=False, departure=rec['departure'], ok=not want_refuse)
+        except SystemExit as x:
+            combos[label] = dict(refused=True, message=str(x.code)[:300], ok=want_refuse)
+    combos_ok = all(v['ok'] for v in combos.values())
+    dep_ok = (combos['allow_one_worker_e1_running'].get('departure') is True and
+              combos['allow_one_worker_killed'].get('departure') is True and
+              combos['finished'].get('departure') is False)
+    out['combinations'] = dict(cases=combos, departure_recorded_with_allow=dep_ok, ok=combos_ok and dep_ok)
+    # (5) live: the process table and E1's receipt (existence only); the gate must agree with them
+    live_p, live_r = run_fill.e1_processes(), run_fill.e1_receipt_exists()
+    try:
+        run_fill.e1_gate(False, 1, live_p, live_r)
+        live_refused = False
+    except SystemExit:
+        live_refused = True
+    out['live'] = dict(e1_processes=live_p, e1_receipt_exists=live_r, refused=live_refused,
+                       consistent=live_refused == bool(live_p is None or live_p or not live_r))
+    out['refused'] = bool(out['argv_match']['ok'] and out['process_table']['ok'] and r['ok'] and
+                          out['combinations']['ok'] and out['live']['consistent'])
+    out['ok'] = out['refused']
+    return out
+
+
 def check_refusals():
     """The registered gates must refuse before the freeze.  The gates are called in-process and no run is ever
     started from here, so this check is safe to repeat after the freeze (where the freeze gates report refused:
@@ -459,29 +590,7 @@ def check_refusals():
         out['summarize_provenance_gate'] = dict(refused=False, message='provenance gate passed')
     except SystemExit as e:
         out['summarize_provenance_gate'] = dict(refused=True, message=str(e.code)[:400])
-    # E1 gate on synthetic process lists, and live.
-    fake = [dict(pid=999999, cmdline='python3 examples/dec01/a3t-v2-e1/scripts/e1_adapter.py --arm dev')]
-    e1 = {}
-    for label, allow, workers, procs, want_refuse in (
-            ('e1_running', False, 1, fake, True), ('cannot_check', False, 1, None, True),
-            ('allow_two_workers', True, 2, fake, True), ('allow_one_worker', True, 1, fake, False),
-            ('no_e1', False, 1, [], False), ('no_e1_two_workers', False, 2, [], False)):
-        try:
-            rec = run_fill.e1_gate(allow, workers, procs)
-            e1[label] = dict(refused=False, departure=rec['departure'], ok=not want_refuse)
-        except SystemExit as x:
-            e1[label] = dict(refused=True, message=str(x.code)[:300], ok=want_refuse)
-    e1['departure_recorded_with_allow'] = e1['allow_one_worker'].get('departure') is True and \
-        e1['no_e1'].get('departure') is False
-    live = run_fill.e1_processes()
-    try:
-        run_fill.e1_gate(False, 1, live)
-        live_refused = False
-    except SystemExit:
-        live_refused = True
-    e1['live'] = dict(e1_processes=live, refused=live_refused, consistent=live_refused == bool(live or live is None))
-    out['e1_gate'] = dict(cases=e1, refused=all(v['ok'] for k, v in e1.items() if isinstance(v, dict) and 'ok' in v)
-                          and e1['departure_recorded_with_allow'] and e1['live']['consistent'])
+    out['e1_gate'] = check_e1_gate()
     # preflight --write refuses an existing manifest (tested on a temporary stand-in; the real path is restored)
     saved = preflight.MANIFEST
     with tempfile.TemporaryDirectory(dir=fl.STUDY / 'results') as td:
