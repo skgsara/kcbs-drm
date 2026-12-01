@@ -55,6 +55,30 @@ class PacketProjectionTests(unittest.TestCase):
                         np.testing.assert_array_equal(result["direct_octet_mask"][index], direct)
                         np.testing.assert_array_equal(result["direct_octets"][index], octets)
 
+    def test_channel_aware_count_uses_witnessed_mode_bytes(self):
+        from render_continuous import MODE_POSITIONS
+        modes = np.arange(260) % 256
+        units = np.array([list(fixture(i % 3)[0]) for i in range(13)], dtype=np.uint8)
+        units[:, MODE_POSITIONS] = modes.reshape(13, 20)
+        for i, unit in enumerate(units):
+            if i % 3 == 0:
+                unit[664:668] = list((COUNTER + i // 3).to_bytes(4, "big"))
+        received = np.ones((13, 4), bool)
+        received[9, 0] = False
+        known = received[:, np.array(MODE_POSITIONS) // 179].ravel()
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            packets = units.reshape(13, 4, 179)
+            # Recompute DU CRCs after writing the synthetic mode bytes.
+            from tail_fill_audit import crc
+            for unit in packets.reshape(-1, 716):
+                unit[-2:] = list(crc(unit[:-2].tobytes()).to_bytes(2, "big"))
+            np.savez(root / "packets.npz", ticks=3 * COUNTER + np.arange(13), packet_ok=received,
+                     packets=packets)
+            report = save_packet_projection(root / "packets.npz", root / "projection.npz")
+        self.assertEqual(report["observed_mode_octets"], int(known.sum()))
+        self.assertEqual(report["channel_aware_mode_octets"], int(np.sum(known & (modes >= 0xa8) & (modes <= 0xe7))))
+
     def test_empty_packet_snapshot_has_zero_rows(self):
         with TemporaryDirectory() as tmp:
             source = Path(tmp) / "empty.npz"

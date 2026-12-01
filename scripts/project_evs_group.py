@@ -39,6 +39,10 @@ def save_packet_projection(source, output):
         np.savez_compressed(f, ticks=ticks, packet_ok=flags, direct_octets=values,
                             received_octet_mask=received, direct_octet_mask=direct)
     complete = flags.all(axis=1)
+    modes = values[..., 0][direct[..., 0]]
+    # TS 26.443 acelp_sig_tbl, ACELP_13k20: high five bits select RF entries 21..28.
+    indices = modes >> 3
+    channel_aware = (indices >= 21) & (indices <= 28)
     return dict(format="kcbs-direct-slot-arrays-v1",
                 layout="ticks = 3 * counter + phase. Each row has 20 slots in cycle and role order. "
                        "Each slot has one mode octet and 32 payload octets.",
@@ -48,6 +52,8 @@ def save_packet_projection(source, output):
                 received_phases=int(flags.any(axis=1).sum()),
                 partial_phases=int((flags.any(axis=1) & ~complete).sum()),
                 slots_with_direct_bits=int(direct.any(axis=2).sum()),
+                observed_mode_octets=int(modes.size),
+                channel_aware_mode_octets=int(channel_aware.sum()),
                 confirmed_direct_bits=int(direct.sum()) * 8,
                 direct_bits_from_partial_phases=int(direct[~complete].sum()) * 8,
                 full_clear_words=int(direct.all(axis=2).sum()))
