@@ -22,7 +22,7 @@ class DiversityTests(unittest.TestCase):
             with self.subTest(services=fac):
                 self.assertFalse(receiver.kcbs_identity(fac))
 
-    def receive(self, services, diversity=True):
+    def receive(self, services, diversity=True, extra_rows=b""):
         with TemporaryDirectory() as temp:
             root = Path(temp)
             source = root / "iq.wav"
@@ -41,7 +41,7 @@ class DiversityTests(unittest.TestCase):
                 profile = command[command.index("--reception-profile") + 1]
                 passes.append(profile)
                 count = len(passes)
-                (rf / "msc.bin").write_bytes(b"".join(row(phase, count) for phase in range(3)))
+                (rf / "msc.bin").write_bytes(b"".join(row(phase, count) for phase in range(3)) + extra_rows)
                 (rf / "manifest.json").write_text(json.dumps(dict(returncode=0, start_sample=0, sample_count=120, source_frames=120)))
                 (rf / "dream.log").write_text("Reached end of input in offline mode.")
                 Path(kwargs["env"]["KCBS_SIGNALLING_BITS"]).touch()
@@ -61,12 +61,14 @@ class DiversityTests(unittest.TestCase):
                 report, passes, assemblies = self.receive([states])
                 self.assertEqual(passes, ["wiener"])
                 self.assertEqual(assemblies, [1])
+                self.assertNotIn("coverage", report)
                 self.assertEqual(report["unique_complete_counters"], 1)
 
     def test_extra_pass_with_conflicting_identity_cannot_join_primary(self):
         report, _, assemblies = self.receive([[KCBS], [KCBS], [CLEAR]])
         self.assertEqual(report["diversity"]["status"], "skipped")
         self.assertNotIn("unique_complete_counters", report["diversity"])
+        self.assertNotIn("coverage", report["diversity"])
         self.assertNotIn(3, assemblies)
         self.assertNotIn(2, assemblies)
         self.assertEqual(report["unique_complete_counters"], 1)
@@ -79,6 +81,19 @@ class DiversityTests(unittest.TestCase):
         self.assertEqual(report["diversity"]["crc_valid_assigned_units"], 9)
         self.assertEqual(report["unique_complete_counters"], 1)
         self.assertEqual(report["crc_valid_assigned_units"], 3)
+
+    def test_coverage_counts_only_accepted_phases_and_deduplicates_passes(self):
+        # All three passes hear the same distant phase-0 counter. The intervening
+        # counter span has no bearing on coverage and its duplicate counts once.
+        report, _, _ = self.receive([[KCBS], [KCBS], [KCBS]], extra_rows=row(0, 10000))
+        for assembly, full in ((report, 60), (report["diversity"], 180)):
+            coverage = assembly["coverage"]
+            self.assertEqual(coverage["complete_group_slots"], full)
+            self.assertEqual(coverage["other_accepted_units"], 1)
+            self.assertEqual(coverage["other_accepted_unit_slots"], 20)
+            self.assertEqual(coverage["accepted_transport_slots"], full + 20)
+            self.assertEqual(coverage["unresolved_audio_slots"], full + 20)
+            self.assertEqual(coverage["supplied_audio_words"], 0)
 
     def test_default_uses_one_native_pass(self):
         report, passes, assemblies = self.receive([[KCBS]], diversity=False)

@@ -1,10 +1,15 @@
 """Regress clear-service identity and EVS decoder state at native run breaks."""
+import json
+import struct
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 import wave
 
+from compare_evs_group import read_words
+from test_discover_ef0201 import add_crc, row
+from test_text_records import make_record
 from clear_service_audio import decode_clear_service
 
 
@@ -25,32 +30,45 @@ class ClearServiceAudioTests(unittest.TestCase):
                                           data_unit_indicator=1, packet_data_bytes=179)])
         calls = []
 
-        def catalog(msc, out):
-            out.mkdir()
-            entries = []
-            for i, (run, counter, kind) in enumerate([(0, 9, "guard"), (1, 10, "declared_clear"),
-                                                     (1, 11, "declared_clear"), (2, 33, "declared_clear")]):
-                name = str(i) + ".192"
-                entries.append(dict(run=run, counter=counter, kind=kind, phase0_row=i*3, g192=name))
-                (out / name).write_bytes(bytes([counter]))
-            return dict(groups=entries, declared_clear_groups=3, guard_groups=1, mixed_guard_groups=0,
-                        supplied_words=180)
+        # The first text spans a group boundary inside a run. The second has
+        # the same bits, but its two halves straddle a counter discontinuity.
+        text = make_record("hello world".encode("utf-16le"), final=True)
+        damaged = bytearray(make_record("bad".encode("utf-16le"), final=True))
+        damaged[2] ^= 1
+        tails = {(10, 2): text[:16], (11, 0): text[16:], (11, 2): text[:16],
+                 (33, 0): text[16:], (33, 1): damaged}
+        records = bytearray()
+        for counter in (9, 10, 11, 33):
+            for phase in range(3):
+                wire = row(counter, phase, guard=counter == 9, fill=counter)
+                if (counter, phase) in tails:
+                    unit = bytearray(b"".join(wire[q*182+1:q*182+180] for q in range(4)))
+                    unit[698:714] = tails[counter, phase]
+                    unit = add_crc(unit[:-2])
+                    wire = b"".join(add_crc(bytes([h]) + unit[179*q:179*(q+1)])
+                                    for q, h in enumerate((128, 1, 2, 67)))
+                records.extend(struct.pack("<I", len(wire)) + wire)
 
         def decoder(command, **kwargs):
-            supplied = Path(command[-2]).read_bytes()
-            calls.append(list(supplied))
-            Path(command[-1]).write_bytes(bytes(len(supplied) * 60 * 320 * 2))
+            supplied = list(read_words(command[-2]))
+            calls.append([word[0] for word in supplied[::60]])
+            Path(command[-1]).write_bytes(bytes(len(supplied) * 320 * 2))
 
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            with patch("clear_service_audio.discover", side_effect=catalog), \
-                 patch("clear_service_audio.linux_command", side_effect=lambda *args: args), \
+            msc = root / "native.msc"
+            msc.write_bytes(records)
+            with patch("clear_service_audio.linux_command", side_effect=lambda *args: args), \
                  patch("clear_service_audio.subprocess.run", side_effect=decoder):
                 audio = root / "audio"
-                result = decode_clear_service(root / "native.msc", signals, __file__, audio)
+                result = decode_clear_service(msc, signals, __file__, audio)
+            self.assertEqual(result["text_records"], 1)
+            recovered = json.loads((audio / result["records_file"]).read_text())
+            self.assertEqual([(r["text"], r["counter"], r["phase"]) for r in recovered],
+                             [("hello world", 10, 2)])
             self.assertEqual(calls, [[10, 11], [33]])
             self.assertEqual(result["pcm_samples"], 57600)
-            for row in result["runs"]:
-                with wave.open(str(audio / row["wav"])) as wav:
-                    self.assertEqual(wav.getnframes(), row["pcm_samples"])
+            for run in result["runs"]:
+                with wave.open(str(audio / run["wav"])) as wav:
+                    self.assertEqual(wav.getnframes(), run["pcm_samples"])
                     self.assertEqual(wav.getframerate(), 16000)

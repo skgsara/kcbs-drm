@@ -12,9 +12,11 @@ import soundfile as sf
 
 from build_evs_gcc_independent import linux
 from clear_service_audio import decode_clear_service, fixture_service
+from direct_kcbs_text import kcbs_identity, scan_direct_text
 from drm_row_alignment import ROW_BYTES, read_msc, valid_packets
 from extract_iq_channel import extract
 from inspect_drm_signalling import inspect_file
+from render_continuous import MODE_POSITIONS
 from salvage_msc_packets import salvage
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,14 +24,6 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def save(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
-
-def kcbs_identity(services):
-    """Only admit unambiguous FAC observations of the KCBS-2 data service."""
-    return bool(services) and all(
-        service.get("service_id") == "A00002" and service.get("service") == "data"
-        and service.get("short_id") == 0 and service.get("audio_ca") == 0
-        and service.get("data_ca") == 0 for service in services)
 
 
 def native_pass(iq, out, dream, profile, iterations):
@@ -70,6 +64,24 @@ def assemble(dumps, out):
                 unique_complete_counters=transport["salvaged_complete_groups"])
 
 
+def broadcast_coverage(transport):
+    """A00002 transport-only output, counted once per accepted counter and phase."""
+    units = transport["crc_valid_assigned_units"]
+    groups = transport["unique_complete_counters"]
+    slots_per_unit = len(MODE_POSITIONS)
+    other_units = units - 3 * groups
+    return dict(
+        denominator="All slots in unique CRC-valid data units assigned to a counter and phase. "
+                    "Each unit contains 20 slots. Gaps in IQ time and missing phases are excluded.",
+        complete_group_slots=3 * groups * slots_per_unit,
+        other_accepted_units=other_units,
+        other_accepted_unit_slots=other_units * slots_per_unit,
+        accepted_transport_slots=units * slots_per_unit,
+        supplied_audio_words=0,
+        unresolved_audio_slots=units * slots_per_unit,
+    )
+
+
 def combine_profiles(iq, out, dream, primary, initial_stat):
     result = dict(status="skipped", passes=[])
     if not kcbs_identity(primary["services"]):
@@ -93,6 +105,7 @@ def combine_profiles(iq, out, dream, primary, initial_stat):
         return result
     dumps = [out / p["directory"] / "rf/msc.bin" for p in passes if p["native_rows"]]
     result.update(status="combined", **assemble(dumps, directory))
+    result["coverage"] = broadcast_coverage(result)
     if dumps:
         result["transport_directory"] = "diversity/transport"
     return result
@@ -130,11 +143,22 @@ def receive(source, out, dream, decoder, *, diversity=False):
         has_rows = bool(report["native_rows"])
         services = report["services"]
         report.update(assemble([msc] if has_rows else [], out))
+        is_kcbs = kcbs_identity(services)
+        if is_kcbs:
+            report["coverage"] = broadcast_coverage(report)
         report["audio"] = dict(supplied_words=0, pcm_samples=0, runs=[])
+        report["text"] = dict(status="unavailable", records=0)
         if not has_rows:
             status = "signalling_only" if services else "no_msc_output"
         elif not services:
             status = "msc_without_service_identity"
+        elif is_kcbs:
+            literal = scan_direct_text(msc, signals)
+            save(out / "native-text.json", literal)
+            report["text"] = dict(status="literal_scan_complete", records=len(literal["records"]),
+                                  blocks_checked=literal["blocks_checked"], report_file="native-text.json")
+            status = "received_text" if literal["records"] else "transport_only"
+            report["audio"]["reason"] = "KCBS application payload has no verified complete EVS words in this receiver."
         else:
             try:
                 fixture_service(signals)
@@ -143,6 +167,8 @@ def receive(source, out, dream, decoder, *, diversity=False):
                 report["audio"]["reason"] = str(error)
             else:
                 report["audio"] = decode_clear_service(msc, signals, decoder, out / "audio")
+                report["text"] = dict(status="clear_service_scan_complete", records=report["audio"]["text_records"],
+                                      records_file="audio/" + report["audio"]["records_file"])
                 status = "clear_audio" if report["audio"]["supplied_words"] else "no_clear_groups"
         report["status"] = status
     except Exception as error:
