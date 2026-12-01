@@ -7,7 +7,13 @@
 
 The next work is in the [revised roadmap](iq-only-roadmap.md): A3.0 (confidence-gated partial decode) and B (text-key coverage). One background job is unfinished: the key sweep's seed scan.
 
-**Superseded on December 1.** Start from the [December 1 handoff](handoff-2026-12-01.md#start-here-next-session) instead. That session froze A3.1-T version 2 and E1, and left E1 to be resumed. The questions for the group member are still not sent. The paragraph below is kept as written on November 30.
+**Superseded on December 1.** Start from the [December 1 handoff](handoff-2026-12-01.md#start-here-next-session) instead.
+- That session froze A3.1-T version 2 and E1, and left E1 to be resumed.
+- The questions for the group member are still not sent.
+- A separate session runs the seed scan on branch `claude/happy-meitner-e8htuk`. Do not resume it from the steps on this page.
+- [Rules still in force](#rules-still-in-force) still apply.
+
+The rest of this page is kept as written on November 30.
 
 **Start here next session (November 30).** The current plan for TCX20 and HQ recovery is the [handoff review's next steps](handoff-review-2026-11-30.md#next-steps); its first two items are still open. Item 1, the questions for the group member, is prepared but not sent. Item 2, A3.1-T version 2, is the top priority: freeze it with a recorded protocol hash, then extend it to roles 2–3. A3.0 and B are unchanged and can run alongside.
 
