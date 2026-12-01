@@ -10,6 +10,8 @@ Issue #4 follows the November 30 HQ handoff. It reports experiments on a 22.5-mi
 
 ## Checks on the project’s own data
 
+**Recording length.** The receiver now accepts a complete 22.5-minute stereo IQ file in one continuous Dream pass per profile. In an authored recording with the entire transmission after 21 minutes of silence, the receiver consumed all 64,800,000 input pairs, produced the 600 expected EVS words and recovered all ten text records. This checks the duration and input path used for long captures. [Long-file verification](../examples/receiver-control/long-iq-replay.json)
+
 **Capture composition.** Among 121 complete groups on the supplied 3205 kHz recording, 25 contained only TCX20, 14 contained both TCX20 and HQ, and one contained only HQ. Among 131 complete groups on the supplied 6140 kHz recording, only one contained transform modes exclusively. It was all HQ. We counted all 60 observed mode octets per group. The issue’s selection denominator comes from a different capture. [IQ receipts](../examples/dec01/direct-acoustics/reception.json)
 
 **Speech pitch.** Stock 3GPP uses different bit ranges for GENERIC and VOICED speech. The directly received VOICED indices for subframes 1–3 are all relative. Their physical periods depend on the preceding lag. In GENERIC subframe 1, bits 99 through 103 arrive directly, but bit 104 falls in an unavailable octet. GENERIC subframes 2 and 3 do carry the complete pitch indices. Subframe 3 can yield an exact period when its reference window is known. The receiver leaves ambiguous periods blank. [Speech field reader](../scripts/evs_direct_subframe_pitch.py)

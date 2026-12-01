@@ -74,6 +74,36 @@ class AcousticFieldTests(unittest.TestCase):
                     self.assertEqual(columns, ["", "", ""])
         self.assertEqual(report["by_field"]["joint_gain_index_sf0"], 2)
 
+    def test_sparse_superhighband_fields(self):
+        words = np.full((1, 20, 33), 0xff, np.uint8)
+        known = np.zeros_like(words, bool)
+        words[0, :7, 0] = [0x98, 0x59, 0x53, 0x60, 0x74, 0x50, 0x98]
+        known[0, :5, 0] = known[0, 6, 0] = True
+        known[0, 0, 30] = True   # unsharpened GENERIC, prototype LSF only
+        known[0, 1, 29] = True   # VOICED, temporal shape only
+        known[0, 2:6, 29:31] = True  # includes an unsupported TRANSITION, GSC and a missing mode
+        with TemporaryDirectory() as tmp:
+            projection, out = Path(tmp) / "direct.npz", Path(tmp) / "fields.csv"
+            np.savez(projection, ticks=[0], direct_octets=words, direct_octet_mask=known)
+            report = export_acoustic_fields(projection, out)
+            with out.open() as stream:
+                spectral, temporal, complete = csv.DictReader(stream)
+        self.assertEqual(report["slots_with_observed_mode"], 6)
+        self.assertEqual(report["slots_with_fields"], 3)
+        self.assertEqual(report["slots_with_direct_shb_parameters"], 3)
+        self.assertEqual(spectral["branch"], "swb_generic_tbe_unsharpened")
+        self.assertEqual(spectral["shb_first_prototype_lsf_index"], "15")
+        self.assertAlmostEqual(float(spectral["shb_first_prototype_lsf_cycles_per_sample"]), 0.10014875)
+        self.assertEqual(spectral["shb_shape_index"], "")
+        self.assertEqual(temporal["shb_shape_index"], "31")
+        self.assertEqual(temporal["shb_frame_gain"], "")
+        self.assertEqual(temporal["shb_first_prototype_lsf_index"], "")
+        self.assertEqual(complete["shb_frame_gain_index"], "31")
+        self.assertGreater(float(complete["shb_frame_gain"]), 0)
+        for sub in range(4):
+            self.assertEqual(report["by_field"][f"shb_subgain_sf{sub}"], 2)
+        self.assertEqual(report["by_field"]["shb_frame_gain"], 1)
+
     def test_export_preserves_fractional_pitch_period(self):
         words = np.zeros((1, 20, 33), np.uint8)
         known = np.zeros_like(words, bool)

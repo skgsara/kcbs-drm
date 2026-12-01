@@ -1,0 +1,164 @@
+{
+  "raw_features": 315,
+  "context_columns": 1260,
+  "shape_bands": 23,
+  "english": {
+    "manifest_sha256": "1334c168b13d0f7eafa359366ba8b73bf730e8843812df72d0682929b25c5ce7",
+    "utterances": 576,
+    "frames": 103389,
+    "selected_frames": 18000,
+    "centers_sha256": "2b626bd382f2472e97cfec11164cc998af5c85aad2de7376aad351eab4f92230"
+  },
+  "korean": {
+    "manifest_sha256": "0c9476dcc82d6b5c23d3fe45c88d1d4e999405c714b3f7def0545e4633905b9b",
+    "utterances": 121,
+    "frames": 76155,
+    "selected_frames": 18000,
+    "centers_sha256": "b1dbfef46ea8ccaa6f0fa5450813f79fd1cca821abd6f93cc204c800d6183279"
+  },
+  "folds": [
+    {
+      "target": "librivox-ko-hyun-01",
+      "donors": [
+        "librivox-en-spc160-duringmusic",
+        "librivox-en-spc160-withaflower",
+        "librivox-en-spc160-anticipation"
+      ],
+      "source_sha256": "ed452141858a7573edca5254cf4ba1150dfb22d32dbb57f688a6ee424aa78c02",
+      "stream_sha256": "b4c2bfb0b5d55bc439e1ca05ad2cdb24079229e290916e1cce4704b534f1cbf3",
+      "pcm_sha256": "8106cd8a71d2cdb6c98f1ac4f198cddc6705860e0d4def939a9a80a44f6dcf28",
+      "frames": 7500,
+      "public_training_frames": 36000,
+      "donor_frames": 7118,
+      "band_sha256": "6072e4648e0bc21f19e57bee76c9b3a1b2fbc58dbd99ebfadb4c516bc4edee11",
+      "baseline_wave_sha256": "73d800332dbc7bbd9d374ca240951c3c0594af93fa5cfe36da6c3f6faef873c0",
+      "baseline_estoi": 0.08603178775283245,
+      "true_shape_estoi": 0.444882581248776,
+      "ordered": {
+        "estoi": 0.10029039281988893,
+        "shape_sha256": "cc596ff0f17eeaf262e0223ffcf8986b451765427f97c63a0828087b5da884cc",
+        "waveform_sha256": "744a5d83ae6e8345f86690d62b0b463f5cf177085a8e268b06e8bb8742e8e2d7",
+        "max_relative_power_error": 6.661338147750939e-16
+      },
+      "within_mode_shuffle": {
+        "estoi": 0.043613424139058894,
+        "shape_sha256": "6b344b8ee2cec8543a032dd01707997a2c4ffaaaf4971bd29b577efd24fb5ae1",
+        "waveform_sha256": "7e8193a1a77385cabb399bf6df9fedc5834c3613511942ff15e459eff1956b80",
+        "max_relative_power_error": 6.661338147750939e-16
+      },
+      "gain_over_baseline": 0.014258605067056479,
+      "gain_over_shuffle": 0.05667696868083003
+    },
+    {
+      "target": "librivox-en-spc160-duringmusic",
+      "donors": [
+        "librivox-ko-hyun-01",
+        "librivox-en-spc160-withaflower",
+        "librivox-en-spc160-anticipation"
+      ],
+      "source_sha256": "ff853bd1263f8fed9f727ad78c716c964fa1f2ad8d61c4c6061dec6402500b10",
+      "stream_sha256": "e32be02b138700c038a2fdaec058795e62cf7492d76fee8204c0d38a9252dbf7",
+      "pcm_sha256": "99fa684dae568fe1eaa6c6fe76dbf11d6b53d93fb54b6e252d502028426f8e1e",
+      "frames": 2284,
+      "public_training_frames": 36000,
+      "donor_frames": 12334,
+      "band_sha256": "01f96381919b58b72ce31f86efd53716336ffadf28e6976f9f532bd136f0ed5f",
+      "baseline_wave_sha256": "6b726d23834c836011117f153587219212b1bbffc77aa4fc71c2d11236e2284f",
+      "baseline_estoi": 0.2594379635165465,
+      "true_shape_estoi": 0.592562620275911,
+      "ordered": {
+        "estoi": 0.26737281755941145,
+        "shape_sha256": "0d0c8243e16dda748f6d261c7f70c0917ff4d3d5ad4e01923bb442c4d6650332",
+        "waveform_sha256": "92407ac92dba22f2e01fabdfff20f67502bd15cf6accf0af9118be70737a38cd",
+        "max_relative_power_error": 6.661338147750939e-16
+      },
+      "within_mode_shuffle": {
+        "estoi": 0.1164456593147506,
+        "shape_sha256": "9c909b7694e44bcabba483a08801f950433dd19f670a74ff16da406597bf663b",
+        "waveform_sha256": "92f441f7ec6aee922c20abcadd59930946f8a2334b04b9ee4737c22dff9101ec",
+        "max_relative_power_error": 6.661338147750939e-16
+      },
+      "gain_over_baseline": 0.007934854042864925,
+      "gain_over_shuffle": 0.15092715824466085
+    },
+    {
+      "target": "librivox-en-spc160-withaflower",
+      "donors": [
+        "librivox-ko-hyun-01",
+        "librivox-en-spc160-duringmusic",
+        "librivox-en-spc160-anticipation"
+      ],
+      "source_sha256": "f76de68d452937db825456a3cfc7f76a248fb73dcb1e6ce441114652a1855e14",
+      "stream_sha256": "54767e310b47bca2f62c6f9f252aac581d275439424eea245134206db18608ff",
+      "pcm_sha256": "2be88a1f155b0b404a1423c49e400aef128259633e56281f349f6dfc7a5e713c",
+      "frames": 2412,
+      "public_training_frames": 36000,
+      "donor_frames": 12206,
+      "band_sha256": "e77207c93b0a30749c8da4dc7ed6e6e82d6b401a6c5d955c97e71f44a960d395",
+      "baseline_wave_sha256": "c40ae00914ab5b207e0db4ec21afe8ac00a6b7ce6611b955d705d9825e262cb5",
+      "baseline_estoi": 0.22999889356572684,
+      "true_shape_estoi": 0.5553676909055246,
+      "ordered": {
+        "estoi": 0.22196687581890712,
+        "shape_sha256": "6e7ed7d2533f156aa6025629e9a65408799989e348be5442929e7cf97980e159",
+        "waveform_sha256": "96aa3b85c64c9457dba4a41a63d36905c8e2a3167ccab54099a0cb5be1788998",
+        "max_relative_power_error": 6.661338147750939e-16
+      },
+      "within_mode_shuffle": {
+        "estoi": 0.09339891156863886,
+        "shape_sha256": "a74d66262ec13f1fc8a15220363979b5f62c84c1a566349cc74e690aac451bc1",
+        "waveform_sha256": "126e3611dc8265629cd512a719218e8691585bb799c26d5e707a84efb8a862af",
+        "max_relative_power_error": 6.661338147750939e-16
+      },
+      "gain_over_baseline": -0.00803201774681972,
+      "gain_over_shuffle": 0.12856796425026826
+    },
+    {
+      "target": "librivox-en-spc160-anticipation",
+      "donors": [
+        "librivox-ko-hyun-01",
+        "librivox-en-spc160-duringmusic",
+        "librivox-en-spc160-withaflower"
+      ],
+      "source_sha256": "02201621eb172d9969a3d4a735ae7f680520663ddc112963399109d3792b5618",
+      "stream_sha256": "7e04d59a58dff251f128891501d12105133e170f22c5e09357415fc4cc16769b",
+      "pcm_sha256": "2e2fdce7980c2826e86a2adaba69068519453a7c8bbff90e102268788fe0e8de",
+      "frames": 2422,
+      "public_training_frames": 36000,
+      "donor_frames": 12196,
+      "band_sha256": "1639042ea6716adfae3097f7eefa7cb865fcf8b62d00d99b726f5c4a7f7d5b91",
+      "baseline_wave_sha256": "5a64efa0f717f2c3078ff9a59c0cc1313547d8f67b282b7fcdc298092916fe0f",
+      "baseline_estoi": 0.2590361961909764,
+      "true_shape_estoi": 0.5795495121099817,
+      "ordered": {
+        "estoi": 0.2526660470100625,
+        "shape_sha256": "3998ab5190d55b10bd0567b8793347a02149d14a60da5c52aed5eb15966482b9",
+        "waveform_sha256": "cbb33c8682282c74be0ffd7545f228872fb8d6a5975f7f64c9170fe498d16d0b",
+        "max_relative_power_error": 6.661338147750939e-16
+      },
+      "within_mode_shuffle": {
+        "estoi": 0.12735040640005243,
+        "shape_sha256": "52b87918ec2f73bc9ef80ea1adc76fb6ffbb93d869f2b24b7086a4bc5a063ab8",
+        "waveform_sha256": "51d4f7eda7b44c7c37e78b3b612c86e4937156315512bde87068f5e853ad8dac",
+        "max_relative_power_error": 6.661338147750939e-16
+      },
+      "gain_over_baseline": -0.006370149180913887,
+      "gain_over_shuffle": 0.12531564061001008
+    }
+  ],
+  "median_ordered_estoi": 0.23731646141448481,
+  "median_shuffle_estoi": 0.10492228544169473,
+  "median_paired_gain_over_shuffle": 0.12694180243013917,
+  "broadcast_demonstration_eligible": false,
+  "hashes": {
+    "examples/dec01/direct-acoustics/predicted-lpc/run.py": "2981c83a3391e9afb73e9546cf336deaa5430af20e474e7f2e8238c9e16f3e32",
+    "examples/dec01/direct-acoustics/predicted-lpc/protocol.md": "18107352a4d41b8fc69fa8fb5ab7c8a265fd017474839240577e657bc88cd28d",
+    "examples/dec01/direct-acoustics/lpc-envelope/evaluate.py": "d2f1d8356e425e46d105564e33f4f876d20332cbf98c8846b4d2d2bc53eae603",
+    "examples/dec01/direct-acoustics/lpc-envelope/result.json": "05976bf9b98c0d3c89536e9b33e891ddc293e08303713aa857f24e7c06b21368",
+    "examples/dec01/direct-acoustics/speech-generalization/neural_spectrum.py": "8cf2179b99347066a981504de8713972920d6014968fea4b9347fb40a3eceebd",
+    "examples/dec01/direct-acoustics/speech-generalization/physical_features.py": "384998a60a09fbbc9f202d55fb527c14c10b626664428c027185c7efaba7b1c0",
+    "examples/dec01/direct-acoustics/speech-generalization/prepare_korean.py": "100ef98a1c019ca5c538b76b5f163ed838665b0e72ede1db48dc3d1385cbd47f",
+    "examples/dec01/direct-acoustics/speech-generalization/neural-result.json": "76d72f6268581473e034e0864e4ce250175a81c68b1c6e1f338f3a61fc6d2d41",
+    "examples/dec01/direct-acoustics/band-resynthesis/result.json": "0bb28a35cb82f39122731388f7577057774aa4e377c93455cf7598c4968015ac"
+  }
+}

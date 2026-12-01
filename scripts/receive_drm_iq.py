@@ -14,6 +14,7 @@ from build_evs_gcc_independent import linux
 from clear_service_audio import decode_clear_service, fixture_service
 from direct_kcbs_text import kcbs_identity, scan_direct_text
 from drm_row_alignment import ROW_BYTES, read_msc, valid_packets
+from evs_direct_gsc_envelope import export_gsc_envelope
 from extract_iq_channel import extract
 from inspect_drm_signalling import inspect_file
 from project_evs_group import save_packet_projection
@@ -98,6 +99,9 @@ def add_broadcast_outputs(report, out, transport_dir):
         acoustic_path = transport_dir / "acoustic-fields.csv"
         fields = export_acoustic_fields(projection, acoustic_path)
         report["direct_acoustics"] = dict(file=str(acoustic_path.relative_to(out)), **fields)
+        envelope_path = transport_dir / "direct-gsc-envelope.npz"
+        envelope = export_gsc_envelope(projection, envelope_path)
+        report["direct_gsc_envelope"] = dict(file=str(envelope_path.relative_to(out)), **envelope)
         innovation_path = transport_dir / "direct-innovation.npz"
         innovation = export_innovation(projection, innovation_path)
         report["direct_innovation"] = dict(file=str(innovation_path.relative_to(out)), **innovation)

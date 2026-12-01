@@ -3,6 +3,7 @@ from pathlib import Path
 
 import numpy as np
 
+from receiver_acelp_layout import LAYOUT_VERSION, core_field_words
 from evs_direct_pulses import fixed_codebook_pulses
 
 
@@ -14,13 +15,13 @@ def export_innovation(projection, output):
         known = source["direct_octet_mask"]
     if ticks.ndim != 1 or words.shape != (len(ticks), 20, 33) or known.shape != words.shape:
         raise ValueError("inconsistent direct-slot projection dimensions")
-    pulses, tracks = fixed_codebook_pulses(words, known)
+    pulses, tracks = fixed_codebook_pulses(core_field_words(words, known), known)
     row, slot = np.nonzero(tracks.any(axis=(-2, -1)))
     selected = tracks[row, slot]
     with Path(output).open("xb") as stream:
         np.savez_compressed(stream, ticks=ticks[row], slots=slot.astype(np.uint8),
-                            pulses=pulses[row, slot], known_tracks=selected)
-    return dict(format="kcbs-direct-innovation-v1",
+                            mode_octets=words[row, slot, 0], pulses=pulses[row, slot], known_tracks=selected)
+    return dict(format="kcbs-direct-innovation-v1", core_layout_version=LAYOUT_VERSION,
                 coordinates="For row i, divmod(ticks[i], 3) gives (counter, phase). "
                             "divmod(slots[i], 4) gives (cycle, zero-based position).",
                 layout="pulses[i,s,t::4] are the 16 signed, unshaped algebraic codebook samples on "

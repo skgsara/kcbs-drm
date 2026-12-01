@@ -7,8 +7,17 @@ import numpy as np
 
 from evs_direct_gains import joint_gains
 from evs_direct_subframe_pitch import subframe_pitch
+from receiver_acelp_layout import LAYOUT_VERSION, core_field_words
+from evs_direct_tbe import superhighband_first_lsf, superhighband_gains
 from evs_hq_switch_gain import hq_switch_fields
 from evs_direct_acoustics import ENERGY_DB_4BIT, scaled_innovation_energy
+
+
+_TBE_BRANCHES = {
+    0x50: "swb_generic_tbe",
+    0x58: "swb_voiced_tbe",
+    0x98: "swb_generic_tbe_unsharpened",
+}
 
 
 def gsc_parameters(word, known):
@@ -47,9 +56,14 @@ def export_acoustic_fields(projection, output):
         known = archive["direct_octet_mask"]
     if words.shape != (len(ticks), 20, 33) or known.shape != words.shape:
         raise ValueError("inconsistent direct-slot projection dimensions")
-    indices, energy = scaled_innovation_energy(words, known)
-    pitch_indices, lags, frequencies = subframe_pitch(words, known)
-    gain_indices, pitch_gains, innovation_factors = joint_gains(words, known)
+    core_words = core_field_words(words, known)
+    indices, energy = scaled_innovation_energy(core_words, known)
+    pitch_indices, lags, frequencies = subframe_pitch(core_words, known)
+    gain_indices, pitch_gains, innovation_factors = joint_gains(core_words, known)
+    shape_idx, frame_idx, subgains, frame_gain = superhighband_gains(words, known)
+    lsf_idx, first_lsf = superhighband_first_lsf(words, known)
+    tbe_slots = (shape_idx >= 0) | (lsf_idx >= 0)
+    subgain_columns = tuple(f"shb_subgain_sf{s}" for s in range(4))
     gain_columns = [(f"joint_gain_index_sf{s}", f"pitch_gain_sf{s}", f"innovation_factor_sf{s}")
                     for s in range(4)]
     # GENERIC subframe 2 retains its original midframe_* column names.
@@ -61,7 +75,9 @@ def export_acoustic_fields(projection, output):
                "scaled_innovation_energy_db", "pitch_band_index", "pitch_band_edge_hz", "mean_gain_index",
                *midframe_columns,
                "switch_bwe_gain_index", "switch_bwe_gain", "switch_excitation_filter", "tcx_coder_type", "tcx_vad",
-               "hq_class_high_bit") + tuple(name for names in gain_columns + pitch_columns for name in names)
+               "hq_class_high_bit") + tuple(name for names in gain_columns + pitch_columns for name in names) + (
+               "shb_shape_index", *subgain_columns, "shb_frame_gain_index", "shb_frame_gain",
+               "shb_first_prototype_lsf_index", "shb_first_prototype_lsf_cycles_per_sample")
     by_branch, by_field = Counter(), Counter()
     with Path(output).open("x", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, columns)
@@ -74,7 +90,7 @@ def export_acoustic_fields(projection, output):
                 mode = int(word[0])
                 index = int(indices[row, slot])
                 if index >= 0:
-                    fields = dict(branch="swb_generic_tbe" if mode >> 3 == 10 else "swb_voiced_tbe",
+                    fields = dict(branch=_TBE_BRANCHES[mode & 0xfc],
                                   energy_index=index, scaled_innovation_energy_db=float(energy[row, slot]))
                 elif 0xfc <= mode <= 0xff:
                     # For a MODE1-to-TCX switch, dec_prm.c reads the two coder-type
@@ -96,8 +112,8 @@ def export_acoustic_fields(projection, output):
                     pitch_index = int(pitch_indices[row, slot, subframe])
                     if pitch_index < 0:
                         continue
-                    generic = mode >> 3 == 10
-                    fields["branch"] = "swb_generic_tbe" if generic else "swb_voiced_tbe"
+                    generic = (mode & 0xfc) in (0x50, 0x98)
+                    fields["branch"] = _TBE_BRANCHES[mode & 0xfc]
                     index_name, lag_name, hz_name = midframe_columns if generic and subframe == 2 else names
                     fields[index_name] = pitch_index
                     if np.isfinite(lags[row, slot, subframe]):
@@ -106,11 +122,22 @@ def export_acoustic_fields(projection, output):
                 for subframe, names in enumerate(gain_columns):
                     gain_index = int(gain_indices[row, slot, subframe])
                     if gain_index >= 0:
-                        fields["branch"] = "swb_generic_tbe" if mode >> 3 == 10 else "swb_voiced_tbe"
+                        fields["branch"] = _TBE_BRANCHES[mode & 0xfc]
                         index_name, pitch_name, factor_name = names
                         fields[index_name] = gain_index
                         fields[pitch_name] = float(pitch_gains[row, slot, subframe])
                         fields[factor_name] = float(innovation_factors[row, slot, subframe])
+                if tbe_slots[row, slot]:
+                    fields["branch"] = _TBE_BRANCHES[mode & 0xfc]
+                    if shape_idx[row, slot] >= 0:
+                        fields["shb_shape_index"] = int(shape_idx[row, slot])
+                        fields.update(zip(subgain_columns, map(float, subgains[row, slot]), strict=True))
+                    if frame_idx[row, slot] >= 0:
+                        fields["shb_frame_gain_index"] = int(frame_idx[row, slot])
+                        fields["shb_frame_gain"] = float(frame_gain[row, slot])
+                    if lsf_idx[row, slot] >= 0:
+                        fields["shb_first_prototype_lsf_index"] = int(lsf_idx[row, slot])
+                        fields["shb_first_prototype_lsf_cycles_per_sample"] = float(first_lsf[row, slot])
                 if not fields:
                     continue
                 by_branch[fields["branch"]] += 1
@@ -118,5 +145,6 @@ def export_acoustic_fields(projection, output):
                 cycle, role = divmod(slot, 4)
                 writer.writerow(dict(counter=counter, phase=phase, cycle=cycle, position=role + 1,
                                      mode_hex=f"{mode:02X}", **fields))
-    return dict(slots_with_observed_mode=int(known[:, :, 0].sum()), slots_with_fields=sum(by_branch.values()),
+    return dict(core_layout_version=LAYOUT_VERSION, slots_with_observed_mode=int(known[:, :, 0].sum()), slots_with_fields=sum(by_branch.values()),
+                slots_with_direct_shb_parameters=int(tbe_slots.sum()),
                 by_branch=dict(sorted(by_branch.items())), by_field=dict(sorted(by_field.items())))
