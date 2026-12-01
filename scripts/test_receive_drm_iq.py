@@ -62,6 +62,7 @@ class DiversityTests(unittest.TestCase):
                 self.assertEqual(passes, ["wiener"])
                 self.assertEqual(assemblies, [1])
                 self.assertNotIn("coverage", report)
+                self.assertNotIn("direct_slots", report)
                 self.assertEqual(report["unique_complete_counters"], 1)
 
     def test_extra_pass_with_conflicting_identity_cannot_join_primary(self):
@@ -69,6 +70,7 @@ class DiversityTests(unittest.TestCase):
         self.assertEqual(report["diversity"]["status"], "skipped")
         self.assertNotIn("unique_complete_counters", report["diversity"])
         self.assertNotIn("coverage", report["diversity"])
+        self.assertNotIn("direct_slots", report["diversity"])
         self.assertNotIn(3, assemblies)
         self.assertNotIn(2, assemblies)
         self.assertEqual(report["unique_complete_counters"], 1)
@@ -79,6 +81,11 @@ class DiversityTests(unittest.TestCase):
         self.assertIn(3, assemblies)
         self.assertEqual(report["diversity"]["unique_complete_counters"], 3)
         self.assertEqual(report["diversity"]["crc_valid_assigned_units"], 9)
+        self.assertEqual(report["direct_slots"]["confirmed_direct_bits"], 10560)
+        combined = report["diversity"]["direct_slots"]
+        self.assertEqual(combined["confirmed_direct_bits"], 3 * 10560)
+        self.assertEqual(combined["file"], "diversity/transport/direct-slots.npz")
+        self.assertEqual(combined["full_clear_words"], 0)
         self.assertEqual(report["unique_complete_counters"], 1)
         self.assertEqual(report["crc_valid_assigned_units"], 3)
 

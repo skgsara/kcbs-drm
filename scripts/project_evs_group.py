@@ -10,12 +10,47 @@ import numpy as np
 
 from check_evs_origin import PROJECTED_OCTETS
 from compare_evs_group import valid_integer
-from received_evs_packets import read_packet_snapshot
+from received_evs_packets import PACKET_BYTES, read_packet_snapshot
 from render_continuous import MODE_POSITIONS, PACKET_STARTS
 from tail_fill_audit import crc
 
 
 FIELDS = ("slot", "counter", "phase", "cycle", "position", "receipt", "direct_bits", "octets")
+
+
+WORD_OFFSETS = np.array([(mode, *range(start, start + 32))
+                         for mode, start in zip(MODE_POSITIONS, PACKET_STARTS, strict=True)])
+DIRECT_COLUMNS = np.isin(np.arange(33), PROJECTED_OCTETS)
+
+
+def projected_octets(units, packet_ok):
+    """Map (..., 716) unit bytes to (..., 20, 33) slot/word octets and evidence masks."""
+    received = np.asarray(packet_ok)[..., WORD_OFFSETS // PACKET_BYTES]
+    direct = received & DIRECT_COLUMNS
+    values = np.where(direct, units[..., WORD_OFFSETS], np.uint8(0))
+    return values, received, direct
+
+
+def save_packet_projection(source, output):
+    """Save a sparse-in-time projection of the validated counter/phase packet receipts."""
+    ticks, units, flags = read_packet_snapshot(source)
+    values, received, direct = projected_octets(units, flags)
+    with Path(output).open("xb") as f:
+        np.savez_compressed(f, ticks=ticks, packet_ok=flags, direct_octets=values,
+                            received_octet_mask=received, direct_octet_mask=direct)
+    complete = flags.all(axis=1)
+    return dict(format="kcbs-direct-slot-arrays-v1",
+                layout="ticks = 3 * counter + phase. Each row has 20 slots in cycle and role order. "
+                       "Each slot has one mode octet and 32 payload octets.",
+                masks="received_octet_mask marks octets covered by accepted packets. "
+                      "direct_octet_mask marks confirmed clear values in direct_octets. "
+                      "Other entries in direct_octets are zero placeholders.",
+                received_phases=int(flags.any(axis=1).sum()),
+                partial_phases=int((flags.any(axis=1) & ~complete).sum()),
+                slots_with_direct_bits=int(direct.any(axis=2).sum()),
+                confirmed_direct_bits=int(direct.sum()) * 8,
+                direct_bits_from_partial_phases=int(direct[~complete].sum()) * 8,
+                full_clear_words=int(direct.all(axis=2).sum()))
 
 
 def checked_units(path):
@@ -65,21 +100,19 @@ def project_group(path, counter, *, packets=False):
     physical_octets = []
     for phase in range(3):
         source = phases.get(phase)
-        for i, (mode, payload) in enumerate(zip(MODE_POSITIONS, PACKET_STARTS, strict=True)):
+        if source is not None:
+            unit, flags = source
+            values, received, direct = projected_octets(np.frombuffer(unit, dtype=np.uint8), flags)
+        for i in range(len(MODE_POSITIONS)):
             cycle, role = divmod(i, 4)
             octets = ["--"] * 33
             receipt = "missing_du"
             observed = bits = 0
             if source is not None:
-                unit, flags = source
-                for j, offset in enumerate((mode, *range(payload, payload + 32))):
-                    if flags[offset // 179]:
-                        observed += 1
-                        if j in PROJECTED_OCTETS:
-                            octets[j] = f"{unit[offset]:02x}"
-                            bits += 8
-                        else:
-                            octets[j] = "??"
+                observed = int(received[i].sum())
+                bits = int(direct[i].sum()) * 8
+                for j in np.flatnonzero(received[i]):
+                    octets[j] = f"{values[i, j]:02x}" if direct[i, j] else "??"
                 if phase in complete_phases:
                     receipt = "received_du"
                 elif observed:

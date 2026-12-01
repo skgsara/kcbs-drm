@@ -16,6 +16,7 @@ from direct_kcbs_text import kcbs_identity, scan_direct_text
 from drm_row_alignment import ROW_BYTES, read_msc, valid_packets
 from extract_iq_channel import extract
 from inspect_drm_signalling import inspect_file
+from project_evs_group import save_packet_projection
 from render_continuous import MODE_POSITIONS
 from salvage_msc_packets import salvage
 
@@ -82,6 +83,15 @@ def broadcast_coverage(transport):
     )
 
 
+def add_broadcast_outputs(report, out, transport_dir):
+    report["coverage"] = broadcast_coverage(report)
+    snapshot = transport_dir / "packets.npz"
+    if snapshot.exists():
+        projection = transport_dir / "direct-slots.npz"
+        summary = save_packet_projection(snapshot, projection)
+        report["direct_slots"] = dict(file=str(projection.relative_to(out)), **summary)
+
+
 def combine_profiles(iq, out, dream, primary, initial_stat):
     result = dict(status="skipped", passes=[])
     if not kcbs_identity(primary["services"]):
@@ -105,7 +115,7 @@ def combine_profiles(iq, out, dream, primary, initial_stat):
         return result
     dumps = [out / p["directory"] / "rf/msc.bin" for p in passes if p["native_rows"]]
     result.update(status="combined", **assemble(dumps, directory))
-    result["coverage"] = broadcast_coverage(result)
+    add_broadcast_outputs(result, out, directory / "transport")
     if dumps:
         result["transport_directory"] = "diversity/transport"
     return result
@@ -145,7 +155,7 @@ def receive(source, out, dream, decoder, *, diversity=False):
         report.update(assemble([msc] if has_rows else [], out))
         is_kcbs = kcbs_identity(services)
         if is_kcbs:
-            report["coverage"] = broadcast_coverage(report)
+            add_broadcast_outputs(report, out, out / "transport")
         report["audio"] = dict(supplied_words=0, pcm_samples=0, runs=[])
         report["text"] = dict(status="unavailable", records=0)
         if not has_rows:
