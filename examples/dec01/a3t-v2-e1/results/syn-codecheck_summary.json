@@ -1,0 +1,482 @@
+{
+ "records": "examples/dec01/a3t-v2-e1/results/syn-codecheck_records.jsonl",
+ "thresholds": {
+  "N_MIN": 300,
+  "N7_MIN": 100,
+  "AUDIT_MAX": 0.02,
+  "RB_MAX": 0.04
+ },
+ "decision": {
+  "verdict": "INCONCLUSIVE_UNDERPOWERED",
+  "reason": "no primary instances at m = 4"
+ },
+ "by_capture_and_m": {
+  "librosa-brahms/m4": {
+   "instances": 2,
+   "excluded_key_audit": 0,
+   "included": 2,
+   "wrong_k5_survivor_instances": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.8419
+    ],
+    "upper95_one_sided": 0.7764
+   },
+   "wrong_k25_survivor_instances": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.8419
+    ],
+    "upper95_one_sided": 0.7764
+   },
+   "wrong_k5_prefixes": 10,
+   "wrong_k5_prefixes_with_survivors": 0,
+   "wrong_k25_prefixes": 50,
+   "wrong_k25_prefixes_with_survivors": 0,
+   "truth_not_in_k5": 2,
+   "truth_b_fails": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.8419
+    ],
+    "upper95_one_sided": 0.7764
+   },
+   "v2_adapter": {
+    "accept": 0,
+    "commit": 0,
+    "exact58": 0,
+    "wrong58": 0,
+    "j9_commits": 0,
+    "j9_committed_bits": 0,
+    "j9_wrong_bits": 0,
+    "j9_roles_with_wrong_bit": 0,
+    "j9_wrong_when_truth_b_fails": 0,
+    "widened": 2
+   }
+  },
+  "librosa-fishin/m4": {
+   "instances": 2,
+   "excluded_key_audit": 0,
+   "included": 2,
+   "wrong_k5_survivor_instances": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.8419
+    ],
+    "upper95_one_sided": 0.7764
+   },
+   "wrong_k25_survivor_instances": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.8419
+    ],
+    "upper95_one_sided": 0.7764
+   },
+   "wrong_k5_prefixes": 10,
+   "wrong_k5_prefixes_with_survivors": 0,
+   "wrong_k25_prefixes": 50,
+   "wrong_k25_prefixes_with_survivors": 0,
+   "truth_not_in_k5": 2,
+   "truth_b_fails": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.8419
+    ],
+    "upper95_one_sided": 0.7764
+   },
+   "v2_adapter": {
+    "accept": 0,
+    "commit": 0,
+    "exact58": 0,
+    "wrong58": 0,
+    "j9_commits": 0,
+    "j9_committed_bits": 0,
+    "j9_wrong_bits": 0,
+    "j9_roles_with_wrong_bit": 0,
+    "j9_wrong_when_truth_b_fails": 0,
+    "widened": 2
+   }
+  },
+  "librosa-vibeace/m4": {
+   "instances": 2,
+   "excluded_key_audit": 0,
+   "included": 2,
+   "wrong_k5_survivor_instances": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.8419
+    ],
+    "upper95_one_sided": 0.7764
+   },
+   "wrong_k25_survivor_instances": {
+    "k": 1,
+    "n": 2,
+    "rate": 0.5,
+    "ci95": [
+     0.0126,
+     0.9874
+    ]
+   },
+   "wrong_k5_prefixes": 10,
+   "wrong_k5_prefixes_with_survivors": 0,
+   "wrong_k25_prefixes": 49,
+   "wrong_k25_prefixes_with_survivors": 2,
+   "truth_not_in_k5": 2,
+   "truth_b_fails": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.8419
+    ],
+    "upper95_one_sided": 0.7764
+   },
+   "v2_adapter": {
+    "accept": 1,
+    "commit": 1,
+    "exact58": 1,
+    "wrong58": 0,
+    "j9_commits": 0,
+    "j9_committed_bits": 0,
+    "j9_wrong_bits": 0,
+    "j9_roles_with_wrong_bit": 0,
+    "j9_wrong_when_truth_b_fails": 0,
+    "widened": 2
+   }
+  },
+  "wangjaesan-02-seashore/m4": {
+   "instances": 1,
+   "excluded_key_audit": 0,
+   "included": 1,
+   "wrong_k5_survivor_instances": {
+    "k": 0,
+    "n": 1,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.975
+    ],
+    "upper95_one_sided": 0.95
+   },
+   "wrong_k25_survivor_instances": {
+    "k": 0,
+    "n": 1,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.975
+    ],
+    "upper95_one_sided": 0.95
+   },
+   "wrong_k5_prefixes": 4,
+   "wrong_k5_prefixes_with_survivors": 0,
+   "wrong_k25_prefixes": 24,
+   "wrong_k25_prefixes_with_survivors": 0,
+   "truth_not_in_k5": 0,
+   "truth_b_fails": {
+    "k": 0,
+    "n": 1,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.975
+    ],
+    "upper95_one_sided": 0.95
+   },
+   "v2_adapter": {
+    "accept": 1,
+    "commit": 1,
+    "exact58": 1,
+    "wrong58": 0,
+    "j9_commits": 1,
+    "j9_committed_bits": 8,
+    "j9_wrong_bits": 0,
+    "j9_roles_with_wrong_bit": 0,
+    "j9_wrong_when_truth_b_fails": 0,
+    "widened": 0
+   }
+  },
+  "wjs-01-happy-country/m4": {
+   "instances": 1,
+   "excluded_key_audit": 0,
+   "included": 1,
+   "wrong_k5_survivor_instances": {
+    "k": 0,
+    "n": 1,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.975
+    ],
+    "upper95_one_sided": 0.95
+   },
+   "wrong_k25_survivor_instances": {
+    "k": 0,
+    "n": 1,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.975
+    ],
+    "upper95_one_sided": 0.95
+   },
+   "wrong_k5_prefixes": 5,
+   "wrong_k5_prefixes_with_survivors": 0,
+   "wrong_k25_prefixes": 25,
+   "wrong_k25_prefixes_with_survivors": 0,
+   "truth_not_in_k5": 1,
+   "truth_b_fails": {
+    "k": 0,
+    "n": 1,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.975
+    ],
+    "upper95_one_sided": 0.95
+   },
+   "v2_adapter": {
+    "accept": 0,
+    "commit": 0,
+    "exact58": 0,
+    "wrong58": 0,
+    "j9_commits": 0,
+    "j9_committed_bits": 0,
+    "j9_wrong_bits": 0,
+    "j9_roles_with_wrong_bit": 0,
+    "j9_wrong_when_truth_b_fails": 0,
+    "widened": 1
+   }
+  },
+  "wjs-04-merry-laughter/m4": {
+   "instances": 2,
+   "excluded_key_audit": 0,
+   "included": 2,
+   "wrong_k5_survivor_instances": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.8419
+    ],
+    "upper95_one_sided": 0.7764
+   },
+   "wrong_k25_survivor_instances": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.8419
+    ],
+    "upper95_one_sided": 0.7764
+   },
+   "wrong_k5_prefixes": 9,
+   "wrong_k5_prefixes_with_survivors": 0,
+   "wrong_k25_prefixes": 49,
+   "wrong_k25_prefixes_with_survivors": 0,
+   "truth_not_in_k5": 1,
+   "truth_b_fails": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.8419
+    ],
+    "upper95_one_sided": 0.7764
+   },
+   "v2_adapter": {
+    "accept": 1,
+    "commit": 1,
+    "exact58": 1,
+    "wrong58": 0,
+    "j9_commits": 1,
+    "j9_committed_bits": 8,
+    "j9_wrong_bits": 0,
+    "j9_roles_with_wrong_bit": 0,
+    "j9_wrong_when_truth_b_fails": 0,
+    "widened": 1
+   }
+  },
+  "wjs-07-wellside/m4": {
+   "instances": 2,
+   "excluded_key_audit": 0,
+   "included": 2,
+   "wrong_k5_survivor_instances": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.8419
+    ],
+    "upper95_one_sided": 0.7764
+   },
+   "wrong_k25_survivor_instances": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.8419
+    ],
+    "upper95_one_sided": 0.7764
+   },
+   "wrong_k5_prefixes": 10,
+   "wrong_k5_prefixes_with_survivors": 0,
+   "wrong_k25_prefixes": 50,
+   "wrong_k25_prefixes_with_survivors": 0,
+   "truth_not_in_k5": 2,
+   "truth_b_fails": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.8419
+    ],
+    "upper95_one_sided": 0.7764
+   },
+   "v2_adapter": {
+    "accept": 0,
+    "commit": 0,
+    "exact58": 0,
+    "wrong58": 0,
+    "j9_commits": 0,
+    "j9_committed_bits": 0,
+    "j9_wrong_bits": 0,
+    "j9_roles_with_wrong_bit": 0,
+    "j9_wrong_when_truth_b_fails": 0,
+    "widened": 2
+   }
+  },
+  "wjs-10-return-voyage/m4": {
+   "instances": 2,
+   "excluded_key_audit": 0,
+   "included": 2,
+   "wrong_k5_survivor_instances": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.8419
+    ],
+    "upper95_one_sided": 0.7764
+   },
+   "wrong_k25_survivor_instances": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.8419
+    ],
+    "upper95_one_sided": 0.7764
+   },
+   "wrong_k5_prefixes": 9,
+   "wrong_k5_prefixes_with_survivors": 0,
+   "wrong_k25_prefixes": 49,
+   "wrong_k25_prefixes_with_survivors": 0,
+   "truth_not_in_k5": 1,
+   "truth_b_fails": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.8419
+    ],
+    "upper95_one_sided": 0.7764
+   },
+   "v2_adapter": {
+    "accept": 2,
+    "commit": 2,
+    "exact58": 2,
+    "wrong58": 0,
+    "j9_commits": 1,
+    "j9_committed_bits": 8,
+    "j9_wrong_bits": 0,
+    "j9_roles_with_wrong_bit": 0,
+    "j9_wrong_when_truth_b_fails": 0,
+    "widened": 1
+   }
+  },
+  "wjs-13-cuckoos/m4": {
+   "instances": 2,
+   "excluded_key_audit": 0,
+   "included": 2,
+   "wrong_k5_survivor_instances": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.8419
+    ],
+    "upper95_one_sided": 0.7764
+   },
+   "wrong_k25_survivor_instances": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.8419
+    ],
+    "upper95_one_sided": 0.7764
+   },
+   "wrong_k5_prefixes": 10,
+   "wrong_k5_prefixes_with_survivors": 0,
+   "wrong_k25_prefixes": 49,
+   "wrong_k25_prefixes_with_survivors": 0,
+   "truth_not_in_k5": 2,
+   "truth_b_fails": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.8419
+    ],
+    "upper95_one_sided": 0.7764
+   },
+   "v2_adapter": {
+    "accept": 1,
+    "commit": 1,
+    "exact58": 1,
+    "wrong58": 0,
+    "j9_commits": 1,
+    "j9_committed_bits": 8,
+    "j9_wrong_bits": 0,
+    "j9_roles_with_wrong_bit": 0,
+    "j9_wrong_when_truth_b_fails": 0,
+    "widened": 2
+   }
+  }
+ }
+}
