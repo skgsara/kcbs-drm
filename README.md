@@ -8,13 +8,15 @@ decoder. Recovery varies with radio reception and the available text evidence.
 
 ## Receive a recording from IQ
 
-From the repository root in Linux or WSL, install the Python requirements and build the [finite-input Dream receiver](build/README.md). Run the receiver on a centered stereo I/Q recording of up to ten minutes, using a new output directory each time.
+From the repository root in Linux or WSL, install the Python requirements and build the [finite-input Dream receiver](build/README.md). Run the receiver on a centered stereo I/Q recording, using a new output directory each time. It reads the full recording in one continuous pass per reception profile. The report records the number of source sample pairs consumed.
 
 ```sh
 python scripts/receive_drm_iq.py recording.wav work/my-reception
 ```
 
 Open `work/my-reception/report.json` for the CRC-checked service identity, label, native packet count, complete counters and number of decoded audio samples. The `rf/` directory holds the native MSC and reception log. For KCBS service `A00002`, `transport/` contains the assembled data units, packet receipt flags and provenance. The receiver checks literal scrolling-text bytes from the primary pass for records with a valid text CRC, padding and character encoding. It splits the input at gaps in native rows or group counters. See `native-text.json` for the number of blocks checked and any accepted records. A `transport_only` result means this command recovered radio data and produced no verified text records or programme audio.
+
+In a 22.5-minute authored test, the transmission began at 21 minutes 55.2 seconds. The receiver consumed all 64,800,000 sample pairs and recovered all 600 EVS words and ten text records. Conversion for long recordings runs in overlapping blocks while Dream keeps its synchronization state across the entire input. [Long-recording control](examples/receiver-control/long-iq-replay.json)
 
 The `direct_slots.file` entry in the report points to a NumPy archive of the received EVS word positions. In a fully received 33-octet word, the archive preserves the mode octet and 21 directly carried payload octets. Its two masks distinguish a missing packet from an octet that arrived with an unknown clear value. CRC-valid packets from an incomplete data unit still contribute at their observed counter, phase and slot. [Container layout](#container-and-partial-mask)
 

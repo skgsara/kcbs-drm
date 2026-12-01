@@ -36,13 +36,15 @@ class DiversityTests(unittest.TestCase):
             def demodulate(command, **kwargs):
                 runner = next(i for i, part in enumerate(command) if Path(part).name == "demod_iq_window.py")
                 self.assertEqual(Path(command[runner + 1]), source)
+                self.assertIn("--whole-file", command)
                 rf = Path(command[runner + 2])
                 rf.mkdir(parents=True)
                 profile = command[command.index("--reception-profile") + 1]
                 passes.append(profile)
                 count = len(passes)
                 (rf / "msc.bin").write_bytes(b"".join(row(phase, count) for phase in range(3)) + extra_rows)
-                (rf / "manifest.json").write_text(json.dumps(dict(returncode=0, start_sample=0, sample_count=120, source_frames=120)))
+                (rf / "manifest.json").write_text(json.dumps(dict(returncode=0, start_sample=0, sample_count=120,
+                                                                  source_frames=120, dream_input_frames_48k=480)))
                 (rf / "dream.log").write_text("Reached end of input in offline mode.")
                 Path(kwargs["env"]["KCBS_SIGNALLING_BITS"]).touch()
 

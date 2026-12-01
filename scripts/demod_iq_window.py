@@ -1,4 +1,4 @@
-"""Demodulate one bounded IQ window, preserving source sample provenance.
+"""Demodulate an IQ window or one whole recording, preserving source sample provenance.
 
 Does not join dumps or infer record timestamps. Dream may loop its input; the
 raw dump is preserved for counter-based assembly. A timeout is expected and is
@@ -15,11 +15,11 @@ import time
 
 import numpy as np
 import soundfile as sf
-from scipy.signal import resample_poly, upfirdn
+from scipy.signal import upfirdn
 
 from build_evs_gcc_independent import linux, linux_command
 from extract_iq_channel import BLOCK_FRAMES, PASSBAND_HZ, STOPBAND_HZ, channel_filter
-from resample_iq import cs8_frames, convert_cs8
+from resample_iq import cs8_frames, convert_cs8, convert_stereo, pcm16_container
 
 
 WSL_LEGACY_DREAM = '/root/kcbs/dream-src/dream'
@@ -70,8 +70,10 @@ def input_info(src, sample_rate, real_if_hz=None):
 def convert_real_if(src, output, center, start, count):
     """Extract the positive-frequency IF band onto Dream's 48 kHz complex grid."""
     target_rate = 48000
+    rate = sf.info(src).samplerate
+    output_frames = (count * target_rate + rate - 1) // rate
     with sf.SoundFile(src) as source, sf.SoundFile(output, mode='w', samplerate=target_rate,
-                                                  channels=2, subtype='PCM_16') as dst:
+                                                  channels=2, subtype='PCM_16', format=pcm16_container(output_frames)) as dst:
         divisor = math.gcd(source.samplerate, target_rate)
         up, down = target_rate // divisor, source.samplerate // divisor
         taps, delay = channel_filter(source.samplerate, up, down)
@@ -115,7 +117,9 @@ def main():
     ap.add_argument('input')
     ap.add_argument('outdir')
     ap.add_argument('--start', type=float, default=0)
-    ap.add_argument('--seconds', type=float, default=240)
+    duration = ap.add_mutually_exclusive_group()
+    duration.add_argument('--seconds', type=float, default=240, help='window length, at most 600 seconds')
+    duration.add_argument('--whole-file', action='store_true', help='read one whole recording in a single receiver pass')
     ap.add_argument('--sample-rate', type=int, help='raw CS8 complex samples per second')
     ap.add_argument('--offset-hz', type=float, default=0., help='CS8 channel minus center, Hz')
     ap.add_argument('--real-if-hz', type=float, help='positive carrier frequency in a mono real IF WAV, Hz. '
@@ -125,8 +129,10 @@ def main():
     ap.add_argument('--reception-profile', choices=RECEPTION_PROFILES,
                     help='select a fixed Dream channel estimator for this pass')
     args = ap.parse_args()
-    if args.start < 0 or not 0 < args.seconds <= 600:
+    if not math.isfinite(args.start) or args.start < 0 or not 0 < args.seconds <= 600:
         ap.error('start must be nonnegative; seconds must be in (0, 600]')
+    if args.whole_file and args.start:
+        ap.error('--whole-file starts at the first sample')
     src = Path(args.input).resolve()
     if src.suffix.lower() != '.cs8' and (args.offset_hz or args.sample_rate is not None):
         ap.error('--offset-hz and --sample-rate on this command require raw CS8. '
@@ -138,7 +144,7 @@ def main():
     start = round(args.start * rate)
     if start >= frames:
         ap.error('window begins past end of input')
-    count = min(round(args.seconds * rate), frames - start)
+    count = frames if args.whole_file else min(round(args.seconds * rate), frames - start)
     if count == 0:
         ap.error('window contains zero source samples')
     out = Path(args.outdir).resolve()
@@ -162,20 +168,23 @@ def main():
         (out / 'Dream.ini').write_text(ini, encoding='ascii')
         meta.update(reception_profile=args.reception_profile, receiver_settings=settings)
     manifest.write_text(json.dumps(meta, indent=2), encoding='utf-8')
-    wav = out / 'iq48.wav'
+    intermediate = out / 'iq48.wav'
+    wav = intermediate
     try:
         if src.suffix.lower() == '.cs8':
-            convert_cs8(src, wav, rate, 48000, args.offset_hz, start, count)
+            n48 = convert_cs8(src, wav, rate, 48000, args.offset_hz, start, count)
         elif args.real_if_hz is not None:
             meta['real_if'] = convert_real_if(src, wav, args.real_if_hz, start, count)
+            n48 = meta['real_if']['output_frames']
         else:
-            with sf.SoundFile(src) as f:
-                f.seek(start)
-                x = f.read(count, dtype='float32', always_2d=True)
-            g = math.gcd(rate, 48000)
-            y = resample_poly(x, 48000 // g, rate // g, axis=0)
-            sf.write(wav, y, 48000, subtype='PCM_16')
-            del x, y
+            info = sf.info(src)
+            if (rate == 48000 and start == 0 and count == frames and src.suffix.lower() == '.wav'
+                    and info.format in ('WAV', 'WAVEX', 'RF64') and info.subtype == 'PCM_16'):
+                wav = src
+                n48 = frames
+            else:
+                n48 = convert_stereo(src, wav, rate, 48000, start, count)
+        meta['dream_input_frames_48k'] = n48
         dump = out / 'msc.bin'
         log = out / 'dream.log'
         seconds = math.ceil(meta['duration_seconds'] * 1.15 + 60)
@@ -202,7 +211,7 @@ def main():
         if meta['status'] == 'finished' and not meta['dump_bytes']:
             meta['status'] = 'no_msc_output'
         # Keep the raw dump/log; remove only this run's resampled intermediate.
-        wav.unlink()
+        intermediate.unlink(missing_ok=True)
     except Exception as exc:
         meta.update(status='failed', error=str(exc))
         raise

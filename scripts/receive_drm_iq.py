@@ -1,4 +1,4 @@
-"""Receive one centered DRM channel from up to ten minutes of stereo IQ."""
+"""Receive a complete centered stereo IQ recording in a continuous DRM receiver pass."""
 import argparse
 from contextlib import redirect_stdout
 import json
@@ -36,11 +36,14 @@ def native_pass(iq, out, dream, profile, iterations):
     env = dict(os.environ, KCBS_DREAM=str(dream), KCBS_SIGNALLING_BITS=linux(trace))
     with (out / "demod.log").open("wb") as log:
         subprocess.run([sys.executable, "-B", str(ROOT / "scripts/demod_iq_window.py"),
-                        str(iq), str(rf), "--seconds", "600", "--mlc-iterations", str(iterations),
+                        str(iq), str(rf), "--whole-file", "--mlc-iterations", str(iterations),
                         "--reception-profile", profile], env=env,
                        stdout=log, stderr=subprocess.STDOUT, check=True)
     manifest = json.loads((rf / "manifest.json").read_bytes())
-    if (manifest["returncode"] != 0 or manifest["sample_count"] != manifest["source_frames"]
+    info = sf.info(iq)
+    frames_48k = (info.frames * 48000 + info.samplerate - 1) // info.samplerate
+    if (manifest["returncode"] != 0 or manifest["sample_count"] != info.frames
+            or manifest["source_frames"] != info.frames or manifest["dream_input_frames_48k"] != frames_48k
             or manifest["start_sample"] != 0
             or b"Reached end of input in offline mode." not in (rf / "dream.log").read_bytes()):
         raise ValueError(f"{profile} receiver did not confirm a complete, single pass")
@@ -136,9 +139,10 @@ def receive(source, out, dream, decoder, *, diversity=False):
     binary = dream.read_bytes()
     if not all(tag in binary for tag in (b"KCBS_SIGNALLING_BITS", b"KCBS_DUMP_MSC", b"Reached end of input in offline mode.")):
         raise ValueError("build Dream with build/build.sh for finite IQ input, signalling and MSC output")
+    source_stat = source.stat()
     info = sf.info(source)
-    if info.channels != 2 or not 0 < info.frames <= 600 * info.samplerate:
-        raise ValueError("supply a nonempty stereo IQ recording of at most 600 seconds")
+    if info.channels != 2 or info.frames <= 0:
+        raise ValueError("supply a nonempty stereo IQ recording")
     out.mkdir(parents=True, exist_ok=False)
     report = dict(status="receiving", source=str(source), sample_pairs=info.frames,
                   sample_rate_hz=info.samplerate, dream=str(dream))
@@ -157,6 +161,11 @@ def receive(source, out, dream, decoder, *, diversity=False):
             report.update(counts)
             if diversity:
                 report["diversity"] = combine_profiles(iq, out, dream, counts, initial_stat)
+        final_stat = source.stat()
+        if any(getattr(source_stat, key) != getattr(final_stat, key)
+               for key in ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns")):
+            raise ValueError("source IQ recording changed during reception")
+        report["consumed_sample_pairs"] = info.frames
         msc = out / "rf/msc.bin"
         has_rows = bool(report["native_rows"])
         services = report["services"]
