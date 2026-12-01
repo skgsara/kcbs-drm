@@ -1,0 +1,280 @@
+{
+ "label": "Roles 2-3 design note, round 3: generating-file hashes for the exploratory receipts (not a registration receipt)",
+ "written_utc": "2026-12-01T05:44:00+00:00",
+ "files": {
+  "explore_structure": {
+   "path": "examples/dec01/roles23-design/scripts/explore_structure.py",
+   "sha256": "4666048d03e3d0af7579b031d3e47c117fa20f0bd97dcfd9014ead394470bfe0",
+   "tracked": true,
+   "equals_HEAD": true,
+   "last_commit": "0394c66",
+   "mtime_utc": "2026-12-01T02:42:37+00:00"
+  },
+  "explore_role_visibility": {
+   "path": "examples/dec01/roles23-design/scripts/explore_role_visibility.py",
+   "sha256": "d2153e21b439edff1632c4c00deaa6ec1856139d64c37e27d0bf434678f633aa",
+   "tracked": true,
+   "equals_HEAD": true,
+   "last_commit": "e1fb858",
+   "mtime_utc": "2026-12-01T03:43:30+00:00"
+  },
+  "explore_lsf_lvq_range": {
+   "path": "examples/dec01/roles23-design/scripts/explore_lsf_lvq_range.py",
+   "sha256": "a79db72ccac9ef415d85332706211de8b4106aab04bbe15a073ec68668fcb42f",
+   "tracked": true,
+   "equals_HEAD": true,
+   "last_commit": "141b14e",
+   "mtime_utc": "2026-12-01T04:54:53+00:00"
+  },
+  "lvq_range_harness": {
+   "path": "examples/dec01/roles23-design/scripts/lvq_range_harness.c",
+   "sha256": "7f539cee7b6fbab46540ce345dba481b5c5b09249bec0c08a01307e42473e111",
+   "tracked": true,
+   "equals_HEAD": true,
+   "last_commit": "e1fb858",
+   "mtime_utc": "2026-12-01T03:45:06+00:00"
+  },
+  "explore_role3_ref": {
+   "path": "examples/dec01/roles23-design/scripts/explore_role3_ref.py",
+   "sha256": "3c5a66d7b49a063f14a246fefbc9bbb2aeef7dc2b5b00f0b62ee697b72081842",
+   "tracked": true,
+   "equals_HEAD": true,
+   "last_commit": "e1fb858",
+   "mtime_utc": "2026-12-01T03:47:16+00:00"
+  },
+  "explore_prefix_gate": {
+   "path": "examples/dec01/roles23-design/scripts/explore_prefix_gate.py",
+   "sha256": "1e6974802f277be1527938fa475b2a559852a490de2907e2df2278965ab6d7bb",
+   "tracked": true,
+   "equals_HEAD": true,
+   "last_commit": "141b14e",
+   "mtime_utc": "2026-12-01T05:02:27+00:00"
+  },
+  "explore_ltp_prior": {
+   "path": "examples/dec01/roles23-design/scripts/explore_ltp_prior.py",
+   "sha256": "5f20c61f3701f9963de1cdb019aa609c8b229ec28865caf409f74d018df937c2",
+   "tracked": true,
+   "equals_HEAD": true,
+   "last_commit": "e1fb858",
+   "mtime_utc": "2026-12-01T03:47:16+00:00"
+  },
+  "r23lib": {
+   "path": "examples/dec01/roles23-design/scripts/r23lib.py",
+   "sha256": "7491edb4650d7e1d65265bb53f2aedd7698dd5f05a1674554ea4f6e42bb2137c",
+   "tracked": true,
+   "equals_HEAD": true,
+   "last_commit": "e1fb858",
+   "mtime_utc": "2026-12-01T03:42:59+00:00"
+  },
+  "tcxprobe": {
+   "path": "work/a3h/tcx20/probe/tcxprobe.py",
+   "sha256": "c07a1e9446c4bb4e48c8c2ffa906a9cb5f61f253c2db7bc99412eef5c5fb2a7b",
+   "tracked": false,
+   "mtime_utc": "2026-12-01T00:18:51+00:00",
+   "note": "untracked rebuilt toolchain (work/); no git history to compare against"
+  },
+  "tcx_probe_binary": {
+   "path": "work/a3h/tcx20/probe/tcx_probe",
+   "sha256": "05f429ebd81479182f9ddc45a0aee6b80579b2bd6f12ffdfe7ba9a80c9574759",
+   "tracked": false,
+   "mtime_utc": "2026-12-01T00:19:05+00:00",
+   "build_json_sha256": "05f429ebd81479182f9ddc45a0aee6b80579b2bd6f12ffdfe7ba9a80c9574759",
+   "equals_build_json": true
+  }
+ },
+ "receipts": [
+  {
+   "receipt": "examples/dec01/roles23-design/results/exploratory_structure.json",
+   "receipt_sha256": "9bffae3b94ebb0d6c3fb9802f85e1b728a256c1f5d34fa30032030e0eebe6ff4",
+   "receipt_commit": "e1fb858",
+   "receipt_mtime_utc": "2026-12-01T03:50:01+00:00",
+   "receipt_records_script_hashes": false,
+   "generating_files": [
+    {
+     "path": "examples/dec01/roles23-design/scripts/explore_structure.py",
+     "sha256_at_receipt_commit": "4666048d03e3d0af7579b031d3e47c117fa20f0bd97dcfd9014ead394470bfe0",
+     "sha256_now": "4666048d03e3d0af7579b031d3e47c117fa20f0bd97dcfd9014ead394470bfe0",
+     "same_now": true,
+     "file_mtime_before_receipt": true
+    },
+    {
+     "path": "examples/dec01/roles23-design/scripts/r23lib.py",
+     "sha256_at_receipt_commit": "7491edb4650d7e1d65265bb53f2aedd7698dd5f05a1674554ea4f6e42bb2137c",
+     "sha256_now": "7491edb4650d7e1d65265bb53f2aedd7698dd5f05a1674554ea4f6e42bb2137c",
+     "same_now": true,
+     "file_mtime_before_receipt": true
+    }
+   ],
+   "probe_api": {
+    "path": "work/a3h/tcx20/probe/tcxprobe.py",
+    "sha256_now": "c07a1e9446c4bb4e48c8c2ffa906a9cb5f61f253c2db7bc99412eef5c5fb2a7b",
+    "file_mtime_before_receipt": true
+   }
+  },
+  {
+   "receipt": "examples/dec01/roles23-design/results/exploratory_role_visibility.json",
+   "receipt_sha256": "77427e3abfaed90c9358fb99944ebda6ba3a6c97f8d631116b4d2cb843a6b089",
+   "receipt_commit": "e1fb858",
+   "receipt_mtime_utc": "2026-12-01T03:43:51+00:00",
+   "receipt_records_script_hashes": false,
+   "generating_files": [
+    {
+     "path": "examples/dec01/roles23-design/scripts/explore_role_visibility.py",
+     "sha256_at_receipt_commit": "d2153e21b439edff1632c4c00deaa6ec1856139d64c37e27d0bf434678f633aa",
+     "sha256_now": "d2153e21b439edff1632c4c00deaa6ec1856139d64c37e27d0bf434678f633aa",
+     "same_now": true,
+     "file_mtime_before_receipt": true
+    },
+    {
+     "path": "examples/dec01/roles23-design/scripts/r23lib.py",
+     "sha256_at_receipt_commit": "7491edb4650d7e1d65265bb53f2aedd7698dd5f05a1674554ea4f6e42bb2137c",
+     "sha256_now": "7491edb4650d7e1d65265bb53f2aedd7698dd5f05a1674554ea4f6e42bb2137c",
+     "same_now": true,
+     "file_mtime_before_receipt": true
+    }
+   ],
+   "probe_api": {
+    "path": "work/a3h/tcx20/probe/tcxprobe.py",
+    "sha256_now": "c07a1e9446c4bb4e48c8c2ffa906a9cb5f61f253c2db7bc99412eef5c5fb2a7b",
+    "file_mtime_before_receipt": true
+   }
+  },
+  {
+   "receipt": "examples/dec01/roles23-design/results/exploratory_lsf_lvq_range.json",
+   "receipt_sha256": "72c8c14758673bc8e162ec287acded8493850bf6aa0a41b6f2664b12e0e269ee",
+   "receipt_commit": "141b14e",
+   "receipt_mtime_utc": "2026-12-01T04:55:27+00:00",
+   "receipt_records_script_hashes": false,
+   "generating_files": [
+    {
+     "path": "examples/dec01/roles23-design/scripts/explore_lsf_lvq_range.py",
+     "sha256_at_receipt_commit": "a79db72ccac9ef415d85332706211de8b4106aab04bbe15a073ec68668fcb42f",
+     "sha256_now": "a79db72ccac9ef415d85332706211de8b4106aab04bbe15a073ec68668fcb42f",
+     "same_now": true,
+     "file_mtime_before_receipt": true
+    },
+    {
+     "path": "examples/dec01/roles23-design/scripts/lvq_range_harness.c",
+     "sha256_at_receipt_commit": "7f539cee7b6fbab46540ce345dba481b5c5b09249bec0c08a01307e42473e111",
+     "sha256_now": "7f539cee7b6fbab46540ce345dba481b5c5b09249bec0c08a01307e42473e111",
+     "same_now": true,
+     "file_mtime_before_receipt": true
+    },
+    {
+     "path": "examples/dec01/roles23-design/scripts/r23lib.py",
+     "sha256_at_receipt_commit": "7491edb4650d7e1d65265bb53f2aedd7698dd5f05a1674554ea4f6e42bb2137c",
+     "sha256_now": "7491edb4650d7e1d65265bb53f2aedd7698dd5f05a1674554ea4f6e42bb2137c",
+     "same_now": true,
+     "file_mtime_before_receipt": true
+    }
+   ],
+   "probe_api": {
+    "path": "work/a3h/tcx20/probe/tcxprobe.py",
+    "sha256_now": "c07a1e9446c4bb4e48c8c2ffa906a9cb5f61f253c2db7bc99412eef5c5fb2a7b",
+    "file_mtime_before_receipt": true
+   },
+   "harness_sha256_in_receipt": "7f539cee7b6fbab46540ce345dba481b5c5b09249bec0c08a01307e42473e111",
+   "harness_sha256_matches_source_now": true,
+   "receipt_records_harness_source_hash": true
+  },
+  {
+   "receipt": "examples/dec01/roles23-design/results/exploratory_role3_reference.json",
+   "receipt_sha256": "fb806e0d2e21d635d003f90599f79a83f07cbb5acd63657210f6a0660d7e6f41",
+   "receipt_commit": "e1fb858",
+   "receipt_mtime_utc": "2026-12-01T03:51:45+00:00",
+   "receipt_records_script_hashes": false,
+   "generating_files": [
+    {
+     "path": "examples/dec01/roles23-design/scripts/explore_role3_ref.py",
+     "sha256_at_receipt_commit": "3c5a66d7b49a063f14a246fefbc9bbb2aeef7dc2b5b00f0b62ee697b72081842",
+     "sha256_now": "3c5a66d7b49a063f14a246fefbc9bbb2aeef7dc2b5b00f0b62ee697b72081842",
+     "same_now": true,
+     "file_mtime_before_receipt": true
+    },
+    {
+     "path": "examples/dec01/roles23-design/scripts/r23lib.py",
+     "sha256_at_receipt_commit": "7491edb4650d7e1d65265bb53f2aedd7698dd5f05a1674554ea4f6e42bb2137c",
+     "sha256_now": "7491edb4650d7e1d65265bb53f2aedd7698dd5f05a1674554ea4f6e42bb2137c",
+     "same_now": true,
+     "file_mtime_before_receipt": true
+    }
+   ],
+   "probe_api": {
+    "path": "work/a3h/tcx20/probe/tcxprobe.py",
+    "sha256_now": "c07a1e9446c4bb4e48c8c2ffa906a9cb5f61f253c2db7bc99412eef5c5fb2a7b",
+    "file_mtime_before_receipt": true
+   }
+  },
+  {
+   "receipt": "examples/dec01/roles23-design/results/exploratory_prefix_gate.json",
+   "receipt_sha256": "8904ca49075c507f806cbfa272b41f09bd756b7fe36d60fd13571c2749d46d0a",
+   "receipt_commit": "e1fb858",
+   "receipt_mtime_utc": "2026-12-01T03:59:44+00:00",
+   "receipt_records_script_hashes": false,
+   "generating_files": [
+    {
+     "path": "examples/dec01/roles23-design/scripts/explore_prefix_gate.py",
+     "sha256_at_receipt_commit": "48400bcccfabe71b16826125e58b2a4376892b2c62530faa4f375077df2158d1",
+     "sha256_now": "1e6974802f277be1527938fa475b2a559852a490de2907e2df2278965ab6d7bb",
+     "same_now": false,
+     "file_mtime_before_receipt": false
+    },
+    {
+     "path": "examples/dec01/roles23-design/scripts/r23lib.py",
+     "sha256_at_receipt_commit": "7491edb4650d7e1d65265bb53f2aedd7698dd5f05a1674554ea4f6e42bb2137c",
+     "sha256_now": "7491edb4650d7e1d65265bb53f2aedd7698dd5f05a1674554ea4f6e42bb2137c",
+     "same_now": true,
+     "file_mtime_before_receipt": true
+    }
+   ],
+   "probe_api": {
+    "path": "work/a3h/tcx20/probe/tcxprobe.py",
+    "sha256_now": "c07a1e9446c4bb4e48c8c2ffa906a9cb5f61f253c2db7bc99412eef5c5fb2a7b",
+    "file_mtime_before_receipt": true
+   }
+  },
+  {
+   "receipt": "examples/dec01/roles23-design/results/exploratory_ltp_prior.json",
+   "receipt_sha256": "e8a1f7a91757e86e13747621751520116643387f65cbabc1da2dacc3ea1538c5",
+   "receipt_commit": "e1fb858",
+   "receipt_mtime_utc": "2026-12-01T03:49:58+00:00",
+   "receipt_records_script_hashes": false,
+   "generating_files": [
+    {
+     "path": "examples/dec01/roles23-design/scripts/explore_ltp_prior.py",
+     "sha256_at_receipt_commit": "5f20c61f3701f9963de1cdb019aa609c8b229ec28865caf409f74d018df937c2",
+     "sha256_now": "5f20c61f3701f9963de1cdb019aa609c8b229ec28865caf409f74d018df937c2",
+     "same_now": true,
+     "file_mtime_before_receipt": true
+    },
+    {
+     "path": "examples/dec01/roles23-design/scripts/r23lib.py",
+     "sha256_at_receipt_commit": "7491edb4650d7e1d65265bb53f2aedd7698dd5f05a1674554ea4f6e42bb2137c",
+     "sha256_now": "7491edb4650d7e1d65265bb53f2aedd7698dd5f05a1674554ea4f6e42bb2137c",
+     "same_now": true,
+     "file_mtime_before_receipt": true
+    }
+   ],
+   "probe_api": {
+    "path": "work/a3h/tcx20/probe/tcxprobe.py",
+    "sha256_now": "c07a1e9446c4bb4e48c8c2ffa906a9cb5f61f253c2db7bc99412eef5c5fb2a7b",
+    "file_mtime_before_receipt": true
+   }
+  }
+ ],
+ "explore_prefix_gate_docstring_only": {
+  "command": "git diff e1fb858 141b14e -- examples/dec01/roles23-design/scripts/explore_prefix_gate.py",
+  "hunks": [
+   "@@ -32,6 +32,12 @@ Selection (design.md section 6.3, as revised after the design review):"
+  ],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "note": "The only change since the version committed with results/exploratory_prefix_gate.json (e1fb858) is a six-line note in the module docstring (round 2, commit 141b14e); no code line changed. The working tree equals HEAD (141b14e) for this file."
+ },
+ "notes": [
+  "The six exploratory receipts record their input-data hashes; only exploratory_lsf_lvq_range.json also records a code hash (the LVQ harness source, plus the lib_com objects and the harness binary). None records the sha256 of its generating Python script, r23lib.py or tcxprobe.py. This file supplies those hashes as they are now and as committed with each receipt.",
+  "same_now and file_mtime_before_receipt are evidence that the receipt was written by the listed version; they are not proof (a file can be edited and restored between a run and a commit). The round-2 checker reran explore_structure.py, explore_ltp_prior.py, explore_role_visibility.py and explore_lsf_lvq_range.py and reproduced the committed receipts exactly apart from seconds.",
+  "tcxprobe.py and the probe binary are untracked (work/ is rebuilt); only their current hashes and mtimes can be given. The binary hash is compared with the probe build record (build.json).",
+  "A registration built on this design note must record, inside each receipt, the sha256 of its generating script and of every pinned file (r23lib.py, tcxprobe.py, the probe binary, the LVQ harness source and its objects), and list protocol.md in MANIFEST.sha256."
+ ]
+}
