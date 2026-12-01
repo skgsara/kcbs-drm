@@ -12,6 +12,8 @@ decoder. Recovery varies with radio reception and the available text evidence.
 
 **November 30 mask-benchmark handoff.** The four frozen mask methods have been scored on live, prospective and sealed sets, including the one sealed TEST run. Params' high-confidence byte calls held on every set with enough calls. Its top-1 (0.29–0.55 on held-out sets) tracks the audio mode class. Whole-role mask recovery is next. [Results, sealed-data status and next steps](docs/mask-benchmark-handoff-2026-11-30.md)
 
+**December 1: the key sweep (C) is closed.** No weak or trivially keyed construction reproduces the revealed keystream bytes. That covers about 5.0 × 10^12 tuples in four cipher and generator families, and every 32-bit seed of 18 library random-number generators (5.24 × 10^13 windows as enumerated). All are null and independently reviewed, so the 27 hidden bytes per group are treated as not derivable from the counter. [Key-sweep results](examples/nov30/key-sweep/results.md) · [IQ-only roadmap](docs/iq-only-roadmap.md)
+
 Download the **23 original radio recordings** individually from the November 28 collection.
 The JSON index gives each recording’s original name, size, SHA-256 and direct download URL.
 [Sample release](https://github.com/skgsara/kcbs-drm/releases/tag/samples-2026-11-28) · [Recording index](https://github.com/skgsara/kcbs-drm/releases/download/samples-2026-11-28/samples.json)
