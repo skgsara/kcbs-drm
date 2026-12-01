@@ -1,5 +1,25 @@
 # Decoding KCBS-2 DRM from raw IQ only · roadmap and week-1 decision gates (2026-11-30)
 
+## Update, 1 December 2026 (current plan; the sections below are the November 30 plan)
+
+The plan follows the [next-steps memo](next-steps-memo-2026-12-01.md). The memo came from four independent proposals, each checked by a verifier told to refute it. Changes since November 30:
+
+| Track | Status | Next | Decision point |
+|---|---|---|---|
+| **A3.1-T · TCX20 role 1** | **v2 frozen** ([protocol](../examples/dec01/a3t-v2/protocol.md), commit `3d19258`). On syn-dev at n_gate ≥ 4: 132 of 170 roles exact j5–j8, 0 wrong. Its j9 rule is safe only while the truth's class survives the gate: in truth-removed pools, all 16 of its j9 commits were wrong | **E1 running** ([protocol](../examples/dec01/a3t-v2-e1/protocol.md), commit `39eba87`): v2's gate on text-labelled DEV role 0 at 4–7 gate frames, 2,441 instances, about 13 h | E1's verdict chooses among v2, v2.1 (no widened beam, the expected outcome) and a v3. j9 on broadcast only if the whole-role truth failure rate is low |
+| **TCX20 roles 2–3** | Not started | Design note first: measure the j0–j4 front end, then role 3 anchored to the following role 0, then role 2 | Front end: continue at ≥ 70% truth-in-set, kill below 40% |
+| **TCX20 j10** | Open. The gate never pins it, and a wrong j10 gives back about 20% of the gain | The sign bits need a new evidence type | — |
+| **A3.H · HQ roles** | Behind TCX20. Stage 2 and acceptance need redesign | After roles 2–3 | Broadcast-like music needs it: TCX20 alone leaves 33% (nov27, oracle) |
+| **A3.0** | **Dropped.** Params' confident calls cover 0.9% of role-1 j0–j4 bytes in `0x5x` groups | Replaced by a mode-aware role-1 fill (ACELP frames filled, TCX/HQ concealed) and A3.S Stage 1, the speech bit budget | Ship the fill if it beats today's mode-blind fill by ≥ 3 points on music with speech eSTOI ≥ 0.48 |
+| **B · key coverage** | 30% (session M) to 55% (session E) of live complete groups, against about 80% in archives | B0: reproduce the frozen carousel tool on DEV and test it against planted carousel edits. The session-M rebuild waits for the owner's OK | Any wrong key stops the track |
+| **E2 / E3 · held-out data** | Planned | E2: a sealed synthetic set with a broadcast-like mix. E3: a new prospective recording | E2 passes with 0 wrong in at least 300 commits; exactly 1 wrong means v2 is not adopted |
+| **C · key sweep** | 17 of 18 seed generators null (the seed-scan session's branch) | Finish, review, close | A hit overrides this plan |
+
+**What the 25% line means for this plan.**
+- **Music:** no realistic near-term path reaches A1's 25% line on broadcast-like content. It needs TCX20 and HQ recovered on nearly all hidden roles. End to end, it also needs text-key coverage of at least about 0.75, against 0.30–0.55 measured live.
+- **Speech is closer.** Exact early bytes recover most intelligibility.
+- **Reporting rule:** keep the 25% line as the criterion within keyed streams, and report coverage-weighted figures beside it.
+
 **Raw IQ already gives the service, the text and exact audio for role 0. The blocker is the 27 keystream bytes per 1.2 s group that the text never reveals.**
 
 The first week's three registered studies answer the questions the roadmap hinged on:
