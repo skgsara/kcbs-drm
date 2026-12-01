@@ -7,7 +7,9 @@
 
 The next work is in the [revised roadmap](iq-only-roadmap.md): A3.0 (confidence-gated partial decode) and B (text-key coverage). One background job is unfinished: the key sweep's seed scan.
 
-**Start here next session.** The current plan for TCX20 and HQ recovery is the [handoff review's next steps](handoff-review-2026-11-30.md#next-steps); its first two items are still open. Item 1, the questions for the group member, is prepared but not sent. Item 2, A3.1-T version 2, is the top priority: freeze it with a recorded protocol hash, then extend it to roles 2–3. A3.0 and B are unchanged and can run alongside.
+**Superseded on December 1.** Start from the [December 1 handoff](handoff-2026-12-01.md#start-here-next-session) instead. That session froze A3.1-T version 2 and E1, and left E1 to be resumed. The questions for the group member are still not sent. The paragraph below is kept as written on November 30.
+
+**Start here next session (November 30).** The current plan for TCX20 and HQ recovery is the [handoff review's next steps](handoff-review-2026-11-30.md#next-steps); its first two items are still open. Item 1, the questions for the group member, is prepared but not sent. Item 2, A3.1-T version 2, is the top priority: freeze it with a recorded protocol hash, then extend it to roles 2–3. A3.0 and B are unchanged and can run alongside.
 
 *Added later on November 30.* A group member's handoff claims a full blind key for one HQ music group. Our [review](handoff-review-2026-11-30.md) supports it, as locally unique, with evidence it did not use (all but 3 fine-gain bits), and adds A3.H, registered HQ whole-role recovery, to the plan. Four development studies that evening ([results](handoff-review-2026-11-30.md#results-of-plan-steps-24), receipts in [examples/nov30/a3h](../examples/nov30/a3h/README.md)) found three things:
 - on synthetic music, TCX20 role-1 j5–j8 are identifiable from continuity on prefix-determined lines;
