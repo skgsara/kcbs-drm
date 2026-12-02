@@ -250,7 +250,7 @@ def combine_profiles(iq, out, dream, primary, initial_stat, additional_profiles=
 
 def receive(source, out, dream, decoder, *, diversity=False, sample_rate=None, offset_hz=0.0,
             additional_profiles=(), reacquire=False, estimate_speech=False, glottal_onsets=False, waveform_speech=False,
-            estimate_music=False, refine_music=False):
+            estimate_music=False, refine_music=False, music_repeat_rate=False):
     source = source.resolve(strict=True)
     out = out.resolve()
     dream = offline_dream(dream)
@@ -354,9 +354,11 @@ def receive(source, out, dream, decoder, *, diversity=False, sample_rate=None, o
             estimators.append(("speech", options))
         if estimate_music or refine_music:
             estimators.append(("music", ["--refine-music"] if refine_music else []))
+        if music_repeat_rate:
+            estimators.append(("repeat_rate", []))
         for kind, options in estimators:
             key = "estimated_" + kind
-            folder = out / ("estimated-" + kind)
+            folder = out / ("estimated-" + kind.replace("_", "-"))
             projection = report.get("diversity", {}).get("direct_slots") or report.get("direct_slots")
             if not is_kcbs or not projection:
                 report[key] = dict(status="no_kcbs_projection", estimated_samples=0, files=[])
@@ -373,6 +375,12 @@ def receive(source, out, dream, decoder, *, diversity=False, sample_rate=None, o
                 report[key]["glottal_onset_slots"] = estimates["glottal_onset_slots"]
             if kind == "speech" and waveform_speech:
                 report[key]["waveform_profile_sha256"] = estimates["waveform_profile_sha256"]
+            if kind == "repeat_rate":
+                report[key].update(model_sha256=estimates["model_sha256"],
+                                   track_file=f"{folder.name}/{estimates['track_file']}",
+                                   track_sha256=estimates["track_sha256"],
+                                   received_words=estimates["received_words"],
+                                   tcx_supported_words=estimates["tcx_supported_words"])
             if kind == "music":
                 report[key]["model_sha256"] = estimates["model_sha256"]
                 if refine_music:
@@ -411,13 +419,15 @@ def main():
                         help="render a music-trained spectral estimate from directly received A00002 fields")
     parser.add_argument("--refine-music", action="store_true",
                         help="render the experimental seven-donor coarse-spectrum music estimate")
+    parser.add_argument("--music-repeat-rate", action="store_true",
+                        help="write a repeat-rate tone and per-word frequencies from received KCBS music fields")
     args = parser.parse_args()
     try:
         report = receive(args.iq, args.out, args.dream, args.decoder, diversity=args.diversity,
                          sample_rate=args.sample_rate, offset_hz=args.offset_hz, reacquire=args.reacquire,
                          estimate_speech=args.estimate_speech, glottal_onsets=args.glottal_onsets,
                          waveform_speech=args.waveform_speech, estimate_music=args.estimate_music,
-                         refine_music=args.refine_music)
+                         refine_music=args.refine_music, music_repeat_rate=args.music_repeat_rate)
     except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
         parser.exit(1, f"{parser.prog}: {error}\n")
     print(json.dumps(report, ensure_ascii=False, indent=2))

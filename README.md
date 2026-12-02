@@ -26,6 +26,8 @@ A research speech equalizer reproduced all 9,497,600 signed samples of its five-
 
 Add `--refine-music` to that same command to write the experimental seven-donor music estimate to `work/listen/estimated-music/estimate-001.wav`. On the November 27 test passage it reduced spectral distance from 10.041 to 9.624 dB. The 25% erasure reference is 3.516 dB. Either estimate can be generated separately. [Music receiver and measured quality](examples/receiver-control/estimated-music/refinement/README.md) · [Whole-broadcast coverage](examples/receiver-control/long-broadcast/README.md)
 
+Add `--music-repeat-rate` to hear the estimated musical repetition as a tone in `estimated-repeat-rate/estimate-001.wav`. In a 12-second November 27 passage, a search of 18 tracks located *My Happy Country* within 0.014 seconds of the independently known position using this tone. Combining it with the broadband rhythm also located a second, nonoverlapping excerpt from the same performance. The original 3205 and 6140 kHz IQ recordings independently yielded the same samples for the registered tone. [Listen to the 12-second estimate](examples/dec01/direct-acoustics/music-pitch/period-trajectory/3205-repeat-rate.wav) · [Playback command](examples/receiver-control/estimated-music/repeat-rate/README.md) · [Both recording searches](examples/dec01/direct-acoustics/music-pitch/period-trajectory/album-acoustics/README.md)
+
 The repository includes a 180-second 6140 kHz recording from Edogawa. This command reproduced both listening files from that IQ alone, with 128.76 seconds of received estimates and 48.04 seconds of silence inside each file. [Recording, outputs and verification](examples/receiver-control/long-broadcast/bundled-example.json)
 
 ```sh

@@ -99,7 +99,7 @@ class DiversityTests(unittest.TestCase):
             with self.subTest(services=fac):
                 self.assertFalse(receiver.kcbs_identity(fac))
 
-    def receive(self, services, diversity=True, extra_rows=b"", dumps=None):
+    def receive(self, services, diversity=True, extra_rows=b"", dumps=None, **options):
         with TemporaryDirectory() as temp:
             root = Path(temp)
             source = root / "iq.wav"
@@ -130,7 +130,7 @@ class DiversityTests(unittest.TestCase):
             with patch.object(receiver.subprocess, "run", side_effect=demodulate), \
                  patch.object(receiver, "inspect_file", side_effect=signals), \
                  patch.object(receiver, "salvage", wraps=receiver.salvage) as salvage:
-                report = receiver.receive(source, root / "run", dream, root / "evs", diversity=diversity)
+                report = receiver.receive(source, root / "run", dream, root / "evs", diversity=diversity, **options)
             group_sizes = [len(call.args[0]) for call in salvage.call_args_list]
             return report, passes, group_sizes
 
@@ -145,6 +145,15 @@ class DiversityTests(unittest.TestCase):
                 self.assertNotIn("direct_slots", report)
                 self.assertNotIn("direct_acoustics", report)
                 self.assertEqual(report["unique_complete_counters"], 1)
+
+    def test_music_repeat_rate_requires_identified_kcbs_and_a_projection(self):
+        for services, dumps in (([CLEAR], None), ([KCBS], [b""]), ([], [b""])):
+            with self.subTest(services=services):
+                report, passes, _ = self.receive([services], diversity=False, dumps=dumps, music_repeat_rate=True)
+                self.assertEqual(passes, ["wiener"])
+                self.assertEqual(report["estimated_repeat_rate"],
+                                 {"status": "no_kcbs_projection", "estimated_samples": 0, "files": []})
+                self.assertNotIn("estimated_music", report)
 
     def test_extra_pass_with_conflicting_identity_cannot_join_primary(self):
         report, _, assemblies = self.receive([[KCBS], [KCBS], [CLEAR]])
