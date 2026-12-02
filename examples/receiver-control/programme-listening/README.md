@@ -1,6 +1,6 @@
 # Listen to one KCBS IQ recording
 
-Run one command to produce two time-aligned listening files. Use `speech-001.wav` for the contextual Korean speech estimate and `music-001.wav` for the bass-enhanced music estimate trained with 119 sources. Both use the same received KCBS words. Choose the track to suit the passage. The receiver also retains its service report, directly observed data, Korean text when available and any verified clear-service audio.
+Run one command to produce two time-aligned listening files. Use `speech-001.wav` for the pitch-synchronous Korean speech estimate and `music-001.wav` for the bass-enhanced music estimate with its 10 ms spectral correction. Both use the same received KCBS words. Choose the track to suit the passage. The receiver also retains its service report, directly observed data, Korean text when available and any verified clear-service audio.
 
 ## Setup
 
@@ -12,6 +12,8 @@ python -m pip install onnx==1.18.0 onnxruntime==1.23.2 protobuf==5.29.5
 python examples/dec01/direct-acoustics/contextual-speech/waveform-objective/headroom/prepare_model.py \
   --output models/kcbs-korean-acoustic-layer9.onnx
 ```
+
+The default profile uses the observed VOICED and unambiguous GENERIC pitch to synthesize the low band of the contextual waveform. On the two independently timed November 28 intervals it scored 0.303 and 0.258 eSTOI. Use `--contextual-speech` to reproduce the preceding 0.270/0.215 profile and historical comparisons below. [Signed audio and independent replay](../../dec01/direct-acoustics/voiced-pitch/broadcast-prosody/README.md)
 
 The installed graph is 164,902,521 bytes. The listening command verifies it before starting Dream and reads it locally. Supply `--graph PATH` for a different install location. For playback with only the bundled models and ordinary Python requirements, add `--released-speech`. That profile delivers the receiver's waveform-trained speech estimate and the same bass-enhanced music track.
 
@@ -34,6 +36,8 @@ python scripts/listen_kcbs_iq.py 6140-12k.cf32 work/listen-native --sample-rate 
 ```
 
 Both listening files contain mono signed 16-bit PCM at 32 kHz. Each received 20 ms word spans 640 samples. Unreceived intervals within a file contain digital silence. Longer gaps and file splits produce numbered files. In `report.json`, each WAV has a SHA-256 digest, a starting native tick and slot, and `received_ranges` containing offsets and lengths in words. The absolute word coordinate is 20 × tick + slot. A silent input produces empty listening lists. Other identified services retain their ordinary transport, including any verified clear WAVs under `radio/audio/`.
+
+The music correction is bundled with the receiver. It brought the main November 27 error to 8.928 dB. Add `--prior-music` to reproduce the earlier bass-enhanced profile. The historical tables below cover the earlier profiles. The two updated original-IQ auditions use the same word coordinates and lossless excerpt lengths. [Hear original 3205 kHz music](original-auditions/current/3205-music.flac) · [Hear original 6140 kHz speech](original-auditions/current/6140-speech.flac) · [Whole-file checks](original-auditions/current/replays.json) · [New music scores](../../dec01/direct-acoustics/music-donor-spectrum/artist-diversity/half-hop/README.md)
 
 ## Coverage and quality
 

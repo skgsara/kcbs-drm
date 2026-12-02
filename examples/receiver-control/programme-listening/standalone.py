@@ -64,7 +64,7 @@ def verify(stage, iq, dream, graph):
     probe = "import os\ntry: open(os.path.join(os.environ['KCBS_EXCLUDED_CHECKOUT'], 'README.md'))\n" \
             "except PermissionError: pass\nelse: raise RuntimeError('checkout read guard inactive')"
     subprocess.run([sys.executable, "-B", "-c", probe], env=env, cwd=stage, check=True)
-    run = subprocess.run([sys.executable, "-B", "scripts/listen_kcbs_iq.py", "input.wav", "output",
+    run = subprocess.run([sys.executable, "-B", "scripts/listen_kcbs_iq.py", "input.wav", "output", "--contextual-speech", "--prior-music",
                           "--dream", str(stage / "build/dream-src/dream")], env=env, cwd=stage,
                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     if run.returncode:

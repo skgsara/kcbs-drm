@@ -16,7 +16,7 @@ def job(item):
     out=parent/name
     env=dict(os.environ,OMP_NUM_THREADS="1",OPENBLAS_NUM_THREADS="1",PYTHONDONTWRITEBYTECODE="1",
              PYTHONPATH=os.pathsep.join(map(str,(BASE/"vocoder-tools",BASE/"contextual-speech/tools"))))
-    args=[sys.executable,"-B",str(ROOT/"scripts/listen_kcbs_iq.py"),source,str(out),flag,
+    args=[sys.executable,"-B",str(ROOT/"scripts/listen_kcbs_iq.py"),source,str(out),flag,"--contextual-speech","--prior-music",
           "--dream",str(ROOT/"work/dream-clear-control/dream")]
     with (parent/(name+".log")).open("x") as f:
         subprocess.run(args,env=env,stdout=f,stderr=subprocess.STDOUT,check=True)

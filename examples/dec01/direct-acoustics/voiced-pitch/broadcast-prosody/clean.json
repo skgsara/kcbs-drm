@@ -1,0 +1,43 @@
+{
+  "receiver_files": 114,
+  "dream_sha256": "3f24768b2a3075ad8cd4be6ada18dadaf695f69ffbb90b6fd38a175459471a82",
+  "staged_dream_libraries_sha256": {
+    "libspeexdsp.so.1": "1807fc27993c37d92c7e802baf1829f812f80ed4a4ef635411958012cdfffd56",
+    "libfftw3.so.3": "cd2c5964adadc66703a8c88cd308bf4bf75fc674e6490559482fdbfa182dc6cb",
+    "libpcap.so.0.8": "221fe09f13b357ef354caf2209c886f1c1f8161c5b26ff8ab73afa47dd922f28",
+    "libfdk-aac.so.2": "55442f713dddef67ee27c8e3c3f6f76f5e8fd34d6cb4c1c72770a4e41fb32458",
+    "libsndfile.so.1": "643e4862f5847d6e5ecb442222d93735a6d4190283df26d4b63d104141a9a056"
+  },
+  "runtime_manifest_sha256": "9a7bf31331a132513066cc517ba5576338171308c78c1b0f39414ceaff5a6967",
+  "iq": "0972ce82793b2559d6c21299f555b4db0776f7b8e349da3e6dabf1426537a7a0",
+  "only_signal": [
+    "input.cf32"
+  ],
+  "files": {
+    "listening/speech-001.wav": "9928f7ddeb824bd30dcadb365d08e86fbc81e35e4b6e748b8ca570e88788467a",
+    "listening/music-001.wav": "080102a40f8ea4d236ac04066d12a3fe923926599c1ed86aba05db7c9506c853",
+    "speech-pitch-001.wav": "876d6cf160fcc1186bbd69d408f1f6d884bec9b52f44141d3650121138ca80f4",
+    "speech-pitch-001.npz": "da8da449756e8271fb63dbf23fdcf9f82366b9673dff2cccffac7d7790913111"
+  },
+  "native_projection": "a137bf937225c6ccb82d09fa8f7afd2426a6f0cb779ac54a14726b861e30e22e",
+  "received_pairs": 3600000,
+  "estimated_words": 14840,
+  "harmonic_words": 3150,
+  "tone_words": 5357,
+  "whole_file_gain": 0.6086017123462548,
+  "verified_complete_evs_words": 0,
+  "fixed_graph": "b77283eca0d6c0239bcc66bc121b75fb19c7717ed16cc636fbcca18935ee3a63",
+  "wrappers": {
+    "receive.py": "f955a0fcba736565502ec67e8ded5a3d74e3ce8ebeee6b29d71ee4d848f0cbc2",
+    "pitch_audio.py": "029efdc73f7e7d727b13bcd2c7b09d2d907240a84c7a77c2eb220aad4a211979"
+  },
+  "entrypoints": [
+    "receive.py",
+    "listen_kcbs_iq.py",
+    "receive_drm_iq.py",
+    "demod_iq_window.py",
+    "estimate_kcbs_speech.py"
+  ],
+  "checkout_open_guard": true,
+  "verifier": "8331fde99d4debdbfe4705780e30f05343c5f014e65089379971e506dcff41b8"
+}

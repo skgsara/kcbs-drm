@@ -1,0 +1,12 @@
+# Which parts of the received speech need more accurate spectral levels?
+
+The signed IQ speech carrier has enough structure to reach the 0.60 eSTOI criterion on the main broadcast intervals **when given 15 time-aligned band levels from the upper AM sideband**. This offline diagnostic deliberately uses a second recording. Production speech continues to score 0.303 and 0.258 against the project’s usual reference.
+
+The test altered only the receiver waveform’s spectral magnitude from 100 to 3,400 Hz, preserving its complex phase. It scored against the independently demodulated lower sideband of the same AM recording. That choice gives slightly different baseline values than the project’s ordinary AM demodulator.
+
+| November 28 DRM time | IQ baseline | Guide only on pitched words | Guide on remaining words | All words guided | Guide shifted five seconds |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 57–76 s | .308 | .407 | .479 | **.656** | .184 |
+| 95–114 s | .260 | .346 | .429 | **.601** | .165 |
+
+Applying the correct levels across all words produced 0.633–0.692 on the four additional intervals. Restricting the levels to either class alone fell below 0.60. The receipt includes all headroom factors, PCM peaks and zero rail counts. The larger gain on words outside the current harmonic treatment motivates estimating their low-frequency spectral levels from the same IQ. No reference-guided WAV enters a listener or the listening examples. [Registration](protocol.md) · [Six-interval results](results.json) · [Diagnostic code](diagnose.py)

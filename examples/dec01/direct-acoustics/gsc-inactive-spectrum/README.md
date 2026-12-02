@@ -38,3 +38,5 @@ An isolated 67-file receiver replay consumed all 3,600,000 complex samples and r
 The next vector provides a separate frequency constraint at 2.4–2.8 kHz. On November 28, that field certifies 10,327 empty pulse positions and its estimated band shape predicts AM energy in both passages. [Second-band archive and measurements](next-band/README.md)
 
 Lower bands also carry the leading orientation and part of their vector rank. A test on a distinct 202-word passage measured signed AM cosine of +0.0015 using both fields and +0.0003 using the orientation alone. [Lower-band fields and held control](backward-residues/README.md)
+
+Combining the deeper forward range prefix and trailer recovers an exact signed component of the 2.0–2.4 kHz unit excitation in 2,296 November 28 words. All 27,849 checked stock subvectors agreed. The signed AM comparison changed direction between the primary passages. [Forward-prefix fields, audio and reproducible IQ receiver](range-prefix/README.md)

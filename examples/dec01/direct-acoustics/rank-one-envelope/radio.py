@@ -18,7 +18,7 @@ from estimate_kcbs_speech import observed
 def run(iq,out,dream,sample_rate):
     out.mkdir(parents=True,exist_ok=False)
     playback=out/'reception'
-    args=[sys.executable,'-B',str(h.ROOT/'scripts/listen_kcbs_iq.py'),str(iq),str(playback),'--dream',str(dream)]
+    args=[sys.executable,'-B',str(h.ROOT/'scripts/listen_kcbs_iq.py'),str(iq),str(playback),'--contextual-speech','--dream',str(dream)]
     if sample_rate:
         args+=['--sample-rate',str(sample_rate)]
     with (out/'receive.log').open('wb') as log:

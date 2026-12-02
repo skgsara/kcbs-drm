@@ -1,0 +1,3 @@
+# Compare the prior synthesis using the same recognizers
+
+Before reading either new receiver-hypothesis file, run the same two Korean recognizers independently on the original contextual receiver waveform from the 79-second study, split and normalized identically. Seal this baseline before reading the references in the new study. Apply the same simple and multi-recognizer time checks on each panel. Report whether a verified word from either pitch treatment already satisfies the same matched-time condition on the earlier waveform. This comparator addresses treatment attribution in recordings previously tested with Whisper.

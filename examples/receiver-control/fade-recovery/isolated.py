@@ -37,7 +37,7 @@ def check(stage,iq,dream,reference):
     env.update(PYTHONPATH=str(site),KCBS_EXCLUDED_CHECKOUT=str(packaging.ROOT),KCBS_ENTRYPOINTS=str(trace),HOME=str(stage))
     probe="import os\ntry: open(os.path.join(os.environ['KCBS_EXCLUDED_CHECKOUT'],'README.md'))\nexcept PermissionError: pass\nelse: raise RuntimeError('missing source guard')"
     subprocess.run([sys.executable,"-B","-c",probe],env=env,cwd=stage,check=True)
-    args=["scripts/listen_kcbs_iq.py","input.wav","output","--recover-fades","--dream","build/dream-src/dream"]
+    args=["scripts/listen_kcbs_iq.py","input.wav","output","--contextual-speech","--prior-music","--recover-fades","--dream","build/dream-src/dream"]
     proc=subprocess.run([sys.executable,"-B",*args],env=env,cwd=stage,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
     if proc.returncode:
         raise RuntimeError(proc.stdout[-3000:])

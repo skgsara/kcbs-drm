@@ -19,7 +19,7 @@ def run(iq,out,dream,rate):
         raise ValueError('Mismatched frozen gain model')
     out.mkdir(parents=True,exist_ok=False)
     reception=out/'received'
-    args=[sys.executable,'-B',h.ROOT/'scripts/listen_kcbs_iq.py',iq,reception,'--dream',dream]
+    args=[sys.executable,'-B',h.ROOT/'scripts/listen_kcbs_iq.py',iq,reception,'--contextual-speech','--dream',dream]
     if rate:
         args+=['--sample-rate',str(rate)]
     with (out/'receive.log').open('wb') as log:

@@ -1,0 +1,582 @@
+{
+  "measurement_sha256": "dab4dc3cae8b0f314c000a9f633be4ed6a9ff9c1e9b3b4330b50cb65a6b9d450",
+  "code_sha256": "4364d80a5d365759cc34eb557bd3e4bd2c943198a3e225e479e7879e12d19a96",
+  "panels": {
+    "historical-3205": {
+      "calibration_sha256": "20d0c21c77fba84551dc3254e4db7aebb4d6f1d960a410a087329671d900c795",
+      "rates": [
+        0,
+        2,
+        5,
+        10,
+        25,
+        50,
+        75
+      ],
+      "calibration_db": [
+        0.0,
+        0.40806806087493896,
+        0.9298369487126669,
+        1.641404350598653,
+        3.5159643491109214,
+        6.188580513000488,
+        10.488009452819824
+      ],
+      "threshold_25_db": 3.5159643491109214,
+      "arms": {
+        "baseline": {
+          "distance_db": 9.101323127746582,
+          "equivalent_percent": 66.93679937217713,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "corrected": {
+          "distance_db": 8.92786979675293,
+          "equivalent_percent": 65.9282158287488,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "renderer": {
+          "distance_db": 9.115646362304688,
+          "equivalent_percent": 67.02008505243022,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "shuffle": {
+          "distance_db": 9.034027099609375,
+          "equivalent_percent": 66.54549142710366,
+          "within_curve": true,
+          "reaches_25_percent": false
+        }
+      }
+    },
+    "cd-primary": {
+      "calibration_sha256": "785427ddca549221cb5a0314080dc3997f75e8515e4c53921d584dce4fbae356",
+      "rates": [
+        0,
+        5,
+        10,
+        25,
+        50,
+        75,
+        90
+      ],
+      "calibration_db": [
+        0.0,
+        0.9395219683647156,
+        1.7357526868581772,
+        3.7133826911449432,
+        6.316983282566071,
+        9.903878808021545,
+        19.788443088531494
+      ],
+      "threshold_25_db": 3.7133826911449432,
+      "arms": {
+        "baseline": {
+          "distance_db": 10.77563190460205,
+          "equivalent_percent": 76.32290064363191,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "corrected": {
+          "distance_db": 10.552340507507324,
+          "equivalent_percent": 75.98405202457593,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "renderer": {
+          "distance_db": 11.114598274230957,
+          "equivalent_percent": 76.83728806629848,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "shuffle": {
+          "distance_db": 10.665706634521484,
+          "equivalent_percent": 76.15608711453586,
+          "within_curve": true,
+          "reaches_25_percent": false
+        }
+      }
+    },
+    "cd-second": {
+      "calibration_sha256": "38b1e48f27ef3d76f5969f8150858db5074088f705ca524bbb78b890edd84920",
+      "rates": [
+        0,
+        5,
+        10,
+        25,
+        50,
+        75,
+        90
+      ],
+      "calibration_db": [
+        0.0,
+        1.383370041847229,
+        2.2643812000751495,
+        4.410189241170883,
+        7.152432203292847,
+        10.720517039299011,
+        17.776119709014893
+      ],
+      "threshold_25_db": 4.410189241170883,
+      "arms": {
+        "baseline": {
+          "distance_db": 16.726985931396484,
+          "equivalent_percent": 87.76957300446882,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "corrected": {
+          "distance_db": 16.61378288269043,
+          "equivalent_percent": 87.52890671271757,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "renderer": {
+          "distance_db": 17.09285545349121,
+          "equivalent_percent": 88.54740065269748,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "shuffle": {
+          "distance_db": 16.692058563232422,
+          "equivalent_percent": 87.69531846563125,
+          "within_curve": true,
+          "reaches_25_percent": false
+        }
+      }
+    },
+    "duet-640": {
+      "calibration_sha256": "7b6a36e193b24d4ea5604d2c80422b63e23d3f8cd587042f940397e2193c44fd",
+      "rates": [
+        0,
+        5,
+        10,
+        25,
+        50,
+        75,
+        90
+      ],
+      "calibration_db": [
+        0.0,
+        0.9521189704537392,
+        1.641213521361351,
+        3.7517766058444977,
+        6.660182356834412,
+        10.09394097328186,
+        23.200957894325256
+      ],
+      "threshold_25_db": 3.7517766058444977,
+      "arms": {
+        "baseline": {
+          "distance_db": 10.538178443908691,
+          "equivalent_percent": 75.50839654053578,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "corrected": {
+          "distance_db": 10.36892318725586,
+          "equivalent_percent": 75.31469656554633,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "renderer": {
+          "distance_db": 10.931371688842773,
+          "equivalent_percent": 75.95837678467068,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "shuffle": {
+          "distance_db": 10.502437591552734,
+          "equivalent_percent": 75.46749380968795,
+          "within_curve": true,
+          "reaches_25_percent": false
+        }
+      }
+    },
+    "duet": {
+      "calibration_sha256": "7b6a36e193b24d4ea5604d2c80422b63e23d3f8cd587042f940397e2193c44fd",
+      "rates": [
+        0,
+        5,
+        10,
+        25,
+        50,
+        75,
+        90
+      ],
+      "calibration_db": [
+        0.0,
+        0.9560834839940071,
+        1.6445964872837067,
+        3.757253646850586,
+        6.663492262363434,
+        10.094913840293884,
+        23.129292488098145
+      ],
+      "threshold_25_db": 3.757253646850586,
+      "arms": {
+        "baseline": {
+          "distance_db": 10.500757217407227,
+          "equivalent_percent": 75.46704571205055,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "corrected": {
+          "distance_db": 10.32444953918457,
+          "equivalent_percent": 75.26415033477183,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "renderer": {
+          "distance_db": 10.89776611328125,
+          "equivalent_percent": 75.92392467797758,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "shuffle": {
+          "distance_db": 10.456798553466797,
+          "equivalent_percent": 75.41645795662903,
+          "within_curve": true,
+          "reaches_25_percent": false
+        }
+      }
+    },
+    "duet+640": {
+      "calibration_sha256": "7b6a36e193b24d4ea5604d2c80422b63e23d3f8cd587042f940397e2193c44fd",
+      "rates": [
+        0,
+        5,
+        10,
+        25,
+        50,
+        75,
+        90
+      ],
+      "calibration_db": [
+        0.0,
+        0.9555629715323448,
+        1.648406133055687,
+        3.7573544681072235,
+        6.660404860973358,
+        10.094486355781555,
+        23.077108025550842
+      ],
+      "threshold_25_db": 3.7573544681072235,
+      "arms": {
+        "baseline": {
+          "distance_db": 10.583954811096191,
+          "equivalent_percent": 75.56552728843788,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "corrected": {
+          "distance_db": 10.411767959594727,
+          "equivalent_percent": 75.3665842060452,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "renderer": {
+          "distance_db": 10.97684383392334,
+          "equivalent_percent": 76.01946760128935,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "shuffle": {
+          "distance_db": 10.52902603149414,
+          "equivalent_percent": 75.50206308875707,
+          "within_curve": true,
+          "reaches_25_percent": false
+        }
+      }
+    },
+    "solo-primary-all": {
+      "calibration_sha256": "90bc97a9511210b55e3a56f891fc14adde74f32b6fe9187740eeebce2b81ae6e",
+      "rates": [
+        0,
+        5,
+        10,
+        25,
+        50,
+        75,
+        90
+      ],
+      "calibration_db": [
+        0.0,
+        1.0659545212984085,
+        1.87464939057827,
+        3.9529341757297516,
+        6.766029894351959,
+        10.485132455825806,
+        19.23855233192444
+      ],
+      "threshold_25_db": 3.9529341757297516,
+      "arms": {
+        "baseline": {
+          "distance_db": 17.024385452270508,
+          "equivalent_percent": 86.20576829800015,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "corrected": {
+          "distance_db": 16.80232810974121,
+          "equivalent_percent": 85.82524729191493,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "renderer": {
+          "distance_db": 17.411396026611328,
+          "equivalent_percent": 86.86895579469083,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "shuffle": {
+          "distance_db": 16.933975219726562,
+          "equivalent_percent": 86.05083988060959,
+          "within_curve": true,
+          "reaches_25_percent": false
+        }
+      }
+    },
+    "solo-primary-received": {
+      "calibration_sha256": "90bc97a9511210b55e3a56f891fc14adde74f32b6fe9187740eeebce2b81ae6e",
+      "rates": [
+        0,
+        5,
+        10,
+        25,
+        50,
+        75,
+        90
+      ],
+      "calibration_db": [
+        0.0,
+        1.0707302764058113,
+        1.8832357376813889,
+        3.943871796131134,
+        6.7599252462387085,
+        10.430638313293457,
+        19.216299533843994
+      ],
+      "threshold_25_db": 3.943871796131134,
+      "arms": {
+        "baseline": {
+          "distance_db": 12.459239959716797,
+          "equivalent_percent": 78.46348714484614,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "corrected": {
+          "distance_db": 12.217584609985352,
+          "equivalent_percent": 78.05090234844029,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "renderer": {
+          "distance_db": 12.880403518676758,
+          "equivalent_percent": 79.18255122275781,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "shuffle": {
+          "distance_db": 12.360849380493164,
+          "equivalent_percent": 78.29550221448002,
+          "within_curve": true,
+          "reaches_25_percent": false
+        }
+      }
+    },
+    "solo-first-half-all": {
+      "calibration_sha256": "90bc97a9511210b55e3a56f891fc14adde74f32b6fe9187740eeebce2b81ae6e",
+      "rates": [
+        0,
+        5,
+        10,
+        25,
+        50,
+        75,
+        90
+      ],
+      "calibration_db": [
+        0.0,
+        1.019185945391655,
+        1.8138009309768677,
+        3.931041330099106,
+        6.7710694670677185,
+        10.529508113861084,
+        18.98067307472229
+      ],
+      "threshold_25_db": 3.931041330099106,
+      "arms": {
+        "baseline": {
+          "distance_db": 18.623111724853516,
+          "equivalent_percent": 89.36536320461492,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "corrected": {
+          "distance_db": 18.421140670776367,
+          "equivalent_percent": 89.00688412803936,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "renderer": {
+          "distance_db": 19.005537033081055,
+          "equivalent_percent": null,
+          "within_curve": false,
+          "reaches_25_percent": false
+        },
+        "shuffle": {
+          "distance_db": 18.556779861450195,
+          "equivalent_percent": 89.24763056590089,
+          "within_curve": true,
+          "reaches_25_percent": false
+        }
+      }
+    },
+    "solo-first-half-received": {
+      "calibration_sha256": "90bc97a9511210b55e3a56f891fc14adde74f32b6fe9187740eeebce2b81ae6e",
+      "rates": [
+        0,
+        5,
+        10,
+        25,
+        50,
+        75,
+        90
+      ],
+      "calibration_db": [
+        0.0,
+        1.0154029056429863,
+        1.8127820640802383,
+        3.905204117298126,
+        6.761053025722504,
+        10.475711584091187,
+        18.96536660194397
+      ],
+      "threshold_25_db": 3.905204117298126,
+      "arms": {
+        "baseline": {
+          "distance_db": 12.609885215759277,
+          "equivalent_percent": 78.77077801249904,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "corrected": {
+          "distance_db": 12.382628440856934,
+          "equivalent_percent": 78.36924796017456,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "renderer": {
+          "distance_db": 13.040194511413574,
+          "equivalent_percent": 79.53107267950742,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "shuffle": {
+          "distance_db": 12.535248756408691,
+          "equivalent_percent": 78.63890611806934,
+          "within_curve": true,
+          "reaches_25_percent": false
+        }
+      }
+    },
+    "solo-second-half-all": {
+      "calibration_sha256": "90bc97a9511210b55e3a56f891fc14adde74f32b6fe9187740eeebce2b81ae6e",
+      "rates": [
+        0,
+        5,
+        10,
+        25,
+        50,
+        75,
+        90
+      ],
+      "calibration_db": [
+        0.0,
+        1.112723097205162,
+        1.9354979246854782,
+        3.9748269617557526,
+        6.760990262031555,
+        10.440756678581238,
+        19.49643111228943
+      ],
+      "threshold_25_db": 3.9748269617557526,
+      "arms": {
+        "baseline": {
+          "distance_db": 15.42566204071045,
+          "equivalent_percent": 83.25709680480632,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "corrected": {
+          "distance_db": 15.183514595031738,
+          "equivalent_percent": 82.85599893939937,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "renderer": {
+          "distance_db": 15.817255973815918,
+          "equivalent_percent": 83.90574081686547,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "shuffle": {
+          "distance_db": 15.31117057800293,
+          "equivalent_percent": 83.06745085925198,
+          "within_curve": true,
+          "reaches_25_percent": false
+        }
+      }
+    },
+    "solo-second-half-received": {
+      "calibration_sha256": "90bc97a9511210b55e3a56f891fc14adde74f32b6fe9187740eeebce2b81ae6e",
+      "rates": [
+        0,
+        5,
+        10,
+        25,
+        50,
+        75,
+        90
+      ],
+      "calibration_db": [
+        0.0,
+        1.122538723051548,
+        1.9492083489894867,
+        3.980080246925354,
+        6.758869290351868,
+        10.388432264328003,
+        19.451273441314697
+      ],
+      "threshold_25_db": 3.980080246925354,
+      "arms": {
+        "baseline": {
+          "distance_db": 12.31817626953125,
+          "equivalent_percent": 78.19393880051123,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "corrected": {
+          "distance_db": 12.06303882598877,
+          "equivalent_percent": 77.77165823987917,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "renderer": {
+          "distance_db": 12.73077392578125,
+          "equivalent_percent": 78.87683335012176,
+          "within_curve": true,
+          "reaches_25_percent": false
+        },
+        "shuffle": {
+          "distance_db": 12.19754409790039,
+          "equivalent_percent": 77.99427927441718,
+          "within_curve": true,
+          "reaches_25_percent": false
+        }
+      }
+    }
+  }
+}

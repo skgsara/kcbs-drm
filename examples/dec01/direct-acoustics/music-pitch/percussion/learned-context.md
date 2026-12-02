@@ -1,0 +1,3 @@
+# Native context for stacked spectral features
+
+The learned detector stacks offsets up to three words away. Its longest dependency also includes the four-hop time median, one-hop difference, Hann window and resampler support. Before evaluating any programme strength, require an unbroken ten-word native margin on each side for the learned detector. Keep the seven-word margin for the original unstacked cue. A learned click must fall at an eligible word centre, and every listening gap remains silent. The original learning registration's studio exclusion of seven edge words is retained because studio tracks contain no missing native packets.

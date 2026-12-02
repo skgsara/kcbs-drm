@@ -1,0 +1,841 @@
+{
+  "protocol": "e00022b7233b7fe9837b0a8654f24886533d598d6898ce74f8bbdd88e7f933ac",
+  "code": "ea5a4de96183f65a18a5f5246efc3f90a94c7da3bd499617082a30ac728aec14",
+  "hypotheses": {
+    "voiced": "df8d7afe23c17e1a82d42d454de7bb1978d743b29ab64090dffae178de3a2f76",
+    "selected": "551150486602d7f57176f12f2ff2917dbc4205ff04f2ed9c6e1fea18c46cf410"
+  },
+  "am_hypotheses": "1754a54f0f390240c6d33e1988d10ffea19c23b497a08e706a2532f8676a161c",
+  "total_seconds": 79,
+  "new_seconds": 35,
+  "earlier_seconds": 44,
+  "stock_controls": {
+    "kss": {
+      "utterances": {
+        "0": {
+          "reference_words": 5,
+          "shared_with_text": 0,
+          "contains_known_stock_word": {
+            "ctc": false,
+            "vosk": false
+          }
+        },
+        "1": {
+          "reference_words": 7,
+          "shared_with_text": 1,
+          "contains_known_stock_word": {
+            "ctc": false,
+            "vosk": false
+          }
+        },
+        "2": {
+          "reference_words": 3,
+          "shared_with_text": 0,
+          "contains_known_stock_word": {
+            "ctc": false,
+            "vosk": false
+          }
+        }
+      },
+      "reference_words": 15,
+      "distinct_agreed_by_both_and_text": 1,
+      "ordered_matches": {
+        "ctc": {
+          "matched": 5,
+          "maximum_wrong": 0
+        },
+        "vosk": {
+          "matched": 5,
+          "maximum_wrong": 0
+        }
+      }
+    },
+    "fleurs": {
+      "utterances": {
+        "0": {
+          "reference_words": 8,
+          "shared_with_text": 5,
+          "contains_known_stock_word": {
+            "ctc": false,
+            "vosk": false
+          }
+        },
+        "1": {
+          "reference_words": 29,
+          "shared_with_text": 2,
+          "contains_known_stock_word": {
+            "ctc": false,
+            "vosk": false
+          }
+        },
+        "2": {
+          "reference_words": 10,
+          "shared_with_text": 0,
+          "contains_known_stock_word": {
+            "ctc": false,
+            "vosk": false
+          }
+        },
+        "15": {
+          "reference_words": 14,
+          "shared_with_text": 2,
+          "contains_known_stock_word": {
+            "ctc": true,
+            "vosk": false
+          }
+        }
+      },
+      "reference_words": 61,
+      "distinct_agreed_by_both_and_text": 9,
+      "ordered_matches": {
+        "ctc": {
+          "matched": 31,
+          "maximum_wrong": 0
+        },
+        "vosk": {
+          "matched": 23,
+          "maximum_wrong": 0
+        }
+      }
+    }
+  },
+  "am_controls": {
+    "ctc": {
+      "matched": 4,
+      "maximum_199_displaced": 1
+    },
+    "vosk": {
+      "matched": 1,
+      "maximum_199_displaced": 0
+    },
+    "both": {
+      "matched": 0,
+      "maximum_199_displaced": 0
+    },
+    "either": {
+      "matched": 5,
+      "maximum_199_displaced": 1
+    }
+  },
+  "treatments": {
+    "voiced": {
+      "panels": {
+        "6": {
+          "received": {
+            "receiver_words": {
+              "ctc": {
+                "occurrences": 7,
+                "distinct": 7
+              },
+              "vosk": {
+                "occurrences": 10,
+                "distinct": 9
+              }
+            },
+            "am_whisper_matches": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "matched_outside_previous_44s": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "am_corroborated_matches": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "strict": {
+              "occurrences": 0,
+              "distinct": 0
+            },
+            "strict_outside_previous_44s": {
+              "occurrences": 0,
+              "distinct": 0
+            }
+          },
+          "rotated": {
+            "receiver_words": {
+              "ctc": {
+                "occurrences": 7,
+                "distinct": 7
+              },
+              "vosk": {
+                "occurrences": 7,
+                "distinct": 7
+              }
+            },
+            "am_whisper_matches": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "matched_outside_previous_44s": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "am_corroborated_matches": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "strict": {
+              "occurrences": 0,
+              "distinct": 0
+            },
+            "strict_outside_previous_44s": {
+              "occurrences": 0,
+              "distinct": 0
+            }
+          }
+        },
+        "38": {
+          "received": {
+            "receiver_words": {
+              "ctc": {
+                "occurrences": 14,
+                "distinct": 14
+              },
+              "vosk": {
+                "occurrences": 17,
+                "distinct": 17
+              }
+            },
+            "am_whisper_matches": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "matched_outside_previous_44s": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "am_corroborated_matches": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "strict": {
+              "occurrences": 0,
+              "distinct": 0
+            },
+            "strict_outside_previous_44s": {
+              "occurrences": 0,
+              "distinct": 0
+            }
+          },
+          "rotated": {
+            "receiver_words": {
+              "ctc": {
+                "occurrences": 13,
+                "distinct": 13
+              },
+              "vosk": {
+                "occurrences": 15,
+                "distinct": 15
+              }
+            },
+            "am_whisper_matches": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "matched_outside_previous_44s": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "am_corroborated_matches": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "strict": {
+              "occurrences": 0,
+              "distinct": 0
+            },
+            "strict_outside_previous_44s": {
+              "occurrences": 0,
+              "distinct": 0
+            }
+          }
+        },
+        "54": {
+          "received": {
+            "receiver_words": {
+              "ctc": {
+                "occurrences": 57,
+                "distinct": 57
+              },
+              "vosk": {
+                "occurrences": 61,
+                "distinct": 59
+              }
+            },
+            "am_whisper_matches": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "matched_outside_previous_44s": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "am_corroborated_matches": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "strict": {
+              "occurrences": 0,
+              "distinct": 0
+            },
+            "strict_outside_previous_44s": {
+              "occurrences": 0,
+              "distinct": 0
+            }
+          },
+          "rotated": {
+            "receiver_words": {
+              "ctc": {
+                "occurrences": 65,
+                "distinct": 64
+              },
+              "vosk": {
+                "occurrences": 54,
+                "distinct": 51
+              }
+            },
+            "am_whisper_matches": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "matched_outside_previous_44s": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "am_corroborated_matches": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "strict": {
+              "occurrences": 0,
+              "distinct": 0
+            },
+            "strict_outside_previous_44s": {
+              "occurrences": 0,
+              "distinct": 0
+            }
+          }
+        }
+      },
+      "distinct_strict": 0,
+      "distinct_strict_new_35": 0,
+      "rotated_pitch_distinct": 0,
+      "maximum_199_wrong_clocks": 0,
+      "wrong_clocks_at_or_above_observed": 199,
+      "verified_words": [],
+      "verified_words_absent_from_previous_waveform": []
+    },
+    "selected": {
+      "panels": {
+        "6": {
+          "received": {
+            "receiver_words": {
+              "ctc": {
+                "occurrences": 7,
+                "distinct": 7
+              },
+              "vosk": {
+                "occurrences": 9,
+                "distinct": 9
+              }
+            },
+            "am_whisper_matches": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "matched_outside_previous_44s": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "am_corroborated_matches": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "strict": {
+              "occurrences": 0,
+              "distinct": 0
+            },
+            "strict_outside_previous_44s": {
+              "occurrences": 0,
+              "distinct": 0
+            }
+          },
+          "rotated": {
+            "receiver_words": {
+              "ctc": {
+                "occurrences": 8,
+                "distinct": 8
+              },
+              "vosk": {
+                "occurrences": 8,
+                "distinct": 8
+              }
+            },
+            "am_whisper_matches": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "matched_outside_previous_44s": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "am_corroborated_matches": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "strict": {
+              "occurrences": 0,
+              "distinct": 0
+            },
+            "strict_outside_previous_44s": {
+              "occurrences": 0,
+              "distinct": 0
+            }
+          }
+        },
+        "38": {
+          "received": {
+            "receiver_words": {
+              "ctc": {
+                "occurrences": 11,
+                "distinct": 11
+              },
+              "vosk": {
+                "occurrences": 17,
+                "distinct": 17
+              }
+            },
+            "am_whisper_matches": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "matched_outside_previous_44s": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "am_corroborated_matches": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "strict": {
+              "occurrences": 0,
+              "distinct": 0
+            },
+            "strict_outside_previous_44s": {
+              "occurrences": 0,
+              "distinct": 0
+            }
+          },
+          "rotated": {
+            "receiver_words": {
+              "ctc": {
+                "occurrences": 15,
+                "distinct": 15
+              },
+              "vosk": {
+                "occurrences": 16,
+                "distinct": 16
+              }
+            },
+            "am_whisper_matches": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "matched_outside_previous_44s": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "am_corroborated_matches": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "strict": {
+              "occurrences": 0,
+              "distinct": 0
+            },
+            "strict_outside_previous_44s": {
+              "occurrences": 0,
+              "distinct": 0
+            }
+          }
+        },
+        "54": {
+          "received": {
+            "receiver_words": {
+              "ctc": {
+                "occurrences": 46,
+                "distinct": 46
+              },
+              "vosk": {
+                "occurrences": 58,
+                "distinct": 57
+              }
+            },
+            "am_whisper_matches": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "matched_outside_previous_44s": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "am_corroborated_matches": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "strict": {
+              "occurrences": 0,
+              "distinct": 0
+            },
+            "strict_outside_previous_44s": {
+              "occurrences": 0,
+              "distinct": 0
+            }
+          },
+          "rotated": {
+            "receiver_words": {
+              "ctc": {
+                "occurrences": 45,
+                "distinct": 45
+              },
+              "vosk": {
+                "occurrences": 51,
+                "distinct": 51
+              }
+            },
+            "am_whisper_matches": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "matched_outside_previous_44s": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "am_corroborated_matches": {
+              "ctc": {
+                "occurrences": 0,
+                "distinct": 0
+              },
+              "vosk": {
+                "occurrences": 0,
+                "distinct": 0
+              }
+            },
+            "strict": {
+              "occurrences": 0,
+              "distinct": 0
+            },
+            "strict_outside_previous_44s": {
+              "occurrences": 0,
+              "distinct": 0
+            }
+          }
+        }
+      },
+      "distinct_strict": 0,
+      "distinct_strict_new_35": 0,
+      "rotated_pitch_distinct": 0,
+      "maximum_199_wrong_clocks": 0,
+      "wrong_clocks_at_or_above_observed": 199,
+      "verified_words": [],
+      "verified_words_absent_from_previous_waveform": []
+    }
+  },
+  "previous_waveform": {
+    "hypotheses": "58a24df3d0e150a394f54123bb924e55bdd1fc51284a5880129f93438c6a6d3d",
+    "protocol": "fc07383825ae37ccf3e46734fc80cd36d2882fdd74ee035f4a0e34809b152270",
+    "matched": {
+      "6": {
+        "am_whisper_matches": {
+          "ctc": {
+            "occurrences": 0,
+            "distinct": 0
+          },
+          "vosk": {
+            "occurrences": 0,
+            "distinct": 0
+          }
+        },
+        "am_corroborated_matches": {
+          "ctc": {
+            "occurrences": 0,
+            "distinct": 0
+          },
+          "vosk": {
+            "occurrences": 0,
+            "distinct": 0
+          }
+        },
+        "strict": {
+          "occurrences": 0,
+          "distinct": 0
+        }
+      },
+      "38": {
+        "am_whisper_matches": {
+          "ctc": {
+            "occurrences": 0,
+            "distinct": 0
+          },
+          "vosk": {
+            "occurrences": 0,
+            "distinct": 0
+          }
+        },
+        "am_corroborated_matches": {
+          "ctc": {
+            "occurrences": 0,
+            "distinct": 0
+          },
+          "vosk": {
+            "occurrences": 0,
+            "distinct": 0
+          }
+        },
+        "strict": {
+          "occurrences": 0,
+          "distinct": 0
+        }
+      },
+      "54": {
+        "am_whisper_matches": {
+          "ctc": {
+            "occurrences": 0,
+            "distinct": 0
+          },
+          "vosk": {
+            "occurrences": 0,
+            "distinct": 0
+          }
+        },
+        "am_corroborated_matches": {
+          "ctc": {
+            "occurrences": 0,
+            "distinct": 0
+          },
+          "vosk": {
+            "occurrences": 0,
+            "distinct": 0
+          }
+        },
+        "strict": {
+          "occurrences": 0,
+          "distinct": 0
+        }
+      }
+    },
+    "distinct_strict": 0
+  }
+}

@@ -33,8 +33,8 @@ Run from the repository root with the installed listener dependencies. Set `out`
 out=work/dec02-spectrum/programme-listening
 study=examples/receiver-control/fade-recovery
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-python -B scripts/listen_kcbs_iq.py work/dec02-spectrum/nov28-3205-long/3205.wav "$out/member-centered" --recover-fades
-python -B scripts/listen_kcbs_iq.py work/dec02-spectrum/long-broadcast/3205.wav "$out/nov27-centered" --recover-fades
+python -B scripts/listen_kcbs_iq.py work/dec02-spectrum/nov28-3205-long/3205.wav "$out/member-centered" --recover-fades --contextual-speech --prior-music
+python -B scripts/listen_kcbs_iq.py work/dec02-spectrum/long-broadcast/3205.wav "$out/nov27-centered" --recover-fades --contextual-speech --prior-music
 python -B "$study/long_check.py" "$out" "$study"
 python -B "$study/long_gap.py" "$out" "$study"
 ```

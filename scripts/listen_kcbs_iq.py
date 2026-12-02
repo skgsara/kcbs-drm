@@ -143,7 +143,11 @@ def listen(args):
     if output.exists():
         raise FileExistsError(f"Choose a new output directory: {output}")
     prepared = None if args.released_speech else prepare_speech(args.graph or GRAPH)
-    music = playback_module("kcbs_artist_music", MUSIC / "artist_runtime.py")
+    prior_music = getattr(args, "prior_music", False)
+    if prior_music:
+        music = playback_module("kcbs_artist_music", MUSIC / "artist_runtime.py")
+    else:
+        music = playback_module("kcbs_half_hop_music", MUSIC / "half-hop/half_hop_runtime.py")
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent, prefix=".programme-listening-") as scratch:
         stage = Path(scratch) / "delivery"
@@ -168,8 +172,13 @@ def listen(args):
             if prepared is not None:
                 module, state = prepared
                 speech = module.playback(radio_dir, temp, state)
+                if getattr(args, "contextual_speech", False):
+                    speech["profile"] = "protected_contextual_speech"
+                else:
+                    from kcbs_harmonic_speech import apply_received
+                    apply_received(radio_dir, temp, speech["files"])
+                    speech["profile"] = "pitch_synchronous_contextual_speech"
                 speech["files"] = deliver(speech["files"], temp, stage, "speech")
-                speech["profile"] = "protected_contextual_speech"
             else:
                 entry = native["estimated_speech"]
                 if "report_file" in entry:
@@ -180,9 +189,13 @@ def listen(args):
                     speech = dict(entry)
                 speech["profile"] = "released_waveform_speech"
             bass_dir = temp / "bass"
-            bass = music.render_received(radio_dir, bass_dir, include_bass=True)
+            if prior_music:
+                bass = music.render_received(radio_dir, bass_dir, include_bass=True)
+                bass["profile"] = "119_source_spectrum_with_bass"
+            else:
+                bass = music.render_received(radio_dir, bass_dir)
+                bass["profile"] = "119_source_spectrum_with_bass_and_10ms_correction"
             bass["files"] = deliver(bass["files"], bass_dir, stage, "music")
-            bass["profile"] = "119_source_spectrum_with_bass"
         if speech["files"] or bass["files"]:
             if speech.get("projection_sha256") != bass.get("projection_sha256"):
                 raise ValueError("Speech and music estimates have different native sources")
@@ -214,6 +227,9 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--graph", type=Path, help=f"fixed Korean acoustic graph (default: models/{GRAPH.name})")
     group.add_argument("--released-speech", action="store_true", help="use the bundled waveform speech profile; no ONNX model needed")
+    parser.add_argument("--prior-music", action="store_true", help="reproduce the earlier 119-source music estimate with bass")
+    parser.add_argument("--contextual-speech", action="store_true",
+                        help="reproduce the earlier contextual speech waveform without harmonic resynthesis")
     parser.add_argument("--dream", type=Path, help="finite-input Dream executable, also configurable with KCBS_DREAM")
     parser.add_argument("--decoder", type=Path, help="stock EVS decoder for supported clear services")
     parser.add_argument("--sample-rate", type=int, help="complex pairs per second for raw CS8/CF32")
@@ -223,6 +239,8 @@ def main():
                         help="include reacquisition and extra native passes with DRM pilot frequency correction")
     parser.add_argument("--reacquire", action="store_true", help="also try additional acquisition starts on this IQ")
     args = parser.parse_args()
+    if args.released_speech and args.contextual_speech:
+        parser.error("select one speech profile")
     try:
         with threadpool_limits(limits=1):
             result = listen(args)
