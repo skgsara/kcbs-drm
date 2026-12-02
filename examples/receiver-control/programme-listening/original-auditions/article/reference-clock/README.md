@@ -13,6 +13,8 @@ The full-day search covered 81,754.24 seconds. At a three-second waveform scale,
 
 Across the two published files, none of the globally selected four-second candidates formed a consistent sequence of discovery anchors. The two globally distinct one-second waveform matches occurred at incompatible offsets, +7.70025 s and −73.79750 s. Excluding the 24 s landmark and searching ±5 s for pooled temporal agreement produced no clock that generalized to disjoint time windows before or after the landmark. Both MP3s have distinct original document IDs, report Adobe Audition 13 as their editor, and have save times 12 seconds apart. These facts establish separate exports. Their individual signal-processing histories and the source of differences between them remain unverified. [Registration protocol](protocol.md) · [Pooled held windows](pooled.json)
 
+A subsequent search across all hourly playouts found that the event near 24 s recurs. The last part of the partial MP3 carries programme modulation from an earlier archived bulletin. The clearest interval is receiver seconds 60–70, matched to archive 31,545.70–31,555.70 s on independent chip sets. [Alternate playout, edit tests and source limitations](edit-clocks/README.md)
+
 From this directory with the repository's original station recording, signed daily fingerprints, source receipt and the two public MP3s present, run:
 
 ```sh
