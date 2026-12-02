@@ -1,0 +1,154 @@
+{
+  "archives_vs_receivers": {
+    "member": {
+      "member": {
+        "left": 3335,
+        "right": 3353,
+        "shared": 3335,
+        "disagreements": 0
+      },
+      "peer": {
+        "left": 3335,
+        "right": 312,
+        "shared": 303,
+        "disagreements": 0
+      }
+    },
+    "peer": {
+      "member": {
+        "left": 292,
+        "right": 3353,
+        "shared": 285,
+        "disagreements": 0
+      },
+      "peer": {
+        "left": 292,
+        "right": 312,
+        "shared": 292,
+        "disagreements": 0
+      }
+    }
+  },
+  "receiver_common_units": {
+    "left": 3353,
+    "right": 312,
+    "shared": 304,
+    "disagreements": 0
+  },
+  "services": [
+    [
+      {
+        "service_id": "A00002",
+        "short_id": 0,
+        "audio_ca": 0,
+        "language_code": 0,
+        "service": "data",
+        "service_descriptor": 0,
+        "data_ca": 0,
+        "count": 3404
+      }
+    ],
+    [
+      {
+        "service_id": "A00002",
+        "short_id": 0,
+        "audio_ca": 0,
+        "language_code": 0,
+        "service": "data",
+        "service_descriptor": 0,
+        "data_ca": 0,
+        "count": 446
+      }
+    ]
+  ],
+  "shared_complete_direct_words": 6319,
+  "shared_differing_words": 0,
+  "duration_seconds": 126.38,
+  "interior_margin_slots": 50,
+  "estimates": {
+    "estimated_speech": {
+      "all": {
+        "words": 6319,
+        "seconds": 126.38,
+        "identical_samples": 28031,
+        "samples": 4044160,
+        "whole_words_identical": 0,
+        "waveform_correlation": 0.8728712077073448,
+        "rms_difference_pcm": 884.5406275000611,
+        "relative_rms_error": 0.5042269638553413
+      },
+      "interior": {
+        "words": 3887,
+        "seconds": 77.74,
+        "identical_samples": 16755,
+        "samples": 2487680,
+        "whole_words_identical": 0,
+        "waveform_correlation": 0.8563474038235052,
+        "rms_difference_pcm": 877.7403191147806,
+        "relative_rms_error": 0.5346592001108723
+      },
+      "matched_on_shiftable_subset": {
+        "words": 3023,
+        "seconds": 60.46,
+        "identical_samples": 12615,
+        "samples": 1934720,
+        "whole_words_identical": 0,
+        "waveform_correlation": 0.8500999108890955,
+        "rms_difference_pcm": 892.6465147510523,
+        "relative_rms_error": 0.545651440855272
+      },
+      "peer_shifted_5s": {
+        "words": 3023,
+        "seconds": 60.46,
+        "identical_samples": 3080,
+        "samples": 1934720,
+        "whole_words_identical": 0,
+        "waveform_correlation": 0.0012977834393363438,
+        "rms_difference_pcm": 2333.5310050290163,
+        "relative_rms_error": 1.4264264007456962
+      }
+    },
+    "estimated_music": {
+      "all": {
+        "words": 6319,
+        "seconds": 126.38,
+        "identical_samples": 3841702,
+        "samples": 4044160,
+        "whole_words_identical": 5839,
+        "waveform_correlation": 0.9964939326933249,
+        "rms_difference_pcm": 68.375420891355,
+        "relative_rms_error": 0.08380156995490887
+      },
+      "interior": {
+        "words": 3887,
+        "seconds": 77.74,
+        "identical_samples": 2487680,
+        "samples": 2487680,
+        "whole_words_identical": 3887,
+        "waveform_correlation": 1.0,
+        "rms_difference_pcm": 0.0,
+        "relative_rms_error": 0.0
+      },
+      "matched_on_shiftable_subset": {
+        "words": 3023,
+        "seconds": 60.46,
+        "identical_samples": 1934720,
+        "samples": 1934720,
+        "whole_words_identical": 3023,
+        "waveform_correlation": 0.9999999999999999,
+        "rms_difference_pcm": 0.0,
+        "relative_rms_error": 0.0
+      },
+      "peer_shifted_5s": {
+        "words": 3023,
+        "seconds": 60.46,
+        "identical_samples": 5205,
+        "samples": 1934720,
+        "whole_words_identical": 0,
+        "waveform_correlation": 0.0022365068879318176,
+        "rms_difference_pcm": 1174.5209908991262,
+        "relative_rms_error": 1.3878806581666048
+      }
+    }
+  }
+}
