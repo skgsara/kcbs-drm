@@ -10,6 +10,8 @@ The initial even-panel music search selected +84.75 s in the KST filename window
 
 The other high-scoring location at archive time 64,551.35 s contains the same first 20 s of audio as 56,563.75 s. The two clear archive passages correlated 0.925 after a 27 ms shift. All 384 high-band observations and all 332 exact pitch observations from the first IQ half occur before 30 s. After that repeated opening, the original IQ supplied no eligible high-band or pitch observations through 98.4 s. In the second half, both alternate archive positions failed the physical-field tests. The candidate's strongest evidence is localized to its opening. [Independent archive-repeat check](archive-repeat/README.md) · [Predefined post-repeat comparison](archive-repeat/post-repeat/protocol.md)
 
+A second search used only the 152 directly measured three-band vectors in the original IQ’s first 20 seconds. Both repeated archive positions showed local agreement. Across 4,086,712 full-day placements, 97 of 199 shuffled chronologies produced an equal or stronger maximum (p = 0.490). Separately, three Korean recognizers confirmed 13 distinct words in the second half of the clear archive excerpt. Neither original-IQ listening replay produced an exact timed word match against any archive recognizer. [Upper-band whole-day search](archive-repeat/upper-band-search/README.md) · [Timed speech and archive controls](readback/README.md)
+
 ## Catalogue clocks and extracts
 
 | Excerpt prefix | Clock reading | Assumed media origin | Elapsed seconds in original M4A, start–stop |
