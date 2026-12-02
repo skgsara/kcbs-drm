@@ -1,0 +1,65 @@
+{
+  "queries": "eff1729667236f32657f4edda8b4a79aa74a92560bc2d618d0a40d2f5f93ac13",
+  "source": "1880a697fd03507e540ee16cde1030d99b805b4ae64f3d4034577bc8f3ce97f9",
+  "reference_sha256": {
+    "170940": "5e328208aba100fa72ccf8a752cd02c034fb6154b651ffd168e596212fca6e18",
+    "173139": "201767fd7f877f1561dea1c0a0794fbe331fca0eb1cdbf674445fc95ec7cf7be"
+  },
+  "expected_s": 3.96,
+  "duration": 40,
+  "results": {
+    "170940": {
+      "discovery_s": 3.95,
+      "support_s": [
+        18.25,
+        19.1
+      ],
+      "music": [
+        {
+          "at_selected": 0.31400950696972146,
+          "best": 0.31400950696972146,
+          "best_s": 3.95,
+          "displaced_best": 0.10880384319730116,
+          "displaced_s": 67.35000000000001,
+          "margin": 0.2052056637724203
+        },
+        {
+          "at_selected": 0.14556724944864105,
+          "best": 0.14556724944864105,
+          "best_s": 3.95,
+          "displaced_best": 0.12062640014136118,
+          "displaced_s": 146.15,
+          "margin": 0.02494084930727987
+        }
+      ],
+      "passes_scores_and_clock": false
+    },
+    "173139": {
+      "discovery_s": 9.1,
+      "support_s": [
+        18.25,
+        19.1
+      ],
+      "music": [
+        {
+          "at_selected": 0.12210160126113864,
+          "best": 0.12210160126113864,
+          "best_s": 9.1,
+          "displaced_best": 0.11960624770751095,
+          "displaced_s": 148.8,
+          "margin": 0.002495353553627691
+        },
+        {
+          "at_selected": -0.050322425422532506,
+          "best": 0.12773650662844066,
+          "best_s": 8.3,
+          "displaced_best": 0.12212137647622565,
+          "displaced_s": 68.65,
+          "margin": -0.17244380189875816
+        }
+      ],
+      "passes_scores_and_clock": false
+    }
+  },
+  "passed": false
+}
