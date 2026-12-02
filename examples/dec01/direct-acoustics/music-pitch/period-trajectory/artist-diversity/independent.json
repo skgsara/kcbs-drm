@@ -1,0 +1,60 @@
+{
+  "protocol_sha256": "297dee2fc8bba247acb285fa8b0b5cfa88a80e28ff096402f75b15c3c66308da",
+  "forecast_sha256": "b734e594c071ffa2ae344c7429bdcf9161ad15cc3224df0973a610671c77110a",
+  "evaluator_sha256": "9dfd15c7720471c0e1e0c6dc5b6028d751bd8725f1d319b68b69fee6fccae5f0",
+  "evaluation_sha256": "c54dc97a7d5b2259f79ef2fe04707e4907b46e5a7681fb85f0e370e0d8edc13b",
+  "origins": "fixed original 32k CD clock",
+  "method": "direct normalized autocorrelation independently evaluated at each integer lag",
+  "radio": {
+    "primary": {
+      "reliable": 473,
+      "hits": {
+        "deployed": {
+          "sequence": 320,
+          "broadband": 253,
+          "oscillator": 316
+        },
+        "diverse": {
+          "sequence": 245,
+          "broadband": 177,
+          "oscillator": 232
+        },
+        "matched": {
+          "sequence": 299,
+          "broadband": 239,
+          "oscillator": 296
+        },
+        "shifted": {
+          "sequence": 39,
+          "broadband": 61,
+          "oscillator": 58
+        }
+      }
+    },
+    "second": {
+      "reliable": 553,
+      "hits": {
+        "deployed": {
+          "sequence": 101,
+          "broadband": 81,
+          "oscillator": 82
+        },
+        "diverse": {
+          "sequence": 106,
+          "broadband": 75,
+          "oscillator": 82
+        },
+        "matched": {
+          "sequence": 98,
+          "broadband": 82,
+          "oscillator": 82
+        },
+        "shifted": {
+          "sequence": 30,
+          "broadband": 21,
+          "oscillator": 29
+        }
+      }
+    }
+  }
+}
