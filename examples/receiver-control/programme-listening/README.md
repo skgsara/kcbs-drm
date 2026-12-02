@@ -1,0 +1,49 @@
+# Listen to one KCBS IQ recording
+
+Run one command to produce two time-aligned listening files. Use `speech-001.wav` for the contextual Korean speech estimate and `music-001.wav` for the bass-enhanced music estimate trained with 119 sources. Both use the same received KCBS words. Choose the track to suit the passage. The receiver also retains its service report, directly observed data, Korean text when available and any verified clear-service audio.
+
+## Setup
+
+Use Linux or WSL, install the project requirements and build finite-input Dream. The default speech profile also needs a fixed Korean acoustic graph. The setup command downloads its pinned public parent and verifies both hashes. An existing parent can be supplied with `--source /path/to/model_int8.onnx`. Run these from the repository root. [Dream build instructions](../../../build/README.md) · [Public graph revision and hashes](../../dec01/direct-acoustics/contextual-speech/waveform-objective/headroom/prepare_model.py)
+
+```sh
+python -m pip install -r requirements.txt
+python -m pip install onnx==1.18.0 onnxruntime==1.23.2 protobuf==5.29.5
+python examples/dec01/direct-acoustics/contextual-speech/waveform-objective/headroom/prepare_model.py \
+  --output models/kcbs-korean-acoustic-layer9.onnx
+```
+
+The installed graph is 164,902,521 bytes. The listening command verifies it before starting Dream and reads it locally. Supply `--graph PATH` for a different install location. For playback with only the bundled models and ordinary Python requirements, add `--released-speech`. That profile delivers the receiver's waveform-trained speech estimate and the same bass-enhanced music track.
+
+## Run
+
+```sh
+python scripts/listen_kcbs_iq.py \
+  examples/nov27/validation/swb-gsc/7l4iou-6140-20261128T0002Z-iq48.flac \
+  work/listen-edogawa --reacquire
+```
+
+Choose a new output directory. Stereo IQ WAV and FLAC carry their own sample rates. For headerless signed CS8 or little-endian CF32, set `--sample-rate` in complex pairs per second. Supply the signed `--offset-hz` if the service is away from the recording center. `--dream` selects a finite-input Dream installation. `--diversity` combines reception profiles on the same IQ, and `--reacquire` also tries later starts. Each run invokes the normal receiver once. Music synthesis reads the selected direct projection from that reception and applies the expanded spectral model, repeat-rate model and bass synthesis to each contiguous run. [Raw IQ formats](../cf32-entry/README.md) · [Normal receiver](../../../scripts/receive_drm_iq.py)
+
+```sh
+python scripts/listen_kcbs_iq.py 6140-12k.cf32 work/listen-native --sample-rate 12000
+```
+
+Both listening files contain mono signed 16-bit PCM at 32 kHz. Each received 20 ms word spans 640 samples. Unreceived intervals within a file contain digital silence. Longer gaps and file splits produce numbered files. In `report.json`, each WAV has a SHA-256 digest, a starting native tick and slot, and `received_ranges` containing offsets and lengths in words. The absolute word coordinate is 20 × tick + slot. A silent input produces empty listening lists. Other identified services retain their ordinary transport, including any verified clear WAVs under `radio/audio/`.
+
+## Coverage and quality
+
+| IQ input | Received words | Estimated time | Silence within playback |
+| --- | ---: | ---: | ---: |
+| Bundled Edogawa 6140 kHz FLAC, November 28, with reacquisition | 6,438 | 128.76 s | 48.04 s |
+| November 27 3205 kHz IQ WAV | 1,320 | 26.40 s | 0 s |
+| November 28 6140 kHz raw CF32 | 14,840 | 296.80 s | 0 s |
+
+The Edogawa and November 27 listening WAVs each reproduced separate full-context speech and music receptions byte for byte. The CF32 speech WAV reproduced the earlier raw-file replay. On the two fixed November 28 passages with independent AM audio, this speech estimator scored 0.270 and 0.215 eSTOI against the 0.60 intelligibility criterion. On the registered 12-second November 27 music excerpt, the full-context bass waveform scored 9.101 dB spectral distance against the aligned historical stock reference, down from 9.608 dB with the seven-source spectrum and the same bass synthesis. It also improved the distance against an independently matched CD recording from 11.234 to 10.703 dB. The roadmap criterion is 3.516 dB. These tracks provide acoustic estimates. The original KCBS speech words and complete programme waveform remain unverified. [Receptions](replays.json) · [Speech measurements and samples](../../dec01/direct-acoustics/contextual-speech/waveform-objective/headroom/README.md) · [Music measurements](../../dec01/direct-acoustics/music-donor-spectrum/artist-diversity/README.md)
+
+A separate replay staged the runtime, fixed graph, and only the November 27 IQ recording. The check counts the listening and normal-receiver process entries, blocks Python reads of the original checkout, and compares both whole WAVs against independent reference hashes. To reproduce it with the original 3205 kHz IQ and the packages above, run the following command. [Clean replay receipt](standalone.json) · [Runtime hashes](runtime-files.json)
+
+```sh
+python examples/receiver-control/programme-listening/standalone.py \
+  KCBS2_20261127T061722Z_3205kHz_IQ.wav /path/to/dream standalone-check.json
+```

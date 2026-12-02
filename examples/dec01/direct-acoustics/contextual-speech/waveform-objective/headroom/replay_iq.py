@@ -55,26 +55,10 @@ def equalize_range(pcm, session, projection, params):
     return result
 
 
-def main(args):
-    graph = eq.checked(args.graph.resolve(), GRAPH_SHA)
+def prepare_playback(graph):
+    """Validate the two static models and create the CPU acoustic session."""
+    graph = eq.checked(graph.resolve(), GRAPH_SHA)
     weights = eq.checked(HERE/'equalizer.npz', WEIGHT_SHA)
-    source, out = args.iq.resolve(), args.output.resolve()
-    out.mkdir(parents=True, exist_ok=False)
-    receiver = out/'receiver'
-    command = [sys.executable, '-B', str(eq.ROOT/'scripts/receive_drm_iq.py'),
-               str(source), str(receiver), '--waveform-speech']
-    if args.dream:
-        command.extend(['--dream', str(args.dream.resolve())])
-    if args.sample_rate is not None:
-        command.extend(['--sample-rate', str(args.sample_rate)])
-    if args.offset_hz:
-        command.extend(['--offset-hz', str(args.offset_hz)])
-    if args.reacquire:
-        command.append('--reacquire')
-    subprocess.run(command, check=True, stdout=subprocess.DEVNULL)
-    radio = json.loads((receiver/'report.json').read_bytes())
-    speech = receiver/'estimated-speech'
-    released = json.loads((speech/'report.json').read_bytes()) if (speech/'report.json').is_file() else {'files': []}
     options = ort.SessionOptions()
     options.intra_op_num_threads = 1
     options.inter_op_num_threads = 1
@@ -82,6 +66,15 @@ def main(args):
     projection = np.random.default_rng(2026120279).normal(0, 1/16, (1024, 256)).astype('f4')
     with np.load(weights, allow_pickle=False) as archive:
         params = {k: archive[k] for k in archive}
+    return session, projection, params
+
+
+def playback(receiver, out, prepared):
+    """Equalize an already received waveform; retain independent clock ranges and gap silence."""
+    session, projection, params = prepared
+    radio = json.loads((receiver/'report.json').read_bytes())
+    speech = receiver/'estimated-speech'
+    released = json.loads((speech/'report.json').read_bytes()) if (speech/'report.json').is_file() else {'files': []}
     files = []
     for row in released['files']:
         path = eq.checked(speech/row['file'], row['sha256'])
@@ -99,11 +92,31 @@ def main(args):
                           first_native_tick=row['first_native_tick'], first_slot=row['first_slot'],
                           received_ranges=row['received_ranges'], silence_samples=row['silence_samples'],
                           maximum_signed_magnitude=int(np.max(np.abs(result.astype(np.int32))))))
-    receipt = dict(status='experimental_estimate' if files else 'no_estimated_speech',
-                   iq_sha256=eq.digest(source), graph_sha256=GRAPH_SHA, equalizer_sha256=WEIGHT_SHA,
-                   receiver_report_sha256=eq.digest(receiver/'report.json'), projection_sha256=released.get('projection_sha256'),
-                   consumed_sample_pairs=radio.get('consumed_sample_pairs'), crc_valid_packets=radio.get('crc_valid_packets'),
-                   received_slots=released.get('received_slots', 0), files=files)
+    return dict(status='experimental_estimate' if files else 'no_estimated_speech',
+                graph_sha256=GRAPH_SHA, equalizer_sha256=WEIGHT_SHA,
+                receiver_report_sha256=eq.digest(receiver/'report.json'), projection_sha256=released.get('projection_sha256'),
+                consumed_sample_pairs=radio.get('consumed_sample_pairs'), crc_valid_packets=radio.get('crc_valid_packets'),
+                received_slots=released.get('received_slots', 0), files=files)
+
+
+def main(args):
+    prepared = prepare_playback(args.graph)
+    source, out = args.iq.resolve(), args.output.resolve()
+    out.mkdir(parents=True, exist_ok=False)
+    receiver = out/'receiver'
+    command = [sys.executable, '-B', str(eq.ROOT/'scripts/receive_drm_iq.py'),
+               str(source), str(receiver), '--waveform-speech']
+    if args.dream:
+        command.extend(['--dream', str(args.dream.resolve())])
+    if args.sample_rate is not None:
+        command.extend(['--sample-rate', str(args.sample_rate)])
+    if args.offset_hz:
+        command.extend(['--offset-hz', str(args.offset_hz)])
+    if args.reacquire:
+        command.append('--reacquire')
+    subprocess.run(command, check=True, stdout=subprocess.DEVNULL)
+    receipt = playback(receiver, out, prepared)
+    receipt = dict(status=receipt.pop('status'), iq_sha256=eq.digest(source), **receipt)
     eq.save(out/'report.json', receipt)
     print(json.dumps(receipt, indent=2))
 

@@ -1,0 +1,98 @@
+{
+  "primary": {
+    "seven": {
+      "lsd_db": 9.62376880645752,
+      "equivalent_percent": 69.97467769290182,
+      "paired_gain_of_augmented_bass_db": 0.5224456191062927,
+      "bootstrap95_db": [
+        0.2919326677918434,
+        0.7322019249200821
+      ]
+    },
+    "augmented": {
+      "lsd_db": 9.1865873336792,
+      "equivalent_percent": 67.43258734266166,
+      "paired_gain_of_augmented_bass_db": 0.0852629542350769,
+      "bootstrap95_db": [
+        0.008925888501107693,
+        0.14880665242671967
+      ]
+    },
+    "seven_bass": {
+      "lsd_db": 9.60821533203125,
+      "equivalent_percent": 69.88423850525633,
+      "paired_gain_of_augmented_bass_db": 0.506892204284668,
+      "bootstrap95_db": [
+        0.3038069300353527,
+        0.6878131508827209
+      ]
+    },
+    "augmented_bass": {
+      "lsd_db": 9.101323127746582,
+      "equivalent_percent": 66.93679937217713,
+      "paired_gain_of_augmented_bass_db": 0.0,
+      "bootstrap95_db": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "extra_spans": [
+    [
+      1050,
+      1100
+    ],
+    [
+      1350,
+      1396
+    ]
+  ],
+  "extra": {
+    "1050-1100": {
+      "frames": 50,
+      "evidence": {
+        "inferred": 38,
+        "text-supported": 12
+      },
+      "lsd_db": {
+        "seven": 9.733607292175293,
+        "augmented": 9.759725570678711,
+        "seven_bass": 9.748666763305664,
+        "augmented_bass": 9.703378677368164
+      },
+      "reference_25_db": 3.892039934794108
+    },
+    "1350-1396": {
+      "frames": 46,
+      "evidence": {
+        "inferred": 35,
+        "text-supported": 11
+      },
+      "lsd_db": {
+        "seven": 11.09867000579834,
+        "augmented": 10.879631996154785,
+        "seven_bass": 10.882037162780762,
+        "augmented_bass": 10.540356636047363
+      },
+      "reference_25_db": 3.34916623433431
+    },
+    "pooled": {
+      "frames": 96,
+      "evidence": {
+        "inferred": 73,
+        "text-supported": 23
+      },
+      "lsd_db": {
+        "seven": 10.387700080871582,
+        "augmented": 10.296347618103027,
+        "seven_bass": 10.291740417480469,
+        "augmented_bass": 10.104430198669434
+      },
+      "reference_25_db": 3.63191294670105
+    }
+  },
+  "scorer_sha256": "5531bf4b5a8d3c697d02b6f5ea2a7b43cd7f62078a245a4ca52646465258f3a2",
+  "historical_reference_sha256": "20d0c21c77fba84551dc3254e4db7aebb4d6f1d960a410a087329671d900c795",
+  "previous_extra_sha256": "b16a23098c4dcc2124138aff84b35d94416f7fb0facea88713fc77cf277cb455",
+  "bootstrap": "10000 paired draws of twelve one-second blocks within the primary 12 seconds, seed 20261202"
+}
