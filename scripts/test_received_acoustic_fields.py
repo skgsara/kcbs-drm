@@ -153,6 +153,26 @@ class AcousticFieldTests(unittest.TestCase):
                     self.assertEqual(columns, ["", "", ""])
         self.assertEqual(report["by_field"]["joint_gain_index_sf0"], 2)
 
+    def test_sparse_superhighband_tail_is_independent_of_earlier_fields(self):
+        words = np.zeros((1, 20, 33), np.uint8)
+        mask = np.zeros_like(words, bool)
+        words[0, :3, 0] = (0x98,0x62,0x58)
+        words[0, :3, 32] = 0xd9
+        mask[0, :2, 0] = True
+        mask[0, :3, 32] = True
+        with TemporaryDirectory() as tmp:
+            projection, out = Path(tmp)/"direct.npz", Path(tmp)/"fields.csv"
+            np.savez(projection,ticks=[0],direct_octets=words,direct_octet_mask=mask)
+            report = export_acoustic_fields(projection,out)
+            with out.open() as f:
+                tail, = csv.DictReader(f)
+        self.assertEqual(report["slots_with_direct_shb_parameters"],1)
+        self.assertEqual(tail["shb_first_prototype_lsf_index"],"")
+        self.assertEqual(tail["shb_fourth_spacing_index_low_bit"],"1")
+        self.assertEqual(tail["shb_fifth_spacing_index"],"5")
+        self.assertEqual(tail["shb_mirror_offset_index"],"2")
+        self.assertEqual(tail["shb_grid_index"],"1")
+
     def test_sparse_superhighband_fields(self):
         words = np.full((1, 20, 33), 0xff, np.uint8)
         known = np.zeros_like(words, bool)

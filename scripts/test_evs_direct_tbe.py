@@ -7,7 +7,7 @@ import unittest
 
 import numpy as np
 
-from evs_direct_tbe import superhighband_first_lsf, superhighband_gains
+from evs_direct_tbe import superhighband_first_lsf, superhighband_gains, superhighband_spectral_tail, superhighband_tenth_lsf
 
 
 class DirectTbe(unittest.TestCase):
@@ -37,6 +37,38 @@ class DirectTbe(unittest.TestCase):
             self.assertTrue(((shape==-1)==(missing in (0,29))).all())
             self.assertTrue(((li==-1)==(missing in (0,30))).all())
 
+    def test_spectral_tail_depends_only_on_mode_and_final_octet(self):
+        words = np.tile(np.arange(33, dtype=np.uint8), (256,1))
+        words[:,0] = 0x98
+        words[:,32] = np.arange(256)
+        mask = np.zeros_like(words, bool)
+        mask[:,[0,32]] = True
+        low, fifth, spacing, mirror, offset, grid = superhighband_spectral_tail(words,mask)
+        combined = (low.astype(np.uint8)<<7) | (fifth<<4) | (mirror<<2) | grid
+        np.testing.assert_array_equal(combined.astype(np.uint8),words[:,32])
+        self.assertTrue(np.isfinite(spacing).all() and np.isfinite(offset).all())
+        for column in (0,32):
+            damaged = mask.copy()
+            damaged[:,column] = False
+            low, fifth, spacing, mirror, offset, grid = superhighband_spectral_tail(words,damaged)
+            self.assertTrue(all(np.all(x == -1) for x in (low,fifth,mirror,grid)))
+            self.assertTrue(np.isnan(spacing).all() and np.isnan(offset).all())
+
+    def test_tenth_lsf_requires_only_the_direct_second_index_prefix(self):
+        words = np.zeros((256,33),np.uint8)
+        words[:,0] = 0x52
+        words[:,30] = np.arange(256)
+        mask = np.zeros_like(words,bool)
+        mask[:,[0,30]] = True
+        out = superhighband_tenth_lsf(words,mask)
+        np.testing.assert_array_equal(np.isfinite(out),words[:,30] % 2 == 1)
+        self.assertEqual(out[1].view(np.uint32),0x3ef3f55c)
+        self.assertEqual(out[31].view(np.uint32),0x3eccb94e)
+        for col in (0,30):
+            damaged = mask.copy()
+            damaged[:,col] = False
+            self.assertTrue(np.isnan(superhighband_tenth_lsf(words,damaged)).all())
+
     def test_abstains_outside_verified_layouts(self):
         words = np.zeros((256,33), np.uint8)
         words[:,0] = np.arange(256)
@@ -44,6 +76,7 @@ class DirectTbe(unittest.TestCase):
         shape, _, _, _ = superhighband_gains(words,mask)
         expected = np.isin(words[:,0] & 0xfc, [0x50,0x58,0x98])
         np.testing.assert_array_equal(shape>=0,expected)
+        np.testing.assert_array_equal(superhighband_spectral_tail(words,mask)[0]>=0,expected)
 
 
 @unittest.skipUnless(os.environ.get('EVS_DIRECT_STOCK') == '1','opt-in stock EVS replay')
@@ -70,9 +103,17 @@ class StockTbe(unittest.TestCase):
             ''')
             source = source.replace(end, end + '''
                 extern int observer_slot;
-                fprintf(stderr,"TV %d %d %d %.9g %.9g %.9g %.9g %.9g %.9g\\n",observer_slot,
+                fprintf(stderr,"TV %d %d %d %.9g %.9g %.9g %.9g %.9g %.9g %.9g\\n",observer_slot,
                         st->next_bit_pos,lsf_idx[0],lsf_q[0],*Q_framegrain,
-                        Q_subgain[0],Q_subgain[4],Q_subgain[8],Q_subgain[12]);
+                        Q_subgain[0],Q_subgain[4],Q_subgain[8],Q_subgain[12],Q_lsf[9]);
+            ''')
+            mapping = 'Dequant_mirror_point(lsf_q, m_idx, &m);'
+            self.assertEqual(source.count(mapping),1)
+            source = source.replace(mapping, mapping + '''
+                extern int observer_slot;
+                fprintf(stderr,"TS %d %d %d %.9g %d %.9g %d\\n",observer_slot,
+                        lsf_idx[3] & 1, lsf_idx[4], lsf_q_cb[4][lsf_idx[4]],
+                        m_idx,mirror_point_q_cb[m_idx],grid_idx);
             ''')
             patched = d/original.name
             patched.write_text(source, encoding='latin1')
@@ -127,7 +168,9 @@ short __wrap_read_indices(Decoder_State*s,FILE*f,short rw) {
             direct = np.where(mask,words,0)
             shape, fr, sub, gain = superhighband_gains(direct,mask)
             li, lsf = superhighband_first_lsf(direct,mask)
-            seen = {'TP': [], 'TV': []}
+            tenth = superhighband_tenth_lsf(direct,mask)
+            tail = superhighband_spectral_tail(direct,mask)
+            seen = {'TP': [], 'TV': [], 'TS': []}
             transition_starts = set()
             for line in trace.stderr.splitlines():
                 z = line.split()
@@ -141,9 +184,13 @@ short __wrap_read_indices(Decoder_State*s,FILE*f,short rw) {
                 seen[z[0]].append(slot)
                 if z[0] == 'TP':
                     self.assertEqual(tuple(map(int,z[2:])),(233,shape[slot],fr[slot]))
+                elif z[0] == 'TS':
+                    np.testing.assert_array_equal(np.array(z[2:],np.float32),[a[slot] for a in tail])
                 else:
                     self.assertEqual(tuple(map(int,z[2:4])),(264,li[slot]))
-                    np.testing.assert_array_equal(np.array(z[4:],np.float32),[lsf[slot],gain[slot],*sub[slot]])
+                    np.testing.assert_array_equal(np.array(z[4:-1],np.float32),[lsf[slot],gain[slot],*sub[slot]])
+                    if np.isfinite(tenth[slot]):
+                        self.assertEqual(np.float32(z[-1]),tenth[slot])
             for slots in seen.values():
                 np.testing.assert_array_equal(slots,np.flatnonzero(shape>=0))
             self.assertEqual(set(words[shape>=0,0] & 0xfc),{0x50,0x58,0x98})

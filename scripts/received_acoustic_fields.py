@@ -11,7 +11,8 @@ from evs_direct_gains import joint_gains
 from evs_direct_lsf import midpoint_lsf_weights
 from evs_direct_subframe_pitch import subframe_pitch
 from receiver_acelp_layout import LAYOUT_VERSION, core_field_words
-from evs_direct_tbe import superhighband_first_lsf, superhighband_gains
+from evs_direct_tbe import (superhighband_first_lsf, superhighband_gains, superhighband_spectral_tail,
+                            superhighband_tenth_lsf)
 from evs_direct_tcx import tcx_envelope_fields
 from evs_direct_tcx_pitch import tcx_ltp_pitch_fields
 from evs_hq_switch_gain import hq_switch_fields
@@ -71,7 +72,12 @@ def export_acoustic_fields(projection, output):
     midpoint_indices, midpoint_weights = midpoint_lsf_weights(words, known)
     shape_idx, frame_idx, subgains, frame_gain = superhighband_gains(words, known)
     lsf_idx, first_lsf = superhighband_first_lsf(words, known)
-    tbe_slots = (shape_idx >= 0) | (lsf_idx >= 0)
+    tail = superhighband_spectral_tail(words, known)
+    tenth_lsf = superhighband_tenth_lsf(words, known)
+    tail_columns = ("shb_fourth_spacing_index_low_bit", "shb_fifth_spacing_index",
+                    "shb_fifth_spacing_cycles_per_sample", "shb_mirror_offset_index",
+                    "shb_mirror_offset_cycles_per_sample", "shb_grid_index")
+    tbe_slots = (shape_idx >= 0) | (lsf_idx >= 0) | (tail[0] >= 0)
     subgain_columns = tuple(f"shb_subgain_sf{s}" for s in range(4))
     gain_columns = [(f"joint_gain_index_sf{s}", f"pitch_gain_sf{s}", f"innovation_factor_sf{s}")
                     for s in range(4)]
@@ -98,7 +104,8 @@ def export_acoustic_fields(projection, output):
                "shb_first_prototype_lsf_index", "shb_first_prototype_lsf_cycles_per_sample",
                *filter_columns, "midpoint_lsf_weight_index", *weight_columns, *("tcx_" + k for k in tcx_columns),
                "fec_class_index", "fec_class", "fec_class_from_history", *tcx_pitch_columns,
-               "tcx_ltp_pitch_span_semitones", "tcx_ltp_scientific_pitch_octave")
+               "tcx_ltp_pitch_span_semitones", "tcx_ltp_scientific_pitch_octave", *tail_columns,
+               "shb_tenth_quantized_lsf_cycles_per_sample")
     by_branch, by_field = Counter(), Counter()
     with Path(output).open("x", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, columns)
@@ -168,6 +175,11 @@ def export_acoustic_fields(projection, output):
                         fields[factor_name] = float(innovation_factors[row, slot, subframe])
                 if tbe_slots[row, slot]:
                     fields["branch"] = _TBE_BRANCHES[mode & 0xfc]
+                    if np.isfinite(tenth_lsf[row, slot]):
+                        fields["shb_tenth_quantized_lsf_cycles_per_sample"] = float(tenth_lsf[row, slot])
+                    if tail[0][row, slot] >= 0:
+                        fields.update((name, values[row, slot].item())
+                                      for name, values in zip(tail_columns, tail, strict=True))
                     if shape_idx[row, slot] >= 0:
                         fields["shb_shape_index"] = int(shape_idx[row, slot])
                         fields.update(zip(subgain_columns, map(float, subgains[row, slot]), strict=True))
@@ -229,6 +241,14 @@ def export_acoustic_fields(projection, output):
                         "5 ms subframe selector. 0 applies centered [0.18, 0.64, 0.18] to the "
                         "adaptive excitation at 12.8 kHz. 1 passes the excitation through unchanged."
                     ),
+                    "shb_fourth_spacing_index_low_bit": "Low bit of the fourth three-bit SHB spacing index.",
+                    "shb_fifth_spacing_cycles_per_sample": "Nominal fifth lower LSF increment before reordering.",
+                    "shb_mirror_offset_cycles_per_sample": "Additive offset from fifth lower LSF to mirror point.",
+                    "shb_tenth_quantized_lsf_cycles_per_sample": (
+                        "Highest quantized SHB line spectral frequency after the stock spacing adjustment. "
+                        "Normalized to the internal 16 kHz synthesis rate."
+                    ),
+                    "shb_grid_index": "Index of the five-point upper SHB smoothing grid in TS 26.443.",
                     "midpoint_lsf_weight_index": (
                         "Index in the GENERIC 5-bit or VOICED 4-bit stock midpoint LSF table, by branch."
                     ),

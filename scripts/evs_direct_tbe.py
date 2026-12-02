@@ -55,6 +55,12 @@ _FIRST_LSF = np.array([
 ], dtype=np.float32)
 
 
+# TS 26.443, lsf_q_cb_3b and mirror_point_q_cb, in normalized cycles per sample.
+_FIFTH_INCREMENT = np.array([0.02070812, 0.02978384, 0.03800822, 0.04548685,
+                             0.05307309, 0.06137543, 0.07216742, 0.09013262], dtype=np.float32)
+_MIRROR_OFFSET = np.array([0.01436178, 0.02111641, 0.02735687, 0.03712105], dtype=np.float32)
+
+
 def _tbe_mode(words, mask):
     # GENERIC/VOICED SWB/TBE with sharpening, plus unsharpened GENERIC.
     # TRANSITION has a variable bit offset even at the same core bitrate.
@@ -99,3 +105,39 @@ def superhighband_first_lsf(direct_octets, direct_octet_mask):
     index[direct] = (words[..., 30][direct] >> 1) & 15
     lsf[direct] = _FIRST_LSF[index[direct]]
     return index, lsf
+
+def superhighband_tenth_lsf(direct_octets, direct_octet_mask):
+    """Exact tenth post-spacing SHB LSF, or NaN when the direct condition is absent.
+
+    If the second prototype index begins with one, every compatible lower-LSF
+    codebook and mapping grid leaves the highest flipped LSF fixed. The smallest
+    first prototype hits the stock upper spacing guard (SPC_plus).
+    """
+    words, mask = _observations(direct_octets, direct_octet_mask)
+    packed = words[..., 30]
+    valid = _tbe_mode(words, mask) & mask[..., 30] & ((packed & 1) != 0)
+    first = (packed >> 1) & 15
+    spacing_limit = np.float32(.5) - np.float32(.0234952) * np.float32(1.001)
+    fixed = np.minimum(np.float32(.5) - _FIRST_LSF[first], spacing_limit)
+    return np.where(valid, fixed, np.float32(np.nan))
+
+
+def superhighband_spectral_tail(direct_octets, direct_octet_mask):
+    """Read TBE prototype spacing and upper-grid controls from the last octet.
+
+    Field indices use -1 for absent data. The fourth spacing index supplies only
+    its low bit. The fifth spacing and mirror offset are pre-reordering additive
+    codebook terms in normalized cycles/sample, not absolute filter frequencies.
+    """
+    words, mask = _observations(direct_octets, direct_octet_mask)
+    valid = _tbe_mode(words, mask) & mask[..., 32]
+    tail = words[..., 32]
+    # Fifth LSF follows four preceding indices of widths 4, 4, 3 and 3.
+    # Its 3 bits and both 2-bit mapping indices immediately follow bit 256.
+    low_bit = np.where(valid, tail >> 7, -1).astype(np.int8)
+    fifth = np.where(valid, (tail >> 4) & 7, -1).astype(np.int8)
+    mirror = np.where(valid, (tail >> 2) & 3, -1).astype(np.int8)
+    grid = np.where(valid, tail & 3, -1).astype(np.int8)
+    increment = np.where(valid, _FIFTH_INCREMENT[fifth], np.float32(np.nan))
+    offset = np.where(valid, _MIRROR_OFFSET[mirror], np.float32(np.nan))
+    return low_bit, fifth, increment, mirror, offset, grid

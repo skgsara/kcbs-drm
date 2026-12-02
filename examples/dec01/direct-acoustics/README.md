@@ -2,6 +2,9 @@
 
 The receiver uses the packet layout previously verified on both November 27 frequencies. The coverage table below uses two other recordings, the November 15 3205 kHz IQ and `6140you.wav`. Each complete projected word supplies the mode and 21 clear payload octets. Packet loss can further reduce that set. Each reported field requires receipts for the octets that determine it. The receiver reads no other recording, known bulletin, or clear audio stream to generate these outputs. [Packet mapping check](../../nov27/validation/iq-projection-score.json)
 
+The same packet layout now gives four spectral controls from its final observed octet in supported GENERIC and VOICED TBE words. Another received bit determines the exact highest quantized line spectral frequency whenever the compatible stock filters agree. The five-minute November 28 6140 kHz recording supplied the controls on 8,018 words and the exact coefficient on 1,648. [Decoder fields and radio verification](tbe-spectral-tail/README.md)
+
+
 | From the three reception passes combined | 3205 kHz | 6140 kHz |
 | --- | ---: | ---: |
 | Complete transport groups | 121 | 131 |

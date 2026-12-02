@@ -2,6 +2,8 @@
 
 The experimental receiver reproduced **296.8 seconds** of the November 28 broadcast from the 6140 kHz IQ recording alone. It improved eSTOI against the independently received AM on both fixed passages, from 0.26131 to **0.27032** and from 0.20726 to **0.21459**. Both estimates still fall well below the roadmap's 0.60 speech criterion. Listen to the signed PCM exactly as rendered, including its audible artifacts. [57–76 seconds](nov28-57-76.wav) · [95–114 seconds](nov28-95-114.wav) · [Full IQ replay receipt](replay.json)
 
+The same command also read the original headerless float32 release with `--sample-rate 12000`. All 3,600,000 complex samples yielded the same 14,840 received slots and the same 9,497,600 signed playback samples as the lossless WAV representation. [Native CF32 replay](native-cf32.json) · [Original public recording](https://github.com/skgsara/kcbs-drm/releases/tag/samples-2026-11-28)
+
 ## Run from an IQ recording
 
 From a clean checkout, install the receiver and the optional Korean acoustic feature extractor once. Python 3.11 or newer is required. The model preparation command downloads revision `a6162331bac7e12c609ffe34c0a641b3efa6df62` of the public int8 ONNX model, verifies its SHA-256, extracts the first nine Transformer blocks, and verifies the derived graph. Alternatively, supply the original downloaded model to `prepare_model.py --source path/to/model_int8.onnx`. The 73 KiB numerical equalizer is included here. [Receiver build prerequisites](../../../../../../build/README.md) · [Original model revision and license](https://huggingface.co/XDcobra/wav2vec2-large-xlsr-53-korean-ONNX/tree/a6162331bac7e12c609ffe34c0a641b3efa6df62) · [Pinned model installer](prepare_model.py)
