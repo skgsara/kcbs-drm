@@ -269,3 +269,7 @@ The next measurement:
 The KiwiSDR, Dream and DecDRM integrations in [roadmap.md](roadmap.md) follow.
 
 **C · Closed.** The 2^32 seed scan finished with no match and was reviewed, so A2's decision stands and the key side stops here. Optional follow-ups from the seed-scan review are listed in the [session handoff](iq-only-handoff-2026-11-30.md).
+
+### Single-IQ music estimate on the November 27 passage
+
+`--estimate-music` renders the native word timeline through a donor-trained 32-band estimator and a 20 ms phase-consistency reconstruction. Each November 27 frequency independently yielded the same 600 estimated music frames. Low-band spectral distance fell from **11.094 to 10.041 dB**, or 72.40% interpolated equivalent erasure on the historical curve. The 75% endpoint is 10.488 dB and the 25% target is 3.516 dB. All three held-out public music recordings improved with the coarse renderer. The tested 159-bin spectral-detail prediction increased the error to 10.224 dB on air. Even true bin magnitudes with the original receiver noise phase yielded 7.392 dB in the offline control. [Registered music study](../examples/dec01/direct-acoustics/music-error-budget/README.md) · [Receiver playback, coverage and clean replay](../examples/receiver-control/estimated-music/README.md)

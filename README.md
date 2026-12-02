@@ -813,3 +813,11 @@ version 3](LICENSE) (`GPL-3.0-only`). For the Dream and FAAD2 sources, see the
 [third-party notices](docs/NOTICE.md) and [upstream license](docs/COPYING.FAAD2).
 The [KCBSDRM contribution](contrib/kcbsdrm/README.md) carries its own license notice.
 The 3GPP EVS reference codec is not redistributed here.
+
+### Listen to the music estimate from one IQ recording
+
+```sh
+python scripts/receive_drm_iq.py capture.wav work/music-playback --estimate-music
+```
+
+Open `work/music-playback/estimated-music/estimate-001.wav`. Add `--reacquire` to combine overlapping reception passes on the same file, or add `--waveform-speech` to write both estimates. The packaged music model uses 22 observed octets per 20 ms word. On the November 27 music excerpt it scored **10.041 dB** against the published historical reconstruction, down from 11.094 dB. The 25% frame-erasure target is **3.516 dB**. [Music receiver and coverage](examples/receiver-control/estimated-music/README.md) · [Music validation](examples/dec01/direct-acoustics/music-error-budget/README.md)

@@ -1,4 +1,4 @@
-# Received speech estimator
+# Receiver playback models
 
 `received-speech-v1.npz` contains the frozen numeric coefficients used by `receive_drm_iq.py --estimate-speech`. The two fitting stages estimate speech-band energy and its temporal changes. A separate donor-only scalar sets the fixed playback level. Model size, hash, exact donor list and rebuild instructions are recorded with the study. [Coefficient provenance](../examples/dec01/direct-acoustics/intelligibility-training/receiver-model.json) · [Rebuild and calibration](../examples/dec01/direct-acoustics/intelligibility-training/receiver.md)
 
@@ -14,3 +14,5 @@ python -B models/build_waveform_speech.py \
     work/dec02-spectrum/waveform-speech-objective/out/weights-0.npz \
     work/received-waveform-speech-v1.npz
 ```
+
+The music option uses `kcbs-music-estimator-v1.npz`. Its 1,649,363 bytes contain a spectrum predictor fitted on the Brahms, Fishin and Vibeace excerpts and the subsequent waveform-trained correction. The runtime assigns initial phase from the received frame coordinate, then applies twelve iterations of phase reconstruction. Rebuilding the archive from the preserved donor inputs reproduces its SHA-256. [Coefficients and source fingerprints](kcbs-music-estimator-v1.json) · [Builder](build_music_renderer.py) · [Playback and independent IQ tests](../examples/receiver-control/estimated-music/README.md)

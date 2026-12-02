@@ -1,0 +1,173 @@
+{
+  "protocol_sha256": "4ada89b6b27dbaddac2aea207382426112a0da0f91200095a7ff2a18320a9725",
+  "code_sha256": "64b1440b01f54a1d41b01b40979b3f4477a4ba72bfce2a8b5c98cc662822480b",
+  "previous_input_sha256": "d05fe668b98dee48cf8bcaeb4da798b07700c8aef5641ec46f60f4619ebd7f37",
+  "previous_training_sha256": "ca7bf986007298c861e4edf12e18196721806908c8e67ddf050bcfcac69ca166",
+  "previous_quality_sha256": "6bb042653973148e61779f52faa66c53610af3f55375173b5056a7c30b30258b",
+  "sources": {
+    "librosa-brahms": {
+      "file": "librosa-brahms.npz",
+      "sha256": "f57ee9b8fd304c2772e87a81d8106baf25fb9332871d75d9412371c49d7cc739",
+      "fold": 0,
+      "donors": [
+        "librosa-fishin",
+        "librosa-vibeace"
+      ],
+      "weights_sha256": "e966259485581f252f9f4a924db7e05983b8786a9a7c24c25ab3068de129760e",
+      "input_sha256": "ffb77b91ca374b551d48efb24058f59c2460fdec0e6a4d7a565fcdb8a86c91b9",
+      "prior_bands_npz_sha256": "d1dd5611864e1bf50d070a1f00d9f5fa330a6dcffa255aea016122e746f7a12e",
+      "prior_scored_waveform_sha256": "4c998b17de412c640c475ca1e7d595a1a6f72dd5b359705c74558e52ec6dd6e4",
+      "active_training_words": {
+        "librosa-fishin": 4490,
+        "librosa-vibeace": 3016
+      },
+      "available_words": 2292,
+      "scored_words": 2292,
+      "scored_native_start": 0,
+      "tcx_union_available_scored": 1051,
+      "shuffle_moved": 2273,
+      "scored_fine_ln_amplitude_sha256": {
+        "coarse": "6deb705ab5c1b4d9afc8f5a70fd5cad6caa7998286f4936294cc02d317a69bcd",
+        "candidate": "2dbdac8530a94c1360311f9250bf9437011ee04302977c8ba6d000cd25cbc3fa",
+        "shuffle": "236173dcfe0f71c3c0f9a8a6e0d39aba26e1bd8775788edd3bfcf9128b19d612"
+      },
+      "signed_scored_pcm_sha256": {
+        "coarse": "0cd49a7ed847745aea4e6e6864eb9a9c4db0a566d1c887e3b6a32dd210e22323",
+        "candidate": "333afd3e55be5eafe4c7fecfec8dabeb950ca6bac7b3f6fdf86348d9208297bb",
+        "shuffle": "c01a286aaa1d0a76a4b273ddce85870d3bc92c4174bb31b460015d8d76f1620b"
+      }
+    },
+    "librosa-fishin": {
+      "file": "librosa-fishin.npz",
+      "sha256": "9e7b7ed1ac7a9cecf1b23e2734ea9deebbda7b8222134560872deec69f764d95",
+      "fold": 1,
+      "donors": [
+        "librosa-brahms",
+        "librosa-vibeace"
+      ],
+      "weights_sha256": "7f5701a3f43f18d0be35bc70359044745c331d8aa88461bc3b73e69c36622cad",
+      "input_sha256": "b89e865988f528bb2d2223bb98fa938b770dd11ccbcdc5cf09a17fcc95968a54",
+      "prior_bands_npz_sha256": "48a8975da1fd5ad75fa0255c78496fb01ec831718e0f1c1ded311208b68704de",
+      "prior_scored_waveform_sha256": "9f7419ef0b5e301b82cd85874b6087a3f2b8c4a0b3987e84184c46185bd10a9b",
+      "active_training_words": {
+        "librosa-brahms": 2162,
+        "librosa-vibeace": 3016
+      },
+      "available_words": 4500,
+      "scored_words": 4500,
+      "scored_native_start": 0,
+      "tcx_union_available_scored": 2014,
+      "shuffle_moved": 4479,
+      "scored_fine_ln_amplitude_sha256": {
+        "coarse": "102379d827ce0641e8e7d3aac8a2c3760e3cbf31acbc6056b17c949a948fd234",
+        "candidate": "7e7fb20b643067bf9ebb5f8c52b0f8d33446dc0163e22e7103f22038afc5bab8",
+        "shuffle": "668e2ff3cb15d7cff789588749787fbde2cb2a2e5cffa5e67941d0c2721d6827"
+      },
+      "signed_scored_pcm_sha256": {
+        "coarse": "835f6f9a688d9f53ea7b46971d3784383ec987d1c9d3607ba3a143899618f69f",
+        "candidate": "6f000bb7190dd96c248911a6c4ac06f83fcac3da5b8ebb5f446476b54b0907b3",
+        "shuffle": "3259282fd2d0e2c1aba2d0a3ff79111f9b96de550e95a2785fab606ef545865f"
+      }
+    },
+    "librosa-vibeace": {
+      "file": "librosa-vibeace.npz",
+      "sha256": "1d4eed5a5c33f342f00c8ee31123267a361c8a448051f723073e379fbda68a27",
+      "fold": 2,
+      "donors": [
+        "librosa-brahms",
+        "librosa-fishin"
+      ],
+      "weights_sha256": "660124e4652d4ccfc03e10358eafee3b661b63cea88445f47410b83b88d52867",
+      "input_sha256": "99ff8e053c885ccb39efb60daecaa5da3ac40b349637dca6d8ff10625581d7ab",
+      "prior_bands_npz_sha256": "9fb3b8ad041e45eee687583172566b4a2a31e79c798e0d1c0817f8e93c83d615",
+      "prior_scored_waveform_sha256": "f82cd3aa1b48fcaacded31dc20b8df27c0093dd101b6d0edc97dd60a6f6b544a",
+      "active_training_words": {
+        "librosa-brahms": 2162,
+        "librosa-fishin": 4490
+      },
+      "available_words": 3073,
+      "scored_words": 3073,
+      "scored_native_start": 0,
+      "tcx_union_available_scored": 1785,
+      "shuffle_moved": 3056,
+      "scored_fine_ln_amplitude_sha256": {
+        "coarse": "48d682f8b7337b7fb58425faed7d400c5922cee6bb751f8cf9debb2200d109ec",
+        "candidate": "358452115217f48890f979b43cbcd46be69c37811cef4a09b091670c001a1ae8",
+        "shuffle": "002db03258bda50ae483050737e94704b444400bf782aadc5fe2107a918af8c7"
+      },
+      "signed_scored_pcm_sha256": {
+        "coarse": "d78ce397ea9f512515b0c2ac594cc0d37ed442ce6fb884f26019c709dc301667",
+        "candidate": "dd82566d5bc4008282784a3513ee2f90b6520653ab14ed2bb1059840f128ec4f",
+        "shuffle": "b7c331eb06cb271b93cd46426eacd14022d9d97dd23d82646d2c8476e14e4a45"
+      }
+    },
+    "3205": {
+      "file": "3205.npz",
+      "sha256": "8685498524342b625aef0a0a373378b96673089284cb84dd8c28e26a498e4623",
+      "fold": 3,
+      "donors": [
+        "librosa-brahms",
+        "librosa-fishin",
+        "librosa-vibeace"
+      ],
+      "weights_sha256": "49004f930ea76c160eddfa1bbb135a0b2ef56e203b7fec4c3904e2c375d67b56",
+      "input_sha256": "b620de99e86538578cc954a2aa1f980c9de1fcc0366b63f45f4a984f31cf9f15",
+      "prior_bands_npz_sha256": "266d766e8bd7684e29d6ee90286ee5740f4da5be7a4221a4b86776192bb53397",
+      "prior_scored_waveform_sha256": "bbaefcabb2db3642ea307b53b51a0bb4c4b5991bc954830c41f15a8a10416ae7",
+      "active_training_words": {
+        "librosa-brahms": 2162,
+        "librosa-fishin": 4490,
+        "librosa-vibeace": 3016
+      },
+      "available_words": 1320,
+      "scored_words": 600,
+      "scored_native_start": 2631293400,
+      "tcx_union_available_scored": 236,
+      "shuffle_moved": 1318,
+      "scored_fine_ln_amplitude_sha256": {
+        "coarse": "44c8fabbe7453aea8dd49ada6de38e5baf0574b3c2b23fff0ec1db4aa7a6410a",
+        "candidate": "fd078d55e29b895064d7b3ef06e6b72eca77e0128fa626d1fbb55a4ad24a2b3f",
+        "shuffle": "adb56b8591013c7e84c2f4254a8813227318fc37d9ee6603cf2bd1aab92809cb"
+      },
+      "signed_scored_pcm_sha256": {
+        "coarse": "cafb88b9e4a7463d250e6e86d8b36e5b9f187356c0379a53b5cd8dfea96ab62b",
+        "candidate": "e85b684d2cd10f66ac8f145fc2854df0fea5e8a9a284262938ab9864e2612c43",
+        "shuffle": "73ac5d31c781f659c313014999d972f8599877562d876f9af9d755ed5fe56304"
+      }
+    },
+    "6140": {
+      "file": "6140.npz",
+      "sha256": "6c42d42f72fdb13101a4219ea270d94014f4cb3c6a68883bb86b74e488c50e00",
+      "fold": 3,
+      "donors": [
+        "librosa-brahms",
+        "librosa-fishin",
+        "librosa-vibeace"
+      ],
+      "weights_sha256": "49004f930ea76c160eddfa1bbb135a0b2ef56e203b7fec4c3904e2c375d67b56",
+      "input_sha256": "221e3f1a8aa5f3bc9aaff65804fd7cddb23b273e301b8b7eee9fef0c16630d50",
+      "prior_bands_npz_sha256": "97626f6eea42349841f8423c5b53547fce29080abc1b77270b0a5ae3df32fe27",
+      "prior_scored_waveform_sha256": "bbaefcabb2db3642ea307b53b51a0bb4c4b5991bc954830c41f15a8a10416ae7",
+      "active_training_words": {
+        "librosa-brahms": 2162,
+        "librosa-fishin": 4490,
+        "librosa-vibeace": 3016
+      },
+      "available_words": 1340,
+      "scored_words": 600,
+      "scored_native_start": 2631293400,
+      "tcx_union_available_scored": 236,
+      "shuffle_moved": 1334,
+      "scored_fine_ln_amplitude_sha256": {
+        "coarse": "44c8fabbe7453aea8dd49ada6de38e5baf0574b3c2b23fff0ec1db4aa7a6410a",
+        "candidate": "fd078d55e29b895064d7b3ef06e6b72eca77e0128fa626d1fbb55a4ad24a2b3f",
+        "shuffle": "5fddef9259f2bb1a12e0d942bdcf39990786c9655ca3f8c38d2622e7937cda4e"
+      },
+      "signed_scored_pcm_sha256": {
+        "coarse": "cafb88b9e4a7463d250e6e86d8b36e5b9f187356c0379a53b5cd8dfea96ab62b",
+        "candidate": "e85b684d2cd10f66ac8f145fc2854df0fea5e8a9a284262938ab9864e2612c43",
+        "shuffle": "2a7077d4bc3b3b48120eade5a3f848a7e2f2d3a2c4c550ce5f1c418e24b646ca"
+      }
+    }
+  }
+}
