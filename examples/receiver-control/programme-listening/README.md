@@ -36,8 +36,12 @@ Both listening files contain mono signed 16-bit PCM at 32 kHz. Each received 20 
 | IQ input | Received words | Estimated time | Silence within playback |
 | --- | ---: | ---: | ---: |
 | Bundled Edogawa 6140 kHz FLAC, November 28, with reacquisition | 6,438 | 128.76 s | 48.04 s |
+| Original attached November 15 3205 kHz IQ WAV, with reacquisition | 8,087 | 161.74 s | 35.06 s |
+| Original attached `6140you.wav`, with reacquisition | 9,437 | 188.74 s | 124.86 s |
 | November 27 3205 kHz IQ WAV | 1,320 | 26.40 s | 0 s |
 | November 28 6140 kHz raw CF32 | 14,840 | 296.80 s | 0 s |
+
+On the two original attachments, the combined command reproduced the native projections previously recovered by the ordinary receiver. Both output tracks preserve all 26 received ranges on 3205 kHz and all 65 on 6140 kHz. There were zero clipped samples in the four complete WAVs. These two recordings supply coverage and listening examples. The published speech and music quality scores use the independently timed November 27 and 28 broadcasts. [Original-input checks and WAV hashes](original-recordings.json)
 
 The Edogawa and November 27 listening WAVs each reproduced separate full-context speech and music receptions byte for byte. The CF32 speech WAV reproduced the earlier raw-file replay. On the two fixed November 28 passages with independent AM audio, this speech estimator scored 0.270 and 0.215 eSTOI against the 0.60 intelligibility criterion. On the registered 12-second November 27 music excerpt, the full-context bass waveform scored 9.101 dB spectral distance against the aligned historical stock reference, down from 9.608 dB with the seven-source spectrum and the same bass synthesis. It also improved the distance against an independently matched CD recording from 11.234 to 10.703 dB. The roadmap criterion is 3.516 dB. These tracks provide acoustic estimates. The original KCBS speech words and complete programme waveform remain unverified. [Receptions](replays.json) · [Speech measurements and samples](../../dec01/direct-acoustics/contextual-speech/waveform-objective/headroom/README.md) · [Music measurements](../../dec01/direct-acoustics/music-donor-spectrum/artist-diversity/README.md)
 
@@ -47,3 +51,5 @@ A separate replay staged the runtime, fixed graph, and only the November 27 IQ r
 python examples/receiver-control/programme-listening/standalone.py \
   KCBS2_20261127T061722Z_3205kHz_IQ.wav /path/to/dream standalone-check.json
 ```
+
+A fresh replay with the added harmonic HQ and FD-BWE acoustic fields reproduced both listening WAVs. The manifest history identifies the exact version used for each replay. [Current standalone receipt](../../dec01/direct-acoustics/hq-harmonic-suffix/programme-clean.json) · [Manifest history](../../dec01/direct-acoustics/hq-harmonic-suffix/runtime-manifests.json)
