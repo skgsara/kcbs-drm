@@ -1,0 +1,3990 @@
+{
+  "protocol_sha256": "856dcdbee55397dedc8b4f75290fc4e235e480638e9f71d1248c33a18a55a792",
+  "waveform_seal_sha256": "288547af2ec4ce8b2689a83cca59fd742bd9a76676802c831bf95d9db313527d",
+  "code_sha256": "0149c5d8d81ebb6e722bdc92d159465fe88102395c50453c1b040608ec454f5f",
+  "prior_lexical_sha256": "d8e723b790d28398f3dc04a0cb5db782a8d38099650323f553b343b7c97a5eaf",
+  "recognizer_sha256": "f03e2a8166953c25ba274ce6481a762cfa33007ec1c70a68888f0f9f21697d68",
+  "asr_model_sha256": "eea36124087fed26c59996a4761519458e3bd185e8ea9d9865ad8760c4a1d989",
+  "metric_sha256": "b29e8a7eb229c6dfe764d2e87922bfdb7c39575c79a0c797fd8e5fd762acd7c9",
+  "token_seal_sha256": "a3805faa7fc7840883aaf5bb9b212ea6686e5af1601ac0dd6909fa18ab143a57",
+  "references_sha256": "86186c04d5e3580ee53d578e4ae6f5481a9c0f292af83b6fac8ff99e4a62bc72",
+  "iq_sha256": "d1b38444030478c3155e09e8a6a3f4855e57fcefb3e533eed5c599c6749fbd32",
+  "rate_hz": 32000,
+  "samples": 4838400,
+  "source_seconds": 125.3119375,
+  "aggregate": {
+    "clean": {
+      "matched": {
+        "reference_characters": 501,
+        "hypothesis_characters": 493,
+        "edits": 176,
+        "reference_words": 181,
+        "hypothesis_words": 256,
+        "exact_ordered_words": 55,
+        "three_or_more": 30,
+        "utterances": 32,
+        "nonempty_hypotheses": 32,
+        "utterances_with_exact_word": 27,
+        "maximum_contiguous_syllables": 14,
+        "character_error_rate": 0.35129740518962077,
+        "exact_word_recall": 0.30386740331491713
+      },
+      "rotated": {
+        "reference_characters": 501,
+        "hypothesis_characters": 493,
+        "edits": 554,
+        "reference_words": 181,
+        "hypothesis_words": 256,
+        "exact_ordered_words": 2,
+        "three_or_more": 0,
+        "utterances": 32,
+        "nonempty_hypotheses": 32,
+        "utterances_with_exact_word": 2,
+        "maximum_contiguous_syllables": 2,
+        "character_error_rate": 1.1057884231536925,
+        "exact_word_recall": 0.011049723756906077
+      },
+      "median_estoi_vs_stock": 0.9557444232790663,
+      "at_or_above_060": 32,
+      "source_interval_rms_dbfs": -20.10845696412296,
+      "pcm16_rail_samples": 0,
+      "abs_pcm_ge_32767_samples": 0,
+      "matched_edits_saved_vs_rotated": 378,
+      "wav_sha256": "940b7621deb02ed365188bc0bd6ae182c36ee19c8bfc66b3d3778fdd1bd3483e",
+      "timed_tokens_sha256": "7349fc568ff8ab791721295e7edbd6a28b72661654d761eae6eab52ce8287c7a"
+    },
+    "stock": {
+      "matched": {
+        "reference_characters": 501,
+        "hypothesis_characters": 480,
+        "edits": 176,
+        "reference_words": 181,
+        "hypothesis_words": 256,
+        "exact_ordered_words": 55,
+        "three_or_more": 31,
+        "utterances": 32,
+        "nonempty_hypotheses": 32,
+        "utterances_with_exact_word": 27,
+        "maximum_contiguous_syllables": 15,
+        "character_error_rate": 0.35129740518962077,
+        "exact_word_recall": 0.30386740331491713
+      },
+      "rotated": {
+        "reference_characters": 501,
+        "hypothesis_characters": 480,
+        "edits": 549,
+        "reference_words": 181,
+        "hypothesis_words": 256,
+        "exact_ordered_words": 2,
+        "three_or_more": 0,
+        "utterances": 32,
+        "nonempty_hypotheses": 32,
+        "utterances_with_exact_word": 2,
+        "maximum_contiguous_syllables": 2,
+        "character_error_rate": 1.095808383233533,
+        "exact_word_recall": 0.011049723756906077
+      },
+      "median_estoi_vs_stock": 1.0,
+      "at_or_above_060": 32,
+      "source_interval_rms_dbfs": -20.43640104957671,
+      "pcm16_rail_samples": 0,
+      "abs_pcm_ge_32767_samples": 0,
+      "matched_edits_saved_vs_rotated": 373,
+      "wav_sha256": "88e3411e999d637b6c50ab47eb5d38b03a22b38a4c11fe7ec4a96751d5deb2ec",
+      "timed_tokens_sha256": "5eff9f75d435b41fabe4f1d741d039cda53deb0d8bfd5f4fccbfaafdeff4cf81"
+    },
+    "baseline": {
+      "matched": {
+        "reference_characters": 501,
+        "hypothesis_characters": 407,
+        "edits": 476,
+        "reference_words": 181,
+        "hypothesis_words": 197,
+        "exact_ordered_words": 1,
+        "three_or_more": 1,
+        "utterances": 32,
+        "nonempty_hypotheses": 32,
+        "utterances_with_exact_word": 1,
+        "maximum_contiguous_syllables": 3,
+        "character_error_rate": 0.9500998003992016,
+        "exact_word_recall": 0.0055248618784530384
+      },
+      "rotated": {
+        "reference_characters": 501,
+        "hypothesis_characters": 407,
+        "edits": 521,
+        "reference_words": 181,
+        "hypothesis_words": 197,
+        "exact_ordered_words": 0,
+        "three_or_more": 0,
+        "utterances": 32,
+        "nonempty_hypotheses": 32,
+        "utterances_with_exact_word": 0,
+        "maximum_contiguous_syllables": 1,
+        "character_error_rate": 1.0399201596806387,
+        "exact_word_recall": 0.0
+      },
+      "median_estoi_vs_stock": 0.3803596390198484,
+      "at_or_above_060": 0,
+      "source_interval_rms_dbfs": -17.98655084361913,
+      "pcm16_rail_samples": 2608,
+      "abs_pcm_ge_32767_samples": 5090,
+      "matched_edits_saved_vs_rotated": 45,
+      "wav_sha256": "2d134ad2b946729935d5a399d72b5b09338d2ff41e873ee09092932cc3550cca",
+      "timed_tokens_sha256": "388aafbcfe713b999ebefb759d9298949c1ca9948d9f91353c429e60a3be60b9"
+    },
+    "waveform": {
+      "matched": {
+        "reference_characters": 501,
+        "hypothesis_characters": 387,
+        "edits": 477,
+        "reference_words": 181,
+        "hypothesis_words": 194,
+        "exact_ordered_words": 0,
+        "three_or_more": 2,
+        "utterances": 32,
+        "nonempty_hypotheses": 32,
+        "utterances_with_exact_word": 0,
+        "maximum_contiguous_syllables": 4,
+        "character_error_rate": 0.9520958083832335,
+        "exact_word_recall": 0.0
+      },
+      "rotated": {
+        "reference_characters": 501,
+        "hypothesis_characters": 387,
+        "edits": 509,
+        "reference_words": 181,
+        "hypothesis_words": 194,
+        "exact_ordered_words": 0,
+        "three_or_more": 0,
+        "utterances": 32,
+        "nonempty_hypotheses": 32,
+        "utterances_with_exact_word": 0,
+        "maximum_contiguous_syllables": 2,
+        "character_error_rate": 1.0159680638722555,
+        "exact_word_recall": 0.0
+      },
+      "median_estoi_vs_stock": 0.3972274871302594,
+      "at_or_above_060": 0,
+      "source_interval_rms_dbfs": -19.550278066152945,
+      "pcm16_rail_samples": 2823,
+      "abs_pcm_ge_32767_samples": 5682,
+      "matched_edits_saved_vs_rotated": 32,
+      "wav_sha256": "0ee45031b49e04d4a88f6a9c8e0bd1e0797aaa4f5bb9acca31ddc01634ef2e38",
+      "timed_tokens_sha256": "aa30798a3dad348c6820165439c4367a097a0cf0c39c439ff2435224423dc993"
+    }
+  },
+  "utterances": [
+    {
+      "utterance": 0,
+      "filename": "kss-shard0-row-0000.wav",
+      "start_sample": 0,
+      "end_source_sample": 112849,
+      "end_scoring_bin_sample": 138880,
+      "rotated_reference_utterance": 1,
+      "reference_words_sha256": "89296cacecead0afe7e0acdb891a0ca3f7d82945a15bac6eee7e35c248109c1c",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.9340196989044015,
+          "rms_dbfs": -20.000002656439094,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "7e9950736202de42c93f22c5683d8d6e5f77011297c827a71b4cb7438bca7b0b",
+          "matched": {
+            "reference_characters": 16,
+            "hypothesis_characters": 15,
+            "edits": 12,
+            "reference_words": 6,
+            "hypothesis_words": 10,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 20,
+            "hypothesis_characters": 15,
+            "edits": 18,
+            "reference_words": 8,
+            "hypothesis_words": 10,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -20.46270620535523,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "00afafa0c0042a67fef4b2f52bb38052d1f4c705dfba3f2017d5c98cfa28d655",
+          "matched": {
+            "reference_characters": 16,
+            "hypothesis_characters": 15,
+            "edits": 11,
+            "reference_words": 6,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 5,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 20,
+            "hypothesis_characters": 15,
+            "edits": 19,
+            "reference_words": 8,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.3793172427798958,
+          "rms_dbfs": -20.243747073206283,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "85d231c539694ce341af2bdb5c5e75c9069b4789aca4b80ecb9f132fb05ec061",
+          "matched": {
+            "reference_characters": 16,
+            "hypothesis_characters": 14,
+            "edits": 15,
+            "reference_words": 6,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 20,
+            "hypothesis_characters": 14,
+            "edits": 19,
+            "reference_words": 8,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.4184907689490069,
+          "rms_dbfs": -24.256124626226278,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "f603f88db161298c5380061f1ed80b817ea7792a195ea67fee6a8f420791e399",
+          "matched": {
+            "reference_characters": 16,
+            "hypothesis_characters": 15,
+            "edits": 14,
+            "reference_words": 6,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 20,
+            "hypothesis_characters": 15,
+            "edits": 18,
+            "reference_words": 8,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 1,
+      "filename": "kss-shard0-row-0048.wav",
+      "start_sample": 138880,
+      "end_source_sample": 287746,
+      "end_scoring_bin_sample": 313600,
+      "rotated_reference_utterance": 2,
+      "reference_words_sha256": "bc21ee276b6d926e7a47e759e3cbfb08a6f771ffd303f07383da242057d6a41d",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.9589247203734795,
+          "rms_dbfs": -19.99999985786538,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "b1ef162cdc89fdf072e74289a1dcce509fea3cf2e4d9257acf5ce0e15564f25c",
+          "matched": {
+            "reference_characters": 20,
+            "hypothesis_characters": 20,
+            "edits": 4,
+            "reference_words": 8,
+            "hypothesis_words": 11,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 10,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 14,
+            "hypothesis_characters": 20,
+            "edits": 19,
+            "reference_words": 5,
+            "hypothesis_words": 11,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -20.471149672520106,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "b1ef162cdc89fdf072e74289a1dcce509fea3cf2e4d9257acf5ce0e15564f25c",
+          "matched": {
+            "reference_characters": 20,
+            "hypothesis_characters": 20,
+            "edits": 4,
+            "reference_words": 8,
+            "hypothesis_words": 11,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 10,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 14,
+            "hypothesis_characters": 20,
+            "edits": 19,
+            "reference_words": 5,
+            "hypothesis_words": 11,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.39703777552766184,
+          "rms_dbfs": -18.062611913963366,
+          "pcm16_rail_samples": 49,
+          "abs_pcm_ge_32767_samples": 52,
+          "hypothesis_words_sha256": "3144fbd9d6db408c998f3d87f9fba8cce3e0a8eed426b1f45f9f78e3a01ce16e",
+          "matched": {
+            "reference_characters": 20,
+            "hypothesis_characters": 14,
+            "edits": 19,
+            "reference_words": 8,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 14,
+            "hypothesis_characters": 14,
+            "edits": 14,
+            "reference_words": 5,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.4176429484468937,
+          "rms_dbfs": -20.582860086132627,
+          "pcm16_rail_samples": 8,
+          "abs_pcm_ge_32767_samples": 12,
+          "hypothesis_words_sha256": "5293d39a5da62db216b0beb91097bd243fd322be98398ff0fa75e4fec39437f9",
+          "matched": {
+            "reference_characters": 20,
+            "hypothesis_characters": 12,
+            "edits": 18,
+            "reference_words": 8,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 14,
+            "hypothesis_characters": 12,
+            "edits": 13,
+            "reference_words": 5,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 2,
+      "filename": "kss-shard0-row-0096.wav",
+      "start_sample": 313600,
+      "end_source_sample": 415575,
+      "end_scoring_bin_sample": 441600,
+      "rotated_reference_utterance": 3,
+      "reference_words_sha256": "6254249d07071dce33dce97f3bcbc87fb1b4d94987dc19079fcec70e3f4fdb75",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.9227310596893229,
+          "rms_dbfs": -20.355726703206468,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "562daa8cbc9dd7fdf3275d880452275daa811f5fa7d34803f62a90cad770b198",
+          "matched": {
+            "reference_characters": 14,
+            "hypothesis_characters": 13,
+            "edits": 3,
+            "reference_words": 5,
+            "hypothesis_words": 3,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 6,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 14,
+            "hypothesis_characters": 13,
+            "edits": 13,
+            "reference_words": 5,
+            "hypothesis_words": 3,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -20.654908942005687,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "90afe9bfb1aea050391a887e327552f2a480862c3b6cde1eb90630ad86163ce8",
+          "matched": {
+            "reference_characters": 14,
+            "hypothesis_characters": 13,
+            "edits": 1,
+            "reference_words": 5,
+            "hypothesis_words": 4,
+            "exact_ordered_words": 4,
+            "longest_contiguous_syllables": 9,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 14,
+            "hypothesis_characters": 13,
+            "edits": 13,
+            "reference_words": 5,
+            "hypothesis_words": 4,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.3568977038271665,
+          "rms_dbfs": -18.666069770273605,
+          "pcm16_rail_samples": 14,
+          "abs_pcm_ge_32767_samples": 18,
+          "hypothesis_words_sha256": "1d3631e730d0442485e883b7cd5781b3182b3a9e9b26a11e9e0e790c67710183",
+          "matched": {
+            "reference_characters": 14,
+            "hypothesis_characters": 10,
+            "edits": 14,
+            "reference_words": 5,
+            "hypothesis_words": 3,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 14,
+            "hypothesis_characters": 10,
+            "edits": 13,
+            "reference_words": 5,
+            "hypothesis_words": 3,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.3582106860579795,
+          "rms_dbfs": -21.189577149365732,
+          "pcm16_rail_samples": 16,
+          "abs_pcm_ge_32767_samples": 21,
+          "hypothesis_words_sha256": "17788b5426c4a2de3b947afaa5550cdf25bd47dcd392a568e97d83a79c1bf93e",
+          "matched": {
+            "reference_characters": 14,
+            "hypothesis_characters": 15,
+            "edits": 12,
+            "reference_words": 5,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 3,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 14,
+            "hypothesis_characters": 15,
+            "edits": 14,
+            "reference_words": 5,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 3,
+      "filename": "kss-shard0-row-0144.wav",
+      "start_sample": 441600,
+      "end_source_sample": 543720,
+      "end_scoring_bin_sample": 569600,
+      "rotated_reference_utterance": 4,
+      "reference_words_sha256": "a49ad2e0726886e07b410098710a81f61f56f1d01ec71faa9e95bbd1bbad5285",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.964812065702568,
+          "rms_dbfs": -20.000004656416746,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "d8cff7292ceedfd4faacef90ede2990b87bc08b8e46e61a577fef72ee291834a",
+          "matched": {
+            "reference_characters": 14,
+            "hypothesis_characters": 12,
+            "edits": 3,
+            "reference_words": 5,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 10,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 14,
+            "hypothesis_characters": 12,
+            "edits": 14,
+            "reference_words": 5,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -20.453469952571695,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "d8cff7292ceedfd4faacef90ede2990b87bc08b8e46e61a577fef72ee291834a",
+          "matched": {
+            "reference_characters": 14,
+            "hypothesis_characters": 12,
+            "edits": 3,
+            "reference_words": 5,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 10,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 14,
+            "hypothesis_characters": 12,
+            "edits": 14,
+            "reference_words": 5,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.39019766291666425,
+          "rms_dbfs": -18.634781087889138,
+          "pcm16_rail_samples": 118,
+          "abs_pcm_ge_32767_samples": 194,
+          "hypothesis_words_sha256": "b10a9f077630ae09750018ecee074d051ba8c563ef6fb02c9d3c906c30c209bd",
+          "matched": {
+            "reference_characters": 14,
+            "hypothesis_characters": 10,
+            "edits": 13,
+            "reference_words": 5,
+            "hypothesis_words": 4,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 14,
+            "hypothesis_characters": 10,
+            "edits": 14,
+            "reference_words": 5,
+            "hypothesis_words": 4,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.42478839460455675,
+          "rms_dbfs": -19.833670409929372,
+          "pcm16_rail_samples": 147,
+          "abs_pcm_ge_32767_samples": 259,
+          "hypothesis_words_sha256": "9ffd442f03efef534873b7d832ab008a4322892cfe34fe7f61def7b7993b490f",
+          "matched": {
+            "reference_characters": 14,
+            "hypothesis_characters": 9,
+            "edits": 13,
+            "reference_words": 5,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 14,
+            "hypothesis_characters": 9,
+            "edits": 14,
+            "reference_words": 5,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 4,
+      "filename": "kss-shard0-row-0192.wav",
+      "start_sample": 569600,
+      "end_source_sample": 671678,
+      "end_scoring_bin_sample": 697600,
+      "rotated_reference_utterance": 5,
+      "reference_words_sha256": "cc0c08cc060adde4ef7d750f43d60052374c540bb037708e75b7e5709d40522b",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.936743264681671,
+          "rms_dbfs": -20.000001423134776,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "7786f4ad558af10eec45eea74a39618283a5b3bc835e984001f7f21e4bae030e",
+          "matched": {
+            "reference_characters": 14,
+            "hypothesis_characters": 14,
+            "edits": 7,
+            "reference_words": 5,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 4,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 15,
+            "hypothesis_characters": 14,
+            "edits": 15,
+            "reference_words": 6,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -20.426740255456323,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "7cbd09fd62ed7bc5ee35d678db213e5a0ab3ff001ff80af1344a1e8429aacbe2",
+          "matched": {
+            "reference_characters": 14,
+            "hypothesis_characters": 13,
+            "edits": 7,
+            "reference_words": 5,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 6,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 15,
+            "hypothesis_characters": 13,
+            "edits": 14,
+            "reference_words": 6,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.38779853646725204,
+          "rms_dbfs": -20.460082958484662,
+          "pcm16_rail_samples": 8,
+          "abs_pcm_ge_32767_samples": 8,
+          "hypothesis_words_sha256": "0e65db7fe0150a95c5730e4f004b9ed99f4cd34aad3893090313c0e00151077c",
+          "matched": {
+            "reference_characters": 14,
+            "hypothesis_characters": 11,
+            "edits": 14,
+            "reference_words": 5,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 15,
+            "hypothesis_characters": 11,
+            "edits": 14,
+            "reference_words": 6,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.41022060827122364,
+          "rms_dbfs": -22.99176544399487,
+          "pcm16_rail_samples": 5,
+          "abs_pcm_ge_32767_samples": 5,
+          "hypothesis_words_sha256": "7c151af733557333a6f8a9d1d1f8450068aca4a2118601bb770367b5dd9fb072",
+          "matched": {
+            "reference_characters": 14,
+            "hypothesis_characters": 14,
+            "edits": 14,
+            "reference_words": 5,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 15,
+            "hypothesis_characters": 14,
+            "edits": 15,
+            "reference_words": 6,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 5,
+      "filename": "kss-shard0-row-0240.wav",
+      "start_sample": 697600,
+      "end_source_sample": 815188,
+      "end_scoring_bin_sample": 840960,
+      "rotated_reference_utterance": 6,
+      "reference_words_sha256": "5fbea31eea051666d3d9c721c07e1ba2dee413228646edd64fe60366d0227137",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.963998073018707,
+          "rms_dbfs": -19.999998276153804,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "660c51e96f74550e60b1f3d7d17fd0fdadaf90b75ce0ef9d15de6261c96538fe",
+          "matched": {
+            "reference_characters": 15,
+            "hypothesis_characters": 15,
+            "edits": 3,
+            "reference_words": 6,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 3,
+            "longest_contiguous_syllables": 7,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 9,
+            "hypothesis_characters": 15,
+            "edits": 15,
+            "reference_words": 5,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -20.33004738057347,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "455cef6ea165dfd77759f55af8134cffac5601faa3889a18a3e130ab30446fbb",
+          "matched": {
+            "reference_characters": 15,
+            "hypothesis_characters": 15,
+            "edits": 3,
+            "reference_words": 6,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 3,
+            "longest_contiguous_syllables": 7,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 9,
+            "hypothesis_characters": 15,
+            "edits": 15,
+            "reference_words": 5,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.33114937138303135,
+          "rms_dbfs": -18.608605487526763,
+          "pcm16_rail_samples": 5,
+          "abs_pcm_ge_32767_samples": 23,
+          "hypothesis_words_sha256": "216bd16ae225a9ba2523cb298e0c9796f790fd78ac709f8380634f51b605d174",
+          "matched": {
+            "reference_characters": 15,
+            "hypothesis_characters": 10,
+            "edits": 14,
+            "reference_words": 6,
+            "hypothesis_words": 4,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 9,
+            "hypothesis_characters": 10,
+            "edits": 10,
+            "reference_words": 5,
+            "hypothesis_words": 4,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.3846056460542931,
+          "rms_dbfs": -22.418223754535802,
+          "pcm16_rail_samples": 2,
+          "abs_pcm_ge_32767_samples": 18,
+          "hypothesis_words_sha256": "cf6012bf80c574e9cbdd82b463a80861fa0d1b73bdc6bdaa5242a7fe175ce23d",
+          "matched": {
+            "reference_characters": 15,
+            "hypothesis_characters": 8,
+            "edits": 14,
+            "reference_words": 6,
+            "hypothesis_words": 3,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 9,
+            "hypothesis_characters": 8,
+            "edits": 9,
+            "reference_words": 5,
+            "hypothesis_words": 3,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 6,
+      "filename": "kss-shard0-row-0288.wav",
+      "start_sample": 840960,
+      "end_source_sample": 908886,
+      "end_scoring_bin_sample": 935040,
+      "rotated_reference_utterance": 7,
+      "reference_words_sha256": "980fb4b5bfee916618ea3de4883bda823a1b72b31428a2667e0d0185b9efc364",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.9644378458278909,
+          "rms_dbfs": -19.999994629924398,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "c28b87bb7041618f28b8ef03d39b9dd7214092b048ca1fa257ec5ab65ddf1940",
+          "matched": {
+            "reference_characters": 9,
+            "hypothesis_characters": 8,
+            "edits": 5,
+            "reference_words": 5,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 12,
+            "hypothesis_characters": 8,
+            "edits": 11,
+            "reference_words": 3,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -20.335576066318545,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "c28b87bb7041618f28b8ef03d39b9dd7214092b048ca1fa257ec5ab65ddf1940",
+          "matched": {
+            "reference_characters": 9,
+            "hypothesis_characters": 8,
+            "edits": 5,
+            "reference_words": 5,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 12,
+            "hypothesis_characters": 8,
+            "edits": 11,
+            "reference_words": 3,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.47264371137247696,
+          "rms_dbfs": -20.04779732561643,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "9ff2de86391d791aae043872e4fdf6febda8c42be6cb3d2fc8a30285a2d5d7d9",
+          "matched": {
+            "reference_characters": 9,
+            "hypothesis_characters": 7,
+            "edits": 9,
+            "reference_words": 5,
+            "hypothesis_words": 4,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 12,
+            "hypothesis_characters": 7,
+            "edits": 11,
+            "reference_words": 3,
+            "hypothesis_words": 4,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.47860790104444995,
+          "rms_dbfs": -23.084987189816705,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "c005db1f2fc8e10bd6e7602257df4c6a5c31b283dc1c550862df565a2e2057cc",
+          "matched": {
+            "reference_characters": 9,
+            "hypothesis_characters": 7,
+            "edits": 9,
+            "reference_words": 5,
+            "hypothesis_words": 4,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 12,
+            "hypothesis_characters": 7,
+            "edits": 11,
+            "reference_words": 3,
+            "hypothesis_words": 4,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 7,
+      "filename": "kss-shard0-row-0336.wav",
+      "start_sample": 935040,
+      "end_source_sample": 1023168,
+      "end_scoring_bin_sample": 1048960,
+      "rotated_reference_utterance": 8,
+      "reference_words_sha256": "7b502ab61f28ae8b819d8bda127f41462918bf5b96096931877148acffeef867",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.9638977077758825,
+          "rms_dbfs": -19.999999284248577,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "d4cbe6a8980fade003c6d7a1b14339b89b887bea7384d36e6ecef342fcd7cac5",
+          "matched": {
+            "reference_characters": 12,
+            "hypothesis_characters": 11,
+            "edits": 3,
+            "reference_words": 3,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 9,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 22,
+            "hypothesis_characters": 11,
+            "edits": 22,
+            "reference_words": 8,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -20.56624563524728,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "41ad4a5194f58968f9a767c8518568489342412941504ef49d8b67293d7d44a8",
+          "matched": {
+            "reference_characters": 12,
+            "hypothesis_characters": 12,
+            "edits": 3,
+            "reference_words": 3,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 9,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 22,
+            "hypothesis_characters": 12,
+            "edits": 21,
+            "reference_words": 8,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.3932305906242022,
+          "rms_dbfs": -20.515863771147064,
+          "pcm16_rail_samples": 3,
+          "abs_pcm_ge_32767_samples": 5,
+          "hypothesis_words_sha256": "d38545cf8a0ddb07ef1514752756cb4abe04de2c9da89fc6d3b5c77f82ad94b7",
+          "matched": {
+            "reference_characters": 12,
+            "hypothesis_characters": 10,
+            "edits": 12,
+            "reference_words": 3,
+            "hypothesis_words": 4,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 22,
+            "hypothesis_characters": 10,
+            "edits": 22,
+            "reference_words": 8,
+            "hypothesis_words": 4,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.40711701209186696,
+          "rms_dbfs": -23.24442653587175,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "71f8ecf3618c996d3e48b81426dd7624d99733bcf66befa968340938be9243ac",
+          "matched": {
+            "reference_characters": 12,
+            "hypothesis_characters": 9,
+            "edits": 12,
+            "reference_words": 3,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 22,
+            "hypothesis_characters": 9,
+            "edits": 20,
+            "reference_words": 8,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 8,
+      "filename": "kss-shard0-row-0384.wav",
+      "start_sample": 1048960,
+      "end_source_sample": 1230199,
+      "end_scoring_bin_sample": 1256320,
+      "rotated_reference_utterance": 9,
+      "reference_words_sha256": "f52498a0a74aedfb0325ef0b9988902cea52290e7394813eadcda669a26ea715",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.957393694957653,
+          "rms_dbfs": -19.999999141166146,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "92729094002e9cda6ff164db8c6c76f3d0570aba846b9cc95a47b90553287b0b",
+          "matched": {
+            "reference_characters": 22,
+            "hypothesis_characters": 20,
+            "edits": 9,
+            "reference_words": 8,
+            "hypothesis_words": 12,
+            "exact_ordered_words": 4,
+            "longest_contiguous_syllables": 8,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 14,
+            "hypothesis_characters": 20,
+            "edits": 20,
+            "reference_words": 4,
+            "hypothesis_words": 12,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -20.314248116626125,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "cb100886d500c85697d4fdaeaa9c3a040d8b3cdf351f48af82803fcc52e19a4c",
+          "matched": {
+            "reference_characters": 22,
+            "hypothesis_characters": 20,
+            "edits": 10,
+            "reference_words": 8,
+            "hypothesis_words": 12,
+            "exact_ordered_words": 3,
+            "longest_contiguous_syllables": 8,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 14,
+            "hypothesis_characters": 20,
+            "edits": 20,
+            "reference_words": 4,
+            "hypothesis_words": 12,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.37529554615372157,
+          "rms_dbfs": -17.710760807424897,
+          "pcm16_rail_samples": 36,
+          "abs_pcm_ge_32767_samples": 93,
+          "hypothesis_words_sha256": "2c8a5698e9f25877378e4d8cf3696f64e455d0d34c0775cb7f1b785067dcd364",
+          "matched": {
+            "reference_characters": 22,
+            "hypothesis_characters": 17,
+            "edits": 21,
+            "reference_words": 8,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 14,
+            "hypothesis_characters": 17,
+            "edits": 17,
+            "reference_words": 4,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.3929964520082507,
+          "rms_dbfs": -20.37219827954091,
+          "pcm16_rail_samples": 4,
+          "abs_pcm_ge_32767_samples": 6,
+          "hypothesis_words_sha256": "951df895fb1dee5d95555a2ba3ad441740896ec3f4a32f233a332e44a553bc45",
+          "matched": {
+            "reference_characters": 22,
+            "hypothesis_characters": 18,
+            "edits": 21,
+            "reference_words": 8,
+            "hypothesis_words": 10,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 14,
+            "hypothesis_characters": 18,
+            "edits": 17,
+            "reference_words": 4,
+            "hypothesis_words": 10,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 9,
+      "filename": "kss-shard0-row-0432.wav",
+      "start_sample": 1256320,
+      "end_source_sample": 1389907,
+      "end_scoring_bin_sample": 1415680,
+      "rotated_reference_utterance": 10,
+      "reference_words_sha256": "9baaa4476d10a6abb2015cca2b6b68e1e5b318cd6de42155f825c2bbe6dba5aa",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.9706318573934651,
+          "rms_dbfs": -20.00000244445559,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "2e9425ba8b398ff2980d16aa3774d216c1a61d190dc49ddb09519dbb91c06490",
+          "matched": {
+            "reference_characters": 14,
+            "hypothesis_characters": 14,
+            "edits": 3,
+            "reference_words": 4,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 7,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 9,
+            "hypothesis_characters": 14,
+            "edits": 13,
+            "reference_words": 3,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -20.272996133381046,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "2e9425ba8b398ff2980d16aa3774d216c1a61d190dc49ddb09519dbb91c06490",
+          "matched": {
+            "reference_characters": 14,
+            "hypothesis_characters": 14,
+            "edits": 3,
+            "reference_words": 4,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 7,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 9,
+            "hypothesis_characters": 14,
+            "edits": 13,
+            "reference_words": 3,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.3658975597547668,
+          "rms_dbfs": -14.7119947334283,
+          "pcm16_rail_samples": 533,
+          "abs_pcm_ge_32767_samples": 1096,
+          "hypothesis_words_sha256": "49ebe14a5128a180c8e776b60fb3ee962e3898b5e31cce009e8cde625b2990d3",
+          "matched": {
+            "reference_characters": 14,
+            "hypothesis_characters": 6,
+            "edits": 13,
+            "reference_words": 4,
+            "hypothesis_words": 3,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 9,
+            "hypothesis_characters": 6,
+            "edits": 9,
+            "reference_words": 3,
+            "hypothesis_words": 3,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.38571529984970704,
+          "rms_dbfs": -15.20512564194603,
+          "pcm16_rail_samples": 613,
+          "abs_pcm_ge_32767_samples": 1276,
+          "hypothesis_words_sha256": "f628d5f336e27a470273172370a8e75f240b114143265d16dd2647ecd758ebf0",
+          "matched": {
+            "reference_characters": 14,
+            "hypothesis_characters": 8,
+            "edits": 14,
+            "reference_words": 4,
+            "hypothesis_words": 4,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 9,
+            "hypothesis_characters": 8,
+            "edits": 9,
+            "reference_words": 3,
+            "hypothesis_words": 4,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 10,
+      "filename": "kss-shard0-row-0480.wav",
+      "start_sample": 1415680,
+      "end_source_sample": 1498667,
+      "end_scoring_bin_sample": 1524480,
+      "rotated_reference_utterance": 11,
+      "reference_words_sha256": "86d1f2a13556be098a44e4f09d0570026cb57bb2cf52b30e842ac6aa36792ad0",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.9479108872276362,
+          "rms_dbfs": -19.99999848246025,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "e6dd9e12381725d951bb3f1fad45a9b59351281bfd848534340e4ec09f65e80b",
+          "matched": {
+            "reference_characters": 9,
+            "hypothesis_characters": 10,
+            "edits": 1,
+            "reference_words": 3,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 9,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 16,
+            "hypothesis_characters": 10,
+            "edits": 16,
+            "reference_words": 6,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -20.47831462016932,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "e6dd9e12381725d951bb3f1fad45a9b59351281bfd848534340e4ec09f65e80b",
+          "matched": {
+            "reference_characters": 9,
+            "hypothesis_characters": 10,
+            "edits": 1,
+            "reference_words": 3,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 9,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 16,
+            "hypothesis_characters": 10,
+            "edits": 16,
+            "reference_words": 6,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.4073510670029533,
+          "rms_dbfs": -19.19006471826648,
+          "pcm16_rail_samples": 27,
+          "abs_pcm_ge_32767_samples": 35,
+          "hypothesis_words_sha256": "220cd269c088726fca1abb825543edd4cab63cf85848cdf08b4ef4c0a939b70f",
+          "matched": {
+            "reference_characters": 9,
+            "hypothesis_characters": 10,
+            "edits": 8,
+            "reference_words": 3,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 16,
+            "hypothesis_characters": 10,
+            "edits": 16,
+            "reference_words": 6,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.4069767629773249,
+          "rms_dbfs": -22.611848040827965,
+          "pcm16_rail_samples": 11,
+          "abs_pcm_ge_32767_samples": 12,
+          "hypothesis_words_sha256": "136366389d2c980fd9c13b773212c3a5e7020e8f3d3c691e8dd24cec009e76f0",
+          "matched": {
+            "reference_characters": 9,
+            "hypothesis_characters": 10,
+            "edits": 10,
+            "reference_words": 3,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 16,
+            "hypothesis_characters": 10,
+            "edits": 16,
+            "reference_words": 6,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 11,
+      "filename": "kss-shard0-row-0528.wav",
+      "start_sample": 1524480,
+      "end_source_sample": 1651188,
+      "end_scoring_bin_sample": 1676800,
+      "rotated_reference_utterance": 12,
+      "reference_words_sha256": "bb7562f8be15f703a76908d4828233efabd1edd6c0e6279e9cdc23bac022042d",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.9518157361177617,
+          "rms_dbfs": -19.99999930457539,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "ace87e1ebf13400b846cd424a14ecf85eadd04682349c3fea3c9532179b889c0",
+          "matched": {
+            "reference_characters": 16,
+            "hypothesis_characters": 15,
+            "edits": 3,
+            "reference_words": 6,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 3,
+            "longest_contiguous_syllables": 10,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 8,
+            "hypothesis_characters": 15,
+            "edits": 15,
+            "reference_words": 4,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -20.29738438003397,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "ace87e1ebf13400b846cd424a14ecf85eadd04682349c3fea3c9532179b889c0",
+          "matched": {
+            "reference_characters": 16,
+            "hypothesis_characters": 15,
+            "edits": 3,
+            "reference_words": 6,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 3,
+            "longest_contiguous_syllables": 10,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 8,
+            "hypothesis_characters": 15,
+            "edits": 15,
+            "reference_words": 4,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.4123850657261296,
+          "rms_dbfs": -17.35798536962271,
+          "pcm16_rail_samples": 61,
+          "abs_pcm_ge_32767_samples": 138,
+          "hypothesis_words_sha256": "049a0ce17d61cabd2346a7956a1a092bed3a19ecd80368cbe6b0d2ba805f0c5e",
+          "matched": {
+            "reference_characters": 16,
+            "hypothesis_characters": 13,
+            "edits": 14,
+            "reference_words": 6,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 8,
+            "hypothesis_characters": 13,
+            "edits": 13,
+            "reference_words": 4,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.4413416364143847,
+          "rms_dbfs": -20.58079943235164,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 4,
+          "hypothesis_words_sha256": "291853911e58f9d0a7e7ca5c6ad573f298d01e8b1dfe03cddb9e93d7bb4ba7ba",
+          "matched": {
+            "reference_characters": 16,
+            "hypothesis_characters": 12,
+            "edits": 12,
+            "reference_words": 6,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 8,
+            "hypothesis_characters": 12,
+            "edits": 12,
+            "reference_words": 4,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 12,
+      "filename": "kss-shard0-row-0576.wav",
+      "start_sample": 1676800,
+      "end_source_sample": 1774875,
+      "end_scoring_bin_sample": 1800960,
+      "rotated_reference_utterance": 13,
+      "reference_words_sha256": "d3d9c917497bfed99b73a5bff81a46a43f86b53b0475ce8b2dbf74cdc781e701",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.9551674467848754,
+          "rms_dbfs": -20.00000122114994,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "1750c18b102c9993cd0741eb882c8864000fa159b379e7bb91e3768954e1b1a8",
+          "matched": {
+            "reference_characters": 8,
+            "hypothesis_characters": 9,
+            "edits": 3,
+            "reference_words": 4,
+            "hypothesis_words": 4,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 6,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 20,
+            "hypothesis_characters": 9,
+            "edits": 18,
+            "reference_words": 6,
+            "hypothesis_words": 4,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -20.252063054852528,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "68393e26c3b0b55a53ca08fefe17700cc493dfa1c1a86b51644e9d541366b322",
+          "matched": {
+            "reference_characters": 8,
+            "hypothesis_characters": 8,
+            "edits": 3,
+            "reference_words": 4,
+            "hypothesis_words": 4,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 5,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 20,
+            "hypothesis_characters": 8,
+            "edits": 19,
+            "reference_words": 6,
+            "hypothesis_words": 4,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.36221345103602726,
+          "rms_dbfs": -17.209361993248642,
+          "pcm16_rail_samples": 242,
+          "abs_pcm_ge_32767_samples": 461,
+          "hypothesis_words_sha256": "866ad355c5bcbf74c824e89af1e1b5a5762026608c012b735069e2108c63db71",
+          "matched": {
+            "reference_characters": 8,
+            "hypothesis_characters": 9,
+            "edits": 9,
+            "reference_words": 4,
+            "hypothesis_words": 3,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 20,
+            "hypothesis_characters": 9,
+            "edits": 20,
+            "reference_words": 6,
+            "hypothesis_words": 3,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.37719350026394954,
+          "rms_dbfs": -18.595444859890446,
+          "pcm16_rail_samples": 177,
+          "abs_pcm_ge_32767_samples": 368,
+          "hypothesis_words_sha256": "edbe0232b63610a995b6c45dec6a108c8440fab635043f64d72630f4e201dc18",
+          "matched": {
+            "reference_characters": 8,
+            "hypothesis_characters": 6,
+            "edits": 8,
+            "reference_words": 4,
+            "hypothesis_words": 2,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 20,
+            "hypothesis_characters": 6,
+            "edits": 20,
+            "reference_words": 6,
+            "hypothesis_words": 2,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 13,
+      "filename": "kss-shard0-row-0624.wav",
+      "start_sample": 1800960,
+      "end_source_sample": 1947381,
+      "end_scoring_bin_sample": 1973120,
+      "rotated_reference_utterance": 14,
+      "reference_words_sha256": "b41435fbdf1df157b808254d447a0693717ac2b707c091a821ec30084023fc3a",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.9638746768404759,
+          "rms_dbfs": -19.999997774360388,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "cf21d82c87dd1a21bf59e7ffb631b2d17f9e58d2bfd94c7fe624f41659737d69",
+          "matched": {
+            "reference_characters": 20,
+            "hypothesis_characters": 22,
+            "edits": 12,
+            "reference_words": 6,
+            "hypothesis_words": 12,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 4,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 12,
+            "hypothesis_characters": 22,
+            "edits": 20,
+            "reference_words": 4,
+            "hypothesis_words": 12,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -20.26771459483851,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "ebd4b02883750e69a93a9f603008021206c3bd7782eb7348dda0d3b05b51abf4",
+          "matched": {
+            "reference_characters": 20,
+            "hypothesis_characters": 19,
+            "edits": 13,
+            "reference_words": 6,
+            "hypothesis_words": 11,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 4,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 12,
+            "hypothesis_characters": 19,
+            "edits": 18,
+            "reference_words": 4,
+            "hypothesis_words": 11,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.4223146419974818,
+          "rms_dbfs": -17.726489451907838,
+          "pcm16_rail_samples": 41,
+          "abs_pcm_ge_32767_samples": 94,
+          "hypothesis_words_sha256": "1e5d737e5e8791820f2a5564a015bc861f4140771262da13d68fedb7f24843e8",
+          "matched": {
+            "reference_characters": 20,
+            "hypothesis_characters": 21,
+            "edits": 19,
+            "reference_words": 6,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 3,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 12,
+            "hypothesis_characters": 21,
+            "edits": 19,
+            "reference_words": 4,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.43945357351381237,
+          "rms_dbfs": -19.591457422473702,
+          "pcm16_rail_samples": 11,
+          "abs_pcm_ge_32767_samples": 34,
+          "hypothesis_words_sha256": "7ceb4efc10e70ac73fbf2c878073d1630f8084e5ec585ecd8d409d89f81a9eef",
+          "matched": {
+            "reference_characters": 20,
+            "hypothesis_characters": 21,
+            "edits": 16,
+            "reference_words": 6,
+            "hypothesis_words": 10,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 4,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 12,
+            "hypothesis_characters": 21,
+            "edits": 20,
+            "reference_words": 4,
+            "hypothesis_words": 10,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 14,
+      "filename": "kss-shard0-row-0672.wav",
+      "start_sample": 1973120,
+      "end_source_sample": 2053094,
+      "end_scoring_bin_sample": 2078720,
+      "rotated_reference_utterance": 15,
+      "reference_words_sha256": "3138306ab9e5ecd368d66e0f3efcb3ae8d16c452891894ff32c1a839696731c0",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.9630991674927256,
+          "rms_dbfs": -19.999998688327054,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "f462260c862735672176fdfd2cc040572240a9cdefd3a0777c2470e912835d17",
+          "matched": {
+            "reference_characters": 12,
+            "hypothesis_characters": 11,
+            "edits": 5,
+            "reference_words": 4,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 4,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 16,
+            "hypothesis_characters": 11,
+            "edits": 14,
+            "reference_words": 6,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -20.328179613857632,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "0fb5d3f7d199504cb5cf31f28044da7075b578326a36b5655f8de3484eba45fd",
+          "matched": {
+            "reference_characters": 12,
+            "hypothesis_characters": 11,
+            "edits": 3,
+            "reference_words": 4,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 6,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 16,
+            "hypothesis_characters": 11,
+            "edits": 13,
+            "reference_words": 6,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.4457702932940835,
+          "rms_dbfs": -20.45613966088891,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "a421d3094372bd040edee1b69bce72533e2c0f33aa7554c2e7cfc83583baa75f",
+          "matched": {
+            "reference_characters": 12,
+            "hypothesis_characters": 11,
+            "edits": 11,
+            "reference_words": 4,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 16,
+            "hypothesis_characters": 11,
+            "edits": 14,
+            "reference_words": 6,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.4587465406846434,
+          "rms_dbfs": -23.923410118742574,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "d2a9c425dec561f784c5e22960b88ee37eaa30d9c9fc7639c5dcc17a4cf852cd",
+          "matched": {
+            "reference_characters": 12,
+            "hypothesis_characters": 8,
+            "edits": 11,
+            "reference_words": 4,
+            "hypothesis_words": 3,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 16,
+            "hypothesis_characters": 8,
+            "edits": 15,
+            "reference_words": 6,
+            "hypothesis_words": 3,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 15,
+      "filename": "kss-shard0-row-0720.wav",
+      "start_sample": 2078720,
+      "end_source_sample": 2169915,
+      "end_scoring_bin_sample": 2195840,
+      "rotated_reference_utterance": 16,
+      "reference_words_sha256": "40d840a9f4ae15cf35b47d8fe5cbf1db9ed89ffdaa1c8356ceeb23c7ab1a5b0b",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.9536485592066682,
+          "rms_dbfs": -19.99999984810675,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "263f632e7d06fe5fac3a1931daea0c898272afd638a3e0860a790f59eb327cdc",
+          "matched": {
+            "reference_characters": 16,
+            "hypothesis_characters": 17,
+            "edits": 7,
+            "reference_words": 6,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 6,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 14,
+            "hypothesis_characters": 17,
+            "edits": 17,
+            "reference_words": 7,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -20.35076676372299,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "1d3fdfb3d4f2ba2137183a6a8baa752a962cef6607da5dfe4d47f298b1d10775",
+          "matched": {
+            "reference_characters": 16,
+            "hypothesis_characters": 13,
+            "edits": 8,
+            "reference_words": 6,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 6,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 14,
+            "hypothesis_characters": 13,
+            "edits": 14,
+            "reference_words": 7,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.4011153463795977,
+          "rms_dbfs": -18.46753608901451,
+          "pcm16_rail_samples": 8,
+          "abs_pcm_ge_32767_samples": 8,
+          "hypothesis_words_sha256": "b86cf2b62bdcde0dcfe3971e6f3d01f763c77c847d48c79844aae905234ce5f9",
+          "matched": {
+            "reference_characters": 16,
+            "hypothesis_characters": 15,
+            "edits": 13,
+            "reference_words": 6,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 14,
+            "hypothesis_characters": 15,
+            "edits": 15,
+            "reference_words": 7,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.4083953439908126,
+          "rms_dbfs": -20.159921314698842,
+          "pcm16_rail_samples": 3,
+          "abs_pcm_ge_32767_samples": 3,
+          "hypothesis_words_sha256": "cef4e40161e899820aeaeaff337b070eaf1b96b4690df6ce3691b41f0a185097",
+          "matched": {
+            "reference_characters": 16,
+            "hypothesis_characters": 14,
+            "edits": 16,
+            "reference_words": 6,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 14,
+            "hypothesis_characters": 14,
+            "edits": 14,
+            "reference_words": 7,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 16,
+      "filename": "kss-shard0-row-0768.wav",
+      "start_sample": 2195840,
+      "end_source_sample": 2290323,
+      "end_scoring_bin_sample": 2316160,
+      "rotated_reference_utterance": 17,
+      "reference_words_sha256": "88a605430eb95bbd126b1742864ed8f649129cdefce5e6f6253a6ed130d473f7",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.9494122995655881,
+          "rms_dbfs": -19.999998591927408,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "962376eacd9b5bd2b2f7d114e9fdb18028f355438bcf07e2494d58041b40864d",
+          "matched": {
+            "reference_characters": 14,
+            "hypothesis_characters": 14,
+            "edits": 0,
+            "reference_words": 7,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 5,
+            "longest_contiguous_syllables": 14,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 16,
+            "hypothesis_characters": 14,
+            "edits": 15,
+            "reference_words": 5,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -20.33846308649538,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "962376eacd9b5bd2b2f7d114e9fdb18028f355438bcf07e2494d58041b40864d",
+          "matched": {
+            "reference_characters": 14,
+            "hypothesis_characters": 14,
+            "edits": 0,
+            "reference_words": 7,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 5,
+            "longest_contiguous_syllables": 14,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 16,
+            "hypothesis_characters": 14,
+            "edits": 15,
+            "reference_words": 5,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.4223462710875026,
+          "rms_dbfs": -16.711789910311882,
+          "pcm16_rail_samples": 42,
+          "abs_pcm_ge_32767_samples": 74,
+          "hypothesis_words_sha256": "b355f6256c9a4752f4ce6456169e6a692ed357723c8056300d89124b7ea893b5",
+          "matched": {
+            "reference_characters": 14,
+            "hypothesis_characters": 12,
+            "edits": 13,
+            "reference_words": 7,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 16,
+            "hypothesis_characters": 12,
+            "edits": 16,
+            "reference_words": 5,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.46007166418268286,
+          "rms_dbfs": -19.775417524558176,
+          "pcm16_rail_samples": 32,
+          "abs_pcm_ge_32767_samples": 46,
+          "hypothesis_words_sha256": "a8598b1ff8f3c7bf124cc33253b8b7a44e0a7e383a8f14222e320fe29f4c44e9",
+          "matched": {
+            "reference_characters": 14,
+            "hypothesis_characters": 11,
+            "edits": 14,
+            "reference_words": 7,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 16,
+            "hypothesis_characters": 11,
+            "edits": 14,
+            "reference_words": 5,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 17,
+      "filename": "kss-shard0-row-0816.wav",
+      "start_sample": 2316160,
+      "end_source_sample": 2401996,
+      "end_scoring_bin_sample": 2428160,
+      "rotated_reference_utterance": 18,
+      "reference_words_sha256": "80e7ad5532143014cb5ab4a83e3e2ab42f51cc7db40c9168683c1ead7024f29e",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.9524397632198618,
+          "rms_dbfs": -19.999997854737583,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "2a858fa5e4f3098800dfb4bc17df47ebc923a54da847698b20639762a959cc16",
+          "matched": {
+            "reference_characters": 16,
+            "hypothesis_characters": 16,
+            "edits": 7,
+            "reference_words": 5,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 6,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 20,
+            "hypothesis_characters": 16,
+            "edits": 17,
+            "reference_words": 5,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -20.349127337574217,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "e44b4f1f7d9c63a4d39c0917eb46d9713d75c782fcd1611eeb5f73e15b33c58d",
+          "matched": {
+            "reference_characters": 16,
+            "hypothesis_characters": 13,
+            "edits": 7,
+            "reference_words": 5,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 4,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 20,
+            "hypothesis_characters": 13,
+            "edits": 17,
+            "reference_words": 5,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.39524317586153124,
+          "rms_dbfs": -17.201820750406885,
+          "pcm16_rail_samples": 38,
+          "abs_pcm_ge_32767_samples": 51,
+          "hypothesis_words_sha256": "bacfb922c8231553af3830654a87e9b16ac2030467040a577fc7b3ab283290d1",
+          "matched": {
+            "reference_characters": 16,
+            "hypothesis_characters": 14,
+            "edits": 16,
+            "reference_words": 5,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 20,
+            "hypothesis_characters": 14,
+            "edits": 19,
+            "reference_words": 5,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.40478710490485365,
+          "rms_dbfs": -20.219467262909774,
+          "pcm16_rail_samples": 17,
+          "abs_pcm_ge_32767_samples": 17,
+          "hypothesis_words_sha256": "e0ef56a4879bdf4bc67bcab0b1607bb8479eaf5c48b18afc386143cf0b151fc1",
+          "matched": {
+            "reference_characters": 16,
+            "hypothesis_characters": 9,
+            "edits": 16,
+            "reference_words": 5,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 20,
+            "hypothesis_characters": 9,
+            "edits": 20,
+            "reference_words": 5,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 18,
+      "filename": "kss-shard0-row-0864.wav",
+      "start_sample": 2428160,
+      "end_source_sample": 2547546,
+      "end_scoring_bin_sample": 2573440,
+      "rotated_reference_utterance": 19,
+      "reference_words_sha256": "a2b6a6ff95fe2e3a3c7857f0557f6fffbeb9923aace05fae9ab7350a46915362",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.9321668757182772,
+          "rms_dbfs": -20.63740988089925,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "c255e76950298521e159d467106263318999c367d80fcca664ab7926b32ea732",
+          "matched": {
+            "reference_characters": 20,
+            "hypothesis_characters": 22,
+            "edits": 9,
+            "reference_words": 5,
+            "hypothesis_words": 10,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 5,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 20,
+            "hypothesis_characters": 22,
+            "edits": 22,
+            "reference_words": 8,
+            "hypothesis_words": 10,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -21.115409807856324,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "0cf5a44a11673ebc511bf27b66f63073cf76f6aa9e6d6342a30608dd48a439b9",
+          "matched": {
+            "reference_characters": 20,
+            "hypothesis_characters": 20,
+            "edits": 8,
+            "reference_words": 5,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 8,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 20,
+            "hypothesis_characters": 20,
+            "edits": 20,
+            "reference_words": 8,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.369340907557673,
+          "rms_dbfs": -17.739632072911963,
+          "pcm16_rail_samples": 111,
+          "abs_pcm_ge_32767_samples": 184,
+          "hypothesis_words_sha256": "ef43d411f6bdfc0a3884bb27db97d4c4a5877e9dc08a28b077f3a5b7b9474465",
+          "matched": {
+            "reference_characters": 20,
+            "hypothesis_characters": 18,
+            "edits": 17,
+            "reference_words": 5,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 20,
+            "hypothesis_characters": 18,
+            "edits": 20,
+            "reference_words": 8,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.3523192815951364,
+          "rms_dbfs": -19.061789839018868,
+          "pcm16_rail_samples": 183,
+          "abs_pcm_ge_32767_samples": 346,
+          "hypothesis_words_sha256": "14386dda16026b156e4929c9ea404f43a4de361ba865421ed9478c1b03d3b4f3",
+          "matched": {
+            "reference_characters": 20,
+            "hypothesis_characters": 15,
+            "edits": 20,
+            "reference_words": 5,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 20,
+            "hypothesis_characters": 15,
+            "edits": 20,
+            "reference_words": 8,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 19,
+      "filename": "kss-shard0-row-0912.wav",
+      "start_sample": 2573440,
+      "end_source_sample": 2706149,
+      "end_scoring_bin_sample": 2732160,
+      "rotated_reference_utterance": 20,
+      "reference_words_sha256": "dfa613e70e09e824851fe1c3add170f973aaad57778e9dbd9a8afefb3530a91e",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.9501787670357741,
+          "rms_dbfs": -19.99999928026351,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "e1b37c4b8f68a4c9b8c798e5d21256addf52107a6077de23a056c00dccc7d56e",
+          "matched": {
+            "reference_characters": 20,
+            "hypothesis_characters": 19,
+            "edits": 8,
+            "reference_words": 8,
+            "hypothesis_words": 10,
+            "exact_ordered_words": 3,
+            "longest_contiguous_syllables": 9,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 24,
+            "hypothesis_characters": 19,
+            "edits": 22,
+            "reference_words": 8,
+            "hypothesis_words": 10,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -20.292718401624104,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "6472f3756653040ed52a67f14284182c0b0601f1393bb5f2fca9193d7b6649fa",
+          "matched": {
+            "reference_characters": 20,
+            "hypothesis_characters": 19,
+            "edits": 9,
+            "reference_words": 8,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 5,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 24,
+            "hypothesis_characters": 19,
+            "edits": 22,
+            "reference_words": 8,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.43975874676901,
+          "rms_dbfs": -17.054316507700683,
+          "pcm16_rail_samples": 55,
+          "abs_pcm_ge_32767_samples": 94,
+          "hypothesis_words_sha256": "ed663c0d614a5ff64d70ebaa643b9b20d8bb0ff5bfc4190a7f06390c2a42df7c",
+          "matched": {
+            "reference_characters": 20,
+            "hypothesis_characters": 17,
+            "edits": 18,
+            "reference_words": 8,
+            "hypothesis_words": 11,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 24,
+            "hypothesis_characters": 17,
+            "edits": 24,
+            "reference_words": 8,
+            "hypothesis_words": 11,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.4255013507495701,
+          "rms_dbfs": -18.814782089382508,
+          "pcm16_rail_samples": 35,
+          "abs_pcm_ge_32767_samples": 64,
+          "hypothesis_words_sha256": "bebea9254fb4757fbfcde39cca38a6506314a2e48f472abb2a3ac2f3b96157e7",
+          "matched": {
+            "reference_characters": 20,
+            "hypothesis_characters": 16,
+            "edits": 19,
+            "reference_words": 8,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 24,
+            "hypothesis_characters": 16,
+            "edits": 24,
+            "reference_words": 8,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 20,
+      "filename": "kss-shard0-row-0960.wav",
+      "start_sample": 2732160,
+      "end_source_sample": 2884356,
+      "end_scoring_bin_sample": 2910080,
+      "rotated_reference_utterance": 21,
+      "reference_words_sha256": "bd5225de08b0803764512631f840ba34f7f937af5a4bbd8a26ce8b1197b606a8",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.9560855462261152,
+          "rms_dbfs": -20.000000351436995,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "8378d84deceeeaf2fd4b3dfbe872157bd3160725cd3ad5dd8e39a1fb94704748",
+          "matched": {
+            "reference_characters": 24,
+            "hypothesis_characters": 21,
+            "edits": 13,
+            "reference_words": 8,
+            "hypothesis_words": 13,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 6,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 17,
+            "hypothesis_characters": 21,
+            "edits": 21,
+            "reference_words": 7,
+            "hypothesis_words": 13,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -20.369319345604104,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "ca9f5f31d69337b30e525582cf0336370a3a999eb1bf9b3cc873a0bbfc3191e4",
+          "matched": {
+            "reference_characters": 24,
+            "hypothesis_characters": 25,
+            "edits": 8,
+            "reference_words": 8,
+            "hypothesis_words": 15,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 9,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 17,
+            "hypothesis_characters": 25,
+            "edits": 24,
+            "reference_words": 7,
+            "hypothesis_words": 15,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.3495101920923055,
+          "rms_dbfs": -17.72989218142346,
+          "pcm16_rail_samples": 5,
+          "abs_pcm_ge_32767_samples": 11,
+          "hypothesis_words_sha256": "1f7811440ee5e416bd8afc99fcc3ce0e372bae5d0a1e5a43c23f5e1ac8055783",
+          "matched": {
+            "reference_characters": 24,
+            "hypothesis_characters": 16,
+            "edits": 24,
+            "reference_words": 8,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 17,
+            "hypothesis_characters": 16,
+            "edits": 17,
+            "reference_words": 7,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.37964035046950717,
+          "rms_dbfs": -20.733860793906512,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 2,
+          "hypothesis_words_sha256": "61ed334674b4ae45ffb49fb3b6ff9f141496840ce35bd2b9a7c1f87e332b3382",
+          "matched": {
+            "reference_characters": 24,
+            "hypothesis_characters": 19,
+            "edits": 23,
+            "reference_words": 8,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 17,
+            "hypothesis_characters": 19,
+            "edits": 19,
+            "reference_words": 7,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 21,
+      "filename": "kss-shard0-row-1008.wav",
+      "start_sample": 2910080,
+      "end_source_sample": 3045026,
+      "end_scoring_bin_sample": 3070720,
+      "rotated_reference_utterance": 22,
+      "reference_words_sha256": "30a9bc36f16317635348a3ca5d18d4087b2d07d6fd55f149fc170d348d749472",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.9697880791535188,
+          "rms_dbfs": -19.999996809987447,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "b874a878e8bf8623b7f152d4179cd9fae3d1bfc60bcca8b2e15c489a8f77d1ae",
+          "matched": {
+            "reference_characters": 17,
+            "hypothesis_characters": 17,
+            "edits": 1,
+            "reference_words": 7,
+            "hypothesis_words": 11,
+            "exact_ordered_words": 3,
+            "longest_contiguous_syllables": 13,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 11,
+            "hypothesis_characters": 17,
+            "edits": 16,
+            "reference_words": 6,
+            "hypothesis_words": 11,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -20.323155284317668,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "15025fea590df92cdd15e12294ffb4cc7fea41558593612a5ff1c1c1cea7e7ca",
+          "matched": {
+            "reference_characters": 17,
+            "hypothesis_characters": 17,
+            "edits": 1,
+            "reference_words": 7,
+            "hypothesis_words": 11,
+            "exact_ordered_words": 3,
+            "longest_contiguous_syllables": 15,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 11,
+            "hypothesis_characters": 17,
+            "edits": 17,
+            "reference_words": 6,
+            "hypothesis_words": 11,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.35068292110124605,
+          "rms_dbfs": -18.430743548620384,
+          "pcm16_rail_samples": 7,
+          "abs_pcm_ge_32767_samples": 30,
+          "hypothesis_words_sha256": "9ee970d487ae8673ebc927c7243864497f36871cba3aef3e560453478949edb3",
+          "matched": {
+            "reference_characters": 17,
+            "hypothesis_characters": 14,
+            "edits": 17,
+            "reference_words": 7,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 11,
+            "hypothesis_characters": 14,
+            "edits": 14,
+            "reference_words": 6,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.3888696425555791,
+          "rms_dbfs": -20.894839975410928,
+          "pcm16_rail_samples": 1,
+          "abs_pcm_ge_32767_samples": 3,
+          "hypothesis_words_sha256": "80a16853ac1d24ecfd6429d5b9dab5a35b1268634f9e6594c9c0129b01871627",
+          "matched": {
+            "reference_characters": 17,
+            "hypothesis_characters": 11,
+            "edits": 17,
+            "reference_words": 7,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 11,
+            "hypothesis_characters": 11,
+            "edits": 11,
+            "reference_words": 6,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 22,
+      "filename": "kss-shard0-row-1056.wav",
+      "start_sample": 3070720,
+      "end_source_sample": 3189607,
+      "end_scoring_bin_sample": 3215360,
+      "rotated_reference_utterance": 23,
+      "reference_words_sha256": "59b5ff96748c8d956c532bceac07175097dd5a7ad36971781c4078b723409a75",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.9550340999849688,
+          "rms_dbfs": -19.999998223996236,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "899ce074d18e3f44d3b0d441e21609236bb73fd42188372175d6fcfc4b760571",
+          "matched": {
+            "reference_characters": 11,
+            "hypothesis_characters": 11,
+            "edits": 5,
+            "reference_words": 6,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 3,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 19,
+            "hypothesis_characters": 11,
+            "edits": 19,
+            "reference_words": 7,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -20.180289823115444,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "7f59e71794e7e90c63e43137f64685e9c2a69743fbbf82a81866229c4fc32871",
+          "matched": {
+            "reference_characters": 11,
+            "hypothesis_characters": 11,
+            "edits": 5,
+            "reference_words": 6,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 3,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 19,
+            "hypothesis_characters": 11,
+            "edits": 19,
+            "reference_words": 7,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.35034643729834486,
+          "rms_dbfs": -19.44814282406253,
+          "pcm16_rail_samples": 16,
+          "abs_pcm_ge_32767_samples": 36,
+          "hypothesis_words_sha256": "95773bc5f96b7d55e11b9dec87b1b47ccc427235a90c88d775ceab9e9d2e3424",
+          "matched": {
+            "reference_characters": 11,
+            "hypothesis_characters": 10,
+            "edits": 11,
+            "reference_words": 6,
+            "hypothesis_words": 4,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 19,
+            "hypothesis_characters": 10,
+            "edits": 18,
+            "reference_words": 7,
+            "hypothesis_words": 4,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.3693734289038376,
+          "rms_dbfs": -19.965325989657817,
+          "pcm16_rail_samples": 39,
+          "abs_pcm_ge_32767_samples": 67,
+          "hypothesis_words_sha256": "e29b23d4b22f01065c51a9d1fe4a74f24fa674e8d1321db59ffb02858681aefb",
+          "matched": {
+            "reference_characters": 11,
+            "hypothesis_characters": 10,
+            "edits": 11,
+            "reference_words": 6,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 19,
+            "hypothesis_characters": 10,
+            "edits": 18,
+            "reference_words": 7,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 23,
+      "filename": "kss-shard0-row-1104.wav",
+      "start_sample": 3215360,
+      "end_source_sample": 3381268,
+      "end_scoring_bin_sample": 3407360,
+      "rotated_reference_utterance": 24,
+      "reference_words_sha256": "187d4f039d161c20aa930f4909301ee7b4167505ac269f371652f6dee0e0e4d4",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.9507374696925432,
+          "rms_dbfs": -19.99999859211856,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "4fc6b13a7865829555b8bcbb393d5095ec590c010b3c18ed4e999d195ec23dbf",
+          "matched": {
+            "reference_characters": 19,
+            "hypothesis_characters": 19,
+            "edits": 7,
+            "reference_words": 7,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 8,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 13,
+            "hypothesis_characters": 19,
+            "edits": 19,
+            "reference_words": 4,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -20.24107475428769,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "d80ee31d7be7b7ab62a21c76f06290d7b01aee75d76895d323e777570cb20d90",
+          "matched": {
+            "reference_characters": 19,
+            "hypothesis_characters": 19,
+            "edits": 7,
+            "reference_words": 7,
+            "hypothesis_words": 10,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 8,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 13,
+            "hypothesis_characters": 19,
+            "edits": 19,
+            "reference_words": 4,
+            "hypothesis_words": 10,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.36356743775353983,
+          "rms_dbfs": -17.34412361609213,
+          "pcm16_rail_samples": 79,
+          "abs_pcm_ge_32767_samples": 183,
+          "hypothesis_words_sha256": "6aa56061ac4713ea7e304b0a3ac63c8b2749d6ded9022ecf3c83ec3525ee7485",
+          "matched": {
+            "reference_characters": 19,
+            "hypothesis_characters": 21,
+            "edits": 20,
+            "reference_words": 7,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 13,
+            "hypothesis_characters": 21,
+            "edits": 19,
+            "reference_words": 4,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.3916951507485223,
+          "rms_dbfs": -18.39843143622709,
+          "pcm16_rail_samples": 73,
+          "abs_pcm_ge_32767_samples": 126,
+          "hypothesis_words_sha256": "ec32ff3ff7a8cda1e6308f574cd91adaf558d696c128d4245ca14bef78067450",
+          "matched": {
+            "reference_characters": 19,
+            "hypothesis_characters": 16,
+            "edits": 18,
+            "reference_words": 7,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 13,
+            "hypothesis_characters": 16,
+            "edits": 14,
+            "reference_words": 4,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 24,
+      "filename": "kss-shard0-row-1152.wav",
+      "start_sample": 3407360,
+      "end_source_sample": 3553158,
+      "end_scoring_bin_sample": 3578880,
+      "rotated_reference_utterance": 25,
+      "reference_words_sha256": "2b4e75950ecbfe91a17441c344cf6f11a6d4c69ae1fc1c97f175d7e7a99dddad",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.9554033003320174,
+          "rms_dbfs": -20.00000046104612,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "aa6f76ea416d0e09c00d41c98f11c3c84f1262db9c31731dcca3cc8f59b14c3e",
+          "matched": {
+            "reference_characters": 13,
+            "hypothesis_characters": 13,
+            "edits": 4,
+            "reference_words": 4,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 7,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 14,
+            "hypothesis_characters": 13,
+            "edits": 13,
+            "reference_words": 4,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -20.272160575904245,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "e82e36cde3a6e553e3dad01df4efc2eba4d7e2c682400fa41e988419568b1173",
+          "matched": {
+            "reference_characters": 13,
+            "hypothesis_characters": 13,
+            "edits": 4,
+            "reference_words": 4,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 6,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 14,
+            "hypothesis_characters": 13,
+            "edits": 13,
+            "reference_words": 4,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.3568574826033235,
+          "rms_dbfs": -18.631926764588044,
+          "pcm16_rail_samples": 101,
+          "abs_pcm_ge_32767_samples": 186,
+          "hypothesis_words_sha256": "f5a1686d79411db2b84f3a36020e21f2b4461310b49fdf20f892439fae3fe2b2",
+          "matched": {
+            "reference_characters": 13,
+            "hypothesis_characters": 12,
+            "edits": 13,
+            "reference_words": 4,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 14,
+            "hypothesis_characters": 12,
+            "edits": 13,
+            "reference_words": 4,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.3719107268495371,
+          "rms_dbfs": -19.254982034149627,
+          "pcm16_rail_samples": 72,
+          "abs_pcm_ge_32767_samples": 148,
+          "hypothesis_words_sha256": "5b2a3345fe4903f0d36569136544ee775e6185c45e5e528c7f7a51071c06c4d5",
+          "matched": {
+            "reference_characters": 13,
+            "hypothesis_characters": 9,
+            "edits": 13,
+            "reference_words": 4,
+            "hypothesis_words": 4,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 14,
+            "hypothesis_characters": 9,
+            "edits": 12,
+            "reference_words": 4,
+            "hypothesis_words": 4,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 25,
+      "filename": "kss-shard0-row-1200.wav",
+      "start_sample": 3578880,
+      "end_source_sample": 3737247,
+      "end_scoring_bin_sample": 3763200,
+      "rotated_reference_utterance": 26,
+      "reference_words_sha256": "876921ca0121c8083cee30e5be92599deb8878991455494e467086583f12d386",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.9567961471287085,
+          "rms_dbfs": -21.372082655259494,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "d90433cf0bb613553b9fb61529e6bf77b45e6b9a4f845f548af130ac67486fbc",
+          "matched": {
+            "reference_characters": 14,
+            "hypothesis_characters": 14,
+            "edits": 2,
+            "reference_words": 4,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 8,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 13,
+            "hypothesis_characters": 14,
+            "edits": 14,
+            "reference_words": 4,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -21.74993375943417,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "d90433cf0bb613553b9fb61529e6bf77b45e6b9a4f845f548af130ac67486fbc",
+          "matched": {
+            "reference_characters": 14,
+            "hypothesis_characters": 14,
+            "edits": 2,
+            "reference_words": 4,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 8,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 13,
+            "hypothesis_characters": 14,
+            "edits": 14,
+            "reference_words": 4,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.34780377571273313,
+          "rms_dbfs": -20.74870400228808,
+          "pcm16_rail_samples": 9,
+          "abs_pcm_ge_32767_samples": 14,
+          "hypothesis_words_sha256": "54bd14f9cb1478e968d979457c6bebb13f9167cc2bce09fc5870ce8b423746c9",
+          "matched": {
+            "reference_characters": 14,
+            "hypothesis_characters": 12,
+            "edits": 14,
+            "reference_words": 4,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 13,
+            "hypothesis_characters": 12,
+            "edits": 12,
+            "reference_words": 4,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.3789773401665058,
+          "rms_dbfs": -22.67878172098028,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 5,
+          "hypothesis_words_sha256": "3d3d8775b0dcadb9bf156aa4239e9a9c5cdfa52385095db5c36c069f1dfb674b",
+          "matched": {
+            "reference_characters": 14,
+            "hypothesis_characters": 9,
+            "edits": 14,
+            "reference_words": 4,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 13,
+            "hypothesis_characters": 9,
+            "edits": 13,
+            "reference_words": 4,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 26,
+      "filename": "kss-shard0-row-1248.wav",
+      "start_sample": 3763200,
+      "end_source_sample": 3871920,
+      "end_scoring_bin_sample": 3897600,
+      "rotated_reference_utterance": 27,
+      "reference_words_sha256": "7a7e489bd33ecfacea5a2db1df26d528403d40a3646c13d3b27dc22ca6492e1a",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.9642607751897109,
+          "rms_dbfs": -19.999998496231036,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "8343ec99d8359f9e8ecd660bc0f20721f8e5289abe15dbdf0c2422d90d1a5026",
+          "matched": {
+            "reference_characters": 13,
+            "hypothesis_characters": 13,
+            "edits": 0,
+            "reference_words": 4,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 13,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 16,
+            "hypothesis_characters": 13,
+            "edits": 15,
+            "reference_words": 6,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -20.214118489366566,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "8343ec99d8359f9e8ecd660bc0f20721f8e5289abe15dbdf0c2422d90d1a5026",
+          "matched": {
+            "reference_characters": 13,
+            "hypothesis_characters": 13,
+            "edits": 0,
+            "reference_words": 4,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 13,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 16,
+            "hypothesis_characters": 13,
+            "edits": 15,
+            "reference_words": 6,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.37402710319672205,
+          "rms_dbfs": -15.33866007081154,
+          "pcm16_rail_samples": 532,
+          "abs_pcm_ge_32767_samples": 1090,
+          "hypothesis_words_sha256": "b67c588911d6f08401fde5d0f61a24cf278010d42d56c2a509564d6d5ce26f8c",
+          "matched": {
+            "reference_characters": 13,
+            "hypothesis_characters": 8,
+            "edits": 12,
+            "reference_words": 4,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 16,
+            "hypothesis_characters": 8,
+            "edits": 16,
+            "reference_words": 6,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.3903202583284095,
+          "rms_dbfs": -14.711177428204218,
+          "pcm16_rail_samples": 751,
+          "abs_pcm_ge_32767_samples": 1575,
+          "hypothesis_words_sha256": "da2e720987935a9ef0f8a5b58c6f794a520410d38a2db6b2b1f7c132b38421dc",
+          "matched": {
+            "reference_characters": 13,
+            "hypothesis_characters": 9,
+            "edits": 13,
+            "reference_words": 4,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 16,
+            "hypothesis_characters": 9,
+            "edits": 15,
+            "reference_words": 6,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 27,
+      "filename": "kss-shard0-row-1296.wav",
+      "start_sample": 3897600,
+      "end_source_sample": 4057224,
+      "end_scoring_bin_sample": 4083200,
+      "rotated_reference_utterance": 28,
+      "reference_words_sha256": "c6f75351a3072f99ea44462de49b0eb29883635ee035f01da1b1de5a94d0ebbd",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.9569441546220046,
+          "rms_dbfs": -20.960951693215502,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "635db320dccbf5ac9817a081b2876376f37ac70de7d7f3692b8d854c856a01c9",
+          "matched": {
+            "reference_characters": 16,
+            "hypothesis_characters": 17,
+            "edits": 7,
+            "reference_words": 6,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 5,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 13,
+            "hypothesis_characters": 17,
+            "edits": 16,
+            "reference_words": 5,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -21.34105018035699,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "d2a2f6c095d84315b89ff01444b8b951ff1dfe3b3d8b739651a2c27792f3e0cb",
+          "matched": {
+            "reference_characters": 16,
+            "hypothesis_characters": 15,
+            "edits": 8,
+            "reference_words": 6,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 5,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 13,
+            "hypothesis_characters": 15,
+            "edits": 15,
+            "reference_words": 5,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.3515990965825723,
+          "rms_dbfs": -18.758877198864504,
+          "pcm16_rail_samples": 20,
+          "abs_pcm_ge_32767_samples": 69,
+          "hypothesis_words_sha256": "c0fab11ee19cf66419bda2cb11cafcbb98c5571ca24a7eedee0dc1fa20539c39",
+          "matched": {
+            "reference_characters": 16,
+            "hypothesis_characters": 11,
+            "edits": 13,
+            "reference_words": 6,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 13,
+            "hypothesis_characters": 11,
+            "edits": 13,
+            "reference_words": 5,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.3495758593329492,
+          "rms_dbfs": -19.701650297858958,
+          "pcm16_rail_samples": 34,
+          "abs_pcm_ge_32767_samples": 94,
+          "hypothesis_words_sha256": "068aab8200f2ea5884335ef7431de0c1ad8cea0df2a32421bf265219c8052a17",
+          "matched": {
+            "reference_characters": 16,
+            "hypothesis_characters": 12,
+            "edits": 13,
+            "reference_words": 6,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 13,
+            "hypothesis_characters": 12,
+            "edits": 13,
+            "reference_words": 5,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 28,
+      "filename": "kss-shard0-row-1344.wav",
+      "start_sample": 4083200,
+      "end_source_sample": 4218943,
+      "end_scoring_bin_sample": 4245120,
+      "rotated_reference_utterance": 29,
+      "reference_words_sha256": "97ba334495b77cea83171a702117847265e1365bdb3d94ba08a72aa3b19c6d82",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.9393553364778289,
+          "rms_dbfs": -20.000000469253045,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "5c25687e279fc3c276626897843c0e7ac898048fe8a354acdee91480c6d21127",
+          "matched": {
+            "reference_characters": 13,
+            "hypothesis_characters": 13,
+            "edits": 7,
+            "reference_words": 5,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 6,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 25,
+            "hypothesis_characters": 13,
+            "edits": 24,
+            "reference_words": 8,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -20.262105481163335,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "a43c28632deb3a437f2068146db0f1590efc6aa52629e996bcd21e81a1ffcda5",
+          "matched": {
+            "reference_characters": 13,
+            "hypothesis_characters": 13,
+            "edits": 8,
+            "reference_words": 5,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 5,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 25,
+            "hypothesis_characters": 13,
+            "edits": 24,
+            "reference_words": 8,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.4006681254773424,
+          "rms_dbfs": -17.73923593057824,
+          "pcm16_rail_samples": 136,
+          "abs_pcm_ge_32767_samples": 272,
+          "hypothesis_words_sha256": "5544bd7dfae8e515fb30fa915d0cc68a8cf4ab709ae678fcd98e74dbdd1c5148",
+          "matched": {
+            "reference_characters": 13,
+            "hypothesis_characters": 8,
+            "edits": 13,
+            "reference_words": 5,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 25,
+            "hypothesis_characters": 8,
+            "edits": 24,
+            "reference_words": 8,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.40145852225226814,
+          "rms_dbfs": -18.35736170705118,
+          "pcm16_rail_samples": 156,
+          "abs_pcm_ge_32767_samples": 316,
+          "hypothesis_words_sha256": "fd9aa7d1527703839e0efc99c64c9b51887308b1fe4f18c237db08dbf34dc9d0",
+          "matched": {
+            "reference_characters": 13,
+            "hypothesis_characters": 9,
+            "edits": 13,
+            "reference_words": 5,
+            "hypothesis_words": 4,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 25,
+            "hypothesis_characters": 9,
+            "edits": 24,
+            "reference_words": 8,
+            "hypothesis_words": 4,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 29,
+      "filename": "kss-shard0-row-1392.wav",
+      "start_sample": 4245120,
+      "end_source_sample": 4446229,
+      "end_scoring_bin_sample": 4472320,
+      "rotated_reference_utterance": 30,
+      "reference_words_sha256": "2db865795d8d7c21734a8bd09a4bff1f0a4454855bea94977234bf688c1ebeed",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.9612697822489417,
+          "rms_dbfs": -19.999997904130474,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "69a8715ef33e79a0232c2c032321d384cf559c19933795bccf583fdbc32b1464",
+          "matched": {
+            "reference_characters": 25,
+            "hypothesis_characters": 23,
+            "edits": 9,
+            "reference_words": 8,
+            "hypothesis_words": 12,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 6,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 15,
+            "hypothesis_characters": 23,
+            "edits": 22,
+            "reference_words": 6,
+            "hypothesis_words": 12,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -20.248814189890815,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "c5af85e2587c64a1463d20b88cde1194edf51b14bcf1dfb82e353e8b2c7c7378",
+          "matched": {
+            "reference_characters": 25,
+            "hypothesis_characters": 23,
+            "edits": 11,
+            "reference_words": 8,
+            "hypothesis_words": 11,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 6,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 15,
+            "hypothesis_characters": 23,
+            "edits": 22,
+            "reference_words": 6,
+            "hypothesis_words": 11,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.381402035259801,
+          "rms_dbfs": -18.18280618151807,
+          "pcm16_rail_samples": 148,
+          "abs_pcm_ge_32767_samples": 289,
+          "hypothesis_words_sha256": "1adb7f95abe6bdecb6dec94962a39d6982e1b6b892b92e4bfce210edb06aae87",
+          "matched": {
+            "reference_characters": 25,
+            "hypothesis_characters": 22,
+            "edits": 23,
+            "reference_words": 8,
+            "hypothesis_words": 10,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 15,
+            "hypothesis_characters": 22,
+            "edits": 21,
+            "reference_words": 6,
+            "hypothesis_words": 10,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.38860390149867274,
+          "rms_dbfs": -18.436348091058967,
+          "pcm16_rail_samples": 309,
+          "abs_pcm_ge_32767_samples": 624,
+          "hypothesis_words_sha256": "e268e1db1c4622ce34698abf89a44988ae33942b6164b86b82da8ab04fa7932f",
+          "matched": {
+            "reference_characters": 25,
+            "hypothesis_characters": 19,
+            "edits": 24,
+            "reference_words": 8,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 15,
+            "hypothesis_characters": 19,
+            "edits": 19,
+            "reference_words": 6,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 30,
+      "filename": "kss-shard0-row-1440.wav",
+      "start_sample": 4472320,
+      "end_source_sample": 4625300,
+      "end_scoring_bin_sample": 4651520,
+      "rotated_reference_utterance": 31,
+      "reference_words_sha256": "bc331a84cb55b44a26157be05c7e77001f50eb3f6fd961708373a1e7ba622acc",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.9548860178922072,
+          "rms_dbfs": -20.00000026866867,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "09de86e566206475030ba0ea2aa7d468010c1a71573ecfa5b7cfa3b3291e535e",
+          "matched": {
+            "reference_characters": 15,
+            "hypothesis_characters": 14,
+            "edits": 8,
+            "reference_words": 6,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 4,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 20,
+            "hypothesis_characters": 14,
+            "edits": 18,
+            "reference_words": 7,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -20.251800639704175,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "4c213870f4c7db2495ca357515a0d325827bc224ed6bee23f163227ee15dc6b9",
+          "matched": {
+            "reference_characters": 15,
+            "hypothesis_characters": 13,
+            "edits": 9,
+            "reference_words": 6,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 3,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 20,
+            "hypothesis_characters": 13,
+            "edits": 19,
+            "reference_words": 7,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.4017099198989409,
+          "rms_dbfs": -18.91803115981485,
+          "pcm16_rail_samples": 99,
+          "abs_pcm_ge_32767_samples": 193,
+          "hypothesis_words_sha256": "95d32fc7d28ede9ba6b92e8c6b669df7332d42d17634603707d2de450366f9ba",
+          "matched": {
+            "reference_characters": 15,
+            "hypothesis_characters": 11,
+            "edits": 14,
+            "reference_words": 6,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 20,
+            "hypothesis_characters": 11,
+            "edits": 19,
+            "reference_words": 7,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.43345396929183366,
+          "rms_dbfs": -20.076962880570225,
+          "pcm16_rail_samples": 71,
+          "abs_pcm_ge_32767_samples": 142,
+          "hypothesis_words_sha256": "4ba5a388451d078b26c253b023e69b7ba9693cc9b683729cec2499a3ba1a637b",
+          "matched": {
+            "reference_characters": 15,
+            "hypothesis_characters": 11,
+            "edits": 15,
+            "reference_words": 6,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 20,
+            "hypothesis_characters": 11,
+            "edits": 20,
+            "reference_words": 7,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 31,
+      "filename": "kss-shard0-row-1488.wav",
+      "start_sample": 4651520,
+      "end_source_sample": 4813094,
+      "end_scoring_bin_sample": 4838400,
+      "rotated_reference_utterance": 0,
+      "reference_words_sha256": "48d2d0d17e0e449475f5c7f66338d7a58b7235f905a63251e87d3a8d15e692dc",
+      "arms": {
+        "clean": {
+          "estoi_vs_stock": 0.9645434673696766,
+          "rms_dbfs": -20.000001533556528,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "5a6bd705d186d260e0bd2fd560f8a497a7d40d5700e6082a040eb7d177752959",
+          "matched": {
+            "reference_characters": 20,
+            "hypothesis_characters": 21,
+            "edits": 6,
+            "reference_words": 7,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 3,
+            "longest_contiguous_syllables": 11,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 16,
+            "hypothesis_characters": 21,
+            "edits": 21,
+            "reference_words": 6,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "estoi_vs_stock": 1.0,
+          "rms_dbfs": -20.31186838864261,
+          "pcm16_rail_samples": 0,
+          "abs_pcm_ge_32767_samples": 0,
+          "hypothesis_words_sha256": "c11b0b07157feefb8afef6afb2f2e7b4afff369cb2766acf5deb0ca024ff57cf",
+          "matched": {
+            "reference_characters": 20,
+            "hypothesis_characters": 20,
+            "edits": 8,
+            "reference_words": 7,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 3,
+            "longest_contiguous_syllables": 11,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 16,
+            "hypothesis_characters": 20,
+            "edits": 20,
+            "reference_words": 6,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "estoi_vs_stock": 0.35007753605196423,
+          "rms_dbfs": -17.0440720264276,
+          "pcm16_rail_samples": 65,
+          "abs_pcm_ge_32767_samples": 89,
+          "hypothesis_words_sha256": "3469beadf2795489739b989f41baa572f6104fffe727ca00885c887f5979f073",
+          "matched": {
+            "reference_characters": 20,
+            "hypothesis_characters": 13,
+            "edits": 20,
+            "reference_words": 7,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 16,
+            "hypothesis_characters": 13,
+            "edits": 16,
+            "reference_words": 6,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "estoi_vs_stock": 0.35286376808480435,
+          "rms_dbfs": -18.66284085023581,
+          "pcm16_rail_samples": 53,
+          "abs_pcm_ge_32767_samples": 89,
+          "hypothesis_words_sha256": "ff67f21e2d8d61582a1ead2a21fd9e1945a363df729d9266b2cc0c0a1d29c688",
+          "matched": {
+            "reference_characters": 20,
+            "hypothesis_characters": 16,
+            "edits": 20,
+            "reference_words": 7,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 16,
+            "hypothesis_characters": 16,
+            "edits": 16,
+            "reference_words": 6,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    }
+  ],
+  "median_paired_estoi_gain": 0.016716043324009,
+  "waveform_improved_utterances": 28,
+  "waveform_at_or_above_060": 0
+}

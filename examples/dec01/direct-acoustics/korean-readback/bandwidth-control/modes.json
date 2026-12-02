@@ -1,0 +1,539 @@
+{
+  "source_word_rule": "20 ms word midpoint falls inside an unpadded utterance",
+  "source_words": 14700,
+  "pause_and_pad_words": 960,
+  "official_archive_sha256": "f3e0928f917fe67a620a37578757b0db00e0ca216481a96a99ea8ff5e3b8271b",
+  "syntax_table": [
+    {
+      "index": 0,
+      "coder": "GENERIC",
+      "bandwidth": "NB",
+      "sharpen": 1,
+      "redundant": 0
+    },
+    {
+      "index": 1,
+      "coder": "VOICED",
+      "bandwidth": "NB",
+      "sharpen": 1,
+      "redundant": 0
+    },
+    {
+      "index": 2,
+      "coder": "TRANSITION",
+      "bandwidth": "NB",
+      "sharpen": 0,
+      "redundant": 0
+    },
+    {
+      "index": 3,
+      "coder": "AUDIO",
+      "bandwidth": "NB",
+      "sharpen": 0,
+      "redundant": 0
+    },
+    {
+      "index": 4,
+      "coder": "INACTIVE",
+      "bandwidth": "NB",
+      "sharpen": 0,
+      "redundant": 0
+    },
+    {
+      "index": 5,
+      "coder": "GENERIC",
+      "bandwidth": "WB",
+      "sharpen": 1,
+      "redundant": 0
+    },
+    {
+      "index": 6,
+      "coder": "VOICED",
+      "bandwidth": "WB",
+      "sharpen": 1,
+      "redundant": 0
+    },
+    {
+      "index": 7,
+      "coder": "TRANSITION",
+      "bandwidth": "WB",
+      "sharpen": 0,
+      "redundant": 0
+    },
+    {
+      "index": 8,
+      "coder": "AUDIO",
+      "bandwidth": "WB",
+      "sharpen": 0,
+      "redundant": 0
+    },
+    {
+      "index": 9,
+      "coder": "INACTIVE",
+      "bandwidth": "WB",
+      "sharpen": 0,
+      "redundant": 0
+    },
+    {
+      "index": 10,
+      "coder": "GENERIC",
+      "bandwidth": "SWB",
+      "sharpen": 1,
+      "redundant": 0
+    },
+    {
+      "index": 11,
+      "coder": "VOICED",
+      "bandwidth": "SWB",
+      "sharpen": 1,
+      "redundant": 0
+    },
+    {
+      "index": 12,
+      "coder": "TRANSITION",
+      "bandwidth": "SWB",
+      "sharpen": 0,
+      "redundant": 0
+    },
+    {
+      "index": 13,
+      "coder": "AUDIO",
+      "bandwidth": "SWB",
+      "sharpen": 0,
+      "redundant": 0
+    },
+    {
+      "index": 14,
+      "coder": "INACTIVE",
+      "bandwidth": "SWB",
+      "sharpen": 0,
+      "redundant": 0
+    },
+    {
+      "index": 15,
+      "coder": "GENERIC",
+      "bandwidth": "NB",
+      "sharpen": 0,
+      "redundant": 0
+    },
+    {
+      "index": 16,
+      "coder": "VOICED",
+      "bandwidth": "NB",
+      "sharpen": 0,
+      "redundant": 0
+    },
+    {
+      "index": 17,
+      "coder": "GENERIC",
+      "bandwidth": "WB",
+      "sharpen": 0,
+      "redundant": 0
+    },
+    {
+      "index": 18,
+      "coder": "VOICED",
+      "bandwidth": "WB",
+      "sharpen": 0,
+      "redundant": 0
+    },
+    {
+      "index": 19,
+      "coder": "GENERIC",
+      "bandwidth": "SWB",
+      "sharpen": 0,
+      "redundant": 0
+    },
+    {
+      "index": 20,
+      "coder": "VOICED",
+      "bandwidth": "SWB",
+      "sharpen": 0,
+      "redundant": 0
+    },
+    {
+      "index": 21,
+      "coder": "GENERIC",
+      "bandwidth": "WB",
+      "sharpen": 1,
+      "redundant": 1
+    },
+    {
+      "index": 22,
+      "coder": "UNVOICED",
+      "bandwidth": "WB",
+      "sharpen": 0,
+      "redundant": 1
+    },
+    {
+      "index": 23,
+      "coder": "VOICED",
+      "bandwidth": "WB",
+      "sharpen": 1,
+      "redundant": 1
+    },
+    {
+      "index": 24,
+      "coder": "INACTIVE",
+      "bandwidth": "WB",
+      "sharpen": 0,
+      "redundant": 1
+    },
+    {
+      "index": 25,
+      "coder": "GENERIC",
+      "bandwidth": "SWB",
+      "sharpen": 1,
+      "redundant": 1
+    },
+    {
+      "index": 26,
+      "coder": "UNVOICED",
+      "bandwidth": "SWB",
+      "sharpen": 0,
+      "redundant": 1
+    },
+    {
+      "index": 27,
+      "coder": "VOICED",
+      "bandwidth": "SWB",
+      "sharpen": 1,
+      "redundant": 1
+    },
+    {
+      "index": 28,
+      "coder": "INACTIVE",
+      "bandwidth": "SWB",
+      "sharpen": 0,
+      "redundant": 1
+    },
+    {
+      "index": 29,
+      "coder": "LR_MDCT",
+      "bandwidth": "NB",
+      "sharpen": 0,
+      "redundant": 0
+    },
+    {
+      "index": 30,
+      "coder": "LR_MDCT",
+      "bandwidth": "WB",
+      "sharpen": 0,
+      "redundant": 0
+    },
+    {
+      "index": 31,
+      "coder": "LR_MDCT",
+      "bandwidth": "SWB",
+      "sharpen": 0,
+      "redundant": 0
+    }
+  ],
+  "counts": {
+    "adaptive_full": {
+      "words": 15660,
+      "bandwidth": {
+        "SWB": 127,
+        "WB": 15533
+      },
+      "coder": {
+        "AUDIO": 10,
+        "GENERIC": 6356,
+        "INACTIVE": 1628,
+        "LR_MDCT": 3403,
+        "TRANSITION": 1083,
+        "VOICED": 3180
+      },
+      "masked_octet_6_bits": {
+        "0x28": 6241,
+        "0x30": 3151,
+        "0x38": 1070,
+        "0x4c": 1628,
+        "0x50": 30,
+        "0x58": 29,
+        "0x60": 13,
+        "0x68": 10,
+        "0x88": 85,
+        "0xf0": 3339,
+        "0xf4": 19,
+        "0xf8": 45
+      },
+      "exact_octet": {
+        "0x28": 670,
+        "0x29": 2327,
+        "0x2a": 1258,
+        "0x2b": 1986,
+        "0x30": 1486,
+        "0x31": 1093,
+        "0x32": 313,
+        "0x33": 259,
+        "0x38": 503,
+        "0x39": 309,
+        "0x3a": 132,
+        "0x3b": 126,
+        "0x4c": 876,
+        "0x4e": 646,
+        "0x4f": 106,
+        "0x50": 2,
+        "0x51": 8,
+        "0x52": 6,
+        "0x53": 14,
+        "0x58": 7,
+        "0x59": 17,
+        "0x5a": 2,
+        "0x5b": 3,
+        "0x60": 4,
+        "0x62": 7,
+        "0x63": 2,
+        "0x68": 2,
+        "0x69": 1,
+        "0x6a": 4,
+        "0x6b": 3,
+        "0x88": 2,
+        "0x89": 71,
+        "0x8b": 12,
+        "0xf0": 3145,
+        "0xf1": 99,
+        "0xf2": 95,
+        "0xf4": 3,
+        "0xf5": 3,
+        "0xf7": 13,
+        "0xf8": 44,
+        "0xfa": 1
+      },
+      "six_bit_distribution_distance_to_nov28": 0.9925287356321839
+    },
+    "adaptive_source": {
+      "words": 14700,
+      "bandwidth": {
+        "SWB": 127,
+        "WB": 14573
+      },
+      "coder": {
+        "AUDIO": 10,
+        "GENERIC": 6315,
+        "INACTIVE": 766,
+        "LR_MDCT": 3371,
+        "TRANSITION": 1058,
+        "VOICED": 3180
+      },
+      "masked_octet_6_bits": {
+        "0x28": 6238,
+        "0x30": 3151,
+        "0x38": 1045,
+        "0x4c": 766,
+        "0x50": 30,
+        "0x58": 29,
+        "0x60": 13,
+        "0x68": 10,
+        "0x88": 47,
+        "0xf0": 3317,
+        "0xf4": 9,
+        "0xf8": 45
+      },
+      "exact_octet": {
+        "0x28": 670,
+        "0x29": 2327,
+        "0x2a": 1258,
+        "0x2b": 1983,
+        "0x30": 1486,
+        "0x31": 1093,
+        "0x32": 313,
+        "0x33": 259,
+        "0x38": 502,
+        "0x39": 306,
+        "0x3a": 111,
+        "0x3b": 126,
+        "0x4c": 28,
+        "0x4e": 640,
+        "0x4f": 98,
+        "0x50": 2,
+        "0x51": 8,
+        "0x52": 6,
+        "0x53": 14,
+        "0x58": 7,
+        "0x59": 17,
+        "0x5a": 2,
+        "0x5b": 3,
+        "0x60": 4,
+        "0x62": 7,
+        "0x63": 2,
+        "0x68": 2,
+        "0x69": 1,
+        "0x6a": 4,
+        "0x6b": 3,
+        "0x89": 46,
+        "0x8b": 1,
+        "0xf0": 3125,
+        "0xf1": 99,
+        "0xf2": 93,
+        "0xf7": 9,
+        "0xf8": 44,
+        "0xfa": 1
+      },
+      "six_bit_distribution_distance_to_nov28": 0.9920408163265306
+    },
+    "forced_full": {
+      "words": 15660,
+      "bandwidth": {
+        "SWB": 15660
+      },
+      "coder": {
+        "AUDIO": 100,
+        "GENERIC": 6266,
+        "INACTIVE": 1628,
+        "LR_MDCT": 3403,
+        "TRANSITION": 1083,
+        "VOICED": 3180
+      },
+      "masked_octet_6_bits": {
+        "0x50": 6191,
+        "0x58": 3180,
+        "0x60": 1083,
+        "0x68": 100,
+        "0x74": 1628,
+        "0x98": 75,
+        "0xf8": 3384,
+        "0xfc": 19
+      },
+      "exact_octet": {
+        "0x50": 691,
+        "0x51": 2292,
+        "0x52": 1273,
+        "0x53": 1935,
+        "0x58": 1536,
+        "0x59": 1097,
+        "0x5a": 300,
+        "0x5b": 247,
+        "0x60": 511,
+        "0x61": 304,
+        "0x62": 144,
+        "0x63": 124,
+        "0x68": 27,
+        "0x69": 24,
+        "0x6a": 37,
+        "0x6b": 12,
+        "0x74": 876,
+        "0x76": 647,
+        "0x77": 105,
+        "0x99": 59,
+        "0x9b": 16,
+        "0xf8": 3288,
+        "0xfa": 96,
+        "0xfc": 3,
+        "0xfd": 3,
+        "0xff": 13
+      },
+      "six_bit_distribution_distance_to_nov28": 0.2363470892586052
+    },
+    "forced_source": {
+      "words": 14700,
+      "bandwidth": {
+        "SWB": 14700
+      },
+      "coder": {
+        "AUDIO": 100,
+        "GENERIC": 6225,
+        "INACTIVE": 766,
+        "LR_MDCT": 3371,
+        "TRANSITION": 1058,
+        "VOICED": 3180
+      },
+      "masked_octet_6_bits": {
+        "0x50": 6188,
+        "0x58": 3180,
+        "0x60": 1058,
+        "0x68": 100,
+        "0x74": 766,
+        "0x98": 37,
+        "0xf8": 3362,
+        "0xfc": 9
+      },
+      "exact_octet": {
+        "0x50": 691,
+        "0x51": 2292,
+        "0x52": 1273,
+        "0x53": 1932,
+        "0x58": 1536,
+        "0x59": 1097,
+        "0x5a": 300,
+        "0x5b": 247,
+        "0x60": 510,
+        "0x61": 301,
+        "0x62": 125,
+        "0x63": 122,
+        "0x68": 27,
+        "0x69": 24,
+        "0x6a": 37,
+        "0x6b": 12,
+        "0x74": 27,
+        "0x76": 641,
+        "0x77": 98,
+        "0x99": 36,
+        "0x9b": 1,
+        "0xf8": 3268,
+        "0xfa": 94,
+        "0xff": 9
+      },
+      "six_bit_distribution_distance_to_nov28": 0.2852605570530099
+    },
+    "nov28_full": {
+      "words": 14840,
+      "bandwidth": {
+        "SWB": 14840
+      },
+      "coder": {
+        "GENERIC": 4929,
+        "INACTIVE": 3326,
+        "LR_MDCT": 2459,
+        "TRANSITION": 1037,
+        "VOICED": 3089
+      },
+      "masked_octet_6_bits": {
+        "0x50": 4784,
+        "0x58": 3089,
+        "0x60": 1037,
+        "0x74": 3326,
+        "0x98": 145,
+        "0xf8": 877,
+        "0xfc": 1582
+      },
+      "exact_octet": {
+        "0x50": 877,
+        "0x51": 1138,
+        "0x52": 1091,
+        "0x53": 1678,
+        "0x58": 1213,
+        "0x59": 1120,
+        "0x5a": 527,
+        "0x5b": 229,
+        "0x60": 410,
+        "0x61": 353,
+        "0x62": 167,
+        "0x63": 107,
+        "0x74": 990,
+        "0x75": 350,
+        "0x76": 1522,
+        "0x77": 464,
+        "0x98": 16,
+        "0x99": 103,
+        "0x9b": 26,
+        "0xf8": 842,
+        "0xfa": 35,
+        "0xfc": 888,
+        "0xfd": 75,
+        "0xfe": 240,
+        "0xff": 379
+      },
+      "six_bit_distribution_distance_to_nov28": 0.0
+    }
+  },
+  "same_first_octet_words": 127,
+  "matching_direct_words": 127,
+  "inputs": {
+    "stock": "92eebb7fd776d7d92e77355262a65cb07d2aeb087a39b127ed50242990a2e43a",
+    "forced_a": "5468426696ddec7afb5b202d9560b8086cc8eb85645a569a2e9210abdbcf6328",
+    "forced_b": "5468426696ddec7afb5b202d9560b8086cc8eb85645a569a2e9210abdbcf6328",
+    "nov28": "a137bf937225c6ccb82d09fa8f7afd2426a6f0cb779ac54a14726b861e30e22e"
+  }
+}
