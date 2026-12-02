@@ -1,0 +1,73 @@
+{
+  "protocol_sha256": "c2723670708dd15b5e24fe0f946eeebfa9b86b6794797c60ca0748d6607bd709",
+  "features_sha256": "84c29ce7bbda358b6ab6c7adf6cef4a08cfc18d0e4647c2a274baba4a59dcf14",
+  "control_sha256": "ccdf32649984ae051cff6238453fe424e08fdacba5ece7f58d36102d5d3e50d8",
+  "march": {
+    "eligible_anchors": 26039,
+    "selected_anchor_seconds": 609.76,
+    "global_anchor_seconds": 609.76,
+    "global_anchor_r": 0.2590984824124676,
+    "common_clock_strips": [
+      {
+        "nov19_seconds": 100,
+        "source_seconds": 609.76,
+        "r": 0.2590984824124676,
+        "own_q99": 0.1669114798698907,
+        "valid_words": 500,
+        "above_own_q99": true
+      },
+      {
+        "nov19_seconds": 90,
+        "source_seconds": 599.76,
+        "r": -0.038816057127009335,
+        "own_q99": 0.4228402747570922,
+        "valid_words": 500,
+        "above_own_q99": false
+      },
+      {
+        "nov19_seconds": 60,
+        "source_seconds": 569.76,
+        "r": -0.025947292003093356,
+        "own_q99": 0.32533364334860126,
+        "valid_words": 500,
+        "above_own_q99": false
+      }
+    ],
+    "maximum_joint_seconds": 610.9,
+    "maximum_joint_r": 0.18195122796837293,
+    "joint_at_anchor": -0.038816057127009335,
+    "joint_q99": 0.07709591617321346,
+    "joint_above_q99": false,
+    "wrong_time_maxima": {
+      "100": [
+        0.1286683997529775,
+        0.09500377132058158
+      ],
+      "90": [
+        0.14575679025962773,
+        0.13597269778038004
+      ],
+      "60": [
+        0.09984691565207982,
+        0.16190752825661986
+      ]
+    },
+    "each_beats_both_earlier_maxima": [
+      true,
+      false,
+      false
+    ],
+    "max_null_q99": 0.21346832059112272,
+    "max_null_max": 0.2337721838114361,
+    "max_null_exceedances": 199,
+    "permutations": 199,
+    "joint_above_max_null_q99": false
+  },
+  "gates": {
+    "calibration": false,
+    "all_timed_strips": false,
+    "earlier": false,
+    "natural_order_max_null": false
+  },
+  "cross_date_pass": false
+}

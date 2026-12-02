@@ -1,0 +1,56 @@
+{
+  "forecast_sha256": "d40d09bb5df95b5e5ffcf2bd156d10b15d78959171441d971acbce325dd93330",
+  "transmissions_sha256": "f9e9771d3906a78b8d54b4931d017dc86f4a9dca1b70ad6b63d458bdc2efa840",
+  "pystoi_version": "0.4.1",
+  "procedure": "All 52 forecast WAV hashes and the four matching stock WAV/PCM, word-array and challenge-IQ hashes verified before scoring. Signed stock WAV samples equal raw stock PCM. Whole 24 seconds, native 32 kHz grid, zero lag, pystoi extended=True; reset numpy legacy RNG before each arm to seed shown.",
+  "sources": {
+    "oct08": {
+      "n_samples": 768000,
+      "seed": 2026120453,
+      "stock_sha256": "a00971bff671825598ed0e91cb94cd7f90c3b9036ca5a04841fc6684ac19d7a5",
+      "protected_sha256": "b3abfcf4da2b07ec3b5e4a01411ce3ccac490fee2caa968196a0be9ffab2c877",
+      "candidate_sha256": "6b55c7562a5c3af620558ce62a2833573f157052d082b2dd786a16d024adb825",
+      "eSTOI": {
+        "protected": 0.13711761564963554,
+        "candidate": 0.1369810514653707
+      },
+      "candidate_minus_protected": -0.0001365641842648313
+    },
+    "oct09": {
+      "n_samples": 768000,
+      "seed": 2026120454,
+      "stock_sha256": "70228132635661acf4d445586dce79993c6741b111fce985d290620b4a521fce",
+      "protected_sha256": "044c0b732f841c25df119966e93b3b715aed9023da0acf0d340dffe7dd2077ae",
+      "candidate_sha256": "4d853ddc10edefff2a7cdb26e4bab76534f4c44e3e837d32706752d8cff6ab29",
+      "eSTOI": {
+        "protected": 0.21456136578119558,
+        "candidate": 0.21193058332469317
+      },
+      "candidate_minus_protected": -0.0026307824565024174
+    },
+    "hourly": {
+      "n_samples": 768000,
+      "seed": 2026120455,
+      "stock_sha256": "e9205b5677e41ed8cd3d3b581d0bb9b7de5e7b50087f6ebdc74d28d2b821a811",
+      "protected_sha256": "2bdc82a47589af09db1813ca3a50d963997f4452d6947fdd58a0e0d45b47cdb0",
+      "candidate_sha256": "8f51420dd8100692920b3716916cf2696bfe7557f9101be5f507ad4ff5311e38",
+      "eSTOI": {
+        "protected": 0.050249114035688165,
+        "candidate": 0.04895045769365728
+      },
+      "candidate_minus_protected": -0.001298656342030885
+    },
+    "oct04_3205": {
+      "n_samples": 768000,
+      "seed": 2026120456,
+      "stock_sha256": "38df1a13eb8eda575f1ec8e4a4bca107976d7d7739b95ba2211188c3cf4f04d0",
+      "protected_sha256": "549d94a9dedd64111ced7adf9207cd94d6f465db380cb5ae1f6cf91c9d73880d",
+      "candidate_sha256": "13910da3a0cd1c6893d2f52f7ac7c5eeaac356fbe4aa0874024ae66ba4805591",
+      "eSTOI": {
+        "protected": 0.05378174638793505,
+        "candidate": 0.053220171776990996
+      },
+      "candidate_minus_protected": -0.0005615746109440545
+    }
+  }
+}

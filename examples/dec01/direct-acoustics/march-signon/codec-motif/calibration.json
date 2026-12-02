@@ -1,0 +1,134 @@
+{
+  "protocol_sha256": "50479440ce4397d4f9e40742651f2a7da9119e8424bf9271c4a6960ff54d2dfa",
+  "reference_inventory_sha256": "f06e03e3c265ffb8056a904813713898c753bddc64aa1184b88c9e1766da81ec",
+  "encoder_sha256": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7",
+  "inputs": {
+    "williams": {
+      "source_sha256": "b5555332f487aaf4f87d96e3a2f3890ca4fe1c211b829c870a0d244ff985a511",
+      "decoded_pcm_sha256": "985341f1b0334ac1e879fe587009b685d58375736d56a7b04137d21f8e3e3436",
+      "direct_word_count": 675,
+      "visible_octets_sha256": "cd3e4e6f51d3c0b7032d66a73406904cb90324dd2d455c784dd107a6e22b8925",
+      "distinct_visible_mode_octets": 19
+    },
+    "reiff": {
+      "source_sha256": "6871c1e7f0512e8dbbb4ff371073c25fc152e2de7199511693e30d8e5c3850c3",
+      "decoded_pcm_sha256": "0bff8db2fa1efe15f5f697d4b32c962bb5b035e0ca80b73055daa20565c7f459",
+      "direct_word_count": 23651,
+      "visible_octets_sha256": "85835a15a0f56705deb4084b6a28b70c96b871082b7c1e7599284b1b86209941",
+      "distinct_visible_mode_octets": 62
+    },
+    "pyongyang-fm-fahey": {
+      "source_sha256": "5789265ac32ec681dd54307e5207b5c1ff06230048031afbd85aa6491620f165",
+      "decoded_pcm_sha256": "936c1215645b9533a4384e83a9132c89efcdbad2604198bff3aba9eadcaaab83",
+      "direct_word_count": 25207,
+      "visible_octets_sha256": "9cdb1e7352de170b39d51da9a6d1c40d9a98f56ab5103f8312f9f138b0d8f2ce",
+      "distinct_visible_mode_octets": 14
+    },
+    "vok-sraa": {
+      "source_sha256": "bd8dd4fd692e448cebf136fe53ba92363e27582ba1397f2cb64fe4557dd8a520",
+      "decoded_pcm_sha256": "6084386a647f038535efe73af600e2758681690ea6673d4a214d2d5ccd52feaa",
+      "direct_word_count": 902,
+      "visible_octets_sha256": "e437868a446f5caf126c2dfe46f00506f797b1dc2aed7f3abdf05d43531aae66",
+      "distinct_visible_mode_octets": 21
+    }
+  },
+  "scenarios": {
+    "intact": {
+      "score": 0.010256862029171573,
+      "starts_seconds": [
+        98.5,
+        113.8,
+        129.9
+      ],
+      "phrase_scores": [
+        0.010627195991095035,
+        0.010760522977251987,
+        0.010256862029171573
+      ],
+      "single_best_seconds": 0.0,
+      "wrong_score": 0.01074312175283995,
+      "wrong_starts_seconds": [
+        312.3,
+        326.4,
+        342.6
+      ],
+      "null_n": 199,
+      "null_median": 0.008261017843493928,
+      "null_max": 0.01049463394045611,
+      "null_at_least_observed": 2,
+      "p": 0.015,
+      "supported_origins": 4627,
+      "full_phrase_origins": 4627,
+      "passed_statistics": false,
+      "same_tune_different_service": {
+        "score": 0.09714857328134702,
+        "starts_seconds": [
+          307.6,
+          322.5,
+          369.7
+        ]
+      },
+      "registered_starts_seconds": [
+        57.4,
+        72.05,
+        89.0,
+        103.1,
+        120.45
+      ],
+      "errors_seconds": [
+        -4.6,
+        -6.65,
+        9.45
+      ],
+      "correct_distinct_repeats": false,
+      "received_words": 23651,
+      "received_fraction": 1.0,
+      "passes": false
+    },
+    "group_loss": {
+      "score": 0.010736008512117786,
+      "starts_seconds": [
+        98.5,
+        113.8,
+        129.9
+      ],
+      "phrase_scores": [
+        0.010827209678328124,
+        0.010736008512117786,
+        0.01115089337102291
+      ],
+      "single_best_seconds": 0.0,
+      "wrong_score": 0.012381310291639391,
+      "wrong_starts_seconds": [
+        312.4,
+        326.3,
+        342.6
+      ],
+      "null_n": 199,
+      "null_median": 0.00829859550981735,
+      "null_max": 0.01053260082025854,
+      "null_at_least_observed": 0,
+      "p": 0.005,
+      "supported_origins": 4347,
+      "full_phrase_origins": 4627,
+      "passed_statistics": false,
+      "registered_starts_seconds": [
+        57.4,
+        72.05,
+        89.0,
+        103.1,
+        120.45
+      ],
+      "errors_seconds": [
+        -4.6,
+        -6.65,
+        9.45
+      ],
+      "correct_distinct_repeats": false,
+      "received_words": 22831,
+      "received_fraction": 0.9653291615576508,
+      "passes": false
+    }
+  },
+  "may_score_march": false
+}
