@@ -1,0 +1,231 @@
+{
+  "protocol_sha256": "c7c3de97785131dfb396168680d65fd3c0133ea0b9139a6a090065a295479f7e",
+  "model_sha256": "f21eba23f4a004cc6c9e180a83784677c7e3a074198814f2d2f15b7437a49607",
+  "development_sha256": "2ee8cc7871d1b104e4f2979739cd5eb43a17a256921dc35cf15003fe340214ce",
+  "weights_sha256": "480ae94f10c2eacc5bc41185bffe7859e98bf75312f0ad61094f35c0e3b38963",
+  "freezer_sha256": "81c6819cdec064d252ced176676b5d54f550983ca71d311961d3103e76559ae1",
+  "baseline_seal": "a7b11fa96d37e66ae49b1f429d2367e805752226fe75841517ff05c40cd53a8c",
+  "files": {
+    "kss": {
+      "carrier": "work/dec02-spectrum/broadcast-prosody/kss-selected-received.wav",
+      "carrier_sha256": "f785955f1ba9f4030784e60fedd26cc701c0a6d48434f9ffcc56d079961facce",
+      "baseline_signed_sha256": "4c517a67f612296f54f5dda4a1bda6d119cda3da2ec925d090300a0d54ae6ce4",
+      "projection": "work/dec02-spectrum/kss-readback-labelled/programme-slots.npz",
+      "projection_sha256": "b74df0ff4b55cf511dcc2451a8da62177e64788701bc6e6b5edc59072a7c6d68",
+      "first": 90000000,
+      "words": 7560,
+      "eligible": 1754,
+      "unchanged_words_sha256": "0735720dec2cc209012068028f110c038befe293405375e8052d58862b1a92b4",
+      "source_silent_words": 0,
+      "raw_outside_joint": 0,
+      "level_match_error": {
+        "median_db": 0.005060603461293889,
+        "max_db": 0.7007096508779185,
+        "p95_db": 0.06129947228553685
+      },
+      "joint_vs_marginal_changed_samples": 26068,
+      "joint_vs_marginal_changed_words": 1096,
+      "patch": "work/dec02-spectrum/gsc-low-index-bounds/waveform/kss-signed-words.npz",
+      "patch_sha256": "72b4a07f619ac1de82b728bd73be730ccefe37ed7013bc6c6dbc25c132e5a547",
+      "arms": {
+        "received": {
+          "full_signed_pcm_sha256": "c6c28e35cf2078acc3b4d68d108d33ba83a0cfd83953ffd9d7e4fe1badea44bd",
+          "eligible_changed_words": 1752,
+          "changed_samples": 536885,
+          "peak": 31456,
+          "locally_limited_words": 0
+        },
+        "marginal": {
+          "full_signed_pcm_sha256": "8b73ac83d9baef402b4eba7c6ab0983feb00b2e0d4c4418f2c5fc5c7d199d7ae",
+          "eligible_changed_words": 1752,
+          "changed_samples": 537228,
+          "peak": 31456,
+          "locally_limited_words": 0
+        },
+        "mean": {
+          "full_signed_pcm_sha256": "884df5d8a3adfb2f475c16dfd5834cd524d7a00ba9075437346e09484df8eee5",
+          "eligible_changed_words": 1752,
+          "changed_samples": 536954,
+          "peak": 31456,
+          "locally_limited_words": 0
+        },
+        "scrambled": {
+          "full_signed_pcm_sha256": "97e0266989d7c307cbf98c4816f7fa92417dad13f036cd1e0c012af0c0bd83a2",
+          "eligible_changed_words": 1752,
+          "changed_samples": 537667,
+          "peak": 31456,
+          "locally_limited_words": 0
+        },
+        "interval": {
+          "full_signed_pcm_sha256": "aef463a5f939abb603504ed7b4af663259a148574ef88052a0cc12a480e1271f",
+          "eligible_changed_words": 1752,
+          "changed_samples": 536924,
+          "peak": 31456,
+          "locally_limited_words": 0
+        },
+        "displaced": {
+          "full_signed_pcm_sha256": "4a6731fe027e1b0ba2350122705760e7a39c271c8882e0435bfec5257bcecbc3",
+          "eligible_changed_words": 1752,
+          "changed_samples": 535494,
+          "peak": 31456,
+          "locally_limited_words": 0
+        },
+        "level": {
+          "full_signed_pcm_sha256": "ffdcfac69ff1a42227039d8ca6f9cfd435e1ded4baa0c6bfd5b7124c7181d700",
+          "eligible_changed_words": 1751,
+          "changed_samples": 526860,
+          "peak": 31456,
+          "locally_limited_words": 0
+        }
+      }
+    },
+    "fleurs": {
+      "carrier": "work/dec02-spectrum/broadcast-prosody/fleurs-selected-received.wav",
+      "carrier_sha256": "55fb14692707fa0cf7db203eb6953f649a833297cb94ef4d1211cb0cd463d83c",
+      "baseline_signed_sha256": "96150eb4ee092051b47e1936b75425c5d24b616e2c478f2afc5819b7ea6d7eca",
+      "projection": "work/dec02-spectrum/korean-readback/bandwidth-control/a/programme-slots.npz",
+      "projection_sha256": "5468426696ddec7afb5b202d9560b8086cc8eb85645a569a2e9210abdbcf6328",
+      "first": 90000000,
+      "words": 15660,
+      "eligible": 1513,
+      "unchanged_words_sha256": "eb46ffcdde42f1b9531664a7e2aa55aacafd523f660f37dfe2057de28a146169",
+      "source_silent_words": 115,
+      "raw_outside_joint": 0,
+      "level_match_error": {
+        "median_db": 0.0025395973222686052,
+        "max_db": 2.5689924179666193,
+        "p95_db": 0.29138918359182303
+      },
+      "joint_vs_marginal_changed_samples": 39466,
+      "joint_vs_marginal_changed_words": 767,
+      "patch": "work/dec02-spectrum/gsc-low-index-bounds/waveform/fleurs-signed-words.npz",
+      "patch_sha256": "a41741b3e7fce8e992865a7464b3e6e4e134b008da1d2314464433df022bb6c9",
+      "arms": {
+        "received": {
+          "full_signed_pcm_sha256": "78d6c3a6d849b29554945c3a213003702f2f674148f5b07ee542561ce42fc88d",
+          "eligible_changed_words": 1406,
+          "changed_samples": 497905,
+          "peak": 31456,
+          "locally_limited_words": 0
+        },
+        "marginal": {
+          "full_signed_pcm_sha256": "a894fa7f4379dea985f1e48645d92106b28843236ea871441240ca2f6bc5f81b",
+          "eligible_changed_words": 1406,
+          "changed_samples": 497922,
+          "peak": 31456,
+          "locally_limited_words": 0
+        },
+        "mean": {
+          "full_signed_pcm_sha256": "0427050fbdf7fdffc931b6a6b917d4023621ce0a63f6bde72ece2d81e283f694",
+          "eligible_changed_words": 1406,
+          "changed_samples": 497928,
+          "peak": 31456,
+          "locally_limited_words": 0
+        },
+        "scrambled": {
+          "full_signed_pcm_sha256": "7a1e6f2f7dfea1b460921907b29ed9fe075ffb75a4f4dd57f5115d792830076f",
+          "eligible_changed_words": 1406,
+          "changed_samples": 498067,
+          "peak": 31456,
+          "locally_limited_words": 0
+        },
+        "interval": {
+          "full_signed_pcm_sha256": "a8cbd676805f959f81da8247c568a73476967209ba777ba7c99b8afde9d897b8",
+          "eligible_changed_words": 1406,
+          "changed_samples": 497818,
+          "peak": 31456,
+          "locally_limited_words": 0
+        },
+        "displaced": {
+          "full_signed_pcm_sha256": "90c66704763aa4e2cd9f4e86542fb3d61832c647c6e24c5b11e3244105fe27b5",
+          "eligible_changed_words": 1390,
+          "changed_samples": 499890,
+          "peak": 31456,
+          "locally_limited_words": 0
+        },
+        "level": {
+          "full_signed_pcm_sha256": "c755eaf524a62faea4b0d651f358b636c383de286724d7de414c66f7b823428a",
+          "eligible_changed_words": 1384,
+          "changed_samples": 490381,
+          "peak": 31456,
+          "locally_limited_words": 0
+        }
+      }
+    },
+    "nov28": {
+      "carrier": "work/dec02-spectrum/broadcast-prosody/nov28-selected-received.wav",
+      "carrier_sha256": "9928f7ddeb824bd30dcadb365d08e86fbc81e35e4b6e748b8ca570e88788467a",
+      "baseline_signed_sha256": "f0192dfa00da15850bc377d399e1e1e79ed80b65a796c0786787cc76883643f4",
+      "projection": "work/dec02-spectrum/programme-listening/expanded/cf32/radio/transport/direct-slots.npz",
+      "projection_sha256": "a137bf937225c6ccb82d09fa8f7afd2426a6f0cb779ac54a14726b861e30e22e",
+      "first": 2634849060,
+      "words": 14840,
+      "eligible": 3326,
+      "unchanged_words_sha256": "ef4db1c0eda401f4c18d0cf10cdb901da2db498d2f250537ca83ff5ae77e46b1",
+      "source_silent_words": 0,
+      "raw_outside_joint": 0,
+      "level_match_error": {
+        "median_db": 0.0017917732504040274,
+        "max_db": 0.016373395250056433,
+        "p95_db": 0.005884907686080965
+      },
+      "joint_vs_marginal_changed_samples": 411187,
+      "joint_vs_marginal_changed_words": 2780,
+      "patch": "work/dec02-spectrum/gsc-low-index-bounds/waveform/nov28-signed-words.npz",
+      "patch_sha256": "3fdb67746a397238e780231eba43622b2f9796b45158e7904fdcddcd11fdc619",
+      "arms": {
+        "received": {
+          "full_signed_pcm_sha256": "6e3318dec3fb300d781237c57d4734e7f6cff97e575dc4dd89a6d6c40c6ec4d3",
+          "eligible_changed_words": 3326,
+          "changed_samples": 1991209,
+          "peak": 31456,
+          "locally_limited_words": 0,
+          "excerpt_57_76_sha256": "6f26510f15e83c1692337b65b5d6c4132c529d621da934df77cee0337aab5dd1",
+          "excerpt_95_114_sha256": "1de37b946675f1dd9cfa8a9a03aad7aadd951fec0cea25ecdab47bc5e7f64569"
+        },
+        "marginal": {
+          "full_signed_pcm_sha256": "cfc1808dbca72d0a416d8fce273e63d01f51bafbebb48a635c4598158ff0e506",
+          "eligible_changed_words": 3326,
+          "changed_samples": 1991578,
+          "peak": 31456,
+          "locally_limited_words": 0
+        },
+        "mean": {
+          "full_signed_pcm_sha256": "bf3337afede57c72df82d58959f63706bd996b9f4804605ca1576d3a69798a7f",
+          "eligible_changed_words": 3326,
+          "changed_samples": 1991441,
+          "peak": 31456,
+          "locally_limited_words": 0
+        },
+        "scrambled": {
+          "full_signed_pcm_sha256": "860d08c49d36b02862f938ed779ef5018f47cf2aec7ae9867488f58069052145",
+          "eligible_changed_words": 3326,
+          "changed_samples": 1991739,
+          "peak": 31456,
+          "locally_limited_words": 0
+        },
+        "interval": {
+          "full_signed_pcm_sha256": "89a619f7b1aec202eb9aa87a5e38d0c6690dd3258b73e5e45efccd9d3526b96a",
+          "eligible_changed_words": 3326,
+          "changed_samples": 1991292,
+          "peak": 31456,
+          "locally_limited_words": 0
+        },
+        "displaced": {
+          "full_signed_pcm_sha256": "f2f2299b931739e3471f622b485693e1d717e8f3f9323cacf5bad18e6f9521c9",
+          "eligible_changed_words": 3326,
+          "changed_samples": 1988917,
+          "peak": 31456,
+          "locally_limited_words": 0
+        },
+        "level": {
+          "full_signed_pcm_sha256": "e92c432b6a0300c3cb98cf423abb0f5de18f4374ff555eed5e14ca96ebf41283",
+          "eligible_changed_words": 3325,
+          "changed_samples": 1926372,
+          "peak": 31456,
+          "locally_limited_words": 0
+        }
+      }
+    }
+  }
+}

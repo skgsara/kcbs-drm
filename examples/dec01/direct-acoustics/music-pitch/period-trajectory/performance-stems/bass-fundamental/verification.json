@@ -1,0 +1,47 @@
+{
+  "protocol": "586d44dcfaa865431a9c66d3a08810fb459b27c2265b6d0994b647d69c9ba903",
+  "fit": "7873e5748056881032a8727365d8ac10f5561e34a7039a3418c156969320bee3",
+  "scores": "d15285f7ba73cdd2260ba55944cfc6820bac44e3f4a39b12bcba82b6faebb54b",
+  "code": "fd97a4c55b824c70fb90d175f1e93fde4a01dd2e4018b3572ec5c632d458e43c",
+  "training_artists": 66,
+  "test_artists": 16,
+  "synthetic": {
+    "known_midi": [
+      40,
+      42,
+      43,
+      38
+    ],
+    "signed_novel_pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "gap_split_verified": true
+  },
+  "native": {
+    "duet": {
+      "signed_samples": 2112000,
+      "silence_samples": 205440,
+      "max_magnitude": 6775,
+      "original_full_signed_reproduced": true
+    },
+    "solo": {
+      "signed_samples": 10419200,
+      "silence_samples": 951040,
+      "max_magnitude": 6775,
+      "original_full_signed_reproduced": true
+    }
+  },
+  "decision": {
+    "studio": false,
+    "duet": false,
+    "solo": true,
+    "chronology": false
+  }
+}

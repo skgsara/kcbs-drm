@@ -1,0 +1,103 @@
+{
+  "code": "d2d784cc4baece4a70d3606b8b93f45cff380903779ad3a10d975c263f6ab653",
+  "protocol": "95548a92e8027f3e1901e757508ae1bc548015fa8a6fec91b335ea2f5f8fc006",
+  "studio": "9910ea48d696ed9a50f259b5cdac9ddd20d2a132798742b054f65bbd721bc265",
+  "model": "7f616d5f862bdb68e77f33b48257bb6657f2d9c617ba8e30d3a4502d544b715f",
+  "baseline": "531f8e83381b1a6e88d0f11e0ae5dee2df5040730198e1fef9458a3687092c8e",
+  "authored_field_shift_mean_gain_change_db": 1.0829789295351966,
+  "files": {
+    "kss": {
+      "baseline": {
+        "path": "work/dec02-spectrum/broadcast-prosody/kss-selected-received.wav",
+        "sha256": "f785955f1ba9f4030784e60fedd26cc701c0a6d48434f9ffcc56d079961facce"
+      },
+      "direct": {
+        "path": "work/dec02-spectrum/kss-readback-labelled/programme-slots.npz",
+        "sha256": "b74df0ff4b55cf511dcc2451a8da62177e64788701bc6e6b5edc59072a7c6d68"
+      },
+      "first": 90000000,
+      "measured_words": 7560,
+      "active_hops": 15121,
+      "arms": {
+        "received": {
+          "path": "work/dec02-spectrum/broadcast-prosody/conditional-excitation-modulation/kss-received.wav",
+          "sha256": "9f488de9e88a61f87ea81be5fae599c2f74dd51ab8f794001cf22618f0e266d3",
+          "gain": 0.869994843411747,
+          "peak": 31456,
+          "filled_silent_words": 0,
+          "rails": 0
+        },
+        "rotated": {
+          "path": "work/dec02-spectrum/broadcast-prosody/conditional-excitation-modulation/kss-rotated.wav",
+          "sha256": "0bc44e4424b82e21e6dd097ae386d55e7f92e94fd3baaa53604f2e3172b43879",
+          "gain": 1.0,
+          "peak": 29787,
+          "filled_silent_words": 0,
+          "rails": 0
+        }
+      }
+    },
+    "fleurs": {
+      "baseline": {
+        "path": "work/dec02-spectrum/broadcast-prosody/fleurs-selected-received.wav",
+        "sha256": "55fb14692707fa0cf7db203eb6953f649a833297cb94ef4d1211cb0cd463d83c"
+      },
+      "direct": {
+        "path": "work/dec02-spectrum/korean-readback/bandwidth-control/a/programme-slots.npz",
+        "sha256": "5468426696ddec7afb5b202d9560b8086cc8eb85645a569a2e9210abdbcf6328"
+      },
+      "first": 90000000,
+      "measured_words": 15545,
+      "active_hops": 31091,
+      "arms": {
+        "received": {
+          "path": "work/dec02-spectrum/broadcast-prosody/conditional-excitation-modulation/fleurs-received.wav",
+          "sha256": "191baad687cc536a924fe99c49800c123d1ab732a9f621a3326e2fc34e51be58",
+          "gain": 0.8925761877453916,
+          "peak": 31456,
+          "filled_silent_words": 0,
+          "rails": 0
+        },
+        "rotated": {
+          "path": "work/dec02-spectrum/broadcast-prosody/conditional-excitation-modulation/fleurs-rotated.wav",
+          "sha256": "c3fc2ebe70eecbb263244a951bcf3c72399483737a3932aef376532014d2c5b8",
+          "gain": 0.9770902379948143,
+          "peak": 31456,
+          "filled_silent_words": 0,
+          "rails": 0
+        }
+      }
+    },
+    "nov28": {
+      "baseline": {
+        "path": "work/dec02-spectrum/broadcast-prosody/nov28-selected-received.wav",
+        "sha256": "9928f7ddeb824bd30dcadb365d08e86fbc81e35e4b6e748b8ca570e88788467a"
+      },
+      "direct": {
+        "path": "work/dec02-spectrum/programme-listening/expanded/cf32/radio/transport/direct-slots.npz",
+        "sha256": "a137bf937225c6ccb82d09fa8f7afd2426a6f0cb779ac54a14726b861e30e22e"
+      },
+      "first": 2634849060,
+      "measured_words": 14840,
+      "active_hops": 29681,
+      "arms": {
+        "received": {
+          "path": "work/dec02-spectrum/broadcast-prosody/conditional-excitation-modulation/nov28-received.wav",
+          "sha256": "7b50e372971e89e0dd1d2441a44655e667c7283a725e07d4e72e0a21ed4d2ede",
+          "gain": 0.8497129609758678,
+          "peak": 31456,
+          "filled_silent_words": 0,
+          "rails": 0
+        },
+        "rotated": {
+          "path": "work/dec02-spectrum/broadcast-prosody/conditional-excitation-modulation/nov28-rotated.wav",
+          "sha256": "774cac43278c7912b820b0e8c260acb19218259b708aa2dd613494366f1862da",
+          "gain": 0.9905952841124903,
+          "peak": 31456,
+          "filled_silent_words": 0,
+          "rails": 0
+        }
+      }
+    }
+  }
+}
