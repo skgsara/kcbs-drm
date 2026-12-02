@@ -1,0 +1,341 @@
+{
+  "protocol_sha256": "c9fef1de332c894f0967b99835179e93968acf0d84518bab42ecb338b6f3a035",
+  "folds": [
+    {
+      "fold": 0,
+      "target": "librivox-ko-hyun-01",
+      "donors": [
+        "s01",
+        "s06",
+        "s07",
+        "s12",
+        "s16",
+        "s17",
+        "s21",
+        "s22",
+        "s26",
+        "s31",
+        "s32",
+        "s37"
+      ],
+      "gain": 2.374780461594655,
+      "protocol_sha256": "c9fef1de332c894f0967b99835179e93968acf0d84518bab42ecb338b6f3a035",
+      "weights_sha256": "b008629668dedb41be96b9aa565f49101c4c87780e57f335e9682193c9327980",
+      "predictions": {
+        "librivox-ko-hyun-01": {
+          "frames": 7500,
+          "sha256": "6df98cbbdd0402c379025b8571a06d6d29bee0767905bb9784b2a27560f20273",
+          "baseline_bands_sha256": "c917a0ca0f451990c62e6cccc7698c10d806df2b6a2003aa5e7e14daeb629e21",
+          "frozen_prior_archive_sha256": "7bafc842fc48aacc93871ce69b2d6cf633f832c07878f1f93b117076b27640af",
+          "residual_sha256": "27e8c9d266b97a02380f05c8588252ce554e8b83b0b2490ad2d94dced6352c4f"
+        },
+        "s02": {
+          "frames": 3000,
+          "sha256": "b3ba75083ce531e90c9f28e6c34d69fb472ae7d3b1b94d63977350111b85e7f4",
+          "baseline_bands_sha256": "5d685d0069f3b7294eb3e4f8199dc7266d940e2d1003b4e10ba639831a4cbf42",
+          "frozen_prior_archive_sha256": "804746b8ba9f4e18ad11a77afbe2a4ad589ca11c789bf96f54607f4958396248",
+          "residual_sha256": "c96db9e82109c35c4f7e75461b54c199f4d34456ba80a5e6ebe7b982dbc8cfea"
+        },
+        "s11": {
+          "frames": 3000,
+          "sha256": "898a8a299dd1401241ffa97420656824d49ee0a1f0e01e6425f1c3b94645a8dd",
+          "baseline_bands_sha256": "8980524949a152015c3adf3662aba90d11ae88f16e4d6b23f6c6e6db128a62e6",
+          "frozen_prior_archive_sha256": "67362d5f4af148ec097c52fb2337324b3fcf05e994685c1e1be41c1f78fe3dce",
+          "residual_sha256": "0a1ad3c8d1736d3530bf456cbd27c1bc4a84cba43dc8875c2baae99ac6af3056"
+        },
+        "s27": {
+          "frames": 3000,
+          "sha256": "5cf99f2ca0587780df15d9f21b604b6211e9b3270a4978ad7bac2c0527f5b0a5",
+          "baseline_bands_sha256": "085bb86d13b112cc207ab8e7ba46a0a4020802aa47e75914a138c154e4b68841",
+          "frozen_prior_archive_sha256": "8af4479c9f029122e7818f3201355a70d14f2317c0ef9ae295804deb6a71a931",
+          "residual_sha256": "0a7a2dcaf2db6b41b9eaa699e9cda680f1f337b73af133f2f0e4dce04eff6029"
+        },
+        "s36": {
+          "frames": 3000,
+          "sha256": "d88e29584c06fad668caf30b18ccbbbba0aea1805d846eb69853fb32b64447a5",
+          "baseline_bands_sha256": "2f7025575adcf51888b5b3482fc04d62bef553efbd159727563f3634f6704502",
+          "frozen_prior_archive_sha256": "67dba476a09d4975d6fdd92c5ffb192df6c718a2b50ab72b136e26ff59ec59f7",
+          "residual_sha256": "cf4a742757e641365c060cf7f5baac03ce10a84f03bb3b36683674f250ff98a5"
+        }
+      },
+      "epochs": [
+        {
+          "epoch": 0,
+          "updates": 60,
+          "mean_in_batch_waveform_estoi": 0.2636519767026814,
+          "waveform_low_log_magnitude_mse": 1.084057502533358,
+          "matched_low_log_magnitude_mse": 0.903147166979081
+        },
+        {
+          "epoch": 1,
+          "updates": 120,
+          "mean_in_batch_waveform_estoi": 0.27226387907078786,
+          "waveform_low_log_magnitude_mse": 1.1232207220198571,
+          "matched_low_log_magnitude_mse": 0.8537560864187398
+        },
+        {
+          "epoch": 2,
+          "updates": 180,
+          "mean_in_batch_waveform_estoi": 0.27531092946113744,
+          "waveform_low_log_magnitude_mse": 1.1325844969344396,
+          "matched_low_log_magnitude_mse": 0.8372816481293547
+        },
+        {
+          "epoch": 3,
+          "updates": 240,
+          "mean_in_batch_waveform_estoi": 0.27853397834638033,
+          "waveform_low_log_magnitude_mse": 1.112163663653379,
+          "matched_low_log_magnitude_mse": 0.8218657228733534
+        }
+      ],
+      "updates_per_arm": 240,
+      "unique_blocks": 360,
+      "usable_waveform_blocks": 358,
+      "unique_donor_seconds": 576.0,
+      "donor_manifest_sha256": "4d1c85d0323cf92a8bf3a5410bf4fdfdf27815b3e67ecec297ca7789a690c68e",
+      "code_sha256": {
+        "data.py": "e44df65ee571bb26289a0c7ecbbd8e52c6e40b68415645b2b542db77fbb42cbd",
+        "carrier.py": "a5f2c88316cf50bf9d1e0aa433afb85ccac246c7721868b2cc81e27217cf250a",
+        "estoi.py": "8d626bbef34e65d2f218791fee6df669725e79afbc5c4553929a803ae37756d0",
+        "train.py": "aa67ae7ba8b8d7c2cb1d12777fc753cab1ce57f5771613e0fc84617d447d8bae"
+      },
+      "fit_receipt_sha256": "8865768af5cb24b82f47248eff8392c2afcf6389cb2ff9a794751235529192b4",
+      "ordered_carrier_train_sources": [
+        "librivox-en-spc160-duringmusic",
+        "librivox-en-spc160-withaflower",
+        "librivox-en-spc160-anticipation"
+      ]
+    },
+    {
+      "fold": 1,
+      "target": "librivox-en-spc160-duringmusic",
+      "donors": [
+        "s01",
+        "s06",
+        "s07",
+        "s12",
+        "s16",
+        "s17",
+        "s21",
+        "s22",
+        "s26",
+        "s31",
+        "s32",
+        "s37"
+      ],
+      "gain": 2.5853073165971328,
+      "protocol_sha256": "c9fef1de332c894f0967b99835179e93968acf0d84518bab42ecb338b6f3a035",
+      "weights_sha256": "0262477cc7364a50b3010864e03f295e09b4719280366f4dfa78240dd5e61631",
+      "predictions": {
+        "librivox-en-spc160-duringmusic": {
+          "frames": 2284,
+          "sha256": "b2b3e260b51048a99ad7d5f0829a21ea3bd0317231a440f141d8e1990407eeb0",
+          "baseline_bands_sha256": "ff434bb0a5948f0d7ab2a8f025ed240a1ca5fa83b6c08dccd2e94090b88494eb",
+          "frozen_prior_archive_sha256": "4faae05c6bcae2155129c59d6b8a489a41e9314409a6d80e05676afc4b241e76",
+          "residual_sha256": "85ca25fcd24a9b1158f2b7db2eccad9a71f6970ad9c5ac7708f4b6db875fa5e7"
+        }
+      },
+      "epochs": [
+        {
+          "epoch": 0,
+          "updates": 60,
+          "mean_in_batch_waveform_estoi": 0.27000652214944,
+          "waveform_low_log_magnitude_mse": 1.0696418354354458,
+          "matched_low_log_magnitude_mse": 0.8990051670840472
+        },
+        {
+          "epoch": 1,
+          "updates": 120,
+          "mean_in_batch_waveform_estoi": 0.2786455372611629,
+          "waveform_low_log_magnitude_mse": 1.1084695468559704,
+          "matched_low_log_magnitude_mse": 0.8542835199817256
+        },
+        {
+          "epoch": 2,
+          "updates": 180,
+          "mean_in_batch_waveform_estoi": 0.2825062639203503,
+          "waveform_low_log_magnitude_mse": 1.1186736807664333,
+          "matched_low_log_magnitude_mse": 0.8345853459965323
+        },
+        {
+          "epoch": 3,
+          "updates": 240,
+          "mean_in_batch_waveform_estoi": 0.2852879352632431,
+          "waveform_low_log_magnitude_mse": 1.0942594072148517,
+          "matched_low_log_magnitude_mse": 0.8183082403618543
+        }
+      ],
+      "updates_per_arm": 240,
+      "unique_blocks": 360,
+      "usable_waveform_blocks": 358,
+      "unique_donor_seconds": 576.0,
+      "donor_manifest_sha256": "8350bd6d8dd0ba382743603ff9a0b9f7a59a7af3a63cf1aafa06cdda32e34ec0",
+      "code_sha256": {
+        "data.py": "e44df65ee571bb26289a0c7ecbbd8e52c6e40b68415645b2b542db77fbb42cbd",
+        "carrier.py": "a5f2c88316cf50bf9d1e0aa433afb85ccac246c7721868b2cc81e27217cf250a",
+        "estoi.py": "8d626bbef34e65d2f218791fee6df669725e79afbc5c4553929a803ae37756d0",
+        "train.py": "aa67ae7ba8b8d7c2cb1d12777fc753cab1ce57f5771613e0fc84617d447d8bae"
+      },
+      "fit_receipt_sha256": "0f36eaa36ae2c1d2f5fd60d8d3bf63493aa172dff8e623e2a6471a9ebdd7b1d3",
+      "ordered_carrier_train_sources": [
+        "librivox-ko-hyun-01",
+        "librivox-en-spc160-withaflower",
+        "librivox-en-spc160-anticipation"
+      ]
+    },
+    {
+      "fold": 2,
+      "target": "librivox-en-spc160-withaflower",
+      "donors": [
+        "s01",
+        "s06",
+        "s07",
+        "s12",
+        "s16",
+        "s17",
+        "s21",
+        "s22",
+        "s26",
+        "s31",
+        "s32",
+        "s37"
+      ],
+      "gain": 2.747702076796931,
+      "protocol_sha256": "c9fef1de332c894f0967b99835179e93968acf0d84518bab42ecb338b6f3a035",
+      "weights_sha256": "906d2ecd6e3dba135e18a4c0f7b2b97e49eec98e48814f16b1f275f40e7deacd",
+      "predictions": {
+        "librivox-en-spc160-withaflower": {
+          "frames": 2412,
+          "sha256": "8603bf5a72a68e4f76bdd04ec6f114eb68bd3c4543ada553df9811a8fc4b2c2b",
+          "baseline_bands_sha256": "5b60a93edfaf3fce9c820d77b85da507d6b4d7ee9bec51d5d5a9c7aedd54d111",
+          "frozen_prior_archive_sha256": "7c804afca9c50fcae819053af349d16668c58fdae8b813d427315de93e774a6a",
+          "residual_sha256": "4958546978662ea017d7ce713a45464f1a204c4d70fc85c58dac4fbe4d61d038"
+        }
+      },
+      "epochs": [
+        {
+          "epoch": 0,
+          "updates": 60,
+          "mean_in_batch_waveform_estoi": 0.27193997699828754,
+          "waveform_low_log_magnitude_mse": 1.064978735251009,
+          "matched_low_log_magnitude_mse": 0.8945748011854562
+        },
+        {
+          "epoch": 1,
+          "updates": 120,
+          "mean_in_batch_waveform_estoi": 0.27973878774806765,
+          "waveform_low_log_magnitude_mse": 1.095775767967651,
+          "matched_low_log_magnitude_mse": 0.8473185859361066
+        },
+        {
+          "epoch": 2,
+          "updates": 180,
+          "mean_in_batch_waveform_estoi": 0.2833352108587584,
+          "waveform_low_log_magnitude_mse": 1.099811176175297,
+          "matched_low_log_magnitude_mse": 0.8269553034033073
+        },
+        {
+          "epoch": 3,
+          "updates": 240,
+          "mean_in_batch_waveform_estoi": 0.2863494195037928,
+          "waveform_low_log_magnitude_mse": 1.0917657630550506,
+          "matched_low_log_magnitude_mse": 0.8145315110937845
+        }
+      ],
+      "updates_per_arm": 240,
+      "unique_blocks": 360,
+      "usable_waveform_blocks": 358,
+      "unique_donor_seconds": 576.0,
+      "donor_manifest_sha256": "01dc447c504281edd9fb2c02458672ec0c8e8698ec5b50c7200d03697328f229",
+      "code_sha256": {
+        "data.py": "e44df65ee571bb26289a0c7ecbbd8e52c6e40b68415645b2b542db77fbb42cbd",
+        "carrier.py": "a5f2c88316cf50bf9d1e0aa433afb85ccac246c7721868b2cc81e27217cf250a",
+        "estoi.py": "8d626bbef34e65d2f218791fee6df669725e79afbc5c4553929a803ae37756d0",
+        "train.py": "aa67ae7ba8b8d7c2cb1d12777fc753cab1ce57f5771613e0fc84617d447d8bae"
+      },
+      "fit_receipt_sha256": "92782aacc074a698d9b4f3e1f7f0c17c76f631be9e29aecbcf72db0c6111e7be",
+      "ordered_carrier_train_sources": [
+        "librivox-ko-hyun-01",
+        "librivox-en-spc160-duringmusic",
+        "librivox-en-spc160-anticipation"
+      ]
+    },
+    {
+      "fold": 3,
+      "target": "librivox-en-spc160-anticipation",
+      "donors": [
+        "s01",
+        "s06",
+        "s07",
+        "s12",
+        "s16",
+        "s17",
+        "s21",
+        "s22",
+        "s26",
+        "s31",
+        "s32",
+        "s37"
+      ],
+      "gain": 2.481536206628812,
+      "protocol_sha256": "c9fef1de332c894f0967b99835179e93968acf0d84518bab42ecb338b6f3a035",
+      "weights_sha256": "85c1cd9f3cd238905e341209c2895bdb54f66f32bd652de992ee02515939eda2",
+      "predictions": {
+        "librivox-en-spc160-anticipation": {
+          "frames": 2422,
+          "sha256": "fe5ee6c8fc26aa4be12d78d3f2769c28fdd938d2264b6704b361b506e2bd9089",
+          "baseline_bands_sha256": "3e431147ef03589c7c3c838ed4aa3229ca63746a05b1363ae4b37c1b0782504a",
+          "frozen_prior_archive_sha256": "d49e248503fcb8f095b1df3d0927c80ccab7eacc0bd60fd84ead685890335c49",
+          "residual_sha256": "46c62e2902f88c707aed7d170f2fe200bf3551eab8d222592d07923514ed1cc0"
+        }
+      },
+      "epochs": [
+        {
+          "epoch": 0,
+          "updates": 60,
+          "mean_in_batch_waveform_estoi": 0.2742265329455391,
+          "waveform_low_log_magnitude_mse": 1.047261790525495,
+          "matched_low_log_magnitude_mse": 0.8757267318988249
+        },
+        {
+          "epoch": 1,
+          "updates": 120,
+          "mean_in_batch_waveform_estoi": 0.2824608275094653,
+          "waveform_low_log_magnitude_mse": 1.1120722561378316,
+          "matched_low_log_magnitude_mse": 0.8295781682766066
+        },
+        {
+          "epoch": 2,
+          "updates": 180,
+          "mean_in_batch_waveform_estoi": 0.2857904742778451,
+          "waveform_low_log_magnitude_mse": 1.0927939409625413,
+          "matched_low_log_magnitude_mse": 0.8160848914978251
+        },
+        {
+          "epoch": 3,
+          "updates": 240,
+          "mean_in_batch_waveform_estoi": 0.28848135493075866,
+          "waveform_low_log_magnitude_mse": 1.0844427136327979,
+          "matched_low_log_magnitude_mse": 0.7998763998336804
+        }
+      ],
+      "updates_per_arm": 240,
+      "unique_blocks": 360,
+      "usable_waveform_blocks": 358,
+      "unique_donor_seconds": 576.0,
+      "donor_manifest_sha256": "e929005cb1d57832a399a0753d147908bee9824ddfc6a839c8afc5b4dee66067",
+      "code_sha256": {
+        "data.py": "e44df65ee571bb26289a0c7ecbbd8e52c6e40b68415645b2b542db77fbb42cbd",
+        "carrier.py": "a5f2c88316cf50bf9d1e0aa433afb85ccac246c7721868b2cc81e27217cf250a",
+        "estoi.py": "8d626bbef34e65d2f218791fee6df669725e79afbc5c4553929a803ae37756d0",
+        "train.py": "aa67ae7ba8b8d7c2cb1d12777fc753cab1ce57f5771613e0fc84617d447d8bae"
+      },
+      "fit_receipt_sha256": "a3f1a51ddca819c17a8abef97b9c4b6259bbfd5870ab1e5fb9afdc61e50c90b7",
+      "ordered_carrier_train_sources": [
+        "librivox-ko-hyun-01",
+        "librivox-en-spc160-duringmusic",
+        "librivox-en-spc160-withaflower"
+      ]
+    }
+  ]
+}
