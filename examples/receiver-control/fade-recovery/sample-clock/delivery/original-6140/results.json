@@ -1,0 +1,380 @@
+{
+  "coverage": {
+    "packets": 1953,
+    "units": 477,
+    "groups": 136,
+    "slots_with_any_direct_bits": 9812,
+    "slots_with_mode": 9807,
+    "direct_bits": 1719576,
+    "all_direct_words": 9757,
+    "longest_run": 570,
+    "wire_witnesses": 19338,
+    "hashes": {
+      "packets.npz": "fbe2e5f49706301b94cfb83632cfb331579f0cbc6f158e82884a1bb4992bdc61",
+      "data_units.npz": "f05ac993e8ac6010cbf87d35e8af7534e237484099bc80b7abccd19c85b01fa2",
+      "groups.npz": "e268a9d12e41df9dfa3372b639e909168f01e1a6cff751a1631f5dd231c7c533",
+      "direct-slots.npz": "a67eae3f6a2b6a4f79bfed7d7fd1ec8ebe74fbbbb0202c2e307a4f0511d6c5d9"
+    }
+  },
+  "status": "transport_only",
+  "verified_complete_evs_words": 0,
+  "broadcasting_service": [
+    {
+      "service_id": "A00002",
+      "short_id": 0,
+      "audio_ca": 0,
+      "language_code": 0,
+      "service": "data",
+      "service_descriptor": 0,
+      "data_ca": 0,
+      "count": 723
+    }
+  ],
+  "input_sha256": "b89fe1a2e518064c59fbd8fa4c97a8f297337ab8ac49044879d7d6d3c7c6718b",
+  "consumed_pairs": 6979584,
+  "source_rate": 22050,
+  "new_word_modes": {
+    "ACELP": 245
+  },
+  "audio": {
+    "speech": {
+      "wav_sha256": "85e4deb1493c943773ddbd9c7ce96d3ed9edad66f34594a4254d9e2eba657f01",
+      "lossless_file": "work/original-iq-listening/6140-clock-speech.flac",
+      "lossless_sha256": "6b7bd6fafaee45d96344dd0daed91e966ac01478c8a47660d42f1a5abaf928c4",
+      "signed_pcm_sha256": "c12d7bbe9791848019a67b824082691ca260c41b2d39b2b7d89a0b9c3202b331",
+      "samples": 10035200,
+      "peak": 15686,
+      "gap_samples": 3790720
+    },
+    "music": {
+      "wav_sha256": "fc129565a7b5d09e9fcca92e659bac03bd00841ad408b5d0c03c8970799c6c45",
+      "lossless_file": "work/original-iq-listening/6140-clock-music.flac",
+      "lossless_sha256": "41857f01bb3e1b302fd607ab27c11dfe3aeb38ea920d8b29720928f64255876e",
+      "signed_pcm_sha256": "3d4ca1632bb4fa8ee38446396fc17f5c506b6d155e32706da8f922371aff5f72",
+      "samples": 10035200,
+      "peak": 4655,
+      "gap_samples": 3790720
+    }
+  },
+  "clock": {
+    "status": "combined",
+    "survey": {
+      "sample_rate_hz": 22050,
+      "source_frames": 6979584,
+      "windows": 19,
+      "mode": "B",
+      "guard_support": 1.0,
+      "guard": {
+        "early": {
+          "pairs": 0,
+          "ppm": null,
+          "p10_p90": []
+        },
+        "late": {
+          "pairs": 0,
+          "ppm": null,
+          "p10_p90": []
+        }
+      },
+      "pilot_pairs": {
+        "early": {
+          "750-2250": {
+            "n": 9,
+            "median": -454.39792491470143,
+            "p10_p90": [
+              -487.3746144765846,
+              -428.87623496362716
+            ]
+          },
+          "750-3000": {
+            "n": 9,
+            "median": -450.9449578418349,
+            "p10_p90": [
+              -469.70793117845665,
+              -442.9318550803651
+            ]
+          },
+          "2250-3000": {
+            "n": 9,
+            "median": -444.8086984496816,
+            "p10_p90": [
+              -501.4450700718347,
+              -415.0406136135037
+            ]
+          }
+        },
+        "late": {
+          "750-2250": {
+            "n": 10,
+            "median": -459.032133376013,
+            "p10_p90": [
+              -484.0340772689312,
+              -383.96246897615737
+            ]
+          },
+          "750-3000": {
+            "n": 10,
+            "median": -452.69891728260825,
+            "p10_p90": [
+              -484.23919061201053,
+              -427.1734082392767
+            ]
+          },
+          "2250-3000": {
+            "n": 10,
+            "median": -478.9410327336251,
+            "p10_p90": [
+              -571.1074463325228,
+              -351.8444018690692
+            ]
+          }
+        }
+      },
+      "qualified": true,
+      "qualification": "pilot_spacing",
+      "discovery_ppm": -450.9449578418349,
+      "gates": {
+        "guard_support": false,
+        "usable_scale": false,
+        "guard_replication": false,
+        "spectral_support": true,
+        "spectral_replication": false
+      },
+      "pilot_spacing_gates": {
+        "mode_support": true,
+        "spectral_support": true,
+        "usable_scale": true,
+        "spectral_replication": true,
+        "wide_pair_replication": true
+      },
+      "correction_ratio": [
+        50981,
+        51004
+      ]
+    },
+    "survey_input_sha256": "b89fe1a2e518064c59fbd8fa4c97a8f297337ab8ac49044879d7d6d3c7c6718b",
+    "channel_input_sha256": "807deba659c9866e3dc86f48ae4ffc545ac53b88d6997db7f17c2f3b307f0da0",
+    "arms": [
+      {
+        "applied_ppm": -450.9449578418349,
+        "actual_ratio": [
+          50981,
+          51004
+        ],
+        "input_frames": 3798414,
+        "output_frames": 3796702,
+        "clipped_components": 0,
+        "nominal_rate_hz": 12000,
+        "source_zero_frame": 0,
+        "corrected_iq_sha256": "61561c14531d78e89ad7b48055d6023a24e87af9977fbf3a273637d05eff8021",
+        "sign": "measured",
+        "passes": [
+          {
+            "profile": "wiener",
+            "mlc_iterations": 1,
+            "identity_accepted": true,
+            "directory": "diversity/clock-measured-wiener",
+            "services": [
+              {
+                "service_id": "A00002",
+                "short_id": 0,
+                "audio_ca": 0,
+                "language_code": 0,
+                "service": "data",
+                "service_descriptor": 0,
+                "data_ca": 0,
+                "count": 717
+              }
+            ],
+            "service_labels": [
+              "\uc870\uc120\uc911\uc559\uc81c2\ub77c\uc9c0\uc624\ubc29\uc1a1"
+            ],
+            "native_rows": 748,
+            "rows_728_bytes": 748,
+            "crc_valid_packets": 1981,
+            "msc_sha256": "ffd0a627b95b0d0f008fd1d4eaa8af23442c27a58efaa12fd3c5f9ed40030838",
+            "signalling_sha256": "fd665a1363cdb14a03025eef1c3bea292289f13c9b249bcb4ee4b3a475a55272",
+            "transport_status": "combined"
+          },
+          {
+            "profile": "linear-time",
+            "mlc_iterations": 2,
+            "identity_accepted": true,
+            "directory": "diversity/clock-measured-linear-time",
+            "services": [
+              {
+                "service_id": "A00002",
+                "short_id": 0,
+                "audio_ca": 0,
+                "language_code": 0,
+                "service": "data",
+                "service_descriptor": 0,
+                "data_ca": 0,
+                "count": 737
+              }
+            ],
+            "service_labels": [
+              "\uc870\uc120\uc911\uc559\uc81c2\ub77c\uc9c0\uc624\ubc29\uc1a1"
+            ],
+            "native_rows": 760,
+            "rows_728_bytes": 760,
+            "crc_valid_packets": 2180,
+            "msc_sha256": "bf18ad7dbe655cae4d9cd11e08867caf5ce705e35ddfc57e78693ac4ac0a8990",
+            "signalling_sha256": "aa7aa5aec9c8bbb38a33f4b88bd4e76d914bfd210476b97cad9c1b4157210a90",
+            "transport_status": "combined"
+          }
+        ],
+        "status": "combined"
+      },
+      {
+        "applied_ppm": 450.9449578418349,
+        "actual_ratio": [
+          51027,
+          51004
+        ],
+        "input_frames": 3798414,
+        "output_frames": 3800127,
+        "clipped_components": 0,
+        "nominal_rate_hz": 12000,
+        "source_zero_frame": 0,
+        "corrected_iq_sha256": "a1184c41b48c68d39b83680bd036c6b827c1587bfbe03cbf22a80614359b29f1",
+        "sign": "inverted",
+        "passes": [
+          {
+            "profile": "wiener",
+            "mlc_iterations": 1,
+            "identity_accepted": true,
+            "directory": "diversity/clock-inverted-wiener",
+            "services": [
+              {
+                "service_id": "A00002",
+                "short_id": 0,
+                "audio_ca": 0,
+                "language_code": 0,
+                "service": "data",
+                "service_descriptor": 0,
+                "data_ca": 0,
+                "count": 706
+              }
+            ],
+            "service_labels": [
+              "\uc870\uc120\uc911\uc559\uc81c2\ub77c\uc9c0\uc624\ubc29\uc1a1"
+            ],
+            "native_rows": 740,
+            "rows_728_bytes": 740,
+            "crc_valid_packets": 1809,
+            "msc_sha256": "a4bbeb0dd05446504d8a77eecee9ea1dc54df88eb3dd4d082192b97e7925cc45",
+            "signalling_sha256": "79674d9ff7cb1d644a56baf6d53bf59620bf4c01f95c577a84043149b1d2bf8e",
+            "transport_status": "combined"
+          },
+          {
+            "profile": "linear-time",
+            "mlc_iterations": 2,
+            "identity_accepted": true,
+            "directory": "diversity/clock-inverted-linear-time",
+            "services": [
+              {
+                "service_id": "A00002",
+                "short_id": 0,
+                "audio_ca": 0,
+                "language_code": 0,
+                "service": "data",
+                "service_descriptor": 0,
+                "data_ca": 0,
+                "count": 735
+              }
+            ],
+            "service_labels": [
+              "\uc870\uc120\uc911\uc559\uc81c2\ub77c\uc9c0\uc624\ubc29\uc1a1"
+            ],
+            "native_rows": 758,
+            "rows_728_bytes": 758,
+            "crc_valid_packets": 2063,
+            "msc_sha256": "07708a905f6735170cd87903cc2476865e738e00c542cea3458776351e253c0c",
+            "signalling_sha256": "e8aa0404d996df435debdecdf53cbdafa3211b63324d576f2c797ec43680d4ac",
+            "transport_status": "combined"
+          }
+        ],
+        "status": "combined"
+      }
+    ],
+    "nominal_input_sha256": "807deba659c9866e3dc86f48ae4ffc545ac53b88d6997db7f17c2f3b307f0da0",
+    "centering_pilots": {
+      "sample_rate": 12000,
+      "frames": 3798414,
+      "complete_pilot_windows": 158,
+      "qualified_pilot_windows": 158,
+      "pilot_qualified": true,
+      "pilot_common_hz_p05_p50_p95": [
+        -17.710498348964144,
+        -17.368580354224378,
+        -16.89083398810834
+      ],
+      "median_qualified_pilot_spread_hz": 0.7688759599730588,
+      "pilot_median_absolute_deviation_hz": 0.17178591742083427
+    },
+    "subtracted_carrier_offset_hz": -17.368580354224378,
+    "centering_clipped_components": 0,
+    "centered_iq_sha256": "47b228e2c861aa2ab2fa81f2b9390516d179be9a31c40b7318cc6c15aaeaa325",
+    "survey_input": "original_container"
+  },
+  "setup": {
+    "manifest_sha256": "33cc125a66e0cce619b1ba6c7494ce9a593dbbeffaab1dff30739a6a44ef2871",
+    "file_count": 120,
+    "initial_signal_files": [
+      "input.wav"
+    ],
+    "preflight_denials": [
+      "/workspace/dprk-drm/work/captures/6140you.wav",
+      "/workspace/dprk-drm/work/original-iq-listening/6140-music.wav",
+      "/workspace/dprk-drm/work/dec02-spectrum/simulcast-validation/6100-12k.cf32"
+    ],
+    "dream_sha256": "3f24768b2a3075ad8cd4be6ada18dadaf695f69ffbb90b6fd38a175459471a82",
+    "libraries": {
+      "libspeexdsp.so.1": "1807fc27993c37d92c7e802baf1829f812f80ed4a4ef635411958012cdfffd56",
+      "libfftw3.so.3": "cd2c5964adadc66703a8c88cd308bf4bf75fc674e6490559482fdbfa182dc6cb",
+      "libpcap.so.0.8": "221fe09f13b357ef354caf2209c886f1c1f8161c5b26ff8ab73afa47dd922f28",
+      "libfdk-aac.so.2": "55442f713dddef67ee27c8e3c3f6f76f5e8fd34d6cb4c1c72770a4e41fb32458",
+      "libsndfile.so.1": "643e4862f5847d6e5ecb442222d93735a6d4190283df26d4b63d104141a9a056"
+    }
+  },
+  "command": [
+    "scripts/listen_kcbs_iq.py",
+    "input.wav",
+    "out",
+    "--recover-sample-clock",
+    "--bundled-pitch",
+    "--station-speech",
+    "--stable-music"
+  ],
+  "entrypoints": [
+    "listen_kcbs_iq.py",
+    "receive_drm_iq.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "estimate_kcbs_speech.py"
+  ],
+  "native_denied_open_attempts": 0,
+  "elapsed_seconds": 186.99319450299663,
+  "code": "97b789e479571af92197b127230d5b4126be9a9b795de578f43c43e2c9119bcd",
+  "reference": "c009e88fff761d4fdce6de5d13b0123f00a83d8deeaea4a05688341c76004a86"
+}
