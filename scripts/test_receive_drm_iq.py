@@ -15,6 +15,44 @@ CLEAR = dict(KCBS, service_id="EF0201")
 
 
 class DiversityTests(unittest.TestCase):
+    def test_acquisition_windows_cover_eof_without_redundant_last_window(self):
+        rate = 12_001
+        for samples, expected in ((64 * rate, []), (64 * rate + 1, [0, 56]),
+                                  (120 * rate, [0, 56]), (120 * rate + 1, [0, 56, 112])):
+            self.assertEqual(list(receiver.acquisition_windows(samples, rate)), expected)
+
+    def test_reacquisition_only_uses_windows_with_matching_fac_identity(self):
+        with TemporaryDirectory() as temp:
+            out = Path(temp)
+            iq = out / 'recording.wav'
+            iq.touch()
+            counts = dict(services=[KCBS], native_rows=1)
+
+            def observe(source, dest, dream, profile, iterations, *, window_start=None):
+                self.assertEqual(source, iq)
+                # An acquisition can observe a different service, or no MSC, in a particular window.
+                if profile == 'wiener' and window_start == 0:
+                    return None, dict(counts, services=[CLEAR])
+                if profile == 'linear-time' and window_start == 56:
+                    return None, dict(counts, native_rows=0)
+                return None, counts
+
+            with patch.object(receiver, 'native_pass', side_effect=observe), \
+                 patch.object(receiver, 'assemble', return_value={}) as assemble, \
+                 patch.object(receiver, 'add_broadcast_outputs'):
+                result = receiver.combine_profiles(iq, out, None, counts, iq.stat(),
+                                                   reacquire_extent=(100 * 22_050, 22_050))
+            self.assertEqual(result['status'], 'combined')
+            windows = result['reacquisition_windows']
+            self.assertEqual([w['source_sample_range'] for w in windows],
+                             [[0, 64 * 22_050], [56 * 22_050, 100 * 22_050]] * 2)
+            retained = [p.parent.parent.name for p in assemble.call_args.args[0]]
+            self.assertEqual(len(retained), 5)
+            self.assertIn('window-wiener-000056', retained)
+            self.assertIn('window-linear-time-000000', retained)
+            self.assertNotIn('window-wiener-000000', retained)
+            self.assertNotIn('window-linear-time-000056', retained)
+
     def test_default_dream_selects_finite_build_but_respects_explicit_override(self):
         with TemporaryDirectory() as temp:
             root = Path(temp)

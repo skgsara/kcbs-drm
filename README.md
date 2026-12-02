@@ -30,6 +30,10 @@ In VOICED speech frames, `direct_voiced_pitch.file` gives inclusive pitch-period
 
 The `direct_gsc_envelope.file` archive contains band-by-band excitation targets for supported GSC frames, with independent flags for shape and absolute level. On the supplied 6140 kHz IQ, this includes 1.58 uninterrupted seconds of directly observed shape below 2.8 kHz. [Observed bands](examples/dec01/direct-acoustics/gsc-bands/README.md) · [6140 kHz plot](examples/dec01/direct-acoustics/gsc-bands/6140-low-band.png)
 
+The report's `direct_generic_pitch.file` gives both permissible pitch-period pairs for the last two GENERIC subframes and their change when it is uniquely determined. At 6140 kHz the IQ fixes 2,832 changes. Its `direct_gain_bounds.file` gives gain limits in 13,546 additional partially received subframes. Its `direct_lsf_endpoint_bounds.file` gives bounds in Hz for all 16 speech-filter frequencies on 3,960 frames. Each archive retains the native broadcast coordinates. [Pitch pairs and plot](examples/dec01/direct-acoustics/generic-pitch/README.md) · [Gain ranges](examples/dec01/direct-acoustics/gain-bounds/README.md) · [Speech-filter limits](examples/dec01/direct-acoustics/lsf-trajectory/README.md)
+
+A separate authored Korean transmission now exercises the full path from IQ to a 60-second waveform estimate. Its eSTOI was 0.233 against the original decoded speech. The speech target is 0.60. The receiver on the supplied KCBS broadcasts still reports zero verified complete audio words. [Korean IQ experiment and reproduction](examples/dec01/direct-acoustics/partial-speech-rf/README.md)
+
 The acoustic CSV also gives the transmitted speech-filter interpolation weights and the subframe excitation filter where available. In TCX20 music it reports the two possible gain and noise-fill indices determined by the variable-length EVS header. In 1,721 slots of the 3205 kHz IQ the directly read bits determine whether long-term prediction was enabled. The separate `direct_hq_switch.file` archive carries signed excitation tracks on ACELP-to-HQ transitions. [Speech weights](examples/dec01/direct-acoustics/lsf-visible/README.md) · [TCX20 fields](examples/dec01/direct-acoustics/tcx-observed/README.md) · [HQ transitions](examples/dec01/direct-acoustics/hq-observed/README.md)
 
 The `direct_lsf_residual.file` archive gives the observed scale, norm and individual signs of a correction to the speech filter, with independent availability flags. The CSV also reports the two-bit GENERIC concealment class index and its decoded class where the index determines it regardless of decoder history. [Endpoint correction measurements](examples/dec01/direct-acoustics/endpoint-acoustics/README.md) · [Concealment class](examples/dec01/direct-acoustics/fec-speech/README.md)
@@ -39,6 +43,14 @@ For contiguous speech, `fec_class_from_history` reports additional classes deter
 When the recording supplies TCX gain ranges, `estimated_tcx_music_level.file` points to a CSV of predicted 20 ms music levels in dB relative to the mean of each continuous reception run. Each row identifies its broadcast slot and the run used for normalization. On the November 27 passage, its estimates tracked the relative RMS of the historical reference with rank correlation 0.704 over 527 frames. [Level model, plot and validation](examples/dec01/direct-acoustics/on-air-level/README.md)
 
 For weak reception, add `--diversity`. The receiver demodulates the same IQ with three channel-estimator settings and combines CRC-valid packets when all three identify KCBS. The additional counts are in the report’s `diversity` section. Each KCBS coverage report counts 20 transmitted audio slots per CRC-valid, counter-assigned data unit and 60 per complete group. It reports how many of those slots supplied a verified audio word. Gaps with no assigned data unit have unknown coverage.
+
+For the highest tested coverage on the supplied recordings, use the command below. It adds fresh acquisitions in overlapping 64-second windows and merges packets with CRC and service-identity evidence from the same IQ. It recovered 125 complete groups at 3205 kHz, 133 at 6140 kHz and 238 on the November 19 raw capture. The three whole-file passes alone recovered 121, 131 and 236. The report lists the original sample range and service identity for every additional window. [Measurements and packet verification](examples/receiver-control/reacquisition/README.md)
+
+```sh
+python scripts/receive_drm_iq.py recording.wav work/reacquired --reacquire
+```
+
+In supported speech transitions, `direct_transition_glottal.file` contains the signed 64-sample excitation component at the start of the EVS frame. In noisy AUDIO frames, `direct_gsc_excitation.file` can report four subframe pitch intervals, three gain pairs and three signed pulse positions per frame. The 3GPP reference decoder confirmed all 21,696 tested transition samples and 2,874 noisy AUDIO pulses. [Speech transitions](examples/dec01/direct-acoustics/transition-glottal/README.md) · [Noisy AUDIO excitation](examples/dec01/direct-acoustics/gsc-excitation/README.md)
 
 Each assembly has its own `assembled_text.file` for literal scrolling-text records. It can verify a record spanning complete, consecutive counter/phase coordinates even when different estimator passes supplied its packets. The primary native scan and the assembled scans overlap. [Packet and text CRC controls](examples/receiver-control/assembled-text/README.md)
 
@@ -604,8 +616,13 @@ python scripts/audit_capture_layout.py work/mycapture/salvage/groups.npz
   lies at the start of that remainder. In a cross-date check, the fourth-position
   byte matched a text-supported first-position comparison with the same local
   codec fields in 438 of 1,665 cases, versus 58 in a shifted control. Of the
-  438 matches, 402 came from one GSC mode. The transmitter implementation is
-  unknown. [Fourth-position byte tests](examples/nov27/validation/position-four-tail/README.md)
+  438 matches, 402 came from one GSC mode. Both November 27 IQ recordings
+  also matched the published reconstruction at all 195 comparable fourth-position
+  slots. That reconstruction retained the received byte at this offset. No KCBS
+  source in these comparisons independently verifies its clear value, so the
+  IQ-only receiver reports 22 directly observed octets in each complete word.
+  [Fourth-position byte tests](examples/nov27/validation/position-four-tail/README.md) ·
+  [Fixed-offset comparisons and source provenance](examples/nov27/validation/position-four-tail/README.md#literal-comparison-at-fixed-data-unit-offsets)
 
 The text tail `du[698:714]` shares `ks[0..15]` with the audio layout. This covers
 all 11 role-0 mask bytes and five of role 1’s 11. Counting the fourth-position

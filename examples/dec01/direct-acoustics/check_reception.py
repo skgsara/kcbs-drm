@@ -11,7 +11,12 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
 from evs_direct_partial_pulses import partial_fixed_codebook_pulses
+from evs_direct_gain_bounds import joint_gain_bounds
+from evs_generic_pitch import exact_pair_change, generic_pitch_pairs
+from evs_gsc_excitation import gsc_excitation
+from evs_lsf_endpoint_bounds import endpoint_bounds
 from evs_pitch_trajectory import estimate_trajectory
+from evs_transition_glottal import transition_glottal
 from evs_voiced_pitch_bounds import voiced_pitch_bounds
 from receiver_acelp_layout import core_field_words
 
@@ -232,6 +237,109 @@ def check_estimated_pitch(directory, assembly):
     return dict(sha256=sha256(path), **counts, directly_known_changes_preserved=int(known.sum()))
 
 
+def check_generic_pitch(directory, info, ticks, words, mask):
+    path = directory / info['file']
+    grid = generic_pitch_pairs(words, mask)
+    row, slot = np.nonzero(np.isfinite(grid[..., 0]).any(axis=-1))
+    pairs = grid[row, slot]
+    changes = exact_pair_change(pairs)
+    with np.load(path, allow_pickle=False) as saved:
+        check_positions(saved, '', ticks, words, row, slot)
+        check_array(saved, 'lag_samples', pairs)
+        check_array(saved, 'exact_change_samples', changes)
+    two = np.isfinite(pairs).all(axis=1) & (pairs[:, 0] != pairs[:, 1])
+    counts = dict(frames=len(row), subframes=int(np.isfinite(pairs).any(axis=1).sum()),
+                  subframes_with_two_periods=int(two.sum()), exact_lag_changes=int(np.isfinite(changes).sum()),
+                  exact_changes_with_two_periods=int((np.isfinite(changes) & two.any(axis=1)).sum()))
+    if info.get('format') != 'evs-generic-pitch-pairs-v1' or any(info.get(k) != v for k, v in counts.items()):
+        raise ValueError(f'inconsistent GENERIC pitch report in {path}')
+    return dict(sha256=sha256(path), **counts)
+
+
+def check_gain_bounds(directory, info, ticks, words, mask):
+    path = directory / info['file']
+    gains = joint_gain_bounds(words, mask)
+    use = (gains.visible_bits > 0) & (gains.visible_bits < 6)
+    row, slot, sub = np.nonzero(use)
+    fields = [('pitch_gain', gains.pitch_min, gains.pitch_max, gains.pitch_mean),
+              ('innovation_factor', gains.correction_min, gains.correction_max, gains.correction_mean)]
+    with np.load(path, allow_pickle=False) as saved:
+        check_positions(saved, '', ticks, words, row, slot)
+        check_array(saved, 'subframes', sub.astype(np.uint8))
+        check_array(saved, 'visible_bits', gains.visible_bits[use])
+        for name, low, high, mean in fields:
+            check_array(saved, name + '_min', low[use])
+            check_array(saved, name + '_max', high[use])
+            check_array(saved, name + '_uniform_mean_estimate', mean[use])
+    counts = dict(slots_with_fields=int(use.any(axis=-1).sum()), bounded_subframes=len(row),
+                  by_subframe=use.sum(axis=(0, 1)).tolist(),
+                  by_visible_bits={str(i): int((gains.visible_bits[use] == i).sum()) for i in range(1, 6)})
+    if info.get('format') != 'kcbs-direct-gain-bounds-v1' or any(info.get(k) != v for k, v in counts.items()):
+        raise ValueError(f'inconsistent partial gain report in {path}')
+    return dict(sha256=sha256(path), **counts)
+
+
+def check_endpoint_bounds(directory, info, ticks, words, mask):
+    path = directory / info['file']
+    coordinates = (20 * ticks.astype(np.int64)[:, None] + np.arange(20)).ravel()
+    low, high, origin = endpoint_bounds(words.reshape(-1, 33), mask.reshape(-1, 33), coordinates)
+    selected = np.flatnonzero(origin)
+    row, slot = np.divmod(selected, 20)
+    with np.load(path, allow_pickle=False) as saved:
+        check_positions(saved, '', ticks, words, row, slot)
+        check_array(saved, 'origin', origin[selected])
+        check_array(saved, 'lower_hz', low[selected].astype(np.uint16))
+        check_array(saved, 'upper_hz', high[selected].astype(np.uint16))
+        if (np.any(low[selected] > high[selected]) or np.any(low[selected] < 70)
+                or np.any(high[selected] > 6330) or np.any(np.diff(low[selected], axis=1) < 70)
+                or np.any(np.diff(high[selected], axis=1) < 70)):
+            raise ValueError(f'physical endpoint order or limits disagree in {path}')
+    names = ('safety_net', 'consecutive_generic', 'autoregressive_predecessor')
+    counts = dict(frames_with_bounds=len(selected), bounded_coordinates=16 * len(selected),
+                  frames_by_origin={name: int((origin == code).sum()) for code, name in enumerate(names, 1)})
+    if info.get('format') != 'evs-absolute-lsf-bounds-v1' or any(info.get(k) != v for k, v in counts.items()):
+        raise ValueError(f'inconsistent endpoint report in {path}')
+    return dict(sha256=sha256(path), **counts)
+
+
+def check_glottal(directory, info, ticks, words, mask):
+    path = directory / info['file']
+    fields = transition_glottal(words.reshape(-1, 33), mask.reshape(-1, 33))
+    row, slot = np.divmod(fields.pop('source_row'), 20)
+    with np.load(path, allow_pickle=False) as saved:
+        check_positions(saved, '', ticks, words, row, slot)
+        for key, expected in fields.items():
+            check_array(saved, key, expected)
+    modes = words[..., 0][mask[..., 0]]
+    counts = dict(slots_with_observed_mode=len(modes),
+                  slots_with_transition_tbe_mode=int(np.sum((modes & 0xfc) == 0x60)),
+                  slots_with_supported_onset_mode=int(np.sum((modes & 0xfe) == 0x62)),
+                  slots_with_prototype=len(slot), prototype_samples=64 * len(slot))
+    if info.get('format') != 'kcbs-direct-transition-glottal-v1' or any(info.get(k) != v for k, v in counts.items()):
+        raise ValueError(f'inconsistent transition-glottal report in {path}')
+    return dict(sha256=sha256(path), **counts)
+
+
+def check_gsc_excitation(directory, info, ticks, words, mask):
+    path = directory / info['file']
+    fields = gsc_excitation(words.reshape(-1, 33), mask.reshape(-1, 33))
+    row, slot = np.divmod(fields.pop('source_row'), 20)
+    with np.load(path, allow_pickle=False) as saved:
+        check_positions(saved, '', ticks, words, row, slot)
+        for key, expected in fields.items():
+            check_array(saved, key, expected)
+    gains = fields['gain_indices'] >= 0
+    pulses = fields['pulse_positions'] >= 0
+    if (not np.array_equal(gains, np.isfinite(fields['pitch_gains']) & np.isfinite(fields['innovation_factors']))
+            or not np.array_equal(pulses, np.abs(fields['pulse_signs']) == 1)):
+        raise ValueError(f'inconsistent GSC gain or pulse availability in {path}')
+    counts = dict(slots_with_fields=len(slot), lag_bounds_by_subframe=np.isfinite(fields['lag_bounds']).all(2).sum(0).tolist(),
+                  joint_gains_by_subframe=gains.sum(0).tolist(), pulses_by_column=pulses.sum(0).tolist())
+    if info.get('format') != 'kcbs-direct-gsc-excitation-v1' or any(info.get(k) != v for k, v in counts.items()):
+        raise ValueError(f'inconsistent GSC excitation report in {path}')
+    return dict(sha256=sha256(path), **counts)
+
+
 def check(directory, assembly):
     fields = assembly["direct_acoustics"]
     table = directory / fields["file"]
@@ -326,6 +434,21 @@ def check(directory, assembly):
         result["voiced_pitch"] = check_voiced_pitch(directory, assembly)
     if "estimated_voiced_pitch" in assembly:
         result["estimated_voiced_pitch"] = check_estimated_pitch(directory, assembly)
+    if any(key in assembly for key in ('direct_generic_pitch', 'direct_gain_bounds', 'direct_lsf_endpoint_bounds',
+                                       'direct_transition_glottal', 'direct_gsc_excitation')):
+        with np.load(directory / assembly['direct_slots']['file'], allow_pickle=False) as source:
+            ticks, words, mask = source['ticks'], source['direct_octets'], source['direct_octet_mask']
+        if 'direct_generic_pitch' in assembly:
+            result['generic_pitch'] = check_generic_pitch(directory, assembly['direct_generic_pitch'], ticks, words, mask)
+        if 'direct_gain_bounds' in assembly:
+            result['gain_bounds'] = check_gain_bounds(directory, assembly['direct_gain_bounds'], ticks, words, mask)
+        if 'direct_lsf_endpoint_bounds' in assembly:
+            result['lsf_endpoint_bounds'] = check_endpoint_bounds(directory, assembly['direct_lsf_endpoint_bounds'],
+                                                                  ticks, words, mask)
+        if 'direct_transition_glottal' in assembly:
+            result['transition_glottal'] = check_glottal(directory, assembly['direct_transition_glottal'], ticks, words, mask)
+        if 'direct_gsc_excitation' in assembly:
+            result['gsc_excitation'] = check_gsc_excitation(directory, assembly['direct_gsc_excitation'], ticks, words, mask)
     return result
 
 
@@ -356,6 +479,10 @@ def receipt(directory, default_run=None):
             files.append(default_report["direct_voiced_pitch"]["file"])
         if "estimated_voiced_pitch" in default_report:
             files.append(default_report["estimated_voiced_pitch"]["file"])
+        files.extend(default_report[key]['file'] for key in ('direct_generic_pitch', 'direct_gain_bounds',
+                                                            'direct_lsf_endpoint_bounds', 'direct_transition_glottal',
+                                                            'direct_gsc_excitation')
+                     if key in default_report)
         digests = {file: sha256(default_run / file) for file in files}
         if any(sha256(directory / file) != digest for file, digest in digests.items()):
             raise ValueError("the two-argument receiver has a different primary output")

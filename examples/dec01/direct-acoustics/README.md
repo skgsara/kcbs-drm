@@ -11,17 +11,22 @@ The receiver uses the packet layout previously verified on both November 27 freq
 | GENERIC mid-frame pitch indices | 1,591 | 2,883 |
 | Unambiguous mid-frame pitch periods | 666 | 432 |
 | Additional exact periods in GENERIC subframe 3 | 666 | 432 |
+| Exact late period changes in GENERIC words | 1,560 | 2,832 |
+| Of these, changes known with two distinct absolute period pairs | 894 | 2,400 |
 | VOICED subframes with bounded pitch periods | 5,915 | 15,551 |
 | Exact pitch-period changes within VOICED words | 2,954 | 7,773 |
 | VOICED subframes with an acoustic pitch estimate from the run | 5,912 | 15,548 |
 | Subframes with a directly observed gain pair | 4,549 | 10,669 |
+| Additional subframes with directly bounded gain pairs | 6,139 | 13,546 |
 | Slots with signed excitation pulse tracks | 3,070 | 6,776 |
 | Complete pulse tracks | 20,010 | 43,533 |
 | Additional signed nonzero samples on incomplete tracks | 1,083 | 2,725 |
 | Slots with directly observed superhigh-band controls | 3,069 | 6,770 |
 | Slots with complete relative 0–2.8 kHz GSC excitation shape | 0 | 511 |
+| Noisy AUDIO frames with four pitch intervals, three gain pairs and three signed pulses | 0 | 511 |
 | Slots with complete absolute 2.8–6.4 kHz GSC excitation targets | 1,281 | 1,264 |
 | Frames with all 16 nominal speech-filter interpolation weights | 3,072 | 6,776 |
+| Frames with bounds in Hz for all 16 speech-filter endpoint frequencies | 1,905 | 3,960 |
 | GENERIC frames with a received concealment-class index | 1,591 | 2,886 |
 | GENERIC frames whose concealment class follows from one word | 1,254 | 2,118 |
 | Additional GENERIC classes determined from preceding good frames | 282 | 692 |
@@ -37,6 +42,7 @@ The receiver uses the packet layout previously verified on both November 27 freq
 | TCX20 frames with a relative music level estimate | 2,700 | 4 |
 | TCX20 frames with the predictor frequency confined to octave 2 | 218 | 0 |
 | HQ switching frames with two complete signed pulse tracks | 11 | 5 |
+| TRANSITION speech frames with a complete first glottal impulse | 91 | 372 |
 | Complete 264-bit words | 0 | 0 |
 
 The report counts each slot once per assembly. Field rows can include CRC-valid packets from an incomplete unit. Primary reception and diversity overlap. The receipt includes both assemblies, the IQ hashes, the CSV and pulse-archive hashes, and counts recomputed from both exports. [Recording receipts](reception.json)
@@ -47,7 +53,9 @@ The whole-file receiver now fits an acoustic pitch inside the received bounds on
 
 ## Reading the exports
 
-In speech frames the transmitted midpoint index selects the weights with which EVS would combine the current and previous endpoint frequencies. The endpoint values themselves are unavailable. In TCX20 music frames the two possible gain indices follow directly from the two overlap-dependent bit offsets. Exact values and flags carry separate columns in the CSV. A separate archive holds the directly read 5 ms excitation tracks on `FA` transitions. [Speech weights](lsf-visible/README.md) · [Adaptive excitation filters](acelp-observed-extra/README.md) · [TCX20 music](tcx-observed/README.md) · [HQ transitions](hq-observed/README.md)
+In speech frames the transmitted midpoint index selects the weights with which EVS combines the current and previous endpoint frequencies. The receiver also reports intervals for all sixteen endpoint frequencies when the current and preceding received bits constrain the predictor. Stock comparisons checked 91,472 such coordinate intervals in four development recordings. In TCX20 music frames the two possible gain indices follow directly from the two overlap-dependent bit offsets. Exact values and flags carry separate columns in the CSV. A separate archive holds the directly read 5 ms excitation tracks on `FA` transitions. [Speech weights](lsf-visible/README.md) · [Endpoint bounds](lsf-trajectory/README.md) · [Adaptive excitation filters](acelp-observed-extra/README.md) · [TCX20 music](tcx-observed/README.md) · [HQ transitions](hq-observed/README.md)
+
+The late GENERIC pitch archive carries all allowed period pairs and flags exact differences between the last two subframes. The partial-gain archive contains lower and upper bounds on both the pitch gain and the innovation correction factor. The stock decoder confirmed all 5,096 tested late pitch pairs and all 18,766 partially observed gain pairs. In a 60-second authored Korean transmission, speech synthesized from the directly received octets scored 0.233 eSTOI, against 0.218 with the baseline noise carrier. [GENERIC pitch](generic-pitch/README.md) · [Partial gains](gain-bounds/README.md) · [IQ-to-waveform test](partial-speech-rf/README.md)
 
 In the two eligible GENERIC profiles, word octet 6 supplies the two-bit frame-erasure concealment class index. The CSV reports the final class immediately for indices 0 and 3. Indices 1 and 2 depend on the decoder’s previous good class. All 6,138 readings in the authored and development controls matched the stock decoder. [FEC class and history controls](fec-speech/README.md)
 

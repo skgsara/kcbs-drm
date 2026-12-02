@@ -16,15 +16,20 @@ from clear_service_audio import decode_clear_service, fixture_service
 from direct_kcbs_text import kcbs_identity, scan_assembled_text, scan_direct_text
 from drm_row_alignment import ROW_BYTES, read_msc, valid_packets
 from estimated_voiced_pitch import export_estimated_voiced_pitch
+from evs_direct_gain_bounds import export_gain_bounds
 from evs_direct_gsc_envelope import export_gsc_envelope
 from evs_direct_hq_switch import export_hq_switch_tracks
 from evs_direct_lsf_residual import export_lsf_residual
+from evs_lsf_endpoint_bounds import export_endpoint_bounds
 from evs_voiced_pitch_bounds import export_voiced_pitch
+from evs_generic_pitch import export_generic_pitch
 from extract_iq_channel import extract
 from inspect_drm_signalling import inspect_file
 from project_evs_group import save_packet_projection
 from received_acoustic_fields import export_acoustic_fields
+from received_gsc_excitation import export_gsc_excitation
 from received_innovation import export_innovation
+from received_transition_glottal import export_transition_glottal
 from render_continuous import MODE_POSITIONS
 from resample_iq import convert_cs8, cs8_frames
 from salvage_msc_packets import salvage
@@ -53,22 +58,25 @@ def save(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def native_pass(iq, out, dream, profile, iterations):
-    """Each estimator starts a fresh receiver and consumes the complete recording."""
+def native_pass(iq, out, dream, profile, iterations, *, window_start=None):
+    """Start a fresh receiver and verify the consumed extent on the input sample clock."""
     rf = out / "rf"
     trace = rf / "signalling.bits"
     env = dict(os.environ, KCBS_DREAM=str(dream), KCBS_SIGNALLING_BITS=linux(trace))
+    info = sf.info(iq)
+    start = 0 if window_start is None else window_start * info.samplerate
+    count = info.frames if window_start is None else min(64 * info.samplerate, info.frames - start)
+    extent = ["--whole-file"] if window_start is None else ["--start", str(window_start), "--seconds", "64"]
     with (out / "demod.log").open("wb") as log:
         subprocess.run([sys.executable, "-B", str(ROOT / "scripts/demod_iq_window.py"),
-                        str(iq), str(rf), "--whole-file", "--mlc-iterations", str(iterations),
+                        str(iq), str(rf), *extent, "--mlc-iterations", str(iterations),
                         "--reception-profile", profile], env=env,
                        stdout=log, stderr=subprocess.STDOUT, check=True)
     manifest = json.loads((rf / "manifest.json").read_bytes())
-    info = sf.info(iq)
-    frames_48k = (info.frames * 48000 + info.samplerate - 1) // info.samplerate
-    if (manifest["returncode"] != 0 or manifest["sample_count"] != info.frames
+    frames_48k = (count * 48000 + info.samplerate - 1) // info.samplerate
+    if (manifest["returncode"] != 0 or manifest["sample_count"] != count
             or manifest["source_frames"] != info.frames or manifest["dream_input_frames_48k"] != frames_48k
-            or manifest["start_sample"] != 0
+            or manifest["start_sample"] != start
             or b"Reached end of input in offline mode." not in (rf / "dream.log").read_bytes()):
         raise ValueError(f"{profile} receiver did not confirm a complete, single pass")
     signals = inspect_file(trace) if trace.exists() else None
@@ -135,24 +143,64 @@ def add_broadcast_outputs(report, out, transport_dir, services_by_dump):
         residual_path = transport_dir / "direct-lsf-residual.npz"
         residual = export_lsf_residual(projection, residual_path)
         report["direct_lsf_residual"] = dict(file=str(residual_path.relative_to(out)), **residual)
+        endpoint_path = transport_dir / "direct-lsf-endpoint-bounds.npz"
+        endpoint = export_endpoint_bounds(projection, endpoint_path)
+        report["direct_lsf_endpoint_bounds"] = dict(file=str(endpoint_path.relative_to(out)), **endpoint)
         pitch_path = transport_dir / "voiced-pitch-bounds.npz"
         pitch = export_voiced_pitch(projection, pitch_path)
         report["direct_voiced_pitch"] = dict(file=str(pitch_path.relative_to(out)), **pitch)
+        generic_path = transport_dir / "generic-pitch-pairs.npz"
+        generic = export_generic_pitch(projection, generic_path)
+        report["direct_generic_pitch"] = dict(file=str(generic_path.relative_to(out)), **generic)
         estimate_path = transport_dir / "estimated-voiced-pitch.npz"
         estimate = export_estimated_voiced_pitch(pitch_path, estimate_path)
         report["estimated_voiced_pitch"] = dict(file=str(estimate_path.relative_to(out)), **estimate)
         envelope_path = transport_dir / "direct-gsc-envelope.npz"
         envelope = export_gsc_envelope(projection, envelope_path)
         report["direct_gsc_envelope"] = dict(file=str(envelope_path.relative_to(out)), **envelope)
+        excitation_path = transport_dir / "direct-gsc-excitation.npz"
+        excitation = export_gsc_excitation(projection, excitation_path)
+        report["direct_gsc_excitation"] = dict(file=str(excitation_path.relative_to(out)), **excitation)
         innovation_path = transport_dir / "direct-innovation.npz"
         innovation = export_innovation(projection, innovation_path)
         report["direct_innovation"] = dict(file=str(innovation_path.relative_to(out)), **innovation)
+        glottal_path = transport_dir / "direct-transition-glottal.npz"
+        glottal = export_transition_glottal(projection, glottal_path)
+        report["direct_transition_glottal"] = dict(file=str(glottal_path.relative_to(out)), **glottal)
+        gain_bounds_path = transport_dir / "direct-gain-bounds.npz"
+        gain_bounds = export_gain_bounds(projection, gain_bounds_path)
+        report["direct_gain_bounds"] = dict(file=str(gain_bounds_path.relative_to(out)), **gain_bounds)
         switch_path = transport_dir / "direct-hq-switch.npz"
         switch = export_hq_switch_tracks(projection, switch_path)
         report["direct_hq_switch"] = dict(file=str(switch_path.relative_to(out)), **switch)
 
 
-def combine_profiles(iq, out, dream, primary, initial_stat):
+def acquisition_windows(frames, rate):
+    """Starts in whole seconds with 8 s overlap, ending when the first 64 s window reaches EOF."""
+    if frames <= 64 * rate:
+        return
+    start = 0
+    while True:
+        yield start
+        if (start + 64) * rate >= frames:
+            return
+        start += 56
+
+
+def reacquire_windows(iq, out, dream, frames, rate):
+    windows = []
+    for profile, iterations in (("wiener", 1), ("linear-time", 2)):
+        for start in acquisition_windows(frames, rate):
+            dest = out / "diversity" / f"window-{profile}-{start:06d}"
+            dest.mkdir()
+            _, counts = native_pass(iq, dest, dream, profile, iterations, window_start=start)
+            windows.append(dict(profile=profile, mlc_iterations=iterations, directory=str(dest.relative_to(out)),
+                                source_sample_range=[start * rate, min((start + 64) * rate, frames)],
+                                identity_accepted=kcbs_identity(counts["services"]), **counts))
+    return windows
+
+
+def combine_profiles(iq, out, dream, primary, initial_stat, additional_profiles=(), reacquire_extent=None):
     result = dict(status="skipped", passes=[])
     if not kcbs_identity(primary["services"]):
         result["reason"] = "primary pass lacks an unambiguous A00002 data service"
@@ -160,20 +208,26 @@ def combine_profiles(iq, out, dream, primary, initial_stat):
     directory = out / "diversity"
     directory.mkdir()
     passes = [dict(profile="wiener", mlc_iterations=1, directory=".", **primary)]
-    for profile in ("linear-time", "linear-time-modmetric"):
+    for profile in ("linear-time", "linear-time-modmetric", *additional_profiles):
         dest = directory / profile
         dest.mkdir()
         _, counts = native_pass(iq, dest, dream, profile, 2)
         passes.append(dict(profile=profile, mlc_iterations=2, directory=str(dest.relative_to(out)), **counts))
     result["passes"] = passes
+    identified = all(kcbs_identity(p["services"]) for p in passes)
+    dumps = {out / p["directory"] / "rf/msc.bin": p["services"] for p in passes if p["native_rows"]}
+    if identified and reacquire_extent is not None:
+        windows = reacquire_windows(iq, out, dream, *reacquire_extent)
+        result["reacquisition_windows"] = windows
+        dumps.update({out / p["directory"] / "rf/msc.bin": p["services"] for p in windows
+                      if p["identity_accepted"] and p["native_rows"]})
     final_stat = iq.stat()
     if any(getattr(initial_stat, key) != getattr(final_stat, key)
            for key in ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns")):
         raise ValueError("IQ input changed during diversity demodulation")
-    if not all(kcbs_identity(p["services"]) for p in passes):
-        result["reason"] = "the three passes did not independently identify the A00002 data service"
+    if not identified:
+        result["reason"] = "at least one pass did not independently identify the A00002 data service"
         return result
-    dumps = {out / p["directory"] / "rf/msc.bin": p["services"] for p in passes if p["native_rows"]}
     result.update(status="combined", **assemble(list(dumps), directory))
     add_broadcast_outputs(result, out, directory / "transport", dumps)
     if dumps:
@@ -181,7 +235,8 @@ def combine_profiles(iq, out, dream, primary, initial_stat):
     return result
 
 
-def receive(source, out, dream, decoder, *, diversity=False, sample_rate=None, offset_hz=0.0):
+def receive(source, out, dream, decoder, *, diversity=False, sample_rate=None, offset_hz=0.0,
+            additional_profiles=(), reacquire=False):
     source = source.resolve(strict=True)
     out = out.resolve()
     dream = offline_dream(dream)
@@ -230,8 +285,9 @@ def receive(source, out, dream, decoder, *, diversity=False, sample_rate=None, o
             initial_stat = iq.stat()
             signals, counts = native_pass(iq, out, dream, "wiener", 1)
             report.update(counts)
-            if diversity:
-                report["diversity"] = combine_profiles(iq, out, dream, counts, initial_stat)
+            if diversity or reacquire:
+                extent = (pairs, rate) if reacquire else None
+                report["diversity"] = combine_profiles(iq, out, dream, counts, initial_stat, additional_profiles, extent)
         final_stat = source.stat()
         if any(getattr(source_stat, key) != getattr(final_stat, key)
                for key in ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns")):
@@ -292,10 +348,12 @@ def main():
                         help="CS8 channel frequency minus recording center in Hz (default 0)")
     parser.add_argument("--diversity", action="store_true",
                         help="combine CRC-checked A00002 transport from three native estimators of the same IQ")
+    parser.add_argument("--reacquire", action="store_true",
+                        help="add overlapping 64 s acquisition windows to the three whole-file diversity passes")
     args = parser.parse_args()
     try:
         report = receive(args.iq, args.out, args.dream, args.decoder, diversity=args.diversity,
-                         sample_rate=args.sample_rate, offset_hz=args.offset_hz)
+                         sample_rate=args.sample_rate, offset_hz=args.offset_hz, reacquire=args.reacquire)
     except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
         parser.exit(1, f"{parser.prog}: {error}\n")
     print(json.dumps(report, ensure_ascii=False, indent=2))

@@ -1,0 +1,188 @@
+{
+  "cohorts": {
+    "a1": {
+      "donors": [
+        "fleurs",
+        "ravdess",
+        "seoul"
+      ],
+      "eligible_recordings": 1,
+      "eligible_frames": 559,
+      "exact_mode_shuffle_singletons": 0,
+      "runs_at_least_200ms": 2,
+      "by_arm": {
+        "baseline": {
+          "frames": 21,
+          "mean_lsd_db": 20.57658542181037,
+          "rms_dbfs_r": 0.012825128127723101
+        },
+        "ordered": {
+          "frames": 21,
+          "mean_lsd_db": 11.841914641607092,
+          "rms_dbfs_r": 0.3839930215550462
+        },
+        "shuffled": {
+          "frames": 21,
+          "mean_lsd_db": 10.842427683300812,
+          "rms_dbfs_r": 0.11556695690424798
+        },
+        "clean_bands": {
+          "frames": 21,
+          "mean_lsd_db": 7.493569470701987,
+          "rms_dbfs_r": 0.7315462886487906
+        },
+        "clean_pcm": {
+          "frames": 21,
+          "mean_lsd_db": 0.0,
+          "rms_dbfs_r": 0.9999999999999998
+        }
+      },
+      "intact_estoi": []
+    },
+    "seoul": {
+      "donors": [
+        "fleurs",
+        "ravdess"
+      ],
+      "eligible_recordings": 13,
+      "eligible_frames": 3144,
+      "exact_mode_shuffle_singletons": 1,
+      "runs_at_least_200ms": 43,
+      "by_arm": {
+        "baseline": {
+          "frames": 559,
+          "mean_lsd_db": 16.810220817935196,
+          "rms_dbfs_r": -0.27063634392319696
+        },
+        "ordered": {
+          "frames": 559,
+          "mean_lsd_db": 10.725741777579934,
+          "rms_dbfs_r": 0.5944475788025751
+        },
+        "shuffled": {
+          "frames": 559,
+          "mean_lsd_db": 12.727912616959992,
+          "rms_dbfs_r": 0.1327272456520287
+        },
+        "clean_bands": {
+          "frames": 559,
+          "mean_lsd_db": 7.735466463607124,
+          "rms_dbfs_r": 0.9939001206545847
+        },
+        "clean_pcm": {
+          "frames": 559,
+          "mean_lsd_db": 0.0,
+          "rms_dbfs_r": 1.0
+        }
+      },
+      "intact_estoi": []
+    },
+    "fleurs": {
+      "donors": [
+        "ravdess",
+        "seoul"
+      ],
+      "eligible_recordings": 92,
+      "eligible_frames": 2280,
+      "exact_mode_shuffle_singletons": 43,
+      "runs_at_least_200ms": 20,
+      "by_arm": {
+        "baseline": {
+          "frames": 270,
+          "mean_lsd_db": 17.681799231256264,
+          "rms_dbfs_r": -0.02236474454035841
+        },
+        "ordered": {
+          "frames": 270,
+          "mean_lsd_db": 9.909853645895009,
+          "rms_dbfs_r": 0.6398775932362537
+        },
+        "shuffled": {
+          "frames": 270,
+          "mean_lsd_db": 10.780855594613735,
+          "rms_dbfs_r": 0.3935582269424587
+        },
+        "clean_bands": {
+          "frames": 270,
+          "mean_lsd_db": 7.6327637708226375,
+          "rms_dbfs_r": 0.990485747571824
+        },
+        "clean_pcm": {
+          "frames": 270,
+          "mean_lsd_db": 0.0,
+          "rms_dbfs_r": 1.0
+        }
+      },
+      "intact_estoi": []
+    },
+    "ravdess": {
+      "donors": [
+        "fleurs",
+        "seoul"
+      ],
+      "eligible_recordings": 25,
+      "eligible_frames": 198,
+      "exact_mode_shuffle_singletons": 27,
+      "runs_at_least_200ms": 2,
+      "by_arm": {
+        "baseline": {
+          "frames": 32,
+          "mean_lsd_db": 10.629053872855586,
+          "rms_dbfs_r": -0.05331084237538865
+        },
+        "ordered": {
+          "frames": 32,
+          "mean_lsd_db": 8.948057113509815,
+          "rms_dbfs_r": 0.34232597941496373
+        },
+        "shuffled": {
+          "frames": 32,
+          "mean_lsd_db": 9.413286464265962,
+          "rms_dbfs_r": 0.24900146393537215
+        },
+        "clean_bands": {
+          "frames": 32,
+          "mean_lsd_db": 7.505780460280944,
+          "rms_dbfs_r": 0.9476089514150128
+        },
+        "clean_pcm": {
+          "frames": 32,
+          "mean_lsd_db": 0.0,
+          "rms_dbfs_r": 1.0
+        }
+      },
+      "intact_estoi": []
+    },
+    "music": {
+      "donors": [
+        "fleurs",
+        "ravdess",
+        "seoul"
+      ],
+      "eligible_recordings": 0,
+      "eligible_frames": 0,
+      "exact_mode_shuffle_singletons": 0,
+      "runs_at_least_200ms": 0,
+      "by_arm": {},
+      "intact_estoi": []
+    }
+  },
+  "qualifying_speech_runs": 0,
+  "identified_speakers": 0,
+  "qualifying_speech_cohorts": 0,
+  "adequate_speech_support": false,
+  "median_estoi": {},
+  "speech_transfer_gate": false,
+  "hashes": {
+    "examples/dec01/direct-acoustics/gsc-excitation/waveform/protocol.md": "24d8c7bbf699c81e22921f4e077f15b5e9bda3f7638430f7b8490b1276a5e8f1",
+    "examples/dec01/direct-acoustics/gsc-excitation/waveform/render.py": "147c21c65cc37830fff28ba885162ed3756f5741eda3e6c19cd6031594d3d3e0",
+    "examples/dec01/direct-acoustics/gsc-excitation/waveform/evaluate.py": "9d9bc926ac1df1b825ee74121d77bfb77f5538d697bd056b612290e395be736c",
+    "examples/dec01/direct-acoustics/synthesis/score.py": "3aa3db0376e80f2b9f481f222729b1792111d977e57cd702cb5be7e220b6506f",
+    "scripts/evs_gsc_excitation.py": "88afb0d1cf411334ca4612a9b5cbf10ba1b4c59b9957336561d7ae887c164520",
+    "scripts/evs_direct_gsc_envelope.py": "a96c18ea864bfe8b333551dc1a3cae4df34e7255cd290badfd8614feddb3eda1",
+    "examples/dec01/direct-acoustics/speech-generalization/training-manifest.json": "1334c168b13d0f7eafa359366ba8b73bf730e8843812df72d0682929b25c5ce7",
+    "examples/dec01/direct-acoustics/speech-generalization/korean-training-manifest.json": "0c9476dcc82d6b5c23d3fe45c88d1d4e999405c714b3f7def0545e4633905b9b",
+    "work/evs_gcc_independent/EVS_dec": "e07384175dad995379fb738a79e949cd2d25b002f65ad0fa6bda6b8f7a1f0184",
+    "examples/dec01/direct-acoustics/issue4-acelp/result.json": "b85b0cc38486a3fac6e942dd2c1620bacfb3e23d0dbd3da4911cca761b89860a"
+  }
+}

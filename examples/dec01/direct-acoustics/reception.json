@@ -2,7 +2,7 @@
   {
     "iq_name": "web888.web-sdr.net_2026-11-15T10_58_00Z_3205.00_iq.wav",
     "iq_sha256": "39d8c862b82af3797531f4df53c374c220f89e6d95e8c1746000c445633959f0",
-    "report_sha256": "fa6d283ef89a3cce0d1d8c5f3bc8130111179d58018a7290f15a4baff59d1600",
+    "report_sha256": "e1b9ee6f989a8998c7d71a3a63016abccb40fd8eb3b06edf48d773e7f3514953",
     "primary": {
       "complete_groups": 109,
       "complete_group_modes": {
@@ -200,7 +200,7 @@
         ]
       },
       "assembled_text": {
-        "sha256": "eeeb6f73ebe050235463a31967325e90546011ad244bed5466efea6ce29c4a0f",
+        "sha256": "9e38e82d70d2b3f24ef3cbd6f3fe57a36f970098ce82156445cf2512625f2375",
         "file": "transport/assembled-text.json",
         "records": 0,
         "blocks_checked": 366
@@ -251,6 +251,70 @@
         "singleton_runs": 95,
         "longest_run_frames": 37,
         "directly_known_changes_preserved": 2870
+      },
+      "generic_pitch": {
+        "sha256": "3e25299262d924003590cff5b100bbefdec4ba6b452a7ab649b896fd75547f7f",
+        "frames": 1533,
+        "subframes": 3066,
+        "subframes_with_two_periods": 1762,
+        "exact_lag_changes": 1502,
+        "exact_changes_with_two_periods": 850
+      },
+      "gain_bounds": {
+        "sha256": "2c7da461f2342b348d27e43960cde20abd5313b46beeebb2e6284a81c9a1dc74",
+        "slots_with_fields": 2970,
+        "bounded_subframes": 5939,
+        "by_subframe": [
+          0,
+          1533,
+          1437,
+          2969
+        ],
+        "by_visible_bits": {
+          "1": 4406,
+          "2": 0,
+          "3": 0,
+          "4": 1533,
+          "5": 0
+        }
+      },
+      "lsf_endpoint_bounds": {
+        "sha256": "b267d575ef9219961f8c992f2a2c569ebc3895db5aaf1caaf40a53cca3f78b86",
+        "frames_with_bounds": 1855,
+        "bounded_coordinates": 29680,
+        "frames_by_origin": {
+          "safety_net": 269,
+          "consecutive_generic": 1067,
+          "autoregressive_predecessor": 519
+        }
+      },
+      "transition_glottal": {
+        "sha256": "488b5400fe4f414776ec5e265248504b5003b948dfb98f7951f4e3b7c7844b04",
+        "slots_with_observed_mode": 7556,
+        "slots_with_transition_tbe_mode": 336,
+        "slots_with_supported_onset_mode": 86,
+        "slots_with_prototype": 86,
+        "prototype_samples": 5504
+      },
+      "gsc_excitation": {
+        "sha256": "70a0b70b33c9c49e3364fb1399b11d5c7af8a861573a4fc9c3fdc90b0bc3e231",
+        "slots_with_fields": 0,
+        "lag_bounds_by_subframe": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "joint_gains_by_subframe": [
+          0,
+          0,
+          0
+        ],
+        "pulses_by_column": [
+          0,
+          0,
+          0
+        ]
       }
     },
     "diversity": {
@@ -450,7 +514,7 @@
         ]
       },
       "assembled_text": {
-        "sha256": "bb49fdb26d0b359e35308d7a4dd0553135d41f07b8b718d11d75311e10b42b3d",
+        "sha256": "a93f1dfaa0181d464349b4553b3e9ace16156f354a2e7a0aefdc1153bb9a4880",
         "file": "diversity/transport/assembled-text.json",
         "records": 0,
         "blocks_checked": 389
@@ -501,10 +565,74 @@
         "singleton_runs": 98,
         "longest_run_frames": 37,
         "directly_known_changes_preserved": 2954
+      },
+      "generic_pitch": {
+        "sha256": "2ebcfa48368b1afe7b8240562d7c8782e6bb1fa01908200bfb7f92e1fde74ac5",
+        "frames": 1591,
+        "subframes": 3182,
+        "subframes_with_two_periods": 1850,
+        "exact_lag_changes": 1560,
+        "exact_changes_with_two_periods": 894
+      },
+      "gain_bounds": {
+        "sha256": "55ccf0a814573060f44594b69dd92a89f878862e2f52cdfcc7670a6923e3828f",
+        "slots_with_fields": 3070,
+        "bounded_subframes": 6139,
+        "by_subframe": [
+          0,
+          1591,
+          1479,
+          3069
+        ],
+        "by_visible_bits": {
+          "1": 4548,
+          "2": 0,
+          "3": 0,
+          "4": 1591,
+          "5": 0
+        }
+      },
+      "lsf_endpoint_bounds": {
+        "sha256": "3f48967933ffbf85c736ebb34d74cad603041c9c7cf84f2bc787c316e9c3e253",
+        "frames_with_bounds": 1905,
+        "bounded_coordinates": 30480,
+        "frames_by_origin": {
+          "safety_net": 271,
+          "consecutive_generic": 1114,
+          "autoregressive_predecessor": 520
+        }
+      },
+      "transition_glottal": {
+        "sha256": "c6958b0944e8c7c13bb80cabad98dd4d130e50040e6c702242f3aa729ec7ede2",
+        "slots_with_observed_mode": 7902,
+        "slots_with_transition_tbe_mode": 344,
+        "slots_with_supported_onset_mode": 91,
+        "slots_with_prototype": 91,
+        "prototype_samples": 5824
+      },
+      "gsc_excitation": {
+        "sha256": "70a0b70b33c9c49e3364fb1399b11d5c7af8a861573a4fc9c3fdc90b0bc3e231",
+        "slots_with_fields": 0,
+        "lag_bounds_by_subframe": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "joint_gains_by_subframe": [
+          0,
+          0,
+          0
+        ],
+        "pulses_by_column": [
+          0,
+          0,
+          0
+        ]
       }
     },
     "default_command": {
-      "report_sha256": "66962bb08884d5234ddf967f35b987fb5af41f3ce83ba5d9568ce8114ffb85e7",
+      "report_sha256": "aadcb775c2b7546eee7e8f94b89b3e7f9031faa1fa3e56fe18f49fe7686819b6",
       "consumed_sample_pairs": 2398720,
       "status": "transport_only",
       "pcm_samples": 0,
@@ -519,14 +647,19 @@
         "transport/direct-lsf-residual.npz": "0fbc9e48872d10db7710ab014d1f16ff1966f09fd2667db40743f44f83cd1086",
         "transport/estimated-tcx-music-level.csv": "2f668c82b87d87b65997cad18ae91fa3c0b035d6f3f9c816ad93c6fe6ce6cb50",
         "transport/voiced-pitch-bounds.npz": "33bc4c1107804dbf5f1711a27da63bfd5e0b444cae6d54def0c3fffa594580f3",
-        "transport/estimated-voiced-pitch.npz": "35f5fb27039494aa0210ea965effedbca99252c02bf77f6a248ba52e174d317d"
+        "transport/estimated-voiced-pitch.npz": "35f5fb27039494aa0210ea965effedbca99252c02bf77f6a248ba52e174d317d",
+        "transport/generic-pitch-pairs.npz": "3e25299262d924003590cff5b100bbefdec4ba6b452a7ab649b896fd75547f7f",
+        "transport/direct-gain-bounds.npz": "2c7da461f2342b348d27e43960cde20abd5313b46beeebb2e6284a81c9a1dc74",
+        "transport/direct-lsf-endpoint-bounds.npz": "b267d575ef9219961f8c992f2a2c569ebc3895db5aaf1caaf40a53cca3f78b86",
+        "transport/direct-transition-glottal.npz": "488b5400fe4f414776ec5e265248504b5003b948dfb98f7951f4e3b7c7844b04",
+        "transport/direct-gsc-excitation.npz": "70a0b70b33c9c49e3364fb1399b11d5c7af8a861573a4fc9c3fdc90b0bc3e231"
       }
     }
   },
   {
     "iq_name": "6140you.wav",
     "iq_sha256": "b89fe1a2e518064c59fbd8fa4c97a8f297337ab8ac49044879d7d6d3c7c6718b",
-    "report_sha256": "2954286cb597d94c7a6454b368497b0f4828aa16c3c575083c79b33f90585f8d",
+    "report_sha256": "69e3936aeb627e9f3dfe05de92683f1705844cc763c54a75c67fa0c7b1b7422d",
     "primary": {
       "complete_groups": 118,
       "complete_group_modes": {
@@ -709,7 +842,7 @@
         ]
       },
       "assembled_text": {
-        "sha256": "992fdee400b532b3568798d55d1b04aacfdcbc1cfece13fe247029af13bbdfbc",
+        "sha256": "e25ae4b7d19e101214b9e3f61a079371172d73eada9cc545684bf4b2d0d71341",
         "file": "transport/assembled-text.json",
         "records": 0,
         "blocks_checked": 410
@@ -760,6 +893,70 @@
         "singleton_runs": 175,
         "longest_run_frames": 34,
         "directly_known_changes_preserved": 7171
+      },
+      "generic_pitch": {
+        "sha256": "c690e3e0718a674db6fe76f99e1835c3bbcb26e3e7fdb854f5c3ac2de963cfcd",
+        "frames": 2499,
+        "subframes": 4998,
+        "subframes_with_two_periods": 4310,
+        "exact_lag_changes": 2461,
+        "exact_changes_with_two_periods": 2117
+      },
+      "gain_bounds": {
+        "sha256": "16866f0cb9c1c44b42f1d1dc47f8ed32fd4994815dd1ad7ca9caec5ede814fc3",
+        "slots_with_fields": 6088,
+        "bounded_subframes": 12170,
+        "by_subframe": [
+          0,
+          2499,
+          3589,
+          6082
+        ],
+        "by_visible_bits": {
+          "1": 9671,
+          "2": 0,
+          "3": 0,
+          "4": 2499,
+          "5": 0
+        }
+      },
+      "lsf_endpoint_bounds": {
+        "sha256": "a758a305a98218f6978ab6231a78298b9a6e70e36c2bdc7f29bc8bdf370fcebb",
+        "frames_with_bounds": 3521,
+        "bounded_coordinates": 56336,
+        "frames_by_origin": {
+          "safety_net": 782,
+          "consecutive_generic": 1522,
+          "autoregressive_predecessor": 1217
+        }
+      },
+      "transition_glottal": {
+        "sha256": "b08cd2fe1e4e654ad36b4f1aaca10e9785fcea6199dcb7c6a17367f4eb77765d",
+        "slots_with_observed_mode": 8453,
+        "slots_with_transition_tbe_mode": 502,
+        "slots_with_supported_onset_mode": 344,
+        "slots_with_prototype": 342,
+        "prototype_samples": 21888
+      },
+      "gsc_excitation": {
+        "sha256": "e809e257b9b0c46b162023544731d254720db3b047d79d2c7690d11a72aa027e",
+        "slots_with_fields": 478,
+        "lag_bounds_by_subframe": [
+          478,
+          478,
+          478,
+          478
+        ],
+        "joint_gains_by_subframe": [
+          478,
+          478,
+          478
+        ],
+        "pulses_by_column": [
+          478,
+          478,
+          478
+        ]
       }
     },
     "diversity": {
@@ -944,7 +1141,7 @@
         ]
       },
       "assembled_text": {
-        "sha256": "5df5d12f152a54bd05a35f6cde22066e6d43a2b11dcee2caee9dd1c2bcad7a41",
+        "sha256": "1857d579817aa58e56de950528163034eb82a04f40faeb710b81e0a7a57147ce",
         "file": "diversity/transport/assembled-text.json",
         "records": 0,
         "blocks_checked": 453
@@ -995,10 +1192,74 @@
         "singleton_runs": 194,
         "longest_run_frames": 34,
         "directly_known_changes_preserved": 7773
+      },
+      "generic_pitch": {
+        "sha256": "0c7a5932c6775b9d44524674ed2dc517dbe755389c6daa0d419e0f12a2d83233",
+        "frames": 2883,
+        "subframes": 5766,
+        "subframes_with_two_periods": 4902,
+        "exact_lag_changes": 2832,
+        "exact_changes_with_two_periods": 2400
+      },
+      "gain_bounds": {
+        "sha256": "c6969bb09ec85c4849f728747ce8ef5e64438bec7e8685085d96e5c5e140397d",
+        "slots_with_fields": 6776,
+        "bounded_subframes": 13546,
+        "by_subframe": [
+          0,
+          2883,
+          3893,
+          6770
+        ],
+        "by_visible_bits": {
+          "1": 10663,
+          "2": 0,
+          "3": 0,
+          "4": 2883,
+          "5": 0
+        }
+      },
+      "lsf_endpoint_bounds": {
+        "sha256": "99685326f4cea768129b140815bba8091d5d5226b24c019c1661843cd0561064",
+        "frames_with_bounds": 3960,
+        "bounded_coordinates": 63360,
+        "frames_by_origin": {
+          "safety_net": 843,
+          "consecutive_generic": 1810,
+          "autoregressive_predecessor": 1307
+        }
+      },
+      "transition_glottal": {
+        "sha256": "2b626571ac44e134466fde88036e32bf3055f7d70f83938dfb322d380a0c4eb9",
+        "slots_with_observed_mode": 9332,
+        "slots_with_transition_tbe_mode": 552,
+        "slots_with_supported_onset_mode": 374,
+        "slots_with_prototype": 372,
+        "prototype_samples": 23808
+      },
+      "gsc_excitation": {
+        "sha256": "bfc1d5449efc1ad8b4bbde61c0ab358ca66fc7f7fa8d46bd9ec29871645bfc00",
+        "slots_with_fields": 511,
+        "lag_bounds_by_subframe": [
+          511,
+          511,
+          511,
+          511
+        ],
+        "joint_gains_by_subframe": [
+          511,
+          511,
+          511
+        ],
+        "pulses_by_column": [
+          511,
+          511,
+          511
+        ]
       }
     },
     "default_command": {
-      "report_sha256": "8232eeb3cb46aae78096b020c053c0f741edfa057919ccfecbb1ed411f089d4f",
+      "report_sha256": "b52c4eb5cedeaf67a68883995bd4a86e25ecf7fb4e396dfb89abdfc0a877d303",
       "consumed_sample_pairs": 6979584,
       "status": "transport_only",
       "pcm_samples": 0,
@@ -1013,7 +1274,12 @@
         "transport/direct-lsf-residual.npz": "3d5b2ca394247d810f95bbf9f3334c9c4007b2c01a95a2df5826055350b02d0a",
         "transport/estimated-tcx-music-level.csv": "4823e50ab7512098332c102b779edfd526d8e819fd139d521ddcec6823af9f97",
         "transport/voiced-pitch-bounds.npz": "c3d3d5f0e9ab32f0ca6ca08ac955411077df01f16aa4f6a312546d3bbda1a38a",
-        "transport/estimated-voiced-pitch.npz": "fb70508da98e27153ea8b821b8475cfe84b0858c04df811da26b8466179b574c"
+        "transport/estimated-voiced-pitch.npz": "fb70508da98e27153ea8b821b8475cfe84b0858c04df811da26b8466179b574c",
+        "transport/generic-pitch-pairs.npz": "c690e3e0718a674db6fe76f99e1835c3bbcb26e3e7fdb854f5c3ac2de963cfcd",
+        "transport/direct-gain-bounds.npz": "16866f0cb9c1c44b42f1d1dc47f8ed32fd4994815dd1ad7ca9caec5ede814fc3",
+        "transport/direct-lsf-endpoint-bounds.npz": "a758a305a98218f6978ab6231a78298b9a6e70e36c2bdc7f29bc8bdf370fcebb",
+        "transport/direct-transition-glottal.npz": "b08cd2fe1e4e654ad36b4f1aaca10e9785fcea6199dcb7c6a17367f4eb77765d",
+        "transport/direct-gsc-excitation.npz": "e809e257b9b0c46b162023544731d254720db3b047d79d2c7690d11a72aa027e"
       }
     }
   }

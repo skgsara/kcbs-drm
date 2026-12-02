@@ -1,0 +1,406 @@
+{
+  "method": "Per-recording strict noisy AUDIO/TBE census. Frame rate 50 Hz. Frame ranges are zero-based and half-open, with no joins across source boundaries. Eligibility uses direct octet 0 in 0x68..0x6b, octet 5 high bit set, and pitch-band index (octet 5 >> 3) & 15 from 1 through 10.",
+  "diagnostics": "Earliest longest run per recording. Full-history stock 32 kHz PCM. 20 ms RMS in dBFS relative to full-scale 1 with a -120 dBFS floor. Downsample the isolated run to 8 kHz using scipy.signal.resample_poly. Within each complete 40 ms window at 20 ms hops, maximize mean-removed lagged normalized autocorrelation across integer lags 20..100 (80..400 Hz). Exclude zero-variance windows. Energy and periodicity alone do not identify words.",
+  "source_scope": "Sixteen Seoul interview subjects, FLEURS Korean dev training subset with no speaker IDs, 24 RAVDESS English actors (576 selected filenames with one same-actor duplicate recording), four A1 LibriVox development readings, and three A1 music recordings (Brahms, Fishin with vocals, Vibe Ace). Seoul subject IDs label recordings; interviewer and vocal-noise labels can occur during an excerpt. Other corpus recording labels lack within-run timing.",
+  "inputs": {
+    "work/dec01-iq/seoul-speech/label.tgz": "63c3f8ffa6976307a732689d6c5be7b2db4ec20f14bf276faf98c886add0d24b",
+    "examples/dec01/direct-acoustics/seoul-spectrum/receipt.json": "dc8fee2190bfeccda1ba40dc0cae9e3762b959416049632fe039a06eb6339309",
+    "examples/dec01/direct-acoustics/synthesis/receipt.json": "87b0ad5898593f0132ec6b70aea556462866b6d76990f1c80301718c6e821783",
+    "work/evs_gcc_independent/EVS_dec": "e07384175dad995379fb738a79e949cd2d25b002f65ad0fa6bda6b8f7a1f0184",
+    "examples/dec01/direct-acoustics/speech-generalization/korean-training-manifest.json": "0c9476dcc82d6b5c23d3fe45c88d1d4e999405c714b3f7def0545e4633905b9b",
+    "examples/dec01/direct-acoustics/speech-generalization/training-manifest.json": "1334c168b13d0f7eafa359366ba8b73bf730e8843812df72d0682929b25c5ce7",
+    "work/dec01-iq/a1-baseline/librosa-brahms.json": "e257b7cd1d34fd155786c44a43c9d688a5b8d476dcadf410735565551bce38a4",
+    "work/dec01-iq/a1-baseline/librosa-fishin.json": "94160d4c27242291a8fe1e6c04c183a94ad4f40e3a856dd877f4a62c30fcb8e6",
+    "work/dec01-iq/a1-baseline/librosa-vibeace.json": "36271b000b63dfe882007804ac8a78854a3bdeba09e10b063223651d5bc41e95"
+  },
+  "cohorts": {
+    "seoul": {
+      "recordings": 16,
+      "frames": 192000,
+      "audio_tbe_frames": 3144,
+      "eligible_frames": 3144,
+      "eligible_runs": 1082,
+      "recordings_with_eligible_frames": 13,
+      "longest_frames": 42,
+      "thresholds": {
+        "25": {
+          "runs": 4,
+          "recordings": 2,
+          "documented_subject_ids": [
+            "s16",
+            "s27"
+          ],
+          "recordings_without_subject_id": 0
+        },
+        "50": {
+          "runs": 0,
+          "recordings": 0,
+          "documented_subject_ids": [],
+          "recordings_without_subject_id": 0
+        },
+        "100": {
+          "runs": 0,
+          "recordings": 0,
+          "documented_subject_ids": [],
+          "recordings_without_subject_id": 0
+        }
+      }
+    },
+    "fleurs": {
+      "recordings": 121,
+      "frames": 76155,
+      "audio_tbe_frames": 2280,
+      "eligible_frames": 2280,
+      "eligible_runs": 831,
+      "recordings_with_eligible_frames": 92,
+      "longest_frames": 31,
+      "thresholds": {
+        "25": {
+          "runs": 1,
+          "recordings": 1,
+          "documented_subject_ids": [],
+          "recordings_without_subject_id": 1
+        },
+        "50": {
+          "runs": 0,
+          "recordings": 0,
+          "documented_subject_ids": [],
+          "recordings_without_subject_id": 0
+        },
+        "100": {
+          "runs": 0,
+          "recordings": 0,
+          "documented_subject_ids": [],
+          "recordings_without_subject_id": 0
+        }
+      }
+    },
+    "ravdess": {
+      "recordings": 576,
+      "frames": 103389,
+      "audio_tbe_frames": 198,
+      "eligible_frames": 198,
+      "eligible_runs": 73,
+      "recordings_with_eligible_frames": 25,
+      "longest_frames": 25,
+      "thresholds": {
+        "25": {
+          "runs": 1,
+          "recordings": 1,
+          "documented_subject_ids": [
+            "ravdess-actor-03"
+          ],
+          "recordings_without_subject_id": 0
+        },
+        "50": {
+          "runs": 0,
+          "recordings": 0,
+          "documented_subject_ids": [],
+          "recordings_without_subject_id": 0
+        },
+        "100": {
+          "runs": 0,
+          "recordings": 0,
+          "documented_subject_ids": [],
+          "recordings_without_subject_id": 0
+        }
+      }
+    },
+    "a1_speech": {
+      "recordings": 4,
+      "frames": 14618,
+      "audio_tbe_frames": 559,
+      "eligible_frames": 559,
+      "eligible_runs": 223,
+      "recordings_with_eligible_frames": 1,
+      "longest_frames": 13,
+      "thresholds": {
+        "25": {
+          "runs": 0,
+          "recordings": 0,
+          "documented_subject_ids": [],
+          "recordings_without_subject_id": 0
+        },
+        "50": {
+          "runs": 0,
+          "recordings": 0,
+          "documented_subject_ids": [],
+          "recordings_without_subject_id": 0
+        },
+        "100": {
+          "runs": 0,
+          "recordings": 0,
+          "documented_subject_ids": [],
+          "recordings_without_subject_id": 0
+        }
+      }
+    },
+    "a1_music": {
+      "recordings": 3,
+      "frames": 9865,
+      "audio_tbe_frames": 0,
+      "eligible_frames": 0,
+      "eligible_runs": 0,
+      "recordings_with_eligible_frames": 0,
+      "longest_frames": 0,
+      "thresholds": {
+        "25": {
+          "runs": 0,
+          "recordings": 0,
+          "documented_subject_ids": [],
+          "recordings_without_subject_id": 0
+        },
+        "50": {
+          "runs": 0,
+          "recordings": 0,
+          "documented_subject_ids": [],
+          "recordings_without_subject_id": 0
+        },
+        "100": {
+          "runs": 0,
+          "recordings": 0,
+          "documented_subject_ids": [],
+          "recordings_without_subject_id": 0
+        }
+      }
+    }
+  },
+  "source_longest_runs_at_least_half_second": [
+    {
+      "corpus": "seoul",
+      "recording": "s16f22m1",
+      "speaker": "s16",
+      "frames": 12000,
+      "audio_tbe_frames": 849,
+      "eligible_frames": 849,
+      "runs": 252,
+      "runs_at_least_25_frames": [
+        [
+          9762,
+          9804
+        ],
+        [
+          11534,
+          11560
+        ]
+      ],
+      "longest_frames": 42,
+      "longest_run": [
+        9762,
+        9804
+      ],
+      "reference": {
+        "rms_dbfs": -52.42438,
+        "p10_p50_p90_dbfs": [
+          -56.18094,
+          -52.62521,
+          -50.17109
+        ],
+        "dynamic_range_p90_minus_p10_db": 6.00985,
+        "fraction_frames_above_minus45_dbfs": 0.0,
+        "valid_periodicity_windows": 41,
+        "median_peak_normalized_autocorrelation": 0.21413,
+        "fraction_periodicity_at_least_0_60": 0.0
+      },
+      "word_tiers_on_runs_at_least_25_frames": [
+        {
+          "frames": [
+            9762,
+            9804
+          ],
+          "tiers": [
+            [
+              {
+                "start_s": 191.08448742710738,
+                "stop_s": 196.44660722276768,
+                "label": "<IVER>"
+              }
+            ],
+            [
+              {
+                "start_s": 191.08448742710738,
+                "stop_s": 196.44660722276768,
+                "label": "<IVER>"
+              }
+            ]
+          ]
+        },
+        {
+          "frames": [
+            11534,
+            11560
+          ],
+          "tiers": [
+            [
+              {
+                "start_s": 230.63960424632603,
+                "stop_s": 231.28220768600698,
+                "label": "<VOCNOISE>"
+              }
+            ],
+            [
+              {
+                "start_s": 230.63960424632603,
+                "stop_s": 231.28220768600698,
+                "label": "<VOCNOISE>"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "corpus": "seoul",
+      "recording": "s27f32f1",
+      "speaker": "s27",
+      "frames": 12000,
+      "audio_tbe_frames": 480,
+      "eligible_frames": 480,
+      "runs": 131,
+      "runs_at_least_25_frames": [
+        [
+          4970,
+          5002
+        ],
+        [
+          9233,
+          9266
+        ]
+      ],
+      "longest_frames": 33,
+      "longest_run": [
+        9233,
+        9266
+      ],
+      "reference": {
+        "rms_dbfs": -40.65627,
+        "p10_p50_p90_dbfs": [
+          -45.40126,
+          -40.82448,
+          -38.34305
+        ],
+        "dynamic_range_p90_minus_p10_db": 7.0582,
+        "fraction_frames_above_minus45_dbfs": 0.84848,
+        "valid_periodicity_windows": 32,
+        "median_peak_normalized_autocorrelation": 0.23381,
+        "fraction_periodicity_at_least_0_60": 0.0
+      },
+      "word_tiers_on_runs_at_least_25_frames": [
+        {
+          "frames": [
+            4970,
+            5002
+          ],
+          "tiers": [
+            [
+              {
+                "start_s": 99.19077338130148,
+                "stop_s": 100.0786774800363,
+                "label": "<VOCNOISE>"
+              }
+            ],
+            [
+              {
+                "start_s": 99.19077338130148,
+                "stop_s": 100.0786774800363,
+                "label": "<VOCNOISE>"
+              }
+            ]
+          ]
+        },
+        {
+          "frames": [
+            9233,
+            9266
+          ],
+          "tiers": [
+            [
+              {
+                "start_s": 184.60848478962401,
+                "stop_s": 185.34624511099864,
+                "label": "<VOCNOISE>"
+              }
+            ],
+            [
+              {
+                "start_s": 184.60848478962401,
+                "stop_s": 185.34624511099864,
+                "label": "<VOCNOISE>"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "corpus": "fleurs",
+      "recording": "dev/1478576020790792171.wav",
+      "speaker": null,
+      "frames": 615,
+      "audio_tbe_frames": 32,
+      "eligible_frames": 32,
+      "runs": 2,
+      "runs_at_least_25_frames": [
+        [
+          58,
+          89
+        ]
+      ],
+      "longest_frames": 31,
+      "longest_run": [
+        58,
+        89
+      ],
+      "reference": {
+        "rms_dbfs": -44.1135,
+        "p10_p50_p90_dbfs": [
+          -45.11237,
+          -44.67875,
+          -43.04258
+        ],
+        "dynamic_range_p90_minus_p10_db": 2.06979,
+        "fraction_frames_above_minus45_dbfs": 0.67742,
+        "valid_periodicity_windows": 30,
+        "median_peak_normalized_autocorrelation": 0.19802,
+        "fraction_periodicity_at_least_0_60": 0.0
+      }
+    },
+    {
+      "corpus": "ravdess",
+      "recording": "ravdess-03-01-05-01-02-01-03",
+      "speaker": "ravdess-actor-03",
+      "frames": 190,
+      "audio_tbe_frames": 35,
+      "eligible_frames": 35,
+      "runs": 3,
+      "runs_at_least_25_frames": [
+        [
+          163,
+          188
+        ]
+      ],
+      "longest_frames": 25,
+      "longest_run": [
+        163,
+        188
+      ],
+      "reference": {
+        "rms_dbfs": -56.94785,
+        "p10_p50_p90_dbfs": [
+          -59.63429,
+          -57.66123,
+          -54.55068
+        ],
+        "dynamic_range_p90_minus_p10_db": 5.0836,
+        "fraction_frames_above_minus45_dbfs": 0.0,
+        "valid_periodicity_windows": 24,
+        "median_peak_normalized_autocorrelation": 0.2553,
+        "fraction_periodicity_at_least_0_60": 0.0
+      }
+    }
+  ],
+  "all_recording_diagnostics": {
+    "file": "coverage-by-recording.json",
+    "sha256": "97ea52fadc02410689cd254c1dec14d2fb8ad0a53fcb2c1332e2543676e45591"
+  }
+}

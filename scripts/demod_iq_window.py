@@ -29,6 +29,8 @@ RECEPTION_PROFILES = {
     'wiener': dict(freqint=2, timeint=1, modmetric=0),
     'linear-time': dict(freqint=2, timeint=0, modmetric=0),
     'linear-time-modmetric': dict(freqint=2, timeint=0, modmetric=1),
+    'linear-frequency': dict(freqint=0, timeint=1, modmetric=0),
+    'dft-frequency-linear-time': dict(freqint=1, timeint=0, modmetric=0),
 }
 
 

@@ -56,6 +56,8 @@ The checker independently reads both reports and the underlying exports. Report 
 
 ### Signed excitation samples and pitch
 
+Subsequent full runs recovered 3,686 exact late GENERIC pitch changes, 10,606 additional gain-bounded subframes and 3,613 bounded speech-filter endpoints in the three-pass assembly. With `--reacquire`, the receiver observed seven additional packet coordinates without any mismatch on previously accepted wires. It recovered 238 complete groups and 3,697 exact late GENERIC changes. The ordinary primary output matched all sixteen checked files in both expanded invocations. Each run reported zero verified complete programme words. [Raw source hashes and native verification](../reacquisition/receiver.json)
+
 On December 2, separate default and diversity invocations consumed the same 298,538,240 original IQ pairs. The default output and the diversity run’s primary output matched byte for byte on the MSC, signalling, direct slot projection and both new speech exports. Both reproduced the historical primary MSC hash, and all five prior innovation arrays matched their original contents in each assembly. [Follow-on verification and commands](whole-nov19-pulse-pitch.json)
 
 | Observation from the complete recording | Primary | Three estimators |
