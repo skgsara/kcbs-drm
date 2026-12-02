@@ -30,6 +30,8 @@ Add `--music-repeat-rate` to hear the estimated musical repetition as a tone in 
 
 The bass-enhanced research receiver combines both estimates in one listening file. On 12 seconds of real November 27 IQ it followed the CD's measured repeat rate within one semitone in 256 of 473 frames, compared with 34 using the broadband estimate alone. It reduced bass spectral error from 20.31 to 17.66 dB and whole-band error on the historical comparison from 9.624 to 9.614 dB. A fresh install reproduced every signed sample from one IQ. [Listen to the bass-enhanced broadcast](examples/dec01/direct-acoustics/music-pitch/period-trajectory/bass-synthesis/3205-estimated-bass-mix.wav) · [Single-command receiver](examples/dec01/direct-acoustics/music-pitch/period-trajectory/bass-synthesis/README.md)
 
+A second on-air listening example comes from the November 19 Moranbong Band duet *Longing Is My Happiness*. Six previously withheld seconds of 6140 kHz IQ located the recorded performance within 20 milliseconds of its independently predicted position. [Six-second IQ-only waveform](examples/dec01/direct-acoustics/nov19-duet/received-period/fixed-clock/170940-broadband.wav) · [Timing and pitch measurements](examples/dec01/direct-acoustics/nov19-duet/received-period/README.md)
+
 The repository includes a 180-second 6140 kHz recording from Edogawa. This command reproduced both listening files from that IQ alone, with 128.76 seconds of received estimates and 48.04 seconds of silence inside each file. [Recording, outputs and verification](examples/receiver-control/long-broadcast/bundled-example.json)
 
 ```sh
