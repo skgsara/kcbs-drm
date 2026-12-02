@@ -1,0 +1,4080 @@
+{
+  "protocol": "fa06a975b909a86e34693dad85ff7ccf6bf8716f5d06999cbc3162daa36e1d79",
+  "script": "9738c92f50e3f61cf5b0e54217ff9da0342ebff4aaa860a091fe57b2a2e3782d",
+  "training_direct_sha256": "e205171db45fd9ed15d4f937f9a9520977ed43999a7793a2c5371dddbdd5d332",
+  "stock_encoders": {
+    "float": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7",
+    "fixed": "3d3ee8e0cb6cc21af09d0587436db277a58beb22178b8b1457e54feb9f3d6eca"
+  },
+  "iq_only_sha256": "3f9a3b811b35459360e8299833e232f591929b1f138f3e88e0c6df34d3e3cb76",
+  "held": {
+    "float": [
+      {
+        "kind": "correct",
+        "base_hz": 854.7402293448482,
+        "first_s": 0.64,
+        "projected_sha256": "5e2c9b43fcf53365d975eb947515fb2be9c40d9adb641b838d070ade6002d8e7",
+        "pcm_sha256": "0e70dca95e655cac2ebc4b02862aa34e2d82ca24474e03e2223351921cd28ad4",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.62,
+              "final_s": 3.62,
+              "base_hz": 850,
+              "score": 0.759210449964182,
+              "accepted": true,
+              "contrasts": [
+                0.8380155744499954,
+                0.8523442475429897,
+                0.759210449964182,
+                0.9113702793446422
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.62,
+              "final_s": 3.62,
+              "base_hz": 725,
+              "score": 0.03261453236495058,
+              "accepted": false,
+              "contrasts": [
+                0.03265055357451572,
+                0.03261453236495058,
+                0.08618358521027197,
+                0.05760926226382806
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.56,
+              "final_s": 3.56,
+              "base_hz": 450,
+              "score": 0.0678711200376525,
+              "accepted": false,
+              "contrasts": [
+                0.06947248951556109,
+                0.12783232199745706,
+                0.08158872082928814,
+                0.0678711200376525
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "correct",
+        "base_hz": 950.2916278438493,
+        "first_s": 1.66,
+        "projected_sha256": "749f28b47310b088583b40f85120bb6b41a3166a52a3a583127c067183ef46f1",
+        "pcm_sha256": "1643e227cb8961c6e0f4f994f485210cd4e3c3cf479933780076b0a4bf5ec4bc",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.7,
+              "final_s": 4.7,
+              "base_hz": 950,
+              "score": 0.8149249771386099,
+              "accepted": true,
+              "contrasts": [
+                0.8149249771386099,
+                0.8358405517346086,
+                0.8448461964417447,
+                0.8479649831887741
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.64,
+              "final_s": 4.64,
+              "base_hz": 925,
+              "score": 0.02484965758081966,
+              "accepted": false,
+              "contrasts": [
+                0.045949727931378165,
+                0.038178822681300635,
+                0.03075009764899388,
+                0.02484965758081966
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 2.76,
+              "final_s": 5.76,
+              "base_hz": 475,
+              "score": 0.0784248634470977,
+              "accepted": false,
+              "contrasts": [
+                0.11020373026439925,
+                0.0784248634470977,
+                0.1078037489267615,
+                0.08049363241069268
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "correct",
+        "base_hz": 975.8693888922007,
+        "first_s": 1.38,
+        "projected_sha256": "b24d52c443d9966cae2d9645838a237193b2e3cfa99afe6f8353429482d50fcf",
+        "pcm_sha256": "20525cf4f7f08c8a099707b35372f0ff30e36e8fd65e582cc7dc51bb63fd8e5b",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.34,
+              "final_s": 4.34,
+              "base_hz": 975,
+              "score": 0.8078258070296962,
+              "accepted": true,
+              "contrasts": [
+                0.8835870770128998,
+                0.8078258070296962,
+                0.8382226207920382,
+                0.8903138656371774
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.38,
+              "final_s": 4.38,
+              "base_hz": 1000,
+              "score": 0.05959192472539469,
+              "accepted": false,
+              "contrasts": [
+                0.06762389646820864,
+                0.05959192472539469,
+                0.09558571974606922,
+                0.09076728732960512
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.04,
+              "final_s": 4.04,
+              "base_hz": 650,
+              "score": 0.058418780458138087,
+              "accepted": false,
+              "contrasts": [
+                0.23777880609124133,
+                0.06765781735039517,
+                0.2398995635864644,
+                0.058418780458138087
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "correct",
+        "base_hz": 754.2582671166923,
+        "first_s": 0.88,
+        "projected_sha256": "8074262be59ac344bda3da535f120e329411d5cc8dc0c17e6fec1d0060a77623",
+        "pcm_sha256": "11f062223e9a70edeac7074f4364444bca8b8b971f17d5acac9d02d1ca5a50fd",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.94,
+              "final_s": 3.94,
+              "base_hz": 750,
+              "score": 0.8058789534493087,
+              "accepted": true,
+              "contrasts": [
+                0.8332075576108449,
+                0.8566165043957092,
+                0.8058789534493087,
+                0.8177110817088875
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.88,
+              "final_s": 3.88,
+              "base_hz": 775,
+              "score": 0.06606987786723958,
+              "accepted": false,
+              "contrasts": [
+                0.23009776206148266,
+                0.06606987786723958,
+                0.09126499524148439,
+                0.11792712191151546
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 2.64,
+              "final_s": 5.640000000000001,
+              "base_hz": 650,
+              "score": 0.07408825569714733,
+              "accepted": false,
+              "contrasts": [
+                0.09661191934058982,
+                0.26045409177945156,
+                0.07446580055106722,
+                0.07408825569714733
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "correct",
+        "base_hz": 585.1211215679652,
+        "first_s": 0.9,
+        "projected_sha256": "68c818829b041fe9b563af7d372dfe57f25ad84a6ab0580be2a62644f0fdc742",
+        "pcm_sha256": "7e5841b664b32a73a0f07354454d8388308ac0b7870facf386387abe938416fc",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.86,
+              "final_s": 3.86,
+              "base_hz": 575,
+              "score": 0.614424622274659,
+              "accepted": true,
+              "contrasts": [
+                0.79920073316204,
+                0.769624241893677,
+                0.8295145863346007,
+                0.614424622274659
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.86,
+              "final_s": 3.86,
+              "base_hz": 425,
+              "score": 0.04144433153383195,
+              "accepted": false,
+              "contrasts": [
+                0.047604920838579166,
+                0.11407637572675063,
+                0.10613384030293803,
+                0.04144433153383195
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.88,
+              "final_s": 3.88,
+              "base_hz": 750,
+              "score": 0.0803153712420312,
+              "accepted": false,
+              "contrasts": [
+                0.09622771350400755,
+                0.08265382287588637,
+                0.16071179479308773,
+                0.0803153712420312
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "correct",
+        "base_hz": 302.8035130694397,
+        "first_s": 1.58,
+        "projected_sha256": "010ba7278ffd586caea2aaeec7448c3af27b08ba9a5b8f7189b5e984c5c3f93f",
+        "pcm_sha256": "72be162cfdb8c271afe6dbf3e56c0c0a253c706d6abb1a90b57d1ddeb597fb04",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.54,
+              "final_s": 4.54,
+              "base_hz": 300,
+              "score": 0.728872727238847,
+              "accepted": true,
+              "contrasts": [
+                0.811416003073304,
+                0.829641089967047,
+                0.728872727238847,
+                0.8185690313744391
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.6,
+              "final_s": 4.6,
+              "base_hz": 275,
+              "score": 0.05405048416781084,
+              "accepted": false,
+              "contrasts": [
+                0.05405048416781084,
+                0.0772928387681858,
+                0.06085670303533313,
+                0.20187470557801288
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.78,
+              "final_s": 4.78,
+              "base_hz": 375,
+              "score": 0.08077290786529402,
+              "accepted": false,
+              "contrasts": [
+                0.20576361587198505,
+                0.08077290786529402,
+                0.10322890084747804,
+                0.09199899601504657
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "correct",
+        "base_hz": 812.1201880615255,
+        "first_s": 1.28,
+        "projected_sha256": "3c66ece59805c7d20e8a14b374607608e186c6443737c195cfe459605513d1aa",
+        "pcm_sha256": "60238a71b74cd4e329b77bc1e1a495ca59afbbf61a503eb67b66a6178e886c6d",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.24,
+              "final_s": 4.24,
+              "base_hz": 800,
+              "score": 0.40636106817759177,
+              "accepted": true,
+              "contrasts": [
+                0.7759659610574481,
+                0.8115346142073377,
+                0.7325264761848089,
+                0.40636106817759177
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.26,
+              "final_s": 4.26,
+              "base_hz": 925,
+              "score": 0.0359456913544503,
+              "accepted": false,
+              "contrasts": [
+                0.05094520224107895,
+                0.07552357024214156,
+                0.0359456913544503,
+                0.06472358316339205
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.24,
+              "final_s": 4.24,
+              "base_hz": 250,
+              "score": 0.1688082787853093,
+              "accepted": false,
+              "contrasts": [
+                0.3473999883957651,
+                0.8129347473882874,
+                0.7630742829851882,
+                0.1688082787853093
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "correct",
+        "base_hz": 1032.3746166263522,
+        "first_s": 0.6,
+        "projected_sha256": "ed69763ab1d5ed2bf71b2c634174b6cf03dd95d4772d281de3653a833913e70b",
+        "pcm_sha256": "06f185dc138e6761ae0eb36a427a1978559da3cdec569e39ab9df5ace5faa57a",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.62,
+              "final_s": 3.62,
+              "base_hz": 1025,
+              "score": 0.796061107835721,
+              "accepted": true,
+              "contrasts": [
+                0.9009614209061204,
+                0.796061107835721,
+                0.8225183925573646,
+                0.8165153283027373
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.64,
+              "final_s": 3.64,
+              "base_hz": 1000,
+              "score": 0.038279885761908355,
+              "accepted": false,
+              "contrasts": [
+                0.13904918416425546,
+                0.05144503780972203,
+                0.038279885761908355,
+                0.06204337034960415
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.0,
+              "final_s": 4.0,
+              "base_hz": 550,
+              "score": 0.05585655044944601,
+              "accepted": false,
+              "contrasts": [
+                0.05813727727186302,
+                0.10283634154714605,
+                0.05585655044944601,
+                0.060614664831557696
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "correct",
+        "base_hz": 895.9720937855228,
+        "first_s": 1.54,
+        "projected_sha256": "382e66246572749c2b6374e6d79c37395207c50ab31b1154ee68399b97dd015c",
+        "pcm_sha256": "68df85d38878c86c247710acc9bbdbb50383d35a798563d640774f02a53dd399",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.5,
+              "final_s": 4.5,
+              "base_hz": 900,
+              "score": 0.77183148811856,
+              "accepted": true,
+              "contrasts": [
+                0.8267873551884084,
+                0.77183148811856,
+                0.7822800556306462,
+                0.7916305748178452
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.52,
+              "final_s": 4.52,
+              "base_hz": 975,
+              "score": 0.07095452780184612,
+              "accepted": false,
+              "contrasts": [
+                0.11960996909271332,
+                0.08162434778733899,
+                0.09793486892531433,
+                0.07095452780184612
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.18,
+              "final_s": 4.18,
+              "base_hz": 500,
+              "score": 0.0676929065664888,
+              "accepted": false,
+              "contrasts": [
+                0.07792321760516928,
+                0.11922365356734055,
+                0.07388148535809266,
+                0.0676929065664888
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "correct",
+        "base_hz": 473.62589400702296,
+        "first_s": 1.6,
+        "projected_sha256": "ad7fbe8487aafdfdae3cef08449f9a16dd06984b228e7edd66a453ae759926a6",
+        "pcm_sha256": "33ec3890083965bd2711ad6d9ae70a7e9cbd038285eef1ecd9684a821212c6f6",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.56,
+              "final_s": 4.5600000000000005,
+              "base_hz": 475,
+              "score": 0.8414965538161474,
+              "accepted": true,
+              "contrasts": [
+                0.8533607086037911,
+                0.8414965538161474,
+                0.8478966635609894,
+                0.8756550569700426
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.6,
+              "final_s": 4.6,
+              "base_hz": 600,
+              "score": 0.11736921241123813,
+              "accepted": false,
+              "contrasts": [
+                0.13368309496027508,
+                0.11736921241123813,
+                0.17883963184081464,
+                0.18960049047868002
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.64,
+              "final_s": 4.64,
+              "base_hz": 250,
+              "score": 0.3416511056298826,
+              "accepted": true,
+              "contrasts": [
+                0.4803203831204648,
+                0.5853050449077486,
+                0.4743621434327295,
+                0.3416511056298826
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "correct",
+        "base_hz": 768.0392685102458,
+        "first_s": 1.02,
+        "projected_sha256": "6b63d87c9ae0c477a36836ed2d4d3444f0bcbd6517dc0b705b9726239ba14b24",
+        "pcm_sha256": "3d919ac2473064a4e3b4e5ae82cf2438964ecf08cff07aa2d888f8f1a73f5ff5",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.0,
+              "final_s": 4.0,
+              "base_hz": 775,
+              "score": 0.8153461092481855,
+              "accepted": true,
+              "contrasts": [
+                0.8153461092481855,
+                0.8662115455285473,
+                0.8567419444784959,
+                0.8260793090849405
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.04,
+              "final_s": 4.04,
+              "base_hz": 450,
+              "score": 0.036365751998187534,
+              "accepted": false,
+              "contrasts": [
+                0.05249232046859875,
+                0.04671471229254207,
+                0.04210571633329607,
+                0.036365751998187534
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.0,
+              "final_s": 3.0,
+              "base_hz": 250,
+              "score": 0.12530001210964237,
+              "accepted": false,
+              "contrasts": [
+                0.12530001210964237,
+                0.70417506754616,
+                0.6635795585993634,
+                0.13527156949140778
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "correct",
+        "base_hz": 318.91596072091335,
+        "first_s": 1.28,
+        "projected_sha256": "b0110eab9c965728ffac93e8e32595217350c705c828d005489682843b62064b",
+        "pcm_sha256": "1b2bc66d9240a8de8851ad24829142131f16e162f00c074548cf4b793fbb8ac9",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.24,
+              "final_s": 4.24,
+              "base_hz": 325,
+              "score": 0.7523654196674208,
+              "accepted": true,
+              "contrasts": [
+                0.7634594919695998,
+                0.7523654196674208,
+                0.819813190608268,
+                0.8669035437532588
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.3,
+              "final_s": 4.3,
+              "base_hz": 325,
+              "score": 0.2962926000814792,
+              "accepted": true,
+              "contrasts": [
+                0.35907778622497266,
+                0.3505977591181361,
+                0.3930083299857761,
+                0.2962926000814792
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.84,
+              "final_s": 3.84,
+              "base_hz": 750,
+              "score": 0.11610240792989163,
+              "accepted": false,
+              "contrasts": [
+                0.13389841025055899,
+                0.13058650005966826,
+                0.1696580034939938,
+                0.11610240792989163
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "correct",
+        "base_hz": 601.1897054105996,
+        "first_s": 1.6,
+        "projected_sha256": "3d9cf6647bad7df541c6b2715f92fb24bcf49b01e9c9c52302ee846723538715",
+        "pcm_sha256": "981fecf5feaffde7ed156b56669f5b02fa23f4ad23993207f582e1f0571fa7b1",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.66,
+              "final_s": 4.66,
+              "base_hz": 600,
+              "score": 0.818738816409649,
+              "accepted": true,
+              "contrasts": [
+                0.8711765182937203,
+                0.8282500537136969,
+                0.818738816409649,
+                0.8205658059737154
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.6,
+              "final_s": 4.6,
+              "base_hz": 525,
+              "score": 0.1123652406640431,
+              "accepted": false,
+              "contrasts": [
+                0.1123652406640431,
+                0.11966374755720989,
+                0.13181679634635637,
+                0.11653335182605637
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.72,
+              "final_s": 4.72,
+              "base_hz": 400,
+              "score": 0.11093639487097776,
+              "accepted": false,
+              "contrasts": [
+                0.1277136754809142,
+                0.1337617380888464,
+                0.11093639487097776,
+                0.15721690795907542
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "correct",
+        "base_hz": 629.4132620257943,
+        "first_s": 0.96,
+        "projected_sha256": "47e4b399b35dcc2275e8716ff8d37ccca38744b809e533a2983bf7757509de51",
+        "pcm_sha256": "ec2516da9653759c555e964729b7392c3613eb2e188cd4751dfce01fe8fe4a21",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.96,
+              "final_s": 3.96,
+              "base_hz": 625,
+              "score": 0.802946552233007,
+              "accepted": true,
+              "contrasts": [
+                0.8562794492276176,
+                0.8603371926506824,
+                0.802946552233007,
+                0.8047982331813472
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.98,
+              "final_s": 3.98,
+              "base_hz": 600,
+              "score": 0.10354914394322405,
+              "accepted": false,
+              "contrasts": [
+                0.10354914394322405,
+                0.19894192712711573,
+                0.17722334135093643,
+                0.1342194703819682
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.66,
+              "final_s": 4.66,
+              "base_hz": 650,
+              "score": 0.07413449134451966,
+              "accepted": false,
+              "contrasts": [
+                0.18791512733881105,
+                0.1015504997959262,
+                0.07413449134451966,
+                0.07448535570076167
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "correct",
+        "base_hz": 537.7286662076117,
+        "first_s": 0.6,
+        "projected_sha256": "bb5ff998eb02f17f2969f64308b50fe84e065ff94a51f2558799ac41180e8024",
+        "pcm_sha256": "ee968872c5e043c142d4b872f48f3f7bdfc7a7d0479326520cc07935fff6a5cf",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.66,
+              "final_s": 3.66,
+              "base_hz": 550,
+              "score": 0.4056201774993195,
+              "accepted": true,
+              "contrasts": [
+                0.7628561612838163,
+                0.8211616579989098,
+                0.8199405419650134,
+                0.4056201774993195
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.58,
+              "final_s": 3.58,
+              "base_hz": 400,
+              "score": 0.07917900684503361,
+              "accepted": false,
+              "contrasts": [
+                0.07917900684503361,
+                0.11296510298302387,
+                0.09493939329840718,
+                0.12940402057636613
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.6,
+              "final_s": 4.6,
+              "base_hz": 250,
+              "score": 0.09962747723927413,
+              "accepted": false,
+              "contrasts": [
+                0.7847584563910495,
+                0.7189276599987103,
+                0.10128878596620011,
+                0.09962747723927413
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "correct",
+        "base_hz": 606.4176243833522,
+        "first_s": 0.58,
+        "projected_sha256": "9208491930e6c615af3acac83649f9bc8d1bc131b52dc05923e632e285a80336",
+        "pcm_sha256": "75a86aee7dbfc05f2666aefdda1dd931f910d44a110e252d9629f25746181982",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.58,
+              "final_s": 3.58,
+              "base_hz": 600,
+              "score": 0.8008682538311362,
+              "accepted": true,
+              "contrasts": [
+                0.8245925116315863,
+                0.8008682538311362,
+                0.8590822167081995,
+                0.8135826100551432
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.56,
+              "final_s": 3.56,
+              "base_hz": 625,
+              "score": 0.060911751787626714,
+              "accepted": false,
+              "contrasts": [
+                0.06190412823183657,
+                0.1064868588913389,
+                0.10782759099412101,
+                0.060911751787626714
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.62,
+              "final_s": 3.62,
+              "base_hz": 250,
+              "score": 0.14631274354223714,
+              "accepted": false,
+              "contrasts": [
+                0.485448313401947,
+                0.5036684856144347,
+                0.5967010924135792,
+                0.14631274354223714
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "spacing",
+        "base_hz": 854.7402293448482,
+        "first_s": 0.64,
+        "projected_sha256": "2597ad8fb504d77760cea79781967dc7eb98e61398a57d98416fded208f96ba8",
+        "pcm_sha256": "b115f208a0de27bb57eea9462e255b393f2c2e071166e0beb6ef72df4703805f",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.38,
+              "final_s": 4.38,
+              "base_hz": 350,
+              "score": 0.06887187072395029,
+              "accepted": false,
+              "contrasts": [
+                0.1176585403356345,
+                0.09705775976180428,
+                0.2013352943087739,
+                0.06887187072395029
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.7,
+              "final_s": 3.7,
+              "base_hz": 900,
+              "score": 0.007820231059490423,
+              "accepted": false,
+              "contrasts": [
+                0.02647710514635311,
+                0.011344560792609527,
+                0.00898160080363599,
+                0.007820231059490423
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 2.54,
+              "final_s": 5.54,
+              "base_hz": 1050,
+              "score": 0.03840741814601287,
+              "accepted": false,
+              "contrasts": [
+                0.0404336501628684,
+                0.03840741814601287,
+                0.042874777958434154,
+                0.06211992177950931
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "frequency",
+        "base_hz": 950.2916278438493,
+        "first_s": 1.66,
+        "projected_sha256": "870d985800a521baba7f4ec292b5d80128963e2737b3ed31fc718ddf85a98596",
+        "pcm_sha256": "0194bc4fcc024c4a0e671f665732c94fb9963872219d0ab0e5433728f66af806",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.22,
+              "final_s": 4.22,
+              "base_hz": 875,
+              "score": 0.09732895132070779,
+              "accepted": false,
+              "contrasts": [
+                0.11388169938129628,
+                0.09732895132070779,
+                0.17048456429371228,
+                0.09898283118718475
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.62,
+              "final_s": 4.62,
+              "base_hz": 300,
+              "score": 0.045635572073834216,
+              "accepted": false,
+              "contrasts": [
+                0.04626275464281024,
+                0.05095057657142971,
+                0.045635572073834216,
+                0.05735553245935216
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.08,
+              "final_s": 4.08,
+              "base_hz": 250,
+              "score": 0.10939775382149451,
+              "accepted": false,
+              "contrasts": [
+                0.10939775382149451,
+                0.27383691290127454,
+                0.1108702303621435,
+                0.15250663918466742
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "noise",
+        "base_hz": 975.8693888922007,
+        "first_s": 1.38,
+        "projected_sha256": "18e32f40249079af5ab47cba659a546652830e712b8c7e113b6c9bcce807fe82",
+        "pcm_sha256": "0c6e63c67bfdd41430e7874248dd91d887954746b6689466066bef097590bbe0",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.14,
+              "final_s": 4.14,
+              "base_hz": 375,
+              "score": 0.06327143911080171,
+              "accepted": false,
+              "contrasts": [
+                0.06591808093618123,
+                0.09214469452607013,
+                0.06327143911080171,
+                0.06707792652476277
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 2.72,
+              "final_s": 5.720000000000001,
+              "base_hz": 725,
+              "score": 0.00395852036107729,
+              "accepted": false,
+              "contrasts": [
+                0.00500214578828655,
+                0.00395852036107729,
+                0.004077002665693863,
+                0.006359766613916707
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 2.44,
+              "final_s": 5.4399999999999995,
+              "base_hz": 375,
+              "score": 0.06629131517844229,
+              "accepted": false,
+              "contrasts": [
+                0.06629131517844229,
+                0.11696083126154022,
+                0.07546508582218117,
+                0.07914817495593401
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "spacing",
+        "base_hz": 754.2582671166923,
+        "first_s": 0.88,
+        "projected_sha256": "8e94a7eee75f47556ab2523b4b1a4841909d4062dd923765bc93c4d344b592d8",
+        "pcm_sha256": "64dfd519f972f2c04482374b84c3d116463f8363658130be36ddad3c3dd6169a",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.06,
+              "final_s": 3.06,
+              "base_hz": 375,
+              "score": 0.09763853196749323,
+              "accepted": false,
+              "contrasts": [
+                0.241955373968883,
+                0.09763853196749323,
+                0.15147596026979712,
+                0.18403972420041145
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.3,
+              "final_s": 3.3,
+              "base_hz": 825,
+              "score": 0.010181518367527408,
+              "accepted": false,
+              "contrasts": [
+                0.010181518367527408,
+                0.0217637495498094,
+                0.029024760779536064,
+                0.011796554703774243
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.14,
+              "final_s": 4.14,
+              "base_hz": 425,
+              "score": 0.05626342041240237,
+              "accepted": false,
+              "contrasts": [
+                0.06171354712856461,
+                0.2409352641002183,
+                0.05626342041240237,
+                0.07825617140230484
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "frequency",
+        "base_hz": 585.1211215679652,
+        "first_s": 0.9,
+        "projected_sha256": "3e0f184b4f2c705e623eee49abcefbf6f15d9187362d19c1c325e2dbaa478339",
+        "pcm_sha256": "19620d5e3b79c41d3c266968fd5712a378839c709c8297e451fd5cb680253679",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.94,
+              "final_s": 3.94,
+              "base_hz": 600,
+              "score": 0.09562831913013631,
+              "accepted": false,
+              "contrasts": [
+                0.7788209988972504,
+                0.7395484358213509,
+                0.7758357326925874,
+                0.09562831913013631
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.88,
+              "final_s": 3.88,
+              "base_hz": 350,
+              "score": 0.045807663311327705,
+              "accepted": false,
+              "contrasts": [
+                0.06199904924489336,
+                0.06991087469736369,
+                0.045807663311327705,
+                0.05191159590330894
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.0,
+              "final_s": 4.0,
+              "base_hz": 250,
+              "score": 0.11218586604070005,
+              "accepted": false,
+              "contrasts": [
+                0.21455044391873412,
+                0.45309715421177543,
+                0.42274492790697166,
+                0.11218586604070005
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "noise",
+        "base_hz": 302.8035130694397,
+        "first_s": 1.58,
+        "projected_sha256": "95bbaad7d7fafb3fc269b1a83060395eb0f54de0ac558bbea2d0819cb2a5cd3a",
+        "pcm_sha256": "cec0121efea5e5f3ce15125f21e7da0926bf47fba0c8b8af2e11af6a135b7dfe",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.4,
+              "final_s": 4.4,
+              "base_hz": 1050,
+              "score": 0.06692842906596519,
+              "accepted": false,
+              "contrasts": [
+                0.11763093611986514,
+                0.1039660239223,
+                0.1466959851649747,
+                0.06692842906596519
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 2.36,
+              "final_s": 5.359999999999999,
+              "base_hz": 1100,
+              "score": 0.003714431603204638,
+              "accepted": false,
+              "contrasts": [
+                0.004610421660180419,
+                0.0064567367063580235,
+                0.003714431603204638,
+                0.00404632559485525
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.44,
+              "final_s": 3.44,
+              "base_hz": 750,
+              "score": 0.07598421061429048,
+              "accepted": false,
+              "contrasts": [
+                0.12979679470582875,
+                0.24073945236385477,
+                0.07598421061429048,
+                0.07785084948200532
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "spacing",
+        "base_hz": 812.1201880615255,
+        "first_s": 1.28,
+        "projected_sha256": "daa712c8c0649e0ef4d3cc62ce16347968708bd65f0cb47f8cc90942d687723f",
+        "pcm_sha256": "f29534946cdff9221b360eeecd1261d582f23054b1edd7e9bb67318a5025ffc7",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.36,
+              "final_s": 3.36,
+              "base_hz": 825,
+              "score": 0.09786338414530787,
+              "accepted": false,
+              "contrasts": [
+                0.14692239845523536,
+                0.29196435922845015,
+                0.27735867081467513,
+                0.09786338414530787
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 3.06,
+              "final_s": 6.0600000000000005,
+              "base_hz": 550,
+              "score": 0.008112348347305077,
+              "accepted": false,
+              "contrasts": [
+                0.0742072058903375,
+                0.008148024500098397,
+                0.008112348347305077,
+                0.008220152034060537
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 3.16,
+              "final_s": 6.16,
+              "base_hz": 250,
+              "score": 0.08679604353759451,
+              "accepted": false,
+              "contrasts": [
+                0.8507104281101263,
+                0.48849634135233794,
+                0.4881171851444918,
+                0.08679604353759451
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "frequency",
+        "base_hz": 1032.3746166263522,
+        "first_s": 0.6,
+        "projected_sha256": "94ec06a6eca58c84f192f7dc8bba1b39b1d47997eec89416aaa17603d53c0304",
+        "pcm_sha256": "4d39c5c0d13f071cbcd69de0aa16966551e8fa9c27cbf6c69b9e3aa56741b0b1",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.18,
+              "final_s": 4.18,
+              "base_hz": 975,
+              "score": 0.0856253263929374,
+              "accepted": false,
+              "contrasts": [
+                0.10411521903806378,
+                0.2963891786018493,
+                0.22993280228746685,
+                0.0856253263929374
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.62,
+              "final_s": 3.62,
+              "base_hz": 500,
+              "score": 0.053586354606142694,
+              "accepted": false,
+              "contrasts": [
+                0.07388676083171006,
+                0.053586354606142694,
+                0.07571288001492521,
+                0.11175573660979728
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.64,
+              "final_s": 3.64,
+              "base_hz": 250,
+              "score": 0.41874947538895485,
+              "accepted": true,
+              "contrasts": [
+                0.6285075191148831,
+                0.6964123835292738,
+                0.6077095903149925,
+                0.41874947538895485
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "noise",
+        "base_hz": 895.9720937855228,
+        "first_s": 1.54,
+        "projected_sha256": "57f51230957f04bea2d81e8c7b0dc5da947193ef58d3e4ee17d745caa0f2a9cf",
+        "pcm_sha256": "eab7bb45b19707ef7249e6471bcb3cd8b84ecb441fa9771080085027e5f90cde",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.24,
+              "final_s": 4.24,
+              "base_hz": 625,
+              "score": 0.07341036515304503,
+              "accepted": false,
+              "contrasts": [
+                0.07341036515304503,
+                0.08918040101745427,
+                0.09835502002678319,
+                0.07664969831577241
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.02,
+              "final_s": 4.02,
+              "base_hz": 975,
+              "score": 0.0038548758569053373,
+              "accepted": false,
+              "contrasts": [
+                0.004142350511276604,
+                0.00404814426204767,
+                0.0038548758569053373,
+                0.0052621885235682895
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 2.9,
+              "final_s": 5.9,
+              "base_hz": 675,
+              "score": 0.05847750656401088,
+              "accepted": false,
+              "contrasts": [
+                0.07057005850586007,
+                0.08036852862521116,
+                0.08798472581348947,
+                0.05847750656401088
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "spacing",
+        "base_hz": 473.62589400702296,
+        "first_s": 1.6,
+        "projected_sha256": "b6526b9490af8a28f65f8ba44dd6a146d31bdc89b4527ea203bcb9836ad0b38a",
+        "pcm_sha256": "c1ab9ee509bdb9453bf08081c188b3aa2684413883cbb078d6b8c702097b3565",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.04,
+              "final_s": 3.04,
+              "base_hz": 250,
+              "score": 0.07369819792455279,
+              "accepted": false,
+              "contrasts": [
+                0.07369819792455279,
+                0.08349717110964594,
+                0.11702222828502401,
+                0.08490531125230022
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.44,
+              "final_s": 4.4399999999999995,
+              "base_hz": 275,
+              "score": 0.004930017497634508,
+              "accepted": false,
+              "contrasts": [
+                0.009035011440707175,
+                0.005217630753724077,
+                0.004930017497634508,
+                0.014171122180918849
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 2.34,
+              "final_s": 5.34,
+              "base_hz": 250,
+              "score": 0.14370179271885775,
+              "accepted": false,
+              "contrasts": [
+                0.17385821056641362,
+                0.42674047329049286,
+                0.14370179271885775,
+                0.38168378063343045
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "frequency",
+        "base_hz": 768.0392685102458,
+        "first_s": 1.02,
+        "projected_sha256": "3cf28bf46c944dd5f586c35f28e359df694295c4f88023d65cf5dac30bb236a2",
+        "pcm_sha256": "80246cb4bd42908c54bc9e1da473f19c85dfa25fe32b8191ec97a4b2e9cda7ea",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.62,
+              "final_s": 4.62,
+              "base_hz": 850,
+              "score": 0.09658298796364262,
+              "accepted": false,
+              "contrasts": [
+                0.09914025304413147,
+                0.1606112239930635,
+                0.22185542064136854,
+                0.09658298796364262
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.04,
+              "final_s": 4.04,
+              "base_hz": 375,
+              "score": 0.0862593149086473,
+              "accepted": false,
+              "contrasts": [
+                0.09711286646883782,
+                0.08977201032294002,
+                0.1007057326815433,
+                0.0862593149086473
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.66,
+              "final_s": 4.66,
+              "base_hz": 850,
+              "score": 0.0975018299905268,
+              "accepted": false,
+              "contrasts": [
+                0.11231904639540959,
+                0.13180532468676595,
+                0.11493249131327303,
+                0.0975018299905268
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "noise",
+        "base_hz": 318.91596072091335,
+        "first_s": 1.28,
+        "projected_sha256": "fafb5ad726ebbc5bda636df40658930f3de20343e96717724411624e0dcc5b7a",
+        "pcm_sha256": "22750a1251bcc2df0623da54528c3347b4c675e1f0c3457ad846938da8abbe51",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 2.72,
+              "final_s": 5.720000000000001,
+              "base_hz": 350,
+              "score": 0.06932196644710659,
+              "accepted": false,
+              "contrasts": [
+                0.24080927063799107,
+                0.06932196644710659,
+                0.08963043214853245,
+                0.07249393608842274
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 2.12,
+              "final_s": 5.12,
+              "base_hz": 900,
+              "score": 0.0038018861722610266,
+              "accepted": false,
+              "contrasts": [
+                0.007817129730367588,
+                0.0038018861722610266,
+                0.005764206990973486,
+                0.004776450548436189
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 2.5,
+              "final_s": 5.5,
+              "base_hz": 375,
+              "score": 0.059829372702182235,
+              "accepted": false,
+              "contrasts": [
+                0.0732562177277332,
+                0.059829372702182235,
+                0.13127016466202868,
+                0.06211965718589313
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "spacing",
+        "base_hz": 601.1897054105996,
+        "first_s": 1.6,
+        "projected_sha256": "df0b2b4be1c79ce2146819efdc63a80f535e32f8dfae6e7100e4357070d881cb",
+        "pcm_sha256": "2d95055489206f631dd3dd040c8cb2fea788e3d41ab267c2b84e3f0f86263079",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.38,
+              "final_s": 4.38,
+              "base_hz": 425,
+              "score": 0.09496509020511058,
+              "accepted": false,
+              "contrasts": [
+                0.09496509020511058,
+                0.10006347548856526,
+                0.11868212870621128,
+                0.10980640032572113
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.68,
+              "final_s": 4.68,
+              "base_hz": 1000,
+              "score": 0.010995219864074236,
+              "accepted": false,
+              "contrasts": [
+                0.01749274729651875,
+                0.010995219864074236,
+                0.013910013657763634,
+                0.021265129727339238
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.58,
+              "final_s": 3.58,
+              "base_hz": 750,
+              "score": 0.08032093953933811,
+              "accepted": false,
+              "contrasts": [
+                0.18866637218114485,
+                0.11449748666641285,
+                0.08032093953933811,
+                0.0845116556900497
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "frequency",
+        "base_hz": 629.4132620257943,
+        "first_s": 0.96,
+        "projected_sha256": "ba472929077145d4c5607fefe30a3dbb5b23a125fb9df79c8bc9a5ace3d9a534",
+        "pcm_sha256": "988ef2e5626dd2678fa8083602aeb410b0af21bb2ccbd098b4103e55cfa6fa05",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.52,
+              "final_s": 3.52,
+              "base_hz": 700,
+              "score": 0.09376092305512183,
+              "accepted": false,
+              "contrasts": [
+                0.09376092305512183,
+                0.14338693025434868,
+                0.15207464798994366,
+                0.09992062400027565
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.94,
+              "final_s": 3.94,
+              "base_hz": 325,
+              "score": 0.054120344214308155,
+              "accepted": false,
+              "contrasts": [
+                0.05719513242419629,
+                0.05738929812494447,
+                0.054120344214308155,
+                0.23780420571719407
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.6,
+              "final_s": 3.6,
+              "base_hz": 375,
+              "score": 0.0891112682643099,
+              "accepted": false,
+              "contrasts": [
+                0.12835010160887192,
+                0.0891112682643099,
+                0.09619756676372794,
+                0.15711107971268515
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "noise",
+        "base_hz": 537.7286662076117,
+        "first_s": 0.6,
+        "projected_sha256": "56dce1b6a69d1bc95eb29ff1ac2c4022d93883330fcda499fdca2caaab70b18b",
+        "pcm_sha256": "e5e0928ce7b9509bd95700165baf0e6e8ffa120d1394044f9ac406bf80a04b06",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.7,
+              "final_s": 4.7,
+              "base_hz": 250,
+              "score": 0.07593710274936,
+              "accepted": false,
+              "contrasts": [
+                0.07593710274936,
+                0.14449956550707022,
+                0.09597882426334292,
+                0.07602773221485998
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.62,
+              "final_s": 4.62,
+              "base_hz": 550,
+              "score": 0.005046296878592704,
+              "accepted": false,
+              "contrasts": [
+                0.005046296878592704,
+                0.014461622983285193,
+                0.01369081095184619,
+                0.006347236181285144
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 2.46,
+              "final_s": 5.46,
+              "base_hz": 375,
+              "score": 0.07545896014473312,
+              "accepted": false,
+              "contrasts": [
+                0.11350638703050892,
+                0.1023345027013143,
+                0.08160814920293155,
+                0.07545896014473312
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "spacing",
+        "base_hz": 606.4176243833522,
+        "first_s": 0.58,
+        "projected_sha256": "7bcfd0bd4e41df98695edcba746a534d8dd88b5fbbafda701b94406e87d8db1f",
+        "pcm_sha256": "066abc9927cb1c278725d8ee1d7bea3a1b5cfaebb1fc316077fb4c03922fb5ca",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.14,
+              "final_s": 4.14,
+              "base_hz": 350,
+              "score": 0.07340558184727611,
+              "accepted": false,
+              "contrasts": [
+                0.09729648517054557,
+                0.1054035737837051,
+                0.07610440319625482,
+                0.07340558184727611
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.78,
+              "final_s": 4.78,
+              "base_hz": 300,
+              "score": 0.011556499040856495,
+              "accepted": false,
+              "contrasts": [
+                0.02068454904575354,
+                0.011556499040856495,
+                0.012310894830536958,
+                0.0500242558055428
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 2.62,
+              "final_s": 5.62,
+              "base_hz": 450,
+              "score": 0.07338648162567124,
+              "accepted": false,
+              "contrasts": [
+                0.07942148091069932,
+                0.07338648162567124,
+                0.12604535492217298,
+                0.07489581679584364
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "fixed": [
+      {
+        "kind": "correct",
+        "base_hz": 854.7402293448482,
+        "first_s": 0.64,
+        "projected_sha256": "195033668c618995c703e6adf73803ad534e0ec0916584cbc78d3781c98f55a9",
+        "pcm_sha256": "0e70dca95e655cac2ebc4b02862aa34e2d82ca24474e03e2223351921cd28ad4",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.62,
+              "final_s": 3.62,
+              "base_hz": 850,
+              "score": 0.759210449964182,
+              "accepted": true,
+              "contrasts": [
+                0.8380155744499954,
+                0.8523442475429897,
+                0.759210449964182,
+                0.9113702793446422
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.66,
+              "final_s": 3.66,
+              "base_hz": 725,
+              "score": 0.030492679926853786,
+              "accepted": false,
+              "contrasts": [
+                0.030492679926853786,
+                0.041255381707552496,
+                0.06224613614940289,
+                0.06482920266705625
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.7,
+              "final_s": 3.7,
+              "base_hz": 750,
+              "score": 0.0742900705273657,
+              "accepted": false,
+              "contrasts": [
+                0.0742900705273657,
+                0.09989373623756705,
+                0.26250063188706074,
+                0.08531162714997205
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "correct",
+        "base_hz": 950.2916278438493,
+        "first_s": 1.66,
+        "projected_sha256": "560e8e75032cefbe819e3de3e6eb8fc08b7ca76f7568803e5967a2897cb6a4db",
+        "pcm_sha256": "1643e227cb8961c6e0f4f994f485210cd4e3c3cf479933780076b0a4bf5ec4bc",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.7,
+              "final_s": 4.7,
+              "base_hz": 950,
+              "score": 0.8149249771386099,
+              "accepted": true,
+              "contrasts": [
+                0.8149249771386099,
+                0.8358405517346086,
+                0.8448461964417447,
+                0.8479649831887741
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.66,
+              "final_s": 4.66,
+              "base_hz": 975,
+              "score": 0.04406752201989406,
+              "accepted": false,
+              "contrasts": [
+                0.05871934140005392,
+                0.0532570265109122,
+                0.04607662227626288,
+                0.04406752201989406
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.98,
+              "final_s": 3.98,
+              "base_hz": 300,
+              "score": 0.07274066431331877,
+              "accepted": false,
+              "contrasts": [
+                0.10594971296650933,
+                0.07274066431331877,
+                0.08236510659034318,
+                0.08328162541284864
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "correct",
+        "base_hz": 975.8693888922007,
+        "first_s": 1.38,
+        "projected_sha256": "1881f2e4711b58a6e3627e15b89f06c169bcf6a3be350c7a02c2824ee279d4e2",
+        "pcm_sha256": "20525cf4f7f08c8a099707b35372f0ff30e36e8fd65e582cc7dc51bb63fd8e5b",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.34,
+              "final_s": 4.34,
+              "base_hz": 975,
+              "score": 0.8078258070296962,
+              "accepted": true,
+              "contrasts": [
+                0.8835870770128998,
+                0.8078258070296962,
+                0.8382226207920382,
+                0.8903138656371774
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.38,
+              "final_s": 4.38,
+              "base_hz": 1025,
+              "score": 0.04245985467400795,
+              "accepted": false,
+              "contrasts": [
+                0.11467419972389273,
+                0.04420103062224658,
+                0.04245985467400795,
+                0.07602999661725501
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 2.06,
+              "final_s": 5.0600000000000005,
+              "base_hz": 475,
+              "score": 0.05639964731533595,
+              "accepted": false,
+              "contrasts": [
+                0.08795807126657636,
+                0.26740114151738403,
+                0.05639964731533595,
+                0.07253647610609679
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "correct",
+        "base_hz": 754.2582671166923,
+        "first_s": 0.88,
+        "projected_sha256": "3e609ed6369382bcbf76144c8ba7c5d9b9cd220bb8221228441685121b859686",
+        "pcm_sha256": "11f062223e9a70edeac7074f4364444bca8b8b971f17d5acac9d02d1ca5a50fd",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.94,
+              "final_s": 3.94,
+              "base_hz": 750,
+              "score": 0.8058789534493087,
+              "accepted": true,
+              "contrasts": [
+                0.8332075576108449,
+                0.8566165043957092,
+                0.8058789534493087,
+                0.8177110817088875
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.88,
+              "final_s": 3.88,
+              "base_hz": 775,
+              "score": 0.04570714728742073,
+              "accepted": false,
+              "contrasts": [
+                0.24628738583386894,
+                0.04570714728742073,
+                0.06118287153013276,
+                0.11367224380715377
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.86,
+              "final_s": 3.86,
+              "base_hz": 400,
+              "score": 0.0798062398512615,
+              "accepted": false,
+              "contrasts": [
+                0.12478616143281424,
+                0.1783549790856767,
+                0.08917879171164816,
+                0.0798062398512615
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "correct",
+        "base_hz": 585.1211215679652,
+        "first_s": 0.9,
+        "projected_sha256": "2da64afc29639a1cf14f6e892b54778f2df325dc8481bd3531202afc0fa97085",
+        "pcm_sha256": "7e5841b664b32a73a0f07354454d8388308ac0b7870facf386387abe938416fc",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.86,
+              "final_s": 3.86,
+              "base_hz": 575,
+              "score": 0.614424622274659,
+              "accepted": true,
+              "contrasts": [
+                0.79920073316204,
+                0.769624241893677,
+                0.8295145863346007,
+                0.614424622274659
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.94,
+              "final_s": 3.94,
+              "base_hz": 500,
+              "score": 0.11322857822819211,
+              "accepted": false,
+              "contrasts": [
+                0.16044788153488945,
+                0.15530830379386074,
+                0.13977994215051198,
+                0.11322857822819211
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.94,
+              "final_s": 3.94,
+              "base_hz": 750,
+              "score": 0.08983913999428841,
+              "accepted": false,
+              "contrasts": [
+                0.1434194167301758,
+                0.10346467014772767,
+                0.1414336559043786,
+                0.08983913999428841
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "correct",
+        "base_hz": 302.8035130694397,
+        "first_s": 1.58,
+        "projected_sha256": "3638f88145b6b717888ac73d3305d13833fb4e365edeea1d530f35ccc161d6ca",
+        "pcm_sha256": "72be162cfdb8c271afe6dbf3e56c0c0a253c706d6abb1a90b57d1ddeb597fb04",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.54,
+              "final_s": 4.54,
+              "base_hz": 300,
+              "score": 0.728872727238847,
+              "accepted": true,
+              "contrasts": [
+                0.811416003073304,
+                0.829641089967047,
+                0.728872727238847,
+                0.8185690313744391
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.52,
+              "final_s": 4.52,
+              "base_hz": 300,
+              "score": 0.009189767925595048,
+              "accepted": false,
+              "contrasts": [
+                0.029205738213093337,
+                0.016508116480320953,
+                0.009189767925595048,
+                0.20152282651586143
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.42,
+              "final_s": 3.42,
+              "base_hz": 750,
+              "score": 0.08644613679826155,
+              "accepted": false,
+              "contrasts": [
+                0.13643642134761186,
+                0.09760741850130475,
+                0.08679499386616563,
+                0.08644613679826155
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "correct",
+        "base_hz": 812.1201880615255,
+        "first_s": 1.28,
+        "projected_sha256": "11a39a42995019e957f2b9dbdd9b73009905f7b27de4a5d89945ae973ae257df",
+        "pcm_sha256": "60238a71b74cd4e329b77bc1e1a495ca59afbbf61a503eb67b66a6178e886c6d",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.24,
+              "final_s": 4.24,
+              "base_hz": 800,
+              "score": 0.40636106817759177,
+              "accepted": true,
+              "contrasts": [
+                0.7759659610574481,
+                0.8115346142073377,
+                0.7325264761848089,
+                0.40636106817759177
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.28,
+              "final_s": 4.28,
+              "base_hz": 925,
+              "score": 0.0460971292890029,
+              "accepted": false,
+              "contrasts": [
+                0.0460971292890029,
+                0.06077786702788206,
+                0.06570600965182294,
+                0.06937268443919185
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.22,
+              "final_s": 4.22,
+              "base_hz": 250,
+              "score": 0.13212406604273486,
+              "accepted": false,
+              "contrasts": [
+                0.5708678554995581,
+                0.4341069312776991,
+                0.32364176870925654,
+                0.13212406604273486
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "correct",
+        "base_hz": 1032.3746166263522,
+        "first_s": 0.6,
+        "projected_sha256": "6deba05bcbc35318d74cb3fb115ccbb1368e0ad622c85f91235d44044c43aeff",
+        "pcm_sha256": "06f185dc138e6761ae0eb36a427a1978559da3cdec569e39ab9df5ace5faa57a",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.62,
+              "final_s": 3.62,
+              "base_hz": 1025,
+              "score": 0.796061107835721,
+              "accepted": true,
+              "contrasts": [
+                0.9009614209061204,
+                0.796061107835721,
+                0.8225183925573646,
+                0.8165153283027373
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.6,
+              "final_s": 3.6,
+              "base_hz": 1000,
+              "score": 0.04178867818476961,
+              "accepted": false,
+              "contrasts": [
+                0.1658443109259332,
+                0.05125215265783529,
+                0.04178867818476961,
+                0.05651054144270215
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 3.16,
+              "final_s": 6.16,
+              "base_hz": 400,
+              "score": 0.06079896831739262,
+              "accepted": false,
+              "contrasts": [
+                0.14826786123192442,
+                0.06817236375825858,
+                0.06079896831739262,
+                0.07115368351044679
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "correct",
+        "base_hz": 895.9720937855228,
+        "first_s": 1.54,
+        "projected_sha256": "f8f3265ce98d41e196d48efc62c48dd5c5facf8e856e8b543e9333b8ab4e9686",
+        "pcm_sha256": "68df85d38878c86c247710acc9bbdbb50383d35a798563d640774f02a53dd399",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.5,
+              "final_s": 4.5,
+              "base_hz": 900,
+              "score": 0.77183148811856,
+              "accepted": true,
+              "contrasts": [
+                0.8267873551884084,
+                0.77183148811856,
+                0.7822800556306462,
+                0.7916305748178452
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.56,
+              "final_s": 4.5600000000000005,
+              "base_hz": 975,
+              "score": 0.0628592446710309,
+              "accepted": false,
+              "contrasts": [
+                0.10196743405944741,
+                0.0628592446710309,
+                0.07028764893957318,
+                0.10684346904578423
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.46,
+              "final_s": 4.46,
+              "base_hz": 250,
+              "score": 0.1313812484927129,
+              "accepted": false,
+              "contrasts": [
+                0.41739408852312854,
+                0.801700920397949,
+                0.8193538091378556,
+                0.1313812484927129
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "correct",
+        "base_hz": 473.62589400702296,
+        "first_s": 1.6,
+        "projected_sha256": "6638821348a55c5efb91a4f468313a86a9b87d55d3dbad9f35f4b8eb0dbfef54",
+        "pcm_sha256": "33ec3890083965bd2711ad6d9ae70a7e9cbd038285eef1ecd9684a821212c6f6",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.56,
+              "final_s": 4.5600000000000005,
+              "base_hz": 475,
+              "score": 0.8414965538161474,
+              "accepted": true,
+              "contrasts": [
+                0.8533607086037911,
+                0.8414965538161474,
+                0.8478966635609894,
+                0.8756550569700426
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.6,
+              "final_s": 4.6,
+              "base_hz": 600,
+              "score": 0.13641504039629254,
+              "accepted": true,
+              "contrasts": [
+                0.13641504039629254,
+                0.17185801419225638,
+                0.17134187175834845,
+                0.19664943464225457
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.52,
+              "final_s": 4.52,
+              "base_hz": 250,
+              "score": 0.3023517147686491,
+              "accepted": false,
+              "contrasts": [
+                0.5005296196936797,
+                0.4859290495239449,
+                0.3023517147686491,
+                0.30730179514095374
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "correct",
+        "base_hz": 768.0392685102458,
+        "first_s": 1.02,
+        "projected_sha256": "705bbf6dbdaa9ed4d10b0fe97c10002c7e17421f56ccdf6762b679f1abab65b1",
+        "pcm_sha256": "3d919ac2473064a4e3b4e5ae82cf2438964ecf08cff07aa2d888f8f1a73f5ff5",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.0,
+              "final_s": 4.0,
+              "base_hz": 775,
+              "score": 0.8153461092481855,
+              "accepted": true,
+              "contrasts": [
+                0.8153461092481855,
+                0.8662115455285473,
+                0.8567419444784959,
+                0.8260793090849405
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.04,
+              "final_s": 4.04,
+              "base_hz": 275,
+              "score": 0.04937597003552555,
+              "accepted": false,
+              "contrasts": [
+                0.050137297242716386,
+                0.061525950296135654,
+                0.062455773190208674,
+                0.04937597003552555
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.0,
+              "final_s": 3.0,
+              "base_hz": 250,
+              "score": 0.11016271039138063,
+              "accepted": false,
+              "contrasts": [
+                0.11016271039138063,
+                0.6838313425994806,
+                0.6614105248466778,
+                0.1215785788858055
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "correct",
+        "base_hz": 318.91596072091335,
+        "first_s": 1.28,
+        "projected_sha256": "d10dcecaa243117c0848d58b15edf970dd750ef97e3d65bd38d49ecf95a0911b",
+        "pcm_sha256": "1b2bc66d9240a8de8851ad24829142131f16e162f00c074548cf4b793fbb8ac9",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.24,
+              "final_s": 4.24,
+              "base_hz": 325,
+              "score": 0.7523654196674208,
+              "accepted": true,
+              "contrasts": [
+                0.7634594919695998,
+                0.7523654196674208,
+                0.819813190608268,
+                0.8669035437532588
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.32,
+              "final_s": 4.32,
+              "base_hz": 325,
+              "score": 0.17765674981097115,
+              "accepted": true,
+              "contrasts": [
+                0.2300484012598483,
+                0.2898505065662944,
+                0.28659232061310713,
+                0.17765674981097115
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.66,
+              "final_s": 4.66,
+              "base_hz": 400,
+              "score": 0.11713448533713776,
+              "accepted": false,
+              "contrasts": [
+                0.24804959562114065,
+                0.15867511131355164,
+                0.13951484582803853,
+                0.11713448533713776
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "correct",
+        "base_hz": 601.1897054105996,
+        "first_s": 1.6,
+        "projected_sha256": "3cc76afd520379272cca3720faeef2b39d0a6f888096b3745ac73dc992316c7e",
+        "pcm_sha256": "981fecf5feaffde7ed156b56669f5b02fa23f4ad23993207f582e1f0571fa7b1",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.66,
+              "final_s": 4.66,
+              "base_hz": 600,
+              "score": 0.818738816409649,
+              "accepted": true,
+              "contrasts": [
+                0.8711765182937203,
+                0.8282500537136969,
+                0.818738816409649,
+                0.8205658059737154
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.62,
+              "final_s": 4.62,
+              "base_hz": 500,
+              "score": 0.09145742502234935,
+              "accepted": false,
+              "contrasts": [
+                0.09145742502234935,
+                0.17254895643284604,
+                0.19398292128353423,
+                0.12067597027644444
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 3.16,
+              "final_s": 6.16,
+              "base_hz": 600,
+              "score": 0.05966269750305758,
+              "accepted": false,
+              "contrasts": [
+                0.11543938258188148,
+                0.11702587274601367,
+                0.07031655618264168,
+                0.05966269750305758
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "correct",
+        "base_hz": 629.4132620257943,
+        "first_s": 0.96,
+        "projected_sha256": "4487568557494c8a2eadc55684a943508d3eaee2d1fa7d8255c655575d453643",
+        "pcm_sha256": "ec2516da9653759c555e964729b7392c3613eb2e188cd4751dfce01fe8fe4a21",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.96,
+              "final_s": 3.96,
+              "base_hz": 625,
+              "score": 0.802946552233007,
+              "accepted": true,
+              "contrasts": [
+                0.8562794492276176,
+                0.8603371926506824,
+                0.802946552233007,
+                0.8047982331813472
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.94,
+              "final_s": 3.94,
+              "base_hz": 675,
+              "score": 0.04881343692278407,
+              "accepted": false,
+              "contrasts": [
+                0.06932552478209117,
+                0.10745877798476,
+                0.05860770552425323,
+                0.04881343692278407
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.08,
+              "final_s": 4.08,
+              "base_hz": 250,
+              "score": 0.09081284890931302,
+              "accepted": false,
+              "contrasts": [
+                0.31931494525203236,
+                0.22518390470786398,
+                0.4608486716446421,
+                0.09081284890931302
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "correct",
+        "base_hz": 537.7286662076117,
+        "first_s": 0.6,
+        "projected_sha256": "98935919e67bc7c77b7619edda24c0533562ea5a4de9ee8815d5bc5ef0b2b578",
+        "pcm_sha256": "ee968872c5e043c142d4b872f48f3f7bdfc7a7d0479326520cc07935fff6a5cf",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.66,
+              "final_s": 3.66,
+              "base_hz": 550,
+              "score": 0.4056201774993195,
+              "accepted": true,
+              "contrasts": [
+                0.7628561612838163,
+                0.8211616579989098,
+                0.8199405419650134,
+                0.4056201774993195
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.6,
+              "final_s": 3.6,
+              "base_hz": 575,
+              "score": 0.15271384913012712,
+              "accepted": true,
+              "contrasts": [
+                0.2817540475399982,
+                0.2067037347229638,
+                0.1673500050130558,
+                0.15271384913012712
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.6,
+              "final_s": 4.6,
+              "base_hz": 275,
+              "score": 0.08784335125548033,
+              "accepted": false,
+              "contrasts": [
+                0.46816084714088113,
+                0.35878706662435,
+                0.08784335125548033,
+                0.09155499743293571
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "correct",
+        "base_hz": 606.4176243833522,
+        "first_s": 0.58,
+        "projected_sha256": "7995734be60472dd754b13e6f31643f0c6471ecc6ff12b3fd34fb8c409d0234f",
+        "pcm_sha256": "75a86aee7dbfc05f2666aefdda1dd931f910d44a110e252d9629f25746181982",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.58,
+              "final_s": 3.58,
+              "base_hz": 600,
+              "score": 0.8008682538311362,
+              "accepted": true,
+              "contrasts": [
+                0.8245925116315863,
+                0.8008682538311362,
+                0.8590822167081995,
+                0.8135826100551432
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.58,
+              "final_s": 3.58,
+              "base_hz": 625,
+              "score": 0.0706413132796581,
+              "accepted": false,
+              "contrasts": [
+                0.0706413132796581,
+                0.10850240444043098,
+                0.11583536770844373,
+                0.07084436773975818
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.68,
+              "final_s": 3.68,
+              "base_hz": 250,
+              "score": 0.1769729557882421,
+              "accepted": false,
+              "contrasts": [
+                0.1769729557882421,
+                0.5040779559536283,
+                0.3953845642309596,
+                0.17775678051684352
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "spacing",
+        "base_hz": 854.7402293448482,
+        "first_s": 0.64,
+        "projected_sha256": "44d93f7ec37830be510125f5971f5ea1851ad387f1ecbddcb878136df5762675",
+        "pcm_sha256": "b115f208a0de27bb57eea9462e255b393f2c2e071166e0beb6ef72df4703805f",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.38,
+              "final_s": 4.38,
+              "base_hz": 350,
+              "score": 0.06887187072395029,
+              "accepted": false,
+              "contrasts": [
+                0.1176585403356345,
+                0.09705775976180428,
+                0.2013352943087739,
+                0.06887187072395029
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.96,
+              "final_s": 4.96,
+              "base_hz": 775,
+              "score": 0.006644342030258165,
+              "accepted": false,
+              "contrasts": [
+                0.010819230379868072,
+                0.0068148616552059504,
+                0.006768791644863903,
+                0.006644342030258165
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.42,
+              "final_s": 4.42,
+              "base_hz": 375,
+              "score": 0.06667221103265489,
+              "accepted": false,
+              "contrasts": [
+                0.09148365213158235,
+                0.10312103605101797,
+                0.09658640176960204,
+                0.06667221103265489
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "frequency",
+        "base_hz": 950.2916278438493,
+        "first_s": 1.66,
+        "projected_sha256": "371c76f1286b97086b13acb384adf234bc2d33a34c8e88267706c913ab91e500",
+        "pcm_sha256": "0194bc4fcc024c4a0e671f665732c94fb9963872219d0ab0e5433728f66af806",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.22,
+              "final_s": 4.22,
+              "base_hz": 875,
+              "score": 0.09732895132070779,
+              "accepted": false,
+              "contrasts": [
+                0.11388169938129628,
+                0.09732895132070779,
+                0.17048456429371228,
+                0.09898283118718475
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.68,
+              "final_s": 4.68,
+              "base_hz": 475,
+              "score": 0.05304482253789069,
+              "accepted": false,
+              "contrasts": [
+                0.14059387577364252,
+                0.06149823770833303,
+                0.05304482253789069,
+                0.05662137619497708
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.62,
+              "final_s": 4.62,
+              "base_hz": 250,
+              "score": 0.08360742014125158,
+              "accepted": false,
+              "contrasts": [
+                0.2091185823181277,
+                0.9587334265942878,
+                0.4875108357777528,
+                0.08360742014125158
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "noise",
+        "base_hz": 975.8693888922007,
+        "first_s": 1.38,
+        "projected_sha256": "1df84b1d252b371ccc1a819faef991ee9c0f8dda7fc6aa5a4fcf1f9e19d3a8b1",
+        "pcm_sha256": "0c6e63c67bfdd41430e7874248dd91d887954746b6689466066bef097590bbe0",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.14,
+              "final_s": 4.14,
+              "base_hz": 375,
+              "score": 0.06327143911080171,
+              "accepted": false,
+              "contrasts": [
+                0.06591808093618123,
+                0.09214469452607013,
+                0.06327143911080171,
+                0.06707792652476277
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 2.86,
+              "final_s": 5.859999999999999,
+              "base_hz": 900,
+              "score": 0.004811205315988332,
+              "accepted": false,
+              "contrasts": [
+                0.004811205315988332,
+                0.005878897556825623,
+                0.02275612281603445,
+                0.004830107503016346
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 2.64,
+              "final_s": 5.640000000000001,
+              "base_hz": 450,
+              "score": 0.059772578419725345,
+              "accepted": false,
+              "contrasts": [
+                0.27006251109331425,
+                0.08759316426079311,
+                0.10139879229090029,
+                0.059772578419725345
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "spacing",
+        "base_hz": 754.2582671166923,
+        "first_s": 0.88,
+        "projected_sha256": "3becd34667cdeb81dd07e31e700732485fd279c04a44414fed6b73c02197998b",
+        "pcm_sha256": "64dfd519f972f2c04482374b84c3d116463f8363658130be36ddad3c3dd6169a",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.06,
+              "final_s": 3.06,
+              "base_hz": 375,
+              "score": 0.09763853196749323,
+              "accepted": false,
+              "contrasts": [
+                0.241955373968883,
+                0.09763853196749323,
+                0.15147596026979712,
+                0.18403972420041145
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.38,
+              "final_s": 3.38,
+              "base_hz": 825,
+              "score": 0.007799955336581997,
+              "accepted": false,
+              "contrasts": [
+                0.010011836386483106,
+                0.007799955336581997,
+                0.027043361698943304,
+                0.0190286119359201
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.14,
+              "final_s": 4.14,
+              "base_hz": 425,
+              "score": 0.05504495429198855,
+              "accepted": false,
+              "contrasts": [
+                0.09554581376370716,
+                0.13611925295567995,
+                0.05504495429198855,
+                0.0807922040380661
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "frequency",
+        "base_hz": 585.1211215679652,
+        "first_s": 0.9,
+        "projected_sha256": "e3972a7d4cf4984352991a9cc1ccca8bcdaa9c6afd5ccbfa11bf4895586604ac",
+        "pcm_sha256": "19620d5e3b79c41d3c266968fd5712a378839c709c8297e451fd5cb680253679",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.94,
+              "final_s": 3.94,
+              "base_hz": 600,
+              "score": 0.09562831913013631,
+              "accepted": false,
+              "contrasts": [
+                0.7788209988972504,
+                0.7395484358213509,
+                0.7758357326925874,
+                0.09562831913013631
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.86,
+              "final_s": 3.86,
+              "base_hz": 350,
+              "score": 0.04791768573998123,
+              "accepted": false,
+              "contrasts": [
+                0.054417236782965145,
+                0.05885704568869014,
+                0.04791768573998123,
+                0.04876873539441963
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.96,
+              "final_s": 3.96,
+              "base_hz": 750,
+              "score": 0.08963500186077802,
+              "accepted": false,
+              "contrasts": [
+                0.1152597107201693,
+                0.09895304124795407,
+                0.12493411465314992,
+                0.08963500186077802
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "noise",
+        "base_hz": 302.8035130694397,
+        "first_s": 1.58,
+        "projected_sha256": "1be71900bd8e3fd4a01757135599313184cf10a9fe13aace794d7870c19516d9",
+        "pcm_sha256": "cec0121efea5e5f3ce15125f21e7da0926bf47fba0c8b8af2e11af6a135b7dfe",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.4,
+              "final_s": 4.4,
+              "base_hz": 1050,
+              "score": 0.06692842906596519,
+              "accepted": false,
+              "contrasts": [
+                0.11763093611986514,
+                0.1039660239223,
+                0.1466959851649747,
+                0.06692842906596519
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.08,
+              "final_s": 4.08,
+              "base_hz": 875,
+              "score": 0.0039294109607469485,
+              "accepted": false,
+              "contrasts": [
+                0.005482800358437822,
+                0.0039294109607469485,
+                0.004771460340782818,
+                0.003985329146752226
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.44,
+              "final_s": 3.44,
+              "base_hz": 750,
+              "score": 0.0786456124434967,
+              "accepted": false,
+              "contrasts": [
+                0.19633451798805596,
+                0.16536061091509072,
+                0.0888075363253584,
+                0.0786456124434967
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "spacing",
+        "base_hz": 812.1201880615255,
+        "first_s": 1.28,
+        "projected_sha256": "716c34230033cc0014b31db1f7e9ce72a92028f9f4d36f1a77b188b33d6d4a61",
+        "pcm_sha256": "f29534946cdff9221b360eeecd1261d582f23054b1edd7e9bb67318a5025ffc7",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.36,
+              "final_s": 3.36,
+              "base_hz": 825,
+              "score": 0.09786338414530787,
+              "accepted": false,
+              "contrasts": [
+                0.14692239845523536,
+                0.29196435922845015,
+                0.27735867081467513,
+                0.09786338414530787
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.3,
+              "final_s": 4.3,
+              "base_hz": 1000,
+              "score": 0.012397639460870736,
+              "accepted": false,
+              "contrasts": [
+                0.10306391110073476,
+                0.012397639460870736,
+                0.03151252200938836,
+                0.012973286075677617
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.02,
+              "final_s": 4.02,
+              "base_hz": 550,
+              "score": 0.07148287753265026,
+              "accepted": false,
+              "contrasts": [
+                0.12688189109329218,
+                0.07148287753265026,
+                0.09050571433009297,
+                0.07952362273639946
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "frequency",
+        "base_hz": 1032.3746166263522,
+        "first_s": 0.6,
+        "projected_sha256": "14007eea8fe99d3ae33942f764705232a44b5671aeddba435981a6efca77a9e7",
+        "pcm_sha256": "4d39c5c0d13f071cbcd69de0aa16966551e8fa9c27cbf6c69b9e3aa56741b0b1",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.18,
+              "final_s": 4.18,
+              "base_hz": 975,
+              "score": 0.0856253263929374,
+              "accepted": false,
+              "contrasts": [
+                0.10411521903806378,
+                0.2963891786018493,
+                0.22993280228746685,
+                0.0856253263929374
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.62,
+              "final_s": 3.62,
+              "base_hz": 475,
+              "score": 0.05101261960490111,
+              "accepted": false,
+              "contrasts": [
+                0.06393511759358032,
+                0.05831494930383796,
+                0.05614209093100546,
+                0.05101261960490111
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.64,
+              "final_s": 3.64,
+              "base_hz": 250,
+              "score": 0.3966924747544389,
+              "accepted": true,
+              "contrasts": [
+                0.6330529773730829,
+                0.571441707707756,
+                0.5597752413255492,
+                0.3966924747544389
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "noise",
+        "base_hz": 895.9720937855228,
+        "first_s": 1.54,
+        "projected_sha256": "978e2870419ef376387de1463ec3107fb2adca492c0906e6710e379ca50ca2c0",
+        "pcm_sha256": "eab7bb45b19707ef7249e6471bcb3cd8b84ecb441fa9771080085027e5f90cde",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.24,
+              "final_s": 4.24,
+              "base_hz": 625,
+              "score": 0.07341036515304503,
+              "accepted": false,
+              "contrasts": [
+                0.07341036515304503,
+                0.08918040101745427,
+                0.09835502002678319,
+                0.07664969831577241
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.04,
+              "final_s": 4.04,
+              "base_hz": 975,
+              "score": 0.004930654533624746,
+              "accepted": false,
+              "contrasts": [
+                0.007637274500258629,
+                0.005547574739050231,
+                0.004951162298586166,
+                0.004930654533624746
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 2.86,
+              "final_s": 5.859999999999999,
+              "base_hz": 625,
+              "score": 0.05478568072706702,
+              "accepted": false,
+              "contrasts": [
+                0.14013555015016088,
+                0.05569574418523757,
+                0.09582885693905324,
+                0.05478568072706702
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "spacing",
+        "base_hz": 473.62589400702296,
+        "first_s": 1.6,
+        "projected_sha256": "1f6bae0f9a2c09fec15b5039c914c603bb3ec8e2384cc491eaedf5d8b8a4d143",
+        "pcm_sha256": "c1ab9ee509bdb9453bf08081c188b3aa2684413883cbb078d6b8c702097b3565",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.04,
+              "final_s": 3.04,
+              "base_hz": 250,
+              "score": 0.07369819792455279,
+              "accepted": false,
+              "contrasts": [
+                0.07369819792455279,
+                0.08349717110964594,
+                0.11702222828502401,
+                0.08490531125230022
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 2.34,
+              "final_s": 5.34,
+              "base_hz": 725,
+              "score": 0.006910652058205491,
+              "accepted": false,
+              "contrasts": [
+                0.014616942616430074,
+                0.006910652058205491,
+                0.014477903076119823,
+                0.01623763915705482
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 2.34,
+              "final_s": 5.34,
+              "base_hz": 250,
+              "score": 0.2612684620828212,
+              "accepted": false,
+              "contrasts": [
+                0.2612684620828212,
+                0.4889142209842966,
+                0.3416737015185475,
+                0.40556576745241957
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "frequency",
+        "base_hz": 768.0392685102458,
+        "first_s": 1.02,
+        "projected_sha256": "f3eceb2fe8940f6a87aa7305f8864e9b71456f7f9e027022b91f7dddabbd6c70",
+        "pcm_sha256": "80246cb4bd42908c54bc9e1da473f19c85dfa25fe32b8191ec97a4b2e9cda7ea",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.62,
+              "final_s": 4.62,
+              "base_hz": 850,
+              "score": 0.09658298796364262,
+              "accepted": false,
+              "contrasts": [
+                0.09914025304413147,
+                0.1606112239930635,
+                0.22185542064136854,
+                0.09658298796364262
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.0,
+              "final_s": 4.0,
+              "base_hz": 375,
+              "score": 0.08693543501753193,
+              "accepted": false,
+              "contrasts": [
+                0.08821070030451623,
+                0.11346781650575594,
+                0.08693543501753193,
+                0.09586390769977118
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 2.62,
+              "final_s": 5.62,
+              "base_hz": 450,
+              "score": 0.09947616183847927,
+              "accepted": false,
+              "contrasts": [
+                0.2564144600682155,
+                0.09947616183847927,
+                0.12362084476275684,
+                0.115714517986307
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "noise",
+        "base_hz": 318.91596072091335,
+        "first_s": 1.28,
+        "projected_sha256": "122392da70bb86ac013b58dade115bf67a347eef81237a6f2d6f4bc026d35c18",
+        "pcm_sha256": "22750a1251bcc2df0623da54528c3347b4c675e1f0c3457ad846938da8abbe51",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 2.72,
+              "final_s": 5.720000000000001,
+              "base_hz": 350,
+              "score": 0.06932196644710659,
+              "accepted": false,
+              "contrasts": [
+                0.24080927063799107,
+                0.06932196644710659,
+                0.08963043214853245,
+                0.07249393608842274
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 3.08,
+              "final_s": 6.08,
+              "base_hz": 750,
+              "score": 0.005264947591371482,
+              "accepted": false,
+              "contrasts": [
+                0.005579944953916404,
+                0.00887480014870734,
+                0.005264947591371482,
+                0.006650294385336591
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.76,
+              "final_s": 3.76,
+              "base_hz": 375,
+              "score": 0.0595781104882091,
+              "accepted": false,
+              "contrasts": [
+                0.07509326078944012,
+                0.10222184090378034,
+                0.0595781104882091,
+                0.09831994784977799
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "spacing",
+        "base_hz": 601.1897054105996,
+        "first_s": 1.6,
+        "projected_sha256": "77296ecd2a4fcd60a24cef493686736a2e3ccd648d97b5d9b3bef083ec886d0c",
+        "pcm_sha256": "2d95055489206f631dd3dd040c8cb2fea788e3d41ab267c2b84e3f0f86263079",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.38,
+              "final_s": 4.38,
+              "base_hz": 425,
+              "score": 0.09496509020511058,
+              "accepted": false,
+              "contrasts": [
+                0.09496509020511058,
+                0.10006347548856526,
+                0.11868212870621128,
+                0.10980640032572113
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.7,
+              "final_s": 4.7,
+              "base_hz": 825,
+              "score": 0.005258292912373497,
+              "accepted": false,
+              "contrasts": [
+                0.005258292912373497,
+                0.014439953872837386,
+                0.008120547952331324,
+                0.007009465974312377
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.6,
+              "final_s": 3.6,
+              "base_hz": 750,
+              "score": 0.07312619873061159,
+              "accepted": false,
+              "contrasts": [
+                0.1825883243708601,
+                0.08804403088147802,
+                0.07312619873061159,
+                0.0849634904345615
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "frequency",
+        "base_hz": 629.4132620257943,
+        "first_s": 0.96,
+        "projected_sha256": "8ec358f7565f82fa4b38b28963f738166b9edf48b462aa7e080a4fa258d4ff45",
+        "pcm_sha256": "988ef2e5626dd2678fa8083602aeb410b0af21bb2ccbd098b4103e55cfa6fa05",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.52,
+              "final_s": 3.52,
+              "base_hz": 700,
+              "score": 0.09376092305512183,
+              "accepted": false,
+              "contrasts": [
+                0.09376092305512183,
+                0.14338693025434868,
+                0.15207464798994366,
+                0.09992062400027565
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.0,
+              "final_s": 4.0,
+              "base_hz": 375,
+              "score": 0.040307797405143175,
+              "accepted": false,
+              "contrasts": [
+                0.0499913785815828,
+                0.04470358354174482,
+                0.06458126371832691,
+                0.040307797405143175
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.96,
+              "final_s": 4.96,
+              "base_hz": 275,
+              "score": 0.08252883361241911,
+              "accepted": false,
+              "contrasts": [
+                0.21230140940112,
+                0.5434261130305181,
+                0.351382636544595,
+                0.08252883361241911
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "noise",
+        "base_hz": 537.7286662076117,
+        "first_s": 0.6,
+        "projected_sha256": "ab792505327829ca1bee544e7ee8010ee58e0bba3112d26c086dacac15ec66e2",
+        "pcm_sha256": "e5e0928ce7b9509bd95700165baf0e6e8ffa120d1394044f9ac406bf80a04b06",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.7,
+              "final_s": 4.7,
+              "base_hz": 250,
+              "score": 0.07593710274936,
+              "accepted": false,
+              "contrasts": [
+                0.07593710274936,
+                0.14449956550707022,
+                0.09597882426334292,
+                0.07602773221485998
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.14,
+              "final_s": 3.14,
+              "base_hz": 800,
+              "score": 0.004969821422831134,
+              "accepted": false,
+              "contrasts": [
+                0.004969821422831134,
+                0.02965303796544361,
+                0.006165306973351604,
+                0.006008988406452968
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 0.88,
+              "final_s": 3.88,
+              "base_hz": 750,
+              "score": 0.0498222743362855,
+              "accepted": false,
+              "contrasts": [
+                0.10235273118864932,
+                0.09344326959690896,
+                0.05420029523683462,
+                0.0498222743362855
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "spacing",
+        "base_hz": 606.4176243833522,
+        "first_s": 0.58,
+        "projected_sha256": "d861a27bb872bcd59dda3faab0dca949d7cf308eab2e73b48a23c5e15c5b5beb",
+        "pcm_sha256": "066abc9927cb1c278725d8ee1d7bea3a1b5cfaebb1fc316077fb4c03922fb5ca",
+        "clear": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.14,
+              "final_s": 4.14,
+              "base_hz": 350,
+              "score": 0.07340558184727611,
+              "accepted": false,
+              "contrasts": [
+                0.09729648517054557,
+                0.1054035737837051,
+                0.07610440319625482,
+                0.07340558184727611
+              ]
+            }
+          ]
+        },
+        "field": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 1.4,
+              "final_s": 4.4,
+              "base_hz": 475,
+              "score": 0.009798680790722502,
+              "accepted": false,
+              "contrasts": [
+                0.009798680790722502,
+                0.010256738449620207,
+                0.16799399874285256,
+                0.03991201334388683
+              ]
+            }
+          ]
+        },
+        "music": {
+          "eligible_onsets": 159,
+          "events": [
+            {
+              "first_s": 2.62,
+              "final_s": 5.62,
+              "base_hz": 450,
+              "score": 0.08579818814572598,
+              "accepted": false,
+              "contrasts": [
+                0.08579818814572598,
+                0.13835960907295186,
+                0.0936264672425729,
+                0.1000231544268538
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "summary": {
+    "float": {
+      "clear": {
+        "correct": 16,
+        "false_positives": 0,
+        "median_time_error_s": 0.040000000000000036,
+        "median_frequency_error_hz": 4.576745685321271
+      },
+      "field": {
+        "correct": 1,
+        "false_positives": 0,
+        "median_time_error_s": 0.020000000000000018,
+        "median_frequency_error_hz": 54.282161018475904
+      },
+      "music": {
+        "correct": 0,
+        "false_positives": 1,
+        "median_time_error_s": 0.35,
+        "median_frequency_error_hz": 341.14350663777645
+      }
+    },
+    "fixed": {
+      "clear": {
+        "correct": 16,
+        "false_positives": 0,
+        "median_time_error_s": 0.040000000000000036,
+        "median_frequency_error_hz": 4.576745685321271
+      },
+      "field": {
+        "correct": 2,
+        "false_positives": 0,
+        "median_time_error_s": 0.010000000000000009,
+        "median_frequency_error_hz": 47.35867454100247
+      },
+      "music": {
+        "correct": 0,
+        "false_positives": 1,
+        "median_time_error_s": 0.25,
+        "median_frequency_error_hz": 367.91544320457325
+      }
+    }
+  },
+  "archives": {
+    "reiff": {
+      "expected_final_s": 145.05,
+      "projection_sha256": "439d0e088c61060fac9eb9cc5dbc2ec58125d8a54c5aa32f8944b445170fd495",
+      "clear": {
+        "eligible_onsets": 7509,
+        "events": [
+          {
+            "first_s": 142.14,
+            "final_s": 145.14,
+            "base_hz": 550,
+            "score": 0.7701998749925792,
+            "accepted": true,
+            "contrasts": [
+              0.7791992654259503,
+              0.7701998749925792,
+              0.79415146195023,
+              0.7936426021066495
+            ]
+          }
+        ]
+      },
+      "field": {
+        "eligible_onsets": 7509,
+        "events": [
+          {
+            "first_s": 142.16,
+            "final_s": 145.16,
+            "base_hz": 575,
+            "score": 0.029410063468851177,
+            "accepted": false,
+            "contrasts": [
+              0.03549658839052938,
+              0.03559410183255238,
+              0.0327131795663405,
+              0.029410063468851177
+            ]
+          }
+        ]
+      },
+      "music": {
+        "eligible_onsets": 7509,
+        "events": [
+          {
+            "first_s": 100.18,
+            "final_s": 103.18,
+            "base_hz": 400,
+            "score": 0.0911039209603132,
+            "accepted": false,
+            "contrasts": [
+              0.0911039209603132,
+              0.09752074221667045,
+              0.2169818983569485,
+              0.09537051291465133
+            ]
+          }
+        ]
+      }
+    },
+    "williams": {
+      "expected_final_s": 88.76,
+      "projection_sha256": "c6a2d1b584abe939d561fb8a9d5018330f7b765f6111e05bc0718c7c3805d661",
+      "clear": {
+        "eligible_onsets": 4659,
+        "events": [
+          {
+            "first_s": 85.78,
+            "final_s": 88.78,
+            "base_hz": 550,
+            "score": 0.7852938798511218,
+            "accepted": true,
+            "contrasts": [
+              0.8131617062245141,
+              0.8477617486575695,
+              0.7852938798511218,
+              0.8046624899663001
+            ]
+          }
+        ]
+      },
+      "field": {
+        "eligible_onsets": 4659,
+        "events": [
+          {
+            "first_s": 85.82,
+            "final_s": 88.82,
+            "base_hz": 475,
+            "score": 0.08322617617488674,
+            "accepted": false,
+            "contrasts": [
+              0.10489842608186847,
+              0.09302868827347766,
+              0.12538796899680166,
+              0.08322617617488674
+            ]
+          }
+        ]
+      },
+      "music": {
+        "eligible_onsets": 4659,
+        "events": [
+          {
+            "first_s": 85.76,
+            "final_s": 88.76,
+            "base_hz": 400,
+            "score": 0.1463821298903525,
+            "accepted": false,
+            "contrasts": [
+              0.15374267803019848,
+              0.27170855359196366,
+              0.3605725246843008,
+              0.1463821298903525
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
