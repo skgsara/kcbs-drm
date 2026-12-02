@@ -20,6 +20,8 @@ The MP3's 69.0625 ms demux start corresponds to its 1,105 encoder-skip samples a
 
 ## Reproduction
 
+Using newly available signed excitation samples, all four speech controls located the correct 20 ms origin after MP3 compression. The full November 19 IQ supplied signed pulse evidence on 9, 11 and 25 distinct words in the three prior timing sections. With comparable counts, known music subjected to 50% erasure gave only 26/64 correct locations in one trial. The independent music controls did not qualify this timing method for the November 19 reference. [Measured pulse synchrony and controls](pulse-timing/README.md)
+
 Fetch the full signed 8-bit IQ from the public release. The SHA-256 must be `0764eb4f22d318efdda8572efe78269796f6ae8bd6257b63738537c95617486f`. Use the same A1 music donors, stock EVS binaries and finite-input Dream build as the November 27 level study. FFmpeg supplies gapless decoding of the repository's historical MP3. Keep the receiver output to replay the separate timing test. [Original IQ](https://github.com/skgsara/kcbs-drm/releases/download/samples-2026-11-28/onair_drm_6.140MHz_0.912Msps_20261119-173139.cs8) · [Project setup](../../on-air-music-quality/README.md)
 
 ```sh

@@ -50,6 +50,22 @@ class EndpointBoundsTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 export_endpoint_bounds(proj,out)
 
+    def test_native_coordinates_survive_narrow_storage(self):
+        with tempfile.TemporaryDirectory() as directory:
+            projection = Path(directory) / 'direct.npz'
+            output = Path(directory) / 'bounds.npz'
+            words = np.zeros((2, 20, 33), np.uint8)
+            words[..., 0] = 0x50
+            mask = np.broadcast_to(np.arange(33) % 3 != 1, words.shape)
+            for invalid in ([13, 12], [-1, 0], [0, 3 * 0xffffffff + 3]):
+                np.savez(projection, ticks=invalid, direct_octets=words, direct_octet_mask=mask)
+                with self.assertRaises(ValueError):
+                    export_endpoint_bounds(projection, output)
+            np.savez(projection, ticks=np.array([12, 13], np.uint8), direct_octets=words, direct_octet_mask=mask)
+            self.assertEqual(export_endpoint_bounds(projection, output)['frames_with_bounds'], 39)
+            with np.load(output, allow_pickle=False) as saved:
+                self.assertEqual(list(saved['ticks'][18:21]), [12, 13, 13])
+
 
 if __name__=='__main__':
     unittest.main()

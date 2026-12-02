@@ -1,0 +1,922 @@
+{
+  "protocol_sha256": "3c0a877d268e5a5bb5a237661b719e4a5896cfde96ba691fbaf77dbafc00418c",
+  "freeze_manifest_sha256": "f3eb96c2f89e7ddcf437acb6f9408bcdb043e3baf4848818735096138e3561de",
+  "actual_waveform_sha256": "6dee5b7c844f02379a26b6847404a325337287741f1b465195c14374b25077b1",
+  "production_model_sha256": "70cabf1f23699d4621f3e130a11bf43220d8ae3e1dea3d29cec5ddf4e15c434e",
+  "reference_am_sha256": "c9215072c875deea703b21b0ea4a9072ccbb3ec09ab720e87a7fda404207049a",
+  "raw_am_cf32_sha256": "1ac44532df79af572e19fc87a6fb1a1b5b6410bedd13832d519ab7665d9c4ada",
+  "scorer_sha256": "f05ee31e4b3a743999398e293f28cedd0dbb6aba7a908eefedf7715636e546f6",
+  "waveform_scorer_sha256": "b275400682f42d773c079a1458ddc77db6d11440e0061a06a70206fb04126de5",
+  "fixed_offset_seconds": -5.26,
+  "fixed_additional_samples_12800": -326,
+  "summary": {
+    "candidate_intervals": 14,
+    "candidate_seconds": 252.8,
+    "pulse_eligible_seconds": 222.0,
+    "reference_and_pulse_eligible_intervals": 5,
+    "reference_and_pulse_eligible_seconds": 95.0,
+    "validated_intervals": 1,
+    "validated_seconds": 19.0,
+    "validated_ranges_drm_seconds": [
+      [
+        57.0,
+        76.0
+      ]
+    ],
+    "pooled_shuffles": 995,
+    "global_null_max": 0.01600584469269961,
+    "median_validated_window_estoi_fixed": 0.2510111001740175,
+    "median_validated_window_estoi_shifted": -0.01136838025031685
+  },
+  "windows": [
+    {
+      "grid_index": 0,
+      "slots": [
+        300,
+        950
+      ],
+      "seconds": [
+        6.0,
+        19.0
+      ],
+      "received_words": 650,
+      "quarter_pulse_counts": [
+        138,
+        116,
+        110,
+        131
+      ],
+      "pulse_eligible": true,
+      "earlier_exposure_seconds": {
+        "coarse_fit": [
+          12,
+          19.0
+        ],
+        "member_reported_window": [
+          6.0,
+          19.0
+        ]
+      },
+      "expected_am_seconds": [
+        0.7145312500000002,
+        13.71453125
+      ],
+      "am_quality_windows": 2,
+      "am_quality_passes": 1,
+      "am_quality_eligible": false,
+      "am_checks": [
+        {
+          "informative": true,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.07201835928058677,
+          "carrier_over_sideband_bin_db": 42.488913051777104,
+          "audio_rms_over_envelope_mean": 0.2566496405304336
+        },
+        {
+          "informative": false,
+          "wide_subbands": 2,
+          "strongest_23hz_fraction": 0.09705962173787493,
+          "carrier_over_sideband_bin_db": 45.56373835872289,
+          "audio_rms_over_envelope_mean": 0.24228152656359464
+        }
+      ],
+      "pulse": {
+        "fixed": 0.02931340830400586,
+        "local_shuffle_max": 0.014082232024520636,
+        "local_shuffle_q99": 0.012264921118039647,
+        "shuffles_at_least_fixed": 0,
+        "wrong_delay_max": 0.014694348443299532
+      },
+      "fixed_pulse_association": false
+    },
+    {
+      "grid_index": 1,
+      "slots": [
+        950,
+        1900
+      ],
+      "seconds": [
+        19.0,
+        38.0
+      ],
+      "received_words": 950,
+      "quarter_pulse_counts": [
+        126,
+        165,
+        148,
+        191
+      ],
+      "pulse_eligible": true,
+      "earlier_exposure_seconds": {
+        "coarse_fit": [
+          19.0,
+          38.0
+        ],
+        "member_reported_window": [
+          19.0,
+          38.0
+        ]
+      },
+      "expected_am_seconds": [
+        13.71453125,
+        32.71453125
+      ],
+      "am_quality_windows": 3,
+      "am_quality_passes": 0,
+      "am_quality_eligible": false,
+      "am_checks": [
+        {
+          "informative": false,
+          "wide_subbands": 2,
+          "strongest_23hz_fraction": 0.11772433930479927,
+          "carrier_over_sideband_bin_db": 44.501723775188786,
+          "audio_rms_over_envelope_mean": 0.23803013934561135
+        },
+        {
+          "informative": false,
+          "wide_subbands": 2,
+          "strongest_23hz_fraction": 0.10488162822647518,
+          "carrier_over_sideband_bin_db": 42.56007092381587,
+          "audio_rms_over_envelope_mean": 0.2798121208030798
+        },
+        {
+          "informative": false,
+          "wide_subbands": 2,
+          "strongest_23hz_fraction": 0.11158587306657365,
+          "carrier_over_sideband_bin_db": 43.5823644715984,
+          "audio_rms_over_envelope_mean": 0.26856175538183163
+        }
+      ],
+      "pulse": {
+        "fixed": 0.01496172754559666,
+        "local_shuffle_max": 0.011184507748112082,
+        "local_shuffle_q99": 0.010573260153178131,
+        "shuffles_at_least_fixed": 0,
+        "wrong_delay_max": 0.012994825141504407
+      },
+      "fixed_pulse_association": false
+    },
+    {
+      "grid_index": 2,
+      "slots": [
+        1900,
+        2850
+      ],
+      "seconds": [
+        38.0,
+        57.0
+      ],
+      "received_words": 950,
+      "quarter_pulse_counts": [
+        182,
+        198,
+        120,
+        181
+      ],
+      "pulse_eligible": true,
+      "earlier_exposure_seconds": {
+        "coarse_fit": [
+          38.0,
+          51
+        ],
+        "member_reported_window": [
+          38.0,
+          57.0
+        ]
+      },
+      "expected_am_seconds": [
+        32.71453125,
+        51.71453125
+      ],
+      "am_quality_windows": 3,
+      "am_quality_passes": 1,
+      "am_quality_eligible": false,
+      "am_checks": [
+        {
+          "informative": true,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.12554143615321017,
+          "carrier_over_sideband_bin_db": 41.46294212738909,
+          "audio_rms_over_envelope_mean": 0.27060302702403066
+        },
+        {
+          "informative": false,
+          "wide_subbands": 2,
+          "strongest_23hz_fraction": 0.08311507330499983,
+          "carrier_over_sideband_bin_db": 41.676720070998044,
+          "audio_rms_over_envelope_mean": 0.31475807997295224
+        },
+        {
+          "informative": false,
+          "wide_subbands": 2,
+          "strongest_23hz_fraction": 0.10270667175369948,
+          "carrier_over_sideband_bin_db": 43.0117668994228,
+          "audio_rms_over_envelope_mean": 0.2679841320061991
+        }
+      ],
+      "pulse": {
+        "fixed": 0.03630146291106939,
+        "local_shuffle_max": 0.011499540531076491,
+        "local_shuffle_q99": 0.010625188476406039,
+        "shuffles_at_least_fixed": 0,
+        "wrong_delay_max": 0.012802441604435444
+      },
+      "fixed_pulse_association": false
+    },
+    {
+      "grid_index": 3,
+      "slots": [
+        2850,
+        3800
+      ],
+      "seconds": [
+        57.0,
+        76.0
+      ],
+      "received_words": 950,
+      "quarter_pulse_counts": [
+        180,
+        179,
+        196,
+        167
+      ],
+      "pulse_eligible": true,
+      "earlier_exposure_seconds": {
+        "member_reported_window": [
+          57.0,
+          76.0
+        ]
+      },
+      "expected_am_seconds": [
+        51.71453125,
+        70.71453125
+      ],
+      "am_quality_windows": 3,
+      "am_quality_passes": 3,
+      "am_quality_eligible": true,
+      "am_checks": [
+        {
+          "informative": true,
+          "wide_subbands": 4,
+          "strongest_23hz_fraction": 0.082850054251076,
+          "carrier_over_sideband_bin_db": 42.29506186658015,
+          "audio_rms_over_envelope_mean": 0.2392231160731516
+        },
+        {
+          "informative": true,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.15185788012684046,
+          "carrier_over_sideband_bin_db": 41.629012287094284,
+          "audio_rms_over_envelope_mean": 0.2856698033821309
+        },
+        {
+          "informative": true,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.15235372737518765,
+          "carrier_over_sideband_bin_db": 42.99293982025652,
+          "audio_rms_over_envelope_mean": 0.27069082471613215
+        }
+      ],
+      "pulse": {
+        "fixed": 0.06634432822465897,
+        "local_shuffle_max": 0.011392426444217563,
+        "local_shuffle_q99": 0.010557864008005713,
+        "shuffles_at_least_fixed": 0,
+        "wrong_delay_max": 0.012977502774447203
+      },
+      "waveform": {
+        "fixed": 0.2510111001740175,
+        "shifted": -0.01136838025031685,
+        "frames": 950,
+        "seconds": 19.0
+      },
+      "fixed_pulse_association": true
+    },
+    {
+      "grid_index": 6,
+      "slots": [
+        5700,
+        6650
+      ],
+      "seconds": [
+        114.0,
+        133.0
+      ],
+      "received_words": 950,
+      "quarter_pulse_counts": [
+        96,
+        141,
+        197,
+        186
+      ],
+      "pulse_eligible": true,
+      "earlier_exposure_seconds": {
+        "member_reported_window": [
+          114.0,
+          126
+        ]
+      },
+      "expected_am_seconds": [
+        108.71453125,
+        127.71453125
+      ],
+      "am_quality_windows": 3,
+      "am_quality_passes": 3,
+      "am_quality_eligible": true,
+      "am_checks": [
+        {
+          "informative": true,
+          "wide_subbands": 4,
+          "strongest_23hz_fraction": 0.14001226371633543,
+          "carrier_over_sideband_bin_db": 45.4041656649002,
+          "audio_rms_over_envelope_mean": 0.23322269144134022
+        },
+        {
+          "informative": true,
+          "wide_subbands": 4,
+          "strongest_23hz_fraction": 0.1685355973233661,
+          "carrier_over_sideband_bin_db": 45.29104616772241,
+          "audio_rms_over_envelope_mean": 0.20881224986646324
+        },
+        {
+          "informative": true,
+          "wide_subbands": 4,
+          "strongest_23hz_fraction": 0.12754097410022633,
+          "carrier_over_sideband_bin_db": 46.09080237281427,
+          "audio_rms_over_envelope_mean": 0.21028040984379023
+        }
+      ],
+      "pulse": {
+        "fixed": 0.004528963007032871,
+        "local_shuffle_max": 0.012686531990766525,
+        "local_shuffle_q99": 0.010783189979847523,
+        "shuffles_at_least_fixed": 174,
+        "wrong_delay_max": 0.013691220083273947
+      },
+      "waveform": {
+        "fixed": 0.006493546688429029,
+        "shifted": 0.009340998299817648,
+        "frames": 950,
+        "seconds": 19.0
+      },
+      "fixed_pulse_association": false
+    },
+    {
+      "grid_index": 7,
+      "slots": [
+        6650,
+        7600
+      ],
+      "seconds": [
+        133.0,
+        152.0
+      ],
+      "received_words": 950,
+      "quarter_pulse_counts": [
+        130,
+        24,
+        122,
+        30
+      ],
+      "pulse_eligible": true,
+      "earlier_exposure_seconds": {
+        "coarse_later_1": [
+          138,
+          152.0
+        ]
+      },
+      "expected_am_seconds": [
+        127.71453125,
+        146.71453125000002
+      ],
+      "am_quality_windows": 3,
+      "am_quality_passes": 1,
+      "am_quality_eligible": false,
+      "am_checks": [
+        {
+          "informative": true,
+          "wide_subbands": 4,
+          "strongest_23hz_fraction": 0.14837273903218778,
+          "carrier_over_sideband_bin_db": 48.06505958497404,
+          "audio_rms_over_envelope_mean": 0.1552349549511446
+        },
+        {
+          "informative": false,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.38043624580509333,
+          "carrier_over_sideband_bin_db": 46.42582711061971,
+          "audio_rms_over_envelope_mean": 0.35186860779725754
+        },
+        {
+          "informative": false,
+          "wide_subbands": 4,
+          "strongest_23hz_fraction": 0.3777008717020706,
+          "carrier_over_sideband_bin_db": 43.234654721370916,
+          "audio_rms_over_envelope_mean": 0.26315618805270424
+        }
+      ],
+      "pulse": {
+        "fixed": 0.009677350521087646,
+        "local_shuffle_max": 0.02281354315346107,
+        "local_shuffle_q99": 0.020509212184697402,
+        "shuffles_at_least_fixed": 143,
+        "wrong_delay_max": 0.023299214080907404
+      },
+      "fixed_pulse_association": false
+    },
+    {
+      "grid_index": 8,
+      "slots": [
+        7600,
+        8550
+      ],
+      "seconds": [
+        152.0,
+        171.0
+      ],
+      "received_words": 950,
+      "quarter_pulse_counts": [
+        100,
+        39,
+        120,
+        74
+      ],
+      "pulse_eligible": true,
+      "earlier_exposure_seconds": {
+        "coarse_later_1": [
+          152.0,
+          171.0
+        ]
+      },
+      "expected_am_seconds": [
+        146.71453125000002,
+        165.71453125000002
+      ],
+      "am_quality_windows": 3,
+      "am_quality_passes": 3,
+      "am_quality_eligible": true,
+      "am_checks": [
+        {
+          "informative": true,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.1172489600525058,
+          "carrier_over_sideband_bin_db": 44.02786985801474,
+          "audio_rms_over_envelope_mean": 0.2360337642881323
+        },
+        {
+          "informative": true,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.1292962298850187,
+          "carrier_over_sideband_bin_db": 42.98910847276275,
+          "audio_rms_over_envelope_mean": 0.2465495366562551
+        },
+        {
+          "informative": true,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.23558261780737277,
+          "carrier_over_sideband_bin_db": 45.1083460779125,
+          "audio_rms_over_envelope_mean": 0.25860132505381167
+        }
+      ],
+      "pulse": {
+        "fixed": 0.009709976031444967,
+        "local_shuffle_max": 0.014557511080056429,
+        "local_shuffle_q99": 0.013450750273186715,
+        "shuffles_at_least_fixed": 70,
+        "wrong_delay_max": 0.019305916037410498
+      },
+      "waveform": {
+        "fixed": 0.01019496533885568,
+        "shifted": 0.012965140723267552,
+        "frames": 950,
+        "seconds": 19.0
+      },
+      "fixed_pulse_association": false
+    },
+    {
+      "grid_index": 9,
+      "slots": [
+        8550,
+        9500
+      ],
+      "seconds": [
+        171.0,
+        190.0
+      ],
+      "received_words": 950,
+      "quarter_pulse_counts": [
+        24,
+        186,
+        143,
+        109
+      ],
+      "pulse_eligible": true,
+      "earlier_exposure_seconds": {
+        "coarse_later_1": [
+          171.0,
+          190.0
+        ]
+      },
+      "expected_am_seconds": [
+        165.71453125000002,
+        184.71453125000002
+      ],
+      "am_quality_windows": 3,
+      "am_quality_passes": 3,
+      "am_quality_eligible": true,
+      "am_checks": [
+        {
+          "informative": true,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.14505267808335112,
+          "carrier_over_sideband_bin_db": 46.76597115212289,
+          "audio_rms_over_envelope_mean": 0.20222268217566602
+        },
+        {
+          "informative": true,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.16505592262509677,
+          "carrier_over_sideband_bin_db": 43.10849567664738,
+          "audio_rms_over_envelope_mean": 0.24557522898489953
+        },
+        {
+          "informative": true,
+          "wide_subbands": 4,
+          "strongest_23hz_fraction": 0.11518364322410544,
+          "carrier_over_sideband_bin_db": 41.424537291730424,
+          "audio_rms_over_envelope_mean": 0.306619694634557
+        }
+      ],
+      "pulse": {
+        "fixed": 0.008105528890155256,
+        "local_shuffle_max": 0.01600584469269961,
+        "local_shuffle_q99": 0.014499061764217917,
+        "shuffles_at_least_fixed": 128,
+        "wrong_delay_max": 0.021529291989281774
+      },
+      "waveform": {
+        "fixed": 0.03101993757790797,
+        "shifted": 0.001601802282962676,
+        "frames": 950,
+        "seconds": 19.0
+      },
+      "fixed_pulse_association": false
+    },
+    {
+      "grid_index": 10,
+      "slots": [
+        9500,
+        10450
+      ],
+      "seconds": [
+        190.0,
+        209.0
+      ],
+      "received_words": 950,
+      "quarter_pulse_counts": [
+        74,
+        88,
+        89,
+        85
+      ],
+      "pulse_eligible": true,
+      "earlier_exposure_seconds": {
+        "coarse_later_1": [
+          190.0,
+          201
+        ]
+      },
+      "expected_am_seconds": [
+        184.71453125000002,
+        203.71453125000002
+      ],
+      "am_quality_windows": 3,
+      "am_quality_passes": 3,
+      "am_quality_eligible": true,
+      "am_checks": [
+        {
+          "informative": true,
+          "wide_subbands": 4,
+          "strongest_23hz_fraction": 0.12754831574378214,
+          "carrier_over_sideband_bin_db": 40.39830519377983,
+          "audio_rms_over_envelope_mean": 0.4185548561085436
+        },
+        {
+          "informative": true,
+          "wide_subbands": 4,
+          "strongest_23hz_fraction": 0.10913565773679217,
+          "carrier_over_sideband_bin_db": 45.539790996376546,
+          "audio_rms_over_envelope_mean": 0.18200259386967568
+        },
+        {
+          "informative": true,
+          "wide_subbands": 4,
+          "strongest_23hz_fraction": 0.09859988665158041,
+          "carrier_over_sideband_bin_db": 44.94446157647922,
+          "audio_rms_over_envelope_mean": 0.17795993629291446
+        }
+      ],
+      "pulse": {
+        "fixed": 0.008823279582429677,
+        "local_shuffle_max": 0.01596926781348884,
+        "local_shuffle_q99": 0.014840665741357954,
+        "shuffles_at_least_fixed": 92,
+        "wrong_delay_max": 0.01708598737604916
+      },
+      "waveform": {
+        "fixed": -0.021844348585738884,
+        "shifted": 0.0005677270432943557,
+        "frames": 950,
+        "seconds": 19.0
+      },
+      "fixed_pulse_association": false
+    },
+    {
+      "grid_index": 11,
+      "slots": [
+        10450,
+        11400
+      ],
+      "seconds": [
+        209.0,
+        228.0
+      ],
+      "received_words": 950,
+      "quarter_pulse_counts": [
+        62,
+        34,
+        9,
+        147
+      ],
+      "pulse_eligible": false,
+      "earlier_exposure_seconds": {
+        "coarse_later_2": [
+          225,
+          228.0
+        ]
+      },
+      "expected_am_seconds": [
+        203.71453125000002,
+        222.71453125000002
+      ],
+      "am_quality_windows": 3,
+      "am_quality_passes": 3,
+      "am_quality_eligible": true,
+      "am_checks": [
+        {
+          "informative": true,
+          "wide_subbands": 4,
+          "strongest_23hz_fraction": 0.11325857935623466,
+          "carrier_over_sideband_bin_db": 43.37877749114185,
+          "audio_rms_over_envelope_mean": 0.2142928514949203
+        },
+        {
+          "informative": true,
+          "wide_subbands": 4,
+          "strongest_23hz_fraction": 0.11491918586280885,
+          "carrier_over_sideband_bin_db": 46.12001069061894,
+          "audio_rms_over_envelope_mean": 0.15805309569805664
+        },
+        {
+          "informative": true,
+          "wide_subbands": 4,
+          "strongest_23hz_fraction": 0.29789798890992636,
+          "carrier_over_sideband_bin_db": 46.62030522476178,
+          "audio_rms_over_envelope_mean": 0.212217110378466
+        }
+      ],
+      "fixed_pulse_association": false
+    },
+    {
+      "grid_index": 12,
+      "slots": [
+        11400,
+        12350
+      ],
+      "seconds": [
+        228.0,
+        247.0
+      ],
+      "received_words": 950,
+      "quarter_pulse_counts": [
+        184,
+        127,
+        164,
+        144
+      ],
+      "pulse_eligible": true,
+      "earlier_exposure_seconds": {
+        "coarse_later_2": [
+          228.0,
+          247.0
+        ]
+      },
+      "expected_am_seconds": [
+        222.71453125000002,
+        241.71453125000002
+      ],
+      "am_quality_windows": 3,
+      "am_quality_passes": 0,
+      "am_quality_eligible": false,
+      "am_checks": [
+        {
+          "informative": false,
+          "wide_subbands": 2,
+          "strongest_23hz_fraction": 0.22846154980656017,
+          "carrier_over_sideband_bin_db": 45.38649176223004,
+          "audio_rms_over_envelope_mean": 0.2721749726527784
+        },
+        {
+          "informative": false,
+          "wide_subbands": 2,
+          "strongest_23hz_fraction": 0.1465496662506952,
+          "carrier_over_sideband_bin_db": 46.519337303170936,
+          "audio_rms_over_envelope_mean": 0.24153145871518744
+        },
+        {
+          "informative": false,
+          "wide_subbands": 2,
+          "strongest_23hz_fraction": 0.14532455785395856,
+          "carrier_over_sideband_bin_db": 44.95061489257787,
+          "audio_rms_over_envelope_mean": 0.21351178948995284
+        }
+      ],
+      "pulse": {
+        "fixed": 0.0054808135610073805,
+        "local_shuffle_max": 0.01373809389770031,
+        "local_shuffle_q99": 0.011565672899596398,
+        "shuffles_at_least_fixed": 135,
+        "wrong_delay_max": 0.013761424808762968
+      },
+      "fixed_pulse_association": false
+    },
+    {
+      "grid_index": 13,
+      "slots": [
+        12350,
+        13300
+      ],
+      "seconds": [
+        247.0,
+        266.0
+      ],
+      "received_words": 950,
+      "quarter_pulse_counts": [
+        114,
+        120,
+        96,
+        144
+      ],
+      "pulse_eligible": true,
+      "earlier_exposure_seconds": {
+        "coarse_later_2": [
+          247.0,
+          266.0
+        ]
+      },
+      "expected_am_seconds": [
+        241.71453125000002,
+        260.71453125
+      ],
+      "am_quality_windows": 3,
+      "am_quality_passes": 0,
+      "am_quality_eligible": false,
+      "am_checks": [
+        {
+          "informative": false,
+          "wide_subbands": 2,
+          "strongest_23hz_fraction": 0.11847429680198994,
+          "carrier_over_sideband_bin_db": 44.16162070396602,
+          "audio_rms_over_envelope_mean": 0.24188668111186026
+        },
+        {
+          "informative": false,
+          "wide_subbands": 2,
+          "strongest_23hz_fraction": 0.1360428984382378,
+          "carrier_over_sideband_bin_db": 45.35450632535241,
+          "audio_rms_over_envelope_mean": 0.23550891784270406
+        },
+        {
+          "informative": false,
+          "wide_subbands": 2,
+          "strongest_23hz_fraction": 0.20478678311082166,
+          "carrier_over_sideband_bin_db": 45.84604936481688,
+          "audio_rms_over_envelope_mean": 0.21825369643504816
+        }
+      ],
+      "pulse": {
+        "fixed": 0.012056798441335559,
+        "local_shuffle_max": 0.012233788380399346,
+        "local_shuffle_q99": 0.011954344871919605,
+        "shuffles_at_least_fixed": 2,
+        "wrong_delay_max": 0.014906827360391617
+      },
+      "fixed_pulse_association": false
+    },
+    {
+      "grid_index": 14,
+      "slots": [
+        13300,
+        14250
+      ],
+      "seconds": [
+        266.0,
+        285.0
+      ],
+      "received_words": 950,
+      "quarter_pulse_counts": [
+        41,
+        120,
+        74,
+        133
+      ],
+      "pulse_eligible": true,
+      "earlier_exposure_seconds": {
+        "coarse_later_2": [
+          266.0,
+          285.0
+        ]
+      },
+      "expected_am_seconds": [
+        260.71453125,
+        279.71453125
+      ],
+      "am_quality_windows": 3,
+      "am_quality_passes": 1,
+      "am_quality_eligible": false,
+      "am_checks": [
+        {
+          "informative": true,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.13099143317802786,
+          "carrier_over_sideband_bin_db": 45.62200689271181,
+          "audio_rms_over_envelope_mean": 0.22195723811667964
+        },
+        {
+          "informative": false,
+          "wide_subbands": 2,
+          "strongest_23hz_fraction": 0.11834013094214525,
+          "carrier_over_sideband_bin_db": 44.978978677065584,
+          "audio_rms_over_envelope_mean": 0.22858224892121662
+        },
+        {
+          "informative": false,
+          "wide_subbands": 2,
+          "strongest_23hz_fraction": 0.101219450115454,
+          "carrier_over_sideband_bin_db": 43.17115518000782,
+          "audio_rms_over_envelope_mean": 0.25820322557890374
+        }
+      ],
+      "pulse": {
+        "fixed": 0.006924695044290274,
+        "local_shuffle_max": 0.014446942834183574,
+        "local_shuffle_q99": 0.013937179071363064,
+        "shuffles_at_least_fixed": 144,
+        "wrong_delay_max": 0.017894897144287825
+      },
+      "fixed_pulse_association": false
+    },
+    {
+      "grid_index": 15,
+      "slots": [
+        14250,
+        14840
+      ],
+      "seconds": [
+        285.0,
+        296.8
+      ],
+      "received_words": 590,
+      "quarter_pulse_counts": [
+        102,
+        53,
+        6,
+        21
+      ],
+      "pulse_eligible": false,
+      "earlier_exposure_seconds": {
+        "coarse_later_2": [
+          285.0,
+          287
+        ]
+      },
+      "expected_am_seconds": [
+        279.71453125,
+        291.51453125
+      ],
+      "am_quality_windows": 1,
+      "am_quality_passes": 1,
+      "am_quality_eligible": true,
+      "am_checks": [
+        {
+          "informative": true,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.10221198732232971,
+          "carrier_over_sideband_bin_db": 42.772889958705555,
+          "audio_rms_over_envelope_mean": 0.21451584920058497
+        }
+      ],
+      "fixed_pulse_association": false
+    }
+  ]
+}

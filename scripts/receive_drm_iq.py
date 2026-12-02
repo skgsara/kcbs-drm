@@ -236,7 +236,7 @@ def combine_profiles(iq, out, dream, primary, initial_stat, additional_profiles=
 
 
 def receive(source, out, dream, decoder, *, diversity=False, sample_rate=None, offset_hz=0.0,
-            additional_profiles=(), reacquire=False):
+            additional_profiles=(), reacquire=False, estimate_speech=False):
     source = source.resolve(strict=True)
     out = out.resolve()
     dream = offline_dream(dream)
@@ -327,6 +327,20 @@ def receive(source, out, dream, decoder, *, diversity=False, sample_rate=None, o
                 status = "clear_audio" if report["audio"]["supplied_words"] else "no_clear_groups"
         if report.get("diversity", {}).get("assembled_text", {}).get("records"):
             status = "received_text"
+        if estimate_speech:
+            combined = report.get("diversity", {})
+            projection = combined.get("direct_slots") or report.get("direct_slots")
+            if is_kcbs and projection:
+                folder = out / "estimated-speech"
+                subprocess.run([sys.executable, "-B", str(ROOT / "scripts/estimate_kcbs_speech.py"),
+                                str(out / projection["file"]), str(folder)], check=True)
+                estimates = json.loads((folder / "report.json").read_bytes())
+                report["estimated_speech"] = dict(status=estimates["status"], report_file="estimated-speech/report.json",
+                                                estimated_samples=estimates["estimated_samples"],
+                                                silence_samples=estimates["silence_samples"],
+                                                files=["estimated-speech/" + entry["file"] for entry in estimates["files"]])
+            else:
+                report["estimated_speech"] = dict(status="no_kcbs_projection", estimated_samples=0, files=[])
         report["status"] = status
     except Exception as error:
         report.update(status="failed", error=str(error))
@@ -350,10 +364,13 @@ def main():
                         help="combine CRC-checked A00002 transport from three native estimators of the same IQ")
     parser.add_argument("--reacquire", action="store_true",
                         help="add overlapping 64 s acquisition windows to the three whole-file diversity passes")
+    parser.add_argument("--estimate-speech", action="store_true",
+                        help="also render a speech-trained waveform estimate from received KCBS fields")
     args = parser.parse_args()
     try:
         report = receive(args.iq, args.out, args.dream, args.decoder, diversity=args.diversity,
-                         sample_rate=args.sample_rate, offset_hz=args.offset_hz, reacquire=args.reacquire)
+                         sample_rate=args.sample_rate, offset_hz=args.offset_hz, reacquire=args.reacquire,
+                         estimate_speech=args.estimate_speech)
     except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
         parser.exit(1, f"{parser.prog}: {error}\n")
     print(json.dumps(report, ensure_ascii=False, indent=2))

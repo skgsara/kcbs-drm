@@ -104,9 +104,12 @@ def export_endpoint_bounds(projection, output):
     with np.load(projection, allow_pickle=False) as source:
         ticks = source['ticks']
         words, mask = source['direct_octets'], source['direct_octet_mask']
-    if ticks.ndim!=1 or words.shape!=(len(ticks),20,33) or mask.shape!=words.shape:
+    if ticks.ndim != 1 or words.shape != (len(ticks), 20, 33) or mask.shape != words.shape:
         raise ValueError('expected twenty ordered slots per native tick')
-    coordinates = (20*ticks[:,None]+np.arange(20)).ravel()
+    if (ticks.dtype.kind not in 'iu' or np.any(ticks < 0) or np.any(ticks > 3 * 0xffffffff + 2)
+            or np.any(ticks[1:] <= ticks[:-1])):
+        raise ValueError('expected increasing native ticks in the counter and phase range')
+    coordinates = (20 * ticks.astype(np.int64)[:, None] + np.arange(20)).ravel()
     low,high,origin = endpoint_bounds(words.reshape(-1,33),mask.reshape(-1,33),coordinates)
     used = np.flatnonzero(origin)
     row,slot = np.divmod(used,20)
