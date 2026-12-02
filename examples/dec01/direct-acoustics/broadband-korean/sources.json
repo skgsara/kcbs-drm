@@ -1,0 +1,3144 @@
+{
+  "dataset": "Mozilla Common Voice 17.0, Korean",
+  "license": "CC0-1.0",
+  "publisher": "Mozilla Common Voice contributors",
+  "mirror": "fsicoli/common_voice_17_0",
+  "revision": "8262c16bf297c87a9cd88c51997c4758ed7a8ba2",
+  "protocol_sha256": "cd70de011ea13b16b50ffc69e4e89b478b4117b6ff05f1558cd8e5f3ea739892",
+  "script_sha256": "4754d213f41549ab034e3b2630041f507214e5ef9a17bccdba7a0ae168b688b1",
+  "upstream_sha256": {
+    "transcript/ko/clip_durations.tsv": "2cb0849cfb0d9eb71c552e74b360f7951a555d28d966dfcddccd2a0c9007a255",
+    "transcript/ko/train.tsv": "ec3b0fe401fc543f495635a054d7bf178c615382f16e1329caa8e2b8c9b6827e",
+    "transcript/ko/dev.tsv": "f98ad5eb9ef76ad06fc74d1c4c48df5daf2b9982a5aa3ebd62789d84e03cf7f5",
+    "audio/ko/train/ko_train_0.tar": "58b0a51a8aa5050ac0ab87f85f06df9a65c0a1926800ae65ca91156693f23e76",
+    "audio/ko/dev/ko_dev_0.tar": "0008b8000785b421f08f6e5328e1623b06a9ea2534df5596b1fefb8a915846b0"
+  },
+  "band_edges_hz": [
+    [
+      100,
+      4000
+    ],
+    [
+      4000,
+      8000
+    ],
+    [
+      8000,
+      15000
+    ]
+  ],
+  "speakers": {
+    "cv17-6854b1d091b2": [
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-6854b1d091b2/common_voice_ko_35850231.mp3",
+        "sha256": "57d0504e91af1df583115fc2c204bf9991b0afc25cebc6415975391083aa7426",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35850231.mp3",
+        "duration_metadata_ms": 7560,
+        "sample_rate": 32000,
+        "samples": 241920,
+        "channels": 1,
+        "seconds": 7.56,
+        "band_power": [
+          942080.2793393314,
+          30211.12796632628,
+          0.1586238242133176
+        ],
+        "mid_to_low_db": -14.939209723122051,
+        "high_to_low_db": -67.73719496818642
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-6854b1d091b2/common_voice_ko_35850233.mp3",
+        "sha256": "9ca0163e19f4e6545cc2c2e862fc7e7524eccc3510beae3406e1630520ed351c",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35850233.mp3",
+        "duration_metadata_ms": 4896,
+        "sample_rate": 32000,
+        "samples": 156672,
+        "channels": 1,
+        "seconds": 4.896,
+        "band_power": [
+          452692.2582735366,
+          8369.528047768235,
+          0.007119316033196014
+        ],
+        "mid_to_low_db": -17.331020983613396,
+        "high_to_low_db": -78.03364795353089
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-6854b1d091b2/common_voice_ko_35850365.mp3",
+        "sha256": "9f89e9630d5bbdcff5df751762fe653edcced4b442d45031a5661579030eb914",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35850365.mp3",
+        "duration_metadata_ms": 2808,
+        "sample_rate": 32000,
+        "samples": 89856,
+        "channels": 1,
+        "seconds": 2.808,
+        "band_power": [
+          300937.627854331,
+          13524.649403636697,
+          0.006992696874045589
+        ],
+        "mid_to_low_db": -13.473504775071316,
+        "high_to_low_db": -76.33831790870596
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-6854b1d091b2/common_voice_ko_35850368.mp3",
+        "sha256": "7276b1fe03faa39bd8bf196c7d7763c922702895293ae638731371e31b930ad6",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35850368.mp3",
+        "duration_metadata_ms": 8208,
+        "sample_rate": 32000,
+        "samples": 262656,
+        "channels": 1,
+        "seconds": 8.208,
+        "band_power": [
+          1131461.1789386268,
+          22729.84685778575,
+          0.09785116469909441
+        ],
+        "mid_to_low_db": -16.970431479833035,
+        "high_to_low_db": -70.63073658333018
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-6854b1d091b2/common_voice_ko_35850370.mp3",
+        "sha256": "353526cc2179302304a46fdbe80fce1dee9079c23f70ac299303ead33fb42961",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35850370.mp3",
+        "duration_metadata_ms": 5580,
+        "sample_rate": 32000,
+        "samples": 178560,
+        "channels": 1,
+        "seconds": 5.58,
+        "band_power": [
+          879297.6070061126,
+          21136.46092760223,
+          0.24687297073972125
+        ],
+        "mid_to_low_db": -16.191036201023728,
+        "high_to_low_db": -65.51662348087372
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-6854b1d091b2/common_voice_ko_35850371.mp3",
+        "sha256": "3a1a50466fa4a80b0a71b95c3f46f3741002a7d0ec6f1f8eee4ea67af9ea862e",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35850371.mp3",
+        "duration_metadata_ms": 7560,
+        "sample_rate": 32000,
+        "samples": 241920,
+        "channels": 1,
+        "seconds": 7.56,
+        "band_power": [
+          868972.6113697285,
+          16101.64888866185,
+          0.4171567346681786
+        ],
+        "mid_to_low_db": -17.32135736178304,
+        "high_to_low_db": -63.18706829075123
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-6854b1d091b2/common_voice_ko_35850372.mp3",
+        "sha256": "4647e0ed6a65527a2444f3b1c4608b23b8bbae00a94eb651d226371bdb1c0df6",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35850372.mp3",
+        "duration_metadata_ms": 5868,
+        "sample_rate": 32000,
+        "samples": 187776,
+        "channels": 1,
+        "seconds": 5.868,
+        "band_power": [
+          775133.6758671907,
+          42967.263628085326,
+          1.3234188602935248
+        ],
+        "mid_to_low_db": -12.56238908823028,
+        "high_to_low_db": -57.67679285761203
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-6854b1d091b2/common_voice_ko_35850420.mp3",
+        "sha256": "0458001557f411739057b5698da389465aeb3ced17367f926e5557dd9aaf221d",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35850420.mp3",
+        "duration_metadata_ms": 6660,
+        "sample_rate": 32000,
+        "samples": 213120,
+        "channels": 1,
+        "seconds": 6.66,
+        "band_power": [
+          684157.2392138935,
+          11464.85722902937,
+          0.05885389402469016
+        ],
+        "mid_to_low_db": -17.7578727581921,
+        "high_to_low_db": -70.65380723777959
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-6854b1d091b2/common_voice_ko_35850423.mp3",
+        "sha256": "3041de339d2600dec5657c638f88b328b11a2d981834f955043dee0218673f5b",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35850423.mp3",
+        "duration_metadata_ms": 6120,
+        "sample_rate": 32000,
+        "samples": 195840,
+        "channels": 1,
+        "seconds": 6.12,
+        "band_power": [
+          787448.3982339869,
+          29914.53846279779,
+          0.17536250939035555
+        ],
+        "mid_to_low_db": -14.203397972198841,
+        "high_to_low_db": -66.52285352440403
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-6854b1d091b2/common_voice_ko_35850425.mp3",
+        "sha256": "b46ba9629b52530fbc1fcf610e9eaa5c7b30ad0ca9b60b0af690d41fadc9243f",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35850425.mp3",
+        "duration_metadata_ms": 5328,
+        "sample_rate": 32000,
+        "samples": 170496,
+        "channels": 1,
+        "seconds": 5.328,
+        "band_power": [
+          577535.5673026146,
+          14387.1356342399,
+          0.2535647501832905
+        ],
+        "mid_to_low_db": -16.036043973233188,
+        "high_to_low_db": -63.574898561641774
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-6854b1d091b2/common_voice_ko_35850426.mp3",
+        "sha256": "70f854df9cd01e1e12ac84c38fb6ffe20b3f7a254e8924d1b745a9cdeedee9da",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35850426.mp3",
+        "duration_metadata_ms": 4968,
+        "sample_rate": 32000,
+        "samples": 158976,
+        "channels": 1,
+        "seconds": 4.968,
+        "band_power": [
+          681112.1408206295,
+          9763.446809315412,
+          0.5797900775563751
+        ],
+        "mid_to_low_db": -18.436154570554642,
+        "high_to_low_db": -60.69947843019095
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-6854b1d091b2/common_voice_ko_35850466.mp3",
+        "sha256": "f079ad66ec8988ccad182fdcbb16c6864ce5028fd89c2fe9a07005192f02e916",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35850466.mp3",
+        "duration_metadata_ms": 5400,
+        "sample_rate": 32000,
+        "samples": 172800,
+        "channels": 1,
+        "seconds": 5.4,
+        "band_power": [
+          499954.35720850824,
+          10508.086985326916,
+          0.009971738315033143
+        ],
+        "mid_to_low_db": -16.774066985083138,
+        "high_to_low_db": -77.0015948476384
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-6854b1d091b2/common_voice_ko_35850472.mp3",
+        "sha256": "b6577c9d9621dbef338c2c437ba8ded83ac4b92fbbade1321f1ae0dd862ea168",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35850472.mp3",
+        "duration_metadata_ms": 3996,
+        "sample_rate": 32000,
+        "samples": 127872,
+        "channels": 1,
+        "seconds": 3.996,
+        "band_power": [
+          485882.53334059607,
+          7845.3802057263165,
+          0.0049178308748273935
+        ],
+        "mid_to_low_db": -17.91917291814567,
+        "high_to_low_db": -79.94757698001125
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-6854b1d091b2/common_voice_ko_35850476.mp3",
+        "sha256": "f250d2abc636ee5e0fe4ac151a78305a6759d4ffba640ec17d41d84f7d178d7b",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35850476.mp3",
+        "duration_metadata_ms": 5868,
+        "sample_rate": 32000,
+        "samples": 187776,
+        "channels": 1,
+        "seconds": 5.868,
+        "band_power": [
+          708891.9620510578,
+          22466.155894459494,
+          0.2629507344371528
+        ],
+        "mid_to_low_db": -14.99051283860695,
+        "high_to_low_db": -64.30705663861592
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-6854b1d091b2/common_voice_ko_35850516.mp3",
+        "sha256": "383b58aa0228861382a6943200fabd8c8bc626a89959165c90797c96b5da9798",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35850516.mp3",
+        "duration_metadata_ms": 4248,
+        "sample_rate": 32000,
+        "samples": 135936,
+        "channels": 1,
+        "seconds": 4.248,
+        "band_power": [
+          261855.88125334028,
+          9726.490300458347,
+          0.14121156647567415
+        ],
+        "mid_to_low_db": -14.301061745151063,
+        "high_to_low_db": -62.681920618216004
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-6854b1d091b2/common_voice_ko_35850517.mp3",
+        "sha256": "c00cacfbe96b23f886a97a4505a55282fda1df8fb514f385c8844d9be07ead15",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35850517.mp3",
+        "duration_metadata_ms": 3888,
+        "sample_rate": 32000,
+        "samples": 124416,
+        "channels": 1,
+        "seconds": 3.888,
+        "band_power": [
+          374718.20447317476,
+          8937.112263681622,
+          0.014496863697016705
+        ],
+        "mid_to_low_db": -16.22507579034238,
+        "high_to_low_db": -74.12430736814225
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-6854b1d091b2/common_voice_ko_35850518.mp3",
+        "sha256": "cd246202dedffc712a6691dd96a40467634aa2c7868e67fb570da8b605c7cbb5",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35850518.mp3",
+        "duration_metadata_ms": 4176,
+        "sample_rate": 32000,
+        "samples": 133632,
+        "channels": 1,
+        "seconds": 4.176,
+        "band_power": [
+          518377.7485766002,
+          6103.360422875677,
+          0.00490566345603529
+        ],
+        "mid_to_low_db": -19.29077333936442,
+        "high_to_low_db": -80.23948600200029
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-6854b1d091b2/common_voice_ko_35850519.mp3",
+        "sha256": "d41037fd07addf892f61a6f1df7512ea9d4df4446b043eede43f082626bbf8ab",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35850519.mp3",
+        "duration_metadata_ms": 4176,
+        "sample_rate": 32000,
+        "samples": 133632,
+        "channels": 1,
+        "seconds": 4.176,
+        "band_power": [
+          469432.47431622626,
+          14524.692313630712,
+          0.011431810466389601
+        ],
+        "mid_to_low_db": -15.094661886418132,
+        "high_to_low_db": -76.13458114387525
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-6854b1d091b2/common_voice_ko_35850520.mp3",
+        "sha256": "0b7c4b00c724c5d1751ab3c72aacaf8ec3bc70d89e6c5c186cb048412bacf0ec",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35850520.mp3",
+        "duration_metadata_ms": 6120,
+        "sample_rate": 32000,
+        "samples": 195840,
+        "channels": 1,
+        "seconds": 6.12,
+        "band_power": [
+          707341.5810805897,
+          22213.963048700625,
+          0.08183174731579686
+        ],
+        "mid_to_low_db": -15.030031437223922,
+        "high_to_low_db": -69.36707364271376
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-6854b1d091b2/common_voice_ko_35850616.mp3",
+        "sha256": "91749a0e05c3e23ce143e258760888f28631689a916a09081a371bd1ce35e0db",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35850616.mp3",
+        "duration_metadata_ms": 4968,
+        "sample_rate": 32000,
+        "samples": 158976,
+        "channels": 1,
+        "seconds": 4.968,
+        "band_power": [
+          555873.0447855416,
+          10675.53614724259,
+          0.0037455703915169752
+        ],
+        "mid_to_low_db": -17.165859194815116,
+        "high_to_low_db": -81.71457651585396
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-6854b1d091b2/common_voice_ko_35850617.mp3",
+        "sha256": "f19a833c617b5d9ea5547a4a9c5f2300070538a9cf5f4a4a6a4c959eb2b095c4",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35850617.mp3",
+        "duration_metadata_ms": 4680,
+        "sample_rate": 32000,
+        "samples": 149760,
+        "channels": 1,
+        "seconds": 4.68,
+        "band_power": [
+          523263.64842516667,
+          15268.080345996661,
+          0.15210427306644309
+        ],
+        "mid_to_low_db": -15.349361282841091,
+        "high_to_low_db": -65.36579150114751
+      }
+    ],
+    "cv17-24ef192e7d42": [
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-24ef192e7d42/common_voice_ko_36545184.mp3",
+        "sha256": "4364fb7c8a95595300d598efc1ac4a353f6f9b652e314307fed648328b3c2db3",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36545184.mp3",
+        "duration_metadata_ms": 6012,
+        "sample_rate": 32000,
+        "samples": 192384,
+        "channels": 1,
+        "seconds": 6.012,
+        "band_power": [
+          68051.44298877812,
+          289.7453579026578,
+          135.5846243098565
+        ],
+        "mid_to_low_db": -23.708208518538626,
+        "high_to_low_db": -27.006268965150646
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-24ef192e7d42/common_voice_ko_36545185.mp3",
+        "sha256": "a4ae396afdcfd4fbf06e2c7d3254d4efc8ab6ce023de59375f362a9b5513cf42",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36545185.mp3",
+        "duration_metadata_ms": 7200,
+        "sample_rate": 32000,
+        "samples": 230400,
+        "channels": 1,
+        "seconds": 7.2,
+        "band_power": [
+          138765.10091727902,
+          777.2908595286508,
+          70.81664154469448
+        ],
+        "mid_to_low_db": -22.516966951591797,
+        "high_to_low_db": -32.921449292123704
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-24ef192e7d42/common_voice_ko_36545186.mp3",
+        "sha256": "3eb6871f5e312f17e90caab6b63ffce10db0a0e1a31ec6976b4b4c1f7c0f2fe2",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36545186.mp3",
+        "duration_metadata_ms": 3996,
+        "sample_rate": 32000,
+        "samples": 127872,
+        "channels": 1,
+        "seconds": 3.996,
+        "band_power": [
+          50193.63431485574,
+          275.64347524914956,
+          27.94272089699247
+        ],
+        "mid_to_low_db": -22.60300925538305,
+        "high_to_low_db": -32.54379949433029
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-24ef192e7d42/common_voice_ko_36545187.mp3",
+        "sha256": "764d22a6f94a6cc7794a91c28a4e21defcfc31ef6e151c06c4e6db4f5a63d8b5",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36545187.mp3",
+        "duration_metadata_ms": 7704,
+        "sample_rate": 32000,
+        "samples": 246528,
+        "channels": 1,
+        "seconds": 7.704,
+        "band_power": [
+          122396.16390693604,
+          615.5765951989601,
+          227.24992527959688
+        ],
+        "mid_to_low_db": -22.98485707345025,
+        "high_to_low_db": -27.31264057436947
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-24ef192e7d42/common_voice_ko_36545188.mp3",
+        "sha256": "6c624f4ff23b1d0d46c3d41c173d4153a2ce4e3892b4c168f709f371f2d3477e",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36545188.mp3",
+        "duration_metadata_ms": 4536,
+        "sample_rate": 32000,
+        "samples": 145152,
+        "channels": 1,
+        "seconds": 4.536,
+        "band_power": [
+          112325.32687159609,
+          1171.840234853324,
+          168.21154126809537
+        ],
+        "mid_to_low_db": -19.81609285758433,
+        "high_to_low_db": -28.246219009461278
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-24ef192e7d42/common_voice_ko_36545189.mp3",
+        "sha256": "02f032f611003668a583e2892526f2322cdf7a5df5485e960257b75a92b16445",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36545189.mp3",
+        "duration_metadata_ms": 7848,
+        "sample_rate": 32000,
+        "samples": 251136,
+        "channels": 1,
+        "seconds": 7.848,
+        "band_power": [
+          176747.67425498838,
+          919.6199504114597,
+          229.32863466626262
+        ],
+        "mid_to_low_db": -22.83745323449037,
+        "high_to_low_db": -28.86895422379219
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-24ef192e7d42/common_voice_ko_36545191.mp3",
+        "sha256": "f09f6e02b9f548cd9131e73048cf1ef1d340870f856a4c6c1be9a7bea07636df",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36545191.mp3",
+        "duration_metadata_ms": 3384,
+        "sample_rate": 32000,
+        "samples": 108288,
+        "channels": 1,
+        "seconds": 3.384,
+        "band_power": [
+          48185.11898165318,
+          148.17247835782183,
+          41.74125720539458
+        ],
+        "mid_to_low_db": -25.1214539068323,
+        "high_to_low_db": -30.62347410261017
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-24ef192e7d42/common_voice_ko_36545192.mp3",
+        "sha256": "dd1468a962562d3fb2b3b56624ce8340aaac61f5802aeab4212944ec0a1ccd40",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36545192.mp3",
+        "duration_metadata_ms": 6588,
+        "sample_rate": 32000,
+        "samples": 210816,
+        "channels": 1,
+        "seconds": 6.588,
+        "band_power": [
+          143210.70097232572,
+          439.193307176867,
+          119.71681133782303
+        ],
+        "mid_to_low_db": -25.13319757160953,
+        "high_to_low_db": -30.77820329612118
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-24ef192e7d42/common_voice_ko_36545196.mp3",
+        "sha256": "d3a931e6c5dd3a3d041a3b74becffbcc2d2e00550675350eaa4eb2525a9b259f",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36545196.mp3",
+        "duration_metadata_ms": 4320,
+        "sample_rate": 32000,
+        "samples": 138240,
+        "channels": 1,
+        "seconds": 4.32,
+        "band_power": [
+          64005.49740971764,
+          164.8946808118916,
+          25.498421532067614
+        ],
+        "mid_to_low_db": -25.89010630628302,
+        "high_to_low_db": -33.9970398051853
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-24ef192e7d42/common_voice_ko_36545197.mp3",
+        "sha256": "89fb59c54ebc71061c62a633fc16b8222c8cef26c59d24763464abcbe04e852f",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36545197.mp3",
+        "duration_metadata_ms": 8100,
+        "sample_rate": 32000,
+        "samples": 259200,
+        "channels": 1,
+        "seconds": 8.1,
+        "band_power": [
+          133260.68029516196,
+          477.4188728496441,
+          147.98416385530453
+        ],
+        "mid_to_low_db": -24.45802442900067,
+        "high_to_low_db": -29.54486783034661
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-24ef192e7d42/common_voice_ko_36545198.mp3",
+        "sha256": "d3805b1f2b18c098300145b0eb398210281437462b521ab0ed1827e8964ec6f7",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36545198.mp3",
+        "duration_metadata_ms": 5076,
+        "sample_rate": 32000,
+        "samples": 162432,
+        "channels": 1,
+        "seconds": 5.076,
+        "band_power": [
+          85887.81760206651,
+          299.6781656239622,
+          64.73026274160304
+        ],
+        "mid_to_low_db": -24.57276465860755,
+        "high_to_low_db": -31.22824197684237
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-24ef192e7d42/common_voice_ko_36545199.mp3",
+        "sha256": "246a253c8637e451f8e9e24f44ba2559d317b208ab15a527a6d4c94d9163d17e",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36545199.mp3",
+        "duration_metadata_ms": 3528,
+        "sample_rate": 32000,
+        "samples": 112896,
+        "channels": 1,
+        "seconds": 3.528,
+        "band_power": [
+          85212.10738519659,
+          190.6091939406592,
+          53.90357626549847
+        ],
+        "mid_to_low_db": -26.503574612110793,
+        "high_to_low_db": -31.98883726325483
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-24ef192e7d42/common_voice_ko_36545200.mp3",
+        "sha256": "022436c0d9c1553a41d7e23b3446f28ead98a266c7b3fa15c93ea1c4cdfe5a32",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36545200.mp3",
+        "duration_metadata_ms": 5976,
+        "sample_rate": 32000,
+        "samples": 191232,
+        "channels": 1,
+        "seconds": 5.976,
+        "band_power": [
+          83099.75412293276,
+          418.00598500595703,
+          49.13877844522153
+        ],
+        "mid_to_low_db": -22.98417238743521,
+        "high_to_low_db": -32.28175382758573
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-24ef192e7d42/common_voice_ko_36545201.mp3",
+        "sha256": "e96ab8eb68275dc270e18dbad95b279d52d248d869a74333a86f24dfddfac188",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36545201.mp3",
+        "duration_metadata_ms": 6012,
+        "sample_rate": 32000,
+        "samples": 192384,
+        "channels": 1,
+        "seconds": 6.012,
+        "band_power": [
+          98448.4038738114,
+          881.7633977606517,
+          97.95566157210571
+        ],
+        "mid_to_low_db": -20.478566122112678,
+        "high_to_low_db": -30.021791372914954
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-24ef192e7d42/common_voice_ko_36545209.mp3",
+        "sha256": "f362084e79af92540eec2d7a8ac2a6dac0b5f3e313b9fd26c62163763fe0a895",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36545209.mp3",
+        "duration_metadata_ms": 5724,
+        "sample_rate": 32000,
+        "samples": 183168,
+        "channels": 1,
+        "seconds": 5.724,
+        "band_power": [
+          93648.62211783718,
+          208.03350056294676,
+          54.6953647589472
+        ],
+        "mid_to_low_db": -26.53368114871581,
+        "high_to_low_db": -32.335508688914835
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-24ef192e7d42/common_voice_ko_36545211.mp3",
+        "sha256": "be0dd08762bcdd078acff95a43b82fa891aa4ddb1d9299eaad78814ae319eae0",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36545211.mp3",
+        "duration_metadata_ms": 6840,
+        "sample_rate": 32000,
+        "samples": 218880,
+        "channels": 1,
+        "seconds": 6.84,
+        "band_power": [
+          185490.7010195836,
+          549.5191752363462,
+          104.69909564038164
+        ],
+        "mid_to_low_db": -25.283392909941522,
+        "high_to_low_db": -32.48379212149476
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-24ef192e7d42/common_voice_ko_36545212.mp3",
+        "sha256": "868f1ff20eed293dfce96f65dceea385a5d806f8edb6c7b820dead635b02f14d",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36545212.mp3",
+        "duration_metadata_ms": 7524,
+        "sample_rate": 32000,
+        "samples": 240768,
+        "channels": 1,
+        "seconds": 7.524,
+        "band_power": [
+          148497.38573730746,
+          454.70446345255726,
+          152.61277312998922
+        ],
+        "mid_to_low_db": -25.139895907340698,
+        "high_to_low_db": -29.88127924067873
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-24ef192e7d42/common_voice_ko_36545213.mp3",
+        "sha256": "6811137a3350504204049da10ba20b6ef5b8f0ffc7341bfcd407fb77fb43928a",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36545213.mp3",
+        "duration_metadata_ms": 5364,
+        "sample_rate": 32000,
+        "samples": 171648,
+        "channels": 1,
+        "seconds": 5.364,
+        "band_power": [
+          57779.65281792905,
+          134.15324240567782,
+          47.21378753628615
+        ],
+        "mid_to_low_db": -26.341737541803994,
+        "high_to_low_db": -30.877060866021804
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-24ef192e7d42/common_voice_ko_36545219.mp3",
+        "sha256": "baa5f895f0b95595d8a7399cb15dd9f20bbf229c1eeb7d5f2983a0f3c79bc265",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36545219.mp3",
+        "duration_metadata_ms": 5652,
+        "sample_rate": 32000,
+        "samples": 180864,
+        "channels": 1,
+        "seconds": 5.652,
+        "band_power": [
+          80649.4570609364,
+          736.0105120143874,
+          72.22991606764649
+        ],
+        "mid_to_low_db": -20.397174308672767,
+        "high_to_low_db": -30.47884337823877
+      }
+    ],
+    "cv17-2992347d47f3": [
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-2992347d47f3/common_voice_ko_36549538.mp3",
+        "sha256": "465977b869c9b66dd9a6b9687bd5d3f0b58d2a0691639e1e8337d0555d05ddbd",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36549538.mp3",
+        "duration_metadata_ms": 6336,
+        "sample_rate": 32000,
+        "samples": 202752,
+        "channels": 1,
+        "seconds": 6.336,
+        "band_power": [
+          178826.65514322338,
+          638.4532998955406,
+          0.6091074177857928
+        ],
+        "mid_to_low_db": -24.47303117386033,
+        "high_to_low_db": -54.67738364953731
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-2992347d47f3/common_voice_ko_36549540.mp3",
+        "sha256": "68353f38339cb61fa8c3e897f02a5401931c35e5e2cc558b22849631fe2cbd1d",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36549540.mp3",
+        "duration_metadata_ms": 6156,
+        "sample_rate": 32000,
+        "samples": 196992,
+        "channels": 1,
+        "seconds": 6.156,
+        "band_power": [
+          170523.82483117093,
+          98.52216910812486,
+          0.2530496368740242
+        ],
+        "mid_to_low_db": -32.382511003693565,
+        "high_to_low_db": -58.28579346830062
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-2992347d47f3/common_voice_ko_36549541.mp3",
+        "sha256": "77446b0e49bf90eda8adcc650f1e858539d98e95b4fa8323523702e04d36e645",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36549541.mp3",
+        "duration_metadata_ms": 2448,
+        "sample_rate": 32000,
+        "samples": 78336,
+        "channels": 1,
+        "seconds": 2.448,
+        "band_power": [
+          59593.97915255389,
+          72.34991340199502,
+          0.21778604552092523
+        ],
+        "mid_to_low_db": -29.157643690575284,
+        "high_to_low_db": -54.371723354765365
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-2992347d47f3/common_voice_ko_36549542.mp3",
+        "sha256": "968c10be594c94852e8e13fff698ebfe10c2282f3f133e2c5056fa0261526d30",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36549542.mp3",
+        "duration_metadata_ms": 4500,
+        "sample_rate": 32000,
+        "samples": 144000,
+        "channels": 1,
+        "seconds": 4.5,
+        "band_power": [
+          140706.74330220697,
+          843.9225144131126,
+          0.6118547776966071
+        ],
+        "mid_to_low_db": -22.220123380098507,
+        "high_to_low_db": -53.61666555690459
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-2992347d47f3/common_voice_ko_36549549.mp3",
+        "sha256": "d68c1912d59e2579bbaa14ea2b0ff2186fa5f45f53bffb1862c587de00c1fd88",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36549549.mp3",
+        "duration_metadata_ms": 2988,
+        "sample_rate": 32000,
+        "samples": 95616,
+        "channels": 1,
+        "seconds": 2.988,
+        "band_power": [
+          97559.97676484066,
+          209.0680990699595,
+          0.34188174252105696
+        ],
+        "mid_to_low_db": -26.68983917728997,
+        "high_to_low_db": -54.55395779380939
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-2992347d47f3/common_voice_ko_36549551.mp3",
+        "sha256": "9bd67dd3f177dadd99155be54c04adb1d3de83b51e878d99b5ee45242bfabfbc",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36549551.mp3",
+        "duration_metadata_ms": 4680,
+        "sample_rate": 32000,
+        "samples": 149760,
+        "channels": 1,
+        "seconds": 4.68,
+        "band_power": [
+          249418.24718464568,
+          1174.3210951923309,
+          0.46971335831647665
+        ],
+        "mid_to_low_db": -23.27141360343933,
+        "high_to_low_db": -57.2509531145877
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-2992347d47f3/common_voice_ko_36549552.mp3",
+        "sha256": "bee032db563759a49eea95416732a80a5e6d48905b589c634b0860b7013303e6",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36549552.mp3",
+        "duration_metadata_ms": 6048,
+        "sample_rate": 32000,
+        "samples": 193536,
+        "channels": 1,
+        "seconds": 6.048,
+        "band_power": [
+          146497.4048924027,
+          3521.928622265518,
+          1.031127652234987
+        ],
+        "mid_to_low_db": -16.190493814886977,
+        "high_to_low_db": -51.52517497817637
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-2992347d47f3/common_voice_ko_36549580.mp3",
+        "sha256": "db2026c5664f5c3b3967b3741ef353e8b093c1f65577d6137dd8ec6dfccb2fa2",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36549580.mp3",
+        "duration_metadata_ms": 6120,
+        "sample_rate": 32000,
+        "samples": 195840,
+        "channels": 1,
+        "seconds": 6.12,
+        "band_power": [
+          313736.24603612366,
+          1361.7381048808948,
+          0.7122776880408663
+        ],
+        "mid_to_low_db": -23.624711054670303,
+        "high_to_low_db": -56.43915355391052
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-2992347d47f3/common_voice_ko_36549583.mp3",
+        "sha256": "daaf1557246fb2f499603db319dd7a10a1e1c26f865746b3d870be30c59774c9",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36549583.mp3",
+        "duration_metadata_ms": 3960,
+        "sample_rate": 32000,
+        "samples": 126720,
+        "channels": 1,
+        "seconds": 3.96,
+        "band_power": [
+          57938.24344973447,
+          228.32254747136807,
+          0.14811588558210947
+        ],
+        "mid_to_low_db": -24.044165229205937,
+        "high_to_low_db": -55.92363684735535
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-2992347d47f3/common_voice_ko_36549592.mp3",
+        "sha256": "3d025c076baef2ad4ce9524b3a053f3cc537347de9c6a8c0e135aa1b946d129a",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36549592.mp3",
+        "duration_metadata_ms": 8028,
+        "sample_rate": 32000,
+        "samples": 256896,
+        "channels": 1,
+        "seconds": 8.028,
+        "band_power": [
+          544082.9867865775,
+          2125.2403234919757,
+          0.5387674009585351
+        ],
+        "mid_to_low_db": -24.082570984863363,
+        "high_to_low_db": -60.04263835821785
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-2992347d47f3/common_voice_ko_36549594.mp3",
+        "sha256": "2950ff311e906f6c5600a774e78738f8b32cb1b2be5c19fbc4910d3b778ff02d",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36549594.mp3",
+        "duration_metadata_ms": 3888,
+        "sample_rate": 32000,
+        "samples": 124416,
+        "channels": 1,
+        "seconds": 3.888,
+        "band_power": [
+          154816.2038462278,
+          593.0899313759435,
+          0.13026942203924616
+        ],
+        "mid_to_low_db": -24.166958629093365,
+        "high_to_low_db": -60.74973927847327
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-2992347d47f3/common_voice_ko_36549597.mp3",
+        "sha256": "8058cd8a2c347d28463c2707845013de8e502c2c0379c6519a41cb54980290de",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36549597.mp3",
+        "duration_metadata_ms": 3816,
+        "sample_rate": 32000,
+        "samples": 122112,
+        "channels": 1,
+        "seconds": 3.816,
+        "band_power": [
+          90926.5844770496,
+          651.0670593358557,
+          0.7086608604658672
+        ],
+        "mid_to_low_db": -21.45065154939818,
+        "high_to_low_db": -51.082524305421714
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-2992347d47f3/common_voice_ko_36549602.mp3",
+        "sha256": "7d18d851e80b9ccc4bbc4664641a9596e98e81855ac1fa105faebfbd18422d63",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36549602.mp3",
+        "duration_metadata_ms": 2340,
+        "sample_rate": 32000,
+        "samples": 74880,
+        "channels": 1,
+        "seconds": 2.34,
+        "band_power": [
+          57096.32197916131,
+          48.047080505819515,
+          0.02076781050112161
+        ],
+        "mid_to_low_db": -30.749411291558015,
+        "high_to_low_db": -64.3921742048546
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-2992347d47f3/common_voice_ko_36549604.mp3",
+        "sha256": "a04d2dc4fdb359430e65f336a58dd0f91ecdee9b06d99e3a448b80ac76a59001",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36549604.mp3",
+        "duration_metadata_ms": 4536,
+        "sample_rate": 32000,
+        "samples": 145152,
+        "channels": 1,
+        "seconds": 4.536,
+        "band_power": [
+          79069.5252686392,
+          593.1937404339558,
+          0.7489479350515627
+        ],
+        "mid_to_low_db": -21.248125717434256,
+        "high_to_low_db": -50.23557503607464
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-2992347d47f3/common_voice_ko_36549606.mp3",
+        "sha256": "0efb712c8bd50d98df335899cfc83445329d8f295d6f4cd4a34a67bae0f439b0",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36549606.mp3",
+        "duration_metadata_ms": 3420,
+        "sample_rate": 32000,
+        "samples": 109440,
+        "channels": 1,
+        "seconds": 3.42,
+        "band_power": [
+          133401.36727266217,
+          486.6307474442391,
+          0.6975263810195692
+        ],
+        "mid_to_low_db": -24.379607347509676,
+        "high_to_low_db": -52.81599643194781
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-2992347d47f3/common_voice_ko_36549607.mp3",
+        "sha256": "56937dfced5a2373713de64cab4c524709f1997278cbfab9585ba12e3b5dc4cc",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36549607.mp3",
+        "duration_metadata_ms": 5616,
+        "sample_rate": 32000,
+        "samples": 179712,
+        "channels": 1,
+        "seconds": 5.616,
+        "band_power": [
+          182742.15513113412,
+          415.7377369297176,
+          0.3966937746192658
+        ],
+        "mid_to_low_db": -26.430192947270154,
+        "high_to_low_db": -56.63383357293691
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-2992347d47f3/common_voice_ko_36549611.mp3",
+        "sha256": "c0c3ff59a7716b08a85fc924511e463ceb4f47d5ea8b006e3c2827929f6863b7",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36549611.mp3",
+        "duration_metadata_ms": 3888,
+        "sample_rate": 32000,
+        "samples": 124416,
+        "channels": 1,
+        "seconds": 3.888,
+        "band_power": [
+          246917.73217553657,
+          125.91972203200507,
+          0.05181396634349168
+        ],
+        "mid_to_low_db": -32.92458523210419,
+        "high_to_low_db": -66.78105440849475
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-2992347d47f3/common_voice_ko_36549612.mp3",
+        "sha256": "b75bf03e69f5e007941d840c992e8e0b38070304639e3465f5adb9fc729f88e0",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36549612.mp3",
+        "duration_metadata_ms": 3888,
+        "sample_rate": 32000,
+        "samples": 124416,
+        "channels": 1,
+        "seconds": 3.888,
+        "band_power": [
+          126603.8330575591,
+          669.348111032413,
+          0.3676040983739553
+        ],
+        "mid_to_low_db": -22.76794812476411,
+        "high_to_low_db": -55.3706650994171
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-2992347d47f3/common_voice_ko_36549617.mp3",
+        "sha256": "205aa68c05ab34d62a9e0863dbc5620a9941bfd283800e48e3599a8469f6d228",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36549617.mp3",
+        "duration_metadata_ms": 5220,
+        "sample_rate": 32000,
+        "samples": 167040,
+        "channels": 1,
+        "seconds": 5.22,
+        "band_power": [
+          180829.8267427487,
+          1051.3965764081418,
+          1.6423726925573048
+        ],
+        "mid_to_low_db": -22.355035076706283,
+        "high_to_low_db": -50.41798350707079
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-2992347d47f3/common_voice_ko_36549618.mp3",
+        "sha256": "07cacd54eb32acf69c45621eb0eac78ab23e9b32aa69b8f8726bb8830b4a98cc",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36549618.mp3",
+        "duration_metadata_ms": 3960,
+        "sample_rate": 32000,
+        "samples": 126720,
+        "channels": 1,
+        "seconds": 3.96,
+        "band_power": [
+          199840.83058308865,
+          86.17965122356927,
+          0.05386804648240123
+        ],
+        "mid_to_low_db": -33.652794939296605,
+        "high_to_low_db": -65.69352999859157
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-2992347d47f3/common_voice_ko_36549620.mp3",
+        "sha256": "9ce1d324b489c9fb60f459cc0a0bb1a87f092a4c02dbc79c8c0ea3f6cb8baa5d",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36549620.mp3",
+        "duration_metadata_ms": 5868,
+        "sample_rate": 32000,
+        "samples": 187776,
+        "channels": 1,
+        "seconds": 5.868,
+        "band_power": [
+          250454.59822332225,
+          130.70383014895407,
+          0.22903739695477696
+        ],
+        "mid_to_low_db": -32.8244069518643,
+        "high_to_low_db": -60.388226103139104
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-2992347d47f3/common_voice_ko_36549622.mp3",
+        "sha256": "250dd4b42417e460d5885b021764f4abae98b1f7124adebdd6a809370d32b346",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36549622.mp3",
+        "duration_metadata_ms": 6300,
+        "sample_rate": 32000,
+        "samples": 201600,
+        "channels": 1,
+        "seconds": 6.3,
+        "band_power": [
+          176023.4080536426,
+          1403.499823046433,
+          1.5824944784547943
+        ],
+        "mid_to_low_db": -20.983580630572988,
+        "high_to_low_db": -50.46228221894144
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-2992347d47f3/common_voice_ko_36549624.mp3",
+        "sha256": "697989be558f48b3f592b835bbe3dbe6115c827317c808b298fc9c1cff78c31f",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36549624.mp3",
+        "duration_metadata_ms": 3708,
+        "sample_rate": 32000,
+        "samples": 118656,
+        "channels": 1,
+        "seconds": 3.708,
+        "band_power": [
+          134708.4667690858,
+          893.7913520013487,
+          0.4355397979537812
+        ],
+        "mid_to_low_db": -21.781587448215724,
+        "high_to_low_db": -54.90367047772998
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-2992347d47f3/common_voice_ko_36549626.mp3",
+        "sha256": "f712ebde09b1d9f67885870182d137360201679ac265f4844b68b867a6f6ba8f",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36549626.mp3",
+        "duration_metadata_ms": 6516,
+        "sample_rate": 32000,
+        "samples": 208512,
+        "channels": 1,
+        "seconds": 6.516,
+        "band_power": [
+          182723.5404973981,
+          1132.745000144792,
+          0.861378018741787
+        ],
+        "mid_to_low_db": -22.076623477359263,
+        "high_to_low_db": -53.26600716714816
+      }
+    ],
+    "cv17-5d9f33dc307d": [
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-5d9f33dc307d/common_voice_ko_35845802.mp3",
+        "sha256": "fcdf643196f6f30d2fed696eac684dab84053fe36776b1d41bd662917f5129ac",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35845802.mp3",
+        "duration_metadata_ms": 4500,
+        "sample_rate": 32000,
+        "samples": 144000,
+        "channels": 1,
+        "seconds": 4.5,
+        "band_power": [
+          59555.99826363456,
+          399.78791652164347,
+          729.511671374559
+        ],
+        "mid_to_low_db": -21.730958450322305,
+        "high_to_low_db": -19.118932640697647
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-5d9f33dc307d/common_voice_ko_35845804.mp3",
+        "sha256": "43496768679126d793cdaa556685c7ec87f20d670791d6fa3ccb343836df618b",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35845804.mp3",
+        "duration_metadata_ms": 4176,
+        "sample_rate": 32000,
+        "samples": 133632,
+        "channels": 1,
+        "seconds": 4.176,
+        "band_power": [
+          74972.91584406847,
+          567.6362080998354,
+          1800.2419268962235
+        ],
+        "mid_to_low_db": -21.20834311508387,
+        "high_to_low_db": -16.19573529717374
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-5d9f33dc307d/common_voice_ko_35845806.mp3",
+        "sha256": "717efdc297e37fb51210b781ec483fb8c2344e902e8cfeba0bf5f6f70fb1b1a9",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35845806.mp3",
+        "duration_metadata_ms": 5148,
+        "sample_rate": 32000,
+        "samples": 164736,
+        "channels": 1,
+        "seconds": 5.148,
+        "band_power": [
+          169547.70168242388,
+          524.4799847017839,
+          1034.4355545115495
+        ],
+        "mid_to_low_db": -25.095629878172975,
+        "high_to_low_db": -22.145884678061428
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-5d9f33dc307d/common_voice_ko_35845836.mp3",
+        "sha256": "bdc7eaabf4362be2101365dd2296ed421ae221ab536df3fc21aa7c51bdf419ce",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35845836.mp3",
+        "duration_metadata_ms": 4500,
+        "sample_rate": 32000,
+        "samples": 144000,
+        "channels": 1,
+        "seconds": 4.5,
+        "band_power": [
+          221521.41570058133,
+          1893.9705296949362,
+          6234.246622130991
+        ],
+        "mid_to_low_db": -20.680425011691945,
+        "high_to_low_db": -15.506317395931855
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-5d9f33dc307d/common_voice_ko_35845838.mp3",
+        "sha256": "17eec68f0bf2a4a5cafe2a93dc2221aee31c98a96534accc230092137d6c2c91",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35845838.mp3",
+        "duration_metadata_ms": 3780,
+        "sample_rate": 32000,
+        "samples": 120960,
+        "channels": 1,
+        "seconds": 3.78,
+        "band_power": [
+          106049.34384154611,
+          669.5951740354485,
+          2915.558981528603
+        ],
+        "mid_to_low_db": -21.996956708417763,
+        "high_to_low_db": -15.607861541642116
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-5d9f33dc307d/common_voice_ko_35845839.mp3",
+        "sha256": "9d5085ca6a0624c881780db4cfed8fcb568772073c5b8e6efd29526fae6f97cb",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35845839.mp3",
+        "duration_metadata_ms": 4680,
+        "sample_rate": 32000,
+        "samples": 149760,
+        "channels": 1,
+        "seconds": 4.68,
+        "band_power": [
+          162368.27583391327,
+          1748.9552723402685,
+          3350.30094763424
+        ],
+        "mid_to_low_db": -19.67722475988887,
+        "high_to_low_db": -16.854173588138043
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-5d9f33dc307d/common_voice_ko_35845871.mp3",
+        "sha256": "f7a571740d64f0a0f7587f0bdb78db9e94bf88abfcff80ca5d1f16ae53d9c641",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35845871.mp3",
+        "duration_metadata_ms": 4176,
+        "sample_rate": 32000,
+        "samples": 133632,
+        "channels": 1,
+        "seconds": 4.176,
+        "band_power": [
+          180889.38290900268,
+          1126.7344270434692,
+          3025.839560541879
+        ],
+        "mid_to_low_db": -22.05591512938923,
+        "high_to_low_db": -17.765671805519773
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-5d9f33dc307d/common_voice_ko_35845873.mp3",
+        "sha256": "6935e404201107d2cd581b9f8d5b3ef6debb2c904e6e712f42c8d283b3c703d2",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35845873.mp3",
+        "duration_metadata_ms": 4176,
+        "sample_rate": 32000,
+        "samples": 133632,
+        "channels": 1,
+        "seconds": 4.176,
+        "band_power": [
+          155049.79118663268,
+          1198.9356387901137,
+          4849.444486752373
+        ],
+        "mid_to_low_db": -21.116753157400353,
+        "high_to_low_db": -15.047791935090729
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-5d9f33dc307d/common_voice_ko_35845874.mp3",
+        "sha256": "32ef8874a7fb4f1a7959e083464a105e56a2a553b8c495e3f0c2f6fc19e07d54",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35845874.mp3",
+        "duration_metadata_ms": 4680,
+        "sample_rate": 32000,
+        "samples": 149760,
+        "channels": 1,
+        "seconds": 4.68,
+        "band_power": [
+          189057.52635912638,
+          1343.1277067123156,
+          5097.3059665611145
+        ],
+        "mid_to_low_db": -21.484766632177788,
+        "high_to_low_db": -15.692532682947473
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-5d9f33dc307d/common_voice_ko_35845876.mp3",
+        "sha256": "e9294ba93aaeb31834a880dc3f83e90c20a01e84c262ad6cfa0903db7188adf7",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35845876.mp3",
+        "duration_metadata_ms": 5076,
+        "sample_rate": 32000,
+        "samples": 162432,
+        "channels": 1,
+        "seconds": 5.076,
+        "band_power": [
+          184006.25478369085,
+          815.4242786740259,
+          2974.768975228791
+        ],
+        "mid_to_low_db": -23.53448947784279,
+        "high_to_low_db": -17.913793424504448
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-5d9f33dc307d/common_voice_ko_35845931.mp3",
+        "sha256": "4caf7b1e0d2b565622ec4bab10360a7302dc7f56e3387978508138df01bb82fc",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35845931.mp3",
+        "duration_metadata_ms": 2880,
+        "sample_rate": 32000,
+        "samples": 92160,
+        "channels": 1,
+        "seconds": 2.88,
+        "band_power": [
+          154741.91691868007,
+          907.7149373755008,
+          2346.095977330414
+        ],
+        "mid_to_low_db": -22.31658490264014,
+        "high_to_low_db": -18.192621976664057
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-5d9f33dc307d/common_voice_ko_35845932.mp3",
+        "sha256": "6bcfd320500dcdbb038642096a5e6ca33f08402e2a0cc4e4ea5a10466dca8021",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35845932.mp3",
+        "duration_metadata_ms": 2700,
+        "sample_rate": 32000,
+        "samples": 86400,
+        "channels": 1,
+        "seconds": 2.7,
+        "band_power": [
+          185482.75575016605,
+          794.850508997165,
+          852.5946865954794
+        ],
+        "mid_to_low_db": -23.680180829831944,
+        "high_to_low_db": -23.375609178829695
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-5d9f33dc307d/common_voice_ko_35845933.mp3",
+        "sha256": "2f637f26b9b5df0b426b502b861d8dd152d51f782c0a72e55e1ad4df4adf1349",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35845933.mp3",
+        "duration_metadata_ms": 6516,
+        "sample_rate": 32000,
+        "samples": 208512,
+        "channels": 1,
+        "seconds": 6.516,
+        "band_power": [
+          401572.19324384315,
+          4506.758358145096,
+          11480.864442284934
+        ],
+        "mid_to_low_db": -19.498993597363977,
+        "high_to_low_db": -15.43789043435675
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-5d9f33dc307d/common_voice_ko_35845934.mp3",
+        "sha256": "0d6159470da961fc9c12274eab9099bd8f1ef19fa0d0a16a2bed82a16c907077",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35845934.mp3",
+        "duration_metadata_ms": 2988,
+        "sample_rate": 32000,
+        "samples": 95616,
+        "channels": 1,
+        "seconds": 2.988,
+        "band_power": [
+          137176.46652883507,
+          703.7010994458867,
+          1176.275890295197
+        ],
+        "mid_to_low_db": -22.89891382297515,
+        "high_to_low_db": -20.66770416323875
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-5d9f33dc307d/common_voice_ko_35845987.mp3",
+        "sha256": "8d692c6ee2724ebdade7912439cf446aa006bb52ebe400225ed3414a096c9290",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35845987.mp3",
+        "duration_metadata_ms": 3456,
+        "sample_rate": 32000,
+        "samples": 110592,
+        "channels": 1,
+        "seconds": 3.456,
+        "band_power": [
+          177277.35358626407,
+          2675.184439284031,
+          2224.7811620473967
+        ],
+        "mid_to_low_db": -18.21299530295747,
+        "high_to_low_db": -19.013659613483767
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-5d9f33dc307d/common_voice_ko_35845988.mp3",
+        "sha256": "33cfb892ad6bda02319bbeb86d0432c5f17d3ba4290d53814895c6d665aad03c",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35845988.mp3",
+        "duration_metadata_ms": 7020,
+        "sample_rate": 32000,
+        "samples": 224640,
+        "channels": 1,
+        "seconds": 7.02,
+        "band_power": [
+          322470.2317997732,
+          4472.781561155572,
+          14630.601660242783
+        ],
+        "mid_to_low_db": -18.579119408929376,
+        "high_to_low_db": -13.43227443624478
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-5d9f33dc307d/common_voice_ko_35845989.mp3",
+        "sha256": "2b068201da944f994e1c024c46e212b5675d7143a3d878b1db28eabc63317d8d",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35845989.mp3",
+        "duration_metadata_ms": 6516,
+        "sample_rate": 32000,
+        "samples": 208512,
+        "channels": 1,
+        "seconds": 6.516,
+        "band_power": [
+          252704.18981288263,
+          1241.9661038936047,
+          9385.081912621228
+        ],
+        "mid_to_low_db": -23.08502699434504,
+        "high_to_low_db": -14.301743750644526
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-5d9f33dc307d/common_voice_ko_35846031.mp3",
+        "sha256": "7df0ef71a12ae7dbccd009bcdec3ae0aa3149db0a51b52db1dfa1603e0332a68",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35846031.mp3",
+        "duration_metadata_ms": 3096,
+        "sample_rate": 32000,
+        "samples": 99072,
+        "channels": 1,
+        "seconds": 3.096,
+        "band_power": [
+          135244.42124318777,
+          514.9654056793645,
+          625.2816629777524
+        ],
+        "mid_to_low_db": -24.19341304735537,
+        "high_to_low_db": -23.35043667004382
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-5d9f33dc307d/common_voice_ko_35846032.mp3",
+        "sha256": "11a8aecc2e261847e653b78d6111745734ab29be4aaf0087fd62d07ce088a126",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35846032.mp3",
+        "duration_metadata_ms": 3780,
+        "sample_rate": 32000,
+        "samples": 120960,
+        "channels": 1,
+        "seconds": 3.78,
+        "band_power": [
+          108325.61961776238,
+          540.5694833624439,
+          1004.5591135064794
+        ],
+        "mid_to_low_db": -23.018796569248213,
+        "high_to_low_db": -20.32755683866303
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-5d9f33dc307d/common_voice_ko_35846034.mp3",
+        "sha256": "9fd17410d4cf85e8e3d72b7e18daea75e403b016e91de13652a7379cbecbe1ff",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35846034.mp3",
+        "duration_metadata_ms": 6336,
+        "sample_rate": 32000,
+        "samples": 202752,
+        "channels": 1,
+        "seconds": 6.336,
+        "band_power": [
+          320040.1869913886,
+          3404.8631663822243,
+          12898.38694153311
+        ],
+        "mid_to_low_db": -19.731048521814948,
+        "high_to_low_db": -13.94669114192887
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-5d9f33dc307d/common_voice_ko_35846067.mp3",
+        "sha256": "956bec5b9668b69301404555ed1a4b8b64150b68e82247c9e0fc5e9278f4b6d3",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35846067.mp3",
+        "duration_metadata_ms": 3240,
+        "sample_rate": 32000,
+        "samples": 103680,
+        "channels": 1,
+        "seconds": 3.24,
+        "band_power": [
+          89342.73475795717,
+          1662.4763172379949,
+          8872.94089037172
+        ],
+        "mid_to_low_db": -17.303037746920644,
+        "high_to_low_db": -10.02991653628893
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-5d9f33dc307d/common_voice_ko_35846097.mp3",
+        "sha256": "dff81ec59b84c94032ee0abdeb3c11a41d1c8b472a48c30a4e28bf3f5550eaa7",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35846097.mp3",
+        "duration_metadata_ms": 3240,
+        "sample_rate": 32000,
+        "samples": 103680,
+        "channels": 1,
+        "seconds": 3.24,
+        "band_power": [
+          271636.9673733124,
+          1135.3970184634422,
+          3897.983408011833
+        ],
+        "mid_to_low_db": -23.78841123804022,
+        "high_to_low_db": -18.431488870573645
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-5d9f33dc307d/common_voice_ko_35846099.mp3",
+        "sha256": "23f24e5f8d7846ef634153479ca2aa5ea09481194c47509bd918291ebb49481d",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35846099.mp3",
+        "duration_metadata_ms": 3600,
+        "sample_rate": 32000,
+        "samples": 115200,
+        "channels": 1,
+        "seconds": 3.6,
+        "band_power": [
+          136738.2013023172,
+          243.11200776898522,
+          354.6890879780193
+        ],
+        "mid_to_low_db": -27.500834527425244,
+        "high_to_low_db": -25.860420351613843
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-5d9f33dc307d/common_voice_ko_35846100.mp3",
+        "sha256": "45b43d0d80888cf4c15353d3d2285e824739145178ea01c165656ef6d546d6bb",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35846100.mp3",
+        "duration_metadata_ms": 2880,
+        "sample_rate": 32000,
+        "samples": 92160,
+        "channels": 1,
+        "seconds": 2.88,
+        "band_power": [
+          119529.8027357665,
+          837.5052906221765,
+          1669.940412708211
+        ],
+        "mid_to_low_db": -21.544886435651925,
+        "high_to_low_db": -18.54775227969446
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-5d9f33dc307d/common_voice_ko_35846190.mp3",
+        "sha256": "31d8b38a09cd93fc7a5fa440805654dfb10aeda2c57063efbd13546f04014c07",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35846190.mp3",
+        "duration_metadata_ms": 4248,
+        "sample_rate": 32000,
+        "samples": 135936,
+        "channels": 1,
+        "seconds": 4.248,
+        "band_power": [
+          221648.50998254216,
+          1176.204870166141,
+          3931.790596424966
+        ],
+        "mid_to_low_db": -22.751818428299885,
+        "high_to_low_db": -17.510744364805262
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-5d9f33dc307d/common_voice_ko_35846194.mp3",
+        "sha256": "c99205110ccade5533ffebffbbbf3350a0e5de8d3f0626235051359bf7639609",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_35846194.mp3",
+        "duration_metadata_ms": 6696,
+        "sample_rate": 32000,
+        "samples": 214272,
+        "channels": 1,
+        "seconds": 6.696,
+        "band_power": [
+          97554.76722828382,
+          407.3144306351488,
+          388.2439705497515
+        ],
+        "mid_to_low_db": -23.79318700141432,
+        "high_to_low_db": -24.001437771685012
+      }
+    ],
+    "cv17-4b231431d165": [
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-4b231431d165/common_voice_ko_36524808.mp3",
+        "sha256": "b9b9f76b5792bb330fa535705ed5b33b7cadd129142b4f5473e0e2231010038a",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36524808.mp3",
+        "duration_metadata_ms": 6984,
+        "sample_rate": 32000,
+        "samples": 223488,
+        "channels": 1,
+        "seconds": 6.984,
+        "band_power": [
+          44384.96379220112,
+          410.5895683001522,
+          30.31117396253346
+        ],
+        "mid_to_low_db": -20.338279587204816,
+        "high_to_low_db": -31.65633112860356
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-4b231431d165/common_voice_ko_36524809.mp3",
+        "sha256": "dbda3831ec2b0ea9759a625c044e4df5601fd7b8408f12f120f152e6301dcd50",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36524809.mp3",
+        "duration_metadata_ms": 5652,
+        "sample_rate": 32000,
+        "samples": 180864,
+        "channels": 1,
+        "seconds": 5.652,
+        "band_power": [
+          156313.21271523583,
+          1468.3508493111708,
+          102.84283696597349
+        ],
+        "mid_to_low_db": -20.271658504948107,
+        "high_to_low_db": -31.81821640914134
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-4b231431d165/common_voice_ko_36524843.mp3",
+        "sha256": "7e4fb577526f15679401e71d39fc547a9a8960092ecc46df77aeb7f1bc4a6700",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36524843.mp3",
+        "duration_metadata_ms": 3672,
+        "sample_rate": 32000,
+        "samples": 117504,
+        "channels": 1,
+        "seconds": 3.672,
+        "band_power": [
+          51769.95962256233,
+          326.56890538521003,
+          21.777594309116076
+        ],
+        "mid_to_low_db": -22.001029957124977,
+        "high_to_low_db": -33.76067923106034
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-4b231431d165/common_voice_ko_36524845.mp3",
+        "sha256": "a555b29d98bfff2880889f85f9549bb4c1215fdaf54f696286d2b0abd5744a07",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36524845.mp3",
+        "duration_metadata_ms": 4680,
+        "sample_rate": 32000,
+        "samples": 149760,
+        "channels": 1,
+        "seconds": 4.68,
+        "band_power": [
+          55390.92909873051,
+          307.1133753597526,
+          24.10101008683463
+        ],
+        "mid_to_low_db": -22.561399186494015,
+        "high_to_low_db": -33.61403405356949
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-4b231431d165/common_voice_ko_36524846.mp3",
+        "sha256": "9fcafa78d979a63e18dc4e087efedc26bf4cab71575358b201c05311c1769170",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36524846.mp3",
+        "duration_metadata_ms": 7092,
+        "sample_rate": 32000,
+        "samples": 226944,
+        "channels": 1,
+        "seconds": 7.092,
+        "band_power": [
+          164494.02150308737,
+          724.8521340646901,
+          50.88535283489805
+        ],
+        "mid_to_low_db": -23.559006963725118,
+        "high_to_low_db": -35.095573280145175
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-4b231431d165/common_voice_ko_36524847.mp3",
+        "sha256": "70d5002a09353fb7198fe9ca44df279ca484724ebc02d8a4aad51e4602ce104a",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36524847.mp3",
+        "duration_metadata_ms": 4068,
+        "sample_rate": 32000,
+        "samples": 130176,
+        "channels": 1,
+        "seconds": 4.068,
+        "band_power": [
+          49155.353047315446,
+          211.0749533433384,
+          24.964451350198136
+        ],
+        "mid_to_low_db": -23.671341177246482,
+        "high_to_low_db": -32.94248793771267
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-4b231431d165/common_voice_ko_36524853.mp3",
+        "sha256": "0866147ae8a80e4257ecc94aa3599b6fe76995330a6ea58c38035f22b58f9c43",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36524853.mp3",
+        "duration_metadata_ms": 5184,
+        "sample_rate": 32000,
+        "samples": 165888,
+        "channels": 1,
+        "seconds": 5.184,
+        "band_power": [
+          32741.452546742945,
+          831.9149910500428,
+          99.33419925976308
+        ],
+        "mid_to_low_db": -15.950189922849976,
+        "high_to_low_db": -25.179991473590757
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-4b231431d165/common_voice_ko_36524855.mp3",
+        "sha256": "015e00e437464e0f0372e40a4fd34ea33c93f6c3af193a067cc088e90a37bd87",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36524855.mp3",
+        "duration_metadata_ms": 4572,
+        "sample_rate": 32000,
+        "samples": 146304,
+        "channels": 1,
+        "seconds": 4.572,
+        "band_power": [
+          93015.56928653712,
+          684.7106361139367,
+          107.549529054427
+        ],
+        "mid_to_low_db": -21.330485743035766,
+        "high_to_low_db": -29.369471354310235
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-4b231431d165/common_voice_ko_36524856.mp3",
+        "sha256": "f5f06a1725a17133456670f0d45af9f7d4dfc2d94b6e133561d20d3e3a5f5302",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36524856.mp3",
+        "duration_metadata_ms": 8892,
+        "sample_rate": 32000,
+        "samples": 284544,
+        "channels": 1,
+        "seconds": 8.892,
+        "band_power": [
+          243281.72536882304,
+          1781.8458617041138,
+          163.051505773983
+        ],
+        "mid_to_low_db": -21.352393544400563,
+        "high_to_low_db": -31.737846733376692
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-4b231431d165/common_voice_ko_36524857.mp3",
+        "sha256": "fb4a7e7984bbe17bf8c920e4777f93692763e1db2aae816e9d2afb40b8839081",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36524857.mp3",
+        "duration_metadata_ms": 5580,
+        "sample_rate": 32000,
+        "samples": 178560,
+        "channels": 1,
+        "seconds": 5.58,
+        "band_power": [
+          73695.47845424114,
+          603.2063750357854,
+          57.93638530438327
+        ],
+        "mid_to_low_db": -20.869749200134883,
+        "high_to_low_db": -31.04489447029728
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-4b231431d165/common_voice_ko_36524868.mp3",
+        "sha256": "d8c57643ab3ff94dce920627b2fb441d0b6a2152fb2922ce794ddc17ecbd3b84",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36524868.mp3",
+        "duration_metadata_ms": 5832,
+        "sample_rate": 32000,
+        "samples": 186624,
+        "channels": 1,
+        "seconds": 5.832,
+        "band_power": [
+          63676.5139765713,
+          485.2024335986516,
+          54.83844780793722
+        ],
+        "mid_to_low_db": -21.180563091068475,
+        "high_to_low_db": -30.648941259028266
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-4b231431d165/common_voice_ko_36524870.mp3",
+        "sha256": "a760d864a383ffbefbe80431c991c42451a4630a6396f0425c6ed6d8cf88bfa5",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36524870.mp3",
+        "duration_metadata_ms": 6696,
+        "sample_rate": 32000,
+        "samples": 214272,
+        "channels": 1,
+        "seconds": 6.696,
+        "band_power": [
+          170097.92984486686,
+          543.3247946868229,
+          46.2436667116511
+        ],
+        "mid_to_low_db": -24.956395035567482,
+        "high_to_low_db": -35.65646765650018
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-4b231431d165/common_voice_ko_36524871.mp3",
+        "sha256": "0554e6b7ab7b083ffeddf05ddbf4440ee12e7f30ad52e8150aa97697f1076b9b",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36524871.mp3",
+        "duration_metadata_ms": 5400,
+        "sample_rate": 32000,
+        "samples": 172800,
+        "channels": 1,
+        "seconds": 5.4,
+        "band_power": [
+          123169.95973154317,
+          981.7278568668266,
+          148.15951861715376
+        ],
+        "mid_to_low_db": -20.98513685013136,
+        "high_to_low_db": -29.197752411578687
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-4b231431d165/common_voice_ko_36524880.mp3",
+        "sha256": "f81cb2e70210fe30d860b312f957cfe289d1fc61ebc4ca7a0aace931d7755604",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36524880.mp3",
+        "duration_metadata_ms": 4104,
+        "sample_rate": 32000,
+        "samples": 131328,
+        "channels": 1,
+        "seconds": 4.104,
+        "band_power": [
+          207702.7574381582,
+          601.7276920274021,
+          41.55844097296033
+        ],
+        "mid_to_low_db": -25.38042263659239,
+        "high_to_low_db": -36.98783015188442
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-4b231431d165/common_voice_ko_36524882.mp3",
+        "sha256": "f372e7607ad7570881d067cec0f843c134e018aa19e90504c6dc41c289491afc",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36524882.mp3",
+        "duration_metadata_ms": 5328,
+        "sample_rate": 32000,
+        "samples": 170496,
+        "channels": 1,
+        "seconds": 5.328,
+        "band_power": [
+          189948.64540617532,
+          810.7902792253667,
+          75.86175248345269
+        ],
+        "mid_to_low_db": -23.697276676045384,
+        "high_to_low_db": -33.98613329661879
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-4b231431d165/common_voice_ko_36524889.mp3",
+        "sha256": "7e18427b8e712f9aedd15d0c6453456c08c075091385007f2dda15b7c686fa45",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36524889.mp3",
+        "duration_metadata_ms": 3960,
+        "sample_rate": 32000,
+        "samples": 126720,
+        "channels": 1,
+        "seconds": 3.96,
+        "band_power": [
+          118463.05109290742,
+          1934.5152527288467,
+          389.78683721653516
+        ],
+        "mid_to_low_db": -17.870107557104046,
+        "high_to_low_db": -24.827557447268287
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-4b231431d165/common_voice_ko_36524898.mp3",
+        "sha256": "ac8e866630aed0c6a5f95067ce96e5f16f7e6a38d33c3497c9b46a29aaf4ab5c",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36524898.mp3",
+        "duration_metadata_ms": 6408,
+        "sample_rate": 32000,
+        "samples": 205056,
+        "channels": 1,
+        "seconds": 6.408,
+        "band_power": [
+          125842.99438542713,
+          394.29413767390815,
+          48.94390134706485
+        ],
+        "mid_to_low_db": -25.040087235335825,
+        "high_to_low_db": -34.10130459344305
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-4b231431d165/common_voice_ko_36524900.mp3",
+        "sha256": "22355dbb6e85d63cfdeab81b012f0c551eae972f951dee7dc020382fe94ee0c3",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36524900.mp3",
+        "duration_metadata_ms": 5256,
+        "sample_rate": 32000,
+        "samples": 168192,
+        "channels": 1,
+        "seconds": 5.256,
+        "band_power": [
+          200935.30053531128,
+          996.825911844156,
+          120.14852350258482
+        ],
+        "mid_to_low_db": -23.04436922119132,
+        "high_to_low_db": -32.23337802628836
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-4b231431d165/common_voice_ko_36524902.mp3",
+        "sha256": "1a7626d2f757ebf64c745f04835016eb4cd538fbd2be6de4be9b4401b9a46601",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36524902.mp3",
+        "duration_metadata_ms": 7092,
+        "sample_rate": 32000,
+        "samples": 226944,
+        "channels": 1,
+        "seconds": 7.092,
+        "band_power": [
+          161149.97448416427,
+          2755.2095347608233,
+          271.6700367692029
+        ],
+        "mid_to_low_db": -17.670756083752433,
+        "high_to_low_db": -27.73188499550028
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-4b231431d165/common_voice_ko_36524903.mp3",
+        "sha256": "5be22e0d013a23f3ffc3ab5de4deaaf0b87f1beb70f8a83ea2103d076dfaadf6",
+        "partition": "dev",
+        "member": "ko_dev_0/common_voice_ko_36524903.mp3",
+        "duration_metadata_ms": 7308,
+        "sample_rate": 32000,
+        "samples": 233856,
+        "channels": 1,
+        "seconds": 7.308,
+        "band_power": [
+          294064.19784875953,
+          4472.175310177489,
+          574.9279804909139
+        ],
+        "mid_to_low_db": -18.179233329721885,
+        "high_to_low_db": -27.08828707290281
+      }
+    ],
+    "cv17-0552dc6fc909": [
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-0552dc6fc909/common_voice_ko_36880045.mp3",
+        "sha256": "78531fcbebf221cb9f334f87e12c2d9ac304d3b79011288fed5b3ff7beab07b1",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880045.mp3",
+        "duration_metadata_ms": 7056,
+        "sample_rate": 32000,
+        "samples": 225792,
+        "channels": 1,
+        "seconds": 7.056,
+        "band_power": [
+          481967.1977297468,
+          8546.925947454647,
+          3109.8408781229946
+        ],
+        "mid_to_low_db": -17.51207540390664,
+        "high_to_low_db": -21.9027931357919
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-0552dc6fc909/common_voice_ko_36880047.mp3",
+        "sha256": "b06913374cc8d2831119d49bfec9f68f30fb19f9ed3689ccc514736b6f203183",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880047.mp3",
+        "duration_metadata_ms": 4680,
+        "sample_rate": 32000,
+        "samples": 149760,
+        "channels": 1,
+        "seconds": 4.68,
+        "band_power": [
+          142141.13024219836,
+          1510.6038650587366,
+          769.3664385500887
+        ],
+        "mid_to_low_db": -19.73569172877711,
+        "high_to_low_db": -22.665865269270505
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-0552dc6fc909/common_voice_ko_36880048.mp3",
+        "sha256": "90c067bfc500191e6a7fcdb322c8784a58621ed2460fee6c5528aa398779ecbf",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880048.mp3",
+        "duration_metadata_ms": 6228,
+        "sample_rate": 32000,
+        "samples": 199296,
+        "channels": 1,
+        "seconds": 6.228,
+        "band_power": [
+          301876.81613606284,
+          4145.102654844592,
+          4527.6690668855945
+        ],
+        "mid_to_low_db": -18.622944704173577,
+        "high_to_low_db": -18.239550846820762
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-0552dc6fc909/common_voice_ko_36880049.mp3",
+        "sha256": "fb07c269596a974aff3e06a63d88773bf2869a17c3861b4a8e288254ce128d9d",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880049.mp3",
+        "duration_metadata_ms": 5040,
+        "sample_rate": 32000,
+        "samples": 161280,
+        "channels": 1,
+        "seconds": 5.04,
+        "band_power": [
+          199463.21628888202,
+          2450.0879952995333,
+          652.2618031574345
+        ],
+        "mid_to_low_db": -19.106811352385094,
+        "high_to_low_db": -24.854408709167654
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-0552dc6fc909/common_voice_ko_36880053.mp3",
+        "sha256": "7b84fcb18beb78cefbd3e3b4ac5f9f2fbe6c38e85cb6e8cae40d637fc8bbdeb3",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880053.mp3",
+        "duration_metadata_ms": 8136,
+        "sample_rate": 32000,
+        "samples": 260352,
+        "channels": 1,
+        "seconds": 8.136,
+        "band_power": [
+          207697.35858400038,
+          1505.9849469027847,
+          679.6325148656947
+        ],
+        "mid_to_low_db": -21.396103424894356,
+        "high_to_low_db": -24.8515682523982
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-0552dc6fc909/common_voice_ko_36880054.mp3",
+        "sha256": "34b696424c18a6e46f53231a23ee6dd16d0eaea9907fa3945fe45d06de53b010",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880054.mp3",
+        "duration_metadata_ms": 5760,
+        "sample_rate": 32000,
+        "samples": 184320,
+        "channels": 1,
+        "seconds": 5.76,
+        "band_power": [
+          105639.061624723,
+          1970.4917561692046,
+          1589.9014863256364
+        ],
+        "mid_to_low_db": -17.292499125089325,
+        "high_to_low_db": -18.224543194367907
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-0552dc6fc909/common_voice_ko_36880056.mp3",
+        "sha256": "1782db5f9420cbb47001298242891d5b80cb89cc555293bca238654696ae285b",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880056.mp3",
+        "duration_metadata_ms": 3816,
+        "sample_rate": 32000,
+        "samples": 122112,
+        "channels": 1,
+        "seconds": 3.816,
+        "band_power": [
+          188246.7763054549,
+          4722.967362262455,
+          3979.343570202905
+        ],
+        "mid_to_low_db": -16.005126032908343,
+        "high_to_low_db": -16.749161106552016
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-0552dc6fc909/common_voice_ko_36880057.mp3",
+        "sha256": "d831bc09966204216509489990f421230c85a03c512a0d9ceb44cbaf3b930db6",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880057.mp3",
+        "duration_metadata_ms": 5580,
+        "sample_rate": 32000,
+        "samples": 178560,
+        "channels": 1,
+        "seconds": 5.58,
+        "band_power": [
+          222473.80308604758,
+          4230.512023654421,
+          1292.2831297321993
+        ],
+        "mid_to_low_db": -17.20885945226491,
+        "high_to_low_db": -22.359212041231274
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-0552dc6fc909/common_voice_ko_36880062.mp3",
+        "sha256": "84f6a04feff6358c62235c829599bdfa997fa1cbcbc2e0bbf8949f3ad2ffafd4",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880062.mp3",
+        "duration_metadata_ms": 5040,
+        "sample_rate": 32000,
+        "samples": 161280,
+        "channels": 1,
+        "seconds": 5.04,
+        "band_power": [
+          185607.16815981746,
+          1448.7377213740572,
+          427.60190255003863
+        ],
+        "mid_to_low_db": -21.07604976515799,
+        "high_to_low_db": -26.375551158166207
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-0552dc6fc909/common_voice_ko_36880063.mp3",
+        "sha256": "9d5d2a6fe6aa195fe6e1700cf7f7596c70f39803372fee5b356871e7f22952c1",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880063.mp3",
+        "duration_metadata_ms": 5328,
+        "sample_rate": 32000,
+        "samples": 170496,
+        "channels": 1,
+        "seconds": 5.328,
+        "band_power": [
+          112092.56242085576,
+          787.7581066216954,
+          842.3116970222954
+        ],
+        "mid_to_low_db": -21.531839161064482,
+        "high_to_low_db": -21.24103965493135
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-0552dc6fc909/common_voice_ko_36880064.mp3",
+        "sha256": "f20b137682e0fbd9c84809190fd8ad4bee6addf54968a21c6d01976ca09eae5e",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880064.mp3",
+        "duration_metadata_ms": 3240,
+        "sample_rate": 32000,
+        "samples": 103680,
+        "channels": 1,
+        "seconds": 3.24,
+        "band_power": [
+          74886.38064317127,
+          1315.3928307586893,
+          551.2429570254452
+        ],
+        "mid_to_low_db": -17.55347370563693,
+        "high_to_low_db": -21.330597873397785
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-0552dc6fc909/common_voice_ko_36880065.mp3",
+        "sha256": "45ef15323440bf8c70585bd99d347114f481fb0edcdf4ae10efd0bbd08a50ca9",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880065.mp3",
+        "duration_metadata_ms": 4860,
+        "sample_rate": 32000,
+        "samples": 155520,
+        "channels": 1,
+        "seconds": 4.86,
+        "band_power": [
+          201553.13524887536,
+          2052.685035058667,
+          500.3977250862551
+        ],
+        "mid_to_low_db": -19.92067242049523,
+        "high_to_low_db": -26.050742315544674
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-0552dc6fc909/common_voice_ko_36880087.mp3",
+        "sha256": "dc2244cb4edf7fedaa159189d31731e7975ff1829f79a55e2860b3a6ed4f45f8",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880087.mp3",
+        "duration_metadata_ms": 4716,
+        "sample_rate": 32000,
+        "samples": 150912,
+        "channels": 1,
+        "seconds": 4.716,
+        "band_power": [
+          46294.97281533433,
+          1073.7167550753902,
+          576.8075946615836
+        ],
+        "mid_to_low_db": -16.346441031963913,
+        "high_to_low_db": -19.04502863432298
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-0552dc6fc909/common_voice_ko_36880090.mp3",
+        "sha256": "2917fe5e7295f10743b5714000225cd52b4d5572c4335ebadba2898c8fbe4ec0",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880090.mp3",
+        "duration_metadata_ms": 5436,
+        "sample_rate": 32000,
+        "samples": 173952,
+        "channels": 1,
+        "seconds": 5.436,
+        "band_power": [
+          82046.94876512316,
+          1197.2937224289665,
+          463.2232882666061
+        ],
+        "mid_to_low_db": -18.358617293144746,
+        "high_to_low_db": -22.48272049603251
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-0552dc6fc909/common_voice_ko_36880096.mp3",
+        "sha256": "08d124d8ddc1aa7289f23c44973ac6ff93456e28500f1d18f4ec31442a0d8a46",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880096.mp3",
+        "duration_metadata_ms": 5868,
+        "sample_rate": 32000,
+        "samples": 187776,
+        "channels": 1,
+        "seconds": 5.868,
+        "band_power": [
+          93403.00122524358,
+          2485.4479211499115,
+          747.2498545687541
+        ],
+        "mid_to_low_db": -15.749561636266806,
+        "high_to_low_db": -20.96894992016551
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-0552dc6fc909/common_voice_ko_36880097.mp3",
+        "sha256": "66b6f021d553f64c266aadcbd99cc716d00d804acf19938dd1536e78587374cf",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880097.mp3",
+        "duration_metadata_ms": 7488,
+        "sample_rate": 32000,
+        "samples": 239616,
+        "channels": 1,
+        "seconds": 7.488,
+        "band_power": [
+          244445.03343342541,
+          3039.9551584854958,
+          1872.751806934435
+        ],
+        "mid_to_low_db": -19.053140403128015,
+        "high_to_low_db": -21.157009930397727
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-0552dc6fc909/common_voice_ko_36880098.mp3",
+        "sha256": "e67535bd736a3440d59c9d9ff8de5239f0e556f3aecc6245da7fdbcab202645e",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880098.mp3",
+        "duration_metadata_ms": 4428,
+        "sample_rate": 32000,
+        "samples": 141696,
+        "channels": 1,
+        "seconds": 4.428,
+        "band_power": [
+          87563.54885159248,
+          791.9414686685125,
+          705.4805493104535
+        ],
+        "mid_to_low_db": -20.436302700636237,
+        "high_to_low_db": -20.93838310323848
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-0552dc6fc909/common_voice_ko_36880102.mp3",
+        "sha256": "ea99cb2d78cdbd89b01df0824ff3d719914ba4deea851cba3416b23eaa627b31",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880102.mp3",
+        "duration_metadata_ms": 6948,
+        "sample_rate": 32000,
+        "samples": 222336,
+        "channels": 1,
+        "seconds": 6.948,
+        "band_power": [
+          167375.13700069967,
+          4315.393568664515,
+          2389.578151409295
+        ],
+        "mid_to_low_db": -15.886705355066205,
+        "high_to_low_db": -18.453697067643983
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-0552dc6fc909/common_voice_ko_36880104.mp3",
+        "sha256": "ab2db8585597ea63db12138db1de0236c9ea8375111b60ff39be13b0ecf0f478",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880104.mp3",
+        "duration_metadata_ms": 5400,
+        "sample_rate": 32000,
+        "samples": 172800,
+        "channels": 1,
+        "seconds": 5.4,
+        "band_power": [
+          148622.97380586993,
+          4941.509765267595,
+          5887.355763086763
+        ],
+        "mid_to_low_db": -14.78226288938508,
+        "high_to_low_db": -14.021656665842537
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-0552dc6fc909/common_voice_ko_36880105.mp3",
+        "sha256": "2649a618cb8d5eb31b4fb80a62984bcb58d041e1ebd874283b3cea37a134b029",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880105.mp3",
+        "duration_metadata_ms": 7416,
+        "sample_rate": 32000,
+        "samples": 237312,
+        "channels": 1,
+        "seconds": 7.416,
+        "band_power": [
+          154335.65433685432,
+          2925.308120313829,
+          997.3715542125558
+        ],
+        "mid_to_low_db": -17.222946508499984,
+        "high_to_low_db": -21.896092899068748
+      }
+    ],
+    "cv17-e721830ea33b": [
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-e721830ea33b/common_voice_ko_36880067.mp3",
+        "sha256": "336657c7d41fb181626ae26674be2d82af36594f523b286117e49caea7a11c1b",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880067.mp3",
+        "duration_metadata_ms": 7776,
+        "sample_rate": 32000,
+        "samples": 248832,
+        "channels": 1,
+        "seconds": 7.776,
+        "band_power": [
+          240115.2536305736,
+          1358.546874504324,
+          352.2837459437716
+        ],
+        "mid_to_low_db": -22.473451223949496,
+        "high_to_low_db": -28.335271443639577
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-e721830ea33b/common_voice_ko_36880068.mp3",
+        "sha256": "d6c35acdff8c0907648bc61a9c42dc5b3c4934d243dfde61c3a129f4e039c3de",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880068.mp3",
+        "duration_metadata_ms": 6948,
+        "sample_rate": 32000,
+        "samples": 222336,
+        "channels": 1,
+        "seconds": 6.948,
+        "band_power": [
+          420501.72052503,
+          1427.9794959000087,
+          203.81206394844529
+        ],
+        "mid_to_low_db": -24.690458055682637,
+        "high_to_low_db": -33.145378901098006
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-e721830ea33b/common_voice_ko_36880069.mp3",
+        "sha256": "987c3f078ea5aec089c24835b9864c6fdf7a741258c807dc9ea8f38a388a712f",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880069.mp3",
+        "duration_metadata_ms": 7020,
+        "sample_rate": 32000,
+        "samples": 224640,
+        "channels": 1,
+        "seconds": 7.02,
+        "band_power": [
+          279122.00635276706,
+          2949.66573317824,
+          495.6689695507739
+        ],
+        "mid_to_low_db": -19.760212752566424,
+        "high_to_low_db": -27.50602346652554
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-e721830ea33b/common_voice_ko_36880070.mp3",
+        "sha256": "b078d842262a044c2d0874f50926ea3bad62e687970b57cd7420ebab7d65487f",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880070.mp3",
+        "duration_metadata_ms": 6588,
+        "sample_rate": 32000,
+        "samples": 210816,
+        "channels": 1,
+        "seconds": 6.588,
+        "band_power": [
+          230987.29901394752,
+          1665.364478863008,
+          526.8928144887902
+        ],
+        "mid_to_low_db": -21.42078803382308,
+        "high_to_low_db": -26.41865824672072
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-e721830ea33b/common_voice_ko_36880071.mp3",
+        "sha256": "b5fdac6e6e866eda6530451fe42f6ab6f50517a9cf243359e5cea61c2b779232",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880071.mp3",
+        "duration_metadata_ms": 5148,
+        "sample_rate": 32000,
+        "samples": 164736,
+        "channels": 1,
+        "seconds": 5.148,
+        "band_power": [
+          160153.03893235946,
+          960.6868137989795,
+          290.89171713074046
+        ],
+        "mid_to_low_db": -22.219533541922768,
+        "high_to_low_db": -27.408038285985526
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-e721830ea33b/common_voice_ko_36880073.mp3",
+        "sha256": "f2d79e544ff449cc0ba69a7d2ba7cd44c215ccd77e025ba96c94e206f38a0632",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880073.mp3",
+        "duration_metadata_ms": 6120,
+        "sample_rate": 32000,
+        "samples": 195840,
+        "channels": 1,
+        "seconds": 6.12,
+        "band_power": [
+          431224.0607003063,
+          2910.848278104464,
+          1258.0218257138013
+        ],
+        "mid_to_low_db": -21.706834155384914,
+        "high_to_low_db": -25.350148090223584
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-e721830ea33b/common_voice_ko_36880075.mp3",
+        "sha256": "705a7f7c7fb33abdf8b86152b3e6bda5a10b047cab7640fd38352335abd3052f",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880075.mp3",
+        "duration_metadata_ms": 3240,
+        "sample_rate": 32000,
+        "samples": 103680,
+        "channels": 1,
+        "seconds": 3.24,
+        "band_power": [
+          266103.18569922587,
+          1504.4546356544595,
+          550.8920878051227
+        ],
+        "mid_to_low_db": -22.476709769717516,
+        "high_to_low_db": -26.839835389543527
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-e721830ea33b/common_voice_ko_36880076.mp3",
+        "sha256": "9655d7891a5db83265799b478f6632200712d72bcc042fd4ed99ba69a9efaf74",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880076.mp3",
+        "duration_metadata_ms": 7668,
+        "sample_rate": 32000,
+        "samples": 245376,
+        "channels": 1,
+        "seconds": 7.668,
+        "band_power": [
+          509478.92537421186,
+          5345.935918387786,
+          1347.538595785795
+        ],
+        "mid_to_low_db": -19.791024755234908,
+        "high_to_low_db": -25.775850111313126
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-e721830ea33b/common_voice_ko_36880077.mp3",
+        "sha256": "7a0bfa1fe569306a6f673ecf59db14f4b27ea6185d25b73889553d0b431929b6",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880077.mp3",
+        "duration_metadata_ms": 4680,
+        "sample_rate": 32000,
+        "samples": 149760,
+        "channels": 1,
+        "seconds": 4.68,
+        "band_power": [
+          320647.4658750487,
+          3369.815058160795,
+          903.7483853054672
+        ],
+        "mid_to_low_db": -19.784217453516554,
+        "high_to_low_db": -25.499802776074322
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-e721830ea33b/common_voice_ko_36880078.mp3",
+        "sha256": "21795ff4177180bafb7e067052c6f23c1cd19b1336f7c7af14b2c35332ac3916",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880078.mp3",
+        "duration_metadata_ms": 4716,
+        "sample_rate": 32000,
+        "samples": 150912,
+        "channels": 1,
+        "seconds": 4.716,
+        "band_power": [
+          196069.51409773336,
+          1162.5255492537915,
+          470.5472751145607
+        ],
+        "mid_to_low_db": -22.270075662471115,
+        "high_to_low_db": -26.198068097533316
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-e721830ea33b/common_voice_ko_36880080.mp3",
+        "sha256": "1dd7657d81279f28e6730b96b3db45f17ab820fcc64e8495d00c6f0241d6bff4",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880080.mp3",
+        "duration_metadata_ms": 5040,
+        "sample_rate": 32000,
+        "samples": 161280,
+        "channels": 1,
+        "seconds": 5.04,
+        "band_power": [
+          217191.86518869578,
+          1223.511137321816,
+          296.6068526072068
+        ],
+        "mid_to_low_db": -22.492356279596137,
+        "high_to_low_db": -28.646623744827963
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-e721830ea33b/common_voice_ko_36880081.mp3",
+        "sha256": "677829caf77f461f3cb00753bf059b6b064370cebe1f74c6783ab4d939cc0cb6",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880081.mp3",
+        "duration_metadata_ms": 3600,
+        "sample_rate": 32000,
+        "samples": 115200,
+        "channels": 1,
+        "seconds": 3.6,
+        "band_power": [
+          118118.66139061683,
+          680.9465644504083,
+          315.5917286340826
+        ],
+        "mid_to_low_db": -22.392054834745913,
+        "high_to_low_db": -25.7319290433791
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-e721830ea33b/common_voice_ko_36880299.mp3",
+        "sha256": "0f9b4970b8e148d34cab7ccbf161bd176ec322de417eed8b55155236d3cbd91b",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880299.mp3",
+        "duration_metadata_ms": 3276,
+        "sample_rate": 32000,
+        "samples": 104832,
+        "channels": 1,
+        "seconds": 3.276,
+        "band_power": [
+          125843.76649573547,
+          691.1528215243657,
+          846.0568799383898
+        ],
+        "mid_to_low_db": -22.602576229153748,
+        "high_to_low_db": -21.72432146815791
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-e721830ea33b/common_voice_ko_36880300.mp3",
+        "sha256": "fcb24a9cc9c376bbe9ac68a8c386c95498955985ada55281366c8d19170da27d",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880300.mp3",
+        "duration_metadata_ms": 5436,
+        "sample_rate": 32000,
+        "samples": 173952,
+        "channels": 1,
+        "seconds": 5.436,
+        "band_power": [
+          161399.92810877046,
+          587.793371006108,
+          157.71227397489253
+        ],
+        "mid_to_low_db": -24.38678653047075,
+        "high_to_low_db": -30.100378432818587
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-e721830ea33b/common_voice_ko_36880302.mp3",
+        "sha256": "e53acfe5408a3b091459253040cc8d0cefc39fb541c9f254447fc3d21f503817",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880302.mp3",
+        "duration_metadata_ms": 4968,
+        "sample_rate": 32000,
+        "samples": 158976,
+        "channels": 1,
+        "seconds": 4.968,
+        "band_power": [
+          241683.7125983389,
+          1183.5617513120906,
+          400.40392859647795
+        ],
+        "mid_to_low_db": -23.100564618887013,
+        "high_to_low_db": -27.80749053739758
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-e721830ea33b/common_voice_ko_36880303.mp3",
+        "sha256": "c4d26fe65514ba0992705830015cecad9e412d0453f72bf1e3e52110adf97850",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880303.mp3",
+        "duration_metadata_ms": 6120,
+        "sample_rate": 32000,
+        "samples": 195840,
+        "channels": 1,
+        "seconds": 6.12,
+        "band_power": [
+          275395.3215781265,
+          1150.851020765188,
+          738.9347243807813
+        ],
+        "mid_to_low_db": -23.78937450924073,
+        "high_to_low_db": -25.71350482562906
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-e721830ea33b/common_voice_ko_36880304.mp3",
+        "sha256": "fefef7619d58848ddd92df80addc1ad688ecda5ade0489c0b591af8146a7b4c4",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880304.mp3",
+        "duration_metadata_ms": 4068,
+        "sample_rate": 32000,
+        "samples": 130176,
+        "channels": 1,
+        "seconds": 4.068,
+        "band_power": [
+          223909.52670571447,
+          505.59047063834765,
+          282.14419043760387
+        ],
+        "mid_to_low_db": -26.462736921764343,
+        "high_to_low_db": -28.996014597058966
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-e721830ea33b/common_voice_ko_36880306.mp3",
+        "sha256": "c32d6dc9f90ca7c5cbc7f29b1ad92c8cb9e32c59b91143461ce89897a3278cea",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880306.mp3",
+        "duration_metadata_ms": 3168,
+        "sample_rate": 32000,
+        "samples": 101376,
+        "channels": 1,
+        "seconds": 3.168,
+        "band_power": [
+          103139.94831528931,
+          1671.334639768946,
+          1683.9274732298315
+        ],
+        "mid_to_low_db": -17.90363495061849,
+        "high_to_low_db": -17.87103526940872
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-e721830ea33b/common_voice_ko_36880307.mp3",
+        "sha256": "b1ab5535c207e8e7eb8c183fce6c0bac7db09dfafe9e9c164a3c9985950690a3",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880307.mp3",
+        "duration_metadata_ms": 4536,
+        "sample_rate": 32000,
+        "samples": 145152,
+        "channels": 1,
+        "seconds": 4.536,
+        "band_power": [
+          156975.3319351644,
+          1809.8569900327127,
+          718.2256868433066
+        ],
+        "mid_to_low_db": -19.381871506185252,
+        "high_to_low_db": -23.395704767683934
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-e721830ea33b/common_voice_ko_36880308.mp3",
+        "sha256": "fc24e5d100d304b290c6f5bde095a304759351b70df80d0fa476a25b4b928259",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880308.mp3",
+        "duration_metadata_ms": 7308,
+        "sample_rate": 32000,
+        "samples": 233856,
+        "channels": 1,
+        "seconds": 7.308,
+        "band_power": [
+          352519.29635668907,
+          2248.8480788320694,
+          975.1210087489121
+        ],
+        "mid_to_low_db": -21.95222776963647,
+        "high_to_low_db": -25.581243812711755
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-e721830ea33b/common_voice_ko_36880309.mp3",
+        "sha256": "2ccb77adc9aeef09180b543c0cbbdfe1e9b720a9a1d80256b6ab288fa35bf28a",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_36880309.mp3",
+        "duration_metadata_ms": 5616,
+        "sample_rate": 32000,
+        "samples": 179712,
+        "channels": 1,
+        "seconds": 5.616,
+        "band_power": [
+          276154.58337266644,
+          1021.5654381213989,
+          337.67283775955826
+        ],
+        "mid_to_low_db": -24.31886064324783,
+        "high_to_low_db": -29.12656128058716
+      }
+    ],
+    "cv17-22c258d56bb6": [
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-22c258d56bb6/common_voice_ko_35844024.mp3",
+        "sha256": "67b9f7e2772b5f808255e6fc39e4f99d9fef9434f188c9640351284c244e910d",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_35844024.mp3",
+        "duration_metadata_ms": 10260,
+        "sample_rate": 32000,
+        "samples": 328320,
+        "channels": 1,
+        "seconds": 10.26,
+        "band_power": [
+          539349.1939832511,
+          14405.336403133635,
+          1160.5344821968058
+        ],
+        "mid_to_low_db": -15.73346629376212,
+        "high_to_low_db": -26.672119851592043
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-22c258d56bb6/common_voice_ko_35844025.mp3",
+        "sha256": "9d212af03f024093ec8e08396d98e45b334116591563826e187638d634193090",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_35844025.mp3",
+        "duration_metadata_ms": 3312,
+        "sample_rate": 32000,
+        "samples": 105984,
+        "channels": 1,
+        "seconds": 3.312,
+        "band_power": [
+          118229.42682706709,
+          144.80939873296722,
+          3.593211983652473
+        ],
+        "mid_to_low_db": -29.11928833846748,
+        "high_to_low_db": -45.172427447243244
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-22c258d56bb6/common_voice_ko_35844026.mp3",
+        "sha256": "e68fc4ec26e24711817621f0b53fb2b1232bec5462f655cc169ee52b683fb2da",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_35844026.mp3",
+        "duration_metadata_ms": 6264,
+        "sample_rate": 32000,
+        "samples": 200448,
+        "channels": 1,
+        "seconds": 6.264,
+        "band_power": [
+          386551.55698061135,
+          3555.3395540897413,
+          196.41893892632146
+        ],
+        "mid_to_low_db": -20.36326342382838,
+        "high_to_low_db": -32.9402406628008
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-22c258d56bb6/common_voice_ko_35844027.mp3",
+        "sha256": "a6710e5c47dcadfe2d6c8b0a81f70bbf4f041fbbdb498b59022415538ecf43d1",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_35844027.mp3",
+        "duration_metadata_ms": 9216,
+        "sample_rate": 32000,
+        "samples": 294912,
+        "channels": 1,
+        "seconds": 9.216,
+        "band_power": [
+          664714.5547255466,
+          3955.9246909189296,
+          577.9119256901429
+        ],
+        "mid_to_low_db": -22.25387172954744,
+        "high_to_low_db": -30.607735316944936
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-22c258d56bb6/common_voice_ko_35844067.mp3",
+        "sha256": "5392a5654daf85ad327d8a9bd869d9cc590441826fb42c8cd0a7d81515bbe1a7",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_35844067.mp3",
+        "duration_metadata_ms": 8640,
+        "sample_rate": 32000,
+        "samples": 276480,
+        "channels": 1,
+        "seconds": 8.64,
+        "band_power": [
+          1361467.4981080794,
+          15918.29590089346,
+          2619.5953287684033
+        ],
+        "mid_to_low_db": -19.321107045985055,
+        "high_to_low_db": -27.157730706934345
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-22c258d56bb6/common_voice_ko_35844070.mp3",
+        "sha256": "00b76da12a50d664d22e9e991f56e663853f0895ab1090b0e3b06b27c7c69e5f",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_35844070.mp3",
+        "duration_metadata_ms": 5436,
+        "sample_rate": 32000,
+        "samples": 173952,
+        "channels": 1,
+        "seconds": 5.436,
+        "band_power": [
+          265344.5282270819,
+          1120.854021961201,
+          116.20059286466328
+        ],
+        "mid_to_low_db": -23.742610817667305,
+        "high_to_low_db": -33.58601792437053
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-22c258d56bb6/common_voice_ko_35844071.mp3",
+        "sha256": "26ac3766f815deba2ff3e9175a351179599192ca3b4bbab157811f4de0018fe2",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_35844071.mp3",
+        "duration_metadata_ms": 4284,
+        "sample_rate": 32000,
+        "samples": 137088,
+        "channels": 1,
+        "seconds": 4.284,
+        "band_power": [
+          83350.87700152842,
+          9128.073551338237,
+          971.612374790712
+        ],
+        "mid_to_low_db": -9.605310429073974,
+        "high_to_low_db": -19.3341713625635
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-22c258d56bb6/common_voice_ko_35844160.mp3",
+        "sha256": "faeb603359e2ed5fde368bb5a844982e27c55d7a1110c700dada3348d396d745",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_35844160.mp3",
+        "duration_metadata_ms": 6984,
+        "sample_rate": 32000,
+        "samples": 223488,
+        "channels": 1,
+        "seconds": 6.984,
+        "band_power": [
+          148000.42167592197,
+          1247.7930339045752,
+          224.81030663123275
+        ],
+        "mid_to_low_db": -20.74120396017421,
+        "high_to_low_db": -28.184467347927704
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-22c258d56bb6/common_voice_ko_35844162.mp3",
+        "sha256": "0531e15339096f662f41f1f210de932b43b84efbc0bcf4d02ce3872e93d2b922",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_35844162.mp3",
+        "duration_metadata_ms": 4464,
+        "sample_rate": 32000,
+        "samples": 142848,
+        "channels": 1,
+        "seconds": 4.464,
+        "band_power": [
+          239306.3440465305,
+          7024.203633072611,
+          2391.708798971802
+        ],
+        "mid_to_low_db": -15.323571186122054,
+        "high_to_low_db": -20.002459106983004
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-22c258d56bb6/common_voice_ko_35844164.mp3",
+        "sha256": "b63b9062c1a251956ccf3bd5a1427ef25d4332e85e89e3b92dba78b073793382",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_35844164.mp3",
+        "duration_metadata_ms": 7020,
+        "sample_rate": 32000,
+        "samples": 224640,
+        "channels": 1,
+        "seconds": 7.02,
+        "band_power": [
+          358388.3828585002,
+          5078.844517795636,
+          530.4225156650238
+        ],
+        "mid_to_low_db": -18.485890059116766,
+        "high_to_low_db": -28.29731972626666
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-22c258d56bb6/common_voice_ko_35844225.mp3",
+        "sha256": "39deca85eba58d2b4cab0333a08032b69840bd770532da56c2e05062e75e34ed",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_35844225.mp3",
+        "duration_metadata_ms": 9576,
+        "sample_rate": 32000,
+        "samples": 306432,
+        "channels": 1,
+        "seconds": 9.576,
+        "band_power": [
+          1345190.3496143802,
+          15550.619902034741,
+          1745.1956803842031
+        ],
+        "mid_to_low_db": -19.370360368252,
+        "high_to_low_db": -28.869396136549295
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-22c258d56bb6/common_voice_ko_35844292.mp3",
+        "sha256": "460c5d4d67e2af2eb318ed69c0539c6cfe4ad78150f41f504b90f837bb3283ee",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_35844292.mp3",
+        "duration_metadata_ms": 6624,
+        "sample_rate": 32000,
+        "samples": 211968,
+        "channels": 1,
+        "seconds": 6.624,
+        "band_power": [
+          424000.12421551143,
+          4037.786266859205,
+          724.0585871892052
+        ],
+        "mid_to_low_db": -20.21222657225482,
+        "high_to_low_db": -27.675922752739915
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-22c258d56bb6/common_voice_ko_35844299.mp3",
+        "sha256": "195de3c8ae4d433ef5dd6debdff51762f7a07d81eda86045c14a050a83715534",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_35844299.mp3",
+        "duration_metadata_ms": 10368,
+        "sample_rate": 32000,
+        "samples": 331776,
+        "channels": 1,
+        "seconds": 10.368,
+        "band_power": [
+          920903.8666849657,
+          9187.673615706757,
+          783.994543267009
+        ],
+        "mid_to_low_db": -20.010087376315894,
+        "high_to_low_db": -30.69901256553586
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-22c258d56bb6/common_voice_ko_35844396.mp3",
+        "sha256": "7af7771e7392ab81bb30f6474b879afffd6df0e6b8b0fe5ead9edd77ecab481c",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_35844396.mp3",
+        "duration_metadata_ms": 6552,
+        "sample_rate": 32000,
+        "samples": 209664,
+        "channels": 1,
+        "seconds": 6.552,
+        "band_power": [
+          826357.2692980774,
+          4704.582375734932,
+          513.7434464604142
+        ],
+        "mid_to_low_db": -22.44646774553926,
+        "high_to_low_db": -32.064215569805356
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-22c258d56bb6/common_voice_ko_35844398.mp3",
+        "sha256": "6dbad530ba71b265cf3db973dfae24ac2838b0539c3143c431e7841597dcd3e1",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_35844398.mp3",
+        "duration_metadata_ms": 4968,
+        "sample_rate": 32000,
+        "samples": 158976,
+        "channels": 1,
+        "seconds": 4.968,
+        "band_power": [
+          191596.61142519183,
+          3005.6988426896523,
+          1175.6864674814697
+        ],
+        "mid_to_low_db": -18.04442359779605,
+        "high_to_low_db": -22.120963045233545
+      },
+      {
+        "path": "work/dec02-spectrum/broadband-korean/donors/cv17-22c258d56bb6/common_voice_ko_35844399.mp3",
+        "sha256": "2316e15788a728e81cf9c83fc2833e0ac59e33f5745cfdcbaf57083bab7fa3b6",
+        "partition": "train",
+        "member": "ko_train_0/common_voice_ko_35844399.mp3",
+        "duration_metadata_ms": 6156,
+        "sample_rate": 32000,
+        "samples": 196992,
+        "channels": 1,
+        "seconds": 6.156,
+        "band_power": [
+          195767.9181369075,
+          5605.2563277038735,
+          932.5670153185845
+        ],
+        "mid_to_low_db": -15.431460447924856,
+        "high_to_low_db": -23.220614719185782
+      }
+    ]
+  },
+  "summary": {
+    "cv17-6854b1d091b2": {
+      "files": 21,
+      "seconds": 113.07600000000001,
+      "sample_rates": [
+        32000
+      ],
+      "median_mid_to_low_db": -16.191036201023728,
+      "median_high_to_low_db": -69.36707364271376,
+      "overall_mid_to_low_db": -15.775014217112064,
+      "overall_high_to_low_db": -65.16638850409171
+    },
+    "cv17-24ef192e7d42": {
+      "files": 19,
+      "seconds": 111.384,
+      "sample_rates": [
+        32000
+      ],
+      "median_mid_to_low_db": -24.45802442900067,
+      "median_high_to_low_db": -30.77820329612118,
+      "overall_mid_to_low_db": -23.342451175541804,
+      "overall_high_to_low_db": -30.19005273709597
+    },
+    "cv17-2992347d47f3": {
+      "files": 24,
+      "seconds": 114.228,
+      "sample_rates": [
+        32000
+      ],
+      "median_mid_to_low_db": -24.06336810703465,
+      "median_high_to_low_db": -55.13716778857354,
+      "overall_mid_to_low_db": -23.501090344122666,
+      "overall_high_to_low_db": -55.093119419270195
+    },
+    "cv17-5d9f33dc307d": {
+      "files": 26,
+      "seconds": 114.084,
+      "sample_rates": [
+        32000
+      ],
+      "median_mid_to_low_db": -22.026435918903495,
+      "median_high_to_low_db": -17.83973261501211,
+      "overall_mid_to_low_db": -21.15603609282386,
+      "overall_high_to_low_db": -16.335789492170562
+    },
+    "cv17-4b231431d165": {
+      "files": 20,
+      "seconds": 113.76,
+      "sample_rates": [
+        32000
+      ],
+      "median_mid_to_low_db": -21.341439643718164,
+      "median_high_to_low_db": -31.778031571259014,
+      "overall_mid_to_low_db": -20.89274416938501,
+      "overall_high_to_low_db": -30.28151653327103
+    },
+    "cv17-0552dc6fc909": {
+      "files": 20,
+      "seconds": 112.464,
+      "sample_rates": [
+        32000
+      ],
+      "median_mid_to_low_db": -17.95604549939084,
+      "median_high_to_low_db": -21.285818764164567,
+      "overall_mid_to_low_db": -17.935707160562636,
+      "overall_high_to_low_db": -20.24826790563784
+    },
+    "cv17-e721830ea33b": {
+      "files": 21,
+      "seconds": 113.03999999999999,
+      "sample_rates": [
+        32000
+      ],
+      "median_mid_to_low_db": -22.392054834745913,
+      "median_high_to_low_db": -26.41865824672072,
+      "overall_mid_to_low_db": -21.754459639489745,
+      "overall_high_to_low_db": -26.058126014222125
+    },
+    "cv17-22c258d56bb6": {
+      "files": 16,
+      "seconds": 110.124,
+      "sample_rates": [
+        32000
+      ],
+      "median_mid_to_low_db": -19.690223872283948,
+      "median_high_to_low_db": -28.240893537097183,
+      "overall_mid_to_low_db": -18.91136148655666,
+      "overall_high_to_low_db": -27.404213153814595
+    }
+  }
+}

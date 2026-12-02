@@ -1,0 +1,830 @@
+{
+  "protocol_sha256": "3bdb92eb317770748c9f629d042fda09eeafde7d2550bb36a8c57f960c4bac6b",
+  "seal_sha256": "7ec3713afffe5a0789a5f721853781940977afbe5b472b4115b7ce15a9769fd5",
+  "peer": {
+    "original": {
+      "all": {
+        "words": 6319,
+        "samples": 4044160,
+        "identical_words": 0,
+        "identical_samples": 28031,
+        "correlation": 0.8728712077073448,
+        "rms_difference": 884.5406275000611,
+        "max_difference": 35606
+      },
+      "interior": {
+        "words": 3887,
+        "samples": 2487680,
+        "identical_words": 0,
+        "identical_samples": 16755,
+        "correlation": 0.8563474038235052,
+        "rms_difference": 877.7403191147806,
+        "max_difference": 35606
+      },
+      "shifted": {
+        "words": 3023,
+        "samples": 1934720,
+        "identical_words": 0,
+        "identical_samples": 3080,
+        "correlation": 0.0012977834393363438,
+        "rms_difference": 2333.5310050290163,
+        "max_difference": 34667
+      }
+    },
+    "phase_only": {
+      "all": {
+        "words": 6319,
+        "samples": 4044160,
+        "identical_words": 5679,
+        "identical_samples": 3734068,
+        "correlation": 0.9937381416621819,
+        "rms_difference": 195.98331659005245,
+        "max_difference": 13180
+      },
+      "interior": {
+        "words": 3887,
+        "samples": 2487680,
+        "identical_words": 3886,
+        "identical_samples": 2487679,
+        "correlation": 0.9999999999999237,
+        "rms_difference": 0.0006340196859574875,
+        "max_difference": 1
+      },
+      "shifted": {
+        "words": 3023,
+        "samples": 1934720,
+        "identical_words": 0,
+        "identical_samples": 3027,
+        "correlation": 0.00039729554557715115,
+        "rms_difference": 2326.981279583234,
+        "max_difference": 34667
+      }
+    },
+    "stable": {
+      "all": {
+        "words": 6319,
+        "samples": 4044160,
+        "identical_words": 5682,
+        "identical_samples": 3734071,
+        "correlation": 0.9937381416618924,
+        "rms_difference": 195.98331644621982,
+        "max_difference": 13180
+      },
+      "interior": {
+        "words": 3887,
+        "samples": 2487680,
+        "identical_words": 3887,
+        "identical_samples": 2487680,
+        "correlation": 1.0,
+        "rms_difference": 0.0,
+        "max_difference": 0
+      },
+      "shifted": {
+        "words": 3023,
+        "samples": 1934720,
+        "identical_words": 0,
+        "identical_samples": 3027,
+        "correlation": 0.00039729573159671326,
+        "rms_difference": 2326.9812748713885,
+        "max_difference": 34667
+      }
+    }
+  },
+  "seoul_summary": {
+    "observations": 8,
+    "improved": 6,
+    "median_paired_delta": 0.0018943989164626474,
+    "median_baseline": 0.31155066372632567,
+    "median_stable": 0.3108911818601031
+  },
+  "kss_summary": {
+    "observations": 32,
+    "improved": 22,
+    "median_paired_delta": 0.0016969342835518042,
+    "median_baseline": 0.3972274871302594,
+    "median_stable": 0.39641900643399003
+  },
+  "radio": {
+    "57-76": {
+      "baseline": {
+        "fixed": 0.2613091256163631,
+        "shifted": -0.009501489237686784,
+        "frames": 950,
+        "seconds": 19.0,
+        "rail_samples": 219,
+        "samples": 608000
+      },
+      "stable": {
+        "fixed": 0.2567100058366373,
+        "shifted": -0.008192851439897684,
+        "frames": 950,
+        "seconds": 19.0,
+        "rail_samples": 221,
+        "samples": 608000
+      },
+      "delta": -0.004599119779725824
+    },
+    "95-114": {
+      "baseline": {
+        "fixed": 0.20726477209329616,
+        "shifted": -0.01030098673377624,
+        "frames": 950,
+        "seconds": 19.0,
+        "rail_samples": 183,
+        "samples": 608000
+      },
+      "stable": {
+        "fixed": 0.21040837668949997,
+        "shifted": -0.013699341901700019,
+        "frames": 950,
+        "seconds": 19.0,
+        "rail_samples": 181,
+        "samples": 608000
+      },
+      "delta": 0.003143604596203803
+    }
+  },
+  "seoul": {
+    "s05": {
+      "baseline": {
+        "estoi": 0.25594737552895785,
+        "level_db": 1.7283085934943563,
+        "rail_samples": 0,
+        "samples": 1920000
+      },
+      "stable": {
+        "estoi": 0.2579026095707781,
+        "level_db": 1.7225673963654198,
+        "rail_samples": 0,
+        "samples": 1920000
+      },
+      "delta": 0.001955234041820242
+    },
+    "s10": {
+      "baseline": {
+        "estoi": 0.3078707430111604,
+        "level_db": -4.3904262913219245,
+        "rail_samples": 12,
+        "samples": 1920000
+      },
+      "stable": {
+        "estoi": 0.3061074191742453,
+        "level_db": -4.389075657998535,
+        "rail_samples": 10,
+        "samples": 1920000
+      },
+      "delta": -0.0017633238369151316
+    },
+    "s15": {
+      "baseline": {
+        "estoi": 0.32304144751778047,
+        "level_db": -2.686891969936713,
+        "rail_samples": 44,
+        "samples": 1920000
+      },
+      "stable": {
+        "estoi": 0.3248750113088855,
+        "level_db": -2.6859410486026,
+        "rail_samples": 45,
+        "samples": 1920000
+      },
+      "delta": 0.0018335637911050529
+    },
+    "s20": {
+      "baseline": {
+        "estoi": 0.3480031582322879,
+        "level_db": -1.5799181586232078,
+        "rail_samples": 241,
+        "samples": 1920000
+      },
+      "stable": {
+        "estoi": 0.34682292181892516,
+        "level_db": -1.5852127068595414,
+        "rail_samples": 248,
+        "samples": 1920000
+      },
+      "delta": -0.001180236413362734
+    },
+    "s25": {
+      "baseline": {
+        "estoi": 0.2992159395657495,
+        "level_db": -3.1191802440990863,
+        "rail_samples": 0,
+        "samples": 1920000
+      },
+      "stable": {
+        "estoi": 0.30150629092514014,
+        "level_db": -3.0812936340334756,
+        "rail_samples": 0,
+        "samples": 1920000
+      },
+      "delta": 0.002290351359390652
+    },
+    "s30": {
+      "baseline": {
+        "estoi": 0.315230584441491,
+        "level_db": -2.0627715984916177,
+        "rail_samples": 0,
+        "samples": 1920000
+      },
+      "stable": {
+        "estoi": 0.315674944545961,
+        "level_db": -2.056088643780668,
+        "rail_samples": 0,
+        "samples": 1920000
+      },
+      "delta": 0.0004443601044700207
+    },
+    "s35": {
+      "baseline": {
+        "estoi": 0.29252137753431445,
+        "level_db": -2.76054179317623,
+        "rail_samples": 29,
+        "samples": 1920000
+      },
+      "stable": {
+        "estoi": 0.29534668427763355,
+        "level_db": -2.75192078780502,
+        "rail_samples": 29,
+        "samples": 1920000
+      },
+      "delta": 0.0028253067433191004
+    },
+    "s40": {
+      "baseline": {
+        "estoi": 0.3410611720711813,
+        "level_db": -5.785289599043945,
+        "rail_samples": 0,
+        "samples": 1920000
+      },
+      "stable": {
+        "estoi": 0.34372204798869205,
+        "level_db": -5.807220738942037,
+        "rail_samples": 0,
+        "samples": 1920000
+      },
+      "delta": 0.002660875917510741
+    }
+  },
+  "kss": {
+    "kss-shard0-row-0000.wav": {
+      "baseline": {
+        "estoi": 0.4184907689490069,
+        "level_db": -3.793418420871051,
+        "rail_samples": 0,
+        "samples": 112849
+      },
+      "stable": {
+        "estoi": 0.4304793284646578,
+        "level_db": -3.7920024628285494,
+        "rail_samples": 0,
+        "samples": 112849
+      },
+      "delta": 0.01198855951565092
+    },
+    "kss-shard0-row-0048.wav": {
+      "baseline": {
+        "estoi": 0.4176429484468937,
+        "level_db": -0.11171041361252106,
+        "rail_samples": 12,
+        "samples": 148866
+      },
+      "stable": {
+        "estoi": 0.4134035667136131,
+        "level_db": -0.13304985226259075,
+        "rail_samples": 12,
+        "samples": 148866
+      },
+      "delta": -0.004239381733280589
+    },
+    "kss-shard0-row-0096.wav": {
+      "baseline": {
+        "estoi": 0.3582106860579795,
+        "level_db": -0.534668207360044,
+        "rail_samples": 21,
+        "samples": 101975
+      },
+      "stable": {
+        "estoi": 0.3455754200950747,
+        "level_db": -0.544043821057332,
+        "rail_samples": 21,
+        "samples": 101975
+      },
+      "delta": -0.012635265962904818
+    },
+    "kss-shard0-row-0144.wav": {
+      "baseline": {
+        "estoi": 0.42478839460455675,
+        "level_db": 0.6197995426423202,
+        "rail_samples": 259,
+        "samples": 102120
+      },
+      "stable": {
+        "estoi": 0.43491262648189344,
+        "level_db": 0.6270852382035539,
+        "rail_samples": 263,
+        "samples": 102120
+      },
+      "delta": 0.010124231877336687
+    },
+    "kss-shard0-row-0192.wav": {
+      "baseline": {
+        "estoi": 0.41022060827122364,
+        "level_db": -2.565025188538548,
+        "rail_samples": 5,
+        "samples": 102078
+      },
+      "stable": {
+        "estoi": 0.41172559792157093,
+        "level_db": -2.466472168941251,
+        "rail_samples": 5,
+        "samples": 102078
+      },
+      "delta": 0.0015049896503472882
+    },
+    "kss-shard0-row-0240.wav": {
+      "baseline": {
+        "estoi": 0.3846056460542931,
+        "level_db": -2.0881763739623307,
+        "rail_samples": 18,
+        "samples": 117588
+      },
+      "stable": {
+        "estoi": 0.3820594005093282,
+        "level_db": -2.0687548265221793,
+        "rail_samples": 18,
+        "samples": 117588
+      },
+      "delta": -0.002546245544964909
+    },
+    "kss-shard0-row-0288.wav": {
+      "baseline": {
+        "estoi": 0.47860790104444995,
+        "level_db": -2.7494111234981577,
+        "rail_samples": 0,
+        "samples": 67926
+      },
+      "stable": {
+        "estoi": 0.48288405073886204,
+        "level_db": -2.530629515358812,
+        "rail_samples": 0,
+        "samples": 67926
+      },
+      "delta": 0.00427614969441209
+    },
+    "kss-shard0-row-0336.wav": {
+      "baseline": {
+        "estoi": 0.40711701209186696,
+        "level_db": -2.67818090062447,
+        "rail_samples": 0,
+        "samples": 88128
+      },
+      "stable": {
+        "estoi": 0.3894540801950277,
+        "level_db": -2.7780102860169045,
+        "rail_samples": 0,
+        "samples": 88128
+      },
+      "delta": -0.017662931896839262
+    },
+    "kss-shard0-row-0384.wav": {
+      "baseline": {
+        "estoi": 0.3929964520082507,
+        "level_db": -0.05795016291478665,
+        "rail_samples": 6,
+        "samples": 181239
+      },
+      "stable": {
+        "estoi": 0.3986221975354243,
+        "level_db": -0.03103746705651934,
+        "rail_samples": 6,
+        "samples": 181239
+      },
+      "delta": 0.005625745527173653
+    },
+    "kss-shard0-row-0432.wav": {
+      "baseline": {
+        "estoi": 0.38571529984970704,
+        "level_db": 5.067870491435016,
+        "rail_samples": 1276,
+        "samples": 133587
+      },
+      "stable": {
+        "estoi": 0.3865177578923698,
+        "level_db": 5.0621879044508695,
+        "rail_samples": 1273,
+        "samples": 133587
+      },
+      "delta": 0.0008024580426627681
+    },
+    "kss-shard0-row-0480.wav": {
+      "baseline": {
+        "estoi": 0.4069767629773249,
+        "level_db": -2.133533420658644,
+        "rail_samples": 12,
+        "samples": 82987
+      },
+      "stable": {
+        "estoi": 0.40860500440972675,
+        "level_db": -2.029604733219485,
+        "rail_samples": 15,
+        "samples": 82987
+      },
+      "delta": 0.0016282414324018668
+    },
+    "kss-shard0-row-0528.wav": {
+      "baseline": {
+        "estoi": 0.4413416364143847,
+        "level_db": -0.28341505231766656,
+        "rail_samples": 4,
+        "samples": 126708
+      },
+      "stable": {
+        "estoi": 0.44277777621232045,
+        "level_db": -0.27371642240389304,
+        "rail_samples": 4,
+        "samples": 126708
+      },
+      "delta": 0.001436139797935776
+    },
+    "kss-shard0-row-0576.wav": {
+      "baseline": {
+        "estoi": 0.37719350026394954,
+        "level_db": 1.6566181949620873,
+        "rail_samples": 368,
+        "samples": 98075
+      },
+      "stable": {
+        "estoi": 0.3789591273986513,
+        "level_db": 1.6435721076710539,
+        "rail_samples": 368,
+        "samples": 98075
+      },
+      "delta": 0.0017656271347017416
+    },
+    "kss-shard0-row-0624.wav": {
+      "baseline": {
+        "estoi": 0.43945357351381237,
+        "level_db": 0.6762571723648085,
+        "rail_samples": 34,
+        "samples": 146421
+      },
+      "stable": {
+        "estoi": 0.44403378540701716,
+        "level_db": 0.6392294693967594,
+        "rail_samples": 34,
+        "samples": 146421
+      },
+      "delta": 0.004580211893204789
+    },
+    "kss-shard0-row-0672.wav": {
+      "baseline": {
+        "estoi": 0.4587465406846434,
+        "level_db": -3.5952305048849436,
+        "rail_samples": 0,
+        "samples": 79974
+      },
+      "stable": {
+        "estoi": 0.45797860125498846,
+        "level_db": -3.6078882297820685,
+        "rail_samples": 0,
+        "samples": 79974
+      },
+      "delta": -0.000767939429654918
+    },
+    "kss-shard0-row-0720.wav": {
+      "baseline": {
+        "estoi": 0.4083953439908126,
+        "level_db": 0.19084544902414924,
+        "rail_samples": 3,
+        "samples": 91195
+      },
+      "stable": {
+        "estoi": 0.40861905692223716,
+        "level_db": 0.19115847167945327,
+        "rail_samples": 3,
+        "samples": 91195
+      },
+      "delta": 0.00022371293142453563
+    },
+    "kss-shard0-row-0768.wav": {
+      "baseline": {
+        "estoi": 0.46007166418268286,
+        "level_db": 0.5630455619372063,
+        "rail_samples": 46,
+        "samples": 94483
+      },
+      "stable": {
+        "estoi": 0.4558836230345781,
+        "level_db": 0.5487148316103778,
+        "rail_samples": 44,
+        "samples": 94483
+      },
+      "delta": -0.004188041148104782
+    },
+    "kss-shard0-row-0816.wav": {
+      "baseline": {
+        "estoi": 0.40478710490485365,
+        "level_db": 0.12966007466444518,
+        "rail_samples": 17,
+        "samples": 85836
+      },
+      "stable": {
+        "estoi": 0.39735659394972067,
+        "level_db": 0.01748317433588252,
+        "rail_samples": 17,
+        "samples": 85836
+      },
+      "delta": -0.007430510955132974
+    },
+    "kss-shard0-row-0864.wav": {
+      "baseline": {
+        "estoi": 0.3523192815951364,
+        "level_db": 2.0536199688374546,
+        "rail_samples": 346,
+        "samples": 119386
+      },
+      "stable": {
+        "estoi": 0.36045258400510655,
+        "level_db": 2.0323876998774164,
+        "rail_samples": 345,
+        "samples": 119386
+      },
+      "delta": 0.008133302409970122
+    },
+    "kss-shard0-row-0912.wav": {
+      "baseline": {
+        "estoi": 0.4255013507495701,
+        "level_db": 1.477936312241599,
+        "rail_samples": 64,
+        "samples": 132709
+      },
+      "stable": {
+        "estoi": 0.42929436170726365,
+        "level_db": 1.4730584674362315,
+        "rail_samples": 64,
+        "samples": 132709
+      },
+      "delta": 0.0037930109576935767
+    },
+    "kss-shard0-row-0960.wav": {
+      "baseline": {
+        "estoi": 0.37964035046950717,
+        "level_db": -0.36454144830240875,
+        "rail_samples": 2,
+        "samples": 152196
+      },
+      "stable": {
+        "estoi": 0.3774594784481151,
+        "level_db": -0.3801924750942954,
+        "rail_samples": 2,
+        "samples": 152196
+      },
+      "delta": -0.002180872021392055
+    },
+    "kss-shard0-row-1008.wav": {
+      "baseline": {
+        "estoi": 0.3888696425555791,
+        "level_db": -0.5716846910932586,
+        "rail_samples": 3,
+        "samples": 134946
+      },
+      "stable": {
+        "estoi": 0.39363734866833683,
+        "level_db": -0.5908556291068926,
+        "rail_samples": 3,
+        "samples": 134946
+      },
+      "delta": 0.00476770611275773
+    },
+    "kss-shard0-row-1056.wav": {
+      "baseline": {
+        "estoi": 0.3693734289038376,
+        "level_db": 0.2149638334576251,
+        "rail_samples": 67,
+        "samples": 118887
+      },
+      "stable": {
+        "estoi": 0.3828969641796062,
+        "level_db": 0.26718152177768806,
+        "rail_samples": 66,
+        "samples": 118887
+      },
+      "delta": 0.013523535275768606
+    },
+    "kss-shard0-row-1104.wav": {
+      "baseline": {
+        "estoi": 0.3916951507485223,
+        "level_db": 1.842643318060604,
+        "rail_samples": 126,
+        "samples": 165908
+      },
+      "stable": {
+        "estoi": 0.3954814189182594,
+        "level_db": 1.8221702292317912,
+        "rail_samples": 126,
+        "samples": 165908
+      },
+      "delta": 0.003786268169737095
+    },
+    "kss-shard0-row-1152.wav": {
+      "baseline": {
+        "estoi": 0.3719107268495371,
+        "level_db": 1.0171785417546202,
+        "rail_samples": 148,
+        "samples": 145798
+      },
+      "stable": {
+        "estoi": 0.3765863029322275,
+        "level_db": 1.0246235725413868,
+        "rail_samples": 146,
+        "samples": 145798
+      },
+      "delta": 0.004675576082690425
+    },
+    "kss-shard0-row-1200.wav": {
+      "baseline": {
+        "estoi": 0.3789773401665058,
+        "level_db": -0.9288479615461088,
+        "rail_samples": 5,
+        "samples": 158367
+      },
+      "stable": {
+        "estoi": 0.3903700131388214,
+        "level_db": -0.8787228623573268,
+        "rail_samples": 5,
+        "samples": 158367
+      },
+      "delta": 0.01139267297231561
+    },
+    "kss-shard0-row-1248.wav": {
+      "baseline": {
+        "estoi": 0.3903202583284095,
+        "level_db": 5.502941061162349,
+        "rail_samples": 1575,
+        "samples": 108720
+      },
+      "stable": {
+        "estoi": 0.3950782405463143,
+        "level_db": 5.509580929449326,
+        "rail_samples": 1577,
+        "samples": 108720
+      },
+      "delta": 0.004757982217904799
+    },
+    "kss-shard0-row-1296.wav": {
+      "baseline": {
+        "estoi": 0.3495758593329492,
+        "level_db": 1.639399882498033,
+        "rail_samples": 94,
+        "samples": 159624
+      },
+      "stable": {
+        "estoi": 0.34129638015486125,
+        "level_db": 1.618638900434863,
+        "rail_samples": 95,
+        "samples": 159624
+      },
+      "delta": -0.008279479178087967
+    },
+    "kss-shard0-row-1344.wav": {
+      "baseline": {
+        "estoi": 0.40145852225226814,
+        "level_db": 1.9047437741121565,
+        "rail_samples": 316,
+        "samples": 135743
+      },
+      "stable": {
+        "estoi": 0.4090374120136936,
+        "level_db": 1.8970686495938018,
+        "rail_samples": 316,
+        "samples": 135743
+      },
+      "delta": 0.007578889761425456
+    },
+    "kss-shard0-row-1392.wav": {
+      "baseline": {
+        "estoi": 0.38860390149867274,
+        "level_db": 1.8124660988318475,
+        "rail_samples": 624,
+        "samples": 201109
+      },
+      "stable": {
+        "estoi": 0.3899869849527842,
+        "level_db": 1.7930396211570065,
+        "rail_samples": 622,
+        "samples": 201109
+      },
+      "delta": 0.0013830834541114778
+    },
+    "kss-shard0-row-1440.wav": {
+      "baseline": {
+        "estoi": 0.43345396929183366,
+        "level_db": 0.17483775913395405,
+        "rail_samples": 142,
+        "samples": 152980
+      },
+      "stable": {
+        "estoi": 0.42194801581628094,
+        "level_db": 0.16535503657177403,
+        "rail_samples": 139,
+        "samples": 152980
+      },
+      "delta": -0.011505953475552722
+    },
+    "kss-shard0-row-1488.wav": {
+      "baseline": {
+        "estoi": 0.35286376808480435,
+        "level_db": 1.649027538406798,
+        "rail_samples": 89,
+        "samples": 161574
+      },
+      "stable": {
+        "estoi": 0.36272753564406474,
+        "level_db": 1.6085277133689413,
+        "rail_samples": 88,
+        "samples": 161574
+      },
+      "delta": 0.009863767559260384
+    }
+  },
+  "rail": {
+    "member": {
+      "samples": 5997440,
+      "rails": 88,
+      "fraction": 1.467292711556931e-05
+    },
+    "peer": {
+      "samples": 4120320,
+      "rails": 58,
+      "fraction": 1.4076576576576577e-05
+    },
+    "nov28": {
+      "samples": 9497600,
+      "rails": 1951,
+      "fraction": 0.0002054203167115903
+    },
+    "kss": {
+      "samples": 4838400,
+      "rails": 5677,
+      "fraction": 0.0011733217592592592
+    },
+    "s05": {
+      "samples": 1920000,
+      "rails": 0,
+      "fraction": 0.0
+    },
+    "s10": {
+      "samples": 1920000,
+      "rails": 10,
+      "fraction": 5.208333333333333e-06
+    },
+    "s15": {
+      "samples": 1920000,
+      "rails": 45,
+      "fraction": 2.34375e-05
+    },
+    "s20": {
+      "samples": 1920000,
+      "rails": 248,
+      "fraction": 0.00012916666666666667
+    },
+    "s25": {
+      "samples": 1920000,
+      "rails": 0,
+      "fraction": 0.0
+    },
+    "s30": {
+      "samples": 1920000,
+      "rails": 0,
+      "fraction": 0.0
+    },
+    "s35": {
+      "samples": 1920000,
+      "rails": 29,
+      "fraction": 1.5104166666666667e-05
+    },
+    "s40": {
+      "samples": 1920000,
+      "rails": 0,
+      "fraction": 0.0
+    }
+  },
+  "gates": {
+    "identical_interiors": true,
+    "seoul": true,
+    "kss": true,
+    "both_am": true,
+    "positive_timing": true,
+    "within_six_db": true,
+    "whole_wave_clipping": true
+  },
+  "passes_whole_waveform_screen": true,
+  "scored_spans_at_or_above_one_percent_rails": {
+    "kss-shard0-row-1248.wav": {
+      "baseline": 0.014486754966887417,
+      "stable": 0.014505150846210449
+    }
+  },
+  "passes_with_per_span_rail_guard": false
+}

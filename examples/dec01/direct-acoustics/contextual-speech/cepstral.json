@@ -1,0 +1,142 @@
+{
+  "forecast_sha256": "06a3f8e239adf1bd96f40ae7f423b3f7ea6c6279146fda195c7521f1a0c10506",
+  "criteria": "all authored utterance interiors excluding 100 ms per boundary",
+  "cohorts": {
+    "kss": {
+      "level": {
+        "untreated": {
+          "median_rmse": 7.983980894088745,
+          "median_temporal_correlation": null,
+          "lower_rmse_than_untreated": 0
+        },
+        "local": {
+          "median_rmse": 5.270250726760584,
+          "median_temporal_correlation": 0.09336264517994655,
+          "lower_rmse_than_untreated": 31
+        },
+        "contextual": {
+          "median_rmse": 4.522929490511506,
+          "median_temporal_correlation": 0.2736288589546728,
+          "lower_rmse_than_untreated": 32
+        },
+        "shifted": {
+          "median_rmse": 5.904054334462108,
+          "median_temporal_correlation": -0.0023062778239660033,
+          "lower_rmse_than_untreated": 31
+        }
+      },
+      "coarse_shape": {
+        "untreated": {
+          "median_rmse": 2.525762915611267,
+          "median_temporal_correlation": null,
+          "lower_rmse_than_untreated": 0
+        },
+        "local": {
+          "median_rmse": 2.252220035368585,
+          "median_temporal_correlation": 0.46177031932131274,
+          "lower_rmse_than_untreated": 32
+        },
+        "contextual": {
+          "median_rmse": 2.211570263308393,
+          "median_temporal_correlation": 0.47510520433446557,
+          "lower_rmse_than_untreated": 32
+        },
+        "shifted": {
+          "median_rmse": 2.279594839676621,
+          "median_temporal_correlation": 0.41351895408467604,
+          "lower_rmse_than_untreated": 32
+        }
+      },
+      "finer_shape": {
+        "untreated": {
+          "median_rmse": 1.2631290555000305,
+          "median_temporal_correlation": null,
+          "lower_rmse_than_untreated": 0
+        },
+        "local": {
+          "median_rmse": 1.227094942870882,
+          "median_temporal_correlation": 0.3085908598079321,
+          "lower_rmse_than_untreated": 28
+        },
+        "contextual": {
+          "median_rmse": 1.2078715635236386,
+          "median_temporal_correlation": 0.3116700316657086,
+          "lower_rmse_than_untreated": 31
+        },
+        "shifted": {
+          "median_rmse": 1.219436542950973,
+          "median_temporal_correlation": 0.3197461724554324,
+          "lower_rmse_than_untreated": 32
+        }
+      }
+    },
+    "fleurs": {
+      "level": {
+        "untreated": {
+          "median_rmse": 10.082695484161377,
+          "median_temporal_correlation": null,
+          "lower_rmse_than_untreated": 0
+        },
+        "local": {
+          "median_rmse": 7.116506778396605,
+          "median_temporal_correlation": 0.3806223436066133,
+          "lower_rmse_than_untreated": 23
+        },
+        "contextual": {
+          "median_rmse": 6.408382558697513,
+          "median_temporal_correlation": 0.5759918900942708,
+          "lower_rmse_than_untreated": 24
+        },
+        "shifted": {
+          "median_rmse": 9.172723050005043,
+          "median_temporal_correlation": -0.18820637640881477,
+          "lower_rmse_than_untreated": 18
+        }
+      },
+      "coarse_shape": {
+        "untreated": {
+          "median_rmse": 3.500043511390686,
+          "median_temporal_correlation": null,
+          "lower_rmse_than_untreated": 0
+        },
+        "local": {
+          "median_rmse": 3.1281294393060666,
+          "median_temporal_correlation": 0.3516497900582068,
+          "lower_rmse_than_untreated": 24
+        },
+        "contextual": {
+          "median_rmse": 3.0118290794334923,
+          "median_temporal_correlation": 0.40378472142719923,
+          "lower_rmse_than_untreated": 24
+        },
+        "shifted": {
+          "median_rmse": 3.0490565988684435,
+          "median_temporal_correlation": 0.3582422650319582,
+          "lower_rmse_than_untreated": 24
+        }
+      },
+      "finer_shape": {
+        "untreated": {
+          "median_rmse": 1.043679654598236,
+          "median_temporal_correlation": null,
+          "lower_rmse_than_untreated": 0
+        },
+        "local": {
+          "median_rmse": 0.9635944786563263,
+          "median_temporal_correlation": 0.41380221115803534,
+          "lower_rmse_than_untreated": 24
+        },
+        "contextual": {
+          "median_rmse": 0.9330635358151169,
+          "median_temporal_correlation": 0.4511604163607469,
+          "lower_rmse_than_untreated": 24
+        },
+        "shifted": {
+          "median_rmse": 0.9565482390319135,
+          "median_temporal_correlation": 0.4018804969818303,
+          "lower_rmse_than_untreated": 24
+        }
+      }
+    }
+  }
+}
