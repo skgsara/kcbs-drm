@@ -43,6 +43,8 @@ The music correction is bundled with the receiver. It brought the main November 
 
 The optional `--stable-music` renderer estimates bass phase from the partially reconstructed sound around each word. Two independent radios produced a signed correlation of 0.971 over all 129.56 seconds of shared data and above 0.99999 inside the 62.02-second shift-test subset. Agreement drops near reception gaps. On the historical music benchmark it scored 8.922 dB. The calibrated target is 3.516 dB. [Paired recordings and gap measurements](../../dec01/direct-acoustics/music-donor-spectrum/artist-diversity/half-hop/bass-phase-origin/full-peer/README.md) · [Five music comparisons](../../dec01/direct-acoustics/music-donor-spectrum/artist-diversity/half-hop/bass-phase-origin/README.md)
 
+The 40-second duet and 110-second solo still matched their songs at the expected positions. On the first 55 seconds of the solo, the stable profile selected another track while the default identified the solo. In the member recording, filling a 140 ms gap with newly received data left all 10,121,600 stable-profile samples at least one second from the fill identical. [Catalogue check](../../dec01/direct-acoustics/music-donor-spectrum/artist-diversity/half-hop/bass-phase-origin/catalogue/README.md) · [Hear the restored sound in context](../fade-recovery/narrow-lines/listener/member/stable-gap/README.md)
+
 ## Coverage and quality
 
 | IQ input | Received words | Estimated time | Silence within playback |

@@ -17,4 +17,6 @@ The seven newly supported words join a 6.20-second run to a 312.06-second run. T
 
 An independent replay of the bundled Edogawa 6140 kHz recording agreed on all 311 shared complete data units. The radios recovered different runs of consecutive packets. Rendering the same eight-second passage with identical start and end coordinates reproduced all 256,000 music samples across receivers. [Whole-file comparison, common interval and stereo listening sample](../peer/README.md)
 
+With `--stable-music`, restoring the seven words left all 10,121,600 samples at least one second away unchanged in the joined run. Changes outside the recovered gap fell from 9,900,810 to 52,916 PCM samples. [Before and after, with the restored sound at 5.00 s](stable-gap/README.md)
+
 After preparing the [independent member reconstruction](../../README.md), run `python -B examples/receiver-control/fade-recovery/narrow-lines/listener/member/member_check.py` from the repository root. It verifies native CRC witnesses, received octets, both signed sample timelines, headroom and all reception gaps. It also compares the full music WAV with the preceding pilot-centered rendition made with the same music model. [Verifier](member_check.py) · [Measured results and hashes](member.json)
