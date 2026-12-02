@@ -31,6 +31,7 @@ from received_gsc_excitation import export_gsc_excitation
 from received_innovation import export_innovation
 from received_transition_glottal import export_transition_glottal
 from received_transition_innovation import export_transition_innovation
+from received_transition_tbe import export_transition_tbe
 from render_continuous import MODE_POSITIONS
 from resample_iq import convert_cs8, cs8_frames
 from salvage_msc_packets import salvage
@@ -171,6 +172,9 @@ def add_broadcast_outputs(report, out, transport_dir, services_by_dump):
         transition_path = transport_dir / "direct-transition-innovation.npz"
         transition = export_transition_innovation(projection, transition_path)
         report["direct_transition_innovation"] = dict(file=str(transition_path.relative_to(out)), **transition)
+        tbe_path = transport_dir / "direct-transition-tbe.npz"
+        tbe = export_transition_tbe(projection, tbe_path)
+        report["direct_transition_tbe"] = dict(file=str(tbe_path.relative_to(out)), **tbe)
         gain_bounds_path = transport_dir / "direct-gain-bounds.npz"
         gain_bounds = export_gain_bounds(projection, gain_bounds_path)
         report["direct_gain_bounds"] = dict(file=str(gain_bounds_path.relative_to(out)), **gain_bounds)

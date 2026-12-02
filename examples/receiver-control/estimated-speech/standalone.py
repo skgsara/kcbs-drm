@@ -66,6 +66,8 @@ def main():
         receipt = dict(runtime_manifest_sha256=digest(HERE / 'runtime-files.json'), receiver_files=len(assets),
                        iq_sha256=pinned['source_sha256'], dream_sha256=digest(binary), native_projection_sha256=projection,
                        transition_innovation_sha256=digest(out / report['direct_transition_innovation']['file']),
+                       transition_tbe_sha256=digest(out / report['direct_transition_tbe']['file']),
+                       observed_transition_tbe_words=report['direct_transition_tbe']['observed_transition_words'],
                        playback_pcm_sha256=wav, consumed_iq_pairs=report['consumed_sample_pairs'],
                        estimated_samples=report['estimated_speech']['estimated_samples'],
                        verified_audio_words=report['audio']['supplied_words'])

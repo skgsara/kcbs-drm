@@ -57,6 +57,8 @@ def run(iq, dream, refined):
                 raise ValueError("Registered native excerpt differs")
             clips.append(dict(first_native_word=start, words=count, signed_pcm_sha256=expected))
         return dict(**receipt, model_sha256=music["model_sha256"], refinement_sha256=music["refinement_sha256"],
+                    transition_tbe_sha256=original.digest(root / report["direct_transition_tbe"]["file"]),
+                    observed_transition_tbe_words=report["direct_transition_tbe"]["observed_transition_words"],
                     iq_sha256=original.IQ_SHA, projection_sha256=projection, estimated_slots=1320,
                     first_native_word=first, full_pcm_s16le_sha256=FULL_PCM, full_wav_sha256=item["sha256"],
                     checked_excerpts=clips, verified_audio_words=report["audio"]["supplied_words"])

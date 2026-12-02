@@ -99,6 +99,8 @@ def verify(output):
         raise ValueError("The registered 12 s PCM slice differs from the published music estimate")
     return dict(iq_sha256=IQ_SHA, service_id="A00002", consumed_iq_pairs=report["consumed_sample_pairs"],
                 native_projection_sha256=projection, model_sha256=music["model_sha256"],
+                transition_tbe_sha256=digest(output / report["direct_transition_tbe"]["file"]),
+                observed_transition_tbe_words=report["direct_transition_tbe"]["observed_transition_words"],
                 verified_audio_words=report["audio"]["supplied_words"], estimated_slots=music["received_slots"],
                 estimated_samples=music["estimated_samples"], silence_samples=music["silence_samples"],
                 first_native_word=first_word, full_wav_sha256=entry["sha256"], full_pcm_s16le_sha256=all_pcm,

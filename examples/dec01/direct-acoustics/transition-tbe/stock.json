@@ -1,0 +1,1617 @@
+{
+  "protocol_sha256": "ede42d9efa6237f0bdad9e3feadf5ac3230af11aa32122ccdccc6b920176fb17",
+  "stock_source_sha256": {
+    "lib_dec/acelp_core_dec.c": "c36ff3bc12354f88cd009926995f5218a2e8759ad0b6aaaa04d63aafcfff73a9",
+    "lib_dec/swb_tbe_dec.c": "849ec1dd824c6b04422df5e66215cc54807289c742016b9c8507c22dda7bdaba",
+    "lib_dec/transition_dec.c": "6049aab358f3314f46678d1e5d0de71f934db58128ade93296fa0197159dcb1b",
+    "lib_com/bitstream.c": "801448e98e002c31cd6c9a626b73e4eb6e0b9bf929875725ae53a7b90200a6cc"
+  },
+  "original_decoder_sha256": "e07384175dad995379fb738a79e949cd2d25b002f65ad0fa6bda6b8f7a1f0184",
+  "hook_sha256": "09ace9458d933e29f45cc2f5066b35d2325f21a07c90f0d174d6e58a7017cafc",
+  "python_hooks_sha256": "abd91205dd5e4806944dacebee8913134b41867c170138f40f94edb193cc5b54",
+  "fields_sha256": "01af6ca851d0af228b541889f501e3d8a9b539917f59f70f0a3e5f7a5054a1a7",
+  "checker_sha256": "971245b9174fcf3a6fb87a4ce5e8e11c1dcf663c34c61c7f669ee133f48c4eac",
+  "class_start": {
+    "1": 233,
+    "2": 232,
+    "3": 230,
+    "4": 227,
+    "64": 231,
+    "128": 227,
+    "192": 233
+  },
+  "widths": {
+    "shape": 5,
+    "frame": 5,
+    "q0": 4,
+    "q1": 4,
+    "q2": 3,
+    "q3": 3,
+    "q4": 3,
+    "mirror": 2,
+    "grid": 2
+  },
+  "transition_words": 3071,
+  "sources": {
+    "kss": {
+      "words": 7560,
+      "transition_words": 556,
+      "mode_counts": {
+        "60": 205,
+        "61": 64,
+        "62": 174,
+        "63": 113
+      },
+      "true_layout_observations": [
+        {
+          "tc": 1,
+          "start": 233,
+          "words": 287
+        },
+        {
+          "tc": 2,
+          "start": 232,
+          "words": 56
+        },
+        {
+          "tc": 3,
+          "start": 230,
+          "words": 1
+        },
+        {
+          "tc": 4,
+          "start": 227,
+          "words": 7
+        },
+        {
+          "tc": 64,
+          "start": 231,
+          "words": 12
+        },
+        {
+          "tc": 128,
+          "start": 227,
+          "words": 2
+        },
+        {
+          "tc": 192,
+          "start": 233,
+          "words": 191
+        }
+      ],
+      "control_mode_counts": {
+        "50": 528,
+        "51": 553,
+        "52": 625,
+        "53": 791,
+        "58": 1081,
+        "59": 611,
+        "5a": 323,
+        "5b": 251,
+        "98": 10,
+        "99": 106,
+        "9a": 34,
+        "9b": 51
+      },
+      "exact_indices": {
+        "62": {
+          "shape": 174,
+          "frame": 174,
+          "q0": 174,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 174,
+          "mirror": 174,
+          "grid": 174
+        },
+        "60": {
+          "shape": 0,
+          "frame": 1,
+          "q0": 0,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 17
+        },
+        "63": {
+          "shape": 113,
+          "frame": 113,
+          "q0": 113,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 113,
+          "mirror": 113,
+          "grid": 113
+        },
+        "61": {
+          "shape": 0,
+          "frame": 0,
+          "q0": 0,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 8
+        }
+      },
+      "exact_bits": {
+        "62": {
+          "shape": 870,
+          "frame": 870,
+          "q0": 696,
+          "q1": 174,
+          "q2": 0,
+          "q3": 174,
+          "q4": 522,
+          "mirror": 348,
+          "grid": 348
+        },
+        "60": {
+          "shape": 0,
+          "frame": 229,
+          "q0": 169,
+          "q1": 49,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 115
+        },
+        "63": {
+          "shape": 565,
+          "frame": 565,
+          "q0": 452,
+          "q1": 113,
+          "q2": 0,
+          "q3": 113,
+          "q4": 339,
+          "mirror": 226,
+          "grid": 226
+        },
+        "61": {
+          "shape": 0,
+          "frame": 78,
+          "q0": 72,
+          "q1": 25,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 37
+        }
+      },
+      "stock_pcm_s16le_sha256": "85ecc3f512997a0b0ea1703482fc5ea4f7866eb419c5933f5b3050e567bb3038",
+      "full_stock_stream_sha256": "cae7937b2fc07b1fd5169afd054365e6c7820bf8f64b1a828877fd72a475cedf",
+      "native_projection_sha256": "b74df0ff4b55cf511dcc2451a8da62177e64788701bc6e6b5edc59072a7c6d68",
+      "trace_sha256": "157149f859d96f89f925d2e32b971bb166f22f66e87d019443f9f3d9a831e54b"
+    },
+    "fleurs": {
+      "words": 15660,
+      "transition_words": 1083,
+      "mode_counts": {
+        "60": 511,
+        "61": 304,
+        "62": 144,
+        "63": 124
+      },
+      "true_layout_observations": [
+        {
+          "tc": 1,
+          "start": 233,
+          "words": 268
+        },
+        {
+          "tc": 2,
+          "start": 232,
+          "words": 176
+        },
+        {
+          "tc": 3,
+          "start": 230,
+          "words": 118
+        },
+        {
+          "tc": 4,
+          "start": 227,
+          "words": 10
+        },
+        {
+          "tc": 64,
+          "start": 231,
+          "words": 136
+        },
+        {
+          "tc": 128,
+          "start": 227,
+          "words": 12
+        },
+        {
+          "tc": 192,
+          "start": 233,
+          "words": 363
+        }
+      ],
+      "control_mode_counts": {
+        "50": 691,
+        "51": 2292,
+        "52": 1273,
+        "53": 1935,
+        "58": 1536,
+        "59": 1097,
+        "5a": 300,
+        "5b": 247,
+        "68": 27,
+        "69": 24,
+        "6a": 37,
+        "6b": 12,
+        "99": 59,
+        "9b": 16
+      },
+      "exact_indices": {
+        "62": {
+          "shape": 144,
+          "frame": 144,
+          "q0": 144,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 144,
+          "mirror": 144,
+          "grid": 144
+        },
+        "60": {
+          "shape": 0,
+          "frame": 0,
+          "q0": 0,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 105
+        },
+        "63": {
+          "shape": 124,
+          "frame": 124,
+          "q0": 124,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 124,
+          "mirror": 124,
+          "grid": 124
+        },
+        "61": {
+          "shape": 0,
+          "frame": 0,
+          "q0": 0,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 12
+        }
+      },
+      "exact_bits": {
+        "62": {
+          "shape": 720,
+          "frame": 720,
+          "q0": 576,
+          "q1": 144,
+          "q2": 0,
+          "q3": 144,
+          "q4": 432,
+          "mirror": 288,
+          "grid": 288
+        },
+        "60": {
+          "shape": 0,
+          "frame": 554,
+          "q0": 549,
+          "q1": 187,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 259
+        },
+        "63": {
+          "shape": 620,
+          "frame": 620,
+          "q0": 496,
+          "q1": 124,
+          "q2": 0,
+          "q3": 124,
+          "q4": 372,
+          "mirror": 248,
+          "grid": 248
+        },
+        "61": {
+          "shape": 0,
+          "frame": 268,
+          "q0": 282,
+          "q1": 223,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 266
+        }
+      },
+      "stock_pcm_s16le_sha256": "c336631b9dca8e5ff88fd595598fa4c9dac05af8a565081b748581cf4c66972a",
+      "full_stock_stream_sha256": "19bcb386dbdec7903524bfb3062927fb6f13ac5f0f9cf8b5ef922c49e2c7c207",
+      "native_projection_sha256": "5468426696ddec7afb5b202d9560b8086cc8eb85645a569a2e9210abdbcf6328",
+      "trace_sha256": "73a94d7dea29d2ad014e19327a23377af5a5b02ca2982f6e30cc73a7c0079130"
+    },
+    "s05": {
+      "words": 3000,
+      "transition_words": 133,
+      "mode_counts": {
+        "60": 78,
+        "61": 49,
+        "62": 4,
+        "63": 2
+      },
+      "true_layout_observations": [
+        {
+          "tc": 1,
+          "start": 233,
+          "words": 6
+        },
+        {
+          "tc": 2,
+          "start": 232,
+          "words": 19
+        },
+        {
+          "tc": 3,
+          "start": 230,
+          "words": 22
+        },
+        {
+          "tc": 4,
+          "start": 227,
+          "words": 8
+        },
+        {
+          "tc": 64,
+          "start": 231,
+          "words": 31
+        },
+        {
+          "tc": 128,
+          "start": 227,
+          "words": 2
+        },
+        {
+          "tc": 192,
+          "start": 233,
+          "words": 45
+        }
+      ],
+      "control_mode_counts": {
+        "50": 86,
+        "51": 254,
+        "52": 515,
+        "53": 361,
+        "58": 248,
+        "59": 188,
+        "5a": 28,
+        "5b": 45,
+        "68": 2,
+        "69": 3,
+        "6a": 2,
+        "6b": 1,
+        "98": 1,
+        "99": 28,
+        "9a": 15,
+        "9b": 30
+      },
+      "exact_indices": {
+        "60": {
+          "shape": 0,
+          "frame": 0,
+          "q0": 0,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 3
+        },
+        "61": {
+          "shape": 0,
+          "frame": 0,
+          "q0": 0,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 0
+        },
+        "63": {
+          "shape": 2,
+          "frame": 2,
+          "q0": 2,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 2,
+          "mirror": 2,
+          "grid": 2
+        },
+        "62": {
+          "shape": 4,
+          "frame": 4,
+          "q0": 4,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 4,
+          "mirror": 4,
+          "grid": 4
+        }
+      },
+      "exact_bits": {
+        "60": {
+          "shape": 0,
+          "frame": 97,
+          "q0": 53,
+          "q1": 30,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 47
+        },
+        "61": {
+          "shape": 0,
+          "frame": 70,
+          "q0": 52,
+          "q1": 19,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 32
+        },
+        "63": {
+          "shape": 10,
+          "frame": 10,
+          "q0": 8,
+          "q1": 2,
+          "q2": 0,
+          "q3": 2,
+          "q4": 6,
+          "mirror": 4,
+          "grid": 4
+        },
+        "62": {
+          "shape": 20,
+          "frame": 20,
+          "q0": 16,
+          "q1": 4,
+          "q2": 0,
+          "q3": 4,
+          "q4": 12,
+          "mirror": 8,
+          "grid": 8
+        }
+      },
+      "stock_pcm_s16le_sha256": "89ebee53a393365b40c7f8c06b65f0ecd2e0d426b8402d4cf5acb3edc7c8e8f7",
+      "full_stock_stream_sha256": "05bfcb0bb53296d4bec0c97270d61a967200fa760a951c6aad6400e3b772409b",
+      "native_projection_sha256": "ef2de8c5208689d6451ac42e9a9694de426c8cf64aaa1c3ad536cd68c9e80743",
+      "trace_sha256": "478ca0a2aa88ee5ca0b1b6c793461018c3bfc0e21af52bd73e240afaa34dfd45"
+    },
+    "s10": {
+      "words": 3000,
+      "transition_words": 184,
+      "mode_counts": {
+        "60": 83,
+        "61": 32,
+        "62": 36,
+        "63": 33
+      },
+      "true_layout_observations": [
+        {
+          "tc": 1,
+          "start": 233,
+          "words": 69
+        },
+        {
+          "tc": 2,
+          "start": 232,
+          "words": 19
+        },
+        {
+          "tc": 3,
+          "start": 230,
+          "words": 5
+        },
+        {
+          "tc": 4,
+          "start": 227,
+          "words": 8
+        },
+        {
+          "tc": 64,
+          "start": 231,
+          "words": 21
+        },
+        {
+          "tc": 128,
+          "start": 227,
+          "words": 7
+        },
+        {
+          "tc": 192,
+          "start": 233,
+          "words": 55
+        }
+      ],
+      "control_mode_counts": {
+        "50": 64,
+        "51": 246,
+        "52": 395,
+        "53": 316,
+        "58": 289,
+        "59": 289,
+        "5a": 40,
+        "5b": 63,
+        "68": 5,
+        "6a": 8,
+        "6b": 7,
+        "99": 17,
+        "9a": 6,
+        "9b": 29
+      },
+      "exact_indices": {
+        "60": {
+          "shape": 0,
+          "frame": 0,
+          "q0": 0,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 1
+        },
+        "61": {
+          "shape": 0,
+          "frame": 0,
+          "q0": 0,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 0
+        },
+        "63": {
+          "shape": 33,
+          "frame": 33,
+          "q0": 33,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 33,
+          "mirror": 33,
+          "grid": 33
+        },
+        "62": {
+          "shape": 36,
+          "frame": 36,
+          "q0": 36,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 36,
+          "mirror": 36,
+          "grid": 36
+        }
+      },
+      "exact_bits": {
+        "60": {
+          "shape": 0,
+          "frame": 99,
+          "q0": 51,
+          "q1": 22,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 59
+        },
+        "61": {
+          "shape": 0,
+          "frame": 35,
+          "q0": 32,
+          "q1": 15,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 17
+        },
+        "63": {
+          "shape": 165,
+          "frame": 165,
+          "q0": 132,
+          "q1": 33,
+          "q2": 0,
+          "q3": 33,
+          "q4": 99,
+          "mirror": 66,
+          "grid": 66
+        },
+        "62": {
+          "shape": 180,
+          "frame": 180,
+          "q0": 144,
+          "q1": 36,
+          "q2": 0,
+          "q3": 36,
+          "q4": 108,
+          "mirror": 72,
+          "grid": 72
+        }
+      },
+      "stock_pcm_s16le_sha256": "fd052593fc840d438b232ffc4e7593f9ecd81e676ca58e3060dc60ba829889be",
+      "full_stock_stream_sha256": "d21b752d1c8732136cc42e401b5e6620bc871dded33ce8c9823874ace8f19cf0",
+      "native_projection_sha256": "b503ff0e1962f3d936fd7be760301bdbce1a516a5f8a980d970c6f5eccc826e6",
+      "trace_sha256": "e0fd16f4389dcac20c515b01d81ac310c2a67e9fdb26193e8528533f19113170"
+    },
+    "s15": {
+      "words": 3000,
+      "transition_words": 144,
+      "mode_counts": {
+        "60": 80,
+        "61": 60,
+        "62": 1,
+        "63": 3
+      },
+      "true_layout_observations": [
+        {
+          "tc": 1,
+          "start": 233,
+          "words": 4
+        },
+        {
+          "tc": 2,
+          "start": 232,
+          "words": 26
+        },
+        {
+          "tc": 3,
+          "start": 230,
+          "words": 32
+        },
+        {
+          "tc": 4,
+          "start": 227,
+          "words": 2
+        },
+        {
+          "tc": 64,
+          "start": 231,
+          "words": 34
+        },
+        {
+          "tc": 128,
+          "start": 227,
+          "words": 3
+        },
+        {
+          "tc": 192,
+          "start": 233,
+          "words": 43
+        }
+      ],
+      "control_mode_counts": {
+        "50": 83,
+        "51": 229,
+        "52": 350,
+        "53": 407,
+        "58": 239,
+        "59": 155,
+        "5a": 41,
+        "5b": 55,
+        "68": 66,
+        "69": 55,
+        "6a": 61,
+        "6b": 65,
+        "99": 30,
+        "9a": 25,
+        "9b": 82
+      },
+      "exact_indices": {
+        "61": {
+          "shape": 0,
+          "frame": 0,
+          "q0": 0,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 3
+        },
+        "63": {
+          "shape": 3,
+          "frame": 3,
+          "q0": 3,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 3,
+          "mirror": 3,
+          "grid": 3
+        },
+        "60": {
+          "shape": 0,
+          "frame": 0,
+          "q0": 0,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 2
+        },
+        "62": {
+          "shape": 1,
+          "frame": 1,
+          "q0": 1,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 1,
+          "mirror": 1,
+          "grid": 1
+        }
+      },
+      "exact_bits": {
+        "61": {
+          "shape": 0,
+          "frame": 92,
+          "q0": 71,
+          "q1": 28,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 49
+        },
+        "63": {
+          "shape": 15,
+          "frame": 15,
+          "q0": 12,
+          "q1": 3,
+          "q2": 0,
+          "q3": 3,
+          "q4": 9,
+          "mirror": 6,
+          "grid": 6
+        },
+        "60": {
+          "shape": 0,
+          "frame": 102,
+          "q0": 52,
+          "q1": 21,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 47
+        },
+        "62": {
+          "shape": 5,
+          "frame": 5,
+          "q0": 4,
+          "q1": 1,
+          "q2": 0,
+          "q3": 1,
+          "q4": 3,
+          "mirror": 2,
+          "grid": 2
+        }
+      },
+      "stock_pcm_s16le_sha256": "8b66e458b4e7deafb49151bef08a8c438f02f12beba1e3cb5941a061455bad6d",
+      "full_stock_stream_sha256": "1a4a3a6762d011dfd8823c01beb26b48de1fc4ad22e144963ea91aa2a1773c6c",
+      "native_projection_sha256": "172d452dc7465cae336f85a8b98932b318cbd6a12b042987c8183d48d09bcb49",
+      "trace_sha256": "dce7755efd6faa21916b6beb9f36a4031ce7ba2e59a501e10e61f0fcfb94a206"
+    },
+    "s20": {
+      "words": 3000,
+      "transition_words": 161,
+      "mode_counts": {
+        "60": 62,
+        "61": 18,
+        "62": 42,
+        "63": 39
+      },
+      "true_layout_observations": [
+        {
+          "tc": 1,
+          "start": 233,
+          "words": 81
+        },
+        {
+          "tc": 2,
+          "start": 232,
+          "words": 9
+        },
+        {
+          "tc": 3,
+          "start": 230,
+          "words": 4
+        },
+        {
+          "tc": 4,
+          "start": 227,
+          "words": 5
+        },
+        {
+          "tc": 64,
+          "start": 231,
+          "words": 3
+        },
+        {
+          "tc": 128,
+          "start": 227,
+          "words": 3
+        },
+        {
+          "tc": 192,
+          "start": 233,
+          "words": 56
+        }
+      ],
+      "control_mode_counts": {
+        "50": 72,
+        "51": 201,
+        "52": 279,
+        "53": 227,
+        "58": 323,
+        "59": 274,
+        "5a": 69,
+        "5b": 53,
+        "68": 3,
+        "69": 2,
+        "6a": 6,
+        "6b": 12,
+        "99": 20,
+        "9a": 5,
+        "9b": 32
+      },
+      "exact_indices": {
+        "62": {
+          "shape": 42,
+          "frame": 42,
+          "q0": 42,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 42,
+          "mirror": 42,
+          "grid": 42
+        },
+        "61": {
+          "shape": 0,
+          "frame": 0,
+          "q0": 0,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 0
+        },
+        "60": {
+          "shape": 0,
+          "frame": 0,
+          "q0": 1,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 3
+        },
+        "63": {
+          "shape": 39,
+          "frame": 39,
+          "q0": 39,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 39,
+          "mirror": 39,
+          "grid": 39
+        }
+      },
+      "exact_bits": {
+        "62": {
+          "shape": 210,
+          "frame": 210,
+          "q0": 168,
+          "q1": 42,
+          "q2": 0,
+          "q3": 42,
+          "q4": 126,
+          "mirror": 84,
+          "grid": 84
+        },
+        "61": {
+          "shape": 0,
+          "frame": 20,
+          "q0": 23,
+          "q1": 7,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 10
+        },
+        "60": {
+          "shape": 0,
+          "frame": 83,
+          "q0": 49,
+          "q1": 14,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 37
+        },
+        "63": {
+          "shape": 195,
+          "frame": 195,
+          "q0": 156,
+          "q1": 39,
+          "q2": 0,
+          "q3": 39,
+          "q4": 117,
+          "mirror": 78,
+          "grid": 78
+        }
+      },
+      "stock_pcm_s16le_sha256": "4ebdd5b038bdb7742c25ff2fc3adcbe886e2458a77327f6483171adc95806f3d",
+      "full_stock_stream_sha256": "931e674f452bd3d3913a8a8628fb0f41de05857383f521c856a4267046cab7e2",
+      "native_projection_sha256": "00abadab0851ea729a06875f5322db6cfaaac8015dc5565cbd0f03d6399550ce",
+      "trace_sha256": "c7b56822a65f93f39a9b1ca05d0c5742fb952c5fba46823a879aa59b01236c19"
+    },
+    "s25": {
+      "words": 3000,
+      "transition_words": 195,
+      "mode_counts": {
+        "60": 109,
+        "61": 79,
+        "62": 4,
+        "63": 3
+      },
+      "true_layout_observations": [
+        {
+          "tc": 1,
+          "start": 233,
+          "words": 7
+        },
+        {
+          "tc": 2,
+          "start": 232,
+          "words": 29
+        },
+        {
+          "tc": 3,
+          "start": 230,
+          "words": 47
+        },
+        {
+          "tc": 4,
+          "start": 227,
+          "words": 3
+        },
+        {
+          "tc": 64,
+          "start": 231,
+          "words": 40
+        },
+        {
+          "tc": 128,
+          "start": 227,
+          "words": 1
+        },
+        {
+          "tc": 192,
+          "start": 233,
+          "words": 68
+        }
+      ],
+      "control_mode_counts": {
+        "50": 165,
+        "51": 204,
+        "52": 484,
+        "53": 378,
+        "58": 247,
+        "59": 161,
+        "5a": 17,
+        "5b": 34,
+        "99": 5,
+        "9a": 3,
+        "9b": 8
+      },
+      "exact_indices": {
+        "60": {
+          "shape": 0,
+          "frame": 0,
+          "q0": 0,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 3
+        },
+        "61": {
+          "shape": 0,
+          "frame": 0,
+          "q0": 0,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 2
+        },
+        "62": {
+          "shape": 4,
+          "frame": 4,
+          "q0": 4,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 4,
+          "mirror": 4,
+          "grid": 4
+        },
+        "63": {
+          "shape": 3,
+          "frame": 3,
+          "q0": 3,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 3,
+          "mirror": 3,
+          "grid": 3
+        }
+      },
+      "exact_bits": {
+        "60": {
+          "shape": 0,
+          "frame": 141,
+          "q0": 74,
+          "q1": 36,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 55
+        },
+        "61": {
+          "shape": 0,
+          "frame": 109,
+          "q0": 88,
+          "q1": 50,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 52
+        },
+        "62": {
+          "shape": 20,
+          "frame": 20,
+          "q0": 16,
+          "q1": 4,
+          "q2": 0,
+          "q3": 4,
+          "q4": 12,
+          "mirror": 8,
+          "grid": 8
+        },
+        "63": {
+          "shape": 15,
+          "frame": 15,
+          "q0": 12,
+          "q1": 3,
+          "q2": 0,
+          "q3": 3,
+          "q4": 9,
+          "mirror": 6,
+          "grid": 6
+        }
+      },
+      "stock_pcm_s16le_sha256": "3cd9691036e4124c9c0b17fd0c5cbfa7d84a6fbf50d8c07e64dc6a6a11c55486",
+      "full_stock_stream_sha256": "6f5701469648daae1ba69e3621b05fd12d8f91e0b500de86b68c7dc1a5f62352",
+      "native_projection_sha256": "02283c27dec8b0ba2cd87c9dca51562cdf3f511c11882d291334566d4cde76ea",
+      "trace_sha256": "a8005a7b740b2459c3241044718853fd5d5b8839633d5754e83c7b03ebc762d9"
+    },
+    "s30": {
+      "words": 3000,
+      "transition_words": 212,
+      "mode_counts": {
+        "60": 93,
+        "61": 80,
+        "62": 27,
+        "63": 12
+      },
+      "true_layout_observations": [
+        {
+          "tc": 1,
+          "start": 233,
+          "words": 39
+        },
+        {
+          "tc": 2,
+          "start": 232,
+          "words": 65
+        },
+        {
+          "tc": 3,
+          "start": 230,
+          "words": 9
+        },
+        {
+          "tc": 4,
+          "start": 227,
+          "words": 6
+        },
+        {
+          "tc": 64,
+          "start": 231,
+          "words": 17
+        },
+        {
+          "tc": 128,
+          "start": 227,
+          "words": 3
+        },
+        {
+          "tc": 192,
+          "start": 233,
+          "words": 73
+        }
+      ],
+      "control_mode_counts": {
+        "50": 131,
+        "51": 228,
+        "52": 341,
+        "53": 340,
+        "58": 491,
+        "59": 327,
+        "5a": 46,
+        "5b": 73,
+        "68": 15,
+        "69": 16,
+        "6a": 18,
+        "6b": 5,
+        "98": 1,
+        "99": 37,
+        "9a": 18,
+        "9b": 87
+      },
+      "exact_indices": {
+        "60": {
+          "shape": 0,
+          "frame": 0,
+          "q0": 0,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 4
+        },
+        "61": {
+          "shape": 0,
+          "frame": 0,
+          "q0": 0,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 2
+        },
+        "62": {
+          "shape": 27,
+          "frame": 27,
+          "q0": 27,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 27,
+          "mirror": 27,
+          "grid": 27
+        },
+        "63": {
+          "shape": 12,
+          "frame": 12,
+          "q0": 12,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 12,
+          "mirror": 12,
+          "grid": 12
+        }
+      },
+      "exact_bits": {
+        "60": {
+          "shape": 0,
+          "frame": 108,
+          "q0": 71,
+          "q1": 25,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 46
+        },
+        "61": {
+          "shape": 0,
+          "frame": 90,
+          "q0": 98,
+          "q1": 39,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 38
+        },
+        "62": {
+          "shape": 135,
+          "frame": 135,
+          "q0": 108,
+          "q1": 27,
+          "q2": 0,
+          "q3": 27,
+          "q4": 81,
+          "mirror": 54,
+          "grid": 54
+        },
+        "63": {
+          "shape": 60,
+          "frame": 60,
+          "q0": 48,
+          "q1": 12,
+          "q2": 0,
+          "q3": 12,
+          "q4": 36,
+          "mirror": 24,
+          "grid": 24
+        }
+      },
+      "stock_pcm_s16le_sha256": "8b9da167f3f4e39abb2767d90a9cd13e1f3ca729d83346049678a6fd3d3b26a4",
+      "full_stock_stream_sha256": "0c23f27a7d8679553a37e2e908ad07a12cc3506e99e7fd1c8f4a2116b32d8550",
+      "native_projection_sha256": "b31c427af74bd573850529c76cace19a5bc8cc532dcc90008e0984ced395610c",
+      "trace_sha256": "d6954e439d1334e51ef75b82e8222a319cc89cd281af6040f05ef47b4f9badd7"
+    },
+    "s35": {
+      "words": 3000,
+      "transition_words": 210,
+      "mode_counts": {
+        "60": 126,
+        "61": 64,
+        "62": 10,
+        "63": 10
+      },
+      "true_layout_observations": [
+        {
+          "tc": 1,
+          "start": 233,
+          "words": 20
+        },
+        {
+          "tc": 2,
+          "start": 232,
+          "words": 16
+        },
+        {
+          "tc": 3,
+          "start": 230,
+          "words": 40
+        },
+        {
+          "tc": 4,
+          "start": 227,
+          "words": 8
+        },
+        {
+          "tc": 64,
+          "start": 231,
+          "words": 58
+        },
+        {
+          "tc": 128,
+          "start": 227,
+          "words": 4
+        },
+        {
+          "tc": 192,
+          "start": 233,
+          "words": 64
+        }
+      ],
+      "control_mode_counts": {
+        "50": 208,
+        "51": 239,
+        "52": 476,
+        "53": 446,
+        "58": 306,
+        "59": 190,
+        "5a": 50,
+        "5b": 45
+      },
+      "exact_indices": {
+        "63": {
+          "shape": 10,
+          "frame": 10,
+          "q0": 10,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 10,
+          "mirror": 10,
+          "grid": 10
+        },
+        "61": {
+          "shape": 0,
+          "frame": 0,
+          "q0": 0,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 0
+        },
+        "62": {
+          "shape": 10,
+          "frame": 10,
+          "q0": 10,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 10,
+          "mirror": 10,
+          "grid": 10
+        },
+        "60": {
+          "shape": 0,
+          "frame": 0,
+          "q0": 0,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 2
+        }
+      },
+      "exact_bits": {
+        "63": {
+          "shape": 50,
+          "frame": 50,
+          "q0": 40,
+          "q1": 10,
+          "q2": 0,
+          "q3": 10,
+          "q4": 30,
+          "mirror": 20,
+          "grid": 20
+        },
+        "61": {
+          "shape": 0,
+          "frame": 76,
+          "q0": 54,
+          "q1": 36,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 51
+        },
+        "62": {
+          "shape": 50,
+          "frame": 50,
+          "q0": 40,
+          "q1": 10,
+          "q2": 0,
+          "q3": 10,
+          "q4": 30,
+          "mirror": 20,
+          "grid": 20
+        },
+        "60": {
+          "shape": 0,
+          "frame": 153,
+          "q0": 125,
+          "q1": 36,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 85
+        }
+      },
+      "stock_pcm_s16le_sha256": "04ee9bbf0b9ee42e2e2875895829e4a94ed2b4218a88c2557306577ef492531b",
+      "full_stock_stream_sha256": "04f1f5421c1ee119ffe4783fdc5fced9b18677ee4abed126666c8a83214b3376",
+      "native_projection_sha256": "a0a3afb2cc2207cecca110e33ca40adce1d46074e1ca9c1cc863d9eade886797",
+      "trace_sha256": "46fedf16fc5c567f415a88ba614eaf823076c836238ef764778f07ee4df04cc0"
+    },
+    "s40": {
+      "words": 3000,
+      "transition_words": 193,
+      "mode_counts": {
+        "60": 96,
+        "61": 48,
+        "62": 27,
+        "63": 22
+      },
+      "true_layout_observations": [
+        {
+          "tc": 1,
+          "start": 233,
+          "words": 49
+        },
+        {
+          "tc": 2,
+          "start": 232,
+          "words": 42
+        },
+        {
+          "tc": 3,
+          "start": 230,
+          "words": 4
+        },
+        {
+          "tc": 4,
+          "start": 227,
+          "words": 2
+        },
+        {
+          "tc": 64,
+          "start": 231,
+          "words": 19
+        },
+        {
+          "tc": 192,
+          "start": 233,
+          "words": 77
+        }
+      ],
+      "control_mode_counts": {
+        "50": 154,
+        "51": 258,
+        "52": 404,
+        "53": 352,
+        "58": 289,
+        "59": 173,
+        "5a": 34,
+        "5b": 104,
+        "68": 1,
+        "69": 1,
+        "98": 1,
+        "99": 19,
+        "9a": 32,
+        "9b": 52
+      },
+      "exact_indices": {
+        "60": {
+          "shape": 0,
+          "frame": 0,
+          "q0": 0,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 4
+        },
+        "63": {
+          "shape": 22,
+          "frame": 22,
+          "q0": 22,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 22,
+          "mirror": 22,
+          "grid": 22
+        },
+        "61": {
+          "shape": 0,
+          "frame": 0,
+          "q0": 0,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 2
+        },
+        "62": {
+          "shape": 27,
+          "frame": 27,
+          "q0": 27,
+          "q1": 0,
+          "q2": 0,
+          "q3": 0,
+          "q4": 27,
+          "mirror": 27,
+          "grid": 27
+        }
+      },
+      "exact_bits": {
+        "60": {
+          "shape": 0,
+          "frame": 131,
+          "q0": 66,
+          "q1": 29,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 65
+        },
+        "63": {
+          "shape": 110,
+          "frame": 110,
+          "q0": 88,
+          "q1": 22,
+          "q2": 0,
+          "q3": 22,
+          "q4": 66,
+          "mirror": 44,
+          "grid": 44
+        },
+        "61": {
+          "shape": 0,
+          "frame": 58,
+          "q0": 52,
+          "q1": 24,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "mirror": 0,
+          "grid": 25
+        },
+        "62": {
+          "shape": 135,
+          "frame": 135,
+          "q0": 108,
+          "q1": 27,
+          "q2": 0,
+          "q3": 27,
+          "q4": 81,
+          "mirror": 54,
+          "grid": 54
+        }
+      },
+      "stock_pcm_s16le_sha256": "e1dfa8edf502fe75b94e50bd3b560341959f553d4d8cc96ad9cebf8c72316915",
+      "full_stock_stream_sha256": "bfa6ebef01491e8ebbc54a8d61e94daf0548805b2260b042dc206eff23861023",
+      "native_projection_sha256": "67e2d7105624928105b4a26acb2bc413be744b989e54a8f07b9f040bd6d3e370",
+      "trace_sha256": "30830f72a28e725ead30867b79fc50de355e0468e78b54c86a745788bc66d3a5"
+    }
+  }
+}
