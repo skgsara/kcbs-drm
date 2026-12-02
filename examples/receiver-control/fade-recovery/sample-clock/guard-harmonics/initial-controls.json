@@ -1,0 +1,307 @@
+{
+  "cases": {
+    "fast": {
+      "input_ppm": 450,
+      "measured": {
+        "qualified": true,
+        "ppm": 448.7130034530651,
+        "retained": 4,
+        "direct": [
+          {
+            "harmonic": 1,
+            "ppm": 452.7440333221951,
+            "line_db": 36.84170084900026,
+            "interior": true
+          },
+          {
+            "harmonic": 2,
+            "ppm": 448.21691988052714,
+            "line_db": 35.55386219887313,
+            "interior": true
+          },
+          {
+            "harmonic": 3,
+            "ppm": 445.90955071283946,
+            "line_db": 31.3310544507941,
+            "interior": true
+          },
+          {
+            "harmonic": 4,
+            "ppm": 449.209087025603,
+            "line_db": 25.612322686950883,
+            "interior": true
+          }
+        ],
+        "displaced": [
+          {
+            "harmonic": 1,
+            "ppm": 425.8267388646194,
+            "line_db": 10.407250622301342,
+            "interior": true
+          },
+          {
+            "harmonic": 2,
+            "ppm": 686.1351453045472,
+            "line_db": 6.720620786618321,
+            "interior": true
+          },
+          {
+            "harmonic": 3,
+            "ppm": 3724.975393782744,
+            "line_db": 7.404551235765201,
+            "interior": true
+          },
+          {
+            "harmonic": 4,
+            "ppm": 2225.174376876756,
+            "line_db": 6.529933203718894,
+            "interior": true
+          }
+        ]
+      }
+    },
+    "slow": {
+      "input_ppm": -450,
+      "measured": {
+        "qualified": true,
+        "ppm": -450.06589628741267,
+        "retained": 4,
+        "direct": [
+          {
+            "harmonic": 1,
+            "ppm": -440.89579941764134,
+            "line_db": 31.169998738336325,
+            "interior": true
+          },
+          {
+            "harmonic": 2,
+            "ppm": -451.4686238367934,
+            "line_db": 30.93293776214727,
+            "interior": true
+          },
+          {
+            "harmonic": 3,
+            "ppm": -450.8675214500121,
+            "line_db": 30.857217538878793,
+            "interior": true
+          },
+          {
+            "harmonic": 4,
+            "ppm": -449.2642711248133,
+            "line_db": 29.398061886914356,
+            "interior": true
+          }
+        ],
+        "displaced": [
+          {
+            "harmonic": 1,
+            "ppm": -568.767873016327,
+            "line_db": 9.482863943631493,
+            "interior": true
+          },
+          {
+            "harmonic": 2,
+            "ppm": 139.4669379520034,
+            "line_db": 7.931034226581301,
+            "interior": true
+          },
+          {
+            "harmonic": 3,
+            "ppm": -432.88093102445504,
+            "line_db": 6.7718290118183635,
+            "interior": true
+          },
+          {
+            "harmonic": 4,
+            "ppm": -484.2781078529394,
+            "line_db": 5.360258492284784,
+            "interior": true
+          }
+        ]
+      }
+    },
+    "common": {
+      "input_ppm": 0,
+      "measured": {
+        "qualified": true,
+        "ppm": -1.6670312248834307,
+        "retained": 4,
+        "direct": [
+          {
+            "harmonic": 1,
+            "ppm": -0.6738790007905967,
+            "line_db": 37.27829999524288,
+            "interior": true
+          },
+          {
+            "harmonic": 2,
+            "ppm": -2.6601834489762646,
+            "line_db": 36.04730789867338,
+            "interior": true
+          },
+          {
+            "harmonic": 3,
+            "ppm": -3.781868197418387,
+            "line_db": 32.14356232374489,
+            "interior": true
+          },
+          {
+            "harmonic": 4,
+            "ppm": -0.00779387069845446,
+            "line_db": 25.67835352672422,
+            "interior": true
+          }
+        ],
+        "displaced": [
+          {
+            "harmonic": 1,
+            "ppm": -15.725660757842283,
+            "line_db": 12.86102207722986,
+            "interior": true
+          },
+          {
+            "harmonic": 2,
+            "ppm": 34.142074542273804,
+            "line_db": 11.693578989596487,
+            "interior": true
+          },
+          {
+            "harmonic": 3,
+            "ppm": 3309.497909449293,
+            "line_db": 6.256475437491606,
+            "interior": true
+          },
+          {
+            "harmonic": 4,
+            "ppm": 65.12283175311495,
+            "line_db": 6.395108370263149,
+            "interior": true
+          }
+        ]
+      }
+    },
+    "multipath": {
+      "input_ppm": -450,
+      "measured": {
+        "qualified": false,
+        "ppm": null,
+        "retained": 4,
+        "direct": [
+          {
+            "harmonic": 1,
+            "ppm": -445.03257118056655,
+            "line_db": 35.919721058580116,
+            "interior": true
+          },
+          {
+            "harmonic": 2,
+            "ppm": -455.74602676974035,
+            "line_db": 32.06372367770655,
+            "interior": true
+          },
+          {
+            "harmonic": 3,
+            "ppm": -448.5389659960977,
+            "line_db": 27.71258265507089,
+            "interior": true
+          },
+          {
+            "harmonic": 4,
+            "ppm": 803.670613231399,
+            "line_db": 19.870290701703908,
+            "interior": true
+          }
+        ],
+        "displaced": [
+          {
+            "harmonic": 1,
+            "ppm": -626.1959847307708,
+            "line_db": 8.897460887520642,
+            "interior": true
+          },
+          {
+            "harmonic": 2,
+            "ppm": -396.5879010515513,
+            "line_db": 9.17057157419035,
+            "interior": true
+          },
+          {
+            "harmonic": 3,
+            "ppm": 1007.5869740340851,
+            "line_db": 5.257460848854309,
+            "interior": true
+          },
+          {
+            "harmonic": 4,
+            "ppm": -1734.4792364336097,
+            "line_db": 6.897680920383903,
+            "interior": true
+          }
+        ]
+      }
+    },
+    "regular_skips": {
+      "input_ppm": -450,
+      "measured": {
+        "qualified": true,
+        "ppm": 883.0942697976715,
+        "retained": 4,
+        "direct": [
+          {
+            "harmonic": 1,
+            "ppm": 885.610635225286,
+            "line_db": 36.653441913136334,
+            "interior": true
+          },
+          {
+            "harmonic": 2,
+            "ppm": 879.1439406085525,
+            "line_db": 33.1689175298241,
+            "interior": true
+          },
+          {
+            "harmonic": 3,
+            "ppm": 881.7804719205924,
+            "line_db": 29.185962666612323,
+            "interior": true
+          },
+          {
+            "harmonic": 4,
+            "ppm": 884.4080676747506,
+            "line_db": 22.302270252536896,
+            "interior": true
+          }
+        ],
+        "displaced": [
+          {
+            "harmonic": 1,
+            "ppm": 717.7561896520501,
+            "line_db": 10.365502522424615,
+            "interior": true
+          },
+          {
+            "harmonic": 2,
+            "ppm": 919.6605790108,
+            "line_db": 9.507952139783066,
+            "interior": true
+          },
+          {
+            "harmonic": 3,
+            "ppm": 921.5426149194172,
+            "line_db": 5.239619008761993,
+            "interior": true
+          },
+          {
+            "harmonic": 4,
+            "ppm": 3012.576795930689,
+            "line_db": 4.963939419698071,
+            "interior": true
+          }
+        ]
+      }
+    }
+  },
+  "passed": false,
+  "protocol": "2e5791b91b2db5153d2df7dd7c174dd2bad896e7f1a84a19b77c52f88a1eed1d",
+  "code": "d190586a9915ed71ca5a71a13dd0aa370df6302a647dc3f0bcf34af57e5f8061"
+}

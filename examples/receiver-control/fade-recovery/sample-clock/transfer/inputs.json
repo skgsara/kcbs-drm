@@ -1,0 +1,240 @@
+{
+  "protocol": "d07ff77ed6d40dac9834c8c9e14c4688ba0da1b3fbbda6e8025f7c5a6a4a49b0",
+  "metadata_code": "e1d9fbe1569b88b79183ac51dd9f872a0ddd196c495dabace2cdb8b8ef882626",
+  "earlier_wide_protocol": "6e37e498f8abbb255d922ef733e1f4a4f11cd054446fe360caeb82ac3e1143be",
+  "wide_estimator": "3564c659921b58a58318e4b464d901e1896291e6e8c4bac17b164894b4233876",
+  "earlier_estimator": "685f3f7674b6ef7eb792016e11a82e682cb932decbe33b3551a692ed0fbf8deb",
+  "calibration": "58100766361ef5f7b9e4f85eaa0b1c83cb2c6f3fbfb86ec7f5f54f3d7f24b811",
+  "sources": {
+    "nov27-131709": {
+      "path": "work/dec02-spectrum/long-broadcast/3205.wav",
+      "sha256": "c2c23a6768d836a71a25086ea0a6e4155a3657fab132e4ace0d132e3aa93560e",
+      "provenance": "chronology anchor nov27-1317",
+      "nominal_rate": 12000,
+      "source_frames": 21400576,
+      "seconds": 1783.3813333333333,
+      "windows": 111,
+      "excluded": null
+    },
+    "original-3205": {
+      "path": "work/captures/web888.web-sdr.net_2026-11-15T10_58_00Z_3205.00_iq.wav",
+      "sha256": "39d8c862b82af3797531f4df53c374c220f89e6d95e8c1746000c445633959f0",
+      "provenance": "eight-second RF survey; new wide screening",
+      "nominal_rate": 12000,
+      "source_frames": 2398720,
+      "seconds": 199.89333333333335,
+      "windows": 12,
+      "excluded": null
+    },
+    "edogawa": {
+      "path": "examples/nov27/validation/swb-gsc/7l4iou-6140-20261128T0002Z-iq48.flac",
+      "sha256": "e04f6ff1cd41eb3cfe84046f04de425ee129268494667ce4e76246365445f9df",
+      "provenance": "eight-second RF survey; new wide screening",
+      "nominal_rate": 48000,
+      "source_frames": 8640000,
+      "seconds": 180.0,
+      "windows": 11,
+      "excluded": null
+    },
+    "10min-2026-11-27T12_15_02Z_3205.00_iq.wav": {
+      "path": "work/dec02-spectrum/fade-recovery/narrow-lines/transfer/inputs/10min-2026-11-27T12_15_02Z_3205.00_iq.wav",
+      "sha256": "8ba5576dc9ab560c14a1de3b7def1a176c2f3e95010dfabe890ab002f40bb624",
+      "provenance": "narrow-line transfer inventory",
+      "nominal_rate": 12000,
+      "source_frames": 7330304,
+      "seconds": 610.8586666666666,
+      "windows": 38,
+      "excluded": null
+    },
+    "2026-11-27T12_09_09Z_3205.00_iq.wav": {
+      "path": "work/dec02-spectrum/fade-recovery/narrow-lines/transfer/inputs/2026-11-27T12_09_09Z_3205.00_iq.wav",
+      "sha256": "3a557ddb03d27afe1981d437012ee74ac3e04b1d548b532766aaa5f0879b0ed8",
+      "provenance": "narrow-line transfer inventory",
+      "nominal_rate": 12000,
+      "source_frames": 1534464,
+      "seconds": 127.872,
+      "windows": 7,
+      "excluded": "fewer than 8 complete windows"
+    },
+    "2026-11-27T12_11_22Z_3205.00_iq.wav": {
+      "path": "work/dec02-spectrum/fade-recovery/narrow-lines/transfer/inputs/2026-11-27T12_11_22Z_3205.00_iq.wav",
+      "sha256": "7b8aac35ed341b6e193385d119e89695529202dd4a3c14e8cca81bc6d7a78094",
+      "provenance": "narrow-line transfer inventory",
+      "nominal_rate": 12000,
+      "source_frames": 2244096,
+      "seconds": 187.008,
+      "windows": 11,
+      "excluded": null
+    },
+    "20261128T1300Z-yokohama-3205khz-segment-001-iq48.wav": {
+      "path": "work/dec02-spectrum/fade-recovery/narrow-lines/transfer/inputs/20261128T1300Z-yokohama-3205khz-segment-001-iq48.wav",
+      "sha256": "f0629bddfc1d5e74fe89f32f582bc53f12d6c5cd18f2b3f462cc192004fb6401",
+      "provenance": "narrow-line transfer inventory",
+      "nominal_rate": 48000,
+      "source_frames": 54720000,
+      "seconds": 1140.0,
+      "windows": 71,
+      "excluded": null
+    },
+    "20261128T1300Z-yokohama-3205khz-segment-002-iq48.wav": {
+      "path": "work/dec02-spectrum/fade-recovery/narrow-lines/transfer/inputs/20261128T1300Z-yokohama-3205khz-segment-002-iq48.wav",
+      "sha256": "1d80f3c0d0caee3ba98513961dae58d95d38e663cd3d11793d7df9362767cec3",
+      "provenance": "narrow-line transfer inventory",
+      "nominal_rate": 48000,
+      "source_frames": 2625600,
+      "seconds": 54.7,
+      "windows": 3,
+      "excluded": "fewer than 8 complete windows"
+    },
+    "3205000-12k.cf32": {
+      "path": "work/dec02-spectrum/fade-recovery/narrow-lines/transfer/inputs/3205000-12k.cf32",
+      "sha256": "e5569bdc82b8d33a6e1691a254593d54f07caa2d879aab082a7aa192a4462712",
+      "provenance": "narrow-line transfer inventory",
+      "nominal_rate": 12000,
+      "source_frames": 3600000,
+      "seconds": 300.0,
+      "windows": 18,
+      "excluded": "no independent calendar timestamp in inventory"
+    },
+    "58-02_2026-11-27T13_58_03Z_3205.00_iq.wav": {
+      "path": "work/dec02-spectrum/fade-recovery/narrow-lines/transfer/inputs/58-02_2026-11-27T13_58_03Z_3205.00_iq.wav",
+      "sha256": "0cee2d9e0b63354b8a7ada075c1cbd326fcf02a3117ddd2ba4ffbbf26fe4cf09",
+      "provenance": "narrow-line transfer inventory",
+      "nominal_rate": 12000,
+      "source_frames": 2891776,
+      "seconds": 240.98133333333334,
+      "windows": 15,
+      "excluded": null
+    },
+    "7l4iou-3205-43900392-iq12.wav": {
+      "path": "examples/nov27/validation/paired-43900392/7l4iou-3205-43900392-iq12.wav",
+      "sha256": "b452351d8987cd788a03b9058c9c71d4a9c306e702917ef1e96e3bdfae22b06a",
+      "provenance": "narrow-line transfer inventory",
+      "nominal_rate": 12000,
+      "source_frames": 288000,
+      "seconds": 24.0,
+      "windows": 1,
+      "excluded": "fewer than 8 complete windows"
+    },
+    "7l4iou-3205-43903388-iq12.wav": {
+      "path": "examples/nov27/validation/acelp-class-history/7l4iou-3205-43903388-iq12.wav",
+      "sha256": "3aa64f7a3084906c0144d7fc04f4525b038c9a7ef2c9bbfd6a33af871ad306a1",
+      "provenance": "narrow-line transfer inventory",
+      "nominal_rate": 12000,
+      "source_frames": 192000,
+      "seconds": 16.0,
+      "windows": 1,
+      "excluded": "fewer than 8 complete windows"
+    },
+    "KCBS2_20261127T061722Z_3205kHz_IQ.wav": {
+      "path": "work/dec02-spectrum/fade-recovery/narrow-lines/transfer/inputs/KCBS2_20261127T061722Z_3205kHz_IQ.wav",
+      "sha256": "c3a47ab1cbe110e3cb428660273dc3204acad4dd489a1a2d0509b5c49fa7190c",
+      "provenance": "narrow-line transfer inventory",
+      "nominal_rate": 12000,
+      "source_frames": 360000,
+      "seconds": 30.0,
+      "windows": 1,
+      "excluded": "fewer than 8 complete windows"
+    },
+    "hl5ntr.ddns.net_2026-03-16T19_49_43Z_3205.000_iq.wav": {
+      "path": "recordings/hl5ntr.ddns.net_2026-03-16T19_49_43Z_3205.000_iq.wav",
+      "sha256": "68477aaba22732c2f7c6cdfc6bf9ea11d2815efaab9401e7dc2a6798f5f43d35",
+      "provenance": "narrow-line transfer inventory",
+      "nominal_rate": 12000,
+      "source_frames": 1047040,
+      "seconds": 87.25333333333333,
+      "windows": 5,
+      "excluded": "fewer than 8 complete windows"
+    },
+    "hl5ntr.ddns.net_2026-03-16T19_51_14Z_3205.000_iq.wav": {
+      "path": "recordings/hl5ntr.ddns.net_2026-03-16T19_51_14Z_3205.000_iq.wav",
+      "sha256": "b6743c6b985029761231e9987d13b29c56fd0fc0549165f6bb311015ba231f1b",
+      "provenance": "narrow-line transfer inventory",
+      "nominal_rate": 12000,
+      "source_frames": 1340928,
+      "seconds": 111.744,
+      "windows": 6,
+      "excluded": "fewer than 8 complete windows"
+    },
+    "hl5ntr.ddns.net_2026-03-16T19_53_42Z_3205.000_iq.wav": {
+      "path": "recordings/hl5ntr.ddns.net_2026-03-16T19_53_42Z_3205.000_iq.wav",
+      "sha256": "11b057d569cfc2e803d6bf1799c99f12693f56aa36cf7bb47d09a47267633beb",
+      "provenance": "narrow-line transfer inventory",
+      "nominal_rate": 12000,
+      "source_frames": 10921472,
+      "seconds": 910.1226666666666,
+      "windows": 56,
+      "excluded": null
+    },
+    "jl1edu-3205-43897717-iq12.wav": {
+      "path": "examples/nov27/jl1edu-3205-43897717-iq12.wav",
+      "sha256": "6b8c4c9e62fdab34da385232c4c9155cfd1c64a70379e44d10ba4781287b5383",
+      "provenance": "narrow-line transfer inventory",
+      "nominal_rate": 12000,
+      "source_frames": 288000,
+      "seconds": 24.0,
+      "windows": 1,
+      "excluded": "fewer than 8 complete windows"
+    },
+    "jl1edu-3205-43900392-iq12.wav": {
+      "path": "examples/nov27/validation/paired-43900392/jl1edu-3205-43900392-iq12.wav",
+      "sha256": "97116019f94aa5457d9fdf2e521f79dba07b956a959e8a49c0d4358b46091671",
+      "provenance": "narrow-line transfer inventory",
+      "nominal_rate": 12000,
+      "source_frames": 288000,
+      "seconds": 24.0,
+      "windows": 1,
+      "excluded": "fewer than 8 complete windows"
+    },
+    "yokohama-3205.wav": {
+      "path": "examples/nov28/four-frequency/yokohama-3205.wav",
+      "sha256": "7198cdfe27c6ada997f42ece81708533ce5a56a40780915bb6658c81714aa0f3",
+      "provenance": "narrow-line transfer inventory",
+      "nominal_rate": 12000,
+      "source_frames": 1080000,
+      "seconds": 90.0,
+      "windows": 5,
+      "excluded": "fewer than 8 complete windows"
+    },
+    "yokohama-3205khz-iq48.flac": {
+      "path": "examples/nov28/dual-iq-1228/iq/yokohama-3205khz-iq48.flac",
+      "sha256": "b09928f6a61be8a9599727630b8ebf26e492533a332adc5bb509a38230be15e6",
+      "provenance": "narrow-line transfer inventory",
+      "nominal_rate": 48000,
+      "source_frames": 5760000,
+      "seconds": 120.0,
+      "windows": 7,
+      "excluded": "fewer than 8 complete windows"
+    },
+    "nov19-170052": {
+      "path": "work/dec02-spectrum/nov19-170052/170052.cs8",
+      "sha256": "59cc8ec14ca8c7ac3c55e740e07367a04fb31fdd42654f40989b1018a28d77e3",
+      "provenance": "November 19 native 912 kHz receiver receipts",
+      "nominal_rate": 912000,
+      "source_frames": 48975360,
+      "seconds": 53.701052631578946,
+      "windows": 3,
+      "excluded": "fewer than 8 complete windows"
+    },
+    "nov19-170940": {
+      "path": "work/dec02-spectrum/nov19-duet/170940.cs8",
+      "sha256": "ebfab80f511044e48966836b70516505c8ecccfce31c49277c9eae92908b3042",
+      "provenance": "November 19 native 912 kHz receiver receipts",
+      "nominal_rate": 912000,
+      "source_frames": 62746880,
+      "seconds": 68.80140350877193,
+      "windows": 4,
+      "excluded": "fewer than 8 complete windows"
+    },
+    "nov19-173139": {
+      "path": "work/dec01-iq/nov19-level/original.cs8",
+      "sha256": "0764eb4f22d318efdda8572efe78269796f6ae8bd6257b63738537c95617486f",
+      "provenance": "November 19 native 912 kHz receiver receipts",
+      "nominal_rate": 912000,
+      "source_frames": 298538240,
+      "seconds": 327.34456140350875,
+      "windows": 20,
+      "excluded": null
+    }
+  }
+}
