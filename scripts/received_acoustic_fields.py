@@ -6,6 +6,8 @@ from pathlib import Path
 import numpy as np
 
 from evs_direct_adaptive_filter import adaptive_excitation_filter
+from evs_direct_fd_bwe import BWE_CLASS, fd_bwe_fields
+from evs_direct_hq_harmonic import hq_harmonic_suffix
 from evs_direct_fec import FEC_CLASS_OPTIONS, generic_fec_class, generic_fec_history
 from evs_direct_gains import joint_gains
 from evs_direct_lsf import midpoint_lsf_weights
@@ -64,6 +66,9 @@ def export_acoustic_fields(projection, output):
         raise ValueError("inconsistent direct-slot projection dimensions")
     core_words = core_field_words(words, known)
     indices, energy = scaled_innovation_energy(core_words, known)
+    fd_bwe = fd_bwe_fields(words, known)
+    fd_bands = ("fd_bwe_level_6150_6550_hz", "fd_bwe_level_7150_7550_hz", "fd_bwe_level_8150_8550_hz")
+    fd_time = tuple(f"fd_bwe_transient_gain_sf{s}" for s in range(3))
     fec_classes = generic_fec_class(words, known)
     fec_history = generic_fec_history(ticks, words, known, fec_classes)
     pitch_indices, lags, frequencies = subframe_pitch(core_words, known)
@@ -105,7 +110,8 @@ def export_acoustic_fields(projection, output):
                *filter_columns, "midpoint_lsf_weight_index", *weight_columns, *("tcx_" + k for k in tcx_columns),
                "fec_class_index", "fec_class", "fec_class_from_history", *tcx_pitch_columns,
                "tcx_ltp_pitch_span_semitones", "tcx_ltp_scientific_pitch_octave", *tail_columns,
-               "shb_tenth_quantized_lsf_cycles_per_sample")
+               "shb_tenth_quantized_lsf_cycles_per_sample", "fd_bwe_class", *fd_bands, *fd_time,
+               "hq_harmonic_lag_0", "hq_harmonic_lag_1", "hq_harmonic_gain_index", "hq_harmonic_noise_amplitude_gain")
     by_branch, by_field = Counter(), Counter()
     with Path(output).open("x", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, columns)
@@ -137,15 +143,29 @@ def export_acoustic_fields(projection, output):
                         fields["tcx_ltp_pitch_span_semitones"] = pitch["span_semitones"]
                         if "scientific_pitch_octave" in pitch:
                             fields["tcx_ltp_scientific_pitch_octave"] = pitch["scientific_pitch_octave"]
-                elif mode == 0xf8:
+                elif mode in (0xf8, 0xf9):
                     # The HQ class starts at bit 7. Its low bit is in the next octet.
                     fields = dict(branch="swb_hq", hq_class_high_bit=mode & 1)
+                    if mode == 0xf9:
+                        suffix = hq_harmonic_suffix(word, mask)
+                        if suffix:
+                            fields.update(("hq_harmonic_" + key, value) for key, value in suffix.items())
                 elif mode == 0xfa:
                     fields = hq_switch_fields(word, mask)
                     if fields:
                         fields["branch"] = "swb_hq_switch"
                 else:
                     fields = gsc_parameters(word, mask)
+                fd_class = int(fd_bwe["bwe_class"][row, slot])
+                if fd_class >= 0:
+                    fields["branch"] = "swb_inactive_bwe" if mode >> 3 == 14 else "swb_audio_bwe"
+                    fields["fd_bwe_class"] = BWE_CLASS[fd_class]
+                    for label, level in zip(fd_bands, fd_bwe["spectral_levels_q1"][row, slot], strict=True):
+                        if level >= 0:
+                            fields[label] = int(level) * 0.5
+                    for label, gain_index in zip(fd_time, fd_bwe["time_indices"][row, slot], strict=True):
+                        if gain_index >= 0:
+                            fields[label] = 1 << int(gain_index)
                 fec = int(fec_classes[row, slot])
                 if fec >= 0:
                     fields["fec_class_index"] = fec
@@ -213,6 +233,20 @@ def export_acoustic_fields(projection, output):
                 slots_with_direct_midpoint_lsf=int((midpoint_indices >= 0).sum()),
                 fec_class_options_by_index={str(i): list(names) for i, names in enumerate(FEC_CLASS_OPTIONS)},
                 field_definitions={
+                    "fd_bwe_class": "Frequency-domain SWB extension class in 13.2 kb/s GSC AUDIO or INACTIVE.",
+                    "fd_bwe_level_*_hz": (
+                        "Linear frequency-envelope amplitude on the 12.8 kHz core's extension, after native Q1 "
+                        "dequantization and before synthesis or history-dependent modification. Band edges are Hz."
+                    ),
+                    "fd_bwe_transient_gain_sf0..2": (
+                        "Linear time-envelope gain for successive 5 ms intervals before bandwidth-switch attenuation."
+                    ),
+                    "hq_harmonic_lag_0, hq_harmonic_lag_1": (
+                        "Binary low-band search selectors in SWB HQ harmonic bandwidth extension."
+                    ),
+                    "hq_harmonic_gain_index, hq_harmonic_noise_amplitude_gain": (
+                        "Two-bit index and its linear gain on the provisional nontonal high-band spectrum."
+                    ),
                     "fec_class_from_history": (
                         "Additional GENERIC class determined by all possible previous classes on a continuous "
                         "run of received GENERIC and VOICED fields, assuming successfully parsed EVS frames."

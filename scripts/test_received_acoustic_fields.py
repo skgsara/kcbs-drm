@@ -180,15 +180,16 @@ class AcousticFieldTests(unittest.TestCase):
         known[0, :5, 0] = known[0, 6, 0] = True
         known[0, 0, 30] = True   # unsharpened GENERIC, prototype LSF only
         known[0, 1, 29] = True   # VOICED, temporal shape only
-        known[0, 2:6, 29:31] = True  # includes an unsupported TRANSITION, GSC and a missing mode
+        known[0, 2:6, 29:31] = True  # also covers an unsupported TRANSITION, GSC FD-BWE and a missing mode
         with TemporaryDirectory() as tmp:
             projection, out = Path(tmp) / "direct.npz", Path(tmp) / "fields.csv"
             np.savez(projection, ticks=[0], direct_octets=words, direct_octet_mask=known)
             report = export_acoustic_fields(projection, out)
             with out.open() as stream:
-                spectral, temporal, complete = csv.DictReader(stream)
+                spectral, temporal, complete, fd_bwe = csv.DictReader(stream)
         self.assertEqual(report["slots_with_observed_mode"], 6)
-        self.assertEqual(report["slots_with_fields"], 3)
+        self.assertEqual(report["slots_with_fields"], 4)
+        self.assertEqual(fd_bwe["fd_bwe_class"], "harmonic")
         self.assertEqual(report["slots_with_direct_shb_parameters"], 3)
         self.assertEqual(spectral["branch"], "swb_generic_tbe_unsharpened")
         self.assertEqual(spectral["shb_first_prototype_lsf_index"], "15")

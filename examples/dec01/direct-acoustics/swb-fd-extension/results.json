@@ -1,0 +1,783 @@
+{
+  "protocol_sha256": "d2b0b7c9aefdda2b2e9e79b37b9b211666ecabb0a9b589965b14fdb6fb984498",
+  "lookup_sha256": "96fbaf0eb044aee18231c7288e44e1f579734b18188ebeade7602f0273c6e6f8",
+  "classes": [
+    "noise",
+    "transient",
+    "normal",
+    "harmonic"
+  ],
+  "frequency_bands_hz": [
+    [
+      6150,
+      6550
+    ],
+    [
+      7150,
+      7550
+    ],
+    [
+      8150,
+      8550
+    ]
+  ],
+  "stock_source_sha256": {
+    "lib_dec/swb_bwe_dec.c": "204c62994099e49b03761e1852a3d25651c5c75f99a8944af8812274c743b335",
+    "lib_dec/decision_matrix_dec.c": "cc92e862709067f12898d36ca81d06287a16611ce852dceeb86b456d5a5f2c2e",
+    "lib_com/gs_bitallocation.c": "6eade62da494891381cc77f9d71498473c369b99c894244f8ff158fb50195a9b",
+    "lib_com/rom_com.c": "fa30b288027e5172242c1fff5a743383bcdb544e4571ef3815352db54a0b27e5",
+    "lib_com/basop_util.c": "c8b2b3498e9729f96b95b5b741950c54c873ff10fcd2accec0e453f3833df761"
+  },
+  "authored": {
+    "kss": {
+      "frames": 7560,
+      "classes": [
+        396,
+        12,
+        1346,
+        0
+      ],
+      "transient_attenuation_frames": 0,
+      "stock_pcm_sha256": "85ecc3f512997a0b0ea1703482fc5ea4f7866eb419c5933f5b3050e567bb3038",
+      "stream_sha256": "cae7937b2fc07b1fd5169afd054365e6c7820bf8f64b1a828877fd72a475cedf",
+      "trace_sha256": "7f9cc3dbb7529c94826c975e1fa29e60f17a085cf4e0a1bc8f34135f67083367",
+      "acoustics": {
+        "all": {
+          "words": 1742,
+          "bands": [
+            {
+              "ordered": 0.8034714408905148,
+              "shuffled": 0.1282105896616792
+            },
+            {
+              "ordered": 0.8124092734543704,
+              "shuffled": 0.12456332655685756
+            },
+            {
+              "ordered": 0.8133849328237462,
+              "shuffled": 0.12228149396967462
+            }
+          ]
+        },
+        "broadband_above_minus_60_dbfs": {
+          "words": 0,
+          "bands": [
+            {
+              "ordered": null,
+              "shuffled": null
+            },
+            {
+              "ordered": null,
+              "shuffled": null
+            },
+            {
+              "ordered": null,
+              "shuffled": null
+            }
+          ]
+        },
+        "transient_5ms": {
+          "words": 12,
+          "samples": 36,
+          "ordered": 0.46104219638295707,
+          "shuffled": -0.12190632333014707
+        }
+      }
+    },
+    "fleurs": {
+      "frames": 15660,
+      "classes": [
+        302,
+        29,
+        1297,
+        0
+      ],
+      "transient_attenuation_frames": 0,
+      "stock_pcm_sha256": "c336631b9dca8e5ff88fd595598fa4c9dac05af8a565081b748581cf4c66972a",
+      "stream_sha256": "19bcb386dbdec7903524bfb3062927fb6f13ac5f0f9cf8b5ef922c49e2c7c207",
+      "trace_sha256": "3d42109f63cde9f61ded72959b6b171cf17f629f7d36d2d1561f6921a06cf4ba",
+      "acoustics": {
+        "all": {
+          "words": 1599,
+          "bands": [
+            {
+              "ordered": 0.8974453736617675,
+              "shuffled": 0.176469690833637
+            },
+            {
+              "ordered": 0.9014309584527807,
+              "shuffled": 0.17652554503872403
+            },
+            {
+              "ordered": 0.8985702596763037,
+              "shuffled": 0.17552567866254068
+            }
+          ]
+        },
+        "broadband_above_minus_60_dbfs": {
+          "words": 116,
+          "bands": [
+            {
+              "ordered": 0.8726198966222163,
+              "shuffled": -0.0011541281105352827
+            },
+            {
+              "ordered": 0.8462914277368628,
+              "shuffled": 0.10620881783671893
+            },
+            {
+              "ordered": 0.9494051115964999,
+              "shuffled": 0.06345353183809127
+            }
+          ]
+        },
+        "transient_5ms": {
+          "words": 29,
+          "samples": 87,
+          "ordered": 0.7065760375511256,
+          "shuffled": 0.04341589423901529
+        }
+      }
+    },
+    "s05": {
+      "frames": 3000,
+      "classes": [
+        7,
+        0,
+        265,
+        0
+      ],
+      "transient_attenuation_frames": 0,
+      "stock_pcm_sha256": "89ebee53a393365b40c7f8c06b65f0ecd2e0d426b8402d4cf5acb3edc7c8e8f7",
+      "stream_sha256": "05bfcb0bb53296d4bec0c97270d61a967200fa760a951c6aad6400e3b772409b",
+      "trace_sha256": "82143a533e12ffec046c3bc670ffce6029ab3f859512e0cc5d44595d65c180fd",
+      "acoustics": {
+        "all": {
+          "words": 272,
+          "bands": [
+            {
+              "ordered": 0.4670728122814653,
+              "shuffled": -0.008417721575210991
+            },
+            {
+              "ordered": 0.7558288340999824,
+              "shuffled": -0.004172137833124356
+            },
+            {
+              "ordered": 0.8451653075899151,
+              "shuffled": -0.06419405275536368
+            }
+          ]
+        },
+        "broadband_above_minus_60_dbfs": {
+          "words": 106,
+          "bands": [
+            {
+              "ordered": 0.46505928558670834,
+              "shuffled": 0.05715089057905105
+            },
+            {
+              "ordered": 0.813132352657183,
+              "shuffled": -0.07960326794712812
+            },
+            {
+              "ordered": 0.8278216480812496,
+              "shuffled": 0.05142494552211795
+            }
+          ]
+        }
+      }
+    },
+    "s10": {
+      "frames": 3000,
+      "classes": [
+        0,
+        3,
+        242,
+        0
+      ],
+      "transient_attenuation_frames": 0,
+      "stock_pcm_sha256": "fd052593fc840d438b232ffc4e7593f9ecd81e676ca58e3060dc60ba829889be",
+      "stream_sha256": "d21b752d1c8732136cc42e401b5e6620bc871dded33ce8c9823874ace8f19cf0",
+      "trace_sha256": "78281f83d4d08b449ed7ef4cba7e74a886a587a9e4d3c0fdc978d60f2ad86fd4",
+      "acoustics": {
+        "all": {
+          "words": 242,
+          "bands": [
+            {
+              "ordered": 0.36060354637881786,
+              "shuffled": -0.05776648801426087
+            },
+            {
+              "ordered": 0.7294524536511062,
+              "shuffled": 0.05088323062245088
+            },
+            {
+              "ordered": 0.7636176829454945,
+              "shuffled": -0.13440664153178847
+            }
+          ]
+        },
+        "broadband_above_minus_60_dbfs": {
+          "words": 242,
+          "bands": [
+            {
+              "ordered": 0.36060354637881786,
+              "shuffled": -0.05776648801426087
+            },
+            {
+              "ordered": 0.7294524536511062,
+              "shuffled": 0.05088323062245088
+            },
+            {
+              "ordered": 0.7636176829454945,
+              "shuffled": -0.13440664153178847
+            }
+          ]
+        },
+        "transient_5ms": {
+          "words": 3,
+          "samples": 9,
+          "ordered": 0.4938814826645346,
+          "shuffled": -0.051987524491003634
+        }
+      }
+    },
+    "s15": {
+      "frames": 3000,
+      "classes": [
+        0,
+        27,
+        862,
+        0
+      ],
+      "transient_attenuation_frames": 0,
+      "stock_pcm_sha256": "8b66e458b4e7deafb49151bef08a8c438f02f12beba1e3cb5941a061455bad6d",
+      "stream_sha256": "1a4a3a6762d011dfd8823c01beb26b48de1fc4ad22e144963ea91aa2a1773c6c",
+      "trace_sha256": "05aaf6c4f2b7fc33a44f42f5023921a199bfd7bf128c6d12d0105d0959025c0f",
+      "acoustics": {
+        "all": {
+          "words": 862,
+          "bands": [
+            {
+              "ordered": 0.7667847429962394,
+              "shuffled": 0.025879208870810837
+            },
+            {
+              "ordered": 0.8439400827547539,
+              "shuffled": -0.0015295299002520612
+            },
+            {
+              "ordered": 0.8762469674507319,
+              "shuffled": 0.04831448928726149
+            }
+          ]
+        },
+        "broadband_above_minus_60_dbfs": {
+          "words": 862,
+          "bands": [
+            {
+              "ordered": 0.7667847429962394,
+              "shuffled": 0.025879208870810837
+            },
+            {
+              "ordered": 0.8439400827547539,
+              "shuffled": -0.0015295299002520612
+            },
+            {
+              "ordered": 0.8762469674507319,
+              "shuffled": 0.04831448928726149
+            }
+          ]
+        },
+        "transient_5ms": {
+          "words": 27,
+          "samples": 81,
+          "ordered": 0.6789533055037613,
+          "shuffled": -0.20232412585057813
+        }
+      }
+    },
+    "s20": {
+      "frames": 3000,
+      "classes": [
+        2,
+        6,
+        453,
+        0
+      ],
+      "transient_attenuation_frames": 0,
+      "stock_pcm_sha256": "4ebdd5b038bdb7742c25ff2fc3adcbe886e2458a77327f6483171adc95806f3d",
+      "stream_sha256": "931e674f452bd3d3913a8a8628fb0f41de05857383f521c856a4267046cab7e2",
+      "trace_sha256": "41060f9a8019d320848fae9b8a33d4e3211e5bca6f1ea8de34cb5445f2a3d5f2",
+      "acoustics": {
+        "all": {
+          "words": 455,
+          "bands": [
+            {
+              "ordered": 0.4656101127143462,
+              "shuffled": -0.05021685269141284
+            },
+            {
+              "ordered": 0.7535407496829616,
+              "shuffled": 0.006695964651692001
+            },
+            {
+              "ordered": 0.8257036734132348,
+              "shuffled": 0.003257906591611729
+            }
+          ]
+        },
+        "broadband_above_minus_60_dbfs": {
+          "words": 455,
+          "bands": [
+            {
+              "ordered": 0.4656101127143462,
+              "shuffled": -0.05021685269141284
+            },
+            {
+              "ordered": 0.7535407496829616,
+              "shuffled": 0.006695964651692001
+            },
+            {
+              "ordered": 0.8257036734132348,
+              "shuffled": 0.003257906591611729
+            }
+          ]
+        },
+        "transient_5ms": {
+          "words": 6,
+          "samples": 18,
+          "ordered": 0.6270818617386389,
+          "shuffled": 0.3560276093233095
+        }
+      }
+    },
+    "s25": {
+      "frames": 3000,
+      "classes": [
+        0,
+        2,
+        173,
+        0
+      ],
+      "transient_attenuation_frames": 0,
+      "stock_pcm_sha256": "3cd9691036e4124c9c0b17fd0c5cbfa7d84a6fbf50d8c07e64dc6a6a11c55486",
+      "stream_sha256": "6f5701469648daae1ba69e3621b05fd12d8f91e0b500de86b68c7dc1a5f62352",
+      "trace_sha256": "82c2cee40d615f0f77d7b5e232968948c206f507d0b1f0f53624266aacbc2026",
+      "acoustics": {
+        "all": {
+          "words": 173,
+          "bands": [
+            {
+              "ordered": 0.5819164535784217,
+              "shuffled": 0.051607408594904015
+            },
+            {
+              "ordered": 0.8479452340248198,
+              "shuffled": 0.10197117530768718
+            },
+            {
+              "ordered": 0.7971141067204061,
+              "shuffled": 0.039501888386416
+            }
+          ]
+        },
+        "broadband_above_minus_60_dbfs": {
+          "words": 170,
+          "bands": [
+            {
+              "ordered": 0.5785837484876758,
+              "shuffled": 0.03866043032314226
+            },
+            {
+              "ordered": 0.8432874259781944,
+              "shuffled": 0.10906869453749288
+            },
+            {
+              "ordered": 0.7961062586381593,
+              "shuffled": 0.04341461278845393
+            }
+          ]
+        },
+        "transient_5ms": {
+          "words": 2,
+          "samples": 6,
+          "ordered": 0.3086066999241838,
+          "shuffled": 0.3086066999241838
+        }
+      }
+    },
+    "s30": {
+      "frames": 3000,
+      "classes": [
+        2,
+        7,
+        384,
+        0
+      ],
+      "transient_attenuation_frames": 0,
+      "stock_pcm_sha256": "8b9da167f3f4e39abb2767d90a9cd13e1f3ca729d83346049678a6fd3d3b26a4",
+      "stream_sha256": "0c23f27a7d8679553a37e2e908ad07a12cc3506e99e7fd1c8f4a2116b32d8550",
+      "trace_sha256": "3101296828598807e0589f79a53297f26ef233c698e6d25b0a309b0bc5979c86",
+      "acoustics": {
+        "all": {
+          "words": 386,
+          "bands": [
+            {
+              "ordered": 0.7268511023662414,
+              "shuffled": -0.012430522202346762
+            },
+            {
+              "ordered": 0.8295772543257094,
+              "shuffled": -0.0675307525738398
+            },
+            {
+              "ordered": 0.820697201613284,
+              "shuffled": 0.06597947837790012
+            }
+          ]
+        },
+        "broadband_above_minus_60_dbfs": {
+          "words": 191,
+          "bands": [
+            {
+              "ordered": 0.6493444894634247,
+              "shuffled": -0.00910785550649953
+            },
+            {
+              "ordered": 0.7869627080944496,
+              "shuffled": -0.1330078764243577
+            },
+            {
+              "ordered": 0.7912610717597508,
+              "shuffled": 0.047747836295202385
+            }
+          ]
+        },
+        "transient_5ms": {
+          "words": 7,
+          "samples": 21,
+          "ordered": 0.5148532907248813,
+          "shuffled": 0.3575939854569894
+        }
+      }
+    },
+    "s35": {
+      "frames": 3000,
+      "classes": [
+        0,
+        0,
+        3,
+        0
+      ],
+      "transient_attenuation_frames": 0,
+      "stock_pcm_sha256": "04ee9bbf0b9ee42e2e2875895829e4a94ed2b4218a88c2557306577ef492531b",
+      "stream_sha256": "04f1f5421c1ee119ffe4783fdc5fced9b18677ee4abed126666c8a83214b3376",
+      "trace_sha256": "d6a6a8eb4dc4e6657de118d5fbf9578b6da0b4c93f42a6ee290e69d98db12c3c",
+      "acoustics": {
+        "all": {
+          "words": 3,
+          "bands": [
+            {
+              "ordered": null,
+              "shuffled": null
+            },
+            {
+              "ordered": null,
+              "shuffled": null
+            },
+            {
+              "ordered": null,
+              "shuffled": null
+            }
+          ]
+        },
+        "broadband_above_minus_60_dbfs": {
+          "words": 3,
+          "bands": [
+            {
+              "ordered": null,
+              "shuffled": null
+            },
+            {
+              "ordered": null,
+              "shuffled": null
+            },
+            {
+              "ordered": null,
+              "shuffled": null
+            }
+          ]
+        }
+      }
+    },
+    "s40": {
+      "frames": 3000,
+      "classes": [
+        3,
+        8,
+        255,
+        0
+      ],
+      "transient_attenuation_frames": 0,
+      "stock_pcm_sha256": "e1dfa8edf502fe75b94e50bd3b560341959f553d4d8cc96ad9cebf8c72316915",
+      "stream_sha256": "bfa6ebef01491e8ebbc54a8d61e94daf0548805b2260b042dc206eff23861023",
+      "trace_sha256": "a8801ee62ea47fbff75dacead2dd3b256f60b7722d5e718700f486d622a52e28",
+      "acoustics": {
+        "all": {
+          "words": 258,
+          "bands": [
+            {
+              "ordered": 0.5678544859408452,
+              "shuffled": 0.09308340738165222
+            },
+            {
+              "ordered": 0.7607407146148323,
+              "shuffled": 0.06233812935965401
+            },
+            {
+              "ordered": 0.7276196771911814,
+              "shuffled": -0.05659710256725823
+            }
+          ]
+        },
+        "broadband_above_minus_60_dbfs": {
+          "words": 134,
+          "bands": [
+            {
+              "ordered": 0.6640589961257476,
+              "shuffled": -0.053082112321690286
+            },
+            {
+              "ordered": 0.745586237502646,
+              "shuffled": 0.09133950265717809
+            },
+            {
+              "ordered": 0.7412342445414464,
+              "shuffled": -0.03255548874230588
+            }
+          ]
+        },
+        "transient_5ms": {
+          "words": 8,
+          "samples": 24,
+          "ordered": 0.7216282992986017,
+          "shuffled": 0.08972878195226036
+        }
+      }
+    }
+  },
+  "radio": {
+    "3205": {
+      "input": "work/dec02-spectrum/receiver/3205-transition/diversity/transport/direct-slots.npz",
+      "projection_sha256": "36ae229aa6077f944ab7274565f5f803a10e1df1e80866bcc9d00df6ddc9ba24",
+      "export_sha256": "fe4a1e33cbc30b80c49658968fc56ebfe624892a9ada9010329355c0b53d8495",
+      "observed_modes": 8105,
+      "selected": 1283,
+      "unavailable_class": 0,
+      "classes": [
+        17,
+        18,
+        1248,
+        0
+      ],
+      "spectral_triplets": 1265,
+      "positive_in_any_of_three": 1265,
+      "transient_gain_samples": 54,
+      "by_core": {
+        "audio": 0,
+        "inactive": 1283
+      }
+    },
+    "6140": {
+      "input": "work/dec02-spectrum/receiver/6140-transition/diversity/transport/direct-slots.npz",
+      "projection_sha256": "19a31940eba5fee85ed7ca9c49c61dab0618128440c51e3b0249be6158ed5d5e",
+      "export_sha256": "9d7d0ba44f60ceeae53f9c7063f2ba9add0ab0270b1cd49399c4bc0653549e6d",
+      "observed_modes": 9484,
+      "selected": 1322,
+      "unavailable_class": 6,
+      "classes": [
+        47,
+        15,
+        1254,
+        0
+      ],
+      "spectral_triplets": 1301,
+      "positive_in_any_of_three": 1301,
+      "transient_gain_samples": 45,
+      "by_core": {
+        "audio": 0,
+        "inactive": 1322
+      }
+    },
+    "nov19": {
+      "input": "work/dec02-spectrum/receiver/nov19-transition/diversity/transport/direct-slots.npz",
+      "projection_sha256": "3457e36d4027ef8e62c4b20d7085560ef69c9865d39a896c8039dc30bbb348a6",
+      "export_sha256": "9cd637f48abd6791c086510322a6d3adef3ecbe02cdefa92abcfc82345e2ae20",
+      "observed_modes": 14812,
+      "selected": 1325,
+      "unavailable_class": 4,
+      "classes": [
+        53,
+        10,
+        826,
+        432
+      ],
+      "spectral_triplets": 1311,
+      "positive_in_any_of_three": 1311,
+      "transient_gain_samples": 30,
+      "by_core": {
+        "audio": 0,
+        "inactive": 1325
+      }
+    },
+    "nov28": {
+      "input": "work/dec02-spectrum/receiver/nov28-transition/transport/direct-slots.npz",
+      "projection_sha256": "a137bf937225c6ccb82d09fa8f7afd2426a6f0cb779ac54a14726b861e30e22e",
+      "export_sha256": "2d4ef49bf355a5d84a35477c99113c4b26cff7f3973c069a76f296a44e21f875",
+      "observed_modes": 14840,
+      "selected": 3326,
+      "unavailable_class": 0,
+      "classes": [
+        204,
+        65,
+        3057,
+        0
+      ],
+      "spectral_triplets": 3261,
+      "positive_in_any_of_three": 3261,
+      "transient_gain_samples": 195,
+      "by_core": {
+        "audio": 0,
+        "inactive": 3326
+      }
+    },
+    "nov19-170052": {
+      "input": "work/dec02-spectrum/nov19-170052/receiver/diversity/transport/direct-slots.npz",
+      "projection_sha256": "5a5b742ee3aacc388700b48098a40e05ab0c05ae99c0084d56976a9d0ef0df20",
+      "export_sha256": "68aa4c702cd9709783daa21e86a447ba09ef3e56dbc5da817419d6bf753d2a4c",
+      "observed_modes": 260,
+      "selected": 51,
+      "unavailable_class": 0,
+      "classes": [
+        0,
+        2,
+        49,
+        0
+      ],
+      "spectral_triplets": 49,
+      "positive_in_any_of_three": 49,
+      "transient_gain_samples": 6,
+      "by_core": {
+        "audio": 0,
+        "inactive": 51
+      }
+    },
+    "nov19-170940": {
+      "input": "work/dec02-spectrum/nov19-duet/receiver/diversity/transport/direct-slots.npz",
+      "projection_sha256": "a9b6ee4f68798d075f3435bffcb7f248ce233486e3a8eb94a0b7b321a9b55c21",
+      "export_sha256": "d26ff7dc6324d63e5a7731408c7a8e35f101ee2e6b6599a0e500f7f2637d6491",
+      "observed_modes": 2892,
+      "selected": 10,
+      "unavailable_class": 0,
+      "classes": [
+        1,
+        2,
+        7,
+        0
+      ],
+      "spectral_triplets": 8,
+      "positive_in_any_of_three": 8,
+      "transient_gain_samples": 6,
+      "by_core": {
+        "audio": 0,
+        "inactive": 10
+      }
+    },
+    "nov27-long": {
+      "input": "work/dec02-spectrum/long-broadcast/receiver/diversity/transport/direct-slots.npz",
+      "projection_sha256": "ce4a9d7e3710f9999f9b177e67f8b08566f67baa9f14a7641b15bfed212f2c38",
+      "export_sha256": "435d277ffd2eb537da5df3ae7ea61df9219776d0b259c6257bdb87f40c030a04",
+      "observed_modes": 72290,
+      "selected": 8872,
+      "unavailable_class": 45,
+      "classes": [
+        381,
+        307,
+        8135,
+        4
+      ],
+      "spectral_triplets": 8520,
+      "positive_in_any_of_three": 8520,
+      "transient_gain_samples": 921,
+      "by_core": {
+        "audio": 0,
+        "inactive": 8872
+      }
+    },
+    "nov28-long": {
+      "input": "work/dec02-spectrum/nov28-3205-long/receiver/diversity/transport/direct-slots.npz",
+      "projection_sha256": "6dbbc615933cf61076b3f6715fa6982b2f8b760f1413e2dc40cd192a4c8e87e1",
+      "export_sha256": "519ac315bc750ead4acb38a3b606fc04cb7f1e8d0a09284fb983b834715c8e6b",
+      "observed_modes": 67190,
+      "selected": 7234,
+      "unavailable_class": 3,
+      "classes": [
+        444,
+        224,
+        6553,
+        10
+      ],
+      "spectral_triplets": 7007,
+      "positive_in_any_of_three": 7007,
+      "transient_gain_samples": 672,
+      "by_core": {
+        "audio": 0,
+        "inactive": 7234
+      }
+    },
+    "nov27-3205": {
+      "input": "work/dec01-iq/nov27-research/rf-3205/transport/direct-slots.npz",
+      "projection_sha256": "14278c29def1ddaaf3a56a9e9b3ba6c6751873c444c4f3cc88aa11880ef3ff06",
+      "export_sha256": "36110ae591e3d98439e8dfc3fbd0aed47a62e213d1c854219687da9f0c85a60f",
+      "observed_modes": 1320,
+      "selected": 0,
+      "unavailable_class": 0,
+      "classes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "spectral_triplets": 0,
+      "positive_in_any_of_three": 0,
+      "transient_gain_samples": 0,
+      "by_core": {
+        "audio": 0,
+        "inactive": 0
+      }
+    },
+    "nov27-6140": {
+      "input": "work/dec01-iq/nov27-research/rf-6140/transport/direct-slots.npz",
+      "projection_sha256": "8b4cd5ad3caa7ca69fe1240158d1d437df0ab35d3fa78e7a1312deaede12346c",
+      "export_sha256": "36110ae591e3d98439e8dfc3fbd0aed47a62e213d1c854219687da9f0c85a60f",
+      "observed_modes": 1340,
+      "selected": 0,
+      "unavailable_class": 0,
+      "classes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "spectral_triplets": 0,
+      "positive_in_any_of_three": 0,
+      "transient_gain_samples": 0,
+      "by_core": {
+        "audio": 0,
+        "inactive": 0
+      }
+    }
+  }
+}

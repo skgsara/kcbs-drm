@@ -1,0 +1,101 @@
+{
+  "protocol_sha256": "7db172b484dbbf2c6289388432d39a5b96bf029b3d1d97572e98940430b4f5c4",
+  "waveform_protocol_sha256": "df8c6a4dc3ce896d1a5af9252d225d26c011044d0e78d54dce303f5e3cd2ba13",
+  "edogawa": {
+    "input": "work/dec02-spectrum/edogawa-6140/receiver/diversity/transport/direct-slots.npz",
+    "projection_sha256": "16a73a47a50ad9d25008a148c307d357e981bcbe8da6847118e5757ba7ee2054",
+    "export_sha256": "06236b1d9737ad0facfc0a7002b7738ae6f9506ab6742c5aaf51e72a32ef1047",
+    "observed_modes": 6480,
+    "selected": 1793,
+    "unavailable_class": 8,
+    "classes": [
+      150,
+      76,
+      1559,
+      0
+    ],
+    "spectral_triplets": 1709,
+    "positive_in_any_of_three": 1709,
+    "transient_gain_samples": 228,
+    "by_core": {
+      "audio": 0,
+      "inactive": 1793
+    }
+  },
+  "member_peer": {
+    "member_eligible": 7234,
+    "peer_eligible": 1793,
+    "common_eligible": 1755,
+    "fields": {
+      "bwe_class": {
+        "shared_values": 1745,
+        "mismatch": 0,
+        "wrong_row_values": 1745,
+        "wrong_row_mismatch": 302
+      },
+      "spectral_levels_q1": {
+        "shared_values": 5010,
+        "mismatch": 0,
+        "wrong_row_values": 4878,
+        "wrong_row_mismatch": 4487
+      },
+      "time_indices": {
+        "shared_values": 225,
+        "mismatch": 0,
+        "wrong_row_values": 93,
+        "wrong_row_mismatch": 75
+      }
+    },
+    "sonification": {
+      "common_positive_words": 1670,
+      "longest_run": 81,
+      "native_inclusive": [
+        2634497341,
+        2634497421
+      ],
+      "seconds": 1.62,
+      "unique_triplets": 51,
+      "native_q1_min": [
+        8,
+        8,
+        6
+      ],
+      "native_q1_max": [
+        3061,
+        392,
+        904
+      ],
+      "integer_amplitude_per_native_level": 2.852010302595669,
+      "max_abs_rms_error_db": [
+        0.022083816386974466,
+        0.030311781163176878,
+        0.02722357381930739
+      ],
+      "pcm_sha256": "10f39cf842617cf8b78e2c1d83c3b181b112d82dc02ff937955334ee95bd05f0",
+      "wav_sha256": "cfde6bed9ea973ba4fbd264f9262c66bef4ba94b64f27f07d670e6ba4fa129c2"
+    }
+  },
+  "nov27_focused": {
+    "ledger_sha256": "fef5176e472eb830ed9c1686476a7ec5b0bc47d578ff83e33bfe35c574209e5a",
+    "stream_sha256": "e707cb157345d5638920a1ca37c27f4b8b8c6b309864166f70914af15daffbc9",
+    "frames": 1500,
+    "supplied": 1150,
+    "eligible_in_supplied": 0,
+    "receivers": {
+      "3205": {
+        "direct_modes": 1320,
+        "supplied_in_overlap": 990,
+        "historical_erasures_in_overlap": 330,
+        "native_eligible": 0,
+        "historically_eligible_in_overlap": 0
+      },
+      "6140": {
+        "direct_modes": 1340,
+        "supplied_in_overlap": 1005,
+        "historical_erasures_in_overlap": 335,
+        "native_eligible": 0,
+        "historically_eligible_in_overlap": 0
+      }
+    }
+  }
+}
