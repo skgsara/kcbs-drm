@@ -1,0 +1,236 @@
+{
+  "protocol_sha256": "c5046038725b6ad7cb9f85b367fd17edf3dd554bacb26a19c2db277f87055443",
+  "fit_manifest_sha256": "9f040d4d95b372b09ae737a56600706b78a49980c83b450da141893837a84752",
+  "forecast_sha256": "ff05c3b90d6758d39250b6a088b610543b4360f473a1d9c2229eb058694b6730",
+  "sources": {
+    "librosa-brahms": {
+      "file": "librosa-brahms.npz",
+      "sha256": "907f0eb364bc65b223c6d6f4f1a461583ec0f1c72a85673d81f2b833bb042970",
+      "words_sha256": "71cbed1d003af80b36a0b36deee0c44bed02c77dac53c0f3b522f8fd24b5965e",
+      "fold": 0,
+      "donors": [
+        "librosa-fishin",
+        "librosa-vibeace",
+        "choice",
+        "trumpet",
+        "drese",
+        "choir"
+      ],
+      "three_donors": [
+        "librosa-fishin",
+        "librosa-vibeace"
+      ],
+      "weights_sha256": "20479bda3e406906f1446f038cbdc8f9098c42cda9dba29e35f2f48e578df3ce",
+      "three_weights_sha256": "52e1755011dacb24f9296a35d3fb6f2f58b3b8af4ebf1d6de60cbdc2fbb36c22",
+      "signed_scored_pcm_sha256": {
+        "baseline": "0cd49a7ed847745aea4e6e6864eb9a9c4db0a566d1c887e3b6a32dd210e22323",
+        "three": "5b50cdfb23985a02d86ad46c36a9664c84c4450f29e11dcb0ec2fdc40681f3ea",
+        "candidate": "7290e3bb205ed4a86701d54dabd1964e06b1d21f97717f1e3df624e7bce406a6",
+        "shuffle": "4dcf40e5738e22efb70925de234a57829085485542255a9c4255bff62086e701"
+      },
+      "rows": 2292,
+      "scored_rows": 2292,
+      "runs": 1,
+      "known_input_sha256": "ffb77b91ca374b551d48efb24058f59c2460fdec0e6a4d7a565fcdb8a86c91b9",
+      "prior_bands_sha256": "d1dd5611864e1bf50d070a1f00d9f5fa330a6dcffa255aea016122e746f7a12e"
+    },
+    "librosa-fishin": {
+      "file": "librosa-fishin.npz",
+      "sha256": "601e2f3a46265de1d277936d933e1aa288151341343b2b58f7cc6acde2bfce77",
+      "words_sha256": "6c03625c0f8d9d10d642924ff1cd6de893424c3287ab303029433059893d5213",
+      "fold": 1,
+      "donors": [
+        "librosa-brahms",
+        "librosa-vibeace",
+        "choice",
+        "trumpet",
+        "drese",
+        "choir"
+      ],
+      "three_donors": [
+        "librosa-brahms",
+        "librosa-vibeace"
+      ],
+      "weights_sha256": "200cc64a95207a34ae2dfbd4246a2d91231e4d8112db6ebe8f949c4e0cc299f8",
+      "three_weights_sha256": "c554c1557b5cdb301eaa5a779d4cb8deca7f855cbdd75beab5c896c0df08233e",
+      "signed_scored_pcm_sha256": {
+        "baseline": "835f6f9a688d9f53ea7b46971d3784383ec987d1c9d3607ba3a143899618f69f",
+        "three": "b4eec369714b9cb1065d823d5a8a17ae06d9d77a05dd7edbe5db57eb8dc4dd29",
+        "candidate": "589e0e92a0fa94b18bb4f309ae50f136af45f506d29dc70a82e345dc979be654",
+        "shuffle": "f4c9b0c3baf60507fb8f127b4b8cf9e62e63e4d7f9eae6584e49ec9a682316ca"
+      },
+      "rows": 4500,
+      "scored_rows": 4500,
+      "runs": 1,
+      "known_input_sha256": "b89e865988f528bb2d2223bb98fa938b770dd11ccbcdc5cf09a17fcc95968a54",
+      "prior_bands_sha256": "48a8975da1fd5ad75fa0255c78496fb01ec831718e0f1c1ded311208b68704de"
+    },
+    "librosa-vibeace": {
+      "file": "librosa-vibeace.npz",
+      "sha256": "3f6cff4cbef360d22fb36159e8a9e1d2baeb7891e1ad92379a2d13177196ade9",
+      "words_sha256": "32f31169309cfc9d20d32b61f1af6431792945b89ee2a14f015a9020480e130c",
+      "fold": 2,
+      "donors": [
+        "librosa-brahms",
+        "librosa-fishin",
+        "choice",
+        "trumpet",
+        "drese",
+        "choir"
+      ],
+      "three_donors": [
+        "librosa-brahms",
+        "librosa-fishin"
+      ],
+      "weights_sha256": "0347e881c44517c321311cea5604e9b4b67fd024d5339a118386153dceed0594",
+      "three_weights_sha256": "3053be0a0562afe403eb090269b22eca43401ac670ace7cfbe99d88ded45d7b7",
+      "signed_scored_pcm_sha256": {
+        "baseline": "d78ce397ea9f512515b0c2ac594cc0d37ed442ce6fb884f26019c709dc301667",
+        "three": "43aa6d13e15829a349cc493a97cb084f4c539189d59de4aa570ee5b7513a5c44",
+        "candidate": "a538dfcec8ea8773093c7bea167c8e81eee99b6265936c03a70852c70977d8ab",
+        "shuffle": "83e3212d4c5617831b55bdd4afc06d8e694fc1e6437c9ce3fcae6fbc3d596b75"
+      },
+      "rows": 3073,
+      "scored_rows": 3073,
+      "runs": 1,
+      "known_input_sha256": "99ff8e053c885ccb39efb60daecaa5da3ac40b349637dca6d8ff10625581d7ab",
+      "prior_bands_sha256": "9fb3b8ad041e45eee687583172566b4a2a31e79c798e0d1c0817f8e93c83d615"
+    },
+    "3205": {
+      "file": "3205.npz",
+      "sha256": "3384fe5e22b333e832e403947a99aa607e835fa428eba563165227cbc0b56ac1",
+      "words_sha256": "e9a1b54f48d15b4ac16e5f10c404bbe09a418c40d0514dc32bede7cfa13a4e10",
+      "fold": 3,
+      "donors": [
+        "librosa-brahms",
+        "librosa-fishin",
+        "librosa-vibeace",
+        "choice",
+        "trumpet",
+        "drese",
+        "choir"
+      ],
+      "three_donors": [
+        "librosa-brahms",
+        "librosa-fishin",
+        "librosa-vibeace"
+      ],
+      "weights_sha256": "e84c20b4dacc9c3f64e958bfbdeb26d957b6ba27eae19ae3d785698962083c06",
+      "three_weights_sha256": "5329b035f3d744f02d4d84af01cccaec8180a80dd2a41c9e87afe130ec462293",
+      "signed_scored_pcm_sha256": {
+        "baseline": "cafb88b9e4a7463d250e6e86d8b36e5b9f187356c0379a53b5cd8dfea96ab62b",
+        "three": "d33d67efa117c7e76045359dbe2ed24e1cb2aa7ebafbe024a2d383f98647ebb7",
+        "candidate": "ad7bd12ce4f69c1e320fbc27e42b22bcb1b231155c58f518f14dc6bbd77267e3",
+        "shuffle": "384dc35d0f64c984f27b62c3b601e0346861971e45ede2b0c2e64b2ac2b2ada4"
+      },
+      "rows": 1320,
+      "scored_rows": 600,
+      "runs": 1,
+      "known_input_sha256": "b620de99e86538578cc954a2aa1f980c9de1fcc0366b63f45f4a984f31cf9f15",
+      "iq_sha256": "c3a47ab1cbe110e3cb428660273dc3204acad4dd489a1a2d0509b5c49fa7190c",
+      "native_sha256": "14278c29def1ddaaf3a56a9e9b3ba6c6751873c444c4f3cc88aa11880ef3ff06",
+      "prior_bands_sha256": "266d766e8bd7684e29d6ee90286ee5740f4da5be7a4221a4b86776192bb53397"
+    },
+    "6140": {
+      "file": "6140.npz",
+      "sha256": "8be819f5312a01c8941255c0921c4e830e3d7f88f4f9d88b7bd791efcfe6d002",
+      "words_sha256": "bde1b73e2074a373c40e9b3ad794b73de8c2e3459ca9484a980f0fb658ae5763",
+      "fold": 3,
+      "donors": [
+        "librosa-brahms",
+        "librosa-fishin",
+        "librosa-vibeace",
+        "choice",
+        "trumpet",
+        "drese",
+        "choir"
+      ],
+      "three_donors": [
+        "librosa-brahms",
+        "librosa-fishin",
+        "librosa-vibeace"
+      ],
+      "weights_sha256": "e84c20b4dacc9c3f64e958bfbdeb26d957b6ba27eae19ae3d785698962083c06",
+      "three_weights_sha256": "5329b035f3d744f02d4d84af01cccaec8180a80dd2a41c9e87afe130ec462293",
+      "signed_scored_pcm_sha256": {
+        "baseline": "cafb88b9e4a7463d250e6e86d8b36e5b9f187356c0379a53b5cd8dfea96ab62b",
+        "three": "d33d67efa117c7e76045359dbe2ed24e1cb2aa7ebafbe024a2d383f98647ebb7",
+        "candidate": "ad7bd12ce4f69c1e320fbc27e42b22bcb1b231155c58f518f14dc6bbd77267e3",
+        "shuffle": "14a11e8f06ace8e43af547fb3e82e33a3b79da3e09e2c2cb261dcf80e9f50fb9"
+      },
+      "rows": 1340,
+      "scored_rows": 600,
+      "runs": 1,
+      "known_input_sha256": "221e3f1a8aa5f3bc9aaff65804fd7cddb23b273e301b8b7eee9fef0c16630d50",
+      "iq_sha256": "9f708e4e206605ad934d9dcddeb183b7f0a011f631b7a998674aa74c5662c6ab",
+      "native_sha256": "8b4cd5ad3caa7ca69fe1240158d1d437df0ab35d3fa78e7a1312deaede12346c",
+      "prior_bands_sha256": "97626f6eea42349841f8423c5b53547fce29080abc1b77270b0a5ae3df32fe27"
+    },
+    "montage-a": {
+      "file": "montage-a.npz",
+      "sha256": "bf12dc8cde2420dc07cbbf1a9e168c5519f3b6921c78ec9fb9bd488b0463b940",
+      "words_sha256": "568de5747fb74c90226855d6969a2d07cf60ebdbb5f99800a7003d39109a2ec5",
+      "fold": 3,
+      "donors": [
+        "librosa-brahms",
+        "librosa-fishin",
+        "librosa-vibeace",
+        "choice",
+        "trumpet",
+        "drese",
+        "choir"
+      ],
+      "three_donors": [
+        "librosa-brahms",
+        "librosa-fishin",
+        "librosa-vibeace"
+      ],
+      "weights_sha256": "e84c20b4dacc9c3f64e958bfbdeb26d957b6ba27eae19ae3d785698962083c06",
+      "three_weights_sha256": "5329b035f3d744f02d4d84af01cccaec8180a80dd2a41c9e87afe130ec462293",
+      "signed_scored_pcm_sha256": {
+        "baseline": "9d668f25cd96470fbd83ed9abd043b89905e48e8c3c280decfffed716218c95b",
+        "three": "189227d3f91b90d64621bed2ebc6423bec9da4ef038af99d554e233c487e22a7",
+        "candidate": "95e5bbed3cbd9a186959e74a846dcb5431170202e5d8340c3cf85f72484b06c5",
+        "shuffle": "9c0dd7b8b861eeb6789631896df483561fc999aa63462e6946f073ba6e2aeefd"
+      },
+      "rows": 4680,
+      "scored_rows": 4680,
+      "runs": 1,
+      "iq_sha256": "ca510b262f1385552f19fb989a2a5455e40f65a2bdb5eb167fc9d1fdff26d313",
+      "native_sha256": "d986302355687c3eb6580e661287f998260e1aeff17f973cb812de958859c65e"
+    },
+    "montage-b": {
+      "file": "montage-b.npz",
+      "sha256": "bf12dc8cde2420dc07cbbf1a9e168c5519f3b6921c78ec9fb9bd488b0463b940",
+      "words_sha256": "568de5747fb74c90226855d6969a2d07cf60ebdbb5f99800a7003d39109a2ec5",
+      "fold": 3,
+      "donors": [
+        "librosa-brahms",
+        "librosa-fishin",
+        "librosa-vibeace",
+        "choice",
+        "trumpet",
+        "drese",
+        "choir"
+      ],
+      "three_donors": [
+        "librosa-brahms",
+        "librosa-fishin",
+        "librosa-vibeace"
+      ],
+      "weights_sha256": "e84c20b4dacc9c3f64e958bfbdeb26d957b6ba27eae19ae3d785698962083c06",
+      "three_weights_sha256": "5329b035f3d744f02d4d84af01cccaec8180a80dd2a41c9e87afe130ec462293",
+      "signed_scored_pcm_sha256": {
+        "baseline": "9d668f25cd96470fbd83ed9abd043b89905e48e8c3c280decfffed716218c95b",
+        "three": "189227d3f91b90d64621bed2ebc6423bec9da4ef038af99d554e233c487e22a7",
+        "candidate": "95e5bbed3cbd9a186959e74a846dcb5431170202e5d8340c3cf85f72484b06c5",
+        "shuffle": "9c0dd7b8b861eeb6789631896df483561fc999aa63462e6946f073ba6e2aeefd"
+      },
+      "rows": 4680,
+      "scored_rows": 4680,
+      "runs": 1,
+      "iq_sha256": "53a3abc2a0c54ab313e7af27ff9ecbe4324f0f4f4415fc4ac6b6817102ede662",
+      "native_sha256": "d986302355687c3eb6580e661287f998260e1aeff17f973cb812de958859c65e"
+    }
+  }
+}

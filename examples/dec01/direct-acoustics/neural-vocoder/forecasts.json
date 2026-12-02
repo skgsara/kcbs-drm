@@ -1,0 +1,273 @@
+{
+  "protocol_sha256": "f407ebc3f8e12dde3564a99d723e0569b1a67eeed6213b5c94b8cde1d760854b",
+  "onnx_sha256": "a84c58728a769e8a98eeca75bb89102987db0028e5e3d44b45af2ae3ef0104e2",
+  "runtime_version": "1.23.2",
+  "renderer_sha256": "dfe28c073beb058fe8bbd544afb275f90b6eec0bb4d68ea5fe11df9c9be5c544",
+  "tests": {
+    "stft_identity_max_error": 1.6653345369377348e-16,
+    "block_vs_full_max_error": 0.0,
+    "block_vs_full_rms": 0.0
+  },
+  "sources": {
+    "kss": {
+      "rate": 32000,
+      "files": {
+        "source": {
+          "path": "work/dec02-spectrum/kss-readback-labelled/waveform/estimate-001.wav",
+          "sha256": "0ee45031b49e04d4a88f6a9c8e0bd1e0797aaa4f5bb9acca31ddc01634ef2e38",
+          "samples": 4838400
+        },
+        "src": {
+          "path": "work/dec02-spectrum/neural-vocoder/kss/src.wav",
+          "sha256": "748f224e9bee6b217e98f761bda40af15a3d530146f8b8bae629b146e192502c",
+          "samples": 4838400,
+          "saturated_samples": 3627,
+          "rail_samples": 3635,
+          "rms": 3144.449065610113
+        },
+        "vocos": {
+          "path": "work/dec02-spectrum/neural-vocoder/kss/vocos.wav",
+          "sha256": "58b2722115ace944a538c54597dc31d023b268df2c366642d63544a7c9376a5f",
+          "samples": 4838400,
+          "saturated_samples": 2141,
+          "rail_samples": 2142,
+          "rms": 2909.0971426189717
+        }
+      }
+    },
+    "nov28": {
+      "rate": 32000,
+      "files": {
+        "source": {
+          "path": "work/dec02-spectrum/simulcast-validation/receiver-waveform/estimated-speech/estimate-001.wav",
+          "sha256": "b9ea54c7423a390d7a803ee7e3aeac2f595c9630ad0aa7b7b78dc6682efb00d4",
+          "samples": 9497600
+        },
+        "src": {
+          "path": "work/dec02-spectrum/neural-vocoder/nov28/src.wav",
+          "sha256": "3d727b097bbfe7d97b47eaef9915cc1ec0d0655903b027a8a18e0d7170427b39",
+          "samples": 9497600,
+          "saturated_samples": 1272,
+          "rail_samples": 1272,
+          "rms": 2284.918553755254
+        },
+        "vocos": {
+          "path": "work/dec02-spectrum/neural-vocoder/nov28/vocos.wav",
+          "sha256": "74a541e527e601ff966d833c878fc277e1e7e6ebf8d48f03cb7b2030067b2745",
+          "samples": 9497600,
+          "saturated_samples": 807,
+          "rail_samples": 807,
+          "rms": 2180.64844149634
+        }
+      }
+    },
+    "s05": {
+      "rate": 32000,
+      "files": {
+        "source": {
+          "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s05/waveform.wav",
+          "sha256": "85fc4caf495c6810b8b3bf8f1fd736e5436abbe06c9cbda14b1563be2d995f67",
+          "samples": 1920000
+        },
+        "src": {
+          "path": "work/dec02-spectrum/neural-vocoder/s05/src.wav",
+          "sha256": "aa12910eab39d12f3f7b24e8f88a64393beb54eb327b17c78b3d19f18cd0a966",
+          "samples": 1920000,
+          "saturated_samples": 0,
+          "rail_samples": 0,
+          "rms": 1411.2755380131375
+        },
+        "vocos": {
+          "path": "work/dec02-spectrum/neural-vocoder/s05/vocos.wav",
+          "sha256": "a6f13849cc75d6f7d3b4bdcbe46179fb3e7ce878b23734d6e374ed8f8303434e",
+          "samples": 1920000,
+          "saturated_samples": 0,
+          "rail_samples": 0,
+          "rms": 1332.9481280776959
+        }
+      }
+    },
+    "s10": {
+      "rate": 32000,
+      "files": {
+        "source": {
+          "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s10/waveform.wav",
+          "sha256": "8eec1e4dd5a87cba0a0811a86c06be323574d27dfd67c630f9aaaed68400f307",
+          "samples": 1920000
+        },
+        "src": {
+          "path": "work/dec02-spectrum/neural-vocoder/s10/src.wav",
+          "sha256": "f2b348ef7dc8696c29aaf1943ef2d70311218ce6e70019468aa5466632953504",
+          "samples": 1920000,
+          "saturated_samples": 7,
+          "rail_samples": 7,
+          "rms": 1368.2802823878426
+        },
+        "vocos": {
+          "path": "work/dec02-spectrum/neural-vocoder/s10/vocos.wav",
+          "sha256": "cb7ce6fd48671956ab9434bad68499ba92cece451a94f56667e05dc4db78bb47",
+          "samples": 1920000,
+          "saturated_samples": 6,
+          "rail_samples": 6,
+          "rms": 1321.9039637209057
+        }
+      }
+    },
+    "s15": {
+      "rate": 32000,
+      "files": {
+        "source": {
+          "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s15/waveform.wav",
+          "sha256": "77db484c705c86d7392373429606dfe8511428d113f98f9a3cacc815364d99de",
+          "samples": 1920000
+        },
+        "src": {
+          "path": "work/dec02-spectrum/neural-vocoder/s15/src.wav",
+          "sha256": "1ad768503de8f462b9a48256b145189d3990641e43e60e7aca3ad1dcde584882",
+          "samples": 1920000,
+          "saturated_samples": 25,
+          "rail_samples": 25,
+          "rms": 1876.3457515235343
+        },
+        "vocos": {
+          "path": "work/dec02-spectrum/neural-vocoder/s15/vocos.wav",
+          "sha256": "7220c78ba92bea87b1fbcb6170ed2cfb08fea0540c21554192f149808e7a312a",
+          "samples": 1920000,
+          "saturated_samples": 52,
+          "rail_samples": 52,
+          "rms": 1791.8097708530554
+        }
+      }
+    },
+    "s20": {
+      "rate": 32000,
+      "files": {
+        "source": {
+          "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s20/waveform.wav",
+          "sha256": "a0191574bd5af7243e0f2cfd40d444f9308ba966681b1041c8d92a2f1e6bf8b0",
+          "samples": 1920000
+        },
+        "src": {
+          "path": "work/dec02-spectrum/neural-vocoder/s20/src.wav",
+          "sha256": "60a0bf601441bf9557a20e3643dd0f576ed675bb913f0328451a4081b170a3b7",
+          "samples": 1920000,
+          "saturated_samples": 162,
+          "rail_samples": 163,
+          "rms": 1786.702743979611
+        },
+        "vocos": {
+          "path": "work/dec02-spectrum/neural-vocoder/s20/vocos.wav",
+          "sha256": "acc2c2aa5f52a0ec84ce26d5f7a2a913924f8dfc25d2acc715318517d3de52ba",
+          "samples": 1920000,
+          "saturated_samples": 121,
+          "rail_samples": 121,
+          "rms": 1723.7399248874644
+        }
+      }
+    },
+    "s25": {
+      "rate": 32000,
+      "files": {
+        "source": {
+          "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s25/waveform.wav",
+          "sha256": "fa6edda3ffe77d5b8a949f68762aec4e6a1feda8ab50d281b8ab55b324cb0c27",
+          "samples": 1920000
+        },
+        "src": {
+          "path": "work/dec02-spectrum/neural-vocoder/s25/src.wav",
+          "sha256": "e44f18f2a9cf1fe5040263c0d842239de70038c2d8fe5fcd23f8061789e37062",
+          "samples": 1920000,
+          "saturated_samples": 0,
+          "rail_samples": 0,
+          "rms": 1601.8053240268398
+        },
+        "vocos": {
+          "path": "work/dec02-spectrum/neural-vocoder/s25/vocos.wav",
+          "sha256": "35130efd1d011a5a13f291d2c7f12aae1d38c9b1ac95f97f1ac0a84dc501b9ca",
+          "samples": 1920000,
+          "saturated_samples": 0,
+          "rail_samples": 0,
+          "rms": 1542.38940494158
+        }
+      }
+    },
+    "s30": {
+      "rate": 32000,
+      "files": {
+        "source": {
+          "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s30/waveform.wav",
+          "sha256": "4c300a08ca92fcf79ec68d0b5322468cf87d8d081eefb2ff5c7304759d2787f2",
+          "samples": 1920000
+        },
+        "src": {
+          "path": "work/dec02-spectrum/neural-vocoder/s30/src.wav",
+          "sha256": "d2fdffa7d574e4b1232e80ceb92a991c4b85050095df2583d1c275fe6097d1e8",
+          "samples": 1920000,
+          "saturated_samples": 0,
+          "rail_samples": 0,
+          "rms": 2043.0892511047302
+        },
+        "vocos": {
+          "path": "work/dec02-spectrum/neural-vocoder/s30/vocos.wav",
+          "sha256": "4798a5523f4bbf31053c675d0f3f5c7f419b63da7c579bb27f70032be699665c",
+          "samples": 1920000,
+          "saturated_samples": 0,
+          "rail_samples": 0,
+          "rms": 1954.0570652119368
+        }
+      }
+    },
+    "s35": {
+      "rate": 32000,
+      "files": {
+        "source": {
+          "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s35/waveform.wav",
+          "sha256": "28e89c2726528f8fafa5c9852496534c2035437a8d1a029879438348f772958e",
+          "samples": 1920000
+        },
+        "src": {
+          "path": "work/dec02-spectrum/neural-vocoder/s35/src.wav",
+          "sha256": "49ab62deb3d7202641d85956e0257a56d91969360f82bf6dad4e4c7bf3b80004",
+          "samples": 1920000,
+          "saturated_samples": 22,
+          "rail_samples": 22,
+          "rms": 1825.0564524559347
+        },
+        "vocos": {
+          "path": "work/dec02-spectrum/neural-vocoder/s35/vocos.wav",
+          "sha256": "e1edc23247251aa8eb6cb9359817121a919ff53c0b1677b7c49f831bf685bebd",
+          "samples": 1920000,
+          "saturated_samples": 18,
+          "rail_samples": 18,
+          "rms": 1748.2855813648791
+        }
+      }
+    },
+    "s40": {
+      "rate": 32000,
+      "files": {
+        "source": {
+          "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s40/waveform.wav",
+          "sha256": "056424613dc81cf0585ace046c9a1c941130c6856dd5eb589e045ebb74c9d349",
+          "samples": 1920000
+        },
+        "src": {
+          "path": "work/dec02-spectrum/neural-vocoder/s40/src.wav",
+          "sha256": "46ba6b9f588c309ff4c5617de2ade1a71ac7651d6ba56bb79c8ada3206fd3649",
+          "samples": 1920000,
+          "saturated_samples": 0,
+          "rail_samples": 0,
+          "rms": 1520.936682294486
+        },
+        "vocos": {
+          "path": "work/dec02-spectrum/neural-vocoder/s40/vocos.wav",
+          "sha256": "26a0dd2d543409ea68241665a44db9bf42b5e2322ffc00da70b8749190acb34f",
+          "samples": 1920000,
+          "saturated_samples": 0,
+          "rail_samples": 0,
+          "rms": 1468.4543218712647
+        }
+      }
+    }
+  }
+}

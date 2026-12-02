@@ -1,0 +1,304 @@
+{
+  "protocol_sha256": "22004aa85963f1006d2f4c4b047593adb36fc8304bc2fd3eedcd69ec16f1e52b",
+  "acoustic_protocol_sha256": "f407ebc3f8e12dde3564a99d723e0569b1a67eeed6213b5c94b8cde1d760854b",
+  "scorer_sha256": "eaa1582aa81aa8a951df57196711c8d2c29c402b1870a1c6bf1289c861d9d6d8",
+  "acoustic_seal_sha256": "52427896e52a201fc24e92c77e39af4b3505937cddef15d255d28a98f8f28ab6",
+  "token_seal_sha256": "a49a91f3410b0988e65f742cf0da008001a35a164714cad617575043c7d57255",
+  "kss_token_seal_sha256": "560e8e90a664c9e8eccaac314311ae076d480b6aafddcde6bc4cc104f6525e52",
+  "asr_model_sha256": "eea36124087fed26c59996a4761519458e3bd185e8ea9d9865ad8760c4a1d989",
+  "asr_version": "0.3.45",
+  "recognizer_sha256": "f03e2a8166953c25ba274ce6481a762cfa33007ec1c70a68888f0f9f21697d68",
+  "word_scorer_sha256": "d8e723b790d28398f3dc04a0cb5db782a8d38099650323f553b343b7c97a5eaf",
+  "original_token_producer_sha256": "c5ace3bbe88a1c971085906024341d2b6f5bbb54648929b5051fc5f2309951a2",
+  "correct_am_token_source_sha256": "dfe5fa90118180d795e838b320e10991a01e0fe4cbab83cb628b170fa57579b9",
+  "am_token_replay_sha256": "62974a9b4bbc36e2a555d1e2fb8f700d350a895022b925144794fd153d46fb12",
+  "original_broadcast_result_sha256": "b718eb7b2dbdc6b3d1115cb1a7175b31ad891936d6288c38496e38a3d115cf05",
+  "timing_receipt_sha256": "f954de84c4cede4591eeed04c7fd9284b4e6f3e1c32df2d05c6d1819a3fdac3f",
+  "broadcast_iq_sha256": "31cbb43ae9d6e196d32fb1a2ead8f5a82d8fbec1e0480540eba31b1133ffd6ff",
+  "am_wav_sha256": "c9215072c875deea703b21b0ea4a9072ccbb3ec09ab720e87a7fda404207049a",
+  "am_minus_drm_seconds": -5.28546875,
+  "drm_intervals_seconds": [
+    [
+      57,
+      76
+    ],
+    [
+      95,
+      114
+    ]
+  ],
+  "discordant_controls": [
+    "swapped AM passage",
+    "9.5-second circular shift of DRM token midpoints"
+  ],
+  "prior_raw_wav_identical": false,
+  "prior_original_gain_waveform": {
+    "receipt_sha256": "a08d4021c132330c75e1c0c8803994dd340991698a05bacd050846f1b0ba7b94",
+    "raw_wav_identical": false,
+    "wav_sha256": "5c7801a2d7af90db49e707e1d58381c117929ae43af21872d1d2e15d5cd302f3",
+    "intervals": {
+      "57": {
+        "recognized_characters": 63,
+        "am_characters": 74,
+        "edits_vs_am": 72,
+        "edits_vs_other_am": 69,
+        "recognized_sha256": "663ee00a8e0a22b42e7e6da9cf225a0a7c67e73c39483e14786f2e53f7301c99"
+      },
+      "95": {
+        "recognized_characters": 58,
+        "am_characters": 72,
+        "edits_vs_am": 65,
+        "edits_vs_other_am": 70,
+        "recognized_sha256": "346a4d068371ad057b4ebdd36463705fd918b81ca28c738d96e465aad5a4a234"
+      }
+    }
+  },
+  "arms": {
+    "source": {
+      "wav_sha256": "b9ea54c7423a390d7a803ee7e3aeac2f595c9630ad0aa7b7b78dc6682efb00d4",
+      "passages": {
+        "57": {
+          "correct": {
+            "reference_characters": 74,
+            "hypothesis_characters": 54,
+            "edits": 72,
+            "reference_words": 37,
+            "hypothesis_words": 25,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "swapped_am": {
+            "reference_characters": 72,
+            "hypothesis_characters": 54,
+            "edits": 68,
+            "reference_words": 32,
+            "hypothesis_words": 25,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          },
+          "half_shifted_drm": {
+            "reference_characters": 74,
+            "hypothesis_characters": 54,
+            "edits": 68,
+            "reference_words": 37,
+            "hypothesis_words": 25,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "timed_tokens_sha256": "7bfbc15fe8598e6aa5d197a53cc404e9f2625e527d4d09e468e7c50617e071e5",
+          "hangul_sha256": "02561a8db655daa90bc9dd164d4bda363ae9299f8ecd6880252c39fe94e74404",
+          "half_shifted_hangul_sha256": "be032fe0ff4e937c484e718717764ce2524856601ae79ae51826f3cd8b0da1d2",
+          "am_hangul_sha256": "98a1de8599bc9791824c6ff157cee7708aa93f98278211981c05142c1606d0ac"
+        },
+        "95": {
+          "correct": {
+            "reference_characters": 72,
+            "hypothesis_characters": 55,
+            "edits": 67,
+            "reference_words": 32,
+            "hypothesis_words": 26,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          },
+          "swapped_am": {
+            "reference_characters": 74,
+            "hypothesis_characters": 55,
+            "edits": 71,
+            "reference_words": 37,
+            "hypothesis_words": 26,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "half_shifted_drm": {
+            "reference_characters": 72,
+            "hypothesis_characters": 55,
+            "edits": 67,
+            "reference_words": 32,
+            "hypothesis_words": 26,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          },
+          "timed_tokens_sha256": "edbcbb2394fa918fd71f70e90738a6a859b5f2c3c90b10ce54dfb21833a27604",
+          "hangul_sha256": "aa4d4415257f63c7d1612d1fc4de6c0043e1bb63f584c11b0d56b12bc469ec5a",
+          "half_shifted_hangul_sha256": "e859f8b581430ca5c865aebbc83c5cbbc1c6ba631b592e36be5c3743f24ce475",
+          "am_hangul_sha256": "164baccb3a10e9a130476462de0a27920bb5c967431bf1302441872cce7659f4"
+        }
+      }
+    },
+    "src": {
+      "wav_sha256": "3d727b097bbfe7d97b47eaef9915cc1ec0d0655903b027a8a18e0d7170427b39",
+      "passages": {
+        "57": {
+          "correct": {
+            "reference_characters": 74,
+            "hypothesis_characters": 54,
+            "edits": 72,
+            "reference_words": 37,
+            "hypothesis_words": 25,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "swapped_am": {
+            "reference_characters": 72,
+            "hypothesis_characters": 54,
+            "edits": 68,
+            "reference_words": 32,
+            "hypothesis_words": 25,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          },
+          "half_shifted_drm": {
+            "reference_characters": 74,
+            "hypothesis_characters": 54,
+            "edits": 68,
+            "reference_words": 37,
+            "hypothesis_words": 25,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "timed_tokens_sha256": "680d401f5bbe98b55a9f7423280fe75631e62fb66ed505cd4c4fc6e6326ba893",
+          "hangul_sha256": "02561a8db655daa90bc9dd164d4bda363ae9299f8ecd6880252c39fe94e74404",
+          "half_shifted_hangul_sha256": "be032fe0ff4e937c484e718717764ce2524856601ae79ae51826f3cd8b0da1d2",
+          "am_hangul_sha256": "98a1de8599bc9791824c6ff157cee7708aa93f98278211981c05142c1606d0ac"
+        },
+        "95": {
+          "correct": {
+            "reference_characters": 72,
+            "hypothesis_characters": 59,
+            "edits": 67,
+            "reference_words": 32,
+            "hypothesis_words": 28,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          },
+          "swapped_am": {
+            "reference_characters": 74,
+            "hypothesis_characters": 59,
+            "edits": 71,
+            "reference_words": 37,
+            "hypothesis_words": 28,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "half_shifted_drm": {
+            "reference_characters": 72,
+            "hypothesis_characters": 59,
+            "edits": 67,
+            "reference_words": 32,
+            "hypothesis_words": 28,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          },
+          "timed_tokens_sha256": "7051b25756bc73aace0b92d3c540abb6ba46c1f15a2ac291e2638855aee332ba",
+          "hangul_sha256": "b8a8a6fdb2a0adc0ae56784605e44b3f312599a24780b04ef07a178af063e9dd",
+          "half_shifted_hangul_sha256": "b69f6f987c5a7c273289315636b7db97440daee6b58af84979c63fb5b4986ad3",
+          "am_hangul_sha256": "164baccb3a10e9a130476462de0a27920bb5c967431bf1302441872cce7659f4"
+        }
+      }
+    },
+    "vocos": {
+      "wav_sha256": "74a541e527e601ff966d833c878fc277e1e7e6ebf8d48f03cb7b2030067b2745",
+      "passages": {
+        "57": {
+          "correct": {
+            "reference_characters": 74,
+            "hypothesis_characters": 59,
+            "edits": 70,
+            "reference_words": 37,
+            "hypothesis_words": 27,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "swapped_am": {
+            "reference_characters": 72,
+            "hypothesis_characters": 59,
+            "edits": 69,
+            "reference_words": 32,
+            "hypothesis_words": 27,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          },
+          "half_shifted_drm": {
+            "reference_characters": 74,
+            "hypothesis_characters": 59,
+            "edits": 72,
+            "reference_words": 37,
+            "hypothesis_words": 27,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "timed_tokens_sha256": "bcc8f9b55d0ff6047f811a2a8247d825adfcc284d06a0a1d987830227748d7f0",
+          "hangul_sha256": "b11e7fab66f04396ab815c00f18f3cfdc2db49557ac4cf8002b4344155333cbd",
+          "half_shifted_hangul_sha256": "4bce755a3de721244817dcb6b21665cb3d1f1aee13864cd7d4241522055e642f",
+          "am_hangul_sha256": "98a1de8599bc9791824c6ff157cee7708aa93f98278211981c05142c1606d0ac"
+        },
+        "95": {
+          "correct": {
+            "reference_characters": 72,
+            "hypothesis_characters": 54,
+            "edits": 66,
+            "reference_words": 32,
+            "hypothesis_words": 26,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          },
+          "swapped_am": {
+            "reference_characters": 74,
+            "hypothesis_characters": 54,
+            "edits": 70,
+            "reference_words": 37,
+            "hypothesis_words": 26,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "half_shifted_drm": {
+            "reference_characters": 72,
+            "hypothesis_characters": 54,
+            "edits": 68,
+            "reference_words": 32,
+            "hypothesis_words": 26,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          },
+          "timed_tokens_sha256": "5542ec1c9243c46f5b22768221c41f84161ab24db2dadec9db2db99f0673c0fa",
+          "hangul_sha256": "d3dbac1226d157114cf0afa10b82b583e1678f58b78284a9ba57b586093eefdd",
+          "half_shifted_hangul_sha256": "2f9b5c85ddf8e6aed07775059ed5e88aa974253b1d0a9a5cc9c1cc09a3527136",
+          "am_hangul_sha256": "164baccb3a10e9a130476462de0a27920bb5c967431bf1302441872cce7659f4"
+        }
+      }
+    }
+  },
+  "strict_matched_improvement_by_passage": {
+    "57": {
+      "raw": false,
+      "src": false,
+      "swapped_am": false,
+      "half_shifted_drm": false
+    },
+    "95": {
+      "raw": true,
+      "src": true,
+      "swapped_am": true,
+      "half_shifted_drm": false
+    }
+  },
+  "corroborated_new_recognizer_agreement": false
+}
