@@ -1,0 +1,36 @@
+{
+  "iq_sha256": "0972ce82793b2559d6c21299f555b4db0776f7b8e349da3e6dabf1426537a7a0",
+  "listening_report_sha256": "51a8815c92e35e1477642d11d5cbd2e10b6ee91f5c24e40c4c7368ac712709b5",
+  "receiver_profile": "pitch_synchronous_contextual_speech",
+  "exporter_sha256": "4d1a14def32a9a982818c78175223022bf943218f37c0f98dfe0b35323f1a377",
+  "model_sha256": "ffbab153d6c9eec18c6f5a0094c31aa70b2f13b581f38576c6de7ec98a2df9b2",
+  "sample_rate_hz": 32000,
+  "native_word_samples": 640,
+  "files": [
+    {
+      "source_file": "speech-001.wav",
+      "source_sha256": "9928f7ddeb824bd30dcadb365d08e86fbc81e35e4b6e748b8ca570e88788467a",
+      "samples": 9497600,
+      "first_native_word": 2634849060,
+      "received_sample_ranges": [
+        [
+          0,
+          9497600
+        ]
+      ],
+      "onsets": 1075,
+      "nuclei": 1075,
+      "file": "timing-001.csv",
+      "sha256": "a72734d218f2cce5eefd1fe71ad6f2e2bdd83039d892a8420b4cdbe06b5b0ccc"
+    }
+  ],
+  "excerpt": {
+    "file": "timing-excerpt.flac",
+    "sha256": "41b0da1cde89b9a90b7cee1bdc9aec200ba4e4c6a0cbafee462e6d00f3933629",
+    "start_sample": 1824000,
+    "stop_sample": 2016000,
+    "onset_hz": 540,
+    "nucleus_hz": 1250,
+    "active_marker_samples": 35089
+  }
+}

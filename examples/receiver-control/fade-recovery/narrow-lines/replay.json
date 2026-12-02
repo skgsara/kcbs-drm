@@ -1,0 +1,132 @@
+{
+  "protocol": "8731093df2c35175236e61812c658939b6b88e93d72e1f015f366e266219ccf0",
+  "survey": "2c5a29c5344ecb6147eb42b2f56e6a5088763f78a3b4cc4d4085b98991974e3b",
+  "code": "f21047ff7adfe03637103c36cd53bc8da7c88eb39c2d91a00d1f4d8b67ef5bef",
+  "sources": {
+    "3205": {
+      "status": "tested",
+      "front_end": {
+        "removed_power_fractions": {
+          "3660.0": 0.001043114850605594,
+          "3097.5": 0.0009619032309983268,
+          "1597.5": 0.0011195276131087304,
+          "2347.5": 0.0011540971717397608
+        },
+        "clipped_components": 0,
+        "source_samples": 2398720,
+        "filtered_sha256": "4bdb85901dba48ae4357f03e53ce5d116e8ea3d1c60da073d6a8d64bb3bf460a"
+      },
+      "profiles": [
+        {
+          "profile": "wiener",
+          "identity": true,
+          "native_rows": 492,
+          "crc_valid_wire_packets": 1714
+        },
+        {
+          "profile": "linear-time",
+          "identity": true,
+          "native_rows": 492,
+          "crc_valid_wire_packets": 1715
+        }
+      ],
+      "baseline": {
+        "packets": 1675,
+        "units": 413,
+        "groups": 129,
+        "slots_with_any_direct_bits": 8391,
+        "slots_with_mode": 8386,
+        "direct_bits": 1473928,
+        "all_direct_words": 8368,
+        "longest_run": 1920,
+        "wire_witnesses": 10711,
+        "hashes": {
+          "packets.npz": "bf79cab996beefbd93ae893f0435594e3e6cbcc081dac6ccb40af60af6ae30ab",
+          "data_units.npz": "cbffccde12709ced17df18abd4bb7f4c4e3e97fbd37c6f8250538a6d29b7554d",
+          "groups.npz": "919a6f052f788a2fa12fba9cf5d4f3e8ab1cdc4ead671b630de3b6a248d267e4",
+          "direct-slots.npz": "3bac275418905a137216a3e172544d9d89e852e042db8d8281cd51d56df7b217"
+        }
+      },
+      "combined": {
+        "packets": 1677,
+        "units": 413,
+        "groups": 129,
+        "slots_with_any_direct_bits": 8403,
+        "slots_with_mode": 8398,
+        "direct_bits": 1475544,
+        "all_direct_words": 8376,
+        "longest_run": 1920,
+        "wire_witnesses": 13597,
+        "hashes": {
+          "packets.npz": "8e44275ba3f382dbbe4a2ea358c894918bfcaef33d06992efbf3b6a9ca099213",
+          "data_units.npz": "cbffccde12709ced17df18abd4bb7f4c4e3e97fbd37c6f8250538a6d29b7554d",
+          "groups.npz": "919a6f052f788a2fa12fba9cf5d4f3e8ab1cdc4ead671b630de3b6a248d267e4",
+          "direct-slots.npz": "be3f975d9cf0da7f3c5c5f501e109992fa5ba4d595c6fd786856a3e0b142e29a"
+        },
+        "retention": {
+          "byte_comparisons": {
+            "packets": {
+              "old": 1675,
+              "combined": 1677,
+              "added": 2,
+              "missing": 0,
+              "different": 0
+            },
+            "units": {
+              "old": 413,
+              "combined": 413,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "groups": {
+              "old": 129,
+              "combined": 129,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            }
+          },
+          "baseline": {
+            "packets": 1675,
+            "units": 413,
+            "groups": 129,
+            "slots_with_any_direct_bits": 8391,
+            "slots_with_mode": 8386,
+            "direct_bits": 1473928
+          },
+          "combined": {
+            "packets": 1677,
+            "units": 413,
+            "groups": 129,
+            "slots_with_any_direct_bits": 8403,
+            "slots_with_mode": 8398,
+            "direct_bits": 1475544
+          },
+          "gains": {
+            "packets": 2,
+            "units": 0,
+            "groups": 0,
+            "slots_with_any_direct_bits": 12,
+            "slots_with_mode": 12,
+            "direct_bits": 1616
+          },
+          "added_group_counters": [],
+          "new_packet_witnessing_dumps": {
+            "1": 2
+          },
+          "new_packets_bracketed_in_native_order_by_old_packet_ticks": 2,
+          "native_dumps_with_monotone_counter_phase_order": 15,
+          "baseline_wire_witnesses_checked": 10711,
+          "combined_wire_witnesses_checked": 13597
+        }
+      }
+    },
+    "6140": {
+      "status": "no_qualifying_line"
+    },
+    "edogawa": {
+      "status": "no_qualifying_line"
+    }
+  }
+}

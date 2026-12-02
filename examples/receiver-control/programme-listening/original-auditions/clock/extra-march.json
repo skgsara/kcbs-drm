@@ -1,0 +1,104 @@
+{
+  "study": "March 16 original receiver IQ",
+  "note": "Nominal 0.4 s/tick, filename UTC at whole-second precision, 0.4 s partial-frame guard. Absolute receiver wall-clock accuracy unknown.",
+  "inputs": {
+    "194943": {
+      "iq": "recordings/hl5ntr.ddns.net_2026-03-16T19_49_43Z_3205.000_iq.wav",
+      "sha256": "68477aaba22732c2f7c6cdfc6bf9ea11d2815efaab9401e7dc2a6798f5f43d35",
+      "sample_pairs": 1047040,
+      "hz": 12000,
+      "duration_seconds": 87.25333333333333,
+      "nominal_utc": "2026-03-16T19:49:43+00:00",
+      "utc_source": "UTC filename",
+      "metadata_chunks": [
+        "fmt ",
+        "data"
+      ],
+      "projection": "work/dec02-spectrum/counter-clock-march/194943/transport/direct-slots.npz",
+      "projection_sha256": "f715c214fa7e95d551fa9910fa3266ac875c8a03ef18103a48f1fe39aac7f03f",
+      "distinct_ticks": 211,
+      "first_tick": 76391349,
+      "last_tick": 76391559,
+      "first_counter_phase": [
+        25463783,
+        0
+      ],
+      "last_counter_phase": [
+        25463853,
+        0
+      ],
+      "all_endpoint_packets_crc_valid": true,
+      "nominal_epoch_bounds_utc": [
+        "2025-03-28T03:54:03+00:00",
+        "2025-03-28T03:54:07.653333+00:00"
+      ]
+    },
+    "195114": {
+      "iq": "recordings/hl5ntr.ddns.net_2026-03-16T19_51_14Z_3205.000_iq.wav",
+      "sha256": "b6743c6b985029761231e9987d13b29c56fd0fc0549165f6bb311015ba231f1b",
+      "sample_pairs": 1340928,
+      "hz": 12000,
+      "duration_seconds": 111.744,
+      "nominal_utc": "2026-03-16T19:51:14+00:00",
+      "utc_source": "UTC filename",
+      "metadata_chunks": [
+        "fmt ",
+        "data"
+      ],
+      "projection": "work/dec02-spectrum/counter-clock-march/195114/transport/direct-slots.npz",
+      "projection_sha256": "cbf6a17c9e9483ea9db39cc269a68dc032ef7d779a5cf70de75fcb3431c4ccc6",
+      "distinct_ticks": 268,
+      "first_tick": 76391577,
+      "last_tick": 76391844,
+      "first_counter_phase": [
+        25463859,
+        0
+      ],
+      "last_counter_phase": [
+        25463948,
+        0
+      ],
+      "all_endpoint_packets_crc_valid": true,
+      "nominal_epoch_bounds_utc": [
+        "2025-03-28T03:54:02.800000+00:00",
+        "2025-03-28T03:54:09.144000+00:00"
+      ]
+    },
+    "195342": {
+      "iq": "recordings/hl5ntr.ddns.net_2026-03-16T19_53_42Z_3205.000_iq.wav",
+      "sha256": "11b057d569cfc2e803d6bf1799c99f12693f56aa36cf7bb47d09a47267633beb",
+      "sample_pairs": 10921472,
+      "hz": 12000,
+      "duration_seconds": 910.1226666666666,
+      "nominal_utc": "2026-03-16T19:53:42+00:00",
+      "utc_source": "UTC filename",
+      "metadata_chunks": [
+        "fmt ",
+        "data"
+      ],
+      "projection": "work/dec02-spectrum/march-signon/listen/radio/transport/direct-slots.npz",
+      "projection_sha256": "85060f0eec8b3616cac0ac34a48586e03832c3e80caffdf79ba8cbd477ea8acf",
+      "distinct_ticks": 2189,
+      "first_tick": 76391949,
+      "last_tick": 76394214,
+      "first_counter_phase": [
+        25463983,
+        0
+      ],
+      "last_counter_phase": [
+        25464738,
+        0
+      ],
+      "all_endpoint_packets_crc_valid": true,
+      "nominal_epoch_bounds_utc": [
+        "2025-03-28T03:54:02+00:00",
+        "2025-03-28T03:54:07.522667+00:00"
+      ]
+    }
+  },
+  "receipt_sha256": "4addce2e360287ef84e633aa92cfc2a472c4c20b53379b777ad40420b1563bb3",
+  "common_epoch_bounds_utc": [
+    "2025-03-28T03:54:03+00:00",
+    "2025-03-28T03:54:07.522667+00:00"
+  ]
+}

@@ -10,3 +10,5 @@ The test altered only the receiver waveform’s spectral magnitude from 100 to 3
 | 95–114 s | .260 | .346 | .429 | **.601** | .165 |
 
 Applying the correct levels across all words produced 0.633–0.692 on the four additional intervals. Restricting the levels to either class alone fell below 0.60. The receipt includes all headroom factors, PCM peaks and zero rail counts. The larger gain on words outside the current harmonic treatment motivates estimating their low-frequency spectral levels from the same IQ. No reference-guided WAV enters a listener or the listening examples. [Registration](protocol.md) · [Six-interval results](results.json) · [Diagnostic code](diagnose.py)
+
+A subsequent IQ-only estimator learned these gains from eight studio speakers. It improved 54 of 56 held-out readings, but its two main broadcast changes averaged only +0.0011 eSTOI. [Native features, studio scores and radio comparison](estimator/README.md)
