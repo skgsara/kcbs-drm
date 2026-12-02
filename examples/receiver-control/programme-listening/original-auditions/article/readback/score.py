@@ -24,10 +24,13 @@ def measure(clock_path):
     clock = previous.read(clock_path)
     prior = previous.checked(HERE / clock["source"], clock["sha256"])
     assert prior.is_file() and set(clock["article_clocks"]) == set(ARTICLE)
+    source_clocks = previous.read(prior)["files"]
     results = {}
     for key, (name, pin) in ARTICLE.items():
         assert seals[key]["source"] == pin
         row = clock["article_clocks"][key]
+        original = source_clocks[Path(name).stem]
+        assert pin == original["sha256"] and row["qualified"] == original["global_result"]["passed"]
         ref = words[key]
         duration = seals[key]["signed_seconds"]
         result = dict(source=name, source_sha256=pin, signed_seconds=duration,
@@ -36,6 +39,8 @@ def measure(clock_path):
         if row["qualified"]:
             begin, end = row["iq_overlap"]
             slope, intercept = row["ref_seconds_per_iq_second"], row["ref_at_iq_zero"]
+            lag = original["global_result"]["discovery"]["iq_minus_article_words"]
+            assert slope == 1 and intercept == -lag/50 and [round(begin+intercept, 8), round(end+intercept, 8)] == [2, 78]
             assert slope > 0 and 0 <= begin < end <= seals["iq"]["signed_seconds"]
             assert -.001 <= begin*slope+intercept < end*slope+intercept <= duration+.001
             aligned = reference_on_iq_clock(ref, intercept, slope)
