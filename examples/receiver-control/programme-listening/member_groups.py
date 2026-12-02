@@ -15,8 +15,9 @@ sys.path.insert(0,str(HERE.parents[1]/'dec01/direct-acoustics/korean-readback/mo
 from survey import decode_header, stock_signalling_table
 
 
-def run(root,csvfile,receipt):
-    expected=load(HERE.parent/'long-broadcast/receptions.json')['nov28']
+def run(root,csvfile,receipt,expected=None):
+    if expected is None:
+        expected=load(HERE.parent/'long-broadcast/receptions.json')['nov28']
     report=load(root/'report.json')
     if report['iq_sha256']!=expected['source_sha256']:
         raise ValueError('Different member recording')

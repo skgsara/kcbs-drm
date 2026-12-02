@@ -12,6 +12,10 @@ Each extra packet passed its native 182-byte wire CRC and had a witnessed counte
 
 The extra reception supplied 268, 62 and 110 additional frames with directly observed acoustic fields in the same source order, including 110, 53 and 88 frames with direct superhighband parameters. At 3205 it also extended the calibrated TCX relative-level estimate to 2,969 frames from 2,850. The two 6140 estimates remained at 4 and 388 such frames. These level values describe relative dynamics within runs of received TCX frames.
 
+The centered member and Edogawa recordings agreed on **142,928 overlapping directly received octets**, up from 139,408. They independently corroborated 159 more complete 22-octet words, bringing their shared total to 6,478. The member receiver had previously lacked 40 of these and Edogawa 119. All 154 newly shared words measurable after displacing one recording by 20 ms differed when displaced. [Registered peer comparison](independent-pilots.md) · [Word coordinates and independent IQ hashes](peer-centered.json)
+
+On the two full-length 3205 kHz recordings, pilot centering restored 44 and 745 further supported words. The strongest bracketed gap contained 60 consecutive newly received words. A separate attempt to target the remaining gaps with two additional short acquisitions added no words to either long recording. It did recover seven complete units across two shorter recordings. [Listen to the restored 1.20 seconds with context](nov27-restored-gap.flac) · [Full-length native CRC checks](long-results.md) · [Targeted restart results on five inputs](targeted/README.md)
+
 ## Measurement and controls
 
 In each 2 s Hann window the receiver searches within 35 Hz of the +750, +2250 and +3000 Hz DRM frequency references. A pilot peak must exceed its local power median by 10 dB. At least two offsets must agree within 0.75 Hz. The median of the accepted common offsets across the recording supplies one constant rotation. At least five windows and 25% of the complete windows must qualify. Qualification was 43/99, 158/158 and 90/90 respectively, with input offsets −9.8495, −17.3686 and −15.2630 Hz. Derotation preserves the original centered IQ sample count, rate and sample-zero origin. Native Wiener/1 and linear-time/2 are the only extra demodulations. Of the 56 new 3205 packets, 11 were witnessed only by Wiener, 33 only by linear-time and 12 by both. On the original 6140 those counts were 2, 7 and 5. On Edogawa Wiener witnessed all 24 and linear-time also witnessed three.
@@ -44,3 +48,5 @@ python -B "$study/listen.py" --nominal nominal 3205 6140 edogawa
 python -B "$study/listen.py" delivered 3205 6140 edogawa
 python -B "$study/verify.py"
 ```
+
+On the full 22:48 member and 29:43 November 27 IQ recordings, pilot centering added 44 and 745 supported words respectively. The member's 656 transform-only groups matched the earlier ledger byte for byte. A 5.20-second excerpt on November 27 includes a complete previously silent group. [Full recordings, packet audit and excerpt](long-results.md)
