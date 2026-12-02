@@ -1,7 +1,7 @@
 # KCBS-2 DRM decoder
 
 Tools for decoding the **KCBS-2** Digital Radio Mondiale shortwave broadcast
-from KiwiSDR IQ WAV and signed 8-bit IQ recordings. The receiver extracts
+from stereo WAV/FLAC, signed 8-bit IQ and interleaved float32 IQ recordings. The receiver extracts
 DRM service information, checks received data packets, recovers Korean
 scrolling text and decodes supported audio frames using the 3GPP EVS reference
 decoder. Recovery varies with radio reception and the available text evidence.
@@ -21,6 +21,8 @@ python scripts/receive_drm_iq.py recording.wav work/listen --reacquire --wavefor
 ```
 
 Open `work/listen/estimated-speech/estimate-001.wav`. The supplied 3205 and 6140 kHz recordings yielded 161.74 and 188.74 seconds of estimated audio. Silence preserves reception gaps. On November 28 at 6140 kHz, the waveform-trained receiver scored **0.261 and 0.207 eSTOI** on two independently timed 19-second passages. The separate AM recording supplied the quality reference after reception. The speech target is **0.60**. Intelligible broadcast words and complete broadcast EVS frames remain unverified. [Playback and coverage](examples/receiver-control/estimated-speech/README.md) · [Measured broadcast scores](examples/receiver-control/estimated-speech/waveform-scores.json)
+
+A research speech equalizer reproduced all 9,497,600 signed samples of its five-minute 6140 kHz forecast in an isolated replay from the original IQ. Its two 19-second scores were **0.270 and 0.215 eSTOI**. It also improved seven of eight previously unseen Korean speakers. Neither passage yielded a verified spoken word. The research command requires a one-time download of a fixed public acoustic model. [Install and run from one IQ](examples/dec01/direct-acoustics/contextual-speech/waveform-objective/headroom/README.md) · [Listen to 19 seconds of single-IQ output](examples/dec01/direct-acoustics/contextual-speech/waveform-objective/headroom/nov28-57-76.wav)
 
 Add `--refine-music` to that same command to write the experimental seven-donor music estimate to `work/listen/estimated-music/estimate-001.wav`. On the November 27 test passage it reduced spectral distance from 10.041 to 9.624 dB. The 25% erasure reference is 3.516 dB. Either estimate can be generated separately. [Music receiver and measured quality](examples/receiver-control/estimated-music/refinement/README.md) · [Whole-broadcast coverage](examples/receiver-control/long-broadcast/README.md)
 
