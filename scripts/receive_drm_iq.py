@@ -18,6 +18,7 @@ from drm_row_alignment import ROW_BYTES, read_msc, valid_packets
 from estimated_voiced_pitch import export_estimated_voiced_pitch
 from evs_direct_gain_bounds import export_gain_bounds
 from evs_direct_gsc_envelope import export_gsc_envelope
+from evs_gsc_spectral_innovation import export_gsc_spectral_innovation
 from evs_direct_hq_switch import export_hq_switch_tracks
 from evs_direct_lsf_residual import export_lsf_residual
 from evs_lsf_endpoint_bounds import export_endpoint_bounds
@@ -160,6 +161,9 @@ def add_broadcast_outputs(report, out, transport_dir, services_by_dump):
         envelope_path = transport_dir / "direct-gsc-envelope.npz"
         envelope = export_gsc_envelope(projection, envelope_path)
         report["direct_gsc_envelope"] = dict(file=str(envelope_path.relative_to(out)), **envelope)
+        spectral_path = transport_dir / "direct-gsc-spectral-innovation.npz"
+        spectral = export_gsc_spectral_innovation(projection, spectral_path)
+        report["direct_gsc_spectral_innovation"] = dict(file=str(spectral_path.relative_to(out)), **spectral)
         excitation_path = transport_dir / "direct-gsc-excitation.npz"
         excitation = export_gsc_excitation(projection, excitation_path)
         report["direct_gsc_excitation"] = dict(file=str(excitation_path.relative_to(out)), **excitation)
