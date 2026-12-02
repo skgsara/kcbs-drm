@@ -1,0 +1,449 @@
+{
+  "measurement": "Acoustic branch estimates restricted to words with two distinct late GENERIC pairs",
+  "folds": [
+    {
+      "source": "librivox-ko-hyun-01",
+      "stream_sha256": "b4c2bfb0b5d55bc439e1ca05ad2cdb24079229e290916e1cce4704b534f1cbf3",
+      "stock_pcm_sha256": "8106cd8a71d2cdb6c98f1ac4f198cddc6705860e0d4def939a9a80a44f6dcf28",
+      "total_words": 7500,
+      "generic_words_with_late_evidence": 2180,
+      "ambiguous_words": 1787,
+      "distinct_subframes": 3574,
+      "stock_subframes": 3574,
+      "yin_periodic_subframes": 1127,
+      "ordered_confusion_actual_rows_estimated_columns": [
+        [
+          436,
+          421
+        ],
+        [
+          156,
+          774
+        ]
+      ],
+      "stock_extended_words": 857,
+      "stock_restrained_words": 930,
+      "ambiguous_frame_sha256": "0243f65602b7f06c5d5efbb1ad224f66864c389b65e3aa019c4f99009ea54faf",
+      "ordered_choice_sha256": "0aa357f1af3868929a57eaebee91c53b8be5d7b29203ac88ab1a79c6c6d7a960",
+      "shuffled_choice_sha256": "a10fcea2c66f0b72ea712acaee9411beddb7dcf4d4b683d0ed6b623fdbfa8489",
+      "outcomes": {
+        "ordered": {
+          "extended_choices": 592,
+          "restrained_choices": 1195,
+          "exact_branch_accuracy": 0.6771124790151091,
+          "stock": {
+            "median_absolute_semitones": 0.0,
+            "within_one_semitone": 0.6832680470061556
+          },
+          "yin": {
+            "median_absolute_semitones": 0.46142732335577796,
+            "within_one_semitone": 0.6938775510204082
+          }
+        },
+        "always_restrained": {
+          "extended_choices": 0,
+          "restrained_choices": 1787,
+          "exact_branch_accuracy": 0.5204252937884724,
+          "stock": {
+            "median_absolute_semitones": 0.0,
+            "within_one_semitone": 0.5271404588696139
+          },
+          "yin": {
+            "median_absolute_semitones": 0.722195679096415,
+            "within_one_semitone": 0.5598935226264419
+          }
+        },
+        "shuffled": {
+          "mean_extended_choices": 590.8387096774194,
+          "exact_branch_accuracy": 0.49822192537502025,
+          "stock": {
+            "within_one_semitone": 0.5047024207087026,
+            "median_absolute_semitones": 0.6551029477047162
+          },
+          "yin": {
+            "within_one_semitone": 0.44978103443340867,
+            "median_absolute_semitones": 1.7035838049005596
+          }
+        }
+      },
+      "shuffled_accuracy_draws": [
+        0.48740906547285956,
+        0.48740906547285956,
+        0.493564633463906,
+        0.5008393956351427,
+        0.5081141578063794,
+        0.502518186905428,
+        0.49636261891438166,
+        0.49636261891438166,
+        0.5041969781757135,
+        0.4879686625629547,
+        0.49580302182428654,
+        0.5086737548964745,
+        0.5209848908785675,
+        0.4969222160044768,
+        0.5086737548964745,
+        0.49524342473419136,
+        0.47677672076105204,
+        0.5142697257974258,
+        0.49636261891438166,
+        0.5036373810856184,
+        0.5120313374370453,
+        0.5008393956351427,
+        0.4890878567431449,
+        0.48740906547285956,
+        0.5019585898153329,
+        0.47733631785114716,
+        0.5013989927252378,
+        0.5047565752658086,
+        0.5030777839955233,
+        0.4902070509233352,
+        0.49468382764409624
+      ]
+    },
+    {
+      "source": "librivox-en-spc160-duringmusic",
+      "stream_sha256": "e32be02b138700c038a2fdaec058795e62cf7492d76fee8204c0d38a9252dbf7",
+      "stock_pcm_sha256": "99fa684dae568fe1eaa6c6fe76dbf11d6b53d93fb54b6e252d502028426f8e1e",
+      "total_words": 2284,
+      "generic_words_with_late_evidence": 938,
+      "ambiguous_words": 503,
+      "distinct_subframes": 1006,
+      "stock_subframes": 1006,
+      "yin_periodic_subframes": 208,
+      "ordered_confusion_actual_rows_estimated_columns": [
+        [
+          54,
+          138
+        ],
+        [
+          36,
+          275
+        ]
+      ],
+      "stock_extended_words": 192,
+      "stock_restrained_words": 311,
+      "ambiguous_frame_sha256": "f64eb8e38d18819a52d59f8ff56504007d916e9174992c510c58cfeb446c126f",
+      "ordered_choice_sha256": "0660a2462bd718c86359848584f3cc661fe1aa2d32b7f1eba74affab17acb694",
+      "shuffled_choice_sha256": "9bb30c5cbdcbc00204247f6fc5ac073854d37bcbdda9d7c27064d4f3683ad580",
+      "outcomes": {
+        "ordered": {
+          "extended_choices": 90,
+          "restrained_choices": 413,
+          "exact_branch_accuracy": 0.6540755467196819,
+          "stock": {
+            "median_absolute_semitones": 0.0,
+            "within_one_semitone": 0.6679920477137177
+          },
+          "yin": {
+            "median_absolute_semitones": 0.268167730348544,
+            "within_one_semitone": 0.9086538461538461
+          }
+        },
+        "always_restrained": {
+          "extended_choices": 0,
+          "restrained_choices": 503,
+          "exact_branch_accuracy": 0.6182902584493042,
+          "stock": {
+            "median_absolute_semitones": 0.0,
+            "within_one_semitone": 0.6322067594433399
+          },
+          "yin": {
+            "median_absolute_semitones": 0.2557008435733342,
+            "within_one_semitone": 0.9375
+          }
+        },
+        "shuffled": {
+          "mean_extended_choices": 92.16129032258064,
+          "exact_branch_accuracy": 0.6323350221253127,
+          "stock": {
+            "within_one_semitone": 0.6449047649586351,
+            "median_absolute_semitones": 0.0
+          },
+          "yin": {
+            "within_one_semitone": 0.8641439205955337,
+            "median_absolute_semitones": 0.29389296459890557
+          }
+        }
+      },
+      "shuffled_accuracy_draws": [
+        0.6361829025844931,
+        0.6322067594433399,
+        0.6401590457256461,
+        0.6520874751491054,
+        0.6322067594433399,
+        0.6500994035785288,
+        0.6361829025844931,
+        0.6361829025844931,
+        0.6461232604373758,
+        0.6341948310139165,
+        0.6361829025844931,
+        0.6401590457256461,
+        0.6341948310139165,
+        0.6262425447316103,
+        0.6063618290258449,
+        0.6401590457256461,
+        0.6282306163021869,
+        0.6282306163021869,
+        0.6341948310139165,
+        0.610337972166998,
+        0.6043737574552683,
+        0.6242544731610338,
+        0.6202783300198808,
+        0.6500994035785288,
+        0.6481113320079522,
+        0.614314115308151,
+        0.6322067594433399,
+        0.6421471172962226,
+        0.6282306163021869,
+        0.6341948310139165,
+        0.6242544731610338
+      ]
+    },
+    {
+      "source": "librivox-en-spc160-withaflower",
+      "stream_sha256": "54767e310b47bca2f62c6f9f252aac581d275439424eea245134206db18608ff",
+      "stock_pcm_sha256": "2be88a1f155b0b404a1423c49e400aef128259633e56281f349f6dfc7a5e713c",
+      "total_words": 2412,
+      "generic_words_with_late_evidence": 795,
+      "ambiguous_words": 696,
+      "distinct_subframes": 1392,
+      "stock_subframes": 1392,
+      "yin_periodic_subframes": 419,
+      "ordered_confusion_actual_rows_estimated_columns": [
+        [
+          98,
+          75
+        ],
+        [
+          56,
+          467
+        ]
+      ],
+      "stock_extended_words": 173,
+      "stock_restrained_words": 523,
+      "ambiguous_frame_sha256": "c7101dabe9c6e5c5318a09b6c564dae814e18c0503d13ab11efb19ab5ac289ff",
+      "ordered_choice_sha256": "15166f8af7b81c84f655d240e8c5410278dfe4104b4ded85b28e4fecd8a58978",
+      "shuffled_choice_sha256": "5108ed3953811d949eb174b4faa08de50a32809bb7a5d2a4aec6fc229e575684",
+      "outcomes": {
+        "ordered": {
+          "extended_choices": 154,
+          "restrained_choices": 542,
+          "exact_branch_accuracy": 0.8117816091954023,
+          "stock": {
+            "median_absolute_semitones": 0.0,
+            "within_one_semitone": 0.8132183908045977
+          },
+          "yin": {
+            "median_absolute_semitones": 0.37918504012279697,
+            "within_one_semitone": 0.7517899761336515
+          }
+        },
+        "always_restrained": {
+          "extended_choices": 0,
+          "restrained_choices": 696,
+          "exact_branch_accuracy": 0.7514367816091954,
+          "stock": {
+            "median_absolute_semitones": 0.0,
+            "within_one_semitone": 0.7528735632183908
+          },
+          "yin": {
+            "median_absolute_semitones": 0.3713419029103592,
+            "within_one_semitone": 0.7756563245823389
+          }
+        },
+        "shuffled": {
+          "mean_extended_choices": 164.41935483870967,
+          "exact_branch_accuracy": 0.6607341490545051,
+          "stock": {
+            "within_one_semitone": 0.6621709306637003,
+            "median_absolute_semitones": 0.0
+          },
+          "yin": {
+            "within_one_semitone": 0.6173685426129801,
+            "median_absolute_semitones": 0.5707545558223274
+          }
+        }
+      },
+      "shuffled_accuracy_draws": [
+        0.6551724137931034,
+        0.6551724137931034,
+        0.646551724137931,
+        0.6681034482758621,
+        0.6508620689655172,
+        0.6350574712643678,
+        0.6537356321839081,
+        0.6666666666666666,
+        0.6609195402298851,
+        0.6293103448275862,
+        0.6781609195402298,
+        0.6364942528735632,
+        0.6594827586206896,
+        0.6594827586206896,
+        0.6637931034482759,
+        0.6810344827586207,
+        0.6379310344827587,
+        0.6609195402298851,
+        0.6824712643678161,
+        0.6709770114942529,
+        0.6609195402298851,
+        0.6652298850574713,
+        0.6824712643678161,
+        0.6637931034482759,
+        0.6681034482758621,
+        0.6479885057471264,
+        0.6681034482758621,
+        0.6795977011494253,
+        0.6666666666666666,
+        0.6738505747126436,
+        0.6537356321839081
+      ]
+    },
+    {
+      "source": "librivox-en-spc160-anticipation",
+      "stream_sha256": "7e04d59a58dff251f128891501d12105133e170f22c5e09357415fc4cc16769b",
+      "stock_pcm_sha256": "2e2fdce7980c2826e86a2adaba69068519453a7c8bbff90e102268788fe0e8de",
+      "total_words": 2422,
+      "generic_words_with_late_evidence": 1183,
+      "ambiguous_words": 988,
+      "distinct_subframes": 1976,
+      "stock_subframes": 1976,
+      "yin_periodic_subframes": 402,
+      "ordered_confusion_actual_rows_estimated_columns": [
+        [
+          254,
+          274
+        ],
+        [
+          94,
+          366
+        ]
+      ],
+      "stock_extended_words": 528,
+      "stock_restrained_words": 460,
+      "ambiguous_frame_sha256": "ef1072dfaad2642ae4edc1a9e00b4aef2b9394c7e1964168367ed16802611ebe",
+      "ordered_choice_sha256": "872807f42111acf3114ff1a8484d12895b61a42d04f5d95e14a1ea8f3d1d5dd5",
+      "shuffled_choice_sha256": "5c57be70f5db4c9672f80c4f7afea3f519adb776ab25047a90546879dc8ebf72",
+      "outcomes": {
+        "ordered": {
+          "extended_choices": 348,
+          "restrained_choices": 640,
+          "exact_branch_accuracy": 0.6275303643724697,
+          "stock": {
+            "median_absolute_semitones": 0.0,
+            "within_one_semitone": 0.6275303643724697
+          },
+          "yin": {
+            "median_absolute_semitones": 0.30149214150640025,
+            "within_one_semitone": 0.8333333333333334
+          }
+        },
+        "always_restrained": {
+          "extended_choices": 0,
+          "restrained_choices": 988,
+          "exact_branch_accuracy": 0.46558704453441296,
+          "stock": {
+            "median_absolute_semitones": 2.900796863366091,
+            "within_one_semitone": 0.4665991902834008
+          },
+          "yin": {
+            "median_absolute_semitones": 0.26162402919051914,
+            "within_one_semitone": 0.9104477611940298
+          }
+        },
+        "shuffled": {
+          "mean_extended_choices": 303.1290322580645,
+          "exact_branch_accuracy": 0.47071307300509335,
+          "stock": {
+            "within_one_semitone": 0.4713334203996344,
+            "median_absolute_semitones": 2.6890957346864246
+          },
+          "yin": {
+            "within_one_semitone": 0.612421762156957,
+            "median_absolute_semitones": 0.5679564414436679
+          }
+        }
+      },
+      "shuffled_accuracy_draws": [
+        0.4757085020242915,
+        0.4848178137651822,
+        0.4473684210526316,
+        0.4483805668016194,
+        0.4807692307692308,
+        0.4665991902834008,
+        0.4757085020242915,
+        0.4959514170040486,
+        0.4665991902834008,
+        0.47368421052631576,
+        0.48785425101214575,
+        0.46558704453441296,
+        0.4959514170040486,
+        0.4574898785425101,
+        0.4726720647773279,
+        0.45040485829959515,
+        0.4767206477732793,
+        0.4433198380566802,
+        0.4605263157894737,
+        0.4888663967611336,
+        0.4898785425101215,
+        0.4706477732793522,
+        0.49291497975708504,
+        0.4757085020242915,
+        0.48380566801619435,
+        0.45546558704453444,
+        0.4726720647773279,
+        0.458502024291498,
+        0.4392712550607287,
+        0.46963562753036436,
+        0.4686234817813765
+      ]
+    }
+  ],
+  "unweighted_source_means": {
+    "exact_branch_accuracy": {
+      "ordered": 0.6926249998256657,
+      "always_restrained": 0.5889348445953462,
+      "shuffled": 0.5655010423899829
+    },
+    "stock_within_one_semitone": {
+      "ordered": 0.6980022124742351,
+      "always_restrained": 0.5947049929536863,
+      "shuffled": 0.5707778841826681
+    },
+    "yin_within_one_semitone": {
+      "ordered": 0.7969136766603099,
+      "always_restrained": 0.7958744021007027,
+      "shuffled": 0.6359288149497199
+    }
+  },
+  "paired_gains": {
+    "exact_branch_accuracy": {
+      "over_restrained": 0.10369015523031953,
+      "over_shuffle": 0.1271239574356829,
+      "positive_over_both_on_all_sources": true
+    },
+    "stock_within_one_semitone": {
+      "over_restrained": 0.1032972195205488,
+      "over_shuffle": 0.12722432829156705,
+      "positive_over_both_on_all_sources": true
+    },
+    "yin_within_one_semitone": {
+      "over_restrained": 0.001039274559607145,
+      "over_shuffle": 0.16098486171058993,
+      "positive_over_both_on_all_sources": false
+    }
+  },
+  "material_improvement": true,
+  "hashes": {
+    "examples/dec01/direct-acoustics/generic-pitch/estimate/evaluate_branch.py": "e94f3b5b1aea96d92bb63fae818283e976a53bc615c59e74e48d60b31b283814",
+    "examples/dec01/direct-acoustics/generic-pitch/estimate/select_branch.py": "89cccc5b9de474e040c276d66f1a9c112e47d55d087fbe92b88c9bdfaf28782f",
+    "examples/dec01/direct-acoustics/generic-pitch/estimate/protocol.md": "fa060924fae0a5e19faec21afe6d0d2ec1cb56d38a2940ec32d156929c96d97d",
+    "examples/dec01/direct-acoustics/generic-pitch/evaluate.py": "a91de35764ddefcadab4a94388bb8fc9493d9d9dfb4c0042d3f29e2040b4ab45",
+    "examples/dec01/direct-acoustics/voiced-pitch/trajectory/evaluate.py": "6c9080a0864725931fa463204ed117c842c0de479242d22d51ad5ad45baa6704",
+    "examples/dec01/direct-acoustics/voiced-pitch/check.py": "c14dcc1d15aa40e0a6c8b007309711d8d44e391400cf46cb75ad012b754d3ac8",
+    "scripts/evs_generic_pitch.py": "6db199fe3521bacadbd939194ce3a8772a613ef4291f3b23972d684b1a94d1a3",
+    "scripts/evs_pitch_trajectory.py": "b683484048f8581999a33e6626074e68eb46c1352e5b10ab82484c3aec77ac3d",
+    "scripts/evs_voiced_pitch_bounds.py": "53912b750ed2a341906a9574516d765e624a40e84085aec43a056bb7987ba54e",
+    "scripts/evs_direct_subframe_pitch.py": "1a385f9870ea03ab2e42474ddf5ca936a196e82d1fc4feea10ccf06b00a0e00d",
+    "examples/dec01/direct-acoustics/issue4-acelp/result.json": "b85b0cc38486a3fac6e942dd2c1620bacfb3e23d0dbd3da4911cca761b89860a"
+  }
+}

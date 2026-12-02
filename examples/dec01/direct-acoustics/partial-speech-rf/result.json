@@ -1,0 +1,89 @@
+{
+  "source": "librivox-ko-hyun-01",
+  "reference_pcm_sha256": "8106cd8a71d2cdb6c98f1ac4f198cddc6705860e0d4def939a9a80a44f6dcf28",
+  "seconds": 60,
+  "samples": 1920000,
+  "alignment_samples": 0,
+  "reference_peak_full_scale": 0.89593505859375,
+  "radio_verification_sha256": "9f71e39178ea970a017f4f3dc1274c449a82d4890dd5ed67e88d3e0a8e1cb770",
+  "receiver_render": {
+    "first_tick": 4500000,
+    "last_tick": 4500149,
+    "words": 3000,
+    "received_octets": 66000,
+    "model_sha256": "872ea667c3fc14732eb518b9d2bb819880ccebac212450931e18a97d9fd20c30",
+    "projection_sha256": "d50da8f4f67826234b9602f97df1c9f977072fd35e2e199127a0618bb59208af",
+    "signalling_sha256": "7d63962bb677c0e9bdc978285ded3731a2e8202e699579fb6c418212fe6e032e",
+    "band_sha256": "9a862892064ea386854a16babbaef8507cd20046a4ec3d6fff6d12df87e1ad6f",
+    "band_sha256_before_right_context_edge": "2842f201ad9d726fa737e20e070ff7897941ae7b2d7544ae0b6fd78e4996ad24",
+    "eligible_carrier_words": 1866,
+    "band_power_checks": {
+      "checked_band_rows": 41052,
+      "substituted_fft_bins": 408654,
+      "maximum_relative_band_power_error": 9.04685930789429e-16
+    },
+    "excitation_sha256": "2d360857355f82330f54886fe30eb8352fff07d4bf5dd3aecc3556f7c2fc584c",
+    "filter_sha256": "15faa898200b3443c67eb9a6df25167df8a4801d86da79bc4ed708856089f423",
+    "carrier_sha256": "915b3217fcc7956df39fcf975b86d5b894cfce05a15d2499dff4f97a3c489a48",
+    "waveforms": {
+      "ordered": {
+        "samples": 1920000,
+        "peak_full_scale": 0.5581341981887817,
+        "above_full_scale": 0,
+        "wave_sha256": "b1fa1742a5baac919ddf34d91ae347f2bc25117ace1f1131784f0e51fc61c794"
+      },
+      "noise": {
+        "samples": 1920000,
+        "peak_full_scale": 0.37152013182640076,
+        "above_full_scale": 0,
+        "wave_sha256": "cab7b5628dfd90ba3aed702aa05f1cc50788e6b82b7505856baddad0e2c9e291"
+      }
+    }
+  },
+  "refit_source_band_comparison": {
+    "original_all_frames_sha256": "1af4e65612ff2e4ce5f8050ab15ceeeae8586edc38edbc0e1d66393bc3bb6204",
+    "exact_rf_frames_before_context_edge": 2999,
+    "prefix_sha256": "2842f201ad9d726fa737e20e070ff7897941ae7b2d7544ae0b6fd78e4996ad24"
+  },
+  "same_float_wav_bytes_both_rf_views": true,
+  "metrics": {
+    "noise": {
+      "samples": 1920000,
+      "peak_full_scale": 0.37152013182640076,
+      "above_full_scale": 0,
+      "wave_sha256": "cab7b5628dfd90ba3aed702aa05f1cc50788e6b82b7505856baddad0e2c9e291",
+      "estoi": 0.2178967123601199,
+      "circular_shift_20s_estoi": -0.007346188346499196,
+      "median_centered_32band_rms_db": 6.7440164439810495,
+      "log_rms_envelope_pearson_r": 0.9300487352257302,
+      "periodic_reference_windows": 652,
+      "within_100_cents": 0.32975460122699385,
+      "mean_abs_reference_lag_correlation_error": 0.5884669499231278
+    },
+    "ordered": {
+      "samples": 1920000,
+      "peak_full_scale": 0.5581341981887817,
+      "above_full_scale": 0,
+      "wave_sha256": "b1fa1742a5baac919ddf34d91ae347f2bc25117ace1f1131784f0e51fc61c794",
+      "estoi": 0.2332269118328458,
+      "circular_shift_20s_estoi": -0.0006167045254159653,
+      "median_centered_32band_rms_db": 6.750680174577572,
+      "log_rms_envelope_pearson_r": 0.9274698409007595,
+      "periodic_reference_windows": 652,
+      "within_100_cents": 0.5705521472392638,
+      "mean_abs_reference_lag_correlation_error": 0.44941152206729523
+    }
+  },
+  "ordered_minus_noise_estoi": 0.015330199472725903,
+  "reaches_060": false,
+  "sha256": {
+    "common.py": "e2c993a5b6de861935952387b7a42630e680e550659a64ddb39c3e51698176f2",
+    "protocol.md": "0e8ba8ecc62186ea4f4e7c47525393d34d58bbb35319beab30041a057cfba5d4",
+    "prepare.py": "531fe8b8a38862e04f386a729f08ec61b0ca209c658703563ac335504c47005f",
+    "render.py": "346ed31f0272fbf25c963d1ebbec1fdd2b6e0c5b3248744c6b0b98928388d6cb",
+    "receive.py": "9f018bd6d6b2140f365acb99842bf9a7321ea7098248a75b63ee5945c3bcdbf9",
+    "evaluate.py": "7874f8cb356629f90694568ab148409b2c63fd6d78732818bfdf94175274bdaa",
+    "transmit.py": "c502ade5fd1915c57691e048290c903aeeded635f146ecc04d01379bbe6919fd",
+    "verification.py": "07740fd65967fbea2c127645e36b2a11e710127f248b56e95f919b1b85294d59"
+  }
+}
