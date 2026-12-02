@@ -29,6 +29,11 @@ def check(new, old):
     with np.load(new / projection, allow_pickle=False) as z:
         idx, slots = np.where(np.sum(z['direct_octet_mask'], axis=2) == 22)
         absolute = z['ticks'][idx].astype(np.int64) * 20 + slots
+    with np.load(new / received['direct_innovation']['file'], allow_pickle=False) as z:
+        # The speech renderer can substitute carrier phase only on words with an observed track.
+        eligible = z['known_tracks'].any(axis=(1, 2))
+        track_slots = z['ticks'][eligible].astype(np.int64) * 20 + z['slots'][eligible]
+    with_tracks = int(np.isin(absolute, track_slots).sum())
     coordinates, retained = [], []
     total_silence = total_samples = 0
     for row in manifest['files']:
@@ -56,6 +61,7 @@ def check(new, old):
                 combined_reacquisition=combined, complete_groups=received['unique_complete_counters'],
                 verified_evs_words=report['audio']['supplied_words'], model_sha256=manifest['model_sha256'],
                 projection_sha256=manifest['projection_sha256'], direct_slots=len(absolute),
+                slots_with_known_excitation_track=with_tracks, phase_fallback_slots=len(absolute) - with_tracks,
                 estimated_samples=manifest['estimated_samples'], silence_samples=total_silence,
                 saturated_samples=manifest['saturated_samples'], files=retained)
 
