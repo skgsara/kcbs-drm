@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 
 from evs_gsc_spectral_innovation import (
-    _range_ranks, export_gsc_spectral_innovation, gsc_spectral_innovation, two_pulse_tables,
+    _admissible_ranks, _range_ranks, _shared_second_projection, export_gsc_spectral_innovation, gsc_spectral_innovation, two_pulse_tables,
 )
 
 
@@ -34,16 +34,43 @@ class GscSpectralInnovationTest(unittest.TestCase):
         valid = (rank0 < 256) & (rank1 < 256)
         known = rng.random(words.shape) > 0.15
         known[:, 1::3] = False
-        residue, rank = _range_ranks(words, known)
+        residue, rank, bounds = _range_ranks(words, known)
         k0, k1 = valid & (residue >= 0), valid & (rank >= 0)
         self.assertGreater(k0.sum(), 5000)
         self.assertGreater(k1.sum(), 4000)
         np.testing.assert_array_equal(residue[k0], rank0[k0] % 64)
         np.testing.assert_array_equal(rank[k1], rank1[k1])
+        ambiguous = np.flatnonzero(valid & ~k1)
+        for i in ambiguous[:1000]:
+            candidates = _admissible_ranks(*(int(b[i]) for b in bounds))
+            self.assertIn(rank1[i], candidates)
         poisoned = words.copy()
         poisoned[~known] ^= 255
         for a, b in zip((residue, rank), _range_ranks(poisoned, known)):
             np.testing.assert_array_equal(a, b)
+
+    def test_adjacent_rank_projections_vs_every_signed_stock_codeword(self):
+        unit = two_pulse_tables()[1]
+        for k in range(256):
+            candidates = (k, (k + 1) % 256)
+            shared = _shared_second_projection(candidates)
+            vectors = unit[:, list(candidates)].reshape(-1, 16)
+            differences = vectors[1:] - vectors[0]
+            expected = vectors[0] - np.linalg.pinv(differences) @ (differences @ vectors[0])
+            np.testing.assert_allclose(shared, expected, atol=1e-12)
+        words = np.zeros((1, 33), np.uint8)
+        known = np.zeros_like(words, bool)
+        columns = [0, 5, 23, 24, 26, 27]
+        words[0, columns] = [0x68, 0x88, 0, 11, 252, 0]
+        known[0, columns] = True
+        result = gsc_spectral_innovation(words, known)
+        self.assertFalse(result['band1_shape_mask'][0])
+        self.assertFalse(result['band1_signed_mask'][0].any())
+        self.assertEqual(result['band1_admissible_rank_count'][0], 2)
+        self.assertTrue(result['band1_common_mask'][0])
+        shared = result['band1_common_unit'][0]
+        self.assertAlmostEqual(float(shared @ shared), .25, places=6)
+        np.testing.assert_array_equal(np.flatnonzero(shared), [1, 2])
 
     def test_stock_korean_speech_word_triages_missing_lower_sign_and_allocation(self):
         # Native stock frame 1459 of the public Hyun recording. This fixture contains

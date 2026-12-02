@@ -1,0 +1,29 @@
+# Adding directly received GSC pulses to the speech waveform
+
+The absolute phase of sparse EVS pulses improves the signed 0–800 Hz waveform on **all five** held-out Korean recordings with at least 25 usable 20 ms slots. On 49 eligible two-second windows, the median change in eSTOI across those five sources is **+0.00026** (fixed-source bootstrap 95% interval +0.00003 to +0.00111). The predeclared listening criterion was +0.010. The 2018 New Year address shows the largest gain. No intelligible words have been verified from the supplied broadcast. [Registration](protocol.md) · [Independent scores](results.json)
+
+The original 6140you.wav IQ alone produced 9,280 complete receiver slots (185.6 seconds of signal) on a 313.6-second timeline. The overlay used signed observations on 493 slots, including 440 lower projections and 349 exact later pulses in 400–800 Hz. The previous receiver had independently identified the same diversity projection. All 4,096,000 gap samples were silent. All out-of-scope samples were byte-identical to the contextual baseline. The candidate clipped zero samples. The available paired AM and music passages are in different IQ recordings and contain no eligible slots. [Single-IQ replay and sample audit](radio.json)
+
+**Listen to the same 1.58 seconds** in the [existing contextual estimate](6140-contextual.wav) and [signed GSC overlay](6140-overlay.wav). The segment is the previous study's longest uninterrupted run in this mode, selected from its codec fields alone. All 79 slots have a signed component in at least one band, with lower-band evidence on 69 and 400–800 Hz evidence on 62. The overlay changed peak samples by at most 130 integer PCM units in this excerpt (RMS difference 27.4 units, level change +0.014 dB). Both tracks retain the same gain and native timing.
+
+## Held-out retransmissions
+
+All 16 test recordings were local, file-only EF0201 transmissions of open Korean source material. The public stock EVS output provides a time-aligned reference. Each experiment uses the same two-source gain fit, fixed half-strength overlay and contextual carrier. Eligible windows are the nonoverlapping 2-second blocks with at least ten signed observations. A source qualifies for the aggregate with at least 25 eligible slots. The spectral error below is the sum of squared signed DCT-IV coefficient differences divided by stock coefficient energy on qualifying time rows across the 0–800 Hz band.
+
+| Source | Eligible slots | Eligible 2 s windows | Spectral error, baseline → overlay | Inverted signs | Displaced time | Whole-programme eSTOI, baseline → overlay | Mean window eSTOI gain |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2018 New Year address | 948 | 26 | 1.0014 → 0.9850 | 1.0200 | 1.0023 | 0.18817 → 0.19762 | +0.01830 |
+| KCTV snow report | 239 | 9 | 1.0021 → 0.9913 | 1.0152 | 1.0031 | 0.10686 → 0.10727 | +0.00354 |
+| Ri Yong Ho 2017 UN address | 144 | 2 | 1.4041 → 1.3732 | 1.4727 | 1.4210 | 0.26393 → 0.26384 | −0.00034 |
+| Seoul interview s15 | 243 | 10 | 1.2169 → 1.1946 | 1.2698 | 1.2231 | 0.33418 → 0.33427 | +0.00026 |
+| Seoul interview s30 | 53 | 2 | 1.4164 → 1.3722 | 1.5263 | 1.4573 | 0.32236 → 0.32235 | +0.00007 |
+
+The 2018 address's eligible-window gain has a 95% interval of +0.00811 to +0.03005. Its signed 0–800 Hz cosine rose from 0.0081 to 0.1622 (−0.1509 with signs inverted, 0.0074 with time displaced). Inverting signs still raised this programme's whole eSTOI from 0.18817 to 0.19585. Across the five sources the median window difference between matched and inverted signs was +0.00067 (95% −0.00019 to +0.00196). Against the time displacement it was +0.00185 (95% +0.00066 to +0.00374). These controls support signed waveform recovery while placing a limit on how much of the listening gain can be attributed to correct polarity.
+
+The four 24-second 2013/2022 Korean historical radio retransmissions, the 96-second weather report, and Seoul speakers s25 and s35 had zero qualifying slots. All seven complete WAVs matched their original contextual estimates byte for byte. Seoul s05, s10, s20 and s40 contributed 8, 18, 21 and 2 signed slots respectively. Their complete scores are in the receipt. Absolute clipping was zero for every matched forecast. [Coverage](exposure.json) · [Sealed forecasts](sealed.json)
+
+## Waveform construction
+
+Two fitted nonnegative amplitude models use a LibriVox Korean reading (150 seconds, visible-only projection) and a KCTV apartment report (96 seconds), separate from all held-out source recordings. Inputs are the directly received low-band excitation-shape values, the two visible mean-index bits, and energy of the existing IQ-derived waveform. The observation is the later signed bin between 400 and 800 Hz, or the component common to all allowed codewords below 400 Hz. The unknown first-pulse polarity contributes zero. The original mode and direct coordinate masks remain in force. The trial uses the earlier exact-rank vector. A subsequent study verified 75 additional ambiguous-rank joint projections. [Physical fields](../README.md) · [Two fitted gain rows and donor hashes](fit.json)
+
+The overlay replaces half the difference between the predicted signed coefficient and the contextual waveform's own projection along the observed direction. It uses the native orthonormal 256-point DCT-IV at 12.8 kHz and a continuous 5/2 polyphase conversion within each received run. The stock decoder's normal 74-sample delay compensation at 32 kHz was verified against the uncompensated stock stream. No time search or additional offset is used. Contextual histories remain on the actual native word clock and all fades stay inside eligible words. Absolute vocal-tract response and excitation history are still estimated. [Donor clock and residual audit](basis-check/results.json) · [Transform and erasure checks](verification.json) · [Single-command listening and research replay](reproduce.md)

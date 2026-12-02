@@ -1,0 +1,455 @@
+{
+  "protocol_sha256": "bdb373a79c23d8d21f5b7c9a4174c65789037d05c048b08fbecfc0931e8e21ff",
+  "selection_sha256": "a7aa8003f50ffd1835205fafd7ebe621e5230e299dafbe6240501f62f5c1efb4",
+  "sources": {
+    "3205": {
+      "source": "web888.web-sdr.net_2026-11-15T10_58_00Z_3205.00_iq.wav",
+      "original_sha256": "39d8c862b82af3797531f4df53c374c220f89e6d95e8c1746000c445633959f0",
+      "source_rate": 12000,
+      "original_frames": 2398720,
+      "pilots": {
+        "sample_rate": 12000,
+        "frames": 2398720,
+        "complete_pilot_windows": 99,
+        "qualified_pilot_windows": 43,
+        "pilot_qualified": true,
+        "pilot_common_hz_p05_p50_p95": [
+          -10.06230227436556,
+          -9.849456018604087,
+          -2.342756463525814
+        ],
+        "median_qualified_pilot_spread_hz": 0.12468735215770721,
+        "pilot_median_absolute_deviation_hz": 0.06205146838215114
+      },
+      "baseline": {
+        "packets": 1619,
+        "units": 399,
+        "groups": 125,
+        "direct_bits": 1424360,
+        "all_direct_words": 8087,
+        "longest_run": 1620,
+        "wire_witnesses": 7675,
+        "hashes": {
+          "packets.npz": "10c78830ad955d397c04896421de646758952128849db5b30855203f01fd2fca",
+          "data_units.npz": "d13e08a83dc4987aec4d8349a9b26f9f8a56d53186c0befbf169c62d25b1def1",
+          "groups.npz": "37924b23e0b546fd675ebf1e71034fd185a28d4bd2976471810d7ea79e0ba467",
+          "direct-slots.npz": "36ae229aa6077f944ab7274565f5f803a10e1df1e80866bcc9d00df6ddc9ba24"
+        }
+      },
+      "arms": {
+        "constant": {
+          "transform": {
+            "applied": true,
+            "clipped_components": 0
+          },
+          "result": {
+            "packets": 1675,
+            "units": 413,
+            "groups": 129,
+            "direct_bits": 1473928,
+            "all_direct_words": 8368,
+            "longest_run": 1920,
+            "wire_witnesses": 10711,
+            "hashes": {
+              "packets.npz": "bf79cab996beefbd93ae893f0435594e3e6cbcc081dac6ccb40af60af6ae30ab",
+              "data_units.npz": "cbffccde12709ced17df18abd4bb7f4c4e3e97fbd37c6f8250538a6d29b7554d",
+              "groups.npz": "919a6f052f788a2fa12fba9cf5d4f3e8ab1cdc4ead671b630de3b6a248d267e4",
+              "direct-slots.npz": "3bac275418905a137216a3e172544d9d89e852e042db8d8281cd51d56df7b217"
+            }
+          },
+          "iq_sha256": "0598635a77e0b66ca4eca07aa2d63021cd2c5a873636fae451f8ea362fa27ea5",
+          "native": [
+            {
+              "profile": "wiener",
+              "crc_valid_wire_packets": 1763,
+              "identity": true,
+              "msc_sha256": "adb4c25d098382ff19f831d4ca27db27a9584d0a10dafc5bbb47c764dc36e5ba",
+              "signalling_sha256": "55e8184f10c6150943d1228d967eb658ea4f37b389e7abdc127ccc0240a01489"
+            },
+            {
+              "profile": "linear-time",
+              "crc_valid_wire_packets": 1790,
+              "identity": true,
+              "msc_sha256": "98659d5dfb0f2329bc3c84c2adafd3651a14efb47e154f2bb75ad2c7c325b30a",
+              "signalling_sha256": "c5d7817733fbd2eab019323b241e695cc429da33a4a40163d216b276030228ae"
+            }
+          ]
+        },
+        "locally_tracked": {
+          "transform": {
+            "applied": true,
+            "clipped_components": 0
+          },
+          "result": {
+            "packets": 1652,
+            "units": 408,
+            "groups": 128,
+            "direct_bits": 1453760,
+            "all_direct_words": 8255,
+            "longest_run": 1920,
+            "wire_witnesses": 10698,
+            "hashes": {
+              "packets.npz": "67836613b07fec5f007699e21a41a4d25945495726762ff10fe5a1f3b9d950cd",
+              "data_units.npz": "a1edb926f8a0b1bd5e40020169d396ec04a680c5a0ed1aa1cd2b0d0cdbc2db43",
+              "groups.npz": "324dfc3b274f8a7333e28998d8e58d88c7c40738cc99308e71c764b14fbf6e50",
+              "direct-slots.npz": "f2891e55941c1f0cf777d2487a6b89bc034c28d1b8ebd382b5bbc49f34df743f"
+            }
+          },
+          "iq_sha256": "59dd326d245ffb123bcf3229e3d1ae5584a84903cb7d0b30695cb5f25e95934b",
+          "native": [
+            {
+              "profile": "wiener",
+              "crc_valid_wire_packets": 1765,
+              "identity": true,
+              "msc_sha256": "a4158e02f51ef8fc30d5f3951d372f130e760c47947856ee2cffc2e1acd6fa5a",
+              "signalling_sha256": "31d66c148ef4d85aa9f77a04aef0c7fb16a1a6ea5ac95597129a14e9066ebf47"
+            },
+            {
+              "profile": "linear-time",
+              "crc_valid_wire_packets": 1798,
+              "identity": true,
+              "msc_sha256": "7b5c062f7d11c0e1ce389ddf0717d3615fce9149db222aa6363d6b2985805b76",
+              "signalling_sha256": "56765483d112a1eab3fb07c6c05b4b8ddbfcaa3333f51c20c5ea10d849ccfd80"
+            }
+          ]
+        },
+        "impulse_limited": {
+          "transform": {
+            "applied": false,
+            "clipped_components": 0,
+            "nonzero_samples": 2398720,
+            "changed_samples": 0,
+            "changed_fraction": 0.0,
+            "reason": "changed fraction outside registered limits"
+          }
+        }
+      },
+      "both_rotations": {
+        "packets": 1675,
+        "units": 413,
+        "groups": 129,
+        "direct_bits": 1473928,
+        "all_direct_words": 8368,
+        "longest_run": 1920,
+        "wire_witnesses": 13734,
+        "hashes": {
+          "packets.npz": "bf79cab996beefbd93ae893f0435594e3e6cbcc081dac6ccb40af60af6ae30ab",
+          "data_units.npz": "cbffccde12709ced17df18abd4bb7f4c4e3e97fbd37c6f8250538a6d29b7554d",
+          "groups.npz": "919a6f052f788a2fa12fba9cf5d4f3e8ab1cdc4ead671b630de3b6a248d267e4",
+          "direct-slots.npz": "3bac275418905a137216a3e172544d9d89e852e042db8d8281cd51d56df7b217"
+        }
+      },
+      "locally_tracked_extra_complete_units_over_constant": 0
+    },
+    "6140": {
+      "source": "6140you.wav",
+      "original_sha256": "b89fe1a2e518064c59fbd8fa4c97a8f297337ab8ac49044879d7d6d3c7c6718b",
+      "source_rate": 22050,
+      "original_frames": 6979584,
+      "pilots": {
+        "sample_rate": 12000,
+        "frames": 3798414,
+        "complete_pilot_windows": 158,
+        "qualified_pilot_windows": 158,
+        "pilot_qualified": true,
+        "pilot_common_hz_p05_p50_p95": [
+          -17.710498348964144,
+          -17.368580354224378,
+          -16.89083398810834
+        ],
+        "median_qualified_pilot_spread_hz": 0.7688759599730588,
+        "pilot_median_absolute_deviation_hz": 0.17178591742083427
+      },
+      "baseline": {
+        "packets": 1890,
+        "units": 461,
+        "groups": 133,
+        "direct_bits": 1663632,
+        "all_direct_words": 9437,
+        "longest_run": 570,
+        "wire_witnesses": 8990,
+        "hashes": {
+          "packets.npz": "7a97db24437ebdec57b3b09884949192b0bdbbeaf607cc73a1165f245bc99eae",
+          "data_units.npz": "e7dd925cf38bd587e730acde3a3187c68c971ee6678163b3aca38fa5f04cd0a0",
+          "groups.npz": "fd48b12a6106748a10eac4c0a980d1810ebabbd5963e220b88a91e5fc34d5e19",
+          "direct-slots.npz": "19a31940eba5fee85ed7ca9c49c61dab0618128440c51e3b0249be6158ed5d5e"
+        }
+      },
+      "arms": {
+        "constant": {
+          "transform": {
+            "applied": true,
+            "clipped_components": 0
+          },
+          "result": {
+            "packets": 1904,
+            "units": 465,
+            "groups": 134,
+            "direct_bits": 1676384,
+            "all_direct_words": 9512,
+            "longest_run": 570,
+            "wire_witnesses": 12461,
+            "hashes": {
+              "packets.npz": "3904c5620de514488c55743da0236fcc0211d3609149a228fa32c5df2d5d07c1",
+              "data_units.npz": "d274c38f7e74ef5ec0d80da35a719ab55263e075148121c91087dd8a70dda93c",
+              "groups.npz": "a80f52dcf07ec086c8a7730558180d6b5cf2e8a0c8a147427377f493ead154ef",
+              "direct-slots.npz": "2254c974213ac339854fa11b75ee15846e85013b52c04361f7788ddabfbf39e7"
+            }
+          },
+          "iq_sha256": "47b228e2c861aa2ab2fa81f2b9390516d179be9a31c40b7318cc6c15aaeaa325",
+          "native": [
+            {
+              "profile": "wiener",
+              "crc_valid_wire_packets": 1950,
+              "identity": true,
+              "msc_sha256": "2a60c93681cc1d8f96dd4ce283bde5d613f5beb93b35a0d8f15047449e1c3389",
+              "signalling_sha256": "a0e589061abd38002d679fcafc72fb8ebf40fb862a2ff43221075a6afc5066a8"
+            },
+            {
+              "profile": "linear-time",
+              "crc_valid_wire_packets": 2149,
+              "identity": true,
+              "msc_sha256": "d3a6765fcd87325c13104db90e0858c2a22dc2e65e7642d043bc3b125c4bce6f",
+              "signalling_sha256": "1cb0cd7b8ca360beadd602d3f5ce2326c1d4193d8fc31459cc31694745debbe0"
+            }
+          ]
+        },
+        "locally_tracked": {
+          "transform": {
+            "applied": true,
+            "clipped_components": 0
+          },
+          "result": {
+            "packets": 1902,
+            "units": 463,
+            "groups": 133,
+            "direct_bits": 1674480,
+            "all_direct_words": 9498,
+            "longest_run": 570,
+            "wire_witnesses": 12422,
+            "hashes": {
+              "packets.npz": "60b2e82da0ef3e1ac88f8fd25bf0204799ffcbe08126984448002b9b8601e319",
+              "data_units.npz": "7abc66bfb0a4dde39f43e31818e5324fcfa9ff9ec1b6c252628b45b72788018a",
+              "groups.npz": "fd48b12a6106748a10eac4c0a980d1810ebabbd5963e220b88a91e5fc34d5e19",
+              "direct-slots.npz": "fee4a3f6901376e30149d01abfbfb3df5d821d5941364400cd56a1b50d47207c"
+            }
+          },
+          "iq_sha256": "d6a327f6319296d02734d95acc0039ea81260754a4b359a20647416cc6b58030",
+          "native": [
+            {
+              "profile": "wiener",
+              "crc_valid_wire_packets": 1920,
+              "identity": true,
+              "msc_sha256": "eb362fae71ba7feaf175598145d5872245cb5e22a7ae45070367b6268a76e0e6",
+              "signalling_sha256": "875aac491319e30fc398e3445fbc084f0f4394cc65c6959f96daec300f0bcd1f"
+            },
+            {
+              "profile": "linear-time",
+              "crc_valid_wire_packets": 2145,
+              "identity": true,
+              "msc_sha256": "25f96176ab4eb035e0fc379b241b5216b7c6d0eb5b031009f4308706d451043d",
+              "signalling_sha256": "b88f76ae390117f8350f0638db7345b7be2f340ce70c24f15c3ae7fc7d7f0306"
+            }
+          ]
+        },
+        "impulse_limited": {
+          "transform": {
+            "applied": false,
+            "clipped_components": 0,
+            "nonzero_samples": 3798414,
+            "changed_samples": 0,
+            "changed_fraction": 0.0,
+            "reason": "changed fraction outside registered limits"
+          }
+        }
+      },
+      "both_rotations": {
+        "packets": 1904,
+        "units": 465,
+        "groups": 134,
+        "direct_bits": 1676384,
+        "all_direct_words": 9512,
+        "longest_run": 570,
+        "wire_witnesses": 15893,
+        "hashes": {
+          "packets.npz": "3904c5620de514488c55743da0236fcc0211d3609149a228fa32c5df2d5d07c1",
+          "data_units.npz": "d274c38f7e74ef5ec0d80da35a719ab55263e075148121c91087dd8a70dda93c",
+          "groups.npz": "a80f52dcf07ec086c8a7730558180d6b5cf2e8a0c8a147427377f493ead154ef",
+          "direct-slots.npz": "2254c974213ac339854fa11b75ee15846e85013b52c04361f7788ddabfbf39e7"
+        }
+      },
+      "locally_tracked_extra_complete_units_over_constant": 0
+    },
+    "edogawa": {
+      "source": "7l4iou-6140-20261128T0002Z-iq48.flac",
+      "original_sha256": "e04f6ff1cd41eb3cfe84046f04de425ee129268494667ce4e76246365445f9df",
+      "source_rate": 48000,
+      "original_frames": 8640000,
+      "pilots": {
+        "sample_rate": 48000,
+        "frames": 8640000,
+        "complete_pilot_windows": 90,
+        "qualified_pilot_windows": 90,
+        "pilot_qualified": true,
+        "pilot_common_hz_p05_p50_p95": [
+          -15.47766495481037,
+          -15.263048722020528,
+          -14.991883827554421
+        ],
+        "median_qualified_pilot_spread_hz": 0.2342701922324295,
+        "pilot_median_absolute_deviation_hz": 0.08176628849150802
+      },
+      "baseline": {
+        "packets": 1291,
+        "units": 312,
+        "groups": 92,
+        "direct_bits": 1135720,
+        "all_direct_words": 6438,
+        "longest_run": 2130,
+        "wire_witnesses": 6069,
+        "hashes": {
+          "packets.npz": "f6083a6853c0febe4f267f7c0dc670fa95b6b87094b40e64f858f07c248dc8dc",
+          "data_units.npz": "7229e983bc97439aa3ce37ab1804e0bdc888e518bbcd2d40117626244aff9fa1",
+          "groups.npz": "66b010dfcceda168022f28940125dfcefa4eb375eb4206c209197672bfe44cde",
+          "direct-slots.npz": "16a73a47a50ad9d25008a148c307d357e981bcbe8da6847118e5757ba7ee2054"
+        }
+      },
+      "arms": {
+        "constant": {
+          "transform": {
+            "applied": true,
+            "clipped_components": 0
+          },
+          "result": {
+            "packets": 1315,
+            "units": 317,
+            "groups": 93,
+            "direct_bits": 1156840,
+            "all_direct_words": 6557,
+            "longest_run": 2130,
+            "wire_witnesses": 8487,
+            "hashes": {
+              "packets.npz": "1fa730dc4622c3b0d6298c69b11c5ff28120c0fe05197a17caef56bc50591999",
+              "data_units.npz": "dc8e585cd41f121c50383c9c70a6e2e0203a21bd4cd29ccb1093a777c495849e",
+              "groups.npz": "235ee036da421cc365f52cb311636ae91b9571e55ca721436b3a5be072e26c22",
+              "direct-slots.npz": "aca5abaad5aeb076e3afc4540787b297e192f20c51b017a60f85d44647ae867a"
+            }
+          },
+          "iq_sha256": "649be274bb2ff5f93ae457255e17d4b76e9cf626d48527e14fc5e998774cb9ae",
+          "native": [
+            {
+              "profile": "wiener",
+              "crc_valid_wire_packets": 1458,
+              "identity": true,
+              "msc_sha256": "a46f9632b0b8d69d061ccb4c896591f5927f7a951b3000cd0f0a1beeacfdf499",
+              "signalling_sha256": "684b723b661c048ac6bde720550b43e2d2dde4fb0bd94aa6ca9b8c39ac7770e3"
+            },
+            {
+              "profile": "linear-time",
+              "crc_valid_wire_packets": 1434,
+              "identity": true,
+              "msc_sha256": "274a5f2b14fd195f6d7c76585327bf9c7f84c906054f1f52c21456b415ed7a43",
+              "signalling_sha256": "0c1f06c50955c5a64cdeca1d1613c11b06c96d19e892d233fa107083fbe50b3a"
+            }
+          ]
+        },
+        "locally_tracked": {
+          "transform": {
+            "applied": true,
+            "clipped_components": 0
+          },
+          "result": {
+            "packets": 1321,
+            "units": 319,
+            "groups": 94,
+            "direct_bits": 1161976,
+            "all_direct_words": 6586,
+            "longest_run": 2130,
+            "wire_witnesses": 8497,
+            "hashes": {
+              "packets.npz": "fffbc31ed737d0936bcd037fab435cacd2ce787a7fdb348a1ff3f63f5f68ff56",
+              "data_units.npz": "4788882bc8e07b25192b115e8f2c74e9c293d8f7df3c9c4248003834f9dd81a9",
+              "groups.npz": "46e65291a93402a4aebe4100c4aab924c6b7c937ae14f1e9e0a70e8d27bfd97a",
+              "direct-slots.npz": "89eb18536da44b139b92fbf0ca3b60884d01e3c657913c0a48dce120e13c7aae"
+            }
+          },
+          "iq_sha256": "edd8fdde5d2f6e6cf2561b88eae6c1d33ec4ed5fa643324fcc96d187779df7da",
+          "native": [
+            {
+              "profile": "wiener",
+              "crc_valid_wire_packets": 1463,
+              "identity": true,
+              "msc_sha256": "108916dc500108f80d97ee13f9c674a5ea315614840f0bf6841457e1c066e07e",
+              "signalling_sha256": "3a57e092e94657bed5954bd3b9e8511135e8a80c28ec22fb81ef5d10329c370b"
+            },
+            {
+              "profile": "linear-time",
+              "crc_valid_wire_packets": 1427,
+              "identity": true,
+              "msc_sha256": "fbb70f59a90929321b52c8d2fc5f47707a2af88dd725501108ead97b65543a61",
+              "signalling_sha256": "93394d775e868df50e6dc31af363a357a507684db3b17d42f0053a017a8d9209"
+            }
+          ]
+        },
+        "impulse_limited": {
+          "transform": {
+            "applied": true,
+            "clipped_components": 0,
+            "nonzero_samples": 8639999,
+            "changed_samples": 33722,
+            "changed_fraction": 0.003903009710996494
+          },
+          "result": {
+            "packets": 1293,
+            "units": 312,
+            "groups": 92,
+            "direct_bits": 1137336,
+            "all_direct_words": 6446,
+            "longest_run": 2130,
+            "wire_witnesses": 8285,
+            "hashes": {
+              "packets.npz": "f1c1b92c2d784dd4a08f962fa19f8e9fc674b8f5f806dc3861391bceab84a4b1",
+              "data_units.npz": "7229e983bc97439aa3ce37ab1804e0bdc888e518bbcd2d40117626244aff9fa1",
+              "groups.npz": "66b010dfcceda168022f28940125dfcefa4eb375eb4206c209197672bfe44cde",
+              "direct-slots.npz": "7d346362b1a96caca862d0cfcc8650bc08e1632ba74915250b5fc454ed1673b1"
+            }
+          },
+          "iq_sha256": "d09726a1b56acfde45606895094f5b1d7ed682e3d80c4e184c11edb40745da37",
+          "native": [
+            {
+              "profile": "wiener",
+              "crc_valid_wire_packets": 1414,
+              "identity": true,
+              "msc_sha256": "e84dc31ff73d0ecfc87caf732f1e80c9be8cd7563f02ce399f0922f9c847d5d6",
+              "signalling_sha256": "9e0506a0ec6dad6d6dd84b7489a3d114e381a62c252a7e740b728f93c24b9e71"
+            },
+            {
+              "profile": "linear-time",
+              "crc_valid_wire_packets": 1368,
+              "identity": true,
+              "msc_sha256": "782cede123d5f70dffc987a66b503d32713b7d5c68fd68f7acae9e254b015c0a",
+              "signalling_sha256": "9af272d76002a140bcb723b45b927cf89960298b9027877334363f7ef6b3ac5a"
+            }
+          ]
+        }
+      },
+      "both_rotations": {
+        "packets": 1324,
+        "units": 319,
+        "groups": 94,
+        "direct_bits": 1164544,
+        "all_direct_words": 6600,
+        "longest_run": 2130,
+        "wire_witnesses": 10915,
+        "hashes": {
+          "packets.npz": "a7feed221e44128e7645e48531c114bfd195fe43a99a3ed3e4f6848e202027ba",
+          "data_units.npz": "4788882bc8e07b25192b115e8f2c74e9c293d8f7df3c9c4248003834f9dd81a9",
+          "groups.npz": "46e65291a93402a4aebe4100c4aab924c6b7c937ae14f1e9e0a70e8d27bfd97a",
+          "direct-slots.npz": "11ef44fa2c6ae8a770f5d0f9228910f9afebe0231a70512e7dceca909b15b347"
+        }
+      },
+      "locally_tracked_extra_complete_units_over_constant": 2
+    }
+  },
+  "original_repeat_traces_and_processed_IQ_identical": true
+}

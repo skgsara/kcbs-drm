@@ -1,0 +1,65 @@
+{
+  "protocol_sha256": "173375255283755acaeefaa5012e612c236cac2d95e26d086fc961fd4ea49d9e",
+  "implementation": {
+    "overlay.py": "b9b00caa8bb89a33105c630e2ec64a48dfddaf9f500c164cbd7e1cd77a71aa18",
+    "train.py": "8f661a94d15f60a4b6fe0e3ea3a93be9dd1cab4ea37c4b9a52b62c645b7e180a"
+  },
+  "donors": {
+    "hyun": {
+      "projection": {
+        "path": "work/dec02-spectrum/gsc-spectral-pulses/speech-overlay/hyun/projection.npz",
+        "sha256": "209122d0ff2aecb3b99a73b0c5ae2255604ec6f8babd58153e073bb0f3938746"
+      },
+      "source": {
+        "path": "work/dec02-spectrum/gsc-spectral-pulses/speech-overlay/hyun/protected.wav",
+        "sha256": "46dfbbae89f4dfd27c01592f02cf58925a3cd114d6bbea7e07dc150baecd7b34"
+      },
+      "stock": {
+        "path": "work/dec01-iq/issue4-acelp/run1/librivox-ko-hyun-01/clean.pcm",
+        "sha256": "8106cd8a71d2cdb6c98f1ac4f198cddc6705860e0d4def939a9a80a44f6dcf28"
+      },
+      "band_rows": [
+        527,
+        409
+      ]
+    },
+    "flats": {
+      "projection": {
+        "path": "work/dec02-spectrum/north-korean-narration/prepared/flats/words.npy",
+        "sha256": "1fe7a5456476a038870b3c7f626ca61ee0efde1071d2337eaae7bdb619dca813"
+      },
+      "source": {
+        "path": "work/dec02-spectrum/north-korean-narration/baseline/flats/protected.wav",
+        "sha256": "018151221eef886506f5d5f29c56828cdeca374a643a1a423f507878264aa8b6"
+      },
+      "stock": {
+        "path": "work/dec02-spectrum/north-korean-narration/prepared/flats/stock.pcm",
+        "sha256": "02d3e4f4e93142f8867042c8ed19b199eb9bd482566e5d7f540c4345daf1e5d7"
+      },
+      "band_rows": [
+        44,
+        40
+      ]
+    }
+  },
+  "bands": [
+    {
+      "weights": [
+        0.0,
+        3.150645976229592,
+        0.38534985939641647,
+        0.48828535127160544
+      ],
+      "maximum": 7111.626025121981
+    },
+    {
+      "weights": [
+        127.08867781275646,
+        0.6411322945141914,
+        0.0167660890672565,
+        0.3497198135286706
+      ],
+      "maximum": 3927.506906117505
+    }
+  ]
+}

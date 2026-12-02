@@ -1,0 +1,73 @@
+{
+  "format": "hq-ranked-gains-integration-v1",
+  "source_name": "web888.web-sdr.net_2026-11-15T10_58_00Z_3205.00_iq.wav",
+  "iq_sha256": "39d8c862b82af3797531f4df53c374c220f89e6d95e8c1746000c445633959f0",
+  "receiver_dispatch_sha256": "4bc73beee90b76b024a811bf4abca9bb25c34d4561ac841dd63c7208d8b16cf3",
+  "checked_source_files": {
+    "scripts/receive_drm_iq.py": "4bc73beee90b76b024a811bf4abca9bb25c34d4561ac841dd63c7208d8b16cf3",
+    "scripts/received_hq_ranked_gains.py": "4e610c1e6b0d54ef6c8e995c3928a3d65ca1d15f4e70fd423d7c9c89dae7fc67",
+    "scripts/test_received_hq_ranked_gains.py": "fbd19a092e57b27b11ac7dee35470b7ba11b122c7f6c7e32e126e255965baa5b"
+  },
+  "receiver_command": "python -B scripts/receive_drm_iq.py IQ NEW_RECEPTION --reacquire --dream work/dream-clear-control/dream",
+  "receiver_arguments": {
+    "dream_sha256": "3f24768b2a3075ad8cd4be6ada18dadaf695f69ffbb90b6fd38a175459471a82",
+    "sample_rate_hz": 12000,
+    "consumed_sample_pairs": 2398720
+  },
+  "scalar_research_reader_sha256": "6d361985164b9c07d6a850e45ef97c9514e6130e2117890a59d335ebb4836a81",
+  "mode_tail_pairs_checked": 512,
+  "branches": {
+    "primary": {
+      "file": "transport/direct-hq-ranked-gains.npz",
+      "bytes": 2484,
+      "sha256": "759a30306c5ee9f3f03b065829762d35f3defe683dcdc350fc9def6e8355b520",
+      "acoustic_csv_from_pinned_older_projection_sha256": "774f1b64d1d6ae969503b2abc9d8921a5c13e3d2e30e0630fdb55df8b951dd62",
+      "earlier_unchanged_exports": {
+        "direct_slots": "6d52203d3606a48e80ca2fc2bd61bcd2efaa8aafb6cf7b3ee26e7d9b1c81d9d7",
+        "direct_hq_switch": "73528b059ff6ffd86d3cd499dd63eb9d3d23b1297caac263799711ece32415b9"
+      },
+      "crc_valid_packets": 1760,
+      "crc_valid_assigned_units": 366,
+      "complete_counters": 109,
+      "words_by_mode": {
+        "F8": 458,
+        "F9": 0
+      },
+      "words_with_mode_and_tail": 458,
+      "exact_selectors_by_rank": [
+        49,
+        22,
+        0,
+        0
+      ],
+      "words_certifying_positive_energy": 295,
+      "certified_positive_band_instances": 367
+    },
+    "combined": {
+      "file": "diversity/transport/direct-hq-ranked-gains.npz",
+      "bytes": 2529,
+      "sha256": "a5e0ccdfb928537585f655c4be4c7a47be4fd5309487af3d4e3f07cbef3cffcc",
+      "acoustic_csv_from_pinned_older_projection_sha256": "1625fd826af3ac28bb44f484e700fe066fb81954f451e418457b86205aa67d48",
+      "earlier_unchanged_exports": {
+        "direct_slots": "36ae229aa6077f944ab7274565f5f803a10e1df1e80866bcc9d00df6ddc9ba24",
+        "direct_hq_switch": "5e0e619900f63710d3142d332830d959d778b265e9655a219367dd5c71a644e5"
+      },
+      "crc_valid_packets": null,
+      "crc_valid_assigned_units": 399,
+      "complete_counters": 125,
+      "words_by_mode": {
+        "F8": 480,
+        "F9": 0
+      },
+      "words_with_mode_and_tail": 480,
+      "exact_selectors_by_rank": [
+        51,
+        23,
+        0,
+        0
+      ],
+      "words_certifying_positive_energy": 312,
+      "certified_positive_band_instances": 391
+    }
+  }
+}

@@ -78,6 +78,65 @@ def deliver(files, directory, output, prefix, keep=False):
     return records
 
 
+def relocate_witnesses(radio_dir, stage, output):
+    """Keep native MSC references and literal-text receipt hashes valid after staging."""
+    destinations = {}
+    for transport in (radio_dir / "transport", radio_dir / "diversity/transport"):
+        ledger = transport / "provenance.json"
+        if not ledger.is_file():
+            continue
+        certificate = transport / "assembled-text.json"
+        if certificate.is_file():
+            previous = digest(ledger)
+            data = json.loads(certificate.read_bytes())
+            if data["provenance_sha256"] != previous or data["packets_sha256"] != digest(transport / "packets.npz"):
+                raise ValueError("Native text certificate differs from its packet evidence")
+        witnesses = json.loads(ledger.read_bytes())
+        for origins in witnesses.values():
+            for origin in origins:
+                filename = origin[0]
+                if filename not in destinations:
+                    wire = Path(filename)
+                    if not wire.is_file():
+                        raise ValueError(f"Missing native wire evidence: {wire}")
+                    destinations[filename] = str(output / wire.relative_to(stage))
+                origin[0] = destinations[filename]
+        ledger.write_text(json.dumps(witnesses) + "\n")
+        if certificate.is_file():
+            data["provenance_sha256"] = digest(ledger)
+            certificate.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+
+
+def describe_temporary_inputs(radio_dir, stage, native, iq):
+    """Distinguish regenerated channel inputs in the RF log from retained MSC evidence."""
+    paths = [radio_dir / "rf/manifest.json", *radio_dir.glob("diversity/*/rf/manifest.json")]
+    recovery = native.get("diversity", {}).get("fade_recovery", {})
+    source_channel = radio_dir / "channel.json"
+    for manifest in paths:
+        if not manifest.is_file():
+            continue
+        record = json.loads(manifest.read_bytes())
+        source = Path(record["source"])
+        if not source.is_relative_to(stage):
+            continue
+        if source.is_file():
+            raise ValueError(f"Unrecognized retained receiver input in staging: {source}")
+        derived = dict(original_iq=str(iq), retained=False, input_filename=source.name)
+        if source_channel.is_file():
+            derived["channel_metadata"] = str(source_channel.relative_to(radio_dir))
+        if source.name == "pilot-centered.wav" and "centered_iq_sha256" in recovery:
+            derived.update(transform="DRM pilot carrier centering", sha256=recovery["centered_iq_sha256"],
+                           subtracted_carrier_offset_hz=recovery["subtracted_carrier_offset_hz"])
+        elif source.name == "channel.wav" and source_channel.is_file():
+            derived["transform"] = "centered IQ channel"
+        else:
+            raise ValueError(f"Unrecognized temporary receiver input: {source}")
+        # Keep the native process's source field intact as a historical log;
+        # the durable input descriptor below identifies its retained antecedent.
+        record["temporary_source"] = derived
+        manifest.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n")
+
+
 def listen(args):
     iq = args.iq.resolve(strict=True)
     output = args.output.resolve()
@@ -96,9 +155,9 @@ def listen(args):
             value = getattr(args, name)
             if value is not None:
                 command.extend(["--" + name.replace("_", "-"), str(value)])
-        for flag in ("diversity", "reacquire"):
-            if getattr(args, flag):
-                command.append("--" + flag)
+        for flag in ("diversity", "reacquire", "recover_fades"):
+            if getattr(args, flag, False):
+                command.append("--" + flag.replace("_", "-"))
         with (stage / "reception.log").open("w") as log:
             status = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT)
         if status.returncode:
@@ -135,6 +194,8 @@ def listen(args):
                        verified_audio_words=clear["supplied_words"],
                        verified_audio_files=["radio/audio/" + row["wav"] for row in clear["runs"]],
                        speech=speech, music=bass)
+        relocate_witnesses(radio_dir, stage, output)
+        describe_temporary_inputs(radio_dir, stage, native, iq)
         write_json(stage / "report.json", summary)
         # Claim the name exclusively after successful rendering; concurrent callers cannot replace a delivery.
         output.mkdir()
@@ -158,6 +219,8 @@ def main():
     parser.add_argument("--sample-rate", type=int, help="complex pairs per second for raw CS8/CF32")
     parser.add_argument("--offset-hz", type=float, help="raw IQ channel offset in Hz")
     parser.add_argument("--diversity", action="store_true", help="combine three reception profiles on this IQ")
+    parser.add_argument("--recover-fades", action="store_true",
+                        help="include reacquisition and extra native passes with DRM pilot frequency correction")
     parser.add_argument("--reacquire", action="store_true", help="also try additional acquisition starts on this IQ")
     args = parser.parse_args()
     try:

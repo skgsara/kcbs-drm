@@ -48,3 +48,5 @@ python examples/dec01/direct-acoustics/gsc-spectral-pulses/broadcast.py
 ```
 
 A staged replay with one IQ file, 107 fixed runtime files and a guarded source checkout reproduced both previously registered listening WAVs. [Clean replay](programme-clean.json) · [Runtime manifest history](runtime-manifests.json)
+
+The receiver also exports the signed component shared across ambiguous second ranks. This adds 75 signed two-bin projections on the original 6140 kHz diversity reception. [Ambiguous-rank validation and current output schema](adjacent/README.md)

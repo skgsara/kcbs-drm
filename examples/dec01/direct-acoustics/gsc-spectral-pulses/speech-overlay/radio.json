@@ -1,0 +1,329 @@
+{
+  "protocol_sha256": "173375255283755acaeefaa5012e612c236cac2d95e26d086fc961fd4ea49d9e",
+  "fit_sha256": "e1094c1031e307a936a19517deb8040e93be7b8e17858f20e6cf820ed7c41b0f",
+  "iq_sha256": "b89fe1a2e518064c59fbd8fa4c97a8f297337ab8ac49044879d7d6d3c7c6718b",
+  "implementation_sha256": "da9ef8178e6ffcfe3767b6fa208047218484d170a750de0d22cbc8f516635f59",
+  "source_name": "6140you.wav",
+  "projection_sha256": "96ec815251963172dff7db90391ad0127b8bcbe6671f4570b788366a2057e716",
+  "consumed_pairs": 6979584,
+  "crc_valid_packets_default": 1969,
+  "complete_visible_words": 9280,
+  "source_graph": "b77283eca0d6c0239bcc66bc121b75fb19c7717ed16cc636fbcca18935ee3a63",
+  "source_equalizer": "c72dc086c4b7fb7aeff1632aa979d5a8b4d6f375636fb66d846bf34d5aa5aa45",
+  "all_observed_including_partial": {
+    "file": "diversity/transport/direct-gsc-spectral-innovation.npz",
+    "format": "kcbs-direct-gsc-spectral-innovation-v1",
+    "layout_slots": 511,
+    "slots_with_evidence": 501,
+    "signed_lower_projections": 440,
+    "second_band_exact_ranks": 354,
+    "signed_later_pulses": 349,
+    "signed_second_band_projections": 424,
+    "ambiguous_rank_signed_projections": 75,
+    "quantity": "Normalized pre-gain, pre-mix GSC innovation. In bins 0..15 band0_common_unit is the invariant orthogonal projection of every possible unit shape. In bins 16..31 band1_magnitudes gives exact integer pulse magnitudes when band1_shape_mask is true. band1_signed_pulses gives signed integer counts only at band1_signed_mask. Divide by the norm of the complete magnitude vector for unit shape. band1_common_unit gives a signed linear projection shared by every admissible rank and leading sign, independently validated by band1_common_mask. With ambiguous ranks, its bins jointly represent a component of the unit shape. Each slot is 20 ms."
+  },
+  "included_signed_0_400": 440,
+  "included_signed_400_800": 349,
+  "included_union": 493,
+  "files": [
+    {
+      "file": "gsc-speech-001.wav",
+      "sha256": "2498206c551036066bcce77771cdd0f97553715ccccb5397bc61396dd853ae40",
+      "samples": 10035200,
+      "clipped": 0,
+      "first_native_word": 2627422500,
+      "received_ranges": [
+        [
+          0,
+          20
+        ],
+        [
+          60,
+          260
+        ],
+        [
+          360,
+          60
+        ],
+        [
+          540,
+          240
+        ],
+        [
+          840,
+          145
+        ],
+        [
+          1000,
+          40
+        ],
+        [
+          1080,
+          80
+        ],
+        [
+          1200,
+          300
+        ],
+        [
+          1560,
+          420
+        ],
+        [
+          2040,
+          20
+        ],
+        [
+          2160,
+          260
+        ],
+        [
+          2520,
+          320
+        ],
+        [
+          2880,
+          570
+        ],
+        [
+          3457,
+          113
+        ],
+        [
+          3577,
+          188
+        ],
+        [
+          3777,
+          203
+        ],
+        [
+          4080,
+          110
+        ],
+        [
+          4197,
+          443
+        ],
+        [
+          4680,
+          296
+        ],
+        [
+          4980,
+          210
+        ],
+        [
+          5200,
+          345
+        ],
+        [
+          5560,
+          205
+        ],
+        [
+          5771,
+          74
+        ],
+        [
+          5860,
+          340
+        ],
+        [
+          6300,
+          80
+        ],
+        [
+          6540,
+          60
+        ],
+        [
+          6780,
+          85
+        ],
+        [
+          6880,
+          80
+        ],
+        [
+          7020,
+          440
+        ],
+        [
+          7560,
+          320
+        ],
+        [
+          7980,
+          20
+        ],
+        [
+          8100,
+          80
+        ],
+        [
+          8280,
+          80
+        ],
+        [
+          8400,
+          10
+        ],
+        [
+          8417,
+          3
+        ],
+        [
+          8520,
+          20
+        ],
+        [
+          8580,
+          20
+        ],
+        [
+          9120,
+          20
+        ],
+        [
+          9180,
+          20
+        ],
+        [
+          9300,
+          296
+        ],
+        [
+          9600,
+          5
+        ],
+        [
+          9611,
+          9
+        ],
+        [
+          9660,
+          120
+        ],
+        [
+          10140,
+          20
+        ],
+        [
+          10200,
+          320
+        ],
+        [
+          10560,
+          10
+        ],
+        [
+          10577,
+          3
+        ],
+        [
+          11400,
+          200
+        ],
+        [
+          11820,
+          20
+        ],
+        [
+          11940,
+          80
+        ],
+        [
+          12180,
+          80
+        ],
+        [
+          12480,
+          240
+        ],
+        [
+          12900,
+          205
+        ],
+        [
+          13111,
+          325
+        ],
+        [
+          13440,
+          60
+        ],
+        [
+          13560,
+          80
+        ],
+        [
+          14220,
+          20
+        ],
+        [
+          14340,
+          20
+        ],
+        [
+          14460,
+          80
+        ],
+        [
+          14640,
+          20
+        ],
+        [
+          14820,
+          5
+        ],
+        [
+          14831,
+          9
+        ],
+        [
+          14940,
+          10
+        ],
+        [
+          14957,
+          3
+        ],
+        [
+          15240,
+          440
+        ]
+      ],
+      "source_file": "experimental-estimate-001.wav",
+      "source_sha256": "3cfe6898280ad20eef6a3f424f8b5ebebc4d13595aa7a6850ca52e958315eaa7"
+    }
+  ],
+  "fixed_excerpt_words": [
+    2627431800,
+    2627431879
+  ],
+  "excerpts": {
+    "contextual": {
+      "file": "6140-contextual.wav",
+      "sha256": "d29ce130785a8b606afce4f2d8d9991106c7ede71345a185fd698b002efe5846"
+    },
+    "overlay": {
+      "file": "6140-overlay.wav",
+      "sha256": "f3a447f66fcf3e16e456e062358417224bf6ddb5c695e8766727b4bdf22f0aab"
+    }
+  },
+  "independent_delivery_audit": {
+    "previous_diversity_projection_exact": true,
+    "all_ineligible_and_gap_samples_byte_identical": true,
+    "samples_changed": 308356,
+    "explicit_gap_silence_samples": 4096000,
+    "excerpt_words": 79,
+    "excerpt_low": 69,
+    "excerpt_high": 62,
+    "excerpt_union": 79,
+    "excerpt_peak_change_pcm_units": 130,
+    "excerpt_difference_rms_pcm_units": 27.371176254537584,
+    "excerpt_level_change_db": 0.014420500640073318,
+    "audit_sha256": "52379b707da61a6a7b2f6cce77538d7329875b82665b5cc690ea7e3ed4087fea"
+  }
+}

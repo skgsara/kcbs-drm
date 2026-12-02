@@ -1,0 +1,72 @@
+{
+  "tonal": {
+    "total_authored_words": 1800,
+    "eligible_words": {
+      "f9": 116,
+      "f8": 202
+    },
+    "geometry": {
+      "f9/long/bit256": 116,
+      "f8/long/bit254": 180,
+      "f8/short/bit260": 22
+    },
+    "checks": {
+      "exact_selector_claims": 477,
+      "exact_gain_claims": 464,
+      "positive_band_with_both_coefficient_signs": 230,
+      "observed_positive_band_instances": 286,
+      "guaranteed_positive_band_instances": 234,
+      "counts_strictly_narrowed": 254,
+      "lower_endpoint_attained": 270,
+      "upper_endpoint_attained": 120
+    },
+    "min_positive_margin_above_midpoint": {
+      "long": 0.001379251480102539,
+      "short": 0.0641324520111084
+    },
+    "max_relative_postgain_energy_error": 2.3772060897542246e-07,
+    "source_pcm_sha256": "39f64b23520a3627e8ef5573360ce5a813c711efc6203fc98323aa380f7ae0cb",
+    "stock_and_observer_g192_sha256": "9b57f161b64acdcb86bc3061fdcb803c6b576c03189fec0fb455ae520103c345",
+    "stock_and_observer_pcm_sha256": "4a0a5710d770fef291e13881979b8d35656df20c4d7b1b2856da86368a8c4bf6"
+  },
+  "intervention": {
+    "f9_words": 116,
+    "flipped_selectors": 464,
+    "flipped_g192_sha256": "fc645da88d72c50cfc9255083d9b0dd3ef4fc21d04143ea122ccfe6f99ba4867",
+    "flipped_stock_and_observed_pcm_sha256": "81df66f9e2ef7be746d8ea22a9d995dbae90e26d3773120fdebc1d5516bd2b22",
+    "identical_prefine_band_energies": 464,
+    "nonzero_bands_with_measured_squared_gain_ratio": 464,
+    "max_relative_energy_ratio_error": 3.282532478054989e-07,
+    "changed_pcm_samples": 218280,
+    "total_samples": 1152000,
+    "rms_pcm_delta_counts": 52.03114218373881
+  },
+  "mixed": {
+    "total_authored_words": 3600,
+    "eligible_words": {
+      "f8": 901
+    },
+    "geometry": {
+      "f8/short/bit260": 242,
+      "f8/long/bit254": 659
+    },
+    "checks": {
+      "exact_selector_claims": 242,
+      "exact_gain_claims": 0,
+      "positive_band_with_both_coefficient_signs": 647,
+      "observed_positive_band_instances": 930,
+      "guaranteed_positive_band_instances": 648,
+      "counts_strictly_narrowed": 774,
+      "lower_endpoint_attained": 673,
+      "upper_endpoint_attained": 28
+    },
+    "min_positive_margin_above_midpoint": {
+      "short": 0.0037420988082885742,
+      "long": 0.00010383129119873047
+    },
+    "max_relative_postgain_energy_error": 3.6256296764847207e-07,
+    "source_pcm_sha256": "f692e59f09b6b79e8f78774327c8b6897852069ff6aee6a17dce91c28ee9d952",
+    "stock_and_observer_g192_sha256": "9b415cb6fc812a819ebc578ad6cbde3083ff894ca2e64b184d1e1fda46dd14c1",
+    "stock_and_observer_pcm_sha256": "04106ac6251fb9b417a4653b0f7b09a2b6105b58328ac1928012e4310fa56618"
+  }
+}
