@@ -1,0 +1,3296 @@
+{
+  "protocol_sha256": "457bf2e3d58cb52aee05cd4ee7596bf45de433e3d52bc7510ea0d87afcbdc0b5",
+  "code_sha256": "1f09f9512b0973634ff784e73581b9f17a88bc42f37052cc90477a08d7ab11d1",
+  "projections": {
+    "nov28": {
+      "file": "work/dec02-spectrum/simulcast-validation/receiver/transport/direct-slots.npz",
+      "sha256": "a137bf937225c6ccb82d09fa8f7afd2426a6f0cb779ac54a14726b861e30e22e",
+      "first_native_word": 2634849060,
+      "timeline_frames": 14840,
+      "received_mode_frames": 14840
+    },
+    "original": {
+      "file": "work/dec02-spectrum/narrow-runtime/original-3205/radio/diversity/transport/direct-slots.npz",
+      "sha256": "be3f975d9cf0da7f3c5c5f501e109992fa5ba4d595c6fd786856a3e0b142e29a",
+      "first_native_word": 2580295440,
+      "timeline_frames": 9840,
+      "received_mode_frames": 8398
+    }
+  },
+  "source_sha256": {
+    "article": "0ffa880723b59caa49154f4c604416c481501ce89eb544b6d0d896a5f9f9dca4",
+    "nov28_calibration": "2ddf965b43aaa1eaa454e5e50a7c1bc1e44e455cfc589978f2c8492d2ef7907d",
+    "unrelated_korean_speech": "bb4679059bdfb4577b9881b8734132afa3045259634267f55436f65ccbbcfde7",
+    "unrelated_music": "9c9e327ef391c7f9218ee3790397d75e678ddd973d6d08672eabaf6ab46c4c58"
+  },
+  "trials": {
+    "forced": {
+      "nov28_calibration": {
+        "encoded": {
+          "frames": 3000,
+          "pcm_sha256": "e435e3ffc4f1fa7d8fc5e746d267fc4249328423fdcbe73285cef39dc6d662ba",
+          "g192_sha256": "fe4ba337e0be498f769dd0558e36184625a939b8507e27ebb60e5655d9546bfb",
+          "encoder_sha256": "86d3f4da663cb4218e8ce6f442c7fcd2fea58ceb7a2b16caacdd58925dde13a1",
+          "observed_header_histogram": {
+            "50": 452,
+            "51": 133,
+            "52": 440,
+            "53": 6,
+            "58": 574,
+            "59": 61,
+            "5a": 2,
+            "5b": 112,
+            "60": 67,
+            "61": 63,
+            "62": 39,
+            "63": 72,
+            "f8": 12,
+            "fa": 15,
+            "fe": 156,
+            "ff": 796
+          }
+        },
+        "ordered": {
+          "discovery": {
+            "offset_frames": 2765,
+            "offset_seconds": 55.3,
+            "score": 0.4706851726248525,
+            "overlap_mode_frames": 890,
+            "family_scores": {
+              "mode": 0.4028774142166282,
+              "innovation": 0.5888035705750037,
+              "shb": 0.5700024003277654,
+              "pitch": 0.3210573053800128
+            },
+            "paired_feature_counts": {
+              "mode": [
+                890,
+                890,
+                890,
+                890,
+                890,
+                890
+              ],
+              "innovation": [
+                662
+              ],
+              "shb": [
+                662
+              ],
+              "pitch": [
+                134
+              ],
+              "tcx": [
+                0
+              ]
+            }
+          },
+          "confirmation_optimum": {
+            "offset_frames": 2764,
+            "offset_seconds": 55.28,
+            "score": 0.5902996241862504,
+            "overlap_mode_frames": 890,
+            "family_scores": {
+              "mode": 0.3521990677173449,
+              "innovation": 0.7536274023608803,
+              "shb": 0.6674415248060478,
+              "pitch": 0.5879305018607286
+            },
+            "paired_feature_counts": {
+              "mode": [
+                890,
+                890,
+                890,
+                890,
+                890,
+                890
+              ],
+              "innovation": [
+                638
+              ],
+              "shb": [
+                638
+              ],
+              "pitch": [
+                117
+              ],
+              "tcx": [
+                39
+              ]
+            }
+          },
+          "discovery_placements": 14731,
+          "confirmation_placements": 14731,
+          "confirmation_at_discovery": {
+            "offset_frames": 2765,
+            "offset_seconds": 55.3,
+            "score": 0.5791109828903451,
+            "overlap_mode_frames": 890,
+            "family_scores": {
+              "mode": 0.33937489177781777,
+              "innovation": 0.7399916930280533,
+              "shb": 0.6787074207284336,
+              "pitch": 0.5583699260270757
+            },
+            "paired_feature_counts": {
+              "mode": [
+                890,
+                890,
+                890,
+                890,
+                890,
+                890
+              ],
+              "innovation": [
+                633
+              ],
+              "shb": [
+                633
+              ],
+              "pitch": [
+                123
+              ],
+              "tcx": [
+                37
+              ]
+            }
+          },
+          "best_wrong_confirmation": {
+            "offset_frames": 4446,
+            "offset_seconds": 88.92,
+            "score": 0.3878687951315378,
+            "overlap_mode_frames": 890,
+            "family_scores": {
+              "mode": 0.20405285743262486,
+              "innovation": 0.31469932675192686,
+              "shb": 0.33838608652771973,
+              "tcx": 0.69433690981388
+            },
+            "paired_feature_counts": {
+              "mode": [
+                890,
+                890,
+                890,
+                890,
+                890,
+                890
+              ],
+              "innovation": [
+                450
+              ],
+              "shb": [
+                450
+              ],
+              "pitch": [
+                21
+              ],
+              "tcx": [
+                126
+              ]
+            }
+          },
+          "shifted_confirmation": {
+            "-5": {
+              "offset_frames": 2515,
+              "offset_seconds": 50.3,
+              "score": -0.010175892839047166,
+              "overlap_mode_frames": 890,
+              "family_scores": {
+                "mode": 0.040033848991797426,
+                "innovation": -0.011375064904010513,
+                "shb": -0.05918646260492841
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  890,
+                  890,
+                  890,
+                  890,
+                  890,
+                  890
+                ],
+                "innovation": [
+                  598
+                ],
+                "shb": [
+                  598
+                ],
+                "pitch": [
+                  56
+                ],
+                "tcx": [
+                  22
+                ]
+              }
+            },
+            "-2": {
+              "offset_frames": 2665,
+              "offset_seconds": 53.3,
+              "score": -0.08252447638320962,
+              "overlap_mode_frames": 890,
+              "family_scores": {
+                "mode": 0.032792908807017226,
+                "innovation": -0.11046292203060092,
+                "shb": -0.16990341592604516
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  890,
+                  890,
+                  890,
+                  890,
+                  890,
+                  890
+                ],
+                "innovation": [
+                  577
+                ],
+                "shb": [
+                  577
+                ],
+                "pitch": [
+                  33
+                ],
+                "tcx": [
+                  25
+                ]
+              }
+            },
+            "2": {
+              "offset_frames": 2865,
+              "offset_seconds": 57.3,
+              "score": 0.03704191534452291,
+              "overlap_mode_frames": 890,
+              "family_scores": {
+                "mode": 0.06637642152364452,
+                "innovation": 0.1275919696699782,
+                "shb": -0.08284264516005402
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  890,
+                  890,
+                  890,
+                  890,
+                  890,
+                  890
+                ],
+                "innovation": [
+                  595
+                ],
+                "shb": [
+                  595
+                ],
+                "pitch": [
+                  45
+                ],
+                "tcx": [
+                  35
+                ]
+              }
+            },
+            "5": {
+              "offset_frames": 3015,
+              "offset_seconds": 60.3,
+              "score": -0.08649553718958398,
+              "overlap_mode_frames": 890,
+              "family_scores": {
+                "mode": 0.024730842533130595,
+                "innovation": -0.13411390376165908,
+                "shb": -0.1501035503402235
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  890,
+                  890,
+                  890,
+                  890,
+                  890,
+                  890
+                ],
+                "innovation": [
+                  550
+                ],
+                "shb": [
+                  550
+                ],
+                "pitch": [
+                  45
+                ],
+                "tcx": [
+                  36
+                ]
+              }
+            }
+          },
+          "published_clock_seconds": 55.28546875,
+          "known_clock_discovery": {
+            "offset_frames": 2764,
+            "offset_seconds": 55.28,
+            "score": 0.45648358092077845,
+            "overlap_mode_frames": 890,
+            "family_scores": {
+              "mode": 0.3992093038180837,
+              "innovation": 0.6185041725810916,
+              "shb": 0.559556836379341,
+              "pitch": 0.24866401090459733
+            },
+            "paired_feature_counts": {
+              "mode": [
+                890,
+                890,
+                890,
+                890,
+                890,
+                890
+              ],
+              "innovation": [
+                665
+              ],
+              "shb": [
+                665
+              ],
+              "pitch": [
+                129
+              ],
+              "tcx": [
+                0
+              ]
+            }
+          },
+          "known_clock_confirmation": {
+            "offset_frames": 2764,
+            "offset_seconds": 55.28,
+            "score": 0.5902996241862504,
+            "overlap_mode_frames": 890,
+            "family_scores": {
+              "mode": 0.3521990677173449,
+              "innovation": 0.7536274023608803,
+              "shb": 0.6674415248060478,
+              "pitch": 0.5879305018607286
+            },
+            "paired_feature_counts": {
+              "mode": [
+                890,
+                890,
+                890,
+                890,
+                890,
+                890
+              ],
+              "innovation": [
+                638
+              ],
+              "shb": [
+                638
+              ],
+              "pitch": [
+                117
+              ],
+              "tcx": [
+                39
+              ]
+            }
+          }
+        },
+        "reversed": {
+          "discovery": {
+            "offset_frames": 2007,
+            "offset_seconds": 40.14,
+            "score": 0.29190480455577666,
+            "overlap_mode_frames": 890,
+            "family_scores": {
+              "mode": 0.2174713779054863,
+              "innovation": 0.20434253954497833,
+              "shb": 0.4539004962168655
+            },
+            "paired_feature_counts": {
+              "mode": [
+                890,
+                890,
+                890,
+                890,
+                890,
+                890
+              ],
+              "innovation": [
+                626
+              ],
+              "shb": [
+                626
+              ],
+              "pitch": [
+                62
+              ],
+              "tcx": [
+                0
+              ]
+            }
+          },
+          "confirmation_optimum": {
+            "offset_frames": -2394,
+            "offset_seconds": -47.88,
+            "score": 0.27769164736436586,
+            "overlap_mode_frames": 501,
+            "family_scores": {
+              "mode": 0.06562290164761636,
+              "innovation": 0.3899508850527636,
+              "shb": 0.37750115539271767
+            },
+            "paired_feature_counts": {
+              "mode": [
+                501,
+                501,
+                501,
+                501,
+                501,
+                501
+              ],
+              "innovation": [
+                370
+              ],
+              "shb": [
+                370
+              ],
+              "pitch": [
+                57
+              ],
+              "tcx": [
+                0
+              ]
+            }
+          },
+          "discovery_placements": 14731,
+          "confirmation_placements": 14731,
+          "confirmation_at_discovery": {
+            "offset_frames": 2007,
+            "offset_seconds": 40.14,
+            "score": -0.009466908275407466,
+            "overlap_mode_frames": 890,
+            "family_scores": {
+              "mode": -0.10659478425348223,
+              "innovation": 0.06954936619290186,
+              "shb": 0.008644693234357972
+            },
+            "paired_feature_counts": {
+              "mode": [
+                890,
+                890,
+                890,
+                890,
+                890,
+                890
+              ],
+              "innovation": [
+                534
+              ],
+              "shb": [
+                534
+              ],
+              "pitch": [
+                53
+              ],
+              "tcx": [
+                0
+              ]
+            }
+          },
+          "best_wrong_confirmation": {
+            "offset_frames": -2394,
+            "offset_seconds": -47.88,
+            "score": 0.27769164736436586,
+            "overlap_mode_frames": 501,
+            "family_scores": {
+              "mode": 0.06562290164761636,
+              "innovation": 0.3899508850527636,
+              "shb": 0.37750115539271767
+            },
+            "paired_feature_counts": {
+              "mode": [
+                501,
+                501,
+                501,
+                501,
+                501,
+                501
+              ],
+              "innovation": [
+                370
+              ],
+              "shb": [
+                370
+              ],
+              "pitch": [
+                57
+              ],
+              "tcx": [
+                0
+              ]
+            }
+          },
+          "shifted_confirmation": {
+            "-5": {
+              "offset_frames": 1757,
+              "offset_seconds": 35.14,
+              "score": 0.04136644207309275,
+              "overlap_mode_frames": 890,
+              "family_scores": {
+                "mode": -0.007107777364485565,
+                "innovation": 0.12289372397000939,
+                "shb": 0.008313379613754411
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  890,
+                  890,
+                  890,
+                  890,
+                  890,
+                  890
+                ],
+                "innovation": [
+                  583
+                ],
+                "shb": [
+                  583
+                ],
+                "pitch": [
+                  74
+                ],
+                "tcx": [
+                  0
+                ]
+              }
+            },
+            "-2": {
+              "offset_frames": 1907,
+              "offset_seconds": 38.14,
+              "score": 0.024817046946289428,
+              "overlap_mode_frames": 890,
+              "family_scores": {
+                "mode": -0.008211145484497445,
+                "innovation": 0.020555022095699232,
+                "shb": 0.0621072642276665
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  890,
+                  890,
+                  890,
+                  890,
+                  890,
+                  890
+                ],
+                "innovation": [
+                  577
+                ],
+                "shb": [
+                  577
+                ],
+                "pitch": [
+                  51
+                ],
+                "tcx": [
+                  8
+                ]
+              }
+            },
+            "2": {
+              "offset_frames": 2107,
+              "offset_seconds": 42.14,
+              "score": 0.10127151655707976,
+              "overlap_mode_frames": 890,
+              "family_scores": {
+                "mode": 0.01432893192312755,
+                "innovation": 0.21740261107321052,
+                "shb": 0.07208300667490118
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  890,
+                  890,
+                  890,
+                  890,
+                  890,
+                  890
+                ],
+                "innovation": [
+                  572
+                ],
+                "shb": [
+                  572
+                ],
+                "pitch": [
+                  77
+                ],
+                "tcx": [
+                  0
+                ]
+              }
+            },
+            "5": {
+              "offset_frames": 2257,
+              "offset_seconds": 45.14,
+              "score": -0.006387975578698871,
+              "overlap_mode_frames": 890,
+              "family_scores": {
+                "mode": -0.006076455550914061,
+                "innovation": 0.08544440766811619,
+                "shb": 0.023461912577393156,
+                "pitch": -0.12838176700939077
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  890,
+                  890,
+                  890,
+                  890,
+                  890,
+                  890
+                ],
+                "innovation": [
+                  561
+                ],
+                "shb": [
+                  561
+                ],
+                "pitch": [
+                  80
+                ],
+                "tcx": [
+                  0
+                ]
+              }
+            }
+          },
+          "published_clock_seconds": 55.28546875,
+          "known_clock_discovery": {
+            "offset_frames": 2764,
+            "offset_seconds": 55.28,
+            "score": 0.023472997221909122,
+            "overlap_mode_frames": 890,
+            "family_scores": {
+              "mode": 0.05659876935449627,
+              "innovation": -0.05065537573831671,
+              "shb": 0.08355476653245131,
+              "pitch": 0.004393828739005611
+            },
+            "paired_feature_counts": {
+              "mode": [
+                890,
+                890,
+                890,
+                890,
+                890,
+                890
+              ],
+              "innovation": [
+                642
+              ],
+              "shb": [
+                642
+              ],
+              "pitch": [
+                84
+              ],
+              "tcx": [
+                0
+              ]
+            }
+          },
+          "known_clock_confirmation": {
+            "offset_frames": 2764,
+            "offset_seconds": 55.28,
+            "score": 0.038719304396819386,
+            "overlap_mode_frames": 890,
+            "family_scores": {
+              "mode": 0.0431147445669839,
+              "innovation": -0.10768335705911823,
+              "shb": 0.18072652568259248
+            },
+            "paired_feature_counts": {
+              "mode": [
+                890,
+                890,
+                890,
+                890,
+                890,
+                890
+              ],
+              "innovation": [
+                619
+              ],
+              "shb": [
+                619
+              ],
+              "pitch": [
+                75
+              ],
+              "tcx": [
+                19
+              ]
+            }
+          }
+        }
+      },
+      "article": {
+        "encoded": {
+          "frames": 4003,
+          "pcm_sha256": "ae0a7e15cb1546573fbf15d77c210adc6d1deac9a0f1ef43bdde2320a06e2c7f",
+          "g192_sha256": "94bda73978417a0fbe1baa2436165fd2fcca93b843d64777dafd62bc3f09069c",
+          "encoder_sha256": "86d3f4da663cb4218e8ce6f442c7fcd2fea58ceb7a2b16caacdd58925dde13a1",
+          "observed_header_histogram": {
+            "50": 600,
+            "51": 634,
+            "52": 291,
+            "53": 30,
+            "58": 871,
+            "59": 113,
+            "5a": 14,
+            "5b": 121,
+            "60": 124,
+            "61": 124,
+            "62": 18,
+            "63": 7,
+            "74": 516,
+            "76": 133,
+            "77": 5,
+            "98": 11,
+            "99": 48,
+            "9a": 19,
+            "f8": 7,
+            "fa": 5,
+            "fc": 6,
+            "fd": 24,
+            "fe": 160,
+            "ff": 122
+          }
+        },
+        "ordered": {
+          "discovery": {
+            "offset_frames": 2429,
+            "offset_seconds": 48.58,
+            "score": 0.4066291441981649,
+            "overlap_mode_frames": 1754,
+            "family_scores": {
+              "mode": 0.04145937911627375,
+              "innovation": 0.4562462348887292,
+              "shb": 0.48711640727889066,
+              "tcx": 0.6416945555087661
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1754,
+                1754,
+                1754,
+                1754,
+                1754,
+                1754
+              ],
+              "innovation": [
+                125
+              ],
+              "shb": [
+                125
+              ],
+              "pitch": [
+                0
+              ],
+              "tcx": [
+                207
+              ]
+            }
+          },
+          "confirmation_optimum": {
+            "offset_frames": 1284,
+            "offset_seconds": 25.68,
+            "score": 0.43242063134254005,
+            "overlap_mode_frames": 1343,
+            "family_scores": {
+              "mode": 0.09044555054154008,
+              "innovation": 0.6436573484691025,
+              "shb": 0.8070323825136507,
+              "tcx": 0.1885472438458668
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1343,
+                1343,
+                1343,
+                1343,
+                1343,
+                1343
+              ],
+              "innovation": [
+                84
+              ],
+              "shb": [
+                84
+              ],
+              "pitch": [
+                0
+              ],
+              "tcx": [
+                104
+              ]
+            }
+          },
+          "discovery_placements": 12111,
+          "confirmation_placements": 11603,
+          "confirmation_at_discovery": {
+            "offset_frames": 2429,
+            "offset_seconds": 48.58,
+            "score": -0.07139290013951191,
+            "overlap_mode_frames": 1289,
+            "family_scores": {
+              "mode": 0.013551463873559285,
+              "innovation": -0.22682894614412275,
+              "shb": 0.16112460007898746,
+              "tcx": -0.23341871836647166
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1289,
+                1289,
+                1289,
+                1289,
+                1289,
+                1289
+              ],
+              "innovation": [
+                204
+              ],
+              "shb": [
+                204
+              ],
+              "pitch": [
+                14
+              ],
+              "tcx": [
+                92
+              ]
+            }
+          },
+          "best_wrong_confirmation": {
+            "offset_frames": 1284,
+            "offset_seconds": 25.68,
+            "score": 0.43242063134254005,
+            "overlap_mode_frames": 1343,
+            "family_scores": {
+              "mode": 0.09044555054154008,
+              "innovation": 0.6436573484691025,
+              "shb": 0.8070323825136507,
+              "tcx": 0.1885472438458668
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1343,
+                1343,
+                1343,
+                1343,
+                1343,
+                1343
+              ],
+              "innovation": [
+                84
+              ],
+              "shb": [
+                84
+              ],
+              "pitch": [
+                0
+              ],
+              "tcx": [
+                104
+              ]
+            }
+          },
+          "shifted_confirmation": {
+            "-5": {
+              "offset_frames": 2179,
+              "offset_seconds": 43.58,
+              "score": 0.02130458810631633,
+              "overlap_mode_frames": 1539,
+              "family_scores": {
+                "mode": 0.08014202928762919,
+                "innovation": 0.039797179478801556,
+                "shb": 0.21180152550929784,
+                "tcx": -0.24652238185046327
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  1539,
+                  1539,
+                  1539,
+                  1539,
+                  1539,
+                  1539
+                ],
+                "innovation": [
+                  135
+                ],
+                "shb": [
+                  135
+                ],
+                "pitch": [
+                  11
+                ],
+                "tcx": [
+                  117
+                ]
+              }
+            },
+            "-2": {
+              "offset_frames": 2329,
+              "offset_seconds": 46.58,
+              "score": 0.051763912406629045,
+              "overlap_mode_frames": 1365,
+              "family_scores": {
+                "mode": 0.01985418931553942,
+                "innovation": -0.11672967416191356,
+                "shb": 0.3164838525499267,
+                "tcx": -0.012552718077036394
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  1365,
+                  1365,
+                  1365,
+                  1365,
+                  1365,
+                  1365
+                ],
+                "innovation": [
+                  113
+                ],
+                "shb": [
+                  113
+                ],
+                "pitch": [
+                  6
+                ],
+                "tcx": [
+                  100
+                ]
+              }
+            },
+            "2": {
+              "offset_frames": 2529,
+              "offset_seconds": 50.58,
+              "score": 0.32898397231768395,
+              "overlap_mode_frames": 1393,
+              "family_scores": {
+                "mode": 0.021651228954271476,
+                "innovation": 0.41944830847134146,
+                "shb": 0.5458523795274389
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  1393,
+                  1393,
+                  1393,
+                  1393,
+                  1393,
+                  1393
+                ],
+                "innovation": [
+                  201
+                ],
+                "shb": [
+                  201
+                ],
+                "pitch": [
+                  14
+                ],
+                "tcx": [
+                  74
+                ]
+              }
+            },
+            "5": {
+              "offset_frames": 2679,
+              "offset_seconds": 53.58,
+              "score": 0.1743830640101517,
+              "overlap_mode_frames": 1539,
+              "family_scores": {
+                "mode": -0.017233471882879336,
+                "innovation": 0.46578297356632203,
+                "shb": 0.07459969034701236
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  1539,
+                  1539,
+                  1539,
+                  1539,
+                  1539,
+                  1539
+                ],
+                "innovation": [
+                  180
+                ],
+                "shb": [
+                  180
+                ],
+                "pitch": [
+                  22
+                ],
+                "tcx": [
+                  75
+                ]
+              }
+            }
+          }
+        },
+        "reversed": {
+          "discovery": {
+            "offset_frames": 1736,
+            "offset_seconds": 34.72,
+            "score": 0.5617283228187784,
+            "overlap_mode_frames": 1725,
+            "family_scores": {
+              "mode": 0.013824018774906934,
+              "innovation": 0.9016370360559932,
+              "shb": 0.7753300503800281,
+              "tcx": 0.556122186064185
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1725,
+                1725,
+                1725,
+                1725,
+                1725,
+                1725
+              ],
+              "innovation": [
+                119
+              ],
+              "shb": [
+                119
+              ],
+              "pitch": [
+                0
+              ],
+              "tcx": [
+                183
+              ]
+            }
+          },
+          "confirmation_optimum": {
+            "offset_frames": 2693,
+            "offset_seconds": 53.86,
+            "score": 0.6261234394905563,
+            "overlap_mode_frames": 1537,
+            "family_scores": {
+              "mode": 0.044820702647560405,
+              "innovation": 0.9328660918155065,
+              "shb": 0.9006835240086019
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1537,
+                1537,
+                1537,
+                1537,
+                1537,
+                1537
+              ],
+              "innovation": [
+                109
+              ],
+              "shb": [
+                109
+              ],
+              "pitch": [
+                0
+              ],
+              "tcx": [
+                70
+              ]
+            }
+          },
+          "discovery_placements": 11954,
+          "confirmation_placements": 11260,
+          "confirmation_at_discovery": null,
+          "best_wrong_confirmation": {
+            "offset_frames": 2693,
+            "offset_seconds": 53.86,
+            "score": 0.6261234394905563,
+            "overlap_mode_frames": 1537,
+            "family_scores": {
+              "mode": 0.044820702647560405,
+              "innovation": 0.9328660918155065,
+              "shb": 0.9006835240086019
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1537,
+                1537,
+                1537,
+                1537,
+                1537,
+                1537
+              ],
+              "innovation": [
+                109
+              ],
+              "shb": [
+                109
+              ],
+              "pitch": [
+                0
+              ],
+              "tcx": [
+                70
+              ]
+            }
+          },
+          "shifted_confirmation": {
+            "-5": {
+              "offset_frames": 1486,
+              "offset_seconds": 29.72,
+              "score": -0.020791519567158856,
+              "overlap_mode_frames": 1639,
+              "family_scores": {
+                "mode": -0.015797917246683103,
+                "tcx": -0.025785121887634613
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  1639,
+                  1639,
+                  1639,
+                  1639,
+                  1639,
+                  1639
+                ],
+                "innovation": [
+                  51
+                ],
+                "shb": [
+                  51
+                ],
+                "pitch": [
+                  0
+                ],
+                "tcx": [
+                  83
+                ]
+              }
+            },
+            "-2": {
+              "offset_frames": 1636,
+              "offset_seconds": 32.72,
+              "score": -0.05227047510765821,
+              "overlap_mode_frames": 1434,
+              "family_scores": {
+                "mode": 0.006667347176968645,
+                "tcx": -0.11120829739228508
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  1434,
+                  1434,
+                  1434,
+                  1434,
+                  1434,
+                  1434
+                ],
+                "innovation": [
+                  0
+                ],
+                "shb": [
+                  0
+                ],
+                "pitch": [
+                  0
+                ],
+                "tcx": [
+                  98
+                ]
+              }
+            },
+            "2": null,
+            "5": {
+              "offset_frames": 1986,
+              "offset_seconds": 39.72,
+              "score": 0.1731232043352432,
+              "overlap_mode_frames": 1436,
+              "family_scores": {
+                "mode": -0.00570008209666073,
+                "innovation": 0.0029657750269284073,
+                "shb": 0.5221039200754619
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  1436,
+                  1436,
+                  1436,
+                  1436,
+                  1436,
+                  1436
+                ],
+                "innovation": [
+                  152
+                ],
+                "shb": [
+                  152
+                ],
+                "pitch": [
+                  0
+                ],
+                "tcx": [
+                  75
+                ]
+              }
+            }
+          }
+        }
+      },
+      "unrelated_korean_speech": {
+        "encoded": {
+          "frames": 4003,
+          "pcm_sha256": "08e7c92508f65e6b056cd70e49768d887ec74a62407cb0907503cc596fc7df18",
+          "g192_sha256": "c3382270eacb3343d10832e8e49d618cfde529ca33d701bce45f2765916b14a2",
+          "encoder_sha256": "86d3f4da663cb4218e8ce6f442c7fcd2fea58ceb7a2b16caacdd58925dde13a1",
+          "observed_header_histogram": {
+            "50": 115,
+            "51": 444,
+            "52": 166,
+            "53": 304,
+            "58": 590,
+            "59": 453,
+            "5a": 133,
+            "5b": 110,
+            "60": 61,
+            "61": 32,
+            "62": 71,
+            "63": 66,
+            "68": 55,
+            "69": 42,
+            "6a": 87,
+            "6b": 63,
+            "74": 90,
+            "76": 638,
+            "77": 12,
+            "98": 5,
+            "99": 108,
+            "9b": 24,
+            "f8": 319,
+            "fa": 13,
+            "ff": 2
+          }
+        },
+        "ordered": {
+          "discovery": {
+            "offset_frames": 1875,
+            "offset_seconds": 37.5,
+            "score": 0.39880315882331846,
+            "overlap_mode_frames": 1729,
+            "family_scores": {
+              "mode": 0.004816121834401865,
+              "innovation": 0.7208736154251902,
+              "shb": 0.47071973921036325
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1729,
+                1729,
+                1729,
+                1729,
+                1729,
+                1729
+              ],
+              "innovation": [
+                83
+              ],
+              "shb": [
+                83
+              ],
+              "pitch": [
+                0
+              ],
+              "tcx": [
+                0
+              ]
+            }
+          },
+          "confirmation_optimum": {
+            "offset_frames": 2765,
+            "offset_seconds": 55.3,
+            "score": 0.38859529545923327,
+            "overlap_mode_frames": 1545,
+            "family_scores": {
+              "mode": 0.08398928049271222,
+              "innovation": 0.6056124321252475,
+              "shb": 0.4761841737597401
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1545,
+                1545,
+                1545,
+                1545,
+                1545,
+                1545
+              ],
+              "innovation": [
+                127
+              ],
+              "shb": [
+                127
+              ],
+              "pitch": [
+                0
+              ],
+              "tcx": [
+                0
+              ]
+            }
+          },
+          "discovery_placements": 11521,
+          "confirmation_placements": 10344,
+          "confirmation_at_discovery": null,
+          "best_wrong_confirmation": {
+            "offset_frames": 2765,
+            "offset_seconds": 55.3,
+            "score": 0.38859529545923327,
+            "overlap_mode_frames": 1545,
+            "family_scores": {
+              "mode": 0.08398928049271222,
+              "innovation": 0.6056124321252475,
+              "shb": 0.4761841737597401
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1545,
+                1545,
+                1545,
+                1545,
+                1545,
+                1545
+              ],
+              "innovation": [
+                127
+              ],
+              "shb": [
+                127
+              ],
+              "pitch": [
+                0
+              ],
+              "tcx": [
+                0
+              ]
+            }
+          },
+          "shifted_confirmation": {
+            "-5": null,
+            "-2": null,
+            "2": {
+              "offset_frames": 1975,
+              "offset_seconds": 39.5,
+              "score": -0.3576084761796594,
+              "overlap_mode_frames": 1425,
+              "family_scores": {
+                "mode": -0.010948311716095168,
+                "innovation": -0.716512428135456,
+                "shb": -0.34536468868742703
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  1425,
+                  1425,
+                  1425,
+                  1425,
+                  1425,
+                  1425
+                ],
+                "innovation": [
+                  110
+                ],
+                "shb": [
+                  110
+                ],
+                "pitch": [
+                  0
+                ],
+                "tcx": [
+                  0
+                ]
+              }
+            },
+            "5": null
+          }
+        },
+        "reversed": {
+          "discovery": {
+            "offset_frames": 1709,
+            "offset_seconds": 34.18,
+            "score": 0.463090878708379,
+            "overlap_mode_frames": 1674,
+            "family_scores": {
+              "mode": 0.05351727404979791,
+              "innovation": 0.685063010693162,
+              "shb": 0.6506923513821771
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1674,
+                1674,
+                1674,
+                1674,
+                1674,
+                1674
+              ],
+              "innovation": [
+                110
+              ],
+              "shb": [
+                110
+              ],
+              "pitch": [
+                0
+              ],
+              "tcx": [
+                0
+              ]
+            }
+          },
+          "confirmation_optimum": {
+            "offset_frames": 2310,
+            "offset_seconds": 46.2,
+            "score": 0.4782975021499982,
+            "overlap_mode_frames": 1407,
+            "family_scores": {
+              "mode": 0.04632951092414837,
+              "innovation": 0.7748898375043521,
+              "shb": 0.6136731580214941
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1407,
+                1407,
+                1407,
+                1407,
+                1407,
+                1407
+              ],
+              "innovation": [
+                86
+              ],
+              "shb": [
+                86
+              ],
+              "pitch": [
+                5
+              ],
+              "tcx": [
+                0
+              ]
+            }
+          },
+          "discovery_placements": 11603,
+          "confirmation_placements": 10492,
+          "confirmation_at_discovery": null,
+          "best_wrong_confirmation": {
+            "offset_frames": 2310,
+            "offset_seconds": 46.2,
+            "score": 0.4782975021499982,
+            "overlap_mode_frames": 1407,
+            "family_scores": {
+              "mode": 0.04632951092414837,
+              "innovation": 0.7748898375043521,
+              "shb": 0.6136731580214941
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1407,
+                1407,
+                1407,
+                1407,
+                1407,
+                1407
+              ],
+              "innovation": [
+                86
+              ],
+              "shb": [
+                86
+              ],
+              "pitch": [
+                5
+              ],
+              "tcx": [
+                0
+              ]
+            }
+          },
+          "shifted_confirmation": {
+            "-5": null,
+            "-2": null,
+            "2": null,
+            "5": {
+              "offset_frames": 1959,
+              "offset_seconds": 39.18,
+              "score": -0.038034004264671684,
+              "overlap_mode_frames": 1425,
+              "family_scores": {
+                "mode": 0.04475064070932059,
+                "innovation": -0.17289342259759094,
+                "shb": 0.014040769094255301
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  1425,
+                  1425,
+                  1425,
+                  1425,
+                  1425,
+                  1425
+                ],
+                "innovation": [
+                  108
+                ],
+                "shb": [
+                  108
+                ],
+                "pitch": [
+                  0
+                ],
+                "tcx": [
+                  0
+                ]
+              }
+            }
+          }
+        }
+      },
+      "unrelated_music": {
+        "encoded": {
+          "frames": 4000,
+          "pcm_sha256": "d865a9dd26d3403cc47a425a989c4bfc8772f7c3c6c661dda0b9133839713035",
+          "g192_sha256": "81066cb14bde7ee2de30c967380feb8cba99416455160fd49dc213684fc904e7",
+          "encoder_sha256": "86d3f4da663cb4218e8ce6f442c7fcd2fea58ceb7a2b16caacdd58925dde13a1",
+          "observed_header_histogram": {
+            "50": 7,
+            "51": 8,
+            "52": 20,
+            "53": 24,
+            "58": 5,
+            "59": 2,
+            "5a": 1,
+            "60": 11,
+            "61": 16,
+            "62": 9,
+            "63": 3,
+            "f8": 907,
+            "f9": 20,
+            "fa": 13,
+            "fd": 3,
+            "fe": 785,
+            "ff": 2166
+          }
+        },
+        "ordered": {
+          "discovery": {
+            "offset_frames": 3960,
+            "offset_seconds": 79.2,
+            "score": 0.4435352516321281,
+            "overlap_mode_frames": 1268,
+            "family_scores": {
+              "mode": 0.17618896307739376,
+              "tcx": 0.7108815401868624
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1268,
+                1268,
+                1268,
+                1268,
+                1268,
+                1268
+              ],
+              "innovation": [
+                9
+              ],
+              "shb": [
+                9
+              ],
+              "pitch": [
+                0
+              ],
+              "tcx": [
+                295
+              ]
+            }
+          },
+          "confirmation_optimum": {
+            "offset_frames": 5973,
+            "offset_seconds": 119.46,
+            "score": 0.4548832335335732,
+            "overlap_mode_frames": 1459,
+            "family_scores": {
+              "mode": 0.014764396880278757,
+              "tcx": 0.8950020701868676
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1459,
+                1459,
+                1459,
+                1459,
+                1459,
+                1459
+              ],
+              "innovation": [
+                40
+              ],
+              "shb": [
+                40
+              ],
+              "pitch": [
+                0
+              ],
+              "tcx": [
+                87
+              ]
+            }
+          },
+          "discovery_placements": 8105,
+          "confirmation_placements": 7726,
+          "confirmation_at_discovery": {
+            "offset_frames": 3960,
+            "offset_seconds": 79.2,
+            "score": 0.27929778513504727,
+            "overlap_mode_frames": 1522,
+            "family_scores": {
+              "mode": 0.1387754373995557,
+              "tcx": 0.4198201328705389
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1522,
+                1522,
+                1522,
+                1522,
+                1522,
+                1522
+              ],
+              "innovation": [
+                39
+              ],
+              "shb": [
+                39
+              ],
+              "pitch": [
+                4
+              ],
+              "tcx": [
+                569
+              ]
+            }
+          },
+          "best_wrong_confirmation": {
+            "offset_frames": 5973,
+            "offset_seconds": 119.46,
+            "score": 0.4548832335335732,
+            "overlap_mode_frames": 1459,
+            "family_scores": {
+              "mode": 0.014764396880278757,
+              "tcx": 0.8950020701868676
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1459,
+                1459,
+                1459,
+                1459,
+                1459,
+                1459
+              ],
+              "innovation": [
+                40
+              ],
+              "shb": [
+                40
+              ],
+              "pitch": [
+                0
+              ],
+              "tcx": [
+                87
+              ]
+            }
+          },
+          "shifted_confirmation": {
+            "-5": {
+              "offset_frames": 3710,
+              "offset_seconds": 74.2,
+              "score": 0.28480231442719783,
+              "overlap_mode_frames": 1171,
+              "family_scores": {
+                "mode": 0.3245660594984948,
+                "tcx": 0.2450385693559009
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  1171,
+                  1171,
+                  1171,
+                  1171,
+                  1171,
+                  1171
+                ],
+                "innovation": [
+                  0
+                ],
+                "shb": [
+                  0
+                ],
+                "pitch": [
+                  0
+                ],
+                "tcx": [
+                  283
+                ]
+              }
+            },
+            "-2": {
+              "offset_frames": 3860,
+              "offset_seconds": 77.2,
+              "score": 0.036007637752811364,
+              "overlap_mode_frames": 1421,
+              "family_scores": {
+                "mode": 0.212491217253151,
+                "tcx": -0.14047594174752828
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  1421,
+                  1421,
+                  1421,
+                  1421,
+                  1421,
+                  1421
+                ],
+                "innovation": [
+                  25
+                ],
+                "shb": [
+                  25
+                ],
+                "pitch": [
+                  4
+                ],
+                "tcx": [
+                  392
+                ]
+              }
+            },
+            "2": {
+              "offset_frames": 4060,
+              "offset_seconds": 81.2,
+              "score": 0.32468416974600267,
+              "overlap_mode_frames": 1397,
+              "family_scores": {
+                "mode": 0.16267804081836068,
+                "tcx": 0.4866902986736447
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  1397,
+                  1397,
+                  1397,
+                  1397,
+                  1397,
+                  1397
+                ],
+                "innovation": [
+                  15
+                ],
+                "shb": [
+                  15
+                ],
+                "pitch": [
+                  0
+                ],
+                "tcx": [
+                  561
+                ]
+              }
+            },
+            "5": {
+              "offset_frames": 4210,
+              "offset_seconds": 84.2,
+              "score": -0.023826332973141677,
+              "overlap_mode_frames": 1332,
+              "family_scores": {
+                "mode": 0.10885279598135404,
+                "tcx": -0.1565054619276374
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  1332,
+                  1332,
+                  1332,
+                  1332,
+                  1332,
+                  1332
+                ],
+                "innovation": [
+                  33
+                ],
+                "shb": [
+                  33
+                ],
+                "pitch": [
+                  8
+                ],
+                "tcx": [
+                  382
+                ]
+              }
+            }
+          }
+        },
+        "reversed": {
+          "discovery": {
+            "offset_frames": -1109,
+            "offset_seconds": -22.18,
+            "score": 0.4219102832968444,
+            "overlap_mode_frames": 1420,
+            "family_scores": {
+              "mode": 0.10936357217787282,
+              "tcx": 0.7344569944158159
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1420,
+                1420,
+                1420,
+                1420,
+                1420,
+                1420
+              ],
+              "innovation": [
+                9
+              ],
+              "shb": [
+                9
+              ],
+              "pitch": [
+                0
+              ],
+              "tcx": [
+                655
+              ]
+            }
+          },
+          "confirmation_optimum": {
+            "offset_frames": -1414,
+            "offset_seconds": -28.28,
+            "score": 0.3679533722743378,
+            "overlap_mode_frames": 1225,
+            "family_scores": {
+              "mode": 0.062184799351627226,
+              "tcx": 0.6737219451970483
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1225,
+                1225,
+                1225,
+                1225,
+                1225,
+                1225
+              ],
+              "innovation": [
+                0
+              ],
+              "shb": [
+                0
+              ],
+              "pitch": [
+                0
+              ],
+              "tcx": [
+                466
+              ]
+            }
+          },
+          "discovery_placements": 8077,
+          "confirmation_placements": 7747,
+          "confirmation_at_discovery": {
+            "offset_frames": -1109,
+            "offset_seconds": -22.18,
+            "score": -0.12449802241270297,
+            "overlap_mode_frames": 1223,
+            "family_scores": {
+              "mode": 0.17812473490875053,
+              "tcx": -0.42712077973415646
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1223,
+                1223,
+                1223,
+                1223,
+                1223,
+                1223
+              ],
+              "innovation": [
+                0
+              ],
+              "shb": [
+                0
+              ],
+              "pitch": [
+                0
+              ],
+              "tcx": [
+                504
+              ]
+            }
+          },
+          "best_wrong_confirmation": {
+            "offset_frames": -1414,
+            "offset_seconds": -28.28,
+            "score": 0.3679533722743378,
+            "overlap_mode_frames": 1225,
+            "family_scores": {
+              "mode": 0.062184799351627226,
+              "tcx": 0.6737219451970483
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1225,
+                1225,
+                1225,
+                1225,
+                1225,
+                1225
+              ],
+              "innovation": [
+                0
+              ],
+              "shb": [
+                0
+              ],
+              "pitch": [
+                0
+              ],
+              "tcx": [
+                466
+              ]
+            }
+          },
+          "shifted_confirmation": {
+            "-5": {
+              "offset_frames": -1359,
+              "offset_seconds": -27.18,
+              "score": 0.2521195533436228,
+              "overlap_mode_frames": 1183,
+              "family_scores": {
+                "mode": 0.04929915801571136,
+                "tcx": 0.45493994867153426
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  1183,
+                  1183,
+                  1183,
+                  1183,
+                  1183,
+                  1183
+                ],
+                "innovation": [
+                  0
+                ],
+                "shb": [
+                  0
+                ],
+                "pitch": [
+                  0
+                ],
+                "tcx": [
+                  484
+                ]
+              }
+            },
+            "-2": {
+              "offset_frames": -1209,
+              "offset_seconds": -24.18,
+              "score": -0.00036071884266278276,
+              "overlap_mode_frames": 1107,
+              "family_scores": {
+                "mode": 0.06566581896622038,
+                "tcx": -0.06638725665154595
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  1107,
+                  1107,
+                  1107,
+                  1107,
+                  1107,
+                  1107
+                ],
+                "innovation": [
+                  0
+                ],
+                "shb": [
+                  0
+                ],
+                "pitch": [
+                  0
+                ],
+                "tcx": [
+                  499
+                ]
+              }
+            },
+            "2": {
+              "offset_frames": -1009,
+              "offset_seconds": -20.18,
+              "score": -0.19935480347250684,
+              "overlap_mode_frames": 1352,
+              "family_scores": {
+                "mode": 0.03446574141187157,
+                "tcx": -0.43317534835688526
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  1352,
+                  1352,
+                  1352,
+                  1352,
+                  1352,
+                  1352
+                ],
+                "innovation": [
+                  0
+                ],
+                "shb": [
+                  0
+                ],
+                "pitch": [
+                  0
+                ],
+                "tcx": [
+                  524
+                ]
+              }
+            },
+            "5": {
+              "offset_frames": -859,
+              "offset_seconds": -17.18,
+              "score": -0.08446078992223838,
+              "overlap_mode_frames": 1536,
+              "family_scores": {
+                "mode": 0.0833083992195921,
+                "tcx": -0.25222997906406885
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  1536,
+                  1536,
+                  1536,
+                  1536,
+                  1536,
+                  1536
+                ],
+                "innovation": [
+                  0
+                ],
+                "shb": [
+                  0
+                ],
+                "pitch": [
+                  0
+                ],
+                "tcx": [
+                  724
+                ]
+              }
+            }
+          }
+        }
+      },
+      "criterion": {
+        "calibrated": true,
+        "article_splits_agree": false,
+        "beats_wrong_and_unmatched": false,
+        "accepted": false
+      }
+    },
+    "stock": {
+      "nov28_calibration": {
+        "encoded": {
+          "frames": 3000,
+          "pcm_sha256": "e435e3ffc4f1fa7d8fc5e746d267fc4249328423fdcbe73285cef39dc6d662ba",
+          "g192_sha256": "e2c7315621787f324108d34e5b68492ae3535388535a651ed0465c19025e558e",
+          "encoder_sha256": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7",
+          "observed_header_histogram": {
+            "00": 189,
+            "01": 100,
+            "02": 136,
+            "03": 203,
+            "04": 150,
+            "05": 203,
+            "06": 487,
+            "07": 55,
+            "08": 169,
+            "09": 115,
+            "0a": 111,
+            "0b": 86,
+            "0c": 45,
+            "0d": 53,
+            "0e": 41,
+            "0f": 118,
+            "10": 2,
+            "11": 23,
+            "12": 53,
+            "13": 1,
+            "14": 16,
+            "15": 23,
+            "16": 48,
+            "17": 2,
+            "28": 3,
+            "2a": 3,
+            "30": 1,
+            "50": 28,
+            "51": 10,
+            "52": 31,
+            "58": 26,
+            "5b": 8,
+            "60": 12,
+            "61": 8,
+            "63": 7,
+            "e8": 204,
+            "e9": 4,
+            "ea": 14,
+            "ed": 12,
+            "ee": 77,
+            "ef": 40,
+            "fa": 1,
+            "fe": 4,
+            "ff": 78
+          }
+        },
+        "ordered": {
+          "discovery": {
+            "offset_frames": 11479,
+            "offset_seconds": 229.58,
+            "score": 0.4964748535726371,
+            "overlap_mode_frames": 890,
+            "family_scores": {
+              "mode": 0.06501928120497336,
+              "innovation": 0.7796751176374023,
+              "shb": 0.6447301618755356
+            },
+            "paired_feature_counts": {
+              "mode": [
+                890,
+                890,
+                890,
+                890,
+                890,
+                890
+              ],
+              "innovation": [
+                80
+              ],
+              "shb": [
+                80
+              ],
+              "pitch": [
+                14
+              ],
+              "tcx": [
+                0
+              ]
+            }
+          },
+          "confirmation_optimum": null,
+          "discovery_placements": 4904,
+          "confirmation_placements": 0,
+          "confirmation_at_discovery": null,
+          "best_wrong_confirmation": null,
+          "shifted_confirmation": {
+            "-5": null,
+            "-2": null,
+            "2": null,
+            "5": null
+          },
+          "published_clock_seconds": 55.28546875,
+          "known_clock_discovery": {
+            "offset_frames": 2764,
+            "offset_seconds": 55.28,
+            "score": 0.4249431619299151,
+            "overlap_mode_frames": 890,
+            "family_scores": {
+              "mode": 0.1467193982755397,
+              "innovation": 0.5380654120927192,
+              "shb": 0.5900446754214865
+            },
+            "paired_feature_counts": {
+              "mode": [
+                890,
+                890,
+                890,
+                890,
+                890,
+                890
+              ],
+              "innovation": [
+                91
+              ],
+              "shb": [
+                91
+              ],
+              "pitch": [
+                19
+              ],
+              "tcx": [
+                0
+              ]
+            }
+          },
+          "known_clock_confirmation": null
+        },
+        "reversed": {
+          "discovery": null,
+          "confirmation_optimum": {
+            "offset_frames": 1294,
+            "offset_seconds": 25.88,
+            "score": 0.5188648842599695,
+            "overlap_mode_frames": 890,
+            "family_scores": {
+              "mode": 0.07624768548111752,
+              "innovation": 0.7788532142979657,
+              "shb": 0.7014937530008251
+            },
+            "paired_feature_counts": {
+              "mode": [
+                890,
+                890,
+                890,
+                890,
+                890,
+                890
+              ],
+              "innovation": [
+                91
+              ],
+              "shb": [
+                91
+              ],
+              "pitch": [
+                16
+              ],
+              "tcx": [
+                0
+              ]
+            }
+          },
+          "discovery_placements": 0,
+          "confirmation_placements": 4604
+        }
+      },
+      "article": {
+        "encoded": {
+          "frames": 4003,
+          "pcm_sha256": "ae0a7e15cb1546573fbf15d77c210adc6d1deac9a0f1ef43bdde2320a06e2c7f",
+          "g192_sha256": "4ef54b8b0de39e2c741f36f27b176751346d43aa25b4e23806bb27f56868ea8c",
+          "encoder_sha256": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7",
+          "observed_header_histogram": {
+            "00": 155,
+            "01": 133,
+            "02": 199,
+            "03": 395,
+            "04": 211,
+            "05": 205,
+            "06": 147,
+            "07": 240,
+            "08": 181,
+            "09": 136,
+            "0a": 231,
+            "0b": 232,
+            "0c": 103,
+            "0d": 63,
+            "0e": 63,
+            "0f": 77,
+            "10": 2,
+            "11": 52,
+            "12": 111,
+            "14": 3,
+            "15": 5,
+            "16": 5,
+            "17": 3,
+            "20": 7,
+            "21": 154,
+            "22": 50,
+            "24": 62,
+            "25": 115,
+            "26": 1,
+            "27": 145,
+            "50": 19,
+            "51": 54,
+            "52": 12,
+            "53": 3,
+            "60": 3,
+            "74": 62,
+            "76": 28,
+            "77": 2,
+            "78": 22,
+            "79": 13,
+            "7a": 15,
+            "7b": 36,
+            "7c": 6,
+            "7d": 28,
+            "7e": 2,
+            "7f": 15,
+            "98": 4,
+            "99": 9,
+            "9a": 7,
+            "e8": 28,
+            "e9": 4,
+            "ea": 2,
+            "ee": 132,
+            "ef": 11
+          }
+        },
+        "ordered": {
+          "discovery": {
+            "offset_frames": 725,
+            "offset_seconds": 14.5,
+            "score": 0.4057329495757624,
+            "overlap_mode_frames": 1835,
+            "family_scores": {
+              "mode": 0.22905690247897134,
+              "innovation": 0.5862398956733532,
+              "shb": 0.4019020505749626
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1835,
+                1835,
+                1835,
+                1835,
+                1835,
+                1835
+              ],
+              "innovation": [
+                119
+              ],
+              "shb": [
+                119
+              ],
+              "pitch": [
+                0
+              ],
+              "tcx": [
+                0
+              ]
+            }
+          },
+          "confirmation_optimum": null,
+          "discovery_placements": 2922,
+          "confirmation_placements": 0,
+          "confirmation_at_discovery": null,
+          "best_wrong_confirmation": null,
+          "shifted_confirmation": {
+            "-5": null,
+            "-2": null,
+            "2": null,
+            "5": null
+          }
+        },
+        "reversed": {
+          "discovery": null,
+          "confirmation_optimum": null,
+          "discovery_placements": 0,
+          "confirmation_placements": 0
+        }
+      },
+      "unrelated_korean_speech": {
+        "encoded": {
+          "frames": 4003,
+          "pcm_sha256": "08e7c92508f65e6b056cd70e49768d887ec74a62407cb0907503cc596fc7df18",
+          "g192_sha256": "c3382270eacb3343d10832e8e49d618cfde529ca33d701bce45f2765916b14a2",
+          "encoder_sha256": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7",
+          "observed_header_histogram": {
+            "50": 115,
+            "51": 444,
+            "52": 166,
+            "53": 304,
+            "58": 590,
+            "59": 453,
+            "5a": 133,
+            "5b": 110,
+            "60": 61,
+            "61": 32,
+            "62": 71,
+            "63": 66,
+            "68": 55,
+            "69": 42,
+            "6a": 87,
+            "6b": 63,
+            "74": 90,
+            "76": 638,
+            "77": 12,
+            "98": 5,
+            "99": 108,
+            "9b": 24,
+            "f8": 319,
+            "fa": 13,
+            "ff": 2
+          }
+        },
+        "ordered": {
+          "discovery": {
+            "offset_frames": 1875,
+            "offset_seconds": 37.5,
+            "score": 0.39880315882331846,
+            "overlap_mode_frames": 1729,
+            "family_scores": {
+              "mode": 0.004816121834401865,
+              "innovation": 0.7208736154251902,
+              "shb": 0.47071973921036325
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1729,
+                1729,
+                1729,
+                1729,
+                1729,
+                1729
+              ],
+              "innovation": [
+                83
+              ],
+              "shb": [
+                83
+              ],
+              "pitch": [
+                0
+              ],
+              "tcx": [
+                0
+              ]
+            }
+          },
+          "confirmation_optimum": {
+            "offset_frames": 2765,
+            "offset_seconds": 55.3,
+            "score": 0.38859529545923327,
+            "overlap_mode_frames": 1545,
+            "family_scores": {
+              "mode": 0.08398928049271222,
+              "innovation": 0.6056124321252475,
+              "shb": 0.4761841737597401
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1545,
+                1545,
+                1545,
+                1545,
+                1545,
+                1545
+              ],
+              "innovation": [
+                127
+              ],
+              "shb": [
+                127
+              ],
+              "pitch": [
+                0
+              ],
+              "tcx": [
+                0
+              ]
+            }
+          },
+          "discovery_placements": 11521,
+          "confirmation_placements": 10344,
+          "confirmation_at_discovery": null,
+          "best_wrong_confirmation": {
+            "offset_frames": 2765,
+            "offset_seconds": 55.3,
+            "score": 0.38859529545923327,
+            "overlap_mode_frames": 1545,
+            "family_scores": {
+              "mode": 0.08398928049271222,
+              "innovation": 0.6056124321252475,
+              "shb": 0.4761841737597401
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1545,
+                1545,
+                1545,
+                1545,
+                1545,
+                1545
+              ],
+              "innovation": [
+                127
+              ],
+              "shb": [
+                127
+              ],
+              "pitch": [
+                0
+              ],
+              "tcx": [
+                0
+              ]
+            }
+          },
+          "shifted_confirmation": {
+            "-5": null,
+            "-2": null,
+            "2": {
+              "offset_frames": 1975,
+              "offset_seconds": 39.5,
+              "score": -0.3576084761796594,
+              "overlap_mode_frames": 1425,
+              "family_scores": {
+                "mode": -0.010948311716095168,
+                "innovation": -0.716512428135456,
+                "shb": -0.34536468868742703
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  1425,
+                  1425,
+                  1425,
+                  1425,
+                  1425,
+                  1425
+                ],
+                "innovation": [
+                  110
+                ],
+                "shb": [
+                  110
+                ],
+                "pitch": [
+                  0
+                ],
+                "tcx": [
+                  0
+                ]
+              }
+            },
+            "5": null
+          }
+        },
+        "reversed": {
+          "discovery": {
+            "offset_frames": 1709,
+            "offset_seconds": 34.18,
+            "score": 0.463090878708379,
+            "overlap_mode_frames": 1674,
+            "family_scores": {
+              "mode": 0.05351727404979791,
+              "innovation": 0.685063010693162,
+              "shb": 0.6506923513821771
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1674,
+                1674,
+                1674,
+                1674,
+                1674,
+                1674
+              ],
+              "innovation": [
+                110
+              ],
+              "shb": [
+                110
+              ],
+              "pitch": [
+                0
+              ],
+              "tcx": [
+                0
+              ]
+            }
+          },
+          "confirmation_optimum": {
+            "offset_frames": 2310,
+            "offset_seconds": 46.2,
+            "score": 0.4782975021499982,
+            "overlap_mode_frames": 1407,
+            "family_scores": {
+              "mode": 0.04632951092414837,
+              "innovation": 0.7748898375043521,
+              "shb": 0.6136731580214941
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1407,
+                1407,
+                1407,
+                1407,
+                1407,
+                1407
+              ],
+              "innovation": [
+                86
+              ],
+              "shb": [
+                86
+              ],
+              "pitch": [
+                5
+              ],
+              "tcx": [
+                0
+              ]
+            }
+          },
+          "discovery_placements": 11603,
+          "confirmation_placements": 10492,
+          "confirmation_at_discovery": null,
+          "best_wrong_confirmation": {
+            "offset_frames": 2310,
+            "offset_seconds": 46.2,
+            "score": 0.4782975021499982,
+            "overlap_mode_frames": 1407,
+            "family_scores": {
+              "mode": 0.04632951092414837,
+              "innovation": 0.7748898375043521,
+              "shb": 0.6136731580214941
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1407,
+                1407,
+                1407,
+                1407,
+                1407,
+                1407
+              ],
+              "innovation": [
+                86
+              ],
+              "shb": [
+                86
+              ],
+              "pitch": [
+                5
+              ],
+              "tcx": [
+                0
+              ]
+            }
+          },
+          "shifted_confirmation": {
+            "-5": null,
+            "-2": null,
+            "2": null,
+            "5": {
+              "offset_frames": 1959,
+              "offset_seconds": 39.18,
+              "score": -0.038034004264671684,
+              "overlap_mode_frames": 1425,
+              "family_scores": {
+                "mode": 0.04475064070932059,
+                "innovation": -0.17289342259759094,
+                "shb": 0.014040769094255301
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  1425,
+                  1425,
+                  1425,
+                  1425,
+                  1425,
+                  1425
+                ],
+                "innovation": [
+                  108
+                ],
+                "shb": [
+                  108
+                ],
+                "pitch": [
+                  0
+                ],
+                "tcx": [
+                  0
+                ]
+              }
+            }
+          }
+        }
+      },
+      "unrelated_music": {
+        "encoded": {
+          "frames": 4000,
+          "pcm_sha256": "d865a9dd26d3403cc47a425a989c4bfc8772f7c3c6c661dda0b9133839713035",
+          "g192_sha256": "81066cb14bde7ee2de30c967380feb8cba99416455160fd49dc213684fc904e7",
+          "encoder_sha256": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7",
+          "observed_header_histogram": {
+            "50": 7,
+            "51": 8,
+            "52": 20,
+            "53": 24,
+            "58": 5,
+            "59": 2,
+            "5a": 1,
+            "60": 11,
+            "61": 16,
+            "62": 9,
+            "63": 3,
+            "f8": 907,
+            "f9": 20,
+            "fa": 13,
+            "fd": 3,
+            "fe": 785,
+            "ff": 2166
+          }
+        },
+        "ordered": {
+          "discovery": {
+            "offset_frames": 3960,
+            "offset_seconds": 79.2,
+            "score": 0.4435352516321281,
+            "overlap_mode_frames": 1268,
+            "family_scores": {
+              "mode": 0.17618896307739376,
+              "tcx": 0.7108815401868624
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1268,
+                1268,
+                1268,
+                1268,
+                1268,
+                1268
+              ],
+              "innovation": [
+                9
+              ],
+              "shb": [
+                9
+              ],
+              "pitch": [
+                0
+              ],
+              "tcx": [
+                295
+              ]
+            }
+          },
+          "confirmation_optimum": {
+            "offset_frames": 5973,
+            "offset_seconds": 119.46,
+            "score": 0.4548832335335732,
+            "overlap_mode_frames": 1459,
+            "family_scores": {
+              "mode": 0.014764396880278757,
+              "tcx": 0.8950020701868676
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1459,
+                1459,
+                1459,
+                1459,
+                1459,
+                1459
+              ],
+              "innovation": [
+                40
+              ],
+              "shb": [
+                40
+              ],
+              "pitch": [
+                0
+              ],
+              "tcx": [
+                87
+              ]
+            }
+          },
+          "discovery_placements": 8105,
+          "confirmation_placements": 7726,
+          "confirmation_at_discovery": {
+            "offset_frames": 3960,
+            "offset_seconds": 79.2,
+            "score": 0.27929778513504727,
+            "overlap_mode_frames": 1522,
+            "family_scores": {
+              "mode": 0.1387754373995557,
+              "tcx": 0.4198201328705389
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1522,
+                1522,
+                1522,
+                1522,
+                1522,
+                1522
+              ],
+              "innovation": [
+                39
+              ],
+              "shb": [
+                39
+              ],
+              "pitch": [
+                4
+              ],
+              "tcx": [
+                569
+              ]
+            }
+          },
+          "best_wrong_confirmation": {
+            "offset_frames": 5973,
+            "offset_seconds": 119.46,
+            "score": 0.4548832335335732,
+            "overlap_mode_frames": 1459,
+            "family_scores": {
+              "mode": 0.014764396880278757,
+              "tcx": 0.8950020701868676
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1459,
+                1459,
+                1459,
+                1459,
+                1459,
+                1459
+              ],
+              "innovation": [
+                40
+              ],
+              "shb": [
+                40
+              ],
+              "pitch": [
+                0
+              ],
+              "tcx": [
+                87
+              ]
+            }
+          },
+          "shifted_confirmation": {
+            "-5": {
+              "offset_frames": 3710,
+              "offset_seconds": 74.2,
+              "score": 0.28480231442719783,
+              "overlap_mode_frames": 1171,
+              "family_scores": {
+                "mode": 0.3245660594984948,
+                "tcx": 0.2450385693559009
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  1171,
+                  1171,
+                  1171,
+                  1171,
+                  1171,
+                  1171
+                ],
+                "innovation": [
+                  0
+                ],
+                "shb": [
+                  0
+                ],
+                "pitch": [
+                  0
+                ],
+                "tcx": [
+                  283
+                ]
+              }
+            },
+            "-2": {
+              "offset_frames": 3860,
+              "offset_seconds": 77.2,
+              "score": 0.036007637752811364,
+              "overlap_mode_frames": 1421,
+              "family_scores": {
+                "mode": 0.212491217253151,
+                "tcx": -0.14047594174752828
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  1421,
+                  1421,
+                  1421,
+                  1421,
+                  1421,
+                  1421
+                ],
+                "innovation": [
+                  25
+                ],
+                "shb": [
+                  25
+                ],
+                "pitch": [
+                  4
+                ],
+                "tcx": [
+                  392
+                ]
+              }
+            },
+            "2": {
+              "offset_frames": 4060,
+              "offset_seconds": 81.2,
+              "score": 0.32468416974600267,
+              "overlap_mode_frames": 1397,
+              "family_scores": {
+                "mode": 0.16267804081836068,
+                "tcx": 0.4866902986736447
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  1397,
+                  1397,
+                  1397,
+                  1397,
+                  1397,
+                  1397
+                ],
+                "innovation": [
+                  15
+                ],
+                "shb": [
+                  15
+                ],
+                "pitch": [
+                  0
+                ],
+                "tcx": [
+                  561
+                ]
+              }
+            },
+            "5": {
+              "offset_frames": 4210,
+              "offset_seconds": 84.2,
+              "score": -0.023826332973141677,
+              "overlap_mode_frames": 1332,
+              "family_scores": {
+                "mode": 0.10885279598135404,
+                "tcx": -0.1565054619276374
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  1332,
+                  1332,
+                  1332,
+                  1332,
+                  1332,
+                  1332
+                ],
+                "innovation": [
+                  33
+                ],
+                "shb": [
+                  33
+                ],
+                "pitch": [
+                  8
+                ],
+                "tcx": [
+                  382
+                ]
+              }
+            }
+          }
+        },
+        "reversed": {
+          "discovery": {
+            "offset_frames": -1109,
+            "offset_seconds": -22.18,
+            "score": 0.4219102832968444,
+            "overlap_mode_frames": 1420,
+            "family_scores": {
+              "mode": 0.10936357217787282,
+              "tcx": 0.7344569944158159
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1420,
+                1420,
+                1420,
+                1420,
+                1420,
+                1420
+              ],
+              "innovation": [
+                9
+              ],
+              "shb": [
+                9
+              ],
+              "pitch": [
+                0
+              ],
+              "tcx": [
+                655
+              ]
+            }
+          },
+          "confirmation_optimum": {
+            "offset_frames": -1414,
+            "offset_seconds": -28.28,
+            "score": 0.3679533722743378,
+            "overlap_mode_frames": 1225,
+            "family_scores": {
+              "mode": 0.062184799351627226,
+              "tcx": 0.6737219451970483
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1225,
+                1225,
+                1225,
+                1225,
+                1225,
+                1225
+              ],
+              "innovation": [
+                0
+              ],
+              "shb": [
+                0
+              ],
+              "pitch": [
+                0
+              ],
+              "tcx": [
+                466
+              ]
+            }
+          },
+          "discovery_placements": 8077,
+          "confirmation_placements": 7747,
+          "confirmation_at_discovery": {
+            "offset_frames": -1109,
+            "offset_seconds": -22.18,
+            "score": -0.12449802241270297,
+            "overlap_mode_frames": 1223,
+            "family_scores": {
+              "mode": 0.17812473490875053,
+              "tcx": -0.42712077973415646
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1223,
+                1223,
+                1223,
+                1223,
+                1223,
+                1223
+              ],
+              "innovation": [
+                0
+              ],
+              "shb": [
+                0
+              ],
+              "pitch": [
+                0
+              ],
+              "tcx": [
+                504
+              ]
+            }
+          },
+          "best_wrong_confirmation": {
+            "offset_frames": -1414,
+            "offset_seconds": -28.28,
+            "score": 0.3679533722743378,
+            "overlap_mode_frames": 1225,
+            "family_scores": {
+              "mode": 0.062184799351627226,
+              "tcx": 0.6737219451970483
+            },
+            "paired_feature_counts": {
+              "mode": [
+                1225,
+                1225,
+                1225,
+                1225,
+                1225,
+                1225
+              ],
+              "innovation": [
+                0
+              ],
+              "shb": [
+                0
+              ],
+              "pitch": [
+                0
+              ],
+              "tcx": [
+                466
+              ]
+            }
+          },
+          "shifted_confirmation": {
+            "-5": {
+              "offset_frames": -1359,
+              "offset_seconds": -27.18,
+              "score": 0.2521195533436228,
+              "overlap_mode_frames": 1183,
+              "family_scores": {
+                "mode": 0.04929915801571136,
+                "tcx": 0.45493994867153426
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  1183,
+                  1183,
+                  1183,
+                  1183,
+                  1183,
+                  1183
+                ],
+                "innovation": [
+                  0
+                ],
+                "shb": [
+                  0
+                ],
+                "pitch": [
+                  0
+                ],
+                "tcx": [
+                  484
+                ]
+              }
+            },
+            "-2": {
+              "offset_frames": -1209,
+              "offset_seconds": -24.18,
+              "score": -0.00036071884266278276,
+              "overlap_mode_frames": 1107,
+              "family_scores": {
+                "mode": 0.06566581896622038,
+                "tcx": -0.06638725665154595
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  1107,
+                  1107,
+                  1107,
+                  1107,
+                  1107,
+                  1107
+                ],
+                "innovation": [
+                  0
+                ],
+                "shb": [
+                  0
+                ],
+                "pitch": [
+                  0
+                ],
+                "tcx": [
+                  499
+                ]
+              }
+            },
+            "2": {
+              "offset_frames": -1009,
+              "offset_seconds": -20.18,
+              "score": -0.19935480347250684,
+              "overlap_mode_frames": 1352,
+              "family_scores": {
+                "mode": 0.03446574141187157,
+                "tcx": -0.43317534835688526
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  1352,
+                  1352,
+                  1352,
+                  1352,
+                  1352,
+                  1352
+                ],
+                "innovation": [
+                  0
+                ],
+                "shb": [
+                  0
+                ],
+                "pitch": [
+                  0
+                ],
+                "tcx": [
+                  524
+                ]
+              }
+            },
+            "5": {
+              "offset_frames": -859,
+              "offset_seconds": -17.18,
+              "score": -0.08446078992223838,
+              "overlap_mode_frames": 1536,
+              "family_scores": {
+                "mode": 0.0833083992195921,
+                "tcx": -0.25222997906406885
+              },
+              "paired_feature_counts": {
+                "mode": [
+                  1536,
+                  1536,
+                  1536,
+                  1536,
+                  1536,
+                  1536
+                ],
+                "innovation": [
+                  0
+                ],
+                "shb": [
+                  0
+                ],
+                "pitch": [
+                  0
+                ],
+                "tcx": [
+                  724
+                ]
+              }
+            }
+          }
+        }
+      },
+      "criterion": {
+        "calibrated": false,
+        "article_splits_agree": false,
+        "beats_wrong_and_unmatched": false,
+        "accepted": false
+      }
+    }
+  }
+}

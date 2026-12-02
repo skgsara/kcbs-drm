@@ -1,0 +1,579 @@
+{
+  "current_replay_tool_sha256": "8fb2a5b5c6fdf764d8b532fd157125a1f880572687ff4bc9c29243524d55b974",
+  "verification": "bd4a56c21caa816a0698bc25d02ce7d109e491cfca47f5e77e551a4012558d7c",
+  "run": {
+    "launcher_sha256": "8fb2a5b5c6fdf764d8b532fd157125a1f880572687ff4bc9c29243524d55b974",
+    "native_opens": {
+      "ALLOW/input": 5,
+      "ALLOW/weights": 4
+    },
+    "native_guard": "da1c26f096d88bfa5febf86d3de14d0c123a48ece551284cd5ffce7067546ed2",
+    "python_guard": "8736525528ace6cd9f0e35973b8d36db7d55fb357b71764209231c293422a36a",
+    "package_files": 120,
+    "package_bytes": 94865369,
+    "dream_sha256": "3f24768b2a3075ad8cd4be6ada18dadaf695f69ffbb90b6fd38a175459471a82",
+    "private_libraries": {
+      "libspeexdsp.so.1": "1807fc27993c37d92c7e802baf1829f812f80ed4a4ef635411958012cdfffd56",
+      "libfftw3.so.3": "cd2c5964adadc66703a8c88cd308bf4bf75fc674e6490559482fdbfa182dc6cb",
+      "libpcap.so.0.8": "221fe09f13b357ef354caf2209c886f1c1f8161c5b26ff8ab73afa47dd922f28",
+      "libfdk-aac.so.2": "55442f713dddef67ee27c8e3c3f6f76f5e8fd34d6cb4c1c72770a4e41fb32458",
+      "libsndfile.so.1": "643e4862f5847d6e5ecb442222d93735a6d4190283df26d4b63d104141a9a056"
+    },
+    "only_signal": "input.wav",
+    "elapsed_seconds": 890.4553552750003,
+    "argv": [
+      "python",
+      "-B",
+      "scripts/listen_kcbs_iq.py",
+      "work/dec02-spectrum/nov28-3205-long/3205.wav",
+      "NEW_OUTPUT",
+      "--dream",
+      "PINNED_DREAM",
+      "--recover-sample-clock",
+      "--recover-narrow-lines",
+      "--stable-music",
+      "--bundled-pitch",
+      "--station-speech"
+    ],
+    "entrypoints": [
+      "listen_kcbs_iq.py",
+      "receive_drm_iq.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "estimate_kcbs_speech.py"
+    ],
+    "manifest_sha256": "33cc125a66e0cce619b1ba6c7494ce9a593dbbeffaab1dff30739a6a44ef2871",
+    "verified_manifest_files": 120,
+    "confirmed_before_and_after": {
+      "scripts/listen_kcbs_iq.py": "4e5f842c171c4cbb4b006a55c919cdff826e4239a5429af1f49bf368f024035a",
+      "scripts/receive_drm_iq.py": "e810ccc1a4f8261e4454611f997d8cb63dc338887841c8cca0f88c649d7301f0",
+      "scripts/drm_sample_clock.py": "8571d57f46229ad2d03352228a47943e1a6f1c4c7bc22fb640b62d7d5668b38c",
+      "scripts/drm_sample_clock_measure.py": "5980812de66308bba82d703304af56f84c642096df6f4f6c4f029d86a37b44d7"
+    },
+    "speech_renderer": "06649081f21d016e12f373995e7258f41586246c8a17d93e35e813a1e01115ad",
+    "member_guard": "ffc6bd9b5edc73345386ba0f3fd1672a4203b780d2b2eefe00e7da3bb4af9ade",
+    "python_graph_and_media_guard": "694a1060560f7dc01079e971a19829cb1a005e54a894870d06cf13cc4023559b",
+    "excluded_imports": [
+      "onnx",
+      "onnxruntime",
+      "google.protobuf"
+    ],
+    "rejected_input_probes": 3,
+    "programme_listening_report_sha256": "a7404f75d64dcc53266c36b54af2cbf9f3b51eeaa4593da312604bfd68a86319",
+    "postrun_existing_file_probes": {
+      "python_existing_inputs_denied": 4,
+      "libc_existing_inputs_denied": 4,
+      "excluded": [
+        "work/dec02-spectrum/nov28-3205-long/3205.wav",
+        "work/original-iq-listening/member-3205-music.flac",
+        "work/dec02-spectrum/simulcast-validation/6100-12k.cf32",
+        "models/kcbs-korean-acoustic-layer9.onnx"
+      ]
+    }
+  },
+  "sealed_positive": "72ce8058fab496fd0d1a573df2c8790150eaab1fe32d435608ccc54c402b2070",
+  "sealed_inverted": "c3692171ad459ae6526bf7be019c6a5461beeed2d3681a357754fea4904f3982",
+  "sealed_quadrature": "929126f02cc339b94d2ad423208bd0129cac915a492a77b6e95d5dc5814896b9",
+  "sealed_previous": "d9e60be8437b9c9380cab24b120385deaa096efd7f6f98297df44ead981c0328",
+  "iq_sha256": "bda3f500aaab2032de0e93c493e87650767be1504b29085679cf7082e4b5b952",
+  "consumed_iq_frames": 60341413,
+  "sample_rate": 44100,
+  "services": [
+    {
+      "service_id": "A00002",
+      "short_id": 0,
+      "audio_ca": 0,
+      "language_code": 0,
+      "service": "data",
+      "service_descriptor": 0,
+      "data_ca": 0,
+      "count": 3404
+    }
+  ],
+  "verified_complete_evs_words": 0,
+  "radio_report_sha256": "9e9c0245a73cd51baa87a871525e529ed0df2d1b23b8fe7d55db577c480cb069",
+  "programme_report_sha256": "a7404f75d64dcc53266c36b54af2cbf9f3b51eeaa4593da312604bfd68a86319",
+  "transport": {
+    "transport_sha256": {
+      "packets.npz": "312be5212121bc949875599dcee6837511ce151e9b0ebf9827d160fae6fbf818",
+      "data_units.npz": "7379b31644d83237111d9087469cbdf51f04b8e89cad4783e213d27a8ad957a6",
+      "groups.npz": "46eb1646d773f49d5666f5e4c87957181e72f6e137316cf8e92e23f053883428",
+      "direct-slots.npz": "5b4a8492f36987065e113dbdfde067e70928f9df3bf774f0def8fbe482cf39d1"
+    },
+    "prior_wire_files": 57,
+    "all_verified_wire_files": 61,
+    "all_checked_packet_crc_witnesses": 175785,
+    "native_coverage": {
+      "packets": 13454,
+      "units": 3359,
+      "groups": 1114,
+      "slots_with_any_direct_bits": 67280,
+      "slots_with_mode": 67277,
+      "direct_bits": 11839376
+    },
+    "source_arm": {
+      "measured": {
+        "ppm": -13.257575757575758,
+        "ratio": [
+          75428,
+          75429
+        ],
+        "iq_sha256": "c804f1ab793fdc9cced0be6ec661db0ce4b376b532ec6d9800b7b3ba42020a03",
+        "clipped_iq_components": 206,
+        "passes": {
+          "wiener": {
+            "msc": "5ea8309b2663b881f10722e71a51dc5bfc1d5f0d8c64aee0b7cbe4a85ec3b408",
+            "fac": "5de69fd7acf8dd30acb915eb4159f9399bd05e1f918db89e944dc7ef0e6724b6",
+            "native_rows": 3409,
+            "crc_valid_packets": 13508
+          },
+          "linear-time": {
+            "msc": "e8a1836f5bcc8e9ef6917e15e26d014fd9f7a9fd6db0bcf9299bf5d24acc530f",
+            "fac": "390231b5633f4bd2bbe6469156b6e4c7ef61ad55c8114c6042458980d48253cb",
+            "native_rows": 3411,
+            "crc_valid_packets": 13510
+          }
+        }
+      },
+      "inverted": {
+        "ppm": 13.257575757575758,
+        "ratio": [
+          75430,
+          75429
+        ],
+        "iq_sha256": "4dd66a2426640e5af0a5d06b87208e0bfd4ab078b1384b09a6476cce0344c302",
+        "clipped_iq_components": 197,
+        "passes": {
+          "wiener": {
+            "msc": "e02a7128ab3c4cef753965094ec6f0b53694f3562f7000aff08df2c819c57ef3",
+            "fac": "48dfadb79fbf5238f394c5dc8edf46a6f827dadb6d86555c87424afe4b788c35",
+            "native_rows": 3409,
+            "crc_valid_packets": 13517
+          },
+          "linear-time": {
+            "msc": "cd95ede7538101fd647ed1d41efa3c4f270af024d2643e27111de955e8b87323",
+            "fac": "1700cd11bb9f7d88ddcfbf621d479a169255ca74ca3e9a6ca49152eab4af1674",
+            "native_rows": 3410,
+            "crc_valid_packets": 13499
+          }
+        }
+      }
+    },
+    "added": {
+      "packets": [
+        [
+          131724313,
+          0
+        ],
+        [
+          131724313,
+          1
+        ],
+        [
+          131724313,
+          2
+        ],
+        [
+          131724313,
+          3
+        ],
+        [
+          131724314,
+          0
+        ],
+        [
+          131724314,
+          1
+        ],
+        [
+          131724314,
+          2
+        ],
+        [
+          131724314,
+          3
+        ]
+      ],
+      "units": [
+        131724313,
+        131724314
+      ],
+      "groups": [
+        43908104
+      ]
+    },
+    "old_direct_octets_checked": 1479042,
+    "new_direct_octets": 880,
+    "new_22octet_words": [
+      2634486260,
+      2634486261,
+      2634486262,
+      2634486263,
+      2634486264,
+      2634486265,
+      2634486266,
+      2634486267,
+      2634486268,
+      2634486269,
+      2634486270,
+      2634486271,
+      2634486272,
+      2634486273,
+      2634486274,
+      2634486275,
+      2634486276,
+      2634486277,
+      2634486278,
+      2634486279,
+      2634486280,
+      2634486281,
+      2634486282,
+      2634486283,
+      2634486284,
+      2634486285,
+      2634486286,
+      2634486287,
+      2634486288,
+      2634486289,
+      2634486290,
+      2634486291,
+      2634486292,
+      2634486293,
+      2634486294,
+      2634486295,
+      2634486296,
+      2634486297,
+      2634486298,
+      2634486299
+    ],
+    "all_22octet_words": 67264,
+    "prior_22octet_words": 67224,
+    "group_body_sha256": "43cd23253d7f19e8b442a4debcb0a414744386538005315d1394fe4404a33c05",
+    "group_direct_sha256": "427f5b063dad976e2ef35d1862b2c3a907d0a6057faf3b777d786187eeb184f2",
+    "discovery_and_holdout": {
+      "sample_rate_hz": 44100,
+      "source_frames": 60341413,
+      "windows": 85,
+      "mode": "B",
+      "guard_support": 1.0,
+      "guard": {
+        "early": {
+          "pairs": 10773,
+          "ppm": -13.257575757575758,
+          "p10_p90": [
+            -14.880952380952381,
+            -11.574074074074074
+          ]
+        },
+        "late": {
+          "pairs": 11618,
+          "ppm": -13.257575757575758,
+          "p10_p90": [
+            -15.0,
+            -10.949248120300696
+          ]
+        }
+      },
+      "pilot_pairs": {
+        "early": {
+          "750-2250": {
+            "n": 21,
+            "median": -12.334340795177923,
+            "p10_p90": [
+              -23.340272634034893,
+              1642.9758042928977
+            ]
+          },
+          "750-3000": {
+            "n": 19,
+            "median": -8.658735282602315,
+            "p10_p90": [
+              -20.166303279772062,
+              1093.6642543477017
+            ]
+          },
+          "2250-3000": {
+            "n": 33,
+            "median": -11.812595429243325,
+            "p10_p90": [
+              -55.85221304621275,
+              12.617972151201684
+            ]
+          }
+        },
+        "late": {
+          "750-2250": {
+            "n": 25,
+            "median": -23.125915131231523,
+            "p10_p90": [
+              -1677.923461885257,
+              -5.670810025821987
+            ]
+          },
+          "750-3000": {
+            "n": 22,
+            "median": -14.204908816357904,
+            "p10_p90": [
+              -1113.934385082737,
+              -7.987190435263376
+            ]
+          },
+          "2250-3000": {
+            "n": 37,
+            "median": -10.326249048375757,
+            "p10_p90": [
+              -41.38558379139189,
+              3303.608472528989
+            ]
+          }
+        }
+      },
+      "qualified": true,
+      "qualification": "guard_and_pilots",
+      "discovery_ppm": -13.257575757575758,
+      "gates": {
+        "guard_support": true,
+        "usable_scale": true,
+        "guard_replication": true,
+        "spectral_support": true,
+        "spectral_replication": true
+      },
+      "pilot_spacing_gates": {
+        "mode_support": true,
+        "spectral_support": true,
+        "usable_scale": false,
+        "spectral_replication": true,
+        "wide_pair_replication": true
+      },
+      "correction_ratio": [
+        75428,
+        75429
+      ]
+    },
+    "transform_only": {
+      "prior_groups": 657,
+      "complete_groups": 658,
+      "added_counter": 43908104,
+      "added_group_modes": {
+        "HQ": 57,
+        "TCX20": 3
+      },
+      "all_hq": 80,
+      "all_tcx20": 202,
+      "mixed": 376
+    }
+  },
+  "audio": {
+    "music": {
+      "wav_sha256": "4cc7aab0bee301b40fdd173b0de3876d7a2458a16763d37a5a2423498e3cb44f",
+      "signed_pcm_sha256": "49cc76030f535ee1c1153eb279f5681f823bb5f46f0a4f400905a405d52f150c",
+      "samples": 43712000,
+      "first_native_word": 2634475500,
+      "received_words": 67264,
+      "remaining_gap_samples": 663040,
+      "maximum_signed_magnitude": 8722,
+      "all_samples_independently_verified": 43712000,
+      "verified_runs": [
+        {
+          "first": 2634475500,
+          "words": 1340,
+          "signed_pcm_sha256": "3a924f864e0e15d66a37ec7e5d13414052e9999e68013c37138e4c755fde9929",
+          "reference": "prior full-file independently verified stable music"
+        },
+        {
+          "first": 2634477180,
+          "words": 9120,
+          "signed_pcm_sha256": "c3f5f8351b9a6a09da9993f1cec4ca1fd97586cc568bb2ac6e26355b6e3903c8",
+          "reference": "updated separate quadrature research renderer"
+        },
+        {
+          "first": 2634486360,
+          "words": 800,
+          "signed_pcm_sha256": "bd52cd8007e6618544e3785a887ecd58e93c364fe8869e2c51c366816a27b3ad",
+          "reference": "updated separate quadrature research renderer"
+        },
+        {
+          "first": 2634487200,
+          "words": 2105,
+          "signed_pcm_sha256": "0e78bc3ee9ac2718ecb72a63de44d03dfcba17132a1863e77c7d3dd0c72cf531",
+          "reference": "prior full-file independently verified stable music"
+        },
+        {
+          "first": 2634489311,
+          "words": 585,
+          "signed_pcm_sha256": "d3f11939bee73915cf8f3090cded71e5d681b0c24bb2a409b6d48c2b11fe263d",
+          "reference": "prior full-file independently verified stable music"
+        },
+        {
+          "first": 2634489900,
+          "words": 3770,
+          "signed_pcm_sha256": "245c45f6f8b8c211b5ed2502a4fc9cea9394bd53fe1cb072d481ebdd53732985",
+          "reference": "prior full-file independently verified stable music"
+        },
+        {
+          "first": 2634493677,
+          "words": 28,
+          "signed_pcm_sha256": "2670a5ef78136b53df7edc9a8fe109c5f9a0c1ba57b5cbf6a83218d6e78908ee",
+          "reference": "prior full-file independently verified stable music"
+        },
+        {
+          "first": 2634493711,
+          "words": 4229,
+          "signed_pcm_sha256": "40b9a25cab0c210df4f5edfd414506dadebd267f3250efd3db8fd6310de0411d",
+          "reference": "prior full-file independently verified stable music"
+        },
+        {
+          "first": 2634498000,
+          "words": 5,
+          "signed_pcm_sha256": "5635355d350329442fdb6552757ac27103278815fb0b567d4d0646fb03956a42",
+          "reference": "prior full-file independently verified stable music"
+        },
+        {
+          "first": 2634498011,
+          "words": 12109,
+          "signed_pcm_sha256": "0fc6a214ded670965451530fb074af7f50c4d5e2f87c3fa378f98c7d1cf9731d",
+          "reference": "prior full-file independently verified stable music"
+        },
+        {
+          "first": 2634510180,
+          "words": 2420,
+          "signed_pcm_sha256": "f64f1f30d57755a1d710b18ff3687a22955a53d4dcfe6e9235fc52a19a881cc5",
+          "reference": "prior full-file independently verified stable music"
+        },
+        {
+          "first": 2634512700,
+          "words": 15920,
+          "signed_pcm_sha256": "073979e039d968fb8bd6ac3c075fe4b739a3be93b55329b23745c30914dbe325",
+          "reference": "prior full-file independently verified stable music"
+        },
+        {
+          "first": 2634528840,
+          "words": 660,
+          "signed_pcm_sha256": "9f738778e3052334410caed58908c05f014562d70734162351b0229afcf36c24",
+          "reference": "prior full-file independently verified stable music"
+        },
+        {
+          "first": 2634529560,
+          "words": 6660,
+          "signed_pcm_sha256": "3155fa13a7b49df0db0edd32d3b5798438093267382cb2d4924d36fccd61f491",
+          "reference": "prior full-file independently verified stable music"
+        },
+        {
+          "first": 2634536280,
+          "words": 50,
+          "signed_pcm_sha256": "e5cdc9b158dff9d5575977f5a485400b071c66509abb635175911a9f4bf94511",
+          "reference": "prior full-file independently verified stable music"
+        },
+        {
+          "first": 2634536337,
+          "words": 7463,
+          "signed_pcm_sha256": "feed537e1356de3a0100a2f13b2114f2a3ed9f7029b588467158c7d406e10305",
+          "reference": "prior full-file independently verified stable music"
+        }
+      ],
+      "remaining_zero_gap_samples": 663040,
+      "restored_nonzero_samples": 25572,
+      "signed_restored_pcm_sha256": "0d4135c8dfa737fd19337934d4d19656be1c3b53a7363aa8ebc35b9a5e741733",
+      "excerpt_file": "music-restored-12s.flac",
+      "excerpt_sha256": "97d99d4c99609294f266024d5ab055b1c1765923a92a8fb3bcfe9b315ab0065d",
+      "excerpt_signed_pcm_sha256": "65965c6c556492e677993529583a950da00df03ef7c928e539a38712586a1d97",
+      "excerpt_origin_word": 2634485980,
+      "independent_reference": "5cf6fde7c9e336ec798983632d1f9db171cc427f7f0a16aef4d6f831a11bad3d",
+      "complete_lossless_copy": {
+        "file": "work/original-iq-listening/member-3205-sample-clock-music.flac",
+        "compressed_bytes": 41479901,
+        "flac_sha256": "2ae7d9edcbb75519976911f13fdabd175f8740d47107d3424fbf86ee9390cb22"
+      }
+    },
+    "speech": {
+      "wav_sha256": "b7a0580f3126595e1948340d265856194e7bd0691602337ee1a04d3bd536ecf0",
+      "signed_pcm_sha256": "3c6a0ffa938afee3f34822617cec615b623ae5494e59eb9f2bc0d859ac2f2813",
+      "samples": 43712000,
+      "first_native_word": 2634475500,
+      "received_words": 67264,
+      "remaining_gap_samples": 663040,
+      "maximum_signed_magnitude": 13394,
+      "gain": 1.0,
+      "harmonic_gain": 0.4400971801782971,
+      "harmonic_peak": 31456,
+      "harmonic_words": 5882,
+      "station_peak": 13394,
+      "station_source_sha256": "b570926d834346d5d3dfc31350f6ba8a6ea0241b2665eeb165f3b5fd83900e01",
+      "station_model_sha256": "577385dc5124e7ca460497826e773b6055183a94d6b9696a9a7b65018e872110",
+      "bundled_sha256": "6c51c9ba11e115029320f15523083c5af2d26426fdd8527ca7ec22b8c2722a17",
+      "same_IQ_prior_station_comparison": {
+        "prior_flac_sha256": "db8bf7a8b19639e920bce9f5215e2193acc9183b3de92eb9e13de3da3c79c873",
+        "old_supported_samples_changed": 6847,
+        "newly_supported_nonzero_samples": 25278,
+        "newly_supported_sample_slots": 25600,
+        "restored_signed_pcm_sha256": "5d881d8fc7f68ca47ef141005f80fa54dba1970b1860124d16b4978b64cb1c49"
+      },
+      "all_samples_independently_verified": 43712000,
+      "independent_reference": "662b4794a0233fcfd07c8add8ea5e817a9244fcf6d2a0cb5f184027e1745d4c3",
+      "complete_lossless_copy": {
+        "file": "work/original-iq-listening/member-3205-sample-clock-station-speech.flac",
+        "compressed_bytes": 26731492,
+        "flac_sha256": "c3ddc2c81c8daf287adb39fa4c82b04dd01327983baeab51b41f6ed64bc8e95d"
+      }
+    }
+  }
+}
