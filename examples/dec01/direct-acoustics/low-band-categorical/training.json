@@ -1,0 +1,790 @@
+{
+  "protocol_sha256": "1bc93a92a1132665d9c4e1eb7db7691ea3212329f7b2fe66c7dddff2001e0880",
+  "field_reader_sha256": "32551b705f1eae62ff94e035aec37a8ed57ecc6347a8b8e565f0b37e7dd4ea05",
+  "training_code_sha256": {
+    "train.py": "38a458eb7e631c3e92d6958fe549a5ddb25b43ce72f422be4862f592835b63df",
+    "tables.py": "6dbfc22c2fb2457728750d018fb6f88d646c093654eea622531e2b3e1b4207e4",
+    "donors.py": "a55d63b6ad4d06bbab026d06e4f771cc288e21f7f63f5a1dcdea03ed36537c7d"
+  },
+  "all_donor_projections_sha256": "16ab30092b2a51885ef4d94a176cc4ad9ae8d51f8fddecc522c922474c453c60",
+  "independent_stock_and_label_replay_sha256": "110954ae7aa68917f1c94f063fd65803451bc8546eb566c66dc58d83af229ef5",
+  "donor_ids": [
+    "s01",
+    "s06",
+    "s07",
+    "s12",
+    "s16",
+    "s17",
+    "s21",
+    "s22",
+    "s26",
+    "s31",
+    "s32",
+    "s37"
+  ],
+  "crop_seconds": [
+    60,
+    220
+  ],
+  "initial_correction_training_seconds": [
+    [
+      0,
+      48
+    ],
+    [
+      240,
+      480
+    ]
+  ],
+  "total_donor_frames": 96000,
+  "by_donor": {
+    "s01": {
+      "total_frames": 8000,
+      "eligible": 5529,
+      "by_mode": {
+        "80": 488,
+        "81": 610,
+        "82": 1086,
+        "83": 1204,
+        "88": 935,
+        "89": 378,
+        "90": 80,
+        "91": 82,
+        "152": 3,
+        "153": 139,
+        "154": 120,
+        "155": 404
+      }
+    },
+    "s06": {
+      "total_frames": 8000,
+      "eligible": 5704,
+      "by_mode": {
+        "80": 407,
+        "81": 481,
+        "82": 1320,
+        "83": 1064,
+        "88": 1057,
+        "89": 455,
+        "90": 84,
+        "91": 150,
+        "152": 13,
+        "153": 152,
+        "154": 225,
+        "155": 296
+      }
+    },
+    "s07": {
+      "total_frames": 8000,
+      "eligible": 5488,
+      "by_mode": {
+        "80": 246,
+        "81": 644,
+        "82": 726,
+        "83": 815,
+        "88": 1582,
+        "89": 940,
+        "90": 238,
+        "91": 297
+      }
+    },
+    "s12": {
+      "total_frames": 8000,
+      "eligible": 4237,
+      "by_mode": {
+        "80": 444,
+        "81": 497,
+        "82": 1253,
+        "83": 748,
+        "88": 446,
+        "89": 225,
+        "90": 35,
+        "91": 83,
+        "152": 6,
+        "153": 91,
+        "154": 195,
+        "155": 214
+      }
+    },
+    "s16": {
+      "total_frames": 8000,
+      "eligible": 5789,
+      "by_mode": {
+        "80": 216,
+        "81": 527,
+        "82": 987,
+        "83": 800,
+        "88": 1257,
+        "89": 945,
+        "90": 181,
+        "91": 201,
+        "152": 6,
+        "153": 263,
+        "154": 152,
+        "155": 254
+      }
+    },
+    "s17": {
+      "total_frames": 8000,
+      "eligible": 4939,
+      "by_mode": {
+        "80": 247,
+        "81": 587,
+        "82": 992,
+        "83": 778,
+        "88": 1184,
+        "89": 506,
+        "90": 157,
+        "91": 213,
+        "153": 71,
+        "154": 108,
+        "155": 96
+      }
+    },
+    "s21": {
+      "total_frames": 8000,
+      "eligible": 5660,
+      "by_mode": {
+        "80": 614,
+        "81": 846,
+        "82": 944,
+        "83": 902,
+        "88": 1251,
+        "89": 282,
+        "90": 90,
+        "91": 93,
+        "152": 14,
+        "153": 89,
+        "154": 133,
+        "155": 402
+      }
+    },
+    "s22": {
+      "total_frames": 8000,
+      "eligible": 5775,
+      "by_mode": {
+        "80": 748,
+        "81": 744,
+        "82": 1372,
+        "83": 1095,
+        "88": 717,
+        "89": 292,
+        "90": 66,
+        "91": 120,
+        "152": 5,
+        "153": 167,
+        "154": 152,
+        "155": 297
+      }
+    },
+    "s26": {
+      "total_frames": 8000,
+      "eligible": 5155,
+      "by_mode": {
+        "80": 433,
+        "81": 748,
+        "82": 1120,
+        "83": 1048,
+        "88": 966,
+        "89": 553,
+        "90": 126,
+        "91": 147,
+        "153": 6,
+        "154": 2,
+        "155": 6
+      }
+    },
+    "s31": {
+      "total_frames": 8000,
+      "eligible": 6309,
+      "by_mode": {
+        "80": 689,
+        "81": 912,
+        "82": 1600,
+        "83": 1202,
+        "88": 867,
+        "89": 519,
+        "90": 66,
+        "91": 80,
+        "152": 8,
+        "153": 134,
+        "154": 81,
+        "155": 151
+      }
+    },
+    "s32": {
+      "total_frames": 8000,
+      "eligible": 5400,
+      "by_mode": {
+        "80": 731,
+        "81": 589,
+        "82": 1469,
+        "83": 822,
+        "88": 756,
+        "89": 329,
+        "90": 57,
+        "91": 100,
+        "152": 7,
+        "153": 147,
+        "154": 102,
+        "155": 291
+      }
+    },
+    "s37": {
+      "total_frames": 8000,
+      "eligible": 6051,
+      "by_mode": {
+        "80": 417,
+        "81": 745,
+        "82": 1198,
+        "83": 1027,
+        "88": 909,
+        "89": 709,
+        "90": 214,
+        "91": 188,
+        "152": 12,
+        "153": 144,
+        "154": 159,
+        "155": 329
+      }
+    }
+  },
+  "table_training_support": {
+    "midpoint_index": {
+      "observed_cells": 315,
+      "multi_speaker_cells": 307,
+      "eligible_rows": 66036,
+      "covered_donor_rows": 66028
+    },
+    "lattice_prefix": {
+      "observed_cells": 1656,
+      "multi_speaker_cells": 1488,
+      "eligible_rows": 66036,
+      "covered_donor_rows": 65852
+    },
+    "lattice_octet2_high": {
+      "observed_cells": 192,
+      "multi_speaker_cells": 191,
+      "eligible_rows": 66036,
+      "covered_donor_rows": 66035
+    },
+    "lattice_octet2_low": {
+      "observed_cells": 192,
+      "multi_speaker_cells": 191,
+      "eligible_rows": 66036,
+      "covered_donor_rows": 66035
+    },
+    "lattice_octet3_remainder": {
+      "observed_cells": 192,
+      "multi_speaker_cells": 192,
+      "eligible_rows": 66036,
+      "covered_donor_rows": 66036
+    },
+    "lattice_octet5_remainder": {
+      "observed_cells": 48,
+      "multi_speaker_cells": 48,
+      "eligible_rows": 66036,
+      "covered_donor_rows": 66036
+    },
+    "midpoint_index+lattice_prefix": {
+      "observed_cells": 23632,
+      "multi_speaker_cells": 11058,
+      "eligible_rows": 66036,
+      "covered_donor_rows": 52816
+    },
+    "midpoint_index+lattice_octet2_high": {
+      "observed_cells": 4571,
+      "multi_speaker_cells": 4233,
+      "eligible_rows": 66036,
+      "covered_donor_rows": 65654
+    },
+    "midpoint_index+lattice_octet2_low": {
+      "observed_cells": 4579,
+      "multi_speaker_cells": 4237,
+      "eligible_rows": 66036,
+      "covered_donor_rows": 65648
+    },
+    "midpoint_index+lattice_octet3_remainder": {
+      "observed_cells": 3027,
+      "multi_speaker_cells": 2266,
+      "eligible_rows": 66036,
+      "covered_donor_rows": 65236
+    },
+    "midpoint_index+lattice_octet5_remainder": {
+      "observed_cells": 1000,
+      "multi_speaker_cells": 980,
+      "eligible_rows": 66036,
+      "covered_donor_rows": 66016
+    },
+    "lattice_prefix+lattice_octet2_high": {
+      "observed_cells": 16442,
+      "multi_speaker_cells": 10470,
+      "eligible_rows": 66036,
+      "covered_donor_rows": 59628
+    },
+    "lattice_prefix+lattice_octet2_low": {
+      "observed_cells": 16469,
+      "multi_speaker_cells": 10493,
+      "eligible_rows": 66036,
+      "covered_donor_rows": 59622
+    },
+    "lattice_prefix+lattice_octet3_remainder": {
+      "observed_cells": 6483,
+      "multi_speaker_cells": 5570,
+      "eligible_rows": 66036,
+      "covered_donor_rows": 65045
+    },
+    "lattice_prefix+lattice_octet5_remainder": {
+      "observed_cells": 3325,
+      "multi_speaker_cells": 2945,
+      "eligible_rows": 66036,
+      "covered_donor_rows": 65618
+    },
+    "lattice_octet2_high+lattice_octet2_low": {
+      "observed_cells": 2879,
+      "multi_speaker_cells": 2801,
+      "eligible_rows": 66036,
+      "covered_donor_rows": 65945
+    },
+    "lattice_octet2_high+lattice_octet3_remainder": {
+      "observed_cells": 2626,
+      "multi_speaker_cells": 1870,
+      "eligible_rows": 66036,
+      "covered_donor_rows": 65222
+    },
+    "lattice_octet2_high+lattice_octet5_remainder": {
+      "observed_cells": 765,
+      "multi_speaker_cells": 759,
+      "eligible_rows": 66036,
+      "covered_donor_rows": 66029
+    },
+    "lattice_octet2_low+lattice_octet3_remainder": {
+      "observed_cells": 2601,
+      "multi_speaker_cells": 1838,
+      "eligible_rows": 66036,
+      "covered_donor_rows": 65201
+    },
+    "lattice_octet2_low+lattice_octet5_remainder": {
+      "observed_cells": 765,
+      "multi_speaker_cells": 757,
+      "eligible_rows": 66036,
+      "covered_donor_rows": 66026
+    },
+    "lattice_octet3_remainder+lattice_octet5_remainder": {
+      "observed_cells": 1285,
+      "multi_speaker_cells": 1132,
+      "eligible_rows": 66036,
+      "covered_donor_rows": 65855
+    },
+    "midpoint_index+lattice_prefix+lattice_octet2_high+lattice_octet2_low+lattice_octet3_remainder+lattice_octet5_remainder": {
+      "observed_cells": 65979,
+      "multi_speaker_cells": 52,
+      "eligible_rows": 66036,
+      "covered_donor_rows": 104
+    }
+  },
+  "heldout_coverage": {
+    "librivox-ko-hyun-01": {
+      "sha256": "df76a19b130d89e845e7a780b61579cf6f2d9cd12bbae8bda161353fcc4854ba",
+      "baseline_file_sha256": "7bafc842fc48aacc93871ce69b2d6cf633f832c07878f1f93b117076b27640af",
+      "frames": 7500,
+      "eligible": 4751,
+      "changed_band_frames": {
+        "baseline": 0,
+        "additive": 4751,
+        "joint": 4751,
+        "shuffle": 4751
+      },
+      "above_unit_correction": 0,
+      "rows_reordered": 4745,
+      "table_covered_rows": {
+        "midpoint_index": 4746,
+        "lattice_prefix": 4695,
+        "lattice_octet2_high": 4750,
+        "lattice_octet2_low": 4749,
+        "lattice_octet3_remainder": 4751,
+        "lattice_octet5_remainder": 4751,
+        "midpoint_index+lattice_prefix": 3449,
+        "midpoint_index+lattice_octet2_high": 4643,
+        "midpoint_index+lattice_octet2_low": 4638,
+        "midpoint_index+lattice_octet3_remainder": 4480,
+        "midpoint_index+lattice_octet5_remainder": 4742,
+        "lattice_prefix+lattice_octet2_high": 3916,
+        "lattice_prefix+lattice_octet2_low": 3972,
+        "lattice_prefix+lattice_octet3_remainder": 4539,
+        "lattice_prefix+lattice_octet5_remainder": 4648,
+        "lattice_octet2_high+lattice_octet2_low": 4724,
+        "lattice_octet2_high+lattice_octet3_remainder": 4486,
+        "lattice_octet2_high+lattice_octet5_remainder": 4744,
+        "lattice_octet2_low+lattice_octet3_remainder": 4467,
+        "lattice_octet2_low+lattice_octet5_remainder": 4747,
+        "lattice_octet3_remainder+lattice_octet5_remainder": 4659,
+        "midpoint_index+lattice_prefix+lattice_octet2_high+lattice_octet2_low+lattice_octet3_remainder+lattice_octet5_remainder": 0
+      }
+    },
+    "s02": {
+      "sha256": "566bd144852a44d2588807b2c2fbe5e3a1738e268f0fa3df75ac47f2506dce1f",
+      "baseline_file_sha256": "804746b8ba9f4e18ad11a77afbe2a4ad589ca11c789bf96f54607f4958396248",
+      "frames": 3000,
+      "eligible": 1359,
+      "changed_band_frames": {
+        "baseline": 0,
+        "additive": 1359,
+        "joint": 1359,
+        "shuffle": 1359
+      },
+      "above_unit_correction": 0,
+      "rows_reordered": 1344,
+      "table_covered_rows": {
+        "midpoint_index": 1359,
+        "lattice_prefix": 1355,
+        "lattice_octet2_high": 1359,
+        "lattice_octet2_low": 1359,
+        "lattice_octet3_remainder": 1359,
+        "lattice_octet5_remainder": 1359,
+        "midpoint_index+lattice_prefix": 839,
+        "midpoint_index+lattice_octet2_high": 1341,
+        "midpoint_index+lattice_octet2_low": 1340,
+        "midpoint_index+lattice_octet3_remainder": 1340,
+        "midpoint_index+lattice_octet5_remainder": 1359,
+        "lattice_prefix+lattice_octet2_high": 1084,
+        "lattice_prefix+lattice_octet2_low": 1099,
+        "lattice_prefix+lattice_octet3_remainder": 1319,
+        "lattice_prefix+lattice_octet5_remainder": 1348,
+        "lattice_octet2_high+lattice_octet2_low": 1359,
+        "lattice_octet2_high+lattice_octet3_remainder": 1346,
+        "lattice_octet2_high+lattice_octet5_remainder": 1359,
+        "lattice_octet2_low+lattice_octet3_remainder": 1342,
+        "lattice_octet2_low+lattice_octet5_remainder": 1359,
+        "lattice_octet3_remainder+lattice_octet5_remainder": 1354,
+        "midpoint_index+lattice_prefix+lattice_octet2_high+lattice_octet2_low+lattice_octet3_remainder+lattice_octet5_remainder": 0
+      }
+    },
+    "s11": {
+      "sha256": "01e84e5b7affa74c3c33f76789d7ffb7ecee313b8ecd220a777444b069fbdcb7",
+      "baseline_file_sha256": "67362d5f4af148ec097c52fb2337324b3fcf05e994685c1e1be41c1f78fe3dce",
+      "frames": 3000,
+      "eligible": 1489,
+      "changed_band_frames": {
+        "baseline": 0,
+        "additive": 1489,
+        "joint": 1489,
+        "shuffle": 1489
+      },
+      "above_unit_correction": 0,
+      "rows_reordered": 1483,
+      "table_covered_rows": {
+        "midpoint_index": 1489,
+        "lattice_prefix": 1489,
+        "lattice_octet2_high": 1489,
+        "lattice_octet2_low": 1489,
+        "lattice_octet3_remainder": 1489,
+        "lattice_octet5_remainder": 1489,
+        "midpoint_index+lattice_prefix": 970,
+        "midpoint_index+lattice_octet2_high": 1488,
+        "midpoint_index+lattice_octet2_low": 1488,
+        "midpoint_index+lattice_octet3_remainder": 1456,
+        "midpoint_index+lattice_octet5_remainder": 1489,
+        "lattice_prefix+lattice_octet2_high": 1213,
+        "lattice_prefix+lattice_octet2_low": 1226,
+        "lattice_prefix+lattice_octet3_remainder": 1459,
+        "lattice_prefix+lattice_octet5_remainder": 1486,
+        "lattice_octet2_high+lattice_octet2_low": 1489,
+        "lattice_octet2_high+lattice_octet3_remainder": 1461,
+        "lattice_octet2_high+lattice_octet5_remainder": 1489,
+        "lattice_octet2_low+lattice_octet3_remainder": 1460,
+        "lattice_octet2_low+lattice_octet5_remainder": 1489,
+        "lattice_octet3_remainder+lattice_octet5_remainder": 1480,
+        "midpoint_index+lattice_prefix+lattice_octet2_high+lattice_octet2_low+lattice_octet3_remainder+lattice_octet5_remainder": 0
+      }
+    },
+    "s27": {
+      "sha256": "abaf4f0487a0195fb02b2ff87d8c758bdcdc2629b9d32ff4aba5ee8068423120",
+      "baseline_file_sha256": "8af4479c9f029122e7818f3201355a70d14f2317c0ef9ae295804deb6a71a931",
+      "frames": 3000,
+      "eligible": 1854,
+      "changed_band_frames": {
+        "baseline": 0,
+        "additive": 1854,
+        "joint": 1854,
+        "shuffle": 1854
+      },
+      "above_unit_correction": 0,
+      "rows_reordered": 1834,
+      "table_covered_rows": {
+        "midpoint_index": 1853,
+        "lattice_prefix": 1846,
+        "lattice_octet2_high": 1853,
+        "lattice_octet2_low": 1853,
+        "lattice_octet3_remainder": 1854,
+        "lattice_octet5_remainder": 1854,
+        "midpoint_index+lattice_prefix": 1264,
+        "midpoint_index+lattice_octet2_high": 1830,
+        "midpoint_index+lattice_octet2_low": 1828,
+        "midpoint_index+lattice_octet3_remainder": 1793,
+        "midpoint_index+lattice_octet5_remainder": 1853,
+        "lattice_prefix+lattice_octet2_high": 1544,
+        "lattice_prefix+lattice_octet2_low": 1554,
+        "lattice_prefix+lattice_octet3_remainder": 1801,
+        "lattice_prefix+lattice_octet5_remainder": 1839,
+        "lattice_octet2_high+lattice_octet2_low": 1848,
+        "lattice_octet2_high+lattice_octet3_remainder": 1799,
+        "lattice_octet2_high+lattice_octet5_remainder": 1852,
+        "lattice_octet2_low+lattice_octet3_remainder": 1780,
+        "lattice_octet2_low+lattice_octet5_remainder": 1853,
+        "lattice_octet3_remainder+lattice_octet5_remainder": 1835,
+        "midpoint_index+lattice_prefix+lattice_octet2_high+lattice_octet2_low+lattice_octet3_remainder+lattice_octet5_remainder": 0
+      }
+    },
+    "s36": {
+      "sha256": "2d34f6c0b73e4fedca514d790a5560d127cd3119c720e0f858f25562ad0225ab",
+      "baseline_file_sha256": "67dba476a09d4975d6fdd92c5ffb192df6c718a2b50ab72b136e26ff59ec59f7",
+      "frames": 3000,
+      "eligible": 1792,
+      "changed_band_frames": {
+        "baseline": 0,
+        "additive": 1792,
+        "joint": 1792,
+        "shuffle": 1792
+      },
+      "above_unit_correction": 0,
+      "rows_reordered": 1782,
+      "table_covered_rows": {
+        "midpoint_index": 1792,
+        "lattice_prefix": 1778,
+        "lattice_octet2_high": 1792,
+        "lattice_octet2_low": 1792,
+        "lattice_octet3_remainder": 1792,
+        "lattice_octet5_remainder": 1792,
+        "midpoint_index+lattice_prefix": 1133,
+        "midpoint_index+lattice_octet2_high": 1743,
+        "midpoint_index+lattice_octet2_low": 1749,
+        "midpoint_index+lattice_octet3_remainder": 1720,
+        "midpoint_index+lattice_octet5_remainder": 1789,
+        "lattice_prefix+lattice_octet2_high": 1389,
+        "lattice_prefix+lattice_octet2_low": 1375,
+        "lattice_prefix+lattice_octet3_remainder": 1690,
+        "lattice_prefix+lattice_octet5_remainder": 1751,
+        "lattice_octet2_high+lattice_octet2_low": 1782,
+        "lattice_octet2_high+lattice_octet3_remainder": 1738,
+        "lattice_octet2_high+lattice_octet5_remainder": 1790,
+        "lattice_octet2_low+lattice_octet3_remainder": 1716,
+        "lattice_octet2_low+lattice_octet5_remainder": 1792,
+        "lattice_octet3_remainder+lattice_octet5_remainder": 1766,
+        "midpoint_index+lattice_prefix+lattice_octet2_high+lattice_octet2_low+lattice_octet3_remainder+lattice_octet5_remainder": 0
+      }
+    },
+    "librivox-en-spc160-duringmusic": {
+      "sha256": "52de20c43ba8e24ec39dcb3fa3fd428a8e05dbc5bb0de053c3241c8283cf062a",
+      "baseline_file_sha256": "4faae05c6bcae2155129c59d6b8a489a41e9314409a6d80e05676afc4b241e76",
+      "frames": 2284,
+      "eligible": 1473,
+      "changed_band_frames": {
+        "baseline": 0,
+        "additive": 1473,
+        "joint": 1473,
+        "shuffle": 1473
+      },
+      "above_unit_correction": 0,
+      "rows_reordered": 1453,
+      "table_covered_rows": {
+        "midpoint_index": 1472,
+        "lattice_prefix": 1458,
+        "lattice_octet2_high": 1473,
+        "lattice_octet2_low": 1472,
+        "lattice_octet3_remainder": 1473,
+        "lattice_octet5_remainder": 1473,
+        "midpoint_index+lattice_prefix": 855,
+        "midpoint_index+lattice_octet2_high": 1462,
+        "midpoint_index+lattice_octet2_low": 1455,
+        "midpoint_index+lattice_octet3_remainder": 1434,
+        "midpoint_index+lattice_octet5_remainder": 1472,
+        "lattice_prefix+lattice_octet2_high": 1064,
+        "lattice_prefix+lattice_octet2_low": 1059,
+        "lattice_prefix+lattice_octet3_remainder": 1383,
+        "lattice_prefix+lattice_octet5_remainder": 1432,
+        "lattice_octet2_high+lattice_octet2_low": 1470,
+        "lattice_octet2_high+lattice_octet3_remainder": 1436,
+        "lattice_octet2_high+lattice_octet5_remainder": 1472,
+        "lattice_octet2_low+lattice_octet3_remainder": 1437,
+        "lattice_octet2_low+lattice_octet5_remainder": 1471,
+        "lattice_octet3_remainder+lattice_octet5_remainder": 1461,
+        "midpoint_index+lattice_prefix+lattice_octet2_high+lattice_octet2_low+lattice_octet3_remainder+lattice_octet5_remainder": 0
+      }
+    },
+    "librivox-en-spc160-withaflower": {
+      "sha256": "8419deb7855dc449205b4f6e4c97282b3b715ff679ceed7d5dc846770a06bd02",
+      "baseline_file_sha256": "7c804afca9c50fcae819053af349d16668c58fdae8b813d427315de93e774a6a",
+      "frames": 2412,
+      "eligible": 1354,
+      "changed_band_frames": {
+        "baseline": 0,
+        "additive": 1354,
+        "joint": 1354,
+        "shuffle": 1354
+      },
+      "above_unit_correction": 0,
+      "rows_reordered": 1344,
+      "table_covered_rows": {
+        "midpoint_index": 1354,
+        "lattice_prefix": 1328,
+        "lattice_octet2_high": 1354,
+        "lattice_octet2_low": 1354,
+        "lattice_octet3_remainder": 1354,
+        "lattice_octet5_remainder": 1354,
+        "midpoint_index+lattice_prefix": 838,
+        "midpoint_index+lattice_octet2_high": 1333,
+        "midpoint_index+lattice_octet2_low": 1336,
+        "midpoint_index+lattice_octet3_remainder": 1314,
+        "midpoint_index+lattice_octet5_remainder": 1353,
+        "lattice_prefix+lattice_octet2_high": 1002,
+        "lattice_prefix+lattice_octet2_low": 1028,
+        "lattice_prefix+lattice_octet3_remainder": 1268,
+        "lattice_prefix+lattice_octet5_remainder": 1304,
+        "lattice_octet2_high+lattice_octet2_low": 1349,
+        "lattice_octet2_high+lattice_octet3_remainder": 1315,
+        "lattice_octet2_high+lattice_octet5_remainder": 1353,
+        "lattice_octet2_low+lattice_octet3_remainder": 1319,
+        "lattice_octet2_low+lattice_octet5_remainder": 1354,
+        "lattice_octet3_remainder+lattice_octet5_remainder": 1339,
+        "midpoint_index+lattice_prefix+lattice_octet2_high+lattice_octet2_low+lattice_octet3_remainder+lattice_octet5_remainder": 0
+      }
+    },
+    "librivox-en-spc160-anticipation": {
+      "sha256": "5992ea960a7677ba2aaeb60774d216a06cfac5fa1cd421ded79001d05af6a0bd",
+      "baseline_file_sha256": "d49e248503fcb8f095b1df3d0927c80ccab7eacc0bd60fd84ead685890335c49",
+      "frames": 2422,
+      "eligible": 1805,
+      "changed_band_frames": {
+        "baseline": 0,
+        "additive": 1805,
+        "joint": 1805,
+        "shuffle": 1805
+      },
+      "above_unit_correction": 0,
+      "rows_reordered": 1793,
+      "table_covered_rows": {
+        "midpoint_index": 1805,
+        "lattice_prefix": 1767,
+        "lattice_octet2_high": 1805,
+        "lattice_octet2_low": 1805,
+        "lattice_octet3_remainder": 1805,
+        "lattice_octet5_remainder": 1805,
+        "midpoint_index+lattice_prefix": 1026,
+        "midpoint_index+lattice_octet2_high": 1783,
+        "midpoint_index+lattice_octet2_low": 1790,
+        "midpoint_index+lattice_octet3_remainder": 1728,
+        "midpoint_index+lattice_octet5_remainder": 1804,
+        "lattice_prefix+lattice_octet2_high": 1276,
+        "lattice_prefix+lattice_octet2_low": 1283,
+        "lattice_prefix+lattice_octet3_remainder": 1662,
+        "lattice_prefix+lattice_octet5_remainder": 1740,
+        "lattice_octet2_high+lattice_octet2_low": 1801,
+        "lattice_octet2_high+lattice_octet3_remainder": 1733,
+        "lattice_octet2_high+lattice_octet5_remainder": 1805,
+        "lattice_octet2_low+lattice_octet3_remainder": 1731,
+        "lattice_octet2_low+lattice_octet5_remainder": 1804,
+        "lattice_octet3_remainder+lattice_octet5_remainder": 1776,
+        "midpoint_index+lattice_prefix+lattice_octet2_high+lattice_octet2_low+lattice_octet3_remainder+lattice_octet5_remainder": 0
+      }
+    }
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "held_out": "librivox-ko-hyun-01",
+      "fit_sha256": "3ef3ec0816122d61485b89898db2745b332007fa859799f4d35b0b13939bfe08",
+      "weights_sha256": "6bdf874ec0d18f2e8e9ae6bb1d1213b9b105290ced2137ea6d1158cbfb796ea0",
+      "additive": {
+        "scaled_factor": 0.6617138738623072,
+        "prediction_squared_norm": 20608.042234915963,
+        "target_dot_product": 13636.627459984282
+      },
+      "joint": {
+        "scaled_factor": 0.0,
+        "prediction_squared_norm": 14456.059958563623,
+        "target_dot_product": -533.0548394768099
+      },
+      "donor_validation_mse": {
+        "none": 0.8955352548634624,
+        "additive": 0.8883433678361604,
+        "joint": 0.8883433678361604
+      }
+    },
+    {
+      "fold": 1,
+      "held_out": "librivox-en-spc160-duringmusic",
+      "fit_sha256": "e84b9a4897701e52e3a48d435c89283e30d466de00fbce20222feafafa9de2a0",
+      "weights_sha256": "0ccdbe1e60d53c141146dc7e82aa198e85e51c7a1ed368e053cc269052b1cc36",
+      "additive": {
+        "scaled_factor": 0.6312473392412037,
+        "prediction_squared_norm": 18756.833313869087,
+        "target_dot_product": 11840.20112197063
+      },
+      "joint": {
+        "scaled_factor": 0.0,
+        "prediction_squared_norm": 14134.502742919245,
+        "target_dot_product": -191.81149498656816
+      },
+      "donor_validation_mse": {
+        "none": 0.8665867612647193,
+        "additive": 0.8606298068010257,
+        "joint": 0.8606298068010257
+      }
+    },
+    {
+      "fold": 2,
+      "held_out": "librivox-en-spc160-withaflower",
+      "fit_sha256": "3b0c6e5ce9993f708652f1aa2077e67c39a5f41543b68e870039d094bd2b8d84",
+      "weights_sha256": "1891c3e734254be484e80edcadcbeb7e9c80567d786f7ac3d006accdf30b51c3",
+      "additive": {
+        "scaled_factor": 0.640225055475085,
+        "prediction_squared_norm": 19602.381870604666,
+        "target_dot_product": 12549.936020551673
+      },
+      "joint": {
+        "scaled_factor": 0.0,
+        "prediction_squared_norm": 14267.041667065861,
+        "target_dot_product": -11.764875404805139
+      },
+      "donor_validation_mse": {
+        "none": 0.8701784666197838,
+        "additive": 0.8637746362649165,
+        "joint": 0.8637746362649165
+      }
+    },
+    {
+      "fold": 3,
+      "held_out": "librivox-en-spc160-anticipation",
+      "fit_sha256": "0f4856d6231df4b5d87b15d0b957b23640b6edd05221594059ea572b711c0415",
+      "weights_sha256": "909a4d12c709977707f01c76f6a8c4e3aafc367b0924caef23026fabce6acf77",
+      "additive": {
+        "scaled_factor": 0.6446156618615814,
+        "prediction_squared_norm": 19001.216465535974,
+        "target_dot_product": 12248.48172810665
+      },
+      "joint": {
+        "scaled_factor": 0.0,
+        "prediction_squared_norm": 14037.263682318944,
+        "target_dot_product": -5.621057694313379
+      },
+      "donor_validation_mse": {
+        "none": 0.8608684737011056,
+        "additive": 0.85457560381836,
+        "joint": 0.85457560381836
+      }
+    }
+  ],
+  "independent_fit_replay_sha256": "09c099d40902f661a985cd95e9e699fe9a81396ebfb69f80109fd95e43359bd2",
+  "independent_donor_moments_audit_sha256": "29cbb6b6e493ad4014334aea81dc80a2f69c6e49188b48bffdad42005ab68bfd",
+  "verified_repeat_fit_receipts": 4,
+  "verified_repeat_weight_archives": 4,
+  "verified_repeat_prediction_archives": 8,
+  "donor_validation_lookups_with_cross_speaker_support": {
+    "eligible": 66036,
+    "any_pair": 66036,
+    "all_15_pairs": 28225,
+    "six_way": 0,
+    "no_joint_table": 0
+  }
+}

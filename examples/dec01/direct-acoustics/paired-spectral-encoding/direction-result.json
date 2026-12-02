@@ -1,0 +1,260 @@
+{
+  "regions_hz": {
+    "lo": [
+      500,
+      1500
+    ],
+    "hi": [
+      1500,
+      4000
+    ]
+  },
+  "speakers": [
+    "s01",
+    "s06",
+    "s07",
+    "s12",
+    "s16",
+    "s17",
+    "s21",
+    "s22",
+    "s26",
+    "s31",
+    "s32",
+    "s37"
+  ],
+  "unseen_pairs_per_speaker": 62,
+  "pairs_per_region": 744,
+  "protocol_sha256": "86ffba9a30d2e7ec834bb25880aef20ae98bb2a4dd3038c291739145e65f9507",
+  "script_sha256": "0693577e9958ab3f49196befc9292a9155aced35c0a5ded7863806064cbab57f",
+  "inputs_manifest_sha256": "dac9d485401b6bf67be6a81e9f9bcd96e467799668d1424609056d8d8dc1285a",
+  "summary": {
+    "lo": {
+      "all_22": {
+        "speaker_mean_accuracy": 0.9166666666666669,
+        "ci95": [
+          0.9059139784946235,
+          0.9274193548387096
+        ],
+        "speaker_correct": [
+          56,
+          56,
+          55,
+          59,
+          58,
+          56,
+          58,
+          58,
+          55,
+          57,
+          57,
+          57
+        ],
+        "speaker_ties": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lower_ci_above_chance": true
+      },
+      "mode_only": {
+        "speaker_mean_accuracy": 0.9180107526881721,
+        "ci95": [
+          0.903225806451613,
+          0.9327956989247314
+        ],
+        "speaker_correct": [
+          57,
+          55,
+          57,
+          60,
+          57,
+          54,
+          59,
+          58,
+          55,
+          57,
+          57,
+          57
+        ],
+        "speaker_ties": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lower_ci_above_chance": true
+      },
+      "other_21": {
+        "speaker_mean_accuracy": 0.6760752688172044,
+        "ci95": [
+          0.6330645161290324,
+          0.7163978494623656
+        ],
+        "speaker_correct": [
+          46,
+          38,
+          42,
+          42,
+          42,
+          47,
+          40,
+          48,
+          33,
+          42,
+          48,
+          35
+        ],
+        "speaker_ties": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lower_ci_above_chance": true
+      }
+    },
+    "hi": {
+      "all_22": {
+        "speaker_mean_accuracy": 0.920698924731183,
+        "ci95": [
+          0.8938172043010754,
+          0.9475806451612904
+        ],
+        "speaker_correct": [
+          57,
+          53,
+          59,
+          61,
+          58,
+          53,
+          58,
+          61,
+          54,
+          53,
+          58,
+          60
+        ],
+        "speaker_ties": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lower_ci_above_chance": true
+      },
+      "mode_only": {
+        "speaker_mean_accuracy": 0.8158602150537634,
+        "ci95": [
+          0.7513440860215054,
+          0.8683131720430103
+        ],
+        "speaker_correct": [
+          51,
+          53,
+          56,
+          54,
+          57,
+          37,
+          55,
+          52,
+          46,
+          38,
+          56,
+          52
+        ],
+        "speaker_ties": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lower_ci_above_chance": true
+      },
+      "other_21": {
+        "speaker_mean_accuracy": 0.8346774193548386,
+        "ci95": [
+          0.7876344086021505,
+          0.8817204301075269
+        ],
+        "speaker_correct": [
+          53,
+          45,
+          57,
+          52,
+          49,
+          47,
+          44,
+          58,
+          46,
+          54,
+          56,
+          60
+        ],
+        "speaker_ties": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lower_ci_above_chance": true
+      }
+    }
+  },
+  "material_both_regions": true,
+  "bootstrap": {
+    "unit": "held-out speaker",
+    "draws": 10000,
+    "seed": 20270108
+  },
+  "full_receipt_sha256": "6e9875cc5b233a42e4da53a91abf6fd363b7b3e031a6d92a51cf9c96a3bde411"
+}

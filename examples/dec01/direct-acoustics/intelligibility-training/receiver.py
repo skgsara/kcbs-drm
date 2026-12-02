@@ -20,7 +20,7 @@ from physical_features import DIRECT, physical_features
 RATE = 32000
 
 
-def estimate(words, model):
+def estimate(words, model, *, return_bands=False):
     known = np.broadcast_to(DIRECT,words.shape)
     with np.load(model,allow_pickle=False) as weights:
         metadata = json.loads(str(weights['metadata']))
@@ -41,10 +41,13 @@ def estimate(words, model):
     samples = fusion.synthesize(bands,carrier,eligible,0)[0]['normalized']
     if samples.shape != (len(words)*640,) or not np.isfinite(samples).all():
         raise ValueError('invalid reconstructed waveform or sample count')
-    return samples, dict(gain=gain, prior_band_sha256=fusion.band_hash(ridge),
+    audit = dict(gain=gain, prior_band_sha256=fusion.band_hash(ridge),
                          band_sha256=fusion.band_hash(bands), band_prefix_sha256=fusion.band_hash(bands[:-5]),
                          band_prefix_frames=max(len(bands)-5,0), carrier_sha256=fusion.causal.wave_hash(carrier),
                          eligible_carrier_frames=int(eligible.sum()))
+    if return_bands:
+        return samples, audit, bands
+    return samples, audit
 
 
 def save_audio(output, name, samples):

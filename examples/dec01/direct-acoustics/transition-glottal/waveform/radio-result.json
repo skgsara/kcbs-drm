@@ -1,0 +1,30 @@
+{
+  "protocol_sha256": "293fbad894113f00d913782463784d43396e88b2a301d9795104faee972902b0",
+  "manifest_sha256": "0445d554a2f52406ffb1f241a0411a132284915706b065b16e67b08e43cf3dab",
+  "timing_receipt_sha256": "a90474aff543a094c7763cdbbb7ab3861bdd1e4cbd70c74af95cf0c9c55933e5",
+  "scorer_sha256": "9b00c6eaa277d11bb298c42a9a0dce3d977e5759b5398b4b29737162bd54f72e",
+  "raw_am_prefix_sha256": "96038b9ad8811a4e9cc0bcbceced6834a476044173e230790488c58e0a3937d8",
+  "direct_onsets": 40,
+  "tested_seconds": 18,
+  "arms": {
+    "baseline": {
+      "median_normalized_error_db": 0.6853551665359705,
+      "median_cosine": -0.08991590692966445,
+      "whole_estoi": 0.25407713527112863,
+      "rail_samples": 137
+    },
+    "ordered": {
+      "median_normalized_error_db": 0.21983207974328361,
+      "median_cosine": 0.1539746770083812,
+      "whole_estoi": 0.25302826023016145,
+      "rail_samples": 137
+    },
+    "shuffled": {
+      "median_normalized_error_db": 0.5235502058888593,
+      "median_cosine": 0.061720680579723596,
+      "whole_estoi": 0.25476396006532315,
+      "rail_samples": 137
+    }
+  },
+  "onset_improved_vs_both": true
+}

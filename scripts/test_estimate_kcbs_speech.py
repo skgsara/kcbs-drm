@@ -1,4 +1,5 @@
 """Counter placement, unknown-octet isolation and PCM delivery of IQ-only estimates."""
+from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -7,6 +8,15 @@ import wave
 import numpy as np
 
 from estimate_kcbs_speech import DIRECT, observed, render, write_run
+from kcbs_glottal_waveform import HOP, SPAN, ordered_onsets
+
+
+def fixture_prediction(words, model, *, return_bands=False):
+    raw = np.tile(np.sin(.03 * np.arange(HOP)) * 4000, len(words))
+    audit = {'gain': 2.25}
+    if return_bands:
+        return raw, audit, np.zeros((len(words), 32))
+    return raw, audit
 
 
 class EstimatedSpeech(unittest.TestCase):
@@ -63,3 +73,52 @@ class EstimatedSpeech(unittest.TestCase):
         write_run(counter, np.zeros((6101, 33), np.uint8), predict)
         self.assertEqual(sizes, [6050, 151])
         self.assertEqual(counter.size, 2 * 640 * 6101)
+
+    def test_glottal_context_at_chunk_cuts_and_ends(self):
+        words = np.zeros((6003, 33), dtype=np.uint8)
+        rows = np.array([0, 5999, 6000, 6001, 6002])
+        words[rows, 0] = [0x62, 0x63, 0x62, 0x63, 0x62]
+        words[rows, 8] = [0, 31, 75, 125, 255]
+        words[rows, 9] = [0, 200, 59, 64, 255]
+        raw, audit, bands = fixture_prediction(words, None, return_bands=True)
+        baseline = np.rint(raw * audit['gain']).astype('<i2')
+        expected = baseline.copy()
+        for row, onset in ordered_onsets(words, bands, baseline):
+            begin = row * HOP
+            expected[begin:begin + SPAN] = np.clip(onset, -32767, 32767)
+            self.assertEqual(expected[begin], baseline[begin])
+            self.assertEqual(expected[begin + SPAN - 1], baseline[begin + SPAN - 1])
+            self.assertGreater(np.sum(expected[begin:begin + SPAN] != baseline[begin:begin + SPAN]), 100)
+        class Stream(BytesIO):
+            writeframesraw = BytesIO.write
+        stream = Stream()
+        counts = dict(glottal_onset_slots=0, glottal_saturated_samples=0)
+        saturated = write_run(stream, words, fixture_prediction, counts)
+        self.assertEqual(counts['glottal_onset_slots'], len(rows))
+        self.assertEqual(saturated, counts['glottal_saturated_samples'])
+        self.assertEqual(stream.getvalue(), expected.tobytes())
+
+    def test_onsets_reset_filter_at_gaps_and_require_all_direct_octets(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            words = np.zeros((1, 20, 33), dtype=np.uint8)
+            words[0, :, 0] = 0x62
+            words[0, 4, 0] = 0x61
+            mask = np.zeros_like(words, dtype=bool)
+            mask[0, :5] = DIRECT
+            mask[0, 1, 8] = mask[0, 3, 9] = False
+            path = root / 'p.npz'
+            np.savez(path, ticks=[15], direct_octets=words, direct_octet_mask=mask)
+            info = render(path, root / 'out', fixture_prediction, glottal_onsets=True)
+            self.assertEqual((info['glottal_onset_slots'], info['silence_samples']), (2, 2 * HOP))
+            row = info['files'][0]
+            self.assertEqual(row['glottal_onset_slots'], 2)
+            with wave.open(str(root / 'out' / row['file'])) as f:
+                pcm = np.frombuffer(f.readframes(f.getnframes()), '<i2').reshape(-1, HOP)
+            np.testing.assert_array_equal(pcm[0], pcm[2])
+            self.assertFalse(pcm[[1, 3]].any())
+            raw, audit = fixture_prediction(words[0, :1], None)
+            expected = np.rint(raw * audit['gain']).astype('<i2')
+            np.testing.assert_array_equal(pcm[4], expected)
+            self.assertGreater(np.count_nonzero(pcm[0] != expected), 100)
+            np.testing.assert_array_equal(pcm[0, SPAN:], expected[SPAN:])

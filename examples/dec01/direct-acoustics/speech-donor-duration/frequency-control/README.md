@@ -45,7 +45,7 @@ For Hyun, making all 19 coefficients below 4 kHz correct removed **70.65%** of t
 
 Averaging each region's contribution over all 24 possible orders of replacement gives **+0.084, +0.120, +0.134 and +0.012** eSTOI for Hyun, from lowest to highest frequency. Across A1, their median contributions were +0.085, +0.130, +0.121 and +0.011. Across Seoul they were +0.104, +0.139, +0.126 and +0.013. The small contribution from upper frequencies is specific to this carrier and this metric. eSTOI analyzes 15 third-octave bands starting at 150 Hz on a 10 kHz sample grid. [Attribution arithmetic](aggregate.py)
 
-All simulations kept the donor gain fixed. At the all-true endpoint the original unscaled carrier comparison reproduced 0.655 on Hyun, 0.707 on the A1 median and 0.629 on the Seoul median. Calibrated PCM16 scores are used in the tables. Full-reference input drove raw RMS to +6.11 dB on During Music and +6.21 dB on Seoul s02. Peak overflow across all 152 conditions was 0.349% of samples. These reference-assisted controls satisfy the predeclared accuracy comparisons, with the full energy and clipping measurements recorded for each waveform. [Reference endpoint and waveform hashes](results.json)
+All simulations kept the donor gain fixed. At the all-true endpoint the original unscaled carrier comparison reproduced 0.655 on Hyun, 0.707 on the A1 median and 0.629 on the Seoul median. Calibrated PCM16 scores are used in the tables. Full-reference input drove raw RMS to +6.11 dB on During Music and +6.21 dB on Seoul s02. The highest fraction of samples beyond full scale in any of the 152 conditions was 0.349%. The scores above use the PCM16 waveforms after clipping. [Reference endpoint and waveform hashes](results.json)
 
 ## Reproduction
 
@@ -61,4 +61,8 @@ for name in librivox-ko-hyun-01 librivox-en-spc160-duringmusic \
 done
 python -B "$d/aggregate.py" "$w" "$w/results.json"
 cmp "$d/results.json" "$w/results.json"
+python -B "$d/check.py" "$w/results.json" --output "$w/audit.json"
+cmp "$d/audit.json" "$w/audit.json"
 ```
+
+The independent audit recomposed all 152 spectral matrices, checked their hashes and squared-error reductions, and verified the subset rankings and attribution sums for both float and delivered audio. [Independent audit](audit.json)

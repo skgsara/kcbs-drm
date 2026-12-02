@@ -37,31 +37,54 @@ def observed(projection):
     return ticks[row].astype(np.int64) * 20 + slot, np.where(DIRECT, words[row, slot], np.uint8(0))
 
 
-def write_run(stream, words, predict):
+def write_run(stream, words, predict, onset_counts=None):
     """Limit working memory on long captures, keeping one second of context at internal cuts."""
     saturated = 0
     for start in range(0, len(words), 6000):
         stop = min(start + 6000, len(words))
         left, right = max(start - 50, 0), min(stop + 50, len(words))
-        raw, audit = predict(words[left:right], MODEL)
+        context = words[left:right]
+        if onset_counts is None:
+            raw, audit = predict(context, MODEL)
+        else:
+            from kcbs_glottal_waveform import ordered_onsets
+            raw, audit, bands = predict(context, MODEL, return_bands=True)
         if raw.shape != ((right - left) * SAMPLES_PER_WORD,):
             raise ValueError('speech estimator returned a different sample grid')
-        sample = raw[(start - left) * SAMPLES_PER_WORD:(stop - left) * SAMPLES_PER_WORD] * audit['gain']
+        owned = slice((start - left) * SAMPLES_PER_WORD, (stop - left) * SAMPLES_PER_WORD)
+        sample = (raw[owned] if onset_counts is None else raw) * audit['gain']
         if not np.isfinite(sample).all():
             raise ValueError('nonfinite speech estimate')
         rounded = np.rint(sample)
-        saturated += int((np.abs(rounded) > 32767).sum())
-        stream.writeframesraw(np.clip(rounded, -32767, 32767).astype('<i2').tobytes())
+        clipped = np.abs(rounded) > 32767
+        pcm = np.clip(rounded, -32767, 32767).astype('<i2')
+        if onset_counts is not None:
+            baseline = pcm
+            pcm = baseline[owned].copy()
+            clipped = clipped[owned]
+            for row, onset in ordered_onsets(context, bands, baseline):
+                if start <= left + row < stop:
+                    offset = (left + row - start) * SAMPLES_PER_WORD
+                    span = slice(offset, offset + len(onset))
+                    onset_clipped = np.abs(onset) > 32767
+                    pcm[span] = np.clip(onset, -32767, 32767).astype('<i2')
+                    clipped[span] |= onset_clipped
+                    onset_counts['glottal_onset_slots'] += 1
+                    onset_counts['glottal_saturated_samples'] += int(onset_clipped.sum())
+        saturated += int(clipped.sum())
+        stream.writeframesraw(pcm.tobytes())
     return saturated
 
 
-def render(projection, out, predict):
+def render(projection, out, predict, *, glottal_onsets=False):
     coordinates, words = observed(projection)
     out.mkdir(parents=True, exist_ok=False)
     info = dict(status='estimated' if len(words) else 'no_complete_direct_projections',
                 model_sha256=MODEL_SHA, projection_sha256=digest(projection), rate_hz=RATE,
                 received_slots=len(words), estimated_samples=len(words) * SAMPLES_PER_WORD,
                 silence_samples=0, saturated_samples=0, files=[])
+    if glottal_onsets:
+        info.update(glottal_onset_slots=0, glottal_saturated_samples=0, glottal_span_samples=256)
     if len(words):
         # Keep ordinary reception gaps audible as silence. Split discontinuities and limit WAV size.
         file_slot = (coordinates - coordinates[0]) // (30 * 60 * 50)
@@ -70,6 +93,7 @@ def render(projection, out, predict):
             name = f'estimate-{file_number:03}.wav'
             start, end = int(coordinates[slots[0]]), int(coordinates[slots[-1]]) + 1
             spans = []
+            onset_counts = dict(glottal_onset_slots=0, glottal_saturated_samples=0) if glottal_onsets else None
             silence = saturated = 0
             previous = start
             with wave.open(str(out / name), 'wb') as dest:
@@ -80,12 +104,16 @@ def render(projection, out, predict):
                     if gap:
                         dest.writeframesraw(bytes(2 * gap))
                     silence += gap
-                    saturated += write_run(dest, words[run], predict)
+                    saturated += write_run(dest, words[run], predict, onset_counts)
                     spans.append([first - start, len(run)])
                     previous = first + len(run)
             info['files'].append(dict(file=name, sha256=digest(out / name), first_native_tick=start // 20,
                                       first_slot=start % 20, timeline_slots=end - start,
                                       received_ranges=spans, silence_samples=silence, saturated_samples=saturated))
+            if onset_counts is not None:
+                info['files'][-1].update(onset_counts)
+                for key, count in onset_counts.items():
+                    info[key] += count
             info['silence_samples'] += silence
             info['saturated_samples'] += saturated
     with (out / 'report.json').open('x') as f:
@@ -98,6 +126,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('projection', type=Path)
     p.add_argument('out', type=Path)
+    p.add_argument('--glottal-onsets', action='store_true', help='use directly observed EVS transition impulses')
     args = p.parse_args()
     if digest(MODEL) != MODEL_SHA:
         raise ValueError('bundled speech estimator coefficients differ from the validated model')
@@ -105,7 +134,7 @@ def main():
     from receiver import estimate
     from threadpoolctl import threadpool_limits
     with threadpool_limits(limits=1):
-        render(args.projection, args.out, estimate)
+        render(args.projection, args.out, estimate, glottal_onsets=args.glottal_onsets)
 
 
 if __name__ == '__main__':
