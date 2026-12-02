@@ -1,7 +1,9 @@
 """Restore the observed pitch to the contextual speech waveform on native KCBS word times."""
+from contextlib import ExitStack
 from hashlib import file_digest
 import json
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 import wave
 
 import numpy as np
@@ -96,27 +98,61 @@ def synthesize(source, dest, pitch, first, raw_path):
     fs, x = wavfile.read(source, mmap=True)
     if fs != RATE or x.ndim != 1 or x.dtype != np.int16 or len(x) != len(pitch) * WORD or not len(x):
         raise ValueError("Unexpected speech playback format or native timeline")
-    raw = np.memmap(raw_path, dtype="float64", mode="w+", shape=x.shape)
-    chunk = CHUNK_WORDS * WORD
-    for lo in range(0, len(x), chunk):
-        raw[lo:lo+chunk] = x[lo:lo+chunk]
     eligible = np.isfinite(pitch) & x.reshape(-1, WORD).any(axis=1)
-    ends = np.flatnonzero(np.diff(np.r_[False, eligible, False])).reshape(-1, 2)
-    for start, end in ends:
-        for lo, revised in blocks(x, pitch, start, end, first):
-            raw[lo:lo+len(revised)] = revised
-    peak = max(abs(float(raw.min())), abs(float(raw.max())))
-    gain = min(1., 31456 / max(1., peak))
-    magnitude = 0
-    with wave.open(str(dest), "wb") as out:
-        out.setparams((1, 2, RATE, 0, "NONE", "not compressed"))
-        for pos in range(0, len(raw), chunk):
-            pcm = np.rint(raw[pos:pos+chunk] * gain).astype("<i2")
-            magnitude = max(magnitude, int(np.abs(pcm.astype(np.int32)).max()))
-            out.writeframesraw(pcm.tobytes())
-    del raw
-    raw_path.unlink()
-    return dict(harmonic_words=int(eligible.sum()), gain=gain, maximum_signed_magnitude=magnitude)
+    edges = np.r_[0, np.flatnonzero(eligible[1:] != eligible[:-1]) + 1, len(pitch)]
+    eligible_words = int(eligible.sum())
+    chunk = CHUNK_WORDS * WORD
+
+    with ExitStack() as cleanup:
+        scratch = None
+        if eligible_words:
+            handle = raw_path.open("w+b")
+            cleanup.callback(raw_path.unlink, missing_ok=True)
+            scratch = cleanup.enter_context(handle)
+
+        peak = 0.
+        for start, end in zip(edges[:-1], edges[1:]):
+            if eligible[start]:
+                for _, revised in blocks(x, pitch, start, end, first):
+                    revised.tofile(scratch)
+                    peak = max(peak, abs(float(revised.min())), abs(float(revised.max())))
+            else:
+                # The input is memory-mapped. Its untouched samples need no
+                # writable copy or temporary float conversion for the reduction.
+                original = x[start*WORD:end*WORD]
+                peak = max(peak, abs(float(original.min())), abs(float(original.max())))
+        if scratch is not None:
+            if scratch.tell() != eligible_words * WORD * np.dtype(np.float64).itemsize:
+                raise ValueError("Incomplete harmonic speech scratch")
+            scratch.seek(0)
+
+        gain = min(1., 31456 / max(1., peak))
+        magnitude = 0
+        output = Path(dest)
+        # Preserve in-place use, where truncating the output would invalidate
+        # the same mapping from which unchanged samples are still being read.
+        in_place = output.exists() and output.samefile(source)
+        if in_place:
+            with NamedTemporaryFile(dir=output.parent, delete=False) as temp:
+                output = Path(temp.name)
+            cleanup.callback(output.unlink, missing_ok=True)
+        with wave.open(str(output), "wb") as out:
+            out.setparams((1, 2, RATE, len(x), "NONE", "not compressed"))
+            for start, end in zip(edges[:-1], edges[1:]):
+                for lo in range(start*WORD, end*WORD, chunk):
+                    hi = min(lo + chunk, end*WORD)
+                    if eligible[start]:
+                        values = np.fromfile(scratch, dtype=np.float64, count=hi-lo)
+                        if len(values) != hi-lo:
+                            raise ValueError("Short read of harmonic speech scratch")
+                    else:
+                        values = x[lo:hi]
+                    pcm = np.rint(values * gain).astype("<i2")
+                    magnitude = max(magnitude, int(np.abs(pcm.astype(np.int32)).max()))
+                    out.writeframesraw(pcm.tobytes())
+        if in_place:
+            output.replace(dest)
+    return dict(harmonic_words=eligible_words, gain=gain, maximum_signed_magnitude=magnitude)
 
 
 def apply_received(receiver, directory, rows):

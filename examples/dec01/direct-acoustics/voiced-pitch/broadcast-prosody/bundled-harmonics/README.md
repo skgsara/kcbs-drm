@@ -23,6 +23,8 @@ These scores use the independently timed full 6100 kHz AM reference. On the lowe
 
 All eight Seoul studio minutes improved. The paired median gains on previously held Korean readings were **0.0807 eSTOI** for KSS (32/32 improved) and **0.0176** for FLEURS (23/24 improved). None of those readings reached 0.60. These scores measure estimated speech; no complete 33-octet air word was verified on the broadcast input. The harmonic synthesis preserves the timing of missing words and applies one whole-file headroom gain. The baseline, ordered treatment and rotated control were separately hashed before scoring.
 
+On all 79 seconds with independent analogue timing, blind Korean CTC and Vosk returned 57 and 73 multisyllabic tokens from the new signed output. Neither reader matched a same-time word on AM. Both readers still emitted words on phase-scrambled noise. [Blind readback and controls](readback/README.md)
+
 ## Reproduction
 
 Prepare the [native speech and pitch fixtures](../README.md) and the [frozen studio pairs](../envelope-diagnostic/estimator/README.md). From the repository root, run the following in the scientific Python environment. The isolated receiver stages its release files and the original CF32 separately from the comparison fixtures.

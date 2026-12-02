@@ -1,0 +1,279 @@
+{
+  "protocol": "7788dba3707b00d4bb4f6c151857be26948c021c652a864d27fdc33c3621ab0d",
+  "iq": "39d8c862b82af3797531f4df53c374c220f89e6d95e8c1746000c445633959f0",
+  "source": "web888.web-sdr.net_2026-11-15T10_58_00Z_3205.00_iq.wav",
+  "consumed_sample_pairs": 2398720,
+  "sample_rate_hz": 12000,
+  "coverage_seconds": 167.52,
+  "complete_codec_words": 0,
+  "narrow_lines": {
+    "status": "combined",
+    "passes": [
+      {
+        "profile": "wiener",
+        "mlc_iterations": 1,
+        "identity_accepted": true,
+        "directory": "diversity/line-wiener",
+        "services": [
+          {
+            "service_id": "A00002",
+            "short_id": 0,
+            "audio_ca": 0,
+            "language_code": 0,
+            "service": "data",
+            "service_descriptor": 0,
+            "data_ca": 0,
+            "count": 495
+          }
+        ],
+        "service_labels": [
+          "조선중앙제2라지오방송"
+        ],
+        "native_rows": 492,
+        "rows_728_bytes": 492,
+        "crc_valid_packets": 1714
+      },
+      {
+        "profile": "linear-time",
+        "mlc_iterations": 2,
+        "identity_accepted": true,
+        "directory": "diversity/line-linear-time",
+        "services": [
+          {
+            "service_id": "A00002",
+            "short_id": 0,
+            "audio_ca": 0,
+            "language_code": 0,
+            "service": "data",
+            "service_descriptor": 0,
+            "data_ca": 0,
+            "count": 495
+          }
+        ],
+        "service_labels": [
+          "조선중앙제2라지오방송"
+        ],
+        "native_rows": 492,
+        "rows_728_bytes": 492,
+        "crc_valid_packets": 1715
+      }
+    ],
+    "windows": 24,
+    "lines": [
+      {
+        "hz": 3660.0,
+        "median_excess_db": 17.340152820687358,
+        "fraction_excess_12db": 0.9583333333333334
+      },
+      {
+        "hz": 3097.5,
+        "median_excess_db": 16.38927311578675,
+        "fraction_excess_12db": 0.9583333333333334
+      },
+      {
+        "hz": 1597.5,
+        "median_excess_db": 16.36793900446925,
+        "fraction_excess_12db": 0.875
+      },
+      {
+        "hz": 2347.5,
+        "median_excess_db": 16.117087193413365,
+        "fraction_excess_12db": 0.875
+      }
+    ],
+    "source_samples": 2398720,
+    "clipped_components": 0,
+    "filtered_sha256": "4bdb85901dba48ae4357f03e53ce5d116e8ea3d1c60da073d6a8d64bb3bf460a",
+    "removed_power_fractions": {
+      "3660.0": 0.0010431148506054486,
+      "3097.5": 0.0009619032309985497,
+      "1597.5": 0.0011195276131091977,
+      "2347.5": 0.0011540971717398046
+    }
+  },
+  "audio": {
+    "speech": {
+      "profile": "pitch_synchronous_bundled_speech",
+      "sha256": "b50b404a0a87280b1ffc1a42d87d27b57f19a13a20051c681eef0582a20b6cd9",
+      "previous_sha256": "ef0c0fac49e2badae24bf703e4fea1991f9597469919e0a216d2aa7724ed79db",
+      "samples": 6297600,
+      "first_native_word": 2580295440,
+      "ranges": 26,
+      "range_sha256": "f44b0f03fdda3d03645b7588dbb376a11890b25ff3d58a972c5344145a817bb7",
+      "received_words": 8376,
+      "absent_words": 1464,
+      "missing_word_samples": 936960,
+      "nonzero_gap_samples": 0,
+      "peak": 31456,
+      "rails": 0,
+      "whole_file_gain": 0.5319551593797588,
+      "harmonic_words": 1568,
+      "bundled_input_sha256": "0c2bb88e5919771afec8fceeae02129d8ecaa78d450922fbd8a6022020f3245f",
+      "bundled_input_rails": 763
+    },
+    "music": {
+      "profile": "119_source_spectrum_with_locally_anchored_bass_and_10ms_correction",
+      "sha256": "d1dc538a8c9d19102525f18e088dec759f2b5327e20ea756e2b96e2b08591b61",
+      "previous_sha256": "1515e1dacf19cde0226d8cb4bbd1cd1b81a1d7b98f99e7ab2732f9e9657eada9",
+      "samples": 6297600,
+      "first_native_word": 2580295440,
+      "ranges": 26,
+      "range_sha256": "f44b0f03fdda3d03645b7588dbb376a11890b25ff3d58a972c5344145a817bb7",
+      "received_words": 8376,
+      "absent_words": 1464,
+      "missing_word_samples": 936960,
+      "nonzero_gap_samples": 0,
+      "peak": 7578,
+      "rails": 0,
+      "bass_phase_policy": "broadband_anchored_quadrature_120ms",
+      "excerpt": {
+        "name": "3205-music.flac",
+        "first_native_word": 2580297690,
+        "offset_seconds": 45.0,
+        "seconds": 12.0,
+        "words": 600,
+        "samples": 384000,
+        "pcm_sha256": "6e88f5ab49afeba57dc1461b59f8a2d8d8ea730b1cd7d9b9abac53ba48f9049d",
+        "flac_sha256": "87ebb4a1b3aa612b34184ec4fc29eb39a34560840105abba694f3b94bfa02934",
+        "nonzero_samples": 383859
+      }
+    }
+  },
+  "transports": {
+    "transport": {
+      "packets": 1507,
+      "units": 366,
+      "groups": 109,
+      "slots_with_any_direct_bits": 7563,
+      "slots_with_mode": 7556,
+      "direct_bits": 1326088,
+      "wire_witnesses": 1507,
+      "fully_observed_22octet_words": 7524,
+      "sha256": {
+        "packets.npz": "f75c96db92174e70a0ce0c6d9af8bab65725db56f4b5fdd9250e8d1a98ed3e73",
+        "data_units.npz": "15c3aecaae5b8e669968a2351db1bb651fbb0a5824e99d9950aeedd1d155eae6",
+        "groups.npz": "5baed4db860b6bb9e81f3827d74681ddeb8d2f5dc0651ed0b671ec1b563c7ace",
+        "direct-slots.npz": "6d52203d3606a48e80ca2fc2bd61bcd2efaa8aafb6cf7b3ee26e7d9b1c81d9d7"
+      },
+      "relative_witnesses_sha256": "db2c3eb2bb30f42530ba0b1900e246e5e8d12e0dcd8c7fd5ffbe0d974485f6c1",
+      "normalized_text_sha256": "7035682347e66a04796689a34e463e7069368604ea78cb3da1af5339d5bfe7d9",
+      "wire_files": {
+        "radio/rf/msc.bin": {
+          "msc": "20c95c2ca9e58f127f6e7fa88dc38bafa9e06b16272ba2e9a7ed7a088f392b45",
+          "signalling": "d2d66167d5496dc3c942daf5401184dc86d6c30c29ff7107fa0d68ee0abcfd1d"
+        }
+      },
+      "previous": {
+        "provenance": "c6d06069e442999f5f9a5c291b4a63320c7f42b4247de6ae419795b56c160fab",
+        "text_certificate": "aa05cd64363897f135a0afad712c750b63e1eaba1c59879f97ef5b8ef042bfe0",
+        "checked_units": 366,
+        "literal_messages": 0
+      },
+      "fresh": {
+        "provenance": "7a9ceff97dc665c08d64a8fd74b4712a1205011567fe0761e8f4ee36fab1b78d",
+        "text_certificate": "85f4d6993bede0e4043c0f41c15bf0a85c61bd39dbdb029c5852e2c41f35710b",
+        "checked_units": 366,
+        "literal_messages": 0
+      }
+    },
+    "diversity/transport": {
+      "packets": 1677,
+      "units": 413,
+      "groups": 129,
+      "slots_with_any_direct_bits": 8403,
+      "slots_with_mode": 8398,
+      "direct_bits": 1475544,
+      "wire_witnesses": 13597,
+      "fully_observed_22octet_words": 8376,
+      "sha256": {
+        "packets.npz": "8e44275ba3f382dbbe4a2ea358c894918bfcaef33d06992efbf3b6a9ca099213",
+        "data_units.npz": "cbffccde12709ced17df18abd4bb7f4c4e3e97fbd37c6f8250538a6d29b7554d",
+        "groups.npz": "919a6f052f788a2fa12fba9cf5d4f3e8ab1cdc4ead671b630de3b6a248d267e4",
+        "direct-slots.npz": "be3f975d9cf0da7f3c5c5f501e109992fa5ba4d595c6fd786856a3e0b142e29a"
+      },
+      "relative_witnesses_sha256": "42b9669fa95627b4d9e3b29043f630f57cf0ec08410c99a6872dcccaa6a9ef9f",
+      "normalized_text_sha256": "55e8a3762416d94b307c46ad48468f3ae1429ce7925e35ec643ab73cae3776b2",
+      "wire_files": {
+        "radio/diversity/fade-linear-time/rf/msc.bin": {
+          "msc": "98659d5dfb0f2329bc3c84c2adafd3651a14efb47e154f2bb75ad2c7c325b30a",
+          "signalling": "c5d7817733fbd2eab019323b241e695cc429da33a4a40163d216b276030228ae"
+        },
+        "radio/diversity/fade-wiener/rf/msc.bin": {
+          "msc": "adb4c25d098382ff19f831d4ca27db27a9584d0a10dafc5bbb47c764dc36e5ba",
+          "signalling": "55e8184f10c6150943d1228d967eb658ea4f37b389e7abdc127ccc0240a01489"
+        },
+        "radio/diversity/line-linear-time/rf/msc.bin": {
+          "msc": "ba0db12762e8a6f0d046c06f007f7790b1a0b4c1fda30fd4cde32f36ae1d96a9",
+          "signalling": "62385f9b0149ff194e3600b7fe155e79cc1995a602927b3faa1ff341ee70f8fb"
+        },
+        "radio/diversity/line-wiener/rf/msc.bin": {
+          "msc": "9f6cb55a60db3a004182536c177fbb9ade4d0f39114a50d2471a36eeeab3feea",
+          "signalling": "0bbe2de4d24a6c66bf2966fe6384109cdc398f109817e017667d78f3ee053ac2"
+        },
+        "radio/diversity/linear-time/rf/msc.bin": {
+          "msc": "0263e26df08493229d23d5febb8fa51272519a79709e261286572161dc716679",
+          "signalling": "7ee19c0489b725bd32bcf478a60ce9dffb40c21ef8e78352943ed0c44fee8ce1"
+        },
+        "radio/diversity/linear-time-modmetric/rf/msc.bin": {
+          "msc": "e527c6f551f54b5fb2fb78c78eefbf37b1a192993f4797ae1077dea93c6d3fa0",
+          "signalling": "3b640bb8764f9abcb8a01bc61214815a15389436066ddce9f45c087383ccfc27"
+        },
+        "radio/diversity/window-linear-time-000000/rf/msc.bin": {
+          "msc": "402f44330cd513ce51c3640c555aca1f9fbe454e69bb88054f4e7d65870a8eeb",
+          "signalling": "39dfba7588b5acea8c96cb21c378318a18771ffe57a6a86cc77471e10c8bcfd9"
+        },
+        "radio/diversity/window-linear-time-000056/rf/msc.bin": {
+          "msc": "cb47ca5c70e67a40846f87e5b0e39b2670ff486c490b32fda86d796d95ef4d63",
+          "signalling": "91862b7d024b798fb9208fe5d15d9467eb92a530b61e5da9dea26dc4308b3ca1"
+        },
+        "radio/diversity/window-linear-time-000112/rf/msc.bin": {
+          "msc": "770581636769d6049a3458fe32fc6fcd3b61ea907752a7a47cda77240c87528e",
+          "signalling": "981f669773df1644c465433987e8040001c530699559b86f839d1e646bbaca18"
+        },
+        "radio/diversity/window-linear-time-000168/rf/msc.bin": {
+          "msc": "a4d1ef90eae68dedea700f0be28fd707bea7ec9b6e38d5e53038aedb394c0dff",
+          "signalling": "02f6b9741a22245530401530ef32fc7e4edb1f71e00743dea2e649191ef3caad"
+        },
+        "radio/diversity/window-wiener-000000/rf/msc.bin": {
+          "msc": "bdd3299a9fb1c1f5e6ee057b962f465f3cc76fcd697afc323962004b82258dfd",
+          "signalling": "c3290043357428028ebd15bf1b066a8a49f8f71831908eb3fb0a68414e2874d6"
+        },
+        "radio/diversity/window-wiener-000056/rf/msc.bin": {
+          "msc": "99458bdb97046870a1f4f787dface1d4a312d8509024f6a6346505ed8dd97bd0",
+          "signalling": "bee98cd229e94a8b4ca30a1e7c92b26648b83d288eacdd3b5b2cdad9b2233e7e"
+        },
+        "radio/diversity/window-wiener-000112/rf/msc.bin": {
+          "msc": "b34a6d4ae6b9497681ef7922f52527cdc788a8ef01b0d5e5f4d8b492e4709add",
+          "signalling": "862eb7f48ec0e11050c11f0b762e02343ee49410d7a8331f10798cfafe0f5df3"
+        },
+        "radio/diversity/window-wiener-000168/rf/msc.bin": {
+          "msc": "00899d9b488f5a00c4a410e6ec460868fb155f88ebe53eccd8dea545e2e5ed6f",
+          "signalling": "521ee967bdf5ba1dac31aecce66e455aa4a46e658a2265f61cf296c11a5ed621"
+        },
+        "radio/rf/msc.bin": {
+          "msc": "20c95c2ca9e58f127f6e7fa88dc38bafa9e06b16272ba2e9a7ed7a088f392b45",
+          "signalling": "d2d66167d5496dc3c942daf5401184dc86d6c30c29ff7107fa0d68ee0abcfd1d"
+        }
+      },
+      "previous": {
+        "provenance": "eab61c0427742a97f67972737bf35e2d84716c3390dab73dde056ce59f7df1cb",
+        "text_certificate": "1bf4fcb3cf8ab5997f6e6c47fbdd1ff00fb702d49d29a420c577af26ca017e34",
+        "checked_units": 413,
+        "literal_messages": 0
+      },
+      "fresh": {
+        "provenance": "48ddf40dd0393df3cd85993d067ffe6b01cc9e49f6c828618602f013cd504f15",
+        "text_certificate": "1f6915e2f65f7a54ad63f213b4ba474419ad9ce58c5bce29be9a84dedd5266d1",
+        "checked_units": 413,
+        "literal_messages": 0
+      }
+    }
+  },
+  "receiver_report": "cbda6bdad37e7a241961ebd964be5208858136227a51bc1486b51add81912ce9",
+  "delivery_report": "06e6a8781ba31d253eb79727dc56d710aa7eed82277935a637c8c4405dbac2db",
+  "prior_delivery_report": "d772c433cd117c90c5e26e3c27bda5538e2bbcb8f64da323848d9aa955b8f336",
+  "dream": "3f24768b2a3075ad8cd4be6ada18dadaf695f69ffbb90b6fd38a175459471a82",
+  "verifier": "6af2bb79ec09d6b886fb9ce68e7e8678307ace07550eb558d61ee01696a2e667",
+  "runtime_manifest": "650a1a1bd4f406ce695644d0a273703224e2d931efcf54184a5d4ba677eee1a5",
+  "graph_guard": "43fa11f8a69fa8025f58f1bfdc8be57a0f54f0a90ea0f0d50dcff88c7068431a"
+}
