@@ -88,6 +88,8 @@ def metric_report(iq, path, hyp, words):
         scores={}
         for offset,record in contexts.items():
             clip = record[relative*RATE:(relative+8)*RATE]
+            # pystoi adds machine-epsilon dither during row and column normalization.
+            np.random.seed(20261202+relative//8)
             scores[str(offset)] = float(stoi(clip,query.astype(float)/32768,RATE,extended=True))
         wrong = max(sc for key,sc in scores.items() if key!="0")
         coverage = int(np.count_nonzero(supported))
@@ -111,7 +113,7 @@ def main():
     metrics=metric_report(iq,path,hyp,words)
     previous.save(HERE/"results.json",dict(code=previous.digest(Path(__file__)),protocol=PIN,
                   clean_reference_readers=previous.digest(hp),native_iq_seal=IQ_SEAL,source_wav=iq["source"],
-                  pystoi_version=pystoi.__version__,lexical=words,quality=metrics))
+                  pystoi_version=pystoi.__version__,block_dither_seeds=[20261202,20261203],lexical=words,quality=metrics))
 
 
 if __name__=="__main__":
