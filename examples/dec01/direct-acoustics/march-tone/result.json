@@ -1,0 +1,210 @@
+{
+  "source_sha256": "11b057d569cfc2e803d6bf1799c99f12693f56aa36cf7bb47d09a47267633beb",
+  "projection_sha256": "85060f0eec8b3616cac0ac34a48586e03832c3e80caffdf79ba8cbd477ea8acf",
+  "source_sample_pairs": 10921472,
+  "consumed_sample_pairs": 10921472,
+  "service": [
+    "\uc870\uc120\uc911\uc559\uc81c2\ub77c\uc9c0\uc624\ubc29\uc1a1"
+  ],
+  "complete_groups": 701,
+  "verified_words": 0,
+  "sklearn": "1.8.0",
+  "nearest": {
+    "synthetic_tones": 108,
+    "exact_bin": 17,
+    "exact_bin_mode_only": 16,
+    "predictions_at_1000": [
+      "1250",
+      "1375",
+      "1250",
+      "1375"
+    ],
+    "on_speech": {
+      "librivox-ko-hyun-01": {
+        "noise": 75
+      },
+      "librivox-en-spc160-duringmusic": {
+        "noise": 22
+      },
+      "librivox-en-spc160-withaflower": {
+        "noise": 24
+      },
+      "librivox-en-spc160-anticipation": {
+        "noise": 24
+      }
+    },
+    "on_air": {
+      "20-80s": {
+        "observed_frames": 2984,
+        "frequencies": {
+          "1250": 29,
+          "noise": 1
+        },
+        "mode_only": {
+          "250": 30
+        }
+      },
+      "100-220s": {
+        "observed_frames": 6000,
+        "frequencies": {
+          "noise": 60
+        },
+        "mode_only": {
+          "1125": 60
+        }
+      }
+    },
+    "gates": {
+      "synthetic_bin": false,
+      "synthetic_1000": false,
+      "speech_false_detections": true,
+      "tone_interval": false,
+      "quiet_interval": true
+    }
+  },
+  "levels": {
+    "synthetic_tones": 216,
+    "exact_bin": 163,
+    "exact_bin_mode_only": 33,
+    "predictions_at_1000": [
+      "1000",
+      "1000",
+      "1000",
+      "1000",
+      "1000",
+      "1000",
+      "375",
+      "1000"
+    ],
+    "on_speech": {
+      "librivox-ko-hyun-01": {
+        "noise": 75
+      },
+      "librivox-en-spc160-duringmusic": {
+        "500": 1,
+        "noise": 21
+      },
+      "librivox-en-spc160-withaflower": {
+        "noise": 24
+      },
+      "librivox-en-spc160-anticipation": {
+        "noise": 24
+      }
+    },
+    "on_air": {
+      "20-80s": {
+        "observed_frames": 2984,
+        "frequencies": {
+          "1000": 30
+        },
+        "mode_only": {
+          "625": 30
+        }
+      },
+      "100-220s": {
+        "observed_frames": 6000,
+        "frequencies": {
+          "noise": 60
+        },
+        "mode_only": {
+          "1125": 60
+        }
+      }
+    },
+    "gates": {
+      "synthetic_bin": false,
+      "synthetic_1000": false,
+      "speech_false_detections": true,
+      "tone_interval": true,
+      "quiet_interval": true
+    }
+  },
+  "majority": {
+    "grid": {
+      "trials": 648,
+      "calls": 180,
+      "correct": 172,
+      "target_trials": 24,
+      "actual_hz_for_1000_calls": {
+        "1000": 4,
+        "1003": 3,
+        "997": 2
+      },
+      "correct_1000": 9,
+      "false_1000": 0
+    },
+    "off_grid": {
+      "trials": 648,
+      "calls": 64,
+      "correct": 25,
+      "target_trials": 24,
+      "actual_hz_for_1000_calls": {
+        "1082": 1,
+        "1085": 2,
+        "1088": 4
+      },
+      "correct_1000": 0,
+      "false_1000": 7
+    },
+    "natural": {
+      "librivox-ko-hyun-01": {
+        "windows": 75,
+        "frequency_calls": {},
+        "stream_sha256": "b4c2bfb0b5d55bc439e1ca05ad2cdb24079229e290916e1cce4704b534f1cbf3"
+      },
+      "librivox-en-spc160-duringmusic": {
+        "windows": 22,
+        "frequency_calls": {},
+        "stream_sha256": "e32be02b138700c038a2fdaec058795e62cf7492d76fee8204c0d38a9252dbf7"
+      },
+      "librivox-en-spc160-withaflower": {
+        "windows": 24,
+        "frequency_calls": {},
+        "stream_sha256": "54767e310b47bca2f62c6f9f252aac581d275439424eea245134206db18608ff"
+      },
+      "librivox-en-spc160-anticipation": {
+        "windows": 24,
+        "frequency_calls": {},
+        "stream_sha256": "7e04d59a58dff251f128891501d12105133e170f22c5e09357415fc4cc16769b"
+      },
+      "librosa-brahms": {
+        "windows": 22,
+        "frequency_calls": {},
+        "stream_sha256": "2d07174e4e1d31c8c4b2db7a03207386ce11e37a72821caffc6b9770e0e95503"
+      },
+      "librosa-fishin": {
+        "windows": 45,
+        "frequency_calls": {},
+        "stream_sha256": "2e939343505d5c68d39c0081b2985d9915c3dc70b0123c349f4c40cb5c2d8103"
+      },
+      "librosa-vibeace": {
+        "windows": 30,
+        "frequency_calls": {},
+        "stream_sha256": "4e067f24567a358e0192d0dfb06c08d76533776802443a04e1a3da580ffb5393"
+      }
+    },
+    "on_air": {
+      "20-80s": {
+        "1000": 30
+      },
+      "100-220s": {
+        "no_call": 60
+      }
+    },
+    "gates": {
+      "selective_accuracy": true,
+      "coverage": true,
+      "target_sensitivity": true,
+      "grid_specificity": true,
+      "offgrid_specificity": false,
+      "natural_specificity": true,
+      "broadcast_tone": true,
+      "broadcast_quiet": true
+    }
+  },
+  "full_receipts": {
+    "nearest": "f762263f4aaecd969509b11907deba71c5e3e4c941feb7e7dc084f4e40ac4c8d",
+    "levels": "ca39cc29d9aca5a899904afb029a3d3f5a18d954c83604735246f769de16bb9c",
+    "majority": "bec1e315f2f066b076b5c9aa9ec7c3d3132d1f5c646e4850147dbfde4974c7f2"
+  }
+}
