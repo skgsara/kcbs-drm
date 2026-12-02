@@ -127,6 +127,12 @@ def describe_temporary_inputs(radio_dir, stage, native, iq):
         if source.name == "pilot-centered.wav" and "centered_iq_sha256" in recovery:
             derived.update(transform="DRM pilot carrier centering", sha256=recovery["centered_iq_sha256"],
                            subtracted_carrier_offset_hz=recovery["subtracted_carrier_offset_hz"])
+        elif source.name == "line-filtered.wav" and recovery.get("narrow_lines", {}).get("filtered_sha256"):
+            narrow = recovery["narrow_lines"]
+            derived.update(transform="DRM pilot centering and narrow-line subtraction", sha256=narrow["filtered_sha256"],
+                           centered_iq_sha256=recovery["centered_iq_sha256"],
+                           subtracted_carrier_offset_hz=recovery["subtracted_carrier_offset_hz"],
+                           subtracted_line_frequencies_hz=[line["hz"] for line in narrow["lines"]])
         elif source.name == "channel.wav" and source_channel.is_file():
             derived["transform"] = "centered IQ channel"
         else:
@@ -159,7 +165,7 @@ def listen(args):
             value = getattr(args, name)
             if value is not None:
                 command.extend(["--" + name.replace("_", "-"), str(value)])
-        for flag in ("diversity", "reacquire", "recover_fades"):
+        for flag in ("diversity", "reacquire", "recover_fades", "recover_narrow_lines"):
             if getattr(args, flag, False):
                 command.append("--" + flag.replace("_", "-"))
         with (stage / "reception.log").open("w") as log:
@@ -237,6 +243,8 @@ def main():
     parser.add_argument("--diversity", action="store_true", help="combine three reception profiles on this IQ")
     parser.add_argument("--recover-fades", action="store_true",
                         help="include reacquisition and extra native passes with DRM pilot frequency correction")
+    parser.add_argument("--recover-narrow-lines", action="store_true",
+                        help="include fade recovery and extra reception from selective narrow-line subtraction")
     parser.add_argument("--reacquire", action="store_true", help="also try additional acquisition starts on this IQ")
     args = parser.parse_args()
     if args.released_speech and args.contextual_speech:

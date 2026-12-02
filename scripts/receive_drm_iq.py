@@ -229,35 +229,52 @@ def reacquire_windows(iq, out, dream, frames, rate):
     return windows
 
 
-def fade_passes(iq, out, dream):
-    """Run at most two full passes after a qualified common pilot correction."""
-    from hashlib import sha256
+def corrected_passes(iq, out, dream, prefix):
+    """Only accept rows from independently identified KCBS data services."""
+    reports, dumps = [], {}
+    for profile, iterations in (("wiener", 1), ("linear-time", 2)):
+        dest = out / "diversity" / (prefix + profile)
+        dest.mkdir()
+        _, counts = native_pass(iq, dest, dream, profile, iterations)
+        accepted = kcbs_identity(counts["services"])
+        reports.append(dict(profile=profile, mlc_iterations=iterations, identity_accepted=accepted,
+                            directory=str(dest.relative_to(out)), **counts))
+        if accepted and counts["native_rows"]:
+            dumps[dest / "rf/msc.bin"] = counts["services"]
+    return reports, dumps
+
+
+def fade_passes(iq, out, dream, *, recover_narrow_lines=False):
+    """Demodulate pilot-centered IQ, optionally testing separately qualified narrow lines."""
+    from hashlib import file_digest
     from track_drm_pilots import pilot_offsets, derotate
 
     offset_hz, tracking = pilot_offsets(iq)
     report = dict(status="insufficient_pilots", tracking=tracking, passes=[])
-    additional = {}
+    if recover_narrow_lines:
+        narrow = dict(status="insufficient_pilots", passes=[])
+        report["narrow_lines"] = narrow
     if offset_hz is None:
-        return report, additional
+        return report, {}
     with TemporaryDirectory(dir=out) as scratch:
         corrected = Path(scratch) / "pilot-centered.wav"
         report["subtracted_carrier_offset_hz"] = offset_hz
         report["clipped_components"] = derotate(iq, corrected, offset_hz)
-        hashed = sha256()
         with corrected.open("rb") as stream:
-            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-                hashed.update(chunk)
-        report["centered_iq_sha256"] = hashed.hexdigest()
-        for profile, iterations in (("wiener", 1), ("linear-time", 2)):
-            dest = out / "diversity" / ("fade-" + profile)
-            dest.mkdir()
-            _, counts = native_pass(corrected, dest, dream, profile, iterations)
-            accepted = kcbs_identity(counts["services"])
-            report["passes"].append(dict(profile=profile, mlc_iterations=iterations, identity_accepted=accepted,
-                                         directory=str(dest.relative_to(out)), **counts))
-            if accepted and counts["native_rows"]:
-                additional[dest / "rf/msc.bin"] = counts["services"]
-    report["status"] = "qualified_passes" if additional else "no_matching_msc"
+            report["centered_iq_sha256"] = file_digest(stream, "sha256").hexdigest()
+        report["passes"], additional = corrected_passes(corrected, out, dream, "fade-")
+        report["status"] = "qualified_passes" if additional else "no_matching_msc"
+        if recover_narrow_lines and tracking["sample_rate"] < 9000:
+            narrow.update(status="insufficient_channel_bandwidth", windows=0, lines=[])
+        elif recover_narrow_lines:
+            from drm_narrow_lines import survey, subtract
+            narrow.update(survey(corrected, Path(scratch)), status="no_qualifying_lines")
+            if narrow["lines"]:
+                filtered = Path(scratch) / "line-filtered.wav"
+                narrow.update(subtract(corrected, filtered, narrow["lines"]))
+                narrow["passes"], accepted = corrected_passes(filtered, out, dream, "line-")
+                narrow["status"] = "qualified_passes" if accepted else "no_matching_msc"
+                additional.update(accepted)
     return report, additional
 
 
@@ -280,7 +297,7 @@ def assemble_fade_union(directory, baseline, additional, recovery):
 
 
 def combine_profiles(iq, out, dream, primary, initial_stat, additional_profiles=(), reacquire_extent=None,
-                     recover_fades=False):
+                     recover_fades=False, recover_narrow_lines=False):
     result = dict(status="skipped", passes=[])
     if not kcbs_identity(primary["services"]):
         result["reason"] = "primary pass lacks an unambiguous A00002 data service"
@@ -302,8 +319,14 @@ def combine_profiles(iq, out, dream, primary, initial_stat, additional_profiles=
         dumps.update({out / p["directory"] / "rf/msc.bin": p["services"] for p in windows
                       if p["identity_accepted"] and p["native_rows"]})
     extra = {}
-    if identified and recover_fades:
-        result["fade_recovery"], extra = fade_passes(iq, out, dream)
+    narrow = {}
+    if identified and (recover_fades or recover_narrow_lines):
+        recovery, extra = fade_passes(iq, out, dream, recover_narrow_lines=recover_narrow_lines)
+        result["fade_recovery"] = recovery
+        for entry in recovery.get("narrow_lines", {}).get("passes", []):
+            wire = out / entry["directory"] / "rf/msc.bin"
+            if wire in extra:
+                narrow[wire] = extra.pop(wire)
     final_stat = iq.stat()
     if any(getattr(initial_stat, key) != getattr(final_stat, key)
            for key in ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns")):
@@ -311,7 +334,13 @@ def combine_profiles(iq, out, dream, primary, initial_stat, additional_profiles=
     if not identified:
         result["reason"] = "at least one pass did not independently identify the A00002 data service"
         return result
-    if recover_fades:
+    if narrow:
+        # Establish which ordinary fade evidence is safe before trying the filtered
+        # traces. A contradictory filtered packet cannot discard an accepted fade.
+        with TemporaryDirectory(dir=directory) as scratch:
+            _, dumps = assemble_fade_union(Path(scratch), dumps, extra, result["fade_recovery"])
+        receipt, dumps = assemble_fade_union(directory, dumps, narrow, result["fade_recovery"]["narrow_lines"])
+    elif recover_fades or recover_narrow_lines:
         receipt, dumps = assemble_fade_union(directory, dumps, extra, result["fade_recovery"])
     else:
         receipt = assemble(list(dumps), directory)
@@ -324,7 +353,9 @@ def combine_profiles(iq, out, dream, primary, initial_stat, additional_profiles=
 
 def receive(source, out, dream, decoder, *, diversity=False, sample_rate=None, offset_hz=0.0,
             additional_profiles=(), reacquire=False, estimate_speech=False, glottal_onsets=False, waveform_speech=False,
-            estimate_music=False, refine_music=False, music_repeat_rate=False, recover_fades=False):
+            estimate_music=False, refine_music=False, music_repeat_rate=False, recover_fades=False,
+            recover_narrow_lines=False):
+    recover_fades = recover_fades or recover_narrow_lines
     source = source.resolve(strict=True)
     out = out.resolve()
     dream = offline_dream(dream)
@@ -379,7 +410,8 @@ def receive(source, out, dream, decoder, *, diversity=False, sample_rate=None, o
             if diversity or reacquire or recover_fades:
                 extent = (pairs, rate) if reacquire or recover_fades else None
                 report["diversity"] = combine_profiles(iq, out, dream, counts, initial_stat, additional_profiles,
-                                                       extent, recover_fades=recover_fades)
+                                                       extent, recover_fades=recover_fades,
+                                                       recover_narrow_lines=recover_narrow_lines)
         final_stat = source.stat()
         if any(getattr(source_stat, key) != getattr(final_stat, key)
                for key in ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns")):
@@ -486,6 +518,8 @@ def main():
                              "to the three whole-file diversity passes")
     parser.add_argument("--recover-fades", action="store_true",
                         help="include reacquisition and two additional finite passes when DRM pilots support frequency correction")
+    parser.add_argument("--recover-narrow-lines", action="store_true",
+                        help="include fade recovery and try subtracting persistent off-grid lines before two extra passes")
     parser.add_argument("--estimate-speech", action="store_true",
                         help="also render a speech-trained waveform estimate from received KCBS fields")
     parser.add_argument("--glottal-onsets", action="store_true",
@@ -504,7 +538,8 @@ def main():
                          sample_rate=args.sample_rate, offset_hz=args.offset_hz, reacquire=args.reacquire,
                          estimate_speech=args.estimate_speech, glottal_onsets=args.glottal_onsets,
                          waveform_speech=args.waveform_speech, estimate_music=args.estimate_music,
-                         refine_music=args.refine_music, music_repeat_rate=args.music_repeat_rate, recover_fades=args.recover_fades)
+                         refine_music=args.refine_music, music_repeat_rate=args.music_repeat_rate, recover_fades=args.recover_fades,
+                         recover_narrow_lines=args.recover_narrow_lines)
     except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
         parser.exit(1, f"{parser.prog}: {error}\n")
     print(json.dumps(report, ensure_ascii=False, indent=2))

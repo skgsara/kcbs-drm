@@ -1,5 +1,7 @@
 # Listen to one KCBS IQ recording
 
+The optional `--recover-narrow-lines` mode includes pilot-centered fade recovery and adds two native demodulations when the IQ contains persistent off-grid carriers. On the supplied 3205 kHz and 6140 kHz WAVs it recovered **167.52 and 190.24 seconds** of supported estimates. [Exact results, isolated run and new audio](../fade-recovery/narrow-lines/listener/README.md)
+
 Run one command to produce two time-aligned listening files. Use `speech-001.wav` for the pitch-synchronous Korean speech estimate and `music-001.wav` for the bass-enhanced music estimate with its 10 ms spectral correction. Both use the same received KCBS words. Choose the track to suit the passage. The receiver also retains its service report, directly observed data, Korean text when available and any verified clear-service audio.
 
 ## Setup

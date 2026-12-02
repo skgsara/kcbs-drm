@@ -1,0 +1,48 @@
+{
+  "receiver_files": 115,
+  "dream_sha256": "3f24768b2a3075ad8cd4be6ada18dadaf695f69ffbb90b6fd38a175459471a82",
+  "staged_dream_libraries_sha256": {
+    "libspeexdsp.so.1": "1807fc27993c37d92c7e802baf1829f812f80ed4a4ef635411958012cdfffd56",
+    "libfftw3.so.3": "cd2c5964adadc66703a8c88cd308bf4bf75fc674e6490559482fdbfa182dc6cb",
+    "libpcap.so.0.8": "221fe09f13b357ef354caf2209c886f1c1f8161c5b26ff8ab73afa47dd922f28",
+    "libfdk-aac.so.2": "55442f713dddef67ee27c8e3c3f6f76f5e8fd34d6cb4c1c72770a4e41fb32458",
+    "libsndfile.so.1": "643e4862f5847d6e5ecb442222d93735a6d4190283df26d4b63d104141a9a056"
+  },
+  "runtime_manifest_sha256": "08600832e0c62ebdd539a6f8b113a65061218e66a446197edb2f3f9a077a657b",
+  "code": "bf7ed0f31ecf7d0e9e25c60d4642b0561264787c4379d699dac1987325a1f21e",
+  "input": "3a557ddb03d27afe1981d437012ee74ac3e04b1d548b532766aaa5f0879b0ed8",
+  "only_signals": [
+    "input.wav"
+  ],
+  "fixed_graph": "b77283eca0d6c0239bcc66bc121b75fb19c7717ed16cc636fbcca18935ee3a63",
+  "output_sha256": {
+    "music": "dc78b9e256934896de05d09722714d649be9db9a0bd04b44164756a5625d54ae",
+    "speech": "49f25febde214f91f66be86c00c816ed2227f9043693d69b3f5bfcf7469255e0"
+  },
+  "projection": "afa418a5803f65604ae899712bf846a2184f30a00fe49bc81915fa686716e327",
+  "samples": 1534464,
+  "words": 4478,
+  "complete_units": 208,
+  "complete_groups": 54,
+  "verified_evs_words": 0,
+  "filtered_iq": "05f802ecc53917d2670f6c456e2e745f65c305b1940ade2cab513e6877f6e6a6",
+  "excluded_original_checkout": true,
+  "entrypoints": [
+    "listen_kcbs_iq.py",
+    "receive_drm_iq.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "estimate_kcbs_speech.py"
+  ]
+}

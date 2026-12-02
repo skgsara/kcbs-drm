@@ -54,6 +54,22 @@ class FadeRecoveryTests(unittest.TestCase):
             sf.write(path,np.zeros((24000,2)),12000)
             self.assertIsNone(pilot_offsets(path)[0])
 
+    def test_line_option_keeps_pilot_evidence_when_the_channel_is_too_narrow(self):
+        with TemporaryDirectory() as temp:
+            out = Path(temp)
+            def corrected(source, dest, hz):
+                dest.write_bytes(b"centered")
+                return 0
+            witness = {out/"pilot-msc.bin": []}
+            with patch("track_drm_pilots.pilot_offsets", return_value=(1., {"sample_rate":8000})), \
+                 patch("track_drm_pilots.derotate", side_effect=corrected), \
+                 patch("receive_drm_iq.corrected_passes", return_value=([],witness)), \
+                 patch("drm_narrow_lines.survey") as search:
+                result, accepted = fade_passes(None,out,None,recover_narrow_lines=True)
+            self.assertEqual(result["narrow_lines"]["status"], "insufficient_channel_bandwidth")
+            self.assertEqual(accepted, witness)
+            search.assert_not_called()
+
     def test_foreign_fade_pass_never_contributes(self):
         with TemporaryDirectory() as temp:
             root=Path(temp)
