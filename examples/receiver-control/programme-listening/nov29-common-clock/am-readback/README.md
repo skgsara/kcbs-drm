@@ -1,0 +1,5 @@
+# Korean speech recognition at the two AM monitoring sites
+
+Two sidebands from the November 28 reference recording produced **31 distinct high-confidence multisyllabic matches** at the common time. The largest of eighteen displaced comparisons produced one. On November 29, Edogawa and the second receiver yielded 45 and six eligible word hypotheses from their upper sidebands. Zero coincided at the recorded time or any displaced time. The speech test therefore supplied no independent cross-site reference for the November 29 digital estimates. [Input hashes, thresholds and counts](results.json) · [Protocol](protocol.md)
+
+The open-vocabulary Korean Vosk recognizer ran separately on all four analogue signals. The November 29 comparison used the physical sample-zero difference of −55.083 ms. The test excluded the first and last ten seconds and required matching spellings within 0.5 s. Two sidebands of the same earlier reception provide a positive control for the comparison. Digital audio was excluded from this measurement. [Scorer](measure.py) · [November 29 digital reception](../README.md)
