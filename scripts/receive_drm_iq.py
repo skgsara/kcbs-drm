@@ -19,6 +19,7 @@ from estimated_voiced_pitch import export_estimated_voiced_pitch
 from evs_direct_gain_bounds import export_gain_bounds
 from evs_direct_gsc_envelope import export_gsc_envelope
 from evs_direct_gsc_inactive import export_gsc_inactive_pulses
+from evs_direct_gsc_inactive_band6 import export_gsc_inactive_band6
 from evs_gsc_spectral_innovation import export_gsc_spectral_innovation
 from evs_direct_hq_switch import export_hq_switch_tracks
 from evs_direct_lsf_residual import export_lsf_residual
@@ -166,6 +167,9 @@ def add_broadcast_outputs(report, out, transport_dir, services_by_dump):
         inactive_path = transport_dir / "direct-gsc-inactive-pulses.npz"
         inactive = export_gsc_inactive_pulses(projection, inactive_path)
         report["direct_gsc_inactive_pulses"] = dict(file=str(inactive_path.relative_to(out)), **inactive)
+        band6_path = transport_dir / "direct-gsc-inactive-band6.npz"
+        band6 = export_gsc_inactive_band6(projection, band6_path)
+        report["direct_gsc_inactive_band6"] = dict(file=str(band6_path.relative_to(out)), **band6)
         spectral_path = transport_dir / "direct-gsc-spectral-innovation.npz"
         spectral = export_gsc_spectral_innovation(projection, spectral_path)
         report["direct_gsc_spectral_innovation"] = dict(file=str(spectral_path.relative_to(out)), **spectral)

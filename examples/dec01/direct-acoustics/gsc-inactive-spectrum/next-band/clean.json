@@ -1,0 +1,50 @@
+{
+  "receiver_files": 68,
+  "dream_sha256": "3f24768b2a3075ad8cd4be6ada18dadaf695f69ffbb90b6fd38a175459471a82",
+  "staged_dream_libraries_sha256": {
+    "libspeexdsp.so.1": "1807fc27993c37d92c7e802baf1829f812f80ed4a4ef635411958012cdfffd56",
+    "libfftw3.so.3": "cd2c5964adadc66703a8c88cd308bf4bf75fc674e6490559482fdbfa182dc6cb",
+    "libpcap.so.0.8": "221fe09f13b357ef354caf2209c886f1c1f8161c5b26ff8ab73afa47dd922f28",
+    "libfdk-aac.so.2": "55442f713dddef67ee27c8e3c3f6f76f5e8fd34d6cb4c1c72770a4e41fb32458",
+    "libsndfile.so.1": "643e4862f5847d6e5ecb442222d93735a6d4190283df26d4b63d104141a9a056"
+  },
+  "runtime_manifest_sha256": "21b9d00686ea5b86ce4361c160d734264c59ce61832dd3a365669432229018c3",
+  "iso_source": "0972ce82793b2559d6c21299f555b4db0776f7b8e349da3e6dabf1426537a7a0",
+  "sole_signals": [
+    "input.cf32"
+  ],
+  "signals_at_runtime": 1,
+  "complex_pairs": 3600000,
+  "archive": "d2cd436dba7c30abfbb395dd27caebebf6a37b37f3ac472d80cca2f1b4300a8e",
+  "projection_sha256": "a137bf937225c6ccb82d09fa8f7afd2426a6f0cb779ac54a14726b861e30e22e",
+  "signed_pulses": 3326,
+  "difference_intervals": 3326,
+  "complete_mixed_core_intervals": 615,
+  "checkout_read_guard": true,
+  "command": [
+    "scripts/receive_drm_iq.py",
+    "input.cf32",
+    "rx",
+    "--sample-rate",
+    "12000",
+    "--dream",
+    "build/dream-src/dream"
+  ],
+  "verifier": "607ba1afc472cbc3fbbac667735bcf5877d9a007eaa3c329a8937c3defd98a24",
+  "prior_signed_pulse_archive": "d2cd436dba7c30abfbb395dd27caebebf6a37b37f3ac472d80cca2f1b4300a8e",
+  "band6_archive": "30717fb72dd025fd8ea81f0df866fdc28913ca08d0b1e32901f1f835c31953a9",
+  "research_field_archive": "d3d0f43090c01abdfc84a4a31265b17513dc291586f679209c4b2bd8ab500321",
+  "other_native_archives_and_csvs": 22,
+  "confirmed_complete_audio_words": 0,
+  "source_fields": {
+    "file": "transport/direct-gsc-inactive-band6.npz",
+    "format": "kcbs-direct-gsc-inactive-band6-v1",
+    "layout_slots": 3326,
+    "three_pulse_slots": 578,
+    "slots_with_excluded_bins": 2393,
+    "total_excluded_bins": 10327,
+    "slots_with_nonuniform_profile": 3326,
+    "quantity": "Pre-gain, pre-noise 16-bin PVQ shape in physical group six. False possible values certify zero pulses. first_bounds is the inclusive range of the first occupied bin. occupied_interval is the shortest half-open local bin interval touched by every admissible shape, with ties resolved at the lowest frequency. profile estimates squared unit-shape energy by weighting each compatible rank equally."
+  },
+  "band6_check_sha256": "7ae85c1bc1624a63ea62a1950e3c7b75fba8a24d25d461585c3e33c2513e749a"
+}
