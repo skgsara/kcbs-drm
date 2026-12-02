@@ -1,0 +1,31 @@
+{
+  "raw_cf32_sha256": "0972ce82793b2559d6c21299f555b4db0776f7b8e349da3e6dabf1426537a7a0",
+  "earlier_float_wav_sha256": "31cbb43ae9d6e196d32fb1a2ead8f5a82d8fbec1e0480540eba31b1133ffd6ff",
+  "complex_sample_pairs_checked": 3600000,
+  "source_sample_rate_hz": 12000,
+  "channels": [
+    "I",
+    "Q"
+  ],
+  "encoding": "little-endian IEEE float32",
+  "service_id": "A00002",
+  "native_rows": 744,
+  "crc_valid_units": 742,
+  "complete_groups": 247,
+  "direct_words": 14840,
+  "verified_audio_words": 0,
+  "estimated_speech_samples": 9497600,
+  "matched_sha256": {
+    "rf/signalling.bits": "c9492d88c2dbeb7f7c2b6ab9d36038645e044534207ad4a9d3ca2f43c2408fa1",
+    "rf/msc.bin": "52553b8c36ba1471219d417da39d0eb7d360c534216f1d6e105c39d6eba98a93",
+    "transport/packets.npz": "47f2ac51621cc748c937b872732273ae832606e1e524057fd0a9de5572d3c28b",
+    "transport/data_units.npz": "758b8180907806d47bdac165a59c11ab52be455c57178bd2db91042646370a6e",
+    "transport/groups.npz": "13e415828cccf7312e4ffc61c18e5e761ba096b1a88291be86af3044916f8fc8",
+    "transport/direct-slots.npz": "a137bf937225c6ccb82d09fa8f7afd2426a6f0cb779ac54a14726b861e30e22e",
+    "estimated-speech/estimate-001.wav": "b9ea54c7423a390d7a803ee7e3aeac2f595c9630ad0aa7b7b78dc6682efb00d4"
+  },
+  "implementation_sha256": {
+    "receive_drm_iq.py": "08e5a7d9203383fd217010a23d360c53c24a43e5f3e602c3f541b75f446ebb0b",
+    "extract_iq_channel.py": "327ebadf2f38c3460f160ba67dbe6a7e8ad2fea6eb75e60e1f6bc09a191d2c2d"
+  }
+}

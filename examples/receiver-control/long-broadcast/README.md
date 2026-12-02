@@ -26,6 +26,8 @@ A third single-file receiver processed the original 180-second IQ FLAC from Edog
 
 With one second of uninterrupted joint coverage on either side, the independently rendered music estimates were **identical on all 2,487,680 signed PCM samples** (77.74 s). Corresponding speech estimates correlated at **0.8563** and differed in at least one PCM sample in every word. Shifting one receiver by five seconds brought the correlations to 0.0022 and 0.0013. This establishes cross-frequency repeatability of the estimates. Programme intelligibility requires a separate acoustic or listening comparison.
 
+The same independent Edogawa IQ also produced both the calibrated speech estimate and the seven-donor music estimate in a single command. It supplied 6,438 usable words (128.76 seconds) across 92 complete groups and 312 complete data units; 48.04 seconds of reception gaps inside the output were digital silence. The repeated reception reproduced the entire packet, unit, group and direct-field archives and the standard speech waveform byte for byte. The separate adjacent-frequency survey found no qualified AM reference within either recording’s RF bandwidth. [Combined-command receipt](bundled-example.json) · [Adjacent AM survey](adjacent/README.md)
+
 ## Reproduction
 
 Download the two original PCM16 stereo WAVs from the public November 28 sample release. Place them as `3205.wav` in the two directories below. The independent Edogawa IQ FLAC is available in the repository. Supply the project's finite-input Dream binary if it is outside the receiver's normal discovery path. Run each command with a fresh output directory. The audit verifies each input against its published digest. [Public source recordings](https://github.com/skgsara/kcbs-drm/releases/tag/samples-2026-11-28)
@@ -44,6 +46,9 @@ python -B scripts/receive_drm_iq.py examples/nov27/validation/swb-gsc/7l4iou-614
 study=examples/receiver-control/long-broadcast
 python -B "$study/verify.py" --out "$base/long-broadcast/receptions.json"
 python -B "$study/peer.py" "$base/long-broadcast/peer.json"
+python -B scripts/receive_drm_iq.py examples/nov27/validation/swb-gsc/7l4iou-6140-20261128T0002Z-iq48.flac "$base/edogawa-6140/refined" --reacquire --waveform-speech --refine-music
+python -B "$study/bundled_example.py" "$base/long-broadcast/bundled-example.json"
+cmp "$base/long-broadcast/bundled-example.json" "$study/bundled-example.json"
 cmp "$base/long-broadcast/receptions.json" "$study/receptions.json"
 cmp "$base/long-broadcast/peer.json" "$study/peer.json"
 ```

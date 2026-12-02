@@ -1,4 +1,4 @@
-"""Extract a centered 12 kHz complex baseband channel from a stereo I,Q WAV."""
+"""Prepare a stereo I,Q channel from a WAV container or declared raw CF32."""
 
 import argparse
 from datetime import datetime, timezone
@@ -31,7 +31,14 @@ def channel_filter(rate, up, down):
     return up * kernel, delay
 
 
-def extract(source, output, offset_hz, *, source_start_utc=None):
+def cf32_frames(source):
+    size = source.stat().st_size
+    if not size or size % 8:
+        raise ValueError("CF32 must contain complete little-endian float32 I,Q pairs (8 bytes each)")
+    return size // 8
+
+
+def extract(source, output, offset_hz, *, source_start_utc=None, cf32_rate=None):
     source, output = Path(source), Path(output)
     if os.path.lexists(output):
         raise FileExistsError(f'output already exists: {output}')
@@ -42,18 +49,29 @@ def extract(source, output, offset_hz, *, source_start_utc=None):
         if start.utcoffset() != timezone.utc.utcoffset(None):
             raise ValueError('source start time must include an explicit UTC offset of zero')
     before = source.stat()
-    with sf.SoundFile(source) as src:
-        if src.format not in ('WAV', 'WAVEX', 'RF64') or src.channels != 2:
+    raw = {}
+    if cf32_rate is not None:
+        if type(cf32_rate) is not int or cf32_rate <= 0:
+            raise ValueError("CF32 requires a positive integer sample rate in complex pairs per second")
+        cf32_frames(source)
+        raw = dict(format='RAW', subtype='FLOAT', endian='LITTLE', channels=2, samplerate=cf32_rate)
+    with sf.SoundFile(source, **raw) as src:
+        if (not raw and src.format not in ('WAV', 'WAVEX', 'RF64')) or src.channels != 2:
             raise ValueError('expected a stereo WAV with I on the left and Q on the right')
         if src.subtype not in ('PCM_U8', 'PCM_16', 'PCM_24', 'PCM_32', 'FLOAT', 'DOUBLE'):
             raise ValueError(f'expected uncompressed PCM or floating-point IQ, found {src.subtype}')
         rate, total = src.samplerate, len(src)
-        if not total or abs(offset_hz) + STOPBAND_HZ > rate / 2:
-            raise ValueError('input must be nonempty and the entire ±5950 Hz channel filter must fit in its Nyquist band')
+        # Preserve the directly supported input clocks, including the exact
+        # floating-point payload of a centered 12 kHz raw capture and its window edges.
+        native = bool(raw) and (abs(rate - OUTPUT_RATE) <= 3 or rate == 48000)
+        target = rate if native else OUTPUT_RATE
+        half_band = 5000 if native else STOPBAND_HZ
+        if not total or abs(offset_hz) + half_band > rate / 2:
+            raise ValueError(f'input must be nonempty and the entire ±{half_band} Hz channel must fit in its Nyquist band')
 
-        divisor = gcd(rate, OUTPUT_RATE)
-        up, down = OUTPUT_RATE // divisor, rate // divisor
-        kernel, delay = channel_filter(rate, up, down)
+        divisor = gcd(rate, target)
+        up, down = target // divisor, rate // divisor
+        kernel, delay = (None, 0) if native else channel_filter(rate, up, down)
         block = max(1, BLOCK_FRAMES // down) * down
         # Every read starts on the same rational time grid. Include the full FIR
         # support on both ends; only the physical file edges use zero extension.
@@ -67,7 +85,7 @@ def extract(source, output, offset_hz, *, source_start_utc=None):
         with tempfile.TemporaryDirectory(dir=output.parent) as directory:
             staged = Path(directory) / 'channel.wav'
             with sf.SoundFile(staged, mode='w', format=wav_format, subtype='FLOAT',
-                              channels=2, samplerate=OUTPUT_RATE) as dst:
+                              channels=2, samplerate=target) as dst:
                 for first in range(0, total, block):
                     end = min(total, first + block)
                     left, right = max(0, first - guard), min(total, end + guard)
@@ -75,17 +93,22 @@ def extract(source, output, offset_hz, *, source_start_utc=None):
                     data = src.read(right - left, dtype='float64', always_2d=True)
                     if len(data) != right - left or not np.isfinite(data).all():
                         raise ValueError('short read or non-finite sample in source IQ')
+                    if native and not offset_hz:
+                        dst.write(data)
+                        continue
                     iq = data[:, 0] + 1j * data[:, 1]
                     if offset_hz:
                         phase0 = ((left * numerator) % period) / period
                         turns = phase0 + np.arange(len(iq)) * (offset_hz / rate)
                         iq *= np.exp(-2j * np.pi * turns)
-                    filtered = upfirdn(kernel, iq, up=up, down=down)
-                    first_output = ((first - left) * up + delay) // down
-                    n = ((end - first) * up + down - 1) // down
-                    samples = filtered[first_output:first_output + n]
-                    if len(samples) != n:
-                        raise ValueError('incomplete filter output')
+                    samples = iq
+                    if kernel is not None:
+                        filtered = upfirdn(kernel, iq, up=up, down=down)
+                        first_output = ((first - left) * up + delay) // down
+                        n = ((end - first) * up + down - 1) // down
+                        samples = filtered[first_output:first_output + n]
+                        if len(samples) != n:
+                            raise ValueError('incomplete filter output')
                     pairs = np.column_stack((samples.real, samples.imag))
                     if not np.isfinite(pairs).all() or np.abs(pairs).max() > np.finfo(np.float32).max:
                         raise ValueError('filtered samples exceed the float32 WAV range')
@@ -101,19 +124,24 @@ def extract(source, output, offset_hz, *, source_start_utc=None):
             # destination makes link() fail without modifying that destination.
             os.link(staged, output)
 
-        return dict(source=str(source), output=str(output), offset_hz=offset_hz,
+        info = dict(source=str(source), output=str(output), offset_hz=offset_hz,
                     offset_convention='selected channel frequency minus source center frequency',
-                    channels=['I', 'Q'], source_format=src.format, source_subtype=src.subtype,
+                    channels=['I', 'Q'], source_format='CF32' if raw else src.format,
+                    source_subtype='little-endian float32' if raw else src.subtype,
                     source_sample_rate_hz=rate, source_frames=total, source_sample_range=[0, total],
                     source_start_utc=source_start_utc, output_sample_zero_source_frame=0,
-                    output_start_utc=source_start_utc, output_sample_rate_hz=OUTPUT_RATE,
+                    output_start_utc=source_start_utc, output_sample_rate_hz=target,
                     output_frames=count, output_format=wav_format, output_subtype='FLOAT',
                     source_frames_per_output_frame=dict(numerator=down, denominator=up),
-                    source_duration_seconds=total / rate, output_duration_seconds=count / OUTPUT_RATE,
-                    fir_passband_hz=PASSBAND_HZ, fir_stopband_hz=STOPBAND_HZ,
-                    kaiser_design_attenuation_db=ATTENUATION_DB, fir_taps=len(kernel),
-                    fir_design_rate_hz=rate * up, compensated_delay_output_frames=delay // down,
-                    boundary='Zero extension only at file ends. Output frame k is centered at source time k/12000 seconds.')
+                    source_duration_seconds=total / rate, output_duration_seconds=count / target)
+        if kernel is None:
+            info['boundary'] = 'All native complex sample pairs retained on their original grid.'
+        else:
+            info.update(fir_passband_hz=PASSBAND_HZ, fir_stopband_hz=STOPBAND_HZ,
+                        kaiser_design_attenuation_db=ATTENUATION_DB, fir_taps=len(kernel),
+                        fir_design_rate_hz=rate * up, compensated_delay_output_frames=delay // down,
+                        boundary='Zero extension only at file ends. Output frame k is centered at source time k/12000 seconds.')
+        return info
 
 
 def main():

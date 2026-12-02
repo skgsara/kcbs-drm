@@ -1,0 +1,5 @@
+# Adjacent AM channels in the two November 28 IQ captures
+
+None of the tested adjacent channels provided a qualified two-second AM reference. The 44.1 kHz member recording allowed four 5 kHz-spaced offsets spanning 3190–3220 kHz, each sampled 53 times. The 48 kHz Edogawa recording allowed six offsets spanning 6120–6160 kHz, each sampled seven times. The strongest median carrier-to-sideband-floor ratio was 7.2 dB on the member recording and 11.0 dB on Edogawa. The physical reference test requires 15 dB and coherent, broadband modulation. Both differently sampled positive controls recovered the authored +73 Hz carrier and qualified the simulated speech bands. Neither pure-noise control qualified. This result covers the registered intervals and channel centers. [Survey and controls](results.json) · [Frozen selection](protocol.md)
+
+Reproduce from the two original, hash-pinned IQ files used in the parent study. From the repository root run `python -B examples/receiver-control/long-broadcast/adjacent/survey.py output.json`. [Original IQ acquisition and receiver test](../README.md)

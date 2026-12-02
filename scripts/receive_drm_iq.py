@@ -1,4 +1,4 @@
-"""Receive a complete stereo IQ container or signed interleaved CS8 recording."""
+"""Receive a complete stereo IQ container or raw interleaved CS8/CF32 recording."""
 import argparse
 from contextlib import redirect_stdout
 import json
@@ -23,7 +23,7 @@ from evs_direct_lsf_residual import export_lsf_residual
 from evs_lsf_endpoint_bounds import export_endpoint_bounds
 from evs_voiced_pitch_bounds import export_voiced_pitch
 from evs_generic_pitch import export_generic_pitch
-from extract_iq_channel import extract
+from extract_iq_channel import cf32_frames, extract
 from inspect_drm_signalling import inspect_file
 from project_evs_group import save_packet_projection
 from received_acoustic_fields import export_acoustic_fields
@@ -251,17 +251,18 @@ def receive(source, out, dream, decoder, *, diversity=False, sample_rate=None, o
     out = out.resolve()
     dream = offline_dream(dream)
     source_stat = source.stat()
-    raw_cs8 = source.suffix.lower() == ".cs8"
-    if raw_cs8:
+    suffix = source.suffix.lower()
+    if suffix in (".cs8", ".cf32"):
+        source_format = suffix[1:].upper()
         if type(sample_rate) is not int or sample_rate <= 0:
-            raise ValueError("raw CS8 requires a positive integer --sample-rate in complex pairs per second")
+            raise ValueError(f"raw {source_format} requires a positive integer --sample-rate in complex pairs per second")
         if not isfinite(offset_hz) or abs(offset_hz) + 5000 > sample_rate / 2:
-            raise ValueError("CS8 offset must be finite and the 10 kHz channel must fit inside the input bandwidth")
-        rate, pairs = sample_rate, cs8_frames(source)
-        source_format = "CS8"
+            raise ValueError(f"{source_format} offset must be finite and the 10 kHz channel must fit inside the input bandwidth")
+        rate = sample_rate
+        pairs = cs8_frames(source) if suffix == ".cs8" else cf32_frames(source)
     else:
         if sample_rate is not None or offset_hz != 0:
-            raise ValueError("--sample-rate and nonzero --offset-hz apply to raw .cs8 recordings")
+            raise ValueError("--sample-rate and nonzero --offset-hz apply to raw .cs8 and .cf32 recordings")
         info = sf.info(source)
         if info.channels != 2 or info.frames <= 0:
             raise ValueError("supply a nonempty stereo IQ recording")
@@ -275,7 +276,7 @@ def receive(source, out, dream, decoder, *, diversity=False, sample_rate=None, o
     try:
         with TemporaryDirectory(dir=out) as tmp:
             iq = source
-            if raw_cs8:
+            if suffix == ".cs8":
                 iq = Path(tmp) / "channel.wav"
                 frames = convert_cs8(source, iq, rate, 48000, offset_hz, 0, pairs)
                 if frames != (pairs * 48000 + rate - 1) // rate:
@@ -287,9 +288,11 @@ def receive(source, out, dream, decoder, *, diversity=False, sample_rate=None, o
                                output_sample_zero_source_frame=0, output_sample_rate_hz=48000,
                                output_frames=frames, output_subtype="PCM_16")
                 save(out / "channel.json", channel)
-            elif abs(rate - 12000) > 3 and rate != 48000:
+            elif suffix == ".cf32" or (abs(rate - 12000) > 3 and rate != 48000):
                 iq = Path(tmp) / "channel.wav"
-                channel = extract(source, iq, 0)
+                channel = extract(source, iq, offset_hz, cf32_rate=rate if suffix == ".cf32" else None)
+                if channel["source_frames"] != pairs:
+                    raise ValueError("channel preparation consumed a different source length")
                 channel.pop("output")  # intermediate exists only during demodulation
                 save(out / "channel.json", channel)
             initial_stat = iq.stat()
@@ -381,14 +384,14 @@ def receive(source, out, dream, decoder, *, diversity=False, sample_rate=None, o
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("iq", type=Path, help="stereo I/Q WAV, 12/48 kHz I/Q FLAC, or raw signed interleaved .cs8")
+    parser.add_argument("iq", type=Path, help="stereo I/Q WAV, 12/48 kHz I/Q FLAC, or raw interleaved .cs8/.cf32 (I then Q)")
     parser.add_argument("out", type=Path, help="new output directory")
     parser.add_argument("--dream", type=Path, default=os.getenv("KCBS_DREAM"),
                         help="finite-input Dream binary (default: KCBS_DREAM or a compatible local build)")
     parser.add_argument("--decoder", type=Path, default=ROOT / "work/evs_gcc_independent/EVS_dec")
-    parser.add_argument("--sample-rate", type=int, help="required for raw .cs8, in complex I/Q pairs per second")
+    parser.add_argument("--sample-rate", type=int, help="required for raw .cs8 or little-endian float32 .cf32, in complex pairs per second")
     parser.add_argument("--offset-hz", type=float, default=0.,
-                        help="CS8 channel frequency minus recording center in Hz (default 0)")
+                        help="raw IQ channel frequency minus recording center in Hz (default 0)")
     parser.add_argument("--diversity", action="store_true",
                         help="combine CRC-checked A00002 transport from three native estimators of the same IQ")
     parser.add_argument("--reacquire", action="store_true",

@@ -24,6 +24,14 @@ Open `work/listen/estimated-speech/estimate-001.wav`. The supplied 3205 and 6140
 
 Add `--refine-music` to that same command to write the experimental seven-donor music estimate to `work/listen/estimated-music/estimate-001.wav`. On the November 27 test passage it reduced spectral distance from 10.041 to 9.624 dB. The 25% erasure reference is 3.516 dB. Either estimate can be generated separately. [Music receiver and measured quality](examples/receiver-control/estimated-music/refinement/README.md) · [Whole-broadcast coverage](examples/receiver-control/long-broadcast/README.md)
 
+The repository includes a 180-second 6140 kHz recording from Edogawa. This command reproduced both listening files from that IQ alone, with 128.76 seconds of received estimates and 48.04 seconds of silence inside each file. [Recording, outputs and verification](examples/receiver-control/long-broadcast/bundled-example.json)
+
+```sh
+python scripts/receive_drm_iq.py examples/nov27/validation/swb-gsc/7l4iou-6140-20261128T0002Z-iq48.flac work/edogawa --reacquire --waveform-speech --refine-music
+```
+
+For a public headerless float recording, supply the complex sample rate. For example, `python scripts/receive_drm_iq.py 6140-12k.cf32 work/6140 --sample-rate 12000 --waveform-speech` produced 296.8 seconds of estimated audio. [Raw CF32 format, tuning and replay](examples/receiver-control/cf32-entry/README.md)
+
 Use `--estimate-speech` to replay the earlier speech estimator. Add `--glottal-onsets` to either playback mode for the directly received EVS excitation at eligible speech onsets. On the earlier estimator this reduced local waveform error at 40 onsets in one independently timed broadcast passage. [Measured onset accuracy and IQ-only command](examples/receiver-control/estimated-speech/README.md#hear-the-directly-received-transition-onsets)
 
 For raw signed 8-bit interleaved I/Q, pass the complex-pair sample rate. For example, use `python scripts/receive_drm_iq.py recording.cs8 work/my-reception --sample-rate 912000`. When the channel is offset from the recording center, supply its signed offset in Hz with `--offset-hz`. The receiver converts the input once across all requested reception profiles. A real November 19 replay matched the published MSC bytes from the other sample partition. [Raw IQ receiver and replay](examples/receiver-control/cs8-entry/README.md)
