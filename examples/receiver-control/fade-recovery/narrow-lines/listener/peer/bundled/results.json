@@ -1,0 +1,76 @@
+{
+  "verifier": "2386da7c618a7bb0f3a789cea45972de3f6a6daa26e1e20c415b1d08ae8cacad",
+  "guard": "694a1060560f7dc01079e971a19829cb1a005e54a894870d06cf13cc4023559b",
+  "reference": "444dbc1b776e28bc586c55fbfc5f985c4f2b470f2c7b2f937fa2b7a955e1aecf",
+  "iq": "e04f6ff1cd41eb3cfe84046f04de425ee129268494667ce4e76246365445f9df",
+  "sample_pairs": 8640000,
+  "radio_report": "7f35c2ab3b8396e09cd44fc0aafbc387a3cccfb2d63bbb00129fc14f824757f2",
+  "direct": {
+    "packets.npz": "1fa730dc4622c3b0d6298c69b11c5ff28120c0fe05197a17caef56bc50591999",
+    "groups.npz": "235ee036da421cc365f52cb311636ae91b9571e55ca721436b3a5be072e26c22",
+    "data_units.npz": "dc8e585cd41f121c50383c9c70a6e2e0203a21bd4cd29ccb1093a777c495849e",
+    "direct-slots.npz": "aca5abaad5aeb076e3afc4540787b297e192f20c51b017a60f85d44647ae867a"
+  },
+  "native_coverage": {
+    "packets": 1315,
+    "units": 317,
+    "groups": 93,
+    "slots_with_any_direct_bits": 6606,
+    "slots_with_mode": 6600,
+    "direct_bits": 1156840
+  },
+  "native_wire_witnesses": 8487,
+  "words": 6557,
+  "complete_evs_words": 0,
+  "audio": {
+    "music": {
+      "wave_sha256": "3b287db9f05ca8351897c673257ffc004a46dceb030b2e9fc5c15e95e3eba9d4",
+      "signed_pcm_sha256": "eff23188baa72d070c758638f83a9637db976df0263784eb05cbaaaf1d9efd59",
+      "samples": 5657600,
+      "received_words": 6557,
+      "missing_words": 2283,
+      "missing_samples": 1461120,
+      "headroom_peak": 4829,
+      "profile": "119_source_spectrum_with_locally_anchored_bass_and_10ms_correction",
+      "matches_all_independently_sealed_music_samples": 5657600
+    },
+    "speech": {
+      "wave_sha256": "973925fcbb51f32bea1f63ff5d11f851efadeb1b287f436211499b5d6eb8a5fd",
+      "signed_pcm_sha256": "1f41b13e36f4fc80ba1ea260da2938cbe63665457219148ceaeaa2cbbacb31a5",
+      "samples": 5657600,
+      "received_words": 6557,
+      "missing_words": 2283,
+      "missing_samples": 1461120,
+      "headroom_peak": 30693,
+      "profile": "pitch_synchronous_bundled_speech",
+      "bundled_base_sha256": "f3cee606f3defed603f37332acce8e7d969140427dae7c60f38a9596abdac6c7",
+      "harmonic_words": 1582,
+      "gain": 1.0
+    }
+  },
+  "entrypoints": [
+    "listen_kcbs_iq.py",
+    "receive_drm_iq.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "estimate_kcbs_speech.py"
+  ],
+  "disabled_imports": [
+    "onnx",
+    "onnxruntime",
+    "google.protobuf"
+  ],
+  "onnx_file_opens_denied": true,
+  "candidate": "a6f7a4f96e60f9d79d3fe8e16ff722267c55b576b695a74de0cdaec8290e305e"
+}

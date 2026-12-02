@@ -17,14 +17,14 @@ python examples/dec01/direct-acoustics/contextual-speech/waveform-objective/head
 
 The default profile uses the observed VOICED and unambiguous GENERIC pitch to synthesize the low band of the contextual waveform. On the two independently timed November 28 intervals it scored 0.303 and 0.258 eSTOI. Use `--contextual-speech` to reproduce the preceding 0.270/0.215 profile and historical comparisons below. [Signed audio and independent replay](../../dec01/direct-acoustics/voiced-pitch/broadcast-prosody/README.md)
 
-The installed graph is 164,902,521 bytes. The listening command verifies it before starting Dream and reads it locally. Supply `--graph PATH` for a different install location. For playback with only the bundled models and ordinary Python requirements, add `--released-speech`. That profile delivers the receiver's waveform-trained speech estimate and the same bass-enhanced music track.
+The installed graph is 164,902,521 bytes. The listening command verifies it before starting Dream and reads it locally. Supply `--graph PATH` for a different install location. For speech with only the bundled models and ordinary Python requirements, add `--bundled-pitch`. It uses the measured pitch with the bundled waveform and records the original speech WAV's digest and saturation count. It scored 0.300 and 0.256 on the two 19-second broadcast passages. Use `--released-speech` to reproduce the earlier bundled speech waveform. [Heard on November 28](../../dec01/direct-acoustics/voiced-pitch/broadcast-prosody/bundled-harmonics/nov28-95-114-bundled-harmonic.flac)
 
 ## Run
 
 ```sh
 python scripts/listen_kcbs_iq.py \
   examples/nov27/validation/swb-gsc/7l4iou-6140-20261128T0002Z-iq48.flac \
-  work/listen-edogawa --reacquire
+  work/listen-edogawa --recover-narrow-lines --bundled-pitch --stable-music
 ```
 
 Use `--recover-fades` for the extended pilot-centered reception. It includes reacquisition and only combines packets from additional identified, checked passes. The original 3205 kHz recording yielded 8,368 estimated words and the original 6140 kHz file yielded 9,512. [Pilot-centering measurements](../fade-recovery/README.md)
@@ -40,6 +40,8 @@ python scripts/listen_kcbs_iq.py 6140-12k.cf32 work/listen-native --sample-rate 
 Both listening files contain mono signed 16-bit PCM at 32 kHz. Each received 20 ms word spans 640 samples. Unreceived intervals within a file contain digital silence. Longer gaps and file splits produce numbered files. In `report.json`, each WAV has a SHA-256 digest, a starting native tick and slot, and `received_ranges` containing offsets and lengths in words. The absolute word coordinate is 20 × tick + slot. A silent input produces empty listening lists. Other identified services retain their ordinary transport, including any verified clear WAVs under `radio/audio/`.
 
 The music correction is bundled with the receiver. It brought the main November 27 error to 8.928 dB. Add `--prior-music` to reproduce the earlier bass-enhanced profile. The historical tables below cover the earlier profiles. The two updated original-IQ auditions use the same word coordinates and lossless excerpt lengths. [Hear original 3205 kHz music](original-auditions/current/3205-music.flac) · [Hear original 6140 kHz speech](original-auditions/current/6140-speech.flac) · [Whole-file checks](original-auditions/current/replays.json) · [New music scores](../../dec01/direct-acoustics/music-donor-spectrum/artist-diversity/half-hop/README.md)
+
+The optional `--stable-music` renderer estimates bass phase from the partially reconstructed sound around each word. Two independent radios produced a signed correlation of 0.971 over all 129.56 seconds of shared data and above 0.99999 inside the 62.02-second shift-test subset. Agreement drops near reception gaps. On the historical music benchmark it scored 8.922 dB. The calibrated target is 3.516 dB. [Paired recordings and gap measurements](../../dec01/direct-acoustics/music-donor-spectrum/artist-diversity/half-hop/bass-phase-origin/full-peer/README.md) · [Five music comparisons](../../dec01/direct-acoustics/music-donor-spectrum/artist-diversity/half-hop/bass-phase-origin/README.md)
 
 ## Coverage and quality
 

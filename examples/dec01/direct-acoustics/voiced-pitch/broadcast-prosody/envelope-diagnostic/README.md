@@ -14,3 +14,5 @@ Applying the correct levels across all words produced 0.633–0.692 on the four 
 A subsequent IQ-only estimator learned these gains from eight studio speakers. It improved 54 of 56 held-out readings, but its two main broadcast changes averaged only +0.0011 eSTOI. [Native features, studio scores and radio comparison](estimator/README.md)
 
 Testing the true corrections at different resolutions put a number on the missing detail. Even with eight independent frequency corrections every 10 ms, the harder passage scored only 0.513–0.516. Giving all fifteen at 20 ms scored 0.563. At fifteen every 10 ms the two directions of the sideband comparison scored 0.60081 and 0.59959. [Full resolution grid and wrong-time controls](resolution/README.md)
+
+Using 28 sixth-octave bands from the independent guide produced at least 0.634 on every passage in both directions with 10 ms updates. At 5 ms the range was 0.639–0.763. These scores quantify the benefit that a single-IQ estimator could gain by predicting finer spectral levels. [Band definitions and tests against both sidebands](fine-resolution/README.md)

@@ -1,4 +1,5 @@
 """Render the measured 10 ms music correction on bounded native-word blocks."""
+from functools import partial
 from pathlib import Path
 import sys
 from tempfile import TemporaryFile
@@ -89,7 +90,7 @@ def correct_signed(words,signed,prior,weights):
         yield local[first-lo:end-lo].copy()
 
 
-def synthesize(words,coords,models):
+def synthesize(words,coords,models, *, stable_phase=False):
     """Render a contiguous native run. Signed intermediates spill to temporary files."""
     words,coords = np.asarray(words),np.asarray(coords)
     if (words.ndim!=2 or words.shape[1]!=33 or words.dtype!=np.uint8 or coords.dtype!=np.int64 or
@@ -114,14 +115,14 @@ def synthesize(words,coords,models):
         signed = np.memmap(second,"<i2","w+",shape=(n,BASE.HOP))
         hz = artist.period.HZ[artist.period.infer(words,period)[0]]
         targets = artist.bass.predict(words,bass)
-        for start,chunk,_ in artist.bass.chunks(broadband.ravel(),hz,targets):
+        for start,chunk,_ in artist.bass.chunks(broadband.ravel(),hz,targets,stable_phase=stable_phase):
             signed[start:start+len(chunk)] = chunk
         del broadband,targets,hz
         yield from correct_signed(words,signed,prior,weights)
         del signed
 
 
-def render_received(native,folder):
+def render_received(native,folder, *, stable_phase=False):
     """Render the selected KCBS native projection to ordinary signed WAV files."""
     import json
     from direct_kcbs_text import kcbs_identity
@@ -131,7 +132,10 @@ def render_received(native,folder):
     evidence = report.get("diversity",{}).get("direct_slots") or report.get("direct_slots")
     if not evidence or not kcbs_identity(report.get("services",[])):
         return dict(status="no_kcbs_projection",received_slots=0,estimated_samples=0,silence_samples=0,files=[])
-    info = render(native/evidence["file"],folder,load_models(),synthesize,BASE.MODEL_SHA256,
+    renderer = partial(synthesize, stable_phase=True) if stable_phase else synthesize
+    info = render(native/evidence["file"],folder,load_models(),renderer,BASE.MODEL_SHA256,
                   refinement_sha256=artist.ARTIST_SHA)
     info.update(bass_model_sha256=artist.BASS_SHA,period_model_sha256=artist.PERIOD_SHA,half_hop_model_sha256=WEIGHTS_SHA)
+    if stable_phase:
+        info["bass_phase_policy"] = "broadband_anchored_quadrature_120ms"
     return info

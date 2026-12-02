@@ -1,0 +1,78 @@
+{
+  "frozen_curves_sha256": "453ad68626aad8ffd01efe725db8a1c94cb305891b0157dac15683c2a11804f0",
+  "observed_scores_sha256": "26b5ddc9d48ee213dda9533de41571edbae3bb3e74acf666a6058aa4bf55a7b7",
+  "panels": {
+    "historical": {
+      "calibration": "historical-3205",
+      "threshold_25_db": 3.5159643491109214,
+      "arms": {
+        "anchored": {
+          "distance_db": 8.946453094482422,
+          "equivalent_erasure_percent": 66.03627260785603
+        },
+        "quadrature": {
+          "distance_db": 8.921794891357422,
+          "equivalent_erasure_percent": 65.89289192015222
+        },
+        "current": {
+          "distance_db": 8.92786979675293,
+          "equivalent_erasure_percent": 65.9282158287488
+        }
+      }
+    },
+    "duet_stock_received": {
+      "calibration": "duet",
+      "threshold_25_db": 3.757253646850586,
+      "arms": {
+        "anchored": {
+          "distance_db": 10.348855972290039,
+          "equivalent_erasure_percent": 75.29223732736843
+        },
+        "quadrature": {
+          "distance_db": 10.320682525634766,
+          "equivalent_erasure_percent": 75.25981524487044
+        },
+        "current": {
+          "distance_db": 10.32444953918457,
+          "equivalent_erasure_percent": 75.26415033477183
+        }
+      }
+    },
+    "solo_stock_received": {
+      "calibration": "solo-primary-received",
+      "threshold_25_db": 3.943871796131134,
+      "arms": {
+        "anchored": {
+          "distance_db": 12.251998901367188,
+          "equivalent_erasure_percent": 78.10965881056292
+        },
+        "quadrature": {
+          "distance_db": 12.201515197753906,
+          "equivalent_erasure_percent": 78.02346660087153
+        },
+        "current": {
+          "distance_db": 12.217584609985352,
+          "equivalent_erasure_percent": 78.05090234844029
+        }
+      }
+    },
+    "solo_stock_all": {
+      "calibration": "solo-primary-all",
+      "threshold_25_db": 3.9529341757297516,
+      "arms": {
+        "anchored": {
+          "distance_db": 16.83395004272461,
+          "equivalent_erasure_percent": 85.87943514094593
+        },
+        "quadrature": {
+          "distance_db": 16.787561416625977,
+          "equivalent_erasure_percent": 85.79994285092344
+        },
+        "current": {
+          "distance_db": 16.80232810974121,
+          "equivalent_erasure_percent": 85.82524729191493
+        }
+      }
+    }
+  }
+}

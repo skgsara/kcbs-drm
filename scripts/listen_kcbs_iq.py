@@ -46,7 +46,7 @@ def setup_message():
             "  python examples/dec01/direct-acoustics/contextual-speech/waveform-objective/headroom/prepare_model.py "
             "--output models/kcbs-korean-acoustic-layer9.onnx\n"
             "The optional speech packages are onnx==1.18.0, onnxruntime==1.23.2 and protobuf==5.29.5.\n"
-            "Use --graph PATH for an installed copy or --released-speech for the bundled speech estimator.")
+            "Use --graph PATH for an installed copy or --bundled-pitch for speech with the bundled models.")
 
 
 def prepare_speech(graph):
@@ -76,6 +76,26 @@ def deliver(files, directory, output, prefix, keep=False):
             source.rename(dest)
         records.append(dict(item, file=dest.name))
     return records
+
+
+def render_bundled_pitch(speech, radio_dir, source_dir, temp, stage):
+    from kcbs_harmonic_speech import WORD, apply_received
+
+    # Preserve the radio's signed base waveform and its original receipt.
+    rows = deliver(speech["files"], source_dir, temp, "bundled", keep=True)
+    for row in rows:
+        row["samples"] = row["timeline_slots"] * WORD
+    apply_received(radio_dir, temp, rows)
+    for row in rows:
+        row["bundled_sha256"] = row.pop("contextual_sha256")
+        row["bundled_saturated_samples"] = row["saturated_samples"]
+        # The harmonic renderer measures the final peak after applying headroom.
+        if row["maximum_signed_magnitude"] >= 32767:
+            raise ValueError("Bundled pitch synthesis exceeded its signed headroom")
+        row["saturated_samples"] = 0
+    speech["bundled_saturated_samples"] = speech["saturated_samples"]
+    speech["saturated_samples"] = 0
+    return deliver(rows, temp, stage, "speech")
 
 
 def relocate_witnesses(radio_dir, stage, output):
@@ -148,7 +168,8 @@ def listen(args):
     output = args.output.resolve()
     if output.exists():
         raise FileExistsError(f"Choose a new output directory: {output}")
-    prepared = None if args.released_speech else prepare_speech(args.graph or GRAPH)
+    bundled_pitch = getattr(args, "bundled_pitch", False)
+    prepared = None if args.released_speech or bundled_pitch else prepare_speech(args.graph or GRAPH)
     prior_music = getattr(args, "prior_music", False)
     if prior_music:
         music = playback_module("kcbs_artist_music", MUSIC / "artist_runtime.py")
@@ -190,14 +211,20 @@ def listen(args):
                 if "report_file" in entry:
                     path = radio_dir / entry["report_file"]
                     speech = json.loads(path.read_bytes())
-                    speech["files"] = deliver(speech["files"], path.parent, stage, "speech", keep=True)
+                    if bundled_pitch:
+                        speech["files"] = render_bundled_pitch(speech, radio_dir, path.parent, temp, stage)
+                    else:
+                        speech["files"] = deliver(speech["files"], path.parent, stage, "speech", keep=True)
                 else:
                     speech = dict(entry)
-                speech["profile"] = "released_waveform_speech"
+                speech["profile"] = "pitch_synchronous_bundled_speech" if bundled_pitch else "released_waveform_speech"
             bass_dir = temp / "bass"
             if prior_music:
                 bass = music.render_received(radio_dir, bass_dir, include_bass=True)
                 bass["profile"] = "119_source_spectrum_with_bass"
+            elif getattr(args, "stable_music", False):
+                bass = music.render_received(radio_dir, bass_dir, stable_phase=True)
+                bass["profile"] = "119_source_spectrum_with_locally_anchored_bass_and_10ms_correction"
             else:
                 bass = music.render_received(radio_dir, bass_dir)
                 bass["profile"] = "119_source_spectrum_with_bass_and_10ms_correction"
@@ -233,7 +260,11 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--graph", type=Path, help=f"fixed Korean acoustic graph (default: models/{GRAPH.name})")
     group.add_argument("--released-speech", action="store_true", help="use the bundled waveform speech profile; no ONNX model needed")
-    parser.add_argument("--prior-music", action="store_true", help="reproduce the earlier 119-source music estimate with bass")
+    group.add_argument("--bundled-pitch", action="store_true", help="use the bundled speech estimator with pitch from the IQ")
+    music_group = parser.add_mutually_exclusive_group()
+    music_group.add_argument("--prior-music", action="store_true", help="reproduce the earlier 119-source music estimate with bass")
+    music_group.add_argument("--stable-music", action="store_true",
+                             help="anchor bass phase locally to reduce variation when reception gaps differ")
     parser.add_argument("--contextual-speech", action="store_true",
                         help="reproduce the earlier contextual speech waveform without harmonic resynthesis")
     parser.add_argument("--dream", type=Path, help="finite-input Dream executable, also configurable with KCBS_DREAM")
@@ -247,7 +278,7 @@ def main():
                         help="include fade recovery and extra reception from selective narrow-line subtraction")
     parser.add_argument("--reacquire", action="store_true", help="also try additional acquisition starts on this IQ")
     args = parser.parse_args()
-    if args.released_speech and args.contextual_speech:
+    if (args.released_speech or args.bundled_pitch) and args.contextual_speech:
         parser.error("select one speech profile")
     try:
         with threadpool_limits(limits=1):

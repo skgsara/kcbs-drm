@@ -14,13 +14,15 @@ From the repository root in Linux or WSL, install the Python requirements and bu
 python scripts/receive_drm_iq.py recording.wav work/my-reception
 ```
 
-To hear the estimates from a real broadcast, use Python 3.11 or later and run this command on the bundled 180-second Edogawa recording. It uses one IQ and the models included in the repository. Open `work/listen/music-001.wav` or `work/listen/speech-001.wav`. The two files have the same timing. This recording yielded 128.76 seconds of received audio estimates and 48.04 seconds of silence within the listening files. [Setup and verification on three broadcast recordings](examples/receiver-control/programme-listening/README.md)
+To hear a real broadcast, use Python 3.11 or later and run this command on the bundled three-minute Edogawa recording. It takes one IQ file and uses the models included in this repository. Open `work/listen/speech-001.wav` or `work/listen/music-001.wav`. Both follow the same broadcast clock. Edogawa supplied 131.14 seconds of estimates, with 45.66 seconds of silence inside the listening files. [Setup and output format](examples/receiver-control/programme-listening/README.md) · [Edogawa receiver evidence](examples/receiver-control/fade-recovery/narrow-lines/listener/peer/README.md)
 
 ```sh
-python scripts/listen_kcbs_iq.py examples/nov27/validation/swb-gsc/7l4iou-6140-20261128T0002Z-iq48.flac work/listen --reacquire --released-speech
+python scripts/listen_kcbs_iq.py examples/nov27/validation/swb-gsc/7l4iou-6140-20261128T0002Z-iq48.flac work/listen --recover-narrow-lines --bundled-pitch --stable-music
 ```
 
 For IQ with persistent narrow carriers, add `--recover-narrow-lines` to the listening command. It includes fade recovery and tests a filtered copy of the same complex samples. On the original 3205 kHz attachment it produced 167.52 seconds of supported playback. On a separate November 27 broadcast it restored 91 more words, including 0.8 seconds inside one previously incomplete group. [Command, signed excerpt and independent replay](examples/receiver-control/fade-recovery/narrow-lines/listener/README.md)
+
+The bundled pitch renderer scored **0.300 and 0.256 eSTOI** on two independently timed 19-second speech passages, up from 0.261 and 0.207 for the earlier bundled waveform. The larger installed model scores 0.303 and 0.258. The target for intelligible speech is 0.60. The stable music option aligns the synthesized bass to the sound reconstructed from the same IQ. Across 129.56 seconds received by two radios, their music waveform correlation rose from 0.534 to 0.971. [Hear the bundled speech](examples/dec01/direct-acoustics/voiced-pitch/broadcast-prosody/bundled-harmonics/nov28-57-76-bundled-harmonic.flac) · [Music comparison at matched broadcast times](examples/dec01/direct-acoustics/music-donor-spectrum/artist-diversity/half-hop/bass-phase-origin/full-peer/README.md)
 
 The current receiver also has lossless listening excerpts from the two original user-supplied files, with the native sample ranges and complete delivery hashes recorded. [3205 kHz music, 12 seconds](examples/receiver-control/programme-listening/original-auditions/current/3205-music.flac) · [6140 kHz speech estimate, 8.86 seconds](examples/receiver-control/programme-listening/original-auditions/current/6140-speech.flac) · [Verifications](examples/receiver-control/programme-listening/original-auditions/current/replays.json)
 

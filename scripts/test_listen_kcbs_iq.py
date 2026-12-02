@@ -4,7 +4,10 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
+
+import numpy as np
+from scipy.io import wavfile
 
 import listen_kcbs_iq as listener
 
@@ -131,6 +134,55 @@ class ListeningCommandTest(unittest.TestCase):
                     listener.listen(args)
                 demod.assert_not_called()
             self.assertFalse(args.output.exists())
+
+    def test_bundled_pitch_renders_from_native_fields_and_preserves_bare_wave(self):
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            args = self.args(root, released_speech=False, bundled_pitch=True, stable_music=True)
+            args.iq.write_bytes(bytes(8))
+            tone = np.rint(800 * np.sin(np.arange(640) * .131)).astype(np.int16)
+            bare = np.concatenate((tone, np.zeros_like(tone), tone))
+            projection = "native projection"
+
+            def receive(argv, **kwargs):
+                native = Path(argv[4])
+                source = native / "speech" / "native.wav"
+                source.parent.mkdir(parents=True)
+                wavfile.write(source, 32000, bare)
+                row = dict(file=source.name, sha256=listener.digest(source), timeline_slots=3, saturated_samples=0,
+                           first_native_tick=99, first_slot=0, received_ranges=[[0, 1], [2, 1]])
+                (source.parent / "report.json").write_text(json.dumps(dict(files=[row], saturated_samples=0,
+                                                                           projection_sha256=projection)))
+                # An observed pitch at the unreceived middle word must have no effect.
+                np.savez(native / "voiced.npz", ticks=[99, 99, 99], slots=[0, 1, 2],
+                         estimated_pitch_hz=np.full((3, 4), 175.))
+                np.savez(native / "generic.npz", ticks=np.array([], dtype=int), slots=np.array([], dtype=int),
+                         lag_samples=np.empty((0, 2, 2)))
+                record = dict(status="received", services=[], consumed_sample_pairs=1, sample_rate_hz=12000,
+                              estimated_speech=dict(report_file="speech/report.json"),
+                              estimated_voiced_pitch=dict(file="voiced.npz"), direct_generic_pitch=dict(file="generic.npz"),
+                              audio=dict(supplied_words=0, runs=[]))
+                (native / "report.json").write_text(json.dumps(record))
+                return subprocess.CompletedProcess(argv, 0)
+
+            music = Mock()
+            music.render_received.return_value = dict(files=[], projection_sha256=projection)
+            with patch.object(listener, "prepare_speech", side_effect=AssertionError("unexpected graph load")), \
+                    patch.object(listener, "playback_module", return_value=music), \
+                    patch.object(listener.subprocess, "run", side_effect=receive):
+                result = listener.listen(args)
+            self.assertTrue(music.render_received.call_args.kwargs["stable_phase"])
+            self.assertEqual(result["speech"]["profile"], "pitch_synchronous_bundled_speech")
+            row, = result["speech"]["files"]
+            source = args.output / "radio/speech/native.wav"
+            self.assertEqual(row["bundled_sha256"], listener.digest(source))
+            np.testing.assert_array_equal(wavfile.read(source)[1], bare)
+            final = args.output / row["file"]
+            self.assertEqual(row["sha256"], listener.digest(final))
+            self.assertNotEqual(row["sha256"], row["bundled_sha256"])
+            self.assertEqual(row["harmonic_words"], 2)
+            self.assertEqual(row["received_ranges"], [[0, 1], [2, 1]])
+            self.assertFalse(wavfile.read(final)[1][640:1280].any())
 
 
 if __name__ == "__main__":

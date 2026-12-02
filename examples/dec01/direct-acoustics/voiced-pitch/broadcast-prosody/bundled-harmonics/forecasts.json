@@ -1,0 +1,358 @@
+{
+  "protocol": "d1eeab8e4618f94d4c6e9d8ea95937fd04d5eb69d4aecdbb42c92d2e155d5c7b",
+  "code": "643647744d2822d3fcc3f506ba84a68364d172052c989cdfb9d07fa2b92cfa04",
+  "engine": "d9c529f6c17011d5c51aef5f1bfddf400f7b2d4599798e0a2e7fa273ea199450",
+  "replay": {
+    "input_iq": "0972ce82793b2559d6c21299f555b4db0776f7b8e349da3e6dabf1426537a7a0",
+    "direct": "a137bf937225c6ccb82d09fa8f7afd2426a6f0cb779ac54a14726b861e30e22e",
+    "original": "b9ea54c7423a390d7a803ee7e3aeac2f595c9630ad0aa7b7b78dc6682efb00d4",
+    "signed": "b919bf7cc4c886d48bbdec5248144ad0c6c859653c64917ab6b7567e9a9680a5",
+    "sample_count": 9497600,
+    "harmonic_words": 3150,
+    "waveform_profile": "10bcd62768e4c79725ca9837c9d2debb1a8bfdc8671f91cd03e00d2efa3ffab1",
+    "model": "70cabf1f23699d4621f3e130a11bf43220d8ae3e1dea3d29cec5ddf4e15c434e"
+  },
+  "sources": {
+    "kss": {
+      "baseline": {
+        "path": "work/dec02-spectrum/kss-readback-labelled/waveform/estimate-001.wav",
+        "sha256": "0ee45031b49e04d4a88f6a9c8e0bd1e0797aaa4f5bb9acca31ddc01634ef2e38"
+      },
+      "current_graph": {
+        "path": "work/dec02-spectrum/broadcast-prosody/kss-selected-received.wav",
+        "sha256": "f785955f1ba9f4030784e60fedd26cc701c0a6d48434f9ffcc56d079961facce"
+      },
+      "pitch_source": "b74df0ff4b55cf511dcc2451a8da62177e64788701bc6e6b5edc59072a7c6d68",
+      "first": 90000000,
+      "words": 7560,
+      "served": 2377,
+      "silent": 0,
+      "arms": {
+        "received": {
+          "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/kss-received.wav",
+          "sha256": "a070b0e4b7a686f49d799da851d6ef890011dd601364b28a51fc115ba6f930b9",
+          "harmonic_words": 2377,
+          "gain": 0.34314126622711166,
+          "maximum_signed_magnitude": 31456
+        },
+        "rotated": {
+          "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/kss-rotated.wav",
+          "sha256": "68128779a685dfcf4d3e9554738475de1a5c0ffd66024ac00006ff624271dedd",
+          "harmonic_words": 2377,
+          "gain": 0.34349942319148474,
+          "maximum_signed_magnitude": 31456
+        }
+      }
+    },
+    "fleurs": {
+      "baseline": {
+        "path": "work/dec02-spectrum/korean-readback/bandwidth-control/waveform/estimate-001.wav",
+        "sha256": "48214707ce0e89f39aebe414249150b8e4dc3435875f55b0079498293b2e16dd"
+      },
+      "current_graph": {
+        "path": "work/dec02-spectrum/broadcast-prosody/fleurs-selected-received.wav",
+        "sha256": "55fb14692707fa0cf7db203eb6953f649a833297cb94ef4d1211cb0cd463d83c"
+      },
+      "pitch_source": "5468426696ddec7afb5b202d9560b8086cc8eb85645a569a2e9210abdbcf6328",
+      "first": 90000000,
+      "words": 15660,
+      "served": 3336,
+      "silent": 0,
+      "arms": {
+        "received": {
+          "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/fleurs-received.wav",
+          "sha256": "e324d658a44417c1b1593da7f1af57d91e5270401ff0818b4c5cf41ca85f0a9a",
+          "harmonic_words": 3336,
+          "gain": 0.23189432636132631,
+          "maximum_signed_magnitude": 31456
+        },
+        "rotated": {
+          "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/fleurs-rotated.wav",
+          "sha256": "93536d8ea73cbc23e2316b29f463cc287798323a033947f8ea9b7f346e2e5345",
+          "harmonic_words": 3336,
+          "gain": 0.22501952773339925,
+          "maximum_signed_magnitude": 31456
+        }
+      }
+    },
+    "nov28": {
+      "baseline": {
+        "path": "work/dec02-spectrum/simulcast-validation/receiver-waveform/estimated-speech/estimate-001.wav",
+        "sha256": "b9ea54c7423a390d7a803ee7e3aeac2f595c9630ad0aa7b7b78dc6682efb00d4"
+      },
+      "current_graph": {
+        "path": "work/dec02-spectrum/broadcast-prosody/nov28-selected-received.wav",
+        "sha256": "9928f7ddeb824bd30dcadb365d08e86fbc81e35e4b6e748b8ca570e88788467a"
+      },
+      "pitch_source": "d9491325831f6dcddbb1e6d2f4dbf66381604b9449d1e422c808b06b06e304cd",
+      "first": 2634849060,
+      "words": 14840,
+      "served": 3150,
+      "silent": 0,
+      "arms": {
+        "received": {
+          "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/nov28-received.wav",
+          "sha256": "b919bf7cc4c886d48bbdec5248144ad0c6c859653c64917ab6b7567e9a9680a5",
+          "harmonic_words": 3150,
+          "gain": 0.4743555987560411,
+          "maximum_signed_magnitude": 31456
+        },
+        "rotated": {
+          "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/nov28-rotated.wav",
+          "sha256": "da5e93139f01cd925ab8544274d0279c9a6854eef15d6748aac80afc7939c5de",
+          "harmonic_words": 3150,
+          "gain": 0.46602429300254483,
+          "maximum_signed_magnitude": 31456
+        }
+      }
+    },
+    "s05": {
+      "baseline": {
+        "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s05/waveform.wav",
+        "sha256": "85fc4caf495c6810b8b3bf8f1fd736e5436abbe06c9cbda14b1563be2d995f67"
+      },
+      "current_graph": {
+        "path": "work/dec02-spectrum/broadcast-prosody/envelope-estimator/s05-carrier.wav",
+        "sha256": "50bb6da87ee686b6d9140274ca40927ed19e81031321d62d3ef269764c9de1fc"
+      },
+      "pitch_source": "ef2de8c5208689d6451ac42e9a9694de426c8cf64aaa1c3ad536cd68c9e80743",
+      "first": 90000000,
+      "words": 3000,
+      "served": 545,
+      "silent": 0,
+      "arms": {
+        "received": {
+          "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/s05-received.wav",
+          "sha256": "0c28fe8025631ac3d080316a8dda2260a1da1a998484a3abc6623770f0a4a51e",
+          "harmonic_words": 545,
+          "gain": 1.0,
+          "maximum_signed_magnitude": 14693
+        },
+        "rotated": {
+          "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/s05-rotated.wav",
+          "sha256": "a69d8e84f6e60b9471484f0f623c8653e759efa1055f76826a3b6bb27f60f6f0",
+          "harmonic_words": 545,
+          "gain": 1.0,
+          "maximum_signed_magnitude": 21352
+        }
+      }
+    },
+    "s10": {
+      "baseline": {
+        "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s10/waveform.wav",
+        "sha256": "8eec1e4dd5a87cba0a0811a86c06be323574d27dfd67c630f9aaaed68400f307"
+      },
+      "current_graph": {
+        "path": "work/dec02-spectrum/broadcast-prosody/envelope-estimator/s10-carrier.wav",
+        "sha256": "27d0b5119648cae1bb8e2022347556aecbd33cfb026935297a8db874967f1247"
+      },
+      "pitch_source": "b503ff0e1962f3d936fd7be760301bdbce1a516a5f8a980d970c6f5eccc826e6",
+      "first": 90000000,
+      "words": 3000,
+      "served": 736,
+      "silent": 0,
+      "arms": {
+        "received": {
+          "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/s10-received.wav",
+          "sha256": "d94c967b0d4b43ee7cbde3fcb9a8711bd8807c5d607632e505e490e4f32f74bf",
+          "harmonic_words": 736,
+          "gain": 1.0,
+          "maximum_signed_magnitude": 28893
+        },
+        "rotated": {
+          "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/s10-rotated.wav",
+          "sha256": "9fd9e1b8b62593091ac369b49b266b196770b24cab894e900bfcc347718bba16",
+          "harmonic_words": 736,
+          "gain": 0.9314822274025878,
+          "maximum_signed_magnitude": 31456
+        }
+      }
+    },
+    "s15": {
+      "baseline": {
+        "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s15/waveform.wav",
+        "sha256": "77db484c705c86d7392373429606dfe8511428d113f98f9a3cacc815364d99de"
+      },
+      "current_graph": {
+        "path": "work/dec02-spectrum/broadcast-prosody/envelope-estimator/s15-carrier.wav",
+        "sha256": "68b1486f81011199da21328414b4e53e9c36ac459b7296f67a997c8f67165816"
+      },
+      "pitch_source": "172d452dc7465cae336f85a8b98932b318cbd6a12b042987c8183d48d09bcb49",
+      "first": 90000000,
+      "words": 3000,
+      "served": 530,
+      "silent": 0,
+      "arms": {
+        "received": {
+          "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/s15-received.wav",
+          "sha256": "00d30f96dab56dab64e348dc0bb1316da286a9fc78926f8af139befe29a39f95",
+          "harmonic_words": 530,
+          "gain": 0.8156052487340695,
+          "maximum_signed_magnitude": 31456
+        },
+        "rotated": {
+          "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/s15-rotated.wav",
+          "sha256": "2ac07bf167c508e746d0ce990a2356e33b1b46376129d6871141cefd772ac47c",
+          "harmonic_words": 530,
+          "gain": 0.6703999139879097,
+          "maximum_signed_magnitude": 31456
+        }
+      }
+    },
+    "s20": {
+      "baseline": {
+        "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s20/waveform.wav",
+        "sha256": "a0191574bd5af7243e0f2cfd40d444f9308ba966681b1041c8d92a2f1e6bf8b0"
+      },
+      "current_graph": {
+        "path": "work/dec02-spectrum/broadcast-prosody/envelope-estimator/s20-carrier.wav",
+        "sha256": "3fa967322eae7a14147ea1342d5974aa30000007712a29247dd9072561bec586"
+      },
+      "pitch_source": "00abadab0851ea729a06875f5322db6cfaaac8015dc5565cbd0f03d6399550ce",
+      "first": 90000000,
+      "words": 3000,
+      "served": 769,
+      "silent": 0,
+      "arms": {
+        "received": {
+          "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/s20-received.wav",
+          "sha256": "42d62efad36555565d3291f00e282537d5bdd33ba46ea03b604bb772de11ef5d",
+          "harmonic_words": 769,
+          "gain": 0.7028423905125089,
+          "maximum_signed_magnitude": 31456
+        },
+        "rotated": {
+          "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/s20-rotated.wav",
+          "sha256": "9bde8d961286451c47c40dc0ca5afd873a2d641be57cd3a1e9132f8a68edbe9a",
+          "harmonic_words": 769,
+          "gain": 0.6640925641148606,
+          "maximum_signed_magnitude": 31456
+        }
+      }
+    },
+    "s25": {
+      "baseline": {
+        "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s25/waveform.wav",
+        "sha256": "fa6edda3ffe77d5b8a949f68762aec4e6a1feda8ab50d281b8ab55b324cb0c27"
+      },
+      "current_graph": {
+        "path": "work/dec02-spectrum/broadcast-prosody/envelope-estimator/s25-carrier.wav",
+        "sha256": "22b96cd9b2628765b0abbc0b0e430d71b609a03c7703d9824a25ec9304373853"
+      },
+      "pitch_source": "02283c27dec8b0ba2cd87c9dca51562cdf3f511c11882d291334566d4cde76ea",
+      "first": 90000000,
+      "words": 3000,
+      "served": 493,
+      "silent": 0,
+      "arms": {
+        "received": {
+          "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/s25-received.wav",
+          "sha256": "b34d6d44fd5f601906b5a7f3a8f547264c677452c110febd9ab0483f840d8095",
+          "harmonic_words": 493,
+          "gain": 1.0,
+          "maximum_signed_magnitude": 21972
+        },
+        "rotated": {
+          "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/s25-rotated.wav",
+          "sha256": "1818ade219d241d5d477aef63555f9d27302444a0d3a404d82239d13fb7ada41",
+          "harmonic_words": 493,
+          "gain": 1.0,
+          "maximum_signed_magnitude": 22791
+        }
+      }
+    },
+    "s30": {
+      "baseline": {
+        "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s30/waveform.wav",
+        "sha256": "4c300a08ca92fcf79ec68d0b5322468cf87d8d081eefb2ff5c7304759d2787f2"
+      },
+      "current_graph": {
+        "path": "work/dec02-spectrum/broadcast-prosody/envelope-estimator/s30-carrier.wav",
+        "sha256": "20426b3e36614cf844fed2ef108ac5b22eb797986949b5016a35915446799cbc"
+      },
+      "pitch_source": "b31c427af74bd573850529c76cace19a5bc8cc532dcc90008e0984ced395610c",
+      "first": 90000000,
+      "words": 3000,
+      "served": 981,
+      "silent": 0,
+      "arms": {
+        "received": {
+          "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/s30-received.wav",
+          "sha256": "94510309eb1ce972fad3c32bdded3ffac20d6c16708440d428afbf074059f749",
+          "harmonic_words": 981,
+          "gain": 1.0,
+          "maximum_signed_magnitude": 21725
+        },
+        "rotated": {
+          "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/s30-rotated.wav",
+          "sha256": "51d950bf46ce5e3d4742fa042c468c3000c6de9ff9953866da0eaa6eb22c2fde",
+          "harmonic_words": 981,
+          "gain": 1.0,
+          "maximum_signed_magnitude": 24067
+        }
+      }
+    },
+    "s35": {
+      "baseline": {
+        "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s35/waveform.wav",
+        "sha256": "28e89c2726528f8fafa5c9852496534c2035437a8d1a029879438348f772958e"
+      },
+      "current_graph": {
+        "path": "work/dec02-spectrum/broadcast-prosody/envelope-estimator/s35-carrier.wav",
+        "sha256": "f32041829ce87e2e24952b84f3b08942c5ffdc7fb636dba8fd3327950b7711ff"
+      },
+      "pitch_source": "a0a3afb2cc2207cecca110e33ca40adce1d46074e1ca9c1cc863d9eade886797",
+      "first": 90000000,
+      "words": 3000,
+      "served": 635,
+      "silent": 0,
+      "arms": {
+        "received": {
+          "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/s35-received.wav",
+          "sha256": "6f95ae0b86f8a113a4b8b43a82c6e2ad5749c8bc2a189b838ae6ceb823ba393e",
+          "harmonic_words": 635,
+          "gain": 0.9054680448853116,
+          "maximum_signed_magnitude": 31456
+        },
+        "rotated": {
+          "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/s35-rotated.wav",
+          "sha256": "639e60533e59289ba353106c4b2217e42726234732051b19e5e30f07872c0ca6",
+          "harmonic_words": 635,
+          "gain": 0.8758542833163394,
+          "maximum_signed_magnitude": 31456
+        }
+      }
+    },
+    "s40": {
+      "baseline": {
+        "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s40/waveform.wav",
+        "sha256": "056424613dc81cf0585ace046c9a1c941130c6856dd5eb589e045ebb74c9d349"
+      },
+      "current_graph": {
+        "path": "work/dec02-spectrum/broadcast-prosody/envelope-estimator/s40-carrier.wav",
+        "sha256": "cc7cb0b31e113df4b091b605b1677df8cc1dfff1750941e806b7ca29d35cce90"
+      },
+      "pitch_source": "67e2d7105624928105b4a26acb2bc413be744b989e54a8f07b9f040bd6d3e370",
+      "first": 90000000,
+      "words": 3000,
+      "served": 648,
+      "silent": 0,
+      "arms": {
+        "received": {
+          "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/s40-received.wav",
+          "sha256": "adc5d59235dd7324f11e7f03675cff1e9bdedd729a3e3eee773dc982d7e66f68",
+          "harmonic_words": 648,
+          "gain": 1.0,
+          "maximum_signed_magnitude": 24995
+        },
+        "rotated": {
+          "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/s40-rotated.wav",
+          "sha256": "7791d152cda7d146691910c3218419065f85677384ae2da9bc8e700f5750e50b",
+          "harmonic_words": 648,
+          "gain": 1.0,
+          "maximum_signed_magnitude": 30255
+        }
+      }
+    }
+  }
+}
