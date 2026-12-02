@@ -1,6 +1,8 @@
 # KCBS receiver integration roadmap
 
-For the current status of the IQ-only decoder and the next field test, see the [November 28 receiver handoff](receiver-handoff-2026-11-28.md). For the mask-prediction benchmark, see the [November 30 mask-benchmark handoff](mask-benchmark-handoff-2026-11-30.md). For the research plan to decode the hidden audio roles from raw IQ alone, see the [IQ-only roadmap](iq-only-roadmap.md).
+The December 2 standalone receiver runs from a single broadcast IQ. On the two original recordings it produced 167.52 seconds of supported estimates on 3205 kHz and 195.14 seconds on 6140 kHz. Intelligible Korean broadcast speech and music quality equivalent to 25% EVS frame erasure remain open milestones. [IQ-only roadmap and current measurements](iq-only-roadmap.md) · [Original 3205 command and audio](../examples/receiver-control/fade-recovery/sample-clock/delivery/original-3205/README.md) · [Original 6140 command and audio](../examples/receiver-control/fade-recovery/sample-clock/delivery/original-6140/README.md)
+
+The earlier handoffs record the receiver design and the mask-prediction benchmark used below. [November 28 receiver handoff](receiver-handoff-2026-11-28.md) · [November 30 benchmark](mask-benchmark-handoff-2026-11-30.md)
 
 1. **KiwiSDR first.** Fork KiwiSDR, check out the fork locally, and add KCBS decoding to its DRM receiver. Test with recorded KCBS IQ and submit a pull request to the upstream project. [KiwiSDR upstream](https://github.com/jks-prv/KiwiSDR)
 2. **Dream, after KiwiSDR.** Fork the Dream DRM receiver from SourceForge. Once the project owner creates the GitHub repository, bring the fork there and add KCBS decoding. [Dream upstream](https://sourceforge.net/projects/drm/)
