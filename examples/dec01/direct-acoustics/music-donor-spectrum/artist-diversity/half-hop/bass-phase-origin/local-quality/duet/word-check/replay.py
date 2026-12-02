@@ -1,9 +1,9 @@
-"""Re-run the two sealed readers and the scorer against their original JSON bytes."""
+"""Re-run each sealed stage in a fresh process and compare original JSON bytes."""
+from importlib import import_module
 import json
-
-import reference_words
-import score
-import seal_iq
+from pathlib import Path
+import subprocess
+import sys
 
 
 def verify(path, data):
@@ -12,6 +12,13 @@ def verify(path, data):
 
 
 if __name__ == "__main__":
-    for stage in (seal_iq, reference_words, score):
+    stages = ("seal_iq", "reference_words", "score")
+    if len(sys.argv) == 1:
+        for name in stages:
+            subprocess.run([sys.executable, "-B", Path(__file__), name], check=True)
+    else:
+        name, = sys.argv[1:]
+        assert name in stages
+        stage = import_module(name)
         stage.save = verify
         stage.main()
