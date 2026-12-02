@@ -6,6 +6,8 @@ DRM service information, checks received data packets, recovers Korean
 scrolling text and decodes supported audio frames using the 3GPP EVS reference
 decoder. Recovery varies with radio reception and the available text evidence.
 
+[December 2 session handoff, verified IQ audio and next experiments](docs/handoff-2026-12-02.md)
+
 ## Receive a recording from IQ
 
 From the repository root in Linux or WSL, install the Python requirements and build the [finite-input Dream receiver](build/README.md). Run the receiver on a centered stereo I/Q recording, using a new output directory each time. It reads the full recording in one continuous pass per reception profile. The report records the number of source sample pairs consumed.

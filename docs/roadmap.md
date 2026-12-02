@@ -1,6 +1,6 @@
 # KCBS receiver integration roadmap
 
-The December 2 standalone receiver runs from a single broadcast IQ. On the two original recordings it produced 167.52 seconds of supported estimates on 3205 kHz and 195.14 seconds on 6140 kHz. Intelligible Korean broadcast speech and music quality equivalent to 25% EVS frame erasure remain open milestones. [IQ-only roadmap and current measurements](iq-only-roadmap.md) · [Original 3205 command and audio](../examples/receiver-control/fade-recovery/sample-clock/delivery/original-3205/README.md) · [Original 6140 command and audio](../examples/receiver-control/fade-recovery/sample-clock/delivery/original-6140/README.md)
+The December 2 standalone receiver runs from a single broadcast IQ. On the two original recordings it produced 167.52 seconds of supported estimates on 3205 kHz and 195.14 seconds on 6140 kHz. Intelligible Korean broadcast speech and music quality equivalent to 25% EVS frame erasure remain open milestones. [December 2 handoff and resume points](handoff-2026-12-02.md) · [IQ-only roadmap and current measurements](iq-only-roadmap.md) · [Original 3205 command and audio](../examples/receiver-control/fade-recovery/sample-clock/delivery/original-3205/README.md) · [Original 6140 command and audio](../examples/receiver-control/fade-recovery/sample-clock/delivery/original-6140/README.md)
 
 The earlier handoffs record the receiver design and the mask-prediction benchmark used below. [November 28 receiver handoff](receiver-handoff-2026-11-28.md) · [November 30 benchmark](mask-benchmark-handoff-2026-11-30.md)
 
