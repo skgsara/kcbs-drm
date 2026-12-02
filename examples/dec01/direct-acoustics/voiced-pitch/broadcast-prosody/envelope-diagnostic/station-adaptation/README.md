@@ -48,3 +48,5 @@ python -B "$study/station_validation.py"
 python -B "$study/verify_runtime.py"
 python -B "$study/pack_model.py" models/kcbs-station-speech-v1.npz
 ```
+
+Expanding to 32 station excerpts totaling 768 seconds increased the first November 28 score to 0.3142 and reduced the second to 0.2701. The registered improvement criteria preserved the seven-excerpt production model. [Full training-size comparison and four new held station excerpts](expanded-corpus/README.md)
