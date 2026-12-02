@@ -1,0 +1,420 @@
+{
+  "protocol_sha256": "c1fb5145ba611c7fc9d26948f5ae7dcedb859b65a8ac817576f5e8e7788cabb1",
+  "code_sha256": "1618fc8e7fa742482899ef9dca61940323bdf5879791a32d4837d91cdee97fcc",
+  "positive_energy_sha256": "a8d671b732ced3a445a41597d4cf6d368d190fbb37d2fdf2997dff4e4f949743",
+  "mode": {
+    "input": {
+      "protocol": "259a9cbde7ee32177e3aab68e140da349c95dc22f8f47f599e0281559c243f13",
+      "source_branch": "871ff9c5b50f9545cc5924e533ca8d1601ec7478",
+      "source_part": {
+        "file": "part-01.flac",
+        "first_sample_pair": 0,
+        "sample_pairs": 14400000,
+        "bytes": 46827482,
+        "sha256": "77556a5221febb8d6117c18210bcdb8978aa2880c8e731ed3e60c1b4d9c47929"
+      },
+      "source_complete_pcm_sha256": "cbb50cc7aebf9f1e8aafc6908d10e1966a997367cc364df5dadeec7ea518986b",
+      "source_manifests": {
+        "parts.json": "2117ebede2cd1e334c0cab175243c6bc6133d87149b6b6d5ee55414e27630b37",
+        "receipt.json": "4bd6300af076c24bceb340b11ccad04c19fd1075869c6bd5ce9233cda598bc60",
+        "timing.csv.gz": "a16a6471d22632267a2a7cc0dc0ff02a9727e7b2a90840d4b3e3c1e01adbcf15"
+      },
+      "digital_subband_pcm_sha256": "cb4010008bd22e061002a2045990eef719e6f9dbb58e0d6749e119d405542248",
+      "digital_wav_sha256": "ed57e13beacc5b93ba87fa0356398f40d3000783d1eaf21e0e5d5b014ae4a710",
+      "extraction": {
+        "source": "/dev/shm/kcbs-session-m/7l4iou/tmpoupqthjz/raw.wav",
+        "output": "/dev/shm/kcbs-session-m/7l4iou/digital-6140.wav",
+        "offset_hz": 18000,
+        "offset_convention": "selected channel frequency minus source center frequency",
+        "channels": [
+          "I",
+          "Q"
+        ],
+        "source_format": "WAV",
+        "source_subtype": "PCM_16",
+        "source_sample_rate_hz": 48000,
+        "source_frames": 14400000,
+        "source_sample_range": [
+          0,
+          14400000
+        ],
+        "source_start_utc": null,
+        "output_sample_zero_source_frame": 0,
+        "output_start_utc": null,
+        "output_sample_rate_hz": 12000,
+        "output_frames": 3600000,
+        "output_format": "WAV",
+        "output_subtype": "FLOAT",
+        "source_frames_per_output_frame": {
+          "numerator": 4,
+          "denominator": 1
+        },
+        "source_duration_seconds": 300.0,
+        "output_duration_seconds": 300.0,
+        "fir_passband_hz": 5050,
+        "fir_stopband_hz": 5950,
+        "kaiser_design_attenuation_db": 85,
+        "fir_taps": 289,
+        "fir_design_rate_hz": 48000,
+        "compensated_delay_output_frames": 36,
+        "boundary": "Zero extension only at file ends. Output frame k is centered at source time k/12000 seconds."
+      },
+      "rejection_db_over_observed_am": 92.18713470321518,
+      "clock": {
+        "first_direct_pair_and_ns": [
+          960,
+          1795897637287285711
+        ],
+        "end_pair_and_ns": [
+          14400000,
+          1795897937267356456
+        ],
+        "discontinuities_over_one_pair": [],
+        "first_direct_utc": "2026-11-28T20:27:17.287286+00:00",
+        "end_exclusive_utc": "2026-11-28T20:32:17.267356+00:00"
+      },
+      "source_directory_denied": true
+    },
+    "listener_receipt_sha256": "3038ceacbbbf5362780b47a708b87843aae2b289ec407271e1a0036a9834e51b",
+    "am": {
+      "protocol": "259a9cbde7ee32177e3aab68e140da349c95dc22f8f47f599e0281559c243f13",
+      "source": "part-01.flac",
+      "source_sha256": "77556a5221febb8d6117c18210bcdb8978aa2880c8e731ed3e60c1b4d9c47929",
+      "code_sha256": "c2c359ac2f7c40fe7e5e19b768aaf6500981050f1756ba982635a57f4373cb16",
+      "hz_relative_to_6100": -87.0,
+      "carrier_db_above_local_median": 43.24421310424805,
+      "tracks": {
+        "upper": {
+          "wav_sha256": "e2a76545fffb7239e5f949d11bab674af6c46acb299e03c5d65760c95138abfb",
+          "scale": 208842.73951794725,
+          "samples": 3600000
+        },
+        "upper-common": {
+          "wav_sha256": "25471bb522dbb7e0f3d2b102e077e52420dc7a330bc40b6f007ac3511986b6d6",
+          "scale": 290108.8087181218,
+          "samples": 3600000
+        },
+        "lower-common": {
+          "wav_sha256": "c25b057898a74e94bf2c953ceed091364dda1b1e4ee29c33bfc794a81dc19919",
+          "scale": 317454.47214084986,
+          "samples": 3600000
+        }
+      }
+    },
+    "seconds": 207.75,
+    "services": [
+      {
+        "service_id": "A00002",
+        "short_id": 0,
+        "audio_ca": 0,
+        "language_code": 0,
+        "service": "data",
+        "service_descriptor": 0,
+        "data_ca": 0,
+        "count": 747
+      }
+    ],
+    "native_rows": 744,
+    "crc_valid_packets": 2975,
+    "crc_units": 739,
+    "complete_counters": 246,
+    "verified_complete_evs_words": 0,
+    "qualified_cells": [],
+    "native_origin": 2638162980,
+    "received_mode_seconds": 296.8,
+    "received_crc_word_seconds": 296.8,
+    "native_span_seconds": 296.8,
+    "speech_sha256": "e258ba9d2ca81e21e052b8d27ea1dc0e32e4a9d64e8bf7a3495016a107c676bd",
+    "projection_sha256": "a4fe9666bbea4fa49ec6b351f2b8c55dc2010784ca96298b101629232af366b3",
+    "lag_in_slots": null,
+    "training": null,
+    "training_pass": null,
+    "windows": {},
+    "cells": {},
+    "status": "timing_gate_checked",
+    "native_only_calibration_support": {
+      "usable_bins": 86,
+      "both_halves": [
+        61,
+        25
+      ],
+      "eligible": false
+    }
+  },
+  "energy": {
+    "status": "checked",
+    "native_origin": 2638162980,
+    "nomination": {
+      "lag": -498,
+      "r": 0.2202320101490252,
+      "candidates": 1201
+    },
+    "cells": [
+      {
+        "start": 76,
+        "received": 950,
+        "desired": 950,
+        "covered": true,
+        "qualified_window": false,
+        "speech_qualified": false
+      },
+      {
+        "start": 95,
+        "received": 950,
+        "desired": 950,
+        "covered": true,
+        "qualified_window": false,
+        "speech_qualified": false
+      },
+      {
+        "start": 138,
+        "received": 950,
+        "desired": 950,
+        "covered": true,
+        "qualified_window": false,
+        "speech_qualified": false
+      },
+      {
+        "start": 157,
+        "received": 950,
+        "desired": 950,
+        "covered": true,
+        "qualified_window": false,
+        "speech_qualified": false
+      },
+      {
+        "start": 176,
+        "received": 950,
+        "desired": 950,
+        "covered": true,
+        "qualified_window": false,
+        "speech_qualified": false
+      },
+      {
+        "start": 225,
+        "received": 950,
+        "desired": 950,
+        "covered": true,
+        "qualified_window": false,
+        "speech_qualified": false
+      },
+      {
+        "start": 244,
+        "received": 950,
+        "desired": 950,
+        "covered": true,
+        "qualified_window": false,
+        "speech_qualified": false
+      },
+      {
+        "start": 263,
+        "received": 950,
+        "desired": 950,
+        "covered": true,
+        "qualified_window": false,
+        "speech_qualified": false
+      }
+    ],
+    "calibration": {
+      "observations": 743,
+      "r": 0.2202320101490252,
+      "halves": [
+        [
+          0.14373208987849817,
+          523
+        ],
+        [
+          0.13343532821115986,
+          220
+        ]
+      ],
+      "displaced": [
+        -0.08086589136390292,
+        0.04131898650288095,
+        0.05288709832246327,
+        0.0403878496743533,
+        0.07994065769726674,
+        0.20771379725198122,
+        0.1299808907158777,
+        0.1599391536693388,
+        0.10756673118242098,
+        0.13247833278354018,
+        -0.0026909567592476075,
+        -0.045262503776954406,
+        -0.03728402089475442,
+        -0.053683349018307944,
+        0.05745258603420073,
+        -0.025678121501182753,
+        -0.14338291327185723,
+        -0.07722739974650769,
+        -0.04327252898256724,
+        -0.16876997466792873,
+        -0.21212721022638115,
+        -0.20961258875917513
+      ],
+      "q99": 0.19768112209962627,
+      "coverage": true,
+      "passed": false
+    },
+    "agrees_with_qualified_mode": true,
+    "clock_pass": false,
+    "windows": {
+      "76-114": {
+        "timing": {
+          "observations": 58,
+          "r": 0.43712659934763953,
+          "halves": [
+            [
+              0.4912770113691171,
+              42
+            ],
+            [
+              0.3954769793121295,
+              16
+            ]
+          ],
+          "displaced": [
+            -0.2733103078491317,
+            0.04219529907774939,
+            -0.007270982184108636,
+            -0.2960078352965026,
+            -0.125710865119646,
+            0.2183928664831923,
+            0.007241006977248545,
+            0.06034398289025678,
+            -0.1193576139219248,
+            0.22518365779441016,
+            0.21528155418089778,
+            -0.10274059189032676,
+            0.21773302694564287,
+            -0.12080342324531375,
+            0.28538168985954043,
+            -0.1717064642618941,
+            -0.06629170940699183,
+            -0.17238949031001963,
+            -0.21990603268132788,
+            -0.09045648625883543,
+            -0.08601017369950019,
+            0.3841442385435306
+          ],
+          "q99": 0.3634041033198926,
+          "coverage": false,
+          "passed": false
+        },
+        "sideband": {
+          "two_second_cells": 19,
+          "cells_r_at_least_050": 0,
+          "median_r": 0.009698872978050001,
+          "displaced_median_r": 0.0012797006650280562,
+          "median_advantage": 0.013797646155048316,
+          "passed": false
+        },
+        "fully_covered": true
+      },
+      "138-201": {
+        "timing": {
+          "observations": 2484,
+          "r": -0.02936923911739165,
+          "halves": [
+            [
+              0.08395351576328196,
+              1476
+            ],
+            [
+              -0.017693982086798826,
+              1008
+            ]
+          ],
+          "displaced": [
+            -0.11596071159674518,
+            -0.04131761513579043,
+            -0.08729055553107305,
+            -0.10051596207860054,
+            -0.014823387771298104,
+            -0.1141057984515793,
+            -0.12459888916646014,
+            -0.08152298142325358,
+            -0.13940646927740666,
+            -0.10139734809721576,
+            -0.019221556093256546,
+            -0.1472233969231016,
+            -0.11717723122052072,
+            -0.16131707830320297,
+            -0.16109813672024953,
+            -0.041567642688859076,
+            -0.12444416131198624,
+            -0.13132068229743807,
+            -0.10355567519398322,
+            -0.1980063463847944,
+            -0.1418650184519133,
+            -0.09436871515096171
+          ],
+          "q99": -0.01574700311890938,
+          "coverage": true,
+          "passed": false
+        },
+        "sideband": {
+          "two_second_cells": 31,
+          "cells_r_at_least_050": 0,
+          "median_r": 0.13516613369724892,
+          "displaced_median_r": 0.0030857786867937364,
+          "median_advantage": 0.13182296214076591,
+          "passed": false
+        },
+        "fully_covered": true
+      },
+      "225-287": {
+        "timing": {
+          "observations": 2033,
+          "r": 0.06786877455823098,
+          "halves": [
+            [
+              0.036946083842503676,
+              999
+            ],
+            [
+              0.08701884926691987,
+              1034
+            ]
+          ],
+          "displaced": [
+            0.07084602067624017,
+            -0.02218066742097334,
+            0.01981237820513534,
+            0.0362600270972218,
+            -0.0023627628724195277,
+            0.07251517077053564,
+            0.033725828344914534,
+            0.009885825068728435,
+            0.06874306296399132,
+            0.07329414757936084,
+            0.014692386927131356,
+            0.03905320459211587,
+            -0.02473531724359781,
+            -0.007351870025777136,
+            0.04818670868524445,
+            -0.002792061640515192,
+            0.02340840403585335,
+            0.01089513779792794,
+            -0.0483484212751627,
+            -0.01362446102106201,
+            -0.03890312496140891,
+            -0.035059160121448114
+          ],
+          "q99": 0.07313056244950755,
+          "coverage": true,
+          "passed": false
+        },
+        "sideband": {
+          "two_second_cells": 31,
+          "cells_r_at_least_050": 2,
+          "median_r": 0.25093002887848437,
+          "displaced_median_r": -0.0004445610251936293,
+          "median_advantage": 0.244628434344538,
+          "passed": false
+        },
+        "fully_covered": true
+      }
+    }
+  }
+}

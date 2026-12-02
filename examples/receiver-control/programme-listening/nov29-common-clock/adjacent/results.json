@@ -1,0 +1,114 @@
+{
+  "protocol": "1fa95ce5fd480924a6baa3b9522acd4e7dcd23756cb5041730ceef1169eb92c3",
+  "code": "8b771490548a9d0adf41cf7c3a41ee24035b11e7a223a4da8644e32013462126",
+  "original_abstention": "tested_zero_qualified_cells",
+  "new_data": {
+    "protocol": "259a9cbde7ee32177e3aab68e140da349c95dc22f8f47f599e0281559c243f13",
+    "source_branch": "871ff9c5b50f9545cc5924e533ca8d1601ec7478",
+    "source_part": {
+      "file": "part-02.flac",
+      "first_sample_pair": 14400000,
+      "sample_pairs": 14400000,
+      "bytes": 42371629,
+      "sha256": "ae295ecd1ebf0916a944de1a30fef2d510d8133998889bb4ecc15a2e7a355a99"
+    },
+    "source_complete_pcm_sha256": "bc6581562448f3424bb86badc573c536ea79eebc95cbbf4295a5cc2ad2cd5e4a",
+    "source_manifests": {
+      "parts.json": "8cf9261db0542c97a44b42ef3f0bafdfe911c176e869fcdf1e68ae0a27231053",
+      "receipt.json": "26b956c0be56b13c05d3553d1b0be983aaccf21b0b5b779ce03f37a3c50e799a",
+      "timing.csv.gz": "f8a00050d9ea7d3646eadb5372ef476811cdc03da77111fceb54512c176f71a3"
+    },
+    "digital_subband_pcm_sha256": "bfb24c1154d2992cbbc8f5f8c6772db1d5287c2ee2c05d9ab5671ce72411c868",
+    "digital_wav_sha256": "e90f5d556950c044a9d460c4bc97ad268683e816eec522b24c22a5bec711a378",
+    "extraction": {
+      "source": "/dev/shm/kcbs-reference-nov29/7l4iou-part02/tmpmtkly7u_/raw.wav",
+      "output": "/dev/shm/kcbs-reference-nov29/7l4iou-part02/digital-6140.wav",
+      "offset_hz": 18000,
+      "offset_convention": "selected channel frequency minus source center frequency",
+      "channels": [
+        "I",
+        "Q"
+      ],
+      "source_format": "WAV",
+      "source_subtype": "PCM_16",
+      "source_sample_rate_hz": 48000,
+      "source_frames": 14400000,
+      "source_sample_range": [
+        0,
+        14400000
+      ],
+      "source_start_utc": null,
+      "output_sample_zero_source_frame": 0,
+      "output_start_utc": null,
+      "output_sample_rate_hz": 12000,
+      "output_frames": 3600000,
+      "output_format": "WAV",
+      "output_subtype": "FLOAT",
+      "source_frames_per_output_frame": {
+        "numerator": 4,
+        "denominator": 1
+      },
+      "source_duration_seconds": 300.0,
+      "output_duration_seconds": 300.0,
+      "fir_passband_hz": 5050,
+      "fir_stopband_hz": 5950,
+      "kaiser_design_attenuation_db": 85,
+      "fir_taps": 289,
+      "fir_design_rate_hz": 48000,
+      "compensated_delay_output_frames": 36,
+      "boundary": "Zero extension only at file ends. Output frame k is centered at source time k/12000 seconds."
+    },
+    "rejection_db_over_observed_am": 92.18713470321518,
+    "clock": {
+      "first_direct_pair_and_ns": [
+        14400000,
+        1795955188830638117
+      ],
+      "end_pair_and_ns": [
+        28800000,
+        1795955488830670828
+      ],
+      "discontinuities_over_one_pair": [],
+      "first_direct_utc": "2026-11-29T12:26:28.830638+00:00",
+      "end_exclusive_utc": "2026-11-29T12:31:28.830671+00:00"
+    },
+    "source_directory_denied": true
+  },
+  "second_listener": "74ba1dabf176ae671bc107fe59d2b443d795c81d7ae072be2a1f173eeec2103a",
+  "native_only_training_support": {
+    "12": {
+      "usable_bins": 26,
+      "both_halves": [
+        13,
+        13
+      ],
+      "eligible": false
+    },
+    "52": {
+      "usable_bins": 6,
+      "both_halves": [
+        4,
+        2
+      ],
+      "eligible": false
+    },
+    "92": {
+      "usable_bins": 6,
+      "both_halves": [
+        5,
+        1
+      ],
+      "eligible": false
+    }
+  },
+  "boundary": {
+    "native_origin_first": 2641025640,
+    "native_origin_second": 2641040460,
+    "native_seconds_apart": 296.4,
+    "timestamp_residual_ns": 0,
+    "pair_delta": 0,
+    "valid": true
+  },
+  "selected_training_start": null,
+  "status": "no_registered_calibration_has_sufficient_rf"
+}

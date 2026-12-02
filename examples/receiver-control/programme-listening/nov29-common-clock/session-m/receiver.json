@@ -1,0 +1,118 @@
+{
+  "source_manifest": {
+    "protocol": "259a9cbde7ee32177e3aab68e140da349c95dc22f8f47f599e0281559c243f13",
+    "source_branch": "871ff9c5b50f9545cc5924e533ca8d1601ec7478",
+    "source_part": {
+      "file": "part-01.flac",
+      "first_sample_pair": 0,
+      "sample_pairs": 14400000,
+      "bytes": 46827482,
+      "sha256": "77556a5221febb8d6117c18210bcdb8978aa2880c8e731ed3e60c1b4d9c47929"
+    },
+    "source_complete_pcm_sha256": "cbb50cc7aebf9f1e8aafc6908d10e1966a997367cc364df5dadeec7ea518986b",
+    "source_manifests": {
+      "parts.json": "2117ebede2cd1e334c0cab175243c6bc6133d87149b6b6d5ee55414e27630b37",
+      "receipt.json": "4bd6300af076c24bceb340b11ccad04c19fd1075869c6bd5ce9233cda598bc60",
+      "timing.csv.gz": "a16a6471d22632267a2a7cc0dc0ff02a9727e7b2a90840d4b3e3c1e01adbcf15"
+    },
+    "digital_subband_pcm_sha256": "cb4010008bd22e061002a2045990eef719e6f9dbb58e0d6749e119d405542248",
+    "digital_wav_sha256": "ed57e13beacc5b93ba87fa0356398f40d3000783d1eaf21e0e5d5b014ae4a710",
+    "extraction": {
+      "source": "/dev/shm/kcbs-session-m/7l4iou/tmpoupqthjz/raw.wav",
+      "output": "/dev/shm/kcbs-session-m/7l4iou/digital-6140.wav",
+      "offset_hz": 18000,
+      "offset_convention": "selected channel frequency minus source center frequency",
+      "channels": [
+        "I",
+        "Q"
+      ],
+      "source_format": "WAV",
+      "source_subtype": "PCM_16",
+      "source_sample_rate_hz": 48000,
+      "source_frames": 14400000,
+      "source_sample_range": [
+        0,
+        14400000
+      ],
+      "source_start_utc": null,
+      "output_sample_zero_source_frame": 0,
+      "output_start_utc": null,
+      "output_sample_rate_hz": 12000,
+      "output_frames": 3600000,
+      "output_format": "WAV",
+      "output_subtype": "FLOAT",
+      "source_frames_per_output_frame": {
+        "numerator": 4,
+        "denominator": 1
+      },
+      "source_duration_seconds": 300.0,
+      "output_duration_seconds": 300.0,
+      "fir_passband_hz": 5050,
+      "fir_stopband_hz": 5950,
+      "kaiser_design_attenuation_db": 85,
+      "fir_taps": 289,
+      "fir_design_rate_hz": 48000,
+      "compensated_delay_output_frames": 36,
+      "boundary": "Zero extension only at file ends. Output frame k is centered at source time k/12000 seconds."
+    },
+    "rejection_db_over_observed_am": 92.18713470321518,
+    "clock": {
+      "first_direct_pair_and_ns": [
+        960,
+        1795897637287285711
+      ],
+      "end_pair_and_ns": [
+        14400000,
+        1795897937267356456
+      ],
+      "discontinuities_over_one_pair": [],
+      "first_direct_utc": "2026-11-28T20:27:17.287286+00:00",
+      "end_exclusive_utc": "2026-11-28T20:32:17.267356+00:00"
+    },
+    "source_directory_denied": true
+  },
+  "report_sha256": "3038ceacbbbf5362780b47a708b87843aae2b289ec407271e1a0036a9834e51b",
+  "command": [
+    "python",
+    "scripts/listen_kcbs_iq.py",
+    "digital-6140.wav",
+    "output",
+    "--recover-narrow-lines",
+    "--bundled-pitch",
+    "--stable-music",
+    "--station-speech"
+  ],
+  "status": "transport_only",
+  "service": [
+    {
+      "service_id": "A00002",
+      "short_id": 0,
+      "audio_ca": 0,
+      "language_code": 0,
+      "service": "data",
+      "service_descriptor": 0,
+      "data_ca": 0,
+      "count": 747
+    }
+  ],
+  "runtime_seconds": 207.75,
+  "input_samples": 3600000,
+  "full_evs_words": 0,
+  "crc_assigned_units": 742,
+  "complete_counters": 247,
+  "projection": "diversity/transport/direct-slots.npz",
+  "projection_sha256": "a4fe9666bbea4fa49ec6b351f2b8c55dc2010784ca96298b101629232af366b3",
+  "signed_wav_sha256": "e258ba9d2ca81e21e052b8d27ea1dc0e32e4a9d64e8bf7a3495016a107c676bd",
+  "signed_samples": 9497600,
+  "sample_rate_hz": 32000,
+  "first_native_tick": 131908149,
+  "first_slot": 0,
+  "received_20ms_slots": 14840,
+  "timeline_slots": 14840,
+  "received_ranges": [
+    [
+      0,
+      14840
+    ]
+  ]
+}

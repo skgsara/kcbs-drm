@@ -1,0 +1,65 @@
+{
+  "protocol_sha256": "a0cba5619af6b997fb4c132319ef4929945d26be298f1285faa04dec36f7ee32",
+  "code_sha256": "b8abe9fc2f47023fefca0eabcdbcbd9dd13116f32dac8f84fecc6ebff497a677",
+  "primary_result_sha256": "2115d22cc88e88794b8f319cbb2c75d8635638c30f39f04c978825adbb4b17ab",
+  "fixed_hz": 0.0,
+  "carrier_db_above_shared_local_median": {
+    "0": 43.235050201416016,
+    "-87": 43.34615707397461
+  },
+  "held_unshifted": {
+    "prefix_zero_hz": {
+      "76-114": {
+        "two_second_cells": 19,
+        "cells_r_at_least_050": 2,
+        "median_r": 0.28216262111760154,
+        "displaced_median_r": 0.0010664968731822287,
+        "median_advantage": 0.2864812577849345,
+        "passed": false
+      },
+      "138-201": {
+        "two_second_cells": 31,
+        "cells_r_at_least_050": 12,
+        "median_r": 0.455779722915141,
+        "displaced_median_r": 0.0014049585200872302,
+        "median_advantage": 0.43213105720105716,
+        "passed": false
+      },
+      "225-287": {
+        "two_second_cells": 31,
+        "cells_r_at_least_050": 21,
+        "median_r": 0.6231474457090821,
+        "displaced_median_r": -0.007550396315918162,
+        "median_advantage": 0.6076769987842453,
+        "passed": true
+      }
+    },
+    "full_minus87_hz": {
+      "76-114": {
+        "two_second_cells": 19,
+        "cells_r_at_least_050": 0,
+        "median_r": 0.012626906022328351,
+        "displaced_median_r": 0.002089940670456414,
+        "median_advantage": 0.021811487542120974,
+        "passed": false
+      },
+      "138-201": {
+        "two_second_cells": 31,
+        "cells_r_at_least_050": 0,
+        "median_r": 0.12710099176956907,
+        "displaced_median_r": 0.0035730826564433367,
+        "median_advantage": 0.1324508626619429,
+        "passed": false
+      },
+      "225-287": {
+        "two_second_cells": 31,
+        "cells_r_at_least_050": 2,
+        "median_r": 0.20947640879250867,
+        "displaced_median_r": 0.0001741880270396943,
+        "median_advantage": 0.21881479628908201,
+        "passed": false
+      }
+    }
+  },
+  "passed": true
+}
