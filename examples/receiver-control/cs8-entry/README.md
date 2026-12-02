@@ -53,3 +53,17 @@ python examples/dec01/direct-acoustics/check_reception.py work/nov19-diversity -
 ```
 
 The checker independently reads both reports and the underlying exports. Report and packet-provenance hashes include local paths. The original IQ, primary MSC and direct acoustic exports have content hashes that can be compared across work directories.
+
+### Signed excitation samples and pitch
+
+On December 2, separate default and diversity invocations consumed the same 298,538,240 original IQ pairs. The default output and the diversity run’s primary output matched byte for byte on the MSC, signalling, direct slot projection and both new speech exports. Both reproduced the historical primary MSC hash, and all five prior innovation arrays matched their original contents in each assembly. [Follow-on verification and commands](whole-nov19-pulse-pitch.json)
+
+| Observation from the complete recording | Primary | Three estimators |
+|---|---:|---:|
+| Additional signed nonzero samples on incomplete speech tracks | 1,345 | 1,345 |
+| 20 ms slots containing those additional nonzeros | 1,198 | 1,198 |
+| VOICED subframes with predictor-period bounds | 6,232 | 6,232 |
+| Exact changes in VOICED predictor period between subframes | 3,110 | 3,110 |
+| TCX20 slots with predictor-period bounds | 3,049 | 3,068 |
+
+The additional speech excitation included 642 positive and 703 negative unit samples, plus 296,802 exact zeros. All four subframes in 1,558 VOICED words had bounds. The absolute periods remained unresolved throughout those words. The measured changes are exact differences in 12.8 kHz core samples. The TCX estimates gave octave 2 for 452 slots in each assembly. Both receivers supplied zero complete programme words on this capture. [Partial-track field definition](../../dec01/direct-acoustics/partial-tracks/README.md) · [TCX predictor bounds](../../dec01/direct-acoustics/tcx-ltp-pitch/README.md)

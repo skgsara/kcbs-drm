@@ -1,0 +1,191 @@
+{
+  "stock_protocol_sha256": "89943de92a2f7b50a11314b50a5a655afd171a0e7637e2eaeb5e20aef8241b52",
+  "previous_receipt_sha256": "0ac270ff67385d7fba56335d43d032e5e5075ef799d14418a4dc330b024e37ab",
+  "stock_scorer_sha256": "027721b6f328209bc88f96694c4f58ecbff403f18646a25ee6d3678407f14c8b",
+  "reader_sha256": "7dedd4bcc13de34a885dcabcf2e4d41d7d515c557a60658380fd9f1931da0688",
+  "baseline_reader_sha256": "d4d0a0cc200d6d3821823585e2af51ce36233486903db1fc6362974210bcf6ff",
+  "dataset": "Four open A1 development sources. Stock pre-shaping 12.8 kHz innovation samples.",
+  "compared_modes": "SWB/TBE sharpened GENERIC 0x50\u201353 and VOICED 0x58\u20135B",
+  "sources": [
+    {
+      "source": "librivox-ko-hyun-01",
+      "stream_sha256": "b4c2bfb0b5d55bc439e1ca05ad2cdb24079229e290916e1cce4704b534f1cbf3",
+      "stock_pcm_sha256": "8106cd8a71d2cdb6c98f1ac4f198cddc6705860e0d4def939a9a80a44f6dcf28",
+      "oracle_vector_sha256": "ad5fc3528d88c042ee2f685fb328ff5df20a6cdd23b14b274b1582817470d073",
+      "eligible_frames": 4424,
+      "eligible_subframes": 17696,
+      "exact_matches": 716523,
+      "mismatches": 0,
+      "poison_mismatches": 0,
+      "counts": {
+        "eligible_samples": 1132544,
+        "baseline_known": 454352,
+        "total_known": 716523,
+        "additional_known": 262171,
+        "additional_zero": 260307,
+        "additional_nonzero": 1864,
+        "eligible_energy": 123246,
+        "baseline_energy": 42499,
+        "observed_energy": 44363,
+        "additional_energy": 1864
+      },
+      "fractions": {
+        "baseline_sample_fraction": 0.40117823236889694,
+        "total_sample_fraction": 0.6326668102961122,
+        "baseline_energy_fraction": 0.34483066387550104,
+        "total_energy_fraction": 0.35995488697401945,
+        "additional_energy_fraction": 0.01512422309851841
+      },
+      "additional_amplitude_counts": {
+        "-2": 0,
+        "-1": 921,
+        "0": 260307,
+        "1": 943,
+        "2": 0
+      },
+      "negative_control": {
+        "frame": 70,
+        "subframe": 0,
+        "sample": 3,
+        "originally_reported": 0,
+        "corrupted": 1,
+        "additional_sample": true,
+        "mismatches": 1
+      }
+    },
+    {
+      "source": "librivox-en-spc160-duringmusic",
+      "stream_sha256": "e32be02b138700c038a2fdaec058795e62cf7492d76fee8204c0d38a9252dbf7",
+      "stock_pcm_sha256": "99fa684dae568fe1eaa6c6fe76dbf11d6b53d93fb54b6e252d502028426f8e1e",
+      "oracle_vector_sha256": "dfa2cd04c00b72c701507faca4565a4b93ea0f45802cbdc7824f2020d92746cf",
+      "eligible_frames": 1423,
+      "eligible_subframes": 5692,
+      "exact_matches": 232164,
+      "mismatches": 0,
+      "poison_mismatches": 0,
+      "counts": {
+        "eligible_samples": 364288,
+        "baseline_known": 150816,
+        "total_known": 232164,
+        "additional_known": 81348,
+        "additional_zero": 80914,
+        "additional_nonzero": 434,
+        "eligible_energy": 39006,
+        "baseline_energy": 13929,
+        "observed_energy": 14363,
+        "additional_energy": 434
+      },
+      "fractions": {
+        "baseline_sample_fraction": 0.41400210822206607,
+        "total_sample_fraction": 0.6373089423752635,
+        "baseline_energy_fraction": 0.35709890786032916,
+        "total_energy_fraction": 0.3682254012203251,
+        "additional_energy_fraction": 0.011126493359995899
+      },
+      "additional_amplitude_counts": {
+        "-2": 0,
+        "-1": 202,
+        "0": 80914,
+        "1": 232,
+        "2": 0
+      }
+    },
+    {
+      "source": "librivox-en-spc160-withaflower",
+      "stream_sha256": "54767e310b47bca2f62c6f9f252aac581d275439424eea245134206db18608ff",
+      "stock_pcm_sha256": "2be88a1f155b0b404a1423c49e400aef128259633e56281f349f6dfc7a5e713c",
+      "oracle_vector_sha256": "f731ed7f1d0f83ea66c78f022f23129208b63bd209c2e50390f0d7daf7340d7a",
+      "eligible_frames": 1275,
+      "eligible_subframes": 5100,
+      "exact_matches": 207557,
+      "mismatches": 0,
+      "poison_mismatches": 0,
+      "counts": {
+        "eligible_samples": 326400,
+        "baseline_known": 133856,
+        "total_known": 207557,
+        "additional_known": 73701,
+        "additional_zero": 73277,
+        "additional_nonzero": 424,
+        "eligible_energy": 35122,
+        "baseline_energy": 12417,
+        "observed_energy": 12841,
+        "additional_energy": 424
+      },
+      "fractions": {
+        "baseline_sample_fraction": 0.41009803921568627,
+        "total_sample_fraction": 0.6358976715686274,
+        "baseline_energy_fraction": 0.35353909230681624,
+        "total_energy_fraction": 0.36561129776208645,
+        "additional_energy_fraction": 0.0120722054552702
+      },
+      "additional_amplitude_counts": {
+        "-2": 0,
+        "-1": 218,
+        "0": 73277,
+        "1": 206,
+        "2": 0
+      }
+    },
+    {
+      "source": "librivox-en-spc160-anticipation",
+      "stream_sha256": "7e04d59a58dff251f128891501d12105133e170f22c5e09357415fc4cc16769b",
+      "stock_pcm_sha256": "2e2fdce7980c2826e86a2adaba69068519453a7c8bbff90e102268788fe0e8de",
+      "oracle_vector_sha256": "38b5234fcefc332fe36d58faab4c25040d1aab7099e594d395b6cb755f2de260",
+      "eligible_frames": 1736,
+      "eligible_subframes": 6944,
+      "exact_matches": 283263,
+      "mismatches": 0,
+      "poison_mismatches": 0,
+      "counts": {
+        "eligible_samples": 444416,
+        "baseline_known": 184480,
+        "total_known": 283263,
+        "additional_known": 98783,
+        "additional_zero": 98277,
+        "additional_nonzero": 506,
+        "eligible_energy": 48198,
+        "baseline_energy": 17268,
+        "observed_energy": 17774,
+        "additional_energy": 506
+      },
+      "fractions": {
+        "baseline_sample_fraction": 0.4151065668202765,
+        "total_sample_fraction": 0.6373825424827189,
+        "baseline_energy_fraction": 0.35827212747416903,
+        "total_energy_fraction": 0.3687704884020084,
+        "additional_energy_fraction": 0.01049836092783933
+      },
+      "additional_amplitude_counts": {
+        "-2": 0,
+        "-1": 231,
+        "0": 98277,
+        "1": 275,
+        "2": 0
+      }
+    }
+  ],
+  "pooled": {
+    "counts": {
+      "eligible_samples": 2267648,
+      "baseline_known": 923504,
+      "total_known": 1439507,
+      "additional_known": 516003,
+      "additional_zero": 512775,
+      "additional_nonzero": 3228,
+      "eligible_energy": 245572,
+      "baseline_energy": 86113,
+      "observed_energy": 89341,
+      "additional_energy": 3228
+    },
+    "fractions": {
+      "baseline_sample_fraction": 0.4072519191691127,
+      "total_sample_fraction": 0.6348017858150824,
+      "baseline_energy_fraction": 0.35066294202922155,
+      "total_energy_fraction": 0.3638077631000277,
+      "additional_energy_fraction": 0.013144821070806117
+    },
+    "exact_matches": 1439507,
+    "mismatches": 0
+  }
+}

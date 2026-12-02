@@ -5,8 +5,14 @@ import csv
 import hashlib
 import json
 from pathlib import Path
+import sys
 
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
+from evs_direct_partial_pulses import partial_fixed_codebook_pulses
+from evs_voiced_pitch_bounds import voiced_pitch_bounds
+from receiver_acelp_layout import core_field_words
 
 
 def sha256(path):
@@ -125,6 +131,73 @@ def check_music_level(directory, assembly):
     return dict(sha256=sha256(path), **info)
 
 
+def check_array(saved, name, expected):
+    if name not in saved:
+        raise ValueError(f"missing archive field {name}")
+    value = saved[name]
+    if value.dtype != expected.dtype or not np.array_equal(value, expected, equal_nan=True):
+        raise ValueError(f"{name} differs from the directly received observations")
+
+
+def check_positions(saved, prefix, ticks, words, rows, slots):
+    check_array(saved, prefix + "ticks", ticks[rows])
+    check_array(saved, prefix + "slots", slots.astype(np.uint8))
+    check_array(saved, prefix + "mode_octets", words[rows, slots, 0])
+
+
+def check_partial_innovation(saved, summary, projection):
+    if summary.get("partial_samples_format") != "kcbs-direct-partial-innovation-v1":
+        raise ValueError("missing or unsupported partial innovation format")
+    with np.load(projection, allow_pickle=False) as direct:
+        ticks, words, known = (direct[key] for key in ("ticks", "direct_octets", "direct_octet_mask"))
+    samples, exact = partial_fixed_codebook_pulses(core_field_words(words, known), known)
+    complete = exact.reshape(*words.shape[:2], 4, 16, 4).all(axis=-2)
+    complete_samples = np.tile(complete, (1, 1, 1, 16))
+    rows, slots = np.nonzero(complete.any(axis=(-2, -1)))
+    check_positions(saved, "", ticks, words, rows, slots)
+    check_array(saved, "known_tracks", complete[rows, slots])
+    check_array(saved, "pulses", np.where(complete_samples[rows, slots], samples[rows, slots], np.int8(0)))
+
+    # Partial rows have independent coordinates. Some slots have no complete track.
+    additional = exact & ~complete_samples
+    rows, slots = np.nonzero(additional.any(axis=(-2, -1)))
+    check_positions(saved, "partial_", ticks, words, rows, slots)
+    mask = additional[rows, slots]
+    check_array(saved, "partial_known_samples_packed", np.packbits(mask, axis=-1, bitorder="big"))
+    signed = samples[rows, slots]
+    indices = np.flatnonzero(mask & (signed != 0))
+    values = signed.ravel()[indices]
+    check_array(saved, "partial_nonzero_flat_indices", indices.astype(np.uint64))
+    check_array(saved, "partial_nonzero_values", values)
+    counts = dict(slots_with_partial_samples=len(rows), partial_exact_samples=int(mask.sum()),
+                  partial_nonzero_samples=len(values))
+    if any(summary.get(key) != count for key, count in counts.items()):
+        raise ValueError("partial innovation totals disagree with the direct projection")
+    return dict(**counts, exact_zero_samples=int(mask.sum()) - len(values),
+                positive_samples=int(np.count_nonzero(values > 0)), negative_samples=int(np.count_nonzero(values < 0)))
+
+
+def check_voiced_pitch(directory, assembly):
+    summary = assembly["direct_voiced_pitch"]
+    if summary.get("format") != "evs-voiced-pitch-bounds-v1":
+        raise ValueError("missing or unsupported VOICED pitch bounds format")
+    with np.load(directory / assembly["direct_slots"]["file"], allow_pickle=False) as direct:
+        ticks, words, known = (direct[key] for key in ("ticks", "direct_octets", "direct_octet_mask"))
+    low, high, change = voiced_pitch_bounds(words, known)
+    rows, slots = np.nonzero(np.isfinite(low[..., 0]))
+    path = directory / summary["file"]
+    with np.load(path, allow_pickle=False) as saved:
+        check_positions(saved, "", ticks, words, rows, slots)
+        for key, expected in (("lag_low", low), ("lag_high", high), ("exact_change", change)):
+            check_array(saved, key, expected[rows, slots].astype(np.float32))
+    bounded, changes = np.isfinite(low[rows, slots]), np.isfinite(change[rows, slots])
+    counts = dict(frames_with_bounds=len(rows), bounded_subframes=int(bounded.sum()), exact_changes=int(changes.sum()))
+    if any(summary.get(key) != count for key, count in counts.items()):
+        raise ValueError(f"VOICED pitch counts disagree in {path}")
+    return dict(sha256=sha256(path), **counts, bounded_by_subframe=bounded.sum(axis=0).tolist(),
+                exact_changes_by_subframe=changes.sum(axis=0).tolist())
+
+
 def check(directory, assembly):
     fields = assembly["direct_acoustics"]
     table = directory / fields["file"]
@@ -155,6 +228,7 @@ def check(directory, assembly):
                 raise ValueError(f"inconsistent {lag_field} in {row}")
     innovation = assembly["direct_innovation"]
     archive = directory / innovation["file"]
+    partial = None
     with np.load(archive, allow_pickle=False) as saved:
         tracks, pulses = saved["known_tracks"], saved["pulses"]
         coords = list(zip(saved["ticks"].tolist(), saved["slots"].tolist(), strict=True))
@@ -167,6 +241,9 @@ def check(directory, assembly):
                         or not np.all(projected["direct_octet_mask"][word_rows, slots, 0])
                         or not np.array_equal(saved["mode_octets"], projected["direct_octets"][word_rows, slots, 0])):
                     raise ValueError(f"innovation modes differ from received octets in {archive}")
+        if ("slots_with_partial_samples" in innovation or any(key.startswith("partial_") for key in innovation)
+                or any(key.startswith("partial_") for key in saved.files)):
+            partial = check_partial_innovation(saved, innovation, directory / assembly["direct_slots"]["file"])
     n = len(coords)
     if (len(set(coords)) != n or tracks.shape != (n, 4, 4) or pulses.shape != (n, 4, 64)
             or tracks.dtype != np.bool_ or pulses.dtype != np.int8):
@@ -209,6 +286,10 @@ def check(directory, assembly):
         result["assembled_text"] = dict(sha256=sha256(path), **summary)
     if "estimated_tcx_music_level" in assembly:
         result["estimated_tcx_music_level"] = check_music_level(directory, assembly)
+    if partial is not None:
+        result["partial_innovation"] = partial
+    if "direct_voiced_pitch" in assembly:
+        result["voiced_pitch"] = check_voiced_pitch(directory, assembly)
     return result
 
 
@@ -229,13 +310,14 @@ def receipt(directory, default_run=None):
         if default_report != primary:
             raise ValueError("the two-argument receiver's primary report differs from the diversity run")
         files = ["rf/msc.bin", "rf/signalling.bits"]
-        files.extend(default_report[key]["file"] for key in ("direct_slots", "direct_acoustics", "direct_innovation",
-                                                              "direct_gsc_envelope", "direct_hq_switch"))
-        if "direct_lsf_residual" in default_report:
-            files.append(default_report["direct_lsf_residual"]["file"])
+        files.extend(default_report[key]["file"] for key in ("direct_slots", "direct_acoustics", "direct_innovation"))
+        files.extend(default_report[key]["file"] for key in ("direct_gsc_envelope", "direct_hq_switch", "direct_lsf_residual")
+                     if key in default_report)
         level = default_report.get("estimated_tcx_music_level", {})
         if "file" in level:
             files.append(level["file"])
+        if "direct_voiced_pitch" in default_report:
+            files.append(default_report["direct_voiced_pitch"]["file"])
         digests = {file: sha256(default_run / file) for file in files}
         if any(sha256(directory / file) != digest for file, digest in digests.items()):
             raise ValueError("the two-argument receiver has a different primary output")

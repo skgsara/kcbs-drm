@@ -18,6 +18,7 @@ from drm_row_alignment import ROW_BYTES, read_msc, valid_packets
 from evs_direct_gsc_envelope import export_gsc_envelope
 from evs_direct_hq_switch import export_hq_switch_tracks
 from evs_direct_lsf_residual import export_lsf_residual
+from evs_voiced_pitch_bounds import export_voiced_pitch
 from extract_iq_channel import extract
 from inspect_drm_signalling import inspect_file
 from project_evs_group import save_packet_projection
@@ -133,6 +134,9 @@ def add_broadcast_outputs(report, out, transport_dir, services_by_dump):
         residual_path = transport_dir / "direct-lsf-residual.npz"
         residual = export_lsf_residual(projection, residual_path)
         report["direct_lsf_residual"] = dict(file=str(residual_path.relative_to(out)), **residual)
+        pitch_path = transport_dir / "voiced-pitch-bounds.npz"
+        pitch = export_voiced_pitch(projection, pitch_path)
+        report["direct_voiced_pitch"] = dict(file=str(pitch_path.relative_to(out)), **pitch)
         envelope_path = transport_dir / "direct-gsc-envelope.npz"
         envelope = export_gsc_envelope(projection, envelope_path)
         report["direct_gsc_envelope"] = dict(file=str(envelope_path.relative_to(out)), **envelope)

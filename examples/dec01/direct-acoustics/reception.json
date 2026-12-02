@@ -2,7 +2,7 @@
   {
     "iq_name": "web888.web-sdr.net_2026-11-15T10_58_00Z_3205.00_iq.wav",
     "iq_sha256": "39d8c862b82af3797531f4df53c374c220f89e6d95e8c1746000c445633959f0",
-    "report_sha256": "16b5b98386fb63963247300b008bec10ea7d06179c8daefcca8807a505797001",
+    "report_sha256": "ba2f114526e83b01909c8fb5d119e8fcf97fa31a9f91a8d6402cea6e1ffc15f8",
     "primary": {
       "complete_groups": 109,
       "complete_group_modes": {
@@ -146,7 +146,7 @@
       "known_tracks": 19352,
       "signed_unit_pulses": 28261,
       "fully_observed_subframes": 0,
-      "innovation_sha256": "8f8582c63f3ff2ebd3b560a72854de6204d78115e8075dd6df3614e34d93646b",
+      "innovation_sha256": "487703717f803c85af4dae71c8425acea8eb04a5d0c00c688d305bb59e6d9a59",
       "verified_words": 0,
       "gsc": {
         "sha256": "8a58c185e78ab74a97591604bba2872701ce004b3f8c9e54d748ec4270d52554",
@@ -200,7 +200,7 @@
         ]
       },
       "assembled_text": {
-        "sha256": "68ff7ad28bae899d14392a1f4482fe6fc1d59df48c4ff8dfd807caaf0a9522b6",
+        "sha256": "b1015dbbdc8195478830131881c3eab334ac4a8e23cfc15f4e2e64e3c2a51403",
         "file": "transport/assembled-text.json",
         "records": 0,
         "blocks_checked": 366
@@ -216,6 +216,32 @@
         "coordinates": "tick = 3 * counter + phase. The slot is 0..19. Run endpoints are inclusive tick * 20 + slot.",
         "validation": "examples/dec01/direct-acoustics/on-air-level/receiver-validation.json",
         "file": "transport/estimated-tcx-music-level.csv"
+      },
+      "partial_innovation": {
+        "slots_with_partial_samples": 2970,
+        "partial_exact_samples": 172706,
+        "partial_nonzero_samples": 1056,
+        "exact_zero_samples": 171650,
+        "positive_samples": 558,
+        "negative_samples": 498
+      },
+      "voiced_pitch": {
+        "sha256": "33bc4c1107804dbf5f1711a27da63bfd5e0b444cae6d54def0c3fffa594580f3",
+        "frames_with_bounds": 1436,
+        "bounded_subframes": 5744,
+        "exact_changes": 2870,
+        "bounded_by_subframe": [
+          1436,
+          1436,
+          1436,
+          1436
+        ],
+        "exact_changes_by_subframe": [
+          0,
+          0,
+          1435,
+          1435
+        ]
       }
     },
     "diversity": {
@@ -361,7 +387,7 @@
       "known_tracks": 20010,
       "signed_unit_pulses": 29219,
       "fully_observed_subframes": 0,
-      "innovation_sha256": "3353d4a1a50020bbc416fc01e5001bd6443e4c9c5ba3d9e31aa014a10e1fe0b3",
+      "innovation_sha256": "8babf6311abf111172c21cc478a13275c9385f317cbf9d137310ab40a126443d",
       "verified_words": 0,
       "gsc": {
         "sha256": "12496e7ba8fcc1421a9b174fe7bb77c9000b8a56aa3536aeca983f919408bdfa",
@@ -415,7 +441,7 @@
         ]
       },
       "assembled_text": {
-        "sha256": "f6d094fd2781cad7f43d1385ba7cd653b2560f71f4093f23a7de124b3d751b3b",
+        "sha256": "e9349cc550f5431bec20baa514ea891373aee8f9c9f81002e6dd89576fdf648c",
         "file": "diversity/transport/assembled-text.json",
         "records": 0,
         "blocks_checked": 389
@@ -431,10 +457,36 @@
         "coordinates": "tick = 3 * counter + phase. The slot is 0..19. Run endpoints are inclusive tick * 20 + slot.",
         "validation": "examples/dec01/direct-acoustics/on-air-level/receiver-validation.json",
         "file": "diversity/transport/estimated-tcx-music-level.csv"
+      },
+      "partial_innovation": {
+        "slots_with_partial_samples": 3072,
+        "partial_exact_samples": 178496,
+        "partial_nonzero_samples": 1083,
+        "exact_zero_samples": 177413,
+        "positive_samples": 570,
+        "negative_samples": 513
+      },
+      "voiced_pitch": {
+        "sha256": "c58da00071c49b02782c64660fc1925ad1051f5af26a445f546e2fa15d7104fd",
+        "frames_with_bounds": 1481,
+        "bounded_subframes": 5915,
+        "exact_changes": 2954,
+        "bounded_by_subframe": [
+          1481,
+          1478,
+          1478,
+          1478
+        ],
+        "exact_changes_by_subframe": [
+          0,
+          0,
+          1477,
+          1477
+        ]
       }
     },
     "default_command": {
-      "report_sha256": "00b9a173f3b9febb3a438518eaf71d437b6a9c68eeccf7892634123b041a63d8",
+      "report_sha256": "c47df03a05f10e82f930ea012a8c4a776f0f32705289159d53d1e214879006c3",
       "consumed_sample_pairs": 2398720,
       "status": "transport_only",
       "pcm_samples": 0,
@@ -443,18 +495,19 @@
         "rf/signalling.bits": "d2d66167d5496dc3c942daf5401184dc86d6c30c29ff7107fa0d68ee0abcfd1d",
         "transport/direct-slots.npz": "6d52203d3606a48e80ca2fc2bd61bcd2efaa8aafb6cf7b3ee26e7d9b1c81d9d7",
         "transport/acoustic-fields.csv": "2e5cf37e4190e6b145ceeb0489222d6183ace934882aca767b99a53419d01068",
-        "transport/direct-innovation.npz": "8f8582c63f3ff2ebd3b560a72854de6204d78115e8075dd6df3614e34d93646b",
+        "transport/direct-innovation.npz": "487703717f803c85af4dae71c8425acea8eb04a5d0c00c688d305bb59e6d9a59",
         "transport/direct-gsc-envelope.npz": "8a58c185e78ab74a97591604bba2872701ce004b3f8c9e54d748ec4270d52554",
         "transport/direct-hq-switch.npz": "73528b059ff6ffd86d3cd499dd63eb9d3d23b1297caac263799711ece32415b9",
         "transport/direct-lsf-residual.npz": "0fbc9e48872d10db7710ab014d1f16ff1966f09fd2667db40743f44f83cd1086",
-        "transport/estimated-tcx-music-level.csv": "2f668c82b87d87b65997cad18ae91fa3c0b035d6f3f9c816ad93c6fe6ce6cb50"
+        "transport/estimated-tcx-music-level.csv": "2f668c82b87d87b65997cad18ae91fa3c0b035d6f3f9c816ad93c6fe6ce6cb50",
+        "transport/voiced-pitch-bounds.npz": "33bc4c1107804dbf5f1711a27da63bfd5e0b444cae6d54def0c3fffa594580f3"
       }
     }
   },
   {
     "iq_name": "6140you.wav",
     "iq_sha256": "b89fe1a2e518064c59fbd8fa4c97a8f297337ab8ac49044879d7d6d3c7c6718b",
-    "report_sha256": "71ce76ec8408d1867a0abc1d5e942f46dc17fb5bf76ab1747207f57c1627240e",
+    "report_sha256": "6e60aaf7bcbbdffc85c4298e49b66a08745b221442cefb97cff8b432c6814a66",
     "primary": {
       "complete_groups": 118,
       "complete_group_modes": {
@@ -583,7 +636,7 @@
       "known_tracks": 39021,
       "signed_unit_pulses": 57279,
       "fully_observed_subframes": 0,
-      "innovation_sha256": "ad157eefcc40eb8c7041a5de6ccaa8e0cd860d72cd39f99e45b8e9839b1738eb",
+      "innovation_sha256": "8fe06eed1804f6daa3c4ee1fe0f590850ddd7a2de258578d1e826d6d76517a73",
       "verified_words": 0,
       "gsc": {
         "sha256": "564cb6b7c4de59a38ce6cd8a9676c2456bfe614a96c5b5d833478e07cca30296",
@@ -637,7 +690,7 @@
         ]
       },
       "assembled_text": {
-        "sha256": "f49edb933bf4c02113b2cf8d251982fa1d88f352e77dbcb4d24f438c808352f8",
+        "sha256": "ff55f6dc83a7d185924260cad74e6d6b17ea2ff8322ed97c7b7c13dcf6104391",
         "file": "transport/assembled-text.json",
         "records": 0,
         "blocks_checked": 410
@@ -653,6 +706,32 @@
         "coordinates": "tick = 3 * counter + phase. The slot is 0..19. Run endpoints are inclusive tick * 20 + slot.",
         "validation": "examples/dec01/direct-acoustics/on-air-level/receiver-validation.json",
         "file": "transport/estimated-tcx-music-level.csv"
+      },
+      "partial_innovation": {
+        "slots_with_partial_samples": 6094,
+        "partial_exact_samples": 359825,
+        "partial_nonzero_samples": 2515,
+        "exact_zero_samples": 357310,
+        "positive_samples": 1300,
+        "negative_samples": 1215
+      },
+      "voiced_pitch": {
+        "sha256": "c3d3d5f0e9ab32f0ca6ca08ac955411077df01f16aa4f6a312546d3bbda1a38a",
+        "frames_with_bounds": 3587,
+        "bounded_subframes": 14345,
+        "exact_changes": 7171,
+        "bounded_by_subframe": [
+          3587,
+          3586,
+          3586,
+          3586
+        ],
+        "exact_changes_by_subframe": [
+          0,
+          0,
+          3585,
+          3586
+        ]
       }
     },
     "diversity": {
@@ -783,7 +862,7 @@
       "known_tracks": 43533,
       "signed_unit_pulses": 63855,
       "fully_observed_subframes": 0,
-      "innovation_sha256": "6cc8026fb09110bd04c14c35f8dfd9f04abedbb5d2b5fca9c70c7dd533c42615",
+      "innovation_sha256": "4cf38a60616b6bc4a8042804cd54878b98908888100c222d8fa4d9c5afb92f65",
       "verified_words": 0,
       "gsc": {
         "sha256": "f2702e9a3aa7cc4a62d9c88dfce7cf1ce371f5bd2bd5e556c165398ac7364c5d",
@@ -837,7 +916,7 @@
         ]
       },
       "assembled_text": {
-        "sha256": "a715d285100800f733f82809e3c817510e130bc1d62e836b66618626430215b6",
+        "sha256": "5c1bb84f41bbf6a03391b002806f40ba6108693fc4f93d5fdf981cab6ff15be2",
         "file": "diversity/transport/assembled-text.json",
         "records": 0,
         "blocks_checked": 453
@@ -853,10 +932,36 @@
         "coordinates": "tick = 3 * counter + phase. The slot is 0..19. Run endpoints are inclusive tick * 20 + slot.",
         "validation": "examples/dec01/direct-acoustics/on-air-level/receiver-validation.json",
         "file": "diversity/transport/estimated-tcx-music-level.csv"
+      },
+      "partial_innovation": {
+        "slots_with_partial_samples": 6781,
+        "partial_exact_samples": 399568,
+        "partial_nonzero_samples": 2725,
+        "exact_zero_samples": 396843,
+        "positive_samples": 1385,
+        "negative_samples": 1340
+      },
+      "voiced_pitch": {
+        "sha256": "1bf8a3797b29fa622ff84ee0ea30acc070de50b09e4850f7817ec02cf82c205b",
+        "frames_with_bounds": 3890,
+        "bounded_subframes": 15551,
+        "exact_changes": 7773,
+        "bounded_by_subframe": [
+          3890,
+          3887,
+          3887,
+          3887
+        ],
+        "exact_changes_by_subframe": [
+          0,
+          0,
+          3886,
+          3887
+        ]
       }
     },
     "default_command": {
-      "report_sha256": "dd4365eae4890017b73cb5c62d32291b4a4513e63a760577901d8e1e94341612",
+      "report_sha256": "d15c740f6a1658294383fdb74f5e5463e40b26a1e3f1e09fbfff0956dd22bb83",
       "consumed_sample_pairs": 6979584,
       "status": "transport_only",
       "pcm_samples": 0,
@@ -865,11 +970,12 @@
         "rf/signalling.bits": "e0ecc3f6a2ae26e0d04d47a46354e84e00fa1ff6da36d627f953e3f017e7bd35",
         "transport/direct-slots.npz": "9eb543f204207dbf7886d07f34c32558a0f4448ccdb7d0fe721e6fa63e4bb33b",
         "transport/acoustic-fields.csv": "82c084b470eb9c1412aa4445203f74cefea5335d750c588c498c3aaeb61d570e",
-        "transport/direct-innovation.npz": "ad157eefcc40eb8c7041a5de6ccaa8e0cd860d72cd39f99e45b8e9839b1738eb",
+        "transport/direct-innovation.npz": "8fe06eed1804f6daa3c4ee1fe0f590850ddd7a2de258578d1e826d6d76517a73",
         "transport/direct-gsc-envelope.npz": "564cb6b7c4de59a38ce6cd8a9676c2456bfe614a96c5b5d833478e07cca30296",
         "transport/direct-hq-switch.npz": "35ace8a2d5cd53b7ca960a9d8711458e9294557fb4e8dc3da56403dd47f562fc",
         "transport/direct-lsf-residual.npz": "3d5b2ca394247d810f95bbf9f3334c9c4007b2c01a95a2df5826055350b02d0a",
-        "transport/estimated-tcx-music-level.csv": "4823e50ab7512098332c102b779edfd526d8e819fd139d521ddcec6823af9f97"
+        "transport/estimated-tcx-music-level.csv": "4823e50ab7512098332c102b779edfd526d8e819fd139d521ddcec6823af9f97",
+        "transport/voiced-pitch-bounds.npz": "c3d3d5f0e9ab32f0ca6ca08ac955411077df01f16aa4f6a312546d3bbda1a38a"
       }
     }
   }

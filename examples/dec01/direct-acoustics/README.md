@@ -11,9 +11,12 @@ The receiver uses the packet layout previously verified on both November 27 freq
 | GENERIC mid-frame pitch indices | 1,591 | 2,883 |
 | Unambiguous mid-frame pitch periods | 666 | 432 |
 | Additional exact periods in GENERIC subframe 3 | 666 | 432 |
+| VOICED subframes with bounded pitch periods | 5,915 | 15,551 |
+| Exact pitch-period changes within VOICED words | 2,954 | 7,773 |
 | Subframes with a directly observed gain pair | 4,549 | 10,669 |
 | Slots with signed excitation pulse tracks | 3,070 | 6,776 |
 | Complete pulse tracks | 20,010 | 43,533 |
+| Additional signed nonzero samples on incomplete tracks | 1,083 | 2,725 |
 | Slots with directly observed superhigh-band controls | 3,069 | 6,770 |
 | Slots with complete relative 0–2.8 kHz GSC excitation shape | 0 | 511 |
 | Slots with complete absolute 2.8–6.4 kHz GSC excitation targets | 1,281 | 1,264 |
@@ -36,6 +39,8 @@ The receiver uses the packet layout previously verified on both November 27 freq
 | Complete 264-bit words | 0 | 0 |
 
 The report counts each slot once per assembly. Field rows can include CRC-valid packets from an incomplete unit. Primary reception and diversity overlap. The receipt includes both assemblies, the IQ hashes, the CSV and pulse-archive hashes, and counts recomputed from both exports. [Recording receipts](reception.json)
+
+The public EVS decoder confirmed 17,148 received pitch bounds, 8,567 exact lag changes and every reported signed sample in the four open speech controls. Driving a speech synthesizer with midpoint delays from the new bounds raised its agreement with the independently measured acoustic pitch from 5.8% to 41.6% on 2,813 periodic windows. The median whole-recording eSTOI rose from 0.218 to 0.231 and the Korean score from 0.056 to 0.085. Additional pulses alone had negligible effect on eSTOI. [Pitch bounds](voiced-pitch/README.md) · [Pulse energy and validation](partial-tracks/README.md) · [Waveform and shuffle comparisons](pulse-lpc-waveform/voiced/README.md)
 
 ## Reading the exports
 
