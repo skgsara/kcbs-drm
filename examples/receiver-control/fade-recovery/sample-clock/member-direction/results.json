@@ -1,0 +1,129 @@
+{
+  "protocol": "a1295c507830e69a7474b2eeaabc952b6e8f69a765fd0757caa6aa8b654d328b",
+  "code": "9cfc7809abb0fbe10a4bb7216e1adc9a2f8b6022693fe82404fe23441de76853",
+  "positive_native_receipt": "72ce8058fab496fd0d1a573df2c8790150eaab1fe32d435608ccc54c402b2070",
+  "applied_ppm": 13.257575757575758,
+  "original_iq_sha256": "bda3f500aaab2032de0e93c493e87650767be1504b29085679cf7082e4b5b952",
+  "nominal_centered_sha256": "9fe23fc65e7bc924020bb8a31e886693648dadfee3a8e6e4aa304bff31898be9",
+  "corrected_sha256": "4dd66a2426640e5af0a5d06b87208e0bfd4ab078b1384b09a6476cce0344c302",
+  "output_frames": 16419651,
+  "clipped_components": 197,
+  "ratio": [
+    75430,
+    75429
+  ],
+  "profiles": {
+    "wiener": {
+      "profile": "wiener",
+      "iterations": 1,
+      "rows": 3409,
+      "crc_valid_packets": 13517,
+      "msc_sha256": "e02a7128ab3c4cef753965094ec6f0b53694f3562f7000aff08df2c819c57ef3",
+      "fac_sha256": "48dfadb79fbf5238f394c5dc8edf46a6f827dadb6d86555c87424afe4b788c35"
+    },
+    "linear-time": {
+      "profile": "linear-time",
+      "iterations": 2,
+      "rows": 3410,
+      "crc_valid_packets": 13499,
+      "msc_sha256": "cd95ede7538101fd647ed1d41efa3c4f270af024d2643e27111de955e8b87323",
+      "fac_sha256": "1700cd11bb9f7d88ddcfbf621d479a169255ca74ca3e9a6ca49152eab4af1674"
+    }
+  },
+  "baseline": {
+    "packets": 13446,
+    "units": 3357,
+    "groups": 1113,
+    "slots_with_any_direct_bits": 67240,
+    "slots_with_mode": 67237,
+    "direct_bits": 11832336,
+    "all_direct_words": 67224,
+    "longest_run": 15920,
+    "wire_witnesses": 122300,
+    "hashes": {
+      "packets.npz": "215bdf7807a35ddfd94886108a196ce090dbac3f9bb3733d0d862624ae917edc",
+      "data_units.npz": "e5cc05708bcad937f819fb963b188a3d8abbf30dd4cbfb4f012ca2ebdbdf7935",
+      "groups.npz": "0a36de678c3a823916d3cd91d288a659aceab0660c1cbd954cfb77b869519b5e",
+      "direct-slots.npz": "3cfa51f979867ea57ce65b6c7682210ca40a7e4492697690a81b5d3f2f9a591b"
+    }
+  },
+  "combined": {
+    "packets": 13446,
+    "units": 3357,
+    "groups": 1113,
+    "slots_with_any_direct_bits": 67240,
+    "slots_with_mode": 67237,
+    "direct_bits": 11832336,
+    "all_direct_words": 67224,
+    "longest_run": 15920,
+    "wire_witnesses": 149035,
+    "hashes": {
+      "packets.npz": "215bdf7807a35ddfd94886108a196ce090dbac3f9bb3733d0d862624ae917edc",
+      "data_units.npz": "e5cc05708bcad937f819fb963b188a3d8abbf30dd4cbfb4f012ca2ebdbdf7935",
+      "groups.npz": "0a36de678c3a823916d3cd91d288a659aceab0660c1cbd954cfb77b869519b5e",
+      "direct-slots.npz": "3cfa51f979867ea57ce65b6c7682210ca40a7e4492697690a81b5d3f2f9a591b"
+    },
+    "retention": {
+      "byte_comparisons": {
+        "packets": {
+          "old": 13446,
+          "combined": 13446,
+          "added": 0,
+          "missing": 0,
+          "different": 0
+        },
+        "units": {
+          "old": 3357,
+          "combined": 3357,
+          "added": 0,
+          "missing": 0,
+          "different": 0
+        },
+        "groups": {
+          "old": 1113,
+          "combined": 1113,
+          "added": 0,
+          "missing": 0,
+          "different": 0
+        }
+      },
+      "baseline": {
+        "packets": 13446,
+        "units": 3357,
+        "groups": 1113,
+        "slots_with_any_direct_bits": 67240,
+        "slots_with_mode": 67237,
+        "direct_bits": 11832336
+      },
+      "combined": {
+        "packets": 13446,
+        "units": 3357,
+        "groups": 1113,
+        "slots_with_any_direct_bits": 67240,
+        "slots_with_mode": 67237,
+        "direct_bits": 11832336
+      },
+      "gains": {
+        "packets": 0,
+        "units": 0,
+        "groups": 0,
+        "slots_with_any_direct_bits": 0,
+        "slots_with_mode": 0,
+        "direct_bits": 0
+      },
+      "added_group_counters": [],
+      "new_packet_witnessing_dumps": {},
+      "new_packets_bracketed_in_native_order_by_old_packet_ticks": 0,
+      "native_dumps_with_monotone_counter_phase_order": 59,
+      "baseline_wire_witnesses_checked": 122300,
+      "combined_wire_witnesses_checked": 149035
+    }
+  },
+  "new_packets": [],
+  "new_units": [],
+  "new_groups": [],
+  "new_22octet_words": [],
+  "shared_new_packets": [],
+  "shared_new_words": [],
+  "includes_counter_43908104": false
+}

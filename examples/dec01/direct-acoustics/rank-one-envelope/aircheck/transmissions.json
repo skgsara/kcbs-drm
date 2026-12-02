@@ -1,0 +1,480 @@
+{
+  "emission": "new file-only EF0201 experiment with a historical KCBS listening recording as transmitter input",
+  "protocol_sha256": "420b3fda6cf9430461a75415f56e000b2ed074a2dda128907ad55816afa301b9",
+  "initial_speech_screen_sha256": "2e48992d3d720354242789f063b390c4c7fa3edf63e3c9fa38a3dca96db4b84a",
+  "source_manifest_sha256": "1d42d230cef7c62d550dcd5302966438ab03ff7798ef1d00d9640c4c39dcb1f7",
+  "secondary_screen_sha256": "5396e7e1e5c8988d739d4db22796b5c841e4ab5c82ee40ba10c91b5e91dafc1b",
+  "transmitter_sha256": "28b42831322d40647351b2e6612ed6e46258c61aeb17e1a28fe9e48bd71fcd39",
+  "controller_sha256": "730c1d5d1469031e9b65d66768d8f89e7520b32d39178f681e761cd6cc2e11bf",
+  "tool_sha256": {
+    "encoder": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7",
+    "decoder": "e07384175dad995379fb738a79e949cd2d25b002f65ad0fa6bda6b8f7a1f0184",
+    "modulator": "2bce8932cf906866341126d5d670c7ccabd3411af640cbc37899fea6775f12a3",
+    "dream": "3f24768b2a3075ad8cd4be6ada18dadaf695f69ffbb90b6fd38a175459471a82",
+    "rf_reader": "31fe63ef9f01f2f7c577c20b324d6674c8688578e4393298e287cf691fd29ffc",
+    "pack": "c502ade5fd1915c57691e048290c903aeeded635f146ecc04d01379bbe6919fd",
+    "speech_renderer": "2614db994be4afafd64e06b19369f92d2612f9df63447ca01ca8a87f8be6f67a"
+  },
+  "protected_graph_sha256": "b77283eca0d6c0239bcc66bc121b75fb19c7717ed16cc636fbcca18935ee3a63",
+  "protected_equalizer_sha256": "c72dc086c4b7fb7aeff1632aa979d5a8b4d6f375636fb66d846bf34d5aa5aa45",
+  "initial_admitted": [],
+  "admitted": [
+    "oct08",
+    "oct09",
+    "hourly",
+    "oct04_3205"
+  ],
+  "sources": {
+    "oct08": {
+      "files": {
+        "input.pcm": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct08/input.pcm",
+          "sha256": "db99f022f048e6cd2794039e85a09c5c06d25fe1dcb1a1b79bfcbe232152702a"
+        },
+        "input.wav": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct08/input.wav",
+          "sha256": "c6fee1048511874507ee79817087bbf7857820a7012a5c57cb70a3ba56fa1a68"
+        },
+        "speech.192": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct08/speech.192",
+          "sha256": "dc093a4d264a09556ec9570207f7ceaa34daf7afdb392f930cc7601217043792"
+        },
+        "stock.pcm": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct08/stock.pcm",
+          "sha256": "a00971bff671825598ed0e91cb94cd7f90c3b9036ca5a04841fc6684ac19d7a5"
+        },
+        "stock.wav": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct08/stock.wav",
+          "sha256": "3cb9fc8deb8b7f2630e4b26317ccefac2848a527eeeac7c6ce64188d2b218ccf"
+        },
+        "rows.bin": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct08/rows.bin",
+          "sha256": "c914094ecd0845b2e9306923c9a2b2b4745d4fc67e8ddf4cc7d5b4c2aa942702"
+        },
+        "challenge.wav": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct08/challenge.wav",
+          "sha256": "9b680d01e880e55538064ccee95cea7ed82e4794ef9d7358aff329692660207e"
+        },
+        "trimmed.npz": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct08/trimmed.npz",
+          "sha256": "92da6efb741984b2756969e6f8e93aabdf09cb47f5e615df007a317b8798fa1c"
+        },
+        "native/direct-slots.npz": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct08/native/direct-slots.npz",
+          "sha256": "61022cde61b8378e65154b4f586375272280dd5decde2fafd6d43c150172ca08"
+        },
+        "native/report.json": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct08/native/report.json",
+          "sha256": "6518225b16a46b30dff48922ce897ecc6747a0549a80756a77ecf491295b8e28"
+        },
+        "words.npy": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct08/words.npy",
+          "sha256": "b9e98e4f4f64ebe19a8ad504d498e126d7271a5707e8150c9e651cf282e731f7"
+        },
+        "released/estimate-001.wav": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct08/released/estimate-001.wav",
+          "sha256": "a25c7e773863983cbd5ce4f2816ecf8b67370af909eab070f093d55e6de25038"
+        },
+        "protected.wav": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct08/protected.wav",
+          "sha256": "b3abfcf4da2b07ec3b5e4a01411ce3ccac490fee2caa968196a0be9ffab2c877"
+        }
+      },
+      "source_sha256": "c8d6aae6cf4ae650be2a5eb3052db976a6fd2ae868d39389da0583e0fa847e74",
+      "source_rate": 44100,
+      "source_url": "https://static1.squarespace.com/static/5bdb9aa7620b85e2da2e1b88/t/5bebe870b8a0453e2e2083ae/1542504502402/KCBS+Pyongyang+819+kHz+-+0748PM+to+0018AM+-+8th+October+2013.mp3",
+      "source_seconds": [
+        720.0,
+        744.0
+      ],
+      "clip_seconds": 24.0,
+      "speech_seconds": 23.04,
+      "words": 1200,
+      "recovered_observed_octets": 26400,
+      "mode_histogram": {
+        "28": 90,
+        "29": 104,
+        "2a": 70,
+        "2b": 107,
+        "30": 150,
+        "31": 65,
+        "32": 18,
+        "33": 27,
+        "38": 19,
+        "39": 13,
+        "3a": 10,
+        "3b": 4,
+        "50": 68,
+        "51": 86,
+        "52": 48,
+        "53": 61,
+        "58": 118,
+        "59": 53,
+        "5a": 23,
+        "5b": 22,
+        "60": 13,
+        "61": 9,
+        "62": 6,
+        "63": 1,
+        "74": 1,
+        "77": 11,
+        "99": 1,
+        "9a": 2
+      },
+      "bandwidth": {
+        "ac_power_quantile_hz": {
+          "0.95": 875.0,
+          "0.99": 2140.625
+        },
+        "fraction_4k_to_8k": 0.0003665315662573564,
+        "fraction_8k_to_16k": 2.952605034617005e-07
+      },
+      "missing_words": 0,
+      "receipt_sha256": "d4d7f711754a6677cc924db10d2a4ee2bb3155cd48ea2a0407b30dcd68d930d5",
+      "visible_sha256": "c4ffd00d76974202586ae67a829bbe896897655a8b34ccd799177906ce907bbb"
+    },
+    "oct09": {
+      "files": {
+        "input.pcm": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct09/input.pcm",
+          "sha256": "f40a7f6d8356c08cace9fa7d71414e5c50f173cadea490036d9f1d08c013f269"
+        },
+        "input.wav": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct09/input.wav",
+          "sha256": "0608c8cdd85fee8218521099dc9898d1ceb657e896ac7b6103f08b2c42e54d96"
+        },
+        "speech.192": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct09/speech.192",
+          "sha256": "9cfeffcf5e24b017fc580f277eed0d4535a0152b14996f857f19de23fb140094"
+        },
+        "stock.pcm": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct09/stock.pcm",
+          "sha256": "70228132635661acf4d445586dce79993c6741b111fce985d290620b4a521fce"
+        },
+        "stock.wav": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct09/stock.wav",
+          "sha256": "9bfab84d3d101eb44fbf5bfe0367128ba05f987b10538c5a1aec696f86ab7ba4"
+        },
+        "rows.bin": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct09/rows.bin",
+          "sha256": "f2bc7af88331a4d01c5067a384c0a6a3d8ca937b71f234e6da4a6b1c4923852d"
+        },
+        "challenge.wav": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct09/challenge.wav",
+          "sha256": "b4f9e5f06c41b560f3b65c498e4a6743bddcc3190e484e93b11966d4fdaf00dc"
+        },
+        "trimmed.npz": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct09/trimmed.npz",
+          "sha256": "74d93dfc4892475d7c5996a1741ec828657326e5fe1879aad6041ca3b96ac15f"
+        },
+        "native/direct-slots.npz": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct09/native/direct-slots.npz",
+          "sha256": "e28c34b7896f53772e5ddf7d6b0a90ee22e8c678cecfaf6fbe9323770b8b8bc1"
+        },
+        "native/report.json": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct09/native/report.json",
+          "sha256": "6518225b16a46b30dff48922ce897ecc6747a0549a80756a77ecf491295b8e28"
+        },
+        "words.npy": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct09/words.npy",
+          "sha256": "a77fb215e9eadec68fa747b79c5d4b1c394db7058ba0c6166867ed0a203f9412"
+        },
+        "released/estimate-001.wav": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct09/released/estimate-001.wav",
+          "sha256": "08074207b14bf80b82c01f2e68c0d7593e08077aa7cfc6a0d2ef61b17f18e2ab"
+        },
+        "protected.wav": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct09/protected.wav",
+          "sha256": "044c0b732f841c25df119966e93b3b715aed9023da0acf0d340dffe7dd2077ae"
+        }
+      },
+      "source_sha256": "0b15b389881a2a430aa5ec2f6abbc9648ef04d11cfd3b512ffdd55aac8c822b7",
+      "source_rate": 44100,
+      "source_url": "https://static1.squarespace.com/static/5bdb9aa7620b85e2da2e1b88/t/5bebe4d5cd836686b4d793e6/1542504502406/KCBS+Pyongyang+819+kHz+-+0547AM+to+0758AM+-+9th+October+2013.mp3",
+      "source_seconds": [
+        780.0,
+        804.0
+      ],
+      "clip_seconds": 24.0,
+      "speech_seconds": 23.04,
+      "words": 1200,
+      "recovered_observed_octets": 26400,
+      "mode_histogram": {
+        "28": 68,
+        "29": 115,
+        "2a": 37,
+        "2b": 74,
+        "30": 129,
+        "31": 43,
+        "32": 13,
+        "33": 20,
+        "38": 7,
+        "39": 7,
+        "3a": 18,
+        "3b": 3,
+        "50": 59,
+        "51": 122,
+        "52": 50,
+        "53": 93,
+        "58": 179,
+        "59": 65,
+        "5a": 23,
+        "5b": 32,
+        "60": 9,
+        "61": 8,
+        "62": 15,
+        "63": 11
+      },
+      "bandwidth": {
+        "ac_power_quantile_hz": {
+          "0.95": 1203.125,
+          "0.99": 2031.25
+        },
+        "fraction_4k_to_8k": 0.00029202401935837167,
+        "fraction_8k_to_16k": 3.6148422121846186e-07
+      },
+      "missing_words": 0,
+      "receipt_sha256": "09d2f955908fa72b2b048b0c8197e9c1385fee83d3f025de53de3933a03a677d",
+      "visible_sha256": "10442ba02ea41c10488e802aefbc1be0ccddadfe4a4e222605bb31d445fa44d7"
+    },
+    "hourly": {
+      "files": {
+        "input.pcm": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/hourly/input.pcm",
+          "sha256": "4fbe9f6586d946d485ee756bb8631c20b50a826293c9d79e6bf9ad4eb6462186"
+        },
+        "input.wav": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/hourly/input.wav",
+          "sha256": "ce9ce436de1da967c7b9c5563991e3f6adac319d65114080d90b7d447ee63d81"
+        },
+        "speech.192": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/hourly/speech.192",
+          "sha256": "f133d7f8d6c15720d6235c3e3fbdeefa648d0e60d9c2dc27ff6b643360d3dcc3"
+        },
+        "stock.pcm": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/hourly/stock.pcm",
+          "sha256": "e9205b5677e41ed8cd3d3b581d0bb9b7de5e7b50087f6ebdc74d28d2b821a811"
+        },
+        "stock.wav": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/hourly/stock.wav",
+          "sha256": "5c7db0f2870240a9263ccd33c141e29c3d57479079092381594bf46c0828dcc6"
+        },
+        "rows.bin": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/hourly/rows.bin",
+          "sha256": "fca34adfd84c2f581cf3ea93d9e0a1edfdd7b8e09639709970b9bacbabfc57a3"
+        },
+        "challenge.wav": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/hourly/challenge.wav",
+          "sha256": "35ca2fbbff6accd3e9dafe7279c5d37ecebed4408f732c19869414fdb66dca25"
+        },
+        "trimmed.npz": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/hourly/trimmed.npz",
+          "sha256": "1b186399d82ed599edd011ce63610c6e19bd750d5da228d9dfeeb840fd247e09"
+        },
+        "native/direct-slots.npz": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/hourly/native/direct-slots.npz",
+          "sha256": "8558279d6720a4d0b9059b641e45a89b040e5da955394de732d9f2086afa6252"
+        },
+        "native/report.json": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/hourly/native/report.json",
+          "sha256": "6518225b16a46b30dff48922ce897ecc6747a0549a80756a77ecf491295b8e28"
+        },
+        "words.npy": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/hourly/words.npy",
+          "sha256": "667b0efe33391b8c2581b93ffaea38035adfcb328bba6e3872f7241f70b8209d"
+        },
+        "released/estimate-001.wav": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/hourly/released/estimate-001.wav",
+          "sha256": "1aeaa8fc3a61f132c112f856538d28a51bb1c72802528a0c084a2140f0258f5f"
+        },
+        "protected.wav": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/hourly/protected.wav",
+          "sha256": "2bdc82a47589af09db1813ca3a50d963997f4452d6947fdd58a0e0d45b47cdb0"
+        }
+      },
+      "source_sha256": "a870a1f3d37f6f475d7eea6195a4c45285ad6620bbc6f0e231f21e3eee15f71a",
+      "source_rate": 16000,
+      "source_url": "https://archive.org/download/6140-dprk-drm/6140%20DPRK%20DRM.mp3",
+      "source_seconds": [
+        66.0,
+        90.0
+      ],
+      "clip_seconds": 24.0,
+      "speech_seconds": 17.28,
+      "words": 1200,
+      "recovered_observed_octets": 26400,
+      "mode_histogram": {
+        "28": 94,
+        "29": 204,
+        "2a": 22,
+        "2b": 217,
+        "30": 38,
+        "31": 45,
+        "32": 23,
+        "33": 3,
+        "38": 8,
+        "39": 5,
+        "3a": 18,
+        "3b": 15,
+        "3e": 3,
+        "44": 1,
+        "45": 2,
+        "46": 3,
+        "47": 8,
+        "4c": 3,
+        "4e": 14,
+        "4f": 1,
+        "50": 12,
+        "51": 6,
+        "52": 2,
+        "53": 11,
+        "58": 4,
+        "59": 2,
+        "5a": 1,
+        "60": 1,
+        "62": 1,
+        "74": 148,
+        "76": 13,
+        "8b": 9,
+        "99": 1,
+        "9b": 5,
+        "f0": 131,
+        "f1": 10,
+        "f2": 16,
+        "f5": 1,
+        "f6": 13,
+        "f7": 31,
+        "f8": 16,
+        "fa": 1,
+        "fe": 31,
+        "ff": 7
+      },
+      "bandwidth": {
+        "ac_power_quantile_hz": {
+          "0.95": 4203.125,
+          "0.99": 5343.75
+        },
+        "fraction_4k_to_8k": 0.10411193036101753,
+        "fraction_8k_to_16k": 2.14930159699517e-08
+      },
+      "missing_words": 0,
+      "receipt_sha256": "260fe16f392d2850aebd19e6d5e20a19b3ae545db29e0f734288b4f2c38ec689",
+      "visible_sha256": "9edf1204183ad5d05d5d55476e5bf2c30ed65073465ff6457ccd14a50667b039"
+    },
+    "oct04_3205": {
+      "files": {
+        "input.pcm": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct04_3205/input.pcm",
+          "sha256": "bb0dfc7927ce01b6acb17c0ce120730677c84913a842a49b04c4b6ac9769958d"
+        },
+        "input.wav": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct04_3205/input.wav",
+          "sha256": "99babaa06338b0b446d05f0a641b19118dc637da74fce15267703deec3a1633b"
+        },
+        "speech.192": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct04_3205/speech.192",
+          "sha256": "c434e528ef6550d81e433476dbbbe30cba39ac99301953e69a4639b4682e0e22"
+        },
+        "stock.pcm": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct04_3205/stock.pcm",
+          "sha256": "38df1a13eb8eda575f1ec8e4a4bca107976d7d7739b95ba2211188c3cf4f04d0"
+        },
+        "stock.wav": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct04_3205/stock.wav",
+          "sha256": "e7876e2e7505b25a84b2e22dd67faba89d9df79dc56410b0400fda7575f8c45e"
+        },
+        "rows.bin": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct04_3205/rows.bin",
+          "sha256": "90a6394430123ec0d22a472c975705d88a3c457a5ea62e6d4071960b4493b4c1"
+        },
+        "challenge.wav": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct04_3205/challenge.wav",
+          "sha256": "774d829776d0c1caac6af82b4cbb6a35aee75dc5484693c3615c9ad132cbe2c6"
+        },
+        "trimmed.npz": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct04_3205/trimmed.npz",
+          "sha256": "3bd86a706729051794681bedfc2f42886cc0012a949831ce96e3781b75e1bbbe"
+        },
+        "native/direct-slots.npz": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct04_3205/native/direct-slots.npz",
+          "sha256": "1027a2f4700d61a0102b3e798ec94960f63431860bc58990ef600914e0f8b341"
+        },
+        "native/report.json": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct04_3205/native/report.json",
+          "sha256": "6518225b16a46b30dff48922ce897ecc6747a0549a80756a77ecf491295b8e28"
+        },
+        "words.npy": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct04_3205/words.npy",
+          "sha256": "aaa8e43a168f3aa99c02eb9c988a5e67d17bdf33b73438647559d3d6f37910b1"
+        },
+        "released/estimate-001.wav": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct04_3205/released/estimate-001.wav",
+          "sha256": "a84192e27bc23ef6f2840360e1adabb2615fdbc63febf43c6827715f8d58bbee"
+        },
+        "protected.wav": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct04_3205/protected.wav",
+          "sha256": "549d94a9dedd64111ced7adf9207cd94d6f465db380cb5ae1f6cf91c9d73880d"
+        }
+      },
+      "source_sha256": "07d6597c670bfe3b018a84752b8e79209c48e51a0c0aeafe63ecf8090db37c6c",
+      "source_rate": 16000,
+      "source_url": "https://archive.org/download/6140-dprk-drm/KCBS%20DPRK%203205%202022-10-04.mp3",
+      "source_seconds": [
+        106.8,
+        130.8
+      ],
+      "clip_seconds": 24.0,
+      "speech_seconds": 18.72,
+      "words": 1200,
+      "recovered_observed_octets": 26400,
+      "mode_histogram": {
+        "28": 75,
+        "29": 190,
+        "2a": 55,
+        "2b": 239,
+        "30": 13,
+        "31": 15,
+        "32": 12,
+        "33": 3,
+        "38": 16,
+        "39": 21,
+        "3a": 11,
+        "3b": 12,
+        "4c": 11,
+        "4e": 1,
+        "50": 2,
+        "51": 18,
+        "52": 11,
+        "53": 45,
+        "58": 3,
+        "59": 4,
+        "60": 3,
+        "62": 4,
+        "74": 247,
+        "76": 13,
+        "77": 4,
+        "89": 4,
+        "8b": 1,
+        "99": 3,
+        "9b": 7,
+        "f0": 84,
+        "f1": 4,
+        "f2": 18,
+        "f5": 7,
+        "f6": 14,
+        "f7": 30
+      },
+      "bandwidth": {
+        "ac_power_quantile_hz": {
+          "0.95": 5234.375,
+          "0.99": 5750.0
+        },
+        "fraction_4k_to_8k": 0.2646923163912946,
+        "fraction_8k_to_16k": 4.1931503443481674e-08
+      },
+      "missing_words": 0,
+      "receipt_sha256": "9b17dce5d031783a3427421d7bd7588ce516e5cee56a8e692dfe63c4f6efc4b3",
+      "visible_sha256": "a9db1af50ac365b3b9985bab321d0603853d8ceb808d9eca285ce16f6411ba33"
+    }
+  }
+}

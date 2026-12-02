@@ -1,0 +1,1131 @@
+{
+  "protocol_sha256": "5e704ad8930a060ba48ba7cd45bc01c1d3f4d0a1417e38f1b1c65b45e5338f67",
+  "original_forecasts_sha256": "229ab8c2b2373c3db946b9e5386ed72ac65c6791dc3667ce094f4f1a64cc2e79",
+  "weights_sha256": "84e4a114b6174da6e6a28c9f2889c852e81bb26f0e5dac5739721531748a4151",
+  "fit_sha256": "5bc7b44f86fb5ac2ebf0577bcf0a701caacf5c4a5b945bf36e73679ab082d164",
+  "cv_feature_manifest_sha256": "a065d989807ca7f11a35b97facd5eb8f3000e7e653f03b6c05d133c9e29d5574",
+  "source_code_sha256": "500f2bbb0aef1a88d3cbcf7384f92b86730a503fb0588c2ae5e328d9246fada1",
+  "sources": {
+    "kss": {
+      "source": {
+        "path": "work/dec02-spectrum/kss-readback-labelled/waveform/estimate-001.wav",
+        "sha256": "0ee45031b49e04d4a88f6a9c8e0bd1e0797aaa4f5bb9acca31ddc01634ef2e38",
+        "samples": 4838400,
+        "rail_samples": 2823,
+        "clipped": null
+      },
+      "prior": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/kss/prior.wav",
+        "sha256": "b04b6ac8614afed4d9702cb2e3b40aadab82ac9ac695ab61c96d5c479a8cd96f",
+        "samples": 4838400,
+        "rail_samples": 12553,
+        "clipped": 12550,
+        "raw_peak_pcm_units": 64658.06655034264,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 0
+      },
+      "level": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/kss/level.wav",
+        "sha256": "1c680d58ff95c5bb0ff4843486fc589fbbf77a9332d5d797329acd19fba16def",
+        "samples": 4838400,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 92366,
+        "preserved_zero_words": 0
+      },
+      "prior_limited": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/kss/prior_limited.wav",
+        "sha256": "661e60a2acc39aa75a2045d5d83fcfeed4740f0a1e61f7d54fcab5fd258ec76b",
+        "samples": 4838400,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000007,
+        "samples_modified_by_limiter": 168303,
+        "preserved_zero_words": 0
+      },
+      "candidate": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/kss/candidate.wav",
+        "sha256": "661e60a2acc39aa75a2045d5d83fcfeed4740f0a1e61f7d54fcab5fd258ec76b",
+        "samples": 4838400,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000007,
+        "samples_modified_by_limiter": 168303,
+        "preserved_zero_words": 0
+      },
+      "shifted": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/kss/shifted.wav",
+        "sha256": "a55f7833354aad768373f7b30846d261e53e384f1f7677c0b5af073c86f05078",
+        "samples": 4838400,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000007,
+        "samples_modified_by_limiter": 157603,
+        "preserved_zero_words": 0
+      }
+    },
+    "fleurs": {
+      "source": {
+        "path": "work/dec02-spectrum/korean-readback/bandwidth-control/waveform/estimate-001.wav",
+        "sha256": "48214707ce0e89f39aebe414249150b8e4dc3435875f55b0079498293b2e16dd",
+        "samples": 10022400,
+        "rail_samples": 34497,
+        "clipped": null
+      },
+      "prior": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/fleurs/prior.wav",
+        "sha256": "400abf69b57a579f4e72aac749a9d7ac94517c7fa9d428feb5ce404af0f1f45d",
+        "samples": 10022400,
+        "rail_samples": 115907,
+        "clipped": 115896,
+        "raw_peak_pcm_units": 72226.04436446706,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 0
+      },
+      "level": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/fleurs/level.wav",
+        "sha256": "dfdcdb0099d51e7571726e5ecff7cd610cf54c925ef45d004920a9a0113858ca",
+        "samples": 10022400,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 610372,
+        "preserved_zero_words": 0
+      },
+      "prior_limited": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/fleurs/prior_limited.wav",
+        "sha256": "a9caf9240232df870de0d503400017dfcaa4a29185d4f437037722bf933e0a07",
+        "samples": 10022400,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000007,
+        "samples_modified_by_limiter": 866422,
+        "preserved_zero_words": 0
+      },
+      "candidate": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/fleurs/candidate.wav",
+        "sha256": "a9caf9240232df870de0d503400017dfcaa4a29185d4f437037722bf933e0a07",
+        "samples": 10022400,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000007,
+        "samples_modified_by_limiter": 866422,
+        "preserved_zero_words": 0
+      },
+      "shifted": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/fleurs/shifted.wav",
+        "sha256": "c10eeee27c505f7d8e735e2ada9bed6f895c1b1c422f4a5f209a1683f76825f6",
+        "samples": 10022400,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000007,
+        "samples_modified_by_limiter": 815592,
+        "preserved_zero_words": 0
+      }
+    },
+    "nov28": {
+      "source": {
+        "path": "work/dec02-spectrum/simulcast-validation/receiver-waveform/estimated-speech/estimate-001.wav",
+        "sha256": "b9ea54c7423a390d7a803ee7e3aeac2f595c9630ad0aa7b7b78dc6682efb00d4",
+        "samples": 9497600,
+        "rail_samples": 979,
+        "clipped": null
+      },
+      "prior": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/nov28/prior.wav",
+        "sha256": "c869f058e1eb5e1abd92fdbfc2320c65c8c8100f35c69f48075e460199339882",
+        "samples": 9497600,
+        "rail_samples": 7535,
+        "clipped": 7534,
+        "raw_peak_pcm_units": 61422.82738153411,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 0
+      },
+      "level": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/nov28/level.wav",
+        "sha256": "e6c2cd0175bb682d349f216f16ca657bc1daf788ad12966e276c5a35288887c9",
+        "samples": 9497600,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 93310,
+        "preserved_zero_words": 0
+      },
+      "prior_limited": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/nov28/prior_limited.wav",
+        "sha256": "43adb26e8f772e5fa78a66c8d050a097be3bde2dce1298e2aebf9a0e8de04bf9",
+        "samples": 9497600,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000007,
+        "samples_modified_by_limiter": 202340,
+        "preserved_zero_words": 0
+      },
+      "candidate": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/nov28/candidate.wav",
+        "sha256": "43adb26e8f772e5fa78a66c8d050a097be3bde2dce1298e2aebf9a0e8de04bf9",
+        "samples": 9497600,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000007,
+        "samples_modified_by_limiter": 202340,
+        "preserved_zero_words": 0
+      },
+      "shifted": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/nov28/shifted.wav",
+        "sha256": "4815975e656f859922f82032bb4fec926e7add3dddd9a4c8b16fbac37770b18a",
+        "samples": 9497600,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000007,
+        "samples_modified_by_limiter": 190675,
+        "preserved_zero_words": 0
+      }
+    },
+    "s05": {
+      "source": {
+        "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s05/waveform.wav",
+        "sha256": "85fc4caf495c6810b8b3bf8f1fd736e5436abbe06c9cbda14b1563be2d995f67",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": null
+      },
+      "prior": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s05/prior.wav",
+        "sha256": "b1bf9338144fd5078ef805e1485c6abbe5aff16052316651bd00108f7845bc50",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 14203.024971244597,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 0
+      },
+      "level": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s05/level.wav",
+        "sha256": "85fc4caf495c6810b8b3bf8f1fd736e5436abbe06c9cbda14b1563be2d995f67",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 21568.0,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 0
+      },
+      "prior_limited": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s05/prior_limited.wav",
+        "sha256": "b1bf9338144fd5078ef805e1485c6abbe5aff16052316651bd00108f7845bc50",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 14203.024971244597,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 0
+      },
+      "candidate": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s05/candidate.wav",
+        "sha256": "b1bf9338144fd5078ef805e1485c6abbe5aff16052316651bd00108f7845bc50",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 14203.024971244597,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 0
+      },
+      "shifted": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s05/shifted.wav",
+        "sha256": "6a4e7a00d68fba8bc75b51dc01ddf573b646790032fbe2f894e447acefe027fa",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 21268.605285014564,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 0
+      }
+    },
+    "s10": {
+      "source": {
+        "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s10/waveform.wav",
+        "sha256": "8eec1e4dd5a87cba0a0811a86c06be323574d27dfd67c630f9aaaed68400f307",
+        "samples": 1920000,
+        "rail_samples": 6,
+        "clipped": null
+      },
+      "prior": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s10/prior.wav",
+        "sha256": "f504711e3256abc8d8481c55d5562965b273f549e31079a00ebb8cdaaddb9ae2",
+        "samples": 1920000,
+        "rail_samples": 56,
+        "clipped": 56,
+        "raw_peak_pcm_units": 43500.92297726087,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 0
+      },
+      "level": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s10/level.wav",
+        "sha256": "28642f001287d051e7a01cef6f31e1f70214536e476121b3e51a351cc33f0c20",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.32,
+        "samples_modified_by_limiter": 1597,
+        "preserved_zero_words": 0
+      },
+      "prior_limited": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s10/prior_limited.wav",
+        "sha256": "895a6c33829dd269a5b7e3910747d2a043e613b208b6dbfad586b1a8afd9b123",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.32,
+        "samples_modified_by_limiter": 2556,
+        "preserved_zero_words": 0
+      },
+      "candidate": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s10/candidate.wav",
+        "sha256": "895a6c33829dd269a5b7e3910747d2a043e613b208b6dbfad586b1a8afd9b123",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.32,
+        "samples_modified_by_limiter": 2556,
+        "preserved_zero_words": 0
+      },
+      "shifted": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s10/shifted.wav",
+        "sha256": "0b74687400d25a764e9d739aa91cca752ab376c1b7c306f86f97102b069c963a",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 2396,
+        "preserved_zero_words": 0
+      }
+    },
+    "s15": {
+      "source": {
+        "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s15/waveform.wav",
+        "sha256": "77db484c705c86d7392373429606dfe8511428d113f98f9a3cacc815364d99de",
+        "samples": 1920000,
+        "rail_samples": 21,
+        "clipped": null
+      },
+      "prior": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s15/prior.wav",
+        "sha256": "c7aa729aa7bf8358d6163ea9c34c4c972117c91bebe56cb7b222c66a8f024530",
+        "samples": 1920000,
+        "rail_samples": 61,
+        "clipped": 61,
+        "raw_peak_pcm_units": 40194.74342893747,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 0
+      },
+      "level": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s15/level.wav",
+        "sha256": "d560c747b1abd796336fa71eac98d5b9d71e0511c6182d906adbc612ff87ed0f",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.32,
+        "samples_modified_by_limiter": 4791,
+        "preserved_zero_words": 0
+      },
+      "prior_limited": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s15/prior_limited.wav",
+        "sha256": "4a1601c0ae2a6649208a2dbd7acde85c7bf4e9c2a9c32b8eedbbe764dc57061c",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 4792,
+        "preserved_zero_words": 0
+      },
+      "candidate": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s15/candidate.wav",
+        "sha256": "4a1601c0ae2a6649208a2dbd7acde85c7bf4e9c2a9c32b8eedbbe764dc57061c",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 4792,
+        "preserved_zero_words": 0
+      },
+      "shifted": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s15/shifted.wav",
+        "sha256": "63557260f2f1b05c024feabbb03e6658649f291ebdd9861964e49292b968838d",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 4313,
+        "preserved_zero_words": 0
+      }
+    },
+    "s20": {
+      "source": {
+        "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s20/waveform.wav",
+        "sha256": "a0191574bd5af7243e0f2cfd40d444f9308ba966681b1041c8d92a2f1e6bf8b0",
+        "samples": 1920000,
+        "rail_samples": 113,
+        "clipped": null
+      },
+      "prior": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s20/prior.wav",
+        "sha256": "6e56b92f57f266ee85f12088a3614eec8203a021730c41636788ab319352fd87",
+        "samples": 1920000,
+        "rail_samples": 635,
+        "clipped": 635,
+        "raw_peak_pcm_units": 53836.016830226465,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 0
+      },
+      "level": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s20/level.wav",
+        "sha256": "b93b14f650f3cb04c1907bb64c4a12dd7d57eed786a4d66fbf5a382f7ec2b954",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 6394,
+        "preserved_zero_words": 0
+      },
+      "prior_limited": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s20/prior_limited.wav",
+        "sha256": "8269af5f89a23f24a4d16c38d2ac2e4925989e7553bd552f5c6dc5a76c98b5ce",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 9910,
+        "preserved_zero_words": 0
+      },
+      "candidate": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s20/candidate.wav",
+        "sha256": "8269af5f89a23f24a4d16c38d2ac2e4925989e7553bd552f5c6dc5a76c98b5ce",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 9910,
+        "preserved_zero_words": 0
+      },
+      "shifted": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s20/shifted.wav",
+        "sha256": "5e484b0e17b49d2fb322bdf7870a66ccd7649e6b97e805f5500887db888c5be3",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000007,
+        "samples_modified_by_limiter": 10709,
+        "preserved_zero_words": 0
+      }
+    },
+    "s25": {
+      "source": {
+        "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s25/waveform.wav",
+        "sha256": "fa6edda3ffe77d5b8a949f68762aec4e6a1feda8ab50d281b8ab55b324cb0c27",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": null
+      },
+      "prior": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s25/prior.wav",
+        "sha256": "82dfff8dd1a53b5db9c4e33908bc7aa240043a69eca037150046e8a7cf47be45",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 28817.379580591176,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 0
+      },
+      "level": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s25/level.wav",
+        "sha256": "fa6edda3ffe77d5b8a949f68762aec4e6a1feda8ab50d281b8ab55b324cb0c27",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 23704.0,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 0
+      },
+      "prior_limited": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s25/prior_limited.wav",
+        "sha256": "82dfff8dd1a53b5db9c4e33908bc7aa240043a69eca037150046e8a7cf47be45",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 28817.379580591176,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 0
+      },
+      "candidate": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s25/candidate.wav",
+        "sha256": "82dfff8dd1a53b5db9c4e33908bc7aa240043a69eca037150046e8a7cf47be45",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 28817.379580591176,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 0
+      },
+      "shifted": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s25/shifted.wav",
+        "sha256": "b8f2f7f0ecc0eff139ec9f58956a9f1f6d16c90fcc54d3592c4fa5a3ae7ed83d",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.319999999996,
+        "samples_modified_by_limiter": 479,
+        "preserved_zero_words": 0
+      }
+    },
+    "s30": {
+      "source": {
+        "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s30/waveform.wav",
+        "sha256": "4c300a08ca92fcf79ec68d0b5322468cf87d8d081eefb2ff5c7304759d2787f2",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": null
+      },
+      "prior": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s30/prior.wav",
+        "sha256": "917469a288c9550252e06f805841f1b591350a150056d65e7f15c78c5fa3894d",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 30875.048525589627,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 0
+      },
+      "level": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s30/level.wav",
+        "sha256": "4c300a08ca92fcf79ec68d0b5322468cf87d8d081eefb2ff5c7304759d2787f2",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 30821.0,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 0
+      },
+      "prior_limited": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s30/prior_limited.wav",
+        "sha256": "917469a288c9550252e06f805841f1b591350a150056d65e7f15c78c5fa3894d",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 30875.048525589627,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 0
+      },
+      "candidate": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s30/candidate.wav",
+        "sha256": "917469a288c9550252e06f805841f1b591350a150056d65e7f15c78c5fa3894d",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 30875.048525589627,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 0
+      },
+      "shifted": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s30/shifted.wav",
+        "sha256": "97d89f0b5dd2b18f694da389160ab7533c54f0b3e99ffb7c195254d4fb5aaca6",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31129.0733021188,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 0
+      }
+    },
+    "s35": {
+      "source": {
+        "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s35/waveform.wav",
+        "sha256": "28e89c2726528f8fafa5c9852496534c2035437a8d1a029879438348f772958e",
+        "samples": 1920000,
+        "rail_samples": 4,
+        "clipped": null
+      },
+      "prior": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s35/prior.wav",
+        "sha256": "f863c1ff9e385e6e80e4e928dae1013966b69019fef007ecc38f082ab4d7c7e1",
+        "samples": 1920000,
+        "rail_samples": 8,
+        "clipped": 8,
+        "raw_peak_pcm_units": 34623.24423262642,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 0
+      },
+      "level": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s35/level.wav",
+        "sha256": "426f1cf455161e0654cc62dae71d2c998e94dd51c0bc949133b1e8b0f6ba8687",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.32,
+        "samples_modified_by_limiter": 1916,
+        "preserved_zero_words": 0
+      },
+      "prior_limited": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s35/prior_limited.wav",
+        "sha256": "d1575f8b012fd87fc587af7bdc21466a7460f0e83568159487d87a83d61ca80b",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 958,
+        "preserved_zero_words": 0
+      },
+      "candidate": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s35/candidate.wav",
+        "sha256": "d1575f8b012fd87fc587af7bdc21466a7460f0e83568159487d87a83d61ca80b",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 958,
+        "preserved_zero_words": 0
+      },
+      "shifted": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s35/shifted.wav",
+        "sha256": "cee7c5bffc6e486bef01d89e375b0532e9a932bf4ada2384396da7bc501bbcba",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 1437,
+        "preserved_zero_words": 0
+      }
+    },
+    "s40": {
+      "source": {
+        "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s40/waveform.wav",
+        "sha256": "056424613dc81cf0585ace046c9a1c941130c6856dd5eb589e045ebb74c9d349",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": null
+      },
+      "prior": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s40/prior.wav",
+        "sha256": "1e6e41c7aaa83500c3165dde36fc6afb632d000157b4179b7bdaf7cf7ec91db0",
+        "samples": 1920000,
+        "rail_samples": 30,
+        "clipped": 29,
+        "raw_peak_pcm_units": 41173.44372152508,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 0
+      },
+      "level": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s40/level.wav",
+        "sha256": "056424613dc81cf0585ace046c9a1c941130c6856dd5eb589e045ebb74c9d349",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 29885.0,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 0
+      },
+      "prior_limited": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s40/prior_limited.wav",
+        "sha256": "c25de2f05ce189cd94476ba02492a13ca882d6d46b29ea64375791c759f204d0",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 959,
+        "preserved_zero_words": 0
+      },
+      "candidate": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s40/candidate.wav",
+        "sha256": "c25de2f05ce189cd94476ba02492a13ca882d6d46b29ea64375791c759f204d0",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 959,
+        "preserved_zero_words": 0
+      },
+      "shifted": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s40/shifted.wav",
+        "sha256": "8649f2aa73fdd55ae0864f0fb95041e592d67fba902579f4bcdfd8781c7b580d",
+        "samples": 1920000,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.32,
+        "samples_modified_by_limiter": 959,
+        "preserved_zero_words": 0
+      }
+    },
+    "cv17-0552dc6fc909": {
+      "source": {
+        "path": "work/dec02-spectrum/broadband-korean/donor-waveforms/cv17-0552dc6fc909/source.wav",
+        "sha256": "9f55c30f4bc0633fb8ab633758a55e90f4554bbfec5bbbfa893d59f5da711269",
+        "samples": 3720320,
+        "rail_samples": 264,
+        "clipped": null
+      },
+      "prior": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-0552dc6fc909/prior.wav",
+        "sha256": "42a8714ba13939eca43ce235795e361eb4d095b386c373b4fac4925e9f476de5",
+        "samples": 3720320,
+        "rail_samples": 966,
+        "clipped": 966,
+        "raw_peak_pcm_units": 57811.97688936327,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 0
+      },
+      "level": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-0552dc6fc909/level.wav",
+        "sha256": "4fb57c4b87c210551f5c17a44b859ecab523f659b77772bede610e655698b8c2",
+        "samples": 3720320,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 17732,
+        "preserved_zero_words": 0
+      },
+      "prior_limited": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-0552dc6fc909/prior_limited.wav",
+        "sha256": "d9a1fd926db12f12251318b4232ebc816d0a6577c24bf780854eb95b96bb990a",
+        "samples": 3720320,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000007,
+        "samples_modified_by_limiter": 35952,
+        "preserved_zero_words": 0
+      },
+      "candidate": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-0552dc6fc909/candidate.wav",
+        "sha256": "d9a1fd926db12f12251318b4232ebc816d0a6577c24bf780854eb95b96bb990a",
+        "samples": 3720320,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000007,
+        "samples_modified_by_limiter": 35952,
+        "preserved_zero_words": 0
+      },
+      "shifted": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-0552dc6fc909/shifted.wav",
+        "sha256": "88c37404d76af6ce9714a751c3855dc3d98fbf89cf2e579dccfbbabd412e6a93",
+        "samples": 3720320,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 35154,
+        "preserved_zero_words": 0
+      }
+    },
+    "cv17-22c258d56bb6": {
+      "source": {
+        "path": "work/dec02-spectrum/broadband-korean/donor-waveforms/cv17-22c258d56bb6/source.wav",
+        "sha256": "c5384ef1bae8fff3626370b85a3805e1f2bed2d1a033feb09dc2565e87a76027",
+        "samples": 3619840,
+        "rail_samples": 1238,
+        "clipped": null
+      },
+      "prior": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-22c258d56bb6/prior.wav",
+        "sha256": "318349fa36464a84f0c0debc1e0262409352708552288d19c6f96e467978dd6a",
+        "samples": 3619840,
+        "rail_samples": 4305,
+        "clipped": 4305,
+        "raw_peak_pcm_units": 59035.777590204576,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 0
+      },
+      "level": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-22c258d56bb6/level.wav",
+        "sha256": "bfd33254de2a319d3d85bd6fb3e875a33c3510e748315ead97484cbd3f2b7ef2",
+        "samples": 3619840,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 49066,
+        "preserved_zero_words": 0
+      },
+      "prior_limited": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-22c258d56bb6/prior_limited.wav",
+        "sha256": "95536fa333d7c22b380e839c204084e7a0492311915aedf2f7582613fab06b81",
+        "samples": 3619840,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000007,
+        "samples_modified_by_limiter": 73361,
+        "preserved_zero_words": 0
+      },
+      "candidate": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-22c258d56bb6/candidate.wav",
+        "sha256": "95536fa333d7c22b380e839c204084e7a0492311915aedf2f7582613fab06b81",
+        "samples": 3619840,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000007,
+        "samples_modified_by_limiter": 73361,
+        "preserved_zero_words": 0
+      },
+      "shifted": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-22c258d56bb6/shifted.wav",
+        "sha256": "51f53ccf43fdcf04d0d9d138f97c483445dda4b2e180889b612cf4465513bdca",
+        "samples": 3619840,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000007,
+        "samples_modified_by_limiter": 72564,
+        "preserved_zero_words": 0
+      }
+    },
+    "cv17-24ef192e7d42": {
+      "source": {
+        "path": "work/dec02-spectrum/broadband-korean/donor-waveforms/cv17-24ef192e7d42/source.wav",
+        "sha256": "6580e0fee94a8b1be4c1a1fb483f9c0cb7e64a1caa40ae5631784d81d8d5676b",
+        "samples": 3679360,
+        "rail_samples": 93,
+        "clipped": null
+      },
+      "prior": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-24ef192e7d42/prior.wav",
+        "sha256": "2d4b3393ecdaeb7ec2d92d87c6760a2c141c001d2109b9d64a9c976b1ed2bd82",
+        "samples": 3679360,
+        "rail_samples": 341,
+        "clipped": 341,
+        "raw_peak_pcm_units": 49167.620212031994,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 1
+      },
+      "level": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-24ef192e7d42/level.wav",
+        "sha256": "5f54804891bf05ac42939f3d759e7d0c2d46e78219f40fbb9c270ecb5e9b7c52",
+        "samples": 3679360,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 6550,
+        "preserved_zero_words": 1
+      },
+      "prior_limited": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-24ef192e7d42/prior_limited.wav",
+        "sha256": "9298fe0fb7cb922f45c7614c6ab466e573e87a2c8df2c0e1861e2f390656b267",
+        "samples": 3679360,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 11185,
+        "preserved_zero_words": 1
+      },
+      "candidate": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-24ef192e7d42/candidate.wav",
+        "sha256": "9298fe0fb7cb922f45c7614c6ab466e573e87a2c8df2c0e1861e2f390656b267",
+        "samples": 3679360,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 11185,
+        "preserved_zero_words": 1
+      },
+      "shifted": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-24ef192e7d42/shifted.wav",
+        "sha256": "9822df0179e10c0f80271864fca620aa5c88757f4cb4e8b6dbada1bf02f946ac",
+        "samples": 3679360,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 9908,
+        "preserved_zero_words": 1
+      }
+    },
+    "cv17-2992347d47f3": {
+      "source": {
+        "path": "work/dec02-spectrum/broadband-korean/donor-waveforms/cv17-2992347d47f3/source.wav",
+        "sha256": "c1f4206971eeceb388b667881757435e60e869f78c3b906752b5556c87bc7441",
+        "samples": 3802240,
+        "rail_samples": 7,
+        "clipped": null
+      },
+      "prior": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-2992347d47f3/prior.wav",
+        "sha256": "65b5cfa4e859e801d7792dd9882b53bf1c35b38ed2f50cdb0e693fab1e05377d",
+        "samples": 3802240,
+        "rail_samples": 79,
+        "clipped": 79,
+        "raw_peak_pcm_units": 41170.41841397504,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 0
+      },
+      "level": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-2992347d47f3/level.wav",
+        "sha256": "d9d87f74f2cac710c2e7d4b402bbe9d6ef68537c2945b376b8ec0b32f8749f57",
+        "samples": 3802240,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.32,
+        "samples_modified_by_limiter": 479,
+        "preserved_zero_words": 0
+      },
+      "prior_limited": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-2992347d47f3/prior_limited.wav",
+        "sha256": "f8184b871f7a653bdef5caa15060c6bd349b7980753df21bd0d53480f9cff705",
+        "samples": 3802240,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 3674,
+        "preserved_zero_words": 0
+      },
+      "candidate": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-2992347d47f3/candidate.wav",
+        "sha256": "f8184b871f7a653bdef5caa15060c6bd349b7980753df21bd0d53480f9cff705",
+        "samples": 3802240,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 3674,
+        "preserved_zero_words": 0
+      },
+      "shifted": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-2992347d47f3/shifted.wav",
+        "sha256": "b8d011fba768a79e17c2c7d86d3ddc683dfd2648a5cbc644cc84d88199fc67ed",
+        "samples": 3802240,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 3833,
+        "preserved_zero_words": 0
+      }
+    },
+    "cv17-4b231431d165": {
+      "source": {
+        "path": "work/dec02-spectrum/broadband-korean/donor-waveforms/cv17-4b231431d165/source.wav",
+        "sha256": "306f2687edfcaca5f58e78552f773fa355c5c893fcfea357cf9b50c4a5c066bd",
+        "samples": 3761920,
+        "rail_samples": 66,
+        "clipped": null
+      },
+      "prior": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-4b231431d165/prior.wav",
+        "sha256": "f0a37ab60cffc48ed27918efbbcd60d96ce2bbcba685ed3d0121be23459e0fea",
+        "samples": 3761920,
+        "rail_samples": 159,
+        "clipped": 159,
+        "raw_peak_pcm_units": 62502.20566542099,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 0
+      },
+      "level": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-4b231431d165/level.wav",
+        "sha256": "e65a0bd13f246c0603876b219fd76044215a0bc003bcfeba8a59467e33236091",
+        "samples": 3761920,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 1917,
+        "preserved_zero_words": 0
+      },
+      "prior_limited": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-4b231431d165/prior_limited.wav",
+        "sha256": "f17300dbac54931ce39367e9ed6eb2e223ce8fe001b447d52c071b70153a5f1e",
+        "samples": 3761920,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 3035,
+        "preserved_zero_words": 0
+      },
+      "candidate": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-4b231431d165/candidate.wav",
+        "sha256": "f17300dbac54931ce39367e9ed6eb2e223ce8fe001b447d52c071b70153a5f1e",
+        "samples": 3761920,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 3035,
+        "preserved_zero_words": 0
+      },
+      "shifted": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-4b231431d165/shifted.wav",
+        "sha256": "a5eab32d1cf463995f0bec58c7e538fd5fb5573f5e337cbaf512431d347c36ec",
+        "samples": 3761920,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 3674,
+        "preserved_zero_words": 0
+      }
+    },
+    "cv17-5d9f33dc307d": {
+      "source": {
+        "path": "work/dec02-spectrum/broadband-korean/donor-waveforms/cv17-5d9f33dc307d/source.wav",
+        "sha256": "96d0d1efb5737f5f5a36af633873fb0570ec8097f6ad5acb2bd963a88d760638",
+        "samples": 3810560,
+        "rail_samples": 59,
+        "clipped": null
+      },
+      "prior": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-5d9f33dc307d/prior.wav",
+        "sha256": "d12764e6222a132c8f1e67612f1356db063b9fc42750155126da03d9cdbbc414",
+        "samples": 3810560,
+        "rail_samples": 311,
+        "clipped": 311,
+        "raw_peak_pcm_units": 50707.81284229681,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 0
+      },
+      "level": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-5d9f33dc307d/level.wav",
+        "sha256": "7f9a3ae837708c65e4761f240739ca04d0136e392e33adcfcff8c9ea1f83cde3",
+        "samples": 3810560,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.32,
+        "samples_modified_by_limiter": 4791,
+        "preserved_zero_words": 0
+      },
+      "prior_limited": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-5d9f33dc307d/prior_limited.wav",
+        "sha256": "3d521ac5edc6557341c2f3631dbec8fff65e8e21bc3123e8c9e113ee5c9a38c8",
+        "samples": 3810560,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 9427,
+        "preserved_zero_words": 0
+      },
+      "candidate": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-5d9f33dc307d/candidate.wav",
+        "sha256": "3d521ac5edc6557341c2f3631dbec8fff65e8e21bc3123e8c9e113ee5c9a38c8",
+        "samples": 3810560,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 9427,
+        "preserved_zero_words": 0
+      },
+      "shifted": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-5d9f33dc307d/shifted.wav",
+        "sha256": "58b2afb6d8b65b2ce583bbac9056b17efb534bb4de94cb9fc4c0b50bde8974e6",
+        "samples": 3810560,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 10225,
+        "preserved_zero_words": 0
+      }
+    },
+    "cv17-6854b1d091b2": {
+      "source": {
+        "path": "work/dec02-spectrum/broadband-korean/donor-waveforms/cv17-6854b1d091b2/source.wav",
+        "sha256": "029075d1cf6c5469cc6417e52eb85594633aff7b2d731bc39e76810dc2cc6e1f",
+        "samples": 3745920,
+        "rail_samples": 1899,
+        "clipped": null
+      },
+      "prior": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-6854b1d091b2/prior.wav",
+        "sha256": "b1f4f4fa99c30b4227671bec15452a6fd5dda53318c3277e9086dd336b0b81ae",
+        "samples": 3745920,
+        "rail_samples": 5502,
+        "clipped": 5502,
+        "raw_peak_pcm_units": 65337.41467244242,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 1
+      },
+      "level": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-6854b1d091b2/level.wav",
+        "sha256": "b10c857314da14e36d63de088fb40549c91cebb782629a74754b9a8169106439",
+        "samples": 3745920,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 22065,
+        "preserved_zero_words": 1
+      },
+      "prior_limited": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-6854b1d091b2/prior_limited.wav",
+        "sha256": "78fc2f2d6f488dd863eefeead554927b38cf044a7b63a00d2c0b1402b4571303",
+        "samples": 3745920,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 25749,
+        "preserved_zero_words": 1
+      },
+      "candidate": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-6854b1d091b2/candidate.wav",
+        "sha256": "78fc2f2d6f488dd863eefeead554927b38cf044a7b63a00d2c0b1402b4571303",
+        "samples": 3745920,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 25749,
+        "preserved_zero_words": 1
+      },
+      "shifted": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-6854b1d091b2/shifted.wav",
+        "sha256": "a6b15289836182615e75eac3960992c23b4491b81bbcf973b205fb0d76e7a829",
+        "samples": 3745920,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000007,
+        "samples_modified_by_limiter": 24148,
+        "preserved_zero_words": 1
+      }
+    },
+    "cv17-e721830ea33b": {
+      "source": {
+        "path": "work/dec02-spectrum/broadband-korean/donor-waveforms/cv17-e721830ea33b/source.wav",
+        "sha256": "38f0d2fde581b1fd8bf7a2825b487c3c4cb82bfb7172bf83cc0c3af7fb4646c7",
+        "samples": 3745280,
+        "rail_samples": 731,
+        "clipped": null
+      },
+      "prior": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-e721830ea33b/prior.wav",
+        "sha256": "063b0a5cf1dd62fac3a550f32014d536a29da78d822edbd55d0fd9fa9309c5af",
+        "samples": 3745280,
+        "rail_samples": 3941,
+        "clipped": 3940,
+        "raw_peak_pcm_units": 58171.16658467227,
+        "samples_modified_by_limiter": 0,
+        "preserved_zero_words": 0
+      },
+      "level": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-e721830ea33b/level.wav",
+        "sha256": "94db1fdaece52cdec8564c7953f104d0e14b1c72cde1515e37e6701314042fea",
+        "samples": 3745280,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 43141,
+        "preserved_zero_words": 0
+      },
+      "prior_limited": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-e721830ea33b/prior_limited.wav",
+        "sha256": "d621e2c14cbb3e4a8da1f4aa2868e15de21bab1cece90c49dd90558d3b9ac968",
+        "samples": 3745280,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 75437,
+        "preserved_zero_words": 0
+      },
+      "candidate": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-e721830ea33b/candidate.wav",
+        "sha256": "d621e2c14cbb3e4a8da1f4aa2868e15de21bab1cece90c49dd90558d3b9ac968",
+        "samples": 3745280,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 75437,
+        "preserved_zero_words": 0
+      },
+      "shifted": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/cv17-e721830ea33b/shifted.wav",
+        "sha256": "2296531912dd13d522edac917cce099134b0127d242ee331c83952859856dbe4",
+        "samples": 3745280,
+        "rail_samples": 0,
+        "clipped": 0,
+        "raw_peak_pcm_units": 31456.320000000003,
+        "samples_modified_by_limiter": 73681,
+        "preserved_zero_words": 0
+      }
+    }
+  }
+}

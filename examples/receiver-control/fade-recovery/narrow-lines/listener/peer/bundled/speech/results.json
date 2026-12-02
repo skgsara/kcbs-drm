@@ -1,0 +1,231 @@
+{
+  "verifier": "23e4154934cfa931bb352ba41844d636ee73d1d895be4220aef3aef897243d0e",
+  "harmonic_model": "d9c529f6c17011d5c51aef5f1bfddf400f7b2d4599798e0a2e7fa273ea199450",
+  "peer_receipt": "9e63c2a895b36c0cceb125508fb2acefe0e4c3d5d3728b83396637957eed94b1",
+  "edogawa_full_wav": "973925fcbb51f32bea1f63ff5d11f851efadeb1b287f436211499b5d6eb8a5fd",
+  "actual_edogawa_samples_reproduced": 5657600,
+  "member": {
+    "base_wav": "abcd62006836c1888c2b081521382d97c295a4de31be5fa973c9a9c0c9096572",
+    "source_iq": "bda3f500aaab2032de0e93c493e87650767be1504b29085679cf7082e4b5b952",
+    "native_projection": "3cfa51f979867ea57ce65b6c7682210ca40a7e4492697690a81b5d3f2f9a591b",
+    "base_complete_samples": 43712000,
+    "full_peak_before_headroom": 71475.12280641333,
+    "gain": 0.4400971801782971,
+    "full_harmonic_words": 5882,
+    "covered_words": 8757,
+    "preserved_gap_samples": 53120,
+    "overlap_pcm_sha256": "eb0c131a1b5016b20e095c7d61d14da1215700a3432c3a265a00ed2f756d7d85",
+    "overlap_peak": 15801
+  },
+  "edogawa": {
+    "base_wav": "f3cee606f3defed603f37332acce8e7d969140427dae7c60f38a9596abdac6c7",
+    "source_iq": "e04f6ff1cd41eb3cfe84046f04de425ee129268494667ce4e76246365445f9df",
+    "native_projection": "aca5abaad5aeb076e3afc4540787b297e192f20c51b017a60f85d44647ae867a",
+    "base_complete_samples": 5657600,
+    "full_peak_before_headroom": 30692.65442808345,
+    "gain": 1.0,
+    "full_harmonic_words": 1582,
+    "covered_words": 6557,
+    "preserved_gap_samples": 1461120,
+    "overlap_pcm_sha256": "1f41b13e36f4fc80ba1ea260da2938cbe63665457219148ceaeaa2cbbacb31a5",
+    "overlap_peak": 30693
+  },
+  "first_word": 2634489360,
+  "overlap_words": 8840,
+  "all_shared_equal_direct_octets": 142928,
+  "shared_complete_words": 6478,
+  "estimates": {
+    "bundled_pitch": {
+      "all": {
+        "words": 6478,
+        "seconds": 129.56,
+        "identical_samples": 19842,
+        "samples": 4145920,
+        "whole_words_identical": 0,
+        "waveform_correlation": 0.8484536377440305,
+        "rms_difference_pcm": 1136.4815451698396,
+        "relative_rms_error": 1.5144822071855049
+      },
+      "interior": {
+        "words": 3970,
+        "seconds": 79.4,
+        "identical_samples": 13026,
+        "samples": 2540800,
+        "whole_words_identical": 0,
+        "waveform_correlation": 0.8388438035237679,
+        "rms_difference_pcm": 1060.9538339440353,
+        "relative_rms_error": 1.5218649672644484
+      },
+      "matched": {
+        "words": 3101,
+        "seconds": 62.02,
+        "identical_samples": 9278,
+        "samples": 1984640,
+        "whole_words_identical": 0,
+        "waveform_correlation": 0.8313220815530682,
+        "rms_difference_pcm": 1062.681992625745,
+        "relative_rms_error": 1.5335688797584137
+      },
+      "five_seconds_later": {
+        "words": 3101,
+        "seconds": 62.02,
+        "identical_samples": 4395,
+        "samples": 1984640,
+        "whole_words_identical": 0,
+        "waveform_correlation": -0.0028431852662122972,
+        "rms_difference_pcm": 1744.1191041684494,
+        "relative_rms_error": 2.5169587885233335
+      },
+      "selected_8s": {
+        "words": 400,
+        "seconds": 8.0,
+        "identical_samples": 1463,
+        "samples": 256000,
+        "whole_words_identical": 0,
+        "waveform_correlation": 0.7237947057988172,
+        "rms_difference_pcm": 1061.2132271731934,
+        "relative_rms_error": 1.673091728572595
+      },
+      "actual_headroom_correction": {
+        "member_over_edogawa_rms": 0.4423539575410382,
+        "relative_error_before": 1.5335688797584137,
+        "multiplier": 0.4400971801782971,
+        "relative_error_after": 0.579362341889613
+      },
+      "earlier_half_rms_applied_to_later": {
+        "member_over_edogawa_rms": 0.44356256826703244,
+        "relative_error_before": 1.547359083089054,
+        "multiplier": 0.44088799679518564,
+        "relative_error_after": 0.6015283903049905
+      },
+      "by_pitch_on_matched": {
+        "both": {
+          "words": 655,
+          "seconds": 13.1,
+          "identical_samples": 237,
+          "samples": 419200,
+          "whole_words_identical": 0,
+          "waveform_correlation": 0.9916702780507075,
+          "rms_difference_pcm": 1585.7425246594603,
+          "relative_rms_error": 1.2858223122242491
+        },
+        "neither": {
+          "words": 2446,
+          "seconds": 48.92,
+          "identical_samples": 9041,
+          "samples": 1565440,
+          "whole_words_identical": 0,
+          "waveform_correlation": 0.5026846680859556,
+          "rms_difference_pcm": 870.8245005018607,
+          "relative_rms_error": 1.94004099463403
+        },
+        "one": {
+          "words": 0
+        }
+      }
+    },
+    "bundled_base": {
+      "all": {
+        "words": 6478,
+        "seconds": 129.56,
+        "identical_samples": 28884,
+        "samples": 4145920,
+        "whole_words_identical": 0,
+        "waveform_correlation": 0.8672951371416453,
+        "rms_difference_pcm": 907.8135709799784,
+        "relative_rms_error": 0.5148011152762074
+      },
+      "interior": {
+        "words": 3970,
+        "seconds": 79.4,
+        "identical_samples": 17322,
+        "samples": 2540800,
+        "whole_words_identical": 0,
+        "waveform_correlation": 0.8443113824322487,
+        "rms_difference_pcm": 910.6518961719967,
+        "relative_rms_error": 0.5566684878817755
+      },
+      "matched": {
+        "words": 3101,
+        "seconds": 62.02,
+        "identical_samples": 13004,
+        "samples": 1984640,
+        "whole_words_identical": 0,
+        "waveform_correlation": 0.8371704645052896,
+        "rms_difference_pcm": 925.5104430008861,
+        "relative_rms_error": 0.569399144051294
+      },
+      "five_seconds_later": {
+        "words": 3101,
+        "seconds": 62.02,
+        "identical_samples": 3157,
+        "samples": 1984640,
+        "whole_words_identical": 0,
+        "waveform_correlation": 0.0015677728397538763,
+        "rms_difference_pcm": 2317.8971563097048,
+        "relative_rms_error": 1.426033241205049
+      },
+      "selected_8s": {
+        "words": 400,
+        "seconds": 8.0,
+        "identical_samples": 1685,
+        "samples": 256000,
+        "whole_words_identical": 0,
+        "waveform_correlation": 0.7236995081847744,
+        "rms_difference_pcm": 1080.3293076017521,
+        "relative_rms_error": 0.7390902884067578
+      },
+      "actual_headroom_correction": {
+        "member_over_edogawa_rms": 1.0045157453405589,
+        "relative_error_before": 0.569399144051294,
+        "multiplier": 1.0,
+        "relative_error_after": 0.569399144051294
+      },
+      "earlier_half_rms_applied_to_later": {
+        "member_over_edogawa_rms": 1.0071790568682233,
+        "relative_error_before": 0.5926746419894336,
+        "multiplier": 1.0013198235288618,
+        "relative_error_after": 0.5930512674963829
+      },
+      "by_pitch_on_matched": {
+        "both": {
+          "words": 655,
+          "seconds": 13.1,
+          "identical_samples": 2950,
+          "samples": 419200,
+          "whole_words_identical": 0,
+          "waveform_correlation": 0.9857152794652657,
+          "rms_difference_pcm": 496.33565250976085,
+          "relative_rms_error": 0.16901982988821143
+        },
+        "neither": {
+          "words": 2446,
+          "seconds": 48.92,
+          "identical_samples": 10054,
+          "samples": 1565440,
+          "whole_words_identical": 0,
+          "waveform_correlation": 0.5026854711889404,
+          "rms_difference_pcm": 1009.9390824898695,
+          "relative_rms_error": 0.9902019243361035
+        },
+        "one": {
+          "words": 0
+        }
+      }
+    }
+  },
+  "pitch_on_matched": {
+    "both": 655,
+    "exactly_equal_hz": 655
+  },
+  "previous_contextual_matched": {
+    "words": 3101,
+    "seconds": 62.02,
+    "identical_samples": 8278,
+    "samples": 1984640,
+    "whole_words_identical": 0,
+    "waveform_correlation": 0.844376354326584,
+    "rms_difference_pcm": 916.8550385994307,
+    "relative_rms_error": 0.9635006491331369
+  }
+}

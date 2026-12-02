@@ -1,0 +1,72 @@
+{
+  "checked_utc": "2026-12-02",
+  "internet_archive_queries": {
+    "day": {
+      "query": "(kcbs OR \"Korean Central Broadcasting\" OR \"Pyongyang FM\") AND date:2026-11-15",
+      "url": "https://archive.org/advancedsearch.php?q=%28kcbs+OR+%22Korean+Central+Broadcasting%22+OR+%22Pyongyang+FM%22%29+AND+date%3A2026-11-15&output=json&rows=200&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=date",
+      "response_sha256": "c0f717ec62c9145ade9f0efff8e7cab83f4e823fc9fc5419ea8337bb839f136f",
+      "result": {
+        "numFound": 2,
+        "start": 0,
+        "docs": [
+          {
+            "date": "2026-11-15T00:00:00Z",
+            "identifier": "kcbs2.2026-11-15",
+            "title": "조선중앙방송-2 Korean Central Broadcasting Station 2: 2026-11-15"
+          },
+          {
+            "date": "2026-11-15T00:00:00Z",
+            "identifier": "pyongyang-fm.2026-11-15",
+            "title": "평양음악방송 Pyongyang FM: 2026-11-15"
+          }
+        ]
+      }
+    },
+    "kcbs-name": {
+      "query": "(identifier:kcbs*2026-11-15* OR identifier:korean*2026-11-15* OR identifier:pyongyang*2026-11-15*)",
+      "url": "https://archive.org/advancedsearch.php?q=%28identifier%3Akcbs%2A2026-11-15%2A+OR+identifier%3Akorean%2A2026-11-15%2A+OR+identifier%3Apyongyang%2A2026-11-15%2A%29&output=json&rows=200&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=date",
+      "response_sha256": "8a2830f0f57c7e95226198c39e751db2f180fd16e8a64316efb9342d7f79d989",
+      "result": {
+        "numFound": 2,
+        "start": 0,
+        "docs": [
+          {
+            "date": "2026-11-15T00:00:00Z",
+            "identifier": "kcbs2.2026-11-15",
+            "title": "조선중앙방송-2 Korean Central Broadcasting Station 2: 2026-11-15"
+          },
+          {
+            "date": "2026-11-15T00:00:00Z",
+            "identifier": "pyongyang-fm.2026-11-15",
+            "title": "평양음악방송 Pyongyang FM: 2026-11-15"
+          }
+        ]
+      }
+    },
+    "segment": {
+      "query": "(identifier:*2026-11-15* AND (title:\"KCBS\" OR title:\"Korean Central Broadcasting\"))",
+      "url": "https://archive.org/advancedsearch.php?q=%28identifier%3A%2A2026-11-15%2A+AND+%28title%3A%22KCBS%22+OR+title%3A%22Korean+Central+Broadcasting%22%29%29&output=json&rows=200&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=date",
+      "response_sha256": "539bf0941338dfb85487afc6d0dcfda3c3ae10a67b4abb6ff3fe0013f1be3b07",
+      "result": {
+        "numFound": 1,
+        "start": 0,
+        "docs": [
+          {
+            "date": "2026-11-15T00:00:00Z",
+            "identifier": "kcbs2.2026-11-15",
+            "title": "조선중앙방송-2 Korean Central Broadcasting Station 2: 2026-11-15"
+          }
+        ]
+      }
+    }
+  },
+  "item_audio_originals": [
+    "kcbs2.2026-11-15.04_15_01.m4a"
+  ],
+  "item_ts_files": [],
+  "first_programme_identifier_metadata": {},
+  "koryo_front_radio": "https://koryofront.org/radio",
+  "provider_radio_http_status": 403,
+  "broadcast_hours_reported_by_provider": "05:00–03:00 Pyongyang time",
+  "conclusion": "Listed programme source is the daily AAC. No independently time-stamped 30-minute/hourly KCBS-2 transport asset was found in these public catalogues."
+}

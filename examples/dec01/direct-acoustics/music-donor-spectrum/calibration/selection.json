@@ -1,0 +1,483 @@
+{
+  "protocol_sha256": "56dea755ea77b5519f2992af3aa00038c94c5882a27cfe3edb3f207bf8f3c2df",
+  "source_roster_sha256": "9a9c5e675345bc1ff3e3abf91cc53a57f7c84ccac340686257cd7724484f6392",
+  "code_sha256": "85016c4f873c46e35f1740890ea51423ce56abee49460a086a7b637f2ddb8bdf",
+  "donor_manifest_sha256": "0b60dc60009197e9dd9d34fda6c8e3250a5abdc310ac387b0725f3abcb4896e2",
+  "model_manifest_sha256": "9f040d4d95b372b09ae737a56600706b78a49980c83b450da141893837a84752",
+  "selected_strength": 0.65,
+  "eligible": [],
+  "mean_donor_distance_db": {
+    "0.25": 13.885931696210589,
+    "0.45": 13.542039462498256,
+    "0.65": 13.318343571254186,
+    "0.85": 13.219667707170759,
+    "1.05": 13.245457785470146,
+    "1.25": 13.39092458997454,
+    "1.45": 13.648411342075892
+  },
+  "guard_failure": true,
+  "folds": {
+    "librosa-brahms": {
+      "held_out": "librosa-brahms",
+      "training_donors": [
+        "librosa-fishin",
+        "librosa-vibeace",
+        "choice",
+        "trumpet",
+        "drese",
+        "choir"
+      ],
+      "weights_sha256": "20479bda3e406906f1446f038cbdc8f9098c42cda9dba29e35f2f48e578df3ce",
+      "words": 2292,
+      "active": 2162,
+      "arms": {
+        "0.25": {
+          "distance_db": 10.51528549194336,
+          "level_db": -5.069804822654418,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "adfe69fd29317e68d637a1a1967d2f60c48e5192466c6dbe2b5632dc03ffc023"
+        },
+        "0.45": {
+          "distance_db": 10.36186408996582,
+          "level_db": -4.988748926236246,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "aa02cbd37fc7783b61df289cdeab21d523bb3157a906316513c0bc432a08a7e0"
+        },
+        "0.65": {
+          "distance_db": 10.336563110351562,
+          "level_db": -4.607367076313648,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "7290e3bb205ed4a86701d54dabd1964e06b1d21f97717f1e3df624e7bce406a6"
+        },
+        "0.85": {
+          "distance_db": 10.439545631408691,
+          "level_db": -3.940956583170565,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "97b25a22866c2cafad3455788833a48ad7a6ed4d3200f89cb10e9b14a24f26ef"
+        },
+        "1.05": {
+          "distance_db": 10.663765907287598,
+          "level_db": -3.0084071730828708,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "b7128cb75cb5ee73c923d75a24fa783813d5c9f76b2a2a5f2639b62858d1b049"
+        },
+        "1.25": {
+          "distance_db": 10.998913764953613,
+          "level_db": -1.8388648440470345,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "77dee4bf42c6173a299606fc639c983ee41cea82e95c8be800ebd7d5a8a08fa6"
+        },
+        "1.45": {
+          "distance_db": 11.427667617797852,
+          "level_db": -0.4577117023568678,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "7e97001cd42c70cea6bed83137f64fcb94d8da124c324a5b138c6c755d0ca639"
+        }
+      },
+      "source_sha256": "16bd4977a4e2c37c9a7b75ea5644fca210ecc0d48ce38c08ff2c33e0ba277963"
+    },
+    "librosa-fishin": {
+      "held_out": "librosa-fishin",
+      "training_donors": [
+        "librosa-brahms",
+        "librosa-vibeace",
+        "choice",
+        "trumpet",
+        "drese",
+        "choir"
+      ],
+      "weights_sha256": "200cc64a95207a34ae2dfbd4246a2d91231e4d8112db6ebe8f949c4e0cc299f8",
+      "words": 4500,
+      "active": 4490,
+      "arms": {
+        "0.25": {
+          "distance_db": 10.792468070983887,
+          "level_db": -3.116564555878048,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "2eb8a2dcafa615a5fb14cd0e28bfad8d76c57062eb4695f588ffe50a54255ca0"
+        },
+        "0.45": {
+          "distance_db": 10.45127010345459,
+          "level_db": -3.901520368520276,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "d219db620a134ceb0e0bb85c4618677df1b791c86b22513422397c7a69a5e016"
+        },
+        "0.65": {
+          "distance_db": 10.257768630981445,
+          "level_db": -4.3427242650938656,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "589e0e92a0fa94b18bb4f309ae50f136af45f506d29dc70a82e345dc979be654"
+        },
+        "0.85": {
+          "distance_db": 10.219040870666504,
+          "level_db": -4.427901415546524,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "10d1566b8545b70abb2839ed0216be390c89e5c1ea44605c8dd5126e56848678"
+        },
+        "1.05": {
+          "distance_db": 10.336045265197754,
+          "level_db": -4.155521632050355,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "1fb3ae6938d941751f5046def0e598ec7ddaaec1ac7894c3b3e1102ebee5ce5e"
+        },
+        "1.25": {
+          "distance_db": 10.601271629333496,
+          "level_db": -3.5392698622113548,
+          "clipped_samples": 37,
+          "clipped_fraction": 1.2847222222222222e-05,
+          "signed_pcm_sha256": "83e17731904c2caf3119d55d7ec6e327ae5955e4d88f2a3926f808a3a074455a"
+        },
+        "1.45": {
+          "distance_db": 11.002384185791016,
+          "level_db": -2.6259538500650867,
+          "clipped_samples": 211,
+          "clipped_fraction": 7.326388888888889e-05,
+          "signed_pcm_sha256": "5951b1b6d112252ad042ce0ef5075d228e3a10c49866dbd289ed07ca5a9f4e84"
+        }
+      },
+      "source_sha256": "8a147d360c3c778ec29c2cf8669b302cbfb81687094f3c719a684667a52b86be"
+    },
+    "librosa-vibeace": {
+      "held_out": "librosa-vibeace",
+      "training_donors": [
+        "librosa-brahms",
+        "librosa-fishin",
+        "choice",
+        "trumpet",
+        "drese",
+        "choir"
+      ],
+      "weights_sha256": "0347e881c44517c321311cea5604e9b4b67fd024d5339a118386153dceed0594",
+      "words": 3073,
+      "active": 3016,
+      "arms": {
+        "0.25": {
+          "distance_db": 13.84071159362793,
+          "level_db": -16.92833470231878,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "eb3ddd962ee267657262a02cb57bdd672bb7ac4e878f0284ac7a5242c61c63e3"
+        },
+        "0.45": {
+          "distance_db": 13.244827270507812,
+          "level_db": -16.200458230711153,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "04a2d9da98d02625b419e8553cea43eafb0334e1c93be6f361d260a2ceb62ab4"
+        },
+        "0.65": {
+          "distance_db": 12.762283325195312,
+          "level_db": -15.002134076248549,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "a538dfcec8ea8773093c7bea167c8e81eee99b6265936c03a70852c70977d8ab"
+        },
+        "0.85": {
+          "distance_db": 12.403446197509766,
+          "level_db": -13.468833052423905,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "03a42b5a8b650994b290d4160040013004daf686be45184e24c61758e81d69a5"
+        },
+        "1.05": {
+          "distance_db": 12.173328399658203,
+          "level_db": -11.70057630921313,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "3bc721781872048e45a94381962aec9a15790de8eb7831b429bbef13964a9de5"
+        },
+        "1.25": {
+          "distance_db": 12.07421588897705,
+          "level_db": -9.776711781554205,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "f2ef91507fd460d7a4e2d90aef0bcb4789c275123e61f6c7297b8eb4fa9f3ea3"
+        },
+        "1.45": {
+          "distance_db": 12.101370811462402,
+          "level_db": -7.744253434498481,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "e900c168da2ecf7e4edf3c97215b5bc93ce918ba6f51d112f04ca7d90626c10a"
+        }
+      },
+      "source_sha256": "4e254ae4ae61cacf86bae63269cfb914db653c9f00e7f5241bf9d36e53658074"
+    },
+    "choice": {
+      "held_out": "choice",
+      "training_donors": [
+        "librosa-brahms",
+        "librosa-fishin",
+        "librosa-vibeace",
+        "trumpet",
+        "drese",
+        "choir"
+      ],
+      "weights_sha256": "989a1a829fad710aa41a26274d2f4580c7cfad05265d18ffcdbbe1b8d8bb0156",
+      "words": 1252,
+      "active": 1221,
+      "arms": {
+        "0.25": {
+          "distance_db": 12.254326820373535,
+          "level_db": -9.865665472883144,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "70e0fb413abead93637eee940d5f68f854d79492f956acc5cbad48dae2a8ae08"
+        },
+        "0.45": {
+          "distance_db": 12.02013874053955,
+          "level_db": -8.861328432786014,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "515384241b8c66c8bfa17253f9962e6ff3c32aea8ad97ea2f7fafc657c5c9626"
+        },
+        "0.65": {
+          "distance_db": 11.934305191040039,
+          "level_db": -7.512071158778695,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "81f9afe1e2badc1c1a8bc4ca7b3787680de1e00347f48fa2fe9d225f0dacee2e"
+        },
+        "0.85": {
+          "distance_db": 11.99744987487793,
+          "level_db": -5.891142316111634,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "dffe22259539601a96babd4731cdca2b2d425dff2c6be01a27e4168b9c114f3a"
+        },
+        "1.05": {
+          "distance_db": 12.204401016235352,
+          "level_db": -4.073441835854894,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "f410a085e800f8bd6f5a814b7dd38acee39cb7889a572a6ddb39262468920d44"
+        },
+        "1.25": {
+          "distance_db": 12.547890663146973,
+          "level_db": -2.114704612192733,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "778513cb08623102bad50f037e5f4c55d8f2ab5093d31fd12aaf2a39823de9eb"
+        },
+        "1.45": {
+          "distance_db": 13.015161514282227,
+          "level_db": -0.05760728757103786,
+          "clipped_samples": 16,
+          "clipped_fraction": 1.9968051118210863e-05,
+          "signed_pcm_sha256": "1e2c667663cba7fb2e7427d1ec116571b9478251e4b9a953883724a9f652ba0d"
+        }
+      },
+      "source_sha256": "830ec3f1eedd5455cb7656ea2d5c9acd1ed12a375b8b285f4d844016fc99c26b"
+    },
+    "trumpet": {
+      "held_out": "trumpet",
+      "training_donors": [
+        "librosa-brahms",
+        "librosa-fishin",
+        "librosa-vibeace",
+        "choice",
+        "drese",
+        "choir"
+      ],
+      "weights_sha256": "a355a2e6afe30be91fb6571b294b6514fc9044f17c83f147fd68683924fe8b5b",
+      "words": 267,
+      "active": 173,
+      "arms": {
+        "0.25": {
+          "distance_db": 18.257394790649414,
+          "level_db": -13.141160622272505,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "f8f4d3ee2c435c4c4bbe9a9a80064baf3c79011afb3f75b69c90ea88980f73a7"
+        },
+        "0.45": {
+          "distance_db": 17.605152130126953,
+          "level_db": -13.661585553907695,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "52c04bdb7597bfe678a5997ff423e95684b52ac3df51536ca29371d622beae62"
+        },
+        "0.65": {
+          "distance_db": 17.05794906616211,
+          "level_db": -13.508972507628966,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "20d06aa93034b48178c98db87811101ef2ef4826b3de54bfc32ec69528e29428"
+        },
+        "0.85": {
+          "distance_db": 16.62422752380371,
+          "level_db": -12.717234223229761,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "93e6d70e36fdf928d7c6555fc0153869a7ecffd18b3c28d3cabb4c2a910f7eda"
+        },
+        "1.05": {
+          "distance_db": 16.3113956451416,
+          "level_db": -11.405847686594466,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "14e030a2de9876e839fdbfe37070b4636d9b228973a6b42e3f92627791eae88e"
+        },
+        "1.25": {
+          "distance_db": 16.117368698120117,
+          "level_db": -9.724773639219762,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "b19155b80dca48cfe55975b93b4307027c18432c9bfa08ed14fddbe5f4e3c5ac"
+        },
+        "1.45": {
+          "distance_db": 16.046995162963867,
+          "level_db": -7.776359625968535,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "341e3392cfd2e5f0e29b0b655069f2dd30a4eeb8edaba39a49d392a0efcaf5e8"
+        }
+      },
+      "source_sha256": "62cad13c8051c77cba6ebe24ca1d9a626842bfc1342858cec35e975abb26a526"
+    },
+    "drese": {
+      "held_out": "drese",
+      "training_donors": [
+        "librosa-brahms",
+        "librosa-fishin",
+        "librosa-vibeace",
+        "choice",
+        "trumpet",
+        "choir"
+      ],
+      "weights_sha256": "16941c392067ccedb3d829d2f4b2c135bf6a768a85f5383d069b70986f382d6f",
+      "words": 1625,
+      "active": 1617,
+      "arms": {
+        "0.25": {
+          "distance_db": 14.863532066345215,
+          "level_db": -14.148637952329143,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "c193c1ad3889966094e4497ddf59369349e791f839e1226e073ba9638ef18e98"
+        },
+        "0.45": {
+          "distance_db": 14.38765811920166,
+          "level_db": -14.540186003666895,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "4ca75095f163cb9489621603a5fec70bf95e4a4516fd359138d89c5ab3738f71"
+        },
+        "0.65": {
+          "distance_db": 14.023336410522461,
+          "level_db": -14.501823915240289,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "29aeabf961292b72ffb6742d87bb40468666d674099b6c24cc8c9f866c4be55b"
+        },
+        "0.85": {
+          "distance_db": 13.780914306640625,
+          "level_db": -14.073205107356879,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "86a388123f60878b671f891aad8369234eaaba4c298661f27e1113b9fe85a34d"
+        },
+        "1.05": {
+          "distance_db": 13.662994384765625,
+          "level_db": -13.308315687968834,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "838b77e13dd79849759b627d36031897e11c1d4020f1cf15b426c5458ac93ec1"
+        },
+        "1.25": {
+          "distance_db": 13.6707181930542,
+          "level_db": -12.253799392702675,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "ca0209199a4277b9c2d3bbaec85dfe1c4ad3890b1462b908f4a5efe1330f684d"
+        },
+        "1.45": {
+          "distance_db": 13.800124168395996,
+          "level_db": -10.957689962877883,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "42b6bf328ef67720363d66f9ea4f5746a098ce5fe3897a000b120fd7c04fb294"
+        }
+      },
+      "source_sha256": "5c300768192851fc9adb65f003ed3fe59c58bdaf2c184e2ab1b3cdb516891e59"
+    },
+    "choir": {
+      "held_out": "choir",
+      "training_donors": [
+        "librosa-brahms",
+        "librosa-fishin",
+        "librosa-vibeace",
+        "choice",
+        "trumpet",
+        "drese"
+      ],
+      "weights_sha256": "448dde7b91583a189cfd4f4546b21c76daeb60c723b00839d30c54e012e41bec",
+      "words": 1500,
+      "active": 1466,
+      "arms": {
+        "0.25": {
+          "distance_db": 16.67780303955078,
+          "level_db": -16.49125611043821,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "d09d1972ce49e3d22e96356655aa7bee29e0051581e345b6e649840fef05724c"
+        },
+        "0.45": {
+          "distance_db": 16.723365783691406,
+          "level_db": -17.2886683513989,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "356eef4c6dd2dab48ad8df1483c3cfe4ea5ebe987287ada3ea03565c18f48c93"
+        },
+        "0.65": {
+          "distance_db": 16.856199264526367,
+          "level_db": -17.621195720044884,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "0b0208e05152977cfd982c703334b716488d4db12fefd52bbf6c3bdf2a338117"
+        },
+        "0.85": {
+          "distance_db": 17.073049545288086,
+          "level_db": -17.505550303337486,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "4e2ea08b2674275fe4045343c16369dac2ebda11045386b9633bcf58b78f2379"
+        },
+        "1.05": {
+          "distance_db": 17.366273880004883,
+          "level_db": -16.99043114179037,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "c8ec7c9cb79d0f7dc5a5aecd6a05023f3460dcb0b29aad0a83352b731f129af9"
+        },
+        "1.25": {
+          "distance_db": 17.726093292236328,
+          "level_db": -16.12497924413478,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "68f8e79b16a0a4fbad08528e7a2f2867bede70637e83d4f0fb681b6cf86b8b6f"
+        },
+        "1.45": {
+          "distance_db": 18.14517593383789,
+          "level_db": -14.968245862727754,
+          "clipped_samples": 0,
+          "clipped_fraction": 0.0,
+          "signed_pcm_sha256": "9dd484bbea59dc2717c7036d30d7b6083386222814194a9b742146d4312ba5ea"
+        }
+      },
+      "source_sha256": "41118f51ef90e9143b7fcfbb7294ab395c40144013233cf6d52b0dbb93d9003a"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "source_contiguous_runs": 43,
+  "distinct_source_frames": 3144,
+  "receiver_projection_sha256": [
+    "171f9ea56103b479bd87eabe467f061188e641765856dcac962d29614f104f26",
+    "171f9ea56103b479bd87eabe467f061188e641765856dcac962d29614f104f26"
+  ],
+  "ledger_sha256": "b0b8484d41c995617d0338c83db4161ca44b3ac42d9de932eb6a584f0c5a3864",
+  "arms": {
+    "baseline": {
+      "interior_frames": 559,
+      "mean_lsd_db": 16.83071959410465,
+      "rms_dbfs_r": -0.2760218840761553,
+      "bit_identical_both_rx_float64_sha256": "31fe15f43b50c54b172be6a8c034c372c88c86fdc4268bda0d4727e22558fd0a"
+    },
+    "ordered": {
+      "interior_frames": 559,
+      "mean_lsd_db": 10.745408303659893,
+      "rms_dbfs_r": 0.5876704234175648,
+      "bit_identical_both_rx_float64_sha256": "73a37534536f1022f4504d4aa7975d9e289e32e0f873758aa19ffdbcc745f1ee"
+    },
+    "shuffled": {
+      "interior_frames": 559,
+      "mean_lsd_db": 12.738978724769337,
+      "rms_dbfs_r": 0.11874964623665324,
+      "bit_identical_both_rx_float64_sha256": "0849e7648e544c204515ebabe98345068d3c4d1a19f038baab98268583c1afde"
+    }
+  },
+  "sha256": {
+    "rf_waveform.py": "6930a7d24c170e238e0308a35d0f6414d68f2bea3a60fd4dcb432a3da44b5b67",
+    "rf-waveform-protocol.md": "a1c4135c1540aacf865a0e821fe113ec229824a33e2e9e12c0387af3c722246c",
+    "evaluate.py": "9d9bc926ac1df1b825ee74121d77bfb77f5538d697bd056b612290e395be736c",
+    "render.py": "147c21c65cc37830fff28ba885162ed3756f5741eda3e6c19cd6031594d3d3e0",
+    "protocol.md": "24d8c7bbf699c81e22921f4e077f15b5e9bda3f7638430f7b8490b1276a5e8f1"
+  }
+}

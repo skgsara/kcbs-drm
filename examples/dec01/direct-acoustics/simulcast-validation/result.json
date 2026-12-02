@@ -1,0 +1,147 @@
+{
+  "protocol_sha256": "29221958d4d58a7cdd1aec72c7e125341ba92659ed7f0c67b1b3f624f3073a77",
+  "frozen_spectra_sha256": "b79ffeed15b86a05a46959bea5314eb81b7fffb5ae9952aaafd393402c8833cf",
+  "scorer_sha256": "240f9b64882388b91774addbe94f12daf0521d8ef4ac87477ad9a48c0b1c4391",
+  "am_cf32_sha256": "1ac44532df79af572e19fc87a6fb1a1b5b6410bedd13832d519ab7665d9c4ada",
+  "reference_am_wav_sha256": "c9215072c875deea703b21b0ea4a9072ccbb3ec09ab720e87a7fda404207049a",
+  "native_origin_tick": 131742453,
+  "drm_nominal_seconds": [
+    76,
+    114
+  ],
+  "am_file_seconds": [
+    70.74,
+    108.74
+  ],
+  "lag_seconds": -5.26,
+  "bins": 190,
+  "slots": 1900,
+  "bin_duration_seconds": 0.2,
+  "frequency_edges_hz": [
+    200,
+    350,
+    500,
+    700,
+    950,
+    1250,
+    1650,
+    2150,
+    2800,
+    3400
+  ],
+  "ordered_mean_correlation": 0.3269196897718766,
+  "ordered_band_correlations": [
+    0.3150956064751293,
+    0.48067459870761536,
+    0.4749183615936202,
+    0.08773894781087725,
+    0.06675746114667452,
+    0.2580050145403324,
+    0.2503400510772343,
+    0.4756911704507991,
+    0.5330559961446073
+  ],
+  "ordered_half_correlations": [
+    0.3391327396173856,
+    0.3206337266152088
+  ],
+  "time_displacement_controls": {
+    "n": 153,
+    "median": 0.00117382985224231,
+    "q99": 0.07998918741216438,
+    "maximum": 0.08774037351624749,
+    "at_least_observed": 0
+  },
+  "within_exact_mode_controls": {
+    "n": 199,
+    "median": 0.20822167129618696,
+    "q99": 0.25097066911780325,
+    "maximum": 0.2664770191102559,
+    "at_least_observed": 0
+  },
+  "ordered_minus_displaced_q99": 0.2469305023597122,
+  "ordered_minus_mode_shuffle_q99": 0.07594902065407333,
+  "passed": true,
+  "mode_template_check": {
+    "possible_bins": 190,
+    "used_bins": 184,
+    "used_slots": 1810,
+    "coverage_pass": true,
+    "score": 0.2883910959947755,
+    "halves": [
+      0.30755761979900625,
+      0.27393147633640413
+    ],
+    "bins_per_half": [
+      95,
+      89
+    ],
+    "pass_all": true,
+    "displacement_count": 147,
+    "displacement_q99": 0.10813017218408233,
+    "displacement_max": 0.12469477568586074
+  },
+  "reference_quality": {
+    "whole_seconds_measured": 37,
+    "median_carrier_hz": -54.0,
+    "carrier_hz_range": [
+      -54,
+      -53
+    ],
+    "strongest_bin_near_center_seconds": 37,
+    "informative_six_second_windows": 6,
+    "quality": [
+      {
+        "start_seconds": 70.74,
+        "informative": true,
+        "wide_subbands": 4,
+        "strongest_23hz_fraction": 0.08048990220775616,
+        "carrier_over_sideband_bin_db": 43.500195206791936,
+        "audio_rms_over_envelope_mean": 0.235668440699724
+      },
+      {
+        "start_seconds": 76.74,
+        "informative": true,
+        "wide_subbands": 3,
+        "strongest_23hz_fraction": 0.17068103518356684,
+        "carrier_over_sideband_bin_db": 39.11209116337263,
+        "audio_rms_over_envelope_mean": 0.40677153962681595
+      },
+      {
+        "start_seconds": 82.74,
+        "informative": true,
+        "wide_subbands": 4,
+        "strongest_23hz_fraction": 0.08379141209016724,
+        "carrier_over_sideband_bin_db": 42.939958871808194,
+        "audio_rms_over_envelope_mean": 0.20150582308199616
+      },
+      {
+        "start_seconds": 88.74,
+        "informative": true,
+        "wide_subbands": 3,
+        "strongest_23hz_fraction": 0.11817832666623104,
+        "carrier_over_sideband_bin_db": 42.68786504494575,
+        "audio_rms_over_envelope_mean": 0.289410979713322
+      },
+      {
+        "start_seconds": 94.74,
+        "informative": true,
+        "wide_subbands": 4,
+        "strongest_23hz_fraction": 0.15461356741019108,
+        "carrier_over_sideband_bin_db": 41.46964849018527,
+        "audio_rms_over_envelope_mean": 0.26844534491513605
+      },
+      {
+        "start_seconds": 100.74,
+        "informative": true,
+        "wide_subbands": 4,
+        "strongest_23hz_fraction": 0.14309246634812178,
+        "carrier_over_sideband_bin_db": 38.99302335399496,
+        "audio_rms_over_envelope_mean": 0.28267362675312885
+      }
+    ],
+    "upper_lower_mean_correlation": 0.8165197981707175,
+    "upper_envelope_mean_correlation": 0.8864565668721056,
+    "lower_envelope_mean_correlation": 0.9120655199722223
+  }
+}

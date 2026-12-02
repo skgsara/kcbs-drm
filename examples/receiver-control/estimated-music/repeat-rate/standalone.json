@@ -1,0 +1,51 @@
+{
+  "receiver_files": 65,
+  "dream_sha256": "3f24768b2a3075ad8cd4be6ada18dadaf695f69ffbb90b6fd38a175459471a82",
+  "staged_dream_libraries_sha256": {
+    "libspeexdsp.so.1": "1807fc27993c37d92c7e802baf1829f812f80ed4a4ef635411958012cdfffd56",
+    "libfftw3.so.3": "cd2c5964adadc66703a8c88cd308bf4bf75fc674e6490559482fdbfa182dc6cb",
+    "libpcap.so.0.8": "221fe09f13b357ef354caf2209c886f1c1f8161c5b26ff8ab73afa47dd922f28",
+    "libfdk-aac.so.2": "55442f713dddef67ee27c8e3c3f6f76f5e8fd34d6cb4c1c72770a4e41fb32458",
+    "libsndfile.so.1": "643e4862f5847d6e5ecb442222d93735a6d4190283df26d4b63d104141a9a056"
+  },
+  "runtime_manifest_sha256": "ceb4a98b4d44477ac15bdfaf9838fe8affec5aab98d32cef1a946f49f6f747c2",
+  "sole_signal_inputs": [
+    "input.wav"
+  ],
+  "iq_sha256": "c3a47ab1cbe110e3cb428660273dc3204acad4dd489a1a2d0509b5c49fa7190c",
+  "source_checkout_reads_blocked": true,
+  "sklearn_import_blocked": true,
+  "repeat_rate": {
+    "options": [
+      "--music-repeat-rate"
+    ],
+    "service": "A00002",
+    "iq_pairs": 360000,
+    "projection_sha256": "14278c29def1ddaaf3a56a9e9b3ba6c6751873c444c4f3cc88aa11880ef3ff06",
+    "model_sha256": "92ba15322c829cf83c17e739e40ea54016f1511789bd394cf907eead215f3053",
+    "received_words": 1320,
+    "supported_words": 369,
+    "synthesized_samples": 844800,
+    "track_sha256": "072e08c3e00ed10e003b9e636f7e7af80c93723644743d319ff1b70c0352e31c",
+    "tone_wav_sha256": "bd61aece2ae4f9300d1a3aba356ce51c0443078e337feac691e4a02d4868a028",
+    "verified_audio_words": 0
+  },
+  "combined": {
+    "options": [
+      "--music-repeat-rate",
+      "--refine-music"
+    ],
+    "service": "A00002",
+    "iq_pairs": 360000,
+    "projection_sha256": "14278c29def1ddaaf3a56a9e9b3ba6c6751873c444c4f3cc88aa11880ef3ff06",
+    "model_sha256": "92ba15322c829cf83c17e739e40ea54016f1511789bd394cf907eead215f3053",
+    "received_words": 1320,
+    "supported_words": 369,
+    "synthesized_samples": 844800,
+    "track_sha256": "072e08c3e00ed10e003b9e636f7e7af80c93723644743d319ff1b70c0352e31c",
+    "tone_wav_sha256": "bd61aece2ae4f9300d1a3aba356ce51c0443078e337feac691e4a02d4868a028",
+    "verified_audio_words": 0,
+    "refined_wav_sha256": "b71ea43db2b7b0f165b6873e457bea793475e1d466e2525997b8972194c6ddfc",
+    "refinement_sha256": "abe3aedd90a4cfdfe9d762ead3e5c6ff744df6bff23ccd40b9d7eb5009e74fd9"
+  }
+}

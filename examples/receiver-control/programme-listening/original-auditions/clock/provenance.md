@@ -1,0 +1,22 @@
+# Provenance of the original 6140 kHz audition
+
+The supplied `6140you.wav`, the working capture and the public release asset have the same SHA-256, `b89fe1a2e518064c59fbd8fa4c97a8f297337ab8ac49044879d7d6d3c7c6718b`. The file contains 6,979,584 stereo signed 16-bit sample pairs at 22,050 Hz, spanning **316.534422 seconds**. Its Adobe document carries a November 26 editor clock. The catalogue and capture records checked on December 2 yielded **zero independently timed analogue recordings** of this passage. [Public WAV](https://github.com/skgsara/kcbs-drm/releases/download/samples-2026-11-28/6140you.wav) · [Container and catalogue receipt](provenance.json)
+
+## Clocks inside the WAV
+
+| Embedded field | Recorded value | What it times |
+|---|---|---|
+| RIFF INFO `ICRD` and XMP `CreateDate` | November 26, 16:47:03 +08:00, equivalent to 08:47:03 UTC | Adobe Audition document creation |
+| Broadcast Wave `OriginationDate/Time` | November 26, 16:47:09 | File originator's clock. The field has no UTC offset. The sample time reference is zero and the originator and originator reference are blank |
+| XMP `ModifyDate`, `MetadataDate` and two save events | November 26, 16:52:38 +08:00, equivalent to 08:52:38 UTC | Adobe Audition save |
+
+The five chunks are `fmt`, `data`, `LIST`, `bext` and Adobe XMP (`_PMX`). The XMP traces a parent document by UUID and has two saved events, one marked as a metadata change and the other as a document change. It gives no parent filename, capture host, tuned frequency or GPS sample timestamp. The 335 seconds between document creation and save accommodate the measured duration with 18.466 seconds to spare. A recording made during that editor session is plausible. Establishing which UTC instant corresponds to sample zero requires independent timing. The file's upload and release dates contribute no sample timestamp. [Raw fields and RIFF offsets](provenance.json)
+
+## Other recordings
+
+- The project's 26-asset release contains exactly one matching file digest. A separate asset named `6140.wav` spans 120.697 seconds at the same rate. Its Adobe creation date is November 27 at 18:42:45 +08:00 and both its document and parent IDs differ. The comparison used the two RIFF metadata ranges surrounding its samples. No common edit or alternate name for the supplied waveform emerged. The eight-minute mono `6140` file has an HDSDR receiver header dated November 27. [Release inventory](https://github.com/skgsara/kcbs-drm/releases/download/samples-2026-11-28/samples.json) · [Alternate WAV metadata](provenance.json) · [HDSDR reception](../../../real-if/README.md)
+- The established 6100 kHz AM comparison is paired with a separate five-minute `6140-12k.cf32` recording beginning at native counter 43914151. The group's reported start time, 10:02:39 Beijing, belongs to that pair. The adjacent line near +4995 Hz in the supplied WAV showed no qualifying two-sideband audio in seven disjoint confirmation windows. Both observations leave the supplied audition without a simultaneous analogue reference. [Five-minute pair and clock](../../../../nov28/four-frequency/member-100239/README.md) · [Sideband check on the supplied WAV](../../../../dec01/direct-acoustics/same-iq-sideband/README.md)
+- The Internet Archive returned 15 daily `kcbs2.2026-11` radio items, November 9 through 23. The latest item lists three November 23 files. The November 24 through 28 daily metadata endpoints had no files. A separate November 25–27 query covering KCBS and Pyongyang identifiers and the station's English title returned zero items. The earlier AAC archives credit KoryoFront as the feed source and do not document a receiving station or a synchronized analogue capture for this passage. A later catalogue addition could change these results. [Last listed radio day](https://archive.org/details/kcbs2.2026-11-23) · [Catalogue queries and results](provenance.json) · [Earlier archive provenance](../../../repeated-programme/archive-audio.md)
+- PWxDev's December 1 handoff concerns a 22.5-minute 3205 kHz capture. The issue does not mention 6140 kHz or give a synchronized AM recording. The live issue had zero comments at the check. [Issue #4](https://github.com/skgsara/kcbs-drm/issues/4)
+
+To reproduce the WAV inspection, run `python provenance.py /path/to/6140you.wav` from this directory. Add `--catalogues` to repeat the public catalogue queries and alternate WAV header comparison.

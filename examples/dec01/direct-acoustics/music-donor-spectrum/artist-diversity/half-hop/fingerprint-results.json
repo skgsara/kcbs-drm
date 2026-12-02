@@ -1,0 +1,912 @@
+{
+  "protocol": "50e0667f16a5b117825fd908f0a809c63fa24306dc40b5940d74a4c91f84a392",
+  "model": "704ad41d9ccd80068ddbc6d55f0481d67d5fff0ac21ecc5a25e9518490575b40",
+  "queries": "ce6195787b6cbfb0064140b26311542b0a90bf017f08fba2934bf0ab6736c0d9",
+  "catalogue": "8407d93e84d8ae5c28de3c271069a8e1e77961c0ceb38b642f183e116688853e",
+  "old_studies": [
+    "9a5901f82d43e850277f5618faebe630f71f2cfd2132e9d938712747584dbe78",
+    "bf144b3448a79d02749e06f67d90949763efff3e9f9b1c028491cc8a39e010e3"
+  ],
+  "code": "bf1e69d481143a486dc9b9678c15ef00583012cfa677c909ad182aefd65e30bd",
+  "integer_verifier": "74d54c9fe31fc6cc843147c7118ed18de24eefdd47801f2436a4a4b980273df9",
+  "panels": {
+    "nov27-whole": {
+      "target": "track-01",
+      "target_seconds": 124.8531875,
+      "iq": {
+        "query_codes": 192,
+        "placements": 28799,
+        "best": {
+          "track": "track-17",
+          "seconds": 216.7904761904762,
+          "differing_bits": 2576,
+          "mean_bit_error": 0.4192708333333333
+        },
+        "best_incorrect_track": {
+          "track": "track-17",
+          "seconds": 216.7904761904762,
+          "differing_bits": 2576,
+          "mean_bit_error": 0.4192708333333333
+        },
+        "nearest_expected": {
+          "track": "track-01",
+          "seconds": 124.80000000000001,
+          "differing_bits": 2720,
+          "mean_bit_error": 0.4427083333333333
+        },
+        "best_displaced_same_track": {
+          "track": "track-01",
+          "seconds": 135.6952380952381,
+          "differing_bits": 2747,
+          "mean_bit_error": 0.4471028645833333
+        },
+        "placements_strictly_better_than_expected": 32,
+        "correct_within_half_second": false
+      },
+      "positive": {
+        "query_codes": 192,
+        "placements": 28799,
+        "best": {
+          "track": "track-01",
+          "seconds": 124.80000000000001,
+          "differing_bits": 944,
+          "mean_bit_error": 0.15364583333333334
+        },
+        "best_incorrect_track": {
+          "track": "170940",
+          "seconds": 56.82857142857143,
+          "differing_bits": 2599,
+          "mean_bit_error": 0.4230143229166667
+        },
+        "nearest_expected": {
+          "track": "track-01",
+          "seconds": 124.80000000000001,
+          "differing_bits": 944,
+          "mean_bit_error": 0.15364583333333334
+        },
+        "best_displaced_same_track": {
+          "track": "track-01",
+          "seconds": 21.17142857142857,
+          "differing_bits": 2512,
+          "mean_bit_error": 0.4088541666666667
+        },
+        "placements_strictly_better_than_expected": 0,
+        "correct_within_half_second": true
+      },
+      "independent": {
+        "placements": 28799,
+        "identical_best_placements": 1,
+        "best_track": "track-17",
+        "best_index": 1751,
+        "best_bit_errors": 2576,
+        "exact_expected_index": 1008,
+        "expected_bit_errors": 2720,
+        "rank_at_expected_clock": 33,
+        "margin_to_wrong_track": -144
+      },
+      "control_independent": {
+        "placements": 28799,
+        "identical_best_placements": 1,
+        "best_track": "track-01",
+        "best_index": 1008,
+        "best_bit_errors": 944,
+        "exact_expected_index": 1008,
+        "expected_bit_errors": 944,
+        "rank_at_expected_clock": 1,
+        "margin_to_wrong_track": 1655
+      },
+      "passes_registered_clock_and_controls": false
+    },
+    "nov19-duet": {
+      "target": "170940",
+      "target_seconds": 3.96,
+      "iq": {
+        "query_codes": 302,
+        "placements": 26599,
+        "best": {
+          "track": "170940",
+          "seconds": 3.961904761904762,
+          "differing_bits": 3884,
+          "mean_bit_error": 0.4019039735099338
+        },
+        "best_incorrect_track": {
+          "track": "track-15",
+          "seconds": 89.63809523809525,
+          "differing_bits": 4267,
+          "mean_bit_error": 0.44153559602649006
+        },
+        "nearest_expected": {
+          "track": "170940",
+          "seconds": 3.961904761904762,
+          "differing_bits": 3884,
+          "mean_bit_error": 0.4019039735099338
+        },
+        "best_displaced_same_track": {
+          "track": "170940",
+          "seconds": 164.2952380952381,
+          "differing_bits": 4372,
+          "mean_bit_error": 0.45240066225165565
+        },
+        "placements_strictly_better_than_expected": 0,
+        "correct_within_half_second": true
+      },
+      "positive": {
+        "query_codes": 302,
+        "placements": 26599,
+        "best": {
+          "track": "170940",
+          "seconds": 3.961904761904762,
+          "differing_bits": 1973,
+          "mean_bit_error": 0.20415976821192053
+        },
+        "best_incorrect_track": {
+          "track": "track-14",
+          "seconds": 121.45714285714286,
+          "differing_bits": 4220,
+          "mean_bit_error": 0.4366721854304636
+        },
+        "nearest_expected": {
+          "track": "170940",
+          "seconds": 3.961904761904762,
+          "differing_bits": 1973,
+          "mean_bit_error": 0.20415976821192053
+        },
+        "best_displaced_same_track": {
+          "track": "170940",
+          "seconds": 67.60000000000001,
+          "differing_bits": 4234,
+          "mean_bit_error": 0.4381208609271523
+        },
+        "placements_strictly_better_than_expected": 0,
+        "correct_within_half_second": true
+      },
+      "independent": {
+        "placements": 26599,
+        "identical_best_placements": 1,
+        "best_track": "170940",
+        "best_index": 32,
+        "best_bit_errors": 3884,
+        "exact_expected_index": 32,
+        "expected_bit_errors": 3884,
+        "rank_at_expected_clock": 1,
+        "margin_to_wrong_track": 383
+      },
+      "control_independent": {
+        "placements": 26599,
+        "identical_best_placements": 1,
+        "best_track": "170940",
+        "best_index": 32,
+        "best_bit_errors": 1973,
+        "exact_expected_index": 32,
+        "expected_bit_errors": 1973,
+        "rank_at_expected_clock": 1,
+        "margin_to_wrong_track": 2247
+      },
+      "shuffled_best_differing_bits": [
+        4260,
+        4337,
+        4346,
+        4291,
+        4314,
+        4302,
+        4362,
+        4250,
+        4271,
+        4320,
+        4326,
+        4344,
+        4297,
+        4351,
+        4333,
+        4392,
+        4305,
+        4303,
+        4329,
+        4245,
+        4365,
+        4341,
+        4367,
+        4318,
+        4331,
+        4312,
+        4270,
+        4373,
+        4351,
+        4302,
+        4351,
+        4342,
+        4319,
+        4318,
+        4289,
+        4287,
+        4360,
+        4345,
+        4321,
+        4338,
+        4336,
+        4357,
+        4310,
+        4354,
+        4333,
+        4365,
+        4357,
+        4354,
+        4382,
+        4378,
+        4253,
+        4254,
+        4340,
+        4268,
+        4319,
+        4247,
+        4333,
+        4333,
+        4333,
+        4305,
+        4377,
+        4295,
+        4325,
+        4278,
+        4378,
+        4255,
+        4312,
+        4352,
+        4336,
+        4306,
+        4320,
+        4348,
+        4333,
+        4335,
+        4329,
+        4255,
+        4318,
+        4357,
+        4327,
+        4324,
+        4358,
+        4339,
+        4295,
+        4345,
+        4337,
+        4358,
+        4350,
+        4206,
+        4355,
+        4338,
+        4266,
+        4309,
+        4346,
+        4331,
+        4329,
+        4337,
+        4301,
+        4301,
+        4352
+      ],
+      "passes_registered_clock_and_controls": true
+    },
+    "nov27-first": {
+      "target": "track-01",
+      "target_seconds": 127.2531875,
+      "iq": {
+        "query_codes": 75,
+        "placements": 31139,
+        "best": {
+          "track": "170940",
+          "seconds": 237.21904761904761,
+          "differing_bits": 896,
+          "mean_bit_error": 0.37333333333333335
+        },
+        "best_incorrect_track": {
+          "track": "170940",
+          "seconds": 237.21904761904761,
+          "differing_bits": 896,
+          "mean_bit_error": 0.37333333333333335
+        },
+        "nearest_expected": {
+          "track": "track-01",
+          "seconds": 127.27619047619048,
+          "differing_bits": 1047,
+          "mean_bit_error": 0.43625
+        },
+        "best_displaced_same_track": {
+          "track": "track-01",
+          "seconds": 112.2952380952381,
+          "differing_bits": 1011,
+          "mean_bit_error": 0.42125
+        },
+        "placements_strictly_better_than_expected": 499,
+        "correct_within_half_second": false
+      },
+      "positive": {
+        "query_codes": 75,
+        "placements": 31139,
+        "best": {
+          "track": "track-01",
+          "seconds": 127.27619047619048,
+          "differing_bits": 425,
+          "mean_bit_error": 0.17708333333333334
+        },
+        "best_incorrect_track": {
+          "track": "track-13",
+          "seconds": 69.95238095238095,
+          "differing_bits": 908,
+          "mean_bit_error": 0.37833333333333335
+        },
+        "nearest_expected": {
+          "track": "track-01",
+          "seconds": 127.27619047619048,
+          "differing_bits": 425,
+          "mean_bit_error": 0.17708333333333334
+        },
+        "best_displaced_same_track": {
+          "track": "track-01",
+          "seconds": 85.67619047619048,
+          "differing_bits": 942,
+          "mean_bit_error": 0.3925
+        },
+        "placements_strictly_better_than_expected": 0,
+        "correct_within_half_second": true
+      },
+      "independent": {
+        "placements": 31139,
+        "identical_best_placements": 1,
+        "best_track": "170940",
+        "best_index": 1916,
+        "best_bit_errors": 896,
+        "exact_expected_index": 1028,
+        "expected_bit_errors": 1047,
+        "rank_at_expected_clock": 500,
+        "margin_to_wrong_track": -151
+      },
+      "control_independent": {
+        "placements": 31139,
+        "identical_best_placements": 1,
+        "best_track": "track-01",
+        "best_index": 1028,
+        "best_bit_errors": 425,
+        "exact_expected_index": 1028,
+        "expected_bit_errors": 425,
+        "rank_at_expected_clock": 1,
+        "margin_to_wrong_track": 483
+      },
+      "passes_registered_clock_and_controls": false
+    },
+    "nov27-second": {
+      "target": "track-01",
+      "target_seconds": 139.2531875,
+      "iq": {
+        "query_codes": 75,
+        "placements": 31139,
+        "best": {
+          "track": "track-12",
+          "seconds": 36.02857142857143,
+          "differing_bits": 948,
+          "mean_bit_error": 0.395
+        },
+        "best_incorrect_track": {
+          "track": "track-12",
+          "seconds": 36.02857142857143,
+          "differing_bits": 948,
+          "mean_bit_error": 0.395
+        },
+        "nearest_expected": {
+          "track": "track-01",
+          "seconds": 139.28571428571428,
+          "differing_bits": 1084,
+          "mean_bit_error": 0.45166666666666666
+        },
+        "best_displaced_same_track": {
+          "track": "track-01",
+          "seconds": 21.17142857142857,
+          "differing_bits": 964,
+          "mean_bit_error": 0.40166666666666667
+        },
+        "placements_strictly_better_than_expected": 818,
+        "correct_within_half_second": false
+      },
+      "positive": {
+        "query_codes": 75,
+        "placements": 31139,
+        "best": {
+          "track": "track-01",
+          "seconds": 139.28571428571428,
+          "differing_bits": 254,
+          "mean_bit_error": 0.10583333333333333
+        },
+        "best_incorrect_track": {
+          "track": "track-07",
+          "seconds": 37.51428571428571,
+          "differing_bits": 890,
+          "mean_bit_error": 0.37083333333333335
+        },
+        "nearest_expected": {
+          "track": "track-01",
+          "seconds": 139.28571428571428,
+          "differing_bits": 254,
+          "mean_bit_error": 0.10583333333333333
+        },
+        "best_displaced_same_track": {
+          "track": "track-01",
+          "seconds": 35.53333333333333,
+          "differing_bits": 860,
+          "mean_bit_error": 0.35833333333333334
+        },
+        "placements_strictly_better_than_expected": 0,
+        "correct_within_half_second": true
+      },
+      "independent": {
+        "placements": 31139,
+        "identical_best_placements": 1,
+        "best_track": "track-12",
+        "best_index": 291,
+        "best_bit_errors": 948,
+        "exact_expected_index": 1125,
+        "expected_bit_errors": 1084,
+        "rank_at_expected_clock": 819,
+        "margin_to_wrong_track": -136
+      },
+      "control_independent": {
+        "placements": 31139,
+        "identical_best_placements": 1,
+        "best_track": "track-01",
+        "best_index": 1125,
+        "best_bit_errors": 254,
+        "exact_expected_index": 1125,
+        "expected_bit_errors": 254,
+        "rank_at_expected_clock": 1,
+        "margin_to_wrong_track": 636
+      },
+      "passes_registered_clock_and_controls": false
+    },
+    "primary": {
+      "target": "173139",
+      "target_seconds": 147.95,
+      "iq": {
+        "query_codes": 867,
+        "placements": 15299,
+        "best": {
+          "track": "173139",
+          "seconds": 147.95238095238096,
+          "differing_bits": 12595,
+          "mean_bit_error": 0.453972029988466
+        },
+        "best_incorrect_track": {
+          "track": "track-12",
+          "seconds": 2.6,
+          "differing_bits": 13017,
+          "mean_bit_error": 0.4691825259515571
+        },
+        "nearest_expected": {
+          "track": "173139",
+          "seconds": 147.95238095238096,
+          "differing_bits": 12595,
+          "mean_bit_error": 0.453972029988466
+        },
+        "best_displaced_same_track": {
+          "track": "173139",
+          "seconds": 2.6,
+          "differing_bits": 12798,
+          "mean_bit_error": 0.46128892733564014
+        },
+        "placements_strictly_better_than_expected": 0,
+        "correct_within_half_second": true
+      },
+      "positive": {
+        "query_codes": 867,
+        "placements": 15299,
+        "best": {
+          "track": "173139",
+          "seconds": 147.95238095238096,
+          "differing_bits": 5308,
+          "mean_bit_error": 0.191320645905421
+        },
+        "best_incorrect_track": {
+          "track": "track-16",
+          "seconds": 138.17142857142858,
+          "differing_bits": 12637,
+          "mean_bit_error": 0.4554858708189158
+        },
+        "nearest_expected": {
+          "track": "173139",
+          "seconds": 147.95238095238096,
+          "differing_bits": 5308,
+          "mean_bit_error": 0.191320645905421
+        },
+        "best_displaced_same_track": {
+          "track": "173139",
+          "seconds": 2.4761904761904763,
+          "differing_bits": 9917,
+          "mean_bit_error": 0.3574466551326413
+        },
+        "placements_strictly_better_than_expected": 0,
+        "correct_within_half_second": true
+      },
+      "independent": {
+        "placements": 15299,
+        "identical_best_placements": 1,
+        "best_track": "173139",
+        "best_index": 1195,
+        "best_bit_errors": 12595,
+        "exact_expected_index": 1195,
+        "expected_bit_errors": 12595,
+        "rank_at_expected_clock": 1,
+        "margin_to_wrong_track": 422
+      },
+      "control_independent": {
+        "placements": 15299,
+        "identical_best_placements": 1,
+        "best_track": "173139",
+        "best_index": 1195,
+        "best_bit_errors": 5308,
+        "exact_expected_index": 1195,
+        "expected_bit_errors": 5308,
+        "rank_at_expected_clock": 1,
+        "margin_to_wrong_track": 7329
+      },
+      "shuffled_best_differing_bits": [
+        13100,
+        13101,
+        13035,
+        13188,
+        12846,
+        13100,
+        13081,
+        13072,
+        12967,
+        13057,
+        13233,
+        13022,
+        13051,
+        13108,
+        12996,
+        13117,
+        13060,
+        13059,
+        13167,
+        12910,
+        13038,
+        13108,
+        12923,
+        12924,
+        13050,
+        13006,
+        13058,
+        13055,
+        12998,
+        12891,
+        13018,
+        12875,
+        13117,
+        13005,
+        13014,
+        13006,
+        13077,
+        12966,
+        13043,
+        13123,
+        13002,
+        12871,
+        13106,
+        12922,
+        12966,
+        13098,
+        13120,
+        12990,
+        12987,
+        13005,
+        12967,
+        13039,
+        13017,
+        12835,
+        12912,
+        12947,
+        12933,
+        13062,
+        13074,
+        13047,
+        13039,
+        13136,
+        13050,
+        13027,
+        13119,
+        12984,
+        13058,
+        13119,
+        12977,
+        12985,
+        13082,
+        13184,
+        13026,
+        13021,
+        12967,
+        13029,
+        13000,
+        13115,
+        12991,
+        12910,
+        13079,
+        12934,
+        13188,
+        12994,
+        12877,
+        13017,
+        13056,
+        12816,
+        13020,
+        13040,
+        13078,
+        13057,
+        12905,
+        12800,
+        12876,
+        13071,
+        12988,
+        13190,
+        13089
+      ],
+      "passes_registered_clock_and_controls": true
+    },
+    "adjacent": {
+      "target": "173139",
+      "target_seconds": 257.95,
+      "iq": {
+        "query_codes": 100,
+        "placements": 30639,
+        "best": {
+          "track": "173139",
+          "seconds": 259.752380952381,
+          "differing_bits": 1299,
+          "mean_bit_error": 0.4059375
+        },
+        "best_incorrect_track": {
+          "track": "170940",
+          "seconds": 135.6952380952381,
+          "differing_bits": 1354,
+          "mean_bit_error": 0.423125
+        },
+        "nearest_expected": {
+          "track": "173139",
+          "seconds": 257.8952380952381,
+          "differing_bits": 1364,
+          "mean_bit_error": 0.42625
+        },
+        "best_displaced_same_track": {
+          "track": "173139",
+          "seconds": 172.96190476190478,
+          "differing_bits": 1384,
+          "mean_bit_error": 0.4325
+        },
+        "placements_strictly_better_than_expected": 14,
+        "correct_within_half_second": false
+      },
+      "positive": {
+        "query_codes": 100,
+        "placements": 30639,
+        "best": {
+          "track": "173139",
+          "seconds": 257.8952380952381,
+          "differing_bits": 683,
+          "mean_bit_error": 0.2134375
+        },
+        "best_incorrect_track": {
+          "track": "track-12",
+          "seconds": 76.01904761904763,
+          "differing_bits": 1370,
+          "mean_bit_error": 0.428125
+        },
+        "nearest_expected": {
+          "track": "173139",
+          "seconds": 257.8952380952381,
+          "differing_bits": 683,
+          "mean_bit_error": 0.2134375
+        },
+        "best_displaced_same_track": {
+          "track": "173139",
+          "seconds": 82.20952380952382,
+          "differing_bits": 1417,
+          "mean_bit_error": 0.4428125
+        },
+        "placements_strictly_better_than_expected": 0,
+        "correct_within_half_second": true
+      },
+      "independent": {
+        "placements": 30639,
+        "identical_best_placements": 1,
+        "best_track": "173139",
+        "best_index": 2098,
+        "best_bit_errors": 1299,
+        "exact_expected_index": 2083,
+        "expected_bit_errors": 1364,
+        "rank_at_expected_clock": 15,
+        "margin_to_wrong_track": -10
+      },
+      "control_independent": {
+        "placements": 30639,
+        "identical_best_placements": 1,
+        "best_track": "173139",
+        "best_index": 2083,
+        "best_bit_errors": 683,
+        "exact_expected_index": 2083,
+        "expected_bit_errors": 683,
+        "rank_at_expected_clock": 1,
+        "margin_to_wrong_track": 687
+      },
+      "passes_registered_clock_and_controls": false
+    },
+    "first-half": {
+      "target": "173139",
+      "target_seconds": 147.95,
+      "iq": {
+        "query_codes": 423,
+        "placements": 24179,
+        "best": {
+          "track": "173139",
+          "seconds": 147.95238095238096,
+          "differing_bits": 6141,
+          "mean_bit_error": 0.4536790780141844
+        },
+        "best_incorrect_track": {
+          "track": "track-12",
+          "seconds": 37.39047619047619,
+          "differing_bits": 6185,
+          "mean_bit_error": 0.45692966903073284
+        },
+        "nearest_expected": {
+          "track": "173139",
+          "seconds": 147.95238095238096,
+          "differing_bits": 6141,
+          "mean_bit_error": 0.4536790780141844
+        },
+        "best_displaced_same_track": {
+          "track": "173139",
+          "seconds": 2.4761904761904763,
+          "differing_bits": 6220,
+          "mean_bit_error": 0.45951536643026003
+        },
+        "placements_strictly_better_than_expected": 0,
+        "correct_within_half_second": true
+      },
+      "positive": {
+        "query_codes": 423,
+        "placements": 24179,
+        "best": {
+          "track": "173139",
+          "seconds": 147.95238095238096,
+          "differing_bits": 2609,
+          "mean_bit_error": 0.19274527186761228
+        },
+        "best_incorrect_track": {
+          "track": "track-07",
+          "seconds": 15.104761904761904,
+          "differing_bits": 6042,
+          "mean_bit_error": 0.44636524822695034
+        },
+        "nearest_expected": {
+          "track": "173139",
+          "seconds": 147.95238095238096,
+          "differing_bits": 2609,
+          "mean_bit_error": 0.19274527186761228
+        },
+        "best_displaced_same_track": {
+          "track": "173139",
+          "seconds": 2.3523809523809525,
+          "differing_bits": 4543,
+          "mean_bit_error": 0.33562352245862886
+        },
+        "placements_strictly_better_than_expected": 0,
+        "correct_within_half_second": true
+      },
+      "independent": {
+        "placements": 24179,
+        "identical_best_placements": 1,
+        "best_track": "173139",
+        "best_index": 1195,
+        "best_bit_errors": 6141,
+        "exact_expected_index": 1195,
+        "expected_bit_errors": 6141,
+        "rank_at_expected_clock": 1,
+        "margin_to_wrong_track": 44
+      },
+      "control_independent": {
+        "placements": 24179,
+        "identical_best_placements": 1,
+        "best_track": "173139",
+        "best_index": 1195,
+        "best_bit_errors": 2609,
+        "exact_expected_index": 1195,
+        "expected_bit_errors": 2609,
+        "rank_at_expected_clock": 1,
+        "margin_to_wrong_track": 3433
+      },
+      "passes_registered_clock_and_controls": true
+    },
+    "second-half": {
+      "target": "173139",
+      "target_seconds": 202.95,
+      "iq": {
+        "query_codes": 423,
+        "placements": 24179,
+        "best": {
+          "track": "173139",
+          "seconds": 202.92380952380952,
+          "differing_bits": 6092,
+          "mean_bit_error": 0.45005910165484636
+        },
+        "best_incorrect_track": {
+          "track": "track-12",
+          "seconds": 34.91428571428572,
+          "differing_bits": 6105,
+          "mean_bit_error": 0.45101950354609927
+        },
+        "nearest_expected": {
+          "track": "173139",
+          "seconds": 202.92380952380952,
+          "differing_bits": 6092,
+          "mean_bit_error": 0.45005910165484636
+        },
+        "best_displaced_same_track": {
+          "track": "173139",
+          "seconds": 57.57142857142858,
+          "differing_bits": 6250,
+          "mean_bit_error": 0.46173167848699764
+        },
+        "placements_strictly_better_than_expected": 0,
+        "correct_within_half_second": true
+      },
+      "positive": {
+        "query_codes": 423,
+        "placements": 24179,
+        "best": {
+          "track": "173139",
+          "seconds": 202.92380952380952,
+          "differing_bits": 2531,
+          "mean_bit_error": 0.18698286052009455
+        },
+        "best_incorrect_track": {
+          "track": "track-08",
+          "seconds": 17.20952380952381,
+          "differing_bits": 5970,
+          "mean_bit_error": 0.44104609929078015
+        },
+        "nearest_expected": {
+          "track": "173139",
+          "seconds": 202.92380952380952,
+          "differing_bits": 2531,
+          "mean_bit_error": 0.18698286052009455
+        },
+        "best_displaced_same_track": {
+          "track": "173139",
+          "seconds": 57.57142857142858,
+          "differing_bits": 5089,
+          "mean_bit_error": 0.37596040189125296
+        },
+        "placements_strictly_better_than_expected": 0,
+        "correct_within_half_second": true
+      },
+      "independent": {
+        "placements": 24179,
+        "identical_best_placements": 1,
+        "best_track": "173139",
+        "best_index": 1639,
+        "best_bit_errors": 6092,
+        "exact_expected_index": 1639,
+        "expected_bit_errors": 6092,
+        "rank_at_expected_clock": 1,
+        "margin_to_wrong_track": 13
+      },
+      "control_independent": {
+        "placements": 24179,
+        "identical_best_placements": 1,
+        "best_track": "173139",
+        "best_index": 1639,
+        "best_bit_errors": 2531,
+        "exact_expected_index": 1639,
+        "expected_bit_errors": 2531,
+        "rank_at_expected_clock": 1,
+        "margin_to_wrong_track": 3439
+      },
+      "passes_registered_clock_and_controls": true
+    }
+  }
+}

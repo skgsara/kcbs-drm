@@ -1,0 +1,145 @@
+{
+  "protocol_sha256": "fcd5cc65c16f7abff8a66ce2bef17e7000a679eccb718894808e4545efaa72e5",
+  "scorer_sha256": "c2bd81f9a9941279b728cf5939b55ec1ea5e883ef85c91dcd1cbd02fb39278a6",
+  "hooks_sha256": "01c09c8bd4bde904323afca27de16c666248d285b3e7e4a7e89f4b346ad242c4",
+  "preparer_sha256": "d63d17c7f2cffb77f96336b3fe534ed93cc3e039ec73339a239000312a609c62",
+  "inputs_manifest_sha256": "b5a9bd2883ac51a39daba958de1429d6b37ad2f16dc97cb3fddce9bac97d8ed3",
+  "stock_decoder_sha256": "e07384175dad995379fb738a79e949cd2d25b002f65ad0fa6bda6b8f7a1f0184",
+  "trace_decoder_sha256": "36640c976c06fa17573f738652aa230c8b06b44f47903bc655145de9b3890155",
+  "sample_rate_hz": 32000,
+  "samples_per_encoded_frame": 640,
+  "alignment": "Stock normal delay compensation, from reset per clip, no alignment search.",
+  "energy_denominator": "Sum of squared stock unshaped pulse amplitudes in the eligible subframes.",
+  "source_scope": "Four locally encoded A1 development speech streams, perfect transport reception.",
+  "oracle": "Native LPC and pitch indices, four clean decoder gain scalars at intervention sites, unaltered decoding paths for all other modes. Downstream state responds to altered excitation.",
+  "sources": [
+    {
+      "source": "librivox-ko-hyun-01",
+      "stream_sha256": "b4c2bfb0b5d55bc439e1ca05ad2cdb24079229e290916e1cce4704b534f1cbf3",
+      "stock_pcm_sha256": "8106cd8a71d2cdb6c98f1ac4f198cddc6705860e0d4def939a9a80a44f6dcf28",
+      "trace_pcm_matches_stock": true,
+      "frames": 7500,
+      "samples": 4800000,
+      "eligible_frames": 4424,
+      "eligible_subframes": 17696,
+      "known_tracks": 28397,
+      "possible_tracks": 70784,
+      "confirmed_pre_shaping_samples": 454352,
+      "direct_sample_mismatches": 0,
+      "observed_squared_pulse_sum": 42499.0,
+      "eligible_squared_pulse_sum": 123246.0,
+      "observed_energy_fraction": 0.34483066387550104,
+      "policy": {
+        "keep": {
+          "extended_stoi_seed": 20261201,
+          "extended_stoi": 0.8508748041743134,
+          "error_to_clean_signal_db": -2.2718257032220897,
+          "pcm_sha256": "e6993d647d6084cf9559baeb151fb0020c71c05dd35c96eb0aef9f68235c56b0"
+        },
+        "zero": {
+          "extended_stoi_seed": 20261202,
+          "extended_stoi": 0.5693910650686727,
+          "error_to_clean_signal_db": -1.3716315773098462,
+          "pcm_sha256": "27463e8c10737e0a8efd6a173b2767e8d03d5877e8a3c0fc0973095dcb218b49"
+        }
+      },
+      "keep_minus_zero_estoi": 0.28148373910564073
+    },
+    {
+      "source": "librivox-en-spc160-duringmusic",
+      "stream_sha256": "e32be02b138700c038a2fdaec058795e62cf7492d76fee8204c0d38a9252dbf7",
+      "stock_pcm_sha256": "99fa684dae568fe1eaa6c6fe76dbf11d6b53d93fb54b6e252d502028426f8e1e",
+      "trace_pcm_matches_stock": true,
+      "frames": 2284,
+      "samples": 1461760,
+      "eligible_frames": 1423,
+      "eligible_subframes": 5692,
+      "known_tracks": 9426,
+      "possible_tracks": 22768,
+      "confirmed_pre_shaping_samples": 150816,
+      "direct_sample_mismatches": 0,
+      "observed_squared_pulse_sum": 13929.0,
+      "eligible_squared_pulse_sum": 39006.0,
+      "observed_energy_fraction": 0.35709890786032916,
+      "policy": {
+        "keep": {
+          "extended_stoi_seed": 20261203,
+          "extended_stoi": 0.7818048944613905,
+          "error_to_clean_signal_db": -2.005682708240693,
+          "pcm_sha256": "15b91b4562833641da669469d0c14dc24d08f7fadcb65e52ab98018f11d58217"
+        },
+        "zero": {
+          "extended_stoi_seed": 20261204,
+          "extended_stoi": 0.3935863613181877,
+          "error_to_clean_signal_db": -1.9463453790951222,
+          "pcm_sha256": "fc11acc5b1fb5cb725b514232fdb35d2c3a7fce394f618a8adb846fa8c082399"
+        }
+      },
+      "keep_minus_zero_estoi": 0.38821853314320276
+    },
+    {
+      "source": "librivox-en-spc160-withaflower",
+      "stream_sha256": "54767e310b47bca2f62c6f9f252aac581d275439424eea245134206db18608ff",
+      "stock_pcm_sha256": "2be88a1f155b0b404a1423c49e400aef128259633e56281f349f6dfc7a5e713c",
+      "trace_pcm_matches_stock": true,
+      "frames": 2412,
+      "samples": 1543680,
+      "eligible_frames": 1275,
+      "eligible_subframes": 5100,
+      "known_tracks": 8366,
+      "possible_tracks": 20400,
+      "confirmed_pre_shaping_samples": 133856,
+      "direct_sample_mismatches": 0,
+      "observed_squared_pulse_sum": 12417.0,
+      "eligible_squared_pulse_sum": 35122.0,
+      "observed_energy_fraction": 0.35353909230681624,
+      "policy": {
+        "keep": {
+          "extended_stoi_seed": 20261205,
+          "extended_stoi": 0.807539540100644,
+          "error_to_clean_signal_db": -2.7883199742152254,
+          "pcm_sha256": "8a33630c7c0958d3c42c2bbfafb06fa7993742a3b6ee986b35ad5f5117d9f373"
+        },
+        "zero": {
+          "extended_stoi_seed": 20261206,
+          "extended_stoi": 0.47932580303228944,
+          "error_to_clean_signal_db": -2.455267337058243,
+          "pcm_sha256": "9c01dd6c52370c2fc1931db10e9cd69358d2f774dc12a0a66362683a234947a7"
+        }
+      },
+      "keep_minus_zero_estoi": 0.32821373706835455
+    },
+    {
+      "source": "librivox-en-spc160-anticipation",
+      "stream_sha256": "7e04d59a58dff251f128891501d12105133e170f22c5e09357415fc4cc16769b",
+      "stock_pcm_sha256": "2e2fdce7980c2826e86a2adaba69068519453a7c8bbff90e102268788fe0e8de",
+      "trace_pcm_matches_stock": true,
+      "frames": 2422,
+      "samples": 1550080,
+      "eligible_frames": 1736,
+      "eligible_subframes": 6944,
+      "known_tracks": 11530,
+      "possible_tracks": 27776,
+      "confirmed_pre_shaping_samples": 184480,
+      "direct_sample_mismatches": 0,
+      "observed_squared_pulse_sum": 17268.0,
+      "eligible_squared_pulse_sum": 48198.0,
+      "observed_energy_fraction": 0.35827212747416903,
+      "policy": {
+        "keep": {
+          "extended_stoi_seed": 20261207,
+          "extended_stoi": 0.7917054269899848,
+          "error_to_clean_signal_db": -1.4539447377104129,
+          "pcm_sha256": "df9a1c6e9065657f7d5fe3e5e8ebe0ada946813ce2e824fa8122be138080b593"
+        },
+        "zero": {
+          "extended_stoi_seed": 20261208,
+          "extended_stoi": 0.46790730877311587,
+          "error_to_clean_signal_db": -1.2034227284100527,
+          "pcm_sha256": "6c3b6083a614d8c530fe1146ce1192d4e6556f3f811ddecdec6eab94c6efa305"
+        }
+      },
+      "keep_minus_zero_estoi": 0.32379811821686894
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "default-nov27": {
+    "iq_sha256": "c3a47ab1cbe110e3cb428660273dc3204acad4dd489a1a2d0509b5c49fa7190c",
+    "status": "transport_only",
+    "verified_words": 0,
+    "estimated_wavs": {
+      "music": [
+        "3f749fa5ba862a87879a0afc99fd140ebd2f7c24cf263d438700e4d35b81c7f9"
+      ],
+      "speech": [
+        "90ef8833869dcd2cca90d3d1b1a09b18d7b3793837f61db8120d05d9bbcb15b4"
+      ]
+    },
+    "verified_wavs": [],
+    "diversity_status": null,
+    "ledgers": [
+      {
+        "packets": 264,
+        "witnesses": 264,
+        "witness_files": 1,
+        "text_certificate": true,
+        "ledger_sha256": "300d6bd152a6f7674e317c137a2e57f36ed5fa86d75eba4c86937dc7ec473b36"
+      }
+    ]
+  },
+  "empty-default": {
+    "iq_sha256": "c1f3b149f545b92f93cccc001d562f99e01c158fc22ee824104d0cbdc5204f50",
+    "status": "no_msc_output",
+    "verified_words": 0,
+    "estimated_wavs": {
+      "music": [],
+      "speech": []
+    },
+    "verified_wavs": [],
+    "diversity_status": null,
+    "ledgers": []
+  },
+  "foreign-fade": {
+    "iq_sha256": "aefb03b842162624e4d8bbd4749e13d82cce9749e0e78460378dd6cdf2d95046",
+    "status": "clear_audio",
+    "verified_words": 600,
+    "estimated_wavs": {
+      "music": [],
+      "speech": []
+    },
+    "verified_wavs": [
+      "9e7c3b81f7fdcba3fd77316db875f3434a8fb8bd0f6d66422e3fac56ae6fd53c",
+      "6d5020e47ce52631ff029f84fea8af1e56a0340222b3c338d91ad39bfd2e87f8",
+      "79ce075a0536c4c7fcd0e06b6dbd05582db32012a73c2169d71f09c90b9512ea"
+    ],
+    "diversity_status": "skipped",
+    "ledgers": [
+      {
+        "packets": 296,
+        "witnesses": 308,
+        "witness_files": 1,
+        "text_certificate": false,
+        "ledger_sha256": "65fee70085788230b5a2deeb63c9d0ed50683c51680e6e3c5dff46450c2040d3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,420 @@
+{
+  "registered_endpoint_met": false,
+  "public_holdout_median": {
+    "benefit_vs_baseline_db": -0.03651618957519531,
+    "benefit_vs_shuffle_db": -0.00496673583984375
+  },
+  "folds": {
+    "librosa-brahms": {
+      "scored_frames": 2292,
+      "eligible_tcx_frames": 1755,
+      "arms": {
+        "baseline": {
+          "active_frames": 2162,
+          "lsd_50_to_8000_hz_db": 12.447708129882812,
+          "mean_tcx_centered_low_band_rmse_db": 9.421176294889364,
+          "equivalent_erasure_percent": ">75",
+          "waveform_sha256": "00cbb5d13cb08acfd76c03210c42afb31fb1c7bf43458a36f2493649bfa9554b",
+          "spectrum_sha256": "4c497ea84e1d863705956b5f3d32608a9ea8a20cc9dd4b273541ba9a9aba151a"
+        },
+        "ordered": {
+          "active_frames": 2162,
+          "lsd_50_to_8000_hz_db": 12.484224319458008,
+          "mean_tcx_centered_low_band_rmse_db": 9.573487894237086,
+          "equivalent_erasure_percent": ">75",
+          "waveform_sha256": "b5d09d774205258d3070df91d1ec831063d7da6820cbd80011a2b890d1b450a9",
+          "spectrum_sha256": "aac4eecb76d3f9aa81b14225f59f9298ae826ce24d3f84f0b2f83c3cdcb6ae7b"
+        },
+        "within_mode_shuffle": {
+          "active_frames": 2162,
+          "lsd_50_to_8000_hz_db": 12.479257583618164,
+          "mean_tcx_centered_low_band_rmse_db": 9.552284618685691,
+          "equivalent_erasure_percent": ">75",
+          "waveform_sha256": "d34c72072945461c84048f110ccc8f5f31728427fd4b7d844c2b8ac06b3396b5",
+          "spectrum_sha256": "67f065d64d38e3acd7c8856d1e3ebe934c7bfc4c2f8e8635ac4633895a3737ec"
+        }
+      },
+      "benefit_vs_baseline_db": -0.03651618957519531,
+      "benefit_vs_shuffle_db": -0.00496673583984375,
+      "erasure_percent": [
+        0,
+        2,
+        5,
+        10,
+        25,
+        50,
+        75
+      ],
+      "stock_erasure_curve_db": [
+        0.0,
+        0.366680105527242,
+        0.8222471475601196,
+        1.581440011660258,
+        3.6163811683654785,
+        6.575536251068115,
+        10.687943458557129
+      ],
+      "donors": [
+        "librosa-fishin",
+        "librosa-vibeace"
+      ]
+    },
+    "librosa-fishin": {
+      "scored_frames": 4500,
+      "eligible_tcx_frames": 3844,
+      "arms": {
+        "baseline": {
+          "active_frames": 4490,
+          "lsd_50_to_8000_hz_db": 12.608184814453125,
+          "mean_tcx_centered_low_band_rmse_db": 8.466087962740419,
+          "equivalent_erasure_percent": ">75",
+          "waveform_sha256": "c5a624b09065a40eb6cdf44bfafa8328a20706c104d091ee355d77df9cbc9080",
+          "spectrum_sha256": "6c8bf9e64bbb419817c6b712fa7741da068c75c5cb2e88b6cc0193744d2af76a"
+        },
+        "ordered": {
+          "active_frames": 4490,
+          "lsd_50_to_8000_hz_db": 12.650461196899414,
+          "mean_tcx_centered_low_band_rmse_db": 8.673269548814254,
+          "equivalent_erasure_percent": ">75",
+          "waveform_sha256": "f1ee87bce20100cd6b79524650ef760cd5266edad04855c718ef5a5b8f9f65d4",
+          "spectrum_sha256": "db9923bd2f26186fb0ec0d63e49dfc92931c5904f375d4b184904a9c917e0a6b"
+        },
+        "within_mode_shuffle": {
+          "active_frames": 4490,
+          "lsd_50_to_8000_hz_db": 12.650988578796387,
+          "mean_tcx_centered_low_band_rmse_db": 8.661884818328277,
+          "equivalent_erasure_percent": ">75",
+          "waveform_sha256": "f28804922283be8c0e5c46a3f0af9ce48e961a91ce634c5291657843d93b7c49",
+          "spectrum_sha256": "f994c8216b5a3ecf6c47b3c78b56b4e8c51ddd8205d16545f7f6572e45ff7f4e"
+        }
+      },
+      "benefit_vs_baseline_db": -0.04227638244628906,
+      "benefit_vs_shuffle_db": 0.0005273818969726562,
+      "erasure_percent": [
+        0,
+        2,
+        5,
+        10,
+        25,
+        50,
+        75
+      ],
+      "stock_erasure_curve_db": [
+        0.0,
+        0.4560122887293498,
+        0.9096149007479349,
+        1.6228599945704143,
+        3.738294760386149,
+        6.814450105031331,
+        11.438356399536133
+      ],
+      "donors": [
+        "librosa-brahms",
+        "librosa-vibeace"
+      ]
+    },
+    "librosa-vibeace": {
+      "scored_frames": 3073,
+      "eligible_tcx_frames": 2464,
+      "arms": {
+        "baseline": {
+          "active_frames": 3016,
+          "lsd_50_to_8000_hz_db": 14.574934005737305,
+          "mean_tcx_centered_low_band_rmse_db": 11.424359573394975,
+          "equivalent_erasure_percent": ">75",
+          "waveform_sha256": "fc0eabc02652cfbf38b7609c958abb04e0cb73c1ad37b16a812c7654c2b5b172",
+          "spectrum_sha256": "bca26ed5eb225b814bc4fc10e765eb325f8e518811e28367ba549586a144bea9"
+        },
+        "ordered": {
+          "active_frames": 3016,
+          "lsd_50_to_8000_hz_db": 14.589691162109375,
+          "mean_tcx_centered_low_band_rmse_db": 11.52086482630024,
+          "equivalent_erasure_percent": ">75",
+          "waveform_sha256": "5ea7864678568b15946207f2e63fb74e879c99cdc57a1f10a11068490e75a4c9",
+          "spectrum_sha256": "1e36e566348dd5e0bde380fecd9ee4ddfb12606a594d5585491c73350dbf7682"
+        },
+        "within_mode_shuffle": {
+          "active_frames": 3016,
+          "lsd_50_to_8000_hz_db": 14.574060440063477,
+          "mean_tcx_centered_low_band_rmse_db": 11.505808778715835,
+          "equivalent_erasure_percent": ">75",
+          "waveform_sha256": "807c0e588113b29786ce479cd9a8170488e48cea57e9d5dc981b88947febabfb",
+          "spectrum_sha256": "f98f2cf04c2cd970ecab571423aef699f80557a6f1f54e24be5e1a3d5bc2ff20"
+        }
+      },
+      "benefit_vs_baseline_db": -0.014757156372070312,
+      "benefit_vs_shuffle_db": -0.015630722045898438,
+      "erasure_percent": [
+        0,
+        2,
+        5,
+        10,
+        25,
+        50,
+        75
+      ],
+      "stock_erasure_curve_db": [
+        0.0,
+        1.0352599223454793,
+        1.3881913026173909,
+        2.1891189416249595,
+        4.2481913566589355,
+        7.280171553293864,
+        11.962782541910807
+      ],
+      "donors": [
+        "librosa-brahms",
+        "librosa-fishin"
+      ]
+    }
+  },
+  "receivers": {
+    "3205": {
+      "scored_frames": 600,
+      "eligible_tcx_frames": 527,
+      "arms": {
+        "baseline": {
+          "active_frames": 600,
+          "lsd_50_to_8000_hz_db": 11.535172462463379,
+          "mean_tcx_centered_low_band_rmse_db": 8.976566539674794,
+          "equivalent_erasure_percent": ">75",
+          "waveform_sha256": "aa7e2f1f9214c966ef65cc90f87c466a6beb0785e90d9ec150528d7b8b70d1ae",
+          "spectrum_sha256": "e97066523896121a6f5c82942ce996a68eeb146fa484fe7a88a03f81d1958f61"
+        },
+        "ordered": {
+          "active_frames": 600,
+          "lsd_50_to_8000_hz_db": 11.584336280822754,
+          "mean_tcx_centered_low_band_rmse_db": 9.120311748671964,
+          "equivalent_erasure_percent": ">75",
+          "waveform_sha256": "c8220843df6eeea369e3ed10b513bf3bc9e9e47a0aabc9405abede2603749a5f",
+          "spectrum_sha256": "9a02e54a20a2434f6db0cf8965a22b7260ed64c0fd7e4336b86ce3740b36346d"
+        },
+        "within_mode_shuffle": {
+          "active_frames": 600,
+          "lsd_50_to_8000_hz_db": 11.56091594696045,
+          "mean_tcx_centered_low_band_rmse_db": 9.078432824351633,
+          "equivalent_erasure_percent": ">75",
+          "waveform_sha256": "bc7d6882f10efb37c8be4bc0e222716dae474b26b1312c8371af9c552c868cd0",
+          "spectrum_sha256": "e7da23b92d99301736411591efe726cca4700c49b0b08dce1f1537ace015b209"
+        }
+      },
+      "benefit_vs_baseline_db": -0.049163818359375,
+      "benefit_vs_shuffle_db": -0.023420333862304688,
+      "erasure_percent": [
+        0,
+        2,
+        5,
+        10,
+        25,
+        50,
+        75
+      ],
+      "stock_erasure_curve_db": [
+        0.0,
+        0.40806806087493896,
+        0.9298369487126669,
+        1.641404350598653,
+        3.5159643491109214,
+        6.188580513000488,
+        10.488009452819824
+      ],
+      "reference_evidence": {
+        "text-supported": 150,
+        "inferred": 450
+      },
+      "iq_and_projection_sha256": [
+        "c3a47ab1cbe110e3cb428660273dc3204acad4dd489a1a2d0509b5c49fa7190c",
+        "14278c29def1ddaaf3a56a9e9b3ba6c6751873c444c4f3cc88aa11880ef3ff06"
+      ]
+    },
+    "6140": {
+      "scored_frames": 600,
+      "eligible_tcx_frames": 527,
+      "arms": {
+        "baseline": {
+          "active_frames": 600,
+          "lsd_50_to_8000_hz_db": 11.535172462463379,
+          "mean_tcx_centered_low_band_rmse_db": 8.976566539674794,
+          "equivalent_erasure_percent": ">75",
+          "waveform_sha256": "aa7e2f1f9214c966ef65cc90f87c466a6beb0785e90d9ec150528d7b8b70d1ae",
+          "spectrum_sha256": "e97066523896121a6f5c82942ce996a68eeb146fa484fe7a88a03f81d1958f61"
+        },
+        "ordered": {
+          "active_frames": 600,
+          "lsd_50_to_8000_hz_db": 11.584336280822754,
+          "mean_tcx_centered_low_band_rmse_db": 9.120311748671964,
+          "equivalent_erasure_percent": ">75",
+          "waveform_sha256": "c8220843df6eeea369e3ed10b513bf3bc9e9e47a0aabc9405abede2603749a5f",
+          "spectrum_sha256": "9a02e54a20a2434f6db0cf8965a22b7260ed64c0fd7e4336b86ce3740b36346d"
+        },
+        "within_mode_shuffle": {
+          "active_frames": 600,
+          "lsd_50_to_8000_hz_db": 11.571588516235352,
+          "mean_tcx_centered_low_band_rmse_db": 9.091055014623809,
+          "equivalent_erasure_percent": ">75",
+          "waveform_sha256": "c6e5848bd999c84bace0d2bddd1e0482ea084597a410ac044a954c119e146e2d",
+          "spectrum_sha256": "64aa24269c7d30ae5f25553ef155bb03af8865e390f41455521144ec3ac2c9f4"
+        }
+      },
+      "benefit_vs_baseline_db": -0.049163818359375,
+      "benefit_vs_shuffle_db": -0.012747764587402344,
+      "erasure_percent": [
+        0,
+        2,
+        5,
+        10,
+        25,
+        50,
+        75
+      ],
+      "stock_erasure_curve_db": [
+        0.0,
+        0.40806806087493896,
+        0.9298369487126669,
+        1.641404350598653,
+        3.5159643491109214,
+        6.188580513000488,
+        10.488009452819824
+      ],
+      "reference_evidence": {
+        "text-supported": 150,
+        "inferred": 450
+      },
+      "iq_and_projection_sha256": [
+        "9f708e4e206605ad934d9dcddeb183b7f0a011f631b7a998674aa74c5662c6ab",
+        "8b4cd5ad3caa7ca69fe1240158d1d437df0ab35d3fa78e7a1312deaede12346c"
+      ]
+    }
+  },
+  "historical_reference": {
+    "historical_stream_sha256": "2ae4c7d6f186558db6f96cfc9c4c613e4d9702175f3980c855784fb3b4b32738",
+    "compressed_sha256": "e707cb157345d5638920a1ca37c27f4b8b8c6b309864166f70914af15daffbc9",
+    "ledger_sha256": "fef5176e472eb830ed9c1686476a7ec5b0bc47d578ff83e33bfe35c574209e5a",
+    "published_16khz_pcm_sha256": "fd777a6aab598bbeedcb226078a551e46a2b065ecdb4f290a5a79455a9e96194",
+    "decoded_32khz_pcm_sha256": "61c07851e9a76149120aac40157f3bb5840321eae0af49c076c33021cdfb6ff8",
+    "evidence": {
+      "inferred": 795,
+      "erasure": 350,
+      "text-supported": 355
+    },
+    "fixed_reference_seconds": [
+      5.2,
+      17.2
+    ],
+    "fixed_reference_samples": [
+      166400,
+      550400
+    ],
+    "fixed_reference_coordinates_inclusive": [
+      2631293400,
+      2631293999
+    ],
+    "fixed_reference_evidence": {
+      "text-supported": 150,
+      "inferred": 450
+    }
+  },
+  "visible_limb_tokens": [
+    [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    [
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ],
+    [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    [
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    [
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      40
+    ],
+    [
+      27,
+      28,
+      29,
+      30,
+      31,
+      40
+    ],
+    [
+      30,
+      31,
+      40
+    ],
+    [
+      31,
+      40
+    ]
+  ],
+  "donor_hashes": {
+    "librosa-brahms": {
+      "input_sha256": "8e93ff0182a93168b15346c497b164cb49d2a97bf1e987a1149ea579e914532e",
+      "encoder_stream_sha256": "2d07174e4e1d31c8c4b2db7a03207386ce11e37a72821caffc6b9770e0e95503"
+    },
+    "librosa-fishin": {
+      "input_sha256": "85901bde0bc5f2cad28acb83487ccf99bd6908d7359f1a449fd799d8bebb3319",
+      "encoder_stream_sha256": "2e939343505d5c68d39c0081b2985d9915c3dc70b0123c349f4c40cb5c2d8103"
+    },
+    "librosa-vibeace": {
+      "input_sha256": "73d6443ef90a7c022f164e5aa90e56c2291585930b39b1656d0765abbc1f1779",
+      "encoder_stream_sha256": "4e067f24567a358e0192d0dfb06c08d76533776802443a04e1a3da580ffb5393"
+    }
+  },
+  "hashes": {
+    "examples/dec01/direct-acoustics/tcx-filter-envelope/protocol.md": "4aac329ebe635586201b92ba1b8bbc1a6e42680d37e6cfcd8cd79f72526d3f04",
+    "examples/dec01/direct-acoustics/tcx-filter-envelope/evaluate.py": "3656079e77fd0f4145b1c45ef7e33bc98332fc9abae2281ef0503445c9d08d57",
+    "examples/dec01/direct-acoustics/tcx-filter-envelope/filter_model.py": "d48098cc38f8eb2767a76a30c24d128b4a96e7fb330e7dfb78ca8d249436ff26",
+    "examples/dec01/direct-acoustics/tcx-harmonic-carrier/holdout.py": "8fe7dffa039664be0f065dcffbe3dc953f6d5cb5583d577ad8e2de961792349f",
+    "examples/dec01/direct-acoustics/tcx-harmonic-carrier/holdout-result.json": "0546f874d3060ae37e9cc22fa6dd259f7a300c8b2d46d79d7b7b8dd1c6d5dde8",
+    "examples/dec01/direct-acoustics/on-air-music-quality/receipt.json": "20d0c21c77fba84551dc3254e4db7aebb4d6f1d960a410a087329671d900c795",
+    "examples/dec01/direct-acoustics/on-air-music-quality/predict.py": "3cef6ec70b35443f04243800b42d971e0cdce44c3415f038b0c55b3fd7632eed",
+    "examples/dec01/direct-acoustics/on-air-music-quality/evaluate.py": "b2738e0d092c33f8168a7b38493ec537b6749ffb9e63c00149096f4d5a74aef3",
+    "examples/dec01/direct-acoustics/synthesis/score.py": "3aa3db0376e80f2b9f481f222729b1792111d977e57cd702cb5be7e220b6506f"
+  }
+}

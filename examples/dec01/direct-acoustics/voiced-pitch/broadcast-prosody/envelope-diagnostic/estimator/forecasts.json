@@ -1,0 +1,118 @@
+{
+  "protocol": "d90be36903683164b943b210ee3b2df23757d69cd0acb158138011221f08e8ac",
+  "prior": "a7b11fa96d37e66ae49b1f429d2367e805752226fe75841517ff05c40cd53a8c",
+  "training": "215e20295c2d75b02687a998e18ea5f975dbf63758ae79c4070598bfdc5e6caa",
+  "weights": "5b1c92876b83ff545b6811c206d6a5360e12be21987f9a1f4d529d0a5aaeb896",
+  "extractor": "35d86852b461ab6c08555a5e8fde0eb64cb8383694467526e35b0d2d2ddd7c8a",
+  "freezer": "235bbbfadaf33e373f202f1c04cd880406b4d17a70920501cde921455b8d97ae",
+  "files": {
+    "kss": {
+      "baseline": {
+        "path": "work/dec02-spectrum/broadcast-prosody/kss-selected-received.wav",
+        "sha256": "f785955f1ba9f4030784e60fedd26cc701c0a6d48434f9ffcc56d079961facce"
+      },
+      "direct": {
+        "path": "work/dec02-spectrum/kss-readback-labelled/programme-slots.npz",
+        "sha256": "b74df0ff4b55cf511dcc2451a8da62177e64788701bc6e6b5edc59072a7c6d68"
+      },
+      "gains": {
+        "path": "work/dec02-spectrum/broadcast-prosody/envelope-estimator/kss-gains.npz",
+        "sha256": "3053d663b279147030da27642e12f840202661e9116917c52e0fb57e760f3a63"
+      },
+      "first": 90000000,
+      "words": 7560,
+      "eligible_hops": 15121,
+      "outside_pitched": 10367,
+      "arms": {
+        "received": {
+          "path": "work/dec02-spectrum/broadcast-prosody/envelope-estimator/kss-received.wav",
+          "sha256": "f4eb94d02274a087efadad5f138217abbcac9cbec19bde26870a1e963ddf7f6d",
+          "gain": 1.0,
+          "peak": 16042,
+          "filled_silent_words": 0,
+          "rails": 0
+        },
+        "rotated": {
+          "path": "work/dec02-spectrum/broadcast-prosody/envelope-estimator/kss-rotated.wav",
+          "sha256": "d1e2bb212d9685ac9cfc4f7ca2c6f0cf7c66679da02af20206e9e8485b49b03c",
+          "gain": 1.0,
+          "peak": 23345,
+          "filled_silent_words": 0,
+          "rails": 0
+        }
+      }
+    },
+    "fleurs": {
+      "baseline": {
+        "path": "work/dec02-spectrum/broadcast-prosody/fleurs-selected-received.wav",
+        "sha256": "55fb14692707fa0cf7db203eb6953f649a833297cb94ef4d1211cb0cd463d83c"
+      },
+      "direct": {
+        "path": "work/dec02-spectrum/korean-readback/bandwidth-control/a/programme-slots.npz",
+        "sha256": "5468426696ddec7afb5b202d9560b8086cc8eb85645a569a2e9210abdbcf6328"
+      },
+      "gains": {
+        "path": "work/dec02-spectrum/broadcast-prosody/envelope-estimator/fleurs-gains.npz",
+        "sha256": "9527dd091aceaa6160bec9582f3fb8dc7c053fe855b90dda390c798c8e90bc29"
+      },
+      "first": 90000000,
+      "words": 15660,
+      "eligible_hops": 31091,
+      "outside_pitched": 24419,
+      "arms": {
+        "received": {
+          "path": "work/dec02-spectrum/broadcast-prosody/envelope-estimator/fleurs-received.wav",
+          "sha256": "c02b87af0c240fc5fc30ac1f4bd52c7c4ffe37785df70c28d7f0ec77fdeee236",
+          "gain": 1.0,
+          "peak": 17096,
+          "filled_silent_words": 0,
+          "rails": 0
+        },
+        "rotated": {
+          "path": "work/dec02-spectrum/broadcast-prosody/envelope-estimator/fleurs-rotated.wav",
+          "sha256": "7667ed8c6b7fe8f0fe26d536e2690eb20c7b5b6fb5c555987573eada8f06cdd3",
+          "gain": 0.9369313615627853,
+          "peak": 31456,
+          "filled_silent_words": 0,
+          "rails": 0
+        }
+      }
+    },
+    "nov28": {
+      "baseline": {
+        "path": "work/dec02-spectrum/broadcast-prosody/nov28-selected-received.wav",
+        "sha256": "9928f7ddeb824bd30dcadb365d08e86fbc81e35e4b6e748b8ca570e88788467a"
+      },
+      "direct": {
+        "path": "work/dec02-spectrum/programme-listening/expanded/cf32/radio/transport/direct-slots.npz",
+        "sha256": "a137bf937225c6ccb82d09fa8f7afd2426a6f0cb779ac54a14726b861e30e22e"
+      },
+      "gains": {
+        "path": "work/dec02-spectrum/broadcast-prosody/envelope-estimator/nov28-gains.npz",
+        "sha256": "bf3b9aeba7769dcf7af8625e96f225430ee59d74c18141aff9dc1009c1df4ee9"
+      },
+      "first": 2634849060,
+      "words": 14840,
+      "eligible_hops": 29681,
+      "outside_pitched": 23381,
+      "arms": {
+        "received": {
+          "path": "work/dec02-spectrum/broadcast-prosody/envelope-estimator/nov28-received.wav",
+          "sha256": "d0ec2b8e9b97795da0b7156d50d085fa309102b435e297bc3218cadc1a5e2a17",
+          "gain": 1.0,
+          "peak": 16039,
+          "filled_silent_words": 0,
+          "rails": 0
+        },
+        "rotated": {
+          "path": "work/dec02-spectrum/broadcast-prosody/envelope-estimator/nov28-rotated.wav",
+          "sha256": "250c5d895acd6603a76cd58ebf7564e3d5bf4c182d293167b7660bc54f08ca7b",
+          "gain": 0.717957563976919,
+          "peak": 31456,
+          "filled_silent_words": 0,
+          "rails": 0
+        }
+      }
+    }
+  }
+}

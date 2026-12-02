@@ -1,0 +1,837 @@
+{
+  "protocol": "e6edde9e0198b6ceb263b8bbe3d4975eadb4604a0b958a86350c85ca149be724",
+  "receiving": "f588960e0a3541e74083aaf5949dc5e4ac9426109ead133be946f410221ed0c8",
+  "archive": "37aa1ec1726a576e47dd9883dd39b1b03be23ff2615ec1f1b312901000e66691",
+  "scorer": "4db1821b12bf79430c5c50557e2156893bc97d91957e7e0a987eb00fe2e0244e",
+  "eligible": "24ea55ccc87aa1b9c2d45d9ea5397d895551109b564dac77fb12253f18c30df7",
+  "panels": {
+    "0-98.4": {
+      "counts": {
+        "receiver": {
+          "ctc": {
+            "core_words": 71,
+            "supported_hangul": 66,
+            "eligible_multisyllabic": 56
+          },
+          "vosk": {
+            "core_words": 92,
+            "supported_hangul": 86,
+            "eligible_multisyllabic": 31
+          }
+        },
+        "archive": {
+          "ctc": {
+            "core_words": 47,
+            "supported_hangul": 46,
+            "eligible_multisyllabic": 40
+          },
+          "vosk": {
+            "core_words": 102,
+            "supported_hangul": 96,
+            "eligible_multisyllabic": 43
+          },
+          "whisper": {
+            "core_words": 7,
+            "supported_hangul": 2,
+            "eligible_multisyllabic": 2
+          }
+        }
+      },
+      "offset_seconds": {
+        "0": {
+          "strict": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "paired": {
+            "r-ctc,a-ctc": 0,
+            "r-ctc,a-vosk": 0,
+            "r-ctc,a-whisper": 0,
+            "r-vosk,a-ctc": 0,
+            "r-vosk,a-vosk": 0,
+            "r-vosk,a-whisper": 0
+          },
+          "any_receiver_with_two_archive": {
+            "ctc": 0,
+            "vosk": 0
+          },
+          "archive_eligible": {
+            "ctc": 40,
+            "vosk": 43,
+            "whisper": 2
+          },
+          "archive_only": {
+            "events": 1,
+            "spellings": 1,
+            "ten_second_blocks": 1
+          },
+          "archive_pair_counts": {
+            "anchor-whisper,a-ctc": 0,
+            "anchor-whisper,a-vosk": 1
+          },
+          "receiver_pair": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "strict_matches": []
+        },
+        "-5": {
+          "strict": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "paired": {
+            "r-ctc,a-ctc": 0,
+            "r-ctc,a-vosk": 0,
+            "r-ctc,a-whisper": 0,
+            "r-vosk,a-ctc": 0,
+            "r-vosk,a-vosk": 0,
+            "r-vosk,a-whisper": 0
+          },
+          "any_receiver_with_two_archive": {
+            "ctc": 0,
+            "vosk": 0
+          },
+          "archive_eligible": {
+            "ctc": 47,
+            "vosk": 46,
+            "whisper": 7
+          },
+          "archive_only": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "archive_pair_counts": {
+            "anchor-whisper,a-ctc": 0,
+            "anchor-whisper,a-vosk": 0
+          }
+        },
+        "5": {
+          "strict": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "paired": {
+            "r-ctc,a-ctc": 0,
+            "r-ctc,a-vosk": 0,
+            "r-ctc,a-whisper": 0,
+            "r-vosk,a-ctc": 0,
+            "r-vosk,a-vosk": 0,
+            "r-vosk,a-whisper": 0
+          },
+          "any_receiver_with_two_archive": {
+            "ctc": 0,
+            "vosk": 0
+          },
+          "archive_eligible": {
+            "ctc": 34,
+            "vosk": 37,
+            "whisper": 2
+          },
+          "archive_only": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "archive_pair_counts": {
+            "anchor-whisper,a-ctc": 0,
+            "anchor-whisper,a-vosk": 0
+          }
+        },
+        "-15": {
+          "strict": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "paired": {
+            "r-ctc,a-ctc": 0,
+            "r-ctc,a-vosk": 0,
+            "r-ctc,a-whisper": 0,
+            "r-vosk,a-ctc": 0,
+            "r-vosk,a-vosk": 0,
+            "r-vosk,a-whisper": 0
+          },
+          "any_receiver_with_two_archive": {
+            "ctc": 0,
+            "vosk": 0
+          },
+          "archive_eligible": {
+            "ctc": 59,
+            "vosk": 52,
+            "whisper": 17
+          },
+          "archive_only": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "archive_pair_counts": {
+            "anchor-whisper,a-ctc": 0,
+            "anchor-whisper,a-vosk": 0
+          }
+        },
+        "15": {
+          "strict": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "paired": {
+            "r-ctc,a-ctc": 0,
+            "r-ctc,a-vosk": 0,
+            "r-ctc,a-whisper": 0,
+            "r-vosk,a-ctc": 0,
+            "r-vosk,a-vosk": 0,
+            "r-vosk,a-whisper": 0
+          },
+          "any_receiver_with_two_archive": {
+            "ctc": 0,
+            "vosk": 0
+          },
+          "archive_eligible": {
+            "ctc": 22,
+            "vosk": 23,
+            "whisper": 2
+          },
+          "archive_only": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "archive_pair_counts": {
+            "anchor-whisper,a-ctc": 0,
+            "anchor-whisper,a-vosk": 0
+          }
+        },
+        "-24": {
+          "strict": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "paired": {
+            "r-ctc,a-ctc": 0,
+            "r-ctc,a-vosk": 0,
+            "r-ctc,a-whisper": 0,
+            "r-vosk,a-ctc": 0,
+            "r-vosk,a-vosk": 0,
+            "r-vosk,a-whisper": 0
+          },
+          "any_receiver_with_two_archive": {
+            "ctc": 0,
+            "vosk": 0
+          },
+          "archive_eligible": {
+            "ctc": 70,
+            "vosk": 62,
+            "whisper": 25
+          },
+          "archive_only": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "archive_pair_counts": {
+            "anchor-whisper,a-ctc": 0,
+            "anchor-whisper,a-vosk": 0
+          }
+        },
+        "24": {
+          "strict": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "paired": {
+            "r-ctc,a-ctc": 0,
+            "r-ctc,a-vosk": 0,
+            "r-ctc,a-whisper": 0,
+            "r-vosk,a-ctc": 0,
+            "r-vosk,a-vosk": 0,
+            "r-vosk,a-whisper": 0
+          },
+          "any_receiver_with_two_archive": {
+            "ctc": 0,
+            "vosk": 0
+          },
+          "archive_eligible": {
+            "ctc": 10,
+            "vosk": 13,
+            "whisper": 2
+          },
+          "archive_only": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "archive_pair_counts": {
+            "anchor-whisper,a-ctc": 0,
+            "anchor-whisper,a-vosk": 0
+          }
+        }
+      },
+      "gate": {
+        "strict": false,
+        "archive_only": false
+      }
+    },
+    "98.4-196.8": {
+      "counts": {
+        "receiver": {
+          "ctc": {
+            "core_words": 108,
+            "supported_hangul": 99,
+            "eligible_multisyllabic": 75
+          },
+          "vosk": {
+            "core_words": 110,
+            "supported_hangul": 102,
+            "eligible_multisyllabic": 29
+          }
+        },
+        "archive": {
+          "ctc": {
+            "core_words": 100,
+            "supported_hangul": 100,
+            "eligible_multisyllabic": 87
+          },
+          "vosk": {
+            "core_words": 158,
+            "supported_hangul": 152,
+            "eligible_multisyllabic": 68
+          },
+          "whisper": {
+            "core_words": 92,
+            "supported_hangul": 86,
+            "eligible_multisyllabic": 84
+          }
+        }
+      },
+      "offset_seconds": {
+        "0": {
+          "strict": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "paired": {
+            "r-ctc,a-ctc": 0,
+            "r-ctc,a-vosk": 0,
+            "r-ctc,a-whisper": 0,
+            "r-vosk,a-ctc": 0,
+            "r-vosk,a-vosk": 0,
+            "r-vosk,a-whisper": 0
+          },
+          "any_receiver_with_two_archive": {
+            "ctc": 0,
+            "vosk": 0
+          },
+          "archive_eligible": {
+            "ctc": 87,
+            "vosk": 68,
+            "whisper": 84
+          },
+          "archive_only": {
+            "events": 13,
+            "spellings": 13,
+            "ten_second_blocks": 3
+          },
+          "archive_pair_counts": {
+            "anchor-whisper,a-ctc": 7,
+            "anchor-whisper,a-vosk": 8
+          },
+          "receiver_pair": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "strict_matches": []
+        },
+        "-5": {
+          "strict": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "paired": {
+            "r-ctc,a-ctc": 0,
+            "r-ctc,a-vosk": 0,
+            "r-ctc,a-whisper": 0,
+            "r-vosk,a-ctc": 0,
+            "r-vosk,a-vosk": 0,
+            "r-vosk,a-whisper": 0
+          },
+          "any_receiver_with_two_archive": {
+            "ctc": 0,
+            "vosk": 0
+          },
+          "archive_eligible": {
+            "ctc": 81,
+            "vosk": 64,
+            "whisper": 76
+          },
+          "archive_only": {
+            "events": 1,
+            "spellings": 1,
+            "ten_second_blocks": 1
+          },
+          "archive_pair_counts": {
+            "anchor-whisper,a-ctc": 1,
+            "anchor-whisper,a-vosk": 0
+          }
+        },
+        "5": {
+          "strict": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "paired": {
+            "r-ctc,a-ctc": 0,
+            "r-ctc,a-vosk": 0,
+            "r-ctc,a-whisper": 0,
+            "r-vosk,a-ctc": 0,
+            "r-vosk,a-vosk": 0,
+            "r-vosk,a-whisper": 0
+          },
+          "any_receiver_with_two_archive": {
+            "ctc": 0,
+            "vosk": 0
+          },
+          "archive_eligible": {
+            "ctc": 95,
+            "vosk": 74,
+            "whisper": 93
+          },
+          "archive_only": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "archive_pair_counts": {
+            "anchor-whisper,a-ctc": 0,
+            "anchor-whisper,a-vosk": 0
+          }
+        },
+        "-15": {
+          "strict": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "paired": {
+            "r-ctc,a-ctc": 0,
+            "r-ctc,a-vosk": 0,
+            "r-ctc,a-whisper": 0,
+            "r-vosk,a-ctc": 0,
+            "r-vosk,a-vosk": 0,
+            "r-vosk,a-whisper": 0
+          },
+          "any_receiver_with_two_archive": {
+            "ctc": 0,
+            "vosk": 0
+          },
+          "archive_eligible": {
+            "ctc": 67,
+            "vosk": 57,
+            "whisper": 60
+          },
+          "archive_only": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "archive_pair_counts": {
+            "anchor-whisper,a-ctc": 0,
+            "anchor-whisper,a-vosk": 0
+          }
+        },
+        "15": {
+          "strict": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "paired": {
+            "r-ctc,a-ctc": 0,
+            "r-ctc,a-vosk": 0,
+            "r-ctc,a-whisper": 0,
+            "r-vosk,a-ctc": 0,
+            "r-vosk,a-vosk": 0,
+            "r-vosk,a-whisper": 0
+          },
+          "any_receiver_with_two_archive": {
+            "ctc": 0,
+            "vosk": 0
+          },
+          "archive_eligible": {
+            "ctc": 109,
+            "vosk": 88,
+            "whisper": 108
+          },
+          "archive_only": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "archive_pair_counts": {
+            "anchor-whisper,a-ctc": 0,
+            "anchor-whisper,a-vosk": 0
+          }
+        },
+        "-24": {
+          "strict": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "paired": {
+            "r-ctc,a-ctc": 0,
+            "r-ctc,a-vosk": 0,
+            "r-ctc,a-whisper": 0,
+            "r-vosk,a-ctc": 0,
+            "r-vosk,a-vosk": 0,
+            "r-vosk,a-whisper": 0
+          },
+          "any_receiver_with_two_archive": {
+            "ctc": 0,
+            "vosk": 0
+          },
+          "archive_eligible": {
+            "ctc": 53,
+            "vosk": 40,
+            "whisper": 55
+          },
+          "archive_only": {
+            "events": 1,
+            "spellings": 1,
+            "ten_second_blocks": 1
+          },
+          "archive_pair_counts": {
+            "anchor-whisper,a-ctc": 0,
+            "anchor-whisper,a-vosk": 1
+          }
+        },
+        "24": {
+          "strict": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "paired": {
+            "r-ctc,a-ctc": 0,
+            "r-ctc,a-vosk": 0,
+            "r-ctc,a-whisper": 0,
+            "r-vosk,a-ctc": 0,
+            "r-vosk,a-vosk": 0,
+            "r-vosk,a-whisper": 0
+          },
+          "any_receiver_with_two_archive": {
+            "ctc": 0,
+            "vosk": 0
+          },
+          "archive_eligible": {
+            "ctc": 122,
+            "vosk": 102,
+            "whisper": 121
+          },
+          "archive_only": {
+            "events": 1,
+            "spellings": 1,
+            "ten_second_blocks": 1
+          },
+          "archive_pair_counts": {
+            "anchor-whisper,a-ctc": 1,
+            "anchor-whisper,a-vosk": 0
+          }
+        }
+      },
+      "gate": {
+        "strict": false,
+        "archive_only": true
+      }
+    },
+    "0-196.8": {
+      "counts": {
+        "receiver": {
+          "ctc": {
+            "core_words": 179,
+            "supported_hangul": 165,
+            "eligible_multisyllabic": 131
+          },
+          "vosk": {
+            "core_words": 202,
+            "supported_hangul": 188,
+            "eligible_multisyllabic": 60
+          }
+        },
+        "archive": {
+          "ctc": {
+            "core_words": 147,
+            "supported_hangul": 146,
+            "eligible_multisyllabic": 127
+          },
+          "vosk": {
+            "core_words": 260,
+            "supported_hangul": 248,
+            "eligible_multisyllabic": 111
+          },
+          "whisper": {
+            "core_words": 99,
+            "supported_hangul": 88,
+            "eligible_multisyllabic": 86
+          }
+        }
+      },
+      "offset_seconds": {
+        "0": {
+          "strict": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "paired": {
+            "r-ctc,a-ctc": 0,
+            "r-ctc,a-vosk": 0,
+            "r-ctc,a-whisper": 0,
+            "r-vosk,a-ctc": 0,
+            "r-vosk,a-vosk": 0,
+            "r-vosk,a-whisper": 0
+          },
+          "any_receiver_with_two_archive": {
+            "ctc": 0,
+            "vosk": 0
+          },
+          "archive_eligible": {
+            "ctc": 127,
+            "vosk": 111,
+            "whisper": 86
+          },
+          "archive_only": {
+            "events": 14,
+            "spellings": 14,
+            "ten_second_blocks": 4
+          },
+          "archive_pair_counts": {
+            "anchor-whisper,a-ctc": 7,
+            "anchor-whisper,a-vosk": 9
+          },
+          "receiver_pair": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "strict_matches": []
+        },
+        "-5": {
+          "strict": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "paired": {
+            "r-ctc,a-ctc": 0,
+            "r-ctc,a-vosk": 0,
+            "r-ctc,a-whisper": 0,
+            "r-vosk,a-ctc": 0,
+            "r-vosk,a-vosk": 0,
+            "r-vosk,a-whisper": 0
+          },
+          "any_receiver_with_two_archive": {
+            "ctc": 0,
+            "vosk": 0
+          },
+          "archive_eligible": {
+            "ctc": 128,
+            "vosk": 110,
+            "whisper": 83
+          },
+          "archive_only": {
+            "events": 1,
+            "spellings": 1,
+            "ten_second_blocks": 1
+          },
+          "archive_pair_counts": {
+            "anchor-whisper,a-ctc": 1,
+            "anchor-whisper,a-vosk": 0
+          }
+        },
+        "5": {
+          "strict": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "paired": {
+            "r-ctc,a-ctc": 0,
+            "r-ctc,a-vosk": 0,
+            "r-ctc,a-whisper": 0,
+            "r-vosk,a-ctc": 0,
+            "r-vosk,a-vosk": 0,
+            "r-vosk,a-whisper": 0
+          },
+          "any_receiver_with_two_archive": {
+            "ctc": 0,
+            "vosk": 0
+          },
+          "archive_eligible": {
+            "ctc": 129,
+            "vosk": 111,
+            "whisper": 95
+          },
+          "archive_only": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "archive_pair_counts": {
+            "anchor-whisper,a-ctc": 0,
+            "anchor-whisper,a-vosk": 0
+          }
+        },
+        "-15": {
+          "strict": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "paired": {
+            "r-ctc,a-ctc": 0,
+            "r-ctc,a-vosk": 0,
+            "r-ctc,a-whisper": 0,
+            "r-vosk,a-ctc": 0,
+            "r-vosk,a-vosk": 0,
+            "r-vosk,a-whisper": 0
+          },
+          "any_receiver_with_two_archive": {
+            "ctc": 0,
+            "vosk": 0
+          },
+          "archive_eligible": {
+            "ctc": 126,
+            "vosk": 109,
+            "whisper": 77
+          },
+          "archive_only": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "archive_pair_counts": {
+            "anchor-whisper,a-ctc": 0,
+            "anchor-whisper,a-vosk": 0
+          }
+        },
+        "15": {
+          "strict": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "paired": {
+            "r-ctc,a-ctc": 0,
+            "r-ctc,a-vosk": 0,
+            "r-ctc,a-whisper": 0,
+            "r-vosk,a-ctc": 0,
+            "r-vosk,a-vosk": 0,
+            "r-vosk,a-whisper": 0
+          },
+          "any_receiver_with_two_archive": {
+            "ctc": 0,
+            "vosk": 0
+          },
+          "archive_eligible": {
+            "ctc": 131,
+            "vosk": 111,
+            "whisper": 110
+          },
+          "archive_only": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "archive_pair_counts": {
+            "anchor-whisper,a-ctc": 0,
+            "anchor-whisper,a-vosk": 0
+          }
+        },
+        "-24": {
+          "strict": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "paired": {
+            "r-ctc,a-ctc": 0,
+            "r-ctc,a-vosk": 0,
+            "r-ctc,a-whisper": 0,
+            "r-vosk,a-ctc": 0,
+            "r-vosk,a-vosk": 0,
+            "r-vosk,a-whisper": 0
+          },
+          "any_receiver_with_two_archive": {
+            "ctc": 0,
+            "vosk": 0
+          },
+          "archive_eligible": {
+            "ctc": 123,
+            "vosk": 102,
+            "whisper": 80
+          },
+          "archive_only": {
+            "events": 1,
+            "spellings": 1,
+            "ten_second_blocks": 1
+          },
+          "archive_pair_counts": {
+            "anchor-whisper,a-ctc": 0,
+            "anchor-whisper,a-vosk": 1
+          }
+        },
+        "24": {
+          "strict": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "paired": {
+            "r-ctc,a-ctc": 0,
+            "r-ctc,a-vosk": 0,
+            "r-ctc,a-whisper": 0,
+            "r-vosk,a-ctc": 0,
+            "r-vosk,a-vosk": 0,
+            "r-vosk,a-whisper": 0
+          },
+          "any_receiver_with_two_archive": {
+            "ctc": 0,
+            "vosk": 0
+          },
+          "archive_eligible": {
+            "ctc": 132,
+            "vosk": 115,
+            "whisper": 123
+          },
+          "archive_only": {
+            "events": 1,
+            "spellings": 1,
+            "ten_second_blocks": 1
+          },
+          "archive_pair_counts": {
+            "anchor-whisper,a-ctc": 1,
+            "anchor-whisper,a-vosk": 0
+          }
+        }
+      },
+      "gate": {
+        "strict": false,
+        "archive_only": true
+      }
+    }
+  }
+}

@@ -1,0 +1,442 @@
+{
+  "protocol_sha256": "a37abd9d20f0b2aebb86ce57dbc4e4fbf507e6d191aa07c62e2ec471f84a3bc8",
+  "authored_protocol_sha256": "9a0d0ff1370cc0a235d8aab5d863f9b7db100f63989e3c9d712bb0514d5423d1",
+  "selector_sha256": "6fe542a2b1c7b1da09da1173ec89fd6a0ea23b642165cfa591a5562dc893b7ea",
+  "forecast_seal_sha256": "1abfe59e898eff6537b14b78386ba3c290656092a3b9fa85384c14235d8083f2",
+  "scoring_reference_sha256": "65f07dd9ca77d90d79583ef7d5d283e3a4e4e0a9a0bb791b55a720ca47372ea6",
+  "scorer_sha256": "61f13099f7e760610e750a9655b64d6e632868f6ab5a6a5a32f89681bf5efbb3",
+  "words": 4440,
+  "duration_seconds": 88.8,
+  "identical_modes_and_all_outputs_despite_filler": true,
+  "transition": {
+    "boundaries": [
+      {
+        "change_at_word": 480,
+        "new_kind": "music",
+        "detected_word": null,
+        "signed_delay_seconds": null
+      },
+      {
+        "change_at_word": 1020,
+        "new_kind": "speech",
+        "detected_word": 1065,
+        "signed_delay_seconds": 0.9
+      },
+      {
+        "change_at_word": 1740,
+        "new_kind": "music",
+        "detected_word": 1745,
+        "signed_delay_seconds": 0.1
+      },
+      {
+        "change_at_word": 2400,
+        "new_kind": "speech",
+        "detected_word": null,
+        "signed_delay_seconds": null
+      },
+      {
+        "change_at_word": 3000,
+        "new_kind": "music",
+        "detected_word": null,
+        "signed_delay_seconds": null
+      },
+      {
+        "change_at_word": 3240,
+        "new_kind": "speech",
+        "detected_word": null,
+        "signed_delay_seconds": null
+      },
+      {
+        "change_at_word": 3840,
+        "new_kind": "music",
+        "detected_word": null,
+        "signed_delay_seconds": null
+      }
+    ],
+    "full_state_changes": [
+      282,
+      309,
+      402,
+      538,
+      582,
+      1065,
+      1098,
+      1311,
+      1324,
+      1424,
+      1461,
+      1565,
+      1567,
+      1699,
+      1745,
+      1906,
+      2785,
+      2822,
+      2846,
+      2962,
+      3063,
+      3180,
+      3309,
+      3463,
+      3513
+    ],
+    "extra_changes": [
+      282,
+      309,
+      402,
+      538,
+      582,
+      1098,
+      1311,
+      1324,
+      1424,
+      1461,
+      1565,
+      1567,
+      1699,
+      1906,
+      2785,
+      2822,
+      2846,
+      2962,
+      3063,
+      3180,
+      3309,
+      3463,
+      3513
+    ],
+    "captured": 2
+  },
+  "segments": [
+    {
+      "source": "s05",
+      "kind": "speech",
+      "start_word": 0,
+      "end_word": 480,
+      "active_transform_word_fraction": 0.19583333333333333,
+      "interior_words": 430,
+      "correct_interior_words": 350,
+      "correct_interior_fraction": 0.813953488372093,
+      "full_segment": {
+        "metric": "ext_STOI",
+        "scores": {
+          "mix": 0.27821162058071686,
+          "speech": 0.2794468237347562,
+          "music": 0.005854320832407264
+        },
+        "loss_against_correct_specialist": 0.0012352031540393549,
+        "scorable_1s_blocks": 9,
+        "mixed_minus_speech_1s_mean_95pct": [
+          -0.04814881799185418,
+          0.0
+        ]
+      },
+      "interior": {
+        "metric": "ext_STOI",
+        "scores": {
+          "mix": 0.2930255804269282,
+          "speech": 0.29437627091968477,
+          "music": 0.0027973112269848153
+        },
+        "loss_against_correct_specialist": 0.0013506904927565455,
+        "scorable_1s_blocks": 8,
+        "mixed_minus_speech_1s_mean_95pct": [
+          -0.0942205870142693,
+          0.0
+        ]
+      }
+    },
+    {
+      "source": "choice",
+      "kind": "music",
+      "start_word": 480,
+      "end_word": 1020,
+      "active_transform_word_fraction": 0.7648148148148148,
+      "interior_words": 490,
+      "correct_interior_words": 446,
+      "correct_interior_fraction": 0.9102040816326531,
+      "full_segment": {
+        "metric": "active_50_8000_Hz_low_band_LSD_dB",
+        "scores": {
+          "mix": 12.704560279846191,
+          "speech": 17.133378982543945,
+          "music": 12.875469207763672
+        },
+        "loss_against_correct_specialist": -0.17090892791748047,
+        "active_words": 528,
+        "scorable_1s_blocks": 11,
+        "mixed_minus_music_95pct_db": [
+          -0.4959129613880032,
+          0.0
+        ]
+      },
+      "interior": {
+        "metric": "active_50_8000_Hz_low_band_LSD_dB",
+        "scores": {
+          "mix": 12.533656120300293,
+          "speech": 17.39695930480957,
+          "music": 12.721654891967773
+        },
+        "loss_against_correct_specialist": -0.18799877166748047,
+        "active_words": 480,
+        "scorable_1s_blocks": 10,
+        "mixed_minus_music_95pct_db": [
+          -0.5122795088557981,
+          0.0
+        ]
+      }
+    },
+    {
+      "source": "s10",
+      "kind": "speech",
+      "start_word": 1020,
+      "end_word": 1740,
+      "active_transform_word_fraction": 0.6597222222222222,
+      "interior_words": 670,
+      "correct_interior_words": 101,
+      "correct_interior_fraction": 0.15074626865671642,
+      "full_segment": {
+        "metric": "ext_STOI",
+        "scores": {
+          "mix": 0.12135745660892663,
+          "speech": 0.12362899369191434,
+          "music": 0.05469156209588682
+        },
+        "loss_against_correct_specialist": 0.002271537082987704,
+        "scorable_1s_blocks": 14,
+        "mixed_minus_speech_1s_mean_95pct": [
+          -0.08464238280381131,
+          0.0072729999624490714
+        ]
+      },
+      "interior": {
+        "metric": "ext_STOI",
+        "scores": {
+          "mix": 0.07481128403054084,
+          "speech": 0.07734777010091075,
+          "music": 0.051099951673607015
+        },
+        "loss_against_correct_specialist": 0.002536486070369909,
+        "scorable_1s_blocks": 13,
+        "mixed_minus_speech_1s_mean_95pct": [
+          -0.06236439152150308,
+          0.04214181692307545
+        ]
+      }
+    },
+    {
+      "source": "choir",
+      "kind": "music",
+      "start_word": 1740,
+      "end_word": 2400,
+      "active_transform_word_fraction": 0.2318181818181818,
+      "interior_words": 610,
+      "correct_interior_words": 141,
+      "correct_interior_fraction": 0.23114754098360657,
+      "full_segment": {
+        "metric": "active_50_8000_Hz_low_band_LSD_dB",
+        "scores": {
+          "mix": 16.361753463745117,
+          "speech": 17.199796676635742,
+          "music": 14.377594947814941
+        },
+        "loss_against_correct_specialist": 1.9841585159301758,
+        "active_words": 660,
+        "scorable_1s_blocks": 14,
+        "mixed_minus_music_95pct_db": [
+          1.20863725242417,
+          2.700925902747888
+        ]
+      },
+      "interior": {
+        "metric": "active_50_8000_Hz_low_band_LSD_dB",
+        "scores": {
+          "mix": 16.632137298583984,
+          "speech": 17.498905181884766,
+          "music": 14.582481384277344
+        },
+        "loss_against_correct_specialist": 2.0496559143066406,
+        "active_words": 610,
+        "scorable_1s_blocks": 13,
+        "mixed_minus_music_95pct_db": [
+          1.3395003152332572,
+          2.703800965254424
+        ]
+      }
+    },
+    {
+      "source": "s25",
+      "kind": "speech",
+      "start_word": 2400,
+      "end_word": 3000,
+      "active_transform_word_fraction": 0.22,
+      "interior_words": 550,
+      "correct_interior_words": 397,
+      "correct_interior_fraction": 0.7218181818181818,
+      "full_segment": {
+        "metric": "ext_STOI",
+        "scores": {
+          "mix": 0.34064821360315384,
+          "speech": 0.347793781132126,
+          "music": 0.007430457614982135
+        },
+        "loss_against_correct_specialist": 0.007145567528972163,
+        "scorable_1s_blocks": 12,
+        "mixed_minus_speech_1s_mean_95pct": [
+          -0.010249915792321982,
+          -0.0006209276552518446
+        ]
+      },
+      "interior": {
+        "metric": "ext_STOI",
+        "scores": {
+          "mix": 0.3211039239773955,
+          "speech": 0.3301936802112059,
+          "music": -0.005321060533785992
+        },
+        "loss_against_correct_specialist": 0.009089756233810364,
+        "scorable_1s_blocks": 11,
+        "mixed_minus_speech_1s_mean_95pct": [
+          -0.06927716457659144,
+          0.0030948188579444837
+        ]
+      }
+    },
+    {
+      "source": "trumpet",
+      "kind": "music",
+      "start_word": 3000,
+      "end_word": 3240,
+      "active_transform_word_fraction": 0.4666666666666667,
+      "interior_words": 190,
+      "correct_interior_words": 117,
+      "correct_interior_fraction": 0.6157894736842106,
+      "full_segment": {
+        "metric": "active_50_8000_Hz_low_band_LSD_dB",
+        "scores": {
+          "mix": 18.238351821899414,
+          "speech": 19.426532745361328,
+          "music": 17.869070053100586
+        },
+        "loss_against_correct_specialist": 0.3692817687988281,
+        "active_words": 165,
+        "scorable_1s_blocks": 4,
+        "mixed_minus_music_95pct_db": [
+          0.0,
+          0.9007682136867358
+        ]
+      },
+      "interior": {
+        "metric": "active_50_8000_Hz_low_band_LSD_dB",
+        "scores": {
+          "mix": 18.104522705078125,
+          "speech": 19.5048770904541,
+          "music": 17.995954513549805
+        },
+        "loss_against_correct_specialist": 0.10856819152832031,
+        "active_words": 140,
+        "scorable_1s_blocks": 3,
+        "mixed_minus_music_95pct_db": [
+          0.0,
+          0.30399147033691404
+        ]
+      }
+    },
+    {
+      "source": "s40",
+      "kind": "speech",
+      "start_word": 3240,
+      "end_word": 3840,
+      "active_transform_word_fraction": 0.75,
+      "interior_words": 550,
+      "correct_interior_words": 94,
+      "correct_interior_fraction": 0.1709090909090909,
+      "full_segment": {
+        "metric": "ext_STOI",
+        "scores": {
+          "mix": 0.1474562713516821,
+          "speech": 0.18965094172358757,
+          "music": 0.009687469152982858
+        },
+        "loss_against_correct_specialist": 0.04219467037190547,
+        "scorable_1s_blocks": 12,
+        "mixed_minus_speech_1s_mean_95pct": [
+          -0.13633402150057708,
+          -0.009091455982625906
+        ]
+      },
+      "interior": {
+        "metric": "ext_STOI",
+        "scores": {
+          "mix": 0.13583002284253937,
+          "speech": 0.1792107599300633,
+          "music": 0.022983197731367217
+        },
+        "loss_against_correct_specialist": 0.043380737087523935,
+        "scorable_1s_blocks": 10,
+        "mixed_minus_speech_1s_mean_95pct": [
+          -0.09482345191807778,
+          0.01369235504709243
+        ]
+      }
+    },
+    {
+      "source": "drese",
+      "kind": "music",
+      "start_word": 3840,
+      "end_word": 4440,
+      "active_transform_word_fraction": 0.9733333333333334,
+      "interior_words": 550,
+      "correct_interior_words": 550,
+      "correct_interior_fraction": 1.0,
+      "full_segment": {
+        "metric": "active_50_8000_Hz_low_band_LSD_dB",
+        "scores": {
+          "mix": 15.32921028137207,
+          "speech": 21.175140380859375,
+          "music": 15.32921028137207
+        },
+        "loss_against_correct_specialist": 0.0,
+        "active_words": 600,
+        "scorable_1s_blocks": 12,
+        "mixed_minus_music_95pct_db": [
+          0.0,
+          0.0
+        ]
+      },
+      "interior": {
+        "metric": "active_50_8000_Hz_low_band_LSD_dB",
+        "scores": {
+          "mix": 15.405694007873535,
+          "speech": 20.949581146240234,
+          "music": 15.405694007873535
+        },
+        "loss_against_correct_specialist": 0.0,
+        "active_words": 550,
+        "scorable_1s_blocks": 11,
+        "mixed_minus_music_95pct_db": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "speech": {
+      "correct_interior_fraction": 0.42818181818181816,
+      "median_full_loss_against_correct_specialist": 0.004708552305979934
+    },
+    "music": {
+      "correct_interior_fraction": 0.6815217391304348,
+      "median_full_loss_against_correct_specialist": 0.18464088439941406
+    }
+  },
+  "gates": {
+    "interior_speech": false,
+    "interior_music": false,
+    "captures_all_transitions": false,
+    "median_speech_loss": true,
+    "median_music_loss": true
+  },
+  "passes_authored_gate": false
+}

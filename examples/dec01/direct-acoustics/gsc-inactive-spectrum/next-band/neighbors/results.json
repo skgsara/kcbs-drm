@@ -1,0 +1,757 @@
+{
+  "protocol_sha256": "8f55213c7ad9737d4d9434f6de7b3505a10da262d42846e6a88e5ea728007f3e",
+  "seal_sha256": "5379e40d4bf7cc54b6d4ba22ea6cf7e0033fa1a2dfb018b3991ff7bc63abdf62",
+  "score_sha256": "47fafe863bc8d291f4d451b06cd3b4be8051165d97c8c958cde8b72d4a56d9b3",
+  "am_sha256": "c9215072c875deea703b21b0ea4a9072ccbb3ec09ab720e87a7fda404207049a",
+  "authored": {
+    "address": {
+      "source": {
+        "estoi": 0.18816992280312583,
+        "words": 223,
+        "nonzero_magnitude_pairs": 223,
+        "normalized_magnitude_error": 0.34191603330681036,
+        "band_nmse": 1.0023801779839585,
+        "signed_cosine": 0.004623580257311554
+      },
+      "matched": {
+        "estoi": 0.1881706780149763,
+        "words": 223,
+        "nonzero_magnitude_pairs": 223,
+        "normalized_magnitude_error": 0.2713969358339727,
+        "band_nmse": 1.0011033599496837,
+        "signed_cosine": 0.005684201220180524
+      },
+      "rotated": {
+        "estoi": 0.1881646288621337,
+        "words": 223,
+        "nonzero_magnitude_pairs": 223,
+        "normalized_magnitude_error": 0.2764807927451668,
+        "band_nmse": 1.0012191747269632,
+        "signed_cosine": 0.0044320867653345935
+      },
+      "context": {
+        "estoi": 0.18817059387243792,
+        "words": 223,
+        "nonzero_magnitude_pairs": 223,
+        "normalized_magnitude_error": 0.27674813625792943,
+        "band_nmse": 1.001120469932839,
+        "signed_cosine": 0.005329915925512402
+      }
+    },
+    "snow": {
+      "source": {
+        "estoi": 0.10685969032234374,
+        "words": 2284,
+        "nonzero_magnitude_pairs": 2284,
+        "normalized_magnitude_error": 0.32713035027974136,
+        "band_nmse": 1.02001957878338,
+        "signed_cosine": 0.005856569601064643
+      },
+      "matched": {
+        "estoi": 0.10672081606904671,
+        "words": 2284,
+        "nonzero_magnitude_pairs": 2284,
+        "normalized_magnitude_error": 0.2550028658676014,
+        "band_nmse": 1.0105248573768082,
+        "signed_cosine": 0.005482164787198125
+      },
+      "rotated": {
+        "estoi": 0.10670980449445665,
+        "words": 2284,
+        "nonzero_magnitude_pairs": 2284,
+        "normalized_magnitude_error": 0.2576383752851863,
+        "band_nmse": 1.0108217599748033,
+        "signed_cosine": 0.004451007882349158
+      },
+      "context": {
+        "estoi": 0.10669749729496156,
+        "words": 2284,
+        "nonzero_magnitude_pairs": 2284,
+        "normalized_magnitude_error": 0.2580560014113558,
+        "band_nmse": 1.0104889860663904,
+        "signed_cosine": 0.004974402248208262
+      }
+    },
+    "weather": {
+      "source": {
+        "estoi": 0.3497471079728051,
+        "words": 69,
+        "nonzero_magnitude_pairs": 69,
+        "normalized_magnitude_error": 0.3372058963082835,
+        "band_nmse": 2.983325938045517,
+        "signed_cosine": 0.024637227653111812
+      },
+      "matched": {
+        "estoi": 0.34974710800986797,
+        "words": 69,
+        "nonzero_magnitude_pairs": 69,
+        "normalized_magnitude_error": 0.25660563520871216,
+        "band_nmse": 2.137087394815644,
+        "signed_cosine": 0.02079587401008293
+      },
+      "rotated": {
+        "estoi": 0.3497471079615082,
+        "words": 69,
+        "nonzero_magnitude_pairs": 69,
+        "normalized_magnitude_error": 0.26053507175921653,
+        "band_nmse": 2.1432865451812453,
+        "signed_cosine": 0.013398485752000153
+      },
+      "context": {
+        "estoi": 0.3497471080383569,
+        "words": 69,
+        "nonzero_magnitude_pairs": 69,
+        "normalized_magnitude_error": 0.261668939159503,
+        "band_nmse": 2.0626830622366934,
+        "signed_cosine": 0.015281101152449024
+      }
+    },
+    "un-floor": {
+      "source": {
+        "estoi": 0.26392542866609076,
+        "words": 1377,
+        "nonzero_magnitude_pairs": 1377,
+        "normalized_magnitude_error": 0.3448705933233901,
+        "band_nmse": 1.879159058444092,
+        "signed_cosine": 0.0050388693123487975
+      },
+      "matched": {
+        "estoi": 0.26397847231707017,
+        "words": 1377,
+        "nonzero_magnitude_pairs": 1377,
+        "normalized_magnitude_error": 0.2609314848270558,
+        "band_nmse": 1.484615699217457,
+        "signed_cosine": 0.008813873204021758
+      },
+      "rotated": {
+        "estoi": 0.26397741757731313,
+        "words": 1377,
+        "nonzero_magnitude_pairs": 1377,
+        "normalized_magnitude_error": 0.26440343769929653,
+        "band_nmse": 1.4855982811107027,
+        "signed_cosine": 0.008377516995374493
+      },
+      "context": {
+        "estoi": 0.2639774547779165,
+        "words": 1377,
+        "nonzero_magnitude_pairs": 1377,
+        "normalized_magnitude_error": 0.2668210268674185,
+        "band_nmse": 1.4622767123328033,
+        "signed_cosine": 0.008641229156438104
+      }
+    },
+    "oct08": {
+      "source": {
+        "estoi": 0.13711761564963554,
+        "words": 12,
+        "nonzero_magnitude_pairs": 12,
+        "normalized_magnitude_error": 0.3311812748881777,
+        "band_nmse": 1.2050909681732334,
+        "signed_cosine": -0.1411477617840654
+      },
+      "matched": {
+        "estoi": 0.13712190885794823,
+        "words": 12,
+        "nonzero_magnitude_pairs": 12,
+        "normalized_magnitude_error": 0.28115470105931495,
+        "band_nmse": 1.140246757002978,
+        "signed_cosine": -0.1384423811092537
+      },
+      "rotated": {
+        "estoi": 0.13712306071648322,
+        "words": 12,
+        "nonzero_magnitude_pairs": 12,
+        "normalized_magnitude_error": 0.2878207555258907,
+        "band_nmse": 1.1344362195507596,
+        "signed_cosine": -0.12646771409245677
+      },
+      "context": {
+        "estoi": 0.13712296947945962,
+        "words": 12,
+        "nonzero_magnitude_pairs": 12,
+        "normalized_magnitude_error": 0.28357440495800723,
+        "band_nmse": 1.1366163777683798,
+        "signed_cosine": -0.13192821504783134
+      }
+    },
+    "oct09": {
+      "source": {
+        "estoi": 0.21456136578119558,
+        "words": 0
+      },
+      "matched": {
+        "estoi": 0.21456136578119558,
+        "words": 0
+      },
+      "rotated": {
+        "estoi": 0.21456136578119558,
+        "words": 0
+      },
+      "context": {
+        "estoi": 0.21456136578119558,
+        "words": 0
+      }
+    },
+    "hourly": {
+      "source": {
+        "estoi": 0.05024911403568816,
+        "words": 161,
+        "nonzero_magnitude_pairs": 154,
+        "normalized_magnitude_error": 0.30457233767245245,
+        "band_nmse": 2.145956681907597,
+        "signed_cosine": -0.006269981164818424
+      },
+      "matched": {
+        "estoi": 0.05024911403568816,
+        "words": 161,
+        "nonzero_magnitude_pairs": 154,
+        "normalized_magnitude_error": 0.30366945439702014,
+        "band_nmse": 2.0657338746501206,
+        "signed_cosine": -0.022110568550198093
+      },
+      "rotated": {
+        "estoi": 0.05024911403568816,
+        "words": 161,
+        "nonzero_magnitude_pairs": 154,
+        "normalized_magnitude_error": 0.30431613292136905,
+        "band_nmse": 2.0092909028409407,
+        "signed_cosine": -0.007687942227001999
+      },
+      "context": {
+        "estoi": 0.05024911403568816,
+        "words": 161,
+        "nonzero_magnitude_pairs": 154,
+        "normalized_magnitude_error": 0.3036984005152038,
+        "band_nmse": 2.047174392003485,
+        "signed_cosine": -0.016282023110985328
+      }
+    },
+    "oct04_3205": {
+      "source": {
+        "estoi": 0.053781746387935044,
+        "words": 264,
+        "nonzero_magnitude_pairs": 250,
+        "normalized_magnitude_error": 0.30366301068577,
+        "band_nmse": 2.0076143061596867,
+        "signed_cosine": 0.07160206822352726
+      },
+      "matched": {
+        "estoi": 0.053781746387935044,
+        "words": 264,
+        "nonzero_magnitude_pairs": 250,
+        "normalized_magnitude_error": 0.3020651370909701,
+        "band_nmse": 1.7901374046325886,
+        "signed_cosine": 0.09352214667374173
+      },
+      "rotated": {
+        "estoi": 0.053781746387935044,
+        "words": 264,
+        "nonzero_magnitude_pairs": 250,
+        "normalized_magnitude_error": 0.30238850052925953,
+        "band_nmse": 1.785231081954142,
+        "signed_cosine": 0.08728567078210012
+      },
+      "context": {
+        "estoi": 0.053781746387935044,
+        "words": 264,
+        "nonzero_magnitude_pairs": 250,
+        "normalized_magnitude_error": 0.3017132361179934,
+        "band_nmse": 1.7927110183890371,
+        "signed_cosine": 0.09349217261197766
+      }
+    },
+    "s05": {
+      "source": {
+        "estoi": 0.2681050637602562,
+        "words": 272,
+        "nonzero_magnitude_pairs": 272,
+        "normalized_magnitude_error": 0.30459816459471584,
+        "band_nmse": 1.9202164961288242,
+        "signed_cosine": -0.0808303310454755
+      },
+      "matched": {
+        "estoi": 0.26810503261925417,
+        "words": 272,
+        "nonzero_magnitude_pairs": 272,
+        "normalized_magnitude_error": 0.2604017408413539,
+        "band_nmse": 1.652488459304702,
+        "signed_cosine": -0.07525760576730003
+      },
+      "rotated": {
+        "estoi": 0.26810496183666943,
+        "words": 272,
+        "nonzero_magnitude_pairs": 272,
+        "normalized_magnitude_error": 0.2624780469564627,
+        "band_nmse": 1.6486100948616078,
+        "signed_cosine": -0.07295191506491398
+      },
+      "context": {
+        "estoi": 0.2681048116857044,
+        "words": 272,
+        "nonzero_magnitude_pairs": 272,
+        "normalized_magnitude_error": 0.258986120924756,
+        "band_nmse": 1.6478869814238892,
+        "signed_cosine": -0.07354200683298621
+      }
+    },
+    "s10": {
+      "source": {
+        "estoi": 0.3123713588035895,
+        "words": 245,
+        "nonzero_magnitude_pairs": 245,
+        "normalized_magnitude_error": 0.3222436270944566,
+        "band_nmse": 2.16526553717624,
+        "signed_cosine": -0.030935980775411584
+      },
+      "matched": {
+        "estoi": 0.3123698454247615,
+        "words": 245,
+        "nonzero_magnitude_pairs": 245,
+        "normalized_magnitude_error": 0.24969300927191013,
+        "band_nmse": 1.680666171489619,
+        "signed_cosine": -0.037722534721895386
+      },
+      "rotated": {
+        "estoi": 0.3123694885875643,
+        "words": 245,
+        "nonzero_magnitude_pairs": 245,
+        "normalized_magnitude_error": 0.2512298558589786,
+        "band_nmse": 1.676353249024489,
+        "signed_cosine": -0.03803309788401723
+      },
+      "context": {
+        "estoi": 0.31237005156149666,
+        "words": 245,
+        "nonzero_magnitude_pairs": 245,
+        "normalized_magnitude_error": 0.2502218789854166,
+        "band_nmse": 1.6843176841397771,
+        "signed_cosine": -0.03827219331385699
+      }
+    },
+    "s15": {
+      "source": {
+        "estoi": 0.3341787102364022,
+        "words": 889,
+        "nonzero_magnitude_pairs": 889,
+        "normalized_magnitude_error": 0.3348297912287087,
+        "band_nmse": 2.9022943754240376,
+        "signed_cosine": 0.00966098251599953
+      },
+      "matched": {
+        "estoi": 0.3341632738101444,
+        "words": 889,
+        "nonzero_magnitude_pairs": 889,
+        "normalized_magnitude_error": 0.2548327590926895,
+        "band_nmse": 2.02557724124061,
+        "signed_cosine": 0.014656097198431339
+      },
+      "rotated": {
+        "estoi": 0.3341559086776667,
+        "words": 889,
+        "nonzero_magnitude_pairs": 889,
+        "normalized_magnitude_error": 0.2575925732403271,
+        "band_nmse": 2.034443044636865,
+        "signed_cosine": 0.014079440172000647
+      },
+      "context": {
+        "estoi": 0.33416021989615985,
+        "words": 889,
+        "nonzero_magnitude_pairs": 889,
+        "normalized_magnitude_error": 0.25675098294092485,
+        "band_nmse": 2.018381160375256,
+        "signed_cosine": 0.013464741449668057
+      }
+    },
+    "s20": {
+      "source": {
+        "estoi": 0.35807856234803304,
+        "words": 461,
+        "nonzero_magnitude_pairs": 461,
+        "normalized_magnitude_error": 0.3211126302273627,
+        "band_nmse": 1.539741475721652,
+        "signed_cosine": 0.023232741948529468
+      },
+      "matched": {
+        "estoi": 0.35809280658636566,
+        "words": 461,
+        "nonzero_magnitude_pairs": 461,
+        "normalized_magnitude_error": 0.25431164119900884,
+        "band_nmse": 1.3229048325044097,
+        "signed_cosine": 0.02566324791069284
+      },
+      "rotated": {
+        "estoi": 0.35809382269417156,
+        "words": 461,
+        "nonzero_magnitude_pairs": 461,
+        "normalized_magnitude_error": 0.25626815399074215,
+        "band_nmse": 1.3238214126989256,
+        "signed_cosine": 0.024953439985235956
+      },
+      "context": {
+        "estoi": 0.35809355980305196,
+        "words": 461,
+        "nonzero_magnitude_pairs": 461,
+        "normalized_magnitude_error": 0.25482438968898047,
+        "band_nmse": 1.3258497305794035,
+        "signed_cosine": 0.02388769385695624
+      }
+    },
+    "s25": {
+      "source": {
+        "estoi": 0.3111911793552493,
+        "words": 175,
+        "nonzero_magnitude_pairs": 175,
+        "normalized_magnitude_error": 0.331194835648777,
+        "band_nmse": 3.4019820650234647,
+        "signed_cosine": -0.037030320603705355
+      },
+      "matched": {
+        "estoi": 0.31119427534784283,
+        "words": 175,
+        "nonzero_magnitude_pairs": 175,
+        "normalized_magnitude_error": 0.25640477207502604,
+        "band_nmse": 2.386075290019473,
+        "signed_cosine": -0.04159312465506793
+      },
+      "rotated": {
+        "estoi": 0.3111911008946276,
+        "words": 175,
+        "nonzero_magnitude_pairs": 175,
+        "normalized_magnitude_error": 0.2589063367483417,
+        "band_nmse": 2.3904218526581076,
+        "signed_cosine": -0.042130290273242214
+      },
+      "context": {
+        "estoi": 0.3111920925575449,
+        "words": 175,
+        "nonzero_magnitude_pairs": 175,
+        "normalized_magnitude_error": 0.25663762677547425,
+        "band_nmse": 2.385314246838782,
+        "signed_cosine": -0.04303238805496655
+      }
+    },
+    "s30": {
+      "source": {
+        "estoi": 0.32235932240834064,
+        "words": 393,
+        "nonzero_magnitude_pairs": 393,
+        "normalized_magnitude_error": 0.32955449202282533,
+        "band_nmse": 2.760170000767431,
+        "signed_cosine": 0.019156032655232486
+      },
+      "matched": {
+        "estoi": 0.32235935943471855,
+        "words": 393,
+        "nonzero_magnitude_pairs": 393,
+        "normalized_magnitude_error": 0.2553760202891555,
+        "band_nmse": 2.036198429241672,
+        "signed_cosine": 0.022520665556056522
+      },
+      "rotated": {
+        "estoi": 0.32235931513853455,
+        "words": 393,
+        "nonzero_magnitude_pairs": 393,
+        "normalized_magnitude_error": 0.259520136114266,
+        "band_nmse": 2.0501839991983566,
+        "signed_cosine": 0.021782226004121538
+      },
+      "context": {
+        "estoi": 0.32235919705676075,
+        "words": 393,
+        "nonzero_magnitude_pairs": 393,
+        "normalized_magnitude_error": 0.258216930091613,
+        "band_nmse": 2.0128384335829757,
+        "signed_cosine": 0.020453847120675054
+      }
+    },
+    "s35": {
+      "source": {
+        "estoi": 0.29812423734412397,
+        "words": 3,
+        "nonzero_magnitude_pairs": 3,
+        "normalized_magnitude_error": 0.3106848223378887,
+        "band_nmse": 9.109985311260699,
+        "signed_cosine": -0.0014257323634406169
+      },
+      "matched": {
+        "estoi": 0.298124256900739,
+        "words": 3,
+        "nonzero_magnitude_pairs": 3,
+        "normalized_magnitude_error": 0.23888840434914793,
+        "band_nmse": 5.426512865870872,
+        "signed_cosine": -0.02094798660583837
+      },
+      "rotated": {
+        "estoi": 0.29812423888212564,
+        "words": 3,
+        "nonzero_magnitude_pairs": 3,
+        "normalized_magnitude_error": 0.24121636323815196,
+        "band_nmse": 5.471066104088039,
+        "signed_cosine": -0.02720849331097845
+      },
+      "context": {
+        "estoi": 0.2981242688379267,
+        "words": 3,
+        "nonzero_magnitude_pairs": 3,
+        "normalized_magnitude_error": 0.2312656746490314,
+        "band_nmse": 5.390273068930151,
+        "signed_cosine": -0.02849888118230121
+      }
+    },
+    "s40": {
+      "source": {
+        "estoi": 0.35116691980388254,
+        "words": 266,
+        "nonzero_magnitude_pairs": 266,
+        "normalized_magnitude_error": 0.31823265425317254,
+        "band_nmse": 1.8751608839986207,
+        "signed_cosine": 0.027585332789213983
+      },
+      "matched": {
+        "estoi": 0.3511636001302025,
+        "words": 266,
+        "nonzero_magnitude_pairs": 266,
+        "normalized_magnitude_error": 0.256049569614844,
+        "band_nmse": 1.5139264378295614,
+        "signed_cosine": 0.03188799743021525
+      },
+      "rotated": {
+        "estoi": 0.35116274609400017,
+        "words": 266,
+        "nonzero_magnitude_pairs": 266,
+        "normalized_magnitude_error": 0.2592041843972366,
+        "band_nmse": 1.5106720824796664,
+        "signed_cosine": 0.032326459801778215
+      },
+      "context": {
+        "estoi": 0.3511626238916469,
+        "words": 266,
+        "nonzero_magnitude_pairs": 266,
+        "normalized_magnitude_error": 0.2574387350787227,
+        "band_nmse": 1.5074482630578794,
+        "signed_cosine": 0.035075873226009135
+      }
+    }
+  },
+  "windows": {
+    "57-76": {
+      "source": {
+        "fixed": {
+          "words": 130,
+          "nonzero_magnitude_pairs": 130,
+          "normalized_magnitude_error": 0.3358960918033595,
+          "band_nmse": 1.0038309528014382,
+          "signed_cosine": -0.016171101230604362
+        },
+        "late": {
+          "words": 130,
+          "nonzero_magnitude_pairs": 130,
+          "normalized_magnitude_error": 0.3745466147252584,
+          "band_nmse": 0.9997900120490574,
+          "signed_cosine": 0.023825115253017237
+        },
+        "waveform": {
+          "fixed": 0.2703169966452737,
+          "shifted": -0.012253744945768984,
+          "frames": 950,
+          "seconds": 19.0
+        }
+      },
+      "matched": {
+        "fixed": {
+          "words": 130,
+          "nonzero_magnitude_pairs": 130,
+          "normalized_magnitude_error": 0.2617969731135102,
+          "band_nmse": 1.0027534161491083,
+          "signed_cosine": -0.02148251109131507
+        },
+        "late": {
+          "words": 130,
+          "nonzero_magnitude_pairs": 130,
+          "normalized_magnitude_error": 0.30117282353035446,
+          "band_nmse": 0.9998758468782588,
+          "signed_cosine": 0.01895797792749727
+        },
+        "waveform": {
+          "fixed": 0.27030743844994515,
+          "shifted": -0.01232504885857198,
+          "frames": 950,
+          "seconds": 19.0
+        }
+      },
+      "rotated": {
+        "fixed": {
+          "words": 130,
+          "nonzero_magnitude_pairs": 130,
+          "normalized_magnitude_error": 0.2674120662530735,
+          "band_nmse": 1.0025645303126376,
+          "signed_cosine": -0.01874063411047632
+        },
+        "late": {
+          "words": 130,
+          "nonzero_magnitude_pairs": 130,
+          "normalized_magnitude_error": 0.3017911031462098,
+          "band_nmse": 0.9998925149759534,
+          "signed_cosine": 0.016641273906904806
+        },
+        "waveform": {
+          "fixed": 0.2703109940216482,
+          "shifted": -0.012315325086308082,
+          "frames": 950,
+          "seconds": 19.0
+        }
+      },
+      "context": {
+        "fixed": {
+          "words": 130,
+          "nonzero_magnitude_pairs": 130,
+          "normalized_magnitude_error": 0.26364764444947664,
+          "band_nmse": 1.002673239243302,
+          "signed_cosine": -0.020441648060614184
+        },
+        "late": {
+          "words": 130,
+          "nonzero_magnitude_pairs": 130,
+          "normalized_magnitude_error": 0.30176909430256393,
+          "band_nmse": 0.9998872980844979,
+          "signed_cosine": 0.01740048856158583
+        },
+        "waveform": {
+          "fixed": 0.2703062231633379,
+          "shifted": -0.01231139660758083,
+          "frames": 950,
+          "seconds": 19.0
+        }
+      }
+    },
+    "95-114": {
+      "source": {
+        "fixed": {
+          "words": 109,
+          "nonzero_magnitude_pairs": 109,
+          "normalized_magnitude_error": 0.34145444777287076,
+          "band_nmse": 0.9989258931335889,
+          "signed_cosine": 0.03283754184460712
+        },
+        "late": {
+          "words": 109,
+          "nonzero_magnitude_pairs": 109,
+          "normalized_magnitude_error": 0.37077972061238706,
+          "band_nmse": 1.0002600917329556,
+          "signed_cosine": -0.028501866587648184
+        },
+        "waveform": {
+          "fixed": 0.2145901030683586,
+          "shifted": -0.013324665205804696,
+          "frames": 950,
+          "seconds": 19.0
+        }
+      },
+      "matched": {
+        "fixed": {
+          "words": 109,
+          "nonzero_magnitude_pairs": 109,
+          "normalized_magnitude_error": 0.2654413866585992,
+          "band_nmse": 0.9992642140921302,
+          "signed_cosine": 0.027564926152607905
+        },
+        "late": {
+          "words": 109,
+          "nonzero_magnitude_pairs": 109,
+          "normalized_magnitude_error": 0.296930155817179,
+          "band_nmse": 1.0002205063362002,
+          "signed_cosine": -0.033712256338121284
+        },
+        "waveform": {
+          "fixed": 0.21457946176003193,
+          "shifted": -0.01329766352949906,
+          "frames": 950,
+          "seconds": 19.0
+        }
+      },
+      "rotated": {
+        "fixed": {
+          "words": 109,
+          "nonzero_magnitude_pairs": 109,
+          "normalized_magnitude_error": 0.2678321681819485,
+          "band_nmse": 0.9994308003392954,
+          "signed_cosine": 0.023885307800909934
+        },
+        "late": {
+          "words": 109,
+          "nonzero_magnitude_pairs": 109,
+          "normalized_magnitude_error": 0.29842929255975614,
+          "band_nmse": 1.0002237328935955,
+          "signed_cosine": -0.03409770208371238
+        },
+        "waveform": {
+          "fixed": 0.21457889715242434,
+          "shifted": -0.013303149026168495,
+          "frames": 950,
+          "seconds": 19.0
+        }
+      },
+      "context": {
+        "fixed": {
+          "words": 109,
+          "nonzero_magnitude_pairs": 109,
+          "normalized_magnitude_error": 0.26644768258014834,
+          "band_nmse": 0.9992867242954291,
+          "signed_cosine": 0.027080041796269494
+        },
+        "late": {
+          "words": 109,
+          "nonzero_magnitude_pairs": 109,
+          "normalized_magnitude_error": 0.2956689908028002,
+          "band_nmse": 1.0002298372940759,
+          "signed_cosine": -0.03530662052226057
+        },
+        "waveform": {
+          "fixed": 0.2145786519291774,
+          "shifted": -0.013307217539438703,
+          "frames": 950,
+          "seconds": 19.0
+        }
+      }
+    }
+  },
+  "eligible_sources": [
+    "address",
+    "hourly",
+    "oct04_3205",
+    "s05",
+    "s10",
+    "s15",
+    "s20",
+    "s25",
+    "s30",
+    "s40",
+    "snow",
+    "un-floor",
+    "weather"
+  ],
+  "magnitude_winners": [
+    "address",
+    "snow",
+    "weather",
+    "un-floor",
+    "hourly",
+    "s10",
+    "s15",
+    "s20",
+    "s25",
+    "s30",
+    "s40"
+  ],
+  "median_deltas": {
+    "estoi": 0.0,
+    "normalized_magnitude_error": -0.07212748441213995,
+    "band_nmse": -0.3612344461690593,
+    "signed_cosine": 0.0024305059621633728
+  },
+  "matched_clipped": 0,
+  "mean_air_estoi_gain": -1.0099751827613579e-05,
+  "both_air_estoi_win": false,
+  "transferable_listening_gain": false,
+  "roadmap_estoi": false
+}

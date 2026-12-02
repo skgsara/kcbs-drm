@@ -1,0 +1,76 @@
+{
+  "stock_sha256": "170c5f0953cd186567099272413d40b14adcfb3426c6646429932e3c6d424cbb",
+  "runtime_sha256": "77372b61d52e59be6a451682be63f90e14cbc784292909385722bf7241d9e366",
+  "fast_runtime_sha256": "ad1f243011028a1a4a8686371db1d76c4631ecd3fe7530ca47284e32baa602dc",
+  "benchmark_sha256": "1663e3de3713e8c1dc15a1adc859b50ce088c801c25b3cbb639ac6fe5bb723c5",
+  "timings_wall_seconds": {
+    "3_encode": 0.938113,
+    "3_aten": 0.85485,
+    "3_default": 13.977634,
+    "30_encode": 7.23144,
+    "30_aten": 8.614184,
+    "30_default": 130.645006
+  },
+  "comparisons": [
+    {
+      "seconds": 3,
+      "fp32_difference": {
+        "rms": 0.0001732734562815689,
+        "maximum": 0.00164794921875,
+        "relative_rms": 1.0146672883640543e-06,
+        "fraction_pcm_identical": 0.99984375
+      },
+      "signed_max_abs_difference": 1,
+      "signed_sha256": {
+        "default": "24c1c31a837bfafcaea92e8af01dff2e13895a2d2a8aa6fc56c5e09957489747",
+        "aten": "eaffa105cfdb308bcf25fb2e604de0bb87f9b8cf1b6356cb74a87efa96a6f42d"
+      },
+      "copy": {
+        "default": {
+          "estoi": 0.7394426884988992,
+          "snr_db": 15.746148271405072,
+          "estimate_rms": 170.76874190054681,
+          "raw_peak": 1218.95263671875,
+          "beyond_rounding_rails": 0
+        },
+        "aten": {
+          "estoi": 0.7394447402686064,
+          "snr_db": 15.746148051638624,
+          "estimate_rms": 170.76874240754898,
+          "raw_peak": 1218.952880859375,
+          "beyond_rounding_rails": 0
+        }
+      }
+    },
+    {
+      "seconds": 30,
+      "fp32_difference": {
+        "rms": 0.00015279996478956292,
+        "maximum": 0.00164794921875,
+        "relative_rms": 1.2399974753623997e-06,
+        "fraction_pcm_identical": 0.9998760416666667
+      },
+      "signed_max_abs_difference": 1,
+      "signed_sha256": {
+        "default": "b25c2042b49d4735e750bdf82f0a798b5915edd6c347ef4429474621cfc0d4ad",
+        "aten": "e079db8e4e842cde2ac78e3064b3762f4f0efef489460659bc5c5e5a20dfb761"
+      },
+      "copy": {
+        "default": {
+          "estoi": 0.5517564313367825,
+          "snr_db": 14.523602442986673,
+          "estimate_rms": 123.22602894405559,
+          "raw_peak": 1218.95263671875,
+          "beyond_rounding_rails": 0
+        },
+        "aten": {
+          "estoi": 0.551756300714479,
+          "snr_db": 14.523602367278922,
+          "estimate_rms": 123.22602868155522,
+          "raw_peak": 1218.952880859375,
+          "beyond_rounding_rails": 0
+        }
+      }
+    }
+  ]
+}

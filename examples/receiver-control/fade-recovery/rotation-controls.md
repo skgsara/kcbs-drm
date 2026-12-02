@@ -1,0 +1,5 @@
+# Final rotation choice
+
+Both predeclared pilot corrections have now been run independently on the original user recordings. Relative to the earlier 1,619 and 1,890 packets, the tracked correction reached 1,652 and 1,902 and the constant correction reached 1,675 and 1,904. The fixed correction therefore merits the same independent repeat and Edogawa test as the tracked correction. The two corrected assemblies have not been joined or compared to each other by packet coordinates.
+
+Use the simpler constant correction in the opt-in receiver provided it adds at least one CRC-valid data unit on at least two distinct original IQs. Also use the local trajectory if its four native passes jointly receive more than the fixed correction alone by at least one complete unit on two of three distinct original sources, with all original packets retained. Otherwise ship the constant correction alone. If both are used and the computed trajectories are numerically identical, run their identical native observations only once. The programme estimates have no role in this selection. Preserve the original default and report all three correction arms and their runtime.

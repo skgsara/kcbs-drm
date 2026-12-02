@@ -1,0 +1,342 @@
+{
+  "version": 1,
+  "names": [
+    "midpoint_index",
+    "lattice_prefix",
+    "lattice_octet2_high",
+    "lattice_octet2_low",
+    "lattice_octet3_remainder",
+    "lattice_octet5_remainder"
+  ],
+  "max_cardinalities": [
+    32,
+    256,
+    16,
+    16,
+    64,
+    8
+  ],
+  "bit_positions_msb_first": {
+    "generic": [
+      [
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      [
+        41,
+        42,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      [
+        16,
+        17,
+        18,
+        19
+      ],
+      [
+        20,
+        21,
+        22,
+        23
+      ],
+      [
+        24,
+        25
+      ],
+      [
+        40
+      ]
+    ],
+    "voiced_safety_net": [
+      [
+        43,
+        44,
+        45,
+        46
+      ],
+      [
+        30,
+        31
+      ],
+      [
+        16,
+        17,
+        18,
+        19
+      ],
+      [
+        20,
+        21,
+        22,
+        23
+      ],
+      [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      [
+        40,
+        41,
+        42
+      ]
+    ],
+    "voiced_ar": [
+      [
+        43,
+        44,
+        45,
+        46
+      ],
+      [
+        28,
+        29,
+        30,
+        31
+      ],
+      [
+        16,
+        17,
+        18,
+        19
+      ],
+      [
+        20,
+        21,
+        22,
+        23
+      ],
+      [
+        24,
+        25,
+        26,
+        27
+      ],
+      [
+        40,
+        41,
+        42
+      ]
+    ]
+  },
+  "eligible_by_layout": {
+    "generic": {
+      "rows": 938,
+      "cardinalities": [
+        32,
+        256,
+        16,
+        16,
+        4,
+        2
+      ],
+      "matched_longest_direct_lattice_prefix": true
+    },
+    "voiced_safety_net": {
+      "rows": 65,
+      "cardinalities": [
+        16,
+        4,
+        16,
+        16,
+        64,
+        8
+      ],
+      "matched_longest_direct_lattice_prefix": true
+    },
+    "voiced_ar": {
+      "rows": 470,
+      "cardinalities": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        8
+      ],
+      "matched_longest_direct_lattice_prefix": true
+    }
+  },
+  "donor": "librivox-en-spc160-duringmusic",
+  "frames": 2284,
+  "supported": 1473,
+  "unsupported": 811,
+  "by_exact_mode": {
+    "0x50": {
+      "rows": 186,
+      "distinct_by_field": [
+        32,
+        121,
+        16,
+        16,
+        4,
+        2
+      ],
+      "distinct_six_key_tuples": 186,
+      "rows_in_once_observed_tuples": 186
+    },
+    "0x51": {
+      "rows": 268,
+      "distinct_by_field": [
+        32,
+        154,
+        16,
+        16,
+        4,
+        2
+      ],
+      "distinct_six_key_tuples": 268,
+      "rows_in_once_observed_tuples": 268
+    },
+    "0x52": {
+      "rows": 139,
+      "distinct_by_field": [
+        32,
+        95,
+        16,
+        16,
+        4,
+        2
+      ],
+      "distinct_six_key_tuples": 139,
+      "rows_in_once_observed_tuples": 139
+    },
+    "0x53": {
+      "rows": 295,
+      "distinct_by_field": [
+        32,
+        166,
+        16,
+        16,
+        4,
+        2
+      ],
+      "distinct_six_key_tuples": 295,
+      "rows_in_once_observed_tuples": 295
+    },
+    "0x58": {
+      "rows": 400,
+      "distinct_by_field": [
+        16,
+        15,
+        16,
+        16,
+        16,
+        8
+      ],
+      "distinct_six_key_tuples": 400,
+      "rows_in_once_observed_tuples": 400
+    },
+    "0x59": {
+      "rows": 70,
+      "distinct_by_field": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        8
+      ],
+      "distinct_six_key_tuples": 70,
+      "rows_in_once_observed_tuples": 70
+    },
+    "0x5a": {
+      "rows": 39,
+      "distinct_by_field": [
+        14,
+        4,
+        13,
+        14,
+        30,
+        8
+      ],
+      "distinct_six_key_tuples": 39,
+      "rows_in_once_observed_tuples": 39
+    },
+    "0x5b": {
+      "rows": 26,
+      "distinct_by_field": [
+        14,
+        4,
+        13,
+        13,
+        22,
+        8
+      ],
+      "distinct_six_key_tuples": 26,
+      "rows_in_once_observed_tuples": 26
+    },
+    "0x98": {
+      "rows": 2,
+      "distinct_by_field": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "distinct_six_key_tuples": 2,
+      "rows_in_once_observed_tuples": 2
+    },
+    "0x99": {
+      "rows": 30,
+      "distinct_by_field": [
+        19,
+        23,
+        14,
+        14,
+        4,
+        2
+      ],
+      "distinct_six_key_tuples": 30,
+      "rows_in_once_observed_tuples": 30
+    },
+    "0x9a": {
+      "rows": 3,
+      "distinct_by_field": [
+        2,
+        3,
+        3,
+        3,
+        2,
+        1
+      ],
+      "distinct_six_key_tuples": 3,
+      "rows_in_once_observed_tuples": 3
+    },
+    "0x9b": {
+      "rows": 15,
+      "distinct_by_field": [
+        13,
+        15,
+        9,
+        10,
+        4,
+        2
+      ],
+      "distinct_six_key_tuples": 15,
+      "rows_in_once_observed_tuples": 15
+    }
+  },
+  "stock_checked_midpoint_indices": 1473,
+  "independent_prefix_matches": 1473,
+  "synthetic_bit_and_mask_cases": 1084,
+  "direct_octets_sha256": "4700ebcdce780ac80f13a2bc01fd46aa0b709ac00776bdb396a9af5a5d62b176",
+  "categorical_array_sha256": "b684cc923e9e68ac4bce7a89808ad62c8dccc80ce8efeb04adef517ea02658ee",
+  "stream_sha256": "e32be02b138700c038a2fdaec058795e62cf7492d76fee8204c0d38a9252dbf7",
+  "stock_midpoint_receipt_sha256": "198037e7f8345e1268f9f568eaa67005f9adf2c060f3fc96c6f51e753df68e18",
+  "stock_endpoint_receipt_sha256": "a8c17afd965d907a5f039ea2e7d5c65aa7bd0521dd8e898da6d131e41f1297e5",
+  "field_reader_sha256": "32551b705f1eae62ff94e035aec37a8ed57ecc6347a8b8e565f0b37e7dd4ea05"
+}

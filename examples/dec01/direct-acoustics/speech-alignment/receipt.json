@@ -1,0 +1,180 @@
+{
+  "encoder_control": {
+    "author_samples": 160000,
+    "encoder_skip_samples": 310,
+    "input_sha256": "6076695135196f068e27d9b77eb80e68f393db3f445f4eb6662485d153693ff3",
+    "normal_encoded_sha256": "35888973eb95e633e2b0aaac45276ec98ed8ec78206b9c6a1370690138acec4f",
+    "uncompensated_suffix_encoded_sha256": "35888973eb95e633e2b0aaac45276ec98ed8ec78206b9c6a1370690138acec4f"
+  },
+  "stock_decoder_trim_samples": 74,
+  "sample_rate": 32000,
+  "model": "registered RAVDESS-augmented Ridge",
+  "training_manifest_sha256": "1334c168b13d0f7eafa359366ba8b73bf730e8843812df72d0682929b25c5ce7",
+  "folds": [
+    {
+      "source": "librivox-ko-hyun-01",
+      "frames": 7500,
+      "stock": {
+        "samples": 4800000,
+        "uncompensated_sha256": "1bb434f09743a11b119ab3dd681cca7b315e2b960ea249dadef894c22294e86b",
+        "normal_sha256": "8106cd8a71d2cdb6c98f1ac4f198cddc6705860e0d4def939a9a80a44f6dcf28",
+        "encoded_sha256": "b4c2bfb0b5d55bc439e1ca05ad2cdb24079229e290916e1cce4704b534f1cbf3",
+        "sample_mismatches": 0
+      },
+      "max_ola_identity_error_int16_units": 1.4551915228366852e-11,
+      "estoi_by_waveform_advance_samples": {
+        "0": 0.22055051567322478,
+        "74": 0.2191588450127805,
+        "-74": 0.21983086942480987,
+        "640": 0.1807398424314792,
+        "-640": 0.17450836407999362
+      },
+      "primary_advance_minus_nominal": -0.001391670660444294,
+      "phase_controls_estoi": {
+        "predicted_bands_noise_phase": 0.22055051567322478,
+        "predicted_bands_reference_phase": 0.3966424076079884,
+        "true_bands_noise_phase": 0.640236911740944,
+        "true_bands_reference_phase": 0.8815642526866767,
+        "true_bins_reference_phase": 1.0
+      },
+      "band_derivative_cosine_by_prediction_advance_frames": {
+        "-1": 0.18388907640031418,
+        "0": 0.32890670637537645,
+        "1": 0.1733420199715826
+      },
+      "six_second_windows": 25,
+      "six_second_windows_defined": 25,
+      "six_second_windows_preferring_zero": 25,
+      "predicted_spectra_sha256": "1af4e65612ff2e4ce5f8050ab15ceeeae8586edc38edbc0e1d66393bc3bb6204"
+    },
+    {
+      "source": "librivox-en-spc160-duringmusic",
+      "frames": 2284,
+      "stock": {
+        "samples": 1461760,
+        "uncompensated_sha256": "a15fa7ee1a245dd8720029b117459a903e1bdb010f27d5170a0f3cbf1a2abfb7",
+        "normal_sha256": "99fa684dae568fe1eaa6c6fe76dbf11d6b53d93fb54b6e252d502028426f8e1e",
+        "encoded_sha256": "e32be02b138700c038a2fdaec058795e62cf7492d76fee8204c0d38a9252dbf7",
+        "sample_mismatches": 0
+      },
+      "max_ola_identity_error_int16_units": 1.2732925824820995e-11,
+      "estoi_by_waveform_advance_samples": {
+        "0": 0.2726960860006472,
+        "74": 0.2741790997127617,
+        "-74": 0.2695414696805703,
+        "640": 0.2504998796736225,
+        "-640": 0.23712456287044056
+      },
+      "primary_advance_minus_nominal": 0.0014830137121145115,
+      "phase_controls_estoi": {
+        "predicted_bands_noise_phase": 0.2726960860006472,
+        "predicted_bands_reference_phase": 0.4152549487873973,
+        "true_bands_noise_phase": 0.6805848385446776,
+        "true_bands_reference_phase": 0.8821893001525342,
+        "true_bins_reference_phase": 1.0
+      },
+      "band_derivative_cosine_by_prediction_advance_frames": {
+        "-1": 0.27595140940429663,
+        "0": 0.41177566051352427,
+        "1": 0.2203223324946588
+      },
+      "six_second_windows": 7,
+      "six_second_windows_defined": 7,
+      "six_second_windows_preferring_zero": 7,
+      "predicted_spectra_sha256": "48b7e1fed380435fc685444b929d9ba5d8f3ffadc12ebcd49e0e0af340a94ac7"
+    },
+    {
+      "source": "librivox-en-spc160-withaflower",
+      "frames": 2412,
+      "stock": {
+        "samples": 1543680,
+        "uncompensated_sha256": "8917ae6e34dd61e86b0337a765f791601eaa4cb7ecf733ab21715f0cf3800d67",
+        "normal_sha256": "2be88a1f155b0b404a1423c49e400aef128259633e56281f349f6dfc7a5e713c",
+        "encoded_sha256": "54767e310b47bca2f62c6f9f252aac581d275439424eea245134206db18608ff",
+        "sample_mismatches": 0
+      },
+      "max_ola_identity_error_int16_units": 1.4551915228366852e-11,
+      "estoi_by_waveform_advance_samples": {
+        "0": 0.27677182934975736,
+        "74": 0.274012149354183,
+        "-74": 0.27528574810921713,
+        "640": 0.24167529401818016,
+        "-640": 0.21864338260266922
+      },
+      "primary_advance_minus_nominal": -0.00275967999557436,
+      "phase_controls_estoi": {
+        "predicted_bands_noise_phase": 0.27677182934975736,
+        "predicted_bands_reference_phase": 0.4569900699032743,
+        "true_bands_noise_phase": 0.6452140359651759,
+        "true_bands_reference_phase": 0.8787466230532629,
+        "true_bins_reference_phase": 1.0
+      },
+      "band_derivative_cosine_by_prediction_advance_frames": {
+        "-1": 0.2942206375625069,
+        "0": 0.4391135879485409,
+        "1": 0.29451205591216534
+      },
+      "six_second_windows": 8,
+      "six_second_windows_defined": 8,
+      "six_second_windows_preferring_zero": 8,
+      "predicted_spectra_sha256": "737cefcbd798b5879a600e0513577caa8bdc2a9de092974ea9f345bdf7f2c11a"
+    },
+    {
+      "source": "librivox-en-spc160-anticipation",
+      "frames": 2422,
+      "stock": {
+        "samples": 1550080,
+        "uncompensated_sha256": "728fe8c06fe6bb8d056a5d8b39d40e53608411c2d1a9df94493af44cb550146e",
+        "normal_sha256": "2e2fdce7980c2826e86a2adaba69068519453a7c8bbff90e102268788fe0e8de",
+        "encoded_sha256": "7e04d59a58dff251f128891501d12105133e170f22c5e09357415fc4cc16769b",
+        "sample_mismatches": 0
+      },
+      "max_ola_identity_error_int16_units": 1.4551915228366852e-11,
+      "estoi_by_waveform_advance_samples": {
+        "0": 0.2980851962220763,
+        "74": 0.2959564025934913,
+        "-74": 0.2987518625776881,
+        "640": 0.2612379710496041,
+        "-640": 0.24119351496398728
+      },
+      "primary_advance_minus_nominal": -0.0021287936285849796,
+      "phase_controls_estoi": {
+        "predicted_bands_noise_phase": 0.2980851962220763,
+        "predicted_bands_reference_phase": 0.45827402005522344,
+        "true_bands_noise_phase": 0.6808756888929077,
+        "true_bands_reference_phase": 0.905812481372265,
+        "true_bins_reference_phase": 1.0
+      },
+      "band_derivative_cosine_by_prediction_advance_frames": {
+        "-1": 0.2647513625430729,
+        "0": 0.5567027705123357,
+        "1": 0.27421988101747746
+      },
+      "six_second_windows": 8,
+      "six_second_windows_defined": 8,
+      "six_second_windows_preferring_zero": 8,
+      "predicted_spectra_sha256": "863355412d3844f56235abba04a901cb929ca78942201fe7a15fda295054d0bd"
+    }
+  ],
+  "median_primary_estoi_delta": -0.0017602321445146368,
+  "medians": {
+    "predicted_bands_noise_phase": 0.27473395767520226,
+    "predicted_bands_reference_phase": 0.4361225093453358,
+    "true_bands_noise_phase": 0.6628994372549267,
+    "true_bands_reference_phase": 0.8818767764196054,
+    "true_bins_reference_phase": 1.0
+  },
+  "hashes": {
+    "examples/dec01/direct-acoustics/speech-alignment/protocol.md": "859963302b1614ab886becf860c1d5511c1b1dcbeb691baef961faa2542a0abd",
+    "examples/dec01/direct-acoustics/speech-alignment/evaluate.py": "0f36d082e93af9bdb57db82e6c325da28815737cd51558595fbc904e78791c6c",
+    "examples/dec01/direct-acoustics/speech-generalization/compare.py": "fce9e211272e3e08447008177890c851fc4ac684a6e1f95b7798c41176dd45eb",
+    "examples/dec01/direct-acoustics/speech-generalization/prepare_korean.py": "100ef98a1c019ca5c538b76b5f163ed838665b0e72ede1db48dc3d1385cbd47f",
+    "examples/dec01/direct-acoustics/speech-generalization/receipt.json": "c0884f925ab1dac3f6e1d8d907be8359bd2b1a8779e9e7e69b3573237ff413f4",
+    "examples/dec01/direct-acoustics/synthesis/oracle_bands_receipt.json": "cd031eaf29b1176e527b57d4f4a95fc28f6ccde02a1ea6c07199afe7747b2dfd",
+    "examples/dec01/direct-acoustics/envelope.json": "84af9fed47287cf0a5a6b21bb1b9eeae0448798242f465344b2e2b8b15b2df3c",
+    "examples/dec01/direct-acoustics/synthesis/score.py": "3aa3db0376e80f2b9f481f222729b1792111d977e57cd702cb5be7e220b6506f",
+    "examples/dec01/direct-acoustics/score.py": "9ba0b9820b516299d3385d6e951e5840e63d4793565f65d368d6603e08a8fe24",
+    "work/evs_gcc_independent/EVS_cod": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7",
+    "work/evs_gcc_independent/EVS_dec": "e07384175dad995379fb738a79e949cd2d25b002f65ad0fa6bda6b8f7a1f0184"
+  }
+}

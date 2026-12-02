@@ -1,0 +1,472 @@
+{
+  "protocol": "259a9cbde7ee32177e3aab68e140da349c95dc22f8f47f599e0281559c243f13",
+  "code": {
+    "reference.py": "c2c359ac2f7c40fe7e5e19b768aaf6500981050f1756ba982635a57f4373cb16",
+    "listen.py": "7ba3b61738b73d06c4c8c15d39a050cf49296259167d0eb35e3a522f161ac58d",
+    "evaluate.py": "ae068eccc4d7a044c83ab068007b9525bde0eed3f9b09318fa7c8619233eb141",
+    "guard/sitecustomize.py": "87fcca6efdeeadd1e44593d247d61a5399a16b74cabec79bdba083a2d9a72715"
+  },
+  "frozen_clock_template": "d5a2d263902dd9aeb98ddabcc517a97b8338faba55c8e32e6b5f16a234c6010e",
+  "sites": {
+    "7l4iou": {
+      "input": {
+        "protocol": "259a9cbde7ee32177e3aab68e140da349c95dc22f8f47f599e0281559c243f13",
+        "source_branch": "871ff9c5b50f9545cc5924e533ca8d1601ec7478",
+        "source_part": {
+          "file": "part-01.flac",
+          "first_sample_pair": 0,
+          "sample_pairs": 14400000,
+          "bytes": 42502864,
+          "sha256": "84e4b1d7b2c186cbd762689a7874fdfae9fc48c3f7d11e747eca22924a328f7d"
+        },
+        "source_complete_pcm_sha256": "6573bf444415742cc29e7236efdfa83baafb77755b531bb8741fa3102f51d577",
+        "source_manifests": {
+          "parts.json": "8cf9261db0542c97a44b42ef3f0bafdfe911c176e869fcdf1e68ae0a27231053",
+          "receipt.json": "26b956c0be56b13c05d3553d1b0be983aaccf21b0b5b779ce03f37a3c50e799a",
+          "timing.csv.gz": "f8a00050d9ea7d3646eadb5372ef476811cdc03da77111fceb54512c176f71a3"
+        },
+        "digital_subband_pcm_sha256": "5b8ea937ed57b31bc0e63c20ec81c7e414ef04df87885acca765e63fbfe296b3",
+        "digital_wav_sha256": "545dcaa8c176a664aedb2792ffa04e861472401228ec34d068f9e72c02c3e89f",
+        "extraction": {
+          "source": "/dev/shm/kcbs-reference-nov29/7l4iou/tmp1hy0f6in/raw.wav",
+          "output": "/dev/shm/kcbs-reference-nov29/7l4iou/digital-6140.wav",
+          "offset_hz": 18000,
+          "offset_convention": "selected channel frequency minus source center frequency",
+          "channels": [
+            "I",
+            "Q"
+          ],
+          "source_format": "WAV",
+          "source_subtype": "PCM_16",
+          "source_sample_rate_hz": 48000,
+          "source_frames": 14400000,
+          "source_sample_range": [
+            0,
+            14400000
+          ],
+          "source_start_utc": null,
+          "output_sample_zero_source_frame": 0,
+          "output_start_utc": null,
+          "output_sample_rate_hz": 12000,
+          "output_frames": 3600000,
+          "output_format": "WAV",
+          "output_subtype": "FLOAT",
+          "source_frames_per_output_frame": {
+            "numerator": 4,
+            "denominator": 1
+          },
+          "source_duration_seconds": 300.0,
+          "output_duration_seconds": 300.0,
+          "fir_passband_hz": 5050,
+          "fir_stopband_hz": 5950,
+          "kaiser_design_attenuation_db": 85,
+          "fir_taps": 289,
+          "fir_design_rate_hz": 48000,
+          "compensated_delay_output_frames": 36,
+          "boundary": "Zero extension only at file ends. Output frame k is centered at source time k/12000 seconds."
+        },
+        "rejection_db_over_observed_am": 92.18713470321518,
+        "clock": {
+          "first_direct_pair_and_ns": [
+            0,
+            1795954888830551070
+          ],
+          "end_pair_and_ns": [
+            14400000,
+            1795955188830638117
+          ],
+          "discontinuities_over_one_pair": [],
+          "first_direct_utc": "2026-11-29T12:21:28.830551+00:00",
+          "end_exclusive_utc": "2026-11-29T12:26:28.830638+00:00"
+        },
+        "source_directory_denied": true
+      },
+      "listener_receipt_sha256": "95c9b91c4b5869288798a3c6c058834be8b68decb088608703a62e4ee6134348",
+      "am": {
+        "protocol": "259a9cbde7ee32177e3aab68e140da349c95dc22f8f47f599e0281559c243f13",
+        "source": "part-01.flac",
+        "source_sha256": "84e4b1d7b2c186cbd762689a7874fdfae9fc48c3f7d11e747eca22924a328f7d",
+        "code_sha256": "6e945e6216cc225e8d2c4f8136df3b74cc7b09150073dc6da6ab6ec0a0dcc973",
+        "hz_relative_to_6100": 0.0,
+        "carrier_db_above_local_median": 38.51756286621094,
+        "tracks": {
+          "upper": {
+            "wav_sha256": "b65c9c8763a23e1a547ebc1caa45e8370ca667c65d83c53f1bbec3b57d99c5fb",
+            "scale": 69132.41946278469,
+            "samples": 3600000
+          },
+          "upper-common": {
+            "wav_sha256": "196cdb87f89797300330a9396029d45dad80101e4172899d2e2788f4a51d9bfe",
+            "scale": 89204.10734949872,
+            "samples": 3600000
+          },
+          "lower-common": {
+            "wav_sha256": "8bf131ec434b8913b48212c1c6b2794e719e026e724feb9e2c39a21c66c80a15",
+            "scale": 103566.457934463,
+            "samples": 3600000
+          }
+        }
+      },
+      "seconds": 271.328,
+      "services": [
+        {
+          "service_id": "A00002",
+          "short_id": 0,
+          "audio_ca": 0,
+          "language_code": 0,
+          "service": "data",
+          "service_descriptor": 0,
+          "data_ca": 0,
+          "count": 746
+        }
+      ],
+      "native_rows": 744,
+      "crc_valid_packets": 2551,
+      "crc_units": 494,
+      "complete_counters": 141,
+      "verified_complete_evs_words": 0,
+      "qualified_cells": [],
+      "native_origin": 2641025640,
+      "received_mode_seconds": 236.44,
+      "received_crc_word_seconds": 234.92,
+      "native_span_seconds": 294.0,
+      "speech_sha256": "9d710ae84ae125db4ee6ce029e13948f675564279446bf731304a2a2e16cb5cc",
+      "projection_sha256": "b2209867b2ec325419fdcc8f9cda718779b667ee8e179d1e9fa7ba1b9e662be9",
+      "lag_in_slots": 285,
+      "training": {
+        "possible_bins": 195,
+        "used_bins": 132,
+        "used_slots": 1300,
+        "coverage_pass": true,
+        "score": 0.1069089167549449,
+        "halves": [
+          0.19610853323672991,
+          0.02540501099137797
+        ],
+        "bins_per_half": [
+          66,
+          66
+        ]
+      },
+      "training_pass": false,
+      "windows": {
+        "76-114": {
+          "timing": {
+            "possible_bins": 190,
+            "used_bins": 140,
+            "used_slots": 1380,
+            "coverage_pass": true,
+            "score": -0.05813359440292368,
+            "halves": [
+              -0.030315454976605552,
+              -0.07259921304612513
+            ],
+            "bins_per_half": [
+              71,
+              69
+            ],
+            "pass_all": false,
+            "displacement_count": 113,
+            "displacement_q99": 0.07564955507384327,
+            "displacement_max": 0.07609981067110602
+          },
+          "am_health": {
+            "two_second_cells": 19,
+            "cells_r_at_least_050": 3,
+            "median_r": 0.2553672989536535,
+            "displaced_median_r": 0.00923734857950015,
+            "median_advantage": 0.30021581217170973,
+            "passed": false
+          },
+          "fully_covered": true,
+          "qualified": false
+        },
+        "138-201": {
+          "timing": {
+            "possible_bins": 315,
+            "used_bins": 283,
+            "used_slots": 2826,
+            "coverage_pass": true,
+            "score": -0.01330307002857748,
+            "halves": [
+              -0.02325730578257939,
+              -0.03355770110362159
+            ],
+            "bins_per_half": [
+              134,
+              149
+            ],
+            "pass_all": false,
+            "displacement_count": 226,
+            "displacement_q99": 0.12490549008777291,
+            "displacement_max": 0.13414929700591888
+          },
+          "am_health": {
+            "two_second_cells": 31,
+            "cells_r_at_least_050": 2,
+            "median_r": 0.1144634559760287,
+            "displaced_median_r": -0.007384831641096511,
+            "median_advantage": 0.10259348403137229,
+            "passed": false
+          },
+          "fully_covered": true,
+          "qualified": false
+        },
+        "225-287": {
+          "timing": {
+            "possible_bins": 310,
+            "used_bins": 192,
+            "used_slots": 1916,
+            "coverage_pass": false,
+            "score": 0.06750726894566889,
+            "halves": [
+              0.037039891909458444,
+              0.03916503268770089
+            ],
+            "bins_per_half": [
+              128,
+              64
+            ],
+            "pass_all": false,
+            "displacement_count": 153,
+            "displacement_q99": 0.10612397988665714,
+            "displacement_max": 0.12236454520649007
+          },
+          "am_health": {
+            "two_second_cells": 31,
+            "cells_r_at_least_050": 1,
+            "median_r": 0.12346048970064577,
+            "displaced_median_r": 0.0041552097947761425,
+            "median_advantage": 0.11142259165685092,
+            "passed": false
+          },
+          "fully_covered": true,
+          "qualified": false
+        }
+      },
+      "cells": {
+        "76": {
+          "start": 76,
+          "end": 95,
+          "received": 690,
+          "desired": 950,
+          "qualified_window": false,
+          "coverage_pass": false
+        },
+        "95": {
+          "start": 95,
+          "end": 114,
+          "received": 677,
+          "desired": 950,
+          "qualified_window": false,
+          "coverage_pass": false
+        },
+        "138": {
+          "start": 138,
+          "end": 157,
+          "received": 950,
+          "desired": 950,
+          "qualified_window": false,
+          "coverage_pass": true
+        },
+        "157": {
+          "start": 157,
+          "end": 176,
+          "received": 710,
+          "desired": 950,
+          "qualified_window": false,
+          "coverage_pass": false
+        },
+        "176": {
+          "start": 176,
+          "end": 195,
+          "received": 863,
+          "desired": 950,
+          "qualified_window": false,
+          "coverage_pass": true
+        },
+        "225": {
+          "start": 225,
+          "end": 244,
+          "received": 690,
+          "desired": 950,
+          "qualified_window": false,
+          "coverage_pass": false
+        },
+        "244": {
+          "start": 244,
+          "end": 263,
+          "received": 934,
+          "desired": 950,
+          "qualified_window": false,
+          "coverage_pass": true
+        },
+        "263": {
+          "start": 263,
+          "end": 282,
+          "received": 646,
+          "desired": 950,
+          "qualified_window": false,
+          "coverage_pass": false
+        }
+      },
+      "status": "tested_zero_qualified_cells"
+    },
+    "jl1edu": {
+      "input": {
+        "protocol": "259a9cbde7ee32177e3aab68e140da349c95dc22f8f47f599e0281559c243f13",
+        "source_branch": "871ff9c5b50f9545cc5924e533ca8d1601ec7478",
+        "source_part": {
+          "file": "part-01.flac",
+          "first_sample_pair": 0,
+          "sample_pairs": 14400000,
+          "bytes": 43790750,
+          "sha256": "7ae7e521e2e607e457497daf9042e72383333f92eb2dc29a2581ade8f72730d1"
+        },
+        "source_complete_pcm_sha256": "ed5e10437fe855899f97b98314cae70ecf422acbd4d92af77b3e2108da2be22e",
+        "source_manifests": {
+          "parts.json": "f2cd7dc9fbd6f71d8c440892bafe941bb9f67d59f4ddc80471a93698a5b71fd6",
+          "receipt.json": "1f95514f7fdfc03084a2e67a494245f4a4728721ad27881d7196ea8399230f2f",
+          "timing.csv.gz": "c5a4ead34537992a28b0c5e2ad740699ed579233b59445217bb8809ebd8dcc60"
+        },
+        "digital_subband_pcm_sha256": "8a7b8fc85dc653917119adead7bb8e108a83d97c2117503bc3b53e1057af4bf3",
+        "digital_wav_sha256": "7667c435439c1088f6d1ec3917e801d09e0e2ea8e63353dcabc4f6180d6ebede",
+        "extraction": {
+          "source": "/dev/shm/kcbs-reference-nov29/jl1edu/tmp9d2gqmg4/raw.wav",
+          "output": "/dev/shm/kcbs-reference-nov29/jl1edu/digital-6140.wav",
+          "offset_hz": 18000,
+          "offset_convention": "selected channel frequency minus source center frequency",
+          "channels": [
+            "I",
+            "Q"
+          ],
+          "source_format": "WAV",
+          "source_subtype": "PCM_16",
+          "source_sample_rate_hz": 48000,
+          "source_frames": 14400000,
+          "source_sample_range": [
+            0,
+            14400000
+          ],
+          "source_start_utc": null,
+          "output_sample_zero_source_frame": 0,
+          "output_start_utc": null,
+          "output_sample_rate_hz": 12000,
+          "output_frames": 3600000,
+          "output_format": "WAV",
+          "output_subtype": "FLOAT",
+          "source_frames_per_output_frame": {
+            "numerator": 4,
+            "denominator": 1
+          },
+          "source_duration_seconds": 300.0,
+          "output_duration_seconds": 300.0,
+          "fir_passband_hz": 5050,
+          "fir_stopband_hz": 5950,
+          "kaiser_design_attenuation_db": 85,
+          "fir_taps": 289,
+          "fir_design_rate_hz": 48000,
+          "compensated_delay_output_frames": 36,
+          "boundary": "Zero extension only at file ends. Output frame k is centered at source time k/12000 seconds."
+        },
+        "rejection_db_over_observed_am": 92.18713470321518,
+        "clock": {
+          "first_direct_pair_and_ns": [
+            960,
+            1795954888905611094
+          ],
+          "end_pair_and_ns": [
+            14400000,
+            1795955188885551414
+          ],
+          "discontinuities_over_one_pair": [],
+          "first_direct_utc": "2026-11-29T12:21:28.905611+00:00",
+          "end_exclusive_utc": "2026-11-29T12:26:28.885551+00:00"
+        },
+        "source_directory_denied": true
+      },
+      "listener_receipt_sha256": "963f54cc5155b8a05ab99edef4306edf4a9e7fe3b0631b0c5cad409c465021c6",
+      "am": {
+        "protocol": "259a9cbde7ee32177e3aab68e140da349c95dc22f8f47f599e0281559c243f13",
+        "source": "part-01.flac",
+        "source_sha256": "7ae7e521e2e607e457497daf9042e72383333f92eb2dc29a2581ade8f72730d1",
+        "code_sha256": "6e945e6216cc225e8d2c4f8136df3b74cc7b09150073dc6da6ab6ec0a0dcc973",
+        "hz_relative_to_6100": -1.0,
+        "carrier_db_above_local_median": 37.044708251953125,
+        "tracks": {
+          "upper": {
+            "wav_sha256": "e219f6f7bcd9f2ec08b0362c818d509fee64648cfa03e2e2e2de0ef34d28b405",
+            "scale": 88547.60713264294,
+            "samples": 3600000
+          },
+          "upper-common": {
+            "wav_sha256": "8bbf43bab5c69060c953040e702c7e1d1999cc6a47ce975d9b26e01269f20036",
+            "scale": 102831.01233721708,
+            "samples": 3600000
+          },
+          "lower-common": {
+            "wav_sha256": "629ee2fcb74dd18e6c9b5ed6252774776dd3e6844cabf613875f9430019c4463",
+            "scale": 106402.12726109389,
+            "samples": 3600000
+          }
+        }
+      },
+      "seconds": 13.234,
+      "services": [
+        {
+          "service_id": "A00002",
+          "short_id": 0,
+          "audio_ca": 0,
+          "language_code": 0,
+          "service": "data",
+          "service_descriptor": 0,
+          "data_ca": 0,
+          "count": 181
+        },
+        {
+          "service_id": "DE42A7",
+          "short_id": 1,
+          "audio_ca": 0,
+          "language_code": 0,
+          "service": "audio",
+          "service_descriptor": 10,
+          "data_ca": 0,
+          "count": 1
+        }
+      ],
+      "native_rows": 0,
+      "crc_valid_packets": 0,
+      "crc_units": 0,
+      "complete_counters": 0,
+      "verified_complete_evs_words": 0,
+      "qualified_cells": [],
+      "status": "no_received_speech_wave",
+      "nominal_am_health": [
+        {
+          "two_second_cells": 19,
+          "cells_r_at_least_050": 1,
+          "median_r": 0.19709602186500583,
+          "displaced_median_r": 0.01143594498139529,
+          "median_advantage": 0.19584609804004435,
+          "passed": false
+        },
+        {
+          "two_second_cells": 31,
+          "cells_r_at_least_050": 3,
+          "median_r": 0.045665424497038656,
+          "displaced_median_r": -0.005625308818567857,
+          "median_advantage": 0.055330474011175905,
+          "passed": false
+        },
+        {
+          "two_second_cells": 31,
+          "cells_r_at_least_050": 0,
+          "median_r": 0.06104000979349497,
+          "displaced_median_r": 0.004242940893135967,
+          "median_advantage": 0.07466397870167725,
+          "passed": false
+        }
+      ]
+    }
+  }
+}

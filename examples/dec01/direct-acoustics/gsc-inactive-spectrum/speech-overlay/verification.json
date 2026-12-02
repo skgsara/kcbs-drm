@@ -1,0 +1,68 @@
+{
+  "orthonormal_exact_bins_112_143": true,
+  "all_eight_causal_delays_agree": true,
+  "synthetic_sign_flip_sample_exact": true,
+  "synthetic_displacement_changes_wav": true,
+  "all_inactive_untouched": true,
+  "signed_rail_preserved": true,
+  "one_iq_replay": {
+    "iq_sha256": "0972ce82793b2559d6c21299f555b4db0776f7b8e349da3e6dabf1426537a7a0",
+    "consumed_pairs": 3600000,
+    "projection_sha256": "a137bf937225c6ccb82d09fa8f7afd2426a6f0cb779ac54a14726b861e30e22e",
+    "files": [
+      {
+        "file": "inactive-speech-001.wav",
+        "sha256": "9637b00fef83c155df2b7d03498ed5c2217370f03356c827e1f5091de515c1ba",
+        "baseline_sha256": "43adb26e8f772e5fa78a66c8d050a097be3bde2dce1298e2aebf9a0e8de04bf9",
+        "first_native_word": 2634849060,
+        "received_ranges": [
+          [
+            0,
+            14840
+          ]
+        ],
+        "clipped": 0,
+        "samples": 9497600
+      }
+    ],
+    "received_words": 14840,
+    "contributing_words": 3326,
+    "protocol_sha256": "cf7dfd2843e25e7ae59dc8660fd9c8535a33bc745e6c7973d8eb31fc771baaeb",
+    "fit_sha256": "8c8a3d4051e65ce166d8d0695f1122b8ff09fd94b3f8b5f4ca5558f1cd5afc75",
+    "confirmed_audio_words": 0,
+    "receiver_sha256": "6715b41a70853c6a9a31f986cd19606b5249b884feaf8c42dd09f25831d68ab7",
+    "all_ineligible_samples_exact": true,
+    "all_full_forecast_pcm_samples_exact": true,
+    "changed_samples": 1124856,
+    "excerpts": {
+      "57-76": {
+        "verified_baseline": {
+          "path": "examples/dec01/direct-acoustics/contextual-speech/waveform-objective/headroom/nov28-57-76.wav",
+          "sha256": "30df748fce48a20fe8305a4014ea7f81b01589d8600baf2a47398f17f40da802"
+        },
+        "overlay": {
+          "path": "examples/dec01/direct-acoustics/gsc-inactive-spectrum/speech-overlay/nov28-57-76-overlay.wav",
+          "sha256": "eb3a3a8632a424783b1f900811fa1e0f7277846c1e0abdb20fd6422e0155724e"
+        },
+        "signed_words": 130,
+        "peak_delta": 18,
+        "rms_delta": 0.5812163968781335
+      },
+      "95-114": {
+        "verified_baseline": {
+          "path": "examples/dec01/direct-acoustics/contextual-speech/waveform-objective/headroom/nov28-95-114.wav",
+          "sha256": "75761f759d6aff485d53b30ada4e406c691106c752595178c2e459544062b471"
+        },
+        "overlay": {
+          "path": "examples/dec01/direct-acoustics/gsc-inactive-spectrum/speech-overlay/nov28-95-114-overlay.wav",
+          "sha256": "22f174ba9c4eb34120a4a324a9395a0a43783243d0ab4d004ff8fcce3d61c147"
+        },
+        "signed_words": 109,
+        "peak_delta": 9,
+        "rms_delta": 0.38071738032851943
+      }
+    }
+  },
+  "protocol_sha256": "cf7dfd2843e25e7ae59dc8660fd9c8535a33bc745e6c7973d8eb31fc771baaeb",
+  "verification_sha256": "5658b9ae3072f363b145458946f3d2fef1ea4da211f8d607e5cebb718c17f043"
+}

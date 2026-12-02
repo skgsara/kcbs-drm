@@ -1,0 +1,315 @@
+{
+  "donors": [
+    {
+      "name": "librosa-brahms",
+      "frames": 2292,
+      "input_sha256": "8e93ff0182a93168b15346c497b164cb49d2a97bf1e987a1149ea579e914532e",
+      "stream_sha256": "2d07174e4e1d31c8c4b2db7a03207386ce11e37a72821caffc6b9770e0e95503",
+      "pcm_sha256": "b663f4d3ed4d2bcaf51b1ec6564eabb752a5f0f8e5df0ad88f861d82b9a6d214"
+    },
+    {
+      "name": "librosa-fishin",
+      "frames": 4500,
+      "input_sha256": "85901bde0bc5f2cad28acb83487ccf99bd6908d7359f1a449fd799d8bebb3319",
+      "stream_sha256": "2e939343505d5c68d39c0081b2985d9915c3dc70b0123c349f4c40cb5c2d8103",
+      "pcm_sha256": "8bb60ce156ffa4f5ca23fdde0a8252603cb80bad8bba2a568762dcfad09c249e"
+    },
+    {
+      "name": "librosa-vibeace",
+      "frames": 3073,
+      "input_sha256": "73d6443ef90a7c022f164e5aa90e56c2291585930b39b1656d0765abbc1f1779",
+      "stream_sha256": "4e067f24567a358e0192d0dfb06c08d76533776802443a04e1a3da580ffb5393",
+      "pcm_sha256": "edf96b72446a0eac97fda2e29adff21c8620a6dbb2e62f81d94b80c2dd07d31d"
+    }
+  ],
+  "coefficients_db": [
+    0.383600285157722,
+    -0.7380273425533421,
+    0.3550629928753027,
+    -0.7360589462037392
+  ],
+  "receivers": {
+    "3205": {
+      "capture_complete_projection_slots": 1320,
+      "capture_contiguous_runs": 1,
+      "excerpt_frames": 600,
+      "received_excerpt_frames": 600,
+      "missing_excerpt_frames": 0,
+      "excluded_context_frames": 0,
+      "scoreable_frames": 600,
+      "scoreable_seconds": 12.0,
+      "scored_native_coordinate_ranges_inclusive": [
+        [
+          2631293400,
+          2631293999
+        ]
+      ],
+      "scored_reference_slot_ranges_inclusive": [
+        [
+          260,
+          859
+        ]
+      ],
+      "scored_evidence": {
+        "text-supported": 150,
+        "inferred": 450
+      },
+      "arms": {
+        "uncorrected": {
+          "low_band_lsd_db": 11.535172462463379,
+          "active_frames": 600,
+          "mean_log_band_level_spearman": 0.5467572965480458,
+          "rendered_rms_spearman": -0.01087380798279995,
+          "centered_spectral_rmse_db": 9.585869278850652,
+          "clipped_fraction": 0.0,
+          "predicted_log_bands_sha256": "e97066523896121a6f5c82942ce996a68eeb146fa484fe7a88a03f81d1958f61",
+          "in_memory_waveform_sha256": "aa7e2f1f9214c966ef65cc90f87c466a6beb0785e90d9ec150528d7b8b70d1ae",
+          "equivalent_extra_erasure_percent": ">75"
+        },
+        "level": {
+          "low_band_lsd_db": 11.677908897399902,
+          "active_frames": 600,
+          "mean_log_band_level_spearman": 0.5467572965480458,
+          "rendered_rms_spearman": 0.4875759099330831,
+          "centered_spectral_rmse_db": 9.585869278850652,
+          "clipped_fraction": 0.0,
+          "predicted_log_bands_sha256": "e97066523896121a6f5c82942ce996a68eeb146fa484fe7a88a03f81d1958f61",
+          "in_memory_waveform_sha256": "935422de6769c265a356c8e1d953855d6d10c2573e117db78abce2bb3c4bd9bd",
+          "equivalent_extra_erasure_percent": ">75"
+        },
+        "shuffled_level": {
+          "low_band_lsd_db": 11.762218475341797,
+          "active_frames": 600,
+          "mean_log_band_level_spearman": 0.5467572965480458,
+          "rendered_rms_spearman": 0.031742532618146156,
+          "centered_spectral_rmse_db": 9.585869278850652,
+          "clipped_fraction": 0.0,
+          "predicted_log_bands_sha256": "e97066523896121a6f5c82942ce996a68eeb146fa484fe7a88a03f81d1958f61",
+          "in_memory_waveform_sha256": "7e749557d9d361b03141fa27d487aa20ff1d5622159b40d64dc71897681bc7bf",
+          "equivalent_extra_erasure_percent": ">75"
+        }
+      },
+      "tcx_gain_frames": 527,
+      "tcx_level_spearman": {
+        "level": 0.7042746143035853,
+        "shuffled_level": 0.006650348730857991
+      },
+      "projection_sha256": "14278c29def1ddaaf3a56a9e9b3ba6c6751873c444c4f3cc88aa11880ef3ff06",
+      "erasure_curve_lsd_db": {
+        "0": {
+          "draws": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "2": {
+          "draws": [
+            0.36589285731315613,
+            0.5414389967918396,
+            0.31687232851982117
+          ],
+          "mean": 0.40806806087493896
+        },
+        "5": {
+          "draws": [
+            0.786590576171875,
+            1.114780306816101,
+            0.8881399631500244
+          ],
+          "mean": 0.9298369487126669
+        },
+        "10": {
+          "draws": [
+            1.5809402465820312,
+            1.8038537502288818,
+            1.5394190549850464
+          ],
+          "mean": 1.641404350598653
+        },
+        "25": {
+          "draws": [
+            3.523040294647217,
+            3.745577335357666,
+            3.279275417327881
+          ],
+          "mean": 3.5159643491109214
+        },
+        "50": {
+          "draws": [
+            6.135528087615967,
+            6.324753761291504,
+            6.105459690093994
+          ],
+          "mean": 6.188580513000488
+        },
+        "75": {
+          "draws": [
+            11.923447608947754,
+            10.30240249633789,
+            9.238178253173828
+          ],
+          "mean": 10.488009452819824
+        }
+      },
+      "strictly_increasing_calibration": true
+    },
+    "6140": {
+      "capture_complete_projection_slots": 1340,
+      "capture_contiguous_runs": 1,
+      "excerpt_frames": 600,
+      "received_excerpt_frames": 600,
+      "missing_excerpt_frames": 0,
+      "excluded_context_frames": 0,
+      "scoreable_frames": 600,
+      "scoreable_seconds": 12.0,
+      "scored_native_coordinate_ranges_inclusive": [
+        [
+          2631293400,
+          2631293999
+        ]
+      ],
+      "scored_reference_slot_ranges_inclusive": [
+        [
+          260,
+          859
+        ]
+      ],
+      "scored_evidence": {
+        "text-supported": 150,
+        "inferred": 450
+      },
+      "arms": {
+        "uncorrected": {
+          "low_band_lsd_db": 11.535172462463379,
+          "active_frames": 600,
+          "mean_log_band_level_spearman": 0.5467572965480458,
+          "rendered_rms_spearman": -0.01087380798279995,
+          "centered_spectral_rmse_db": 9.585869278850652,
+          "clipped_fraction": 0.0,
+          "predicted_log_bands_sha256": "e97066523896121a6f5c82942ce996a68eeb146fa484fe7a88a03f81d1958f61",
+          "in_memory_waveform_sha256": "aa7e2f1f9214c966ef65cc90f87c466a6beb0785e90d9ec150528d7b8b70d1ae",
+          "equivalent_extra_erasure_percent": ">75"
+        },
+        "level": {
+          "low_band_lsd_db": 11.679612159729004,
+          "active_frames": 600,
+          "mean_log_band_level_spearman": 0.5467572965480458,
+          "rendered_rms_spearman": 0.4871799643887899,
+          "centered_spectral_rmse_db": 9.585869278850652,
+          "clipped_fraction": 0.0,
+          "predicted_log_bands_sha256": "e97066523896121a6f5c82942ce996a68eeb146fa484fe7a88a03f81d1958f61",
+          "in_memory_waveform_sha256": "c19b44b7f3723f199a7bcb9bc74c1bbfb6a70c30cd09bfae3cc9c73e19912fbe",
+          "equivalent_extra_erasure_percent": ">75"
+        },
+        "shuffled_level": {
+          "low_band_lsd_db": 11.774962425231934,
+          "active_frames": 600,
+          "mean_log_band_level_spearman": 0.5467572965480458,
+          "rendered_rms_spearman": 0.02979430498418051,
+          "centered_spectral_rmse_db": 9.585869278850652,
+          "clipped_fraction": 0.0,
+          "predicted_log_bands_sha256": "e97066523896121a6f5c82942ce996a68eeb146fa484fe7a88a03f81d1958f61",
+          "in_memory_waveform_sha256": "7f440fc33522a384691eb4da97d6b591bed68da2d83b5b24b6778aa945af6e98",
+          "equivalent_extra_erasure_percent": ">75"
+        }
+      },
+      "tcx_gain_frames": 527,
+      "tcx_level_spearman": {
+        "level": 0.7042746143035853,
+        "shuffled_level": 0.009330517678025167
+      },
+      "projection_sha256": "8b4cd5ad3caa7ca69fe1240158d1d437df0ab35d3fa78e7a1312deaede12346c",
+      "erasure_curve_lsd_db": {
+        "0": {
+          "draws": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "2": {
+          "draws": [
+            0.36589285731315613,
+            0.5414389967918396,
+            0.31687232851982117
+          ],
+          "mean": 0.40806806087493896
+        },
+        "5": {
+          "draws": [
+            0.786590576171875,
+            1.114780306816101,
+            0.8881399631500244
+          ],
+          "mean": 0.9298369487126669
+        },
+        "10": {
+          "draws": [
+            1.5809402465820312,
+            1.8038537502288818,
+            1.5394190549850464
+          ],
+          "mean": 1.641404350598653
+        },
+        "25": {
+          "draws": [
+            3.523040294647217,
+            3.745577335357666,
+            3.279275417327881
+          ],
+          "mean": 3.5159643491109214
+        },
+        "50": {
+          "draws": [
+            6.135528087615967,
+            6.324753761291504,
+            6.105459690093994
+          ],
+          "mean": 6.188580513000488
+        },
+        "75": {
+          "draws": [
+            11.923447608947754,
+            10.30240249633789,
+            9.238178253173828
+          ],
+          "mean": 10.488009452819824
+        }
+      },
+      "strictly_increasing_calibration": true
+    }
+  },
+  "historical_reference": {
+    "historical_stream_sha256": "2ae4c7d6f186558db6f96cfc9c4c613e4d9702175f3980c855784fb3b4b32738",
+    "compressed_sha256": "e707cb157345d5638920a1ca37c27f4b8b8c6b309864166f70914af15daffbc9",
+    "ledger_sha256": "fef5176e472eb830ed9c1686476a7ec5b0bc47d578ff83e33bfe35c574209e5a",
+    "published_16khz_pcm_sha256": "fd777a6aab598bbeedcb226078a551e46a2b065ecdb4f290a5a79455a9e96194",
+    "decoded_32khz_pcm_sha256": "61c07851e9a76149120aac40157f3bb5840321eae0af49c076c33021cdfb6ff8",
+    "evidence": {
+      "inferred": 795,
+      "erasure": 350,
+      "text-supported": 355
+    },
+    "fixed_reference_seconds": [
+      5.2,
+      17.2
+    ],
+    "fixed_reference_samples": [
+      166400,
+      550400
+    ],
+    "fixed_reference_coordinates_inclusive": [
+      2631293400,
+      2631293999
+    ],
+    "fixed_reference_evidence": {
+      "text-supported": 150,
+      "inferred": 450
+    }
+  },
+  "code_sha256": "7273855e504308f5bc0b7b30d467333d79cbdb94f9667dea141f36fa7e6f8aa7",
+  "protocol_sha256": "0887a7111c917b053e0acb2854443a14b044c5e53acd824d6e3a992117c6a239"
+}

@@ -1,0 +1,340 @@
+{
+  "protocol": "11dbac5a1bf5dca5b6564dc5439baab23c274de2370b3946d9b913f5359a6bfc",
+  "queries": "9398dbc44a42a169d3dd4385e5430041e12f29c392de5bf441f426b6651d70a1",
+  "scorer": "15961360d0a039d170d47110c55003c81664b508bdd6303140f209e42aa2b96b",
+  "archive": "63c54d7e2e84ab268118e0447751ac6215fa36a85cdd6377d3f2c53e017598b7",
+  "reference_pcm": {
+    "kst": "eb9c597618e68bdc5845fbf7f0d28e665c65c8ff7bc6f5e0537f27b85ee760c5",
+    "utc": "53f3a2b88015c0747f1e05a9851b5280879473d44b568e42fdede0dc42d495dc"
+  },
+  "am_sha256": "c9215072c875deea703b21b0ea4a9072ccbb3ec09ab720e87a7fda404207049a",
+  "positive": {
+    "57-76": {
+      "matched": {
+        "words": 130,
+        "group_sizes": [
+          87,
+          43
+        ],
+        "selected": 0.11126404824842943,
+        "other": 0.05924906345010471,
+        "contrast": 0.05201498479832472,
+        "rotations": 3741,
+        "at_least_observed": 1,
+        "rotation_tail": 0.0002673082063619353
+      },
+      "five_later": {
+        "words": 130,
+        "group_sizes": [
+          87,
+          43
+        ],
+        "selected": 0.06060291602801932,
+        "other": 0.06262647226479871,
+        "contrast": -0.0020235562367793836,
+        "rotations": 3741,
+        "at_least_observed": 2168,
+        "rotation_tail": 0.5795241913926757
+      },
+      "passes": true
+    },
+    "95-114": {
+      "matched": {
+        "words": 109,
+        "group_sizes": [
+          65,
+          44
+        ],
+        "selected": 0.11452489036341038,
+        "other": 0.05903167397577264,
+        "contrast": 0.05549321638763772,
+        "rotations": 2860,
+        "at_least_observed": 1,
+        "rotation_tail": 0.00034965034965034965
+      },
+      "five_later": {
+        "words": 109,
+        "group_sizes": [
+          65,
+          44
+        ],
+        "selected": 0.0630352143906297,
+        "other": 0.06246431904062468,
+        "contrast": 0.0005708953500050087,
+        "rotations": 2860,
+        "at_least_observed": 1432,
+        "rotation_tail": 0.5006993006993007
+      },
+      "passes": true
+    }
+  },
+  "clock_seconds": 84.75,
+  "nov15": {
+    "first_half": {
+      "range_s": [
+        0,
+        98.4
+      ],
+      "matched": {
+        "words": 389,
+        "group_sizes": [
+          264,
+          125
+        ],
+        "selected": 0.06989897680913001,
+        "other": 0.062006734879391324,
+        "contrast": 0.00789224192973869,
+        "rotations": 33000,
+        "at_least_observed": 841,
+        "rotation_tail": 0.025484848484848485
+      },
+      "displaced": {
+        "-15": {
+          "words": 389,
+          "group_sizes": [
+            264,
+            125
+          ],
+          "selected": 0.06236825036431148,
+          "other": 0.0625087833090459,
+          "contrast": -0.00014053294473442707,
+          "rotations": 33000,
+          "at_least_observed": 23105,
+          "rotation_tail": 0.7001515151515152
+        },
+        "-5": {
+          "words": 389,
+          "group_sizes": [
+            264,
+            125
+          ],
+          "selected": 0.06918193694595924,
+          "other": 0.06205453753693605,
+          "contrast": 0.007127399409023204,
+          "rotations": 33000,
+          "at_least_observed": 3264,
+          "rotation_tail": 0.0989090909090909
+        },
+        "5": {
+          "words": 389,
+          "group_sizes": [
+            264,
+            125
+          ],
+          "selected": 0.06054811119847875,
+          "other": 0.06263012592010142,
+          "contrast": -0.002082014721622661,
+          "rotations": 33000,
+          "at_least_observed": 22655,
+          "rotation_tail": 0.6865151515151515
+        },
+        "15": {
+          "words": 389,
+          "group_sizes": [
+            264,
+            125
+          ],
+          "selected": 0.06508049214033237,
+          "other": 0.062327967190644505,
+          "contrast": 0.0027525249496878797,
+          "rotations": 33000,
+          "at_least_observed": 4348,
+          "rotation_tail": 0.13175757575757577
+        }
+      },
+      "utc_at_same_offset": {
+        "words": 389,
+        "group_sizes": [
+          264,
+          125
+        ],
+        "selected": 0.06808166592361711,
+        "other": 0.062127888938425524,
+        "contrast": 0.005953776985191589,
+        "rotations": 33000,
+        "at_least_observed": 2389,
+        "rotation_tail": 0.0723939393939394
+      },
+      "minimum_contrast_advantage": 0.0007648425207154863,
+      "passes": false
+    },
+    "second_half": {
+      "range_s": [
+        98.4,
+        196.8
+      ],
+      "matched": {
+        "words": 932,
+        "group_sizes": [
+          601,
+          331
+        ],
+        "selected": 0.06476646102234003,
+        "other": 0.06234890259851066,
+        "contrast": 0.002417558423829356,
+        "rotations": 198931,
+        "at_least_observed": 44397,
+        "rotation_tail": 0.22317788579959885
+      },
+      "displaced": {
+        "-15": {
+          "words": 932,
+          "group_sizes": [
+            601,
+            331
+          ],
+          "selected": 0.06288597943862369,
+          "other": 0.06247426803742508,
+          "contrast": 0.0004117114011986045,
+          "rotations": 198931,
+          "at_least_observed": 89695,
+          "rotation_tail": 0.45088498021927204
+        },
+        "-5": {
+          "words": 932,
+          "group_sizes": [
+            601,
+            331
+          ],
+          "selected": 0.062316218708608845,
+          "other": 0.06251225208609275,
+          "contrast": -0.00019603337748390093,
+          "rotations": 198931,
+          "at_least_observed": 139617,
+          "rotation_tail": 0.7018363151042322
+        },
+        "5": {
+          "words": 932,
+          "group_sizes": [
+            601,
+            331
+          ],
+          "selected": 0.0650922440743592,
+          "other": 0.06232718372837605,
+          "contrast": 0.002765060345983154,
+          "rotations": 198931,
+          "at_least_observed": 50296,
+          "rotation_tail": 0.252831383746123
+        },
+        "15": {
+          "words": 932,
+          "group_sizes": [
+            601,
+            331
+          ],
+          "selected": 0.06256462900082324,
+          "other": 0.06249569139994512,
+          "contrast": 6.893760087811939e-05,
+          "rotations": 198931,
+          "at_least_observed": 115744,
+          "rotation_tail": 0.5818298807124078
+        }
+      },
+      "utc_at_same_offset": {
+        "words": 932,
+        "group_sizes": [
+          601,
+          331
+        ],
+        "selected": 0.06224472539482688,
+        "other": 0.06251701830701155,
+        "contrast": -0.0002722929121846586,
+        "rotations": 198931,
+        "at_least_observed": 119785,
+        "rotation_tail": 0.6021434567764702
+      },
+      "minimum_contrast_advantage": -0.00034750192215379826,
+      "passes": false
+    },
+    "whole": {
+      "range_s": [
+        0,
+        196.8
+      ],
+      "matched": {
+        "words": 1321,
+        "group_sizes": [
+          865,
+          456
+        ],
+        "selected": 0.06627785287779901,
+        "other": 0.06224814314148007,
+        "contrast": 0.004029709736318933,
+        "rotations": 394440,
+        "at_least_observed": 14127,
+        "rotation_tail": 0.035815333130514146
+      },
+      "displaced": {
+        "-15": {
+          "words": 1321,
+          "group_sizes": [
+            865,
+            456
+          ],
+          "selected": 0.06273352174755067,
+          "other": 0.06248443188349662,
+          "contrast": 0.000249089864054056,
+          "rotations": 394440,
+          "at_least_observed": 146518,
+          "rotation_tail": 0.3714582699523375
+        },
+        "-5": {
+          "words": 1321,
+          "group_sizes": [
+            865,
+            456
+          ],
+          "selected": 0.06433799342044026,
+          "other": 0.06237746710530398,
+          "contrast": 0.0019605263151362836,
+          "rotations": 394440,
+          "at_least_observed": 107167,
+          "rotation_tail": 0.2716940472568705
+        },
+        "5": {
+          "words": 1321,
+          "group_sizes": [
+            865,
+            456
+          ],
+          "selected": 0.06375411561961469,
+          "other": 0.06241639229202569,
+          "contrast": 0.0013377233275890124,
+          "rotations": 394440,
+          "at_least_observed": 144537,
+          "rotation_tail": 0.36643595984180105
+        },
+        "15": {
+          "words": 1321,
+          "group_sizes": [
+            865,
+            456
+          ],
+          "selected": 0.06330548498967188,
+          "other": 0.06244630100068854,
+          "contrast": 0.0008591839889833404,
+          "rotations": 394440,
+          "at_least_observed": 137419,
+          "rotation_tail": 0.34839012270560793
+        }
+      },
+      "utc_at_same_offset": {
+        "words": 1321,
+        "group_sizes": [
+          865,
+          456
+        ],
+        "selected": 0.06396355193964096,
+        "other": 0.0624024298706906,
+        "contrast": 0.0015611220689503605,
+        "rotations": 394440,
+        "at_least_observed": 83506,
+        "rotation_tail": 0.21170773755197242
+      },
+      "minimum_contrast_advantage": 0.0020691834211826496,
+      "passes": false
+    }
+  },
+  "positive_control_passes": true,
+  "both_original_halves_pass": false
+}

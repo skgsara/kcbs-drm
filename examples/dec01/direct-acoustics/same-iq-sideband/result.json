@@ -1,0 +1,2695 @@
+{
+  "protocol_sha256": "a060715a069d1101c62897212fb6edf14289fafb4e3f8fed5afe35f63e8ba792",
+  "scorer_sha256": "a87c00a02d6785a6a0278953afbcaf7e09698fdac29bfd4eca2570680e34bd66",
+  "synthetic": {
+    "am": {
+      "peak_hz": 4995.0,
+      "line_to_local_median_db": 50.86674885751777,
+      "bands": {
+        "150-750": {
+          "bins": 150,
+          "lowest_hz": 152.01378809869377,
+          "highest_hz": 748.0678519593614,
+          "paired_msc": 0.4774413675274113,
+          "shifted_msc": 0.009537973075810852,
+          "paired_minus_shifted": 0.46790339445160045,
+          "inphase_coherency": 0.6830456125770173,
+          "upper_to_lower_db": -0.038032525850870996,
+          "upper_power_dbc": -16.82450754150461,
+          "lower_power_dbc": -16.786475015653735,
+          "inphase_to_quadrature_db": 7.207490433733964,
+          "passes": true
+        },
+        "750-1500": {
+          "bins": 187,
+          "lowest_hz": 752.0682148040638,
+          "highest_hz": 1496.1357039187228,
+          "paired_msc": 0.49266827456945,
+          "shifted_msc": 0.011832023125991267,
+          "paired_minus_shifted": 0.48083625144345876,
+          "inphase_coherency": 0.6999555006768733,
+          "upper_to_lower_db": -0.02643983694723741,
+          "upper_power_dbc": -15.59499429808951,
+          "lower_power_dbc": -15.568554461142272,
+          "inphase_to_quadrature_db": 7.5119036420065814,
+          "passes": true
+        },
+        "1500-2800": {
+          "bins": 325,
+          "lowest_hz": 1500.1360667634253,
+          "highest_hz": 2796.2536284470248,
+          "paired_msc": 0.4466287279350374,
+          "shifted_msc": 0.01167988444153198,
+          "paired_minus_shifted": 0.4349488434935054,
+          "inphase_coherency": 0.6617012578289112,
+          "upper_to_lower_db": -0.021668905581812087,
+          "upper_power_dbc": -13.88244695831576,
+          "lower_power_dbc": -13.860778052733949,
+          "inphase_to_quadrature_db": 6.722562266174283,
+          "passes": true
+        },
+        "2800-4000": {
+          "bins": 300,
+          "lowest_hz": 2800.2539912917273,
+          "highest_hz": 3996.362481857765,
+          "paired_msc": 0.014978163395077803,
+          "shifted_msc": 0.013068890104419105,
+          "paired_minus_shifted": 0.001909273290658698,
+          "inphase_coherency": 0.03240106424791888,
+          "upper_to_lower_db": -0.024994396595399457,
+          "upper_power_dbc": -18.444732474363363,
+          "lower_power_dbc": -18.41973807776796,
+          "inphase_to_quadrature_db": 0.6036396589131596,
+          "passes": false
+        }
+      }
+    },
+    "weak_am": {
+      "peak_hz": 4995.0,
+      "line_to_local_median_db": 44.84320979399228,
+      "bands": {
+        "150-750": {
+          "bins": 150,
+          "lowest_hz": 152.01378809869377,
+          "highest_hz": 748.0678519593614,
+          "paired_msc": 0.12824438959951426,
+          "shifted_msc": 0.010841218220480689,
+          "paired_minus_shifted": 0.11740317137903357,
+          "inphase_coherency": 0.3422225165449339,
+          "upper_to_lower_db": -0.03645931884900194,
+          "upper_power_dbc": -13.924585092819894,
+          "lower_power_dbc": -13.888125773970891,
+          "inphase_to_quadrature_db": 3.1169462535405223,
+          "passes": false
+        },
+        "750-1500": {
+          "bins": 187,
+          "lowest_hz": 752.0682148040638,
+          "highest_hz": 1496.1357039187228,
+          "paired_msc": 0.14002471517808618,
+          "shifted_msc": 0.010359167312758667,
+          "paired_minus_shifted": 0.12966554786532752,
+          "inphase_coherency": 0.36399773303337674,
+          "upper_to_lower_db": -0.05565197044653543,
+          "upper_power_dbc": -12.820830468985637,
+          "lower_power_dbc": -12.765178498539102,
+          "inphase_to_quadrature_db": 3.33005359597154,
+          "passes": false
+        },
+        "1500-2800": {
+          "bins": 325,
+          "lowest_hz": 1500.1360667634253,
+          "highest_hz": 2796.2536284470248,
+          "paired_msc": 0.11305181479938577,
+          "shifted_msc": 0.012570283450312808,
+          "paired_minus_shifted": 0.10048153134907296,
+          "inphase_coherency": 0.3265371734029993,
+          "upper_to_lower_db": -0.038208357647737154,
+          "upper_power_dbc": -10.770107965945762,
+          "lower_power_dbc": -10.731899608298024,
+          "inphase_to_quadrature_db": 2.840934611364949,
+          "passes": false
+        },
+        "2800-4000": {
+          "bins": 300,
+          "lowest_hz": 2800.2539912917273,
+          "highest_hz": 3996.362481857765,
+          "paired_msc": 0.01151433054402929,
+          "shifted_msc": 0.012216549917000556,
+          "paired_minus_shifted": -0.0007022193729712654,
+          "inphase_coherency": 0.0033254875092443652,
+          "upper_to_lower_db": -0.006538611816454256,
+          "upper_power_dbc": -12.689442103434658,
+          "lower_power_dbc": -12.682903491618202,
+          "inphase_to_quadrature_db": 0.07001830102993799,
+          "passes": false
+        }
+      }
+    },
+    "cw": {
+      "peak_hz": 4995.0,
+      "line_to_local_median_db": 50.86821053758655,
+      "bands": {
+        "150-750": {
+          "bins": 150,
+          "lowest_hz": 152.01378809869377,
+          "highest_hz": 748.0678519593614,
+          "paired_msc": 0.010399455815489058,
+          "shifted_msc": 0.01469994458895717,
+          "paired_minus_shifted": -0.004300488773468112,
+          "inphase_coherency": -0.005635689077872958,
+          "upper_to_lower_db": 0.008068475504843206,
+          "upper_power_dbc": -21.7650738439705,
+          "lower_power_dbc": -21.773142319475344,
+          "inphase_to_quadrature_db": -0.012071060215978702,
+          "passes": false
+        },
+        "750-1500": {
+          "bins": 187,
+          "lowest_hz": 752.0682148040638,
+          "highest_hz": 1496.1357039187228,
+          "paired_msc": 0.01287943188675443,
+          "shifted_msc": 0.010823620433094865,
+          "paired_minus_shifted": 0.002055811453659566,
+          "inphase_coherency": -0.007715575409196,
+          "upper_to_lower_db": -0.08868935788683412,
+          "upper_power_dbc": -20.88879461052421,
+          "lower_power_dbc": -20.800105252637376,
+          "inphase_to_quadrature_db": -0.0997791745773638,
+          "passes": false
+        },
+        "1500-2800": {
+          "bins": 325,
+          "lowest_hz": 1500.1360667634253,
+          "highest_hz": 2796.2536284470248,
+          "paired_msc": 0.01317233566225882,
+          "shifted_msc": 0.012743272218163295,
+          "paired_minus_shifted": 0.0004290634440955246,
+          "inphase_coherency": 0.0033658107022934273,
+          "upper_to_lower_db": -0.0497272110669579,
+          "upper_power_dbc": -18.436372923504948,
+          "lower_power_dbc": -18.386645712437993,
+          "inphase_to_quadrature_db": 0.024359260786077842,
+          "passes": false
+        },
+        "2800-4000": {
+          "bins": 300,
+          "lowest_hz": 2800.2539912917273,
+          "highest_hz": 3996.362481857765,
+          "paired_msc": 0.011174251800279133,
+          "shifted_msc": 0.012164219780284015,
+          "paired_minus_shifted": -0.0009899679800048824,
+          "inphase_coherency": -0.01685185346152225,
+          "upper_to_lower_db": 0.013775682450518823,
+          "upper_power_dbc": -18.79937938784839,
+          "lower_power_dbc": -18.81315507029891,
+          "inphase_to_quadrature_db": -0.12425191330936454,
+          "passes": false
+        }
+      }
+    },
+    "pm": {
+      "peak_hz": 4995.0,
+      "line_to_local_median_db": 49.837723482751095,
+      "bands": {
+        "150-750": {
+          "bins": 150,
+          "lowest_hz": 152.01378809869377,
+          "highest_hz": 748.0678519593614,
+          "paired_msc": 0.3747474886675848,
+          "shifted_msc": 0.013133078471012156,
+          "paired_minus_shifted": 0.36161441019657264,
+          "inphase_coherency": -0.6094305648253,
+          "upper_to_lower_db": -0.04113482514066856,
+          "upper_power_dbc": -16.41516417085624,
+          "lower_power_dbc": -16.374029345715574,
+          "inphase_to_quadrature_db": -6.0593447315445745,
+          "passes": false
+        },
+        "750-1500": {
+          "bins": 187,
+          "lowest_hz": 752.0682148040638,
+          "highest_hz": 1496.1357039187228,
+          "paired_msc": 0.3945890681539636,
+          "shifted_msc": 0.011365830667177588,
+          "paired_minus_shifted": 0.383223237486786,
+          "inphase_coherency": -0.6216505921355879,
+          "upper_to_lower_db": -0.022726626789483013,
+          "upper_power_dbc": -15.354753863305827,
+          "lower_power_dbc": -15.332027236516343,
+          "inphase_to_quadrature_db": -6.422645048835195,
+          "passes": false
+        },
+        "1500-2800": {
+          "bins": 325,
+          "lowest_hz": 1500.1360667634253,
+          "highest_hz": 2796.2536284470248,
+          "paired_msc": 0.3566428090041922,
+          "shifted_msc": 0.012559040315687841,
+          "paired_minus_shifted": 0.3440837686885044,
+          "inphase_coherency": -0.5936491073879989,
+          "upper_to_lower_db": -0.05238216724624142,
+          "upper_power_dbc": -13.557965419262054,
+          "lower_power_dbc": -13.505583252015814,
+          "inphase_to_quadrature_db": -5.802807940667673,
+          "passes": false
+        },
+        "2800-4000": {
+          "bins": 300,
+          "lowest_hz": 2800.2539912917273,
+          "highest_hz": 3996.362481857765,
+          "paired_msc": 0.014688627620114357,
+          "shifted_msc": 0.011278303978117677,
+          "paired_minus_shifted": 0.0034103236419966796,
+          "inphase_coherency": -0.018181347421781957,
+          "upper_to_lower_db": 0.04195828378378937,
+          "upper_power_dbc": -17.731056831770797,
+          "lower_power_dbc": -17.773015115554585,
+          "inphase_to_quadrature_db": -0.3790001462599118,
+          "passes": false
+        }
+      }
+    }
+  },
+  "sources": {
+    "6140": {
+      "file": "6140you.wav",
+      "sha256": "b89fe1a2e518064c59fbd8fa4c97a8f297337ab8ac49044879d7d6d3c7c6718b",
+      "fs": 22050,
+      "n": 6979584,
+      "windows": [
+        {
+          "start_seconds": 16,
+          "centers": {
+            "4995": {
+              "peak_hz": 4995.0,
+              "line_to_local_median_db": 29.526160308654752,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.01378809869377,
+                  "highest_hz": 748.0678519593614,
+                  "paired_msc": 0.011436695692388586,
+                  "shifted_msc": 0.011700387961439025,
+                  "paired_minus_shifted": -0.0002636922690504393,
+                  "inphase_coherency": -0.015778166574173882,
+                  "upper_to_lower_db": -66.23323077047331,
+                  "upper_power_dbc": -40.10537757955287,
+                  "lower_power_dbc": 26.12785319092044,
+                  "inphase_to_quadrature_db": -5.41094579215161e-05,
+                  "passes": false
+                },
+                "750-1500": {
+                  "bins": 187,
+                  "lowest_hz": 752.0682148040638,
+                  "highest_hz": 1496.1357039187228,
+                  "paired_msc": 0.010432506910357459,
+                  "shifted_msc": 0.012005875993622446,
+                  "paired_minus_shifted": -0.0015733690832649867,
+                  "inphase_coherency": 0.009865570834021281,
+                  "upper_to_lower_db": -75.9117348141338,
+                  "upper_power_dbc": -49.611324424715036,
+                  "lower_power_dbc": 26.300410389418754,
+                  "inphase_to_quadrature_db": 1.1761130605839272e-05,
+                  "passes": false
+                },
+                "1500-2800": {
+                  "bins": 325,
+                  "lowest_hz": 1500.1360667634253,
+                  "highest_hz": 2796.2536284470248,
+                  "paired_msc": 0.01066486444706514,
+                  "shifted_msc": 0.012419386149544284,
+                  "paired_minus_shifted": -0.0017545217024791445,
+                  "inphase_coherency": -0.014054898875010777,
+                  "upper_to_lower_db": -78.05439859990432,
+                  "upper_power_dbc": -47.38446955076868,
+                  "lower_power_dbc": 30.669929049135636,
+                  "inphase_to_quadrature_db": -2.4479313160853302e-05,
+                  "passes": false
+                },
+                "2800-4000": {
+                  "bins": 300,
+                  "lowest_hz": 2800.2539912917273,
+                  "highest_hz": 3996.362481857765,
+                  "paired_msc": 0.015246714906232205,
+                  "shifted_msc": 0.011736541174362337,
+                  "paired_minus_shifted": 0.0035101737318698686,
+                  "inphase_coherency": -0.013959063223571388,
+                  "upper_to_lower_db": -76.72502041442334,
+                  "upper_power_dbc": -47.562634244297385,
+                  "lower_power_dbc": 29.162386170125963,
+                  "inphase_to_quadrature_db": -1.7563733000600685e-05,
+                  "passes": false
+                }
+              }
+            },
+            "-4995": {
+              "peak_hz": -4999.0,
+              "line_to_local_median_db": 4.867281119442641,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.01378809869377,
+                  "highest_hz": 748.0678519593614,
+                  "paired_msc": 0.011510229694443928,
+                  "shifted_msc": 0.014527597762277338,
+                  "paired_minus_shifted": -0.00301736806783341,
+                  "inphase_coherency": -0.0186893985525867,
+                  "upper_to_lower_db": 38.649439750798585,
+                  "upper_power_dbc": 43.23054661776362,
+                  "lower_power_dbc": 4.581106866965044,
+                  "inphase_to_quadrature_db": -0.002753249558253644,
+                  "passes": false
+                },
+                "750-1500": {
+                  "bins": 187,
+                  "lowest_hz": 752.0682148040638,
+                  "highest_hz": 1496.1357039187228,
+                  "paired_msc": 0.01096601007332022,
+                  "shifted_msc": 0.01202471442090301,
+                  "paired_minus_shifted": -0.0010587043475827895,
+                  "inphase_coherency": -0.0030943502891403575,
+                  "upper_to_lower_db": 45.75588462657776,
+                  "upper_power_dbc": 45.45860264322732,
+                  "lower_power_dbc": -0.29728198335043743,
+                  "inphase_to_quadrature_db": 0.00010745228329295836,
+                  "passes": false
+                },
+                "1500-2800": {
+                  "bins": 325,
+                  "lowest_hz": 1500.1360667634253,
+                  "highest_hz": 2796.2536284470248,
+                  "paired_msc": 0.010840843517221746,
+                  "shifted_msc": 0.012532280524426495,
+                  "paired_minus_shifted": -0.0016914370072047494,
+                  "inphase_coherency": -0.0018019647561554838,
+                  "upper_to_lower_db": 49.66073766132918,
+                  "upper_power_dbc": 48.020594952153544,
+                  "lower_power_dbc": -1.6401427091756338,
+                  "inphase_to_quadrature_db": 2.353994020980727e-05,
+                  "passes": false
+                },
+                "2800-4000": {
+                  "bins": 300,
+                  "lowest_hz": 2800.2539912917273,
+                  "highest_hz": 3996.362481857765,
+                  "paired_msc": 0.009425345367965904,
+                  "shifted_msc": 0.015465840046034598,
+                  "paired_minus_shifted": -0.006040494678068694,
+                  "inphase_coherency": 0.01472238553919043,
+                  "upper_to_lower_db": 54.11407973478611,
+                  "upper_power_dbc": 49.17745405150012,
+                  "lower_power_dbc": -4.9366256832859845,
+                  "inphase_to_quadrature_db": 0.00010155900547497752,
+                  "passes": false
+                }
+              }
+            },
+            "3995": {
+              "peak_hz": 4005.5,
+              "line_to_local_median_db": 3.4597606390275453,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.01378809869377,
+                  "highest_hz": 748.0678519593614,
+                  "paired_msc": 0.014030733189123592,
+                  "shifted_msc": 0.01375966995148661,
+                  "paired_minus_shifted": 0.0002710632376369815,
+                  "inphase_coherency": -0.011699888389888786,
+                  "upper_to_lower_db": 0.51946883064041,
+                  "upper_power_dbc": 15.28041739510968,
+                  "lower_power_dbc": 14.760948564469272,
+                  "inphase_to_quadrature_db": -0.06178861006375754,
+                  "passes": false
+                },
+                "750-1500": {
+                  "bins": 187,
+                  "lowest_hz": 752.0682148040638,
+                  "highest_hz": 1496.1357039187228,
+                  "paired_msc": 0.013106297772703961,
+                  "shifted_msc": 0.011742002895909397,
+                  "paired_minus_shifted": 0.0013642948767945643,
+                  "inphase_coherency": 0.029324827105794905,
+                  "upper_to_lower_db": -11.167865640752897,
+                  "upper_power_dbc": 6.1464328867404046,
+                  "lower_power_dbc": 17.3142985274933,
+                  "inphase_to_quadrature_db": 0.014122530361561848,
+                  "passes": false
+                },
+                "1500-2800": {
+                  "bins": 325,
+                  "lowest_hz": 1500.1360667634253,
+                  "highest_hz": 2796.2536284470248,
+                  "paired_msc": 0.010594820347287625,
+                  "shifted_msc": 0.011842291144351935,
+                  "paired_minus_shifted": -0.0012474707970643092,
+                  "inphase_coherency": 0.00786700435187138,
+                  "upper_to_lower_db": -53.6270869013331,
+                  "upper_power_dbc": -34.68604971276647,
+                  "lower_power_dbc": 18.941037188566632,
+                  "inphase_to_quadrature_db": 0.00025429495932873474,
+                  "passes": false
+                },
+                "2800-4000": {
+                  "bins": 300,
+                  "lowest_hz": 2800.2539912917273,
+                  "highest_hz": 3996.362481857765,
+                  "paired_msc": 0.011424727477635024,
+                  "shifted_msc": 0.012049067571994566,
+                  "paired_minus_shifted": -0.000624340094359542,
+                  "inphase_coherency": 0.0009584683362195796,
+                  "upper_to_lower_db": -74.67367298245277,
+                  "upper_power_dbc": -54.70160493642374,
+                  "lower_power_dbc": 19.972068046029033,
+                  "inphase_to_quadrature_db": 4.221135770381646e-06,
+                  "passes": false
+                }
+              }
+            },
+            "5495": {
+              "peak_hz": 5503.0,
+              "line_to_local_median_db": 2.0861797471320784,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.01378809869377,
+                  "highest_hz": 748.0678519593614,
+                  "paired_msc": 0.06232191778732192,
+                  "shifted_msc": 0.02452454608881717,
+                  "paired_minus_shifted": 0.03779737169850475,
+                  "inphase_coherency": 0.24380296115831646,
+                  "upper_to_lower_db": -51.305813576662445,
+                  "upper_power_dbc": 30.93720200954161,
+                  "lower_power_dbc": 82.24301558620405,
+                  "inphase_to_quadrature_db": 0.0006967314132695412,
+                  "passes": false
+                },
+                "750-1500": {
+                  "bins": 187,
+                  "lowest_hz": 752.0682148040638,
+                  "highest_hz": 1496.1357039187228,
+                  "paired_msc": 0.011281210412851234,
+                  "shifted_msc": 0.015611088268764478,
+                  "paired_minus_shifted": -0.004329877855913244,
+                  "inphase_coherency": 0.001881302351306083,
+                  "upper_to_lower_db": -64.48507111799928,
+                  "upper_power_dbc": 27.669122668329017,
+                  "lower_power_dbc": 92.1541937863283,
+                  "inphase_to_quadrature_db": -3.295598573793198e-05,
+                  "passes": false
+                },
+                "1500-2800": {
+                  "bins": 325,
+                  "lowest_hz": 1500.1360667634253,
+                  "highest_hz": 2796.2536284470248,
+                  "paired_msc": 0.011457545818647618,
+                  "shifted_msc": 0.014324545679392342,
+                  "paired_minus_shifted": -0.002866999860744724,
+                  "inphase_coherency": -0.0030018377851132225,
+                  "upper_to_lower_db": -67.63078230250197,
+                  "upper_power_dbc": 27.25681332123773,
+                  "lower_power_dbc": 94.8875956237397,
+                  "inphase_to_quadrature_db": -1.0902666988039535e-05,
+                  "passes": false
+                },
+                "2800-4000": {
+                  "bins": 300,
+                  "lowest_hz": 2800.2539912917273,
+                  "highest_hz": 3996.362481857765,
+                  "paired_msc": 0.010334748977704889,
+                  "shifted_msc": 0.009854864002371004,
+                  "paired_minus_shifted": 0.0004798849753338847,
+                  "inphase_coherency": 0.009580775182648455,
+                  "upper_to_lower_db": -69.42430533439799,
+                  "upper_power_dbc": 25.32348280462063,
+                  "lower_power_dbc": 94.74778813901861,
+                  "inphase_to_quadrature_db": 3.032456055705107e-05,
+                  "passes": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "start_seconds": 56,
+          "centers": {
+            "4995": {
+              "peak_hz": 4995.0,
+              "line_to_local_median_db": 31.19534410567139,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.01378809869377,
+                  "highest_hz": 748.0678519593614,
+                  "paired_msc": 0.011917701077580337,
+                  "shifted_msc": 0.013458213326332282,
+                  "paired_minus_shifted": -0.0015405122487519452,
+                  "inphase_coherency": 0.013986010213201701,
+                  "upper_to_lower_db": -66.71755701724985,
+                  "upper_power_dbc": -40.48646853366979,
+                  "lower_power_dbc": 26.23108848358004,
+                  "inphase_to_quadrature_db": 0.00011616715976681405,
+                  "passes": false
+                },
+                "750-1500": {
+                  "bins": 187,
+                  "lowest_hz": 752.0682148040638,
+                  "highest_hz": 1496.1357039187228,
+                  "paired_msc": 0.011117131358853697,
+                  "shifted_msc": 0.012922454098728803,
+                  "paired_minus_shifted": -0.0018053227398751055,
+                  "inphase_coherency": 0.005258940419744574,
+                  "upper_to_lower_db": -77.31265233551414,
+                  "upper_power_dbc": -49.100923356388925,
+                  "lower_power_dbc": 28.211728979125226,
+                  "inphase_to_quadrature_db": 2.309257864074887e-05,
+                  "passes": false
+                },
+                "1500-2800": {
+                  "bins": 325,
+                  "lowest_hz": 1500.1360667634253,
+                  "highest_hz": 2796.2536284470248,
+                  "paired_msc": 0.01232448153417127,
+                  "shifted_msc": 0.01413396710281583,
+                  "paired_minus_shifted": -0.0018094855686445598,
+                  "inphase_coherency": -0.002647370840868766,
+                  "upper_to_lower_db": -78.79313120595602,
+                  "upper_power_dbc": -46.71432491979368,
+                  "lower_power_dbc": 32.07880628616233,
+                  "inphase_to_quadrature_db": -5.8309703066611094e-06,
+                  "passes": false
+                },
+                "2800-4000": {
+                  "bins": 300,
+                  "lowest_hz": 2800.2539912917273,
+                  "highest_hz": 3996.362481857765,
+                  "paired_msc": 0.010432979576810088,
+                  "shifted_msc": 0.012508456200640871,
+                  "paired_minus_shifted": -0.0020754766238307836,
+                  "inphase_coherency": -0.008610213351213484,
+                  "upper_to_lower_db": -78.32925489971619,
+                  "upper_power_dbc": -47.01050501495614,
+                  "lower_power_dbc": 31.318749884760063,
+                  "inphase_to_quadrature_db": -1.8181896592105285e-05,
+                  "passes": false
+                }
+              }
+            },
+            "-4995": {
+              "peak_hz": -4989.5,
+              "line_to_local_median_db": 6.726504422660993,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.01378809869377,
+                  "highest_hz": 748.0678519593614,
+                  "paired_msc": 0.008073786263460666,
+                  "shifted_msc": 0.009689566505142033,
+                  "paired_minus_shifted": -0.0016157802416813666,
+                  "inphase_coherency": 0.010286741734877853,
+                  "upper_to_lower_db": 49.32690364395416,
+                  "upper_power_dbc": 41.15091842626189,
+                  "lower_power_dbc": -8.17598521769227,
+                  "inphase_to_quadrature_db": 0.00030915464890927426,
+                  "passes": false
+                },
+                "750-1500": {
+                  "bins": 187,
+                  "lowest_hz": 752.0682148040638,
+                  "highest_hz": 1496.1357039187228,
+                  "paired_msc": 0.008929322754601088,
+                  "shifted_msc": 0.009749610718880596,
+                  "paired_minus_shifted": -0.0008202879642795081,
+                  "inphase_coherency": 0.013021588958520087,
+                  "upper_to_lower_db": 66.62442206746165,
+                  "upper_power_dbc": 42.374220636263445,
+                  "lower_power_dbc": -24.2502014311982,
+                  "inphase_to_quadrature_db": 9.374128567359628e-05,
+                  "passes": false
+                },
+                "1500-2800": {
+                  "bins": 325,
+                  "lowest_hz": 1500.1360667634253,
+                  "highest_hz": 2796.2536284470248,
+                  "paired_msc": 0.011492558350764098,
+                  "shifted_msc": 0.01179161812670498,
+                  "paired_minus_shifted": -0.0002990597759408818,
+                  "inphase_coherency": -0.005405373471792721,
+                  "upper_to_lower_db": 77.49293724148387,
+                  "upper_power_dbc": 46.14890495016973,
+                  "lower_power_dbc": -31.344032291314146,
+                  "inphase_to_quadrature_db": -1.1606907024413976e-05,
+                  "passes": false
+                },
+                "2800-4000": {
+                  "bins": 300,
+                  "lowest_hz": 2800.2539912917273,
+                  "highest_hz": 3996.362481857765,
+                  "paired_msc": 0.012468189501310014,
+                  "shifted_msc": 0.011842396427055731,
+                  "paired_minus_shifted": 0.0006257930742542828,
+                  "inphase_coherency": 0.012133612308382412,
+                  "upper_to_lower_db": 78.92278597335373,
+                  "upper_power_dbc": 46.73821568711804,
+                  "lower_power_dbc": -32.18457028623568,
+                  "inphase_to_quadrature_db": 1.485080397972853e-05,
+                  "passes": false
+                }
+              }
+            },
+            "3995": {
+              "peak_hz": 4010.0,
+              "line_to_local_median_db": 3.027397539746832,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.01378809869377,
+                  "highest_hz": 748.0678519593614,
+                  "paired_msc": 0.010759018425283824,
+                  "shifted_msc": 0.011800518727061851,
+                  "paired_minus_shifted": -0.001041500301778027,
+                  "inphase_coherency": 0.00236318650551429,
+                  "upper_to_lower_db": -1.4106577609018565,
+                  "upper_power_dbc": 12.943275035218175,
+                  "lower_power_dbc": 14.353932796120032,
+                  "inphase_to_quadrature_db": -0.0138449609419437,
+                  "passes": false
+                },
+                "750-1500": {
+                  "bins": 187,
+                  "lowest_hz": 752.0682148040638,
+                  "highest_hz": 1496.1357039187228,
+                  "paired_msc": 0.008689745251363646,
+                  "shifted_msc": 0.01255446086704728,
+                  "paired_minus_shifted": -0.0038647156156836338,
+                  "inphase_coherency": -0.009545620490005022,
+                  "upper_to_lower_db": -12.169152899433586,
+                  "upper_power_dbc": 3.995435312468783,
+                  "lower_power_dbc": 16.16458821190237,
+                  "inphase_to_quadrature_db": 0.02277714334759304,
+                  "passes": false
+                },
+                "1500-2800": {
+                  "bins": 325,
+                  "lowest_hz": 1500.1360667634253,
+                  "highest_hz": 2796.2536284470248,
+                  "paired_msc": 0.011066093415576546,
+                  "shifted_msc": 0.010334682452909307,
+                  "paired_minus_shifted": 0.0007314109626672394,
+                  "inphase_coherency": -0.005143688974881483,
+                  "upper_to_lower_db": -59.654482768306295,
+                  "upper_power_dbc": -41.24134617639908,
+                  "lower_power_dbc": 18.413136591907225,
+                  "inphase_to_quadrature_db": -5.0695024225443905e-05,
+                  "passes": false
+                },
+                "2800-4000": {
+                  "bins": 300,
+                  "lowest_hz": 2800.2539912917273,
+                  "highest_hz": 3996.362481857765,
+                  "paired_msc": 0.008176532869801403,
+                  "shifted_msc": 0.012196940434567986,
+                  "paired_minus_shifted": -0.004020407564766583,
+                  "inphase_coherency": -0.0017900142475860059,
+                  "upper_to_lower_db": -66.68978421835254,
+                  "upper_power_dbc": -49.57724626929775,
+                  "lower_power_dbc": 17.112537949054797,
+                  "inphase_to_quadrature_db": -1.3092267101432476e-05,
+                  "passes": false
+                }
+              }
+            },
+            "5495": {
+              "peak_hz": 5509.0,
+              "line_to_local_median_db": 3.12807502159254,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.01378809869377,
+                  "highest_hz": 748.0678519593614,
+                  "paired_msc": 0.06198345752001622,
+                  "shifted_msc": 0.002483804517011681,
+                  "paired_minus_shifted": 0.05949965300300454,
+                  "inphase_coherency": 0.11920127887027634,
+                  "upper_to_lower_db": -40.10975976424234,
+                  "upper_power_dbc": 41.43385919898414,
+                  "lower_power_dbc": 81.54361896322648,
+                  "inphase_to_quadrature_db": -0.00015793162800898416,
+                  "passes": false
+                },
+                "750-1500": {
+                  "bins": 187,
+                  "lowest_hz": 752.0682148040638,
+                  "highest_hz": 1496.1357039187228,
+                  "paired_msc": 0.013718012851739974,
+                  "shifted_msc": 0.016488846419194188,
+                  "paired_minus_shifted": -0.002770833567454214,
+                  "inphase_coherency": 0.003062006309903608,
+                  "upper_to_lower_db": -51.37751247072238,
+                  "upper_power_dbc": 40.194503911687704,
+                  "lower_power_dbc": 91.57201638241008,
+                  "inphase_to_quadrature_db": 0.00017975724911038155,
+                  "passes": false
+                },
+                "1500-2800": {
+                  "bins": 325,
+                  "lowest_hz": 1500.1360667634253,
+                  "highest_hz": 2796.2536284470248,
+                  "paired_msc": 0.0081698430746403,
+                  "shifted_msc": 0.012267278375719292,
+                  "paired_minus_shifted": -0.0040974353010789916,
+                  "inphase_coherency": 0.004173259155158922,
+                  "upper_to_lower_db": -54.7347503139786,
+                  "upper_power_dbc": 40.77329687374862,
+                  "lower_power_dbc": 95.50804718772721,
+                  "inphase_to_quadrature_db": 0.00013265836865624433,
+                  "passes": false
+                },
+                "2800-4000": {
+                  "bins": 300,
+                  "lowest_hz": 2800.2539912917273,
+                  "highest_hz": 3996.362481857765,
+                  "paired_msc": 0.013135541489414971,
+                  "shifted_msc": 0.012363169972737344,
+                  "paired_minus_shifted": 0.0007723715166776269,
+                  "inphase_coherency": -0.011286023550754344,
+                  "upper_to_lower_db": -56.52935811616829,
+                  "upper_power_dbc": 39.268109181179945,
+                  "lower_power_dbc": 95.79746729734823,
+                  "inphase_to_quadrature_db": -0.00019267700031662773,
+                  "passes": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "start_seconds": 136,
+          "centers": {
+            "4995": {
+              "peak_hz": 4995.5,
+              "line_to_local_median_db": 35.10514501965985,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.01378809869377,
+                  "highest_hz": 748.0678519593614,
+                  "paired_msc": 0.012581675796711619,
+                  "shifted_msc": 0.011100003805119408,
+                  "paired_minus_shifted": 0.0014816719915922115,
+                  "inphase_coherency": 0.001999532470882823,
+                  "upper_to_lower_db": -64.72012220930387,
+                  "upper_power_dbc": -43.288237971004676,
+                  "lower_power_dbc": 21.431884238299194,
+                  "inphase_to_quadrature_db": 4.3421415698223e-05,
+                  "passes": false
+                },
+                "750-1500": {
+                  "bins": 187,
+                  "lowest_hz": 752.0682148040638,
+                  "highest_hz": 1496.1357039187228,
+                  "paired_msc": 0.014070546000705808,
+                  "shifted_msc": 0.012066486207664352,
+                  "paired_minus_shifted": 0.002004059793041456,
+                  "inphase_coherency": 0.00482550470770677,
+                  "upper_to_lower_db": -76.82171216998842,
+                  "upper_power_dbc": -54.365410052337246,
+                  "lower_power_dbc": 22.45630211765117,
+                  "inphase_to_quadrature_db": 1.1820305384732888e-05,
+                  "passes": false
+                },
+                "1500-2800": {
+                  "bins": 325,
+                  "lowest_hz": 1500.1360667634253,
+                  "highest_hz": 2796.2536284470248,
+                  "paired_msc": 0.012980757574969344,
+                  "shifted_msc": 0.013493306816182483,
+                  "paired_minus_shifted": -0.000512549241213139,
+                  "inphase_coherency": -0.004124299915060409,
+                  "upper_to_lower_db": -77.45592665321456,
+                  "upper_power_dbc": -51.82795763175442,
+                  "lower_power_dbc": 25.627969021460146,
+                  "inphase_to_quadrature_db": -1.4505859548542119e-05,
+                  "passes": false
+                },
+                "2800-4000": {
+                  "bins": 300,
+                  "lowest_hz": 2800.2539912917273,
+                  "highest_hz": 3996.362481857765,
+                  "paired_msc": 0.013417474457854937,
+                  "shifted_msc": 0.012700795772839116,
+                  "paired_minus_shifted": 0.0007166786850158202,
+                  "inphase_coherency": 0.011880324163993792,
+                  "upper_to_lower_db": -77.71336104777005,
+                  "upper_power_dbc": -52.27135174344855,
+                  "lower_power_dbc": 25.44200930432151,
+                  "inphase_to_quadrature_db": 5.907872251197175e-06,
+                  "passes": false
+                }
+              }
+            },
+            "-4995": {
+              "peak_hz": -4989.0,
+              "line_to_local_median_db": 7.298034334804168,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.01378809869377,
+                  "highest_hz": 748.0678519593614,
+                  "paired_msc": 0.01667786668015765,
+                  "shifted_msc": 0.009560218404346992,
+                  "paired_minus_shifted": 0.007117648275810656,
+                  "inphase_coherency": -0.016352609800130775,
+                  "upper_to_lower_db": 45.52306010257048,
+                  "upper_power_dbc": 40.7176225768282,
+                  "lower_power_dbc": -4.805437525742287,
+                  "inphase_to_quadrature_db": -0.00047931067672374696,
+                  "passes": false
+                },
+                "750-1500": {
+                  "bins": 187,
+                  "lowest_hz": 752.0682148040638,
+                  "highest_hz": 1496.1357039187228,
+                  "paired_msc": 0.010584594417990015,
+                  "shifted_msc": 0.014064448780369903,
+                  "paired_minus_shifted": -0.0034798543623798875,
+                  "inphase_coherency": 0.00031070193062149244,
+                  "upper_to_lower_db": 61.012946359963536,
+                  "upper_power_dbc": 43.279742286856326,
+                  "lower_power_dbc": -17.733204073107213,
+                  "inphase_to_quadrature_db": -4.8695616252492795e-05,
+                  "passes": false
+                },
+                "1500-2800": {
+                  "bins": 325,
+                  "lowest_hz": 1500.1360667634253,
+                  "highest_hz": 2796.2536284470248,
+                  "paired_msc": 0.012401104753180101,
+                  "shifted_msc": 0.010658580256223838,
+                  "paired_minus_shifted": 0.001742524496956263,
+                  "inphase_coherency": -0.006179360165761636,
+                  "upper_to_lower_db": 66.97997462117554,
+                  "upper_power_dbc": 45.639061703357875,
+                  "lower_power_dbc": -21.340912917817676,
+                  "inphase_to_quadrature_db": 1.926043022097135e-05,
+                  "passes": false
+                },
+                "2800-4000": {
+                  "bins": 300,
+                  "lowest_hz": 2800.2539912917273,
+                  "highest_hz": 3996.362481857765,
+                  "paired_msc": 0.013234722735161741,
+                  "shifted_msc": 0.010898771888411294,
+                  "paired_minus_shifted": 0.0023359508467504474,
+                  "inphase_coherency": -0.006799549548643251,
+                  "upper_to_lower_db": 71.88850397771758,
+                  "upper_power_dbc": 46.30550998768106,
+                  "lower_power_dbc": -25.58299399003651,
+                  "inphase_to_quadrature_db": -3.656796519759399e-05,
+                  "passes": false
+                }
+              }
+            },
+            "3995": {
+              "peak_hz": 3989.5,
+              "line_to_local_median_db": 3.633316473161457,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.01378809869377,
+                  "highest_hz": 748.0678519593614,
+                  "paired_msc": 0.009805788710117079,
+                  "shifted_msc": 0.013894329163981443,
+                  "paired_minus_shifted": -0.004088540453864364,
+                  "inphase_coherency": 0.003187985343945359,
+                  "upper_to_lower_db": 0.7925752315537584,
+                  "upper_power_dbc": 16.25670528713663,
+                  "lower_power_dbc": 15.464130055582872,
+                  "inphase_to_quadrature_db": -0.010870485974824269,
+                  "passes": false
+                },
+                "750-1500": {
+                  "bins": 187,
+                  "lowest_hz": 752.0682148040638,
+                  "highest_hz": 1496.1357039187228,
+                  "paired_msc": 0.009605337644919934,
+                  "shifted_msc": 0.011687341462118403,
+                  "paired_minus_shifted": -0.0020820038171984693,
+                  "inphase_coherency": 0.002346784082020815,
+                  "upper_to_lower_db": -9.346051716321446,
+                  "upper_power_dbc": 9.02053801249227,
+                  "lower_power_dbc": 18.366589728813715,
+                  "inphase_to_quadrature_db": 0.030429201129228464,
+                  "passes": false
+                },
+                "1500-2800": {
+                  "bins": 325,
+                  "lowest_hz": 1500.1360667634253,
+                  "highest_hz": 2796.2536284470248,
+                  "paired_msc": 0.009497288549024062,
+                  "shifted_msc": 0.009680885426830235,
+                  "paired_minus_shifted": -0.00018359687780617265,
+                  "inphase_coherency": -0.0009282918990569806,
+                  "upper_to_lower_db": -55.20296050686045,
+                  "upper_power_dbc": -34.83662207601596,
+                  "lower_power_dbc": 20.366338430844486,
+                  "inphase_to_quadrature_db": -0.00022760858854753817,
+                  "passes": false
+                },
+                "2800-4000": {
+                  "bins": 300,
+                  "lowest_hz": 2800.2539912917273,
+                  "highest_hz": 3996.362481857765,
+                  "paired_msc": 0.010537108647304104,
+                  "shifted_msc": 0.011235343934933667,
+                  "paired_minus_shifted": -0.0006982352876295627,
+                  "inphase_coherency": -0.005580546932375093,
+                  "upper_to_lower_db": -58.25473537333096,
+                  "upper_power_dbc": -37.64156913574835,
+                  "lower_power_dbc": 20.613166237582618,
+                  "inphase_to_quadrature_db": -9.055249228374404e-05,
+                  "passes": false
+                }
+              }
+            },
+            "5495": {
+              "peak_hz": 5480.0,
+              "line_to_local_median_db": 2.7656606679449833,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.01378809869377,
+                  "highest_hz": 748.0678519593614,
+                  "paired_msc": 0.05633298295406913,
+                  "shifted_msc": 0.01596157403600755,
+                  "paired_minus_shifted": 0.04037140891806158,
+                  "inphase_coherency": -0.015216145514116809,
+                  "upper_to_lower_db": -65.0721986002005,
+                  "upper_power_dbc": 19.660785286500698,
+                  "lower_power_dbc": 84.73298388670118,
+                  "inphase_to_quadrature_db": -4.577757112962945e-05,
+                  "passes": false
+                },
+                "750-1500": {
+                  "bins": 187,
+                  "lowest_hz": 752.0682148040638,
+                  "highest_hz": 1496.1357039187228,
+                  "paired_msc": 0.012426262313694076,
+                  "shifted_msc": 0.013558269017566222,
+                  "paired_minus_shifted": -0.001132006703872146,
+                  "inphase_coherency": -0.013057738975379691,
+                  "upper_to_lower_db": -76.64678331782358,
+                  "upper_power_dbc": 15.871500968478065,
+                  "lower_power_dbc": 92.51828428630164,
+                  "inphase_to_quadrature_db": -2.126241807314062e-05,
+                  "passes": false
+                },
+                "1500-2800": {
+                  "bins": 325,
+                  "lowest_hz": 1500.1360667634253,
+                  "highest_hz": 2796.2536284470248,
+                  "paired_msc": 0.012739000895841497,
+                  "shifted_msc": 0.012270673213474782,
+                  "paired_minus_shifted": 0.0004683276823667145,
+                  "inphase_coherency": 0.0012957874906910543,
+                  "upper_to_lower_db": -77.22251394298614,
+                  "upper_power_dbc": 18.179651517024446,
+                  "lower_power_dbc": 95.4021654600106,
+                  "inphase_to_quadrature_db": -2.945903882524175e-06,
+                  "passes": false
+                },
+                "2800-4000": {
+                  "bins": 300,
+                  "lowest_hz": 2800.2539912917273,
+                  "highest_hz": 3996.362481857765,
+                  "paired_msc": 0.012790849784972632,
+                  "shifted_msc": 0.011643806893177764,
+                  "paired_minus_shifted": 0.001147042891794868,
+                  "inphase_coherency": -0.003989590046881147,
+                  "upper_to_lower_db": -77.70746116735037,
+                  "upper_power_dbc": 17.71770634218699,
+                  "lower_power_dbc": 95.42516750953736,
+                  "inphase_to_quadrature_db": -1.3755437702391525e-06,
+                  "passes": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "start_seconds": 176,
+          "centers": {
+            "4995": {
+              "peak_hz": 4995.0,
+              "line_to_local_median_db": 33.626794833516286,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.01378809869377,
+                  "highest_hz": 748.0678519593614,
+                  "paired_msc": 0.0113264828876149,
+                  "shifted_msc": 0.01223537289276105,
+                  "paired_minus_shifted": -0.0009088900051461499,
+                  "inphase_coherency": 0.0015407722743241994,
+                  "upper_to_lower_db": -62.01672609723846,
+                  "upper_power_dbc": -42.998597375702765,
+                  "lower_power_dbc": 19.018128721535696,
+                  "inphase_to_quadrature_db": -0.0001268946380857364,
+                  "passes": false
+                },
+                "750-1500": {
+                  "bins": 187,
+                  "lowest_hz": 752.0682148040638,
+                  "highest_hz": 1496.1357039187228,
+                  "paired_msc": 0.014976777268820825,
+                  "shifted_msc": 0.010337825236765812,
+                  "paired_minus_shifted": 0.004638952032055013,
+                  "inphase_coherency": 0.014131888652437703,
+                  "upper_to_lower_db": -76.32655543817765,
+                  "upper_power_dbc": -55.26804621446252,
+                  "lower_power_dbc": 21.05850922371514,
+                  "inphase_to_quadrature_db": 4.3022866053379404e-05,
+                  "passes": false
+                },
+                "1500-2800": {
+                  "bins": 325,
+                  "lowest_hz": 1500.1360667634253,
+                  "highest_hz": 2796.2536284470248,
+                  "paired_msc": 0.012640010873646761,
+                  "shifted_msc": 0.011878056985845238,
+                  "paired_minus_shifted": 0.0007619538878015225,
+                  "inphase_coherency": 0.013080056966927914,
+                  "upper_to_lower_db": -77.83143363630712,
+                  "upper_power_dbc": -52.815865487947555,
+                  "lower_power_dbc": 25.01556814835957,
+                  "inphase_to_quadrature_db": 2.4296107010635327e-05,
+                  "passes": false
+                },
+                "2800-4000": {
+                  "bins": 300,
+                  "lowest_hz": 2800.2539912917273,
+                  "highest_hz": 3996.362481857765,
+                  "paired_msc": 0.013833141460392892,
+                  "shifted_msc": 0.012529126593961645,
+                  "paired_minus_shifted": 0.001304014866431247,
+                  "inphase_coherency": 0.0034482458756856797,
+                  "upper_to_lower_db": -77.512475916929,
+                  "upper_power_dbc": -53.12134072571872,
+                  "lower_power_dbc": 24.39113519121029,
+                  "inphase_to_quadrature_db": 2.9922521418384496e-06,
+                  "passes": false
+                }
+              }
+            },
+            "-4995": {
+              "peak_hz": -4989.0,
+              "line_to_local_median_db": 6.9098654244757665,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.01378809869377,
+                  "highest_hz": 748.0678519593614,
+                  "paired_msc": 0.020738567556914125,
+                  "shifted_msc": 0.005956551158609139,
+                  "paired_minus_shifted": 0.014782016398304986,
+                  "inphase_coherency": 7.484720889610309e-05,
+                  "upper_to_lower_db": 40.97519942747836,
+                  "upper_power_dbc": 41.89373118460797,
+                  "lower_power_dbc": 0.9185317571296209,
+                  "inphase_to_quadrature_db": -0.0008325799841531916,
+                  "passes": false
+                },
+                "750-1500": {
+                  "bins": 187,
+                  "lowest_hz": 752.0682148040638,
+                  "highest_hz": 1496.1357039187228,
+                  "paired_msc": 0.012640852502114636,
+                  "shifted_msc": 0.016976175038823198,
+                  "paired_minus_shifted": -0.004335322536708562,
+                  "inphase_coherency": 0.005713931570225389,
+                  "upper_to_lower_db": 48.07740209839729,
+                  "upper_power_dbc": 43.55144494007284,
+                  "lower_power_dbc": -4.5259571583244504,
+                  "inphase_to_quadrature_db": 0.000522876735022648,
+                  "passes": false
+                },
+                "1500-2800": {
+                  "bins": 325,
+                  "lowest_hz": 1500.1360667634253,
+                  "highest_hz": 2796.2536284470248,
+                  "paired_msc": 0.010538827255709175,
+                  "shifted_msc": 0.00915667671751166,
+                  "paired_minus_shifted": 0.0013821505381975147,
+                  "inphase_coherency": -0.011187261013753886,
+                  "upper_to_lower_db": 52.85286083513422,
+                  "upper_power_dbc": 47.03967697611873,
+                  "lower_power_dbc": -5.813183859015487,
+                  "inphase_to_quadrature_db": -0.0005593170488114756,
+                  "passes": false
+                },
+                "2800-4000": {
+                  "bins": 300,
+                  "lowest_hz": 2800.2539912917273,
+                  "highest_hz": 3996.362481857765,
+                  "paired_msc": 0.015019192890780898,
+                  "shifted_msc": 0.011893664686261551,
+                  "paired_minus_shifted": 0.0031255282045193466,
+                  "inphase_coherency": 0.019894888843954878,
+                  "upper_to_lower_db": 53.96510138163414,
+                  "upper_power_dbc": 46.00483855887249,
+                  "lower_power_dbc": -7.960262822761644,
+                  "inphase_to_quadrature_db": 0.0005720466636814501,
+                  "passes": false
+                }
+              }
+            },
+            "3995": {
+              "peak_hz": 4007.0,
+              "line_to_local_median_db": 3.1401641204633584,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.01378809869377,
+                  "highest_hz": 748.0678519593614,
+                  "paired_msc": 0.011431110467009599,
+                  "shifted_msc": 0.012794902508250838,
+                  "paired_minus_shifted": -0.0013637920412412387,
+                  "inphase_coherency": 0.016958731163191874,
+                  "upper_to_lower_db": -1.8468440757915086,
+                  "upper_power_dbc": 13.388027229274826,
+                  "lower_power_dbc": 15.234871305066333,
+                  "inphase_to_quadrature_db": 0.12202719903659243,
+                  "passes": false
+                },
+                "750-1500": {
+                  "bins": 187,
+                  "lowest_hz": 752.0682148040638,
+                  "highest_hz": 1496.1357039187228,
+                  "paired_msc": 0.013561954215316035,
+                  "shifted_msc": 0.013318990523637223,
+                  "paired_minus_shifted": 0.000242963691678812,
+                  "inphase_coherency": 0.01622558918694073,
+                  "upper_to_lower_db": -10.95342224866297,
+                  "upper_power_dbc": 6.1480935002425285,
+                  "lower_power_dbc": 17.1015157489055,
+                  "inphase_to_quadrature_db": 0.021578142255049833,
+                  "passes": false
+                },
+                "1500-2800": {
+                  "bins": 325,
+                  "lowest_hz": 1500.1360667634253,
+                  "highest_hz": 2796.2536284470248,
+                  "paired_msc": 0.010868475286213274,
+                  "shifted_msc": 0.008400422627728233,
+                  "paired_minus_shifted": 0.002468052658485041,
+                  "inphase_coherency": 0.002875880615646576,
+                  "upper_to_lower_db": -68.10468703495025,
+                  "upper_power_dbc": -48.61429708826232,
+                  "lower_power_dbc": 19.490389946687923,
+                  "inphase_to_quadrature_db": 6.0467946241388246e-05,
+                  "passes": false
+                },
+                "2800-4000": {
+                  "bins": 300,
+                  "lowest_hz": 2800.2539912917273,
+                  "highest_hz": 3996.362481857765,
+                  "paired_msc": 0.012295764114154232,
+                  "shifted_msc": 0.012521271093330073,
+                  "paired_minus_shifted": -0.00022550697917584142,
+                  "inphase_coherency": -0.004728981033198052,
+                  "upper_to_lower_db": -77.86708051629196,
+                  "upper_power_dbc": -58.64742461790637,
+                  "lower_power_dbc": 19.219655898385607,
+                  "inphase_to_quadrature_db": 1.2834809380469136e-07,
+                  "passes": false
+                }
+              }
+            },
+            "5495": {
+              "peak_hz": 5503.5,
+              "line_to_local_median_db": 2.7064061818189606,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.01378809869377,
+                  "highest_hz": 748.0678519593614,
+                  "paired_msc": 0.1092158976486398,
+                  "shifted_msc": 0.001662112786245765,
+                  "paired_minus_shifted": 0.10755378486239403,
+                  "inphase_coherency": 0.12494307458624254,
+                  "upper_to_lower_db": -54.05275168685054,
+                  "upper_power_dbc": 28.518464170955582,
+                  "lower_power_dbc": 82.57121585780611,
+                  "inphase_to_quadrature_db": 0.0003884235065682463,
+                  "passes": false
+                },
+                "750-1500": {
+                  "bins": 187,
+                  "lowest_hz": 752.0682148040638,
+                  "highest_hz": 1496.1357039187228,
+                  "paired_msc": 0.012044534636797543,
+                  "shifted_msc": 0.007410176591927378,
+                  "paired_minus_shifted": 0.004634358044870165,
+                  "inphase_coherency": -0.006421533117914958,
+                  "upper_to_lower_db": -67.13418445290027,
+                  "upper_power_dbc": 23.368864938765363,
+                  "lower_power_dbc": 90.50304939166564,
+                  "inphase_to_quadrature_db": -1.046415688219644e-05,
+                  "passes": false
+                },
+                "1500-2800": {
+                  "bins": 325,
+                  "lowest_hz": 1500.1360667634253,
+                  "highest_hz": 2796.2536284470248,
+                  "paired_msc": 0.010354412689985042,
+                  "shifted_msc": 0.01379720410274364,
+                  "paired_minus_shifted": -0.0034427914127585987,
+                  "inphase_coherency": -0.006620695914809516,
+                  "upper_to_lower_db": -74.48423227473894,
+                  "upper_power_dbc": 20.54200388342268,
+                  "lower_power_dbc": 95.02623615816162,
+                  "inphase_to_quadrature_db": -3.4336142928958475e-05,
+                  "passes": false
+                },
+                "2800-4000": {
+                  "bins": 300,
+                  "lowest_hz": 2800.2539912917273,
+                  "highest_hz": 3996.362481857765,
+                  "paired_msc": 0.014293005990261398,
+                  "shifted_msc": 0.012341695175735756,
+                  "paired_minus_shifted": 0.0019513108145256426,
+                  "inphase_coherency": -0.026388892821398315,
+                  "upper_to_lower_db": -77.26214230696425,
+                  "upper_power_dbc": 18.195934995913806,
+                  "lower_power_dbc": 95.45807730287805,
+                  "inphase_to_quadrature_db": -3.614109146263847e-05,
+                  "passes": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "start_seconds": 216,
+          "centers": {
+            "4995": {
+              "peak_hz": 4995.0,
+              "line_to_local_median_db": 32.58233605452913,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.01378809869377,
+                  "highest_hz": 748.0678519593614,
+                  "paired_msc": 0.014526918604552932,
+                  "shifted_msc": 0.012375854190841898,
+                  "paired_minus_shifted": 0.0021510644137110336,
+                  "inphase_coherency": 0.0017040897364065844,
+                  "upper_to_lower_db": -64.08299125769003,
+                  "upper_power_dbc": -44.83221842463267,
+                  "lower_power_dbc": 19.25077283305735,
+                  "inphase_to_quadrature_db": 0.00024264408332550237,
+                  "passes": false
+                },
+                "750-1500": {
+                  "bins": 187,
+                  "lowest_hz": 752.0682148040638,
+                  "highest_hz": 1496.1357039187228,
+                  "paired_msc": 0.011025850126442303,
+                  "shifted_msc": 0.014739683472196206,
+                  "paired_minus_shifted": -0.0037138333457539027,
+                  "inphase_coherency": -0.005107022751436542,
+                  "upper_to_lower_db": -76.65073911790385,
+                  "upper_power_dbc": -56.22837387481684,
+                  "lower_power_dbc": 20.422365243087015,
+                  "inphase_to_quadrature_db": -6.4623500616291525e-06,
+                  "passes": false
+                },
+                "1500-2800": {
+                  "bins": 325,
+                  "lowest_hz": 1500.1360667634253,
+                  "highest_hz": 2796.2536284470248,
+                  "paired_msc": 0.012979227562072286,
+                  "shifted_msc": 0.011827252363089225,
+                  "paired_minus_shifted": 0.0011519751989830605,
+                  "inphase_coherency": -0.007350483048264804,
+                  "upper_to_lower_db": -77.02633317655186,
+                  "upper_power_dbc": -53.831079916964974,
+                  "lower_power_dbc": 23.195253259586885,
+                  "inphase_to_quadrature_db": 1.174500016170131e-05,
+                  "passes": false
+                },
+                "2800-4000": {
+                  "bins": 300,
+                  "lowest_hz": 2800.2539912917273,
+                  "highest_hz": 3996.362481857765,
+                  "paired_msc": 0.012544876547283368,
+                  "shifted_msc": 0.011024907770141989,
+                  "paired_minus_shifted": 0.001519968777141379,
+                  "inphase_coherency": -0.008654732697918026,
+                  "upper_to_lower_db": -76.62300032214172,
+                  "upper_power_dbc": -54.10093097034335,
+                  "lower_power_dbc": 22.522069351798365,
+                  "inphase_to_quadrature_db": -2.5810523979866425e-05,
+                  "passes": false
+                }
+              }
+            },
+            "-4995": {
+              "peak_hz": -4988.5,
+              "line_to_local_median_db": 4.114407235522355,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.01378809869377,
+                  "highest_hz": 748.0678519593614,
+                  "paired_msc": 0.005618081739193269,
+                  "shifted_msc": 0.008111035042842909,
+                  "paired_minus_shifted": -0.00249295330364964,
+                  "inphase_coherency": 0.010309049840987725,
+                  "upper_to_lower_db": 46.95367026870397,
+                  "upper_power_dbc": 42.42217890152581,
+                  "lower_power_dbc": -4.531491367178168,
+                  "inphase_to_quadrature_db": 8.380001311639205e-05,
+                  "passes": false
+                },
+                "750-1500": {
+                  "bins": 187,
+                  "lowest_hz": 752.0682148040638,
+                  "highest_hz": 1496.1357039187228,
+                  "paired_msc": 0.009156999634550918,
+                  "shifted_msc": 0.009325109941258996,
+                  "paired_minus_shifted": -0.00016811030670807817,
+                  "inphase_coherency": 0.03423972162505523,
+                  "upper_to_lower_db": 56.01786694378012,
+                  "upper_power_dbc": 42.60418885910846,
+                  "lower_power_dbc": -13.41367808467165,
+                  "inphase_to_quadrature_db": 0.0004265367792475711,
+                  "passes": false
+                },
+                "1500-2800": {
+                  "bins": 325,
+                  "lowest_hz": 1500.1360667634253,
+                  "highest_hz": 2796.2536284470248,
+                  "paired_msc": 0.009854679753887149,
+                  "shifted_msc": 0.010127025335600124,
+                  "paired_minus_shifted": -0.0002723455817129749,
+                  "inphase_coherency": -1.1177589419237756e-05,
+                  "upper_to_lower_db": 66.4735020216246,
+                  "upper_power_dbc": 45.24716401718467,
+                  "lower_power_dbc": -21.22633800443993,
+                  "inphase_to_quadrature_db": -2.225526586571827e-05,
+                  "passes": false
+                },
+                "2800-4000": {
+                  "bins": 300,
+                  "lowest_hz": 2800.2539912917273,
+                  "highest_hz": 3996.362481857765,
+                  "paired_msc": 0.011983150480580495,
+                  "shifted_msc": 0.01488300872366543,
+                  "paired_minus_shifted": -0.002899858243084934,
+                  "inphase_coherency": -0.005241815336491531,
+                  "upper_to_lower_db": 76.65617993214546,
+                  "upper_power_dbc": 46.75368043002229,
+                  "lower_power_dbc": -29.90249950212317,
+                  "inphase_to_quadrature_db": -6.942221342093408e-06,
+                  "passes": false
+                }
+              }
+            },
+            "3995": {
+              "peak_hz": 4009.5,
+              "line_to_local_median_db": 3.498962466529261,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.01378809869377,
+                  "highest_hz": 748.0678519593614,
+                  "paired_msc": 0.013470212212112084,
+                  "shifted_msc": 0.01037851021024832,
+                  "paired_minus_shifted": 0.0030917020018637643,
+                  "inphase_coherency": 0.0018538955911699712,
+                  "upper_to_lower_db": 0.9220233327893746,
+                  "upper_power_dbc": 13.599549358159852,
+                  "lower_power_dbc": 12.677526025370478,
+                  "inphase_to_quadrature_db": -0.0049195913463385005,
+                  "passes": false
+                },
+                "750-1500": {
+                  "bins": 187,
+                  "lowest_hz": 752.0682148040638,
+                  "highest_hz": 1496.1357039187228,
+                  "paired_msc": 0.008544521448157642,
+                  "shifted_msc": 0.011571902845237738,
+                  "paired_minus_shifted": -0.0030273813970800954,
+                  "inphase_coherency": -0.005281932113306978,
+                  "upper_to_lower_db": -9.476518991746536,
+                  "upper_power_dbc": 5.123525028749593,
+                  "lower_power_dbc": 14.60004402049613,
+                  "inphase_to_quadrature_db": 0.015277605769226807,
+                  "passes": false
+                },
+                "1500-2800": {
+                  "bins": 325,
+                  "lowest_hz": 1500.1360667634253,
+                  "highest_hz": 2796.2536284470248,
+                  "paired_msc": 0.011272532059327,
+                  "shifted_msc": 0.009312760580493577,
+                  "paired_minus_shifted": 0.0019597714788334233,
+                  "inphase_coherency": -0.0037463577532129864,
+                  "upper_to_lower_db": -49.00170530004292,
+                  "upper_power_dbc": -31.805854690024326,
+                  "lower_power_dbc": 17.1958506100186,
+                  "inphase_to_quadrature_db": -0.00028428469384928043,
+                  "passes": false
+                },
+                "2800-4000": {
+                  "bins": 300,
+                  "lowest_hz": 2800.2539912917273,
+                  "highest_hz": 3996.362481857765,
+                  "paired_msc": 0.007116759183738283,
+                  "shifted_msc": 0.01421100311964844,
+                  "paired_minus_shifted": -0.007094243935910158,
+                  "inphase_coherency": 0.0028519518172189983,
+                  "upper_to_lower_db": -56.807601792273104,
+                  "upper_power_dbc": -38.90051739934286,
+                  "lower_power_dbc": 17.90708439293025,
+                  "inphase_to_quadrature_db": -6.812532567631906e-05,
+                  "passes": false
+                }
+              }
+            },
+            "5495": {
+              "peak_hz": 5506.5,
+              "line_to_local_median_db": 3.360992066327931,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.01378809869377,
+                  "highest_hz": 748.0678519593614,
+                  "paired_msc": 0.01574035989765856,
+                  "shifted_msc": 0.01649172893821382,
+                  "paired_minus_shifted": -0.0007513690405552588,
+                  "inphase_coherency": 0.0582278915602247,
+                  "upper_to_lower_db": -64.88715964901688,
+                  "upper_power_dbc": 17.754977574836634,
+                  "lower_power_dbc": 82.64213722385351,
+                  "inphase_to_quadrature_db": -3.1727953753993686e-05,
+                  "passes": false
+                },
+                "750-1500": {
+                  "bins": 187,
+                  "lowest_hz": 752.0682148040638,
+                  "highest_hz": 1496.1357039187228,
+                  "paired_msc": 0.010458111602269102,
+                  "shifted_msc": 0.012564977255041876,
+                  "paired_minus_shifted": -0.0021068656527727745,
+                  "inphase_coherency": -0.0032393845969799434,
+                  "upper_to_lower_db": -76.8965392050064,
+                  "upper_power_dbc": 15.272127238414765,
+                  "lower_power_dbc": 92.16866644342117,
+                  "inphase_to_quadrature_db": 4.369128027790719e-06,
+                  "passes": false
+                },
+                "1500-2800": {
+                  "bins": 325,
+                  "lowest_hz": 1500.1360667634253,
+                  "highest_hz": 2796.2536284470248,
+                  "paired_msc": 0.012610034019705159,
+                  "shifted_msc": 0.013317757085513965,
+                  "paired_minus_shifted": -0.0007077230658088067,
+                  "inphase_coherency": 0.001946025674198737,
+                  "upper_to_lower_db": -76.40344832944953,
+                  "upper_power_dbc": 17.669028240033068,
+                  "lower_power_dbc": 94.07247656948259,
+                  "inphase_to_quadrature_db": 2.601110257097185e-06,
+                  "passes": false
+                },
+                "2800-4000": {
+                  "bins": 300,
+                  "lowest_hz": 2800.2539912917273,
+                  "highest_hz": 3996.362481857765,
+                  "paired_msc": 0.011016173951632822,
+                  "shifted_msc": 0.012378210913023893,
+                  "paired_minus_shifted": -0.0013620369613910714,
+                  "inphase_coherency": 0.00026273734729509023,
+                  "upper_to_lower_db": -76.99316574108795,
+                  "upper_power_dbc": 17.38569820610208,
+                  "lower_power_dbc": 94.37886394719003,
+                  "inphase_to_quadrature_db": 2.5201830954354785e-05,
+                  "passes": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "start_seconds": 256,
+          "centers": {
+            "4995": {
+              "peak_hz": 4995.0,
+              "line_to_local_median_db": 34.08093685400289,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.01378809869377,
+                  "highest_hz": 748.0678519593614,
+                  "paired_msc": 0.012170079241807876,
+                  "shifted_msc": 0.01294327404201838,
+                  "paired_minus_shifted": -0.0007731948002105034,
+                  "inphase_coherency": -0.010006532289866431,
+                  "upper_to_lower_db": -63.59463248700847,
+                  "upper_power_dbc": -44.93597936329814,
+                  "lower_power_dbc": 18.658653123710323,
+                  "inphase_to_quadrature_db": 5.25108670912842e-05,
+                  "passes": false
+                },
+                "750-1500": {
+                  "bins": 187,
+                  "lowest_hz": 752.0682148040638,
+                  "highest_hz": 1496.1357039187228,
+                  "paired_msc": 0.012078567223743281,
+                  "shifted_msc": 0.013520637003575151,
+                  "paired_minus_shifted": -0.00144206977983187,
+                  "inphase_coherency": 0.003001266826362863,
+                  "upper_to_lower_db": -75.78972408253817,
+                  "upper_power_dbc": -56.640970714981236,
+                  "lower_power_dbc": 19.148753367556942,
+                  "inphase_to_quadrature_db": 5.579067259322429e-06,
+                  "passes": false
+                },
+                "1500-2800": {
+                  "bins": 325,
+                  "lowest_hz": 1500.1360667634253,
+                  "highest_hz": 2796.2536284470248,
+                  "paired_msc": 0.012085810213582567,
+                  "shifted_msc": 0.012896994796915404,
+                  "paired_minus_shifted": -0.0008111845833328364,
+                  "inphase_coherency": 0.004698019661752705,
+                  "upper_to_lower_db": -78.0286720528615,
+                  "upper_power_dbc": -54.31846060922608,
+                  "lower_power_dbc": 23.710211443635423,
+                  "inphase_to_quadrature_db": -1.5292960802578725e-05,
+                  "passes": false
+                },
+                "2800-4000": {
+                  "bins": 300,
+                  "lowest_hz": 2800.2539912917273,
+                  "highest_hz": 3996.362481857765,
+                  "paired_msc": 0.014534847339207275,
+                  "shifted_msc": 0.011385429213453613,
+                  "paired_minus_shifted": 0.003149418125753662,
+                  "inphase_coherency": 0.0028287802238126623,
+                  "upper_to_lower_db": -78.29966039079274,
+                  "upper_power_dbc": -54.73870962943246,
+                  "lower_power_dbc": 23.56095076136026,
+                  "inphase_to_quadrature_db": 9.215971819675388e-06,
+                  "passes": false
+                }
+              }
+            },
+            "-4995": {
+              "peak_hz": -4989.0,
+              "line_to_local_median_db": 5.056302336867318,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.01378809869377,
+                  "highest_hz": 748.0678519593614,
+                  "paired_msc": 0.007948235661478403,
+                  "shifted_msc": 0.012263922679560772,
+                  "paired_minus_shifted": -0.004315687018082369,
+                  "inphase_coherency": 0.012718165009012499,
+                  "upper_to_lower_db": 48.24728279608962,
+                  "upper_power_dbc": 41.76008186053043,
+                  "lower_power_dbc": -6.4872009355591995,
+                  "inphase_to_quadrature_db": 0.0008879209354843353,
+                  "passes": false
+                },
+                "750-1500": {
+                  "bins": 187,
+                  "lowest_hz": 752.0682148040638,
+                  "highest_hz": 1496.1357039187228,
+                  "paired_msc": 0.012481767309160514,
+                  "shifted_msc": 0.019329551276242116,
+                  "paired_minus_shifted": -0.006847783967081602,
+                  "inphase_coherency": -0.005439359725044636,
+                  "upper_to_lower_db": 61.893003478544415,
+                  "upper_power_dbc": 44.25602973478785,
+                  "lower_power_dbc": -17.636973743756563,
+                  "inphase_to_quadrature_db": 2.893426422701943e-05,
+                  "passes": false
+                },
+                "1500-2800": {
+                  "bins": 325,
+                  "lowest_hz": 1500.1360667634253,
+                  "highest_hz": 2796.2536284470248,
+                  "paired_msc": 0.013326339902300926,
+                  "shifted_msc": 0.012174101148256558,
+                  "paired_minus_shifted": 0.0011522387540443685,
+                  "inphase_coherency": 0.011081540356016075,
+                  "upper_to_lower_db": 70.46780912163591,
+                  "upper_power_dbc": 46.249620369077846,
+                  "lower_power_dbc": -24.218188752558063,
+                  "inphase_to_quadrature_db": 6.692252269327707e-05,
+                  "passes": false
+                },
+                "2800-4000": {
+                  "bins": 300,
+                  "lowest_hz": 2800.2539912917273,
+                  "highest_hz": 3996.362481857765,
+                  "paired_msc": 0.01284917759854674,
+                  "shifted_msc": 0.012674612961945424,
+                  "paired_minus_shifted": 0.00017456463660131538,
+                  "inphase_coherency": -0.007725673664638462,
+                  "upper_to_lower_db": 76.40703949115439,
+                  "upper_power_dbc": 45.769933271589,
+                  "lower_power_dbc": -30.637106219565396,
+                  "inphase_to_quadrature_db": -3.9127464654785724e-05,
+                  "passes": false
+                }
+              }
+            },
+            "3995": {
+              "peak_hz": 4008.5,
+              "line_to_local_median_db": 3.3972864655673667,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.01378809869377,
+                  "highest_hz": 748.0678519593614,
+                  "paired_msc": 0.011062619023213552,
+                  "shifted_msc": 0.012978820602026878,
+                  "paired_minus_shifted": -0.0019162015788133265,
+                  "inphase_coherency": 0.0005585904575589536,
+                  "upper_to_lower_db": 0.1086030695840334,
+                  "upper_power_dbc": 14.623864672531457,
+                  "lower_power_dbc": 14.515261602947422,
+                  "inphase_to_quadrature_db": -0.0011565399011589678,
+                  "passes": false
+                },
+                "750-1500": {
+                  "bins": 187,
+                  "lowest_hz": 752.0682148040638,
+                  "highest_hz": 1496.1357039187228,
+                  "paired_msc": 0.011781463150999611,
+                  "shifted_msc": 0.011338294428991749,
+                  "paired_minus_shifted": 0.0004431687220078622,
+                  "inphase_coherency": -0.0041365735420183245,
+                  "upper_to_lower_db": -10.826179839431365,
+                  "upper_power_dbc": 6.012289181194445,
+                  "lower_power_dbc": 16.83846902062581,
+                  "inphase_to_quadrature_db": 0.03574580500924229,
+                  "passes": false
+                },
+                "1500-2800": {
+                  "bins": 325,
+                  "lowest_hz": 1500.1360667634253,
+                  "highest_hz": 2796.2536284470248,
+                  "paired_msc": 0.009526925656529956,
+                  "shifted_msc": 0.011692514233203988,
+                  "paired_minus_shifted": -0.0021655885766740327,
+                  "inphase_coherency": 0.006225210115947965,
+                  "upper_to_lower_db": -65.18909723586958,
+                  "upper_power_dbc": -45.27929713520837,
+                  "lower_power_dbc": 19.909800100661215,
+                  "inphase_to_quadrature_db": 3.914441385521249e-05,
+                  "passes": false
+                },
+                "2800-4000": {
+                  "bins": 300,
+                  "lowest_hz": 2800.2539912917273,
+                  "highest_hz": 3996.362481857765,
+                  "paired_msc": 0.012815027098137899,
+                  "shifted_msc": 0.01337316903666241,
+                  "paired_minus_shifted": -0.0005581419385245114,
+                  "inphase_coherency": -0.006350260481683323,
+                  "upper_to_lower_db": -76.7377759805843,
+                  "upper_power_dbc": -57.279437395243214,
+                  "lower_power_dbc": 19.458338585341085,
+                  "inphase_to_quadrature_db": 4.1752188339966235e-06,
+                  "passes": false
+                }
+              }
+            },
+            "5495": {
+              "peak_hz": 5505.5,
+              "line_to_local_median_db": 1.7096750589561902,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.01378809869377,
+                  "highest_hz": 748.0678519593614,
+                  "paired_msc": 0.08181594112398906,
+                  "shifted_msc": 0.00311751703506598,
+                  "paired_minus_shifted": 0.07869842408892308,
+                  "inphase_coherency": 0.18488982572753201,
+                  "upper_to_lower_db": -52.10703980530188,
+                  "upper_power_dbc": 30.032633547716042,
+                  "lower_power_dbc": 82.13967335301791,
+                  "inphase_to_quadrature_db": 0.0001145756298374607,
+                  "passes": false
+                },
+                "750-1500": {
+                  "bins": 187,
+                  "lowest_hz": 752.0682148040638,
+                  "highest_hz": 1496.1357039187228,
+                  "paired_msc": 0.011975093033221057,
+                  "shifted_msc": 0.010737354483859839,
+                  "paired_minus_shifted": 0.0012377385493612184,
+                  "inphase_coherency": 0.013985579118345531,
+                  "upper_to_lower_db": -70.93498561836819,
+                  "upper_power_dbc": 20.491416010296977,
+                  "lower_power_dbc": 91.42640162866516,
+                  "inphase_to_quadrature_db": 6.514332444505617e-05,
+                  "passes": false
+                },
+                "1500-2800": {
+                  "bins": 325,
+                  "lowest_hz": 1500.1360667634253,
+                  "highest_hz": 2796.2536284470248,
+                  "paired_msc": 0.01153772992281875,
+                  "shifted_msc": 0.012938034420025496,
+                  "paired_minus_shifted": -0.001400304497206746,
+                  "inphase_coherency": 0.013413889204112498,
+                  "upper_to_lower_db": -76.41364634715917,
+                  "upper_power_dbc": 18.08347829060154,
+                  "lower_power_dbc": 94.49712463776072,
+                  "inphase_to_quadrature_db": 2.6011730221975466e-05,
+                  "passes": false
+                },
+                "2800-4000": {
+                  "bins": 300,
+                  "lowest_hz": 2800.2539912917273,
+                  "highest_hz": 3996.362481857765,
+                  "paired_msc": 0.01354949813141625,
+                  "shifted_msc": 0.011779889484322001,
+                  "paired_minus_shifted": 0.0017696086470942486,
+                  "inphase_coherency": 0.0022529624746852974,
+                  "upper_to_lower_db": -78.53290035830423,
+                  "upper_power_dbc": 17.165587953695606,
+                  "lower_power_dbc": 95.69848831199984,
+                  "inphase_to_quadrature_db": 4.473836558949015e-06,
+                  "passes": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "start_seconds": 296,
+          "centers": {
+            "4995": {
+              "peak_hz": 4995.0,
+              "line_to_local_median_db": 31.81927312160946,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.01378809869377,
+                  "highest_hz": 748.0678519593614,
+                  "paired_msc": 0.011088201364579796,
+                  "shifted_msc": 0.011390486602023747,
+                  "paired_minus_shifted": -0.000302285237443951,
+                  "inphase_coherency": -0.008007687660813502,
+                  "upper_to_lower_db": -64.6440582637488,
+                  "upper_power_dbc": -44.38134144028159,
+                  "lower_power_dbc": 20.26271682346721,
+                  "inphase_to_quadrature_db": 4.42019261006307e-05,
+                  "passes": false
+                },
+                "750-1500": {
+                  "bins": 187,
+                  "lowest_hz": 752.0682148040638,
+                  "highest_hz": 1496.1357039187228,
+                  "paired_msc": 0.012121353048856314,
+                  "shifted_msc": 0.012916251250758593,
+                  "paired_minus_shifted": -0.0007948982019022784,
+                  "inphase_coherency": -0.004689522439543106,
+                  "upper_to_lower_db": -74.82969039105672,
+                  "upper_power_dbc": -54.131289442152315,
+                  "lower_power_dbc": 20.6984009489044,
+                  "inphase_to_quadrature_db": -2.5179057403205304e-05,
+                  "passes": false
+                },
+                "1500-2800": {
+                  "bins": 325,
+                  "lowest_hz": 1500.1360667634253,
+                  "highest_hz": 2796.2536284470248,
+                  "paired_msc": 0.014248181771752931,
+                  "shifted_msc": 0.0104893215110484,
+                  "paired_minus_shifted": 0.003758860260704532,
+                  "inphase_coherency": 0.0012676583150742057,
+                  "upper_to_lower_db": -77.14672077356829,
+                  "upper_power_dbc": -51.77582314536372,
+                  "lower_power_dbc": 25.370897628204578,
+                  "inphase_to_quadrature_db": 1.2278229989670886e-05,
+                  "passes": false
+                },
+                "2800-4000": {
+                  "bins": 300,
+                  "lowest_hz": 2800.2539912917273,
+                  "highest_hz": 3996.362481857765,
+                  "paired_msc": 0.010875153596595306,
+                  "shifted_msc": 0.01335468191858977,
+                  "paired_minus_shifted": -0.002479528321994464,
+                  "inphase_coherency": 0.007116380693462591,
+                  "upper_to_lower_db": -78.00059415448561,
+                  "upper_power_dbc": -52.18147934912658,
+                  "lower_power_dbc": 25.81911480535903,
+                  "inphase_to_quadrature_db": 1.6066592466174125e-05,
+                  "passes": false
+                }
+              }
+            },
+            "-4995": {
+              "peak_hz": -4989.0,
+              "line_to_local_median_db": 3.107703659113246,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.01378809869377,
+                  "highest_hz": 748.0678519593614,
+                  "paired_msc": 0.009570575581033126,
+                  "shifted_msc": 0.011091859947484066,
+                  "paired_minus_shifted": -0.0015212843664509403,
+                  "inphase_coherency": 0.0042372650189187715,
+                  "upper_to_lower_db": 46.049445194353275,
+                  "upper_power_dbc": 43.52421270725142,
+                  "lower_power_dbc": -2.5252324871018472,
+                  "inphase_to_quadrature_db": 0.00015686669186878522,
+                  "passes": false
+                },
+                "750-1500": {
+                  "bins": 187,
+                  "lowest_hz": 752.0682148040638,
+                  "highest_hz": 1496.1357039187228,
+                  "paired_msc": 0.005425729869531487,
+                  "shifted_msc": 0.006991157481476749,
+                  "paired_minus_shifted": -0.0015654276119452613,
+                  "inphase_coherency": -0.002562766559848919,
+                  "upper_to_lower_db": 63.66388270042194,
+                  "upper_power_dbc": 43.12535344826236,
+                  "lower_power_dbc": -20.53852925215958,
+                  "inphase_to_quadrature_db": -0.00011473819128636356,
+                  "passes": false
+                },
+                "1500-2800": {
+                  "bins": 325,
+                  "lowest_hz": 1500.1360667634253,
+                  "highest_hz": 2796.2536284470248,
+                  "paired_msc": 0.012584990985790027,
+                  "shifted_msc": 0.012671224043477883,
+                  "paired_minus_shifted": -8.623305768785602e-05,
+                  "inphase_coherency": 0.010467085534254064,
+                  "upper_to_lower_db": 76.77043681678241,
+                  "upper_power_dbc": 46.803343660063106,
+                  "lower_power_dbc": -29.967093156719304,
+                  "inphase_to_quadrature_db": 2.662874931846428e-05,
+                  "passes": false
+                },
+                "2800-4000": {
+                  "bins": 300,
+                  "lowest_hz": 2800.2539912917273,
+                  "highest_hz": 3996.362481857765,
+                  "paired_msc": 0.012543653244550694,
+                  "shifted_msc": 0.01165296609357564,
+                  "paired_minus_shifted": 0.0008906871509750548,
+                  "inphase_coherency": -0.009096943500636622,
+                  "upper_to_lower_db": 75.90463137498227,
+                  "upper_power_dbc": 44.83276019019399,
+                  "lower_power_dbc": -31.071871184788286,
+                  "inphase_to_quadrature_db": -5.8576326271636064e-06,
+                  "passes": false
+                }
+              }
+            },
+            "3995": {
+              "peak_hz": 4009.0,
+              "line_to_local_median_db": 2.6941766807599823,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.01378809869377,
+                  "highest_hz": 748.0678519593614,
+                  "paired_msc": 0.011137215584592557,
+                  "shifted_msc": 0.012959221702780493,
+                  "paired_minus_shifted": -0.0018220061181879361,
+                  "inphase_coherency": 0.011857953713998262,
+                  "upper_to_lower_db": 0.06325802744814091,
+                  "upper_power_dbc": 15.784716911277945,
+                  "lower_power_dbc": 15.721458883829804,
+                  "inphase_to_quadrature_db": 0.0026042152021449197,
+                  "passes": false
+                },
+                "750-1500": {
+                  "bins": 187,
+                  "lowest_hz": 752.0682148040638,
+                  "highest_hz": 1496.1357039187228,
+                  "paired_msc": 0.01324953848730908,
+                  "shifted_msc": 0.010985979733912002,
+                  "paired_minus_shifted": 0.002263558753397078,
+                  "inphase_coherency": 0.00817775534798191,
+                  "upper_to_lower_db": -10.995616614491354,
+                  "upper_power_dbc": 7.349579152445339,
+                  "lower_power_dbc": 18.345195766936694,
+                  "inphase_to_quadrature_db": 0.009706572686818142,
+                  "passes": false
+                },
+                "1500-2800": {
+                  "bins": 325,
+                  "lowest_hz": 1500.1360667634253,
+                  "highest_hz": 2796.2536284470248,
+                  "paired_msc": 0.008736604731176155,
+                  "shifted_msc": 0.009940895336352699,
+                  "paired_minus_shifted": -0.0012042906051765445,
+                  "inphase_coherency": -0.0021968279335190066,
+                  "upper_to_lower_db": -64.29332298893675,
+                  "upper_power_dbc": -43.03442434184341,
+                  "lower_power_dbc": 21.258898647093332,
+                  "inphase_to_quadrature_db": 6.3781304595041435e-06,
+                  "passes": false
+                },
+                "2800-4000": {
+                  "bins": 300,
+                  "lowest_hz": 2800.2539912917273,
+                  "highest_hz": 3996.362481857765,
+                  "paired_msc": 0.011878640543459247,
+                  "shifted_msc": 0.010444242077853692,
+                  "paired_minus_shifted": 0.0014343984656055558,
+                  "inphase_coherency": 0.002909262396454956,
+                  "upper_to_lower_db": -74.50909299675656,
+                  "upper_power_dbc": -54.06990422197862,
+                  "lower_power_dbc": 20.43918877477794,
+                  "inphase_to_quadrature_db": -1.6168863127102544e-05,
+                  "passes": false
+                }
+              }
+            },
+            "5495": {
+              "peak_hz": 5481.5,
+              "line_to_local_median_db": 2.5113712880795176,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.01378809869377,
+                  "highest_hz": 748.0678519593614,
+                  "paired_msc": 0.04641486747491597,
+                  "shifted_msc": 0.0069265300047070795,
+                  "paired_minus_shifted": 0.03948833747020889,
+                  "inphase_coherency": 0.07503329761623309,
+                  "upper_to_lower_db": -60.080397443994755,
+                  "upper_power_dbc": 22.292316677505667,
+                  "lower_power_dbc": 82.37271412150044,
+                  "inphase_to_quadrature_db": -3.379258979301078e-06,
+                  "passes": false
+                },
+                "750-1500": {
+                  "bins": 187,
+                  "lowest_hz": 752.0682148040638,
+                  "highest_hz": 1496.1357039187228,
+                  "paired_msc": 0.013835056719774395,
+                  "shifted_msc": 0.01488163113565985,
+                  "paired_minus_shifted": -0.001046574415885456,
+                  "inphase_coherency": 0.0035048426922044216,
+                  "upper_to_lower_db": -74.74859962740834,
+                  "upper_power_dbc": 15.688529342633956,
+                  "lower_power_dbc": 90.43712897004228,
+                  "inphase_to_quadrature_db": 6.672782116048187e-06,
+                  "passes": false
+                },
+                "1500-2800": {
+                  "bins": 325,
+                  "lowest_hz": 1500.1360667634253,
+                  "highest_hz": 2796.2536284470248,
+                  "paired_msc": 0.012890635934923698,
+                  "shifted_msc": 0.013455020875570309,
+                  "paired_minus_shifted": -0.0005643849406466103,
+                  "inphase_coherency": 0.009671633098247538,
+                  "upper_to_lower_db": -76.29048232167489,
+                  "upper_power_dbc": 17.311468151445236,
+                  "lower_power_dbc": 93.60195047312013,
+                  "inphase_to_quadrature_db": 2.8508722829920954e-05,
+                  "passes": false
+                },
+                "2800-4000": {
+                  "bins": 300,
+                  "lowest_hz": 2800.2539912917273,
+                  "highest_hz": 3996.362481857765,
+                  "paired_msc": 0.013327078451423172,
+                  "shifted_msc": 0.013215959453744302,
+                  "paired_minus_shifted": 0.0001111189976788704,
+                  "inphase_coherency": 0.005445787404098653,
+                  "upper_to_lower_db": -77.6394661776284,
+                  "upper_power_dbc": 16.85928493001191,
+                  "lower_power_dbc": 94.49875110764032,
+                  "inphase_to_quadrature_db": 2.080568302927416e-05,
+                  "passes": false
+                }
+              }
+            }
+          }
+        }
+      ],
+      "summary": {
+        "4995": {
+          "peak_hz_min": 4995.0,
+          "peak_hz_max": 4995.5,
+          "median_line_db": 32.58233605452913,
+          "min_line_db": 29.526160308654752,
+          "max_line_db": 35.10514501965985,
+          "above_12db": 7,
+          "windows": 7,
+          "band_medians": {
+            "150-750": {
+              "paired_msc": 0.011917701077580337,
+              "shifted_msc": 0.01223537289276105,
+              "paired_minus_shifted": -0.000302285237443951,
+              "inphase_coherency": 0.0015407722743241994,
+              "upper_to_lower_db": -64.6440582637488,
+              "upper_power_dbc": -43.288237971004676,
+              "lower_power_dbc": 20.26271682346721,
+              "inphase_to_quadrature_db": 4.42019261006307e-05,
+              "passing_windows": 0
+            },
+            "750-1500": {
+              "paired_msc": 0.012078567223743281,
+              "shifted_msc": 0.012916251250758593,
+              "paired_minus_shifted": -0.00144206977983187,
+              "inphase_coherency": 0.00482550470770677,
+              "upper_to_lower_db": -76.32655543817765,
+              "upper_power_dbc": -54.365410052337246,
+              "lower_power_dbc": 21.05850922371514,
+              "inphase_to_quadrature_db": 1.1761130605839272e-05,
+              "passing_windows": 0
+            },
+            "1500-2800": {
+              "paired_msc": 0.012640010873646761,
+              "shifted_msc": 0.012419386149544284,
+              "paired_minus_shifted": -0.000512549241213139,
+              "inphase_coherency": -0.002647370840868766,
+              "upper_to_lower_db": -77.83143363630712,
+              "upper_power_dbc": -51.82795763175442,
+              "lower_power_dbc": 25.370897628204578,
+              "inphase_to_quadrature_db": -5.8309703066611094e-06,
+              "passing_windows": 0
+            },
+            "2800-4000": {
+              "paired_msc": 0.013417474457854937,
+              "shifted_msc": 0.012508456200640871,
+              "paired_minus_shifted": 0.001304014866431247,
+              "inphase_coherency": 0.0028287802238126623,
+              "upper_to_lower_db": -77.71336104777005,
+              "upper_power_dbc": -52.27135174344855,
+              "lower_power_dbc": 25.44200930432151,
+              "inphase_to_quadrature_db": 2.9922521418384496e-06,
+              "passing_windows": 0
+            }
+          }
+        },
+        "-4995": {
+          "peak_hz_min": -4999.0,
+          "peak_hz_max": -4988.5,
+          "median_line_db": 5.056302336867318,
+          "min_line_db": 3.107703659113246,
+          "max_line_db": 7.298034334804168,
+          "above_12db": 0,
+          "windows": 7,
+          "band_medians": {
+            "150-750": {
+              "paired_msc": 0.009570575581033126,
+              "shifted_msc": 0.009689566505142033,
+              "paired_minus_shifted": -0.0016157802416813666,
+              "inphase_coherency": 0.0042372650189187715,
+              "upper_to_lower_db": 46.049445194353275,
+              "upper_power_dbc": 41.89373118460797,
+              "lower_power_dbc": -4.531491367178168,
+              "inphase_to_quadrature_db": 8.380001311639205e-05,
+              "passing_windows": 0
+            },
+            "750-1500": {
+              "paired_msc": 0.010584594417990015,
+              "shifted_msc": 0.01202471442090301,
+              "paired_minus_shifted": -0.0015654276119452613,
+              "inphase_coherency": 0.00031070193062149244,
+              "upper_to_lower_db": 61.012946359963536,
+              "upper_power_dbc": 43.279742286856326,
+              "lower_power_dbc": -17.636973743756563,
+              "inphase_to_quadrature_db": 9.374128567359628e-05,
+              "passing_windows": 0
+            },
+            "1500-2800": {
+              "paired_msc": 0.011492558350764098,
+              "shifted_msc": 0.01179161812670498,
+              "paired_minus_shifted": -8.623305768785602e-05,
+              "inphase_coherency": -0.0018019647561554838,
+              "upper_to_lower_db": 66.97997462117554,
+              "upper_power_dbc": 46.249620369077846,
+              "lower_power_dbc": -21.340912917817676,
+              "inphase_to_quadrature_db": 1.926043022097135e-05,
+              "passing_windows": 0
+            },
+            "2800-4000": {
+              "paired_msc": 0.012543653244550694,
+              "shifted_msc": 0.011893664686261551,
+              "paired_minus_shifted": 0.0006257930742542828,
+              "inphase_coherency": -0.005241815336491531,
+              "upper_to_lower_db": 75.90463137498227,
+              "upper_power_dbc": 46.30550998768106,
+              "lower_power_dbc": -29.90249950212317,
+              "inphase_to_quadrature_db": -5.8576326271636064e-06,
+              "passing_windows": 0
+            }
+          }
+        },
+        "3995": {
+          "peak_hz_min": 3989.5,
+          "peak_hz_max": 4010.0,
+          "median_line_db": 3.3972864655673667,
+          "min_line_db": 2.6941766807599823,
+          "max_line_db": 3.633316473161457,
+          "above_12db": 0,
+          "windows": 7,
+          "band_medians": {
+            "150-750": {
+              "paired_msc": 0.011137215584592557,
+              "shifted_msc": 0.012959221702780493,
+              "paired_minus_shifted": -0.0013637920412412387,
+              "inphase_coherency": 0.00236318650551429,
+              "upper_to_lower_db": 0.1086030695840334,
+              "upper_power_dbc": 14.623864672531457,
+              "lower_power_dbc": 14.760948564469272,
+              "inphase_to_quadrature_db": -0.0049195913463385005,
+              "passing_windows": 0
+            },
+            "750-1500": {
+              "paired_msc": 0.011781463150999611,
+              "shifted_msc": 0.011687341462118403,
+              "paired_minus_shifted": 0.000242963691678812,
+              "inphase_coherency": 0.002346784082020815,
+              "upper_to_lower_db": -10.95342224866297,
+              "upper_power_dbc": 6.1464328867404046,
+              "lower_power_dbc": 17.1015157489055,
+              "inphase_to_quadrature_db": 0.021578142255049833,
+              "passing_windows": 0
+            },
+            "1500-2800": {
+              "paired_msc": 0.010594820347287625,
+              "shifted_msc": 0.009940895336352699,
+              "paired_minus_shifted": -0.00018359687780617265,
+              "inphase_coherency": -0.0009282918990569806,
+              "upper_to_lower_db": -59.654482768306295,
+              "upper_power_dbc": -41.24134617639908,
+              "lower_power_dbc": 19.490389946687923,
+              "inphase_to_quadrature_db": 6.3781304595041435e-06,
+              "passing_windows": 0
+            },
+            "2800-4000": {
+              "paired_msc": 0.011424727477635024,
+              "shifted_msc": 0.012196940434567986,
+              "paired_minus_shifted": -0.000624340094359542,
+              "inphase_coherency": -0.0017900142475860059,
+              "upper_to_lower_db": -74.50909299675656,
+              "upper_power_dbc": -54.06990422197862,
+              "lower_power_dbc": 19.458338585341085,
+              "inphase_to_quadrature_db": -1.3092267101432476e-05,
+              "passing_windows": 0
+            }
+          }
+        },
+        "5495": {
+          "peak_hz_min": 5480.0,
+          "peak_hz_max": 5509.0,
+          "median_line_db": 2.7064061818189606,
+          "min_line_db": 1.7096750589561902,
+          "max_line_db": 3.360992066327931,
+          "above_12db": 0,
+          "windows": 7,
+          "band_medians": {
+            "150-750": {
+              "paired_msc": 0.06198345752001622,
+              "shifted_msc": 0.0069265300047070795,
+              "paired_minus_shifted": 0.04037140891806158,
+              "inphase_coherency": 0.11920127887027634,
+              "upper_to_lower_db": -54.05275168685054,
+              "upper_power_dbc": 28.518464170955582,
+              "lower_power_dbc": 82.37271412150044,
+              "inphase_to_quadrature_db": -3.379258979301078e-06,
+              "passing_windows": 0
+            },
+            "750-1500": {
+              "paired_msc": 0.012044534636797543,
+              "shifted_msc": 0.013558269017566222,
+              "paired_minus_shifted": -0.001132006703872146,
+              "inphase_coherency": 0.001881302351306083,
+              "upper_to_lower_db": -70.93498561836819,
+              "upper_power_dbc": 20.491416010296977,
+              "lower_power_dbc": 91.57201638241008,
+              "inphase_to_quadrature_db": 4.369128027790719e-06,
+              "passing_windows": 0
+            },
+            "1500-2800": {
+              "paired_msc": 0.01153772992281875,
+              "shifted_msc": 0.013317757085513965,
+              "paired_minus_shifted": -0.001400304497206746,
+              "inphase_coherency": 0.001946025674198737,
+              "upper_to_lower_db": -76.29048232167489,
+              "upper_power_dbc": 18.179651517024446,
+              "lower_power_dbc": 94.8875956237397,
+              "inphase_to_quadrature_db": 2.601110257097185e-06,
+              "passing_windows": 0
+            },
+            "2800-4000": {
+              "paired_msc": 0.013135541489414971,
+              "shifted_msc": 0.012341695175735756,
+              "paired_minus_shifted": 0.0007723715166776269,
+              "inphase_coherency": 0.00026273734729509023,
+              "upper_to_lower_db": -77.26214230696425,
+              "upper_power_dbc": 17.71770634218699,
+              "lower_power_dbc": 95.42516750953736,
+              "inphase_to_quadrature_db": 4.473836558949015e-06,
+              "passing_windows": 0
+            }
+          }
+        }
+      }
+    },
+    "3205": {
+      "file": "web888.web-sdr.net_2026-11-15T10_58_00Z_3205.00_iq.wav",
+      "sha256": "39d8c862b82af3797531f4df53c374c220f89e6d95e8c1746000c445633959f0",
+      "fs": 12000,
+      "n": 2398720,
+      "windows": [
+        {
+          "start_seconds": 16,
+          "centers": {
+            "4995": {
+              "peak_hz": 4995.0,
+              "line_to_local_median_db": 5.372329929618553,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.0,
+                  "highest_hz": 748.0,
+                  "paired_msc": 0.015435547146158926,
+                  "shifted_msc": 0.009897787123149492,
+                  "paired_minus_shifted": 0.005537760023009434,
+                  "inphase_coherency": -0.012095011395948253,
+                  "upper_to_lower_db": -25.573914423926926,
+                  "upper_power_dbc": 5.958366611512243,
+                  "lower_power_dbc": 31.53228103543917,
+                  "inphase_to_quadrature_db": -0.0017907286987571677,
+                  "passes": false
+                }
+              }
+            },
+            "-4995": {
+              "peak_hz": -4992.0,
+              "line_to_local_median_db": 5.95316657801114,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.0,
+                  "highest_hz": 748.0,
+                  "paired_msc": 0.011295201847231675,
+                  "shifted_msc": 0.013073830648429399,
+                  "paired_minus_shifted": -0.0017786288011977236,
+                  "inphase_coherency": -0.010873415612758019,
+                  "upper_to_lower_db": 25.146343784306172,
+                  "upper_power_dbc": 34.743539671929426,
+                  "lower_power_dbc": 9.597195887623258,
+                  "inphase_to_quadrature_db": -0.004073055299639,
+                  "passes": false
+                }
+              }
+            },
+            "3995": {
+              "peak_hz": 4010.0,
+              "line_to_local_median_db": 6.066881822957124,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.0,
+                  "highest_hz": 748.0,
+                  "paired_msc": 0.014135587522036041,
+                  "shifted_msc": 0.010789851597922999,
+                  "paired_minus_shifted": 0.003345735924113042,
+                  "inphase_coherency": 0.010729912601532951,
+                  "upper_to_lower_db": 0.022908730764308462,
+                  "upper_power_dbc": 13.756645194754842,
+                  "lower_power_dbc": 13.733736463990532,
+                  "inphase_to_quadrature_db": 0.2052957795846016,
+                  "passes": false
+                }
+              }
+            },
+            "5495": {
+              "peak_hz": 5482.0,
+              "line_to_local_median_db": 3.301627644853617,
+              "bands": {
+                "150-750": {
+                  "bins": 92,
+                  "lowest_hz": 152.0,
+                  "highest_hz": 516.0,
+                  "paired_msc": 0.01461274133430585,
+                  "shifted_msc": 0.010151227000363845,
+                  "paired_minus_shifted": 0.004461514333942006,
+                  "inphase_coherency": -0.02999619941462318,
+                  "upper_to_lower_db": -6.299316696032359,
+                  "upper_power_dbc": 12.099278799084463,
+                  "lower_power_dbc": 18.398595495116822,
+                  "inphase_to_quadrature_db": -0.15991189553190066,
+                  "passes": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "start_seconds": 56,
+          "centers": {
+            "4995": {
+              "peak_hz": 5002.5,
+              "line_to_local_median_db": 6.980714345482885,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.0,
+                  "highest_hz": 748.0,
+                  "paired_msc": 0.012429501767378491,
+                  "shifted_msc": 0.01152889741795695,
+                  "paired_minus_shifted": 0.0009006043494215413,
+                  "inphase_coherency": -0.01111376232181269,
+                  "upper_to_lower_db": -24.593906109800784,
+                  "upper_power_dbc": 6.160067640283586,
+                  "lower_power_dbc": 30.753973750084374,
+                  "inphase_to_quadrature_db": 0.00015841540075989187,
+                  "passes": false
+                }
+              }
+            },
+            "-4995": {
+              "peak_hz": -4982.5,
+              "line_to_local_median_db": 7.174583991583216,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.0,
+                  "highest_hz": 748.0,
+                  "paired_msc": 0.017227038892303488,
+                  "shifted_msc": 0.018344247887836285,
+                  "paired_minus_shifted": -0.0011172089955327966,
+                  "inphase_coherency": 0.01541917662755057,
+                  "upper_to_lower_db": 22.320692015287385,
+                  "upper_power_dbc": 30.875840574943226,
+                  "lower_power_dbc": 8.555148559655839,
+                  "inphase_to_quadrature_db": 0.047489672584624346,
+                  "passes": false
+                }
+              }
+            },
+            "3995": {
+              "peak_hz": 4010.0,
+              "line_to_local_median_db": 5.923476434472389,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.0,
+                  "highest_hz": 748.0,
+                  "paired_msc": 0.013828085135663637,
+                  "shifted_msc": 0.01245181437540184,
+                  "paired_minus_shifted": 0.0013762707602617968,
+                  "inphase_coherency": -0.0008840588442609922,
+                  "upper_to_lower_db": 1.5743423826028047,
+                  "upper_power_dbc": 14.500516051998439,
+                  "lower_power_dbc": 12.926173669395633,
+                  "inphase_to_quadrature_db": -0.03229568734775646,
+                  "passes": false
+                }
+              }
+            },
+            "5495": {
+              "peak_hz": 5481.5,
+              "line_to_local_median_db": 3.7063016426617774,
+              "bands": {
+                "150-750": {
+                  "bins": 92,
+                  "lowest_hz": 152.0,
+                  "highest_hz": 516.0,
+                  "paired_msc": 0.013108248827021086,
+                  "shifted_msc": 0.01343997662807744,
+                  "paired_minus_shifted": -0.0003317278010563536,
+                  "inphase_coherency": -0.0028708575073487274,
+                  "upper_to_lower_db": -6.103486506641031,
+                  "upper_power_dbc": 11.505652816772953,
+                  "lower_power_dbc": 17.609139323413984,
+                  "inphase_to_quadrature_db": 0.049186871442118835,
+                  "passes": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "start_seconds": 136,
+          "centers": {
+            "4995": {
+              "peak_hz": 5002.5,
+              "line_to_local_median_db": 6.458129370944256,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.0,
+                  "highest_hz": 748.0,
+                  "paired_msc": 0.013930724752635439,
+                  "shifted_msc": 0.010523989585365653,
+                  "paired_minus_shifted": 0.003406735167269786,
+                  "inphase_coherency": -0.00308961999466188,
+                  "upper_to_lower_db": -20.831269404456382,
+                  "upper_power_dbc": 7.4216000268441675,
+                  "lower_power_dbc": 28.252869431300553,
+                  "inphase_to_quadrature_db": -0.026644553862794962,
+                  "passes": false
+                }
+              }
+            },
+            "-4995": {
+              "peak_hz": -4982.0,
+              "line_to_local_median_db": 6.567027389663229,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.0,
+                  "highest_hz": 748.0,
+                  "paired_msc": 0.01213400533625645,
+                  "shifted_msc": 0.015210920379542798,
+                  "paired_minus_shifted": -0.003076915043286348,
+                  "inphase_coherency": 0.012366171150437722,
+                  "upper_to_lower_db": 23.60230600611084,
+                  "upper_power_dbc": 31.270790009314382,
+                  "lower_power_dbc": 7.668484003203542,
+                  "inphase_to_quadrature_db": 0.025529494691184776,
+                  "passes": false
+                }
+              }
+            },
+            "3995": {
+              "peak_hz": 4010.0,
+              "line_to_local_median_db": 4.441067859452818,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.0,
+                  "highest_hz": 748.0,
+                  "paired_msc": 0.016938417692742895,
+                  "shifted_msc": 0.010868162993305747,
+                  "paired_minus_shifted": 0.006070254699437148,
+                  "inphase_coherency": 0.014464724982856017,
+                  "upper_to_lower_db": -2.540752757548627,
+                  "upper_power_dbc": 12.416060482664195,
+                  "lower_power_dbc": 14.95681324021282,
+                  "inphase_to_quadrature_db": 0.09237465266565938,
+                  "passes": false
+                }
+              }
+            },
+            "5495": {
+              "peak_hz": 5483.5,
+              "line_to_local_median_db": 2.5006926051988483,
+              "bands": {
+                "150-750": {
+                  "bins": 92,
+                  "lowest_hz": 152.0,
+                  "highest_hz": 516.0,
+                  "paired_msc": 0.015271311847692329,
+                  "shifted_msc": 0.009222054480397656,
+                  "paired_minus_shifted": 0.006049257367294673,
+                  "inphase_coherency": 0.005436757950517168,
+                  "upper_to_lower_db": -6.282307715473219,
+                  "upper_power_dbc": 12.671615286977962,
+                  "lower_power_dbc": 18.953923002451184,
+                  "inphase_to_quadrature_db": 0.06896368975431293,
+                  "passes": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "start_seconds": 176,
+          "centers": {
+            "4995": {
+              "peak_hz": 4995.0,
+              "line_to_local_median_db": 7.325998407553165,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.0,
+                  "highest_hz": 748.0,
+                  "paired_msc": 0.015031011187230648,
+                  "shifted_msc": 0.009534599776020825,
+                  "paired_minus_shifted": 0.005496411411209823,
+                  "inphase_coherency": -0.017331781415446494,
+                  "upper_to_lower_db": -22.579059141358478,
+                  "upper_power_dbc": 4.026391939093321,
+                  "lower_power_dbc": 26.605451080451804,
+                  "inphase_to_quadrature_db": -0.038087993651054156,
+                  "passes": false
+                }
+              }
+            },
+            "-4995": {
+              "peak_hz": -4982.0,
+              "line_to_local_median_db": 7.3963889015089554,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.0,
+                  "highest_hz": 748.0,
+                  "paired_msc": 0.011832993717335958,
+                  "shifted_msc": 0.01312271358025614,
+                  "paired_minus_shifted": -0.0012897198629201814,
+                  "inphase_coherency": 0.0023579036564186453,
+                  "upper_to_lower_db": 23.324938068961274,
+                  "upper_power_dbc": 31.065878927801567,
+                  "lower_power_dbc": 7.740940858840296,
+                  "inphase_to_quadrature_db": 0.03314424486827155,
+                  "passes": false
+                }
+              }
+            },
+            "3995": {
+              "peak_hz": 4010.0,
+              "line_to_local_median_db": 4.5932733741697165,
+              "bands": {
+                "150-750": {
+                  "bins": 150,
+                  "lowest_hz": 152.0,
+                  "highest_hz": 748.0,
+                  "paired_msc": 0.010678724152668241,
+                  "shifted_msc": 0.011929437286027357,
+                  "paired_minus_shifted": -0.001250713133359116,
+                  "inphase_coherency": -0.02574498386523741,
+                  "upper_to_lower_db": -0.8944526058107748,
+                  "upper_power_dbc": 16.14786506073271,
+                  "lower_power_dbc": 17.042317666543486,
+                  "inphase_to_quadrature_db": -0.1682030837295528,
+                  "passes": false
+                }
+              }
+            },
+            "5495": {
+              "peak_hz": 5482.5,
+              "line_to_local_median_db": 3.204903886455217,
+              "bands": {
+                "150-750": {
+                  "bins": 92,
+                  "lowest_hz": 152.0,
+                  "highest_hz": 516.0,
+                  "paired_msc": 0.013919283080246295,
+                  "shifted_msc": 0.01511930872932001,
+                  "paired_minus_shifted": -0.0012000256490737153,
+                  "inphase_coherency": -0.01053310173057325,
+                  "upper_to_lower_db": -6.799683790082673,
+                  "upper_power_dbc": 13.157129451413203,
+                  "lower_power_dbc": 19.956813241495876,
+                  "inphase_to_quadrature_db": -0.20522902699742113,
+                  "passes": false
+                }
+              }
+            }
+          }
+        }
+      ],
+      "summary": {
+        "4995": {
+          "peak_hz_min": 4995.0,
+          "peak_hz_max": 5002.5,
+          "median_line_db": 6.71942185821357,
+          "min_line_db": 5.372329929618553,
+          "max_line_db": 7.325998407553165,
+          "above_12db": 0,
+          "windows": 4,
+          "band_medians": {
+            "150-750": {
+              "paired_msc": 0.014480867969933043,
+              "shifted_msc": 0.010210888354257572,
+              "paired_minus_shifted": 0.004451573289239804,
+              "inphase_coherency": -0.011604386858880471,
+              "upper_to_lower_db": -23.58648262557963,
+              "upper_power_dbc": 6.059217125897915,
+              "lower_power_dbc": 29.50342159069246,
+              "inphase_to_quadrature_db": -0.014217641280776065,
+              "passing_windows": 0
+            }
+          }
+        },
+        "-4995": {
+          "peak_hz_min": -4992.0,
+          "peak_hz_max": -4982.0,
+          "median_line_db": 6.870805690623222,
+          "min_line_db": 5.95316657801114,
+          "max_line_db": 7.3963889015089554,
+          "above_12db": 0,
+          "windows": 4,
+          "band_medians": {
+            "150-750": {
+              "paired_msc": 0.011983499526796204,
+              "shifted_msc": 0.01416681697989947,
+              "paired_minus_shifted": -0.0015341743320589525,
+              "inphase_coherency": 0.007362037403428183,
+              "upper_to_lower_db": 23.463622037536055,
+              "upper_power_dbc": 31.168334468557973,
+              "lower_power_dbc": 8.148044709248067,
+              "inphase_to_quadrature_db": 0.029336869779728162,
+              "passing_windows": 0
+            }
+          }
+        },
+        "3995": {
+          "peak_hz_min": 4010.0,
+          "peak_hz_max": 4010.0,
+          "median_line_db": 5.258374904321053,
+          "min_line_db": 4.441067859452818,
+          "max_line_db": 6.066881822957124,
+          "above_12db": 0,
+          "windows": 4,
+          "band_medians": {
+            "150-750": {
+              "paired_msc": 0.013981836328849839,
+              "shifted_msc": 0.011398800139666553,
+              "paired_minus_shifted": 0.0023610033421874194,
+              "inphase_coherency": 0.004922926878635979,
+              "upper_to_lower_db": -0.4357719375232332,
+              "upper_power_dbc": 14.12858062337664,
+              "lower_power_dbc": 14.345274852101676,
+              "inphase_to_quadrature_db": 0.03003948265895146,
+              "passing_windows": 0
+            }
+          }
+        },
+        "5495": {
+          "peak_hz_min": 5481.5,
+          "peak_hz_max": 5483.5,
+          "median_line_db": 3.253265765654417,
+          "min_line_db": 2.5006926051988483,
+          "max_line_db": 3.7063016426617774,
+          "above_12db": 0,
+          "windows": 4,
+          "band_medians": {
+            "150-750": {
+              "paired_msc": 0.014266012207276073,
+              "shifted_msc": 0.011795601814220642,
+              "paired_minus_shifted": 0.002064893266442826,
+              "inphase_coherency": -0.006701979618960989,
+              "upper_to_lower_db": -6.290812205752789,
+              "upper_power_dbc": 12.385447043031213,
+              "lower_power_dbc": 18.676259248784003,
+              "inphase_to_quadrature_db": -0.05536251204489091,
+              "passing_windows": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

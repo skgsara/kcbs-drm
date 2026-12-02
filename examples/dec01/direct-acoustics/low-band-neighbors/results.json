@@ -1,0 +1,472 @@
+{
+  "protocol_sha256": "369c9fd28bfa6aee66b2e1baa84a7ac4c19afe54f2892eb8d73531727d1689aa",
+  "folds": [
+    {
+      "fold": 0,
+      "donor_count": 12,
+      "centers_per_donor": 4790,
+      "receipt_sha256": "4488f8eaa42ced315eca0a83b73a63ccf81a4c7422848e73ca55a5124866d445",
+      "model_sha256": "7d24c0f31d472ef10fad8c52e81b39995f85aa5295bb64ccfe4c13e3221419aa",
+      "table_sha256": "7fca689d87cf8d311a4e5c83476d9d022e16bce12006ba5bc138fd4a89daf71c"
+    },
+    {
+      "fold": 1,
+      "donor_count": 12,
+      "centers_per_donor": 4790,
+      "receipt_sha256": "f9642dac17767c9a794aecb26cb3a9b5bcfb6907cff124f9291817d9551e301a",
+      "model_sha256": "3606322e28e748dcd068674cb1d888362d9b9f5b0038e0d4ca7076d43fccd94d",
+      "table_sha256": "acc23778751f4161bdfe8209ac61a538d85f32e0842a5157d921ffbb9e7c5bf7"
+    },
+    {
+      "fold": 2,
+      "donor_count": 12,
+      "centers_per_donor": 4790,
+      "receipt_sha256": "72bb64e42154e30958f848dc833da5f488f0adfef7b40fd854e427e38a62dc9d",
+      "model_sha256": "ad58d16c61423b3236bfbae4e90e1ce2effebeda4aad24941781ee7c872e004d",
+      "table_sha256": "ebd751b9f309ae26441b9287e6481a8e0e2f1c4ece66ec2069709e72f47f2912"
+    },
+    {
+      "fold": 3,
+      "donor_count": 12,
+      "centers_per_donor": 4790,
+      "receipt_sha256": "4dca65de4a0e72d952946f3decca53e8caaf3ac9be5075790c4237bbd67545d7",
+      "model_sha256": "be6bb9459aeae6cd743d87ea5ca09d7360da207c5f981e861c4907d57764a857",
+      "table_sha256": "54b9489015cd8fc5f5f36bb06590b32cf2fdaad8ce6de9a3e30c3f5dc17fe2f6"
+    }
+  ],
+  "sources": [
+    {
+      "source": "librivox-ko-hyun-01",
+      "population": "a1",
+      "frames": 7500,
+      "input_predictions_sha256": "d47b7b6d604ff92ca0cf89739ecf34cb7ee661025aebf82a1405fc2fde3df3a2",
+      "carrier_sha256": "432be28bb5b2603ad157d1cf2543fd0458e18dc938a85d07e265a8d6b6c45fc1",
+      "stock_pcm_sha256": "8106cd8a71d2cdb6c98f1ac4f198cddc6705860e0d4def939a9a80a44f6dcf28",
+      "arms": {
+        "baseline": {
+          "wav_sha256": "c1fc18fcd1b9eb75def9f41bc2911ebc3a6a720d112ea4d6254a60df80179fd7",
+          "estoi": 0.3026022323082464,
+          "low_band_mse": 1.678192648803462,
+          "rms_difference_db": 0.9020908329056466,
+          "clipped_samples": 717
+        },
+        "constant": {
+          "wav_sha256": "a6f90761d45fd5247524ff599e88f078eac55a7321eeb4cdf561d0c16e4344bb",
+          "estoi": 0.30205839898278075,
+          "low_band_mse": 1.6582578217323354,
+          "rms_difference_db": 1.6481143110622498,
+          "clipped_samples": 1004
+        },
+        "linear": {
+          "wav_sha256": "d4ef3c7590613696bed679194948204b109c3d52362cbee6301ca5909544ff24",
+          "estoi": 0.2929324853705836,
+          "low_band_mse": 1.590853230784802,
+          "rms_difference_db": 1.4079237513098324,
+          "clipped_samples": 605
+        },
+        "neighbors": {
+          "wav_sha256": "990170acc41fd7fd4f7a8938c7635810907222d03afa3d040bce78e71fed41eb",
+          "estoi": 0.2980923888075214,
+          "low_band_mse": 1.5743205673840632,
+          "rms_difference_db": 1.4359677898448566,
+          "clipped_samples": 616
+        },
+        "shuffled": {
+          "wav_sha256": "936668b97fba4630c9e1c02a1c742a528168d38dc62892ba5dc2517c680c33b9",
+          "estoi": 0.2982704365755732,
+          "low_band_mse": 1.6151901107598448,
+          "rms_difference_db": 1.4165158552608865,
+          "clipped_samples": 929
+        }
+      },
+      "protocol_sha256": "369c9fd28bfa6aee66b2e1baa84a7ac4c19afe54f2892eb8d73531727d1689aa",
+      "scorer_sha256": "1fe6b1b2f10a4d67ff40e300587e6a7a4b6ac61813811c06f808ec02fc963382"
+    },
+    {
+      "source": "s02",
+      "population": "seoul",
+      "frames": 3000,
+      "input_predictions_sha256": "2c7a8bcf23c51cab74809f8ac45727c94680da27b216e9757e4ad380f7171868",
+      "carrier_sha256": "8c1e7ca62bc6a00df8093bb9e6100105cf4f1e2d6900398d21c479856fdfff38",
+      "stock_pcm_sha256": "e9733b7374d0809f8827f8be8a3f659c4b5063096643b3c07960838284dfc6d8",
+      "arms": {
+        "baseline": {
+          "wav_sha256": "23bf3bcf238849d78b1a8a8893bdb2432cef3ae6c9386e52f9221ebd523babc2",
+          "estoi": 0.19844259698787825,
+          "low_band_mse": 0.8389204546397558,
+          "rms_difference_db": 0.7173391046610174,
+          "clipped_samples": 0
+        },
+        "constant": {
+          "wav_sha256": "c303d5be627997ef18021c8d930709ad10d6ab615ac72683b4ca5919c0c6f72b",
+          "estoi": 0.1982246724578809,
+          "low_band_mse": 0.8330656004451522,
+          "rms_difference_db": 1.3967612584934577,
+          "clipped_samples": 0
+        },
+        "linear": {
+          "wav_sha256": "3a32618e227ef49a55c3c5f19ef1405dc5ee58c23cbd5e41c7bb91e71e10eda4",
+          "estoi": 0.19441495320996474,
+          "low_band_mse": 0.7532578155688057,
+          "rms_difference_db": 0.9192045009552509,
+          "clipped_samples": 0
+        },
+        "neighbors": {
+          "wav_sha256": "033c6415b733049e54965e227351ea5c8c1b162b85d58afd88be30fbb8ece17b",
+          "estoi": 0.19669630140562078,
+          "low_band_mse": 0.7303823114776768,
+          "rms_difference_db": 1.438165602019007,
+          "clipped_samples": 0
+        },
+        "shuffled": {
+          "wav_sha256": "e2080ffcf71c8f798d6c91eeb5850baf3cb2950d09f562b0dea57a79e0abc135",
+          "estoi": 0.19653960972186008,
+          "low_band_mse": 0.8032852033765266,
+          "rms_difference_db": 1.1889629664279626,
+          "clipped_samples": 0
+        }
+      },
+      "protocol_sha256": "369c9fd28bfa6aee66b2e1baa84a7ac4c19afe54f2892eb8d73531727d1689aa",
+      "scorer_sha256": "1fe6b1b2f10a4d67ff40e300587e6a7a4b6ac61813811c06f808ec02fc963382"
+    },
+    {
+      "source": "s11",
+      "population": "seoul",
+      "frames": 3000,
+      "input_predictions_sha256": "716e176515688a2103528f7f9f256f393a06f86dd1869766229d8da01e9aa0b1",
+      "carrier_sha256": "5a469b9e2cd3d89642d24795aa8455a38f3cabcf8795bfe021be438db4412817",
+      "stock_pcm_sha256": "1d80228baf0700749b5771b212fedc75678da882bd6f6ea139f68fbedd164ab1",
+      "arms": {
+        "baseline": {
+          "wav_sha256": "2260ba368c582f67e72a19fc3fdbed6a76e0b814ee39e238d4b8384283ed6e3e",
+          "estoi": 0.19092509433108845,
+          "low_band_mse": 1.2345301633969639,
+          "rms_difference_db": -2.3001205903940614,
+          "clipped_samples": 8
+        },
+        "constant": {
+          "wav_sha256": "74534b5dd69fa5876da5f2902d3bd2cb1521a5863e800e0799f8b323d9cbb718",
+          "estoi": 0.19112342425950474,
+          "low_band_mse": 1.2078046622156409,
+          "rms_difference_db": -1.7166253946411827,
+          "clipped_samples": 10
+        },
+        "linear": {
+          "wav_sha256": "c1215f276cf8b9b45c886bf5dd4612db4b7e30525d42ee0c885cf7c1b1f05691",
+          "estoi": 0.18743048425727538,
+          "low_band_mse": 1.1340270027485402,
+          "rms_difference_db": -2.0062740547399533,
+          "clipped_samples": 8
+        },
+        "neighbors": {
+          "wav_sha256": "51f1b59d08e50baa834f606f17773a7e37e548f7f22713763e61612d3c3ff36a",
+          "estoi": 0.19828789764073754,
+          "low_band_mse": 1.0876032459068392,
+          "rms_difference_db": -1.358982831315567,
+          "clipped_samples": 23
+        },
+        "shuffled": {
+          "wav_sha256": "7db05ba1c6b82aa4996098c082e602aa1a97daa2ac29896f5877490a90eccdf0",
+          "estoi": 0.1918488379949495,
+          "low_band_mse": 1.1644574552437161,
+          "rms_difference_db": -1.8495671431909066,
+          "clipped_samples": 6
+        }
+      },
+      "protocol_sha256": "369c9fd28bfa6aee66b2e1baa84a7ac4c19afe54f2892eb8d73531727d1689aa",
+      "scorer_sha256": "1fe6b1b2f10a4d67ff40e300587e6a7a4b6ac61813811c06f808ec02fc963382"
+    },
+    {
+      "source": "s27",
+      "population": "seoul",
+      "frames": 3000,
+      "input_predictions_sha256": "5fe4c90b5a336428921c7e29a83c7c46380b2cd2eb929085313340f1b7d6f927",
+      "carrier_sha256": "4f7dd37b27183ef37d2a057cf6834566e9d0a09516762bba68b5a69dcf44daa3",
+      "stock_pcm_sha256": "46b3a377cc095f2d65804d385e0026d7245967effda2e64f6eb6119d54a4f2a6",
+      "arms": {
+        "baseline": {
+          "wav_sha256": "2a9f5e3e3ed2401c8c5d82647b40fb6a22b757095e74a70430d25e6ee91e8696",
+          "estoi": 0.27532861587385793,
+          "low_band_mse": 1.007851669661741,
+          "rms_difference_db": 3.4457481271012473,
+          "clipped_samples": 19
+        },
+        "constant": {
+          "wav_sha256": "e740fdf22ac38803922cc2501aecf5c49e3463f611c23de65fdf8f1099ce2dde",
+          "estoi": 0.2752148810213742,
+          "low_band_mse": 1.0077554653800203,
+          "rms_difference_db": 4.374511804563237,
+          "clipped_samples": 65
+        },
+        "linear": {
+          "wav_sha256": "cfba3a11bf26f24f683d55d57ae42e7a7e6a7e59db827b8101e43f0bffd9c2ee",
+          "estoi": 0.2706176205388617,
+          "low_band_mse": 0.9282977375130697,
+          "rms_difference_db": 2.900555972089826,
+          "clipped_samples": 0
+        },
+        "neighbors": {
+          "wav_sha256": "f201ab23bee8d5de92e3788e79feb61702e6336914622bef982bebc142dc7e9a",
+          "estoi": 0.27477754006353433,
+          "low_band_mse": 0.9057124735160991,
+          "rms_difference_db": 3.333394094237913,
+          "clipped_samples": 0
+        },
+        "shuffled": {
+          "wav_sha256": "4cf2a5a0c8a234975ee3e0088fa9d43538940fce2e81c83bfbd8cd48c6831ca9",
+          "estoi": 0.27423101475343775,
+          "low_band_mse": 0.9808532861711531,
+          "rms_difference_db": 4.011573628428447,
+          "clipped_samples": 29
+        }
+      },
+      "protocol_sha256": "369c9fd28bfa6aee66b2e1baa84a7ac4c19afe54f2892eb8d73531727d1689aa",
+      "scorer_sha256": "1fe6b1b2f10a4d67ff40e300587e6a7a4b6ac61813811c06f808ec02fc963382"
+    },
+    {
+      "source": "s36",
+      "population": "seoul",
+      "frames": 3000,
+      "input_predictions_sha256": "d10d90c25ef4788cfa3871462e167912d6a4f88e98332d55ca412777a3b54662",
+      "carrier_sha256": "6896b6de6f3bd771d1157cf5ae43e813a511c01389f0448290868c73166955ce",
+      "stock_pcm_sha256": "5d599be71622300f12d4c9032ac9a6ebf805e4318445c9a99b6e55ff4992581f",
+      "arms": {
+        "baseline": {
+          "wav_sha256": "1f895bba4abbe09a0249c9be3e2ca85219fd21406687997bc71c15c2c752bb78",
+          "estoi": 0.30561768149590435,
+          "low_band_mse": 0.9996918872224014,
+          "rms_difference_db": 5.357679874319114,
+          "clipped_samples": 26
+        },
+        "constant": {
+          "wav_sha256": "94122e3443c99c5f90eb7ed07197e7b30535cb8d620264dbccb5e46834b00779",
+          "estoi": 0.30498402608786157,
+          "low_band_mse": 1.0045358722073208,
+          "rms_difference_db": 6.099057896973096,
+          "clipped_samples": 32
+        },
+        "linear": {
+          "wav_sha256": "9407691c98a4bc95e061c1e2ac940e49c44586000a838637f81dcdea3aa8ec75",
+          "estoi": 0.3013511039703831,
+          "low_band_mse": 0.9328915197439331,
+          "rms_difference_db": 5.3433691213697045,
+          "clipped_samples": 11
+        },
+        "neighbors": {
+          "wav_sha256": "ee8c891e5956175d85b62694f4d962850486b6793d13c2a957f2b2db58c5bfdc",
+          "estoi": 0.30589459143294334,
+          "low_band_mse": 0.8987714476069505,
+          "rms_difference_db": 5.260820926723365,
+          "clipped_samples": 13
+        },
+        "shuffled": {
+          "wav_sha256": "6b26a501b476acf4431840489b9c3e073610f36d2eb9883c5556c26ff6474f82",
+          "estoi": 0.3044424822182122,
+          "low_band_mse": 0.971489646305508,
+          "rms_difference_db": 5.6233411406206235,
+          "clipped_samples": 14
+        }
+      },
+      "protocol_sha256": "369c9fd28bfa6aee66b2e1baa84a7ac4c19afe54f2892eb8d73531727d1689aa",
+      "scorer_sha256": "1fe6b1b2f10a4d67ff40e300587e6a7a4b6ac61813811c06f808ec02fc963382"
+    },
+    {
+      "source": "librivox-en-spc160-duringmusic",
+      "population": "a1",
+      "frames": 2284,
+      "input_predictions_sha256": "aaa8957866d023fb418de2a7cb13a60386d2cb500005b437228956642998898d",
+      "carrier_sha256": "587c1d4146c4c6f1d27393f054982c1743b3405113cd3a4dbb5ea30698f7fdb1",
+      "stock_pcm_sha256": "99fa684dae568fe1eaa6c6fe76dbf11d6b53d93fb54b6e252d502028426f8e1e",
+      "arms": {
+        "baseline": {
+          "wav_sha256": "c26bcd14d97e25687a2eb5f90a5b1546570734fd5afe542b4fca10b95bbdb8f4",
+          "estoi": 0.3551274468928968,
+          "low_band_mse": 1.2243357284996113,
+          "rms_difference_db": 0.17850836848416607,
+          "clipped_samples": 57
+        },
+        "constant": {
+          "wav_sha256": "6c6a97c8dd5daebb9f5585c1fe216e459392b3fc4103fced6c89675787d9584f",
+          "estoi": 0.35510865331250774,
+          "low_band_mse": 1.2456590362246713,
+          "rms_difference_db": 0.6636284337528032,
+          "clipped_samples": 63
+        },
+        "linear": {
+          "wav_sha256": "3dee1fc99d9de20f730b32541f07477508077bd4f2cc908930adc81cdf283d56",
+          "estoi": 0.35082022729495926,
+          "low_band_mse": 1.2459428373458015,
+          "rms_difference_db": 1.000748968999462,
+          "clipped_samples": 33
+        },
+        "neighbors": {
+          "wav_sha256": "21eff3f0453c008801ccb0a5c8bebd6a0b709ee80484b46c68750a8b673dcc95",
+          "estoi": 0.35262589589229143,
+          "low_band_mse": 1.2260318276482163,
+          "rms_difference_db": 1.2530198757057112,
+          "clipped_samples": 41
+        },
+        "shuffled": {
+          "wav_sha256": "67d3b931e7960a88e30f690a44d8c5bc0383e4cc02fd2e3c261ab0ba044f5087",
+          "estoi": 0.35632643512122636,
+          "low_band_mse": 1.2721795566218521,
+          "rms_difference_db": 0.8735210036422726,
+          "clipped_samples": 65
+        }
+      },
+      "protocol_sha256": "369c9fd28bfa6aee66b2e1baa84a7ac4c19afe54f2892eb8d73531727d1689aa",
+      "scorer_sha256": "1fe6b1b2f10a4d67ff40e300587e6a7a4b6ac61813811c06f808ec02fc963382"
+    },
+    {
+      "source": "librivox-en-spc160-withaflower",
+      "population": "a1",
+      "frames": 2412,
+      "input_predictions_sha256": "c027386aad5c9243475cc0de3a455b12d0179bec50bb21fac875ec35608483ef",
+      "carrier_sha256": "a2062afba825ca2298ff8ff71e6e7fbf097ef9c1b51c372e18d8dea3feead39a",
+      "stock_pcm_sha256": "2be88a1f155b0b404a1423c49e400aef128259633e56281f349f6dfc7a5e713c",
+      "arms": {
+        "baseline": {
+          "wav_sha256": "9233f74e6e387a0321544fed8e3b466f72b77b38db641631d2f48bf37eba86e3",
+          "estoi": 0.35086645992692367,
+          "low_band_mse": 0.9528392090710448,
+          "rms_difference_db": 1.8967463107895985,
+          "clipped_samples": 1595
+        },
+        "constant": {
+          "wav_sha256": "0e1a18d3843b3043fe76c5ac9d5910841c1a56a9afacd057691b1a39863ae916",
+          "estoi": 0.35106803834803274,
+          "low_band_mse": 0.9453203834864321,
+          "rms_difference_db": 2.2774907720348643,
+          "clipped_samples": 1701
+        },
+        "linear": {
+          "wav_sha256": "cbf88cb5ce8c08c1e27f3da4a4fd5e92f54591314cd518acf3271afc98513c2b",
+          "estoi": 0.3540510986396754,
+          "low_band_mse": 0.9092686607539863,
+          "rms_difference_db": 2.08902431286196,
+          "clipped_samples": 875
+        },
+        "neighbors": {
+          "wav_sha256": "b53d9019ffd39f283836a62970e4d0cc463900d48e05af0a7bc97defaadc3ec9",
+          "estoi": 0.358289492068729,
+          "low_band_mse": 0.9251862486376926,
+          "rms_difference_db": 2.0568803998798306,
+          "clipped_samples": 1060
+        },
+        "shuffled": {
+          "wav_sha256": "85d0fef1ad21f8ec2fd99663a9dda2d7a9976136f50f63dd59ec7be0576aabce",
+          "estoi": 0.35176659565302737,
+          "low_band_mse": 0.9708116537730213,
+          "rms_difference_db": 2.0323993610381383,
+          "clipped_samples": 1422
+        }
+      },
+      "protocol_sha256": "369c9fd28bfa6aee66b2e1baa84a7ac4c19afe54f2892eb8d73531727d1689aa",
+      "scorer_sha256": "1fe6b1b2f10a4d67ff40e300587e6a7a4b6ac61813811c06f808ec02fc963382"
+    },
+    {
+      "source": "librivox-en-spc160-anticipation",
+      "population": "a1",
+      "frames": 2422,
+      "input_predictions_sha256": "f6f10cac21186dac2eaf96a645a4ce52d520255a09cfb776b3442c46b2527564",
+      "carrier_sha256": "8dfef2c6a04f40ef7729113eaecba85d6313e56cfccfa85686d5992574dc8fef",
+      "stock_pcm_sha256": "2e2fdce7980c2826e86a2adaba69068519453a7c8bbff90e102268788fe0e8de",
+      "arms": {
+        "baseline": {
+          "wav_sha256": "99bad180292f5e7a9a6f918b1e27801328fc043ec217564731ef4713a76f9b82",
+          "estoi": 0.3680163472136392,
+          "low_band_mse": 1.6654614015018618,
+          "rms_difference_db": 1.8077665121218525,
+          "clipped_samples": 372
+        },
+        "constant": {
+          "wav_sha256": "5127cb766fecf2a997d08ce7ab6b912e1d8cedb93f658e0707d7cd073a2f235a",
+          "estoi": 0.3680324016589837,
+          "low_band_mse": 1.665782068934177,
+          "rms_difference_db": 2.4297842776946483,
+          "clipped_samples": 508
+        },
+        "linear": {
+          "wav_sha256": "fbdde806e50e2a4a5a66ac69462a0adde755c715414aff26bf498735e9ec86c2",
+          "estoi": 0.3592927179470662,
+          "low_band_mse": 1.680476835660109,
+          "rms_difference_db": 2.4542145925370074,
+          "clipped_samples": 405
+        },
+        "neighbors": {
+          "wav_sha256": "1c42753b3e19285ff5d23ab6dc0f95fc917f6d426fdddbec370b2670973c5f02",
+          "estoi": 0.36641444997212225,
+          "low_band_mse": 1.7033401162328772,
+          "rms_difference_db": 2.5254880075401838,
+          "clipped_samples": 399
+        },
+        "shuffled": {
+          "wav_sha256": "41c4888a8c672c39366d80652ef011c3d7f436125db57ec6af0f195293159d47",
+          "estoi": 0.36617674999560657,
+          "low_band_mse": 1.70962432773893,
+          "rms_difference_db": 2.545256742181732,
+          "clipped_samples": 571
+        }
+      },
+      "protocol_sha256": "369c9fd28bfa6aee66b2e1baa84a7ac4c19afe54f2892eb8d73531727d1689aa",
+      "scorer_sha256": "1fe6b1b2f10a4d67ff40e300587e6a7a4b6ac61813811c06f808ec02fc963382"
+    }
+  ],
+  "cohorts": {
+    "a1": {
+      "baseline": {
+        "median_estoi": 0.3529969534099102,
+        "median_paired_estoi_gain": 0.0,
+        "median_low_band_mse_reduction_percent": 0.0
+      },
+      "constant": {
+        "median_estoi": 0.35308834583027027,
+        "median_paired_estoi_gain": -1.369567522280235e-06,
+        "median_low_band_mse_reduction_percent": 0.38492151366760763
+      },
+      "linear": {
+        "median_estoi": 0.3524356629673173,
+        "median_paired_estoi_gain": -0.006515424432255279,
+        "median_low_band_mse_reduction_percent": 1.8355646460138377
+      },
+      "neighbors": {
+        "median_estoi": 0.3554576939805102,
+        "median_paired_estoi_gain": -0.002051724121061166,
+        "median_low_band_mse_reduction_percent": 1.381816109134465
+      },
+      "shuffled": {
+        "median_estoi": 0.35404651538712684,
+        "median_paired_estoi_gain": -0.0004697307459644584,
+        "median_low_band_mse_reduction_percent": -2.2689461412225165
+      }
+    },
+    "seoul": {
+      "baseline": {
+        "median_estoi": 0.2368856064308681,
+        "median_paired_estoi_gain": 0.0,
+        "median_low_band_mse_reduction_percent": 0.0
+      },
+      "constant": {
+        "median_estoi": 0.23671977673962755,
+        "median_paired_estoi_gain": -0.00016582969124054325,
+        "median_low_band_mse_reduction_percent": 0.3537244292825481
+      },
+      "linear": {
+        "median_estoi": 0.23251628687441322,
+        "median_paired_estoi_gain": -0.00414711065171737,
+        "median_low_band_mse_reduction_percent": 8.017210789110452
+      },
+      "neighbors": {
+        "median_estoi": 0.23653271885213595,
+        "median_paired_estoi_gain": -0.0001370829366423021,
+        "median_low_band_mse_reduction_percent": 11.01789608860468
+      },
+      "shuffled": {
+        "median_estoi": 0.2353853122376489,
+        "median_paired_estoi_gain": -0.00113640019905617,
+        "median_low_band_mse_reduction_percent": 3.5344221093106922
+      }
+    }
+  },
+  "broadcast_transfer_gate": false
+}

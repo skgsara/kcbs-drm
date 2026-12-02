@@ -1,0 +1,52 @@
+{
+  "code_sha256": "e31a122b3ea463a52fb5fedcbdab13fd9f9d4bb4e1e4da614669520ef79fd19e",
+  "model_sha256": "5f19ee30099d7d9cc9637ed2feb30702b7b96d7d8beeb18b624e2d5c1eb8c01c",
+  "builder_sha256": "cf85c4fa634a6d8ee3e4aef962de08dfdd0a7ed8454dfab546ff45313b3b8ee5",
+  "synth_halo_words": 20,
+  "receiver": {
+    "3205": {
+      "total_received_words": 1320,
+      "scored_words": 600,
+      "frozen_ridge_sha256": "ef5911937b29b423148a25e8800bb789faaf43bcff9857d78f5cbf1ec06dce98",
+      "frozen_corrected_bands_sha256": "1b37515fa466783031ad4b1d1fe28b7dc0e71584d94a53ea0e2464b11a6aecea",
+      "complete_pcm_sha256": "7942a020c66baee812d41187bdf29e0be7092c188b717f1263af0f5a0bac5b91",
+      "scored_pcm_sha256": "cafb88b9e4a7463d250e6e86d8b36e5b9f187356c0379a53b5cd8dfea96ab62b",
+      "verified_chunk_sizes": [
+        73,
+        256,
+        512,
+        1321
+      ],
+      "all_complete_samples_identical": true
+    },
+    "6140": {
+      "total_received_words": 1340,
+      "scored_words": 600,
+      "frozen_ridge_sha256": "6fe09b55b6281f3fcee8decea0c22b68310d21fa7177776902b10f41e01744d0",
+      "frozen_corrected_bands_sha256": "15beeac35216a5d787364a76d050fdae61c4bc78438289005771849ba4e7b6e7",
+      "complete_pcm_sha256": "ad1cb112d8e58605482814ab328ec2e9bfdf74a32b25f59fe3acc8c86273c67d",
+      "scored_pcm_sha256": "cafb88b9e4a7463d250e6e86d8b36e5b9f187356c0379a53b5cd8dfea96ab62b",
+      "verified_chunk_sizes": [
+        73,
+        256,
+        512,
+        1341
+      ],
+      "all_complete_samples_identical": true
+    }
+  },
+  "isolated_runtime_sha256": "7942a020c66baee812d41187bdf29e0be7092c188b717f1263af0f5a0bac5b91",
+  "file_boundary": {
+    "production_file_words": 90000,
+    "artificial_origin_native_word": 2631203520,
+    "real_native_split_word": 2631293520,
+    "compared_radio_words": 1320,
+    "exact": true,
+    "eight_words_straddling_split_pcm_sha256": "fe008cd5360f4128c7ae82876cf6977e14c25e2944f116aae30258381d4134ea",
+    "layout_test": "One earlier separated fixture word places the 30-minute file boundary inside the genuine RF run."
+  },
+  "placeholder_invariance": true,
+  "one_word_blocks_and_singleton_run": true,
+  "research_manifest_sha256": "5efc31ef2b1b7d91174c4504c583d13ea8869281355e773ff6b17fd8c9471685",
+  "verification_sha256": "bb144d614cd0c535d9d434a0e8ecf1c01f1aa59fa04c7f60c1922f428614d817"
+}

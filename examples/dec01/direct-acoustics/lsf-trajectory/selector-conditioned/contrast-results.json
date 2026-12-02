@@ -1,0 +1,146 @@
+{
+  "protocol_sha256": "94f7aec8de12a652facb0fb1541da942a51ebb2ba57c9aa0cdae3468419aca53",
+  "code_sha256": "22a40d1687c857211b0254a4a15a5f8c9042e78e089fe326789214f9c0c61e1b",
+  "base_code_sha256": "4e0311fabe75200a39275a8c52e7518823822c98f4c37c53bc322679b92612b2",
+  "trace_code_sha256": "847d3d4b0d97707675306311ece985bd58c4b2faf9b8555eac8996d85242e807",
+  "calibration": [
+    "s08",
+    "s18",
+    "s28",
+    "s38"
+  ],
+  "direct_gain": 0.19308588393540044,
+  "training": [
+    "s01",
+    "s03",
+    "s06",
+    "s08",
+    "s12",
+    "s13",
+    "s16",
+    "s18",
+    "s21",
+    "s23",
+    "s26",
+    "s28",
+    "s31",
+    "s33",
+    "s37",
+    "s38"
+  ],
+  "held": [
+    "s02",
+    "s11",
+    "s27",
+    "s36"
+  ],
+  "calibration_words": 7955,
+  "files": {
+    "s02": {
+      "projection_sha256": "7d9dd06373d73c64fd08c74e505064d35fb52afaf0aef216ada4818454b6fc42",
+      "eligible": 1359,
+      "forecast": {
+        "matched": "fadd7386ec796477b7b413d2849e49e618fd23e28eac9221baebae044e327f44",
+        "displaced": "26fe17b3ab5b8d57f72acb99869c74011a1a3c720a329434395ec77cee8f48b2",
+        "ordered": "f78ea512eb1f3c73f660c06ef6417f8cd512215c9fc7d1c7c96f81346d817574"
+      }
+    },
+    "s11": {
+      "projection_sha256": "80754159c41b3fbf906b6833f0d7df28b08217f7aec9ef4eb9e200e0d404ef1b",
+      "eligible": 1489,
+      "forecast": {
+        "matched": "2e2c4b222f88670b1d92af84ca5b00c35fb732096dbfa731f4e6ab569ddc17fc",
+        "displaced": "ab2b3aa1f0865b74d10dd98702519f0dd4cd39123e6368fd59d2681023cfb0db",
+        "ordered": "251b3f3f9be406ac3df1eb07bb15af3c18b3b1a47975ae0a528f9506de610e35"
+      }
+    },
+    "s27": {
+      "projection_sha256": "0b04b572aa84fb5f80378d6f241a865df28e4bc5cb24f767a7228d654d533520",
+      "eligible": 1854,
+      "forecast": {
+        "matched": "05ea8c2de088232ab0c97d322ce809ff6f4c7daf26c2f62b6f4bc47400defa63",
+        "displaced": "80dd553e46c04fa536db1909d47a305f38557aa8c37bc8e859740a8363582f87",
+        "ordered": "08db72f99b821bea67e8b1387e6a4293ab614ae856e399d8aedd6ffe16c705c2"
+      }
+    },
+    "s36": {
+      "projection_sha256": "b720a813dfcb1f9ccf34bde45b9e4dfc3be284419f5dc4a8d6858a8241ebbdc6",
+      "eligible": 1792,
+      "forecast": {
+        "matched": "1626fe263073ce4ba9b8bf21095231751cf5bb0c07be9bcb99142e7a682e1fd5",
+        "displaced": "9d2a9f5e41aadc5cc73a2815cfa54e32544d2293522a76366ce21ef72e1c0bca",
+        "ordered": "ead66aa1f13a4e499db3722a731bca298c573e8e99ce05439bde54254e9bb858"
+      }
+    }
+  },
+  "scored": {
+    "s02": {
+      "matched": {
+        "rmse_hz": 129.01824602489103,
+        "low8_rmse_hz": 140.0521988628049
+      },
+      "displaced": {
+        "rmse_hz": 129.65852573576558,
+        "low8_rmse_hz": 140.76560955563025
+      },
+      "ordered": {
+        "rmse_hz": 129.11629010800513,
+        "low8_rmse_hz": 140.14915896884048
+      }
+    },
+    "s11": {
+      "matched": {
+        "rmse_hz": 162.63757637888995,
+        "low8_rmse_hz": 177.37915482885185
+      },
+      "displaced": {
+        "rmse_hz": 163.1631454793739,
+        "low8_rmse_hz": 178.10742303923672
+      },
+      "ordered": {
+        "rmse_hz": 163.0685689155099,
+        "low8_rmse_hz": 177.93915087920044
+      }
+    },
+    "s27": {
+      "matched": {
+        "rmse_hz": 154.97043339180163,
+        "low8_rmse_hz": 163.7902351064375
+      },
+      "displaced": {
+        "rmse_hz": 155.62712477022978,
+        "low8_rmse_hz": 164.8704255622499
+      },
+      "ordered": {
+        "rmse_hz": 155.34582461399555,
+        "low8_rmse_hz": 164.59132229600607
+      }
+    },
+    "s36": {
+      "matched": {
+        "rmse_hz": 156.87285207426254,
+        "low8_rmse_hz": 166.90930707620763
+      },
+      "displaced": {
+        "rmse_hz": 157.26152047318072,
+        "low8_rmse_hz": 167.52917937615405
+      },
+      "ordered": {
+        "rmse_hz": 156.8997825618321,
+        "low8_rmse_hz": 167.0289382908018
+      }
+    }
+  },
+  "prediction_seal_sha256": "cd19758dc9d1a15295214c6f01d1b710aeb1d3e902b8350a2ac6e0434c82f140",
+  "pooled_rmse_hz": {
+    "matched": 152.30084202896566,
+    "displaced": 152.8443360270559,
+    "ordered": 152.54054749123054
+  },
+  "wins": {
+    "ordered": 4,
+    "displaced": 4
+  },
+  "gain": 0.0015714212791759774,
+  "waveform_eligible": false
+}

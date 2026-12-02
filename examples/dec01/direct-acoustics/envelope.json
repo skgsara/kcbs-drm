@@ -1,0 +1,262 @@
+{
+  "method": "Within-source association on A1 synthetic development speech only",
+  "protocol_sha256": "c55e20eb55ef17dfa699eb908343a7f11dca9612a9f94223a346fecbd8ee1f26",
+  "scorer_sha256": "9ba0b9820b516299d3385d6e951e5840e63d4793565f65d368d6603e08a8fe24",
+  "extractor_sha256": "e6eb56615c6ac524da8c23379f7d11cb298ad0e13614c79441f47b91e5f7d370",
+  "encoder_sha256": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7",
+  "decoder_sha256": "e07384175dad995379fb738a79e949cd2d25b002f65ad0fa6bda6b8f7a1f0184",
+  "sources": [
+    {
+      "source": "librivox-ko-hyun-01",
+      "source_sha256": "ed452141858a7573edca5254cf4ba1150dfb22d32dbb57f688a6ee424aa78c02",
+      "stream_sha256": "b4c2bfb0b5d55bc439e1ca05ad2cdb24079229e290916e1cce4704b534f1cbf3",
+      "pcm_sha256": "1bb434f09743a11b119ab3dd681cca7b315e2b960ea249dadef894c22294e86b",
+      "frames": 7500,
+      "eligible": 4424,
+      "coverage": 0.589867,
+      "mode_octets": {
+        "0x50": {
+          "n": 209,
+          "rho": 0.191469,
+          "shuffled_rho": -0.031579
+        },
+        "0x51": {
+          "n": 702,
+          "rho": 0.678003,
+          "shuffled_rho": -0.012633
+        },
+        "0x52": {
+          "n": 346,
+          "rho": -0.10104,
+          "shuffled_rho": 0.025623
+        },
+        "0x53": {
+          "n": 596,
+          "rho": 0.501665,
+          "shuffled_rho": -0.068518
+        },
+        "0x58": {
+          "n": 1165,
+          "rho": 0.461977,
+          "shuffled_rho": 0.010333
+        },
+        "0x59": {
+          "n": 947,
+          "rho": 0.416113,
+          "shuffled_rho": -0.025746
+        },
+        "0x5a": {
+          "n": 242,
+          "rho": 0.571318,
+          "shuffled_rho": -0.020967
+        },
+        "0x5b": {
+          "n": 217,
+          "rho": 0.349324,
+          "shuffled_rho": -0.056466
+        }
+      },
+      "families": {
+        "generic": {
+          "n": 1853,
+          "rho": 0.432674,
+          "shuffled_rho": 0.011686
+        },
+        "voiced": {
+          "n": 2571,
+          "rho": 0.454862,
+          "shuffled_rho": 0.003341
+        }
+      }
+    },
+    {
+      "source": "librivox-en-spc160-duringmusic",
+      "source_sha256": "ff853bd1263f8fed9f727ad78c716c964fa1f2ad8d61c4c6061dec6402500b10",
+      "stream_sha256": "e32be02b138700c038a2fdaec058795e62cf7492d76fee8204c0d38a9252dbf7",
+      "pcm_sha256": "a15fa7ee1a245dd8720029b117459a903e1bdb010f27d5170a0f3cbf1a2abfb7",
+      "frames": 2284,
+      "eligible": 1423,
+      "coverage": 0.62303,
+      "mode_octets": {
+        "0x50": {
+          "n": 186,
+          "rho": 0.540284,
+          "shuffled_rho": -0.007487
+        },
+        "0x51": {
+          "n": 268,
+          "rho": 0.677669,
+          "shuffled_rho": 0.020696
+        },
+        "0x52": {
+          "n": 139,
+          "rho": 0.551692,
+          "shuffled_rho": 0.001514
+        },
+        "0x53": {
+          "n": 295,
+          "rho": 0.711122,
+          "shuffled_rho": -0.014398
+        },
+        "0x58": {
+          "n": 400,
+          "rho": 0.608947,
+          "shuffled_rho": -0.000871
+        },
+        "0x59": {
+          "n": 70,
+          "rho": 0.726374,
+          "shuffled_rho": -0.050735
+        },
+        "0x5a": {
+          "n": 39,
+          "rho": 0.307454,
+          "shuffled_rho": 0.286693
+        },
+        "0x5b": {
+          "n": 26,
+          "rho": 0.73994,
+          "shuffled_rho": 0.324953
+        }
+      },
+      "families": {
+        "generic": {
+          "n": 888,
+          "rho": 0.624863,
+          "shuffled_rho": -0.001999
+        },
+        "voiced": {
+          "n": 535,
+          "rho": 0.607216,
+          "shuffled_rho": 0.032576
+        }
+      }
+    },
+    {
+      "source": "librivox-en-spc160-withaflower",
+      "source_sha256": "f76de68d452937db825456a3cfc7f76a248fb73dcb1e6ce441114652a1855e14",
+      "stream_sha256": "54767e310b47bca2f62c6f9f252aac581d275439424eea245134206db18608ff",
+      "pcm_sha256": "8917ae6e34dd61e86b0337a765f791601eaa4cb7ecf733ab21715f0cf3800d67",
+      "frames": 2412,
+      "eligible": 1275,
+      "coverage": 0.528607,
+      "mode_octets": {
+        "0x50": {
+          "n": 83,
+          "rho": 0.758495,
+          "shuffled_rho": -0.045378
+        },
+        "0x51": {
+          "n": 242,
+          "rho": 0.541987,
+          "shuffled_rho": 0.008485
+        },
+        "0x52": {
+          "n": 191,
+          "rho": 0.601978,
+          "shuffled_rho": 0.080272
+        },
+        "0x53": {
+          "n": 200,
+          "rho": 0.580515,
+          "shuffled_rho": 0.162108
+        },
+        "0x58": {
+          "n": 325,
+          "rho": 0.48314,
+          "shuffled_rho": 0.076683
+        },
+        "0x59": {
+          "n": 172,
+          "rho": 0.621788,
+          "shuffled_rho": -0.012388
+        },
+        "0x5a": {
+          "n": 32,
+          "rho": 0.251388,
+          "shuffled_rho": 0.333647
+        },
+        "0x5b": {
+          "n": 30,
+          "rho": 0.58116,
+          "shuffled_rho": -0.039741
+        }
+      },
+      "families": {
+        "generic": {
+          "n": 716,
+          "rho": 0.608799,
+          "shuffled_rho": 0.07611
+        },
+        "voiced": {
+          "n": 559,
+          "rho": 0.525562,
+          "shuffled_rho": 0.053271
+        }
+      }
+    },
+    {
+      "source": "librivox-en-spc160-anticipation",
+      "source_sha256": "02201621eb172d9969a3d4a735ae7f680520663ddc112963399109d3792b5618",
+      "stream_sha256": "7e04d59a58dff251f128891501d12105133e170f22c5e09357415fc4cc16769b",
+      "pcm_sha256": "728fe8c06fe6bb8d056a5d8b39d40e53608411c2d1a9df94493af44cb550146e",
+      "frames": 2422,
+      "eligible": 1736,
+      "coverage": 0.716763,
+      "mode_octets": {
+        "0x50": {
+          "n": 199,
+          "rho": 0.815142,
+          "shuffled_rho": -0.089526
+        },
+        "0x51": {
+          "n": 260,
+          "rho": 0.816598,
+          "shuffled_rho": 0.084301
+        },
+        "0x52": {
+          "n": 408,
+          "rho": 0.766685,
+          "shuffled_rho": 0.02102
+        },
+        "0x53": {
+          "n": 247,
+          "rho": 0.67162,
+          "shuffled_rho": -0.028593
+        },
+        "0x58": {
+          "n": 307,
+          "rho": 0.43587,
+          "shuffled_rho": 0.046451
+        },
+        "0x59": {
+          "n": 189,
+          "rho": 0.516791,
+          "shuffled_rho": -0.06763
+        },
+        "0x5a": {
+          "n": 72,
+          "rho": 0.682993,
+          "shuffled_rho": 0.052436
+        },
+        "0x5b": {
+          "n": 54,
+          "rho": 0.511794,
+          "shuffled_rho": 0.017507
+        }
+      },
+      "families": {
+        "generic": {
+          "n": 1114,
+          "rho": 0.746818,
+          "shuffled_rho": 0.005065
+        },
+        "voiced": {
+          "n": 622,
+          "rho": 0.483104,
+          "shuffled_rho": 0.002664
+        }
+      }
+    }
+  ]
+}

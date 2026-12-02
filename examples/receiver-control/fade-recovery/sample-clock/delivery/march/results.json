@@ -1,0 +1,895 @@
+{
+  "protocol_sha256": "a6be59e4a3b5d6552bc327f1a107dde19e8fd36f2dd98c2d7a4ea633e6a29933",
+  "verifier_sha256": "40e3ee7930022e30201a8cf9301bb7b57191a52a6431ed9cad4f7b0a91efc9ab",
+  "release": {
+    "commit": "36598a1211498308b5554d28d75f805fb3818dc8",
+    "manifest": "33cc125a66e0cce619b1ba6c7494ce9a593dbbeffaab1dff30739a6a44ef2871",
+    "pinned_files": 120,
+    "pinned_bytes": 94865369,
+    "input_sha256": "11b057d569cfc2e803d6bf1799c99f12693f56aa36cf7bb47d09a47267633beb",
+    "original_source": "recordings/hl5ntr.ddns.net_2026-03-16T19_53_42Z_3205.000_iq.wav",
+    "argv": [
+      "python",
+      "-B",
+      "scripts/listen_kcbs_iq.py",
+      "input.wav",
+      "out",
+      "--recover-sample-clock",
+      "--station-speech",
+      "--bundled-pitch",
+      "--stable-music"
+    ],
+    "duration_wall_seconds": 627.754,
+    "staging_seconds": 1.715,
+    "process_entries": [
+      "listen_kcbs_iq.py",
+      "receive_drm_iq.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "demod_iq_window.py",
+      "estimate_kcbs_speech.py"
+    ],
+    "native_open_counts": {
+      "ALLOW/input": 159,
+      "ALLOW/weights": 4
+    },
+    "only_recording": "input.wav",
+    "excluded_graph_imports": [
+      "onnx",
+      "onnxruntime",
+      "google.protobuf"
+    ],
+    "preflight_denials": [
+      "/workspace/dprk-drm/recordings/hl5ntr.ddns.net_2026-03-16T19_53_42Z_3205.000_iq.wav",
+      "/workspace/dprk-drm/work/original-iq-listening/member-3205-music.flac",
+      "/workspace/dprk-drm/models/kcbs-korean-acoustic-layer9.onnx"
+    ],
+    "native_guard_sha": "da1c26f096d88bfa5febf86d3de14d0c123a48ece551284cd5ffce7067546ed2",
+    "python_guard_sha": "8da9aa3c4aaac045b907b4896e86e61814202137e3700205db52cfd4d1fc8648",
+    "native_dream_sha": "3f24768b2a3075ad8cd4be6ada18dadaf695f69ffbb90b6fd38a175459471a82",
+    "native_libraries": {
+      "libspeexdsp.so.1": "1807fc27993c37d92c7e802baf1829f812f80ed4a4ef635411958012cdfffd56",
+      "libfftw3.so.3": "cd2c5964adadc66703a8c88cd308bf4bf75fc674e6490559482fdbfa182dc6cb",
+      "libpcap.so.0.8": "221fe09f13b357ef354caf2209c886f1c1f8161c5b26ff8ab73afa47dd922f28",
+      "libfdk-aac.so.2": "55442f713dddef67ee27c8e3c3f6f76f5e8fd34d6cb4c1c72770a4e41fb32458",
+      "libsndfile.so.1": "643e4862f5847d6e5ecb442222d93735a6d4190283df26d4b63d104141a9a056"
+    },
+    "stage_code_sha": "c4b7c53a927db5596288d01d67219d4bacefd3fdd0c84ee13d36ca8e03eb4230"
+  },
+  "input_sample_pairs": 10921472,
+  "input_rate_hz": 12000,
+  "elapsed_input_seconds": 910.1226666666666,
+  "receiver_status": "transport_only",
+  "services": [
+    {
+      "service_id": "A00002",
+      "short_id": 0,
+      "audio_ca": 0,
+      "language_code": 0,
+      "service": "data",
+      "service_descriptor": 0,
+      "data_ca": 0,
+      "count": 2271
+    }
+  ],
+  "delivery_report": "e6642a53045cbccd7b18f6d9787a7f04aa13cf101dc726c011582f2920c0ef12",
+  "native_report": "164082213b71e024aeaaff7e9ef8d3f89e9a9ce2451bf7493d364fa9f6951624",
+  "final_stage_regular_file_bytes": 401331318,
+  "radio": {
+    "independent_native_experiment": "f1f9deb5ac8a87123331fee54b76b0f56fb49fc3bed925c62efefb1b657abfbf",
+    "final": {
+      "packets": 8926,
+      "units": 2219,
+      "groups": 728,
+      "slots_with_any_direct_bits": 44661,
+      "slots_with_mode": 44655,
+      "direct_bits": 7855600,
+      "all_direct_words": 44621,
+      "longest_run": 23570,
+      "wire_witnesses": 114771,
+      "hashes": {
+        "packets.npz": "198f12c7b0ea84f02b9fb2047cf1a80aabf64dc70c3a86c485d2a858129a794c",
+        "data_units.npz": "c41dff67cbcaf402be8c87d55d757a1d57a891b25020bdfa2000794cac0f8c60",
+        "groups.npz": "8f1f152d523185a7c52f05edd466bd26c0e07a6f26daec6c62f834e1c3b182f2",
+        "direct-slots.npz": "b64ede0e6eaf61504dbbf9360ac87053256a3741ef48a730af76ce3092030d77"
+      }
+    },
+    "old": {
+      "earlier_fade_only": {
+        "packets": 8894,
+        "units": 2211,
+        "groups": 725,
+        "wire_checks": 62591,
+        "all_direct_words": 44461,
+        "crc_text_records": 0,
+        "text_blocks": 2211,
+        "projection_sha256": "9e42530395bb530682d32a89b3f46cfd21727bacc577c294d5616090b35387bc",
+        "physical_files": 39,
+        "lost_or_changed_packets_units_groups": 0,
+        "earlier_direct_octets": 978430,
+        "new_direct_octets": 3520,
+        "earlier_22octet_words": 44461,
+        "new_22octet_words": [
+          1527838920,
+          1527838921,
+          1527838922,
+          1527838923,
+          1527838924,
+          1527838925,
+          1527838926,
+          1527838927,
+          1527838928,
+          1527838929,
+          1527838930,
+          1527838931,
+          1527838932,
+          1527838933,
+          1527838934,
+          1527838935,
+          1527838936,
+          1527838937,
+          1527838938,
+          1527838939,
+          1527838940,
+          1527838941,
+          1527838942,
+          1527838943,
+          1527838944,
+          1527838945,
+          1527838946,
+          1527838947,
+          1527838948,
+          1527838949,
+          1527838950,
+          1527838951,
+          1527838952,
+          1527838953,
+          1527838954,
+          1527838955,
+          1527838956,
+          1527838957,
+          1527838958,
+          1527838959,
+          1527838960,
+          1527838961,
+          1527838962,
+          1527838963,
+          1527838964,
+          1527838965,
+          1527838966,
+          1527838967,
+          1527838968,
+          1527838969,
+          1527838970,
+          1527838971,
+          1527838972,
+          1527838973,
+          1527838974,
+          1527838975,
+          1527838976,
+          1527838977,
+          1527838978,
+          1527838979,
+          1527839545,
+          1527839546,
+          1527839547,
+          1527839548,
+          1527839549,
+          1527839550,
+          1527839600,
+          1527839601,
+          1527839602,
+          1527839603,
+          1527839604,
+          1527839605,
+          1527839606,
+          1527839607,
+          1527839608,
+          1527839609,
+          1527839610,
+          1527839611,
+          1527839612,
+          1527839613,
+          1527839614,
+          1527839615,
+          1527839616,
+          1527839617,
+          1527839618,
+          1527839619,
+          1527839620,
+          1527839621,
+          1527839622,
+          1527839623,
+          1527839624,
+          1527839625,
+          1527839626,
+          1527839627,
+          1527839628,
+          1527839629,
+          1527839630,
+          1527839631,
+          1527839632,
+          1527839633,
+          1527839634,
+          1527839635,
+          1527839636,
+          1527839637,
+          1527839638,
+          1527839639,
+          1527872390,
+          1527872391,
+          1527872392,
+          1527872393,
+          1527872394,
+          1527872395,
+          1527872396,
+          1527876600,
+          1527876601,
+          1527876602,
+          1527876603,
+          1527876604,
+          1527876611,
+          1527876612,
+          1527876613,
+          1527876614,
+          1527876615,
+          1527876616,
+          1527876617,
+          1527876618,
+          1527876619,
+          1527876620,
+          1527876621,
+          1527876622,
+          1527876623,
+          1527876624,
+          1527876625,
+          1527876626,
+          1527876627,
+          1527876628,
+          1527876629,
+          1527876630,
+          1527876631,
+          1527876632,
+          1527876633,
+          1527876634,
+          1527876635,
+          1527876636,
+          1527876637,
+          1527876638,
+          1527876639,
+          1527876640,
+          1527876641,
+          1527876642,
+          1527876643,
+          1527876644,
+          1527876645,
+          1527876646,
+          1527876647,
+          1527876648,
+          1527876649,
+          1527876657,
+          1527876658,
+          1527876659
+        ]
+      },
+      "strongest_prior_fade_and_narrow_lines": {
+        "packets": 8908,
+        "units": 2216,
+        "groups": 728,
+        "wire_checks": 79800,
+        "all_direct_words": 44534,
+        "crc_text_records": 0,
+        "text_blocks": 2216,
+        "projection_sha256": "b809c7571014db293c111e29ca8e0effedd04eca6591ba4cf5c08fea088fbb61",
+        "physical_files": 41,
+        "lost_or_changed_packets_units_groups": 0,
+        "earlier_direct_octets": 979988,
+        "new_direct_octets": 1962,
+        "earlier_22octet_words": 44534,
+        "new_22octet_words": [
+          1527839600,
+          1527839601,
+          1527839602,
+          1527839603,
+          1527839604,
+          1527839605,
+          1527839606,
+          1527839607,
+          1527839608,
+          1527839609,
+          1527839610,
+          1527839611,
+          1527839612,
+          1527839613,
+          1527839614,
+          1527839615,
+          1527839616,
+          1527839617,
+          1527839618,
+          1527839619,
+          1527839620,
+          1527839621,
+          1527839622,
+          1527839623,
+          1527839624,
+          1527839625,
+          1527839626,
+          1527839627,
+          1527839628,
+          1527839629,
+          1527839630,
+          1527839631,
+          1527839632,
+          1527839633,
+          1527839634,
+          1527839635,
+          1527839636,
+          1527839637,
+          1527839638,
+          1527839639,
+          1527876600,
+          1527876601,
+          1527876602,
+          1527876603,
+          1527876604,
+          1527876611,
+          1527876612,
+          1527876613,
+          1527876614,
+          1527876615,
+          1527876616,
+          1527876617,
+          1527876618,
+          1527876619,
+          1527876620,
+          1527876621,
+          1527876622,
+          1527876623,
+          1527876624,
+          1527876625,
+          1527876626,
+          1527876627,
+          1527876628,
+          1527876629,
+          1527876630,
+          1527876631,
+          1527876632,
+          1527876633,
+          1527876634,
+          1527876635,
+          1527876636,
+          1527876637,
+          1527876638,
+          1527876639,
+          1527876640,
+          1527876641,
+          1527876642,
+          1527876643,
+          1527876644,
+          1527876645,
+          1527876646,
+          1527876647,
+          1527876648,
+          1527876649,
+          1527876657,
+          1527876658,
+          1527876659
+        ]
+      }
+    },
+    "physical_msc_files": 45,
+    "final_provenance_sha256": "f09ebca0429507b94838d5cf44344cb05fe62ef46488f67fb11d9d032792c81c",
+    "added_packets": [
+      {
+        "tick": 76391980,
+        "ordinal": 0,
+        "sha256": "bae260e78286b23c7096195edaef04f9d0170d133d5d294a26bedb17a060e48f",
+        "witnesses": [
+          "diversity/clock-inverted-linear-time/rf/msc.bin"
+        ]
+      },
+      {
+        "tick": 76391980,
+        "ordinal": 1,
+        "sha256": "682776561d006f888adc777341655ad25b522264593bec3020c8451fc186c19c",
+        "witnesses": [
+          "diversity/clock-inverted-linear-time/rf/msc.bin"
+        ]
+      },
+      {
+        "tick": 76391980,
+        "ordinal": 2,
+        "sha256": "b05430f83b351253037ff7d6836a48a679a80063949727bd5d9f7e65e067746c",
+        "witnesses": [
+          "diversity/clock-inverted-linear-time/rf/msc.bin"
+        ]
+      },
+      {
+        "tick": 76391980,
+        "ordinal": 3,
+        "sha256": "fba9ad2fe641b9b0d4d3ac55d8d710e332cb7e66ae2c652a3a7a23f96231e8f6",
+        "witnesses": [
+          "diversity/clock-inverted-linear-time/rf/msc.bin"
+        ]
+      },
+      {
+        "tick": 76391981,
+        "ordinal": 0,
+        "sha256": "ef72b5c0469fa41266c8bcc8e6563423b2775f427973dc32117ad7ea363ca9f9",
+        "witnesses": [
+          "diversity/clock-inverted-linear-time/rf/msc.bin"
+        ]
+      },
+      {
+        "tick": 76391981,
+        "ordinal": 1,
+        "sha256": "a7f3002d3e570b77219b66aedb0a706bed864d8697ec5e5ba58db0694927e79c",
+        "witnesses": [
+          "diversity/clock-inverted-linear-time/rf/msc.bin"
+        ]
+      },
+      {
+        "tick": 76391981,
+        "ordinal": 2,
+        "sha256": "31a99520121a2d2bb751c8a56835722fc7fd36a9911cf82cd801a83b3f15ef34",
+        "witnesses": [
+          "diversity/clock-inverted-linear-time/rf/msc.bin"
+        ]
+      },
+      {
+        "tick": 76391981,
+        "ordinal": 3,
+        "sha256": "f9b0004733633c5eb680ac444155e3a5879188bf05ef0bc67d4f010f2d677760",
+        "witnesses": [
+          "diversity/clock-inverted-linear-time/rf/msc.bin"
+        ]
+      },
+      {
+        "tick": 76393830,
+        "ordinal": 0,
+        "sha256": "11da0241fccfcc0fab67f087295247d82c8712efcff0ccc91c42b230f67df828",
+        "witnesses": [
+          "diversity/clock-inverted-linear-time/rf/msc.bin",
+          "diversity/clock-measured-linear-time/rf/msc.bin"
+        ]
+      },
+      {
+        "tick": 76393830,
+        "ordinal": 2,
+        "sha256": "5d1e6ed3a2b781baa8ce8fa587b1cfd2833af897488f2af34724d7ad3b325663",
+        "witnesses": [
+          "diversity/clock-inverted-linear-time/rf/msc.bin",
+          "diversity/clock-measured-linear-time/rf/msc.bin"
+        ]
+      },
+      {
+        "tick": 76393830,
+        "ordinal": 3,
+        "sha256": "4f9ef3f7b5cafec1ddfc40f3da8168ec749aad3cd5cc24e6d2fd84cc16593ad8",
+        "witnesses": [
+          "diversity/clock-inverted-linear-time/rf/msc.bin",
+          "diversity/clock-measured-linear-time/rf/msc.bin"
+        ]
+      },
+      {
+        "tick": 76393831,
+        "ordinal": 0,
+        "sha256": "4b4f15ad6de319a339ec84f7845c788041c4652678411f7e97ff80876faad5e7",
+        "witnesses": [
+          "diversity/clock-inverted-linear-time/rf/msc.bin",
+          "diversity/clock-measured-linear-time/rf/msc.bin"
+        ]
+      },
+      {
+        "tick": 76393831,
+        "ordinal": 1,
+        "sha256": "0854e488c1947b245600fc0fc4f7e633dcf28333401727ae421522a58c4e36bc",
+        "witnesses": [
+          "diversity/clock-inverted-linear-time/rf/msc.bin",
+          "diversity/clock-measured-linear-time/rf/msc.bin"
+        ]
+      },
+      {
+        "tick": 76393831,
+        "ordinal": 2,
+        "sha256": "6422d1247045ac600df7ce3781dd5c049b1254dd761755646d5b53876a4e0fa2",
+        "witnesses": [
+          "diversity/clock-inverted-linear-time/rf/msc.bin",
+          "diversity/clock-measured-linear-time/rf/msc.bin"
+        ]
+      },
+      {
+        "tick": 76393831,
+        "ordinal": 3,
+        "sha256": "09d3e4d8280f47fe158e8d5f40c1ef45a67886f8e97624980e03064478effb10",
+        "witnesses": [
+          "diversity/clock-inverted-linear-time/rf/msc.bin",
+          "diversity/clock-measured-linear-time/rf/msc.bin"
+        ]
+      },
+      {
+        "tick": 76393832,
+        "ordinal": 0,
+        "sha256": "776a819116fc871d34c92dbf78ec6163ea8e5215680950972d59e2b8107df614",
+        "witnesses": [
+          "diversity/clock-inverted-linear-time/rf/msc.bin",
+          "diversity/clock-measured-linear-time/rf/msc.bin"
+        ]
+      },
+      {
+        "tick": 76393832,
+        "ordinal": 1,
+        "sha256": "fb810824e22662f3608b3422a7734a19f20a7a252769b5bb299358c74ff45d6f",
+        "witnesses": [
+          "diversity/clock-inverted-linear-time/rf/msc.bin",
+          "diversity/clock-measured-linear-time/rf/msc.bin"
+        ]
+      },
+      {
+        "tick": 76393832,
+        "ordinal": 3,
+        "sha256": "84068f472f8ae2fa4c5567bd64e09fb3bc1738e053e02eb2778d1ea6fe485bd4",
+        "witnesses": [
+          "diversity/clock-inverted-linear-time/rf/msc.bin",
+          "diversity/clock-measured-linear-time/rf/msc.bin"
+        ]
+      }
+    ],
+    "added_units": [
+      76391980,
+      76391981,
+      76393831
+    ],
+    "added_groups": [],
+    "text": {
+      "certificate_sha256": "80fc64a6b51c93144d7f6029864e6245bbcd847c1817568d0a16bb29bc5ac9a2",
+      "blocks_checked": 2219,
+      "records": [],
+      "extra_complete_text_records": 0
+    },
+    "verified_complete_evs_words": 0
+  },
+  "clock": {
+    "arms": {
+      "measured": {
+        "ppm": 74.81060606060606,
+        "sha256": "c235e47d56a75f062a7ff06974862e682f8c5e7039752fa9f910dfde021173d0",
+        "ratio": [
+          93577,
+          93570
+        ],
+        "input_pairs": 10921472,
+        "output_pairs": 10922290,
+        "clipped": 0,
+        "same_input_descriptors": true,
+        "profiles": {
+          "wiener": {
+            "msc_sha256": "6a2b3d825f2a514734775defedf786c7178792671ca4228e85dd439448afc749",
+            "fac_sha256": "31d3df9a9477ea164639a6fa30d54e1d180a75d2f264cdcbe02179ea47ae69a5",
+            "native_rows": 2269,
+            "crc_valid_packets": 8989
+          },
+          "linear-time": {
+            "msc_sha256": "998046f487d688bcf60c76e395cc508b444f5873551adbbdab7866ecebf85cef",
+            "fac_sha256": "08fa50e331b9392607189676a3e160eb5db928ce775174e72e0cef189aa20834",
+            "native_rows": 2269,
+            "crc_valid_packets": 8991
+          }
+        }
+      },
+      "inverted": {
+        "ppm": -74.81060606060606,
+        "sha256": "7515df1eb5b3bfe73578b25fe6d09adc7a38a2a95bd6922b6e424ec2f8a19a62",
+        "ratio": [
+          93563,
+          93570
+        ],
+        "input_pairs": 10921472,
+        "output_pairs": 10920655,
+        "clipped": 0,
+        "same_input_descriptors": true,
+        "profiles": {
+          "wiener": {
+            "msc_sha256": "9ea9fc0d11a21762b72e3e271c08fbc2765443ceda80571fddb23c3adedf89e7",
+            "fac_sha256": "ddc12b43b49ebb834707348e141411cdfc62162b7cfa09f2613e9b0937325630",
+            "native_rows": 2268,
+            "crc_valid_packets": 8986
+          },
+          "linear-time": {
+            "msc_sha256": "a652f6e066eca6fc55d48515571e29297823b6ac1b7018b19d6e5a155caf8f58",
+            "fac_sha256": "90bcf81b5c9172c921d425bf63f064a9e185316a38165426caa06b6ab3bfc26e",
+            "native_rows": 2268,
+            "crc_valid_packets": 8988
+          }
+        }
+      }
+    },
+    "nominal_iq": "11b057d569cfc2e803d6bf1799c99f12693f56aa36cf7bb47d09a47267633beb",
+    "centered": "9f87f9b7b0a4f7bbd71c380660a0750b136d25f5b0449d7b8e4f03df7ac9f983",
+    "survey": {
+      "sample_rate_hz": 12000,
+      "source_frames": 10921472,
+      "windows": 56,
+      "mode": "B",
+      "guard_support": 1.0,
+      "guard": {
+        "early": {
+          "pairs": 7178,
+          "ppm": 74.81060606060606,
+          "p10_p90": [
+            73.71794871794872,
+            75.98039215686275
+          ]
+        },
+        "late": {
+          "pairs": 7178,
+          "ppm": 75.0,
+          "p10_p90": [
+            73.86363636363636,
+            75.98039215686275
+          ]
+        }
+      },
+      "pilot_pairs": {
+        "early": {
+          "750-2250": {
+            "n": 28,
+            "median": 75.45839810510793,
+            "p10_p90": [
+              72.04827547086552,
+              78.28621940396563
+            ]
+          },
+          "750-3000": {
+            "n": 28,
+            "median": 74.53515337354273,
+            "p10_p90": [
+              71.74078862689284,
+              76.5835349291289
+            ]
+          },
+          "2250-3000": {
+            "n": 28,
+            "median": 71.75886616975428,
+            "p10_p90": [
+              64.09725182857073,
+              79.92074019590898
+            ]
+          }
+        },
+        "late": {
+          "750-2250": {
+            "n": 28,
+            "median": 74.48348275272565,
+            "p10_p90": [
+              60.59581574044538,
+              100.71244212037982
+            ]
+          },
+          "750-3000": {
+            "n": 28,
+            "median": 76.97211777715691,
+            "p10_p90": [
+              63.305437150721545,
+              93.81536974833075
+            ]
+          },
+          "2250-3000": {
+            "n": 28,
+            "median": 78.27353270567983,
+            "p10_p90": [
+              55.99400592266951,
+              105.05822029378275
+            ]
+          }
+        }
+      },
+      "qualified": true,
+      "qualification": "guard_and_pilots",
+      "discovery_ppm": 74.81060606060606,
+      "gates": {
+        "guard_support": true,
+        "usable_scale": true,
+        "guard_replication": true,
+        "spectral_support": true,
+        "spectral_replication": true
+      },
+      "pilot_spacing_gates": {
+        "mode_support": true,
+        "spectral_support": true,
+        "usable_scale": false,
+        "spectral_replication": true,
+        "wide_pair_replication": true
+      },
+      "correction_ratio": [
+        93577,
+        93570
+      ]
+    },
+    "survey_input": "original_container",
+    "subtracted_hz": 31.35493185729422
+  },
+  "audio": {
+    "music": {
+      "profile": "119_source_spectrum_with_locally_anchored_bass_and_10ms_correction",
+      "files": [
+        {
+          "file": "music-001.wav",
+          "wav_sha256": "1b6197b0d7e8efb549a1b6c2e9dc48a14f4d73f1f69cee990477c8fefced9baa",
+          "signed_pcm_sha256": "406f84707931f254f469e2ddfbcf00c77e222c5226759f7fc2a762ddd1f15957",
+          "samples": 29043200,
+          "peak": 8241,
+          "rails": 0,
+          "nonzero": 28361422,
+          "first_native_word": 1527838920,
+          "timeline_words": 45380,
+          "complete_native_words": 44621,
+          "zero_gap_samples": 485760,
+          "speech_parameters": {}
+        }
+      ],
+      "total_received_words": 44621,
+      "sample_rate": 32000
+    },
+    "speech": {
+      "profile": "station_adapted_bundled_pitch_speech",
+      "files": [
+        {
+          "file": "speech-001.wav",
+          "wav_sha256": "972968fc472946ac32acb851fca918371736c8f818f4e9d1f92f402e10ab6d16",
+          "signed_pcm_sha256": "4485dba7b993df9f293f21196d4075f9b2f4154491d24c811d7fb20979edbafb",
+          "samples": 29043200,
+          "peak": 13214,
+          "rails": 0,
+          "nonzero": 28217296,
+          "first_native_word": 1527838920,
+          "timeline_words": 45380,
+          "complete_native_words": 44621,
+          "zero_gap_samples": 485760,
+          "speech_parameters": {
+            "gain": 1.0,
+            "station_gain": 1.0,
+            "station_peak": 13214,
+            "harmonic_peak": 31456,
+            "harmonic_words": 2914,
+            "station_source_sha256": "1edf8fb4f070ef4a1ed8471eda9d47f352313ca4471ed1459a83340a368fbdd0",
+            "bundled_sha256": "ed45e26f6560f223f4e95c403af52afaa844d40a4af42b2e93efc70784c50f6d"
+          }
+        }
+      ],
+      "total_received_words": 44621,
+      "sample_rate": 32000
+    }
+  },
+  "excerpt": {
+    "file": "daegu-restored-music-12s.flac",
+    "role": "music",
+    "first_native_word": 1527839320,
+    "words": 600,
+    "received_words": 530,
+    "first_seconds_from_timeline": 8.0,
+    "restored_runs": [
+      {
+        "first_native_word": 1527839600,
+        "seconds_from_timeline": 13.6,
+        "words": 40
+      },
+      {
+        "first_native_word": 1527876600,
+        "seconds_from_timeline": 753.6,
+        "words": 5
+      },
+      {
+        "first_native_word": 1527876611,
+        "seconds_from_timeline": 753.82,
+        "words": 39
+      },
+      {
+        "first_native_word": 1527876657,
+        "seconds_from_timeline": 754.74,
+        "words": 3
+      }
+    ],
+    "added_words_in_clip": 40,
+    "zero_gap_samples": 44800,
+    "focal_longest_run_first": 1527839600,
+    "focal_words": 40,
+    "focal_evs_core_counts": {
+      "TCX20": 40
+    },
+    "restored_peak": 565,
+    "flac_sha256": "c1648d0a677cff8e72de496f7f745bee1bd674061822363a544f9d252e9c1991",
+    "signed_pcm_sha256": "907e9b15da5feb9c956a0bfa5f4503337487310233a5403dd34d538e98c9fc6b"
+  },
+  "independent_audio": {
+    "native_projection_sha256": "b64ede0e6eaf61504dbbf9360ac87053256a3741ef48a730af76ce3092030d77",
+    "release_manifest": "33cc125a66e0cce619b1ba6c7494ce9a593dbbeffaab1dff30739a6a44ef2871",
+    "matching_release_files": 120,
+    "research": {
+      "examples/dec01/direct-acoustics/music-donor-spectrum/artist-diversity/half-hop/bass-phase-origin/anchor.py": "08d58345b23825440c7e9f073740f08520038c2b1abd1aeae5fe5643a9e385b6",
+      "examples/dec01/direct-acoustics/voiced-pitch/broadcast-prosody/harmonic.py": "15a20244fc3636e55f88a072337f75dee4db54915b4e61d3f88ce1066c143398",
+      "examples/dec01/direct-acoustics/voiced-pitch/broadcast-prosody/envelope-diagnostic/estimator/estimate.py": "35d86852b461ab6c08555a5e8fde0eb64cb8383694467526e35b0d2d2ddd7c8a",
+      "examples/dec01/direct-acoustics/voiced-pitch/broadcast-prosody/envelope-diagnostic/estimator/train.py": "e6733e807661877538e9ec0c1fe4b83d0251cea6dca4fe074ce49b32f45cb7da",
+      "examples/dec01/direct-acoustics/voiced-pitch/broadcast-prosody/envelope-diagnostic/station-adaptation/weights.npz": "62a8c3a217b8fb98955f0fe6a692b6de9bdad1e3eb8fcd1ab187cc1e6f9f6a2f"
+    },
+    "verifier_sha256": "10c84535ab83158d662a7d602337e7640952879391734dd53b717b092857b9cf",
+    "reference_construction": "Shared fixed field decoders and model coefficients. Research natural-run quadrature, native-word bundled carrier, dense pitch oscillator and dense station spectrum compared at every signed sample.",
+    "music": [
+      {
+        "file": "music-001.wav",
+        "received_words": 44621,
+        "natural_runs": 29,
+        "silent_gap_samples": 485760,
+        "samples": 29043200,
+        "signed_pcm_sha256": "406f84707931f254f469e2ddfbcf00c77e222c5226759f7fc2a762ddd1f15957",
+        "wav_sha256": "1b6197b0d7e8efb549a1b6c2e9dc48a14f4d73f1f69cee990477c8fefced9baa"
+      }
+    ],
+    "bundled": [
+      {
+        "bundled_wav_sha256": "ed45e26f6560f223f4e95c403af52afaa844d40a4af42b2e93efc70784c50f6d",
+        "bundled_signed_pcm_sha256": "fb9b783116dc01cc128e1d40d656b4c6229c2507fa941ae33b91e68762921bbc",
+        "received_words": 44621,
+        "samples": 29043200
+      }
+    ],
+    "speech": [
+      {
+        "file": "speech-001.wav",
+        "harmonic_words": 2914,
+        "samples": 29043200,
+        "silent_gap_samples": 485760,
+        "harmonic_signed_pcm_sha256": "4754b4ffd13c11ad7b161c6abd2fe6d8d18ed5674c17a54a76118f0c0604ddd6",
+        "harmonic_wav_sha256": "1edf8fb4f070ef4a1ed8471eda9d47f352313ca4471ed1459a83340a368fbdd0",
+        "signed_pcm_sha256": "4485dba7b993df9f293f21196d4075f9b2f4154491d24c811d7fb20979edbafb",
+        "wav_sha256": "972968fc472946ac32acb851fca918371736c8f818f4e9d1f92f402e10ab6d16",
+        "gain": 1.0,
+        "peak": 13214,
+        "filled_silent_words": 0,
+        "rails": 0
+      }
+    ]
+  }
+}

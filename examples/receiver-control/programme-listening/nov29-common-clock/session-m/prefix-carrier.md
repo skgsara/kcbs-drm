@@ -1,0 +1,5 @@
+# Check the independently selected 6100 kHz carrier
+
+The first 28 seconds selected the nominal carrier at 0 Hz, and seconds 2–26 passed the analogue-only reference test. On the full file, the original registered maximum-power selector chose a distinct peak at −87 Hz, well outside the 12 Hz tracking filter. The −87 Hz programme comparison has already been opened and remains the primary result.
+
+Use 0 Hz as the only alternative centre, fixed by the earlier source-only test. Compute the full-file two-sideband demodulator unchanged and compare the two candidate carriers at the same unshifted physical capture windows, 76–114, 138–201 and 225–287 s. Record relative power at each carrier and the median 2 s matched and displaced sideband correlations. If any held window at the fixed carrier passes the original reference-only threshold, apply the already registered mode/direct-energy and programme-quality criteria without any further search window or tracker adjustment. A weak or ineligible programme result remains inconclusive. No new receiver waveform, mute, spectral filter or estimator will be chosen from these outcomes.

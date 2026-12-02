@@ -77,3 +77,19 @@ python "$study/received_tail.py" score "$work/pred-full.json" 9a2e2ecc40766b7fee
 python "$study/received_tail.py" score "$work/pred-last.json" 911898eaffe6aef1d864aefe5737ba56d72979b4e39514a2b7303da026cf983e "$work/test-du/data_units.npz" "$work/score-last.json"
 python scripts/project_evs_group.py "$work/test-du/data_units.npz" --counter 43905954
 ```
+
+## Literal comparison at fixed data-unit offsets
+
+The fourth-position candidate is payload offset 30, word column 31 when the mode occupies column zero. For the five cycles of each data unit the candidate is at offsets 136, 267, 398, 529 and 660. We compared the octet at each of those addresses and its two directly carried neighbors against the corresponding source columns. The scorer records equality counts and file identities. [Fixed-address scorer](literal_pairs.py) · [Comparison receipt](literal-pairs.json)
+
+| Received or emitted units | Comparison source | Candidate matches | Left / right neighbor matches |
+| --- | --- | ---: | ---: |
+| November 27 KCBS 3205 kHz | Published programme reconstruction | 195 / 195 | 195 / 195 each |
+| November 27 KCBS 6140 kHz | Same reconstruction and transmission | 195 / 195 | 195 / 195 each |
+| Authored EF0201 clear test service | Independent original EVS encoder output | 600 / 600 | 600 / 600 each |
+| Authored vowel IQ with variable filler | Independent original EVS encoder output | 5 / 1,440 | 1,440 / 1,440 each |
+| Same authored vowels, altered filler | Same original EVS encoder output | 7 / 1,440 | 1,440 / 1,440 each |
+
+The November 27 ledger identifies 225 position-four words as inferred and 150 as erasures. The published reconstruction procedure retained the received final octet in its accepted fourth-position words, so these literal equalities follow from how the comparison stream was made. The two IQ recordings verify transport agreement for the same transmission. The authored cases independently verify the address and byte numbering and show how the candidate follows the sender's choice of clear data or filler. Among these pairs the number of KCBS A00002 fourth-position words with an independently known source byte at this column is **zero**. The earlier statistical comparisons support the proposed transport layout but do not certify individual clear values. The standard projector consequently retains the uniform 22-octet evidence set. [Original reconstruction method](../../../../docs/nov27-mask-validation.md) · [Clear sender](../../../receiver-control/README.md) · [Variable-filler sender and scoring](../../../dec01/direct-acoustics/vowel-rf/README.md)
+
+From the repository root, after preparing the original November 27 and authored vowel receiver runs, replay with `python examples/nov27/validation/position-four-tail/literal_pairs.py /tmp/kcbs-fourth-position.json` and compare the output with the checked-in receipt.

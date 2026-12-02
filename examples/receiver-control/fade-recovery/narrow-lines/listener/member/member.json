@@ -1,0 +1,251 @@
+{
+  "input": "bda3f500aaab2032de0e93c493e87650767be1504b29085679cf7082e4b5b952",
+  "samples": 60341413,
+  "rate": 44100,
+  "receiver": "transport_only",
+  "verified_complete_evs_words": 0,
+  "narrow": {
+    "status": "combined",
+    "passes": [
+      {
+        "profile": "wiener",
+        "mlc_iterations": 1,
+        "identity_accepted": true,
+        "directory": "diversity/line-wiener",
+        "services": [
+          {
+            "service_id": "A00002",
+            "short_id": 0,
+            "audio_ca": 0,
+            "language_code": 0,
+            "service": "data",
+            "service_descriptor": 0,
+            "data_ca": 0,
+            "count": 3404
+          }
+        ],
+        "service_labels": [
+          "조선중앙제2라지오방송"
+        ],
+        "native_rows": 3409,
+        "rows_728_bytes": 3409,
+        "crc_valid_packets": 13477
+      },
+      {
+        "profile": "linear-time",
+        "mlc_iterations": 2,
+        "identity_accepted": true,
+        "directory": "diversity/line-linear-time",
+        "services": [
+          {
+            "service_id": "A00002",
+            "short_id": 0,
+            "audio_ca": 0,
+            "language_code": 0,
+            "service": "data",
+            "service_descriptor": 0,
+            "data_ca": 0,
+            "count": 3406
+          }
+        ],
+        "service_labels": [
+          "조선중앙제2라지오방송"
+        ],
+        "native_rows": 3411,
+        "rows_728_bytes": 3411,
+        "crc_valid_packets": 13462
+      }
+    ],
+    "windows": 171,
+    "lines": [
+      {
+        "hz": 1597.5,
+        "median_excess_db": 17.76107970232242,
+        "fraction_excess_12db": 0.9532163742690059
+      },
+      {
+        "hz": 3097.5,
+        "median_excess_db": 17.75380096388517,
+        "fraction_excess_12db": 0.9590643274853801
+      },
+      {
+        "hz": 2347.5,
+        "median_excess_db": 17.176136582255495,
+        "fraction_excess_12db": 0.935672514619883
+      },
+      {
+        "hz": 3660.0,
+        "median_excess_db": 17.12627096773756,
+        "fraction_excess_12db": 0.9298245614035088
+      }
+    ],
+    "source_samples": 16419433,
+    "clipped_components": 380,
+    "filtered_sha256": "0dab164c993df5d4c8d9b9622bd53723930a38583897b9faa3ce117e871e9c9d",
+    "removed_power_fractions": {
+      "1597.5": 0.001127279201330304,
+      "3097.5": 0.0008891745906503028,
+      "2347.5": 0.0009761833284453401,
+      "3660.0": 0.0007188845533635344
+    }
+  },
+  "baseline": {
+    "packets": 13445,
+    "units": 3356,
+    "groups": 1112,
+    "slots_with_any_direct_bits": 67236,
+    "slots_with_mode": 67233,
+    "direct_bits": 11831384,
+    "all_direct_words": 67217,
+    "longest_run": 15603,
+    "wire_witnesses": 95738,
+    "hashes": {
+      "packets.npz": "89652ae5a86f96f7f13b611006cefb6b80fdfd10a8ad28ed6a173e380cdc591e",
+      "data_units.npz": "fe0612a521fe3becade50d4978ba438ae4db98129a48db3b9d8a0825b72bad0d",
+      "groups.npz": "3f1fe9d4c40cbd88efd1663fdba960d9ac6c39b4b1a481c34acfda7020760439",
+      "direct-slots.npz": "db98d154eb1cf9eb9ea3030f19f452577a3a0c61e46d5b4609e203c619f627ca"
+    }
+  },
+  "reception": {
+    "packets": 13446,
+    "units": 3357,
+    "groups": 1113,
+    "slots_with_any_direct_bits": 67240,
+    "slots_with_mode": 67237,
+    "direct_bits": 11832336,
+    "all_direct_words": 67224,
+    "longest_run": 15920,
+    "wire_witnesses": 122300,
+    "hashes": {
+      "packets.npz": "215bdf7807a35ddfd94886108a196ce090dbac3f9bb3733d0d862624ae917edc",
+      "data_units.npz": "e5cc05708bcad937f819fb963b188a3d8abbf30dd4cbfb4f012ca2ebdbdf7935",
+      "groups.npz": "0a36de678c3a823916d3cd91d288a659aceab0660c1cbd954cfb77b869519b5e",
+      "direct-slots.npz": "3cfa51f979867ea57ce65b6c7682210ca40a7e4492697690a81b5d3f2f9a591b"
+    }
+  },
+  "delta": {
+    "byte_comparisons": {
+      "packets": {
+        "old": 13445,
+        "combined": 13446,
+        "added": 1,
+        "missing": 0,
+        "different": 0
+      },
+      "units": {
+        "old": 3356,
+        "combined": 3357,
+        "added": 1,
+        "missing": 0,
+        "different": 0
+      },
+      "groups": {
+        "old": 1112,
+        "combined": 1113,
+        "added": 1,
+        "missing": 0,
+        "different": 0
+      }
+    },
+    "baseline": {
+      "packets": 13445,
+      "units": 3356,
+      "groups": 1112,
+      "slots_with_any_direct_bits": 67236,
+      "slots_with_mode": 67233,
+      "direct_bits": 11831384
+    },
+    "combined": {
+      "packets": 13446,
+      "units": 3357,
+      "groups": 1113,
+      "slots_with_any_direct_bits": 67240,
+      "slots_with_mode": 67237,
+      "direct_bits": 11832336
+    },
+    "gains": {
+      "packets": 1,
+      "units": 1,
+      "groups": 1,
+      "slots_with_any_direct_bits": 4,
+      "slots_with_mode": 4,
+      "direct_bits": 952
+    },
+    "added_group_counters": [
+      43908550
+    ],
+    "new_packet_witnessing_dumps": {
+      "1": 1
+    },
+    "new_packets_bracketed_in_native_order_by_old_packet_ticks": 1,
+    "native_dumps_with_monotone_counter_phase_order": 57,
+    "baseline_wire_witnesses_checked": 95738,
+    "combined_wire_witnesses_checked": 122300
+  },
+  "retained_native_wire_files": 57,
+  "wav": {
+    "speech": {
+      "sha256": "35fa71facf7878806764ba83a387be4f3aa33ca1e5a282d900fbee6c11380cd8",
+      "samples": 43712000,
+      "received_words": 67224,
+      "received_ranges": 16,
+      "absent_samples": 688640,
+      "profile": "pitch_synchronous_contextual_speech",
+      "first_native_word": 2634475500,
+      "timeline_words": 68300,
+      "signed_pcm_sha256": "bf4a8270b3e938ce49da38076c39a6bf9a46d7dcc28884df221299d0ec5cf4be",
+      "maximum_signed_magnitude": 31456,
+      "gap_samples": 688640
+    },
+    "music": {
+      "sha256": "7a0bc029d6e843c45ec84a3a2687ce31f0c00b286a5d137b46fc20c25c2e9de1",
+      "samples": 43712000,
+      "received_words": 67224,
+      "received_ranges": 16,
+      "absent_samples": 688640,
+      "profile": "119_source_spectrum_with_bass_and_10ms_correction",
+      "first_native_word": 2634475500,
+      "timeline_words": 68300,
+      "signed_pcm_sha256": "b8fd78ee90802c7ff0c847e756fe9523672a72d1b0b8e82e61836353b73aaf28",
+      "maximum_signed_magnitude": 9013,
+      "gap_samples": 688640
+    }
+  },
+  "added_packet": {
+    "native_tick": 131725650,
+    "packet_index": 2,
+    "source": "radio/diversity/line-linear-time/rf/msc.bin",
+    "native_row": 1871,
+    "crc16": "bbbf",
+    "payload_sha256": "dab202d9d676983b9de5dd413d01fea6205a92df9d075fcf5f1865ffb27912b7"
+  },
+  "music_comparison": {
+    "prior_wav_sha256": "f7449cbfdba2cbe2fe9a48a66a6ef02e9149ccff9d27117795b90d4fbf53ae9e",
+    "changed_samples": 9905289,
+    "changed_words": 15656,
+    "first_changed_native_word": 2634512964,
+    "last_changed_native_word": 2634528619
+  },
+  "listening_excerpt": {
+    "first_native_word": 2634512760,
+    "received_words": 600,
+    "samples": 384000,
+    "flac": "member-12s.flac",
+    "flac_sha256": "e7e158cce094da9c1f25100578bbf48d615590b2a0a2df30fefe0f26cac2ad9a",
+    "signed_pcm_sha256": "89096fdc66725aa072247bdac026b59c3fc9d58dc96ce78db93e80e9f4751082"
+  },
+  "verifier_sha256": "864a655447af1a43f1e4ba73cd0ab84aafbdb5d603c815fdc1e85f349a2550a9",
+  "audition_sha256": "279a4770795b934e1a26a4a5b46f0c39aa4caf8eb38a9db66a0a2368cb613310",
+  "signed_group_pcm_sha256": "6957a6ab7cdd1719fe40b54a874a47dc29fc93caf805c3bed4582d58ad193033",
+  "complete_transform_only_groups": 657,
+  "restored_positions_in_group": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "speech_profile": "pitch_synchronous_contextual_speech"
+}

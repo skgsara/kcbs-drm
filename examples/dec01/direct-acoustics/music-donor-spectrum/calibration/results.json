@@ -1,0 +1,1287 @@
+{
+  "protocol_sha256": "56dea755ea77b5519f2992af3aa00038c94c5882a27cfe3edb3f207bf8f3c2df",
+  "scoring_code_sha256": "c5cd5f971880efd26b22e0586bacabed2e328deae398a24fb8f26b4d795e5704",
+  "combined_seal_sha256": "a4ce63090d0add7f2751a106ed224cff61f9711a1f146a07a045a7d1667020cb",
+  "level_protocol_sha256": "c9b9c8fbb4629f85e88db5fb360c7ee6df2c9b006f3adb643b8ecd54787b3ca4",
+  "level_selection_sha256": "0f170f9dfc534f67e3e64c7eb7b530a8853e04e57789a2457118cfc219feb8ee",
+  "level_strength_shelf_gain": [
+    0.85,
+    9,
+    0
+  ],
+  "selected_strength": 0.65,
+  "donor_guard_failure": true,
+  "donor_eligible": [],
+  "selection_sha256": "20b1b8c67d6222b0d38f579e9238d557b1409c29f4dd109b7d5de04a763c8e9c",
+  "transmitter_sha256": "6bd77be79f0384ddbac3a639bdab0bba8791bfab8cdc7398d1dd6ac6fe866e32",
+  "fresh_stock_sha256": "5760673a85a66b2a676749e6d115534f14006d221930ca24507fe949462d61a6",
+  "previous_rf_signed_archives": {
+    "3205": "3384fe5e22b333e832e403947a99aa607e835fa428eba563165227cbc0b56ac1",
+    "6140": "8be819f5312a01c8941255c0921c4e830e3d7f88f4f9d88b7bd791efcfe6d002"
+  },
+  "same_dedicated_fresh_released_pcm": true,
+  "real": {
+    "original": {
+      "calibration": {
+        "25": {
+          "draws": [
+            3.523040294647217,
+            3.745577335357666,
+            3.279275417327881
+          ],
+          "mean_db": 3.5159643491109214
+        },
+        "75": {
+          "draws": [
+            11.923447608947754,
+            10.30240249633789,
+            9.238178253173828
+          ],
+          "mean_db": 10.488009452819824
+        }
+      },
+      "native_half_open": [
+        [
+          2631293400,
+          2631294000
+        ]
+      ],
+      "both_rf_signed_matches": {
+        "released": true,
+        "previous": true,
+        "selected": true,
+        "level": true
+      },
+      "receivers": {
+        "3205": {
+          "frames": 600,
+          "active": 600,
+          "stock_rms_full_scale": 0.027645785580855148,
+          "stock_pcm_sha256": "118ed4487ae3dc446ae54587c17c3c4b7f4c6be544d7ae14cb15f133189b994b",
+          "arms": {
+            "released": {
+              "distance_db": 10.041245460510254,
+              "rms_full_scale": 0.030608251337715418,
+              "level_vs_stock_db": 0.8841916709091969,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "cafb88b9e4a7463d250e6e86d8b36e5b9f187356c0379a53b5cd8dfea96ab62b"
+            },
+            "previous": {
+              "distance_db": 9.623769760131836,
+              "rms_full_scale": 0.034060284520367134,
+              "level_vs_stock_db": 1.8123867231675916,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "ad7bd12ce4f69c1e320fbc27e42b22bcb1b231155c58f518f14dc6bbd77267e3"
+            },
+            "selected": {
+              "distance_db": 9.623769760131836,
+              "rms_full_scale": 0.034060284520367134,
+              "level_vs_stock_db": 1.8123867231675916,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "ad7bd12ce4f69c1e320fbc27e42b22bcb1b231155c58f518f14dc6bbd77267e3"
+            },
+            "level": {
+              "distance_db": 10.332176208496094,
+              "rms_full_scale": 0.0986289541422936,
+              "level_vs_stock_db": 11.047509851434613,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "06b24cf0fc6cab4c6455512dd83873ec9199b51d11600fcd63aef78fb8364245"
+            }
+          },
+          "treatment_gains": {
+            "selected": {
+              "over_released_db": 0.41747570037841797,
+              "over_previous_db": 0.0
+            },
+            "level": {
+              "over_released_db": -0.29093074798583984,
+              "over_previous_db": -0.7084064483642578
+            }
+          },
+          "gain_over_released_db": 0.41747570037841797,
+          "gain_over_previous_db": 0.0,
+          "reaches_local_25_percent": {
+            "selected": false,
+            "level": false
+          }
+        },
+        "6140": {
+          "frames": 600,
+          "active": 600,
+          "stock_rms_full_scale": 0.027645785580855148,
+          "stock_pcm_sha256": "118ed4487ae3dc446ae54587c17c3c4b7f4c6be544d7ae14cb15f133189b994b",
+          "arms": {
+            "released": {
+              "distance_db": 10.041245460510254,
+              "rms_full_scale": 0.030608251337715418,
+              "level_vs_stock_db": 0.8841916709091969,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "cafb88b9e4a7463d250e6e86d8b36e5b9f187356c0379a53b5cd8dfea96ab62b"
+            },
+            "previous": {
+              "distance_db": 9.623769760131836,
+              "rms_full_scale": 0.034060284520367134,
+              "level_vs_stock_db": 1.8123867231675916,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "ad7bd12ce4f69c1e320fbc27e42b22bcb1b231155c58f518f14dc6bbd77267e3"
+            },
+            "selected": {
+              "distance_db": 9.623769760131836,
+              "rms_full_scale": 0.034060284520367134,
+              "level_vs_stock_db": 1.8123867231675916,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "ad7bd12ce4f69c1e320fbc27e42b22bcb1b231155c58f518f14dc6bbd77267e3"
+            },
+            "level": {
+              "distance_db": 10.332176208496094,
+              "rms_full_scale": 0.0986289541422936,
+              "level_vs_stock_db": 11.047509851434613,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "06b24cf0fc6cab4c6455512dd83873ec9199b51d11600fcd63aef78fb8364245"
+            }
+          },
+          "treatment_gains": {
+            "selected": {
+              "over_released_db": 0.41747570037841797,
+              "over_previous_db": 0.0
+            },
+            "level": {
+              "over_released_db": -0.29093074798583984,
+              "over_previous_db": -0.7084064483642578
+            }
+          },
+          "gain_over_released_db": 0.41747570037841797,
+          "gain_over_previous_db": 0.0,
+          "reaches_local_25_percent": {
+            "selected": false,
+            "level": false
+          }
+        }
+      }
+    },
+    "later_1": {
+      "calibration": {
+        "25": {
+          "draws": [
+            3.198065996170044,
+            5.003486633300781,
+            3.474567174911499
+          ],
+          "mean_db": 3.892039934794108
+        },
+        "75": {
+          "draws": [
+            13.401822090148926,
+            13.763195991516113,
+            11.622446060180664
+          ],
+          "mean_db": 12.929154713948568
+        }
+      },
+      "native_half_open": [
+        [
+          2631294190,
+          2631294240
+        ]
+      ],
+      "both_rf_signed_matches": {
+        "released": true,
+        "previous": true,
+        "selected": true,
+        "level": true
+      },
+      "receivers": {
+        "3205": {
+          "frames": 50,
+          "active": 50,
+          "stock_rms_full_scale": 0.019154834255171723,
+          "stock_pcm_sha256": "e838652b03d21eb8fadf137fb2bbbd2c300862d474ec80ba13e29f766f17a259",
+          "arms": {
+            "released": {
+              "distance_db": 10.375261306762695,
+              "rms_full_scale": 0.027595240040741202,
+              "level_vs_stock_db": 3.1711155550918804,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "a5c09db26f2d86f165c2fb6872bcf9a5841d670729d5e328c8dd4251c06bb0d2"
+            },
+            "previous": {
+              "distance_db": 9.733607292175293,
+              "rms_full_scale": 0.027583471577791924,
+              "level_vs_stock_db": 3.1674105185319945,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "daa1435248b8b90786eb7580368e41ad7675d30baf6bf9dad669714c872cf90d"
+            },
+            "selected": {
+              "distance_db": 9.733607292175293,
+              "rms_full_scale": 0.027583471577791924,
+              "level_vs_stock_db": 3.1674105185319945,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "daa1435248b8b90786eb7580368e41ad7675d30baf6bf9dad669714c872cf90d"
+            },
+            "level": {
+              "distance_db": 10.579983711242676,
+              "rms_full_scale": 0.07717677209183293,
+              "level_vs_stock_db": 12.104164237543088,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "c9264a24072009c52e5b026bb3856e2c3ed0efd3a007f5b5e6a167df09533b17"
+            }
+          },
+          "treatment_gains": {
+            "selected": {
+              "over_released_db": 0.6416540145874023,
+              "over_previous_db": 0.0
+            },
+            "level": {
+              "over_released_db": -0.20472240447998047,
+              "over_previous_db": -0.8463764190673828
+            }
+          },
+          "gain_over_released_db": 0.6416540145874023,
+          "gain_over_previous_db": 0.0,
+          "reaches_local_25_percent": {
+            "selected": false,
+            "level": false
+          }
+        },
+        "6140": {
+          "frames": 50,
+          "active": 50,
+          "stock_rms_full_scale": 0.019154834255171723,
+          "stock_pcm_sha256": "e838652b03d21eb8fadf137fb2bbbd2c300862d474ec80ba13e29f766f17a259",
+          "arms": {
+            "released": {
+              "distance_db": 10.375261306762695,
+              "rms_full_scale": 0.027595240040741202,
+              "level_vs_stock_db": 3.1711155550918804,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "a5c09db26f2d86f165c2fb6872bcf9a5841d670729d5e328c8dd4251c06bb0d2"
+            },
+            "previous": {
+              "distance_db": 9.733607292175293,
+              "rms_full_scale": 0.027583471577791924,
+              "level_vs_stock_db": 3.1674105185319945,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "daa1435248b8b90786eb7580368e41ad7675d30baf6bf9dad669714c872cf90d"
+            },
+            "selected": {
+              "distance_db": 9.733607292175293,
+              "rms_full_scale": 0.027583471577791924,
+              "level_vs_stock_db": 3.1674105185319945,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "daa1435248b8b90786eb7580368e41ad7675d30baf6bf9dad669714c872cf90d"
+            },
+            "level": {
+              "distance_db": 10.579983711242676,
+              "rms_full_scale": 0.07717677209183293,
+              "level_vs_stock_db": 12.104164237543088,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "c9264a24072009c52e5b026bb3856e2c3ed0efd3a007f5b5e6a167df09533b17"
+            }
+          },
+          "treatment_gains": {
+            "selected": {
+              "over_released_db": 0.6416540145874023,
+              "over_previous_db": 0.0
+            },
+            "level": {
+              "over_released_db": -0.20472240447998047,
+              "over_previous_db": -0.8463764190673828
+            }
+          },
+          "gain_over_released_db": 0.6416540145874023,
+          "gain_over_previous_db": 0.0,
+          "reaches_local_25_percent": {
+            "selected": false,
+            "level": false
+          }
+        }
+      }
+    },
+    "later_2": {
+      "calibration": {
+        "25": {
+          "draws": [
+            3.4540021419525146,
+            4.219364166259766,
+            2.3741323947906494
+          ],
+          "mean_db": 3.34916623433431
+        },
+        "75": {
+          "draws": [
+            8.943390846252441,
+            9.627725601196289,
+            11.343254089355469
+          ],
+          "mean_db": 9.9714568456014
+        }
+      },
+      "native_half_open": [
+        [
+          2631294490,
+          2631294536
+        ]
+      ],
+      "both_rf_signed_matches": {
+        "released": true,
+        "previous": true,
+        "selected": true,
+        "level": true
+      },
+      "receivers": {
+        "3205": {
+          "frames": 46,
+          "active": 46,
+          "stock_rms_full_scale": 0.019332649396186917,
+          "stock_pcm_sha256": "e3401cb7056ba968ebecfa2109297fa4e382a1aa7da774ab394d2e30dd19f5b7",
+          "arms": {
+            "released": {
+              "distance_db": 11.655348777770996,
+              "rms_full_scale": 0.02600039119547227,
+              "level_vs_stock_db": 2.5737701472689656,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "cdccaab5d8e829e2282049a00e3a68464f3e2e14e9515b725b3005fbc1f2b634"
+            },
+            "previous": {
+              "distance_db": 11.098669052124023,
+              "rms_full_scale": 0.02434603205973003,
+              "level_vs_stock_db": 2.0027362926347574,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "42170248faff92d8d2d4256fb455afb44090e1a78e08a0ca0b445b55f2b9cb80"
+            },
+            "selected": {
+              "distance_db": 11.098669052124023,
+              "rms_full_scale": 0.02434603205973003,
+              "level_vs_stock_db": 2.0027362926347574,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "42170248faff92d8d2d4256fb455afb44090e1a78e08a0ca0b445b55f2b9cb80"
+            },
+            "level": {
+              "distance_db": 12.004515647888184,
+              "rms_full_scale": 0.06492112305559669,
+              "level_vs_stock_db": 10.521892980709957,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "2a470f3c7deba42449e3800b78a4fe5b4578bd016549470c3116045c62bfd9f2"
+            }
+          },
+          "treatment_gains": {
+            "selected": {
+              "over_released_db": 0.5566797256469727,
+              "over_previous_db": 0.0
+            },
+            "level": {
+              "over_released_db": -0.3491668701171875,
+              "over_previous_db": -0.9058465957641602
+            }
+          },
+          "gain_over_released_db": 0.5566797256469727,
+          "gain_over_previous_db": 0.0,
+          "reaches_local_25_percent": {
+            "selected": false,
+            "level": false
+          }
+        },
+        "6140": {
+          "frames": 46,
+          "active": 46,
+          "stock_rms_full_scale": 0.019332649396186917,
+          "stock_pcm_sha256": "e3401cb7056ba968ebecfa2109297fa4e382a1aa7da774ab394d2e30dd19f5b7",
+          "arms": {
+            "released": {
+              "distance_db": 11.655348777770996,
+              "rms_full_scale": 0.02600039119547227,
+              "level_vs_stock_db": 2.5737701472689656,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "cdccaab5d8e829e2282049a00e3a68464f3e2e14e9515b725b3005fbc1f2b634"
+            },
+            "previous": {
+              "distance_db": 11.098669052124023,
+              "rms_full_scale": 0.02434603205973003,
+              "level_vs_stock_db": 2.0027362926347574,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "42170248faff92d8d2d4256fb455afb44090e1a78e08a0ca0b445b55f2b9cb80"
+            },
+            "selected": {
+              "distance_db": 11.098669052124023,
+              "rms_full_scale": 0.02434603205973003,
+              "level_vs_stock_db": 2.0027362926347574,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "42170248faff92d8d2d4256fb455afb44090e1a78e08a0ca0b445b55f2b9cb80"
+            },
+            "level": {
+              "distance_db": 12.004515647888184,
+              "rms_full_scale": 0.06492112305559669,
+              "level_vs_stock_db": 10.521892980709957,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "2a470f3c7deba42449e3800b78a4fe5b4578bd016549470c3116045c62bfd9f2"
+            }
+          },
+          "treatment_gains": {
+            "selected": {
+              "over_released_db": 0.5566797256469727,
+              "over_previous_db": 0.0
+            },
+            "level": {
+              "over_released_db": -0.3491668701171875,
+              "over_previous_db": -0.9058465957641602
+            }
+          },
+          "gain_over_released_db": 0.5566797256469727,
+          "gain_over_previous_db": 0.0,
+          "reaches_local_25_percent": {
+            "selected": false,
+            "level": false
+          }
+        }
+      }
+    },
+    "later_pooled": {
+      "calibration": {
+        "25": {
+          "draws": [
+            3.320702314376831,
+            4.627761363983154,
+            2.947275161743164
+          ],
+          "mean_db": 3.63191294670105
+        },
+        "75": {
+          "draws": [
+            11.265490531921387,
+            11.781615257263184,
+            11.488667488098145
+          ],
+          "mean_db": 11.511924425760904
+        }
+      },
+      "native_half_open": [
+        [
+          2631294190,
+          2631294240
+        ],
+        [
+          2631294490,
+          2631294536
+        ]
+      ],
+      "both_rf_signed_matches": {
+        "released": true,
+        "previous": true,
+        "selected": true,
+        "level": true
+      },
+      "receivers": {
+        "3205": {
+          "frames": 96,
+          "active": 96,
+          "stock_rms_full_scale": 0.019240242405309246,
+          "stock_pcm_sha256": "2131c93a709fd68996510bb4cc5f0a4fca8c4b822dfec9dc4aff1a2f375f2057",
+          "arms": {
+            "released": {
+              "distance_db": 10.98863697052002,
+              "rms_full_scale": 0.026842868270718023,
+              "level_vs_stock_db": 2.892367615392141,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "575e206e18100a3979b9a892da1092d2ef137a4d44d653979b6de1693b266d7f"
+            },
+            "previous": {
+              "distance_db": 10.387700080871582,
+              "rms_full_scale": 0.026082389884148696,
+              "level_vs_stock_db": 2.6427368635471264,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "db7c9c411cc879f28b6673e81ea33d0ff9a363ff562d2f1b01dc8f735a42cf61"
+            },
+            "selected": {
+              "distance_db": 10.387700080871582,
+              "rms_full_scale": 0.026082389884148696,
+              "level_vs_stock_db": 2.6427368635471264,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "db7c9c411cc879f28b6673e81ea33d0ff9a363ff562d2f1b01dc8f735a42cf61"
+            },
+            "level": {
+              "distance_db": 11.262572288513184,
+              "rms_full_scale": 0.07156664359114087,
+              "level_vs_stock_db": 11.410002206587215,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "bc94538a4dedf7b29338d2724916112cb493363102cea12cbdf10d62286e475b"
+            }
+          },
+          "treatment_gains": {
+            "selected": {
+              "over_released_db": 0.6009368896484375,
+              "over_previous_db": 0.0
+            },
+            "level": {
+              "over_released_db": -0.27393531799316406,
+              "over_previous_db": -0.8748722076416016
+            }
+          },
+          "gain_over_released_db": 0.6009368896484375,
+          "gain_over_previous_db": 0.0,
+          "reaches_local_25_percent": {
+            "selected": false,
+            "level": false
+          }
+        },
+        "6140": {
+          "frames": 96,
+          "active": 96,
+          "stock_rms_full_scale": 0.019240242405309246,
+          "stock_pcm_sha256": "2131c93a709fd68996510bb4cc5f0a4fca8c4b822dfec9dc4aff1a2f375f2057",
+          "arms": {
+            "released": {
+              "distance_db": 10.98863697052002,
+              "rms_full_scale": 0.026842868270718023,
+              "level_vs_stock_db": 2.892367615392141,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "575e206e18100a3979b9a892da1092d2ef137a4d44d653979b6de1693b266d7f"
+            },
+            "previous": {
+              "distance_db": 10.387700080871582,
+              "rms_full_scale": 0.026082389884148696,
+              "level_vs_stock_db": 2.6427368635471264,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "db7c9c411cc879f28b6673e81ea33d0ff9a363ff562d2f1b01dc8f735a42cf61"
+            },
+            "selected": {
+              "distance_db": 10.387700080871582,
+              "rms_full_scale": 0.026082389884148696,
+              "level_vs_stock_db": 2.6427368635471264,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "db7c9c411cc879f28b6673e81ea33d0ff9a363ff562d2f1b01dc8f735a42cf61"
+            },
+            "level": {
+              "distance_db": 11.262572288513184,
+              "rms_full_scale": 0.07156664359114087,
+              "level_vs_stock_db": 11.410002206587215,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "bc94538a4dedf7b29338d2724916112cb493363102cea12cbdf10d62286e475b"
+            }
+          },
+          "treatment_gains": {
+            "selected": {
+              "over_released_db": 0.6009368896484375,
+              "over_previous_db": 0.0
+            },
+            "level": {
+              "over_released_db": -0.27393531799316406,
+              "over_previous_db": -0.8748722076416016
+            }
+          },
+          "gain_over_released_db": 0.6009368896484375,
+          "gain_over_previous_db": 0.0,
+          "reaches_local_25_percent": {
+            "selected": false,
+            "level": false
+          }
+        }
+      }
+    }
+  },
+  "authored": {
+    "harpsichord": {
+      "source_seconds": [
+        12,
+        32
+      ],
+      "programme_seconds": [
+        0,
+        20
+      ],
+      "filler_matches": {
+        "released": true,
+        "previous": true,
+        "selected": true,
+        "level": true
+      },
+      "receivers": {
+        "fresh-a": {
+          "frames": 1000,
+          "active": 1000,
+          "stock_rms_full_scale": 0.09724067917995681,
+          "stock_pcm_sha256": "3ff63660ac08a7bd94b4355eea6e89fa8fc1b8e5b61e68a781df2308174a4ea5",
+          "arms": {
+            "released": {
+              "distance_db": 10.341756820678711,
+              "rms_full_scale": 0.02996239741075057,
+              "level_vs_stock_db": -10.225428469472755,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "eedef3029aabb5156cb9b56ceb3c98ee3093bb7ab439a55e88a557291e1b2c33"
+            },
+            "previous": {
+              "distance_db": 9.925108909606934,
+              "rms_full_scale": 0.029964121969003065,
+              "level_vs_stock_db": -10.22492854647323,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "08215cd264b23db961a5ee1edf664fb69f2a81c77aa075b11c8c21107e449e21"
+            },
+            "selected": {
+              "distance_db": 9.925108909606934,
+              "rms_full_scale": 0.029964121969003065,
+              "level_vs_stock_db": -10.22492854647323,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "08215cd264b23db961a5ee1edf664fb69f2a81c77aa075b11c8c21107e449e21"
+            },
+            "level": {
+              "distance_db": 9.768657684326172,
+              "rms_full_scale": 0.08379607822946594,
+              "level_vs_stock_db": -1.2924857997927572,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "a98f82be1ab23862200f4270c870599695d26e08e7a6b3b1b2a61c8ed49ef653"
+            }
+          },
+          "treatment_gains": {
+            "selected": {
+              "over_released_db": 0.41664791107177734,
+              "over_previous_db": 0.0
+            },
+            "level": {
+              "over_released_db": 0.5730991363525391,
+              "over_previous_db": 0.15645122528076172
+            }
+          },
+          "gain_over_released_db": 0.41664791107177734,
+          "gain_over_previous_db": 0.0
+        },
+        "fresh-b": {
+          "frames": 1000,
+          "active": 1000,
+          "stock_rms_full_scale": 0.09724067917995681,
+          "stock_pcm_sha256": "3ff63660ac08a7bd94b4355eea6e89fa8fc1b8e5b61e68a781df2308174a4ea5",
+          "arms": {
+            "released": {
+              "distance_db": 10.341756820678711,
+              "rms_full_scale": 0.02996239741075057,
+              "level_vs_stock_db": -10.225428469472755,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "eedef3029aabb5156cb9b56ceb3c98ee3093bb7ab439a55e88a557291e1b2c33"
+            },
+            "previous": {
+              "distance_db": 9.925108909606934,
+              "rms_full_scale": 0.029964121969003065,
+              "level_vs_stock_db": -10.22492854647323,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "08215cd264b23db961a5ee1edf664fb69f2a81c77aa075b11c8c21107e449e21"
+            },
+            "selected": {
+              "distance_db": 9.925108909606934,
+              "rms_full_scale": 0.029964121969003065,
+              "level_vs_stock_db": -10.22492854647323,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "08215cd264b23db961a5ee1edf664fb69f2a81c77aa075b11c8c21107e449e21"
+            },
+            "level": {
+              "distance_db": 9.768657684326172,
+              "rms_full_scale": 0.08379607822946594,
+              "level_vs_stock_db": -1.2924857997927572,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "a98f82be1ab23862200f4270c870599695d26e08e7a6b3b1b2a61c8ed49ef653"
+            }
+          },
+          "treatment_gains": {
+            "selected": {
+              "over_released_db": 0.41664791107177734,
+              "over_previous_db": 0.0
+            },
+            "level": {
+              "over_released_db": 0.5730991363525391,
+              "over_previous_db": 0.15645122528076172
+            }
+          },
+          "gain_over_released_db": 0.41664791107177734,
+          "gain_over_previous_db": 0.0
+        }
+      }
+    },
+    "saxophone": {
+      "source_seconds": [
+        12,
+        32
+      ],
+      "programme_seconds": [
+        20,
+        40
+      ],
+      "filler_matches": {
+        "released": true,
+        "previous": true,
+        "selected": true,
+        "level": true
+      },
+      "receivers": {
+        "fresh-a": {
+          "frames": 1000,
+          "active": 1000,
+          "stock_rms_full_scale": 0.09535104486397575,
+          "stock_pcm_sha256": "548e0aba2d91f83dec9f30e9a965414874c731f612779f2c070c4686092998f5",
+          "arms": {
+            "released": {
+              "distance_db": 10.398153305053711,
+              "rms_full_scale": 0.040086301862638236,
+              "level_vs_stock_db": -7.5265892782864725,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "bcce0285871621c74405ac7be67dea2c5e2f8dde895a0ad232235f752a2e4df9"
+            },
+            "previous": {
+              "distance_db": 10.023706436157227,
+              "rms_full_scale": 0.03566508031757454,
+              "level_vs_stock_db": -8.54164500106475,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "0ef01a4cdf3b63d431a2f916444b0348b5bbf440995c3ce2fef8aa308db963b1"
+            },
+            "selected": {
+              "distance_db": 10.023706436157227,
+              "rms_full_scale": 0.03566508031757454,
+              "level_vs_stock_db": -8.54164500106475,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "0ef01a4cdf3b63d431a2f916444b0348b5bbf440995c3ce2fef8aa308db963b1"
+            },
+            "level": {
+              "distance_db": 10.100496292114258,
+              "rms_full_scale": 0.08612238934537858,
+              "level_vs_stock_db": -0.8841877245533127,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "c4f358358991fa11bb6dc88f48dfb83d55c25c46386518eb13d8d8c0ba3eec6b"
+            }
+          },
+          "treatment_gains": {
+            "selected": {
+              "over_released_db": 0.3744468688964844,
+              "over_previous_db": 0.0
+            },
+            "level": {
+              "over_released_db": 0.2976570129394531,
+              "over_previous_db": -0.07678985595703125
+            }
+          },
+          "gain_over_released_db": 0.3744468688964844,
+          "gain_over_previous_db": 0.0
+        },
+        "fresh-b": {
+          "frames": 1000,
+          "active": 1000,
+          "stock_rms_full_scale": 0.09535104486397575,
+          "stock_pcm_sha256": "548e0aba2d91f83dec9f30e9a965414874c731f612779f2c070c4686092998f5",
+          "arms": {
+            "released": {
+              "distance_db": 10.398153305053711,
+              "rms_full_scale": 0.040086301862638236,
+              "level_vs_stock_db": -7.5265892782864725,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "bcce0285871621c74405ac7be67dea2c5e2f8dde895a0ad232235f752a2e4df9"
+            },
+            "previous": {
+              "distance_db": 10.023706436157227,
+              "rms_full_scale": 0.03566508031757454,
+              "level_vs_stock_db": -8.54164500106475,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "0ef01a4cdf3b63d431a2f916444b0348b5bbf440995c3ce2fef8aa308db963b1"
+            },
+            "selected": {
+              "distance_db": 10.023706436157227,
+              "rms_full_scale": 0.03566508031757454,
+              "level_vs_stock_db": -8.54164500106475,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "0ef01a4cdf3b63d431a2f916444b0348b5bbf440995c3ce2fef8aa308db963b1"
+            },
+            "level": {
+              "distance_db": 10.100496292114258,
+              "rms_full_scale": 0.08612238934537858,
+              "level_vs_stock_db": -0.8841877245533127,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "c4f358358991fa11bb6dc88f48dfb83d55c25c46386518eb13d8d8c0ba3eec6b"
+            }
+          },
+          "treatment_gains": {
+            "selected": {
+              "over_released_db": 0.3744468688964844,
+              "over_previous_db": 0.0
+            },
+            "level": {
+              "over_released_db": 0.2976570129394531,
+              "over_previous_db": -0.07678985595703125
+            }
+          },
+          "gain_over_released_db": 0.3744468688964844,
+          "gain_over_previous_db": 0.0
+        }
+      }
+    },
+    "marimba": {
+      "source_seconds": [
+        12,
+        32
+      ],
+      "programme_seconds": [
+        40,
+        60
+      ],
+      "filler_matches": {
+        "released": true,
+        "previous": true,
+        "selected": true,
+        "level": true
+      },
+      "receivers": {
+        "fresh-a": {
+          "frames": 1000,
+          "active": 1000,
+          "stock_rms_full_scale": 0.09773202393986807,
+          "stock_pcm_sha256": "8671f2cff7463190a15a73f2ed2718e281aaa7ecb8de1b96ff73493d3c8c6c4a",
+          "arms": {
+            "released": {
+              "distance_db": 10.165818214416504,
+              "rms_full_scale": 0.027952815134680526,
+              "level_vs_stock_db": -10.872226807495387,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "bb50d489f4ef6c623f750a001adbe96501e59529095d7a1d010704183157d0e9"
+            },
+            "previous": {
+              "distance_db": 10.112857818603516,
+              "rms_full_scale": 0.031865380051716005,
+              "level_vs_stock_db": -9.734355802290688,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "98ca40005ade24ec93504fbab583ff60a9b18ab2d618ebf85e292cc8b528931e"
+            },
+            "selected": {
+              "distance_db": 10.112857818603516,
+              "rms_full_scale": 0.031865380051716005,
+              "level_vs_stock_db": -9.734355802290688,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "98ca40005ade24ec93504fbab583ff60a9b18ab2d618ebf85e292cc8b528931e"
+            },
+            "level": {
+              "distance_db": 10.220722198486328,
+              "rms_full_scale": 0.09363010284375063,
+              "level_vs_stock_db": -0.37242784568558773,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "fbd86b028ae0ddd14cee69c8462121d8590b27d73b302d805d6615e874494b40"
+            }
+          },
+          "treatment_gains": {
+            "selected": {
+              "over_released_db": 0.05296039581298828,
+              "over_previous_db": 0.0
+            },
+            "level": {
+              "over_released_db": -0.05490398406982422,
+              "over_previous_db": -0.1078643798828125
+            }
+          },
+          "gain_over_released_db": 0.05296039581298828,
+          "gain_over_previous_db": 0.0
+        },
+        "fresh-b": {
+          "frames": 1000,
+          "active": 1000,
+          "stock_rms_full_scale": 0.09773202393986807,
+          "stock_pcm_sha256": "8671f2cff7463190a15a73f2ed2718e281aaa7ecb8de1b96ff73493d3c8c6c4a",
+          "arms": {
+            "released": {
+              "distance_db": 10.165818214416504,
+              "rms_full_scale": 0.027952815134680526,
+              "level_vs_stock_db": -10.872226807495387,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "bb50d489f4ef6c623f750a001adbe96501e59529095d7a1d010704183157d0e9"
+            },
+            "previous": {
+              "distance_db": 10.112857818603516,
+              "rms_full_scale": 0.031865380051716005,
+              "level_vs_stock_db": -9.734355802290688,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "98ca40005ade24ec93504fbab583ff60a9b18ab2d618ebf85e292cc8b528931e"
+            },
+            "selected": {
+              "distance_db": 10.112857818603516,
+              "rms_full_scale": 0.031865380051716005,
+              "level_vs_stock_db": -9.734355802290688,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "98ca40005ade24ec93504fbab583ff60a9b18ab2d618ebf85e292cc8b528931e"
+            },
+            "level": {
+              "distance_db": 10.220722198486328,
+              "rms_full_scale": 0.09363010284375063,
+              "level_vs_stock_db": -0.37242784568558773,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "fbd86b028ae0ddd14cee69c8462121d8590b27d73b302d805d6615e874494b40"
+            }
+          },
+          "treatment_gains": {
+            "selected": {
+              "over_released_db": 0.05296039581298828,
+              "over_previous_db": 0.0
+            },
+            "level": {
+              "over_released_db": -0.05490398406982422,
+              "over_previous_db": -0.1078643798828125
+            }
+          },
+          "gain_over_released_db": 0.05296039581298828,
+          "gain_over_previous_db": 0.0
+        }
+      }
+    },
+    "mandolin": {
+      "source_seconds": [
+        12,
+        32
+      ],
+      "programme_seconds": [
+        60,
+        80
+      ],
+      "filler_matches": {
+        "released": true,
+        "previous": true,
+        "selected": true,
+        "level": true
+      },
+      "receivers": {
+        "fresh-a": {
+          "frames": 1000,
+          "active": 1000,
+          "stock_rms_full_scale": 0.08158324366554344,
+          "stock_pcm_sha256": "ff0ec2fb07af42703dc9dc22289f97eb956520a2168fe3f9cdfb875209edd423",
+          "arms": {
+            "released": {
+              "distance_db": 10.875872611999512,
+              "rms_full_scale": 0.028363366620073896,
+              "level_vs_stock_db": -9.176863796138443,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "7b68ce014c42d4d503e5fd79dcfc83e3f4e08fe6082c747990dc9d507f36d464"
+            },
+            "previous": {
+              "distance_db": 10.384793281555176,
+              "rms_full_scale": 0.024210939123096548,
+              "level_vs_stock_db": -10.551786654363182,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "9efa1fc7093dcd808fabb9f9c788e9570881d597b39974035d9607258db7382d"
+            },
+            "selected": {
+              "distance_db": 10.384793281555176,
+              "rms_full_scale": 0.024210939123096548,
+              "level_vs_stock_db": -10.551786654363182,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "9efa1fc7093dcd808fabb9f9c788e9570881d597b39974035d9607258db7382d"
+            },
+            "level": {
+              "distance_db": 10.471855163574219,
+              "rms_full_scale": 0.0638300928638403,
+              "level_vs_stock_db": -2.131509843134286,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "a913799bf7a30afa2b946b410dc45e36767a57a1ccca02ca85b8a7912b4138b9"
+            }
+          },
+          "treatment_gains": {
+            "selected": {
+              "over_released_db": 0.49107933044433594,
+              "over_previous_db": 0.0
+            },
+            "level": {
+              "over_released_db": 0.40401744842529297,
+              "over_previous_db": -0.08706188201904297
+            }
+          },
+          "gain_over_released_db": 0.49107933044433594,
+          "gain_over_previous_db": 0.0
+        },
+        "fresh-b": {
+          "frames": 1000,
+          "active": 1000,
+          "stock_rms_full_scale": 0.08158324366554344,
+          "stock_pcm_sha256": "ff0ec2fb07af42703dc9dc22289f97eb956520a2168fe3f9cdfb875209edd423",
+          "arms": {
+            "released": {
+              "distance_db": 10.875872611999512,
+              "rms_full_scale": 0.028363366620073896,
+              "level_vs_stock_db": -9.176863796138443,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "7b68ce014c42d4d503e5fd79dcfc83e3f4e08fe6082c747990dc9d507f36d464"
+            },
+            "previous": {
+              "distance_db": 10.384793281555176,
+              "rms_full_scale": 0.024210939123096548,
+              "level_vs_stock_db": -10.551786654363182,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "9efa1fc7093dcd808fabb9f9c788e9570881d597b39974035d9607258db7382d"
+            },
+            "selected": {
+              "distance_db": 10.384793281555176,
+              "rms_full_scale": 0.024210939123096548,
+              "level_vs_stock_db": -10.551786654363182,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "9efa1fc7093dcd808fabb9f9c788e9570881d597b39974035d9607258db7382d"
+            },
+            "level": {
+              "distance_db": 10.471855163574219,
+              "rms_full_scale": 0.0638300928638403,
+              "level_vs_stock_db": -2.131509843134286,
+              "actual_clipped_samples": 0,
+              "actual_clipped_fraction": 0.0,
+              "rails": 0,
+              "signed_pcm_sha256": "a913799bf7a30afa2b946b410dc45e36767a57a1ccca02ca85b8a7912b4138b9"
+            }
+          },
+          "treatment_gains": {
+            "selected": {
+              "over_released_db": 0.49107933044433594,
+              "over_previous_db": 0.0
+            },
+            "level": {
+              "over_released_db": 0.40401744842529297,
+              "over_previous_db": -0.08706188201904297
+            }
+          },
+          "gain_over_released_db": 0.49107933044433594,
+          "gain_over_previous_db": 0.0
+        }
+      }
+    }
+  },
+  "treatments": {
+    "selected": {
+      "fresh_median_gain_over_previous_db": 0.0,
+      "gates": {
+        "improves_both_later": false,
+        "fresh_median_gain_at_least_point_one": false,
+        "fresh_improves_on_at_least_three": false,
+        "original_gain_over_release_at_least_half": false,
+        "no_extra_real_clipped_samples": true,
+        "all_fresh_clip_fraction_below_one_percent": true,
+        "all_fresh_level_within_six_db": false,
+        "independent_outputs_equal": true
+      },
+      "passes_promotion": false
+    },
+    "level": {
+      "fresh_median_gain_over_previous_db": -0.08192586898803711,
+      "gates": {
+        "improves_both_later": false,
+        "fresh_median_gain_at_least_point_one": false,
+        "fresh_improves_on_at_least_three": false,
+        "original_gain_over_release_at_least_half": false,
+        "no_extra_real_clipped_samples": true,
+        "all_fresh_clip_fraction_below_one_percent": true,
+        "all_fresh_level_within_six_db": true,
+        "independent_outputs_equal": true
+      },
+      "passes_promotion": false
+    }
+  },
+  "listening": {
+    "selected": {
+      "harpsichord": {
+        "filename": "harpsichord-selected.wav",
+        "rate_hz": 32000,
+        "wav_sha256": "d30321b1b3b1a9521e8e8b7ea6140c7cddb7d198c8c53061464f01f717279498",
+        "signed_pcm_sha256": "08215cd264b23db961a5ee1edf664fb69f2a81c77aa075b11c8c21107e449e21"
+      },
+      "saxophone": {
+        "filename": "saxophone-selected.wav",
+        "rate_hz": 32000,
+        "wav_sha256": "32f16a5fa8e6a05c5c6a84ed9d9fb3f8794243fb4d01fedc5446c4300bd1794c",
+        "signed_pcm_sha256": "0ef01a4cdf3b63d431a2f916444b0348b5bbf440995c3ce2fef8aa308db963b1"
+      },
+      "marimba": {
+        "filename": "marimba-selected.wav",
+        "rate_hz": 32000,
+        "wav_sha256": "631b384fb2d172f6c60bd11225fa2a9014d8aedac8df12cf2e011eab471cbdb7",
+        "signed_pcm_sha256": "98ca40005ade24ec93504fbab583ff60a9b18ab2d618ebf85e292cc8b528931e"
+      },
+      "mandolin": {
+        "filename": "mandolin-selected.wav",
+        "rate_hz": 32000,
+        "wav_sha256": "12863fb268f18ec11512df9ae2eabd2b70bc2535efa847ef62e46cabb207522e",
+        "signed_pcm_sha256": "9efa1fc7093dcd808fabb9f9c788e9570881d597b39974035d9607258db7382d"
+      },
+      "original": {
+        "filename": "nov27-3205-original-selected.wav",
+        "rate_hz": 32000,
+        "wav_sha256": "c1e88d7e44b27f4b84bf478f3f7e7da32bca82a3da788873a93aa5ae6fb93031",
+        "signed_pcm_sha256": "ad7bd12ce4f69c1e320fbc27e42b22bcb1b231155c58f518f14dc6bbd77267e3"
+      },
+      "later_1": {
+        "filename": "nov27-3205-later_1-selected.wav",
+        "rate_hz": 32000,
+        "wav_sha256": "116e75b081dc6062c1b94e17a6b9665d9d013983f84cc7589b13904eed4d18c1",
+        "signed_pcm_sha256": "daa1435248b8b90786eb7580368e41ad7675d30baf6bf9dad669714c872cf90d"
+      },
+      "later_2": {
+        "filename": "nov27-3205-later_2-selected.wav",
+        "rate_hz": 32000,
+        "wav_sha256": "70fa20acb9efbdc0e1a9cf25ab2ce1cf338b84b5ad519997b0d35a10dc819d73",
+        "signed_pcm_sha256": "42170248faff92d8d2d4256fb455afb44090e1a78e08a0ca0b445b55f2b9cb80"
+      }
+    },
+    "level": {
+      "harpsichord": {
+        "filename": "harpsichord-level.wav",
+        "rate_hz": 32000,
+        "wav_sha256": "df93e7fd9b2e5210f3950afc01a68f8fc5c502dc12345c9aa1e37455d1bf3604",
+        "signed_pcm_sha256": "a98f82be1ab23862200f4270c870599695d26e08e7a6b3b1b2a61c8ed49ef653"
+      },
+      "saxophone": {
+        "filename": "saxophone-level.wav",
+        "rate_hz": 32000,
+        "wav_sha256": "8c840a0bd722abe49d620043935c2e309b8955b16e66331c03c5b395f14545d8",
+        "signed_pcm_sha256": "c4f358358991fa11bb6dc88f48dfb83d55c25c46386518eb13d8d8c0ba3eec6b"
+      },
+      "marimba": {
+        "filename": "marimba-level.wav",
+        "rate_hz": 32000,
+        "wav_sha256": "ef0251c77e26c4f2aaf75b99932abe453c864239b31c541798a3196aaeb1785c",
+        "signed_pcm_sha256": "fbd86b028ae0ddd14cee69c8462121d8590b27d73b302d805d6615e874494b40"
+      },
+      "mandolin": {
+        "filename": "mandolin-level.wav",
+        "rate_hz": 32000,
+        "wav_sha256": "f8da915c2fdf88b3249a8989a36581661a75649bb299b649fbf8b2eff23217cf",
+        "signed_pcm_sha256": "a913799bf7a30afa2b946b410dc45e36767a57a1ccca02ca85b8a7912b4138b9"
+      },
+      "original": {
+        "filename": "nov27-3205-original-level.wav",
+        "rate_hz": 32000,
+        "wav_sha256": "1b159b5a57f95d920242b04ef2c0e0bb91c89a16b6beba7ea1903a1df7373b7f",
+        "signed_pcm_sha256": "06b24cf0fc6cab4c6455512dd83873ec9199b51d11600fcd63aef78fb8364245"
+      },
+      "later_1": {
+        "filename": "nov27-3205-later_1-level.wav",
+        "rate_hz": 32000,
+        "wav_sha256": "9b474220a2697d5ef61d8e43d0ce63b4f34bdc9abbb890f9382721388ad48d50",
+        "signed_pcm_sha256": "c9264a24072009c52e5b026bb3856e2c3ed0efd3a007f5b5e6a167df09533b17"
+      },
+      "later_2": {
+        "filename": "nov27-3205-later_2-level.wav",
+        "rate_hz": 32000,
+        "wav_sha256": "f1627a48f27ee92b470cf4972a3c11e6441733e22dae796054324a5c095cc4db",
+        "signed_pcm_sha256": "2a470f3c7deba42449e3800b78a4fe5b4578bd016549470c3116045c62bfd9f2"
+      }
+    }
+  }
+}

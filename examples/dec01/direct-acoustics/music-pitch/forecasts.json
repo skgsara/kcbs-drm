@@ -1,0 +1,175 @@
+{
+  "protocol_sha256": "140e2aed4234d3a18f80a61f14a5a9e6219224bedf909ac1c4b918e4e23ba99d",
+  "forecast_code_sha256": "9ba3846e7b69c3190c7eec66b32c01d257a3c9effae879f6fe2097482a4efe80",
+  "corpus_sha256": "6fe63934a24f2f3c221503614d3ff8fc53f8358d4b3d2b064d61453ac1f555b3",
+  "train_timbres": [
+    "fundamental",
+    "bowed",
+    "hollow",
+    "plucked",
+    "reed",
+    "saw"
+  ],
+  "train_rows": 15552,
+  "training_target_sha256": "bf22aa37953060137b661749b72001f535509d53f7277078bca3d29804af60e3",
+  "public_source_manifest_sha256": "0b60dc60009197e9dd9d34fda6c8e3250a5abdc310ac387b0725f3abcb4896e2",
+  "independent_rf_equal": true,
+  "sources": {
+    "mallet": {
+      "file": "mallet.npz",
+      "sha256": "906953c2fbf4769ecddd00bd499a7c15c296219e78594b7569fcdee111604292",
+      "visible_words_sha256": "9bba2d53f7020b29daaece5fb18e978ced43b920151b21a47b7e572cd611e934",
+      "source_sha256": "42d772bda7a6ac16ddc7cc3a6f901885844e1d28b3f3d522629d8578fbbc4f2c",
+      "first_coordinate": 0,
+      "frames": 8640,
+      "physical_support": [
+        1235,
+        9,
+        143
+      ]
+    },
+    "vibrato": {
+      "file": "vibrato.npz",
+      "sha256": "a4d04897f547d987e30996b98af56824d7e56ca975933c9160df30f6f6f15579",
+      "visible_words_sha256": "d1091cc0883d99d7ffb2e8e7d520f1bc5fcd87ac107e786c0667c3c0b8652119",
+      "source_sha256": "1612c6109b78c988e17eaf7bd9f31343ca2f35d13b3f3ce95867a020195be77c",
+      "first_coordinate": 0,
+      "frames": 8640,
+      "physical_support": [
+        3130,
+        18,
+        219
+      ]
+    },
+    "pipe": {
+      "file": "pipe.npz",
+      "sha256": "bc16bed0623fb2e0a9cb43c62993d626cb7ae305a8157ce4638ab5921f42e80d",
+      "visible_words_sha256": "730f902cee580cee6416c89431241159b9f1f8c7417c84107ebcfaa7a6ccf3ad",
+      "source_sha256": "e33032106aeda1ef4d3a19c637edfa8eb22eea254b779bea13e397c16b501734",
+      "first_coordinate": 0,
+      "frames": 8640,
+      "physical_support": [
+        2950,
+        7,
+        7
+      ]
+    },
+    "librosa-brahms": {
+      "file": "librosa-brahms.npz",
+      "sha256": "0744ef3f95de320816762ac107f86af21a93acbec0cf678f734b172d0f3be619",
+      "visible_words_sha256": "71cbed1d003af80b36a0b36deee0c44bed02c77dac53c0f3b522f8fd24b5965e",
+      "source_sha256": "16bd4977a4e2c37c9a7b75ea5644fca210ecc0d48ce38c08ff2c33e0ba277963",
+      "first_coordinate": 0,
+      "frames": 2292,
+      "physical_support": [
+        1051,
+        9,
+        3
+      ]
+    },
+    "librosa-fishin": {
+      "file": "librosa-fishin.npz",
+      "sha256": "71b9b8e7dfc55cec96de8c94b67c3e667c15db4bf1a7d20532a95d385cb7434a",
+      "visible_words_sha256": "6c03625c0f8d9d10d642924ff1cd6de893424c3287ab303029433059893d5213",
+      "source_sha256": "8a147d360c3c778ec29c2cf8669b302cbfb81687094f3c719a684667a52b86be",
+      "first_coordinate": 0,
+      "frames": 4500,
+      "physical_support": [
+        2014,
+        60,
+        135
+      ]
+    },
+    "librosa-vibeace": {
+      "file": "librosa-vibeace.npz",
+      "sha256": "8a16e16df0dab5527bd6c5a2f3851cf03e97694413265925692ebbcf0d6cf44a",
+      "visible_words_sha256": "32f31169309cfc9d20d32b61f1af6431792945b89ee2a14f015a9020480e130c",
+      "source_sha256": "4e254ae4ae61cacf86bae63269cfb914db653c9f00e7f5241bf9d36e53658074",
+      "first_coordinate": 0,
+      "frames": 3073,
+      "physical_support": [
+        1785,
+        48,
+        65
+      ]
+    },
+    "choice": {
+      "file": "choice.npz",
+      "sha256": "c41a3596a4d6c0afc4c987de2d01979d18ce72eb14518610ab726ce4e5c37639",
+      "visible_words_sha256": "6670e7d397fe4473630252467ace129d699afc52716999ef6196275502310a5a",
+      "source_sha256": "830ec3f1eedd5455cb7656ea2d5c9acd1ed12a375b8b285f4d844016fc99c26b",
+      "first_coordinate": 0,
+      "frames": 1252,
+      "physical_support": [
+        328,
+        227,
+        31
+      ]
+    },
+    "trumpet": {
+      "file": "trumpet.npz",
+      "sha256": "c2d4d15c19c7b06a259415d5ea6f59a4191b06434bfb3c144394124fd5804f76",
+      "visible_words_sha256": "20a0812bdff2e3d5c5dbb38107965d0a779c1bf97b8edc58361eeebe5a02de8b",
+      "source_sha256": "62cad13c8051c77cba6ebe24ca1d9a626842bfc1342858cec35e975abb26a526",
+      "first_coordinate": 0,
+      "frames": 267,
+      "physical_support": [
+        1,
+        4,
+        32
+      ]
+    },
+    "drese": {
+      "file": "drese.npz",
+      "sha256": "c595f0580b84e7ad6454e93033c67027823bcd435d48ff4f62e5a6f5e8544973",
+      "visible_words_sha256": "82b623aa5b6a9ec1105d0deb84f3ae0770466623b812ed50d43ceecfa59ec9e8",
+      "source_sha256": "5c300768192851fc9adb65f003ed3fe59c58bdaf2c184e2ab1b3cdb516891e59",
+      "first_coordinate": 0,
+      "frames": 1625,
+      "physical_support": [
+        4,
+        3,
+        16
+      ]
+    },
+    "choir": {
+      "file": "choir.npz",
+      "sha256": "95c2b4e5efc9ddd52d97c67306bcf27651ef72baf3c2f4d3e1d0bc458b7267ca",
+      "visible_words_sha256": "49c29c45fed15a9568a5189ea0115bbd3ffae8ffc5169a986e5a0b405a1afa80",
+      "source_sha256": "41118f51ef90e9143b7fcfbb7294ab395c40144013233cf6d52b0dbb93d9003a",
+      "first_coordinate": 0,
+      "frames": 1500,
+      "physical_support": [
+        44,
+        146,
+        171
+      ]
+    },
+    "3205": {
+      "file": "3205.npz",
+      "sha256": "d5ccef5975f7a4c7c44fc4cef95c4cab5fae77fc91605a3b7c1109dc672d350f",
+      "visible_words_sha256": "c5f09e330670d3feea23bf7cbed7cc00807051a9f47ddaa696dd0286e041061e",
+      "source_sha256": "14278c29def1ddaaf3a56a9e9b3ba6c6751873c444c4f3cc88aa11880ef3ff06",
+      "first_coordinate": 2631293400,
+      "frames": 600,
+      "physical_support": [
+        236,
+        0,
+        0
+      ]
+    },
+    "6140": {
+      "file": "6140.npz",
+      "sha256": "d5ccef5975f7a4c7c44fc4cef95c4cab5fae77fc91605a3b7c1109dc672d350f",
+      "visible_words_sha256": "c5f09e330670d3feea23bf7cbed7cc00807051a9f47ddaa696dd0286e041061e",
+      "source_sha256": "8b4cd5ad3caa7ca69fe1240158d1d437df0ab35d3fa78e7a1312deaede12346c",
+      "first_coordinate": 2631293400,
+      "frames": 600,
+      "physical_support": [
+        236,
+        0,
+        0
+      ]
+    }
+  }
+}

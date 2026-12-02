@@ -1,0 +1,81 @@
+{
+  "word_columns": [
+    30,
+    31,
+    32
+  ],
+  "fourth_position_candidate_data_unit_offsets": [
+    136,
+    267,
+    398,
+    529,
+    660
+  ],
+  "historical_reconstruction": {
+    "stream_sha256": "e707cb157345d5638920a1ca37c27f4b8b8c6b309864166f70914af15daffbc9",
+    "ledger_sha256": "fef5176e472eb830ed9c1686476a7ec5b0bc47d578ff83e33bfe35c574209e5a",
+    "position_four_ledger": {
+      "erasure": 150,
+      "inferred": 225
+    },
+    "receivers": {
+      "3205": {
+        "unit_archive_sha256": "85114a17530d6203caea53aa7d2c46b7c2a5af09c74b32c860492e59a26f6622",
+        "compared": 195,
+        "matching": {
+          "left_direct": 195,
+          "candidate": 195,
+          "right_direct": 195
+        }
+      },
+      "6140": {
+        "unit_archive_sha256": "06e507eae69d73e14dabd6e86e869cf9babcdbbdc18c68fe32719bc18fa531fc",
+        "compared": 195,
+        "matching": {
+          "left_direct": 195,
+          "candidate": 195,
+          "right_direct": 195
+        }
+      }
+    }
+  },
+  "authored_clear_service": {
+    "sender_units_sha256": "5448e37e430cc7da3abdea3d372401ff9d2b9f1b6a9147b2f14a7e67770ed313",
+    "source_sha256": "7f04f5493d93e9d09ef26d7ea31cc8919de9f054d0cfcb88fc97b3fb4a17a4fe",
+    "compared": 600,
+    "matching": {
+      "left_direct": 600,
+      "candidate": 600,
+      "right_direct": 600
+    }
+  },
+  "authored_variable_filler": {
+    "open_encoder_hashes": [
+      "16f41c2efdc624797b795eb2e2145ec1b70b0189cb4e5b082d5c94629baf8539",
+      "1ef62bae8d260296bbc33c5b5070fd96a1541a7c15c1510c9f577fe16caadc9e",
+      "625e6cd566f5dacdb891a2d7efbffa30d9f5160592f4534f0752f2cadefe7faf",
+      "f0a8010ddc593212f0d660c53628d52b7c7fedb251125d285563507f2424362d"
+    ],
+    "receivers": {
+      "original": {
+        "unit_archive_sha256": "5bc476669bbdb96a84666fad839b8a226da4def59beae40e63e2b49f8f84f572",
+        "compared": 1440,
+        "matching": {
+          "left_direct": 1440,
+          "candidate": 5,
+          "right_direct": 1440
+        }
+      },
+      "other_filler": {
+        "unit_archive_sha256": "ce670f9ffe25a59e41f0e0fc2ab36e5b4c68cacb347920828880bcdcd7be19df",
+        "compared": 1440,
+        "matching": {
+          "left_direct": 1440,
+          "candidate": 7,
+          "right_direct": 1440
+        }
+      }
+    }
+  },
+  "scorer_sha256": "5d2477f9a0c3414b5ef7ede11929b17bffd62d3cae0c29fce05b5a160453df11"
+}

@@ -1,0 +1,687 @@
+{
+  "protocol_sha256": "e4f3611c8784c42d947d8f9d0849537265a04da9aa7a3837dbc29a1e551fe8bf",
+  "fit_sha256": "1d448fca1e86939494a315b25bc7a856f21397c301b23e8c086af4749ae52745",
+  "forecast_sha256": "d40d09bb5df95b5e5ffcf2bd156d10b15d78959171441d971acbce325dd93330",
+  "scorer_sha256": "7e1e94937d37ce15cffcfb3bdefb87bcbfabcfc1dfa855d0c8e5d0e568aa3a90",
+  "authored": {
+    "s05": {
+      "estoi": {
+        "protected": 0.2681050637602562,
+        "common": 0.2675216600078564,
+        "candidate": 0.26765962770566176,
+        "shuffled": 0.2674101641946341,
+        "stock_scalar_oracle": 0.30222078340897124
+      },
+      "levels": {
+        "protected": {
+          "gain_db": 0.0,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "common": {
+          "gain_db": -0.00015914690248352274,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "candidate": {
+          "gain_db": -0.00020636727219569778,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "shuffled": {
+          "gain_db": -0.0013655883954577447,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "stock_scalar_oracle": {
+          "gain_db": -0.01412556012144054,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        }
+      },
+      "true_variance_fraction": 0.4634960979054372,
+      "true_scalar_sd": 2.197475296040268,
+      "scalar_correlations": {
+        "common": 0.8209770414195735,
+        "direct": 0.824236178069441,
+        "shuffled": 0.2912796294051193
+      },
+      "scalar_mse_ratio": {
+        "common": 0.38385430204473925,
+        "direct": 0.3773863037542767,
+        "shuffled": 1.0020234688150782
+      }
+    },
+    "s10": {
+      "estoi": {
+        "protected": 0.3123713588035895,
+        "common": 0.31165314502993974,
+        "candidate": 0.3117366417677528,
+        "shuffled": 0.31060821220271484,
+        "stock_scalar_oracle": 0.33387965628791383
+      },
+      "levels": {
+        "protected": {
+          "gain_db": 0.0,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "common": {
+          "gain_db": 0.0006894044936859195,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "candidate": {
+          "gain_db": 0.0006255586728133925,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "shuffled": {
+          "gain_db": -0.0015220332472467477,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "stock_scalar_oracle": {
+          "gain_db": -0.013903069138429563,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        }
+      },
+      "true_variance_fraction": 0.4359735979474051,
+      "true_scalar_sd": 2.1635879741596384,
+      "scalar_correlations": {
+        "common": 0.8369149645897379,
+        "direct": 0.8407465513217366,
+        "shuffled": 0.18269801209371997
+      },
+      "scalar_mse_ratio": {
+        "common": 0.34249496218814146,
+        "direct": 0.33049401321066135,
+        "shuffled": 1.18265891216774
+      }
+    },
+    "s15": {
+      "estoi": {
+        "protected": 0.33417871023640217,
+        "common": 0.3287008949928517,
+        "candidate": 0.3279205885109412,
+        "shuffled": 0.33016377828051235,
+        "stock_scalar_oracle": 0.3548167215424438
+      },
+      "levels": {
+        "protected": {
+          "gain_db": 0.0,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "common": {
+          "gain_db": 0.001985700137647352,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "candidate": {
+          "gain_db": 0.0018179207273527295,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "shuffled": {
+          "gain_db": -0.003055632027407029,
+          "clipped_fraction": 5.208333333333334e-07,
+          "rail_count": 1
+        },
+        "stock_scalar_oracle": {
+          "gain_db": -0.004595100177716057,
+          "clipped_fraction": 1.5625e-06,
+          "rail_count": 3
+        }
+      },
+      "true_variance_fraction": 0.35103465210123536,
+      "true_scalar_sd": 1.6977233005389587,
+      "scalar_correlations": {
+        "common": 0.7659275772842142,
+        "direct": 0.759550266201591,
+        "shuffled": 0.19713578136492596
+      },
+      "scalar_mse_ratio": {
+        "common": 0.4177092579635231,
+        "direct": 0.42337464492293453,
+        "shuffled": 1.2586706122963107
+      }
+    },
+    "s20": {
+      "estoi": {
+        "protected": 0.35807856234803304,
+        "common": 0.3560059538697749,
+        "candidate": 0.3562219737139476,
+        "shuffled": 0.35571917574702866,
+        "stock_scalar_oracle": 0.37348014407552765
+      },
+      "levels": {
+        "protected": {
+          "gain_db": 0.0,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "common": {
+          "gain_db": 0.004066040659120502,
+          "clipped_fraction": 1.5625e-06,
+          "rail_count": 3
+        },
+        "candidate": {
+          "gain_db": 0.0039452699894449526,
+          "clipped_fraction": 1.5625e-06,
+          "rail_count": 3
+        },
+        "shuffled": {
+          "gain_db": -0.0017933235562640438,
+          "clipped_fraction": 2.6041666666666666e-06,
+          "rail_count": 5
+        },
+        "stock_scalar_oracle": {
+          "gain_db": -0.0018806576772385686,
+          "clipped_fraction": 8.854166666666667e-06,
+          "rail_count": 17
+        }
+      },
+      "true_variance_fraction": 0.37038616330059076,
+      "true_scalar_sd": 1.9742169502766884,
+      "scalar_correlations": {
+        "common": 0.8268439489768595,
+        "direct": 0.8297700167657814,
+        "shuffled": 0.14513131586036399
+      },
+      "scalar_mse_ratio": {
+        "common": 0.34033856173050914,
+        "direct": 0.3330630939219444,
+        "shuffled": 1.2680934948567313
+      }
+    },
+    "s25": {
+      "estoi": {
+        "protected": 0.3111911793552493,
+        "common": 0.30963281215126903,
+        "candidate": 0.3097432043306174,
+        "shuffled": 0.30890683920189743,
+        "stock_scalar_oracle": 0.3453426630788916
+      },
+      "levels": {
+        "protected": {
+          "gain_db": 0.0,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "common": {
+          "gain_db": -4.7691812355290784e-05,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "candidate": {
+          "gain_db": -7.861731811487206e-05,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "shuffled": {
+          "gain_db": -0.0017389200139818145,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "stock_scalar_oracle": {
+          "gain_db": -0.012373092960447129,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        }
+      },
+      "true_variance_fraction": 0.4392141916505167,
+      "true_scalar_sd": 2.122334174386281,
+      "scalar_correlations": {
+        "common": 0.8122085374773043,
+        "direct": 0.8174562161142455,
+        "shuffled": 0.20715652760369513
+      },
+      "scalar_mse_ratio": {
+        "common": 0.3727428276088154,
+        "direct": 0.3626909640704551,
+        "shuffled": 1.1458268169663628
+      }
+    },
+    "s30": {
+      "estoi": {
+        "protected": 0.32235932240834064,
+        "common": 0.3213308014650648,
+        "candidate": 0.3213725392036067,
+        "shuffled": 0.3206762658422295,
+        "stock_scalar_oracle": 0.3483026601779504
+      },
+      "levels": {
+        "protected": {
+          "gain_db": 0.0,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "common": {
+          "gain_db": 0.0024860810610673563,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "candidate": {
+          "gain_db": 0.0026366035519042926,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "shuffled": {
+          "gain_db": -0.0010582720641437995,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "stock_scalar_oracle": {
+          "gain_db": -0.0019010768682080042,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        }
+      },
+      "true_variance_fraction": 0.316842324726731,
+      "true_scalar_sd": 1.8446043572448345,
+      "scalar_correlations": {
+        "common": 0.7625376298342834,
+        "direct": 0.7652682225104618,
+        "shuffled": 0.15922404508642
+      },
+      "scalar_mse_ratio": {
+        "common": 0.42050603130053105,
+        "direct": 0.4154138023148587,
+        "shuffled": 1.3032425705355373
+      }
+    },
+    "s35": {
+      "estoi": {
+        "protected": 0.29812423734412397,
+        "common": 0.2968504096150911,
+        "candidate": 0.29702429041743245,
+        "shuffled": 0.29530814781119585,
+        "stock_scalar_oracle": 0.32800207629084266
+      },
+      "levels": {
+        "protected": {
+          "gain_db": 0.0,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "common": {
+          "gain_db": 0.0013960395909509051,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "candidate": {
+          "gain_db": 0.001513093875973741,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "shuffled": {
+          "gain_db": -0.0036233643628300217,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "stock_scalar_oracle": {
+          "gain_db": -0.007730443426478876,
+          "clipped_fraction": 4.166666666666667e-06,
+          "rail_count": 8
+        }
+      },
+      "true_variance_fraction": 0.4142229488602645,
+      "true_scalar_sd": 2.128906984051156,
+      "scalar_correlations": {
+        "common": 0.7858840812205928,
+        "direct": 0.7937676110554407,
+        "shuffled": 0.18383090744160052
+      },
+      "scalar_mse_ratio": {
+        "common": 0.40351330514215217,
+        "direct": 0.3898397693733261,
+        "shuffled": 1.1860227387157334
+      }
+    },
+    "s40": {
+      "estoi": {
+        "protected": 0.35116691980388254,
+        "common": 0.34950853580370556,
+        "candidate": 0.34952921406700954,
+        "shuffled": 0.34791547574528575,
+        "stock_scalar_oracle": 0.374681238675191
+      },
+      "levels": {
+        "protected": {
+          "gain_db": 0.0,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "common": {
+          "gain_db": 0.0022260531429015664,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "candidate": {
+          "gain_db": 0.0022938152294624398,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "shuffled": {
+          "gain_db": 0.0004943309294605981,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "stock_scalar_oracle": {
+          "gain_db": -0.0005622918953545831,
+          "clipped_fraction": 1.5625e-06,
+          "rail_count": 3
+        }
+      },
+      "true_variance_fraction": 0.3621638557304714,
+      "true_scalar_sd": 1.9579743795137239,
+      "scalar_correlations": {
+        "common": 0.7824557802276486,
+        "direct": 0.7853837398667549,
+        "shuffled": 0.19709527539383012
+      },
+      "scalar_mse_ratio": {
+        "common": 0.4003949657701305,
+        "direct": 0.3935229388025875,
+        "shuffled": 1.1979042837721552
+      }
+    },
+    "oct08": {
+      "estoi": {
+        "protected": 0.13711761564963554,
+        "common": 0.1371647272136449,
+        "candidate": 0.1369810514653707,
+        "shuffled": 0.13673705397309002,
+        "stock_scalar_oracle": 0.2548197794635593
+      },
+      "levels": {
+        "protected": {
+          "gain_db": 0.0,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "common": {
+          "gain_db": 0.0021195345191941054,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "candidate": {
+          "gain_db": 0.0021525216284552866,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "shuffled": {
+          "gain_db": -0.000587989871595099,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "stock_scalar_oracle": {
+          "gain_db": -0.0017764857403016615,
+          "clipped_fraction": 7.161458333333333e-05,
+          "rail_count": 55
+        }
+      },
+      "true_variance_fraction": 0.28024992873732796,
+      "true_scalar_sd": 1.9359518759208592,
+      "scalar_correlations": {
+        "common": 0.4974374284796486,
+        "direct": 0.4969357562017789,
+        "shuffled": 0.07573905477196191
+      },
+      "scalar_mse_ratio": {
+        "common": 0.7525783334026234,
+        "direct": 0.7530297303360546,
+        "shuffled": 1.1678159217707083
+      }
+    },
+    "oct09": {
+      "estoi": {
+        "protected": 0.21456136578119558,
+        "common": 0.2118966044866735,
+        "candidate": 0.21193058332469317,
+        "shuffled": 0.21392445509478797,
+        "stock_scalar_oracle": 0.32570395099911637
+      },
+      "levels": {
+        "protected": {
+          "gain_db": 0.0,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "common": {
+          "gain_db": 0.0018772046348797663,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "candidate": {
+          "gain_db": 0.0018455479885798646,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "shuffled": {
+          "gain_db": -0.0015546048021426373,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "stock_scalar_oracle": {
+          "gain_db": -0.011006320910835369,
+          "clipped_fraction": 0.00010416666666666667,
+          "rail_count": 80
+        }
+      },
+      "true_variance_fraction": 0.27105600626001547,
+      "true_scalar_sd": 1.9468602679590572,
+      "scalar_correlations": {
+        "common": 0.41563848002451215,
+        "direct": 0.41356078935525536,
+        "shuffled": 0.07362629847186294
+      },
+      "scalar_mse_ratio": {
+        "common": 0.8325526153931301,
+        "direct": 0.8345811933455541,
+        "shuffled": 1.1665593371304763
+      }
+    },
+    "hourly": {
+      "estoi": {
+        "protected": 0.050249114035688165,
+        "common": 0.04929663077321105,
+        "candidate": 0.04895045769365728,
+        "shuffled": 0.050485364427338864,
+        "stock_scalar_oracle": 0.21610326107179198
+      },
+      "levels": {
+        "protected": {
+          "gain_db": 0.0,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "common": {
+          "gain_db": 0.0011106174510356274,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "candidate": {
+          "gain_db": 0.0011533845492448375,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "shuffled": {
+          "gain_db": -0.001138900687821516,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "stock_scalar_oracle": {
+          "gain_db": -0.0203084018689495,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        }
+      },
+      "true_variance_fraction": 0.3774611619657643,
+      "true_scalar_sd": 2.2735651503449694,
+      "scalar_correlations": {
+        "common": 0.49622369261082133,
+        "direct": 0.4886999865419675,
+        "shuffled": 0.2596397467865195
+      },
+      "scalar_mse_ratio": {
+        "common": 0.7650897329782559,
+        "direct": 0.7683580440005455,
+        "shuffled": 0.9531520731427553
+      }
+    },
+    "oct04_3205": {
+      "estoi": {
+        "protected": 0.05378174638793505,
+        "common": 0.054014590000990466,
+        "candidate": 0.053220171776990996,
+        "shuffled": 0.05319756934463775,
+        "stock_scalar_oracle": 0.23918349084994162
+      },
+      "levels": {
+        "protected": {
+          "gain_db": 0.0,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "common": {
+          "gain_db": 0.0030839976835524948,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "candidate": {
+          "gain_db": 0.0029029332181206395,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "shuffled": {
+          "gain_db": -0.0024440607604552292,
+          "clipped_fraction": 0.0,
+          "rail_count": 0
+        },
+        "stock_scalar_oracle": {
+          "gain_db": 0.0012139288011883854,
+          "clipped_fraction": 3.90625e-06,
+          "rail_count": 3
+        }
+      },
+      "true_variance_fraction": 0.4068962327187638,
+      "true_scalar_sd": 2.2358852156797604,
+      "scalar_correlations": {
+        "common": 0.4715936169957346,
+        "direct": 0.4565106562069169,
+        "shuffled": 0.2664215306907944
+      },
+      "scalar_mse_ratio": {
+        "common": 0.783352674388452,
+        "direct": 0.7940555947388752,
+        "shuffled": 0.9486563998024643
+      }
+    }
+  },
+  "archive_names": [
+    "oct08",
+    "oct09",
+    "hourly",
+    "oct04_3205"
+  ],
+  "seoul_paired": {
+    "protected": {
+      "median": -0.0012739609756617087,
+      "positive": 0,
+      "bootstrap_95": [
+        -0.0018565886340854432,
+        -0.0006347170358367293
+      ]
+    },
+    "common": {
+      "median": 9.694445858071665e-05,
+      "positive": 7,
+      "bootstrap_95": [
+        2.0678263303985922e-05,
+        0.00017388080234131964
+      ]
+    },
+    "shuffled": {
+      "median": 0.0007663192450485801,
+      "positive": 7,
+      "bootstrap_95": [
+        0.00024946351102766995,
+        0.00161373832172379
+      ]
+    }
+  },
+  "radio": {
+    "registered_released_replay": {
+      "fixed": 0.22615576642931468,
+      "shifted": 0.0006299684543243919,
+      "frames": 300,
+      "seconds": 6.0
+    },
+    "score": {
+      "protected": {
+        "fixed": 0.241054734241174,
+        "shifted": -0.0029377015993094697,
+        "frames": 300,
+        "seconds": 6.0
+      },
+      "common": {
+        "fixed": 0.23492558930513496,
+        "shifted": -0.0033737818035519153,
+        "frames": 300,
+        "seconds": 6.0
+      },
+      "candidate": {
+        "fixed": 0.23567623730048373,
+        "shifted": -0.0036365400263180486,
+        "frames": 300,
+        "seconds": 6.0
+      },
+      "shuffled": {
+        "fixed": 0.24205280510074126,
+        "shifted": -0.0006543911475210543,
+        "frames": 300,
+        "seconds": 6.0
+      }
+    },
+    "levels": {
+      "protected": {
+        "gain_db": 0.0,
+        "clipped_fraction": 0.0,
+        "rail_count": 0
+      },
+      "common": {
+        "gain_db": 0.0032403471343274114,
+        "clipped_fraction": 4.211590296495957e-07,
+        "rail_count": 4
+      },
+      "candidate": {
+        "gain_db": 0.003095628473311559,
+        "clipped_fraction": 4.211590296495957e-07,
+        "rail_count": 4
+      },
+      "shuffled": {
+        "gain_db": -0.0022422788058152447,
+        "clipped_fraction": 7.370283018867924e-07,
+        "rail_count": 7
+      }
+    },
+    "full_source_seconds": 296.8,
+    "scored_seconds": [
+      6,
+      12
+    ],
+    "am_sha256": "2ddf965b43aaa1eaa454e5e50a7c1bc1e44e455cfc589978f2c8492d2ef7907d"
+  },
+  "gates": {
+    "seoul_eight_gain": false,
+    "seoul_beats_both_controls": true,
+    "archive_threshold": false,
+    "true_rf_threshold": false,
+    "whole_source_levels": true,
+    "whole_source_clipping": true
+  },
+  "passed": false
+}

@@ -1,0 +1,39 @@
+{
+  "comparison_forecast_sha256": "a825153cb5379948d0887ba88c341f99746576cf8c002a8896f4c3bfe6d634ce",
+  "core_manifest_sha256": "e6f9c6b3a3062344d5fe17215f577f1f3151fec009017430aec42f37aad365f2",
+  "final_report": {
+    "consumed_sample_pairs": 3600000,
+    "crc_valid_packets": 2976,
+    "equalizer_sha256": "c72dc086c4b7fb7aeff1632aa979d5a8b4d6f375636fb66d846bf34d5aa5aa45",
+    "files": [
+      {
+        "file": "experimental-estimate-001.wav",
+        "first_native_tick": 131742453,
+        "first_slot": 0,
+        "maximum_signed_magnitude": 31456,
+        "received_ranges": [
+          [
+            0,
+            14840
+          ]
+        ],
+        "released_sha256": "b9ea54c7423a390d7a803ee7e3aeac2f595c9630ad0aa7b7b78dc6682efb00d4",
+        "samples": 9497600,
+        "sha256": "43adb26e8f772e5fa78a66c8d050a097be3bde2dce1298e2aebf9a0e8de04bf9",
+        "silence_samples": 0
+      }
+    ],
+    "graph_sha256": "b77283eca0d6c0239bcc66bc121b75fb19c7717ed16cc636fbcca18935ee3a63",
+    "iq_sha256": "31cbb43ae9d6e196d32fb1a2ead8f5a82d8fbec1e0480540eba31b1133ffd6ff",
+    "projection_sha256": "a137bf937225c6ccb82d09fa8f7afd2426a6f0cb779ac54a14726b861e30e22e",
+    "received_slots": 14840,
+    "receiver_report_sha256": "eb410dfcd5541f45afc51e3d21159973139c3e6ac3c070f9ed19abce51e8581c",
+    "status": "experimental_estimate"
+  },
+  "full_signed_pcm_sha256": "2bafd678a884ef5131fb585f8c0c695b00fb010818f7fcc3d317f989e1e86b27",
+  "guard_scope": "CPython audited opens; native Dream libraries verified separately with ldd",
+  "independent_single_iq_matches_frozen_wave": true,
+  "python_original_checkout_read_guard": true,
+  "replay_program_sha256": "c6ff452b24f74a586a0a4b7f923e03a95e10ade6e1c410f1bf39fcc0dcbdf50d",
+  "runtime_manifest_sha256": "bc33e9628f31dcc08277dbfe9321527892afbd716860663f5fbdd15a8584c92d"
+}

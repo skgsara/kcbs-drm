@@ -1,0 +1,373 @@
+{
+  "comparison_protocol": "5e3e92cb6d980939682535b4cd9b79216849811dfc6774afb41f8fbd14c9fb4b",
+  "comparison_implementation": "69df0864b33b05dc8b7dfaf834d471f0df1b61991fb1a45b8ebbb1ba9cb74336",
+  "verifier_sha256": "6152fae9d704ab95f0be984ef0715fd6c34ed3fd4df1e90db282b0d10a473a86",
+  "disagreement_code": "5a0b34ced67d65fab56bd663df2f55540a2125c14c8935afa636041cf601f511",
+  "native_comparison": {
+    "packets": {
+      "left": 13446,
+      "right": 1315,
+      "shared": 1300,
+      "disagreements": 0
+    },
+    "units": {
+      "left": 3357,
+      "right": 317,
+      "shared": 311,
+      "disagreements": 0
+    },
+    "groups": {
+      "left": 1113,
+      "right": 93,
+      "shared": 89,
+      "disagreements": 0
+    },
+    "shared_equal_direct_octets": 142928,
+    "complete_shared_words": 6478,
+    "complete_shared_seconds": 129.56,
+    "one_second_interior": 3970,
+    "displacement_subset": 3101
+  },
+  "archived_data_units": {
+    "member": {
+      "member": {
+        "left": 3335,
+        "right": 3357,
+        "shared": 3335,
+        "disagreements": 0
+      },
+      "edogawa": {
+        "left": 3335,
+        "right": 317,
+        "shared": 307,
+        "disagreements": 0
+      }
+    },
+    "peer": {
+      "member": {
+        "left": 292,
+        "right": 3357,
+        "shared": 287,
+        "disagreements": 0
+      },
+      "edogawa": {
+        "left": 292,
+        "right": 317,
+        "shared": 292,
+        "disagreements": 0
+      }
+    }
+  },
+  "inputs": {
+    "member": {
+      "input_sha256": "bda3f500aaab2032de0e93c493e87650767be1504b29085679cf7082e4b5b952",
+      "input_pairs": 60341413,
+      "rate": 44100,
+      "radio_report": "15b35abdabbfb7eee9e93df06345402038ae8a8450b303e964ef3c904a7b58d6",
+      "output_report": "84cc814a3f0e6cceb2bf3e0486d789599e99ff9847fa35a4677f24bcd707e0cf",
+      "coverage": {
+        "packets": 13446,
+        "units": 3357,
+        "groups": 1113,
+        "slots_with_any_direct_bits": 67240,
+        "slots_with_mode": 67237,
+        "direct_bits": 11832336
+      },
+      "native_wire_observations": 122300,
+      "narrow_lines": "combined",
+      "received_words": 67224,
+      "projection": "3cfa51f979867ea57ce65b6c7682210ca40a7e4492697690a81b5d3f2f9a591b",
+      "verified_complete_evs_words": 0
+    },
+    "edogawa": {
+      "input_sha256": "e04f6ff1cd41eb3cfe84046f04de425ee129268494667ce4e76246365445f9df",
+      "input_pairs": 8640000,
+      "rate": 48000,
+      "radio_report": "7f35c2ab3b8396e09cd44fc0aafbc387a3cccfb2d63bbb00129fc14f824757f2",
+      "output_report": "3d6fe4f8dd56825b157a48e43d9e1f84f25dd3daee5033ec040b617c502253b1",
+      "coverage": {
+        "packets": 1315,
+        "units": 317,
+        "groups": 93,
+        "slots_with_any_direct_bits": 6606,
+        "slots_with_mode": 6600,
+        "direct_bits": 1156840
+      },
+      "native_wire_observations": 8487,
+      "narrow_lines": "no_qualifying_lines",
+      "received_words": 6557,
+      "projection": "aca5abaad5aeb076e3afc4540787b297e192f20c51b017a60f85d44647ae867a",
+      "verified_complete_evs_words": 0
+    }
+  },
+  "contiguous_interior": {
+    "first_word": 2634494390,
+    "words": 2030,
+    "seconds": 40.6,
+    "example_first_word": 2634495205,
+    "example_last_word": 2634495604,
+    "reset_at_shared_boundaries": {
+      "isolated_samples": 256000,
+      "sample_identical": 256000,
+      "member_isolated_vs_whole": {
+        "words": 400,
+        "signed_correlation": 0.7479226262662917,
+        "relative_rms_error": 0.7149912674898494,
+        "edogawa_over_member_rms": 1.0136303528234398
+      },
+      "edogawa_isolated_vs_whole": {
+        "words": 400,
+        "signed_correlation": 0.6186083689242544,
+        "relative_rms_error": 0.8793711177457244,
+        "edogawa_over_member_rms": 1.0135383308097112
+      }
+    },
+    "stereo_music_sha256": "99fa0b85f7dcd2612398be6792ed96dd963f683d286cfca540de236e7117f256"
+  },
+  "pcm": {
+    "speech": {
+      "member": {
+        "wav_sha256": "35fa71facf7878806764ba83a387be4f3aa33ca1e5a282d900fbee6c11380cd8",
+        "total_samples": 43712000,
+        "gap_samples": 688640,
+        "maximum_signed_magnitude": 31456
+      },
+      "edogawa": {
+        "wav_sha256": "cb75cdb731d8a5329ba83483eab3628b486ce48b10fcdccd4cb3805905971e77",
+        "total_samples": 5657600,
+        "gap_samples": 1461120,
+        "maximum_signed_magnitude": 31456
+      },
+      "all": {
+        "words": 6478,
+        "seconds": 129.56,
+        "identical_samples": 17434,
+        "samples": 4145920,
+        "whole_words_identical": 0,
+        "waveform_correlation": 0.8553064234760601,
+        "rms_difference_pcm": 980.9755064954874,
+        "relative_rms_error": 0.9593593173969401
+      },
+      "interior": {
+        "words": 3970,
+        "seconds": 79.4,
+        "identical_samples": 11446,
+        "samples": 2540800,
+        "whole_words_identical": 0,
+        "waveform_correlation": 0.8508309985580726,
+        "rms_difference_pcm": 915.5091719015161,
+        "relative_rms_error": 0.9562557805260501
+      },
+      "same_coordinates": {
+        "words": 3101,
+        "seconds": 62.02,
+        "identical_samples": 8278,
+        "samples": 1984640,
+        "whole_words_identical": 0,
+        "waveform_correlation": 0.844376354326584,
+        "rms_difference_pcm": 916.8550385994307,
+        "relative_rms_error": 0.9635006491331369
+      },
+      "peer_after_five_seconds": {
+        "words": 3101,
+        "seconds": 62.02,
+        "identical_samples": 3499,
+        "samples": 1984640,
+        "whole_words_identical": 0,
+        "waveform_correlation": -0.0013152171686830827,
+        "rms_difference_pcm": 1844.7037098108144,
+        "relative_rms_error": 1.938554239256955
+      },
+      "contiguous_example": {
+        "words": 400,
+        "seconds": 8.0,
+        "identical_samples": 1248,
+        "samples": 256000,
+        "whole_words_identical": 0,
+        "waveform_correlation": 0.697103527144508,
+        "rms_difference_pcm": 987.1687769077598,
+        "relative_rms_error": 1.1585163896479362
+      },
+      "disagreement": {
+        "gap_distance": {
+          "1s": {
+            "words": 475,
+            "signed_correlation": 0.8609314491734729,
+            "relative_rms_error": 0.9771530631596034,
+            "edogawa_over_member_rms": 1.6952158633872105
+          },
+          "2s": {
+            "words": 819,
+            "signed_correlation": 0.8892634734689173,
+            "relative_rms_error": 0.90188525596925,
+            "edogawa_over_member_rms": 1.6665582187450159
+          },
+          "5s": {
+            "words": 677,
+            "signed_correlation": 0.8024200225394674,
+            "relative_rms_error": 1.0040676603078909,
+            "edogawa_over_member_rms": 1.6099035822163752
+          },
+          "10s": {
+            "words": 1130,
+            "signed_correlation": 0.8366002105183256,
+            "relative_rms_error": 0.9656532893071763,
+            "edogawa_over_member_rms": 1.6318273456922125
+          }
+        },
+        "same_run_start": {
+          "same": {
+            "words": 0
+          },
+          "different": {
+            "words": 3101,
+            "signed_correlation": 0.844376354326584,
+            "relative_rms_error": 0.9635006491331369,
+            "edogawa_over_member_rms": 1.6451915879177235
+          }
+        },
+        "frequency_bands": {
+          "50-450_Hz": {
+            "complex_spectral_agreement": 0.7931258437440853,
+            "magnitude_agreement": 0.9673825315353983
+          },
+          "450-4000_Hz": {
+            "complex_spectral_agreement": 0.8912803027664389,
+            "magnitude_agreement": 0.9783618332364892
+          },
+          "4000-12000_Hz": {
+            "complex_spectral_agreement": 0.46523862656927095,
+            "magnitude_agreement": 0.8974567122998901
+          }
+        },
+        "level_control": {
+          "member_gain": 0.5804594595821801,
+          "edogawa_gain": 0.9609843074121323,
+          "after_scaling_to_member_gain": {
+            "words": 3101,
+            "signed_correlation": 0.8443763543265829,
+            "relative_rms_error": 0.5561812028306561,
+            "edogawa_over_member_rms": 0.9937384124445494
+          }
+        }
+      }
+    },
+    "music": {
+      "member": {
+        "wav_sha256": "7a0bc029d6e843c45ec84a3a2687ce31f0c00b286a5d137b46fc20c25c2e9de1",
+        "total_samples": 43712000,
+        "gap_samples": 688640,
+        "maximum_signed_magnitude": 9013
+      },
+      "edogawa": {
+        "wav_sha256": "c8572556edb07609bd6b8df899819824b779aae3a0911759d2cf087dded57e7c",
+        "total_samples": 5657600,
+        "gap_samples": 1461120,
+        "maximum_signed_magnitude": 6362
+      },
+      "all": {
+        "words": 6478,
+        "seconds": 129.56,
+        "identical_samples": 169896,
+        "samples": 4145920,
+        "whole_words_identical": 3,
+        "waveform_correlation": 0.5339903003788172,
+        "rms_difference_pcm": 494.6213694886542,
+        "relative_rms_error": 0.9665215740188777
+      },
+      "interior": {
+        "words": 3970,
+        "seconds": 79.4,
+        "identical_samples": 129248,
+        "samples": 2540800,
+        "whole_words_identical": 3,
+        "waveform_correlation": 0.5601694301218201,
+        "rms_difference_pcm": 487.53569887860044,
+        "relative_rms_error": 0.9385068975772277
+      },
+      "same_coordinates": {
+        "words": 3101,
+        "seconds": 62.02,
+        "identical_samples": 82821,
+        "samples": 1984640,
+        "whole_words_identical": 0,
+        "waveform_correlation": 0.5680781012670763,
+        "rms_difference_pcm": 509.3978362916859,
+        "relative_rms_error": 0.929937476625299
+      },
+      "peer_after_five_seconds": {
+        "words": 3101,
+        "seconds": 62.02,
+        "identical_samples": 2796,
+        "samples": 1984640,
+        "whole_words_identical": 0,
+        "waveform_correlation": 0.003937278301955854,
+        "rms_difference_pcm": 756.9095770763778,
+        "relative_rms_error": 1.3817855750311465
+      },
+      "contiguous_example": {
+        "words": 400,
+        "seconds": 8.0,
+        "identical_samples": 9212,
+        "samples": 256000,
+        "whole_words_identical": 0,
+        "waveform_correlation": 0.9753534798834956,
+        "rms_difference_pcm": 94.48856807092459,
+        "relative_rms_error": 0.22201029112340048
+      },
+      "disagreement": {
+        "gap_distance": {
+          "1s": {
+            "words": 475,
+            "signed_correlation": 0.5206894992167022,
+            "relative_rms_error": 0.9755271446625182,
+            "edogawa_over_member_rms": 0.9930296533326429
+          },
+          "2s": {
+            "words": 819,
+            "signed_correlation": 0.26033690920758684,
+            "relative_rms_error": 1.2179079256493905,
+            "edogawa_over_member_rms": 1.0028747660972057
+          },
+          "5s": {
+            "words": 677,
+            "signed_correlation": 0.644296354113007,
+            "relative_rms_error": 0.8451993682518736,
+            "edogawa_over_member_rms": 1.0041293079190736
+          },
+          "10s": {
+            "words": 1130,
+            "signed_correlation": 0.9756032585086619,
+            "relative_rms_error": 0.2209219493904327,
+            "edogawa_over_member_rms": 1.0002661841670337
+          }
+        },
+        "same_run_start": {
+          "same": {
+            "words": 0
+          },
+          "different": {
+            "words": 3101,
+            "signed_correlation": 0.5680781012670763,
+            "relative_rms_error": 0.929937476625299,
+            "edogawa_over_member_rms": 1.0011336612057977
+          }
+        },
+        "frequency_bands": {
+          "50-450_Hz": {
+            "complex_spectral_agreement": 0.45166652651432415,
+            "magnitude_agreement": 0.9361876453110781
+          },
+          "450-4000_Hz": {
+            "complex_spectral_agreement": 0.998761969293621,
+            "magnitude_agreement": 0.9993707585272275
+          },
+          "4000-12000_Hz": {
+            "complex_spectral_agreement": 0.9998243680196907,
+            "magnitude_agreement": 0.9998876279185016
+          }
+        }
+      }
+    }
+  }
+}

@@ -242,12 +242,22 @@ cmp "$case_dir/origin-43004924.json" rebuilt-origin.json
 
 ### Programme reference leads
 
-Koryo Front lists a public KCBS-2 listening stream. A listening report
-published on November 15 describes comparing a recording of that stream
-with a partial 3205 kHz decode. It gives no UTC start or file hash tying
-the comparison to the 10:58 capture. The original 60-word EVS export for
-this target is still sought. [Koryo Front radio](https://koryofront.org/radio)
-· [November 15 monitoring report](https://mediumwave.info/2026/11/15/north-korea-12/)
+The November 15 monitoring report embeds three files. Its 3205 kHz IQ WAV
+is byte-identical to the original 10:58 UTC user recording (SHA-256
+`39d8c862b82af3797531f4df53c374c220f89e6d95e8c1746000c445633959f0`).
+The other two files are 79.706-second MP3s described by Tringer László as
+the Koryo Front KCBS-2 stream and a partial DRM decode. The contributor
+reports hearing the news opening 24 seconds into each clip.
+[Monitoring report and recordings](https://mediumwave.info/2026/11/15/north-korea-12/)
+· [File hashes](../../receiver-control/programme-listening/nov29-common-clock/reference-access/nov15-publication.json)
+
+Directly observable excitation energy aligned the original IQ to the published
+partial DRM rendering at **IQ time = MP3 time + 109.16 seconds**. Both independent
+halves selected that offset. The held correlation was **0.563 on 918 observed words**.
+The separately published stream failed the same whole-clip test, with held
+r = −0.177 at its nominated offset. Independent station playout therefore still
+needs its own timing evidence. The original 60-word EVS export for the target
+remains unavailable. [Physical-field clock on both published MP3s](../../receiver-control/programme-listening/original-auditions/article/native-clock/results.json)
 
 For a fresh joint capture, the useful pairing is a time-stamped SDR IQ file
 and a separate service receiver's original EVS input with frame order and

@@ -1,0 +1,34 @@
+{
+  "protocol": "8cdeab6a5f755f97c9305249e8591f7d5aa2e0d09b4eb68e20b4420509018599",
+  "evaluation": "90384a69252718422c54ea66f9b4e368005febd57254ba21f4a7620e9faa1c2e",
+  "checks": {
+    "model.npz": "d54f08b853ce73f3c15826b4b610d778cad6680e9ca5a1d651265c1bc23835e6",
+    "router.py": "6c07be5e576603ee6e5181969c40883b85677f5f319b69bea7e60acaaefb603c",
+    "fit.py": "77c0d86616912fd4efbcd0c52440b0039b80dc0cb8cd49034c5038f593270817",
+    "fit.json": "9540e8fa8feb663dbcebc0803274f76ec94ff0d94bdc26efa0dcba51ef983fd1",
+    "forecast.py": "49c66589d1a6cb954a8c8697a4ef85e7d02052877a7d4f741e5423c8f4d713ed",
+    "transfer.py": "421c3d90feb273a37b5d9dc78a7d3fe25399dd676d39a0ec947b6c58986d7d2d",
+    "score_transfer.py": "9e8a0f4be0413ef86e95d15fae5726a67afe4b10037f64ff77e1ef334f6229be",
+    "score_fresh.py": "ec4b79637c8f74d9a3c15ae8dd273de82a469b4050ff3d792435401972741614",
+    "forecasts.json": "458fa7c02ab25cc9c005211c0147e566d4eb343c2e9b56c32cb6f4b4ebd6d76f",
+    "transfer-forecasts.json": "b3a71ca1d631c7ad181f16de6bd770224b9caa2d52c925c9a84b335131192869",
+    "two-rf-audit.json": "ddf7d8fa55706a46ceca135e7da1e79c1b03f3b937480d5799e68b770090e138"
+  },
+  "observed_run_checksums": {
+    "transmission.json": "7074aa9de29ef8e1d60a5fd64f16fcc909aa5c199a922f8946fc0c85edb30cbd",
+    "fresh-scores.json": "061364ac64a9a843fc410f45648e1fb1fb90c5853cbf99f7970e12369efa5609",
+    "transfer-scores.json": "8e921738482729b185d1b600dbc4c9ea4be8a777a5a17acc7b291ac72164d5d2",
+    "verify.py": "345446a9f0737dd20df95b2db13af9c625e4aff963888aa1102f8543f7a869b7"
+  },
+  "native_word_clock_verified": true,
+  "routing_decisions_verified": true,
+  "repeated_signed_samples": 3072000,
+  "required": {
+    "donor_held_source_accuracy": true,
+    "source_exclusion": true,
+    "signed_rf_repeat": true,
+    "fresh": false,
+    "a1_and_authentic": false
+  },
+  "passes_all": false
+}

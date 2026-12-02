@@ -1,0 +1,41 @@
+{
+  "scope": "Post-hoc A1 development control with true target log-band magnitudes and fixed phase seed",
+  "registered_receipt_sha256": "87b0ad5898593f0132ec6b70aea556462866b6d76990f1c80301718c6e821783",
+  "scorer_sha256": "10e0cad88551c0132e1da7b7295276c84c9de8b58ffc747ae784ebeb4760b8d0",
+  "folds": [
+    {
+      "target": "librivox-ko-hyun-01",
+      "oracle_bands_estoi": 0.640236911740944,
+      "predicted_bands_estoi": 0.08603178775283245,
+      "oracle_minus_predicted": 0.5542051239881115,
+      "samples": 4800000,
+      "pcm_sha256": "8106cd8a71d2cdb6c98f1ac4f198cddc6705860e0d4def939a9a80a44f6dcf28"
+    },
+    {
+      "target": "librivox-en-spc160-duringmusic",
+      "oracle_bands_estoi": 0.6805848385446776,
+      "predicted_bands_estoi": 0.2594379635165466,
+      "oracle_minus_predicted": 0.421146875028131,
+      "samples": 1461760,
+      "pcm_sha256": "99fa684dae568fe1eaa6c6fe76dbf11d6b53d93fb54b6e252d502028426f8e1e"
+    },
+    {
+      "target": "librivox-en-spc160-withaflower",
+      "oracle_bands_estoi": 0.6452140359651759,
+      "predicted_bands_estoi": 0.22999889356572684,
+      "oracle_minus_predicted": 0.41521514239944907,
+      "samples": 1543680,
+      "pcm_sha256": "2be88a1f155b0b404a1423c49e400aef128259633e56281f349f6dfc7a5e713c"
+    },
+    {
+      "target": "librivox-en-spc160-anticipation",
+      "oracle_bands_estoi": 0.6808756888929077,
+      "predicted_bands_estoi": 0.25903619619097634,
+      "oracle_minus_predicted": 0.4218394927019314,
+      "samples": 1550080,
+      "pcm_sha256": "2e2fdce7980c2826e86a2adaba69068519453a7c8bbff90e102268788fe0e8de"
+    }
+  ],
+  "median_oracle": 0.6628994372549267,
+  "median_paired_difference": 0.4214931838650312
+}

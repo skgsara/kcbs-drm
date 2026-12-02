@@ -1,0 +1,797 @@
+{
+  "protocol_sha256": "0bddefbf442cf72cdaf398ba3141fed37be9847f38f3504a705e02b1aebf225c",
+  "scorer_sha256": "c68a32b632e71c6350b966b1d5241a9511de6349686ef5862116e522a43369ac",
+  "reference_fusion_sha256": "a936723c068d2469f1ad334d2213d54cf0057c5cbce77e37e54428effbdcca6b",
+  "folds": [
+    {
+      "source": "librivox-ko-hyun-01",
+      "stream_sha256": "b4c2bfb0b5d55bc439e1ca05ad2cdb24079229e290916e1cce4704b534f1cbf3",
+      "stock_pcm_sha256": "8106cd8a71d2cdb6c98f1ac4f198cddc6705860e0d4def939a9a80a44f6dcf28",
+      "ordered_carrier_sha256": "432be28bb5b2603ad157d1cf2543fd0458e18dc938a85d07e265a8d6b6c45fc1",
+      "frames": 7500,
+      "eligible_frames": 4751,
+      "input_npz_sha256": "e7ecea70ad51e4dac7fbd405cdc91c01513e50260e40e66b7ac30dc5283a2b7b",
+      "shuffled_rows_moved": 7499,
+      "shuffle_order_sha256": "2480f28051c7c3ef2e66ef91c7cb83e5ae9392df7628db776eb700601f8ea573",
+      "arms": {
+        "augmented_ridge": {
+          "band_f32_sha256": "1af4e65612ff2e4ce5f8050ab15ceeeae8586edc38edbc0e1d66393bc3bb6204",
+          "log_band_range": [
+            1.4613877534866333,
+            15.215203285217285
+          ],
+          "spectral_shape_rmse_db": 7.087610666245425,
+          "normalized": {
+            "estoi": 0.23787363284900137,
+            "equivalent_erasure_percent": ">75",
+            "waveform_sha256": "de8d1e7452d5a4ee1b7f097593472e888ed0104e46347ef7945c41281960a58b",
+            "samples": 4800000,
+            "peak_full_scale": 0.7386873633422465,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.042722455251183684,
+            "rms_difference_from_reference_db": -6.943535442591127
+          },
+          "noise": {
+            "estoi": 0.22055051567322478,
+            "equivalent_erasure_percent": ">75",
+            "waveform_sha256": "10e7cca56791b076b65f73002d7757a1bcbbee7639b440167ba9015d4161f03b",
+            "samples": 4800000,
+            "peak_full_scale": 0.5388888336160874,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.033010111253209004,
+            "rms_difference_from_reference_db": -9.18371975322443
+          },
+          "energy_check": {
+            "checked_band_rows": 104522,
+            "substituted_fft_bins": 1040469,
+            "maximum_relative_band_power_error": 9.67435125678631e-16
+          }
+        },
+        "intelligibility": {
+          "band_f32_sha256": "96592d5573dcb53224cb82e38aef32b360e4479783507ea0942330722861c803",
+          "log_band_range": [
+            1.106036901473999,
+            16.007343292236328
+          ],
+          "spectral_shape_rmse_db": 7.56361146404915,
+          "normalized": {
+            "estoi": 0.2959121317946732,
+            "equivalent_erasure_percent": 72.6250977060323,
+            "waveform_sha256": "df46a0cb71bcd1f30f69ae0a010281c7bca1a360b84687c6cfff8509c6ca21a7",
+            "samples": 4800000,
+            "peak_full_scale": 0.8251792445819577,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.04587793401436063,
+            "rms_difference_from_reference_db": -6.324582465313018
+          },
+          "noise": {
+            "estoi": 0.2773377692499356,
+            "equivalent_erasure_percent": 74.30755287835409,
+            "waveform_sha256": "73df47d8faf89675c68ae5eb3abb4edaac82cff923234b4514d436665addbd49",
+            "samples": 4800000,
+            "peak_full_scale": 0.6726509186574451,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.03600683323445221,
+            "rms_difference_from_reference_db": -8.42896096816064
+          },
+          "energy_check": {
+            "checked_band_rows": 104522,
+            "substituted_fft_bins": 1040469,
+            "maximum_relative_band_power_error": 9.45737691035836e-16
+          }
+        },
+        "mse": {
+          "band_f32_sha256": "d85cb3792b33f217b058e6c3389fad7d004771cd0377d68660a12dd5dca7e49e",
+          "log_band_range": [
+            1.3637173175811768,
+            15.52084732055664
+          ],
+          "spectral_shape_rmse_db": 7.074909532781356,
+          "normalized": {
+            "estoi": 0.23973203306436822,
+            "equivalent_erasure_percent": ">75",
+            "waveform_sha256": "1edc929a68afacb658d832b34eac0b4c6d77d08c02af564ed8ffcb2ce5d385f5",
+            "samples": 4800000,
+            "peak_full_scale": 0.5452760225590929,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.05010043669555245,
+            "rms_difference_from_reference_db": -5.559829286349807
+          },
+          "noise": {
+            "estoi": 0.22250179979696164,
+            "equivalent_erasure_percent": ">75",
+            "waveform_sha256": "4f47147c3d47d50f4ad9a47812db37707cf47aa9372b51923a3ebd43e3a3a29c",
+            "samples": 4800000,
+            "peak_full_scale": 0.425367801644594,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.03838292544362068,
+            "rms_difference_from_reference_db": -7.873898065303084
+          },
+          "energy_check": {
+            "checked_band_rows": 104522,
+            "substituted_fft_bins": 1040469,
+            "maximum_relative_band_power_error": 9.523408238969213e-16
+          }
+        },
+        "intelligibility_shuffled": {
+          "band_f32_sha256": "ebd4a48a332eae936e2ac45c1baa30cea417b8f476341b5d5261b017dbfcc508",
+          "log_band_range": [
+            1.106036901473999,
+            16.007343292236328
+          ],
+          "spectral_shape_rmse_db": 9.566758005699423,
+          "normalized": {
+            "estoi": 0.08447095854735595,
+            "equivalent_erasure_percent": ">75",
+            "waveform_sha256": "a82e3b396aa205f3aff8db051155d735fb383ffbbcf4c57997723befb8bbd1da",
+            "samples": 4800000,
+            "peak_full_scale": 0.809981753396566,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.04316686323365179,
+            "rms_difference_from_reference_db": -6.853649687148024
+          },
+          "noise": {
+            "estoi": 0.06252862014791481,
+            "equivalent_erasure_percent": ">75",
+            "waveform_sha256": "e6ee6e13fde18cd83f31ae4cf581c446326150f1e91366ef158a18117d7c4c1b",
+            "samples": 4800000,
+            "peak_full_scale": 0.6841849103825343,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.03616931834755245,
+            "rms_difference_from_reference_db": -8.389853032547283
+          },
+          "energy_check": {
+            "checked_band_rows": 104522,
+            "substituted_fft_bins": 1040469,
+            "maximum_relative_band_power_error": 9.977431926088984e-16
+          }
+        },
+        "reference_bands": {
+          "band_f32_sha256": "d4906433b80fbbe68c647fab9c886c315a5ea890e0f0a4df14ad09f14ba38b11",
+          "log_band_range": [
+            1.2220921516418457,
+            14.967911720275879
+          ],
+          "spectral_shape_rmse_db": 0.0,
+          "normalized": {
+            "estoi": 0.6545363668696265,
+            "equivalent_erasure_percent": 37.62031290358804,
+            "waveform_sha256": "90c0580317c3120c013bb38dd1e2650d06155e427a39c211b7a7f7abcdf637b9",
+            "samples": 4800000,
+            "peak_full_scale": 0.8473968231050796,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.0615558136339243,
+            "rms_difference_from_reference_db": -3.7712779914877337
+          },
+          "noise": {
+            "estoi": 0.640236911740944,
+            "equivalent_erasure_percent": 39.24672693222087,
+            "waveform_sha256": "a08bc63b7599697ce9e2ef366303882f73ac66bce02649933c9b5e1bf31e3d64",
+            "samples": 4800000,
+            "peak_full_scale": 0.6360826751888627,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.04708651741726158,
+            "rms_difference_from_reference_db": -6.098728101308028
+          },
+          "energy_check": {
+            "checked_band_rows": 104522,
+            "substituted_fft_bins": 1040469,
+            "maximum_relative_band_power_error": 1.1381669474525528e-15
+          }
+        }
+      }
+    },
+    {
+      "source": "librivox-en-spc160-duringmusic",
+      "stream_sha256": "e32be02b138700c038a2fdaec058795e62cf7492d76fee8204c0d38a9252dbf7",
+      "stock_pcm_sha256": "99fa684dae568fe1eaa6c6fe76dbf11d6b53d93fb54b6e252d502028426f8e1e",
+      "ordered_carrier_sha256": "587c1d4146c4c6f1d27393f054982c1743b3405113cd3a4dbb5ea30698f7fdb1",
+      "frames": 2284,
+      "eligible_frames": 1473,
+      "input_npz_sha256": "18eea18c7c243145b5a0a900543e90954e2d7110176a1ab1c2ae822ed431a614",
+      "shuffled_rows_moved": 2282,
+      "shuffle_order_sha256": "413b544fd0b0db3b052fbced15aa24397cb658f4ce8c9832806a46e326cc2294",
+      "arms": {
+        "augmented_ridge": {
+          "band_f32_sha256": "48b7e1fed380435fc685444b929d9ba5d8f3ffadc12ebcd49e0e0af340a94ac7",
+          "log_band_range": [
+            0.6851131916046143,
+            14.992403030395508
+          ],
+          "spectral_shape_rmse_db": 8.193278171807327,
+          "normalized": {
+            "estoi": 0.2995573632479585,
+            "equivalent_erasure_percent": 70.20875469321923,
+            "waveform_sha256": "fd60ce5fe5e5e60cc52587d70d5a94e56aaee30ce0674d0271e40b58c59d0265",
+            "samples": 1461760,
+            "peak_full_scale": 0.6737248461565353,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.04106111505462067,
+            "rms_difference_from_reference_db": -5.965141380753286
+          },
+          "noise": {
+            "estoi": 0.2726960860006472,
+            "equivalent_erasure_percent": 72.77832331213415,
+            "waveform_sha256": "07ca9ddbf19f44f940776e09e4fbd42c7e88f96ad6cd9257ccaea6999ef09a5e",
+            "samples": 1461760,
+            "peak_full_scale": 0.4177544719883268,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.03152167679979959,
+            "rms_difference_from_reference_db": -8.261569922753443
+          },
+          "energy_check": {
+            "checked_band_rows": 32406,
+            "substituted_fft_bins": 322587,
+            "maximum_relative_band_power_error": 9.186636275801971e-16
+          }
+        },
+        "intelligibility": {
+          "band_f32_sha256": "c5e5ed8c3407e9d56684ff2348e36c1aa898a8f1730fe701af386e1b59eb0d64",
+          "log_band_range": [
+            1.125929355621338,
+            14.942229270935059
+          ],
+          "spectral_shape_rmse_db": 7.953530898228386,
+          "normalized": {
+            "estoi": 0.3428086621397073,
+            "equivalent_erasure_percent": 66.07130510970507,
+            "waveform_sha256": "4512d9781934f213978f04cadba7d10ac4ba99cbb37c2c1cca2ea3cf1c3e8281",
+            "samples": 1461760,
+            "peak_full_scale": 0.487596393378456,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.03224792379854954,
+            "rms_difference_from_reference_db": -8.063720980177884
+          },
+          "noise": {
+            "estoi": 0.3125893961118872,
+            "equivalent_erasure_percent": 68.96210129027389,
+            "waveform_sha256": "4d26bb144d7375572819a9f7bb75e877da2c19bc72fcbbb6d3a8183045cedc4b",
+            "samples": 1461760,
+            "peak_full_scale": 0.345228534456662,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.024896482747031917,
+            "rms_difference_from_reference_db": -10.31099622974967
+          },
+          "energy_check": {
+            "checked_band_rows": 32406,
+            "substituted_fft_bins": 322587,
+            "maximum_relative_band_power_error": 1.0037829762014326e-15
+          }
+        },
+        "mse": {
+          "band_f32_sha256": "d65b90286130de9bc131904235e6e7665371eb7e42b4038c88c9b415e2d53d58",
+          "log_band_range": [
+            1.3049472570419312,
+            14.897256851196289
+          ],
+          "spectral_shape_rmse_db": 7.604524205373518,
+          "normalized": {
+            "estoi": 0.3266424536106853,
+            "equivalent_erasure_percent": 67.61777595472668,
+            "waveform_sha256": "cc916520a1ed28def585cb447c61d5a26eb6688e5c7469147176e99b218db40c",
+            "samples": 1461760,
+            "peak_full_scale": 0.6259641907600476,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.04420946177215997,
+            "rms_difference_from_reference_db": -5.323451606003441
+          },
+          "noise": {
+            "estoi": 0.2946240650512314,
+            "equivalent_erasure_percent": 70.68067745837101,
+            "waveform_sha256": "b7a6db25261bf8d536a2f6c5dd422b223fd1c685e905fd2668913ccc0a7c1c0d",
+            "samples": 1461760,
+            "peak_full_scale": 0.3573093363671895,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.03346500892111484,
+            "rms_difference_from_reference_db": -7.741937256172334
+          },
+          "energy_check": {
+            "checked_band_rows": 32406,
+            "substituted_fft_bins": 322587,
+            "maximum_relative_band_power_error": 1.0092741477933227e-15
+          }
+        },
+        "intelligibility_shuffled": {
+          "band_f32_sha256": "37f8dba01e1faedd2871f73e0f6290ea504f5f86ad3e895a2032d3c324eadaa7",
+          "log_band_range": [
+            1.125929355621338,
+            14.942229270935059
+          ],
+          "spectral_shape_rmse_db": 10.653616462082484,
+          "normalized": {
+            "estoi": 0.12130404772810142,
+            "equivalent_erasure_percent": ">75",
+            "waveform_sha256": "871ca81c0a5e3e0043ed3c097ee56ba7458422a813ccb5cb2ed30733c2c03d7e",
+            "samples": 1461760,
+            "peak_full_scale": 0.5969785672931015,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.030655588338444843,
+            "rms_difference_from_reference_db": -8.503563049014021
+          },
+          "noise": {
+            "estoi": 0.09585578093173486,
+            "equivalent_erasure_percent": ">75",
+            "waveform_sha256": "88ca75d3ab8790d252f38fe34cb657838f0540357781b6a5e030b149cfed19b6",
+            "samples": 1461760,
+            "peak_full_scale": 0.3316614096298051,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.02500053235639655,
+            "rms_difference_from_reference_db": -10.27477102742296
+          },
+          "energy_check": {
+            "checked_band_rows": 32406,
+            "substituted_fft_bins": 322587,
+            "maximum_relative_band_power_error": 8.75650346164463e-16
+          }
+        },
+        "reference_bands": {
+          "band_f32_sha256": "effec2162c07986745197fcc46708f606dfab4b0831fdd1b4a2c996728760438",
+          "log_band_range": [
+            1.7130202054977417,
+            15.007275581359863
+          ],
+          "spectral_shape_rmse_db": 0.0,
+          "normalized": {
+            "estoi": 0.7231432971071592,
+            "equivalent_erasure_percent": 29.068997983114816,
+            "waveform_sha256": "965bd687523fa5a8db51712fc1b2b14a5aec49e0cb2fafd09e64a8a5b40cec6f",
+            "samples": 1461760,
+            "peak_full_scale": 1.1372537159187566,
+            "above_full_scale": 12,
+            "fraction_above_full_scale": 8.209281961471104e-06,
+            "rms_full_scale": 0.06380355213552318,
+            "rms_difference_from_reference_db": -2.1368590009826347
+          },
+          "noise": {
+            "estoi": 0.6805848385446776,
+            "equivalent_erasure_percent": 33.26428462952095,
+            "waveform_sha256": "e7f3b5fbefc23e1042feb9716848b43a065c7ebb678d6307cce3e546f5329411",
+            "samples": 1461760,
+            "peak_full_scale": 0.6637322525670402,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.048172212328355585,
+            "rms_difference_from_reference_db": -4.577824320003492
+          },
+          "energy_check": {
+            "checked_band_rows": 32406,
+            "substituted_fft_bins": 322587,
+            "maximum_relative_band_power_error": 7.918963979826057e-16
+          }
+        }
+      }
+    },
+    {
+      "source": "librivox-en-spc160-withaflower",
+      "stream_sha256": "54767e310b47bca2f62c6f9f252aac581d275439424eea245134206db18608ff",
+      "stock_pcm_sha256": "2be88a1f155b0b404a1423c49e400aef128259633e56281f349f6dfc7a5e713c",
+      "ordered_carrier_sha256": "a2062afba825ca2298ff8ff71e6e7fbf097ef9c1b51c372e18d8dea3feead39a",
+      "frames": 2412,
+      "eligible_frames": 1354,
+      "input_npz_sha256": "9b540a1e39c7337906f50081c60f6b5db414ea748aea80e857ed67e4f23b8287",
+      "shuffled_rows_moved": 2411,
+      "shuffle_order_sha256": "657909d1da0aa11e8bb50f5ed02e836b2afec9dc6df6caadc61efe4c0e2365ab",
+      "arms": {
+        "augmented_ridge": {
+          "band_f32_sha256": "737cefcbd798b5879a600e0513577caa8bdc2a9de092974ea9f345bdf7f2c11a",
+          "log_band_range": [
+            0.8943290710449219,
+            15.164670944213867
+          ],
+          "spectral_shape_rmse_db": 7.209046767966414,
+          "normalized": {
+            "estoi": 0.3136113676854965,
+            "equivalent_erasure_percent": 68.26164521664204,
+            "waveform_sha256": "112afa84d05927ce6e6f51d39f4f5fa3da0477344035da8d62cd99ddd0b3849e",
+            "samples": 1543680,
+            "peak_full_scale": 0.9029594241502104,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.0464218270868575,
+            "rms_difference_from_reference_db": -6.2772737418858515
+          },
+          "noise": {
+            "estoi": 0.27677182934975736,
+            "equivalent_erasure_percent": 71.53202556919773,
+            "waveform_sha256": "e3822a15f9c9d3cf2f82304f96a167763b483a8467f12dc6fa28a378cb2d5d8f",
+            "samples": 1543680,
+            "peak_full_scale": 0.691040480130237,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.03570876092794924,
+            "rms_difference_from_reference_db": -8.556222719305316
+          },
+          "energy_check": {
+            "checked_band_rows": 29788,
+            "substituted_fft_bins": 296526,
+            "maximum_relative_band_power_error": 9.244161549221073e-16
+          }
+        },
+        "intelligibility": {
+          "band_f32_sha256": "7c45d1392bd19ba404adf3f83f99bc71a8c142d1ba8e8a8a2f16e59bfb980fc9",
+          "log_band_range": [
+            1.0995861291885376,
+            15.29261589050293
+          ],
+          "spectral_shape_rmse_db": 7.042022272273868,
+          "normalized": {
+            "estoi": 0.3431532899777883,
+            "equivalent_erasure_percent": 65.63910089046327,
+            "waveform_sha256": "7d9837485d8da89bfc8b283bfdfe4d4cda17b2194a375bf4ccb0b9236fdeaeed",
+            "samples": 1543680,
+            "peak_full_scale": 0.9374680548426664,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.04030521604996869,
+            "rms_difference_from_reference_db": -7.504493264069934
+          },
+          "noise": {
+            "estoi": 0.30527545673871376,
+            "equivalent_erasure_percent": 69.00165447334233,
+            "waveform_sha256": "ea1ab67139c79dbefca13af4acc1b3ffd067961c49bd8f8dac8f29cc0fc262b8",
+            "samples": 1543680,
+            "peak_full_scale": 0.5686972499526324,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.031061748046519393,
+            "rms_difference_from_reference_db": -9.767200480270178
+          },
+          "energy_check": {
+            "checked_band_rows": 29788,
+            "substituted_fft_bins": 296526,
+            "maximum_relative_band_power_error": 8.701033423678802e-16
+          }
+        },
+        "mse": {
+          "band_f32_sha256": "00bf8024f82df98272a0f86bd9adb699647e964a28c4cf9dde387366e3485c02",
+          "log_band_range": [
+            1.1818732023239136,
+            14.836655616760254
+          ],
+          "spectral_shape_rmse_db": 6.578674131778014,
+          "normalized": {
+            "estoi": 0.32808907230245327,
+            "equivalent_erasure_percent": 66.97640650659375,
+            "waveform_sha256": "4b763a862a2586e8bb8dabb30fe4be0005335ead36d9bcfbc8870ef3cf7b9394",
+            "samples": 1543680,
+            "peak_full_scale": 0.7546620927317177,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.047221663718237696,
+            "rms_difference_from_reference_db": -6.128892651007865
+          },
+          "noise": {
+            "estoi": 0.2839701508988795,
+            "equivalent_erasure_percent": 70.89300427769612,
+            "waveform_sha256": "edbd49f4e3a0a6f93e3f4423c3f94e8047060e687351b54f020402082582b119",
+            "samples": 1543680,
+            "peak_full_scale": 0.4824694393072683,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.035780289982338453,
+            "rms_difference_from_reference_db": -8.53884121341711
+          },
+          "energy_check": {
+            "checked_band_rows": 29788,
+            "substituted_fft_bins": 296526,
+            "maximum_relative_band_power_error": 9.15854235943685e-16
+          }
+        },
+        "intelligibility_shuffled": {
+          "band_f32_sha256": "ab385c6a020ae1b1a86a66fbddcdaa54abff68d02c2a079abfa2677b830f207a",
+          "log_band_range": [
+            1.0995861291885376,
+            15.29261589050293
+          ],
+          "spectral_shape_rmse_db": 10.19215349050157,
+          "normalized": {
+            "estoi": 0.07585714973830399,
+            "equivalent_erasure_percent": ">75",
+            "waveform_sha256": "31b0ba308f27625947676446eb13c3c3306e4993c6cd7d49bb72eb978a250e08",
+            "samples": 1543680,
+            "peak_full_scale": 0.8337233742932921,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.03844166934306405,
+            "rms_difference_from_reference_db": -7.915673557415052
+          },
+          "noise": {
+            "estoi": 0.04111358379203944,
+            "equivalent_erasure_percent": ">75",
+            "waveform_sha256": "3dd27bde2a9dbf80d34c60774cae10f6de80cf17ae9777eeb9e7fb15133da280",
+            "samples": 1543680,
+            "peak_full_scale": 0.6209537829164646,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.03107670914327362,
+            "rms_difference_from_reference_db": -9.76301787118525
+          },
+          "energy_check": {
+            "checked_band_rows": 29788,
+            "substituted_fft_bins": 296526,
+            "maximum_relative_band_power_error": 9.13240484221343e-16
+          }
+        },
+        "reference_bands": {
+          "band_f32_sha256": "0af9105b94dab6e00424781f5d35910348e96b15a13a6d6232fd098cd08e8c8c",
+          "log_band_range": [
+            1.6887986660003662,
+            15.22795581817627
+          ],
+          "spectral_shape_rmse_db": 0.0,
+          "normalized": {
+            "estoi": 0.693952190430014,
+            "equivalent_erasure_percent": 31.934730634801557,
+            "waveform_sha256": "82cd14c97ecec10ac61a35f97acf36cc2c9cddd2fc5720af901b90bc04a2c66c",
+            "samples": 1543680,
+            "peak_full_scale": 0.8090276060086637,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.06834634038943088,
+            "rms_difference_from_reference_db": -2.9174130295259184
+          },
+          "noise": {
+            "estoi": 0.6452140359651759,
+            "equivalent_erasure_percent": 36.97661760832452,
+            "waveform_sha256": "01013920874b4e8c08a35a97bc94ce82e77c4be774d99635f4ca8a9039b36eb0",
+            "samples": 1543680,
+            "peak_full_scale": 0.5531345428731959,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.05159113712983486,
+            "rms_difference_from_reference_db": -5.360216326476817
+          },
+          "energy_check": {
+            "checked_band_rows": 29788,
+            "substituted_fft_bins": 296526,
+            "maximum_relative_band_power_error": 8.363751134363529e-16
+          }
+        }
+      }
+    },
+    {
+      "source": "librivox-en-spc160-anticipation",
+      "stream_sha256": "7e04d59a58dff251f128891501d12105133e170f22c5e09357415fc4cc16769b",
+      "stock_pcm_sha256": "2e2fdce7980c2826e86a2adaba69068519453a7c8bbff90e102268788fe0e8de",
+      "ordered_carrier_sha256": "8dfef2c6a04f40ef7729113eaecba85d6313e56cfccfa85686d5992574dc8fef",
+      "frames": 2422,
+      "eligible_frames": 1805,
+      "input_npz_sha256": "60e9b759ab9a4ac8d10256f8ccd3320a8428cab616ab2dd1e3892f98a76872b2",
+      "shuffled_rows_moved": 2420,
+      "shuffle_order_sha256": "ee7e11b4a6aac7ccb38587c9da5668eddd5010df08059bdcd2255b2749c0f78e",
+      "arms": {
+        "augmented_ridge": {
+          "band_f32_sha256": "863355412d3844f56235abba04a901cb929ca78942201fe7a15fda295054d0bd",
+          "log_band_range": [
+            1.007798194885254,
+            14.80398941040039
+          ],
+          "spectral_shape_rmse_db": 8.183185220572323,
+          "normalized": {
+            "estoi": 0.31840650931373343,
+            "equivalent_erasure_percent": 67.60011259539792,
+            "waveform_sha256": "4cddc44da92d4cbe94760a5aa63856509a1cdde40ab5b16ef124ef8c524a69c6",
+            "samples": 1550080,
+            "peak_full_scale": 0.8463809462154691,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.04257065429900581,
+            "rms_difference_from_reference_db": -6.652367657954188
+          },
+          "noise": {
+            "estoi": 0.2980851962220763,
+            "equivalent_erasure_percent": 69.37811937036847,
+            "waveform_sha256": "5741ed4ff139bd65fe5b7be3c18dee2d9ef8b9cc9b6cfe577a00160ca2eac28d",
+            "samples": 1550080,
+            "peak_full_scale": 0.515116217337086,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.03316070009042127,
+            "rms_difference_from_reference_db": -8.822100345754926
+          },
+          "energy_check": {
+            "checked_band_rows": 39710,
+            "substituted_fft_bins": 395295,
+            "maximum_relative_band_power_error": 9.371829706599402e-16
+          }
+        },
+        "intelligibility": {
+          "band_f32_sha256": "0720981499af03db731ae3bfcaee107f3ef78aede139f1dc81be030d324e3fb8",
+          "log_band_range": [
+            0.8609724640846252,
+            15.582742691040039
+          ],
+          "spectral_shape_rmse_db": 8.429940092726053,
+          "normalized": {
+            "estoi": 0.35822576682654717,
+            "equivalent_erasure_percent": 64.11613942335194,
+            "waveform_sha256": "d5f366f07e2f50af262aba9e4165d72685dec34355fba7badb9a9858780cacbc",
+            "samples": 1550080,
+            "peak_full_scale": 0.9883405866507587,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.04805129595512369,
+            "rms_difference_from_reference_db": -5.600472058404486
+          },
+          "noise": {
+            "estoi": 0.33467476653333683,
+            "equivalent_erasure_percent": 66.17672664474821,
+            "waveform_sha256": "5de31cca16939ec3551ad5f140e66c14753e4d18e2fb3821ab84d89b389c3d8c",
+            "samples": 1550080,
+            "peak_full_scale": 0.7663811055282832,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.03792966379160631,
+            "rms_difference_from_reference_db": -7.654994299503466
+          },
+          "energy_check": {
+            "checked_band_rows": 39710,
+            "substituted_fft_bins": 395295,
+            "maximum_relative_band_power_error": 9.84371240979126e-16
+          }
+        },
+        "mse": {
+          "band_f32_sha256": "f165fb696d78dcd3a40898e9878559ca1e1b6424743eeb38cac39c9a3376f6d4",
+          "log_band_range": [
+            0.7282167673110962,
+            15.199737548828125
+          ],
+          "spectral_shape_rmse_db": 7.999297147789036,
+          "normalized": {
+            "estoi": 0.3257754927584754,
+            "equivalent_erasure_percent": 66.95536575102318,
+            "waveform_sha256": "0939dc28e04827f1653b8e1a58624c2bf84bf3a71c8857ccdb542b4b589248fe",
+            "samples": 1550080,
+            "peak_full_scale": 0.8212801704133528,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.044094758350202136,
+            "rms_difference_from_reference_db": -6.346834824044035
+          },
+          "noise": {
+            "estoi": 0.3037474221759257,
+            "equivalent_erasure_percent": 68.88270472555935,
+            "waveform_sha256": "d26ff0ccfd4c03b25f917c33bc3e0eb104e00d32fcd9021327fb6a7bd0d49878",
+            "samples": 1550080,
+            "peak_full_scale": 0.49402205435081,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.03422298295457953,
+            "rms_difference_from_reference_db": -8.548216942821105
+          },
+          "energy_check": {
+            "checked_band_rows": 39710,
+            "substituted_fft_bins": 395295,
+            "maximum_relative_band_power_error": 1.0029058516993692e-15
+          }
+        },
+        "intelligibility_shuffled": {
+          "band_f32_sha256": "444edb3d05cafd463a8f903c4f0cf5726e71f57a543d27beff32b377ae77d814",
+          "log_band_range": [
+            0.8609724640846252,
+            15.582742691040039
+          ],
+          "spectral_shape_rmse_db": 12.053407817364066,
+          "normalized": {
+            "estoi": 0.12695844627302746,
+            "equivalent_erasure_percent": ">75",
+            "waveform_sha256": "1348b1a90d6a6fed0a610ce42fdb396ad49accbf9f08dfd03f1a9514d8db181d",
+            "samples": 1550080,
+            "peak_full_scale": 1.0971719823314323,
+            "above_full_scale": 6,
+            "fraction_above_full_scale": 3.870767960363336e-06,
+            "rms_full_scale": 0.0458525598643352,
+            "rms_difference_from_reference_db": -6.007302431260133
+          },
+          "noise": {
+            "estoi": 0.09537883380183164,
+            "equivalent_erasure_percent": ">75",
+            "waveform_sha256": "5dff69fc9d20e5f242f48b4fa70a94f8dc989abc0fc18a9392d698233d938524",
+            "samples": 1550080,
+            "peak_full_scale": 0.7360145443962268,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.03847403802880194,
+            "rms_difference_from_reference_db": -7.531218763810882
+          },
+          "energy_check": {
+            "checked_band_rows": 39710,
+            "substituted_fft_bins": 395295,
+            "maximum_relative_band_power_error": 1.0363320138959634e-15
+          }
+        },
+        "reference_bands": {
+          "band_f32_sha256": "26fcb24ebec98642f8d143074f34d81dbf92bce9260dbdca2c93ab448ff1b25b",
+          "log_band_range": [
+            1.6102913618087769,
+            15.437454223632812
+          ],
+          "spectral_shape_rmse_db": 0.0,
+          "normalized": {
+            "estoi": 0.7203117730070191,
+            "equivalent_erasure_percent": 28.15481296337496,
+            "waveform_sha256": "d62ed60ba33a4b8b610480443b89b82d30cb9b6bd4c9332d81b88d6299253a53",
+            "samples": 1550080,
+            "peak_full_scale": 0.7358845075055664,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.0617622014573358,
+            "rms_difference_from_reference_db": -3.4201188095232897
+          },
+          "noise": {
+            "estoi": 0.6808756888929077,
+            "equivalent_erasure_percent": 32.446187333092816,
+            "waveform_sha256": "8b208c7c893a76f1a9a07e4ab0f3573b799b641c6b1935e9ca3e77430fb3561e",
+            "samples": 1550080,
+            "peak_full_scale": 0.5285274790711266,
+            "above_full_scale": 0,
+            "fraction_above_full_scale": 0.0,
+            "rms_full_scale": 0.04811672867419061,
+            "rms_difference_from_reference_db": -5.5886522988445275
+          },
+          "energy_check": {
+            "checked_band_rows": 39710,
+            "substituted_fft_bins": 395295,
+            "maximum_relative_band_power_error": 9.926444249584541e-16
+          }
+        }
+      }
+    }
+  ],
+  "median_estoi": {
+    "augmented_ridge": {
+      "normalized": 0.3065843654667275,
+      "noise": 0.27473395767520226
+    },
+    "intelligibility": {
+      "normalized": 0.3429809760587478,
+      "noise": 0.3089324264253005
+    },
+    "mse": {
+      "normalized": 0.3262089731845803,
+      "noise": 0.2892971079750555
+    },
+    "intelligibility_shuffled": {
+      "normalized": 0.10288750313772868,
+      "noise": 0.07895372697487323
+    },
+    "reference_bands": {
+      "normalized": 0.7071319817185165,
+      "noise": 0.6628994372549267
+    }
+  },
+  "median_paired_estoi_gain": {
+    "mse": {
+      "normalized": 0.02430824129854689,
+      "noise": 0.02611632509862269
+    },
+    "augmented_ridge": {
+      "normalized": 0.041535278202281256,
+      "noise": 0.038241440211250255
+    },
+    "intelligibility_shuffled": {
+      "normalized": 0.2263859674825628,
+      "noise": 0.22801477395582875
+    }
+  },
+  "a1_material_conditions_met": false,
+  "reaches_roadmap_speech_scores": false
+}

@@ -19,6 +19,52 @@ def cs8_frames(source):
     return size // 2
 
 
+def pcm16_container(output_frames):
+    """Reserve enough header space when choosing between RIFF WAV and RF64."""
+    return 'RF64' if 4 * output_frames >= 0xffffffff - 128 else 'WAV'
+
+
+def write_resampled_iq(output, count, rate, target, read):
+    """Resample a stereo interval in aligned overlapping blocks on one time grid."""
+    common = gcd(rate, target)
+    up, down = target // common, rate // common
+    block = max(1, 262144 // down) * down
+    # scipy's default FIR spans 10*max(up,down) upsampled samples on either side.
+    # Each retained block starts at a whole output index on the original grid.
+    guard = 0 if up == down else ceil((10 * max(up, down) + down) / (up * down)) * down
+    n_out = (count * up + down - 1) // down
+    with sf.SoundFile(output, 'w', samplerate=target, channels=2, subtype='PCM_16',
+                      format=pcm16_container(n_out)) as wav:
+        for start in range(0, count, block):
+            end = min(start + block, count)
+            left, right = max(0, start - guard), min(count, end + guard)
+            data = read(left, right)
+            if data.shape != (right - left, 2) or not np.isfinite(data).all():
+                raise ValueError('short read or non-finite sample in source IQ')
+            filtered = resample_poly(data, up, down, axis=0) if up != down else data
+            first = (start - left) * up // down
+            length = ((end - start) * up + down - 1) // down
+            kept = filtered[first:first + length]
+            if len(kept) != length or not np.isfinite(kept).all():
+                raise ValueError('invalid resampled IQ')
+            wav.write(kept)
+        if wav.tell() != n_out:
+            raise ValueError('incorrect output duration')
+    return n_out
+
+
+def convert_stereo(source, output, rate, target, start, count):
+    with sf.SoundFile(source) as stream:
+        if stream.samplerate != rate or stream.channels != 2 or start < 0 or not 0 < count <= len(stream) - start:
+            raise ValueError('invalid stereo IQ interval')
+
+        def read(left, right):
+            stream.seek(start + left)
+            return stream.read(right - left, dtype='float32', always_2d=True)
+
+        return write_resampled_iq(output, count, rate, target, read)
+
+
 def convert_cs8(source, output, rate, target, offset, start_sample=0, sample_count=None):
     available = cs8_frames(source)
     if sample_count is None:
@@ -29,30 +75,17 @@ def convert_cs8(source, output, rate, target, offset, start_sample=0, sample_cou
         raise ValueError('the 10 kHz channel must fit inside the input sample rate')
     samples = np.memmap(source, mode='r', dtype=np.int8, offset=2*start_sample,
                         shape=(sample_count, 2))
-    common = gcd(rate, target)
-    up, down = target // common, rate // common
-    block = max(1, 262144 // down) * down
-    # scipy's default polyphase FIR spans 10*max(up,down) upsampled
-    # samples on either side. Align every context window to the global grid.
-    guard = ceil((10 * max(up, down) + down) / (up * down)) * down
-    n = len(samples)
-    n_out = (n * up + down - 1) // down
-    with sf.SoundFile(output, 'w', samplerate=target, channels=2, subtype='PCM_16',
-                      format='RF64' if 4 * n_out >= 0xffffffff - 64 else 'WAV') as wav:
-        for start in range(0, n, block):
-            end = min(start + block, n)
-            left, right = max(0, start - guard), min(n, end + guard)
-            data = samples[left:right].astype(np.float32) / 128
-            if offset:
-                iq = data[:, 0] + 1j * data[:, 1]
-                phase = -2 * np.pi * (offset / rate) * np.arange(start_sample + left, start_sample + right)
-                iq *= np.exp(1j * phase)
-                data = np.column_stack((iq.real, iq.imag))
-            filtered = resample_poly(data, up, down, axis=0)
-            first = (start - left) * up // down
-            count = ((end - start) * up + down - 1) // down
-            wav.write(filtered[first:first + count])
-    return n_out
+
+    def read(left, right):
+        data = samples[left:right].astype(np.float32) / 128
+        if offset:
+            iq = data[:, 0] + 1j * data[:, 1]
+            phase = -2 * np.pi * (offset / rate) * np.arange(start_sample + left, start_sample + right)
+            iq *= np.exp(1j * phase)
+            data = np.column_stack((iq.real, iq.imag))
+        return data
+
+    return write_resampled_iq(output, sample_count, rate, target, read)
 
 
 def main():

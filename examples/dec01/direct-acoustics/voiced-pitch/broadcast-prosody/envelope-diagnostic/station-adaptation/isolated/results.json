@@ -1,0 +1,294 @@
+{
+  "protocol": "0f1e7f11a59ecc01f5fd7904eb3a3e6deea4e7f50888fa3265875c98bde27d37",
+  "verifier": "4d35bf4af8edce11a110d2c5956d968dd089e8542187a5144091db16a09595ae",
+  "command": [
+    "scripts/listen_kcbs_iq.py",
+    "input.cf32",
+    "out",
+    "--sample-rate",
+    "12000",
+    "--station-speech",
+    "--stable-music"
+  ],
+  "stage": {
+    "manifest": "f836d45ff2e460213d489ab15eb9d511da684f6fabbb62747e9070d08d35c67a",
+    "manifest_files": 118,
+    "all_staged_hashes_verified": true,
+    "initial_signals": [
+      "input.cf32"
+    ],
+    "allowed_graphs": [
+      "models/kcbs-korean-acoustic-layer9.onnx"
+    ],
+    "models": {
+      "graph": {
+        "file": "models/kcbs-korean-acoustic-layer9.onnx",
+        "sha256": "b77283eca0d6c0239bcc66bc121b75fb19c7717ed16cc636fbcca18935ee3a63",
+        "bytes": 164902521,
+        "initializers": 289,
+        "initializer_elements": 126492398
+      },
+      "station": {
+        "file": "models/kcbs-station-speech-v1.npz",
+        "sha256": "577385dc5124e7ca460497826e773b6055183a94d6b9696a9a7b65018e872110",
+        "bytes": 401610,
+        "arrays": {
+          "columns": {
+            "shape": [
+              352
+            ],
+            "dtype": "<i8",
+            "elements": 352
+          },
+          "mean": {
+            "shape": [
+              352
+            ],
+            "dtype": "<f8",
+            "elements": 352
+          },
+          "scale": {
+            "shape": [
+              352
+            ],
+            "dtype": "<f8",
+            "elements": 352
+          },
+          "basis": {
+            "shape": [
+              352,
+              128
+            ],
+            "dtype": "<f8",
+            "elements": 45056
+          },
+          "bias": {
+            "shape": [
+              128
+            ],
+            "dtype": "<f8",
+            "elements": 128
+          },
+          "coef": {
+            "shape": [
+              480,
+              15
+            ],
+            "dtype": "<f8",
+            "elements": 7200
+          },
+          "offset": {
+            "shape": [
+              15
+            ],
+            "dtype": "<f8",
+            "elements": 15
+          }
+        },
+        "stored_scalars": 53455,
+        "research_sha256": "62a8c3a217b8fb98955f0fe6a692b6de9bdad1e3eb8fcd1ab187cc1e6f9f6a2f",
+        "fitted_array_values_identical": true
+      },
+      "installed_static_assets": {
+        "examples/dec01/direct-acoustics/contextual-speech/waveform-objective/headroom/equalizer.npz": {
+          "bytes": 74680,
+          "sha256": "c72dc086c4b7fb7aeff1632aa979d5a8b4d6f375636fb66d846bf34d5aa5aa45"
+        },
+        "examples/dec01/direct-acoustics/music-donor-spectrum/artist-diversity/artist-spectrum.npz": {
+          "bytes": 1194758,
+          "sha256": "a0d1f34db0ac2fce10a9e1e528c6aa8af4f84da6f4e8abc68c11f8e0a0f9e36b"
+        },
+        "examples/dec01/direct-acoustics/music-donor-spectrum/artist-diversity/half-hop/weights.npz": {
+          "bytes": 140157,
+          "sha256": "704ad41d9ccd80068ddbc6d55f0481d67d5fff0ac21ecc5a25e9518490575b40"
+        },
+        "examples/dec01/direct-acoustics/music-pitch/period-trajectory/bass-synthesis/bass-model.npz": {
+          "bytes": 51741365,
+          "sha256": "afe9c8e711f14c0a7d887b5a572b6c11f9ced48e8ff00dde29fd4e440a50065b"
+        },
+        "models/kcbs-music-estimator-v1.npz": {
+          "bytes": 1649363,
+          "sha256": "5f19ee30099d7d9cc9637ed2feb30702b7b96d7d8beeb18b624e2d5c1eb8c01c"
+        },
+        "models/kcbs-music-repeat-rate-v1.npz": {
+          "bytes": 36130999,
+          "sha256": "92ba15322c829cf83c17e739e40ea54016f1511789bd394cf907eead215f3053"
+        },
+        "models/kcbs-station-speech-v1.npz": {
+          "bytes": 401610,
+          "sha256": "577385dc5124e7ca460497826e773b6055183a94d6b9696a9a7b65018e872110"
+        },
+        "models/received-speech-v1.npz": {
+          "bytes": 2573507,
+          "sha256": "70cabf1f23699d4621f3e130a11bf43220d8ae3e1dea3d29cec5ddf4e15c434e"
+        },
+        "models/received-waveform-speech-v1.json": {
+          "bytes": 589,
+          "sha256": "b5debb98ee71a7784ae5e67a6c94ca9c58f86db871663964a4b16b276d638d1a"
+        },
+        "models/received-waveform-speech-v1.npz": {
+          "bytes": 214217,
+          "sha256": "10bcd62768e4c79725ca9837c9d2debb1a8bfdc8671f91cd03e00d2efa3ffab1"
+        },
+        "scripts/evs_fd_bwe_levels.npz": {
+          "bytes": 16033,
+          "sha256": "96fbaf0eb044aee18231c7288e44e1f579734b18188ebeade7602f0273c6e6f8"
+        },
+        "scripts/evs_lsf_endpoint_limits.npz": {
+          "bytes": 30768,
+          "sha256": "5f5afe3f22810baab807432fdd113ee53ad3f717f7357a775bb3af3d9b347b7f"
+        }
+      }
+    },
+    "dream": "3f24768b2a3075ad8cd4be6ada18dadaf695f69ffbb90b6fd38a175459471a82",
+    "private_libraries": {
+      "libspeexdsp.so.1": "1807fc27993c37d92c7e802baf1829f812f80ed4a4ef635411958012cdfffd56",
+      "libfftw3.so.3": "cd2c5964adadc66703a8c88cd308bf4bf75fc674e6490559482fdbfa182dc6cb",
+      "libpcap.so.0.8": "221fe09f13b357ef354caf2209c886f1c1f8161c5b26ff8ab73afa47dd922f28",
+      "libfdk-aac.so.2": "55442f713dddef67ee27c8e3c3f6f76f5e8fd34d6cb4c1c72770a4e41fb32458",
+      "libsndfile.so.1": "643e4862f5847d6e5ecb442222d93735a6d4190283df26d4b63d104141a9a056"
+    },
+    "python_audit": "b55f163c3a53ee807b8ae3546ebd58253a20e8edecbe1adfec67123b8c73adcc",
+    "native_audit_source": "9d4c2bdc2faae0ab780ee9687074b311a66335f963189eb2012dda664f29e6bc",
+    "native_audit_library": "51f42ddbded8c6895180bb1e01cbe577c48072d77224e804cd6c84d6acf0e335",
+    "runtime_wheels": {
+      "onnxruntime": "1.23.2",
+      "onnx": "1.18.0",
+      "protobuf": "5.29.5"
+    }
+  },
+  "protected_preflight_events": [
+    "DENY\tcheckout\t/workspace/dprk-drm/work/dec02-spectrum/simulcast-validation/6140-12k.cf32",
+    "DENY\tcheckout\t/workspace/dprk-drm/work/dec02-spectrum/simulcast-validation/6100-12k.cf32",
+    "DENY\tcheckout\t/workspace/dprk-drm/work/dec02-spectrum/original-nov15-reference/kcbs2.2026-11-15.04_15_01.complete.m4a",
+    "DENY\tsignal\t/tmp/tmphw480x00/reference.m4a",
+    "DENY\tgraph\t<stage>/probe-only.onnx",
+    "ALLOW\tgraph\t<stage>/models/kcbs-korean-acoustic-layer9.onnx",
+    "ALLOW\tgraph\t<stage>/models/kcbs-korean-acoustic-layer9.onnx",
+    "ALLOW\tinput\t<stage>/input.cf32",
+    "ALLOW\tinput\t<stage>/input.cf32"
+  ],
+  "observed_file_access_counts": {
+    "ALLOW\tgraph\t<stage>/models/kcbs-korean-acoustic-layer9.onnx": 2,
+    "ALLOW\tinput\t<stage>/input.cf32": 2,
+    "ALLOW\tweights\t<stage>/models/kcbs-station-speech-v1.npz": 2,
+    "ALLOW\tweights\t<stage>/examples/dec01/direct-acoustics/music-donor-spectrum/artist-diversity/half-hop/weights.npz": 2
+  },
+  "entrypoints": [
+    "listen_kcbs_iq.py",
+    "receive_drm_iq.py",
+    "demod_iq_window.py",
+    "estimate_kcbs_speech.py"
+  ],
+  "process_time": {
+    "wall_s": 218.79536119899421,
+    "user_s": 127.50980399999999,
+    "system_s": 6.000709,
+    "maximum_child_rss_kib": 1029440
+  },
+  "input": "0972ce82793b2559d6c21299f555b4db0776f7b8e349da3e6dabf1426537a7a0",
+  "held": "d19ca099673ad9dc78438777509a6cf00e862bb80cc60aeef4536a0766640032",
+  "received_pairs": 3600000,
+  "verified_complete_evs_words": 0,
+  "outputs": {
+    "speech": {
+      "profile": "station_adapted_pitch_synchronous_speech",
+      "file": "speech-001.wav",
+      "sha256": "a836fcbc091d9dfb0665c6d207262d853764f95755cd88e176fdaf793a84dd75",
+      "pcm_sha256": "7b3eeaeca4b5c2873d213e7a13e075ad75affb256fbf6199fe5b5319b27514b5",
+      "peak": 15953,
+      "rails": 0,
+      "samples": 9497600,
+      "first_native_word": 2634849060,
+      "received_ranges": [
+        [
+          0,
+          14840
+        ]
+      ],
+      "absent_samples": 0,
+      "research_array_compared_samples": 9497600,
+      "changed_samples": 0,
+      "matched_excerpts": [
+        {
+          "file": "nov28-57-76-station-speech.flac",
+          "sha256": "e9b76d01df2e892357f60b8225eb7b1e2df13970718d8b7364d193bb6af14ed6",
+          "samples": 608000,
+          "first_sample": 1824000
+        },
+        {
+          "file": "nov28-95-114-station-speech.flac",
+          "sha256": "9ce493f4d5724e0a85203c28078d15aab7106a4f1ace5cb27365781d901596d8",
+          "samples": 608000,
+          "first_sample": 3040000
+        }
+      ],
+      "station_gain": 1.0,
+      "pitch_gain": 0.6086017123462548,
+      "harmonic_words": 3150,
+      "harmonic_source_sha256": "9928f7ddeb824bd30dcadb365d08e86fbc81e35e4b6e748b8ca570e88788467a",
+      "station_model_sha256": "577385dc5124e7ca460497826e773b6055183a94d6b9696a9a7b65018e872110"
+    },
+    "music": {
+      "profile": "119_source_spectrum_with_locally_anchored_bass_and_10ms_correction",
+      "file": "music-001.wav",
+      "sha256": "4bc1be578d6604f7b728ebfac74108add1dacffd83657819ab91ea65b1b99681",
+      "pcm_sha256": "f11c22d317412d706c035c52963770ecae5aa03e3454f7a3b8754ad91a3f37c8",
+      "peak": 5539,
+      "rails": 0,
+      "samples": 9497600,
+      "first_native_word": 2634849060,
+      "received_ranges": [
+        [
+          0,
+          14840
+        ]
+      ],
+      "absent_samples": 0,
+      "bass_phase_policy": "broadband_anchored_quadrature_120ms"
+    }
+  },
+  "transport": {
+    "packets": 2968,
+    "units": 742,
+    "groups": 247,
+    "slots_with_any_direct_bits": 14840,
+    "slots_with_mode": 14840,
+    "direct_bits": 2611840,
+    "wire_witnesses": 2968,
+    "fully_observed_22octet_words": 14840,
+    "sha256": {
+      "packets.npz": "47f2ac51621cc748c937b872732273ae832606e1e524057fd0a9de5572d3c28b",
+      "data_units.npz": "758b8180907806d47bdac165a59c11ab52be455c57178bd2db91042646370a6e",
+      "groups.npz": "13e415828cccf7312e4ffc61c18e5e761ba096b1a88291be86af3044916f8fc8",
+      "direct-slots.npz": "a137bf937225c6ccb82d09fa8f7afd2426a6f0cb779ac54a14726b861e30e22e"
+    },
+    "relative_witnesses_sha256": "818801f48581df113fcd4de8bfae4336792eff14cc7b922fffae302c40976005",
+    "normalized_text_sha256": "5f77eaae19c6464ceeddb80cd891c21c5247a2ea26af2a1481c3e1edef950e56",
+    "wire_files": {
+      "radio/rf/msc.bin": {
+        "msc": "52553b8c36ba1471219d417da39d0eb7d360c534216f1d6e105c39d6eba98a93",
+        "signalling": "c9492d88c2dbeb7f7c2b6ab9d36038645e044534207ad4a9d3ca2f43c2408fa1"
+      }
+    },
+    "previous": {
+      "provenance": "6618d28a3ea0ac42b6a66ec0bfc751dc40f357675a2f63acf779043d0486f6da",
+      "text_certificate": "6537b0f66663434104cc03273403508a96873c5a76a99f4679f929528b5a66d4",
+      "checked_units": 742,
+      "literal_messages": 0
+    },
+    "fresh": {
+      "provenance": "d76c1a2d74b0bacd02a7b7824e6c1a784f0573723b4e82c71527a03bc464cced",
+      "text_certificate": "0348fbb7bf435087f2a735f92f186045e5174ad162cd170e10f8387ff3099c15",
+      "checked_units": 742,
+      "literal_messages": 0
+    },
+    "earlier_original_ledger_sha256": "c18246bf9f9b019979ec9c276411c6c80aeec7d9451e96506b27e0ccccb83075",
+    "earlier_original_certificate_sha256": "1701680816639a699c32cc815fd5d71bdc903d8a4ddb0ca5dc5d2a32bbce41f1",
+    "temporary_rebase_of_earlier_ledger_only": true
+  },
+  "source_receiver_report": "31203683a0189545b338c38ecaa4bab0f50041fecab8d302eca18199b0b8d7b3",
+  "fresh_receiver_report": "f06968d9a75f25309da7278d527736496d37160f50b02613b0ce9a3f615fffa5",
+  "native_report": "f06968d9a75f25309da7278d527736496d37160f50b02613b0ce9a3f615fffa5",
+  "native_listening_report": "7974143066120a8284157d17563c6da0f17c3b54c2e25c47d65cdea2fab1879c"
+}

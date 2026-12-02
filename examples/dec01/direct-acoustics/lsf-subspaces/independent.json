@@ -1,0 +1,29 @@
+{
+  "projection_sha256": "96ec815251963172dff7db90391ad0127b8bcbe6671f4570b788366a2057e716",
+  "sparse_sha256": "186f09b4716dd54c3c7309ef38535741bbd0137443eb026134f7396666bfbee4",
+  "public_books_sha256": "6ca2fd3f405237630c870affd8e31d99048818b5635e816795a3e6717fda328b",
+  "rows": 62,
+  "maximum_absolute_error": {
+    "projector": 1.1657341758564144e-15,
+    "projected_residual_hz": 1.4210854715202004e-13,
+    "range_constraint_hz": 2.1316282072803006e-13
+  },
+  "example": {
+    "native_word": 2627425851,
+    "public_quotients": 50,
+    "p_hz": [
+      86.96555751796856,
+      71.02412942105786,
+      62.10977898189247,
+      58.85774696043104,
+      56.30979262815289,
+      55.5878713540292,
+      55.96369680248591,
+      53.62363570698812
+    ],
+    "rank": 7,
+    "symmetry_max": 0.0,
+    "idempotence_max": 3.469446951953614e-16
+  },
+  "method": "Bounded bit-count DP over public quotient boundaries and column-pivoted QR. Never materializes any missing bit assignment."
+}

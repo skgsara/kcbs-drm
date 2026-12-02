@@ -1,0 +1,2008 @@
+{
+  "corpus_url": "https://www.openslr.org/113/",
+  "label_archive_sha256": "63c3f8ffa6976307a732689d6c5be7b2db4ec20f14bf276faf98c886add0d24b",
+  "sound_archive_sha256": "62809cbc76651c857f0d1042f7d8678eb53eaf070bd19c91430a4db5b4eb2e30",
+  "scripts_sha256": {
+    "examples/dec01/direct-acoustics/vowel-korean/prepare.py": "450facb9631cc5afd56d0b15c196b650c5849d01ca6262421104b9d2700ea76a",
+    "examples/dec01/direct-acoustics/vowel-korean/evaluate_korean.py": "7d63ad06d1127d89d5a7fdbcd4362d72603fba1bcafac39f0c440ebe5321d507",
+    "examples/dec01/direct-acoustics/vowel-korean/protocol.md": "44551102c2822b76299a8503812802f1aeeb410322f5f073abbedcfff0ec187a",
+    "examples/dec01/direct-acoustics/vowel-natural/evaluate.py": "ec20947da005f5610b71f9889170d397e5cd1e46369314c124435478a743a25e",
+    "examples/dec01/direct-acoustics/vowel-natural/duration/evaluate_duration.py": "629d09f0806c3c0e86d96f748fee0c7d563c8a822c7c2e276f60496f0cfe79ea",
+    "examples/dec01/direct-acoustics/speech-generalization/physical_features.py": "384998a60a09fbbc9f202d55fb527c14c10b626664428c027185c7efaba7b1c0",
+    "examples/dec01/direct-acoustics/speech-generalization/prepare_korean.py": "100ef98a1c019ca5c538b76b5f163ed838665b0e72ede1db48dc3d1385cbd47f",
+    "scripts/check_evs_origin.py": "9c62f1e7fce30215e2ada9b0a52f5c0f2e983546d52e8e9fdf5a95c0898dc556",
+    "scripts/evs_direct_acoustics.py": "e6eb56615c6ac524da8c23379f7d11cb298ad0e13614c79441f47b91e5f7d370",
+    "scripts/evs_direct_gains.py": "2fb389700f1766d3b9a73774da71c8dac23f4695778e5b858c6d7b91ac1cd22b",
+    "scripts/evs_direct_pulses.py": "d4d0a0cc200d6d3821823585e2af51ce36233486903db1fc6362974210bcf6ff",
+    "scripts/evs_direct_subframe_pitch.py": "1a385f9870ea03ab2e42474ddf5ca936a196e82d1fc4feea10ccf06b00a0e00d",
+    "scripts/evs_direct_tbe.py": "caf61198f20de0adf128db617c104c1ddeccbbb34abc2ee9a910be65db82e718",
+    "scripts/received_acoustic_fields.py": "1d77e210fc167d29542d0206904f097af7028c5a8c119aaaf53426f65d822e54"
+  },
+  "provenance": {
+    "s01": {
+      "recording": "s01m16f1",
+      "source_sha256": "2cc9ac6632611cf7a4db9885ddc80b282bca66a6bf8db1bd4a25b41d7211c289",
+      "label_sha256": "62d76d74c1ffc6a8b429a4344a021dca28fc9ed4048ce38a0af6cf065beb84a6",
+      "encoder_sha256": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7",
+      "script_sha256": "450facb9631cc5afd56d0b15c196b650c5849d01ca6262421104b9d2700ea76a",
+      "frames": 12000,
+      "tokens": 113,
+      "interior_frames": 784,
+      "files": {
+        "input.pcm": "cdbf2157452d5c5feb275fd4b4a160fd18a25293b9b976be98ad9814068155b7",
+        "speech.192": "3b6b9b815838ed71202c4e5702a85fa04e8788047cfb3dc1ec5a9c238346157a",
+        "tokens.npz": "437f1c20c5cd93b86749895841c095261b35c2546f4d351f0d2f25348ca0e950"
+      }
+    },
+    "s02": {
+      "recording": "s02m16f1",
+      "source_sha256": "f0bdbe744d1689a7522e34cd17df9713670743335fa0e5dff5e63057fbbc5d01",
+      "label_sha256": "6b6f7905d41c498a75d0a872250751c1bc5b081de9b48cfad72ad9ca6b23d881",
+      "encoder_sha256": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7",
+      "script_sha256": "450facb9631cc5afd56d0b15c196b650c5849d01ca6262421104b9d2700ea76a",
+      "frames": 12000,
+      "tokens": 99,
+      "interior_frames": 847,
+      "files": {
+        "input.pcm": "6b3224bb7a95ebc41c22d41e1288d06167274603518ceddd0b0c26a61f66bb22",
+        "speech.192": "1025371246225219df0716cc3e5a28f10639b7f8fb7e9a0c929fa2a2c722e275",
+        "tokens.npz": "f41e22ea98ef03e8d7722686a961589eadb4c99f183bdf81dd7130e50ecd76fd"
+      }
+    },
+    "s06": {
+      "recording": "s06f18m1",
+      "source_sha256": "0439082f4d3001c9f3886f9dfb66212c9a53d316b6aead944818ecf181244f10",
+      "label_sha256": "d96a43a792cef168c45a1580e6868ce2a22848beeccb791c46713da266ff880a",
+      "encoder_sha256": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7",
+      "script_sha256": "450facb9631cc5afd56d0b15c196b650c5849d01ca6262421104b9d2700ea76a",
+      "frames": 12000,
+      "tokens": 152,
+      "interior_frames": 1014,
+      "files": {
+        "input.pcm": "a48232e6bab3fc96c2d202d2aee9a829b0db1feb876a66829b247e9278668bda",
+        "speech.192": "b9dd3d8effd8645cbb94b46bdd4ce1e2a76e2ff6d07b2122c7ba7eb514cd3bc7",
+        "tokens.npz": "03f6e1f9f4a832459a86d528b373a133f35add4388591b66b2470830cd3f3f59"
+      }
+    },
+    "s07": {
+      "recording": "s07f16m1",
+      "source_sha256": "9826b0eb0c50abf135775a7cb88c7687dc019224959d70b36c2ae16deae6ba9d",
+      "label_sha256": "277cbf48cf6e33aeb201f485603289b747e76cffb46e7c93b48dc4f7d6e2b146",
+      "encoder_sha256": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7",
+      "script_sha256": "450facb9631cc5afd56d0b15c196b650c5849d01ca6262421104b9d2700ea76a",
+      "frames": 12000,
+      "tokens": 226,
+      "interior_frames": 1229,
+      "files": {
+        "input.pcm": "9795ea8f7586d51dcc0d359bd5bdc71ed6bb19829c855d5e8720c2260bffece5",
+        "speech.192": "c74a121c2ae791af52842cd43b153c9ca3a9fbb3b8ce69952d7d61087ae5daa7",
+        "tokens.npz": "c3fca6bdedc4d3b4d52eecefe0f095f8e469fede9ed4e24ff9498f2403b039b8"
+      }
+    },
+    "s11": {
+      "recording": "s11m25f1",
+      "source_sha256": "68f7cd246528a06ff931f43ea42af32fd0139e2b3ea3ee708c6abbcaf45a0aba",
+      "label_sha256": "231654384c70d65bba10b73b3b8108f24d819d073fdbf86a2fd34b020fc1f6f3",
+      "encoder_sha256": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7",
+      "script_sha256": "450facb9631cc5afd56d0b15c196b650c5849d01ca6262421104b9d2700ea76a",
+      "frames": 12000,
+      "tokens": 165,
+      "interior_frames": 995,
+      "files": {
+        "input.pcm": "2fd30a8f812529f23f3ed45935924d5e6dcbb075d6c3a69b75964606096cdb81",
+        "speech.192": "d54a8ed01bd62d857edcabe69eaa75d70b8125903e279bb84c4ad35072120881",
+        "tokens.npz": "e53553a16f252ee1a6a5fca324e2bd1b33a624346005e592f054e3f6bab7c7da"
+      }
+    },
+    "s12": {
+      "recording": "s12m23f1",
+      "source_sha256": "2ab380023d3c8a5a0eb707ab90ede9ebee7032b348ab99fd9a8e9fa98af4d034",
+      "label_sha256": "5ae21610afab2fb69ea6c837ce68b81cb959a1485b383085ab0a6dc327d228e9",
+      "encoder_sha256": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7",
+      "script_sha256": "450facb9631cc5afd56d0b15c196b650c5849d01ca6262421104b9d2700ea76a",
+      "frames": 12000,
+      "tokens": 108,
+      "interior_frames": 691,
+      "files": {
+        "input.pcm": "c4aabf2194d35f929735ab3a211825778c4f05b24bed46e7e5d4d7c511867ca0",
+        "speech.192": "4bd4c736b251662d0d14d47f74927e493b0a5482e21d23bdd0c4156f5b13a97b",
+        "tokens.npz": "1bbde4c025c12d11f1906b2da16e8fb1b3341e7efb1c5a8ea80e766e088d2e24"
+      }
+    },
+    "s16": {
+      "recording": "s16f22m1",
+      "source_sha256": "8f018c7b470ef08a30135ca05bce2ee9be4be4011ce148e261d6085e63849805",
+      "label_sha256": "f195f921ea5d85c0e7ae6de9e39944afd867b4888ee784c5ace205c53d5608e9",
+      "encoder_sha256": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7",
+      "script_sha256": "450facb9631cc5afd56d0b15c196b650c5849d01ca6262421104b9d2700ea76a",
+      "frames": 12000,
+      "tokens": 202,
+      "interior_frames": 1146,
+      "files": {
+        "input.pcm": "5c0fd8e039186b44e46e2c1cea3560e00ee693059b1c624f7dc72138201e2e96",
+        "speech.192": "cc76dc02dcae781485bd500b09515cb94ae04dac341cbef5298012fe2b9adcdc",
+        "tokens.npz": "5c32c29b9a855b6a1035b30aa3fea658b4a57e0ad014d1455ac0616cd2118d24"
+      }
+    },
+    "s17": {
+      "recording": "s17f24f1",
+      "source_sha256": "ad7243c4b7189a308a6bb0c971e015eff0676345a54f7fc0672ccb8f9a85933b",
+      "label_sha256": "286fd19f3fc1558621778be9273320ad81874009196223cadc3ffda5832a9a1a",
+      "encoder_sha256": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7",
+      "script_sha256": "450facb9631cc5afd56d0b15c196b650c5849d01ca6262421104b9d2700ea76a",
+      "frames": 12000,
+      "tokens": 140,
+      "interior_frames": 1021,
+      "files": {
+        "input.pcm": "26cda6368079bbd3385d43d43b0c88ea4ec40cac067db2e9ef6c4d53b154b814",
+        "speech.192": "f390a456a083f53cdeac3471f26be151daa1e2ea7cc124e2fd6b931db69fb1ee",
+        "tokens.npz": "692fcefcbf07594c460b88020ba5abf949d23b2d21e6aacbc5fa714e0458f7c8"
+      }
+    },
+    "s21": {
+      "recording": "s21m31m1",
+      "source_sha256": "a41d0e8c9e98888cf53c2db2f2a2ab5b160e5b2d37aa591e0ff6a59390331762",
+      "label_sha256": "c81dfb205044dca8f2c85528843548a8ccbce0e82cd865a6c8e047dfc6287ca4",
+      "encoder_sha256": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7",
+      "script_sha256": "450facb9631cc5afd56d0b15c196b650c5849d01ca6262421104b9d2700ea76a",
+      "frames": 12000,
+      "tokens": 168,
+      "interior_frames": 1152,
+      "files": {
+        "input.pcm": "16da3274674b1a9db49bc1087825f104546488bc3bf936bb501da1db0385201e",
+        "speech.192": "54fe423614f457e09f2391b7bfbda1d80da00e99c2456ec748633f3e1c89a51b",
+        "tokens.npz": "e78aeb892a542db7379f239be0bdb1aa2c893c109c04b67709cabbe9e05aa8e2"
+      }
+    },
+    "s22": {
+      "recording": "s22m37m1",
+      "source_sha256": "b00a21e573373cedef20db98185b1e22be37eb38643b5ed823d56f383428fec1",
+      "label_sha256": "a4444584695b443a6e6d6311c8f50905fcda31cea60248d31db8c6d7e0ea7a42",
+      "encoder_sha256": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7",
+      "script_sha256": "450facb9631cc5afd56d0b15c196b650c5849d01ca6262421104b9d2700ea76a",
+      "frames": 12000,
+      "tokens": 179,
+      "interior_frames": 1210,
+      "files": {
+        "input.pcm": "ff71117ed4ad95640a02fe4725754f2f0be0547cab1cc8bc31243e74064251f2",
+        "speech.192": "2684d4dd409c29ef1bf32145316b501ff8c172f3beb2ea38c38f8a8acf69b14d",
+        "tokens.npz": "46fc3cd78b0b01a0c51a0a661bf4da3697fded1af2a8b937883a4c43587e62f9"
+      }
+    },
+    "s26": {
+      "recording": "s26f32f1",
+      "source_sha256": "137c5c3308e155f9816833ae7408fef8e3d19553b4a096c9b62d4d9720e90ec1",
+      "label_sha256": "f6bb5179d57f3e480b99588f0b8f6cc8ba1e7cfc5ecb65101e5864623b6d4221",
+      "encoder_sha256": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7",
+      "script_sha256": "450facb9631cc5afd56d0b15c196b650c5849d01ca6262421104b9d2700ea76a",
+      "frames": 12000,
+      "tokens": 153,
+      "interior_frames": 1108,
+      "files": {
+        "input.pcm": "056b1f82101084a555f5a584c873cdbf0ba9d413c86f2802bf518499272858d5",
+        "speech.192": "7ec80376ba045d22ef82682422f5a7e992f5e634da6876de5e3381e6c2e30a29",
+        "tokens.npz": "a9033cd5ae799a0486ab3a791f5b700eedfb12d30a996592ded03d56476462d1"
+      }
+    },
+    "s27": {
+      "recording": "s27f32f1",
+      "source_sha256": "9da0cd799ee051ec33a5d4987c29515668186210bb5fc0d0a6a4e6658afd256f",
+      "label_sha256": "8e96acb2f27ba063cc800ae4c3b56cc24c8cb72d9a15eec1510347b7d4079057",
+      "encoder_sha256": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7",
+      "script_sha256": "450facb9631cc5afd56d0b15c196b650c5849d01ca6262421104b9d2700ea76a",
+      "frames": 12000,
+      "tokens": 181,
+      "interior_frames": 1204,
+      "files": {
+        "input.pcm": "726ce9ea0255f04abfa99a0df08e295880913a80cda3f1b1f215f557604aa485",
+        "speech.192": "eacc582613183f8771ad5069053ddefb3f450d49baa5914d7c488cdf80f1f600",
+        "tokens.npz": "425aca43adb3eecf1696b652cedba0ce0534f272fe8df7fbc046ab6b7b80960b"
+      }
+    },
+    "s31": {
+      "recording": "s31m43m1",
+      "source_sha256": "2b9004ca0dc31d3a29be4a645d0cff96bfcb29bf581bce5cf98b69d11d90d592",
+      "label_sha256": "bf416a67decfc3dabc71d0a5401b23e28ce1959aadb01e82d94eb33502627db7",
+      "encoder_sha256": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7",
+      "script_sha256": "450facb9631cc5afd56d0b15c196b650c5849d01ca6262421104b9d2700ea76a",
+      "frames": 12000,
+      "tokens": 197,
+      "interior_frames": 1243,
+      "files": {
+        "input.pcm": "e729582e111f80e7eb9c29e381ef84875e17f139396effc793c8142a22c112f0",
+        "speech.192": "6f5879070a5e0ab283058799b66610395f4770411279fc8959735a4bab17a22c",
+        "tokens.npz": "95884e535d05f3b654459b215ca92e5c1f4554c6742dcb7fb46a8a8ca1b936a8"
+      }
+    },
+    "s32": {
+      "recording": "s32m43m1",
+      "source_sha256": "5a40998c7728096e6ff5a94855fde4c8bae6e2b5fb8b99a8874a36c0cffcaba9",
+      "label_sha256": "46423e4514c05b4e0f65f21a1b8e716199f8bfa37688a0f591f7c74f41085bbd",
+      "encoder_sha256": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7",
+      "script_sha256": "450facb9631cc5afd56d0b15c196b650c5849d01ca6262421104b9d2700ea76a",
+      "frames": 12000,
+      "tokens": 179,
+      "interior_frames": 1223,
+      "files": {
+        "input.pcm": "2b89294283d2b6d734109edc5086159c7accd34cd91f1680341db2902ce15322",
+        "speech.192": "5d84e14dd7b5572235753b9192d7f8ee1ca8da9c01e59a1ce2bfed108cd58bea",
+        "tokens.npz": "0e08a0c9a76f2ddeb5d98d117c93ad67e51f3568b19842221d4f33248e901907"
+      }
+    },
+    "s36": {
+      "recording": "s36f43m1",
+      "source_sha256": "4cc4fd7d93da7f24bdb9d885d453cbf39831e0d2cde0375f89fdcc0c01b002f2",
+      "label_sha256": "e31d32267112083b268df3b62c4ee27a1e83c504ca3e04563604f25860dd58a0",
+      "encoder_sha256": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7",
+      "script_sha256": "450facb9631cc5afd56d0b15c196b650c5849d01ca6262421104b9d2700ea76a",
+      "frames": 12000,
+      "tokens": 154,
+      "interior_frames": 1175,
+      "files": {
+        "input.pcm": "501a060ef0e965b05623a748ca2905d6e882e826f07217b4b14b8a64f23a90cb",
+        "speech.192": "470904b93002d4e23f582aefb33e6687cebd7100a56472d27d3e06f9a21c527f",
+        "tokens.npz": "599fb5ca44abb06446a3e3f140becc51bec07dd4d8d5d9e5af6c0f606fcd35e0"
+      }
+    },
+    "s37": {
+      "recording": "s37f46m1",
+      "source_sha256": "28398ac80a3df5d7aa8cc1cf9c2a10362ee096910c5623730dd02b891d5b15b1",
+      "label_sha256": "8a7ea028ca7af70a67788b935bd48e93ad17d5fad07d2223fc053f1023db5c7c",
+      "encoder_sha256": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7",
+      "script_sha256": "450facb9631cc5afd56d0b15c196b650c5849d01ca6262421104b9d2700ea76a",
+      "frames": 12000,
+      "tokens": 196,
+      "interior_frames": 1155,
+      "files": {
+        "input.pcm": "516c5abaeb1e0518a9fa1549626afc30b4f77978c417baf1eba8481b4d39ba20",
+        "speech.192": "acf5af7204ab935efdaca5d73b08f5862c6d6a00654449b4afbaaaa90b1f16f9",
+        "tokens.npz": "60fa165fb3c1fe6564a72ee62b887baf5c27d0f3f1f0cef3b7778610556c5839"
+      }
+    }
+  },
+  "classes": [
+    "aa",
+    "vv",
+    "oo",
+    "uu",
+    "xx",
+    "ii"
+  ],
+  "tokens": 2612,
+  "interior_frames": 17197,
+  "frames_per_token": {
+    "3": 870,
+    "4": 481,
+    "5": 275,
+    "6": 191,
+    "7": 130,
+    "8": 86,
+    "9": 90,
+    "10": 75,
+    "11": 54,
+    "12": 49,
+    "13": 51,
+    "14": 33,
+    "15": 45,
+    "16": 32,
+    "17": 23,
+    "18": 16,
+    "19": 15,
+    "20": 14,
+    "21": 14,
+    "22": 6,
+    "23": 7,
+    "24": 10,
+    "25": 11,
+    "26": 5,
+    "27": 5,
+    "28": 2,
+    "29": 4,
+    "30": 1,
+    "31": 1,
+    "32": 2,
+    "33": 2,
+    "34": 1,
+    "36": 3,
+    "38": 2,
+    "40": 1,
+    "41": 1,
+    "42": 1,
+    "47": 1,
+    "50": 1,
+    "78": 1
+  },
+  "counts": {
+    "s01": [
+      58,
+      20,
+      10,
+      3,
+      8,
+      14
+    ],
+    "s02": [
+      31,
+      26,
+      6,
+      8,
+      12,
+      16
+    ],
+    "s06": [
+      46,
+      44,
+      13,
+      12,
+      15,
+      22
+    ],
+    "s07": [
+      94,
+      43,
+      24,
+      15,
+      18,
+      32
+    ],
+    "s11": [
+      50,
+      36,
+      13,
+      7,
+      39,
+      20
+    ],
+    "s12": [
+      29,
+      21,
+      20,
+      6,
+      18,
+      14
+    ],
+    "s16": [
+      66,
+      44,
+      28,
+      10,
+      24,
+      30
+    ],
+    "s17": [
+      38,
+      31,
+      13,
+      9,
+      28,
+      21
+    ],
+    "s21": [
+      62,
+      31,
+      29,
+      4,
+      28,
+      14
+    ],
+    "s22": [
+      62,
+      26,
+      27,
+      9,
+      31,
+      24
+    ],
+    "s26": [
+      50,
+      44,
+      21,
+      10,
+      11,
+      17
+    ],
+    "s27": [
+      53,
+      44,
+      14,
+      20,
+      23,
+      27
+    ],
+    "s31": [
+      80,
+      30,
+      24,
+      10,
+      21,
+      32
+    ],
+    "s32": [
+      56,
+      36,
+      33,
+      8,
+      15,
+      31
+    ],
+    "s36": [
+      60,
+      40,
+      11,
+      8,
+      19,
+      16
+    ],
+    "s37": [
+      80,
+      44,
+      29,
+      8,
+      10,
+      25
+    ]
+  },
+  "direct_interior_mode_index_counts": {
+    "10": 5272,
+    "11": 10322,
+    "12": 1123,
+    "13": 25,
+    "14": 26,
+    "19": 52,
+    "31": 377
+  },
+  "arms": {
+    "centre": {
+      "folds": [
+        {
+          "train": [
+            "s02",
+            "s07",
+            "s12",
+            "s17",
+            "s22",
+            "s27",
+            "s32",
+            "s37"
+          ],
+          "held": [
+            "s01",
+            "s06",
+            "s11",
+            "s16",
+            "s21",
+            "s26",
+            "s31",
+            "s36"
+          ],
+          "train_tokens": 1308,
+          "test_tokens": 1304,
+          "scores": {
+            "direct": 0.26102028735932875,
+            "mode": 0.17626146511913213,
+            "octet0": 0.22054022859064804,
+            "clean": 0.568218734297552,
+            "shuffle": 0.19670975099857216
+          },
+          "confusion": {
+            "direct": [
+              [
+                274,
+                66,
+                27,
+                11,
+                33,
+                61
+              ],
+              [
+                103,
+                52,
+                53,
+                14,
+                32,
+                35
+              ],
+              [
+                33,
+                32,
+                47,
+                17,
+                12,
+                8
+              ],
+              [
+                16,
+                12,
+                20,
+                5,
+                8,
+                3
+              ],
+              [
+                47,
+                40,
+                18,
+                5,
+                25,
+                30
+              ],
+              [
+                54,
+                24,
+                17,
+                2,
+                25,
+                43
+              ]
+            ],
+            "mode": [
+              [
+                0,
+                139,
+                14,
+                1,
+                318,
+                0
+              ],
+              [
+                0,
+                77,
+                9,
+                2,
+                201,
+                0
+              ],
+              [
+                0,
+                45,
+                5,
+                0,
+                99,
+                0
+              ],
+              [
+                0,
+                15,
+                0,
+                0,
+                49,
+                0
+              ],
+              [
+                0,
+                35,
+                4,
+                1,
+                125,
+                0
+              ],
+              [
+                0,
+                59,
+                6,
+                0,
+                100,
+                0
+              ]
+            ],
+            "octet0": [
+              [
+                8,
+                1,
+                215,
+                33,
+                122,
+                93
+              ],
+              [
+                1,
+                1,
+                166,
+                47,
+                49,
+                25
+              ],
+              [
+                2,
+                0,
+                87,
+                42,
+                16,
+                2
+              ],
+              [
+                1,
+                0,
+                39,
+                8,
+                13,
+                3
+              ],
+              [
+                0,
+                3,
+                84,
+                8,
+                46,
+                24
+              ],
+              [
+                0,
+                3,
+                55,
+                4,
+                51,
+                52
+              ]
+            ],
+            "clean": [
+              [
+                388,
+                57,
+                0,
+                4,
+                19,
+                4
+              ],
+              [
+                97,
+                134,
+                25,
+                20,
+                11,
+                2
+              ],
+              [
+                11,
+                36,
+                68,
+                23,
+                8,
+                3
+              ],
+              [
+                3,
+                15,
+                20,
+                14,
+                6,
+                6
+              ],
+              [
+                41,
+                5,
+                6,
+                5,
+                85,
+                23
+              ],
+              [
+                0,
+                3,
+                0,
+                0,
+                8,
+                154
+              ]
+            ]
+          },
+          "shuffle_confusion": [
+            [
+              200.0,
+              74.71875,
+              58.53125,
+              18.96875,
+              48.5,
+              71.28125
+            ],
+            [
+              117.84375,
+              51.96875,
+              46.375,
+              12.6875,
+              29.5625,
+              30.5625
+            ],
+            [
+              59.46875,
+              28.96875,
+              29.9375,
+              7.3125,
+              12.65625,
+              10.65625
+            ],
+            [
+              24.375,
+              12.90625,
+              9.625,
+              2.65625,
+              7.1875,
+              7.25
+            ],
+            [
+              64.78125,
+              30.65625,
+              18.8125,
+              6.09375,
+              19.78125,
+              24.875
+            ],
+            [
+              60.53125,
+              26.78125,
+              18.71875,
+              6.28125,
+              17.3125,
+              35.375
+            ]
+          ]
+        },
+        {
+          "train": [
+            "s01",
+            "s06",
+            "s11",
+            "s16",
+            "s21",
+            "s26",
+            "s31",
+            "s36"
+          ],
+          "held": [
+            "s02",
+            "s07",
+            "s12",
+            "s17",
+            "s22",
+            "s27",
+            "s32",
+            "s37"
+          ],
+          "train_tokens": 1304,
+          "test_tokens": 1308,
+          "scores": {
+            "direct": 0.27816999820869864,
+            "mode": 0.1796448953709575,
+            "octet0": 0.2501947672533775,
+            "clean": 0.5635887780255134,
+            "shuffle": 0.188007623509695
+          },
+          "confusion": {
+            "direct": [
+              [
+                297,
+                69,
+                15,
+                1,
+                33,
+                28
+              ],
+              [
+                100,
+                73,
+                25,
+                7,
+                34,
+                32
+              ],
+              [
+                29,
+                50,
+                44,
+                6,
+                22,
+                15
+              ],
+              [
+                17,
+                26,
+                21,
+                3,
+                6,
+                10
+              ],
+              [
+                54,
+                25,
+                15,
+                8,
+                28,
+                25
+              ],
+              [
+                65,
+                35,
+                10,
+                2,
+                31,
+                47
+              ]
+            ],
+            "mode": [
+              [
+                0,
+                1,
+                13,
+                293,
+                0,
+                136
+              ],
+              [
+                0,
+                0,
+                10,
+                172,
+                1,
+                88
+              ],
+              [
+                0,
+                0,
+                8,
+                109,
+                0,
+                49
+              ],
+              [
+                0,
+                1,
+                0,
+                61,
+                0,
+                21
+              ],
+              [
+                0,
+                0,
+                1,
+                121,
+                0,
+                33
+              ],
+              [
+                0,
+                0,
+                8,
+                126,
+                0,
+                56
+              ]
+            ],
+            "octet0": [
+              [
+                0,
+                25,
+                53,
+                177,
+                106,
+                82
+              ],
+              [
+                0,
+                33,
+                48,
+                126,
+                41,
+                23
+              ],
+              [
+                0,
+                15,
+                38,
+                87,
+                20,
+                6
+              ],
+              [
+                0,
+                7,
+                15,
+                46,
+                13,
+                2
+              ],
+              [
+                0,
+                20,
+                3,
+                69,
+                50,
+                13
+              ],
+              [
+                0,
+                6,
+                11,
+                66,
+                55,
+                52
+              ]
+            ],
+            "clean": [
+              [
+                348,
+                28,
+                9,
+                3,
+                49,
+                6
+              ],
+              [
+                78,
+                86,
+                47,
+                28,
+                24,
+                8
+              ],
+              [
+                6,
+                17,
+                91,
+                41,
+                9,
+                2
+              ],
+              [
+                4,
+                8,
+                33,
+                19,
+                8,
+                11
+              ],
+              [
+                22,
+                3,
+                7,
+                14,
+                81,
+                28
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                4,
+                186
+              ]
+            ]
+          },
+          "shuffle_confusion": [
+            [
+              204.25,
+              85.1875,
+              39.90625,
+              7.40625,
+              52.5,
+              53.75
+            ],
+            [
+              113.03125,
+              61.46875,
+              29.59375,
+              6.8125,
+              27.6875,
+              32.40625
+            ],
+            [
+              63.03125,
+              44.0625,
+              22.8125,
+              3.84375,
+              18.09375,
+              14.15625
+            ],
+            [
+              33.375,
+              22.03125,
+              9.3125,
+              1.65625,
+              8.21875,
+              8.40625
+            ],
+            [
+              63.96875,
+              30.75,
+              15.34375,
+              3.15625,
+              21.21875,
+              20.5625
+            ],
+            [
+              84.34375,
+              34.5,
+              13.03125,
+              4.125,
+              26.28125,
+              27.71875
+            ]
+          ]
+        }
+      ],
+      "speakers": {
+        "s01": {
+          "scores": {
+            "direct": 0.3084770114942529,
+            "mode": 0.15833333333333333,
+            "octet0": 0.1869047619047619,
+            "clean": 0.4596264367816092,
+            "shuffle": 0.20475933908045976,
+            "advantage": 0.10371767241379312
+          },
+          "tokens": 113,
+          "moved_fraction": 0.9823008849557522
+        },
+        "s06": {
+          "scores": {
+            "direct": 0.21065420087159217,
+            "mode": 0.18636363636363637,
+            "octet0": 0.18944292422553297,
+            "clean": 0.6079617242660721,
+            "shuffle": 0.19581427781156044,
+            "advantage": 0.014839923060031734
+          },
+          "tokens": 152,
+          "moved_fraction": 0.9736842105263158
+        },
+        "s11": {
+          "scores": {
+            "direct": 0.28464997964997957,
+            "mode": 0.1588319088319088,
+            "octet0": 0.24352462352462353,
+            "clean": 0.5567846967846967,
+            "shuffle": 0.1888189356939357,
+            "advantage": 0.04112535612535603
+          },
+          "tokens": 165,
+          "moved_fraction": 0.9878787878787879
+        },
+        "s16": {
+          "scores": {
+            "direct": 0.23674242424242423,
+            "mode": 0.18244949494949494,
+            "octet0": 0.2841269841269841,
+            "clean": 0.6331349206349206,
+            "shuffle": 0.17514711850649348,
+            "advantage": -0.04738455988455989
+          },
+          "tokens": 202,
+          "moved_fraction": 0.9752475247524752
+        },
+        "s21": {
+          "scores": {
+            "direct": 0.31642963080671643,
+            "mode": 0.1620583717357911,
+            "octet0": 0.23994252873563218,
+            "clean": 0.5107857937390752,
+            "shuffle": 0.19233403351607606,
+            "advantage": 0.07648710207108425
+          },
+          "tokens": 168,
+          "moved_fraction": 0.9940476190476191
+        },
+        "s26": {
+          "scores": {
+            "direct": 0.2363224683812919,
+            "mode": 0.1821789321789322,
+            "octet0": 0.23536287242169596,
+            "clean": 0.6246320346320346,
+            "shuffle": 0.1998991357906799,
+            "advantage": 0.000959595959595938
+          },
+          "tokens": 153,
+          "moved_fraction": 0.9738562091503268
+        },
+        "s31": {
+          "scores": {
+            "direct": 0.264484126984127,
+            "mode": 0.24087301587301588,
+            "octet0": 0.1640376984126984,
+            "clean": 0.5666666666666668,
+            "shuffle": 0.21093439980158726,
+            "advantage": 0.02361111111111111
+          },
+          "tokens": 197,
+          "moved_fraction": 0.9949238578680203
+        },
+        "s36": {
+          "scores": {
+            "direct": 0.20687134502923976,
+            "mode": 0.18971291866028706,
+            "octet0": 0.2461224082934609,
+            "clean": 0.5088184476342371,
+            "shuffle": 0.17192774787347154,
+            "advantage": -0.03925106326422115
+          },
+          "tokens": 154,
+          "moved_fraction": 0.9935064935064936
+        },
+        "s02": {
+          "scores": {
+            "direct": 0.27546009098428453,
+            "mode": 0.17708333333333334,
+            "octet0": 0.2264957264957265,
+            "clean": 0.5957488971601875,
+            "shuffle": 0.1798894360008271,
+            "advantage": 0.04896436448855804
+          },
+          "tokens": 99,
+          "moved_fraction": 0.9696969696969697
+        },
+        "s07": {
+          "scores": {
+            "direct": 0.2265752423626001,
+            "mode": 0.16597222222222222,
+            "octet0": 0.18066860465116277,
+            "clean": 0.5206442309454432,
+            "shuffle": 0.1641139329717366,
+            "advantage": 0.045906637711437326
+          },
+          "tokens": 226,
+          "moved_fraction": 0.9867256637168141
+        },
+        "s12": {
+          "scores": {
+            "direct": 0.29256066411238824,
+            "mode": 0.14365079365079367,
+            "octet0": 0.2699735449735449,
+            "clean": 0.5545931399379675,
+            "shuffle": 0.20155294996351028,
+            "advantage": 0.022587119138843315
+          },
+          "tokens": 108,
+          "moved_fraction": 0.9814814814814815
+        },
+        "s17": {
+          "scores": {
+            "direct": 0.27228819567529244,
+            "mode": 0.16666666666666666,
+            "octet0": 0.20263532763532763,
+            "clean": 0.5704165984301808,
+            "shuffle": 0.16129198260591512,
+            "advantage": 0.06965286803996482
+          },
+          "tokens": 140,
+          "moved_fraction": 0.9714285714285714
+        },
+        "s22": {
+          "scores": {
+            "direct": 0.28766887234629174,
+            "mode": 0.15432098765432098,
+            "octet0": 0.24822320252427776,
+            "clean": 0.6014765799712036,
+            "shuffle": 0.20088216415081336,
+            "advantage": 0.03944566982201397
+          },
+          "tokens": 179,
+          "moved_fraction": 0.9888268156424581
+        },
+        "s27": {
+          "scores": {
+            "direct": 0.3126803899773547,
+            "mode": 0.18227513227513228,
+            "octet0": 0.29552495277132956,
+            "clean": 0.5425955026652319,
+            "shuffle": 0.20191221859597577,
+            "advantage": 0.017155437206025137
+          },
+          "tokens": 181,
+          "moved_fraction": 0.9834254143646409
+        },
+        "s32": {
+          "scores": {
+            "direct": 0.29434203789042496,
+            "mode": 0.20566552623004233,
+            "octet0": 0.25971679157163025,
+            "clean": 0.5365981240981241,
+            "shuffle": 0.18985996315885426,
+            "advantage": 0.03462524631879471
+          },
+          "tokens": 179,
+          "moved_fraction": 0.9832402234636871
+        },
+        "s37": {
+          "scores": {
+            "direct": 0.2433254963427377,
+            "mode": 0.19732758620689653,
+            "octet0": 0.2843652037617555,
+            "clean": 0.5302638453500522,
+            "shuffle": 0.1726271878265413,
+            "advantage": -0.0410397074190178
+          },
+          "tokens": 196,
+          "moved_fraction": 0.9897959183673469
+        }
+      },
+      "medians": {
+        "direct": 0.2738741433297885,
+        "mode": 0.17963113275613277,
+        "octet0": 0.24173357613012786,
+        "clean": 0.555688918361332,
+        "shuffle": 0.19109699833746516,
+        "advantage": 0.02911817871495291
+      },
+      "positive": 13,
+      "scored_speakers": 16,
+      "passed": false
+    },
+    "interior": {
+      "folds": [
+        {
+          "train": [
+            "s02",
+            "s07",
+            "s12",
+            "s17",
+            "s22",
+            "s27",
+            "s32",
+            "s37"
+          ],
+          "held": [
+            "s01",
+            "s06",
+            "s11",
+            "s16",
+            "s21",
+            "s26",
+            "s31",
+            "s36"
+          ],
+          "train_tokens": 1308,
+          "test_tokens": 1304,
+          "scores": {
+            "direct": 0.3499658573418984,
+            "mode": 0.22035101791253786,
+            "octet0": 0.3048485985959682,
+            "clean": 0.57746459799769,
+            "shuffle": 0.22955352102809087
+          },
+          "confusion": {
+            "direct": [
+              [
+                278,
+                64,
+                23,
+                12,
+                37,
+                58
+              ],
+              [
+                84,
+                75,
+                53,
+                22,
+                26,
+                29
+              ],
+              [
+                14,
+                25,
+                73,
+                11,
+                17,
+                9
+              ],
+              [
+                12,
+                15,
+                16,
+                8,
+                10,
+                3
+              ],
+              [
+                29,
+                18,
+                23,
+                15,
+                41,
+                39
+              ],
+              [
+                44,
+                15,
+                15,
+                5,
+                22,
+                64
+              ]
+            ],
+            "mode": [
+              [
+                8,
+                43,
+                109,
+                1,
+                187,
+                124
+              ],
+              [
+                5,
+                33,
+                78,
+                4,
+                112,
+                57
+              ],
+              [
+                1,
+                19,
+                42,
+                0,
+                46,
+                41
+              ],
+              [
+                0,
+                7,
+                17,
+                0,
+                30,
+                10
+              ],
+              [
+                3,
+                14,
+                27,
+                1,
+                91,
+                29
+              ],
+              [
+                6,
+                14,
+                22,
+                1,
+                63,
+                59
+              ]
+            ],
+            "octet0": [
+              [
+                94,
+                15,
+                79,
+                48,
+                140,
+                96
+              ],
+              [
+                22,
+                24,
+                106,
+                47,
+                53,
+                37
+              ],
+              [
+                9,
+                6,
+                69,
+                32,
+                19,
+                14
+              ],
+              [
+                6,
+                3,
+                16,
+                17,
+                19,
+                3
+              ],
+              [
+                33,
+                9,
+                18,
+                24,
+                58,
+                23
+              ],
+              [
+                16,
+                5,
+                2,
+                11,
+                54,
+                77
+              ]
+            ],
+            "clean": [
+              [
+                375,
+                68,
+                3,
+                7,
+                16,
+                3
+              ],
+              [
+                100,
+                132,
+                18,
+                21,
+                15,
+                3
+              ],
+              [
+                10,
+                36,
+                70,
+                23,
+                9,
+                1
+              ],
+              [
+                4,
+                13,
+                15,
+                22,
+                6,
+                4
+              ],
+              [
+                38,
+                8,
+                7,
+                7,
+                84,
+                21
+              ],
+              [
+                1,
+                1,
+                0,
+                0,
+                16,
+                147
+              ]
+            ]
+          },
+          "shuffle_confusion": [
+            [
+              140.0625,
+              71.4375,
+              67.125,
+              31.21875,
+              74.75,
+              87.40625
+            ],
+            [
+              76.4375,
+              72.6875,
+              56.65625,
+              20.875,
+              31.6875,
+              30.65625
+            ],
+            [
+              33.46875,
+              38.34375,
+              39.8125,
+              11.4375,
+              14.03125,
+              11.90625
+            ],
+            [
+              16.75,
+              14.96875,
+              11.125,
+              5.0625,
+              10.0,
+              6.09375
+            ],
+            [
+              46.65625,
+              26.40625,
+              19.09375,
+              9.9375,
+              30.78125,
+              32.125
+            ],
+            [
+              46.1875,
+              19.3125,
+              13.4375,
+              10.09375,
+              27.09375,
+              48.875
+            ]
+          ]
+        },
+        {
+          "train": [
+            "s01",
+            "s06",
+            "s11",
+            "s16",
+            "s21",
+            "s26",
+            "s31",
+            "s36"
+          ],
+          "held": [
+            "s02",
+            "s07",
+            "s12",
+            "s17",
+            "s22",
+            "s27",
+            "s32",
+            "s37"
+          ],
+          "train_tokens": 1304,
+          "test_tokens": 1308,
+          "scores": {
+            "direct": 0.3460519291049515,
+            "mode": 0.2115487831704467,
+            "octet0": 0.34264950937060235,
+            "clean": 0.5622506635306422,
+            "shuffle": 0.22295188462100335
+          },
+          "confusion": {
+            "direct": [
+              [
+                315,
+                48,
+                11,
+                6,
+                27,
+                36
+              ],
+              [
+                81,
+                76,
+                36,
+                15,
+                30,
+                33
+              ],
+              [
+                10,
+                39,
+                70,
+                11,
+                23,
+                13
+              ],
+              [
+                13,
+                20,
+                20,
+                6,
+                15,
+                9
+              ],
+              [
+                45,
+                16,
+                21,
+                9,
+                41,
+                23
+              ],
+              [
+                47,
+                23,
+                9,
+                9,
+                40,
+                62
+              ]
+            ],
+            "mode": [
+              [
+                0,
+                41,
+                69,
+                192,
+                4,
+                137
+              ],
+              [
+                0,
+                17,
+                69,
+                95,
+                12,
+                78
+              ],
+              [
+                0,
+                19,
+                56,
+                52,
+                3,
+                36
+              ],
+              [
+                0,
+                9,
+                17,
+                37,
+                0,
+                20
+              ],
+              [
+                0,
+                7,
+                17,
+                88,
+                2,
+                41
+              ],
+              [
+                0,
+                6,
+                21,
+                84,
+                1,
+                78
+              ]
+            ],
+            "octet0": [
+              [
+                81,
+                12,
+                79,
+                57,
+                106,
+                108
+              ],
+              [
+                20,
+                13,
+                127,
+                52,
+                21,
+                38
+              ],
+              [
+                4,
+                7,
+                97,
+                31,
+                15,
+                12
+              ],
+              [
+                2,
+                4,
+                31,
+                28,
+                9,
+                9
+              ],
+              [
+                11,
+                1,
+                26,
+                25,
+                56,
+                36
+              ],
+              [
+                17,
+                1,
+                17,
+                15,
+                37,
+                103
+              ]
+            ],
+            "clean": [
+              [
+                337,
+                33,
+                9,
+                6,
+                54,
+                4
+              ],
+              [
+                84,
+                86,
+                36,
+                34,
+                23,
+                8
+              ],
+              [
+                8,
+                15,
+                89,
+                43,
+                9,
+                2
+              ],
+              [
+                7,
+                6,
+                31,
+                21,
+                5,
+                13
+              ],
+              [
+                23,
+                1,
+                6,
+                12,
+                85,
+                28
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                8,
+                182
+              ]
+            ]
+          },
+          "shuffle_confusion": [
+            [
+              181.28125,
+              69.9375,
+              43.5625,
+              20.09375,
+              63.125,
+              65.0
+            ],
+            [
+              90.75,
+              70.28125,
+              40.21875,
+              13.625,
+              30.96875,
+              25.15625
+            ],
+            [
+              48.65625,
+              50.3125,
+              30.90625,
+              8.46875,
+              15.5625,
+              12.09375
+            ],
+            [
+              26.1875,
+              22.03125,
+              12.96875,
+              4.0625,
+              9.78125,
+              7.96875
+            ],
+            [
+              56.375,
+              24.125,
+              15.59375,
+              8.6875,
+              28.21875,
+              22.0
+            ],
+            [
+              71.28125,
+              19.0625,
+              14.65625,
+              8.875,
+              28.25,
+              47.875
+            ]
+          ]
+        }
+      ],
+      "speakers": {
+        "s01": {
+          "scores": {
+            "direct": 0.37009441707717566,
+            "mode": 0.2313423645320197,
+            "octet0": 0.3787219485495348,
+            "clean": 0.4461412151067323,
+            "shuffle": 0.2357747930350301,
+            "advantage": -0.008627531472359118
+          },
+          "tokens": 113,
+          "moved_fraction": 0.9961734693877551
+        },
+        "s06": {
+          "scores": {
+            "direct": 0.2782253977906152,
+            "mode": 0.21163558663558665,
+            "octet0": 0.3324136008918617,
+            "clean": 0.5994637005506571,
+            "shuffle": 0.2146840742289112,
+            "advantage": -0.0541882031012465
+          },
+          "tokens": 152,
+          "moved_fraction": 0.995069033530572
+        },
+        "s11": {
+          "scores": {
+            "direct": 0.32440170940170937,
+            "mode": 0.19636752136752136,
+            "octet0": 0.314997964997965,
+            "clean": 0.5794118844118844,
+            "shuffle": 0.2161115562678063,
+            "advantage": 0.009403744403744363
+          },
+          "tokens": 165,
+          "moved_fraction": 0.9989949748743718
+        },
+        "s16": {
+          "scores": {
+            "direct": 0.335515873015873,
+            "mode": 0.1706349206349206,
+            "octet0": 0.3016233766233766,
+            "clean": 0.6458333333333334,
+            "shuffle": 0.20006651334776335,
+            "advantage": 0.03389249639249636
+          },
+          "tokens": 202,
+          "moved_fraction": 0.9956369982547993
+        },
+        "s21": {
+          "scores": {
+            "direct": 0.2662879389798188,
+            "mode": 0.23244742835955293,
+            "octet0": 0.292441336935219,
+            "clean": 0.534350336352561,
+            "shuffle": 0.23257033277715985,
+            "advantage": -0.026153397955400226
+          },
+          "tokens": 168,
+          "moved_fraction": 0.9930555555555556
+        },
+        "s26": {
+          "scores": {
+            "direct": 0.3652881758764112,
+            "mode": 0.2658942364824718,
+            "octet0": 0.29615652321534675,
+            "clean": 0.5939321789321789,
+            "shuffle": 0.22926030260589084,
+            "advantage": 0.06913165266106447
+          },
+          "tokens": 153,
+          "moved_fraction": 0.9990974729241877
+        },
+        "s31": {
+          "scores": {
+            "direct": 0.40649801587301587,
+            "mode": 0.2828373015873016,
+            "octet0": 0.3537698412698413,
+            "clean": 0.5802083333333333,
+            "shuffle": 0.25936259920634924,
+            "advantage": 0.05272817460317458
+          },
+          "tokens": 197,
+          "moved_fraction": 0.995172968624296
+        },
+        "s36": {
+          "scores": {
+            "direct": 0.4106492557150452,
+            "mode": 0.22508306751727805,
+            "octet0": 0.25766547049441785,
+            "clean": 0.4946172248803828,
+            "shuffle": 0.2045296717171717,
+            "advantage": 0.15298378522062733
+          },
+          "tokens": 154,
+          "moved_fraction": 0.9940425531914894
+        },
+        "s02": {
+          "scores": {
+            "direct": 0.312293217535153,
+            "mode": 0.13141025641025642,
+            "octet0": 0.2680331541218638,
+            "clean": 0.5744158395368072,
+            "shuffle": 0.2002639707402812,
+            "advantage": 0.0442600634132892
+          },
+          "tokens": 99,
+          "moved_fraction": 0.9976387249114522
+        },
+        "s07": {
+          "scores": {
+            "direct": 0.24139710126999836,
+            "mode": 0.1534722222222222,
+            "octet0": 0.2893740149724192,
+            "clean": 0.5257955815786098,
+            "shuffle": 0.1870416740400563,
+            "advantage": -0.047976913702420854
+          },
+          "tokens": 226,
+          "moved_fraction": 0.9959316517493898
+        },
+        "s12": {
+          "scores": {
+            "direct": 0.3177339901477832,
+            "mode": 0.2507936507936508,
+            "octet0": 0.34816639299397917,
+            "clean": 0.5264185367633644,
+            "shuffle": 0.2589033422276957,
+            "advantage": -0.03043240284619597
+          },
+          "tokens": 108,
+          "moved_fraction": 0.9826338639652678
+        },
+        "s17": {
+          "scores": {
+            "direct": 0.448212048594052,
+            "mode": 0.17528424383263094,
+            "octet0": 0.3401515402788748,
+            "clean": 0.5298912949592066,
+            "shuffle": 0.20311409241932374,
+            "advantage": 0.10806050831517722
+          },
+          "tokens": 140,
+          "moved_fraction": 0.9911851126346719
+        },
+        "s22": {
+          "scores": {
+            "direct": 0.3466439971816316,
+            "mode": 0.24688868976503384,
+            "octet0": 0.386700441135925,
+            "clean": 0.6416766228594185,
+            "shuffle": 0.238946292562724,
+            "advantage": -0.04005644395429342
+          },
+          "tokens": 179,
+          "moved_fraction": 0.9933884297520661
+        },
+        "s27": {
+          "scores": {
+            "direct": 0.3712045024117761,
+            "mode": 0.19191518358185025,
+            "octet0": 0.30128741942387005,
+            "clean": 0.5484288271203775,
+            "shuffle": 0.2135282934853963,
+            "advantage": 0.06991708298790605
+          },
+          "tokens": 181,
+          "moved_fraction": 0.9950166112956811
+        },
+        "s32": {
+          "scores": {
+            "direct": 0.38281315458734816,
+            "mode": 0.2101458129683936,
+            "octet0": 0.33884466787692596,
+            "clean": 0.5234175472078698,
+            "shuffle": 0.24329683160328322,
+            "advantage": 0.043968486710422194
+          },
+          "tokens": 179,
+          "moved_fraction": 0.9950940310711366
+        },
+        "s37": {
+          "scores": {
+            "direct": 0.312519592476489,
+            "mode": 0.19981974921630094,
+            "octet0": 0.3885997910135841,
+            "clean": 0.5132183908045977,
+            "shuffle": 0.20225093064263322,
+            "advantage": -0.07608019853709508
+          },
+          "tokens": 196,
+          "moved_fraction": 0.9982683982683983
+        }
+      },
+      "medians": {
+        "direct": 0.3410799350987523,
+        "mode": 0.21089069980199013,
+        "octet0": 0.32370578294491337,
+        "clean": 0.5413895817364693,
+        "shuffle": 0.21539781524835874,
+        "advantage": 0.021648120398120363
+      },
+      "positive": 9,
+      "scored_speakers": 16,
+      "passed": false
+    }
+  },
+  "median_interior_minus_centre": 0.06459430125097292,
+  "positive_interior_minus_centre": 15
+}

@@ -1,0 +1,130 @@
+{
+  "protocol": "4c77e1e4cf9334e486aff08bcd6548f0318b3356d38d5fc3e9fc6e3473b8e732",
+  "model": "cbea89b2338648b6b9a612b105ee176c2eee1ed38cf5d016b4955cfaf4979411",
+  "driver": "045197ed86f11ae9f73fb253a889e055b776f318d65da75b8fc87ebb1614d2d8",
+  "independent_protocol": "a3f13f568a5ef2b322d1cb047f715f6b492c89abe0c8ee75bf0b0275c5da588e",
+  "source": {
+    "station_wav": "18460851b3d52e2427a8464a406cac2fdcd18a9fe5a1234af87b139b2f940332",
+    "station_pcm": "1c00e8a38c0bf16bcd17dc6778e263c13ac4c42fb5dba6e07728c06a83c049af",
+    "direct": {
+      "path": "work/dec02-spectrum/programme-listening/expanded/cf32/radio/transport/direct-slots.npz",
+      "sha256": "a137bf937225c6ccb82d09fa8f7afd2426a6f0cb779ac54a14726b861e30e22e"
+    },
+    "first": 2634849060,
+    "design_columns": 83,
+    "eligible_hops": 29681,
+    "am_iq": "1ac44532df79af572e19fc87a6fb1a1b5b6410bedd13832d519ab7665d9c4ada",
+    "am_weighted_witness": "2ddf965b43aaa1eaa454e5e50a7c1bc1e44e455cfc589978f2c8492d2ef7907d"
+  },
+  "folds": [
+    {
+      "held": [
+        [
+          6,
+          12
+        ],
+        [
+          38,
+          51
+        ]
+      ],
+      "train_rows": [
+        293,
+        1893,
+        1893,
+        1893
+      ]
+    },
+    {
+      "held": [
+        [
+          54,
+          57
+        ],
+        [
+          57,
+          76
+        ]
+      ],
+      "train_rows": [
+        593,
+        1293,
+        1846,
+        1893
+      ]
+    },
+    {
+      "held": [
+        [
+          76,
+          95
+        ],
+        [
+          95,
+          114
+        ]
+      ],
+      "train_rows": [
+        593,
+        1293,
+        293,
+        1846
+      ]
+    }
+  ],
+  "signed": {
+    "baseline": {
+      "6-12": "63328b683877481ff1922414a6d4535c2ba50923fe3f7ce3263f646ba937f846",
+      "38-51": "72f5164a57244a5772c33ba6b50309a6db47014caaacb8a0fa6ee3041d875fe6",
+      "54-57": "968c7c4fa5817021bca0efc051bf721e05b22e248759ad32597d910d91f8495a",
+      "57-76": "06e991f2d85df8cb07fe85b7db2bcc33db29cfc626d9898fc388ce49269a3b9b",
+      "76-95": "37f158e3eb18d22e1e767095aacbb96e11f09cb2105a30c7b902df384c5490af",
+      "95-114": "55581e09629c3daf5187edece146fed1b1b9851b6c134349eda64b8a9bfd5496"
+    },
+    "received": {
+      "6-12": "0e5f41b0dd880bf5955776381f5a2f6c9cb85a3bab72d11aa20e4af96c76171a",
+      "38-51": "08fc760ead011baad0eca915d00cd2b4bd30d38098e6fd0483f5305e45243b8b",
+      "54-57": "e27fb985d74d88af6cb8a1aa36af97a685601d8bea0ba0a29d4fc7810aa10689",
+      "57-76": "ed218f43023d2c6eb82667a53509d69d924817372102038920b4b1d4997d0113",
+      "76-95": "574b6b31e7ea6193c7c0049242ca043dfcf0ace64a575e5bbf910e03e74c6a0e",
+      "95-114": "bf79489868105184a8cb1d14e73c88505cf42c3bac0e1980571b0aded10832ca"
+    },
+    "shuffled": {
+      "6-12": "266959edeabe35c5dd6eff22c8f8ad2baf59a1a533da059741f0b1fec2ec3078",
+      "38-51": "1afc5c309f1748b23959125453a235db4942aa2b4cfdd0786394e5f9db1107e7",
+      "54-57": "7e53816b53294ac57d070bb69784e3b2408670d0986033e9ccf7b195c93010de",
+      "57-76": "0dcef92698f113bc442086f4e25d98b3c21c4fdc4ddcb9fc3e936df0b0d18e91",
+      "76-95": "403d67f5bf6d44188ec28b3afc1d89b17a4472d64b1f712c1e8df1437b76f38b",
+      "95-114": "a26152afb634b9a88f69b31ae4c8756977c894c5762da595e1784e2d7b49d00b"
+    },
+    "static": {
+      "6-12": "f311db45059a2cb750f0b7e0f34532d76dd06fb34e5d7279aecd3b8cec33eb9d",
+      "38-51": "879a4347d1fc1f64b1e977e5bc91251fae2ce19c7b4dd6af2cd267cf88218c7d",
+      "54-57": "9723c811a7a50bdc64d3b1e01773a99d45ae5e9a2e9bfd7aab9868ed826186c7",
+      "57-76": "e1d3ab69d860d1c62f881933597091df82f6b495f28f990054d09651882a050e",
+      "76-95": "474bc6327688448b9b2e41a511394f78e8fe4523c275053724dbb5e9886b85d5",
+      "95-114": "39f201f9ab2cd530d8fa015501c93ab563b1c3aafb5bde89cf630bf70de6eda7"
+    }
+  },
+  "health": {
+    "received": {
+      "gain": 1.0,
+      "peak": 12456,
+      "filled_silent_words": 0,
+      "rails": 0
+    },
+    "shuffled": {
+      "gain": 1.0,
+      "peak": 20711,
+      "filled_silent_words": 0,
+      "rails": 0
+    },
+    "static": {
+      "gain": 1.0,
+      "peak": 17483,
+      "filled_silent_words": 0,
+      "rails": 0
+    }
+  },
+  "weights": "02e1fa70552cf8f62bb05cf422b9e1251701876110621d8142f90d405521191c"
+}

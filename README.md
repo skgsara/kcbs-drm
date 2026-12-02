@@ -1,10 +1,108 @@
 # KCBS-2 DRM decoder
 
 Tools for decoding the **KCBS-2** Digital Radio Mondiale shortwave broadcast
-from KiwiSDR IQ WAV and signed 8-bit IQ recordings. The receiver extracts
+from stereo WAV/FLAC, signed 8-bit IQ and interleaved float32 IQ recordings. The receiver extracts
 DRM service information, checks received data packets, recovers Korean
 scrolling text and decodes supported audio frames using the 3GPP EVS reference
 decoder. Recovery varies with radio reception and the available text evidence.
+
+[December 2 session handoff, verified IQ audio and next experiments](docs/handoff-2026-12-02.md)
+
+## Receive a recording from IQ
+
+From the repository root in Linux or WSL, install the Python requirements and build the [finite-input Dream receiver](build/README.md). Run the receiver on a centered stereo I/Q recording, using a new output directory each time. It reads the full recording in one continuous pass per reception profile. The report records the number of source sample pairs consumed.
+
+```sh
+python scripts/receive_drm_iq.py recording.wav work/my-reception
+```
+
+To hear a real broadcast, use Python 3.11 or later and run this command on the bundled three-minute Edogawa recording. It takes one IQ file and uses the models included in this repository. Open `work/listen/speech-001.wav` or `work/listen/music-001.wav`. Both follow the same broadcast clock. Edogawa supplied 131.14 seconds of estimates, with 45.66 seconds of silence inside the listening files. [Setup and output format](examples/receiver-control/programme-listening/README.md) · [Full Edogawa command and sample verification](examples/receiver-control/fade-recovery/narrow-lines/listener/peer/bundled/station/README.md)
+
+```sh
+python scripts/listen_kcbs_iq.py examples/nov27/validation/swb-gsc/7l4iou-6140-20261128T0002Z-iq48.flac work/listen --recover-narrow-lines --bundled-pitch --station-speech --stable-music
+```
+
+For IQ with persistent narrow carriers, add `--recover-narrow-lines` to the listening command. It includes fade recovery and tests a filtered copy of the same complex samples. On the original 3205 kHz attachment it produced 167.52 seconds of supported playback. On a separate November 27 broadcast it restored 91 more words, including 0.8 seconds inside one previously incomplete group. [Command, signed excerpt and independent replay](examples/receiver-control/fade-recovery/narrow-lines/listener/README.md)
+
+To search for additional programme audio from one recording, use `--recover-sample-clock`. This includes narrow-line recovery, measures carrier spacing and symbol timing in the IQ, and tries both signs of a qualified rate change. Each added receiver pass must preserve the previously accepted packet and data-unit bytes. On the original 6140 kHz input, the measured sign restored 245 additional 20 ms observations, bringing coverage to **195.14 seconds**. On the 22:48 member recording it restored **0.80 seconds**. The opposite sign contributed additional packets on a separate March recording. [Listen at a restored gap on the original 6140](examples/receiver-control/fade-recovery/sample-clock/delivery/original-6140/6140-restored-music-12s.flac) · [Original-input measurements](examples/receiver-control/fade-recovery/sample-clock/guard-harmonics/README.md) · [Member and March measurements](examples/receiver-control/fade-recovery/sample-clock/README.md)
+
+```sh
+python scripts/listen_kcbs_iq.py recording.wav work/listen-clock --recover-sample-clock --bundled-pitch --station-speech --stable-music
+```
+
+The bundled command scored **0.307 and 0.269 eSTOI** on two independently timed 19-second speech passages. The station model learned fifteen spectral corrections from 168 seconds of speech archived on a different day. The installed acoustic graph improves these scores to **0.312 and 0.271** when used with `--station-speech`. The target for intelligible speech is 0.60. The stable music option aligns synthesized bass to the sound reconstructed from the same IQ. Over 129.56 seconds received by two radios, their music waveform correlation rose from 0.534 to 0.971. [Hear the bundled speech](examples/dec01/direct-acoustics/voiced-pitch/broadcast-prosody/bundled-harmonics/station-transfer/nov28-57-76.flac) · [Speech training and evaluation](examples/dec01/direct-acoustics/voiced-pitch/broadcast-prosody/envelope-diagnostic/station-adaptation/README.md) · [Music comparison at matched broadcast times](examples/dec01/direct-acoustics/music-donor-spectrum/artist-diversity/half-hop/bass-phase-origin/full-peer/README.md)
+
+Both original user-supplied IQ files ran through the bundled pitch and stable music profiles. All four full WAVs matched independent renders from the previously verified packet receptions. Both station speech profiles also ran on the original 6140 kHz attachment, dated November 26. Each reproduced all 10,035,200 samples from an independent render of its earlier native reception. Its fixed 8.86-second excerpt preserves the native sample times and gain. [Original 3205 kHz music, 12 seconds](examples/receiver-control/programme-listening/original-auditions/bundled-stable/3205-music.flac) · [Original 6140 kHz station-profile speech, 8.86 seconds](examples/receiver-control/programme-listening/original-auditions/station-6140/6140-station-speech.flac) · [Same excerpt with the bundled station profile](examples/receiver-control/programme-listening/original-auditions/station-6140/bundled/6140-station-speech.flac) · [Original-input comparisons and full WAV hashes](examples/receiver-control/programme-listening/original-auditions/bundled-stable/README.md)
+
+For a timed programme check on the original 3205 kHz IQ, listen from 169.16 seconds in its bundled-pitch speech WAV. The next 18 seconds align to a separately archived KCBS playout. Two eight-second intervals scored **0.334 and 0.340 eSTOI** on that clock. The strongest wrong-time controls scored 0.013 and 0.011. The Korean readers verified zero words. [Hear the uninterrupted 18 seconds from IQ](examples/receiver-control/programme-listening/original-auditions/article/alternate-air/3205-iq-programme-18s.flac) · [Programme comparison](examples/receiver-control/programme-listening/original-auditions/article/alternate-air/README.md)
+
+The full sample-clock receiver also completed the 22:48 member and 15:10 March recordings. It recovered **1,345.28 and 892.42 seconds** of supported listening time. Both speech and music WAVs matched independent reconstructions across every signed sample. [Member results](examples/receiver-control/fade-recovery/sample-clock/delivery/member/README.md) · [March results](examples/receiver-control/fade-recovery/sample-clock/delivery/march/README.md)
+
+The graph-free command processed the full 22:48 member recording in 10:50. Both long WAVs matched independently calculated output on every one of their 43,712,000 samples. Full native words supported 1,344.48 seconds of estimates, or 98.26% of the recorded IQ. [Member command, counts and two listening excerpts](examples/receiver-control/fade-recovery/narrow-lines/listener/peer/bundled/member-complete/README.md)
+
+For difficult reception, supply `--recover-fades` in place of `--reacquire`. It measures the DRM reference pilots in that same file and adds two frequency-corrected receive passes when the pilots agree. On the original 3205 and 6140 kHz IQs the option extended coverage to 167.36 and 190.24 seconds of estimates. On the complete 22:48 member recording and the separate 29:43 recording, it produced 1,344.34 and 1,452.62 seconds of supported estimates. [Hear a previously missing 1.20-second interval with context](examples/receiver-control/fade-recovery/nov27-restored-gap.flac) · [Full-length reception audit](examples/receiver-control/fade-recovery/long-results.md) [Fade recovery and CRC checks](examples/receiver-control/fade-recovery/README.md) · [Member group ledger and full-file coverage](examples/receiver-control/programme-listening/README.md)
+
+A standard audio fingerprint identified two Moranbong Band performances from the receiver’s music WAVs. A 40-second excerpt identified *Longing Is My Happiness*. A 110-second excerpt from a different November 19 IQ identified *Mother’s Voice* at 147.952 seconds, against an independently established position of 147.95 seconds. Both halves of the latter excerpt also matched separately. The same fingerprint missed the November 27 programme. [Listen to the duet](examples/dec01/direct-acoustics/music-pitch/period-trajectory/artist-diversity/broadcast-transfer/duet-native-20-60s.flac) · [Listen to the solo performance](examples/dec01/direct-acoustics/music-pitch/period-trajectory/pcm-fingerprints/solo/mothers-voice-native-0-110s.flac) · [Fingerprint scores and controls](examples/dec01/direct-acoustics/music-pitch/period-trajectory/pcm-fingerprints/solo/README.md)
+
+In a separate search of all 22.71 hours of the November 19 station archive, the 40-second IQ-only duet waveform located its performance in the correct 124 ms fingerprint bin. Both known songs occurred in the archive. Their spacing differed from the broadcast IQ by more than 17 hours, so the archive provides no independently verified speech clock for the weak November 19 recording. [Whole-day search and displaced controls](examples/dec01/direct-acoustics/nov19-duet/received-period/daily-clock/README.md)
+
+The music receiver follows Wangjaesan Light Music Band’s *My Happy Country* on November 27. Its latest 10 ms spectral correction reduced whole-band error to **8.928 dB** on the historical EVS reference, down from 9.101 dB. Both independently matched CD passages and 13 of 16 held-out artists also improved. The roadmap target is 3.516 dB, equivalent to 25% frame erasure on the same performance. The new estimate is equivalent to 65.93%. On a different recording, the IQ-derived music reproduced 188 of 262 drum attacks during the November 19 solo within 40 ms. [Hear the updated 12 seconds of *My Happy Country*](examples/dec01/direct-acoustics/music-donor-spectrum/artist-diversity/half-hop/my-happy-country-iq-12s.flac) · [Calibration and held measurements](examples/dec01/direct-acoustics/music-donor-spectrum/artist-diversity/half-hop/README.md) · [Hear the solo and its recovered rhythm](examples/dec01/direct-acoustics/music-pitch/percussion/solo-revised-music-and-clicks.flac)
+
+The default speech waveform uses the announcer’s pitch measured from the received EVS fields. It scored **0.303 and 0.258 eSTOI** on two independently timed 19-second passages, up from 0.270 and 0.215 with the earlier contextual profile. The independent AM sidebands confirmed the pitch of the new signed waveform on 41 of 133 and 67 of 154 comparable 20 ms words. Five minutes of raw 6140 kHz IQ yielded 296.8 seconds of estimates. The intelligibility target is 0.60, and spoken Korean words remain unverified. The bundled speech model, selectable with `--released-speech`, scored 0.261 and 0.207. [Setup and listening command](examples/receiver-control/programme-listening/README.md#setup) · [First speech passage](examples/dec01/direct-acoustics/voiced-pitch/broadcast-prosody/nov28-57-76-harmonic-speech.flac) · [Second passage](examples/dec01/direct-acoustics/voiced-pitch/broadcast-prosody/nov28-95-114-harmonic-speech.flac) · [Measurements and pitch-only audio](examples/dec01/direct-acoustics/voiced-pitch/broadcast-prosody/README.md)
+
+The ordinary receiver also provides individual listening modes. `--waveform-speech` and `--refine-music` write its calibrated speech and earlier seven-source music estimates. `--music-repeat-rate` writes a tone at the estimated repeat rate. On the first twelve seconds, a search of 18 tracks located the correct performance within 0.014 seconds using this tone. Combining the tone with broadband rhythm also located a second, nonoverlapping passage. A separate six-second November 19 IQ excerpt located the Moranbong Band duet *Longing Is My Happiness* within 20 milliseconds of the position predicted from earlier airtime. [Both November 27 searches](examples/dec01/direct-acoustics/music-pitch/period-trajectory/album-acoustics/README.md) · [November 19 listening excerpt](examples/dec01/direct-acoustics/nov19-duet/received-period/fixed-clock/170940-broadband.wav) · [Duet validation](examples/dec01/direct-acoustics/nov19-duet/received-period/README.md)
+
+For a headerless float32 recording, supply the complex sample rate, for example `python scripts/listen_kcbs_iq.py 6140-12k.cf32 work/listen-6140 --sample-rate 12000 --released-speech`. For directly received EVS excitation at eligible speech onsets, the ordinary receiver supports `--waveform-speech --glottal-onsets`. [CF32 format and replay](examples/receiver-control/cf32-entry/README.md) · [Directly received speech onsets](examples/receiver-control/estimated-speech/README.md#hear-the-directly-received-transition-onsets)
+
+For raw signed 8-bit interleaved I/Q, pass the complex-pair sample rate. For example, use `python scripts/receive_drm_iq.py recording.cs8 work/my-reception --sample-rate 912000`. When the channel is offset from the recording center, supply its signed offset in Hz with `--offset-hz`. The receiver converts the input once across all requested reception profiles. A real November 19 replay matched the published MSC bytes from the other sample partition. [Raw IQ receiver and replay](examples/receiver-control/cs8-entry/README.md)
+
+Open `work/my-reception/report.json` for the CRC-checked service identity, label, native packet count, complete counters and number of decoded audio samples. The `rf/` directory holds the native MSC and reception log. For KCBS service `A00002`, `transport/` contains the assembled data units, packet receipt flags and provenance. The receiver checks literal scrolling-text bytes from the primary pass for records with a valid text CRC, padding and character encoding. It splits the input at gaps in native rows or group counters. See `native-text.json` for the number of blocks checked and any accepted records. A `transport_only` result means the receiver recovered radio data, with zero verified text records or complete programme audio words. `estimated_speech` reports any requested acoustic estimate.
+
+In a 22.5-minute authored test, the transmission began at 21 minutes 55.2 seconds. The receiver consumed all 64,800,000 sample pairs and recovered all 600 EVS words and ten text records. Conversion for long recordings runs in overlapping blocks while Dream keeps its synchronization state across the entire input. [Long-recording control](examples/receiver-control/long-iq-replay.json)
+
+The `direct_slots.file` entry in the report points to a NumPy archive of the received EVS word positions. In a fully received 33-octet word, the archive preserves the mode octet and 21 directly carried payload octets. Its two masks distinguish a missing packet from an octet that arrived with an unknown clear value. CRC-valid packets from an incomplete data unit still contribute at their observed counter, phase and slot. [Container layout](#container-and-partial-mask)
+
+For KCBS, `direct_acoustics.file` points to a CSV of EVS parameters read from those octets. These include the excitation energy and, where the transmitted bits determine it, a pitch period. The `direct_innovation.file` archive contains the signs and positions of directly received speech excitation pulses, with a separate mask for which tracks are known. Both files use the broadcast counter and preserve gaps. [Field definitions and IQ results](examples/dec01/direct-acoustics/README.md)
+
+`direct_transition_innovation.file` gives exact fixed-codebook samples from EVS transition frames. The four broadcast replays yielded 9,017 signed nonzero samples across these frames, in addition to samples known to be zero. All 159,652 values asserted across eight known recordings matched the stock EVS decoder. [Format, stock checks and broadcast receipts](examples/dec01/direct-acoustics/transition-innovation/README.md)
+
+In VOICED speech frames, `direct_voiced_pitch.file` gives inclusive pitch-period ranges every 5 ms and exact changes where the received bits determine them. The diversity runs yielded 5,915 bounded periods at 3205 kHz and 15,551 at 6140 kHz. The innovation archive also includes individual signed samples known on incomplete tracks, adding 1,083 and 2,725 nonzero excitation samples in the same captures. [Pitch bounds and on-air plot](examples/dec01/direct-acoustics/voiced-pitch/README.md) · [Pulse archive format](examples/dec01/direct-acoustics/partial-tracks/README.md)
+
+`estimated_voiced_pitch.file` gives an acoustic pitch estimate in Hz inside those bounds when all four subframes are available. The fit uses preceding and following VOICED words in each continuous run. It retains the received changes within a word. On four open speech recordings it identified the measured period to within one semitone on 65.5% of periodic subframes, averaged across recordings. [Estimated broadcast pitch and its observed bounds](examples/dec01/direct-acoustics/voiced-pitch/trajectory/broadcast.png) · [Method and accuracy](examples/dec01/direct-acoustics/voiced-pitch/trajectory/README.md)
+
+The `direct_gsc_envelope.file` archive contains band-by-band excitation targets for supported GSC frames, with independent flags for shape and absolute level. On the supplied 6140 kHz IQ, this includes 1.58 uninterrupted seconds of directly observed shape below 2.8 kHz. [Observed bands](examples/dec01/direct-acoustics/gsc-bands/README.md) · [6140 kHz plot](examples/dec01/direct-acoustics/gsc-bands/6140-low-band.png)
+
+The report's `direct_generic_pitch.file` gives both permissible pitch-period pairs for the last two GENERIC subframes and their change when it is uniquely determined. At 6140 kHz the IQ fixes 2,832 changes. Its `direct_gain_bounds.file` gives gain limits in 13,546 additional partially received subframes. Its `direct_lsf_endpoint_bounds.file` gives bounds in Hz for all 16 speech-filter frequencies on 3,960 frames. Each archive retains the native broadcast coordinates. [Pitch pairs and plot](examples/dec01/direct-acoustics/generic-pitch/README.md) · [Gain ranges](examples/dec01/direct-acoustics/gain-bounds/README.md) · [Speech-filter limits](examples/dec01/direct-acoustics/lsf-trajectory/README.md)
+
+A separate authored Korean transmission now exercises the full path from IQ to a 60-second waveform estimate. The bundled model scored 0.282 eSTOI against the original decoded speech, up from 0.233. The speech target is 0.60. The receiver on the supplied KCBS broadcasts still reports zero verified complete audio words. [Korean IQ experiment and reproduction](examples/dec01/direct-acoustics/partial-speech-rf/README.md)
+
+The acoustic CSV also gives the transmitted speech-filter interpolation weights and the subframe excitation filter where available. In TCX20 music it reports the two possible gain and noise-fill indices determined by the variable-length EVS header. In 1,721 slots of the 3205 kHz IQ the directly read bits determine whether long-term prediction was enabled. The separate `direct_hq_switch.file` archive carries signed excitation tracks on ACELP-to-HQ transitions. [Speech weights](examples/dec01/direct-acoustics/lsf-visible/README.md) · [TCX20 fields](examples/dec01/direct-acoustics/tcx-observed/README.md) · [HQ transitions](examples/dec01/direct-acoustics/hq-observed/README.md)
+
+The `direct_lsf_residual.file` archive gives the observed scale, norm and individual signs of a correction to the speech filter, with independent availability flags. The CSV also reports the two-bit GENERIC concealment class index and its decoded class where the index determines it regardless of decoder history. [Endpoint correction measurements](examples/dec01/direct-acoustics/endpoint-acoustics/README.md) · [Concealment class](examples/dec01/direct-acoustics/fec-speech/README.md)
+
+For contiguous speech, `fec_class_from_history` reports additional classes determined by earlier observed frames. For TCX20 music, the CSV gives the two allowed predictor-period intervals when the directly received flags establish that prediction is active. In the supplied 3205 kHz capture this gave 1,072 bounded periods. A separate 12-second November 27 comparison measures how closely those periods follow the broadcast music. [TCX predictor fields](examples/dec01/direct-acoustics/tcx-ltp-pitch/README.md) · [Comparison with the historical recording](examples/dec01/direct-acoustics/tcx-ltp-pitch/on-air/README.md)
+
+When the recording supplies TCX gain ranges, `estimated_tcx_music_level.file` points to a CSV of predicted 20 ms music levels in dB relative to the mean of each continuous reception run. Each row identifies its broadcast slot and the run used for normalization. On the November 27 passage, its estimates tracked the relative RMS of the historical reference with rank correlation 0.704 over 527 frames. [Level model, plot and validation](examples/dec01/direct-acoustics/on-air-level/README.md)
+
+For weak reception, add `--diversity`. The receiver demodulates the same IQ with three channel-estimator settings and combines CRC-valid packets when all three identify KCBS. The additional counts are in the report’s `diversity` section. Each KCBS coverage report counts 20 transmitted audio slots per CRC-valid, counter-assigned data unit and 60 per complete group. It reports how many of those slots supplied a verified audio word. Gaps with no assigned data unit have unknown coverage.
+
+For the highest tested coverage on the supplied recordings, use the command below. It adds fresh acquisitions in overlapping 64-second windows and merges packets with CRC and service-identity evidence from the same IQ. It recovered 125 complete groups at 3205 kHz, 133 at 6140 kHz and 238 on the November 19 raw capture. The three whole-file passes alone recovered 121, 131 and 236. The report lists the original sample range and service identity for every additional window. [Measurements and packet verification](examples/receiver-control/reacquisition/README.md)
+
+```sh
+python scripts/receive_drm_iq.py recording.wav work/reacquired --reacquire
+```
+
+On recordings lasting 20–72 seconds, this option also tries fixed start offsets with at least 12 seconds of IQ remaining. It recovered 1.82 more seconds on the November 19 duet signal and additional CRC-valid data units on three other short captures. [Measured gains and replay](examples/receiver-control/short-reacquisition/README.md)
+
+In supported speech transitions, `direct_transition_glottal.file` contains the signed 64-sample excitation component at the start of the EVS frame. In noisy AUDIO frames, `direct_gsc_excitation.file` can report four subframe pitch intervals, three gain pairs and three signed pulse positions per frame. The 3GPP reference decoder confirmed all 21,696 tested transition samples and 2,874 noisy AUDIO pulses. [Speech transitions](examples/dec01/direct-acoustics/transition-glottal/README.md) · [Noisy AUDIO excitation](examples/dec01/direct-acoustics/gsc-excitation/README.md)
+
+Each assembly has its own `assembled_text.file` for literal scrolling-text records. It can verify a record spanning complete, consecutive counter/phase coordinates even when different estimator passes supplied its packets. The primary native scan and the assembled scans overlap. [Packet and text CRC controls](examples/receiver-control/assembled-text/README.md)
+
+The same command decodes the authored clear-service recording with the [EVS reference decoder](docs/iq-only-handoff-2026-11-30.md#what-is-in-git-and-what-is-not). It writes a separate 16 kHz WAV for each continuous run and records why rows were withheld in the audio catalog. The `audio/records.json` file contains the control’s received text records, including their transmitted checksums and native row positions. The fixture provides an [independent sender comparison](examples/receiver-control/counter-discovery/README.md).
+
+```sh
+python scripts/receive_drm_iq.py examples/receiver-control/counter-discovery/iq48.flac work/my-control
+```
 
 **November 28 handoff.** The receiver can verify frame positions on air. Recovering all 60 clear EVS words at a previously unseen broadcast counter remains open. [Verified results, recordings and the next field test](docs/receiver-handoff-2026-11-28.md)
 
@@ -562,8 +660,13 @@ python scripts/audit_capture_layout.py work/mycapture/salvage/groups.npz
   lies at the start of that remainder. In a cross-date check, the fourth-position
   byte matched a text-supported first-position comparison with the same local
   codec fields in 438 of 1,665 cases, versus 58 in a shifted control. Of the
-  438 matches, 402 came from one GSC mode. The transmitter implementation is
-  unknown. [Fourth-position byte tests](examples/nov27/validation/position-four-tail/README.md)
+  438 matches, 402 came from one GSC mode. Both November 27 IQ recordings
+  also matched the published reconstruction at all 195 comparable fourth-position
+  slots. That reconstruction retained the received byte at this offset. No KCBS
+  source in these comparisons independently verifies its clear value, so the
+  IQ-only receiver reports 22 directly observed octets in each complete word.
+  [Fourth-position byte tests](examples/nov27/validation/position-four-tail/README.md) ·
+  [Fixed-offset comparisons and source provenance](examples/nov27/validation/position-four-tail/README.md#literal-comparison-at-fixed-data-unit-offsets)
 
 The text tail `du[698:714]` shares `ks[0..15]` with the audio layout. This covers
 all 11 role-0 mask bytes and five of role 1’s 11. Counting the fourth-position
@@ -742,3 +845,11 @@ version 3](LICENSE) (`GPL-3.0-only`). For the Dream and FAAD2 sources, see the
 [third-party notices](docs/NOTICE.md) and [upstream license](docs/COPYING.FAAD2).
 The [KCBSDRM contribution](contrib/kcbsdrm/README.md) carries its own license notice.
 The 3GPP EVS reference codec is not redistributed here.
+
+### Listen to the music estimate from one IQ recording
+
+```sh
+python scripts/receive_drm_iq.py capture.wav work/music-playback --estimate-music
+```
+
+Open `work/music-playback/estimated-music/estimate-001.wav`. Add `--reacquire` to combine overlapping reception passes on the same file, or add `--waveform-speech` to write both estimates. The packaged music model uses 22 observed octets per 20 ms word. On the November 27 music excerpt it scored **10.041 dB** against the published historical reconstruction, down from 11.094 dB. The 25% frame-erasure target is **3.516 dB**. [Music receiver and coverage](examples/receiver-control/estimated-music/README.md) · [Music validation](examples/dec01/direct-acoustics/music-error-budget/README.md)

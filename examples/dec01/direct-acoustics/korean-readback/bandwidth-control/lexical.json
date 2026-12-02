@@ -1,0 +1,2633 @@
+{
+  "protocol_sha256": "062605c0c63db33846a28c621e4a19bd3afbf1d5f98159a8014eb553af1a11db",
+  "waveform_seal_sha256": "4f22ca97c7f4c2ab8d85587b61bffd30acfe362aa8632feccdfe24b72afc3e59",
+  "token_seal_sha256": "1307c2054ebe81b4fb5be45342708ee8f2f31db83dcd6390a8d2b46946de9193",
+  "lexical_code_sha256": "d8e723b790d28398f3dc04a0cb5db782a8d38099650323f553b343b7c97a5eaf",
+  "scorer_sha256": "b29e8a7eb229c6dfe764d2e87922bfdb7c39575c79a0c797fd8e5fd762acd7c9",
+  "recognizer_sha256": "f03e2a8166953c25ba274ce6481a762cfa33007ec1c70a68888f0f9f21697d68",
+  "asr_model_sha256": "eea36124087fed26c59996a4761519458e3bd185e8ea9d9865ad8760c4a1d989",
+  "metadata_sha256": "6b236de107c6a1672233f6d710d26adfdb55570a3e6e35aca9dc4ff2be01cea4",
+  "source_iq_sha256": "4dfc6f768882bd59774a0f2c2893ff2e7f4892cea623a33f4270cc17b38a74c7",
+  "samples": 10022400,
+  "rate_hz": 32000,
+  "aggregate": {
+    "clean": {
+      "matched": {
+        "reference_characters": 1045,
+        "hypothesis_characters": 1042,
+        "edits": 428,
+        "reference_words": 345,
+        "hypothesis_words": 536,
+        "exact_ordered_words": 102,
+        "three_or_more": 23,
+        "utterances": 24,
+        "nonempty_hypotheses": 24,
+        "utterances_with_exact_word": 21,
+        "maximum_contiguous_syllables": 27,
+        "character_error_rate": 0.40956937799043064,
+        "exact_word_recall": 0.2956521739130435
+      },
+      "rotated": {
+        "reference_characters": 1045,
+        "hypothesis_characters": 1042,
+        "edits": 1190,
+        "reference_words": 345,
+        "hypothesis_words": 536,
+        "exact_ordered_words": 2,
+        "three_or_more": 2,
+        "utterances": 24,
+        "nonempty_hypotheses": 24,
+        "utterances_with_exact_word": 1,
+        "maximum_contiguous_syllables": 3,
+        "character_error_rate": 1.138755980861244,
+        "exact_word_recall": 0.005797101449275362
+      },
+      "wav_sha256": "69676386f5263bf6080516612506c87f306d83b4841f3d8791aafa96478e3e52",
+      "timed_tokens_sha256": "ee6b097115b8694f75318fa86d7f60b682e1c640ff6118e36fd4675b4e4224b6",
+      "matched_edits_saved_vs_rotated": 762,
+      "utterances_with_fewer_matched_edits": 24
+    },
+    "stock": {
+      "matched": {
+        "reference_characters": 1045,
+        "hypothesis_characters": 1040,
+        "edits": 462,
+        "reference_words": 345,
+        "hypothesis_words": 534,
+        "exact_ordered_words": 96,
+        "three_or_more": 23,
+        "utterances": 24,
+        "nonempty_hypotheses": 24,
+        "utterances_with_exact_word": 22,
+        "maximum_contiguous_syllables": 34,
+        "character_error_rate": 0.4421052631578947,
+        "exact_word_recall": 0.2782608695652174
+      },
+      "rotated": {
+        "reference_characters": 1045,
+        "hypothesis_characters": 1040,
+        "edits": 1197,
+        "reference_words": 345,
+        "hypothesis_words": 534,
+        "exact_ordered_words": 2,
+        "three_or_more": 2,
+        "utterances": 24,
+        "nonempty_hypotheses": 24,
+        "utterances_with_exact_word": 1,
+        "maximum_contiguous_syllables": 3,
+        "character_error_rate": 1.1454545454545455,
+        "exact_word_recall": 0.005797101449275362
+      },
+      "wav_sha256": "b8b2eb0f972f876286432b673a5f215403b41ed33912d225671f0b155e732a19",
+      "timed_tokens_sha256": "7393bf00d3dcfbaa31ddc7df34b84d0b1762067c74705079f61bbd8242139ee4",
+      "matched_edits_saved_vs_rotated": 735,
+      "utterances_with_fewer_matched_edits": 24
+    },
+    "baseline": {
+      "matched": {
+        "reference_characters": 1045,
+        "hypothesis_characters": 768,
+        "edits": 1007,
+        "reference_words": 345,
+        "hypothesis_words": 376,
+        "exact_ordered_words": 1,
+        "three_or_more": 2,
+        "utterances": 24,
+        "nonempty_hypotheses": 24,
+        "utterances_with_exact_word": 1,
+        "maximum_contiguous_syllables": 3,
+        "character_error_rate": 0.9636363636363636,
+        "exact_word_recall": 0.002898550724637681
+      },
+      "rotated": {
+        "reference_characters": 1045,
+        "hypothesis_characters": 768,
+        "edits": 1126,
+        "reference_words": 345,
+        "hypothesis_words": 376,
+        "exact_ordered_words": 1,
+        "three_or_more": 0,
+        "utterances": 24,
+        "nonempty_hypotheses": 24,
+        "utterances_with_exact_word": 1,
+        "maximum_contiguous_syllables": 2,
+        "character_error_rate": 1.077511961722488,
+        "exact_word_recall": 0.002898550724637681
+      },
+      "wav_sha256": "360e8d5f8343dffd8427ca4b5d746ae7c394dfb4e0b5cdbdfeaf4f252d5d0242",
+      "timed_tokens_sha256": "adc6acbf1b4b6709a66cc164b4e6f867dabeb9941fcd8fda27284d515ca4d1bb",
+      "matched_edits_saved_vs_rotated": 119,
+      "utterances_with_fewer_matched_edits": 14
+    },
+    "waveform": {
+      "matched": {
+        "reference_characters": 1045,
+        "hypothesis_characters": 571,
+        "edits": 991,
+        "reference_words": 345,
+        "hypothesis_words": 306,
+        "exact_ordered_words": 0,
+        "three_or_more": 1,
+        "utterances": 24,
+        "nonempty_hypotheses": 24,
+        "utterances_with_exact_word": 0,
+        "maximum_contiguous_syllables": 3,
+        "character_error_rate": 0.9483253588516747,
+        "exact_word_recall": 0.0
+      },
+      "rotated": {
+        "reference_characters": 1045,
+        "hypothesis_characters": 571,
+        "edits": 1062,
+        "reference_words": 345,
+        "hypothesis_words": 306,
+        "exact_ordered_words": 1,
+        "three_or_more": 0,
+        "utterances": 24,
+        "nonempty_hypotheses": 24,
+        "utterances_with_exact_word": 1,
+        "maximum_contiguous_syllables": 2,
+        "character_error_rate": 1.016267942583732,
+        "exact_word_recall": 0.002898550724637681
+      },
+      "wav_sha256": "48214707ce0e89f39aebe414249150b8e4dc3435875f55b0079498293b2e16dd",
+      "timed_tokens_sha256": "1c05bec83f0454d667424cf2f28cbc6c5e1b66b464f9080e04b2c3c441863509",
+      "matched_edits_saved_vs_rotated": 71,
+      "utterances_with_fewer_matched_edits": 14
+    }
+  },
+  "utterances": [
+    {
+      "utterance": 0,
+      "source_filename_sha256": "00a2394e0dae651d3237b571b73b55df8621221d47a11671dc5ea1fa3866de50",
+      "reference_words_sha256": "304d4485266e4d694a50640076ca73594498ad7e82757bcd5a859683babcab13",
+      "rotated_reference_utterance": 1,
+      "start_sample": 0,
+      "end_source_sample": 222720,
+      "end_scoring_bin_sample": 248320,
+      "arms": {
+        "clean": {
+          "hypothesis_words_sha256": "7671cb2c22763834e9dd0aef9e057bc802620ad5470deea1826766644aa051b8",
+          "matched": {
+            "reference_characters": 25,
+            "hypothesis_characters": 24,
+            "edits": 1,
+            "reference_words": 8,
+            "hypothesis_words": 10,
+            "exact_ordered_words": 5,
+            "longest_contiguous_syllables": 19,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 89,
+            "hypothesis_characters": 24,
+            "edits": 83,
+            "reference_words": 32,
+            "hypothesis_words": 10,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 3,
+            "three_or_more": 1
+          }
+        },
+        "stock": {
+          "hypothesis_words_sha256": "2a808dfac6fcdd598d28f49c950d3ff5dbce095abfbcc64feb4e98d437eab0f2",
+          "matched": {
+            "reference_characters": 25,
+            "hypothesis_characters": 25,
+            "edits": 0,
+            "reference_words": 8,
+            "hypothesis_words": 10,
+            "exact_ordered_words": 6,
+            "longest_contiguous_syllables": 25,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 89,
+            "hypothesis_characters": 25,
+            "edits": 83,
+            "reference_words": 32,
+            "hypothesis_words": 10,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 3,
+            "three_or_more": 1
+          }
+        },
+        "baseline": {
+          "hypothesis_words_sha256": "37ae7e29c44124a0f5d41377c7c9757b56e7a4c5c7db8c3f2671a002a1279880",
+          "matched": {
+            "reference_characters": 25,
+            "hypothesis_characters": 19,
+            "edits": 25,
+            "reference_words": 8,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 89,
+            "hypothesis_characters": 19,
+            "edits": 87,
+            "reference_words": 32,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "hypothesis_words_sha256": "d58e11a56a3dda98addd373e44c7e54b17ce09ccac6095d680d1d5eaaaa0efc4",
+          "matched": {
+            "reference_characters": 25,
+            "hypothesis_characters": 17,
+            "edits": 25,
+            "reference_words": 8,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 89,
+            "hypothesis_characters": 17,
+            "edits": 88,
+            "reference_words": 32,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 1,
+      "source_filename_sha256": "0ba158dff5d25709c496879c7d6ae9eab96fa13dc2016f4028ece10111f74767",
+      "reference_words_sha256": "ec7c59892b23dbd0583fdee46cc51a10c4165ebb0557ee11bcc9edf9b048177a",
+      "rotated_reference_utterance": 2,
+      "start_sample": 248320,
+      "end_source_sample": 1160320,
+      "end_scoring_bin_sample": 1185920,
+      "arms": {
+        "clean": {
+          "hypothesis_words_sha256": "c6366a408069cf7d28f3c7ab884e823ad51f5b7ddf4f962879d2dfc715a466af",
+          "matched": {
+            "reference_characters": 89,
+            "hypothesis_characters": 104,
+            "edits": 39,
+            "reference_words": 32,
+            "hypothesis_words": 57,
+            "exact_ordered_words": 13,
+            "longest_contiguous_syllables": 12,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 28,
+            "hypothesis_characters": 104,
+            "edits": 99,
+            "reference_words": 10,
+            "hypothesis_words": 57,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "hypothesis_words_sha256": "2239537124dee98251417f35b9462125211279df2ca39a6676d981bac3c51753",
+          "matched": {
+            "reference_characters": 89,
+            "hypothesis_characters": 105,
+            "edits": 41,
+            "reference_words": 32,
+            "hypothesis_words": 60,
+            "exact_ordered_words": 13,
+            "longest_contiguous_syllables": 11,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 28,
+            "hypothesis_characters": 105,
+            "edits": 101,
+            "reference_words": 10,
+            "hypothesis_words": 60,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "hypothesis_words_sha256": "d8689b1ba7868df0ff6028b806c09332e82a3d336876718d7ada3b8ad1b6cacd",
+          "matched": {
+            "reference_characters": 89,
+            "hypothesis_characters": 102,
+            "edits": 97,
+            "reference_words": 32,
+            "hypothesis_words": 45,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 28,
+            "hypothesis_characters": 102,
+            "edits": 101,
+            "reference_words": 10,
+            "hypothesis_words": 45,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "hypothesis_words_sha256": "6ecc10c154598596c3d48f21526e26c387a585daf4ca10cee2576b8eedea35ec",
+          "matched": {
+            "reference_characters": 89,
+            "hypothesis_characters": 76,
+            "edits": 85,
+            "reference_words": 32,
+            "hypothesis_words": 37,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 28,
+            "hypothesis_characters": 76,
+            "edits": 76,
+            "reference_words": 10,
+            "hypothesis_words": 37,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 2,
+      "source_filename_sha256": "0c324459ad98ce90ee51af3f7893e56812e80d612d43739889829ecae4270dcf",
+      "reference_words_sha256": "d2cb9374cd8ac952788356a6e40511f254755417f7e0e75e1eb731d2f03cd38e",
+      "rotated_reference_utterance": 3,
+      "start_sample": 1185920,
+      "end_source_sample": 1439360,
+      "end_scoring_bin_sample": 1464960,
+      "arms": {
+        "clean": {
+          "hypothesis_words_sha256": "511d3422bdc5c280fc7f789dd0f94a138599b9db50fa1f05941559f56f384fbe",
+          "matched": {
+            "reference_characters": 28,
+            "hypothesis_characters": 27,
+            "edits": 17,
+            "reference_words": 10,
+            "hypothesis_words": 14,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 4,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 45,
+            "hypothesis_characters": 27,
+            "edits": 41,
+            "reference_words": 14,
+            "hypothesis_words": 14,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "hypothesis_words_sha256": "c7a58d18f6e55baecff62cf78ac4657ea8b93288f9f2de42a4954e3314369b66",
+          "matched": {
+            "reference_characters": 28,
+            "hypothesis_characters": 28,
+            "edits": 18,
+            "reference_words": 10,
+            "hypothesis_words": 13,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 4,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 45,
+            "hypothesis_characters": 28,
+            "edits": 41,
+            "reference_words": 14,
+            "hypothesis_words": 13,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "hypothesis_words_sha256": "2a1c1fd95abf6372dd7f1d88081b79533531cb09961b4d0578ff0a615cdc65c8",
+          "matched": {
+            "reference_characters": 28,
+            "hypothesis_characters": 10,
+            "edits": 27,
+            "reference_words": 10,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 45,
+            "hypothesis_characters": 10,
+            "edits": 44,
+            "reference_words": 14,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "hypothesis_words_sha256": "88c5251391f0f22044a6e2c88b1adb93a961ddbc41234aee9de0e8ecd1034522",
+          "matched": {
+            "reference_characters": 28,
+            "hypothesis_characters": 6,
+            "edits": 25,
+            "reference_words": 10,
+            "hypothesis_words": 4,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 45,
+            "hypothesis_characters": 6,
+            "edits": 43,
+            "reference_words": 14,
+            "hypothesis_words": 4,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 3,
+      "source_filename_sha256": "0cfe073a2626b0abfa43029ecb7dc36724ec9cc3f45e6dfcf3f4f38d0fc48778",
+      "reference_words_sha256": "a218d5bcfa190c8cf8d94690af1150bb3dd51275f5d03388464be0701802ef1c",
+      "rotated_reference_utterance": 4,
+      "start_sample": 1464960,
+      "end_source_sample": 1774080,
+      "end_scoring_bin_sample": 1799680,
+      "arms": {
+        "clean": {
+          "hypothesis_words_sha256": "6d1c58546f5c8dc8b517f84fc5cece342ff00925bd028d5bbf9a7b7b7e3ca31f",
+          "matched": {
+            "reference_characters": 45,
+            "hypothesis_characters": 42,
+            "edits": 4,
+            "reference_words": 14,
+            "hypothesis_words": 19,
+            "exact_ordered_words": 7,
+            "longest_contiguous_syllables": 16,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 14,
+            "hypothesis_characters": 42,
+            "edits": 39,
+            "reference_words": 7,
+            "hypothesis_words": 19,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "hypothesis_words_sha256": "6589b567da31770e6afef5e24829f88d391bc249c784e1d90d3616a1cadd515e",
+          "matched": {
+            "reference_characters": 45,
+            "hypothesis_characters": 42,
+            "edits": 5,
+            "reference_words": 14,
+            "hypothesis_words": 18,
+            "exact_ordered_words": 6,
+            "longest_contiguous_syllables": 20,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 14,
+            "hypothesis_characters": 42,
+            "edits": 39,
+            "reference_words": 7,
+            "hypothesis_words": 18,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "hypothesis_words_sha256": "2e18387a7b2c4fe3fd1c95e0cf5dc389f15ae092d74d0307800976441821c560",
+          "matched": {
+            "reference_characters": 45,
+            "hypothesis_characters": 36,
+            "edits": 42,
+            "reference_words": 14,
+            "hypothesis_words": 18,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 14,
+            "hypothesis_characters": 36,
+            "edits": 34,
+            "reference_words": 7,
+            "hypothesis_words": 18,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "hypothesis_words_sha256": "a8eb8564b7aed6ed9205ab23c19fd6d2a58eabd42202ad8eae92034de7e7a9cf",
+          "matched": {
+            "reference_characters": 45,
+            "hypothesis_characters": 25,
+            "edits": 44,
+            "reference_words": 14,
+            "hypothesis_words": 12,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 14,
+            "hypothesis_characters": 25,
+            "edits": 23,
+            "reference_words": 7,
+            "hypothesis_words": 12,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 4,
+      "source_filename_sha256": "0ddc31a742893dd95d80d9be6880dd10c150b95b9bd39af2ba42e54fac1e276b",
+      "reference_words_sha256": "4cd09fd961ace3cdc35435cb5a79fcd0f128d70fa3225ddcd0ba1651f1075338",
+      "rotated_reference_utterance": 5,
+      "start_sample": 1799680,
+      "end_source_sample": 2051200,
+      "end_scoring_bin_sample": 2076800,
+      "arms": {
+        "clean": {
+          "hypothesis_words_sha256": "568b24584cd0cd2cd6d2771aab55104be8e761d22b4e6c902210a86aa4a3a48b",
+          "matched": {
+            "reference_characters": 14,
+            "hypothesis_characters": 17,
+            "edits": 6,
+            "reference_words": 7,
+            "hypothesis_words": 13,
+            "exact_ordered_words": 5,
+            "longest_contiguous_syllables": 6,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 29,
+            "hypothesis_characters": 17,
+            "edits": 26,
+            "reference_words": 10,
+            "hypothesis_words": 13,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "hypothesis_words_sha256": "b6981f9744b80981918956d7486edb4eb399ecd3268d474c0985406aca743cab",
+          "matched": {
+            "reference_characters": 14,
+            "hypothesis_characters": 19,
+            "edits": 8,
+            "reference_words": 7,
+            "hypothesis_words": 10,
+            "exact_ordered_words": 3,
+            "longest_contiguous_syllables": 6,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 29,
+            "hypothesis_characters": 19,
+            "edits": 26,
+            "reference_words": 10,
+            "hypothesis_words": 10,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "hypothesis_words_sha256": "4c4518dc0196362919ba79c294223fbc0630238a5eec575ddc9d691f0997c58e",
+          "matched": {
+            "reference_characters": 14,
+            "hypothesis_characters": 22,
+            "edits": 22,
+            "reference_words": 7,
+            "hypothesis_words": 12,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 29,
+            "hypothesis_characters": 22,
+            "edits": 27,
+            "reference_words": 10,
+            "hypothesis_words": 12,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "hypothesis_words_sha256": "343e287247a6f5f328b5df0f3a72bc90ccd32f5988cfd57ec4cb094d27e07f93",
+          "matched": {
+            "reference_characters": 14,
+            "hypothesis_characters": 14,
+            "edits": 13,
+            "reference_words": 7,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 29,
+            "hypothesis_characters": 14,
+            "edits": 25,
+            "reference_words": 10,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 5,
+      "source_filename_sha256": "0f72be5f57edca5a2283f0b1dbf002c0f4de1f5325782be8d39e3eec9e537c05",
+      "reference_words_sha256": "b29281ea3993b1399eb16020aff4e6b7ac7c1f522a18bde01796ee47b3479577",
+      "rotated_reference_utterance": 6,
+      "start_sample": 2076800,
+      "end_source_sample": 2257280,
+      "end_scoring_bin_sample": 2282880,
+      "arms": {
+        "clean": {
+          "hypothesis_words_sha256": "d0b13eb679ed3c59d83c6842cb4cd3e1efd61c013d8346d0ef02ca4f2dd39b61",
+          "matched": {
+            "reference_characters": 29,
+            "hypothesis_characters": 28,
+            "edits": 13,
+            "reference_words": 10,
+            "hypothesis_words": 14,
+            "exact_ordered_words": 3,
+            "longest_contiguous_syllables": 6,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 46,
+            "hypothesis_characters": 28,
+            "edits": 40,
+            "reference_words": 15,
+            "hypothesis_words": 14,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "hypothesis_words_sha256": "f9aa9b124e732d812bd00700b7f9382a566d198670129e77bf8e0e82b6ecd1ff",
+          "matched": {
+            "reference_characters": 29,
+            "hypothesis_characters": 26,
+            "edits": 11,
+            "reference_words": 10,
+            "hypothesis_words": 13,
+            "exact_ordered_words": 4,
+            "longest_contiguous_syllables": 10,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 46,
+            "hypothesis_characters": 26,
+            "edits": 42,
+            "reference_words": 15,
+            "hypothesis_words": 13,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "hypothesis_words_sha256": "12589c3fdee215884ef99949dedb9bf97c7025503939d63eab665a557e9954f8",
+          "matched": {
+            "reference_characters": 29,
+            "hypothesis_characters": 25,
+            "edits": 27,
+            "reference_words": 10,
+            "hypothesis_words": 12,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 46,
+            "hypothesis_characters": 25,
+            "edits": 44,
+            "reference_words": 15,
+            "hypothesis_words": 12,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "hypothesis_words_sha256": "a068c82f6aef40a96cbaeeeefc5b54ba9dccc244e1adb5442419830aaa4a0a8e",
+          "matched": {
+            "reference_characters": 29,
+            "hypothesis_characters": 21,
+            "edits": 28,
+            "reference_words": 10,
+            "hypothesis_words": 11,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 46,
+            "hypothesis_characters": 21,
+            "edits": 42,
+            "reference_words": 15,
+            "hypothesis_words": 11,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 6,
+      "source_filename_sha256": "107a707110f0d37a93dd4992b4bac58fda8575db8e4f87b7b5a3db6bccbd9e72",
+      "reference_words_sha256": "e8e17cb29d65850ac50bd8b25b51d0d86c6ee4278f7f2df287a472bb13d04c92",
+      "rotated_reference_utterance": 7,
+      "start_sample": 2282880,
+      "end_source_sample": 2720640,
+      "end_scoring_bin_sample": 2746240,
+      "arms": {
+        "clean": {
+          "hypothesis_words_sha256": "a44e2712fd6282363a7387588f9738ed3df8a0285ec18b4317ef8103defbba50",
+          "matched": {
+            "reference_characters": 46,
+            "hypothesis_characters": 46,
+            "edits": 14,
+            "reference_words": 15,
+            "hypothesis_words": 25,
+            "exact_ordered_words": 4,
+            "longest_contiguous_syllables": 9,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 40,
+            "hypothesis_characters": 46,
+            "edits": 44,
+            "reference_words": 14,
+            "hypothesis_words": 25,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "hypothesis_words_sha256": "71ff05afdb8b056936be9f936dc0caaea3ceae5cc4d1c880934cb0ac942b7989",
+          "matched": {
+            "reference_characters": 46,
+            "hypothesis_characters": 47,
+            "edits": 19,
+            "reference_words": 15,
+            "hypothesis_words": 23,
+            "exact_ordered_words": 4,
+            "longest_contiguous_syllables": 10,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 40,
+            "hypothesis_characters": 47,
+            "edits": 45,
+            "reference_words": 14,
+            "hypothesis_words": 23,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "hypothesis_words_sha256": "801eb62dc4b00f6c60be9d6e01afce28b6ab9ca129ff3659356f4624b105ec24",
+          "matched": {
+            "reference_characters": 46,
+            "hypothesis_characters": 32,
+            "edits": 42,
+            "reference_words": 15,
+            "hypothesis_words": 18,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 3,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 40,
+            "hypothesis_characters": 32,
+            "edits": 38,
+            "reference_words": 14,
+            "hypothesis_words": 18,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "hypothesis_words_sha256": "f10f933b5bee3c3ded0371c828cc7774b9b0376a38ee0b8971cce753f3b9192f",
+          "matched": {
+            "reference_characters": 46,
+            "hypothesis_characters": 22,
+            "edits": 44,
+            "reference_words": 15,
+            "hypothesis_words": 10,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 40,
+            "hypothesis_characters": 22,
+            "edits": 38,
+            "reference_words": 14,
+            "hypothesis_words": 10,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 7,
+      "source_filename_sha256": "14c49bf0f1c882a4c29694f6f1f25486e49a7b0a75945b4399007306070d12ad",
+      "reference_words_sha256": "24caab19fc0bb0b9f39959598d252ee370dddca3e98a52dabffb73f14d855509",
+      "rotated_reference_utterance": 8,
+      "start_sample": 2746240,
+      "end_source_sample": 3203200,
+      "end_scoring_bin_sample": 3228800,
+      "arms": {
+        "clean": {
+          "hypothesis_words_sha256": "ad3cb6b63ee05439c15dbf4294d66fcaab0e7e9b7a9a1f993c1e4ea06dd23027",
+          "matched": {
+            "reference_characters": 40,
+            "hypothesis_characters": 46,
+            "edits": 14,
+            "reference_words": 14,
+            "hypothesis_words": 22,
+            "exact_ordered_words": 6,
+            "longest_contiguous_syllables": 9,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 43,
+            "hypothesis_characters": 46,
+            "edits": 45,
+            "reference_words": 13,
+            "hypothesis_words": 22,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "hypothesis_words_sha256": "cbba27e3c3436d1938394f20a812441e61cbeee12229fe09cb5ca69dde16067a",
+          "matched": {
+            "reference_characters": 40,
+            "hypothesis_characters": 45,
+            "edits": 17,
+            "reference_words": 14,
+            "hypothesis_words": 23,
+            "exact_ordered_words": 5,
+            "longest_contiguous_syllables": 9,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 43,
+            "hypothesis_characters": 45,
+            "edits": 44,
+            "reference_words": 13,
+            "hypothesis_words": 23,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "hypothesis_words_sha256": "672fde815a1fc79cc0361c2b78e88c548cd6b6a582091b8e7390244589c8c995",
+          "matched": {
+            "reference_characters": 40,
+            "hypothesis_characters": 33,
+            "edits": 38,
+            "reference_words": 14,
+            "hypothesis_words": 16,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 43,
+            "hypothesis_characters": 33,
+            "edits": 42,
+            "reference_words": 13,
+            "hypothesis_words": 16,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "hypothesis_words_sha256": "49b4828cbfcc676d3746d91a312a7927688acd32c2d5afae7120026ab60574b4",
+          "matched": {
+            "reference_characters": 40,
+            "hypothesis_characters": 23,
+            "edits": 38,
+            "reference_words": 14,
+            "hypothesis_words": 14,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 43,
+            "hypothesis_characters": 23,
+            "edits": 41,
+            "reference_words": 13,
+            "hypothesis_words": 14,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 8,
+      "source_filename_sha256": "19e0fb8f2a911ec551deafb3b28681a7f25056746bc7ef8c56c27423b1797866",
+      "reference_words_sha256": "81d1a3dc93c3ca10d4a13b691fc5dfd3775b4956836a0e2501c46f2290ff0561",
+      "rotated_reference_utterance": 9,
+      "start_sample": 3228800,
+      "end_source_sample": 3628160,
+      "end_scoring_bin_sample": 3653760,
+      "arms": {
+        "clean": {
+          "hypothesis_words_sha256": "774d51810e33da0d9f2acf45cd187c35e7f3f75c786e748438a101d5bd32cdcc",
+          "matched": {
+            "reference_characters": 43,
+            "hypothesis_characters": 48,
+            "edits": 16,
+            "reference_words": 13,
+            "hypothesis_words": 27,
+            "exact_ordered_words": 5,
+            "longest_contiguous_syllables": 11,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 63,
+            "hypothesis_characters": 48,
+            "edits": 58,
+            "reference_words": 24,
+            "hypothesis_words": 27,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 3,
+            "three_or_more": 1
+          }
+        },
+        "stock": {
+          "hypothesis_words_sha256": "f792fb6186c37eccb6d70af28a35f8333685fb15f86ec81368e8c6d45e452fcf",
+          "matched": {
+            "reference_characters": 43,
+            "hypothesis_characters": 48,
+            "edits": 18,
+            "reference_words": 13,
+            "hypothesis_words": 27,
+            "exact_ordered_words": 5,
+            "longest_contiguous_syllables": 11,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 63,
+            "hypothesis_characters": 48,
+            "edits": 59,
+            "reference_words": 24,
+            "hypothesis_words": 27,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 3,
+            "three_or_more": 1
+          }
+        },
+        "baseline": {
+          "hypothesis_words_sha256": "bacadf40e06f22fde0e744e3e0ee1e10d258943b2bccc7dd42be7d1062127492",
+          "matched": {
+            "reference_characters": 43,
+            "hypothesis_characters": 40,
+            "edits": 41,
+            "reference_words": 13,
+            "hypothesis_words": 21,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 63,
+            "hypothesis_characters": 40,
+            "edits": 60,
+            "reference_words": 24,
+            "hypothesis_words": 21,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "hypothesis_words_sha256": "945d916046bffde28aa7e369280c39b993ebfa4011b884dac2123fac38f44e92",
+          "matched": {
+            "reference_characters": 43,
+            "hypothesis_characters": 28,
+            "edits": 40,
+            "reference_words": 13,
+            "hypothesis_words": 18,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 63,
+            "hypothesis_characters": 28,
+            "edits": 61,
+            "reference_words": 24,
+            "hypothesis_words": 18,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 9,
+      "source_filename_sha256": "1feee9011b064bf532064f05c17510a928ad5299bc18c48eec4ac90937eef6f2",
+      "reference_words_sha256": "3c10cdf887bbccd45970cd9f6e362bb28ef25ae7ab20ce16811aa29ddffbd458",
+      "rotated_reference_utterance": 10,
+      "start_sample": 3653760,
+      "end_source_sample": 4279680,
+      "end_scoring_bin_sample": 4305280,
+      "arms": {
+        "clean": {
+          "hypothesis_words_sha256": "9254176f3a0da020990037fae6592c1471eeb4c78bbdecb84186d5373f6f5200",
+          "matched": {
+            "reference_characters": 63,
+            "hypothesis_characters": 62,
+            "edits": 7,
+            "reference_words": 24,
+            "hypothesis_words": 31,
+            "exact_ordered_words": 15,
+            "longest_contiguous_syllables": 13,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 42,
+            "hypothesis_characters": 62,
+            "edits": 60,
+            "reference_words": 15,
+            "hypothesis_words": 31,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "hypothesis_words_sha256": "79f0f6445f9e09effbb51c221815dce1472aa3f2714b68ffcf6b8090d79ddd4a",
+          "matched": {
+            "reference_characters": 63,
+            "hypothesis_characters": 62,
+            "edits": 3,
+            "reference_words": 24,
+            "hypothesis_words": 30,
+            "exact_ordered_words": 15,
+            "longest_contiguous_syllables": 34,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 42,
+            "hypothesis_characters": 62,
+            "edits": 60,
+            "reference_words": 15,
+            "hypothesis_words": 30,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "hypothesis_words_sha256": "864ee15046ea537e896d541d81585b8a656a670119588938a05c8091afcb9057",
+          "matched": {
+            "reference_characters": 63,
+            "hypothesis_characters": 45,
+            "edits": 58,
+            "reference_words": 24,
+            "hypothesis_words": 20,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 42,
+            "hypothesis_characters": 45,
+            "edits": 41,
+            "reference_words": 15,
+            "hypothesis_words": 20,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "hypothesis_words_sha256": "35550df43e1a1bd0e7f880fadabcb5f4d4e345c76f304249b0aecfe0441bb5ab",
+          "matched": {
+            "reference_characters": 63,
+            "hypothesis_characters": 27,
+            "edits": 60,
+            "reference_words": 24,
+            "hypothesis_words": 15,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 42,
+            "hypothesis_characters": 27,
+            "edits": 41,
+            "reference_words": 15,
+            "hypothesis_words": 15,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 10,
+      "source_filename_sha256": "228be0f1bc8da366b7b6569cc2aca21b3017d529ab3e303b465ae430b0355fb1",
+      "reference_words_sha256": "ca08722c37ffacea334be8501216ddf635825bfc3847d67df7b289d2997a83ce",
+      "rotated_reference_utterance": 11,
+      "start_sample": 4305280,
+      "end_source_sample": 4716160,
+      "end_scoring_bin_sample": 4741760,
+      "arms": {
+        "clean": {
+          "hypothesis_words_sha256": "3903eeba0a908a49779798870024b38b72be03cc35ddb26f09c4589aba55a1b4",
+          "matched": {
+            "reference_characters": 42,
+            "hypothesis_characters": 39,
+            "edits": 24,
+            "reference_words": 15,
+            "hypothesis_words": 19,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 11,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 40,
+            "hypothesis_characters": 39,
+            "edits": 40,
+            "reference_words": 11,
+            "hypothesis_words": 19,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "hypothesis_words_sha256": "c770ec0ee9876e7b8fa7485420a169f0acdb7573e2592b5d9c17e9bc49bc60a0",
+          "matched": {
+            "reference_characters": 42,
+            "hypothesis_characters": 37,
+            "edits": 27,
+            "reference_words": 15,
+            "hypothesis_words": 24,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 5,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 40,
+            "hypothesis_characters": 37,
+            "edits": 39,
+            "reference_words": 11,
+            "hypothesis_words": 24,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "hypothesis_words_sha256": "a926af45f042208d57ca95961e3db48d6f4ebf713de0a6036e50d57baac2f4f3",
+          "matched": {
+            "reference_characters": 42,
+            "hypothesis_characters": 21,
+            "edits": 38,
+            "reference_words": 15,
+            "hypothesis_words": 12,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 40,
+            "hypothesis_characters": 21,
+            "edits": 40,
+            "reference_words": 11,
+            "hypothesis_words": 12,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "hypothesis_words_sha256": "3a62454f0d6eea8f1fe07af3d0001d0399721865b92b22c1613edf85973e6347",
+          "matched": {
+            "reference_characters": 42,
+            "hypothesis_characters": 23,
+            "edits": 35,
+            "reference_words": 15,
+            "hypothesis_words": 12,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 3,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 40,
+            "hypothesis_characters": 23,
+            "edits": 38,
+            "reference_words": 11,
+            "hypothesis_words": 12,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 11,
+      "source_filename_sha256": "296e9eed34fec9a1af66505d5122670f3c048de803f0a16ec8261e12eccb36dc",
+      "reference_words_sha256": "a0636b4a905fef6699bba016773c8bad0f5ff24d5ca66c4ece8b606018d42bc1",
+      "rotated_reference_utterance": 12,
+      "start_sample": 4741760,
+      "end_source_sample": 5125760,
+      "end_scoring_bin_sample": 5151360,
+      "arms": {
+        "clean": {
+          "hypothesis_words_sha256": "00e47b6b5d328cf5982a2bc223be5bfafd1a68c7b3b428ffd363f43f9a434d1b",
+          "matched": {
+            "reference_characters": 40,
+            "hypothesis_characters": 39,
+            "edits": 11,
+            "reference_words": 11,
+            "hypothesis_words": 17,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 14,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 41,
+            "hypothesis_characters": 39,
+            "edits": 37,
+            "reference_words": 13,
+            "hypothesis_words": 17,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "hypothesis_words_sha256": "0a9088d4fb2fe1b30125a3863d8dfe70939b9fca205f9039c64c69be70bd3382",
+          "matched": {
+            "reference_characters": 40,
+            "hypothesis_characters": 38,
+            "edits": 17,
+            "reference_words": 11,
+            "hypothesis_words": 16,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 11,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 41,
+            "hypothesis_characters": 38,
+            "edits": 37,
+            "reference_words": 13,
+            "hypothesis_words": 16,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "hypothesis_words_sha256": "4aa7e83e1d741ab6a66f5d404264517407fe8cad150997e2316b7a1b0a3fe20d",
+          "matched": {
+            "reference_characters": 40,
+            "hypothesis_characters": 23,
+            "edits": 38,
+            "reference_words": 11,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 41,
+            "hypothesis_characters": 23,
+            "edits": 38,
+            "reference_words": 13,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "hypothesis_words_sha256": "fec1ed8a0e2c2806704b951dffffc590be4801858075f8c973c342241fc8d004",
+          "matched": {
+            "reference_characters": 40,
+            "hypothesis_characters": 16,
+            "edits": 39,
+            "reference_words": 11,
+            "hypothesis_words": 11,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 41,
+            "hypothesis_characters": 16,
+            "edits": 41,
+            "reference_words": 13,
+            "hypothesis_words": 11,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 12,
+      "source_filename_sha256": "31bdc9a540155a5d6877db57b5b5fa78c37c23b15c00a71b26de1a0ba0c3b9db",
+      "reference_words_sha256": "73033b328bb3ea09e31c828ac5c819bc209cf21afc6ea7dbca20d83177e9ea53",
+      "rotated_reference_utterance": 13,
+      "start_sample": 5151360,
+      "end_source_sample": 5577600,
+      "end_scoring_bin_sample": 5603200,
+      "arms": {
+        "clean": {
+          "hypothesis_words_sha256": "31886d58066e81e87c560dc04e9fd1e9f1b9dbd6f9caf358c853ce4c75cc273a",
+          "matched": {
+            "reference_characters": 41,
+            "hypothesis_characters": 41,
+            "edits": 7,
+            "reference_words": 13,
+            "hypothesis_words": 24,
+            "exact_ordered_words": 3,
+            "longest_contiguous_syllables": 14,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 44,
+            "hypothesis_characters": 41,
+            "edits": 43,
+            "reference_words": 14,
+            "hypothesis_words": 24,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "hypothesis_words_sha256": "fdd68e6c5d9151ffe4824bc681c9f03096bbc1e590fd38f0c644925fdca2050b",
+          "matched": {
+            "reference_characters": 41,
+            "hypothesis_characters": 41,
+            "edits": 8,
+            "reference_words": 13,
+            "hypothesis_words": 23,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 12,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 44,
+            "hypothesis_characters": 41,
+            "edits": 43,
+            "reference_words": 14,
+            "hypothesis_words": 23,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "hypothesis_words_sha256": "0a0f64e74f17be8b48fe1bc10c8ead43ec1b94cb3d38e6fea5bbb4e9e83ca7fe",
+          "matched": {
+            "reference_characters": 41,
+            "hypothesis_characters": 35,
+            "edits": 39,
+            "reference_words": 13,
+            "hypothesis_words": 18,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 44,
+            "hypothesis_characters": 35,
+            "edits": 43,
+            "reference_words": 14,
+            "hypothesis_words": 18,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "hypothesis_words_sha256": "7919ddc18db5f1c239c962730bf6d931320eda65a5716c514d264e39b098f505",
+          "matched": {
+            "reference_characters": 41,
+            "hypothesis_characters": 27,
+            "edits": 41,
+            "reference_words": 13,
+            "hypothesis_words": 13,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 44,
+            "hypothesis_characters": 27,
+            "edits": 42,
+            "reference_words": 14,
+            "hypothesis_words": 13,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 13,
+      "source_filename_sha256": "372415113ce1baf3be7914fad3ca0671ffadf1d8f41dbcc7768b9bcd35130eeb",
+      "reference_words_sha256": "eafdba47736203de2d4c263759e4e8663125b400c9a88416797cf5ee179f30fe",
+      "rotated_reference_utterance": 14,
+      "start_sample": 5603200,
+      "end_source_sample": 5985280,
+      "end_scoring_bin_sample": 6010880,
+      "arms": {
+        "clean": {
+          "hypothesis_words_sha256": "8d1b8d473222aaed3aedf52a2b93dd882c1702e916b405bf6aef460bd4305078",
+          "matched": {
+            "reference_characters": 44,
+            "hypothesis_characters": 45,
+            "edits": 30,
+            "reference_words": 14,
+            "hypothesis_words": 24,
+            "exact_ordered_words": 3,
+            "longest_contiguous_syllables": 6,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 55,
+            "hypothesis_characters": 45,
+            "edits": 51,
+            "reference_words": 20,
+            "hypothesis_words": 24,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "hypothesis_words_sha256": "24e61e5b4fe4333c3ed624a9f482c0cb6ba51dc3f30787bc9befe9f330127458",
+          "matched": {
+            "reference_characters": 44,
+            "hypothesis_characters": 47,
+            "edits": 26,
+            "reference_words": 14,
+            "hypothesis_words": 24,
+            "exact_ordered_words": 4,
+            "longest_contiguous_syllables": 7,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 55,
+            "hypothesis_characters": 47,
+            "edits": 52,
+            "reference_words": 20,
+            "hypothesis_words": 24,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "hypothesis_words_sha256": "9971e6ce13c8443f95318bf284610b4de6a963dbf140b7030737a5b02c4ae84a",
+          "matched": {
+            "reference_characters": 44,
+            "hypothesis_characters": 20,
+            "edits": 43,
+            "reference_words": 14,
+            "hypothesis_words": 12,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 55,
+            "hypothesis_characters": 20,
+            "edits": 52,
+            "reference_words": 20,
+            "hypothesis_words": 12,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "hypothesis_words_sha256": "70dbb9faf4c17fb014a158a2d227f30d123f8f216ba438809f1cd8ce8818e8be",
+          "matched": {
+            "reference_characters": 44,
+            "hypothesis_characters": 18,
+            "edits": 40,
+            "reference_words": 14,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 55,
+            "hypothesis_characters": 18,
+            "edits": 52,
+            "reference_words": 20,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 14,
+      "source_filename_sha256": "38995a71a2889b1473e942c133b70ae0796391cf15d143eb2f7dbb84a19e55a3",
+      "reference_words_sha256": "a2b046add7e72f5773f8a51dbafeb8095e3ce0cb423abac87c1b1652ae8c3f9b",
+      "rotated_reference_utterance": 15,
+      "start_sample": 6010880,
+      "end_source_sample": 6406400,
+      "end_scoring_bin_sample": 6432000,
+      "arms": {
+        "clean": {
+          "hypothesis_words_sha256": "b10d7a806cff599102d2e3d830fb5ff92790646b9424b64a25d22747d45546b7",
+          "matched": {
+            "reference_characters": 55,
+            "hypothesis_characters": 54,
+            "edits": 33,
+            "reference_words": 20,
+            "hypothesis_words": 30,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 6,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 46,
+            "hypothesis_characters": 54,
+            "edits": 52,
+            "reference_words": 14,
+            "hypothesis_words": 30,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "hypothesis_words_sha256": "67355e659333585e79cfa435562ec00efe70be8d2926969af540f1c210d42477",
+          "matched": {
+            "reference_characters": 55,
+            "hypothesis_characters": 51,
+            "edits": 33,
+            "reference_words": 20,
+            "hypothesis_words": 31,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 6,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 46,
+            "hypothesis_characters": 51,
+            "edits": 50,
+            "reference_words": 14,
+            "hypothesis_words": 31,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "hypothesis_words_sha256": "e0e2ce1a703dfe676d759ea349bd9136c732eaa2f6678e54d196013a074b3c6c",
+          "matched": {
+            "reference_characters": 55,
+            "hypothesis_characters": 34,
+            "edits": 50,
+            "reference_words": 20,
+            "hypothesis_words": 17,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 46,
+            "hypothesis_characters": 34,
+            "edits": 44,
+            "reference_words": 14,
+            "hypothesis_words": 17,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "hypothesis_words_sha256": "17a0f85178700125e09047a6c8e42dce2dddb5bdfda7a097abd105f45246b63c",
+          "matched": {
+            "reference_characters": 55,
+            "hypothesis_characters": 33,
+            "edits": 51,
+            "reference_words": 20,
+            "hypothesis_words": 17,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 46,
+            "hypothesis_characters": 33,
+            "edits": 42,
+            "reference_words": 14,
+            "hypothesis_words": 17,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 15,
+      "source_filename_sha256": "3aa69c51c442c6bc4d3f1a696818e02ad9818a883f5c95b9e6325cfccfb8e7c5",
+      "reference_words_sha256": "bd580ebcf27ea9858545588b670375bf4a6810c037f778333046b8ccb59d27ab",
+      "rotated_reference_utterance": 16,
+      "start_sample": 6432000,
+      "end_source_sample": 6900480,
+      "end_scoring_bin_sample": 6926080,
+      "arms": {
+        "clean": {
+          "hypothesis_words_sha256": "b96496305373b3518f2c0d751821c94d1942a72bc5a29eea0d27d16687061f66",
+          "matched": {
+            "reference_characters": 46,
+            "hypothesis_characters": 41,
+            "edits": 9,
+            "reference_words": 14,
+            "hypothesis_words": 20,
+            "exact_ordered_words": 4,
+            "longest_contiguous_syllables": 27,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 56,
+            "hypothesis_characters": 41,
+            "edits": 53,
+            "reference_words": 16,
+            "hypothesis_words": 20,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "hypothesis_words_sha256": "c90a744842b90baf7ec3637fe255e5356d4a484d81ba6f932a6bd4130235e988",
+          "matched": {
+            "reference_characters": 46,
+            "hypothesis_characters": 41,
+            "edits": 9,
+            "reference_words": 14,
+            "hypothesis_words": 20,
+            "exact_ordered_words": 4,
+            "longest_contiguous_syllables": 29,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 56,
+            "hypothesis_characters": 41,
+            "edits": 53,
+            "reference_words": 16,
+            "hypothesis_words": 20,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "hypothesis_words_sha256": "e4f20819214f53668a228d2a71b307fcb1852d1549e74a933eb4c38ca916b6e8",
+          "matched": {
+            "reference_characters": 46,
+            "hypothesis_characters": 26,
+            "edits": 44,
+            "reference_words": 14,
+            "hypothesis_words": 12,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 56,
+            "hypothesis_characters": 26,
+            "edits": 54,
+            "reference_words": 16,
+            "hypothesis_words": 12,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "hypothesis_words_sha256": "e5b5d128ed0febf1ca7f87f1ef0d2c9485936aea33a5912718f5490f90d7ea5e",
+          "matched": {
+            "reference_characters": 46,
+            "hypothesis_characters": 18,
+            "edits": 44,
+            "reference_words": 14,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 56,
+            "hypothesis_characters": 18,
+            "edits": 54,
+            "reference_words": 16,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 16,
+      "source_filename_sha256": "3d5534aa63ab15e78e6dd4191cf9ba99d83742c560347467fd06bf0c0dd29c19",
+      "reference_words_sha256": "d18af76600602db9850841a204c3a13dc71009185f05f2c97f71178815425c77",
+      "rotated_reference_utterance": 17,
+      "start_sample": 6926080,
+      "end_source_sample": 7350400,
+      "end_scoring_bin_sample": 7376000,
+      "arms": {
+        "clean": {
+          "hypothesis_words_sha256": "e02c0ced9e4871021448e01c50dd0dd98d87f958860b9421085e5bc18e32e2cd",
+          "matched": {
+            "reference_characters": 56,
+            "hypothesis_characters": 48,
+            "edits": 39,
+            "reference_words": 16,
+            "hypothesis_words": 25,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 10,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 41,
+            "hypothesis_characters": 48,
+            "edits": 46,
+            "reference_words": 10,
+            "hypothesis_words": 25,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "hypothesis_words_sha256": "8c0e7bf6f0a339c1b4a5e7f34e74ca05be0b1a637f501fba28a8c9676716c802",
+          "matched": {
+            "reference_characters": 56,
+            "hypothesis_characters": 48,
+            "edits": 41,
+            "reference_words": 16,
+            "hypothesis_words": 27,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 3,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 41,
+            "hypothesis_characters": 48,
+            "edits": 45,
+            "reference_words": 10,
+            "hypothesis_words": 27,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "hypothesis_words_sha256": "a6be3983eb8eb930837ac7b916d5295d927c909b4b5d3517129b99718325b96e",
+          "matched": {
+            "reference_characters": 56,
+            "hypothesis_characters": 40,
+            "edits": 53,
+            "reference_words": 16,
+            "hypothesis_words": 18,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 41,
+            "hypothesis_characters": 40,
+            "edits": 40,
+            "reference_words": 10,
+            "hypothesis_words": 18,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "hypothesis_words_sha256": "771bbbc2cba09a2ac040e0d62412274db96bfb944df090976ce3db9c8d59726e",
+          "matched": {
+            "reference_characters": 56,
+            "hypothesis_characters": 28,
+            "edits": 53,
+            "reference_words": 16,
+            "hypothesis_words": 15,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 41,
+            "hypothesis_characters": 28,
+            "edits": 40,
+            "reference_words": 10,
+            "hypothesis_words": 15,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 17,
+      "source_filename_sha256": "4e9b06209db1e1f832375ac7c50892af83d531497d3518f8cdc90102688615ae",
+      "reference_words_sha256": "8ec73afc8a8d94cd5c1334572aceccdff12a32d2cf2068ea3f756be454478f18",
+      "rotated_reference_utterance": 18,
+      "start_sample": 7376000,
+      "end_source_sample": 7754240,
+      "end_scoring_bin_sample": 7779840,
+      "arms": {
+        "clean": {
+          "hypothesis_words_sha256": "a8b05795cddd5f815388ff1d10f53a36918cbd75833cc77cefa6236692301bbf",
+          "matched": {
+            "reference_characters": 41,
+            "hypothesis_characters": 40,
+            "edits": 6,
+            "reference_words": 10,
+            "hypothesis_words": 18,
+            "exact_ordered_words": 3,
+            "longest_contiguous_syllables": 16,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 32,
+            "hypothesis_characters": 40,
+            "edits": 37,
+            "reference_words": 10,
+            "hypothesis_words": 18,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "hypothesis_words_sha256": "fa318c290377c03140eb1cff8423aaa65766205e835ac460a7806f53229e8326",
+          "matched": {
+            "reference_characters": 41,
+            "hypothesis_characters": 41,
+            "edits": 9,
+            "reference_words": 10,
+            "hypothesis_words": 19,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 15,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 32,
+            "hypothesis_characters": 41,
+            "edits": 38,
+            "reference_words": 10,
+            "hypothesis_words": 19,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "hypothesis_words_sha256": "db739e39fb165119dedbf143dbac26df757f25047fe8c15e0ed34db08cd71b65",
+          "matched": {
+            "reference_characters": 41,
+            "hypothesis_characters": 40,
+            "edits": 38,
+            "reference_words": 10,
+            "hypothesis_words": 18,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 32,
+            "hypothesis_characters": 40,
+            "edits": 37,
+            "reference_words": 10,
+            "hypothesis_words": 18,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "hypothesis_words_sha256": "d62c7b7e3098c6f6bb0291b706abfc5c08cadee92427778fb4b5bb027dc6ceda",
+          "matched": {
+            "reference_characters": 41,
+            "hypothesis_characters": 29,
+            "edits": 40,
+            "reference_words": 10,
+            "hypothesis_words": 16,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 32,
+            "hypothesis_characters": 29,
+            "edits": 32,
+            "reference_words": 10,
+            "hypothesis_words": 16,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 18,
+      "source_filename_sha256": "7118657e1426633c7e81e0e4dae6acafc46b11ffd9d101b85a615242b49c55c3",
+      "reference_words_sha256": "a7458993e34cb0bf4d896b2b1a7f4787361d779008ec586aa1df61cc5deefd80",
+      "rotated_reference_utterance": 19,
+      "start_sample": 7779840,
+      "end_source_sample": 8040960,
+      "end_scoring_bin_sample": 8066560,
+      "arms": {
+        "clean": {
+          "hypothesis_words_sha256": "1b154ea4d6d9b6fcd996abce3baefd0b5edd2520973d85a11b1c5b5e52a86057",
+          "matched": {
+            "reference_characters": 32,
+            "hypothesis_characters": 30,
+            "edits": 26,
+            "reference_words": 10,
+            "hypothesis_words": 14,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 16,
+            "hypothesis_characters": 30,
+            "edits": 29,
+            "reference_words": 4,
+            "hypothesis_words": 14,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "hypothesis_words_sha256": "1a6b7a8ddc296c3a54978f83566abd98cab8bc2f7316d31a635b92f8d72480cb",
+          "matched": {
+            "reference_characters": 32,
+            "hypothesis_characters": 34,
+            "edits": 23,
+            "reference_words": 10,
+            "hypothesis_words": 16,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 5,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 16,
+            "hypothesis_characters": 34,
+            "edits": 32,
+            "reference_words": 4,
+            "hypothesis_words": 16,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "hypothesis_words_sha256": "45dea2b13b5fe727a3dabc96fbbfa3f3b4511b7d91bd7ec756fb105dd3637c7c",
+          "matched": {
+            "reference_characters": 32,
+            "hypothesis_characters": 22,
+            "edits": 32,
+            "reference_words": 10,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 16,
+            "hypothesis_characters": 22,
+            "edits": 22,
+            "reference_words": 4,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "hypothesis_words_sha256": "db5accaea280a0c26f42d006b9bb20a99266f298cd461b633cf3e5fa5ebf398a",
+          "matched": {
+            "reference_characters": 32,
+            "hypothesis_characters": 14,
+            "edits": 31,
+            "reference_words": 10,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 16,
+            "hypothesis_characters": 14,
+            "edits": 15,
+            "reference_words": 4,
+            "hypothesis_words": 9,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 19,
+      "source_filename_sha256": "76cb8c26213f3333739c4a6b3a5f210633c30f03dba1efd6d12fe9fe3af8b0bf",
+      "reference_words_sha256": "bfb751324daa6e47f75d144f1a8db9f913de421854817ceb63b5e2425b67dcdc",
+      "rotated_reference_utterance": 20,
+      "start_sample": 8066560,
+      "end_source_sample": 8262400,
+      "end_scoring_bin_sample": 8288000,
+      "arms": {
+        "clean": {
+          "hypothesis_words_sha256": "93ba102a8d7c87509f635c34491d791ee90a4ae23fd95d11ad65995d6725fcfa",
+          "matched": {
+            "reference_characters": 16,
+            "hypothesis_characters": 15,
+            "edits": 4,
+            "reference_words": 4,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 7,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 32,
+            "hypothesis_characters": 15,
+            "edits": 29,
+            "reference_words": 9,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "hypothesis_words_sha256": "03852f88574b0cec7a4ad2c553486cfb23eb63ba53647c1e3de0a5dc101e998e",
+          "matched": {
+            "reference_characters": 16,
+            "hypothesis_characters": 16,
+            "edits": 9,
+            "reference_words": 4,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 6,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 32,
+            "hypothesis_characters": 16,
+            "edits": 30,
+            "reference_words": 9,
+            "hypothesis_words": 7,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "hypothesis_words_sha256": "131f63fd34bbd3345451847d61a349ac33a4f85b2d10b4971bf560339083faa3",
+          "matched": {
+            "reference_characters": 16,
+            "hypothesis_characters": 14,
+            "edits": 16,
+            "reference_words": 4,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 32,
+            "hypothesis_characters": 14,
+            "edits": 31,
+            "reference_words": 9,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "hypothesis_words_sha256": "5f4329b86e16797263b1018e8422a71357694e0030fd00c8950f937311adac50",
+          "matched": {
+            "reference_characters": 16,
+            "hypothesis_characters": 12,
+            "edits": 16,
+            "reference_words": 4,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 32,
+            "hypothesis_characters": 12,
+            "edits": 31,
+            "reference_words": 9,
+            "hypothesis_words": 5,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 20,
+      "source_filename_sha256": "88330557fbf9ea118a5535c9f4e2de54c071cee0fd4548984e38fe8f263ade8e",
+      "reference_words_sha256": "955bea841b08c3a3a30ef5e8044178c2d01c0d5bdb7be4093b19b1ae1539debb",
+      "rotated_reference_utterance": 21,
+      "start_sample": 8288000,
+      "end_source_sample": 8581760,
+      "end_scoring_bin_sample": 8607360,
+      "arms": {
+        "clean": {
+          "hypothesis_words_sha256": "c12e15cc95daf3c67595f9174da4ad03dc045d0d253a0ee34be5913f25443a76",
+          "matched": {
+            "reference_characters": 32,
+            "hypothesis_characters": 32,
+            "edits": 22,
+            "reference_words": 9,
+            "hypothesis_words": 16,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 3,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 52,
+            "hypothesis_characters": 32,
+            "edits": 49,
+            "reference_words": 19,
+            "hypothesis_words": 16,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "hypothesis_words_sha256": "8cd9a79edd584f9d36104adafdd27dfae240cd7bbc944b55f7eee12d7827a571",
+          "matched": {
+            "reference_characters": 32,
+            "hypothesis_characters": 31,
+            "edits": 25,
+            "reference_words": 9,
+            "hypothesis_words": 14,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 3,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 52,
+            "hypothesis_characters": 31,
+            "edits": 49,
+            "reference_words": 19,
+            "hypothesis_words": 14,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "hypothesis_words_sha256": "ad0c60060f9377cafa719d1744f443bb169ad45f3b921b1c5e64b496c799c9c8",
+          "matched": {
+            "reference_characters": 32,
+            "hypothesis_characters": 17,
+            "edits": 31,
+            "reference_words": 9,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 52,
+            "hypothesis_characters": 17,
+            "edits": 51,
+            "reference_words": 19,
+            "hypothesis_words": 8,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "hypothesis_words_sha256": "d1c3a344977b79e6e041b20bc6b165c4bf1c725db65c397852a0560e2abfcebd",
+          "matched": {
+            "reference_characters": 32,
+            "hypothesis_characters": 9,
+            "edits": 32,
+            "reference_words": 9,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 0,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 52,
+            "hypothesis_characters": 9,
+            "edits": 51,
+            "reference_words": 19,
+            "hypothesis_words": 6,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 21,
+      "source_filename_sha256": "953e4e7012c324156d8f293c76b869d159d382ebde369b9fe6bdd89196da57ec",
+      "reference_words_sha256": "b6aac7fcbc5a360cc48749ca93c82fb0fce0678a10270a702c9483ac3f7ff058",
+      "rotated_reference_utterance": 22,
+      "start_sample": 8607360,
+      "end_source_sample": 9033600,
+      "end_scoring_bin_sample": 9059200,
+      "arms": {
+        "clean": {
+          "hypothesis_words_sha256": "3cecb1bebb44e1e12661a8a4e3ee8b8f0fb63435ca93c6c34e6e8edb2eb50d19",
+          "matched": {
+            "reference_characters": 52,
+            "hypothesis_characters": 50,
+            "edits": 40,
+            "reference_words": 19,
+            "hypothesis_words": 29,
+            "exact_ordered_words": 1,
+            "longest_contiguous_syllables": 5,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 79,
+            "hypothesis_characters": 50,
+            "edits": 75,
+            "reference_words": 27,
+            "hypothesis_words": 29,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "hypothesis_words_sha256": "1d61a46d249513af4b58917f0f080be73d12185c71977d69c073e26dd20e43d3",
+          "matched": {
+            "reference_characters": 52,
+            "hypothesis_characters": 45,
+            "edits": 46,
+            "reference_words": 19,
+            "hypothesis_words": 26,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 79,
+            "hypothesis_characters": 45,
+            "edits": 75,
+            "reference_words": 27,
+            "hypothesis_words": 26,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "hypothesis_words_sha256": "aec7b6f025ae5a2f1947c7ddaf8a815ea5c4f8cb93e6e026118c73568fcc7f5b",
+          "matched": {
+            "reference_characters": 52,
+            "hypothesis_characters": 28,
+            "edits": 49,
+            "reference_words": 19,
+            "hypothesis_words": 15,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 79,
+            "hypothesis_characters": 28,
+            "edits": 77,
+            "reference_words": 27,
+            "hypothesis_words": 15,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "hypothesis_words_sha256": "03192f713857f5c5ab19637204190501f7b7081b34dd1b3799f00c72eb5b184f",
+          "matched": {
+            "reference_characters": 52,
+            "hypothesis_characters": 27,
+            "edits": 48,
+            "reference_words": 19,
+            "hypothesis_words": 15,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 79,
+            "hypothesis_characters": 27,
+            "edits": 77,
+            "reference_words": 27,
+            "hypothesis_words": 15,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 22,
+      "source_filename_sha256": "a38f6c29f765f4f2fc099a0220577b3a9393c3afe725d0e4f2873406fade2630",
+      "reference_words_sha256": "b366390682997993511f132bd1939cb5373dd499ff74abe4cd13ed45b0564a68",
+      "rotated_reference_utterance": 23,
+      "start_sample": 9059200,
+      "end_source_sample": 9602560,
+      "end_scoring_bin_sample": 9628160,
+      "arms": {
+        "clean": {
+          "hypothesis_words_sha256": "4306701ff86b071e3f01473bbfb738d327401e969b3cce0e3c4de601b64002c8",
+          "matched": {
+            "reference_characters": 79,
+            "hypothesis_characters": 80,
+            "edits": 22,
+            "reference_words": 27,
+            "hypothesis_words": 41,
+            "exact_ordered_words": 12,
+            "longest_contiguous_syllables": 13,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 47,
+            "hypothesis_characters": 80,
+            "edits": 71,
+            "reference_words": 16,
+            "hypothesis_words": 41,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "hypothesis_words_sha256": "161e5302a8ee90fee2843d8aee178251a322d79e3b464b8dea1e819de66c912f",
+          "matched": {
+            "reference_characters": 79,
+            "hypothesis_characters": 79,
+            "edits": 27,
+            "reference_words": 27,
+            "hypothesis_words": 40,
+            "exact_ordered_words": 8,
+            "longest_contiguous_syllables": 11,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 47,
+            "hypothesis_characters": 79,
+            "edits": 71,
+            "reference_words": 16,
+            "hypothesis_words": 40,
+            "exact_ordered_words": 2,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "hypothesis_words_sha256": "4ef604d59550b5df699bded4bf077cd4c08d01d57a025f54954195fbfa7a3ed6",
+          "matched": {
+            "reference_characters": 79,
+            "hypothesis_characters": 55,
+            "edits": 74,
+            "reference_words": 27,
+            "hypothesis_words": 28,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 3,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 47,
+            "hypothesis_characters": 55,
+            "edits": 53,
+            "reference_words": 16,
+            "hypothesis_words": 28,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "hypothesis_words_sha256": "8ebfb9983a2318655e87a6ed8f2aa1ff3ada2dd1e2c4adf0155f58bd1caee24a",
+          "matched": {
+            "reference_characters": 79,
+            "hypothesis_characters": 32,
+            "edits": 75,
+            "reference_words": 27,
+            "hypothesis_words": 18,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 47,
+            "hypothesis_characters": 32,
+            "edits": 44,
+            "reference_words": 16,
+            "hypothesis_words": 18,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    },
+    {
+      "utterance": 23,
+      "source_filename_sha256": "a93b14b343881af990908aebac79d78ca5b9ac2a8d0e39e4523c1c1fb3f6a8a1",
+      "reference_words_sha256": "02c82d5b60d4161b3e9a46ec21da02d28a47848984f81ee043acb40e3fb42323",
+      "rotated_reference_utterance": 0,
+      "start_sample": 9628160,
+      "end_source_sample": 9996800,
+      "end_scoring_bin_sample": 10022400,
+      "arms": {
+        "clean": {
+          "hypothesis_words_sha256": "0905ae47735ffb6c94143af2ff14c8f9cbaa7736c76e57aad54cffe43c36a4e7",
+          "matched": {
+            "reference_characters": 47,
+            "hypothesis_characters": 44,
+            "edits": 24,
+            "reference_words": 16,
+            "hypothesis_words": 21,
+            "exact_ordered_words": 3,
+            "longest_contiguous_syllables": 9,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 25,
+            "hypothesis_characters": 44,
+            "edits": 43,
+            "reference_words": 8,
+            "hypothesis_words": 21,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "stock": {
+          "hypothesis_words_sha256": "60d2b7a1580f3ee2a0acbf0b9862548d82fd95b0bdb947b6283aee81dd8bf3b9",
+          "matched": {
+            "reference_characters": 47,
+            "hypothesis_characters": 44,
+            "edits": 22,
+            "reference_words": 16,
+            "hypothesis_words": 20,
+            "exact_ordered_words": 3,
+            "longest_contiguous_syllables": 9,
+            "three_or_more": 1
+          },
+          "rotated": {
+            "reference_characters": 25,
+            "hypothesis_characters": 44,
+            "edits": 43,
+            "reference_words": 8,
+            "hypothesis_words": 20,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "baseline": {
+          "hypothesis_words_sha256": "f82e310d936caabc815c64bbd0450bdbd307eae80229eac972651bd233034cfb",
+          "matched": {
+            "reference_characters": 47,
+            "hypothesis_characters": 29,
+            "edits": 43,
+            "reference_words": 16,
+            "hypothesis_words": 15,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 2,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 25,
+            "hypothesis_characters": 29,
+            "edits": 26,
+            "reference_words": 8,
+            "hypothesis_words": 15,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        },
+        "waveform": {
+          "hypothesis_words_sha256": "190b9e9f10d58587986adb8047c8c35d6eb884cc4d5d66a2e201edaa0bff2352",
+          "matched": {
+            "reference_characters": 47,
+            "hypothesis_characters": 26,
+            "edits": 44,
+            "reference_words": 16,
+            "hypothesis_words": 14,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          },
+          "rotated": {
+            "reference_characters": 25,
+            "hypothesis_characters": 26,
+            "edits": 25,
+            "reference_words": 8,
+            "hypothesis_words": 14,
+            "exact_ordered_words": 0,
+            "longest_contiguous_syllables": 1,
+            "three_or_more": 0
+          }
+        }
+      }
+    }
+  ]
+}

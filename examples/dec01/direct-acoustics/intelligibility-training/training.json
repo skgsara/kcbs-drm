@@ -1,0 +1,634 @@
+{
+  "ridge_manifest_sha256": "79cb624920788de01a09a7cae998d05ca47665d0d4e68ada7929eff5e0880a6d",
+  "ridge_fits": 10,
+  "initial_band_arrays": 68,
+  "external_cache_sha256": "03e42cc2770d6db8dd7f3d27f2c8d36de547978c9d8beacba0e4e01d902b66d8",
+  "source_sha256": {
+    "protocol.md": "e03b783e0d3456c7b96bd860ff0bd2827bd93096b1afb1fcbc393f86ab696490",
+    "prepare_ridge.py": "899d45f842816165c185ddcee4a87c921166692e8e8d571761b2eea94cc1db8b",
+    "objective.py": "241865dc09f5ddfd11ff9f25a36d62654f7e569373ae7e8de9d531ac72cd4ef6",
+    "model.py": "ac813459f4ff1b3d69b8a9655be9ffb1ff4150020cb9783e33454613bfa3350a",
+    "inputs.py": "c9761c36759afa9a3adb9560ff24864196876e82b5f2f1b05cdd5221f1ab3f52",
+    "train.py": "339da50de01c351acfb50a62ab2a071375fada9b5dab60ed5cb29f451aba601f",
+    "record_training.py": "5ec741ab1c1d7d7e4925ce0ce6386588f80ca91e4d21b731cece71701dad6b3d",
+    "correction_features.py": "ede31fb1ae697e15ae340e49f7705bb857f88a2458680263590e19425bbb4b8d"
+  },
+  "folds": [
+    {
+      "target": "librivox-ko-hyun-01",
+      "training_receipt_sha256": "d0b41a054dc3cb5e1b6071b2d2bed4f1d69129a922cd6163ef6fc77d554a2cb3",
+      "correction_donors": {
+        "librivox-en-spc160-duringmusic": 2284,
+        "librivox-en-spc160-withaflower": 2412,
+        "librivox-en-spc160-anticipation": 2422,
+        "s01": 2400,
+        "s06": 2400,
+        "s07": 2400,
+        "s12": 2400,
+        "s16": 2400,
+        "s17": 2400,
+        "s21": 2400,
+        "s22": 2400,
+        "s26": 2400,
+        "s31": 2400,
+        "s32": 2400,
+        "s37": 2400
+      },
+      "weights_sha256": "90a1e443c06036b31abaf87bb27facbac4f431da44064456c44eefcf42176627",
+      "epochs": [
+        {
+          "epoch": 1,
+          "blocks": 441,
+          "intelligibility": 0.8931340122605159,
+          "mse": 1.0967228857297746
+        },
+        {
+          "epoch": 2,
+          "blocks": 441,
+          "intelligibility": 0.8534710613777629,
+          "mse": 0.9839468791641616
+        },
+        {
+          "epoch": 3,
+          "blocks": 441,
+          "intelligibility": 0.8362592796213582,
+          "mse": 0.8740547116921873
+        },
+        {
+          "epoch": 4,
+          "blocks": 441,
+          "intelligibility": 0.8205645711920746,
+          "mse": 0.8233683708033054
+        },
+        {
+          "epoch": 5,
+          "blocks": 441,
+          "intelligibility": 0.79718772877084,
+          "mse": 0.8005469379241235
+        },
+        {
+          "epoch": 6,
+          "blocks": 441,
+          "intelligibility": 0.7827747824579648,
+          "mse": 0.7753924555789315
+        },
+        {
+          "epoch": 7,
+          "blocks": 441,
+          "intelligibility": 0.7723623086501971,
+          "mse": 0.753307632983677
+        },
+        {
+          "epoch": 8,
+          "blocks": 441,
+          "intelligibility": 0.7656583201600888,
+          "mse": 0.7341305016119735
+        },
+        {
+          "epoch": 9,
+          "blocks": 441,
+          "intelligibility": 0.7551429064155344,
+          "mse": 0.7279843811680671
+        },
+        {
+          "epoch": 10,
+          "blocks": 441,
+          "intelligibility": 0.7442124146019682,
+          "mse": 0.7108100725679981
+        },
+        {
+          "epoch": 11,
+          "blocks": 441,
+          "intelligibility": 0.7319383710899646,
+          "mse": 0.6995806198001179
+        },
+        {
+          "epoch": 12,
+          "blocks": 441,
+          "intelligibility": 0.72576223382905,
+          "mse": 0.7019866291357546
+        },
+        {
+          "epoch": 13,
+          "blocks": 441,
+          "intelligibility": 0.7197662620908095,
+          "mse": 0.6758281715602832
+        },
+        {
+          "epoch": 14,
+          "blocks": 441,
+          "intelligibility": 0.7076279632106612,
+          "mse": 0.650264964893021
+        },
+        {
+          "epoch": 15,
+          "blocks": 441,
+          "intelligibility": 0.7079935315336142,
+          "mse": 0.6632683429858581
+        },
+        {
+          "epoch": 16,
+          "blocks": 441,
+          "intelligibility": 0.7068568366787782,
+          "mse": 0.6714399450219948
+        },
+        {
+          "epoch": 17,
+          "blocks": 441,
+          "intelligibility": 0.700870133356408,
+          "mse": 0.659312008730138
+        },
+        {
+          "epoch": 18,
+          "blocks": 441,
+          "intelligibility": 0.6950849111079908,
+          "mse": 0.6580905622365524
+        }
+      ],
+      "gradient_check": {
+        "intelligibility": {
+          "directions": 8,
+          "maximum_relative_error": 1.2738885917905874e-07
+        },
+        "mse": {
+          "directions": 8,
+          "maximum_relative_error": 2.8410716995061336e-09
+        }
+      },
+      "predictions": {
+        "librivox-ko-hyun-01": {
+          "sha256": "e7ecea70ad51e4dac7fbd405cdc91c01513e50260e40e66b7ac30dc5283a2b7b",
+          "frames": 7500,
+          "ridge_sha256": "14dd158f82bed80704156c3f77bc1ec2573fe45425a6528e8245f310083ae19a"
+        },
+        "s02": {
+          "sha256": "36100a73eb77d743f28cf294f1d5cec04ee30da676244d9ecbe5e80a5fdb2f43",
+          "frames": 3000,
+          "ridge_sha256": "31ed825311193f212acfd4cef048d082ea452ea3020b42e5e8d6bebc8a14523f"
+        },
+        "s11": {
+          "sha256": "ec063723030ac3f9f9d0e37548c1c070a8fa7a563858bc5a683e27a637a1d91a",
+          "frames": 3000,
+          "ridge_sha256": "5539c3ac77c7e0c881394161f747c1a90ee16f76975e63d53a9d64aeeff8dc1f"
+        },
+        "s27": {
+          "sha256": "49099384196347b9cbd5087ea486e42023236e70a0fbbf6088cffad0156fca48",
+          "frames": 3000,
+          "ridge_sha256": "481ad09b3ed11f02236233ccbc819acd7b59930ae867d8940cc22d5a34d9a8ec"
+        },
+        "s36": {
+          "sha256": "f5ee2e2f033def08be15cb82df85965f4ad67aac3c524a1f4bd0e4283da3a6e5",
+          "frames": 3000,
+          "ridge_sha256": "8308f27c15848e6533230f1c6176bbf3ba3ca728f521c486d2bbe417bee24083"
+        }
+      }
+    },
+    {
+      "target": "librivox-en-spc160-duringmusic",
+      "training_receipt_sha256": "95a1f8842518f9a1eeeb1b332b8289c52510c7a1e31af7c532ef62f67b648299",
+      "correction_donors": {
+        "librivox-ko-hyun-01": 7500,
+        "librivox-en-spc160-withaflower": 2412,
+        "librivox-en-spc160-anticipation": 2422,
+        "s01": 2400,
+        "s06": 2400,
+        "s07": 2400,
+        "s12": 2400,
+        "s16": 2400,
+        "s17": 2400,
+        "s21": 2400,
+        "s22": 2400,
+        "s26": 2400,
+        "s31": 2400,
+        "s32": 2400,
+        "s37": 2400
+      },
+      "weights_sha256": "959a04430f535590fa78c70d02e16229f236987d2a6794b0d3e46367a2320af7",
+      "epochs": [
+        {
+          "epoch": 1,
+          "blocks": 768,
+          "intelligibility": 0.9018053835943544,
+          "mse": 1.1386149891962607
+        },
+        {
+          "epoch": 2,
+          "blocks": 768,
+          "intelligibility": 0.8525769611500157,
+          "mse": 0.9092151491592327
+        },
+        {
+          "epoch": 3,
+          "blocks": 768,
+          "intelligibility": 0.8274968130887975,
+          "mse": 0.8323130924254656
+        },
+        {
+          "epoch": 4,
+          "blocks": 768,
+          "intelligibility": 0.8042216663174909,
+          "mse": 0.7889785735557476
+        },
+        {
+          "epoch": 5,
+          "blocks": 768,
+          "intelligibility": 0.7875509581879253,
+          "mse": 0.7617750056087971
+        },
+        {
+          "epoch": 6,
+          "blocks": 768,
+          "intelligibility": 0.7738514417935022,
+          "mse": 0.7363164176543554
+        },
+        {
+          "epoch": 7,
+          "blocks": 768,
+          "intelligibility": 0.7596791201410275,
+          "mse": 0.7292129620909691
+        },
+        {
+          "epoch": 8,
+          "blocks": 768,
+          "intelligibility": 0.7479688715589238,
+          "mse": 0.6986886157343785
+        },
+        {
+          "epoch": 9,
+          "blocks": 768,
+          "intelligibility": 0.7365972165547526,
+          "mse": 0.6824370389804244
+        },
+        {
+          "epoch": 10,
+          "blocks": 768,
+          "intelligibility": 0.7260730283659479,
+          "mse": 0.6757528884336352
+        },
+        {
+          "epoch": 11,
+          "blocks": 768,
+          "intelligibility": 0.7177321757477434,
+          "mse": 0.6693070409819484
+        },
+        {
+          "epoch": 12,
+          "blocks": 768,
+          "intelligibility": 0.7073473486300487,
+          "mse": 0.6608997803802291
+        },
+        {
+          "epoch": 13,
+          "blocks": 768,
+          "intelligibility": 0.6886049690907686,
+          "mse": 0.6350852384542426
+        },
+        {
+          "epoch": 14,
+          "blocks": 768,
+          "intelligibility": 0.6794600645165724,
+          "mse": 0.6279629493753115
+        },
+        {
+          "epoch": 15,
+          "blocks": 768,
+          "intelligibility": 0.6793442066482869,
+          "mse": 0.6259391612062851
+        },
+        {
+          "epoch": 16,
+          "blocks": 768,
+          "intelligibility": 0.6756059258269055,
+          "mse": 0.6235210665812095
+        },
+        {
+          "epoch": 17,
+          "blocks": 768,
+          "intelligibility": 0.6721236483860026,
+          "mse": 0.6205135757724444
+        },
+        {
+          "epoch": 18,
+          "blocks": 768,
+          "intelligibility": 0.6682161315400266,
+          "mse": 0.613641595778366
+        }
+      ],
+      "gradient_check": {
+        "intelligibility": {
+          "directions": 8,
+          "maximum_relative_error": 1.2738885917905874e-07
+        },
+        "mse": {
+          "directions": 8,
+          "maximum_relative_error": 2.8410716995061336e-09
+        }
+      },
+      "predictions": {
+        "librivox-en-spc160-duringmusic": {
+          "sha256": "18eea18c7c243145b5a0a900543e90954e2d7110176a1ab1c2ae822ed431a614",
+          "frames": 2284,
+          "ridge_sha256": "802a9b1b439881f7cc0c6209f031bc6810cfcbde26b5db6326ad2cd94b8d1df1"
+        }
+      }
+    },
+    {
+      "target": "librivox-en-spc160-withaflower",
+      "training_receipt_sha256": "065bbd71258fdc531a214db26763bf0ac46940921a01f9f91ddcb88ecdc44b2b",
+      "correction_donors": {
+        "librivox-ko-hyun-01": 7500,
+        "librivox-en-spc160-duringmusic": 2284,
+        "librivox-en-spc160-anticipation": 2422,
+        "s01": 2400,
+        "s06": 2400,
+        "s07": 2400,
+        "s12": 2400,
+        "s16": 2400,
+        "s17": 2400,
+        "s21": 2400,
+        "s22": 2400,
+        "s26": 2400,
+        "s31": 2400,
+        "s32": 2400,
+        "s37": 2400
+      },
+      "weights_sha256": "4ba2bbc20fdb5af0d106cd6952694c27b5aa273ba206024f7a4091a3230a3a61",
+      "epochs": [
+        {
+          "epoch": 1,
+          "blocks": 759,
+          "intelligibility": 0.9001238846134699,
+          "mse": 1.1443651397865908
+        },
+        {
+          "epoch": 2,
+          "blocks": 759,
+          "intelligibility": 0.8521092510117958,
+          "mse": 0.9203141067024905
+        },
+        {
+          "epoch": 3,
+          "blocks": 759,
+          "intelligibility": 0.8275820408403058,
+          "mse": 0.8580816689687284
+        },
+        {
+          "epoch": 4,
+          "blocks": 759,
+          "intelligibility": 0.8103600186791405,
+          "mse": 0.8136458212364961
+        },
+        {
+          "epoch": 5,
+          "blocks": 759,
+          "intelligibility": 0.7893502659573591,
+          "mse": 0.771976466078375
+        },
+        {
+          "epoch": 6,
+          "blocks": 759,
+          "intelligibility": 0.7764293135933358,
+          "mse": 0.7506123964965579
+        },
+        {
+          "epoch": 7,
+          "blocks": 759,
+          "intelligibility": 0.7589792013031661,
+          "mse": 0.7362040895404238
+        },
+        {
+          "epoch": 8,
+          "blocks": 759,
+          "intelligibility": 0.7470969198804395,
+          "mse": 0.7112298214388459
+        },
+        {
+          "epoch": 9,
+          "blocks": 759,
+          "intelligibility": 0.73358435531962,
+          "mse": 0.6989579740249121
+        },
+        {
+          "epoch": 10,
+          "blocks": 759,
+          "intelligibility": 0.7252574116598465,
+          "mse": 0.6849975958957345
+        },
+        {
+          "epoch": 11,
+          "blocks": 759,
+          "intelligibility": 0.7177303835107086,
+          "mse": 0.6733190550791573
+        },
+        {
+          "epoch": 12,
+          "blocks": 759,
+          "intelligibility": 0.7045349496108829,
+          "mse": 0.6528771050048597
+        },
+        {
+          "epoch": 13,
+          "blocks": 759,
+          "intelligibility": 0.6859973379443236,
+          "mse": 0.6409806342935374
+        },
+        {
+          "epoch": 14,
+          "blocks": 759,
+          "intelligibility": 0.6802384401099572,
+          "mse": 0.6336314991528809
+        },
+        {
+          "epoch": 15,
+          "blocks": 759,
+          "intelligibility": 0.6804784178341459,
+          "mse": 0.6311085711825978
+        },
+        {
+          "epoch": 16,
+          "blocks": 759,
+          "intelligibility": 0.6736917174391194,
+          "mse": 0.6222854588028628
+        },
+        {
+          "epoch": 17,
+          "blocks": 759,
+          "intelligibility": 0.6726209121740684,
+          "mse": 0.6254013358996948
+        },
+        {
+          "epoch": 18,
+          "blocks": 759,
+          "intelligibility": 0.6674260786178864,
+          "mse": 0.623657611597511
+        }
+      ],
+      "gradient_check": {
+        "intelligibility": {
+          "directions": 8,
+          "maximum_relative_error": 1.2738885917905874e-07
+        },
+        "mse": {
+          "directions": 8,
+          "maximum_relative_error": 2.8410716995061336e-09
+        }
+      },
+      "predictions": {
+        "librivox-en-spc160-withaflower": {
+          "sha256": "9b540a1e39c7337906f50081c60f6b5db414ea748aea80e857ed67e4f23b8287",
+          "frames": 2412,
+          "ridge_sha256": "18b836a173041627015d05062aced66dd8bbcbd6a86e05d00c7f8adb6cb8ebfb"
+        }
+      }
+    },
+    {
+      "target": "librivox-en-spc160-anticipation",
+      "training_receipt_sha256": "984e139066d4084fceaed3b457a100566df1bb04cbef4d8607905f8a65128248",
+      "correction_donors": {
+        "librivox-ko-hyun-01": 7500,
+        "librivox-en-spc160-duringmusic": 2284,
+        "librivox-en-spc160-withaflower": 2412,
+        "s01": 2400,
+        "s06": 2400,
+        "s07": 2400,
+        "s12": 2400,
+        "s16": 2400,
+        "s17": 2400,
+        "s21": 2400,
+        "s22": 2400,
+        "s26": 2400,
+        "s31": 2400,
+        "s32": 2400,
+        "s37": 2400
+      },
+      "weights_sha256": "a137e5f4cf90093a55b4da68bc03aa4f38801b583ba607b67746043321d96947",
+      "epochs": [
+        {
+          "epoch": 1,
+          "blocks": 759,
+          "intelligibility": 0.8990384743763665,
+          "mse": 1.0803213545142112
+        },
+        {
+          "epoch": 2,
+          "blocks": 759,
+          "intelligibility": 0.8486389164026112,
+          "mse": 0.869554409239446
+        },
+        {
+          "epoch": 3,
+          "blocks": 759,
+          "intelligibility": 0.8197909778890811,
+          "mse": 0.794240169217307
+        },
+        {
+          "epoch": 4,
+          "blocks": 759,
+          "intelligibility": 0.8018814357493559,
+          "mse": 0.7689349718087589
+        },
+        {
+          "epoch": 5,
+          "blocks": 759,
+          "intelligibility": 0.7861410180194852,
+          "mse": 0.7318730636233555
+        },
+        {
+          "epoch": 6,
+          "blocks": 759,
+          "intelligibility": 0.7711862208316704,
+          "mse": 0.7111288527412063
+        },
+        {
+          "epoch": 7,
+          "blocks": 759,
+          "intelligibility": 0.7521443716388359,
+          "mse": 0.6951780469207111
+        },
+        {
+          "epoch": 8,
+          "blocks": 759,
+          "intelligibility": 0.7449564545808463,
+          "mse": 0.6875788262396147
+        },
+        {
+          "epoch": 9,
+          "blocks": 759,
+          "intelligibility": 0.7337672503949946,
+          "mse": 0.6727295671841216
+        },
+        {
+          "epoch": 10,
+          "blocks": 759,
+          "intelligibility": 0.720738364437398,
+          "mse": 0.6521500565003657
+        },
+        {
+          "epoch": 11,
+          "blocks": 759,
+          "intelligibility": 0.7124301179374144,
+          "mse": 0.6403303743979363
+        },
+        {
+          "epoch": 12,
+          "blocks": 759,
+          "intelligibility": 0.7039108637390742,
+          "mse": 0.6326176556359795
+        },
+        {
+          "epoch": 13,
+          "blocks": 759,
+          "intelligibility": 0.6814538399605135,
+          "mse": 0.6114670731647527
+        },
+        {
+          "epoch": 14,
+          "blocks": 759,
+          "intelligibility": 0.6760984136179143,
+          "mse": 0.6030530154469456
+        },
+        {
+          "epoch": 15,
+          "blocks": 759,
+          "intelligibility": 0.6751460022739267,
+          "mse": 0.6018109616868895
+        },
+        {
+          "epoch": 16,
+          "blocks": 759,
+          "intelligibility": 0.6706901467741256,
+          "mse": 0.6031884975898251
+        },
+        {
+          "epoch": 17,
+          "blocks": 759,
+          "intelligibility": 0.6642571666918322,
+          "mse": 0.5961429104503435
+        },
+        {
+          "epoch": 18,
+          "blocks": 759,
+          "intelligibility": 0.6636814844976316,
+          "mse": 0.597668859405794
+        }
+      ],
+      "gradient_check": {
+        "intelligibility": {
+          "directions": 8,
+          "maximum_relative_error": 1.2738885917905874e-07
+        },
+        "mse": {
+          "directions": 8,
+          "maximum_relative_error": 2.8410716995061336e-09
+        }
+      },
+      "predictions": {
+        "librivox-en-spc160-anticipation": {
+          "sha256": "60e9b759ab9a4ac8d10256f8ccd3320a8428cab616ab2dd1e3892f98a76872b2",
+          "frames": 2422,
+          "ridge_sha256": "cdb8c457328d5e1135c815cdc42e5fbf380627d709122221418dc0f643ebb93a"
+        }
+      }
+    }
+  ]
+}

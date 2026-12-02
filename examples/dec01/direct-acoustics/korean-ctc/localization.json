@@ -1,0 +1,329 @@
+{
+  "protocol_sha256": "b5c381ce122bdcd2ffeca1ca358fc9ba0462d0753cf514c10c1d94e6ff229809",
+  "prompt_id": "1566",
+  "model_sha256": "28c6af1c7c51e304d8fbc1bab4dce7adf9d979150741a4fc12f812ae2445fea0",
+  "selected_post_hoc": true,
+  "arms": {
+    "clean": {
+      "source_sha256": "69676386f5263bf6080516612506c87f306d83b4841f3d8791aafa96478e3e52",
+      "listening_excerpt_sha256": "b8f18afa567f9f34615661d0df1423338814970ae6a1f5f95606145389c7fc9d",
+      "conditions": {
+        "original": {
+          "labels_sha256": "320f2f534bd0abd70e16630af734e2fe929fcc04e7256d574b92d71c1041bcec",
+          "nearby_tokens": [
+            [
+              204.05246875,
+              204.63246875,
+              "우리물품의"
+            ],
+            [
+              204.83246875,
+              205.05246875,
+              "팔십"
+            ],
+            [
+              205.23246875,
+              205.67246875,
+              "퍼센트가"
+            ],
+            [
+              208.33246875,
+              208.71246875,
+              "관제를"
+            ],
+            [
+              208.89246875,
+              209.01246875,
+              "통해"
+            ],
+            [
+              209.25246875,
+              209.49246875,
+              "세금이"
+            ],
+            [
+              209.69246875,
+              209.93246875,
+              "부가된"
+            ]
+          ],
+          "percent_at_original": true,
+          "percent_at_shift": false,
+          "eighty_at_original": true,
+          "eighty_at_shift": false
+        }
+      }
+    },
+    "stock": {
+      "source_sha256": "b8b2eb0f972f876286432b673a5f215403b41ed33912d225671f0b155e732a19",
+      "listening_excerpt_sha256": "3a63ceeadd735898d3d97b6ae2dd2329b34cbc406ae9610a044489e6a154b317",
+      "conditions": {
+        "original": {
+          "labels_sha256": "0b70d1b4cab857df942d5996e1ea04deeb95e2595f1355fb9b24e01c7517bd19",
+          "nearby_tokens": [
+            [
+              204.05246875,
+              204.63246875,
+              "우리물품의"
+            ],
+            [
+              204.83246875,
+              205.05246875,
+              "팔십"
+            ],
+            [
+              205.23246875,
+              205.67246875,
+              "퍼센트가"
+            ],
+            [
+              208.33246875,
+              208.71246875,
+              "관세를"
+            ],
+            [
+              208.89246875,
+              209.01246875,
+              "통해"
+            ],
+            [
+              209.25246875,
+              209.49246875,
+              "세금이"
+            ],
+            [
+              209.69246875,
+              209.81246875,
+              "구가"
+            ],
+            [
+              209.93246875,
+              209.93246875,
+              "된"
+            ]
+          ],
+          "percent_at_original": true,
+          "percent_at_shift": false,
+          "eighty_at_original": true,
+          "eighty_at_shift": false
+        }
+      }
+    },
+    "baseline": {
+      "source_sha256": "360e8d5f8343dffd8427ca4b5d746ae7c394dfb4e0b5cdbdfeaf4f252d5d0242",
+      "listening_excerpt_sha256": "9a6af9a7fd0a6ed81aed2cccef56d1df46bd1583d7879925b2d27de0e5c99a2e",
+      "conditions": {
+        "original": {
+          "labels_sha256": "b43c2b67dd3d7e6f759f95a7c27be7ff01f6c429c4a77abe3c371ff6d27b9f32",
+          "nearby_tokens": [
+            [
+              204.85246875,
+              205.05246875,
+              "팔십"
+            ],
+            [
+              205.23246875,
+              205.67246875,
+              "퍼센트가"
+            ],
+            [
+              208.37246875,
+              208.71246875,
+              "상수한"
+            ],
+            [
+              208.91246875,
+              209.37246875,
+              "분아실은"
+            ],
+            [
+              209.67246875,
+              209.67246875,
+              "택"
+            ]
+          ],
+          "percent_at_original": true,
+          "percent_at_shift": false,
+          "eighty_at_original": true,
+          "eighty_at_shift": false
+        },
+        "muted": {
+          "labels_sha256": "075f81a869982c08ea83f008e380ba1d8f946ee63f29e914587a68a70cdc8e15",
+          "nearby_tokens": [
+            [
+              208.37246875,
+              208.71246875,
+              "선수한"
+            ],
+            [
+              208.91246875,
+              209.37246875,
+              "놀아시은"
+            ],
+            [
+              209.67246875,
+              209.81246875,
+              "찍을"
+            ],
+            [
+              210.15246875,
+              210.27246875,
+              "다면"
+            ]
+          ],
+          "percent_at_original": false,
+          "percent_at_shift": false,
+          "eighty_at_original": false,
+          "eighty_at_shift": false
+        },
+        "swapped": {
+          "labels_sha256": "80d2d7276e42de6474d83678fa44e46844e120e908dca4fd407072c9f01a037a",
+          "nearby_tokens": [
+            [
+              204.35246875,
+              204.35246875,
+              "현"
+            ],
+            [
+              204.63246875,
+              204.73246875,
+              "사장"
+            ],
+            [
+              204.91246875,
+              205.19246875,
+              "쏘아시"
+            ],
+            [
+              205.49246875,
+              205.49246875,
+              "민"
+            ],
+            [
+              208.35246875,
+              208.69246875,
+              "상수한"
+            ],
+            [
+              208.85246875,
+              209.03246875,
+              "팔십"
+            ],
+            [
+              209.23246875,
+              209.65246875,
+              "퍼센트가"
+            ]
+          ],
+          "percent_at_original": false,
+          "percent_at_shift": true,
+          "eighty_at_original": false,
+          "eighty_at_shift": true
+        }
+      }
+    },
+    "waveform": {
+      "source_sha256": "48214707ce0e89f39aebe414249150b8e4dc3435875f55b0079498293b2e16dd",
+      "listening_excerpt_sha256": "a090e30fc63c7dd776abead927082df1e6bb58c92a59f8407cb55b984a987dc9",
+      "conditions": {
+        "original": {
+          "labels_sha256": "75d22e5da079372ce89a578f9802808b0dcfecc0628e216a0ca6e9ceac919918",
+          "nearby_tokens": [
+            [
+              204.85246875,
+              205.05246875,
+              "팔십"
+            ],
+            [
+              205.23246875,
+              205.67246875,
+              "퍼센트가"
+            ],
+            [
+              208.37246875,
+              208.71246875,
+              "장수한"
+            ],
+            [
+              208.91246875,
+              209.05246875,
+              "부라"
+            ],
+            [
+              209.67246875,
+              210.13246875,
+              "첫출자"
+            ]
+          ],
+          "percent_at_original": true,
+          "percent_at_shift": false,
+          "eighty_at_original": true,
+          "eighty_at_shift": false
+        },
+        "muted": {
+          "labels_sha256": "1820dbb0281e5fc93b4bcff4dcb7e7e735a68ee304d48b5710c8073c8587e11b",
+          "nearby_tokens": [
+            [
+              208.37246875,
+              208.71246875,
+              "장수한"
+            ],
+            [
+              208.91246875,
+              209.25246875,
+              "부아시"
+            ],
+            [
+              209.49246875,
+              209.49246875,
+              "이"
+            ]
+          ],
+          "percent_at_original": false,
+          "percent_at_shift": false,
+          "eighty_at_original": false,
+          "eighty_at_shift": false
+        },
+        "swapped": {
+          "labels_sha256": "99527a7dea3ad12dc3322bb25eec5be3d54f8514c614b320df79db1fe87af7c3",
+          "nearby_tokens": [
+            [
+              204.35246875,
+              204.73246875,
+              "은사다"
+            ],
+            [
+              204.91246875,
+              205.05246875,
+              "부아"
+            ],
+            [
+              205.39246875,
+              205.77246875,
+              "횡이다"
+            ],
+            [
+              208.59246875,
+              208.69246875,
+              "수한"
+            ],
+            [
+              208.85246875,
+              209.05246875,
+              "탈십"
+            ],
+            [
+              209.23246875,
+              209.67246875,
+              "퍼센트가"
+            ]
+          ],
+          "percent_at_original": false,
+          "percent_at_shift": true,
+          "eighty_at_original": false,
+          "eighty_at_shift": false
+        }
+      }
+    }
+  }
+}

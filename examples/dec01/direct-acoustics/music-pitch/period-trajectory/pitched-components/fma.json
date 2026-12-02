@@ -1,0 +1,1261 @@
+{
+  "protocol_sha256": "eb9c314788b6447d30d71c2fa8b0f4aa19dee2fc09477d8656f2b3e7521e2311",
+  "forecast_sha256": "9feb23a9bc5fb6effaa348743cfe181ae7254206fcc8f2e7f743cdfad5b2964d",
+  "model_sha256": "1fe3694387d6652b721bde1b61a420c34ec0dec2255078084bcdfc08d12d13fb",
+  "scorer_sha256": "1c7361649f1e70babab361e3c64756fcce28e00035731df4ded8b2aed120bc4d",
+  "artists": {
+    "fma-042373": {
+      "artist_id": 9067,
+      "genre": "Electronic",
+      "stock_pcm_sha256": "814a271b35ec86c1b3b4ac9eba2f7bbfb63c411344bd46cd07857f8f47138c00",
+      "words": 1501,
+      "active_words": 1500,
+      "active_stock_words": 1500,
+      "common_reference_gain": 1.0,
+      "arms": {
+        "base": {
+          "peaks": {
+            "f1": 0.1499554367201426,
+            "precision": 0.1495887975105579,
+            "recall": 0.15032387759660487,
+            "matches": 673,
+            "reference_count": 4477,
+            "output_count": 4499,
+            "false_positive": 3826,
+            "missed": 3804,
+            "strongest_correct": 119,
+            "strongest_denominator": 1498,
+            "strongest_accuracy": 0.0794392523364486
+          },
+          "upper_lsd_db": 12.548237623132586,
+          "full_reference_lsd_db": 10.604419708251953,
+          "full_stock_lsd_db": 10.604419708251953,
+          "rail_samples": 0
+        },
+        "candidate": {
+          "peaks": {
+            "f1": 0.1468196502172218,
+            "precision": 0.14644444444444443,
+            "recall": 0.14719678356041993,
+            "matches": 659,
+            "reference_count": 4477,
+            "output_count": 4500,
+            "false_positive": 3841,
+            "missed": 3818,
+            "strongest_correct": 103,
+            "strongest_denominator": 1498,
+            "strongest_accuracy": 0.06875834445927904
+          },
+          "upper_lsd_db": 12.545422636499225,
+          "full_reference_lsd_db": 10.605579376220703,
+          "full_stock_lsd_db": 10.605579376220703,
+          "rail_samples": 0
+        },
+        "shifted": {
+          "peaks": {
+            "f1": 0.15129233511586454,
+            "precision": 0.1509224272060458,
+            "recall": 0.15166406075496985,
+            "matches": 679,
+            "reference_count": 4477,
+            "output_count": 4499,
+            "false_positive": 3820,
+            "missed": 3798,
+            "strongest_correct": 123,
+            "strongest_denominator": 1498,
+            "strongest_accuracy": 0.08210947930574099
+          },
+          "upper_lsd_db": 12.546283200970679,
+          "full_reference_lsd_db": 10.605162620544434,
+          "full_stock_lsd_db": 10.605162620544434,
+          "rail_samples": 0
+        }
+      },
+      "paired_block_bootstrap_95_candidate_minus": {
+        "base": [
+          -0.007619838315637282,
+          0.0012617553519656828
+        ],
+        "shifted": [
+          -0.011175630057730517,
+          0.002282584575496838
+        ]
+      }
+    },
+    "fma-141616": {
+      "artist_id": 13437,
+      "genre": "Electronic",
+      "stock_pcm_sha256": "2cc085d18903e961e2967ebabd962181465aaaf1997ba35af51b615ab273099f",
+      "words": 1499,
+      "active_words": 1499,
+      "active_stock_words": 1499,
+      "common_reference_gain": 1.0,
+      "arms": {
+        "base": {
+          "peaks": {
+            "f1": 0.14813167259786478,
+            "precision": 0.14816462736373748,
+            "recall": 0.14809873248832556,
+            "matches": 666,
+            "reference_count": 4497,
+            "output_count": 4495,
+            "false_positive": 3829,
+            "missed": 3831,
+            "strongest_correct": 107,
+            "strongest_denominator": 1499,
+            "strongest_accuracy": 0.0713809206137425
+          },
+          "upper_lsd_db": 11.141534728138184,
+          "full_reference_lsd_db": 8.69645881652832,
+          "full_stock_lsd_db": 8.69645881652832,
+          "rail_samples": 0
+        },
+        "candidate": {
+          "peaks": {
+            "f1": 0.1474644128113879,
+            "precision": 0.1474972191323693,
+            "recall": 0.14743162108072047,
+            "matches": 663,
+            "reference_count": 4497,
+            "output_count": 4495,
+            "false_positive": 3832,
+            "missed": 3834,
+            "strongest_correct": 100,
+            "strongest_denominator": 1499,
+            "strongest_accuracy": 0.066711140760507
+          },
+          "upper_lsd_db": 11.15943749176348,
+          "full_reference_lsd_db": 8.720149040222168,
+          "full_stock_lsd_db": 8.720149040222168,
+          "rail_samples": 0
+        },
+        "shifted": {
+          "peaks": {
+            "f1": 0.15035587188612098,
+            "precision": 0.15038932146829811,
+            "recall": 0.15032243718034244,
+            "matches": 676,
+            "reference_count": 4497,
+            "output_count": 4495,
+            "false_positive": 3819,
+            "missed": 3821,
+            "strongest_correct": 109,
+            "strongest_denominator": 1499,
+            "strongest_accuracy": 0.07271514342895263
+          },
+          "upper_lsd_db": 11.144937480730778,
+          "full_reference_lsd_db": 8.720107078552246,
+          "full_stock_lsd_db": 8.720107078552246,
+          "rail_samples": 0
+        }
+      },
+      "paired_block_bootstrap_95_candidate_minus": {
+        "base": [
+          -0.007334983706875403,
+          0.0060013503056253244
+        ],
+        "shifted": [
+          -0.011766344018169232,
+          0.005560591039996569
+        ]
+      }
+    },
+    "fma-118505": {
+      "artist_id": 20007,
+      "genre": "Experimental",
+      "stock_pcm_sha256": "647d8a89522ae2457b205792f7a7b826d228214c46d37b63541b02e1e9629030",
+      "words": 1499,
+      "active_words": 1498,
+      "active_stock_words": 1498,
+      "common_reference_gain": 1.0,
+      "arms": {
+        "base": {
+          "peaks": {
+            "f1": 0.1314113308749581,
+            "precision": 0.1308411214953271,
+            "recall": 0.13198653198653199,
+            "matches": 588,
+            "reference_count": 4455,
+            "output_count": 4494,
+            "false_positive": 3906,
+            "missed": 3867,
+            "strongest_correct": 54,
+            "strongest_denominator": 1498,
+            "strongest_accuracy": 0.036048064085447265
+          },
+          "upper_lsd_db": 13.18758849880488,
+          "full_reference_lsd_db": 10.702225685119629,
+          "full_stock_lsd_db": 10.702225685119629,
+          "rail_samples": 0
+        },
+        "candidate": {
+          "peaks": {
+            "f1": 0.16672253883115432,
+            "precision": 0.16599910992434358,
+            "recall": 0.1674523007856341,
+            "matches": 746,
+            "reference_count": 4455,
+            "output_count": 4494,
+            "false_positive": 3748,
+            "missed": 3709,
+            "strongest_correct": 93,
+            "strongest_denominator": 1498,
+            "strongest_accuracy": 0.062082777036048066
+          },
+          "upper_lsd_db": 13.107330299674238,
+          "full_reference_lsd_db": 10.739689826965332,
+          "full_stock_lsd_db": 10.739689826965332,
+          "rail_samples": 0
+        },
+        "shifted": {
+          "peaks": {
+            "f1": 0.14530010059237733,
+            "precision": 0.14470169189670526,
+            "recall": 0.14590347923681257,
+            "matches": 650,
+            "reference_count": 4455,
+            "output_count": 4492,
+            "false_positive": 3842,
+            "missed": 3805,
+            "strongest_correct": 73,
+            "strongest_denominator": 1498,
+            "strongest_accuracy": 0.048731642189586116
+          },
+          "upper_lsd_db": 13.116829587713701,
+          "full_reference_lsd_db": 10.737183570861816,
+          "full_stock_lsd_db": 10.737183570861816,
+          "rail_samples": 0
+        }
+      },
+      "paired_block_bootstrap_95_candidate_minus": {
+        "base": [
+          0.017614717876445862,
+          0.05391559216020861
+        ],
+        "shifted": [
+          -0.0029788707584720215,
+          0.04380122434584877
+        ]
+      }
+    },
+    "fma-068551": {
+      "artist_id": 14132,
+      "genre": "Experimental",
+      "stock_pcm_sha256": "4aa2c860e29eee4172ed03f849df118f9cb99be90effd706a76e51363a4e8494",
+      "words": 1501,
+      "active_words": 1500,
+      "active_stock_words": 1500,
+      "common_reference_gain": 1.0,
+      "arms": {
+        "base": {
+          "peaks": {
+            "f1": 0.13577777777777778,
+            "precision": 0.13577777777777778,
+            "recall": 0.13577777777777778,
+            "matches": 611,
+            "reference_count": 4500,
+            "output_count": 4500,
+            "false_positive": 3889,
+            "missed": 3889,
+            "strongest_correct": 95,
+            "strongest_denominator": 1500,
+            "strongest_accuracy": 0.06333333333333334
+          },
+          "upper_lsd_db": 41.16955594921866,
+          "full_reference_lsd_db": 37.42945861816406,
+          "full_stock_lsd_db": 37.42945861816406,
+          "rail_samples": 0
+        },
+        "candidate": {
+          "peaks": {
+            "f1": 0.13623735970663406,
+            "precision": 0.13625250055567903,
+            "recall": 0.13622222222222222,
+            "matches": 613,
+            "reference_count": 4500,
+            "output_count": 4499,
+            "false_positive": 3886,
+            "missed": 3887,
+            "strongest_correct": 94,
+            "strongest_denominator": 1500,
+            "strongest_accuracy": 0.06266666666666666
+          },
+          "upper_lsd_db": 41.160094287244874,
+          "full_reference_lsd_db": 37.446285247802734,
+          "full_stock_lsd_db": 37.446285247802734,
+          "rail_samples": 0
+        },
+        "shifted": {
+          "peaks": {
+            "f1": 0.13377777777777777,
+            "precision": 0.13377777777777777,
+            "recall": 0.13377777777777777,
+            "matches": 602,
+            "reference_count": 4500,
+            "output_count": 4500,
+            "false_positive": 3898,
+            "missed": 3898,
+            "strongest_correct": 93,
+            "strongest_denominator": 1500,
+            "strongest_accuracy": 0.062
+          },
+          "upper_lsd_db": 41.15923397317524,
+          "full_reference_lsd_db": 37.45064926147461,
+          "full_stock_lsd_db": 37.45064926147461,
+          "rail_samples": 0
+        }
+      },
+      "paired_block_bootstrap_95_candidate_minus": {
+        "base": [
+          -0.004663635354208325,
+          0.005345840757898098
+        ],
+        "shifted": [
+          -0.005160970218725856,
+          0.010232012023034875
+        ]
+      }
+    },
+    "fma-148212": {
+      "artist_id": 22428,
+      "genre": "Folk",
+      "stock_pcm_sha256": "324e38e7d416333cc38884ce4d41e45e362804e705491b281346b5ad26757f77",
+      "words": 1501,
+      "active_words": 1500,
+      "active_stock_words": 1500,
+      "common_reference_gain": 1.0,
+      "arms": {
+        "base": {
+          "peaks": {
+            "f1": 0.17552836484983314,
+            "precision": 0.17533333333333334,
+            "recall": 0.17572383073496659,
+            "matches": 789,
+            "reference_count": 4490,
+            "output_count": 4500,
+            "false_positive": 3711,
+            "missed": 3701,
+            "strongest_correct": 164,
+            "strongest_denominator": 1500,
+            "strongest_accuracy": 0.10933333333333334
+          },
+          "upper_lsd_db": 12.502599938100024,
+          "full_reference_lsd_db": 10.108855247497559,
+          "full_stock_lsd_db": 10.108855247497559,
+          "rail_samples": 0
+        },
+        "candidate": {
+          "peaks": {
+            "f1": 0.203559510567297,
+            "precision": 0.20333333333333334,
+            "recall": 0.20378619153674832,
+            "matches": 915,
+            "reference_count": 4490,
+            "output_count": 4500,
+            "false_positive": 3585,
+            "missed": 3575,
+            "strongest_correct": 182,
+            "strongest_denominator": 1500,
+            "strongest_accuracy": 0.12133333333333333
+          },
+          "upper_lsd_db": 12.453663514698171,
+          "full_reference_lsd_db": 10.146153450012207,
+          "full_stock_lsd_db": 10.146153450012207,
+          "rail_samples": 0
+        },
+        "shifted": {
+          "peaks": {
+            "f1": 0.17552836484983314,
+            "precision": 0.17533333333333334,
+            "recall": 0.17572383073496659,
+            "matches": 789,
+            "reference_count": 4490,
+            "output_count": 4500,
+            "false_positive": 3711,
+            "missed": 3701,
+            "strongest_correct": 156,
+            "strongest_denominator": 1500,
+            "strongest_accuracy": 0.104
+          },
+          "upper_lsd_db": 12.502718746795804,
+          "full_reference_lsd_db": 10.14652156829834,
+          "full_stock_lsd_db": 10.14652156829834,
+          "rail_samples": 0
+        }
+      },
+      "paired_block_bootstrap_95_candidate_minus": {
+        "base": [
+          0.014648818808486215,
+          0.04253496274782014
+        ],
+        "shifted": [
+          0.01640897241448881,
+          0.041299982018277184
+        ]
+      }
+    },
+    "fma-122356": {
+      "artist_id": 20475,
+      "genre": "Folk",
+      "stock_pcm_sha256": "33b8eb21da9ea83a01070963c0cc7d279cc2a47dc397119ae297d7e276c12136",
+      "words": 1499,
+      "active_words": 1498,
+      "active_stock_words": 1498,
+      "common_reference_gain": 1.0,
+      "arms": {
+        "base": {
+          "peaks": {
+            "f1": 0.13932784331181838,
+            "precision": 0.13935886019590382,
+            "recall": 0.13929684023141967,
+            "matches": 626,
+            "reference_count": 4494,
+            "output_count": 4492,
+            "false_positive": 3866,
+            "missed": 3868,
+            "strongest_correct": 58,
+            "strongest_denominator": 1498,
+            "strongest_accuracy": 0.03871829105473965
+          },
+          "upper_lsd_db": 11.94609829807378,
+          "full_reference_lsd_db": 9.435729026794434,
+          "full_stock_lsd_db": 9.435729026794434,
+          "rail_samples": 0
+        },
+        "candidate": {
+          "peaks": {
+            "f1": 0.13664181595638145,
+            "precision": 0.13665702203427554,
+            "recall": 0.13662661326212727,
+            "matches": 614,
+            "reference_count": 4494,
+            "output_count": 4493,
+            "false_positive": 3879,
+            "missed": 3880,
+            "strongest_correct": 56,
+            "strongest_denominator": 1498,
+            "strongest_accuracy": 0.037383177570093455
+          },
+          "upper_lsd_db": 11.956633330737551,
+          "full_reference_lsd_db": 9.45530891418457,
+          "full_stock_lsd_db": 9.45530891418457,
+          "rail_samples": 0
+        },
+        "shifted": {
+          "peaks": {
+            "f1": 0.13684913217623498,
+            "precision": 0.13684913217623498,
+            "recall": 0.13684913217623498,
+            "matches": 615,
+            "reference_count": 4494,
+            "output_count": 4494,
+            "false_positive": 3879,
+            "missed": 3879,
+            "strongest_correct": 58,
+            "strongest_denominator": 1498,
+            "strongest_accuracy": 0.03871829105473965
+          },
+          "upper_lsd_db": 11.960103304698094,
+          "full_reference_lsd_db": 9.4518404006958,
+          "full_stock_lsd_db": 9.4518404006958,
+          "rail_samples": 0
+        }
+      },
+      "paired_block_bootstrap_95_candidate_minus": {
+        "base": [
+          -0.00914774439272706,
+          0.0039856075949143595
+        ],
+        "shifted": [
+          -0.006924309175980405,
+          0.006675567423230972
+        ]
+      }
+    },
+    "fma-154309": {
+      "artist_id": 23208,
+      "genre": "Hip-Hop",
+      "stock_pcm_sha256": "3acb09ba952e04c7044eb741a250d1023173e93fc46e74941c5f9e725ced36bc",
+      "words": 1499,
+      "active_words": 1498,
+      "active_stock_words": 1498,
+      "common_reference_gain": 1.0,
+      "arms": {
+        "base": {
+          "peaks": {
+            "f1": 0.13085568042728385,
+            "precision": 0.1308411214953271,
+            "recall": 0.13087024259959937,
+            "matches": 588,
+            "reference_count": 4493,
+            "output_count": 4494,
+            "false_positive": 3906,
+            "missed": 3905,
+            "strongest_correct": 144,
+            "strongest_denominator": 1498,
+            "strongest_accuracy": 0.09612817089452604
+          },
+          "upper_lsd_db": 15.607909587324336,
+          "full_reference_lsd_db": 14.174776077270508,
+          "full_stock_lsd_db": 14.174776077270508,
+          "rail_samples": 0
+        },
+        "candidate": {
+          "peaks": {
+            "f1": 0.13664181595638145,
+            "precision": 0.13662661326212727,
+            "recall": 0.13665702203427554,
+            "matches": 614,
+            "reference_count": 4493,
+            "output_count": 4494,
+            "false_positive": 3880,
+            "missed": 3879,
+            "strongest_correct": 158,
+            "strongest_denominator": 1498,
+            "strongest_accuracy": 0.1054739652870494
+          },
+          "upper_lsd_db": 15.601135520519296,
+          "full_reference_lsd_db": 14.1965913772583,
+          "full_stock_lsd_db": 14.1965913772583,
+          "rail_samples": 0
+        },
+        "shifted": {
+          "peaks": {
+            "f1": 0.12886712664144223,
+            "precision": 0.12886712664144223,
+            "recall": 0.12886712664144223,
+            "matches": 579,
+            "reference_count": 4493,
+            "output_count": 4493,
+            "false_positive": 3914,
+            "missed": 3914,
+            "strongest_correct": 152,
+            "strongest_denominator": 1498,
+            "strongest_accuracy": 0.10146862483311081
+          },
+          "upper_lsd_db": 15.60367913354697,
+          "full_reference_lsd_db": 14.193302154541016,
+          "full_stock_lsd_db": 14.193302154541016,
+          "rail_samples": 0
+        }
+      },
+      "paired_block_bootstrap_95_candidate_minus": {
+        "base": [
+          -0.0011127214666802117,
+          0.013361541031065571
+        ],
+        "shifted": [
+          0.0008745400310345638,
+          0.015095598717253233
+        ]
+      }
+    },
+    "fma-148028": {
+      "artist_id": 23527,
+      "genre": "Hip-Hop",
+      "stock_pcm_sha256": "9db59a9e60e6ca16a0ba39d28574bd15667abb2888d0d3f17eafa46f4412573a",
+      "words": 1499,
+      "active_words": 1497,
+      "active_stock_words": 1497,
+      "common_reference_gain": 1.0,
+      "arms": {
+        "base": {
+          "peaks": {
+            "f1": 0.15497661990647962,
+            "precision": 0.15497661990647962,
+            "recall": 0.15497661990647962,
+            "matches": 696,
+            "reference_count": 4491,
+            "output_count": 4491,
+            "false_positive": 3795,
+            "missed": 3795,
+            "strongest_correct": 82,
+            "strongest_denominator": 1497,
+            "strongest_accuracy": 0.05477621910487642
+          },
+          "upper_lsd_db": 14.089396680446747,
+          "full_reference_lsd_db": 12.70945930480957,
+          "full_stock_lsd_db": 12.70945930480957,
+          "rail_samples": 0
+        },
+        "candidate": {
+          "peaks": {
+            "f1": 0.17260579064587972,
+            "precision": 0.17264424147917132,
+            "recall": 0.1725673569360944,
+            "matches": 775,
+            "reference_count": 4491,
+            "output_count": 4489,
+            "false_positive": 3714,
+            "missed": 3716,
+            "strongest_correct": 104,
+            "strongest_denominator": 1497,
+            "strongest_accuracy": 0.06947227788911156
+          },
+          "upper_lsd_db": 14.071891788006624,
+          "full_reference_lsd_db": 12.728960990905762,
+          "full_stock_lsd_db": 12.728960990905762,
+          "rail_samples": 0
+        },
+        "shifted": {
+          "peaks": {
+            "f1": 0.1623246492985972,
+            "precision": 0.1623246492985972,
+            "recall": 0.1623246492985972,
+            "matches": 729,
+            "reference_count": 4491,
+            "output_count": 4491,
+            "false_positive": 3762,
+            "missed": 3762,
+            "strongest_correct": 93,
+            "strongest_denominator": 1497,
+            "strongest_accuracy": 0.06212424849699399
+          },
+          "upper_lsd_db": 14.08505045889308,
+          "full_reference_lsd_db": 12.728780746459961,
+          "full_stock_lsd_db": 12.728780746459961,
+          "rail_samples": 0
+        }
+      },
+      "paired_block_bootstrap_95_candidate_minus": {
+        "base": [
+          0.00892512618904056,
+          0.02672015305749613
+        ],
+        "shifted": [
+          0.0007384278717265131,
+          0.019416354599403243
+        ]
+      }
+    },
+    "fma-114223": {
+      "artist_id": 19472,
+      "genre": "Instrumental",
+      "stock_pcm_sha256": "69c7908065997ce9e48e915bd29d7237ac19c367d8ad3230be866f479e405097",
+      "words": 1499,
+      "active_words": 1498,
+      "active_stock_words": 1498,
+      "common_reference_gain": 1.0,
+      "arms": {
+        "base": {
+          "peaks": {
+            "f1": 0.09101023587004896,
+            "precision": 0.09101023587004896,
+            "recall": 0.09101023587004896,
+            "matches": 409,
+            "reference_count": 4494,
+            "output_count": 4494,
+            "false_positive": 4085,
+            "missed": 4085,
+            "strongest_correct": 29,
+            "strongest_denominator": 1498,
+            "strongest_accuracy": 0.019359145527369826
+          },
+          "upper_lsd_db": 16.64468396828032,
+          "full_reference_lsd_db": 15.255831718444824,
+          "full_stock_lsd_db": 15.255831718444824,
+          "rail_samples": 0
+        },
+        "candidate": {
+          "peaks": {
+            "f1": 0.08366711170449488,
+            "precision": 0.08366711170449488,
+            "recall": 0.08366711170449488,
+            "matches": 376,
+            "reference_count": 4494,
+            "output_count": 4494,
+            "false_positive": 4118,
+            "missed": 4118,
+            "strongest_correct": 31,
+            "strongest_denominator": 1498,
+            "strongest_accuracy": 0.02069425901201602
+          },
+          "upper_lsd_db": 16.679843141945987,
+          "full_reference_lsd_db": 15.279765129089355,
+          "full_stock_lsd_db": 15.279765129089355,
+          "rail_samples": 0
+        },
+        "shifted": {
+          "peaks": {
+            "f1": 0.08856252781486426,
+            "precision": 0.08856252781486426,
+            "recall": 0.08856252781486426,
+            "matches": 398,
+            "reference_count": 4494,
+            "output_count": 4494,
+            "false_positive": 4096,
+            "missed": 4096,
+            "strongest_correct": 27,
+            "strongest_denominator": 1498,
+            "strongest_accuracy": 0.018024032042723633
+          },
+          "upper_lsd_db": 16.671193206762076,
+          "full_reference_lsd_db": 15.28228759765625,
+          "full_stock_lsd_db": 15.28228759765625,
+          "rail_samples": 0
+        }
+      },
+      "paired_block_bootstrap_95_candidate_minus": {
+        "base": [
+          -0.015131286159323534,
+          0.0006671114076050727
+        ],
+        "shifted": [
+          -0.013819251336898389,
+          0.00399999999999999
+        ]
+      }
+    },
+    "fma-134455": {
+      "artist_id": 21803,
+      "genre": "Instrumental",
+      "stock_pcm_sha256": "90b785c5e99ed4ba1d6441e546d1955d12747fa3018750ba4f4c2dd20bb08726",
+      "words": 1501,
+      "active_words": 1500,
+      "active_stock_words": 1500,
+      "common_reference_gain": 1.0,
+      "arms": {
+        "base": {
+          "peaks": {
+            "f1": 0.13266666666666665,
+            "precision": 0.13266666666666665,
+            "recall": 0.13266666666666665,
+            "matches": 597,
+            "reference_count": 4500,
+            "output_count": 4500,
+            "false_positive": 3903,
+            "missed": 3903,
+            "strongest_correct": 75,
+            "strongest_denominator": 1500,
+            "strongest_accuracy": 0.05
+          },
+          "upper_lsd_db": 10.933444264255309,
+          "full_reference_lsd_db": 8.781217575073242,
+          "full_stock_lsd_db": 8.781217575073242,
+          "rail_samples": 0
+        },
+        "candidate": {
+          "peaks": {
+            "f1": 0.13377777777777777,
+            "precision": 0.13377777777777777,
+            "recall": 0.13377777777777777,
+            "matches": 602,
+            "reference_count": 4500,
+            "output_count": 4500,
+            "false_positive": 3898,
+            "missed": 3898,
+            "strongest_correct": 79,
+            "strongest_denominator": 1500,
+            "strongest_accuracy": 0.05266666666666667
+          },
+          "upper_lsd_db": 10.930249940656577,
+          "full_reference_lsd_db": 8.797148704528809,
+          "full_stock_lsd_db": 8.797148704528809,
+          "rail_samples": 0
+        },
+        "shifted": {
+          "peaks": {
+            "f1": 0.1328888888888889,
+            "precision": 0.1328888888888889,
+            "recall": 0.1328888888888889,
+            "matches": 598,
+            "reference_count": 4500,
+            "output_count": 4500,
+            "false_positive": 3902,
+            "missed": 3902,
+            "strongest_correct": 73,
+            "strongest_denominator": 1500,
+            "strongest_accuracy": 0.048666666666666664
+          },
+          "upper_lsd_db": 10.932167925649281,
+          "full_reference_lsd_db": 8.797103881835938,
+          "full_stock_lsd_db": 8.797103881835938,
+          "rail_samples": 0
+        }
+      },
+      "paired_block_bootstrap_95_candidate_minus": {
+        "base": [
+          -0.005111111111111094,
+          0.007527368582119641
+        ],
+        "shifted": [
+          -0.006432456411353246,
+          0.008817204301075243
+        ]
+      }
+    },
+    "fma-038781": {
+      "artist_id": 9237,
+      "genre": "International",
+      "stock_pcm_sha256": "6ce87bfde24c54754245e087c397ada61eb7b877b82b3575f49a0c6bce468eb1",
+      "words": 1501,
+      "active_words": 1501,
+      "active_stock_words": 1501,
+      "common_reference_gain": 1.0,
+      "arms": {
+        "base": {
+          "peaks": {
+            "f1": 0.12994224788982675,
+            "precision": 0.1299711175294379,
+            "recall": 0.12991339107261826,
+            "matches": 585,
+            "reference_count": 4503,
+            "output_count": 4501,
+            "false_positive": 3916,
+            "missed": 3918,
+            "strongest_correct": 72,
+            "strongest_denominator": 1501,
+            "strongest_accuracy": 0.047968021319120584
+          },
+          "upper_lsd_db": 11.96989717261664,
+          "full_reference_lsd_db": 8.75668716430664,
+          "full_stock_lsd_db": 8.75668716430664,
+          "rail_samples": 0
+        },
+        "candidate": {
+          "peaks": {
+            "f1": 0.14504664593513994,
+            "precision": 0.14507887136191958,
+            "recall": 0.1450144348212303,
+            "matches": 653,
+            "reference_count": 4503,
+            "output_count": 4501,
+            "false_positive": 3848,
+            "missed": 3850,
+            "strongest_correct": 78,
+            "strongest_denominator": 1501,
+            "strongest_accuracy": 0.0519653564290473
+          },
+          "upper_lsd_db": 11.929080962155497,
+          "full_reference_lsd_db": 8.770519256591797,
+          "full_stock_lsd_db": 8.770519256591797,
+          "rail_samples": 0
+        },
+        "shifted": {
+          "peaks": {
+            "f1": 0.14390406395736177,
+            "precision": 0.14390406395736177,
+            "recall": 0.14390406395736177,
+            "matches": 648,
+            "reference_count": 4503,
+            "output_count": 4503,
+            "false_positive": 3855,
+            "missed": 3855,
+            "strongest_correct": 70,
+            "strongest_denominator": 1501,
+            "strongest_accuracy": 0.046635576282478344
+          },
+          "upper_lsd_db": 11.94234991648201,
+          "full_reference_lsd_db": 8.768899917602539,
+          "full_stock_lsd_db": 8.768899917602539,
+          "rail_samples": 0
+        }
+      },
+      "paired_block_bootstrap_95_candidate_minus": {
+        "base": [
+          0.007072455148592496,
+          0.024091252576128774
+        ],
+        "shifted": [
+          -0.00863137312431235,
+          0.009911027220512222
+        ]
+      }
+    },
+    "fma-073776": {
+      "artist_id": 14991,
+      "genre": "International",
+      "stock_pcm_sha256": "84231d5b6f1b9fd0af9fb6d0a80f42400cfa75b07ea8889e7f17b7afface365c",
+      "words": 1501,
+      "active_words": 1501,
+      "active_stock_words": 1501,
+      "common_reference_gain": 1.0,
+      "arms": {
+        "base": {
+          "peaks": {
+            "f1": 0.1288316303864949,
+            "precision": 0.12886025327704956,
+            "recall": 0.12880302020874973,
+            "matches": 580,
+            "reference_count": 4503,
+            "output_count": 4501,
+            "false_positive": 3921,
+            "missed": 3923,
+            "strongest_correct": 103,
+            "strongest_denominator": 1501,
+            "strongest_accuracy": 0.06862091938707528
+          },
+          "upper_lsd_db": 13.468365381102108,
+          "full_reference_lsd_db": 11.33498477935791,
+          "full_stock_lsd_db": 11.33498477935791,
+          "rail_samples": 0
+        },
+        "candidate": {
+          "peaks": {
+            "f1": 0.14679102820341994,
+            "precision": 0.14679102820341994,
+            "recall": 0.14679102820341994,
+            "matches": 661,
+            "reference_count": 4503,
+            "output_count": 4503,
+            "false_positive": 3842,
+            "missed": 3842,
+            "strongest_correct": 118,
+            "strongest_denominator": 1501,
+            "strongest_accuracy": 0.07861425716189208
+          },
+          "upper_lsd_db": 13.450814959588715,
+          "full_reference_lsd_db": 11.353776931762695,
+          "full_stock_lsd_db": 11.353776931762695,
+          "rail_samples": 0
+        },
+        "shifted": {
+          "peaks": {
+            "f1": 0.13970016657412548,
+            "precision": 0.13971568191914704,
+            "recall": 0.13968465467466135,
+            "matches": 629,
+            "reference_count": 4503,
+            "output_count": 4502,
+            "false_positive": 3873,
+            "missed": 3874,
+            "strongest_correct": 106,
+            "strongest_denominator": 1501,
+            "strongest_accuracy": 0.07061958694203864
+          },
+          "upper_lsd_db": 13.441169485033065,
+          "full_reference_lsd_db": 11.353297233581543,
+          "full_stock_lsd_db": 11.353297233581543,
+          "rail_samples": 0
+        }
+      },
+      "paired_block_bootstrap_95_candidate_minus": {
+        "base": [
+          0.0063796438151243135,
+          0.031222862621656702
+        ],
+        "shifted": [
+          -0.005985796293396232,
+          0.020437143349346546
+        ]
+      }
+    },
+    "fma-012179": {
+      "artist_id": 3222,
+      "genre": "Pop",
+      "stock_pcm_sha256": "9ba3aa16524d8eb334c0dec5d3c75f8cee5229a83d1f86f0a5a361a3d8c6c158",
+      "words": 1501,
+      "active_words": 1500,
+      "active_stock_words": 1500,
+      "common_reference_gain": 1.0,
+      "arms": {
+        "base": {
+          "peaks": {
+            "f1": 0.1413490387820869,
+            "precision": 0.14133333333333334,
+            "recall": 0.14136474772171595,
+            "matches": 636,
+            "reference_count": 4499,
+            "output_count": 4500,
+            "false_positive": 3864,
+            "missed": 3863,
+            "strongest_correct": 112,
+            "strongest_denominator": 1500,
+            "strongest_accuracy": 0.07466666666666667
+          },
+          "upper_lsd_db": 12.425221043028925,
+          "full_reference_lsd_db": 10.453948020935059,
+          "full_stock_lsd_db": 10.453948020935059,
+          "rail_samples": 0
+        },
+        "candidate": {
+          "peaks": {
+            "f1": 0.15023891543504833,
+            "precision": 0.15022222222222223,
+            "recall": 0.15025561235830184,
+            "matches": 676,
+            "reference_count": 4499,
+            "output_count": 4500,
+            "false_positive": 3824,
+            "missed": 3823,
+            "strongest_correct": 129,
+            "strongest_denominator": 1500,
+            "strongest_accuracy": 0.086
+          },
+          "upper_lsd_db": 12.427641399178627,
+          "full_reference_lsd_db": 10.485518455505371,
+          "full_stock_lsd_db": 10.485518455505371,
+          "rail_samples": 0
+        },
+        "shifted": {
+          "peaks": {
+            "f1": 0.14779419935548394,
+            "precision": 0.14777777777777779,
+            "recall": 0.1478106245832407,
+            "matches": 665,
+            "reference_count": 4499,
+            "output_count": 4500,
+            "false_positive": 3835,
+            "missed": 3834,
+            "strongest_correct": 112,
+            "strongest_denominator": 1500,
+            "strongest_accuracy": 0.07466666666666667
+          },
+          "upper_lsd_db": 12.436131030246855,
+          "full_reference_lsd_db": 10.479248046875,
+          "full_stock_lsd_db": 10.479248046875,
+          "rail_samples": 0
+        }
+      },
+      "paired_block_bootstrap_95_candidate_minus": {
+        "base": [
+          0.0008583748326699625,
+          0.01720467137877881
+        ],
+        "shifted": [
+          -0.00818262323288731,
+          0.012399825739150718
+        ]
+      }
+    },
+    "fma-021999": {
+      "artist_id": 5828,
+      "genre": "Pop",
+      "stock_pcm_sha256": "9ee768fb2cd46f3587ec8b024b9d4bf65e70c86bc5536c07a8c0978e5046b37e",
+      "words": 1499,
+      "active_words": 1499,
+      "active_stock_words": 1499,
+      "common_reference_gain": 1.0,
+      "arms": {
+        "base": {
+          "peaks": {
+            "f1": 0.10584834334000445,
+            "precision": 0.10584834334000445,
+            "recall": 0.10584834334000445,
+            "matches": 476,
+            "reference_count": 4497,
+            "output_count": 4497,
+            "false_positive": 4021,
+            "missed": 4021,
+            "strongest_correct": 91,
+            "strongest_denominator": 1499,
+            "strongest_accuracy": 0.06070713809206137
+          },
+          "upper_lsd_db": 12.387764851072639,
+          "full_reference_lsd_db": 9.960236549377441,
+          "full_stock_lsd_db": 9.960236549377441,
+          "rail_samples": 0
+        },
+        "candidate": {
+          "peaks": {
+            "f1": 0.10762730709361797,
+            "precision": 0.10762730709361797,
+            "recall": 0.10762730709361797,
+            "matches": 484,
+            "reference_count": 4497,
+            "output_count": 4497,
+            "false_positive": 4013,
+            "missed": 4013,
+            "strongest_correct": 88,
+            "strongest_denominator": 1499,
+            "strongest_accuracy": 0.05870580386924616
+          },
+          "upper_lsd_db": 12.371857473418526,
+          "full_reference_lsd_db": 9.963730812072754,
+          "full_stock_lsd_db": 9.963730812072754,
+          "rail_samples": 0
+        },
+        "shifted": {
+          "peaks": {
+            "f1": 0.10985101178563486,
+            "precision": 0.10985101178563486,
+            "recall": 0.10985101178563486,
+            "matches": 494,
+            "reference_count": 4497,
+            "output_count": 4497,
+            "false_positive": 4003,
+            "missed": 4003,
+            "strongest_correct": 74,
+            "strongest_denominator": 1499,
+            "strongest_accuracy": 0.049366244162775186
+          },
+          "upper_lsd_db": 12.379315743424318,
+          "full_reference_lsd_db": 9.962766647338867,
+          "full_stock_lsd_db": 9.962766647338867,
+          "rail_samples": 0
+        }
+      },
+      "paired_block_bootstrap_95_candidate_minus": {
+        "base": [
+          -0.003560302625723183,
+          0.008010680907877168
+        ],
+        "shifted": [
+          -0.009129522413811582,
+          0.005114606147459832
+        ]
+      }
+    },
+    "fma-124393": {
+      "artist_id": 20763,
+      "genre": "Rock",
+      "stock_pcm_sha256": "026702594d21fc4090a6255eea16f71ec4f5d8c22dd4eb4d0fd11aeddf6210f2",
+      "words": 1499,
+      "active_words": 1498,
+      "active_stock_words": 1498,
+      "common_reference_gain": 1.0,
+      "arms": {
+        "base": {
+          "peaks": {
+            "f1": 0.17091354178257484,
+            "precision": 0.17093256176274205,
+            "recall": 0.17089452603471295,
+            "matches": 768,
+            "reference_count": 4494,
+            "output_count": 4493,
+            "false_positive": 3725,
+            "missed": 3726,
+            "strongest_correct": 210,
+            "strongest_denominator": 1498,
+            "strongest_accuracy": 0.14018691588785046
+          },
+          "upper_lsd_db": 11.530558856603081,
+          "full_reference_lsd_db": 9.48900318145752,
+          "full_stock_lsd_db": 9.48900318145752,
+          "rail_samples": 0
+        },
+        "candidate": {
+          "peaks": {
+            "f1": 0.17868268802848242,
+            "precision": 0.17868268802848242,
+            "recall": 0.17868268802848242,
+            "matches": 803,
+            "reference_count": 4494,
+            "output_count": 4494,
+            "false_positive": 3691,
+            "missed": 3691,
+            "strongest_correct": 204,
+            "strongest_denominator": 1498,
+            "strongest_accuracy": 0.13618157543391188
+          },
+          "upper_lsd_db": 11.49389739029905,
+          "full_reference_lsd_db": 9.50070858001709,
+          "full_stock_lsd_db": 9.50070858001709,
+          "rail_samples": 0
+        },
+        "shifted": {
+          "peaks": {
+            "f1": 0.1831534438633582,
+            "precision": 0.18317382595148007,
+            "recall": 0.18313306631063642,
+            "matches": 823,
+            "reference_count": 4494,
+            "output_count": 4493,
+            "false_positive": 3670,
+            "missed": 3671,
+            "strongest_correct": 210,
+            "strongest_denominator": 1498,
+            "strongest_accuracy": 0.14018691588785046
+          },
+          "upper_lsd_db": 11.493536923862724,
+          "full_reference_lsd_db": 9.500652313232422,
+          "full_stock_lsd_db": 9.500652313232422,
+          "rail_samples": 0
+        }
+      },
+      "paired_block_bootstrap_95_candidate_minus": {
+        "base": [
+          0.0021717883546429157,
+          0.013765154284114262
+        ],
+        "shifted": [
+          -0.010950036563852706,
+          0.0017858252475908653
+        ]
+      }
+    },
+    "fma-097286": {
+      "artist_id": 17448,
+      "genre": "Rock",
+      "stock_pcm_sha256": "eab3fdf3bfe2b0f27f1d093a966ece9f44b6f11d97c9177c929f3ec5ff95fb51",
+      "words": 1501,
+      "active_words": 1501,
+      "active_stock_words": 1501,
+      "common_reference_gain": 1.0,
+      "arms": {
+        "base": {
+          "peaks": {
+            "f1": 0.09304907839218299,
+            "precision": 0.09304907839218299,
+            "recall": 0.09304907839218299,
+            "matches": 419,
+            "reference_count": 4503,
+            "output_count": 4503,
+            "false_positive": 4084,
+            "missed": 4084,
+            "strongest_correct": 54,
+            "strongest_denominator": 1501,
+            "strongest_accuracy": 0.03597601598934044
+          },
+          "upper_lsd_db": 23.57194170878881,
+          "full_reference_lsd_db": 24.7147216796875,
+          "full_stock_lsd_db": 24.7147216796875,
+          "rail_samples": 0
+        },
+        "candidate": {
+          "peaks": {
+            "f1": 0.09460359760159893,
+            "precision": 0.09460359760159893,
+            "recall": 0.09460359760159893,
+            "matches": 426,
+            "reference_count": 4503,
+            "output_count": 4503,
+            "false_positive": 4077,
+            "missed": 4077,
+            "strongest_correct": 54,
+            "strongest_denominator": 1501,
+            "strongest_accuracy": 0.03597601598934044
+          },
+          "upper_lsd_db": 23.565472780747722,
+          "full_reference_lsd_db": 24.726978302001953,
+          "full_stock_lsd_db": 24.726978302001953,
+          "rail_samples": 0
+        },
+        "shifted": {
+          "peaks": {
+            "f1": 0.09282700421940929,
+            "precision": 0.09282700421940929,
+            "recall": 0.09282700421940929,
+            "matches": 418,
+            "reference_count": 4503,
+            "output_count": 4503,
+            "false_positive": 4085,
+            "missed": 4085,
+            "strongest_correct": 51,
+            "strongest_denominator": 1501,
+            "strongest_accuracy": 0.03397734843437708
+          },
+          "upper_lsd_db": 23.573678681772133,
+          "full_reference_lsd_db": 24.723220825195312,
+          "full_stock_lsd_db": 24.723220825195312,
+          "rail_samples": 0
+        }
+      },
+      "paired_block_bootstrap_95_candidate_minus": {
+        "base": [
+          -0.0027956989247311798,
+          0.005996002664890074
+        ],
+        "shifted": [
+          -0.0028869642460581796,
+          0.00666222518321119
+        ]
+      }
+    }
+  },
+  "median_candidate_f1_minus": {
+    "base": 0.003782549641355555,
+    "shifted": 0.0014595876799839078
+  },
+  "passes_both": true
+}

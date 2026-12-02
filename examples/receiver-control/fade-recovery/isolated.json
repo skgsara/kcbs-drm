@@ -1,0 +1,54 @@
+{
+  "receiver_files": 109,
+  "dream_sha256": "3f24768b2a3075ad8cd4be6ada18dadaf695f69ffbb90b6fd38a175459471a82",
+  "staged_dream_libraries_sha256": {
+    "libspeexdsp.so.1": "1807fc27993c37d92c7e802baf1829f812f80ed4a4ef635411958012cdfffd56",
+    "libfftw3.so.3": "cd2c5964adadc66703a8c88cd308bf4bf75fc674e6490559482fdbfa182dc6cb",
+    "libpcap.so.0.8": "221fe09f13b357ef354caf2209c886f1c1f8161c5b26ff8ab73afa47dd922f28",
+    "libfdk-aac.so.2": "55442f713dddef67ee27c8e3c3f6f76f5e8fd34d6cb4c1c72770a4e41fb32458",
+    "libsndfile.so.1": "643e4862f5847d6e5ecb442222d93735a6d4190283df26d4b63d104141a9a056"
+  },
+  "runtime_manifest_sha256": "b3cec08fa31a534c092b027ebb494096ab85d8476b9b32e5c4db37cc13c4f99a",
+  "protocol_input": "39d8c862b82af3797531f4df53c374c220f89e6d95e8c1746000c445633959f0",
+  "consumed_pairs": 2398720,
+  "sole_signals": [
+    "input.wav"
+  ],
+  "graph": "b77283eca0d6c0239bcc66bc121b75fb19c7717ed16cc636fbcca18935ee3a63",
+  "entrypoints": {
+    "listen": 1,
+    "receive": 1
+  },
+  "checked_pilot_passes": 2,
+  "centered_iq": "0598635a77e0b66ca4eca07aa2d63021cd2c5a873636fae451f8ea362fa27ea5",
+  "projection": "3bac275418905a137216a3e172544d9d89e852e042db8d8281cd51d56df7b217",
+  "estimated_words": 8368,
+  "verified_complete_evs_words": 0,
+  "compared_listening_report": "42f4fb78df4d6280f536816e5d5870df750d90196431a30e252c6bf7042db31e",
+  "signed_wavs": {
+    "speech": [
+      {
+        "wav_sha256": "5d516a202d95710c28bea78f065211dad710d6a6fd68072e5ab554c1b7be364a",
+        "signed_pcm_sha256": "48207a15ad6f1291397131df2294f032c1061bc00d5a8bddef444d200e9b63a3",
+        "timeline_words": 9840,
+        "received_words": 8368,
+        "silence_samples": 942080,
+        "nonzero_samples": 5332112,
+        "rail_samples": 0
+      }
+    ],
+    "music": [
+      {
+        "wav_sha256": "de2338815a93f5684fb77b390c91738eda925b76a0adbed496c0f2ef39eb88af",
+        "signed_pcm_sha256": "d1ec7aa3d2353a536b6d5ef675cafb4f59dcc441f93a3bd77c5df8a90a498cf6",
+        "timeline_words": 9840,
+        "received_words": 8368,
+        "silence_samples": 942080,
+        "nonzero_samples": 5321416,
+        "rail_samples": 0
+      }
+    ]
+  },
+  "checkout_read_guard": true,
+  "verifier": "fd286c8438c8b63d4efba573bb4390f28638395924d66718875e647aa81a3d89"
+}

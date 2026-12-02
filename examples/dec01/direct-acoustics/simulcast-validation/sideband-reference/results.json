@@ -1,0 +1,1085 @@
+{
+  "protocol_sha256": "6faf96586de62f757d4d21f590fc4c71c4eeac781109fed82f13a4552c61257d",
+  "scorer_sha256": "840e278aefb742f501ddc44db8ccaa901ebbad72845e30bd41ab3b7857b92567",
+  "rf_only_freeze_sha256": "faf283bffc390ca6887381387c9bf78f42d0bd8b73ed7cc2a4ed558b8b0ad46d",
+  "frozen_reference_sha256": "2ddf965b43aaa1eaa454e5e50a7c1bc1e44e455cfc589978f2c8492d2ef7907d",
+  "raw_am_iq_sha256": "1ac44532df79af572e19fc87a6fb1a1b5b6410bedd13832d519ab7665d9c4ada",
+  "independent_drm_pulse_sha256": "1528425e5b98e59b81d652807e7417a8e85a17784416746b2f9f9c5385d6fdae",
+  "packaged_drm_wav_sha256": "b9ea54c7423a390d7a803ee7e3aeac2f595c9630ad0aa7b7b78dc6682efb00d4",
+  "am_minus_drm_seconds": -5.28546875,
+  "delay_refit": false,
+  "draws_per_null": 1999,
+  "max_explicit_analytic_permutation_error": 3.0211777676693767e-13,
+  "windows": [
+    {
+      "index": 0,
+      "drm_seconds": [
+        6,
+        12
+      ],
+      "rf_quality": {
+        "drm_seconds": [
+          6,
+          12
+        ],
+        "am_seconds": [
+          0.7145312500000003,
+          6.71453125
+        ],
+        "real_cross_sideband_correlation": [
+          0.681443129326699,
+          0.6622894731394996,
+          0.7608156792255065,
+          0.6246523222586577
+        ],
+        "qualified_bands": 4,
+        "carrier_db": 39.688638073976804,
+        "rms_over_carrier": 0.30126769605907977,
+        "strongest_four_bins_fraction": 0.1084454074570191,
+        "eligible": true
+      },
+      "counts_per_quarter": [
+        66,
+        61,
+        45,
+        57
+      ],
+      "pulse_eligible": true,
+      "fixed": 0.031630646741551575,
+      "wrong_delay_max": 0.022316419339644167,
+      "timing_pass": true,
+      "standardized": [
+        6.529018789971818,
+        5.2246784803920026
+      ],
+      "null_mean": [
+        0.011878255933626168,
+        0.013619731722087598
+      ],
+      "null_sd": [
+        0.0030253230145797553,
+        0.0034472772031921544
+      ],
+      "family_adjusted_p_word_permutation": 0.0005,
+      "family_adjusted_p_sign_permutation": 0.0005,
+      "previously_exposed_fit_or_positive_region": false,
+      "packaged_waveform_estoi": {
+        "fixed": 0.22615576642931468,
+        "shifted": 0.0006299684543243919,
+        "frames": 300,
+        "seconds": 6.0
+      }
+    },
+    {
+      "index": 1,
+      "drm_seconds": [
+        12,
+        19
+      ],
+      "rf_quality": {
+        "drm_seconds": [
+          12,
+          19
+        ],
+        "am_seconds": [
+          6.71453125,
+          13.71453125
+        ],
+        "real_cross_sideband_correlation": [
+          0.9150138845700767,
+          0.8640022208653407,
+          0.8579523313144924,
+          0.7530260536778141
+        ],
+        "qualified_bands": 4,
+        "carrier_db": 41.933557471528815,
+        "rms_over_carrier": 0.32407927781614043,
+        "strongest_four_bins_fraction": 0.14667746207960403,
+        "eligible": true
+      },
+      "counts_per_quarter": [
+        67,
+        58,
+        75,
+        66
+      ],
+      "pulse_eligible": true,
+      "fixed": 0.023785332682192854,
+      "wrong_delay_max": 0.024494484497202956,
+      "timing_pass": false,
+      "standardized": [
+        5.825320067388642,
+        3.776329691862676
+      ],
+      "null_mean": [
+        0.009406855199578467,
+        0.01211344835429908
+      ],
+      "null_sd": [
+        0.0024682725268793566,
+        0.00309080119594553
+      ],
+      "family_adjusted_p_word_permutation": 0.0005,
+      "family_adjusted_p_sign_permutation": 0.0055,
+      "previously_exposed_fit_or_positive_region": true
+    },
+    {
+      "index": 2,
+      "drm_seconds": [
+        19,
+        38
+      ],
+      "rf_quality": {
+        "drm_seconds": [
+          19,
+          38
+        ],
+        "am_seconds": [
+          13.71453125,
+          32.71453125
+        ],
+        "real_cross_sideband_correlation": [
+          0.8327474826171092,
+          0.8357569000054375,
+          0.8423974240589874,
+          0.7939004655904296
+        ],
+        "qualified_bands": 4,
+        "carrier_db": 40.252528704744364,
+        "rms_over_carrier": 0.3196331022979596,
+        "strongest_four_bins_fraction": 0.13955361342493067,
+        "eligible": true
+      },
+      "counts_per_quarter": [
+        126,
+        165,
+        148,
+        191
+      ],
+      "pulse_eligible": true,
+      "fixed": 0.014912874162531288,
+      "wrong_delay_max": 0.013676253025963163,
+      "timing_pass": false,
+      "standardized": [
+        5.409681631801991,
+        3.165554911813592
+      ],
+      "null_mean": [
+        0.006254481030075723,
+        0.008102757802242127
+      ],
+      "null_sd": [
+        0.0016005365420314784,
+        0.002151318347021675
+      ],
+      "family_adjusted_p_word_permutation": 0.0005,
+      "family_adjusted_p_sign_permutation": 0.0325,
+      "previously_exposed_fit_or_positive_region": true
+    },
+    {
+      "index": 3,
+      "drm_seconds": [
+        38,
+        51
+      ],
+      "rf_quality": {
+        "drm_seconds": [
+          38,
+          51
+        ],
+        "am_seconds": [
+          32.71453125,
+          45.71453125
+        ],
+        "real_cross_sideband_correlation": [
+          0.873352911200014,
+          0.8695731313066106,
+          0.8350193661933274,
+          0.7348824211139862
+        ],
+        "qualified_bands": 4,
+        "carrier_db": 39.2304296397035,
+        "rms_over_carrier": 0.3580875845755913,
+        "strongest_four_bins_fraction": 0.15135713248719693,
+        "eligible": true
+      },
+      "counts_per_quarter": [
+        123,
+        126,
+        142,
+        79
+      ],
+      "pulse_eligible": true,
+      "fixed": 0.03545415042886829,
+      "wrong_delay_max": 0.016548788269406013,
+      "timing_pass": true,
+      "standardized": [
+        13.030747360214683,
+        9.031905955837685
+      ],
+      "null_mean": [
+        0.008249468366795614,
+        0.010719339220141899
+      ],
+      "null_sd": [
+        0.002087729990463454,
+        0.0027386037155025167
+      ],
+      "family_adjusted_p_word_permutation": 0.0005,
+      "family_adjusted_p_sign_permutation": 0.0005,
+      "previously_exposed_fit_or_positive_region": true,
+      "packaged_waveform_estoi": {
+        "fixed": 0.2385972020020633,
+        "shifted": 0.04094455462055463,
+        "frames": 650,
+        "seconds": 13.0
+      }
+    },
+    {
+      "index": 4,
+      "drm_seconds": [
+        51,
+        54
+      ],
+      "rf_quality": {
+        "drm_seconds": [
+          51,
+          54
+        ],
+        "am_seconds": [
+          45.71453125,
+          48.71453125
+        ],
+        "real_cross_sideband_correlation": [
+          0.964554558652049,
+          0.9615447469599187,
+          0.9566669556491553,
+          0.9565957962690593
+        ],
+        "qualified_bands": 4,
+        "carrier_db": 40.59695115107242,
+        "rms_over_carrier": 0.2897977255126694,
+        "strongest_four_bins_fraction": 0.208362054417442,
+        "eligible": true
+      },
+      "counts_per_quarter": [
+        7,
+        34,
+        21,
+        31
+      ],
+      "pulse_eligible": false,
+      "timing_pass": false,
+      "previously_exposed_fit_or_positive_region": false
+    },
+    {
+      "index": 5,
+      "drm_seconds": [
+        54,
+        57
+      ],
+      "rf_quality": {
+        "drm_seconds": [
+          54,
+          57
+        ],
+        "am_seconds": [
+          48.71453125,
+          51.71453125
+        ],
+        "real_cross_sideband_correlation": [
+          0.9399531737399665,
+          0.9403844535327862,
+          0.9317437425660017,
+          0.9389255105678438
+        ],
+        "qualified_bands": 4,
+        "carrier_db": 40.340523421973046,
+        "rms_over_carrier": 0.28631986222655464,
+        "strongest_four_bins_fraction": 0.17283067900982538,
+        "eligible": true
+      },
+      "counts_per_quarter": [
+        34,
+        32,
+        31,
+        21
+      ],
+      "pulse_eligible": true,
+      "fixed": 0.05575910842239415,
+      "wrong_delay_max": 0.03241652778391453,
+      "timing_pass": true,
+      "standardized": [
+        7.803522622159732,
+        5.107221927653356
+      ],
+      "null_mean": [
+        0.019610067643593396,
+        0.027194773765446736
+      ],
+      "null_sd": [
+        0.004632400331120718,
+        0.005592929984554642
+      ],
+      "family_adjusted_p_word_permutation": 0.0005,
+      "family_adjusted_p_sign_permutation": 0.0005,
+      "previously_exposed_fit_or_positive_region": true,
+      "packaged_waveform_estoi": {
+        "fixed": 0.2648034756962,
+        "shifted": 0.08583717620480505,
+        "frames": 150,
+        "seconds": 3.0
+      }
+    },
+    {
+      "index": 6,
+      "drm_seconds": [
+        57,
+        76
+      ],
+      "rf_quality": {
+        "drm_seconds": [
+          57,
+          76
+        ],
+        "am_seconds": [
+          51.71453125,
+          70.71453125
+        ],
+        "real_cross_sideband_correlation": [
+          0.8752164859825049,
+          0.8218914837493361,
+          0.6542408970752949,
+          0.4709299456598712
+        ],
+        "qualified_bands": 3,
+        "carrier_db": 38.94421782404656,
+        "rms_over_carrier": 0.28645402064603137,
+        "strongest_four_bins_fraction": 0.1604449459708966,
+        "eligible": true
+      },
+      "counts_per_quarter": [
+        180,
+        179,
+        196,
+        167
+      ],
+      "pulse_eligible": true,
+      "fixed": 0.06476441397837411,
+      "wrong_delay_max": 0.012093727272335774,
+      "timing_pass": true,
+      "standardized": [
+        35.57049423269197,
+        22.512151052660695
+      ],
+      "null_mean": [
+        0.006279240696655572,
+        0.009473970360316001
+      ],
+      "null_sd": [
+        0.0016442046854655804,
+        0.0024560266803790557
+      ],
+      "family_adjusted_p_word_permutation": 0.0005,
+      "family_adjusted_p_sign_permutation": 0.0005,
+      "previously_exposed_fit_or_positive_region": true,
+      "packaged_waveform_estoi": {
+        "fixed": 0.2703065661020052,
+        "shifted": 0.000988853214546226,
+        "frames": 950,
+        "seconds": 19.0
+      }
+    },
+    {
+      "index": 7,
+      "drm_seconds": [
+        76,
+        95
+      ],
+      "rf_quality": {
+        "drm_seconds": [
+          76,
+          95
+        ],
+        "am_seconds": [
+          70.71453125,
+          89.71453125
+        ],
+        "real_cross_sideband_correlation": [
+          0.8429748808011196,
+          0.8274071020114733,
+          0.7136169598885107,
+          0.5387032422877013
+        ],
+        "qualified_bands": 4,
+        "carrier_db": 38.3477328553675,
+        "rms_over_carrier": 0.30261153232491206,
+        "strongest_four_bins_fraction": 0.14707668090764725,
+        "eligible": true
+      },
+      "counts_per_quarter": [
+        179,
+        190,
+        120,
+        180
+      ],
+      "pulse_eligible": true,
+      "fixed": 0.05668137532996262,
+      "wrong_delay_max": 0.013677222948252315,
+      "timing_pass": true,
+      "standardized": [
+        28.063170603354724,
+        19.167872762882478
+      ],
+      "null_mean": [
+        0.006831522628781185,
+        0.009404991509589993
+      ],
+      "null_sd": [
+        0.0017763442843205424,
+        0.0024664387334582434
+      ],
+      "family_adjusted_p_word_permutation": 0.0005,
+      "family_adjusted_p_sign_permutation": 0.0005,
+      "previously_exposed_fit_or_positive_region": true,
+      "packaged_waveform_estoi": {
+        "fixed": 0.24106623818648112,
+        "shifted": -0.02586372955280724,
+        "frames": 950,
+        "seconds": 19.0
+      }
+    },
+    {
+      "index": 8,
+      "drm_seconds": [
+        95,
+        114
+      ],
+      "rf_quality": {
+        "drm_seconds": [
+          95,
+          114
+        ],
+        "am_seconds": [
+          89.71453125,
+          108.71453125
+        ],
+        "real_cross_sideband_correlation": [
+          0.8372292522904358,
+          0.8067033778634588,
+          0.7807020006678254,
+          0.6851342203012937
+        ],
+        "qualified_bands": 4,
+        "carrier_db": 37.51031829850632,
+        "rms_over_carrier": 0.31032372115325346,
+        "strongest_four_bins_fraction": 0.12473779743242806,
+        "eligible": true
+      },
+      "counts_per_quarter": [
+        166,
+        197,
+        145,
+        169
+      ],
+      "pulse_eligible": true,
+      "fixed": 0.04190834579848236,
+      "wrong_delay_max": 0.013389795995691496,
+      "timing_pass": true,
+      "standardized": [
+        21.309504153022615,
+        16.594120367399526
+      ],
+      "null_mean": [
+        0.006462929130856093,
+        0.00776018725903112
+      ],
+      "null_sd": [
+        0.0016633618695721065,
+        0.002057846862828477
+      ],
+      "family_adjusted_p_word_permutation": 0.0005,
+      "family_adjusted_p_sign_permutation": 0.0005,
+      "previously_exposed_fit_or_positive_region": true,
+      "packaged_waveform_estoi": {
+        "fixed": 0.21444377506389758,
+        "shifted": -0.011744267724315575,
+        "frames": 950,
+        "seconds": 19.0
+      }
+    },
+    {
+      "index": 9,
+      "drm_seconds": [
+        114,
+        133
+      ],
+      "rf_quality": {
+        "drm_seconds": [
+          114,
+          133
+        ],
+        "am_seconds": [
+          108.71453125,
+          127.71453125
+        ],
+        "real_cross_sideband_correlation": [
+          0.8410882099042544,
+          0.8211599561507598,
+          0.8332424786008289,
+          0.7448079658623489
+        ],
+        "qualified_bands": 4,
+        "carrier_db": 41.8966212089743,
+        "rms_over_carrier": 0.2765493902142021,
+        "strongest_four_bins_fraction": 0.11914298394521187,
+        "eligible": true
+      },
+      "counts_per_quarter": [
+        96,
+        141,
+        197,
+        186
+      ],
+      "pulse_eligible": true,
+      "fixed": 0.00595045015411465,
+      "wrong_delay_max": 0.013363355015816722,
+      "timing_pass": false,
+      "standardized": [
+        -0.16093678770236508,
+        -0.36978075376748587
+      ],
+      "null_mean": [
+        0.006218384243984561,
+        0.006578405666599389
+      ],
+      "null_sd": [
+        0.001664840548237024,
+        0.0016981833318442275
+      ],
+      "family_adjusted_p_word_permutation": 1.0,
+      "family_adjusted_p_sign_permutation": 1.0,
+      "previously_exposed_fit_or_positive_region": false
+    },
+    {
+      "index": 10,
+      "drm_seconds": [
+        133,
+        152
+      ],
+      "rf_quality": {
+        "drm_seconds": [
+          133,
+          152
+        ],
+        "am_seconds": [
+          127.71453125,
+          146.71453125
+        ],
+        "real_cross_sideband_correlation": [
+          0.7827321250420988,
+          0.941366003609549,
+          0.9160215462563461,
+          0.7331160651618194
+        ],
+        "qualified_bands": 4,
+        "carrier_db": 41.2718387886066,
+        "rms_over_carrier": 0.30809591821664944,
+        "strongest_four_bins_fraction": 0.3876803681351717,
+        "eligible": false
+      },
+      "counts_per_quarter": [
+        130,
+        24,
+        122,
+        30
+      ],
+      "pulse_eligible": true,
+      "fixed": 0.009789390731515385,
+      "wrong_delay_max": 0.023307432828990962,
+      "timing_pass": false,
+      "previously_exposed_fit_or_positive_region": false
+    },
+    {
+      "index": 11,
+      "drm_seconds": [
+        152,
+        171
+      ],
+      "rf_quality": {
+        "drm_seconds": [
+          152,
+          171
+        ],
+        "am_seconds": [
+          146.71453125,
+          165.71453125
+        ],
+        "real_cross_sideband_correlation": [
+          0.9141004226302174,
+          0.8812700151103892,
+          0.8137983631557348,
+          0.5980513628976003
+        ],
+        "qualified_bands": 4,
+        "carrier_db": 41.3507406649067,
+        "rms_over_carrier": 0.2631127447429741,
+        "strongest_four_bins_fraction": 0.2561848389552358,
+        "eligible": true
+      },
+      "counts_per_quarter": [
+        100,
+        39,
+        120,
+        74
+      ],
+      "pulse_eligible": true,
+      "fixed": 0.010070196388649642,
+      "wrong_delay_max": 0.019626638901191734,
+      "timing_pass": false,
+      "standardized": [
+        0.3725159361990424,
+        0.4131410190808843
+      ],
+      "null_mean": [
+        0.009175590547650636,
+        0.00907448534381108
+      ],
+      "null_sd": [
+        0.002401523677421954,
+        0.0024100996968389196
+      ],
+      "family_adjusted_p_word_permutation": 0.998,
+      "family_adjusted_p_sign_permutation": 0.9965,
+      "previously_exposed_fit_or_positive_region": false
+    },
+    {
+      "index": 12,
+      "drm_seconds": [
+        171,
+        190
+      ],
+      "rf_quality": {
+        "drm_seconds": [
+          171,
+          190
+        ],
+        "am_seconds": [
+          165.71453125,
+          184.71453125
+        ],
+        "real_cross_sideband_correlation": [
+          0.6603552874880178,
+          0.7517656544985276,
+          0.7384779920615184,
+          0.6340097537442042
+        ],
+        "qualified_bands": 4,
+        "carrier_db": 39.05428288912069,
+        "rms_over_carrier": 0.3245594646828887,
+        "strongest_four_bins_fraction": 0.1613823901527904,
+        "eligible": true
+      },
+      "counts_per_quarter": [
+        24,
+        186,
+        143,
+        109
+      ],
+      "pulse_eligible": true,
+      "fixed": 0.008545298780262774,
+      "wrong_delay_max": 0.02083824073110141,
+      "timing_pass": false,
+      "standardized": [
+        -0.5417392010522623,
+        0.09587249745540075
+      ],
+      "null_mean": [
+        0.009902677293450762,
+        0.008322733068870028
+      ],
+      "null_sd": [
+        0.0025055940396254248,
+        0.0023214760989853436
+      ],
+      "family_adjusted_p_word_permutation": 1.0,
+      "family_adjusted_p_sign_permutation": 0.9995,
+      "previously_exposed_fit_or_positive_region": false
+    },
+    {
+      "index": 13,
+      "drm_seconds": [
+        190,
+        209
+      ],
+      "rf_quality": {
+        "drm_seconds": [
+          190,
+          209
+        ],
+        "am_seconds": [
+          184.71453125,
+          203.71453125
+        ],
+        "real_cross_sideband_correlation": [
+          0.8509813505257009,
+          0.7908321251972035,
+          0.761228907588319,
+          0.6518236389772638
+        ],
+        "qualified_bands": 4,
+        "carrier_db": 39.14144792094189,
+        "rms_over_carrier": 0.2927965376272787,
+        "strongest_four_bins_fraction": 0.07388648317850512,
+        "eligible": true
+      },
+      "counts_per_quarter": [
+        74,
+        88,
+        89,
+        85
+      ],
+      "pulse_eligible": true,
+      "fixed": 0.010221091762918614,
+      "wrong_delay_max": 0.01737767215333738,
+      "timing_pass": false,
+      "standardized": [
+        0.8184827271771653,
+        0.7529297342132967
+      ],
+      "null_mean": [
+        0.008420138077889579,
+        0.0085455345352137
+      ],
+      "null_sd": [
+        0.00220035637311526,
+        0.0022253832616341415
+      ],
+      "family_adjusted_p_word_permutation": 0.9695,
+      "family_adjusted_p_sign_permutation": 0.971,
+      "previously_exposed_fit_or_positive_region": false
+    },
+    {
+      "index": 14,
+      "drm_seconds": [
+        209,
+        228
+      ],
+      "rf_quality": {
+        "drm_seconds": [
+          209,
+          228
+        ],
+        "am_seconds": [
+          203.71453125,
+          222.71453125
+        ],
+        "real_cross_sideband_correlation": [
+          0.7087308265590273,
+          0.8375472837813845,
+          0.831742722355757,
+          0.8113747920212451
+        ],
+        "qualified_bands": 4,
+        "carrier_db": 41.330592000171286,
+        "rms_over_carrier": 0.24156783066644538,
+        "strongest_four_bins_fraction": 0.16147678539933102,
+        "eligible": true
+      },
+      "counts_per_quarter": [
+        62,
+        34,
+        9,
+        147
+      ],
+      "pulse_eligible": false,
+      "timing_pass": false,
+      "previously_exposed_fit_or_positive_region": false
+    },
+    {
+      "index": 15,
+      "drm_seconds": [
+        228,
+        247
+      ],
+      "rf_quality": {
+        "drm_seconds": [
+          228,
+          247
+        ],
+        "am_seconds": [
+          222.71453125,
+          241.71453125
+        ],
+        "real_cross_sideband_correlation": [
+          0.9186064379583446,
+          0.8605682778090986,
+          0.8359856268387913,
+          0.7757626191992366
+        ],
+        "qualified_bands": 4,
+        "carrier_db": 42.754989263438944,
+        "rms_over_carrier": 0.3039540461343963,
+        "strongest_four_bins_fraction": 0.25741929160233107,
+        "eligible": true
+      },
+      "counts_per_quarter": [
+        184,
+        127,
+        164,
+        144
+      ],
+      "pulse_eligible": true,
+      "fixed": 0.005343281865218728,
+      "wrong_delay_max": 0.013498638793483356,
+      "timing_pass": false,
+      "standardized": [
+        -0.605231803309136,
+        -0.4289911182588833
+      ],
+      "null_mean": [
+        0.006358405329485402,
+        0.006036282868760965
+      ],
+      "null_sd": [
+        0.001677247393009478,
+        0.0016154203992727676
+      ],
+      "family_adjusted_p_word_permutation": 1.0,
+      "family_adjusted_p_sign_permutation": 1.0,
+      "previously_exposed_fit_or_positive_region": false
+    },
+    {
+      "index": 16,
+      "drm_seconds": [
+        247,
+        266
+      ],
+      "rf_quality": {
+        "drm_seconds": [
+          247,
+          266
+        ],
+        "am_seconds": [
+          241.71453125,
+          260.71453125
+        ],
+        "real_cross_sideband_correlation": [
+          0.9168854699646134,
+          0.8557033971160517,
+          0.862794114155788,
+          0.7648054315502668
+        ],
+        "qualified_bands": 4,
+        "carrier_db": 41.95737902864073,
+        "rms_over_carrier": 0.3172873694211557,
+        "strongest_four_bins_fraction": 0.18359417840782866,
+        "eligible": true
+      },
+      "counts_per_quarter": [
+        114,
+        120,
+        96,
+        144
+      ],
+      "pulse_eligible": true,
+      "fixed": 0.01124185618793198,
+      "wrong_delay_max": 0.014821948003137807,
+      "timing_pass": false,
+      "standardized": [
+        2.0321735196071686,
+        1.9104124581135866
+      ],
+      "null_mean": [
+        0.007288322270596447,
+        0.007513457603456131
+      ],
+      "null_sd": [
+        0.0019454706397806893,
+        0.0019516196979564356
+      ],
+      "family_adjusted_p_word_permutation": 0.3605,
+      "family_adjusted_p_sign_permutation": 0.4125,
+      "previously_exposed_fit_or_positive_region": false
+    },
+    {
+      "index": 17,
+      "drm_seconds": [
+        266,
+        285
+      ],
+      "rf_quality": {
+        "drm_seconds": [
+          266,
+          285
+        ],
+        "am_seconds": [
+          260.71453125,
+          279.71453125
+        ],
+        "real_cross_sideband_correlation": [
+          0.891495501117252,
+          0.8525664796235093,
+          0.8663268818843293,
+          0.775833253542982
+        ],
+        "qualified_bands": 4,
+        "carrier_db": 41.22697417743798,
+        "rms_over_carrier": 0.27518141725046774,
+        "strongest_four_bins_fraction": 0.142300407410977,
+        "eligible": true
+      },
+      "counts_per_quarter": [
+        41,
+        120,
+        74,
+        133
+      ],
+      "pulse_eligible": true,
+      "fixed": 0.00710479409877471,
+      "wrong_delay_max": 0.018118438570523927,
+      "timing_pass": false,
+      "standardized": [
+        -0.6509571044614152,
+        -0.9881638084929818
+      ],
+      "null_mean": [
+        0.008605762310255881,
+        0.009538235260531385
+      ],
+      "null_sd": [
+        0.0023057866658096203,
+        0.002462588834808514
+      ],
+      "family_adjusted_p_word_permutation": 1.0,
+      "family_adjusted_p_sign_permutation": 1.0,
+      "previously_exposed_fit_or_positive_region": false
+    },
+    {
+      "index": 18,
+      "drm_seconds": [
+        285,
+        296.8
+      ],
+      "rf_quality": {
+        "drm_seconds": [
+          285,
+          296.8
+        ],
+        "am_seconds": [
+          279.71453125,
+          291.51453125
+        ],
+        "real_cross_sideband_correlation": [
+          0.44437333863541256,
+          0.34831011907522824,
+          0.2861516558137804,
+          0.1762657181629631
+        ],
+        "qualified_bands": 0,
+        "carrier_db": 41.671079181477104,
+        "rms_over_carrier": 0.2682732960767934,
+        "strongest_four_bins_fraction": 0.17376160934937926,
+        "eligible": false
+      },
+      "counts_per_quarter": [
+        102,
+        53,
+        6,
+        21
+      ],
+      "pulse_eligible": false,
+      "timing_pass": false,
+      "previously_exposed_fit_or_positive_region": false
+    }
+  ],
+  "rf_eligible": 17,
+  "family_tested_windows": 15,
+  "positive_controls_passed": [
+    [
+      57,
+      76
+    ],
+    [
+      95,
+      114
+    ]
+  ],
+  "negative_controls_timing_unconfirmed": [
+    [
+      114,
+      133
+    ],
+    [
+      152,
+      171
+    ],
+    [
+      171,
+      190
+    ],
+    [
+      190,
+      209
+    ]
+  ],
+  "negative_controls_rf_and_pulse_eligible": [
+    [
+      114,
+      133
+    ],
+    [
+      152,
+      171
+    ],
+    [
+      171,
+      190
+    ],
+    [
+      190,
+      209
+    ]
+  ],
+  "required_control_gate": true,
+  "timing_passed_windows": [
+    [
+      6,
+      12
+    ],
+    [
+      38,
+      51
+    ],
+    [
+      54,
+      57
+    ],
+    [
+      57,
+      76
+    ],
+    [
+      76,
+      95
+    ],
+    [
+      95,
+      114
+    ]
+  ],
+  "newly_confirmed_intervals": [
+    [
+      6,
+      12
+    ]
+  ],
+  "newly_confirmed_seconds": 6,
+  "upper_weight_quantiles": [
+    0.1,
+    0.26111850962042177,
+    0.505307593994015,
+    0.7073619344395434,
+    0.9
+  ]
+}

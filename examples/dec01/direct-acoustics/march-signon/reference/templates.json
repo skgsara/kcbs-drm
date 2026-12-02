@@ -1,0 +1,308 @@
+{
+  "clock": "seconds from FFmpeg decoded audio start, downmixed to mono 8 kHz; no UTC alignment assumed",
+  "primary": {
+    "source": "williams",
+    "seconds": [
+      1.0,
+      11.5
+    ]
+  },
+  "wrong_tune": {
+    "source": "pyongyang-fm",
+    "seconds": [
+      0.5,
+      11.0
+    ]
+  },
+  "search": "reference-only open inventory, cosine on 400\u20131150 Hz normalized magnitude at 50 ms steps; same fixed pitch and rate",
+  "sources": {
+    "williams": {
+      "file": "williams.mp3",
+      "sha256": "b5555332f487aaf4f87d96e3a2f3890ca4fe1c211b829c870a0d244ff985a511",
+      "bytes": 3875027,
+      "url": "https://www.nktechlab.org/wp-content/uploads/2010/11/101105-kcbs-signon.mp3",
+      "source_rate": 44100,
+      "channels": 1,
+      "container_seconds": 242.189188,
+      "decoded_8k_samples": 1937450,
+      "decoder_printed_warning": false,
+      "hour_pips": [
+        {
+          "approximate_onset_seconds": 85.76,
+          "measurement_duration_seconds": 0.12,
+          "dominant_hz": 550.66
+        },
+        {
+          "approximate_onset_seconds": 86.76,
+          "measurement_duration_seconds": 0.12,
+          "dominant_hz": 550.29
+        },
+        {
+          "approximate_onset_seconds": 87.76,
+          "measurement_duration_seconds": 0.12,
+          "dominant_hz": 550.17
+        },
+        {
+          "approximate_onset_seconds": 88.76,
+          "measurement_duration_seconds": 1.0,
+          "dominant_hz": 1100.95
+        }
+      ],
+      "strongest_separated_positions_seconds": [
+        {
+          "seconds": 1.0,
+          "mean_spectral_cosine": 1.0
+        },
+        {
+          "seconds": 63.9,
+          "mean_spectral_cosine": 0.961222
+        },
+        {
+          "seconds": 15.6,
+          "mean_spectral_cosine": 0.922938
+        },
+        {
+          "seconds": 31.9,
+          "mean_spectral_cosine": 0.910776
+        },
+        {
+          "seconds": 46.55,
+          "mean_spectral_cosine": 0.870914
+        },
+        {
+          "seconds": 23.8,
+          "mean_spectral_cosine": 0.532111
+        }
+      ]
+    },
+    "reiff": {
+      "file": "reiff.mp3",
+      "sha256": "6871c1e7f0512e8dbbb4ff371073c25fc152e2de7199511693e30d8e5c3850c3",
+      "bytes": 1892181,
+      "url": "https://static1.squarespace.com/static/51a013dee4b0a2a2d2ef73e9/t/5c19164f0e2e724de16fa8af/1545148021255/2016-11-16_202736UTC_2850kHz_KCBS%2BPyongyang%2Bsignon_Daegu.mp3",
+      "source_rate": 22050,
+      "channels": 1,
+      "container_seconds": 473.02,
+      "decoded_8k_samples": 3784203,
+      "decoder_printed_warning": false,
+      "hour_pips": [
+        {
+          "approximate_onset_seconds": 142.05,
+          "measurement_duration_seconds": 0.12,
+          "dominant_hz": 550.17
+        },
+        {
+          "approximate_onset_seconds": 143.05,
+          "measurement_duration_seconds": 0.12,
+          "dominant_hz": 550.05
+        },
+        {
+          "approximate_onset_seconds": 144.05,
+          "measurement_duration_seconds": 0.12,
+          "dominant_hz": 550.17
+        },
+        {
+          "approximate_onset_seconds": 145.05,
+          "measurement_duration_seconds": 1.0,
+          "dominant_hz": 1100.95
+        }
+      ],
+      "strongest_separated_positions_seconds": [
+        {
+          "seconds": 120.45,
+          "mean_spectral_cosine": 0.952458
+        },
+        {
+          "seconds": 57.4,
+          "mean_spectral_cosine": 0.939659
+        },
+        {
+          "seconds": 103.1,
+          "mean_spectral_cosine": 0.926697
+        },
+        {
+          "seconds": 89.0,
+          "mean_spectral_cosine": 0.918717
+        },
+        {
+          "seconds": 72.05,
+          "mean_spectral_cosine": 0.907279
+        },
+        {
+          "seconds": 112.4,
+          "mean_spectral_cosine": 0.534245
+        }
+      ]
+    },
+    "fahey-6140": {
+      "file": "fahey-6140.mp3",
+      "sha256": "45d69ca2d6f578e0c5758ed488479f14948b6aa331101c3dee23970c1bf8fd2c",
+      "bytes": 1646104,
+      "url": "https://archive.org/download/6140-dprk-drm/KCBS%20DPRK%206140%202022-10-04.mp3",
+      "source_rate": 16000,
+      "channels": 2,
+      "container_seconds": 348.768,
+      "decoded_8k_samples": 2789436,
+      "decoder_printed_warning": false,
+      "strongest_separated_positions_seconds": [
+        {
+          "seconds": 1.45,
+          "mean_spectral_cosine": 0.531468
+        },
+        {
+          "seconds": 18.9,
+          "mean_spectral_cosine": 0.453293
+        },
+        {
+          "seconds": 10.8,
+          "mean_spectral_cosine": 0.385113
+        },
+        {
+          "seconds": 124.25,
+          "mean_spectral_cosine": 0.26834
+        },
+        {
+          "seconds": 270.95,
+          "mean_spectral_cosine": 0.264843
+        },
+        {
+          "seconds": 27.35,
+          "mean_spectral_cosine": 0.259004
+        }
+      ]
+    },
+    "fahey-3205": {
+      "file": "fahey-3205.mp3",
+      "sha256": "07d6597c670bfe3b018a84752b8e79209c48e51a0c0aeafe63ecf8090db37c6c",
+      "bytes": 2124364,
+      "url": "https://archive.org/download/6140-dprk-drm/KCBS%20DPRK%203205%202022-10-04.mp3",
+      "source_rate": 16000,
+      "channels": 2,
+      "container_seconds": 245.664,
+      "decoded_8k_samples": 1964715,
+      "decoder_printed_warning": false,
+      "strongest_separated_positions_seconds": [
+        {
+          "seconds": 23.95,
+          "mean_spectral_cosine": 0.369027
+        },
+        {
+          "seconds": 31.95,
+          "mean_spectral_cosine": 0.338084
+        },
+        {
+          "seconds": 68.75,
+          "mean_spectral_cosine": 0.337498
+        },
+        {
+          "seconds": 7.55,
+          "mean_spectral_cosine": 0.331342
+        },
+        {
+          "seconds": 15.95,
+          "mean_spectral_cosine": 0.311246
+        },
+        {
+          "seconds": 40.45,
+          "mean_spectral_cosine": 0.3072
+        }
+      ]
+    },
+    "vok": {
+      "file": "vok.mp3",
+      "sha256": "9e093739265f07671b2375009c1f9b530c65b52012eb091a7041843f7103736b",
+      "bytes": 1349242,
+      "url": "https://www.intervalsignals.net/sounds/kre-vo_korea_140412.mp3",
+      "source_rate": 22050,
+      "channels": 1,
+      "container_seconds": 274.317756,
+      "decoded_8k_samples": 2189270,
+      "decoder_printed_warning": true,
+      "strongest_separated_positions_seconds": [
+        {
+          "seconds": 0.3,
+          "mean_spectral_cosine": 0.889449
+        },
+        {
+          "seconds": 31.15,
+          "mean_spectral_cosine": 0.88807
+        },
+        {
+          "seconds": 205.5,
+          "mean_spectral_cosine": 0.887521
+        },
+        {
+          "seconds": 45.85,
+          "mean_spectral_cosine": 0.85862
+        },
+        {
+          "seconds": 14.95,
+          "mean_spectral_cosine": 0.84352
+        },
+        {
+          "seconds": 220.2,
+          "mean_spectral_cosine": 0.831572
+        }
+      ]
+    },
+    "pyongyang-fm": {
+      "file": "pyongyang-fm.mp3",
+      "sha256": "b2d64633fc0a5ec5393ea13fa12dd72036f01ed4c41ca415586902dac104ca77",
+      "bytes": 1166487,
+      "url": "https://www.intervalsignals.net/sounds/kre-pyongyangfm_160811.mp3",
+      "source_rate": 22050,
+      "channels": 1,
+      "container_seconds": 220.244256,
+      "decoded_8k_samples": 1755429,
+      "decoder_printed_warning": false,
+      "hour_pips": [
+        {
+          "approximate_onset_seconds": 82.29,
+          "measurement_duration_seconds": 0.12,
+          "dominant_hz": 560.06
+        },
+        {
+          "approximate_onset_seconds": 83.29,
+          "measurement_duration_seconds": 0.12,
+          "dominant_hz": 560.06
+        },
+        {
+          "approximate_onset_seconds": 84.29,
+          "measurement_duration_seconds": 0.12,
+          "dominant_hz": 559.94
+        },
+        {
+          "approximate_onset_seconds": 85.29,
+          "measurement_duration_seconds": 1.0,
+          "dominant_hz": 1109.99
+        }
+      ],
+      "strongest_separated_positions_seconds": [
+        {
+          "seconds": 202.4,
+          "mean_spectral_cosine": 0.275891
+        },
+        {
+          "seconds": 171.65,
+          "mean_spectral_cosine": 0.274226
+        },
+        {
+          "seconds": 190.0,
+          "mean_spectral_cosine": 0.272447
+        },
+        {
+          "seconds": 180.9,
+          "mean_spectral_cosine": 0.26465
+        },
+        {
+          "seconds": 35.3,
+          "mean_spectral_cosine": 0.254083
+        },
+        {
+          "seconds": 163.15,
+          "mean_spectral_cosine": 0.252938
+        }
+      ]
+    }
+  }
+}

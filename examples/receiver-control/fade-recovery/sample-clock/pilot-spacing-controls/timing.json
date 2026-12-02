@@ -1,0 +1,334 @@
+{
+  "code": "869a50e315864d9ac4f7fa00a41e56cd4c10f9111673660a8eebbe1ef37578a1",
+  "pilot_native": "0cf3d263bc634d28f2ac4b8068f905fe83713c8f8ff4a2dbc24d03ffabbf7d0f",
+  "source_time_receipt": "9197a1ade020449a7091ad314b4ad2a37e5715ca11d4767bafaf939a67fb5ccc",
+  "iq_sha256": "b89fe1a2e518064c59fbd8fa4c97a8f297337ab8ac49044879d7d6d3c7c6718b",
+  "word_origin": 2627422500,
+  "origin_source_seconds_bounds": [
+    0.3999999999999829,
+    3.5999999999999885
+  ],
+  "timing_intervals": [
+    [
+      "early",
+      0.0,
+      144.0
+    ],
+    [
+      "held_late",
+      144.0,
+      304.0
+    ],
+    [
+      "tail",
+      304.0,
+      316.534422
+    ]
+  ],
+  "baseline_packets_sha256": "3904c5620de514488c55743da0236fcc0211d3609149a228fa32c5df2d5d07c1",
+  "stronger_packets_sha256": "7d56158075b9e2724a10aec39d9ead03653c5721f4d1840d93e4a1ee906e63b3",
+  "baseline_wire_witnesses": 12461,
+  "stronger_wire_witnesses": 13285,
+  "arms": {
+    "measured": {
+      "nominal": {
+        "base": {
+          "packets": 1904,
+          "units": 465,
+          "groups": 134,
+          "words": 9512
+        },
+        "total": {
+          "packets": 1953,
+          "units": 477,
+          "groups": 136,
+          "words": 9757
+        },
+        "additions": {
+          "packets": 49,
+          "units": 12,
+          "groups": 2,
+          "words": 245
+        },
+        "newly_joined_units_without_preexisting_complete_crc_receipt": [],
+        "newly_joined_groups_missing_native_combined_receipt": [],
+        "all_verified_gains_timing": {
+          "packets": {
+            "early": 6,
+            "held_late": 31,
+            "tail": 12,
+            "boundary_unresolved": 0
+          },
+          "units": {
+            "early": 1,
+            "held_late": 8,
+            "tail": 3,
+            "boundary_unresolved": 0
+          },
+          "groups": {
+            "early": 0,
+            "held_late": 1,
+            "tail": 1,
+            "boundary_unresolved": 0
+          },
+          "words": {
+            "early": 30,
+            "held_late": 155,
+            "tail": 60,
+            "boundary_unresolved": 0
+          }
+        },
+        "sensitivity_2000ppm": {
+          "packets": {
+            "early": 6,
+            "held_late": 31,
+            "tail": 4,
+            "boundary_unresolved": 8
+          },
+          "units": {
+            "early": 1,
+            "held_late": 8,
+            "tail": 1,
+            "boundary_unresolved": 2
+          },
+          "groups": {
+            "early": 0,
+            "held_late": 1,
+            "tail": 0,
+            "boundary_unresolved": 1
+          },
+          "words": {
+            "early": 30,
+            "held_late": 155,
+            "tail": 29,
+            "boundary_unresolved": 31
+          }
+        }
+      },
+      "stronger_targeted": {
+        "base": {
+          "packets": 1916,
+          "units": 468,
+          "groups": 135,
+          "words": 9572
+        },
+        "total": {
+          "packets": 1965,
+          "units": 480,
+          "groups": 137,
+          "words": 9817
+        },
+        "additions": {
+          "packets": 49,
+          "units": 12,
+          "groups": 2,
+          "words": 245
+        },
+        "newly_joined_units_without_preexisting_complete_crc_receipt": [],
+        "newly_joined_groups_missing_native_combined_receipt": [],
+        "all_verified_gains_timing": {
+          "packets": {
+            "early": 6,
+            "held_late": 31,
+            "tail": 12,
+            "boundary_unresolved": 0
+          },
+          "units": {
+            "early": 1,
+            "held_late": 8,
+            "tail": 3,
+            "boundary_unresolved": 0
+          },
+          "groups": {
+            "early": 0,
+            "held_late": 1,
+            "tail": 1,
+            "boundary_unresolved": 0
+          },
+          "words": {
+            "early": 30,
+            "held_late": 155,
+            "tail": 60,
+            "boundary_unresolved": 0
+          }
+        },
+        "sensitivity_2000ppm": {
+          "packets": {
+            "early": 6,
+            "held_late": 31,
+            "tail": 4,
+            "boundary_unresolved": 8
+          },
+          "units": {
+            "early": 1,
+            "held_late": 8,
+            "tail": 1,
+            "boundary_unresolved": 2
+          },
+          "groups": {
+            "early": 0,
+            "held_late": 1,
+            "tail": 0,
+            "boundary_unresolved": 1
+          },
+          "words": {
+            "early": 30,
+            "held_late": 155,
+            "tail": 29,
+            "boundary_unresolved": 31
+          }
+        }
+      }
+    },
+    "opposite": {
+      "nominal": {
+        "base": {
+          "packets": 1904,
+          "units": 465,
+          "groups": 134,
+          "words": 9512
+        },
+        "total": {
+          "packets": 1911,
+          "units": 467,
+          "groups": 134,
+          "words": 9549
+        },
+        "additions": {
+          "packets": 7,
+          "units": 2,
+          "groups": 0,
+          "words": 37
+        },
+        "newly_joined_units_without_preexisting_complete_crc_receipt": [],
+        "newly_joined_groups_missing_native_combined_receipt": [],
+        "all_verified_gains_timing": {
+          "packets": {
+            "early": 6,
+            "held_late": 1,
+            "tail": 0,
+            "boundary_unresolved": 0
+          },
+          "units": {
+            "early": 1,
+            "held_late": 1,
+            "tail": 0,
+            "boundary_unresolved": 0
+          },
+          "groups": {
+            "early": 0,
+            "held_late": 0,
+            "tail": 0,
+            "boundary_unresolved": 0
+          },
+          "words": {
+            "early": 30,
+            "held_late": 7,
+            "tail": 0,
+            "boundary_unresolved": 0
+          }
+        },
+        "sensitivity_2000ppm": {
+          "packets": {
+            "early": 6,
+            "held_late": 1,
+            "tail": 0,
+            "boundary_unresolved": 0
+          },
+          "units": {
+            "early": 1,
+            "held_late": 1,
+            "tail": 0,
+            "boundary_unresolved": 0
+          },
+          "groups": {
+            "early": 0,
+            "held_late": 0,
+            "tail": 0,
+            "boundary_unresolved": 0
+          },
+          "words": {
+            "early": 30,
+            "held_late": 7,
+            "tail": 0,
+            "boundary_unresolved": 0
+          }
+        }
+      },
+      "stronger_targeted": {
+        "base": {
+          "packets": 1916,
+          "units": 468,
+          "groups": 135,
+          "words": 9572
+        },
+        "total": {
+          "packets": 1923,
+          "units": 470,
+          "groups": 135,
+          "words": 9609
+        },
+        "additions": {
+          "packets": 7,
+          "units": 2,
+          "groups": 0,
+          "words": 37
+        },
+        "newly_joined_units_without_preexisting_complete_crc_receipt": [],
+        "newly_joined_groups_missing_native_combined_receipt": [],
+        "all_verified_gains_timing": {
+          "packets": {
+            "early": 6,
+            "held_late": 1,
+            "tail": 0,
+            "boundary_unresolved": 0
+          },
+          "units": {
+            "early": 1,
+            "held_late": 1,
+            "tail": 0,
+            "boundary_unresolved": 0
+          },
+          "groups": {
+            "early": 0,
+            "held_late": 0,
+            "tail": 0,
+            "boundary_unresolved": 0
+          },
+          "words": {
+            "early": 30,
+            "held_late": 7,
+            "tail": 0,
+            "boundary_unresolved": 0
+          }
+        },
+        "sensitivity_2000ppm": {
+          "packets": {
+            "early": 6,
+            "held_late": 1,
+            "tail": 0,
+            "boundary_unresolved": 0
+          },
+          "units": {
+            "early": 1,
+            "held_late": 1,
+            "tail": 0,
+            "boundary_unresolved": 0
+          },
+          "groups": {
+            "early": 0,
+            "held_late": 0,
+            "tail": 0,
+            "boundary_unresolved": 0
+          },
+          "words": {
+            "early": 30,
+            "held_late": 7,
+            "tail": 0,
+            "boundary_unresolved": 0
+          }
+        }
+      }
+    }
+  }
+}

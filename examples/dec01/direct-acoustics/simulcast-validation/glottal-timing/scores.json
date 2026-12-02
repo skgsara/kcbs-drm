@@ -1,0 +1,905 @@
+{
+  "protocol_sha256": "58384bb004a05df9b87feea39759b0c45e65e216ebe7ff7b02769abd9f409288",
+  "freeze_sha256": "fee706f6f8166ac4178a810e60fcdf186f6dbf42fbf87a8dcd02b619edcf8a47",
+  "scorer_sha256": "bf5c8c258c41e3794322cf57c53627fad6e7485ed0a97c7a5e2415104bb392c5",
+  "raw_am_sha256": "1ac44532df79af572e19fc87a6fb1a1b5b6410bedd13832d519ab7665d9c4ada",
+  "am_wav_sha256": "c9215072c875deea703b21b0ea4a9072ccbb3ec09ab720e87a7fda404207049a",
+  "draws": 999,
+  "intervals": [
+    {
+      "window": 0,
+      "seconds": [
+        6,
+        18
+      ],
+      "events": 21,
+      "sign_counts": [
+        14,
+        7
+      ],
+      "exact_mode_permutation_supported": true,
+      "event_eligible": true,
+      "rf_eligible": false,
+      "rf_checks": [
+        {
+          "informative": true,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.07201835928058677,
+          "carrier_over_sideband_bin_db": 42.488913051777104,
+          "audio_rms_over_envelope_mean": 0.2566496405304336
+        },
+        {
+          "informative": false,
+          "wide_subbands": 2,
+          "strongest_23hz_fraction": 0.09705962173787493,
+          "carrier_over_sideband_bin_db": 45.56373835872289,
+          "audio_rms_over_envelope_mean": 0.24228152656359464
+        }
+      ],
+      "timing_passed": false
+    },
+    {
+      "window": 1,
+      "seconds": [
+        18,
+        30
+      ],
+      "events": 15,
+      "sign_counts": [
+        9,
+        6
+      ],
+      "exact_mode_permutation_supported": true,
+      "event_eligible": true,
+      "rf_eligible": false,
+      "rf_checks": [
+        {
+          "informative": false,
+          "wide_subbands": 2,
+          "strongest_23hz_fraction": 0.12171815252990052,
+          "carrier_over_sideband_bin_db": 44.72600560282242,
+          "audio_rms_over_envelope_mean": 0.22438803977918673
+        },
+        {
+          "informative": true,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.11495774655123009,
+          "carrier_over_sideband_bin_db": 42.64577417514967,
+          "audio_rms_over_envelope_mean": 0.28004646460009924
+        }
+      ],
+      "timing_passed": false
+    },
+    {
+      "window": 2,
+      "seconds": [
+        30,
+        42
+      ],
+      "events": 14,
+      "sign_counts": [
+        12,
+        2
+      ],
+      "exact_mode_permutation_supported": true,
+      "event_eligible": true,
+      "rf_eligible": false,
+      "rf_checks": [
+        {
+          "informative": false,
+          "wide_subbands": 2,
+          "strongest_23hz_fraction": 0.09228921924400517,
+          "carrier_over_sideband_bin_db": 43.695762760602136,
+          "audio_rms_over_envelope_mean": 0.2736133735658179
+        },
+        {
+          "informative": true,
+          "wide_subbands": 4,
+          "strongest_23hz_fraction": 0.106084672245199,
+          "carrier_over_sideband_bin_db": 42.62704308504475,
+          "audio_rms_over_envelope_mean": 0.26564992279920985
+        }
+      ],
+      "timing_passed": false
+    },
+    {
+      "window": 3,
+      "seconds": [
+        42,
+        54
+      ],
+      "events": 23,
+      "sign_counts": [
+        15,
+        8
+      ],
+      "exact_mode_permutation_supported": true,
+      "event_eligible": true,
+      "rf_eligible": false,
+      "rf_checks": [
+        {
+          "informative": true,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.11261134264383928,
+          "carrier_over_sideband_bin_db": 41.35461128026917,
+          "audio_rms_over_envelope_mean": 0.312857677252309
+        },
+        {
+          "informative": false,
+          "wide_subbands": 2,
+          "strongest_23hz_fraction": 0.16338054285616901,
+          "carrier_over_sideband_bin_db": 43.38570029949363,
+          "audio_rms_over_envelope_mean": 0.2575386087165067
+        }
+      ],
+      "timing_passed": false
+    },
+    {
+      "window": 4,
+      "seconds": [
+        54,
+        66
+      ],
+      "events": 26,
+      "sign_counts": [
+        17,
+        9
+      ],
+      "exact_mode_permutation_supported": true,
+      "event_eligible": true,
+      "rf_eligible": true,
+      "rf_checks": [
+        {
+          "informative": true,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.13500152581076605,
+          "carrier_over_sideband_bin_db": 42.99556379297816,
+          "audio_rms_over_envelope_mean": 0.2394288986245406
+        },
+        {
+          "informative": true,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.09694646577677048,
+          "carrier_over_sideband_bin_db": 39.88285194513282,
+          "audio_rms_over_envelope_mean": 0.3065550375391574
+        }
+      ],
+      "timing_passed": true,
+      "mean_signed_cosine": 0.15935594176083512,
+      "local_permutation_mean": 0.009746510186939878,
+      "local_permutation_sd": 0.045414406358005206,
+      "wrong_delay_q99": 0.11484667242019883,
+      "wrong_delay_max": 0.14046878876311455,
+      "waveform": {
+        "fixed": 0.25260092854395466,
+        "shifted": 0.003466947255261261,
+        "frames": 600,
+        "seconds": 12.0
+      },
+      "z_score": 3.2943165742278513,
+      "max_adjusted_p": 0.002
+    },
+    {
+      "window": 5,
+      "seconds": [
+        66,
+        78
+      ],
+      "events": 22,
+      "sign_counts": [
+        19,
+        3
+      ],
+      "exact_mode_permutation_supported": true,
+      "event_eligible": true,
+      "rf_eligible": true,
+      "rf_checks": [
+        {
+          "informative": true,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.14199680729708958,
+          "carrier_over_sideband_bin_db": 42.13812868446698,
+          "audio_rms_over_envelope_mean": 0.2872262876330017
+        },
+        {
+          "informative": true,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.09858504037810767,
+          "carrier_over_sideband_bin_db": 43.89176717503947,
+          "audio_rms_over_envelope_mean": 0.2280596514147058
+        }
+      ],
+      "timing_passed": false,
+      "mean_signed_cosine": 0.17137419719744965,
+      "local_permutation_mean": 0.09920668607543776,
+      "local_permutation_sd": 0.03745676570027893,
+      "wrong_delay_q99": 0.10480906855731481,
+      "wrong_delay_max": 0.150356819756995,
+      "waveform": {
+        "fixed": 0.25866028140553293,
+        "shifted": -0.012129740711565463,
+        "frames": 600,
+        "seconds": 12.0
+      },
+      "z_score": 1.9266882704043633,
+      "max_adjusted_p": 0.166
+    },
+    {
+      "window": 6,
+      "seconds": [
+        78,
+        90
+      ],
+      "events": 20,
+      "sign_counts": [
+        16,
+        4
+      ],
+      "exact_mode_permutation_supported": true,
+      "event_eligible": true,
+      "rf_eligible": true,
+      "rf_checks": [
+        {
+          "informative": true,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.10060885030190515,
+          "carrier_over_sideband_bin_db": 41.74253399854915,
+          "audio_rms_over_envelope_mean": 0.2920618291910123
+        },
+        {
+          "informative": true,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.1752523247796515,
+          "carrier_over_sideband_bin_db": 41.6670317115244,
+          "audio_rms_over_envelope_mean": 0.30537269896398067
+        }
+      ],
+      "timing_passed": true,
+      "mean_signed_cosine": 0.25365082460525257,
+      "local_permutation_mean": 0.06465557024863516,
+      "local_permutation_sd": 0.055449407553704734,
+      "wrong_delay_q99": 0.11799822201941573,
+      "wrong_delay_max": 0.14690229909429725,
+      "waveform": {
+        "fixed": 0.22306328712128262,
+        "shifted": -0.017546591067827834,
+        "frames": 600,
+        "seconds": 12.0
+      },
+      "z_score": 3.408426937178161,
+      "max_adjusted_p": 0.002
+    },
+    {
+      "window": 7,
+      "seconds": [
+        90,
+        102
+      ],
+      "events": 25,
+      "sign_counts": [
+        17,
+        8
+      ],
+      "exact_mode_permutation_supported": true,
+      "event_eligible": true,
+      "rf_eligible": true,
+      "rf_checks": [
+        {
+          "informative": true,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.14747565156387404,
+          "carrier_over_sideband_bin_db": 40.805830170339085,
+          "audio_rms_over_envelope_mean": 0.3051474782150655
+        },
+        {
+          "informative": true,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.16152016892183585,
+          "carrier_over_sideband_bin_db": 42.35795903858812,
+          "audio_rms_over_envelope_mean": 0.28330700519002006
+        }
+      ],
+      "timing_passed": true,
+      "mean_signed_cosine": 0.2725828157501547,
+      "local_permutation_mean": 0.04536366502818574,
+      "local_permutation_sd": 0.05784135551618337,
+      "wrong_delay_q99": 0.1061986754433926,
+      "wrong_delay_max": 0.13392879508409414,
+      "waveform": {
+        "fixed": 0.2218744515263457,
+        "shifted": 0.020413961703829926,
+        "frames": 600,
+        "seconds": 12.0
+      },
+      "z_score": 3.928316490757129,
+      "max_adjusted_p": 0.001
+    },
+    {
+      "window": 8,
+      "seconds": [
+        102,
+        114
+      ],
+      "events": 32,
+      "sign_counts": [
+        22,
+        10
+      ],
+      "exact_mode_permutation_supported": true,
+      "event_eligible": true,
+      "rf_eligible": true,
+      "rf_checks": [
+        {
+          "informative": true,
+          "wide_subbands": 4,
+          "strongest_23hz_fraction": 0.13902905626220846,
+          "carrier_over_sideband_bin_db": 39.5365267280739,
+          "audio_rms_over_envelope_mean": 0.29475914669505804
+        },
+        {
+          "informative": true,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.11626347012144868,
+          "carrier_over_sideband_bin_db": 39.086636580867214,
+          "audio_rms_over_envelope_mean": 0.30833517433426855
+        }
+      ],
+      "timing_passed": true,
+      "mean_signed_cosine": 0.17101551404097998,
+      "local_permutation_mean": 0.014907668656126125,
+      "local_permutation_sd": 0.04052835433389926,
+      "wrong_delay_q99": 0.08733178485332156,
+      "wrong_delay_max": 0.10321293441871623,
+      "waveform": {
+        "fixed": 0.18960546724498367,
+        "shifted": 0.0058956330284675815,
+        "frames": 600,
+        "seconds": 12.0
+      },
+      "z_score": 3.851818016066842,
+      "max_adjusted_p": 0.001
+    },
+    {
+      "window": 9,
+      "seconds": [
+        114,
+        126
+      ],
+      "events": 3,
+      "sign_counts": [
+        1,
+        2
+      ],
+      "exact_mode_permutation_supported": false,
+      "event_eligible": false,
+      "rf_eligible": true,
+      "rf_checks": [
+        {
+          "informative": true,
+          "wide_subbands": 4,
+          "strongest_23hz_fraction": 0.14001226371633543,
+          "carrier_over_sideband_bin_db": 45.4041656649002,
+          "audio_rms_over_envelope_mean": 0.23322269144134022
+        },
+        {
+          "informative": true,
+          "wide_subbands": 4,
+          "strongest_23hz_fraction": 0.1685355973233661,
+          "carrier_over_sideband_bin_db": 45.29104616772241,
+          "audio_rms_over_envelope_mean": 0.20881224986646324
+        }
+      ],
+      "timing_passed": false
+    },
+    {
+      "window": 10,
+      "seconds": [
+        126,
+        138
+      ],
+      "events": 2,
+      "sign_counts": [
+        2,
+        0
+      ],
+      "exact_mode_permutation_supported": false,
+      "event_eligible": false,
+      "rf_eligible": true,
+      "rf_checks": [
+        {
+          "informative": true,
+          "wide_subbands": 4,
+          "strongest_23hz_fraction": 0.12754097410022633,
+          "carrier_over_sideband_bin_db": 46.09080237281427,
+          "audio_rms_over_envelope_mean": 0.21028040984379023
+        },
+        {
+          "informative": true,
+          "wide_subbands": 4,
+          "strongest_23hz_fraction": 0.11917004420034973,
+          "carrier_over_sideband_bin_db": 46.56761804053257,
+          "audio_rms_over_envelope_mean": 0.18363893613079532
+        }
+      ],
+      "timing_passed": false
+    },
+    {
+      "window": 11,
+      "seconds": [
+        138,
+        150
+      ],
+      "events": 4,
+      "sign_counts": [
+        0,
+        4
+      ],
+      "exact_mode_permutation_supported": false,
+      "event_eligible": false,
+      "rf_eligible": false,
+      "rf_checks": [
+        {
+          "informative": false,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.4422661809464161,
+          "carrier_over_sideband_bin_db": 47.962514023219015,
+          "audio_rms_over_envelope_mean": 0.3259563519872511
+        },
+        {
+          "informative": true,
+          "wide_subbands": 4,
+          "strongest_23hz_fraction": 0.24579264091653744,
+          "carrier_over_sideband_bin_db": 44.97159688709942,
+          "audio_rms_over_envelope_mean": 0.2854728272942527
+        }
+      ],
+      "timing_passed": false
+    },
+    {
+      "window": 12,
+      "seconds": [
+        150,
+        162
+      ],
+      "events": 5,
+      "sign_counts": [
+        1,
+        4
+      ],
+      "exact_mode_permutation_supported": true,
+      "event_eligible": false,
+      "rf_eligible": true,
+      "rf_checks": [
+        {
+          "informative": true,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.1269276351005459,
+          "carrier_over_sideband_bin_db": 43.2361986513805,
+          "audio_rms_over_envelope_mean": 0.22438333581557157
+        },
+        {
+          "informative": true,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.12151664875608985,
+          "carrier_over_sideband_bin_db": 43.399526318291734,
+          "audio_rms_over_envelope_mean": 0.2603593978251511
+        }
+      ],
+      "timing_passed": false
+    },
+    {
+      "window": 13,
+      "seconds": [
+        162,
+        174
+      ],
+      "events": 3,
+      "sign_counts": [
+        2,
+        1
+      ],
+      "exact_mode_permutation_supported": false,
+      "event_eligible": false,
+      "rf_eligible": true,
+      "rf_checks": [
+        {
+          "informative": true,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.3002518214523801,
+          "carrier_over_sideband_bin_db": 45.331838471726286,
+          "audio_rms_over_envelope_mean": 0.24782014686969517
+        },
+        {
+          "informative": true,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.14992653646357088,
+          "carrier_over_sideband_bin_db": 45.572215640969844,
+          "audio_rms_over_envelope_mean": 0.2379857996142006
+        }
+      ],
+      "timing_passed": false
+    },
+    {
+      "window": 14,
+      "seconds": [
+        174,
+        186
+      ],
+      "events": 2,
+      "sign_counts": [
+        1,
+        1
+      ],
+      "exact_mode_permutation_supported": true,
+      "event_eligible": false,
+      "rf_eligible": true,
+      "rf_checks": [
+        {
+          "informative": true,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.1287222742328467,
+          "carrier_over_sideband_bin_db": 43.331602483587815,
+          "audio_rms_over_envelope_mean": 0.20408704563793015
+        },
+        {
+          "informative": true,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.1064304335238608,
+          "carrier_over_sideband_bin_db": 41.74651047385559,
+          "audio_rms_over_envelope_mean": 0.2798381409826582
+        }
+      ],
+      "timing_passed": false
+    },
+    {
+      "window": 15,
+      "seconds": [
+        186,
+        198
+      ],
+      "events": 6,
+      "sign_counts": [
+        2,
+        4
+      ],
+      "exact_mode_permutation_supported": true,
+      "event_eligible": true,
+      "rf_eligible": true,
+      "rf_checks": [
+        {
+          "informative": true,
+          "wide_subbands": 4,
+          "strongest_23hz_fraction": 0.09445530873424016,
+          "carrier_over_sideband_bin_db": 39.59050999020042,
+          "audio_rms_over_envelope_mean": 0.27020730185350805
+        },
+        {
+          "informative": true,
+          "wide_subbands": 4,
+          "strongest_23hz_fraction": 0.09676159439518492,
+          "carrier_over_sideband_bin_db": 42.63252797170584,
+          "audio_rms_over_envelope_mean": 0.3016615486363892
+        }
+      ],
+      "timing_passed": false,
+      "mean_signed_cosine": -0.023421496108699674,
+      "local_permutation_mean": 0.021454649508022446,
+      "local_permutation_sd": 0.03659780445692406,
+      "wrong_delay_q99": 0.18299122444459198,
+      "wrong_delay_max": 0.2572598480003174,
+      "waveform": {
+        "fixed": -0.00373216655323929,
+        "shifted": 0.010955665779286614,
+        "frames": 600,
+        "seconds": 12.0
+      },
+      "z_score": -1.226197753735248,
+      "max_adjusted_p": 1.0
+    },
+    {
+      "window": 16,
+      "seconds": [
+        198,
+        210
+      ],
+      "events": 14,
+      "sign_counts": [
+        3,
+        11
+      ],
+      "exact_mode_permutation_supported": true,
+      "event_eligible": true,
+      "rf_eligible": true,
+      "rf_checks": [
+        {
+          "informative": true,
+          "wide_subbands": 4,
+          "strongest_23hz_fraction": 0.08147030952485601,
+          "carrier_over_sideband_bin_db": 45.68402255064389,
+          "audio_rms_over_envelope_mean": 0.16652171385933925
+        },
+        {
+          "informative": true,
+          "wide_subbands": 4,
+          "strongest_23hz_fraction": 0.12638760222659545,
+          "carrier_over_sideband_bin_db": 45.84947907526528,
+          "audio_rms_over_envelope_mean": 0.1555626245545554
+        }
+      ],
+      "timing_passed": false,
+      "mean_signed_cosine": -0.13038334585690114,
+      "local_permutation_mean": -0.02412722414106939,
+      "local_permutation_sd": 0.0677807191942127,
+      "wrong_delay_q99": 0.13413826791040354,
+      "wrong_delay_max": 0.15905737024324654,
+      "waveform": {
+        "fixed": -0.019864163122577314,
+        "shifted": 0.010197946451203256,
+        "frames": 600,
+        "seconds": 12.0
+      },
+      "z_score": -1.567645238631581,
+      "max_adjusted_p": 1.0
+    },
+    {
+      "window": 17,
+      "seconds": [
+        210,
+        222
+      ],
+      "events": 6,
+      "sign_counts": [
+        2,
+        4
+      ],
+      "exact_mode_permutation_supported": true,
+      "event_eligible": true,
+      "rf_eligible": true,
+      "rf_checks": [
+        {
+          "informative": true,
+          "wide_subbands": 4,
+          "strongest_23hz_fraction": 0.10302160936553029,
+          "carrier_over_sideband_bin_db": 42.28316386414643,
+          "audio_rms_over_envelope_mean": 0.21928821594817796
+        },
+        {
+          "informative": true,
+          "wide_subbands": 4,
+          "strongest_23hz_fraction": 0.16221038764399404,
+          "carrier_over_sideband_bin_db": 47.60566166453276,
+          "audio_rms_over_envelope_mean": 0.13424190484316303
+        }
+      ],
+      "timing_passed": false,
+      "mean_signed_cosine": 0.024670954201941955,
+      "local_permutation_mean": -0.008905251490335789,
+      "local_permutation_sd": 0.07141594300884638,
+      "wrong_delay_q99": 0.24049906644571845,
+      "wrong_delay_max": 0.2859555956867806,
+      "waveform": {
+        "fixed": 0.008205198054067398,
+        "shifted": -0.010554778065115351,
+        "frames": 600,
+        "seconds": 12.0
+      },
+      "z_score": 0.47015000121357525,
+      "max_adjusted_p": 0.95
+    },
+    {
+      "window": 18,
+      "seconds": [
+        222,
+        234
+      ],
+      "events": 3,
+      "sign_counts": [
+        2,
+        1
+      ],
+      "exact_mode_permutation_supported": false,
+      "event_eligible": false,
+      "rf_eligible": false,
+      "rf_checks": [
+        {
+          "informative": false,
+          "wide_subbands": 2,
+          "strongest_23hz_fraction": 0.2896500822619046,
+          "carrier_over_sideband_bin_db": 44.76373477243385,
+          "audio_rms_over_envelope_mean": 0.2776396826492364
+        },
+        {
+          "informative": false,
+          "wide_subbands": 2,
+          "strongest_23hz_fraction": 0.22846154980656017,
+          "carrier_over_sideband_bin_db": 45.38649176223004,
+          "audio_rms_over_envelope_mean": 0.2721749726527784
+        }
+      ],
+      "timing_passed": false
+    },
+    {
+      "window": 19,
+      "seconds": [
+        234,
+        246
+      ],
+      "events": 1,
+      "sign_counts": [
+        0,
+        1
+      ],
+      "exact_mode_permutation_supported": false,
+      "event_eligible": false,
+      "rf_eligible": false,
+      "rf_checks": [
+        {
+          "informative": false,
+          "wide_subbands": 2,
+          "strongest_23hz_fraction": 0.1465496662506952,
+          "carrier_over_sideband_bin_db": 46.519337303170936,
+          "audio_rms_over_envelope_mean": 0.24153145871518744
+        },
+        {
+          "informative": false,
+          "wide_subbands": 2,
+          "strongest_23hz_fraction": 0.14532455785395856,
+          "carrier_over_sideband_bin_db": 44.95061489257787,
+          "audio_rms_over_envelope_mean": 0.21351178948995284
+        }
+      ],
+      "timing_passed": false
+    },
+    {
+      "window": 20,
+      "seconds": [
+        246,
+        258
+      ],
+      "events": 2,
+      "sign_counts": [
+        0,
+        2
+      ],
+      "exact_mode_permutation_supported": false,
+      "event_eligible": false,
+      "rf_eligible": false,
+      "rf_checks": [
+        {
+          "informative": false,
+          "wide_subbands": 2,
+          "strongest_23hz_fraction": 0.12284941317760523,
+          "carrier_over_sideband_bin_db": 43.394497633946834,
+          "audio_rms_over_envelope_mean": 0.2613433647051484
+        },
+        {
+          "informative": false,
+          "wide_subbands": 2,
+          "strongest_23hz_fraction": 0.13741082681550498,
+          "carrier_over_sideband_bin_db": 44.89985363715504,
+          "audio_rms_over_envelope_mean": 0.24136598388836297
+        }
+      ],
+      "timing_passed": false
+    },
+    {
+      "window": 21,
+      "seconds": [
+        258,
+        270
+      ],
+      "events": 5,
+      "sign_counts": [
+        1,
+        4
+      ],
+      "exact_mode_permutation_supported": true,
+      "event_eligible": false,
+      "rf_eligible": false,
+      "rf_checks": [
+        {
+          "informative": false,
+          "wide_subbands": 2,
+          "strongest_23hz_fraction": 0.20047025426128362,
+          "carrier_over_sideband_bin_db": 48.60200999038949,
+          "audio_rms_over_envelope_mean": 0.169268555341953
+        },
+        {
+          "informative": false,
+          "wide_subbands": 2,
+          "strongest_23hz_fraction": 0.15285260303947323,
+          "carrier_over_sideband_bin_db": 43.444551663376025,
+          "audio_rms_over_envelope_mean": 0.27858114146715085
+        }
+      ],
+      "timing_passed": false
+    },
+    {
+      "window": 22,
+      "seconds": [
+        270,
+        282
+      ],
+      "events": 2,
+      "sign_counts": [
+        1,
+        1
+      ],
+      "exact_mode_permutation_supported": true,
+      "event_eligible": false,
+      "rf_eligible": false,
+      "rf_checks": [
+        {
+          "informative": true,
+          "wide_subbands": 3,
+          "strongest_23hz_fraction": 0.12794483816696392,
+          "carrier_over_sideband_bin_db": 44.6536754305696,
+          "audio_rms_over_envelope_mean": 0.2422433320576109
+        },
+        {
+          "informative": false,
+          "wide_subbands": 2,
+          "strongest_23hz_fraction": 0.08394654868869257,
+          "carrier_over_sideband_bin_db": 43.832976979906704,
+          "audio_rms_over_envelope_mean": 0.24152800581845296
+        }
+      ],
+      "timing_passed": false
+    },
+    {
+      "window": 23,
+      "seconds": [
+        282,
+        294
+      ],
+      "events": 6,
+      "sign_counts": [
+        1,
+        5
+      ],
+      "exact_mode_permutation_supported": true,
+      "event_eligible": false,
+      "rf_eligible": false,
+      "rf_checks": [
+        {
+          "informative": true,
+          "wide_subbands": 4,
+          "strongest_23hz_fraction": 0.10419871675676605,
+          "carrier_over_sideband_bin_db": 46.98453961401873,
+          "audio_rms_over_envelope_mean": 0.1305800626955956
+        },
+        {
+          "informative": false,
+          "wide_subbands": 2,
+          "strongest_23hz_fraction": 0.1180721373061286,
+          "carrier_over_sideband_bin_db": 45.42578443553811,
+          "audio_rms_over_envelope_mean": 0.22869948346628782
+        }
+      ],
+      "timing_passed": false
+    }
+  ],
+  "examined_seconds": 288,
+  "rf_and_event_eligible": 8,
+  "timing_confirmed_seconds": 48,
+  "timing_confirmed_intervals": [
+    [
+      54,
+      66
+    ],
+    [
+      78,
+      90
+    ],
+    [
+      90,
+      102
+    ],
+    [
+      102,
+      114
+    ]
+  ],
+  "confirmed_seconds_in_previous_57_to_114": 45,
+  "confirmed_seconds_in_coarse_12_to_51": 0
+}

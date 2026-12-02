@@ -1,0 +1,3177 @@
+{
+  "protocol_sha256": "23320420feda04932207ac27d5f008f1791e313dc6b9231ad22a5b0568ca52a1",
+  "forecasts_sha256": "946693b6d634939e82797df251cf570d659ef6a505672090c184153d7d8099b2",
+  "scorer_sha256": "5c21e1d45072c234d059023b9c24a3bacc02a97445ab4150de94c85d8d307add",
+  "historical_released_scores_sha256": "ff5bcf574c8737f82fabe78b9a8cde3b731fa4d7f673417cc9c44edffb06d472",
+  "heldout_forecast_panel_sha256": "f7ca98d6b7a8851c829bf2da5c925ea28b4adff6f63e3bbf527aa2a97b5511a6",
+  "recognition": {
+    "readback_estoi_trigger": false,
+    "readback_triggers": [],
+    "radio_both_matched_estoi_gain": false,
+    "alternative_requires_separate_posterior_kl_audit": true
+  },
+  "at_060_broadcast": {
+    "source": 0,
+    "small": 0,
+    "acoustic": 0,
+    "candidate": 0,
+    "shifted": 0,
+    "fixed": 0
+  },
+  "previous_baselines_reproduced": true,
+  "summary": {
+    "kss": {
+      "medians": {
+        "source": 0.3972274871302594,
+        "small": 0.3978591906819602,
+        "acoustic": 0.39864706459563226,
+        "candidate": 0.39732754440768925,
+        "shifted": 0.3976244230460829,
+        "fixed": 0.38606853609266606
+      },
+      "candidate_minus": {
+        "source": {
+          "paired_median": -1.2485888117919064e-05,
+          "positive": 16,
+          "paired_bootstrap_95": [
+            -0.00567848543328231,
+            0.004354890178792592
+          ]
+        },
+        "small": {
+          "paired_median": -0.0019476466254681746,
+          "positive": 13,
+          "paired_bootstrap_95": [
+            -0.00396336203810449,
+            0.0014830806223666004
+          ]
+        },
+        "acoustic": {
+          "paired_median": -0.0038777253046842763,
+          "positive": 11,
+          "paired_bootstrap_95": [
+            -0.007339140301915348,
+            -0.00041942378445064543
+          ]
+        },
+        "shifted": {
+          "paired_median": -0.0022490983255508135,
+          "positive": 12,
+          "paired_bootstrap_95": [
+            -0.0063560047513580575,
+            0.0005640833986734761
+          ]
+        },
+        "fixed": {
+          "paired_median": 0.019682479129180003,
+          "positive": 32,
+          "paired_bootstrap_95": [
+            0.016189849569923993,
+            0.023231861202430593
+          ]
+        }
+      },
+      "at_060": {
+        "source": 0,
+        "small": 0,
+        "acoustic": 0,
+        "candidate": 0,
+        "shifted": 0,
+        "fixed": 0
+      }
+    },
+    "fleurs": {
+      "medians": {
+        "source": 0.3217459956996171,
+        "small": 0.3252496510508584,
+        "acoustic": 0.32510897389744253,
+        "candidate": 0.3258058717368793,
+        "shifted": 0.3276219279881821,
+        "fixed": 0.3125962987287762
+      },
+      "candidate_minus": {
+        "source": {
+          "paired_median": 0.007099580422029253,
+          "positive": 21,
+          "paired_bootstrap_95": [
+            0.004096946378410293,
+            0.010146501751213843
+          ]
+        },
+        "small": {
+          "paired_median": 0.0014165408726740658,
+          "positive": 15,
+          "paired_bootstrap_95": [
+            -0.0005032373052032968,
+            0.0034865017232602047
+          ]
+        },
+        "acoustic": {
+          "paired_median": 0.0013865423947226896,
+          "positive": 16,
+          "paired_bootstrap_95": [
+            -0.00033804477006088574,
+            0.0029296587211256053
+          ]
+        },
+        "shifted": {
+          "paired_median": 0.0015769977703912474,
+          "positive": 15,
+          "paired_bootstrap_95": [
+            -0.0003811070674897832,
+            0.002817957934263454
+          ]
+        },
+        "fixed": {
+          "paired_median": 0.011309082478528382,
+          "positive": 23,
+          "paired_bootstrap_95": [
+            0.008871526493254234,
+            0.014680731254591739
+          ]
+        }
+      },
+      "at_060": {
+        "source": 0,
+        "small": 0,
+        "acoustic": 0,
+        "candidate": 0,
+        "shifted": 0,
+        "fixed": 0
+      }
+    },
+    "seoul": {
+      "medians": {
+        "source": 0.31155066372632567,
+        "small": 0.31418880548069245,
+        "acoustic": 0.31376454052321623,
+        "candidate": 0.3101061001742328,
+        "shifted": 0.3127112144772586,
+        "fixed": 0.28545629458760036
+      },
+      "candidate_minus": {
+        "source": {
+          "paired_median": -0.0021739198858273523,
+          "positive": 3,
+          "paired_bootstrap_95": [
+            -0.006570550062851177,
+            0.003625806732732384
+          ]
+        },
+        "small": {
+          "paired_median": -0.0034689509097280413,
+          "positive": 2,
+          "paired_bootstrap_95": [
+            -0.005259584467570411,
+            0.001033974248318248
+          ]
+        },
+        "acoustic": {
+          "paired_median": -0.0019669126680827154,
+          "positive": 2,
+          "paired_bootstrap_95": [
+            -0.004746105285588109,
+            0.00041273475425623873
+          ]
+        },
+        "shifted": {
+          "paired_median": -0.0007424250052180115,
+          "positive": 4,
+          "paired_bootstrap_95": [
+            -0.004171508012799863,
+            0.0014651648853852839
+          ]
+        },
+        "fixed": {
+          "paired_median": 0.018234040630357343,
+          "positive": 8,
+          "paired_bootstrap_95": [
+            0.012795209880167524,
+            0.026922429058476305
+          ]
+        }
+      },
+      "at_060": {
+        "source": 0,
+        "small": 0,
+        "acoustic": 0,
+        "candidate": 0,
+        "shifted": 0,
+        "fixed": 0
+      }
+    }
+  },
+  "radio": {
+    "57-76": {
+      "source": {
+        "fixed": 0.2613091256163631,
+        "shifted": -0.009501489237686784,
+        "frames": 950,
+        "seconds": 19.0
+      },
+      "small": {
+        "fixed": 0.2534622459832176,
+        "shifted": -0.008353941253189261,
+        "frames": 950,
+        "seconds": 19.0
+      },
+      "acoustic": {
+        "fixed": 0.2559615671584703,
+        "shifted": -0.00969145583991361,
+        "frames": 950,
+        "seconds": 19.0
+      },
+      "candidate": {
+        "fixed": 0.24878965240244547,
+        "shifted": -0.008919922199890918,
+        "frames": 950,
+        "seconds": 19.0
+      },
+      "fixed": {
+        "fixed": 0.2297093169759593,
+        "shifted": -0.0076020046963684584,
+        "frames": 950,
+        "seconds": 19.0
+      },
+      "shifted": {
+        "fixed": 0.2544830093397293,
+        "shifted": -0.00964079798105417,
+        "frames": 950,
+        "seconds": 19.0
+      }
+    },
+    "95-114": {
+      "source": {
+        "fixed": 0.20726477209329616,
+        "shifted": -0.01030098673377624,
+        "frames": 950,
+        "seconds": 19.0
+      },
+      "small": {
+        "fixed": 0.20308371906201525,
+        "shifted": -0.00920067804131383,
+        "frames": 950,
+        "seconds": 19.0
+      },
+      "acoustic": {
+        "fixed": 0.20413053085449676,
+        "shifted": -0.009994443166164976,
+        "frames": 950,
+        "seconds": 19.0
+      },
+      "candidate": {
+        "fixed": 0.19875080132536282,
+        "shifted": -0.009376478643993153,
+        "frames": 950,
+        "seconds": 19.0
+      },
+      "fixed": {
+        "fixed": 0.18507746122613164,
+        "shifted": -0.00899312430947751,
+        "frames": 950,
+        "seconds": 19.0
+      },
+      "shifted": {
+        "fixed": 0.2035503923300504,
+        "shifted": -0.009933256883037492,
+        "frames": 950,
+        "seconds": 19.0
+      }
+    }
+  },
+  "radio_candidate_minus_source": {
+    "57-76": -0.012519473213917637,
+    "95-114": -0.008513970767933338
+  },
+  "both_match_displaced_by_five_seconds": true,
+  "cohorts_beating_all_structural_controls": [
+    "fleurs"
+  ],
+  "levels": {
+    "kss": {
+      "source": {
+        "samples": 4838400,
+        "zeros_preserved": 0,
+        "rail_samples": 2823,
+        "clipped": null,
+        "clipped_fraction": null
+      },
+      "small": {
+        "samples": 4838400,
+        "zeros_preserved": 0,
+        "rail_samples": 2539,
+        "clipped": 2539,
+        "clipped_fraction": 0.0005247602513227513
+      },
+      "acoustic": {
+        "samples": 4838400,
+        "zeros_preserved": 0,
+        "rail_samples": 2506,
+        "clipped": 2506,
+        "clipped_fraction": 0.0005179398148148148
+      },
+      "candidate": {
+        "samples": 4838400,
+        "zeros_preserved": 0,
+        "rail_samples": 2782,
+        "clipped": 2781,
+        "clipped_fraction": 0.0005747767857142857
+      },
+      "shifted": {
+        "samples": 4838400,
+        "zeros_preserved": 0,
+        "rail_samples": 2574,
+        "clipped": 2572,
+        "clipped_fraction": 0.0005315806878306878
+      },
+      "fixed": {
+        "samples": 4838400,
+        "zeros_preserved": 0,
+        "rail_samples": 2724,
+        "clipped": 2724,
+        "clipped_fraction": 0.0005629960317460318
+      }
+    },
+    "fleurs": {
+      "source": {
+        "samples": 10022400,
+        "zeros_preserved": 0,
+        "rail_samples": 34497,
+        "clipped": null,
+        "clipped_fraction": null
+      },
+      "small": {
+        "samples": 10022400,
+        "zeros_preserved": 0,
+        "rail_samples": 30682,
+        "clipped": 30666,
+        "clipped_fraction": 0.0030597461685823754
+      },
+      "acoustic": {
+        "samples": 10022400,
+        "zeros_preserved": 0,
+        "rail_samples": 30265,
+        "clipped": 30245,
+        "clipped_fraction": 0.0030177402618135375
+      },
+      "candidate": {
+        "samples": 10022400,
+        "zeros_preserved": 0,
+        "rail_samples": 32309,
+        "clipped": 32300,
+        "clipped_fraction": 0.0032227809706257982
+      },
+      "shifted": {
+        "samples": 10022400,
+        "zeros_preserved": 0,
+        "rail_samples": 30469,
+        "clipped": 30456,
+        "clipped_fraction": 0.0030387931034482757
+      },
+      "fixed": {
+        "samples": 10022400,
+        "zeros_preserved": 0,
+        "rail_samples": 34211,
+        "clipped": 34209,
+        "clipped_fraction": 0.0034132543103448276
+      }
+    },
+    "nov28": {
+      "source": {
+        "samples": 9497600,
+        "zeros_preserved": 0,
+        "rail_samples": 979,
+        "clipped": null,
+        "clipped_fraction": null
+      },
+      "small": {
+        "samples": 9497600,
+        "zeros_preserved": 0,
+        "rail_samples": 920,
+        "clipped": 919,
+        "clipped_fraction": 9.676128706199461e-05
+      },
+      "acoustic": {
+        "samples": 9497600,
+        "zeros_preserved": 0,
+        "rail_samples": 920,
+        "clipped": 918,
+        "clipped_fraction": 9.665599730458221e-05
+      },
+      "candidate": {
+        "samples": 9497600,
+        "zeros_preserved": 0,
+        "rail_samples": 1073,
+        "clipped": 1072,
+        "clipped_fraction": 0.00011287061994609165
+      },
+      "shifted": {
+        "samples": 9497600,
+        "zeros_preserved": 0,
+        "rail_samples": 921,
+        "clipped": 919,
+        "clipped_fraction": 9.676128706199461e-05
+      },
+      "fixed": {
+        "samples": 9497600,
+        "zeros_preserved": 0,
+        "rail_samples": 958,
+        "clipped": 958,
+        "clipped_fraction": 0.00010086758760107817
+      }
+    },
+    "s05": {
+      "source": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 0,
+        "clipped": null,
+        "clipped_fraction": null
+      },
+      "small": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 0,
+        "clipped": 0,
+        "clipped_fraction": 0.0
+      },
+      "acoustic": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 0,
+        "clipped": 0,
+        "clipped_fraction": 0.0
+      },
+      "candidate": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 0,
+        "clipped": 0,
+        "clipped_fraction": 0.0
+      },
+      "shifted": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 0,
+        "clipped": 0,
+        "clipped_fraction": 0.0
+      },
+      "fixed": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 0,
+        "clipped": 0,
+        "clipped_fraction": 0.0
+      }
+    },
+    "s10": {
+      "source": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 6,
+        "clipped": null,
+        "clipped_fraction": null
+      },
+      "small": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 13,
+        "clipped": 13,
+        "clipped_fraction": 6.770833333333333e-06
+      },
+      "acoustic": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 13,
+        "clipped": 13,
+        "clipped_fraction": 6.770833333333333e-06
+      },
+      "candidate": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 18,
+        "clipped": 18,
+        "clipped_fraction": 9.375e-06
+      },
+      "shifted": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 13,
+        "clipped": 13,
+        "clipped_fraction": 6.770833333333333e-06
+      },
+      "fixed": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 15,
+        "clipped": 15,
+        "clipped_fraction": 7.8125e-06
+      }
+    },
+    "s15": {
+      "source": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 21,
+        "clipped": null,
+        "clipped_fraction": null
+      },
+      "small": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 46,
+        "clipped": 46,
+        "clipped_fraction": 2.3958333333333334e-05
+      },
+      "acoustic": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 49,
+        "clipped": 49,
+        "clipped_fraction": 2.5520833333333335e-05
+      },
+      "candidate": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 52,
+        "clipped": 52,
+        "clipped_fraction": 2.7083333333333332e-05
+      },
+      "shifted": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 46,
+        "clipped": 46,
+        "clipped_fraction": 2.3958333333333334e-05
+      },
+      "fixed": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 61,
+        "clipped": 61,
+        "clipped_fraction": 3.177083333333333e-05
+      }
+    },
+    "s20": {
+      "source": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 113,
+        "clipped": null,
+        "clipped_fraction": null
+      },
+      "small": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 107,
+        "clipped": 106,
+        "clipped_fraction": 5.520833333333333e-05
+      },
+      "acoustic": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 110,
+        "clipped": 110,
+        "clipped_fraction": 5.7291666666666666e-05
+      },
+      "candidate": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 126,
+        "clipped": 126,
+        "clipped_fraction": 6.5625e-05
+      },
+      "shifted": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 105,
+        "clipped": 105,
+        "clipped_fraction": 5.46875e-05
+      },
+      "fixed": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 112,
+        "clipped": 112,
+        "clipped_fraction": 5.833333333333333e-05
+      }
+    },
+    "s25": {
+      "source": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 0,
+        "clipped": null,
+        "clipped_fraction": null
+      },
+      "small": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 0,
+        "clipped": 0,
+        "clipped_fraction": 0.0
+      },
+      "acoustic": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 0,
+        "clipped": 0,
+        "clipped_fraction": 0.0
+      },
+      "candidate": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 0,
+        "clipped": 0,
+        "clipped_fraction": 0.0
+      },
+      "shifted": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 0,
+        "clipped": 0,
+        "clipped_fraction": 0.0
+      },
+      "fixed": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 0,
+        "clipped": 0,
+        "clipped_fraction": 0.0
+      }
+    },
+    "s30": {
+      "source": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 0,
+        "clipped": null,
+        "clipped_fraction": null
+      },
+      "small": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 0,
+        "clipped": 0,
+        "clipped_fraction": 0.0
+      },
+      "acoustic": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 0,
+        "clipped": 0,
+        "clipped_fraction": 0.0
+      },
+      "candidate": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 0,
+        "clipped": 0,
+        "clipped_fraction": 0.0
+      },
+      "shifted": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 0,
+        "clipped": 0,
+        "clipped_fraction": 0.0
+      },
+      "fixed": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 0,
+        "clipped": 0,
+        "clipped_fraction": 0.0
+      }
+    },
+    "s35": {
+      "source": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 4,
+        "clipped": null,
+        "clipped_fraction": null
+      },
+      "small": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 35,
+        "clipped": 35,
+        "clipped_fraction": 1.8229166666666668e-05
+      },
+      "acoustic": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 35,
+        "clipped": 35,
+        "clipped_fraction": 1.8229166666666668e-05
+      },
+      "candidate": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 40,
+        "clipped": 40,
+        "clipped_fraction": 2.0833333333333333e-05
+      },
+      "shifted": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 35,
+        "clipped": 35,
+        "clipped_fraction": 1.8229166666666668e-05
+      },
+      "fixed": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 34,
+        "clipped": 34,
+        "clipped_fraction": 1.7708333333333335e-05
+      }
+    },
+    "s40": {
+      "source": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 0,
+        "clipped": null,
+        "clipped_fraction": null
+      },
+      "small": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 0,
+        "clipped": 0,
+        "clipped_fraction": 0.0
+      },
+      "acoustic": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 0,
+        "clipped": 0,
+        "clipped_fraction": 0.0
+      },
+      "candidate": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 0,
+        "clipped": 0,
+        "clipped_fraction": 0.0
+      },
+      "shifted": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 0,
+        "clipped": 0,
+        "clipped_fraction": 0.0
+      },
+      "fixed": {
+        "samples": 1920000,
+        "zeros_preserved": 0,
+        "rail_samples": 0,
+        "clipped": 0,
+        "clipped_fraction": 0.0
+      }
+    }
+  },
+  "groups": {
+    "kss": {
+      "kss-shard0-row-0000.wav": {
+        "source": {
+          "estoi": 0.4184907689490069,
+          "level_db": -3.793418420871051,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.40662035470205243
+        },
+        "small": {
+          "estoi": 0.426082463429111,
+          "level_db": -3.8003133064749655,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.414860310550203
+        },
+        "acoustic": {
+          "estoi": 0.42882951632920463,
+          "level_db": -3.799693070961712,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.417579520051795
+        },
+        "candidate": {
+          "estoi": 0.4342359005926789,
+          "level_db": -3.818061322127288,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.4248864859522568
+        },
+        "fixed": {
+          "estoi": 0.42828800464904715,
+          "level_db": -3.8360195100849555,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.4245022292972982
+        },
+        "shifted": {
+          "estoi": 0.42724398028213534,
+          "level_db": -3.7997740709084145,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.4160813033874413
+        }
+      },
+      "kss-shard0-row-0048.wav": {
+        "source": {
+          "estoi": 0.4176429484468937,
+          "level_db": -0.11171041361252106,
+          "rail_fraction": 5.37396047452071e-05,
+          "clean_estoi": 0.4206816296972816
+        },
+        "small": {
+          "estoi": 0.424077181676546,
+          "level_db": -0.11772076680106974,
+          "rail_fraction": 2.686980237260355e-05,
+          "clean_estoi": 0.4240558216355296
+        },
+        "acoustic": {
+          "estoi": 0.42598905364481826,
+          "level_db": -0.11698792414072448,
+          "rail_fraction": 3.358725296575444e-05,
+          "clean_estoi": 0.42684379854511695
+        },
+        "candidate": {
+          "estoi": 0.4282772509810549,
+          "level_db": -0.14062842578482718,
+          "rail_fraction": 4.702215415205621e-05,
+          "clean_estoi": 0.42617969209917744
+        },
+        "fixed": {
+          "estoi": 0.41484784768972727,
+          "level_db": -0.3416835571485958,
+          "rail_fraction": 6.717450593150887e-06,
+          "clean_estoi": 0.40613187061232703
+        },
+        "shifted": {
+          "estoi": 0.42411246427365296,
+          "level_db": -0.11743564703775673,
+          "rail_fraction": 3.358725296575444e-05,
+          "clean_estoi": 0.4244971110324171
+        }
+      },
+      "kss-shard0-row-0096.wav": {
+        "source": {
+          "estoi": 0.3582106860579795,
+          "level_db": -0.534668207360044,
+          "rail_fraction": 0.00015690120127482226,
+          "clean_estoi": 0.3627688185381993
+        },
+        "small": {
+          "estoi": 0.354841993642215,
+          "level_db": -0.5426776642979463,
+          "rail_fraction": 4.903162539838196e-05,
+          "clean_estoi": 0.36140027388832807
+        },
+        "acoustic": {
+          "estoi": 0.3614120540938897,
+          "level_db": -0.5424162144369031,
+          "rail_fraction": 6.864427555773474e-05,
+          "clean_estoi": 0.36807830374634903
+        },
+        "candidate": {
+          "estoi": 0.35139593946214365,
+          "level_db": -0.5632253013911945,
+          "rail_fraction": 7.845060063741113e-05,
+          "clean_estoi": 0.3598425730394686
+        },
+        "fixed": {
+          "estoi": 0.32816407825971305,
+          "level_db": -0.6799289215214354,
+          "rail_fraction": 6.864427555773474e-05,
+          "clean_estoi": 0.3409252038536286
+        },
+        "shifted": {
+          "estoi": 0.3592160148558145,
+          "level_db": -0.5420473509483782,
+          "rail_fraction": 6.864427555773474e-05,
+          "clean_estoi": 0.36612299328965553
+        }
+      },
+      "kss-shard0-row-0144.wav": {
+        "source": {
+          "estoi": 0.42478839460455675,
+          "level_db": 0.6197995426423202,
+          "rail_fraction": 0.0014394829612220917,
+          "clean_estoi": 0.42044521327845585
+        },
+        "small": {
+          "estoi": 0.42045204034989886,
+          "level_db": 0.5617155801236613,
+          "rail_fraction": 0.0010869565217391304,
+          "clean_estoi": 0.4164809286894748
+        },
+        "acoustic": {
+          "estoi": 0.42440031144490425,
+          "level_db": 0.570411895037173,
+          "rail_fraction": 0.001135918527222875,
+          "clean_estoi": 0.419657704495729
+        },
+        "candidate": {
+          "estoi": 0.41910990917127444,
+          "level_db": 0.4909638116315539,
+          "rail_fraction": 0.0011848805327066196,
+          "clean_estoi": 0.41452561116969006
+        },
+        "fixed": {
+          "estoi": 0.39986727187101145,
+          "level_db": 0.30389279696657623,
+          "rail_fraction": 0.0013023893458676068,
+          "clean_estoi": 0.3958170176007096
+        },
+        "shifted": {
+          "estoi": 0.42120152987122367,
+          "level_db": 0.5667883875076932,
+          "rail_fraction": 0.0010771641206423815,
+          "clean_estoi": 0.41680406335557063
+        }
+      },
+      "kss-shard0-row-0192.wav": {
+        "source": {
+          "estoi": 0.41022060827122364,
+          "level_db": -2.565025188538548,
+          "rail_fraction": 4.898215090421051e-05,
+          "clean_estoi": 0.3974476004395567
+        },
+        "small": {
+          "estoi": 0.4107758008676078,
+          "level_db": -2.5711465230706922,
+          "rail_fraction": 9.7964301808421e-06,
+          "clean_estoi": 0.39673198270081256
+        },
+        "acoustic": {
+          "estoi": 0.4100502424920492,
+          "level_db": -2.570097214632665,
+          "rail_fraction": 1.95928603616842e-05,
+          "clean_estoi": 0.3967580838031371
+        },
+        "candidate": {
+          "estoi": 0.41030812234881725,
+          "level_db": -2.58540710226747,
+          "rail_fraction": 9.7964301808421e-06,
+          "clean_estoi": 0.3965368691246501
+        },
+        "fixed": {
+          "estoi": 0.3903435919849524,
+          "level_db": -2.653653749392595,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.37682062585550796
+        },
+        "shifted": {
+          "estoi": 0.40987760769120507,
+          "level_db": -2.5701867131959135,
+          "rail_fraction": 1.95928603616842e-05,
+          "clean_estoi": 0.39642194633003514
+        }
+      },
+      "kss-shard0-row-0240.wav": {
+        "source": {
+          "estoi": 0.3846056460542931,
+          "level_db": -2.0881763739623307,
+          "rail_fraction": 1.7008538286219682e-05,
+          "clean_estoi": 0.3777166722165353
+        },
+        "small": {
+          "estoi": 0.3886305962845863,
+          "level_db": -2.095763394186799,
+          "rail_fraction": 2.5512807429329525e-05,
+          "clean_estoi": 0.38108432611124726
+        },
+        "acoustic": {
+          "estoi": 0.3868051083675275,
+          "level_db": -2.0951658452315827,
+          "rail_fraction": 4.252134571554921e-05,
+          "clean_estoi": 0.3795638685816562
+        },
+        "candidate": {
+          "estoi": 0.38916042673800844,
+          "level_db": -2.117648632517283,
+          "rail_fraction": 4.252134571554921e-05,
+          "clean_estoi": 0.3809750926391032
+        },
+        "fixed": {
+          "estoi": 0.3765707433865452,
+          "level_db": -2.2709968125144515,
+          "rail_fraction": 3.4017076572439365e-05,
+          "clean_estoi": 0.3669847948317813
+        },
+        "shifted": {
+          "estoi": 0.387069505761736,
+          "level_db": -2.0946623190676483,
+          "rail_fraction": 4.252134571554921e-05,
+          "clean_estoi": 0.379492315796988
+        }
+      },
+      "kss-shard0-row-0288.wav": {
+        "source": {
+          "estoi": 0.47860790104444995,
+          "level_db": -2.7494111234981577,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.4606393850471784
+        },
+        "small": {
+          "estoi": 0.47353799384782025,
+          "level_db": -2.75615400053534,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.45740049090235635
+        },
+        "acoustic": {
+          "estoi": 0.477046312872942,
+          "level_db": -2.7550274418024068,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.4609577744464693
+        },
+        "candidate": {
+          "estoi": 0.47354807127690257,
+          "level_db": -2.773787241458468,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.45879090051469285
+        },
+        "fixed": {
+          "estoi": 0.45954775212522825,
+          "level_db": -2.828843463518702,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.4504442799657235
+        },
+        "shifted": {
+          "estoi": 0.473603670047549,
+          "level_db": -2.755240792391775,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.45737300212819426
+        }
+      },
+      "kss-shard0-row-0336.wav": {
+        "source": {
+          "estoi": 0.40711701209186696,
+          "level_db": -2.67818090062447,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.39460465153115787
+        },
+        "small": {
+          "estoi": 0.4211864632907042,
+          "level_db": -2.6829082791234815,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.4070438929241535
+        },
+        "acoustic": {
+          "estoi": 0.4192360979194701,
+          "level_db": -2.681994347877643,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.40627928528107304
+        },
+        "candidate": {
+          "estoi": 0.4176321188634905,
+          "level_db": -2.694759855336706,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.4033463494510545
+        },
+        "fixed": {
+          "estoi": 0.40516132038446667,
+          "level_db": -2.758336409710029,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.39143758642729554
+        },
+        "shifted": {
+          "estoi": 0.4180115421760578,
+          "level_db": -2.682393267043685,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.40551319131764146
+        }
+      },
+      "kss-shard0-row-0384.wav": {
+        "source": {
+          "estoi": 0.3929964520082507,
+          "level_db": -0.05795016291478665,
+          "rail_fraction": 2.2070304956438737e-05,
+          "clean_estoi": 0.3885433717762039
+        },
+        "small": {
+          "estoi": 0.40001503120982784,
+          "level_db": -0.06460361563741585,
+          "rail_fraction": 1.655272871732905e-05,
+          "clean_estoi": 0.3949761648111114
+        },
+        "acoustic": {
+          "estoi": 0.4005309877583454,
+          "level_db": -0.06378309648335295,
+          "rail_fraction": 2.2070304956438737e-05,
+          "clean_estoi": 0.3957736219762123
+        },
+        "candidate": {
+          "estoi": 0.4024675867867817,
+          "level_db": -0.08482656315647043,
+          "rail_fraction": 2.758788119554842e-05,
+          "clean_estoi": 0.39762454042838585
+        },
+        "fixed": {
+          "estoi": 0.3956787224584803,
+          "level_db": -0.16033708481291806,
+          "rail_fraction": 3.31054574346581e-05,
+          "clean_estoi": 0.3906440273711009
+        },
+        "shifted": {
+          "estoi": 0.3988462527474573,
+          "level_db": -0.06414450001326656,
+          "rail_fraction": 2.2070304956438737e-05,
+          "clean_estoi": 0.3938668004935172
+        }
+      },
+      "kss-shard0-row-0432.wav": {
+        "source": {
+          "estoi": 0.38571529984970704,
+          "level_db": 5.067870491435016,
+          "rail_fraction": 0.004588769865331207,
+          "clean_estoi": 0.3976760977398197
+        },
+        "small": {
+          "estoi": 0.38559392105878565,
+          "level_db": 4.985577238467313,
+          "rail_fraction": 0.004251910739817497,
+          "clean_estoi": 0.39696114480775313
+        },
+        "acoustic": {
+          "estoi": 0.3842029649344287,
+          "level_db": 4.993017857019966,
+          "rail_fraction": 0.003989909197751278,
+          "clean_estoi": 0.39636019193684363
+        },
+        "candidate": {
+          "estoi": 0.37019379130408725,
+          "level_db": 4.8758280281383275,
+          "rail_fraction": 0.004483969248504719,
+          "clean_estoi": 0.38328786704958806
+        },
+        "fixed": {
+          "estoi": 0.3324174432800166,
+          "level_db": 4.538236143197581,
+          "rail_fraction": 0.004371682873333483,
+          "clean_estoi": 0.3462679140681077
+        },
+        "shifted": {
+          "estoi": 0.38107596454408327,
+          "level_db": 4.984569360035391,
+          "rail_fraction": 0.004169567398025257,
+          "clean_estoi": 0.39435800600734733
+        }
+      },
+      "kss-shard0-row-0480.wav": {
+        "source": {
+          "estoi": 0.4069767629773249,
+          "level_db": -2.133533420658644,
+          "rail_fraction": 0.00013255088146336174,
+          "clean_estoi": 0.4111289911295099
+        },
+        "small": {
+          "estoi": 0.4062832395602148,
+          "level_db": -2.144722394942628,
+          "rail_fraction": 6.0250400665164425e-05,
+          "clean_estoi": 0.40731602472954714
+        },
+        "acoustic": {
+          "estoi": 0.4108421224335092,
+          "level_db": -2.1442365487822794,
+          "rail_fraction": 6.0250400665164425e-05,
+          "clean_estoi": 0.41291734694820204
+        },
+        "candidate": {
+          "estoi": 0.41086315476045304,
+          "level_db": -2.1743298979095806,
+          "rail_fraction": 0.00013255088146336174,
+          "clean_estoi": 0.41145898262070635
+        },
+        "fixed": {
+          "estoi": 0.39497663892552104,
+          "level_db": -2.3334538582051656,
+          "rail_fraction": 8.435056093123019e-05,
+          "clean_estoi": 0.39363395274052965
+        },
+        "shifted": {
+          "estoi": 0.41118595685657733,
+          "level_db": -2.144455318686134,
+          "rail_fraction": 8.435056093123019e-05,
+          "clean_estoi": 0.41304064093051196
+        }
+      },
+      "kss-shard0-row-0528.wav": {
+        "source": {
+          "estoi": 0.4413416364143847,
+          "level_db": -0.28341505231766656,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.4431081029718615
+        },
+        "small": {
+          "estoi": 0.4473911466065162,
+          "level_db": -0.29116403829459275,
+          "rail_fraction": 3.946080752596521e-05,
+          "clean_estoi": 0.44792960700677403
+        },
+        "acoustic": {
+          "estoi": 0.449301221559789,
+          "level_db": -0.2901847133525194,
+          "rail_fraction": 2.367648451557913e-05,
+          "clean_estoi": 0.44995996053642057
+        },
+        "candidate": {
+          "estoi": 0.44982747739782725,
+          "level_db": -0.31163044062999046,
+          "rail_fraction": 2.367648451557913e-05,
+          "clean_estoi": 0.449112674628853
+        },
+        "fixed": {
+          "estoi": 0.43221470734397033,
+          "level_db": -0.4141233267725774,
+          "rail_fraction": 2.367648451557913e-05,
+          "clean_estoi": 0.4309891045192865
+        },
+        "shifted": {
+          "estoi": 0.4478939540915577,
+          "level_db": -0.28996380899490215,
+          "rail_fraction": 1.5784323010386084e-05,
+          "clean_estoi": 0.44807580763015253
+        }
+      },
+      "kss-shard0-row-0576.wav": {
+        "source": {
+          "estoi": 0.37719350026394954,
+          "level_db": 1.6566181949620873,
+          "rail_fraction": 0.0018047412694366556,
+          "clean_estoi": 0.366518614167127
+        },
+        "small": {
+          "estoi": 0.35643467334798923,
+          "level_db": 1.604855165081073,
+          "rail_fraction": 0.0015294417537598777,
+          "clean_estoi": 0.3447102606837044
+        },
+        "acoustic": {
+          "estoi": 0.3619148942354916,
+          "level_db": 1.6031641261876368,
+          "rail_fraction": 0.0016823859291358655,
+          "clean_estoi": 0.3510066067360949
+        },
+        "candidate": {
+          "estoi": 0.3318725850335711,
+          "level_db": 1.5115802045387348,
+          "rail_fraction": 0.001825133826153454,
+          "clean_estoi": 0.32169544530015837
+        },
+        "fixed": {
+          "estoi": 0.28121132897582857,
+          "level_db": 1.2621479249053678,
+          "rail_fraction": 0.0018659189395870508,
+          "clean_estoi": 0.27311325502522726
+        },
+        "shifted": {
+          "estoi": 0.36005635384250034,
+          "level_db": 1.603931407640908,
+          "rail_fraction": 0.0016721896507774661,
+          "clean_estoi": 0.34954234085237185
+        }
+      },
+      "kss-shard0-row-0624.wav": {
+        "source": {
+          "estoi": 0.43945357351381237,
+          "level_db": 0.6762571723648085,
+          "rail_fraction": 7.5125835774923e-05,
+          "clean_estoi": 0.4431692807244859
+        },
+        "small": {
+          "estoi": 0.44307310773470776,
+          "level_db": 0.6683830748092084,
+          "rail_fraction": 0.00011610356437942645,
+          "clean_estoi": 0.4462955736799873
+        },
+        "acoustic": {
+          "estoi": 0.44500067452290676,
+          "level_db": 0.6688633525500259,
+          "rail_fraction": 0.00012293318581351037,
+          "clean_estoi": 0.4485810293169197
+        },
+        "candidate": {
+          "estoi": 0.44074346550957766,
+          "level_db": 0.6453375839585828,
+          "rail_fraction": 0.00014342205011576208,
+          "clean_estoi": 0.44328600012016484
+        },
+        "fixed": {
+          "estoi": 0.4116563067658031,
+          "level_db": 0.47472688812705505,
+          "rail_fraction": 0.00012976280724759427,
+          "clean_estoi": 0.41331459669783455
+        },
+        "shifted": {
+          "estoi": 0.44334146882204467,
+          "level_db": 0.668551716626635,
+          "rail_fraction": 0.00012976280724759427,
+          "clean_estoi": 0.4469302319950346
+        }
+      },
+      "kss-shard0-row-0672.wav": {
+        "source": {
+          "estoi": 0.4587465406846434,
+          "level_db": -3.5952305048849436,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.4557559280305534
+        },
+        "small": {
+          "estoi": 0.46341890996446833,
+          "level_db": -3.6031603019777982,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.45992466717980063
+        },
+        "acoustic": {
+          "estoi": 0.4667316611120563,
+          "level_db": -3.6011601080192808,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.463214391921666
+        },
+        "candidate": {
+          "estoi": 0.46795367529521126,
+          "level_db": -3.6210971153611826,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.4648239927799793
+        },
+        "fixed": {
+          "estoi": 0.4501852939457369,
+          "level_db": -3.7247991906023565,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.4482156147345926
+        },
+        "shifted": {
+          "estoi": 0.46549718906192505,
+          "level_db": -3.60144983783173,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.4618548913100119
+        }
+      },
+      "kss-shard0-row-0720.wav": {
+        "source": {
+          "estoi": 0.4083953439908126,
+          "level_db": 0.19084544902414924,
+          "rail_fraction": 3.2896540380503316e-05,
+          "clean_estoi": 0.41181804917861353
+        },
+        "small": {
+          "estoi": 0.40494898535952656,
+          "level_db": 0.18469513114781608,
+          "rail_fraction": 2.1931026920335546e-05,
+          "clean_estoi": 0.4089822404235738
+        },
+        "acoustic": {
+          "estoi": 0.4124927530398286,
+          "level_db": 0.18596434206246593,
+          "rail_fraction": 3.2896540380503316e-05,
+          "clean_estoi": 0.41648001962708997
+        },
+        "candidate": {
+          "estoi": 0.4090508909919778,
+          "level_db": 0.16935657709067492,
+          "rail_fraction": 1.0965513460167773e-05,
+          "clean_estoi": 0.4137876733701537
+        },
+        "fixed": {
+          "estoi": 0.3942684063298333,
+          "level_db": 0.08893558857629422,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.4005367767724838
+        },
+        "shifted": {
+          "estoi": 0.408353238852243,
+          "level_db": 0.18555278803396663,
+          "rail_fraction": 3.2896540380503316e-05,
+          "clean_estoi": 0.41232357397476116
+        }
+      },
+      "kss-shard0-row-0768.wav": {
+        "source": {
+          "estoi": 0.46007166418268286,
+          "level_db": 0.5630455619372063,
+          "rail_fraction": 0.0003386852661325318,
+          "clean_estoi": 0.4407821157849194
+        },
+        "small": {
+          "estoi": 0.46483828947167855,
+          "level_db": 0.552856874836538,
+          "rail_fraction": 0.0001270069747996994,
+          "clean_estoi": 0.4443302743584223
+        },
+        "acoustic": {
+          "estoi": 0.47191244602728866,
+          "level_db": 0.5553670675758589,
+          "rail_fraction": 9.525523109977457e-05,
+          "clean_estoi": 0.4532234380212417
+        },
+        "candidate": {
+          "estoi": 0.47105256613144353,
+          "level_db": 0.5302857063267701,
+          "rail_fraction": 9.525523109977457e-05,
+          "clean_estoi": 0.45275631004972516
+        },
+        "fixed": {
+          "estoi": 0.4511765562968385,
+          "level_db": 0.41783207322816884,
+          "rail_fraction": 0.00010583914566641619,
+          "clean_estoi": 0.4354836666345341
+        },
+        "shifted": {
+          "estoi": 0.46989268665401246,
+          "level_db": 0.5549670925842924,
+          "rail_fraction": 0.00011642306023305779,
+          "clean_estoi": 0.4523013458628221
+        }
+      },
+      "kss-shard0-row-0816.wav": {
+        "source": {
+          "estoi": 0.40478710490485365,
+          "level_db": 0.12966007466444518,
+          "rail_fraction": 0.00019805209935225314,
+          "clean_estoi": 0.4023542918604614
+        },
+        "small": {
+          "estoi": 0.39923256296621645,
+          "level_db": 0.12053688867885963,
+          "rail_fraction": 0.00010485111142178107,
+          "clean_estoi": 0.39505129525933735
+        },
+        "acoustic": {
+          "estoi": 0.4036958243037357,
+          "level_db": 0.12151974335877608,
+          "rail_fraction": 9.320098793047206e-05,
+          "clean_estoi": 0.39950521330492716
+        },
+        "candidate": {
+          "estoi": 0.39325847604699266,
+          "level_db": 0.09752261946096992,
+          "rail_fraction": 5.825061745654504e-05,
+          "clean_estoi": 0.38755634258436394
+        },
+        "fixed": {
+          "estoi": 0.36592812533044095,
+          "level_db": -0.08898605486951575,
+          "rail_fraction": 1.1650123491309008e-05,
+          "clean_estoi": 0.35988201437389394
+        },
+        "shifted": {
+          "estoi": 0.40140506459086184,
+          "level_db": 0.12176033541262671,
+          "rail_fraction": 8.155086443916305e-05,
+          "clean_estoi": 0.39798981989890647
+        }
+      },
+      "kss-shard0-row-0864.wav": {
+        "source": {
+          "estoi": 0.3523192815951364,
+          "level_db": 2.0536199688374546,
+          "rail_fraction": 0.0015328430469234249,
+          "clean_estoi": 0.3496921518305774
+        },
+        "small": {
+          "estoi": 0.35106231912372454,
+          "level_db": 2.0131577582544926,
+          "rail_fraction": 0.0010135191731023738,
+          "clean_estoi": 0.34968489956395976
+        },
+        "acoustic": {
+          "estoi": 0.35672302585402643,
+          "level_db": 2.017549446545521,
+          "rail_fraction": 0.001005142981589131,
+          "clean_estoi": 0.3548624172942064
+        },
+        "candidate": {
+          "estoi": 0.3597391699569563,
+          "level_db": 1.9638447587691334,
+          "rail_fraction": 0.0009883905985626456,
+          "clean_estoi": 0.3587818129597046
+        },
+        "fixed": {
+          "estoi": 0.3575845609427687,
+          "level_db": 1.8375660874483557,
+          "rail_fraction": 0.0011307858542877725,
+          "clean_estoi": 0.35939490366504784
+        },
+        "shifted": {
+          "estoi": 0.35543813265788515,
+          "level_db": 2.0201139510324695,
+          "rail_fraction": 0.0010218953646156167,
+          "clean_estoi": 0.3538381449513781
+        }
+      },
+      "kss-shard0-row-0912.wav": {
+        "source": {
+          "estoi": 0.4255013507495701,
+          "level_db": 1.477936312241599,
+          "rail_fraction": 0.0002637349388511706,
+          "clean_estoi": 0.4261966434490528
+        },
+        "small": {
+          "estoi": 0.4164149825138061,
+          "level_db": 1.4685893136329329,
+          "rail_fraction": 0.0002712702228183469,
+          "clean_estoi": 0.4154876387252429
+        },
+        "acoustic": {
+          "estoi": 0.42380713097988865,
+          "level_db": 1.4704871015903271,
+          "rail_fraction": 0.00028634079075269954,
+          "clean_estoi": 0.4236542855568379
+        },
+        "candidate": {
+          "estoi": 0.41016497042433114,
+          "level_db": 1.4510933724476947,
+          "rail_fraction": 0.00030141135868705214,
+          "clean_estoi": 0.4099248758847562
+        },
+        "fixed": {
+          "estoi": 0.38536919275296694,
+          "level_db": 1.288142720755885,
+          "rail_fraction": 0.00018838209917940757,
+          "clean_estoi": 0.3865601182080745
+        },
+        "shifted": {
+          "estoi": 0.4239180677887525,
+          "level_db": 1.469666021267149,
+          "rail_fraction": 0.00030141135868705214,
+          "clean_estoi": 0.4237864416220661
+        }
+      },
+      "kss-shard0-row-0960.wav": {
+        "source": {
+          "estoi": 0.37964035046950717,
+          "level_db": -0.36454144830240875,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.37640834975831305
+        },
+        "small": {
+          "estoi": 0.38501647428241237,
+          "level_db": -0.37076729657132335,
+          "rail_fraction": 1.3140949827853557e-05,
+          "clean_estoi": 0.3815852038252629
+        },
+        "acoustic": {
+          "estoi": 0.3871879695472488,
+          "level_db": -0.36996198580929673,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.38401846459124944
+        },
+        "candidate": {
+          "estoi": 0.3892674611466879,
+          "level_db": -0.3885391697036034,
+          "rail_fraction": 6.5704749139267785e-06,
+          "clean_estoi": 0.3863148920327762
+        },
+        "fixed": {
+          "estoi": 0.3867678794323652,
+          "level_db": -0.4857760155503152,
+          "rail_fraction": 6.5704749139267785e-06,
+          "clean_estoi": 0.38432816693299254
+        },
+        "shifted": {
+          "estoi": 0.3858628068098741,
+          "level_db": -0.3701414503123945,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.38257929864507234
+        }
+      },
+      "kss-shard0-row-1008.wav": {
+        "source": {
+          "estoi": 0.3888696425555791,
+          "level_db": -0.5716846910932586,
+          "rail_fraction": 7.410371556029819e-06,
+          "clean_estoi": 0.3874160535312108
+        },
+        "small": {
+          "estoi": 0.3964858183977039,
+          "level_db": -0.57851684791653,
+          "rail_fraction": 2.2231114668089458e-05,
+          "clean_estoi": 0.39316294718765193
+        },
+        "acoustic": {
+          "estoi": 0.39622548932495266,
+          "level_db": -0.5776768448632141,
+          "rail_fraction": 7.410371556029819e-06,
+          "clean_estoi": 0.39343368825728364
+        },
+        "candidate": {
+          "estoi": 0.4013966127683859,
+          "level_db": -0.5966741128791484,
+          "rail_fraction": 7.410371556029819e-06,
+          "clean_estoi": 0.3963862924669558
+        },
+        "fixed": {
+          "estoi": 0.39766019368217725,
+          "level_db": -0.7299289240476935,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.39031023458357167
+        },
+        "shifted": {
+          "estoi": 0.3964025933447086,
+          "level_db": -0.5779956387601525,
+          "rail_fraction": 2.2231114668089458e-05,
+          "clean_estoi": 0.3928601034993401
+        }
+      },
+      "kss-shard0-row-1056.wav": {
+        "source": {
+          "estoi": 0.3693734289038376,
+          "level_db": 0.2149638334576251,
+          "rail_fraction": 0.0003280425950692675,
+          "clean_estoi": 0.3696884634109158
+        },
+        "small": {
+          "estoi": 0.3728422596694404,
+          "level_db": 0.20226967961668252,
+          "rail_fraction": 0.0002943972007031887,
+          "clean_estoi": 0.3718571287447337
+        },
+        "acoustic": {
+          "estoi": 0.37386193733462497,
+          "level_db": 0.20297885581014766,
+          "rail_fraction": 0.00026075180633711,
+          "clean_estoi": 0.372943260539191
+        },
+        "candidate": {
+          "estoi": 0.3692609430500082,
+          "level_db": 0.16992509040731363,
+          "rail_fraction": 0.0003448652922523068,
+          "clean_estoi": 0.36886096607909097
+        },
+        "fixed": {
+          "estoi": 0.34863684864717465,
+          "level_db": -0.2821064083723447,
+          "rail_fraction": 0.0001598156232388739,
+          "clean_estoi": 0.34991640111020766
+        },
+        "shifted": {
+          "estoi": 0.3738513300639209,
+          "level_db": 0.20244766008778894,
+          "rail_fraction": 0.00026075180633711,
+          "clean_estoi": 0.37389241110827337
+        }
+      },
+      "kss-shard0-row-1104.wav": {
+        "source": {
+          "estoi": 0.3916951507485223,
+          "level_db": 1.842643318060604,
+          "rail_fraction": 0.0004400028931697085,
+          "clean_estoi": 0.401000004224033
+        },
+        "small": {
+          "estoi": 0.39167798103126855,
+          "level_db": 1.8272841333203709,
+          "rail_fraction": 0.0005002772620970659,
+          "clean_estoi": 0.39893744623983335
+        },
+        "acoustic": {
+          "estoi": 0.3967631414329192,
+          "level_db": 1.826472886209973,
+          "rail_fraction": 0.0005063046989898015,
+          "clean_estoi": 0.40405128508376154
+        },
+        "candidate": {
+          "estoi": 0.38942400113100384,
+          "level_db": 1.7950427303683145,
+          "rail_fraction": 0.000542469320346216,
+          "clean_estoi": 0.3945394061480357
+        },
+        "fixed": {
+          "estoi": 0.35792781860514744,
+          "level_db": 1.6434686803995946,
+          "rail_fraction": 0.0005846613785953661,
+          "clean_estoi": 0.36131237770266755
+        },
+        "shifted": {
+          "estoi": 0.3957800058823619,
+          "level_db": 1.8262162417854162,
+          "rail_fraction": 0.0005063046989898015,
+          "clean_estoi": 0.4038352086506726
+        }
+      },
+      "kss-shard0-row-1152.wav": {
+        "source": {
+          "estoi": 0.3719107268495371,
+          "level_db": 1.0171785417546202,
+          "rail_fraction": 0.0004938339346218741,
+          "clean_estoi": 0.34788587121900577
+        },
+        "small": {
+          "estoi": 0.3749440365690007,
+          "level_db": 0.998122810567804,
+          "rail_fraction": 0.0005692807857446604,
+          "clean_estoi": 0.34528197516385856
+        },
+        "acoustic": {
+          "estoi": 0.3749193463226321,
+          "level_db": 1.000137895093676,
+          "rail_fraction": 0.0005418455671545563,
+          "clean_estoi": 0.34514863619481273
+        },
+        "candidate": {
+          "estoi": 0.36927129239305645,
+          "level_db": 0.9683041916982043,
+          "rail_fraction": 0.000706456878695181,
+          "clean_estoi": 0.33645690453637983
+        },
+        "fixed": {
+          "estoi": 0.34978234396930147,
+          "level_db": 0.6996888967877896,
+          "rail_fraction": 0.0005349867625070303,
+          "clean_estoi": 0.31210608276496754
+        },
+        "shifted": {
+          "estoi": 0.3750557613794977,
+          "level_db": 0.9992416162619956,
+          "rail_fraction": 0.0005761395903921865,
+          "clean_estoi": 0.34548812337801116
+        }
+      },
+      "kss-shard0-row-1200.wav": {
+        "source": {
+          "estoi": 0.3789773401665058,
+          "level_db": -0.9288479615461088,
+          "rail_fraction": 0.0,
+          "clean_estoi": 0.38904080465183305
+        },
+        "small": {
+          "estoi": 0.38178013443474024,
+          "level_db": -0.9366723428249966,
+          "rail_fraction": 3.7886680937316484e-05,
+          "clean_estoi": 0.3902759547207889
+        },
+        "acoustic": {
+          "estoi": 0.38229755068138604,
+          "level_db": -0.9358797909524375,
+          "rail_fraction": 3.7886680937316484e-05,
+          "clean_estoi": 0.3911164699209267
+        },
+        "candidate": {
+          "estoi": 0.3801388210840686,
+          "level_db": -0.958894151138287,
+          "rail_fraction": 5.051557458308865e-05,
+          "clean_estoi": 0.3868287658316828
+        },
+        "fixed": {
+          "estoi": 0.36333613964861233,
+          "level_db": -1.1190817429711521,
+          "rail_fraction": 5.051557458308865e-05,
+          "clean_estoi": 0.36641042735288104
+        },
+        "shifted": {
+          "estoi": 0.382545397035221,
+          "level_db": -0.9358599864433209,
+          "rail_fraction": 3.7886680937316484e-05,
+          "clean_estoi": 0.3909787545719719
+        }
+      },
+      "kss-shard0-row-1248.wav": {
+        "source": {
+          "estoi": 0.3903202583284095,
+          "level_db": 5.502941061162349,
+          "rail_fraction": 0.006907652685798381,
+          "clean_estoi": 0.39958532199866786
+        },
+        "small": {
+          "estoi": 0.37642451786062975,
+          "level_db": 5.416288173260657,
+          "rail_fraction": 0.0063925680647534955,
+          "clean_estoi": 0.3837136527096638
+        },
+        "acoustic": {
+          "estoi": 0.38436002244486195,
+          "level_db": 5.411405714332661,
+          "rail_fraction": 0.006456953642384106,
+          "clean_estoi": 0.39144688838319086
+        },
+        "candidate": {
+          "estoi": 0.3729869569122879,
+          "level_db": 5.281717527974809,
+          "rail_fraction": 0.006723693892568065,
+          "clean_estoi": 0.37831129250747714
+        },
+        "fixed": {
+          "estoi": 0.34054326406163576,
+          "level_db": 4.9011315459937235,
+          "rail_fraction": 0.006594922737306844,
+          "clean_estoi": 0.3444934650892039
+        },
+        "shifted": {
+          "estoi": 0.37921740433250684,
+          "level_db": 5.410686294120203,
+          "rail_fraction": 0.006696100073583518,
+          "clean_estoi": 0.38622170541430606
+        }
+      },
+      "kss-shard0-row-1296.wav": {
+        "source": {
+          "estoi": 0.3495758593329492,
+          "level_db": 1.639399882498033,
+          "rail_fraction": 0.00021300055129554453,
+          "clean_estoi": 0.3637328595164628
+        },
+        "small": {
+          "estoi": 0.3407454725428156,
+          "level_db": 1.6243696130335565,
+          "rail_fraction": 0.00033829499323410016,
+          "clean_estoi": 0.35486318497624725
+        },
+        "acoustic": {
+          "estoi": 0.3452935858801374,
+          "level_db": 1.6233080142321379,
+          "rail_fraction": 0.0003570891595248835,
+          "clean_estoi": 0.35934886347376693
+        },
+        "candidate": {
+          "estoi": 0.3291089457661669,
+          "level_db": 1.5835701434140756,
+          "rail_fraction": 0.00045732471307572797,
+          "clean_estoi": 0.34370979991256057
+        },
+        "fixed": {
+          "estoi": 0.30650295601072247,
+          "level_db": 1.4662240168106466,
+          "rail_fraction": 0.0005074424898511502,
+          "clean_estoi": 0.32142233926567504
+        },
+        "shifted": {
+          "estoi": 0.3463820936421643,
+          "level_db": 1.6229321805317265,
+          "rail_fraction": 0.0003758833258156668,
+          "clean_estoi": 0.3598133421067031
+        }
+      },
+      "kss-shard0-row-1344.wav": {
+        "source": {
+          "estoi": 0.40145852225226814,
+          "level_db": 1.9047437741121565,
+          "rail_fraction": 0.0011492305312244462,
+          "clean_estoi": 0.40939420449304703
+        },
+        "small": {
+          "estoi": 0.3859399559561713,
+          "level_db": 1.8706928520091397,
+          "rail_fraction": 0.0010018932836315685,
+          "clean_estoi": 0.39258171914023005
+        },
+        "acoustic": {
+          "estoi": 0.39605147591884676,
+          "level_db": 1.8743190849912823,
+          "rail_fraction": 0.0009945264212519245,
+          "clean_estoi": 0.4025100449958645
+        },
+        "candidate": {
+          "estoi": 0.37620038259867455,
+          "level_db": 1.812011985157397,
+          "rail_fraction": 0.0011565973936040902,
+          "clean_estoi": 0.3807596684312791
+        },
+        "fixed": {
+          "estoi": 0.34359292362641797,
+          "level_db": 1.5222646664365334,
+          "rail_fraction": 0.0011344968064651584,
+          "clean_estoi": 0.34565901226263773
+        },
+        "shifted": {
+          "estoi": 0.39143533376619316,
+          "level_db": 1.8730590668877012,
+          "rail_fraction": 0.0009724258341129929,
+          "clean_estoi": 0.39757586729568767
+        }
+      },
+      "kss-shard0-row-1392.wav": {
+        "source": {
+          "estoi": 0.38860390149867274,
+          "level_db": 1.8124660988318475,
+          "rail_fraction": 0.0015364802171956501,
+          "clean_estoi": 0.39843301710717877
+        },
+        "small": {
+          "estoi": 0.3768539080853995,
+          "level_db": 1.7738526416989084,
+          "rail_fraction": 0.0013425555295884322,
+          "clean_estoi": 0.3864717523154564
+        },
+        "acoustic": {
+          "estoi": 0.37907834721994743,
+          "level_db": 1.7726197810919335,
+          "rail_fraction": 0.0013276382459263384,
+          "clean_estoi": 0.38846546320382747
+        },
+        "candidate": {
+          "estoi": 0.3607827098870354,
+          "level_db": 1.7024508765475939,
+          "rail_fraction": 0.001561342356632473,
+          "clean_estoi": 0.36986535369180057
+        },
+        "fixed": {
+          "estoi": 0.3263938099466692,
+          "level_db": 1.3402372681955852,
+          "rail_fraction": 0.0014917283662093691,
+          "clean_estoi": 0.33374312025731845
+        },
+        "shifted": {
+          "estoi": 0.3785252298913859,
+          "level_db": 1.77289775014031,
+          "rail_fraction": 0.0013127209622642447,
+          "clean_estoi": 0.3878641491507939
+        }
+      },
+      "kss-shard0-row-1440.wav": {
+        "source": {
+          "estoi": 0.43345396929183366,
+          "level_db": 0.17483775913395405,
+          "rail_fraction": 0.0004641129559419532,
+          "clean_estoi": 0.43096748535103513
+        },
+        "small": {
+          "estoi": 0.4346059782911936,
+          "level_db": 0.1604679517021646,
+          "rail_fraction": 0.00042489214276375997,
+          "clean_estoi": 0.42860463278763306
+        },
+        "acoustic": {
+          "estoi": 0.435120167587636,
+          "level_db": 0.15862323181859866,
+          "rail_fraction": 0.00036606092299647014,
+          "clean_estoi": 0.42924041123878376
+        },
+        "candidate": {
+          "estoi": 0.4285453267352646,
+          "level_db": 0.12329768482419019,
+          "rail_fraction": 0.0004183553405673944,
+          "clean_estoi": 0.4211964645239287
+        },
+        "fixed": {
+          "estoi": 0.4041542123681215,
+          "level_db": -0.1438677162247577,
+          "rail_fraction": 0.0005033337691201464,
+          "clean_estoi": 0.39662886850199947
+        },
+        "shifted": {
+          "estoi": 0.4351116970833589,
+          "level_db": 0.15850440123534867,
+          "rail_fraction": 0.0004118185383710289,
+          "clean_estoi": 0.4292913493077262
+        }
+      },
+      "kss-shard0-row-1488.wav": {
+        "source": {
+          "estoi": 0.35286376808480435,
+          "level_db": 1.649027538406798,
+          "rail_fraction": 0.00032802307301917386,
+          "clean_estoi": 0.3595338233735874
+        },
+        "small": {
+          "estoi": 0.34862206803742146,
+          "level_db": 1.6358271270490021,
+          "rail_fraction": 0.00034040130218970874,
+          "clean_estoi": 0.35304506231007976
+        },
+        "acoustic": {
+          "estoi": 0.3527391131529456,
+          "level_db": 1.6361306048744177,
+          "rail_fraction": 0.0002908883855075693,
+          "clean_estoi": 0.3574716093084123
+        },
+        "candidate": {
+          "estoi": 0.3405235645219337,
+          "level_db": 1.6018261530589495,
+          "rail_fraction": 0.0004084815626276505,
+          "clean_estoi": 0.34302670212125863
+        },
+        "fixed": {
+          "estoi": 0.3192244973943713,
+          "level_db": 1.4956556101267569,
+          "rail_fraction": 0.0004579944793097899,
+          "clean_estoi": 0.3173736956692388
+        },
+        "shifted": {
+          "estoi": 0.3513783098515618,
+          "level_db": 1.6362587267680164,
+          "rail_fraction": 0.00033421218760444133,
+          "clean_estoi": 0.35621162765313874
+        }
+      }
+    },
+    "fleurs": {
+      "5267577748770289706.wav": {
+        "source": {
+          "estoi": 0.3220467849271514,
+          "level_db": 2.4285726793412503,
+          "rail_fraction": 0.0033360272988505746,
+          "clean_estoi": 0.2672351544280131
+        },
+        "small": {
+          "estoi": 0.32198893190793976,
+          "level_db": 2.326470949874344,
+          "rail_fraction": 0.002967852011494253,
+          "clean_estoi": 0.2667103806252435
+        },
+        "acoustic": {
+          "estoi": 0.3221999277660053,
+          "level_db": 2.3401069297217165,
+          "rail_fraction": 0.0030082614942528734,
+          "clean_estoi": 0.2677151681154814
+        },
+        "candidate": {
+          "estoi": 0.3218618829959444,
+          "level_db": 2.2104140831715355,
+          "rail_fraction": 0.0030711206896551725,
+          "clean_estoi": 0.26607437831737774
+        },
+        "fixed": {
+          "estoi": 0.3071811517413527,
+          "level_db": 1.932615170895685,
+          "rail_fraction": 0.0031788793103448274,
+          "clean_estoi": 0.25153311424289454
+        },
+        "shifted": {
+          "estoi": 0.32539209364407423,
+          "level_db": 2.3315914647439078,
+          "rail_fraction": 0.00305316091954023,
+          "clean_estoi": 0.26933950754015235
+        }
+      },
+      "6040172277837596291.wav": {
+        "source": {
+          "estoi": 0.267980461992987,
+          "level_db": 5.434185657801289,
+          "rail_fraction": 0.0042247807017543855,
+          "clean_estoi": 0.2674587845194832
+        },
+        "small": {
+          "estoi": 0.2719620116777782,
+          "level_db": 5.381559701177806,
+          "rail_fraction": 0.0038607456140350876,
+          "clean_estoi": 0.27167100314875575
+        },
+        "acoustic": {
+          "estoi": 0.2725775645339997,
+          "level_db": 5.383681880778007,
+          "rail_fraction": 0.0037708333333333335,
+          "clean_estoi": 0.2723751163564321
+        },
+        "candidate": {
+          "estoi": 0.27207740837139727,
+          "level_db": 5.315122704628909,
+          "rail_fraction": 0.004049342105263158,
+          "clean_estoi": 0.27236973557520616
+        },
+        "fixed": {
+          "estoi": 0.2606121496647015,
+          "level_db": 5.114883674197699,
+          "rail_fraction": 0.0043826754385964915,
+          "clean_estoi": 0.26239977696539224
+        },
+        "shifted": {
+          "estoi": 0.27279512975306025,
+          "level_db": 5.378795571794756,
+          "rail_fraction": 0.0038475877192982455,
+          "clean_estoi": 0.2721183861947729
+        }
+      },
+      "4480529528064083231.wav": {
+        "source": {
+          "estoi": 0.3618234403947727,
+          "level_db": 6.1678184850104785,
+          "rail_fraction": 0.010302241161616162,
+          "clean_estoi": 0.36205671123774846
+        },
+        "small": {
+          "estoi": 0.37434578880646047,
+          "level_db": 6.074536071966281,
+          "rail_fraction": 0.008416193181818183,
+          "clean_estoi": 0.375908855139777
+        },
+        "acoustic": {
+          "estoi": 0.3734339843585322,
+          "level_db": 6.078691313898247,
+          "rail_fraction": 0.00840435606060606,
+          "clean_estoi": 0.375795798411275
+        },
+        "candidate": {
+          "estoi": 0.3784534820824396,
+          "level_db": 5.964565172770236,
+          "rail_fraction": 0.008838383838383838,
+          "clean_estoi": 0.38077948042403736
+        },
+        "fixed": {
+          "estoi": 0.3648999811980067,
+          "level_db": 5.648812377197122,
+          "rail_fraction": 0.00909090909090909,
+          "clean_estoi": 0.36830852850200413
+        },
+        "shifted": {
+          "estoi": 0.37574103015156873,
+          "level_db": 6.0730652559410645,
+          "rail_fraction": 0.008400410353535354,
+          "clean_estoi": 0.3782319908476163
+        }
+      },
+      "2996178746841152568.wav": {
+        "source": {
+          "estoi": 0.20717739208499275,
+          "level_db": 5.859849422825737,
+          "rail_fraction": 0.005208333333333333,
+          "clean_estoi": 0.2132420297752702
+        },
+        "small": {
+          "estoi": 0.21666807835307605,
+          "level_db": 5.7966749091126175,
+          "rail_fraction": 0.004736024844720497,
+          "clean_estoi": 0.22344742587539168
+        },
+        "acoustic": {
+          "estoi": 0.21600147990512064,
+          "level_db": 5.793715426007432,
+          "rail_fraction": 0.004693969979296066,
+          "clean_estoi": 0.22274974122815147
+        },
+        "candidate": {
+          "estoi": 0.22191190569425168,
+          "level_db": 5.719178623703857,
+          "rail_fraction": 0.004875129399585921,
+          "clean_estoi": 0.22893780616959336
+        },
+        "fixed": {
+          "estoi": 0.22340276564544354,
+          "level_db": 5.483035719539399,
+          "rail_fraction": 0.005373317805383023,
+          "clean_estoi": 0.23049985548427804
+        },
+        "shifted": {
+          "estoi": 0.216573851514698,
+          "level_db": 5.790385282754381,
+          "rail_fraction": 0.004703674948240166,
+          "clean_estoi": 0.22351578976830458
+        }
+      },
+      "3090147054428629100.wav": {
+        "source": {
+          "estoi": 0.18253676628867374,
+          "level_db": 5.744463813411383,
+          "rail_fraction": 0.004194497455470738,
+          "clean_estoi": 0.18782814099243667
+        },
+        "small": {
+          "estoi": 0.18815156023407872,
+          "level_db": 5.69547518331364,
+          "rail_fraction": 0.003808842239185751,
+          "clean_estoi": 0.19424529909253926
+        },
+        "acoustic": {
+          "estoi": 0.18724474739662478,
+          "level_db": 5.697632923465222,
+          "rail_fraction": 0.003856552162849873,
+          "clean_estoi": 0.19350106470505932
+        },
+        "candidate": {
+          "estoi": 0.18994729800084606,
+          "level_db": 5.6392586048072655,
+          "rail_fraction": 0.004095101781170484,
+          "clean_estoi": 0.19721895500938622
+        },
+        "fixed": {
+          "estoi": 0.1844631577976302,
+          "level_db": 5.46291225081744,
+          "rail_fraction": 0.0044091921119592875,
+          "clean_estoi": 0.19351830938235723
+        },
+        "shifted": {
+          "estoi": 0.1871293400665826,
+          "level_db": 5.6920363985332125,
+          "rail_fraction": 0.0038287213740458015,
+          "clean_estoi": 0.19314608256451843
+        }
+      },
+      "6804957008394895378.wav": {
+        "source": {
+          "estoi": 0.3175890705560485,
+          "level_db": 2.0007056106571266,
+          "rail_fraction": 0.0009474734042553191,
+          "clean_estoi": 0.3072925330853201
+        },
+        "small": {
+          "estoi": 0.3225717460218006,
+          "level_db": 1.9738318509194321,
+          "rail_fraction": 0.0008699024822695035,
+          "clean_estoi": 0.31202060314557023
+        },
+        "acoustic": {
+          "estoi": 0.3220039286817061,
+          "level_db": 1.972248081773091,
+          "rail_fraction": 0.0008699024822695035,
+          "clean_estoi": 0.31216955882886216
+        },
+        "candidate": {
+          "estoi": 0.3211944204711332,
+          "level_db": 1.9237910497109645,
+          "rail_fraction": 0.0010084219858156028,
+          "clean_estoi": 0.31207685298034293
+        },
+        "fixed": {
+          "estoi": 0.30861295879055656,
+          "level_db": 1.666737193649368,
+          "rail_fraction": 0.0009862588652482269,
+          "clean_estoi": 0.3005679472213832
+        },
+        "shifted": {
+          "estoi": 0.3218994470461787,
+          "level_db": 1.9715650213529514,
+          "rail_fraction": 0.0008920656028368794,
+          "clean_estoi": 0.31194303830032916
+        }
+      },
+      "7301951290742131524.wav": {
+        "source": {
+          "estoi": 0.2869165008707157,
+          "level_db": 7.377573676663884,
+          "rail_fraction": 0.001576206140350877,
+          "clean_estoi": 0.28989558501783963
+        },
+        "small": {
+          "estoi": 0.2925177157404414,
+          "level_db": 7.34206293569886,
+          "rail_fraction": 0.0013020833333333333,
+          "clean_estoi": 0.2934879851446616
+        },
+        "acoustic": {
+          "estoi": 0.2915288357061079,
+          "level_db": 7.343820320555677,
+          "rail_fraction": 0.0012244152046783625,
+          "clean_estoi": 0.29277902803748873
+        },
+        "candidate": {
+          "estoi": 0.29162185044638694,
+          "level_db": 7.290883333949436,
+          "rail_fraction": 0.0013591922514619883,
+          "clean_estoi": 0.2910447419706068
+        },
+        "fixed": {
+          "estoi": 0.2777650483892822,
+          "level_db": 7.117801440994991,
+          "rail_fraction": 0.001434576023391813,
+          "clean_estoi": 0.27387912110585805
+        },
+        "shifted": {
+          "estoi": 0.2907495672705726,
+          "level_db": 7.340618662173904,
+          "rail_fraction": 0.0012358369883040937,
+          "clean_estoi": 0.2917816331610159
+        }
+      },
+      "9650450932720713991.wav": {
+        "source": {
+          "estoi": 0.3119866503090868,
+          "level_db": 5.707766120128256,
+          "rail_fraction": 0.0014990371148459385,
+          "clean_estoi": 0.3056496063277105
+        },
+        "small": {
+          "estoi": 0.3175994688165628,
+          "level_db": 5.674379286084959,
+          "rail_fraction": 0.0013108368347338935,
+          "clean_estoi": 0.3106872023277632
+        },
+        "acoustic": {
+          "estoi": 0.3175701296627508,
+          "level_db": 5.6739634203274845,
+          "rail_fraction": 0.0013655462184873949,
+          "clean_estoi": 0.3105506012793554
+        },
+        "candidate": {
+          "estoi": 0.31689431518094613,
+          "level_db": 5.624331906950171,
+          "rail_fraction": 0.0014640231092436975,
+          "clean_estoi": 0.30948887228791605
+        },
+        "fixed": {
+          "estoi": 0.30133007517778054,
+          "level_db": 5.422793109545648,
+          "rail_fraction": 0.001523109243697479,
+          "clean_estoi": 0.29384004492607596
+        },
+        "shifted": {
+          "estoi": 0.3172754222484359,
+          "level_db": 5.669590181143707,
+          "rail_fraction": 0.0013349089635854342,
+          "clean_estoi": 0.3097916730111906
+        }
+      },
+      "8005392133705957475.wav": {
+        "source": {
+          "estoi": 0.2494098470808803,
+          "level_db": 5.890332603053631,
+          "rail_fraction": 0.00442207532051282,
+          "clean_estoi": 0.2588622617504598
+        },
+        "small": {
+          "estoi": 0.25266555701180093,
+          "level_db": 5.840963627112005,
+          "rail_fraction": 0.004056490384615385,
+          "clean_estoi": 0.2622160083965102
+        },
+        "acoustic": {
+          "estoi": 0.2541111790387626,
+          "level_db": 5.8437031733363165,
+          "rail_fraction": 0.004084034455128205,
+          "clean_estoi": 0.2633840575095923
+        },
+        "candidate": {
+          "estoi": 0.2562133341053751,
+          "level_db": 5.778421738544017,
+          "rail_fraction": 0.0044721554487179484,
+          "clean_estoi": 0.2652151652364621
+        },
+        "fixed": {
+          "estoi": 0.24893748378227076,
+          "level_db": 5.56525383548724,
+          "rail_fraction": 0.004877804487179487,
+          "clean_estoi": 0.25671559859185655
+        },
+        "shifted": {
+          "estoi": 0.2541360230543781,
+          "level_db": 5.838758153624966,
+          "rail_fraction": 0.004171674679487179,
+          "clean_estoi": 0.2631506178361759
+        }
+      },
+      "5923454823854736429.wav": {
+        "source": {
+          "estoi": 0.2980703212611765,
+          "level_db": 5.883955429928603,
+          "rail_fraction": 0.001987474437627812,
+          "clean_estoi": 0.29597961937719314
+        },
+        "small": {
+          "estoi": 0.30362057015122684,
+          "level_db": 5.82474609622415,
+          "rail_fraction": 0.0019075920245398773,
+          "clean_estoi": 0.30090505920873173
+        },
+        "acoustic": {
+          "estoi": 0.3048046459774597,
+          "level_db": 5.830483956336283,
+          "rail_fraction": 0.0018948108384458078,
+          "clean_estoi": 0.3022666513253809
+        },
+        "candidate": {
+          "estoi": 0.3061275726481094,
+          "level_db": 5.751265190423416,
+          "rail_fraction": 0.00203859918200409,
+          "clean_estoi": 0.3028369110917728
+        },
+        "fixed": {
+          "estoi": 0.2972560461548552,
+          "level_db": 5.517289275194901,
+          "rail_fraction": 0.0021839851738241307,
+          "clean_estoi": 0.2926255406205018
+        },
+        "shifted": {
+          "estoi": 0.3041897252052469,
+          "level_db": 5.8241761000166825,
+          "rail_fraction": 0.0019155802658486708,
+          "clean_estoi": 0.3016612403393038
+        }
+      },
+      "369328234568048938.wav": {
+        "source": {
+          "estoi": 0.40547836328199777,
+          "level_db": 5.113594859582201,
+          "rail_fraction": 0.005145054517133957,
+          "clean_estoi": 0.41586735068021535
+        },
+        "small": {
+          "estoi": 0.40938753537830125,
+          "level_db": 5.057982467444937,
+          "rail_fraction": 0.00447332554517134,
+          "clean_estoi": 0.4199469261837764
+        },
+        "acoustic": {
+          "estoi": 0.4114238789827658,
+          "level_db": 5.061276819368771,
+          "rail_fraction": 0.004410046728971963,
+          "clean_estoi": 0.4220628249441012
+        },
+        "candidate": {
+          "estoi": 0.41287403710156145,
+          "level_db": 4.9803939799146555,
+          "rail_fraction": 0.004840829439252336,
+          "clean_estoi": 0.42319887244610827
+        },
+        "fixed": {
+          "estoi": 0.3970017620876713,
+          "level_db": 4.708573859230492,
+          "rail_fraction": 0.004935747663551402,
+          "clean_estoi": 0.4087051657839265
+        },
+        "shifted": {
+          "estoi": 0.4099390382193846,
+          "level_db": 5.0545150539089265,
+          "rail_fraction": 0.004354069314641744,
+          "clean_estoi": 0.42063141051329017
+        }
+      },
+      "9124817495941093102.wav": {
+        "source": {
+          "estoi": 0.352649570484701,
+          "level_db": 6.29924121585862,
+          "rail_fraction": 0.00026822916666666667,
+          "clean_estoi": 0.3290592290226856
+        },
+        "small": {
+          "estoi": 0.3485931942335754,
+          "level_db": 6.285914804975345,
+          "rail_fraction": 0.00017447916666666667,
+          "clean_estoi": 0.3257707948035604
+        },
+        "acoustic": {
+          "estoi": 0.34779480721757655,
+          "level_db": 6.2871417514144685,
+          "rail_fraction": 0.00015104166666666667,
+          "clean_estoi": 0.3241367789234217
+        },
+        "candidate": {
+          "estoi": 0.34126596453903246,
+          "level_db": 6.261273081767742,
+          "rail_fraction": 0.00019270833333333333,
+          "clean_estoi": 0.317760324860064
+        },
+        "fixed": {
+          "estoi": 0.31657963866699584,
+          "level_db": 6.123878404845236,
+          "rail_fraction": 0.00024479166666666665,
+          "clean_estoi": 0.29529562844581086
+        },
+        "shifted": {
+          "estoi": 0.34769317404306865,
+          "level_db": 6.285269585094621,
+          "rail_fraction": 0.000171875,
+          "clean_estoi": 0.3235203262639127
+        }
+      },
+      "6536817760890062099.wav": {
+        "source": {
+          "estoi": 0.3776237576726945,
+          "level_db": 5.7074477963380765,
+          "rail_fraction": 0.000633445945945946,
+          "clean_estoi": 0.37091204282538365
+        },
+        "small": {
+          "estoi": 0.38088863981961624,
+          "level_db": 5.682403129384345,
+          "rail_fraction": 0.0006264076576576577,
+          "clean_estoi": 0.37169320914466264
+        },
+        "acoustic": {
+          "estoi": 0.38093979400503986,
+          "level_db": 5.683094085804619,
+          "rail_fraction": 0.0006076388888888889,
+          "clean_estoi": 0.37203014451691857
+        },
+        "candidate": {
+          "estoi": 0.37669409489352207,
+          "level_db": 5.639325134262255,
+          "rail_fraction": 0.0007014827327327327,
+          "clean_estoi": 0.36529913627555227
+        },
+        "fixed": {
+          "estoi": 0.3488041564610339,
+          "level_db": 5.457673334857701,
+          "rail_fraction": 0.0008258258258258258,
+          "clean_estoi": 0.33617315213405463
+        },
+        "shifted": {
+          "estoi": 0.37961306602667927,
+          "level_db": 5.679237008260772,
+          "rail_fraction": 0.0006310998498498499,
+          "clean_estoi": 0.3701231195998722
+        }
+      },
+      "3988998781452247698.wav": {
+        "source": {
+          "estoi": 0.2632330803755589,
+          "level_db": 3.4729620147002542,
+          "rail_fraction": 0.0023738484087102176,
+          "clean_estoi": 0.23481717528367774
+        },
+        "small": {
+          "estoi": 0.2711998523559748,
+          "level_db": 3.4353526352624577,
+          "rail_fraction": 0.0020650125628140703,
+          "clean_estoi": 0.24312286403885977
+        },
+        "acoustic": {
+          "estoi": 0.27186742367872113,
+          "level_db": 3.439808009897376,
+          "rail_fraction": 0.001868718592964824,
+          "clean_estoi": 0.24344364063869678
+        },
+        "candidate": {
+          "estoi": 0.2797377162222605,
+          "level_db": 3.3848580168287996,
+          "rail_fraction": 0.00208071608040201,
+          "clean_estoi": 0.2508418574557046
+        },
+        "fixed": {
+          "estoi": 0.27640055238361544,
+          "level_db": 3.0651296072060297,
+          "rail_fraction": 0.0020126675041876045,
+          "clean_estoi": 0.24840492773872333
+        },
+        "shifted": {
+          "estoi": 0.2734112699400261,
+          "level_db": 3.4363539881382197,
+          "rail_fraction": 0.0018556323283082077,
+          "clean_estoi": 0.24438503857528499
+        }
+      },
+      "6183335598898873452.wav": {
+        "source": {
+          "estoi": 0.3730553113286144,
+          "level_db": 5.249423320187311,
+          "rail_fraction": 0.005140068770226537,
+          "clean_estoi": 0.3646537235586791
+        },
+        "small": {
+          "estoi": 0.3774383260698126,
+          "level_db": 5.191403970760798,
+          "rail_fraction": 0.004727953074433657,
+          "clean_estoi": 0.3682356040776148
+        },
+        "acoustic": {
+          "estoi": 0.3758132958128664,
+          "level_db": 5.1911118882786,
+          "rail_fraction": 0.004631877022653721,
+          "clean_estoi": 0.36633809440057097
+        },
+        "candidate": {
+          "estoi": 0.37656560055208804,
+          "level_db": 5.10886619343691,
+          "rail_fraction": 0.004867010517799353,
+          "clean_estoi": 0.3660440037182231
+        },
+        "fixed": {
+          "estoi": 0.3536391260930115,
+          "level_db": 4.868851874061036,
+          "rail_fraction": 0.005104672330097087,
+          "clean_estoi": 0.3420984276196273
+        },
+        "shifted": {
+          "estoi": 0.37584492379652107,
+          "level_db": 5.185233636931241,
+          "rail_fraction": 0.004591423948220065,
+          "clean_estoi": 0.366591607813593
+        }
+      },
+      "7730684013632204177.wav": {
+        "source": {
+          "estoi": 0.301493019562187,
+          "level_db": 4.797451096143581,
+          "rail_fraction": 0.003549778005464481,
+          "clean_estoi": 0.2907885667727129
+        },
+        "small": {
+          "estoi": 0.3110929859206604,
+          "level_db": 4.7077568182297655,
+          "rail_fraction": 0.0031997096994535517,
+          "clean_estoi": 0.2996860573982883
+        },
+        "acoustic": {
+          "estoi": 0.3082017896987803,
+          "level_db": 4.705818499732454,
+          "rail_fraction": 0.0032253244535519125,
+          "clean_estoi": 0.29649705485613703
+        },
+        "candidate": {
+          "estoi": 0.31202830266637965,
+          "level_db": 4.607523399045294,
+          "rail_fraction": 0.003227459016393443,
+          "clean_estoi": 0.29946242013033825
+        },
+        "fixed": {
+          "estoi": 0.30606075593155124,
+          "level_db": 4.336803687867667,
+          "rail_fraction": 0.003323514344262295,
+          "clean_estoi": 0.2933277139348869
+        },
+        "shifted": {
+          "estoi": 0.3076201548063762,
+          "level_db": 4.7013788278867334,
+          "rail_fraction": 0.0032295935792349727,
+          "clean_estoi": 0.2957269426340105
+        }
+      },
+      "3430862517673547101.wav": {
+        "source": {
+          "estoi": 0.4187642528967533,
+          "level_db": 4.6883812575433295,
+          "rail_fraction": 0.003605769230769231,
+          "clean_estoi": 0.38718445664116263
+        },
+        "small": {
+          "estoi": 0.4231552198604147,
+          "level_db": 4.63292312623517,
+          "rail_fraction": 0.0032876131221719457,
+          "clean_estoi": 0.39097648885331615
+        },
+        "acoustic": {
+          "estoi": 0.4256676377223376,
+          "level_db": 4.63771714871948,
+          "rail_fraction": 0.003082579185520362,
+          "clean_estoi": 0.3924581824115319
+        },
+        "candidate": {
+          "estoi": 0.42891075464796713,
+          "level_db": 4.560023898991684,
+          "rail_fraction": 0.0033865950226244345,
+          "clean_estoi": 0.39423846341946095
+        },
+        "fixed": {
+          "estoi": 0.4203226114024184,
+          "level_db": 4.316589248026881,
+          "rail_fraction": 0.0037471719457013576,
+          "clean_estoi": 0.38385306126410884
+        },
+        "shifted": {
+          "estoi": 0.42452775264658255,
+          "level_db": 4.634756991441787,
+          "rail_fraction": 0.0031226432880844647,
+          "clean_estoi": 0.3913829335954211
+        }
+      },
+      "7931296107475066465.wav": {
+        "source": {
+          "estoi": 0.1985573552895885,
+          "level_db": 6.3059612691475495,
+          "rail_fraction": 0.005700084602368866,
+          "clean_estoi": 0.20052002946149722
+        },
+        "small": {
+          "estoi": 0.2035380336791778,
+          "level_db": 6.245586661560805,
+          "rail_fraction": 0.0055123730964467006,
+          "clean_estoi": 0.20526338231608102
+        },
+        "acoustic": {
+          "estoi": 0.20415331974807835,
+          "level_db": 6.248873927901548,
+          "rail_fraction": 0.005501797800338409,
+          "clean_estoi": 0.20637885515708973
+        },
+        "candidate": {
+          "estoi": 0.2045753776577586,
+          "level_db": 6.1755926213901455,
+          "rail_fraction": 0.005953891708967851,
+          "clean_estoi": 0.20666644700926134
+        },
+        "fixed": {
+          "estoi": 0.19689067061781326,
+          "level_db": 5.9237398204995255,
+          "rail_fraction": 0.00653817681895093,
+          "clean_estoi": 0.19833089128086823
+        },
+        "shifted": {
+          "estoi": 0.20335922955983862,
+          "level_db": 6.243175727991397,
+          "rail_fraction": 0.0056445642978003386,
+          "clean_estoi": 0.20545713286242465
+        }
+      },
+      "4125151192085206272.wav": {
+        "source": {
+          "estoi": 0.39936697908001884,
+          "level_db": 3.452721125474935,
+          "rail_fraction": 0.0030330882352941177,
+          "clean_estoi": 0.32068768688760035
+        },
+        "small": {
+          "estoi": 0.4076451424088882,
+          "level_db": 3.39978878691762,
+          "rail_fraction": 0.0026692708333333334,
+          "clean_estoi": 0.3275515552140835
+        },
+        "acoustic": {
+          "estoi": 0.4062851829972046,
+          "level_db": 3.4075811523526696,
+          "rail_fraction": 0.002428002450980392,
+          "clean_estoi": 0.32608771470676456
+        },
+        "candidate": {
+          "estoi": 0.4104826351429706,
+          "level_db": 3.3401858074100725,
+          "rail_fraction": 0.0025965073529411764,
+          "clean_estoi": 0.33013073760404527
+        },
+        "fixed": {
+          "estoi": 0.39932972889260965,
+          "level_db": 3.1461736594934235,
+          "rail_fraction": 0.002734375,
+          "clean_estoi": 0.32228709624716717
+        },
+        "shifted": {
+          "estoi": 0.4071314451418545,
+          "level_db": 3.401907267038889,
+          "rail_fraction": 0.002412683823529412,
+          "clean_estoi": 0.3264295173464314
+        }
+      },
+      "3761094796356958398.wav": {
+        "source": {
+          "estoi": 0.3494220121261559,
+          "level_db": 1.9566668567008314,
+          "rail_fraction": 0.0028594771241830064,
+          "clean_estoi": 0.34690480753279507
+        },
+        "small": {
+          "estoi": 0.35286058754252664,
+          "level_db": 1.8919095183671901,
+          "rail_fraction": 0.0023335375816993464,
+          "clean_estoi": 0.3516902023352893
+        },
+        "acoustic": {
+          "estoi": 0.356030144424832,
+          "level_db": 1.8926735955831806,
+          "rail_fraction": 0.002195669934640523,
+          "clean_estoi": 0.3537175623535434
+        },
+        "candidate": {
+          "estoi": 0.3611857094800336,
+          "level_db": 1.7960833957041757,
+          "rail_fraction": 0.0024152369281045753,
+          "clean_estoi": 0.35820459294422
+        },
+        "fixed": {
+          "estoi": 0.3516692635542198,
+          "level_db": 1.574110519605486,
+          "rail_fraction": 0.002619485294117647,
+          "clean_estoi": 0.3458751293311129
+        },
+        "shifted": {
+          "estoi": 0.3559013707213245,
+          "level_db": 1.8888974239891796,
+          "rail_fraction": 0.0022875816993464053,
+          "clean_estoi": 0.3540236083818597
+        }
+      },
+      "9016764989689517950.wav": {
+        "source": {
+          "estoi": 0.3214452064720828,
+          "level_db": 5.52076701877087,
+          "rail_fraction": 0.007438044662309368,
+          "clean_estoi": 0.2782393353408713
+        },
+        "small": {
+          "estoi": 0.3279275560799162,
+          "level_db": 5.422801610654861,
+          "rail_fraction": 0.006267020697167756,
+          "clean_estoi": 0.28347486283460555
+        },
+        "acoustic": {
+          "estoi": 0.3280180200288798,
+          "level_db": 5.435291705750856,
+          "rail_fraction": 0.006345315904139433,
+          "clean_estoi": 0.2841981188657826
+        },
+        "candidate": {
+          "estoi": 0.3297498604778142,
+          "level_db": 5.3273334253980895,
+          "rail_fraction": 0.0067061546840958604,
+          "clean_estoi": 0.28506622614325
+        },
+        "fixed": {
+          "estoi": 0.3204075237017439,
+          "level_db": 5.055327827201241,
+          "rail_fraction": 0.006917211328976035,
+          "clean_estoi": 0.27561807277682215
+        },
+        "shifted": {
+          "estoi": 0.32985176233229,
+          "level_db": 5.422307952817896,
+          "rail_fraction": 0.0064542483660130715,
+          "clean_estoi": 0.28534577246652626
+        }
+      },
+      "7368932782625977247.wav": {
+        "source": {
+          "estoi": 0.38864584849524,
+          "level_db": 5.114582520760354,
+          "rail_fraction": 0.005923892642642642,
+          "clean_estoi": 0.3845588270124682
+        },
+        "small": {
+          "estoi": 0.39157593307262895,
+          "level_db": 5.042420062498514,
+          "rail_fraction": 0.00511448948948949,
+          "clean_estoi": 0.38641753416211166
+        },
+        "acoustic": {
+          "estoi": 0.39228080243282365,
+          "level_db": 5.047981333374889,
+          "rail_fraction": 0.005121527777777778,
+          "clean_estoi": 0.38705341198610865
+        },
+        "candidate": {
+          "estoi": 0.38989665084044084,
+          "level_db": 4.953959919402966,
+          "rail_fraction": 0.0053373686186186185,
+          "clean_estoi": 0.38387461473769985
+        },
+        "fixed": {
+          "estoi": 0.36821998757523283,
+          "level_db": 4.690632128911443,
+          "rail_fraction": 0.0057526276276276276,
+          "clean_estoi": 0.36037819499174395
+        },
+        "shifted": {
+          "estoi": 0.3910100756821481,
+          "level_db": 5.039413314971544,
+          "rail_fraction": 0.005112143393393394,
+          "clean_estoi": 0.38588758428013914
+        }
+      },
+      "8263960249908188145.wav": {
+        "source": {
+          "estoi": 0.36964834367050264,
+          "level_db": 3.5004812989991443,
+          "rail_fraction": 0.001982111307420495,
+          "clean_estoi": 0.3590059496479143
+        },
+        "small": {
+          "estoi": 0.37573861397182534,
+          "level_db": 3.469506713478423,
+          "rail_fraction": 0.001700530035335689,
+          "clean_estoi": 0.3652234857533618
+        },
+        "acoustic": {
+          "estoi": 0.3770933809844851,
+          "level_db": 3.469492383779218,
+          "rail_fraction": 0.0016692432273262663,
+          "clean_estoi": 0.3666672375888561
+        },
+        "candidate": {
+          "estoi": 0.3800230397056107,
+          "level_db": 3.4214134533078604,
+          "rail_fraction": 0.0018440812720848057,
+          "clean_estoi": 0.37036853419248333
+        },
+        "fixed": {
+          "estoi": 0.3704701669599276,
+          "level_db": 3.2312806432070156,
+          "rail_fraction": 0.0019066548881036514,
+          "clean_estoi": 0.3623327318590882
+        },
+        "shifted": {
+          "estoi": 0.3774097291302879,
+          "level_db": 3.46602145063091,
+          "rail_fraction": 0.0016526796230859834,
+          "clean_estoi": 0.3669083908704636
+        }
+      },
+      "7084944797691584975.wav": {
+        "source": {
+          "estoi": 0.3893526540732468,
+          "level_db": 4.800855011089179,
+          "rail_fraction": 0.005843098958333333,
+          "clean_estoi": 0.3556837259221507
+        },
+        "small": {
+          "estoi": 0.38991424826730187,
+          "level_db": 4.716157941898609,
+          "rail_fraction": 0.005143229166666667,
+          "clean_estoi": 0.35547819850495993
+        },
+        "acoustic": {
+          "estoi": 0.391190433761342,
+          "level_db": 4.71941816205892,
+          "rail_fraction": 0.005094401041666667,
+          "clean_estoi": 0.3567152633621194
+        },
+        "candidate": {
+          "estoi": 0.38941101096209857,
+          "level_db": 4.614309586306378,
+          "rail_fraction": 0.005333116319444445,
+          "clean_estoi": 0.3538625864853799
+        },
+        "fixed": {
+          "estoi": 0.36758161283329055,
+          "level_db": 4.3506021749370944,
+          "rail_fraction": 0.005387369791666667,
+          "clean_estoi": 0.33249784441807817
+        },
+        "shifted": {
+          "estoi": 0.3906907780780975,
+          "level_db": 4.716750327510397,
+          "rail_fraction": 0.005110677083333333,
+          "clean_estoi": 0.35558662491953086
+        }
+      }
+    },
+    "seoul": {
+      "s05": {
+        "source": {
+          "estoi": 0.25594737552895785,
+          "level_db": 1.7283085934943563,
+          "rail_fraction": 0.0
+        },
+        "small": {
+          "estoi": 0.2558529865524399,
+          "level_db": 1.7222109820470797,
+          "rail_fraction": 0.0
+        },
+        "acoustic": {
+          "estoi": 0.2548796617882574,
+          "level_db": 1.723237612495735,
+          "rail_fraction": 0.0
+        },
+        "candidate": {
+          "estoi": 0.25304740740938836,
+          "level_db": 1.558979618256323,
+          "rail_fraction": 0.0
+        },
+        "fixed": {
+          "estoi": 0.23711479997807253,
+          "level_db": 0.9295493805277903,
+          "rail_fraction": 0.0
+        },
+        "shifted": {
+          "estoi": 0.25292392611322057,
+          "level_db": 1.7235027403014773,
+          "rail_fraction": 0.0
+        }
+      },
+      "s10": {
+        "source": {
+          "estoi": 0.3078707430111604,
+          "level_db": -4.3904262913219245,
+          "rail_fraction": 3.125e-06
+        },
+        "small": {
+          "estoi": 0.31055519403547976,
+          "level_db": -4.397906150553976,
+          "rail_fraction": 6.770833333333333e-06
+        },
+        "acoustic": {
+          "estoi": 0.3085244423163716,
+          "level_db": -4.399567340565295,
+          "rail_fraction": 6.770833333333333e-06
+        },
+        "candidate": {
+          "estoi": 0.3064228713590752,
+          "level_db": -4.452773276792864,
+          "rail_fraction": 9.375e-06
+        },
+        "fixed": {
+          "estoi": 0.28588739752967635,
+          "level_db": -4.82883118431225,
+          "rail_fraction": 7.8125e-06
+        },
+        "shifted": {
+          "estoi": 0.308031202665679,
+          "level_db": -4.399012815941089,
+          "rail_fraction": 6.770833333333333e-06
+        }
+      },
+      "s15": {
+        "source": {
+          "estoi": 0.32304144751778047,
+          "level_db": -2.686891969936713,
+          "rail_fraction": 1.09375e-05
+        },
+        "small": {
+          "estoi": 0.31931863882033035,
+          "level_db": -2.6965863706161697,
+          "rail_fraction": 2.3958333333333334e-05
+        },
+        "acoustic": {
+          "estoi": 0.32051534686966515,
+          "level_db": -2.6964656239476144,
+          "rail_fraction": 2.5520833333333335e-05
+        },
+        "candidate": {
+          "estoi": 0.31378932898939044,
+          "level_db": -2.7191779849401394,
+          "rail_fraction": 2.7083333333333332e-05
+        },
+        "fixed": {
+          "estoi": 0.28502519164552437,
+          "level_db": -2.8288277185179678,
+          "rail_fraction": 3.177083333333333e-05
+        },
+        "shifted": {
+          "estoi": 0.3209615260811571,
+          "level_db": -2.6962801566062273,
+          "rail_fraction": 2.3958333333333334e-05
+        }
+      },
+      "s20": {
+        "source": {
+          "estoi": 0.3480031582322879,
+          "level_db": -1.5799181586232078,
+          "rail_fraction": 5.885416666666667e-05
+        },
+        "small": {
+          "estoi": 0.3488474293552577,
+          "level_db": -1.593704940644508,
+          "rail_fraction": 5.572916666666667e-05
+        },
+        "acoustic": {
+          "estoi": 0.3509697507882725,
+          "level_db": -1.592399712950114,
+          "rail_fraction": 5.7291666666666666e-05
+        },
+        "candidate": {
+          "estoi": 0.3517497937908895,
+          "level_db": -1.6344598599627636,
+          "rail_fraction": 6.5625e-05
+        },
+        "fixed": {
+          "estoi": 0.34041592372098944,
+          "level_db": -1.890403661106028,
+          "rail_fraction": 5.833333333333333e-05
+        },
+        "shifted": {
+          "estoi": 0.3506146170317389,
+          "level_db": -1.592432824499129,
+          "rail_fraction": 5.46875e-05
+        }
+      },
+      "s25": {
+        "source": {
+          "estoi": 0.2992159395657495,
+          "level_db": -3.1191802440990863,
+          "rail_fraction": 0.0
+        },
+        "small": {
+          "estoi": 0.3001966678988171,
+          "level_db": -3.125480026147167,
+          "rail_fraction": 0.0
+        },
+        "acoustic": {
+          "estoi": 0.29909581630028814,
+          "level_db": -3.1246045896450507,
+          "rail_fraction": 0.0
+        },
+        "candidate": {
+          "estoi": 0.29577110655311223,
+          "level_db": -3.1576298862427628,
+          "rail_fraction": 0.0
+        },
+        "fixed": {
+          "estoi": 0.2699419372400023,
+          "level_db": -3.404663265678397,
+          "rail_fraction": 0.0
+        },
+        "shifted": {
+          "estoi": 0.29808419576512646,
+          "level_db": -3.124747092915153,
+          "rail_fraction": 0.0
+        }
+      },
+      "s30": {
+        "source": {
+          "estoi": 0.315230584441491,
+          "level_db": -2.0627715984916177,
+          "rail_fraction": 0.0
+        },
+        "small": {
+          "estoi": 0.3178224169259051,
+          "level_db": -2.0705953545138933,
+          "rail_fraction": 0.0
+        },
+        "acoustic": {
+          "estoi": 0.3190046387300609,
+          "level_db": -2.070575495481855,
+          "rail_fraction": 0.0
+        },
+        "candidate": {
+          "estoi": 0.3188563911742234,
+          "level_db": -2.098492878390424,
+          "rail_fraction": 0.0
+        },
+        "fixed": {
+          "estoi": 0.30606118129405585,
+          "level_db": -2.36571526746641,
+          "rail_fraction": 0.0
+        },
+        "shifted": {
+          "estoi": 0.3173912262888381,
+          "level_db": -2.070229077568583,
+          "rail_fraction": 0.0
+        }
+      },
+      "s35": {
+        "source": {
+          "estoi": 0.29252137753431445,
+          "level_db": -2.76054179317623,
+          "rail_fraction": 2.0833333333333334e-06
+        },
+        "small": {
+          "estoi": 0.2912104119390337,
+          "level_db": -2.7706160702666343,
+          "rail_fraction": 1.8229166666666668e-05
+        },
+        "acoustic": {
+          "estoi": 0.2906969327570514,
+          "level_db": -2.7698671876492704,
+          "rail_fraction": 1.8229166666666668e-05
+        },
+        "candidate": {
+          "estoi": 0.2859508274714633,
+          "level_db": -2.793102680266842,
+          "rail_fraction": 2.0833333333333333e-05
+        },
+        "fixed": {
+          "estoi": 0.25902839841298697,
+          "level_db": -2.9381974235175647,
+          "rail_fraction": 1.7708333333333335e-05
+        },
+        "shifted": {
+          "estoi": 0.29012233548426314,
+          "level_db": -2.770451972879151,
+          "rail_fraction": 1.8229166666666668e-05
+        }
+      },
+      "s40": {
+        "source": {
+          "estoi": 0.3410611720711813,
+          "level_db": -5.785289599043945,
+          "rail_fraction": 0.0
+        },
+        "small": {
+          "estoi": 0.343902587968035,
+          "level_db": -5.79265512858214,
+          "rail_fraction": 0.0
+        },
+        "acoustic": {
+          "estoi": 0.34332702081737587,
+          "level_db": -5.793279292270799,
+          "rail_fraction": 0.0
+        },
+        "candidate": {
+          "estoi": 0.3437397555716321,
+          "level_db": -5.83585373683761,
+          "rail_fraction": 0.0
+        },
+        "fixed": {
+          "estoi": 0.3293039482290159,
+          "level_db": -6.323239971167606,
+          "rail_fraction": 0.0
+        },
+        "shifted": {
+          "estoi": 0.34181210637934845,
+          "level_db": -5.792664065891157,
+          "rail_fraction": 0.0
+        }
+      }
+    }
+  },
+  "gates": {
+    "all_three_authored_medians_gain_001": false,
+    "gain_0005_on_both_matched_broadcasts": false,
+    "all_structural_controls_beaten_on_two_cohorts": false,
+    "all_source_clocks_preserved": true,
+    "candidate_all_clipped_below_1pct": true,
+    "all_eight_seoul_levels": true
+  },
+  "passes": false
+}

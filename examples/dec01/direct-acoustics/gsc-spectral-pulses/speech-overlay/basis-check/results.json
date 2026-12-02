@@ -1,0 +1,56 @@
+{
+  "compensated_stock_sha256": "02d3e4f4e93142f8867042c8ed19b199eb9bd482566e5d7f540c4345daf1e5d7",
+  "core_samples_per_slot": 256,
+  "cosine_protected": {
+    "half_sequence_shift": {
+      "mean": 0.03793413480089214,
+      "words": 40
+    },
+    "matched": {
+      "mean": 0.03150061202402207,
+      "words": 40
+    },
+    "words": 40
+  },
+  "cosine_stock": {
+    "half_sequence_shift": {
+      "mean": -0.01087631391323841,
+      "words": 40
+    },
+    "matched": {
+      "mean": 0.2159704728987922,
+      "words": 40
+    },
+    "words": 40
+  },
+  "cosine_stock_minus_protected": {
+    "half_sequence_shift": {
+      "mean": -0.02149297531620881,
+      "words": 40
+    },
+    "matched": {
+      "mean": 0.20593158075103943,
+      "words": 40
+    },
+    "words": 40
+  },
+  "decoder_comp_removed_and_zero_padded_at_32k": 74,
+  "donor": "flats",
+  "donor_compensated_pcm_matches_uncompensated_shift_all_samples": true,
+  "encoder_pre_read_samples_at_32k": 310,
+  "g192_sha256": "934847423083959120c6fac316b732778f1f15a8dce120e7bbad00c355ffdded",
+  "matches_true_up_down_sample_clock": true,
+  "native_seconds_per_slot": 0.02,
+  "pcm_samples_per_slot": 640,
+  "protected_sha256": "018151221eef886506f5d5f29c56828cdeca374a643a1a423f507878264aa8b6",
+  "resample_impulse_location": [
+    1000,
+    2500,
+    1000
+  ],
+  "residual_waveform_global_dot": 58310.225856851306,
+  "signed_nonzero_donor_slots": 40,
+  "stock_native_basis_sha256": "f33acfc8582e9b983982d9a1a6b475377075d4ee05101380b07ce2042f70ddc0",
+  "uncompensated_stock_sha256": "0e4d40bb8d8ef33970ada12245f89d742bebd7a37b5d5eb88d2bb6f6d1996792",
+  "unit_basis_max_error": 4.045520530376878e-08
+}

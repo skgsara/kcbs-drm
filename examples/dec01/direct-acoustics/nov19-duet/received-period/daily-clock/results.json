@@ -1,0 +1,837 @@
+{
+  "protocol": "7f9a167340d1bb4755a46944cdc9ca851f7668e90cf23848ffedf5201759164f",
+  "scorer": "6c497ce485fedf71fe8ae4a541a68e886a8661e7546b75c37325caaac9c417d1",
+  "hamming_backend": "c5b2e2802bf2b9233edd60a60cf2ee28a2e5bf08d92b6c00b30b5741ce26ea0f",
+  "archive_inputs": {
+    "protocol": "7f9a167340d1bb4755a46944cdc9ca851f7668e90cf23848ffedf5201759164f",
+    "prepare": "cd622f0bdbeefc5195f3c19ec5790cdbe6e457ca88a338ac5e1f9e02694dbe62",
+    "source_fetch": "2bb283aca8d985b3916310303f9ee9f7c030eca43d218843d8cbcc3eb4b7aa90",
+    "sources": {
+      "04_17_21": {
+        "file": "kcbs2.2026-11-19.04_17_21.m4a",
+        "size": 541700594,
+        "sha1": "4d8dc603db2708d0837af24624702aeff22770c6",
+        "sha256": "045b86c8035c15b5c9e5914f007f2e10e5ed289ea3eb04ec89408e92c0624a8c",
+        "url": "https://archive.org/download/kcbs2.2026-11-19/kcbs2.2026-11-19.04_17_21.m4a",
+        "previous_ranges": [
+          [
+            0,
+            8000000,
+            "e5e99132b3ea10683a201453460560ca0db42874878afce3c56fcb96f78a1f35"
+          ],
+          [
+            8000000,
+            10500001,
+            "48495af3dce3a4debb7ecf7db999b2f9d53a4240331b30aef9e34599cd3f126f"
+          ],
+          [
+            24000000,
+            32000001,
+            "9c7a44539829b9e885a2a18d01c3946f5460cd18319bfacd5637793ebe190b9a"
+          ]
+        ],
+        "duration_seconds": 67644.117333,
+        "codes": 546335,
+        "fingerprint_sha256": "2949a4ef970f7e37ce11a043b72b8702e704f7b4ff47cf3ce9a9441086689fd1"
+      },
+      "23_05_37": {
+        "file": "kcbs2.2026-11-19.23_05_37.m4a",
+        "size": 112902518,
+        "sha1": "6d54409b49b0306bf47a3ea19d6ab2a7ba941134",
+        "sha256": "d2809939199f94645741fbbc8ea29444b30f5466f56d028bb5ca94078ace970b",
+        "url": "https://archive.org/download/kcbs2.2026-11-19/kcbs2.2026-11-19.23_05_37.m4a",
+        "previous_ranges": [],
+        "duration_seconds": 14104.106667,
+        "codes": 113896,
+        "fingerprint_sha256": "eebd2692de325865ca367c226fe3d9a5ed0fa72a0094e50b3fa29fdc3cc7c9b3"
+      }
+    },
+    "clock": {
+      "version": "1.5.1",
+      "hop": 1365,
+      "rate": 11025,
+      "step_seconds": 0.12380952380952381,
+      "delay_samples": 28666
+    },
+    "catalogue": "9a5901f82d43e850277f5618faebe630f71f2cfd2132e9d938712747584dbe78",
+    "track_codes": "66c92d85e0b1b921939c88df7ac5181dcd53f7d343ae9f4908da6cc2f433eb3c"
+  },
+  "source_signatures": "e01d2c95ff345c4640423c28cfffb9c0346dfab4c258c2526e49b56e2bac0ebb",
+  "performance_control": {
+    "170940": {
+      "known_zero": [
+        {
+          "song_zero_s": 0.0,
+          "window_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "window_bit_errors": [
+            0.153150826446281,
+            0.19212962962962962,
+            0.17669753086419754
+          ]
+        }
+      ],
+      "global_best": [
+        {
+          "archive_song_zero_s": 0.0,
+          "archive_query_start_s": 8.047619047619047,
+          "bit_error": 0.153150826446281,
+          "bit_errors": 593
+        },
+        {
+          "archive_song_zero_s": 0.0,
+          "archive_query_start_s": 24.01904761904762,
+          "bit_error": 0.19212962962962962,
+          "bit_errors": 498
+        },
+        {
+          "archive_song_zero_s": 0.0,
+          "archive_query_start_s": 36.02857142857143,
+          "bit_error": 0.17669753086419754,
+          "bit_errors": 458
+        }
+      ]
+    },
+    "173139": {
+      "known_zero": [
+        {
+          "song_zero_s": 0.0,
+          "window_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "window_bit_errors": [
+            0.18474740932642486,
+            0.14352448453608246,
+            0.16253221649484537
+          ]
+        }
+      ],
+      "global_best": [
+        {
+          "archive_song_zero_s": 0.0,
+          "archive_query_start_s": 151.04761904761907,
+          "bit_error": 0.18474740932642486,
+          "bit_errors": 1141
+        },
+        {
+          "archive_song_zero_s": 0.0,
+          "archive_query_start_s": 182.9904761904762,
+          "bit_error": 0.14352448453608246,
+          "bit_errors": 891
+        },
+        {
+          "archive_song_zero_s": 0.0,
+          "archive_query_start_s": 222.9809523809524,
+          "bit_error": 0.16253221649484537,
+          "bit_errors": 1009
+        }
+      ]
+    }
+  },
+  "expected_song_zero_separation_s": 1154.8,
+  "results": {
+    "04_17_21": {
+      "targets": {
+        "170940": {
+          "windows": [
+            {
+              "studio_seconds": [
+                8,
+                23
+              ],
+              "codes": 121,
+              "placements": 546215,
+              "best": {
+                "archive_song_zero_s": 3433.7333333333336,
+                "archive_query_start_s": 3441.7809523809524,
+                "bit_error": 0.036415289256198344,
+                "bit_errors": 141
+              },
+              "matching_positions_before_merge": 3,
+              "occurrences": [
+                {
+                  "archive_song_zero_s": 3433.7333333333336,
+                  "archive_query_start_s": 3441.7809523809524,
+                  "bit_error": 0.036415289256198344,
+                  "bit_errors": 141
+                }
+              ]
+            },
+            {
+              "studio_seconds": [
+                24,
+                34
+              ],
+              "codes": 81,
+              "placements": 546255,
+              "best": {
+                "archive_song_zero_s": 3433.7333333333336,
+                "archive_query_start_s": 3457.752380952381,
+                "bit_error": 0.05632716049382716,
+                "bit_errors": 146
+              },
+              "matching_positions_before_merge": 3,
+              "occurrences": [
+                {
+                  "archive_song_zero_s": 3433.7333333333336,
+                  "archive_query_start_s": 3457.752380952381,
+                  "bit_error": 0.05632716049382716,
+                  "bit_errors": 146
+                }
+              ]
+            },
+            {
+              "studio_seconds": [
+                36,
+                46
+              ],
+              "codes": 81,
+              "placements": 546255,
+              "best": {
+                "archive_song_zero_s": 3433.7333333333336,
+                "archive_query_start_s": 3469.761904761905,
+                "bit_error": 0.058256172839506175,
+                "bit_errors": 151
+              },
+              "matching_positions_before_merge": 3,
+              "occurrences": [
+                {
+                  "archive_song_zero_s": 3433.7333333333336,
+                  "archive_query_start_s": 3469.761904761905,
+                  "bit_error": 0.058256172839506175,
+                  "bit_errors": 151
+                }
+              ]
+            }
+          ],
+          "qualified": [
+            {
+              "song_zero_s": 3433.7333333333336,
+              "window_offsets": [
+                3433.7333333333336,
+                3433.7333333333336,
+                3433.7333333333336
+              ],
+              "window_bit_errors": [
+                0.036415289256198344,
+                0.05632716049382716,
+                0.058256172839506175
+              ]
+            }
+          ]
+        },
+        "173139": {
+          "windows": [
+            {
+              "studio_seconds": [
+                151,
+                175
+              ],
+              "codes": 193,
+              "placements": 546143,
+              "best": {
+                "archive_song_zero_s": 37780.228571428575,
+                "archive_query_start_s": 37931.276190476194,
+                "bit_error": 0.4217940414507772,
+                "bit_errors": 2605
+              },
+              "matching_positions_before_merge": 0,
+              "occurrences": []
+            },
+            {
+              "studio_seconds": [
+                183,
+                207
+              ],
+              "codes": 194,
+              "placements": 546142,
+              "best": {
+                "archive_song_zero_s": 41182.885714285716,
+                "archive_query_start_s": 41365.87619047619,
+                "bit_error": 0.42767396907216493,
+                "bit_errors": 2655
+              },
+              "matching_positions_before_merge": 0,
+              "occurrences": []
+            },
+            {
+              "studio_seconds": [
+                223,
+                247
+              ],
+              "codes": 194,
+              "placements": 546142,
+              "best": {
+                "archive_song_zero_s": 191.40952380952382,
+                "archive_query_start_s": 414.3904761904762,
+                "bit_error": 0.41961984536082475,
+                "bit_errors": 2605
+              },
+              "matching_positions_before_merge": 0,
+              "occurrences": []
+            }
+          ],
+          "qualified": []
+        }
+      },
+      "other_track_summary": {
+        "track-01": {
+          "qualified": [
+            {
+              "song_zero_s": 26888.704761904763,
+              "window_offsets": [
+                26888.704761904763,
+                26888.704761904763,
+                26888.704761904763
+              ],
+              "window_bit_errors": [
+                0.03899793388429752,
+                0.03125,
+                0.030478395061728395
+              ]
+            }
+          ],
+          "discovery_best": {
+            "archive_song_zero_s": 26888.704761904763,
+            "archive_query_start_s": 26896.75238095238,
+            "bit_error": 0.03899793388429752,
+            "bit_errors": 151
+          },
+          "discovery_placements": 546215
+        },
+        "track-02": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 50667.19047619048,
+            "archive_query_start_s": 50675.2380952381,
+            "bit_error": 0.3910123966942149,
+            "bit_errors": 1514
+          },
+          "discovery_placements": 546215
+        },
+        "track-03": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 828.0380952380953,
+            "archive_query_start_s": 836.0857142857143,
+            "bit_error": 0.3752582644628099,
+            "bit_errors": 1453
+          },
+          "discovery_placements": 546215
+        },
+        "track-04": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 17029.009523809524,
+            "archive_query_start_s": 17037.057142857142,
+            "bit_error": 0.3830061983471074,
+            "bit_errors": 1483
+          },
+          "discovery_placements": 546215
+        },
+        "track-05": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 25705.580952380955,
+            "archive_query_start_s": 25713.628571428573,
+            "bit_error": 0.39411157024793386,
+            "bit_errors": 1526
+          },
+          "discovery_placements": 546215
+        },
+        "track-06": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 26957.295238095237,
+            "archive_query_start_s": 26965.34285714286,
+            "bit_error": 0.39385330578512395,
+            "bit_errors": 1525
+          },
+          "discovery_placements": 546215
+        },
+        "track-07": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 26923.37142857143,
+            "archive_query_start_s": 26931.41904761905,
+            "bit_error": 0.3509814049586777,
+            "bit_errors": 1359
+          },
+          "discovery_placements": 546215
+        },
+        "track-08": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 36373.13333333333,
+            "archive_query_start_s": 36381.18095238096,
+            "bit_error": 0.3778409090909091,
+            "bit_errors": 1463
+          },
+          "discovery_placements": 546215
+        },
+        "track-09": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 37942.29523809524,
+            "archive_query_start_s": 37950.34285714286,
+            "bit_error": 0.390495867768595,
+            "bit_errors": 1512
+          },
+          "discovery_placements": 546215
+        },
+        "track-10": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 4160.0,
+            "archive_query_start_s": 4168.047619047619,
+            "bit_error": 0.3915289256198347,
+            "bit_errors": 1516
+          },
+          "discovery_placements": 546215
+        },
+        "track-11": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 62140.123809523815,
+            "archive_query_start_s": 62148.17142857143,
+            "bit_error": 0.39798553719008267,
+            "bit_errors": 1541
+          },
+          "discovery_placements": 546215
+        },
+        "track-12": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 39560.36190476191,
+            "archive_query_start_s": 39568.409523809525,
+            "bit_error": 0.3662190082644628,
+            "bit_errors": 1418
+          },
+          "discovery_placements": 546215
+        },
+        "track-13": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 42772.10476190476,
+            "archive_query_start_s": 42780.152380952386,
+            "bit_error": 0.3855888429752066,
+            "bit_errors": 1493
+          },
+          "discovery_placements": 546215
+        },
+        "track-14": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 20577.638095238097,
+            "archive_query_start_s": 20585.685714285715,
+            "bit_error": 0.34710743801652894,
+            "bit_errors": 1344
+          },
+          "discovery_placements": 546215
+        },
+        "track-15": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 4411.333333333333,
+            "archive_query_start_s": 4419.380952380952,
+            "bit_error": 0.3734504132231405,
+            "bit_errors": 1446
+          },
+          "discovery_placements": 546215
+        },
+        "track-16": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 36534.704761904766,
+            "archive_query_start_s": 36542.752380952385,
+            "bit_error": 0.36260330578512395,
+            "bit_errors": 1404
+          },
+          "discovery_placements": 546215
+        },
+        "track-17": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 54219.28571428572,
+            "archive_query_start_s": 54227.333333333336,
+            "bit_error": 0.39411157024793386,
+            "bit_errors": 1526
+          },
+          "discovery_placements": 546215
+        },
+        "track-18": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 2848.609523809524,
+            "archive_query_start_s": 2856.657142857143,
+            "bit_error": 0.3659607438016529,
+            "bit_errors": 1417
+          },
+          "discovery_placements": 546215
+        }
+      },
+      "accepted_spacing_pairs": [],
+      "displaced_pair_counts": {
+        "1124.8": 0,
+        "1184.8": 0,
+        "1094.8": 0,
+        "1214.8": 0,
+        "1034.8": 0,
+        "1274.8": 0,
+        "854.8": 0,
+        "1454.8": 0,
+        "554.8": 0,
+        "1754.8": 0,
+        "-1154.8": 0
+      }
+    },
+    "23_05_37": {
+      "targets": {
+        "170940": {
+          "windows": [
+            {
+              "studio_seconds": [
+                8,
+                23
+              ],
+              "codes": 121,
+              "placements": 113776,
+              "best": {
+                "archive_song_zero_s": 6226.628571428571,
+                "archive_query_start_s": 6234.676190476191,
+                "bit_error": 0.40418388429752067,
+                "bit_errors": 1565
+              },
+              "matching_positions_before_merge": 0,
+              "occurrences": []
+            },
+            {
+              "studio_seconds": [
+                24,
+                34
+              ],
+              "codes": 81,
+              "placements": 113816,
+              "best": {
+                "archive_song_zero_s": 8747.761904761905,
+                "archive_query_start_s": 8771.780952380952,
+                "bit_error": 0.38425925925925924,
+                "bit_errors": 996
+              },
+              "matching_positions_before_merge": 0,
+              "occurrences": []
+            },
+            {
+              "studio_seconds": [
+                36,
+                46
+              ],
+              "codes": 81,
+              "placements": 113816,
+              "best": {
+                "archive_song_zero_s": 4648.1809523809525,
+                "archive_query_start_s": 4684.209523809524,
+                "bit_error": 0.38040123456790126,
+                "bit_errors": 986
+              },
+              "matching_positions_before_merge": 0,
+              "occurrences": []
+            }
+          ],
+          "qualified": []
+        },
+        "173139": {
+          "windows": [
+            {
+              "studio_seconds": [
+                151,
+                175
+              ],
+              "codes": 193,
+              "placements": 113704,
+              "best": {
+                "archive_song_zero_s": 484.4666666666667,
+                "archive_query_start_s": 635.5142857142857,
+                "bit_error": 0.06897668393782383,
+                "bit_errors": 426
+              },
+              "matching_positions_before_merge": 3,
+              "occurrences": [
+                {
+                  "archive_song_zero_s": 484.4666666666667,
+                  "archive_query_start_s": 635.5142857142857,
+                  "bit_error": 0.06897668393782383,
+                  "bit_errors": 426
+                }
+              ]
+            },
+            {
+              "studio_seconds": [
+                183,
+                207
+              ],
+              "codes": 194,
+              "placements": 113703,
+              "best": {
+                "archive_song_zero_s": 484.4666666666667,
+                "archive_query_start_s": 667.4571428571429,
+                "bit_error": 0.06588273195876289,
+                "bit_errors": 409
+              },
+              "matching_positions_before_merge": 3,
+              "occurrences": [
+                {
+                  "archive_song_zero_s": 484.4666666666667,
+                  "archive_query_start_s": 667.4571428571429,
+                  "bit_error": 0.06588273195876289,
+                  "bit_errors": 409
+                }
+              ]
+            },
+            {
+              "studio_seconds": [
+                223,
+                247
+              ],
+              "codes": 194,
+              "placements": 113703,
+              "best": {
+                "archive_song_zero_s": 484.4666666666667,
+                "archive_query_start_s": 707.4476190476191,
+                "bit_error": 0.07941365979381443,
+                "bit_errors": 493
+              },
+              "matching_positions_before_merge": 3,
+              "occurrences": [
+                {
+                  "archive_song_zero_s": 484.4666666666667,
+                  "archive_query_start_s": 707.4476190476191,
+                  "bit_error": 0.07941365979381443,
+                  "bit_errors": 493
+                }
+              ]
+            }
+          ],
+          "qualified": [
+            {
+              "song_zero_s": 484.4666666666667,
+              "window_offsets": [
+                484.4666666666667,
+                484.4666666666667,
+                484.4666666666667
+              ],
+              "window_bit_errors": [
+                0.06897668393782383,
+                0.06588273195876289,
+                0.07941365979381443
+              ]
+            }
+          ]
+        }
+      },
+      "other_track_summary": {
+        "track-01": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 11188.17142857143,
+            "archive_query_start_s": 11196.219047619048,
+            "bit_error": 0.38739669421487605,
+            "bit_errors": 1500
+          },
+          "discovery_placements": 113776
+        },
+        "track-02": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 10088.866666666667,
+            "archive_query_start_s": 10096.914285714287,
+            "bit_error": 0.39540289256198347,
+            "bit_errors": 1531
+          },
+          "discovery_placements": 113776
+        },
+        "track-03": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 6970.352380952381,
+            "archive_query_start_s": 6978.400000000001,
+            "bit_error": 0.3659607438016529,
+            "bit_errors": 1417
+          },
+          "discovery_placements": 113776
+        },
+        "track-04": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 13131.980952380953,
+            "archive_query_start_s": 13140.028571428571,
+            "bit_error": 0.38765495867768596,
+            "bit_errors": 1501
+          },
+          "discovery_placements": 113776
+        },
+        "track-05": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 3150.5809523809526,
+            "archive_query_start_s": 3158.6285714285714,
+            "bit_error": 0.39617768595041325,
+            "bit_errors": 1534
+          },
+          "discovery_placements": 113776
+        },
+        "track-06": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 8756.552380952382,
+            "archive_query_start_s": 8764.6,
+            "bit_error": 0.3830061983471074,
+            "bit_errors": 1483
+          },
+          "discovery_placements": 113776
+        },
+        "track-07": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 11187.304761904763,
+            "archive_query_start_s": 11195.352380952381,
+            "bit_error": 0.353047520661157,
+            "bit_errors": 1367
+          },
+          "discovery_placements": 113776
+        },
+        "track-08": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 8443.685714285715,
+            "archive_query_start_s": 8451.733333333334,
+            "bit_error": 0.38145661157024796,
+            "bit_errors": 1477
+          },
+          "discovery_placements": 113776
+        },
+        "track-09": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 13378.733333333334,
+            "archive_query_start_s": 13386.780952380952,
+            "bit_error": 0.3915289256198347,
+            "bit_errors": 1516
+          },
+          "discovery_placements": 113776
+        },
+        "track-10": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 5541.0952380952385,
+            "archive_query_start_s": 5549.142857142857,
+            "bit_error": 0.3943698347107438,
+            "bit_errors": 1527
+          },
+          "discovery_placements": 113776
+        },
+        "track-11": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 3499.6,
+            "archive_query_start_s": 3507.647619047619,
+            "bit_error": 0.4139979338842975,
+            "bit_errors": 1603
+          },
+          "discovery_placements": 113776
+        },
+        "track-12": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 7354.533333333334,
+            "archive_query_start_s": 7362.580952380953,
+            "bit_error": 0.3672520661157025,
+            "bit_errors": 1422
+          },
+          "discovery_placements": 113776
+        },
+        "track-13": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 13421.2,
+            "archive_query_start_s": 13429.247619047619,
+            "bit_error": 0.4047004132231405,
+            "bit_errors": 1567
+          },
+          "discovery_placements": 113776
+        },
+        "track-14": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 7663.314285714286,
+            "archive_query_start_s": 7671.361904761905,
+            "bit_error": 0.34168388429752067,
+            "bit_errors": 1323
+          },
+          "discovery_placements": 113776
+        },
+        "track-15": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 9319.142857142857,
+            "archive_query_start_s": 9327.190476190477,
+            "bit_error": 0.3747417355371901,
+            "bit_errors": 1451
+          },
+          "discovery_placements": 113776
+        },
+        "track-16": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 13455.866666666667,
+            "archive_query_start_s": 13463.914285714287,
+            "bit_error": 0.38171487603305787,
+            "bit_errors": 1478
+          },
+          "discovery_placements": 113776
+        },
+        "track-17": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 1583.6476190476192,
+            "archive_query_start_s": 1591.6952380952382,
+            "bit_error": 0.3974690082644628,
+            "bit_errors": 1539
+          },
+          "discovery_placements": 113776
+        },
+        "track-18": {
+          "qualified": [],
+          "discovery_best": {
+            "archive_song_zero_s": 5290.8761904761905,
+            "archive_query_start_s": 5298.92380952381,
+            "bit_error": 0.3721590909090909,
+            "bit_errors": 1441
+          },
+          "discovery_placements": 113776
+        }
+      },
+      "accepted_spacing_pairs": [],
+      "displaced_pair_counts": {
+        "1124.8": 0,
+        "1184.8": 0,
+        "1094.8": 0,
+        "1214.8": 0,
+        "1034.8": 0,
+        "1274.8": 0,
+        "854.8": 0,
+        "1454.8": 0,
+        "554.8": 0,
+        "1754.8": 0,
+        "-1154.8": 0
+      }
+    }
+  },
+  "max_displaced_pairs": 0,
+  "accepted_clock": null
+}

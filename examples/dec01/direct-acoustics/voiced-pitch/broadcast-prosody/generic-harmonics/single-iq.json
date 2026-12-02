@@ -1,0 +1,66 @@
+{
+  "iq_sha256": "0972ce82793b2559d6c21299f555b4db0776f7b8e349da3e6dabf1426537a7a0",
+  "sole_input_signals": [
+    "input.cf32"
+  ],
+  "extra_runtime": {
+    "examples/dec01/direct-acoustics/voiced-pitch/broadcast-prosody/generic-harmonics/receive.py": "01338b821e3e4eb8151d3b7bb144bcf02f660e88a7d13dc1a27c40406037143d",
+    "examples/dec01/direct-acoustics/voiced-pitch/broadcast-prosody/generic-harmonics/gain-calibration.npz": "c191de0890ee63c8ebc79bba07dc8775c2da053bd8368ace80a9cb86c0acd009",
+    "examples/dec01/direct-acoustics/generic-pitch/estimate/select_branch.py": "89cccc5b9de474e040c276d66f1a9c112e47d55d087fbe92b88c9bdfaf28782f",
+    "models/kcbs-korean-acoustic-layer9.onnx": "b77283eca0d6c0239bcc66bc121b75fb19c7717ed16cc636fbcca18935ee3a63"
+  },
+  "receiver": {
+    "receiver_files": 114,
+    "dream_sha256": "3f24768b2a3075ad8cd4be6ada18dadaf695f69ffbb90b6fd38a175459471a82",
+    "staged_dream_libraries_sha256": {
+      "libspeexdsp.so.1": "1807fc27993c37d92c7e802baf1829f812f80ed4a4ef635411958012cdfffd56",
+      "libfftw3.so.3": "cd2c5964adadc66703a8c88cd308bf4bf75fc674e6490559482fdbfa182dc6cb",
+      "libpcap.so.0.8": "221fe09f13b357ef354caf2209c886f1c1f8161c5b26ff8ab73afa47dd922f28",
+      "libfdk-aac.so.2": "55442f713dddef67ee27c8e3c3f6f76f5e8fd34d6cb4c1c72770a4e41fb32458",
+      "libsndfile.so.1": "643e4862f5847d6e5ecb442222d93735a6d4190283df26d4b63d104141a9a056"
+    },
+    "runtime_manifest_sha256": "9a7bf31331a132513066cc517ba5576338171308c78c1b0f39414ceaff5a6967"
+  },
+  "invocations": {
+    "receive.py": 1,
+    "listen_kcbs_iq.py": 1,
+    "receive_drm_iq.py": 1
+  },
+  "guard": "Staged Dream libraries and CPython audit hook excluding the original checkout.",
+  "published_flac": {
+    "nov28-57-76-generic-speech.flac": "2a6dd323487a923441a40b193bc5355580b22c96a2f1cbcd490ed168d1b9fb1d",
+    "nov28-95-114-generic-speech.flac": "c12c41240973c5c65b1f3b56646f1436a137035316f2aa04ed2e86f5fb2cf17d"
+  },
+  "output": {
+    "format": "kcbs-research-generic-harmonic-speech-v1",
+    "iq_sha256": "0972ce82793b2559d6c21299f555b4db0776f7b8e349da3e6dabf1426537a7a0",
+    "consumed_sample_pairs": 3600000,
+    "verified_audio_words": 0,
+    "receiver_sha256": "0d46da30ba80bc97965876e945d37fdb8e6c44ca9bfc30ecd9a583e167707d0a",
+    "model_sha256": "c191de0890ee63c8ebc79bba07dc8775c2da053bd8368ace80a9cb86c0acd009",
+    "files": [
+      {
+        "file": "additional-generic-001.wav",
+        "sha256": "c01bbafc19c956985c602b93560ffce3520a13e1337852b819f1ea4a1084dfb8",
+        "fields": "additional-generic-001.npz",
+        "fields_sha256": "92b9bb308215954f83729c5e80f8118c82a3046c603f7408cb17210f787b3dbc",
+        "first_native_word": 2634849060,
+        "timeline_slots": 14840,
+        "received_ranges": [
+          [
+            0,
+            14840
+          ]
+        ],
+        "original_harmonic_words": 3150,
+        "original_sha256": "9928f7ddeb824bd30dcadb365d08e86fbc81e35e4b6e748b8ca570e88788467a",
+        "one_branch": 968,
+        "estimated_branch": 930,
+        "harmonic_words": 1898,
+        "gain": 1.0,
+        "maximum_signed_magnitude": 31456
+      }
+    ],
+    "projection_sha256": "a137bf937225c6ccb82d09fa8f7afd2426a6f0cb779ac54a14726b861e30e22e"
+  }
+}

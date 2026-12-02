@@ -17,3 +17,7 @@ The project retains the pristine `syntax.c.pristine`, the applied `syntax.c.diff
 ## 3GPP Enhanced Voice Services reference codec
 
 Audio reconstruction uses the floating-point EVS ANSI C reference implementation specified in **3GPP TS 26.443**, published by ETSI as **TS 126 443**. The reference code in the tested release identifies its 4 November 2021 version as 12.14.0 / 13.10.0 / 14.6.0 / 15.4.0 / 16.3.0. The 3GPP Organizational Partners and contributing rights holders retain their rights. The project supplies a GCC build script. Users obtain the reference source separately from the standards publication and retain its notices and applicable terms. [3GPP specification record](https://www.3gpp.org/dynareport/26443.htm) · [ETSI archive containing the reference code](https://www.etsi.org/deliver/etsi_ts/126400_126499/126443/19.00.00_60/ts_126443v190000p0.zip) · [Build script](../scripts/build_evs_gcc_independent.py)
+
+The direct-field readers use published quantizer constants from this reference release, including the GSC excitation band codebooks, time-domain bandwidth extension gain tables and core midpoint LSF interpolation weights. [GSC constants](../scripts/evs_gsc_codebooks.py) · [Extension quantizers](../scripts/evs_direct_tbe.py) · [Midpoint weights](../scripts/evs_direct_lsf.py)
+
+The endpoint residual reader also uses the public lattice codebook populations, parity, norms and scale factors in TS 26.443. [Lattice residual reader](../scripts/evs_direct_lsf_residual.py)

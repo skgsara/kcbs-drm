@@ -1,0 +1,3 @@
+# Open-vocabulary comparison on the frozen donor-duration PCM
+
+The independently timed passages and their eSTOI results are already known. Use the same two 19-second segments, the same local Korean Vosk release, unrestricted graph, endpointing and Hangul normalization as the preceding open-vocabulary assay. Apply the recognizer to each frozen PCM in full, unaltered segment order, and compare those results to the separately frozen AM recognizer outputs. Report every character count and original or swapped interval edit distance. Verify that running the deployed waveform again reproduces its previous character measurements. This descriptive follow-up does not select a model, set alignment or infer a true transcription from ASR agreement.

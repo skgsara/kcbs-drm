@@ -1,0 +1,142 @@
+{
+  "scope": "Independent authored EF0201 60-second Korean Hyun control. Static source review, path-restricted Python reads, native IQ rerun, physical RF filler, independent DSP and fixed-timeline scoring.",
+  "review_protocol_sha256": "a5c6594e0302aeebb805728a8768a70d33e271ee1c181ae63a0a4c7b82fbf6f1",
+  "training": {
+    "donors": [
+      "librivox-en-spc160-duringmusic",
+      "librivox-en-spc160-withaflower",
+      "librivox-en-spc160-anticipation"
+    ],
+    "band_training_rows": 31118,
+    "lpc_training_rows": 4632,
+    "augmentation": {
+      "English_recordings": 576,
+      "speaker_count": 24,
+      "rows": 24000,
+      "manifest_sha256": "1334c168b13d0f7eafa359366ba8b73bf730e8843812df72d0682929b25c5ce7"
+    },
+    "independent_refit_model_sha256": "872ea667c3fc14732eb518b9d2bb819880ccebac212450931e18a97d9fd20c30",
+    "publisher_model_sha256": "872ea667c3fc14732eb518b9d2bb819880ccebac212450931e18a97d9fd20c30",
+    "distinct_repo_data_reads_including_own_weight_hash": 589,
+    "target_pcm_word_or_filter_reads": 0,
+    "training_read_allowlist_sha256": "26650a4be69e2f1c26dea1bd8da21384ebb15b87bd7ffc8543967a122dfd494e"
+  },
+  "native_and_masks": {
+    "native_data_coordinates": [
+      4500000,
+      4500149
+    ],
+    "crc_valid_packets_each": 600,
+    "independently_observed_direct_octets_each": 66000,
+    "direct_octet_differences": 0,
+    "received_filler_octets_each": 33000,
+    "received_filler_byte_differences": 32875,
+    "received_A_direct_octets_sha256": "9759cf0f5f1ba19da5b36b7966f3fb0f6a95948fc1525108714706c392463608",
+    "received_A_filler_sha256": "6bfcb461a1409fddaa3a5da7fd911cb55e7c321c5f894a1d018523cda0c9c6af",
+    "received_B_filler_sha256": "4d28a19e9f35b41d1f416634fa548f0ed4bb0e62f7826454844700265d2bfa2a",
+    "primary_native_files_identical_to_authored_receiver": [
+      "direct-slots.npz",
+      "rf/msc.bin",
+      "rf/signalling.bits",
+      "signalling.json",
+      "transport/packets.npz"
+    ],
+    "fresh_iq_only_command_matched_waves": true,
+    "relocated_inputs": [
+      "signalling.json",
+      "direct-slots.npz"
+    ],
+    "input_data_addition": "frozen model.npz",
+    "output_hash_reads": [
+      "ordered.wav",
+      "noise.wav"
+    ],
+    "masked_placeholders": "bitwise complement on all excluded octets in the copy",
+    "masked_placeholder_wav_hashes": {
+      "ordered": "b1fa1742a5baac919ddf34d91ae347f2bc25117ace1f1131784f0e51fc61c794",
+      "noise": "cab7b5628dfd90ba3aed702aa05f1cc50788e6b82b7505856baddad0e2c9e291"
+    },
+    "observed_positive_control": "bitwise complement word octet 2 on every data frame in a separate copy",
+    "observed_positive_control_wav_hashes": {
+      "ordered": "07e397194e5e2915a1d980052569c5066ba5694c4a8f9974658d7978a9298969",
+      "noise": "263636f6c1dd0f9e178f8a3f71a8d8f2152518b3531a40f8d15b17e991aaad7e"
+    }
+  },
+  "dsp": {
+    "withheld_reference": true,
+    "data_ticks": [
+      4500000,
+      4500149
+    ],
+    "frames": 3000,
+    "eligible_carrier_frames": 1866,
+    "checked_normalized_band_frames": 41052,
+    "maximum_relative_power_difference": 8.881784197001252e-16,
+    "maximum_abs_carrier_phase_difference_radians": 1.5855028470889197e-16,
+    "arms": {
+      "noise": {
+        "rate": 32000,
+        "samples": 1920000,
+        "unequal_float_samples": 0,
+        "max_absolute_difference_fullscale": 0.0,
+        "rms_difference_fullscale": 0.0,
+        "above_fullscale": 0
+      },
+      "ordered": {
+        "rate": 32000,
+        "samples": 1920000,
+        "unequal_float_samples": 0,
+        "max_absolute_difference_fullscale": 0.0,
+        "rms_difference_fullscale": 0.0,
+        "above_fullscale": 0
+      }
+    }
+  },
+  "offline_scoring": {
+    "reference_pcm_sha256": "8106cd8a71d2cdb6c98f1ac4f198cddc6705860e0d4def939a9a80a44f6dcf28",
+    "samples": 1920000,
+    "delay_adjustment_samples": 0,
+    "arms": {
+      "ordered": {
+        "eSTOI_at_nominal_sample_zero": 0.2332269118328458,
+        "eSTOI_plus20s_shift": -0.0006167045254159653,
+        "pearson_20ms_dB": 0.9274698409007595,
+        "wave_sha256": "b1fa1742a5baac919ddf34d91ae347f2bc25117ace1f1131784f0e51fc61c794"
+      },
+      "noise": {
+        "eSTOI_at_nominal_sample_zero": 0.2178967123601199,
+        "eSTOI_plus20s_shift": -0.007346188346499196,
+        "pearson_20ms_dB": 0.9300487352257294,
+        "wave_sha256": "cab7b5628dfd90ba3aed702aa05f1cc50788e6b82b7505856baddad0e2c9e291"
+      }
+    }
+  },
+  "audit_scope": "Python file opens, subprocess auditing and explicit allowlists across repository data. OS ptrace tracing unavailable in this sandbox. The two renderer child commands were ldconfig -p and cc compiling the code-only all-pole filter. RF demodulation and the renderer were independently replayed from IQ. Future-word context is used within the finite clip.",
+  "phase_and_alignment": "The renderer receives no PCM, FFT phases, sender ledger or target word stream. Ordinal 0 chooses the published deterministic noise seed. Normalized low-band phase came only from the IQ-derived acoustic carrier. References entered independent eSTOI/envelope scoring after all four candidate directories were rendered.",
+  "checked_implementation_sha256": {
+    "examples/dec01/direct-acoustics/partial-speech-rf/common.py": "e2c993a5b6de861935952387b7a42630e680e550659a64ddb39c3e51698176f2",
+    "examples/dec01/direct-acoustics/partial-speech-rf/prepare.py": "531fe8b8a38862e04f386a729f08ec61b0ca209c658703563ac335504c47005f",
+    "examples/dec01/direct-acoustics/partial-speech-rf/receive.py": "9f018bd6d6b2140f365acb99842bf9a7321ea7098248a75b63ee5945c3bcdbf9",
+    "examples/dec01/direct-acoustics/partial-speech-rf/render.py": "346ed31f0272fbf25c963d1ebbec1fdd2b6e0c5b3248744c6b0b98928388d6cb",
+    "examples/dec01/direct-acoustics/partial-speech-rf/evaluate.py": "7874f8cb356629f90694568ab148409b2c63fd6d78732818bfdf94175274bdaa",
+    "examples/dec01/direct-acoustics/vowel-rf/receive.py": "31fe63ef9f01f2f7c577c20b324d6674c8688578e4393298e287cf691fd29ffc",
+    "examples/dec01/direct-acoustics/voiced-pitch/trajectory/band-fusion/score.py": "33cb591b512e13cb733f06b149c66c5968662256c009828c450403f88d23c7d6",
+    "examples/dec01/direct-acoustics/pulse-lpc-waveform/all_pole.c": "a13c3fae6487222d0619ca353372128a15c889c84e9e16c201f22aafa0106df0"
+  },
+  "replay": {
+    "renderer": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 /workspace/.venv/bin/python W/audit.py relocated-a W/relocated-a.allow W/relocated-a.audit S/render.py W/relocated-a-rx MODEL W/relocated-a-out",
+    "dsp": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /workspace/.venv/bin/python -B W/dsp_check.py",
+    "end_to_end": "S/receive.py work/dec02-spectrum/partial-speech-rf/radio/a/challenge.wav MODEL W/end-to-end-a --dream work/dream-clear-control/dream",
+    "paths": {
+      "W": "work/dec02-spectrum/partial-speech-rf-independent",
+      "S": "examples/dec01/direct-acoustics/partial-speech-rf",
+      "MODEL": "work/dec02-spectrum/partial-speech-rf/model.npz"
+    },
+    "work_saved_checks_sha256": {
+      "work/dec02-spectrum/partial-speech-rf-independent/audit.py": "76dd15d86515f4e528b2444f2432e2980d2242aaa6258f86e27dce2f00e0400e",
+      "work/dec02-spectrum/partial-speech-rf-independent/dsp_check.py": "7a5cc369c8ccb4f1becde13e203882836b86816e87a81f8bf11ec824f168a783",
+      "work/dec02-spectrum/partial-speech-rf-independent/protocol.md": "a5c6594e0302aeebb805728a8768a70d33e271ee1c181ae63a0a4c7b82fbf6f1"
+    },
+    "fresh_outputs": "The recorded checks used fresh paths. To repeat under a different output name, replace the two post-write waveform hash paths in the text allowlist accordingly."
+  }
+}

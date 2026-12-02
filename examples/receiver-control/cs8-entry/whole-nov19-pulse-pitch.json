@@ -1,0 +1,145 @@
+{
+  "source": {
+    "name": "onair_drm_6.140MHz_0.912Msps_20261119-173139.cs8",
+    "sha256": "0764eb4f22d318efdda8572efe78269796f6ae8bd6257b63738537c95617486f",
+    "source_bytes": 597076480,
+    "sample_rate_hz": 912000,
+    "channel_offset_hz": 0.0,
+    "consumed_sample_pairs_per_invocation": 298538240
+  },
+  "commands": [
+    "/workspace/.venv/bin/python scripts/receive_drm_iq.py work/dec01-iq/nov19-level/original.cs8 work/dec02-pitch/nov19-full-default --sample-rate 912000",
+    "/workspace/.venv/bin/python scripts/receive_drm_iq.py work/dec01-iq/nov19-level/original.cs8 work/dec02-pitch/nov19-full-diversity --sample-rate 912000 --diversity"
+  ],
+  "checker": "python examples/dec01/direct-acoustics/check_reception.py work/dec02-pitch/nov19-full-diversity --default-runs work/dec02-pitch/nov19-full-default",
+  "prior_whole_nov19_receipt_sha256": "c4f2169e4701232003e096631a55c796297e8e7b364d0c39a2aa1242e04759c0",
+  "matching_primary_files_between_new_commands": [
+    "rf/msc.bin",
+    "rf/signalling.bits",
+    "transport/direct-slots.npz",
+    "transport/acoustic-fields.csv",
+    "transport/direct-innovation.npz",
+    "transport/direct-gsc-envelope.npz",
+    "transport/direct-hq-switch.npz",
+    "transport/direct-lsf-residual.npz",
+    "transport/estimated-tcx-music-level.csv",
+    "transport/voiced-pitch-bounds.npz"
+  ],
+  "historical_primary_files_reproduced_bytewise": [
+    "rf/msc.bin",
+    "rf/signalling.bits",
+    "transport/direct-slots.npz",
+    "transport/acoustic-fields.csv",
+    "transport/direct-gsc-envelope.npz",
+    "transport/direct-hq-switch.npz",
+    "transport/direct-lsf-residual.npz",
+    "transport/estimated-tcx-music-level.csv"
+  ],
+  "primary_msc_sha256": "f79cbeb3a27b30de672407e6a10a0e3b3dcff8634c364f8a7f5bd4e31440827d",
+  "verified_complete_programme_words": 0,
+  "programme_pcm_samples": 0,
+  "assemblies": {
+    "primary": {
+      "crc_accepted_assigned_units": 732,
+      "complete_groups": 235,
+      "observed_mode_slots": 14716,
+      "verified_words": 0,
+      "previous_innovation_arrays_reproduced_bytewise": [
+        "ticks",
+        "slots",
+        "mode_octets",
+        "pulses",
+        "known_tracks"
+      ],
+      "partial_innovation": {
+        "slots_with_partial_samples": 5304,
+        "partial_exact_samples": 298147,
+        "partial_nonzero_samples": 1345,
+        "exact_zero_samples": 296802,
+        "positive_samples": 642,
+        "negative_samples": 703,
+        "slots_with_additional_nonzero": 1198,
+        "subframes_with_additional_nonzero": 1345,
+        "sha256": "42e01ee502dcaba2e9a96c000f6f3c9f162b34986b1910c1ed347f5da1593a95"
+      },
+      "voiced_pitch": {
+        "sha256": "a51115e97cd4a74128802a864dd0b4d684580b5b12a4fa9d1354983dcd39f08e",
+        "frames_with_bounds": 1558,
+        "bounded_subframes": 6232,
+        "exact_changes": 3110,
+        "bounded_by_subframe": [
+          1558,
+          1558,
+          1558,
+          1558
+        ],
+        "exact_changes_by_subframe": [
+          0,
+          0,
+          1557,
+          1553
+        ],
+        "exact_absolute_lags": 0,
+        "frames_with_exact_change": 1557
+      },
+      "tcx_predictor": {
+        "tcx_slots": 5846,
+        "slots_with_period_bounds": 3049,
+        "guaranteed_octaves": {
+          "2": 452
+        }
+      }
+    },
+    "diversity": {
+      "crc_accepted_assigned_units": 735,
+      "complete_groups": 236,
+      "observed_mode_slots": 14776,
+      "verified_words": 0,
+      "previous_innovation_arrays_reproduced_bytewise": [
+        "ticks",
+        "slots",
+        "mode_octets",
+        "pulses",
+        "known_tracks"
+      ],
+      "partial_innovation": {
+        "slots_with_partial_samples": 5304,
+        "partial_exact_samples": 298147,
+        "partial_nonzero_samples": 1345,
+        "exact_zero_samples": 296802,
+        "positive_samples": 642,
+        "negative_samples": 703,
+        "slots_with_additional_nonzero": 1198,
+        "subframes_with_additional_nonzero": 1345,
+        "sha256": "42e01ee502dcaba2e9a96c000f6f3c9f162b34986b1910c1ed347f5da1593a95"
+      },
+      "voiced_pitch": {
+        "sha256": "a51115e97cd4a74128802a864dd0b4d684580b5b12a4fa9d1354983dcd39f08e",
+        "frames_with_bounds": 1558,
+        "bounded_subframes": 6232,
+        "exact_changes": 3110,
+        "bounded_by_subframe": [
+          1558,
+          1558,
+          1558,
+          1558
+        ],
+        "exact_changes_by_subframe": [
+          0,
+          0,
+          1557,
+          1553
+        ],
+        "exact_absolute_lags": 0,
+        "frames_with_exact_change": 1557
+      },
+      "tcx_predictor": {
+        "tcx_slots": 5906,
+        "slots_with_period_bounds": 3068,
+        "guaranteed_octaves": {
+          "2": 452
+        }
+      }
+    }
+  }
+}

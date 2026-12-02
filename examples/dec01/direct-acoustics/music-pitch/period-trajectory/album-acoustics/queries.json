@@ -1,0 +1,55 @@
+{
+  "protocol_sha256": "c380ecc6864600092ef63f16c8d54a0e0e2ca769f8b77549c184e1f5f37e80b2",
+  "source_wavs": {
+    "3205": "b71ea43db2b7b0f165b6873e457bea793475e1d466e2525997b8972194c6ddfc",
+    "6140": "699642e90c83cc28c4e8a81da1cfd3f3a8cf506b9f7aa8ae75a60499b42ca347"
+  },
+  "source_full_periods": {
+    "3205": "072e08c3e00ed10e003b9e636f7e7af80c93723644743d319ff1b70c0352e31c",
+    "6140": "f0195ed724c10d6c406b78e47c93bca3383d8221d884fce77693d3c05a792f20"
+  },
+  "independent_rf_agreement": {
+    "primary": {
+      "rhythm": true,
+      "hz": true,
+      "mask": true,
+      "max_rhythm_error": 0.0
+    },
+    "disjoint": {
+      "rhythm": true,
+      "hz": true,
+      "mask": true,
+      "max_rhythm_error": 0.0
+    }
+  },
+  "queries": {
+    "3205-primary": {
+      "file": "3205-primary.npz",
+      "sha256": "711359544fe755d064944204189be7e05478105de7999d7bce7d4ee7239537db",
+      "words": 600,
+      "first_word": 2631293400,
+      "directly_supported_pitch_words": 236
+    },
+    "3205-disjoint": {
+      "file": "3205-disjoint.npz",
+      "sha256": "e0fb9db9a15ec710955d45e8c27740c36beebf8652e98b98974ced388340447a",
+      "words": 500,
+      "first_word": 2631294050,
+      "directly_supported_pitch_words": 107
+    },
+    "6140-primary": {
+      "file": "6140-primary.npz",
+      "sha256": "711359544fe755d064944204189be7e05478105de7999d7bce7d4ee7239537db",
+      "words": 600,
+      "first_word": 2631293400,
+      "directly_supported_pitch_words": 236
+    },
+    "6140-disjoint": {
+      "file": "6140-disjoint.npz",
+      "sha256": "e0fb9db9a15ec710955d45e8c27740c36beebf8652e98b98974ced388340447a",
+      "words": 500,
+      "first_word": 2631294050,
+      "directly_supported_pitch_words": 107
+    }
+  }
+}

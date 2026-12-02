@@ -1,0 +1,213 @@
+{
+  "protocol_sha256": "8eb652c8b8092133f711ef10307b1d187835181bd514a1f61d3118489a06d192",
+  "public_tables_sha256": "6ca2fd3f405237630c870affd8e31d99048818b5635e816795a3e6717fda328b",
+  "stock_observer_sha256": "0798bfa0d5adb56402919b43914d12e440233a484096f1b573fdf240024960d2",
+  "tolerance_hz": 0.001,
+  "source_files_sha256": {
+    "observer.c": "a4b25c14d9591336e4d8fc233c859f2977799b8ae3657b343a34db9c780b16f5",
+    "observe.py": "f187161d80d6b755aad9f4ab23cd017bd69a9b35bf0e188ea39778829a0dfaee",
+    "validate.py": "f282e5c12a05216244bd0924e9629b9f10642d761e4a52c25a8ba9a481905e83",
+    "tables.c": "c48ffaeaec36f0e741bf4265196ede47bac3c01dbbb25f61a770c2ab09df0037",
+    "predictors.c": "ad18b79c346a5e19adde0bcd9cbd96925b3b8c447020d4e97c4b1e17baa0f85c",
+    "geometry.py": "1baa101037226c4561f1e4fe8a4013e90d336843aa61d381aed5d580267f6e80"
+  },
+  "predictor_columns": [
+    "mode_mean_hz",
+    "previous_endpoint_autoregressive_factor",
+    "lattice_coordinate_scale"
+  ],
+  "audio_ar_predictor_table": [
+    [
+      316.406311,
+      0.727509975,
+      51.1230469
+    ],
+    [
+      573.4375,
+      0.720000029,
+      62.5976562
+    ],
+    [
+      967.1875,
+      0.720000029,
+      71.5820312
+    ],
+    [
+      1334.76562,
+      0.727509975,
+      75.5371094
+    ],
+    [
+      1717.1875,
+      0.727509975,
+      78.9550781
+    ],
+    [
+      2086.71875,
+      0.720000029,
+      79.9804688
+    ],
+    [
+      2465.23438,
+      0.720000029,
+      79.4433594
+    ],
+    [
+      2818.35938,
+      0.720000029,
+      82.9101562
+    ],
+    [
+      3191.79688,
+      0.727509975,
+      82.6171875
+    ],
+    [
+      3546.09375,
+      0.734990001,
+      83.1054688
+    ],
+    [
+      3917.96875,
+      0.743009984,
+      84.8632812
+    ],
+    [
+      4284.76562,
+      0.75,
+      86.1328125
+    ],
+    [
+      4692.96875,
+      0.75,
+      89.5996094
+    ],
+    [
+      5107.42188,
+      0.713010013,
+      83.6914062
+    ],
+    [
+      5525.78125,
+      0.713010013,
+      79.3945312
+    ],
+    [
+      5911.32812,
+      0.713010013,
+      78.2226562
+    ]
+  ],
+  "sources": {
+    "hyun": {
+      "input_g192_sha256": "b4c2bfb0b5d55bc439e1ca05ad2cdb24079229e290916e1cce4704b534f1cbf3",
+      "stock_pcm_sha256": "8106cd8a71d2cdb6c98f1ac4f198cddc6705860e0d4def939a9a80a44f6dcf28",
+      "instrumented_pcm_equals_stock": true,
+      "word_count": 7500,
+      "checked_gsc_rows": 1944,
+      "counts": {
+        "inactive_ma": 1385,
+        "audio_ar": 248,
+        "audio_safe": 311,
+        "joint_signed": 45,
+        "stabilized_within_one_millihertz": 45,
+        "stabilized_within_5_hz": 45
+      },
+      "maximum_absolute_contrast_violation_hz": 1.7575415029114083e-05,
+      "maximum_residual_subspace_error_hz": 5.181960962665053e-07,
+      "maximum_previous_to_pre_sort_error_hz": 0.00010353322238134469,
+      "stabilized_projection_error_hz_quantiles": [
+        8.938691405782789e-07,
+        3.60651214993896e-05,
+        9.225826475168089e-05,
+        0.00010353322238134469
+      ]
+    },
+    "flats": {
+      "input_g192_sha256": "934847423083959120c6fac316b732778f1f15a8dce120e7bbad00c355ffdded",
+      "stock_pcm_sha256": "02d3e4f4e93142f8867042c8ed19b199eb9bd482566e5d7f540c4345daf1e5d7",
+      "instrumented_pcm_equals_stock": true,
+      "word_count": 4800,
+      "checked_gsc_rows": 155,
+      "counts": {
+        "inactive_ma": 102,
+        "audio_safe": 27,
+        "audio_ar": 26,
+        "joint_signed": 6,
+        "stabilized_within_one_millihertz": 6,
+        "stabilized_within_5_hz": 6
+      },
+      "maximum_absolute_contrast_violation_hz": 7.751464863758883e-06,
+      "maximum_residual_subspace_error_hz": 2.089255863493978e-07,
+      "maximum_previous_to_pre_sort_error_hz": 6.285526679108721e-05,
+      "stabilized_projection_error_hz_quantiles": [
+        9.525295508019402e-06,
+        2.147750828092987e-05,
+        5.577976206594649e-05,
+        6.285526679108721e-05
+      ]
+    },
+    "address": {
+      "input_g192_sha256": "4e0879f3a027700ce7c14b9434ae0a24ec86c696f589e2a75fac7f8b51e8a1b6",
+      "stock_pcm_sha256": "7f03b77d136d9b29eb80b665223dac22bbe30bed3dad4e9c44d688992bbb4664",
+      "instrumented_pcm_equals_stock": true,
+      "word_count": 4800,
+      "checked_gsc_rows": 1190,
+      "counts": {
+        "inactive_ma": 223,
+        "audio_ar": 516,
+        "joint_signed": 76,
+        "stabilized_within_one_millihertz": 76,
+        "stabilized_within_5_hz": 76,
+        "audio_safe": 451
+      },
+      "maximum_absolute_contrast_violation_hz": 1.7394165013229212e-05,
+      "maximum_residual_subspace_error_hz": 2.544351142905183e-07,
+      "maximum_previous_to_pre_sort_error_hz": 0.00011320444511109582,
+      "stabilized_projection_error_hz_quantiles": [
+        2.6409046677042165e-07,
+        3.33460980336086e-05,
+        9.816983519522021e-05,
+        0.00011320444511109582
+      ]
+    },
+    "snow": {
+      "input_g192_sha256": "924d1a686475a3ed21424bc42418edfde6b12fbd47d0efb8ef248c67f271aeea",
+      "stock_pcm_sha256": "bc0ee3bd9b9de5cdf7ba20d865fea693e800cbb1da49204aa89a8892480cead1",
+      "instrumented_pcm_equals_stock": true,
+      "word_count": 4800,
+      "checked_gsc_rows": 2532,
+      "counts": {
+        "inactive_ma": 2284,
+        "audio_ar": 156,
+        "audio_safe": 92,
+        "joint_signed": 29,
+        "stabilized_within_one_millihertz": 29,
+        "stabilized_within_5_hz": 29
+      },
+      "maximum_absolute_contrast_violation_hz": 1.4965820241741312e-05,
+      "maximum_residual_subspace_error_hz": 3.5024510349966714e-07,
+      "maximum_previous_to_pre_sort_error_hz": 0.00013788080681404957,
+      "stabilized_projection_error_hz_quantiles": [
+        1.7078639472250407e-06,
+        3.404397984658681e-05,
+        0.00012287571174211725,
+        0.00013788080681404957
+      ]
+    },
+    "weather": {
+      "input_g192_sha256": "57440c9dd22d8556e928a08b80c85eaa17b6f0d1239b5a725d6f391c74e72dbd",
+      "stock_pcm_sha256": "415d02d85ecf2d5dc7c70092a7fa06ea365a37c33c9f5b41c488897a01a0667a",
+      "instrumented_pcm_equals_stock": true,
+      "word_count": 4800,
+      "checked_gsc_rows": 69,
+      "counts": {
+        "inactive_ma": 69
+      },
+      "maximum_absolute_contrast_violation_hz": 0.0,
+      "maximum_residual_subspace_error_hz": 0.0,
+      "maximum_previous_to_pre_sort_error_hz": null,
+      "stabilized_projection_error_hz_quantiles": []
+    }
+  }
+}

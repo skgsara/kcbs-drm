@@ -1,0 +1,588 @@
+{
+  "status": "transport_only",
+  "source": "/tmp/kcbs-station-speech-1vfs4mv4/input.cf32",
+  "source_format": "CF32",
+  "source_bytes": 28800000,
+  "sample_pairs": 3600000,
+  "sample_rate_hz": 12000,
+  "channel_offset_hz": 0.0,
+  "dream": "/tmp/kcbs-station-speech-1vfs4mv4/build/dream-src/dream",
+  "services": [
+    {
+      "service_id": "A00002",
+      "short_id": 0,
+      "audio_ca": 0,
+      "language_code": 0,
+      "service": "data",
+      "service_descriptor": 0,
+      "data_ca": 0,
+      "count": 747
+    }
+  ],
+  "service_labels": [
+    "조선중앙제2라지오방송"
+  ],
+  "native_rows": 744,
+  "rows_728_bytes": 744,
+  "crc_valid_packets": 2976,
+  "consumed_sample_pairs": 3600000,
+  "crc_valid_assigned_units": 742,
+  "unique_complete_counters": 247,
+  "coverage": {
+    "denominator": "All slots in unique CRC-valid data units assigned to a counter and phase. Each unit contains 20 slots. Gaps in IQ time and missing phases are excluded.",
+    "complete_group_slots": 14820,
+    "other_accepted_units": 1,
+    "other_accepted_unit_slots": 20,
+    "accepted_transport_slots": 14840,
+    "supplied_audio_words": 0,
+    "unresolved_audio_slots": 14840
+  },
+  "assembled_text": {
+    "file": "transport/assembled-text.json",
+    "records": 0,
+    "blocks_checked": 742
+  },
+  "direct_slots": {
+    "file": "transport/direct-slots.npz",
+    "format": "kcbs-direct-slot-arrays-v1",
+    "layout": "ticks = 3 * counter + phase. Each row has 20 slots in cycle and role order. Each slot has one mode octet and 32 payload octets.",
+    "masks": "received_octet_mask marks octets covered by accepted packets. direct_octet_mask marks confirmed clear values in direct_octets. Other entries in direct_octets are zero placeholders.",
+    "received_phases": 742,
+    "partial_phases": 0,
+    "slots_with_direct_bits": 14840,
+    "observed_mode_octets": 14840,
+    "channel_aware_mode_octets": 0,
+    "confirmed_direct_bits": 2611840,
+    "direct_bits_from_partial_phases": 0,
+    "full_clear_words": 0
+  },
+  "direct_acoustics": {
+    "file": "transport/acoustic-fields.csv",
+    "core_layout_version": "kcbs-receiver-acelp-layout/2",
+    "slots_with_observed_mode": 14840,
+    "slots_with_fields": 13803,
+    "slots_with_direct_shb_parameters": 8018,
+    "subframes_with_direct_adaptive_excitation_filter": 24054,
+    "slots_with_direct_midpoint_lsf": 8018,
+    "fec_class_options_by_index": {
+      "0": [
+        "UNVOICED_CLAS"
+      ],
+      "1": [
+        "UNVOICED_TRANSITION",
+        "VOICED_TRANSITION"
+      ],
+      "2": [
+        "VOICED_CLAS",
+        "SIN_ONSET"
+      ],
+      "3": [
+        "ONSET"
+      ]
+    },
+    "field_definitions": {
+      "fd_bwe_class": "Frequency-domain SWB extension class in 13.2 kb/s GSC AUDIO or INACTIVE.",
+      "fd_bwe_level_*_hz": "Linear frequency-envelope amplitude on the 12.8 kHz core's extension, after native Q1 dequantization and before synthesis or history-dependent modification. Band edges are Hz.",
+      "fd_bwe_transient_gain_sf0..2": "Linear time-envelope gain for successive 5 ms intervals before bandwidth-switch attenuation.",
+      "hq_harmonic_lag_0, hq_harmonic_lag_1": "Binary low-band search selectors in SWB HQ harmonic bandwidth extension.",
+      "hq_harmonic_gain_index, hq_harmonic_noise_amplitude_gain": "Two-bit index and its linear gain on the provisional nontonal high-band spectrum.",
+      "fec_class_from_history": "Additional GENERIC class determined by all possible previous classes on a continuous run of received GENERIC and VOICED fields, assuming successfully parsed EVS frames.",
+      "fec_class": "EVS frame-erasure concealment class for a successfully parsed GENERIC word. The final class is blank where the transmitted index also depends on decoder history.",
+      "tcx_gain_index, tcx_noise_index": "The low and high columns give the two possible values read at the EVS overlap-dependent offsets. The unqualified index is present only when the two readings agree. A known_mask selects invariant index bits in known_value. The initial gain multiplier is 10^(index/28) before normalization and refinement. The noise filling factor is 0.75*index/8.",
+      "tcx_ltp_enabled": "Long-term predictor enable bit, when both layouts agree.",
+      "tcx_ltp_pitch_short_*, tcx_ltp_pitch_long_*": "Inclusive bounds on the nine-bit LTP pitch index, 12.8 kHz core lag in samples, and frequency in Hz for the short and long overlap layouts. Either layout can apply. Both observed enable bits must be on.",
+      "tcx_ltp_pitch_span_semitones, tcx_ltp_scientific_pitch_octave": "Overall width in semitones across both frequency ranges. The octave is reported only when both ranges fit wholly in one scientific pitch octave (C4 = middle C).",
+      "adaptive_excitation_full_band_sf0..3": "5 ms subframe selector. 0 applies centered [0.18, 0.64, 0.18] to the adaptive excitation at 12.8 kHz. 1 passes the excitation through unchanged.",
+      "shb_fourth_spacing_index_low_bit": "Low bit of the fourth three-bit SHB spacing index.",
+      "shb_fifth_spacing_cycles_per_sample": "Nominal fifth lower LSF increment before reordering.",
+      "shb_mirror_offset_cycles_per_sample": "Additive offset from fifth lower LSF to mirror point.",
+      "shb_tenth_quantized_lsf_cycles_per_sample": "Highest quantized SHB line spectral frequency after the stock spacing adjustment. Normalized to the internal 16 kHz synthesis rate.",
+      "shb_grid_index": "Index of the five-point upper SHB smoothing grid in TS 26.443.",
+      "midpoint_lsf_weight_index": "Index in the GENERIC 5-bit or VOICED 4-bit stock midpoint LSF table, by branch.",
+      "midpoint_lsf_weight_0..15": "Dimensionless nominal weights in core LSF order. Each weights the current endpoint, with 1 minus that weight on the previous endpoint. Loss handling can override this interpolation."
+    },
+    "by_branch": {
+      "swb_generic_tbe": 4784,
+      "swb_generic_tbe_unsharpened": 145,
+      "swb_hq": 842,
+      "swb_hq_switch": 35,
+      "swb_inactive_bwe": 3326,
+      "swb_tcx20": 1582,
+      "swb_voiced_tbe": 3089
+    },
+    "by_field": {
+      "adaptive_excitation_full_band_sf0": 4929,
+      "adaptive_excitation_full_band_sf1": 3089,
+      "adaptive_excitation_full_band_sf2": 8018,
+      "adaptive_excitation_full_band_sf3": 8018,
+      "energy_index": 8018,
+      "fd_bwe_class": 3326,
+      "fd_bwe_level_6150_6550_hz": 3261,
+      "fd_bwe_level_7150_7550_hz": 3261,
+      "fd_bwe_level_8150_8550_hz": 3261,
+      "fd_bwe_transient_gain_sf0": 65,
+      "fd_bwe_transient_gain_sf1": 65,
+      "fd_bwe_transient_gain_sf2": 65,
+      "fec_class": 3515,
+      "fec_class_from_history": 1166,
+      "fec_class_index": 4929,
+      "hq_class_high_bit": 842,
+      "innovation_factor_sf0": 8018,
+      "innovation_factor_sf1": 3089,
+      "joint_gain_index_sf0": 8018,
+      "joint_gain_index_sf1": 3089,
+      "mean_gain_index": 578,
+      "midframe_lag_samples": 2271,
+      "midframe_pitch_hz": 2271,
+      "midframe_pitch_index": 4929,
+      "midpoint_lsf_weight_0": 8018,
+      "midpoint_lsf_weight_1": 8018,
+      "midpoint_lsf_weight_10": 8018,
+      "midpoint_lsf_weight_11": 8018,
+      "midpoint_lsf_weight_12": 8018,
+      "midpoint_lsf_weight_13": 8018,
+      "midpoint_lsf_weight_14": 8018,
+      "midpoint_lsf_weight_15": 8018,
+      "midpoint_lsf_weight_2": 8018,
+      "midpoint_lsf_weight_3": 8018,
+      "midpoint_lsf_weight_4": 8018,
+      "midpoint_lsf_weight_5": 8018,
+      "midpoint_lsf_weight_6": 8018,
+      "midpoint_lsf_weight_7": 8018,
+      "midpoint_lsf_weight_8": 8018,
+      "midpoint_lsf_weight_9": 8018,
+      "midpoint_lsf_weight_index": 8018,
+      "pitch_band_edge_hz": 2748,
+      "pitch_band_index": 3326,
+      "pitch_gain_sf0": 8018,
+      "pitch_gain_sf1": 3089,
+      "pitch_hz_sf3": 2271,
+      "pitch_lag_samples_sf3": 2271,
+      "relative_pitch_index_sf1": 3089,
+      "relative_pitch_index_sf2": 3089,
+      "relative_pitch_index_sf3": 8018,
+      "scaled_innovation_energy_db": 8018,
+      "shb_fifth_spacing_cycles_per_sample": 8018,
+      "shb_fifth_spacing_index": 8018,
+      "shb_first_prototype_lsf_cycles_per_sample": 8018,
+      "shb_first_prototype_lsf_index": 8018,
+      "shb_fourth_spacing_index_low_bit": 8018,
+      "shb_frame_gain": 8018,
+      "shb_frame_gain_index": 8018,
+      "shb_grid_index": 8018,
+      "shb_mirror_offset_cycles_per_sample": 8018,
+      "shb_mirror_offset_index": 8018,
+      "shb_shape_index": 8018,
+      "shb_subgain_sf0": 8018,
+      "shb_subgain_sf1": 8018,
+      "shb_subgain_sf2": 8018,
+      "shb_subgain_sf3": 8018,
+      "shb_tenth_quantized_lsf_cycles_per_sample": 1648,
+      "switch_bwe_gain": 35,
+      "switch_bwe_gain_index": 35,
+      "switch_excitation_filter": 35,
+      "tcx_coder_type": 1582,
+      "tcx_gain_index_high": 1582,
+      "tcx_gain_index_known_mask": 1549,
+      "tcx_gain_index_known_value": 1549,
+      "tcx_gain_index_low": 1582,
+      "tcx_ltp_enabled": 1057,
+      "tcx_ltp_pitch_long_hz_high": 784,
+      "tcx_ltp_pitch_long_hz_low": 784,
+      "tcx_ltp_pitch_long_index_high": 784,
+      "tcx_ltp_pitch_long_index_low": 784,
+      "tcx_ltp_pitch_long_lag_samples_high": 784,
+      "tcx_ltp_pitch_long_lag_samples_low": 784,
+      "tcx_ltp_pitch_short_hz_high": 784,
+      "tcx_ltp_pitch_short_hz_low": 784,
+      "tcx_ltp_pitch_short_index_high": 784,
+      "tcx_ltp_pitch_short_index_low": 784,
+      "tcx_ltp_pitch_short_lag_samples_high": 784,
+      "tcx_ltp_pitch_short_lag_samples_low": 784,
+      "tcx_ltp_pitch_span_semitones": 784,
+      "tcx_ltp_scientific_pitch_octave": 38,
+      "tcx_noise_index_high": 1582,
+      "tcx_noise_index_known_mask": 773,
+      "tcx_noise_index_known_value": 773,
+      "tcx_noise_index_low": 1582,
+      "tcx_vad": 1582
+    }
+  },
+  "estimated_tcx_music_level": {
+    "model": "tcx-music-relative-level-v1",
+    "complete_projection_slots": 14840,
+    "runs_with_estimates": 1,
+    "estimated_slots": 1582,
+    "quantity": "Predicted 20 ms music level in dB relative to the mean for TCX slots within the same run.",
+    "normalization": "Each contiguous run of slots with all 22 direct octets is normalized independently. Three public music recordings supplied the training levels.",
+    "coordinates": "tick = 3 * counter + phase. The slot is 0..19. Run endpoints are inclusive tick * 20 + slot.",
+    "validation": "examples/dec01/direct-acoustics/on-air-level/receiver-validation.json",
+    "file": "transport/estimated-tcx-music-level.csv"
+  },
+  "direct_lsf_residual": {
+    "file": "transport/direct-lsf-residual.npz",
+    "format": "kcbs-direct-lsf-residual-v1",
+    "coordinates": "divmod(ticks[i],3) gives (counter,phase). divmod(slots[i],4) gives (cycle,zero-based position).",
+    "fields": {
+      "scale": "Dimensionless public lattice scale. Zero denotes the zero vector.",
+      "squared_norm": "Dimensionless squared L2 norm of the scaled first eight lattice coordinates, before applying their stock LSF standard deviations.",
+      "leader": "Public combinatorial leader index of this subvector. -1 denotes the zero vector.",
+      "coordinate_sign": "Unitless +1 or -1 direction of the lattice correction in core LSF coordinates 0..7, before adding the regular vector quantizer and predictor."
+    },
+    "slots_with_observed_mode": 14840,
+    "slots_with_fields": 7117,
+    "slots_with_scale": 7117,
+    "slots_with_squared_norm": 5904,
+    "slots_with_leader": 4093,
+    "slots_with_coordinate_sign": 1607,
+    "coordinate_signs": 3246,
+    "by_coordinate_sign": [
+      0,
+      0,
+      0,
+      113,
+      420,
+      1106,
+      1607,
+      0
+    ]
+  },
+  "direct_lsf_endpoint_bounds": {
+    "file": "transport/direct-lsf-endpoint-bounds.npz",
+    "format": "evs-absolute-lsf-bounds-v1",
+    "frames_with_bounds": 4816,
+    "bounded_coordinates": 77056,
+    "frames_by_origin": {
+      "safety_net": 530,
+      "consecutive_generic": 3415,
+      "autoregressive_predecessor": 871
+    },
+    "origin_codes": {
+      "1": "safety_net",
+      "2": "consecutive_generic",
+      "3": "autoregressive_predecessor"
+    },
+    "units": "Inclusive Hz for sixteen ordered endpoint line spectral frequencies."
+  },
+  "direct_voiced_pitch": {
+    "file": "transport/voiced-pitch-bounds.npz",
+    "format": "evs-voiced-pitch-bounds-v1",
+    "frames_with_bounds": 3086,
+    "bounded_subframes": 12344,
+    "exact_changes": 6170,
+    "units": "12.8 kHz core samples. Inclusive lag bounds in four consecutive 5 ms subframes. Exact change is current lag minus previous lag within the same word. NaN means unavailable."
+  },
+  "direct_generic_pitch": {
+    "file": "transport/generic-pitch-pairs.npz",
+    "format": "evs-generic-pitch-pairs-v1",
+    "frames": 4929,
+    "subframes": 9858,
+    "subframes_with_two_periods": 5316,
+    "exact_lag_changes": 4845,
+    "exact_changes_with_two_periods": 2574,
+    "layout": "lag_samples[row,branch,subframe] in 12.8 kHz samples. Branch 0 is extended and 1 is restrained. Subframes are the third and fourth in the word. Read a whole row of a branch together. NaN means unavailable. Changes are fourth minus third."
+  },
+  "estimated_voiced_pitch": {
+    "file": "transport/estimated-voiced-pitch.npz",
+    "format": "kcbs-estimated-voiced-pitch-v1",
+    "estimated_frames": 3086,
+    "estimated_subframes": 12344,
+    "runs": 941,
+    "singleton_runs": 312,
+    "longest_run_frames": 21,
+    "quantity": "Estimated lag in 12.8 kHz samples and estimated pitch in Hz for four 5 ms subframes per word.",
+    "method": "The fit uses past and future bounds within each consecutive run of complete VOICED words. A shared period shift preserves measured within-word changes. The boundary prior is 1.5 semitones. An isolated word retains its arithmetic midpoint.",
+    "coordinates": "Run endpoints are inclusive tick * 20 + slot coordinates. Tick equals 3 * counter + phase.",
+    "validation": "examples/dec01/direct-acoustics/voiced-pitch/trajectory/result.json"
+  },
+  "direct_gsc_envelope": {
+    "file": "transport/direct-gsc-envelope.npz",
+    "format": "kcbs-direct-gsc-envelope-v1",
+    "slots_with_shape": 3326,
+    "relative_values_by_band": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3326,
+      3326,
+      3326,
+      3326,
+      3326,
+      3326,
+      3326,
+      3326
+    ],
+    "absolute_values_by_band": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3326,
+      3326,
+      3326,
+      3326,
+      3326,
+      3326,
+      3326,
+      3326
+    ],
+    "slots_with_all_low_relative": 0,
+    "slots_with_all_low_absolute": 0,
+    "slots_with_all_upper_absolute": 3326,
+    "layout": "ticks = 3*counter + phase, slots = 4*cycle + zero-based role. Band b spans band_edges_hz[b:b+2]. Each mask marks the available values in its own array.",
+    "quantity": "Stock good-frame GSC excitation spectral targets in log10 amplitude. relative_log10 is the dequantized shape before adding the frame mean. absolute_log10 includes that mean and the INACTIVE band correction."
+  },
+  "direct_gsc_inactive_pulses": {
+    "file": "transport/direct-gsc-inactive-pulses.npz",
+    "format": "kcbs-direct-gsc-inactive-pulses-v1",
+    "layout_slots": 3326,
+    "signed_pulses": 3326,
+    "pulses_by_group": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1977,
+      1349,
+      0,
+      0
+    ],
+    "slots_with_difference_bounds": 3326,
+    "slots_with_final_core_bounds": 615,
+    "bounds_units": "EVS floating-point core excitation DCT-IV coefficient, stock 16-bit sample scale",
+    "quantity": "Single signed pulse in unit GSC shape coordinates before downscaling and mixing. Physical DCT-IV bin k is centered at (k+0.5)*25 Hz. difference_bounds encloses the signed gain-scaled difference excitation at this bin, ordered lower then upper, where difference_bound_mask is true. Where final_core_bound_mask is true the adaptive term is zero, making the same interval valid for the mixed core excitation before inverse transform."
+  },
+  "direct_gsc_inactive_band6": {
+    "file": "transport/direct-gsc-inactive-band6.npz",
+    "format": "kcbs-direct-gsc-inactive-band6-v1",
+    "layout_slots": 3326,
+    "three_pulse_slots": 578,
+    "slots_with_excluded_bins": 2393,
+    "total_excluded_bins": 10327,
+    "slots_with_nonuniform_profile": 3326,
+    "quantity": "Pre-gain, pre-noise 16-bin PVQ shape in physical group six. False possible values certify zero pulses. first_bounds is the inclusive range of the first occupied bin. occupied_interval is the shortest half-open local bin interval touched by every admissible shape, with ties resolved at the lowest frequency. profile estimates squared unit-shape energy by weighting each compatible rank equally."
+  },
+  "direct_gsc_spectral_innovation": {
+    "file": "transport/direct-gsc-spectral-innovation.npz",
+    "format": "kcbs-direct-gsc-spectral-innovation-v1",
+    "layout_slots": 0,
+    "slots_with_evidence": 0,
+    "signed_lower_projections": 0,
+    "second_band_exact_ranks": 0,
+    "signed_later_pulses": 0,
+    "signed_second_band_projections": 0,
+    "ambiguous_rank_signed_projections": 0,
+    "quantity": "Normalized pre-gain, pre-mix GSC innovation. In bins 0..15 band0_common_unit is the invariant orthogonal projection of every possible unit shape. In bins 16..31 band1_magnitudes gives exact integer pulse magnitudes when band1_shape_mask is true. band1_signed_pulses gives signed integer counts only at band1_signed_mask. Divide by the norm of the complete magnitude vector for unit shape. band1_common_unit gives a signed linear projection shared by every admissible rank and leading sign, independently validated by band1_common_mask. With ambiguous ranks, its bins jointly represent a component of the unit shape. Each slot is 20 ms."
+  },
+  "direct_gsc_excitation": {
+    "file": "transport/direct-gsc-excitation.npz",
+    "format": "kcbs-direct-gsc-excitation-v1",
+    "slots_with_observed_mode": 14840,
+    "slots_with_audio_tbe_mode": 0,
+    "slots_with_fields": 0,
+    "lag_bounds_by_subframe": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "joint_gains_by_subframe": [
+      0,
+      0,
+      0
+    ],
+    "pulses_by_column": [
+      0,
+      0,
+      0
+    ],
+    "core_sample_rate_hz": 12800,
+    "coordinates": "ticks = 3*counter + phase. slots = 4*cycle + zero-based position.",
+    "lag_layout": "lag_bounds[row,subframe] holds inclusive lower and upper lag in core samples for subframes 0 through 3. NaN endpoints mark unavailable bounds.",
+    "gain_layout": "gain_indices, pitch_gains and innovation_factors share columns for subframes 0, 1 and 2. An absent joint gain has index -1 and NaN factors.",
+    "pulse_layout": "pulse_positions and pulse_signs share columns for the subframe 2 odd pulse and subframe 3 tracks 2 and 3. Positions are zero-based core samples within a 64-sample subframe and signs are -1 or +1. An absent pulse has position -1 and sign 0."
+  },
+  "direct_innovation": {
+    "file": "transport/direct-innovation.npz",
+    "format": "kcbs-direct-innovation-v1",
+    "core_layout_version": "kcbs-receiver-acelp-layout/2",
+    "coordinates": "For row i, divmod(ticks[i], 3) gives (counter, phase). divmod(slots[i], 4) gives (cycle, zero-based position).",
+    "layout": "pulses[i,s,t::4] are the 16 signed, unshaped algebraic codebook samples on track t of subframe s when known_tracks[i,s,t] is true. Other values are zero placeholders. An omitted slot has no directly decoded tracks.",
+    "slots_with_observed_mode": 14840,
+    "slots_with_tracks": 8018,
+    "known_tracks": 53037,
+    "fully_observed_subframes": 0,
+    "partial_samples_format": "kcbs-direct-partial-innovation-v1",
+    "partial_samples_layout": "partial_ticks and partial_slots address independent rows of extra evidence on incomplete tracks. partial_mode_octets retains the original mode. Unpack partial_known_samples_packed MSB first on the last axis for a (rows,4,64) sample mask. partial_nonzero_flat_indices indexes its C-order layout and pairs with partial_nonzero_values. Other marked samples are exact zeros.",
+    "slots_with_partial_samples": 8018,
+    "partial_exact_samples": 459564,
+    "partial_nonzero_samples": 2482
+  },
+  "direct_transition_glottal": {
+    "file": "transport/direct-transition-glottal.npz",
+    "format": "kcbs-direct-transition-glottal-v1",
+    "slots_with_observed_mode": 14840,
+    "slots_with_transition_tbe_mode": 1037,
+    "slots_with_supported_onset_mode": 274,
+    "slots_with_prototype": 274,
+    "prototype_samples": 17536,
+    "core_sample_rate_hz": 12800,
+    "subframe": 0,
+    "coordinates": "ticks = 3*counter + phase. slots = 4*cycle + zero-based position.",
+    "layout": "One first-subframe onset per row. shape_index and gain_index select stock codebook entries. position is the zero-based impulse center within the 64-sample subframe. sign_bit 0 selects negative gain and 1 positive.",
+    "quantity": "prototype contains 64 samples in stock excitation units, after prototype placement and signed gain and before adaptive pitch prediction."
+  },
+  "direct_transition_innovation": {
+    "file": "transport/direct-transition-innovation.npz",
+    "format": "kcbs-direct-transition-innovation-v1",
+    "core_sample_rate_hz": 12800,
+    "observed_transition_words": 1037,
+    "words_with_exact_samples": 1037,
+    "words_with_nonzero_samples": 386,
+    "exact_samples": 105806,
+    "exact_nonzero_samples": 3113,
+    "exact_nonzero_by_subframe": [
+      925,
+      816,
+      548,
+      824
+    ],
+    "coordinates": "ticks = 3*counter + phase. slots = 4*cycle + zero-based position.",
+    "layout": "samples[row,subframe,sample] is the signed fixed-codebook value before shaping and gain. Unpack known_samples_packed MSB first on the last axis to obtain the (rows,4,64) evidence mask. An unmarked sample is a zero placeholder. A marked zero is exact."
+  },
+  "direct_transition_tbe": {
+    "file": "transport/direct-transition-tbe.npz",
+    "format": "kcbs-direct-transition-tbe-v1",
+    "observed_transition_words": 1037,
+    "words_with_constrained_indices": 1037,
+    "words_with_mode_only": 0,
+    "words_with_exact_indices": 288,
+    "exact_indices_by_field": {
+      "shape": 274,
+      "frame": 274,
+      "q0": 274,
+      "q1": 0,
+      "q2": 0,
+      "q3": 0,
+      "q4": 274,
+      "mirror": 274,
+      "grid": 288
+    },
+    "constrained_indices_by_field": {
+      "shape": 274,
+      "frame": 1037,
+      "q0": 1037,
+      "q1": 1037,
+      "q2": 0,
+      "q3": 274,
+      "q4": 274,
+      "mirror": 274,
+      "grid": 1037
+    },
+    "certified_index_bits": 8657,
+    "coordinates": "ticks = 3*counter + phase. slots = 4*cycle + zero-based position.",
+    "layout": "Each index_domains uint32 is a bitset of possible quantizer values. Bit v admits value v. Zero denotes the unconstrained full domain. known_bit_masks and known_bit_values describe the certified bits within each quantizer index."
+  },
+  "direct_gain_bounds": {
+    "file": "transport/direct-gain-bounds.npz",
+    "format": "kcbs-direct-gain-bounds-v1",
+    "coordinates": "divmod(ticks[i],3) gives (counter,phase). divmod(slots[i],4) gives (cycle,zero-based position). subframes[i] is the zero-based 5 ms subframe.",
+    "fields": {
+      "pitch_gain_min/max": "Inclusive observed-data bounds on the linear, dimensionless adaptive pitch gain.",
+      "innovation_factor_min/max": "Inclusive observed-data bounds on the linear, dimensionless fixed-codebook correction before shaped-code energy normalization.",
+      "*_uniform_mean_estimate": "Arithmetic mean of the component over the public codebook rows sharing the observed bits, weighted equally."
+    },
+    "slots_with_fields": 8018,
+    "bounded_subframes": 16036,
+    "by_subframe": [
+      0,
+      4929,
+      3089,
+      8018
+    ],
+    "by_visible_bits": {
+      "1": 11107,
+      "2": 0,
+      "3": 0,
+      "4": 4929,
+      "5": 0
+    }
+  },
+  "direct_hq_switch": {
+    "file": "transport/direct-hq-switch.npz",
+    "format": "kcbs-direct-hq-switch-tracks-v1",
+    "fa_slots": 35,
+    "slots_with_tracks": 35,
+    "tracks_by_number": [
+      35,
+      0,
+      0,
+      35
+    ],
+    "known_samples": 1120,
+    "occupied_samples": 138,
+    "signed_unit_pulses": 140,
+    "layout": "divmod(ticks[i],3) gives counter and phase. divmod(slots[i],4) gives cycle and zero-based position. For each available track t, pulses[i,t::4] gives its 16 signed unshaped ACELP values in the 5 ms transition subframe. Zeroes on unavailable tracks are placeholders."
+  },
+  "direct_hq_ranked_gains": {
+    "file": "transport/direct-hq-ranked-gains.npz",
+    "format": "kcbs-hq-ranked-fine-gains-v1",
+    "observed_hq_modes": 842,
+    "words_with_mode_and_tail": 842,
+    "words_by_mode": {
+      "F8": 842,
+      "F9": 0
+    },
+    "exact_selectors_by_rank": [
+      83,
+      37,
+      0,
+      0
+    ],
+    "exact_amplitude_gains_by_rank": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "words_certifying_positive_energy": 443,
+    "certified_positive_band_instances": 538,
+    "coordinates": "ticks = 3*counter + phase. slots = 4*cycle + zero-based position.",
+    "rank_order": "Ranks 0 through 3 in decreasing stock transform bit allocation. Physical frequency bands depend on the word.",
+    "bounds": "Amplitude bounds enclose the pre-noise TCQ fine gain. Selector -1 is unresolved. positive_selector_count_bounds encloses the count of high selectors among the four ranks. Its lower end certifies this many distinct bands with positive original and pre-gain coded energy. A high selector certifies sum(x*y)/sum(y*y) above 1.00140380859375 (1.033966064453125 for a short transform) in that band, using stock arithmetic. Absolute energy and individual coefficient signs are unresolved."
+  },
+  "audio": {
+    "supplied_words": 0,
+    "pcm_samples": 0,
+    "runs": [],
+    "reason": "KCBS application payload has no verified complete EVS words in this receiver."
+  },
+  "text": {
+    "status": "literal_scan_complete",
+    "records": 0,
+    "blocks_checked": 741,
+    "report_file": "native-text.json"
+  },
+  "estimated_speech": {
+    "status": "estimated",
+    "report_file": "estimated-speech/report.json",
+    "estimated_samples": 9497600,
+    "silence_samples": 0,
+    "files": [
+      "estimated-speech/estimate-001.wav"
+    ],
+    "waveform_profile_sha256": "10bcd62768e4c79725ca9837c9d2debb1a8bfdc8671f91cd03e00d2efa3ffab1"
+  }
+}

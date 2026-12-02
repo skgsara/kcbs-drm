@@ -1,0 +1,1550 @@
+{
+  "registration_sha256": "9abf8fe476adf0ab7c922ecb8fd80289292c93b790050de3c957ad315bfdf2dc",
+  "forecast_seal_sha256": "6241dd8b02ac83ec1a52c3052c0d668157121e34ec083dd4aa5376c08c28076d",
+  "scorer_sha256": "a753d812ff234dd759fd056f2589ffcc7b2204cac5b8581ed63f66227db399f0",
+  "reference_sha256": {
+    "kss": "88e3411e999d637b6c50ab47eb5d38b03a22b38a4c11fe7ec4a96751d5deb2ec",
+    "fleurs": "b8b2eb0f972f876286432b673a5f215403b41ed33912d225671f0b155e732a19",
+    "s05": "89ebee53a393365b40c7f8c06b65f0ecd2e0d426b8402d4cf5acb3edc7c8e8f7",
+    "s10": "fd052593fc840d438b232ffc4e7593f9ecd81e676ca58e3060dc60ba829889be",
+    "s15": "8b66e458b4e7deafb49151bef08a8c438f02f12beba1e3cb5941a061455bad6d",
+    "s20": "4ebdd5b038bdb7742c25ff2fc3adcbe886e2458a77327f6483171adc95806f3d",
+    "s25": "3cd9691036e4124c9c0b17fd0c5cbfa7d84a6fbf50d8c07e64dc6a6a11c55486",
+    "s30": "8b9da167f3f4e39abb2767d90a9cd13e1f3ca729d83346049678a6fd3d3b26a4",
+    "s35": "04ee9bbf0b9ee42e2e2875895829e4a94ed2b4218a88c2557306577ef492531b",
+    "s40": "e1dfa8edf502fe75b94e50bd3b560341959f553d4d8cc96ad9cebf8c72316915"
+  },
+  "active_floor_dbfs": -50,
+  "sample_rate": 32000,
+  "hop": 320,
+  "error_units": "RMS dB over 24 ERB bands from the eleven nonconstant cepstra",
+  "change_convention": "Negative candidate-minus-comparator errors mean a closer match.",
+  "cohorts": {
+    "kss": {
+      "shape_db": {
+        "median": {
+          "source": 7.845757461108012,
+          "candidate": 7.557640171267456,
+          "static": 7.840738555322881,
+          "shuffled": 7.846513766665115
+        },
+        "comparisons": {
+          "source": {
+            "median_candidate_minus_arm_db": -0.3171147135000223,
+            "candidate_lower": 30,
+            "equal": 0,
+            "candidate_higher": 2
+          },
+          "static": {
+            "median_candidate_minus_arm_db": -0.3344059671407873,
+            "candidate_lower": 29,
+            "equal": 0,
+            "candidate_higher": 3
+          },
+          "shuffled": {
+            "median_candidate_minus_arm_db": -0.2972712683604102,
+            "candidate_lower": 31,
+            "equal": 0,
+            "candidate_higher": 1
+          }
+        }
+      },
+      "movement_db": {
+        "median": {
+          "source": 7.3550296927952505,
+          "candidate": 6.957889363610809,
+          "static": 7.281985347148719,
+          "shuffled": 7.22057524080604
+        },
+        "comparisons": {
+          "source": {
+            "median_candidate_minus_arm_db": -0.325346468209053,
+            "candidate_lower": 31,
+            "equal": 0,
+            "candidate_higher": 1
+          },
+          "static": {
+            "median_candidate_minus_arm_db": -0.29877035089760007,
+            "candidate_lower": 30,
+            "equal": 0,
+            "candidate_higher": 2
+          },
+          "shuffled": {
+            "median_candidate_minus_arm_db": -0.2880394746897035,
+            "candidate_lower": 30,
+            "equal": 0,
+            "candidate_higher": 2
+          }
+        }
+      }
+    },
+    "fleurs": {
+      "shape_db": {
+        "median": {
+          "source": 10.304728688106284,
+          "candidate": 8.691173393159708,
+          "static": 10.046252970478823,
+          "shuffled": 9.008745066294267
+        },
+        "comparisons": {
+          "source": {
+            "median_candidate_minus_arm_db": -1.882795951952227,
+            "candidate_lower": 24,
+            "equal": 0,
+            "candidate_higher": 0
+          },
+          "static": {
+            "median_candidate_minus_arm_db": -1.5316937626623846,
+            "candidate_lower": 24,
+            "equal": 0,
+            "candidate_higher": 0
+          },
+          "shuffled": {
+            "median_candidate_minus_arm_db": -0.33477177997454,
+            "candidate_lower": 24,
+            "equal": 0,
+            "candidate_higher": 0
+          }
+        }
+      },
+      "movement_db": {
+        "median": {
+          "source": 6.93528608698582,
+          "candidate": 6.635640506074369,
+          "static": 6.861475824889661,
+          "shuffled": 6.8431336952218125
+        },
+        "comparisons": {
+          "source": {
+            "median_candidate_minus_arm_db": -0.34766015080915746,
+            "candidate_lower": 24,
+            "equal": 0,
+            "candidate_higher": 0
+          },
+          "static": {
+            "median_candidate_minus_arm_db": -0.2705374651893484,
+            "candidate_lower": 24,
+            "equal": 0,
+            "candidate_higher": 0
+          },
+          "shuffled": {
+            "median_candidate_minus_arm_db": -0.2499379919087863,
+            "candidate_lower": 24,
+            "equal": 0,
+            "candidate_higher": 0
+          }
+        }
+      }
+    },
+    "seoul": {
+      "shape_db": {
+        "median": {
+          "source": 7.215730899272975,
+          "candidate": 6.9820078179571485,
+          "static": 7.222982599009623,
+          "shuffled": 7.342593094114548
+        },
+        "comparisons": {
+          "source": {
+            "median_candidate_minus_arm_db": -0.3934243073349686,
+            "candidate_lower": 8,
+            "equal": 0,
+            "candidate_higher": 0
+          },
+          "static": {
+            "median_candidate_minus_arm_db": -0.2907796348596743,
+            "candidate_lower": 8,
+            "equal": 0,
+            "candidate_higher": 0
+          },
+          "shuffled": {
+            "median_candidate_minus_arm_db": -0.45142794623546134,
+            "candidate_lower": 8,
+            "equal": 0,
+            "candidate_higher": 0
+          }
+        }
+      },
+      "movement_db": {
+        "median": {
+          "source": 6.726105357746915,
+          "candidate": 6.331186057074698,
+          "static": 6.68200176554943,
+          "shuffled": 6.70597527820189
+        },
+        "comparisons": {
+          "source": {
+            "median_candidate_minus_arm_db": -0.3964614047352546,
+            "candidate_lower": 8,
+            "equal": 0,
+            "candidate_higher": 0
+          },
+          "static": {
+            "median_candidate_minus_arm_db": -0.3508157084747321,
+            "candidate_lower": 8,
+            "equal": 0,
+            "candidate_higher": 0
+          },
+          "shuffled": {
+            "median_candidate_minus_arm_db": -0.3785374275092579,
+            "candidate_lower": 8,
+            "equal": 0,
+            "candidate_higher": 0
+          }
+        }
+      }
+    }
+  },
+  "sources": {
+    "kss": {
+      "kss-shard0-row-0000.wav": {
+        "start_sample": 0,
+        "end_sample": 112849,
+        "active_hops": 274,
+        "source": {
+          "shape_db": 7.383799162217776,
+          "movement_db": 6.762366292382535
+        },
+        "candidate": {
+          "shape_db": 7.175770167972292,
+          "movement_db": 6.553652646384333
+        },
+        "static": {
+          "shape_db": 7.519609976239094,
+          "movement_db": 6.74452128219638
+        },
+        "shuffled": {
+          "shape_db": 7.381411532069849,
+          "movement_db": 6.711000009209499
+        }
+      },
+      "kss-shard0-row-0048.wav": {
+        "start_sample": 138880,
+        "end_sample": 287746,
+        "active_hops": 346,
+        "source": {
+          "shape_db": 7.812854373231949,
+          "movement_db": 7.437550065530046
+        },
+        "candidate": {
+          "shape_db": 7.3486068875086925,
+          "movement_db": 7.020779173641942
+        },
+        "static": {
+          "shape_db": 7.866740123047334,
+          "movement_db": 7.399218402064712
+        },
+        "shuffled": {
+          "shape_db": 7.7468650533474674,
+          "movement_db": 7.375408423355571
+        }
+      },
+      "kss-shard0-row-0096.wav": {
+        "start_sample": 313600,
+        "end_sample": 415575,
+        "active_hops": 218,
+        "source": {
+          "shape_db": 7.425105694594793,
+          "movement_db": 7.042663042309281
+        },
+        "candidate": {
+          "shape_db": 7.054159008554486,
+          "movement_db": 6.718272123997599
+        },
+        "static": {
+          "shape_db": 7.379131134569259,
+          "movement_db": 6.95848929371798
+        },
+        "shuffled": {
+          "shape_db": 7.340134651118342,
+          "movement_db": 6.981029033614207
+        }
+      },
+      "kss-shard0-row-0144.wav": {
+        "start_sample": 441600,
+        "end_sample": 543720,
+        "active_hops": 209,
+        "source": {
+          "shape_db": 7.629447326653789,
+          "movement_db": 7.198390093464996
+        },
+        "candidate": {
+          "shape_db": 7.365591576743671,
+          "movement_db": 6.90046893594758
+        },
+        "static": {
+          "shape_db": 7.731959348719482,
+          "movement_db": 7.227482110015126
+        },
+        "shuffled": {
+          "shape_db": 7.605560650453952,
+          "movement_db": 7.118450049717781
+        }
+      },
+      "kss-shard0-row-0192.wav": {
+        "start_sample": 569600,
+        "end_sample": 671678,
+        "active_hops": 248,
+        "source": {
+          "shape_db": 7.884685443820117,
+          "movement_db": 7.456569950579446
+        },
+        "candidate": {
+          "shape_db": 7.385844158507497,
+          "movement_db": 7.064242137340181
+        },
+        "static": {
+          "shape_db": 7.972563694785955,
+          "movement_db": 7.403986183854145
+        },
+        "shuffled": {
+          "shape_db": 7.936596155253671,
+          "movement_db": 7.518319869260462
+        }
+      },
+      "kss-shard0-row-0240.wav": {
+        "start_sample": 697600,
+        "end_sample": 815188,
+        "active_hops": 250,
+        "source": {
+          "shape_db": 7.647299700798312,
+          "movement_db": 7.084529958379629
+        },
+        "candidate": {
+          "shape_db": 7.4709238686990975,
+          "movement_db": 6.794679502173174
+        },
+        "static": {
+          "shape_db": 7.832680857018854,
+          "movement_db": 7.020657960803495
+        },
+        "shuffled": {
+          "shape_db": 7.721382687940307,
+          "movement_db": 6.995698226267378
+        }
+      },
+      "kss-shard0-row-0288.wav": {
+        "start_sample": 840960,
+        "end_sample": 908886,
+        "active_hops": 149,
+        "source": {
+          "shape_db": 7.504241299114897,
+          "movement_db": 7.046365004795975
+        },
+        "candidate": {
+          "shape_db": 7.223934676509656,
+          "movement_db": 6.824637437853308
+        },
+        "static": {
+          "shape_db": 7.573735297415401,
+          "movement_db": 7.061396779019399
+        },
+        "shuffled": {
+          "shape_db": 7.49631489107212,
+          "movement_db": 7.080482015295038
+        }
+      },
+      "kss-shard0-row-0336.wav": {
+        "start_sample": 935040,
+        "end_sample": 1023168,
+        "active_hops": 182,
+        "source": {
+          "shape_db": 8.235353966833092,
+          "movement_db": 7.754819743605708
+        },
+        "candidate": {
+          "shape_db": 7.796165327623442,
+          "movement_db": 7.396666025578223
+        },
+        "static": {
+          "shape_db": 8.290164073137015,
+          "movement_db": 7.724823657380563
+        },
+        "shuffled": {
+          "shape_db": 8.169347802437736,
+          "movement_db": 7.73661480248179
+        }
+      },
+      "kss-shard0-row-0384.wav": {
+        "start_sample": 1048960,
+        "end_sample": 1230199,
+        "active_hops": 380,
+        "source": {
+          "shape_db": 7.9468672890916725,
+          "movement_db": 7.363863033950166
+        },
+        "candidate": {
+          "shape_db": 7.287633159615024,
+          "movement_db": 6.74059297455699
+        },
+        "static": {
+          "shape_db": 7.848796253626907,
+          "movement_db": 7.273358248893583
+        },
+        "shuffled": {
+          "shape_db": 7.7409825618555095,
+          "movement_db": 7.170732961408465
+        }
+      },
+      "kss-shard0-row-0432.wav": {
+        "start_sample": 1256320,
+        "end_sample": 1389907,
+        "active_hops": 268,
+        "source": {
+          "shape_db": 7.7748519059780605,
+          "movement_db": 7.2183966931700825
+        },
+        "candidate": {
+          "shape_db": 7.6314529471872765,
+          "movement_db": 7.202393257404163
+        },
+        "static": {
+          "shape_db": 7.607232622290734,
+          "movement_db": 7.166291563458985
+        },
+        "shuffled": {
+          "shape_db": 7.674425134214555,
+          "movement_db": 7.16129676246155
+        }
+      },
+      "kss-shard0-row-0480.wav": {
+        "start_sample": 1415680,
+        "end_sample": 1498667,
+        "active_hops": 166,
+        "source": {
+          "shape_db": 7.760268854520656,
+          "movement_db": 7.3461963516403355
+        },
+        "candidate": {
+          "shape_db": 7.580686695810102,
+          "movement_db": 7.095537174764083
+        },
+        "static": {
+          "shape_db": 7.784395422383562,
+          "movement_db": 7.39486880128555
+        },
+        "shuffled": {
+          "shape_db": 7.89545788914474,
+          "movement_db": 7.486430923834621
+        }
+      },
+      "kss-shard0-row-0528.wav": {
+        "start_sample": 1524480,
+        "end_sample": 1651188,
+        "active_hops": 273,
+        "source": {
+          "shape_db": 8.249712930370354,
+          "movement_db": 7.629166741981134
+        },
+        "candidate": {
+          "shape_db": 7.517433716320459,
+          "movement_db": 6.716088274056552
+        },
+        "static": {
+          "shape_db": 8.073835750878265,
+          "movement_db": 7.504766021987419
+        },
+        "shuffled": {
+          "shape_db": 8.118483400617041,
+          "movement_db": 7.458423591044086
+        }
+      },
+      "kss-shard0-row-0576.wav": {
+        "start_sample": 1676800,
+        "end_sample": 1774875,
+        "active_hops": 178,
+        "source": {
+          "shape_db": 8.821170770459588,
+          "movement_db": 7.32238228128885
+        },
+        "candidate": {
+          "shape_db": 7.954159642734659,
+          "movement_db": 6.74038919981637
+        },
+        "static": {
+          "shape_db": 8.5485305724632,
+          "movement_db": 7.166755767319331
+        },
+        "shuffled": {
+          "shape_db": 8.583586432024077,
+          "movement_db": 7.125491176131284
+        }
+      },
+      "kss-shard0-row-0624.wav": {
+        "start_sample": 1800960,
+        "end_sample": 1947381,
+        "active_hops": 344,
+        "source": {
+          "shape_db": 7.311154984442063,
+          "movement_db": 6.730245324281979
+        },
+        "candidate": {
+          "shape_db": 6.913261328618166,
+          "movement_db": 6.25763594510093
+        },
+        "static": {
+          "shape_db": 7.264713312582112,
+          "movement_db": 6.637119745366997
+        },
+        "shuffled": {
+          "shape_db": 7.337456299500747,
+          "movement_db": 6.730077379391678
+        }
+      },
+      "kss-shard0-row-0672.wav": {
+        "start_sample": 1973120,
+        "end_sample": 2053094,
+        "active_hops": 197,
+        "source": {
+          "shape_db": 6.842973552484212,
+          "movement_db": 6.622125800001631
+        },
+        "candidate": {
+          "shape_db": 6.640506076074964,
+          "movement_db": 6.350029449250408
+        },
+        "static": {
+          "shape_db": 6.856455378161346,
+          "movement_db": 6.586930822770993
+        },
+        "shuffled": {
+          "shape_db": 6.917288264158784,
+          "movement_db": 6.6703520480252765
+        }
+      },
+      "kss-shard0-row-0720.wav": {
+        "start_sample": 2078720,
+        "end_sample": 2169915,
+        "active_hops": 236,
+        "source": {
+          "shape_db": 7.350587218187718,
+          "movement_db": 6.863433721514686
+        },
+        "candidate": {
+          "shape_db": 7.247839107408587,
+          "movement_db": 6.66024638402707
+        },
+        "static": {
+          "shape_db": 7.22320252314035,
+          "movement_db": 6.755864896027643
+        },
+        "shuffled": {
+          "shape_db": 7.389168303036496,
+          "movement_db": 6.848342551417148
+        }
+      },
+      "kss-shard0-row-0768.wav": {
+        "start_sample": 2195840,
+        "end_sample": 2290323,
+        "active_hops": 235,
+        "source": {
+          "shape_db": 7.811359679052055,
+          "movement_db": 7.374027818552261
+        },
+        "candidate": {
+          "shape_db": 7.503742532914181,
+          "movement_db": 7.0553192027885725
+        },
+        "static": {
+          "shape_db": 7.718575998624257,
+          "movement_db": 7.290612445403855
+        },
+        "shuffled": {
+          "shape_db": 7.73857109219935,
+          "movement_db": 7.310754783887678
+        }
+      },
+      "kss-shard0-row-0816.wav": {
+        "start_sample": 2316160,
+        "end_sample": 2401996,
+        "active_hops": 246,
+        "source": {
+          "shape_db": 7.867392095635256,
+          "movement_db": 7.374307472993705
+        },
+        "candidate": {
+          "shape_db": 7.585348084561309,
+          "movement_db": 7.044133620719109
+        },
+        "static": {
+          "shape_db": 7.790811882469603,
+          "movement_db": 7.30231507453183
+        },
+        "shuffled": {
+          "shape_db": 7.850768904108087,
+          "movement_db": 7.322596318387821
+        }
+      },
+      "kss-shard0-row-0864.wav": {
+        "start_sample": 2428160,
+        "end_sample": 2547546,
+        "active_hops": 324,
+        "source": {
+          "shape_db": 8.064978685174884,
+          "movement_db": 7.600616043668978
+        },
+        "candidate": {
+          "shape_db": 7.747335272509476,
+          "movement_db": 7.212277744720335
+        },
+        "static": {
+          "shape_db": 8.102292468566876,
+          "movement_db": 7.554893430369389
+        },
+        "shuffled": {
+          "shape_db": 8.095421307294858,
+          "movement_db": 7.58310100497561
+        }
+      },
+      "kss-shard0-row-0912.wav": {
+        "start_sample": 2573440,
+        "end_sample": 2706149,
+        "active_hops": 350,
+        "source": {
+          "shape_db": 8.065775501101896,
+          "movement_db": 7.494206053490081
+        },
+        "candidate": {
+          "shape_db": 7.755902599426602,
+          "movement_db": 7.04144506498689
+        },
+        "static": {
+          "shape_db": 7.958733923901491,
+          "movement_db": 7.384520211862624
+        },
+        "shuffled": {
+          "shape_db": 7.888712770802744,
+          "movement_db": 7.252425415644975
+        }
+      },
+      "kss-shard0-row-0960.wav": {
+        "start_sample": 2732160,
+        "end_sample": 2884356,
+        "active_hops": 365,
+        "source": {
+          "shape_db": 8.123881406921816,
+          "movement_db": 7.5604896447610965
+        },
+        "candidate": {
+          "shape_db": 7.67823164088954,
+          "movement_db": 6.958015298076021
+        },
+        "static": {
+          "shape_db": 7.960677376305391,
+          "movement_db": 7.470257666606586
+        },
+        "shuffled": {
+          "shape_db": 8.02808275570164,
+          "movement_db": 7.445858260538968
+        }
+      },
+      "kss-shard0-row-1008.wav": {
+        "start_sample": 2910080,
+        "end_sample": 3045026,
+        "active_hops": 329,
+        "source": {
+          "shape_db": 7.840335261156576,
+          "movement_db": 7.430251971713232
+        },
+        "candidate": {
+          "shape_db": 7.241732654527531,
+          "movement_db": 6.82153107235353
+        },
+        "static": {
+          "shape_db": 7.705404101181437,
+          "movement_db": 7.311689867166241
+        },
+        "shuffled": {
+          "shape_db": 7.842258629222143,
+          "movement_db": 7.3702510818274005
+        }
+      },
+      "kss-shard0-row-1056.wav": {
+        "start_sample": 3070720,
+        "end_sample": 3189607,
+        "active_hops": 236,
+        "source": {
+          "shape_db": 7.5256520815076415,
+          "movement_db": 7.003132047692406
+        },
+        "candidate": {
+          "shape_db": 7.746938098575135,
+          "movement_db": 7.150665868032267
+        },
+        "static": {
+          "shape_db": 7.572082044624741,
+          "movement_db": 7.0161543813805185
+        },
+        "shuffled": {
+          "shape_db": 7.495280455664773,
+          "movement_db": 7.059298021998304
+        }
+      },
+      "kss-shard0-row-1104.wav": {
+        "start_sample": 3215360,
+        "end_sample": 3381268,
+        "active_hops": 322,
+        "source": {
+          "shape_db": 7.830594381466243,
+          "movement_db": 7.095197939688163
+        },
+        "candidate": {
+          "shape_db": 7.857122149169581,
+          "movement_db": 6.828109932182617
+        },
+        "static": {
+          "shape_db": 7.946866044173283,
+          "movement_db": 7.033981213168278
+        },
+        "shuffled": {
+          "shape_db": 7.998160111922771,
+          "movement_db": 7.071334189406381
+        }
+      },
+      "kss-shard0-row-1152.wav": {
+        "start_sample": 3407360,
+        "end_sample": 3553158,
+        "active_hops": 217,
+        "source": {
+          "shape_db": 7.851179661059448,
+          "movement_db": 7.140787028268006
+        },
+        "candidate": {
+          "shape_db": 7.534593646724812,
+          "movement_db": 6.949943889595097
+        },
+        "static": {
+          "shape_db": 7.692451629470284,
+          "movement_db": 7.051676332849753
+        },
+        "shuffled": {
+          "shape_db": 7.768273699029433,
+          "movement_db": 7.1194701692493085
+        }
+      },
+      "kss-shard0-row-1200.wav": {
+        "start_sample": 3578880,
+        "end_sample": 3737247,
+        "active_hops": 255,
+        "source": {
+          "shape_db": 8.273843419277638,
+          "movement_db": 7.641134649811234
+        },
+        "candidate": {
+          "shape_db": 8.121052948467392,
+          "movement_db": 7.31483263170481
+        },
+        "static": {
+          "shape_db": 8.504922586287764,
+          "movement_db": 7.599668388623062
+        },
+        "shuffled": {
+          "shape_db": 8.429619842624357,
+          "movement_db": 7.624724159686743
+        }
+      },
+      "kss-shard0-row-1248.wav": {
+        "start_sample": 3763200,
+        "end_sample": 3871920,
+        "active_hops": 201,
+        "source": {
+          "shape_db": 7.7109406470672885,
+          "movement_db": 7.248187879842311
+        },
+        "candidate": {
+          "shape_db": 7.50799595049951,
+          "movement_db": 6.957763429145596
+        },
+        "static": {
+          "shape_db": 7.667367952540968,
+          "movement_db": 7.162281874646898
+        },
+        "shuffled": {
+          "shape_db": 7.727721795746898,
+          "movement_db": 7.1887250659671045
+        }
+      },
+      "kss-shard0-row-1296.wav": {
+        "start_sample": 3897600,
+        "end_sample": 4057224,
+        "active_hops": 264,
+        "source": {
+          "shape_db": 8.480951532938299,
+          "movement_db": 7.531961973143771
+        },
+        "candidate": {
+          "shape_db": 7.962274751815263,
+          "movement_db": 7.119840525362484
+        },
+        "static": {
+          "shape_db": 8.352162025630562,
+          "movement_db": 7.4400659086593075
+        },
+        "shuffled": {
+          "shape_db": 8.380401660879983,
+          "movement_db": 7.41745677707318
+        }
+      },
+      "kss-shard0-row-1344.wav": {
+        "start_sample": 4083200,
+        "end_sample": 4218943,
+        "active_hops": 216,
+        "source": {
+          "shape_db": 8.176375240782741,
+          "movement_db": 7.222292238427752
+        },
+        "candidate": {
+          "shape_db": 7.747237406261437,
+          "movement_db": 6.911310370586997
+        },
+        "static": {
+          "shape_db": 8.017441985376466,
+          "movement_db": 7.145926228864055
+        },
+        "shuffled": {
+          "shape_db": 8.116437650761823,
+          "movement_db": 7.185271267936284
+        }
+      },
+      "kss-shard0-row-1392.wav": {
+        "start_sample": 4245120,
+        "end_sample": 4446229,
+        "active_hops": 392,
+        "source": {
+          "shape_db": 8.090400631610965,
+          "movement_db": 7.591935392856621
+        },
+        "candidate": {
+          "shape_db": 7.635951951603617,
+          "movement_db": 7.16965318452803
+        },
+        "static": {
+          "shape_db": 7.9523563285789995,
+          "movement_db": 7.516674454009105
+        },
+        "shuffled": {
+          "shape_db": 8.077689130492736,
+          "movement_db": 7.599244028757466
+        }
+      },
+      "kss-shard0-row-1440.wav": {
+        "start_sample": 4472320,
+        "end_sample": 4625300,
+        "active_hops": 242,
+        "source": {
+          "shape_db": 8.78274548608808,
+          "movement_db": 8.358597711918156
+        },
+        "candidate": {
+          "shape_db": 8.385248124677684,
+          "movement_db": 8.05268589941218
+        },
+        "static": {
+          "shape_db": 8.780451844345166,
+          "movement_db": 8.350894974685914
+        },
+        "shuffled": {
+          "shape_db": 8.576376268008124,
+          "movement_db": 8.230860775916941
+        }
+      },
+      "kss-shard0-row-1488.wav": {
+        "start_sample": 4651520,
+        "end_sample": 4813094,
+        "active_hops": 334,
+        "source": {
+          "shape_db": 8.037431803352733,
+          "movement_db": 7.6906311250911426
+        },
+        "candidate": {
+          "shape_db": 7.614445003724571,
+          "movement_db": 7.322669910276893
+        },
+        "static": {
+          "shape_db": 7.928883185577192,
+          "movement_db": 7.689566844556599
+        },
+        "shuffled": {
+          "shape_db": 7.929875698177728,
+          "movement_db": 7.648731880343971
+        }
+      }
+    },
+    "fleurs": {
+      "5267577748770289706.wav": {
+        "start_sample": 0,
+        "end_sample": 222720,
+        "active_hops": 387,
+        "source": {
+          "shape_db": 9.433797271629588,
+          "movement_db": 6.617709870639337
+        },
+        "candidate": {
+          "shape_db": 7.876205201721334,
+          "movement_db": 6.546703982132047
+        },
+        "static": {
+          "shape_db": 9.180013356987692,
+          "movement_db": 6.635166640721048
+        },
+        "shuffled": {
+          "shape_db": 8.10870244666626,
+          "movement_db": 6.710287514351407
+        }
+      },
+      "6040172277837596291.wav": {
+        "start_sample": 248320,
+        "end_sample": 1160320,
+        "active_hops": 2741,
+        "source": {
+          "shape_db": 9.91155262839909,
+          "movement_db": 6.435640019591708
+        },
+        "candidate": {
+          "shape_db": 7.841636593089136,
+          "movement_db": 6.054102596674573
+        },
+        "static": {
+          "shape_db": 9.459218847995341,
+          "movement_db": 6.284154350341169
+        },
+        "shuffled": {
+          "shape_db": 8.288294428438526,
+          "movement_db": 6.279777427089538
+        }
+      },
+      "4480529528064083231.wav": {
+        "start_sample": 1185920,
+        "end_sample": 1439360,
+        "active_hops": 421,
+        "source": {
+          "shape_db": 12.412666886896927,
+          "movement_db": 7.447877370399987
+        },
+        "candidate": {
+          "shape_db": 10.300641045670817,
+          "movement_db": 7.127051250256313
+        },
+        "static": {
+          "shape_db": 12.106946538698272,
+          "movement_db": 7.411314523656589
+        },
+        "shuffled": {
+          "shape_db": 10.620311636867436,
+          "movement_db": 7.354898006846537
+        }
+      },
+      "2996178746841152568.wav": {
+        "start_sample": 1464960,
+        "end_sample": 1774080,
+        "active_hops": 839,
+        "source": {
+          "shape_db": 10.076671093990182,
+          "movement_db": 6.776268161863139
+        },
+        "candidate": {
+          "shape_db": 7.984689221341614,
+          "movement_db": 6.373007164370126
+        },
+        "static": {
+          "shape_db": 9.72849993268774,
+          "movement_db": 6.693407628448876
+        },
+        "shuffled": {
+          "shape_db": 8.52648209822743,
+          "movement_db": 6.659012715790069
+        }
+      },
+      "3090147054428629100.wav": {
+        "start_sample": 1799680,
+        "end_sample": 2051200,
+        "active_hops": 738,
+        "source": {
+          "shape_db": 9.618807385929339,
+          "movement_db": 6.144541021070779
+        },
+        "candidate": {
+          "shape_db": 7.73627722542928,
+          "movement_db": 5.780068241843793
+        },
+        "static": {
+          "shape_db": 9.175031113497596,
+          "movement_db": 6.05627514237023
+        },
+        "shuffled": {
+          "shape_db": 8.150482059110644,
+          "movement_db": 6.038540199177213
+        }
+      },
+      "6804957008394895378.wav": {
+        "start_sample": 2076800,
+        "end_sample": 2257280,
+        "active_hops": 457,
+        "source": {
+          "shape_db": 10.685138580334861,
+          "movement_db": 6.189507676903321
+        },
+        "candidate": {
+          "shape_db": 8.981138562984622,
+          "movement_db": 5.925109286867884
+        },
+        "static": {
+          "shape_db": 10.330980624968305,
+          "movement_db": 6.118283770345437
+        },
+        "shuffled": {
+          "shape_db": 9.128002517644871,
+          "movement_db": 6.175421401370304
+        }
+      },
+      "7301951290742131524.wav": {
+        "start_sample": 2282880,
+        "end_sample": 2720640,
+        "active_hops": 808,
+        "source": {
+          "shape_db": 10.764852221943304,
+          "movement_db": 7.831225820947104
+        },
+        "candidate": {
+          "shape_db": 9.035917491785803,
+          "movement_db": 7.15863542653625
+        },
+        "static": {
+          "shape_db": 10.40771078434425,
+          "movement_db": 7.7120592086485305
+        },
+        "shuffled": {
+          "shape_db": 9.518338435006031,
+          "movement_db": 7.741078197184199
+        }
+      },
+      "9650450932720713991.wav": {
+        "start_sample": 2746240,
+        "end_sample": 3203200,
+        "active_hops": 743,
+        "source": {
+          "shape_db": 10.154967649301634,
+          "movement_db": 7.70956302699999
+        },
+        "candidate": {
+          "shape_db": 8.623754495842771,
+          "movement_db": 7.248196465852449
+        },
+        "static": {
+          "shape_db": 9.830707705560283,
+          "movement_db": 7.613903426959712
+        },
+        "shuffled": {
+          "shape_db": 8.911676057520845,
+          "movement_db": 7.589217725732173
+        }
+      },
+      "8005392133705957475.wav": {
+        "start_sample": 3228800,
+        "end_sample": 3628160,
+        "active_hops": 1136,
+        "source": {
+          "shape_db": 9.710446520324584,
+          "movement_db": 6.20143943145529
+        },
+        "candidate": {
+          "shape_db": 7.593250730855464,
+          "movement_db": 5.766082062424015
+        },
+        "static": {
+          "shape_db": 9.31926570919229,
+          "movement_db": 6.080006548649925
+        },
+        "shuffled": {
+          "shape_db": 8.174561346278866,
+          "movement_db": 6.126305693957979
+        }
+      },
+      "5923454823854736429.wav": {
+        "start_sample": 3653760,
+        "end_sample": 4279680,
+        "active_hops": 1062,
+        "source": {
+          "shape_db": 10.288484501448258,
+          "movement_db": 7.83742940420763
+        },
+        "candidate": {
+          "shape_db": 8.780479296243383,
+          "movement_db": 7.283428489357047
+        },
+        "static": {
+          "shape_db": 9.999246042607995,
+          "movement_db": 7.7373105121263235
+        },
+        "shuffled": {
+          "shape_db": 9.113263831712025,
+          "movement_db": 7.745330518976253
+        }
+      },
+      "369328234568048938.wav": {
+        "start_sample": 4305280,
+        "end_sample": 4716160,
+        "active_hops": 826,
+        "source": {
+          "shape_db": 10.71771900103651,
+          "movement_db": 6.941046895823809
+        },
+        "candidate": {
+          "shape_db": 8.810896090779002,
+          "movement_db": 6.642194293292616
+        },
+        "static": {
+          "shape_db": 10.37931758665386,
+          "movement_db": 6.849497633835102
+        },
+        "shuffled": {
+          "shape_db": 9.105814075067691,
+          "movement_db": 6.891758162607768
+        }
+      },
+      "9124817495941093102.wav": {
+        "start_sample": 4741760,
+        "end_sample": 5125760,
+        "active_hops": 571,
+        "source": {
+          "shape_db": 9.145147350163684,
+          "movement_db": 7.1128026054885
+        },
+        "candidate": {
+          "shape_db": 8.141706611719922,
+          "movement_db": 6.650379101679117
+        },
+        "static": {
+          "shape_db": 8.887069915588933,
+          "movement_db": 7.093727738103599
+        },
+        "shuffled": {
+          "shape_db": 8.236584494035487,
+          "movement_db": 7.108620584323215
+        }
+      },
+      "6536817760890062099.wav": {
+        "start_sample": 5151360,
+        "end_sample": 5577600,
+        "active_hops": 714,
+        "source": {
+          "shape_db": 9.576037585280462,
+          "movement_db": 7.381930234533328
+        },
+        "candidate": {
+          "shape_db": 8.147539231394404,
+          "movement_db": 6.792764425027983
+        },
+        "static": {
+          "shape_db": 9.339758425296562,
+          "movement_db": 7.338584195658835
+        },
+        "shuffled": {
+          "shape_db": 8.536907691314044,
+          "movement_db": 7.33191513681471
+        }
+      },
+      "3988998781452247698.wav": {
+        "start_sample": 5603200,
+        "end_sample": 5985280,
+        "active_hops": 823,
+        "source": {
+          "shape_db": 10.762452223332359,
+          "movement_db": 6.929525278147831
+        },
+        "candidate": {
+          "shape_db": 8.758592290476647,
+          "movement_db": 6.629086718856121
+        },
+        "static": {
+          "shape_db": 10.437876880848744,
+          "movement_db": 6.873454015944221
+        },
+        "shuffled": {
+          "shape_db": 9.106500260566184,
+          "movement_db": 6.779507012035763
+        }
+      },
+      "6183335598898873452.wav": {
+        "start_sample": 6010880,
+        "end_sample": 6406400,
+        "active_hops": 849,
+        "source": {
+          "shape_db": 10.923464128940541,
+          "movement_db": 7.200794393094368
+        },
+        "candidate": {
+          "shape_db": 9.013878144578529,
+          "movement_db": 6.907529118178983
+        },
+        "static": {
+          "shape_db": 10.611667425522846,
+          "movement_db": 7.153895689856809
+        },
+        "shuffled": {
+          "shape_db": 9.269314816054848,
+          "movement_db": 7.117164742926493
+        }
+      },
+      "7730684013632204177.wav": {
+        "start_sample": 6432000,
+        "end_sample": 6900480,
+        "active_hops": 758,
+        "source": {
+          "shape_db": 10.32097287476431,
+          "movement_db": 7.454844452899367
+        },
+        "candidate": {
+          "shape_db": 8.776480470885474,
+          "movement_db": 7.011661350882865
+        },
+        "static": {
+          "shape_db": 10.093259898349652,
+          "movement_db": 7.367655083820811
+        },
+        "shuffled": {
+          "shape_db": 9.119481095326531,
+          "movement_db": 7.366420415108347
+        }
+      },
+      "3430862517673547101.wav": {
+        "start_sample": 6926080,
+        "end_sample": 7350400,
+        "active_hops": 910,
+        "source": {
+          "shape_db": 10.457535561894515,
+          "movement_db": 6.605321855735832
+        },
+        "candidate": {
+          "shape_db": 8.57447381849012,
+          "movement_db": 6.324263066623607
+        },
+        "static": {
+          "shape_db": 10.095109253972161,
+          "movement_db": 6.492541423515806
+        },
+        "shuffled": {
+          "shape_db": 8.853337538688665,
+          "movement_db": 6.4690049199798505
+        }
+      },
+      "7931296107475066465.wav": {
+        "start_sample": 7376000,
+        "end_sample": 7754240,
+        "active_hops": 1093,
+        "source": {
+          "shape_db": 9.391643770784503,
+          "movement_db": 6.37915917922111
+        },
+        "candidate": {
+          "shape_db": 7.489919129246156,
+          "movement_db": 6.048311656829782
+        },
+        "static": {
+          "shape_db": 8.984804900905132,
+          "movement_db": 6.276337569637035
+        },
+        "shuffled": {
+          "shape_db": 7.877893374372859,
+          "movement_db": 6.24200247814155
+        }
+      },
+      "4125151192085206272.wav": {
+        "start_sample": 7779840,
+        "end_sample": 8040960,
+        "active_hops": 536,
+        "source": {
+          "shape_db": 9.736574092944382,
+          "movement_db": 6.467318104766509
+        },
+        "candidate": {
+          "shape_db": 7.915328281815104,
+          "movement_db": 6.201410804681606
+        },
+        "static": {
+          "shape_db": 9.46101779644096,
+          "movement_db": 6.466278834533866
+        },
+        "shuffled": {
+          "shape_db": 8.374222160666942,
+          "movement_db": 6.453549068870439
+        }
+      },
+      "3761094796356958398.wav": {
+        "start_sample": 8066560,
+        "end_sample": 8262400,
+        "active_hops": 311,
+        "source": {
+          "shape_db": 10.281867790071628,
+          "movement_db": 6.530642598012116
+        },
+        "candidate": {
+          "shape_db": 8.596396914180994,
+          "movement_db": 6.408729180879722
+        },
+        "static": {
+          "shape_db": 9.981301890601927,
+          "movement_db": 6.56080163388342
+        },
+        "shuffled": {
+          "shape_db": 8.735103245887498,
+          "movement_db": 6.532775790497643
+        }
+      },
+      "9016764989689517950.wav": {
+        "start_sample": 8288000,
+        "end_sample": 8581760,
+        "active_hops": 590,
+        "source": {
+          "shape_db": 11.266304238047045,
+          "movement_db": 7.229278135158229
+        },
+        "candidate": {
+          "shape_db": 9.293047248553474,
+          "movement_db": 6.828216281391718
+        },
+        "static": {
+          "shape_db": 10.995845522404172,
+          "movement_db": 7.196554662244678
+        },
+        "shuffled": {
+          "shape_db": 9.633606518254885,
+          "movement_db": 7.0842551197341
+        }
+      },
+      "7368932782625977247.wav": {
+        "start_sample": 8607360,
+        "end_sample": 9033600,
+        "active_hops": 911,
+        "source": {
+          "shape_db": 11.139438327441647,
+          "movement_db": 7.088413538848508
+        },
+        "candidate": {
+          "shape_db": 9.251776069033754,
+          "movement_db": 6.687474381934037
+        },
+        "static": {
+          "shape_db": 10.850576099941573,
+          "movement_db": 6.997080626952142
+        },
+        "shuffled": {
+          "shape_db": 9.435638403184011,
+          "movement_db": 6.890286977104899
+        }
+      },
+      "8263960249908188145.wav": {
+        "start_sample": 9059200,
+        "end_sample": 9602560,
+        "active_hops": 1330,
+        "source": {
+          "shape_db": 10.977146719737455,
+          "movement_db": 7.008404996482771
+        },
+        "candidate": {
+          "shape_db": 9.070214841405106,
+          "movement_db": 6.751094709930651
+        },
+        "static": {
+          "shape_db": 10.664511761124468,
+          "movement_db": 6.947796275051996
+        },
+        "shuffled": {
+          "shape_db": 9.314795331222044,
+          "movement_db": 6.8917418518954054
+        }
+      },
+      "7084944797691584975.wav": {
+        "start_sample": 9628160,
+        "end_sample": 9996800,
+        "active_hops": 786,
+        "source": {
+          "shape_db": 10.672265893289513,
+          "movement_db": 6.8629904907880785
+        },
+        "candidate": {
+          "shape_db": 8.832973393951614,
+          "movement_db": 6.591231677356009
+        },
+        "static": {
+          "shape_db": 10.37572548379434,
+          "movement_db": 6.8132177339891555
+        },
+        "shuffled": {
+          "shape_db": 9.169732418432051,
+          "movement_db": 6.795980413338727
+        }
+      }
+    },
+    "seoul": {
+      "s05": {
+        "start_sample": 0,
+        "end_sample": 1920000,
+        "active_hops": 2345,
+        "source": {
+          "shape_db": 7.06539351754961,
+          "movement_db": 6.537385738433025
+        },
+        "candidate": {
+          "shape_db": 6.574713939508267,
+          "movement_db": 6.142885022798772
+        },
+        "static": {
+          "shape_db": 6.966466283950898,
+          "movement_db": 6.524160535170724
+        },
+        "shuffled": {
+          "shape_db": 7.063077087105994,
+          "movement_db": 6.598543101506323
+        }
+      },
+      "s10": {
+        "start_sample": 0,
+        "end_sample": 1920000,
+        "active_hops": 2997,
+        "source": {
+          "shape_db": 7.435973333223194,
+          "movement_db": 7.0794137246216735
+        },
+        "candidate": {
+          "shape_db": 7.030465598828281,
+          "movement_db": 6.698707640184361
+        },
+        "static": {
+          "shape_db": 7.503078147272915,
+          "movement_db": 7.065130762998856
+        },
+        "shuffled": {
+          "shape_db": 7.534900044958299,
+          "movement_db": 7.147367633913247
+        }
+      },
+      "s15": {
+        "start_sample": 0,
+        "end_sample": 1920000,
+        "active_hops": 3270,
+        "source": {
+          "shape_db": 7.453506617780707,
+          "movement_db": 6.671213853463421
+        },
+        "candidate": {
+          "shape_db": 6.993462048442934,
+          "movement_db": 6.247397841581386
+        },
+        "static": {
+          "shape_db": 7.4124048406076115,
+          "movement_db": 6.602138314867668
+        },
+        "shuffled": {
+          "shape_db": 7.337893720495241,
+          "movement_db": 6.582327365177596
+        }
+      },
+      "s20": {
+        "start_sample": 0,
+        "end_sample": 1920000,
+        "active_hops": 2834,
+        "source": {
+          "shape_db": 7.400323855596432,
+          "movement_db": 6.813396366404266
+        },
+        "candidate": {
+          "shape_db": 6.981230966551579,
+          "movement_db": 6.41497427256801
+        },
+        "static": {
+          "shape_db": 7.293736838018657,
+          "movement_db": 6.761865216231192
+        },
+        "shuffled": {
+          "shape_db": 7.499139845386808,
+          "movement_db": 6.813407454897457
+        }
+      },
+      "s25": {
+        "start_sample": 0,
+        "end_sample": 1920000,
+        "active_hops": 3368,
+        "source": {
+          "shape_db": 6.824167130071873,
+          "movement_db": 6.55498158685154
+        },
+        "candidate": {
+          "shape_db": 6.459035935992749,
+          "movement_db": 6.122752638129955
+        },
+        "static": {
+          "shape_db": 6.72808933424502,
+          "movement_db": 6.486118280943751
+        },
+        "shuffled": {
+          "shape_db": 6.94486180339274,
+          "movement_db": 6.549771381647422
+        }
+      },
+      "s30": {
+        "start_sample": 0,
+        "end_sample": 1920000,
+        "active_hops": 4093,
+        "source": {
+          "shape_db": 7.226403770609306,
+          "movement_db": 6.867526261624713
+        },
+        "candidate": {
+          "shape_db": 6.982784669362717,
+          "movement_db": 6.474998021020441
+        },
+        "static": {
+          "shape_db": 7.208811229272354,
+          "movement_db": 6.777415647117395
+        },
+        "shuffled": {
+          "shape_db": 7.3472924677338565,
+          "movement_db": 6.822755402348911
+        }
+      },
+      "s35": {
+        "start_sample": 0,
+        "end_sample": 1920000,
+        "active_hops": 4228,
+        "source": {
+          "shape_db": 7.205058027936645,
+          "movement_db": 6.680829232647943
+        },
+        "candidate": {
+          "shape_db": 6.823717147661621,
+          "movement_db": 6.243227157191498
+        },
+        "static": {
+          "shape_db": 7.031880186165247,
+          "movement_db": 6.562368618417134
+        },
+        "shuffled": {
+          "shape_db": 7.202721847928292,
+          "movement_db": 6.571703785164868
+        }
+      },
+      "s40": {
+        "start_sample": 0,
+        "end_sample": 1920000,
+        "active_hops": 3359,
+        "source": {
+          "shape_db": 7.098661826069787,
+          "movement_db": 6.771381482845887
+        },
+        "candidate": {
+          "shape_db": 7.001383080462542,
+          "movement_db": 6.52061238294361
+        },
+        "static": {
+          "shape_db": 7.237153968746893,
+          "movement_db": 6.768907228378031
+        },
+        "shuffled": {
+          "shape_db": 7.418413105533474,
+          "movement_db": 6.879254055632678
+        }
+      }
+    }
+  }
+}

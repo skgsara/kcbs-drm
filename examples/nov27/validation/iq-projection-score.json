@@ -1,0 +1,84 @@
+{
+  "ledger": {
+    "file": "examples/nov27/frames.csv",
+    "sha256": "fef5176e472eb830ed9c1686476a7ec5b0bc47d578ff83e33bfe35c574209e5a"
+  },
+  "stream": {
+    "file": "examples/nov27/programme.192.gz",
+    "sha256": "e707cb157345d5638920a1ca37c27f4b8b8c6b309864166f70914af15daffbc9"
+  },
+  "ledger_slots": 1500,
+  "published_supplied_words": 1150,
+  "unverified_octets_per_word": 11,
+  "receivers": {
+    "3205": {
+      "input": {
+        "file": "work/dec01-iq/nov27-research/rf-3205/transport/direct-slots.npz",
+        "sha256": "14278c29def1ddaaf3a56a9e9b3ba6c6751873c444c4f3cc88aa11880ef3ff06"
+      },
+      "direct_bits_outside_ledger": 0,
+      "received_slots_in_ledger": 1320,
+      "direct_bits_in_ledger": 232320,
+      "published_supplied_slots_in_overlap": 990,
+      "published_erasure_slots_in_overlap": 330,
+      "maximum_comparable_bits_in_overlapping_supplied_words": 174240,
+      "direct_bits_compared": 174240,
+      "mismatched_bits": 0,
+      "iq_asset": "KCBS2_20261127T061722Z_3205kHz_IQ.wav",
+      "iq_sha256": "c3a47ab1cbe110e3cb428660273dc3204acad4dd489a1a2d0509b5c49fa7190c",
+      "iq_bytes": 1440044,
+      "sample_pairs": 360000,
+      "sample_rate_hz": 12000,
+      "native_msc_sha256": "e085e1679f1e20b5ff64a518ca803b5fc65dbd351c0bfb4485f2b67d04765fda",
+      "native_rows": 68,
+      "crc_valid_packets": 272,
+      "unique_complete_counters": 22,
+      "service_id": "A00002",
+      "supplied_audio_words": 0,
+      "receiver_command": "python scripts/receive_drm_iq.py work/dec01-iq/nov27-research/KCBS2_20261127T061722Z_3205kHz_IQ.wav work/dec01-iq/nov27-research/rf-3205 --dream work/dream-clear-control/dream"
+    },
+    "6140": {
+      "input": {
+        "file": "work/dec01-iq/nov27-research/rf-6140/transport/direct-slots.npz",
+        "sha256": "8b4cd5ad3caa7ca69fe1240158d1d437df0ab35d3fa78e7a1312deaede12346c"
+      },
+      "direct_bits_outside_ledger": 0,
+      "received_slots_in_ledger": 1340,
+      "direct_bits_in_ledger": 235840,
+      "published_supplied_slots_in_overlap": 1005,
+      "published_erasure_slots_in_overlap": 335,
+      "maximum_comparable_bits_in_overlapping_supplied_words": 176880,
+      "direct_bits_compared": 176880,
+      "mismatched_bits": 0,
+      "iq_asset": "KCBS2_20261127T061722Z_6140kHz_IQ.wav",
+      "iq_sha256": "9f708e4e206605ad934d9dcddeb183b7f0a011f631b7a998674aa74c5662c6ab",
+      "iq_bytes": 1440044,
+      "sample_pairs": 360000,
+      "sample_rate_hz": 12000,
+      "native_msc_sha256": "90ba438415b5f1babaa57f04525cfca472a6528cd5dc14d94edbfb79f99f7f79",
+      "native_rows": 69,
+      "crc_valid_packets": 276,
+      "unique_complete_counters": 22,
+      "service_id": "A00002",
+      "supplied_audio_words": 0,
+      "receiver_command": "python scripts/receive_drm_iq.py work/dec01-iq/nov27-research/KCBS2_20261127T061722Z_6140kHz_IQ.wav work/dec01-iq/nov27-research/rf-6140 --dream work/dream-clear-control/dream"
+    }
+  },
+  "cross_receiver_shared_bits": 232320,
+  "cross_receiver_differing_bits": 0,
+  "union_conflicting_octets_quarantined": 0,
+  "union_in_ledger": {
+    "received_slots_in_ledger": 1340,
+    "direct_bits_in_ledger": 235840,
+    "published_supplied_slots_in_overlap": 1005,
+    "published_erasure_slots_in_overlap": 335,
+    "maximum_comparable_bits_in_overlapping_supplied_words": 176880,
+    "direct_bits_compared": 176880,
+    "mismatched_bits": 0
+  },
+  "scope": "Direct octets in the supplied recording projections only. The published G.192 stream is a reconstruction. Its other octets have no independent clear labels in this score.",
+  "capture": "2026-11-27T06:17:22Z",
+  "release_index": "https://github.com/skgsara/kcbs-drm/releases/download/samples-2026-11-28/samples.json",
+  "dream_sha256": "3f24768b2a3075ad8cd4be6ada18dadaf695f69ffbb90b6fd38a175459471a82",
+  "scorer_command": "python examples/nov27/validation/score_iq_projection.py examples/nov27/frames.csv examples/nov27/programme.192.gz work/dec01-iq/nov27-research/rf-3205/transport/direct-slots.npz work/dec01-iq/nov27-research/rf-6140/transport/direct-slots.npz"
+}

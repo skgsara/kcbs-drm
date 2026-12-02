@@ -1,0 +1,89 @@
+{
+  "protocol_sha256": "28d61cd9289ff84403092b29cf6fcc25aa86f311726966461acdca98855f787c",
+  "input19": {
+    "clock05_file_s": 2559,
+    "source": {
+      "metadata": "https://archive.org/metadata/kcbs2.2026-11-19",
+      "media": "https://archive.org/download/kcbs2.2026-11-19/kcbs2.2026-11-19.04_17_21.m4a",
+      "clock_in_filename": "04_17_21",
+      "full_size": 541700594,
+      "archive_listed_full_sha1": "4d8dc603db2708d0837af24624702aeff22770c6",
+      "range_sha256": [
+        "e5e99132b3ea10683a201453460560ca0db42874878afce3c56fcb96f78a1f35",
+        "48495af3dce3a4debb7ecf7db999b2f9d53a4240331b30aef9e34599cd3f126f",
+        "9c7a44539829b9e885a2a18d01c3946f5460cd18319bfacd5637793ebe190b9a"
+      ]
+    },
+    "verified": {
+      "origin_seconds": 2547,
+      "decoded_seconds": 414,
+      "mono_s16le_sha256": "482671006928f4ff437cebf152e35d563c2f6b585b183124922fbbbdfe976f8f",
+      "aac_packets_checked": 9797,
+      "aac_byte_extent": [
+        26463355,
+        29771234
+      ]
+    },
+    "native32_sha256": "e3c7a1324776964a1b19f9a820305fcce88ff5eb6eb611cab8adda7a275e70b6"
+  },
+  "control_waveforms": [
+    {
+      "source_pcm_sha256": "e3c7a1324776964a1b19f9a820305fcce88ff5eb6eb611cab8adda7a275e70b6",
+      "stock_sha256": "bf359d4bbad4622d859fb1b72be589550eb6fd38791f409b422555dfb27542ee",
+      "projection_sha256": "57adf584399417dae811f3df66b3c0f9b39c600c0a6624f10add78efe04130c7",
+      "nwords": 15000,
+      "renderer_music_sha256": "ecb576c50eaac2d9d7b6e4f7af5b4c9c4ba83d9db71378b38b795151e72f1350",
+      "file": "second-domain-source/rendered/estimate-001.wav"
+    },
+    {
+      "source_pcm_sha256": "16cc3cf8e2e4e469b82e3868b224342b39707692949aa274f131c1e6b2004546",
+      "stock_sha256": "76ffb17f48484731679ea5560be9735f2b7ae1d34e42a982006703d66fbd9de5",
+      "projection_sha256": "49c81d1783cc045dd11af49a0a0165ff90878f8fee30aca476f43da8493db136",
+      "nwords": 15000,
+      "renderer_music_sha256": "c8cd14be1d230b485ab932179f1b345a1ec253ed4204c527dd1bb025f379cdd2",
+      "file": "second-positive/rendered/estimate-001.wav"
+    }
+  ],
+  "control": {
+    "eligible_anchors": 12501,
+    "selected_anchor_seconds": 90.68,
+    "global_anchor_seconds": 48.04,
+    "global_anchor_r": 0.6677611148444746,
+    "common_clock_strips": [
+      {
+        "nov19_seconds": 100,
+        "source_seconds": 90.68,
+        "r": 0.6365829324445019,
+        "own_q99": 0.25219278728033956,
+        "valid_words": 500,
+        "above_own_q99": true
+      },
+      {
+        "nov19_seconds": 90,
+        "source_seconds": 80.68,
+        "r": 0.4559886043331535,
+        "own_q99": 0.2774230894208744,
+        "valid_words": 500,
+        "above_own_q99": true
+      },
+      {
+        "nov19_seconds": 60,
+        "source_seconds": 50.68,
+        "r": 0.4136997021052782,
+        "own_q99": 0.40111440559079475,
+        "valid_words": 500,
+        "above_own_q99": true
+      }
+    ],
+    "maximum_joint_seconds": 110.42,
+    "maximum_joint_r": 0.5520011404614829,
+    "joint_at_anchor": 0.4136997021052782,
+    "joint_q99": 0.10404278525655111,
+    "joint_above_q99": true,
+    "global_anchor_error_from_positive_seconds": 42.642625,
+    "known_anchor_within_1_second": false
+  },
+  "control_pass": false,
+  "radio_searched": false,
+  "cross_date_pass": false
+}

@@ -1,0 +1,561 @@
+{
+  "protocol": "8cdeab6a5f755f97c9305249e8591f7d5aa2e0d09b4eb68e20b4420509018599",
+  "evaluation": "90384a69252718422c54ea66f9b4e368005febd57254ba21f4a7620e9faa1c2e",
+  "forecasts": "b3a71ca1d631c7ad181f16de6bd770224b9caa2d52c925c9a84b335131192869",
+  "evaluator": "9e8a0f4be0413ef86e95d15fae5726a67afe4b10037f64ff77e1ef334f6229be",
+  "a1_median_speech_loss": 0.048667422298133006,
+  "a1_median_music_loss_db": 0.0,
+  "sources": {
+    "librosa-brahms": {
+      "routes": {
+        "selected": {
+          "words": 2292,
+          "correct": 2292,
+          "correct_fraction": 1.0
+        },
+        "prior": {
+          "words": 2292,
+          "correct": 2189,
+          "correct_fraction": 0.9550610820244329
+        },
+        "vote": {
+          "words": 2292,
+          "correct": 2182,
+          "correct_fraction": 0.9520069808027923
+        }
+      },
+      "active_words": 2162,
+      "lsd_db": {
+        "speech": 26.339691162109375,
+        "music": 10.877320289611816,
+        "selected": 10.877320289611816,
+        "prior": 10.946797370910645,
+        "vote": 10.877320289611816
+      },
+      "signed": {
+        "speech": "2bf61399bb520e7fbace2b6c2d5f1d4ca84014dc048e77afe32b1632a5cdfab1",
+        "music": "0cd49a7ed847745aea4e6e6864eb9a9c4db0a566d1c887e3b6a32dd210e22323",
+        "selected": "0cd49a7ed847745aea4e6e6864eb9a9c4db0a566d1c887e3b6a32dd210e22323",
+        "prior": "a1315686e66a9469015516765b3e4953163ed35af4426c4339561512b550ad15",
+        "vote": "aa25853b8e8ead706de9c9bc0dd1827722884e21e50621a6f07beab3213a76df"
+      },
+      "loss_vs_specialist": {
+        "selected": 0.0,
+        "prior": 0.06947708129882812,
+        "vote": 0.0
+      }
+    },
+    "librosa-fishin": {
+      "routes": {
+        "selected": {
+          "words": 4500,
+          "correct": 4500,
+          "correct_fraction": 1.0
+        },
+        "prior": {
+          "words": 4500,
+          "correct": 4410,
+          "correct_fraction": 0.98
+        },
+        "vote": {
+          "words": 4500,
+          "correct": 4476,
+          "correct_fraction": 0.9946666666666667
+        }
+      },
+      "active_words": 4490,
+      "lsd_db": {
+        "speech": 28.808650970458984,
+        "music": 11.407739639282227,
+        "selected": 11.407739639282227,
+        "prior": 11.622762680053711,
+        "vote": 11.36511516571045
+      },
+      "signed": {
+        "speech": "6338d57e7ba6235efddb28c30dcee10e91d1a69013abacab9158bf272a57a648",
+        "music": "835f6f9a688d9f53ea7b46971d3784383ec987d1c9d3607ba3a143899618f69f",
+        "selected": "835f6f9a688d9f53ea7b46971d3784383ec987d1c9d3607ba3a143899618f69f",
+        "prior": "8600f4aad3725c192e6527dfcc1d8fc5654d98f8986870caebb749f357adabd1",
+        "vote": "ab9f592fcfca02941c59b8722c320890885d099bb035c876962f3de17212b977"
+      },
+      "loss_vs_specialist": {
+        "selected": 0.0,
+        "prior": 0.21502304077148438,
+        "vote": -0.042624473571777344
+      }
+    },
+    "librosa-vibeace": {
+      "routes": {
+        "selected": {
+          "words": 3073,
+          "correct": 3014,
+          "correct_fraction": 0.9808005206638464
+        },
+        "prior": {
+          "words": 3073,
+          "correct": 2967,
+          "correct_fraction": 0.9655060201757241
+        },
+        "vote": {
+          "words": 3073,
+          "correct": 2962,
+          "correct_fraction": 0.9638789456557111
+        }
+      },
+      "active_words": 3016,
+      "lsd_db": {
+        "speech": 18.66686248779297,
+        "music": 14.72543716430664,
+        "selected": 14.690947532653809,
+        "prior": 14.645551681518555,
+        "vote": 14.538997650146484
+      },
+      "signed": {
+        "speech": "dbc1fd7cfa360ea18a46ac05625d98274de09f741101f1b978ff31ccdb753ccb",
+        "music": "d78ce397ea9f512515b0c2ac594cc0d37ed442ce6fb884f26019c709dc301667",
+        "selected": "7fc4f6ed955571f5e8f8f7bd27839167ffbb0b4a1e0a03722eef984ad19330d2",
+        "prior": "bddfa310b65cb993c5a9e5a957ac15f500cd58605ce06ef9e76977b49ebbb17c",
+        "vote": "9cb2bc924f02b883177880a2db21e9a4d3f3c0dc4d556ce07baf831192f1a55b"
+      },
+      "loss_vs_specialist": {
+        "selected": -0.03448963165283203,
+        "prior": -0.07988548278808594,
+        "vote": -0.18643951416015625
+      }
+    },
+    "librivox-ko-hyun-01": {
+      "routes": {
+        "selected": {
+          "words": 7500,
+          "correct": 5538,
+          "correct_fraction": 0.7384
+        },
+        "prior": {
+          "words": 7500,
+          "correct": 7468,
+          "correct_fraction": 0.9957333333333334
+        },
+        "vote": {
+          "words": 7500,
+          "correct": 7153,
+          "correct_fraction": 0.9537333333333333
+        }
+      },
+      "estoi": {
+        "speech": 0.3227363886375175,
+        "music": 0.03211324606213644,
+        "selected": 0.261633309830769,
+        "prior": 0.3227363886375175,
+        "vote": 0.325810077769284
+      },
+      "seed": 20261206,
+      "signed": {
+        "speech": "b2e3aff7c2b3a7f9a5528efa2076f2a831d361209a754113c3b70e67fa5b9286",
+        "music": "c9d2b47041ab78bdca2fc75f92a56ff99ea01c407199ada21ed6bb489092c807",
+        "selected": "27b2cb3ad1a02a01c8d1512b75229f34fb531572a8c345a2580efd26a69b9242",
+        "prior": "57a707cc61508af21e93522436e0351067803f7cd73699655ecd07493d8c9ff7",
+        "vote": "822170fef9738787e91b14ce5379d33538105f674cdd4050ba453cb3c0f5bdba"
+      },
+      "loss_vs_specialist": {
+        "selected": 0.061103078806748534,
+        "prior": 0.0,
+        "vote": -0.003073689131766477
+      }
+    },
+    "librivox-en-spc160-duringmusic": {
+      "routes": {
+        "selected": {
+          "words": 2284,
+          "correct": 2069,
+          "correct_fraction": 0.9058669001751314
+        },
+        "prior": {
+          "words": 2284,
+          "correct": 2284,
+          "correct_fraction": 1.0
+        },
+        "vote": {
+          "words": 2284,
+          "correct": 2284,
+          "correct_fraction": 1.0
+        }
+      },
+      "estoi": {
+        "speech": 0.3720189420289168,
+        "music": 0.018981214890068408,
+        "selected": 0.3720189420289168,
+        "prior": 0.3720189420289168,
+        "vote": 0.3720189420289168
+      },
+      "seed": 20261207,
+      "signed": {
+        "speech": "29b5f6fb18eb5d8b6b89e232083474bbf9257a32e5c4d18a53a5e152a84021e1",
+        "music": "fa38df3422b3522a63b89fc52bb3b5289dc22c5a64cdd4ecaf129cc9ebfde082",
+        "selected": "07d88e96ef5f52f60f0f66a7dac187ba0452c344da0798ee898f75b84167618f",
+        "prior": "29b5f6fb18eb5d8b6b89e232083474bbf9257a32e5c4d18a53a5e152a84021e1",
+        "vote": "29b5f6fb18eb5d8b6b89e232083474bbf9257a32e5c4d18a53a5e152a84021e1"
+      },
+      "loss_vs_specialist": {
+        "selected": 0.0,
+        "prior": 0.0,
+        "vote": 0.0
+      }
+    },
+    "librivox-en-spc160-withaflower": {
+      "routes": {
+        "selected": {
+          "words": 2412,
+          "correct": 2264,
+          "correct_fraction": 0.9386401326699834
+        },
+        "prior": {
+          "words": 2412,
+          "correct": 2412,
+          "correct_fraction": 1.0
+        },
+        "vote": {
+          "words": 2412,
+          "correct": 2380,
+          "correct_fraction": 0.9867330016583747
+        }
+      },
+      "estoi": {
+        "speech": 0.36879848405058796,
+        "music": 0.016359558081019143,
+        "selected": 0.3325667182610705,
+        "prior": 0.36879848405058796,
+        "vote": 0.3687986387389029
+      },
+      "seed": 20261208,
+      "signed": {
+        "speech": "2543b3f91b4c1cf0f93ade6e69df047ac0ff630e8cced164f953b887fb6ca6fc",
+        "music": "f02ffe399a944b460ce053ca84bcc360ad4680a2dababdf9fb1d727b0cf4c9e2",
+        "selected": "0809deeba067d0908a51589e768a60c5ad4fe801bf2498e9682292cd5ed8b8a6",
+        "prior": "2543b3f91b4c1cf0f93ade6e69df047ac0ff630e8cced164f953b887fb6ca6fc",
+        "vote": "03d71b4d1cc5632b477f68c68174089c618cdce8a17d89147c0847d1791efdb4"
+      },
+      "loss_vs_specialist": {
+        "selected": 0.03623176578951748,
+        "prior": 0.0,
+        "vote": -1.5468831493503643e-07
+      }
+    },
+    "librivox-en-spc160-anticipation": {
+      "routes": {
+        "selected": {
+          "words": 2422,
+          "correct": 1844,
+          "correct_fraction": 0.7613542526837325
+        },
+        "prior": {
+          "words": 2422,
+          "correct": 2388,
+          "correct_fraction": 0.985962014863749
+        },
+        "vote": {
+          "words": 2422,
+          "correct": 2422,
+          "correct_fraction": 1.0
+        }
+      },
+      "estoi": {
+        "speech": 0.3846971346464399,
+        "music": 0.029509016323505464,
+        "selected": 0.3205050461734185,
+        "prior": 0.38555699332575943,
+        "vote": 0.3846971346464399
+      },
+      "seed": 20261209,
+      "signed": {
+        "speech": "6958bdd9f0fc83c4b5cd1b9fc68519e8253703f6d9eb7387ebc286bd05d638e2",
+        "music": "d8ac1c024faaf5558f9e1c35038027ce1bd08af8d78dc474fdaddadb8139c468",
+        "selected": "51194adb4d971c4e51eae8c4a7a47220df50f1cf8af151dfe49eb8797ac65c83",
+        "prior": "f846d4ef1907bd96f0feb84aa9bf58ec1dc592abf15b916b92a7ba845075830d",
+        "vote": "6958bdd9f0fc83c4b5cd1b9fc68519e8253703f6d9eb7387ebc286bd05d638e2"
+      },
+      "loss_vs_specialist": {
+        "selected": 0.06419208847302138,
+        "prior": -0.0008598586793195362,
+        "vote": 0.0
+      }
+    },
+    "nov27-3205": {
+      "routes": {
+        "selected": {
+          "words": 600,
+          "correct": 600,
+          "correct_fraction": 1.0
+        },
+        "prior": {
+          "words": 600,
+          "correct": 600,
+          "correct_fraction": 1.0
+        },
+        "vote": {
+          "words": 600,
+          "correct": 600,
+          "correct_fraction": 1.0
+        }
+      },
+      "active_words": 600,
+      "lsd_db": {
+        "speech": 22.176496505737305,
+        "music": 8.92786979675293,
+        "selected": 8.92786979675293,
+        "prior": 8.92786979675293,
+        "vote": 8.92786979675293
+      },
+      "signed": {
+        "speech": "9cd6dfff69644c47ad22b9b550ad0f3821eb6b1714559f9d5a0ba340829100af",
+        "music": "d8b24ebbdb2723b732395ff514cafb0dc6553ad227b2ff3e1786baafa43eda2d",
+        "selected": "d8b24ebbdb2723b732395ff514cafb0dc6553ad227b2ff3e1786baafa43eda2d",
+        "prior": "d8b24ebbdb2723b732395ff514cafb0dc6553ad227b2ff3e1786baafa43eda2d",
+        "vote": "d8b24ebbdb2723b732395ff514cafb0dc6553ad227b2ff3e1786baafa43eda2d"
+      },
+      "loss_vs_specialist": {
+        "selected": 0.0,
+        "prior": 0.0,
+        "vote": 0.0
+      }
+    },
+    "nov27-6140": {
+      "routes": {
+        "selected": {
+          "words": 600,
+          "correct": 600,
+          "correct_fraction": 1.0
+        },
+        "prior": {
+          "words": 600,
+          "correct": 600,
+          "correct_fraction": 1.0
+        },
+        "vote": {
+          "words": 600,
+          "correct": 600,
+          "correct_fraction": 1.0
+        }
+      },
+      "active_words": 600,
+      "lsd_db": {
+        "speech": 22.176496505737305,
+        "music": 8.92786979675293,
+        "selected": 8.92786979675293,
+        "prior": 8.92786979675293,
+        "vote": 8.92786979675293
+      },
+      "signed": {
+        "speech": "9cd6dfff69644c47ad22b9b550ad0f3821eb6b1714559f9d5a0ba340829100af",
+        "music": "d8b24ebbdb2723b732395ff514cafb0dc6553ad227b2ff3e1786baafa43eda2d",
+        "selected": "d8b24ebbdb2723b732395ff514cafb0dc6553ad227b2ff3e1786baafa43eda2d",
+        "prior": "d8b24ebbdb2723b732395ff514cafb0dc6553ad227b2ff3e1786baafa43eda2d",
+        "vote": "d8b24ebbdb2723b732395ff514cafb0dc6553ad227b2ff3e1786baafa43eda2d"
+      },
+      "loss_vs_specialist": {
+        "selected": 0.0,
+        "prior": 0.0,
+        "vote": 0.0
+      }
+    }
+  },
+  "nov28": [
+    {
+      "seconds": [
+        57,
+        76
+      ],
+      "routes": {
+        "selected": {
+          "words": 950,
+          "correct": 325,
+          "correct_fraction": 0.34210526315789475
+        },
+        "prior": {
+          "words": 950,
+          "correct": 950,
+          "correct_fraction": 1.0
+        },
+        "vote": {
+          "words": 950,
+          "correct": 950,
+          "correct_fraction": 1.0
+        }
+      },
+      "estoi": {
+        "speech": 0.30332253574590107,
+        "music": 0.13180548197184283,
+        "selected": 0.17644502993793537,
+        "prior": 0.30332253574590107,
+        "vote": 0.30332253574590107
+      },
+      "seed": 20261202,
+      "signed": {
+        "speech": "10eca903b8568e95c1c51a6b85911badc434f2a9cd24f2893fb795193b4322ef",
+        "music": "cbcce1d4175b78e7ae1c411b3d82a14efdb6a1157e15de85b696405db80c9553",
+        "selected": "b5a15ad857053587c3b022d8783b5d7f89ce153850dd431198945037dce5733e",
+        "prior": "10eca903b8568e95c1c51a6b85911badc434f2a9cd24f2893fb795193b4322ef",
+        "vote": "10eca903b8568e95c1c51a6b85911badc434f2a9cd24f2893fb795193b4322ef"
+      },
+      "loss_vs_specialist": {
+        "selected": 0.1268775058079657,
+        "prior": 0.0,
+        "vote": 0.0
+      },
+      "rotated_reference_estoi": {
+        "speech": -0.009611831436022561,
+        "music": -0.009863641097821998,
+        "selected": -0.021052812338070537,
+        "prior": -0.009611831436022561,
+        "vote": -0.009611831436022561
+      }
+    },
+    {
+      "seconds": [
+        95,
+        114
+      ],
+      "routes": {
+        "selected": {
+          "words": 950,
+          "correct": 264,
+          "correct_fraction": 0.27789473684210525
+        },
+        "prior": {
+          "words": 950,
+          "correct": 819,
+          "correct_fraction": 0.8621052631578947
+        },
+        "vote": {
+          "words": 950,
+          "correct": 892,
+          "correct_fraction": 0.9389473684210526
+        }
+      },
+      "estoi": {
+        "speech": 0.2577688493354258,
+        "music": 0.15989810077975633,
+        "selected": 0.18667954907053816,
+        "prior": 0.24185120767786672,
+        "vote": 0.26883096482203367
+      },
+      "seed": 20261202,
+      "signed": {
+        "speech": "c1a30d95530fd1d1f46d7238f8491dfe9bfa0430072c5b9d6a5e9bed9135364a",
+        "music": "9ffee1b59de6c76cf56a17f43162be8358c3a47fb299399ccf35e07abbf787ba",
+        "selected": "b8dafee990028c3924f560d5a676658cda5fdda2879810f5fc0606a2ba60d7da",
+        "prior": "bb25d908620e14775feb575509e25e169cc5831695aa5b181d5cbebd183e16ac",
+        "vote": "237805da7059b0d5d005370235abf1c12f0ff4fb049af7551bbc9df73dceac8a"
+      },
+      "loss_vs_specialist": {
+        "selected": 0.07108930026488766,
+        "prior": 0.0159176416575591,
+        "vote": -0.011062115486607849
+      },
+      "rotated_reference_estoi": {
+        "speech": -0.01567015059292849,
+        "music": -0.002259872646814914,
+        "selected": -0.01120571470668356,
+        "prior": -0.018579308490102656,
+        "vote": -0.02173919606679618
+      }
+    }
+  ],
+  "am_sha256": "c9215072c875deea703b21b0ea4a9072ccbb3ec09ab720e87a7fda404207049a",
+  "nov27_reference": {
+    "historical_stream_sha256": "2ae4c7d6f186558db6f96cfc9c4c613e4d9702175f3980c855784fb3b4b32738",
+    "compressed_sha256": "e707cb157345d5638920a1ca37c27f4b8b8c6b309864166f70914af15daffbc9",
+    "ledger_sha256": "fef5176e472eb830ed9c1686476a7ec5b0bc47d578ff83e33bfe35c574209e5a",
+    "published_16khz_pcm_sha256": "fd777a6aab598bbeedcb226078a551e46a2b065ecdb4f290a5a79455a9e96194",
+    "decoded_32khz_pcm_sha256": "61c07851e9a76149120aac40157f3bb5840321eae0af49c076c33021cdfb6ff8",
+    "evidence": {
+      "inferred": 795,
+      "erasure": 350,
+      "text-supported": 355
+    },
+    "fixed_reference_seconds": [
+      5.2,
+      17.2
+    ],
+    "fixed_reference_samples": [
+      166400,
+      550400
+    ],
+    "fixed_reference_coordinates_inclusive": [
+      2631293400,
+      2631293999
+    ],
+    "fixed_reference_evidence": {
+      "text-supported": 150,
+      "inferred": 450
+    }
+  },
+  "nov19_solo": {
+    "seconds": [
+      0,
+      110
+    ],
+    "timeline": 5500,
+    "received": 5054,
+    "coverage": 0.9189090909090909,
+    "routes": {
+      "selected": {
+        "words": 5054,
+        "correct": 5054,
+        "correct_fraction": 1.0
+      },
+      "prior": {
+        "words": 5054,
+        "correct": 4950,
+        "correct_fraction": 0.9794222398100515
+      },
+      "vote": {
+        "words": 5054,
+        "correct": 5036,
+        "correct_fraction": 0.996438464582509
+      }
+    }
+  },
+  "nov28_stable": {
+    "38-51": {
+      "selected": {
+        "words": 650,
+        "correct": 342,
+        "correct_fraction": 0.5261538461538462
+      },
+      "prior": {
+        "words": 650,
+        "correct": 650,
+        "correct_fraction": 1.0
+      },
+      "vote": {
+        "words": 650,
+        "correct": 650,
+        "correct_fraction": 1.0
+      }
+    },
+    "57-114": {
+      "selected": {
+        "words": 2850,
+        "correct": 892,
+        "correct_fraction": 0.31298245614035086
+      },
+      "prior": {
+        "words": 2850,
+        "correct": 2719,
+        "correct_fraction": 0.9540350877192982
+      },
+      "vote": {
+        "words": 2850,
+        "correct": 2792,
+        "correct_fraction": 0.9796491228070175
+      }
+    }
+  },
+  "gates": {
+    "a1_speech": false,
+    "a1_music": true,
+    "nov27_music": true,
+    "nov28_speech": false
+  },
+  "passes": false
+}

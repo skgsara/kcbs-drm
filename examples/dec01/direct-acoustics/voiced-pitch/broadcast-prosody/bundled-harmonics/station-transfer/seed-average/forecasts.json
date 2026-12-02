@@ -1,0 +1,741 @@
+{
+  "protocol": "cee85397b900e9ec6db5b346e748bcb0fbf1cd6a9eb0108a5065477a10a35b44",
+  "engine": "b8e15ccb5dc8eafe12bce23883fbfffe9c33e7284f04ccdf48786d8e92a0c12a",
+  "driver": "ce6f73963f73c1a7e7c5d5ebc4819205edd254077a32cbf3d9a0b012fc872417",
+  "ordinary_station": "3ea73cb466c65991fbd0f3175c5ffaf912e73f03b500f00fb5a9b926ce3f5059",
+  "sources": {
+    "kss": {
+      "coherent_energy": {
+        "pitched": {
+          "words": 2377,
+          "mean_pairwise_correlation": 0.9951191682235273,
+          "mean_power_fraction": 0.9963391143025192
+        },
+        "other": {
+          "words": 4522,
+          "mean_pairwise_correlation": 0.532371899057778,
+          "mean_power_fraction": 0.6492735525820198
+        }
+      },
+      "prelevel_seed_rms": {
+        "seed0": 649.6300778274867,
+        "seed1": 650.1240172126364,
+        "seed2": 650.3411355342654,
+        "seed3": 649.6598823787753
+      },
+      "common_rms": 649.6300778274867,
+      "original_silent_words": 661,
+      "nonzero_station_words_before_mask": {
+        "seed0": 0,
+        "seed1": 53,
+        "seed2": 58,
+        "seed3": 53
+      },
+      "arms": {
+        "seed0": {
+          "pcm": "43f1c74dd7834d5ee53577a9cfb3035d6e9230f7b9dbae5cfbe9974dc44ed51a",
+          "peak": 15571,
+          "filled_silent_words": 0,
+          "rms_dbfs": -34.05567620913479
+        },
+        "seed1": {
+          "pcm": "4fb926f0a7c9016f506e59a987032ff6af25d524d56ccc39dc3c14f478cb6288",
+          "peak": 15568,
+          "filled_silent_words": 0,
+          "rms_dbfs": -34.05555136897656
+        },
+        "seed2": {
+          "pcm": "9ff8784ca3b0a4f5d898312703ec377b4c771c048fa5bd4f80fea99749d5118b",
+          "peak": 15561,
+          "filled_silent_words": 0,
+          "rms_dbfs": -34.05558353996704
+        },
+        "seed3": {
+          "pcm": "6c99329c0be5527e92c276cdef82ef05b44e1b5267dcfe27700f7202ac2dbb69",
+          "peak": 15557,
+          "filled_silent_words": 0,
+          "rms_dbfs": -34.05528051289047
+        },
+        "mean": {
+          "pcm": "063d49949f8bea409edaddf8d710baf0f972232f6fd113d3e63f700c5ede0c14",
+          "peak": 16030,
+          "filled_silent_words": 0,
+          "rms_dbfs": -34.05567795256162
+        },
+        "shuffled": {
+          "pcm": "1f42bde712c9bf05131d98de98229b7f9d3cd30a1305f73dcb27f5fa972f3a70",
+          "peak": 15177,
+          "filled_silent_words": 0,
+          "rms_dbfs": -34.055672985106
+        }
+      },
+      "native": "b74df0ff4b55cf511dcc2451a8da62177e64788701bc6e6b5edc59072a7c6d68",
+      "first_native_word": 90000000,
+      "pitch_schedule_sha256": "77235e8495f57fc87a00b2dd4755a29eaca90695d7f9ddd6947217be63b39c71",
+      "eligible_mask_sha256": "50bdff8eeac7c5b277d930a18ff590d88ecdada06383029c466ca8d3c7c0023a",
+      "harmonic_words": 2377,
+      "released": [
+        "97bb6ecbd13013c2d21ac51ddb777db354efb7d4597b6716f82dbe7a0f67137f",
+        "24b0e719bc874df8d6c232e14c22f14cafe20a166ea0bd9e2e5db3131ede8fd6",
+        "0f5a46fc4f8c9737db943e8d77d5f298778e2a5de9106575598e867a3bd96369",
+        "5cf6ecd62c42202aaea9fa1bd815a773d3dc746367392599c44f08531bb136a3"
+      ],
+      "station_branches": [
+        {
+          "harmonic_gain": 0.34314126622711166,
+          "station_gain": 1.0,
+          "station_peak": 15571,
+          "station_pcm": "43f1c74dd7834d5ee53577a9cfb3035d6e9230f7b9dbae5cfbe9974dc44ed51a"
+        },
+        {
+          "harmonic_gain": 0.34320339027181385,
+          "station_gain": 1.0,
+          "station_peak": 15580,
+          "station_pcm": "181dd5478892b0da1486c696ca4f76caaaadc81e116f35e829e85b89fea46ecd"
+        },
+        {
+          "harmonic_gain": 0.34314462678888785,
+          "station_gain": 1.0,
+          "station_peak": 15578,
+          "station_pcm": "83eb2b7c27558aabf07e1366dbfa559db699cda8c9ba676d49cc9019802cb28c"
+        },
+        {
+          "harmonic_gain": 0.34317834226200256,
+          "station_gain": 1.0,
+          "station_peak": 15558,
+          "station_pcm": "f3fb010ac212b006f00c59d65626964909590988ba8adc02991bc1b827dd35a5"
+        }
+      ],
+      "ordinary_seed_zero_exact": true
+    },
+    "fleurs": {
+      "coherent_energy": {
+        "pitched": {
+          "words": 3336,
+          "mean_pairwise_correlation": 0.9968056134789407,
+          "mean_power_fraction": 0.9976041822358651
+        },
+        "other": {
+          "words": 11660,
+          "mean_pairwise_correlation": 0.7585229284428765,
+          "mean_power_fraction": 0.8188912473438332
+        }
+      },
+      "prelevel_seed_rms": {
+        "seed0": 615.3500205481052,
+        "seed1": 615.6511484052205,
+        "seed2": 615.9679314843734,
+        "seed3": 615.7583821675759
+      },
+      "common_rms": 615.3500205481052,
+      "original_silent_words": 664,
+      "nonzero_station_words_before_mask": {
+        "seed0": 0,
+        "seed1": 52,
+        "seed2": 46,
+        "seed3": 48
+      },
+      "arms": {
+        "seed0": {
+          "pcm": "f0c8e49140670608369c88f9828fcd2d3fd468fba1679bba054785072f25d89e",
+          "peak": 17756,
+          "filled_silent_words": 0,
+          "rms_dbfs": -34.52655431048223
+        },
+        "seed1": {
+          "pcm": "98454d15b2df3c1109ba74b52bb30e7e69b34fb1473e6817e081592094702833",
+          "peak": 17731,
+          "filled_silent_words": 0,
+          "rms_dbfs": -34.526118708283306
+        },
+        "seed2": {
+          "pcm": "64ebdd0863612e035e0e95815bb80444f190169fb985548d15d1bf238311c807",
+          "peak": 17727,
+          "filled_silent_words": 0,
+          "rms_dbfs": -34.526420384173015
+        },
+        "seed3": {
+          "pcm": "7caab09f862457fb4837a24cae7a343d9f3c197ee45894db2defd0ca882484c6",
+          "peak": 17738,
+          "filled_silent_words": 0,
+          "rms_dbfs": -34.52629182884491
+        },
+        "mean": {
+          "pcm": "d7821ae1b48743519e73b8b586b4ddbbcc1b81870aac0b3e195871e71a07b0f6",
+          "peak": 18173,
+          "filled_silent_words": 0,
+          "rms_dbfs": -34.52655462140763
+        },
+        "shuffled": {
+          "pcm": "7ea4609f89eb6c8eea53dfb0341d70b5a2e04e0fb29009d0f07750084337b230",
+          "peak": 17356,
+          "filled_silent_words": 0,
+          "rms_dbfs": -34.526552529266105
+        }
+      },
+      "native": "5468426696ddec7afb5b202d9560b8086cc8eb85645a569a2e9210abdbcf6328",
+      "first_native_word": 90000000,
+      "pitch_schedule_sha256": "a693278d99923b4b8dc6c19e08f0fdac86fbc8b824eadcb928bf9f918891587a",
+      "eligible_mask_sha256": "b061f207564caa84df665388a73db09666cc43bc27faa1ff8b80ff2b3c9b69dd",
+      "harmonic_words": 3336,
+      "released": [
+        "ac57c72b002501dd54e882cd81c60e3437dc53b5c86c48ee443893ccdb680244",
+        "465ed6cdccdbca9051e4ca29b8e476b5df926c8302cd915ce7157f0295c12acb",
+        "1a7d63ee65fcb176d09e8ef409200f992b5d0ad1751cc4e01ec374babff2a202",
+        "41d024172e22147fcf633352ceb957b8229fa97c4b107349816fa94a527af272"
+      ],
+      "station_branches": [
+        {
+          "harmonic_gain": 0.23189432636132631,
+          "station_gain": 1.0,
+          "station_peak": 17756,
+          "station_pcm": "f0c8e49140670608369c88f9828fcd2d3fd468fba1679bba054785072f25d89e"
+        },
+        {
+          "harmonic_gain": 0.23193052053449034,
+          "station_gain": 1.0,
+          "station_peak": 17740,
+          "station_pcm": "12ee0fbc64cb80148b1238519f15cdac1e2edf3d363a358726dec502b6733574"
+        },
+        {
+          "harmonic_gain": 0.2319547118311587,
+          "station_gain": 1.0,
+          "station_peak": 17745,
+          "station_pcm": "7e396579b9a3ebe53c5a4eb3940f6a42b28607a82c527794447ce33a2ddfc8b3"
+        },
+        {
+          "harmonic_gain": 0.23202510950194355,
+          "station_gain": 1.0,
+          "station_peak": 17750,
+          "station_pcm": "7f8e231c2c0acb5a95503ff7bedc788d50fbe2588ba783cfc624e892b26d00aa"
+        }
+      ],
+      "ordinary_seed_zero_exact": true
+    },
+    "nov15-6420": {
+      "coherent_energy": {
+        "pitched": {
+          "words": 215,
+          "mean_pairwise_correlation": 0.9964768956285791,
+          "mean_power_fraction": 0.9973573626632866
+        },
+        "other": {
+          "words": 985,
+          "mean_pairwise_correlation": 0.6363714751487145,
+          "mean_power_fraction": 0.727278133984868
+        }
+      },
+      "prelevel_seed_rms": {
+        "seed0": 1133.0065247592952,
+        "seed1": 1133.1553661190167,
+        "seed2": 1133.858700810487,
+        "seed3": 1135.1226766605496
+      },
+      "common_rms": 1133.0065247592952,
+      "original_silent_words": 0,
+      "nonzero_station_words_before_mask": {
+        "seed0": 0,
+        "seed1": 0,
+        "seed2": 0,
+        "seed3": 0
+      },
+      "arms": {
+        "seed0": {
+          "pcm": "af65bad7df0765d7b288d5cac8bf13033deb4a3c00d87fe041c472b5f17af799",
+          "peak": 14556,
+          "filled_silent_words": 0,
+          "rms_dbfs": -29.224350481471014
+        },
+        "seed1": {
+          "pcm": "d036a0960813c93a4a4ce099b4b1261e287086feb3036a3393a7faa91df5e786",
+          "peak": 14557,
+          "filled_silent_words": 0,
+          "rms_dbfs": -29.22395833189337
+        },
+        "seed2": {
+          "pcm": "7189590bb8284eec124ebb655937dd6fc03e3b42c12b512a9bb7ff41b14d5ed8",
+          "peak": 14522,
+          "filled_silent_words": 0,
+          "rms_dbfs": -29.224237561555327
+        },
+        "seed3": {
+          "pcm": "e5a4a50548b3674a32be031a78258afb7b14e9b47f6fd442d5175819f9b82bdc",
+          "peak": 14526,
+          "filled_silent_words": 0,
+          "rms_dbfs": -29.224303839329355
+        },
+        "mean": {
+          "pcm": "6df92317131e740f2e8ba3cbf43dd22815ccfb83d2d6a3250d42e6569b681fca",
+          "peak": 15019,
+          "filled_silent_words": 0,
+          "rms_dbfs": -29.22434802569363
+        },
+        "shuffled": {
+          "pcm": "7d9fd3cfc75fc1127893962151bd43899afcaf16c03b5d083884a758adb7b6af",
+          "peak": 14153,
+          "filled_silent_words": 0,
+          "rms_dbfs": -29.224352949077556
+        }
+      },
+      "native": "048a615e30f091df239649f1fa4cca21746c712257392a41bcc4577fd870dabc",
+      "first_native_word": 0,
+      "pitch_schedule_sha256": "d3ef6cfe737c6d19355b79b74dbe813754c13372170a840574e195533b9107a9",
+      "eligible_mask_sha256": "feb86ecdd6e442feda3704c9c68958e1edba721d09b5a84b66618219eab7f947",
+      "harmonic_words": 215,
+      "released": [
+        "688bb521c405528429c00f70bb6e2fe8f6b913774e00d4853ae43b2b479c2271",
+        "d82e7f5208454b5db29a41ea425cb969fec56e1ac54f5975085892ea61dab173",
+        "63d696a5df29b82045a6645398445e392e8f7dff3632321807bbb5d0ac3c23d9",
+        "1b63ee4e19550b00332c116946d4d6ed2fcb8c8e5116163b423f20098fe2185d"
+      ],
+      "station_branches": [
+        {
+          "harmonic_gain": 0.6124342547781075,
+          "station_gain": 1.0,
+          "station_peak": 14556,
+          "station_pcm": "af65bad7df0765d7b288d5cac8bf13033deb4a3c00d87fe041c472b5f17af799"
+        },
+        {
+          "harmonic_gain": 0.6124076947892376,
+          "station_gain": 1.0,
+          "station_peak": 14559,
+          "station_pcm": "98fde82eea6ae203278ddf32197977728ea44829bb95671977aa360f331f6127"
+        },
+        {
+          "harmonic_gain": 0.6129007497698451,
+          "station_gain": 1.0,
+          "station_peak": 14533,
+          "station_pcm": "7992e486d3fa48707afde88b37d0375911df924d0f4d439ca191581b42ab2916"
+        },
+        {
+          "harmonic_gain": 0.6129996304205074,
+          "station_gain": 1.0,
+          "station_peak": 14553,
+          "station_pcm": "a2a320abd46a0f908dba9631a478cbb741e539b5e492f1d8d6b314e67c2ae316"
+        }
+      ],
+      "ordinary_seed_zero_exact": true,
+      "stock_ref_sha256": "e24843819c6b041fa5575822f5dba1f1ec83f7a3461e6c88fc198431a21f9f84"
+    },
+    "nov15-13620": {
+      "coherent_energy": {
+        "pitched": {
+          "words": 357,
+          "mean_pairwise_correlation": 0.9955466560097029,
+          "mean_power_fraction": 0.9966581821117376
+        },
+        "other": {
+          "words": 843,
+          "mean_pairwise_correlation": 0.8047893917559733,
+          "mean_power_fraction": 0.8535855478644985
+        }
+      },
+      "prelevel_seed_rms": {
+        "seed0": 2242.866375504745,
+        "seed1": 2234.8796136691008,
+        "seed2": 2232.545823417193,
+        "seed3": 2231.088296389558
+      },
+      "common_rms": 2242.866375504745,
+      "original_silent_words": 0,
+      "nonzero_station_words_before_mask": {
+        "seed0": 0,
+        "seed1": 0,
+        "seed2": 0,
+        "seed3": 0
+      },
+      "arms": {
+        "seed0": {
+          "pcm": "b1590e8410ea30a1962b06c73fd90a6f225e605e96bf46fd0f5a83103510f6ee",
+          "peak": 16346,
+          "filled_silent_words": 0,
+          "rms_dbfs": -23.292930696189625
+        },
+        "seed1": {
+          "pcm": "ed7f202be82c93d3afa6bffb4bf6eff547b48b018b9eda2785c4f933880744e3",
+          "peak": 16480,
+          "filled_silent_words": 0,
+          "rms_dbfs": -23.29293164332267
+        },
+        "seed2": {
+          "pcm": "d3b81f309d9b0c9dcce5b0bccc4d40522352a33f376e2ffe2167d0d3ad10aebc",
+          "peak": 16413,
+          "filled_silent_words": 0,
+          "rms_dbfs": -23.292930065018016
+        },
+        "seed3": {
+          "pcm": "c0895cf7144056e17b00c62f66d4ad2c5cf25c5a1e53b6de21f343a50d2fc5ae",
+          "peak": 16398,
+          "filled_silent_words": 0,
+          "rms_dbfs": -23.29293354743227
+        },
+        "mean": {
+          "pcm": "2e6d826a0b8e9769b5525dbbe315c9cb9a5a6526068c87c47c28d6e8d209223c",
+          "peak": 16911,
+          "filled_silent_words": 0,
+          "rms_dbfs": -23.292932181371604
+        },
+        "shuffled": {
+          "pcm": "119025ef8f7f96fd37e970213e9f4895b0a6fbbd3c7bbc293c81670a0962bc89",
+          "peak": 16932,
+          "filled_silent_words": 0,
+          "rms_dbfs": -23.29293111598114
+        }
+      },
+      "native": "40845c8d5e7036a66b7719f39c365794a24ff9bcf852b24864daa3b7962045a3",
+      "first_native_word": 0,
+      "pitch_schedule_sha256": "2cf491b43803b67a0795ab50196b6dbfe6db7f977ceb348c983e2ef9f5d421f6",
+      "eligible_mask_sha256": "583024dea37b9b5d86bbda9093c4592d920012364b289c75f962d4bd86b4c5a6",
+      "harmonic_words": 357,
+      "released": [
+        "040f8af04702f38dd55d69207204d6d0d18ba4ffa793e4b017b468deba6b4285",
+        "fb7af7b1464288c8da90cf43f19262b43d59bbe4ad949e16d16c073484e7c231",
+        "5f5ea2e4589eafbd6a1fdfa0f5ba17cab4dbd1afe225997e0c9b1445ba094818",
+        "1ab3c404acf325fece12b3717779b73adc2a3697bd84662b46328f00a935f05a"
+      ],
+      "station_branches": [
+        {
+          "harmonic_gain": 1.0,
+          "station_gain": 1.0,
+          "station_peak": 16346,
+          "station_pcm": "b1590e8410ea30a1962b06c73fd90a6f225e605e96bf46fd0f5a83103510f6ee"
+        },
+        {
+          "harmonic_gain": 1.0,
+          "station_gain": 1.0,
+          "station_peak": 16421,
+          "station_pcm": "f9ca84d062209e16535cef340e9e1f2bf047242b5ecfd929e9fc6146a85ba309"
+        },
+        {
+          "harmonic_gain": 1.0,
+          "station_gain": 1.0,
+          "station_peak": 16337,
+          "station_pcm": "6a3ffb0ea4edf682e372d9af2e0caf13e6ef060a42efa3dc11d513f02e796a62"
+        },
+        {
+          "harmonic_gain": 1.0,
+          "station_gain": 1.0,
+          "station_peak": 16312,
+          "station_pcm": "8bded77eacea9403735f8a0b00075839e2c0ff381a58f62afff3cd665257c52f"
+        }
+      ],
+      "ordinary_seed_zero_exact": true,
+      "stock_ref_sha256": "f9a3dc3cd79039dbe27fadcd190b622b04c065b23a73c8dced18b16ecaa83134"
+    },
+    "nov15-20820": {
+      "coherent_energy": {
+        "pitched": {
+          "words": 435,
+          "mean_pairwise_correlation": 0.9979136070063629,
+          "mean_power_fraction": 0.9984345851441199
+        },
+        "other": {
+          "words": 765,
+          "mean_pairwise_correlation": 0.7630167966101774,
+          "mean_power_fraction": 0.8222631966321442
+        }
+      },
+      "prelevel_seed_rms": {
+        "seed0": 1409.1589842992344,
+        "seed1": 1412.271899992283,
+        "seed2": 1411.7539671239122,
+        "seed3": 1409.5366360255334
+      },
+      "common_rms": 1409.1589842992344,
+      "original_silent_words": 0,
+      "nonzero_station_words_before_mask": {
+        "seed0": 0,
+        "seed1": 0,
+        "seed2": 0,
+        "seed3": 0
+      },
+      "arms": {
+        "seed0": {
+          "pcm": "f71456c30a9698020c9d0a418f6b28d91f8ad9eb644ad01fe35a39d4bd7ecfd9",
+          "peak": 17684,
+          "filled_silent_words": 0,
+          "rms_dbfs": -27.329798821268945
+        },
+        "seed1": {
+          "pcm": "7aedee3d58b72ed3874cf3efaa6528f444a6c140c2446f39a01508eba8af2614",
+          "peak": 17659,
+          "filled_silent_words": 0,
+          "rms_dbfs": -27.3297906572011
+        },
+        "seed2": {
+          "pcm": "29d18a6368bda35a7dbc2ebb2b946c3e6b9b7246a7da27e313bd87d31b86c2e8",
+          "peak": 17654,
+          "filled_silent_words": 0,
+          "rms_dbfs": -27.329782886895266
+        },
+        "seed3": {
+          "pcm": "b48bbd210e2ff31b0501417586023853dc14b078edb265e0d9550f325019e539",
+          "peak": 17664,
+          "filled_silent_words": 0,
+          "rms_dbfs": -27.329545174056392
+        },
+        "mean": {
+          "pcm": "6da3ded3dd4e43880b4da02a6eeb93f4011122d6d3dada36d03e00e5e3f2e7e1",
+          "peak": 17957,
+          "filled_silent_words": 0,
+          "rms_dbfs": -27.329797917330797
+        },
+        "shuffled": {
+          "pcm": "729d691923a5e77ba205a69e68902440a84af325b5d696938a4143448bdd29dc",
+          "peak": 17418,
+          "filled_silent_words": 0,
+          "rms_dbfs": -27.329799012322198
+        }
+      },
+      "native": "e3950cdd5b03de5b26d52e7a8bbb54bc6c40adcf3d8e116ac66b41823dec68ac",
+      "first_native_word": 0,
+      "pitch_schedule_sha256": "7217c02fe5104388520cd599bbe91208a2e152d409129999031646380a5ca18e",
+      "eligible_mask_sha256": "94a8cd3eac0e007925c52db97e359146320d89bd8325513a965ed3a6f8b75712",
+      "harmonic_words": 435,
+      "released": [
+        "498a7cb2fef5cbe006a1f4b3cfd6535ff272068909b33eaee3ad1254b2559289",
+        "2299e14b8184f69325bd74dca6eaa682d50950ca1feb545c34e5c0dccae27b7f",
+        "2438b723c0835baac9a9ea5855458b1a6616f66d03c2fe4f859ba1f143a83e0e",
+        "c5bd5fa2b90c7aec396ed1c8657e5cbe7105df9ec8e135d0f2bdadbbf5bbd313"
+      ],
+      "station_branches": [
+        {
+          "harmonic_gain": 0.31376212143675547,
+          "station_gain": 1.0,
+          "station_peak": 17684,
+          "station_pcm": "f71456c30a9698020c9d0a418f6b28d91f8ad9eb644ad01fe35a39d4bd7ecfd9"
+        },
+        {
+          "harmonic_gain": 0.31383372939484944,
+          "station_gain": 1.0,
+          "station_peak": 17698,
+          "station_pcm": "0f4580c4ca26535df543e12c245b3db6d7f9b9c4100fd69335161875ce0d4582"
+        },
+        {
+          "harmonic_gain": 0.31383599899532494,
+          "station_gain": 1.0,
+          "station_peak": 17687,
+          "station_pcm": "3620f2238a73cb3aa1732915e47cd380754ae72d7c823002e71a373e69e6d999"
+        },
+        {
+          "harmonic_gain": 0.31385161888189356,
+          "station_gain": 1.0,
+          "station_peak": 17669,
+          "station_pcm": "bb66f8429a4abbe4ce38cf091e53fabbde1f4346cac0e606da3866947c99c842"
+        }
+      ],
+      "ordinary_seed_zero_exact": true,
+      "stock_ref_sha256": "1779fc6be412ad543af74d6b7e9f9b9f9208a5be7183e22f4c8ff5dc44dd52d8"
+    },
+    "nov19-2820": {
+      "coherent_energy": {
+        "pitched": {
+          "words": 427,
+          "mean_pairwise_correlation": 0.9989751810845059,
+          "mean_power_fraction": 0.9992312579564486
+        },
+        "other": {
+          "words": 773,
+          "mean_pairwise_correlation": 0.7580764801522514,
+          "mean_power_fraction": 0.8185496355326193
+        }
+      },
+      "prelevel_seed_rms": {
+        "seed0": 1591.3076169311594,
+        "seed1": 1593.217607407125,
+        "seed2": 1592.9304652306378,
+        "seed3": 1591.5667800731112
+      },
+      "common_rms": 1591.3076169311594,
+      "original_silent_words": 0,
+      "nonzero_station_words_before_mask": {
+        "seed0": 0,
+        "seed1": 0,
+        "seed2": 0,
+        "seed3": 0
+      },
+      "arms": {
+        "seed0": {
+          "pcm": "c5a11dba039a824a13b18325cb0e0d8733df58901ada88f0a16db8c4939f2629",
+          "peak": 20814,
+          "filled_silent_words": 0,
+          "rms_dbfs": -26.273915867769908
+        },
+        "seed1": {
+          "pcm": "99dfb3e8b3470e2e08bbfa860093d85c7c2513a887ac12dc146694f0ab33325d",
+          "peak": 20804,
+          "filled_silent_words": 0,
+          "rms_dbfs": -26.273900729083053
+        },
+        "seed2": {
+          "pcm": "c8b6362266904b428ef8752f035027bf10e1cbb397cfb138517f44a74fb069e4",
+          "peak": 20811,
+          "filled_silent_words": 0,
+          "rms_dbfs": -26.27390349265594
+        },
+        "seed3": {
+          "pcm": "f8047bac17ff94cb74b66fba0489569c86140f4bbb2635162cdc11f447c68880",
+          "peak": 20790,
+          "filled_silent_words": 0,
+          "rms_dbfs": -26.273744249606835
+        },
+        "mean": {
+          "pcm": "a75ba3564f07069eb979fe4a4e08d8b56ae032391357c60cdb8dfcdac99ebf17",
+          "peak": 21020,
+          "filled_silent_words": 0,
+          "rms_dbfs": -26.273915301478397
+        },
+        "shuffled": {
+          "pcm": "fe0645ec16572f67eb51eed082b6cf5f2fa95770263e78e612b8c9b18112eedc",
+          "peak": 20636,
+          "filled_silent_words": 0,
+          "rms_dbfs": -26.27391345941358
+        }
+      },
+      "native": "f83a891ec31c052ae2e6c8c1ae379bcc54a816e5bd380d856d190b063991826a",
+      "first_native_word": 0,
+      "pitch_schedule_sha256": "61013cd86f29977c45fb211f9bb692a903458616f8829a1f4a81dad514fc433e",
+      "eligible_mask_sha256": "08d8eef6d7b01fbb838944752c9b6d46087ee36361b6dc009558abb3207041c7",
+      "harmonic_words": 427,
+      "released": [
+        "a2895fb9f17b28273bdd0939dcddd60c54e94d00281fd55048643c5d9161b563",
+        "9fef5d4fd1759f01b43248ed68f3be4aab6bab95b2f3bfbd832157e4a837d183",
+        "f0e6b505c10e5bcbb394f3f9ff9672cd9a5177194b9af17580a397d0f0cc2098",
+        "630c3528fc9ecd8edb5a7919a738fa43e764af07cd69978dc4f4d249082fde51"
+      ],
+      "station_branches": [
+        {
+          "harmonic_gain": 0.3619286322141468,
+          "station_gain": 1.0,
+          "station_peak": 20814,
+          "station_pcm": "c5a11dba039a824a13b18325cb0e0d8733df58901ada88f0a16db8c4939f2629"
+        },
+        {
+          "harmonic_gain": 0.36231536689737126,
+          "station_gain": 1.0,
+          "station_peak": 20829,
+          "station_pcm": "f5536b12899402cfd8d7f487da48fc99abe4d64051ea52ff96d7fa57d2e3939d"
+        },
+        {
+          "harmonic_gain": 0.3623737259334406,
+          "station_gain": 1.0,
+          "station_peak": 20832,
+          "station_pcm": "3cf0f114969dba217af89ece174c021f706e47cf231441c1dc76755afdf9c313"
+        },
+        {
+          "harmonic_gain": 0.3619544295544888,
+          "station_gain": 1.0,
+          "station_peak": 20793,
+          "station_pcm": "238e988eea48129581efdb459f9c40e5a2281b3b1d322287bc91777cf23f0c14"
+        }
+      ],
+      "ordinary_seed_zero_exact": true,
+      "stock_ref_sha256": "7ae94d78cc98f4e5452f0e1819f8cd04a205f86dbeffbbd474910c2f1047fa8d"
+    },
+    "nov20-2820": {
+      "coherent_energy": {
+        "pitched": {
+          "words": 430,
+          "mean_pairwise_correlation": 0.9989674527320225,
+          "mean_power_fraction": 0.9992254240332294
+        },
+        "other": {
+          "words": 770,
+          "mean_pairwise_correlation": 0.8371254027757277,
+          "mean_power_fraction": 0.8778427955486253
+        }
+      },
+      "prelevel_seed_rms": {
+        "seed0": 1559.3218162235728,
+        "seed1": 1559.9281567654104,
+        "seed2": 1559.2395953582866,
+        "seed3": 1559.7976567248968
+      },
+      "common_rms": 1559.3218162235728,
+      "original_silent_words": 0,
+      "nonzero_station_words_before_mask": {
+        "seed0": 0,
+        "seed1": 0,
+        "seed2": 0,
+        "seed3": 0
+      },
+      "arms": {
+        "seed0": {
+          "pcm": "a9a901ddca66bc652bfd5a22c68c66d682d711cb16c819fdb7e4379ece8f4b8f",
+          "peak": 17766,
+          "filled_silent_words": 0,
+          "rms_dbfs": -26.45028359763952
+        },
+        "seed1": {
+          "pcm": "76553997646553ba5707b39944c8f6add4be3381bb25ea332e87e72df5c33b6e",
+          "peak": 17762,
+          "filled_silent_words": 0,
+          "rms_dbfs": -26.450193441322874
+        },
+        "seed2": {
+          "pcm": "25ba0fd9ebf0ff2f843bd097aec163f57031adfafa7839789b30195e4c8182ba",
+          "peak": 17768,
+          "filled_silent_words": 0,
+          "rms_dbfs": -26.450582686205834
+        },
+        "seed3": {
+          "pcm": "f27daa8b6ebdc866d6c931614afe0f63cdaff52b121e864452492188bff4cd1c",
+          "peak": 17749,
+          "filled_silent_words": 0,
+          "rms_dbfs": -26.45015311839146
+        },
+        "mean": {
+          "pcm": "6ed19e96d9b641d5e6ce7f94c92e3356414c680d9969af8ab07a2f5b9d84ca6c",
+          "peak": 17902,
+          "filled_silent_words": 0,
+          "rms_dbfs": -26.450281830695573
+        },
+        "shuffled": {
+          "pcm": "a1cae17db1ee1bf3ebd142e3f3267197adadb1e57b58a1f5cda14d61642fe94d",
+          "peak": 17639,
+          "filled_silent_words": 0,
+          "rms_dbfs": -26.45028484420651
+        }
+      },
+      "native": "c3da287000f0bf298ae35d12d56d770f4bf9ace09d01b729e8fee5471587b22f",
+      "first_native_word": 0,
+      "pitch_schedule_sha256": "0243b6ef62bc4110e26a46769d4265a9c3362e4236af7f7063526564262213e6",
+      "eligible_mask_sha256": "d824db9942dade8b3c1fc61b54bb3babff8386f99ae2ef72fe7afa97ee58246f",
+      "harmonic_words": 430,
+      "released": [
+        "27def5295461ff2c67e1c22a87954eb649f6256f1cfb63261457048fb1f7f9b3",
+        "27d164b031ba756a522b972e20fa22c274350a8c83e57691a3c7df3444ad8d96",
+        "79b0dbb6c2fe4676182cbda00675d3efa0abfbff33163e710632cbf5778bde43",
+        "b533010271d6beb23b52b949e9b9df912841e42d1d7d27abf20b4d8d776ac4ff"
+      ],
+      "station_branches": [
+        {
+          "harmonic_gain": 0.3809654556927479,
+          "station_gain": 1.0,
+          "station_peak": 17766,
+          "station_pcm": "a9a901ddca66bc652bfd5a22c68c66d682d711cb16c819fdb7e4379ece8f4b8f"
+        },
+        {
+          "harmonic_gain": 0.3811454113988907,
+          "station_gain": 1.0,
+          "station_peak": 17769,
+          "station_pcm": "fb217cb5f8b5909b9271503d01303995ce509847188e14e986ab35d6dba5acbe"
+        },
+        {
+          "harmonic_gain": 0.38098975113685474,
+          "station_gain": 1.0,
+          "station_peak": 17767,
+          "station_pcm": "4be7258c821fc6eeff0fe1b82c030887a99a6d246a2f0d197238791eeb5ece36"
+        },
+        {
+          "harmonic_gain": 0.3811519911653662,
+          "station_gain": 1.0,
+          "station_peak": 17754,
+          "station_pcm": "ab24b01bce19d316c54c99d767efe3e06698c3334d073eeaf9b046324de8fdf7"
+        }
+      ],
+      "ordinary_seed_zero_exact": true,
+      "stock_ref_sha256": "8e8eb8c6ef614d6726694ccc1303532f62a39c56f8d312b8275e2bc85a7f90c0"
+    }
+  }
+}

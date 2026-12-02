@@ -1,0 +1,162 @@
+{
+  "stock_reference": "3GPP TS 26.443 floating-point good-frame decoder",
+  "sources": [
+    {
+      "name": "librivox-ko-hyun-01",
+      "frames": 7500,
+      "frames_matching_stock": 272,
+      "excitation_samples_matching_bits": 17408,
+      "shapes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "sign_bits": [
+        0,
+        1
+      ],
+      "gain_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "clipped_at_subframe_edge": 50,
+      "stream_sha256": "b4c2bfb0b5d55bc439e1ca05ad2cdb24079229e290916e1cce4704b534f1cbf3",
+      "stock_and_observer_pcm_sha256": "8106cd8a71d2cdb6c98f1ac4f198cddc6705860e0d4def939a9a80a44f6dcf28",
+      "stock_matched_trace_sha256": "49a5c92d1be7a95e0605ea5aeaf20cb72236f98902712823c2183739e42fd4dd"
+    },
+    {
+      "name": "librivox-en-spc160-duringmusic",
+      "frames": 2284,
+      "frames_matching_stock": 5,
+      "excitation_samples_matching_bits": 320,
+      "shapes": [
+        2,
+        3,
+        4
+      ],
+      "sign_bits": [
+        0
+      ],
+      "gain_indices": [
+        0,
+        6,
+        7
+      ],
+      "clipped_at_subframe_edge": 1,
+      "stream_sha256": "e32be02b138700c038a2fdaec058795e62cf7492d76fee8204c0d38a9252dbf7",
+      "stock_and_observer_pcm_sha256": "99fa684dae568fe1eaa6c6fe76dbf11d6b53d93fb54b6e252d502028426f8e1e",
+      "stock_matched_trace_sha256": "efba459d86d6cace900b364b199119c17150906b48b38e8a7b659f5e629c0e81"
+    },
+    {
+      "name": "librivox-en-spc160-withaflower",
+      "frames": 2412,
+      "frames_matching_stock": 30,
+      "excitation_samples_matching_bits": 1920,
+      "shapes": [
+        0,
+        1,
+        2,
+        3,
+        7
+      ],
+      "sign_bits": [
+        0,
+        1
+      ],
+      "gain_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "clipped_at_subframe_edge": 5,
+      "stream_sha256": "54767e310b47bca2f62c6f9f252aac581d275439424eea245134206db18608ff",
+      "stock_and_observer_pcm_sha256": "2be88a1f155b0b404a1423c49e400aef128259633e56281f349f6dfc7a5e713c",
+      "stock_matched_trace_sha256": "30aeb7188563753edc1afcf2e646e068683c0a41592f94e1851edd571601fbf8"
+    },
+    {
+      "name": "librivox-en-spc160-anticipation",
+      "frames": 2422,
+      "frames_matching_stock": 32,
+      "excitation_samples_matching_bits": 2048,
+      "shapes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "sign_bits": [
+        0,
+        1
+      ],
+      "gain_indices": [
+        0,
+        2,
+        5,
+        6,
+        7
+      ],
+      "clipped_at_subframe_edge": 8,
+      "stream_sha256": "7e04d59a58dff251f128891501d12105133e170f22c5e09357415fc4cc16769b",
+      "stock_and_observer_pcm_sha256": "2e2fdce7980c2826e86a2adaba69068519453a7c8bbff90e102268788fe0e8de",
+      "stock_matched_trace_sha256": "bdf0bdf19d4f006b90fc037330feee572873461825119db4cf85874db7f18149"
+    }
+  ],
+  "total_matched_frames": 339,
+  "total_matched_samples": 21696,
+  "reception": {
+    "3205-default": {
+      "native_projection_sha256": "6d52203d3606a48e80ca2fc2bd61bcd2efaa8aafb6cf7b3ee26e7d9b1c81d9d7",
+      "transition_family": 336,
+      "tc_0_0": 86,
+      "complete_prototypes": 86,
+      "excitation_samples": 5504
+    },
+    "3205-diversity": {
+      "native_projection_sha256": "67c6f12e518df4dd527b81f320e3d4eece326558d24d5cd921b1b01f0cde7575",
+      "transition_family": 344,
+      "tc_0_0": 91,
+      "complete_prototypes": 91,
+      "excitation_samples": 5824
+    },
+    "6140-default": {
+      "native_projection_sha256": "9eb543f204207dbf7886d07f34c32558a0f4448ccdb7d0fe721e6fa63e4bb33b",
+      "transition_family": 502,
+      "tc_0_0": 344,
+      "complete_prototypes": 342,
+      "excitation_samples": 21888
+    },
+    "6140-diversity": {
+      "native_projection_sha256": "96ec815251963172dff7db90391ad0127b8bcbe6671f4570b788366a2057e716",
+      "transition_family": 552,
+      "tc_0_0": 374,
+      "complete_prototypes": 372,
+      "excitation_samples": 23808
+    }
+  },
+  "sha256": {
+    "examples/dec01/direct-acoustics/transition-glottal/verify.py": "e93f41bc0e54d0e7b1b3d2d46db12d3d34dbd6c6ccb608f91deb63bbe9de9e8e",
+    "examples/dec01/direct-acoustics/transition-glottal/observe.c": "6ab8fc5a5c708cb2ca232aa427f53b9e96380c2e4c2aae75377d8b01c0888b8c",
+    "examples/dec01/direct-acoustics/issue4-acelp/result.json": "b85b0cc38486a3fac6e942dd2c1620bacfb3e23d0dbd3da4911cca761b89860a",
+    "scripts/evs_transition_glottal.py": "77f9ef0e49a189cbbf62bf2f943165a74561d79facb75536b39c67a1a4c8e36d",
+    "work/ref/evs/src/c-code/lib_dec/transition_dec.c": "6049aab358f3314f46678d1e5d0de71f934db58128ade93296fa0197159dcb1b",
+    "work/ref/evs/src/c-code/lib_com/rom_com.c": "fa30b288027e5172242c1fff5a743383bcdb544e4571ef3815352db54a0b27e5"
+  }
+}

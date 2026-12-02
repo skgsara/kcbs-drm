@@ -1,0 +1,122 @@
+{
+  "protocol_sha256": "f81802b08678358da46b9f1b6224be7cf9d45ce24463c2e13eaf6c549b389d8c",
+  "estimates_sha256": "734c30026664c062018d9f9a5d2ddc4c7d6011f4f17b05d42e97d6ee1e9a3237",
+  "public_holdouts": {
+    "librosa-brahms": {
+      "baseline": {
+        "lsd_db": 12.447708129882812,
+        "active_frames": 2162,
+        "waveform_sha256": "00cbb5d13cb08acfd76c03210c42afb31fb1c7bf43458a36f2493649bfa9554b"
+      },
+      "ordered": {
+        "lsd_db": 12.450700759887695,
+        "active_frames": 2162,
+        "waveform_sha256": "9995d1ac7f29e54a7d23808f36f97ea2a45a46f6955ec567d4c50fe860f5be57"
+      },
+      "within_mode_shuffle": {
+        "lsd_db": 12.449146270751953,
+        "active_frames": 2162,
+        "waveform_sha256": "024f29a16ef2e4e82d00ec754a359f782da4ecbcb1d010f2ff13303c56f31a1a"
+      }
+    },
+    "librosa-fishin": {
+      "baseline": {
+        "lsd_db": 12.608184814453125,
+        "active_frames": 4490,
+        "waveform_sha256": "c5a624b09065a40eb6cdf44bfafa8328a20706c104d091ee355d77df9cbc9080"
+      },
+      "ordered": {
+        "lsd_db": 12.610283851623535,
+        "active_frames": 4490,
+        "waveform_sha256": "c403639f84a9294da42e2f7725ea01f481ebcb6560cdd84388b569fbc2d4e2e7"
+      },
+      "within_mode_shuffle": {
+        "lsd_db": 12.608478546142578,
+        "active_frames": 4490,
+        "waveform_sha256": "f86f04dde93dee2119b5047fce354cbca79994ded62b6764762e5a6283719e36"
+      }
+    },
+    "librosa-vibeace": {
+      "baseline": {
+        "lsd_db": 14.574934005737305,
+        "active_frames": 3016,
+        "waveform_sha256": "fc0eabc02652cfbf38b7609c958abb04e0cb73c1ad37b16a812c7654c2b5b172"
+      },
+      "ordered": {
+        "lsd_db": 14.574905395507812,
+        "active_frames": 3016,
+        "waveform_sha256": "ad7097c7c132cf83b1bc83191ab4f5f3366195d1e8217924ed53a495b850d673"
+      },
+      "within_mode_shuffle": {
+        "lsd_db": 14.57254409790039,
+        "active_frames": 3016,
+        "waveform_sha256": "81715941d48ba1e640d9c05a649418b5f1a8003ed2009f674a48b418f44174e5"
+      }
+    }
+  },
+  "broadcast": {
+    "3205": {
+      "baseline": {
+        "lsd_db": 11.535172462463379,
+        "active_frames": 600,
+        "waveform_sha256": "aa7e2f1f9214c966ef65cc90f87c466a6beb0785e90d9ec150528d7b8b70d1ae"
+      },
+      "ordered": {
+        "lsd_db": 11.535886764526367,
+        "active_frames": 600,
+        "waveform_sha256": "ebb882d02aa7377e4f70ac92af221740e443f50aa3af86231fe395a33ef727fc"
+      },
+      "within_mode_shuffle": {
+        "lsd_db": 11.537667274475098,
+        "active_frames": 600,
+        "waveform_sha256": "7e9c99e7f7448f69bc26eb2356ad34c14694f5cb0b2abac61dfff10446862d87"
+      }
+    },
+    "6140": {
+      "baseline": {
+        "lsd_db": 11.535172462463379,
+        "active_frames": 600,
+        "waveform_sha256": "aa7e2f1f9214c966ef65cc90f87c466a6beb0785e90d9ec150528d7b8b70d1ae"
+      },
+      "ordered": {
+        "lsd_db": 11.535886764526367,
+        "active_frames": 600,
+        "waveform_sha256": "ebb882d02aa7377e4f70ac92af221740e443f50aa3af86231fe395a33ef727fc"
+      },
+      "within_mode_shuffle": {
+        "lsd_db": 11.537667274475098,
+        "active_frames": 600,
+        "waveform_sha256": "7e9c99e7f7448f69bc26eb2356ad34c14694f5cb0b2abac61dfff10446862d87"
+      }
+    }
+  },
+  "reference": {
+    "historical_stream_sha256": "2ae4c7d6f186558db6f96cfc9c4c613e4d9702175f3980c855784fb3b4b32738",
+    "compressed_sha256": "e707cb157345d5638920a1ca37c27f4b8b8c6b309864166f70914af15daffbc9",
+    "ledger_sha256": "fef5176e472eb830ed9c1686476a7ec5b0bc47d578ff83e33bfe35c574209e5a",
+    "published_16khz_pcm_sha256": "fd777a6aab598bbeedcb226078a551e46a2b065ecdb4f290a5a79455a9e96194",
+    "decoded_32khz_pcm_sha256": "61c07851e9a76149120aac40157f3bb5840321eae0af49c076c33021cdfb6ff8",
+    "evidence": {
+      "inferred": 795,
+      "erasure": 350,
+      "text-supported": 355
+    },
+    "fixed_reference_seconds": [
+      5.2,
+      17.2
+    ],
+    "fixed_reference_samples": [
+      166400,
+      550400
+    ],
+    "fixed_reference_coordinates_inclusive": [
+      2631293400,
+      2631293999
+    ],
+    "fixed_reference_evidence": {
+      "text-supported": 150,
+      "inferred": 450
+    }
+  },
+  "all_thresholds_met": false
+}

@@ -1,0 +1,1300 @@
+{
+  "protocol_sha256": "d840dc1c71373233f3a163a6294e79bce79ff36cc01e606f8fbbac8c94a458b0",
+  "seal_sha256": "c58fc5ae9c7dacf6c91241db0aba02c1e76be8fac82edae795bae301d5b897b5",
+  "classified_from_observed_octets_only": true,
+  "donor_loso_balanced_accuracy": 0.8938737953435696,
+  "registered_lookahead_seconds": 0.86,
+  "test": {
+    "reference_receipt_sha256": "e1047fd0f94733ae28711f88825ca1b640204f9818c3b1a867a66d5e00d68f8f",
+    "reference_frames": 4680,
+    "sources": [
+      {
+        "source": "quartet",
+        "kind": "music",
+        "start_word": 0,
+        "end_word": 620,
+        "routes": {
+          "trained": {
+            "correct": 515,
+            "total": 570,
+            "correct_fraction": 0.9035087719298246,
+            "active_correct": 451,
+            "active_total": 487,
+            "active_correct_fraction": 0.9260780287474333
+          },
+          "vote": {
+            "correct": 570,
+            "total": 570,
+            "correct_fraction": 1.0,
+            "active_correct": 487,
+            "active_total": 487,
+            "active_correct_fraction": 1.0
+          }
+        },
+        "quality": {
+          "trained": {
+            "metric": "active_50_8000_Hz_low_band_LSD_dB",
+            "scores": {
+              "mix": 12.462799072265625,
+              "speech": 22.52229881286621,
+              "music": 12.06917953491211
+            },
+            "loss_against_correct_specialist": 0.3936195373535156,
+            "active_words": 620,
+            "scorable_1s_blocks": 13,
+            "mixed_minus_music_95pct_db": [
+              -0.4519480910668006,
+              1.33145660672869
+            ]
+          },
+          "vote": {
+            "metric": "active_50_8000_Hz_low_band_LSD_dB",
+            "scores": {
+              "mix": 12.06917953491211,
+              "speech": 22.52229881286621,
+              "music": 12.06917953491211
+            },
+            "loss_against_correct_specialist": 0.0,
+            "active_words": 620,
+            "scorable_1s_blocks": 13,
+            "mixed_minus_music_95pct_db": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "trained_gain_against_vote": -0.3936195373535156
+      },
+      {
+        "source": "s15",
+        "kind": "speech",
+        "start_word": 620,
+        "end_word": 1180,
+        "routes": {
+          "trained": {
+            "correct": 473,
+            "total": 510,
+            "correct_fraction": 0.9274509803921569,
+            "active_correct": 332,
+            "active_total": 357,
+            "active_correct_fraction": 0.9299719887955182
+          },
+          "vote": {
+            "correct": 473,
+            "total": 510,
+            "correct_fraction": 0.9274509803921569,
+            "active_correct": 352,
+            "active_total": 357,
+            "active_correct_fraction": 0.9859943977591037
+          }
+        },
+        "quality": {
+          "trained": {
+            "metric": "ext_STOI",
+            "scores": {
+              "mix": 0.3535129921209209,
+              "speech": 0.36518257579965374,
+              "music": -0.0054972340787768715
+            },
+            "loss_against_correct_specialist": 0.011669583678732831,
+            "scorable_1s_blocks": 11,
+            "mixed_minus_speech_1s_mean_95pct": [
+              -0.0915774049706608,
+              0.0
+            ]
+          },
+          "vote": {
+            "metric": "ext_STOI",
+            "scores": {
+              "mix": 0.361958626502197,
+              "speech": 0.36518257579965374,
+              "music": -0.0054972340787768715
+            },
+            "loss_against_correct_specialist": 0.0032239492974567296,
+            "scorable_1s_blocks": 11,
+            "mixed_minus_speech_1s_mean_95pct": [
+              -0.03560557590841482,
+              0.0
+            ]
+          }
+        },
+        "trained_gain_against_vote": -0.008445634381276101
+      },
+      {
+        "source": "djembe",
+        "kind": "music",
+        "start_word": 1180,
+        "end_word": 1620,
+        "routes": {
+          "trained": {
+            "correct": 376,
+            "total": 390,
+            "correct_fraction": 0.9641025641025641,
+            "active_correct": 361,
+            "active_total": 367,
+            "active_correct_fraction": 0.9836512261580381
+          },
+          "vote": {
+            "correct": 341,
+            "total": 390,
+            "correct_fraction": 0.8743589743589744,
+            "active_correct": 326,
+            "active_total": 367,
+            "active_correct_fraction": 0.888283378746594
+          }
+        },
+        "quality": {
+          "trained": {
+            "metric": "active_50_8000_Hz_low_band_LSD_dB",
+            "scores": {
+              "mix": 12.795878410339355,
+              "speech": 17.822261810302734,
+              "music": 13.316483497619629
+            },
+            "loss_against_correct_specialist": -0.5206050872802734,
+            "active_words": 437,
+            "scorable_1s_blocks": 9,
+            "mixed_minus_music_95pct_db": [
+              -1.6047779755913187,
+              0.02032620112101237
+            ]
+          },
+          "vote": {
+            "metric": "active_50_8000_Hz_low_band_LSD_dB",
+            "scores": {
+              "mix": 13.118682861328125,
+              "speech": 17.822261810302734,
+              "music": 13.316483497619629
+            },
+            "loss_against_correct_specialist": -0.1978006362915039,
+            "active_words": 437,
+            "scorable_1s_blocks": 9,
+            "mixed_minus_music_95pct_db": [
+              -0.861655629445708,
+              0.1953213924585387
+            ]
+          }
+        },
+        "trained_gain_against_vote": 0.32280445098876953
+      },
+      {
+        "source": "s35",
+        "kind": "speech",
+        "start_word": 1620,
+        "end_word": 2440,
+        "routes": {
+          "trained": {
+            "correct": 673,
+            "total": 770,
+            "correct_fraction": 0.874025974025974,
+            "active_correct": 466,
+            "active_total": 544,
+            "active_correct_fraction": 0.8566176470588235
+          },
+          "vote": {
+            "correct": 537,
+            "total": 770,
+            "correct_fraction": 0.6974025974025974,
+            "active_correct": 507,
+            "active_total": 544,
+            "active_correct_fraction": 0.9319852941176471
+          }
+        },
+        "quality": {
+          "trained": {
+            "metric": "ext_STOI",
+            "scores": {
+              "mix": 0.3076736176507395,
+              "speech": 0.3324841379225685,
+              "music": 0.01330040907596684
+            },
+            "loss_against_correct_specialist": 0.024810520271829006,
+            "scorable_1s_blocks": 16,
+            "mixed_minus_speech_1s_mean_95pct": [
+              -0.05388913320234276,
+              -0.0009304001531718177
+            ]
+          },
+          "vote": {
+            "metric": "ext_STOI",
+            "scores": {
+              "mix": 0.3246533349588528,
+              "speech": 0.3324841379225685,
+              "music": 0.01330040907596684
+            },
+            "loss_against_correct_specialist": 0.007830802963715688,
+            "scorable_1s_blocks": 16,
+            "mixed_minus_speech_1s_mean_95pct": [
+              -0.04474283515806329,
+              -0.007201243530224692
+            ]
+          }
+        },
+        "trained_gain_against_vote": -0.016979717308113318
+      },
+      {
+        "source": "choir",
+        "kind": "music",
+        "start_word": 2440,
+        "end_word": 3180,
+        "routes": {
+          "trained": {
+            "correct": 690,
+            "total": 690,
+            "correct_fraction": 1.0,
+            "active_correct": 690,
+            "active_total": 690,
+            "active_correct_fraction": 1.0
+          },
+          "vote": {
+            "correct": 690,
+            "total": 690,
+            "correct_fraction": 1.0,
+            "active_correct": 690,
+            "active_total": 690,
+            "active_correct_fraction": 1.0
+          }
+        },
+        "quality": {
+          "trained": {
+            "metric": "active_50_8000_Hz_low_band_LSD_dB",
+            "scores": {
+              "mix": 9.806293487548828,
+              "speech": 24.824670791625977,
+              "music": 9.83268928527832
+            },
+            "loss_against_correct_specialist": -0.026395797729492188,
+            "active_words": 740,
+            "scorable_1s_blocks": 15,
+            "mixed_minus_music_95pct_db": [
+              -0.08027233620212502,
+              0.0
+            ]
+          },
+          "vote": {
+            "metric": "active_50_8000_Hz_low_band_LSD_dB",
+            "scores": {
+              "mix": 9.795567512512207,
+              "speech": 24.824670791625977,
+              "music": 9.83268928527832
+            },
+            "loss_against_correct_specialist": -0.03712177276611328,
+            "active_words": 740,
+            "scorable_1s_blocks": 15,
+            "mixed_minus_music_95pct_db": [
+              -0.11289041205628278,
+              0.0
+            ]
+          }
+        },
+        "trained_gain_against_vote": -0.010725975036621094
+      },
+      {
+        "source": "s30",
+        "kind": "speech",
+        "start_word": 3180,
+        "end_word": 3560,
+        "routes": {
+          "trained": {
+            "correct": 300,
+            "total": 330,
+            "correct_fraction": 0.9090909090909091,
+            "active_correct": 78,
+            "active_total": 89,
+            "active_correct_fraction": 0.8764044943820225
+          },
+          "vote": {
+            "correct": 74,
+            "total": 330,
+            "correct_fraction": 0.22424242424242424,
+            "active_correct": 30,
+            "active_total": 89,
+            "active_correct_fraction": 0.33707865168539325
+          }
+        },
+        "quality": {
+          "trained": {
+            "metric": "ext_STOI",
+            "scores": {
+              "mix": 0.0773588431090653,
+              "speech": 0.07437895462638819,
+              "music": 0.01776667373059466
+            },
+            "loss_against_correct_specialist": -0.0029798884826771066,
+            "scorable_1s_blocks": 7,
+            "mixed_minus_speech_1s_mean_95pct": [
+              -0.04370248475534733,
+              0.006103774284368174
+            ]
+          },
+          "vote": {
+            "metric": "ext_STOI",
+            "scores": {
+              "mix": 0.04190691389545043,
+              "speech": 0.07437895462638819,
+              "music": 0.01776667373059466
+            },
+            "loss_against_correct_specialist": 0.032472040730937755,
+            "scorable_1s_blocks": 7,
+            "mixed_minus_speech_1s_mean_95pct": [
+              -0.03966690199612099,
+              0.027978221591764003
+            ]
+          }
+        },
+        "trained_gain_against_vote": 0.03545192921361486
+      },
+      {
+        "source": "nocturne",
+        "kind": "music",
+        "start_word": 3560,
+        "end_word": 4100,
+        "routes": {
+          "trained": {
+            "correct": 319,
+            "total": 490,
+            "correct_fraction": 0.6510204081632653,
+            "active_correct": 319,
+            "active_total": 490,
+            "active_correct_fraction": 0.6510204081632653
+          },
+          "vote": {
+            "correct": 318,
+            "total": 490,
+            "correct_fraction": 0.6489795918367347,
+            "active_correct": 318,
+            "active_total": 490,
+            "active_correct_fraction": 0.6489795918367347
+          }
+        },
+        "quality": {
+          "trained": {
+            "metric": "active_50_8000_Hz_low_band_LSD_dB",
+            "scores": {
+              "mix": 12.66321086883545,
+              "speech": 16.670122146606445,
+              "music": 14.349854469299316
+            },
+            "loss_against_correct_specialist": -1.6866436004638672,
+            "active_words": 540,
+            "scorable_1s_blocks": 11,
+            "mixed_minus_music_95pct_db": [
+              -3.540638592459939,
+              -0.07631626944621955
+            ]
+          },
+          "vote": {
+            "metric": "active_50_8000_Hz_low_band_LSD_dB",
+            "scores": {
+              "mix": 12.240345001220703,
+              "speech": 16.670122146606445,
+              "music": 14.349854469299316
+            },
+            "loss_against_correct_specialist": -2.1095094680786133,
+            "active_words": 540,
+            "scorable_1s_blocks": 11,
+            "mixed_minus_music_95pct_db": [
+              -3.958296878249557,
+              -0.4985529228493019
+            ]
+          }
+        },
+        "trained_gain_against_vote": -0.4228658676147461
+      },
+      {
+        "source": "s20",
+        "kind": "speech",
+        "start_word": 4100,
+        "end_word": 4680,
+        "routes": {
+          "trained": {
+            "correct": 474,
+            "total": 530,
+            "correct_fraction": 0.8943396226415095,
+            "active_correct": 254,
+            "active_total": 260,
+            "active_correct_fraction": 0.9769230769230769
+          },
+          "vote": {
+            "correct": 376,
+            "total": 530,
+            "correct_fraction": 0.7094339622641509,
+            "active_correct": 256,
+            "active_total": 260,
+            "active_correct_fraction": 0.9846153846153847
+          }
+        },
+        "quality": {
+          "trained": {
+            "metric": "ext_STOI",
+            "scores": {
+              "mix": 0.34277769890433324,
+              "speech": 0.35499743620516505,
+              "music": 0.04699814037150591
+            },
+            "loss_against_correct_specialist": 0.012219737300831812,
+            "scorable_1s_blocks": 10,
+            "mixed_minus_speech_1s_mean_95pct": [
+              -0.026539726319957668,
+              0.005539555644356346
+            ]
+          },
+          "vote": {
+            "metric": "ext_STOI",
+            "scores": {
+              "mix": 0.3535194621357299,
+              "speech": 0.35499743620516505,
+              "music": 0.04699814037150591
+            },
+            "loss_against_correct_specialist": 0.0014779740694351728,
+            "scorable_1s_blocks": 10,
+            "mixed_minus_speech_1s_mean_95pct": [
+              -0.013761182436433294,
+              0.02998808078746171
+            ]
+          }
+        },
+        "trained_gain_against_vote": -0.01074176323139664
+      }
+    ],
+    "summary": {
+      "speech": {
+        "routing_accuracy": {
+          "trained": 0.897196261682243,
+          "vote": 0.6822429906542056
+        },
+        "active_routing_accuracy": {
+          "trained": 0.904,
+          "vote": 0.916
+        },
+        "median_loss_against_specialist": 0.011944660489782322,
+        "median_gain_vs_vote": -0.00959369880633637
+      },
+      "music": {
+        "routing_accuracy": {
+          "trained": 0.8878504672897196,
+          "vote": 0.8967289719626168
+        },
+        "active_routing_accuracy": {
+          "trained": 0.8952802359882006,
+          "vote": 0.8952802359882006
+        },
+        "median_loss_against_specialist": -0.2735004425048828,
+        "median_gain_vs_vote": -0.20217275619506836
+      }
+    },
+    "transitions": {
+      "trained": {
+        "boundaries": [
+          {
+            "change_at_word": 620,
+            "new_kind": "speech",
+            "detected_word": 595,
+            "signed_delay_seconds": -0.5
+          },
+          {
+            "change_at_word": 1180,
+            "new_kind": "music",
+            "detected_word": 1183,
+            "signed_delay_seconds": 0.06
+          },
+          {
+            "change_at_word": 1620,
+            "new_kind": "speech",
+            "detected_word": 1630,
+            "signed_delay_seconds": 0.2
+          },
+          {
+            "change_at_word": 2440,
+            "new_kind": "music",
+            "detected_word": 2447,
+            "signed_delay_seconds": 0.14
+          },
+          {
+            "change_at_word": 3180,
+            "new_kind": "speech",
+            "detected_word": 3200,
+            "signed_delay_seconds": 0.4
+          },
+          {
+            "change_at_word": 3560,
+            "new_kind": "music",
+            "detected_word": 3593,
+            "signed_delay_seconds": 0.66
+          },
+          {
+            "change_at_word": 4100,
+            "new_kind": "speech",
+            "detected_word": 4124,
+            "signed_delay_seconds": 0.48
+          }
+        ],
+        "full_state_changes": [
+          11,
+          477,
+          489,
+          506,
+          537,
+          545,
+          557,
+          595,
+          1118,
+          1170,
+          1174,
+          1176,
+          1183,
+          1188,
+          1190,
+          1193,
+          1203,
+          1219,
+          1233,
+          1630,
+          2115,
+          2117,
+          2124,
+          2219,
+          2447,
+          3200,
+          3320,
+          3322,
+          3345,
+          3356,
+          3497,
+          3514,
+          3581,
+          3585,
+          3588,
+          3591,
+          3593,
+          3719,
+          3853,
+          3857,
+          3873,
+          3882,
+          3884,
+          3888,
+          3902,
+          4124,
+          4147,
+          4153,
+          4489,
+          4515,
+          4631
+        ],
+        "extra_changes": [
+          11,
+          477,
+          489,
+          506,
+          537,
+          545,
+          557,
+          1118,
+          1170,
+          1174,
+          1176,
+          1188,
+          1190,
+          1193,
+          1203,
+          1219,
+          1233,
+          2115,
+          2117,
+          2124,
+          2219,
+          3320,
+          3322,
+          3345,
+          3356,
+          3497,
+          3514,
+          3581,
+          3585,
+          3588,
+          3591,
+          3719,
+          3853,
+          3857,
+          3873,
+          3882,
+          3884,
+          3888,
+          3902,
+          4147,
+          4153,
+          4489,
+          4515,
+          4631
+        ],
+        "captured": 7
+      },
+      "vote": {
+        "boundaries": [
+          {
+            "change_at_word": 620,
+            "new_kind": "speech",
+            "detected_word": 632,
+            "signed_delay_seconds": 0.24
+          },
+          {
+            "change_at_word": 1180,
+            "new_kind": "music",
+            "detected_word": 1158,
+            "signed_delay_seconds": -0.44
+          },
+          {
+            "change_at_word": 1620,
+            "new_kind": "speech",
+            "detected_word": 1590,
+            "signed_delay_seconds": -0.6
+          },
+          {
+            "change_at_word": 2440,
+            "new_kind": "music",
+            "detected_word": 2443,
+            "signed_delay_seconds": 0.06
+          },
+          {
+            "change_at_word": 3180,
+            "new_kind": "speech",
+            "detected_word": null,
+            "signed_delay_seconds": null
+          },
+          {
+            "change_at_word": 3560,
+            "new_kind": "music",
+            "detected_word": null,
+            "signed_delay_seconds": null
+          },
+          {
+            "change_at_word": 4100,
+            "new_kind": "speech",
+            "detected_word": 4116,
+            "signed_delay_seconds": 0.32
+          }
+        ],
+        "full_state_changes": [
+          632,
+          1097,
+          1134,
+          1158,
+          1219,
+          1256,
+          1577,
+          1584,
+          1590,
+          1602,
+          1668,
+          1821,
+          1886,
+          2051,
+          2113,
+          2169,
+          2194,
+          2248,
+          2306,
+          2443,
+          3235,
+          3294,
+          3399,
+          3414,
+          3714,
+          3886,
+          4116,
+          4452,
+          4545,
+          4594
+        ],
+        "extra_changes": [
+          1097,
+          1134,
+          1219,
+          1256,
+          1577,
+          1584,
+          1602,
+          1668,
+          1821,
+          1886,
+          2051,
+          2113,
+          2169,
+          2194,
+          2248,
+          2306,
+          3235,
+          3294,
+          3399,
+          3414,
+          3714,
+          3886,
+          4452,
+          4545,
+          4594
+        ],
+        "captured": 5
+      }
+    },
+    "balanced_accuracy": {
+      "trained": 0.8925233644859814,
+      "vote": 0.7894859813084112
+    },
+    "gates": {
+      "interior_speech": false,
+      "interior_music": false,
+      "all_transitions": true,
+      "speech_loss": false,
+      "music_loss": true,
+      "classification_gain": true,
+      "audio_gain": false
+    },
+    "passes_mixed_gate": false
+  },
+  "repeats": {
+    "a1_speech": {
+      "librivox-ko-hyun-01": {
+        "routing": {
+          "words": 7500,
+          "mean_music_weight": 0.004266666666666667,
+          "music_majority_words": 32,
+          "transitioning_words": 4,
+          "majority_state_changes": 1
+        },
+        "signed_pcm_sha256": {
+          "selected": "57a707cc61508af21e93522436e0351067803f7cd73699655ecd07493d8c9ff7",
+          "speech": "b2e3aff7c2b3a7f9a5528efa2076f2a831d361209a754113c3b70e67fa5b9286",
+          "music": "c9d2b47041ab78bdca2fc75f92a56ff99ea01c407199ada21ed6bb489092c807",
+          "vote": "822170fef9738787e91b14ce5379d33538105f674cdd4050ba453cb3c0f5bdba"
+        },
+        "pcm16_estoi": {
+          "selected": 0.3227363886375175,
+          "speech": 0.3227363886375175,
+          "music": 0.03211324606213644,
+          "vote": 0.325810077769284
+        },
+        "complete_one_second_blocks": 150,
+        "usable_blocks": 149,
+        "bootstrap_draws": 10000,
+        "partial_tail_samples": 0,
+        "paired": {
+          "speech": {
+            "whole_estoi_loss": 0.0,
+            "mean_block_estoi_loss": 0.0001940101499477418,
+            "block_mean_loss_95pct": [
+              0.0,
+              0.0005820304498432254
+            ]
+          },
+          "music": {
+            "whole_estoi_loss": -0.2906231425753811,
+            "mean_block_estoi_loss": -0.23232203940016866,
+            "block_mean_loss_95pct": [
+              -0.25484353798741316,
+              -0.208918392911308
+            ]
+          }
+        },
+        "selected_reaches_060": false
+      },
+      "librivox-en-spc160-duringmusic": {
+        "routing": {
+          "words": 2284,
+          "mean_music_weight": 0.0,
+          "music_majority_words": 0,
+          "transitioning_words": 0,
+          "majority_state_changes": 0
+        },
+        "signed_pcm_sha256": {
+          "selected": "29b5f6fb18eb5d8b6b89e232083474bbf9257a32e5c4d18a53a5e152a84021e1",
+          "speech": "29b5f6fb18eb5d8b6b89e232083474bbf9257a32e5c4d18a53a5e152a84021e1",
+          "music": "fa38df3422b3522a63b89fc52bb3b5289dc22c5a64cdd4ecaf129cc9ebfde082",
+          "vote": "29b5f6fb18eb5d8b6b89e232083474bbf9257a32e5c4d18a53a5e152a84021e1"
+        },
+        "pcm16_estoi": {
+          "selected": 0.3720189420289168,
+          "speech": 0.3720189420289168,
+          "music": 0.018981214890068408,
+          "vote": 0.3720189420289168
+        },
+        "complete_one_second_blocks": 45,
+        "usable_blocks": 40,
+        "bootstrap_draws": 10000,
+        "partial_tail_samples": 21760,
+        "paired": {
+          "speech": {
+            "whole_estoi_loss": 0.0,
+            "mean_block_estoi_loss": 0.0,
+            "block_mean_loss_95pct": [
+              0.0,
+              0.0
+            ]
+          },
+          "music": {
+            "whole_estoi_loss": -0.35303772713884835,
+            "mean_block_estoi_loss": -0.258505241887881,
+            "block_mean_loss_95pct": [
+              -0.31736376083501355,
+              -0.1991547569493122
+            ]
+          }
+        },
+        "selected_reaches_060": false
+      },
+      "librivox-en-spc160-withaflower": {
+        "routing": {
+          "words": 2412,
+          "mean_music_weight": 0.0,
+          "music_majority_words": 0,
+          "transitioning_words": 0,
+          "majority_state_changes": 0
+        },
+        "signed_pcm_sha256": {
+          "selected": "2543b3f91b4c1cf0f93ade6e69df047ac0ff630e8cced164f953b887fb6ca6fc",
+          "speech": "2543b3f91b4c1cf0f93ade6e69df047ac0ff630e8cced164f953b887fb6ca6fc",
+          "music": "f02ffe399a944b460ce053ca84bcc360ad4680a2dababdf9fb1d727b0cf4c9e2",
+          "vote": "03d71b4d1cc5632b477f68c68174089c618cdce8a17d89147c0847d1791efdb4"
+        },
+        "pcm16_estoi": {
+          "selected": 0.36879848405058796,
+          "speech": 0.36879848405058796,
+          "music": 0.016359558081019143,
+          "vote": 0.3687986387389029
+        },
+        "complete_one_second_blocks": 48,
+        "usable_blocks": 38,
+        "bootstrap_draws": 10000,
+        "partial_tail_samples": 7680,
+        "paired": {
+          "speech": {
+            "whole_estoi_loss": 0.0,
+            "mean_block_estoi_loss": 0.0,
+            "block_mean_loss_95pct": [
+              0.0,
+              0.0
+            ]
+          },
+          "music": {
+            "whole_estoi_loss": -0.35243892596956883,
+            "mean_block_estoi_loss": -0.29803065283993785,
+            "block_mean_loss_95pct": [
+              -0.34857218852390237,
+              -0.246074564184547
+            ]
+          }
+        },
+        "selected_reaches_060": false
+      },
+      "librivox-en-spc160-anticipation": {
+        "routing": {
+          "words": 2422,
+          "mean_music_weight": 0.014037985136251032,
+          "music_majority_words": 34,
+          "transitioning_words": 22,
+          "majority_state_changes": 5
+        },
+        "signed_pcm_sha256": {
+          "selected": "f846d4ef1907bd96f0feb84aa9bf58ec1dc592abf15b916b92a7ba845075830d",
+          "speech": "6958bdd9f0fc83c4b5cd1b9fc68519e8253703f6d9eb7387ebc286bd05d638e2",
+          "music": "d8ac1c024faaf5558f9e1c35038027ce1bd08af8d78dc474fdaddadb8139c468",
+          "vote": "6958bdd9f0fc83c4b5cd1b9fc68519e8253703f6d9eb7387ebc286bd05d638e2"
+        },
+        "pcm16_estoi": {
+          "selected": 0.38555699332575943,
+          "speech": 0.3846971346464399,
+          "music": 0.029509016323505464,
+          "vote": 0.3846971346464399
+        },
+        "complete_one_second_blocks": 48,
+        "usable_blocks": 45,
+        "bootstrap_draws": 10000,
+        "partial_tail_samples": 14080,
+        "paired": {
+          "speech": {
+            "whole_estoi_loss": -0.0008598586793195362,
+            "mean_block_estoi_loss": -0.00023918028323814878,
+            "block_mean_loss_95pct": [
+              -0.0018365721300135807,
+              0.0011190312802991343
+            ]
+          },
+          "music": {
+            "whole_estoi_loss": -0.356047977002254,
+            "mean_block_estoi_loss": -0.2824028858893945,
+            "block_mean_loss_95pct": [
+              -0.3277569378358918,
+              -0.23509336666849637
+            ]
+          }
+        },
+        "selected_reaches_060": false
+      }
+    },
+    "a1_music": {
+      "librosa-brahms": {
+        "routing": {
+          "words": 2292,
+          "mean_music_weight": 0.9550610820244329,
+          "music_majority_words": 2189,
+          "transitioning_words": 16,
+          "majority_state_changes": 4
+        },
+        "active_words": 2162,
+        "signed_pcm_sha256": {
+          "selected": "a1315686e66a9469015516765b3e4953163ed35af4426c4339561512b550ad15",
+          "speech": "2bf61399bb520e7fbace2b6c2d5f1d4ca84014dc048e77afe32b1632a5cdfab1",
+          "music": "0cd49a7ed847745aea4e6e6864eb9a9c4db0a566d1c887e3b6a32dd210e22323",
+          "vote": "aa25853b8e8ead706de9c9bc0dd1827722884e21e50621a6f07beab3213a76df"
+        },
+        "equivalent_erasure_percent": {
+          "selected": ">75",
+          "speech": ">75",
+          "music": ">75",
+          "vote": ">75"
+        },
+        "low_band_lsd_db": {
+          "selected": 10.946797370910645,
+          "speech": 26.339691162109375,
+          "music": 10.877320289611816,
+          "vote": 10.877320289611816
+        },
+        "paired": {
+          "music": {
+            "increase_db": 0.06947708129882812,
+            "bootstrap_95pct_db": [
+              0.0,
+              0.21644203532326117
+            ]
+          },
+          "speech": {
+            "increase_db": -15.39289379119873,
+            "bootstrap_95pct_db": [
+              -17.168632024099363,
+              -13.507046713875411
+            ]
+          }
+        },
+        "bootstrap_groups": 46,
+        "bootstrap_draws": 10000,
+        "stock_25pct_lsd_db": 3.6163811683654785,
+        "selected_reaches_25pct": false
+      },
+      "librosa-fishin": {
+        "routing": {
+          "words": 4500,
+          "mean_music_weight": 0.9797777777777777,
+          "music_majority_words": 4410,
+          "transitioning_words": 59,
+          "majority_state_changes": 14
+        },
+        "active_words": 4490,
+        "signed_pcm_sha256": {
+          "selected": "8600f4aad3725c192e6527dfcc1d8fc5654d98f8986870caebb749f357adabd1",
+          "speech": "6338d57e7ba6235efddb28c30dcee10e91d1a69013abacab9158bf272a57a648",
+          "music": "835f6f9a688d9f53ea7b46971d3784383ec987d1c9d3607ba3a143899618f69f",
+          "vote": "ab9f592fcfca02941c59b8722c320890885d099bb035c876962f3de17212b977"
+        },
+        "equivalent_erasure_percent": {
+          "selected": ">75",
+          "speech": ">75",
+          "music": 74.83446485339522,
+          "vote": 74.60400779578553
+        },
+        "low_band_lsd_db": {
+          "selected": 11.622762680053711,
+          "speech": 28.808650970458984,
+          "music": 11.407739639282227,
+          "vote": 11.36511516571045
+        },
+        "paired": {
+          "music": {
+            "increase_db": 0.21502304077148438,
+            "bootstrap_95pct_db": [
+              0.021408596886528863,
+              0.4607941217810114
+            ]
+          },
+          "speech": {
+            "increase_db": -17.185888290405273,
+            "bootstrap_95pct_db": [
+              -18.127766493219678,
+              -16.143983213135932
+            ]
+          }
+        },
+        "bootstrap_groups": 90,
+        "bootstrap_draws": 10000,
+        "stock_25pct_lsd_db": 3.738294760386149,
+        "selected_reaches_25pct": false
+      },
+      "librosa-vibeace": {
+        "routing": {
+          "words": 3073,
+          "mean_music_weight": 0.9655060201757241,
+          "music_majority_words": 2967,
+          "transitioning_words": 24,
+          "majority_state_changes": 6
+        },
+        "active_words": 3016,
+        "signed_pcm_sha256": {
+          "selected": "bddfa310b65cb993c5a9e5a957ac15f500cd58605ce06ef9e76977b49ebbb17c",
+          "speech": "dbc1fd7cfa360ea18a46ac05625d98274de09f741101f1b978ff31ccdb753ccb",
+          "music": "d78ce397ea9f512515b0c2ac594cc0d37ed442ce6fb884f26019c709dc301667",
+          "vote": "9cb2bc924f02b883177880a2db21e9a4d3f3c0dc4d556ce07baf831192f1a55b"
+        },
+        "equivalent_erasure_percent": {
+          "selected": ">75",
+          "speech": ">75",
+          "music": ">75",
+          "vote": ">75"
+        },
+        "low_band_lsd_db": {
+          "selected": 14.645551681518555,
+          "speech": 18.66686248779297,
+          "music": 14.72543716430664,
+          "vote": 14.538997650146484
+        },
+        "paired": {
+          "music": {
+            "increase_db": -0.07988548278808594,
+            "bootstrap_95pct_db": [
+              -0.2514499063925728,
+              0.055139978110636235
+            ]
+          },
+          "speech": {
+            "increase_db": -4.021310806274414,
+            "bootstrap_95pct_db": [
+              -5.683964524372962,
+              -2.2898110077258513
+            ]
+          }
+        },
+        "bootstrap_groups": 62,
+        "bootstrap_draws": 10000,
+        "stock_25pct_lsd_db": 4.2481913566589355,
+        "selected_reaches_25pct": false
+      }
+    },
+    "a1_median_speech_loss": 0.0,
+    "a1_median_music_loss": 0.06947708129882812,
+    "broadcast": {
+      "nov27-3205": {
+        "routing": {
+          "words": 600,
+          "mean_music_weight": 1.0,
+          "music_majority_words": 600,
+          "transitioning_words": 0,
+          "majority_state_changes": 0
+        },
+        "active_words": 600,
+        "signed_pcm_sha256": {
+          "selected": "cafb88b9e4a7463d250e6e86d8b36e5b9f187356c0379a53b5cd8dfea96ab62b",
+          "speech": "0cea10692bd3e8f7d13068d51cd195ed1f171858583cc0d7536bedd5a5fa8173",
+          "music": "cafb88b9e4a7463d250e6e86d8b36e5b9f187356c0379a53b5cd8dfea96ab62b",
+          "vote": "cafb88b9e4a7463d250e6e86d8b36e5b9f187356c0379a53b5cd8dfea96ab62b"
+        },
+        "equivalent_erasure_percent": {
+          "selected": 72.40218992706306,
+          "speech": ">75",
+          "music": 72.40218992706306,
+          "vote": 72.40218992706306
+        },
+        "low_band_lsd_db": {
+          "selected": 10.041245460510254,
+          "speech": 22.74110984802246,
+          "music": 10.041245460510254,
+          "vote": 10.041245460510254
+        },
+        "paired": {
+          "music": {
+            "increase_db": 0.0,
+            "bootstrap_95pct_db": [
+              0.0,
+              0.0
+            ]
+          },
+          "speech": {
+            "increase_db": -12.699864387512207,
+            "bootstrap_95pct_db": [
+              -13.99472225856781,
+              -11.462074552516142
+            ]
+          }
+        },
+        "bootstrap_groups": 12,
+        "bootstrap_draws": 10000,
+        "stock_25pct_lsd_db": 3.5159643491109214,
+        "selected_reaches_25pct": false
+      },
+      "nov27-6140": {
+        "routing": {
+          "words": 600,
+          "mean_music_weight": 1.0,
+          "music_majority_words": 600,
+          "transitioning_words": 0,
+          "majority_state_changes": 0
+        },
+        "active_words": 600,
+        "signed_pcm_sha256": {
+          "selected": "cafb88b9e4a7463d250e6e86d8b36e5b9f187356c0379a53b5cd8dfea96ab62b",
+          "speech": "0cea10692bd3e8f7d13068d51cd195ed1f171858583cc0d7536bedd5a5fa8173",
+          "music": "cafb88b9e4a7463d250e6e86d8b36e5b9f187356c0379a53b5cd8dfea96ab62b",
+          "vote": "cafb88b9e4a7463d250e6e86d8b36e5b9f187356c0379a53b5cd8dfea96ab62b"
+        },
+        "equivalent_erasure_percent": {
+          "selected": 72.40218992706306,
+          "speech": ">75",
+          "music": 72.40218992706306,
+          "vote": 72.40218992706306
+        },
+        "low_band_lsd_db": {
+          "selected": 10.041245460510254,
+          "speech": 22.74110984802246,
+          "music": 10.041245460510254,
+          "vote": 10.041245460510254
+        },
+        "paired": {
+          "music": {
+            "increase_db": 0.0,
+            "bootstrap_95pct_db": [
+              0.0,
+              0.0
+            ]
+          },
+          "speech": {
+            "increase_db": -12.699864387512207,
+            "bootstrap_95pct_db": [
+              -13.99472225856781,
+              -11.462074552516142
+            ]
+          }
+        },
+        "bootstrap_groups": 12,
+        "bootstrap_draws": 10000,
+        "stock_25pct_lsd_db": 3.5159643491109214,
+        "selected_reaches_25pct": false
+      },
+      "nov28": [
+        {
+          "seconds": [
+            57,
+            76
+          ],
+          "routing": {
+            "words": 950,
+            "mean_music_weight": 0.0,
+            "music_majority_words": 0,
+            "transitioning_words": 0,
+            "majority_state_changes": 0
+          },
+          "signed_pcm_sha256": {
+            "selected": "f8dd1a79e4b7069cbbe9f2653591a0a7c49c752c7656ae12a3726da294de802b",
+            "speech": "f8dd1a79e4b7069cbbe9f2653591a0a7c49c752c7656ae12a3726da294de802b",
+            "music": "a959a4c91efcd0878fdec61c961ad6c3c9633f8919c592d8ab00b106d2ae6e7a",
+            "vote": "f8dd1a79e4b7069cbbe9f2653591a0a7c49c752c7656ae12a3726da294de802b"
+          },
+          "pcm16_estoi": {
+            "selected": 0.2613091256163631,
+            "speech": 0.2613091256163631,
+            "music": 0.012741634042750404,
+            "vote": 0.2613091256163631
+          },
+          "complete_one_second_blocks": 19,
+          "usable_blocks": 19,
+          "bootstrap_draws": 10000,
+          "partial_tail_samples": 0,
+          "paired": {
+            "speech": {
+              "whole_estoi_loss": 0.0,
+              "mean_block_estoi_loss": 0.0,
+              "block_mean_loss_95pct": [
+                0.0,
+                0.0
+              ]
+            },
+            "music": {
+              "whole_estoi_loss": -0.2485674915736127,
+              "mean_block_estoi_loss": -0.24522977902280407,
+              "block_mean_loss_95pct": [
+                -0.27472962662059464,
+                -0.21556473417805433
+              ]
+            }
+          },
+          "selected_reaches_060": false,
+          "shifted_estoi": {
+            "selected": -0.009501489237686784,
+            "speech": -0.009501489237686784,
+            "music": -0.002111436085371935,
+            "vote": -0.009501489237686784
+          }
+        },
+        {
+          "seconds": [
+            95,
+            114
+          ],
+          "routing": {
+            "words": 950,
+            "mean_music_weight": 0.13789473684210526,
+            "music_majority_words": 131,
+            "transitioning_words": 29,
+            "majority_state_changes": 8
+          },
+          "signed_pcm_sha256": {
+            "selected": "981e6d7ccce43e8af196af3035f6781c92b5e92ed1ce11793df929dda89197b8",
+            "speech": "e8a161eac3cd9644f300a925ba2c2058b83a0a868bef299076e16b9260f7097a",
+            "music": "e9013fa67a40b5deb311e757ca9b5b40a6c6ea2af76488539a0b685f3da3e218",
+            "vote": "0c8e1c5757d5e1b57f8173a5f829fb04998e4cce78e1cd5c3e79c2b941f524ae"
+          },
+          "pcm16_estoi": {
+            "selected": 0.1867235733566477,
+            "speech": 0.20726477209329616,
+            "music": 0.046047516315860036,
+            "vote": 0.21186529721851605
+          },
+          "complete_one_second_blocks": 19,
+          "usable_blocks": 19,
+          "bootstrap_draws": 10000,
+          "partial_tail_samples": 0,
+          "paired": {
+            "speech": {
+              "whole_estoi_loss": 0.020541198736648475,
+              "mean_block_estoi_loss": 0.013759253952524026,
+              "block_mean_loss_95pct": [
+                0.0027342405778054977,
+                0.02784085342551584
+              ]
+            },
+            "music": {
+              "whole_estoi_loss": -0.14067605704078764,
+              "mean_block_estoi_loss": -0.13733662005123268,
+              "block_mean_loss_95pct": [
+                -0.1871421943924949,
+                -0.08750779793945211
+              ]
+            }
+          },
+          "selected_reaches_060": false,
+          "shifted_estoi": {
+            "selected": -0.011189338271740415,
+            "speech": -0.01030098673377624,
+            "music": 0.008051806889022468,
+            "vote": -0.01467729602207942
+          }
+        }
+      ]
+    },
+    "gates": {
+      "a1_speech": true,
+      "a1_music": true,
+      "nov28_speech": false,
+      "nov27_music": true
+    },
+    "all_reference_gates": false
+  },
+  "passes_all_gates": false,
+  "scorer_sha256": "6ebbd069b9a544935c785a8916c85fd6f7cf65e1e29426b79dc2ad6c045d4fd2"
+}

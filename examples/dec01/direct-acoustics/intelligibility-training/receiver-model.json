@@ -1,0 +1,48 @@
+{
+  "model_sha256": "70cabf1f23699d4621f3e130a11bf43220d8ae3e1dea3d29cec5ddf4e15c434e",
+  "model_bytes": 2573507,
+  "format": "ef0201-intelligibility-audio-v1",
+  "base_sha256": "872ea667c3fc14732eb518b9d2bb819880ccebac212450931e18a97d9fd20c30",
+  "correction_sha256": "90a1e443c06036b31abaf87bb27facbac4f431da44064456c44eefcf42176627",
+  "calibration_sha256": "109f09ffe17ecd101a8c4bd7e605081325b4e34ca2e8bcbeeeec16d174e5d597",
+  "gain": 2.374780461594655,
+  "ridge_lpc_donors": [
+    "librivox-en-spc160-duringmusic",
+    "librivox-en-spc160-withaflower",
+    "librivox-en-spc160-anticipation"
+  ],
+  "ridge_augmentation": {
+    "available_frames": 103389,
+    "available_seconds": 2067.78,
+    "distinct_speakers": 24,
+    "full_size_met": true,
+    "languages": {
+      "English": {
+        "available_frames": 103389,
+        "recordings": 576,
+        "retained_frames": 24000
+      }
+    },
+    "manifest_sha256": "1334c168b13d0f7eafa359366ba8b73bf730e8843812df72d0682929b25c5ce7",
+    "recordings": 576,
+    "retained_frames": 24000
+  },
+  "correction_donors": [
+    "librivox-en-spc160-anticipation",
+    "librivox-en-spc160-duringmusic",
+    "librivox-en-spc160-withaflower",
+    "s01",
+    "s06",
+    "s07",
+    "s12",
+    "s16",
+    "s17",
+    "s21",
+    "s22",
+    "s26",
+    "s31",
+    "s32",
+    "s37"
+  ],
+  "training_protocol_sha256": "e03b783e0d3456c7b96bd860ff0bd2827bd93096b1afb1fcbc393f86ab696490"
+}

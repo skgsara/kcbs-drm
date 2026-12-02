@@ -1,0 +1,2452 @@
+{
+  "protocol": "86f4a007ff712d00eb4340f91a4e37782a408f96dea8e96ef404568284f145ed",
+  "survey_code": "c5cfee827115d6279370357a92b16bfbc50cf56e0cb8b3eae58c4a532bc3335b",
+  "controls_code": "3a846b7e1bd41c177ca99bdc25d2c64efb52f303bf13d7028582546e1ce19a9b",
+  "controls": {
+    "clean": {
+      "expected": false,
+      "measurement": {
+        "surveyed_windows": 64,
+        "supported_windows": 64,
+        "per_pilot_half_rows": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "coefficient": {
+          "real": 4.993369882390318e-05,
+          "imag": 5.424178251735669e-07,
+          "magnitude": 4.993664481453811e-05,
+          "angle_degrees": 0.622365867676501
+        },
+        "block_bootstrap_radius95": 0.00045689272106726105,
+        "displaced_mirrors": [
+          {
+            "real": -0.0002596610788503093,
+            "imag": 0.00038819034018253634,
+            "magnitude": 0.0004670284960050509,
+            "angle_degrees": 123.77862146074726
+          },
+          {
+            "real": -0.00010736300349620744,
+            "imag": -0.00013320715710924005,
+            "magnitude": 0.0001710875834911827,
+            "angle_degrees": -128.86830191296806
+          }
+        ],
+        "pilot_offset_p05_p50_p95_hz": [
+          -9.851886213252442,
+          -9.850626536553648,
+          -9.84942311274508
+        ],
+        "supported_window_fraction_per_half": [
+          1.0,
+          1.0
+        ],
+        "cells": [
+          {
+            "later": false,
+            "pilot": 750,
+            "measured": {
+              "real": 0.00015911211693468198,
+              "imag": 0.0006034120037612352,
+              "magnitude": 0.000624037428395593,
+              "angle_degrees": 75.22806963038508
+            },
+            "independent_prediction": {
+              "real": -9.367735305628762e-05,
+              "imag": -0.00013633505239549833,
+              "magnitude": 0.00016541672523452891,
+              "angle_degrees": -124.49339673890645
+            },
+            "relative_amplitude": 12.496583034627834,
+            "relative_phase_degrees": 74.60570376270857,
+            "heldout_energy_reduction": -0.020924743552992897
+          },
+          {
+            "later": false,
+            "pilot": 2250,
+            "measured": {
+              "real": 0.0008135804575335383,
+              "imag": 0.00021757166287663662,
+              "magnitude": 0.0008421701665146934,
+              "angle_degrees": 14.971968233484947
+            },
+            "independent_prediction": {
+              "real": -0.0003308459493445985,
+              "imag": -0.0007241064453435781,
+              "magnitude": 0.0007961087779856725,
+              "angle_degrees": -114.55577304466205
+            },
+            "relative_amplitude": 16.864772746396277,
+            "relative_phase_degrees": 14.349602365808446,
+            "heldout_energy_reduction": -0.1427752290677935
+          },
+          {
+            "later": false,
+            "pilot": 3000,
+            "measured": {
+              "real": 0.00015085370712779162,
+              "imag": 0.0004323092346169149,
+              "magnitude": 0.0004578734708292896,
+              "angle_degrees": 70.76363740210465
+            },
+            "independent_prediction": {
+              "real": -0.0003948749160056832,
+              "imag": -0.00036623558963148857,
+              "magnitude": 0.0005385672719384455,
+              "angle_degrees": -137.15492851924247
+            },
+            "relative_amplitude": 9.169087601495972,
+            "relative_phase_degrees": 70.14127153442814,
+            "heldout_energy_reduction": -0.06657229964344236
+          },
+          {
+            "later": true,
+            "pilot": 750,
+            "measured": {
+              "real": -0.0006840943958701942,
+              "imag": -0.001034196924437412,
+              "magnitude": 0.0012399792018323566,
+              "angle_degrees": -123.48360042406375
+            },
+            "independent_prediction": {
+              "real": 0.0004962530943553906,
+              "imag": 0.00032039248212665426,
+              "magnitude": 0.0005906932167043893,
+              "angle_degrees": 32.84722275489256
+            },
+            "relative_amplitude": 24.831047549100855,
+            "relative_phase_degrees": -124.10596629174026,
+            "heldout_energy_reduction": -0.1448628558202698
+          },
+          {
+            "later": true,
+            "pilot": 2250,
+            "measured": {
+              "real": -0.00015162317571321712,
+              "imag": 0.00019556182877109274,
+              "magnitude": 0.0002474550793288659,
+              "angle_degrees": 127.78716989929919
+            },
+            "independent_prediction": {
+              "real": 0.0001551761514619239,
+              "imag": 0.0005218642715230699,
+              "magnitude": 0.000544446467409642,
+              "angle_degrees": 73.44017337406237
+            },
+            "relative_amplitude": 4.955380567675304,
+            "relative_phase_degrees": 127.16480403162267,
+            "heldout_energy_reduction": -0.015374904735336647
+          },
+          {
+            "later": true,
+            "pilot": 3000,
+            "measured": {
+              "real": -3.621361665565777e-05,
+              "imag": -0.0004654706831805654,
+              "magnitude": 0.00046687726752527286,
+              "angle_degrees": -94.4486501260977
+            },
+            "independent_prediction": {
+              "real": 0.0004848905311402605,
+              "imag": 0.0004113500710558169,
+              "magnitude": 0.0006358676813198714,
+              "angle_degrees": 40.30913966752424
+            },
+            "relative_amplitude": 9.349391999787505,
+            "relative_phase_degrees": -95.07101599377421,
+            "heldout_energy_reduction": -0.08047055549030535
+          }
+        ],
+        "gates": {
+          "plausible_amplitude": false,
+          "six_stable_amplitudes": false,
+          "six_stable_phases": false,
+          "all_six_predict_mirror": false,
+          "displaced_mirrors": false
+        },
+        "qualified": false
+      }
+    },
+    "static-image": {
+      "expected": true,
+      "measurement": {
+        "surveyed_windows": 64,
+        "supported_windows": 64,
+        "per_pilot_half_rows": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "coefficient": {
+          "real": 0.04005034642812156,
+          "imag": 0.030000935818165993,
+          "magnitude": 0.050040847304759585,
+          "angle_degrees": 36.83616744041549
+        },
+        "block_bootstrap_radius95": 0.00045572642224515675,
+        "displaced_mirrors": [
+          {
+            "real": -0.0002592970059288834,
+            "imag": 0.0003870894311079108,
+            "magnitude": 0.00046591111272337063,
+            "angle_degrees": 123.81667939187207
+          },
+          {
+            "real": -0.00010815511123195236,
+            "imag": -0.00013916440602461882,
+            "magnitude": 0.00017625056025380727,
+            "angle_degrees": -127.85346197998518
+          }
+        ],
+        "pilot_offset_p05_p50_p95_hz": [
+          -9.851866991465773,
+          -9.850643471732155,
+          -9.84938562713221
+        ],
+        "supported_window_fraction_per_half": [
+          1.0,
+          1.0
+        ],
+        "cells": [
+          {
+            "later": false,
+            "pilot": 750,
+            "measured": {
+              "real": 0.04015919348186506,
+              "imag": 0.030602250318056252,
+              "magnitude": 0.05049018266596831,
+              "angle_degrees": 37.308253522485174
+            },
+            "independent_prediction": {
+              "real": 0.039907040854413316,
+              "imag": 0.02986435450704649,
+              "magnitude": 0.04984427329070373,
+              "angle_degrees": 36.80927218691391
+            },
+            "relative_amplitude": 1.00897937156164,
+            "relative_phase_degrees": 0.472086082069688,
+            "heldout_energy_reduction": 0.9957951279869565
+          },
+          {
+            "later": false,
+            "pilot": 2250,
+            "measured": {
+              "real": 0.04081201310709619,
+              "imag": 0.03021739501857933,
+              "magnitude": 0.05078101392806817,
+              "angle_degrees": 36.5164109150503
+            },
+            "independent_prediction": {
+              "real": 0.03967051803733283,
+              "imag": 0.029278057631180087,
+              "magnitude": 0.04930471235090062,
+              "angle_degrees": 36.42846194157476
+            },
+            "relative_amplitude": 1.0147912488132107,
+            "relative_phase_degrees": -0.3197565253651884,
+            "heldout_energy_reduction": 0.995424890869287
+          },
+          {
+            "later": false,
+            "pilot": 3000,
+            "measured": {
+              "real": 0.04015108423617125,
+              "imag": 0.03043167173464149,
+              "magnitude": 0.050380514188573915,
+              "angle_degrees": 37.159544223755326
+            },
+            "independent_prediction": {
+              "real": 0.03960665310275973,
+              "imag": 0.029635062467549184,
+              "magnitude": 0.049466391595283044,
+              "angle_degrees": 36.8051014349567
+            },
+            "relative_amplitude": 1.0067877924157775,
+            "relative_phase_degrees": 0.32337678333984426,
+            "heldout_energy_reduction": 0.9954603415741078
+          },
+          {
+            "later": true,
+            "pilot": 750,
+            "measured": {
+              "real": 0.03931818719582222,
+              "imag": 0.028968733765849332,
+              "magnitude": 0.048837561163129116,
+              "angle_degrees": 36.381931988305986
+            },
+            "independent_prediction": {
+              "real": 0.040495553226044194,
+              "imag": 0.030319993024295652,
+              "magnitude": 0.05058845528454803,
+              "angle_degrees": 36.823079345828894
+            },
+            "relative_amplitude": 0.9759539215173118,
+            "relative_phase_degrees": -0.4542354521095008,
+            "heldout_energy_reduction": 0.9944484478215356
+          },
+          {
+            "later": true,
+            "pilot": 2250,
+            "measured": {
+              "real": 0.03984924281208718,
+              "imag": 0.03019542153312471,
+              "magnitude": 0.04999725626731705,
+              "angle_degrees": 37.152716586233936
+            },
+            "independent_prediction": {
+              "real": 0.04015532863023157,
+              "imag": 0.0305209528778698,
+              "magnitude": 0.05043787249651837,
+              "angle_degrees": 37.23745960383984
+            },
+            "relative_amplitude": 0.9991288909003267,
+            "relative_phase_degrees": 0.31654914581845073,
+            "heldout_energy_reduction": 0.9963494277115815
+          },
+          {
+            "later": true,
+            "pilot": 3000,
+            "measured": {
+              "real": 0.03996435978584517,
+              "imag": 0.02953603182684144,
+              "magnitude": 0.04969433799909874,
+              "angle_degrees": 36.46659858777487
+            },
+            "independent_prediction": {
+              "real": 0.040484155973905596,
+              "imag": 0.030410675903992407,
+              "magnitude": 0.05063374461618635,
+              "angle_degrees": 36.9129507658602
+            },
+            "relative_amplitude": 0.9930754708538301,
+            "relative_phase_degrees": -0.3695688526406217,
+            "heldout_energy_reduction": 0.9955685273460638
+          }
+        ],
+        "gates": {
+          "plausible_amplitude": true,
+          "six_stable_amplitudes": true,
+          "six_stable_phases": true,
+          "all_six_predict_mirror": true,
+          "displaced_mirrors": true
+        },
+        "qualified": true
+      }
+    },
+    "independent-mirror-tones": {
+      "expected": false,
+      "measurement": {
+        "surveyed_windows": 64,
+        "supported_windows": 64,
+        "per_pilot_half_rows": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "coefficient": {
+          "real": 0.00479011106323912,
+          "imag": 0.001511342718934892,
+          "magnitude": 0.00502287973300609,
+          "angle_degrees": 17.511167326124106
+        },
+        "block_bootstrap_radius95": 0.006390514237751688,
+        "displaced_mirrors": [
+          {
+            "real": -0.00025965186900296096,
+            "imag": 0.0003881840786308796,
+            "magnitude": 0.0004670181709304636,
+            "angle_degrees": 123.77810939881668
+          },
+          {
+            "real": -0.0001073682319502756,
+            "imag": -0.00013319965209646458,
+            "magnitude": 0.00017108502140967042,
+            "angle_degrees": -128.8712424595713
+          }
+        ],
+        "pilot_offset_p05_p50_p95_hz": [
+          -9.851886213252442,
+          -9.850626536553591,
+          -9.84942311274503
+        ],
+        "supported_window_fraction_per_half": [
+          1.0,
+          1.0
+        ],
+        "cells": [
+          {
+            "later": false,
+            "pilot": 750,
+            "measured": {
+              "real": 0.008434249491509751,
+              "imag": 0.0028201652271789327,
+              "magnitude": 0.008893250046727669,
+              "angle_degrees": 18.488421073208837
+            },
+            "independent_prediction": {
+              "real": 0.0036083758383438297,
+              "imag": 0.004466118131607195,
+              "magnitude": 0.005741653712669728,
+              "angle_degrees": 51.063710723991086
+            },
+            "relative_amplitude": 1.7705480758953474,
+            "relative_phase_degrees": 0.9772537470847324,
+            "heldout_energy_reduction": 0.021295569257264058
+          },
+          {
+            "later": false,
+            "pilot": 2250,
+            "measured": {
+              "real": 0.0032333796502832845,
+              "imag": -0.00965930661472746,
+              "magnitude": 0.010186115463717447,
+              "angle_degrees": -71.49242078615751
+            },
+            "independent_prediction": {
+              "real": 0.0036563396272993216,
+              "imag": 0.0034313242335753556,
+              "magnitude": 0.005014260211245607,
+              "angle_degrees": 43.18161472934618
+            },
+            "relative_amplitude": 2.0279433323443854,
+            "relative_phase_degrees": -89.00358811228162,
+            "heldout_energy_reduction": -0.027333347081672343
+          },
+          {
+            "later": false,
+            "pilot": 3000,
+            "measured": {
+              "real": 0.005724542962312638,
+              "imag": 0.005031409112000078,
+              "magnitude": 0.007621382406078347,
+              "angle_degrees": 41.312850145241924
+            },
+            "independent_prediction": {
+              "real": 0.004185895483036,
+              "imag": 0.0030950170379582588,
+              "magnitude": 0.0052058478137718455,
+              "angle_degrees": 36.47891972475027
+            },
+            "relative_amplitude": 1.517333245308883,
+            "relative_phase_degrees": 23.801682819117815,
+            "heldout_energy_reduction": 0.02037732259459568
+          },
+          {
+            "later": true,
+            "pilot": 750,
+            "measured": {
+              "real": 0.004293197876977779,
+              "imag": 0.0018277389750512162,
+              "magnitude": 0.004666066627450553,
+              "angle_degrees": 23.06086265958094
+            },
+            "independent_prediction": {
+              "real": 0.00442620049925072,
+              "imag": -0.0026250861280667642,
+              "magnitude": 0.005146098331681574,
+              "angle_degrees": -30.671285321344715
+            },
+            "relative_amplitude": 0.9289624429566042,
+            "relative_phase_degrees": 5.549695333456836,
+            "heldout_energy_reduction": 0.0007683867545447143
+          },
+          {
+            "later": true,
+            "pilot": 2250,
+            "measured": {
+              "real": 0.0040956474330909555,
+              "imag": 0.004160877450891352,
+              "magnitude": 0.005838426933474517,
+              "angle_degrees": 45.452651329003636
+            },
+            "independent_prediction": {
+              "real": 0.007142800945165024,
+              "imag": 0.003874046033050585,
+              "magnitude": 0.00812575153499326,
+              "angle_degrees": 28.47410755989468
+            },
+            "relative_amplitude": 1.1623664598436123,
+            "relative_phase_degrees": 27.941484002879527,
+            "heldout_energy_reduction": 0.009600541788500894
+          },
+          {
+            "later": true,
+            "pilot": 3000,
+            "measured": {
+              "real": 0.0031251581499551167,
+              "imag": 0.004768819330954248,
+              "magnitude": 0.0057016007641287735,
+              "angle_degrees": 56.761906703042
+            },
+            "independent_prediction": {
+              "real": 0.005845383041813897,
+              "imag": -0.0033918121819339945,
+              "magnitude": 0.006758172296045827,
+              "angle_degrees": -30.124660544018727
+            },
+            "relative_amplitude": 1.1351258774249973,
+            "relative_phase_degrees": 39.25073937691789,
+            "heldout_energy_reduction": -0.016140571163140383
+          }
+        ],
+        "gates": {
+          "plausible_amplitude": true,
+          "six_stable_amplitudes": false,
+          "six_stable_phases": false,
+          "all_six_predict_mirror": false,
+          "displaced_mirrors": true
+        },
+        "qualified": false
+      }
+    },
+    "pilot-dependent-phase": {
+      "expected": false,
+      "measurement": {
+        "surveyed_windows": 64,
+        "supported_windows": 64,
+        "per_pilot_half_rows": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "coefficient": {
+          "real": -0.0011071981230455948,
+          "imag": -0.0002038450576756454,
+          "magnitude": 0.001125806595830063,
+          "angle_degrees": -169.5681549483844
+        },
+        "block_bootstrap_radius95": 0.002850598357909315,
+        "displaced_mirrors": [
+          {
+            "real": -0.0002596618699101277,
+            "imag": 0.00038818436287694233,
+            "magnitude": 0.00046702396755134715,
+            "angle_degrees": 123.7791098383913
+          },
+          {
+            "real": -0.00010736320456911923,
+            "imag": -0.00013320135553137192,
+            "magnitude": 0.0001710831926600199,
+            "angle_degrees": -128.86957360623208
+          }
+        ],
+        "pilot_offset_p05_p50_p95_hz": [
+          -9.851886213252238,
+          -9.850626536553705,
+          -9.84942311274508
+        ],
+        "supported_window_fraction_per_half": [
+          1.0,
+          1.0
+        ],
+        "cells": [
+          {
+            "later": false,
+            "pilot": 750,
+            "measured": {
+              "real": 0.04017112876060172,
+              "imag": 0.030617194144812135,
+              "magnitude": 0.05050873353393412,
+              "angle_degrees": 37.31353074836089
+            },
+            "independent_prediction": {
+              "real": -0.02000430143981951,
+              "imag": -0.01527567338790695,
+              "magnitude": 0.025169788905534618,
+              "angle_degrees": -142.63394321518706
+            },
+            "relative_amplitude": 44.864485357446114,
+            "relative_phase_degrees": -153.11831430325475,
+            "heldout_energy_reduction": -1.2400753371782192
+          },
+          {
+            "later": false,
+            "pilot": 2250,
+            "measured": {
+              "real": -0.045164424471997436,
+              "imag": 0.01983686166500182,
+              "magnitude": 0.049328757521380766,
+              "angle_degrees": 156.288231367087
+            },
+            "independent_prediction": {
+              "real": 0.021110358410984447,
+              "imag": -0.014148909429310958,
+              "magnitude": 0.02541336007455658,
+              "angle_degrees": -33.83139278137846
+            },
+            "relative_amplitude": 43.81636926279546,
+            "relative_phase_degrees": -34.14361368452863,
+            "heldout_energy_reduction": -1.274552324667214
+          },
+          {
+            "later": false,
+            "pilot": 3000,
+            "measured": {
+              "real": 0.006118946980404062,
+              "imag": -0.04919704155627525,
+              "magnitude": 0.04957610724975157,
+              "angle_degrees": -82.91017082574889
+            },
+            "independent_prediction": {
+              "real": -0.007116696686437424,
+              "imag": 0.024009818165413796,
+              "magnitude": 0.025042338949526732,
+              "angle_degrees": 106.51023276490477
+            },
+            "relative_amplitude": 44.03607816242971,
+            "relative_phase_degrees": 86.6579841226355,
+            "heldout_energy_reduction": -1.2463588184352794
+          },
+          {
+            "later": true,
+            "pilot": 750,
+            "measured": {
+              "real": 0.03930547243822523,
+              "imag": 0.02896059174825788,
+              "magnitude": 0.04882249520458111,
+              "angle_degrees": 36.38309024613669
+            },
+            "independent_prediction": {
+              "real": -0.020608878724202095,
+              "imag": -0.013218008182475111,
+              "magnitude": 0.024483496943468856,
+              "angle_degrees": -147.324924891324
+            },
+            "relative_amplitude": 43.36668072954754,
+            "relative_phase_degrees": -154.04875480547892,
+            "heldout_energy_reduction": -1.2469932257848173
+          },
+          {
+            "later": true,
+            "pilot": 2250,
+            "measured": {
+              "real": -0.046160655388711634,
+              "imag": 0.01984590676364818,
+              "magnitude": 0.05024605577741211,
+              "angle_degrees": 156.7356212558765
+            },
+            "independent_prediction": {
+              "real": 0.02394182858139502,
+              "imag": -0.007422341710131972,
+              "magnitude": 0.025065959233248353,
+              "angle_degrees": -17.224254600539755
+            },
+            "relative_amplitude": 44.63116130561079,
+            "relative_phase_degrees": -33.6962237957391,
+            "heldout_energy_reduction": -1.236692178143905
+          },
+          {
+            "later": true,
+            "pilot": 3000,
+            "measured": {
+              "real": 0.005934442020938503,
+              "imag": -0.050105055925996754,
+              "magnitude": 0.050455269610290884,
+              "angle_degrees": -83.2453562815396
+            },
+            "independent_prediction": {
+              "real": -0.002306833094713769,
+              "imag": 0.02525100696352287,
+              "magnitude": 0.025356159638217045,
+              "angle_degrees": 95.21982873353666
+            },
+            "relative_amplitude": 44.81699591845965,
+            "relative_phase_degrees": 86.32279866684479,
+            "heldout_energy_reduction": -1.2523680645976514
+          }
+        ],
+        "gates": {
+          "plausible_amplitude": false,
+          "six_stable_amplitudes": false,
+          "six_stable_phases": false,
+          "all_six_predict_mirror": false,
+          "displaced_mirrors": true
+        },
+        "qualified": false
+      }
+    },
+    "half-phase-reversal": {
+      "expected": false,
+      "measurement": {
+        "surveyed_windows": 64,
+        "supported_windows": 64,
+        "per_pilot_half_rows": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "coefficient": {
+          "real": -0.0007062072244396887,
+          "imag": -0.000566461389118976,
+          "magnitude": 0.0009053215722677819,
+          "angle_degrees": -141.2662795348134
+        },
+        "block_bootstrap_radius95": 0.02542824185692916,
+        "displaced_mirrors": [
+          {
+            "real": -0.0002515625513040636,
+            "imag": 0.0003809227827678491,
+            "magnitude": 0.0004564930269458796,
+            "angle_degrees": 123.44089250168949
+          },
+          {
+            "real": -0.00011723893366394902,
+            "imag": -0.0001455355528532125,
+            "magnitude": 0.00018688382677735932,
+            "angle_degrees": -128.8538424257929
+          }
+        ],
+        "pilot_offset_p05_p50_p95_hz": [
+          -9.851884729078574,
+          -9.850626390154275,
+          -9.849385236410694
+        ],
+        "supported_window_fraction_per_half": [
+          1.0,
+          1.0
+        ],
+        "cells": [
+          {
+            "later": false,
+            "pilot": 750,
+            "measured": {
+              "real": 0.04015919348186506,
+              "imag": 0.030602250318056252,
+              "magnitude": 0.05049018266596831,
+              "angle_degrees": 37.308253522485174
+            },
+            "independent_prediction": {
+              "real": -0.040093927137614525,
+              "imag": -0.030136342911588874,
+              "magnitude": 0.05015697516199731,
+              "angle_degrees": -143.06988097663853
+            },
+            "relative_amplitude": 55.770440264107606,
+            "relative_phase_degrees": 178.5745330572986,
+            "heldout_energy_reduction": -2.9618053365989128
+          },
+          {
+            "later": false,
+            "pilot": 2250,
+            "measured": {
+              "real": 0.04081201310709619,
+              "imag": 0.03021739501857933,
+              "magnitude": 0.05078101392806817,
+              "angle_degrees": 36.5164109150503
+            },
+            "independent_prediction": {
+              "real": -0.04033055558578531,
+              "imag": -0.030722649881202428,
+              "magnitude": 0.050699456896312674,
+              "angle_degrees": -142.70089913429834
+            },
+            "relative_amplitude": 56.0916866267358,
+            "relative_phase_degrees": 177.7826904498637,
+            "heldout_energy_reduction": -2.9822242909347976
+          },
+          {
+            "later": false,
+            "pilot": 3000,
+            "measured": {
+              "real": 0.04015108423617125,
+              "imag": 0.03043167173464149,
+              "magnitude": 0.050380514188573915,
+              "angle_degrees": 37.159544223755326
+            },
+            "independent_prediction": {
+              "real": -0.040394428470123485,
+              "imag": -0.03036570239253061,
+              "magnitude": 0.050534995134259804,
+              "angle_degrees": -143.06671832552453
+            },
+            "relative_amplitude": 55.64930266973914,
+            "relative_phase_degrees": 178.42582375856875,
+            "heldout_energy_reduction": -2.9996845296027015
+          },
+          {
+            "later": true,
+            "pilot": 750,
+            "measured": {
+              "real": -0.04068295531570982,
+              "imag": -0.031031956453029967,
+              "magnitude": 0.051167227543836985,
+              "angle_degrees": -142.66450379528428
+            },
+            "independent_prediction": {
+              "real": 0.040495553226044194,
+              "imag": 0.030319993024295652,
+              "magnitude": 0.05058845528454803,
+              "angle_degrees": 36.823079345828894
+            },
+            "relative_amplitude": 56.518290418802046,
+            "relative_phase_degrees": -1.3982242604708415,
+            "heldout_energy_reduction": -2.943471397987143
+          },
+          {
+            "later": true,
+            "pilot": 2250,
+            "measured": {
+              "real": -0.0401517310391443,
+              "imag": -0.02980527568930985,
+              "magnitude": 0.05000515937736374,
+              "angle_degrees": -143.4129069973835
+            },
+            "independent_prediction": {
+              "real": 0.04015532863023157,
+              "imag": 0.0305209528778698,
+              "magnitude": 0.05043787249651837,
+              "angle_degrees": 37.23745960383984
+            },
+            "relative_amplitude": 55.234693294785295,
+            "relative_phase_degrees": -2.146627462570067,
+            "heldout_energy_reduction": -3.023725968087869
+          },
+          {
+            "later": true,
+            "pilot": 3000,
+            "measured": {
+              "real": -0.040036605887573816,
+              "imag": -0.030464645786071547,
+              "magnitude": 0.05030928794832737,
+              "angle_degrees": -142.73177555343977
+            },
+            "independent_prediction": {
+              "real": 0.040484155973905596,
+              "imag": 0.030410675903992407,
+              "magnitude": 0.05063374461618635,
+              "angle_degrees": 36.9129507658602
+            },
+            "relative_amplitude": 55.57062759733572,
+            "relative_phase_degrees": -1.4654960186263515,
+            "heldout_energy_reduction": -3.0139500366805247
+          }
+        ],
+        "gates": {
+          "plausible_amplitude": false,
+          "six_stable_amplitudes": false,
+          "six_stable_phases": false,
+          "all_six_predict_mirror": false,
+          "displaced_mirrors": false
+        },
+        "qualified": false
+      }
+    },
+    "wrong-mirror-frequency": {
+      "expected": false,
+      "measurement": {
+        "surveyed_windows": 64,
+        "supported_windows": 64,
+        "per_pilot_half_rows": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "coefficient": {
+          "real": 4.973051762286537e-05,
+          "imag": 6.838075561677909e-07,
+          "magnitude": 4.9735218666574645e-05,
+          "angle_degrees": 0.7877822294146596
+        },
+        "block_bootstrap_radius95": 0.0004568927662808669,
+        "displaced_mirrors": [
+          {
+            "real": -0.0002601501013359938,
+            "imag": 0.00038853159266639313,
+            "magnitude": 0.0004675840819842051,
+            "angle_degrees": 123.80517988227089
+          },
+          {
+            "real": -0.0001074661148936928,
+            "imag": -0.00013313560429323423,
+            "magnitude": 0.00017109662469163157,
+            "angle_degrees": -128.91022251243797
+          }
+        ],
+        "pilot_offset_p05_p50_p95_hz": [
+          -9.851886213252442,
+          -9.850626536553648,
+          -9.849423112744825
+        ],
+        "supported_window_fraction_per_half": [
+          1.0,
+          1.0
+        ],
+        "cells": [
+          {
+            "later": false,
+            "pilot": 750,
+            "measured": {
+              "real": 0.00015890894454073486,
+              "imag": 0.0006035533713457669,
+              "magnitude": 0.0006241223635777615,
+              "angle_degrees": 75.24941381710009
+            },
+            "independent_prediction": {
+              "real": -9.388058512389593e-05,
+              "imag": -0.00013619359874129453,
+              "magnitude": 0.00016541541826960935,
+              "angle_degrees": -124.57916233535457
+            },
+            "relative_amplitude": 12.548901569366437,
+            "relative_phase_degrees": 74.46163158768543,
+            "heldout_energy_reduction": -0.02091452064831767
+          },
+          {
+            "later": false,
+            "pilot": 2250,
+            "measured": {
+              "real": 0.0008133772691996784,
+              "imag": 0.0002177129500188314,
+              "magnitude": 0.0008420103981879489,
+              "angle_degrees": 14.984827898571723
+            },
+            "independent_prediction": {
+              "real": -0.0003310491511314991,
+              "imag": -0.0007239650082710325,
+              "magnitude": 0.0007960646165141134,
+              "angle_degrees": -114.57330599404239
+            },
+            "relative_amplitude": 16.929862193484947,
+            "relative_phase_degrees": 14.197045669157065,
+            "heldout_energy_reduction": -0.14280471065096312
+          },
+          {
+            "later": false,
+            "pilot": 3000,
+            "measured": {
+              "real": 0.00015065063654399173,
+              "imag": 0.00043245062138076056,
+              "magnitude": 0.00045794012078405604,
+              "angle_degrees": 70.79345446751658
+            },
+            "independent_prediction": {
+              "real": -0.0003950781262857036,
+              "imag": -0.0003660941872242658,
+              "magnitude": 0.0005386201628131073,
+              "angle_degrees": -137.1806566453814
+            },
+            "relative_amplitude": 9.207562227766418,
+            "relative_phase_degrees": 70.00567223810192,
+            "heldout_energy_reduction": -0.06656634381124871
+          },
+          {
+            "later": true,
+            "pilot": 750,
+            "measured": {
+              "real": -0.0006842975707987376,
+              "imag": -0.0010340555451033592,
+              "magnitude": 0.0012399734012308726,
+              "angle_degrees": -123.49503466685337
+            },
+            "independent_prediction": {
+              "real": 0.000496049962402716,
+              "imag": 0.00032053381696976735,
+              "magnitude": 0.0005905992660179526,
+              "angle_degrees": 32.869430683777715
+            },
+            "relative_amplitude": 24.93149591929344,
+            "relative_phase_degrees": -124.28281689626805,
+            "heldout_energy_reduction": -0.14486425102186673
+          },
+          {
+            "later": true,
+            "pilot": 2250,
+            "measured": {
+              "real": -0.00015182641572603035,
+              "imag": 0.00019570325058434338,
+              "magnitude": 0.00024769138620769936,
+              "angle_degrees": 127.80427956550886
+            },
+            "independent_prediction": {
+              "real": 0.00015497302759078362,
+              "imag": 0.0005220056482484782,
+              "magnitude": 0.0005445241372831583,
+              "angle_degrees": 73.46489980199748
+            },
+            "relative_amplitude": 4.980201009434072,
+            "relative_phase_degrees": 127.0164973360942,
+            "heldout_energy_reduction": -0.015361803785680639
+          },
+          {
+            "later": true,
+            "pilot": 3000,
+            "measured": {
+              "real": -3.641684084416166e-05,
+              "imag": -0.00046532919795031494,
+              "magnitude": 0.0004667520206299619,
+              "angle_degrees": -94.47486874782538
+            },
+            "independent_prediction": {
+              "real": 0.000484687350811823,
+              "imag": 0.0004114913985981046,
+              "magnitude": 0.0006358042144852512,
+              "angle_degrees": 40.330696285809346
+            },
+            "relative_amplitude": 9.384738483992031,
+            "relative_phase_degrees": -95.26265097724006,
+            "heldout_energy_reduction": -0.08048289692602473
+          }
+        ],
+        "gates": {
+          "plausible_amplitude": false,
+          "six_stable_amplitudes": false,
+          "six_stable_phases": false,
+          "all_six_predict_mirror": false,
+          "displaced_mirrors": false
+        },
+        "qualified": false
+      }
+    }
+  },
+  "cases": {
+    "original-3205": {
+      "input": "39d8c862b82af3797531f4df53c374c220f89e6d95e8c1746000c445633959f0",
+      "frames": 2398720,
+      "sample_rate": 12000,
+      "surveyed_windows": 99,
+      "supported_windows": 43,
+      "per_pilot_half_rows": [
+        3,
+        23,
+        22,
+        3,
+        19,
+        16
+      ],
+      "coefficient": {
+        "real": -0.05732637584496291,
+        "imag": -0.005673196516768595,
+        "magnitude": 0.05760641046130042,
+        "angle_degrees": -174.34823401258288
+      },
+      "block_bootstrap_radius95": 0.05598621514039458,
+      "displaced_mirrors": [
+        {
+          "real": 0.029066826585821673,
+          "imag": 0.027414494018967957,
+          "magnitude": 0.039955411274147326,
+          "angle_degrees": 43.324318769498575
+        },
+        {
+          "real": 0.020816030973431567,
+          "imag": -0.018078628941233493,
+          "magnitude": 0.027570708548778133,
+          "angle_degrees": -40.974167459867125
+        }
+      ],
+      "pilot_offset_p05_p50_p95_hz": [
+        -10.050924298133282,
+        -9.842091524513762,
+        -2.3154004101738224
+      ],
+      "supported_window_fraction_per_half": [
+        0.4897959183673469,
+        0.38
+      ],
+      "qualified": false,
+      "reason": "insufficient pilot observations"
+    },
+    "original-6140": {
+      "input": "b89fe1a2e518064c59fbd8fa4c97a8f297337ab8ac49044879d7d6d3c7c6718b",
+      "frames": 6979584,
+      "sample_rate": 22050,
+      "surveyed_windows": 128,
+      "supported_windows": 128,
+      "per_pilot_half_rows": [
+        51,
+        64,
+        54,
+        44,
+        64,
+        56
+      ],
+      "coefficient": {
+        "real": -0.006173711102422274,
+        "imag": -0.0020803685987338225,
+        "magnitude": 0.006514801783843448,
+        "angle_degrees": -161.37761737937834
+      },
+      "block_bootstrap_radius95": 0.011605133804319927,
+      "displaced_mirrors": [
+        {
+          "real": -0.0008538219381120309,
+          "imag": 0.000824608872468859,
+          "magnitude": 0.001187009559589032,
+          "angle_degrees": 135.99713159035468
+        },
+        {
+          "real": -0.0016831357460794217,
+          "imag": 0.007174029660637051,
+          "magnitude": 0.007368829453273464,
+          "angle_degrees": 103.20365085624906
+        }
+      ],
+      "pilot_offset_p05_p50_p95_hz": [
+        -17.840274201294413,
+        -17.382497927327677,
+        -16.597787709788783
+      ],
+      "supported_window_fraction_per_half": [
+        1.0,
+        1.0
+      ],
+      "cells": [
+        {
+          "later": false,
+          "pilot": 750,
+          "measured": {
+            "real": -0.014306128437242435,
+            "imag": -0.00728928261324763,
+            "magnitude": 0.01605611882986268,
+            "angle_degrees": -153.00017140612633
+          },
+          "independent_prediction": {
+            "real": -0.0018701823345772424,
+            "imag": 0.003164524640327704,
+            "magnitude": 0.0036758397902800347,
+            "angle_degrees": 120.58239325621577
+          },
+          "relative_amplitude": 2.464559838133751,
+          "relative_phase_degrees": 8.377445973252033,
+          "heldout_energy_reduction": -0.0004673697886099504
+        },
+        {
+          "later": false,
+          "pilot": 2250,
+          "measured": {
+            "real": 0.0017711611453049105,
+            "imag": -0.0011269275442515503,
+            "magnitude": 0.002099280232039218,
+            "angle_degrees": -32.46716265927481
+          },
+          "independent_prediction": {
+            "real": -0.014762142422511589,
+            "imag": -0.009950494416431333,
+            "magnitude": 0.0178026174489581,
+            "angle_degrees": -146.01786704455387
+          },
+          "relative_amplitude": 0.3222324027179741,
+          "relative_phase_degrees": 128.91045472010353,
+          "heldout_energy_reduction": -0.028451847372742423
+        },
+        {
+          "later": false,
+          "pilot": 3000,
+          "measured": {
+            "real": -0.014038592747016115,
+            "imag": -0.008470786589224703,
+            "magnitude": 0.016396228583328624,
+            "angle_degrees": -148.8935188711319
+          },
+          "independent_prediction": {
+            "real": 0.005161675223047052,
+            "imag": 0.010784708757262326,
+            "magnitude": 0.011956288474572222,
+            "angle_degrees": 64.42373218773288
+          },
+          "relative_amplitude": 2.5167655329116654,
+          "relative_phase_degrees": 12.48409850824644,
+          "heldout_energy_reduction": -0.052981693584346345
+        },
+        {
+          "later": true,
+          "pilot": 750,
+          "measured": {
+            "real": -0.00678246002427106,
+            "imag": -0.0012641473666117268,
+            "magnitude": 0.0068992631885837164,
+            "angle_degrees": -169.44208408562636
+          },
+          "independent_prediction": {
+            "real": -0.0062468899291722,
+            "imag": -0.004851428084070564,
+            "magnitude": 0.007909487230035943,
+            "angle_degrees": -142.16655247374595
+          },
+          "relative_amplitude": 1.0590135229737494,
+          "relative_phase_degrees": -8.064466706248025,
+          "heldout_energy_reduction": 0.006369172955282054
+        },
+        {
+          "later": true,
+          "pilot": 2250,
+          "measured": {
+            "real": 0.01347418882424306,
+            "imag": 0.019170102788282323,
+            "magnitude": 0.023431743541287454,
+            "angle_degrees": 54.89756946644351
+          },
+          "independent_prediction": {
+            "real": -0.0141643607259636,
+            "imag": -0.007915363994761308,
+            "magnitude": 0.01622596998471228,
+            "angle_degrees": -150.80255728716995
+          },
+          "relative_amplitude": 3.5966932408285412,
+          "relative_phase_degrees": -143.72481315417815,
+          "heldout_energy_reduction": -0.056953622541252136
+        },
+        {
+          "later": true,
+          "pilot": 3000,
+          "measured": {
+            "real": -0.02207452468596296,
+            "imag": -0.0179104465713303,
+            "magnitude": 0.028426549852130587,
+            "angle_degrees": -140.9454128127962
+          },
+          "independent_prediction": {
+            "real": -0.005901515629357192,
+            "imag": -0.004067831132032543,
+            "magnitude": 0.007167645139254619,
+            "angle_degrees": -145.42205445717582
+          },
+          "relative_amplitude": 4.3633790858576464,
+          "relative_phase_degrees": 20.432204566582175,
+          "heldout_energy_reduction": 0.019709296836648238
+        }
+      ],
+      "gates": {
+        "plausible_amplitude": true,
+        "six_stable_amplitudes": false,
+        "six_stable_phases": false,
+        "all_six_predict_mirror": false,
+        "displaced_mirrors": false
+      },
+      "qualified": false
+    },
+    "member": {
+      "input": "bda3f500aaab2032de0e93c493e87650767be1504b29085679cf7082e4b5b952",
+      "frames": 60341413,
+      "sample_rate": 44100,
+      "surveyed_windows": 128,
+      "supported_windows": 58,
+      "per_pilot_half_rows": [
+        6,
+        30,
+        24,
+        5,
+        28,
+        24
+      ],
+      "coefficient": {
+        "real": -0.00707103173275054,
+        "imag": -0.028729036450094426,
+        "magnitude": 0.02958643312595182,
+        "angle_degrees": -103.8272762207367
+      },
+      "block_bootstrap_radius95": 0.05776261899300722,
+      "displaced_mirrors": [
+        {
+          "real": -0.009398865925176584,
+          "imag": -0.03349536144130855,
+          "magnitude": 0.03478904883384058,
+          "angle_degrees": -105.67422674672608
+        },
+        {
+          "real": 0.009983253349346462,
+          "imag": 0.018055469092013738,
+          "magnitude": 0.020631657993721707,
+          "angle_degrees": 61.060859716310915
+        }
+      ],
+      "pilot_offset_p05_p50_p95_hz": [
+        -8.87885661920518,
+        -8.728952914960246,
+        -0.4148839809455471
+      ],
+      "supported_window_fraction_per_half": [
+        0.46875,
+        0.4375
+      ],
+      "qualified": false,
+      "reason": "insufficient pilot observations"
+    },
+    "10min-2026-11-27T12_15_02Z_3205.00_iq": {
+      "input": "8ba5576dc9ab560c14a1de3b7def1a176c2f3e95010dfabe890ab002f40bb624",
+      "frames": 7330304,
+      "sample_rate": 12000,
+      "surveyed_windows": 128,
+      "supported_windows": 55,
+      "per_pilot_half_rows": [
+        7,
+        28,
+        23,
+        11,
+        26,
+        16
+      ],
+      "coefficient": {
+        "real": 0.009304505170364597,
+        "imag": 0.04529146398268216,
+        "magnitude": 0.046237328276620145,
+        "angle_degrees": 78.39089267715293
+      },
+      "block_bootstrap_radius95": 0.060358493595368795,
+      "displaced_mirrors": [
+        {
+          "real": -0.022052121380999098,
+          "imag": -0.02099383140928274,
+          "magnitude": 0.0304472825494116,
+          "angle_degrees": -136.4083399894191
+        },
+        {
+          "real": -0.00960125208575628,
+          "imag": -0.013020789013064107,
+          "magnitude": 0.016177916680987395,
+          "angle_degrees": -126.40427164173757
+        }
+      ],
+      "pilot_offset_p05_p50_p95_hz": [
+        -11.210267392509195,
+        -8.669918306074578,
+        -1.0401758470281948
+      ],
+      "supported_window_fraction_per_half": [
+        0.453125,
+        0.40625
+      ],
+      "qualified": false,
+      "reason": "insufficient pilot observations"
+    },
+    "2026-11-27T12_09_09Z_3205.00_iq": {
+      "input": "3a557ddb03d27afe1981d437012ee74ac3e04b1d548b532766aaa5f0879b0ed8",
+      "frames": 1534464,
+      "sample_rate": 12000,
+      "surveyed_windows": 63,
+      "supported_windows": 22,
+      "per_pilot_half_rows": [
+        2,
+        11,
+        9,
+        2,
+        11,
+        9
+      ],
+      "coefficient": {
+        "real": -0.0166896933185457,
+        "imag": -0.045311992819621484,
+        "magnitude": 0.04828791314969552,
+        "angle_degrees": -110.22018457500072
+      },
+      "block_bootstrap_radius95": 0.10268159160273901,
+      "displaced_mirrors": [
+        {
+          "real": 0.008386077546515694,
+          "imag": -0.06587055999594815,
+          "magnitude": 0.0664022361882187,
+          "angle_degrees": -82.74462122345366
+        },
+        {
+          "real": 0.03078148471897882,
+          "imag": 0.04128256414262486,
+          "magnitude": 0.051495144467169546,
+          "angle_degrees": 53.29071356114375
+        }
+      ],
+      "pilot_offset_p05_p50_p95_hz": [
+        -9.502958671366537,
+        -8.858305665401076,
+        -1.3091049395155834
+      ],
+      "supported_window_fraction_per_half": [
+        0.3548387096774194,
+        0.34375
+      ],
+      "qualified": false,
+      "reason": "insufficient pilot observations"
+    },
+    "2026-11-27T12_11_22Z_3205.00_iq": {
+      "input": "7b8aac35ed341b6e193385d119e89695529202dd4a3c14e8cca81bc6d7a78094",
+      "frames": 2244096,
+      "sample_rate": 12000,
+      "surveyed_windows": 93,
+      "supported_windows": 37,
+      "per_pilot_half_rows": [
+        6,
+        17,
+        11,
+        7,
+        20,
+        13
+      ],
+      "coefficient": {
+        "real": -0.002687939226551164,
+        "imag": 0.06790956127842966,
+        "magnitude": 0.06796273633627788,
+        "angle_degrees": 92.26665022758706
+      },
+      "block_bootstrap_radius95": 0.06417997044944945,
+      "displaced_mirrors": [
+        {
+          "real": 0.015573114880710039,
+          "imag": 0.07840425326797232,
+          "magnitude": 0.07993590455856579,
+          "angle_degrees": 78.76578988354133
+        },
+        {
+          "real": -0.01889294413435086,
+          "imag": -0.036907032337986055,
+          "magnitude": 0.041461697674611095,
+          "angle_degrees": -117.10819487153172
+        }
+      ],
+      "pilot_offset_p05_p50_p95_hz": [
+        -13.725809306997599,
+        -8.8062314185986,
+        -0.9963849693295289
+      ],
+      "supported_window_fraction_per_half": [
+        0.3695652173913043,
+        0.425531914893617
+      ],
+      "qualified": false,
+      "reason": "insufficient pilot observations"
+    },
+    "20261128T1300Z-yokohama-3205khz-segment-001-iq48": {
+      "input": "f0629bddfc1d5e74fe89f32f582bc53f12d6c5cd18f2b3f462cc192004fb6401",
+      "frames": 54720000,
+      "sample_rate": 48000,
+      "surveyed_windows": 128,
+      "supported_windows": 37,
+      "per_pilot_half_rows": [
+        4,
+        16,
+        14,
+        4,
+        20,
+        16
+      ],
+      "coefficient": {
+        "real": -0.009508146349539398,
+        "imag": -0.006471132340239745,
+        "magnitude": 0.011501321696620615,
+        "angle_degrees": -145.76125837846658
+      },
+      "block_bootstrap_radius95": 0.06809193371062694,
+      "displaced_mirrors": [
+        {
+          "real": -0.05362047727688847,
+          "imag": 0.038779684206411105,
+          "magnitude": 0.06617416029350341,
+          "angle_degrees": 144.12459539277845
+        },
+        {
+          "real": -0.06759226976838663,
+          "imag": 0.008281638812312121,
+          "magnitude": 0.06809772737661623,
+          "angle_degrees": 173.01473821462838
+        }
+      ],
+      "pilot_offset_p05_p50_p95_hz": [
+        -10.51920031505931,
+        -9.09728730971915,
+        -1.3972369151246655
+      ],
+      "supported_window_fraction_per_half": [
+        0.265625,
+        0.3125
+      ],
+      "qualified": false,
+      "reason": "insufficient pilot observations"
+    },
+    "20261128T1300Z-yokohama-3205khz-segment-002-iq48": {
+      "input": "1d80f3c0d0caee3ba98513961dae58d95d38e663cd3d11793d7df9362767cec3",
+      "frames": 2625600,
+      "sample_rate": 48000,
+      "surveyed_windows": 27,
+      "supported_windows": 4,
+      "per_pilot_half_rows": [
+        0,
+        2,
+        2,
+        0,
+        2,
+        2
+      ],
+      "coefficient": {
+        "real": -0.13901191676983934,
+        "imag": 0.013104855682724867,
+        "magnitude": 0.13962825733528936,
+        "angle_degrees": 174.61455951791928
+      },
+      "block_bootstrap_radius95": 0.12833432681278784,
+      "displaced_mirrors": [
+        {
+          "real": 0.010342225523821505,
+          "imag": -0.017848191589185426,
+          "magnitude": 0.020628125745928892,
+          "angle_degrees": -59.909634279051595
+        },
+        {
+          "real": 0.09885490286030314,
+          "imag": -0.06852337205359839,
+          "magnitude": 0.1202819368696557,
+          "angle_degrees": -34.728585512356645
+        }
+      ],
+      "pilot_offset_p05_p50_p95_hz": [
+        -9.231776136331359,
+        -9.022079276839577,
+        -8.641235108934074
+      ],
+      "supported_window_fraction_per_half": [
+        0.15384615384615385,
+        0.14285714285714285
+      ],
+      "qualified": false,
+      "reason": "insufficient pilot observations"
+    },
+    "3205000-12k": {
+      "input": "e5569bdc82b8d33a6e1691a254593d54f07caa2d879aab082a7aa192a4462712",
+      "frames": 3600000,
+      "sample_rate": 12000,
+      "surveyed_windows": 128,
+      "supported_windows": 2,
+      "per_pilot_half_rows": [
+        0,
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "coefficient": {
+        "real": 0.07502215466055127,
+        "imag": -0.09673669512602194,
+        "magnitude": 0.12241859284363872,
+        "angle_degrees": -52.20536890632296
+      },
+      "block_bootstrap_radius95": 0.295443371825323,
+      "displaced_mirrors": [
+        {
+          "real": 0.14026265764974147,
+          "imag": -0.07125799344166893,
+          "magnitude": 0.15732550575256865,
+          "angle_degrees": -26.932051219551987
+        },
+        {
+          "real": 0.12707564228234575,
+          "imag": 0.06995207463528022,
+          "magnitude": 0.14505692540258294,
+          "angle_degrees": 28.831722584408887
+        }
+      ],
+      "pilot_offset_p05_p50_p95_hz": [
+        11.281707945811604,
+        11.38518516769932,
+        11.90375959187379
+      ],
+      "supported_window_fraction_per_half": [
+        0.03125,
+        0.0
+      ],
+      "qualified": false,
+      "reason": "insufficient pilot observations"
+    },
+    "58-02_2026-11-27T13_58_03Z_3205.00_iq": {
+      "input": "0cee2d9e0b63354b8a7ada075c1cbd326fcf02a3117ddd2ba4ffbbf26fe4cf09",
+      "frames": 2891776,
+      "sample_rate": 12000,
+      "surveyed_windows": 120,
+      "supported_windows": 10,
+      "per_pilot_half_rows": [
+        3,
+        9,
+        6,
+        1,
+        1,
+        0
+      ],
+      "coefficient": {
+        "real": -0.06157021349547375,
+        "imag": 0.03363900611922314,
+        "magnitude": 0.0701603443732095,
+        "angle_degrees": 151.34992785130532
+      },
+      "block_bootstrap_radius95": 0.1740810937671206,
+      "displaced_mirrors": [
+        {
+          "real": -0.014350845277888158,
+          "imag": -0.004925087613335384,
+          "magnitude": 0.015172450302733387,
+          "angle_degrees": -161.05821696917405
+        },
+        {
+          "real": 0.05194880484850211,
+          "imag": 0.07376430982373886,
+          "magnitude": 0.09022112684377365,
+          "angle_degrees": 54.84472794410816
+        }
+      ],
+      "pilot_offset_p05_p50_p95_hz": [
+        -13.346125801276623,
+        -8.540352395072205,
+        31.674823515857277
+      ],
+      "supported_window_fraction_per_half": [
+        0.15,
+        0.016666666666666666
+      ],
+      "qualified": false,
+      "reason": "insufficient pilot observations"
+    },
+    "7l4iou-3205-43900392-iq12": {
+      "input": "b452351d8987cd788a03b9058c9c71d4a9c306e702917ef1e96e3bdfae22b06a",
+      "frames": 288000,
+      "sample_rate": 12000,
+      "surveyed_windows": 12,
+      "supported_windows": 5,
+      "per_pilot_half_rows": [
+        1,
+        2,
+        3,
+        0,
+        2,
+        2
+      ],
+      "coefficient": {
+        "real": -0.020997411787559764,
+        "imag": -0.0607439367744962,
+        "magnitude": 0.06427065548631308,
+        "angle_degrees": -109.06877876142381
+      },
+      "block_bootstrap_radius95": 0.08530704331718311,
+      "displaced_mirrors": [
+        {
+          "real": 0.0028198970184013525,
+          "imag": 0.03033825211807587,
+          "magnitude": 0.030469022970458438,
+          "angle_degrees": 84.68969707738519
+        },
+        {
+          "real": -0.08163483343129832,
+          "imag": -0.022841874158005322,
+          "magnitude": 0.08477026155678637,
+          "angle_degrees": -164.36808871854
+        }
+      ],
+      "pilot_offset_p05_p50_p95_hz": [
+        -13.293782748264283,
+        -8.428186731040341,
+        -8.080637705136201
+      ],
+      "supported_window_fraction_per_half": [
+        0.5,
+        0.3333333333333333
+      ],
+      "qualified": false,
+      "reason": "insufficient pilot observations"
+    },
+    "7l4iou-3205-43903388-iq12": {
+      "input": "3aa64f7a3084906c0144d7fc04f4525b038c9a7ef2c9bbfd6a33af871ad306a1",
+      "frames": 192000,
+      "sample_rate": 12000,
+      "surveyed_windows": 8,
+      "supported_windows": 4,
+      "per_pilot_half_rows": [
+        0,
+        2,
+        2,
+        2,
+        2,
+        0
+      ],
+      "coefficient": {
+        "real": 0.008751695531316328,
+        "imag": 0.07113912762700501,
+        "magnitude": 0.0716754327102681,
+        "angle_degrees": 82.98658407874747
+      },
+      "block_bootstrap_radius95": 0.08994526984014267,
+      "displaced_mirrors": [
+        {
+          "real": -0.029110644779250235,
+          "imag": -0.058620541999270026,
+          "magnitude": 0.06545072638062828,
+          "angle_degrees": -116.40874675033861
+        },
+        {
+          "real": -0.07738877815317857,
+          "imag": -0.08058609697815254,
+          "magnitude": 0.11172798221669492,
+          "angle_degrees": -133.84052532770679
+        }
+      ],
+      "pilot_offset_p05_p50_p95_hz": [
+        -13.441397991517045,
+        -8.0632216222848,
+        -0.497375521134012
+      ],
+      "supported_window_fraction_per_half": [
+        0.5,
+        0.5
+      ],
+      "qualified": false,
+      "reason": "insufficient pilot observations"
+    },
+    "KCBS2_20261127T061722Z_3205kHz_IQ": {
+      "input": "c3a47ab1cbe110e3cb428660273dc3204acad4dd489a1a2d0509b5c49fa7190c",
+      "frames": 360000,
+      "sample_rate": 12000,
+      "surveyed_windows": 15,
+      "supported_windows": 8,
+      "per_pilot_half_rows": [
+        2,
+        2,
+        0,
+        2,
+        6,
+        4
+      ],
+      "coefficient": {
+        "real": 0.010919368386922802,
+        "imag": -0.09898538345608754,
+        "magnitude": 0.0995858360607472,
+        "angle_degrees": -83.70498649282926
+      },
+      "block_bootstrap_radius95": 0.16617793371049489,
+      "displaced_mirrors": [
+        {
+          "real": 0.056838101385318196,
+          "imag": -0.10768557704167224,
+          "magnitude": 0.12176515623069531,
+          "angle_degrees": -62.17421956022835
+        },
+        {
+          "real": -0.06684353589022969,
+          "imag": 0.0507928743277271,
+          "magnitude": 0.08395221481760147,
+          "angle_degrees": 142.76962865112984
+        }
+      ],
+      "pilot_offset_p05_p50_p95_hz": [
+        -13.748242721993279,
+        -8.731406919959682,
+        -1.1703842433599903
+      ],
+      "supported_window_fraction_per_half": [
+        0.2857142857142857,
+        0.75
+      ],
+      "qualified": false,
+      "reason": "insufficient pilot observations"
+    },
+    "hl5ntr.ddns.net_2026-03-16T19_49_43Z_3205.000_iq": {
+      "input": "68477aaba22732c2f7c6cdfc6bf9ea11d2815efaab9401e7dc2a6798f5f43d35",
+      "frames": 1047040,
+      "sample_rate": 12000,
+      "surveyed_windows": 43,
+      "supported_windows": 43,
+      "per_pilot_half_rows": [
+        21,
+        21,
+        20,
+        22,
+        22,
+        21
+      ],
+      "coefficient": {
+        "real": -0.0027947642913089088,
+        "imag": 0.003234170999285243,
+        "magnitude": 0.004274408672154909,
+        "angle_degrees": 130.83148396416286
+      },
+      "block_bootstrap_radius95": 0.015699191560325787,
+      "displaced_mirrors": [
+        {
+          "real": -0.004074319746602317,
+          "imag": 0.015120505304875699,
+          "magnitude": 0.01565981360273256,
+          "angle_degrees": 105.08055139966977
+        },
+        {
+          "real": -0.0015736026900986305,
+          "imag": -0.0031047718941708677,
+          "magnitude": 0.0034807806511067316,
+          "angle_degrees": -116.87742298937735
+        }
+      ],
+      "pilot_offset_p05_p50_p95_hz": [
+        31.01803458054177,
+        31.612564452631432,
+        31.960111024638763
+      ],
+      "supported_window_fraction_per_half": [
+        1.0,
+        1.0
+      ],
+      "cells": [
+        {
+          "later": false,
+          "pilot": 750,
+          "measured": {
+            "real": 0.0028737066623831377,
+            "imag": 0.014578031572567145,
+            "magnitude": 0.014858573098120484,
+            "angle_degrees": 78.84849840372445
+          },
+          "independent_prediction": {
+            "real": -0.006123517921924402,
+            "imag": -0.001609248307465356,
+            "magnitude": 0.006331441530584441,
+            "angle_degrees": -165.27572340874758
+          },
+          "relative_amplitude": 3.476170445496886,
+          "relative_phase_degrees": -51.9829855604384,
+          "heldout_energy_reduction": -0.009917016320375227
+        },
+        {
+          "later": false,
+          "pilot": 2250,
+          "measured": {
+            "real": -0.012077511316508902,
+            "imag": -0.0014091430923849982,
+            "magnitude": 0.012159439290329836,
+            "angle_degrees": -173.34510643072582
+          },
+          "independent_prediction": {
+            "real": -0.005403635732321537,
+            "imag": 0.005090001295469519,
+            "magnitude": 0.007423435344603164,
+            "angle_degrees": 136.71194996909185
+          },
+          "relative_amplitude": 2.844706770679405,
+          "relative_phase_degrees": 55.823409605111344,
+          "heldout_energy_reduction": 0.008969247088417065
+        },
+        {
+          "later": false,
+          "pilot": 3000,
+          "measured": {
+            "real": 0.009747961906517702,
+            "imag": -0.002577645379402824,
+            "magnitude": 0.010083006348945584,
+            "angle_degrees": -14.811662140348634
+          },
+          "independent_prediction": {
+            "real": -0.005520660987987961,
+            "imag": 0.006440036013685843,
+            "magnitude": 0.008482438423110588,
+            "angle_degrees": 130.60452621188193
+          },
+          "relative_amplitude": 2.3589242681987908,
+          "relative_phase_degrees": -145.64314610451146,
+          "heldout_energy_reduction": -0.012888501622604132
+        },
+        {
+          "later": true,
+          "pilot": 750,
+          "measured": {
+            "real": -0.004833424715574544,
+            "imag": 0.01279224564247899,
+            "magnitude": 0.013674923877618098,
+            "angle_degrees": 110.6985807686802
+          },
+          "independent_prediction": {
+            "real": -0.0013438911990964644,
+            "imag": -0.0019838046141312697,
+            "magnitude": 0.002396147804718534,
+            "angle_degrees": -124.11493930566414
+          },
+          "relative_amplitude": 3.199255131289071,
+          "relative_phase_degrees": -20.132903195482648,
+          "heldout_energy_reduction": -0.005820196985684145
+        },
+        {
+          "later": true,
+          "pilot": 2250,
+          "measured": {
+            "real": -0.006233157160541585,
+            "imag": -0.0001456539876282216,
+            "magnitude": 0.006234858721103698,
+            "angle_degrees": -178.66137816489407
+          },
+          "independent_prediction": {
+            "real": 0.006479395956704627,
+            "imag": 0.005579523585052965,
+            "magnitude": 0.008550652337682929,
+            "angle_degrees": 40.73232876148375
+          },
+          "relative_amplitude": 1.458648248053559,
+          "relative_phase_degrees": 50.50713787094306,
+          "heldout_energy_reduction": -0.023293666062383478
+        },
+        {
+          "later": true,
+          "pilot": 3000,
+          "measured": {
+            "real": -0.006010894714343258,
+            "imag": -0.003112676176689642,
+            "magnitude": 0.0067690182632233285,
+            "angle_degrees": -152.62311340010967
+          },
+          "independent_prediction": {
+            "real": -0.00509082447600143,
+            "imag": 0.006061645107359578,
+            "magnitude": 0.007915809197614072,
+            "angle_degrees": 130.02495301125975
+          },
+          "relative_amplitude": 1.5836151342568705,
+          "relative_phase_degrees": 76.5454026357275,
+          "heldout_energy_reduction": -0.0035810288909070565
+        }
+      ],
+      "gates": {
+        "plausible_amplitude": false,
+        "six_stable_amplitudes": false,
+        "six_stable_phases": false,
+        "all_six_predict_mirror": false,
+        "displaced_mirrors": false
+      },
+      "qualified": false
+    },
+    "hl5ntr.ddns.net_2026-03-16T19_51_14Z_3205.000_iq": {
+      "input": "b6743c6b985029761231e9987d13b29c56fd0fc0549165f6bb311015ba231f1b",
+      "frames": 1340928,
+      "sample_rate": 12000,
+      "surveyed_windows": 55,
+      "supported_windows": 55,
+      "per_pilot_half_rows": [
+        26,
+        26,
+        27,
+        26,
+        28,
+        28
+      ],
+      "coefficient": {
+        "real": 0.002191207423854323,
+        "imag": 0.000705409085134611,
+        "magnitude": 0.002301953942142359,
+        "angle_degrees": 17.84477479411288
+      },
+      "block_bootstrap_radius95": 0.010919579570699464,
+      "displaced_mirrors": [
+        {
+          "real": -0.005845756340004808,
+          "imag": 0.0046563471055905544,
+          "magnitude": 0.007473582511382874,
+          "angle_degrees": 141.46146584184277
+        },
+        {
+          "real": 0.007894986051179952,
+          "imag": 0.004141100072203107,
+          "magnitude": 0.008915128409413215,
+          "angle_degrees": 27.678034087932478
+        }
+      ],
+      "pilot_offset_p05_p50_p95_hz": [
+        31.053370382227172,
+        31.661704021737478,
+        31.907376363262756
+      ],
+      "supported_window_fraction_per_half": [
+        1.0,
+        1.0
+      ],
+      "cells": [
+        {
+          "later": false,
+          "pilot": 750,
+          "measured": {
+            "real": -0.01661027103154883,
+            "imag": -0.0013242892186506275,
+            "magnitude": 0.01666297829549521,
+            "angle_degrees": -175.44161401870613
+          },
+          "independent_prediction": {
+            "real": 0.017994835619552254,
+            "imag": -0.0029210776024163666,
+            "magnitude": 0.01823038132717045,
+            "angle_degrees": -9.220321641151344
+          },
+          "relative_amplitude": 7.238623671152811,
+          "relative_phase_degrees": 166.713611187181,
+          "heldout_energy_reduction": -0.1362323414651354
+        },
+        {
+          "later": false,
+          "pilot": 2250,
+          "measured": {
+            "real": 0.007258059593897481,
+            "imag": 0.008064511084397076,
+            "magnitude": 0.010849689769709113,
+            "angle_degrees": 48.01278900385943
+          },
+          "independent_prediction": {
+            "real": 0.0033578814231475552,
+            "imag": 0.0077760473934288706,
+            "magnitude": 0.008470081505910753,
+            "angle_degrees": 66.64416949229135
+          },
+          "relative_amplitude": 4.713252324940799,
+          "relative_phase_degrees": 30.168014209746556,
+          "heldout_energy_reduction": 0.015269041995099042
+        },
+        {
+          "later": false,
+          "pilot": 3000,
+          "measured": {
+            "real": -0.019120439376054277,
+            "imag": -0.010605434792849092,
+            "magnitude": 0.021864730711324595,
+            "angle_degrees": -150.98441001071964
+          },
+          "independent_prediction": {
+            "real": 0.013543177827762987,
+            "imag": 0.0015149912779366561,
+            "magnitude": 0.0136276507236807,
+            "angle_degrees": 6.382787947982306
+          },
+          "relative_amplitude": 9.498335440619524,
+          "relative_phase_degrees": -168.8291848048325,
+          "heldout_energy_reduction": -0.04706858304231809
+        },
+        {
+          "later": true,
+          "pilot": 750,
+          "measured": {
+            "real": -0.00032347609457329847,
+            "imag": 0.01164282775209701,
+            "magnitude": 0.011647320500817375,
+            "angle_degrees": 91.59145602542308
+          },
+          "independent_prediction": {
+            "real": -0.005287273434862372,
+            "imag": -0.0008147162334946814,
+            "magnitude": 0.005349675029020091,
+            "angle_degrees": -171.2401870623885
+          },
+          "relative_amplitude": 5.0597539279945645,
+          "relative_phase_degrees": 73.7466812313102,
+          "heldout_energy_reduction": -0.005069630782305046
+        },
+        {
+          "later": true,
+          "pilot": 2250,
+          "measured": {
+            "real": 0.02755987519829447,
+            "imag": -0.008722432953721014,
+            "magnitude": 0.02890722327685115,
+            "angle_degrees": -17.56207380040378
+          },
+          "independent_prediction": {
+            "real": -0.01782558991178916,
+            "imag": -0.005817833036646905,
+            "magnitude": 0.018750968960178555,
+            "angle_degrees": -161.92459406473242
+          },
+          "relative_amplitude": 12.557689685983929,
+          "relative_phase_degrees": -35.40684859451666,
+          "heldout_energy_reduction": -0.1754368533095283
+        },
+        {
+          "later": true,
+          "pilot": 3000,
+          "measured": {
+            "real": 0.007457381790190697,
+            "imag": 0.003470063140791204,
+            "magnitude": 0.008225197952982379,
+            "angle_degrees": 24.953464519343708
+          },
+          "independent_prediction": {
+            "real": -0.004471261795742843,
+            "imag": 0.00345068794168452,
+            "magnitude": 0.005647957977619563,
+            "angle_degrees": 142.34090255008425
+          },
+          "relative_amplitude": 3.5731374995832605,
+          "relative_phase_degrees": 7.108689725230827,
+          "heldout_energy_reduction": -0.00878628178366947
+        }
+      ],
+      "gates": {
+        "plausible_amplitude": false,
+        "six_stable_amplitudes": false,
+        "six_stable_phases": false,
+        "all_six_predict_mirror": false,
+        "displaced_mirrors": false
+      },
+      "qualified": false
+    },
+    "hl5ntr.ddns.net_2026-03-16T19_53_42Z_3205.000_iq": {
+      "input": "11b057d569cfc2e803d6bf1799c99f12693f56aa36cf7bb47d09a47267633beb",
+      "frames": 10921472,
+      "sample_rate": 12000,
+      "surveyed_windows": 128,
+      "supported_windows": 128,
+      "per_pilot_half_rows": [
+        64,
+        64,
+        64,
+        64,
+        63,
+        64
+      ],
+      "coefficient": {
+        "real": -0.0037272451392643194,
+        "imag": 0.0021208216037842758,
+        "magnitude": 0.004288384381471372,
+        "angle_degrees": 150.35990176239932
+      },
+      "block_bootstrap_radius95": 0.010918406460177128,
+      "displaced_mirrors": [
+        {
+          "real": -0.0009547213750550491,
+          "imag": 0.0023692570516341315,
+          "magnitude": 0.00255438287668569,
+          "angle_degrees": 111.94757865778395
+        },
+        {
+          "real": -0.004547789968927793,
+          "imag": 0.004637395657982796,
+          "magnitude": 0.0064952160926452585,
+          "angle_degrees": 134.44107118197076
+        }
+      ],
+      "pilot_offset_p05_p50_p95_hz": [
+        30.92199413367382,
+        31.365234162423803,
+        31.549629181616137
+      ],
+      "supported_window_fraction_per_half": [
+        1.0,
+        1.0
+      ],
+      "cells": [
+        {
+          "later": false,
+          "pilot": 750,
+          "measured": {
+            "real": -0.014657418444264613,
+            "imag": 0.011683256025322357,
+            "magnitude": 0.0187440226953421,
+            "angle_degrees": 141.44206252421367
+          },
+          "independent_prediction": {
+            "real": 0.0072011535270020315,
+            "imag": 0.006992104637251725,
+            "magnitude": 0.010037237636806796,
+            "angle_degrees": 44.15616605128184
+          },
+          "relative_amplitude": 4.370882138347613,
+          "relative_phase_degrees": -8.917839238185621,
+          "heldout_energy_reduction": -0.01247344060337241
+        },
+        {
+          "later": false,
+          "pilot": 2250,
+          "measured": {
+            "real": -0.0059404247862568675,
+            "imag": -0.006021975978435031,
+            "magnitude": 0.008458891258671167,
+            "angle_degrees": -134.60940392870768
+          },
+          "independent_prediction": {
+            "real": 0.009682157321154001,
+            "imag": 0.0029946451330598364,
+            "magnitude": 0.010134696338052512,
+            "angle_degrees": 17.186589141756524
+          },
+          "relative_amplitude": 1.9725123744082074,
+          "relative_phase_degrees": 75.03069430889305,
+          "heldout_energy_reduction": -0.025379066820959695
+        },
+        {
+          "later": false,
+          "pilot": 3000,
+          "measured": {
+            "real": -0.024058402581643157,
+            "imag": -0.003590340108172151,
+            "magnitude": 0.02432482840376811,
+            "angle_degrees": -171.51214230736417
+          },
+          "independent_prediction": {
+            "real": 0.004668519118053614,
+            "imag": 0.0026655794848218684,
+            "magnitude": 0.005375907806643945,
+            "angle_degrees": 29.725025544391112
+          },
+          "relative_amplitude": 5.6722593499004645,
+          "relative_phase_degrees": 38.127955930236546,
+          "heldout_energy_reduction": -0.013636076702066235
+        },
+        {
+          "later": true,
+          "pilot": 750,
+          "measured": {
+            "real": 0.006988838300736404,
+            "imag": -0.0017622908455085403,
+            "magnitude": 0.007207602223902434,
+            "angle_degrees": -14.152550393334359
+          },
+          "independent_prediction": {
+            "real": -0.01450031241733775,
+            "imag": -0.004873143032273889,
+            "magnitude": 0.015297273718326378,
+            "angle_degrees": -161.42396592708724
+          },
+          "relative_amplitude": 1.6807267219431157,
+          "relative_phase_degrees": -164.51245215573365,
+          "heldout_energy_reduction": -0.03505137767601241
+        },
+        {
+          "later": true,
+          "pilot": 2250,
+          "measured": {
+            "real": 0.0026750859602503933,
+            "imag": 0.006469652476507522,
+            "magnitude": 0.007000891947567016,
+            "angle_degrees": 67.5357778817402
+          },
+          "independent_prediction": {
+            "real": -0.019655723662407427,
+            "imag": 0.0035626067253928446,
+            "magnitude": 0.019975976556172104,
+            "angle_degrees": 169.72665013437708
+          },
+          "relative_amplitude": 1.632524355282948,
+          "relative_phase_degrees": -82.82412388065909,
+          "heldout_energy_reduction": -0.05432240803996313
+        },
+        {
+          "later": true,
+          "pilot": 3000,
+          "measured": {
+            "real": 0.012277221972494564,
+            "imag": 0.007578044393634195,
+            "magnitude": 0.014427644859567134,
+            "angle_degrees": 31.684719653170493
+          },
+          "independent_prediction": {
+            "real": -0.009784442843289637,
+            "imag": 0.001785673561825468,
+            "magnitude": 0.009946052072204541,
+            "angle_degrees": 169.65727064467657
+          },
+          "relative_amplitude": 3.3643543992707383,
+          "relative_phase_degrees": -118.6751821092288,
+          "heldout_energy_reduction": -0.023540331208197207
+        }
+      ],
+      "gates": {
+        "plausible_amplitude": false,
+        "six_stable_amplitudes": false,
+        "six_stable_phases": false,
+        "all_six_predict_mirror": false,
+        "displaced_mirrors": false
+      },
+      "qualified": false
+    },
+    "jl1edu-3205-43897717-iq12": {
+      "input": "6b8c4c9e62fdab34da385232c4c9155cfd1c64a70379e44d10ba4781287b5383",
+      "frames": 288000,
+      "sample_rate": 12000,
+      "surveyed_windows": 12,
+      "supported_windows": 5,
+      "per_pilot_half_rows": [
+        1,
+        3,
+        2,
+        1,
+        2,
+        1
+      ],
+      "coefficient": {
+        "real": 0.10488962247448773,
+        "imag": -0.08856333493339329,
+        "magnitude": 0.13727817451206495,
+        "angle_degrees": -40.17600553504991
+      },
+      "block_bootstrap_radius95": 0.12496922942256475,
+      "displaced_mirrors": [
+        {
+          "real": 0.13888707097525882,
+          "imag": -0.07284829636068277,
+          "magnitude": 0.1568326903637773,
+          "angle_degrees": -27.677666261921242
+        },
+        {
+          "real": 0.06096686911060264,
+          "imag": 0.04590571578465866,
+          "magnitude": 0.07631706146630131,
+          "angle_degrees": 36.97834583128063
+        }
+      ],
+      "pilot_offset_p05_p50_p95_hz": [
+        -13.101865756624079,
+        -8.065860497491485,
+        -0.35061462236458296
+      ],
+      "supported_window_fraction_per_half": [
+        0.5,
+        0.3333333333333333
+      ],
+      "qualified": false,
+      "reason": "insufficient pilot observations"
+    },
+    "jl1edu-3205-43900392-iq12": {
+      "input": "97116019f94aa5457d9fdf2e521f79dba07b956a959e8a49c0d4358b46091671",
+      "frames": 288000,
+      "sample_rate": 12000,
+      "surveyed_windows": 12,
+      "supported_windows": 2,
+      "per_pilot_half_rows": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "coefficient": {
+        "real": 0.22367525248265838,
+        "imag": 0.04894846600878617,
+        "magnitude": 0.22896849324261684,
+        "angle_degrees": 12.343855236902733
+      },
+      "block_bootstrap_radius95": 0.2342402002290182,
+      "displaced_mirrors": [
+        {
+          "real": 0.16814985894487594,
+          "imag": 0.16294543358534946,
+          "magnitude": 0.23414864806250582,
+          "angle_degrees": 44.0994524564772
+        },
+        {
+          "real": 0.07871948233745422,
+          "imag": -0.031010869434044484,
+          "magnitude": 0.08460751102905771,
+          "angle_degrees": -21.50153782580383
+        }
+      ],
+      "pilot_offset_p05_p50_p95_hz": [
+        -8.97254363555444,
+        -5.056239214769732,
+        -1.3316734474697285
+      ],
+      "supported_window_fraction_per_half": [
+        0.16666666666666666,
+        0.16666666666666666
+      ],
+      "qualified": false,
+      "reason": "insufficient pilot observations"
+    },
+    "yokohama-3205": {
+      "input": "7198cdfe27c6ada997f42ece81708533ce5a56a40780915bb6658c81714aa0f3",
+      "frames": 1080000,
+      "sample_rate": 12000,
+      "surveyed_windows": 45,
+      "supported_windows": 1,
+      "per_pilot_half_rows": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "coefficient": {
+        "real": -0.18624473820489712,
+        "imag": -0.14754561875730943,
+        "magnitude": 0.23760642273197913,
+        "angle_degrees": -141.61325523436182
+      },
+      "block_bootstrap_radius95": null,
+      "displaced_mirrors": [
+        {
+          "real": 0.00016027241827595992,
+          "imag": -0.0008330425357543785,
+          "magnitude": 0.0008483201721261313,
+          "angle_degrees": -79.10970214713669
+        },
+        {
+          "real": -0.31832894146304497,
+          "imag": 0.10327089069562807,
+          "magnitude": 0.33466130914411224,
+          "angle_degrees": 162.0261257835288
+        }
+      ],
+      "pilot_offset_p05_p50_p95_hz": [
+        6.447772412041024,
+        6.585936227846901,
+        6.724100043652777
+      ],
+      "supported_window_fraction_per_half": [
+        0.045454545454545456,
+        0.0
+      ],
+      "qualified": false,
+      "reason": "insufficient pilot observations"
+    },
+    "yokohama-3205khz-iq48": {
+      "input": "b09928f6a61be8a9599727630b8ebf26e492533a332adc5bb509a38230be15e6",
+      "frames": 5760000,
+      "sample_rate": 48000,
+      "surveyed_windows": 60,
+      "supported_windows": 15,
+      "per_pilot_half_rows": [
+        2,
+        5,
+        5,
+        3,
+        9,
+        6
+      ],
+      "coefficient": {
+        "real": -0.04177893945316082,
+        "imag": 0.05878608465742194,
+        "magnitude": 0.07211992464763435,
+        "angle_degrees": 125.40119389096603
+      },
+      "block_bootstrap_radius95": 0.12622764461191346,
+      "displaced_mirrors": [
+        {
+          "real": -0.02780938442018067,
+          "imag": -0.10877441318445266,
+          "magnitude": 0.11227303694766351,
+          "angle_degrees": -104.34111095716727
+        },
+        {
+          "real": 0.027490193011162234,
+          "imag": 0.0017265257272353594,
+          "magnitude": 0.027544357006068568,
+          "angle_degrees": 3.5937498860352997
+        }
+      ],
+      "pilot_offset_p05_p50_p95_hz": [
+        -11.856881936372082,
+        -8.453025428747196,
+        -0.36279830301265975
+      ],
+      "supported_window_fraction_per_half": [
+        0.2,
+        0.3
+      ],
+      "qualified": false,
+      "reason": "insufficient pilot observations"
+    }
+  },
+  "signed_pilot_projections_sha256": "7525c9165886bd50f745459e1e762c44b41d87338321fe991e28fa7ee90d13e0"
+}

@@ -1,0 +1,428 @@
+{
+  "protocol_sha256": "44a2ffa120b11ed5087fa2b14fa963f60f123df0f6d8cce33738a6361d9fe2a1",
+  "fit_sha256": "77c72bfd6852503ce7f52792165b0ee1f0eaa36dcee130b85b28b964950fdb4a",
+  "input_waveform_manifest_sha256": "06a3f8e239adf1bd96f40ae7f423b3f7ea6c6279146fda195c7521f1a0c10506",
+  "input_features_manifest_sha256": "960217b79c93c01db96cc0e67afe92c7e2aba533e80380bfa4b81459ca3e9afe",
+  "weights_sha256": "c72dc086c4b7fb7aeff1632aa979d5a8b4d6f375636fb66d846bf34d5aa5aa45",
+  "implementation_sha256": "060d03bbec0e85fe4242edd23644eb49dc621949b434ed1aa3dadae54ad99027",
+  "sources": {
+    "kss": {
+      "source": {
+        "path": "work/dec02-spectrum/kss-readback-labelled/waveform/estimate-001.wav",
+        "sha256": "0ee45031b49e04d4a88f6a9c8e0bd1e0797aaa4f5bb9acca31ddc01634ef2e38",
+        "samples": 4838400,
+        "rail_samples": 2823
+      },
+      "local": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/kss/local.wav",
+        "sha256": "8a886583f75569ccbd4f0171a4087b27271158976c239366deeb9585944b5f1b",
+        "samples": 4838400,
+        "raw_peak_pcm_units": 74791.21763503064,
+        "clipped": 28752,
+        "rail_samples": 28754,
+        "preserved_zero_words": 0,
+        "strength": 1.0
+      },
+      "contextual": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/kss/contextual.wav",
+        "sha256": "b04b6ac8614afed4d9702cb2e3b40aadab82ac9ac695ab61c96d5c479a8cd96f",
+        "samples": 4838400,
+        "raw_peak_pcm_units": 64658.06655034264,
+        "clipped": 12550,
+        "rail_samples": 12553,
+        "preserved_zero_words": 0,
+        "strength": 0.75
+      },
+      "shifted": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/kss/shifted.wav",
+        "sha256": "113c51c6e5b7bbf9fa8bddd80bf37f3e22f6db989eaa57d981e5b96dfe0b7a67",
+        "samples": 4838400,
+        "raw_peak_pcm_units": 63525.161116174306,
+        "clipped": 12008,
+        "rail_samples": 12009,
+        "preserved_zero_words": 0,
+        "strength": 0.75
+      }
+    },
+    "fleurs": {
+      "source": {
+        "path": "work/dec02-spectrum/korean-readback/bandwidth-control/waveform/estimate-001.wav",
+        "sha256": "48214707ce0e89f39aebe414249150b8e4dc3435875f55b0079498293b2e16dd",
+        "samples": 10022400,
+        "rail_samples": 34497
+      },
+      "local": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/fleurs/local.wav",
+        "sha256": "5701c355684bc929ede830fad5231e1fc2bfeaa2c9c4d1acd74845d91de62020",
+        "samples": 10022400,
+        "raw_peak_pcm_units": 75281.68502382214,
+        "clipped": 204048,
+        "rail_samples": 204052,
+        "preserved_zero_words": 0,
+        "strength": 1.0
+      },
+      "contextual": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/fleurs/contextual.wav",
+        "sha256": "400abf69b57a579f4e72aac749a9d7ac94517c7fa9d428feb5ce404af0f1f45d",
+        "samples": 10022400,
+        "raw_peak_pcm_units": 72226.04436446706,
+        "clipped": 115896,
+        "rail_samples": 115907,
+        "preserved_zero_words": 0,
+        "strength": 0.75
+      },
+      "shifted": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/fleurs/shifted.wav",
+        "sha256": "619902214893b8c88d65ab4ffaa1add660a02df36d51c602836e5ad6aa4c1041",
+        "samples": 10022400,
+        "raw_peak_pcm_units": 68843.09828687372,
+        "clipped": 112095,
+        "rail_samples": 112106,
+        "preserved_zero_words": 0,
+        "strength": 0.75
+      }
+    },
+    "nov28": {
+      "source": {
+        "path": "work/dec02-spectrum/simulcast-validation/receiver-waveform/estimated-speech/estimate-001.wav",
+        "sha256": "b9ea54c7423a390d7a803ee7e3aeac2f595c9630ad0aa7b7b78dc6682efb00d4",
+        "samples": 9497600,
+        "rail_samples": 979
+      },
+      "local": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/nov28/local.wav",
+        "sha256": "9e398161c067cdd9df335171b68c45438288bf81a7850dc37c4c7f74a92db3d9",
+        "samples": 9497600,
+        "raw_peak_pcm_units": 71150.06885854818,
+        "clipped": 20899,
+        "rail_samples": 20899,
+        "preserved_zero_words": 0,
+        "strength": 1.0
+      },
+      "contextual": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/nov28/contextual.wav",
+        "sha256": "c869f058e1eb5e1abd92fdbfc2320c65c8c8100f35c69f48075e460199339882",
+        "samples": 9497600,
+        "raw_peak_pcm_units": 61422.82738153411,
+        "clipped": 7534,
+        "rail_samples": 7535,
+        "preserved_zero_words": 0,
+        "strength": 0.75
+      },
+      "shifted": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/nov28/shifted.wav",
+        "sha256": "4b009d19eeb4c82102033e4a5f4e3e555f59d7a81ee5df6d80a07c21ba938809",
+        "samples": 9497600,
+        "raw_peak_pcm_units": 61964.80264138343,
+        "clipped": 7253,
+        "rail_samples": 7254,
+        "preserved_zero_words": 0,
+        "strength": 0.75
+      }
+    },
+    "s05": {
+      "source": {
+        "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s05/waveform.wav",
+        "sha256": "85fc4caf495c6810b8b3bf8f1fd736e5436abbe06c9cbda14b1563be2d995f67",
+        "samples": 1920000,
+        "rail_samples": 0
+      },
+      "local": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/s05/local.wav",
+        "sha256": "9db510c03b7d954bcf888a91675f2338ceabe8f8da0833edde80b9172c155601",
+        "samples": 1920000,
+        "raw_peak_pcm_units": 29338.081820996857,
+        "clipped": 0,
+        "rail_samples": 0,
+        "preserved_zero_words": 0,
+        "strength": 1.0
+      },
+      "contextual": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/s05/contextual.wav",
+        "sha256": "b1bf9338144fd5078ef805e1485c6abbe5aff16052316651bd00108f7845bc50",
+        "samples": 1920000,
+        "raw_peak_pcm_units": 14203.024971244597,
+        "clipped": 0,
+        "rail_samples": 0,
+        "preserved_zero_words": 0,
+        "strength": 0.75
+      },
+      "shifted": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/s05/shifted.wav",
+        "sha256": "6a4e7a00d68fba8bc75b51dc01ddf573b646790032fbe2f894e447acefe027fa",
+        "samples": 1920000,
+        "raw_peak_pcm_units": 21268.605285014564,
+        "clipped": 0,
+        "rail_samples": 0,
+        "preserved_zero_words": 0,
+        "strength": 0.75
+      }
+    },
+    "s10": {
+      "source": {
+        "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s10/waveform.wav",
+        "sha256": "8eec1e4dd5a87cba0a0811a86c06be323574d27dfd67c630f9aaaed68400f307",
+        "samples": 1920000,
+        "rail_samples": 6
+      },
+      "local": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/s10/local.wav",
+        "sha256": "b46d8979eb62ffc8c053e92354401163a693e2e6b54c60b21d636ff70c0506c3",
+        "samples": 1920000,
+        "raw_peak_pcm_units": 62737.9014367746,
+        "clipped": 383,
+        "rail_samples": 383,
+        "preserved_zero_words": 0,
+        "strength": 1.0
+      },
+      "contextual": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/s10/contextual.wav",
+        "sha256": "f504711e3256abc8d8481c55d5562965b273f549e31079a00ebb8cdaaddb9ae2",
+        "samples": 1920000,
+        "raw_peak_pcm_units": 43500.92297726087,
+        "clipped": 56,
+        "rail_samples": 56,
+        "preserved_zero_words": 0,
+        "strength": 0.75
+      },
+      "shifted": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/s10/shifted.wav",
+        "sha256": "3440ce7dc672be06ca323801a9b687119ee743a36025df339b03f73ad86ee4c3",
+        "samples": 1920000,
+        "raw_peak_pcm_units": 42592.111058882525,
+        "clipped": 42,
+        "rail_samples": 42,
+        "preserved_zero_words": 0,
+        "strength": 0.75
+      }
+    },
+    "s15": {
+      "source": {
+        "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s15/waveform.wav",
+        "sha256": "77db484c705c86d7392373429606dfe8511428d113f98f9a3cacc815364d99de",
+        "samples": 1920000,
+        "rail_samples": 21
+      },
+      "local": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/s15/local.wav",
+        "sha256": "00ed4dd80ebaae8ffd856b430c60f26bccb5f117cdc22ac4e2783a739f7732bf",
+        "samples": 1920000,
+        "raw_peak_pcm_units": 64085.463441638,
+        "clipped": 1074,
+        "rail_samples": 1074,
+        "preserved_zero_words": 0,
+        "strength": 1.0
+      },
+      "contextual": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/s15/contextual.wav",
+        "sha256": "c7aa729aa7bf8358d6163ea9c34c4c972117c91bebe56cb7b222c66a8f024530",
+        "samples": 1920000,
+        "raw_peak_pcm_units": 40194.74342893747,
+        "clipped": 61,
+        "rail_samples": 61,
+        "preserved_zero_words": 0,
+        "strength": 0.75
+      },
+      "shifted": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/s15/shifted.wav",
+        "sha256": "9914fae18378214ccc9ed26ab2ecbc882801624f2e27c7476ad036582e82488a",
+        "samples": 1920000,
+        "raw_peak_pcm_units": 43747.79327610394,
+        "clipped": 74,
+        "rail_samples": 74,
+        "preserved_zero_words": 0,
+        "strength": 0.75
+      }
+    },
+    "s20": {
+      "source": {
+        "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s20/waveform.wav",
+        "sha256": "a0191574bd5af7243e0f2cfd40d444f9308ba966681b1041c8d92a2f1e6bf8b0",
+        "samples": 1920000,
+        "rail_samples": 113
+      },
+      "local": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/s20/local.wav",
+        "sha256": "6b5c6e863e3efac2e931a30a97dafd03d697d4a17f52aeae6368e2a91e8d8ca0",
+        "samples": 1920000,
+        "raw_peak_pcm_units": 68029.15931505931,
+        "clipped": 1862,
+        "rail_samples": 1862,
+        "preserved_zero_words": 0,
+        "strength": 1.0
+      },
+      "contextual": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/s20/contextual.wav",
+        "sha256": "6e56b92f57f266ee85f12088a3614eec8203a021730c41636788ab319352fd87",
+        "samples": 1920000,
+        "raw_peak_pcm_units": 53836.016830226465,
+        "clipped": 635,
+        "rail_samples": 635,
+        "preserved_zero_words": 0,
+        "strength": 0.75
+      },
+      "shifted": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/s20/shifted.wav",
+        "sha256": "445b55d52a42d3e593fca3d21daf5f67abf17a084ba52dfd7b0b4329c8471b3f",
+        "samples": 1920000,
+        "raw_peak_pcm_units": 53735.25553903257,
+        "clipped": 638,
+        "rail_samples": 638,
+        "preserved_zero_words": 0,
+        "strength": 0.75
+      }
+    },
+    "s25": {
+      "source": {
+        "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s25/waveform.wav",
+        "sha256": "fa6edda3ffe77d5b8a949f68762aec4e6a1feda8ab50d281b8ab55b324cb0c27",
+        "samples": 1920000,
+        "rail_samples": 0
+      },
+      "local": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/s25/local.wav",
+        "sha256": "67630c610446965743397730a5ec2290390eab9ce4d88b8d81d8779cc00e7058",
+        "samples": 1920000,
+        "raw_peak_pcm_units": 43312.81101026299,
+        "clipped": 129,
+        "rail_samples": 129,
+        "preserved_zero_words": 0,
+        "strength": 1.0
+      },
+      "contextual": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/s25/contextual.wav",
+        "sha256": "82dfff8dd1a53b5db9c4e33908bc7aa240043a69eca037150046e8a7cf47be45",
+        "samples": 1920000,
+        "raw_peak_pcm_units": 28817.379580591176,
+        "clipped": 0,
+        "rail_samples": 0,
+        "preserved_zero_words": 0,
+        "strength": 0.75
+      },
+      "shifted": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/s25/shifted.wav",
+        "sha256": "8f5deb89651741c55693ebd450fce683b41001b7127da44b9416e5f9908587dc",
+        "samples": 1920000,
+        "raw_peak_pcm_units": 32562.135376832568,
+        "clipped": 0,
+        "rail_samples": 0,
+        "preserved_zero_words": 0,
+        "strength": 0.75
+      }
+    },
+    "s30": {
+      "source": {
+        "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s30/waveform.wav",
+        "sha256": "4c300a08ca92fcf79ec68d0b5322468cf87d8d081eefb2ff5c7304759d2787f2",
+        "samples": 1920000,
+        "rail_samples": 0
+      },
+      "local": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/s30/local.wav",
+        "sha256": "802380a04f32be6fbbc0e1eefbad3018e62df4ad0a9c3369ecbadc64d776ee53",
+        "samples": 1920000,
+        "raw_peak_pcm_units": 50563.48797786281,
+        "clipped": 240,
+        "rail_samples": 240,
+        "preserved_zero_words": 0,
+        "strength": 1.0
+      },
+      "contextual": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/s30/contextual.wav",
+        "sha256": "917469a288c9550252e06f805841f1b591350a150056d65e7f15c78c5fa3894d",
+        "samples": 1920000,
+        "raw_peak_pcm_units": 30875.048525589627,
+        "clipped": 0,
+        "rail_samples": 0,
+        "preserved_zero_words": 0,
+        "strength": 0.75
+      },
+      "shifted": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/s30/shifted.wav",
+        "sha256": "97d89f0b5dd2b18f694da389160ab7533c54f0b3e99ffb7c195254d4fb5aaca6",
+        "samples": 1920000,
+        "raw_peak_pcm_units": 31129.0733021188,
+        "clipped": 0,
+        "rail_samples": 0,
+        "preserved_zero_words": 0,
+        "strength": 0.75
+      }
+    },
+    "s35": {
+      "source": {
+        "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s35/waveform.wav",
+        "sha256": "28e89c2726528f8fafa5c9852496534c2035437a8d1a029879438348f772958e",
+        "samples": 1920000,
+        "rail_samples": 4
+      },
+      "local": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/s35/local.wav",
+        "sha256": "eaefce6b18040d7ffeec63c6006eb94a87676d94b9b256a37d83389a76444133",
+        "samples": 1920000,
+        "raw_peak_pcm_units": 64517.800771305105,
+        "clipped": 445,
+        "rail_samples": 445,
+        "preserved_zero_words": 0,
+        "strength": 1.0
+      },
+      "contextual": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/s35/contextual.wav",
+        "sha256": "f863c1ff9e385e6e80e4e928dae1013966b69019fef007ecc38f082ab4d7c7e1",
+        "samples": 1920000,
+        "raw_peak_pcm_units": 34623.24423262642,
+        "clipped": 8,
+        "rail_samples": 8,
+        "preserved_zero_words": 0,
+        "strength": 0.75
+      },
+      "shifted": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/s35/shifted.wav",
+        "sha256": "206236bf51bb4fd0d2d9dbb724eead4e5839de7fc38e5e66a93d34960b581ad5",
+        "samples": 1920000,
+        "raw_peak_pcm_units": 38119.033296835,
+        "clipped": 16,
+        "rail_samples": 16,
+        "preserved_zero_words": 0,
+        "strength": 0.75
+      }
+    },
+    "s40": {
+      "source": {
+        "path": "work/dec02-spectrum/waveform-speech-objective/level-calibration/fresh-eight/s40/waveform.wav",
+        "sha256": "056424613dc81cf0585ace046c9a1c941130c6856dd5eb589e045ebb74c9d349",
+        "samples": 1920000,
+        "rail_samples": 0
+      },
+      "local": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/s40/local.wav",
+        "sha256": "81b271cc5c09e09e0c68e234008541f66799070eec01e12151e6faf01870710d",
+        "samples": 1920000,
+        "raw_peak_pcm_units": 56288.34843649651,
+        "clipped": 120,
+        "rail_samples": 120,
+        "preserved_zero_words": 0,
+        "strength": 1.0
+      },
+      "contextual": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/s40/contextual.wav",
+        "sha256": "1e6e41c7aaa83500c3165dde36fc6afb632d000157b4179b7bdaf7cf7ec91db0",
+        "samples": 1920000,
+        "raw_peak_pcm_units": 41173.44372152508,
+        "clipped": 29,
+        "rail_samples": 30,
+        "preserved_zero_words": 0,
+        "strength": 0.75
+      },
+      "shifted": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/out/s40/shifted.wav",
+        "sha256": "606b35e87d1f3ad33391945bc81158f17814b7d331315588232155421a01c553",
+        "samples": 1920000,
+        "raw_peak_pcm_units": 34200.75353095307,
+        "clipped": 8,
+        "rail_samples": 8,
+        "preserved_zero_words": 0,
+        "strength": 0.75
+      }
+    }
+  }
+}

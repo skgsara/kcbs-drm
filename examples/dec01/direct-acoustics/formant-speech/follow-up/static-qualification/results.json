@@ -1,0 +1,1693 @@
+{
+  "protocol_sha256": "3c8bdd83245e554ba5e7a383634ff820da46f568371db12530237dae9665e540",
+  "implementation_sha256": "2de747fe856f1c3e3f1a1164261700e8b8ab61deef7885a5d13bb29b61ec8fee",
+  "seal_sha256": "d29ba2d43b80f6ec55e17b8aeda97a8a90463ba0cef1089ec50d93d5c83412bd",
+  "gates": {
+    "majority": true,
+    "primary": false,
+    "timing_and_level": true,
+    "common": true,
+    "onset": true,
+    "sustained_radio": true,
+    "whole_rms": true,
+    "clipping": false,
+    "levels": true,
+    "passes": false
+  },
+  "english": {
+    "median": {
+      "prior": 0.3720189420289168,
+      "static": 0.3780298183318928,
+      "common": 0.37746817774264035,
+      "shuffled": 0.36955273918333575,
+      "level": 0.3720277642622628,
+      "onset_preserved": 0.3780296225235243
+    },
+    "count_at_least_060": {
+      "prior": 0,
+      "static": 0,
+      "common": 0,
+      "shuffled": 0,
+      "level": 0,
+      "onset_preserved": 0
+    },
+    "gains": {
+      "prior": {
+        "median": 0.0060108763029760315,
+        "positive": 3,
+        "median_absolute": 0.0060108763029760315
+      },
+      "common": {
+        "median": 0.0006232296868406983,
+        "positive": 3,
+        "median_absolute": 0.0006232296868406983
+      },
+      "shuffled": {
+        "median": 0.009765490213827444,
+        "positive": 3,
+        "median_absolute": 0.009765490213827444
+      },
+      "level": {
+        "median": 0.006002054069630003,
+        "positive": 3,
+        "median_absolute": 0.006002054069630003
+      },
+      "onset_preserved": {
+        "median": -4.1978559747746225e-06,
+        "positive": 1,
+        "median_absolute": 4.1978559747746225e-06
+      }
+    }
+  },
+  "fleurs": {
+    "median": {
+      "prior": 0.3217459956996171,
+      "static": 0.32125552316508454,
+      "common": 0.3194115331487334,
+      "shuffled": 0.3133512888781731,
+      "level": 0.3217468153124886,
+      "onset_preserved": 0.3211397209147431
+    },
+    "count_at_least_060": {
+      "prior": 0,
+      "static": 0,
+      "common": 0,
+      "shuffled": 0,
+      "level": 0,
+      "onset_preserved": 0
+    },
+    "gains": {
+      "prior": {
+        "median": 0.0019889774236822866,
+        "positive": 15,
+        "median_absolute": 0.0026791355011230034
+      },
+      "common": {
+        "median": 0.000580457563121084,
+        "positive": 20,
+        "median_absolute": 0.0005826927283821004
+      },
+      "shuffled": {
+        "median": 0.007282410633902711,
+        "positive": 23,
+        "median_absolute": 0.007282410633902711
+      },
+      "level": {
+        "median": 0.001985427616519264,
+        "positive": 15,
+        "median_absolute": 0.0026790651711061653
+      },
+      "onset_preserved": {
+        "median": 0.0,
+        "positive": 7,
+        "median_absolute": 7.255003266620763e-06
+      }
+    }
+  },
+  "radio": {
+    "median": {
+      "prior": 0.23428694885482965,
+      "static": 0.2405129358600568,
+      "common": 0.23956834548038175,
+      "shuffled": 0.23363374027722988,
+      "level": 0.23428722993108086,
+      "onset_preserved": 0.24051975096886602
+    },
+    "count_at_least_060": {
+      "prior": 0,
+      "static": 0,
+      "common": 0,
+      "shuffled": 0,
+      "level": 0,
+      "onset_preserved": 0
+    },
+    "gains": {
+      "prior": {
+        "median": 0.0062259870052271404,
+        "positive": 2,
+        "median_absolute": 0.0062259870052271404
+      },
+      "common": {
+        "median": 0.0009445903796750088,
+        "positive": 2,
+        "median_absolute": 0.0009445903796750088
+      },
+      "shuffled": {
+        "median": 0.006879195582826875,
+        "positive": 2,
+        "median_absolute": 0.006879195582826875
+      },
+      "level": {
+        "median": 0.006225705928975894,
+        "positive": 2,
+        "median_absolute": 0.006225705928975894
+      },
+      "onset_preserved": {
+        "median": -6.815108809246628e-06,
+        "positive": 1,
+        "median_absolute": 1.93983165243522e-05
+      }
+    }
+  },
+  "sources": {
+    "librivox-en-spc160-duringmusic": {
+      "source_type": "open stock encode projected to 22 received columns; source-excluded acoustic fold",
+      "stream_sha256": "e32be02b138700c038a2fdaec058795e62cf7492d76fee8204c0d38a9252dbf7",
+      "source_fold": 1,
+      "prior_pcm_sha256": "29b5f6fb18eb5d8b6b89e232083474bbf9257a32e5c4d18a53a5e152a84021e1",
+      "words": 2284,
+      "eligible_words": 1473,
+      "observed_glottal_onsets": 5,
+      "prior_restored_onset_samples": 762,
+      "baseline_rms_scalar": 0.9971463053397791,
+      "clips_sha256": "b65dffa54df8d1fab24f2590cdb62ca52878b0df6136f7a643854827c61aadd7",
+      "whole": {
+        "prior": {
+          "wav_sha256": "9f7666c7c66c22abd591e9a75ebf212507363108b8ffe33978de576252d08efa",
+          "added_clips": 0,
+          "rms_vs_prior_db": 0.0
+        },
+        "static": {
+          "wav_sha256": "59cc65b72ec0a1937d92783cb71e77da202cf78e1f9bc2c4af17c7dc502a282c",
+          "added_clips": 1,
+          "rms_vs_prior_db": -0.02482231139742989
+        },
+        "common": {
+          "wav_sha256": "d2f43a640acc5b0fce63eef2f5fddb61ed07cfcf972111071c5c1eab04dbbe89",
+          "added_clips": 0,
+          "rms_vs_prior_db": -0.020136608643298377
+        },
+        "shuffled": {
+          "wav_sha256": "69160ad25ccd7e9b7ab908a76c092b128e0822c20bd83b6620a0b678cf9afea8",
+          "added_clips": 79,
+          "rms_vs_prior_db": -0.04474280366114542
+        },
+        "level": {
+          "wav_sha256": "577aea840063be65e967cde5991aa808c9fbe9e813613806b4d6631990afec67",
+          "added_clips": 0,
+          "rms_vs_prior_db": -0.02482300160863435
+        },
+        "onset_preserved": {
+          "wav_sha256": "8e0e894423d7192f74d5d054fae7ee2935f3451da62e74c169d936c46f273070",
+          "added_clips": 1,
+          "rms_vs_prior_db": -0.024845239567586733
+        }
+      },
+      "arms": {
+        "prior": {
+          "estoi": 0.3720189420289168,
+          "rms_vs_reference_db": -0.8527017807996912,
+          "additional_clipping": 0,
+          "clipping_fraction": 0.0
+        },
+        "static": {
+          "estoi": 0.3780298183318928,
+          "rms_vs_reference_db": -0.8775240921971207,
+          "additional_clipping": 1,
+          "clipping_fraction": 6.84106830122592e-07
+        },
+        "common": {
+          "estoi": 0.37746817774264035,
+          "rms_vs_reference_db": -0.8728383894429893,
+          "additional_clipping": 0,
+          "clipping_fraction": 0.0
+        },
+        "shuffled": {
+          "estoi": 0.36955273918333575,
+          "rms_vs_reference_db": -0.8974445844608361,
+          "additional_clipping": 79,
+          "clipping_fraction": 5.4044439579684765e-05
+        },
+        "level": {
+          "estoi": 0.3720277642622628,
+          "rms_vs_reference_db": -0.8775247824083253,
+          "additional_clipping": 0,
+          "clipping_fraction": 0.0
+        },
+        "onset_preserved": {
+          "estoi": 0.3780296225235243,
+          "rms_vs_reference_db": -0.8775470203672776,
+          "additional_clipping": 1,
+          "clipping_fraction": 6.84106830122592e-07
+        }
+      },
+      "stock_pcm_sha256": "99fa684dae568fe1eaa6c6fe76dbf11d6b53d93fb54b6e252d502028426f8e1e"
+    },
+    "librivox-en-spc160-withaflower": {
+      "source_type": "open stock encode projected to 22 received columns; source-excluded acoustic fold",
+      "stream_sha256": "54767e310b47bca2f62c6f9f252aac581d275439424eea245134206db18608ff",
+      "source_fold": 2,
+      "prior_pcm_sha256": "2543b3f91b4c1cf0f93ade6e69df047ac0ff630e8cced164f953b887fb6ca6fc",
+      "words": 2412,
+      "eligible_words": 1354,
+      "observed_glottal_onsets": 30,
+      "prior_restored_onset_samples": 3848,
+      "baseline_rms_scalar": 0.9963568990417707,
+      "clips_sha256": "5388a2e7bff96e220d4f7842425f9ccc0c995895df400b7ebd08e592ad4b540b",
+      "whole": {
+        "prior": {
+          "wav_sha256": "2839d4bd4f0ed3e9314c95ff1d06c9238ba3fd6550f6a01eaf388f787b839954",
+          "added_clips": 0,
+          "rms_vs_prior_db": 0.0
+        },
+        "static": {
+          "wav_sha256": "f8f572da8e2bcee82278a6efcdb83e640e3042b8f5b1f07474e52507b5aa7de5",
+          "added_clips": 337,
+          "rms_vs_prior_db": -0.03170135360555759
+        },
+        "common": {
+          "wav_sha256": "cb008e28dfd8f8cf13eaa67ba858ed0b0f2f6a7b5db16e0c8acb21970a3bf6f2",
+          "added_clips": 336,
+          "rms_vs_prior_db": -0.030449546650427387
+        },
+        "shuffled": {
+          "wav_sha256": "d335b09b4f14d55dc8338338af8639ae0784a790ad6b4a54d502ee51abdef38a",
+          "added_clips": 749,
+          "rms_vs_prior_db": -0.09450665976406142
+        },
+        "level": {
+          "wav_sha256": "ddc304ad3490561f9ceb1d9b12de3dd332ceb53b4a0818434c2e783e57e4f9d3",
+          "added_clips": 0,
+          "rms_vs_prior_db": -0.03168973516512814
+        },
+        "onset_preserved": {
+          "wav_sha256": "e68b8edbd09f5295b840262856ffdb929ebfdf341b66842d4f20fbacf3aec465",
+          "added_clips": 337,
+          "rms_vs_prior_db": -0.03169354516756887
+        }
+      },
+      "arms": {
+        "prior": {
+          "estoi": 0.36879848405058796,
+          "rms_vs_reference_db": -0.3829269308336295,
+          "additional_clipping": 0,
+          "clipping_fraction": 0.0
+        },
+        "static": {
+          "estoi": 0.375470386495653,
+          "rms_vs_reference_db": -0.41462828443918687,
+          "additional_clipping": 337,
+          "clipping_fraction": 0.00021830949419568822
+        },
+        "common": {
+          "estoi": 0.37437639902488845,
+          "rms_vs_reference_db": -0.4133764774840565,
+          "additional_clipping": 336,
+          "clipping_fraction": 0.00021766169154228856
+        },
+        "shuffled": {
+          "estoi": 0.36549965136805573,
+          "rms_vs_reference_db": -0.4774335905976906,
+          "additional_clipping": 749,
+          "clipping_fraction": 0.00048520418739635157
+        },
+        "level": {
+          "estoi": 0.36879720912160163,
+          "rms_vs_reference_db": -0.41461666599875746,
+          "additional_clipping": 0,
+          "clipping_fraction": 0.0
+        },
+        "onset_preserved": {
+          "estoi": 0.37547658562561564,
+          "rms_vs_reference_db": -0.4146204760011978,
+          "additional_clipping": 337,
+          "clipping_fraction": 0.00021830949419568822
+        }
+      },
+      "stock_pcm_sha256": "2be88a1f155b0b404a1423c49e400aef128259633e56281f349f6dfc7a5e713c"
+    },
+    "librivox-en-spc160-anticipation": {
+      "source_type": "open stock encode projected to 22 received columns; source-excluded acoustic fold",
+      "stream_sha256": "7e04d59a58dff251f128891501d12105133e170f22c5e09357415fc4cc16769b",
+      "source_fold": 3,
+      "prior_pcm_sha256": "6958bdd9f0fc83c4b5cd1b9fc68519e8253703f6d9eb7387ebc286bd05d638e2",
+      "words": 2422,
+      "eligible_words": 1805,
+      "observed_glottal_onsets": 32,
+      "prior_restored_onset_samples": 4629,
+      "baseline_rms_scalar": 0.996258529046422,
+      "clips_sha256": "a7f3c8e77beb85f802435e2b70514ee3c128faabd61e1bf51f5a39135a8020e9",
+      "whole": {
+        "prior": {
+          "wav_sha256": "f9c300d09d753c6ed330d062ad3d36f7ee4d49ab63254bec9be359722ee8a860",
+          "added_clips": 0,
+          "rms_vs_prior_db": 0.0
+        },
+        "static": {
+          "wav_sha256": "a29bc33977bf26d6c71d6831b0d4f91c5a9594f9ba21533d7543b77855997ccd",
+          "added_clips": 27,
+          "rms_vs_prior_db": -0.03255895102445359
+        },
+        "common": {
+          "wav_sha256": "48e6299cd8af4717931a1eacc1a326cbd8441e69b0c8a29c01101c0609fd1d1f",
+          "added_clips": 26,
+          "rms_vs_prior_db": -0.023543724588141336
+        },
+        "shuffled": {
+          "wav_sha256": "8265422a3cedca783f48226372fb7a986459f4772d8576021bdf123f35755afd",
+          "added_clips": 23,
+          "rms_vs_prior_db": -0.05950029277545793
+        },
+        "level": {
+          "wav_sha256": "1cbb975f6916463695801b88f3b3d10891b77695e50ef860112ab64558484907",
+          "added_clips": 0,
+          "rms_vs_prior_db": -0.032558749553983336
+        },
+        "onset_preserved": {
+          "wav_sha256": "234a1f3de8f418a29dce28e14f015679cc74a7d71be6d5d398df98f2469062ea",
+          "added_clips": 27,
+          "rms_vs_prior_db": -0.03258151800448208
+        }
+      },
+      "arms": {
+        "prior": {
+          "estoi": 0.3846971346464399,
+          "rms_vs_reference_db": -0.9037103774720607,
+          "additional_clipping": 0,
+          "clipping_fraction": 0.0
+        },
+        "static": {
+          "estoi": 0.3891297233780546,
+          "rms_vs_reference_db": -0.9362693284965145,
+          "additional_clipping": 27,
+          "clipping_fraction": 1.7418455821635013e-05
+        },
+        "common": {
+          "estoi": 0.3885064936912139,
+          "rms_vs_reference_db": -0.9272541020602023,
+          "additional_clipping": 26,
+          "clipping_fraction": 1.6773327828241123e-05
+        },
+        "shuffled": {
+          "estoi": 0.3793642331642272,
+          "rms_vs_reference_db": -0.9632106702475189,
+          "additional_clipping": 23,
+          "clipping_fraction": 1.4837943848059455e-05
+        },
+        "level": {
+          "estoi": 0.3847010426997543,
+          "rms_vs_reference_db": -0.9362691270260441,
+          "additional_clipping": 0,
+          "clipping_fraction": 0.0
+        },
+        "onset_preserved": {
+          "estoi": 0.3891339212340294,
+          "rms_vs_reference_db": -0.9362918954765431,
+          "additional_clipping": 27,
+          "clipping_fraction": 1.7418455821635013e-05
+        }
+      },
+      "stock_pcm_sha256": "2e2fdce7980c2826e86a2adaba69068519453a7c8bbff90e102268788fe0e8de"
+    },
+    "fleurs": {
+      "iq_sha256": "4dfc6f768882bd59774a0f2c2893ff2e7f4892cea623a33f4270cc17b38a74c7",
+      "projection_sha256": "5468426696ddec7afb5b202d9560b8086cc8eb85645a569a2e9210abdbcf6328",
+      "prior_wav_sha256": "48214707ce0e89f39aebe414249150b8e4dc3435875f55b0079498293b2e16dd",
+      "forced_swb_words": 15660,
+      "source_swb_words": 14700,
+      "words": 15660,
+      "eligible_words": 9446,
+      "observed_glottal_onsets": 268,
+      "prior_restored_onset_samples": 30483,
+      "baseline_rms_scalar": 0.9916188256060517,
+      "clips_sha256": "964ecd2d3da084060a46a069f1e76529b6f49553ef32121060ae20d7b10ee753",
+      "whole": {
+        "prior": {
+          "wav_sha256": "48214707ce0e89f39aebe414249150b8e4dc3435875f55b0079498293b2e16dd",
+          "added_clips": 0,
+          "rms_vs_prior_db": 0.0
+        },
+        "static": {
+          "wav_sha256": "5116003a27d0e29ce8b1eb8b95e27fc582796debe2f301c9bf756a60e821fb1e",
+          "added_clips": 27590,
+          "rms_vs_prior_db": -0.07310473733365634
+        },
+        "common": {
+          "wav_sha256": "f0b1635ff24b74071503736594d06dddd077d2d1ddde533f9bb4dc81fe27bfb1",
+          "added_clips": 27588,
+          "rms_vs_prior_db": -0.07195363826897545
+        },
+        "shuffled": {
+          "wav_sha256": "ba9fe295787659710412955707de2158e5e7408c238d90455077bd3c7f56a232",
+          "added_clips": 34519,
+          "rms_vs_prior_db": -0.19380402432095978
+        },
+        "level": {
+          "wav_sha256": "b92e31a562bc06cc102658aca0622706a2d3f27fd18403e82c599cd93c05798e",
+          "added_clips": 0,
+          "rms_vs_prior_db": -0.0731358850827761
+        },
+        "onset_preserved": {
+          "wav_sha256": "5270b9bd968b5365d8a6b55a991db479b815194b35e365da4476d0cfc832d197",
+          "added_clips": 27590,
+          "rms_vs_prior_db": -0.07309369196809029
+        }
+      },
+      "utterances": [
+        {
+          "utterance": 0,
+          "start": 0,
+          "end": 222720,
+          "arms": {
+            "prior": {
+              "estoi": 0.3220467849271514,
+              "rms_vs_reference_db": 2.4285726793412503,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "static": {
+              "estoi": 0.3192833221910572,
+              "rms_vs_reference_db": 2.323106925027992,
+              "additional_clipping": 734,
+              "clipping_fraction": 0.003295617816091954
+            },
+            "common": {
+              "estoi": 0.3167430841775844,
+              "rms_vs_reference_db": 2.3230766368118423,
+              "additional_clipping": 753,
+              "clipping_fraction": 0.003380926724137931
+            },
+            "shuffled": {
+              "estoi": 0.31516748676370754,
+              "rms_vs_reference_db": 2.057166918612122,
+              "additional_clipping": 626,
+              "clipping_fraction": 0.002810704022988506
+            },
+            "level": {
+              "estoi": 0.3220480681920739,
+              "rms_vs_reference_db": 2.3554267423231074,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "onset_preserved": {
+              "estoi": 0.3192478791172329,
+              "rms_vs_reference_db": 2.323307892207321,
+              "additional_clipping": 734,
+              "clipping_fraction": 0.003295617816091954
+            }
+          }
+        },
+        {
+          "utterance": 1,
+          "start": 248320,
+          "end": 1160320,
+          "arms": {
+            "prior": {
+              "estoi": 0.267980461992987,
+              "rms_vs_reference_db": 5.434185657801289,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "static": {
+              "estoi": 0.26573299175213,
+              "rms_vs_reference_db": 5.386356909999188,
+              "additional_clipping": 2452,
+              "clipping_fraction": 0.00268859649122807
+            },
+            "common": {
+              "estoi": 0.2651771305795209,
+              "rms_vs_reference_db": 5.386991033105762,
+              "additional_clipping": 2458,
+              "clipping_fraction": 0.0026951754385964913
+            },
+            "shuffled": {
+              "estoi": 0.2621334610309462,
+              "rms_vs_reference_db": 5.255318577860645,
+              "additional_clipping": 4000,
+              "clipping_fraction": 0.0043859649122807015
+            },
+            "level": {
+              "estoi": 0.2679764170196824,
+              "rms_vs_reference_db": 5.361052941408113,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "onset_preserved": {
+              "estoi": 0.26573299175213,
+              "rms_vs_reference_db": 5.386356909999188,
+              "additional_clipping": 2452,
+              "clipping_fraction": 0.00268859649122807
+            }
+          }
+        },
+        {
+          "utterance": 2,
+          "start": 1185920,
+          "end": 1439360,
+          "arms": {
+            "prior": {
+              "estoi": 0.3618234403947727,
+              "rms_vs_reference_db": 6.1678184850104785,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "static": {
+              "estoi": 0.36970930014114106,
+              "rms_vs_reference_db": 6.032817251204684,
+              "additional_clipping": 2554,
+              "clipping_fraction": 0.010077335858585858
+            },
+            "common": {
+              "estoi": 0.3678217581766088,
+              "rms_vs_reference_db": 6.034058533439523,
+              "additional_clipping": 2554,
+              "clipping_fraction": 0.010077335858585858
+            },
+            "shuffled": {
+              "estoi": 0.3492911075094536,
+              "rms_vs_reference_db": 5.8160017375501205,
+              "additional_clipping": 2589,
+              "clipping_fraction": 0.010215435606060606
+            },
+            "level": {
+              "estoi": 0.3618217548083675,
+              "rms_vs_reference_db": 6.0946603833478665,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "onset_preserved": {
+              "estoi": 0.369685377583873,
+              "rms_vs_reference_db": 6.032947262934277,
+              "additional_clipping": 2554,
+              "clipping_fraction": 0.010077335858585858
+            }
+          }
+        },
+        {
+          "utterance": 3,
+          "start": 1464960,
+          "end": 1774080,
+          "arms": {
+            "prior": {
+              "estoi": 0.20717739208499275,
+              "rms_vs_reference_db": 5.859849422825737,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "static": {
+              "estoi": 0.2079504839797806,
+              "rms_vs_reference_db": 5.8037919062686525,
+              "additional_clipping": 1137,
+              "clipping_fraction": 0.0036781832298136644
+            },
+            "common": {
+              "estoi": 0.20623131082576077,
+              "rms_vs_reference_db": 5.805555418837249,
+              "additional_clipping": 1118,
+              "clipping_fraction": 0.003616718426501035
+            },
+            "shuffled": {
+              "estoi": 0.20386272287606041,
+              "rms_vs_reference_db": 5.6785120249265395,
+              "additional_clipping": 1660,
+              "clipping_fraction": 0.00537008281573499
+            },
+            "level": {
+              "estoi": 0.20716361595871605,
+              "rms_vs_reference_db": 5.786714074876671,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "onset_preserved": {
+              "estoi": 0.2079504839797806,
+              "rms_vs_reference_db": 5.8037919062686525,
+              "additional_clipping": 1137,
+              "clipping_fraction": 0.0036781832298136644
+            }
+          }
+        },
+        {
+          "utterance": 4,
+          "start": 1799680,
+          "end": 2051200,
+          "arms": {
+            "prior": {
+              "estoi": 0.18253676628867374,
+              "rms_vs_reference_db": 5.744463813411383,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "static": {
+              "estoi": 0.18132486987929106,
+              "rms_vs_reference_db": 5.683725576986239,
+              "additional_clipping": 668,
+              "clipping_fraction": 0.002655852417302799
+            },
+            "common": {
+              "estoi": 0.1808948343576302,
+              "rms_vs_reference_db": 5.684754226858349,
+              "additional_clipping": 674,
+              "clipping_fraction": 0.00267970737913486
+            },
+            "shuffled": {
+              "estoi": 0.17881796803000605,
+              "rms_vs_reference_db": 5.5908494587392665,
+              "additional_clipping": 1263,
+              "clipping_fraction": 0.005021469465648855
+            },
+            "level": {
+              "estoi": 0.18251134744908817,
+              "rms_vs_reference_db": 5.671330485980068,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "onset_preserved": {
+              "estoi": 0.18132486987929106,
+              "rms_vs_reference_db": 5.683725576986239,
+              "additional_clipping": 668,
+              "clipping_fraction": 0.002655852417302799
+            }
+          }
+        },
+        {
+          "utterance": 5,
+          "start": 2076800,
+          "end": 2257280,
+          "arms": {
+            "prior": {
+              "estoi": 0.3175890705560485,
+              "rms_vs_reference_db": 2.0007056106571266,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "static": {
+              "estoi": 0.3068416875752788,
+              "rms_vs_reference_db": 1.9585359090838903,
+              "additional_clipping": 143,
+              "clipping_fraction": 0.0007923315602836879
+            },
+            "common": {
+              "estoi": 0.306220729977805,
+              "rms_vs_reference_db": 1.9623150818792885,
+              "additional_clipping": 139,
+              "clipping_fraction": 0.0007701684397163121
+            },
+            "shuffled": {
+              "estoi": 0.3107777099424526,
+              "rms_vs_reference_db": 1.9423120593490049,
+              "additional_clipping": 101,
+              "clipping_fraction": 0.0005596187943262412
+            },
+            "level": {
+              "estoi": 0.3175750118591425,
+              "rms_vs_reference_db": 1.927585378655662,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "onset_preserved": {
+              "estoi": 0.3068416875752788,
+              "rms_vs_reference_db": 1.9585359090838903,
+              "additional_clipping": 143,
+              "clipping_fraction": 0.0007923315602836879
+            }
+          }
+        },
+        {
+          "utterance": 6,
+          "start": 2282880,
+          "end": 2720640,
+          "arms": {
+            "prior": {
+              "estoi": 0.2869165008707157,
+              "rms_vs_reference_db": 7.377573676663884,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "static": {
+              "estoi": 0.28930215317082986,
+              "rms_vs_reference_db": 7.31211986328066,
+              "additional_clipping": 629,
+              "clipping_fraction": 0.001436860380116959
+            },
+            "common": {
+              "estoi": 0.2886620539911931,
+              "rms_vs_reference_db": 7.31366056728338,
+              "additional_clipping": 623,
+              "clipping_fraction": 0.0014231542397660818
+            },
+            "shuffled": {
+              "estoi": 0.28367157810708515,
+              "rms_vs_reference_db": 7.202257337331563,
+              "additional_clipping": 777,
+              "clipping_fraction": 0.0017749451754385966
+            },
+            "level": {
+              "estoi": 0.2869152421610636,
+              "rms_vs_reference_db": 7.304448206419699,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "onset_preserved": {
+              "estoi": 0.28930215317082986,
+              "rms_vs_reference_db": 7.31211986328066,
+              "additional_clipping": 629,
+              "clipping_fraction": 0.001436860380116959
+            }
+          }
+        },
+        {
+          "utterance": 7,
+          "start": 2746240,
+          "end": 3203200,
+          "arms": {
+            "prior": {
+              "estoi": 0.3119866503090868,
+              "rms_vs_reference_db": 5.707766120128256,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "static": {
+              "estoi": 0.30939184204293496,
+              "rms_vs_reference_db": 5.665611727510136,
+              "additional_clipping": 436,
+              "clipping_fraction": 0.0009541316526610644
+            },
+            "common": {
+              "estoi": 0.30969837525688926,
+              "rms_vs_reference_db": 5.667353872359245,
+              "additional_clipping": 429,
+              "clipping_fraction": 0.0009388130252100841
+            },
+            "shuffled": {
+              "estoi": 0.30876225870170143,
+              "rms_vs_reference_db": 5.594347812571891,
+              "additional_clipping": 700,
+              "clipping_fraction": 0.0015318627450980392
+            },
+            "level": {
+              "estoi": 0.3119852263841306,
+              "rms_vs_reference_db": 5.634639285158949,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "onset_preserved": {
+              "estoi": 0.30939184204293496,
+              "rms_vs_reference_db": 5.665611727510136,
+              "additional_clipping": 436,
+              "clipping_fraction": 0.0009541316526610644
+            }
+          }
+        },
+        {
+          "utterance": 8,
+          "start": 3228800,
+          "end": 3628160,
+          "arms": {
+            "prior": {
+              "estoi": 0.2494098470808803,
+              "rms_vs_reference_db": 5.890332603053631,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "static": {
+              "estoi": 0.2492096885487052,
+              "rms_vs_reference_db": 5.846776917604116,
+              "additional_clipping": 882,
+              "clipping_fraction": 0.002208533653846154
+            },
+            "common": {
+              "estoi": 0.249277075807788,
+              "rms_vs_reference_db": 5.848120317589741,
+              "additional_clipping": 887,
+              "clipping_fraction": 0.002221053685897436
+            },
+            "shuffled": {
+              "estoi": 0.2420816817555359,
+              "rms_vs_reference_db": 5.764947986958355,
+              "additional_clipping": 1603,
+              "clipping_fraction": 0.004013922275641025
+            },
+            "level": {
+              "estoi": 0.2494009967890299,
+              "rms_vs_reference_db": 5.817202570680928,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "onset_preserved": {
+              "estoi": 0.2492096885487052,
+              "rms_vs_reference_db": 5.846776917604116,
+              "additional_clipping": 882,
+              "clipping_fraction": 0.002208533653846154
+            }
+          }
+        },
+        {
+          "utterance": 9,
+          "start": 3653760,
+          "end": 4279680,
+          "arms": {
+            "prior": {
+              "estoi": 0.2980703212611765,
+              "rms_vs_reference_db": 5.883955429928603,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "static": {
+              "estoi": 0.298680893755409,
+              "rms_vs_reference_db": 5.795837145824016,
+              "additional_clipping": 1360,
+              "clipping_fraction": 0.0021728016359918202
+            },
+            "common": {
+              "estoi": 0.2982744765107649,
+              "rms_vs_reference_db": 5.797109776098203,
+              "additional_clipping": 1368,
+              "clipping_fraction": 0.0021855828220858895
+            },
+            "shuffled": {
+              "estoi": 0.2977002143079358,
+              "rms_vs_reference_db": 5.775345363051491,
+              "additional_clipping": 1242,
+              "clipping_fraction": 0.0019842791411042943
+            },
+            "level": {
+              "estoi": 0.29807241074147134,
+              "rms_vs_reference_db": 5.810824125812031,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "onset_preserved": {
+              "estoi": 0.29868824889814366,
+              "rms_vs_reference_db": 5.795844878054023,
+              "additional_clipping": 1360,
+              "clipping_fraction": 0.0021728016359918202
+            }
+          }
+        },
+        {
+          "utterance": 10,
+          "start": 4305280,
+          "end": 4716160,
+          "arms": {
+            "prior": {
+              "estoi": 0.40547836328199777,
+              "rms_vs_reference_db": 5.113594859582201,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "static": {
+              "estoi": 0.4136546545846791,
+              "rms_vs_reference_db": 5.016605023643651,
+              "additional_clipping": 1791,
+              "clipping_fraction": 0.004358936915887851
+            },
+            "common": {
+              "estoi": 0.413049600631046,
+              "rms_vs_reference_db": 5.018569111894841,
+              "additional_clipping": 1790,
+              "clipping_fraction": 0.004356503115264797
+            },
+            "shuffled": {
+              "estoi": 0.40033114595638064,
+              "rms_vs_reference_db": 4.909584157009318,
+              "additional_clipping": 1966,
+              "clipping_fraction": 0.004784852024922118
+            },
+            "level": {
+              "estoi": 0.4054788056863585,
+              "rms_vs_reference_db": 5.040456838882474,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "onset_preserved": {
+              "estoi": 0.4136618094484777,
+              "rms_vs_reference_db": 5.016496076928025,
+              "additional_clipping": 1791,
+              "clipping_fraction": 0.004358936915887851
+            }
+          }
+        },
+        {
+          "utterance": 11,
+          "start": 4741760,
+          "end": 5125760,
+          "arms": {
+            "prior": {
+              "estoi": 0.352649570484701,
+              "rms_vs_reference_db": 6.29924121585862,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "static": {
+              "estoi": 0.34891509859704484,
+              "rms_vs_reference_db": 6.267837272329429,
+              "additional_clipping": 71,
+              "clipping_fraction": 0.00018489583333333333
+            },
+            "common": {
+              "estoi": 0.34844641833845524,
+              "rms_vs_reference_db": 6.272588173521207,
+              "additional_clipping": 71,
+              "clipping_fraction": 0.00018489583333333333
+            },
+            "shuffled": {
+              "estoi": 0.3472055007652422,
+              "rms_vs_reference_db": 6.245244925024008,
+              "additional_clipping": 79,
+              "clipping_fraction": 0.00020572916666666667
+            },
+            "level": {
+              "estoi": 0.35264446136589117,
+              "rms_vs_reference_db": 6.226127625866697,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "onset_preserved": {
+              "estoi": 0.34891535811569874,
+              "rms_vs_reference_db": 6.2678417330550875,
+              "additional_clipping": 71,
+              "clipping_fraction": 0.00018489583333333333
+            }
+          }
+        },
+        {
+          "utterance": 12,
+          "start": 5151360,
+          "end": 5577600,
+          "arms": {
+            "prior": {
+              "estoi": 0.3776237576726945,
+              "rms_vs_reference_db": 5.7074477963380765,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "static": {
+              "estoi": 0.3851712866451051,
+              "rms_vs_reference_db": 5.677075710737412,
+              "additional_clipping": 162,
+              "clipping_fraction": 0.0003800675675675676
+            },
+            "common": {
+              "estoi": 0.3841914386614966,
+              "rms_vs_reference_db": 5.679455755202319,
+              "additional_clipping": 159,
+              "clipping_fraction": 0.00037302927927927926
+            },
+            "shuffled": {
+              "estoi": 0.36932837445068495,
+              "rms_vs_reference_db": 5.614458640361875,
+              "additional_clipping": 344,
+              "clipping_fraction": 0.000807057057057057
+            },
+            "level": {
+              "estoi": 0.37761855714785453,
+              "rms_vs_reference_db": 5.634331240982808,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "onset_preserved": {
+              "estoi": 0.3851712866451051,
+              "rms_vs_reference_db": 5.677075710737412,
+              "additional_clipping": 162,
+              "clipping_fraction": 0.0003800675675675676
+            }
+          }
+        },
+        {
+          "utterance": 13,
+          "start": 5603200,
+          "end": 5985280,
+          "arms": {
+            "prior": {
+              "estoi": 0.2632330803755589,
+              "rms_vs_reference_db": 3.4729620147002542,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "static": {
+              "estoi": 0.26857913767895925,
+              "rms_vs_reference_db": 3.431328528130224,
+              "additional_clipping": 415,
+              "clipping_fraction": 0.0010861599664991626
+            },
+            "common": {
+              "estoi": 0.2659490119230873,
+              "rms_vs_reference_db": 3.4321802221151736,
+              "additional_clipping": 424,
+              "clipping_fraction": 0.001109715242881072
+            },
+            "shuffled": {
+              "estoi": 0.25561043961215174,
+              "rms_vs_reference_db": 3.3013404599925202,
+              "additional_clipping": 969,
+              "clipping_fraction": 0.002536118090452261
+            },
+            "level": {
+              "estoi": 0.2632276387761606,
+              "rms_vs_reference_db": 3.3998360897032,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "onset_preserved": {
+              "estoi": 0.268538996296309,
+              "rms_vs_reference_db": 3.4313720674509476,
+              "additional_clipping": 415,
+              "clipping_fraction": 0.0010861599664991626
+            }
+          }
+        },
+        {
+          "utterance": 14,
+          "start": 6010880,
+          "end": 6406400,
+          "arms": {
+            "prior": {
+              "estoi": 0.3730553113286144,
+              "rms_vs_reference_db": 5.249423320187311,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "static": {
+              "estoi": 0.3799192561716984,
+              "rms_vs_reference_db": 5.171970410113023,
+              "additional_clipping": 1644,
+              "clipping_fraction": 0.0041565533980582525
+            },
+            "common": {
+              "estoi": 0.37898027704973625,
+              "rms_vs_reference_db": 5.1720972991871195,
+              "additional_clipping": 1655,
+              "clipping_fraction": 0.004184364886731392
+            },
+            "shuffled": {
+              "estoi": 0.36350668832144567,
+              "rms_vs_reference_db": 5.078344898528977,
+              "additional_clipping": 2065,
+              "clipping_fraction": 0.005220974919093851
+            },
+            "level": {
+              "estoi": 0.37305420109278564,
+              "rms_vs_reference_db": 5.176284919292666,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "onset_preserved": {
+              "estoi": 0.3799501459213749,
+              "rms_vs_reference_db": 5.171832802421986,
+              "additional_clipping": 1644,
+              "clipping_fraction": 0.0041565533980582525
+            }
+          }
+        },
+        {
+          "utterance": 15,
+          "start": 6432000,
+          "end": 6900480,
+          "arms": {
+            "prior": {
+              "estoi": 0.301493019562187,
+              "rms_vs_reference_db": 4.797451096143581,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "static": {
+              "estoi": 0.30400561491079137,
+              "rms_vs_reference_db": 4.706482571010019,
+              "additional_clipping": 1547,
+              "clipping_fraction": 0.0033021687158469944
+            },
+            "common": {
+              "estoi": 0.303510798638437,
+              "rms_vs_reference_db": 4.708575073197597,
+              "additional_clipping": 1542,
+              "clipping_fraction": 0.003291495901639344
+            },
+            "shuffled": {
+              "estoi": 0.30085497489867397,
+              "rms_vs_reference_db": 4.627488461184022,
+              "additional_clipping": 1568,
+              "clipping_fraction": 0.003346994535519126
+            },
+            "level": {
+              "estoi": 0.30149246667461815,
+              "rms_vs_reference_db": 4.724304708465053,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "onset_preserved": {
+              "estoi": 0.3040064349919626,
+              "rms_vs_reference_db": 4.706517674531512,
+              "additional_clipping": 1547,
+              "clipping_fraction": 0.0033021687158469944
+            }
+          }
+        },
+        {
+          "utterance": 16,
+          "start": 6926080,
+          "end": 7350400,
+          "arms": {
+            "prior": {
+              "estoi": 0.4187642528967533,
+              "rms_vs_reference_db": 4.6883812575433295,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "static": {
+              "estoi": 0.42320445392894157,
+              "rms_vs_reference_db": 4.572705994041847,
+              "additional_clipping": 1579,
+              "clipping_fraction": 0.0037212481146304674
+            },
+            "common": {
+              "estoi": 0.4237647854320727,
+              "rms_vs_reference_db": 4.574701574704346,
+              "additional_clipping": 1577,
+              "clipping_fraction": 0.0037165346907993965
+            },
+            "shuffled": {
+              "estoi": 0.41212992795447057,
+              "rms_vs_reference_db": 4.563472263194579,
+              "additional_clipping": 1425,
+              "clipping_fraction": 0.0033583144796380093
+            },
+            "level": {
+              "estoi": 0.4187640196914851,
+              "rms_vs_reference_db": 4.615245165724626,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "onset_preserved": {
+              "estoi": 0.42314240934851055,
+              "rms_vs_reference_db": 4.572569200096421,
+              "additional_clipping": 1579,
+              "clipping_fraction": 0.0037212481146304674
+            }
+          }
+        },
+        {
+          "utterance": 17,
+          "start": 7376000,
+          "end": 7754240,
+          "arms": {
+            "prior": {
+              "estoi": 0.1985573552895885,
+              "rms_vs_reference_db": 6.3059612691475495,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "static": {
+              "estoi": 0.20154997668743607,
+              "rms_vs_reference_db": 6.248380370212606,
+              "additional_clipping": 1751,
+              "clipping_fraction": 0.004629335871404399
+            },
+            "common": {
+              "estoi": 0.20154867365810428,
+              "rms_vs_reference_db": 6.248917028029201,
+              "additional_clipping": 1718,
+              "clipping_fraction": 0.004542089678510998
+            },
+            "shuffled": {
+              "estoi": 0.19214710909351077,
+              "rms_vs_reference_db": 6.089615632906997,
+              "additional_clipping": 2356,
+              "clipping_fraction": 0.006228849407783418
+            },
+            "level": {
+              "estoi": 0.19851769836827413,
+              "rms_vs_reference_db": 6.232825570815245,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "onset_preserved": {
+              "estoi": 0.20154997668743607,
+              "rms_vs_reference_db": 6.248380370212606,
+              "additional_clipping": 1751,
+              "clipping_fraction": 0.004629335871404399
+            }
+          }
+        },
+        {
+          "utterance": 18,
+          "start": 7779840,
+          "end": 8040960,
+          "arms": {
+            "prior": {
+              "estoi": 0.39936697908001884,
+              "rms_vs_reference_db": 3.452721125474935,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "static": {
+              "estoi": 0.3980742348599335,
+              "rms_vs_reference_db": 3.391389731015164,
+              "additional_clipping": 484,
+              "clipping_fraction": 0.0018535539215686274
+            },
+            "common": {
+              "estoi": 0.39798058243222606,
+              "rms_vs_reference_db": 3.393270473113956,
+              "additional_clipping": 498,
+              "clipping_fraction": 0.0019071691176470588
+            },
+            "shuffled": {
+              "estoi": 0.3899659785173883,
+              "rms_vs_reference_db": 3.2219487680061336,
+              "additional_clipping": 891,
+              "clipping_fraction": 0.0034122242647058824
+            },
+            "level": {
+              "estoi": 0.3993677757063451,
+              "rms_vs_reference_db": 3.3795854466895356,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "onset_preserved": {
+              "estoi": 0.39811099511632153,
+              "rms_vs_reference_db": 3.3913418480231536,
+              "additional_clipping": 484,
+              "clipping_fraction": 0.0018535539215686274
+            }
+          }
+        },
+        {
+          "utterance": 19,
+          "start": 8066560,
+          "end": 8262400,
+          "arms": {
+            "prior": {
+              "estoi": 0.3494220121261559,
+              "rms_vs_reference_db": 1.9566668567008314,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "static": {
+              "estoi": 0.3607583326285022,
+              "rms_vs_reference_db": 1.8659194925601885,
+              "additional_clipping": 406,
+              "clipping_fraction": 0.0020731209150326797
+            },
+            "common": {
+              "estoi": 0.35953612874716495,
+              "rms_vs_reference_db": 1.869807183605435,
+              "additional_clipping": 408,
+              "clipping_fraction": 0.0020833333333333333
+            },
+            "shuffled": {
+              "estoi": 0.3361181793714838,
+              "rms_vs_reference_db": 1.8357547402240724,
+              "additional_clipping": 399,
+              "clipping_fraction": 0.0020373774509803923
+            },
+            "level": {
+              "estoi": 0.349418705718803,
+              "rms_vs_reference_db": 1.883527488519832,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "onset_preserved": {
+              "estoi": 0.36079392389931786,
+              "rms_vs_reference_db": 1.8660424030918565,
+              "additional_clipping": 406,
+              "clipping_fraction": 0.0020731209150326797
+            }
+          }
+        },
+        {
+          "utterance": 20,
+          "start": 8288000,
+          "end": 8581760,
+          "arms": {
+            "prior": {
+              "estoi": 0.3214452064720828,
+              "rms_vs_reference_db": 5.52076701877087,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "static": {
+              "estoi": 0.32322772413911194,
+              "rms_vs_reference_db": 5.435136129823272,
+              "additional_clipping": 1723,
+              "clipping_fraction": 0.005865332244008714
+            },
+            "common": {
+              "estoi": 0.32207998211988237,
+              "rms_vs_reference_db": 5.43527585338926,
+              "additional_clipping": 1727,
+              "clipping_fraction": 0.00587894880174292
+            },
+            "shuffled": {
+              "estoi": 0.3115350909926386,
+              "rms_vs_reference_db": 5.1777926933772545,
+              "additional_clipping": 2111,
+              "clipping_fraction": 0.007186138344226579
+            },
+            "level": {
+              "estoi": 0.3214455624329034,
+              "rms_vs_reference_db": 5.447616948532517,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "onset_preserved": {
+              "estoi": 0.3230315627122533,
+              "rms_vs_reference_db": 5.434939116057391,
+              "additional_clipping": 1723,
+              "clipping_fraction": 0.005865332244008714
+            }
+          }
+        },
+        {
+          "utterance": 21,
+          "start": 8607360,
+          "end": 9033600,
+          "arms": {
+            "prior": {
+              "estoi": 0.38864584849524,
+              "rms_vs_reference_db": 5.114582520760354,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "static": {
+              "estoi": 0.3972601724714263,
+              "rms_vs_reference_db": 4.997635906519217,
+              "additional_clipping": 2321,
+              "clipping_fraction": 0.005445289039039039
+            },
+            "common": {
+              "estoi": 0.3965135255524303,
+              "rms_vs_reference_db": 4.997696530545554,
+              "additional_clipping": 2318,
+              "clipping_fraction": 0.005438250750750751
+            },
+            "shuffled": {
+              "estoi": 0.37684730383005927,
+              "rms_vs_reference_db": 4.8341095362577935,
+              "additional_clipping": 2499,
+              "clipping_fraction": 0.005862894144144144
+            },
+            "level": {
+              "estoi": 0.3886460697985116,
+              "rms_vs_reference_db": 5.041438514153603,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "onset_preserved": {
+              "estoi": 0.39719931442087125,
+              "rms_vs_reference_db": 4.998451904329155,
+              "additional_clipping": 2321,
+              "clipping_fraction": 0.005445289039039039
+            }
+          }
+        },
+        {
+          "utterance": 22,
+          "start": 9059200,
+          "end": 9602560,
+          "arms": {
+            "prior": {
+              "estoi": 0.36964834367050264,
+              "rms_vs_reference_db": 3.5004812989991443,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "static": {
+              "estoi": 0.3675622446837562,
+              "rms_vs_reference_db": 3.463162670404883,
+              "additional_clipping": 615,
+              "clipping_fraction": 0.0011318462897526502
+            },
+            "common": {
+              "estoi": 0.36751332231563766,
+              "rms_vs_reference_db": 3.4642781107686957,
+              "additional_clipping": 615,
+              "clipping_fraction": 0.0011318462897526502
+            },
+            "shuffled": {
+              "estoi": 0.36409449008887623,
+              "rms_vs_reference_db": 3.341187756955107,
+              "additional_clipping": 1103,
+              "clipping_fraction": 0.0020299617196702004
+            },
+            "level": {
+              "estoi": 0.36964673793763264,
+              "rms_vs_reference_db": 3.427357792122824,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "onset_preserved": {
+              "estoi": 0.3675928647637025,
+              "rms_vs_reference_db": 3.462946715160416,
+              "additional_clipping": 615,
+              "clipping_fraction": 0.0011318462897526502
+            }
+          }
+        },
+        {
+          "utterance": 23,
+          "start": 9628160,
+          "end": 9996800,
+          "arms": {
+            "prior": {
+              "estoi": 0.3893526540732468,
+              "rms_vs_reference_db": 4.800855011089179,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "static": {
+              "estoi": 0.39154809125358225,
+              "rms_vs_reference_db": 4.6856731391811195,
+              "additional_clipping": 2086,
+              "clipping_fraction": 0.005658637152777778
+            },
+            "common": {
+              "estoi": 0.39160642132138934,
+              "rms_vs_reference_db": 4.68600082079595,
+              "additional_clipping": 2083,
+              "clipping_fraction": 0.005650499131944445
+            },
+            "shuffled": {
+              "estoi": 0.38411127677894613,
+              "rms_vs_reference_db": 4.499372984106034,
+              "additional_clipping": 2183,
+              "clipping_fraction": 0.005921766493055556
+            },
+            "level": {
+              "estoi": 0.38935939772675227,
+              "rms_vs_reference_db": 4.7277075974757485,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "onset_preserved": {
+              "estoi": 0.3915375823249883,
+              "rms_vs_reference_db": 4.685471265038518,
+              "additional_clipping": 2086,
+              "clipping_fraction": 0.005658637152777778
+            }
+          }
+        }
+      ],
+      "stock_sha256": "b8b2eb0f972f876286432b673a5f215403b41ed33912d225671f0b155e732a19"
+    },
+    "nov28": {
+      "iq_sha256": "31cbb43ae9d6e196d32fb1a2ead8f5a82d8fbec1e0480540eba31b1133ffd6ff",
+      "projection_sha256": "a137bf937225c6ccb82d09fa8f7afd2426a6f0cb779ac54a14726b861e30e22e",
+      "input_wave_sha256": "b9ea54c7423a390d7a803ee7e3aeac2f595c9630ad0aa7b7b78dc6682efb00d4",
+      "words": 14840,
+      "eligible_words": 8018,
+      "observed_glottal_onsets": 274,
+      "prior_restored_onset_samples": 45312,
+      "baseline_rms_scalar": 0.9965584828450996,
+      "clips_sha256": "8c6dbb367e37b3b726ec86009c8010ace723dae33fdc9192503c4424bd03cd99",
+      "whole": {
+        "prior": {
+          "wav_sha256": "b9ea54c7423a390d7a803ee7e3aeac2f595c9630ad0aa7b7b78dc6682efb00d4",
+          "added_clips": 0,
+          "rms_vs_prior_db": 0.0
+        },
+        "static": {
+          "wav_sha256": "6078ffc7af19b007ecaac14c74a1e82495f0bd534373c3d8277e35ef09027788",
+          "added_clips": 558,
+          "rms_vs_prior_db": -0.02994419453054419
+        },
+        "common": {
+          "wav_sha256": "4a94b5e06368115fa1aa26bc827b3d7459a4a484b8fb4e19f69945a8e9ca3974",
+          "added_clips": 558,
+          "rms_vs_prior_db": -0.02784425691882836
+        },
+        "shuffled": {
+          "wav_sha256": "cb1fbc0286d19cc8db41df14f69eb885da32e10532a7ba5183b4009f3ed3afd3",
+          "added_clips": 1143,
+          "rms_vs_prior_db": -0.07329354486794111
+        },
+        "level": {
+          "wav_sha256": "a1e45231a0dba0c27911772d06dc4e3adefaf3d0c5489596751164dd101fc079",
+          "added_clips": 0,
+          "rms_vs_prior_db": -0.02994339463182524
+        },
+        "onset_preserved": {
+          "wav_sha256": "f17a2d28e729f2638184a26a0719fbe67a9de1a71a5a04f0c0757f6b93237361",
+          "added_clips": 558,
+          "rms_vs_prior_db": -0.030035774030272175
+        }
+      },
+      "intervals": [
+        {
+          "seconds": [
+            57,
+            76
+          ],
+          "fixed": {
+            "prior": {
+              "estoi": 0.2613091256163631,
+              "rms_vs_reference_db": -5.358975137806153,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "static": {
+              "estoi": 0.2685207914256238,
+              "rms_vs_reference_db": -5.386784110534405,
+              "additional_clipping": 113,
+              "clipping_fraction": 0.00018585526315789474
+            },
+            "common": {
+              "estoi": 0.26761043246472854,
+              "rms_vs_reference_db": -5.3859085699933935,
+              "additional_clipping": 113,
+              "clipping_fraction": 0.00018585526315789474
+            },
+            "shuffled": {
+              "estoi": 0.2600366043835352,
+              "rms_vs_reference_db": -5.433096098692015,
+              "additional_clipping": 121,
+              "clipping_fraction": 0.00019901315789473684
+            },
+            "level": {
+              "estoi": 0.26130879329996853,
+              "rms_vs_reference_db": -5.38892173758944,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "onset_preserved": {
+              "estoi": 0.2685470048509574,
+              "rms_vs_reference_db": -5.386884429100207,
+              "additional_clipping": 113,
+              "clipping_fraction": 0.00018585526315789474
+            }
+          },
+          "shifted": {
+            "prior": {
+              "estoi": -0.009501489237686784,
+              "rms_vs_reference_db": -5.358975137806153,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "static": {
+              "estoi": -0.004858367856452056,
+              "rms_vs_reference_db": -5.386784110534405,
+              "additional_clipping": 113,
+              "clipping_fraction": 0.00018585526315789474
+            },
+            "common": {
+              "estoi": -0.0051933255081199736,
+              "rms_vs_reference_db": -5.3859085699933935,
+              "additional_clipping": 113,
+              "clipping_fraction": 0.00018585526315789474
+            },
+            "shuffled": {
+              "estoi": -0.00972231202016627,
+              "rms_vs_reference_db": -5.433096098692015,
+              "additional_clipping": 121,
+              "clipping_fraction": 0.00019901315789473684
+            },
+            "level": {
+              "estoi": -0.009499639593621195,
+              "rms_vs_reference_db": -5.38892173758944,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "onset_preserved": {
+              "estoi": -0.004903589000191964,
+              "rms_vs_reference_db": -5.386884429100207,
+              "additional_clipping": 113,
+              "clipping_fraction": 0.00018585526315789474
+            }
+          }
+        },
+        {
+          "seconds": [
+            95,
+            114
+          ],
+          "fixed": {
+            "prior": {
+              "estoi": 0.20726477209329616,
+              "rms_vs_reference_db": -5.568883927208356,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "static": {
+              "estoi": 0.21250508029448975,
+              "rms_vs_reference_db": -5.595561682958121,
+              "additional_clipping": 26,
+              "clipping_fraction": 4.276315789473684e-05
+            },
+            "common": {
+              "estoi": 0.21152625849603499,
+              "rms_vs_reference_db": -5.595104557792229,
+              "additional_clipping": 26,
+              "clipping_fraction": 4.276315789473684e-05
+            },
+            "shuffled": {
+              "estoi": 0.2072308761709246,
+              "rms_vs_reference_db": -5.630233129192012,
+              "additional_clipping": 94,
+              "clipping_fraction": 0.00015460526315789474
+            },
+            "level": {
+              "estoi": 0.20726566656219322,
+              "rms_vs_reference_db": -5.598828995196906,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "onset_preserved": {
+              "estoi": 0.21249249708677465,
+              "rms_vs_reference_db": -5.595788895743004,
+              "additional_clipping": 26,
+              "clipping_fraction": 4.276315789473684e-05
+            }
+          },
+          "shifted": {
+            "prior": {
+              "estoi": -0.01030098673377624,
+              "rms_vs_reference_db": -5.568883927208356,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "static": {
+              "estoi": -0.011963376732177079,
+              "rms_vs_reference_db": -5.595561682958121,
+              "additional_clipping": 26,
+              "clipping_fraction": 4.276315789473684e-05
+            },
+            "common": {
+              "estoi": -0.011573223215176037,
+              "rms_vs_reference_db": -5.595104557792229,
+              "additional_clipping": 26,
+              "clipping_fraction": 4.276315789473684e-05
+            },
+            "shuffled": {
+              "estoi": -0.008489088266793392,
+              "rms_vs_reference_db": -5.630233129192012,
+              "additional_clipping": 94,
+              "clipping_fraction": 0.00015460526315789474
+            },
+            "level": {
+              "estoi": -0.010304965168914632,
+              "rms_vs_reference_db": -5.598828995196906,
+              "additional_clipping": 0,
+              "clipping_fraction": 0.0
+            },
+            "onset_preserved": {
+              "estoi": -0.012009727548129448,
+              "rms_vs_reference_db": -5.595788895743004,
+              "additional_clipping": 26,
+              "clipping_fraction": 4.276315789473684e-05
+            }
+          }
+        }
+      ],
+      "am_sha256": "c9215072c875deea703b21b0ea4a9072ccbb3ec09ab720e87a7fda404207049a"
+    }
+  }
+}

@@ -36,6 +36,10 @@ patch_file="$PWD/dream-offline-input.patch"
 if ! git -C dream-src apply --reverse --check "$patch_file" 2>/dev/null; then
   git -C dream-src apply "$patch_file"
 fi
+observer="../examples/nov28/yokohama-1300/signalling-observer.patch.gz"
+if ! gzip -dc "$observer" | git -C dream-src apply --reverse --check - 2>/dev/null; then
+  gzip -dc "$observer" | git -C dream-src apply -
+fi
 cd dream-src
 qmake dream.pro 'CONFIG+=console sound sndfile' 'LIBS+=-lspeexdsp' -after 'OBJECTS_DIR=obj-kcbs-console'
 make -j"${JOBS:-4}"

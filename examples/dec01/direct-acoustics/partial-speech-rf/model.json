@@ -1,0 +1,48 @@
+{
+  "model_sha256": "872ea667c3fc14732eb518b9d2bb819880ccebac212450931e18a97d9fd20c30",
+  "format": "partial-ef0201-speech-model-v1",
+  "donors": [
+    {
+      "source": "librivox-en-spc160-duringmusic",
+      "stream_sha256": "e32be02b138700c038a2fdaec058795e62cf7492d76fee8204c0d38a9252dbf7",
+      "pcm_sha256": "99fa684dae568fe1eaa6c6fe76dbf11d6b53d93fb54b6e252d502028426f8e1e",
+      "trace_sha256": "9b522134e725cfa99690cb96d2983e8e3382b8cb9c321a2ee34f1f5b6105d22d",
+      "band_frames": 2284,
+      "lpc_frames": 1473
+    },
+    {
+      "source": "librivox-en-spc160-withaflower",
+      "stream_sha256": "54767e310b47bca2f62c6f9f252aac581d275439424eea245134206db18608ff",
+      "pcm_sha256": "2be88a1f155b0b404a1423c49e400aef128259633e56281f349f6dfc7a5e713c",
+      "trace_sha256": "5e463a6aa72a7c1ae90ec617bfdd74ec583b0439fc26a7eedeba9c097935623c",
+      "band_frames": 2412,
+      "lpc_frames": 1354
+    },
+    {
+      "source": "librivox-en-spc160-anticipation",
+      "stream_sha256": "7e04d59a58dff251f128891501d12105133e170f22c5e09357415fc4cc16769b",
+      "pcm_sha256": "2e2fdce7980c2826e86a2adaba69068519453a7c8bbff90e102268788fe0e8de",
+      "trace_sha256": "75a2f8517246678dfeedc054d41b473f3ac6fa4c9aee037bf4a03a322c7a486a",
+      "band_frames": 2422,
+      "lpc_frames": 1805
+    }
+  ],
+  "augmentation": {
+    "manifest_sha256": "1334c168b13d0f7eafa359366ba8b73bf730e8843812df72d0682929b25c5ce7",
+    "recordings": 576,
+    "distinct_speakers": 24,
+    "available_frames": 103389,
+    "available_seconds": 2067.78,
+    "retained_frames": 24000,
+    "languages": {
+      "English": {
+        "recordings": 576,
+        "available_frames": 103389,
+        "retained_frames": 24000
+      }
+    },
+    "full_size_met": true
+  },
+  "band_training_rows": 31118,
+  "lpc_training_rows": 4632
+}

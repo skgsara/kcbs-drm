@@ -1,0 +1,10 @@
+--- a/lib_enc/bw_detect.c
++++ b/lib_enc/bw_detect.c
+@@ -447,6 +447,7 @@
+         }
+     }
+ 
++    st->input_bwidth = SWB;
+     /* verify that maximum encoded bandwidth (specified on the command line) is not exceeded */
+     if( st->input_bwidth > st->max_bwidth )
+     {

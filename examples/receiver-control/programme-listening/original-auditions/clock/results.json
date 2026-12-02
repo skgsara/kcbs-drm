@@ -1,0 +1,210 @@
+{
+  "native_tick_s": 0.4,
+  "native_word_s": 0.02,
+  "edge_guard_s": 1.2,
+  "primary_drift_ppm": 50.0,
+  "target_word": 2627422500,
+  "target_input_seconds": 316.5344217687075,
+  "target_internal_native_span_s": 313.6,
+  "target_edge_slack_s": 2.934421768707466,
+  "observations": {
+    "march16": {
+      "native_span_s": 906.4000000000001,
+      "source_duration_s": 910.1226666666666,
+      "acquisition_or_trimming_slack_s": 3.722666666666555,
+      "nominal_target_utc": [
+        "2026-11-26T08:41:30.200Z",
+        "2026-11-26T08:41:38.322Z"
+      ]
+    },
+    "nov15": {
+      "native_span_s": 196.8,
+      "source_duration_s": 199.89333333333335,
+      "acquisition_or_trimming_slack_s": 3.0933333333333337,
+      "nominal_target_utc": [
+        "2026-11-26T08:46:59.000Z",
+        "2026-11-26T08:47:06.493Z"
+      ]
+    },
+    "nov27-0617": {
+      "native_span_s": 26.400000000000002,
+      "source_duration_s": 30.0,
+      "acquisition_or_trimming_slack_s": 3.599999999999998,
+      "nominal_target_utc": [
+        "2026-11-26T08:47:04.200Z",
+        "2026-11-26T08:47:12.200Z"
+      ]
+    },
+    "nov27-1317": {
+      "native_span_s": 1776.0,
+      "source_duration_s": 1783.3813333333333,
+      "acquisition_or_trimming_slack_s": 7.381333333333259,
+      "nominal_target_utc": [
+        "2026-11-26T08:47:00.800Z",
+        "2026-11-26T08:47:12.581Z"
+      ]
+    },
+    "nov28-0002": {
+      "native_span_s": 176.8,
+      "source_duration_s": 180.0,
+      "acquisition_or_trimming_slack_s": 3.1999999999999886,
+      "nominal_target_utc": [
+        "2026-11-26T08:47:07.422Z",
+        "2026-11-26T08:47:13.024Z"
+      ]
+    },
+    "nov28-1300": {
+      "native_span_s": 116.80000000000001,
+      "source_duration_s": 120.0,
+      "acquisition_or_trimming_slack_s": 3.1999999999999886,
+      "nominal_target_utc": [
+        "2026-11-26T08:47:08.405Z",
+        "2026-11-26T08:47:14.007Z"
+      ]
+    }
+  },
+  "min_compatible_variable_rate_error_ppm": 15.234051830057235,
+  "all_dates_target_first_word_utc": [
+    "2026-11-26T08:47:00.355Z",
+    "2026-11-26T08:47:16.072Z"
+  ],
+  "leave_one_date_out": {
+    "2026-03-16": {
+      "held": {
+        "march16": {
+          "predicted_first_tick_utc": [
+            "2026-03-16T19:41:36.143Z",
+            "2026-03-16T20:16:48.559Z"
+          ],
+          "own_first_tick_utc": [
+            "2026-03-16T19:53:39.800Z",
+            "2026-03-16T19:53:47.967Z"
+          ],
+          "intervals_intersect": true,
+          "distance_if_disjoint_s": 0.0
+        }
+      },
+      "target_first_word_utc": [
+        "2026-11-26T08:47:00.355Z",
+        "2026-11-26T08:47:16.072Z"
+      ]
+    },
+    "2026-11-15": {
+      "held": {
+        "nov15": {
+          "predicted_first_tick_utc": [
+            "2026-11-15T10:57:12.028Z",
+            "2026-11-15T10:59:01.999Z"
+          ],
+          "own_first_tick_utc": [
+            "2026-11-15T10:57:57.800Z",
+            "2026-11-15T10:58:05.303Z"
+          ],
+          "intervals_intersect": true,
+          "distance_if_disjoint_s": 0.0
+        }
+      },
+      "target_first_word_utc": [
+        "2026-11-26T08:47:00.355Z",
+        "2026-11-26T08:47:16.072Z"
+      ]
+    },
+    "2026-11-27": {
+      "held": {
+        "nov27-0617": {
+          "predicted_first_tick_utc": [
+            "2026-11-27T06:17:19.826Z",
+            "2026-11-27T06:17:31.829Z"
+          ],
+          "own_first_tick_utc": [
+            "2026-11-27T06:17:19.800Z",
+            "2026-11-27T06:17:27.801Z"
+          ],
+          "intervals_intersect": true,
+          "distance_if_disjoint_s": 0.0
+        },
+        "nov27-1317": {
+          "predicted_first_tick_utc": [
+            "2026-11-27T13:17:11.485Z",
+            "2026-11-27T13:17:20.969Z"
+          ],
+          "own_first_tick_utc": [
+            "2026-11-27T13:17:06.800Z",
+            "2026-11-27T13:17:18.670Z"
+          ],
+          "intervals_intersect": true,
+          "distance_if_disjoint_s": 0.0
+        }
+      },
+      "target_first_word_utc": [
+        "2026-11-26T08:47:00.355Z",
+        "2026-11-26T08:47:20.099Z"
+      ]
+    },
+    "2026-11-28": {
+      "held": {
+        "nov28-0002": {
+          "predicted_first_tick_utc": [
+            "2026-11-28T00:02:38.203Z",
+            "2026-11-28T00:02:51.806Z"
+          ],
+          "own_first_tick_utc": [
+            "2026-11-28T00:02:44.622Z",
+            "2026-11-28T00:02:50.232Z"
+          ],
+          "intervals_intersect": true,
+          "distance_if_disjoint_s": 0.0
+        },
+        "nov28-1300": {
+          "predicted_first_tick_utc": [
+            "2026-11-28T12:59:51.472Z",
+            "2026-11-28T13:00:09.738Z"
+          ],
+          "own_first_tick_utc": [
+            "2026-11-28T13:00:01.205Z",
+            "2026-11-28T13:00:06.813Z"
+          ],
+          "intervals_intersect": true,
+          "distance_if_disjoint_s": 0.0
+        }
+      },
+      "target_first_word_utc": [
+        "2026-11-26T08:47:00.329Z",
+        "2026-11-26T08:47:16.072Z"
+      ]
+    }
+  },
+  "one_date_deleted_envelope_first_word_utc": [
+    "2026-11-26T08:47:00.329Z",
+    "2026-11-26T08:47:20.099Z"
+  ],
+  "one_date_deleted_envelope_sample_zero_utc": [
+    "2026-11-26T08:46:56.178Z",
+    "2026-11-26T08:47:21.315Z"
+  ],
+  "one_date_deleted_envelope_eof_utc": [
+    "2026-11-26T08:52:12.713Z",
+    "2026-11-26T08:52:37.850Z"
+  ],
+  "allowed_drift_sensitivity": {
+    "0": null,
+    "10": null,
+    "20": [
+      "2026-11-26T08:47:04.646Z",
+      "2026-11-26T08:47:13.748Z"
+    ],
+    "50": [
+      "2026-11-26T08:47:00.355Z",
+      "2026-11-26T08:47:16.072Z"
+    ],
+    "100": [
+      "2026-11-26T08:46:56.458Z",
+      "2026-11-26T08:47:19.944Z"
+    ],
+    "250": [
+      "2026-11-26T08:46:44.846Z",
+      "2026-11-26T08:47:31.560Z"
+    ]
+  },
+  "anchors_sha256": "1d47006025ab052d6f573e339b35bfee3730dca74cc41a3ac1589671f8482396"
+}

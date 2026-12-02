@@ -1,0 +1,5 @@
+# Perfect-match control and chronology ties
+
+Before the complete daily media download finished, a synthetic random barcode with four exactly copied query sections recovered the correct native origin independently on all four sections. Its entire-day surrogate p value was 0.002. Two one-slot cyclic permutations each preserved three perfect matches at an origin shifted by 40 s. Their median errors also equaled zero, so the genuine perfect match strictly beat only 21 of 23 permutations under the original median-only count.
+
+For the family of 23 wrong orders, compare their best placements using the same predeclared chronological ranking as for ordinary search positions. Break an exactly tied median by lower four-query mean error. Report the original median-only count and confirmation decision alongside this amended one. All query sets, placement origins, circular surrogates, paired-clock rules and numerical thresholds remain as registered. Repeat the perfect-match control and use the same rule on all three durations. This change used synthetic data alone.

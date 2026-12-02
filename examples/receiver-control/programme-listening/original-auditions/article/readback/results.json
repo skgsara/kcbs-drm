@@ -1,0 +1,925 @@
+{
+  "protocol": "e1274a1184e3270425cf93d4f0caeeaa4d65e27420398353373edfd64d44888a",
+  "lexical_sha256": "6007d6db343399088b0beba1b0479f43282063385c5668515e840e9850b5a847",
+  "code": "9ea8ee0efd623adc1ec8ec2c605cab4903bf71e549e24c77ac5f70a03c08020a",
+  "independent_clock": "e473d3b51de043936e71f0186ba4c668626a11405f824d569e4fc1def361d1b3",
+  "clock_mapping": "b43723437bd027adb644bb68b3c0fb6581b3c7bafee0c9c4db6add6712e956dd",
+  "seals": {
+    "iq": "f98aa10305fc9b5afb99a5ed7aa46f423cc9bbd836e00830fb15150483fbc3fb",
+    "article-1": "cf133285f75fdaebdacf02c8f092eaa2b0a68c2d1136da9f565f9a222a70a3eb",
+    "article-2": "7984cbd8fed3ca266cb37f03d940570be22701b2c2e58310045cbf73836f9a6c"
+  },
+  "eligible_word_counts": {
+    "iq": {
+      "ctc": {
+        "core": 149,
+        "supported_hangul": 135,
+        "eligible": 114
+      },
+      "vosk": {
+        "core": 195,
+        "supported_hangul": 177,
+        "eligible": 53
+      }
+    },
+    "article-1": {
+      "ctc": {
+        "core": 107,
+        "supported_hangul": 106,
+        "eligible": 95
+      },
+      "vosk": {
+        "core": 175,
+        "supported_hangul": 171,
+        "eligible": 57
+      }
+    },
+    "article-2": {
+      "ctc": {
+        "core": 48,
+        "supported_hangul": 47,
+        "eligible": 39
+      },
+      "vosk": {
+        "core": 74,
+        "supported_hangul": 66,
+        "eligible": 21
+      }
+    }
+  },
+  "sources": {
+    "article-1": {
+      "source": "stream.mp3",
+      "source_sha256": "0ffa880723b59caa49154f4c604416c481501ce89eb544b6d0d896a5f9f9dca4",
+      "signed_seconds": 80.06530612244897,
+      "reference_only_full": {
+        "shifts": {
+          "0": {
+            "events": 7,
+            "spellings": 7,
+            "ten_second_blocks": 4
+          },
+          "-24": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "-15": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "-5": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "5": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "15": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "24": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          }
+        },
+        "qualified": true
+      },
+      "registered_clock": {
+        "qualified": false
+      },
+      "matched_passages": 0
+    },
+    "article-2": {
+      "source": "receiver.mp3",
+      "source_sha256": "95c1bb39e60dfef082b43e578e30f340e561e4a2cd0ecee098b73b2db56523a9",
+      "signed_seconds": 80.06530612244897,
+      "reference_only_full": {
+        "shifts": {
+          "0": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "-24": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "-15": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "-5": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "5": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "15": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          },
+          "24": {
+            "events": 0,
+            "spellings": 0,
+            "ten_second_blocks": 0
+          }
+        },
+        "qualified": false
+      },
+      "registered_clock": {
+        "qualified": true,
+        "ref_seconds_per_iq_second": 1,
+        "ref_at_iq_zero": -109.16,
+        "iq_overlap": [
+          111.16,
+          187.16
+        ]
+      },
+      "matched_passages": 0,
+      "overlap": {
+        "full": {
+          "iq_seconds": [
+            111.16,
+            187.16
+          ],
+          "readback": {
+            "shifts": {
+              "0": {
+                "strict": {
+                  "events": 0,
+                  "spellings": 0,
+                  "ten_second_blocks": 0
+                },
+                "reader_pairs": {
+                  "iq_ctc+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_ctc+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  }
+                },
+                "strict_events": []
+              },
+              "-24": {
+                "strict": {
+                  "events": 0,
+                  "spellings": 0,
+                  "ten_second_blocks": 0
+                },
+                "reader_pairs": {
+                  "iq_ctc+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_ctc+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  }
+                }
+              },
+              "-15": {
+                "strict": {
+                  "events": 0,
+                  "spellings": 0,
+                  "ten_second_blocks": 0
+                },
+                "reader_pairs": {
+                  "iq_ctc+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_ctc+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  }
+                }
+              },
+              "-5": {
+                "strict": {
+                  "events": 0,
+                  "spellings": 0,
+                  "ten_second_blocks": 0
+                },
+                "reader_pairs": {
+                  "iq_ctc+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_ctc+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  }
+                }
+              },
+              "5": {
+                "strict": {
+                  "events": 0,
+                  "spellings": 0,
+                  "ten_second_blocks": 0
+                },
+                "reader_pairs": {
+                  "iq_ctc+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_ctc+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  }
+                }
+              },
+              "15": {
+                "strict": {
+                  "events": 0,
+                  "spellings": 0,
+                  "ten_second_blocks": 0
+                },
+                "reader_pairs": {
+                  "iq_ctc+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_ctc+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  }
+                }
+              },
+              "24": {
+                "strict": {
+                  "events": 0,
+                  "spellings": 0,
+                  "ten_second_blocks": 0
+                },
+                "reader_pairs": {
+                  "iq_ctc+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_ctc+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  }
+                }
+              }
+            },
+            "qualified": false
+          },
+          "reference_only": {
+            "shifts": {
+              "0": {
+                "events": 0,
+                "spellings": 0,
+                "ten_second_blocks": 0
+              },
+              "-24": {
+                "events": 0,
+                "spellings": 0,
+                "ten_second_blocks": 0
+              },
+              "-15": {
+                "events": 0,
+                "spellings": 0,
+                "ten_second_blocks": 0
+              },
+              "-5": {
+                "events": 0,
+                "spellings": 0,
+                "ten_second_blocks": 0
+              },
+              "5": {
+                "events": 0,
+                "spellings": 0,
+                "ten_second_blocks": 0
+              },
+              "15": {
+                "events": 0,
+                "spellings": 0,
+                "ten_second_blocks": 0
+              },
+              "24": {
+                "events": 0,
+                "spellings": 0,
+                "ten_second_blocks": 0
+              }
+            },
+            "qualified": false
+          }
+        },
+        "first_half": {
+          "iq_seconds": [
+            111.16,
+            149.16
+          ],
+          "readback": {
+            "shifts": {
+              "0": {
+                "strict": {
+                  "events": 0,
+                  "spellings": 0,
+                  "ten_second_blocks": 0
+                },
+                "reader_pairs": {
+                  "iq_ctc+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_ctc+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  }
+                },
+                "strict_events": []
+              },
+              "-24": {
+                "strict": {
+                  "events": 0,
+                  "spellings": 0,
+                  "ten_second_blocks": 0
+                },
+                "reader_pairs": {
+                  "iq_ctc+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_ctc+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  }
+                }
+              },
+              "-15": {
+                "strict": {
+                  "events": 0,
+                  "spellings": 0,
+                  "ten_second_blocks": 0
+                },
+                "reader_pairs": {
+                  "iq_ctc+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_ctc+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  }
+                }
+              },
+              "-5": {
+                "strict": {
+                  "events": 0,
+                  "spellings": 0,
+                  "ten_second_blocks": 0
+                },
+                "reader_pairs": {
+                  "iq_ctc+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_ctc+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  }
+                }
+              },
+              "5": {
+                "strict": {
+                  "events": 0,
+                  "spellings": 0,
+                  "ten_second_blocks": 0
+                },
+                "reader_pairs": {
+                  "iq_ctc+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_ctc+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  }
+                }
+              },
+              "15": {
+                "strict": {
+                  "events": 0,
+                  "spellings": 0,
+                  "ten_second_blocks": 0
+                },
+                "reader_pairs": {
+                  "iq_ctc+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_ctc+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  }
+                }
+              },
+              "24": {
+                "strict": {
+                  "events": 0,
+                  "spellings": 0,
+                  "ten_second_blocks": 0
+                },
+                "reader_pairs": {
+                  "iq_ctc+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_ctc+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  }
+                }
+              }
+            },
+            "qualified": false
+          },
+          "reference_only": {
+            "shifts": {
+              "0": {
+                "events": 0,
+                "spellings": 0,
+                "ten_second_blocks": 0
+              },
+              "-24": {
+                "events": 0,
+                "spellings": 0,
+                "ten_second_blocks": 0
+              },
+              "-15": {
+                "events": 0,
+                "spellings": 0,
+                "ten_second_blocks": 0
+              },
+              "-5": {
+                "events": 0,
+                "spellings": 0,
+                "ten_second_blocks": 0
+              },
+              "5": {
+                "events": 0,
+                "spellings": 0,
+                "ten_second_blocks": 0
+              },
+              "15": {
+                "events": 0,
+                "spellings": 0,
+                "ten_second_blocks": 0
+              },
+              "24": {
+                "events": 0,
+                "spellings": 0,
+                "ten_second_blocks": 0
+              }
+            },
+            "qualified": false
+          }
+        },
+        "second_half": {
+          "iq_seconds": [
+            149.16,
+            187.16
+          ],
+          "readback": {
+            "shifts": {
+              "0": {
+                "strict": {
+                  "events": 0,
+                  "spellings": 0,
+                  "ten_second_blocks": 0
+                },
+                "reader_pairs": {
+                  "iq_ctc+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_ctc+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  }
+                },
+                "strict_events": []
+              },
+              "-24": {
+                "strict": {
+                  "events": 0,
+                  "spellings": 0,
+                  "ten_second_blocks": 0
+                },
+                "reader_pairs": {
+                  "iq_ctc+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_ctc+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  }
+                }
+              },
+              "-15": {
+                "strict": {
+                  "events": 0,
+                  "spellings": 0,
+                  "ten_second_blocks": 0
+                },
+                "reader_pairs": {
+                  "iq_ctc+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_ctc+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  }
+                }
+              },
+              "-5": {
+                "strict": {
+                  "events": 0,
+                  "spellings": 0,
+                  "ten_second_blocks": 0
+                },
+                "reader_pairs": {
+                  "iq_ctc+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_ctc+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  }
+                }
+              },
+              "5": {
+                "strict": {
+                  "events": 0,
+                  "spellings": 0,
+                  "ten_second_blocks": 0
+                },
+                "reader_pairs": {
+                  "iq_ctc+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_ctc+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  }
+                }
+              },
+              "15": {
+                "strict": {
+                  "events": 0,
+                  "spellings": 0,
+                  "ten_second_blocks": 0
+                },
+                "reader_pairs": {
+                  "iq_ctc+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_ctc+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  }
+                }
+              },
+              "24": {
+                "strict": {
+                  "events": 0,
+                  "spellings": 0,
+                  "ten_second_blocks": 0
+                },
+                "reader_pairs": {
+                  "iq_ctc+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_ctc+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_ctc": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  },
+                  "iq_vosk+article_vosk": {
+                    "events": 0,
+                    "spellings": 0,
+                    "ten_second_blocks": 0
+                  }
+                }
+              }
+            },
+            "qualified": false
+          },
+          "reference_only": {
+            "shifts": {
+              "0": {
+                "events": 0,
+                "spellings": 0,
+                "ten_second_blocks": 0
+              },
+              "-24": {
+                "events": 0,
+                "spellings": 0,
+                "ten_second_blocks": 0
+              },
+              "-15": {
+                "events": 0,
+                "spellings": 0,
+                "ten_second_blocks": 0
+              },
+              "-5": {
+                "events": 0,
+                "spellings": 0,
+                "ten_second_blocks": 0
+              },
+              "5": {
+                "events": 0,
+                "spellings": 0,
+                "ten_second_blocks": 0
+              },
+              "15": {
+                "events": 0,
+                "spellings": 0,
+                "ten_second_blocks": 0
+              },
+              "24": {
+                "events": 0,
+                "spellings": 0,
+                "ten_second_blocks": 0
+              }
+            },
+            "qualified": false
+          }
+        }
+      }
+    }
+  },
+  "clock_qualified_sources": 1,
+  "programme_corroborated": false
+}

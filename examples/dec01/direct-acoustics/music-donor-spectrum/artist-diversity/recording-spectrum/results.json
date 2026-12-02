@@ -1,0 +1,710 @@
+{
+  "protocol_sha256": "763e28de29626aeb5b037f99f8677dda876872f3d87c7346eee490d17712a8b6",
+  "scorer_sha256": "e83f1a931fb218288b8fec0b8d3a7313d72e36c0546cbdd5c8e6fd02d3e97138",
+  "seal_sha256": "28e5557e4d267cbd84cd05bf3d15829dfe629008ccc5f263f48b13e11f4d097d",
+  "medians": {
+    "new": {
+      "baseline": 0.009224891662597656,
+      "shuffled": 0.04488372802734375
+    },
+    "old": {
+      "baseline": 0.005894660949707031,
+      "shuffled": 0.006326198577880859
+    },
+    "other": {
+      "baseline": -0.028557777404785156,
+      "shuffled": 0.019933700561523438
+    }
+  },
+  "cohorts": {
+    "new": {
+      "140934": {
+        "words": 1499,
+        "active": 1499,
+        "arms": {
+          "baseline": {
+            "full_db": 10.186763763427734,
+            "shape_db": 9.156968116760254
+          },
+          "conditioned": {
+            "full_db": 10.158591270446777,
+            "shape_db": 9.109830856323242
+          },
+          "shuffled": {
+            "full_db": 10.263096809387207,
+            "shape_db": 9.196431159973145
+          }
+        }
+      },
+      "038859": {
+        "words": 1499,
+        "active": 1499,
+        "arms": {
+          "baseline": {
+            "full_db": 11.3726806640625,
+            "shape_db": 10.591486930847168
+          },
+          "conditioned": {
+            "full_db": 11.447136878967285,
+            "shape_db": 10.672640800476074
+          },
+          "shuffled": {
+            "full_db": 11.492020606994629,
+            "shape_db": 10.721402168273926
+          }
+        }
+      },
+      "011204": {
+        "words": 1499,
+        "active": 1499,
+        "arms": {
+          "baseline": {
+            "full_db": 11.765088081359863,
+            "shape_db": 8.875564575195312
+          },
+          "conditioned": {
+            "full_db": 11.71627426147461,
+            "shape_db": 8.875274658203125
+          },
+          "shuffled": {
+            "full_db": 11.870194435119629,
+            "shape_db": 8.87740707397461
+          }
+        }
+      },
+      "126588": {
+        "words": 1501,
+        "active": 1500,
+        "arms": {
+          "baseline": {
+            "full_db": 9.598859786987305,
+            "shape_db": 9.303984642028809
+          },
+          "conditioned": {
+            "full_db": 9.653554916381836,
+            "shape_db": 9.361224174499512
+          },
+          "shuffled": {
+            "full_db": 9.594472885131836,
+            "shape_db": 9.283227920532227
+          }
+        }
+      },
+      "054465": {
+        "words": 1501,
+        "active": 1501,
+        "arms": {
+          "baseline": {
+            "full_db": 9.981715202331543,
+            "shape_db": 8.838573455810547
+          },
+          "conditioned": {
+            "full_db": 10.005805969238281,
+            "shape_db": 8.825226783752441
+          },
+          "shuffled": {
+            "full_db": 10.009295463562012,
+            "shape_db": 8.84637451171875
+          }
+        }
+      },
+      "086634": {
+        "words": 1499,
+        "active": 1498,
+        "arms": {
+          "baseline": {
+            "full_db": 11.271454811096191,
+            "shape_db": 9.115628242492676
+          },
+          "conditioned": {
+            "full_db": 11.262229919433594,
+            "shape_db": 9.097201347351074
+          },
+          "shuffled": {
+            "full_db": 11.282845497131348,
+            "shape_db": 9.081663131713867
+          }
+        }
+      },
+      "141877": {
+        "words": 1499,
+        "active": 1499,
+        "arms": {
+          "baseline": {
+            "full_db": 9.66147232055664,
+            "shape_db": 9.3445463180542
+          },
+          "conditioned": {
+            "full_db": 9.59641170501709,
+            "shape_db": 9.290680885314941
+          },
+          "shuffled": {
+            "full_db": 9.67759895324707,
+            "shape_db": 9.35214614868164
+          }
+        }
+      }
+    },
+    "old": {
+      "042373": {
+        "words": 1501,
+        "active": 1500,
+        "arms": {
+          "baseline": {
+            "full_db": 10.092726707458496,
+            "shape_db": 8.452197074890137
+          },
+          "conditioned": {
+            "full_db": 10.079298973083496,
+            "shape_db": 8.45727825164795
+          },
+          "shuffled": {
+            "full_db": 10.071226119995117,
+            "shape_db": 8.437651634216309
+          }
+        }
+      },
+      "141616": {
+        "words": 1499,
+        "active": 1499,
+        "arms": {
+          "baseline": {
+            "full_db": 8.408808708190918,
+            "shape_db": 7.980443477630615
+          },
+          "conditioned": {
+            "full_db": 8.398625373840332,
+            "shape_db": 7.9647321701049805
+          },
+          "shuffled": {
+            "full_db": 8.394445419311523,
+            "shape_db": 7.96773624420166
+          }
+        }
+      },
+      "118505": {
+        "words": 1499,
+        "active": 1498,
+        "arms": {
+          "baseline": {
+            "full_db": 10.327081680297852,
+            "shape_db": 10.155533790588379
+          },
+          "conditioned": {
+            "full_db": 10.325655937194824,
+            "shape_db": 10.156550407409668
+          },
+          "shuffled": {
+            "full_db": 10.306914329528809,
+            "shape_db": 10.137343406677246
+          }
+        }
+      },
+      "068551": {
+        "words": 1501,
+        "active": 1500,
+        "arms": {
+          "baseline": {
+            "full_db": 28.041515350341797,
+            "shape_db": 7.9967732429504395
+          },
+          "conditioned": {
+            "full_db": 28.042583465576172,
+            "shape_db": 7.985893249511719
+          },
+          "shuffled": {
+            "full_db": 28.17423439025879,
+            "shape_db": 8.019366264343262
+          }
+        }
+      },
+      "148212": {
+        "words": 1501,
+        "active": 1500,
+        "arms": {
+          "baseline": {
+            "full_db": 9.702832221984863,
+            "shape_db": 9.101490020751953
+          },
+          "conditioned": {
+            "full_db": 9.684431076049805,
+            "shape_db": 9.077107429504395
+          },
+          "shuffled": {
+            "full_db": 9.70543098449707,
+            "shape_db": 9.106134414672852
+          }
+        }
+      },
+      "122356": {
+        "words": 1499,
+        "active": 1498,
+        "arms": {
+          "baseline": {
+            "full_db": 9.06772518157959,
+            "shape_db": 8.442099571228027
+          },
+          "conditioned": {
+            "full_db": 9.070174217224121,
+            "shape_db": 8.438263893127441
+          },
+          "shuffled": {
+            "full_db": 9.067087173461914,
+            "shape_db": 8.45236587524414
+          }
+        }
+      },
+      "154309": {
+        "words": 1499,
+        "active": 1498,
+        "arms": {
+          "baseline": {
+            "full_db": 13.869470596313477,
+            "shape_db": 11.453635215759277
+          },
+          "conditioned": {
+            "full_db": 13.875954627990723,
+            "shape_db": 11.47038459777832
+          },
+          "shuffled": {
+            "full_db": 13.887214660644531,
+            "shape_db": 11.474682807922363
+          }
+        }
+      },
+      "148028": {
+        "words": 1499,
+        "active": 1497,
+        "arms": {
+          "baseline": {
+            "full_db": 11.656038284301758,
+            "shape_db": 9.728498458862305
+          },
+          "conditioned": {
+            "full_db": 11.601630210876465,
+            "shape_db": 9.686881065368652
+          },
+          "shuffled": {
+            "full_db": 11.670633316040039,
+            "shape_db": 9.75442123413086
+          }
+        }
+      },
+      "114223": {
+        "words": 1499,
+        "active": 1498,
+        "arms": {
+          "baseline": {
+            "full_db": 14.712799072265625,
+            "shape_db": 11.63237476348877
+          },
+          "conditioned": {
+            "full_db": 14.56823444366455,
+            "shape_db": 11.548288345336914
+          },
+          "shuffled": {
+            "full_db": 14.78754711151123,
+            "shape_db": 11.735665321350098
+          }
+        }
+      },
+      "134455": {
+        "words": 1501,
+        "active": 1500,
+        "arms": {
+          "baseline": {
+            "full_db": 8.837301254272461,
+            "shape_db": 8.538826942443848
+          },
+          "conditioned": {
+            "full_db": 8.928170204162598,
+            "shape_db": 8.630839347839355
+          },
+          "shuffled": {
+            "full_db": 8.877967834472656,
+            "shape_db": 8.581839561462402
+          }
+        }
+      },
+      "038781": {
+        "words": 1501,
+        "active": 1501,
+        "arms": {
+          "baseline": {
+            "full_db": 8.492558479309082,
+            "shape_db": 8.226089477539062
+          },
+          "conditioned": {
+            "full_db": 8.502546310424805,
+            "shape_db": 8.238091468811035
+          },
+          "shuffled": {
+            "full_db": 8.516807556152344,
+            "shape_db": 8.24819564819336
+          }
+        }
+      },
+      "073776": {
+        "words": 1501,
+        "active": 1501,
+        "arms": {
+          "baseline": {
+            "full_db": 10.498209953308105,
+            "shape_db": 9.311817169189453
+          },
+          "conditioned": {
+            "full_db": 10.496603965759277,
+            "shape_db": 9.315825462341309
+          },
+          "shuffled": {
+            "full_db": 10.49799633026123,
+            "shape_db": 9.304734230041504
+          }
+        }
+      },
+      "012179": {
+        "words": 1501,
+        "active": 1500,
+        "arms": {
+          "baseline": {
+            "full_db": 9.914412498474121,
+            "shape_db": 8.6898193359375
+          },
+          "conditioned": {
+            "full_db": 9.982012748718262,
+            "shape_db": 8.728860855102539
+          },
+          "shuffled": {
+            "full_db": 9.91142749786377,
+            "shape_db": 8.701817512512207
+          }
+        }
+      },
+      "021999": {
+        "words": 1499,
+        "active": 1499,
+        "arms": {
+          "baseline": {
+            "full_db": 9.773245811462402,
+            "shape_db": 9.295313835144043
+          },
+          "conditioned": {
+            "full_db": 9.625188827514648,
+            "shape_db": 9.161505699157715
+          },
+          "shuffled": {
+            "full_db": 9.721989631652832,
+            "shape_db": 9.263278007507324
+          }
+        }
+      },
+      "124393": {
+        "words": 1499,
+        "active": 1498,
+        "arms": {
+          "baseline": {
+            "full_db": 9.075522422790527,
+            "shape_db": 8.4340238571167
+          },
+          "conditioned": {
+            "full_db": 9.06340503692627,
+            "shape_db": 8.429051399230957
+          },
+          "shuffled": {
+            "full_db": 9.05519962310791,
+            "shape_db": 8.414800643920898
+          }
+        }
+      },
+      "097286": {
+        "words": 1501,
+        "active": 1501,
+        "arms": {
+          "baseline": {
+            "full_db": 18.2652530670166,
+            "shape_db": 7.910281181335449
+          },
+          "conditioned": {
+            "full_db": 18.1793212890625,
+            "shape_db": 7.895287036895752
+          },
+          "shuffled": {
+            "full_db": 18.23505973815918,
+            "shape_db": 7.92295503616333
+          }
+        }
+      }
+    },
+    "other": {
+      "quartet": {
+        "words": 620,
+        "active": 620,
+        "arms": {
+          "baseline": {
+            "full_db": 10.563901901245117,
+            "shape_db": 9.313702583312988
+          },
+          "conditioned": {
+            "full_db": 10.621261596679688,
+            "shape_db": 9.351130485534668
+          },
+          "shuffled": {
+            "full_db": 10.698871612548828,
+            "shape_db": 9.399768829345703
+          }
+        }
+      },
+      "djembe": {
+        "words": 440,
+        "active": 437,
+        "arms": {
+          "baseline": {
+            "full_db": 12.293610572814941,
+            "shape_db": 9.255008697509766
+          },
+          "conditioned": {
+            "full_db": 12.321452140808105,
+            "shape_db": 9.28214168548584
+          },
+          "shuffled": {
+            "full_db": 12.341148376464844,
+            "shape_db": 9.304533004760742
+          }
+        }
+      },
+      "choir": {
+        "words": 740,
+        "active": 740,
+        "arms": {
+          "baseline": {
+            "full_db": 8.70547103881836,
+            "shape_db": 8.574320793151855
+          },
+          "conditioned": {
+            "full_db": 8.689934730529785,
+            "shape_db": 8.561075210571289
+          },
+          "shuffled": {
+            "full_db": 8.674739837646484,
+            "shape_db": 8.54628849029541
+          }
+        }
+      },
+      "nocturne": {
+        "words": 540,
+        "active": 540,
+        "arms": {
+          "baseline": {
+            "full_db": 12.157493591308594,
+            "shape_db": 10.920726776123047
+          },
+          "conditioned": {
+            "full_db": 12.2547025680542,
+            "shape_db": 11.02845287322998
+          },
+          "shuffled": {
+            "full_db": 12.35234546661377,
+            "shape_db": 11.153417587280273
+          }
+        }
+      },
+      "harpsichord": {
+        "words": 1000,
+        "active": 1000,
+        "arms": {
+          "baseline": {
+            "full_db": 9.199880599975586,
+            "shape_db": 9.10061264038086
+          },
+          "conditioned": {
+            "full_db": 9.208551406860352,
+            "shape_db": 9.109285354614258
+          },
+          "shuffled": {
+            "full_db": 9.19808578491211,
+            "shape_db": 9.092864036560059
+          }
+        }
+      },
+      "saxophone": {
+        "words": 1000,
+        "active": 1000,
+        "arms": {
+          "baseline": {
+            "full_db": 9.936521530151367,
+            "shape_db": 9.479158401489258
+          },
+          "conditioned": {
+            "full_db": 9.965795516967773,
+            "shape_db": 9.51183032989502
+          },
+          "shuffled": {
+            "full_db": 9.988210678100586,
+            "shape_db": 9.532584190368652
+          }
+        }
+      },
+      "marimba": {
+        "words": 1000,
+        "active": 1000,
+        "arms": {
+          "baseline": {
+            "full_db": 9.576326370239258,
+            "shape_db": 8.31100845336914
+          },
+          "conditioned": {
+            "full_db": 9.63267993927002,
+            "shape_db": 8.327486038208008
+          },
+          "shuffled": {
+            "full_db": 9.60059928894043,
+            "shape_db": 8.307215690612793
+          }
+        }
+      },
+      "mandolin": {
+        "words": 1000,
+        "active": 1000,
+        "arms": {
+          "baseline": {
+            "full_db": 10.312556266784668,
+            "shape_db": 8.309646606445312
+          },
+          "conditioned": {
+            "full_db": 10.324402809143066,
+            "shape_db": 8.316222190856934
+          },
+          "shuffled": {
+            "full_db": 10.344573974609375,
+            "shape_db": 8.338587760925293
+          }
+        }
+      }
+    }
+  },
+  "radio": {
+    "primary": {
+      "words": 600,
+      "active": 600,
+      "reliable": 473,
+      "reference_gain": 0.10626122477648808,
+      "arms": {
+        "baseline": {
+          "full_db": 10.70301628112793,
+          "original_gain_db": 16.72295570373535,
+          "bass_db": 17.708113841384158,
+          "period_hits": 253,
+          "period_median_cents": 87.12449874820788,
+          "rail_samples": 0
+        },
+        "conditioned": {
+          "full_db": 10.792425155639648,
+          "original_gain_db": 16.638017654418945,
+          "bass_db": 17.70793390012582,
+          "period_hits": 251,
+          "period_median_cents": 87.67615462766803,
+          "rail_samples": 0
+        },
+        "shuffled": {
+          "full_db": 10.81683349609375,
+          "original_gain_db": 16.530235290527344,
+          "bass_db": 17.708730905694203,
+          "period_hits": 251,
+          "period_median_cents": 87.67615462766803,
+          "rail_samples": 0
+        }
+      }
+    },
+    "historical": {
+      "words": 600,
+      "active": 600,
+      "arms": {
+        "baseline": {
+          "full_db": 9.101323127746582,
+          "shape_db": 8.887493133544922
+        },
+        "conditioned": {
+          "full_db": 9.158056259155273,
+          "shape_db": 8.9375581741333
+        },
+        "shuffled": {
+          "full_db": 9.102807998657227,
+          "shape_db": 8.869640350341797
+        }
+      }
+    },
+    "second": {
+      "words": 600,
+      "active": 600,
+      "reliable": 553,
+      "reference_gain": 0.09059153895304418,
+      "arms": {
+        "baseline": {
+          "full_db": 15.74902629852295,
+          "original_gain_db": 16.1904239654541,
+          "bass_db": 27.402676936636173,
+          "period_hits": 81,
+          "period_median_cents": 1352.7367968405827,
+          "rail_samples": 0
+        },
+        "conditioned": {
+          "full_db": 15.871918678283691,
+          "original_gain_db": 16.0285701751709,
+          "bass_db": 27.40303504378564,
+          "period_hits": 81,
+          "period_median_cents": 1345.0252738492627,
+          "rail_samples": 0
+        },
+        "shuffled": {
+          "full_db": 16.053951263427734,
+          "original_gain_db": 15.936758041381836,
+          "bass_db": 27.403358768044903,
+          "period_hits": 81,
+          "period_median_cents": 1352.7367968405827,
+          "rail_samples": 0
+        }
+      }
+    },
+    "duet": {
+      "words": 300,
+      "active": 300,
+      "reliable": 217,
+      "reference_gain": 0.19080267657397582,
+      "arms": {
+        "baseline": {
+          "full_db": 9.536858558654785,
+          "original_gain_db": 12.813821792602539,
+          "bass_db": 14.180087537857093,
+          "period_hits": 32,
+          "period_median_cents": 1086.1689763902705,
+          "rail_samples": 0
+        },
+        "conditioned": {
+          "full_db": 9.550592422485352,
+          "original_gain_db": 12.892339706420898,
+          "bass_db": 14.17951889163841,
+          "period_hits": 33,
+          "period_median_cents": 1063.3584425300655,
+          "rail_samples": 0
+        },
+        "shuffled": {
+          "full_db": 9.647767066955566,
+          "original_gain_db": 12.806336402893066,
+          "bass_db": 14.18026708785462,
+          "period_hits": 30,
+          "period_median_cents": 1063.3584425300655,
+          "rail_samples": 0
+        }
+      }
+    }
+  },
+  "checks": {
+    "cohorts": false,
+    "fresh_correct_pairing": true,
+    "primary_historic": false,
+    "radio_correct_pairing": false,
+    "independent_performances": false,
+    "preserves_primary_periods": true
+  },
+  "passes": false
+}

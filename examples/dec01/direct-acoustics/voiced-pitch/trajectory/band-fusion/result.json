@@ -1,0 +1,476 @@
+{
+  "folds": [
+    {
+      "source": "librivox-ko-hyun-01",
+      "source_sha256": "ed452141858a7573edca5254cf4ba1150dfb22d32dbb57f688a6ee424aa78c02",
+      "stream_sha256": "b4c2bfb0b5d55bc439e1ca05ad2cdb24079229e290916e1cce4704b534f1cbf3",
+      "stock_pcm_sha256": "8106cd8a71d2cdb6c98f1ac4f198cddc6705860e0d4def939a9a80a44f6dcf28",
+      "trace_sha256": "64da3e0b6bd0ce83d1f7f7e74ef1591ff92fed50302ab76836bc255cf87e0fda",
+      "feature_frames": 7500,
+      "eligible_frames": 4751,
+      "predicted_band_sha256": "1af4e65612ff2e4ce5f8050ab15ceeeae8586edc38edbc0e1d66393bc3bb6204",
+      "carrier_sha256": {
+        "midpoint": "e518c9d831f2a6887ebb6d474164a493b1920021f0c58e4ce54be03ee775c7cc",
+        "ordered": "432be28bb5b2603ad157d1cf2543fd0458e18dc938a85d07e265a8d6b6c45fc1",
+        "shuffled": "be354ac8b3375d0405a70c3b80779e56e98186780fe974f94a3944238de27a9e",
+        "oracle": "d482c62530deffa90529aa9efaf0b2122f2bccc1d40bac54f335bcde6f925e53"
+      },
+      "band_energy": {
+        "midpoint": {
+          "checked_band_rows": 104522,
+          "substituted_fft_bins": 1040469,
+          "maximum_relative_band_power_error": 1.128380080781779e-15
+        },
+        "ordered": {
+          "checked_band_rows": 104522,
+          "substituted_fft_bins": 1040469,
+          "maximum_relative_band_power_error": 9.67435125678631e-16
+        },
+        "shuffled": {
+          "checked_band_rows": 104522,
+          "substituted_fft_bins": 1040469,
+          "maximum_relative_band_power_error": 9.370952559307001e-16
+        },
+        "oracle": {
+          "checked_band_rows": 104522,
+          "substituted_fft_bins": 1040469,
+          "maximum_relative_band_power_error": 1.0755673618177252e-15
+        }
+      },
+      "arms": {
+        "noise": {
+          "estoi": 0.22055051567322478,
+          "wave_sha256": "10e7cca56791b076b65f73002d7757a1bcbbee7639b440167ba9015d4161f03b",
+          "periodic_reference_windows": 1728,
+          "within_100_cents": 0.34375,
+          "mean_abs_reference_lag_correlation_error": 0.5948547947165902
+        },
+        "midpoint_phase": {
+          "estoi": 0.22796652155421482,
+          "wave_sha256": "a9678a5a366cca7029b5b8c52e9a2578c90f69d48e9dd43416360de4d7e89e34",
+          "periodic_reference_windows": 1728,
+          "within_100_cents": 0.4056712962962963,
+          "mean_abs_reference_lag_correlation_error": 0.5374332255147066
+        },
+        "midpoint_normalized": {
+          "estoi": 0.23196432448125084,
+          "wave_sha256": "e0e78af383e6bbe640e74f89e4967cada4e67fcb459293d1e87ecdff0fb354a4",
+          "periodic_reference_windows": 1728,
+          "within_100_cents": 0.42997685185185186,
+          "mean_abs_reference_lag_correlation_error": 0.5091258255462522
+        },
+        "ordered_phase": {
+          "estoi": 0.22855986637335854,
+          "wave_sha256": "294666458b3e4e0492ef94a2bb675db8589b220df90b1ae177c7df16591f35f4",
+          "periodic_reference_windows": 1728,
+          "within_100_cents": 0.46296296296296297,
+          "mean_abs_reference_lag_correlation_error": 0.5197724766823353
+        },
+        "ordered_normalized": {
+          "estoi": 0.23787363284900137,
+          "wave_sha256": "de8d1e7452d5a4ee1b7f097593472e888ed0104e46347ef7945c41281960a58b",
+          "periodic_reference_windows": 1728,
+          "within_100_cents": 0.5642361111111112,
+          "mean_abs_reference_lag_correlation_error": 0.45756904380033336
+        },
+        "shuffled_phase": {
+          "estoi": 0.22285889023003239,
+          "wave_sha256": "423f5e97213e594a210a8357274ea1c066888741631a328776f028884ef514af",
+          "periodic_reference_windows": 1728,
+          "within_100_cents": 0.38136574074074076,
+          "mean_abs_reference_lag_correlation_error": 0.5626732211432102
+        },
+        "shuffled_normalized": {
+          "estoi": 0.22055459586049983,
+          "wave_sha256": "037c0cb1f6831af34043b839225962ac2e9fdb546f9f2af6855bc373b9bb5a48",
+          "periodic_reference_windows": 1728,
+          "within_100_cents": 0.3628472222222222,
+          "mean_abs_reference_lag_correlation_error": 0.5881276622342891
+        },
+        "oracle_all_phase": {
+          "estoi": 0.3966424076079884,
+          "wave_sha256": "30cf01961b7b7bf2fe837f685ff772e26730aa6e4991004a67b36a56b66d8df6",
+          "periodic_reference_windows": 1728,
+          "within_100_cents": 0.7326388888888888,
+          "mean_abs_reference_lag_correlation_error": 0.340672346125674
+        },
+        "oracle_phase": {
+          "estoi": 0.3471175864781504,
+          "wave_sha256": "29afbf93868b934771157d30802faefd38b0ba4061f19d029318a0cb1c8a69af",
+          "periodic_reference_windows": 1728,
+          "within_100_cents": 0.7303240740740741,
+          "mean_abs_reference_lag_correlation_error": 0.34159150616628836
+        },
+        "oracle_normalized": {
+          "estoi": 0.4037779345757987,
+          "wave_sha256": "e9c17665587279ed6dcc0edbb9ad8581298f41c8e7b4128739531c6215c3d02d",
+          "periodic_reference_windows": 1728,
+          "within_100_cents": 0.9710648148148148,
+          "mean_abs_reference_lag_correlation_error": 0.11975245431110405
+        }
+      }
+    },
+    {
+      "source": "librivox-en-spc160-duringmusic",
+      "source_sha256": "ff853bd1263f8fed9f727ad78c716c964fa1f2ad8d61c4c6061dec6402500b10",
+      "stream_sha256": "e32be02b138700c038a2fdaec058795e62cf7492d76fee8204c0d38a9252dbf7",
+      "stock_pcm_sha256": "99fa684dae568fe1eaa6c6fe76dbf11d6b53d93fb54b6e252d502028426f8e1e",
+      "trace_sha256": "9b522134e725cfa99690cb96d2983e8e3382b8cb9c321a2ee34f1f5b6105d22d",
+      "feature_frames": 2284,
+      "eligible_frames": 1473,
+      "predicted_band_sha256": "48b7e1fed380435fc685444b929d9ba5d8f3ffadc12ebcd49e0e0af340a94ac7",
+      "carrier_sha256": {
+        "midpoint": "435b961e1badc70570b4d5ce500f89160539f473b36dfd4194dedce569714b76",
+        "ordered": "587c1d4146c4c6f1d27393f054982c1743b3405113cd3a4dbb5ea30698f7fdb1",
+        "shuffled": "ffea18410fccfed3aed0aefcf89aae71b52283e9f1eac20f84e82ec8a71b44e2",
+        "oracle": "54792e1ce0d549c0c7e91c8ac9546516724bb06b848645323c0688b8fca3e6c9"
+      },
+      "band_energy": {
+        "midpoint": {
+          "checked_band_rows": 32406,
+          "substituted_fft_bins": 322587,
+          "maximum_relative_band_power_error": 1.0433046606257238e-15
+        },
+        "ordered": {
+          "checked_band_rows": 32406,
+          "substituted_fft_bins": 322587,
+          "maximum_relative_band_power_error": 9.186636275801971e-16
+        },
+        "shuffled": {
+          "checked_band_rows": 32406,
+          "substituted_fft_bins": 322587,
+          "maximum_relative_band_power_error": 1.1210922183663007e-15
+        },
+        "oracle": {
+          "checked_band_rows": 32406,
+          "substituted_fft_bins": 322587,
+          "maximum_relative_band_power_error": 1.1981438018257924e-15
+        }
+      },
+      "arms": {
+        "noise": {
+          "estoi": 0.2726960860006472,
+          "wave_sha256": "07ca9ddbf19f44f940776e09e4fbd42c7e88f96ad6cd9257ccaea6999ef09a5e",
+          "periodic_reference_windows": 345,
+          "within_100_cents": 0.08695652173913043,
+          "mean_abs_reference_lag_correlation_error": 0.8309956543156919
+        },
+        "midpoint_phase": {
+          "estoi": 0.2895566805993321,
+          "wave_sha256": "23215511667a92517c93b9ebf9f4fcf154bcb23d620a45a459948f8e798f59a4",
+          "periodic_reference_windows": 345,
+          "within_100_cents": 0.263768115942029,
+          "mean_abs_reference_lag_correlation_error": 0.7121928789153643
+        },
+        "midpoint_normalized": {
+          "estoi": 0.2981395397381006,
+          "wave_sha256": "e5691236beecaf2c2bf6de7699bcd6517636d57195b7ca1b2b90b213999972d8",
+          "periodic_reference_windows": 345,
+          "within_100_cents": 0.48405797101449277,
+          "mean_abs_reference_lag_correlation_error": 0.584775825410117
+        },
+        "ordered_phase": {
+          "estoi": 0.2893373994707241,
+          "wave_sha256": "9953a92903fae507302a6ac17da7a6e47d620a1f952683a59298fe1ccc09d981",
+          "periodic_reference_windows": 345,
+          "within_100_cents": 0.3739130434782609,
+          "mean_abs_reference_lag_correlation_error": 0.685075395567369
+        },
+        "ordered_normalized": {
+          "estoi": 0.2995573632479585,
+          "wave_sha256": "fd60ce5fe5e5e60cc52587d70d5a94e56aaee30ce0674d0271e40b58c59d0265",
+          "periodic_reference_windows": 345,
+          "within_100_cents": 0.672463768115942,
+          "mean_abs_reference_lag_correlation_error": 0.5144750818679826
+        },
+        "shuffled_phase": {
+          "estoi": 0.28814500324553627,
+          "wave_sha256": "80eb17b1d5205412f3fdec826b9d808f72bcd179ba50b28026cf4631c20369f3",
+          "periodic_reference_windows": 345,
+          "within_100_cents": 0.3565217391304348,
+          "mean_abs_reference_lag_correlation_error": 0.709277599442842
+        },
+        "shuffled_normalized": {
+          "estoi": 0.29864581398109097,
+          "wave_sha256": "9495fed04f99aaf9f99fe24652c86723881c5ccf8e84abef05032c9e23bcbdde",
+          "periodic_reference_windows": 345,
+          "within_100_cents": 0.6376811594202898,
+          "mean_abs_reference_lag_correlation_error": 0.5683861057306057
+        },
+        "oracle_all_phase": {
+          "estoi": 0.4152549487873973,
+          "wave_sha256": "d1826f6fc0e1f1e90f01687e89e16ab23ecd7c5a6be3df40e9b9d8a3de89d522",
+          "periodic_reference_windows": 345,
+          "within_100_cents": 0.7768115942028986,
+          "mean_abs_reference_lag_correlation_error": 0.35353669590865244
+        },
+        "oracle_phase": {
+          "estoi": 0.400665299756439,
+          "wave_sha256": "35783d6def57706f7429a12873c21cb69a3bdcd15f73f2f93de2417d37ae200f",
+          "periodic_reference_windows": 345,
+          "within_100_cents": 0.7768115942028986,
+          "mean_abs_reference_lag_correlation_error": 0.3542552350323502
+        },
+        "oracle_normalized": {
+          "estoi": 0.45248552263664754,
+          "wave_sha256": "5b5985c6fd02858be307a8598152d5fc75f733eae56a1c9a14d5f36ee6383083",
+          "periodic_reference_windows": 345,
+          "within_100_cents": 1.0,
+          "mean_abs_reference_lag_correlation_error": 0.04601535146115847
+        }
+      }
+    },
+    {
+      "source": "librivox-en-spc160-withaflower",
+      "source_sha256": "f76de68d452937db825456a3cfc7f76a248fb73dcb1e6ce441114652a1855e14",
+      "stream_sha256": "54767e310b47bca2f62c6f9f252aac581d275439424eea245134206db18608ff",
+      "stock_pcm_sha256": "2be88a1f155b0b404a1423c49e400aef128259633e56281f349f6dfc7a5e713c",
+      "trace_sha256": "5e463a6aa72a7c1ae90ec617bfdd74ec583b0439fc26a7eedeba9c097935623c",
+      "feature_frames": 2412,
+      "eligible_frames": 1354,
+      "predicted_band_sha256": "737cefcbd798b5879a600e0513577caa8bdc2a9de092974ea9f345bdf7f2c11a",
+      "carrier_sha256": {
+        "midpoint": "85279a15c806a7ae01520c232ecc6e5e367ccd7d6ebb3210558fad621f733218",
+        "ordered": "a2062afba825ca2298ff8ff71e6e7fbf097ef9c1b51c372e18d8dea3feead39a",
+        "shuffled": "1a286b01a357ea6f37b819bbcd05e2e541071acd4b55ebc254502a16c52c33ad",
+        "oracle": "0cfedf3447df46299b7e0451924a414458f76157df24118113760038a752aecc"
+      },
+      "band_energy": {
+        "midpoint": {
+          "checked_band_rows": 29788,
+          "substituted_fft_bins": 296526,
+          "maximum_relative_band_power_error": 8.895977846544613e-16
+        },
+        "ordered": {
+          "checked_band_rows": 29788,
+          "substituted_fft_bins": 296526,
+          "maximum_relative_band_power_error": 9.244161549221073e-16
+        },
+        "shuffled": {
+          "checked_band_rows": 29788,
+          "substituted_fft_bins": 296526,
+          "maximum_relative_band_power_error": 8.851594096762746e-16
+        },
+        "oracle": {
+          "checked_band_rows": 29788,
+          "substituted_fft_bins": 296526,
+          "maximum_relative_band_power_error": 1.0344881980155525e-15
+        }
+      },
+      "arms": {
+        "noise": {
+          "estoi": 0.27677182934975736,
+          "wave_sha256": "e3822a15f9c9d3cf2f82304f96a167763b483a8467f12dc6fa28a378cb2d5d8f",
+          "periodic_reference_windows": 360,
+          "within_100_cents": 0.22777777777777777,
+          "mean_abs_reference_lag_correlation_error": 0.7709337904669534
+        },
+        "midpoint_phase": {
+          "estoi": 0.3002909229883376,
+          "wave_sha256": "56af8c26c5dad1aa4f86658a6615da2257388008bad52b89446cd3711312effa",
+          "periodic_reference_windows": 360,
+          "within_100_cents": 0.3277777777777778,
+          "mean_abs_reference_lag_correlation_error": 0.7146693416219678
+        },
+        "midpoint_normalized": {
+          "estoi": 0.3100797240753946,
+          "wave_sha256": "a7e52449b386ed623af26e066f6fceeba3b6b483e71c7ddd3536dd059abcdc50",
+          "periodic_reference_windows": 360,
+          "within_100_cents": 0.3638888888888889,
+          "mean_abs_reference_lag_correlation_error": 0.6623129277840452
+        },
+        "ordered_phase": {
+          "estoi": 0.3001929859583147,
+          "wave_sha256": "14688f2f6e19de7aa4224794ab156b44e39a085b89baeea4dfd14f3c0e8df208",
+          "periodic_reference_windows": 360,
+          "within_100_cents": 0.4527777777777778,
+          "mean_abs_reference_lag_correlation_error": 0.6897567291269554
+        },
+        "ordered_normalized": {
+          "estoi": 0.3136113676854965,
+          "wave_sha256": "112afa84d05927ce6e6f51d39f4f5fa3da0477344035da8d62cd99ddd0b3849e",
+          "periodic_reference_windows": 360,
+          "within_100_cents": 0.5916666666666667,
+          "mean_abs_reference_lag_correlation_error": 0.595564441469797
+        },
+        "shuffled_phase": {
+          "estoi": 0.303526680162441,
+          "wave_sha256": "200c75385f64888d5fb758bc1fb24609814bc62a176f6500095167ecaafb4c6d",
+          "periodic_reference_windows": 360,
+          "within_100_cents": 0.3972222222222222,
+          "mean_abs_reference_lag_correlation_error": 0.7029195771784265
+        },
+        "shuffled_normalized": {
+          "estoi": 0.30492677109577987,
+          "wave_sha256": "6917e4aa0e2be1991aa70399bf77c5081ee1656cf803757dfe4e0de85bb6a5a9",
+          "periodic_reference_windows": 360,
+          "within_100_cents": 0.5222222222222223,
+          "mean_abs_reference_lag_correlation_error": 0.6631677647706692
+        },
+        "oracle_all_phase": {
+          "estoi": 0.4569900699032743,
+          "wave_sha256": "c7b02ea5bb4c58031bd3b710456a9975798245cd5e5da298014aa891271a2f5c",
+          "periodic_reference_windows": 360,
+          "within_100_cents": 0.6638888888888889,
+          "mean_abs_reference_lag_correlation_error": 0.40432197760358435
+        },
+        "oracle_phase": {
+          "estoi": 0.4384650116462836,
+          "wave_sha256": "609ba9a9bd93e8cfe911b24d43bf1e573a1f00023e9c47dd2c6d4f08bb010fbc",
+          "periodic_reference_windows": 360,
+          "within_100_cents": 0.6638888888888889,
+          "mean_abs_reference_lag_correlation_error": 0.4052605761976194
+        },
+        "oracle_normalized": {
+          "estoi": 0.500568385983086,
+          "wave_sha256": "c8611f788429d95ff87d4053bd7bc25d0c95596d63f7d2b3d1345b318ee070d3",
+          "periodic_reference_windows": 360,
+          "within_100_cents": 0.9916666666666667,
+          "mean_abs_reference_lag_correlation_error": 0.09283152769690745
+        }
+      }
+    },
+    {
+      "source": "librivox-en-spc160-anticipation",
+      "source_sha256": "02201621eb172d9969a3d4a735ae7f680520663ddc112963399109d3792b5618",
+      "stream_sha256": "7e04d59a58dff251f128891501d12105133e170f22c5e09357415fc4cc16769b",
+      "stock_pcm_sha256": "2e2fdce7980c2826e86a2adaba69068519453a7c8bbff90e102268788fe0e8de",
+      "trace_sha256": "75a2f8517246678dfeedc054d41b473f3ac6fa4c9aee037bf4a03a322c7a486a",
+      "feature_frames": 2422,
+      "eligible_frames": 1805,
+      "predicted_band_sha256": "863355412d3844f56235abba04a901cb929ca78942201fe7a15fda295054d0bd",
+      "carrier_sha256": {
+        "midpoint": "806a673342b172f084e43b8d016e51d5c762fbee528d65e70b67b4945e044fd5",
+        "ordered": "8dfef2c6a04f40ef7729113eaecba85d6313e56cfccfa85686d5992574dc8fef",
+        "shuffled": "a034ec2bca20f6d0844eedc738b4059dab1f0179885807bd8073084a4ea15fe6",
+        "oracle": "b1b18284075babc0e981e3cb88e629ba2a5e84cc766cc94ec54ac5df5806391f"
+      },
+      "band_energy": {
+        "midpoint": {
+          "checked_band_rows": 39710,
+          "substituted_fft_bins": 395295,
+          "maximum_relative_band_power_error": 9.565358661839957e-16
+        },
+        "ordered": {
+          "checked_band_rows": 39710,
+          "substituted_fft_bins": 395295,
+          "maximum_relative_band_power_error": 9.371829706599402e-16
+        },
+        "shuffled": {
+          "checked_band_rows": 39710,
+          "substituted_fft_bins": 395295,
+          "maximum_relative_band_power_error": 9.371829706599402e-16
+        },
+        "oracle": {
+          "checked_band_rows": 39710,
+          "substituted_fft_bins": 395295,
+          "maximum_relative_band_power_error": 8.946974794980987e-16
+        }
+      },
+      "arms": {
+        "noise": {
+          "estoi": 0.2980851962220763,
+          "wave_sha256": "5741ed4ff139bd65fe5b7be3c18dee2d9ef8b9cc9b6cfe577a00160ca2eac28d",
+          "periodic_reference_windows": 380,
+          "within_100_cents": 0.22105263157894736,
+          "mean_abs_reference_lag_correlation_error": 0.7618227325426732
+        },
+        "midpoint_phase": {
+          "estoi": 0.3091423938045442,
+          "wave_sha256": "80d597afc24f56b760613ecf38fc0b4faf9c13fb2f139ee2d1d6c433333d621b",
+          "periodic_reference_windows": 380,
+          "within_100_cents": 0.3157894736842105,
+          "mean_abs_reference_lag_correlation_error": 0.6764331110446498
+        },
+        "midpoint_normalized": {
+          "estoi": 0.3162042187537521,
+          "wave_sha256": "04026d71559bf22170c4d14b41a0d5c0dff36744fe8fedf335c695593166982f",
+          "periodic_reference_windows": 380,
+          "within_100_cents": 0.35,
+          "mean_abs_reference_lag_correlation_error": 0.5870458202524917
+        },
+        "ordered_phase": {
+          "estoi": 0.30994839017381814,
+          "wave_sha256": "225670e18d3d3b173677df133bffe02d3181ef8bd932b48074dc7dcc06639ebf",
+          "periodic_reference_windows": 380,
+          "within_100_cents": 0.4,
+          "mean_abs_reference_lag_correlation_error": 0.6592715797706024
+        },
+        "ordered_normalized": {
+          "estoi": 0.31840650931373343,
+          "wave_sha256": "4cddc44da92d4cbe94760a5aa63856509a1cdde40ab5b16ef124ef8c524a69c6",
+          "periodic_reference_windows": 380,
+          "within_100_cents": 0.49736842105263157,
+          "mean_abs_reference_lag_correlation_error": 0.5308507390458319
+        },
+        "shuffled_phase": {
+          "estoi": 0.3114483656686283,
+          "wave_sha256": "53b883556b848ba32c2e27256c56c535bfd1e2cb860bceafe8cf8a2a735608d3",
+          "periodic_reference_windows": 380,
+          "within_100_cents": 0.35789473684210527,
+          "mean_abs_reference_lag_correlation_error": 0.6759245432326965
+        },
+        "shuffled_normalized": {
+          "estoi": 0.31512318432468345,
+          "wave_sha256": "5b1ff8dc44376278ce561c093ec84618c42407f37b357ea18927b4a8a453c458",
+          "periodic_reference_windows": 380,
+          "within_100_cents": 0.4868421052631579,
+          "mean_abs_reference_lag_correlation_error": 0.5931018139356826
+        },
+        "oracle_all_phase": {
+          "estoi": 0.45827402005522344,
+          "wave_sha256": "43674dd7315d0043e2334f9d656caaef360c0fe0c909bf327bcf6d4fb3f641be",
+          "periodic_reference_windows": 380,
+          "within_100_cents": 0.8184210526315789,
+          "mean_abs_reference_lag_correlation_error": 0.35188097199629037
+        },
+        "oracle_phase": {
+          "estoi": 0.4357407421622621,
+          "wave_sha256": "ce6660caea764097f342d1f3a583527426f29535c7c9ed103240037a60ceb8cf",
+          "periodic_reference_windows": 380,
+          "within_100_cents": 0.8184210526315789,
+          "mean_abs_reference_lag_correlation_error": 0.3535382859695497
+        },
+        "oracle_normalized": {
+          "estoi": 0.4837875942840233,
+          "wave_sha256": "87d517840beffa2b466ab1fe03ff6db8a8d0eedb29bf531d9d97af75b550378d",
+          "periodic_reference_windows": 380,
+          "within_100_cents": 0.9921052631578947,
+          "mean_abs_reference_lag_correlation_error": 0.09657248386434543
+        }
+      }
+    }
+  ],
+  "highest_substituted_frequency_hz": 5475.0,
+  "median_estoi": {
+    "noise": 0.27473395767520226,
+    "midpoint_phase": 0.2949238017938348,
+    "midpoint_normalized": 0.30410963190674756,
+    "ordered_phase": 0.2947651927145194,
+    "ordered_normalized": 0.3065843654667275,
+    "shuffled_phase": 0.29583584170398863,
+    "shuffled_normalized": 0.3017862925384354,
+    "oracle_all_phase": 0.4361225093453358,
+    "oracle_phase": 0.4182030209593506,
+    "oracle_normalized": 0.4681365584603354
+  },
+  "median_paired_primary_estoi_gain": {
+    "noise": 0.023591295169484217,
+    "midpoint_normalized": 0.0028669670850416384,
+    "shuffled_normalized": 0.005983960789383319
+  },
+  "material": false,
+  "demonstration": false,
+  "sha256": {
+    "examples/dec01/direct-acoustics/voiced-pitch/trajectory/band-fusion/predict.py": "56cb8d5cb14a4c877650d5d9dae423963f1ce5f908ee62d387208156447940dc",
+    "examples/dec01/direct-acoustics/voiced-pitch/trajectory/band-fusion/score.py": "33cb591b512e13cb733f06b149c66c5968662256c009828c450403f88d23c7d6",
+    "examples/dec01/direct-acoustics/voiced-pitch/trajectory/band-fusion/protocol.md": "559b36941e4c2d14e35207144df49bb623d68b7fd13b157276d591003d0e83ad",
+    "examples/dec01/direct-acoustics/speech-alignment/receipt.json": "672175867fe6490ab6159ea08be9637d4158971b1701172decfea17169953792",
+    "examples/dec01/direct-acoustics/speech-alignment/evaluate.py": "0f36d082e93af9bdb57db82e6c325da28815737cd51558595fbc904e78791c6c",
+    "examples/dec01/direct-acoustics/voiced-pitch/trajectory/waveform/result.json": "57ea2d01d90158ba6c110724780e66a4d1611275647b707f944758d7b37dc5ff",
+    "examples/dec01/direct-acoustics/voiced-pitch/trajectory/waveform/score.py": "35f313473d75f0eaf27a0e9da2d3820a16d010a096576c18e4c7533fcf0546c5",
+    "examples/dec01/direct-acoustics/speech-generalization/receipt.json": "c0884f925ab1dac3f6e1d8d907be8359bd2b1a8779e9e7e69b3573237ff413f4",
+    "examples/dec01/direct-acoustics/speech-generalization/compare.py": "fce9e211272e3e08447008177890c851fc4ac684a6e1f95b7798c41176dd45eb",
+    "examples/dec01/direct-acoustics/synthesis/score.py": "3aa3db0376e80f2b9f481f222729b1792111d977e57cd702cb5be7e220b6506f"
+  }
+}

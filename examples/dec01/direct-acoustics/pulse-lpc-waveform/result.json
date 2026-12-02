@@ -1,0 +1,342 @@
+{
+  "folds": [
+    {
+      "target": "librivox-ko-hyun-01",
+      "donors": [
+        "librivox-en-spc160-duringmusic",
+        "librivox-en-spc160-withaflower",
+        "librivox-en-spc160-anticipation"
+      ],
+      "donor_frames": 4632,
+      "source_sha256": "ed452141858a7573edca5254cf4ba1150dfb22d32dbb57f688a6ee424aa78c02",
+      "stream_sha256": "b4c2bfb0b5d55bc439e1ca05ad2cdb24079229e290916e1cce4704b534f1cbf3",
+      "stock_pcm_sha256": "8106cd8a71d2cdb6c98f1ac4f198cddc6705860e0d4def939a9a80a44f6dcf28",
+      "trace_sha256": "64da3e0b6bd0ce83d1f7f7e74ef1591ff92fed50302ab76836bc255cf87e0fda",
+      "coverage": {
+        "eligible_frames": 4751,
+        "eligible_subframes": 19004,
+        "pulse_tracks": 30686,
+        "subframes_with_tracks": 19004,
+        "exact_gain_subframes": 7322,
+        "held_innovation_factors": 11682,
+        "neutral_innovation_factors": 0,
+        "unambiguous_lags": 786,
+        "feedback_subframes": 786,
+        "changed_pulse_tuples": 4750,
+        "frames": 7500,
+        "max_abs_stock_reflection": 0.9911535659194443
+      },
+      "arms": {
+        "flat": {
+          "estoi": -0.01892062697297901,
+          "rms": 86.70476149631158,
+          "peak": 3459.966849976656,
+          "excitation_sha256": "01494d16c752b9f732153316b0c47f98a484402ce9352711775a2a38b630d788",
+          "lpc_sha256": "601585d039a85db4f3cb5da33106891061696d65230a058b60cc8602aa71a68d",
+          "wave_sha256": "8feff08cc3c937b898174818c3bf6cc218f6e13fe8d72d45344a7fdb4d73b4e3"
+        },
+        "predicted": {
+          "estoi": 0.05638616085802822,
+          "rms": 498.5935878752464,
+          "peak": 21407.392754270208,
+          "excitation_sha256": "01494d16c752b9f732153316b0c47f98a484402ce9352711775a2a38b630d788",
+          "lpc_sha256": "93833fddbc2c9450dc026539a671170a38ca0ac2e280e9048558a1f3e39d5eb5",
+          "wave_sha256": "44b759168216d668d745e7805c374f731a34c5cf77e9da4137e21fd9f88d87c7"
+        },
+        "predicted_lpc_shuffle": {
+          "estoi": 0.015551368743608941,
+          "rms": 508.2745442764955,
+          "peak": 14655.642798517181,
+          "excitation_sha256": "01494d16c752b9f732153316b0c47f98a484402ce9352711775a2a38b630d788",
+          "lpc_sha256": "5aa809c782fe907bb808c9a0d1a302700941f92dea965dffa94ba19ae41cb7cf",
+          "wave_sha256": "2b6c2b405e6fa41a1b46c81f8fe15d33994b3770ddfe806617d64d19a0376bea"
+        },
+        "pulse_shuffle": {
+          "estoi": 0.058315344622253434,
+          "rms": 501.01171594324285,
+          "peak": 27454.10912404248,
+          "excitation_sha256": "2c2bb8cc9ae531cfb5d8a190e042a03125b484e46029d97632ccabf5f866852c",
+          "lpc_sha256": "93833fddbc2c9450dc026539a671170a38ca0ac2e280e9048558a1f3e39d5eb5",
+          "wave_sha256": "5ee76a422de52543c925cb29f63c486d84732dd8baf56a563b18fbcd7b0a18e3"
+        },
+        "clean_lpc_oracle": {
+          "estoi": 0.40266291608673105,
+          "rms": 590.7307520787319,
+          "peak": 9942.463868490968,
+          "excitation_sha256": "01494d16c752b9f732153316b0c47f98a484402ce9352711775a2a38b630d788",
+          "lpc_sha256": "7b4b35e31ba7e7f037831ab0fe37107d21fceab7777210af4885d845d0989173",
+          "wave_sha256": "2bc6679bfdd2e7db5d653ad299bc1b9406023715566a8768395a1fea2c1600ef"
+        },
+        "oracle_lpc_shuffle": {
+          "estoi": 0.026429281488934805,
+          "rms": 808.6649411934192,
+          "peak": 22566.581310379792,
+          "excitation_sha256": "01494d16c752b9f732153316b0c47f98a484402ce9352711775a2a38b630d788",
+          "lpc_sha256": "fc1748fa6b410a507b1711a8a69442e5e36c550a1fc085462da5501922867c28",
+          "wave_sha256": "ec7095583f82858a17c1915b29bd5d707789eb71c5e06ba50ade1ddf1af242dc"
+        }
+      }
+    },
+    {
+      "target": "librivox-en-spc160-duringmusic",
+      "donors": [
+        "librivox-ko-hyun-01",
+        "librivox-en-spc160-withaflower",
+        "librivox-en-spc160-anticipation"
+      ],
+      "donor_frames": 7910,
+      "source_sha256": "ff853bd1263f8fed9f727ad78c716c964fa1f2ad8d61c4c6061dec6402500b10",
+      "stream_sha256": "e32be02b138700c038a2fdaec058795e62cf7492d76fee8204c0d38a9252dbf7",
+      "stock_pcm_sha256": "99fa684dae568fe1eaa6c6fe76dbf11d6b53d93fb54b6e252d502028426f8e1e",
+      "trace_sha256": "9b522134e725cfa99690cb96d2983e8e3382b8cb9c321a2ee34f1f5b6105d22d",
+      "coverage": {
+        "eligible_frames": 1473,
+        "eligible_subframes": 5892,
+        "pulse_tracks": 9776,
+        "subframes_with_tracks": 5892,
+        "exact_gain_subframes": 2008,
+        "held_innovation_factors": 3884,
+        "neutral_innovation_factors": 0,
+        "unambiguous_lags": 870,
+        "feedback_subframes": 870,
+        "changed_pulse_tuples": 1473,
+        "frames": 2284,
+        "max_abs_stock_reflection": 0.9935478889099142
+      },
+      "arms": {
+        "flat": {
+          "estoi": 0.062081030633887424,
+          "rms": 104.26504027319638,
+          "peak": 3441.1884726104217,
+          "excitation_sha256": "33def8424d96d4df8778f1be6cd671df54590d68aabea3fa2c7a6b47634e3ddf",
+          "lpc_sha256": "61adb91aba706a4a87761b835dbe37bf7daf7865d0044557f0d55b74eea8077e",
+          "wave_sha256": "e9e7951cc215d57efd5f0d055ef4d51b3c308b2efc90fe8f9081c2155410eb8e"
+        },
+        "predicted": {
+          "estoi": 0.2226116089226847,
+          "rms": 484.44006154537425,
+          "peak": 11270.54571528604,
+          "excitation_sha256": "33def8424d96d4df8778f1be6cd671df54590d68aabea3fa2c7a6b47634e3ddf",
+          "lpc_sha256": "44655425caf6a28b50b8122e75edabc81f920729931a283960b200a736e6bcd6",
+          "wave_sha256": "075cb763f148194697d4a256dd983438bb10351c0ad11cf20e53a0dd2a35287b"
+        },
+        "predicted_lpc_shuffle": {
+          "estoi": 0.13539154419630242,
+          "rms": 735.6139859429626,
+          "peak": 16374.930494063694,
+          "excitation_sha256": "33def8424d96d4df8778f1be6cd671df54590d68aabea3fa2c7a6b47634e3ddf",
+          "lpc_sha256": "888da31f7931002ae65c3cbd5d1f1d56247ae867fa7fd4f1c000f528cf849300",
+          "wave_sha256": "fb2108e9fe526b63f0bac6d4b7abaa829e627da4c41233065a9a379c75425cc5"
+        },
+        "pulse_shuffle": {
+          "estoi": 0.22192776215032475,
+          "rms": 489.296480455727,
+          "peak": 11716.35231889549,
+          "excitation_sha256": "72fa1e4c8e924564b93342e588295c564959ba082cb5e851cec4a3010aaaaac1",
+          "lpc_sha256": "44655425caf6a28b50b8122e75edabc81f920729931a283960b200a736e6bcd6",
+          "wave_sha256": "7548659b29d1d6022413f883bc43895403611e694fea14114e2f06d84e1af45e"
+        },
+        "clean_lpc_oracle": {
+          "estoi": 0.5946068964143184,
+          "rms": 618.8084208928562,
+          "peak": 11963.331067693796,
+          "excitation_sha256": "33def8424d96d4df8778f1be6cd671df54590d68aabea3fa2c7a6b47634e3ddf",
+          "lpc_sha256": "f43ac2000342a65596298ae0a9a2fae34f2eaaf9b564589913fc32d188d62741",
+          "wave_sha256": "7ae625d990f8adfe180ffdf1c97d927de8ba9d457adcea07e8d307c413512726"
+        },
+        "oracle_lpc_shuffle": {
+          "estoi": 0.12195889636713633,
+          "rms": 1268.8540887262568,
+          "peak": 40758.84725405045,
+          "excitation_sha256": "33def8424d96d4df8778f1be6cd671df54590d68aabea3fa2c7a6b47634e3ddf",
+          "lpc_sha256": "75a7dd5b5535517ec02329abfad4091b77bc5c40c6329e887f8e3bb19a92de5d",
+          "wave_sha256": "16af729980741be98c0830439f9e642d10825946181affcf7ec678b4c4e64a54"
+        }
+      }
+    },
+    {
+      "target": "librivox-en-spc160-withaflower",
+      "donors": [
+        "librivox-ko-hyun-01",
+        "librivox-en-spc160-duringmusic",
+        "librivox-en-spc160-anticipation"
+      ],
+      "donor_frames": 8029,
+      "source_sha256": "f76de68d452937db825456a3cfc7f76a248fb73dcb1e6ce441114652a1855e14",
+      "stream_sha256": "54767e310b47bca2f62c6f9f252aac581d275439424eea245134206db18608ff",
+      "stock_pcm_sha256": "2be88a1f155b0b404a1423c49e400aef128259633e56281f349f6dfc7a5e713c",
+      "trace_sha256": "5e463a6aa72a7c1ae90ec617bfdd74ec583b0439fc26a7eedeba9c097935623c",
+      "coverage": {
+        "eligible_frames": 1354,
+        "eligible_subframes": 5416,
+        "pulse_tracks": 8919,
+        "subframes_with_tracks": 5416,
+        "exact_gain_subframes": 1913,
+        "held_innovation_factors": 3503,
+        "neutral_innovation_factors": 0,
+        "unambiguous_lags": 198,
+        "feedback_subframes": 198,
+        "changed_pulse_tuples": 1353,
+        "frames": 2412,
+        "max_abs_stock_reflection": 0.995855282610527
+      },
+      "arms": {
+        "flat": {
+          "estoi": 0.029737825409525825,
+          "rms": 113.42997424386617,
+          "peak": 5116.982430129635,
+          "excitation_sha256": "95c374eac4cdfb3bce3d87d0369b3c623fe8597d6a09bc8957100b4c28c9aac6",
+          "lpc_sha256": "d60c2e52afc283cfbceb59675fee533fcd2a544f115416c50a22db96351b29dc",
+          "wave_sha256": "38be3a8871e4a4ff505993492901c57ef805c637a0d5d8ba3565bb5ad798b1e9"
+        },
+        "predicted": {
+          "estoi": 0.21266204525974045,
+          "rms": 850.3200789219704,
+          "peak": 41097.381568591634,
+          "excitation_sha256": "95c374eac4cdfb3bce3d87d0369b3c623fe8597d6a09bc8957100b4c28c9aac6",
+          "lpc_sha256": "040a115b43a9cd37c82e62114bc14b754fe5b4faa1e477d08938bf1cead620d5",
+          "wave_sha256": "722b41a5cafeefd396f6520da6e06da41f630bff9db17b5137933b7a2b9ab3cd"
+        },
+        "predicted_lpc_shuffle": {
+          "estoi": 0.10188461808549126,
+          "rms": 1102.9789656029993,
+          "peak": 29309.585580387677,
+          "excitation_sha256": "95c374eac4cdfb3bce3d87d0369b3c623fe8597d6a09bc8957100b4c28c9aac6",
+          "lpc_sha256": "d318a923a82f1e247d6421a4698a11fee776464df4646ec21e276ad42dae4a07",
+          "wave_sha256": "9722230e9186e07c8d1040f34ad1982693992038cc4a43d552660ee30646ae9f"
+        },
+        "pulse_shuffle": {
+          "estoi": 0.2087906468912188,
+          "rms": 820.2501672110818,
+          "peak": 19984.78948872388,
+          "excitation_sha256": "9ae0f52f314331905e00223329b73608f6dd8fa7dd82237aa7b0b976dde4f5b0",
+          "lpc_sha256": "040a115b43a9cd37c82e62114bc14b754fe5b4faa1e477d08938bf1cead620d5",
+          "wave_sha256": "3d242921b37bb090b5a95bd5fbbd3c2d012ecd28b1357ef10493d2968870ac18"
+        },
+        "clean_lpc_oracle": {
+          "estoi": 0.5504581098850732,
+          "rms": 699.6309838584477,
+          "peak": 15628.433420862708,
+          "excitation_sha256": "95c374eac4cdfb3bce3d87d0369b3c623fe8597d6a09bc8957100b4c28c9aac6",
+          "lpc_sha256": "750a772d6f67430791d67b926796919b936412d5e29cb6a43bc2d9f5ce535a33",
+          "wave_sha256": "1138eb92dcc017243a628ef2fabcd48ef8aac80a8452623040625bdb2653a7e3"
+        },
+        "oracle_lpc_shuffle": {
+          "estoi": 0.08558154271891495,
+          "rms": 1520.2149136135442,
+          "peak": 46338.436651567994,
+          "excitation_sha256": "95c374eac4cdfb3bce3d87d0369b3c623fe8597d6a09bc8957100b4c28c9aac6",
+          "lpc_sha256": "0c3c0a5e60998505e31886aa8405d6c2c285a756c927840297f43944a74e5e0c",
+          "wave_sha256": "71c2780c3c2dd7fc33f16393e3ea949d39eb68f8c49b10d55f3c4ba8396aec44"
+        }
+      }
+    },
+    {
+      "target": "librivox-en-spc160-anticipation",
+      "donors": [
+        "librivox-ko-hyun-01",
+        "librivox-en-spc160-duringmusic",
+        "librivox-en-spc160-withaflower"
+      ],
+      "donor_frames": 7578,
+      "source_sha256": "02201621eb172d9969a3d4a735ae7f680520663ddc112963399109d3792b5618",
+      "stream_sha256": "7e04d59a58dff251f128891501d12105133e170f22c5e09357415fc4cc16769b",
+      "stock_pcm_sha256": "2e2fdce7980c2826e86a2adaba69068519453a7c8bbff90e102268788fe0e8de",
+      "trace_sha256": "75a2f8517246678dfeedc054d41b473f3ac6fa4c9aee037bf4a03a322c7a486a",
+      "coverage": {
+        "eligible_frames": 1805,
+        "eligible_subframes": 7220,
+        "pulse_tracks": 12013,
+        "subframes_with_tracks": 7220,
+        "exact_gain_subframes": 2427,
+        "held_innovation_factors": 4793,
+        "neutral_innovation_factors": 0,
+        "unambiguous_lags": 390,
+        "feedback_subframes": 390,
+        "changed_pulse_tuples": 1804,
+        "frames": 2422,
+        "max_abs_stock_reflection": 0.9990502156233948
+      },
+      "arms": {
+        "flat": {
+          "estoi": 0.0693653862511854,
+          "rms": 165.78556091803446,
+          "peak": 8204.927911855744,
+          "excitation_sha256": "e37aee6a4001bb1f6b8f6dcba133303284d9a0f25b461b4da5ee2ea28c0b752e",
+          "lpc_sha256": "9576a5d7a0c4c94d9470e3d80f0a8ce6760f00a448cd2b39f76b9c3d762519a6",
+          "wave_sha256": "0f2bf309ff329843be873d89adf4fa054bbf0cc891a3b8e46622e461be1af3d0"
+        },
+        "predicted": {
+          "estoi": 0.24597463666321634,
+          "rms": 547.9121910163651,
+          "peak": 22027.28335156403,
+          "excitation_sha256": "e37aee6a4001bb1f6b8f6dcba133303284d9a0f25b461b4da5ee2ea28c0b752e",
+          "lpc_sha256": "848868f1cac5a7009b3ba782f7e552731111aabc27f2369ae0b2dfee226a9bad",
+          "wave_sha256": "dad3fb0b58a3ea480cf6d3dd1bc511ea3a9906cbc202436b189993e7c87a3f02"
+        },
+        "predicted_lpc_shuffle": {
+          "estoi": 0.12507972060542688,
+          "rms": 1028.0006119784405,
+          "peak": 56753.966600326836,
+          "excitation_sha256": "e37aee6a4001bb1f6b8f6dcba133303284d9a0f25b461b4da5ee2ea28c0b752e",
+          "lpc_sha256": "3a06d6172c34c485c602cf465129dca3cc4cbcf4c84ed3d97be9fdcb8a653007",
+          "wave_sha256": "9338b57a49946702ad58be46a93a7df9e6f1de52b9e245eff77bf53b07044e01"
+        },
+        "pulse_shuffle": {
+          "estoi": 0.2380120955531383,
+          "rms": 533.8073150042236,
+          "peak": 21176.630530295675,
+          "excitation_sha256": "05fbecaa64cd471b8b4f51edfb463e2c2b3267ea9a0fdeb487e232a3433c8a96",
+          "lpc_sha256": "848868f1cac5a7009b3ba782f7e552731111aabc27f2369ae0b2dfee226a9bad",
+          "wave_sha256": "56dac64f603791a384a767f1991af19cea40f983f18d33ab04493844659b74c3"
+        },
+        "clean_lpc_oracle": {
+          "estoi": 0.5663661304124911,
+          "rms": 714.9785207242292,
+          "peak": 20217.94382331891,
+          "excitation_sha256": "e37aee6a4001bb1f6b8f6dcba133303284d9a0f25b461b4da5ee2ea28c0b752e",
+          "lpc_sha256": "9f15e358be32aa5d2572cb555a174a4748e368b6fe4fdf2c884df019238dfd3b",
+          "wave_sha256": "45dd837c0c1a7fec886ce6ee3d008c7dda8b22c6be3a57ab709e275664318773"
+        },
+        "oracle_lpc_shuffle": {
+          "estoi": 0.1375217126579199,
+          "rms": 2260.633787053764,
+          "peak": 71321.49739287455,
+          "excitation_sha256": "e37aee6a4001bb1f6b8f6dcba133303284d9a0f25b461b4da5ee2ea28c0b752e",
+          "lpc_sha256": "83c6e277604a4e8bbaf53051d8ae9ded51967beef4e72e1d75bce6b3fb67050e",
+          "wave_sha256": "85987f0de002f9174bdca286097eef586bb8cfbdf23b708c1764bf84023efca8"
+        }
+      }
+    }
+  ],
+  "median_estoi": {
+    "flat": 0.045909428021706625,
+    "predicted": 0.21763682709121257,
+    "predicted_lpc_shuffle": 0.11348216934545907,
+    "pulse_shuffle": 0.21535920452077179,
+    "clean_lpc_oracle": 0.5584121201487822,
+    "oracle_lpc_shuffle": 0.10377021954302565
+  },
+  "median_paired_predicted_gain": {
+    "flat": 0.1685699143504141,
+    "predicted_lpc_shuffle": 0.09899874595031573,
+    "pulse_shuffle": 0.0022776225704407987
+  },
+  "median_paired_oracle_vs_predicted": 0.3420364099270178,
+  "demonstration_eligible": false,
+  "hashes": {
+    "examples/dec01/direct-acoustics/pulse-lpc-waveform/evaluate.py": "1652409be727ef8bd499430a77a5717853ce442302e1f9aa42759d4426b89e53",
+    "examples/dec01/direct-acoustics/pulse-lpc-waveform/all_pole.c": "a13c3fae6487222d0619ca353372128a15c889c84e9e16c201f22aafa0106df0",
+    "examples/dec01/direct-acoustics/pulse-lpc-waveform/protocol.md": "9098ed16e2642dae162990d96cb3aa9cda05f37b3ea26c4d18a4daf67b70f905",
+    "examples/dec01/direct-acoustics/speech-endpoint-control/receipt.json": "7d65b96a7bb160b63fde0f5dc2b5cd7bed486af07867ecb479206003f6e3507e",
+    "examples/dec01/direct-acoustics/adaptive-carrier/score_adaptive.py": "36487809cf15efcac37b217f1c0a405d9e2a725d3ee314c36de8766079629635",
+    "examples/dec01/direct-acoustics/speech-generalization/physical_features.py": "384998a60a09fbbc9f202d55fb527c14c10b626664428c027185c7efaba7b1c0",
+    "examples/dec01/direct-acoustics/speech-generalization/prepare_korean.py": "100ef98a1c019ca5c538b76b5f163ed838665b0e72ede1db48dc3d1385cbd47f",
+    "scripts/evs_direct_acoustics.py": "e6eb56615c6ac524da8c23379f7d11cb298ad0e13614c79441f47b91e5f7d370",
+    "scripts/evs_direct_gains.py": "2fb389700f1766d3b9a73774da71c8dac23f4695778e5b858c6d7b91ac1cd22b",
+    "scripts/evs_direct_pulses.py": "d4d0a0cc200d6d3821823585e2af51ce36233486903db1fc6362974210bcf6ff",
+    "scripts/evs_direct_subframe_pitch.py": "1a385f9870ea03ab2e42474ddf5ca936a196e82d1fc4feea10ccf06b00a0e00d",
+    "scripts/evs_direct_adaptive_filter.py": "da88219dcc8d1c3d6b8c368b81916617e7f5b37a0c4a31fcea2b17de15ffa832",
+    "scripts/receiver_acelp_layout.py": "4fe06590cb69de70f3ecfa89ed6b276e34b7b4119af9c97d093ae20f0d3b0b3c"
+  }
+}

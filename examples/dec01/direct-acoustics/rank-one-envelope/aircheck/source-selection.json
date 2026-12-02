@@ -1,0 +1,153 @@
+{
+  "2010_2016": {
+    "full_work_receipt_sha256": "2e48992d3d720354242789f063b390c4c7fa3edf63e3c9fa38a3dca96db4b84a",
+    "protocol_sha256": "2ecdda86e4e81b06382e3beb880e6057c6edfc6323201f7f73b3f8948fc3ec36",
+    "sources": {
+      "williams": {
+        "source_sha256": "b5555332f487aaf4f87d96e3a2f3890ca4fe1c211b829c870a0d244ff985a511",
+        "source_url": "https://www.nktechlab.org/wp-content/uploads/2010/11/101105-kcbs-signon.mp3",
+        "source_rate": 44100,
+        "tested": 220,
+        "passing": 0,
+        "chosen": null,
+        "highest_marked_speech_seconds": 8.128
+      },
+      "reiff": {
+        "source_sha256": "6871c1e7f0512e8dbbb4ff371073c25fc152e2de7199511693e30d8e5c3850c3",
+        "source_url": "https://static1.squarespace.com/static/51a013dee4b0a2a2d2ef73e9/t/5c19164f0e2e724de16fa8af/1545148021255/2016-11-16_202736UTC_2850kHz_KCBS%2BPyongyang%2Bsignon_Daegu.mp3",
+        "source_rate": 22050,
+        "tested": 368,
+        "passing": 0,
+        "chosen": null,
+        "highest_marked_speech_seconds": 0.128
+      }
+    }
+  },
+  "2013_2022": {
+    "full_work_receipt_sha256": "5396e7e1e5c8988d739d4db22796b5c841e4ab5c82ee40ba10c91b5e91dafc1b",
+    "protocol_sha256": "420b3fda6cf9430461a75415f56e000b2ed074a2dda128907ad55816afa301b9",
+    "sources": {
+      "oct08": {
+        "source_sha256": "c8d6aae6cf4ae650be2a5eb3052db976a6fd2ae868d39389da0583e0fa847e74",
+        "source_url": "https://static1.squarespace.com/static/5bdb9aa7620b85e2da2e1b88/t/5bebe870b8a0453e2e2083ae/1542504502402/KCBS+Pyongyang+819+kHz+-+0748PM+to+0018AM+-+8th+October+2013.mp3",
+        "source_rate": 44100,
+        "tested": 131,
+        "passing": 131,
+        "chosen": {
+          "start": 720.0,
+          "end": 744.0,
+          "speech_seconds_by_third": [
+            7.68,
+            8.16,
+            7.199999999999999
+          ],
+          "silero_seconds": [
+            7.072,
+            7.744,
+            6.5600000000000005
+          ],
+          "vosk_counts": [
+            18,
+            13,
+            12
+          ],
+          "passed": true
+        },
+        "highest_marked_speech_seconds": 24.0
+      },
+      "oct09": {
+        "source_sha256": "0b15b389881a2a430aa5ec2f6abbc9648ef04d11cfd3b512ffdd55aac8c822b7",
+        "source_url": "https://static1.squarespace.com/static/5bdb9aa7620b85e2da2e1b88/t/5bebe4d5cd836686b4d793e6/1542504502406/KCBS+Pyongyang+819+kHz+-+0547AM+to+0758AM+-+9th+October+2013.mp3",
+        "source_rate": 44100,
+        "tested": 131,
+        "passing": 131,
+        "chosen": {
+          "start": 780.0,
+          "end": 804.0,
+          "speech_seconds_by_third": [
+            7.68,
+            7.68,
+            7.68
+          ],
+          "silero_seconds": [
+            7.424,
+            6.848,
+            7.5200000000000005
+          ],
+          "vosk_counts": [
+            13,
+            10,
+            14
+          ],
+          "passed": true
+        },
+        "highest_marked_speech_seconds": 24.0
+      },
+      "hourly": {
+        "source_sha256": "a870a1f3d37f6f475d7eea6195a4c45285ad6620bbc6f0e231f21e3eee15f71a",
+        "source_url": "https://archive.org/download/6140-dprk-drm/6140%20DPRK%20DRM.mp3",
+        "source_rate": 16000,
+        "tested": 91,
+        "passing": 36,
+        "chosen": {
+          "start": 66.0,
+          "end": 90.0,
+          "speech_seconds_by_third": [
+            2.88,
+            7.68,
+            6.72
+          ],
+          "silero_seconds": [
+            0.0,
+            5.472,
+            5.12
+          ],
+          "vosk_counts": [
+            2,
+            11,
+            5
+          ],
+          "passed": true
+        },
+        "highest_marked_speech_seconds": 23.52
+      },
+      "oct04_3205": {
+        "source_sha256": "07d6597c670bfe3b018a84752b8e79209c48e51a0c0aeafe63ecf8090db37c6c",
+        "source_url": "https://archive.org/download/6140-dprk-drm/KCBS%20DPRK%203205%202022-10-04.mp3",
+        "source_rate": 16000,
+        "tested": 181,
+        "passing": 79,
+        "chosen": {
+          "start": 106.8,
+          "end": 130.8,
+          "speech_seconds_by_third": [
+            2.88,
+            7.68,
+            8.16
+          ],
+          "silero_seconds": [
+            0.0,
+            2.016,
+            3.392
+          ],
+          "vosk_counts": [
+            2,
+            3,
+            1
+          ],
+          "passed": true
+        },
+        "highest_marked_speech_seconds": 23.52
+      },
+      "oct04_6140": {
+        "source_sha256": "45d69ca2d6f578e0c5758ed488479f14948b6aa331101c3dee23970c1bf8fd2c",
+        "source_url": "https://archive.org/download/6140-dprk-drm/KCBS%20DPRK%206140%202022-10-04.mp3",
+        "source_rate": 16000,
+        "tested": 181,
+        "passing": 0,
+        "chosen": null,
+        "highest_marked_speech_seconds": 0.96
+      }
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "donor": "s01",
+  "source_seconds": [
+    0,
+    30
+  ],
+  "sample_count": 960000,
+  "source_registry_sha256": "e24dc5ea2fbfe14e04f633c686f216b4d5ccbe62462180376d06ac2da4b0c852",
+  "input_manifest_sha256": "bfa3db405eb664c408469ef00d1d06c777e6a3a075ad9d4270c61e7b7d8cd4dd",
+  "source_pcm_sha256": {
+    "stock": "c381c49350c792b32bf1e86771104a063715c328136a5fb13ee6feec1913480e",
+    "released": "54c6bb3bd7da0fe3835b4a0939f2dba3211a11e49b8645d58036b6547db1cb85"
+  },
+  "weights_sha256": "37a7cb100f71a29e6c1d815aca8666a1d7ea8885ebe44c306c751a5103559d57",
+  "config_sha256": "cd7da7da3b3b34daee262e213e3daa24dc01b4fdc3aadd38ed760f0d6f955871",
+  "runtime_sha256": "77372b61d52e59be6a451682be63f90e14cbc784292909385722bf7241d9e366",
+  "bench_sha256": "9d7be305dcc24b16e983886ffbd2200bed64a1e5584b006f5e1887853388ffe0",
+  "clock": [
+    [
+      1,
+      2,
+      640
+    ],
+    [
+      2,
+      3,
+      1280
+    ],
+    [
+      3,
+      5,
+      1920
+    ],
+    [
+      4,
+      6,
+      2560
+    ],
+    [
+      5,
+      8,
+      3200
+    ]
+  ],
+  "timings_wall_seconds": {
+    "initialization": 7.8719,
+    "stock_encode_chunk": 6.23584,
+    "stock_decode_chunk": 121.05805,
+    "released_encode_chunk": 6.42475,
+    "released_decode_chunk": 10.41363,
+    "stock_rvq8_decode_chunk": 11.77408,
+    "stock_encode_whole": 7.07617,
+    "stock_decode_whole": 145.68167
+  },
+  "arms_vs_own_input": {
+    "stock": {
+      "estoi": 0.5517564313367825,
+      "snr_db": 14.523602442986673,
+      "estimate_rms": 123.22602894405559,
+      "raw_peak": 1218.95263671875,
+      "beyond_rounding_rails": 0
+    },
+    "released": {
+      "estoi": 0.9060847051914928,
+      "snr_db": 18.01098628877952,
+      "estimate_rms": 640.4986732554371,
+      "raw_peak": 8925.3408203125,
+      "beyond_rounding_rails": 0
+    }
+  },
+  "signed_pcm_sha256": {
+    "stock": "b25c2042b49d4735e750bdf82f0a798b5915edd6c347ef4429474621cfc0d4ad",
+    "released": "d5ce020f9d3ee68d7e5abc46634863961ee40d066add39443d9c1b643cf3b92d"
+  },
+  "arms_vs_stock": {
+    "released_original": {
+      "estoi": 0.0468055427777255,
+      "snr_db": -14.95567585889267,
+      "estimate_rms": 664.1080101487634,
+      "raw_peak": 9144.0,
+      "beyond_rounding_rails": 0
+    },
+    "src_only": {
+      "estoi": 0.9999999443206737,
+      "snr_db": 56.1073132438715,
+      "estimate_rms": 119.13685498168144,
+      "raw_peak": 1196.2308349609375,
+      "beyond_rounding_rails": 0
+    },
+    "stock_chunk_copy": {
+      "estoi": 0.5517564313367825,
+      "snr_db": 14.523602442986673,
+      "estimate_rms": 123.22602894405559,
+      "raw_peak": 1218.95263671875,
+      "beyond_rounding_rails": 0
+    },
+    "released_chunk_copy": {
+      "estoi": 0.04129846018769891,
+      "snr_db": -14.649850813101144,
+      "estimate_rms": 640.4986732554371,
+      "raw_peak": 8925.3408203125,
+      "beyond_rounding_rails": 0
+    },
+    "stock_rvq8": {
+      "estoi": 0.4400086780975756,
+      "snr_db": 9.376457953388732,
+      "estimate_rms": 119.66824698052741,
+      "raw_peak": 1216.056640625,
+      "beyond_rounding_rails": 0
+    },
+    "stock_whole_copy": {
+      "estoi": 0.5452515856144742,
+      "snr_db": 14.73334521092388,
+      "estimate_rms": 123.06694559245189,
+      "raw_peak": 1218.95263671875,
+      "beyond_rounding_rails": 0
+    }
+  },
+  "whole_vs_chunk_latents": {
+    "rms": 0.0018388816070240882,
+    "relative_rms": 0.00046504736886703236,
+    "peak": 0.03640854358673096
+  },
+  "whole_vs_chunk_wave": {
+    "rms": 7.624035369811524,
+    "maximum": 113.7486686706543,
+    "relative_rms": 0.06195030950925893,
+    "fraction_pcm_identical": 0.4167895833333333
+  },
+  "whole_vs_chunk_at_seams": [
+    {
+      "second": 8,
+      "rms": 1.7656910896079954,
+      "maximum": 7.860054016113281,
+      "relative_rms": 0.1077188442088291,
+      "fraction_pcm_identical": 0.6265625
+    },
+    {
+      "second": 16,
+      "rms": 5.237748375118326,
+      "maximum": 11.87361454963684,
+      "relative_rms": 0.7356407046934664,
+      "fraction_pcm_identical": 0.4578125
+    },
+    {
+      "second": 24,
+      "rms": 22.87909654888294,
+      "maximum": 64.84826850891113,
+      "relative_rms": 0.6036572140436264,
+      "fraction_pcm_identical": 0.02109375
+    }
+  ],
+  "official_native_rvq8_vs_wrapper": {
+    "rms": 0.0,
+    "maximum": 0.0,
+    "relative_rms": 0.0,
+    "fraction_pcm_identical": 1.0
+  },
+  "repeat_three_seconds_sha256": "24c1c31a837bfafcaea92e8af01dff2e13895a2d2a8aa6fc56c5e09957489747"
+}

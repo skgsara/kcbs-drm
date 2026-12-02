@@ -1,0 +1,110 @@
+{
+  "code": "6faed1d11faa70b4a245b0016000e21b13b73f565817dbd4eb5e1d59cdf4c870",
+  "probe": "619b3b22dc0bbaf8d8593d15eb1da450b15e0e36fa022f791b8a14dbe2137905",
+  "igf_bounds": "2177584c8c45525d8e47034cffd56d5a85707da40cd858a9077f378298cec818",
+  "normative": {
+    "lib_dec/acelp_core_dec.c": "c36ff3bc12354f88cd009926995f5218a2e8759ad0b6aaaa04d63aafcfff73a9",
+    "lib_dec/gain_dec.c": "2376986d65ad485f91477d64066d9d188801a9c7766183adf0e4baf77bedb829",
+    "lib_dec/transition_dec.c": "6049aab358f3314f46678d1e5d0de71f934db58128ade93296fa0197159dcb1b",
+    "lib_com/rom_com.c": "fa30b288027e5172242c1fff5a743383bcdb544e4571ef3815352db54a0b27e5"
+  },
+  "sources": {
+    "kss": {
+      "direct": {
+        "path": "work/dec02-spectrum/kss-readback-labelled/programme-slots.npz",
+        "sha256": "b74df0ff4b55cf511dcc2451a8da62177e64788701bc6e6b5edc59072a7c6d68"
+      },
+      "transitions": 556,
+      "index_sets": {
+        "0-15": 269,
+        "0-3": 12,
+        "12-15": 113,
+        "4-7": 15,
+        "8-11": 147
+      },
+      "median_db_width": 20.827598571777344,
+      "stock_validation": {
+        "rows": 556,
+        "igf_indices_checked": 168,
+        "starts": {
+          "62": {
+            "54": 174
+          },
+          "60": {
+            "57": 193,
+            "56": 12
+          },
+          "63": {
+            "54": 113
+          },
+          "61": {
+            "57": 57,
+            "56": 7
+          }
+        },
+        "stock": {
+          "path": "stock.wav",
+          "sha256": "88e3411e999d637b6c50ab47eb5d38b03a22b38a4c11fe7ec4a96751d5deb2ec"
+        },
+        "stock_pcm": "85ecc3f512997a0b0ea1703482fc5ea4f7866eb419c5933f5b3050e567bb3038",
+        "serial_sha256": "cae7937b2fc07b1fd5169afd054365e6c7820bf8f64b1a828877fd72a475cedf"
+      }
+    },
+    "fleurs": {
+      "direct": {
+        "path": "work/dec02-spectrum/korean-readback/bandwidth-control/a/programme-slots.npz",
+        "sha256": "5468426696ddec7afb5b202d9560b8086cc8eb85645a569a2e9210abdbcf6328"
+      },
+      "transitions": 1083,
+      "index_sets": {
+        "0-15": 815,
+        "0-3": 25,
+        "12-15": 72,
+        "4-7": 8,
+        "8-11": 163
+      },
+      "median_db_width": 73.0,
+      "stock_validation": {
+        "rows": 1083,
+        "igf_indices_checked": 19,
+        "starts": {
+          "62": {
+            "54": 144
+          },
+          "60": {
+            "57": 375,
+            "56": 136
+          },
+          "63": {
+            "54": 124
+          },
+          "61": {
+            "57": 294,
+            "56": 10
+          }
+        },
+        "stock": {
+          "path": "stock.wav",
+          "sha256": "b8b2eb0f972f876286432b673a5f215403b41ed33912d225671f0b155e732a19"
+        },
+        "stock_pcm": "c336631b9dca8e5ff88fd595598fa4c9dac05af8a565081b748581cf4c66972a",
+        "serial_sha256": "19bcb386dbdec7903524bfb3062927fb6f13ac5f0f9cf8b5ef922c49e2c7c207"
+      }
+    },
+    "nov28": {
+      "direct": {
+        "path": "work/dec02-spectrum/programme-listening/expanded/cf32/radio/transport/direct-slots.npz",
+        "sha256": "a137bf937225c6ccb82d09fa8f7afd2426a6f0cb779ac54a14726b861e30e22e"
+      },
+      "transitions": 1037,
+      "index_sets": {
+        "0-15": 763,
+        "0-3": 1,
+        "12-15": 116,
+        "4-7": 26,
+        "8-11": 131
+      },
+      "median_db_width": 73.0
+    }
+  }
+}

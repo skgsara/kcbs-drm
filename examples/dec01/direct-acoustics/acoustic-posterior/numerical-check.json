@@ -1,0 +1,91 @@
+{
+  "protocol_sha256": "23320420feda04932207ac27d5f008f1791e313dc6b9231ad22a5b0568ca52a1",
+  "boundary_sha256": "3179d4cdb98bacae5e8a9509b585098468558c17e9b9a9c5c1ff728088fc7370",
+  "receiver_implementation_sha256": "7f0b7fd7ad1c2be28fbe72b259aa4a0ca33691586c240cc93b0e17ff2862968a",
+  "training_implementation_sha256": "e22c92f4c957c79e808e4112b5311de86aa143ac4116580a8cc31dfd88294522",
+  "checker_sha256": "8f43db81cd9b59609c3ae6d969e867cf108e33ac8fc792ee7e576ded23f4e28d",
+  "math": {
+    "speaker": "s01",
+    "isolated_fitting_words": 3000,
+    "small_teacher_file_sha256": "bf6d87e2df00a5e5bb6d6b25f865805817fa401456fc07198cc4e677fd51820e",
+    "feature_receipt_sha256": "8bcd40fc523da1282a3dfbb3c2bd3b7e3cc6311737f990fe43532ad6fae6d2e9",
+    "rng_seed": 48319,
+    "receiver_columns": 402,
+    "predicted_coefficients": 23,
+    "probe_input_columns": 120,
+    "context_offsets": [
+      -4,
+      -2,
+      0,
+      2,
+      4
+    ],
+    "family_sizes": [
+      19,
+      21,
+      28
+    ],
+    "sampled_words_per_sequence": 40,
+    "learning_words_per_sequence": 32,
+    "distinct_native_words": 87,
+    "read_native_words": 160,
+    "independently_smoothed_teacher_max_error": 1.1502689267750554e-07,
+    "independent_smoothed_confidence_max_error": 1.1248283360298927e-07,
+    "checks": [
+      {
+        "auxiliary": 0.0,
+        "family_kl": [
+          2.249182499066833,
+          2.6124747455556605,
+          3.3409845380087195
+        ],
+        "loss": 7.227935306750017,
+        "forward_error": 1.7763568394002505e-15,
+        "probe_items_beyond_clip": 77,
+        "measured_directions": 8,
+        "max_gradient_absolute_error": 5.6193188990860676e-11,
+        "max_gradient_relative_error": 5.874496155597508e-10,
+        "repeated_sequence_gradient_difference": 2.220446049250313e-16
+      },
+      {
+        "auxiliary": 0.35,
+        "family_kl": [
+          2.249182499066833,
+          2.6124747455556605,
+          3.3409845380087195
+        ],
+        "loss": 8.184910181390325,
+        "forward_error": 1.7763568394002505e-15,
+        "probe_items_beyond_clip": 77,
+        "measured_directions": 8,
+        "max_gradient_absolute_error": 9.693452984738116e-11,
+        "max_gradient_relative_error": 4.227159944977579e-09,
+        "repeated_sequence_gradient_difference": 2.220446049250313e-16
+      }
+    ]
+  },
+  "sampling": {
+    "small": {
+      "available_fitting_words": 47680,
+      "eligible_probe_centers": 47552,
+      "eligible_receiver_starts": 47056,
+      "equally_weighted_speakers": 16,
+      "starts_per_speaker": 2941,
+      "center_exposures": 307200,
+      "probe_exposures": 307200,
+      "unique_native_centers_receiver": 47369,
+      "unique_native_centers_probe": 47468
+    },
+    "large": {
+      "available_fitting_words": 359360,
+      "eligible_probe_centers": 359104,
+      "eligible_receiver_starts": 358112,
+      "equally_weighted_speakers": 16,
+      "starts_per_speaker": 22382,
+      "center_exposures": 307200,
+      "probe_exposures": 307200,
+      "unique_native_centers_receiver": 205844,
+      "unique_native_centers_probe": 206524
+    }
+  }
+}

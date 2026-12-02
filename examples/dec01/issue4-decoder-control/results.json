@@ -1,0 +1,110 @@
+{
+  "sample_rate_hz": 32000,
+  "clip_seconds": 24,
+  "group_samples": 38400,
+  "alignment_search_samples": 2560,
+  "group_threshold_exclusive": 0.999,
+  "codec_sha256": {
+    "fixed_decoder": "35370a6304cc6d64d53619326d70a3d181c2cca8f7da69e9d5ea1f743ff33155",
+    "float_decoder": "e07384175dad995379fb738a79e949cd2d25b002f65ad0fa6bda6b8f7a1f0184",
+    "encoder": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7"
+  },
+  "controls": {
+    "A": {
+      "source_sha256": "0127903a4df53250d535e894be03e8d1e4f52910d62a64be1c65a4454fe0fefd",
+      "g192_sha256": "a8974705f89ab0e1c02f0041e2b2772d9b445c9a92a4223251d2c7eaaa597ebf",
+      "input_samples": 768000,
+      "float_vs_fixed": {
+        "lag_samples": 0,
+        "pearson_r": 0.9999878206541137,
+        "samples": 768000
+      },
+      "float_vs_source": {
+        "lag_samples": -1,
+        "pearson_r": 0.9611682463314735,
+        "samples": 767999
+      },
+      "fixed_vs_source": {
+        "lag_samples": -1,
+        "pearson_r": 0.9611385523917219,
+        "samples": 767999
+      },
+      "float_vs_fixed_groups": [
+        0.9999061292288612,
+        0.9999969536434377,
+        0.9999984149422069,
+        0.9999973446926951,
+        0.9998934045470219,
+        0.9999979171255668,
+        0.999997444615993,
+        0.9999970981660022,
+        0.9999962705573066,
+        0.9999979638674634,
+        0.9999986059826682,
+        0.9999975984310038,
+        0.9999976986060304,
+        0.9999983125945067,
+        0.9999975689653824,
+        0.9999975976846851,
+        0.9999978509773143,
+        0.9999988048973106,
+        0.9999975307850767,
+        0.9999970205955033
+      ],
+      "groups_above_0_999": 20,
+      "full_scale_samples": {
+        "float_decoder": 0,
+        "fixed_decoder": 0
+      },
+      "float_vs_other_source_at_own_delay": -0.008986941634779757
+    },
+    "B": {
+      "source_sha256": "260a343cb95d0c3707b78dc5f69839ec7a1ba05012bcd01475c80885b08e47cf",
+      "g192_sha256": "af764fb279f8eba55f16aa06b148aa49f518c4a7156e2fa5612d2402f07ed902",
+      "input_samples": 768000,
+      "float_vs_fixed": {
+        "lag_samples": 0,
+        "pearson_r": 0.9999964193291431,
+        "samples": 768000
+      },
+      "float_vs_source": {
+        "lag_samples": -1,
+        "pearson_r": 0.9479105056174147,
+        "samples": 767999
+      },
+      "fixed_vs_source": {
+        "lag_samples": -1,
+        "pearson_r": 0.9479105468790081,
+        "samples": 767999
+      },
+      "float_vs_fixed_groups": [
+        0.9999924981286731,
+        0.9999951673895255,
+        0.9999940163256011,
+        0.9999979133092332,
+        0.9999973666295561,
+        0.9999975795762452,
+        0.9999977217729087,
+        0.999996529370409,
+        0.9999965498899377,
+        0.9999897624603682,
+        0.9999975354051475,
+        0.9999952884360686,
+        0.9999969217225287,
+        0.9999978446771187,
+        0.9999969444058285,
+        0.9999970743513017,
+        0.999997343392139,
+        0.9999978006813295,
+        0.9999976332853407,
+        0.9999987282820353
+      ],
+      "groups_above_0_999": 20,
+      "full_scale_samples": {
+        "float_decoder": 0,
+        "fixed_decoder": 0
+      },
+      "float_vs_other_source_at_own_delay": -0.005083557866464588
+    }
+  }
+}

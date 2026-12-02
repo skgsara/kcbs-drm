@@ -1,0 +1,81 @@
+{
+  "start_coordinate": 2631293400,
+  "stop_exclusive": 2631294000,
+  "source_independent_maximum_hz": 579.0705625970096,
+  "original_iq": {
+    "3205": {
+      "window_slots": 600,
+      "eligible_tcx_slots": 527,
+      "positive_lower": 217,
+      "reduced_upper": 163,
+      "reduced_width": 266,
+      "lower_hz": {
+        "minimum": 0.0,
+        "median": 0.0,
+        "maximum": 140.86194501367376
+      },
+      "upper_hz": {
+        "minimum": 454.31753195379633,
+        "median": 579.0705625970096,
+        "maximum": 579.0705625970096
+      },
+      "width_hz": {
+        "minimum": 313.45558694012254,
+        "median": 499.52317968109315,
+        "maximum": 579.0705625970096
+      },
+      "bounds_sha256": "c3b568e1c835f31b82355786142947dc89efedfa00f4c640fef75975a315129b",
+      "projection_sha256": "14278c29def1ddaaf3a56a9e9b3ba6c6751873c444c4f3cc88aa11880ef3ff06"
+    },
+    "6140": {
+      "window_slots": 600,
+      "eligible_tcx_slots": 527,
+      "positive_lower": 217,
+      "reduced_upper": 163,
+      "reduced_width": 266,
+      "lower_hz": {
+        "minimum": 0.0,
+        "median": 0.0,
+        "maximum": 140.86194501367376
+      },
+      "upper_hz": {
+        "minimum": 454.31753195379633,
+        "median": 579.0705625970096,
+        "maximum": 579.0705625970096
+      },
+      "width_hz": {
+        "minimum": 313.45558694012254,
+        "median": 499.52317968109315,
+        "maximum": 579.0705625970096
+      },
+      "bounds_sha256": "c3b568e1c835f31b82355786142947dc89efedfa00f4c640fef75975a315129b",
+      "projection_sha256": "8b4cd5ad3caa7ca69fe1240158d1d437df0ab35d3fa78e7a1312deaede12346c"
+    }
+  },
+  "historical_comparison": {
+    "g192_sha256": "2ae4c7d6f186558db6f96cfc9c4c613e4d9702175f3980c855784fb3b4b32738",
+    "unmodified_and_observer_pcm_sha256": "fd777a6aab598bbeedcb226078a551e46a2b065ecdb4f290a5a79455a9e96194",
+    "reference_prior_erased_slots": 70,
+    "by_frequency": {
+      "3205": {
+        "native_residual_and_applicable_range_agree": 527,
+        "layouts": {
+          "short_safety_net": 148,
+          "short_ar": 379
+        }
+      },
+      "6140": {
+        "native_residual_and_applicable_range_agree": 527,
+        "layouts": {
+          "short_safety_net": 148,
+          "short_ar": 379
+        }
+      }
+    }
+  },
+  "sha256": {
+    "syntax-on-air-protocol.md": "080588c450f64ee8f000f539e0f25847f735425ee683064f1c942017a5e8ecb8",
+    "syntax_on_air.py": "8d0f10d51d1380f330eed8ec92006ac1f5f4e28a8aa42aa99f8e00796a07ec3a",
+    "syntax_bounds.py": "ce496cadacf95ce568c9b9e8a2ba59307d7aa8891946fc915dc73a6afbcaf59d"
+  }
+}

@@ -1,0 +1,507 @@
+{
+  "donor": "librivox-en-spc160-duringmusic",
+  "frames": 2284,
+  "stock_encoded_donor_sha256": "e32be02b138700c038a2fdaec058795e62cf7492d76fee8204c0d38a9252dbf7",
+  "direct_octets_sha256": "4700ebcdce780ac80f13a2bc01fd46aa0b709ac00776bdb396a9af5a5d62b176",
+  "existing_feature_groups": {
+    "word_bits": 176,
+    "octet_present": 22,
+    "mode": 34,
+    "es_pred_db_and_flag": 2,
+    "gsc": 6,
+    "pitch": 16,
+    "joint_gains": 16,
+    "innovation": 32,
+    "superhighband": 11
+  },
+  "existing_features": 315,
+  "additional_columns": 95,
+  "combined_columns": 410,
+  "original_315_float32_sha256": "6eb3f5047b4231f2c9e7392c2934333a2bc87b9739c393f19999e91c6d398567",
+  "additional_95_float32_sha256": "65de1fa635537bdad8ac85a93dfbbcb757831bae7fb79306b5923647f96360a4",
+  "feature_names": [
+    "generic_extended_sf2_lag_samples",
+    "generic_extended_sf3_lag_samples",
+    "generic_restrained_sf2_lag_samples",
+    "generic_restrained_sf3_lag_samples",
+    "generic_exact_sf3_minus_sf2_samples",
+    "generic_extended_sf2_lag_samples_available",
+    "generic_extended_sf3_lag_samples_available",
+    "generic_restrained_sf2_lag_samples_available",
+    "generic_restrained_sf3_lag_samples_available",
+    "generic_exact_sf3_minus_sf2_samples_available",
+    "gain_sf0_pitch_min",
+    "gain_sf0_pitch_max",
+    "gain_sf0_pitch_mean",
+    "gain_sf0_correction_min",
+    "gain_sf0_correction_max",
+    "gain_sf0_correction_mean",
+    "gain_sf0_visible_bits",
+    "gain_sf1_pitch_min",
+    "gain_sf1_pitch_max",
+    "gain_sf1_pitch_mean",
+    "gain_sf1_correction_min",
+    "gain_sf1_correction_max",
+    "gain_sf1_correction_mean",
+    "gain_sf1_visible_bits",
+    "gain_sf2_pitch_min",
+    "gain_sf2_pitch_max",
+    "gain_sf2_pitch_mean",
+    "gain_sf2_correction_min",
+    "gain_sf2_correction_max",
+    "gain_sf2_correction_mean",
+    "gain_sf2_visible_bits",
+    "gain_sf3_pitch_min",
+    "gain_sf3_pitch_max",
+    "gain_sf3_pitch_mean",
+    "gain_sf3_correction_min",
+    "gain_sf3_correction_max",
+    "gain_sf3_correction_mean",
+    "gain_sf3_visible_bits",
+    "lsf_center_00_hz",
+    "lsf_center_01_hz",
+    "lsf_center_02_hz",
+    "lsf_center_03_hz",
+    "lsf_center_04_hz",
+    "lsf_center_05_hz",
+    "lsf_center_06_hz",
+    "lsf_center_07_hz",
+    "lsf_center_08_hz",
+    "lsf_center_09_hz",
+    "lsf_center_10_hz",
+    "lsf_center_11_hz",
+    "lsf_center_12_hz",
+    "lsf_center_13_hz",
+    "lsf_center_14_hz",
+    "lsf_center_15_hz",
+    "lsf_width_00_hz",
+    "lsf_width_01_hz",
+    "lsf_width_02_hz",
+    "lsf_width_03_hz",
+    "lsf_width_04_hz",
+    "lsf_width_05_hz",
+    "lsf_width_06_hz",
+    "lsf_width_07_hz",
+    "lsf_width_08_hz",
+    "lsf_width_09_hz",
+    "lsf_width_10_hz",
+    "lsf_width_11_hz",
+    "lsf_width_12_hz",
+    "lsf_width_13_hz",
+    "lsf_width_14_hz",
+    "lsf_width_15_hz",
+    "lsf_origin_safety_net",
+    "lsf_origin_consecutive_generic",
+    "lsf_origin_autoregressive_predecessor",
+    "residual_scale",
+    "residual_squared_norm",
+    "residual_leader",
+    "residual_sign_0",
+    "residual_sign_1",
+    "residual_sign_2",
+    "residual_sign_3",
+    "residual_sign_4",
+    "residual_sign_5",
+    "residual_sign_6",
+    "residual_sign_7",
+    "residual_scale_available",
+    "residual_squared_norm_available",
+    "residual_leader_available",
+    "residual_sign_0_available",
+    "residual_sign_1_available",
+    "residual_sign_2_available",
+    "residual_sign_3_available",
+    "residual_sign_4_available",
+    "residual_sign_5_available",
+    "residual_sign_6_available",
+    "residual_sign_7_available"
+  ],
+  "availability_names": {
+    "generic_extended_sf2_lag_samples": [
+      "generic_extended_sf2_lag_samples_available"
+    ],
+    "generic_extended_sf3_lag_samples": [
+      "generic_extended_sf3_lag_samples_available"
+    ],
+    "generic_restrained_sf2_lag_samples": [
+      "generic_restrained_sf2_lag_samples_available"
+    ],
+    "generic_restrained_sf3_lag_samples": [
+      "generic_restrained_sf3_lag_samples_available"
+    ],
+    "generic_exact_sf3_minus_sf2_samples": [
+      "generic_exact_sf3_minus_sf2_samples_available"
+    ],
+    "residual_scale": [
+      "residual_scale_available"
+    ],
+    "residual_squared_norm": [
+      "residual_squared_norm_available"
+    ],
+    "residual_leader": [
+      "residual_leader_available"
+    ],
+    "residual_sign_0": [
+      "residual_sign_0_available"
+    ],
+    "residual_sign_1": [
+      "residual_sign_1_available"
+    ],
+    "residual_sign_2": [
+      "residual_sign_2_available"
+    ],
+    "residual_sign_3": [
+      "residual_sign_3_available"
+    ],
+    "residual_sign_4": [
+      "residual_sign_4_available"
+    ],
+    "residual_sign_5": [
+      "residual_sign_5_available"
+    ],
+    "residual_sign_6": [
+      "residual_sign_6_available"
+    ],
+    "residual_sign_7": [
+      "residual_sign_7_available"
+    ],
+    "gain_sf0_pitch_min": [
+      "gain_sf0_visible_bits"
+    ],
+    "gain_sf0_pitch_max": [
+      "gain_sf0_visible_bits"
+    ],
+    "gain_sf0_pitch_mean": [
+      "gain_sf0_visible_bits"
+    ],
+    "gain_sf0_correction_min": [
+      "gain_sf0_visible_bits"
+    ],
+    "gain_sf0_correction_max": [
+      "gain_sf0_visible_bits"
+    ],
+    "gain_sf0_correction_mean": [
+      "gain_sf0_visible_bits"
+    ],
+    "gain_sf1_pitch_min": [
+      "gain_sf1_visible_bits"
+    ],
+    "gain_sf1_pitch_max": [
+      "gain_sf1_visible_bits"
+    ],
+    "gain_sf1_pitch_mean": [
+      "gain_sf1_visible_bits"
+    ],
+    "gain_sf1_correction_min": [
+      "gain_sf1_visible_bits"
+    ],
+    "gain_sf1_correction_max": [
+      "gain_sf1_visible_bits"
+    ],
+    "gain_sf1_correction_mean": [
+      "gain_sf1_visible_bits"
+    ],
+    "gain_sf2_pitch_min": [
+      "gain_sf2_visible_bits"
+    ],
+    "gain_sf2_pitch_max": [
+      "gain_sf2_visible_bits"
+    ],
+    "gain_sf2_pitch_mean": [
+      "gain_sf2_visible_bits"
+    ],
+    "gain_sf2_correction_min": [
+      "gain_sf2_visible_bits"
+    ],
+    "gain_sf2_correction_max": [
+      "gain_sf2_visible_bits"
+    ],
+    "gain_sf2_correction_mean": [
+      "gain_sf2_visible_bits"
+    ],
+    "gain_sf3_pitch_min": [
+      "gain_sf3_visible_bits"
+    ],
+    "gain_sf3_pitch_max": [
+      "gain_sf3_visible_bits"
+    ],
+    "gain_sf3_pitch_mean": [
+      "gain_sf3_visible_bits"
+    ],
+    "gain_sf3_correction_min": [
+      "gain_sf3_visible_bits"
+    ],
+    "gain_sf3_correction_max": [
+      "gain_sf3_visible_bits"
+    ],
+    "gain_sf3_correction_mean": [
+      "gain_sf3_visible_bits"
+    ],
+    "lsf_center_00_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_center_01_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_center_02_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_center_03_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_center_04_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_center_05_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_center_06_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_center_07_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_center_08_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_center_09_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_center_10_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_center_11_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_center_12_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_center_13_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_center_14_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_center_15_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_width_00_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_width_01_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_width_02_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_width_03_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_width_04_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_width_05_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_width_06_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_width_07_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_width_08_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_width_09_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_width_10_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_width_11_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_width_12_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_width_13_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_width_14_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ],
+    "lsf_width_15_hz": [
+      "lsf_origin_safety_net",
+      "lsf_origin_consecutive_generic",
+      "lsf_origin_autoregressive_predecessor"
+    ]
+  },
+  "populated_value_counts": {
+    "generic_extended_sf2_lag_samples": 529,
+    "generic_extended_sf3_lag_samples": 529,
+    "generic_restrained_sf2_lag_samples": 938,
+    "generic_restrained_sf3_lag_samples": 938,
+    "generic_exact_sf3_minus_sf2_samples": 860,
+    "residual_scale": 1398,
+    "residual_squared_norm": 1144,
+    "residual_leader": 766,
+    "residual_sign_0": 0,
+    "residual_sign_1": 0,
+    "residual_sign_2": 0,
+    "residual_sign_3": 10,
+    "residual_sign_4": 56,
+    "residual_sign_5": 180,
+    "residual_sign_6": 265,
+    "residual_sign_7": 0,
+    "gain_sf0_pitch_min": 1473,
+    "gain_sf0_pitch_max": 1473,
+    "gain_sf0_pitch_mean": 1473,
+    "gain_sf0_correction_min": 1473,
+    "gain_sf0_correction_max": 1473,
+    "gain_sf0_correction_mean": 1473,
+    "gain_sf1_pitch_min": 1473,
+    "gain_sf1_pitch_max": 1473,
+    "gain_sf1_pitch_mean": 1473,
+    "gain_sf1_correction_min": 1473,
+    "gain_sf1_correction_max": 1473,
+    "gain_sf1_correction_mean": 1473,
+    "gain_sf2_pitch_min": 535,
+    "gain_sf2_pitch_max": 535,
+    "gain_sf2_pitch_mean": 535,
+    "gain_sf2_correction_min": 535,
+    "gain_sf2_correction_max": 535,
+    "gain_sf2_correction_mean": 535,
+    "gain_sf3_pitch_min": 1473,
+    "gain_sf3_pitch_max": 1473,
+    "gain_sf3_pitch_mean": 1473,
+    "gain_sf3_correction_min": 1473,
+    "gain_sf3_correction_max": 1473,
+    "gain_sf3_correction_mean": 1473,
+    "lsf_center_00_hz": 992,
+    "lsf_center_01_hz": 992,
+    "lsf_center_02_hz": 992,
+    "lsf_center_03_hz": 992,
+    "lsf_center_04_hz": 992,
+    "lsf_center_05_hz": 992,
+    "lsf_center_06_hz": 992,
+    "lsf_center_07_hz": 992,
+    "lsf_center_08_hz": 992,
+    "lsf_center_09_hz": 992,
+    "lsf_center_10_hz": 992,
+    "lsf_center_11_hz": 992,
+    "lsf_center_12_hz": 992,
+    "lsf_center_13_hz": 992,
+    "lsf_center_14_hz": 992,
+    "lsf_center_15_hz": 992,
+    "lsf_width_00_hz": 992,
+    "lsf_width_01_hz": 992,
+    "lsf_width_02_hz": 992,
+    "lsf_width_03_hz": 992,
+    "lsf_width_04_hz": 992,
+    "lsf_width_05_hz": 992,
+    "lsf_width_06_hz": 992,
+    "lsf_width_07_hz": 992,
+    "lsf_width_08_hz": 992,
+    "lsf_width_09_hz": 992,
+    "lsf_width_10_hz": 992,
+    "lsf_width_11_hz": 992,
+    "lsf_width_12_hz": 992,
+    "lsf_width_13_hz": 992,
+    "lsf_width_14_hz": 992,
+    "lsf_width_15_hz": 992
+  },
+  "gain_subframes_by_observed_bits": {
+    "1": 2008,
+    "4": 938,
+    "6": 2008
+  },
+  "endpoint_frames_by_origin": [
+    49,
+    756,
+    187
+  ],
+  "contiguous_cut_test_word": 1,
+  "gap_reproduces_separate_calls": true,
+  "nonzero_unobserved_rejected": true,
+  "empty_timeline_shape": [
+    0,
+    95
+  ],
+  "reader_pins": {
+    "evs_generic_pitch.py": "6db199fe3521bacadbd939194ce3a8772a613ef4291f3b23972d684b1a94d1a3",
+    "evs_direct_gain_bounds.py": "cfd82945f8763a626c252d9e515682ecfdcf7a8b3f321bc03af842c7330bcd0c",
+    "evs_lsf_endpoint_bounds.py": "ee3c2b5780a77200f9a9ac7e558be1486e7057c9c58fda8f3fcafb0bcd74545f",
+    "evs_lsf_endpoint_limits.npz": "5f5afe3f22810baab807432fdd113ee53ad3f717f7357a775bb3af3d9b347b7f",
+    "evs_direct_lsf_residual.py": "e4e7a6c79a8a3b12ac95231d56e0051a76a47d0cb38745d1916055bd9240a1b9"
+  },
+  "extractor_sha256": "f0f03ee05c41b92f6cf4c6ec7591729b84e51bf70fb46a74e020365fd5fc2442",
+  "stock_receipts": {
+    "examples/dec01/direct-acoustics/generic-pitch/result.json": "004ad4364c2fd0ece2647b9eecd94ca9c784ed3088523e019ab4f07658086579",
+    "examples/dec01/direct-acoustics/gain-bounds/stock.json": "225163e6c2e75c30a7d77c09402363234af96132110495f2d81edf11b14951a7",
+    "examples/dec01/direct-acoustics/lsf-trajectory/portable.json": "8a0d86f6aea66809e3306b3e997ad095853cc2718a800d8ea21dfd5526a066f9",
+    "examples/dec01/direct-acoustics/endpoint-acoustics/receiver.json": "16f58a1e13afe0fbf4d04df40971ad185e1038e14f981e44584df86db4873c13",
+    "examples/dec01/direct-acoustics/endpoint-acoustics/physical.json": "a8c17afd965d907a5f039ea2e7d5c65aa7bd0521dd8e898da6d131e41f1297e5"
+  }
+}

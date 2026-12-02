@@ -1,0 +1,292 @@
+{
+  "selection": {
+    "protocol": "9c00995202a0913a400865b12ae7631970b77707cd84141665cecf4cb9a5beec",
+    "selector": "9a5abd6bee8c664c967d68f5d0437e09645a3e6590ae9d4f164f371e4110a92d",
+    "sources": {
+      "member-centered": {
+        "iq": "bda3f500aaab2032de0e93c493e87650767be1504b29085679cf7082e4b5b952",
+        "native_projection": "diversity/transport/direct-slots.npz",
+        "projection_sha256": "db98d154eb1cf9eb9ea3030f19f452577a3a0c61e46d5b4609e203c619f627ca",
+        "selected": [
+          {
+            "start": 0,
+            "covered_missing": 340
+          },
+          {
+            "start": 1028,
+            "covered_missing": 280
+          }
+        ],
+        "origin_source_seconds_bounds": [
+          -8.548717289613705e-15,
+          3.086083333333272
+        ],
+        "missing_words": 1083
+      },
+      "nov27-centered": {
+        "iq": "c2c23a6768d836a71a25086ea0a6e4155a3657fab132e4ace0d132e3aa93560e",
+        "native_projection": "diversity/transport/direct-slots.npz",
+        "projection_sha256": "95b5f2eb2566aca98c192df06baf212e8dfc8501db64fd4618139bf3e46d84d0",
+        "selected": [
+          {
+            "start": 44,
+            "covered_missing": 1785
+          },
+          {
+            "start": 0,
+            "covered_missing": 1319
+          }
+        ],
+        "origin_source_seconds_bounds": [
+          3.6,
+          6.581333333333214
+        ],
+        "missing_words": 16249
+      }
+    }
+  },
+  "retained": {
+    "member-centered": {
+      "source": {
+        "iq": "bda3f500aaab2032de0e93c493e87650767be1504b29085679cf7082e4b5b952",
+        "native_projection": "diversity/transport/direct-slots.npz",
+        "projection_sha256": "db98d154eb1cf9eb9ea3030f19f452577a3a0c61e46d5b4609e203c619f627ca",
+        "selected": [
+          {
+            "start": 0,
+            "covered_missing": 340
+          },
+          {
+            "start": 1028,
+            "covered_missing": 280
+          }
+        ],
+        "origin_source_seconds_bounds": [
+          -8.548717289613705e-15,
+          3.086083333333272
+        ],
+        "missing_words": 1083
+      },
+      "passes": [
+        {
+          "start": 0,
+          "accepted": true
+        },
+        {
+          "start": 1028,
+          "accepted": true
+        }
+      ],
+      "baseline": {
+        "packets": 13445,
+        "units": 3356,
+        "groups": 1112,
+        "slots_with_any_direct_bits": 67236,
+        "slots_with_mode": 67233,
+        "direct_bits": 11831384,
+        "all_direct_words": 67217,
+        "longest_run": 15603,
+        "wire_witnesses": 95738,
+        "hashes": {
+          "packets.npz": "89652ae5a86f96f7f13b611006cefb6b80fdfd10a8ad28ed6a173e380cdc591e",
+          "data_units.npz": "fe0612a521fe3becade50d4978ba438ae4db98129a48db3b9d8a0825b72bad0d",
+          "groups.npz": "3f1fe9d4c40cbd88efd1663fdba960d9ac6c39b4b1a481c34acfda7020760439",
+          "direct-slots.npz": "db98d154eb1cf9eb9ea3030f19f452577a3a0c61e46d5b4609e203c619f627ca"
+        }
+      },
+      "result": {
+        "packets": 13445,
+        "units": 3356,
+        "groups": 1112,
+        "slots_with_any_direct_bits": 67236,
+        "slots_with_mode": 67233,
+        "direct_bits": 11831384,
+        "all_direct_words": 67217,
+        "longest_run": 15603,
+        "wire_witnesses": 96810,
+        "hashes": {
+          "packets.npz": "89652ae5a86f96f7f13b611006cefb6b80fdfd10a8ad28ed6a173e380cdc591e",
+          "data_units.npz": "fe0612a521fe3becade50d4978ba438ae4db98129a48db3b9d8a0825b72bad0d",
+          "groups.npz": "3f1fe9d4c40cbd88efd1663fdba960d9ac6c39b4b1a481c34acfda7020760439",
+          "direct-slots.npz": "db98d154eb1cf9eb9ea3030f19f452577a3a0c61e46d5b4609e203c619f627ca"
+        },
+        "retention": {
+          "byte_comparisons": {
+            "packets": {
+              "old": 13445,
+              "combined": 13445,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "units": {
+              "old": 3356,
+              "combined": 3356,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "groups": {
+              "old": 1112,
+              "combined": 1112,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            }
+          },
+          "baseline": {
+            "packets": 13445,
+            "units": 3356,
+            "groups": 1112,
+            "slots_with_any_direct_bits": 67236,
+            "slots_with_mode": 67233,
+            "direct_bits": 11831384
+          },
+          "combined": {
+            "packets": 13445,
+            "units": 3356,
+            "groups": 1112,
+            "slots_with_any_direct_bits": 67236,
+            "slots_with_mode": 67233,
+            "direct_bits": 11831384
+          },
+          "gains": {
+            "packets": 0,
+            "units": 0,
+            "groups": 0,
+            "slots_with_any_direct_bits": 0,
+            "slots_with_mode": 0,
+            "direct_bits": 0
+          },
+          "added_group_counters": [],
+          "new_packet_witnessing_dumps": {},
+          "new_packets_bracketed_in_native_order_by_old_packet_ticks": 0,
+          "native_dumps_with_monotone_counter_phase_order": 57,
+          "baseline_wire_witnesses_checked": 95738,
+          "combined_wire_witnesses_checked": 96810
+        }
+      }
+    },
+    "nov27-centered": {
+      "source": {
+        "iq": "c2c23a6768d836a71a25086ea0a6e4155a3657fab132e4ace0d132e3aa93560e",
+        "native_projection": "diversity/transport/direct-slots.npz",
+        "projection_sha256": "95b5f2eb2566aca98c192df06baf212e8dfc8501db64fd4618139bf3e46d84d0",
+        "selected": [
+          {
+            "start": 44,
+            "covered_missing": 1785
+          },
+          {
+            "start": 0,
+            "covered_missing": 1319
+          }
+        ],
+        "origin_source_seconds_bounds": [
+          3.6,
+          6.581333333333214
+        ],
+        "missing_words": 16249
+      },
+      "passes": [
+        {
+          "start": 44,
+          "accepted": true
+        },
+        {
+          "start": 0,
+          "accepted": true
+        }
+      ],
+      "baseline": {
+        "packets": 14560,
+        "units": 3526,
+        "groups": 1070,
+        "slots_with_any_direct_bits": 73105,
+        "slots_with_mode": 73036,
+        "direct_bits": 12808768,
+        "all_direct_words": 72631,
+        "longest_run": 4869,
+        "wire_witnesses": 90609,
+        "hashes": {
+          "packets.npz": "c97cfb740182caa38d0a29e1a8a85b8d9bf0d699e10df02e89a8f1158c60b61d",
+          "data_units.npz": "27bf10d40b807e90e89e9456551b5329401295c21ef5ea2aafdbc9a2d3e08c8b",
+          "groups.npz": "33e3cc0cb12f27228942bc28d5d1d7a694ec4f2c93de7d560c7185574861edc9",
+          "direct-slots.npz": "95b5f2eb2566aca98c192df06baf212e8dfc8501db64fd4618139bf3e46d84d0"
+        }
+      },
+      "result": {
+        "packets": 14560,
+        "units": 3526,
+        "groups": 1070,
+        "slots_with_any_direct_bits": 73105,
+        "slots_with_mode": 73036,
+        "direct_bits": 12808768,
+        "all_direct_words": 72631,
+        "longest_run": 4869,
+        "wire_witnesses": 90868,
+        "hashes": {
+          "packets.npz": "c97cfb740182caa38d0a29e1a8a85b8d9bf0d699e10df02e89a8f1158c60b61d",
+          "data_units.npz": "27bf10d40b807e90e89e9456551b5329401295c21ef5ea2aafdbc9a2d3e08c8b",
+          "groups.npz": "33e3cc0cb12f27228942bc28d5d1d7a694ec4f2c93de7d560c7185574861edc9",
+          "direct-slots.npz": "95b5f2eb2566aca98c192df06baf212e8dfc8501db64fd4618139bf3e46d84d0"
+        },
+        "retention": {
+          "byte_comparisons": {
+            "packets": {
+              "old": 14560,
+              "combined": 14560,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "units": {
+              "old": 3526,
+              "combined": 3526,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "groups": {
+              "old": 1070,
+              "combined": 1070,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            }
+          },
+          "baseline": {
+            "packets": 14560,
+            "units": 3526,
+            "groups": 1070,
+            "slots_with_any_direct_bits": 73105,
+            "slots_with_mode": 73036,
+            "direct_bits": 12808768
+          },
+          "combined": {
+            "packets": 14560,
+            "units": 3526,
+            "groups": 1070,
+            "slots_with_any_direct_bits": 73105,
+            "slots_with_mode": 73036,
+            "direct_bits": 12808768
+          },
+          "gains": {
+            "packets": 0,
+            "units": 0,
+            "groups": 0,
+            "slots_with_any_direct_bits": 0,
+            "slots_with_mode": 0,
+            "direct_bits": 0
+          },
+          "added_group_counters": [],
+          "new_packet_witnessing_dumps": {},
+          "new_packets_bracketed_in_native_order_by_old_packet_ticks": 0,
+          "native_dumps_with_monotone_counter_phase_order": 71,
+          "baseline_wire_witnesses_checked": 90609,
+          "combined_wire_witnesses_checked": 90868
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1970 @@
+{
+  "protocol_sha256": "931bd36c5e40a544cef2c8915740df763a18312f9dbf63017fd3f967779b1195",
+  "result_sha256": "d86179aea89756b89fe4a6f23c24f8b813763f31448e945b753dbfb617a090a0",
+  "forecast_sha256": "804c2c9be2f85da46954c991279a4eda4f05a5fcdc73365d9870bb8848da54ad",
+  "code_sha256": "dd62562107addf3bf766665fd0547dbcc3a76ddc060f368ec3032f6d6ff5e2d4",
+  "totals": {
+    "duet": {
+      "all": {
+        "distinct_roles": {
+          "voice": {
+            "joint_words": 226,
+            "hits": 4,
+            "fraction": 0.017699115044247787
+          },
+          "bass": {
+            "joint_words": 226,
+            "hits": 62,
+            "fraction": 0.2743362831858407
+          }
+        },
+        "voice": {
+          "results": {
+            "match": {
+              "joint_words": 446,
+              "hits": 47,
+              "fraction": 0.10538116591928251
+            },
+            "early": {
+              "joint_words": 441,
+              "hits": 20,
+              "fraction": 0.045351473922902494
+            },
+            "late": {
+              "joint_words": 455,
+              "hits": 1,
+              "fraction": 0.002197802197802198
+            },
+            "octave_minus": {
+              "joint_words": 446,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "octave_plus": {
+              "joint_words": 446,
+              "hits": 14,
+              "fraction": 0.03139013452914798
+            },
+            "folded": {
+              "joint_words": 446,
+              "hits": 150,
+              "fraction": 0.336322869955157
+            },
+            "same_denominator_wrong_time": {
+              "match": {
+                "joint_words": 108,
+                "hits": 12,
+                "fraction": 0.1111111111111111
+              },
+              "early": {
+                "joint_words": 108,
+                "hits": 15,
+                "fraction": 0.1388888888888889
+              },
+              "late": {
+                "joint_words": 108,
+                "hits": 0,
+                "fraction": 0.0
+              }
+            }
+          },
+          "passed_time_pitch": false,
+          "source_attributable": false,
+          "bootstrap": {
+            "exact_fraction_95": [
+              0.005050505050505051,
+              0.2272176426288899
+            ],
+            "exact_minus_stronger_displacement_95": [
+              -0.031100010313554766,
+              0.19210186210618307
+            ]
+          }
+        },
+        "bass": {
+          "results": {
+            "match": {
+              "joint_words": 1287,
+              "hits": 579,
+              "fraction": 0.44988344988344986
+            },
+            "early": {
+              "joint_words": 1248,
+              "hits": 121,
+              "fraction": 0.09695512820512821
+            },
+            "late": {
+              "joint_words": 1239,
+              "hits": 213,
+              "fraction": 0.17191283292978207
+            },
+            "octave_minus": {
+              "joint_words": 1287,
+              "hits": 78,
+              "fraction": 0.06060606060606061
+            },
+            "octave_plus": {
+              "joint_words": 1287,
+              "hits": 31,
+              "fraction": 0.024087024087024088
+            },
+            "folded": {
+              "joint_words": 1287,
+              "hits": 694,
+              "fraction": 0.5392385392385393
+            },
+            "same_denominator_wrong_time": {
+              "match": {
+                "joint_words": 660,
+                "hits": 319,
+                "fraction": 0.48333333333333334
+              },
+              "early": {
+                "joint_words": 660,
+                "hits": 68,
+                "fraction": 0.10303030303030303
+              },
+              "late": {
+                "joint_words": 660,
+                "hits": 116,
+                "fraction": 0.17575757575757575
+              }
+            }
+          },
+          "passed_time_pitch": true,
+          "source_attributable": true,
+          "bootstrap": {
+            "exact_fraction_95": [
+              0.34571002903275094,
+              0.5534093701058053
+            ],
+            "exact_minus_stronger_displacement_95": [
+              0.1455500413794811,
+              0.4098082658562843
+            ]
+          }
+        }
+      },
+      "tcx": {
+        "distinct_roles": {
+          "voice": {
+            "joint_words": 45,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "bass": {
+            "joint_words": 45,
+            "hits": 30,
+            "fraction": 0.6666666666666666
+          }
+        },
+        "voice": {
+          "results": {
+            "match": {
+              "joint_words": 72,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "early": {
+              "joint_words": 77,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "late": {
+              "joint_words": 116,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "octave_minus": {
+              "joint_words": 72,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "octave_plus": {
+              "joint_words": 72,
+              "hits": 7,
+              "fraction": 0.09722222222222222
+            },
+            "folded": {
+              "joint_words": 72,
+              "hits": 47,
+              "fraction": 0.6527777777777778
+            },
+            "same_denominator_wrong_time": {
+              "match": {
+                "joint_words": 5,
+                "hits": 0,
+                "fraction": 0.0
+              },
+              "early": {
+                "joint_words": 5,
+                "hits": 0,
+                "fraction": 0.0
+              },
+              "late": {
+                "joint_words": 5,
+                "hits": 0,
+                "fraction": 0.0
+              }
+            }
+          },
+          "passed_time_pitch": false,
+          "source_attributable": false,
+          "bootstrap": {
+            "exact_fraction_95": [
+              0.0,
+              0.0
+            ],
+            "exact_minus_stronger_displacement_95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "bass": {
+          "results": {
+            "match": {
+              "joint_words": 628,
+              "hits": 401,
+              "fraction": 0.6385350318471338
+            },
+            "early": {
+              "joint_words": 578,
+              "hits": 55,
+              "fraction": 0.09515570934256055
+            },
+            "late": {
+              "joint_words": 530,
+              "hits": 131,
+              "fraction": 0.24716981132075472
+            },
+            "octave_minus": {
+              "joint_words": 628,
+              "hits": 63,
+              "fraction": 0.10031847133757962
+            },
+            "octave_plus": {
+              "joint_words": 628,
+              "hits": 13,
+              "fraction": 0.020700636942675158
+            },
+            "folded": {
+              "joint_words": 628,
+              "hits": 477,
+              "fraction": 0.7595541401273885
+            },
+            "same_denominator_wrong_time": {
+              "match": {
+                "joint_words": 335,
+                "hits": 220,
+                "fraction": 0.6567164179104478
+              },
+              "early": {
+                "joint_words": 335,
+                "hits": 25,
+                "fraction": 0.07462686567164178
+              },
+              "late": {
+                "joint_words": 335,
+                "hits": 83,
+                "fraction": 0.24776119402985075
+              }
+            }
+          },
+          "passed_time_pitch": true,
+          "source_attributable": true,
+          "bootstrap": {
+            "exact_fraction_95": [
+              0.47706803953347954,
+              0.7965715079120707
+            ],
+            "exact_minus_stronger_displacement_95": [
+              0.1640427931772835,
+              0.6247827356779329
+            ]
+          }
+        }
+      }
+    },
+    "instrumental": {
+      "all": {
+        "distinct_roles": {
+          "voice": {
+            "joint_words": 4,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "bass": {
+            "joint_words": 4,
+            "hits": 0,
+            "fraction": 0.0
+          }
+        },
+        "voice": {
+          "results": {
+            "match": {
+              "joint_words": 13,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "early": {
+              "joint_words": 9,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "late": {
+              "joint_words": 17,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "octave_minus": {
+              "joint_words": 13,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "octave_plus": {
+              "joint_words": 13,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "folded": {
+              "joint_words": 13,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "same_denominator_wrong_time": {
+              "match": {
+                "joint_words": 0,
+                "hits": 0,
+                "fraction": null
+              },
+              "early": {
+                "joint_words": 0,
+                "hits": 0,
+                "fraction": null
+              },
+              "late": {
+                "joint_words": 0,
+                "hits": 0,
+                "fraction": null
+              }
+            }
+          },
+          "passed_time_pitch": false,
+          "source_attributable": false
+        },
+        "bass": {
+          "results": {
+            "match": {
+              "joint_words": 363,
+              "hits": 305,
+              "fraction": 0.8402203856749312
+            },
+            "early": {
+              "joint_words": 351,
+              "hits": 89,
+              "fraction": 0.2535612535612536
+            },
+            "late": {
+              "joint_words": 368,
+              "hits": 66,
+              "fraction": 0.1793478260869565
+            },
+            "octave_minus": {
+              "joint_words": 363,
+              "hits": 9,
+              "fraction": 0.024793388429752067
+            },
+            "octave_plus": {
+              "joint_words": 363,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "folded": {
+              "joint_words": 363,
+              "hits": 314,
+              "fraction": 0.8650137741046832
+            },
+            "same_denominator_wrong_time": {
+              "match": {
+                "joint_words": 87,
+                "hits": 71,
+                "fraction": 0.8160919540229885
+              },
+              "early": {
+                "joint_words": 87,
+                "hits": 2,
+                "fraction": 0.022988505747126436
+              },
+              "late": {
+                "joint_words": 87,
+                "hits": 13,
+                "fraction": 0.14942528735632185
+              }
+            }
+          },
+          "passed_time_pitch": true,
+          "source_attributable": false
+        }
+      },
+      "tcx": {
+        "distinct_roles": {
+          "voice": {
+            "joint_words": 1,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "bass": {
+            "joint_words": 1,
+            "hits": 0,
+            "fraction": 0.0
+          }
+        },
+        "voice": {
+          "results": {
+            "match": {
+              "joint_words": 1,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "early": {
+              "joint_words": 5,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "late": {
+              "joint_words": 3,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "octave_minus": {
+              "joint_words": 1,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "octave_plus": {
+              "joint_words": 1,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "folded": {
+              "joint_words": 1,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "same_denominator_wrong_time": {
+              "match": {
+                "joint_words": 0,
+                "hits": 0,
+                "fraction": null
+              },
+              "early": {
+                "joint_words": 0,
+                "hits": 0,
+                "fraction": null
+              },
+              "late": {
+                "joint_words": 0,
+                "hits": 0,
+                "fraction": null
+              }
+            }
+          },
+          "passed_time_pitch": false,
+          "source_attributable": false
+        },
+        "bass": {
+          "results": {
+            "match": {
+              "joint_words": 206,
+              "hits": 186,
+              "fraction": 0.9029126213592233
+            },
+            "early": {
+              "joint_words": 139,
+              "hits": 25,
+              "fraction": 0.17985611510791366
+            },
+            "late": {
+              "joint_words": 147,
+              "hits": 18,
+              "fraction": 0.12244897959183673
+            },
+            "octave_minus": {
+              "joint_words": 206,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "octave_plus": {
+              "joint_words": 206,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "folded": {
+              "joint_words": 206,
+              "hits": 186,
+              "fraction": 0.9029126213592233
+            },
+            "same_denominator_wrong_time": {
+              "match": {
+                "joint_words": 58,
+                "hits": 48,
+                "fraction": 0.8275862068965517
+              },
+              "early": {
+                "joint_words": 58,
+                "hits": 0,
+                "fraction": 0.0
+              },
+              "late": {
+                "joint_words": 58,
+                "hits": 10,
+                "fraction": 0.1724137931034483
+              }
+            }
+          },
+          "passed_time_pitch": true,
+          "source_attributable": false
+        }
+      }
+    }
+  },
+  "sections": {
+    "duet-20": {
+      "all": {
+        "voice": {
+          "match": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "early": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "late": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "octave_minus": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "octave_plus": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "folded": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "same_denominator_wrong_time": {
+            "match": {
+              "joint_words": 0,
+              "hits": 0,
+              "fraction": null
+            },
+            "early": {
+              "joint_words": 0,
+              "hits": 0,
+              "fraction": null
+            },
+            "late": {
+              "joint_words": 0,
+              "hits": 0,
+              "fraction": null
+            }
+          }
+        },
+        "bass": {
+          "match": {
+            "joint_words": 325,
+            "hits": 161,
+            "fraction": 0.49538461538461537
+          },
+          "early": {
+            "joint_words": 306,
+            "hits": 9,
+            "fraction": 0.029411764705882353
+          },
+          "late": {
+            "joint_words": 307,
+            "hits": 41,
+            "fraction": 0.13355048859934854
+          },
+          "octave_minus": {
+            "joint_words": 325,
+            "hits": 11,
+            "fraction": 0.033846153846153845
+          },
+          "octave_plus": {
+            "joint_words": 325,
+            "hits": 5,
+            "fraction": 0.015384615384615385
+          },
+          "folded": {
+            "joint_words": 325,
+            "hits": 177,
+            "fraction": 0.5446153846153846
+          },
+          "same_denominator_wrong_time": {
+            "match": {
+              "joint_words": 212,
+              "hits": 101,
+              "fraction": 0.47641509433962265
+            },
+            "early": {
+              "joint_words": 212,
+              "hits": 9,
+              "fraction": 0.04245283018867924
+            },
+            "late": {
+              "joint_words": 212,
+              "hits": 29,
+              "fraction": 0.13679245283018868
+            }
+          }
+        }
+      },
+      "tcx": {
+        "voice": {
+          "match": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "early": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "late": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "octave_minus": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "octave_plus": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "folded": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "same_denominator_wrong_time": {
+            "match": {
+              "joint_words": 0,
+              "hits": 0,
+              "fraction": null
+            },
+            "early": {
+              "joint_words": 0,
+              "hits": 0,
+              "fraction": null
+            },
+            "late": {
+              "joint_words": 0,
+              "hits": 0,
+              "fraction": null
+            }
+          }
+        },
+        "bass": {
+          "match": {
+            "joint_words": 239,
+            "hits": 152,
+            "fraction": 0.6359832635983264
+          },
+          "early": {
+            "joint_words": 223,
+            "hits": 9,
+            "fraction": 0.04035874439461883
+          },
+          "late": {
+            "joint_words": 211,
+            "hits": 36,
+            "fraction": 0.17061611374407584
+          },
+          "octave_minus": {
+            "joint_words": 239,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "octave_plus": {
+            "joint_words": 239,
+            "hits": 5,
+            "fraction": 0.02092050209205021
+          },
+          "folded": {
+            "joint_words": 239,
+            "hits": 157,
+            "fraction": 0.6569037656903766
+          },
+          "same_denominator_wrong_time": {
+            "match": {
+              "joint_words": 153,
+              "hits": 97,
+              "fraction": 0.6339869281045751
+            },
+            "early": {
+              "joint_words": 153,
+              "hits": 9,
+              "fraction": 0.058823529411764705
+            },
+            "late": {
+              "joint_words": 153,
+              "hits": 28,
+              "fraction": 0.1830065359477124
+            }
+          }
+        }
+      }
+    },
+    "duet-30": {
+      "all": {
+        "voice": {
+          "match": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "early": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "late": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "octave_minus": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "octave_plus": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "folded": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "same_denominator_wrong_time": {
+            "match": {
+              "joint_words": 0,
+              "hits": 0,
+              "fraction": null
+            },
+            "early": {
+              "joint_words": 0,
+              "hits": 0,
+              "fraction": null
+            },
+            "late": {
+              "joint_words": 0,
+              "hits": 0,
+              "fraction": null
+            }
+          }
+        },
+        "bass": {
+          "match": {
+            "joint_words": 348,
+            "hits": 255,
+            "fraction": 0.7327586206896551
+          },
+          "early": {
+            "joint_words": 339,
+            "hits": 41,
+            "fraction": 0.12094395280235988
+          },
+          "late": {
+            "joint_words": 340,
+            "hits": 53,
+            "fraction": 0.15588235294117647
+          },
+          "octave_minus": {
+            "joint_words": 348,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "octave_plus": {
+            "joint_words": 348,
+            "hits": 3,
+            "fraction": 0.008620689655172414
+          },
+          "folded": {
+            "joint_words": 348,
+            "hits": 258,
+            "fraction": 0.7413793103448276
+          },
+          "same_denominator_wrong_time": {
+            "match": {
+              "joint_words": 200,
+              "hits": 149,
+              "fraction": 0.745
+            },
+            "early": {
+              "joint_words": 200,
+              "hits": 21,
+              "fraction": 0.105
+            },
+            "late": {
+              "joint_words": 200,
+              "hits": 37,
+              "fraction": 0.185
+            }
+          }
+        }
+      },
+      "tcx": {
+        "voice": {
+          "match": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "early": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "late": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "octave_minus": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "octave_plus": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "folded": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "same_denominator_wrong_time": {
+            "match": {
+              "joint_words": 0,
+              "hits": 0,
+              "fraction": null
+            },
+            "early": {
+              "joint_words": 0,
+              "hits": 0,
+              "fraction": null
+            },
+            "late": {
+              "joint_words": 0,
+              "hits": 0,
+              "fraction": null
+            }
+          }
+        },
+        "bass": {
+          "match": {
+            "joint_words": 187,
+            "hits": 149,
+            "fraction": 0.7967914438502673
+          },
+          "early": {
+            "joint_words": 174,
+            "hits": 25,
+            "fraction": 0.14367816091954022
+          },
+          "late": {
+            "joint_words": 164,
+            "hits": 36,
+            "fraction": 0.21951219512195122
+          },
+          "octave_minus": {
+            "joint_words": 187,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "octave_plus": {
+            "joint_words": 187,
+            "hits": 1,
+            "fraction": 0.0053475935828877
+          },
+          "folded": {
+            "joint_words": 187,
+            "hits": 150,
+            "fraction": 0.8021390374331551
+          },
+          "same_denominator_wrong_time": {
+            "match": {
+              "joint_words": 102,
+              "hits": 86,
+              "fraction": 0.8431372549019608
+            },
+            "early": {
+              "joint_words": 102,
+              "hits": 9,
+              "fraction": 0.08823529411764706
+            },
+            "late": {
+              "joint_words": 102,
+              "hits": 27,
+              "fraction": 0.2647058823529412
+            }
+          }
+        }
+      }
+    },
+    "duet-40": {
+      "all": {
+        "voice": {
+          "match": {
+            "joint_words": 151,
+            "hits": 45,
+            "fraction": 0.2980132450331126
+          },
+          "early": {
+            "joint_words": 163,
+            "hits": 20,
+            "fraction": 0.12269938650306748
+          },
+          "late": {
+            "joint_words": 175,
+            "hits": 1,
+            "fraction": 0.005714285714285714
+          },
+          "octave_minus": {
+            "joint_words": 151,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "octave_plus": {
+            "joint_words": 151,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "folded": {
+            "joint_words": 151,
+            "hits": 70,
+            "fraction": 0.46357615894039733
+          },
+          "same_denominator_wrong_time": {
+            "match": {
+              "joint_words": 39,
+              "hits": 12,
+              "fraction": 0.3076923076923077
+            },
+            "early": {
+              "joint_words": 39,
+              "hits": 15,
+              "fraction": 0.38461538461538464
+            },
+            "late": {
+              "joint_words": 39,
+              "hits": 0,
+              "fraction": 0.0
+            }
+          }
+        },
+        "bass": {
+          "match": {
+            "joint_words": 260,
+            "hits": 100,
+            "fraction": 0.38461538461538464
+          },
+          "early": {
+            "joint_words": 251,
+            "hits": 60,
+            "fraction": 0.23904382470119523
+          },
+          "late": {
+            "joint_words": 236,
+            "hits": 113,
+            "fraction": 0.4788135593220339
+          },
+          "octave_minus": {
+            "joint_words": 260,
+            "hits": 67,
+            "fraction": 0.25769230769230766
+          },
+          "octave_plus": {
+            "joint_words": 260,
+            "hits": 14,
+            "fraction": 0.05384615384615385
+          },
+          "folded": {
+            "joint_words": 260,
+            "hits": 187,
+            "fraction": 0.7192307692307692
+          },
+          "same_denominator_wrong_time": {
+            "match": {
+              "joint_words": 105,
+              "hits": 32,
+              "fraction": 0.3047619047619048
+            },
+            "early": {
+              "joint_words": 105,
+              "hits": 34,
+              "fraction": 0.3238095238095238
+            },
+            "late": {
+              "joint_words": 105,
+              "hits": 47,
+              "fraction": 0.44761904761904764
+            }
+          }
+        }
+      },
+      "tcx": {
+        "voice": {
+          "match": {
+            "joint_words": 22,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "early": {
+            "joint_words": 53,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "late": {
+            "joint_words": 79,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "octave_minus": {
+            "joint_words": 22,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "octave_plus": {
+            "joint_words": 22,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "folded": {
+            "joint_words": 22,
+            "hits": 14,
+            "fraction": 0.6363636363636364
+          },
+          "same_denominator_wrong_time": {
+            "match": {
+              "joint_words": 0,
+              "hits": 0,
+              "fraction": null
+            },
+            "early": {
+              "joint_words": 0,
+              "hits": 0,
+              "fraction": null
+            },
+            "late": {
+              "joint_words": 0,
+              "hits": 0,
+              "fraction": null
+            }
+          }
+        },
+        "bass": {
+          "match": {
+            "joint_words": 145,
+            "hits": 66,
+            "fraction": 0.45517241379310347
+          },
+          "early": {
+            "joint_words": 120,
+            "hits": 17,
+            "fraction": 0.14166666666666666
+          },
+          "late": {
+            "joint_words": 90,
+            "hits": 57,
+            "fraction": 0.6333333333333333
+          },
+          "octave_minus": {
+            "joint_words": 145,
+            "hits": 63,
+            "fraction": 0.43448275862068964
+          },
+          "octave_plus": {
+            "joint_words": 145,
+            "hits": 7,
+            "fraction": 0.04827586206896552
+          },
+          "folded": {
+            "joint_words": 145,
+            "hits": 136,
+            "fraction": 0.9379310344827586
+          },
+          "same_denominator_wrong_time": {
+            "match": {
+              "joint_words": 45,
+              "hits": 15,
+              "fraction": 0.3333333333333333
+            },
+            "early": {
+              "joint_words": 45,
+              "hits": 4,
+              "fraction": 0.08888888888888889
+            },
+            "late": {
+              "joint_words": 45,
+              "hits": 27,
+              "fraction": 0.6
+            }
+          }
+        }
+      }
+    },
+    "duet-50": {
+      "all": {
+        "voice": {
+          "match": {
+            "joint_words": 158,
+            "hits": 2,
+            "fraction": 0.012658227848101266
+          },
+          "early": {
+            "joint_words": 152,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "late": {
+            "joint_words": 148,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "octave_minus": {
+            "joint_words": 158,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "octave_plus": {
+            "joint_words": 158,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "folded": {
+            "joint_words": 158,
+            "hits": 36,
+            "fraction": 0.22784810126582278
+          },
+          "same_denominator_wrong_time": {
+            "match": {
+              "joint_words": 19,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "early": {
+              "joint_words": 19,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "late": {
+              "joint_words": 19,
+              "hits": 0,
+              "fraction": 0.0
+            }
+          }
+        },
+        "bass": {
+          "match": {
+            "joint_words": 208,
+            "hits": 48,
+            "fraction": 0.23076923076923078
+          },
+          "early": {
+            "joint_words": 213,
+            "hits": 10,
+            "fraction": 0.046948356807511735
+          },
+          "late": {
+            "joint_words": 209,
+            "hits": 5,
+            "fraction": 0.023923444976076555
+          },
+          "octave_minus": {
+            "joint_words": 208,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "octave_plus": {
+            "joint_words": 208,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "folded": {
+            "joint_words": 208,
+            "hits": 48,
+            "fraction": 0.23076923076923078
+          },
+          "same_denominator_wrong_time": {
+            "match": {
+              "joint_words": 95,
+              "hits": 28,
+              "fraction": 0.29473684210526313
+            },
+            "early": {
+              "joint_words": 95,
+              "hits": 3,
+              "fraction": 0.031578947368421054
+            },
+            "late": {
+              "joint_words": 95,
+              "hits": 2,
+              "fraction": 0.021052631578947368
+            }
+          }
+        }
+      },
+      "tcx": {
+        "voice": {
+          "match": {
+            "joint_words": 21,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "early": {
+            "joint_words": 19,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "late": {
+            "joint_words": 17,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "octave_minus": {
+            "joint_words": 21,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "octave_plus": {
+            "joint_words": 21,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "folded": {
+            "joint_words": 21,
+            "hits": 9,
+            "fraction": 0.42857142857142855
+          },
+          "same_denominator_wrong_time": {
+            "match": {
+              "joint_words": 3,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "early": {
+              "joint_words": 3,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "late": {
+              "joint_words": 3,
+              "hits": 0,
+              "fraction": 0.0
+            }
+          }
+        },
+        "bass": {
+          "match": {
+            "joint_words": 36,
+            "hits": 23,
+            "fraction": 0.6388888888888888
+          },
+          "early": {
+            "joint_words": 36,
+            "hits": 4,
+            "fraction": 0.1111111111111111
+          },
+          "late": {
+            "joint_words": 39,
+            "hits": 2,
+            "fraction": 0.05128205128205128
+          },
+          "octave_minus": {
+            "joint_words": 36,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "octave_plus": {
+            "joint_words": 36,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "folded": {
+            "joint_words": 36,
+            "hits": 23,
+            "fraction": 0.6388888888888888
+          },
+          "same_denominator_wrong_time": {
+            "match": {
+              "joint_words": 22,
+              "hits": 16,
+              "fraction": 0.7272727272727273
+            },
+            "early": {
+              "joint_words": 22,
+              "hits": 3,
+              "fraction": 0.13636363636363635
+            },
+            "late": {
+              "joint_words": 22,
+              "hits": 1,
+              "fraction": 0.045454545454545456
+            }
+          }
+        }
+      }
+    },
+    "duet-60": {
+      "all": {
+        "voice": {
+          "match": {
+            "joint_words": 137,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "early": {
+            "joint_words": 126,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "late": {
+            "joint_words": 132,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "octave_minus": {
+            "joint_words": 137,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "octave_plus": {
+            "joint_words": 137,
+            "hits": 14,
+            "fraction": 0.10218978102189781
+          },
+          "folded": {
+            "joint_words": 137,
+            "hits": 44,
+            "fraction": 0.32116788321167883
+          },
+          "same_denominator_wrong_time": {
+            "match": {
+              "joint_words": 50,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "early": {
+              "joint_words": 50,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "late": {
+              "joint_words": 50,
+              "hits": 0,
+              "fraction": 0.0
+            }
+          }
+        },
+        "bass": {
+          "match": {
+            "joint_words": 146,
+            "hits": 15,
+            "fraction": 0.10273972602739725
+          },
+          "early": {
+            "joint_words": 139,
+            "hits": 1,
+            "fraction": 0.007194244604316547
+          },
+          "late": {
+            "joint_words": 147,
+            "hits": 1,
+            "fraction": 0.006802721088435374
+          },
+          "octave_minus": {
+            "joint_words": 146,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "octave_plus": {
+            "joint_words": 146,
+            "hits": 9,
+            "fraction": 0.06164383561643835
+          },
+          "folded": {
+            "joint_words": 146,
+            "hits": 24,
+            "fraction": 0.1643835616438356
+          },
+          "same_denominator_wrong_time": {
+            "match": {
+              "joint_words": 48,
+              "hits": 9,
+              "fraction": 0.1875
+            },
+            "early": {
+              "joint_words": 48,
+              "hits": 1,
+              "fraction": 0.020833333333333332
+            },
+            "late": {
+              "joint_words": 48,
+              "hits": 1,
+              "fraction": 0.020833333333333332
+            }
+          }
+        }
+      },
+      "tcx": {
+        "voice": {
+          "match": {
+            "joint_words": 29,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "early": {
+            "joint_words": 5,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "late": {
+            "joint_words": 20,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "octave_minus": {
+            "joint_words": 29,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "octave_plus": {
+            "joint_words": 29,
+            "hits": 7,
+            "fraction": 0.2413793103448276
+          },
+          "folded": {
+            "joint_words": 29,
+            "hits": 24,
+            "fraction": 0.8275862068965517
+          },
+          "same_denominator_wrong_time": {
+            "match": {
+              "joint_words": 2,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "early": {
+              "joint_words": 2,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "late": {
+              "joint_words": 2,
+              "hits": 0,
+              "fraction": 0.0
+            }
+          }
+        },
+        "bass": {
+          "match": {
+            "joint_words": 21,
+            "hits": 11,
+            "fraction": 0.5238095238095238
+          },
+          "early": {
+            "joint_words": 25,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "late": {
+            "joint_words": 26,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "octave_minus": {
+            "joint_words": 21,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "octave_plus": {
+            "joint_words": 21,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "folded": {
+            "joint_words": 21,
+            "hits": 11,
+            "fraction": 0.5238095238095238
+          },
+          "same_denominator_wrong_time": {
+            "match": {
+              "joint_words": 13,
+              "hits": 6,
+              "fraction": 0.46153846153846156
+            },
+            "early": {
+              "joint_words": 13,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "late": {
+              "joint_words": 13,
+              "hits": 0,
+              "fraction": 0.0
+            }
+          }
+        }
+      }
+    },
+    "cd-primary": {
+      "all": {
+        "voice": {
+          "match": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "early": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "late": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "octave_minus": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "octave_plus": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "folded": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "same_denominator_wrong_time": {
+            "match": {
+              "joint_words": 0,
+              "hits": 0,
+              "fraction": null
+            },
+            "early": {
+              "joint_words": 0,
+              "hits": 0,
+              "fraction": null
+            },
+            "late": {
+              "joint_words": 0,
+              "hits": 0,
+              "fraction": null
+            }
+          }
+        },
+        "bass": {
+          "match": {
+            "joint_words": 298,
+            "hits": 272,
+            "fraction": 0.912751677852349
+          },
+          "early": {
+            "joint_words": 274,
+            "hits": 75,
+            "fraction": 0.2737226277372263
+          },
+          "late": {
+            "joint_words": 291,
+            "hits": 51,
+            "fraction": 0.17525773195876287
+          },
+          "octave_minus": {
+            "joint_words": 298,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "octave_plus": {
+            "joint_words": 298,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "folded": {
+            "joint_words": 298,
+            "hits": 272,
+            "fraction": 0.912751677852349
+          },
+          "same_denominator_wrong_time": {
+            "match": {
+              "joint_words": 85,
+              "hits": 71,
+              "fraction": 0.8352941176470589
+            },
+            "early": {
+              "joint_words": 85,
+              "hits": 2,
+              "fraction": 0.023529411764705882
+            },
+            "late": {
+              "joint_words": 85,
+              "hits": 13,
+              "fraction": 0.15294117647058825
+            }
+          }
+        }
+      },
+      "tcx": {
+        "voice": {
+          "match": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "early": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "late": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "octave_minus": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "octave_plus": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "folded": {
+            "joint_words": 0,
+            "hits": 0,
+            "fraction": null
+          },
+          "same_denominator_wrong_time": {
+            "match": {
+              "joint_words": 0,
+              "hits": 0,
+              "fraction": null
+            },
+            "early": {
+              "joint_words": 0,
+              "hits": 0,
+              "fraction": null
+            },
+            "late": {
+              "joint_words": 0,
+              "hits": 0,
+              "fraction": null
+            }
+          }
+        },
+        "bass": {
+          "match": {
+            "joint_words": 177,
+            "hits": 163,
+            "fraction": 0.9209039548022598
+          },
+          "early": {
+            "joint_words": 119,
+            "hits": 22,
+            "fraction": 0.18487394957983194
+          },
+          "late": {
+            "joint_words": 137,
+            "hits": 17,
+            "fraction": 0.12408759124087591
+          },
+          "octave_minus": {
+            "joint_words": 177,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "octave_plus": {
+            "joint_words": 177,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "folded": {
+            "joint_words": 177,
+            "hits": 163,
+            "fraction": 0.9209039548022598
+          },
+          "same_denominator_wrong_time": {
+            "match": {
+              "joint_words": 58,
+              "hits": 48,
+              "fraction": 0.8275862068965517
+            },
+            "early": {
+              "joint_words": 58,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "late": {
+              "joint_words": 58,
+              "hits": 10,
+              "fraction": 0.1724137931034483
+            }
+          }
+        }
+      }
+    },
+    "cd-second": {
+      "all": {
+        "voice": {
+          "match": {
+            "joint_words": 13,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "early": {
+            "joint_words": 9,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "late": {
+            "joint_words": 17,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "octave_minus": {
+            "joint_words": 13,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "octave_plus": {
+            "joint_words": 13,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "folded": {
+            "joint_words": 13,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "same_denominator_wrong_time": {
+            "match": {
+              "joint_words": 0,
+              "hits": 0,
+              "fraction": null
+            },
+            "early": {
+              "joint_words": 0,
+              "hits": 0,
+              "fraction": null
+            },
+            "late": {
+              "joint_words": 0,
+              "hits": 0,
+              "fraction": null
+            }
+          }
+        },
+        "bass": {
+          "match": {
+            "joint_words": 65,
+            "hits": 33,
+            "fraction": 0.5076923076923077
+          },
+          "early": {
+            "joint_words": 77,
+            "hits": 14,
+            "fraction": 0.18181818181818182
+          },
+          "late": {
+            "joint_words": 77,
+            "hits": 15,
+            "fraction": 0.19480519480519481
+          },
+          "octave_minus": {
+            "joint_words": 65,
+            "hits": 9,
+            "fraction": 0.13846153846153847
+          },
+          "octave_plus": {
+            "joint_words": 65,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "folded": {
+            "joint_words": 65,
+            "hits": 42,
+            "fraction": 0.6461538461538462
+          },
+          "same_denominator_wrong_time": {
+            "match": {
+              "joint_words": 2,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "early": {
+              "joint_words": 2,
+              "hits": 0,
+              "fraction": 0.0
+            },
+            "late": {
+              "joint_words": 2,
+              "hits": 0,
+              "fraction": 0.0
+            }
+          }
+        }
+      },
+      "tcx": {
+        "voice": {
+          "match": {
+            "joint_words": 1,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "early": {
+            "joint_words": 5,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "late": {
+            "joint_words": 3,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "octave_minus": {
+            "joint_words": 1,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "octave_plus": {
+            "joint_words": 1,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "folded": {
+            "joint_words": 1,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "same_denominator_wrong_time": {
+            "match": {
+              "joint_words": 0,
+              "hits": 0,
+              "fraction": null
+            },
+            "early": {
+              "joint_words": 0,
+              "hits": 0,
+              "fraction": null
+            },
+            "late": {
+              "joint_words": 0,
+              "hits": 0,
+              "fraction": null
+            }
+          }
+        },
+        "bass": {
+          "match": {
+            "joint_words": 29,
+            "hits": 23,
+            "fraction": 0.7931034482758621
+          },
+          "early": {
+            "joint_words": 20,
+            "hits": 3,
+            "fraction": 0.15
+          },
+          "late": {
+            "joint_words": 10,
+            "hits": 1,
+            "fraction": 0.1
+          },
+          "octave_minus": {
+            "joint_words": 29,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "octave_plus": {
+            "joint_words": 29,
+            "hits": 0,
+            "fraction": 0.0
+          },
+          "folded": {
+            "joint_words": 29,
+            "hits": 23,
+            "fraction": 0.7931034482758621
+          },
+          "same_denominator_wrong_time": {
+            "match": {
+              "joint_words": 0,
+              "hits": 0,
+              "fraction": null
+            },
+            "early": {
+              "joint_words": 0,
+              "hits": 0,
+              "fraction": null
+            },
+            "late": {
+              "joint_words": 0,
+              "hits": 0,
+              "fraction": null
+            }
+          }
+        }
+      }
+    }
+  },
+  "files": {
+    "duet": {
+      "file": "duet-repeat-rate.wav",
+      "sha256": "8ef879d94120881335dbe4684b36befc0238a5acc523050b911e0e3552dfe044",
+      "iq_only_full_wav_sha256": "0a7789da6a510a410f0d355ad97416e5204b86f1fedd0a01b15d6e6be4fa429e",
+      "elapsed_seconds": [
+        20,
+        66
+      ],
+      "samples": 1472000
+    },
+    "instrumental": {
+      "file": "instrumental-repeat-rate.wav",
+      "sha256": "7af79fb75c6fa707eafa63a138d231323a86c4f195654bd4a0c1b4af80adecc5",
+      "iq_only_full_wav_sha256": "bd61aece2ae4f9300d1a3aba356ce51c0443078e337feac691e4a02d4868a028",
+      "elapsed_seconds": [
+        2.4,
+        26.4
+      ],
+      "samples": 768000
+    }
+  }
+}

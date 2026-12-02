@@ -1,0 +1,57 @@
+{
+  "protocol_sha256": "23320420feda04932207ac27d5f008f1791e313dc6b9231ad22a5b0568ca52a1",
+  "boundary_protocol_sha256": "3179d4cdb98bacae5e8a9509b585098468558c17e9b9a9c5c1ff728088fc7370",
+  "scorer_sha256": "40ba08c683a2d12999020c9197aa07cf2bf82a5429f4f95861731c1de4bbee00",
+  "fit_repeats": {
+    "small": {
+      "fit_sha256": "29e3aa7af6b97531f9964b5247b228f7522fe42fdf356fe27d171a3defbc5ad7",
+      "probe_sha256": "5ec8e2897dcafae8c85103c47af1c4a7df83e79bb888265ef72af23e404f0ca9",
+      "usable_words": 47680,
+      "updates": 1200,
+      "drawn_receiver_centers": 307200,
+      "actual_unique": {
+        "small": 47369
+      }
+    },
+    "large": {
+      "fit_sha256": "9581297204dd6ef8587b58feeb2d90e683435c26b742c1c960ad7c2c2c579cfd",
+      "probe_sha256": "e285cb660c09b9f30166bf6561302687719e67e53b1aa6cf97dbce39a265afd7",
+      "usable_words": 359360,
+      "updates": 1200,
+      "drawn_receiver_centers": 307200,
+      "actual_unique": {
+        "acoustic": 205844,
+        "candidate": 205844,
+        "shifted": 205844
+      }
+    }
+  },
+  "boundary_audit_sha256": "05630922fc97520bddca904fd157dd10839017068dca9cd2b8f4b437f6a9d2fb",
+  "independent_isolated_samples": 17280000,
+  "weights": {
+    "small": "abac0af1cffe1abe5d11f379507ae1c15ca6af65fcdd4e042cca37937f7bf744",
+    "acoustic": "ae2890219529f6c7dea4b0f34511d8adc8dbbe178ffc768a9b4eb7e886432a8e",
+    "candidate": "9f6d1bc31b482a78b0370e51ac02866275b7c24c0ea70a81b9c7d175d7ab5568",
+    "shifted": "74b9bfdb4e983134e82594f6770c01c546accf31db4b12cdffb647f62818b8a7"
+  },
+  "fixture_receiver_max_error": 6.928778351067422e-07,
+  "acoustic_gradient_directional_errors": [
+    3.452465396902582e-11,
+    1.8064265361328324e-11,
+    4.078656856698615e-11,
+    2.188328771662862e-11
+  ],
+  "forecast_sha256": "946693b6d634939e82797df251cf570d659ef6a505672090c184153d7d8099b2",
+  "radio_report_sha256": "7ec499d42b5109a67088153e575fb3848cf36ec61c110abad0dd97bdf338a2a5",
+  "access_check_sha256": "9c07424f20239e691560ed4778903b1dd1c4639793d27a2525d1a7ed7c76a46d",
+  "radio_input_sha256": "31cbb43ae9d6e196d32fb1a2ead8f5a82d8fbec1e0480540eba31b1133ffd6ff",
+  "radio_words": 14840,
+  "all_signed_radio_wav_sha256": {
+    "source": "b9ea54c7423a390d7a803ee7e3aeac2f595c9630ad0aa7b7b78dc6682efb00d4",
+    "small": "99cc78f6a496a39ffb09071c96dd6d4cfd040f9903f145cc89b6a3d95d24e0f3",
+    "acoustic": "2544cb9d21f8897a9d7f35893c99a375243344bcbd8893c3b8b0be15ddde6a3f",
+    "candidate": "887dbdc4ca899c882435d1d0650a653743dde09ff6bdcef552248ff66fe9b88a",
+    "fixed": "f570f7570e6aab5e243dfa59d6bef4b6c2843e9776cd752668679f96493b4b00",
+    "shifted": "fdcadc4ff71a740d22201f3c5f8719c0beafe7e118a3a4e0323580c807cfe689"
+  }
+}

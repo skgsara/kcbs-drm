@@ -1,0 +1,208 @@
+{
+  "protocol": "7788dba3707b00d4bb4f6c151857be26948c021c652a864d27fdc33c3621ab0d",
+  "iq": "b89fe1a2e518064c59fbd8fa4c97a8f297337ab8ac49044879d7d6d3c7c6718b",
+  "source": "6140you.wav",
+  "consumed_sample_pairs": 6979584,
+  "sample_rate_hz": 22050,
+  "coverage_seconds": 190.24,
+  "complete_codec_words": 0,
+  "narrow_lines": {
+    "status": "no_qualifying_lines",
+    "passes": [],
+    "windows": 39,
+    "lines": []
+  },
+  "audio": {
+    "speech": {
+      "profile": "pitch_synchronous_bundled_speech",
+      "sha256": "8118e837b557f4bf5534960f1ca9d0d157a9b9b5813f2352dbe1e56692e010a8",
+      "previous_sha256": "ed292faf486fd3b8ff94817136e86520d935e86628a168476c4ad464865d0a61",
+      "samples": 10035200,
+      "first_native_word": 2627422500,
+      "ranges": 63,
+      "range_sha256": "7f03e060c0ecd29333916cf95b3c7c3c83cb887dee1e5f13a8cab0415b62e9ad",
+      "received_words": 9512,
+      "absent_words": 6168,
+      "missing_word_samples": 3947520,
+      "nonzero_gap_samples": 0,
+      "peak": 31456,
+      "rails": 0,
+      "whole_file_gain": 0.5202691048326789,
+      "harmonic_words": 4017,
+      "bundled_input_sha256": "c33c7b89e677feddf5865c335b0c3c722f704deb1301c4508acf3615daed3af2",
+      "bundled_input_rails": 609,
+      "excerpt": {
+        "name": "6140-speech.flac",
+        "first_native_word": 2627426697,
+        "offset_seconds": 83.94,
+        "seconds": 8.86,
+        "words": 443,
+        "samples": 283520,
+        "pcm_sha256": "cc8323c25ee1d266d36190e1a30aa7d0de9659b7801ad9ed5775c35d28d6d620",
+        "flac_sha256": "74e42ccf1457cf72d6b5e32ac1216d990dafa20e6cb1494030327892b3d9ded0",
+        "nonzero_samples": 282156
+      }
+    },
+    "music": {
+      "profile": "119_source_spectrum_with_locally_anchored_bass_and_10ms_correction",
+      "sha256": "4fc6c034dfe4d7e3452203bf8d88cbe324ee64c5740b330e1abd9ce810f1696a",
+      "previous_sha256": "37ff6d7cdbfafa730b729251abaf10251a3df289aa571ac9655dbeb7ed659707",
+      "samples": 10035200,
+      "first_native_word": 2627422500,
+      "ranges": 63,
+      "range_sha256": "7f03e060c0ecd29333916cf95b3c7c3c83cb887dee1e5f13a8cab0415b62e9ad",
+      "received_words": 9512,
+      "absent_words": 6168,
+      "missing_word_samples": 3947520,
+      "nonzero_gap_samples": 0,
+      "peak": 4655,
+      "rails": 0,
+      "bass_phase_policy": "broadband_anchored_quadrature_120ms"
+    }
+  },
+  "transports": {
+    "transport": {
+      "packets": 1685,
+      "units": 410,
+      "groups": 118,
+      "slots_with_any_direct_bits": 8460,
+      "slots_with_mode": 8453,
+      "direct_bits": 1482584,
+      "wire_witnesses": 1685,
+      "fully_observed_22octet_words": 8409,
+      "sha256": {
+        "packets.npz": "158fd5a8a0aa152fad83de184ef1c394279dd3254d222b848314bfc458efe3c4",
+        "data_units.npz": "b126214798a5f9a0e7d3817f26f8184c6cb6192718372c9f271e53b7b753d3cd",
+        "groups.npz": "b720e2bb4618cd82e9782c420b2b4a5e4f2a8b6c508f21b075e6aca2473a1172",
+        "direct-slots.npz": "9eb543f204207dbf7886d07f34c32558a0f4448ccdb7d0fe721e6fa63e4bb33b"
+      },
+      "relative_witnesses_sha256": "4b6403639d6b1d1d798bd9ebe993815a8f800fbd4882a7cec96791dda92113df",
+      "normalized_text_sha256": "44cde79c955073d44d2a04d148233b85622b04d2dcfb528c2c7f8a4d84ba0f95",
+      "wire_files": {
+        "radio/rf/msc.bin": {
+          "msc": "8ead27963d804f36cc3acfdaeba05e66daca7f94f83c3003e1794dd7f7cd6ea6",
+          "signalling": "e0ecc3f6a2ae26e0d04d47a46354e84e00fa1ff6da36d627f953e3f017e7bd35"
+        }
+      },
+      "previous": {
+        "provenance": "5e10a7691f534179f4bacc1ea0b5be8d4178bae906bfb730f309c88c64c1afb5",
+        "text_certificate": "1d7971bb2a261ee0bcc76dab01f84b61115429306516802a6b59ec439da9c392",
+        "checked_units": 410,
+        "literal_messages": 0
+      },
+      "fresh": {
+        "provenance": "2cacdb81e0b7ff87ab40221103c0f4eba07a4f4a86d73be5c89183125ea836ad",
+        "text_certificate": "18c442616fcd0338c987d4709d2190b97d013ffc86f06375fe30b4e998177c0f",
+        "checked_units": 410,
+        "literal_messages": 0
+      }
+    },
+    "diversity/transport": {
+      "packets": 1904,
+      "units": 465,
+      "groups": 134,
+      "slots_with_any_direct_bits": 9562,
+      "slots_with_mode": 9558,
+      "direct_bits": 1676384,
+      "wire_witnesses": 12461,
+      "fully_observed_22octet_words": 9512,
+      "sha256": {
+        "packets.npz": "3904c5620de514488c55743da0236fcc0211d3609149a228fa32c5df2d5d07c1",
+        "data_units.npz": "d274c38f7e74ef5ec0d80da35a719ab55263e075148121c91087dd8a70dda93c",
+        "groups.npz": "a80f52dcf07ec086c8a7730558180d6b5cf2e8a0c8a147427377f493ead154ef",
+        "direct-slots.npz": "2254c974213ac339854fa11b75ee15846e85013b52c04361f7788ddabfbf39e7"
+      },
+      "relative_witnesses_sha256": "c5435a7fa82fa3fca0e61d2198e584c1b615ee28100205c799edf7505c31b04b",
+      "normalized_text_sha256": "e1e4d979b5ad3723d81a0a470f986a09da9dfb1f93b173b97adb4e6011e85fc4",
+      "wire_files": {
+        "radio/diversity/fade-linear-time/rf/msc.bin": {
+          "msc": "d3a6765fcd87325c13104db90e0858c2a22dc2e65e7642d043bc3b125c4bce6f",
+          "signalling": "1cb0cd7b8ca360beadd602d3f5ce2326c1d4193d8fc31459cc31694745debbe0"
+        },
+        "radio/diversity/fade-wiener/rf/msc.bin": {
+          "msc": "2a60c93681cc1d8f96dd4ce283bde5d613f5beb93b35a0d8f15047449e1c3389",
+          "signalling": "a0e589061abd38002d679fcafc72fb8ebf40fb862a2ff43221075a6afc5066a8"
+        },
+        "radio/diversity/linear-time/rf/msc.bin": {
+          "msc": "eb48bc4aeb9130eec7a70eb295d386e7f7f31f661e80fdf760e0db501c866077",
+          "signalling": "e769e6c195078a049eb43881bb10eaed3a9325f1d536beab4a40a91da7c205b4"
+        },
+        "radio/diversity/linear-time-modmetric/rf/msc.bin": {
+          "msc": "b3dede7037ba6e5d72a596bd5c3f591af2e499552f52397d2d2bf1cdbef5d034",
+          "signalling": "2855c52b7e4147c9c5b51711ebbb75987c3d63c2af82fb92ce0f3f0212b9e049"
+        },
+        "radio/diversity/window-linear-time-000000/rf/msc.bin": {
+          "msc": "b6d1b8716af80e8dd67cdf3c45953a6d20ff5ed635c93b5b56cfb405caa99027",
+          "signalling": "7a3ee8b5e92f95b0c0c8f7faba90e60657c86532cebe691622183e1e9277d916"
+        },
+        "radio/diversity/window-linear-time-000056/rf/msc.bin": {
+          "msc": "e4b7d090780be5e66b5695c0a3eedc324ea04ee4442daf90bd505e49b2896825",
+          "signalling": "09426196d54ec7cd7762ecd65b36aa0a36baea5411e20c8242adce993e31a12a"
+        },
+        "radio/diversity/window-linear-time-000112/rf/msc.bin": {
+          "msc": "2192ec7d5a48dd25b3fa7f54d0930e8e445281fb4da411016075a2bb8307e03c",
+          "signalling": "a475181c267b7a7acb478a1fb4350f713603f15f369e47136a035f3973ff3d83"
+        },
+        "radio/diversity/window-linear-time-000168/rf/msc.bin": {
+          "msc": "facc495e5eade48c9ed46c03295afca8b67c19f90fa55d45b5cab027652c1c27",
+          "signalling": "2f17f1abe798544c5a7a1e8e668b44acd920e001065e21509e6ba427bc3caa82"
+        },
+        "radio/diversity/window-linear-time-000224/rf/msc.bin": {
+          "msc": "320e83d81789a8596b57b6da95d380277ebf69d18140b771b4ce3972951ecebb",
+          "signalling": "a32b6f2b7fb58e6c89ff6c9e4492c7d36c6e9d5ff4eda7fc656582a623279f35"
+        },
+        "radio/diversity/window-linear-time-000280/rf/msc.bin": {
+          "msc": "d2a9437d1b69c7ff3c8afe636154fcaa4f6d5b060889dfe651c51e62b75b00ac",
+          "signalling": "7acb45dca0a4297839401e67f029fab3378b003e5df6fff835bdbf43b191a0ac"
+        },
+        "radio/diversity/window-wiener-000000/rf/msc.bin": {
+          "msc": "a453e8257209b79a95c55719cb6761df5aa9cf36ef7dcb8b49e9b86a26d63f96",
+          "signalling": "1088029a15de947f703da062f5cb8f09925aca5984121d2106d2ed53c29d0597"
+        },
+        "radio/diversity/window-wiener-000056/rf/msc.bin": {
+          "msc": "f66f45c3f3102d29adfdcd13c8b4f8f5e53a82372fff547e0caef73fe40f3693",
+          "signalling": "5c956c98db816cbafc5f94f064cb9048facc7e28b40a33536cd1dbc46a620c87"
+        },
+        "radio/diversity/window-wiener-000112/rf/msc.bin": {
+          "msc": "37d61f2821c0c62a52478f6eb165c9c73791096c7119689872c52f9d9dce819f",
+          "signalling": "62f19dffc9bc21408e7b2aa4be40afb636801c6e1d91cc1a4c6163c58a344b39"
+        },
+        "radio/diversity/window-wiener-000168/rf/msc.bin": {
+          "msc": "097d27dbc9baf24b23649d4d6bb6cf9833cc44aba03f04c402fd672a82219b4f",
+          "signalling": "7da6956ad6c868efd97f41aea72fba21ba30238d6bac1d62a4a7c36090b6e5dc"
+        },
+        "radio/diversity/window-wiener-000224/rf/msc.bin": {
+          "msc": "ac37c7ee7f663413fea7b3bac8185138f261b6feced3aed7e672a6b0c23ac139",
+          "signalling": "b53334466cad40c3b2d0082cfafb959eebb574a7ea9576d9e860b9fee9c6ed8f"
+        },
+        "radio/diversity/window-wiener-000280/rf/msc.bin": {
+          "msc": "d6d25ea512316a6febb485bb02dba2dc5cafc46ba0b793a2451286f9248ddbcc",
+          "signalling": "5733ea8be2e0a10b970452619aaaff78ac307feaab1bc33b27e53d438c49d22c"
+        },
+        "radio/rf/msc.bin": {
+          "msc": "8ead27963d804f36cc3acfdaeba05e66daca7f94f83c3003e1794dd7f7cd6ea6",
+          "signalling": "e0ecc3f6a2ae26e0d04d47a46354e84e00fa1ff6da36d627f953e3f017e7bd35"
+        }
+      },
+      "previous": {
+        "provenance": "e3a46727b279c9adf9dbbcf1a33d80a0e454474992fb178bbf50bcc2667c4fcb",
+        "text_certificate": "0358f587a0f8556d70bb95f3f1a9fc498438b7f21b6de4585e27dffc6091704a",
+        "checked_units": 465,
+        "literal_messages": 0
+      },
+      "fresh": {
+        "provenance": "40775fd37c4bb988a7b732ce3e67390d041d940e5d414e33534fc7c7cb280852",
+        "text_certificate": "1a568d860b0596291c60f1824d321dca36762048c234410ee36af05f71e95c57",
+        "checked_units": 465,
+        "literal_messages": 0
+      }
+    }
+  },
+  "receiver_report": "9b67a29c152a848e9c8cbb5911479d3d53044a02fb8bcf573c0e6922718f8b86",
+  "delivery_report": "e732c72128bf0ad8268fef1ea9547c3a14cbb6cdcd26c4d24e91faf4d132d63b",
+  "prior_delivery_report": "6fd0202f0b9a5728c08eee183e8878c09e4d547eb5063eb7b6e613bdc1728f10",
+  "dream": "3f24768b2a3075ad8cd4be6ada18dadaf695f69ffbb90b6fd38a175459471a82",
+  "verifier": "6af2bb79ec09d6b886fb9ce68e7e8678307ace07550eb558d61ee01696a2e667",
+  "runtime_manifest": "650a1a1bd4f406ce695644d0a273703224e2d931efcf54184a5d4ba677eee1a5",
+  "graph_guard": "43fa11f8a69fa8025f58f1bfdc8be57a0f54f0a90ea0f0d50dcff88c7068431a"
+}

@@ -1,0 +1,42 @@
+{
+  "file": "kcbs-music-estimator-v1.npz",
+  "sha256": "5f19ee30099d7d9cc9637ed2feb30702b7b96d7d8beeb18b624e2d5c1eb8c01c",
+  "bytes": 1649363,
+  "format": "kcbs-music-estimator-v1",
+  "sample_rate": 32000,
+  "samples_per_word": 640,
+  "received_octets": 22,
+  "donors": [
+    {
+      "source": "librosa-brahms",
+      "frames": 2292,
+      "input_sha256": "8e93ff0182a93168b15346c497b164cb49d2a97bf1e987a1149ea579e914532e",
+      "direct_words_sha256": "71cbed1d003af80b36a0b36deee0c44bed02c77dac53c0f3b522f8fd24b5965e",
+      "stock_pcm_sha256": "b663f4d3ed4d2bcaf51b1ec6564eabb752a5f0f8e5df0ad88f861d82b9a6d214"
+    },
+    {
+      "source": "librosa-fishin",
+      "frames": 4500,
+      "input_sha256": "85901bde0bc5f2cad28acb83487ccf99bd6908d7359f1a449fd799d8bebb3319",
+      "direct_words_sha256": "6c03625c0f8d9d10d642924ff1cd6de893424c3287ab303029433059893d5213",
+      "stock_pcm_sha256": "8bb60ce156ffa4f5ca23fdde0a8252603cb80bad8bba2a568762dcfad09c249e"
+    },
+    {
+      "source": "librosa-vibeace",
+      "frames": 3073,
+      "input_sha256": "73d6443ef90a7c022f164e5aa90e56c2291585930b39b1656d0765abbc1f1779",
+      "direct_words_sha256": "32f31169309cfc9d20d32b61f1af6431792945b89ee2a14f015a9020480e130c",
+      "stock_pcm_sha256": "edf96b72446a0eac97fda2e29adff21c8620a6dbb2e62f81d94b80c2dd07d31d"
+    }
+  ],
+  "initial_ridge_alpha": 50.0,
+  "waveform_adapter_sha256": "856b7816e81baded4e50e3ede4245f8d9dd8653764bd0c5b3a8e5dbed8118296",
+  "input_manifest_sha256": "d05fe668b98dee48cf8bcaeb4da798b07700c8aef5641ec46f60f4619ebd7f37",
+  "synthesis_protocol_sha256": "4ada89b6b27dbaddac2aea207382426112a0da0f91200095a7ff2a18320a9725",
+  "griffin_lim_iterations": 12,
+  "scored_bin_range_hz": [
+    50,
+    7950
+  ],
+  "coarse_projector_rank": 26
+}

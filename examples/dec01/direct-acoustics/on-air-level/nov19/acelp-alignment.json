@@ -1,0 +1,87 @@
+{
+  "whole_native_acelp_words": 5301,
+  "whole_native_exact_pitch_words": 2603,
+  "nominated_full_mp3_acelp_words": 58,
+  "nominated_full_mp3_exact_pitch_words": 11,
+  "sections": {
+    "A_first_half": {
+      "mp3_sample_intervals": [
+        [
+          0,
+          825600
+        ]
+      ],
+      "acelp_words_with_window": 9,
+      "distinct_eligible_words": 4,
+      "exact_subframes_by_position": [
+        0,
+        0,
+        4,
+        4
+      ],
+      "required_distinct_words": 100,
+      "shortfall": 96
+    },
+    "B_second_half_excluding_full_guard": {
+      "mp3_sample_intervals": [
+        [
+          825600,
+          908800
+        ],
+        [
+          1107200,
+          1651200
+        ]
+      ],
+      "acelp_words_with_window": 11,
+      "distinct_eligible_words": 7,
+      "exact_subframes_by_position": [
+        0,
+        0,
+        7,
+        7
+      ],
+      "required_distinct_words": 100,
+      "shortfall": 93
+    },
+    "V_previously_untouched_guard_strips": {
+      "mp3_sample_intervals": [
+        [
+          908800,
+          937600
+        ],
+        [
+          1078400,
+          1107200
+        ]
+      ],
+      "acelp_words_with_window": 25,
+      "distinct_eligible_words": 0,
+      "exact_subframes_by_position": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "required_distinct_words": 100,
+      "shortfall": 100
+    }
+  },
+  "accepted": false,
+  "native_coordinate_at_mp3_frame_zero": null,
+  "prior_unverified_nomination": 2597316839,
+  "state": "insufficient_distinct_ACELP_words",
+  "feasible": false,
+  "failing_sections": [
+    "A_first_half",
+    "B_second_half_excluding_full_guard",
+    "V_previously_untouched_guard_strips"
+  ],
+  "historical_audio_opened": false,
+  "cross_modal_scoring_performed": false,
+  "protocol_sha256": "64bd2f5b21c4961e25e699c1390fd0df7b5d6c97928df92bbf09ae7021169de6",
+  "scorer_sha256": "cf0f20f7f0b158e01f9b2b326b5ad8596d9224ff9e6049175f9e255f467331f8",
+  "subframe_pitch_reader_sha256": "1a385f9870ea03ab2e42474ddf5ca936a196e82d1fc4feea10ccf06b00a0e00d",
+  "projection_sha256": "d550cd4b248d926a341b345328911bbfed2b579870f3e46eb9d79108aa042b9b",
+  "tcx_nomination_receipt_sha256": "825c2a34d4a2525c36dd9ca31b71c9de40f24b9a0fabae2cb4f44c8e7bfc7d80"
+}

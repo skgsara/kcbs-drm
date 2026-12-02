@@ -1,0 +1,212 @@
+{
+  "study": "Extra open training speech for directly observed acoustic features",
+  "hashes": {
+    "examples/dec01/direct-acoustics/speech-generalization/compare.py": "fce9e211272e3e08447008177890c851fc4ac684a6e1f95b7798c41176dd45eb",
+    "examples/dec01/direct-acoustics/speech-generalization/protocol.md": "4215a13dce1b8d1a4bbf47b47bc0b649a722319df1abf332ae38ed8e896a5d6a",
+    "examples/dec01/direct-acoustics/synthesis/score.py": "3aa3db0376e80f2b9f481f222729b1792111d977e57cd702cb5be7e220b6506f",
+    "examples/dec01/direct-acoustics/score.py": "9ba0b9820b516299d3385d6e951e5840e63d4793565f65d368d6603e08a8fe24",
+    "examples/dec01/direct-acoustics/synthesis/receipt.json": "87b0ad5898593f0132ec6b70aea556462866b6d76990f1c80301718c6e821783",
+    "scripts/evs_direct_acoustics.py": "e6eb56615c6ac524da8c23379f7d11cb298ad0e13614c79441f47b91e5f7d370",
+    "work/evs_gcc_independent/EVS_dec": "e07384175dad995379fb738a79e949cd2d25b002f65ad0fa6bda6b8f7a1f0184",
+    "work/evs_gcc_independent/EVS_cod": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7"
+  },
+  "folds": [
+    {
+      "target": "librivox-ko-hyun-01",
+      "language": "ko",
+      "frames": 7500,
+      "held_out_samples": 4800000,
+      "a1_donors": [
+        "librivox-en-spc160-duringmusic",
+        "librivox-en-spc160-withaflower",
+        "librivox-en-spc160-anticipation"
+      ],
+      "source_sha256": "ed452141858a7573edca5254cf4ba1150dfb22d32dbb57f688a6ee424aa78c02",
+      "stream_sha256": "b4c2bfb0b5d55bc439e1ca05ad2cdb24079229e290916e1cce4704b534f1cbf3",
+      "pcm_sha256": "8106cd8a71d2cdb6c98f1ac4f198cddc6705860e0d4def939a9a80a44f6dcf28",
+      "baseline": {
+        "training_rows": 7118,
+        "nonempty_columns": 14052,
+        "max_solver_iterations": 61,
+        "ordered": {
+          "estoi": 0.08603178775283243,
+          "spectral_shape_rmse_db": 8.24553437737991
+        },
+        "time_shuffled": {
+          "estoi": 0.004414335885060188,
+          "spectral_shape_rmse_db": 10.738857317368097
+        }
+      },
+      "augmented": {
+        "training_rows": 31118,
+        "nonempty_columns": 15900,
+        "max_solver_iterations": 112,
+        "ordered": {
+          "estoi": 0.22055051567322476,
+          "spectral_shape_rmse_db": 6.6831644754212896
+        },
+        "time_shuffled": {
+          "estoi": 0.002975514373158687,
+          "spectral_shape_rmse_db": 10.430966627084434
+        }
+      },
+      "delta_estoi": 0.13451872792039232,
+      "delta_spectral_shape_rmse_db": -1.5623699019586201,
+      "augmented_minus_shuffled_estoi": 0.21757500130006607
+    },
+    {
+      "target": "librivox-en-spc160-duringmusic",
+      "language": "en",
+      "frames": 2284,
+      "held_out_samples": 1461760,
+      "a1_donors": [
+        "librivox-ko-hyun-01",
+        "librivox-en-spc160-withaflower",
+        "librivox-en-spc160-anticipation"
+      ],
+      "source_sha256": "ff853bd1263f8fed9f727ad78c716c964fa1f2ad8d61c4c6061dec6402500b10",
+      "stream_sha256": "e32be02b138700c038a2fdaec058795e62cf7492d76fee8204c0d38a9252dbf7",
+      "pcm_sha256": "99fa684dae568fe1eaa6c6fe76dbf11d6b53d93fb54b6e252d502028426f8e1e",
+      "baseline": {
+        "training_rows": 12334,
+        "nonempty_columns": 16029,
+        "max_solver_iterations": 76,
+        "ordered": {
+          "estoi": 0.2594379635165465,
+          "spectral_shape_rmse_db": 8.44272055425199
+        },
+        "time_shuffled": {
+          "estoi": -0.0166490185903501,
+          "spectral_shape_rmse_db": 11.693494385479916
+        }
+      },
+      "augmented": {
+        "training_rows": 36334,
+        "nonempty_columns": 16122,
+        "max_solver_iterations": 121,
+        "ordered": {
+          "estoi": 0.2726960860006472,
+          "spectral_shape_rmse_db": 7.713277069550914
+        },
+        "time_shuffled": {
+          "estoi": -0.013471846135488255,
+          "spectral_shape_rmse_db": 11.625761726734906
+        }
+      },
+      "delta_estoi": 0.013258122484100687,
+      "delta_spectral_shape_rmse_db": -0.7294434847010756,
+      "augmented_minus_shuffled_estoi": 0.28616793213613545
+    },
+    {
+      "target": "librivox-en-spc160-withaflower",
+      "language": "en",
+      "frames": 2412,
+      "held_out_samples": 1543680,
+      "a1_donors": [
+        "librivox-ko-hyun-01",
+        "librivox-en-spc160-duringmusic",
+        "librivox-en-spc160-anticipation"
+      ],
+      "source_sha256": "f76de68d452937db825456a3cfc7f76a248fb73dcb1e6ce441114652a1855e14",
+      "stream_sha256": "54767e310b47bca2f62c6f9f252aac581d275439424eea245134206db18608ff",
+      "pcm_sha256": "2be88a1f155b0b404a1423c49e400aef128259633e56281f349f6dfc7a5e713c",
+      "baseline": {
+        "training_rows": 12206,
+        "nonempty_columns": 16014,
+        "max_solver_iterations": 75,
+        "ordered": {
+          "estoi": 0.22999889356572684,
+          "spectral_shape_rmse_db": 6.924741692282927
+        },
+        "time_shuffled": {
+          "estoi": -0.006821865176054587,
+          "spectral_shape_rmse_db": 11.928214372908135
+        }
+      },
+      "augmented": {
+        "training_rows": 36206,
+        "nonempty_columns": 16119,
+        "max_solver_iterations": 117,
+        "ordered": {
+          "estoi": 0.27677182934975736,
+          "spectral_shape_rmse_db": 6.680488022934743
+        },
+        "time_shuffled": {
+          "estoi": -0.00568945736658877,
+          "spectral_shape_rmse_db": 12.032160120205521
+        }
+      },
+      "delta_estoi": 0.04677293578403052,
+      "delta_spectral_shape_rmse_db": -0.2442536693481836,
+      "augmented_minus_shuffled_estoi": 0.2824612867163461
+    },
+    {
+      "target": "librivox-en-spc160-anticipation",
+      "language": "en",
+      "frames": 2422,
+      "held_out_samples": 1550080,
+      "a1_donors": [
+        "librivox-ko-hyun-01",
+        "librivox-en-spc160-duringmusic",
+        "librivox-en-spc160-withaflower"
+      ],
+      "source_sha256": "02201621eb172d9969a3d4a735ae7f680520663ddc112963399109d3792b5618",
+      "stream_sha256": "7e04d59a58dff251f128891501d12105133e170f22c5e09357415fc4cc16769b",
+      "pcm_sha256": "2e2fdce7980c2826e86a2adaba69068519453a7c8bbff90e102268788fe0e8de",
+      "baseline": {
+        "training_rows": 12196,
+        "nonempty_columns": 16011,
+        "max_solver_iterations": 77,
+        "ordered": {
+          "estoi": 0.2590361961909764,
+          "spectral_shape_rmse_db": 8.410408217658274
+        },
+        "time_shuffled": {
+          "estoi": -0.0037407881357287395,
+          "spectral_shape_rmse_db": 12.001420389550967
+        }
+      },
+      "augmented": {
+        "training_rows": 36196,
+        "nonempty_columns": 16121,
+        "max_solver_iterations": 121,
+        "ordered": {
+          "estoi": 0.2980851962220763,
+          "spectral_shape_rmse_db": 7.692222739508402
+        },
+        "time_shuffled": {
+          "estoi": -0.0052910799011003954,
+          "spectral_shape_rmse_db": 12.15882758985344
+        }
+      },
+      "delta_estoi": 0.0390490000310999,
+      "delta_spectral_shape_rmse_db": -0.7181854781498718,
+      "augmented_minus_shuffled_estoi": 0.3033762761231767
+    }
+  ],
+  "extra": {
+    "manifest_sha256": "1334c168b13d0f7eafa359366ba8b73bf730e8843812df72d0682929b25c5ce7",
+    "recordings": 576,
+    "distinct_speakers": 24,
+    "available_frames": 103389,
+    "available_seconds": 2067.78,
+    "retained_frames": 24000,
+    "languages": {
+      "English": {
+        "recordings": 576,
+        "available_frames": 103389,
+        "retained_frames": 24000
+      }
+    },
+    "full_size_met": true
+  },
+  "summary": {
+    "median_baseline_estoi": 0.24451754487835162,
+    "median_augmented_estoi": 0.27473395767520226,
+    "median_estoi_gain": 0.04291096790756521,
+    "sources_with_better_spectral_shape": 4,
+    "median_augmented_minus_shuffled_estoi": 0.28431460942624076,
+    "improvement_criteria_met": true,
+    "broadcast_demonstration_eligible": false
+  }
+}

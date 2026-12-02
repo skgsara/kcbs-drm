@@ -1,0 +1,573 @@
+{
+  "protocol_sha256": "3ca4e2a785c86f4ef7fbfc5748f589ed9959c6ccb8aedd484ec35b3cccba4d89",
+  "forecast_sha256": "c1044aabcbda2a92c77220a6be158124dda70ad91ad12b962b316291a4d78d46",
+  "scorer_sha256": "8600a626f08a8a423444cb490525fa6f7aa395c7febc84c3b9fb547c43f497f1",
+  "radio": {
+    "primary": {
+      "words": 600,
+      "active": 600,
+      "reliable": 473,
+      "reference_gain": 0.10626122477648808,
+      "arms": {
+        "baseline": {
+          "full_db": 10.70301628112793,
+          "original_gain_db": 16.72295570373535,
+          "bass_db": 17.708113841384158,
+          "period_hits": 253,
+          "period_median_cents": 87.12449874820788,
+          "rail_samples": 0
+        },
+        "temporal": {
+          "full_db": 10.837498664855957,
+          "original_gain_db": 16.4228572845459,
+          "bass_db": 17.710926636941718,
+          "period_hits": 254,
+          "period_median_cents": 87.12449874820788,
+          "rail_samples": 0
+        },
+        "shifted": {
+          "full_db": 11.049196243286133,
+          "original_gain_db": 16.378398895263672,
+          "bass_db": 17.71712198965384,
+          "period_hits": 242,
+          "period_median_cents": 97.71311921261544,
+          "rail_samples": 0
+        }
+      }
+    },
+    "historical": {
+      "words": 600,
+      "active": 600,
+      "arms": {
+        "baseline": {
+          "full_db": 9.101323127746582,
+          "shape_db": 8.887493133544922
+        },
+        "temporal": {
+          "full_db": 9.107230186462402,
+          "shape_db": 8.835577964782715
+        },
+        "shifted": {
+          "full_db": 9.260750770568848,
+          "shape_db": 8.963903427124023
+        }
+      }
+    },
+    "second": {
+      "words": 600,
+      "active": 600,
+      "reliable": 553,
+      "reference_gain": 0.09059153895304418,
+      "arms": {
+        "baseline": {
+          "full_db": 15.74902629852295,
+          "original_gain_db": 16.1904239654541,
+          "bass_db": 27.402676936636173,
+          "period_hits": 81,
+          "period_median_cents": 1352.7367968405827,
+          "rail_samples": 0
+        },
+        "temporal": {
+          "full_db": 15.760322570800781,
+          "original_gain_db": 15.520646095275879,
+          "bass_db": 27.39804380100763,
+          "period_hits": 88,
+          "period_median_cents": 1360.4141222783628,
+          "rail_samples": 0
+        },
+        "shifted": {
+          "full_db": 16.073806762695312,
+          "original_gain_db": 15.881705284118652,
+          "bass_db": 27.403964419329615,
+          "period_hits": 83,
+          "period_median_cents": 1368.057552129236,
+          "rail_samples": 0
+        }
+      }
+    }
+  },
+  "additional": {
+    "21.00-22.00": {
+      "evidence": {
+        "inferred": 38,
+        "text-supported": 12
+      },
+      "lsd_db": {
+        "baseline": 9.703378677368164,
+        "temporal": 9.660209655761719,
+        "shifted": 9.885112762451172
+      }
+    },
+    "27.00-27.92": {
+      "evidence": {
+        "inferred": 35,
+        "text-supported": 11
+      },
+      "lsd_db": {
+        "baseline": 10.540356636047363,
+        "temporal": 10.419677734375,
+        "shifted": 10.581496238708496
+      }
+    },
+    "pooled": {
+      "evidence": {
+        "inferred": 73,
+        "text-supported": 23
+      },
+      "lsd_db": {
+        "baseline": 10.104430198669434,
+        "temporal": 10.024121284484863,
+        "shifted": 10.218795776367188
+      }
+    }
+  },
+  "median_paired_db": {
+    "fma": 0.32045412063598633,
+    "other": 0.3131279945373535
+  },
+  "fma": {
+    "fma-042373": {
+      "words": 1501,
+      "active": 1500,
+      "arms": {
+        "baseline": {
+          "full_db": 10.092726707458496,
+          "shape_db": 8.452197074890137
+        },
+        "temporal": {
+          "full_db": 9.724778175354004,
+          "shape_db": 8.376893043518066
+        },
+        "shifted": {
+          "full_db": 10.290011405944824,
+          "shape_db": 8.529214859008789
+        }
+      }
+    },
+    "fma-141616": {
+      "words": 1499,
+      "active": 1499,
+      "arms": {
+        "baseline": {
+          "full_db": 8.408808708190918,
+          "shape_db": 7.980443477630615
+        },
+        "temporal": {
+          "full_db": 8.34843635559082,
+          "shape_db": 7.964825630187988
+        },
+        "shifted": {
+          "full_db": 8.529399871826172,
+          "shape_db": 8.057930946350098
+        }
+      }
+    },
+    "fma-118505": {
+      "words": 1499,
+      "active": 1498,
+      "arms": {
+        "baseline": {
+          "full_db": 10.327081680297852,
+          "shape_db": 10.155533790588379
+        },
+        "temporal": {
+          "full_db": 10.163171768188477,
+          "shape_db": 10.009953498840332
+        },
+        "shifted": {
+          "full_db": 10.299707412719727,
+          "shape_db": 10.108600616455078
+        }
+      }
+    },
+    "fma-068551": {
+      "words": 1501,
+      "active": 1500,
+      "arms": {
+        "baseline": {
+          "full_db": 28.041515350341797,
+          "shape_db": 7.9967732429504395
+        },
+        "temporal": {
+          "full_db": 21.99664306640625,
+          "shape_db": 8.359894752502441
+        },
+        "shifted": {
+          "full_db": 22.605188369750977,
+          "shape_db": 8.458709716796875
+        }
+      }
+    },
+    "fma-148212": {
+      "words": 1501,
+      "active": 1500,
+      "arms": {
+        "baseline": {
+          "full_db": 9.702832221984863,
+          "shape_db": 9.101490020751953
+        },
+        "temporal": {
+          "full_db": 9.559228897094727,
+          "shape_db": 9.07005500793457
+        },
+        "shifted": {
+          "full_db": 9.821266174316406,
+          "shape_db": 9.203879356384277
+        }
+      }
+    },
+    "fma-122356": {
+      "words": 1499,
+      "active": 1498,
+      "arms": {
+        "baseline": {
+          "full_db": 9.06772518157959,
+          "shape_db": 8.442099571228027
+        },
+        "temporal": {
+          "full_db": 8.922113418579102,
+          "shape_db": 8.390007019042969
+        },
+        "shifted": {
+          "full_db": 9.212929725646973,
+          "shape_db": 8.556779861450195
+        }
+      }
+    },
+    "fma-154309": {
+      "words": 1499,
+      "active": 1498,
+      "arms": {
+        "baseline": {
+          "full_db": 13.869470596313477,
+          "shape_db": 11.453635215759277
+        },
+        "temporal": {
+          "full_db": 13.255817413330078,
+          "shape_db": 11.256982803344727
+        },
+        "shifted": {
+          "full_db": 14.290507316589355,
+          "shape_db": 11.635663032531738
+        }
+      }
+    },
+    "fma-148028": {
+      "words": 1499,
+      "active": 1497,
+      "arms": {
+        "baseline": {
+          "full_db": 11.656038284301758,
+          "shape_db": 9.728498458862305
+        },
+        "temporal": {
+          "full_db": 10.861261367797852,
+          "shape_db": 9.441973686218262
+        },
+        "shifted": {
+          "full_db": 11.488572120666504,
+          "shape_db": 9.589625358581543
+        }
+      }
+    },
+    "fma-114223": {
+      "words": 1499,
+      "active": 1498,
+      "arms": {
+        "baseline": {
+          "full_db": 14.712799072265625,
+          "shape_db": 11.63237476348877
+        },
+        "temporal": {
+          "full_db": 13.046693801879883,
+          "shape_db": 11.111323356628418
+        },
+        "shifted": {
+          "full_db": 13.338753700256348,
+          "shape_db": 11.234251976013184
+        }
+      }
+    },
+    "fma-134455": {
+      "words": 1501,
+      "active": 1500,
+      "arms": {
+        "baseline": {
+          "full_db": 8.837301254272461,
+          "shape_db": 8.538826942443848
+        },
+        "temporal": {
+          "full_db": 8.655477523803711,
+          "shape_db": 8.455132484436035
+        },
+        "shifted": {
+          "full_db": 8.967453956604004,
+          "shape_db": 8.610377311706543
+        }
+      }
+    },
+    "fma-038781": {
+      "words": 1501,
+      "active": 1501,
+      "arms": {
+        "baseline": {
+          "full_db": 8.492558479309082,
+          "shape_db": 8.226089477539062
+        },
+        "temporal": {
+          "full_db": 8.345524787902832,
+          "shape_db": 8.150493621826172
+        },
+        "shifted": {
+          "full_db": 8.558140754699707,
+          "shape_db": 8.2481050491333
+        }
+      }
+    },
+    "fma-073776": {
+      "words": 1501,
+      "active": 1501,
+      "arms": {
+        "baseline": {
+          "full_db": 10.498209953308105,
+          "shape_db": 9.311817169189453
+        },
+        "temporal": {
+          "full_db": 9.959235191345215,
+          "shape_db": 9.213626861572266
+        },
+        "shifted": {
+          "full_db": 10.359457969665527,
+          "shape_db": 9.297748565673828
+        }
+      }
+    },
+    "fma-012179": {
+      "words": 1501,
+      "active": 1500,
+      "arms": {
+        "baseline": {
+          "full_db": 9.914412498474121,
+          "shape_db": 8.6898193359375
+        },
+        "temporal": {
+          "full_db": 9.64145278930664,
+          "shape_db": 8.604249000549316
+        },
+        "shifted": {
+          "full_db": 10.165239334106445,
+          "shape_db": 8.85527515411377
+        }
+      }
+    },
+    "fma-021999": {
+      "words": 1499,
+      "active": 1499,
+      "arms": {
+        "baseline": {
+          "full_db": 9.773245811462402,
+          "shape_db": 9.295313835144043
+        },
+        "temporal": {
+          "full_db": 9.239394187927246,
+          "shape_db": 8.8328857421875
+        },
+        "shifted": {
+          "full_db": 9.525235176086426,
+          "shape_db": 9.043039321899414
+        }
+      }
+    },
+    "fma-124393": {
+      "words": 1499,
+      "active": 1498,
+      "arms": {
+        "baseline": {
+          "full_db": 9.075522422790527,
+          "shape_db": 8.4340238571167
+        },
+        "temporal": {
+          "full_db": 8.807024955749512,
+          "shape_db": 8.34817123413086
+        },
+        "shifted": {
+          "full_db": 9.105240821838379,
+          "shape_db": 8.462980270385742
+        }
+      }
+    },
+    "fma-097286": {
+      "words": 1501,
+      "active": 1501,
+      "arms": {
+        "baseline": {
+          "full_db": 18.2652530670166,
+          "shape_db": 7.910281181335449
+        },
+        "temporal": {
+          "full_db": 13.38481616973877,
+          "shape_db": 7.614906311035156
+        },
+        "shifted": {
+          "full_db": 13.869797706604004,
+          "shape_db": 7.914641380310059
+        }
+      }
+    }
+  },
+  "other": {
+    "quartet": {
+      "words": 620,
+      "active": 620,
+      "arms": {
+        "baseline": {
+          "full_db": 10.563901901245117,
+          "shape_db": 9.313702583312988
+        },
+        "temporal": {
+          "full_db": 9.34489631652832,
+          "shape_db": 8.780117988586426
+        },
+        "shifted": {
+          "full_db": 10.67232894897461,
+          "shape_db": 8.877850532531738
+        }
+      }
+    },
+    "djembe": {
+      "words": 440,
+      "active": 437,
+      "arms": {
+        "baseline": {
+          "full_db": 12.293610572814941,
+          "shape_db": 9.255008697509766
+        },
+        "temporal": {
+          "full_db": 11.680116653442383,
+          "shape_db": 9.110000610351562
+        },
+        "shifted": {
+          "full_db": 12.344348907470703,
+          "shape_db": 9.18256664276123
+        }
+      }
+    },
+    "choir": {
+      "words": 740,
+      "active": 740,
+      "arms": {
+        "baseline": {
+          "full_db": 8.70547103881836,
+          "shape_db": 8.574320793151855
+        },
+        "temporal": {
+          "full_db": 8.495786666870117,
+          "shape_db": 8.38553237915039
+        },
+        "shifted": {
+          "full_db": 8.726143836975098,
+          "shape_db": 8.510493278503418
+        }
+      }
+    },
+    "nocturne": {
+      "words": 540,
+      "active": 540,
+      "arms": {
+        "baseline": {
+          "full_db": 12.157493591308594,
+          "shape_db": 10.920726776123047
+        },
+        "temporal": {
+          "full_db": 10.777752876281738,
+          "shape_db": 10.173406600952148
+        },
+        "shifted": {
+          "full_db": 11.990813255310059,
+          "shape_db": 10.387847900390625
+        }
+      }
+    },
+    "harpsichord": {
+      "words": 1000,
+      "active": 1000,
+      "arms": {
+        "baseline": {
+          "full_db": 9.199880599975586,
+          "shape_db": 9.10061264038086
+        },
+        "temporal": {
+          "full_db": 8.8887357711792,
+          "shape_db": 8.793378829956055
+        },
+        "shifted": {
+          "full_db": 8.987017631530762,
+          "shape_db": 8.84764575958252
+        }
+      }
+    },
+    "saxophone": {
+      "words": 1000,
+      "active": 1000,
+      "arms": {
+        "baseline": {
+          "full_db": 9.936521530151367,
+          "shape_db": 9.479158401489258
+        },
+        "temporal": {
+          "full_db": 9.844741821289062,
+          "shape_db": 9.479948997497559
+        },
+        "shifted": {
+          "full_db": 10.097044944763184,
+          "shape_db": 9.615877151489258
+        }
+      }
+    },
+    "marimba": {
+      "words": 1000,
+      "active": 1000,
+      "arms": {
+        "baseline": {
+          "full_db": 9.576326370239258,
+          "shape_db": 8.31100845336914
+        },
+        "temporal": {
+          "full_db": 9.362687110900879,
+          "shape_db": 8.215758323669434
+        },
+        "shifted": {
+          "full_db": 9.674592018127441,
+          "shape_db": 8.376723289489746
+        }
+      }
+    },
+    "mandolin": {
+      "words": 1000,
+      "active": 1000,
+      "arms": {
+        "baseline": {
+          "full_db": 10.312556266784668,
+          "shape_db": 8.309646606445312
+        },
+        "temporal": {
+          "full_db": 9.997445106506348,
+          "shape_db": 8.289108276367188
+        },
+        "shifted": {
+          "full_db": 10.593549728393555,
+          "shape_db": 8.413202285766602
+        }
+      }
+    }
+  },
+  "checks": {
+    "primary_gain_db": false,
+    "better_than_shift": true,
+    "fma": true,
+    "other": true,
+    "both_cds": false,
+    "acoustic_period_retained": true
+  },
+  "passed": false
+}

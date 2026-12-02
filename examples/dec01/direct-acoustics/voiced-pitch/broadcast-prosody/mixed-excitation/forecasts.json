@@ -1,0 +1,149 @@
+{
+  "protocol": "3d9572fddb73e728d2dded62acc140713bb6cd2ec09d8e7c10596dd91bb2b4f4",
+  "training": "8d641ab79bc210055dada2f35da330ecdf55c805075130ccc514611738a6cc4b",
+  "prior": "a7b11fa96d37e66ae49b1f429d2367e805752226fe75841517ff05c40cd53a8c",
+  "freezer": "20b539af5fe29cc284dc8c3c170899b1051c0eb1de96c24419df95d3172650d8",
+  "files": {
+    "kss": {
+      "baseline": {
+        "path": "work/dec02-spectrum/broadcast-prosody/kss-selected-received.wav",
+        "sha256": "f785955f1ba9f4030784e60fedd26cc701c0a6d48434f9ffcc56d079961facce"
+      },
+      "context": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/kss/candidate.wav",
+        "sha256": "661e60a2acc39aa75a2045d5d83fcfeed4740f0a1e61f7d54fcab5fd258ec76b"
+      },
+      "projection": {
+        "path": "work/dec02-spectrum/kss-readback-labelled/programme-slots.npz",
+        "sha256": "b74df0ff4b55cf511dcc2451a8da62177e64788701bc6e6b5edc59072a7c6d68"
+      },
+      "fields": {
+        "path": "work/dec02-spectrum/broadcast-prosody/mixed-excitation/kss-fractions.npz",
+        "sha256": "1e8af6e054b7c22562c256614a5b4bcfa2cf588b6bd244ec8bf1de26df46a701"
+      },
+      "words": 7560,
+      "first_native_word": 90000000,
+      "eligible_words": 2377,
+      "arms": {
+        "received": {
+          "path": "work/dec02-spectrum/broadcast-prosody/mixed-excitation/kss-received.wav",
+          "sha256": "077c14d42a6089b1ba71a69d1997e99e84e953c17da0333a0366625af77d428c",
+          "gain": 0.8810248899404418,
+          "peak": 31456,
+          "rails": 0,
+          "filled_silent_words": 0
+        },
+        "rotated": {
+          "path": "work/dec02-spectrum/broadcast-prosody/mixed-excitation/kss-rotated.wav",
+          "sha256": "8cbea6630cc3426f513941a30767037f3d59350e58771a0e3794840310e7b4d4",
+          "gain": 0.8873154540830074,
+          "peak": 31456,
+          "rails": 0,
+          "filled_silent_words": 0
+        },
+        "constant": {
+          "path": "work/dec02-spectrum/broadcast-prosody/mixed-excitation/kss-constant.wav",
+          "sha256": "8267eca969c9b5b208ed07026a0d11c51ca3cdde8ba78b7d25152be8d58ef60d",
+          "gain": 0.8621693863593971,
+          "peak": 31456,
+          "rails": 0,
+          "filled_silent_words": 0
+        }
+      }
+    },
+    "fleurs": {
+      "baseline": {
+        "path": "work/dec02-spectrum/broadcast-prosody/fleurs-selected-received.wav",
+        "sha256": "55fb14692707fa0cf7db203eb6953f649a833297cb94ef4d1211cb0cd463d83c"
+      },
+      "context": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/fleurs/candidate.wav",
+        "sha256": "a9caf9240232df870de0d503400017dfcaa4a29185d4f437037722bf933e0a07"
+      },
+      "projection": {
+        "path": "work/dec02-spectrum/korean-readback/bandwidth-control/a/programme-slots.npz",
+        "sha256": "5468426696ddec7afb5b202d9560b8086cc8eb85645a569a2e9210abdbcf6328"
+      },
+      "fields": {
+        "path": "work/dec02-spectrum/broadcast-prosody/mixed-excitation/fleurs-fractions.npz",
+        "sha256": "96eef4d3c091058c8d809d5b370da8331e1574ecc5f8d0383e87bdbdd8bc70a3"
+      },
+      "words": 15660,
+      "first_native_word": 90000000,
+      "eligible_words": 3336,
+      "arms": {
+        "received": {
+          "path": "work/dec02-spectrum/broadcast-prosody/mixed-excitation/fleurs-received.wav",
+          "sha256": "e97625451502ed3e7f08c21ea9f3c86e97c06db7c385c49efb1b75d3a4da7e72",
+          "gain": 1.0,
+          "peak": 29386,
+          "rails": 0,
+          "filled_silent_words": 0
+        },
+        "rotated": {
+          "path": "work/dec02-spectrum/broadcast-prosody/mixed-excitation/fleurs-rotated.wav",
+          "sha256": "74415c97b3cb38f0e5f09d86c8e2951b08ec35cd60756c38b21266a35030f6e8",
+          "gain": 1.0,
+          "peak": 29388,
+          "rails": 0,
+          "filled_silent_words": 0
+        },
+        "constant": {
+          "path": "work/dec02-spectrum/broadcast-prosody/mixed-excitation/fleurs-constant.wav",
+          "sha256": "c885d5ebe4562ef92ed1c4dfade321f821b8538d91dec613fd11031d2cb405d8",
+          "gain": 1.0,
+          "peak": 29393,
+          "rails": 0,
+          "filled_silent_words": 0
+        }
+      }
+    },
+    "nov28": {
+      "baseline": {
+        "path": "work/dec02-spectrum/broadcast-prosody/nov28-selected-received.wav",
+        "sha256": "9928f7ddeb824bd30dcadb365d08e86fbc81e35e4b6e748b8ca570e88788467a"
+      },
+      "context": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/nov28/candidate.wav",
+        "sha256": "43adb26e8f772e5fa78a66c8d050a097be3bde2dce1298e2aebf9a0e8de04bf9"
+      },
+      "projection": {
+        "path": "work/dec02-spectrum/programme-listening/expanded/cf32/radio/transport/direct-slots.npz",
+        "sha256": "a137bf937225c6ccb82d09fa8f7afd2426a6f0cb779ac54a14726b861e30e22e"
+      },
+      "fields": {
+        "path": "work/dec02-spectrum/broadcast-prosody/mixed-excitation/nov28-fractions.npz",
+        "sha256": "7184d5841645cf07e8d0664eeb7d3a962627a608ad61917d3327ad3f85245db6"
+      },
+      "words": 14840,
+      "first_native_word": 2634849060,
+      "eligible_words": 3150,
+      "arms": {
+        "received": {
+          "path": "work/dec02-spectrum/broadcast-prosody/mixed-excitation/nov28-received.wav",
+          "sha256": "c9ce04fab5e66727e5abcd4305c8905bdfdf514cd31e2009d7c6619d255f48dc",
+          "gain": 1.0,
+          "peak": 30608,
+          "rails": 0,
+          "filled_silent_words": 0
+        },
+        "rotated": {
+          "path": "work/dec02-spectrum/broadcast-prosody/mixed-excitation/nov28-rotated.wav",
+          "sha256": "f7332160808365289e1c6ed34f0e9d812c6acc6d61f850972c865050bba88591",
+          "gain": 1.0,
+          "peak": 30788,
+          "rails": 0,
+          "filled_silent_words": 0
+        },
+        "constant": {
+          "path": "work/dec02-spectrum/broadcast-prosody/mixed-excitation/nov28-constant.wav",
+          "sha256": "2c30dd5b948942a7f0330a719d7e27ccbb619e56591a054d28b35525fea72af0",
+          "gain": 1.0,
+          "peak": 30962,
+          "rails": 0,
+          "filled_silent_words": 0
+        }
+      }
+    }
+  }
+}

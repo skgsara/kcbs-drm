@@ -1,0 +1,3176 @@
+{
+  "code": "9971be9c598418903a0aa186c673942ce104a4f91ffc4f8c805c7913aebe34bc",
+  "curve_report": "74042bf5e3b699a1cf9884b0d5c7a5ec378aa8e349a80f49d67e0e7549c12a2f",
+  "curve_repeat": "c49159a49924275e6cb28009dd42387cee63a105e42596535448fbbd1324cb43",
+  "curve_scorer": "86ecf24ffe2d5846e50fce9ee7d3ebd14e38800c4fffe07ae93fdd56a0733901",
+  "station_score_reports": {
+    "graph": "f83eea0b41bd847a79d7c04c30405bdf1dd9b7b50bec7ef13da067920a6ac13b",
+    "bundled": "bab0507bd38b866483b7664c54128c9df92a5ef39a3b23ecec28e4e862769279"
+  },
+  "score_units": "raw PCM16 per-reading extended STOI, stock mean of three continuous IID decodes",
+  "censored_rule": "null percent with bracket [75,null] means below the 75% erasure control; never extrapolate",
+  "paired_reduction_rule": "baseline minus corrected; positive means less equivalent erasure",
+  "scores_recomputed_using_stock_calibration_method": true,
+  "roadmap_counts": {
+    "graph": {
+      "readings": 56,
+      "at_mean_25": 0,
+      "at_060": 0
+    },
+    "bundled": {
+      "readings": 56,
+      "at_mean_25": 0,
+      "at_060": 0
+    }
+  },
+  "cohorts": {
+    "kss": {
+      "utterances": 32,
+      "reference_raw": "85ecc3f512997a0b0ea1703482fc5ea4f7866eb419c5933f5b3050e567bb3038",
+      "reference_wav": "88e3411e999d637b6c50ab47eb5d38b03a22b38a4c11fe7ec4a96751d5deb2ec",
+      "clean_stream": "cae7937b2fc07b1fd5169afd054365e6c7820bf8f64b1a828877fd72a475cedf",
+      "reading_manifest": "288547af2ec4ce8b2689a83cca59fd742bd9a76676802c831bf95d9db313527d",
+      "maximum_estoi_difference_from_station_score_receipts": {
+        "graph_pitch": 1.1102230246251565e-16,
+        "graph": 1.1102230246251565e-16,
+        "bundled_pitch": 5.551115123125783e-17,
+        "bundled": 1.1102230246251565e-16
+      },
+      "samples_checked": 4838400,
+      "rates": [
+        0,
+        25,
+        50,
+        75
+      ],
+      "uncensored_median_per_reader": true,
+      "summary": {
+        "graph_pitch": {
+          "count": 32,
+          "median_estoi": 0.47720356211178866,
+          "median_equivalent_percent": 56.9253412944791,
+          "finite_percent_range": [
+            44.95797065303576,
+            67.82440652413524
+          ],
+          "censored_above_75": 1,
+          "above_25_to_50": 5,
+          "above_50_to_75": 26,
+          "at_mean_25": 0,
+          "at_median_25": 0,
+          "at_all_25": 0,
+          "at_060": 0
+        },
+        "graph": {
+          "count": 32,
+          "median_estoi": 0.4962326532314052,
+          "median_equivalent_percent": 54.742628398576656,
+          "finite_percent_range": [
+            44.45845402167224,
+            65.4541549543123
+          ],
+          "censored_above_75": 1,
+          "above_25_to_50": 5,
+          "above_50_to_75": 26,
+          "at_mean_25": 0,
+          "at_median_25": 0,
+          "at_all_25": 0,
+          "at_060": 0
+        },
+        "bundled_pitch": {
+          "count": 32,
+          "median_estoi": 0.4826213880324745,
+          "median_equivalent_percent": 57.51051397962768,
+          "finite_percent_range": [
+            46.18530249044258,
+            67.45248401472482
+          ],
+          "censored_above_75": 1,
+          "above_25_to_50": 5,
+          "above_50_to_75": 26,
+          "at_mean_25": 0,
+          "at_median_25": 0,
+          "at_all_25": 0,
+          "at_060": 0
+        },
+        "bundled": {
+          "count": 32,
+          "median_estoi": 0.49648963498830656,
+          "median_equivalent_percent": 55.35673602108088,
+          "finite_percent_range": [
+            45.898004946258396,
+            65.35757995825782
+          ],
+          "censored_above_75": 1,
+          "above_25_to_50": 5,
+          "above_50_to_75": 26,
+          "at_mean_25": 0,
+          "at_median_25": 0,
+          "at_all_25": 0,
+          "at_060": 0
+        }
+      },
+      "paired": {
+        "graph": {
+          "complete_count": 32,
+          "improved_estoi": 30,
+          "median_estoi_gain": 0.020853512680460956,
+          "both_uncensored": 31,
+          "both_uncensored_median_erasure_reduction_points": 2.0221937361134934,
+          "all_readings_median_erasure_reduction_bounds_points": [
+            2.0048973752898824,
+            2.0231064685528537
+          ]
+        },
+        "bundled": {
+          "complete_count": 32,
+          "improved_estoi": 30,
+          "median_estoi_gain": 0.01740291262628771,
+          "both_uncensored": 31,
+          "both_uncensored_median_erasure_reduction_points": 1.6072755259637361,
+          "all_readings_median_erasure_reduction_bounds_points": [
+            1.5719416625358207,
+            1.622355683183148
+          ]
+        }
+      },
+      "graph_minus_bundled": {
+        "complete_count": 32,
+        "improved_estoi": 19,
+        "median_estoi_gain": 0.0019234339187732818,
+        "both_uncensored": 31,
+        "both_uncensored_median_erasure_reduction_points": 0.16247012753704126,
+        "all_readings_median_erasure_reduction_bounds_points": [
+          0.1596868033540204,
+          0.1978925406791845
+        ]
+      },
+      "readings": {
+        "kss-shard0-row-0000.wav": {
+          "graph_pitch": {
+            "estoi": 0.44533827990639646,
+            "equivalent_percent": 61.307959020566145,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.45362735197750415,
+            "equivalent_percent": 60.584614026740006,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.4382769815392252,
+            "equivalent_percent": 61.92416247253148,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.4493299781919747,
+            "equivalent_percent": 60.95962389367038,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-0048.wav": {
+          "graph_pitch": {
+            "estoi": 0.469424604956743,
+            "equivalent_percent": 56.39607550483813,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.49726105292131806,
+            "equivalent_percent": 53.64860608010153,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.46947405887324706,
+            "equivalent_percent": 56.391194381941226,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.49755915286529,
+            "equivalent_percent": 53.61918348700988,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-0096.wav": {
+          "graph_pitch": {
+            "estoi": 0.45059204055194263,
+            "equivalent_percent": 56.82328195386883,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.47253852185781015,
+            "equivalent_percent": 54.458178297081005,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.4449389314909109,
+            "equivalent_percent": 57.43249983832723,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.4640630949505032,
+            "equivalent_percent": 55.37154854955744,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-0144.wav": {
+          "graph_pitch": {
+            "estoi": 0.5027838654777435,
+            "equivalent_percent": 57.02740063508937,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.5245621531074821,
+            "equivalent_percent": 55.091425985729245,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.4964715949180087,
+            "equivalent_percent": 57.58852812092813,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.5151697272130675,
+            "equivalent_percent": 55.926362998993326,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-0192.wav": {
+          "graph_pitch": {
+            "estoi": 0.4659012536803069,
+            "equivalent_percent": 53.862882880718935,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.48357127217350315,
+            "equivalent_percent": 52.11326450119899,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.4626826588733732,
+            "equivalent_percent": 54.181575961465114,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.48253234541715173,
+            "equivalent_percent": 52.21613509800042,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-0240.wav": {
+          "graph_pitch": {
+            "estoi": 0.5282971108465636,
+            "equivalent_percent": 52.987139236028426,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.5609500494372385,
+            "equivalent_percent": 50.093598913031315,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.5232687094129275,
+            "equivalent_percent": 53.43273105521612,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.5547587181528773,
+            "equivalent_percent": 50.64224376698786,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-0288.wav": {
+          "graph_pitch": {
+            "estoi": 0.47739741358534266,
+            "equivalent_percent": 60.310189984463406,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.5018797343362554,
+            "equivalent_percent": 58.322588969997135,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.48232179907460354,
+            "equivalent_percent": 59.91040298331839,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.5100852651585358,
+            "equivalent_percent": 57.65642167513435,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-0336.wav": {
+          "graph_pitch": {
+            "estoi": 0.43575990650775853,
+            "equivalent_percent": 67.82440652413524,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.45974761955142823,
+            "equivalent_percent": 65.4541549543123,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.4395238826796572,
+            "equivalent_percent": 67.45248401472482,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.4607249897690214,
+            "equivalent_percent": 65.35757995825782,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-0384.wav": {
+          "graph_pitch": {
+            "estoi": 0.47366005889903906,
+            "equivalent_percent": 56.13505081250708,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.4904849599772466,
+            "equivalent_percent": 54.642256103277774,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.4663148838362381,
+            "equivalent_percent": 56.786753810411454,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.48259919072827584,
+            "equivalent_percent": 55.34192349260431,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-0432.wav": {
+          "graph_pitch": {
+            "estoi": 0.5032953493483184,
+            "equivalent_percent": 55.95034778803408,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.5343355693504336,
+            "equivalent_percent": 53.2861708741253,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.5053822392454929,
+            "equivalent_percent": 55.771230375672225,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.5285014384269234,
+            "equivalent_percent": 53.78691335978029,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-0480.wav": {
+          "graph_pitch": {
+            "estoi": 0.44389929335185846,
+            "equivalent_percent": 63.43620052236973,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.442647574670286,
+            "equivalent_percent": 63.54564261521148,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.44995049868771014,
+            "equivalent_percent": 62.90712271445622,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.44654541906758044,
+            "equivalent_percent": 63.20484060059628,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-0528.wav": {
+          "graph_pitch": {
+            "estoi": 0.5349063402209657,
+            "equivalent_percent": 49.61436632753778,
+            "bracket": [
+              25,
+              50
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.5621997444990565,
+            "equivalent_percent": 46.7208005397384,
+            "bracket": [
+              25,
+              50
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.5353308687448195,
+            "equivalent_percent": 49.56935907230307,
+            "bracket": [
+              25,
+              50
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.5607197608374754,
+            "equivalent_percent": 46.8777040189094,
+            "bracket": [
+              25,
+              50
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-0576.wav": {
+          "graph_pitch": {
+            "estoi": 0.438357758911996,
+            "equivalent_percent": null,
+            "bracket": [
+              75,
+              null
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.4496142492890345,
+            "equivalent_percent": null,
+            "bracket": [
+              75,
+              null
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.44477071766883713,
+            "equivalent_percent": null,
+            "bracket": [
+              75,
+              null
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.4471347384651433,
+            "equivalent_percent": null,
+            "bracket": [
+              75,
+              null
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-0624.wav": {
+          "graph_pitch": {
+            "estoi": 0.539767424732473,
+            "equivalent_percent": 49.01964888349285,
+            "bracket": [
+              25,
+              50
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.5590887863340658,
+            "equivalent_percent": 46.997455147379355,
+            "bracket": [
+              25,
+              50
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.5413568673546049,
+            "equivalent_percent": 48.85329617084955,
+            "bracket": [
+              25,
+              50
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.5567138289928208,
+            "equivalent_percent": 47.24602064488582,
+            "bracket": [
+              25,
+              50
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-0672.wav": {
+          "graph_pitch": {
+            "estoi": 0.5503864209337346,
+            "equivalent_percent": 49.530893578889234,
+            "bracket": [
+              25,
+              50
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.5714067784796923,
+            "equivalent_percent": 47.43592046812637,
+            "bracket": [
+              25,
+              50
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.5602998895461246,
+            "equivalent_percent": 48.54287755052521,
+            "bracket": [
+              25,
+              50
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.5767764332165077,
+            "equivalent_percent": 46.90075914829088,
+            "bracket": [
+              25,
+              50
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-0720.wav": {
+          "graph_pitch": {
+            "estoi": 0.49825289074064333,
+            "equivalent_percent": 58.34344575480016,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.5189395585556075,
+            "equivalent_percent": 56.59834285055904,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.48895135732707673,
+            "equivalent_percent": 59.12811214569029,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.5061112193830134,
+            "equivalent_percent": 57.68052641665711,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-0768.wav": {
+          "graph_pitch": {
+            "estoi": 0.5407726312311177,
+            "equivalent_percent": 54.63994174911714,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.5666045927630219,
+            "equivalent_percent": 52.55181588638704,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.5525645269168954,
+            "equivalent_percent": 53.686744202671555,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.5684303321082055,
+            "equivalent_percent": 52.40423229926482,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-0816.wav": {
+          "graph_pitch": {
+            "estoi": 0.4902593378944234,
+            "equivalent_percent": 57.929085935520874,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.4898330136020407,
+            "equivalent_percent": 57.97316124088182,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.48293641631405504,
+            "equivalent_percent": 58.68616220482081,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.48533540874455405,
+            "equivalent_percent": 58.43814367568211,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-0864.wav": {
+          "graph_pitch": {
+            "estoi": 0.43884736236472527,
+            "equivalent_percent": 59.58940488383045,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.4515792344037244,
+            "equivalent_percent": 58.541419081501346,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.4401689521458738,
+            "equivalent_percent": 59.480622190845125,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.4519618707896723,
+            "equivalent_percent": 58.50992351677217,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-0912.wav": {
+          "graph_pitch": {
+            "estoi": 0.5464802947188441,
+            "equivalent_percent": 46.549522884841565,
+            "bracket": [
+              25,
+              50
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.5541701302242003,
+            "equivalent_percent": 45.66468999243707,
+            "bracket": [
+              25,
+              50
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.5471879259019564,
+            "equivalent_percent": 46.468099121475916,
+            "bracket": [
+              25,
+              50
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.5521424551329746,
+            "equivalent_percent": 45.898004946258396,
+            "bracket": [
+              25,
+              50
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-0960.wav": {
+          "graph_pitch": {
+            "estoi": 0.44366807220249893,
+            "equivalent_percent": 57.72773651903737,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.47596872074473534,
+            "equivalent_percent": 54.843000693875545,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.44486806675222657,
+            "equivalent_percent": 57.620566309650656,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.4741495279984145,
+            "equivalent_percent": 55.00547082141259,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-1008.wav": {
+          "graph_pitch": {
+            "estoi": 0.44564828834499004,
+            "equivalent_percent": 61.35903735911235,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.4740948355575971,
+            "equivalent_percent": 59.265406369715286,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.4503006980619681,
+            "equivalent_percent": 61.016625709429945,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.4764181129977517,
+            "equivalent_percent": 59.09441599927346,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-1056.wav": {
+          "graph_pitch": {
+            "estoi": 0.4875722647287069,
+            "equivalent_percent": 55.24535760990192,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.5227649221218735,
+            "equivalent_percent": 52.23912452234709,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.4994926613367716,
+            "equivalent_percent": 54.227091489796464,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.5320712113421728,
+            "equivalent_percent": 51.44416112234392,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-1104.wav": {
+          "graph_pitch": {
+            "estoi": 0.5022759935270399,
+            "equivalent_percent": 53.62213776975752,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.5228233642557477,
+            "equivalent_percent": 51.666006455797984,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.50301388404396,
+            "equivalent_percent": 53.551889816115235,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.5191545438695953,
+            "equivalent_percent": 52.01528201700733,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-1152.wav": {
+          "graph_pitch": {
+            "estoi": 0.420665674773223,
+            "equivalent_percent": 65.51038468642906,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.4453558050978921,
+            "equivalent_percent": 63.48636548543685,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.43094178983035114,
+            "equivalent_percent": 64.66798110598091,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.4485877530269899,
+            "equivalent_percent": 63.22142056294833,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-1200.wav": {
+          "graph_pitch": {
+            "estoi": 0.4577911773077473,
+            "equivalent_percent": 63.18552570126769,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.4782126795785617,
+            "equivalent_percent": 61.713382480620695,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.46030264422965383,
+            "equivalent_percent": 63.00447932407497,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.47867691318031647,
+            "equivalent_percent": 61.67991685499938,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-1248.wav": {
+          "graph_pitch": {
+            "estoi": 0.5444670263190131,
+            "equivalent_percent": 44.95797065303576,
+            "bracket": [
+              25,
+              50
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.5498602256595553,
+            "equivalent_percent": 44.45845402167224,
+            "bracket": [
+              25,
+              50
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.5312157252801258,
+            "equivalent_percent": 46.18530249044258,
+            "bracket": [
+              25,
+              50
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.5213539754788434,
+            "equivalent_percent": 47.09869502964571,
+            "bracket": [
+              25,
+              50
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-1296.wav": {
+          "graph_pitch": {
+            "estoi": 0.4223996206881672,
+            "equivalent_percent": 59.092611244730506,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.4478077059674055,
+            "equivalent_percent": 56.33610095937421,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.4304438407020155,
+            "equivalent_percent": 58.219897895332196,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.45094539158434355,
+            "equivalent_percent": 55.99569503817827,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-1344.wav": {
+          "graph_pitch": {
+            "estoi": 0.4914164253374796,
+            "equivalent_percent": 54.11847633915619,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.5116201862778964,
+            "equivalent_percent": 52.29945816812529,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.4967027173169089,
+            "equivalent_percent": 53.64253222180521,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.5054099491150968,
+            "equivalent_percent": 52.85858843495326,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-1392.wav": {
+          "graph_pitch": {
+            "estoi": 0.4616759415497594,
+            "equivalent_percent": 55.385276357499855,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.4795069001742747,
+            "equivalent_percent": 53.17960957680105,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.45375783912957807,
+            "equivalent_percent": 56.364735501684784,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.4627537385734266,
+            "equivalent_percent": 55.251954243894005,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-1440.wav": {
+          "graph_pitch": {
+            "estoi": 0.47700971063823466,
+            "equivalent_percent": 61.973945103972895,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.49520425354149233,
+            "equivalent_percent": 59.946804981428066,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.4829209769903455,
+            "equivalent_percent": 61.31534294720932,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.49542011711132306,
+            "equivalent_percent": 59.92275459963357,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "kss-shard0-row-1488.wav": {
+          "graph_pitch": {
+            "estoi": 0.49026037045454646,
+            "equivalent_percent": 57.983204801999484,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.5122698459747682,
+            "equivalent_percent": 56.02817285873153,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.483038907268863,
+            "equivalent_percent": 58.6246644856786,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.5014729303902614,
+            "equivalent_percent": 56.98722864527604,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "full_programme": {
+          "graph_pitch": {
+            "estoi": 0.4724779943041356,
+            "equivalent_percent": 57.9758947493615,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.4920606612381502,
+            "equivalent_percent": 56.15691198757332,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.4731986969222413,
+            "equivalent_percent": 57.9089505663691,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.4892286228429887,
+            "equivalent_percent": 56.419972633954075,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        }
+      }
+    },
+    "fleurs": {
+      "utterances": 24,
+      "reference_raw": "c336631b9dca8e5ff88fd595598fa4c9dac05af8a565081b748581cf4c66972a",
+      "reference_wav": "b8b2eb0f972f876286432b673a5f215403b41ed33912d225671f0b155e732a19",
+      "clean_stream": "19bcb386dbdec7903524bfb3062927fb6f13ac5f0f9cf8b5ef922c49e2c7c207",
+      "reading_manifest": "4f22ca97c7f4c2ab8d85587b61bffd30acfe362aa8632feccdfe24b72afc3e59",
+      "maximum_estoi_difference_from_station_score_receipts": {
+        "graph_pitch": 5.551115123125783e-17,
+        "graph": 5.551115123125783e-17,
+        "bundled_pitch": 5.551115123125783e-17,
+        "bundled": 1.1102230246251565e-16
+      },
+      "samples_checked": 10022400,
+      "rates": [
+        0,
+        25,
+        50,
+        75
+      ],
+      "uncensored_median_per_reader": true,
+      "summary": {
+        "graph_pitch": {
+          "count": 24,
+          "median_estoi": 0.34589733984754795,
+          "median_equivalent_percent": 66.33326443593427,
+          "finite_percent_range": [
+            57.63460027401135,
+            74.15077404493934
+          ],
+          "censored_above_75": 2,
+          "above_25_to_50": 0,
+          "above_50_to_75": 22,
+          "at_mean_25": 0,
+          "at_median_25": 0,
+          "at_all_25": 0,
+          "at_060": 0
+        },
+        "graph": {
+          "count": 24,
+          "median_estoi": 0.3705045502435047,
+          "median_equivalent_percent": 63.691745805124995,
+          "finite_percent_range": [
+            55.29192746266039,
+            71.95849540135207
+          ],
+          "censored_above_75": 2,
+          "above_25_to_50": 0,
+          "above_50_to_75": 22,
+          "at_mean_25": 0,
+          "at_median_25": 0,
+          "at_all_25": 0,
+          "at_060": 0
+        },
+        "bundled_pitch": {
+          "count": 24,
+          "median_estoi": 0.3506177381059766,
+          "median_equivalent_percent": 66.19785319937628,
+          "finite_percent_range": [
+            57.189304462507394,
+            74.5134050541669
+          ],
+          "censored_above_75": 2,
+          "above_25_to_50": 0,
+          "above_50_to_75": 22,
+          "at_mean_25": 0,
+          "at_median_25": 0,
+          "at_all_25": 0,
+          "at_060": 0
+        },
+        "bundled": {
+          "count": 24,
+          "median_estoi": 0.3591039972073035,
+          "median_equivalent_percent": 64.3894223607298,
+          "finite_percent_range": [
+            55.498924007578964,
+            72.77033242217436
+          ],
+          "censored_above_75": 2,
+          "above_25_to_50": 0,
+          "above_50_to_75": 22,
+          "at_mean_25": 0,
+          "at_median_25": 0,
+          "at_all_25": 0,
+          "at_060": 0
+        }
+      },
+      "paired": {
+        "graph": {
+          "complete_count": 24,
+          "improved_estoi": 24,
+          "median_estoi_gain": 0.02355129654902402,
+          "both_uncensored": 22,
+          "both_uncensored_median_erasure_reduction_points": 2.266191036882887,
+          "all_readings_median_erasure_reduction_bounds_points": [
+            2.2531154279683747,
+            2.283733468478534
+          ]
+        },
+        "bundled": {
+          "complete_count": 24,
+          "improved_estoi": 23,
+          "median_estoi_gain": 0.01874614134594249,
+          "both_uncensored": 22,
+          "both_uncensored_median_erasure_reduction_points": 1.778376353481594,
+          "all_readings_median_erasure_reduction_bounds_points": [
+            1.7538043563581027,
+            1.8701023096903278
+          ]
+        }
+      },
+      "graph_minus_bundled": {
+        "complete_count": 24,
+        "improved_estoi": 13,
+        "median_estoi_gain": 0.0012052521580226683,
+        "both_uncensored": 22,
+        "both_uncensored_median_erasure_reduction_points": 0.1694206412420236,
+        "all_readings_median_erasure_reduction_bounds_points": [
+          0.10615081839445395,
+          0.2693475089757378
+        ]
+      },
+      "readings": {
+        "5267577748770289706.wav": {
+          "graph_pitch": {
+            "estoi": 0.3528633810847723,
+            "equivalent_percent": 65.66822399009783,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.37507919643262166,
+            "equivalent_percent": 63.12340906226084,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.3437565407068509,
+            "equivalent_percent": 66.71140980057974,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.3617787866947787,
+            "equivalent_percent": 64.64696697437176,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "6040172277837596291.wav": {
+          "graph_pitch": {
+            "estoi": 0.26940663469613807,
+            "equivalent_percent": 69.11423241767119,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.2895641584679087,
+            "equivalent_percent": 67.10908610826735,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.276611964353231,
+            "equivalent_percent": 68.3974906028759,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.29386006352695054,
+            "equivalent_percent": 66.68175593258624,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "4480529528064083231.wav": {
+          "graph_pitch": {
+            "estoi": 0.38156806073224,
+            "equivalent_percent": 66.73957206013428,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.43864263428921024,
+            "equivalent_percent": 60.66305924444322,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.416928864565281,
+            "equivalent_percent": 62.97484173849406,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.4546212664551314,
+            "equivalent_percent": 58.961875037845225,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "2996178746841152568.wav": {
+          "graph_pitch": {
+            "estoi": 0.21846379551266085,
+            "equivalent_percent": 74.15077404493934,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.2440812373539896,
+            "equivalent_percent": 71.95849540135207,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.2142263420229218,
+            "equivalent_percent": 74.5134050541669,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.23459467517523216,
+            "equivalent_percent": 72.77033242217436,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "3090147054428629100.wav": {
+          "graph_pitch": {
+            "estoi": 0.17643766361325355,
+            "equivalent_percent": null,
+            "bracket": [
+              75,
+              null
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.19122206744449705,
+            "equivalent_percent": null,
+            "bracket": [
+              75,
+              null
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.18949107159842127,
+            "equivalent_percent": null,
+            "bracket": [
+              75,
+              null
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.19989443206590937,
+            "equivalent_percent": null,
+            "bracket": [
+              75,
+              null
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "6804957008394895378.wav": {
+          "graph_pitch": {
+            "estoi": 0.33018821367399065,
+            "equivalent_percent": 64.7902452218521,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.3533180146962832,
+            "equivalent_percent": 62.51101872269834,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.3310236062313026,
+            "equivalent_percent": 64.70792506475321,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.35250153065198153,
+            "equivalent_percent": 62.591475621921774,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "7301951290742131524.wav": {
+          "graph_pitch": {
+            "estoi": 0.300636382531426,
+            "equivalent_percent": 67.59762368683221,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.319769138168653,
+            "equivalent_percent": 65.62284451094442,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.2947575947237496,
+            "equivalent_percent": 68.20440025170267,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.3084487447888425,
+            "equivalent_percent": 66.79127406354951,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "9650450932720713991.wav": {
+          "graph_pitch": {
+            "estoi": 0.3172697274961423,
+            "equivalent_percent": 69.49464798522918,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.34265272600918767,
+            "equivalent_percent": 66.86953178162841,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.3108848021977676,
+            "equivalent_percent": 70.15497859396044,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.3340233447434749,
+            "equivalent_percent": 67.76198460102361,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "8005392133705957475.wav": {
+          "graph_pitch": {
+            "estoi": 0.25163988637075957,
+            "equivalent_percent": 72.20353739323808,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.27093887679717266,
+            "equivalent_percent": 70.4375943051825,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.2585179437085825,
+            "equivalent_percent": 71.57416468789933,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.2732382814876759,
+            "equivalent_percent": 70.22718859327131,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "5923454823854736429.wav": {
+          "graph_pitch": {
+            "estoi": 0.3152742199623335,
+            "equivalent_percent": 71.3431334377577,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.3387497395551058,
+            "equivalent_percent": 69.08997786314569,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.3095550540909958,
+            "equivalent_percent": 71.89205293724783,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.3266642513350689,
+            "equivalent_percent": 70.24993025726725,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "369328234568048938.wav": {
+          "graph_pitch": {
+            "estoi": 0.4499827647914688,
+            "equivalent_percent": 62.60789781677665,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.4927536985021315,
+            "equivalent_percent": 58.888881164783115,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.45981273021040253,
+            "equivalent_percent": 61.7531630258824,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.4942222518928395,
+            "equivalent_percent": 58.76118756446728,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "9124817495941093102.wav": {
+          "graph_pitch": {
+            "estoi": 0.37676791084593697,
+            "equivalent_percent": 61.884979022676625,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.37738389307411147,
+            "equivalent_percent": 61.83148016851334,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.35747893550510224,
+            "equivalent_percent": 63.56025150866494,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.35642920771982833,
+            "equivalent_percent": 63.65142172612713,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "6536817760890062099.wav": {
+          "graph_pitch": {
+            "estoi": 0.3914270653670796,
+            "equivalent_percent": 61.04545129178433,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.41087063169972504,
+            "equivalent_percent": 59.06065512045701,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.3853418570721244,
+            "equivalent_percent": 61.66662839062127,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.40031412276326844,
+            "equivalent_percent": 60.138261880513305,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "3988998781452247698.wav": {
+          "graph_pitch": {
+            "estoi": 0.2816767861510253,
+            "equivalent_percent": 72.50227562901682,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.30636565579625613,
+            "equivalent_percent": 70.06911430384201,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.2939787751997161,
+            "equivalent_percent": 71.28987812333432,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.31028982262881577,
+            "equivalent_percent": 69.68237602429659,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "6183335598898873452.wav": {
+          "graph_pitch": {
+            "estoi": 0.4142545427738233,
+            "equivalent_percent": 61.38842496286229,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.45389308245769294,
+            "equivalent_percent": 57.178340637881504,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.4237755271787929,
+            "equivalent_percent": 60.377183188532726,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.45571804423477447,
+            "equivalent_percent": 56.984507993373,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "7730684013632204177.wav": {
+          "graph_pitch": {
+            "estoi": 0.31567681105610773,
+            "equivalent_percent": 67.23071018019095,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.3378132927226403,
+            "equivalent_percent": 65.32925948069693,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.3058800970421445,
+            "equivalent_percent": 68.07221557364994,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.326422633649204,
+            "equivalent_percent": 66.30767949292627,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "3430862517673547101.wav": {
+          "graph_pitch": {
+            "estoi": 0.45903076076922766,
+            "equivalent_percent": 57.63460027401135,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.48265783427450343,
+            "equivalent_percent": 55.29192746266039,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.4635218005845265,
+            "equivalent_percent": 57.189304462507394,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.48057016647965295,
+            "equivalent_percent": 55.498924007578964,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "7931296107475066465.wav": {
+          "graph_pitch": {
+            "estoi": 0.19074282497626485,
+            "equivalent_percent": null,
+            "bracket": [
+              75,
+              null
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.21151299109947239,
+            "equivalent_percent": null,
+            "bracket": [
+              75,
+              null
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.20240765662978893,
+            "equivalent_percent": null,
+            "bracket": [
+              75,
+              null
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.21872260504462673,
+            "equivalent_percent": null,
+            "bracket": [
+              75,
+              null
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "4125151192085206272.wav": {
+          "graph_pitch": {
+            "estoi": 0.42541329375235526,
+            "equivalent_percent": 62.96203845472393,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.45184227508120467,
+            "equivalent_percent": 60.70896317339919,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.4402807276174932,
+            "equivalent_percent": 61.694587117062746,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.46130375341017227,
+            "equivalent_percent": 59.90237049082323,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "3761094796356958398.wav": {
+          "graph_pitch": {
+            "estoi": 0.4325008647341941,
+            "equivalent_percent": 63.05634039970561,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.45657198321291836,
+            "equivalent_percent": 60.817838881590305,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.42284476388294345,
+            "equivalent_percent": 63.954312649466424,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.4496379340950233,
+            "equivalent_percent": 61.46267304211399,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "9016764989689517950.wav": {
+          "graph_pitch": {
+            "estoi": 0.3389312986103236,
+            "equivalent_percent": 70.79875193554972,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.36592990405438774,
+            "equivalent_percent": 68.0975264557897,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.3637376083227511,
+            "equivalent_percent": 68.31686686215755,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.3832076450267083,
+            "equivalent_percent": 66.36887886901641,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "7368932782625977247.wav": {
+          "graph_pitch": {
+            "estoi": 0.4350500035589985,
+            "equivalent_percent": 63.52385732727244,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.469092385317407,
+            "equivalent_percent": 60.57291049369185,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.44477018144568714,
+            "equivalent_percent": 62.681268569525514,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.4695065212438861,
+            "equivalent_percent": 60.53701132806977,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "8263960249908188145.wav": {
+          "graph_pitch": {
+            "estoi": 0.4006999555301957,
+            "equivalent_percent": 65.67169903853093,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.4252083310146572,
+            "equivalent_percent": 63.38345860072763,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.4005650283971938,
+            "equivalent_percent": 65.68429659817284,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.42165564896673524,
+            "equivalent_percent": 63.71515707376053,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "7084944797691584975.wav": {
+          "graph_pitch": {
+            "estoi": 0.42465783709377786,
+            "equivalent_percent": 65.92695681173427,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.44795460008597315,
+            "equivalent_percent": 64.00003300952235,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.4286469871043496,
+            "equivalent_percent": 65.59700590359567,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.4463605798142295,
+            "equivalent_percent": 64.13187774708783,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        },
+        "full_programme": {
+          "graph_pitch": {
+            "estoi": 0.33155657375192304,
+            "equivalent_percent": 68.23053869962128,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "graph": {
+            "estoi": 0.3566567999201032,
+            "equivalent_percent": 65.83557402269894,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled_pitch": {
+            "estoi": 0.33563802982960744,
+            "equivalent_percent": 67.84110224311412,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          },
+          "bundled": {
+            "estoi": 0.35561091118987354,
+            "equivalent_percent": 65.9353686041544,
+            "bracket": [
+              50,
+              75
+            ],
+            "at_mean_25": false,
+            "at_median_25": false,
+            "at_all_25": false,
+            "at_060": false
+          }
+        }
+      }
+    }
+  }
+}

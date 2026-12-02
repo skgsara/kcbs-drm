@@ -1,0 +1,804 @@
+{
+  "protocol_sha256": "cf7dfd2843e25e7ae59dc8660fd9c8535a33bc745e6c7973d8eb31fc771baaeb",
+  "fit_sha256": "8c8a3d4051e65ce166d8d0695f1122b8ff09fd94b3f8b5f4ca5558f1cd5afc75",
+  "parent_native_sha256": "236b68d71b7dd217858549fc4e61c90ff2ef8b2a798aa4a06cbd20ea895d2ffe",
+  "previous_registry_sha256": "e7802abf46de68bda57dfd3a181efb356b3da4b6c5d5c289df7211e477a6c957",
+  "forecast_sha256": "4537145209f5ec176a31776c9cbf31f0fb96efa62c293ec533d9148a623be3d4",
+  "sources": {
+    "address": {
+      "projection": {
+        "path": "work/dec02-spectrum/north-korean-narration/prepared/address/trimmed.npz",
+        "sha256": "86799d86f8396024e3207cfcf8c3e312e4f3a2eb233be45ab6b504c5cc5b20a7"
+      },
+      "source": {
+        "path": "work/dec02-spectrum/north-korean-narration/baseline/address/protected.wav",
+        "sha256": "8bb5369749cf1cec90c467786137b8a309055d97c19beccee940ce9d911f0816",
+        "samples": 3072000,
+        "clipped": 0
+      },
+      "stock": {
+        "path": "work/dec02-spectrum/north-korean-narration/prepared/address/evaluation-stock.pcm",
+        "sha256": "7f03b77d136d9b29eb80b665223dac22bbe30bed3dad4e9c44d688992bbb4664"
+      },
+      "first_native_word": 90000000,
+      "files": {
+        "source": {
+          "path": "work/dec02-spectrum/north-korean-narration/baseline/address/protected.wav",
+          "sha256": "8bb5369749cf1cec90c467786137b8a309055d97c19beccee940ce9d911f0816",
+          "samples": 3072000,
+          "clipped": 0
+        },
+        "matched": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/address/matched.wav",
+          "sha256": "edd77f2a6d6c42cbbdabe8fef805861ce86ffc6ac0d5b0f9e863d72db057ebcb",
+          "samples": 3072000,
+          "clipped": 0
+        },
+        "flipped": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/address/flipped.wav",
+          "sha256": "822b2af0f73e18695e2fb5b82d85824d2b1faf89102dba25fc5389efc7feec47",
+          "samples": 3072000,
+          "clipped": 0
+        },
+        "displaced": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/address/displaced.wav",
+          "sha256": "e265222b6daf33ef8bd72b00c0592d2767f3a250b4e279e0b7e6ab2c5fdf1eaf",
+          "samples": 3072000,
+          "clipped": 0
+        }
+      },
+      "fields": {
+        "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/address/fields.npz",
+        "sha256": "22eaa722641645f3da9f1ec4048c97fced26dc0f902717a840d4ee7777e53001"
+      }
+    },
+    "snow": {
+      "projection": {
+        "path": "work/dec02-spectrum/north-korean-narration/prepared/snow/trimmed.npz",
+        "sha256": "15d55a7718738f11fc45149171fc46a95ceca7879f3029a1424ac05d56aaf80e"
+      },
+      "source": {
+        "path": "work/dec02-spectrum/north-korean-narration/baseline/snow/protected.wav",
+        "sha256": "6d664d8fcce09edcaf8b9c7f167657c43bb1fadca35a49cae2bc2b7013f23183",
+        "samples": 3072000,
+        "clipped": 0
+      },
+      "stock": {
+        "path": "work/dec02-spectrum/north-korean-narration/prepared/snow/evaluation-stock.pcm",
+        "sha256": "bc0ee3bd9b9de5cdf7ba20d865fea693e800cbb1da49204aa89a8892480cead1"
+      },
+      "first_native_word": 90000000,
+      "files": {
+        "source": {
+          "path": "work/dec02-spectrum/north-korean-narration/baseline/snow/protected.wav",
+          "sha256": "6d664d8fcce09edcaf8b9c7f167657c43bb1fadca35a49cae2bc2b7013f23183",
+          "samples": 3072000,
+          "clipped": 0
+        },
+        "matched": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/snow/matched.wav",
+          "sha256": "94d28052ca20bc51263a3a832691c7c53b09c370f65de6874ed8189a28951e9a",
+          "samples": 3072000,
+          "clipped": 0
+        },
+        "flipped": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/snow/flipped.wav",
+          "sha256": "190e371c8fe52af26bca1f8aee65c7444a2b36885be86ebc7e44f1af4b6823c7",
+          "samples": 3072000,
+          "clipped": 0
+        },
+        "displaced": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/snow/displaced.wav",
+          "sha256": "bb0de0e0eb2aeeb7f50ab301f26fdd4fd33f8385417cf81c17125425b8e5858a",
+          "samples": 3072000,
+          "clipped": 0
+        }
+      },
+      "fields": {
+        "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/snow/fields.npz",
+        "sha256": "f464737e93cff6558b47a14cf70f1009881db8cc69a8113e17f1723aa1695ddf"
+      }
+    },
+    "weather": {
+      "projection": {
+        "path": "work/dec02-spectrum/north-korean-narration/prepared/weather/trimmed.npz",
+        "sha256": "d49e33c31106441b9ff6da189b583f243bc7adfa26117e4ee584594a8fc2226c"
+      },
+      "source": {
+        "path": "work/dec02-spectrum/north-korean-narration/baseline/weather/protected.wav",
+        "sha256": "4ebf2f4b43f846bd4e12e8e8cc2f2681f0ccda67fbbb19aa4d3e0f80c5a4df7d",
+        "samples": 3072000,
+        "clipped": 0
+      },
+      "stock": {
+        "path": "work/dec02-spectrum/north-korean-narration/prepared/weather/evaluation-stock.pcm",
+        "sha256": "415d02d85ecf2d5dc7c70092a7fa06ea365a37c33c9f5b41c488897a01a0667a"
+      },
+      "first_native_word": 90000000,
+      "files": {
+        "source": {
+          "path": "work/dec02-spectrum/north-korean-narration/baseline/weather/protected.wav",
+          "sha256": "4ebf2f4b43f846bd4e12e8e8cc2f2681f0ccda67fbbb19aa4d3e0f80c5a4df7d",
+          "samples": 3072000,
+          "clipped": 0
+        },
+        "matched": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/weather/matched.wav",
+          "sha256": "2e43ad31370eead1e0436ecdb212c2774ad9bbef047fd6808ac83a7d1770c66d",
+          "samples": 3072000,
+          "clipped": 0
+        },
+        "flipped": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/weather/flipped.wav",
+          "sha256": "ee3aa1af1aadcbd3232eb4d72c674736a45580f0740ff0bc061c7e5fc1a6ff4c",
+          "samples": 3072000,
+          "clipped": 0
+        },
+        "displaced": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/weather/displaced.wav",
+          "sha256": "8a095f9df39b11847ce46074383f19e853f0d598b3a4ddf5d3cce046fe5a1467",
+          "samples": 3072000,
+          "clipped": 0
+        }
+      },
+      "fields": {
+        "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/weather/fields.npz",
+        "sha256": "de120459656868ec990a82f9b2455a1a00128e3523ad7a6714a3f4ac4fd57d6d"
+      }
+    },
+    "un-floor": {
+      "projection": {
+        "path": "work/dec02-spectrum/north-korean-narration/prepared/un-floor/trimmed.npz",
+        "sha256": "b1116f00a4676bf5d4b1b3b9835261680ac7379bda42306eac1e378652a4b304"
+      },
+      "source": {
+        "path": "work/dec02-spectrum/north-korean-narration/baseline/un-floor/protected.wav",
+        "sha256": "c63952e13054c0cc3134a4c896bba28e465e812fa31eda4dacf33224ab10bdc4",
+        "samples": 3072000,
+        "clipped": 0
+      },
+      "stock": {
+        "path": "work/dec02-spectrum/north-korean-narration/prepared/un-floor/evaluation-stock.pcm",
+        "sha256": "a9ac984da68a02a405d02a7c05c9082193c131b8c6d855adbee5584de867d9bd"
+      },
+      "first_native_word": 90000000,
+      "files": {
+        "source": {
+          "path": "work/dec02-spectrum/north-korean-narration/baseline/un-floor/protected.wav",
+          "sha256": "c63952e13054c0cc3134a4c896bba28e465e812fa31eda4dacf33224ab10bdc4",
+          "samples": 3072000,
+          "clipped": 0
+        },
+        "matched": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/un-floor/matched.wav",
+          "sha256": "5fbb461ae7cd803fcb9c4342fceb47c0090df5c102777f38f3891d3d2c5313c9",
+          "samples": 3072000,
+          "clipped": 0
+        },
+        "flipped": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/un-floor/flipped.wav",
+          "sha256": "64a4e89cab414d3853a0da136d9c140006da8786187ff031748d282ef8aba222",
+          "samples": 3072000,
+          "clipped": 0
+        },
+        "displaced": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/un-floor/displaced.wav",
+          "sha256": "628b2f48a9ba7dfe186baa4db9b76446508e9812e82acfd7c869545a1e80cea0",
+          "samples": 3072000,
+          "clipped": 0
+        }
+      },
+      "fields": {
+        "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/un-floor/fields.npz",
+        "sha256": "bd63b1fe4924c02660e971aa2ec9eb26eac65747be297a8044078dae4ad055fc"
+      }
+    },
+    "oct08": {
+      "projection": {
+        "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct08/trimmed.npz",
+        "sha256": "92da6efb741984b2756969e6f8e93aabdf09cb47f5e615df007a317b8798fa1c"
+      },
+      "source": {
+        "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct08/protected.wav",
+        "sha256": "b3abfcf4da2b07ec3b5e4a01411ce3ccac490fee2caa968196a0be9ffab2c877",
+        "samples": 768000,
+        "clipped": 0
+      },
+      "stock": {
+        "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct08/stock.pcm",
+        "sha256": "a00971bff671825598ed0e91cb94cd7f90c3b9036ca5a04841fc6684ac19d7a5"
+      },
+      "first_native_word": 90000000,
+      "files": {
+        "source": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct08/protected.wav",
+          "sha256": "b3abfcf4da2b07ec3b5e4a01411ce3ccac490fee2caa968196a0be9ffab2c877",
+          "samples": 768000,
+          "clipped": 0
+        },
+        "matched": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/oct08/matched.wav",
+          "sha256": "c5ec73a32f8d469f2738aa56c973e281364e1012822d2ef622738233b906faeb",
+          "samples": 768000,
+          "clipped": 0
+        },
+        "flipped": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/oct08/flipped.wav",
+          "sha256": "96195c7c6dea90ccfd8e49b8455be557dc5799db5258f59ed13c121511b5a213",
+          "samples": 768000,
+          "clipped": 0
+        },
+        "displaced": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/oct08/displaced.wav",
+          "sha256": "953550a3270e0d54079625879b6a23e74d896f593ec873a9be21b2a5d4bb3491",
+          "samples": 768000,
+          "clipped": 0
+        }
+      },
+      "fields": {
+        "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/oct08/fields.npz",
+        "sha256": "3d0e6ebcfaa898d6b0f4d06334c31c7c6eb2af5e222ce3354e244c28215ff4ca"
+      }
+    },
+    "oct09": {
+      "projection": {
+        "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct09/trimmed.npz",
+        "sha256": "74d93dfc4892475d7c5996a1741ec828657326e5fe1879aad6041ca3b96ac15f"
+      },
+      "source": {
+        "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct09/protected.wav",
+        "sha256": "044c0b732f841c25df119966e93b3b715aed9023da0acf0d340dffe7dd2077ae",
+        "samples": 768000,
+        "clipped": 0
+      },
+      "stock": {
+        "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct09/stock.pcm",
+        "sha256": "70228132635661acf4d445586dce79993c6741b111fce985d290620b4a521fce"
+      },
+      "first_native_word": 90000000,
+      "files": {
+        "source": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct09/protected.wav",
+          "sha256": "044c0b732f841c25df119966e93b3b715aed9023da0acf0d340dffe7dd2077ae",
+          "samples": 768000,
+          "clipped": 0
+        },
+        "matched": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct09/protected.wav",
+          "sha256": "044c0b732f841c25df119966e93b3b715aed9023da0acf0d340dffe7dd2077ae",
+          "samples": 768000,
+          "clipped": 0
+        },
+        "flipped": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct09/protected.wav",
+          "sha256": "044c0b732f841c25df119966e93b3b715aed9023da0acf0d340dffe7dd2077ae",
+          "samples": 768000,
+          "clipped": 0
+        },
+        "displaced": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct09/protected.wav",
+          "sha256": "044c0b732f841c25df119966e93b3b715aed9023da0acf0d340dffe7dd2077ae",
+          "samples": 768000,
+          "clipped": 0
+        }
+      },
+      "fields": {
+        "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/oct09/fields.npz",
+        "sha256": "c3b08effa5093d1ad5be20f82b71f80bb9a9cdae307bade0b03e169fcff25d0a"
+      }
+    },
+    "hourly": {
+      "projection": {
+        "path": "work/dec02-spectrum/rank-one-envelope/aircheck/hourly/trimmed.npz",
+        "sha256": "1b186399d82ed599edd011ce63610c6e19bd750d5da228d9dfeeb840fd247e09"
+      },
+      "source": {
+        "path": "work/dec02-spectrum/rank-one-envelope/aircheck/hourly/protected.wav",
+        "sha256": "2bdc82a47589af09db1813ca3a50d963997f4452d6947fdd58a0e0d45b47cdb0",
+        "samples": 768000,
+        "clipped": 0
+      },
+      "stock": {
+        "path": "work/dec02-spectrum/rank-one-envelope/aircheck/hourly/stock.pcm",
+        "sha256": "e9205b5677e41ed8cd3d3b581d0bb9b7de5e7b50087f6ebdc74d28d2b821a811"
+      },
+      "first_native_word": 90000000,
+      "files": {
+        "source": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/hourly/protected.wav",
+          "sha256": "2bdc82a47589af09db1813ca3a50d963997f4452d6947fdd58a0e0d45b47cdb0",
+          "samples": 768000,
+          "clipped": 0
+        },
+        "matched": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/hourly/protected.wav",
+          "sha256": "2bdc82a47589af09db1813ca3a50d963997f4452d6947fdd58a0e0d45b47cdb0",
+          "samples": 768000,
+          "clipped": 0
+        },
+        "flipped": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/hourly/protected.wav",
+          "sha256": "2bdc82a47589af09db1813ca3a50d963997f4452d6947fdd58a0e0d45b47cdb0",
+          "samples": 768000,
+          "clipped": 0
+        },
+        "displaced": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/hourly/protected.wav",
+          "sha256": "2bdc82a47589af09db1813ca3a50d963997f4452d6947fdd58a0e0d45b47cdb0",
+          "samples": 768000,
+          "clipped": 0
+        }
+      },
+      "fields": {
+        "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/hourly/fields.npz",
+        "sha256": "1046709400e0b2bda6656e002d886d947bea047119143e438375d036e4835c0f"
+      }
+    },
+    "oct04_3205": {
+      "projection": {
+        "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct04_3205/trimmed.npz",
+        "sha256": "3bd86a706729051794681bedfc2f42886cc0012a949831ce96e3781b75e1bbbe"
+      },
+      "source": {
+        "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct04_3205/protected.wav",
+        "sha256": "549d94a9dedd64111ced7adf9207cd94d6f465db380cb5ae1f6cf91c9d73880d",
+        "samples": 768000,
+        "clipped": 0
+      },
+      "stock": {
+        "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct04_3205/stock.pcm",
+        "sha256": "38df1a13eb8eda575f1ec8e4a4bca107976d7d7739b95ba2211188c3cf4f04d0"
+      },
+      "first_native_word": 90000000,
+      "files": {
+        "source": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct04_3205/protected.wav",
+          "sha256": "549d94a9dedd64111ced7adf9207cd94d6f465db380cb5ae1f6cf91c9d73880d",
+          "samples": 768000,
+          "clipped": 0
+        },
+        "matched": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/oct04_3205/matched.wav",
+          "sha256": "fdadbb05cc92865abe2f4ab318dd746b96752b357900de63def26a50db71a538",
+          "samples": 768000,
+          "clipped": 0
+        },
+        "flipped": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/oct04_3205/flipped.wav",
+          "sha256": "9c75fc584ece30fd5bea59209a381ba6a67cab2c6a0e4bf1d38fc476fc509b85",
+          "samples": 768000,
+          "clipped": 0
+        },
+        "displaced": {
+          "path": "work/dec02-spectrum/rank-one-envelope/aircheck/oct04_3205/protected.wav",
+          "sha256": "549d94a9dedd64111ced7adf9207cd94d6f465db380cb5ae1f6cf91c9d73880d",
+          "samples": 768000,
+          "clipped": 0
+        }
+      },
+      "fields": {
+        "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/oct04_3205/fields.npz",
+        "sha256": "fcce7424e6e7b690917980f3f247772c2522c7ee0db650ab6d6270f914e790d8"
+      }
+    },
+    "s05": {
+      "projection": {
+        "path": "work/dec02-spectrum/speaker-diversity/holdouts/s05/projected.npz",
+        "sha256": "ef2de8c5208689d6451ac42e9a9694de426c8cf64aaa1c3ad536cd68c9e80743"
+      },
+      "source": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s05/candidate.wav",
+        "sha256": "b1bf9338144fd5078ef805e1485c6abbe5aff16052316651bd00108f7845bc50",
+        "samples": 1920000,
+        "clipped": 0
+      },
+      "stock": {
+        "path": "work/dec02-spectrum/korean-contrast-abx/stock/s05.pcm",
+        "sha256": "89ebee53a393365b40c7f8c06b65f0ecd2e0d426b8402d4cf5acb3edc7c8e8f7"
+      },
+      "first_native_word": 0,
+      "files": {
+        "source": {
+          "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s05/candidate.wav",
+          "sha256": "b1bf9338144fd5078ef805e1485c6abbe5aff16052316651bd00108f7845bc50",
+          "samples": 1920000,
+          "clipped": 0
+        },
+        "matched": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s05/matched.wav",
+          "sha256": "b94d69127cda916517380fd9c23ab2bdad73e9f850e985cdc1b293601417e91e",
+          "samples": 1920000,
+          "clipped": 0
+        },
+        "flipped": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s05/flipped.wav",
+          "sha256": "247b55ef7cc3809b8e996ca272ba3863b6fb5d7e3a1edd09c9b6a4abb1363173",
+          "samples": 1920000,
+          "clipped": 0
+        },
+        "displaced": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s05/displaced.wav",
+          "sha256": "0fe9ac00de3fd5790b5245342bd0d66550ae57c2ac86968d83ed71d6fa710c6e",
+          "samples": 1920000,
+          "clipped": 0
+        }
+      },
+      "fields": {
+        "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s05/fields.npz",
+        "sha256": "7dd931e12610d434c2b2b94ad4e3730d9d63dffaa4845adef71901c28f1626f1"
+      }
+    },
+    "s10": {
+      "projection": {
+        "path": "work/dec02-spectrum/speaker-diversity/holdouts/s10/projected.npz",
+        "sha256": "b503ff0e1962f3d936fd7be760301bdbce1a516a5f8a980d970c6f5eccc826e6"
+      },
+      "source": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s10/candidate.wav",
+        "sha256": "895a6c33829dd269a5b7e3910747d2a043e613b208b6dbfad586b1a8afd9b123",
+        "samples": 1920000,
+        "clipped": 0
+      },
+      "stock": {
+        "path": "work/dec02-spectrum/korean-contrast-abx/stock/s10.pcm",
+        "sha256": "fd052593fc840d438b232ffc4e7593f9ecd81e676ca58e3060dc60ba829889be"
+      },
+      "first_native_word": 0,
+      "files": {
+        "source": {
+          "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s10/candidate.wav",
+          "sha256": "895a6c33829dd269a5b7e3910747d2a043e613b208b6dbfad586b1a8afd9b123",
+          "samples": 1920000,
+          "clipped": 0
+        },
+        "matched": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s10/matched.wav",
+          "sha256": "e532f6499aff416028516b527aeac1c51518776bbef9a4ce7cbbe39a93fa9110",
+          "samples": 1920000,
+          "clipped": 0
+        },
+        "flipped": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s10/flipped.wav",
+          "sha256": "e674f0c04fa9de7c70bbc47c5fdd18c22312b1889a8e0efc5cb4d0460921eee8",
+          "samples": 1920000,
+          "clipped": 0
+        },
+        "displaced": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s10/displaced.wav",
+          "sha256": "5fa31e17015dd2938ce67fb18fa09a42b8d7031cb3472ca82f7a4d00cb2fcce2",
+          "samples": 1920000,
+          "clipped": 0
+        }
+      },
+      "fields": {
+        "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s10/fields.npz",
+        "sha256": "a0b683d3b663ad12a37654c5f1e87aa9889bc6db85aeebbfda0a0883232d9bdb"
+      }
+    },
+    "s15": {
+      "projection": {
+        "path": "work/dec02-spectrum/speaker-diversity/holdouts/s15/projected.npz",
+        "sha256": "172d452dc7465cae336f85a8b98932b318cbd6a12b042987c8183d48d09bcb49"
+      },
+      "source": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s15/candidate.wav",
+        "sha256": "4a1601c0ae2a6649208a2dbd7acde85c7bf4e9c2a9c32b8eedbbe764dc57061c",
+        "samples": 1920000,
+        "clipped": 0
+      },
+      "stock": {
+        "path": "work/dec02-spectrum/korean-contrast-abx/stock/s15.pcm",
+        "sha256": "8b66e458b4e7deafb49151bef08a8c438f02f12beba1e3cb5941a061455bad6d"
+      },
+      "first_native_word": 0,
+      "files": {
+        "source": {
+          "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s15/candidate.wav",
+          "sha256": "4a1601c0ae2a6649208a2dbd7acde85c7bf4e9c2a9c32b8eedbbe764dc57061c",
+          "samples": 1920000,
+          "clipped": 0
+        },
+        "matched": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s15/matched.wav",
+          "sha256": "49fbd6d74c6fce139a8121c62238421a23131d4f2edb934b275162ed884e41b3",
+          "samples": 1920000,
+          "clipped": 0
+        },
+        "flipped": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s15/flipped.wav",
+          "sha256": "0a77bf6a2f369594ba1e0f59ee47e4076786c86e5318f594f4b63de44200e032",
+          "samples": 1920000,
+          "clipped": 0
+        },
+        "displaced": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s15/displaced.wav",
+          "sha256": "5507d8801f8248928353d0fc0fc0d4c0e6ecdb441ef7349224491d4f233db357",
+          "samples": 1920000,
+          "clipped": 0
+        }
+      },
+      "fields": {
+        "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s15/fields.npz",
+        "sha256": "93f046c421c0865e00498bdde44cd4ff1cb26f664cf1fced7d582c3fb630d5a4"
+      }
+    },
+    "s20": {
+      "projection": {
+        "path": "work/dec02-spectrum/speaker-diversity/holdouts/s20/projected.npz",
+        "sha256": "00abadab0851ea729a06875f5322db6cfaaac8015dc5565cbd0f03d6399550ce"
+      },
+      "source": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s20/candidate.wav",
+        "sha256": "8269af5f89a23f24a4d16c38d2ac2e4925989e7553bd552f5c6dc5a76c98b5ce",
+        "samples": 1920000,
+        "clipped": 0
+      },
+      "stock": {
+        "path": "work/dec02-spectrum/korean-contrast-abx/stock/s20.pcm",
+        "sha256": "4ebdd5b038bdb7742c25ff2fc3adcbe886e2458a77327f6483171adc95806f3d"
+      },
+      "first_native_word": 0,
+      "files": {
+        "source": {
+          "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s20/candidate.wav",
+          "sha256": "8269af5f89a23f24a4d16c38d2ac2e4925989e7553bd552f5c6dc5a76c98b5ce",
+          "samples": 1920000,
+          "clipped": 0
+        },
+        "matched": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s20/matched.wav",
+          "sha256": "f4c0df13e5178f6a145f040396cab3840cc5302339cb1639491bfdac3d240f5d",
+          "samples": 1920000,
+          "clipped": 0
+        },
+        "flipped": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s20/flipped.wav",
+          "sha256": "590e988f29169ec806ed1e9f1f4ca3dfd9c906e27980f7ac339d9e3dd7f27374",
+          "samples": 1920000,
+          "clipped": 0
+        },
+        "displaced": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s20/displaced.wav",
+          "sha256": "3f38539648ff1dbfb3da7dc95bb990adad3a924dfb2b7e318354d420e3cb7889",
+          "samples": 1920000,
+          "clipped": 0
+        }
+      },
+      "fields": {
+        "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s20/fields.npz",
+        "sha256": "58ae3ba3a1f75448a973385a1333d4b4f166968b68f8addaf1280b56f853cd35"
+      }
+    },
+    "s25": {
+      "projection": {
+        "path": "work/dec02-spectrum/speaker-diversity/holdouts/s25/projected.npz",
+        "sha256": "02283c27dec8b0ba2cd87c9dca51562cdf3f511c11882d291334566d4cde76ea"
+      },
+      "source": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s25/candidate.wav",
+        "sha256": "82dfff8dd1a53b5db9c4e33908bc7aa240043a69eca037150046e8a7cf47be45",
+        "samples": 1920000,
+        "clipped": 0
+      },
+      "stock": {
+        "path": "work/dec02-spectrum/korean-contrast-abx/stock/s25.pcm",
+        "sha256": "3cd9691036e4124c9c0b17fd0c5cbfa7d84a6fbf50d8c07e64dc6a6a11c55486"
+      },
+      "first_native_word": 0,
+      "files": {
+        "source": {
+          "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s25/candidate.wav",
+          "sha256": "82dfff8dd1a53b5db9c4e33908bc7aa240043a69eca037150046e8a7cf47be45",
+          "samples": 1920000,
+          "clipped": 0
+        },
+        "matched": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s25/matched.wav",
+          "sha256": "db43562a408810ae1bdb3cefac168818b5be23275b5430a232923920badb319e",
+          "samples": 1920000,
+          "clipped": 0
+        },
+        "flipped": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s25/flipped.wav",
+          "sha256": "acce4002cd473f86ee2fdd999407ae1d095ce7229211020dd021392ab2b7a08a",
+          "samples": 1920000,
+          "clipped": 0
+        },
+        "displaced": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s25/displaced.wav",
+          "sha256": "144a1c44473163146e6507dd32674b0c1555d28ad35ada2de34292131b1220a0",
+          "samples": 1920000,
+          "clipped": 0
+        }
+      },
+      "fields": {
+        "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s25/fields.npz",
+        "sha256": "9a4e2a9b0b672e3214ccb17bdbe4942efefb25bfb591eae178e52b18cfa81b5b"
+      }
+    },
+    "s30": {
+      "projection": {
+        "path": "work/dec02-spectrum/speaker-diversity/holdouts/s30/projected.npz",
+        "sha256": "b31c427af74bd573850529c76cace19a5bc8cc532dcc90008e0984ced395610c"
+      },
+      "source": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s30/candidate.wav",
+        "sha256": "917469a288c9550252e06f805841f1b591350a150056d65e7f15c78c5fa3894d",
+        "samples": 1920000,
+        "clipped": 0
+      },
+      "stock": {
+        "path": "work/dec02-spectrum/korean-contrast-abx/stock/s30.pcm",
+        "sha256": "8b9da167f3f4e39abb2767d90a9cd13e1f3ca729d83346049678a6fd3d3b26a4"
+      },
+      "first_native_word": 0,
+      "files": {
+        "source": {
+          "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s30/candidate.wav",
+          "sha256": "917469a288c9550252e06f805841f1b591350a150056d65e7f15c78c5fa3894d",
+          "samples": 1920000,
+          "clipped": 0
+        },
+        "matched": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s30/matched.wav",
+          "sha256": "5734fa1ba487c8622b5d85294a4f7f0b53f6bd42b94c6e99d43de2a4982492c4",
+          "samples": 1920000,
+          "clipped": 0
+        },
+        "flipped": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s30/flipped.wav",
+          "sha256": "4e974bd5bdca8a9d5b0c8c3283b844982862c30e8d6c3edb858f03798a702811",
+          "samples": 1920000,
+          "clipped": 0
+        },
+        "displaced": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s30/displaced.wav",
+          "sha256": "362928f67680acae11b19d2be21abb01d5f1089478b374298c126177d7f19dce",
+          "samples": 1920000,
+          "clipped": 0
+        }
+      },
+      "fields": {
+        "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s30/fields.npz",
+        "sha256": "1a0021f17a37cad89f8803e6d2f4752d660ad016d7e50f101b49f5989722a05c"
+      }
+    },
+    "s35": {
+      "projection": {
+        "path": "work/dec02-spectrum/speaker-diversity/holdouts/s35/projected.npz",
+        "sha256": "a0a3afb2cc2207cecca110e33ca40adce1d46074e1ca9c1cc863d9eade886797"
+      },
+      "source": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s35/candidate.wav",
+        "sha256": "d1575f8b012fd87fc587af7bdc21466a7460f0e83568159487d87a83d61ca80b",
+        "samples": 1920000,
+        "clipped": 0
+      },
+      "stock": {
+        "path": "work/dec02-spectrum/korean-contrast-abx/stock/s35.pcm",
+        "sha256": "04ee9bbf0b9ee42e2e2875895829e4a94ed2b4218a88c2557306577ef492531b"
+      },
+      "first_native_word": 0,
+      "files": {
+        "source": {
+          "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s35/candidate.wav",
+          "sha256": "d1575f8b012fd87fc587af7bdc21466a7460f0e83568159487d87a83d61ca80b",
+          "samples": 1920000,
+          "clipped": 0
+        },
+        "matched": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s35/matched.wav",
+          "sha256": "924f7b2a3ac18d6b4d272efbb5c9f4ea8e8632874d1453af65f960315aed6eac",
+          "samples": 1920000,
+          "clipped": 0
+        },
+        "flipped": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s35/flipped.wav",
+          "sha256": "e120508bcded5d77a747983f868c29c6bf9e287cbb52f062c2289255fa84d8bf",
+          "samples": 1920000,
+          "clipped": 0
+        },
+        "displaced": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s35/displaced.wav",
+          "sha256": "283d41bbfebbf13266860d2806606294aca94f3951519c8846de4c5c98b8fd2c",
+          "samples": 1920000,
+          "clipped": 0
+        }
+      },
+      "fields": {
+        "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s35/fields.npz",
+        "sha256": "de292de3db0a6316eb8008766d1b7f0bf6d2fad16e3fc1158a81d9c063e16aea"
+      }
+    },
+    "s40": {
+      "projection": {
+        "path": "work/dec02-spectrum/speaker-diversity/holdouts/s40/projected.npz",
+        "sha256": "67e2d7105624928105b4a26acb2bc413be744b989e54a8f07b9f040bd6d3e370"
+      },
+      "source": {
+        "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s40/candidate.wav",
+        "sha256": "c25de2f05ce189cd94476ba02492a13ca882d6d46b29ea64375791c759f204d0",
+        "samples": 1920000,
+        "clipped": 0
+      },
+      "stock": {
+        "path": "work/dec02-spectrum/korean-contrast-abx/stock/s40.pcm",
+        "sha256": "e1dfa8edf502fe75b94e50bd3b560341959f553d4d8cc96ad9cebf8c72316915"
+      },
+      "first_native_word": 0,
+      "files": {
+        "source": {
+          "path": "work/dec02-spectrum/contextual-speech/waveform-objective/headroom/out/s40/candidate.wav",
+          "sha256": "c25de2f05ce189cd94476ba02492a13ca882d6d46b29ea64375791c759f204d0",
+          "samples": 1920000,
+          "clipped": 0
+        },
+        "matched": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s40/matched.wav",
+          "sha256": "84fd07396ec2e5aef3729288911aa69d39d553a2036a177ccf9e011ab17ddfd8",
+          "samples": 1920000,
+          "clipped": 0
+        },
+        "flipped": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s40/flipped.wav",
+          "sha256": "3fa31f4c73fe464a52e140f8e065795b9561e1ce4266464fc51519ba0e70ee5b",
+          "samples": 1920000,
+          "clipped": 0
+        },
+        "displaced": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s40/displaced.wav",
+          "sha256": "6cb7b8cca03fe2998e01614c127333a9c12e63fc8ed6e8e5b9bfcfcbb00d0636",
+          "samples": 1920000,
+          "clipped": 0
+        }
+      },
+      "fields": {
+        "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/s40/fields.npz",
+        "sha256": "8cd42ae0dfc23ad13be4ecde9380374ea064f726144ac34424ab8ef009c2678f"
+      }
+    },
+    "nov28": {
+      "projection": {
+        "path": "work/dec02-spectrum/programme-listening/expanded/cf32/radio/transport/direct-slots.npz",
+        "sha256": "a137bf937225c6ccb82d09fa8f7afd2426a6f0cb779ac54a14726b861e30e22e"
+      },
+      "source": {
+        "path": "work/dec02-spectrum/programme-listening/expanded/cf32/speech-001.wav",
+        "sha256": "43adb26e8f772e5fa78a66c8d050a097be3bde2dce1298e2aebf9a0e8de04bf9"
+      },
+      "origin": 2634849060,
+      "iq_sha256": "0972ce82793b2559d6c21299f555b4db0776f7b8e349da3e6dabf1426537a7a0",
+      "first_native_word": 2634849060,
+      "files": {
+        "source": {
+          "path": "work/dec02-spectrum/programme-listening/expanded/cf32/speech-001.wav",
+          "sha256": "43adb26e8f772e5fa78a66c8d050a097be3bde2dce1298e2aebf9a0e8de04bf9",
+          "samples": 9497600,
+          "clipped": 0
+        },
+        "matched": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/nov28/matched.wav",
+          "sha256": "9637b00fef83c155df2b7d03498ed5c2217370f03356c827e1f5091de515c1ba",
+          "samples": 9497600,
+          "clipped": 0
+        },
+        "flipped": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/nov28/flipped.wav",
+          "sha256": "c7069255e82739270fd88f4aed2ce659c4a9bdc3a4f4aef60711503e63852d19",
+          "samples": 9497600,
+          "clipped": 0
+        },
+        "displaced": {
+          "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/nov28/displaced.wav",
+          "sha256": "fd624c35752bd9845fd552e973eb194f54ec53719ea94ae397ee0b2b1634973b",
+          "samples": 9497600,
+          "clipped": 0
+        }
+      },
+      "fields": {
+        "path": "work/dec02-spectrum/gsc-inactive-spectrum/speech-overlay/forecast/nov28/fields.npz",
+        "sha256": "7d2cf8f4d0394180ed2377ad6cd703454e50b2bb545bc4594b53ff172c820a68"
+      }
+    }
+  }
+}

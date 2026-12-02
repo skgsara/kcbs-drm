@@ -1,0 +1,117 @@
+{
+  "seal": "5315e66e441b4eefb964f735dc1b48082a9e01c03937956af070b35e010a6a5d",
+  "scorer": "b6e293df073c889b60cda69bde18798bf185cade72d9baf5ee7b53c336cdd562",
+  "panels": {
+    "historical": {
+      "anchored": 8.946453094482422,
+      "quadrature": 8.921794891357422,
+      "current": 8.92786979675293
+    },
+    "1050-1100": {
+      "anchored": 9.711493492126465,
+      "quadrature": 9.669693946838379,
+      "current": 9.680267333984375
+    },
+    "1350-1396": {
+      "anchored": 10.525300979614258,
+      "quadrature": 10.452674865722656,
+      "current": 10.450080871582031
+    },
+    "pooled-extra": {
+      "anchored": 10.101442337036133,
+      "quadrature": 10.044872283935547,
+      "current": 10.049137115478516
+    },
+    "duet_stock_received": {
+      "anchored": 10.348855972290039,
+      "quadrature": 10.320682525634766,
+      "current": 10.32444953918457
+    },
+    "duet_stock_all": {
+      "anchored": 10.348855972290039,
+      "quadrature": 10.320682525634766,
+      "current": 10.32444953918457
+    },
+    "solo_stock_received": {
+      "anchored": 12.251998901367188,
+      "quadrature": 12.201515197753906,
+      "current": 12.217584609985352
+    },
+    "solo_stock_all": {
+      "anchored": 16.83395004272461,
+      "quadrature": 16.787561416625977,
+      "current": 16.80232810974121
+    }
+  },
+  "peer": {
+    "anchored": {
+      "same_clock": {
+        "identical_samples": 254905,
+        "total_samples": 256000,
+        "max_difference": 1,
+        "rms_error": 0.06540140480142609,
+        "correlation": 0.9999999882058629,
+        "bass_complex": 0.99999999964093,
+        "bass_magnitude": 0.9999999998138551
+      },
+      "plus_250_words": {
+        "identical_samples": 221,
+        "total_samples": 256000,
+        "max_difference": 3327,
+        "rms_error": 656.4728057159194,
+        "correlation": -0.011905595338442473,
+        "bass_complex": -0.00602511678141005,
+        "bass_magnitude": 0.33506058408925105
+      }
+    },
+    "quadrature": {
+      "same_clock": {
+        "identical_samples": 255120,
+        "total_samples": 256000,
+        "max_difference": 1,
+        "rms_error": 0.05863019699779287,
+        "correlation": 0.999999989552315,
+        "bass_complex": 0.9999999996680105,
+        "bass_magnitude": 0.999999999833472
+      },
+      "plus_250_words": {
+        "identical_samples": 245,
+        "total_samples": 256000,
+        "max_difference": 4626,
+        "rms_error": 620.3941127703874,
+        "correlation": -0.0014206998980179919,
+        "bass_complex": -0.008436448989940146,
+        "bass_magnitude": 0.3356266675604115
+      }
+    },
+    "current": {
+      "same_clock": {
+        "identical_samples": 9212,
+        "total_samples": 256000,
+        "max_difference": 497,
+        "rms_error": 94.48856807092459,
+        "correlation": 0.9753534798834956,
+        "bass_complex": 0.9662842763033817,
+        "bass_magnitude": 0.9973624047046153
+      },
+      "plus_250_words": {
+        "identical_samples": 247,
+        "total_samples": 256000,
+        "max_difference": 4827,
+        "rms_error": 658.2465487411897,
+        "correlation": -0.0324762726444393,
+        "bass_complex": -0.03735108568220719,
+        "bass_magnitude": 0.3179621136273769
+      }
+    }
+  },
+  "signed_music_audition": "45f5a22b7ca3155afc5d20599dacbc7ce34c7a57a2c437b84b2e2dfb311d865d",
+  "music_quality_gate": false,
+  "thresholds": {
+    "historical": 3.516,
+    "short1": 3.892039934794108,
+    "short2": 3.34916623433431,
+    "duet": 3.757253646850586,
+    "solo_received": 3.943871796131134
+  }
+}

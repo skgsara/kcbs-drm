@@ -1,0 +1,384 @@
+{
+  "reference_rate_hz": 32000,
+  "arms": [
+    "baseline",
+    "received",
+    "static",
+    "shuffled"
+  ],
+  "inputs": "Baseline is the existing graph-free station speech. Candidate and both controls receive only the same native observation and signed baseline. Freeze all waveform SHA-256 values before scoring the corresponding holdouts.",
+  "graph_free_forecasts": "3ea73cb466c65991fbd0f3175c5ffaf912e73f03b500f00fb5a9b926ce3f5059",
+  "graph_free_prior_scores": "bab0507bd38b866483b7664c54128c9df92a5ef39a3b23ecec28e4e862769279",
+  "reading_gate": "For each cohort independently, the median paired difference in eSTOI for received minus graph-free baseline must be at least -0.005. Include every listed audio file at its existing exact stock clock. Use the published eSTOI seed 20261202 plus its original utterance index, repeated identically for each arm.",
+  "readings": {
+    "kss": {
+      "cohort": "work/dec02-spectrum/kss-readback-labelled/frozen.json",
+      "cohort_sha256": "288547af2ec4ce8b2689a83cca59fd742bd9a76676802c831bf95d9db313527d",
+      "stock": {
+        "path": "stock.wav",
+        "sha256": "88e3411e999d637b6c50ab47eb5d38b03a22b38a4c11fe7ec4a96751d5deb2ec"
+      },
+      "cases": 32,
+      "baseline_pcm": "43f1c74dd7834d5ee53577a9cfb3035d6e9230f7b9dbae5cfbe9974dc44ed51a",
+      "samples": 4838400,
+      "first": 90000000,
+      "direct": {
+        "path": "work/dec02-spectrum/kss-readback-labelled/programme-slots.npz",
+        "sha256": "b74df0ff4b55cf511dcc2451a8da62177e64788701bc6e6b5edc59072a7c6d68"
+      },
+      "utterances": [
+        {
+          "filename": "kss-shard0-row-0000.wav",
+          "start_sample": 0,
+          "end_sample": 112849
+        },
+        {
+          "filename": "kss-shard0-row-0048.wav",
+          "start_sample": 138880,
+          "end_sample": 287746
+        },
+        {
+          "filename": "kss-shard0-row-0096.wav",
+          "start_sample": 313600,
+          "end_sample": 415575
+        },
+        {
+          "filename": "kss-shard0-row-0144.wav",
+          "start_sample": 441600,
+          "end_sample": 543720
+        },
+        {
+          "filename": "kss-shard0-row-0192.wav",
+          "start_sample": 569600,
+          "end_sample": 671678
+        },
+        {
+          "filename": "kss-shard0-row-0240.wav",
+          "start_sample": 697600,
+          "end_sample": 815188
+        },
+        {
+          "filename": "kss-shard0-row-0288.wav",
+          "start_sample": 840960,
+          "end_sample": 908886
+        },
+        {
+          "filename": "kss-shard0-row-0336.wav",
+          "start_sample": 935040,
+          "end_sample": 1023168
+        },
+        {
+          "filename": "kss-shard0-row-0384.wav",
+          "start_sample": 1048960,
+          "end_sample": 1230199
+        },
+        {
+          "filename": "kss-shard0-row-0432.wav",
+          "start_sample": 1256320,
+          "end_sample": 1389907
+        },
+        {
+          "filename": "kss-shard0-row-0480.wav",
+          "start_sample": 1415680,
+          "end_sample": 1498667
+        },
+        {
+          "filename": "kss-shard0-row-0528.wav",
+          "start_sample": 1524480,
+          "end_sample": 1651188
+        },
+        {
+          "filename": "kss-shard0-row-0576.wav",
+          "start_sample": 1676800,
+          "end_sample": 1774875
+        },
+        {
+          "filename": "kss-shard0-row-0624.wav",
+          "start_sample": 1800960,
+          "end_sample": 1947381
+        },
+        {
+          "filename": "kss-shard0-row-0672.wav",
+          "start_sample": 1973120,
+          "end_sample": 2053094
+        },
+        {
+          "filename": "kss-shard0-row-0720.wav",
+          "start_sample": 2078720,
+          "end_sample": 2169915
+        },
+        {
+          "filename": "kss-shard0-row-0768.wav",
+          "start_sample": 2195840,
+          "end_sample": 2290323
+        },
+        {
+          "filename": "kss-shard0-row-0816.wav",
+          "start_sample": 2316160,
+          "end_sample": 2401996
+        },
+        {
+          "filename": "kss-shard0-row-0864.wav",
+          "start_sample": 2428160,
+          "end_sample": 2547546
+        },
+        {
+          "filename": "kss-shard0-row-0912.wav",
+          "start_sample": 2573440,
+          "end_sample": 2706149
+        },
+        {
+          "filename": "kss-shard0-row-0960.wav",
+          "start_sample": 2732160,
+          "end_sample": 2884356
+        },
+        {
+          "filename": "kss-shard0-row-1008.wav",
+          "start_sample": 2910080,
+          "end_sample": 3045026
+        },
+        {
+          "filename": "kss-shard0-row-1056.wav",
+          "start_sample": 3070720,
+          "end_sample": 3189607
+        },
+        {
+          "filename": "kss-shard0-row-1104.wav",
+          "start_sample": 3215360,
+          "end_sample": 3381268
+        },
+        {
+          "filename": "kss-shard0-row-1152.wav",
+          "start_sample": 3407360,
+          "end_sample": 3553158
+        },
+        {
+          "filename": "kss-shard0-row-1200.wav",
+          "start_sample": 3578880,
+          "end_sample": 3737247
+        },
+        {
+          "filename": "kss-shard0-row-1248.wav",
+          "start_sample": 3763200,
+          "end_sample": 3871920
+        },
+        {
+          "filename": "kss-shard0-row-1296.wav",
+          "start_sample": 3897600,
+          "end_sample": 4057224
+        },
+        {
+          "filename": "kss-shard0-row-1344.wav",
+          "start_sample": 4083200,
+          "end_sample": 4218943
+        },
+        {
+          "filename": "kss-shard0-row-1392.wav",
+          "start_sample": 4245120,
+          "end_sample": 4446229
+        },
+        {
+          "filename": "kss-shard0-row-1440.wav",
+          "start_sample": 4472320,
+          "end_sample": 4625300
+        },
+        {
+          "filename": "kss-shard0-row-1488.wav",
+          "start_sample": 4651520,
+          "end_sample": 4813094
+        }
+      ]
+    },
+    "fleurs": {
+      "cohort": "work/dec02-spectrum/korean-readback/bandwidth-control/frozen.json",
+      "cohort_sha256": "4f22ca97c7f4c2ab8d85587b61bffd30acfe362aa8632feccdfe24b72afc3e59",
+      "stock": {
+        "path": "stock.wav",
+        "sha256": "b8b2eb0f972f876286432b673a5f215403b41ed33912d225671f0b155e732a19"
+      },
+      "cases": 24,
+      "baseline_pcm": "f0c8e49140670608369c88f9828fcd2d3fd468fba1679bba054785072f25d89e",
+      "samples": 10022400,
+      "first": 90000000,
+      "direct": {
+        "path": "work/dec02-spectrum/korean-readback/bandwidth-control/a/programme-slots.npz",
+        "sha256": "5468426696ddec7afb5b202d9560b8086cc8eb85645a569a2e9210abdbcf6328"
+      },
+      "utterances": [
+        {
+          "filename": "5267577748770289706.wav",
+          "start_sample": 0,
+          "end_sample": 222720
+        },
+        {
+          "filename": "6040172277837596291.wav",
+          "start_sample": 248320,
+          "end_sample": 1160320
+        },
+        {
+          "filename": "4480529528064083231.wav",
+          "start_sample": 1185920,
+          "end_sample": 1439360
+        },
+        {
+          "filename": "2996178746841152568.wav",
+          "start_sample": 1464960,
+          "end_sample": 1774080
+        },
+        {
+          "filename": "3090147054428629100.wav",
+          "start_sample": 1799680,
+          "end_sample": 2051200
+        },
+        {
+          "filename": "6804957008394895378.wav",
+          "start_sample": 2076800,
+          "end_sample": 2257280
+        },
+        {
+          "filename": "7301951290742131524.wav",
+          "start_sample": 2282880,
+          "end_sample": 2720640
+        },
+        {
+          "filename": "9650450932720713991.wav",
+          "start_sample": 2746240,
+          "end_sample": 3203200
+        },
+        {
+          "filename": "8005392133705957475.wav",
+          "start_sample": 3228800,
+          "end_sample": 3628160
+        },
+        {
+          "filename": "5923454823854736429.wav",
+          "start_sample": 3653760,
+          "end_sample": 4279680
+        },
+        {
+          "filename": "369328234568048938.wav",
+          "start_sample": 4305280,
+          "end_sample": 4716160
+        },
+        {
+          "filename": "9124817495941093102.wav",
+          "start_sample": 4741760,
+          "end_sample": 5125760
+        },
+        {
+          "filename": "6536817760890062099.wav",
+          "start_sample": 5151360,
+          "end_sample": 5577600
+        },
+        {
+          "filename": "3988998781452247698.wav",
+          "start_sample": 5603200,
+          "end_sample": 5985280
+        },
+        {
+          "filename": "6183335598898873452.wav",
+          "start_sample": 6010880,
+          "end_sample": 6406400
+        },
+        {
+          "filename": "7730684013632204177.wav",
+          "start_sample": 6432000,
+          "end_sample": 6900480
+        },
+        {
+          "filename": "3430862517673547101.wav",
+          "start_sample": 6926080,
+          "end_sample": 7350400
+        },
+        {
+          "filename": "7931296107475066465.wav",
+          "start_sample": 7376000,
+          "end_sample": 7754240
+        },
+        {
+          "filename": "4125151192085206272.wav",
+          "start_sample": 7779840,
+          "end_sample": 8040960
+        },
+        {
+          "filename": "3761094796356958398.wav",
+          "start_sample": 8066560,
+          "end_sample": 8262400
+        },
+        {
+          "filename": "9016764989689517950.wav",
+          "start_sample": 8288000,
+          "end_sample": 8581760
+        },
+        {
+          "filename": "7368932782625977247.wav",
+          "start_sample": 8607360,
+          "end_sample": 9033600
+        },
+        {
+          "filename": "8263960249908188145.wav",
+          "start_sample": 9059200,
+          "end_sample": 9602560
+        },
+        {
+          "filename": "7084944797691584975.wav",
+          "start_sample": 9628160,
+          "end_sample": 9996800
+        }
+      ]
+    }
+  },
+  "alternate_station_controls": {
+    "nov15-6420": {
+      "source_sha256": "148c92eaa3a22d4c0805d96ac20f8892c37809e40c6d97843b4c61316f543bcb",
+      "stock_pcm_sha256": "e24843819c6b041fa5575822f5dba1f1ec83f7a3461e6c88fc198431a21f9f84",
+      "baseline_pcm": "af65bad7df0765d7b288d5cac8bf13033deb4a3c00d87fe041c472b5f17af799"
+    },
+    "nov15-13620": {
+      "source_sha256": "4011c6d7ef20614c76eb1811098c02e64add39100bb517b2a273bd6d73b12121",
+      "stock_pcm_sha256": "f9a3dc3cd79039dbe27fadcd190b622b04c065b23a73c8dced18b16ecaa83134",
+      "baseline_pcm": "b1590e8410ea30a1962b06c73fd90a6f225e605e96bf46fd0f5a83103510f6ee"
+    },
+    "nov15-20820": {
+      "source_sha256": "f2f84c8b45c3c06a4cbe5dc975d39da783bf610e3b667a1475a146ba15b29c3e",
+      "stock_pcm_sha256": "1779fc6be412ad543af74d6b7e9f9b9f9208a5be7183e22f4c8ff5dc44dd52d8",
+      "baseline_pcm": "f71456c30a9698020c9d0a418f6b28d91f8ad9eb644ad01fe35a39d4bd7ecfd9"
+    },
+    "nov19-2820": {
+      "source_sha256": "6159bd425d17205d957772b4e58248f80b5c96fc553f1a555267bcec3a240983",
+      "stock_pcm_sha256": "7ae94d78cc98f4e5452f0e1819f8cd04a205f86dbeffbbd474910c2f1047fa8d",
+      "baseline_pcm": "c5a11dba039a824a13b18325cb0e0d8733df58901ada88f0a16db8c4939f2629"
+    },
+    "nov20-2820": {
+      "source_sha256": "470ca00caf927a56a867284b756410717c7ecc5bc72626ca047169ebf060f583",
+      "stock_pcm_sha256": "8e8eb8c6ef614d6726694ccc1303532f62a39c56f8d312b8275e2bc85a7f90c0",
+      "baseline_pcm": "a9a901ddca66bc652bfd5a22c68c66d682d711cb16c819fdb7e4379ece8f4b8f"
+    }
+  },
+  "alternate_station_gate": "Report all five stock-coded dated studio segments separately as descriptive controls.",
+  "independent_date": {
+    "eligibility_protocol": "examples/receiver-control/programme-listening/nov29-common-clock/protocol.md",
+    "eligibility_protocol_sha256": "259a9cbde7ee32177e3aab68e140da349c95dc22f8f47f599e0281559c243f13",
+    "start_seconds": [
+      76,
+      95,
+      138,
+      157,
+      176,
+      225,
+      244,
+      263
+    ],
+    "cell_seconds": 19,
+    "primary_selector": "First two eligible cells chronologically, using the separate preregistered AM timing, sideband agreement, native word coverage, and AM-only speech qualification unchanged. Fewer than two eligible cells gives no verdict. Score and report all eligible cells.",
+    "gain_vs_baseline_per_primary": 0.01,
+    "strictly_above_each_control_per_primary": true,
+    "mean_gain_over_each_control": 0.005,
+    "am_displacements_seconds": [
+      5,
+      10
+    ],
+    "roadmap_estoi": 0.6,
+    "reference": "Upper-side 100\u20133400 Hz AM on the exact held receiver sample clock; use the external, fixed \u00b112s trained timing and the prescribed +5/+10 s displacements. Only score after all four candidate PCM hashes and weights are sealed."
+  }
+}

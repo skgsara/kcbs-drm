@@ -1,0 +1,221 @@
+{
+  "protocol_sha256": "721d5fffe3ea26283a101dfc5bdc4e88b668d355cf1566e7490d86ef9d7c7f2b",
+  "code_sha256": "f15bf2f5353b8d880dc02937ac93b9d8e50e3b9082619809846cd27e4834aee2",
+  "training_counts": {
+    "choice": [
+      0,
+      11,
+      324
+    ],
+    "choir": [
+      0,
+      0,
+      44
+    ],
+    "drese": [
+      0,
+      1589,
+      4
+    ],
+    "librosa-brahms": [
+      44,
+      166,
+      1039
+    ],
+    "librosa-fishin": [
+      16,
+      816,
+      1940
+    ],
+    "librosa-vibeace": [
+      4,
+      120,
+      1741
+    ],
+    "trumpet": [
+      0,
+      119,
+      1
+    ]
+  },
+  "likelihood_ratios": [
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.1044084843463093,
+      0.5725074858746021,
+      1.011478648765689,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.8278271193032547,
+      1.0,
+      1.0,
+      1.0,
+      0.125,
+      1.0,
+      1.0,
+      1.0,
+      0.39560798353341564,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      2.6285458258822247,
+      3.488705806334422,
+      1.7541559061906054,
+      1.0,
+      0.22450031161650477,
+      0.7140393347290316,
+      0.18775676227297425,
+      1.0,
+      0.125,
+      0.125,
+      0.14831844716909395,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  ],
+  "forecasts": {
+    "mixed-a": {
+      "file": "mixed-a.npz",
+      "sha256": "ffaa56ab1efb8efd3403b6e4e45170d156d67a99ff2810594dd1ea97c2929a10",
+      "projection_sha256": "d986302355687c3eb6580e661287f998260e1aeff17f973cb812de958859c65e",
+      "start": 90000000,
+      "counts": [
+        3143,
+        24,
+        533,
+        980
+      ],
+      "words_sha256": "568de5747fb74c90226855d6969a2d07cf60ebdbb5f99800a7003d39109a2ec5"
+    },
+    "mixed-b": {
+      "file": "mixed-b.npz",
+      "sha256": "ffaa56ab1efb8efd3403b6e4e45170d156d67a99ff2810594dd1ea97c2929a10",
+      "projection_sha256": "d986302355687c3eb6580e661287f998260e1aeff17f973cb812de958859c65e",
+      "start": 90000000,
+      "counts": [
+        3143,
+        24,
+        533,
+        980
+      ],
+      "words_sha256": "568de5747fb74c90226855d6969a2d07cf60ebdbb5f99800a7003d39109a2ec5"
+    },
+    "fresh-a": {
+      "file": "fresh-a.npz",
+      "sha256": "c1ae683b120c29373200e68df6ad885f0319940a43eda7798362736b44ea4146",
+      "projection_sha256": "208daf26139c52bc1e3ce529922f204b865b4df5e578b72341624ce729fb0771",
+      "start": 90000000,
+      "counts": [
+        1956,
+        130,
+        470,
+        1444
+      ],
+      "words_sha256": "c1de796e2971ac5a6926ff5c2839203ace2c7eca8f80722ee80a065d9a483af4"
+    },
+    "fresh-b": {
+      "file": "fresh-b.npz",
+      "sha256": "c1ae683b120c29373200e68df6ad885f0319940a43eda7798362736b44ea4146",
+      "projection_sha256": "208daf26139c52bc1e3ce529922f204b865b4df5e578b72341624ce729fb0771",
+      "start": 90000000,
+      "counts": [
+        1956,
+        130,
+        470,
+        1444
+      ],
+      "words_sha256": "c1de796e2971ac5a6926ff5c2839203ace2c7eca8f80722ee80a065d9a483af4"
+    },
+    "3205": {
+      "file": "3205.npz",
+      "sha256": "ec9c523f84ba5c8a440bf27ec37d1aae3baf4764bc084cede3e9cb6a0261cfc5",
+      "projection_sha256": "14278c29def1ddaaf3a56a9e9b3ba6c6751873c444c4f3cc88aa11880ef3ff06",
+      "start": 2631293400,
+      "counts": [
+        261,
+        32,
+        71,
+        236
+      ],
+      "words_sha256": "c5f09e330670d3feea23bf7cbed7cc00807051a9f47ddaa696dd0286e041061e"
+    },
+    "3205-next": {
+      "file": "3205-next.npz",
+      "sha256": "d7069a005127bf124c7b63237ef5d9816f69145689165c7d5b8b9dc6e9250fc7",
+      "projection_sha256": "14278c29def1ddaaf3a56a9e9b3ba6c6751873c444c4f3cc88aa11880ef3ff06",
+      "start": 2631294000,
+      "counts": [
+        195,
+        13,
+        273,
+        119
+      ],
+      "words_sha256": "f4921e8f0e33d5a62b0ce94f143539b80a4a9582c0c1fe344d417ada7a4b3f09"
+    },
+    "6140": {
+      "file": "6140.npz",
+      "sha256": "ec9c523f84ba5c8a440bf27ec37d1aae3baf4764bc084cede3e9cb6a0261cfc5",
+      "projection_sha256": "8b4cd5ad3caa7ca69fe1240158d1d437df0ab35d3fa78e7a1312deaede12346c",
+      "start": 2631293400,
+      "counts": [
+        261,
+        32,
+        71,
+        236
+      ],
+      "words_sha256": "c5f09e330670d3feea23bf7cbed7cc00807051a9f47ddaa696dd0286e041061e"
+    },
+    "6140-next": {
+      "file": "6140-next.npz",
+      "sha256": "d7069a005127bf124c7b63237ef5d9816f69145689165c7d5b8b9dc6e9250fc7",
+      "projection_sha256": "8b4cd5ad3caa7ca69fe1240158d1d437df0ab35d3fa78e7a1312deaede12346c",
+      "start": 2631294000,
+      "counts": [
+        195,
+        13,
+        273,
+        119
+      ],
+      "words_sha256": "f4921e8f0e33d5a62b0ce94f143539b80a4a9582c0c1fe344d417ada7a4b3f09"
+    }
+  }
+}

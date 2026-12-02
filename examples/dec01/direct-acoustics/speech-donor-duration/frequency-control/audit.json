@@ -1,0 +1,115 @@
+{
+  "results_sha256": "6019b8d3620503ea27f43054e29d180e2a448a2ec2402f9985a8c4ebd0cd0741",
+  "checker_sha256": "b9e63346624054d6c13b0f4dba219b9b0f970bcb824fed6db961075075c9ddfc",
+  "source_count": 8,
+  "band_matrices_verified": 152,
+  "all_endpoints_matched": true,
+  "checked_thresholds": {
+    "pcm16_estoi": {
+      "hyun_and_a1_median": {
+        "minimum_true_column_count": 19,
+        "minimum_count_masks": [
+          7
+        ],
+        "all_qualifying_masks": [
+          7,
+          15
+        ],
+        "minimum_uniform_fraction": 0.75
+      },
+      "hyun": {
+        "minimum_true_column_count": 19,
+        "minimum_count_masks": [
+          7
+        ],
+        "all_qualifying_masks": [
+          7,
+          15
+        ],
+        "minimum_uniform_fraction": 0.75
+      },
+      "a1_median": {
+        "minimum_true_column_count": 19,
+        "minimum_count_masks": [
+          7
+        ],
+        "all_qualifying_masks": [
+          7,
+          15
+        ],
+        "minimum_uniform_fraction": 0.75
+      },
+      "seoul_median": {
+        "minimum_true_column_count": 19,
+        "minimum_count_masks": [
+          7
+        ],
+        "all_qualifying_masks": [
+          7,
+          15
+        ],
+        "minimum_uniform_fraction": 1
+      },
+      "seoul_worst": {
+        "minimum_true_column_count": null,
+        "minimum_count_masks": [],
+        "all_qualifying_masks": [],
+        "minimum_uniform_fraction": null
+      }
+    },
+    "unscaled_estoi": {
+      "hyun_and_a1_median": {
+        "minimum_true_column_count": 19,
+        "minimum_count_masks": [
+          7
+        ],
+        "all_qualifying_masks": [
+          7,
+          15
+        ],
+        "minimum_uniform_fraction": 0.75
+      },
+      "hyun": {
+        "minimum_true_column_count": 19,
+        "minimum_count_masks": [
+          7
+        ],
+        "all_qualifying_masks": [
+          7,
+          15
+        ],
+        "minimum_uniform_fraction": 0.75
+      },
+      "a1_median": {
+        "minimum_true_column_count": 19,
+        "minimum_count_masks": [
+          7
+        ],
+        "all_qualifying_masks": [
+          7,
+          14,
+          15
+        ],
+        "minimum_uniform_fraction": 0.75
+      },
+      "seoul_median": {
+        "minimum_true_column_count": 19,
+        "minimum_count_masks": [
+          7
+        ],
+        "all_qualifying_masks": [
+          7,
+          15
+        ],
+        "minimum_uniform_fraction": 1
+      },
+      "seoul_worst": {
+        "minimum_true_column_count": null,
+        "minimum_count_masks": [],
+        "all_qualifying_masks": [],
+        "minimum_uniform_fraction": null
+      }
+    }
+  },
+  "shapley_formula": "weighted coalitions of sizes zero to three"
+}

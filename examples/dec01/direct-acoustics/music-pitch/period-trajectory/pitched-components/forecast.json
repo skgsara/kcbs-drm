@@ -1,0 +1,564 @@
+{
+  "protocol_sha256": "eb9c314788b6447d30d71c2fa8b0f4aa19dee2fc09477d8656f2b3e7521e2311",
+  "model_sha256": "1fe3694387d6652b721bde1b61a420c34ec0dec2255078084bcdfc08d12d13fb",
+  "fit_sha256": "b4b4ccb0c2309e80282396bfecb9b905efaaa3b78e26e2738941df3457c09441",
+  "forecaster_sha256": "0076d1bda2aec736e670ba55e07395e8136f8002089b719135a19ebe6aaaca16",
+  "sources": {
+    "mixed-a": {
+      "file": "mixed-a.npz",
+      "sha256": "1ab7c245ccef4c857164b23d233be497eddd927e23958b1e6b9b4f26dcb496dd",
+      "pcm_sha256": {
+        "base": "06f1aed250d2f6fd6f7f47892ec43b0028349cc66ee166a41074f9522129b6af",
+        "candidate": "fceecba25babfeef46d3739ca2bd0a0697e1f14120395998f8184f97cfd04412",
+        "shifted": "a4f9de331d763cdd9fa2b48be8dfea3329b9db5cd2cf35b381a2cb5dcb9a3673"
+      },
+      "words": 4680,
+      "word_sha256": "568de5747fb74c90226855d6969a2d07cf60ebdbb5f99800a7003d39109a2ec5",
+      "repeat_hz_sha256": "b8483461fa5b2dcd4801d497b373194e688debb70506d18da5c5a30f0ce78849",
+      "base_sha256": "06f1aed250d2f6fd6f7f47892ec43b0028349cc66ee166a41074f9522129b6af",
+      "eligible_note_centers": 10612,
+      "no_peak_words": 403,
+      "clip_counts": {
+        "candidate": 0,
+        "shifted": 0
+      },
+      "projection_sha256": "d986302355687c3eb6580e661287f998260e1aeff17f973cb812de958859c65e",
+      "first_native": 90000000
+    },
+    "mixed-b": {
+      "file": "mixed-b.npz",
+      "sha256": "1ab7c245ccef4c857164b23d233be497eddd927e23958b1e6b9b4f26dcb496dd",
+      "pcm_sha256": {
+        "base": "06f1aed250d2f6fd6f7f47892ec43b0028349cc66ee166a41074f9522129b6af",
+        "candidate": "fceecba25babfeef46d3739ca2bd0a0697e1f14120395998f8184f97cfd04412",
+        "shifted": "a4f9de331d763cdd9fa2b48be8dfea3329b9db5cd2cf35b381a2cb5dcb9a3673"
+      },
+      "words": 4680,
+      "word_sha256": "568de5747fb74c90226855d6969a2d07cf60ebdbb5f99800a7003d39109a2ec5",
+      "repeat_hz_sha256": "b8483461fa5b2dcd4801d497b373194e688debb70506d18da5c5a30f0ce78849",
+      "base_sha256": "06f1aed250d2f6fd6f7f47892ec43b0028349cc66ee166a41074f9522129b6af",
+      "eligible_note_centers": 10612,
+      "no_peak_words": 403,
+      "clip_counts": {
+        "candidate": 0,
+        "shifted": 0
+      },
+      "projection_sha256": "d986302355687c3eb6580e661287f998260e1aeff17f973cb812de958859c65e",
+      "first_native": 90000000
+    },
+    "fresh-a": {
+      "file": "fresh-a.npz",
+      "sha256": "bdf6883b6b9dd9fc0608d85eee4f5ba1f9eb61dbacaf7b0ae79e2bb841b1df5e",
+      "pcm_sha256": {
+        "base": "899c2c956219f0fe2c45ab2baf82c4b0c668d535b5fb521daff14f2ff748c7fe",
+        "candidate": "68a66495e9ad10d18a275e0afc5489d6ba0e9609f71c3b416e3c8cfd06c0ed13",
+        "shifted": "b5eebce7f93e6f74d80ef7d4a554e315d9c480cc93edefd95f9b747f56d1b39c"
+      },
+      "words": 4000,
+      "word_sha256": "c1de796e2971ac5a6926ff5c2839203ace2c7eca8f80722ee80a065d9a483af4",
+      "repeat_hz_sha256": "a9c3f58be6b3829c31eedc5e31662a8ebf4c5d99314c9fd1237d3de2c8722c89",
+      "base_sha256": "899c2c956219f0fe2c45ab2baf82c4b0c668d535b5fb521daff14f2ff748c7fe",
+      "eligible_note_centers": 7774,
+      "no_peak_words": 559,
+      "clip_counts": {
+        "candidate": 0,
+        "shifted": 0
+      },
+      "projection_sha256": "208daf26139c52bc1e3ce529922f204b865b4df5e578b72341624ce729fb0771",
+      "first_native": 90000000
+    },
+    "fresh-b": {
+      "file": "fresh-b.npz",
+      "sha256": "bdf6883b6b9dd9fc0608d85eee4f5ba1f9eb61dbacaf7b0ae79e2bb841b1df5e",
+      "pcm_sha256": {
+        "base": "899c2c956219f0fe2c45ab2baf82c4b0c668d535b5fb521daff14f2ff748c7fe",
+        "candidate": "68a66495e9ad10d18a275e0afc5489d6ba0e9609f71c3b416e3c8cfd06c0ed13",
+        "shifted": "b5eebce7f93e6f74d80ef7d4a554e315d9c480cc93edefd95f9b747f56d1b39c"
+      },
+      "words": 4000,
+      "word_sha256": "c1de796e2971ac5a6926ff5c2839203ace2c7eca8f80722ee80a065d9a483af4",
+      "repeat_hz_sha256": "a9c3f58be6b3829c31eedc5e31662a8ebf4c5d99314c9fd1237d3de2c8722c89",
+      "base_sha256": "899c2c956219f0fe2c45ab2baf82c4b0c668d535b5fb521daff14f2ff748c7fe",
+      "eligible_note_centers": 7774,
+      "no_peak_words": 559,
+      "clip_counts": {
+        "candidate": 0,
+        "shifted": 0
+      },
+      "projection_sha256": "208daf26139c52bc1e3ce529922f204b865b4df5e578b72341624ce729fb0771",
+      "first_native": 90000000
+    },
+    "3205-main": {
+      "file": "3205-main.npz",
+      "sha256": "d68200cc585647814685561e21ed0ea27e1d95aebfedbee5831a2015ce6e090e",
+      "pcm_sha256": {
+        "base": "d1f3ad446a062b8fbf769236c7fbbdbaa89131ed3163a6d9ce30b47047c7a786",
+        "candidate": "37451b15061c082a6629144f1a09683012e56636b8b64f87819fd36e9969f4a1",
+        "shifted": "a78f6aa4ed07550b8226a23217429d93abf1da66a0df9c849e1f43339a611a46"
+      },
+      "words": 600,
+      "word_sha256": "c5f09e330670d3feea23bf7cbed7cc00807051a9f47ddaa696dd0286e041061e",
+      "repeat_hz_sha256": "05e4615e44b9df505b6653b91277daf5d103a103e884dce7b1a03ef34a39409c",
+      "base_sha256": "d1f3ad446a062b8fbf769236c7fbbdbaa89131ed3163a6d9ce30b47047c7a786",
+      "eligible_note_centers": 1240,
+      "no_peak_words": 68,
+      "clip_counts": {
+        "candidate": 0,
+        "shifted": 0
+      },
+      "iq_sha256": "c3a47ab1cbe110e3cb428660273dc3204acad4dd489a1a2d0509b5c49fa7190c",
+      "projection_sha256": "14278c29def1ddaaf3a56a9e9b3ba6c6751873c444c4f3cc88aa11880ef3ff06",
+      "first_native": 2631293400
+    },
+    "3205-next": {
+      "file": "3205-next.npz",
+      "sha256": "fcbbb13a9a635d8e27edbb1a56eefb1bdd2be7d9a65dd085e7b40512a4cad0e9",
+      "pcm_sha256": {
+        "base": "022e10d79ba727dee23ffb6f05a9155b3a73fdeb54a55f87bbb9d4e0ab882324",
+        "candidate": "c5a1a321d9cb163d5439872a49fddbd1cd9cf3f9ff6bbc8f095c7cdf28ba2060",
+        "shifted": "02ff4b671a2a141f1f18679c8d7495ce644314ec5dd1c5561bae46b2f3a77e8c"
+      },
+      "words": 500,
+      "word_sha256": "c791f8550a13405f87854c72d20f1ed5a751cba5884ece57fc25c6af7a719e54",
+      "repeat_hz_sha256": "37425ac5842794c756f444d8a7e91c272ee2942f4b165bc4eddff83a8f6baebe",
+      "base_sha256": "022e10d79ba727dee23ffb6f05a9155b3a73fdeb54a55f87bbb9d4e0ab882324",
+      "eligible_note_centers": 844,
+      "no_peak_words": 98,
+      "clip_counts": {
+        "candidate": 0,
+        "shifted": 0
+      },
+      "iq_sha256": "c3a47ab1cbe110e3cb428660273dc3204acad4dd489a1a2d0509b5c49fa7190c",
+      "projection_sha256": "14278c29def1ddaaf3a56a9e9b3ba6c6751873c444c4f3cc88aa11880ef3ff06",
+      "first_native": 2631294050
+    },
+    "6140-main": {
+      "file": "6140-main.npz",
+      "sha256": "d68200cc585647814685561e21ed0ea27e1d95aebfedbee5831a2015ce6e090e",
+      "pcm_sha256": {
+        "base": "d1f3ad446a062b8fbf769236c7fbbdbaa89131ed3163a6d9ce30b47047c7a786",
+        "candidate": "37451b15061c082a6629144f1a09683012e56636b8b64f87819fd36e9969f4a1",
+        "shifted": "a78f6aa4ed07550b8226a23217429d93abf1da66a0df9c849e1f43339a611a46"
+      },
+      "words": 600,
+      "word_sha256": "c5f09e330670d3feea23bf7cbed7cc00807051a9f47ddaa696dd0286e041061e",
+      "repeat_hz_sha256": "05e4615e44b9df505b6653b91277daf5d103a103e884dce7b1a03ef34a39409c",
+      "base_sha256": "d1f3ad446a062b8fbf769236c7fbbdbaa89131ed3163a6d9ce30b47047c7a786",
+      "eligible_note_centers": 1240,
+      "no_peak_words": 68,
+      "clip_counts": {
+        "candidate": 0,
+        "shifted": 0
+      },
+      "iq_sha256": "9f708e4e206605ad934d9dcddeb183b7f0a011f631b7a998674aa74c5662c6ab",
+      "projection_sha256": "8b4cd5ad3caa7ca69fe1240158d1d437df0ab35d3fa78e7a1312deaede12346c",
+      "first_native": 2631293400
+    },
+    "6140-next": {
+      "file": "6140-next.npz",
+      "sha256": "fcbbb13a9a635d8e27edbb1a56eefb1bdd2be7d9a65dd085e7b40512a4cad0e9",
+      "pcm_sha256": {
+        "base": "022e10d79ba727dee23ffb6f05a9155b3a73fdeb54a55f87bbb9d4e0ab882324",
+        "candidate": "c5a1a321d9cb163d5439872a49fddbd1cd9cf3f9ff6bbc8f095c7cdf28ba2060",
+        "shifted": "02ff4b671a2a141f1f18679c8d7495ce644314ec5dd1c5561bae46b2f3a77e8c"
+      },
+      "words": 500,
+      "word_sha256": "c791f8550a13405f87854c72d20f1ed5a751cba5884ece57fc25c6af7a719e54",
+      "repeat_hz_sha256": "37425ac5842794c756f444d8a7e91c272ee2942f4b165bc4eddff83a8f6baebe",
+      "base_sha256": "022e10d79ba727dee23ffb6f05a9155b3a73fdeb54a55f87bbb9d4e0ab882324",
+      "eligible_note_centers": 844,
+      "no_peak_words": 98,
+      "clip_counts": {
+        "candidate": 0,
+        "shifted": 0
+      },
+      "iq_sha256": "9f708e4e206605ad934d9dcddeb183b7f0a011f631b7a998674aa74c5662c6ab",
+      "projection_sha256": "8b4cd5ad3caa7ca69fe1240158d1d437df0ab35d3fa78e7a1312deaede12346c",
+      "first_native": 2631294050
+    },
+    "fma-042373": {
+      "file": "fma-042373.npz",
+      "sha256": "a26d6f131de7f40b6973b6da559042168e267bb464ed6d472e5acdabb8886971",
+      "pcm_sha256": {
+        "base": "eeb1907835f1b0dc7b2e323ba5358fd40d71f6b871ca4f34c0f873588061d985",
+        "candidate": "a6a412b0f0dfe7bed0e841c0c5630c78c81743ae86ef0ec5602d6c8a8fd38237",
+        "shifted": "43903807c1ec82931749e3f2bd72ecddf0605ea39f65d6e8e72d10dc564facde"
+      },
+      "words": 1501,
+      "word_sha256": "c25dba576f39846f3186babcf819f34349fc6f303eaf7fe4a69956c4690645ec",
+      "repeat_hz_sha256": "ee25426e82a8e57db1b0bb931d24d7bf1829ab7512b26a229d512cb62ae2dcef",
+      "base_sha256": "eeb1907835f1b0dc7b2e323ba5358fd40d71f6b871ca4f34c0f873588061d985",
+      "eligible_note_centers": 1721,
+      "no_peak_words": 519,
+      "clip_counts": {
+        "candidate": 0,
+        "shifted": 0
+      },
+      "artist_id": 9067,
+      "genre": "Electronic",
+      "first_native": 90000000,
+      "source_sha256": "ddd9fe50583150ea76cedaad86a8a88272755aafdf34433441f04ec1a9b092a7",
+      "direct_archive_sha256": "43968372e0f4c407f8b02395c2909e1fce6702557f463a51b27811f462371bd1"
+    },
+    "fma-141616": {
+      "file": "fma-141616.npz",
+      "sha256": "44129bbe19f0b448c010fd696feb09e0875065b107b420fdaf2c4491a33c5975",
+      "pcm_sha256": {
+        "base": "8578b262e4ab2a6650003408ea36b5a82eee8dcf7c66d0e029cf0807626bf657",
+        "candidate": "df79f02e92249d7aea187daaa62b16e69cc85ffc3f51e0422a8d58748ff6a893",
+        "shifted": "99f1a92d4324abe2d18f0b6cbe59b2f828af6e152f51cc38b9402911f43d2d7c"
+      },
+      "words": 1499,
+      "word_sha256": "9aef8587cef4fb19caf05631ab21264a826ef72ee81312354d6414d89cc1521c",
+      "repeat_hz_sha256": "67448dc5df52bc1e8c33d4365c7661b89e7d6fda068eb2f8e041252e4706b480",
+      "base_sha256": "8578b262e4ab2a6650003408ea36b5a82eee8dcf7c66d0e029cf0807626bf657",
+      "eligible_note_centers": 3227,
+      "no_peak_words": 186,
+      "clip_counts": {
+        "candidate": 0,
+        "shifted": 0
+      },
+      "artist_id": 13437,
+      "genre": "Electronic",
+      "first_native": 90000000,
+      "source_sha256": "bf9bce547e5badbcc214d7800dd1aa8f90487c01170ce63a9b0886002b0977a0",
+      "direct_archive_sha256": "d318444a5d3a8e286d474a9b1d5ca2b5eab5686e4cb684d0b8b37c3f4b971b76"
+    },
+    "fma-118505": {
+      "file": "fma-118505.npz",
+      "sha256": "0ee5a63814bd57f17abfbca2a0ead17e1493aa1e2c4e7f305686a702b49c1c8c",
+      "pcm_sha256": {
+        "base": "bd965e5736319bc20a87753e3b159cd38db35a1255ddf627f43122b7b68b4e53",
+        "candidate": "a162d16f7626096d1fa505a455583a7a9598dac610d08e065bd47e80612ae33e",
+        "shifted": "1b71f0790cd802f801c4028c42c5427ff1785dd8c74399f4a97baa05cd079ac2"
+      },
+      "words": 1499,
+      "word_sha256": "4344a65ecdf26973275910f19175d1f495ea4e5fdb72106989eca89d85766fcd",
+      "repeat_hz_sha256": "7fcd62aceb919a7aea7cf6cd9a620310e1d6f7ef318863b8c8e2dc628a5b379c",
+      "base_sha256": "bd965e5736319bc20a87753e3b159cd38db35a1255ddf627f43122b7b68b4e53",
+      "eligible_note_centers": 4126,
+      "no_peak_words": 31,
+      "clip_counts": {
+        "candidate": 0,
+        "shifted": 0
+      },
+      "artist_id": 20007,
+      "genre": "Experimental",
+      "first_native": 90000000,
+      "source_sha256": "f6f9bca2552efb6bc7fa1fddc976b64aab29da88c6bbee288f2fc69bf9ea0fa5",
+      "direct_archive_sha256": "fea430e13c007cee94b89e5ec7fde47cc31be243e6dd943e5bebe2c8e7468fdd"
+    },
+    "fma-068551": {
+      "file": "fma-068551.npz",
+      "sha256": "ed9116c2b5d421bb49858f290b8148b9621a8fdd588eddb8375faa7f06f0e059",
+      "pcm_sha256": {
+        "base": "0c3118a915d8fb7705a1390905cedcbfb100c2a1409efdf26319cdf83d1aa25c",
+        "candidate": "5618bc7d6d52583752f8a928975dc7a4ff7629d32121920e97abeeee1d59eb06",
+        "shifted": "ada4ae86c1d4081f7c1e36b43a69e55a146afa7cdf09f3707a46009cc5184552"
+      },
+      "words": 1501,
+      "word_sha256": "86c9b87a62d1e1c02757f780cf6c0a7f2c35747c53713d7b5da2271e8a459b59",
+      "repeat_hz_sha256": "aaf91b361552264612b5e1aaa9a637d2005fd0635b0adf5d044df583be893bb0",
+      "base_sha256": "0c3118a915d8fb7705a1390905cedcbfb100c2a1409efdf26319cdf83d1aa25c",
+      "eligible_note_centers": 3594,
+      "no_peak_words": 130,
+      "clip_counts": {
+        "candidate": 0,
+        "shifted": 0
+      },
+      "artist_id": 14132,
+      "genre": "Experimental",
+      "first_native": 90000000,
+      "source_sha256": "72a5ee34075189c9e2abc567f781911fce650939b64b5a158dc7b4eb323b9332",
+      "direct_archive_sha256": "9eba069422dcbcf0dc1ccea0ae188a72e0fe65863d633fb58741b06362ef8c46"
+    },
+    "fma-148212": {
+      "file": "fma-148212.npz",
+      "sha256": "80ae569db0a17d4b95428d3e0fc134ef1f6cdd837e2385dc63b0355fc9ecb456",
+      "pcm_sha256": {
+        "base": "b99e41bfe6cc31c4f57527190acc40607d655f6a0cc1077d49dda4023e7a7a7f",
+        "candidate": "478351fd3c7301bc0dc28cb044abb643534527f3347c75151cc61e84fd3447b2",
+        "shifted": "636b218e5b03040a5bb9f9ad9d9bb3df2f347f54d63e754ba1e0a018d64e3275"
+      },
+      "words": 1501,
+      "word_sha256": "df801af8fbdd4d1873e0a6b8ac8cae6c3b0a6cbbed0f8a96f77fedfccfba5c64",
+      "repeat_hz_sha256": "bf21e5ea77c4ca10265db1f724fdaa1d87d95cc4a6e19211d65003df4b750d3c",
+      "base_sha256": "b99e41bfe6cc31c4f57527190acc40607d655f6a0cc1077d49dda4023e7a7a7f",
+      "eligible_note_centers": 3904,
+      "no_peak_words": 50,
+      "clip_counts": {
+        "candidate": 0,
+        "shifted": 0
+      },
+      "artist_id": 22428,
+      "genre": "Folk",
+      "first_native": 90000000,
+      "source_sha256": "1d9da39c15cdab25fe85a5aa46428186f5b88a5f9a3eb4a984ad618fc6b2ce17",
+      "direct_archive_sha256": "b2ea8889a965c948f64292183e540a84f5b26e06a7c79b51538a700f0fa500b0"
+    },
+    "fma-122356": {
+      "file": "fma-122356.npz",
+      "sha256": "3b799b22ec99ec9507d66479cf2f34610369d72ee0fcf0d29967b0103f63fae6",
+      "pcm_sha256": {
+        "base": "73ce5826706a42d0a46cd489bf8f605d2386dab0dc10ac5895836517c44a904d",
+        "candidate": "45f79fb4ecfa9e00528bf61268f9ee3c24d72618eb6df8b14ce215be46faf629",
+        "shifted": "c8bdaaceba4edf3f5e534503301d76cf788267a901673f3cad4aa9a69139ab8a"
+      },
+      "words": 1499,
+      "word_sha256": "5f4ff59e9642554738fcf2d54e437013de72e99e61789003213d0fe99440563e",
+      "repeat_hz_sha256": "30da42125c93c7f4b2339e0fd6a4340d80d34cdbd52d2ca8b66e37856bbbb72f",
+      "base_sha256": "73ce5826706a42d0a46cd489bf8f605d2386dab0dc10ac5895836517c44a904d",
+      "eligible_note_centers": 2766,
+      "no_peak_words": 244,
+      "clip_counts": {
+        "candidate": 0,
+        "shifted": 0
+      },
+      "artist_id": 20475,
+      "genre": "Folk",
+      "first_native": 90000000,
+      "source_sha256": "1e1066f850e3c94234c3ef378242689ba6fad9c47124e17319657232aa616b43",
+      "direct_archive_sha256": "8d269e3f9fec45b8a94cc7aaff5e9a8b12063bdcb8d79e7638742191bac5a7fb"
+    },
+    "fma-154309": {
+      "file": "fma-154309.npz",
+      "sha256": "416160a0fc619259030d1cfd9cd54de76e6ccf2e76190e6ab93b49a94e25a8fd",
+      "pcm_sha256": {
+        "base": "a28f7b46d38438de201fd0fba5e02868d47acc641ae0b89ec20e5168cf4f8983",
+        "candidate": "b1015bc2e46c5ae9a2f6fe83a9ab066d12c2376a0eaadbbe9ebf081aedddae35",
+        "shifted": "f5af60b930ba211c169aadf6ff7fe7b07b9e96afd0d399a3f905b181c2c7d367"
+      },
+      "words": 1499,
+      "word_sha256": "da25c7485f7439be82d2c6061d8c75b08fb96d3c7e17bceeb490f672d1483deb",
+      "repeat_hz_sha256": "3a8ba649b0b3eede010de05c882d86ced51a946d7a76f601c32ffed0c7691a23",
+      "base_sha256": "a28f7b46d38438de201fd0fba5e02868d47acc641ae0b89ec20e5168cf4f8983",
+      "eligible_note_centers": 3166,
+      "no_peak_words": 188,
+      "clip_counts": {
+        "candidate": 0,
+        "shifted": 0
+      },
+      "artist_id": 23208,
+      "genre": "Hip-Hop",
+      "first_native": 90000000,
+      "source_sha256": "73cc58ba2e1e26e50d3727a51c98151fe56ca0a8d92e261f2dad332e3c18d53b",
+      "direct_archive_sha256": "a46a89ba3d138aacb65fed9c787f6c8c8fd8142207fd7dbbed55e1ba006e85c5"
+    },
+    "fma-148028": {
+      "file": "fma-148028.npz",
+      "sha256": "1606ed1897a444aa196cb8584a5b2338928d04c9a336ac6390da3bb12b5182ef",
+      "pcm_sha256": {
+        "base": "1b25f1231643a723da6ab809bb6ce9846f1fcd53fc0969b0c55bdae2fb35b392",
+        "candidate": "bea32678f65a5f3830af5c17d1057a0c55089d733d9b533406ace852453390dc",
+        "shifted": "8aaf98c37609e5dca655e0f17a15756cfc676d4da620f26372ae3c84c5472d73"
+      },
+      "words": 1499,
+      "word_sha256": "03d7e2b9fa48974d0f07e311bc7686cae6f9f285bf22ac0852b559a0573f626c",
+      "repeat_hz_sha256": "5414817b5d0100beb63ed0f3711738594b13acf0372e0b7843aab7b395aa9f60",
+      "base_sha256": "1b25f1231643a723da6ab809bb6ce9846f1fcd53fc0969b0c55bdae2fb35b392",
+      "eligible_note_centers": 2993,
+      "no_peak_words": 261,
+      "clip_counts": {
+        "candidate": 0,
+        "shifted": 0
+      },
+      "artist_id": 23527,
+      "genre": "Hip-Hop",
+      "first_native": 90000000,
+      "source_sha256": "1c18b956cf3aa3cb19159a983e566eb26a64b9681f1015faf181e5e15ed69f93",
+      "direct_archive_sha256": "7e861a0a65ac0066fb00e30f884bcb815eeefc7b27137b1edf002197245b97a3"
+    },
+    "fma-114223": {
+      "file": "fma-114223.npz",
+      "sha256": "655ced3d3e11c8ec9c8b49e1f0c925be3b5175c637d719280076b39919c6c586",
+      "pcm_sha256": {
+        "base": "c31e573abc57145b1745a3b6ba4eb4b73869007d89d42285d4f0a3987173a88b",
+        "candidate": "e9179d5cf891ae434862235711c881747064b57bfcb8d218c7083e10b53dc3f9",
+        "shifted": "b89b2f15d196cca98bf61552d7219bedbe46591ab60c64d4e611fe11f53bf7ae"
+      },
+      "words": 1499,
+      "word_sha256": "9fc84e900fdc7300b4019f644549cf5601bff4d68e28ef9610ade27d172f08e4",
+      "repeat_hz_sha256": "6ab4932366b0be0dcbab77e5ad9ff4db5a42c71307c2ade3508ddf4b528b8e9a",
+      "base_sha256": "c31e573abc57145b1745a3b6ba4eb4b73869007d89d42285d4f0a3987173a88b",
+      "eligible_note_centers": 3713,
+      "no_peak_words": 40,
+      "clip_counts": {
+        "candidate": 0,
+        "shifted": 0
+      },
+      "artist_id": 19472,
+      "genre": "Instrumental",
+      "first_native": 90000000,
+      "source_sha256": "c13fe7040e6a44e3bc73bf27d1f65f1c5e8af385e1380b5cb1345dcd4cad07ae",
+      "direct_archive_sha256": "1f4e36def3741f160c9848108d097aa86b60fee2e1ba2f9fe7206e8720dc3066"
+    },
+    "fma-134455": {
+      "file": "fma-134455.npz",
+      "sha256": "9bf8c249a8c216b8c5ffe0eae49616bb6a04436bcc8a52114fad9b4913776639",
+      "pcm_sha256": {
+        "base": "1d35543559ed98a8a687db8ce927b69c21e31cd33b938f18456abc0764409cc4",
+        "candidate": "9ccddb290625c005d98ebde8573d3802e9308014b19a776916e4270f7b078d74",
+        "shifted": "084e8cc394184ce78db2733a1b2f8ab3e94bff419e6d3b62e24089fcad7ef56c"
+      },
+      "words": 1501,
+      "word_sha256": "9ca6a9d9dedc231af7480adb32f92fe905c1d8bc3b6f6983baa982dbdf90959d",
+      "repeat_hz_sha256": "9291f94064e6f3e283e2d9e8c79467e634416c050d30b4bdf8649ec123564118",
+      "base_sha256": "1d35543559ed98a8a687db8ce927b69c21e31cd33b938f18456abc0764409cc4",
+      "eligible_note_centers": 2103,
+      "no_peak_words": 360,
+      "clip_counts": {
+        "candidate": 0,
+        "shifted": 0
+      },
+      "artist_id": 21803,
+      "genre": "Instrumental",
+      "first_native": 90000000,
+      "source_sha256": "7ffa0a7ad49611ba0a727877e1e83ca38ecba1bc1ce168cdce7c04b714fc6b9b",
+      "direct_archive_sha256": "1e9e0621a9d57ffa7130c17ea5d19484bcfc56ded36dd5426e4734e100340261"
+    },
+    "fma-038781": {
+      "file": "fma-038781.npz",
+      "sha256": "75c89907bfc6468babec37f8cfe19c7019a1cfe369e31349b7ecac3dff88e7e3",
+      "pcm_sha256": {
+        "base": "06c7cd137fdb8613368720f6113f53fdb989b9ab59aa57b5995bf5e2ded7dba8",
+        "candidate": "7e3464387f11b764c247b06bfe9fa4b92435d7c03567058d29b83ba479a9559f",
+        "shifted": "7f90407d18185770f20563ff2e8e6d04121bbc1fe789e6d6b8095467b90cc1d5"
+      },
+      "words": 1501,
+      "word_sha256": "de10e08c0e6fffed8413340645fe797db11ac8558d33902f86e894a9d7c90094",
+      "repeat_hz_sha256": "0c402279d1eda7cd73ee41aa52a010407a61bdcde3be4957124f39b1ea5c2cc4",
+      "base_sha256": "06c7cd137fdb8613368720f6113f53fdb989b9ab59aa57b5995bf5e2ded7dba8",
+      "eligible_note_centers": 3620,
+      "no_peak_words": 96,
+      "clip_counts": {
+        "candidate": 0,
+        "shifted": 0
+      },
+      "artist_id": 9237,
+      "genre": "International",
+      "first_native": 90000000,
+      "source_sha256": "4894ded041f231f0de91842f965c385d5ab9a3bf0331c7ab44c2f659482c5154",
+      "direct_archive_sha256": "45bafbad544678b0b776ef560a73af3357bd57eca362051f4914314e01eda7ab"
+    },
+    "fma-073776": {
+      "file": "fma-073776.npz",
+      "sha256": "e3ceb1f6917a33b2b161de326732b41a95659518a4377eeb554984ace473e90e",
+      "pcm_sha256": {
+        "base": "8d3ccacffbcc44ab1ce97d5a1bee6d64aa71d5045914c54390b98a4da832e0d9",
+        "candidate": "ab2f6f7ad0c2d10a0cd28df486ac72b8ca95f57eb07606caafbbd3d27ee0fcae",
+        "shifted": "0d98f6201992ccc5cfc8fcec915745da06b361882a88e5ca8bd6c271ee132151"
+      },
+      "words": 1501,
+      "word_sha256": "ae582520ef654185a821264652149c1607bd32643ef38529c2555a62d22e1532",
+      "repeat_hz_sha256": "8205232928983ad3f4fd12057e5a2709531a6e9bd2ce11ccc80b951e798ef457",
+      "base_sha256": "8d3ccacffbcc44ab1ce97d5a1bee6d64aa71d5045914c54390b98a4da832e0d9",
+      "eligible_note_centers": 2728,
+      "no_peak_words": 291,
+      "clip_counts": {
+        "candidate": 0,
+        "shifted": 0
+      },
+      "artist_id": 14991,
+      "genre": "International",
+      "first_native": 90000000,
+      "source_sha256": "9b647d34851bc0d40d9ef9aea906ee6c3510700abc851408519d0ab67eb39c18",
+      "direct_archive_sha256": "04b287f46d1bbf832a474e70c9bc4ee2e925401500a67ecdf84bc8c9bccfce14"
+    },
+    "fma-012179": {
+      "file": "fma-012179.npz",
+      "sha256": "f66f9e5f76f2ded3e840356dbf59eccc9c014b00c747d88a0bd52125a37a099b",
+      "pcm_sha256": {
+        "base": "4e7a6149ea31bfe3d850eaeaba23f419a665cba047e5d52a4a3ba63b2f2db41a",
+        "candidate": "7d5872250ecc572c5500bb6e3b0823eba2466bce5f2cbd575a5fac51cfec3132",
+        "shifted": "acfc6735d181ea19094477a406a347f51ec1dd6992fd1bb2cde1495298d30a75"
+      },
+      "words": 1501,
+      "word_sha256": "3a3eaa298bfd7462839c4b1fd4102dbddaadd1edc008a567a941bb7232a62ea6",
+      "repeat_hz_sha256": "b3dfc3776aed36355080dcf6c6deb4301fb04515419b4638f3606a73657a00b4",
+      "base_sha256": "4e7a6149ea31bfe3d850eaeaba23f419a665cba047e5d52a4a3ba63b2f2db41a",
+      "eligible_note_centers": 3297,
+      "no_peak_words": 160,
+      "clip_counts": {
+        "candidate": 0,
+        "shifted": 0
+      },
+      "artist_id": 3222,
+      "genre": "Pop",
+      "first_native": 90000000,
+      "source_sha256": "0a7f15af4450696f41aa84f024e18ebd74fa5bedce986aff49708b7aa43b51e4",
+      "direct_archive_sha256": "3c9c7e5b49738c7d8fc99663233dcc8afa2387d735bfd8701a79febe88ffc9e2"
+    },
+    "fma-021999": {
+      "file": "fma-021999.npz",
+      "sha256": "d689b01b3cc4565d143bc25b6952c34d33a6754910daa416126c54382dad4ef2",
+      "pcm_sha256": {
+        "base": "93bc510947094c59f3f14cc78548fc3aa48fe3e8a9899a796a071baa3d767fbe",
+        "candidate": "81e96025ac6883ff27f22e5480d3021ed56ce9cbf2d607518aa8c92d457a145f",
+        "shifted": "abf6d2a1ce9beefde5fbeb7ff1429009aab9320c5373996ac9392d5bfcb26caa"
+      },
+      "words": 1499,
+      "word_sha256": "b00748fc537221d28e8ad5c3591e09f2c5228950031e3610f66529f8b9418c83",
+      "repeat_hz_sha256": "7cc80a3e3011f1fdfe4190d37921a788aebed2464c857f0ba1c897b61e7d3a90",
+      "base_sha256": "93bc510947094c59f3f14cc78548fc3aa48fe3e8a9899a796a071baa3d767fbe",
+      "eligible_note_centers": 3151,
+      "no_peak_words": 228,
+      "clip_counts": {
+        "candidate": 0,
+        "shifted": 0
+      },
+      "artist_id": 5828,
+      "genre": "Pop",
+      "first_native": 90000000,
+      "source_sha256": "d44338142675bbc1da11140bbdc25b35bd141616b528b98b1ca031b9ee99c28a",
+      "direct_archive_sha256": "f94e052037a8a181f434e779ed868630a46559ccf9d0edc03eed2a9041d3e247"
+    },
+    "fma-124393": {
+      "file": "fma-124393.npz",
+      "sha256": "ccea4091ffddab2560ad17c4f79eca8698559fabb95447fb601591157f81058e",
+      "pcm_sha256": {
+        "base": "e82501219126c2e4a0487709449121383bcd2399de252bb8a1755c38b2c76542",
+        "candidate": "2485fddae3e1da13f9bf716c30ab4bf316fc4962a47074398601c345d08d6e2e",
+        "shifted": "9798717842dff8a2338b041c4cb2f139dab97500b4d8be2d07853bdefd7311da"
+      },
+      "words": 1499,
+      "word_sha256": "3c628a3bc4101c9ae9e541cbf59c3fe0696450217dd3e071cbba95d7a2c40ba3",
+      "repeat_hz_sha256": "ee005d3924129c61384b3fefe95791b8d684278b6b4f95377bd74e5d0ce46efe",
+      "base_sha256": "e82501219126c2e4a0487709449121383bcd2399de252bb8a1755c38b2c76542",
+      "eligible_note_centers": 3527,
+      "no_peak_words": 121,
+      "clip_counts": {
+        "candidate": 0,
+        "shifted": 0
+      },
+      "artist_id": 20763,
+      "genre": "Rock",
+      "first_native": 90000000,
+      "source_sha256": "1f58df4cbb705df9e3cf6f1cd1e173e9a1577b09870ef3a5a67e44a76e8a6d91",
+      "direct_archive_sha256": "b533ce1db0142ae1b1fb0f07bcee2ad0eb84a5bf3142862ccc42080712e1738f"
+    },
+    "fma-097286": {
+      "file": "fma-097286.npz",
+      "sha256": "20f2e386e786845650d6e6284a14f72db3eb7cb60c2ecc177aa85490ee7cb6a0",
+      "pcm_sha256": {
+        "base": "b53a640784d71ddee9ce1ba82bec2f83c394eee72bd1350da7553adc37e83ff8",
+        "candidate": "2d61f8b3f9673d6dcdcbb1666d5ce2926c8c6c8736fe9766f2bda0f18aabe5bc",
+        "shifted": "b9b63da301eb30e2532c3d294a58589f46616cc92da830c7d4712fe8a7aa403d"
+      },
+      "words": 1501,
+      "word_sha256": "b86cc8848012f01fe489d7e72637319d23424240878a74ae57262b4acf5a782d",
+      "repeat_hz_sha256": "6cd992bbb376af351c8e52b908817a295c647cb8ab07cd902cada18bfaf172cf",
+      "base_sha256": "b53a640784d71ddee9ce1ba82bec2f83c394eee72bd1350da7553adc37e83ff8",
+      "eligible_note_centers": 2634,
+      "no_peak_words": 259,
+      "clip_counts": {
+        "candidate": 0,
+        "shifted": 0
+      },
+      "artist_id": 17448,
+      "genre": "Rock",
+      "first_native": 90000000,
+      "source_sha256": "6388e6aa8131705ebb492d23e349681262648896ae5cbade7bb0a7190a8bf741",
+      "direct_archive_sha256": "ea05de432dc95b5830867c8f7962d2c668db4f43c34ea4771cd530dc8873958b"
+    }
+  }
+}

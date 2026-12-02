@@ -1,0 +1,605 @@
+{
+  "protocol_sha256": "bdb373a79c23d8d21f5b7c9a4174c65789037d05c048b08fbecfc0931e8e21ff",
+  "selection_protocol_sha256": "a7aa8003f50ffd1835205fafd7ebe621e5230e299dafbe6240501f62f5c1efb4",
+  "sources": {
+    "3205": {
+      "iq_sha256": "39d8c862b82af3797531f4df53c374c220f89e6d95e8c1746000c445633959f0",
+      "source": "web888.web-sdr.net_2026-11-15T10_58_00Z_3205.00_iq.wav",
+      "original_samples": 2398720,
+      "sample_rate": 12000,
+      "service": [
+        {
+          "service_id": "A00002",
+          "short_id": 0,
+          "audio_ca": 0,
+          "language_code": 0,
+          "service": "data",
+          "service_descriptor": 0,
+          "data_ca": 0,
+          "count": 496
+        }
+      ],
+      "pilot_tracking": {
+        "sample_rate": 12000,
+        "frames": 2398720,
+        "complete_pilot_windows": 99,
+        "qualified_pilot_windows": 43,
+        "pilot_qualified": true,
+        "pilot_common_hz_p05_p50_p95": [
+          -10.06230227436556,
+          -9.849456018604087,
+          -2.342756463525814
+        ],
+        "median_qualified_pilot_spread_hz": 0.12468735215770721,
+        "pilot_median_absolute_deviation_hz": 0.06205146838215114
+      },
+      "subtracted_offset_hz": -9.849456018604087,
+      "centered_sha256": "0598635a77e0b66ca4eca07aa2d63021cd2c5a873636fae451f8ea362fa27ea5",
+      "native_correction_passes": [
+        {
+          "profile": "wiener",
+          "crc_valid_wire_packets": 1763,
+          "identity": true,
+          "msc_sha256": "adb4c25d098382ff19f831d4ca27db27a9584d0a10dafc5bbb47c764dc36e5ba",
+          "signalling_sha256": "55e8184f10c6150943d1228d967eb658ea4f37b389e7abdc127ccc0240a01489"
+        },
+        {
+          "profile": "linear-time",
+          "crc_valid_wire_packets": 1790,
+          "identity": true,
+          "msc_sha256": "98659d5dfb0f2329bc3c84c2adafd3651a14efb47e154f2bb75ad2c7c325b30a",
+          "signalling_sha256": "c5d7817733fbd2eab019323b241e695cc429da33a4a40163d216b276030228ae"
+        }
+      ],
+      "baseline": {
+        "packets": 1619,
+        "units": 399,
+        "groups": 125,
+        "slots_with_any_direct_bits": 8112,
+        "slots_with_mode": 8105,
+        "direct_bits": 1424360,
+        "all_direct_words": 8087,
+        "longest_run": 1620,
+        "wire_witnesses": 7675,
+        "hashes": {
+          "packets.npz": "10c78830ad955d397c04896421de646758952128849db5b30855203f01fd2fca",
+          "data_units.npz": "d13e08a83dc4987aec4d8349a9b26f9f8a56d53186c0befbf169c62d25b1def1",
+          "groups.npz": "37924b23e0b546fd675ebf1e71034fd185a28d4bd2976471810d7ea79e0ba467",
+          "direct-slots.npz": "36ae229aa6077f944ab7274565f5f803a10e1df1e80866bcc9d00df6ddc9ba24"
+        }
+      },
+      "expanded": {
+        "packets": 1675,
+        "units": 413,
+        "groups": 129,
+        "slots_with_any_direct_bits": 8391,
+        "slots_with_mode": 8386,
+        "direct_bits": 1473928,
+        "all_direct_words": 8368,
+        "longest_run": 1920,
+        "wire_witnesses": 10711,
+        "hashes": {
+          "packets.npz": "bf79cab996beefbd93ae893f0435594e3e6cbcc081dac6ccb40af60af6ae30ab",
+          "data_units.npz": "cbffccde12709ced17df18abd4bb7f4c4e3e97fbd37c6f8250538a6d29b7554d",
+          "groups.npz": "919a6f052f788a2fa12fba9cf5d4f3e8ab1cdc4ead671b630de3b6a248d267e4",
+          "direct-slots.npz": "3bac275418905a137216a3e172544d9d89e852e042db8d8281cd51d56df7b217"
+        }
+      },
+      "retention": {
+        "byte_comparisons": {
+          "packets": {
+            "old": 1619,
+            "combined": 1675,
+            "added": 56,
+            "missing": 0,
+            "different": 0
+          },
+          "units": {
+            "old": 399,
+            "combined": 413,
+            "added": 14,
+            "missing": 0,
+            "different": 0
+          },
+          "groups": {
+            "old": 125,
+            "combined": 129,
+            "added": 4,
+            "missing": 0,
+            "different": 0
+          }
+        },
+        "baseline": {
+          "packets": 1619,
+          "units": 399,
+          "groups": 125,
+          "slots_with_any_direct_bits": 8112,
+          "slots_with_mode": 8105,
+          "direct_bits": 1424360
+        },
+        "combined": {
+          "packets": 1675,
+          "units": 413,
+          "groups": 129,
+          "slots_with_any_direct_bits": 8391,
+          "slots_with_mode": 8386,
+          "direct_bits": 1473928
+        },
+        "gains": {
+          "packets": 56,
+          "units": 14,
+          "groups": 4,
+          "slots_with_any_direct_bits": 279,
+          "slots_with_mode": 281,
+          "direct_bits": 49568
+        },
+        "added_group_counters": [
+          43004939,
+          43004941,
+          43005005,
+          43005076
+        ],
+        "new_packet_witnessing_dumps": {
+          "1": 44,
+          "2": 12
+        },
+        "new_packets_bracketed_in_native_order_by_old_packet_ticks": 56,
+        "native_dumps_with_monotone_counter_phase_order": 13,
+        "baseline_wire_witnesses_checked": 7675,
+        "combined_wire_witnesses_checked": 10711
+      },
+      "new_packet_profile_support": {
+        "fade-linear-time": 33,
+        "fade-linear-time and fade-wiener": 12,
+        "fade-wiener": 11
+      },
+      "legacy_waveform_sha256": {
+        "music": [
+          "7c314b0c79f4cc65a7963a324325179ae5e69462d83202df6681b3d665ab6137"
+        ],
+        "speech": [
+          "48963a3cd70afb5ee4cc7cc568c5c1bbedfbc7f45546ecc1891e86668428bfa6"
+        ]
+      },
+      "listening": {
+        "music": [
+          {
+            "name": "music-001.wav",
+            "sha256": "de2338815a93f5684fb77b390c91738eda925b76a0adbed496c0f2ef39eb88af",
+            "sample_rate": 32000,
+            "samples": 6297600,
+            "received_samples": 5355520,
+            "gap_samples": 942080
+          }
+        ],
+        "speech": [
+          {
+            "name": "speech-001.wav",
+            "sha256": "5d516a202d95710c28bea78f065211dad710d6a6fd68072e5ab554c1b7be364a",
+            "sample_rate": 32000,
+            "samples": 6297600,
+            "received_samples": 5355520,
+            "gap_samples": 942080
+          }
+        ]
+      },
+      "acoustic_counts": {
+        "acoustic_field_rows": {
+          "before": 7750,
+          "after": 8018,
+          "additional": 268
+        },
+        "direct_highband_parameter_rows": {
+          "before": 3116,
+          "after": 3226,
+          "additional": 110
+        },
+        "estimated_tcx_level_rows": {
+          "before": 2850,
+          "after": 2969,
+          "additional": 119
+        }
+      },
+      "verified_complete_audio_words": 0,
+      "verified_text_records": 0,
+      "source_and_projection_preserved": true
+    },
+    "6140": {
+      "iq_sha256": "b89fe1a2e518064c59fbd8fa4c97a8f297337ab8ac49044879d7d6d3c7c6718b",
+      "source": "6140you.wav",
+      "original_samples": 6979584,
+      "sample_rate": 22050,
+      "service": [
+        {
+          "service_id": "A00002",
+          "short_id": 0,
+          "audio_ca": 0,
+          "language_code": 0,
+          "service": "data",
+          "service_descriptor": 0,
+          "data_ca": 0,
+          "count": 723
+        }
+      ],
+      "pilot_tracking": {
+        "sample_rate": 12000,
+        "frames": 3798414,
+        "complete_pilot_windows": 158,
+        "qualified_pilot_windows": 158,
+        "pilot_qualified": true,
+        "pilot_common_hz_p05_p50_p95": [
+          -17.710498348964144,
+          -17.368580354224378,
+          -16.89083398810834
+        ],
+        "median_qualified_pilot_spread_hz": 0.7688759599730588,
+        "pilot_median_absolute_deviation_hz": 0.17178591742083427
+      },
+      "subtracted_offset_hz": -17.368580354224378,
+      "centered_sha256": "47b228e2c861aa2ab2fa81f2b9390516d179be9a31c40b7318cc6c15aaeaa325",
+      "native_correction_passes": [
+        {
+          "profile": "wiener",
+          "crc_valid_wire_packets": 1950,
+          "identity": true,
+          "msc_sha256": "2a60c93681cc1d8f96dd4ce283bde5d613f5beb93b35a0d8f15047449e1c3389",
+          "signalling_sha256": "a0e589061abd38002d679fcafc72fb8ebf40fb862a2ff43221075a6afc5066a8"
+        },
+        {
+          "profile": "linear-time",
+          "crc_valid_wire_packets": 2149,
+          "identity": true,
+          "msc_sha256": "d3a6765fcd87325c13104db90e0858c2a22dc2e65e7642d043bc3b125c4bce6f",
+          "signalling_sha256": "1cb0cd7b8ca360beadd602d3f5ce2326c1d4193d8fc31459cc31694745debbe0"
+        }
+      ],
+      "baseline": {
+        "packets": 1890,
+        "units": 461,
+        "groups": 133,
+        "slots_with_any_direct_bits": 9488,
+        "slots_with_mode": 9484,
+        "direct_bits": 1663632,
+        "all_direct_words": 9437,
+        "longest_run": 570,
+        "wire_witnesses": 8990,
+        "hashes": {
+          "packets.npz": "7a97db24437ebdec57b3b09884949192b0bdbbeaf607cc73a1165f245bc99eae",
+          "data_units.npz": "e7dd925cf38bd587e730acde3a3187c68c971ee6678163b3aca38fa5f04cd0a0",
+          "groups.npz": "fd48b12a6106748a10eac4c0a980d1810ebabbd5963e220b88a91e5fc34d5e19",
+          "direct-slots.npz": "19a31940eba5fee85ed7ca9c49c61dab0618128440c51e3b0249be6158ed5d5e"
+        }
+      },
+      "expanded": {
+        "packets": 1904,
+        "units": 465,
+        "groups": 134,
+        "slots_with_any_direct_bits": 9562,
+        "slots_with_mode": 9558,
+        "direct_bits": 1676384,
+        "all_direct_words": 9512,
+        "longest_run": 570,
+        "wire_witnesses": 12461,
+        "hashes": {
+          "packets.npz": "3904c5620de514488c55743da0236fcc0211d3609149a228fa32c5df2d5d07c1",
+          "data_units.npz": "d274c38f7e74ef5ec0d80da35a719ab55263e075148121c91087dd8a70dda93c",
+          "groups.npz": "a80f52dcf07ec086c8a7730558180d6b5cf2e8a0c8a147427377f493ead154ef",
+          "direct-slots.npz": "2254c974213ac339854fa11b75ee15846e85013b52c04361f7788ddabfbf39e7"
+        }
+      },
+      "retention": {
+        "byte_comparisons": {
+          "packets": {
+            "old": 1890,
+            "combined": 1904,
+            "added": 14,
+            "missing": 0,
+            "different": 0
+          },
+          "units": {
+            "old": 461,
+            "combined": 465,
+            "added": 4,
+            "missing": 0,
+            "different": 0
+          },
+          "groups": {
+            "old": 133,
+            "combined": 134,
+            "added": 1,
+            "missing": 0,
+            "different": 0
+          }
+        },
+        "baseline": {
+          "packets": 1890,
+          "units": 461,
+          "groups": 133,
+          "slots_with_any_direct_bits": 9488,
+          "slots_with_mode": 9484,
+          "direct_bits": 1663632
+        },
+        "combined": {
+          "packets": 1904,
+          "units": 465,
+          "groups": 134,
+          "slots_with_any_direct_bits": 9562,
+          "slots_with_mode": 9558,
+          "direct_bits": 1676384
+        },
+        "gains": {
+          "packets": 14,
+          "units": 4,
+          "groups": 1,
+          "slots_with_any_direct_bits": 74,
+          "slots_with_mode": 74,
+          "direct_bits": 12752
+        },
+        "added_group_counters": [
+          43790437
+        ],
+        "new_packet_witnessing_dumps": {
+          "1": 9,
+          "2": 5
+        },
+        "new_packets_bracketed_in_native_order_by_old_packet_ticks": 14,
+        "native_dumps_with_monotone_counter_phase_order": 17,
+        "baseline_wire_witnesses_checked": 8990,
+        "combined_wire_witnesses_checked": 12461
+      },
+      "new_packet_profile_support": {
+        "fade-linear-time": 7,
+        "fade-wiener": 2,
+        "fade-linear-time and fade-wiener": 5
+      },
+      "legacy_waveform_sha256": {
+        "music": [
+          "fd456e2793b67ca05c8f87dc421fe10b40b724d1c0ee5fd350d835fcf9bf4bec"
+        ],
+        "speech": [
+          "0b03771936692980505119ea993c0e00569536fb53b73ac822418375dc728d0e"
+        ]
+      },
+      "listening": {
+        "music": [
+          {
+            "name": "music-001.wav",
+            "sha256": "407e52fd40933cea64daf94ae5661e38b460f215a92098b0ee10ec7d090e8d19",
+            "sample_rate": 32000,
+            "samples": 10035200,
+            "received_samples": 6087680,
+            "gap_samples": 3947520
+          }
+        ],
+        "speech": [
+          {
+            "name": "speech-001.wav",
+            "sha256": "91a40522bed90630a1ff9cb1c1b76e2659e3930dda5993bbce8154efc787bc45",
+            "sample_rate": 32000,
+            "samples": 10035200,
+            "received_samples": 6087680,
+            "gap_samples": 3947520
+          }
+        ]
+      },
+      "acoustic_counts": {
+        "acoustic_field_rows": {
+          "before": 8905,
+          "after": 8967,
+          "additional": 62
+        },
+        "direct_highband_parameter_rows": {
+          "before": 6863,
+          "after": 6916,
+          "additional": 53
+        },
+        "estimated_tcx_level_rows": {
+          "before": 4,
+          "after": 4,
+          "additional": 0
+        }
+      },
+      "verified_complete_audio_words": 0,
+      "verified_text_records": 0,
+      "source_and_projection_preserved": true
+    },
+    "edogawa": {
+      "iq_sha256": "e04f6ff1cd41eb3cfe84046f04de425ee129268494667ce4e76246365445f9df",
+      "source": "7l4iou-6140-20261128T0002Z-iq48.flac",
+      "original_samples": 8640000,
+      "sample_rate": 48000,
+      "service": [
+        {
+          "service_id": "A00002",
+          "short_id": 0,
+          "audio_ca": 0,
+          "language_code": 0,
+          "service": "data",
+          "service_descriptor": 0,
+          "data_ca": 0,
+          "count": 446
+        }
+      ],
+      "pilot_tracking": {
+        "sample_rate": 48000,
+        "frames": 8640000,
+        "complete_pilot_windows": 90,
+        "qualified_pilot_windows": 90,
+        "pilot_qualified": true,
+        "pilot_common_hz_p05_p50_p95": [
+          -15.47766495481037,
+          -15.263048722020528,
+          -14.991883827554421
+        ],
+        "median_qualified_pilot_spread_hz": 0.2342701922324295,
+        "pilot_median_absolute_deviation_hz": 0.08176628849150802
+      },
+      "subtracted_offset_hz": -15.263048722020528,
+      "centered_sha256": "649be274bb2ff5f93ae457255e17d4b76e9cf626d48527e14fc5e998774cb9ae",
+      "native_correction_passes": [
+        {
+          "profile": "wiener",
+          "crc_valid_wire_packets": 1458,
+          "identity": true,
+          "msc_sha256": "a46f9632b0b8d69d061ccb4c896591f5927f7a951b3000cd0f0a1beeacfdf499",
+          "signalling_sha256": "684b723b661c048ac6bde720550b43e2d2dde4fb0bd94aa6ca9b8c39ac7770e3"
+        },
+        {
+          "profile": "linear-time",
+          "crc_valid_wire_packets": 1434,
+          "identity": true,
+          "msc_sha256": "274a5f2b14fd195f6d7c76585327bf9c7f84c906054f1f52c21456b415ed7a43",
+          "signalling_sha256": "0c1f06c50955c5a64cdeca1d1613c11b06c96d19e892d233fa107083fbe50b3a"
+        }
+      ],
+      "baseline": {
+        "packets": 1291,
+        "units": 312,
+        "groups": 92,
+        "slots_with_any_direct_bits": 6485,
+        "slots_with_mode": 6480,
+        "direct_bits": 1135720,
+        "all_direct_words": 6438,
+        "longest_run": 2130,
+        "wire_witnesses": 6069,
+        "hashes": {
+          "packets.npz": "f6083a6853c0febe4f267f7c0dc670fa95b6b87094b40e64f858f07c248dc8dc",
+          "data_units.npz": "7229e983bc97439aa3ce37ab1804e0bdc888e518bbcd2d40117626244aff9fa1",
+          "groups.npz": "66b010dfcceda168022f28940125dfcefa4eb375eb4206c209197672bfe44cde",
+          "direct-slots.npz": "16a73a47a50ad9d25008a148c307d357e981bcbe8da6847118e5757ba7ee2054"
+        }
+      },
+      "expanded": {
+        "packets": 1315,
+        "units": 317,
+        "groups": 93,
+        "slots_with_any_direct_bits": 6606,
+        "slots_with_mode": 6600,
+        "direct_bits": 1156840,
+        "all_direct_words": 6557,
+        "longest_run": 2130,
+        "wire_witnesses": 8487,
+        "hashes": {
+          "packets.npz": "1fa730dc4622c3b0d6298c69b11c5ff28120c0fe05197a17caef56bc50591999",
+          "data_units.npz": "dc8e585cd41f121c50383c9c70a6e2e0203a21bd4cd29ccb1093a777c495849e",
+          "groups.npz": "235ee036da421cc365f52cb311636ae91b9571e55ca721436b3a5be072e26c22",
+          "direct-slots.npz": "aca5abaad5aeb076e3afc4540787b297e192f20c51b017a60f85d44647ae867a"
+        }
+      },
+      "retention": {
+        "byte_comparisons": {
+          "packets": {
+            "old": 1291,
+            "combined": 1315,
+            "added": 24,
+            "missing": 0,
+            "different": 0
+          },
+          "units": {
+            "old": 312,
+            "combined": 317,
+            "added": 5,
+            "missing": 0,
+            "different": 0
+          },
+          "groups": {
+            "old": 92,
+            "combined": 93,
+            "added": 1,
+            "missing": 0,
+            "different": 0
+          }
+        },
+        "baseline": {
+          "packets": 1291,
+          "units": 312,
+          "groups": 92,
+          "slots_with_any_direct_bits": 6485,
+          "slots_with_mode": 6480,
+          "direct_bits": 1135720
+        },
+        "combined": {
+          "packets": 1315,
+          "units": 317,
+          "groups": 93,
+          "slots_with_any_direct_bits": 6606,
+          "slots_with_mode": 6600,
+          "direct_bits": 1156840
+        },
+        "gains": {
+          "packets": 24,
+          "units": 5,
+          "groups": 1,
+          "slots_with_any_direct_bits": 121,
+          "slots_with_mode": 120,
+          "direct_bits": 21120
+        },
+        "added_group_counters": [
+          43908280
+        ],
+        "new_packet_witnessing_dumps": {
+          "1": 21,
+          "2": 3
+        },
+        "new_packets_bracketed_in_native_order_by_old_packet_ticks": 24,
+        "native_dumps_with_monotone_counter_phase_order": 13,
+        "baseline_wire_witnesses_checked": 6069,
+        "combined_wire_witnesses_checked": 8487
+      },
+      "new_packet_profile_support": {
+        "fade-wiener": 21,
+        "fade-linear-time and fade-wiener": 3
+      },
+      "legacy_waveform_sha256": {
+        "music": [
+          "afbe953d2ecb4a4c3dbfdeb3c134a962aadf10e585942695a6cfa8bf0c76fabf"
+        ],
+        "speech": [
+          "c538160e3da2b839be1889e1370df6fb9ba1eaaeb2f157e06a4ad5de11410b46"
+        ]
+      },
+      "listening": {
+        "music": [
+          {
+            "name": "music-001.wav",
+            "sha256": "7a9f05d782dbc8041dda0f0342e200d5d5962491a4b7222d59cc5022ad6fdb0d",
+            "sample_rate": 32000,
+            "samples": 5657600,
+            "received_samples": 4196480,
+            "gap_samples": 1461120
+          }
+        ],
+        "speech": [
+          {
+            "name": "speech-001.wav",
+            "sha256": "6bde15a8239d2e366a86665c38a9ab3769fa302ddb0b07e4ddb9b00899104c8c",
+            "sample_rate": 32000,
+            "samples": 5657600,
+            "received_samples": 4196480,
+            "gap_samples": 1461120
+          }
+        ]
+      },
+      "acoustic_counts": {
+        "acoustic_field_rows": {
+          "before": 6024,
+          "after": 6134,
+          "additional": 110
+        },
+        "direct_highband_parameter_rows": {
+          "before": 3626,
+          "after": 3714,
+          "additional": 88
+        },
+        "estimated_tcx_level_rows": {
+          "before": 388,
+          "after": 388,
+          "additional": 0
+        }
+      },
+      "verified_complete_audio_words": 0,
+      "verified_text_records": 0,
+      "source_and_projection_preserved": true
+    }
+  }
+}

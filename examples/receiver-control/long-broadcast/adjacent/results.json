@@ -1,0 +1,5541 @@
+{
+  "protocol_sha256": "4964ba1c7223c5d6411204237f6e9ff789d5c27b14f9783cdebdefbe616113b6",
+  "controls": {
+    "44100": {
+      "authored_modulation": {
+        "residual_hz": 73.0,
+        "residuals_hz": [
+          73.0,
+          73.0,
+          73.0,
+          73.0
+        ],
+        "real_cross_sideband_correlation": [
+          0.9292807774098529,
+          0.9368809636200612,
+          0.9329602952198583,
+          0.9220940521800337
+        ],
+        "qualified_bands": 4,
+        "carrier_db": 35.46594370392438,
+        "rms_over_carrier": 0.2824872186928235,
+        "strongest_four_bins_fraction": 0.023511638740528213,
+        "eligible": true
+      },
+      "independent_noise": {
+        "residual_hz": -45.0,
+        "residuals_hz": [
+          -115.0,
+          6.0,
+          -4.0,
+          -86.0
+        ],
+        "real_cross_sideband_correlation": [
+          -0.028691766462603047,
+          -0.01321181461571878,
+          -0.01802377013756348,
+          -0.015125578240634364
+        ],
+        "qualified_bands": 0,
+        "carrier_db": 1.251752873463928,
+        "rms_over_carrier": 13.987303774214494,
+        "strongest_four_bins_fraction": 0.0221038612257726,
+        "eligible": false
+      }
+    },
+    "48000": {
+      "authored_modulation": {
+        "residual_hz": 73.0,
+        "residuals_hz": [
+          73.0,
+          73.0,
+          73.0,
+          73.0
+        ],
+        "real_cross_sideband_correlation": [
+          0.9387737420079965,
+          0.9389667813716848,
+          0.9424720456096461,
+          0.9295109691441683
+        ],
+        "qualified_bands": 4,
+        "carrier_db": 35.629484373848584,
+        "rms_over_carrier": 0.27942500654424157,
+        "strongest_four_bins_fraction": 0.02241973841224128,
+        "eligible": true
+      },
+      "independent_noise": {
+        "residual_hz": -31.5,
+        "residuals_hz": [
+          -87.0,
+          25.0,
+          24.0,
+          -100.0
+        ],
+        "real_cross_sideband_correlation": [
+          -0.020328886035276196,
+          -0.025059515255612036,
+          -0.0011617026640222752,
+          -0.02778280960134792
+        ],
+        "qualified_bands": 0,
+        "carrier_db": 1.1880378649739889,
+        "rms_over_carrier": 15.736199419036074,
+        "strongest_four_bins_fraction": 0.023630189182777504,
+        "eligible": false
+      }
+    }
+  },
+  "survey": {
+    "member": {
+      "sha256": "bda3f500aaab2032de0e93c493e87650767be1504b29085679cf7082e4b5b952",
+      "sample_rate": 44100,
+      "summary": {
+        "-15000": {
+          "center_khz": 3190.0,
+          "blocks": 53,
+          "pass_count": 0,
+          "eligible_seconds": [],
+          "median_carrier_db": 4.085484756151263,
+          "reaches_next_test": false
+        },
+        "-10000": {
+          "center_khz": 3195.0,
+          "blocks": 53,
+          "pass_count": 0,
+          "eligible_seconds": [],
+          "median_carrier_db": 4.544223800289328,
+          "reaches_next_test": false
+        },
+        "10000": {
+          "center_khz": 3215.0,
+          "blocks": 53,
+          "pass_count": 0,
+          "eligible_seconds": [],
+          "median_carrier_db": 3.8591816223666093,
+          "reaches_next_test": false
+        },
+        "15000": {
+          "center_khz": 3220.0,
+          "blocks": 53,
+          "pass_count": 0,
+          "eligible_seconds": [],
+          "median_carrier_db": 7.166522033078946,
+          "reaches_next_test": false
+        }
+      },
+      "events": {
+        "-15000": [
+          {
+            "start_sample": 352800,
+            "residual_hz": -60.0,
+            "residuals_hz": [
+              -146.0,
+              -147.0,
+              26.0,
+              39.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.011711768717743003,
+              0.014664912743069095,
+              -0.00498922571317272,
+              -0.013964384108615181
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 13.254194236052776,
+            "rms_over_carrier": 5.422543805450992,
+            "strongest_four_bins_fraction": 0.07354507438581048,
+            "eligible": false
+          },
+          {
+            "start_sample": 1499400,
+            "residual_hz": -95.0,
+            "residuals_hz": [
+              -34.0,
+              -156.0,
+              27.0,
+              -156.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.6120586894376007,
+              0.5841197420353179,
+              0.6036459048626476,
+              0.833692848964586
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 4.085484756151263,
+            "rms_over_carrier": 13.406719259054112,
+            "strongest_four_bins_fraction": 0.02412142123186124,
+            "eligible": false
+          },
+          {
+            "start_sample": 2646000,
+            "residual_hz": 69.5,
+            "residuals_hz": [
+              98.0,
+              -150.0,
+              73.0,
+              66.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.06642707215988891,
+              0.01334966265997827,
+              -0.043035526633381095,
+              0.011477030154790341
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 4.318403082575228,
+            "rms_over_carrier": 12.706568098816296,
+            "strongest_four_bins_fraction": 0.06946544495678939,
+            "eligible": false
+          },
+          {
+            "start_sample": 3792600,
+            "residual_hz": -50.5,
+            "residuals_hz": [
+              93.0,
+              -145.0,
+              0.0,
+              -101.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.04961762705407511,
+              -0.032541583480976355,
+              -0.012895925725602405,
+              0.0012722737856027857
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 6.957843200295888,
+            "rms_over_carrier": 7.275335531962773,
+            "strongest_four_bins_fraction": 0.0494285553889434,
+            "eligible": false
+          },
+          {
+            "start_sample": 4939200,
+            "residual_hz": -136.5,
+            "residuals_hz": [
+              -114.0,
+              -119.0,
+              -154.0,
+              -159.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.016267935252480287,
+              -0.018684093661632095,
+              -0.0012186102371336113,
+              -0.021325898575927545
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 7.283608686054785,
+            "rms_over_carrier": 7.447375577596188,
+            "strongest_four_bins_fraction": 0.052075181919307184,
+            "eligible": false
+          },
+          {
+            "start_sample": 6085800,
+            "residual_hz": -36.5,
+            "residuals_hz": [
+              79.0,
+              -145.0,
+              13.0,
+              -86.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.027219140220680293,
+              0.02339866931221596,
+              -0.017483122603802075,
+              -0.028688725838368116
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 4.887362640529134,
+            "rms_over_carrier": 11.268617661673408,
+            "strongest_four_bins_fraction": 0.06308967223143745,
+            "eligible": false
+          },
+          {
+            "start_sample": 7232400,
+            "residual_hz": -1.0,
+            "residuals_hz": [
+              -20.0,
+              82.0,
+              18.0,
+              -141.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.6757733513900854,
+              0.4653664568149798,
+              0.5880818051104693,
+              0.8092744653807734
+            ],
+            "qualified_bands": 3,
+            "carrier_db": 2.2267228072709,
+            "rms_over_carrier": 23.412564788263023,
+            "strongest_four_bins_fraction": 0.028907256583189777,
+            "eligible": false
+          },
+          {
+            "start_sample": 8379000,
+            "residual_hz": -77.0,
+            "residuals_hz": [
+              -24.0,
+              -140.0,
+              108.0,
+              -130.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.02305783816734456,
+              0.0016647556856374042,
+              0.0026962337856117377,
+              0.022379170630859653
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 2.6481789311024135,
+            "rms_over_carrier": 16.49156324278991,
+            "strongest_four_bins_fraction": 0.06943356488398764,
+            "eligible": false
+          },
+          {
+            "start_sample": 9525600,
+            "residual_hz": 29.0,
+            "residuals_hz": [
+              98.0,
+              -4.0,
+              42.0,
+              16.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.03429249287880322,
+              -0.019659329573319437,
+              -0.020788893113474646,
+              -0.02733077656192376
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 9.082897329814053,
+            "rms_over_carrier": 10.048955498356271,
+            "strongest_four_bins_fraction": 0.060295412314965796,
+            "eligible": false
+          },
+          {
+            "start_sample": 10672200,
+            "residual_hz": 83.0,
+            "residuals_hz": [
+              -167.0,
+              8.0,
+              158.0,
+              178.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.026225538407110522,
+              0.028726502745768448,
+              -0.012966861850828048,
+              -0.015269009162952188
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 5.760260489111946,
+            "rms_over_carrier": 9.281681757692045,
+            "strongest_four_bins_fraction": 0.06644320749736933,
+            "eligible": false
+          },
+          {
+            "start_sample": 11818800,
+            "residual_hz": -11.0,
+            "residuals_hz": [
+              -143.0,
+              31.0,
+              -13.0,
+              -9.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.8021349185376081,
+              0.8528483089804467,
+              0.8949097181118607,
+              0.9444900224557707
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 1.1628651860915948,
+            "rms_over_carrier": 37.123182401270505,
+            "strongest_four_bins_fraction": 0.021295357159018466,
+            "eligible": false
+          },
+          {
+            "start_sample": 12965400,
+            "residual_hz": 8.0,
+            "residuals_hz": [
+              48.0,
+              84.0,
+              -105.0,
+              -32.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.7018025024011008,
+              0.73863704983239,
+              0.6898089170379478,
+              0.8943311775935769
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 3.5348886941268876,
+            "rms_over_carrier": 22.909153400900937,
+            "strongest_four_bins_fraction": 0.022650838051287422,
+            "eligible": false
+          },
+          {
+            "start_sample": 14112000,
+            "residual_hz": 56.0,
+            "residuals_hz": [
+              71.0,
+              76.0,
+              -174.0,
+              41.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.10866824907803213,
+              0.10246754237722884,
+              0.07037798334749595,
+              0.3197116168079377
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 3.0439067253330383,
+            "rms_over_carrier": 12.550794496564786,
+            "strongest_four_bins_fraction": 0.04271070659729736,
+            "eligible": false
+          },
+          {
+            "start_sample": 15258600,
+            "residual_hz": -0.5,
+            "residuals_hz": [
+              -115.0,
+              -48.0,
+              47.0,
+              68.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.7131812622487803,
+              0.7098670144091391,
+              0.6932930226828592,
+              0.8578459143322611
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 1.9087171854236398,
+            "rms_over_carrier": 24.14253640888507,
+            "strongest_four_bins_fraction": 0.025088878753337065,
+            "eligible": false
+          },
+          {
+            "start_sample": 16405200,
+            "residual_hz": -27.5,
+            "residuals_hz": [
+              39.0,
+              -94.0,
+              -153.0,
+              45.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.0018057561442071776,
+              -0.015798091309935987,
+              -0.01650961376550747,
+              0.034518403968597115
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 7.16679978353474,
+            "rms_over_carrier": 12.036606058363647,
+            "strongest_four_bins_fraction": 0.08704045654726869,
+            "eligible": false
+          },
+          {
+            "start_sample": 17551800,
+            "residual_hz": -120.0,
+            "residuals_hz": [
+              -149.0,
+              -91.0,
+              28.0,
+              -176.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.736261775099542,
+              0.8172615822451789,
+              0.7473776514528749,
+              0.8778776526990272
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 1.6380806837345894,
+            "rms_over_carrier": 28.229441858393507,
+            "strongest_four_bins_fraction": 0.023770312026691415,
+            "eligible": false
+          },
+          {
+            "start_sample": 18698400,
+            "residual_hz": -84.0,
+            "residuals_hz": [
+              -133.0,
+              -35.0,
+              105.0,
+              -159.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.13167976584061922,
+              0.15324821810945044,
+              0.15326705248655093,
+              0.39048797536966956
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 3.5905866217451896,
+            "rms_over_carrier": 24.14232617467652,
+            "strongest_four_bins_fraction": 0.031812848647446296,
+            "eligible": false
+          },
+          {
+            "start_sample": 19845000,
+            "residual_hz": -8.0,
+            "residuals_hz": [
+              -18.0,
+              119.0,
+              -144.0,
+              2.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.025941902367179775,
+              -0.020005589247060227,
+              -0.002919123015569553,
+              0.007048427861331582
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 5.992203078169101,
+            "rms_over_carrier": 10.021624912680467,
+            "strongest_four_bins_fraction": 0.0622331243246681,
+            "eligible": false
+          },
+          {
+            "start_sample": 20991600,
+            "residual_hz": -17.0,
+            "residuals_hz": [
+              -142.0,
+              -78.0,
+              171.0,
+              44.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.4241628874486785,
+              0.4968578620334982,
+              0.4913293648511197,
+              0.8331537201646715
+            ],
+            "qualified_bands": 1,
+            "carrier_db": 4.930589986606564,
+            "rms_over_carrier": 11.188573645464421,
+            "strongest_four_bins_fraction": 0.04255474944331865,
+            "eligible": false
+          },
+          {
+            "start_sample": 22138200,
+            "residual_hz": 39.5,
+            "residuals_hz": [
+              67.0,
+              38.0,
+              41.0,
+              -148.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.49401250732783775,
+              0.5186305632260549,
+              0.5198132179700541,
+              0.8707893385234459
+            ],
+            "qualified_bands": 3,
+            "carrier_db": 2.8063797409432594,
+            "rms_over_carrier": 14.353012101409599,
+            "strongest_four_bins_fraction": 0.037996209487377516,
+            "eligible": false
+          },
+          {
+            "start_sample": 23284800,
+            "residual_hz": 36.5,
+            "residuals_hz": [
+              103.0,
+              -143.0,
+              6.0,
+              67.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.009634659301281993,
+              -0.03782316604529072,
+              -0.0035261238797147138,
+              -0.01825787180840728
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 2.3868486982803634,
+            "rms_over_carrier": 10.192038217294265,
+            "strongest_four_bins_fraction": 0.05211757955908117,
+            "eligible": false
+          },
+          {
+            "start_sample": 24431400,
+            "residual_hz": -28.5,
+            "residuals_hz": [
+              89.0,
+              -155.0,
+              34.0,
+              -91.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.26007061801156783,
+              0.26869356143287215,
+              0.29158503463542507,
+              0.6244620091497597
+            ],
+            "qualified_bands": 1,
+            "carrier_db": 3.711126060089369,
+            "rms_over_carrier": 40.720514827964074,
+            "strongest_four_bins_fraction": 0.03305435198024449,
+            "eligible": false
+          },
+          {
+            "start_sample": 25578000,
+            "residual_hz": 1.5,
+            "residuals_hz": [
+              79.0,
+              9.0,
+              -6.0,
+              -169.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.22655484975413692,
+              0.22124447069846945,
+              0.24940706381347333,
+              0.6071931972712621
+            ],
+            "qualified_bands": 1,
+            "carrier_db": 3.883471132199393,
+            "rms_over_carrier": 10.227889804272737,
+            "strongest_four_bins_fraction": 0.03799179207054652,
+            "eligible": false
+          },
+          {
+            "start_sample": 26724600,
+            "residual_hz": -141.0,
+            "residuals_hz": [
+              -164.0,
+              85.0,
+              -148.0,
+              -134.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.2914404139346789,
+              0.2730121277649494,
+              0.33783100207502953,
+              0.6652578744914955
+            ],
+            "qualified_bands": 1,
+            "carrier_db": 3.4202102695032504,
+            "rms_over_carrier": 16.441916344428073,
+            "strongest_four_bins_fraction": 0.030001746822476673,
+            "eligible": false
+          },
+          {
+            "start_sample": 27871200,
+            "residual_hz": 55.5,
+            "residuals_hz": [
+              79.0,
+              -8.0,
+              56.0,
+              55.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.717511370983073,
+              0.7508553922386417,
+              0.7477272849589974,
+              0.8866646533903331
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 1.5091972335289636,
+            "rms_over_carrier": 27.26530943157872,
+            "strongest_four_bins_fraction": 0.022101073598694454,
+            "eligible": false
+          },
+          {
+            "start_sample": 29017800,
+            "residual_hz": 58.0,
+            "residuals_hz": [
+              90.0,
+              57.0,
+              -169.0,
+              59.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.5164935743028488,
+              0.4764958153738053,
+              0.5342756769321492,
+              0.820022941707834
+            ],
+            "qualified_bands": 3,
+            "carrier_db": 3.5288666671481996,
+            "rms_over_carrier": 25.133858368912797,
+            "strongest_four_bins_fraction": 0.027469146191599583,
+            "eligible": false
+          },
+          {
+            "start_sample": 30164400,
+            "residual_hz": -35.0,
+            "residuals_hz": [
+              -155.0,
+              -43.0,
+              -27.0,
+              3.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.01330338930904436,
+              0.04279585675731651,
+              0.02584455692613881,
+              0.001535914137249409
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 8.006244665422734,
+            "rms_over_carrier": 9.03595493555255,
+            "strongest_four_bins_fraction": 0.06196957158123487,
+            "eligible": false
+          },
+          {
+            "start_sample": 31311000,
+            "residual_hz": 1.5,
+            "residuals_hz": [
+              -174.0,
+              -28.0,
+              46.0,
+              31.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.020624784047187813,
+              -0.014352853039629753,
+              0.014668144036053044,
+              0.004945078978118096
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 12.301599408811025,
+            "rms_over_carrier": 6.378249073083389,
+            "strongest_four_bins_fraction": 0.11154612887343496,
+            "eligible": false
+          },
+          {
+            "start_sample": 32457600,
+            "residual_hz": -21.0,
+            "residuals_hz": [
+              68.0,
+              161.0,
+              -110.0,
+              -161.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.013096736883969914,
+              0.0035539043064357696,
+              -0.00020721648306483672,
+              0.006987086805602236
+            ],
+            "qualified_bands": 0,
+            "carrier_db": -0.6245912019841364,
+            "rms_over_carrier": 25.468246565545105,
+            "strongest_four_bins_fraction": 0.06690550341482839,
+            "eligible": false
+          },
+          {
+            "start_sample": 33604200,
+            "residual_hz": -126.5,
+            "residuals_hz": [
+              -148.0,
+              -139.0,
+              16.0,
+              -114.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.011591249774631699,
+              -0.002239313098187863,
+              0.026588049440996013,
+              0.002291352199774387
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 7.852329462565143,
+            "rms_over_carrier": 8.707925774260131,
+            "strongest_four_bins_fraction": 0.052357946787874796,
+            "eligible": false
+          },
+          {
+            "start_sample": 34750800,
+            "residual_hz": -60.5,
+            "residuals_hz": [
+              -138.0,
+              -130.0,
+              38.0,
+              9.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.04660618921753175,
+              -0.013605568508574972,
+              -0.01289609939194824,
+              -0.015007011402745102
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 6.842357382519805,
+            "rms_over_carrier": 8.02894189139404,
+            "strongest_four_bins_fraction": 0.08851329181789017,
+            "eligible": false
+          },
+          {
+            "start_sample": 35897400,
+            "residual_hz": -49.5,
+            "residuals_hz": [
+              169.0,
+              -148.0,
+              -103.0,
+              4.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.32095207388132435,
+              0.30254625357683756,
+              0.2884358182480348,
+              0.6192375820703614
+            ],
+            "qualified_bands": 1,
+            "carrier_db": 2.5678836352700523,
+            "rms_over_carrier": 21.864941475213914,
+            "strongest_four_bins_fraction": 0.029782085044496465,
+            "eligible": false
+          },
+          {
+            "start_sample": 37044000,
+            "residual_hz": 5.5,
+            "residuals_hz": [
+              -137.0,
+              34.0,
+              81.0,
+              -23.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.8439941192996838,
+              0.856016018187706,
+              0.8608432963147673,
+              0.9509389854472483
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 1.8184137268918252,
+            "rms_over_carrier": 23.752928960933687,
+            "strongest_four_bins_fraction": 0.0204200068433907,
+            "eligible": false
+          },
+          {
+            "start_sample": 38190600,
+            "residual_hz": -76.0,
+            "residuals_hz": [
+              -151.0,
+              -148.0,
+              -4.0,
+              83.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.0001185950296992512,
+              0.021939677836310716,
+              -0.008672559519059854,
+              -0.012031481131283031
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 8.05325832355662,
+            "rms_over_carrier": 7.953995562943939,
+            "strongest_four_bins_fraction": 0.0510541049336671,
+            "eligible": false
+          },
+          {
+            "start_sample": 39337200,
+            "residual_hz": -16.5,
+            "residuals_hz": [
+              -144.0,
+              19.0,
+              -52.0,
+              40.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.25882182275088494,
+              0.24894164524739157,
+              0.1981624813277569,
+              0.6188127527586783
+            ],
+            "qualified_bands": 1,
+            "carrier_db": 4.192982723844436,
+            "rms_over_carrier": 11.007307655633866,
+            "strongest_four_bins_fraction": 0.05642643951321186,
+            "eligible": false
+          },
+          {
+            "start_sample": 40483800,
+            "residual_hz": 26.0,
+            "residuals_hz": [
+              4.0,
+              48.0,
+              57.0,
+              -121.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.00020900137922260238,
+              0.04065733590526793,
+              0.0038400784377492624,
+              0.013444971042031996
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 6.0114153418934055,
+            "rms_over_carrier": 10.514989684514502,
+            "strongest_four_bins_fraction": 0.06799540431082471,
+            "eligible": false
+          },
+          {
+            "start_sample": 41630400,
+            "residual_hz": 92.5,
+            "residuals_hz": [
+              141.0,
+              173.0,
+              42.0,
+              44.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.09636622173970523,
+              0.016971142067352066,
+              0.03165286865339107,
+              -0.0018913120811568694
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 5.075403907914912,
+            "rms_over_carrier": 8.45979590838814,
+            "strongest_four_bins_fraction": 0.05341086465582757,
+            "eligible": false
+          },
+          {
+            "start_sample": 42777000,
+            "residual_hz": -2.0,
+            "residuals_hz": [
+              177.0,
+              -47.0,
+              -46.0,
+              42.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.7947997705995654,
+              0.7812882963815684,
+              0.7608593499776841,
+              0.9108321758996659
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 0.8457066631819466,
+            "rms_over_carrier": 29.651022676285248,
+            "strongest_four_bins_fraction": 0.023066272154487373,
+            "eligible": false
+          },
+          {
+            "start_sample": 43923600,
+            "residual_hz": 21.0,
+            "residuals_hz": [
+              12.0,
+              30.0,
+              106.0,
+              -134.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.015836568488296184,
+              0.009015656740759244,
+              -0.016305580127023198,
+              0.029362454729494263
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 3.6104026460038376,
+            "rms_over_carrier": 19.120474996287985,
+            "strongest_four_bins_fraction": 0.07311781114322316,
+            "eligible": false
+          },
+          {
+            "start_sample": 45070200,
+            "residual_hz": -87.0,
+            "residuals_hz": [
+              2.0,
+              -148.0,
+              -131.0,
+              -43.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.018544103582567216,
+              0.0204814038098402,
+              0.006707454000865531,
+              -0.06233867469254946
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 4.532820766473656,
+            "rms_over_carrier": 8.438775713021588,
+            "strongest_four_bins_fraction": 0.05728416908729773,
+            "eligible": false
+          },
+          {
+            "start_sample": 46216800,
+            "residual_hz": -39.0,
+            "residuals_hz": [
+              -69.0,
+              -101.0,
+              29.0,
+              -9.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.04737634427635192,
+              0.026594354537058267,
+              -0.004194286004562128,
+              0.01697776259153957
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 7.16830446928726,
+            "rms_over_carrier": 9.83746199777978,
+            "strongest_four_bins_fraction": 0.06896649351005715,
+            "eligible": false
+          },
+          {
+            "start_sample": 47363400,
+            "residual_hz": -1.0,
+            "residuals_hz": [
+              -1.0,
+              109.0,
+              -96.0,
+              -1.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.005249800670189537,
+              -0.02407439555993743,
+              0.04227268388350747,
+              -0.0024385770199593544
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 6.93013041680712,
+            "rms_over_carrier": 8.747026166897522,
+            "strongest_four_bins_fraction": 0.06550571395974611,
+            "eligible": false
+          },
+          {
+            "start_sample": 48510000,
+            "residual_hz": -133.5,
+            "residuals_hz": [
+              -116.0,
+              -151.0,
+              50.0,
+              -154.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.004822864117459929,
+              0.012510470689537487,
+              -0.017108852191403994,
+              -0.024007499942682226
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 6.474242333552547,
+            "rms_over_carrier": 9.452651723237711,
+            "strongest_four_bins_fraction": 0.04314170119355625,
+            "eligible": false
+          },
+          {
+            "start_sample": 49656600,
+            "residual_hz": 62.0,
+            "residuals_hz": [
+              86.0,
+              -112.0,
+              38.0,
+              178.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.04021192608423177,
+              0.02189397422292558,
+              0.026178520529470468,
+              0.0006289169394363235
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 3.2563098361481297,
+            "rms_over_carrier": 11.538725490290375,
+            "strongest_four_bins_fraction": 0.05728368191786886,
+            "eligible": false
+          },
+          {
+            "start_sample": 50803200,
+            "residual_hz": 120.0,
+            "residuals_hz": [
+              79.0,
+              161.0,
+              178.0,
+              73.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.8170362324593786,
+              0.8008964293835511,
+              0.8239753244327769,
+              0.9306425448905595
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 0.8014342743464478,
+            "rms_over_carrier": 41.962637974671395,
+            "strongest_four_bins_fraction": 0.020438256193732813,
+            "eligible": false
+          },
+          {
+            "start_sample": 51949800,
+            "residual_hz": -0.5,
+            "residuals_hz": [
+              180.0,
+              -3.0,
+              -104.0,
+              2.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.8668344825557911,
+              0.8583177520506285,
+              0.8797712788748699,
+              0.9448292447617532
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 0.39114476125286257,
+            "rms_over_carrier": 36.92556755760879,
+            "strongest_four_bins_fraction": 0.021519714062494262,
+            "eligible": false
+          },
+          {
+            "start_sample": 53096400,
+            "residual_hz": 52.5,
+            "residuals_hz": [
+              89.0,
+              -146.0,
+              94.0,
+              16.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.00879727591438553,
+              0.0037492574189325087,
+              -0.005607124882787597,
+              0.0011204238379773598
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 4.428944597278692,
+            "rms_over_carrier": 14.620530184602549,
+            "strongest_four_bins_fraction": 0.04252808463488554,
+            "eligible": false
+          },
+          {
+            "start_sample": 54243000,
+            "residual_hz": 62.5,
+            "residuals_hz": [
+              49.0,
+              96.0,
+              -4.0,
+              76.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.7559758904632319,
+              0.8146665392161991,
+              0.7625523232478777,
+              0.9361916778941919
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 0.5342793141135457,
+            "rms_over_carrier": 78.5812750249053,
+            "strongest_four_bins_fraction": 0.022027775452991605,
+            "eligible": false
+          },
+          {
+            "start_sample": 55389600,
+            "residual_hz": 16.0,
+            "residuals_hz": [
+              35.0,
+              -104.0,
+              -3.0,
+              36.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.5379800565305056,
+              0.5326977728909363,
+              0.5094426470741796,
+              0.7784977665816649
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 3.207214277687183,
+            "rms_over_carrier": 18.930182906611318,
+            "strongest_four_bins_fraction": 0.026503956139600642,
+            "eligible": false
+          },
+          {
+            "start_sample": 56536200,
+            "residual_hz": -49.5,
+            "residuals_hz": [
+              4.0,
+              -129.0,
+              -103.0,
+              36.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.021035492031554283,
+              0.0033655096294447264,
+              -0.015668599272954074,
+              -0.020239274874663087
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 7.2726443309811994,
+            "rms_over_carrier": 6.652861861024719,
+            "strongest_four_bins_fraction": 0.048194684574468724,
+            "eligible": false
+          },
+          {
+            "start_sample": 57682800,
+            "residual_hz": 72.5,
+            "residuals_hz": [
+              143.0,
+              2.0,
+              -129.0,
+              162.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.0014270248415084571,
+              0.009974222837436203,
+              0.025543480332373934,
+              -0.0022262291082661835
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 5.219377047647179,
+            "rms_over_carrier": 9.702083713515364,
+            "strongest_four_bins_fraction": 0.051408543330612025,
+            "eligible": false
+          },
+          {
+            "start_sample": 58829400,
+            "residual_hz": -72.5,
+            "residuals_hz": [
+              -143.0,
+              -2.0,
+              -146.0,
+              33.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.0452074065413197,
+              0.06455679250394496,
+              0.117315570244616,
+              0.22254629164354525
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 5.597281631368178,
+            "rms_over_carrier": 11.050370534524944,
+            "strongest_four_bins_fraction": 0.0428534042643578,
+            "eligible": false
+          },
+          {
+            "start_sample": 59976000,
+            "residual_hz": 149.0,
+            "residuals_hz": [
+              -175.0,
+              167.0,
+              178.0,
+              131.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.6901559620783132,
+              0.6591779620178165,
+              0.6978311122572265,
+              0.9246536101430328
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 1.2409342066829845,
+            "rms_over_carrier": 31.627600325036106,
+            "strongest_four_bins_fraction": 0.02318634583751886,
+            "eligible": false
+          }
+        ],
+        "-10000": [
+          {
+            "start_sample": 352800,
+            "residual_hz": 126.0,
+            "residuals_hz": [
+              100.0,
+              106.0,
+              146.0,
+              155.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.0024947770370332785,
+              -0.003464206299395906,
+              -0.02332507518764257,
+              -0.005075837500728428
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 11.310142677464235,
+            "rms_over_carrier": 16.28394147989927,
+            "strongest_four_bins_fraction": 0.06095476531897696,
+            "eligible": false
+          },
+          {
+            "start_sample": 1499400,
+            "residual_hz": 119.5,
+            "residuals_hz": [
+              131.0,
+              -84.0,
+              108.0,
+              161.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.5676499051778806,
+              0.675694339153565,
+              0.5572366131294798,
+              0.35329120572976347
+            ],
+            "qualified_bands": 3,
+            "carrier_db": 2.4383319395233056,
+            "rms_over_carrier": 29.467858267340745,
+            "strongest_four_bins_fraction": 0.031921436258938805,
+            "eligible": false
+          },
+          {
+            "start_sample": 2646000,
+            "residual_hz": 105.0,
+            "residuals_hz": [
+              96.0,
+              114.0,
+              141.0,
+              -82.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.029449250184092172,
+              -0.008584335783863197,
+              -0.007152132832466928,
+              0.0067830453680446995
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 6.309549135000838,
+            "rms_over_carrier": 13.21511359383066,
+            "strongest_four_bins_fraction": 0.04217124425583459,
+            "eligible": false
+          },
+          {
+            "start_sample": 3792600,
+            "residual_hz": 13.5,
+            "residuals_hz": [
+              -101.0,
+              -80.0,
+              107.0,
+              142.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.01794847739658228,
+              0.0012023898471796356,
+              0.004796593268359969,
+              0.017253604556750218
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 6.8445101413284934,
+            "rms_over_carrier": 12.946226555258896,
+            "strongest_four_bins_fraction": 0.0930133097932913,
+            "eligible": false
+          },
+          {
+            "start_sample": 4939200,
+            "residual_hz": 111.5,
+            "residuals_hz": [
+              106.0,
+              141.0,
+              117.0,
+              -39.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.013486292157046638,
+              0.011185498855256706,
+              0.006521976085363939,
+              0.020814608811994782
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 6.158172469400494,
+            "rms_over_carrier": 16.59372856625188,
+            "strongest_four_bins_fraction": 0.06363551049373667,
+            "eligible": false
+          },
+          {
+            "start_sample": 6085800,
+            "residual_hz": 150.0,
+            "residuals_hz": [
+              146.0,
+              154.0,
+              154.0,
+              103.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.017172696739450075,
+              -0.023771555907773387,
+              -0.003962781299462593,
+              -0.02156121006145009
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 7.261328520003523,
+            "rms_over_carrier": 11.482752344659099,
+            "strongest_four_bins_fraction": 0.04875243051649545,
+            "eligible": false
+          },
+          {
+            "start_sample": 7232400,
+            "residual_hz": 98.5,
+            "residuals_hz": [
+              -39.0,
+              102.0,
+              95.0,
+              158.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.3863853662226724,
+              0.3222716077620434,
+              0.33475412114779124,
+              0.2131616392939729
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 0.7054070835928016,
+            "rms_over_carrier": 28.272727621329523,
+            "strongest_four_bins_fraction": 0.03565105561376687,
+            "eligible": false
+          },
+          {
+            "start_sample": 8379000,
+            "residual_hz": 121.5,
+            "residuals_hz": [
+              103.0,
+              154.0,
+              140.0,
+              99.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.011335145107982076,
+              0.0045659804809571125,
+              0.023177282298001867,
+              0.009083110565655741
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 9.287928050689057,
+            "rms_over_carrier": 12.360124777655704,
+            "strongest_four_bins_fraction": 0.061515655287059115,
+            "eligible": false
+          },
+          {
+            "start_sample": 9525600,
+            "residual_hz": 113.5,
+            "residuals_hz": [
+              -99.0,
+              145.0,
+              114.0,
+              113.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.018174355545836532,
+              0.03580372226360094,
+              -0.02551760684524655,
+              0.012698847297336032
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 6.4237999807548976,
+            "rms_over_carrier": 14.762236622558213,
+            "strongest_four_bins_fraction": 0.09616553299349119,
+            "eligible": false
+          },
+          {
+            "start_sample": 10672200,
+            "residual_hz": 104.5,
+            "residuals_hz": [
+              66.0,
+              114.0,
+              164.0,
+              95.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.03528561309297585,
+              -0.012514636491384746,
+              0.005573193553088896,
+              -0.004109815685701705
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 8.111604754380615,
+            "rms_over_carrier": 15.577655551464785,
+            "strongest_four_bins_fraction": 0.057624821241401586,
+            "eligible": false
+          },
+          {
+            "start_sample": 11818800,
+            "residual_hz": 65.0,
+            "residuals_hz": [
+              -90.0,
+              63.0,
+              67.0,
+              108.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.8096480786172046,
+              0.8029226405684112,
+              0.8093440202946288,
+              0.5345930528732572
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 1.04753592110364,
+            "rms_over_carrier": 50.95397437810861,
+            "strongest_four_bins_fraction": 0.03169876127040998,
+            "eligible": false
+          },
+          {
+            "start_sample": 12965400,
+            "residual_hz": 16.0,
+            "residuals_hz": [
+              66.0,
+              -83.0,
+              -34.0,
+              142.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.768692452217821,
+              0.7613587111065129,
+              0.6981472747018429,
+              0.5397631785635292
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 2.3209420523811297,
+            "rms_over_carrier": 30.066465117012445,
+            "strongest_four_bins_fraction": 0.023637484582364084,
+            "eligible": false
+          },
+          {
+            "start_sample": 14112000,
+            "residual_hz": 52.5,
+            "residuals_hz": [
+              144.0,
+              164.0,
+              -49.0,
+              -39.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.09944751972152957,
+              0.06959172606437779,
+              0.06487125104370707,
+              0.050127371151414524
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 4.996982222387781,
+            "rms_over_carrier": 14.773892346217908,
+            "strongest_four_bins_fraction": 0.05013230307734455,
+            "eligible": false
+          },
+          {
+            "start_sample": 15258600,
+            "residual_hz": 64.5,
+            "residuals_hz": [
+              60.0,
+              69.0,
+              170.0,
+              -39.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.862920786176089,
+              0.7890589801798181,
+              0.7910200682495343,
+              0.5937254720961785
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 0.2652785948118307,
+            "rms_over_carrier": 46.065435023932935,
+            "strongest_four_bins_fraction": 0.024385130730893153,
+            "eligible": false
+          },
+          {
+            "start_sample": 16405200,
+            "residual_hz": 112.0,
+            "residuals_hz": [
+              144.0,
+              128.0,
+              96.0,
+              79.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.007143908943577943,
+              0.004270806697154155,
+              -0.015520349121297067,
+              -0.0011092340819386563
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 7.732218183663953,
+            "rms_over_carrier": 17.352603698142367,
+            "strongest_four_bins_fraction": 0.08575254485210462,
+            "eligible": false
+          },
+          {
+            "start_sample": 17551800,
+            "residual_hz": -67.0,
+            "residuals_hz": [
+              -129.0,
+              -88.0,
+              -46.0,
+              107.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.5870962387785281,
+              0.4411134866566531,
+              0.5257757059478854,
+              0.2670634381616661
+            ],
+            "qualified_bands": 2,
+            "carrier_db": 4.769111450861548,
+            "rms_over_carrier": 17.434026975539332,
+            "strongest_four_bins_fraction": 0.03428286591978437,
+            "eligible": false
+          },
+          {
+            "start_sample": 18698400,
+            "residual_hz": -42.5,
+            "residuals_hz": [
+              111.0,
+              -39.0,
+              -46.0,
+              -98.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.06834436908840731,
+              -0.09856310612813103,
+              -0.036325165552339465,
+              -0.07369971344740356
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 4.204448893616258,
+            "rms_over_carrier": 10.946414159442563,
+            "strongest_four_bins_fraction": 0.04323790372322806,
+            "eligible": false
+          },
+          {
+            "start_sample": 19845000,
+            "residual_hz": 145.0,
+            "residuals_hz": [
+              147.0,
+              143.0,
+              90.0,
+              149.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.02279751607466008,
+              0.001440712846219496,
+              0.021312861767155945,
+              0.025743572953894123
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 6.099054527578215,
+            "rms_over_carrier": 30.324487793983213,
+            "strongest_four_bins_fraction": 0.07272609920322831,
+            "eligible": false
+          },
+          {
+            "start_sample": 20991600,
+            "residual_hz": -45.0,
+            "residuals_hz": [
+              -58.0,
+              -51.0,
+              -39.0,
+              146.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.32696574030890313,
+              0.23632644260763205,
+              0.31320278954792186,
+              0.19191913789457477
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 4.544223800289328,
+            "rms_over_carrier": 16.299474353486247,
+            "strongest_four_bins_fraction": 0.0717122058792884,
+            "eligible": false
+          },
+          {
+            "start_sample": 22138200,
+            "residual_hz": -58.0,
+            "residuals_hz": [
+              -90.0,
+              -46.0,
+              -70.0,
+              109.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.47542639217020605,
+              0.49771542824670084,
+              0.46811821718713253,
+              0.26113224060607243
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 4.102274928422091,
+            "rms_over_carrier": 19.012850920907223,
+            "strongest_four_bins_fraction": 0.03806034274835441,
+            "eligible": false
+          },
+          {
+            "start_sample": 23284800,
+            "residual_hz": -59.0,
+            "residuals_hz": [
+              154.0,
+              -111.0,
+              -59.0,
+              -59.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.013922051365064948,
+              0.02381448807123176,
+              0.002303684080984765,
+              0.00939965071911702
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 6.934493979613512,
+            "rms_over_carrier": 13.713074322327863,
+            "strongest_four_bins_fraction": 0.07851579145470869,
+            "eligible": false
+          },
+          {
+            "start_sample": 24431400,
+            "residual_hz": 37.0,
+            "residuals_hz": [
+              -41.0,
+              113.0,
+              141.0,
+              -39.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.18421388709227193,
+              0.14491700809680777,
+              0.16056267871664576,
+              0.09682449969115405
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 2.9790861994313076,
+            "rms_over_carrier": 49.69496496049955,
+            "strongest_four_bins_fraction": 0.03504427177759513,
+            "eligible": false
+          },
+          {
+            "start_sample": 25578000,
+            "residual_hz": 129.0,
+            "residuals_hz": [
+              119.0,
+              139.0,
+              107.0,
+              146.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.21889782974600047,
+              0.2620004010960485,
+              0.21104593728985657,
+              0.14957579621095268
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 2.9376828815537435,
+            "rms_over_carrier": 23.366583396218623,
+            "strongest_four_bins_fraction": 0.04405178853100103,
+            "eligible": false
+          },
+          {
+            "start_sample": 26724600,
+            "residual_hz": 113.0,
+            "residuals_hz": [
+              143.0,
+              115.0,
+              111.0,
+              95.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.2606037153480011,
+              0.21429098799189317,
+              0.18157891559192302,
+              0.07147205398315788
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 3.9893885484365343,
+            "rms_over_carrier": 23.92127837282663,
+            "strongest_four_bins_fraction": 0.047303075577640526,
+            "eligible": false
+          },
+          {
+            "start_sample": 27871200,
+            "residual_hz": -69.5,
+            "residuals_hz": [
+              -119.0,
+              57.0,
+              -64.0,
+              -75.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.7304092590032933,
+              0.6990176904849148,
+              0.69384879845566,
+              0.5530789942664014
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 2.7754567247740045,
+            "rms_over_carrier": 28.112124900625453,
+            "strongest_four_bins_fraction": 0.02450107764794409,
+            "eligible": false
+          },
+          {
+            "start_sample": 29017800,
+            "residual_hz": 58.5,
+            "residuals_hz": [
+              51.0,
+              101.0,
+              66.0,
+              -40.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.603220231335258,
+              0.5198062706547716,
+              0.47289639805141104,
+              0.2775184009487875
+            ],
+            "qualified_bands": 2,
+            "carrier_db": 2.241049775130452,
+            "rms_over_carrier": 44.54138622954795,
+            "strongest_four_bins_fraction": 0.0335015686070491,
+            "eligible": false
+          },
+          {
+            "start_sample": 30164400,
+            "residual_hz": -84.5,
+            "residuals_hz": [
+              -121.0,
+              -89.0,
+              -80.0,
+              -71.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.8408351298947162,
+              -0.7714905162306305,
+              -0.5543490817981629,
+              -0.07143124443069246
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 7.253428348680508,
+            "rms_over_carrier": 43.17500024523535,
+            "strongest_four_bins_fraction": 0.049926344259043916,
+            "eligible": false
+          },
+          {
+            "start_sample": 31311000,
+            "residual_hz": 106.5,
+            "residuals_hz": [
+              107.0,
+              162.0,
+              106.0,
+              102.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.02741983807886691,
+              -0.016295218992741566,
+              -0.004002268446407444,
+              0.001403213409653554
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 6.056990446583319,
+            "rms_over_carrier": 13.138484975775636,
+            "strongest_four_bins_fraction": 0.05493016526074227,
+            "eligible": false
+          },
+          {
+            "start_sample": 32457600,
+            "residual_hz": 126.0,
+            "residuals_hz": [
+              -81.0,
+              108.0,
+              146.0,
+              144.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.00411264328852512,
+              0.025042940845378957,
+              -0.0011472307023192645,
+              0.008674389280923811
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 6.667941618512145,
+            "rms_over_carrier": 17.561104961662316,
+            "strongest_four_bins_fraction": 0.045260206948488535,
+            "eligible": false
+          },
+          {
+            "start_sample": 33604200,
+            "residual_hz": 98.5,
+            "residuals_hz": [
+              103.0,
+              29.0,
+              94.0,
+              161.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.04726337337852817,
+              -0.00012074057908901367,
+              -0.001010821630730374,
+              0.0024587796246202265
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 0.7779868686627143,
+            "rms_over_carrier": 35.232625503044346,
+            "strongest_four_bins_fraction": 0.08214574275914358,
+            "eligible": false
+          },
+          {
+            "start_sample": 34750800,
+            "residual_hz": 97.5,
+            "residuals_hz": [
+              -89.0,
+              101.0,
+              94.0,
+              114.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.010519723065066246,
+              0.019437422840106106,
+              -0.004320377280797628,
+              0.020974803480019746
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 8.82489264249055,
+            "rms_over_carrier": 12.479021381487055,
+            "strongest_four_bins_fraction": 0.0697859358975531,
+            "eligible": false
+          },
+          {
+            "start_sample": 35897400,
+            "residual_hz": -80.5,
+            "residuals_hz": [
+              -82.0,
+              -94.0,
+              -79.0,
+              -71.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.33111534835881884,
+              0.28207613077915844,
+              0.24106339284319492,
+              0.12861372263296866
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 4.655637874090756,
+            "rms_over_carrier": 17.69941170772141,
+            "strongest_four_bins_fraction": 0.05857429884239947,
+            "eligible": false
+          },
+          {
+            "start_sample": 37044000,
+            "residual_hz": 114.0,
+            "residuals_hz": [
+              141.0,
+              106.0,
+              -52.0,
+              122.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.967251034045313,
+              0.948812671954061,
+              0.935668620362753,
+              0.8684224824527031
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 0.3338714606650853,
+            "rms_over_carrier": 136.36128247210857,
+            "strongest_four_bins_fraction": 0.02459722938656166,
+            "eligible": false
+          },
+          {
+            "start_sample": 38190600,
+            "residual_hz": 102.5,
+            "residuals_hz": [
+              101.0,
+              158.0,
+              104.0,
+              -59.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.024914837380839678,
+              0.0029895866027403063,
+              -0.0298669143580326,
+              -0.05933189146363451
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 6.479601306938876,
+            "rms_over_carrier": 18.981910375700693,
+            "strongest_four_bins_fraction": 0.07850789340666327,
+            "eligible": false
+          },
+          {
+            "start_sample": 39337200,
+            "residual_hz": 20.0,
+            "residuals_hz": [
+              141.0,
+              -74.0,
+              -61.0,
+              101.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.2500565878840814,
+              0.21596881607049337,
+              0.1918093749539332,
+              0.14025934231596776
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 2.8743861568572244,
+            "rms_over_carrier": 15.859656257032404,
+            "strongest_four_bins_fraction": 0.03545875729188689,
+            "eligible": false
+          },
+          {
+            "start_sample": 40483800,
+            "residual_hz": 100.5,
+            "residuals_hz": [
+              89.0,
+              146.0,
+              112.0,
+              66.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.04122710778159912,
+              -0.015402672624016149,
+              -0.009053498748066963,
+              0.008373336825944863
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 3.893427823598029,
+            "rms_over_carrier": 18.06262205529815,
+            "strongest_four_bins_fraction": 0.05023234537860562,
+            "eligible": false
+          },
+          {
+            "start_sample": 41630400,
+            "residual_hz": 142.0,
+            "residuals_hz": [
+              142.0,
+              147.0,
+              142.0,
+              107.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.0139864131902669,
+              0.0031780306977228713,
+              0.005801334075474046,
+              0.008744389772763785
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 4.249269643330945,
+            "rms_over_carrier": 34.90761457081651,
+            "strongest_four_bins_fraction": 0.08093181391218501,
+            "eligible": false
+          },
+          {
+            "start_sample": 42777000,
+            "residual_hz": 29.5,
+            "residuals_hz": [
+              -86.0,
+              146.0,
+              141.0,
+              -82.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.8127934256061269,
+              0.7471005620914949,
+              0.5952507352215158,
+              0.18448645832899396
+            ],
+            "qualified_bands": 3,
+            "carrier_db": 0.016337911205092953,
+            "rms_over_carrier": 118.16699153042747,
+            "strongest_four_bins_fraction": 0.02418393249471097,
+            "eligible": false
+          },
+          {
+            "start_sample": 43923600,
+            "residual_hz": -37.0,
+            "residuals_hz": [
+              -41.0,
+              159.0,
+              -33.0,
+              -134.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.027691289242094005,
+              -0.003916031201407653,
+              -0.027574460674664385,
+              0.01781500219085955
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 3.346668312380065,
+            "rms_over_carrier": 32.81786891588531,
+            "strongest_four_bins_fraction": 0.05476999640181107,
+            "eligible": false
+          },
+          {
+            "start_sample": 45070200,
+            "residual_hz": 106.5,
+            "residuals_hz": [
+              -26.0,
+              109.0,
+              104.0,
+              154.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.010803832331401734,
+              0.00012915422389746397,
+              0.003043170260668647,
+              -0.011214260053365427
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 3.779972995644684,
+            "rms_over_carrier": 15.722132562146346,
+            "strongest_four_bins_fraction": 0.049478094854568194,
+            "eligible": false
+          },
+          {
+            "start_sample": 46216800,
+            "residual_hz": -38.5,
+            "residuals_hz": [
+              105.0,
+              -38.0,
+              -71.0,
+              -39.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.6068095262744047,
+              0.5816713524904393,
+              0.5973318200246923,
+              0.5373966020214007
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 5.387908024314525,
+            "rms_over_carrier": 67.3866124971929,
+            "strongest_four_bins_fraction": 0.025449206631578743,
+            "eligible": false
+          },
+          {
+            "start_sample": 47363400,
+            "residual_hz": -42.5,
+            "residuals_hz": [
+              146.0,
+              -34.0,
+              -51.0,
+              -100.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.0351186218045135,
+              -0.027937741272238314,
+              -0.0014705119663165195,
+              0.02392493218013441
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 7.00925915238396,
+            "rms_over_carrier": 13.308670212741198,
+            "strongest_four_bins_fraction": 0.08903067480587794,
+            "eligible": false
+          },
+          {
+            "start_sample": 48510000,
+            "residual_hz": 105.5,
+            "residuals_hz": [
+              109.0,
+              145.0,
+              102.0,
+              -74.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.002149265231812522,
+              -0.041326670649728704,
+              -0.00661515529282836,
+              4.7682966608466895e-05
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 5.373110875191963,
+            "rms_over_carrier": 15.324853319489035,
+            "strongest_four_bins_fraction": 0.05679732196484021,
+            "eligible": false
+          },
+          {
+            "start_sample": 49656600,
+            "residual_hz": -60.0,
+            "residuals_hz": [
+              -157.0,
+              -85.0,
+              101.0,
+              -35.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.01887852478011856,
+              -0.014841827971301168,
+              -0.010667700741920813,
+              0.0033376626303753963
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 5.38659268400358,
+            "rms_over_carrier": 15.285771202862072,
+            "strongest_four_bins_fraction": 0.04122973374867136,
+            "eligible": false
+          },
+          {
+            "start_sample": 50803200,
+            "residual_hz": 57.5,
+            "residuals_hz": [
+              64.0,
+              51.0,
+              -14.0,
+              141.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.8695533554198491,
+              0.8679356150627436,
+              0.8586208786413208,
+              0.723888266698572
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 0.9338312431168015,
+            "rms_over_carrier": 50.10010451121269,
+            "strongest_four_bins_fraction": 0.01992831142083751,
+            "eligible": false
+          },
+          {
+            "start_sample": 51949800,
+            "residual_hz": 100.0,
+            "residuals_hz": [
+              97.0,
+              17.0,
+              103.0,
+              139.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.7527364279074661,
+              0.6883416132286658,
+              0.7347213987636012,
+              0.5786854549810813
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 0.8993078416183651,
+            "rms_over_carrier": 34.07565540588737,
+            "strongest_four_bins_fraction": 0.024129220415264444,
+            "eligible": false
+          },
+          {
+            "start_sample": 53096400,
+            "residual_hz": 13.5,
+            "residuals_hz": [
+              67.0,
+              -46.0,
+              124.0,
+              -40.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.0351818549916871,
+              -0.0262513586160456,
+              0.007126516180772431,
+              0.002584740669906347
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 5.003351042037741,
+            "rms_over_carrier": 13.548670227688032,
+            "strongest_four_bins_fraction": 0.05587993716336657,
+            "eligible": false
+          },
+          {
+            "start_sample": 54243000,
+            "residual_hz": 157.0,
+            "residuals_hz": [
+              161.0,
+              105.0,
+              153.0,
+              171.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.4783031370217046,
+              0.5825060739518774,
+              0.5786504106241295,
+              0.4323202376039485
+            ],
+            "qualified_bands": 2,
+            "carrier_db": 1.920081601855158,
+            "rms_over_carrier": 27.696413684268876,
+            "strongest_four_bins_fraction": 0.028867810028353983,
+            "eligible": false
+          },
+          {
+            "start_sample": 55389600,
+            "residual_hz": 129.5,
+            "residuals_hz": [
+              103.0,
+              112.0,
+              147.0,
+              154.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.5701193292131949,
+              0.567326886660636,
+              0.5225439910146011,
+              0.39247994728593855
+            ],
+            "qualified_bands": 3,
+            "carrier_db": 2.37740267874388,
+            "rms_over_carrier": 30.619400801377495,
+            "strongest_four_bins_fraction": 0.027795445771551006,
+            "eligible": false
+          },
+          {
+            "start_sample": 56536200,
+            "residual_hz": 78.5,
+            "residuals_hz": [
+              63.0,
+              94.0,
+              113.0,
+              -119.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.873405786375461,
+              0.8415113275799823,
+              0.6318502412789838,
+              0.45502573775590766
+            ],
+            "qualified_bands": 3,
+            "carrier_db": 6.729201332659828,
+            "rms_over_carrier": 114.21720564884737,
+            "strongest_four_bins_fraction": 0.036421975288951636,
+            "eligible": false
+          },
+          {
+            "start_sample": 57682800,
+            "residual_hz": 111.0,
+            "residuals_hz": [
+              -97.0,
+              113.0,
+              157.0,
+              109.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.007741677870739866,
+              -0.021583468147490476,
+              0.03152153617858845,
+              -0.01889199948993773
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 5.913847083476308,
+            "rms_over_carrier": 12.258162247869526,
+            "strongest_four_bins_fraction": 0.05157790769443575,
+            "eligible": false
+          },
+          {
+            "start_sample": 58829400,
+            "residual_hz": 125.5,
+            "residuals_hz": [
+              -55.0,
+              131.0,
+              120.0,
+              142.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.2756624879685701,
+              0.2073282506385855,
+              0.18461150101486926,
+              0.0827647582929514
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 1.3276474893652779,
+            "rms_over_carrier": 52.011875928305614,
+            "strongest_four_bins_fraction": 0.07023050539830344,
+            "eligible": false
+          },
+          {
+            "start_sample": 59976000,
+            "residual_hz": 70.5,
+            "residuals_hz": [
+              66.0,
+              81.0,
+              72.0,
+              69.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.7797063836110475,
+              0.7577359568755551,
+              0.7488654359268284,
+              0.5538713496544839
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 1.144087772453097,
+            "rms_over_carrier": 34.07307275355749,
+            "strongest_four_bins_fraction": 0.02509183523709604,
+            "eligible": false
+          }
+        ],
+        "10000": [
+          {
+            "start_sample": 352800,
+            "residual_hz": -84.0,
+            "residuals_hz": [
+              -111.0,
+              -79.0,
+              -89.0,
+              -54.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.021466202776694875,
+              0.014866617576189399,
+              -0.02193619298599589,
+              0.01988993764172404
+            ],
+            "qualified_bands": 0,
+            "carrier_db": -3.8703413369509114,
+            "rms_over_carrier": 38.08833800749016,
+            "strongest_four_bins_fraction": 0.05642807906633568,
+            "eligible": false
+          },
+          {
+            "start_sample": 1499400,
+            "residual_hz": -85.5,
+            "residuals_hz": [
+              -66.0,
+              -127.0,
+              168.0,
+              -105.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.600293646355369,
+              0.6077511707819513,
+              0.565109072299431,
+              0.39112588543562365
+            ],
+            "qualified_bands": 3,
+            "carrier_db": 1.0828477843997977,
+            "rms_over_carrier": 31.33149221849683,
+            "strongest_four_bins_fraction": 0.03022993996475151,
+            "eligible": false
+          },
+          {
+            "start_sample": 2646000,
+            "residual_hz": -81.5,
+            "residuals_hz": [
+              -82.0,
+              -68.0,
+              -81.0,
+              -129.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.021934921992919486,
+              -0.02389937253466233,
+              -0.005090141418528342,
+              -0.004349275155813859
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 3.5217062860295005,
+            "rms_over_carrier": 17.845360275810428,
+            "strongest_four_bins_fraction": 0.09568367605513287,
+            "eligible": false
+          },
+          {
+            "start_sample": 3792600,
+            "residual_hz": -37.0,
+            "residuals_hz": [
+              -103.0,
+              -127.0,
+              29.0,
+              116.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.6857253510544435,
+              -0.45971603274642375,
+              -0.6119401643081493,
+              -0.3095670524460008
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 1.0154111795640501,
+            "rms_over_carrier": 94.05991863167311,
+            "strongest_four_bins_fraction": 0.05620893654887222,
+            "eligible": false
+          },
+          {
+            "start_sample": 4939200,
+            "residual_hz": -103.5,
+            "residuals_hz": [
+              -92.0,
+              -115.0,
+              111.0,
+              -126.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.49084138963882545,
+              -0.5219402204900319,
+              -0.5120336107535296,
+              -0.411765481505918
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 3.565072256906761,
+            "rms_over_carrier": 27.426322120000567,
+            "strongest_four_bins_fraction": 0.06678058797191198,
+            "eligible": false
+          },
+          {
+            "start_sample": 6085800,
+            "residual_hz": -99.5,
+            "residuals_hz": [
+              -120.0,
+              -79.0,
+              73.0,
+              -159.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.007869607531612519,
+              0.010082094922130724,
+              0.0026766382441899407,
+              -0.0025934864909091743
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 5.986301576884939,
+            "rms_over_carrier": 17.200892192786952,
+            "strongest_four_bins_fraction": 0.08885410845533269,
+            "eligible": false
+          },
+          {
+            "start_sample": 7232400,
+            "residual_hz": -26.0,
+            "residuals_hz": [
+              -117.0,
+              74.0,
+              -113.0,
+              61.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.21053801092459318,
+              0.2422196552305021,
+              0.16370076571161213,
+              0.11771208351200652
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 5.552346419130511,
+            "rms_over_carrier": 22.15864110447291,
+            "strongest_four_bins_fraction": 0.042603102276988734,
+            "eligible": false
+          },
+          {
+            "start_sample": 8379000,
+            "residual_hz": -122.5,
+            "residuals_hz": [
+              3.0,
+              -149.0,
+              -164.0,
+              -96.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.03256648314883673,
+              -0.0066222831546468046,
+              -0.04104269585759437,
+              -0.019452297052816064
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 8.014617473721906,
+            "rms_over_carrier": 21.126313713911316,
+            "strongest_four_bins_fraction": 0.05125831627239375,
+            "eligible": false
+          },
+          {
+            "start_sample": 9525600,
+            "residual_hz": -107.0,
+            "residuals_hz": [
+              -109.0,
+              -61.0,
+              -105.0,
+              -123.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.002137246232169767,
+              0.005653658320102131,
+              -0.002343613873233719,
+              0.01927228747764699
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 6.062009146421183,
+            "rms_over_carrier": 17.53596293058801,
+            "strongest_four_bins_fraction": 0.0659088833224864,
+            "eligible": false
+          },
+          {
+            "start_sample": 10672200,
+            "residual_hz": -96.0,
+            "residuals_hz": [
+              -82.0,
+              -76.0,
+              -110.0,
+              -164.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.02930698416828534,
+              -0.03981185293050603,
+              -0.002546151902192458,
+              -0.002820647814588308
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 3.8591816223666093,
+            "rms_over_carrier": 29.162148300017616,
+            "strongest_four_bins_fraction": 0.10957408041360771,
+            "eligible": false
+          },
+          {
+            "start_sample": 11818800,
+            "residual_hz": -115.0,
+            "residuals_hz": [
+              -116.0,
+              -159.0,
+              -107.0,
+              -114.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.6060103152401671,
+              0.5236928298112046,
+              0.5683641935380294,
+              0.562658420506165
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 0.8825644573379027,
+            "rms_over_carrier": 65.35841235779677,
+            "strongest_four_bins_fraction": 0.023960067155283753,
+            "eligible": false
+          },
+          {
+            "start_sample": 12965400,
+            "residual_hz": -31.0,
+            "residuals_hz": [
+              -153.0,
+              -137.0,
+              79.0,
+              75.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.7731332087304945,
+              0.7508371581222805,
+              0.6923487072719596,
+              0.5254427810034267
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 1.0474272937885265,
+            "rms_over_carrier": 40.90330826589719,
+            "strongest_four_bins_fraction": 0.028258211726179556,
+            "eligible": false
+          },
+          {
+            "start_sample": 14112000,
+            "residual_hz": -97.0,
+            "residuals_hz": [
+              -71.0,
+              -154.0,
+              74.0,
+              -123.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.06932804854419992,
+              0.07941217563402726,
+              0.07425538151789163,
+              0.02956793936520626
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 4.489851736198666,
+            "rms_over_carrier": 19.993270882199223,
+            "strongest_four_bins_fraction": 0.05689372959119514,
+            "eligible": false
+          },
+          {
+            "start_sample": 15258600,
+            "residual_hz": -120.5,
+            "residuals_hz": [
+              -99.0,
+              -168.0,
+              -119.0,
+              -122.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.7921758525179234,
+              0.7633909460531563,
+              0.7502388683856294,
+              0.6254355773146921
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 1.2083531319587901,
+            "rms_over_carrier": 41.87304636751004,
+            "strongest_four_bins_fraction": 0.025796135181008276,
+            "eligible": false
+          },
+          {
+            "start_sample": 16405200,
+            "residual_hz": -16.0,
+            "residuals_hz": [
+              -109.0,
+              -116.0,
+              126.0,
+              77.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.6690708765417775,
+              -0.6295135302532937,
+              -0.5446330790522764,
+              -0.3073032885771494
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 4.32957832474478,
+            "rms_over_carrier": 39.70503214463057,
+            "strongest_four_bins_fraction": 0.061279531406691755,
+            "eligible": false
+          },
+          {
+            "start_sample": 17551800,
+            "residual_hz": -40.5,
+            "residuals_hz": [
+              -173.0,
+              -134.0,
+              72.0,
+              53.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.749371156587012,
+              0.6779115479974464,
+              0.5503019166589098,
+              0.3455572794710731
+            ],
+            "qualified_bands": 3,
+            "carrier_db": 1.9491769829749117,
+            "rms_over_carrier": 31.55420779937136,
+            "strongest_four_bins_fraction": 0.06655179526347624,
+            "eligible": false
+          },
+          {
+            "start_sample": 18698400,
+            "residual_hz": -120.5,
+            "residuals_hz": [
+              -156.0,
+              -164.0,
+              -73.0,
+              -85.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.06861953332525335,
+              0.09902028585967713,
+              0.04299462620923551,
+              0.05474607332866907
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 5.691661082493828,
+            "rms_over_carrier": 19.322498908919755,
+            "strongest_four_bins_fraction": 0.07263466072927868,
+            "eligible": false
+          },
+          {
+            "start_sample": 19845000,
+            "residual_hz": -126.0,
+            "residuals_hz": [
+              54.0,
+              -161.0,
+              -122.0,
+              -130.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.03204462626449345,
+              -0.03294938129096782,
+              -0.060053312682915715,
+              -0.09991390776148273
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 7.657044544473549,
+            "rms_over_carrier": 22.70916562570415,
+            "strongest_four_bins_fraction": 0.06531592787424237,
+            "eligible": false
+          },
+          {
+            "start_sample": 20991600,
+            "residual_hz": 61.0,
+            "residuals_hz": [
+              -81.0,
+              75.0,
+              48.0,
+              74.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.3404872330834211,
+              0.30069185485341077,
+              0.40537207385891344,
+              0.19355515414058916
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 5.009081932016799,
+            "rms_over_carrier": 18.475183431434175,
+            "strongest_four_bins_fraction": 0.07174619537755239,
+            "eligible": false
+          },
+          {
+            "start_sample": 22138200,
+            "residual_hz": 62.5,
+            "residuals_hz": [
+              -164.0,
+              41.0,
+              86.0,
+              84.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.5019893231715484,
+              0.5559995822698792,
+              0.4440850743747052,
+              0.2987140497709802
+            ],
+            "qualified_bands": 2,
+            "carrier_db": 3.512599080355716,
+            "rms_over_carrier": 17.627957701128803,
+            "strongest_four_bins_fraction": 0.04322947895445061,
+            "eligible": false
+          },
+          {
+            "start_sample": 23284800,
+            "residual_hz": -133.0,
+            "residuals_hz": [
+              -161.0,
+              -151.0,
+              -115.0,
+              74.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.020760235323580987,
+              0.02746176653056907,
+              -0.025831869004195384,
+              0.010710305908349163
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 6.49908212383817,
+            "rms_over_carrier": 21.167461973839956,
+            "strongest_four_bins_fraction": 0.09672494637132545,
+            "eligible": false
+          },
+          {
+            "start_sample": 24431400,
+            "residual_hz": -134.0,
+            "residuals_hz": [
+              -147.0,
+              -99.0,
+              -151.0,
+              -121.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.1200382057718371,
+              0.08834045846070265,
+              0.12274178729586974,
+              0.09527986176021941
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 4.96011277099015,
+            "rms_over_carrier": 42.83258772770164,
+            "strongest_four_bins_fraction": 0.05353433156307518,
+            "eligible": false
+          },
+          {
+            "start_sample": 25578000,
+            "residual_hz": -131.0,
+            "residuals_hz": [
+              -133.0,
+              -105.0,
+              -129.0,
+              -133.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.22491904549847705,
+              0.24596397767822334,
+              0.20774570518201071,
+              0.13527935788862683
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 3.733156013241274,
+            "rms_over_carrier": 20.012519392054426,
+            "strongest_four_bins_fraction": 0.05122704321255084,
+            "eligible": false
+          },
+          {
+            "start_sample": 26724600,
+            "residual_hz": -53.0,
+            "residuals_hz": [
+              2.0,
+              118.0,
+              -147.0,
+              -108.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.14980406022020645,
+              -0.14301166160989665,
+              -0.14802412410246138,
+              -0.1481157368925533
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 2.0479393307990335,
+            "rms_over_carrier": 73.37798054412893,
+            "strongest_four_bins_fraction": 0.026241301451483772,
+            "eligible": false
+          },
+          {
+            "start_sample": 27871200,
+            "residual_hz": 74.5,
+            "residuals_hz": [
+              73.0,
+              -157.0,
+              138.0,
+              76.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.7309568287812187,
+              0.7286277774055852,
+              0.7074220959438483,
+              0.521516685800994
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 1.5711585686851652,
+            "rms_over_carrier": 23.52939611624665,
+            "strongest_four_bins_fraction": 0.025289664473472907,
+            "eligible": false
+          },
+          {
+            "start_sample": 29017800,
+            "residual_hz": -36.5,
+            "residuals_hz": [
+              -151.0,
+              34.0,
+              -107.0,
+              93.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.5293019306991599,
+              0.5033885103609632,
+              0.46792307230392516,
+              0.3143910167844684
+            ],
+            "qualified_bands": 2,
+            "carrier_db": 2.881352815383795,
+            "rms_over_carrier": 32.26540001071589,
+            "strongest_four_bins_fraction": 0.04462013269491631,
+            "eligible": false
+          },
+          {
+            "start_sample": 30164400,
+            "residual_hz": -74.0,
+            "residuals_hz": [
+              -86.0,
+              76.0,
+              -149.0,
+              -62.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.1130920376385116,
+              -0.071411580794737,
+              0.02174279163417761,
+              -0.0027793930329331733
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 3.3153439909704643,
+            "rms_over_carrier": 35.496578740492964,
+            "strongest_four_bins_fraction": 0.0741636847252867,
+            "eligible": false
+          },
+          {
+            "start_sample": 31311000,
+            "residual_hz": -126.0,
+            "residuals_hz": [
+              -122.0,
+              116.0,
+              -130.0,
+              -132.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.022572939548665957,
+              -0.000618591813183188,
+              -0.011461846924252037,
+              0.007804465364277395
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 4.933572147067093,
+            "rms_over_carrier": 31.868826394607794,
+            "strongest_four_bins_fraction": 0.07972460543016166,
+            "eligible": false
+          },
+          {
+            "start_sample": 32457600,
+            "residual_hz": -41.5,
+            "residuals_hz": [
+              76.0,
+              119.0,
+              -162.0,
+              -159.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.025489390145653466,
+              -0.00857027371957882,
+              -0.018300248136997186,
+              0.01198453235479425
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 1.5985704137812795,
+            "rms_over_carrier": 53.36502739362408,
+            "strongest_four_bins_fraction": 0.07659969944533233,
+            "eligible": false
+          },
+          {
+            "start_sample": 33604200,
+            "residual_hz": -107.0,
+            "residuals_hz": [
+              -103.0,
+              -112.0,
+              -111.0,
+              91.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.027925939532929617,
+              0.0007160095552723323,
+              0.00961099436249064,
+              -0.003155840817692272
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 5.6498838678461984,
+            "rms_over_carrier": 16.684479650609248,
+            "strongest_four_bins_fraction": 0.13725183365799198,
+            "eligible": false
+          },
+          {
+            "start_sample": 34750800,
+            "residual_hz": -96.5,
+            "residuals_hz": [
+              -173.0,
+              -80.0,
+              -112.0,
+              -81.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.000847632906049318,
+              -0.02321609243527965,
+              -0.00788933519267731,
+              0.0010084723470248113
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 5.598104828733862,
+            "rms_over_carrier": 95.27625734704789,
+            "strongest_four_bins_fraction": 0.07718436688074298,
+            "eligible": false
+          },
+          {
+            "start_sample": 35897400,
+            "residual_hz": -141.0,
+            "residuals_hz": [
+              30.0,
+              -159.0,
+              -135.0,
+              -147.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.21668455393485397,
+              0.2561160525711062,
+              0.26394628285476823,
+              0.1220562893291406
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 3.6084919498681964,
+            "rms_over_carrier": 31.15550067747123,
+            "strongest_four_bins_fraction": 0.07023904515831023,
+            "eligible": false
+          },
+          {
+            "start_sample": 37044000,
+            "residual_hz": -16.0,
+            "residuals_hz": [
+              -112.0,
+              110.0,
+              80.0,
+              -146.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.9163598065738631,
+              0.8897789290307436,
+              0.8460364667769291,
+              0.7472452175179849
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 0.4759513896344071,
+            "rms_over_carrier": 37.158715798622275,
+            "strongest_four_bins_fraction": 0.02043000453557869,
+            "eligible": false
+          },
+          {
+            "start_sample": 38190600,
+            "residual_hz": -13.0,
+            "residuals_hz": [
+              -159.0,
+              -107.0,
+              81.0,
+              174.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.014779719718160216,
+              -0.03239061040088561,
+              -0.01766960983325647,
+              -0.015449845065991426
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 6.424764280320657,
+            "rms_over_carrier": 13.295587198626793,
+            "strongest_four_bins_fraction": 0.07192053276531855,
+            "eligible": false
+          },
+          {
+            "start_sample": 39337200,
+            "residual_hz": 54.5,
+            "residuals_hz": [
+              78.0,
+              36.0,
+              39.0,
+              70.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.20810248116073796,
+              0.23744529439264045,
+              0.1946521003029819,
+              0.06433613945380129
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 4.317944359535622,
+            "rms_over_carrier": 22.932170701053114,
+            "strongest_four_bins_fraction": 0.0543055450505725,
+            "eligible": false
+          },
+          {
+            "start_sample": 40483800,
+            "residual_hz": -102.5,
+            "residuals_hz": [
+              104.0,
+              -125.0,
+              -103.0,
+              -102.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.005366276798867484,
+              0.013225939245823496,
+              -0.01574619534514938,
+              -0.007829464302175121
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 5.425389646404632,
+            "rms_over_carrier": 19.84862153795066,
+            "strongest_four_bins_fraction": 0.0785298041217068,
+            "eligible": false
+          },
+          {
+            "start_sample": 41630400,
+            "residual_hz": -122.5,
+            "residuals_hz": [
+              -102.0,
+              -68.0,
+              -143.0,
+              -166.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.022265157450604946,
+              -0.008851471626231866,
+              -0.009636163405085697,
+              -0.019745172440296638
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 5.077800822507793,
+            "rms_over_carrier": 25.840984305514617,
+            "strongest_four_bins_fraction": 0.08184410257992787,
+            "eligible": false
+          },
+          {
+            "start_sample": 42777000,
+            "residual_hz": -107.5,
+            "residuals_hz": [
+              -168.0,
+              -67.0,
+              -148.0,
+              80.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.873895182313403,
+              0.8892708705026879,
+              0.8778948802851758,
+              0.7168621929322249
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 0.45614481000821916,
+            "rms_over_carrier": 43.49590253491407,
+            "strongest_four_bins_fraction": 0.02063751080585913,
+            "eligible": false
+          },
+          {
+            "start_sample": 43923600,
+            "residual_hz": -53.0,
+            "residuals_hz": [
+              -161.0,
+              -161.0,
+              55.0,
+              57.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.013763608034772019,
+              0.0055778388233475255,
+              0.006022516051673403,
+              0.018208706359129273
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 3.004213571669711,
+            "rms_over_carrier": 25.524374770406453,
+            "strongest_four_bins_fraction": 0.06835683297426103,
+            "eligible": false
+          },
+          {
+            "start_sample": 45070200,
+            "residual_hz": -111.5,
+            "residuals_hz": [
+              -138.0,
+              72.0,
+              -115.0,
+              -108.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.7508501628784755,
+              0.6379901180355526,
+              0.4706163139045162,
+              0.03104482453230499
+            ],
+            "qualified_bands": 2,
+            "carrier_db": 4.869409997338786,
+            "rms_over_carrier": 90.09407199755185,
+            "strongest_four_bins_fraction": 0.04346567459172121,
+            "eligible": false
+          },
+          {
+            "start_sample": 46216800,
+            "residual_hz": -111.0,
+            "residuals_hz": [
+              -116.0,
+              61.0,
+              -111.0,
+              -111.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.023692146507089687,
+              -0.015379945986771002,
+              -0.004335123835504198,
+              0.019943808066294255
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 5.902004520092124,
+            "rms_over_carrier": 19.954522241650658,
+            "strongest_four_bins_fraction": 0.11614715763949651,
+            "eligible": false
+          },
+          {
+            "start_sample": 47363400,
+            "residual_hz": -114.5,
+            "residuals_hz": [
+              -113.0,
+              -116.0,
+              -117.0,
+              -38.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.009723091224333963,
+              0.018005371613753353,
+              -0.01501916194927337,
+              0.006180379496228045
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 4.877252813880683,
+            "rms_over_carrier": 11.06960575158977,
+            "strongest_four_bins_fraction": 0.05538546235187263,
+            "eligible": false
+          },
+          {
+            "start_sample": 48510000,
+            "residual_hz": 6.0,
+            "residuals_hz": [
+              -101.0,
+              113.0,
+              115.0,
+              -134.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.02932430665945445,
+              -0.016704806680161225,
+              0.008703739385671611,
+              0.0330207417759333
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 4.6051082495056574,
+            "rms_over_carrier": 15.5075803023827,
+            "strongest_four_bins_fraction": 0.06969676217970852,
+            "eligible": false
+          },
+          {
+            "start_sample": 49656600,
+            "residual_hz": -161.0,
+            "residuals_hz": [
+              -161.0,
+              -60.0,
+              -171.0,
+              -161.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.7223486036364346,
+              0.5946491441633694,
+              0.5318999590866554,
+              0.1849504361872466
+            ],
+            "qualified_bands": 3,
+            "carrier_db": 4.452469475535425,
+            "rms_over_carrier": 75.61025459287681,
+            "strongest_four_bins_fraction": 0.03499161304376439,
+            "eligible": false
+          },
+          {
+            "start_sample": 50803200,
+            "residual_hz": -136.0,
+            "residuals_hz": [
+              -123.0,
+              -160.0,
+              47.0,
+              -149.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.89109223398289,
+              0.8674668647275754,
+              0.8525410238668388,
+              0.7411447255622073
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 0.1611742330486186,
+            "rms_over_carrier": 74.47695482490045,
+            "strongest_four_bins_fraction": 0.019731885873260052,
+            "eligible": false
+          },
+          {
+            "start_sample": 51949800,
+            "residual_hz": -13.0,
+            "residuals_hz": [
+              -151.0,
+              -86.0,
+              60.0,
+              63.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.8421108631779533,
+              0.7952110838129179,
+              0.7707139772364411,
+              0.5987197076042028
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 1.2971015654200762,
+            "rms_over_carrier": 29.50715246791026,
+            "strongest_four_bins_fraction": 0.028947516260449592,
+            "eligible": false
+          },
+          {
+            "start_sample": 53096400,
+            "residual_hz": -42.5,
+            "residuals_hz": [
+              -114.0,
+              119.0,
+              -114.0,
+              29.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.02447343890027442,
+              -0.041331799552842316,
+              -0.013533492233502895,
+              0.012063289922243727
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 2.6432392724566385,
+            "rms_over_carrier": 19.24943865562137,
+            "strongest_four_bins_fraction": 0.0836862450069912,
+            "eligible": false
+          },
+          {
+            "start_sample": 54243000,
+            "residual_hz": 14.5,
+            "residuals_hz": [
+              -35.0,
+              44.0,
+              -15.0,
+              72.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.6819981519961494,
+              0.7264835625074937,
+              0.8306703768620671,
+              0.4134539506745322
+            ],
+            "qualified_bands": 3,
+            "carrier_db": 0.09122659951920067,
+            "rms_over_carrier": 68.37587449284237,
+            "strongest_four_bins_fraction": 0.036206715895235046,
+            "eligible": false
+          },
+          {
+            "start_sample": 55389600,
+            "residual_hz": -132.5,
+            "residuals_hz": [
+              64.0,
+              -114.0,
+              -157.0,
+              -151.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.6169494270412591,
+              0.4669945405488029,
+              0.46602683554945623,
+              0.3640242510481839
+            ],
+            "qualified_bands": 1,
+            "carrier_db": 1.7776807641261683,
+            "rms_over_carrier": 34.31589842133763,
+            "strongest_four_bins_fraction": 0.03068634737293645,
+            "eligible": false
+          },
+          {
+            "start_sample": 56536200,
+            "residual_hz": -132.0,
+            "residuals_hz": [
+              72.0,
+              -105.0,
+              -159.0,
+              -161.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.0035494461791821994,
+              0.003820022336109003,
+              -0.022135268124307512,
+              -0.028368457324672292
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 5.250107163799564,
+            "rms_over_carrier": 21.244206613465938,
+            "strongest_four_bins_fraction": 0.0441451347493414,
+            "eligible": false
+          },
+          {
+            "start_sample": 57682800,
+            "residual_hz": 55.5,
+            "residuals_hz": [
+              59.0,
+              52.0,
+              126.0,
+              -107.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.03552098734714215,
+              0.017966439542217938,
+              0.01676717747025961,
+              0.00011823917337921175
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 4.557457704178363,
+            "rms_over_carrier": 16.370388325232813,
+            "strongest_four_bins_fraction": 0.0711180639334638,
+            "eligible": false
+          },
+          {
+            "start_sample": 58829400,
+            "residual_hz": -64.5,
+            "residuals_hz": [
+              78.0,
+              29.0,
+              -158.0,
+              -159.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.050883098752802815,
+              0.08326769015914477,
+              0.07827309913029547,
+              0.06297370246703723
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 4.822315672886369,
+            "rms_over_carrier": 13.222925177911996,
+            "strongest_four_bins_fraction": 0.04689444332279452,
+            "eligible": false
+          },
+          {
+            "start_sample": 59976000,
+            "residual_hz": -109.0,
+            "residuals_hz": [
+              -124.0,
+              -98.0,
+              -118.0,
+              -100.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.3931796606045795,
+              0.3572400874053894,
+              0.2807074758687856,
+              0.15541954067744418
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 1.6326214593341615,
+            "rms_over_carrier": 57.430319982165194,
+            "strongest_four_bins_fraction": 0.03644871867196428,
+            "eligible": false
+          }
+        ],
+        "15000": [
+          {
+            "start_sample": 352800,
+            "residual_hz": 67.0,
+            "residuals_hz": [
+              170.0,
+              42.0,
+              92.0,
+              -78.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.01104926547782011,
+              -0.008275024133654843,
+              0.006324433609150199,
+              0.004118471515884873
+            ],
+            "qualified_bands": 0,
+            "carrier_db": -5.750025571052614,
+            "rms_over_carrier": 59.2741389279811,
+            "strongest_four_bins_fraction": 0.08253054653901198,
+            "eligible": false
+          },
+          {
+            "start_sample": 1499400,
+            "residual_hz": 18.5,
+            "residuals_hz": [
+              134.0,
+              -166.0,
+              -97.0,
+              136.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.5085044772435422,
+              0.5176069742229643,
+              0.5447260009252487,
+              0.8506368912772633
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 2.9259969209494545,
+            "rms_over_carrier": 33.791276902567624,
+            "strongest_four_bins_fraction": 0.027080784721957577,
+            "eligible": false
+          },
+          {
+            "start_sample": 2646000,
+            "residual_hz": 91.0,
+            "residuals_hz": [
+              41.0,
+              141.0,
+              41.0,
+              147.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.018070657612674616,
+              0.004835921642098413,
+              -0.014367632155360284,
+              0.00969833995202375
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 12.734681067509438,
+            "rms_over_carrier": 7.517864577168015,
+            "strongest_four_bins_fraction": 0.06934489543724542,
+            "eligible": false
+          },
+          {
+            "start_sample": 3792600,
+            "residual_hz": -43.5,
+            "residuals_hz": [
+              -106.0,
+              131.0,
+              -71.0,
+              -16.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.013337812127374603,
+              -0.011657700341064257,
+              -0.015519822402572478,
+              -3.030652169167046e-05
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 5.920077045242533,
+            "rms_over_carrier": 27.920210928899067,
+            "strongest_four_bins_fraction": 0.04870013785929613,
+            "eligible": false
+          },
+          {
+            "start_sample": 4939200,
+            "residual_hz": 29.0,
+            "residuals_hz": [
+              67.0,
+              160.0,
+              -53.0,
+              -9.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.018184382427710123,
+              0.027245676336083643,
+              0.013407418574347126,
+              -0.029216709456951522
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 7.7861165577266735,
+            "rms_over_carrier": 11.770711527599696,
+            "strongest_four_bins_fraction": 0.04638698551441458,
+            "eligible": false
+          },
+          {
+            "start_sample": 6085800,
+            "residual_hz": -35.0,
+            "residuals_hz": [
+              129.0,
+              -44.0,
+              -121.0,
+              -26.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.0006753701432343508,
+              0.005012242740476123,
+              0.00782489094069786,
+              -0.0505013896661445
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 4.243171328447687,
+            "rms_over_carrier": 12.698839105079959,
+            "strongest_four_bins_fraction": 0.051589309918170595,
+            "eligible": false
+          },
+          {
+            "start_sample": 7232400,
+            "residual_hz": 41.0,
+            "residuals_hz": [
+              41.0,
+              130.0,
+              -61.0,
+              41.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.2597566388656876,
+              0.38192394819828757,
+              0.1889175310047632,
+              0.4113648890300362
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 11.908675478836008,
+            "rms_over_carrier": 4.6305715357633686,
+            "strongest_four_bins_fraction": 0.04776397174326845,
+            "eligible": false
+          },
+          {
+            "start_sample": 8379000,
+            "residual_hz": 130.5,
+            "residuals_hz": [
+              -23.0,
+              107.0,
+              171.0,
+              154.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.013474606606955564,
+              -0.007990975891311928,
+              0.003634655962139474,
+              -0.018202807773770584
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 7.257024549163925,
+            "rms_over_carrier": 13.347108378131225,
+            "strongest_four_bins_fraction": 0.06467399272247253,
+            "eligible": false
+          },
+          {
+            "start_sample": 9525600,
+            "residual_hz": 93.0,
+            "residuals_hz": [
+              171.0,
+              145.0,
+              -63.0,
+              41.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.007760110826579627,
+              0.007033845219878505,
+              0.004112336103534426,
+              -0.013207495632073855
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 11.353971915751577,
+            "rms_over_carrier": 10.892798757219708,
+            "strongest_four_bins_fraction": 0.114543539447976,
+            "eligible": false
+          },
+          {
+            "start_sample": 10672200,
+            "residual_hz": -44.0,
+            "residuals_hz": [
+              -84.0,
+              166.0,
+              -4.0,
+              -138.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.005259993592667599,
+              0.007626220114994925,
+              -0.02412548857967729,
+              -0.003868786369456796
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 0.15092576582450656,
+            "rms_over_carrier": 22.937327840348182,
+            "strongest_four_bins_fraction": 0.07044610780354678,
+            "eligible": false
+          },
+          {
+            "start_sample": 11818800,
+            "residual_hz": -19.5,
+            "residuals_hz": [
+              91.0,
+              -100.0,
+              42.0,
+              -81.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.8391213436935103,
+              0.8670025241781023,
+              0.8247941120654614,
+              0.9574994147826736
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 2.2109262774965543,
+            "rms_over_carrier": 39.32075738194051,
+            "strongest_four_bins_fraction": 0.02182048668112105,
+            "eligible": false
+          },
+          {
+            "start_sample": 12965400,
+            "residual_hz": 59.0,
+            "residuals_hz": [
+              138.0,
+              -14.0,
+              127.0,
+              -9.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.7058167366032111,
+              0.6603348633714111,
+              0.7408416152268879,
+              0.8940295711851552
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 4.708635633934454,
+            "rms_over_carrier": 55.344934196907516,
+            "strongest_four_bins_fraction": 0.022527511095151113,
+            "eligible": false
+          },
+          {
+            "start_sample": 14112000,
+            "residual_hz": -35.0,
+            "residuals_hz": [
+              -43.0,
+              -3.0,
+              -27.0,
+              -84.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.07184611490244354,
+              0.06853132910258668,
+              0.07491055823269181,
+              0.27080491591706
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 4.283915158898278,
+            "rms_over_carrier": 12.559610439921405,
+            "strongest_four_bins_fraction": 0.048947371957363005,
+            "eligible": false
+          },
+          {
+            "start_sample": 15258600,
+            "residual_hz": -49.0,
+            "residuals_hz": [
+              -8.0,
+              -174.0,
+              128.0,
+              -90.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.815346405333178,
+              0.8212229525783367,
+              0.8227176512740287,
+              0.9214203405184834
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 1.4238091187425275,
+            "rms_over_carrier": 31.110881337532085,
+            "strongest_four_bins_fraction": 0.020965978995238135,
+            "eligible": false
+          },
+          {
+            "start_sample": 16405200,
+            "residual_hz": 65.5,
+            "residuals_hz": [
+              -22.0,
+              138.0,
+              -7.0,
+              168.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.02220718711831725,
+              -0.033189094225876625,
+              0.0004653980392208922,
+              0.0029210039805070945
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 11.587547436807489,
+            "rms_over_carrier": 13.144576239110352,
+            "strongest_four_bins_fraction": 0.05898601755574563,
+            "eligible": false
+          },
+          {
+            "start_sample": 17551800,
+            "residual_hz": -28.5,
+            "residuals_hz": [
+              -51.0,
+              -46.0,
+              -11.0,
+              129.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.4322255957135348,
+              0.44599562278041927,
+              0.4875907726057096,
+              0.8891556903977891
+            ],
+            "qualified_bands": 1,
+            "carrier_db": 6.064112020181906,
+            "rms_over_carrier": 15.557325636540265,
+            "strongest_four_bins_fraction": 0.03400815025660053,
+            "eligible": false
+          },
+          {
+            "start_sample": 18698400,
+            "residual_hz": 72.0,
+            "residuals_hz": [
+              168.0,
+              -24.0,
+              -42.0,
+              180.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.06401342921205237,
+              0.06624917919394975,
+              0.07838217354081777,
+              0.2987043551651219
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 9.320567196355874,
+            "rms_over_carrier": 15.075291951201242,
+            "strongest_four_bins_fraction": 0.043800284115097426,
+            "eligible": false
+          },
+          {
+            "start_sample": 19845000,
+            "residual_hz": -31.5,
+            "residuals_hz": [
+              172.0,
+              -159.0,
+              -57.0,
+              -6.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.024136490598233123,
+              0.028697426731045257,
+              0.0041814659796821346,
+              0.05568022313278294
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 3.6949841553697333,
+            "rms_over_carrier": 23.56412982956481,
+            "strongest_four_bins_fraction": 0.05799710202831977,
+            "eligible": false
+          },
+          {
+            "start_sample": 20991600,
+            "residual_hz": 65.0,
+            "residuals_hz": [
+              -173.0,
+              41.0,
+              137.0,
+              89.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.373554141361639,
+              0.406668310111814,
+              0.42268050678688734,
+              0.776625788631276
+            ],
+            "qualified_bands": 1,
+            "carrier_db": 11.246067181663456,
+            "rms_over_carrier": 19.486921571944674,
+            "strongest_four_bins_fraction": 0.038194445598696974,
+            "eligible": false
+          },
+          {
+            "start_sample": 22138200,
+            "residual_hz": 41.5,
+            "residuals_hz": [
+              41.0,
+              42.0,
+              -73.0,
+              152.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.33808136669654176,
+              0.40354429704916167,
+              0.319044124611129,
+              0.6241220933036683
+            ],
+            "qualified_bands": 1,
+            "carrier_db": 7.95505984082768,
+            "rms_over_carrier": 6.13193007148194,
+            "strongest_four_bins_fraction": 0.03391215464511187,
+            "eligible": false
+          },
+          {
+            "start_sample": 23284800,
+            "residual_hz": -33.0,
+            "residuals_hz": [
+              -156.0,
+              -57.0,
+              -9.0,
+              130.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.03728776260385252,
+              -0.009274329011091006,
+              0.013996898127277517,
+              0.01826037260513532
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 7.816393131987942,
+            "rms_over_carrier": 11.503856090349194,
+            "strongest_four_bins_fraction": 0.05963897256333867,
+            "eligible": false
+          },
+          {
+            "start_sample": 24431400,
+            "residual_hz": -34.0,
+            "residuals_hz": [
+              -26.0,
+              137.0,
+              -96.0,
+              -42.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.1398737082726308,
+              0.1715554068447673,
+              0.1765225984683313,
+              0.3882223644504833
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 4.6697287953212845,
+            "rms_over_carrier": 47.498401837847034,
+            "strongest_four_bins_fraction": 0.037209462926782906,
+            "eligible": false
+          },
+          {
+            "start_sample": 25578000,
+            "residual_hz": 41.0,
+            "residuals_hz": [
+              141.0,
+              -153.0,
+              41.0,
+              41.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.10171422659250044,
+              0.07949292537442457,
+              0.14340736255875902,
+              0.2073165310214473
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 7.936469932174793,
+            "rms_over_carrier": 4.944722418810105,
+            "strongest_four_bins_fraction": 0.039890891720808154,
+            "eligible": false
+          },
+          {
+            "start_sample": 26724600,
+            "residual_hz": 159.5,
+            "residuals_hz": [
+              160.0,
+              126.0,
+              169.0,
+              159.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.3281271087537318,
+              0.3136056316736501,
+              0.3710081505770321,
+              0.6528145585113501
+            ],
+            "qualified_bands": 1,
+            "carrier_db": 4.792358031598221,
+            "rms_over_carrier": 20.098094261566832,
+            "strongest_four_bins_fraction": 0.02767255160073612,
+            "eligible": false
+          },
+          {
+            "start_sample": 27871200,
+            "residual_hz": -75.0,
+            "residuals_hz": [
+              -53.0,
+              -97.0,
+              101.0,
+              -173.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.7364393212148754,
+              0.7605115566174875,
+              0.7634929398330271,
+              0.9121987342273762
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 2.020381882269318,
+            "rms_over_carrier": 24.25971539734001,
+            "strongest_four_bins_fraction": 0.0220329489834416,
+            "eligible": false
+          },
+          {
+            "start_sample": 29017800,
+            "residual_hz": 131.5,
+            "residuals_hz": [
+              168.0,
+              174.0,
+              95.0,
+              -47.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.5112127292120908,
+              0.5207894626307951,
+              0.5061156277680718,
+              0.7563762331876918
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 7.5382418735307075,
+            "rms_over_carrier": 17.404408095366783,
+            "strongest_four_bins_fraction": 0.025934989294575245,
+            "eligible": false
+          },
+          {
+            "start_sample": 30164400,
+            "residual_hz": 143.5,
+            "residuals_hz": [
+              141.0,
+              146.0,
+              168.0,
+              133.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.0005298710845808559,
+              0.010819808310436883,
+              -0.002385140442532778,
+              0.00017805015514901483
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 8.921883359406765,
+            "rms_over_carrier": 12.621874902972824,
+            "strongest_four_bins_fraction": 0.040433190748202494,
+            "eligible": false
+          },
+          {
+            "start_sample": 31311000,
+            "residual_hz": -8.0,
+            "residuals_hz": [
+              -54.0,
+              -3.0,
+              -8.0,
+              -8.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.013313748563889024,
+              -0.03178610302675946,
+              -0.016754316389487618,
+              0.015239768969412855
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 9.99577864737671,
+            "rms_over_carrier": 5.764890248881656,
+            "strongest_four_bins_fraction": 0.05802123459845655,
+            "eligible": false
+          },
+          {
+            "start_sample": 32457600,
+            "residual_hz": -39.5,
+            "residuals_hz": [
+              -97.0,
+              -165.0,
+              18.0,
+              124.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.045648211744892475,
+              -0.0019722074650731706,
+              0.016690263140790876,
+              -0.018956893425789764
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 4.226678962148131,
+            "rms_over_carrier": 11.989593970494322,
+            "strongest_four_bins_fraction": 0.06326878318030077,
+            "eligible": false
+          },
+          {
+            "start_sample": 33604200,
+            "residual_hz": 141.0,
+            "residuals_hz": [
+              128.0,
+              166.0,
+              154.0,
+              8.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.005152244386696728,
+              0.03099424239732189,
+              0.002956151363638811,
+              0.009673562557956527
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 11.413907465246293,
+            "rms_over_carrier": 8.269535237980325,
+            "strongest_four_bins_fraction": 0.05808618954391193,
+            "eligible": false
+          },
+          {
+            "start_sample": 34750800,
+            "residual_hz": 25.5,
+            "residuals_hz": [
+              134.0,
+              41.0,
+              10.0,
+              -3.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.0012049882248795882,
+              0.004321168654840395,
+              0.008516113359882775,
+              -0.026883890875283836
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 9.29812451777519,
+            "rms_over_carrier": 21.697940393488736,
+            "strongest_four_bins_fraction": 0.049040873292299905,
+            "eligible": false
+          },
+          {
+            "start_sample": 35897400,
+            "residual_hz": -29.0,
+            "residuals_hz": [
+              -29.0,
+              -29.0,
+              41.0,
+              -51.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.13842389617167758,
+              0.138909179122753,
+              0.20049630502194626,
+              0.43968684057236235
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 7.370271066364802,
+            "rms_over_carrier": 13.988319217205603,
+            "strongest_four_bins_fraction": 0.047083950552201895,
+            "eligible": false
+          },
+          {
+            "start_sample": 37044000,
+            "residual_hz": -43.5,
+            "residuals_hz": [
+              -94.0,
+              -82.0,
+              38.0,
+              -5.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.7251736637328158,
+              0.7459849134414006,
+              0.7642204479429395,
+              0.907193980701862
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 1.1930570813463153,
+            "rms_over_carrier": 25.459311786059143,
+            "strongest_four_bins_fraction": 0.02258966019274668,
+            "eligible": false
+          },
+          {
+            "start_sample": 38190600,
+            "residual_hz": 3.5,
+            "residuals_hz": [
+              -35.0,
+              180.0,
+              -113.0,
+              42.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.008212463673839763,
+              0.028232697980082943,
+              0.005573130091683806,
+              -0.010012612849904023
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 5.229966853178995,
+            "rms_over_carrier": 12.9057497104123,
+            "strongest_four_bins_fraction": 0.04692355459844368,
+            "eligible": false
+          },
+          {
+            "start_sample": 39337200,
+            "residual_hz": 36.0,
+            "residuals_hz": [
+              41.0,
+              31.0,
+              -57.0,
+              172.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.15214492720182066,
+              0.12129612265044784,
+              0.14314878100132117,
+              0.36204079239823134
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 7.569875010712463,
+            "rms_over_carrier": 5.64845900724927,
+            "strongest_four_bins_fraction": 0.036860292205534634,
+            "eligible": false
+          },
+          {
+            "start_sample": 40483800,
+            "residual_hz": -11.5,
+            "residuals_hz": [
+              -6.0,
+              142.0,
+              -17.0,
+              -125.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.00667290513115887,
+              -0.006563767863522667,
+              -0.004845893872252004,
+              -0.036259907126283984
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 6.1701296163578565,
+            "rms_over_carrier": 8.053247759910647,
+            "strongest_four_bins_fraction": 0.05727412760076492,
+            "eligible": false
+          },
+          {
+            "start_sample": 41630400,
+            "residual_hz": 42.5,
+            "residuals_hz": [
+              -173.0,
+              -16.0,
+              101.0,
+              149.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.0409640396031382,
+              -0.008950834247265133,
+              -0.022688159720146997,
+              0.017399152881399368
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 11.629062777360716,
+            "rms_over_carrier": 3.470375913747746,
+            "strongest_four_bins_fraction": 0.055251568113706205,
+            "eligible": false
+          },
+          {
+            "start_sample": 42777000,
+            "residual_hz": -12.5,
+            "residuals_hz": [
+              42.0,
+              -179.0,
+              -16.0,
+              -9.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.7630537989984953,
+              0.7648382248453801,
+              0.7189341151195339,
+              0.8952913749346969
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 1.742554492094686,
+            "rms_over_carrier": 25.95585838795495,
+            "strongest_four_bins_fraction": 0.02169864559293163,
+            "eligible": false
+          },
+          {
+            "start_sample": 43923600,
+            "residual_hz": -42.5,
+            "residuals_hz": [
+              -64.0,
+              -4.0,
+              -59.0,
+              -26.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.007616633230422953,
+              0.0024768487070264892,
+              0.022012330523641307,
+              0.02562110684980923
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 7.963119367433309,
+            "rms_over_carrier": 12.993955000653989,
+            "strongest_four_bins_fraction": 0.03668344149658663,
+            "eligible": false
+          },
+          {
+            "start_sample": 45070200,
+            "residual_hz": -15.0,
+            "residuals_hz": [
+              168.0,
+              -26.0,
+              -129.0,
+              -4.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.0635636182008212,
+              0.04983504746117319,
+              0.006957046131522892,
+              0.10849495589743445
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 7.166522033078946,
+            "rms_over_carrier": 7.76777845464523,
+            "strongest_four_bins_fraction": 0.04999917402234059,
+            "eligible": false
+          },
+          {
+            "start_sample": 46216800,
+            "residual_hz": -41.0,
+            "residuals_hz": [
+              -73.0,
+              -87.0,
+              173.0,
+              -9.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.006759158041315546,
+              -0.010941751428783711,
+              0.042740482456792094,
+              -0.0010067764900965673
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 9.683551798454705,
+            "rms_over_carrier": 9.88169671550307,
+            "strongest_four_bins_fraction": 0.061883031941442394,
+            "eligible": false
+          },
+          {
+            "start_sample": 47363400,
+            "residual_hz": 71.0,
+            "residuals_hz": [
+              168.0,
+              139.0,
+              3.0,
+              -29.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.03892250189825756,
+              0.005204960267466286,
+              -0.01927474872450367,
+              0.019190615217805605
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 8.474733498321198,
+            "rms_over_carrier": 10.968186395380947,
+            "strongest_four_bins_fraction": 0.053949777259004336,
+            "eligible": false
+          },
+          {
+            "start_sample": 48510000,
+            "residual_hz": 133.0,
+            "residuals_hz": [
+              143.0,
+              136.0,
+              -29.0,
+              130.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.002224204685126507,
+              0.00036646638535328533,
+              0.002814632666771874,
+              0.011772665087818473
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 9.865056399333334,
+            "rms_over_carrier": 9.987592007915797,
+            "strongest_four_bins_fraction": 0.0552306302222496,
+            "eligible": false
+          },
+          {
+            "start_sample": 49656600,
+            "residual_hz": -37.5,
+            "residuals_hz": [
+              -69.0,
+              -11.0,
+              76.0,
+              -64.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.009307051064681654,
+              -0.022861367260816723,
+              0.022992391326891303,
+              0.018438805172340936
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 6.30541134037503,
+            "rms_over_carrier": 9.439393337417124,
+            "strongest_four_bins_fraction": 0.047299785600904136,
+            "eligible": false
+          },
+          {
+            "start_sample": 50803200,
+            "residual_hz": 37.5,
+            "residuals_hz": [
+              145.0,
+              122.0,
+              -172.0,
+              -47.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.7912918096459365,
+              0.7798222088355683,
+              0.8007686217889823,
+              0.8753899874886691
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 1.41562509962578,
+            "rms_over_carrier": 21.505834639518064,
+            "strongest_four_bins_fraction": 0.020419931813514054,
+            "eligible": false
+          },
+          {
+            "start_sample": 51949800,
+            "residual_hz": -17.5,
+            "residuals_hz": [
+              -177.0,
+              97.0,
+              -26.0,
+              -9.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.7191085349806795,
+              0.7263772781169208,
+              0.724172849114534,
+              0.9318961464813005
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 2.4355747719016922,
+            "rms_over_carrier": 21.935406101486834,
+            "strongest_four_bins_fraction": 0.024200384995302863,
+            "eligible": false
+          },
+          {
+            "start_sample": 53096400,
+            "residual_hz": 164.5,
+            "residuals_hz": [
+              -72.0,
+              177.0,
+              163.0,
+              166.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.01572196475650068,
+              -0.020821620666484277,
+              0.004172859320936211,
+              -0.0185696793576976
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 4.28835818923797,
+            "rms_over_carrier": 10.816186795704368,
+            "strongest_four_bins_fraction": 0.04624525254150651,
+            "eligible": false
+          },
+          {
+            "start_sample": 54243000,
+            "residual_hz": -28.0,
+            "residuals_hz": [
+              -35.0,
+              -53.0,
+              -16.0,
+              -21.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.5782141157171489,
+              0.5822767209177374,
+              0.43320881543672396,
+              0.8984226506866609
+            ],
+            "qualified_bands": 3,
+            "carrier_db": 7.526002019581954,
+            "rms_over_carrier": 14.601748138207478,
+            "strongest_four_bins_fraction": 0.048950549369182646,
+            "eligible": false
+          },
+          {
+            "start_sample": 55389600,
+            "residual_hz": 32.5,
+            "residuals_hz": [
+              169.0,
+              41.0,
+              24.0,
+              -7.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.5343806076663619,
+              0.4441468739591,
+              0.49212695327887845,
+              0.8199239834200898
+            ],
+            "qualified_bands": 2,
+            "carrier_db": 5.707566335872324,
+            "rms_over_carrier": 9.087537118830472,
+            "strongest_four_bins_fraction": 0.028509935537480848,
+            "eligible": false
+          },
+          {
+            "start_sample": 56536200,
+            "residual_hz": 131.0,
+            "residuals_hz": [
+              -134.0,
+              179.0,
+              111.0,
+              151.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.018378647277905797,
+              0.035971441798350844,
+              -0.011228680649509434,
+              -0.016399159440767738
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 10.802097304179952,
+            "rms_over_carrier": 8.918943994988648,
+            "strongest_four_bins_fraction": 0.05634727296959483,
+            "eligible": false
+          },
+          {
+            "start_sample": 57682800,
+            "residual_hz": -28.5,
+            "residuals_hz": [
+              -142.0,
+              -9.0,
+              -48.0,
+              41.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.03775908801885895,
+              0.017408408124894775,
+              -0.0067796872701946535,
+              -0.01171355135108748
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 5.767675902950035,
+            "rms_over_carrier": 12.562746554516911,
+            "strongest_four_bins_fraction": 0.05061557496304229,
+            "eligible": false
+          },
+          {
+            "start_sample": 58829400,
+            "residual_hz": 13.5,
+            "residuals_hz": [
+              -72.0,
+              -14.0,
+              41.0,
+              42.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.08448892802967624,
+              0.061479361672896075,
+              0.02492304219731148,
+              0.22032585316992304
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 7.744706575037036,
+            "rms_over_carrier": 13.107654341575344,
+            "strongest_four_bins_fraction": 0.05249098704109437,
+            "eligible": false
+          },
+          {
+            "start_sample": 59976000,
+            "residual_hz": 124.5,
+            "residuals_hz": [
+              130.0,
+              136.0,
+              -60.0,
+              119.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.7432625945676781,
+              0.7690968376078638,
+              0.7661264506413873,
+              0.9285158953594838
+            ],
+            "qualified_bands": 4,
+            "carrier_db": 3.9860364658308174,
+            "rms_over_carrier": 30.134551663760266,
+            "strongest_four_bins_fraction": 0.022047537816291488,
+            "eligible": false
+          }
+        ]
+      }
+    },
+    "edogawa": {
+      "sha256": "e04f6ff1cd41eb3cfe84046f04de425ee129268494667ce4e76246365445f9df",
+      "sample_rate": 48000,
+      "summary": {
+        "-20000": {
+          "center_khz": 6120.0,
+          "blocks": 7,
+          "pass_count": 0,
+          "eligible_seconds": [],
+          "median_carrier_db": 10.959925271567766,
+          "reaches_next_test": false
+        },
+        "-15000": {
+          "center_khz": 6125.0,
+          "blocks": 7,
+          "pass_count": 0,
+          "eligible_seconds": [],
+          "median_carrier_db": 0.8036881407854599,
+          "reaches_next_test": false
+        },
+        "-10000": {
+          "center_khz": 6130.0,
+          "blocks": 7,
+          "pass_count": 0,
+          "eligible_seconds": [],
+          "median_carrier_db": 4.374986171373125,
+          "reaches_next_test": false
+        },
+        "10000": {
+          "center_khz": 6150.0,
+          "blocks": 7,
+          "pass_count": 0,
+          "eligible_seconds": [],
+          "median_carrier_db": 5.67671636766126,
+          "reaches_next_test": false
+        },
+        "15000": {
+          "center_khz": 6155.0,
+          "blocks": 7,
+          "pass_count": 0,
+          "eligible_seconds": [],
+          "median_carrier_db": 1.4639982845647235,
+          "reaches_next_test": false
+        },
+        "20000": {
+          "center_khz": 6160.0,
+          "blocks": 7,
+          "pass_count": 0,
+          "eligible_seconds": [],
+          "median_carrier_db": 1.9366479362654696,
+          "reaches_next_test": false
+        }
+      },
+      "events": {
+        "-20000": [
+          {
+            "start_sample": 384000,
+            "residual_hz": 1.5,
+            "residuals_hz": [
+              1.0,
+              2.0,
+              1.0,
+              2.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.056647550128829716,
+              0.045442115598328184,
+              0.014357793182533262,
+              -0.022082840039258728
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 15.075968464107408,
+            "rms_over_carrier": 6.595843593184659,
+            "strongest_four_bins_fraction": 0.10674155431201396,
+            "eligible": false
+          },
+          {
+            "start_sample": 1632000,
+            "residual_hz": -64.5,
+            "residuals_hz": [
+              1.0,
+              1.0,
+              -139.0,
+              -130.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.002978582935897481,
+              0.0077488321597969515,
+              0.03521917067094865,
+              0.02369432068341092
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 7.378143390335287,
+            "rms_over_carrier": 55.473675678242174,
+            "strongest_four_bins_fraction": 0.06475226374964638,
+            "eligible": false
+          },
+          {
+            "start_sample": 2880000,
+            "residual_hz": 1.0,
+            "residuals_hz": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.02289911621255541,
+              0.009356056726351454,
+              0.02610896712805605,
+              -0.000673256649667117
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 10.959925271567766,
+            "rms_over_carrier": 23.82974463367714,
+            "strongest_four_bins_fraction": 0.06768700926841832,
+            "eligible": false
+          },
+          {
+            "start_sample": 4128000,
+            "residual_hz": 1.0,
+            "residuals_hz": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.07892928402677826,
+              0.0030302210239558512,
+              0.001782459316780924,
+              -0.018124229914207996
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 12.099730569684152,
+            "rms_over_carrier": 13.306897341740635,
+            "strongest_four_bins_fraction": 0.08448644117753777,
+            "eligible": false
+          },
+          {
+            "start_sample": 5376000,
+            "residual_hz": 1.0,
+            "residuals_hz": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.15464104444881846,
+              0.03284262451184516,
+              0.016379165820653643,
+              0.027414163307941934
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 10.74396688793678,
+            "rms_over_carrier": 12.716823092491605,
+            "strongest_four_bins_fraction": 0.055357535908848225,
+            "eligible": false
+          },
+          {
+            "start_sample": 6624000,
+            "residual_hz": 1.5,
+            "residuals_hz": [
+              2.0,
+              2.0,
+              1.0,
+              1.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.017409744931658627,
+              0.03340090510764948,
+              -0.0018896929514655885,
+              0.03268403819007003
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 14.781388350838455,
+            "rms_over_carrier": 3.843479382419579,
+            "strongest_four_bins_fraction": 0.054992513402862056,
+            "eligible": false
+          },
+          {
+            "start_sample": 7872000,
+            "residual_hz": 1.5,
+            "residuals_hz": [
+              1.0,
+              2.0,
+              1.0,
+              2.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.007688420172068117,
+              -0.07085173991525069,
+              -0.024044409506249913,
+              0.017886190327095985
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 6.125776288059991,
+            "rms_over_carrier": 13.658279522513837,
+            "strongest_four_bins_fraction": 0.062193239039767596,
+            "eligible": false
+          }
+        ],
+        "-15000": [
+          {
+            "start_sample": 384000,
+            "residual_hz": -86.5,
+            "residuals_hz": [
+              -111.0,
+              -166.0,
+              -62.0,
+              -18.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.006470828845267884,
+              0.01609944643187392,
+              -0.021256410255529868,
+              -0.018512132871650558
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 0.8036881407854599,
+            "rms_over_carrier": 24.1989766739599,
+            "strongest_four_bins_fraction": 0.029627455924004856,
+            "eligible": false
+          },
+          {
+            "start_sample": 1632000,
+            "residual_hz": -6.5,
+            "residuals_hz": [
+              89.0,
+              48.0,
+              -61.0,
+              -133.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.015232320120084792,
+              -0.008190372793420825,
+              -0.002306639830147867,
+              0.005393256790409804
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 1.1744046999625923,
+            "rms_over_carrier": 19.20943558347057,
+            "strongest_four_bins_fraction": 0.029822376584499977,
+            "eligible": false
+          },
+          {
+            "start_sample": 2880000,
+            "residual_hz": 110.5,
+            "residuals_hz": [
+              97.0,
+              124.0,
+              96.0,
+              141.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.04163102828266061,
+              0.012025431492408895,
+              -0.050528773040375966,
+              0.0028630672181817166
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 1.2577729733293366,
+            "rms_over_carrier": 16.36790252029801,
+            "strongest_four_bins_fraction": 0.03178890911094912,
+            "eligible": false
+          },
+          {
+            "start_sample": 4128000,
+            "residual_hz": 41.5,
+            "residuals_hz": [
+              10.0,
+              -81.0,
+              151.0,
+              73.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.02164963526485953,
+              -0.0015496318788080319,
+              0.03554201590300003,
+              0.010336557216016543
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 0.2920138105074346,
+            "rms_over_carrier": 20.139842103168014,
+            "strongest_four_bins_fraction": 0.03123220936295408,
+            "eligible": false
+          },
+          {
+            "start_sample": 5376000,
+            "residual_hz": 63.0,
+            "residuals_hz": [
+              -32.0,
+              80.0,
+              96.0,
+              46.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.03525504570779331,
+              0.01728355495251697,
+              0.03296444940318786,
+              0.0005282866665547237
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 0.25078169452014176,
+            "rms_over_carrier": 16.016836030695742,
+            "strongest_four_bins_fraction": 0.028871080437142347,
+            "eligible": false
+          },
+          {
+            "start_sample": 6624000,
+            "residual_hz": -88.5,
+            "residuals_hz": [
+              -154.0,
+              41.0,
+              -92.0,
+              -85.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.026831982967061355,
+              -0.0008461177285248585,
+              -0.0012645868393567443,
+              0.025480777321689668
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 0.6411869341204499,
+            "rms_over_carrier": 12.79087584034916,
+            "strongest_four_bins_fraction": 0.02654997421803046,
+            "eligible": false
+          },
+          {
+            "start_sample": 7872000,
+            "residual_hz": 97.5,
+            "residuals_hz": [
+              -52.0,
+              81.0,
+              123.0,
+              114.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.03733922030039474,
+              0.06410833796986207,
+              -0.02441704436310061,
+              -0.03158249512093607
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 0.8222569532789656,
+            "rms_over_carrier": 14.937707314318795,
+            "strongest_four_bins_fraction": 0.028711763819807265,
+            "eligible": false
+          }
+        ],
+        "-10000": [
+          {
+            "start_sample": 384000,
+            "residual_hz": 1.5,
+            "residuals_hz": [
+              160.0,
+              2.0,
+              1.0,
+              1.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.014587596670709675,
+              0.011563961334878161,
+              0.04528003873876836,
+              0.02377277626245596
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 3.6045206259668774,
+            "rms_over_carrier": 11.240376061278008,
+            "strongest_four_bins_fraction": 0.026368970150768424,
+            "eligible": false
+          },
+          {
+            "start_sample": 1632000,
+            "residual_hz": 1.5,
+            "residuals_hz": [
+              2.0,
+              2.0,
+              1.0,
+              -10.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.006010502451080993,
+              0.0535030935110501,
+              0.040752098366288105,
+              -0.01423060061195538
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 4.6577866271673605,
+            "rms_over_carrier": 11.259315948909304,
+            "strongest_four_bins_fraction": 0.035227315193193165,
+            "eligible": false
+          },
+          {
+            "start_sample": 2880000,
+            "residual_hz": 1.0,
+            "residuals_hz": [
+              1.0,
+              1.0,
+              1.0,
+              -56.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.02237832361366191,
+              -0.0012073373528463584,
+              -0.004272392838959247,
+              0.019160865556707672
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 4.374986171373125,
+            "rms_over_carrier": 8.01072354805378,
+            "strongest_four_bins_fraction": 0.024983341279649338,
+            "eligible": false
+          },
+          {
+            "start_sample": 4128000,
+            "residual_hz": 2.0,
+            "residuals_hz": [
+              2.0,
+              1.0,
+              35.0,
+              2.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.02614403989770404,
+              0.005304426767350055,
+              0.02136241695740404,
+              0.001459641458535032
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 3.383036182091088,
+            "rms_over_carrier": 9.999856046890837,
+            "strongest_four_bins_fraction": 0.02722710662852002,
+            "eligible": false
+          },
+          {
+            "start_sample": 5376000,
+            "residual_hz": 1.0,
+            "residuals_hz": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.01487780286620324,
+              -0.016288068197334863,
+              -0.0008189141062912284,
+              -0.004506966430085577
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 4.518841642602424,
+            "rms_over_carrier": 7.704466955644859,
+            "strongest_four_bins_fraction": 0.023106633678075972,
+            "eligible": false
+          },
+          {
+            "start_sample": 6624000,
+            "residual_hz": 1.0,
+            "residuals_hz": [
+              148.0,
+              1.0,
+              1.0,
+              -48.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.06273803542231152,
+              -0.02579865186277875,
+              0.028452667304766442,
+              0.03862567528667935
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 5.963220364969821,
+            "rms_over_carrier": 7.398505116044223,
+            "strongest_four_bins_fraction": 0.02379065236619861,
+            "eligible": false
+          },
+          {
+            "start_sample": 7872000,
+            "residual_hz": 2.0,
+            "residuals_hz": [
+              2.0,
+              17.0,
+              1.0,
+              2.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.06833241185911293,
+              -0.027431855154284267,
+              -0.026859909719069274,
+              -0.020592958775707076
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 3.815054712882207,
+            "rms_over_carrier": 8.268726902382724,
+            "strongest_four_bins_fraction": 0.025084302347796784,
+            "eligible": false
+          }
+        ],
+        "10000": [
+          {
+            "start_sample": 384000,
+            "residual_hz": 66.0,
+            "residuals_hz": [
+              66.0,
+              66.0,
+              66.0,
+              66.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.036788170399980814,
+              -0.011220501652231669,
+              0.011721927268857818,
+              -0.028072352780008632
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 5.67671636766126,
+            "rms_over_carrier": 8.671967589817974,
+            "strongest_four_bins_fraction": 0.02520892224821159,
+            "eligible": false
+          },
+          {
+            "start_sample": 1632000,
+            "residual_hz": 66.0,
+            "residuals_hz": [
+              66.0,
+              66.0,
+              66.0,
+              66.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.016624164386826217,
+              -0.03132077486639759,
+              -0.07569928433285854,
+              0.014625866054367194
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 4.46253646938305,
+            "rms_over_carrier": 12.105980846854393,
+            "strongest_four_bins_fraction": 0.030800685613349695,
+            "eligible": false
+          },
+          {
+            "start_sample": 2880000,
+            "residual_hz": 66.0,
+            "residuals_hz": [
+              66.0,
+              66.0,
+              66.0,
+              66.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.01151258842434592,
+              -0.028155972884503156,
+              0.008371317370025404,
+              0.01812576931826619
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 6.189841976776396,
+            "rms_over_carrier": 7.308853041213998,
+            "strongest_four_bins_fraction": 0.02500341844583345,
+            "eligible": false
+          },
+          {
+            "start_sample": 4128000,
+            "residual_hz": 66.0,
+            "residuals_hz": [
+              66.0,
+              66.0,
+              66.0,
+              66.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.0404144862273652,
+              -0.044006876474065856,
+              0.006620266788617062,
+              -0.019615300884948218
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 5.8688940511532515,
+            "rms_over_carrier": 7.801098012286138,
+            "strongest_four_bins_fraction": 0.02366735067677377,
+            "eligible": false
+          },
+          {
+            "start_sample": 5376000,
+            "residual_hz": 66.0,
+            "residuals_hz": [
+              66.0,
+              66.0,
+              66.0,
+              66.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.04780375830693855,
+              -0.027293952808301457,
+              0.026116225907293643,
+              -0.0033965435565498085
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 5.519514423029488,
+            "rms_over_carrier": 7.488617374910786,
+            "strongest_four_bins_fraction": 0.024743066851829847,
+            "eligible": false
+          },
+          {
+            "start_sample": 6624000,
+            "residual_hz": 66.0,
+            "residuals_hz": [
+              66.0,
+              66.0,
+              66.0,
+              66.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.07187672570877224,
+              -0.06548406592216967,
+              -0.012816034280875707,
+              0.014126573630476607
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 5.711836429351507,
+            "rms_over_carrier": 7.462556029379299,
+            "strongest_four_bins_fraction": 0.027991757761228628,
+            "eligible": false
+          },
+          {
+            "start_sample": 7872000,
+            "residual_hz": 66.0,
+            "residuals_hz": [
+              66.0,
+              66.0,
+              66.0,
+              66.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.017946556839218974,
+              -0.02448502549271961,
+              0.0022172426954850605,
+              0.012435763256536721
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 5.302935225151218,
+            "rms_over_carrier": 8.008052069899158,
+            "strongest_four_bins_fraction": 0.023919066215613096,
+            "eligible": false
+          }
+        ],
+        "15000": [
+          {
+            "start_sample": 384000,
+            "residual_hz": 5.5,
+            "residuals_hz": [
+              -67.0,
+              101.0,
+              -24.0,
+              35.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.02328698747211131,
+              0.04017323369112792,
+              0.015556448091719978,
+              0.016124246436614604
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 1.5162851082445403,
+            "rms_over_carrier": 17.050667483675635,
+            "strongest_four_bins_fraction": 0.0256741817436389,
+            "eligible": false
+          },
+          {
+            "start_sample": 1632000,
+            "residual_hz": -23.0,
+            "residuals_hz": [
+              -49.0,
+              3.0,
+              -145.0,
+              32.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.001182625814415669,
+              0.011738157824953707,
+              0.06742984785663156,
+              0.02010937951841771
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 2.5716225922818134,
+            "rms_over_carrier": 20.971294477269716,
+            "strongest_four_bins_fraction": 0.03181191061361778,
+            "eligible": false
+          },
+          {
+            "start_sample": 2880000,
+            "residual_hz": -52.5,
+            "residuals_hz": [
+              141.0,
+              -64.0,
+              -124.0,
+              -41.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.004159067652547694,
+              -0.022011797577657036,
+              -0.004554233917424816,
+              -0.012100433131966879
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 1.3706111516396415,
+            "rms_over_carrier": 17.014089588462763,
+            "strongest_four_bins_fraction": 0.024022703315364394,
+            "eligible": false
+          },
+          {
+            "start_sample": 4128000,
+            "residual_hz": -121.5,
+            "residuals_hz": [
+              -103.0,
+              -140.0,
+              -179.0,
+              -94.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.02584982249276365,
+              0.0008949342670711068,
+              -0.023194758798620808,
+              0.0007930179733625094
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 1.947475976589717,
+            "rms_over_carrier": 12.578015451771458,
+            "strongest_four_bins_fraction": 0.023339862975578708,
+            "eligible": false
+          },
+          {
+            "start_sample": 5376000,
+            "residual_hz": -8.5,
+            "residuals_hz": [
+              95.0,
+              111.0,
+              -174.0,
+              -112.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.03420529002820227,
+              0.04347669861835686,
+              -0.007105605540113017,
+              0.00037799527350398194
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 1.4639982845647235,
+            "rms_over_carrier": 15.376955680186379,
+            "strongest_four_bins_fraction": 0.022426305215909673,
+            "eligible": false
+          },
+          {
+            "start_sample": 6624000,
+            "residual_hz": -14.5,
+            "residuals_hz": [
+              -10.0,
+              -145.0,
+              -19.0,
+              167.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.02122458543230564,
+              -0.0020004582950420525,
+              -0.04171208409650372,
+              -0.017601327925241453
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 1.3145265769101915,
+            "rms_over_carrier": 13.791180990232686,
+            "strongest_four_bins_fraction": 0.024224990420515423,
+            "eligible": false
+          },
+          {
+            "start_sample": 7872000,
+            "residual_hz": -69.0,
+            "residuals_hz": [
+              -157.0,
+              161.0,
+              -66.0,
+              -72.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.034187086537989075,
+              0.026902794899940137,
+              -0.004099211587407425,
+              -0.019472883161802023
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 1.0750997777729856,
+            "rms_over_carrier": 14.398979360498803,
+            "strongest_four_bins_fraction": 0.021866643380336483,
+            "eligible": false
+          }
+        ],
+        "20000": [
+          {
+            "start_sample": 384000,
+            "residual_hz": -35.0,
+            "residuals_hz": [
+              -44.0,
+              -47.0,
+              47.0,
+              -26.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.014183160391788015,
+              0.025821805124620303,
+              0.0370678101555658,
+              -0.0118228239633911
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 2.028942968835651,
+            "rms_over_carrier": 16.25734900549504,
+            "strongest_four_bins_fraction": 0.02484462890518678,
+            "eligible": false
+          },
+          {
+            "start_sample": 1632000,
+            "residual_hz": 90.0,
+            "residuals_hz": [
+              -174.0,
+              111.0,
+              73.0,
+              107.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.05057843732591515,
+              0.01200323312868046,
+              -0.00817774641394719,
+              -0.004658491944802679
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 1.5910031863858678,
+            "rms_over_carrier": 25.199499021951787,
+            "strongest_four_bins_fraction": 0.02715692583975465,
+            "eligible": false
+          },
+          {
+            "start_sample": 2880000,
+            "residual_hz": -9.0,
+            "residuals_hz": [
+              7.0,
+              -25.0,
+              -82.0,
+              9.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.026971546645651427,
+              0.0025632745944659764,
+              0.007238999738699327,
+              -0.03806936070544092
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 1.5289854982698945,
+            "rms_over_carrier": 14.825493873714471,
+            "strongest_four_bins_fraction": 0.025318893506025918,
+            "eligible": false
+          },
+          {
+            "start_sample": 4128000,
+            "residual_hz": -10.0,
+            "residuals_hz": [
+              -14.0,
+              -6.0,
+              -126.0,
+              84.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.040733066566583535,
+              -0.0072607711359477176,
+              0.0064122159669771795,
+              -0.019164891523622142
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 2.419429815228592,
+            "rms_over_carrier": 12.651638249234587,
+            "strongest_four_bins_fraction": 0.0255674989400436,
+            "eligible": false
+          },
+          {
+            "start_sample": 5376000,
+            "residual_hz": -49.5,
+            "residuals_hz": [
+              -45.0,
+              -54.0,
+              -138.0,
+              93.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.02932007552215864,
+              0.01546762496086771,
+              0.010411674229091904,
+              0.0005092268580807126
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 1.9366479362654696,
+            "rms_over_carrier": 13.903254769242967,
+            "strongest_four_bins_fraction": 0.022706304222895286,
+            "eligible": false
+          },
+          {
+            "start_sample": 6624000,
+            "residual_hz": -7.5,
+            "residuals_hz": [
+              -1.0,
+              179.0,
+              -14.0,
+              -134.0
+            ],
+            "real_cross_sideband_correlation": [
+              -0.00042790621704552693,
+              0.024018309711601803,
+              -0.02224374441397564,
+              0.012991350417892109
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 2.1670754576277447,
+            "rms_over_carrier": 13.375503693165875,
+            "strongest_four_bins_fraction": 0.022859165816359592,
+            "eligible": false
+          },
+          {
+            "start_sample": 7872000,
+            "residual_hz": -37.0,
+            "residuals_hz": [
+              30.0,
+              -104.0,
+              -155.0,
+              150.0
+            ],
+            "real_cross_sideband_correlation": [
+              0.010482666238446067,
+              -0.029318208099568963,
+              -0.003713902887488952,
+              0.0005102395342501097
+            ],
+            "qualified_bands": 0,
+            "carrier_db": 1.6948610713223247,
+            "rms_over_carrier": 14.653281254592898,
+            "strongest_four_bins_fraction": 0.023696143894639216,
+            "eligible": false
+          }
+        ]
+      }
+    }
+  }
+}

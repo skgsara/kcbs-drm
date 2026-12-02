@@ -1,0 +1,213 @@
+{
+  "receiver_sha256": "b1b3e9ca7a1568b0f586feb142fa6f3065d60ef75c47d6cb6d2dc7d41552b908",
+  "exporter_sha256": "578791d8b811427237ecf64d6afc903dbb9660705c69d2ab66a9725117767527",
+  "test_sha256": "0721c8d3ccc76504def22faa675dc902028a970f8df7fdb38f271cceaea28a17",
+  "stock_receipt_sha256": "830335ad59b70c4392240d20eaa986624c5ff4ebd73c8e490fa3076aff14dada",
+  "independent_synthetic_tests": 4,
+  "authored_sources": {
+    "kss": {
+      "transition_words": 556,
+      "all_field_domains_checked": 5004,
+      "exact_indices": 1748,
+      "consensus_bits": 7375
+    },
+    "fleurs": {
+      "transition_words": 1083,
+      "all_field_domains_checked": 9747,
+      "exact_indices": 1725,
+      "consensus_bits": 8752
+    },
+    "s05": {
+      "transition_words": 133,
+      "all_field_domains_checked": 1197,
+      "exact_indices": 39,
+      "consensus_bits": 538
+    },
+    "s10": {
+      "transition_words": 184,
+      "all_field_domains_checked": 1656,
+      "exact_indices": 415,
+      "consensus_bits": 1917
+    },
+    "s15": {
+      "transition_words": 144,
+      "all_field_domains_checked": 1296,
+      "exact_indices": 29,
+      "consensus_bits": 554
+    },
+    "s20": {
+      "transition_words": 161,
+      "all_field_domains_checked": 1449,
+      "exact_indices": 490,
+      "consensus_bits": 2106
+    },
+    "s25": {
+      "transition_words": 195,
+      "all_field_domains_checked": 1755,
+      "exact_indices": 47,
+      "consensus_bits": 766
+    },
+    "s30": {
+      "transition_words": 212,
+      "all_field_domains_checked": 1908,
+      "exact_indices": 240,
+      "consensus_bits": 1412
+    },
+    "s35": {
+      "transition_words": 210,
+      "all_field_domains_checked": 1890,
+      "exact_indices": 122,
+      "consensus_bits": 1076
+    },
+    "s40": {
+      "transition_words": 193,
+      "all_field_domains_checked": 1737,
+      "exact_indices": 300,
+      "consensus_bits": 1577
+    }
+  },
+  "broadcasts": {
+    "3205": {
+      "source_format": "WAV",
+      "iq_sha256": "39d8c862b82af3797531f4df53c374c220f89e6d95e8c1746000c445633959f0",
+      "consumed_sample_pairs": 2398720,
+      "crc_valid_packets": 1760,
+      "archive_sha256": "643aa9e8b2e2f91d866a9d0ac80f98a5db77a8a636fd7bd7500108e2cac6e0e4",
+      "earlier_output_bytes_unchanged": {
+        "packets.npz": "f75c96db92174e70a0ce0c6d9af8bab65725db56f4b5fdd9250e8d1a98ed3e73",
+        "direct-slots.npz": "6d52203d3606a48e80ca2fc2bd61bcd2efaa8aafb6cf7b3ee26e7d9b1c81d9d7",
+        "direct-transition-glottal.npz": "488b5400fe4f414776ec5e265248504b5003b948dfb98f7951f4e3b7c7844b04"
+      },
+      "modes": {
+        "0x60": 114,
+        "0x61": 136,
+        "0x62": 38,
+        "0x63": 48
+      },
+      "stock_layout_independent_exact_indices": 527,
+      "format": "kcbs-direct-transition-tbe-v1",
+      "observed_transition_words": 336,
+      "words_with_constrained_indices": 335,
+      "words_with_mode_only": 1,
+      "words_with_exact_indices": 97,
+      "exact_indices_by_field": {
+        "shape": 86,
+        "frame": 86,
+        "q0": 87,
+        "q1": 0,
+        "q2": 0,
+        "q3": 0,
+        "q4": 86,
+        "mirror": 86,
+        "grid": 96
+      },
+      "constrained_indices_by_field": {
+        "shape": 86,
+        "frame": 335,
+        "q0": 335,
+        "q1": 335,
+        "q2": 0,
+        "q3": 86,
+        "q4": 86,
+        "mirror": 86,
+        "grid": 335
+      },
+      "certified_index_bits": 2724
+    },
+    "6140": {
+      "source_format": "WAV",
+      "iq_sha256": "b89fe1a2e518064c59fbd8fa4c97a8f297337ab8ac49044879d7d6d3c7c6718b",
+      "consumed_sample_pairs": 6979584,
+      "crc_valid_packets": 1969,
+      "archive_sha256": "a1d3a194c0e561ea9a8c94d73baeb17a1b2b63b3e10446003eea754509aa3e46",
+      "earlier_output_bytes_unchanged": {
+        "packets.npz": "158fd5a8a0aa152fad83de184ef1c394279dd3254d222b848314bfc458efe3c4",
+        "direct-slots.npz": "9eb543f204207dbf7886d07f34c32558a0f4448ccdb7d0fe721e6fa63e4bb33b",
+        "direct-transition-glottal.npz": "b08cd2fe1e4e654ad36b4f1aaca10e9785fcea6199dcb7c6a17367f4eb77765d"
+      },
+      "modes": {
+        "0x60": 85,
+        "0x61": 73,
+        "0x62": 135,
+        "0x63": 209
+      },
+      "stock_layout_independent_exact_indices": 2054,
+      "format": "kcbs-direct-transition-tbe-v1",
+      "observed_transition_words": 502,
+      "words_with_constrained_indices": 497,
+      "words_with_mode_only": 5,
+      "words_with_exact_indices": 349,
+      "exact_indices_by_field": {
+        "shape": 341,
+        "frame": 341,
+        "q0": 341,
+        "q1": 0,
+        "q2": 0,
+        "q3": 0,
+        "q4": 341,
+        "mirror": 341,
+        "grid": 349
+      },
+      "constrained_indices_by_field": {
+        "shape": 341,
+        "frame": 497,
+        "q0": 497,
+        "q1": 497,
+        "q2": 0,
+        "q3": 341,
+        "q4": 341,
+        "mirror": 341,
+        "grid": 497
+      },
+      "certified_index_bits": 8268
+    },
+    "nov28-cf32": {
+      "source_format": "CF32",
+      "iq_sha256": "0972ce82793b2559d6c21299f555b4db0776f7b8e349da3e6dabf1426537a7a0",
+      "consumed_sample_pairs": 3600000,
+      "crc_valid_packets": 2976,
+      "archive_sha256": "7451d3e0a4bed363108d0aa11688f5ad11a49440ea1998c8431a2365fbcf7827",
+      "earlier_output_bytes_unchanged": {
+        "packets.npz": "47f2ac51621cc748c937b872732273ae832606e1e524057fd0a9de5572d3c28b",
+        "direct-slots.npz": "a137bf937225c6ccb82d09fa8f7afd2426a6f0cb779ac54a14726b861e30e22e",
+        "direct-transition-glottal.npz": "3353cc0a76f6879771036e57bb1918f8360568f12f0393069de483eccec260a6",
+        "direct-transition-innovation.npz": "56455d87c36f92b21496563b7999e8b39e423d213b4ebd98d417257b22ee245f"
+      },
+      "modes": {
+        "0x60": 410,
+        "0x61": 353,
+        "0x62": 167,
+        "0x63": 107
+      },
+      "stock_layout_independent_exact_indices": 1658,
+      "format": "kcbs-direct-transition-tbe-v1",
+      "observed_transition_words": 1037,
+      "words_with_constrained_indices": 1037,
+      "words_with_mode_only": 0,
+      "words_with_exact_indices": 288,
+      "exact_indices_by_field": {
+        "shape": 274,
+        "frame": 274,
+        "q0": 274,
+        "q1": 0,
+        "q2": 0,
+        "q3": 0,
+        "q4": 274,
+        "mirror": 274,
+        "grid": 288
+      },
+      "constrained_indices_by_field": {
+        "shape": 274,
+        "frame": 1037,
+        "q0": 1037,
+        "q1": 1037,
+        "q2": 0,
+        "q3": 274,
+        "q4": 274,
+        "mirror": 274,
+        "grid": 1037
+      },
+      "certified_index_bits": 8657
+    }
+  }
+}
