@@ -100,13 +100,12 @@ def read_member(name, entry):
     return data
 
 
-def select(output):
+def eligible_tracks(cache):
     csv.field_size_limit(8*1024*1024)
     with ZipFile(RangeReader('fma_metadata.zip')) as z:
         entries = [i for i in z.infolist() if i.filename.endswith('/tracks.csv')]
         if len(entries) != 1:
             raise ValueError('ambiguous metadata member')
-    cache = output.parent/'tracks.csv'
     if cache.exists():
         data = cache.read_bytes()
         if zlib.crc32(data) != entries[0].CRC or len(data) != entries[0].file_size:
@@ -134,6 +133,11 @@ def select(output):
         eligible.append(dict(track_id=tid,artist_id=int(rec['artist','id']),artist=rec['artist','name'],
                              title=rec['track','title'],album=rec['album','title'],genre=rec['track','genre_top'],
                              split=rec['set','split'],license=lic,zip=files[tid]))
+    return sha256(data).hexdigest(), eligible
+
+
+def select(output):
+    metadata_sha, eligible = eligible_tracks(output.parent/'tracks.csv')
     roster = []
     used = set()
     genres = sorted({r['genre'] for r in eligible})
@@ -154,7 +158,7 @@ def select(output):
                     break
             if take == 0 or split == 'test' and take != number:
                 raise ValueError(f'insufficient {split} artists for {genre}: {take}')
-    result=dict(metadata_tracks_sha256=sha256(data).hexdigest(), eligible=len(eligible), registry=roster)
+    result=dict(metadata_tracks_sha256=metadata_sha, eligible=len(eligible), registry=roster)
     output.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
 
 

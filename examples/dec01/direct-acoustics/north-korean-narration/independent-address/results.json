@@ -1,0 +1,290 @@
+{
+  "forecast_sha256": "8203b73b4e071ca8e496a21d3bb25adf82434efe72b9c1d972aed8035239aa57",
+  "gates": {
+    "beats_shuffled": true,
+    "beats_static": true,
+    "four_voice_qualified_blocks": true,
+    "gain_above_baseline_point01": false
+  },
+  "passed": false,
+  "result": {
+    "admitted_blocks": [
+      0,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9
+    ],
+    "original": {
+      "baseline": {
+        "block_estoi": [
+          0.21698193621689188,
+          0.18899581025428205,
+          0.22480234498566876,
+          0.18553757021867306,
+          0.20705326013673814,
+          0.14959546645627353,
+          0.23418922509944604
+        ],
+        "rms_dbfs": -18.83824621888765,
+        "whole_estoi": 0.20490243657521137
+      },
+      "candidate": {
+        "block_estoi": [
+          0.21523005946279647,
+          0.19586805963130674,
+          0.2286913049931246,
+          0.19086182456005168,
+          0.20309225995686483,
+          0.15226584867733983,
+          0.2376008722329465
+        ],
+        "rms_dbfs": -20.102431225066397,
+        "whole_estoi": 0.20713466254148752
+      },
+      "candidate_minus": {
+        "baseline": {
+          "interval_95": [
+            -0.0008012941884274086,
+            0.005335326595485436
+          ],
+          "paired_mean": 0.0023506594494938837
+        },
+        "shuffled": {
+          "interval_95": [
+            -0.002197817326953471,
+            0.00317361089827586
+          ],
+          "paired_mean": 0.0002882506337809105
+        },
+        "static": {
+          "interval_95": [
+            -0.0024836332828841773,
+            0.005358472720851932
+          ],
+          "paired_mean": 0.0015203884797282843
+        }
+      },
+      "shuffled": {
+        "block_estoi": [
+          0.21766582386026734,
+          0.19004833577246982,
+          0.22490708754324584,
+          0.19122960389998767,
+          0.2070980793123282,
+          0.15220882119578363,
+          0.23843472349388176
+        ],
+        "rms_dbfs": -19.368358666481885,
+        "whole_estoi": 0.20690807161683852
+      },
+      "static": {
+        "block_estoi": [
+          0.21917497195602545,
+          0.188149497932129,
+          0.22471266006802557,
+          0.18615261851402173,
+          0.20836537722363993,
+          0.15130928174606842,
+          0.23510310271642254
+        ],
+        "rms_dbfs": -18.48082407130175,
+        "whole_estoi": 0.2057036961626186
+      }
+    },
+    "seconds": 56,
+    "stock": {
+      "baseline": {
+        "block_estoi": [
+          0.26828583247592186,
+          0.1998202659212635,
+          0.2806832143114155,
+          0.23028831589186433,
+          0.21323388423586434,
+          0.1590086083159764,
+          0.24977399908224385
+        ],
+        "rms_dbfs": -18.83824621888765,
+        "whole_estoi": 0.24243157027023968
+      },
+      "candidate": {
+        "block_estoi": [
+          0.26727161559594675,
+          0.20713924925587685,
+          0.28948029918318674,
+          0.23575129026156977,
+          0.2109591477110746,
+          0.16365845566546292,
+          0.25503484527794507
+        ],
+        "rms_dbfs": -20.102431225066397,
+        "whole_estoi": 0.24617630873281082
+      },
+      "candidate_minus": {
+        "baseline": {
+          "interval_95": [
+            0.0005112985000710811,
+            0.007157023008434761
+          ],
+          "paired_mean": 0.004028683245216126
+        },
+        "shuffled": {
+          "interval_95": [
+            -0.0014558331743687672,
+            0.005009500556269975
+          ],
+          "paired_mean": 0.0012531118570225336
+        },
+        "static": {
+          "interval_95": [
+            -0.0012995200922155234,
+            0.006986328639533087
+          ],
+          "paired_mean": 0.0031194588885347057
+        }
+      },
+      "shuffled": {
+        "block_estoi": [
+          0.2689582714626192,
+          0.20193086148534062,
+          0.2798444631145752,
+          0.23788018018807836,
+          0.21383311728482968,
+          0.1635232321881788,
+          0.2545529942282831
+        ],
+        "rms_dbfs": -19.368358666481885,
+        "whole_estoi": 0.24549271893469302
+      },
+      "static": {
+        "block_estoi": [
+          0.27093016696200545,
+          0.1992039620060964,
+          0.2808278189175553,
+          0.2312795418353853,
+          0.2142696767812761,
+          0.16033672589551992,
+          0.25061079833348127
+        ],
+        "rms_dbfs": -18.48082407130175,
+        "whole_estoi": 0.24344870994821366
+      }
+    },
+    "stock_sha256": "a9ac984da68a02a405d02a7c05c9082193c131b8c6d855adbee5584de867d9bd"
+  },
+  "source": {
+    "input_pcm_sha256": "d35a8137df39f96ba4c16feee3024d7d0edffa12f35f51989382c4e3aa5267f0",
+    "iq_sha256": "d9e6fd43d34ddc2422b667bd8431e06b0156e0a89eeed91beeb86344000904e6",
+    "native_projection_sha256": "3e7ace3a42dd07a07e2f1d0dfc85798901fd991e4e655f52c8a36c0feec11627",
+    "native_ticks": 240,
+    "source_sha256": "7d03763b460114b7dbc030ffb0a77aa99e4e6e1a576de58aef570a1ab8cd423a",
+    "stock_stream_sha256": "dd2b21080c9bb4e020d8cc6950b6b1e506fe140210c3b2e19ec3a8a8466d1288",
+    "trimmed_sha256": "b1116f00a4676bf5d4b1b3b9835261680ac7379bda42306eac1e378652a4b304"
+  },
+  "voice_blocks": [
+    {
+      "admitted": true,
+      "block": 0,
+      "korean_tokens": 16,
+      "maximum_previous_address_cosine": 0.27676590559226416,
+      "maximum_training_cosine": 0.37269508804437657,
+      "speech_eligible": true,
+      "speech_fraction": 0.664
+    },
+    {
+      "admitted": false,
+      "block": 1,
+      "korean_tokens": 6,
+      "speech_eligible": false,
+      "speech_fraction": 0.364
+    },
+    {
+      "admitted": false,
+      "block": 2,
+      "korean_tokens": 16,
+      "maximum_previous_address_cosine": 0.23657829191511187,
+      "maximum_training_cosine": 0.4320616946991056,
+      "speech_eligible": true,
+      "speech_fraction": 0.776
+    },
+    {
+      "admitted": true,
+      "block": 3,
+      "korean_tokens": 12,
+      "maximum_previous_address_cosine": 0.23159606643812736,
+      "maximum_training_cosine": 0.3620919893203801,
+      "speech_eligible": true,
+      "speech_fraction": 0.652
+    },
+    {
+      "admitted": true,
+      "block": 4,
+      "korean_tokens": 13,
+      "maximum_previous_address_cosine": 0.29811013996147234,
+      "maximum_training_cosine": 0.3979409220195975,
+      "speech_eligible": true,
+      "speech_fraction": 0.644
+    },
+    {
+      "admitted": true,
+      "block": 5,
+      "korean_tokens": 14,
+      "maximum_previous_address_cosine": 0.20032477357649442,
+      "maximum_training_cosine": 0.3538779443707405,
+      "speech_eligible": true,
+      "speech_fraction": 0.608
+    },
+    {
+      "admitted": false,
+      "block": 6,
+      "korean_tokens": 8,
+      "speech_eligible": false,
+      "speech_fraction": 0.512
+    },
+    {
+      "admitted": true,
+      "block": 7,
+      "korean_tokens": 11,
+      "maximum_previous_address_cosine": 0.25579182705894943,
+      "maximum_training_cosine": 0.3274538979447291,
+      "speech_eligible": true,
+      "speech_fraction": 0.736
+    },
+    {
+      "admitted": true,
+      "block": 8,
+      "korean_tokens": 14,
+      "maximum_previous_address_cosine": 0.25986729154349225,
+      "maximum_training_cosine": 0.3438453063662593,
+      "speech_eligible": true,
+      "speech_fraction": 0.668
+    },
+    {
+      "admitted": true,
+      "block": 9,
+      "korean_tokens": 13,
+      "maximum_previous_address_cosine": 0.2997036535029627,
+      "maximum_training_cosine": 0.37302207221172456,
+      "speech_eligible": true,
+      "speech_fraction": 0.792
+    },
+    {
+      "admitted": false,
+      "block": 10,
+      "korean_tokens": 7,
+      "maximum_previous_address_cosine": 0.22760110085690066,
+      "maximum_training_cosine": 0.42534554473183694,
+      "speech_eligible": true,
+      "speech_fraction": 0.624
+    },
+    {
+      "admitted": false,
+      "block": 11,
+      "korean_tokens": 11,
+      "speech_eligible": false,
+      "speech_fraction": 0.592
+    }
+  ]
+}

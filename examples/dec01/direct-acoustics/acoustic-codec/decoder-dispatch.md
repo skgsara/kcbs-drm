@@ -1,0 +1,3 @@
+# CPU decoder dispatch
+
+Before donor calibration and external forecasts, use PyTorch's native CPU implementation of the four transposed convolutions in the same frozen decoder. The encoder and its saved latent features keep the original implementation. Weights, clock, floating precision, windows and signed conversion stay fixed. Run both dispatches on known donor input to quantify float differences. Record the supplemental code hash in training and prediction receipts. The first default decoder pass over 30 seconds needed 121 wall seconds with competing CPU load. Native dispatch needed 9.34 seconds on the same recording length and avoids a shape-specific first-call delay for each new recording duration.

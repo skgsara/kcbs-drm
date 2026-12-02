@@ -1,0 +1,467 @@
+{
+  "description": "Offline authored-reference codec ceiling. Both EnCodec input and scoring reference contain stock information unavailable from IQ.",
+  "protocol_sha256": "b5abe6c34e0726aa0386c7d5137542b677d3e82063a27b413319ea283aff7ffc",
+  "forecast_sha256": "9d7853f03a0373f567f5bb7f97b6530b21549e07e3248c39afa4c72d8a24d25a",
+  "verified_source_count": 11,
+  "verified_arms_per_source": 6,
+  "fit_sha256": "6953fcfe785b667a41e61d98ca400498dc16bcd0ee9cd8cb8a549e1c2bb63432",
+  "donor_stock_copy_median": 0.9269998235290559,
+  "model_weights": {
+    "direct": "717ca89b263a0bb600694c683a9d88afd04a6f142ea2440f60f718e415e4545d",
+    "spectral": "c3cca8f2f88699e9b9a5dd2ec5e16ac5fb25ab78f217593726a24547203e455d"
+  },
+  "codec_checkpoint_sha256": "37a7cb100f71a29e6c1d815aca8666a1d7ea8885ebe44c306c751a5103559d57",
+  "runtime_sha256": "77372b61d52e59be6a451682be63f90e14cbc784292909385722bf7241d9e366",
+  "decoder_dispatch_sha256": "ad1f243011028a1a4a8686371db1d76c4631ecd3fe7530ca47284e32baa602dc",
+  "scorer_sha256": "b0e37ffa40c91429b57fb4e208bdcc3b72af9b4701660740a1667e86b77bd4b5",
+  "sources": {
+    "kss": {
+      "offline": true,
+      "source_type": "authored stock EVS-decoder waveform used as both codec input and evaluation reference",
+      "input_registry": "work/dec02-spectrum/kss-readback-labelled/frozen.json",
+      "input_registry_sha256": "288547af2ec4ce8b2689a83cca59fd742bd9a76676802c831bf95d9db313527d",
+      "input_path": "work/dec02-spectrum/kss-readback-labelled/stock.wav",
+      "input_stock_wav_sha256": "88e3411e999d637b6c50ab47eb5d38b03a22b38a4c11fe7ec4a96751d5deb2ec",
+      "released_iq_wav_sha256": "0ee45031b49e04d4a88f6a9c8e0bd1e0797aaa4f5bb9acca31ddc01634ef2e38",
+      "offline_copy_path": "work/dec02-spectrum/acoustic-codec/offline-stock-ceiling/kss-offline-stock-copy.wav",
+      "offline_copy_sha256": "2565e14427e8752ec9d82fdc031d1654cd81eef63e85aa31b82e4fc822b14c2f",
+      "rate": 32000,
+      "samples": 4838400,
+      "codec_hops": 11340,
+      "quantizers": 0,
+      "alignment_samples": 0,
+      "clipped_samples": 0,
+      "readings": 32,
+      "stock_copy": {
+        "median": 0.9602359779517153,
+        "count_at_or_above_060": 32
+      },
+      "released": {
+        "median": 0.3972274871302594,
+        "count_at_or_above_060": 0
+      },
+      "per_reading": [
+        {
+          "filename": "kss-shard0-row-0000.wav",
+          "start_sample": 0,
+          "end_sample": 112849,
+          "stock_codec_copy_estoi": 0.9602647387535935,
+          "released_iq_estimate_estoi": 0.4184907689490069
+        },
+        {
+          "filename": "kss-shard0-row-0048.wav",
+          "start_sample": 138880,
+          "end_sample": 287746,
+          "stock_codec_copy_estoi": 0.9727908061961446,
+          "released_iq_estimate_estoi": 0.4176429484468937
+        },
+        {
+          "filename": "kss-shard0-row-0096.wav",
+          "start_sample": 313600,
+          "end_sample": 415575,
+          "stock_codec_copy_estoi": 0.9442046671827576,
+          "released_iq_estimate_estoi": 0.3582106860579795
+        },
+        {
+          "filename": "kss-shard0-row-0144.wav",
+          "start_sample": 441600,
+          "end_sample": 543720,
+          "stock_codec_copy_estoi": 0.9769160093142643,
+          "released_iq_estimate_estoi": 0.42478839460455675
+        },
+        {
+          "filename": "kss-shard0-row-0192.wav",
+          "start_sample": 569600,
+          "end_sample": 671678,
+          "stock_codec_copy_estoi": 0.9514350688475801,
+          "released_iq_estimate_estoi": 0.41022060827122364
+        },
+        {
+          "filename": "kss-shard0-row-0240.wav",
+          "start_sample": 697600,
+          "end_sample": 815188,
+          "stock_codec_copy_estoi": 0.9761033573299221,
+          "released_iq_estimate_estoi": 0.3846056460542931
+        },
+        {
+          "filename": "kss-shard0-row-0288.wav",
+          "start_sample": 840960,
+          "end_sample": 908886,
+          "stock_codec_copy_estoi": 0.9728657731355829,
+          "released_iq_estimate_estoi": 0.47860790104444995
+        },
+        {
+          "filename": "kss-shard0-row-0336.wav",
+          "start_sample": 935040,
+          "end_sample": 1023168,
+          "stock_codec_copy_estoi": 0.9754732390000411,
+          "released_iq_estimate_estoi": 0.40711701209186696
+        },
+        {
+          "filename": "kss-shard0-row-0384.wav",
+          "start_sample": 1048960,
+          "end_sample": 1230199,
+          "stock_codec_copy_estoi": 0.9692295957791766,
+          "released_iq_estimate_estoi": 0.3929964520082507
+        },
+        {
+          "filename": "kss-shard0-row-0432.wav",
+          "start_sample": 1256320,
+          "end_sample": 1389907,
+          "stock_codec_copy_estoi": 0.9604898817539338,
+          "released_iq_estimate_estoi": 0.38571529984970704
+        },
+        {
+          "filename": "kss-shard0-row-0480.wav",
+          "start_sample": 1415680,
+          "end_sample": 1498667,
+          "stock_codec_copy_estoi": 0.967437836739991,
+          "released_iq_estimate_estoi": 0.4069767629773249
+        },
+        {
+          "filename": "kss-shard0-row-0528.wav",
+          "start_sample": 1524480,
+          "end_sample": 1651188,
+          "stock_codec_copy_estoi": 0.9629468589410753,
+          "released_iq_estimate_estoi": 0.4413416364143847
+        },
+        {
+          "filename": "kss-shard0-row-0576.wav",
+          "start_sample": 1676800,
+          "end_sample": 1774875,
+          "stock_codec_copy_estoi": 0.9542398066496316,
+          "released_iq_estimate_estoi": 0.37719350026394954
+        },
+        {
+          "filename": "kss-shard0-row-0624.wav",
+          "start_sample": 1800960,
+          "end_sample": 1947381,
+          "stock_codec_copy_estoi": 0.9642122380600778,
+          "released_iq_estimate_estoi": 0.43945357351381237
+        },
+        {
+          "filename": "kss-shard0-row-0672.wav",
+          "start_sample": 1973120,
+          "end_sample": 2053094,
+          "stock_codec_copy_estoi": 0.9733912462399102,
+          "released_iq_estimate_estoi": 0.4587465406846434
+        },
+        {
+          "filename": "kss-shard0-row-0720.wav",
+          "start_sample": 2078720,
+          "end_sample": 2169915,
+          "stock_codec_copy_estoi": 0.9469203977462934,
+          "released_iq_estimate_estoi": 0.4083953439908126
+        },
+        {
+          "filename": "kss-shard0-row-0768.wav",
+          "start_sample": 2195840,
+          "end_sample": 2290323,
+          "stock_codec_copy_estoi": 0.9563265126174921,
+          "released_iq_estimate_estoi": 0.46007166418268286
+        },
+        {
+          "filename": "kss-shard0-row-0816.wav",
+          "start_sample": 2316160,
+          "end_sample": 2401996,
+          "stock_codec_copy_estoi": 0.9540183022452149,
+          "released_iq_estimate_estoi": 0.40478710490485365
+        },
+        {
+          "filename": "kss-shard0-row-0864.wav",
+          "start_sample": 2428160,
+          "end_sample": 2547546,
+          "stock_codec_copy_estoi": 0.9416653955584975,
+          "released_iq_estimate_estoi": 0.3523192815951364
+        },
+        {
+          "filename": "kss-shard0-row-0912.wav",
+          "start_sample": 2573440,
+          "end_sample": 2706149,
+          "stock_codec_copy_estoi": 0.9366542727091532,
+          "released_iq_estimate_estoi": 0.4255013507495701
+        },
+        {
+          "filename": "kss-shard0-row-0960.wav",
+          "start_sample": 2732160,
+          "end_sample": 2884356,
+          "stock_codec_copy_estoi": 0.9625981001255857,
+          "released_iq_estimate_estoi": 0.37964035046950717
+        },
+        {
+          "filename": "kss-shard0-row-1008.wav",
+          "start_sample": 2910080,
+          "end_sample": 3045026,
+          "stock_codec_copy_estoi": 0.9731645425016262,
+          "released_iq_estimate_estoi": 0.3888696425555791
+        },
+        {
+          "filename": "kss-shard0-row-1056.wav",
+          "start_sample": 3070720,
+          "end_sample": 3189607,
+          "stock_codec_copy_estoi": 0.9582347755064722,
+          "released_iq_estimate_estoi": 0.3693734289038376
+        },
+        {
+          "filename": "kss-shard0-row-1104.wav",
+          "start_sample": 3215360,
+          "end_sample": 3381268,
+          "stock_codec_copy_estoi": 0.9327203923380427,
+          "released_iq_estimate_estoi": 0.3916951507485223
+        },
+        {
+          "filename": "kss-shard0-row-1152.wav",
+          "start_sample": 3407360,
+          "end_sample": 3553158,
+          "stock_codec_copy_estoi": 0.9544232231933285,
+          "released_iq_estimate_estoi": 0.3719107268495371
+        },
+        {
+          "filename": "kss-shard0-row-1200.wav",
+          "start_sample": 3578880,
+          "end_sample": 3737247,
+          "stock_codec_copy_estoi": 0.9656357484971081,
+          "released_iq_estimate_estoi": 0.3789773401665058
+        },
+        {
+          "filename": "kss-shard0-row-1248.wav",
+          "start_sample": 3763200,
+          "end_sample": 3871920,
+          "stock_codec_copy_estoi": 0.9404013159959155,
+          "released_iq_estimate_estoi": 0.3903202583284095
+        },
+        {
+          "filename": "kss-shard0-row-1296.wav",
+          "start_sample": 3897600,
+          "end_sample": 4057224,
+          "stock_codec_copy_estoi": 0.9610932294408271,
+          "released_iq_estimate_estoi": 0.3495758593329492
+        },
+        {
+          "filename": "kss-shard0-row-1344.wav",
+          "start_sample": 4083200,
+          "end_sample": 4218943,
+          "stock_codec_copy_estoi": 0.9449879836963472,
+          "released_iq_estimate_estoi": 0.40145852225226814
+        },
+        {
+          "filename": "kss-shard0-row-1392.wav",
+          "start_sample": 4245120,
+          "end_sample": 4446229,
+          "stock_codec_copy_estoi": 0.9584421705139098,
+          "released_iq_estimate_estoi": 0.38860390149867274
+        },
+        {
+          "filename": "kss-shard0-row-1440.wav",
+          "start_sample": 4472320,
+          "end_sample": 4625300,
+          "stock_codec_copy_estoi": 0.9602072171498371,
+          "released_iq_estimate_estoi": 0.43345396929183366
+        },
+        {
+          "filename": "kss-shard0-row-1488.wav",
+          "start_sample": 4651520,
+          "end_sample": 4813094,
+          "stock_codec_copy_estoi": 0.9561593559968384,
+          "released_iq_estimate_estoi": 0.35286376808480435
+        }
+      ]
+    },
+    "fleurs": {
+      "offline": true,
+      "source_type": "authored stock EVS-decoder waveform used as both codec input and evaluation reference",
+      "input_registry": "work/dec02-spectrum/korean-readback/bandwidth-control/frozen.json",
+      "input_registry_sha256": "4f22ca97c7f4c2ab8d85587b61bffd30acfe362aa8632feccdfe24b72afc3e59",
+      "input_path": "work/dec02-spectrum/korean-readback/bandwidth-control/stock.wav",
+      "input_stock_wav_sha256": "b8b2eb0f972f876286432b673a5f215403b41ed33912d225671f0b155e732a19",
+      "released_iq_wav_sha256": "48214707ce0e89f39aebe414249150b8e4dc3435875f55b0079498293b2e16dd",
+      "offline_copy_path": "work/dec02-spectrum/acoustic-codec/offline-stock-ceiling/fleurs-offline-stock-copy.wav",
+      "offline_copy_sha256": "333df5f6f4ca6f55f8978b315de235eefbb67328523498a8874ecfbcc9ae455f",
+      "rate": 32000,
+      "samples": 10022400,
+      "codec_hops": 23490,
+      "quantizers": 0,
+      "alignment_samples": 0,
+      "clipped_samples": 0,
+      "readings": 24,
+      "stock_copy": {
+        "median": 0.9567321902738561,
+        "count_at_or_above_060": 24
+      },
+      "released": {
+        "median": 0.3217459956996171,
+        "count_at_or_above_060": 0
+      },
+      "per_reading": [
+        {
+          "filename": "5267577748770289706.wav",
+          "start_sample": 0,
+          "end_sample": 222720,
+          "stock_codec_copy_estoi": 0.9557956132824498,
+          "released_iq_estimate_estoi": 0.3220467849271514
+        },
+        {
+          "filename": "6040172277837596291.wav",
+          "start_sample": 248320,
+          "end_sample": 1160320,
+          "stock_codec_copy_estoi": 0.9380525414935275,
+          "released_iq_estimate_estoi": 0.267980461992987
+        },
+        {
+          "filename": "4480529528064083231.wav",
+          "start_sample": 1185920,
+          "end_sample": 1439360,
+          "stock_codec_copy_estoi": 0.971142246364851,
+          "released_iq_estimate_estoi": 0.3618234403947727
+        },
+        {
+          "filename": "2996178746841152568.wav",
+          "start_sample": 1464960,
+          "end_sample": 1774080,
+          "stock_codec_copy_estoi": 0.9321715117155472,
+          "released_iq_estimate_estoi": 0.20717739208499275
+        },
+        {
+          "filename": "3090147054428629100.wav",
+          "start_sample": 1799680,
+          "end_sample": 2051200,
+          "stock_codec_copy_estoi": 0.9019141794119276,
+          "released_iq_estimate_estoi": 0.18253676628867374
+        },
+        {
+          "filename": "6804957008394895378.wav",
+          "start_sample": 2076800,
+          "end_sample": 2257280,
+          "stock_codec_copy_estoi": 0.9576687672652624,
+          "released_iq_estimate_estoi": 0.3175890705560485
+        },
+        {
+          "filename": "7301951290742131524.wav",
+          "start_sample": 2282880,
+          "end_sample": 2720640,
+          "stock_codec_copy_estoi": 0.9495421879148503,
+          "released_iq_estimate_estoi": 0.2869165008707157
+        },
+        {
+          "filename": "9650450932720713991.wav",
+          "start_sample": 2746240,
+          "end_sample": 3203200,
+          "stock_codec_copy_estoi": 0.9622454161679289,
+          "released_iq_estimate_estoi": 0.3119866503090868
+        },
+        {
+          "filename": "8005392133705957475.wav",
+          "start_sample": 3228800,
+          "end_sample": 3628160,
+          "stock_codec_copy_estoi": 0.9402181035297986,
+          "released_iq_estimate_estoi": 0.2494098470808803
+        },
+        {
+          "filename": "5923454823854736429.wav",
+          "start_sample": 3653760,
+          "end_sample": 4279680,
+          "stock_codec_copy_estoi": 0.9524330954313647,
+          "released_iq_estimate_estoi": 0.2980703212611765
+        },
+        {
+          "filename": "369328234568048938.wav",
+          "start_sample": 4305280,
+          "end_sample": 4716160,
+          "stock_codec_copy_estoi": 0.9610037764152204,
+          "released_iq_estimate_estoi": 0.40547836328199777
+        },
+        {
+          "filename": "9124817495941093102.wav",
+          "start_sample": 4741760,
+          "end_sample": 5125760,
+          "stock_codec_copy_estoi": 0.9615316429810276,
+          "released_iq_estimate_estoi": 0.352649570484701
+        },
+        {
+          "filename": "6536817760890062099.wav",
+          "start_sample": 5151360,
+          "end_sample": 5577600,
+          "stock_codec_copy_estoi": 0.9636766465512075,
+          "released_iq_estimate_estoi": 0.3776237576726945
+        },
+        {
+          "filename": "3988998781452247698.wav",
+          "start_sample": 5603200,
+          "end_sample": 5985280,
+          "stock_codec_copy_estoi": 0.9477804445313514,
+          "released_iq_estimate_estoi": 0.2632330803755589
+        },
+        {
+          "filename": "6183335598898873452.wav",
+          "start_sample": 6010880,
+          "end_sample": 6406400,
+          "stock_codec_copy_estoi": 0.9644536067226348,
+          "released_iq_estimate_estoi": 0.3730553113286144
+        },
+        {
+          "filename": "7730684013632204177.wav",
+          "start_sample": 6432000,
+          "end_sample": 6900480,
+          "stock_codec_copy_estoi": 0.954554238270037,
+          "released_iq_estimate_estoi": 0.301493019562187
+        },
+        {
+          "filename": "3430862517673547101.wav",
+          "start_sample": 6926080,
+          "end_sample": 7350400,
+          "stock_codec_copy_estoi": 0.9581761971209188,
+          "released_iq_estimate_estoi": 0.4187642528967533
+        },
+        {
+          "filename": "7931296107475066465.wav",
+          "start_sample": 7376000,
+          "end_sample": 7754240,
+          "stock_codec_copy_estoi": 0.9318332238241561,
+          "released_iq_estimate_estoi": 0.1985573552895885
+        },
+        {
+          "filename": "4125151192085206272.wav",
+          "start_sample": 7779840,
+          "end_sample": 8040960,
+          "stock_codec_copy_estoi": 0.952178437874221,
+          "released_iq_estimate_estoi": 0.39936697908001884
+        },
+        {
+          "filename": "3761094796356958398.wav",
+          "start_sample": 8066560,
+          "end_sample": 8262400,
+          "stock_codec_copy_estoi": 0.9680393475118254,
+          "released_iq_estimate_estoi": 0.3494220121261559
+        },
+        {
+          "filename": "9016764989689517950.wav",
+          "start_sample": 8288000,
+          "end_sample": 8581760,
+          "stock_codec_copy_estoi": 0.9602244394328048,
+          "released_iq_estimate_estoi": 0.3214452064720828
+        },
+        {
+          "filename": "7368932782625977247.wav",
+          "start_sample": 8607360,
+          "end_sample": 9033600,
+          "stock_codec_copy_estoi": 0.9634407122885463,
+          "released_iq_estimate_estoi": 0.38864584849524
+        },
+        {
+          "filename": "8263960249908188145.wav",
+          "start_sample": 9059200,
+          "end_sample": 9602560,
+          "stock_codec_copy_estoi": 0.9671729622612215,
+          "released_iq_estimate_estoi": 0.36964834367050264
+        },
+        {
+          "filename": "7084944797691584975.wav",
+          "start_sample": 9628160,
+          "end_sample": 9996800,
+          "stock_codec_copy_estoi": 0.9522824221341951,
+          "released_iq_estimate_estoi": 0.3893526540732468
+        }
+      ]
+    }
+  }
+}
