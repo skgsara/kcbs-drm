@@ -1,0 +1,43 @@
+--- a/src/chanest/ChannelEstimation.cpp
++++ b/src/chanest/ChannelEstimation.cpp
+@@ -27,6 +27,7 @@
+ \******************************************************************************/
+ 
+ #include "ChannelEstimation.h"
++#include "KcbsSymbolAnchor.h"
+ #include <limits>
+ #include "../matlib/MatlibSigProToolbox.h"
+ 
+@@ -103,6 +104,11 @@
+                            /* The channel estimation is based on the pilots so
+                               it needs the SNR on the pilots. Do a correction */
+                            rSNREstimate * rSNRTotToPilCorrFact);
++
++    kcbsSymbolAnchor(this).step(pvecInputData,
++                Parameters.CellMappingTable.matiMapTab[iCurSymbIDTiInt],
++                Parameters.CellMappingTable.matcPilotCells[iCurSymbIDTiInt],
++                rSNREstimate * rSNRTotToPilCorrFact, iDCPos);
+ 
+     /* Debar initialization of channel estimation in time direction */
+     if (iInitCnt > 0)
+@@ -243,6 +249,12 @@
+     }
+ 
+ 
++    CComplexVector veccAnchoredLinear;
++    kcbsSymbolAnchor(this).take(matcHistory[0], veccChanEst,
++              TypeIntFreq == FWIENER, TypeIntTime == TLINEAR,
++              matcFiltFreq, veciPilOffTab, iLengthWiener, veccAnchoredLinear);
++    // KCBS_ANCHORED_LINEAR_READY
++
+     /* Equalize the output vector ------------------------------------------- */
+     /* Calculate squared magnitude of channel estimation */
+     vecrSqMagChanEst = SqMag(veccChanEst);
+@@ -668,6 +680,7 @@
+ 
+     /* Init time interpolation interface and set delay for interpolation */
+     iLenHistBuff = pTimeInt->Init(Parameters);
++    kcbsSymbolAnchor(this).reset(Parameters, iLenHistBuff);
+ 
+     /* Init time synchronization tracking unit */
+     TimeSyncTrack.Init(Parameters, iLenHistBuff);

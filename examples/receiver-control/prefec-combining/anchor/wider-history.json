@@ -1,0 +1,426 @@
+{
+  "selection": "Additional byte-distinct, same-IQ native MSC dumps in the earlier direct reception directory and the first/repeat/confirmation pilot-correction trials, excluding byte-identical members of wide-replay and current-radio archives. A completed historical dump identical to a modern control remains evidence of prior reception.",
+  "sources": {
+    "6140": [
+      {
+        "path": "work/dec01-iq/6140/pass-linear-time-0/msc.bin",
+        "sha256": "b38b3d4bcf512f4ab7297bcc6a7bb313deb1c81b669803ae94a79c8c8bfed932",
+        "rows": 761,
+        "wire_observations": 2118,
+        "distinct_wires": 2118,
+        "complete_du_observations": 495,
+        "distinct_complete_du": 495,
+        "original_iq_sha256": "b89fe1a2e518064c59fbd8fa4c97a8f297337ab8ac49044879d7d6d3c7c6718b",
+        "source_provenance": {
+          "kind": "full original or its checked zero-offset center channel",
+          "manifest": "work/dec01-iq/6140/pass-linear-time-0/manifest.json",
+          "manifest_sha256": "06e75545c35bf2e7c67dfcb931ef3f5a9b7d3560a3abf379dc606fba61d1d878",
+          "input_wav_sha256": "fdf2111b5d77045cbb6c30664a61ea9d204d3377152ee7d87793902d9f1cbd3e",
+          "source_start": 0,
+          "source_samples": 3798414,
+          "source_rate": 12000,
+          "profile": "linear-time",
+          "receiver_settings": {
+            "freqint": 2,
+            "timeint": 0,
+            "modmetric": 0,
+            "mlciter": 0
+          },
+          "exit_status": 0,
+          "channel_map": "work/dec01-iq/6140/channel.json",
+          "channel_map_sha256": "51f1829f8d7c04411baecf701f822338adfd02486171846433bb238f14695ceb",
+          "identical_regenerated_stereo_f32le_pcm_sha256": "d457fb0fc665c6021d85ad7c47652883bf087bc611e50a5b8e89150ef725fac1",
+          "regeneration": "scripts/extract_iq_channel.py; 0 Hz, complete original file, floating stereo IQ at 12000 Hz, SHA over interleaved little-endian float32 samples"
+        }
+      },
+      {
+        "path": "work/dec01-iq/6140/pass-linear-time-1/msc.bin",
+        "sha256": "16f34ed1ec423831009195a08cd5ea00dc8e1592dcd73b6806c8b9ac1375b229",
+        "rows": 761,
+        "wire_observations": 2169,
+        "distinct_wires": 2169,
+        "complete_du_observations": 510,
+        "distinct_complete_du": 510,
+        "original_iq_sha256": "b89fe1a2e518064c59fbd8fa4c97a8f297337ab8ac49044879d7d6d3c7c6718b",
+        "source_provenance": {
+          "kind": "full original or its checked zero-offset center channel",
+          "manifest": "work/dec01-iq/6140/pass-linear-time-1/manifest.json",
+          "manifest_sha256": "89f33f8e6e5b0c0842e33a874fd677f7844d2721bcb106c44563571ea4343ad2",
+          "input_wav_sha256": "fdf2111b5d77045cbb6c30664a61ea9d204d3377152ee7d87793902d9f1cbd3e",
+          "source_start": 0,
+          "source_samples": 3798414,
+          "source_rate": 12000,
+          "profile": "linear-time",
+          "receiver_settings": {
+            "freqint": 2,
+            "timeint": 0,
+            "modmetric": 0,
+            "mlciter": 1
+          },
+          "exit_status": 0,
+          "channel_map": "work/dec01-iq/6140/channel.json",
+          "channel_map_sha256": "51f1829f8d7c04411baecf701f822338adfd02486171846433bb238f14695ceb",
+          "identical_regenerated_stereo_f32le_pcm_sha256": "d457fb0fc665c6021d85ad7c47652883bf087bc611e50a5b8e89150ef725fac1",
+          "regeneration": "scripts/extract_iq_channel.py; 0 Hz, complete original file, floating stereo IQ at 12000 Hz, SHA over interleaved little-endian float32 samples"
+        }
+      },
+      {
+        "path": "work/dec01-iq/6140/pass-linear-time-4/msc.bin",
+        "sha256": "871f849168d99db31007e60b303343aa199df3d7def3800b24258590ab0b5fba",
+        "rows": 761,
+        "wire_observations": 2172,
+        "distinct_wires": 2172,
+        "complete_du_observations": 511,
+        "distinct_complete_du": 511,
+        "original_iq_sha256": "b89fe1a2e518064c59fbd8fa4c97a8f297337ab8ac49044879d7d6d3c7c6718b",
+        "source_provenance": {
+          "kind": "full original or its checked zero-offset center channel",
+          "manifest": "work/dec01-iq/6140/pass-linear-time-4/manifest.json",
+          "manifest_sha256": "55a33bd4ea3782d80068b1c5fcbcabc58a561ab517b88464209fd4fcbab944f0",
+          "input_wav_sha256": "fdf2111b5d77045cbb6c30664a61ea9d204d3377152ee7d87793902d9f1cbd3e",
+          "source_start": 0,
+          "source_samples": 3798414,
+          "source_rate": 12000,
+          "profile": "linear-time",
+          "receiver_settings": {
+            "freqint": 2,
+            "timeint": 0,
+            "modmetric": 0,
+            "mlciter": 4
+          },
+          "exit_status": 0,
+          "channel_map": "work/dec01-iq/6140/channel.json",
+          "channel_map_sha256": "51f1829f8d7c04411baecf701f822338adfd02486171846433bb238f14695ceb",
+          "identical_regenerated_stereo_f32le_pcm_sha256": "d457fb0fc665c6021d85ad7c47652883bf087bc611e50a5b8e89150ef725fac1",
+          "regeneration": "scripts/extract_iq_channel.py; 0 Hz, complete original file, floating stereo IQ at 12000 Hz, SHA over interleaved little-endian float32 samples"
+        }
+      },
+      {
+        "path": "work/dec01-iq/6140/pass-linear-time-modmetric-0/msc.bin",
+        "sha256": "434c482c6ee1903cc475988a7e34d4a109fd15a88d5ca26589e69026d515e533",
+        "rows": 761,
+        "wire_observations": 2051,
+        "distinct_wires": 2051,
+        "complete_du_observations": 490,
+        "distinct_complete_du": 490,
+        "original_iq_sha256": "b89fe1a2e518064c59fbd8fa4c97a8f297337ab8ac49044879d7d6d3c7c6718b",
+        "source_provenance": {
+          "kind": "full original or its checked zero-offset center channel",
+          "manifest": "work/dec01-iq/6140/pass-linear-time-modmetric-0/manifest.json",
+          "manifest_sha256": "b4d3bc07b843083a1cac0e783fd912f1b623f4bdefb6194790b0199d56fb2cbf",
+          "input_wav_sha256": "fdf2111b5d77045cbb6c30664a61ea9d204d3377152ee7d87793902d9f1cbd3e",
+          "source_start": 0,
+          "source_samples": 3798414,
+          "source_rate": 12000,
+          "profile": "linear-time-modmetric",
+          "receiver_settings": {
+            "freqint": 2,
+            "timeint": 0,
+            "modmetric": 1,
+            "mlciter": 0
+          },
+          "exit_status": 0,
+          "channel_map": "work/dec01-iq/6140/channel.json",
+          "channel_map_sha256": "51f1829f8d7c04411baecf701f822338adfd02486171846433bb238f14695ceb",
+          "identical_regenerated_stereo_f32le_pcm_sha256": "d457fb0fc665c6021d85ad7c47652883bf087bc611e50a5b8e89150ef725fac1",
+          "regeneration": "scripts/extract_iq_channel.py; 0 Hz, complete original file, floating stereo IQ at 12000 Hz, SHA over interleaved little-endian float32 samples"
+        }
+      },
+      {
+        "path": "work/dec01-iq/6140/pass-linear-time-modmetric-1/msc.bin",
+        "sha256": "a82aa1d1e257e20aaa98d74258e8821a42a210d00194e48bcac6f569a2ef69bc",
+        "rows": 761,
+        "wire_observations": 2083,
+        "distinct_wires": 2083,
+        "complete_du_observations": 497,
+        "distinct_complete_du": 497,
+        "original_iq_sha256": "b89fe1a2e518064c59fbd8fa4c97a8f297337ab8ac49044879d7d6d3c7c6718b",
+        "source_provenance": {
+          "kind": "full original or its checked zero-offset center channel",
+          "manifest": "work/dec01-iq/6140/pass-linear-time-modmetric-1/manifest.json",
+          "manifest_sha256": "d487a785c73e4e1f579aa4a463615d71720ff8bbbaa37609f3c8d72bb3da67b1",
+          "input_wav_sha256": "fdf2111b5d77045cbb6c30664a61ea9d204d3377152ee7d87793902d9f1cbd3e",
+          "source_start": 0,
+          "source_samples": 3798414,
+          "source_rate": 12000,
+          "profile": "linear-time-modmetric",
+          "receiver_settings": {
+            "freqint": 2,
+            "timeint": 0,
+            "modmetric": 1,
+            "mlciter": 1
+          },
+          "exit_status": 0,
+          "channel_map": "work/dec01-iq/6140/channel.json",
+          "channel_map_sha256": "51f1829f8d7c04411baecf701f822338adfd02486171846433bb238f14695ceb",
+          "identical_regenerated_stereo_f32le_pcm_sha256": "d457fb0fc665c6021d85ad7c47652883bf087bc611e50a5b8e89150ef725fac1",
+          "regeneration": "scripts/extract_iq_channel.py; 0 Hz, complete original file, floating stereo IQ at 12000 Hz, SHA over interleaved little-endian float32 samples"
+        }
+      },
+      {
+        "path": "work/dec01-iq/6140/pass-linear-time-modmetric-4/msc.bin",
+        "sha256": "81fa795cd54a83c9d3811acd059ca093ae09bd7b19c84f39fd7174c744f1903a",
+        "rows": 761,
+        "wire_observations": 2083,
+        "distinct_wires": 2083,
+        "complete_du_observations": 497,
+        "distinct_complete_du": 497,
+        "original_iq_sha256": "b89fe1a2e518064c59fbd8fa4c97a8f297337ab8ac49044879d7d6d3c7c6718b",
+        "source_provenance": {
+          "kind": "full original or its checked zero-offset center channel",
+          "manifest": "work/dec01-iq/6140/pass-linear-time-modmetric-4/manifest.json",
+          "manifest_sha256": "61e05f1b1ffc59c2cb8a12777773cd59b05622bf59bcef00819dba47293cee94",
+          "input_wav_sha256": "fdf2111b5d77045cbb6c30664a61ea9d204d3377152ee7d87793902d9f1cbd3e",
+          "source_start": 0,
+          "source_samples": 3798414,
+          "source_rate": 12000,
+          "profile": "linear-time-modmetric",
+          "receiver_settings": {
+            "freqint": 2,
+            "timeint": 0,
+            "modmetric": 1,
+            "mlciter": 4
+          },
+          "exit_status": 0,
+          "channel_map": "work/dec01-iq/6140/channel.json",
+          "channel_map_sha256": "51f1829f8d7c04411baecf701f822338adfd02486171846433bb238f14695ceb",
+          "identical_regenerated_stereo_f32le_pcm_sha256": "d457fb0fc665c6021d85ad7c47652883bf087bc611e50a5b8e89150ef725fac1",
+          "regeneration": "scripts/extract_iq_channel.py; 0 Hz, complete original file, floating stereo IQ at 12000 Hz, SHA over interleaved little-endian float32 samples"
+        }
+      },
+      {
+        "path": "work/dec01-iq/6140/pass-wiener-0/msc.bin",
+        "sha256": "66823438effed3023652a62e37a72958a40ba67c199576711153dc343cbb84c2",
+        "rows": 754,
+        "wire_observations": 1908,
+        "distinct_wires": 1908,
+        "complete_du_observations": 446,
+        "distinct_complete_du": 446,
+        "original_iq_sha256": "b89fe1a2e518064c59fbd8fa4c97a8f297337ab8ac49044879d7d6d3c7c6718b",
+        "source_provenance": {
+          "kind": "full original or its checked zero-offset center channel",
+          "manifest": "work/dec01-iq/6140/pass-wiener-0/manifest.json",
+          "manifest_sha256": "45ec2eb7417b8c38832a7b5404c220814bd7e339e8dfdfddf9c025144d6b3cea",
+          "input_wav_sha256": "fdf2111b5d77045cbb6c30664a61ea9d204d3377152ee7d87793902d9f1cbd3e",
+          "source_start": 0,
+          "source_samples": 3798414,
+          "source_rate": 12000,
+          "profile": "wiener",
+          "receiver_settings": {
+            "freqint": 2,
+            "timeint": 1,
+            "modmetric": 0,
+            "mlciter": 0
+          },
+          "exit_status": 0,
+          "channel_map": "work/dec01-iq/6140/channel.json",
+          "channel_map_sha256": "51f1829f8d7c04411baecf701f822338adfd02486171846433bb238f14695ceb",
+          "identical_regenerated_stereo_f32le_pcm_sha256": "d457fb0fc665c6021d85ad7c47652883bf087bc611e50a5b8e89150ef725fac1",
+          "regeneration": "scripts/extract_iq_channel.py; 0 Hz, complete original file, floating stereo IQ at 12000 Hz, SHA over interleaved little-endian float32 samples"
+        }
+      },
+      {
+        "path": "work/dec01-iq/6140/pass-wiener-2/msc.bin",
+        "sha256": "e6b46b198573c943c24dc0ee3b43bdc9b0b5cc0fba5dd5f86c024641b4a947d1",
+        "rows": 754,
+        "wire_observations": 1976,
+        "distinct_wires": 1976,
+        "complete_du_observations": 461,
+        "distinct_complete_du": 461,
+        "original_iq_sha256": "b89fe1a2e518064c59fbd8fa4c97a8f297337ab8ac49044879d7d6d3c7c6718b",
+        "source_provenance": {
+          "kind": "full original or its checked zero-offset center channel",
+          "manifest": "work/dec01-iq/6140/pass-wiener-2/manifest.json",
+          "manifest_sha256": "ad5072cdc08bcdf83236e5a5458c1e24626a9e0583c7da73b8ed07c6d984ad7f",
+          "input_wav_sha256": "fdf2111b5d77045cbb6c30664a61ea9d204d3377152ee7d87793902d9f1cbd3e",
+          "source_start": 0,
+          "source_samples": 3798414,
+          "source_rate": 12000,
+          "profile": "wiener",
+          "receiver_settings": {
+            "freqint": 2,
+            "timeint": 1,
+            "modmetric": 0,
+            "mlciter": 2
+          },
+          "exit_status": 0,
+          "channel_map": "work/dec01-iq/6140/channel.json",
+          "channel_map_sha256": "51f1829f8d7c04411baecf701f822338adfd02486171846433bb238f14695ceb",
+          "identical_regenerated_stereo_f32le_pcm_sha256": "d457fb0fc665c6021d85ad7c47652883bf087bc611e50a5b8e89150ef725fac1",
+          "regeneration": "scripts/extract_iq_channel.py; 0 Hz, complete original file, floating stereo IQ at 12000 Hz, SHA over interleaved little-endian float32 samples"
+        }
+      },
+      {
+        "path": "work/dec01-iq/6140/pass-wiener-4/msc.bin",
+        "sha256": "ab7947caaef96007c744f9e54ffeba6df36391671190de1502ebb727513d56a9",
+        "rows": 754,
+        "wire_observations": 1976,
+        "distinct_wires": 1976,
+        "complete_du_observations": 461,
+        "distinct_complete_du": 461,
+        "original_iq_sha256": "b89fe1a2e518064c59fbd8fa4c97a8f297337ab8ac49044879d7d6d3c7c6718b",
+        "source_provenance": {
+          "kind": "full original or its checked zero-offset center channel",
+          "manifest": "work/dec01-iq/6140/pass-wiener-4/manifest.json",
+          "manifest_sha256": "55914eb364d3ec51e8f032e6cdbe3e728f84d3f37a65ceeb39e89947f59d1bf0",
+          "input_wav_sha256": "fdf2111b5d77045cbb6c30664a61ea9d204d3377152ee7d87793902d9f1cbd3e",
+          "source_start": 0,
+          "source_samples": 3798414,
+          "source_rate": 12000,
+          "profile": "wiener",
+          "receiver_settings": {
+            "freqint": 2,
+            "timeint": 1,
+            "modmetric": 0,
+            "mlciter": 4
+          },
+          "exit_status": 0,
+          "channel_map": "work/dec01-iq/6140/channel.json",
+          "channel_map_sha256": "51f1829f8d7c04411baecf701f822338adfd02486171846433bb238f14695ceb",
+          "identical_regenerated_stereo_f32le_pcm_sha256": "d457fb0fc665c6021d85ad7c47652883bf087bc611e50a5b8e89150ef725fac1",
+          "regeneration": "scripts/extract_iq_channel.py; 0 Hz, complete original file, floating stereo IQ at 12000 Hz, SHA over interleaved little-endian float32 samples"
+        }
+      },
+      {
+        "path": "work/dec02-spectrum/fade-recovery/first/6140/tracked/wiener/rf/msc.bin",
+        "sha256": "eb362fae71ba7feaf175598145d5872245cb5e22a7ae45070367b6268a76e0e6",
+        "rows": 746,
+        "wire_observations": 1920,
+        "distinct_wires": 1920,
+        "complete_du_observations": 450,
+        "distinct_complete_du": 450,
+        "original_iq_sha256": "b89fe1a2e518064c59fbd8fa4c97a8f297337ab8ac49044879d7d6d3c7c6718b",
+        "source_provenance": {
+          "kind": "full original with same-IQ pilot-derived front end",
+          "direct_source_receipt": "work/dec02-spectrum/fade-recovery/first/6140/result.json",
+          "direct_source_receipt_sha256": "9427ead7439d76e5de92c6532ef9e8271651862b20fc38cd4c3228b4d31b2c0a",
+          "arm": "tracked",
+          "treated_iq_sha256": "d6a327f6319296d02734d95acc0039ea81260754a4b359a20647416cc6b58030",
+          "profile": "wiener",
+          "signalling_sha256": "875aac491319e30fc398e3445fbc084f0f4394cc65c6959f96daec300f0bcd1f",
+          "manifest": "work/dec02-spectrum/fade-recovery/first/6140/tracked/wiener/rf/manifest.json",
+          "manifest_sha256": "fcdc64b582caf69c326dc79e672c79010c2e107dd30c1db97ab1d8ea5dddf170",
+          "source_start": 0,
+          "source_samples": 3798414,
+          "source_rate": 12000,
+          "exit_status": 0
+        }
+      },
+      {
+        "path": "work/dec02-spectrum/fade-recovery/first/6140/tracked/linear-time/rf/msc.bin",
+        "sha256": "25f96176ab4eb035e0fc379b241b5216b7c6d0eb5b031009f4308706d451043d",
+        "rows": 760,
+        "wire_observations": 2145,
+        "distinct_wires": 2145,
+        "complete_du_observations": 503,
+        "distinct_complete_du": 503,
+        "original_iq_sha256": "b89fe1a2e518064c59fbd8fa4c97a8f297337ab8ac49044879d7d6d3c7c6718b",
+        "source_provenance": {
+          "kind": "full original with same-IQ pilot-derived front end",
+          "direct_source_receipt": "work/dec02-spectrum/fade-recovery/first/6140/result.json",
+          "direct_source_receipt_sha256": "9427ead7439d76e5de92c6532ef9e8271651862b20fc38cd4c3228b4d31b2c0a",
+          "arm": "tracked",
+          "treated_iq_sha256": "d6a327f6319296d02734d95acc0039ea81260754a4b359a20647416cc6b58030",
+          "profile": "linear-time",
+          "signalling_sha256": "b88f76ae390117f8350f0638db7345b7be2f340ce70c24f15c3ae7fc7d7f0306",
+          "manifest": "work/dec02-spectrum/fade-recovery/first/6140/tracked/linear-time/rf/manifest.json",
+          "manifest_sha256": "4203bd4339c3e15218c7b454579a8f027b9002295723940c5c46e4054625a802",
+          "source_start": 0,
+          "source_samples": 3798414,
+          "source_rate": 12000,
+          "exit_status": 0
+        }
+      }
+    ],
+    "3205": [
+      {
+        "path": "work/dec02-spectrum/fade-recovery/first/3205/tracked/wiener/rf/msc.bin",
+        "sha256": "a4158e02f51ef8fc30d5f3951d372f130e760c47947856ee2cffc2e1acd6fa5a",
+        "rows": 494,
+        "wire_observations": 1765,
+        "distinct_wires": 1765,
+        "complete_du_observations": 396,
+        "distinct_complete_du": 396,
+        "original_iq_sha256": "39d8c862b82af3797531f4df53c374c220f89e6d95e8c1746000c445633959f0",
+        "source_provenance": {
+          "kind": "full original with same-IQ pilot-derived front end",
+          "direct_source_receipt": "work/dec02-spectrum/fade-recovery/first/3205/result.json",
+          "direct_source_receipt_sha256": "ad3bb9f9c34b25fb4dbeaa1c68d5aa2b5655fe5ef87f1ca4bd5d0c5b1985f64f",
+          "arm": "tracked",
+          "treated_iq_sha256": "59dd326d245ffb123bcf3229e3d1ae5584a84903cb7d0b30695cb5f25e95934b",
+          "profile": "wiener",
+          "signalling_sha256": "31d66c148ef4d85aa9f77a04aef0c7fb16a1a6ea5ac95597129a14e9066ebf47",
+          "manifest": "work/dec02-spectrum/fade-recovery/first/3205/tracked/wiener/rf/manifest.json",
+          "manifest_sha256": "1b00055f231f4f84c658b9480ca5215c9dff3f12b6274bfc4d07f6a5dc7cd788",
+          "source_start": 0,
+          "source_samples": 2398720,
+          "source_rate": 12000,
+          "exit_status": 0
+        }
+      },
+      {
+        "path": "work/dec02-spectrum/fade-recovery/first/3205/tracked/linear-time/rf/msc.bin",
+        "sha256": "7b5c062f7d11c0e1ce389ddf0717d3615fce9149db222aa6363d6b2985805b76",
+        "rows": 494,
+        "wire_observations": 1798,
+        "distinct_wires": 1798,
+        "complete_du_observations": 411,
+        "distinct_complete_du": 411,
+        "original_iq_sha256": "39d8c862b82af3797531f4df53c374c220f89e6d95e8c1746000c445633959f0",
+        "source_provenance": {
+          "kind": "full original with same-IQ pilot-derived front end",
+          "direct_source_receipt": "work/dec02-spectrum/fade-recovery/first/3205/result.json",
+          "direct_source_receipt_sha256": "ad3bb9f9c34b25fb4dbeaa1c68d5aa2b5655fe5ef87f1ca4bd5d0c5b1985f64f",
+          "arm": "tracked",
+          "treated_iq_sha256": "59dd326d245ffb123bcf3229e3d1ae5584a84903cb7d0b30695cb5f25e95934b",
+          "profile": "linear-time",
+          "signalling_sha256": "56765483d112a1eab3fb07c6c05b4b8ddbfcaa3333f51c20c5ea10d849ccfd80",
+          "manifest": "work/dec02-spectrum/fade-recovery/first/3205/tracked/linear-time/rf/manifest.json",
+          "manifest_sha256": "3f9d463d92bff8a1012a21674cecf3aff079260f18bbed30859b347b5280cae1",
+          "source_start": 0,
+          "source_samples": 2398720,
+          "source_rate": 12000,
+          "exit_status": 0
+        }
+      }
+    ]
+  },
+  "summary": {
+    "6140": {
+      "prior_distinct_wires": 2242,
+      "prior_native_du": 525,
+      "additional_unique_dumps": 11,
+      "all_distinct_wires": 2249,
+      "all_native_du": 527
+    },
+    "3205": {
+      "prior_distinct_wires": 1882,
+      "prior_native_du": 442,
+      "additional_unique_dumps": 2,
+      "all_distinct_wires": 1887,
+      "all_native_du": 442
+    }
+  },
+  "historical_incomplete_runs": "Earlier runs with failed or interrupted receiver completion are excluded from manifest membership.",
+  "crc": "CRC-16/CCITT-FALSE with final xor 0xffff over each 180-byte header-plus-data block and separately over the first 714 assembled data-unit bytes. Expected packet headers 80,01,02,43 (hex).",
+  "originals": {
+    "6140": {
+      "input": "work/captures/6140you.wav",
+      "source": "b89fe1a2e518064c59fbd8fa4c97a8f297337ab8ac49044879d7d6d3c7c6718b",
+      "source_frames": 6979584,
+      "source_rate": 22050,
+      "input48": "76ff7562da9f7e23b3d1b8c876cdb5c64b56abaf1b8e3c7036243361cb1143b4",
+      "frames48": 15193656,
+      "source_binary": "3f24768b2a3075ad8cd4be6ada18dadaf695f69ffbb90b6fd38a175459471a82"
+    },
+    "3205": {
+      "input": "work/captures/web888.web-sdr.net_2026-11-15T10_58_00Z_3205.00_iq.wav",
+      "source": "39d8c862b82af3797531f4df53c374c220f89e6d95e8c1746000c445633959f0",
+      "source_frames": 2398720,
+      "source_rate": 12000,
+      "input48": "df3a8d686bb875ef37e00900c5d79883c0bd1e302727a6d906d0a8a89ee00c60",
+      "frames48": 9594880,
+      "source_binary": "3f24768b2a3075ad8cd4be6ada18dadaf695f69ffbb90b6fd38a175459471a82"
+    }
+  }
+}
