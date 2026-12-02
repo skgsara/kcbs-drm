@@ -65,7 +65,7 @@ def native_pass(iq, out, dream, profile, iterations, *, window_start=None):
     trace = rf / "signalling.bits"
     env = dict(os.environ, KCBS_DREAM=str(dream), KCBS_SIGNALLING_BITS=linux(trace))
     info = sf.info(iq)
-    start = 0 if window_start is None else window_start * info.samplerate
+    start = 0 if window_start is None else round(window_start * info.samplerate)
     count = info.frames if window_start is None else min(64 * info.samplerate, info.frames - start)
     extent = ["--whole-file"] if window_start is None else ["--start", str(window_start), "--seconds", "64"]
     with (out / "demod.log").open("wb") as log:
@@ -180,26 +180,31 @@ def add_broadcast_outputs(report, out, transport_dir, services_by_dump):
 
 
 def acquisition_windows(frames, rate):
-    """Starts in whole seconds with 8 s overlap, ending when the first 64 s window reaches EOF."""
-    if frames <= 64 * rate:
-        return
-    start = 0
-    while True:
-        yield start
-        if (start + 64) * rate >= frames:
-            return
-        start += 56
+    """Start 64 s windows with 8 s overlap, plus verified short-recording offsets."""
+    if frames > 64 * rate:
+        start = 0
+        while True:
+            yield start
+            if (start + 64) * rate >= frames:
+                break
+            start += 56
+    if 20 * rate <= frames <= 72 * rate:
+        for start in (1.25, 3.5, 6, 18, 30, 42, 54):
+            if round(start * rate) + 12 * rate <= frames:
+                yield start
 
 
 def reacquire_windows(iq, out, dream, frames, rate):
     windows = []
     for profile, iterations in (("wiener", 1), ("linear-time", 2)):
         for start in acquisition_windows(frames, rate):
-            dest = out / "diversity" / f"window-{profile}-{start:06d}"
+            seconds, point, fraction = str(start).partition(".")
+            dest = out / "diversity" / f"window-{profile}-{seconds.zfill(6)}{point}{fraction}"
             dest.mkdir()
             _, counts = native_pass(iq, dest, dream, profile, iterations, window_start=start)
+            first_sample = round(start * rate)
             windows.append(dict(profile=profile, mlc_iterations=iterations, directory=str(dest.relative_to(out)),
-                                source_sample_range=[start * rate, min((start + 64) * rate, frames)],
+                                source_sample_range=[first_sample, min(first_sample + 64 * rate, frames)],
                                 identity_accepted=kcbs_identity(counts["services"]), **counts))
     return windows
 
@@ -241,7 +246,7 @@ def combine_profiles(iq, out, dream, primary, initial_stat, additional_profiles=
 
 def receive(source, out, dream, decoder, *, diversity=False, sample_rate=None, offset_hz=0.0,
             additional_profiles=(), reacquire=False, estimate_speech=False, glottal_onsets=False, waveform_speech=False,
-            estimate_music=False):
+            estimate_music=False, refine_music=False):
     source = source.resolve(strict=True)
     out = out.resolve()
     dream = offline_dream(dream)
@@ -340,8 +345,8 @@ def receive(source, out, dream, decoder, *, diversity=False, sample_rate=None, o
             if waveform_speech:
                 options.append("--waveform-speech")
             estimators.append(("speech", options))
-        if estimate_music:
-            estimators.append(("music", []))
+        if estimate_music or refine_music:
+            estimators.append(("music", ["--refine-music"] if refine_music else []))
         for kind, options in estimators:
             key = "estimated_" + kind
             folder = out / ("estimated-" + kind)
@@ -363,6 +368,8 @@ def receive(source, out, dream, decoder, *, diversity=False, sample_rate=None, o
                 report[key]["waveform_profile_sha256"] = estimates["waveform_profile_sha256"]
             if kind == "music":
                 report[key]["model_sha256"] = estimates["model_sha256"]
+                if refine_music:
+                    report[key]["refinement_sha256"] = estimates["refinement_sha256"]
         report["status"] = status
     except Exception as error:
         report.update(status="failed", error=str(error))
@@ -385,7 +392,8 @@ def main():
     parser.add_argument("--diversity", action="store_true",
                         help="combine CRC-checked A00002 transport from three native estimators of the same IQ")
     parser.add_argument("--reacquire", action="store_true",
-                        help="add overlapping 64 s acquisition windows to the three whole-file diversity passes")
+                        help="add overlapping 64 s windows and extra acquisition starts for 20–72 s recordings "
+                             "to the three whole-file diversity passes")
     parser.add_argument("--estimate-speech", action="store_true",
                         help="also render a speech-trained waveform estimate from received KCBS fields")
     parser.add_argument("--glottal-onsets", action="store_true",
@@ -394,12 +402,15 @@ def main():
                         help="render speech using the low-frequency estimator trained on the reconstructed waveform")
     parser.add_argument("--estimate-music", action="store_true",
                         help="render a music-trained spectral estimate from directly received A00002 fields")
+    parser.add_argument("--refine-music", action="store_true",
+                        help="render the experimental seven-donor coarse-spectrum music estimate")
     args = parser.parse_args()
     try:
         report = receive(args.iq, args.out, args.dream, args.decoder, diversity=args.diversity,
                          sample_rate=args.sample_rate, offset_hz=args.offset_hz, reacquire=args.reacquire,
                          estimate_speech=args.estimate_speech, glottal_onsets=args.glottal_onsets,
-                         waveform_speech=args.waveform_speech, estimate_music=args.estimate_music)
+                         waveform_speech=args.waveform_speech, estimate_music=args.estimate_music,
+                         refine_music=args.refine_music)
     except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
         parser.exit(1, f"{parser.prog}: {error}\n")
     print(json.dumps(report, ensure_ascii=False, indent=2))

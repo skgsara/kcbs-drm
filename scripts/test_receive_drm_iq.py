@@ -15,11 +15,31 @@ CLEAR = dict(KCBS, service_id="EF0201")
 
 
 class DiversityTests(unittest.TestCase):
-    def test_acquisition_windows_cover_eof_without_redundant_last_window(self):
+    def test_acquisition_windows_cover_eof_and_short_offsets_on_sample_boundaries(self):
         rate = 12_001
-        for samples, expected in ((64 * rate, []), (64 * rate + 1, [0, 56]),
+        offsets = [1.25, 3.5, 6, 18, 30, 42, 54]
+        for samples, expected in ((20 * rate - 1, []), (20 * rate, offsets[:3]),
+                                  (30 * rate - 1, offsets[:3]), (30 * rate, offsets[:4]),
+                                  (64 * rate, offsets[:6]), (64 * rate + 1, [0, 56] + offsets[:6]),
+                                  (72 * rate, [0, 56] + offsets), (72 * rate + 1, [0, 56]),
                                   (120 * rate, [0, 56]), (120 * rate + 1, [0, 56, 112])):
-            self.assertEqual(list(receiver.acquisition_windows(samples, rate)), expected)
+            with self.subTest(samples=samples):
+                self.assertEqual(list(receiver.acquisition_windows(samples, rate)), expected)
+
+    def test_short_reacquisition_ranges_stay_on_original_sample_clock(self):
+        with TemporaryDirectory() as temp:
+            out = Path(temp)
+            (out / 'diversity').mkdir()
+            rate = 22_050
+            frames = 20 * rate + 1
+            with patch.object(receiver, 'native_pass', return_value=(None, dict(services=[KCBS]))) as native:
+                windows = receiver.reacquire_windows(None, out, None, frames, rate)
+            expected = [1.25, 3.5, 6] * 2
+            self.assertEqual([c.kwargs['window_start'] for c in native.call_args_list], expected)
+            self.assertEqual([w['source_sample_range'] for w in windows],
+                             [[round(start * rate), frames] for start in expected])
+            self.assertEqual(len({w['directory'] for w in windows}), len(windows))
+            self.assertTrue(all(w['identity_accepted'] for w in windows))
 
     def test_reacquisition_only_uses_windows_with_matching_fac_identity(self):
         with TemporaryDirectory() as temp:

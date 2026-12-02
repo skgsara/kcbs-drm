@@ -72,7 +72,7 @@ class MusicFiles:
         self.stream = None
 
 
-def render(projection, out, model, predict_chunks, model_sha256):
+def render(projection, out, model, predict_chunks, model_sha256, *, refinement_sha256=None):
     coords, words = observed(projection)
     out.mkdir(parents=True, exist_ok=False)
     files = MusicFiles(out, int(coords[0]) if len(coords) else 0)
@@ -100,6 +100,8 @@ def render(projection, out, model, predict_chunks, model_sha256):
                 received_slots=len(coords), estimated_samples=len(coords) * SAMPLES_PER_WORD,
                 silence_samples=sum(f["silence_samples"] for f in files.files),
                 pcm_rail_samples=sum(f["pcm_rail_samples"] for f in files.files), files=files.files)
+    if refinement_sha256 is not None:
+        info["refinement_sha256"] = refinement_sha256
     with (out / "report.json").open("x") as f:
         json.dump(info, f, indent=2, allow_nan=False)
         f.write("\n")
@@ -113,10 +115,17 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("projection", type=Path)
     p.add_argument("out", type=Path)
+    p.add_argument("--refine-music", action="store_true", help="apply the seven-donor coarse-spectrum model")
     args = p.parse_args()
     with threadpool_limits(limits=1):
         model = load_model(MODEL)
-        render(args.projection, args.out, model, iter_run, digest(MODEL))
+        if args.refine_music:
+            import kcbs_music_refinement as refinement
+
+            render(args.projection, args.out, (model, refinement.load_model()), refinement.iter_run,
+                   digest(MODEL), refinement_sha256=refinement.MODEL_SHA256)
+        else:
+            render(args.projection, args.out, model, iter_run, digest(MODEL))
 
 
 if __name__ == "__main__":

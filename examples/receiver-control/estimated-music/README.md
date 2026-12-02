@@ -23,6 +23,8 @@ All six runs consumed their complete IQ inputs. The two supplied files covered 8
 
 These durations count words with all 22 received octets. The music estimator processes every such word on the native timeline. Coverage alone does not identify musical content or establish its listening quality. The WAV is mono, signed-16-bit PCM at 32 kHz. A missing word inside a file occupies 640 samples of silence. Large discontinuities or 30-minute file limits start a new WAV. The receiver report records the first tick, first native slot, exact received word ranges, silence, PCM rail samples and WAV digest.
 
+An experimental seven-donor profile is available through `--refine-music`. Its fixed November 27 spectral distance was 9.624 dB. [Playback, source-disjoint tests and limits](refinement/README.md)
+
 ## DSP and verification
 
 The estimator first predicts 32 coarse spectral bands using a model fitted to Brahms, Fishin and Vibeace. Phase initialization uses the absolute native word coordinate. A 20 ms Hann analysis, 10 ms hop and twelve Griffin–Lim consistency iterations reconstruct the waveform. The selected model uses the coarse spectrum. The additional fine-detail predictor evaluated in the music study gave higher error. [Study](../../dec01/direct-acoustics/music-error-budget/result.json)

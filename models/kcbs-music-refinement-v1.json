@@ -1,0 +1,29 @@
+{
+  "file": "kcbs-music-refinement-v1.npz",
+  "sha256": "abe3aedd90a4cfdfe9d762ead3e5c6ff744df6bff23ccd40b9d7eb5009e74fd9",
+  "bytes": 1180063,
+  "format": "kcbs-music-refinement-v1",
+  "parent": "kcbs-music-estimator-v1.npz",
+  "parent_sha256": "5f19ee30099d7d9cc9637ed2feb30702b7b96d7d8beeb18b624e2d5c1eb8c01c",
+  "sample_rate": 32000,
+  "samples_per_word": 640,
+  "received_octets": 22,
+  "strength": 0.65,
+  "coarse_components": 26,
+  "correction_log_ratio_clip": "±ln(4)",
+  "reconstruction_iterations": 12,
+  "donor_weights_sha256": "e84c20b4dacc9c3f64e958bfbdeb26d957b6ba27eae19ae3d785698962083c06",
+  "active_training_words_by_source": {
+    "librosa-brahms": 2162,
+    "librosa-fishin": 4490,
+    "librosa-vibeace": 3016,
+    "choice": 1221,
+    "trumpet": 173,
+    "drese": 1617,
+    "choir": 1466
+  },
+  "training_protocol_sha256": "c5046038725b6ad7cb9f85b367fd17edf3dd554bacb26a19c2db277f87055443",
+  "training_implementation_sha256": "8b82b333f4f23f66991b7b67b85794c1722cf8bbf44ac4653cd4dd38c5b53f48",
+  "published_forecast_manifest": "examples/dec01/direct-acoustics/music-donor-spectrum/forecasts.json",
+  "receipt": "examples/receiver-control/estimated-music/refinement/standalone.json"
+}

@@ -1,0 +1,1687 @@
+{
+  "verifier_sha256": "9f44b8e57a98eb4ae5961fee35bbc1f2e140f61016d522152a5ae9bebeef30c7",
+  "sources": {
+    "170052": {
+      "original_coverage": {
+        "packets": 52,
+        "units": 13,
+        "groups": 2,
+        "slots_with_any_direct_bits": 260,
+        "slots_with_mode": 260,
+        "direct_bits": 45760,
+        "complete_unit_slots": 260,
+        "complete_direct_words": 260,
+        "received_octets": 8580
+      },
+      "original_wire_witnesses": 97,
+      "first": {
+        "old_to_three_pass": {
+          "byte_comparisons": {
+            "packets": {
+              "old": 52,
+              "combined": 52,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "units": {
+              "old": 13,
+              "combined": 13,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "groups": {
+              "old": 2,
+              "combined": 2,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            }
+          },
+          "baseline": {
+            "packets": 52,
+            "units": 13,
+            "groups": 2,
+            "slots_with_any_direct_bits": 260,
+            "slots_with_mode": 260,
+            "direct_bits": 45760,
+            "complete_unit_slots": 260,
+            "complete_direct_words": 260,
+            "received_octets": 8580
+          },
+          "combined": {
+            "packets": 52,
+            "units": 13,
+            "groups": 2,
+            "slots_with_any_direct_bits": 260,
+            "slots_with_mode": 260,
+            "direct_bits": 45760,
+            "complete_unit_slots": 260,
+            "complete_direct_words": 260,
+            "received_octets": 8580
+          },
+          "gains": {
+            "packets": 0,
+            "units": 0,
+            "groups": 0,
+            "slots_with_any_direct_bits": 0,
+            "slots_with_mode": 0,
+            "direct_bits": 0,
+            "complete_unit_slots": 0,
+            "complete_direct_words": 0,
+            "received_octets": 0
+          },
+          "added_group_counters": [],
+          "new_packet_witnessing_dumps": {},
+          "new_packets_bracketed_in_native_order_by_old_packet_ticks": 0,
+          "native_dumps_with_monotone_counter_phase_order": 3,
+          "baseline_wire_witnesses_checked": 97,
+          "combined_wire_witnesses_checked": 97,
+          "old_direct_octets_bit_equal": 5720,
+          "old_native_ticks_retained": 13
+        },
+        "baseline_to_combined": {
+          "byte_comparisons": {
+            "packets": {
+              "old": 52,
+              "combined": 52,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "units": {
+              "old": 13,
+              "combined": 13,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "groups": {
+              "old": 2,
+              "combined": 2,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            }
+          },
+          "baseline": {
+            "packets": 52,
+            "units": 13,
+            "groups": 2,
+            "slots_with_any_direct_bits": 260,
+            "slots_with_mode": 260,
+            "direct_bits": 45760,
+            "complete_unit_slots": 260,
+            "complete_direct_words": 260,
+            "received_octets": 8580
+          },
+          "combined": {
+            "packets": 52,
+            "units": 13,
+            "groups": 2,
+            "slots_with_any_direct_bits": 260,
+            "slots_with_mode": 260,
+            "direct_bits": 45760,
+            "complete_unit_slots": 260,
+            "complete_direct_words": 260,
+            "received_octets": 8580
+          },
+          "gains": {
+            "packets": 0,
+            "units": 0,
+            "groups": 0,
+            "slots_with_any_direct_bits": 0,
+            "slots_with_mode": 0,
+            "direct_bits": 0,
+            "complete_unit_slots": 0,
+            "complete_direct_words": 0,
+            "received_octets": 0
+          },
+          "added_group_counters": [],
+          "new_packet_witnessing_dumps": {},
+          "new_packets_bracketed_in_native_order_by_old_packet_ticks": 0,
+          "native_dumps_with_monotone_counter_phase_order": 13,
+          "baseline_wire_witnesses_checked": 97,
+          "combined_wire_witnesses_checked": 337,
+          "old_direct_octets_bit_equal": 5720,
+          "old_native_ticks_retained": 13
+        }
+      },
+      "repeat": {
+        "old_to_three_pass": {
+          "byte_comparisons": {
+            "packets": {
+              "old": 52,
+              "combined": 52,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "units": {
+              "old": 13,
+              "combined": 13,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "groups": {
+              "old": 2,
+              "combined": 2,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            }
+          },
+          "baseline": {
+            "packets": 52,
+            "units": 13,
+            "groups": 2,
+            "slots_with_any_direct_bits": 260,
+            "slots_with_mode": 260,
+            "direct_bits": 45760,
+            "complete_unit_slots": 260,
+            "complete_direct_words": 260,
+            "received_octets": 8580
+          },
+          "combined": {
+            "packets": 52,
+            "units": 13,
+            "groups": 2,
+            "slots_with_any_direct_bits": 260,
+            "slots_with_mode": 260,
+            "direct_bits": 45760,
+            "complete_unit_slots": 260,
+            "complete_direct_words": 260,
+            "received_octets": 8580
+          },
+          "gains": {
+            "packets": 0,
+            "units": 0,
+            "groups": 0,
+            "slots_with_any_direct_bits": 0,
+            "slots_with_mode": 0,
+            "direct_bits": 0,
+            "complete_unit_slots": 0,
+            "complete_direct_words": 0,
+            "received_octets": 0
+          },
+          "added_group_counters": [],
+          "new_packet_witnessing_dumps": {},
+          "new_packets_bracketed_in_native_order_by_old_packet_ticks": 0,
+          "native_dumps_with_monotone_counter_phase_order": 3,
+          "baseline_wire_witnesses_checked": 97,
+          "combined_wire_witnesses_checked": 97,
+          "old_direct_octets_bit_equal": 5720,
+          "old_native_ticks_retained": 13
+        },
+        "baseline_to_combined": {
+          "byte_comparisons": {
+            "packets": {
+              "old": 52,
+              "combined": 52,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "units": {
+              "old": 13,
+              "combined": 13,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "groups": {
+              "old": 2,
+              "combined": 2,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            }
+          },
+          "baseline": {
+            "packets": 52,
+            "units": 13,
+            "groups": 2,
+            "slots_with_any_direct_bits": 260,
+            "slots_with_mode": 260,
+            "direct_bits": 45760,
+            "complete_unit_slots": 260,
+            "complete_direct_words": 260,
+            "received_octets": 8580
+          },
+          "combined": {
+            "packets": 52,
+            "units": 13,
+            "groups": 2,
+            "slots_with_any_direct_bits": 260,
+            "slots_with_mode": 260,
+            "direct_bits": 45760,
+            "complete_unit_slots": 260,
+            "complete_direct_words": 260,
+            "received_octets": 8580
+          },
+          "gains": {
+            "packets": 0,
+            "units": 0,
+            "groups": 0,
+            "slots_with_any_direct_bits": 0,
+            "slots_with_mode": 0,
+            "direct_bits": 0,
+            "complete_unit_slots": 0,
+            "complete_direct_words": 0,
+            "received_octets": 0
+          },
+          "added_group_counters": [],
+          "new_packet_witnessing_dumps": {},
+          "new_packets_bracketed_in_native_order_by_old_packet_ticks": 0,
+          "native_dumps_with_monotone_counter_phase_order": 13,
+          "baseline_wire_witnesses_checked": 97,
+          "combined_wire_witnesses_checked": 337,
+          "old_direct_octets_bit_equal": 5720,
+          "old_native_ticks_retained": 13
+        }
+      },
+      "replay": {
+        "base": {
+          "byte_comparisons": {
+            "packets": {
+              "old": 52,
+              "combined": 52,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "units": {
+              "old": 13,
+              "combined": 13,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "groups": {
+              "old": 2,
+              "combined": 2,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            }
+          },
+          "baseline": {
+            "packets": 52,
+            "units": 13,
+            "groups": 2,
+            "slots_with_any_direct_bits": 260,
+            "slots_with_mode": 260,
+            "direct_bits": 45760,
+            "complete_unit_slots": 260,
+            "complete_direct_words": 260,
+            "received_octets": 8580
+          },
+          "combined": {
+            "packets": 52,
+            "units": 13,
+            "groups": 2,
+            "slots_with_any_direct_bits": 260,
+            "slots_with_mode": 260,
+            "direct_bits": 45760,
+            "complete_unit_slots": 260,
+            "complete_direct_words": 260,
+            "received_octets": 8580
+          },
+          "gains": {
+            "packets": 0,
+            "units": 0,
+            "groups": 0,
+            "slots_with_any_direct_bits": 0,
+            "slots_with_mode": 0,
+            "direct_bits": 0,
+            "complete_unit_slots": 0,
+            "complete_direct_words": 0,
+            "received_octets": 0
+          },
+          "added_group_counters": [],
+          "new_packet_witnessing_dumps": {},
+          "new_packets_bracketed_in_native_order_by_old_packet_ticks": 0,
+          "native_dumps_with_monotone_counter_phase_order": 3,
+          "baseline_wire_witnesses_checked": 97,
+          "combined_wire_witnesses_checked": 97,
+          "old_direct_octets_bit_equal": 5720,
+          "old_native_ticks_retained": 13
+        },
+        "combined": {
+          "byte_comparisons": {
+            "packets": {
+              "old": 52,
+              "combined": 52,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "units": {
+              "old": 13,
+              "combined": 13,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "groups": {
+              "old": 2,
+              "combined": 2,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            }
+          },
+          "baseline": {
+            "packets": 52,
+            "units": 13,
+            "groups": 2,
+            "slots_with_any_direct_bits": 260,
+            "slots_with_mode": 260,
+            "direct_bits": 45760,
+            "complete_unit_slots": 260,
+            "complete_direct_words": 260,
+            "received_octets": 8580
+          },
+          "combined": {
+            "packets": 52,
+            "units": 13,
+            "groups": 2,
+            "slots_with_any_direct_bits": 260,
+            "slots_with_mode": 260,
+            "direct_bits": 45760,
+            "complete_unit_slots": 260,
+            "complete_direct_words": 260,
+            "received_octets": 8580
+          },
+          "gains": {
+            "packets": 0,
+            "units": 0,
+            "groups": 0,
+            "slots_with_any_direct_bits": 0,
+            "slots_with_mode": 0,
+            "direct_bits": 0,
+            "complete_unit_slots": 0,
+            "complete_direct_words": 0,
+            "received_octets": 0
+          },
+          "added_group_counters": [],
+          "new_packet_witnessing_dumps": {},
+          "new_packets_bracketed_in_native_order_by_old_packet_ticks": 0,
+          "native_dumps_with_monotone_counter_phase_order": 13,
+          "baseline_wire_witnesses_checked": 337,
+          "combined_wire_witnesses_checked": 337,
+          "old_direct_octets_bit_equal": 5720,
+          "old_native_ticks_retained": 13
+        }
+      }
+    },
+    "170940": {
+      "original_coverage": {
+        "packets": 578,
+        "units": 143,
+        "groups": 45,
+        "slots_with_any_direct_bits": 2894,
+        "slots_with_mode": 2892,
+        "direct_bits": 508496,
+        "complete_unit_slots": 2860,
+        "complete_direct_words": 2888,
+        "received_octets": 95342
+      },
+      "original_wire_witnesses": 2614,
+      "first": {
+        "old_to_three_pass": {
+          "byte_comparisons": {
+            "packets": {
+              "old": 578,
+              "combined": 578,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "units": {
+              "old": 143,
+              "combined": 143,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "groups": {
+              "old": 45,
+              "combined": 45,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            }
+          },
+          "baseline": {
+            "packets": 578,
+            "units": 143,
+            "groups": 45,
+            "slots_with_any_direct_bits": 2894,
+            "slots_with_mode": 2892,
+            "direct_bits": 508496,
+            "complete_unit_slots": 2860,
+            "complete_direct_words": 2888,
+            "received_octets": 95342
+          },
+          "combined": {
+            "packets": 578,
+            "units": 143,
+            "groups": 45,
+            "slots_with_any_direct_bits": 2894,
+            "slots_with_mode": 2892,
+            "direct_bits": 508496,
+            "complete_unit_slots": 2860,
+            "complete_direct_words": 2888,
+            "received_octets": 95342
+          },
+          "gains": {
+            "packets": 0,
+            "units": 0,
+            "groups": 0,
+            "slots_with_any_direct_bits": 0,
+            "slots_with_mode": 0,
+            "direct_bits": 0,
+            "complete_unit_slots": 0,
+            "complete_direct_words": 0,
+            "received_octets": 0
+          },
+          "added_group_counters": [],
+          "new_packet_witnessing_dumps": {},
+          "new_packets_bracketed_in_native_order_by_old_packet_ticks": 0,
+          "native_dumps_with_monotone_counter_phase_order": 7,
+          "baseline_wire_witnesses_checked": 2614,
+          "combined_wire_witnesses_checked": 2614,
+          "old_direct_octets_bit_equal": 63562,
+          "old_native_ticks_retained": 145
+        },
+        "baseline_to_combined": {
+          "byte_comparisons": {
+            "packets": {
+              "old": 578,
+              "combined": 596,
+              "added": 18,
+              "missing": 0,
+              "different": 0
+            },
+            "units": {
+              "old": 143,
+              "combined": 148,
+              "added": 5,
+              "missing": 0,
+              "different": 0
+            },
+            "groups": {
+              "old": 45,
+              "combined": 47,
+              "added": 2,
+              "missing": 0,
+              "different": 0
+            }
+          },
+          "baseline": {
+            "packets": 578,
+            "units": 143,
+            "groups": 45,
+            "slots_with_any_direct_bits": 2894,
+            "slots_with_mode": 2892,
+            "direct_bits": 508496,
+            "complete_unit_slots": 2860,
+            "complete_direct_words": 2888,
+            "received_octets": 95342
+          },
+          "combined": {
+            "packets": 596,
+            "units": 148,
+            "groups": 47,
+            "slots_with_any_direct_bits": 2986,
+            "slots_with_mode": 2985,
+            "direct_bits": 524480,
+            "complete_unit_slots": 2960,
+            "complete_direct_words": 2979,
+            "received_octets": 98338
+          },
+          "gains": {
+            "packets": 18,
+            "units": 5,
+            "groups": 2,
+            "slots_with_any_direct_bits": 92,
+            "slots_with_mode": 93,
+            "direct_bits": 15984,
+            "complete_unit_slots": 100,
+            "complete_direct_words": 91,
+            "received_octets": 2996
+          },
+          "added_group_counters": [
+            43287514,
+            43287532
+          ],
+          "new_packet_witnessing_dumps": {
+            "1": 14,
+            "2": 2,
+            "3": 2
+          },
+          "new_packets_bracketed_in_native_order_by_old_packet_ticks": 18,
+          "native_dumps_with_monotone_counter_phase_order": 21,
+          "baseline_wire_witnesses_checked": 2614,
+          "combined_wire_witnesses_checked": 7432,
+          "old_direct_octets_bit_equal": 63562,
+          "old_native_ticks_retained": 145
+        }
+      },
+      "repeat": {
+        "old_to_three_pass": {
+          "byte_comparisons": {
+            "packets": {
+              "old": 578,
+              "combined": 578,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "units": {
+              "old": 143,
+              "combined": 143,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "groups": {
+              "old": 45,
+              "combined": 45,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            }
+          },
+          "baseline": {
+            "packets": 578,
+            "units": 143,
+            "groups": 45,
+            "slots_with_any_direct_bits": 2894,
+            "slots_with_mode": 2892,
+            "direct_bits": 508496,
+            "complete_unit_slots": 2860,
+            "complete_direct_words": 2888,
+            "received_octets": 95342
+          },
+          "combined": {
+            "packets": 578,
+            "units": 143,
+            "groups": 45,
+            "slots_with_any_direct_bits": 2894,
+            "slots_with_mode": 2892,
+            "direct_bits": 508496,
+            "complete_unit_slots": 2860,
+            "complete_direct_words": 2888,
+            "received_octets": 95342
+          },
+          "gains": {
+            "packets": 0,
+            "units": 0,
+            "groups": 0,
+            "slots_with_any_direct_bits": 0,
+            "slots_with_mode": 0,
+            "direct_bits": 0,
+            "complete_unit_slots": 0,
+            "complete_direct_words": 0,
+            "received_octets": 0
+          },
+          "added_group_counters": [],
+          "new_packet_witnessing_dumps": {},
+          "new_packets_bracketed_in_native_order_by_old_packet_ticks": 0,
+          "native_dumps_with_monotone_counter_phase_order": 7,
+          "baseline_wire_witnesses_checked": 2614,
+          "combined_wire_witnesses_checked": 2614,
+          "old_direct_octets_bit_equal": 63562,
+          "old_native_ticks_retained": 145
+        },
+        "baseline_to_combined": {
+          "byte_comparisons": {
+            "packets": {
+              "old": 578,
+              "combined": 596,
+              "added": 18,
+              "missing": 0,
+              "different": 0
+            },
+            "units": {
+              "old": 143,
+              "combined": 148,
+              "added": 5,
+              "missing": 0,
+              "different": 0
+            },
+            "groups": {
+              "old": 45,
+              "combined": 47,
+              "added": 2,
+              "missing": 0,
+              "different": 0
+            }
+          },
+          "baseline": {
+            "packets": 578,
+            "units": 143,
+            "groups": 45,
+            "slots_with_any_direct_bits": 2894,
+            "slots_with_mode": 2892,
+            "direct_bits": 508496,
+            "complete_unit_slots": 2860,
+            "complete_direct_words": 2888,
+            "received_octets": 95342
+          },
+          "combined": {
+            "packets": 596,
+            "units": 148,
+            "groups": 47,
+            "slots_with_any_direct_bits": 2986,
+            "slots_with_mode": 2985,
+            "direct_bits": 524480,
+            "complete_unit_slots": 2960,
+            "complete_direct_words": 2979,
+            "received_octets": 98338
+          },
+          "gains": {
+            "packets": 18,
+            "units": 5,
+            "groups": 2,
+            "slots_with_any_direct_bits": 92,
+            "slots_with_mode": 93,
+            "direct_bits": 15984,
+            "complete_unit_slots": 100,
+            "complete_direct_words": 91,
+            "received_octets": 2996
+          },
+          "added_group_counters": [
+            43287514,
+            43287532
+          ],
+          "new_packet_witnessing_dumps": {
+            "1": 14,
+            "2": 2,
+            "3": 2
+          },
+          "new_packets_bracketed_in_native_order_by_old_packet_ticks": 18,
+          "native_dumps_with_monotone_counter_phase_order": 21,
+          "baseline_wire_witnesses_checked": 2614,
+          "combined_wire_witnesses_checked": 7432,
+          "old_direct_octets_bit_equal": 63562,
+          "old_native_ticks_retained": 145
+        }
+      },
+      "replay": {
+        "base": {
+          "byte_comparisons": {
+            "packets": {
+              "old": 578,
+              "combined": 578,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "units": {
+              "old": 143,
+              "combined": 143,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "groups": {
+              "old": 45,
+              "combined": 45,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            }
+          },
+          "baseline": {
+            "packets": 578,
+            "units": 143,
+            "groups": 45,
+            "slots_with_any_direct_bits": 2894,
+            "slots_with_mode": 2892,
+            "direct_bits": 508496,
+            "complete_unit_slots": 2860,
+            "complete_direct_words": 2888,
+            "received_octets": 95342
+          },
+          "combined": {
+            "packets": 578,
+            "units": 143,
+            "groups": 45,
+            "slots_with_any_direct_bits": 2894,
+            "slots_with_mode": 2892,
+            "direct_bits": 508496,
+            "complete_unit_slots": 2860,
+            "complete_direct_words": 2888,
+            "received_octets": 95342
+          },
+          "gains": {
+            "packets": 0,
+            "units": 0,
+            "groups": 0,
+            "slots_with_any_direct_bits": 0,
+            "slots_with_mode": 0,
+            "direct_bits": 0,
+            "complete_unit_slots": 0,
+            "complete_direct_words": 0,
+            "received_octets": 0
+          },
+          "added_group_counters": [],
+          "new_packet_witnessing_dumps": {},
+          "new_packets_bracketed_in_native_order_by_old_packet_ticks": 0,
+          "native_dumps_with_monotone_counter_phase_order": 7,
+          "baseline_wire_witnesses_checked": 2614,
+          "combined_wire_witnesses_checked": 2614,
+          "old_direct_octets_bit_equal": 63562,
+          "old_native_ticks_retained": 145
+        },
+        "combined": {
+          "byte_comparisons": {
+            "packets": {
+              "old": 596,
+              "combined": 596,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "units": {
+              "old": 148,
+              "combined": 148,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "groups": {
+              "old": 47,
+              "combined": 47,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            }
+          },
+          "baseline": {
+            "packets": 596,
+            "units": 148,
+            "groups": 47,
+            "slots_with_any_direct_bits": 2986,
+            "slots_with_mode": 2985,
+            "direct_bits": 524480,
+            "complete_unit_slots": 2960,
+            "complete_direct_words": 2979,
+            "received_octets": 98338
+          },
+          "combined": {
+            "packets": 596,
+            "units": 148,
+            "groups": 47,
+            "slots_with_any_direct_bits": 2986,
+            "slots_with_mode": 2985,
+            "direct_bits": 524480,
+            "complete_unit_slots": 2960,
+            "complete_direct_words": 2979,
+            "received_octets": 98338
+          },
+          "gains": {
+            "packets": 0,
+            "units": 0,
+            "groups": 0,
+            "slots_with_any_direct_bits": 0,
+            "slots_with_mode": 0,
+            "direct_bits": 0,
+            "complete_unit_slots": 0,
+            "complete_direct_words": 0,
+            "received_octets": 0
+          },
+          "added_group_counters": [],
+          "new_packet_witnessing_dumps": {},
+          "new_packets_bracketed_in_native_order_by_old_packet_ticks": 0,
+          "native_dumps_with_monotone_counter_phase_order": 21,
+          "baseline_wire_witnesses_checked": 7432,
+          "combined_wire_witnesses_checked": 7432,
+          "old_direct_octets_bit_equal": 65560,
+          "old_native_ticks_retained": 150
+        }
+      }
+    },
+    "3205": {
+      "original_coverage": {
+        "packets": 264,
+        "units": 66,
+        "groups": 22,
+        "slots_with_any_direct_bits": 1320,
+        "slots_with_mode": 1320,
+        "direct_bits": 232320,
+        "complete_unit_slots": 1320,
+        "complete_direct_words": 1320,
+        "received_octets": 43560
+      },
+      "original_wire_witnesses": 264,
+      "first": {
+        "old_to_three_pass": {
+          "byte_comparisons": {
+            "packets": {
+              "old": 264,
+              "combined": 268,
+              "added": 4,
+              "missing": 0,
+              "different": 0
+            },
+            "units": {
+              "old": 66,
+              "combined": 67,
+              "added": 1,
+              "missing": 0,
+              "different": 0
+            },
+            "groups": {
+              "old": 22,
+              "combined": 22,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            }
+          },
+          "baseline": {
+            "packets": 264,
+            "units": 66,
+            "groups": 22,
+            "slots_with_any_direct_bits": 1320,
+            "slots_with_mode": 1320,
+            "direct_bits": 232320,
+            "complete_unit_slots": 1320,
+            "complete_direct_words": 1320,
+            "received_octets": 43560
+          },
+          "combined": {
+            "packets": 268,
+            "units": 67,
+            "groups": 22,
+            "slots_with_any_direct_bits": 1340,
+            "slots_with_mode": 1340,
+            "direct_bits": 235840,
+            "complete_unit_slots": 1340,
+            "complete_direct_words": 1340,
+            "received_octets": 44220
+          },
+          "gains": {
+            "packets": 4,
+            "units": 1,
+            "groups": 0,
+            "slots_with_any_direct_bits": 20,
+            "slots_with_mode": 20,
+            "direct_bits": 3520,
+            "complete_unit_slots": 20,
+            "complete_direct_words": 20,
+            "received_octets": 660
+          },
+          "added_group_counters": [],
+          "new_packet_witnessing_dumps": {
+            "2": 4
+          },
+          "new_packets_bracketed_in_native_order_by_old_packet_ticks": 0,
+          "native_dumps_with_monotone_counter_phase_order": 3,
+          "baseline_wire_witnesses_checked": 264,
+          "combined_wire_witnesses_checked": 800,
+          "old_direct_octets_bit_equal": 29040,
+          "old_native_ticks_retained": 66
+        },
+        "baseline_to_combined": {
+          "byte_comparisons": {
+            "packets": {
+              "old": 268,
+              "combined": 268,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "units": {
+              "old": 67,
+              "combined": 67,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "groups": {
+              "old": 22,
+              "combined": 22,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            }
+          },
+          "baseline": {
+            "packets": 268,
+            "units": 67,
+            "groups": 22,
+            "slots_with_any_direct_bits": 1340,
+            "slots_with_mode": 1340,
+            "direct_bits": 235840,
+            "complete_unit_slots": 1340,
+            "complete_direct_words": 1340,
+            "received_octets": 44220
+          },
+          "combined": {
+            "packets": 268,
+            "units": 67,
+            "groups": 22,
+            "slots_with_any_direct_bits": 1340,
+            "slots_with_mode": 1340,
+            "direct_bits": 235840,
+            "complete_unit_slots": 1340,
+            "complete_direct_words": 1340,
+            "received_octets": 44220
+          },
+          "gains": {
+            "packets": 0,
+            "units": 0,
+            "groups": 0,
+            "slots_with_any_direct_bits": 0,
+            "slots_with_mode": 0,
+            "direct_bits": 0,
+            "complete_unit_slots": 0,
+            "complete_direct_words": 0,
+            "received_octets": 0
+          },
+          "added_group_counters": [],
+          "new_packet_witnessing_dumps": {},
+          "new_packets_bracketed_in_native_order_by_old_packet_ticks": 0,
+          "native_dumps_with_monotone_counter_phase_order": 11,
+          "baseline_wire_witnesses_checked": 800,
+          "combined_wire_witnesses_checked": 2400,
+          "old_direct_octets_bit_equal": 29480,
+          "old_native_ticks_retained": 67
+        }
+      },
+      "repeat": {
+        "old_to_three_pass": {
+          "byte_comparisons": {
+            "packets": {
+              "old": 264,
+              "combined": 268,
+              "added": 4,
+              "missing": 0,
+              "different": 0
+            },
+            "units": {
+              "old": 66,
+              "combined": 67,
+              "added": 1,
+              "missing": 0,
+              "different": 0
+            },
+            "groups": {
+              "old": 22,
+              "combined": 22,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            }
+          },
+          "baseline": {
+            "packets": 264,
+            "units": 66,
+            "groups": 22,
+            "slots_with_any_direct_bits": 1320,
+            "slots_with_mode": 1320,
+            "direct_bits": 232320,
+            "complete_unit_slots": 1320,
+            "complete_direct_words": 1320,
+            "received_octets": 43560
+          },
+          "combined": {
+            "packets": 268,
+            "units": 67,
+            "groups": 22,
+            "slots_with_any_direct_bits": 1340,
+            "slots_with_mode": 1340,
+            "direct_bits": 235840,
+            "complete_unit_slots": 1340,
+            "complete_direct_words": 1340,
+            "received_octets": 44220
+          },
+          "gains": {
+            "packets": 4,
+            "units": 1,
+            "groups": 0,
+            "slots_with_any_direct_bits": 20,
+            "slots_with_mode": 20,
+            "direct_bits": 3520,
+            "complete_unit_slots": 20,
+            "complete_direct_words": 20,
+            "received_octets": 660
+          },
+          "added_group_counters": [],
+          "new_packet_witnessing_dumps": {
+            "2": 4
+          },
+          "new_packets_bracketed_in_native_order_by_old_packet_ticks": 0,
+          "native_dumps_with_monotone_counter_phase_order": 3,
+          "baseline_wire_witnesses_checked": 264,
+          "combined_wire_witnesses_checked": 800,
+          "old_direct_octets_bit_equal": 29040,
+          "old_native_ticks_retained": 66
+        },
+        "baseline_to_combined": {
+          "byte_comparisons": {
+            "packets": {
+              "old": 268,
+              "combined": 268,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "units": {
+              "old": 67,
+              "combined": 67,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "groups": {
+              "old": 22,
+              "combined": 22,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            }
+          },
+          "baseline": {
+            "packets": 268,
+            "units": 67,
+            "groups": 22,
+            "slots_with_any_direct_bits": 1340,
+            "slots_with_mode": 1340,
+            "direct_bits": 235840,
+            "complete_unit_slots": 1340,
+            "complete_direct_words": 1340,
+            "received_octets": 44220
+          },
+          "combined": {
+            "packets": 268,
+            "units": 67,
+            "groups": 22,
+            "slots_with_any_direct_bits": 1340,
+            "slots_with_mode": 1340,
+            "direct_bits": 235840,
+            "complete_unit_slots": 1340,
+            "complete_direct_words": 1340,
+            "received_octets": 44220
+          },
+          "gains": {
+            "packets": 0,
+            "units": 0,
+            "groups": 0,
+            "slots_with_any_direct_bits": 0,
+            "slots_with_mode": 0,
+            "direct_bits": 0,
+            "complete_unit_slots": 0,
+            "complete_direct_words": 0,
+            "received_octets": 0
+          },
+          "added_group_counters": [],
+          "new_packet_witnessing_dumps": {},
+          "new_packets_bracketed_in_native_order_by_old_packet_ticks": 0,
+          "native_dumps_with_monotone_counter_phase_order": 11,
+          "baseline_wire_witnesses_checked": 800,
+          "combined_wire_witnesses_checked": 2400,
+          "old_direct_octets_bit_equal": 29480,
+          "old_native_ticks_retained": 67
+        }
+      },
+      "replay": {
+        "base": {
+          "byte_comparisons": {
+            "packets": {
+              "old": 268,
+              "combined": 268,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "units": {
+              "old": 67,
+              "combined": 67,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "groups": {
+              "old": 22,
+              "combined": 22,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            }
+          },
+          "baseline": {
+            "packets": 268,
+            "units": 67,
+            "groups": 22,
+            "slots_with_any_direct_bits": 1340,
+            "slots_with_mode": 1340,
+            "direct_bits": 235840,
+            "complete_unit_slots": 1340,
+            "complete_direct_words": 1340,
+            "received_octets": 44220
+          },
+          "combined": {
+            "packets": 268,
+            "units": 67,
+            "groups": 22,
+            "slots_with_any_direct_bits": 1340,
+            "slots_with_mode": 1340,
+            "direct_bits": 235840,
+            "complete_unit_slots": 1340,
+            "complete_direct_words": 1340,
+            "received_octets": 44220
+          },
+          "gains": {
+            "packets": 0,
+            "units": 0,
+            "groups": 0,
+            "slots_with_any_direct_bits": 0,
+            "slots_with_mode": 0,
+            "direct_bits": 0,
+            "complete_unit_slots": 0,
+            "complete_direct_words": 0,
+            "received_octets": 0
+          },
+          "added_group_counters": [],
+          "new_packet_witnessing_dumps": {},
+          "new_packets_bracketed_in_native_order_by_old_packet_ticks": 0,
+          "native_dumps_with_monotone_counter_phase_order": 3,
+          "baseline_wire_witnesses_checked": 800,
+          "combined_wire_witnesses_checked": 800,
+          "old_direct_octets_bit_equal": 29480,
+          "old_native_ticks_retained": 67
+        },
+        "combined": {
+          "byte_comparisons": {
+            "packets": {
+              "old": 268,
+              "combined": 268,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "units": {
+              "old": 67,
+              "combined": 67,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "groups": {
+              "old": 22,
+              "combined": 22,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            }
+          },
+          "baseline": {
+            "packets": 268,
+            "units": 67,
+            "groups": 22,
+            "slots_with_any_direct_bits": 1340,
+            "slots_with_mode": 1340,
+            "direct_bits": 235840,
+            "complete_unit_slots": 1340,
+            "complete_direct_words": 1340,
+            "received_octets": 44220
+          },
+          "combined": {
+            "packets": 268,
+            "units": 67,
+            "groups": 22,
+            "slots_with_any_direct_bits": 1340,
+            "slots_with_mode": 1340,
+            "direct_bits": 235840,
+            "complete_unit_slots": 1340,
+            "complete_direct_words": 1340,
+            "received_octets": 44220
+          },
+          "gains": {
+            "packets": 0,
+            "units": 0,
+            "groups": 0,
+            "slots_with_any_direct_bits": 0,
+            "slots_with_mode": 0,
+            "direct_bits": 0,
+            "complete_unit_slots": 0,
+            "complete_direct_words": 0,
+            "received_octets": 0
+          },
+          "added_group_counters": [],
+          "new_packet_witnessing_dumps": {},
+          "new_packets_bracketed_in_native_order_by_old_packet_ticks": 0,
+          "native_dumps_with_monotone_counter_phase_order": 11,
+          "baseline_wire_witnesses_checked": 2400,
+          "combined_wire_witnesses_checked": 2400,
+          "old_direct_octets_bit_equal": 29480,
+          "old_native_ticks_retained": 67
+        }
+      }
+    },
+    "6140": {
+      "original_coverage": {
+        "packets": 268,
+        "units": 67,
+        "groups": 22,
+        "slots_with_any_direct_bits": 1340,
+        "slots_with_mode": 1340,
+        "direct_bits": 235840,
+        "complete_unit_slots": 1340,
+        "complete_direct_words": 1340,
+        "received_octets": 44220
+      },
+      "original_wire_witnesses": 268,
+      "first": {
+        "old_to_three_pass": {
+          "byte_comparisons": {
+            "packets": {
+              "old": 268,
+              "combined": 268,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "units": {
+              "old": 67,
+              "combined": 67,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "groups": {
+              "old": 22,
+              "combined": 22,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            }
+          },
+          "baseline": {
+            "packets": 268,
+            "units": 67,
+            "groups": 22,
+            "slots_with_any_direct_bits": 1340,
+            "slots_with_mode": 1340,
+            "direct_bits": 235840,
+            "complete_unit_slots": 1340,
+            "complete_direct_words": 1340,
+            "received_octets": 44220
+          },
+          "combined": {
+            "packets": 268,
+            "units": 67,
+            "groups": 22,
+            "slots_with_any_direct_bits": 1340,
+            "slots_with_mode": 1340,
+            "direct_bits": 235840,
+            "complete_unit_slots": 1340,
+            "complete_direct_words": 1340,
+            "received_octets": 44220
+          },
+          "gains": {
+            "packets": 0,
+            "units": 0,
+            "groups": 0,
+            "slots_with_any_direct_bits": 0,
+            "slots_with_mode": 0,
+            "direct_bits": 0,
+            "complete_unit_slots": 0,
+            "complete_direct_words": 0,
+            "received_octets": 0
+          },
+          "added_group_counters": [],
+          "new_packet_witnessing_dumps": {},
+          "new_packets_bracketed_in_native_order_by_old_packet_ticks": 0,
+          "native_dumps_with_monotone_counter_phase_order": 3,
+          "baseline_wire_witnesses_checked": 268,
+          "combined_wire_witnesses_checked": 804,
+          "old_direct_octets_bit_equal": 29480,
+          "old_native_ticks_retained": 67
+        },
+        "baseline_to_combined": {
+          "byte_comparisons": {
+            "packets": {
+              "old": 268,
+              "combined": 268,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "units": {
+              "old": 67,
+              "combined": 67,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "groups": {
+              "old": 22,
+              "combined": 22,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            }
+          },
+          "baseline": {
+            "packets": 268,
+            "units": 67,
+            "groups": 22,
+            "slots_with_any_direct_bits": 1340,
+            "slots_with_mode": 1340,
+            "direct_bits": 235840,
+            "complete_unit_slots": 1340,
+            "complete_direct_words": 1340,
+            "received_octets": 44220
+          },
+          "combined": {
+            "packets": 268,
+            "units": 67,
+            "groups": 22,
+            "slots_with_any_direct_bits": 1340,
+            "slots_with_mode": 1340,
+            "direct_bits": 235840,
+            "complete_unit_slots": 1340,
+            "complete_direct_words": 1340,
+            "received_octets": 44220
+          },
+          "gains": {
+            "packets": 0,
+            "units": 0,
+            "groups": 0,
+            "slots_with_any_direct_bits": 0,
+            "slots_with_mode": 0,
+            "direct_bits": 0,
+            "complete_unit_slots": 0,
+            "complete_direct_words": 0,
+            "received_octets": 0
+          },
+          "added_group_counters": [],
+          "new_packet_witnessing_dumps": {},
+          "new_packets_bracketed_in_native_order_by_old_packet_ticks": 0,
+          "native_dumps_with_monotone_counter_phase_order": 11,
+          "baseline_wire_witnesses_checked": 804,
+          "combined_wire_witnesses_checked": 2372,
+          "old_direct_octets_bit_equal": 29480,
+          "old_native_ticks_retained": 67
+        }
+      },
+      "repeat": {
+        "old_to_three_pass": {
+          "byte_comparisons": {
+            "packets": {
+              "old": 268,
+              "combined": 268,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "units": {
+              "old": 67,
+              "combined": 67,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "groups": {
+              "old": 22,
+              "combined": 22,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            }
+          },
+          "baseline": {
+            "packets": 268,
+            "units": 67,
+            "groups": 22,
+            "slots_with_any_direct_bits": 1340,
+            "slots_with_mode": 1340,
+            "direct_bits": 235840,
+            "complete_unit_slots": 1340,
+            "complete_direct_words": 1340,
+            "received_octets": 44220
+          },
+          "combined": {
+            "packets": 268,
+            "units": 67,
+            "groups": 22,
+            "slots_with_any_direct_bits": 1340,
+            "slots_with_mode": 1340,
+            "direct_bits": 235840,
+            "complete_unit_slots": 1340,
+            "complete_direct_words": 1340,
+            "received_octets": 44220
+          },
+          "gains": {
+            "packets": 0,
+            "units": 0,
+            "groups": 0,
+            "slots_with_any_direct_bits": 0,
+            "slots_with_mode": 0,
+            "direct_bits": 0,
+            "complete_unit_slots": 0,
+            "complete_direct_words": 0,
+            "received_octets": 0
+          },
+          "added_group_counters": [],
+          "new_packet_witnessing_dumps": {},
+          "new_packets_bracketed_in_native_order_by_old_packet_ticks": 0,
+          "native_dumps_with_monotone_counter_phase_order": 3,
+          "baseline_wire_witnesses_checked": 268,
+          "combined_wire_witnesses_checked": 804,
+          "old_direct_octets_bit_equal": 29480,
+          "old_native_ticks_retained": 67
+        },
+        "baseline_to_combined": {
+          "byte_comparisons": {
+            "packets": {
+              "old": 268,
+              "combined": 268,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "units": {
+              "old": 67,
+              "combined": 67,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "groups": {
+              "old": 22,
+              "combined": 22,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            }
+          },
+          "baseline": {
+            "packets": 268,
+            "units": 67,
+            "groups": 22,
+            "slots_with_any_direct_bits": 1340,
+            "slots_with_mode": 1340,
+            "direct_bits": 235840,
+            "complete_unit_slots": 1340,
+            "complete_direct_words": 1340,
+            "received_octets": 44220
+          },
+          "combined": {
+            "packets": 268,
+            "units": 67,
+            "groups": 22,
+            "slots_with_any_direct_bits": 1340,
+            "slots_with_mode": 1340,
+            "direct_bits": 235840,
+            "complete_unit_slots": 1340,
+            "complete_direct_words": 1340,
+            "received_octets": 44220
+          },
+          "gains": {
+            "packets": 0,
+            "units": 0,
+            "groups": 0,
+            "slots_with_any_direct_bits": 0,
+            "slots_with_mode": 0,
+            "direct_bits": 0,
+            "complete_unit_slots": 0,
+            "complete_direct_words": 0,
+            "received_octets": 0
+          },
+          "added_group_counters": [],
+          "new_packet_witnessing_dumps": {},
+          "new_packets_bracketed_in_native_order_by_old_packet_ticks": 0,
+          "native_dumps_with_monotone_counter_phase_order": 11,
+          "baseline_wire_witnesses_checked": 804,
+          "combined_wire_witnesses_checked": 2372,
+          "old_direct_octets_bit_equal": 29480,
+          "old_native_ticks_retained": 67
+        }
+      },
+      "replay": {
+        "base": {
+          "byte_comparisons": {
+            "packets": {
+              "old": 268,
+              "combined": 268,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "units": {
+              "old": 67,
+              "combined": 67,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "groups": {
+              "old": 22,
+              "combined": 22,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            }
+          },
+          "baseline": {
+            "packets": 268,
+            "units": 67,
+            "groups": 22,
+            "slots_with_any_direct_bits": 1340,
+            "slots_with_mode": 1340,
+            "direct_bits": 235840,
+            "complete_unit_slots": 1340,
+            "complete_direct_words": 1340,
+            "received_octets": 44220
+          },
+          "combined": {
+            "packets": 268,
+            "units": 67,
+            "groups": 22,
+            "slots_with_any_direct_bits": 1340,
+            "slots_with_mode": 1340,
+            "direct_bits": 235840,
+            "complete_unit_slots": 1340,
+            "complete_direct_words": 1340,
+            "received_octets": 44220
+          },
+          "gains": {
+            "packets": 0,
+            "units": 0,
+            "groups": 0,
+            "slots_with_any_direct_bits": 0,
+            "slots_with_mode": 0,
+            "direct_bits": 0,
+            "complete_unit_slots": 0,
+            "complete_direct_words": 0,
+            "received_octets": 0
+          },
+          "added_group_counters": [],
+          "new_packet_witnessing_dumps": {},
+          "new_packets_bracketed_in_native_order_by_old_packet_ticks": 0,
+          "native_dumps_with_monotone_counter_phase_order": 3,
+          "baseline_wire_witnesses_checked": 804,
+          "combined_wire_witnesses_checked": 804,
+          "old_direct_octets_bit_equal": 29480,
+          "old_native_ticks_retained": 67
+        },
+        "combined": {
+          "byte_comparisons": {
+            "packets": {
+              "old": 268,
+              "combined": 268,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "units": {
+              "old": 67,
+              "combined": 67,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            },
+            "groups": {
+              "old": 22,
+              "combined": 22,
+              "added": 0,
+              "missing": 0,
+              "different": 0
+            }
+          },
+          "baseline": {
+            "packets": 268,
+            "units": 67,
+            "groups": 22,
+            "slots_with_any_direct_bits": 1340,
+            "slots_with_mode": 1340,
+            "direct_bits": 235840,
+            "complete_unit_slots": 1340,
+            "complete_direct_words": 1340,
+            "received_octets": 44220
+          },
+          "combined": {
+            "packets": 268,
+            "units": 67,
+            "groups": 22,
+            "slots_with_any_direct_bits": 1340,
+            "slots_with_mode": 1340,
+            "direct_bits": 235840,
+            "complete_unit_slots": 1340,
+            "complete_direct_words": 1340,
+            "received_octets": 44220
+          },
+          "gains": {
+            "packets": 0,
+            "units": 0,
+            "groups": 0,
+            "slots_with_any_direct_bits": 0,
+            "slots_with_mode": 0,
+            "direct_bits": 0,
+            "complete_unit_slots": 0,
+            "complete_direct_words": 0,
+            "received_octets": 0
+          },
+          "added_group_counters": [],
+          "new_packet_witnessing_dumps": {},
+          "new_packets_bracketed_in_native_order_by_old_packet_ticks": 0,
+          "native_dumps_with_monotone_counter_phase_order": 11,
+          "baseline_wire_witnesses_checked": 2372,
+          "combined_wire_witnesses_checked": 2372,
+          "old_direct_octets_bit_equal": 29480,
+          "old_native_ticks_retained": 67
+        }
+      }
+    }
+  }
+}

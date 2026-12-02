@@ -34,8 +34,8 @@ def staged_library_paths(binary, env):
             if len(fields := line.split()) >= 3 and fields[1] == "=>"}
 
 
-def stage_runtime(stage, iq, dream):
-    files = json.loads((HERE / "runtime-files.json").read_bytes())
+def stage_runtime(stage, iq, dream, *, manifest=HERE / "runtime-files.json"):
+    files = json.loads(manifest.read_bytes())
     for name, expected in files.items():
         dest = stage / name
         dest.parent.mkdir(exist_ok=True, parents=True)
@@ -66,7 +66,7 @@ def stage_runtime(stage, iq, dream):
         raise ValueError("A Dream shared library still refers to the original checkout")
     return env, dict(receiver_files=len(files), dream_sha256=digest(binary),
                      staged_dream_libraries_sha256=copied,
-                     runtime_manifest_sha256=digest(HERE / "runtime-files.json"))
+                     runtime_manifest_sha256=digest(manifest))
 
 
 def verify(output):

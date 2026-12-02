@@ -22,6 +22,8 @@ python scripts/receive_drm_iq.py recording.wav work/listen --reacquire --wavefor
 
 Open `work/listen/estimated-speech/estimate-001.wav`. The supplied 3205 and 6140 kHz recordings yielded 161.74 and 188.74 seconds of estimated audio. Silence preserves reception gaps. On November 28 at 6140 kHz, the waveform-trained receiver scored **0.261 and 0.207 eSTOI** on two independently timed 19-second passages. The separate AM recording supplied the quality reference after reception. The speech target is **0.60**. Intelligible broadcast words and complete broadcast EVS frames remain unverified. [Playback and coverage](examples/receiver-control/estimated-speech/README.md) · [Measured broadcast scores](examples/receiver-control/estimated-speech/waveform-scores.json)
 
+Add `--refine-music` to that same command to write the experimental seven-donor music estimate to `work/listen/estimated-music/estimate-001.wav`. On the November 27 test passage it reduced spectral distance from 10.041 to 9.624 dB. The 25% erasure reference is 3.516 dB. Either estimate can be generated separately. [Music receiver and measured quality](examples/receiver-control/estimated-music/refinement/README.md) · [Whole-broadcast coverage](examples/receiver-control/long-broadcast/README.md)
+
 Use `--estimate-speech` to replay the earlier speech estimator. Add `--glottal-onsets` to either playback mode for the directly received EVS excitation at eligible speech onsets. On the earlier estimator this reduced local waveform error at 40 onsets in one independently timed broadcast passage. [Measured onset accuracy and IQ-only command](examples/receiver-control/estimated-speech/README.md#hear-the-directly-received-transition-onsets)
 
 For raw signed 8-bit interleaved I/Q, pass the complex-pair sample rate. For example, use `python scripts/receive_drm_iq.py recording.cs8 work/my-reception --sample-rate 912000`. When the channel is offset from the recording center, supply its signed offset in Hz with `--offset-hz`. The receiver converts the input once across all requested reception profiles. A real November 19 replay matched the published MSC bytes from the other sample partition. [Raw IQ receiver and replay](examples/receiver-control/cs8-entry/README.md)
@@ -61,6 +63,8 @@ For the highest tested coverage on the supplied recordings, use the command belo
 ```sh
 python scripts/receive_drm_iq.py recording.wav work/reacquired --reacquire
 ```
+
+On recordings lasting 20–72 seconds, this option also tries fixed start offsets with at least 12 seconds of IQ remaining. It recovered 1.82 more seconds on the November 19 duet signal and additional CRC-valid data units on three other short captures. [Measured gains and replay](examples/receiver-control/short-reacquisition/README.md)
 
 In supported speech transitions, `direct_transition_glottal.file` contains the signed 64-sample excitation component at the start of the EVS frame. In noisy AUDIO frames, `direct_gsc_excitation.file` can report four subframe pitch intervals, three gain pairs and three signed pulse positions per frame. The 3GPP reference decoder confirmed all 21,696 tested transition samples and 2,874 noisy AUDIO pulses. [Speech transitions](examples/dec01/direct-acoustics/transition-glottal/README.md) · [Noisy AUDIO excitation](examples/dec01/direct-acoustics/gsc-excitation/README.md)
 

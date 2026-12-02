@@ -1,0 +1,297 @@
+{
+  "protocol_sha256": "4cea854e06cecb9de4422f0e390d7ca45813789e6a4ae027e72d39c329e4a8de",
+  "control_implementation_sha256": "4298875ceca9d06edf9178c7445aaf9f6bf08f70e78cf0f01edca3a312359696",
+  "timing_sha256": "545b8d30b89ec8b2ed107b2fb10b4770b30ce3c8dba6ca5d05f7297431fc11cc",
+  "inputs": {
+    "librosa-brahms": {
+      "donors": [
+        "librosa-fishin",
+        "librosa-vibeace"
+      ],
+      "frames": 2292,
+      "injected_origin_words": 100,
+      "full_estimate_pcm_sha256": "4c998b17de412c640c475ca1e7d595a1a6f72dd5b359705c74558e52ec6dd6e4",
+      "full_stock_pcm_sha256": "b663f4d3ed4d2bcaf51b1ec6564eabb752a5f0f8e5df0ad88f861d82b9a6d214",
+      "zero_filled_pcm_sha256": "cda53a2330ef5919afee0970729df5bb39d3d6c5b193033e380ed913a92d1fc5",
+      "reference_slice_pcm_sha256": "789c04c1db59d145fdc21056d72290c76b73d3419bf2f0d90513cfd1f39218c5",
+      "observed_mask_sha256": "93b72aede99409343e1a72f69870df649ae8b8788c06a9581ff37a65ad880bc1",
+      "selected_reference_frames": 1620,
+      "received_full_frames": 1080,
+      "received_reference_slice_frames": 761,
+      "cached_npz_sha256": "7712bc6a45abf65cc8da14fd0a98cf266722e4b76419c30e95b617a5fe1a9545",
+      "model_prediction_sha256": "d1dd5611864e1bf50d070a1f00d9f5fa330a6dcffa255aea016122e746f7a12e",
+      "model_weights_sha256": "d6921a1ab1378091530b772127fa2f9e7bc305d63314518be4d55d1b4853ccaf"
+    },
+    "librosa-fishin": {
+      "donors": [
+        "librosa-brahms",
+        "librosa-vibeace"
+      ],
+      "frames": 4500,
+      "injected_origin_words": 150,
+      "full_estimate_pcm_sha256": "9f7419ef0b5e301b82cd85874b6087a3f2b8c4a0b3987e84184c46185bd10a9b",
+      "full_stock_pcm_sha256": "8bb60ce156ffa4f5ca23fdde0a8252603cb80bad8bba2a568762dcfad09c249e",
+      "zero_filled_pcm_sha256": "51220afe6397bb0fd411b1cb72959eb716c7f1f5e135736d1260de5051c85a70",
+      "reference_slice_pcm_sha256": "d9288c9a3733f70a7b23c004e43defb81fb0c2703744cd09dab0beb35c1ba312",
+      "observed_mask_sha256": "cc11e91b63e26485d5bcb31dc1fd372f4b48634da48c58269b7917267dc1c343",
+      "selected_reference_frames": 1620,
+      "received_full_frames": 2115,
+      "received_reference_slice_frames": 760,
+      "cached_npz_sha256": "2ec3c225cdbfe6e1bcc3d9c19bc9da28209cbec5f2a32c2fdf36caa12cbace78",
+      "model_prediction_sha256": "48a8975da1fd5ad75fa0255c78496fb01ec831718e0f1c1ded311208b68704de",
+      "model_weights_sha256": "6742aee5b3271a44668f66f04ec272c941e9dc9ba4d35ff242172fd39fbcf9d0"
+    },
+    "librosa-vibeace": {
+      "donors": [
+        "librosa-brahms",
+        "librosa-fishin"
+      ],
+      "frames": 3073,
+      "injected_origin_words": 200,
+      "full_estimate_pcm_sha256": "f82cd3aa1b48fcaacded31dc20b8df27c0093dd101b6d0edc97dd60a6f6b544a",
+      "full_stock_pcm_sha256": "edf96b72446a0eac97fda2e29adff21c8620a6dbb2e62f81d94b80c2dd07d31d",
+      "zero_filled_pcm_sha256": "9a8a25d42ff32f1a261a4a4235db5b06d8a86d90daf62c4eb1200998e2782832",
+      "reference_slice_pcm_sha256": "043aa47a62b369aefa38ef3d75ce11f9f2448101c37c35ff9d7681261dc19c3e",
+      "observed_mask_sha256": "8ba047fe1fbe5530b4c97f411606ee3f956a2d70875043df477d653913e99a24",
+      "selected_reference_frames": 1620,
+      "received_full_frames": 1441,
+      "received_reference_slice_frames": 757,
+      "cached_npz_sha256": "5c2e9f1dfd001574688dff5e233e4510b241c5f5c24ffd7359f507572ad79bc6",
+      "model_prediction_sha256": "9fb3b8ad041e45eee687583172566b4a2a31e79c798e0d1c0817f8e93c83d615",
+      "model_weights_sha256": "8b30edb80343a2192c9a60a8dbff27869d422ba3bb39dd0e1725e6dcdf3ac133"
+    }
+  },
+  "pairings": {
+    "librosa-brahms/librosa-brahms": {
+      "origin": 22,
+      "scores": [
+        0.2097715745009366,
+        0.05382029754499962,
+        -0.016621030101065228
+      ],
+      "counts": [
+        170,
+        156,
+        145
+      ],
+      "eligible_fit_origins": 2089,
+      "maximum_fit_coverage": 170,
+      "alternative_percentile": [
+        0.09136070455498484,
+        0.10685988230901149,
+        0.08943000079136655
+      ],
+      "runner_up": {
+        "origin": -161,
+        "score": 0.19839009695658383,
+        "count": 131
+      }
+    },
+    "librosa-brahms/librosa-fishin": {
+      "origin": 1178,
+      "scores": [
+        0.2257540040010959,
+        -0.08238657450442056,
+        null
+      ],
+      "counts": [
+        170,
+        134,
+        0
+      ],
+      "eligible_fit_origins": 2089,
+      "maximum_fit_coverage": 170,
+      "alternative_percentile": [
+        0.08354885144415747,
+        0.10551522296679694,
+        0.10726068740409446
+      ],
+      "runner_up": {
+        "origin": -220,
+        "score": 0.20386862469045602,
+        "count": 107
+      }
+    },
+    "librosa-brahms/librosa-vibeace": {
+      "origin": -189,
+      "scores": [
+        0.3753618533295074,
+        -0.10302014335056131,
+        0.14112954413002426
+      ],
+      "counts": [
+        119,
+        146,
+        156
+      ],
+      "eligible_fit_origins": 2089,
+      "maximum_fit_coverage": 170,
+      "alternative_percentile": [
+        0.0946378378307164,
+        0.12353907034662771,
+        0.11911462074354835
+      ],
+      "runner_up": {
+        "origin": 618,
+        "score": 0.2321235744683602,
+        "count": 168
+      }
+    },
+    "librosa-fishin/librosa-brahms": {
+      "origin": 690,
+      "scores": [
+        0.2661563687991827,
+        -0.031295767673093694,
+        -0.07077087100748919
+      ],
+      "counts": [
+        170,
+        153,
+        144
+      ],
+      "eligible_fit_origins": 4417,
+      "maximum_fit_coverage": 170,
+      "alternative_percentile": [
+        0.11582003594490795,
+        0.11170137974746296,
+        0.11266393148985487
+      ],
+      "runner_up": {
+        "origin": 849,
+        "score": 0.24801484074941993,
+        "count": 170
+      }
+    },
+    "librosa-fishin/librosa-fishin": {
+      "origin": 149,
+      "scores": [
+        0.2731991415319202,
+        0.17948774806443538,
+        0.28772453951679866
+      ],
+      "counts": [
+        170,
+        156,
+        144
+      ],
+      "eligible_fit_origins": 4417,
+      "maximum_fit_coverage": 170,
+      "alternative_percentile": [
+        0.11130069953378892,
+        0.1331282581003782,
+        0.11863909067080969
+      ],
+      "runner_up": {
+        "origin": 3161,
+        "score": 0.24435763157523221,
+        "count": 170
+      }
+    },
+    "librosa-fishin/librosa-vibeace": {
+      "origin": 399,
+      "scores": [
+        0.24663058853125996,
+        0.07952802453126148,
+        0.024243501818149295
+      ],
+      "counts": [
+        168,
+        150,
+        146
+      ],
+      "eligible_fit_origins": 4417,
+      "maximum_fit_coverage": 170,
+      "alternative_percentile": [
+        0.09932603248813936,
+        0.12337700717298707,
+        0.11618205741041863
+      ],
+      "runner_up": {
+        "origin": 1959,
+        "score": 0.2433869200133689,
+        "count": 168
+      }
+    },
+    "librosa-vibeace/librosa-brahms": {
+      "origin": 1808,
+      "scores": [
+        0.31745239750300014,
+        0.05505426773240743,
+        null
+      ],
+      "counts": [
+        169,
+        151,
+        25
+      ],
+      "eligible_fit_origins": 2951,
+      "maximum_fit_coverage": 170,
+      "alternative_percentile": [
+        0.11345640697265535,
+        0.10398522039851502,
+        0.11851166692049052
+      ],
+      "runner_up": {
+        "origin": 2662,
+        "score": 0.23312447842257916,
+        "count": 120
+      }
+    },
+    "librosa-vibeace/librosa-fishin": {
+      "origin": 2169,
+      "scores": [
+        0.34653339490077567,
+        null,
+        null
+      ],
+      "counts": [
+        170,
+        84,
+        0
+      ],
+      "eligible_fit_origins": 2951,
+      "maximum_fit_coverage": 170,
+      "alternative_percentile": [
+        0.12385182902572946,
+        0.14381955937389754,
+        0.1254894804386824
+      ],
+      "runner_up": {
+        "origin": 1372,
+        "score": 0.26589383587526294,
+        "count": 169
+      }
+    },
+    "librosa-vibeace/librosa-vibeace": {
+      "origin": -190,
+      "scores": [
+        0.35134972493066685,
+        -0.09519946230490033,
+        -0.10240338435507215
+      ],
+      "counts": [
+        120,
+        147,
+        156
+      ],
+      "eligible_fit_origins": 2951,
+      "maximum_fit_coverage": 170,
+      "alternative_percentile": [
+        0.16100389273371177,
+        0.22143987845391436,
+        0.20498822966416672
+      ],
+      "runner_up": {
+        "origin": 845,
+        "score": 0.3407017466696042,
+        "count": 168
+      }
+    }
+  },
+  "qualified_controls": {
+    "librosa-brahms": false,
+    "librosa-fishin": true,
+    "librosa-vibeace": false
+  },
+  "controls_passed": false
+}
