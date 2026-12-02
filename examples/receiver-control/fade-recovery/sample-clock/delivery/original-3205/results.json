@@ -1,0 +1,193 @@
+{
+  "input_sha256": "39d8c862b82af3797531f4df53c374c220f89e6d95e8c1746000c445633959f0",
+  "consumed_pairs": 2398720,
+  "rate": 12000,
+  "elapsed_seconds": 154.63895746300113,
+  "setup": {
+    "manifest_sha256": "33cc125a66e0cce619b1ba6c7494ce9a593dbbeffaab1dff30739a6a44ef2871",
+    "file_count": 120,
+    "initial_signal_files": [
+      "input.wav"
+    ],
+    "preflight_denials": [
+      "/workspace/dprk-drm/work/captures/web888.web-sdr.net_2026-11-15T10_58_00Z_3205.00_iq.wav",
+      "/workspace/dprk-drm/work/original-iq-listening/6140-music.wav",
+      "/workspace/dprk-drm/work/dec02-spectrum/simulcast-validation/6100-12k.cf32"
+    ],
+    "dream_sha256": "3f24768b2a3075ad8cd4be6ada18dadaf695f69ffbb90b6fd38a175459471a82",
+    "libraries": {
+      "libspeexdsp.so.1": "1807fc27993c37d92c7e802baf1829f812f80ed4a4ef635411958012cdfffd56",
+      "libfftw3.so.3": "cd2c5964adadc66703a8c88cd308bf4bf75fc674e6490559482fdbfa182dc6cb",
+      "libpcap.so.0.8": "221fe09f13b357ef354caf2209c886f1c1f8161c5b26ff8ab73afa47dd922f28",
+      "libfdk-aac.so.2": "55442f713dddef67ee27c8e3c3f6f76f5e8fd34d6cb4c1c72770a4e41fb32458",
+      "libsndfile.so.1": "643e4862f5847d6e5ecb442222d93735a6d4190283df26d4b63d104141a9a056"
+    }
+  },
+  "command": [
+    "scripts/listen_kcbs_iq.py",
+    "input.wav",
+    "out",
+    "--recover-sample-clock",
+    "--bundled-pitch",
+    "--stable-music"
+  ],
+  "entrypoints": [
+    "listen_kcbs_iq.py",
+    "receive_drm_iq.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "demod_iq_window.py",
+    "estimate_kcbs_speech.py"
+  ],
+  "verified_complete_evs_words": 0,
+  "clock": {
+    "status": "insufficient_clock_evidence",
+    "survey": {
+      "sample_rate_hz": 12000,
+      "source_frames": 2398720,
+      "windows": 12,
+      "mode": "B",
+      "guard_support": 1.0,
+      "guard": {
+        "early": {
+          "pairs": 666,
+          "ppm": -13.460626185958255,
+          "p10_p90": [
+            -15.251196172248804,
+            -10.964912280701755
+          ]
+        },
+        "late": {
+          "pairs": 666,
+          "ppm": -13.88888888888889,
+          "p10_p90": [
+            -22.883064516129032,
+            -11.62037037037037
+          ]
+        }
+      },
+      "pilot_pairs": {
+        "early": {
+          "750-2250": {
+            "n": 3,
+            "median": -24.7921589964335,
+            "p10_p90": [
+              -77.61423015464666,
+              -4.13341210561763
+            ]
+          },
+          "750-3000": {
+            "n": 3,
+            "median": -16.93623431694707,
+            "p10_p90": [
+              -858.3856036770562,
+              -6.699234875486582
+            ]
+          },
+          "2250-3000": {
+            "n": 6,
+            "median": 55.28407148358384,
+            "p10_p90": [
+              -1625.12449804611,
+              129.26143628677286
+            ]
+          }
+        },
+        "late": {
+          "750-2250": {
+            "n": 4,
+            "median": 42.45042677882793,
+            "p10_p90": [
+              -78.37758922444209,
+              1105.0182344631291
+            ]
+          },
+          "750-3000": {
+            "n": 4,
+            "median": 19.525384579057775,
+            "p10_p90": [
+              -16.336899577370584,
+              783.4466124689648
+            ]
+          },
+          "2250-3000": {
+            "n": 5,
+            "median": -6.655449450893987,
+            "p10_p90": [
+              -38.97413757537531,
+              194.79625420487235
+            ]
+          }
+        }
+      },
+      "qualified": false,
+      "qualification": null,
+      "discovery_ppm": null,
+      "gates": {
+        "guard_support": true,
+        "usable_scale": true,
+        "guard_replication": true,
+        "spectral_support": false,
+        "spectral_replication": false
+      },
+      "pilot_spacing_gates": {
+        "mode_support": true,
+        "spectral_support": false,
+        "usable_scale": false,
+        "spectral_replication": false,
+        "wide_pair_replication": false
+      },
+      "correction_ratio": null
+    },
+    "survey_input_sha256": "39d8c862b82af3797531f4df53c374c220f89e6d95e8c1746000c445633959f0",
+    "channel_input_sha256": "39d8c862b82af3797531f4df53c374c220f89e6d95e8c1746000c445633959f0",
+    "arms": [],
+    "survey_input": "original_container"
+  },
+  "coverage": {
+    "packets": 1677,
+    "units": 413,
+    "groups": 129,
+    "slots_with_any_direct_bits": 8403,
+    "slots_with_mode": 8398,
+    "direct_bits": 1475544,
+    "all_direct_words": 8376,
+    "longest_run": 1920,
+    "wire_witnesses": 13597,
+    "hashes": {
+      "packets.npz": "8e44275ba3f382dbbe4a2ea358c894918bfcaef33d06992efbf3b6a9ca099213",
+      "data_units.npz": "cbffccde12709ced17df18abd4bb7f4c4e3e97fbd37c6f8250538a6d29b7554d",
+      "groups.npz": "919a6f052f788a2fa12fba9cf5d4f3e8ab1cdc4ead671b630de3b6a248d267e4",
+      "direct-slots.npz": "be3f975d9cf0da7f3c5c5f501e109992fa5ba4d595c6fd786856a3e0b142e29a"
+    }
+  },
+  "audio": {
+    "speech": {
+      "wav_sha256": "b50b404a0a87280b1ffc1a42d87d27b57f19a13a20051c681eef0582a20b6cd9",
+      "signed_pcm_sha256": "505ede5b67df1bcd951ada15693fac76291cb443f69f6b302d1467696fdb233f",
+      "independently_matched_samples": 6297600,
+      "original_delivery": "work/original-iq-listening/3205-speech.wav"
+    },
+    "music": {
+      "wav_sha256": "d1dc538a8c9d19102525f18e088dec759f2b5327e20ea756e2b96e2b08591b61",
+      "signed_pcm_sha256": "3c62f2acfb81f8bc2f5a949bc02187a3813e8ec2748ba8756bd91cb56c6bc91f",
+      "independently_matched_samples": 6297600,
+      "original_delivery": "work/original-iq-listening/3205-music.wav"
+    }
+  },
+  "previous": "feb28028d64f12048c84c97df24301124917395e5ad4e6001a73eff4d83a5462",
+  "code": "2f76f6b6c44d5b1f0ae1e91d214d08499b159457ab496625215dfe6029063775",
+  "staging_code": "97b789e479571af92197b127230d5b4126be9a9b795de578f43c43e2c9119bcd"
+}
