@@ -1,0 +1,96 @@
+{
+  "model_sha256": "afe9c8e711f14c0a7d887b5a572b6c11f9ced48e8ff00dde29fd4e440a50065b",
+  "bytes": 51741365,
+  "trees": 96,
+  "nodes": 306336,
+  "leaves": 153216,
+  "six_frozen_inputs": {
+    "mixed-a": {
+      "verified_direct_words": 4680,
+      "identical_float64_amplitude_and_floor_values": 205920,
+      "identical_signed_samples": 2995200,
+      "signed_pcm_sha256": "06f1aed250d2f6fd6f7f47892ec43b0028349cc66ee166a41074f9522129b6af"
+    },
+    "mixed-b": {
+      "verified_direct_words": 4680,
+      "identical_float64_amplitude_and_floor_values": 205920,
+      "identical_signed_samples": 2995200,
+      "signed_pcm_sha256": "06f1aed250d2f6fd6f7f47892ec43b0028349cc66ee166a41074f9522129b6af"
+    },
+    "fresh-a": {
+      "verified_direct_words": 4000,
+      "identical_float64_amplitude_and_floor_values": 176000,
+      "identical_signed_samples": 2560000,
+      "signed_pcm_sha256": "899c2c956219f0fe2c45ab2baf82c4b0c668d535b5fb521daff14f2ff748c7fe"
+    },
+    "fresh-b": {
+      "verified_direct_words": 4000,
+      "identical_float64_amplitude_and_floor_values": 176000,
+      "identical_signed_samples": 2560000,
+      "signed_pcm_sha256": "899c2c956219f0fe2c45ab2baf82c4b0c668d535b5fb521daff14f2ff748c7fe"
+    },
+    "3205": {
+      "verified_direct_words": 600,
+      "identical_float64_amplitude_and_floor_values": 26400,
+      "identical_signed_samples": 384000,
+      "signed_pcm_sha256": "d1f3ad446a062b8fbf769236c7fbbdbaa89131ed3163a6d9ce30b47047c7a786"
+    },
+    "6140": {
+      "verified_direct_words": 600,
+      "identical_float64_amplitude_and_floor_values": 26400,
+      "identical_signed_samples": 384000,
+      "signed_pcm_sha256": "d1f3ad446a062b8fbf769236c7fbbdbaa89131ed3163a6d9ce30b47047c7a786"
+    }
+  },
+  "raw_receptions": {
+    "real-crop": {
+      "iq_sha256": "c3a47ab1cbe110e3cb428660273dc3204acad4dd489a1a2d0509b5c49fa7190c",
+      "consumed_pairs": 360000,
+      "words": 600,
+      "contiguous_runs": 1,
+      "silent_gap_samples": 0,
+      "signed_wav_files": [
+        "8d908063a693d78ff02305936cfcac2fcaa8663a109a6fc3c88242708714dac5"
+      ],
+      "independently_rendered_runs": null
+    },
+    "6140-crop": {
+      "iq_sha256": "9f708e4e206605ad934d9dcddeb183b7f0a011f631b7a998674aa74c5662c6ab",
+      "consumed_pairs": 360000,
+      "words": 600,
+      "contiguous_runs": 1,
+      "silent_gap_samples": 0,
+      "signed_wav_files": [
+        "8d908063a693d78ff02305936cfcac2fcaa8663a109a6fc3c88242708714dac5"
+      ],
+      "independently_rendered_runs": null
+    },
+    "3205-full": {
+      "iq_sha256": "c3a47ab1cbe110e3cb428660273dc3204acad4dd489a1a2d0509b5c49fa7190c",
+      "consumed_pairs": 360000,
+      "words": 1320,
+      "contiguous_runs": 1,
+      "silent_gap_samples": 0,
+      "signed_wav_files": [
+        "bc1f4f1554a91dd9b9d077d18d1f29dc3138f5abc87200877aae526908e5d005"
+      ],
+      "independently_rendered_runs": null
+    },
+    "gap-nov19": {
+      "iq_sha256": "ebfab80f511044e48966836b70516505c8ecccfce31c49277c9eae92908b3042",
+      "consumed_pairs": 62746880,
+      "words": 2771,
+      "contiguous_runs": 14,
+      "silent_gap_samples": 338560,
+      "signed_wav_files": [
+        "389184815d909d11791ece5602e71b91140e6eb2bbc764bcff7dc3898c939254"
+      ],
+      "independently_rendered_runs": 14
+    }
+  },
+  "full_vs_cropped": {
+    "unconditional_excerpt_pcm_sha256": "9e1d23f72f0c015ab3c98042e0187d9451d5c747e89dba4b811c1e42ca854c63",
+    "identical_signed_samples_vs_crop": 853,
+    "total_compared": 384000
+  }
+}
