@@ -1,0 +1,738 @@
+{
+  "protocol": "3a983cb4fa4a7f3ddc71feb4eb27b74874b595ec5969c2c77b9ea3c498dfad15",
+  "code": "df4d631a570dc706041159a1e30144b8727fd2ae4af9b2514aee3a721ae8a1b1",
+  "controls": {
+    "authored": {
+      "complete": {
+        "blocks": 2,
+        "runs": 2,
+        "longest": 1,
+        "records": {
+          "strict": [],
+          "extended": []
+        }
+      },
+      "terminal_packet": {
+        "blocks": 4,
+        "runs": 1,
+        "longest": 4,
+        "records": {
+          "strict": [
+            {
+              "ticks": [
+                12884901887,
+                0
+              ],
+              "text": "오늘의 방송입니다",
+              "crc": "c792",
+              "header": "2102"
+            }
+          ],
+          "extended": [
+            {
+              "ticks": [
+                12884901887,
+                0
+              ],
+              "text": "오늘의 방송입니다",
+              "crc": "c792",
+              "header": "2102"
+            }
+          ]
+        }
+      },
+      "extra": [
+        {
+          "counter": 4294967295,
+          "phase": 1,
+          "tick": 12884901886,
+          "received_packet_ordinals": [
+            0,
+            2,
+            3
+          ],
+          "witnesses": 1,
+          "literal_tail_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        {
+          "counter": 4294967295,
+          "phase": 2,
+          "tick": 12884901887,
+          "received_packet_ordinals": [
+            0,
+            2,
+            3
+          ],
+          "witnesses": 1,
+          "literal_tail_sha256": "3d86ad0675bf4bda8b799c7fcc9a034f234da425e743550c45a3cbd989b33616"
+        }
+      ],
+      "assigned_ticks": 4,
+      "partial_without_last_packet": 0,
+      "packet3_witness_checks": 4
+    },
+    "wrong_text_crc": {
+      "complete": {
+        "blocks": 2,
+        "runs": 2,
+        "longest": 1,
+        "records": {
+          "strict": [],
+          "extended": []
+        }
+      },
+      "terminal_packet": {
+        "blocks": 4,
+        "runs": 1,
+        "longest": 4,
+        "records": {
+          "strict": [],
+          "extended": []
+        }
+      },
+      "extra": [
+        {
+          "counter": 4294967295,
+          "phase": 1,
+          "tick": 12884901886,
+          "received_packet_ordinals": [
+            0,
+            2,
+            3
+          ],
+          "witnesses": 1,
+          "literal_tail_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        {
+          "counter": 4294967295,
+          "phase": 2,
+          "tick": 12884901887,
+          "received_packet_ordinals": [
+            0,
+            2,
+            3
+          ],
+          "witnesses": 1,
+          "literal_tail_sha256": "3d86ad0675bf4bda8b799c7fcc9a034f234da425e743550c45a3cbd989b33616"
+        }
+      ],
+      "assigned_ticks": 4,
+      "partial_without_last_packet": 0,
+      "packet3_witness_checks": 4
+    },
+    "packet3_loss": {
+      "complete": {
+        "blocks": 2,
+        "runs": 2,
+        "longest": 1,
+        "records": {
+          "strict": [],
+          "extended": []
+        }
+      },
+      "terminal_packet": {
+        "blocks": 3,
+        "runs": 2,
+        "longest": 2,
+        "records": {
+          "strict": [],
+          "extended": []
+        }
+      },
+      "extra": [
+        {
+          "counter": 4294967295,
+          "phase": 1,
+          "tick": 12884901886,
+          "received_packet_ordinals": [
+            0,
+            2,
+            3
+          ],
+          "witnesses": 1,
+          "literal_tail_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        }
+      ],
+      "assigned_ticks": 4,
+      "partial_without_last_packet": 1,
+      "packet3_witness_checks": 3
+    }
+  },
+  "inputs": {
+    "member": {
+      "input_sha256": "bda3f500aaab2032de0e93c493e87650767be1504b29085679cf7082e4b5b952",
+      "source": "3205.wav",
+      "service": [
+        {
+          "service_id": "A00002",
+          "short_id": 0,
+          "audio_ca": 0,
+          "language_code": 0,
+          "service": "data",
+          "service_descriptor": 0,
+          "data_ca": 0,
+          "count": 3404
+        }
+      ],
+      "paths": 57,
+      "packet_witnesses": 122300,
+      "packets": 13446,
+      "complete_units": 3357,
+      "complete_groups": 1113,
+      "total_usable_22octet_words": 67224,
+      "direct_octet_indices": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        8,
+        9,
+        11,
+        12,
+        14,
+        15,
+        17,
+        18,
+        20,
+        21,
+        23,
+        24,
+        26,
+        27,
+        29,
+        30,
+        32
+      ],
+      "literals": {
+        "complete": {
+          "blocks": 3357,
+          "runs": 15,
+          "longest": 796,
+          "records": {
+            "strict": [],
+            "extended": []
+          }
+        },
+        "terminal_packet": {
+          "blocks": 3362,
+          "runs": 11,
+          "longest": 796,
+          "records": {
+            "strict": [],
+            "extended": []
+          }
+        },
+        "extra": [
+          {
+            "counter": 43908155,
+            "phase": 0,
+            "tick": 131724465,
+            "received_packet_ordinals": [
+              0,
+              2,
+              3
+            ],
+            "witnesses": 6,
+            "literal_tail_sha256": "7f5075adffccd3c75c689b210e061261b13f955d34b1df7e2aab005ec30f8166"
+          },
+          {
+            "counter": 43908227,
+            "phase": 2,
+            "tick": 131724683,
+            "received_packet_ordinals": [
+              0,
+              1,
+              3
+            ],
+            "witnesses": 3,
+            "literal_tail_sha256": "f675a31c348d3eaed71e44f37422648e2d9044846f90f9d04e4cae42bb2cba8a"
+          },
+          {
+            "counter": 43908228,
+            "phase": 1,
+            "tick": 131724685,
+            "received_packet_ordinals": [
+              0,
+              2,
+              3
+            ],
+            "witnesses": 3,
+            "literal_tail_sha256": "59b914d817ea776b4a2599a347df7a18939014e0b1cedbe645b79dfa2eaf2b32"
+          },
+          {
+            "counter": 43908300,
+            "phase": 0,
+            "tick": 131724900,
+            "received_packet_ordinals": [
+              0,
+              2,
+              3
+            ],
+            "witnesses": 4,
+            "literal_tail_sha256": "71e020b7ee3287c3edea0a1416904400645a5597a8eb9bc72581673ee40506b9"
+          },
+          {
+            "counter": 43908938,
+            "phase": 2,
+            "tick": 131726816,
+            "received_packet_ordinals": [
+              0,
+              1,
+              3
+            ],
+            "witnesses": 9,
+            "literal_tail_sha256": "a2fc0c47c3401a562c2d061f5119952a578deca878ed70d2e3e30a6b724d7a5f"
+          }
+        ],
+        "assigned_ticks": 3363,
+        "partial_without_last_packet": 1,
+        "packet3_witness_checks": 30564
+      },
+      "roles": {
+        "0": {
+          "full_direct_22octet_words": 16807,
+          "complete_33octet_words": 0,
+          "issue4_supported_mode_family_on_full_direct": 3591,
+          "all_three_early_octets_direct": 0,
+          "any_of_three_direct": 0
+        },
+        "1": {
+          "full_direct_22octet_words": 16806,
+          "complete_33octet_words": 0,
+          "issue4_supported_mode_family_on_full_direct": 3620,
+          "all_three_early_octets_direct": 0,
+          "any_of_three_direct": 0
+        },
+        "2": {
+          "full_direct_22octet_words": 16804,
+          "complete_33octet_words": 0,
+          "issue4_supported_mode_family_on_full_direct": 3562,
+          "all_three_early_octets_direct": 0,
+          "any_of_three_direct": 0
+        },
+        "3": {
+          "full_direct_22octet_words": 16807,
+          "complete_33octet_words": 0,
+          "issue4_supported_mode_family_on_full_direct": 3574,
+          "all_three_early_octets_direct": 0,
+          "any_of_three_direct": 0
+        }
+      },
+      "verified_codec_words": 0,
+      "native_audio": {
+        "supplied_words": 0,
+        "pcm_samples": 0,
+        "runs": [],
+        "reason": "KCBS application payload has no verified complete EVS words in this receiver."
+      },
+      "certificate": "a77f0375666095ad947929b974b5415b1ff4b5cea6883e8d577b38528a10c145",
+      "packet_snapshot": "215bdf7807a35ddfd94886108a196ce090dbac3f9bb3733d0d862624ae917edc",
+      "native_ledger": "bdfcf780f5db269af9537c5626b2bc16dc2e98d57926ff856669900597b57e23",
+      "projection": "3cfa51f979867ea57ce65b6c7682210ca40a7e4492697690a81b5d3f2f9a591b"
+    },
+    "original-3205": {
+      "input_sha256": "39d8c862b82af3797531f4df53c374c220f89e6d95e8c1746000c445633959f0",
+      "source": "web888.web-sdr.net_2026-11-15T10_58_00Z_3205.00_iq.wav",
+      "service": [
+        {
+          "service_id": "A00002",
+          "short_id": 0,
+          "audio_ca": 0,
+          "language_code": 0,
+          "service": "data",
+          "service_descriptor": 0,
+          "data_ca": 0,
+          "count": 496
+        }
+      ],
+      "paths": 15,
+      "packet_witnesses": 13597,
+      "packets": 1677,
+      "complete_units": 413,
+      "complete_groups": 129,
+      "total_usable_22octet_words": 8376,
+      "direct_octet_indices": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        8,
+        9,
+        11,
+        12,
+        14,
+        15,
+        17,
+        18,
+        20,
+        21,
+        23,
+        24,
+        26,
+        27,
+        29,
+        30,
+        32
+      ],
+      "literals": {
+        "complete": {
+          "blocks": 413,
+          "runs": 23,
+          "longest": 96,
+          "records": {
+            "strict": [],
+            "extended": []
+          }
+        },
+        "terminal_packet": {
+          "blocks": 420,
+          "runs": 18,
+          "longest": 96,
+          "records": {
+            "strict": [],
+            "extended": []
+          }
+        },
+        "extra": [
+          {
+            "counter": 43004928,
+            "phase": 0,
+            "tick": 129014784,
+            "received_packet_ordinals": [
+              0,
+              2,
+              3
+            ],
+            "witnesses": 9,
+            "literal_tail_sha256": "914714715cd814fda704ed40c15ac11b6f9692759cdd6c69d38992e0c013051e"
+          },
+          {
+            "counter": 43004982,
+            "phase": 1,
+            "tick": 129014947,
+            "received_packet_ordinals": [
+              0,
+              2,
+              3
+            ],
+            "witnesses": 8,
+            "literal_tail_sha256": "37d9d7c520d128def9215f9f2eced6d4453d62c326089c50527588e0cf84eb69"
+          },
+          {
+            "counter": 43004988,
+            "phase": 2,
+            "tick": 129014966,
+            "received_packet_ordinals": [
+              0,
+              2,
+              3
+            ],
+            "witnesses": 2,
+            "literal_tail_sha256": "3466e10e17ddd7bafe112f125e5787cf75157de9e4dca5b90e81b3ccaa79337d"
+          },
+          {
+            "counter": 43004990,
+            "phase": 0,
+            "tick": 129014970,
+            "received_packet_ordinals": [
+              0,
+              3
+            ],
+            "witnesses": 1,
+            "literal_tail_sha256": "74ab13c22814b9bbec573c3d7c0933a43be3cfe09eead4a3a40678750e85b4e8"
+          },
+          {
+            "counter": 43004994,
+            "phase": 1,
+            "tick": 129014983,
+            "received_packet_ordinals": [
+              0,
+              1,
+              3
+            ],
+            "witnesses": 7,
+            "literal_tail_sha256": "34cd6eef9b9f06ee22bf2f8eb08ebb0420eec560d7f0b44dfee03628251abf6e"
+          },
+          {
+            "counter": 43005009,
+            "phase": 1,
+            "tick": 129015028,
+            "received_packet_ordinals": [
+              0,
+              1,
+              3
+            ],
+            "witnesses": 1,
+            "literal_tail_sha256": "87467475369d3bd5f78931bee3aadb797f2fb47b06907fb54d9a8cb7a3dfb09e"
+          },
+          {
+            "counter": 43005039,
+            "phase": 1,
+            "tick": 129015118,
+            "received_packet_ordinals": [
+              0,
+              2,
+              3
+            ],
+            "witnesses": 1,
+            "literal_tail_sha256": "6fd1db848b5cee81dacbc253a217c4ac863de028fac7d25ee3a2a779664765ca"
+          }
+        ],
+        "assigned_ticks": 422,
+        "partial_without_last_packet": 2,
+        "packet3_witness_checks": 3414
+      },
+      "roles": {
+        "0": {
+          "full_direct_22octet_words": 2096,
+          "complete_33octet_words": 0,
+          "issue4_supported_mode_family_on_full_direct": 778,
+          "all_three_early_octets_direct": 0,
+          "any_of_three_direct": 0
+        },
+        "1": {
+          "full_direct_22octet_words": 2093,
+          "complete_33octet_words": 0,
+          "issue4_supported_mode_family_on_full_direct": 775,
+          "all_three_early_octets_direct": 0,
+          "any_of_three_direct": 0
+        },
+        "2": {
+          "full_direct_22octet_words": 2091,
+          "complete_33octet_words": 0,
+          "issue4_supported_mode_family_on_full_direct": 772,
+          "all_three_early_octets_direct": 0,
+          "any_of_three_direct": 0
+        },
+        "3": {
+          "full_direct_22octet_words": 2096,
+          "complete_33octet_words": 0,
+          "issue4_supported_mode_family_on_full_direct": 790,
+          "all_three_early_octets_direct": 0,
+          "any_of_three_direct": 0
+        }
+      },
+      "verified_codec_words": 0,
+      "native_audio": {
+        "supplied_words": 0,
+        "pcm_samples": 0,
+        "runs": [],
+        "reason": "KCBS application payload has no verified complete EVS words in this receiver."
+      },
+      "certificate": "1bf4fcb3cf8ab5997f6e6c47fbdd1ff00fb702d49d29a420c577af26ca017e34",
+      "packet_snapshot": "8e44275ba3f382dbbe4a2ea358c894918bfcaef33d06992efbf3b6a9ca099213",
+      "native_ledger": "eab61c0427742a97f67972737bf35e2d84716c3390dab73dde056ce59f7df1cb",
+      "projection": "be3f975d9cf0da7f3c5c5f501e109992fa5ba4d595c6fd786856a3e0b142e29a"
+    },
+    "original-6140": {
+      "input_sha256": "b89fe1a2e518064c59fbd8fa4c97a8f297337ab8ac49044879d7d6d3c7c6718b",
+      "source": "6140you.wav",
+      "service": [
+        {
+          "service_id": "A00002",
+          "short_id": 0,
+          "audio_ca": 0,
+          "language_code": 0,
+          "service": "data",
+          "service_descriptor": 0,
+          "data_ca": 0,
+          "count": 723
+        }
+      ],
+      "paths": 17,
+      "packet_witnesses": 12461,
+      "packets": 1904,
+      "complete_units": 465,
+      "complete_groups": 134,
+      "total_usable_22octet_words": 9512,
+      "direct_octet_indices": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        8,
+        9,
+        11,
+        12,
+        14,
+        15,
+        17,
+        18,
+        20,
+        21,
+        23,
+        24,
+        26,
+        27,
+        29,
+        30,
+        32
+      ],
+      "literals": {
+        "complete": {
+          "blocks": 465,
+          "runs": 57,
+          "longest": 28,
+          "records": {
+            "strict": [],
+            "extended": []
+          }
+        },
+        "terminal_packet": {
+          "blocks": 473,
+          "runs": 55,
+          "longest": 55,
+          "records": {
+            "strict": [],
+            "extended": []
+          }
+        },
+        "extra": [
+          {
+            "counter": 43790432,
+            "phase": 1,
+            "tick": 131371297,
+            "received_packet_ordinals": [
+              0,
+              1,
+              3
+            ],
+            "witnesses": 2,
+            "literal_tail_sha256": "a48d3ce1eb7b2edad7e8f183348fb266adac6792aaf672dad15af08c5d027a46"
+          },
+          {
+            "counter": 43790434,
+            "phase": 1,
+            "tick": 131371303,
+            "received_packet_ordinals": [
+              0,
+              1,
+              3
+            ],
+            "witnesses": 3,
+            "literal_tail_sha256": "427be9333922b97874766076461c80fc41f91963fdd5b1774d6f0e0b63fa03b3"
+          },
+          {
+            "counter": 43790444,
+            "phase": 2,
+            "tick": 131371334,
+            "received_packet_ordinals": [
+              0,
+              1,
+              3
+            ],
+            "witnesses": 2,
+            "literal_tail_sha256": "c652d720f1ac2f230a10353a9401b1b4cc2845c8e55725751cbde1c2711401fd"
+          },
+          {
+            "counter": 43790471,
+            "phase": 0,
+            "tick": 131371413,
+            "received_packet_ordinals": [
+              0,
+              2,
+              3
+            ],
+            "witnesses": 8,
+            "literal_tail_sha256": "0ca140f7c945fde723ac9bbc696477c70bcc7772a95a485cb0006e2431993cec"
+          },
+          {
+            "counter": 43790535,
+            "phase": 0,
+            "tick": 131371605,
+            "received_packet_ordinals": [
+              0,
+              2,
+              3
+            ],
+            "witnesses": 7,
+            "literal_tail_sha256": "4ee96cb59c1e9a7eb0b3abca2fded30eef066a5c96114d0600a71747f2e40738"
+          },
+          {
+            "counter": 43790551,
+            "phase": 0,
+            "tick": 131371653,
+            "received_packet_ordinals": [
+              0,
+              1,
+              3
+            ],
+            "witnesses": 3,
+            "literal_tail_sha256": "45584937e6f4d17c2b7b6414bd918e275a0ec6c310ffdf28c431a02fafdb566e"
+          },
+          {
+            "counter": 43790593,
+            "phase": 1,
+            "tick": 131371780,
+            "received_packet_ordinals": [
+              0,
+              2,
+              3
+            ],
+            "witnesses": 3,
+            "literal_tail_sha256": "a3f4d43f4770f10788d17afb99a938dd227b03c745bd97e4a334557f1b892cee"
+          },
+          {
+            "counter": 43790622,
+            "phase": 0,
+            "tick": 131371866,
+            "received_packet_ordinals": [
+              0,
+              2,
+              3
+            ],
+            "witnesses": 1,
+            "literal_tail_sha256": "a1343751cfb5d42a716bccec4878c2c0e6a5a0f1070cd2d539fa83c6d776052f"
+          }
+        ],
+        "assigned_ticks": 483,
+        "partial_without_last_packet": 10,
+        "packet3_witness_checks": 3108
+      },
+      "roles": {
+        "0": {
+          "full_direct_22octet_words": 2383,
+          "complete_33octet_words": 0,
+          "issue4_supported_mode_family_on_full_direct": 1670,
+          "all_three_early_octets_direct": 0,
+          "any_of_three_direct": 0
+        },
+        "1": {
+          "full_direct_22octet_words": 2379,
+          "complete_33octet_words": 0,
+          "issue4_supported_mode_family_on_full_direct": 1676,
+          "all_three_early_octets_direct": 0,
+          "any_of_three_direct": 0
+        },
+        "2": {
+          "full_direct_22octet_words": 2373,
+          "complete_33octet_words": 0,
+          "issue4_supported_mode_family_on_full_direct": 1651,
+          "all_three_early_octets_direct": 0,
+          "any_of_three_direct": 0
+        },
+        "3": {
+          "full_direct_22octet_words": 2377,
+          "complete_33octet_words": 0,
+          "issue4_supported_mode_family_on_full_direct": 1656,
+          "all_three_early_octets_direct": 0,
+          "any_of_three_direct": 0
+        }
+      },
+      "verified_codec_words": 0,
+      "native_audio": {
+        "supplied_words": 0,
+        "pcm_samples": 0,
+        "runs": [],
+        "reason": "KCBS application payload has no verified complete EVS words in this receiver."
+      },
+      "certificate": "0358f587a0f8556d70bb95f3f1a9fc498438b7f21b6de4585e27dffc6091704a",
+      "packet_snapshot": "3904c5620de514488c55743da0236fcc0211d3609149a228fa32c5df2d5d07c1",
+      "native_ledger": "e3a46727b279c9adf9dbbcf1a33d80a0e454474992fb178bbf50bcc2667c4fcb",
+      "projection": "2254c974213ac339854fa11b75ee15846e85013b52c04361f7788ddabfbf39e7"
+    }
+  }
+}

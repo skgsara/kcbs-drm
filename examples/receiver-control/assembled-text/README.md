@@ -1,5 +1,7 @@
 # Literal text in assembled data units
 
+Reading the text tail from a separately verified fourth packet also works when an earlier packet in its data unit is missing. On ten independently recorded broadcasts this exposed 199 additional literal blocks. Neither public grammar recovered a full text record from the added bytes. [Member and original recording checks](partial-tail/README.md) · [Seven additional recordings](partial-tail/other-receptions/README.md)
+
 Combining the same IQ recording’s CRC-valid packet observations extended the literal-text scan to 389 blocks at 3205 kHz and 453 at 6140 kHz. The two scans found zero records passing the scrolling-text CRC and framing checks. Each block is the 16 bytes at offsets 698–713 in one complete 716-byte data unit.
 
 | Recording | Primary native triples, blocks | Primary complete assembled units, blocks | Three-pass complete assembled units, blocks | Extra blocks over native scan | Complete literal records |
