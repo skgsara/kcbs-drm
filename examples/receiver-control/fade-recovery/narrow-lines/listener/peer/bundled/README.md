@@ -1,5 +1,7 @@
 # Edogawa from the bundled IQ and models
 
+The current quick start also enables the station-trained speech correction. It reproduced every speech sample from a separate render of the previous Edogawa reception. [Four-option command and full results](station/README.md)
+
 This command read the complete three-minute Edogawa 6140 kHz recording and produced both signed listening WAVs. It works with the bundled speech models and the stable music option. The verified command ran with ONNX, ONNX Runtime and protobuf imports disabled, and with Python opening an ONNX graph denied. [Input IQ](../../../../../../nov27/validation/swb-gsc/7l4iou-6140-20261128T0002Z-iq48.flac) · [Complete results](results.json)
 
 ```sh

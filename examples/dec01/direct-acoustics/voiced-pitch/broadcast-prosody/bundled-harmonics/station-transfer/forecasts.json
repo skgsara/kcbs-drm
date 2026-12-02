@@ -1,0 +1,371 @@
+{
+  "protocol": "3d26f4c73ace09c143deea55f9764e13fba0f343b2c27afc0c699dbecd08f672",
+  "code": "42fad982768433d5f6b52337fda4ff466caafab0981e74827d8e3712178ec58c",
+  "model": {
+    "weights.npz": "62a8c3a217b8fb98955f0fe6a692b6de9bdad1e3eb8fcd1ab187cc1e6f9f6a2f",
+    "training.json": "75276b9aa2f7b0177b8e92e1404d28df298436bea46170a4902927e4a3d119ab",
+    "held.json": "d19ca099673ad9dc78438777509a6cf00e862bb80cc60aeef4536a0766640032"
+  },
+  "bundle": "f040f016a785f5093d8a51e10047cfec73ab03bcea7641036ec20400ce8a03fe",
+  "station_application": "ff584d8d03dccb89914dcb3467a964ff263f770a5c58ea50bc0526772bed7954",
+  "studio_parity": {
+    "source": "0c28fe8025631ac3d080316a8dda2260a1da1a998484a3abc6623770f0a4a51e",
+    "pcm": "b4b7a8dd728dffcd66050f7ae5aa17bd186acfba8f7fd054008bbeaaead08cd5",
+    "samples": 1920000
+  },
+  "native_sources": {
+    "nov28": {
+      "inputs": {
+        "baseline": {
+          "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/nov28-received.wav",
+          "sha256": "b919bf7cc4c886d48bbdec5248144ad0c6c859653c64917ab6b7567e9a9680a5",
+          "harmonic_words": 3150,
+          "gain": 0.4743555987560411,
+          "maximum_signed_magnitude": 31456
+        },
+        "direct": {
+          "path": "work/dec02-spectrum/programme-listening/expanded/cf32/radio/transport/direct-slots.npz",
+          "sha256": "a137bf937225c6ccb82d09fa8f7afd2426a6f0cb779ac54a14726b861e30e22e"
+        },
+        "first": 2634849060
+      },
+      "arms": {
+        "received": {
+          "pcm": "1c00e8a38c0bf16bcd17dc6778e263c13ac4c42fb5dba6e07728c06a83c049af",
+          "samples": 9497600,
+          "gain": 1.0,
+          "peak": 14722,
+          "filled_silent_words": 0,
+          "rails": 0
+        },
+        "rotated": {
+          "pcm": "d41ee29d8078d9419567e4f7c2e9cdfa2a4b1c99002b9c5399c48703f16eb2ad",
+          "samples": 9497600,
+          "gain": 0.4645964398274465,
+          "peak": 31456,
+          "filled_silent_words": 0,
+          "rails": 0
+        },
+        "shuffled": {
+          "pcm": "8151adb3fd9a629b684c783e5d368e295b3d2b0530fd74a2e58be0f28a91dfe1",
+          "samples": 9497600,
+          "gain": 1.0,
+          "peak": 24131,
+          "filled_silent_words": 0,
+          "rails": 0
+        }
+      },
+      "baseline_pcm": "5dc88b28adff51d08dd50839b544672e303d6e6f96f6734b07f880db63d05530",
+      "signed_wav_sha256": "18460851b3d52e2427a8464a406cac2fdcd18a9fe5a1234af87b139b2f940332"
+    },
+    "kss": {
+      "inputs": {
+        "baseline": {
+          "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/kss-received.wav",
+          "sha256": "a070b0e4b7a686f49d799da851d6ef890011dd601364b28a51fc115ba6f930b9",
+          "harmonic_words": 2377,
+          "gain": 0.34314126622711166,
+          "maximum_signed_magnitude": 31456
+        },
+        "direct": {
+          "path": "work/dec02-spectrum/kss-readback-labelled/programme-slots.npz",
+          "sha256": "b74df0ff4b55cf511dcc2451a8da62177e64788701bc6e6b5edc59072a7c6d68"
+        },
+        "first": 90000000
+      },
+      "arms": {
+        "received": {
+          "pcm": "43f1c74dd7834d5ee53577a9cfb3035d6e9230f7b9dbae5cfbe9974dc44ed51a",
+          "samples": 4838400,
+          "gain": 1.0,
+          "peak": 15571,
+          "filled_silent_words": 0,
+          "rails": 0
+        },
+        "rotated": {
+          "pcm": "f78d7a9bfb4445f3f52bac29a932f4476f438a356cd1ce45b739d086a27e2a23",
+          "samples": 4838400,
+          "gain": 0.8324229762481451,
+          "peak": 31456,
+          "filled_silent_words": 0,
+          "rails": 0
+        },
+        "shuffled": {
+          "pcm": "f4c47f5187d4483a5935d398eda14613ed2cb421ad3328323c92e8ef14229c5f",
+          "samples": 4838400,
+          "gain": 1.0,
+          "peak": 27254,
+          "filled_silent_words": 0,
+          "rails": 0
+        }
+      },
+      "baseline_pcm": "cb810239f92f8a7fc9d7ecb3fe03694d3efbda77244c7634580f9c50ab85e260"
+    },
+    "fleurs": {
+      "inputs": {
+        "baseline": {
+          "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/fleurs-received.wav",
+          "sha256": "e324d658a44417c1b1593da7f1af57d91e5270401ff0818b4c5cf41ca85f0a9a",
+          "harmonic_words": 3336,
+          "gain": 0.23189432636132631,
+          "maximum_signed_magnitude": 31456
+        },
+        "direct": {
+          "path": "work/dec02-spectrum/korean-readback/bandwidth-control/a/programme-slots.npz",
+          "sha256": "5468426696ddec7afb5b202d9560b8086cc8eb85645a569a2e9210abdbcf6328"
+        },
+        "first": 90000000
+      },
+      "arms": {
+        "received": {
+          "pcm": "f0c8e49140670608369c88f9828fcd2d3fd468fba1679bba054785072f25d89e",
+          "samples": 10022400,
+          "gain": 1.0,
+          "peak": 17756,
+          "filled_silent_words": 0,
+          "rails": 0
+        },
+        "rotated": {
+          "pcm": "3fd4302931c27990a635ed1aba462a0acab6480f1627cde08c102f39c30fe63b",
+          "samples": 10022400,
+          "gain": 0.7237937451003246,
+          "peak": 31456,
+          "filled_silent_words": 0,
+          "rails": 0
+        },
+        "shuffled": {
+          "pcm": "90af79786abfb3050aa85018b7f66c254024e2844fbead761a3e0799d2643f7f",
+          "samples": 10022400,
+          "gain": 1.0,
+          "peak": 27593,
+          "filled_silent_words": 0,
+          "rails": 0
+        }
+      },
+      "baseline_pcm": "2e266e17a4e84e603b736962edeb7818f63dbc1bc541fc743d2de3b4eee541c5"
+    }
+  },
+  "station_holdouts": {
+    "nov15-6420": {
+      "identity": {
+        "day": 15,
+        "t": 6420,
+        "role": "nov15-validation",
+        "source": "148c92eaa3a22d4c0805d96ac20f8892c37809e40c6d97843b4c61316f543bcb",
+        "encoded": "04c9b0186bbd75e51d2abddff58fb1fe03ffba198cb134c6bba6763cd717d234",
+        "masked": "048a615e30f091df239649f1fa4cca21746c712257392a41bcc4577fd870dabc",
+        "receiver": "1b39d2862e6dc91ae352a13613830ad6c893afaed1e30da5f5745871ddd36f8e",
+        "stock": "e24843819c6b041fa5575822f5dba1f1ec83f7a3461e6c88fc198431a21f9f84",
+        "signalled_bandwidth": {
+          "SWB": 587,
+          "WB": 613
+        },
+        "released": "688bb521c405528429c00f70bb6e2fe8f6b913774e00d4853ae43b2b479c2271",
+        "context": "688bb521c405528429c00f70bb6e2fe8f6b913774e00d4853ae43b2b479c2271",
+        "harmonic_words": 215
+      },
+      "arms": {
+        "received": {
+          "pcm": "af65bad7df0765d7b288d5cac8bf13033deb4a3c00d87fe041c472b5f17af799",
+          "samples": 768000,
+          "gain": 1.0,
+          "peak": 14556,
+          "filled_silent_words": 0,
+          "rails": 0
+        },
+        "rotated": {
+          "pcm": "92702448c84e908e74bee9e827e838e9b347c68740b7b930d2139e61ae06787d",
+          "samples": 768000,
+          "gain": 0.44357994756869484,
+          "peak": 31456,
+          "filled_silent_words": 0,
+          "rails": 0
+        },
+        "shuffled": {
+          "pcm": "42ecf1d51c1975eb6f769aee829e96296e868a17b73a0f5b1939c7a2779f313f",
+          "samples": 768000,
+          "gain": 1.0,
+          "peak": 23910,
+          "filled_silent_words": 0,
+          "rails": 0
+        }
+      }
+    },
+    "nov15-13620": {
+      "identity": {
+        "day": 15,
+        "t": 13620,
+        "role": "nov15-validation",
+        "source": "4011c6d7ef20614c76eb1811098c02e64add39100bb517b2a273bd6d73b12121",
+        "encoded": "b958321115bd9cc6c0521ca384366c716cfffbdcb9536686ea4dc798beb01e14",
+        "masked": "40845c8d5e7036a66b7719f39c365794a24ff9bcf852b24864daa3b7962045a3",
+        "receiver": "b5fdca57e89ef40585169e25a97947375bc644ebd6bf2f9fd18eead6e8925257",
+        "stock": "f9a3dc3cd79039dbe27fadcd190b622b04c065b23a73c8dced18b16ecaa83134",
+        "signalled_bandwidth": {
+          "SWB": 1200
+        },
+        "released": "040f8af04702f38dd55d69207204d6d0d18ba4ffa793e4b017b468deba6b4285",
+        "context": "040f8af04702f38dd55d69207204d6d0d18ba4ffa793e4b017b468deba6b4285",
+        "harmonic_words": 357
+      },
+      "arms": {
+        "received": {
+          "pcm": "b1590e8410ea30a1962b06c73fd90a6f225e605e96bf46fd0f5a83103510f6ee",
+          "samples": 768000,
+          "gain": 1.0,
+          "peak": 16346,
+          "filled_silent_words": 0,
+          "rails": 0
+        },
+        "rotated": {
+          "pcm": "6a75e7df7767d37267459d62e543559f1b0eaf62e6a687222b753dfbe3d005d6",
+          "samples": 768000,
+          "gain": 0.9390747045199596,
+          "peak": 31456,
+          "filled_silent_words": 0,
+          "rails": 0
+        },
+        "shuffled": {
+          "pcm": "279911d099106380694d33a29f9ae328e0f104a88825495d2d7538a39e05bbfb",
+          "samples": 768000,
+          "gain": 1.0,
+          "peak": 24493,
+          "filled_silent_words": 0,
+          "rails": 0
+        }
+      }
+    },
+    "nov15-20820": {
+      "identity": {
+        "day": 15,
+        "t": 20820,
+        "role": "nov15-validation",
+        "source": "f2f84c8b45c3c06a4cbe5dc975d39da783bf610e3b667a1475a146ba15b29c3e",
+        "encoded": "125994a33902b4b7dd1e44ab377a1838ca3a12834c39689b13151a5e7ae6ec6c",
+        "masked": "e3950cdd5b03de5b26d52e7a8bbb54bc6c40adcf3d8e116ac66b41823dec68ac",
+        "receiver": "c8f580fd059263360043430bdfe4f71d20ead67663b1462990e449c833324507",
+        "stock": "1779fc6be412ad543af74d6b7e9f9b9f9208a5be7183e22f4c8ff5dc44dd52d8",
+        "signalled_bandwidth": {
+          "SWB": 1200
+        },
+        "released": "498a7cb2fef5cbe006a1f4b3cfd6535ff272068909b33eaee3ad1254b2559289",
+        "context": "498a7cb2fef5cbe006a1f4b3cfd6535ff272068909b33eaee3ad1254b2559289",
+        "harmonic_words": 435
+      },
+      "arms": {
+        "received": {
+          "pcm": "f71456c30a9698020c9d0a418f6b28d91f8ad9eb644ad01fe35a39d4bd7ecfd9",
+          "samples": 768000,
+          "gain": 1.0,
+          "peak": 17684,
+          "filled_silent_words": 0,
+          "rails": 0
+        },
+        "rotated": {
+          "pcm": "0533635131840669384d2f2a2d76945fdacd9c1831f8f7f24e90b63277716022",
+          "samples": 768000,
+          "gain": 1.0,
+          "peak": 25549,
+          "filled_silent_words": 0,
+          "rails": 0
+        },
+        "shuffled": {
+          "pcm": "3f8129d1c7c55e8a5e4205962a43c7669cb0717c33eaeba05280202b0964040b",
+          "samples": 768000,
+          "gain": 1.0,
+          "peak": 23395,
+          "filled_silent_words": 0,
+          "rails": 0
+        }
+      }
+    },
+    "nov19-2820": {
+      "identity": {
+        "day": 19,
+        "t": 2820,
+        "role": "nov19-validation",
+        "source": "6159bd425d17205d957772b4e58248f80b5c96fc553f1a555267bcec3a240983",
+        "encoded": "e222be283575c0bf6f63e6abb6ad096689d010b5785878db12a5ee46f4a9645a",
+        "masked": "f83a891ec31c052ae2e6c8c1ae379bcc54a816e5bd380d856d190b063991826a",
+        "receiver": "1916a14506d8f4bc0396730a2ef8087925dcac5fdc05f960fb3cfb82ac556b94",
+        "stock": "7ae94d78cc98f4e5452f0e1819f8cd04a205f86dbeffbbd474910c2f1047fa8d",
+        "signalled_bandwidth": {
+          "SWB": 1200
+        },
+        "released": "a2895fb9f17b28273bdd0939dcddd60c54e94d00281fd55048643c5d9161b563",
+        "context": "a2895fb9f17b28273bdd0939dcddd60c54e94d00281fd55048643c5d9161b563",
+        "harmonic_words": 427
+      },
+      "arms": {
+        "received": {
+          "pcm": "c5a11dba039a824a13b18325cb0e0d8733df58901ada88f0a16db8c4939f2629",
+          "samples": 768000,
+          "gain": 1.0,
+          "peak": 20814,
+          "filled_silent_words": 0,
+          "rails": 0
+        },
+        "rotated": {
+          "pcm": "a0f7648222b6e0a5729c7d9e52ff3f1afdf986179dedaf2d11454f61c50fc9d1",
+          "samples": 768000,
+          "gain": 0.8462525616336715,
+          "peak": 31456,
+          "filled_silent_words": 0,
+          "rails": 0
+        },
+        "shuffled": {
+          "pcm": "e4ee8ed060467dc8f6b77dbe850ba9babd31400400d70c3f24890bfb9e6eb795",
+          "samples": 768000,
+          "gain": 1.0,
+          "peak": 25722,
+          "filled_silent_words": 0,
+          "rails": 0
+        }
+      }
+    },
+    "nov20-2820": {
+      "identity": {
+        "day": 20,
+        "t": 2820,
+        "role": "nov20-validation",
+        "source": "470ca00caf927a56a867284b756410717c7ecc5bc72626ca047169ebf060f583",
+        "encoded": "e60d4fe03442555127eec69b4f51717d5bd8f56422e817cd91ad7c83251116ac",
+        "masked": "c3da287000f0bf298ae35d12d56d770f4bf9ace09d01b729e8fee5471587b22f",
+        "receiver": "2eee452c340caba822bfa9e45afe8ee7a419fd2299ce56c16a0145cd76802347",
+        "stock": "8e8eb8c6ef614d6726694ccc1303532f62a39c56f8d312b8275e2bc85a7f90c0",
+        "signalled_bandwidth": {
+          "SWB": 1200
+        },
+        "released": "27def5295461ff2c67e1c22a87954eb649f6256f1cfb63261457048fb1f7f9b3",
+        "context": "27def5295461ff2c67e1c22a87954eb649f6256f1cfb63261457048fb1f7f9b3",
+        "harmonic_words": 430
+      },
+      "arms": {
+        "received": {
+          "pcm": "a9a901ddca66bc652bfd5a22c68c66d682d711cb16c819fdb7e4379ece8f4b8f",
+          "samples": 768000,
+          "gain": 1.0,
+          "peak": 17766,
+          "filled_silent_words": 0,
+          "rails": 0
+        },
+        "rotated": {
+          "pcm": "fffb3aba35884f31f0ce166904aca8d3ff426bc6269b8b351ce61be02ad4279b",
+          "samples": 768000,
+          "gain": 0.8135011563819369,
+          "peak": 31456,
+          "filled_silent_words": 0,
+          "rails": 0
+        },
+        "shuffled": {
+          "pcm": "49f0e1b4b466ce3ada165e401d2167e2249d6f41f38ac1a841afa728246c20b4",
+          "samples": 768000,
+          "gain": 1.0,
+          "peak": 23196,
+          "filled_silent_words": 0,
+          "rails": 0
+        }
+      }
+    }
+  }
+}

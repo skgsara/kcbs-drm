@@ -1,0 +1,93 @@
+{
+  "receiver_status": "transport_only",
+  "iq_sha256": "0972ce82793b2559d6c21299f555b4db0776f7b8e349da3e6dabf1426537a7a0",
+  "consumed_sample_pairs": 3600000,
+  "sample_rate_hz": 12000,
+  "services": [
+    {
+      "service_id": "A00002",
+      "short_id": 0,
+      "audio_ca": 0,
+      "language_code": 0,
+      "service": "data",
+      "service_descriptor": 0,
+      "data_ca": 0,
+      "count": 747
+    }
+  ],
+  "receiver_report": "radio/report.json",
+  "receiver_report_sha256": "f06968d9a75f25309da7278d527736496d37160f50b02613b0ce9a3f615fffa5",
+  "verified_audio_words": 0,
+  "verified_audio_files": [],
+  "speech": {
+    "status": "experimental_estimate",
+    "graph_sha256": "b77283eca0d6c0239bcc66bc121b75fb19c7717ed16cc636fbcca18935ee3a63",
+    "equalizer_sha256": "c72dc086c4b7fb7aeff1632aa979d5a8b4d6f375636fb66d846bf34d5aa5aa45",
+    "receiver_report_sha256": "f06968d9a75f25309da7278d527736496d37160f50b02613b0ce9a3f615fffa5",
+    "projection_sha256": "a137bf937225c6ccb82d09fa8f7afd2426a6f0cb779ac54a14726b861e30e22e",
+    "consumed_sample_pairs": 3600000,
+    "crc_valid_packets": 2976,
+    "received_slots": 14840,
+    "files": [
+      {
+        "file": "speech-001.wav",
+        "sha256": "a836fcbc091d9dfb0665c6d207262d853764f95755cd88e176fdaf793a84dd75",
+        "released_sha256": "b9ea54c7423a390d7a803ee7e3aeac2f595c9630ad0aa7b7b78dc6682efb00d4",
+        "samples": 9497600,
+        "first_native_tick": 131742453,
+        "first_slot": 0,
+        "received_ranges": [
+          [
+            0,
+            14840
+          ]
+        ],
+        "silence_samples": 0,
+        "maximum_signed_magnitude": 15953,
+        "harmonic_words": 3150,
+        "gain": 1.0,
+        "contextual_sha256": "43adb26e8f772e5fa78a66c8d050a097be3bde2dce1298e2aebf9a0e8de04bf9",
+        "station_source_sha256": "9928f7ddeb824bd30dcadb365d08e86fbc81e35e4b6e748b8ca570e88788467a",
+        "station_model_sha256": "577385dc5124e7ca460497826e773b6055183a94d6b9696a9a7b65018e872110",
+        "station_gain": 1.0,
+        "station_peak": 15953,
+        "harmonic_gain": 0.6086017123462548,
+        "harmonic_peak": 31456
+      }
+    ],
+    "profile": "station_adapted_pitch_synchronous_speech"
+  },
+  "music": {
+    "status": "estimated",
+    "model_sha256": "5f19ee30099d7d9cc9637ed2feb30702b7b96d7d8beeb18b624e2d5c1eb8c01c",
+    "projection_sha256": "a137bf937225c6ccb82d09fa8f7afd2426a6f0cb779ac54a14726b861e30e22e",
+    "rate_hz": 32000,
+    "received_slots": 14840,
+    "estimated_samples": 9497600,
+    "silence_samples": 0,
+    "pcm_rail_samples": 0,
+    "files": [
+      {
+        "file": "music-001.wav",
+        "first_native_tick": 131742453,
+        "first_slot": 0,
+        "received_ranges": [
+          [
+            0,
+            14840
+          ]
+        ],
+        "silence_samples": 0,
+        "pcm_rail_samples": 0,
+        "sha256": "4bc1be578d6604f7b728ebfac74108add1dacffd83657819ab91ea65b1b99681",
+        "timeline_slots": 14840
+      }
+    ],
+    "refinement_sha256": "a0d1f34db0ac2fce10a9e1e528c6aa8af4f84da6f4e8abc68c11f8e0a0f9e36b",
+    "bass_model_sha256": "afe9c8e711f14c0a7d887b5a572b6c11f9ced48e8ff00dde29fd4e440a50065b",
+    "period_model_sha256": "92ba15322c829cf83c17e739e40ea54016f1511789bd394cf907eead215f3053",
+    "half_hop_model_sha256": "704ad41d9ccd80068ddbc6d55f0481d67d5fff0ac21ecc5a25e9518490575b40",
+    "bass_phase_policy": "broadband_anchored_quadrature_120ms",
+    "profile": "119_source_spectrum_with_locally_anchored_bass_and_10ms_correction"
+  }
+}

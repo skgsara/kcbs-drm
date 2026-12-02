@@ -1,0 +1,150 @@
+{
+  "code": "53b46256d115371f2f44c2174be83a3745b9f4ce5d3b067d8463c81cc3b85aa0",
+  "shared_wire_verifier": "4d35bf4af8edce11a110d2c5956d968dd089e8542187a5144091db16a09595ae",
+  "command": [
+    "scripts/listen_kcbs_iq.py",
+    "input.cf32",
+    "out",
+    "--sample-rate",
+    "12000",
+    "--bundled-pitch",
+    "--station-speech",
+    "--stable-music"
+  ],
+  "elapsed_seconds": 118.24770414499653,
+  "isolated_inputs": {
+    "initial_signals": [
+      "input.cf32"
+    ],
+    "denied_native_opens": {
+      "checkout": 3,
+      "signal": 1,
+      "graph": 1
+    },
+    "same_python_opens_denied": true,
+    "unavailable_imports": [
+      "onnx",
+      "onnxruntime"
+    ]
+  },
+  "release": {
+    "manifest_sha256": "f836d45ff2e460213d489ab15eb9d511da684f6fabbb62747e9070d08d35c67a",
+    "files": 118,
+    "manifest_file_bytes": 94842892,
+    "model_assets_bytes": 94167457,
+    "dream": "3f24768b2a3075ad8cd4be6ada18dadaf695f69ffbb90b6fd38a175459471a82",
+    "private_libraries": {
+      "libspeexdsp.so.1": "1807fc27993c37d92c7e802baf1829f812f80ed4a4ef635411958012cdfffd56",
+      "libfftw3.so.3": "cd2c5964adadc66703a8c88cd308bf4bf75fc674e6490559482fdbfa182dc6cb",
+      "libpcap.so.0.8": "221fe09f13b357ef354caf2209c886f1c1f8161c5b26ff8ab73afa47dd922f28",
+      "libfdk-aac.so.2": "55442f713dddef67ee27c8e3c3f6f76f5e8fd34d6cb4c1c72770a4e41fb32458",
+      "libsndfile.so.1": "643e4862f5847d6e5ecb442222d93735a6d4190283df26d4b63d104141a9a056"
+    },
+    "graph_files": 0,
+    "station_file": "models/kcbs-station-speech-v1.npz",
+    "station_weights_bytes": 401610,
+    "station_weights_sha256": "577385dc5124e7ca460497826e773b6055183a94d6b9696a9a7b65018e872110",
+    "all_published_station_arrays_equal_research": true,
+    "arrays": {
+      "columns": [
+        352
+      ],
+      "mean": [
+        352
+      ],
+      "scale": [
+        352
+      ],
+      "basis": [
+        352,
+        128
+      ],
+      "bias": [
+        128
+      ],
+      "coef": [
+        480,
+        15
+      ],
+      "offset": [
+        15
+      ]
+    },
+    "guards": {
+      "python": "8a9f81ff10bb2679c1bd4169c22f4c04fbcb71e31191828da3bd4acd1ee1c154",
+      "native_source": "9d4c2bdc2faae0ab780ee9687074b311a66335f963189eb2012dda664f29e6bc",
+      "native_compiled": "51f42ddbded8c6895180bb1e01cbe577c48072d77224e804cd6c84d6acf0e335"
+    }
+  },
+  "observed_file_access_counts": {
+    "ALLOW\tinput\t<stage>/input.cf32": 2,
+    "ALLOW\tweights\t<stage>/models/kcbs-station-speech-v1.npz": 2,
+    "ALLOW\tweights\t<stage>/examples/dec01/direct-acoustics/music-donor-spectrum/artist-diversity/half-hop/weights.npz": 2
+  },
+  "graph_import_attempts": 0,
+  "entrypoints": [
+    "listen_kcbs_iq.py",
+    "receive_drm_iq.py",
+    "demod_iq_window.py",
+    "estimate_kcbs_speech.py"
+  ],
+  "forecast": "3ea73cb466c65991fbd0f3175c5ffaf912e73f03b500f00fb5a9b926ce3f5059",
+  "generated_samples": 9497600,
+  "signed_wav": "18460851b3d52e2427a8464a406cac2fdcd18a9fe5a1234af87b139b2f940332",
+  "signed_pcm": "1c00e8a38c0bf16bcd17dc6778e263c13ac4c42fb5dba6e07728c06a83c049af",
+  "matched_signed_samples": 9497600,
+  "matched_excerpts": {
+    "nov28-57-76.flac": "46d8ec09583cb25bc94f06e842717eedaaebf9b9bf06241bd3bc7ddae00991be",
+    "nov28-95-114.flac": "f17f202f04f9c08f25ebce7d061066077c2f1a89f367481279019326079ad2f6"
+  },
+  "station_gain": 1.0,
+  "station_peak": 14722,
+  "profile": "station_adapted_bundled_pitch_speech",
+  "pitch_source_sha256": "b919bf7cc4c886d48bbdec5248144ad0c6c859653c64917ab6b7567e9a9680a5",
+  "music_wav": "4bc1be578d6604f7b728ebfac74108add1dacffd83657819ab91ea65b1b99681",
+  "graph_sibling_receipt": "e01237b8019ed1594251c1d64f03d7295ebea88884f833edad692b1257b47faa",
+  "broadcast_iq_sha256": "0972ce82793b2559d6c21299f555b4db0776f7b8e349da3e6dabf1426537a7a0",
+  "complex_sample_pairs": 3600000,
+  "received_words": 14840,
+  "harmonic_words": 3150,
+  "verified_complete_evs_words": 0,
+  "transport": {
+    "packets": 2968,
+    "units": 742,
+    "groups": 247,
+    "slots_with_any_direct_bits": 14840,
+    "slots_with_mode": 14840,
+    "direct_bits": 2611840,
+    "wire_witnesses": 2968,
+    "fully_observed_22octet_words": 14840,
+    "sha256": {
+      "packets.npz": "47f2ac51621cc748c937b872732273ae832606e1e524057fd0a9de5572d3c28b",
+      "data_units.npz": "758b8180907806d47bdac165a59c11ab52be455c57178bd2db91042646370a6e",
+      "groups.npz": "13e415828cccf7312e4ffc61c18e5e761ba096b1a88291be86af3044916f8fc8",
+      "direct-slots.npz": "a137bf937225c6ccb82d09fa8f7afd2426a6f0cb779ac54a14726b861e30e22e"
+    },
+    "relative_witnesses_sha256": "818801f48581df113fcd4de8bfae4336792eff14cc7b922fffae302c40976005",
+    "normalized_text_sha256": "5f77eaae19c6464ceeddb80cd891c21c5247a2ea26af2a1481c3e1edef950e56",
+    "wire_files": {
+      "radio/rf/msc.bin": {
+        "msc": "52553b8c36ba1471219d417da39d0eb7d360c534216f1d6e105c39d6eba98a93",
+        "signalling": "c9492d88c2dbeb7f7c2b6ab9d36038645e044534207ad4a9d3ca2f43c2408fa1"
+      }
+    },
+    "previous": {
+      "provenance": "2952c391084a00d259bbae959f0793b448a48c4ad20323d8c616b1dcfef02446",
+      "text_certificate": "faaec03c060beaf52118dca522e1954fd217721fc3c5fb395d13f1e29aaf0e73",
+      "checked_units": 742,
+      "literal_messages": 0
+    },
+    "fresh": {
+      "provenance": "db3a1a96d13c6089b8cd6c3960f363f9fb6eb41d0073a27b5ca9155e02a3f18a",
+      "text_certificate": "cae61976a868d1280832ebc284ca08dcf9d9854fedc4f1b452f2243585deab15",
+      "checked_units": 742,
+      "literal_messages": 0
+    },
+    "earlier_original_ledger_sha256": "c18246bf9f9b019979ec9c276411c6c80aeec7d9451e96506b27e0ccccb83075",
+    "earlier_original_certificate_sha256": "1701680816639a699c32cc815fd5d71bdc903d8a4ddb0ca5dc5d2a32bbce41f1",
+    "temporary_rebase_of_earlier_ledger_only": true
+  }
+}

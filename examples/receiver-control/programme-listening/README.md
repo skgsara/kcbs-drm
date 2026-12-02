@@ -24,10 +24,12 @@ The installed graph is 164,902,521 bytes. The listening command verifies it befo
 ```sh
 python scripts/listen_kcbs_iq.py \
   examples/nov27/validation/swb-gsc/7l4iou-6140-20261128T0002Z-iq48.flac \
-  work/listen-edogawa --recover-narrow-lines --bundled-pitch --stable-music
+  work/listen-edogawa --recover-narrow-lines --bundled-pitch --station-speech --stable-music
 ```
 
 Use `--recover-fades` for the extended pilot-centered reception. It includes reacquisition and only combines packets from additional identified, checked passes. The original 3205 kHz recording yielded 8,368 estimated words and the original 6140 kHz file yielded 9,512. [Pilot-centering measurements](../fade-recovery/README.md)
+
+The optional `--station-speech` filter predicts fifteen speech-band gains from the received EVS fields and pitch-synchronous speech. Paired with `--bundled-pitch`, it scored **0.307 and 0.269** on the two November 28 primary passages, up from 0.300 and 0.256. With the installed acoustic graph, use `--station-speech` on its own or together with the music and RF options. That profile reached **0.312 and 0.271**, up from 0.303 and 0.258. The fixed coefficients were trained on different-day KCBS audio. Every listening run uses just its single IQ signal. The Edogawa quick start reproduced all 5,657,600 signed speech samples in an independent render. [Edogawa quick-start evidence](../fade-recovery/narrow-lines/listener/peer/bundled/station/README.md) [Station correction and held data](../../dec01/direct-acoustics/voiced-pitch/broadcast-prosody/envelope-diagnostic/station-adaptation/README.md) · [Hear the station profile on the original 6140 kHz attachment](original-auditions/station-6140/README.md)
 
 You can hear both original attachments without rerunning Dream. The first excerpt is 12 seconds from the middle of the longest uninterrupted run of transform-coded words on 3205 kHz. The second is the full 8.86-second uninterrupted run of speech/audio-mode words on the original 6140 kHz file. Each lossless excerpt reproduces the corresponding signed samples in the listening WAV. Mode and timing determine the selections. The programme identity and words in these two passages have no independent verification. [Play 3205 kHz music estimate](original-auditions/3205-music.flac) · [Play 6140 kHz speech estimate](original-auditions/6140-speech.flac) · [Original IQ, WAV and PCM identities](original-auditions/excerpts.json)
 

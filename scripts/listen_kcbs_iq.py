@@ -78,7 +78,7 @@ def deliver(files, directory, output, prefix, keep=False):
     return records
 
 
-def render_bundled_pitch(speech, radio_dir, source_dir, temp, stage):
+def render_bundled_pitch(speech, radio_dir, source_dir, temp):
     from kcbs_harmonic_speech import WORD, apply_received
 
     # Preserve the radio's signed base waveform and its original receipt.
@@ -95,7 +95,7 @@ def render_bundled_pitch(speech, radio_dir, source_dir, temp, stage):
         row["saturated_samples"] = 0
     speech["bundled_saturated_samples"] = speech["saturated_samples"]
     speech["saturated_samples"] = 0
-    return deliver(rows, temp, stage, "speech")
+    return rows
 
 
 def relocate_witnesses(radio_dir, stage, output):
@@ -205,19 +205,25 @@ def listen(args):
                     from kcbs_harmonic_speech import apply_received
                     apply_received(radio_dir, temp, speech["files"])
                     speech["profile"] = "pitch_synchronous_contextual_speech"
-                speech["files"] = deliver(speech["files"], temp, stage, "speech")
             else:
                 entry = native["estimated_speech"]
                 if "report_file" in entry:
                     path = radio_dir / entry["report_file"]
                     speech = json.loads(path.read_bytes())
                     if bundled_pitch:
-                        speech["files"] = render_bundled_pitch(speech, radio_dir, path.parent, temp, stage)
+                        speech["files"] = render_bundled_pitch(speech, radio_dir, path.parent, temp)
                     else:
                         speech["files"] = deliver(speech["files"], path.parent, stage, "speech", keep=True)
                 else:
                     speech = dict(entry)
                 speech["profile"] = "pitch_synchronous_bundled_speech" if bundled_pitch else "released_waveform_speech"
+            if prepared is not None or bundled_pitch:
+                if getattr(args, "station_speech", False):
+                    from kcbs_station_speech import apply_received as apply_station_speech
+                    apply_station_speech(radio_dir, temp, speech["files"])
+                    speech["profile"] = ("station_adapted_bundled_pitch_speech" if bundled_pitch
+                                         else "station_adapted_pitch_synchronous_speech")
+                speech["files"] = deliver(speech["files"], temp, stage, "speech")
             bass_dir = temp / "bass"
             if prior_music:
                 bass = music.render_received(radio_dir, bass_dir, include_bass=True)
@@ -265,8 +271,11 @@ def main():
     music_group.add_argument("--prior-music", action="store_true", help="reproduce the earlier 119-source music estimate with bass")
     music_group.add_argument("--stable-music", action="store_true",
                              help="anchor bass phase locally to reduce variation when reception gaps differ")
-    parser.add_argument("--contextual-speech", action="store_true",
-                        help="reproduce the earlier contextual speech waveform without harmonic resynthesis")
+    graph_profile = parser.add_mutually_exclusive_group()
+    graph_profile.add_argument("--contextual-speech", action="store_true",
+                               help="reproduce the earlier contextual speech waveform without harmonic resynthesis")
+    graph_profile.add_argument("--station-speech", action="store_true",
+                               help="apply a fixed KCBS-trained spectral correction to default or bundled pitch speech")
     parser.add_argument("--dream", type=Path, help="finite-input Dream executable, also configurable with KCBS_DREAM")
     parser.add_argument("--decoder", type=Path, help="stock EVS decoder for supported clear services")
     parser.add_argument("--sample-rate", type=int, help="complex pairs per second for raw CS8/CF32")
@@ -278,6 +287,8 @@ def main():
                         help="include fade recovery and extra reception from selective narrow-line subtraction")
     parser.add_argument("--reacquire", action="store_true", help="also try additional acquisition starts on this IQ")
     args = parser.parse_args()
+    if args.released_speech and args.station_speech:
+        parser.error("--station-speech requires default pitch speech or --bundled-pitch")
     if (args.released_speech or args.bundled_pitch) and args.contextual_speech:
         parser.error("select one speech profile")
     try:

@@ -25,6 +25,8 @@ All eight Seoul studio minutes improved. The paired median gains on previously h
 
 On all 79 seconds with independent analogue timing, blind Korean CTC and Vosk returned 57 and 73 multisyllabic tokens from the new signed output. Neither reader matched a same-time word on AM. Both readers still emitted words on phase-scrambled noise. [Blind readback and controls](readback/README.md)
 
+A subsequent graph-free transfer of the fixed station correction scored 0.3067 and 0.2692 on the two primary intervals. [Transfer scores and signed listening excerpts](station-transfer/README.md)
+
 ## Reproduction
 
 Prepare the [native speech and pitch fixtures](../README.md) and the [frozen studio pairs](../envelope-diagnostic/estimator/README.md). From the repository root, run the following in the scientific Python environment. The isolated receiver stages its release files and the original CF32 separately from the comparison fixtures.

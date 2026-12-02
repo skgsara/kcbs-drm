@@ -135,10 +135,10 @@ class ListeningCommandTest(unittest.TestCase):
                 demod.assert_not_called()
             self.assertFalse(args.output.exists())
 
-    def test_bundled_pitch_renders_from_native_fields_and_preserves_bare_wave(self):
+    def check_bundled_pitch(self, station):
         with TemporaryDirectory() as d:
             root = Path(d)
-            args = self.args(root, released_speech=False, bundled_pitch=True, stable_music=True)
+            args = self.args(root, released_speech=False, bundled_pitch=True, stable_music=True, station_speech=station)
             args.iq.write_bytes(bytes(8))
             tone = np.rint(800 * np.sin(np.arange(640) * .131)).astype(np.int16)
             bare = np.concatenate((tone, np.zeros_like(tone), tone))
@@ -167,12 +167,24 @@ class ListeningCommandTest(unittest.TestCase):
 
             music = Mock()
             music.render_received.return_value = dict(files=[], projection_sha256=projection)
+            # The station filter's native field and signed-waveform behaviour have independent
+            # tests. Here verify which waveform and provenance the command passes to it.
+            def station_filter(radio_dir, directory, rows):
+                self.assertTrue((radio_dir / "report.json").is_file())
+                row, = rows
+                self.assertEqual(listener.digest(directory / row["file"]), row["sha256"])
+                self.assertNotEqual(row["sha256"], row["bundled_sha256"])
+                row["station_source_sha256"] = row["sha256"]
+
             with patch.object(listener, "prepare_speech", side_effect=AssertionError("unexpected graph load")), \
                     patch.object(listener, "playback_module", return_value=music), \
+                    patch("kcbs_station_speech.apply_received", side_effect=station_filter) as adapted, \
                     patch.object(listener.subprocess, "run", side_effect=receive):
                 result = listener.listen(args)
+            self.assertEqual(adapted.call_count, int(station))
             self.assertTrue(music.render_received.call_args.kwargs["stable_phase"])
-            self.assertEqual(result["speech"]["profile"], "pitch_synchronous_bundled_speech")
+            profile = "station_adapted_bundled_pitch_speech" if station else "pitch_synchronous_bundled_speech"
+            self.assertEqual(result["speech"]["profile"], profile)
             row, = result["speech"]["files"]
             source = args.output / "radio/speech/native.wav"
             self.assertEqual(row["bundled_sha256"], listener.digest(source))
@@ -183,6 +195,11 @@ class ListeningCommandTest(unittest.TestCase):
             self.assertEqual(row["harmonic_words"], 2)
             self.assertEqual(row["received_ranges"], [[0, 1], [2, 1]])
             self.assertFalse(wavfile.read(final)[1][640:1280].any())
+
+    def test_bundled_pitch_renders_from_native_fields_and_preserves_bare_wave(self):
+        for station in (False, True):
+            with self.subTest(station_speech=station):
+                self.check_bundled_pitch(station)
 
 
 if __name__ == "__main__":
