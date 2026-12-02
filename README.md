@@ -17,12 +17,12 @@ python scripts/receive_drm_iq.py recording.wav work/my-reception
 To listen to an estimate from the supplied KCBS broadcasts, run the following command. It takes one IQ recording and uses the speech model included in the repository.
 
 ```sh
-python scripts/receive_drm_iq.py recording.wav work/listen --reacquire --estimate-speech
+python scripts/receive_drm_iq.py recording.wav work/listen --reacquire --waveform-speech
 ```
 
-Open `work/listen/estimated-speech/estimate-001.wav`. The supplied 3205 and 6140 kHz recordings yielded 161.74 and 188.74 seconds of estimated audio. Silence preserves reception gaps. Two independently scored 19-second KCBS passages reached 0.195 and 0.251 eSTOI against the simultaneous AM broadcast. The speech target is 0.60. None of the real captures has yet yielded a verified complete EVS word. [Playback, coverage and provenance](examples/receiver-control/estimated-speech/README.md) · [Broadcast timing and quality](examples/dec01/direct-acoustics/simulcast-validation/pulse-envelope/README.md)
+Open `work/listen/estimated-speech/estimate-001.wav`. The supplied 3205 and 6140 kHz recordings yielded 161.74 and 188.74 seconds of estimated audio. Silence preserves reception gaps. On November 28 at 6140 kHz, the waveform-trained receiver scored **0.261 and 0.207 eSTOI** on two independently timed 19-second passages. The separate AM recording supplied the quality reference after reception. The speech target is **0.60**. Intelligible broadcast words and complete broadcast EVS frames remain unverified. [Playback and coverage](examples/receiver-control/estimated-speech/README.md) · [Measured broadcast scores](examples/receiver-control/estimated-speech/waveform-scores.json)
 
-Use `--glottal-onsets` in place of `--estimate-speech` to hear the directly received EVS excitation at eligible speech onsets. In one independently timed broadcast passage this reduced local waveform error at 40 onsets. Whole-passage intelligibility remained around 0.25 eSTOI. [Measured onset accuracy and IQ-only command](examples/receiver-control/estimated-speech/README.md#hear-the-directly-received-transition-onsets)
+Use `--estimate-speech` to replay the earlier speech estimator. Add `--glottal-onsets` to either playback mode for the directly received EVS excitation at eligible speech onsets. On the earlier estimator this reduced local waveform error at 40 onsets in one independently timed broadcast passage. [Measured onset accuracy and IQ-only command](examples/receiver-control/estimated-speech/README.md#hear-the-directly-received-transition-onsets)
 
 For raw signed 8-bit interleaved I/Q, pass the complex-pair sample rate. For example, use `python scripts/receive_drm_iq.py recording.cs8 work/my-reception --sample-rate 912000`. When the channel is offset from the recording center, supply its signed offset in Hz with `--offset-hz`. The receiver converts the input once across all requested reception profiles. A real November 19 replay matched the published MSC bytes from the other sample partition. [Raw IQ receiver and replay](examples/receiver-control/cs8-entry/README.md)
 

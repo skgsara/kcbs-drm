@@ -23,9 +23,16 @@ def main():
     parser.add_argument('iq', type=Path, help='the original centered November 28 6140 kHz IQ WAV')
     parser.add_argument('dream', type=Path, help='the working finite-input Dream executable')
     parser.add_argument('output', type=Path)
-    parser.add_argument('--glottal-onsets', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--glottal-onsets', action='store_true')
+    mode.add_argument('--waveform-speech', action='store_true')
     args = parser.parse_args()
-    ledger = 'glottal-replays.json' if args.glottal_onsets else 'replays.json'
+    ledger = 'replays.json'
+    flag = '--estimate-speech'
+    if args.glottal_onsets:
+        ledger, flag = 'glottal-replays.json', '--glottal-onsets'
+    if args.waveform_speech:
+        ledger, flag = 'waveform-replays.json', '--waveform-speech'
     pinned = json.loads((HERE / ledger).read_bytes())['nov28']
     if digest(args.iq) != pinned['source_sha256']:
         raise ValueError('unexpected IQ WAV')
@@ -46,7 +53,6 @@ def main():
         env = {k:v for k,v in os.environ.items() if not k.startswith('KCBS_') and k != 'PYTHONPATH'}
         env.update(OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1', PYTHONDONTWRITEBYTECODE='1')
         with (stage / 'receiver.log').open('w') as log:
-            flag = '--glottal-onsets' if args.glottal_onsets else '--estimate-speech'
             command = [sys.executable, '-B', 'scripts/receive_drm_iq.py', 'input.wav', 'output', flag]
             result = subprocess.run(command, cwd=stage, env=env, stdout=log, stderr=subprocess.STDOUT)
         if result.returncode:
@@ -67,6 +73,10 @@ def main():
             receipt['glottal_onset_slots'] = report['estimated_speech']['glottal_onset_slots']
             if receipt['glottal_onset_slots'] != pinned['glottal_onset_slots']:
                 raise ValueError('different number of directly observed onsets')
+        if args.waveform_speech:
+            receipt['waveform_profile_sha256'] = report['estimated_speech']['waveform_profile_sha256']
+            if receipt['waveform_profile_sha256'] != pinned['waveform_profile_sha256']:
+                raise ValueError('different numerical spectral correction')
     with args.output.open('x') as f:
         f.write(json.dumps(receipt, indent=2) + '\n')
 

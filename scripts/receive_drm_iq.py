@@ -240,7 +240,7 @@ def combine_profiles(iq, out, dream, primary, initial_stat, additional_profiles=
 
 
 def receive(source, out, dream, decoder, *, diversity=False, sample_rate=None, offset_hz=0.0,
-            additional_profiles=(), reacquire=False, estimate_speech=False, glottal_onsets=False):
+            additional_profiles=(), reacquire=False, estimate_speech=False, glottal_onsets=False, waveform_speech=False):
     source = source.resolve(strict=True)
     out = out.resolve()
     dream = offline_dream(dream)
@@ -331,7 +331,7 @@ def receive(source, out, dream, decoder, *, diversity=False, sample_rate=None, o
                 status = "clear_audio" if report["audio"]["supplied_words"] else "no_clear_groups"
         if report.get("diversity", {}).get("assembled_text", {}).get("records"):
             status = "received_text"
-        if estimate_speech or glottal_onsets:
+        if estimate_speech or glottal_onsets or waveform_speech:
             combined = report.get("diversity", {})
             projection = combined.get("direct_slots") or report.get("direct_slots")
             if is_kcbs and projection:
@@ -340,6 +340,8 @@ def receive(source, out, dream, decoder, *, diversity=False, sample_rate=None, o
                            str(out / projection["file"]), str(folder)]
                 if glottal_onsets:
                     command.append("--glottal-onsets")
+                if waveform_speech:
+                    command.append("--waveform-speech")
                 subprocess.run(command, check=True)
                 estimates = json.loads((folder / "report.json").read_bytes())
                 report["estimated_speech"] = dict(status=estimates["status"], report_file="estimated-speech/report.json",
@@ -348,6 +350,8 @@ def receive(source, out, dream, decoder, *, diversity=False, sample_rate=None, o
                                                 files=["estimated-speech/" + entry["file"] for entry in estimates["files"]])
                 if glottal_onsets:
                     report["estimated_speech"]["glottal_onset_slots"] = estimates["glottal_onset_slots"]
+                if waveform_speech:
+                    report["estimated_speech"]["waveform_profile_sha256"] = estimates["waveform_profile_sha256"]
             else:
                 report["estimated_speech"] = dict(status="no_kcbs_projection", estimated_samples=0, files=[])
         report["status"] = status
@@ -377,11 +381,14 @@ def main():
                         help="also render a speech-trained waveform estimate from received KCBS fields")
     parser.add_argument("--glottal-onsets", action="store_true",
                         help="render estimated speech using the received EVS glottal impulses at transition onsets")
+    parser.add_argument("--waveform-speech", action="store_true",
+                        help="render speech using the low-frequency estimator trained on the reconstructed waveform")
     args = parser.parse_args()
     try:
         report = receive(args.iq, args.out, args.dream, args.decoder, diversity=args.diversity,
                          sample_rate=args.sample_rate, offset_hz=args.offset_hz, reacquire=args.reacquire,
-                         estimate_speech=args.estimate_speech, glottal_onsets=args.glottal_onsets)
+                         estimate_speech=args.estimate_speech, glottal_onsets=args.glottal_onsets,
+                         waveform_speech=args.waveform_speech)
     except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
         parser.exit(1, f"{parser.prog}: {error}\n")
     print(json.dumps(report, ensure_ascii=False, indent=2))

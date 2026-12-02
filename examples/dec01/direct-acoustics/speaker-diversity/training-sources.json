@@ -1,0 +1,928 @@
+{
+  "corpus": "OpenSLR 113 Seoul Corpus, CC BY-NC 2.0",
+  "url": "https://www.openslr.org/113/",
+  "familiar": [
+    "s01",
+    "s06",
+    "s12",
+    "s16",
+    "s21",
+    "s26",
+    "s31",
+    "s37"
+  ],
+  "fresh": [
+    "s03",
+    "s08",
+    "s13",
+    "s18",
+    "s23",
+    "s28",
+    "s33",
+    "s38"
+  ],
+  "rejected_recording1_interval_seconds": [
+    480,
+    720
+  ],
+  "recording": 2,
+  "source_seconds": [
+    240,
+    480
+  ],
+  "gain_source_seconds": [
+    0,
+    240
+  ],
+  "frames_per_source": 12000,
+  "raw_member_samples_half_open": [
+    5292000,
+    10584000
+  ],
+  "zip_sha256": "2ef8f19ee60c0710d97c36c0ee616c265097f670c495d36afccc26b6412eb4d4",
+  "encoder_sha256": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7",
+  "decoder_sha256": "e07384175dad995379fb738a79e949cd2d25b002f65ad0fa6bda6b8f7a1f0184",
+  "encoder_options": [
+    "-q",
+    "-max_band",
+    "SWB",
+    "13200",
+    "32"
+  ],
+  "decoder_options": [
+    "-q",
+    "32"
+  ],
+  "protocol_sha256": "272ae7f38db831c8e4369604b00f1a32fb9330830353d9e9bc87b5796d699682",
+  "prepare_sha256": "6b6c19fb25817070b22649cac197c72f09d6c740d55108c9070e29dea3fc3bbe",
+  "shared_feature_generator_sha256": "2cec1a6c40d8d7edb53e95e238a3872cd34c213fd7d3f60acf97a1d5770ce01e",
+  "donors": [
+    {
+      "speaker": "s01",
+      "cohort": "familiar",
+      "recording": "s01m16f2",
+      "recording_number": 2,
+      "source_sha256": "72d9831c54d8a602a158103e2745434958fc6328b007339e3d4063d6ac98743a",
+      "source_metadata": {
+        "member": "s01m16f2.flac",
+        "frames": 13500215,
+        "seconds": 612.2546485260771,
+        "rate": 22050,
+        "interviewee_sex": "m",
+        "interviewee_age": 16,
+        "flac_crc32": "739ce863"
+      },
+      "frames": 12000,
+      "source_seconds": [
+        240,
+        480
+      ],
+      "gain_source_seconds": [
+        0,
+        240
+      ],
+      "local_frame_indices": [
+        0,
+        12000
+      ],
+      "recording_frame_indices": [
+        12000,
+        24000
+      ],
+      "sample_rate": 32000,
+      "first_crop_rms": 0.005272225500683667,
+      "first_crop_peak": 1.0059741631025112,
+      "frozen_gain": 0.8859580800614707,
+      "first_crop_pcm_sha256": "4d254ee90c4a16b5a391dbe4c4df8e4748d98874442a13ce5fa98975e04dfa9a",
+      "recording1_validation_only_input_sha256": "cdbf2157452d5c5feb275fd4b4a160fd18a25293b9b976be98ad9814068155b7",
+      "input_clipped_samples": 0,
+      "protocol_sha256": "272ae7f38db831c8e4369604b00f1a32fb9330830353d9e9bc87b5796d699682",
+      "prepare_sha256": "6b6c19fb25817070b22649cac197c72f09d6c740d55108c9070e29dea3fc3bbe",
+      "files": {
+        "s01m16f2.flac": "72d9831c54d8a602a158103e2745434958fc6328b007339e3d4063d6ac98743a",
+        "input.pcm": "fdb07817371c35c8de7e539f841b7d273e98d5f34108f72723066cd6bb7cb688",
+        "speech.192": "e5f47dc6d5fcb288f0933becb7f75328870f391c0082d2b2ee1d8c51833587a8",
+        "stock.pcm": "4e37dc013f047dbd49a27c33ab10223a476c0ec7e73e5cc6f8f0d47ed980fdbe",
+        "features.npz": "2f2be278792f2818da7d6eee686306130ed2349f3fc829ee7c11080aec4f0aa8"
+      },
+      "direct_octets_sha256": "f9883adba92478a2d5d87e896c738baa3e1ad40c9ae58ca3bd3646ff67c9c602",
+      "physical_sha256": "a01bfe873c8f5ae6dbfb2ce968be14c3205b7050950e800179d5c3d7e9757d85",
+      "mel_sha256": "7dcf85de33d62f4996650fc3c656efe3026f08e70dbd875184f2f0268b16f1bf",
+      "octave_sha256": "5066ebbecbca56ac14b42f3236d78a3a33ef682c9518e734a154925425393db0"
+    },
+    {
+      "speaker": "s06",
+      "cohort": "familiar",
+      "recording": "s06f18m2",
+      "recording_number": 2,
+      "source_sha256": "ee4bac31d1986345960f4956987d34d97e926ce7a1d81002a89c806389067214",
+      "source_metadata": {
+        "member": "s06f18m2.flac",
+        "frames": 13803384,
+        "seconds": 626.0038095238095,
+        "rate": 22050,
+        "interviewee_sex": "f",
+        "interviewee_age": 18,
+        "flac_crc32": "24cfb3bf"
+      },
+      "frames": 12000,
+      "source_seconds": [
+        240,
+        480
+      ],
+      "gain_source_seconds": [
+        0,
+        240
+      ],
+      "local_frame_indices": [
+        0,
+        12000
+      ],
+      "recording_frame_indices": [
+        12000,
+        24000
+      ],
+      "sample_rate": 32000,
+      "first_crop_rms": 0.14212069094666713,
+      "first_crop_peak": 1.02780330232262,
+      "frozen_gain": 0.7036273137563515,
+      "first_crop_pcm_sha256": "7d395de7679ed8e99e674f73af409804c9def1e3e84d44338f3ab76e8d965126",
+      "recording1_validation_only_input_sha256": "a48232e6bab3fc96c2d202d2aee9a829b0db1feb876a66829b247e9278668bda",
+      "input_clipped_samples": 0,
+      "protocol_sha256": "272ae7f38db831c8e4369604b00f1a32fb9330830353d9e9bc87b5796d699682",
+      "prepare_sha256": "6b6c19fb25817070b22649cac197c72f09d6c740d55108c9070e29dea3fc3bbe",
+      "files": {
+        "s06f18m2.flac": "ee4bac31d1986345960f4956987d34d97e926ce7a1d81002a89c806389067214",
+        "input.pcm": "2933a18ff56dfc1765a7d8c2df1ce493b9ea82ad9bcae3e85d357c1274451a2a",
+        "speech.192": "93e616bdff379f58464d57606240683e10b81ab7faf267996306ec229f33bdab",
+        "stock.pcm": "0de651b92d457fac844cfeb005ab6e3c0808984ca2c4c926eec658893dbb462d",
+        "features.npz": "e31fddb5865b99744c5f777953cd7ab8980806c9088383f5f592fc4473c17045"
+      },
+      "direct_octets_sha256": "986e00155d3d898a5ad3dc03eb6275019b4f581b85b6994304223a3a141a5f8c",
+      "physical_sha256": "a7706a3b65bf0b853ef728924164761197172fc7707d3cee9bcacfd226114e9c",
+      "mel_sha256": "7f917b037cb2ab9f3b6fee6559e6a5a80040be864c76a84615c50701439edf6b",
+      "octave_sha256": "59ce63d48764a145804b272e5fad14e0e46caad7943631fea92e37467e6c2467"
+    },
+    {
+      "speaker": "s12",
+      "cohort": "familiar",
+      "recording": "s12m23f2",
+      "recording_number": 2,
+      "source_sha256": "360917a04e30cebf905ef5d4f3bd93e162128683b21f4e3e3415dce76bca3dc2",
+      "source_metadata": {
+        "member": "s12m23f2.flac",
+        "frames": 14504822,
+        "seconds": 657.8150566893424,
+        "rate": 22050,
+        "interviewee_sex": "m",
+        "interviewee_age": 23,
+        "flac_crc32": "6c079d71"
+      },
+      "frames": 12000,
+      "source_seconds": [
+        240,
+        480
+      ],
+      "gain_source_seconds": [
+        0,
+        240
+      ],
+      "local_frame_indices": [
+        0,
+        12000
+      ],
+      "recording_frame_indices": [
+        12000,
+        24000
+      ],
+      "sample_rate": 32000,
+      "first_crop_rms": 0.056429718425937844,
+      "first_crop_peak": 1.0006739059524035,
+      "frozen_gain": 0.8906507233097947,
+      "first_crop_pcm_sha256": "480c07092bdb52d84d4335d3028efe8bad10f3f44c5521b0a8991ed8bda180bb",
+      "recording1_validation_only_input_sha256": "c4aabf2194d35f929735ab3a211825778c4f05b24bed46e7e5d4d7c511867ca0",
+      "input_clipped_samples": 0,
+      "protocol_sha256": "272ae7f38db831c8e4369604b00f1a32fb9330830353d9e9bc87b5796d699682",
+      "prepare_sha256": "6b6c19fb25817070b22649cac197c72f09d6c740d55108c9070e29dea3fc3bbe",
+      "files": {
+        "s12m23f2.flac": "360917a04e30cebf905ef5d4f3bd93e162128683b21f4e3e3415dce76bca3dc2",
+        "input.pcm": "8ba9a1ca18754944334efd92c0666f197e8ab5c641ef4a4017fdd49e417bb27e",
+        "speech.192": "b6c8d9b93f7b727e651f84fd84ab3b0557158c5cd9b2bc587675ea6ffacc1baf",
+        "stock.pcm": "11f9faf5a22c0ea08bfe3c14ee3f08c8c4a9470d09edcd14a063859fe2137204",
+        "features.npz": "6d5549971c3f226f2b6a02718e8f92836f9bdcb300980f1f3b8592419ae13225"
+      },
+      "direct_octets_sha256": "54c9d451f5efb55a686404b49e41739d43bb537f44311c3fa3a7832df1ff203c",
+      "physical_sha256": "75dab27a890cd6ca7919370aa5ed08b44136387df425ad67fee38b67a76dae5f",
+      "mel_sha256": "8157d7c78ad5753193a4d7508fc852ff56157e1715507cb72d721daa99a3aca0",
+      "octave_sha256": "9a290b396d32e2d0b52d119a5ea9a8c229fb00fbb4abe5c1a96896679d5072a4"
+    },
+    {
+      "speaker": "s16",
+      "cohort": "familiar",
+      "recording": "s16f22m2",
+      "recording_number": 2,
+      "source_sha256": "f245aae150a58f6f26ac8042c125cb8892a40298fdb2433581e304623877f39c",
+      "source_metadata": {
+        "member": "s16f22m2.flac",
+        "frames": 14295173,
+        "seconds": 648.3071655328798,
+        "rate": 22050,
+        "interviewee_sex": "f",
+        "interviewee_age": 22,
+        "flac_crc32": "39fc7797"
+      },
+      "frames": 12000,
+      "source_seconds": [
+        240,
+        480
+      ],
+      "gain_source_seconds": [
+        0,
+        240
+      ],
+      "local_frame_indices": [
+        0,
+        12000
+      ],
+      "recording_frame_indices": [
+        12000,
+        24000
+      ],
+      "sample_rate": 32000,
+      "first_crop_rms": 0.013339521893425976,
+      "first_crop_peak": 0.6215226185531426,
+      "frozen_gain": 1.4339798931348788,
+      "first_crop_pcm_sha256": "9c8d30344d3e191c03a7e9fee18f4d17932c1fee64490a59c604aeed444dc7db",
+      "recording1_validation_only_input_sha256": "5c0fd8e039186b44e46e2c1cea3560e00ee693059b1c624f7dc72138201e2e96",
+      "input_clipped_samples": 0,
+      "protocol_sha256": "272ae7f38db831c8e4369604b00f1a32fb9330830353d9e9bc87b5796d699682",
+      "prepare_sha256": "6b6c19fb25817070b22649cac197c72f09d6c740d55108c9070e29dea3fc3bbe",
+      "files": {
+        "s16f22m2.flac": "f245aae150a58f6f26ac8042c125cb8892a40298fdb2433581e304623877f39c",
+        "input.pcm": "ffc8ce1c4bf77edcf00b5b38d913408b78eb1681362f2f36a5cbee0bf608e9f5",
+        "speech.192": "3923e42bffbbb40ac33653791de7910fb706536c46356256300a112303930a4e",
+        "stock.pcm": "e5be368a3d6b63d0fbc0fd161f37a36224ddf2715f7ac5830e333ed842224814",
+        "features.npz": "f57f0c16fcd86e45eed52a90e29c459fbe2c9819d0700d3106f25d74ac60f806"
+      },
+      "direct_octets_sha256": "1c495b0d23658bb6c0c8b26a3f059cc3b2cf10162ba65c2ccd0b50acc6146618",
+      "physical_sha256": "5b54c03524decaf66e2b738ba234010a492fc74885c74ee1c0f11320ee3cf709",
+      "mel_sha256": "92c9dbb551d33da18c3134837e9f46eee98916d497f1949b5023e81ce9b795f0",
+      "octave_sha256": "34ea5a8cdbf7e08e5fe444948193c0f65c927d6878a2d4302021c75862fa7c16"
+    },
+    {
+      "speaker": "s21",
+      "cohort": "familiar",
+      "recording": "s21m31m2",
+      "recording_number": 2,
+      "source_sha256": "f749b7ae79d88af61d0903de34e55462368134ebf85e5289f7f296b19c188976",
+      "source_metadata": {
+        "member": "s21m31m2.flac",
+        "frames": 15298767,
+        "seconds": 693.8216326530612,
+        "rate": 22050,
+        "interviewee_sex": "m",
+        "interviewee_age": 31,
+        "flac_crc32": "8699fb85"
+      },
+      "frames": 12000,
+      "source_seconds": [
+        240,
+        480
+      ],
+      "gain_source_seconds": [
+        0,
+        240
+      ],
+      "local_frame_indices": [
+        0,
+        12000
+      ],
+      "recording_frame_indices": [
+        12000,
+        24000
+      ],
+      "sample_rate": 32000,
+      "first_crop_rms": 0.06420792479639799,
+      "first_crop_peak": 0.8341036064732623,
+      "frozen_gain": 1.0685134690906233,
+      "first_crop_pcm_sha256": "7697cc517f9178622f6a095a7ca09803f3d5bf03b139653f04c419f206b2c086",
+      "recording1_validation_only_input_sha256": "16da3274674b1a9db49bc1087825f104546488bc3bf936bb501da1db0385201e",
+      "input_clipped_samples": 0,
+      "protocol_sha256": "272ae7f38db831c8e4369604b00f1a32fb9330830353d9e9bc87b5796d699682",
+      "prepare_sha256": "6b6c19fb25817070b22649cac197c72f09d6c740d55108c9070e29dea3fc3bbe",
+      "files": {
+        "s21m31m2.flac": "f749b7ae79d88af61d0903de34e55462368134ebf85e5289f7f296b19c188976",
+        "input.pcm": "9b4dd4dc674ff66b7e0946442ed2af29639eb78bf9ba4092dd8aa0616346d607",
+        "speech.192": "d9d7e04f47c99824c135dd432128ed6c3e8cc74bb4793b607fd51c707422987f",
+        "stock.pcm": "6f6ae48e6749fb88ffba8480aad4085d43cf2985917b147e35b60483a364ba75",
+        "features.npz": "ee9c603c15bec2371c94b74d6c0aa5951ff42bef9e1b54f9e0f6f8755881dfd4"
+      },
+      "direct_octets_sha256": "48166ec1e28a0ac46c8e6df1427a792d66a2a84b312eb9a74ab22504690b9515",
+      "physical_sha256": "c2567009fbe877ed5ae74e4941225618619ad842cd234e46653cbe8b3f9de4a3",
+      "mel_sha256": "d33365295b54e952c7dbf4e0dfc24e0e67af817603f9c9d08fd92d4ad5c7796d",
+      "octave_sha256": "548cf4879b0b64b6dfbdad73729ab5b6d56fbab1b34aa7620d80136434c11ed1"
+    },
+    {
+      "speaker": "s26",
+      "cohort": "familiar",
+      "recording": "s26f32f2",
+      "recording_number": 2,
+      "source_sha256": "c5a53703c7cc3a5faac9bdc0441b6cc86080f26236a39abcb5fe6a3311ec2c65",
+      "source_metadata": {
+        "member": "s26f32f2.flac",
+        "frames": 13344676,
+        "seconds": 605.2007256235828,
+        "rate": 22050,
+        "interviewee_sex": "f",
+        "interviewee_age": 32,
+        "flac_crc32": "87af2497"
+      },
+      "frames": 12000,
+      "source_seconds": [
+        240,
+        480
+      ],
+      "gain_source_seconds": [
+        0,
+        240
+      ],
+      "local_frame_indices": [
+        0,
+        12000
+      ],
+      "recording_frame_indices": [
+        12000,
+        24000
+      ],
+      "sample_rate": 32000,
+      "first_crop_rms": 0.06423085647352678,
+      "first_crop_peak": 1.0089151643647554,
+      "frozen_gain": 0.8833755003523067,
+      "first_crop_pcm_sha256": "89daa2da4a0ccc0ad619a46ddd0b7ab95048ed30060d4da20d91b258595ee606",
+      "recording1_validation_only_input_sha256": "056b1f82101084a555f5a584c873cdbf0ba9d413c86f2802bf518499272858d5",
+      "input_clipped_samples": 0,
+      "protocol_sha256": "272ae7f38db831c8e4369604b00f1a32fb9330830353d9e9bc87b5796d699682",
+      "prepare_sha256": "6b6c19fb25817070b22649cac197c72f09d6c740d55108c9070e29dea3fc3bbe",
+      "files": {
+        "s26f32f2.flac": "c5a53703c7cc3a5faac9bdc0441b6cc86080f26236a39abcb5fe6a3311ec2c65",
+        "input.pcm": "c94e458e4ffc24abd9e62ee63e9155cd1e08bbc485399580149ae3aaf8608eb8",
+        "speech.192": "22864edf09e05400d9eebbdd90405185f3bdb44f9c74f0cd2194e2b5563094e3",
+        "stock.pcm": "ee20af158ab003555ce70b7c3774a1ab9fe0c0f13c496b3b6d1a772ba5338a96",
+        "features.npz": "d3e8a36b00d99518ee7b813bee75dbd5abadd7c788aca057880c27e93f0d7ad2"
+      },
+      "direct_octets_sha256": "d03decc0d453347e22ab25095b10bf8a6192207a3e49d5ee72558d5c92e6950f",
+      "physical_sha256": "9a52657f84907f8bb5a131de54ecc84d314d8c387c86966d97768053333bc088",
+      "mel_sha256": "421c76d1c6b04d936a1acf4428eb5469b0983edf911a2a5bfdeeccd90ea190d2",
+      "octave_sha256": "593ebded05603939a84498fd69b756b643f0cd5fee1c5d32701dcf13a11dcc50"
+    },
+    {
+      "speaker": "s31",
+      "cohort": "familiar",
+      "recording": "s31m43m2",
+      "recording_number": 2,
+      "source_sha256": "6a83bfa3b24c8faa56c9062a3c8604d5bc3d47e333774209c02357f8f0824a86",
+      "source_metadata": {
+        "member": "s31m43m2.flac",
+        "frames": 14691137,
+        "seconds": 666.2647165532879,
+        "rate": 22050,
+        "interviewee_sex": "m",
+        "interviewee_age": 43,
+        "flac_crc32": "b76fa176"
+      },
+      "frames": 12000,
+      "source_seconds": [
+        240,
+        480
+      ],
+      "gain_source_seconds": [
+        0,
+        240
+      ],
+      "local_frame_indices": [
+        0,
+        12000
+      ],
+      "recording_frame_indices": [
+        12000,
+        24000
+      ],
+      "sample_rate": 32000,
+      "first_crop_rms": 0.0681279346632206,
+      "first_crop_peak": 0.7962685333192081,
+      "frozen_gain": 1.119284388168157,
+      "first_crop_pcm_sha256": "f54e316ee3c030a72d75b4cb90a1f82c155238bef76ceb3ba047fa85e69ce947",
+      "recording1_validation_only_input_sha256": "e729582e111f80e7eb9c29e381ef84875e17f139396effc793c8142a22c112f0",
+      "input_clipped_samples": 0,
+      "protocol_sha256": "272ae7f38db831c8e4369604b00f1a32fb9330830353d9e9bc87b5796d699682",
+      "prepare_sha256": "6b6c19fb25817070b22649cac197c72f09d6c740d55108c9070e29dea3fc3bbe",
+      "files": {
+        "s31m43m2.flac": "6a83bfa3b24c8faa56c9062a3c8604d5bc3d47e333774209c02357f8f0824a86",
+        "input.pcm": "305fe2c8ef98f2885779d6efcbec19c01472a3ad8024fd181a8c4b03f23e4de7",
+        "speech.192": "9b87ae391583bdddca9f619161d851d456921bf587fc1d27be29c8387fda5477",
+        "stock.pcm": "a390fb605453e6129602ebb4fd6bd1c2d7625cf12d76bc2980e69d92fb838cf3",
+        "features.npz": "51c1e33c5a1e9204b78c07b04063a04ef21c1fd9d9b742838ef0f4ca0ed9ed4e"
+      },
+      "direct_octets_sha256": "14dd10d124a295f2efdd9876f4e1bec1244dee429e23b8b2f1c37679148edf6a",
+      "physical_sha256": "6c6f237838b1a7b79c1812be07c65bb976e175c4f1b46260d5eef51c7d0df39d",
+      "mel_sha256": "35557302faab461ad6dc235a1eaa6e6c45e515de8b0a17b854c31ec84dee70b0",
+      "octave_sha256": "309f097395c79482d8c1eee30d079eff9be5ed66cccaf8906aacf1e4c391bd76"
+    },
+    {
+      "speaker": "s37",
+      "cohort": "familiar",
+      "recording": "s37f46m2",
+      "recording_number": 2,
+      "source_sha256": "897eed7104bef4f5cc0f2d04d68120805e7b7865e1d50a76746ba73169ad9ca3",
+      "source_metadata": {
+        "member": "s37f46m2.flac",
+        "frames": 13777020,
+        "seconds": 624.8081632653061,
+        "rate": 22050,
+        "interviewee_sex": "f",
+        "interviewee_age": 46,
+        "flac_crc32": "3418918a"
+      },
+      "frames": 12000,
+      "source_seconds": [
+        240,
+        480
+      ],
+      "gain_source_seconds": [
+        0,
+        240
+      ],
+      "local_frame_indices": [
+        0,
+        12000
+      ],
+      "recording_frame_indices": [
+        12000,
+        24000
+      ],
+      "sample_rate": 32000,
+      "first_crop_rms": 0.034796567981508715,
+      "first_crop_peak": 0.6584950293458274,
+      "frozen_gain": 1.3534664627903816,
+      "first_crop_pcm_sha256": "3ceaf2976181b46c575d3ff6ead682a4b54b81a29dac534894d59a2fae0ea2fe",
+      "recording1_validation_only_input_sha256": "516c5abaeb1e0518a9fa1549626afc30b4f77978c417baf1eba8481b4d39ba20",
+      "input_clipped_samples": 102,
+      "protocol_sha256": "272ae7f38db831c8e4369604b00f1a32fb9330830353d9e9bc87b5796d699682",
+      "prepare_sha256": "6b6c19fb25817070b22649cac197c72f09d6c740d55108c9070e29dea3fc3bbe",
+      "files": {
+        "s37f46m2.flac": "897eed7104bef4f5cc0f2d04d68120805e7b7865e1d50a76746ba73169ad9ca3",
+        "input.pcm": "6a003c8bfa6dfbb2712f654c036369e9dbd50c4014eae0637b0925fe17fc5305",
+        "speech.192": "0873f8c4c277b5c2c5add990493f63d4143eefbe60713d01f528b3c9d76b8b56",
+        "stock.pcm": "5e5ef6ba221db9591f5233a5c44a9d41ed00282308db1b9332e4776d4b07d8c3",
+        "features.npz": "3766a55c9e0ba25316ddca652170bbcf75ec17e00149b724f9c10c25bcbb50c4"
+      },
+      "direct_octets_sha256": "597c8d89daff4267aec3bd9d3aa3466613666bc7b48affaf9def893d71f07ca9",
+      "physical_sha256": "18275e152d4ebf87960201c426fe8fdafed609b4c660542d2ef6b13e8e597641",
+      "mel_sha256": "8902dbcbfb522434e9f7b8687b870565a932ba763cda08fc90d7f56a210e6dee",
+      "octave_sha256": "d6a5e0f3b78d76589473709fa1c447a14e73b8860dfb64173fc6ad59aaed8d5d"
+    },
+    {
+      "speaker": "s03",
+      "cohort": "fresh",
+      "recording": "s03m15m2",
+      "recording_number": 2,
+      "source_sha256": "493487ddf0cd9706320acdf448bca1f88f8c6e1da07f7da2401e5b4b3ee92428",
+      "source_metadata": {
+        "member": "s03m15m2.flac",
+        "frames": 14970121,
+        "seconds": 678.9170521541951,
+        "rate": 22050,
+        "interviewee_sex": "m",
+        "interviewee_age": 15,
+        "flac_crc32": "b0f0d55f"
+      },
+      "frames": 12000,
+      "source_seconds": [
+        240,
+        480
+      ],
+      "gain_source_seconds": [
+        0,
+        240
+      ],
+      "local_frame_indices": [
+        0,
+        12000
+      ],
+      "recording_frame_indices": [
+        12000,
+        24000
+      ],
+      "sample_rate": 32000,
+      "first_crop_rms": 0.02280904102663589,
+      "first_crop_peak": 1.0008192776185447,
+      "frozen_gain": 0.890521353919643,
+      "first_crop_pcm_sha256": "07672673843cb169585a486347faef71081007c63ca01cfa503c798de39cd812",
+      "recording1_validation_only_input_sha256": null,
+      "input_clipped_samples": 0,
+      "protocol_sha256": "272ae7f38db831c8e4369604b00f1a32fb9330830353d9e9bc87b5796d699682",
+      "prepare_sha256": "6b6c19fb25817070b22649cac197c72f09d6c740d55108c9070e29dea3fc3bbe",
+      "files": {
+        "s03m15m2.flac": "493487ddf0cd9706320acdf448bca1f88f8c6e1da07f7da2401e5b4b3ee92428",
+        "input.pcm": "7935ba2758d396884d91acb50a5ce3f23ca6de58163cae5bb38b442761a81c79",
+        "speech.192": "eae9107399d0c8099527b58100bdfd3bc9953d13e7f6f660f1d23d2582506153",
+        "stock.pcm": "b1a0b9c4adcde7e4431101ff7d44978d8114cb87b57beb9d1c820fdabeb1ebc4",
+        "features.npz": "b733d6fa189857dd1bb6413ec61da5366aba287402fe6490fa80e78a5a8dfc5e"
+      },
+      "direct_octets_sha256": "c50b40d4aa278fc40e69562ab4726f7a1f51337d1d3e126830b79fa29ff331b6",
+      "physical_sha256": "267129ccf0423b9c9ec787c56219e816dbc4214804754eedb1b0dd0bfb4e77c0",
+      "mel_sha256": "f9cfcc9d43fe60e2dd24700aa4c4cdaf696c8dd3ec65ae1580bb2e64940f6d5f",
+      "octave_sha256": "2b3ba4fc4442abf4f51edfa1a09d47c635cdc3fc2231eeab5c9497ba55f3e405"
+    },
+    {
+      "speaker": "s08",
+      "cohort": "fresh",
+      "recording": "s08f16m2",
+      "recording_number": 2,
+      "source_sha256": "26fe8b9d2537ad087799f68f9fee29064ebd0d6041988adc764d9c7312309f90",
+      "source_metadata": {
+        "member": "s08f16m2.flac",
+        "frames": 12515420,
+        "seconds": 567.5927437641724,
+        "rate": 22050,
+        "interviewee_sex": "f",
+        "interviewee_age": 16,
+        "flac_crc32": "f259853a"
+      },
+      "frames": 12000,
+      "source_seconds": [
+        240,
+        480
+      ],
+      "gain_source_seconds": [
+        0,
+        240
+      ],
+      "local_frame_indices": [
+        0,
+        12000
+      ],
+      "recording_frame_indices": [
+        12000,
+        24000
+      ],
+      "sample_rate": 32000,
+      "first_crop_rms": 0.07366893212001807,
+      "first_crop_peak": 1.0083027263817352,
+      "frozen_gain": 0.8839120581692499,
+      "first_crop_pcm_sha256": "aca07e12c3d2f91dec23e97814c183752aa9bc1115b90db015ebbb15756a166f",
+      "recording1_validation_only_input_sha256": null,
+      "input_clipped_samples": 0,
+      "protocol_sha256": "272ae7f38db831c8e4369604b00f1a32fb9330830353d9e9bc87b5796d699682",
+      "prepare_sha256": "6b6c19fb25817070b22649cac197c72f09d6c740d55108c9070e29dea3fc3bbe",
+      "files": {
+        "s08f16m2.flac": "26fe8b9d2537ad087799f68f9fee29064ebd0d6041988adc764d9c7312309f90",
+        "input.pcm": "62ff9f239e6c26d661381b44d7e855b97ebfe1fa6c2ac8b1f728a324a47b0296",
+        "speech.192": "e8336687cc99df463ab1b3abfd1f08c2da44c2225b1382485094257b4f2c3163",
+        "stock.pcm": "e9db3be04bb18728c075d2487a8c17385e11a18833e8217a0e7ca0a9393220b0",
+        "features.npz": "331f2fcbba3f0b57ebaa48c24e0bcf12e5ba1b0245f0c0f6596cabc1d77bdb83"
+      },
+      "direct_octets_sha256": "b1cee3efb599778e157d576bfdf6fa788ee578640cf5f28c8068ffb19bdcf2db",
+      "physical_sha256": "a47ae10bc5aa7b3fc8944b7de9eca211fb16e1523c26f881f9c717c137abdcf6",
+      "mel_sha256": "efe2d3925cc4b1db91e2abf42b209c6dfa82ee101baa45df24dd07bfd50ff551",
+      "octave_sha256": "1fa3262e9f2fc36de628198062ece523a4c6cfcdced7da371d5718c5b984ff2d"
+    },
+    {
+      "speaker": "s13",
+      "cohort": "fresh",
+      "recording": "s13m26m2",
+      "recording_number": 2,
+      "source_sha256": "670f04a29807037c8c9f6d7b8f7b0be8d41802707e290bed058760cddced563a",
+      "source_metadata": {
+        "member": "s13m26m2.flac",
+        "frames": 12466462,
+        "seconds": 565.3724263038549,
+        "rate": 22050,
+        "interviewee_sex": "m",
+        "interviewee_age": 26,
+        "flac_crc32": "07e81a80"
+      },
+      "frames": 12000,
+      "source_seconds": [
+        240,
+        480
+      ],
+      "gain_source_seconds": [
+        0,
+        240
+      ],
+      "local_frame_indices": [
+        0,
+        12000
+      ],
+      "recording_frame_indices": [
+        12000,
+        24000
+      ],
+      "sample_rate": 32000,
+      "first_crop_rms": 0.012899053522722812,
+      "first_crop_peak": 0.3715929305792674,
+      "frozen_gain": 2.3984604248105463,
+      "first_crop_pcm_sha256": "5b0af5f26f678c77d75c9afe4fba071dc0ab6a989b248dff0dc297a612e1c81e",
+      "recording1_validation_only_input_sha256": null,
+      "input_clipped_samples": 0,
+      "protocol_sha256": "272ae7f38db831c8e4369604b00f1a32fb9330830353d9e9bc87b5796d699682",
+      "prepare_sha256": "6b6c19fb25817070b22649cac197c72f09d6c740d55108c9070e29dea3fc3bbe",
+      "files": {
+        "s13m26m2.flac": "670f04a29807037c8c9f6d7b8f7b0be8d41802707e290bed058760cddced563a",
+        "input.pcm": "d053c97dcfab0345c8856336004d2ee2ef32b062c13c23d6b30c59e5d778d1fe",
+        "speech.192": "da07062fbf40135f029d87da9f350c1ad7ff7f4ba2929268bcbcbd7785faa44e",
+        "stock.pcm": "c3b10712a218f0a7e2080c7d2c20f44a1bf5e617a029847f6dca3236b4302e2d",
+        "features.npz": "5bdd85bafc3d4b51fc6df2cabde94350b6f71219e3d4da1e75b861e1b918a33b"
+      },
+      "direct_octets_sha256": "a73b2dcf4769bb35519a08abb2bfb2b4a254b669084ff0b04a84d53cd1bd1a0d",
+      "physical_sha256": "748ae570a866ceb2a4e6befc601d6a5f78ac2646e220415dbb75032ce907feb1",
+      "mel_sha256": "88c956e97a8814ffc9474456b7a7406c29c4919a9939d8180442977fbec1125e",
+      "octave_sha256": "5fbcd8708c9c93ea3274f8b0a1bb8071ebda02e4108fb3d57f530083d6096df3"
+    },
+    {
+      "speaker": "s18",
+      "cohort": "fresh",
+      "recording": "s18f27m2",
+      "recording_number": 2,
+      "source_sha256": "0fcf8f9109b1a8ed94c5fef1c6f205027ccd276641373da8306dfb4613a6ce29",
+      "source_metadata": {
+        "member": "s18f27m2.flac",
+        "frames": 13101290,
+        "seconds": 594.1628117913832,
+        "rate": 22050,
+        "interviewee_sex": "f",
+        "interviewee_age": 27,
+        "flac_crc32": "94794741"
+      },
+      "frames": 12000,
+      "source_seconds": [
+        240,
+        480
+      ],
+      "gain_source_seconds": [
+        0,
+        240
+      ],
+      "local_frame_indices": [
+        0,
+        12000
+      ],
+      "recording_frame_indices": [
+        12000,
+        24000
+      ],
+      "sample_rate": 32000,
+      "first_crop_rms": 0.013367922668778814,
+      "first_crop_peak": 0.21815186461872332,
+      "frozen_gain": 4.085461014470065,
+      "first_crop_pcm_sha256": "7acd3d4b7cda3b91a359c0e6bab1b6eacd74f5ba733edd122b8831150ff3b45b",
+      "recording1_validation_only_input_sha256": null,
+      "input_clipped_samples": 0,
+      "protocol_sha256": "272ae7f38db831c8e4369604b00f1a32fb9330830353d9e9bc87b5796d699682",
+      "prepare_sha256": "6b6c19fb25817070b22649cac197c72f09d6c740d55108c9070e29dea3fc3bbe",
+      "files": {
+        "s18f27m2.flac": "0fcf8f9109b1a8ed94c5fef1c6f205027ccd276641373da8306dfb4613a6ce29",
+        "input.pcm": "39607951fd1477b788b118a62e415cae6a30d4cf680ec7b0552eba456c8155a2",
+        "speech.192": "1e9c8326bc77aaa4defcf1222712d348e532c2f3be92929c9e5f8ddcce13a0b9",
+        "stock.pcm": "71cc914878f2e6f8f4ef1c28b0a302a0abe28351ecb8dd7982de75da1487d34a",
+        "features.npz": "fc5f00982accf03dc910fcdf463dd48fdf6a024c88fae1ecfb25e82baca6aa5e"
+      },
+      "direct_octets_sha256": "81b061e925ef84bb0b14a9dcf504f8f9d826efe9278ad3ea5614f2a6677d66b9",
+      "physical_sha256": "4d4bac77c658162b7d1de94b6d6dbf22059095356fb8052ab42e22b18005330e",
+      "mel_sha256": "db61d00d680416381977cdf7fd476e65d48624ac930d76e398d38cbd41449a4a",
+      "octave_sha256": "26c837a6ef711625770eccca9c600c5b0528e74cc9555d9105cc481fbad10a1b"
+    },
+    {
+      "speaker": "s23",
+      "cohort": "fresh",
+      "recording": "s23m36f2",
+      "recording_number": 2,
+      "source_sha256": "4e54af5cf6a177b5d9580fc9d53c9b99fb0e59d86c2eec8ef734a53834e531db",
+      "source_metadata": {
+        "member": "s23m36f2.flac",
+        "frames": 15022287,
+        "seconds": 681.2828571428571,
+        "rate": 22050,
+        "interviewee_sex": "m",
+        "interviewee_age": 36,
+        "flac_crc32": "92210a7b"
+      },
+      "frames": 12000,
+      "source_seconds": [
+        240,
+        480
+      ],
+      "gain_source_seconds": [
+        0,
+        240
+      ],
+      "local_frame_indices": [
+        0,
+        12000
+      ],
+      "recording_frame_indices": [
+        12000,
+        24000
+      ],
+      "sample_rate": 32000,
+      "first_crop_rms": 0.04105265472854537,
+      "first_crop_peak": 0.7472461646208685,
+      "frozen_gain": 1.192713968074953,
+      "first_crop_pcm_sha256": "b16b7bd987cd60062518f5b94483ab279229be74b9e3994094b62be5ad074e4e",
+      "recording1_validation_only_input_sha256": null,
+      "input_clipped_samples": 0,
+      "protocol_sha256": "272ae7f38db831c8e4369604b00f1a32fb9330830353d9e9bc87b5796d699682",
+      "prepare_sha256": "6b6c19fb25817070b22649cac197c72f09d6c740d55108c9070e29dea3fc3bbe",
+      "files": {
+        "s23m36f2.flac": "4e54af5cf6a177b5d9580fc9d53c9b99fb0e59d86c2eec8ef734a53834e531db",
+        "input.pcm": "058a5dcdba67aad3dfba3afb0e30732182979ba7af91345c6e209a9babe664ce",
+        "speech.192": "c3d3806819906954e104f47cd0532ca7e2660a211c87e92089e56f07afc98128",
+        "stock.pcm": "2a9a26a481f436954d77fca8977b06862fb5278e347c66afc1d30b62dc277620",
+        "features.npz": "aaed998d50ed24f49db3bc0bdc40cdb76e41b8d1cbc695419e0393c9f5e8a798"
+      },
+      "direct_octets_sha256": "23c38cd00c979e5ec523359a22c68a3b1959d5a16cdfb03df3e00e50efca65d8",
+      "physical_sha256": "3212df79a2dbb34a693c35f69eb4341cbc331238a1e5eb5097ada592671f368e",
+      "mel_sha256": "fb6f7909585b3eb1ef7f6caf627449bebf2ae8c25c25fa4d053a6cde6431044b",
+      "octave_sha256": "d95cf7b68c27c0170ca37f400eee1f306448c563d02e111f697a46f43150a6ad"
+    },
+    {
+      "speaker": "s28",
+      "cohort": "fresh",
+      "recording": "s28f34m2",
+      "recording_number": 2,
+      "source_sha256": "477a26749bbb7124844f35e732e1ab337474fad7c82242cd56bc38d9088e5013",
+      "source_metadata": {
+        "member": "s28f34m2.flac",
+        "frames": 14927447,
+        "seconds": 676.9817233560091,
+        "rate": 22050,
+        "interviewee_sex": "f",
+        "interviewee_age": 34,
+        "flac_crc32": "985a9ebf"
+      },
+      "frames": 12000,
+      "source_seconds": [
+        240,
+        480
+      ],
+      "gain_source_seconds": [
+        0,
+        240
+      ],
+      "local_frame_indices": [
+        0,
+        12000
+      ],
+      "recording_frame_indices": [
+        12000,
+        24000
+      ],
+      "sample_rate": 32000,
+      "first_crop_rms": 0.015527089198701834,
+      "first_crop_peak": 0.40609784951536904,
+      "frozen_gain": 2.194670420435249,
+      "first_crop_pcm_sha256": "4c12d582ff7601ab63c3fbf23e0813b6fb987b70b032eb148499002c784991df",
+      "recording1_validation_only_input_sha256": null,
+      "input_clipped_samples": 0,
+      "protocol_sha256": "272ae7f38db831c8e4369604b00f1a32fb9330830353d9e9bc87b5796d699682",
+      "prepare_sha256": "6b6c19fb25817070b22649cac197c72f09d6c740d55108c9070e29dea3fc3bbe",
+      "files": {
+        "s28f34m2.flac": "477a26749bbb7124844f35e732e1ab337474fad7c82242cd56bc38d9088e5013",
+        "input.pcm": "80afca989c805122e4e1420caa5fccacd61c0b6e193148a9380259f02a8cfd21",
+        "speech.192": "0be4df007db46335214492005a9835a41952f31d99945a715f0915f2e1e3ca9b",
+        "stock.pcm": "06e4ebaee04b390a5d58b91ac870325a8a89fd293d0ab0d29f58cd942df618da",
+        "features.npz": "b9ac38236c8c753d43f0dc7eeb6d4e26d66c582d5f4ba6d8ece8675837bdced5"
+      },
+      "direct_octets_sha256": "6d58e7a53a011072fb3ee7f3d33163561fc057c45ae39f989d8647c9a18dbeb5",
+      "physical_sha256": "def3faf2d5b8d73cfd693aea9555402398b3b5bc2b3538bb9cd68f0768893b9f",
+      "mel_sha256": "53362f99f03790a203cb5607989ce45e32f92f34547f6a52442e36562d6c54d7",
+      "octave_sha256": "5376c843e11b600040d9b472e6be2185c33f172a97585c78130b5c5b778ca726"
+    },
+    {
+      "speaker": "s33",
+      "cohort": "fresh",
+      "recording": "s33m44m2",
+      "recording_number": 2,
+      "source_sha256": "d49452acc6deba894494f77d13da61b452ea8df579b28b2d3dc8e2acb1abdcb1",
+      "source_metadata": {
+        "member": "s33m44m2.flac",
+        "frames": 13180108,
+        "seconds": 597.7373242630385,
+        "rate": 22050,
+        "interviewee_sex": "m",
+        "interviewee_age": 44,
+        "flac_crc32": "79ac5ae0"
+      },
+      "frames": 12000,
+      "source_seconds": [
+        240,
+        480
+      ],
+      "gain_source_seconds": [
+        0,
+        240
+      ],
+      "local_frame_indices": [
+        0,
+        12000
+      ],
+      "recording_frame_indices": [
+        12000,
+        24000
+      ],
+      "sample_rate": 32000,
+      "first_crop_rms": 0.07777282839213347,
+      "first_crop_peak": 1.0042550003683208,
+      "frozen_gain": 0.8874747328187265,
+      "first_crop_pcm_sha256": "017aa789d057f1eb4e94f55d5bf35b2c98f38aa13a861868d82ce3da51e665cf",
+      "recording1_validation_only_input_sha256": null,
+      "input_clipped_samples": 0,
+      "protocol_sha256": "272ae7f38db831c8e4369604b00f1a32fb9330830353d9e9bc87b5796d699682",
+      "prepare_sha256": "6b6c19fb25817070b22649cac197c72f09d6c740d55108c9070e29dea3fc3bbe",
+      "files": {
+        "s33m44m2.flac": "d49452acc6deba894494f77d13da61b452ea8df579b28b2d3dc8e2acb1abdcb1",
+        "input.pcm": "ff0524f9217059f1e021fb8b34fdfebe18b33ff98f844505b1bbc95b9694f302",
+        "speech.192": "728515596093f7fe930611b70729802feef6902b8da0cfb597df6583c5d4e73c",
+        "stock.pcm": "55e4cc15a2d764e0520132ff9e773fd84bb7bb6895259446ff82a9ac51376e14",
+        "features.npz": "fde549b7fe85a96af5b7e7d0b30d73134b648a3c027af3c7aa437ea76a5100e9"
+      },
+      "direct_octets_sha256": "2e25fcd2becebe75fe85b4e0c10e45e2a93f6866a90a4fe5327c9f4e879437ff",
+      "physical_sha256": "d5c1496920017556ab34051d81845277d2ad4bf8b5291b2fdbc552a29291a073",
+      "mel_sha256": "b05a41489181783e356b852125f0b050789401b11a3f1ddc4ba1b59c3fdd09e9",
+      "octave_sha256": "0fb516630c644b8676daed1c2669a4d9b27f589eddfc9c8f63db4444123fe6c7"
+    },
+    {
+      "speaker": "s38",
+      "cohort": "fresh",
+      "recording": "s38f46f2",
+      "recording_number": 2,
+      "source_sha256": "b2e6e9617cdca7777dc981926aaa4557e137b7bf5200f492ab2b34e94a85bc92",
+      "source_metadata": {
+        "member": "s38f46f2.flac",
+        "frames": 13575780,
+        "seconds": 615.6816326530612,
+        "rate": 22050,
+        "interviewee_sex": "f",
+        "interviewee_age": 46,
+        "flac_crc32": "98033563"
+      },
+      "frames": 12000,
+      "source_seconds": [
+        240,
+        480
+      ],
+      "gain_source_seconds": [
+        0,
+        240
+      ],
+      "local_frame_indices": [
+        0,
+        12000
+      ],
+      "recording_frame_indices": [
+        12000,
+        24000
+      ],
+      "sample_rate": 32000,
+      "first_crop_rms": 0.07967248950972389,
+      "first_crop_peak": 1.0033835385488732,
+      "frozen_gain": 0.8882455251585076,
+      "first_crop_pcm_sha256": "586a205ad378bc1a8aa64e5bcafd468b10cdd4b1b5f18bc4fb872468eb31508b",
+      "recording1_validation_only_input_sha256": null,
+      "input_clipped_samples": 0,
+      "protocol_sha256": "272ae7f38db831c8e4369604b00f1a32fb9330830353d9e9bc87b5796d699682",
+      "prepare_sha256": "6b6c19fb25817070b22649cac197c72f09d6c740d55108c9070e29dea3fc3bbe",
+      "files": {
+        "s38f46f2.flac": "b2e6e9617cdca7777dc981926aaa4557e137b7bf5200f492ab2b34e94a85bc92",
+        "input.pcm": "d2ffc12fa922d9a5d55cb77378e47749fa05f5d35bd380aca87d25c231a15ccd",
+        "speech.192": "b2677b2103e2cd85b6e2d127a30a940923dcf6f33ab8574bfbaf54cc680a36a5",
+        "stock.pcm": "79d822a2050da134b419c428f84bbadf3f7870957714785f692dcdbf3ae7bd34",
+        "features.npz": "d82ad0ceb35be888ca88f82117a2cfd4fde8695e692b830e40970036ed33cecc"
+      },
+      "direct_octets_sha256": "a1bd260803bda177f8ed3c0c5cca3cfc3e4cfd689387e2451bd1129f475345e5",
+      "physical_sha256": "4ee7a022cb610301945036add54673325b64327683a46b98abae8a10fb948c17",
+      "mel_sha256": "f7d9b1e14c34875ac7a7b033ee3cb18d389417fb36e235513c95231e2c7aaa55",
+      "octave_sha256": "7ffe60bf25ef5ee75f441001f896a7bf242b746cb54cd90eb820e554a399f61f"
+    }
+  ],
+  "total_frames": 192000,
+  "source_manifests": {
+    "s01": "d6c386b5127be84c10a7986100fd9e3770a6ce569e31f85576a5e4a010e6b9b2",
+    "s06": "49343d5eff24e43c49589694e60b74273a5b00c775ef254a561276965e369330",
+    "s12": "1f8a03d146dac69a60ba236eb8cbc5e27dbeb4cc7a98f22860c0ced7de47ec14",
+    "s16": "50a5886a947f96243f8798ca84e51453252d15edbe78495f44fec333f996fa89",
+    "s21": "e73a67e46145baac719c5f8ca249e13203795389c3a3f96f21256b1d13a28a8b",
+    "s26": "f645d454840ce62bfc76b35e39774c270f4406c25fad5e22c77ea5010c621e9b",
+    "s31": "88bc6a4bd2e971f9cfe284d3cadb40b470220e47ee47ef5ce36fbfa523b08ffa",
+    "s37": "e18bbe9bd726fd0a782e7064ff1978a7b6117461e2739a13cb38f640b95ab728",
+    "s03": "3d2254bdfae379f947a8f55bf66ce074d35d7eceeadc29e8870021889ac32e4a",
+    "s08": "1be872a2f495660a164872f8921d3f8b7f4795c2efcc8d6b00bd3c25627a8db6",
+    "s13": "edff36a448920021bdaa0b694a2139863f99e4a7ee32bf0ef943d29a64fcea79",
+    "s18": "226ba279543b25095de92841ed9f4320ea5446f32047e2a07be87403b55318ac",
+    "s23": "d39709541a7c6354d870b09d446f28f5d62e19f3b792fcbe00cfd3d8435c19d1",
+    "s28": "cabbbe7c73e7c2207145e2729d5c340e854fad6b5db61705c913b72b1dfa441d",
+    "s33": "65bf216e942ea3ec5ea18585f1d637448079b1821bebedc028741d429fbb2701",
+    "s38": "910e73e6f8f8ad371d59fa419200391ee81167637eb3b0c3c6297bc641ad465f"
+  }
+}

@@ -20,13 +20,26 @@ from physical_features import DIRECT, physical_features
 RATE = 32000
 
 
-def estimate(words, model, *, return_bands=False):
+def waveform_spectrum(bands, modes, profile):
+    """Apply the frozen 19-band correction with its original two-frame context."""
+    idx = np.arange(len(bands))
+    nearby = np.column_stack([bands[np.clip(idx+shift,0,len(bands)-1)] for shift in (-2,0,2)])
+    x = np.zeros((len(bands),129),dtype=np.float32)
+    x[:,:96] = np.clip((nearby-profile['adapter_mean'])/profile['adapter_scale'],-6,6)
+    x[idx,96+(modes>>3)] = 1
+    x[:,128] = 1
+    output = bands.copy()
+    output[:,:19] = np.clip(bands[:,:19] + np.tanh(x @ profile['adapter_waveform']),0,20)
+    return output
+
+
+def estimate(words, model, *, return_bands=False, spectrum_profile=None):
     known = np.broadcast_to(DIRECT,words.shape)
     with np.load(model,allow_pickle=False) as weights:
         metadata = json.loads(str(weights['metadata']))
         if metadata['format'] != FORMAT:
             raise ValueError('unexpected model archive format')
-        gain = float(metadata['gain'])
+        gain = float(metadata['gain'] if spectrum_profile is None else spectrum_profile['gain'])
         if not np.isfinite(gain) or gain <= 0:
             raise ValueError('expected positive finite model gain')
         x = spectral.acoustic_features(words,known)[:,weights['band_keep']]
@@ -35,8 +48,11 @@ def estimate(words, model, *, return_bands=False):
         x = feature_matrix(ridge,physical_features(words,known))
         x = np.clip((x-weights['mean'])/weights['scale'],-6,6)
         correction = Corrector(x.shape[1],seed=0)
-        correction.weights = [weights[f'intelligibility_{i}'] for i in range(4)]
+        coefficients = weights if spectrum_profile is None else spectrum_profile
+        correction.weights = [coefficients[f'intelligibility_{i}'] for i in range(4)]
         bands = correction.forward(x,ridge)[0]
+        if spectrum_profile is not None:
+            bands = waveform_spectrum(bands,words[:,0],spectrum_profile)
         carrier,eligible = carrier_from_iq(words,weights)
     samples = fusion.synthesize(bands,carrier,eligible,0)[0]['normalized']
     if samples.shape != (len(words)*640,) or not np.isfinite(samples).all():

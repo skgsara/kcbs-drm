@@ -110,7 +110,9 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('work', type=Path, help='December 2 study root')
     p.add_argument('output', type=Path)
-    p.add_argument('--glottal-onsets', action='store_true', help='verify local changes against the pinned baseline WAVs')
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument('--glottal-onsets', action='store_true', help='verify local changes against the pinned baseline WAVs')
+    mode.add_argument('--waveform-speech', action='store_true', help='verify the calibrated waveform-trained profile')
     args = p.parse_args()
     receiver = args.work / 'receiver'
     paired = args.work / 'simulcast-validation'
@@ -119,6 +121,19 @@ if __name__ == '__main__':
         data = {name:check_onsets(receiver / (name + '-onsets'), receiver / (name + '-estimated'), baseline[name])
                 for name in ('3205', '6140', 'nov19')}
         data['nov28'] = check_onsets(paired / 'receiver-onsets', paired / 'receiver-estimated', baseline['nov28'])
+    elif args.waveform_speech:
+        baseline = json.loads(Path(__file__).with_name('replays.json').read_bytes())
+        pairs = {n:(receiver/(n+'-waveform'), receiver/(n+'-estimated')) for n in ('3205','6140','nov19')}
+        pairs['nov28'] = (paired/'receiver-waveform',paired/'receiver-estimated')
+        data = {}
+        profile = json.loads((Path(__file__).resolve().parents[3]/'models/received-waveform-speech-v1.json').read_bytes())
+        for name, (new, old) in pairs.items():
+            row = check(new, old)
+            current = json.loads((new/'estimated-speech/report.json').read_bytes())
+            if (current['waveform_profile_sha256'] != profile['sha256']
+                    or any(row[k] != baseline[name][k] for k in ('projection_sha256','estimated_samples','silence_samples','direct_slots'))):
+                raise ValueError('different waveform model or native playback extent')
+            data[name] = dict(**row, waveform_profile_sha256=profile['sha256'], gain=profile['gain'])
     else:
         data = {name:check(receiver / (name + '-estimated'), receiver / (name + '-windows')) for name in ('3205', '6140', 'nov19')}
         data['nov28'] = check(paired / 'receiver-estimated', paired / 'receiver')

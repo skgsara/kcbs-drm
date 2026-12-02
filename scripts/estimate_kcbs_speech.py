@@ -1,5 +1,6 @@
 """Render a speech-trained waveform estimate on the received KCBS counter timeline."""
 import argparse
+from functools import partial
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -13,6 +14,7 @@ from project_evs_group import DIRECT_COLUMNS as DIRECT
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = ROOT / 'models/received-speech-v1.npz'
 MODEL_SHA = '70cabf1f23699d4621f3e130a11bf43220d8ae3e1dea3d29cec5ddf4e15c434e'
+WAVEFORM_MODEL = ROOT / 'models/received-waveform-speech-v1.npz'
 SAMPLES_PER_WORD = 640
 RATE = 32000
 
@@ -76,7 +78,7 @@ def write_run(stream, words, predict, onset_counts=None):
     return saturated
 
 
-def render(projection, out, predict, *, glottal_onsets=False):
+def render(projection, out, predict, *, glottal_onsets=False, waveform_profile_sha256=None):
     coordinates, words = observed(projection)
     out.mkdir(parents=True, exist_ok=False)
     info = dict(status='estimated' if len(words) else 'no_complete_direct_projections',
@@ -85,6 +87,8 @@ def render(projection, out, predict, *, glottal_onsets=False):
                 silence_samples=0, saturated_samples=0, files=[])
     if glottal_onsets:
         info.update(glottal_onset_slots=0, glottal_saturated_samples=0, glottal_span_samples=256)
+    if waveform_profile_sha256 is not None:
+        info['waveform_profile_sha256'] = waveform_profile_sha256
     if len(words):
         # Keep ordinary reception gaps audible as silence. Split discontinuities and limit WAV size.
         file_slot = (coordinates - coordinates[0]) // (30 * 60 * 50)
@@ -122,19 +126,40 @@ def render(projection, out, predict, *, glottal_onsets=False):
     return info
 
 
+def load_waveform_profile():
+    receipt = json.loads(WAVEFORM_MODEL.with_suffix('.json').read_bytes())
+    fingerprint = digest(WAVEFORM_MODEL)
+    if fingerprint != receipt['sha256'] or receipt['parent_sha256'] != MODEL_SHA:
+        raise ValueError('unexpected waveform estimator coefficients')
+    with np.load(WAVEFORM_MODEL, allow_pickle=False) as archive:
+        metadata = json.loads(str(archive['metadata']))
+        if (metadata['format'] != 'kcbs-waveform-speech-v1' or metadata['parent_sha256'] != MODEL_SHA
+                or metadata['gain'] != receipt['gain']):
+            raise ValueError('waveform estimator has a different format, base or gain')
+        profile = {k:archive[k] for k in archive.files if k != 'metadata'}
+    profile['gain'] = metadata['gain']
+    return profile, fingerprint
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('projection', type=Path)
     p.add_argument('out', type=Path)
     p.add_argument('--glottal-onsets', action='store_true', help='use directly observed EVS transition impulses')
+    p.add_argument('--waveform-speech', action='store_true', help='use the waveform-trained low-frequency speech estimator')
     args = p.parse_args()
     if digest(MODEL) != MODEL_SHA:
         raise ValueError('bundled speech estimator coefficients differ from the validated model')
     sys.path.insert(0, str(ROOT / 'examples/dec01/direct-acoustics/intelligibility-training'))
     from receiver import estimate
     from threadpoolctl import threadpool_limits
+    estimator, fingerprint = estimate, None
+    if args.waveform_speech:
+        profile, fingerprint = load_waveform_profile()
+        estimator = partial(estimate, spectrum_profile=profile)
     with threadpool_limits(limits=1):
-        render(args.projection, args.out, estimate, glottal_onsets=args.glottal_onsets)
+        render(args.projection, args.out, estimator, glottal_onsets=args.glottal_onsets,
+               waveform_profile_sha256=fingerprint)
 
 
 if __name__ == '__main__':
