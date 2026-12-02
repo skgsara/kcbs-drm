@@ -11,6 +11,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
 from evs_direct_partial_pulses import partial_fixed_codebook_pulses
+from evs_pitch_trajectory import estimate_trajectory
 from evs_voiced_pitch_bounds import voiced_pitch_bounds
 from receiver_acelp_layout import core_field_words
 
@@ -198,6 +199,39 @@ def check_voiced_pitch(directory, assembly):
                 exact_changes_by_subframe=changes.sum(axis=0).tolist())
 
 
+def check_estimated_pitch(directory, assembly):
+    summary = assembly["estimated_voiced_pitch"]
+    if summary.get("format") != "kcbs-estimated-voiced-pitch-v1":
+        raise ValueError("unknown estimated VOICED pitch format")
+    with np.load(directory / assembly["direct_voiced_pitch"]["file"], allow_pickle=False) as direct:
+        low, high, changes = (direct[k].astype(np.float64) for k in ("lag_low", "lag_high", "exact_change"))
+        complete = np.isfinite(low).all(axis=1) & np.isfinite(high).all(axis=1)
+        ticks, slots, modes = (direct[k][complete] for k in ("ticks", "slots", "mode_octets"))
+    coords = ticks.astype(np.int64) * 20 + slots
+    low, high, changes = low[complete], high[complete], changes[complete, 1:]
+    runs = [run for run in np.split(coords, np.flatnonzero(np.diff(coords) != 1) + 1) if len(run)]
+    lengths = [len(run) for run in runs]
+    starts = np.array([run[0] for run in runs], np.int64)
+    ends = np.array([run[-1] for run in runs], np.int64)
+    periods = estimate_trajectory(coords, low, high)
+    path = directory / summary["file"]
+    with np.load(path, allow_pickle=False) as saved:
+        for key, data in (("ticks", ticks), ("slots", slots), ("mode_octets", modes),
+                          ("estimated_lag_samples", periods), ("estimated_pitch_hz", 12800. / periods),
+                          ("run_first_coordinate", np.repeat(starts, lengths)),
+                          ("run_last_coordinate", np.repeat(ends, lengths))):
+            check_array(saved, key, data)
+    known = np.isfinite(changes)
+    if (np.any(periods < low - 1e-10) or np.any(periods > high + 1e-10) or
+            not np.allclose(np.diff(periods, axis=1)[known], changes[known], rtol=0, atol=1e-10)):
+        raise ValueError("estimated VOICED periods violate received bounds or changes")
+    counts = dict(estimated_frames=len(ticks), estimated_subframes=periods.size,
+                  runs=len(runs), singleton_runs=lengths.count(1), longest_run_frames=max(lengths, default=0))
+    if any(summary.get(key) != value for key, value in counts.items()):
+        raise ValueError("estimated VOICED pitch coverage mismatch")
+    return dict(sha256=sha256(path), **counts, directly_known_changes_preserved=int(known.sum()))
+
+
 def check(directory, assembly):
     fields = assembly["direct_acoustics"]
     table = directory / fields["file"]
@@ -290,6 +324,8 @@ def check(directory, assembly):
         result["partial_innovation"] = partial
     if "direct_voiced_pitch" in assembly:
         result["voiced_pitch"] = check_voiced_pitch(directory, assembly)
+    if "estimated_voiced_pitch" in assembly:
+        result["estimated_voiced_pitch"] = check_estimated_pitch(directory, assembly)
     return result
 
 
@@ -318,6 +354,8 @@ def receipt(directory, default_run=None):
             files.append(level["file"])
         if "direct_voiced_pitch" in default_report:
             files.append(default_report["direct_voiced_pitch"]["file"])
+        if "estimated_voiced_pitch" in default_report:
+            files.append(default_report["estimated_voiced_pitch"]["file"])
         digests = {file: sha256(default_run / file) for file in files}
         if any(sha256(directory / file) != digest for file, digest in digests.items()):
             raise ValueError("the two-argument receiver has a different primary output")

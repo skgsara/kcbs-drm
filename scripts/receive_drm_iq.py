@@ -15,6 +15,7 @@ from build_evs_gcc_independent import linux
 from clear_service_audio import decode_clear_service, fixture_service
 from direct_kcbs_text import kcbs_identity, scan_assembled_text, scan_direct_text
 from drm_row_alignment import ROW_BYTES, read_msc, valid_packets
+from estimated_voiced_pitch import export_estimated_voiced_pitch
 from evs_direct_gsc_envelope import export_gsc_envelope
 from evs_direct_hq_switch import export_hq_switch_tracks
 from evs_direct_lsf_residual import export_lsf_residual
@@ -137,6 +138,9 @@ def add_broadcast_outputs(report, out, transport_dir, services_by_dump):
         pitch_path = transport_dir / "voiced-pitch-bounds.npz"
         pitch = export_voiced_pitch(projection, pitch_path)
         report["direct_voiced_pitch"] = dict(file=str(pitch_path.relative_to(out)), **pitch)
+        estimate_path = transport_dir / "estimated-voiced-pitch.npz"
+        estimate = export_estimated_voiced_pitch(pitch_path, estimate_path)
+        report["estimated_voiced_pitch"] = dict(file=str(estimate_path.relative_to(out)), **estimate)
         envelope_path = transport_dir / "direct-gsc-envelope.npz"
         envelope = export_gsc_envelope(projection, envelope_path)
         report["direct_gsc_envelope"] = dict(file=str(envelope_path.relative_to(out)), **envelope)

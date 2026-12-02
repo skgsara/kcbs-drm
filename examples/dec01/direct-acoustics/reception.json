@@ -2,7 +2,7 @@
   {
     "iq_name": "web888.web-sdr.net_2026-11-15T10_58_00Z_3205.00_iq.wav",
     "iq_sha256": "39d8c862b82af3797531f4df53c374c220f89e6d95e8c1746000c445633959f0",
-    "report_sha256": "ba2f114526e83b01909c8fb5d119e8fcf97fa31a9f91a8d6402cea6e1ffc15f8",
+    "report_sha256": "fa6d283ef89a3cce0d1d8c5f3bc8130111179d58018a7290f15a4baff59d1600",
     "primary": {
       "complete_groups": 109,
       "complete_group_modes": {
@@ -200,7 +200,7 @@
         ]
       },
       "assembled_text": {
-        "sha256": "b1015dbbdc8195478830131881c3eab334ac4a8e23cfc15f4e2e64e3c2a51403",
+        "sha256": "eeeb6f73ebe050235463a31967325e90546011ad244bed5466efea6ce29c4a0f",
         "file": "transport/assembled-text.json",
         "records": 0,
         "blocks_checked": 366
@@ -242,6 +242,15 @@
           1435,
           1435
         ]
+      },
+      "estimated_voiced_pitch": {
+        "sha256": "35f5fb27039494aa0210ea965effedbca99252c02bf77f6a248ba52e174d317d",
+        "estimated_frames": 1436,
+        "estimated_subframes": 5744,
+        "runs": 333,
+        "singleton_runs": 95,
+        "longest_run_frames": 37,
+        "directly_known_changes_preserved": 2870
       }
     },
     "diversity": {
@@ -441,7 +450,7 @@
         ]
       },
       "assembled_text": {
-        "sha256": "e9349cc550f5431bec20baa514ea891373aee8f9c9f81002e6dd89576fdf648c",
+        "sha256": "bb49fdb26d0b359e35308d7a4dd0553135d41f07b8b718d11d75311e10b42b3d",
         "file": "diversity/transport/assembled-text.json",
         "records": 0,
         "blocks_checked": 389
@@ -483,10 +492,19 @@
           1477,
           1477
         ]
+      },
+      "estimated_voiced_pitch": {
+        "sha256": "a7d2d6c6c5f43d6e972d354a7269a6ca3dc5c7c561ade24cc388864c0a89d221",
+        "estimated_frames": 1478,
+        "estimated_subframes": 5912,
+        "runs": 338,
+        "singleton_runs": 98,
+        "longest_run_frames": 37,
+        "directly_known_changes_preserved": 2954
       }
     },
     "default_command": {
-      "report_sha256": "c47df03a05f10e82f930ea012a8c4a776f0f32705289159d53d1e214879006c3",
+      "report_sha256": "66962bb08884d5234ddf967f35b987fb5af41f3ce83ba5d9568ce8114ffb85e7",
       "consumed_sample_pairs": 2398720,
       "status": "transport_only",
       "pcm_samples": 0,
@@ -500,14 +518,15 @@
         "transport/direct-hq-switch.npz": "73528b059ff6ffd86d3cd499dd63eb9d3d23b1297caac263799711ece32415b9",
         "transport/direct-lsf-residual.npz": "0fbc9e48872d10db7710ab014d1f16ff1966f09fd2667db40743f44f83cd1086",
         "transport/estimated-tcx-music-level.csv": "2f668c82b87d87b65997cad18ae91fa3c0b035d6f3f9c816ad93c6fe6ce6cb50",
-        "transport/voiced-pitch-bounds.npz": "33bc4c1107804dbf5f1711a27da63bfd5e0b444cae6d54def0c3fffa594580f3"
+        "transport/voiced-pitch-bounds.npz": "33bc4c1107804dbf5f1711a27da63bfd5e0b444cae6d54def0c3fffa594580f3",
+        "transport/estimated-voiced-pitch.npz": "35f5fb27039494aa0210ea965effedbca99252c02bf77f6a248ba52e174d317d"
       }
     }
   },
   {
     "iq_name": "6140you.wav",
     "iq_sha256": "b89fe1a2e518064c59fbd8fa4c97a8f297337ab8ac49044879d7d6d3c7c6718b",
-    "report_sha256": "6e60aaf7bcbbdffc85c4298e49b66a08745b221442cefb97cff8b432c6814a66",
+    "report_sha256": "2954286cb597d94c7a6454b368497b0f4828aa16c3c575083c79b33f90585f8d",
     "primary": {
       "complete_groups": 118,
       "complete_group_modes": {
@@ -690,7 +709,7 @@
         ]
       },
       "assembled_text": {
-        "sha256": "ff55f6dc83a7d185924260cad74e6d6b17ea2ff8322ed97c7b7c13dcf6104391",
+        "sha256": "992fdee400b532b3568798d55d1b04aacfdcbc1cfece13fe247029af13bbdfbc",
         "file": "transport/assembled-text.json",
         "records": 0,
         "blocks_checked": 410
@@ -732,6 +751,15 @@
           3585,
           3586
         ]
+      },
+      "estimated_voiced_pitch": {
+        "sha256": "fb70508da98e27153ea8b821b8475cfe84b0858c04df811da26b8466179b574c",
+        "estimated_frames": 3586,
+        "estimated_subframes": 14344,
+        "runs": 745,
+        "singleton_runs": 175,
+        "longest_run_frames": 34,
+        "directly_known_changes_preserved": 7171
       }
     },
     "diversity": {
@@ -916,7 +944,7 @@
         ]
       },
       "assembled_text": {
-        "sha256": "5c1bb84f41bbf6a03391b002806f40ba6108693fc4f93d5fdf981cab6ff15be2",
+        "sha256": "5df5d12f152a54bd05a35f6cde22066e6d43a2b11dcee2caee9dd1c2bcad7a41",
         "file": "diversity/transport/assembled-text.json",
         "records": 0,
         "blocks_checked": 453
@@ -958,10 +986,19 @@
           3886,
           3887
         ]
+      },
+      "estimated_voiced_pitch": {
+        "sha256": "2c6e47a2babe2117655199e4ae1a9f3e94d313c226341c1fe0424dbac1de77ec",
+        "estimated_frames": 3887,
+        "estimated_subframes": 15548,
+        "runs": 803,
+        "singleton_runs": 194,
+        "longest_run_frames": 34,
+        "directly_known_changes_preserved": 7773
       }
     },
     "default_command": {
-      "report_sha256": "d15c740f6a1658294383fdb74f5e5463e40b26a1e3f1e09fbfff0956dd22bb83",
+      "report_sha256": "8232eeb3cb46aae78096b020c053c0f741edfa057919ccfecbb1ed411f089d4f",
       "consumed_sample_pairs": 6979584,
       "status": "transport_only",
       "pcm_samples": 0,
@@ -975,7 +1012,8 @@
         "transport/direct-hq-switch.npz": "35ace8a2d5cd53b7ca960a9d8711458e9294557fb4e8dc3da56403dd47f562fc",
         "transport/direct-lsf-residual.npz": "3d5b2ca394247d810f95bbf9f3334c9c4007b2c01a95a2df5826055350b02d0a",
         "transport/estimated-tcx-music-level.csv": "4823e50ab7512098332c102b779edfd526d8e819fd139d521ddcec6823af9f97",
-        "transport/voiced-pitch-bounds.npz": "c3d3d5f0e9ab32f0ca6ca08ac955411077df01f16aa4f6a312546d3bbda1a38a"
+        "transport/voiced-pitch-bounds.npz": "c3d3d5f0e9ab32f0ca6ca08ac955411077df01f16aa4f6a312546d3bbda1a38a",
+        "transport/estimated-voiced-pitch.npz": "fb70508da98e27153ea8b821b8475cfe84b0858c04df811da26b8466179b574c"
       }
     }
   }

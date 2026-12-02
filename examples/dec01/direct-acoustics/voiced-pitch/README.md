@@ -32,6 +32,12 @@ On all four open development streams, the unmodified EVS decoding calculations p
 
 When the midpoint drove the speech synthesizer, its output reproduced the reference pitch within one semitone on 41.6% of a separate set of 2,813 strongly periodic 60 ms windows, up from 5.8% with the previous excitation. Whole-recording Korean eSTOI rose from 0.0564 to 0.0853. The listening criterion is 0.60. [Waveform comparison](../pulse-lpc-waveform/voiced/README.md)
 
+Fitting one offset per word to reduce pitch jumps across consecutive words improved mean within-one-semitone agreement with YIN from 43.8% to 65.5% on the same four recordings. A separate waveform experiment found a median 22.4 percentage-point improvement in pitch agreement over the arithmetic midpoint when both drove the same synthesis filter. Korean eSTOI reached 0.0918. [Across-word estimate](trajectory/README.md) · [Waveform tests](trajectory/waveform/README.md)
+
+![Estimated acoustic pitch within the received intervals on both broadcasts](trajectory/broadcast.png)
+
+The line uses `estimated_lag_samples` and `estimated_pitch_hz` from the separate `estimated_voiced_pitch.file` archive. `run_first_coordinate` and `run_last_coordinate` identify the inclusive run used for each word in units of `tick * 20 + slot`. The plotted signal contains no reference-audio input. To reproduce the overlay, add `--estimates` and the two respective `estimated-voiced-pitch.npz` paths to the plot command below.
+
 ## Reproduce
 
 Use the four stock-encoded open sources from the [speech development experiment](../issue4-acelp/result.json), the local 3GPP C source tree and a C compiler. Generate the two diversity receiver directories under a shared parent with the names used below. Each contains its own primary projection and a diversity projection. Choose fresh output filenames.

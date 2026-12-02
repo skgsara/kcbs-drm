@@ -14,7 +14,7 @@ Seven of 624 off-grid probes belonging outside the 1 kHz bin also passed as 1 kH
 
 ## Reproduction
 
-Use the bundled March IQ, a finite-input Dream build, the stock floating-point encoder, scikit-learn and the named A1 development sources. The original March PCM and the earlier reconstruction are unnecessary. `check_reception.py` and the main receiver can also be run independently of these research dependencies. The scorers create the training waveforms locally and use fresh output paths.
+Use the bundled March IQ, a finite-input Dream build, the stock floating-point encoder, scikit-learn and the named A1 development sources. The scorers create their training waveforms locally. The ordinary receiver uses its standard radio dependencies and writes the direct projection used by these experiments. Choose fresh output paths.
 
 ```sh
 d=examples/dec01/direct-acoustics/march-tone

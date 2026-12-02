@@ -13,6 +13,7 @@ The receiver uses the packet layout previously verified on both November 27 freq
 | Additional exact periods in GENERIC subframe 3 | 666 | 432 |
 | VOICED subframes with bounded pitch periods | 5,915 | 15,551 |
 | Exact pitch-period changes within VOICED words | 2,954 | 7,773 |
+| VOICED subframes with an acoustic pitch estimate from the run | 5,912 | 15,548 |
 | Subframes with a directly observed gain pair | 4,549 | 10,669 |
 | Slots with signed excitation pulse tracks | 3,070 | 6,776 |
 | Complete pulse tracks | 20,010 | 43,533 |
@@ -41,6 +42,8 @@ The receiver uses the packet layout previously verified on both November 27 freq
 The report counts each slot once per assembly. Field rows can include CRC-valid packets from an incomplete unit. Primary reception and diversity overlap. The receipt includes both assemblies, the IQ hashes, the CSV and pulse-archive hashes, and counts recomputed from both exports. [Recording receipts](reception.json)
 
 The public EVS decoder confirmed 17,148 received pitch bounds, 8,567 exact lag changes and every reported signed sample in the four open speech controls. Driving a speech synthesizer with midpoint delays from the new bounds raised its agreement with the independently measured acoustic pitch from 5.8% to 41.6% on 2,813 periodic windows. The median whole-recording eSTOI rose from 0.218 to 0.231 and the Korean score from 0.056 to 0.085. Additional pulses alone had negligible effect on eSTOI. [Pitch bounds](voiced-pitch/README.md) · [Pulse energy and validation](partial-tracks/README.md) · [Waveform and shuffle comparisons](pulse-lpc-waveform/voiced/README.md)
+
+The whole-file receiver now fits an acoustic pitch inside the received bounds on each continuous VOICED run. In the open speech test, using these estimates and the received pulse waveform as the carrier for an existing 32-band spectral model improved mean pitch agreement and whole-recording eSTOI. Median eSTOI rose from 0.275 to 0.307 and Korean from 0.221 to 0.238. The roadmap sets both targets at 0.60. [Period estimates on real IQ](voiced-pitch/trajectory/broadcast.png) · [Four-recording waveform comparison](voiced-pitch/trajectory/band-fusion/README.md)
 
 ## Reading the exports
 
