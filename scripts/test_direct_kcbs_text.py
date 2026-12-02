@@ -1,10 +1,17 @@
 """Exercise literal A00002 text, including all three CRC layers and run boundaries."""
+from contextlib import redirect_stdout
+import io
+import json
 from pathlib import Path
+import sys
 import struct
 import tempfile
 import unittest
 
-from direct_kcbs_text import scan_direct_text
+import numpy as np
+
+from direct_kcbs_text import scan_assembled_text, scan_direct_text
+from salvage_msc_packets import salvage
 from test_discover_ef0201 import add_crc, group, row
 from test_text_records import make_record
 
@@ -70,6 +77,90 @@ class DirectTextTests(unittest.TestCase):
         for observations in ([], [*services, dict(services[0], service_id="EF0201")]):
             with self.assertRaisesRegex(ValueError, "A00002"):
                 scan_direct_text(Path("absent.msc"), dict(fac_services=observations))
+
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "examples/receiver-control/assembled-text"))
+from assembled_text_control import make_control, TEXT
+
+
+class AssembledTextTests(unittest.TestCase):
+    def fixture(self, **kwargs):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        return make_control(Path(temp.name), **kwargs)
+
+    def test_complementary_packets_partial_group_and_rollover(self):
+        directory, passes = self.fixture()
+        self.assertTrue(all(scan_direct_text(p, dict(fac_services=s))["blocks_checked"] == 0
+                            for p,s in passes.items()))
+        report = scan_assembled_text(directory, passes)
+        self.assertEqual((report["blocks_checked"], report["incomplete_units_skipped"]), (3, 1))
+        [record] = report["records"]
+        self.assertEqual((record["text"], record["counter"], record["phase"]), (TEXT, 0xffffffff, 2))
+        self.assertEqual(record["ticks"], [3 * 2**32 - 1, 0])
+
+    def test_crc_valid_payloads_with_invalid_text_crc_do_not_supply_text(self):
+        directory, passes = self.fixture(wrong_text_crc=True)
+        self.assertEqual(scan_assembled_text(directory, passes)["records"], [])
+
+    def test_incomplete_or_missing_block_breaks_a_coordinate_run(self):
+        directory, passes = self.fixture()
+        path = directory / "packets.npz"
+        with np.load(path, allow_pickle=False) as z:
+            snapshot = {k: z[k] for k in z.files}
+        # Keep the exact real tail to catch any implementation ignoring a missing
+        # packet elsewhere in the same data unit.
+        snapshot["packet_ok"][0, 1] = False
+        np.savez(path, **snapshot)
+        self.assertEqual(scan_assembled_text(directory, passes)["records"], [])
+        np.savez(path, **{k:v[1:] for k,v in snapshot.items()})
+        self.assertEqual(scan_assembled_text(directory, passes)["records"], [])
+
+    def test_crc_valid_conflicting_copies_stay_quarantined(self):
+        directory, passes = self.fixture()
+        _, second = list(passes)
+        dump = bytearray(second.read_bytes())
+        # Different but CRC-valid packet 3 in phase 2. Another packet of
+        # this same native row is already damaged in the authored pass.
+        position = 2 * (4+728) + 4 + 3*182
+        conflict = bytearray(dump[position:position+180])
+        conflict[10] ^= 1
+        dump[position:position+182] = add_crc(conflict)
+        second.write_bytes(dump)
+        alternate = directory.parent / "conflicting-assembly"
+        with redirect_stdout(io.StringIO()):
+            salvage(list(passes), alternate, transport_only=True, save_packets=True)
+        salvaged = json.loads((alternate / "report.json").read_bytes())
+        self.assertIn([0xffffffff, 2], salvaged["conflicting_data_units"])
+        self.assertEqual(scan_assembled_text(alternate, passes)["records"], [])
+
+    def test_corrupt_du_conflicting_receipts_and_unidentified_dump(self):
+        directory, passes = self.fixture()
+        provenance = directory / "provenance.json"
+        ledger = json.loads(provenance.read_bytes())
+        # The other pass's packet at this row was damaged before assembly.
+        first, second = list(passes)
+        key = "4294967295,2,1"
+        self.assertEqual(ledger[key], [[str(second), 2]])
+        with self.assertRaisesRegex(ValueError, "unknown dump"):
+            scan_assembled_text(directory, {first: passes[first]})
+        with self.assertRaisesRegex(ValueError, "A00002"):
+            scan_assembled_text(directory, {first: passes[first], second: []})
+        ledger[key].append([str(first), 2])
+        provenance.write_text(json.dumps(ledger))
+        with self.assertRaisesRegex(ValueError, "provenance mismatch"):
+            scan_assembled_text(directory, passes)
+        del ledger[key]
+        provenance.write_text(json.dumps(ledger))
+        with self.assertRaisesRegex(ValueError, "no packet provenance"):
+            scan_assembled_text(directory, passes)
+        path = directory / "packets.npz"
+        with np.load(path, allow_pickle=False) as z:
+            snapshot = {k: z[k] for k in z.files}
+        snapshot["packets"][0, 2, 0] ^= 1
+        np.savez(path, **snapshot)
+        with self.assertRaisesRegex(ValueError, "data-unit CRC"):
+            scan_assembled_text(directory, passes)
 
 
 if __name__ == "__main__":

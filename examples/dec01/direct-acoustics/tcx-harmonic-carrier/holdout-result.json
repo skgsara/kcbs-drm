@@ -1,0 +1,180 @@
+{
+  "folds": [
+    {
+      "target": "librosa-brahms",
+      "donors": [
+        "librosa-fishin",
+        "librosa-vibeace"
+      ],
+      "frames": 2292,
+      "eligible": 1051,
+      "interval_pairs_changed": 842,
+      "input_sha256": "8e93ff0182a93168b15346c497b164cb49d2a97bf1e987a1149ea579e914532e",
+      "encoder_stream_sha256": "2d07174e4e1d31c8c4b2db7a03207386ce11e37a72821caffc6b9770e0e95503",
+      "decoded_pcm_sha256": "b663f4d3ed4d2bcaf51b1ec6564eabb752a5f0f8e5df0ad88f861d82b9a6d214",
+      "predicted_spectrum_sha256": "4c497ea84e1d863705956b5f3d32608a9ea8a20cc9dd4b273541ba9a9aba151a",
+      "calibration_sha256": "c889982f63f21aa965e01cbfd1d1f885df8d516e505f2ee2174c57ce59f7e3fb",
+      "lsd_low_erasure_curve_db": [
+        0.0,
+        0.366680105527242,
+        0.8222471475601196,
+        1.581440011660258,
+        3.6163811683654785,
+        6.575536251068115,
+        10.687943458557129
+      ],
+      "arms": {
+        "noise": {
+          "lsd_low_db": 12.447708129882812,
+          "equivalent_erasure_percent": ">75",
+          "active_frames": 2162,
+          "clipped_fraction": 0.0,
+          "waveform_sha256": "00cbb5d13cb08acfd76c03210c42afb31fb1c7bf43458a36f2493649bfa9554b"
+        },
+        "ordered": {
+          "lsd_low_db": 12.447211265563965,
+          "equivalent_erasure_percent": ">75",
+          "active_frames": 2162,
+          "clipped_fraction": 0.0,
+          "waveform_sha256": "cd5ded4677065702243352d2072ed742ff48c8fd3d7d97702850df1ec0af34bb"
+        },
+        "within_mode_shuffle": {
+          "lsd_low_db": 12.447967529296875,
+          "equivalent_erasure_percent": ">75",
+          "active_frames": 2162,
+          "clipped_fraction": 0.0,
+          "waveform_sha256": "1da1cf808ab4c8e7fd6c5bd33c434572625250ef989f82a6e6a04890b89563f7"
+        }
+      },
+      "benefit_vs_noise_db": 0.0004968643188476562,
+      "benefit_vs_shuffle_db": 0.0007562637329101562
+    },
+    {
+      "target": "librosa-fishin",
+      "donors": [
+        "librosa-brahms",
+        "librosa-vibeace"
+      ],
+      "frames": 4500,
+      "eligible": 2014,
+      "interval_pairs_changed": 1432,
+      "input_sha256": "85901bde0bc5f2cad28acb83487ccf99bd6908d7359f1a449fd799d8bebb3319",
+      "encoder_stream_sha256": "2e939343505d5c68d39c0081b2985d9915c3dc70b0123c349f4c40cb5c2d8103",
+      "decoded_pcm_sha256": "8bb60ce156ffa4f5ca23fdde0a8252603cb80bad8bba2a568762dcfad09c249e",
+      "predicted_spectrum_sha256": "6c8bf9e64bbb419817c6b712fa7741da068c75c5cb2e88b6cc0193744d2af76a",
+      "calibration_sha256": "b0f45e6e073f57132399e127bcb0b2d98530129e65ef0dfc2a466f99c4cba209",
+      "lsd_low_erasure_curve_db": [
+        0.0,
+        0.4560122887293498,
+        0.9096149007479349,
+        1.6228599945704143,
+        3.738294760386149,
+        6.814450105031331,
+        11.438356399536133
+      ],
+      "arms": {
+        "noise": {
+          "lsd_low_db": 12.608184814453125,
+          "equivalent_erasure_percent": ">75",
+          "active_frames": 4490,
+          "clipped_fraction": 0.0,
+          "waveform_sha256": "c5a624b09065a40eb6cdf44bfafa8328a20706c104d091ee355d77df9cbc9080"
+        },
+        "ordered": {
+          "lsd_low_db": 12.606261253356934,
+          "equivalent_erasure_percent": ">75",
+          "active_frames": 4490,
+          "clipped_fraction": 0.0,
+          "waveform_sha256": "63fab47e923538d69704b6b62895da8a66e52f351586882837c13c01e867641a"
+        },
+        "within_mode_shuffle": {
+          "lsd_low_db": 12.607158660888672,
+          "equivalent_erasure_percent": ">75",
+          "active_frames": 4490,
+          "clipped_fraction": 0.0,
+          "waveform_sha256": "3971f0409ce657b1e97813f2f3f1ee8f73d22e7af463b8578eac23a3604bf5f5"
+        }
+      },
+      "benefit_vs_noise_db": 0.0019235610961914062,
+      "benefit_vs_shuffle_db": 0.0008974075317382812
+    },
+    {
+      "target": "librosa-vibeace",
+      "donors": [
+        "librosa-brahms",
+        "librosa-fishin"
+      ],
+      "frames": 3073,
+      "eligible": 1785,
+      "interval_pairs_changed": 1085,
+      "input_sha256": "73d6443ef90a7c022f164e5aa90e56c2291585930b39b1656d0765abbc1f1779",
+      "encoder_stream_sha256": "4e067f24567a358e0192d0dfb06c08d76533776802443a04e1a3da580ffb5393",
+      "decoded_pcm_sha256": "edf96b72446a0eac97fda2e29adff21c8620a6dbb2e62f81d94b80c2dd07d31d",
+      "predicted_spectrum_sha256": "bca26ed5eb225b814bc4fc10e765eb325f8e518811e28367ba549586a144bea9",
+      "calibration_sha256": "6a778ee0ba4299441029791e8051afdb1c4619c67aa17eaefdaa728bb274f043",
+      "lsd_low_erasure_curve_db": [
+        0.0,
+        1.0352599223454793,
+        1.3881913026173909,
+        2.1891189416249595,
+        4.2481913566589355,
+        7.280171553293864,
+        11.962782541910807
+      ],
+      "arms": {
+        "noise": {
+          "lsd_low_db": 14.574934005737305,
+          "equivalent_erasure_percent": ">75",
+          "active_frames": 3016,
+          "clipped_fraction": 0.0,
+          "waveform_sha256": "fc0eabc02652cfbf38b7609c958abb04e0cb73c1ad37b16a812c7654c2b5b172"
+        },
+        "ordered": {
+          "lsd_low_db": 14.574405670166016,
+          "equivalent_erasure_percent": ">75",
+          "active_frames": 3016,
+          "clipped_fraction": 0.0,
+          "waveform_sha256": "03ca39b1f0678cb37332d40dbefef09b3418e53984c8338c111df397004c3e0d"
+        },
+        "within_mode_shuffle": {
+          "lsd_low_db": 14.57859992980957,
+          "equivalent_erasure_percent": ">75",
+          "active_frames": 3016,
+          "clipped_fraction": 0.0,
+          "waveform_sha256": "8563bee414fdcf180f22af46e5f09343f80c4648346de0143ae478896539eea9"
+        }
+      },
+      "benefit_vs_noise_db": 0.0005283355712890625,
+      "benefit_vs_shuffle_db": 0.0041942596435546875
+    }
+  ],
+  "erasure_percent": [
+    0,
+    2,
+    5,
+    10,
+    25,
+    50,
+    75
+  ],
+  "median_paired": {
+    "benefit_vs_noise_db": 0.0005283355712890625,
+    "benefit_vs_shuffle_db": 0.0008974075317382812
+  },
+  "median_ordered_equivalent_erasure_percent": ">75",
+  "material_benefit": false,
+  "median_below_25_percent": false,
+  "hashes": {
+    "examples/dec01/direct-acoustics/tcx-harmonic-carrier/holdout.py": "8fe7dffa039664be0f065dcffbe3dc953f6d5cb5583d577ad8e2de961792349f",
+    "examples/dec01/direct-acoustics/tcx-harmonic-carrier/holdout-protocol.md": "73946366c8a5468e9aa9565205521ae9ebc7f8c2bf4f36a96458b29aad494330",
+    "examples/dec01/direct-acoustics/tcx-harmonic-carrier/carrier.py": "5d582a0de3bdbe2b0390df7cbd93127c6053e20894bf34212fb552fcb618c319",
+    "examples/dec01/direct-acoustics/on-air-music-quality/predict.py": "3cef6ec70b35443f04243800b42d971e0cdce44c3415f038b0c55b3fd7632eed",
+    "examples/dec01/direct-acoustics/on-air-music-quality/evaluate.py": "b2738e0d092c33f8168a7b38493ec537b6749ffb9e63c00149096f4d5a74aef3",
+    "examples/dec01/direct-acoustics/speech-generalization/prepare_korean.py": "100ef98a1c019ca5c538b76b5f163ed838665b0e72ede1db48dc3d1385cbd47f",
+    "examples/dec01/direct-acoustics/synthesis/score.py": "3aa3db0376e80f2b9f481f222729b1792111d977e57cd702cb5be7e220b6506f",
+    "examples/dec01/direct-acoustics/score.py": "9ba0b9820b516299d3385d6e951e5840e63d4793565f65d368d6603e08a8fe24",
+    "scripts/evs_direct_tcx_pitch.py": "71d856eeca336b03adce40b641685a1ec3d4479a5c625692f13046213b8423d5",
+    "work/evs_gcc_independent/EVS_cod": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7",
+    "work/evs_gcc_independent/EVS_dec": "e07384175dad995379fb738a79e949cd2d25b002f65ad0fa6bda6b8f7a1f0184"
+  }
+}

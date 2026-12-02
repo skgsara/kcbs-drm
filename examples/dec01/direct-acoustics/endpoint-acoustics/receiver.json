@@ -1,0 +1,80 @@
+{
+  "reader_sha256": "e4e7a6c79a8a3b12ac95231d56e0051a76a47d0cb38745d1916055bd9240a1b9",
+  "stock_receipt_sha256": "a8c17afd965d907a5f039ea2e7d5c65aa7bd0521dd8e898da6d131e41f1297e5",
+  "development": {
+    "librivox-ko-hyun-01": {
+      "full_and_direct_match": true,
+      "frames": 7500
+    },
+    "librivox-en-spc160-duringmusic": {
+      "full_and_direct_match": true,
+      "frames": 2284
+    },
+    "librivox-en-spc160-withaflower": {
+      "full_and_direct_match": true,
+      "frames": 2412
+    },
+    "librivox-en-spc160-anticipation": {
+      "full_and_direct_match": true,
+      "frames": 2422
+    }
+  },
+  "received": {
+    "3205": {
+      "sparse_archive_matches": true,
+      "format": "kcbs-direct-lsf-residual-v1",
+      "coordinates": "divmod(ticks[i],3) gives (counter,phase). divmod(slots[i],4) gives (cycle,zero-based position).",
+      "fields": {
+        "scale": "Dimensionless public lattice scale. Zero denotes the zero vector.",
+        "squared_norm": "Dimensionless squared L2 norm of the scaled first eight lattice coordinates, before applying their stock LSF standard deviations.",
+        "leader": "Public combinatorial leader index of this subvector. -1 denotes the zero vector.",
+        "coordinate_sign": "Unitless +1 or -1 direction of the lattice correction in core LSF coordinates 0..7, before adding the regular vector quantizer and predictor."
+      },
+      "slots_with_observed_mode": 7902,
+      "slots_with_fields": 2715,
+      "slots_with_scale": 2715,
+      "slots_with_squared_norm": 2117,
+      "slots_with_leader": 1346,
+      "slots_with_coordinate_sign": 466,
+      "coordinate_signs": 986,
+      "by_coordinate_sign": [
+        0,
+        0,
+        0,
+        42,
+        142,
+        336,
+        466,
+        0
+      ]
+    },
+    "6140": {
+      "sparse_archive_matches": true,
+      "format": "kcbs-direct-lsf-residual-v1",
+      "coordinates": "divmod(ticks[i],3) gives (counter,phase). divmod(slots[i],4) gives (cycle,zero-based position).",
+      "fields": {
+        "scale": "Dimensionless public lattice scale. Zero denotes the zero vector.",
+        "squared_norm": "Dimensionless squared L2 norm of the scaled first eight lattice coordinates, before applying their stock LSF standard deviations.",
+        "leader": "Public combinatorial leader index of this subvector. -1 denotes the zero vector.",
+        "coordinate_sign": "Unitless +1 or -1 direction of the lattice correction in core LSF coordinates 0..7, before adding the regular vector quantizer and predictor."
+      },
+      "slots_with_observed_mode": 9332,
+      "slots_with_fields": 5747,
+      "slots_with_scale": 5747,
+      "slots_with_squared_norm": 4373,
+      "slots_with_leader": 2575,
+      "slots_with_coordinate_sign": 868,
+      "coordinate_signs": 1770,
+      "by_coordinate_sign": [
+        0,
+        0,
+        0,
+        64,
+        235,
+        603,
+        868,
+        0
+      ]
+    }
+  }
+}

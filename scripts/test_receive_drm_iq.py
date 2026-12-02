@@ -41,7 +41,7 @@ class DiversityTests(unittest.TestCase):
             with self.subTest(services=fac):
                 self.assertFalse(receiver.kcbs_identity(fac))
 
-    def receive(self, services, diversity=True, extra_rows=b""):
+    def receive(self, services, diversity=True, extra_rows=b"", dumps=None):
         with TemporaryDirectory() as temp:
             root = Path(temp)
             source = root / "iq.wav"
@@ -61,7 +61,8 @@ class DiversityTests(unittest.TestCase):
                 profile = command[command.index("--reception-profile") + 1]
                 passes.append(profile)
                 count = len(passes)
-                (rf / "msc.bin").write_bytes(b"".join(row(phase, count) for phase in range(3)) + extra_rows)
+                payload = dumps[count - 1] if dumps is not None else b"".join(row(phase, count) for phase in range(3)) + extra_rows
+                (rf / "msc.bin").write_bytes(payload)
                 (rf / "manifest.json").write_text(json.dumps(dict(returncode=0, start_sample=0, sample_count=120,
                                                                   source_frames=120, dream_input_frames_48k=480)))
                 (rf / "dream.log").write_text("Reached end of input in offline mode.")
@@ -114,6 +115,9 @@ class DiversityTests(unittest.TestCase):
             self.assertEqual(fields["file"], prefix + "transport/acoustic-fields.csv")
             self.assertEqual(sum(fields["by_branch"].values()), fields["slots_with_fields"])
             self.assertLessEqual(fields["slots_with_fields"], fields["slots_with_observed_mode"])
+            residual = result["direct_lsf_residual"]
+            self.assertEqual(residual["file"], prefix + "transport/direct-lsf-residual.npz")
+            self.assertLessEqual(residual["slots_with_fields"], residual["slots_with_observed_mode"])
         self.assertEqual(report["unique_complete_counters"], 1)
         self.assertEqual(report["crc_valid_assigned_units"], 3)
 
@@ -135,6 +139,22 @@ class DiversityTests(unittest.TestCase):
         self.assertEqual(passes, ["wiener"])
         self.assertEqual(assemblies, [1])
         self.assertEqual(report["status"], "transport_only")
+
+    def test_literal_record_recovered_only_in_diversity_sets_text_status(self):
+        from test_direct_kcbs_text import make_control
+
+        with TemporaryDirectory() as temp:
+            _, paths = make_control(Path(temp))
+            a, b = (path.read_bytes() for path in paths)
+            report, _, _ = self.receive([[KCBS]] * 3, dumps=[a, b, b])
+            empty, _, _ = self.receive([[KCBS]] * 3, dumps=[b"", a, b])
+        self.assertEqual(report["status"], "received_text")
+        self.assertEqual(report["text"]["records"], 0)
+        self.assertEqual(report["assembled_text"]["records"], 0)
+        self.assertEqual(report["diversity"]["assembled_text"]["records"], 1)
+        self.assertEqual(empty["native_rows"], 0)
+        self.assertEqual(empty["status"], "received_text")
+        self.assertEqual(empty["diversity"]["assembled_text"]["records"], 1)
 
 
 if __name__ == "__main__":

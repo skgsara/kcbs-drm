@@ -6,12 +6,14 @@ from pathlib import Path
 import numpy as np
 
 from evs_direct_adaptive_filter import adaptive_excitation_filter
+from evs_direct_fec import FEC_CLASS_OPTIONS, generic_fec_class, generic_fec_history
 from evs_direct_gains import joint_gains
 from evs_direct_lsf import midpoint_lsf_weights
 from evs_direct_subframe_pitch import subframe_pitch
 from receiver_acelp_layout import LAYOUT_VERSION, core_field_words
 from evs_direct_tbe import superhighband_first_lsf, superhighband_gains
 from evs_direct_tcx import tcx_envelope_fields
+from evs_direct_tcx_pitch import tcx_ltp_pitch_fields
 from evs_hq_switch_gain import hq_switch_fields
 from evs_direct_acoustics import ENERGY_DB_4BIT, scaled_innovation_energy
 
@@ -61,6 +63,8 @@ def export_acoustic_fields(projection, output):
         raise ValueError("inconsistent direct-slot projection dimensions")
     core_words = core_field_words(words, known)
     indices, energy = scaled_innovation_energy(core_words, known)
+    fec_classes = generic_fec_class(words, known)
+    fec_history = generic_fec_history(ticks, words, known, fec_classes)
     pitch_indices, lags, frequencies = subframe_pitch(core_words, known)
     gain_indices, pitch_gains, innovation_factors = joint_gains(core_words, known)
     excitation_filters = adaptive_excitation_filter(words, known)
@@ -81,6 +85,10 @@ def export_acoustic_fields(projection, output):
     tcx_columns = ("gain_index_low", "gain_index_high", "gain_index_known_mask", "gain_index_known_value",
                    "gain_index", "noise_index_low", "noise_index_high", "noise_index_known_mask",
                    "noise_index_known_value", "noise_index", "noise_filling_factor", "ltp_enabled")
+    tcx_pitch_ranges = tuple(f"{layout}_{quantity}" for layout in ("short", "long")
+                             for quantity in ("index", "lag_samples", "hz"))
+    tcx_pitch_columns = tuple(f"tcx_ltp_pitch_{name}_{edge}" for name in tcx_pitch_ranges
+                              for edge in ("low", "high"))
     columns = ("counter", "phase", "cycle", "position", "mode_hex", "branch", "energy_index",
                "scaled_innovation_energy_db", "pitch_band_index", "pitch_band_edge_hz", "mean_gain_index",
                *midframe_columns,
@@ -88,7 +96,9 @@ def export_acoustic_fields(projection, output):
                "hq_class_high_bit") + tuple(name for names in gain_columns + pitch_columns for name in names) + (
                "shb_shape_index", *subgain_columns, "shb_frame_gain_index", "shb_frame_gain",
                "shb_first_prototype_lsf_index", "shb_first_prototype_lsf_cycles_per_sample",
-               *filter_columns, "midpoint_lsf_weight_index", *weight_columns, *("tcx_" + k for k in tcx_columns))
+               *filter_columns, "midpoint_lsf_weight_index", *weight_columns, *("tcx_" + k for k in tcx_columns),
+               "fec_class_index", "fec_class", "fec_class_from_history", *tcx_pitch_columns,
+               "tcx_ltp_pitch_span_semitones", "tcx_ltp_scientific_pitch_octave")
     by_branch, by_field = Counter(), Counter()
     with Path(output).open("x", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, columns)
@@ -111,6 +121,15 @@ def export_acoustic_fields(projection, output):
                                   tcx_coder_type=("inactive", "unvoiced", "voiced", "generic")[coder_type],
                                   tcx_vad=int(coder_type != 0))
                     fields.update(("tcx_" + key, value) for key, value in tcx_envelope_fields(word, mask).items())
+                    pitch = tcx_ltp_pitch_fields(word, mask)
+                    if pitch:
+                        for name in tcx_pitch_ranges:
+                            low, high = pitch[name]
+                            fields[f"tcx_ltp_pitch_{name}_low"] = low
+                            fields[f"tcx_ltp_pitch_{name}_high"] = high
+                        fields["tcx_ltp_pitch_span_semitones"] = pitch["span_semitones"]
+                        if "scientific_pitch_octave" in pitch:
+                            fields["tcx_ltp_scientific_pitch_octave"] = pitch["scientific_pitch_octave"]
                 elif mode == 0xf8:
                     # The HQ class starts at bit 7. Its low bit is in the next octet.
                     fields = dict(branch="swb_hq", hq_class_high_bit=mode & 1)
@@ -120,6 +139,14 @@ def export_acoustic_fields(projection, output):
                         fields["branch"] = "swb_hq_switch"
                 else:
                     fields = gsc_parameters(word, mask)
+                fec = int(fec_classes[row, slot])
+                if fec >= 0:
+                    fields["fec_class_index"] = fec
+                    options = FEC_CLASS_OPTIONS[fec]
+                    if len(options) == 1:
+                        fields["fec_class"] = options[0]
+                    elif fec_history[row, slot]:
+                        fields["fec_class_from_history"] = fec_history[row, slot]
                 for subframe, names in enumerate(pitch_columns):
                     pitch_index = int(pitch_indices[row, slot, subframe])
                     if pitch_index < 0:
@@ -172,7 +199,16 @@ def export_acoustic_fields(projection, output):
                 slots_with_direct_shb_parameters=int(tbe_slots.sum()),
                 subframes_with_direct_adaptive_excitation_filter=int((excitation_filters >= 0).sum()),
                 slots_with_direct_midpoint_lsf=int((midpoint_indices >= 0).sum()),
+                fec_class_options_by_index={str(i): list(names) for i, names in enumerate(FEC_CLASS_OPTIONS)},
                 field_definitions={
+                    "fec_class_from_history": (
+                        "Additional GENERIC class determined by all possible previous classes on a continuous "
+                        "run of received GENERIC and VOICED fields, assuming successfully parsed EVS frames."
+                    ),
+                    "fec_class": (
+                        "EVS frame-erasure concealment class for a successfully parsed GENERIC word. "
+                        "The final class is blank where the transmitted index also depends on decoder history."
+                    ),
                     "tcx_gain_index, tcx_noise_index": (
                         "The low and high columns give the two possible values read at the EVS overlap-dependent "
                         "offsets. The unqualified index is present only when the two readings agree. A known_mask "
@@ -180,6 +216,15 @@ def export_acoustic_fields(projection, output):
                         "before normalization and refinement. The noise filling factor is 0.75*index/8."
                     ),
                     "tcx_ltp_enabled": "Long-term predictor enable bit, when both layouts agree.",
+                    "tcx_ltp_pitch_short_*, tcx_ltp_pitch_long_*": (
+                        "Inclusive bounds on the nine-bit LTP pitch index, 12.8 kHz core lag in samples, "
+                        "and frequency in Hz for the short and long overlap layouts. Either layout can "
+                        "apply. Both observed enable bits must be on."
+                    ),
+                    "tcx_ltp_pitch_span_semitones, tcx_ltp_scientific_pitch_octave": (
+                        "Overall width in semitones across both frequency ranges. The octave is reported "
+                        "only when both ranges fit wholly in one scientific pitch octave (C4 = middle C)."
+                    ),
                     "adaptive_excitation_full_band_sf0..3": (
                         "5 ms subframe selector. 0 applies centered [0.18, 0.64, 0.18] to the "
                         "adaptive excitation at 12.8 kHz. 1 passes the excitation through unchanged."

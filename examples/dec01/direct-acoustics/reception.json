@@ -2,7 +2,7 @@
   {
     "iq_name": "web888.web-sdr.net_2026-11-15T10_58_00Z_3205.00_iq.wav",
     "iq_sha256": "39d8c862b82af3797531f4df53c374c220f89e6d95e8c1746000c445633959f0",
-    "report_sha256": "ba2b719d2addd0a00b6fb312447442d05286f021afb756143d5cbce429963657",
+    "report_sha256": "16b5b98386fb63963247300b008bec10ea7d06179c8daefcca8807a505797001",
     "primary": {
       "complete_groups": 109,
       "complete_group_modes": {
@@ -19,9 +19,29 @@
         "slots_with_direct_shb_parameters": 2969,
         "subframes_with_direct_adaptive_excitation_filter": 8910,
         "slots_with_direct_midpoint_lsf": 2970,
+        "fec_class_options_by_index": {
+          "0": [
+            "UNVOICED_CLAS"
+          ],
+          "1": [
+            "UNVOICED_TRANSITION",
+            "VOICED_TRANSITION"
+          ],
+          "2": [
+            "VOICED_CLAS",
+            "SIN_ONSET"
+          ],
+          "3": [
+            "ONSET"
+          ]
+        },
         "field_definitions": {
+          "fec_class_from_history": "Additional GENERIC class determined by all possible previous classes on a continuous run of received GENERIC and VOICED fields, assuming successfully parsed EVS frames.",
+          "fec_class": "EVS frame-erasure concealment class for a successfully parsed GENERIC word. The final class is blank where the transmitted index also depends on decoder history.",
           "tcx_gain_index, tcx_noise_index": "The low and high columns give the two possible values read at the EVS overlap-dependent offsets. The unqualified index is present only when the two readings agree. A known_mask selects invariant index bits in known_value. The initial gain multiplier is 10^(index/28) before normalization and refinement. The noise filling factor is 0.75*index/8.",
           "tcx_ltp_enabled": "Long-term predictor enable bit, when both layouts agree.",
+          "tcx_ltp_pitch_short_*, tcx_ltp_pitch_long_*": "Inclusive bounds on the nine-bit LTP pitch index, 12.8 kHz core lag in samples, and frequency in Hz for the short and long overlap layouts. Either layout can apply. Both observed enable bits must be on.",
+          "tcx_ltp_pitch_span_semitones, tcx_ltp_scientific_pitch_octave": "Overall width in semitones across both frequency ranges. The octave is reported only when both ranges fit wholly in one scientific pitch octave (C4 = middle C).",
           "adaptive_excitation_full_band_sf0..3": "5 ms subframe selector. 0 applies centered [0.18, 0.64, 0.18] to the adaptive excitation at 12.8 kHz. 1 passes the excitation through unchanged.",
           "midpoint_lsf_weight_index": "Index in the GENERIC 5-bit or VOICED 4-bit stock midpoint LSF table, by branch.",
           "midpoint_lsf_weight_0..15": "Dimensionless nominal weights in core LSF order. Each weights the current endpoint, with 1 minus that weight on the previous endpoint. Loss handling can override this interpolation."
@@ -41,6 +61,9 @@
           "adaptive_excitation_full_band_sf2": 2970,
           "adaptive_excitation_full_band_sf3": 2970,
           "energy_index": 2970,
+          "fec_class": 1207,
+          "fec_class_from_history": 273,
+          "fec_class_index": 1534,
           "hq_class_high_bit": 459,
           "innovation_factor_sf0": 2970,
           "innovation_factor_sf1": 1437,
@@ -95,6 +118,20 @@
           "tcx_gain_index_known_value": 2459,
           "tcx_gain_index_low": 2518,
           "tcx_ltp_enabled": 1644,
+          "tcx_ltp_pitch_long_hz_high": 1049,
+          "tcx_ltp_pitch_long_hz_low": 1049,
+          "tcx_ltp_pitch_long_index_high": 1049,
+          "tcx_ltp_pitch_long_index_low": 1049,
+          "tcx_ltp_pitch_long_lag_samples_high": 1049,
+          "tcx_ltp_pitch_long_lag_samples_low": 1049,
+          "tcx_ltp_pitch_short_hz_high": 1049,
+          "tcx_ltp_pitch_short_hz_low": 1049,
+          "tcx_ltp_pitch_short_index_high": 1049,
+          "tcx_ltp_pitch_short_index_low": 1049,
+          "tcx_ltp_pitch_short_lag_samples_high": 1049,
+          "tcx_ltp_pitch_short_lag_samples_low": 1049,
+          "tcx_ltp_pitch_span_semitones": 1049,
+          "tcx_ltp_scientific_pitch_octave": 218,
           "tcx_noise_filling_factor": 1,
           "tcx_noise_index": 1,
           "tcx_noise_index_high": 2518,
@@ -104,7 +141,7 @@
           "tcx_vad": 2530
         }
       },
-      "csv_sha256": "80ff5542aeb4bf6a31f53dd578b6b5c78a2b50a14898c519dc741bf39fd73bae",
+      "csv_sha256": "2e5cf37e4190e6b145ceeb0489222d6183ace934882aca767b99a53419d01068",
       "slots_with_tracks": 2970,
       "known_tracks": 19352,
       "signed_unit_pulses": 28261,
@@ -132,6 +169,53 @@
         "known_samples": 288,
         "occupied_samples": 36,
         "signed_unit_pulses": 36
+      },
+      "lsf_residual": {
+        "sha256": "0fbc9e48872d10db7710ab014d1f16ff1966f09fd2667db40743f44f83cd1086",
+        "file": "transport/direct-lsf-residual.npz",
+        "format": "kcbs-direct-lsf-residual-v1",
+        "coordinates": "divmod(ticks[i],3) gives (counter,phase). divmod(slots[i],4) gives (cycle,zero-based position).",
+        "fields": {
+          "scale": "Dimensionless public lattice scale. Zero denotes the zero vector.",
+          "squared_norm": "Dimensionless squared L2 norm of the scaled first eight lattice coordinates, before applying their stock LSF standard deviations.",
+          "leader": "Public combinatorial leader index of this subvector. -1 denotes the zero vector.",
+          "coordinate_sign": "Unitless +1 or -1 direction of the lattice correction in core LSF coordinates 0..7, before adding the regular vector quantizer and predictor."
+        },
+        "slots_with_observed_mode": 7556,
+        "slots_with_fields": 2629,
+        "slots_with_scale": 2629,
+        "slots_with_squared_norm": 2044,
+        "slots_with_leader": 1305,
+        "slots_with_coordinate_sign": 454,
+        "coordinate_signs": 963,
+        "by_coordinate_sign": [
+          0,
+          0,
+          0,
+          41,
+          139,
+          329,
+          454,
+          0
+        ]
+      },
+      "assembled_text": {
+        "sha256": "68ff7ad28bae899d14392a1f4482fe6fc1d59df48c4ff8dfd807caaf0a9522b6",
+        "file": "transport/assembled-text.json",
+        "records": 0,
+        "blocks_checked": 366
+      },
+      "estimated_tcx_music_level": {
+        "sha256": "2f668c82b87d87b65997cad18ae91fa3c0b035d6f3f9c816ad93c6fe6ce6cb50",
+        "model": "tcx-music-relative-level-v1",
+        "complete_projection_slots": 7524,
+        "runs_with_estimates": 20,
+        "estimated_slots": 2511,
+        "quantity": "Predicted 20 ms music level in dB relative to the mean for TCX slots within the same run.",
+        "normalization": "Each contiguous run of slots with all 22 direct octets is normalized independently. Three public music recordings supplied the training levels.",
+        "coordinates": "tick = 3 * counter + phase. The slot is 0..19. Run endpoints are inclusive tick * 20 + slot.",
+        "validation": "examples/dec01/direct-acoustics/on-air-level/receiver-validation.json",
+        "file": "transport/estimated-tcx-music-level.csv"
       }
     },
     "diversity": {
@@ -150,9 +234,29 @@
         "slots_with_direct_shb_parameters": 3069,
         "subframes_with_direct_adaptive_excitation_filter": 9210,
         "slots_with_direct_midpoint_lsf": 3072,
+        "fec_class_options_by_index": {
+          "0": [
+            "UNVOICED_CLAS"
+          ],
+          "1": [
+            "UNVOICED_TRANSITION",
+            "VOICED_TRANSITION"
+          ],
+          "2": [
+            "VOICED_CLAS",
+            "SIN_ONSET"
+          ],
+          "3": [
+            "ONSET"
+          ]
+        },
         "field_definitions": {
+          "fec_class_from_history": "Additional GENERIC class determined by all possible previous classes on a continuous run of received GENERIC and VOICED fields, assuming successfully parsed EVS frames.",
+          "fec_class": "EVS frame-erasure concealment class for a successfully parsed GENERIC word. The final class is blank where the transmitted index also depends on decoder history.",
           "tcx_gain_index, tcx_noise_index": "The low and high columns give the two possible values read at the EVS overlap-dependent offsets. The unqualified index is present only when the two readings agree. A known_mask selects invariant index bits in known_value. The initial gain multiplier is 10^(index/28) before normalization and refinement. The noise filling factor is 0.75*index/8.",
           "tcx_ltp_enabled": "Long-term predictor enable bit, when both layouts agree.",
+          "tcx_ltp_pitch_short_*, tcx_ltp_pitch_long_*": "Inclusive bounds on the nine-bit LTP pitch index, 12.8 kHz core lag in samples, and frequency in Hz for the short and long overlap layouts. Either layout can apply. Both observed enable bits must be on.",
+          "tcx_ltp_pitch_span_semitones, tcx_ltp_scientific_pitch_octave": "Overall width in semitones across both frequency ranges. The octave is reported only when both ranges fit wholly in one scientific pitch octave (C4 = middle C).",
           "adaptive_excitation_full_band_sf0..3": "5 ms subframe selector. 0 applies centered [0.18, 0.64, 0.18] to the adaptive excitation at 12.8 kHz. 1 passes the excitation through unchanged.",
           "midpoint_lsf_weight_index": "Index in the GENERIC 5-bit or VOICED 4-bit stock midpoint LSF table, by branch.",
           "midpoint_lsf_weight_0..15": "Dimensionless nominal weights in core LSF order. Each weights the current endpoint, with 1 minus that weight on the previous endpoint. Loss handling can override this interpolation."
@@ -172,6 +276,9 @@
           "adaptive_excitation_full_band_sf2": 3070,
           "adaptive_excitation_full_band_sf3": 3070,
           "energy_index": 3072,
+          "fec_class": 1254,
+          "fec_class_from_history": 282,
+          "fec_class_index": 1591,
           "hq_class_high_bit": 480,
           "innovation_factor_sf0": 3070,
           "innovation_factor_sf1": 1479,
@@ -226,6 +333,20 @@
           "tcx_gain_index_known_value": 2643,
           "tcx_gain_index_low": 2704,
           "tcx_ltp_enabled": 1721,
+          "tcx_ltp_pitch_long_hz_high": 1072,
+          "tcx_ltp_pitch_long_hz_low": 1072,
+          "tcx_ltp_pitch_long_index_high": 1072,
+          "tcx_ltp_pitch_long_index_low": 1072,
+          "tcx_ltp_pitch_long_lag_samples_high": 1072,
+          "tcx_ltp_pitch_long_lag_samples_low": 1072,
+          "tcx_ltp_pitch_short_hz_high": 1072,
+          "tcx_ltp_pitch_short_hz_low": 1072,
+          "tcx_ltp_pitch_short_index_high": 1072,
+          "tcx_ltp_pitch_short_index_low": 1072,
+          "tcx_ltp_pitch_short_lag_samples_high": 1072,
+          "tcx_ltp_pitch_short_lag_samples_low": 1072,
+          "tcx_ltp_pitch_span_semitones": 1072,
+          "tcx_ltp_scientific_pitch_octave": 218,
           "tcx_noise_filling_factor": 1,
           "tcx_noise_index": 1,
           "tcx_noise_index_high": 2704,
@@ -235,7 +356,7 @@
           "tcx_vad": 2709
         }
       },
-      "csv_sha256": "0d4cbdcb8e2dd505b3d15e678a3099d40aa53cded1105ec19853bb45b3ef9107",
+      "csv_sha256": "57b3826f3022e7d83eaf60142415787c1e0a61827d898af65d8ffd2ecd4ca1b5",
       "slots_with_tracks": 3070,
       "known_tracks": 20010,
       "signed_unit_pulses": 29219,
@@ -263,10 +384,57 @@
         "known_samples": 352,
         "occupied_samples": 44,
         "signed_unit_pulses": 44
+      },
+      "lsf_residual": {
+        "sha256": "e4c8f57337189052caac99978c26fec709b5280932e2f112c9ae695f1f34c221",
+        "file": "diversity/transport/direct-lsf-residual.npz",
+        "format": "kcbs-direct-lsf-residual-v1",
+        "coordinates": "divmod(ticks[i],3) gives (counter,phase). divmod(slots[i],4) gives (cycle,zero-based position).",
+        "fields": {
+          "scale": "Dimensionless public lattice scale. Zero denotes the zero vector.",
+          "squared_norm": "Dimensionless squared L2 norm of the scaled first eight lattice coordinates, before applying their stock LSF standard deviations.",
+          "leader": "Public combinatorial leader index of this subvector. -1 denotes the zero vector.",
+          "coordinate_sign": "Unitless +1 or -1 direction of the lattice correction in core LSF coordinates 0..7, before adding the regular vector quantizer and predictor."
+        },
+        "slots_with_observed_mode": 7902,
+        "slots_with_fields": 2715,
+        "slots_with_scale": 2715,
+        "slots_with_squared_norm": 2117,
+        "slots_with_leader": 1346,
+        "slots_with_coordinate_sign": 466,
+        "coordinate_signs": 986,
+        "by_coordinate_sign": [
+          0,
+          0,
+          0,
+          42,
+          142,
+          336,
+          466,
+          0
+        ]
+      },
+      "assembled_text": {
+        "sha256": "f6d094fd2781cad7f43d1385ba7cd653b2560f71f4093f23a7de124b3d751b3b",
+        "file": "diversity/transport/assembled-text.json",
+        "records": 0,
+        "blocks_checked": 389
+      },
+      "estimated_tcx_music_level": {
+        "sha256": "950a61682d9c7658c310942b9da181e678cad515629b6eb8215a37b1180fab3e",
+        "model": "tcx-music-relative-level-v1",
+        "complete_projection_slots": 7883,
+        "runs_with_estimates": 16,
+        "estimated_slots": 2700,
+        "quantity": "Predicted 20 ms music level in dB relative to the mean for TCX slots within the same run.",
+        "normalization": "Each contiguous run of slots with all 22 direct octets is normalized independently. Three public music recordings supplied the training levels.",
+        "coordinates": "tick = 3 * counter + phase. The slot is 0..19. Run endpoints are inclusive tick * 20 + slot.",
+        "validation": "examples/dec01/direct-acoustics/on-air-level/receiver-validation.json",
+        "file": "diversity/transport/estimated-tcx-music-level.csv"
       }
     },
     "default_command": {
-      "report_sha256": "264af5e88693eeaf24834961123c307af9ce7b2c795c71de3937bd6fed49bbba",
+      "report_sha256": "00b9a173f3b9febb3a438518eaf71d437b6a9c68eeccf7892634123b041a63d8",
       "consumed_sample_pairs": 2398720,
       "status": "transport_only",
       "pcm_samples": 0,
@@ -274,17 +442,19 @@
         "rf/msc.bin": "20c95c2ca9e58f127f6e7fa88dc38bafa9e06b16272ba2e9a7ed7a088f392b45",
         "rf/signalling.bits": "d2d66167d5496dc3c942daf5401184dc86d6c30c29ff7107fa0d68ee0abcfd1d",
         "transport/direct-slots.npz": "6d52203d3606a48e80ca2fc2bd61bcd2efaa8aafb6cf7b3ee26e7d9b1c81d9d7",
-        "transport/acoustic-fields.csv": "80ff5542aeb4bf6a31f53dd578b6b5c78a2b50a14898c519dc741bf39fd73bae",
+        "transport/acoustic-fields.csv": "2e5cf37e4190e6b145ceeb0489222d6183ace934882aca767b99a53419d01068",
         "transport/direct-innovation.npz": "8f8582c63f3ff2ebd3b560a72854de6204d78115e8075dd6df3614e34d93646b",
         "transport/direct-gsc-envelope.npz": "8a58c185e78ab74a97591604bba2872701ce004b3f8c9e54d748ec4270d52554",
-        "transport/direct-hq-switch.npz": "73528b059ff6ffd86d3cd499dd63eb9d3d23b1297caac263799711ece32415b9"
+        "transport/direct-hq-switch.npz": "73528b059ff6ffd86d3cd499dd63eb9d3d23b1297caac263799711ece32415b9",
+        "transport/direct-lsf-residual.npz": "0fbc9e48872d10db7710ab014d1f16ff1966f09fd2667db40743f44f83cd1086",
+        "transport/estimated-tcx-music-level.csv": "2f668c82b87d87b65997cad18ae91fa3c0b035d6f3f9c816ad93c6fe6ce6cb50"
       }
     }
   },
   {
     "iq_name": "6140you.wav",
     "iq_sha256": "b89fe1a2e518064c59fbd8fa4c97a8f297337ab8ac49044879d7d6d3c7c6718b",
-    "report_sha256": "484eb35dbd35d3f3bd4fd9ca4c0f3c40994932d87a08fbc53ed7e9a8172f7d72",
+    "report_sha256": "71ce76ec8408d1867a0abc1d5e942f46dc17fb5bf76ab1747207f57c1627240e",
     "primary": {
       "complete_groups": 118,
       "complete_group_modes": {
@@ -301,9 +471,29 @@
         "slots_with_direct_shb_parameters": 6082,
         "subframes_with_direct_adaptive_excitation_filter": 18269,
         "slots_with_direct_midpoint_lsf": 6091,
+        "fec_class_options_by_index": {
+          "0": [
+            "UNVOICED_CLAS"
+          ],
+          "1": [
+            "UNVOICED_TRANSITION",
+            "VOICED_TRANSITION"
+          ],
+          "2": [
+            "VOICED_CLAS",
+            "SIN_ONSET"
+          ],
+          "3": [
+            "ONSET"
+          ]
+        },
         "field_definitions": {
+          "fec_class_from_history": "Additional GENERIC class determined by all possible previous classes on a continuous run of received GENERIC and VOICED fields, assuming successfully parsed EVS frames.",
+          "fec_class": "EVS frame-erasure concealment class for a successfully parsed GENERIC word. The final class is blank where the transmitted index also depends on decoder history.",
           "tcx_gain_index, tcx_noise_index": "The low and high columns give the two possible values read at the EVS overlap-dependent offsets. The unqualified index is present only when the two readings agree. A known_mask selects invariant index bits in known_value. The initial gain multiplier is 10^(index/28) before normalization and refinement. The noise filling factor is 0.75*index/8.",
           "tcx_ltp_enabled": "Long-term predictor enable bit, when both layouts agree.",
+          "tcx_ltp_pitch_short_*, tcx_ltp_pitch_long_*": "Inclusive bounds on the nine-bit LTP pitch index, 12.8 kHz core lag in samples, and frequency in Hz for the short and long overlap layouts. Either layout can apply. Both observed enable bits must be on.",
+          "tcx_ltp_pitch_span_semitones, tcx_ltp_scientific_pitch_octave": "Overall width in semitones across both frequency ranges. The octave is reported only when both ranges fit wholly in one scientific pitch octave (C4 = middle C).",
           "adaptive_excitation_full_band_sf0..3": "5 ms subframe selector. 0 applies centered [0.18, 0.64, 0.18] to the adaptive excitation at 12.8 kHz. 1 passes the excitation through unchanged.",
           "midpoint_lsf_weight_index": "Index in the GENERIC 5-bit or VOICED 4-bit stock midpoint LSF table, by branch.",
           "midpoint_lsf_weight_0..15": "Dimensionless nominal weights in core LSF order. Each weights the current endpoint, with 1 minus that weight on the previous endpoint. Loss handling can override this interpolation."
@@ -324,6 +514,9 @@
           "adaptive_excitation_full_band_sf2": 6088,
           "adaptive_excitation_full_band_sf3": 6088,
           "energy_index": 6569,
+          "fec_class": 1785,
+          "fec_class_from_history": 654,
+          "fec_class_index": 2504,
           "hq_class_high_bit": 187,
           "innovation_factor_sf0": 6088,
           "innovation_factor_sf1": 3589,
@@ -385,7 +578,7 @@
           "tcx_vad": 4
         }
       },
-      "csv_sha256": "2454add1d5fb36c16e775254add67a3964ec3e9019e55eefe133d7ca594040ae",
+      "csv_sha256": "82c084b470eb9c1412aa4445203f74cefea5335d750c588c498c3aaeb61d570e",
       "slots_with_tracks": 6088,
       "known_tracks": 39021,
       "signed_unit_pulses": 57279,
@@ -413,6 +606,53 @@
         "known_samples": 160,
         "occupied_samples": 20,
         "signed_unit_pulses": 20
+      },
+      "lsf_residual": {
+        "sha256": "3d5b2ca394247d810f95bbf9f3334c9c4007b2c01a95a2df5826055350b02d0a",
+        "file": "transport/direct-lsf-residual.npz",
+        "format": "kcbs-direct-lsf-residual-v1",
+        "coordinates": "divmod(ticks[i],3) gives (counter,phase). divmod(slots[i],4) gives (cycle,zero-based position).",
+        "fields": {
+          "scale": "Dimensionless public lattice scale. Zero denotes the zero vector.",
+          "squared_norm": "Dimensionless squared L2 norm of the scaled first eight lattice coordinates, before applying their stock LSF standard deviations.",
+          "leader": "Public combinatorial leader index of this subvector. -1 denotes the zero vector.",
+          "coordinate_sign": "Unitless +1 or -1 direction of the lattice correction in core LSF coordinates 0..7, before adding the regular vector quantizer and predictor."
+        },
+        "slots_with_observed_mode": 8453,
+        "slots_with_fields": 5143,
+        "slots_with_scale": 5143,
+        "slots_with_squared_norm": 3912,
+        "slots_with_leader": 2284,
+        "slots_with_coordinate_sign": 775,
+        "coordinate_signs": 1579,
+        "by_coordinate_sign": [
+          0,
+          0,
+          0,
+          57,
+          206,
+          541,
+          775,
+          0
+        ]
+      },
+      "assembled_text": {
+        "sha256": "f49edb933bf4c02113b2cf8d251982fa1d88f352e77dbcb4d24f438c808352f8",
+        "file": "transport/assembled-text.json",
+        "records": 0,
+        "blocks_checked": 410
+      },
+      "estimated_tcx_music_level": {
+        "sha256": "4823e50ab7512098332c102b779edfd526d8e819fd139d521ddcec6823af9f97",
+        "model": "tcx-music-relative-level-v1",
+        "complete_projection_slots": 8409,
+        "runs_with_estimates": 1,
+        "estimated_slots": 4,
+        "quantity": "Predicted 20 ms music level in dB relative to the mean for TCX slots within the same run.",
+        "normalization": "Each contiguous run of slots with all 22 direct octets is normalized independently. Three public music recordings supplied the training levels.",
+        "coordinates": "tick = 3 * counter + phase. The slot is 0..19. Run endpoints are inclusive tick * 20 + slot.",
+        "validation": "examples/dec01/direct-acoustics/on-air-level/receiver-validation.json",
+        "file": "transport/estimated-tcx-music-level.csv"
       }
     },
     "diversity": {
@@ -431,9 +671,29 @@
         "slots_with_direct_shb_parameters": 6770,
         "subframes_with_direct_adaptive_excitation_filter": 20330,
         "slots_with_direct_midpoint_lsf": 6776,
+        "fec_class_options_by_index": {
+          "0": [
+            "UNVOICED_CLAS"
+          ],
+          "1": [
+            "UNVOICED_TRANSITION",
+            "VOICED_TRANSITION"
+          ],
+          "2": [
+            "VOICED_CLAS",
+            "SIN_ONSET"
+          ],
+          "3": [
+            "ONSET"
+          ]
+        },
         "field_definitions": {
+          "fec_class_from_history": "Additional GENERIC class determined by all possible previous classes on a continuous run of received GENERIC and VOICED fields, assuming successfully parsed EVS frames.",
+          "fec_class": "EVS frame-erasure concealment class for a successfully parsed GENERIC word. The final class is blank where the transmitted index also depends on decoder history.",
           "tcx_gain_index, tcx_noise_index": "The low and high columns give the two possible values read at the EVS overlap-dependent offsets. The unqualified index is present only when the two readings agree. A known_mask selects invariant index bits in known_value. The initial gain multiplier is 10^(index/28) before normalization and refinement. The noise filling factor is 0.75*index/8.",
           "tcx_ltp_enabled": "Long-term predictor enable bit, when both layouts agree.",
+          "tcx_ltp_pitch_short_*, tcx_ltp_pitch_long_*": "Inclusive bounds on the nine-bit LTP pitch index, 12.8 kHz core lag in samples, and frequency in Hz for the short and long overlap layouts. Either layout can apply. Both observed enable bits must be on.",
+          "tcx_ltp_pitch_span_semitones, tcx_ltp_scientific_pitch_octave": "Overall width in semitones across both frequency ranges. The octave is reported only when both ranges fit wholly in one scientific pitch octave (C4 = middle C).",
           "adaptive_excitation_full_band_sf0..3": "5 ms subframe selector. 0 applies centered [0.18, 0.64, 0.18] to the adaptive excitation at 12.8 kHz. 1 passes the excitation through unchanged.",
           "midpoint_lsf_weight_index": "Index in the GENERIC 5-bit or VOICED 4-bit stock midpoint LSF table, by branch.",
           "midpoint_lsf_weight_0..15": "Dimensionless nominal weights in core LSF order. Each weights the current endpoint, with 1 minus that weight on the previous endpoint. Loss handling can override this interpolation."
@@ -454,6 +714,9 @@
           "adaptive_excitation_full_band_sf2": 6776,
           "adaptive_excitation_full_band_sf3": 6776,
           "energy_index": 7287,
+          "fec_class": 2118,
+          "fec_class_from_history": 692,
+          "fec_class_index": 2886,
           "hq_class_high_bit": 187,
           "innovation_factor_sf0": 6776,
           "innovation_factor_sf1": 3893,
@@ -515,7 +778,7 @@
           "tcx_vad": 4
         }
       },
-      "csv_sha256": "52326d3a627904908eba370e18b1a8352b947a678f7d0a8c4f18333b130f42d8",
+      "csv_sha256": "6370682950df9d0fcd53687b284b47c5858780cd66c13e6c88d2bb7dcbc63e11",
       "slots_with_tracks": 6776,
       "known_tracks": 43533,
       "signed_unit_pulses": 63855,
@@ -543,10 +806,57 @@
         "known_samples": 160,
         "occupied_samples": 20,
         "signed_unit_pulses": 20
+      },
+      "lsf_residual": {
+        "sha256": "9c454e45d915fbda0bf8362075a4ddb5c678290e57836e07096f83e5d6161973",
+        "file": "diversity/transport/direct-lsf-residual.npz",
+        "format": "kcbs-direct-lsf-residual-v1",
+        "coordinates": "divmod(ticks[i],3) gives (counter,phase). divmod(slots[i],4) gives (cycle,zero-based position).",
+        "fields": {
+          "scale": "Dimensionless public lattice scale. Zero denotes the zero vector.",
+          "squared_norm": "Dimensionless squared L2 norm of the scaled first eight lattice coordinates, before applying their stock LSF standard deviations.",
+          "leader": "Public combinatorial leader index of this subvector. -1 denotes the zero vector.",
+          "coordinate_sign": "Unitless +1 or -1 direction of the lattice correction in core LSF coordinates 0..7, before adding the regular vector quantizer and predictor."
+        },
+        "slots_with_observed_mode": 9332,
+        "slots_with_fields": 5747,
+        "slots_with_scale": 5747,
+        "slots_with_squared_norm": 4373,
+        "slots_with_leader": 2575,
+        "slots_with_coordinate_sign": 868,
+        "coordinate_signs": 1770,
+        "by_coordinate_sign": [
+          0,
+          0,
+          0,
+          64,
+          235,
+          603,
+          868,
+          0
+        ]
+      },
+      "assembled_text": {
+        "sha256": "a715d285100800f733f82809e3c817510e130bc1d62e836b66618626430215b6",
+        "file": "diversity/transport/assembled-text.json",
+        "records": 0,
+        "blocks_checked": 453
+      },
+      "estimated_tcx_music_level": {
+        "sha256": "4823e50ab7512098332c102b779edfd526d8e819fd139d521ddcec6823af9f97",
+        "model": "tcx-music-relative-level-v1",
+        "complete_projection_slots": 9280,
+        "runs_with_estimates": 1,
+        "estimated_slots": 4,
+        "quantity": "Predicted 20 ms music level in dB relative to the mean for TCX slots within the same run.",
+        "normalization": "Each contiguous run of slots with all 22 direct octets is normalized independently. Three public music recordings supplied the training levels.",
+        "coordinates": "tick = 3 * counter + phase. The slot is 0..19. Run endpoints are inclusive tick * 20 + slot.",
+        "validation": "examples/dec01/direct-acoustics/on-air-level/receiver-validation.json",
+        "file": "diversity/transport/estimated-tcx-music-level.csv"
       }
     },
     "default_command": {
-      "report_sha256": "20d9edb54f3020e475989a348dceb59b67181b7d91db4a9e5e1ec0ecf4c0e42e",
+      "report_sha256": "dd4365eae4890017b73cb5c62d32291b4a4513e63a760577901d8e1e94341612",
       "consumed_sample_pairs": 6979584,
       "status": "transport_only",
       "pcm_samples": 0,
@@ -554,10 +864,12 @@
         "rf/msc.bin": "8ead27963d804f36cc3acfdaeba05e66daca7f94f83c3003e1794dd7f7cd6ea6",
         "rf/signalling.bits": "e0ecc3f6a2ae26e0d04d47a46354e84e00fa1ff6da36d627f953e3f017e7bd35",
         "transport/direct-slots.npz": "9eb543f204207dbf7886d07f34c32558a0f4448ccdb7d0fe721e6fa63e4bb33b",
-        "transport/acoustic-fields.csv": "2454add1d5fb36c16e775254add67a3964ec3e9019e55eefe133d7ca594040ae",
+        "transport/acoustic-fields.csv": "82c084b470eb9c1412aa4445203f74cefea5335d750c588c498c3aaeb61d570e",
         "transport/direct-innovation.npz": "ad157eefcc40eb8c7041a5de6ccaa8e0cd860d72cd39f99e45b8e9839b1738eb",
         "transport/direct-gsc-envelope.npz": "564cb6b7c4de59a38ce6cd8a9676c2456bfe614a96c5b5d833478e07cca30296",
-        "transport/direct-hq-switch.npz": "35ace8a2d5cd53b7ca960a9d8711458e9294557fb4e8dc3da56403dd47f562fc"
+        "transport/direct-hq-switch.npz": "35ace8a2d5cd53b7ca960a9d8711458e9294557fb4e8dc3da56403dd47f562fc",
+        "transport/direct-lsf-residual.npz": "3d5b2ca394247d810f95bbf9f3334c9c4007b2c01a95a2df5826055350b02d0a",
+        "transport/estimated-tcx-music-level.csv": "4823e50ab7512098332c102b779edfd526d8e819fd139d521ddcec6823af9f97"
       }
     }
   }

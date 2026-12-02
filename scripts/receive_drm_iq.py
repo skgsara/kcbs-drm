@@ -1,7 +1,8 @@
-"""Receive a complete centered stereo IQ recording in a continuous DRM receiver pass."""
+"""Receive a complete stereo IQ container or signed interleaved CS8 recording."""
 import argparse
 from contextlib import redirect_stdout
 import json
+from math import isfinite
 import os
 from pathlib import Path
 import subprocess
@@ -12,17 +13,20 @@ import soundfile as sf
 
 from build_evs_gcc_independent import linux
 from clear_service_audio import decode_clear_service, fixture_service
-from direct_kcbs_text import kcbs_identity, scan_direct_text
+from direct_kcbs_text import kcbs_identity, scan_assembled_text, scan_direct_text
 from drm_row_alignment import ROW_BYTES, read_msc, valid_packets
 from evs_direct_gsc_envelope import export_gsc_envelope
 from evs_direct_hq_switch import export_hq_switch_tracks
+from evs_direct_lsf_residual import export_lsf_residual
 from extract_iq_channel import extract
 from inspect_drm_signalling import inspect_file
 from project_evs_group import save_packet_projection
 from received_acoustic_fields import export_acoustic_fields
 from received_innovation import export_innovation
 from render_continuous import MODE_POSITIONS
+from resample_iq import convert_cs8, cs8_frames
 from salvage_msc_packets import salvage
+from tcx_music_level import export_tcx_music_level
 
 ROOT = Path(__file__).resolve().parents[1]
 _DREAM_MARKERS = (b"KCBS_SIGNALLING_BITS", b"KCBS_DUMP_MSC", b"Reached end of input in offline mode.")
@@ -106,16 +110,29 @@ def broadcast_coverage(transport):
     )
 
 
-def add_broadcast_outputs(report, out, transport_dir):
+def add_broadcast_outputs(report, out, transport_dir, services_by_dump):
     report["coverage"] = broadcast_coverage(report)
     snapshot = transport_dir / "packets.npz"
     if snapshot.exists():
+        text_path = transport_dir / "assembled-text.json"
+        literal = scan_assembled_text(transport_dir, services_by_dump)
+        save(text_path, literal)
+        report["assembled_text"] = dict(file=str(text_path.relative_to(out)), records=len(literal["records"]),
+                                        blocks_checked=literal["blocks_checked"])
         projection = transport_dir / "direct-slots.npz"
         summary = save_packet_projection(snapshot, projection)
         report["direct_slots"] = dict(file=str(projection.relative_to(out)), **summary)
         acoustic_path = transport_dir / "acoustic-fields.csv"
         fields = export_acoustic_fields(projection, acoustic_path)
         report["direct_acoustics"] = dict(file=str(acoustic_path.relative_to(out)), **fields)
+        level_path = transport_dir / "estimated-tcx-music-level.csv"
+        level = export_tcx_music_level(projection, level_path)
+        if level["estimated_slots"]:
+            level["file"] = str(level_path.relative_to(out))
+        report["estimated_tcx_music_level"] = level
+        residual_path = transport_dir / "direct-lsf-residual.npz"
+        residual = export_lsf_residual(projection, residual_path)
+        report["direct_lsf_residual"] = dict(file=str(residual_path.relative_to(out)), **residual)
         envelope_path = transport_dir / "direct-gsc-envelope.npz"
         envelope = export_gsc_envelope(projection, envelope_path)
         report["direct_gsc_envelope"] = dict(file=str(envelope_path.relative_to(out)), **envelope)
@@ -148,31 +165,56 @@ def combine_profiles(iq, out, dream, primary, initial_stat):
     if not all(kcbs_identity(p["services"]) for p in passes):
         result["reason"] = "the three passes did not independently identify the A00002 data service"
         return result
-    dumps = [out / p["directory"] / "rf/msc.bin" for p in passes if p["native_rows"]]
-    result.update(status="combined", **assemble(dumps, directory))
-    add_broadcast_outputs(result, out, directory / "transport")
+    dumps = {out / p["directory"] / "rf/msc.bin": p["services"] for p in passes if p["native_rows"]}
+    result.update(status="combined", **assemble(list(dumps), directory))
+    add_broadcast_outputs(result, out, directory / "transport", dumps)
     if dumps:
         result["transport_directory"] = "diversity/transport"
     return result
 
 
-def receive(source, out, dream, decoder, *, diversity=False):
+def receive(source, out, dream, decoder, *, diversity=False, sample_rate=None, offset_hz=0.0):
     source = source.resolve(strict=True)
     out = out.resolve()
     dream = offline_dream(dream)
     source_stat = source.stat()
-    info = sf.info(source)
-    if info.channels != 2 or info.frames <= 0:
-        raise ValueError("supply a nonempty stereo IQ recording")
+    raw_cs8 = source.suffix.lower() == ".cs8"
+    if raw_cs8:
+        if type(sample_rate) is not int or sample_rate <= 0:
+            raise ValueError("raw CS8 requires a positive integer --sample-rate in complex pairs per second")
+        if not isfinite(offset_hz) or abs(offset_hz) + 5000 > sample_rate / 2:
+            raise ValueError("CS8 offset must be finite and the 10 kHz channel must fit inside the input bandwidth")
+        rate, pairs = sample_rate, cs8_frames(source)
+        source_format = "CS8"
+    else:
+        if sample_rate is not None or offset_hz != 0:
+            raise ValueError("--sample-rate and nonzero --offset-hz apply to raw .cs8 recordings")
+        info = sf.info(source)
+        if info.channels != 2 or info.frames <= 0:
+            raise ValueError("supply a nonempty stereo IQ recording")
+        rate, pairs, source_format = info.samplerate, info.frames, info.format
     out.mkdir(parents=True, exist_ok=False)
-    report = dict(status="receiving", source=str(source), sample_pairs=info.frames,
-                  sample_rate_hz=info.samplerate, dream=str(dream))
+    report = dict(status="receiving", source=str(source), source_format=source_format,
+                  source_bytes=source_stat.st_size, sample_pairs=pairs, sample_rate_hz=rate,
+                  channel_offset_hz=offset_hz, dream=str(dream))
     receipt = out / "report.json"
     save(receipt, report)
     try:
         with TemporaryDirectory(dir=out) as tmp:
             iq = source
-            if abs(info.samplerate - 12000) > 3 and info.samplerate != 48000:
+            if raw_cs8:
+                iq = Path(tmp) / "channel.wav"
+                frames = convert_cs8(source, iq, rate, 48000, offset_hz, 0, pairs)
+                if frames != (pairs * 48000 + rate - 1) // rate:
+                    raise ValueError("CS8 conversion produced an incomplete 48 kHz input")
+                channel = dict(source=str(source), source_format="CS8", source_subtype="signed int8",
+                               channels=["I", "Q"], source_sample_rate_hz=rate, source_frames=pairs,
+                               source_sample_range=[0, pairs], offset_hz=offset_hz,
+                               offset_convention="selected channel frequency minus source center frequency",
+                               output_sample_zero_source_frame=0, output_sample_rate_hz=48000,
+                               output_frames=frames, output_subtype="PCM_16")
+                save(out / "channel.json", channel)
+            elif abs(rate - 12000) > 3 and rate != 48000:
                 iq = Path(tmp) / "channel.wav"
                 channel = extract(source, iq, 0)
                 channel.pop("output")  # intermediate exists only during demodulation
@@ -186,14 +228,14 @@ def receive(source, out, dream, decoder, *, diversity=False):
         if any(getattr(source_stat, key) != getattr(final_stat, key)
                for key in ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns")):
             raise ValueError("source IQ recording changed during reception")
-        report["consumed_sample_pairs"] = info.frames
+        report["consumed_sample_pairs"] = pairs
         msc = out / "rf/msc.bin"
         has_rows = bool(report["native_rows"])
         services = report["services"]
         report.update(assemble([msc] if has_rows else [], out))
         is_kcbs = kcbs_identity(services)
         if is_kcbs:
-            add_broadcast_outputs(report, out, out / "transport")
+            add_broadcast_outputs(report, out, out / "transport", {msc: services} if has_rows else {})
         report["audio"] = dict(supplied_words=0, pcm_samples=0, runs=[])
         report["text"] = dict(status="unavailable", records=0)
         if not has_rows:
@@ -205,7 +247,8 @@ def receive(source, out, dream, decoder, *, diversity=False):
             save(out / "native-text.json", literal)
             report["text"] = dict(status="literal_scan_complete", records=len(literal["records"]),
                                   blocks_checked=literal["blocks_checked"], report_file="native-text.json")
-            status = "received_text" if literal["records"] else "transport_only"
+            records_found = literal["records"] or report.get("assembled_text", {}).get("records")
+            status = "received_text" if records_found else "transport_only"
             report["audio"]["reason"] = "KCBS application payload has no verified complete EVS words in this receiver."
         else:
             try:
@@ -218,6 +261,8 @@ def receive(source, out, dream, decoder, *, diversity=False):
                 report["text"] = dict(status="clear_service_scan_complete", records=report["audio"]["text_records"],
                                       records_file="audio/" + report["audio"]["records_file"])
                 status = "clear_audio" if report["audio"]["supplied_words"] else "no_clear_groups"
+        if report.get("diversity", {}).get("assembled_text", {}).get("records"):
+            status = "received_text"
         report["status"] = status
     except Exception as error:
         report.update(status="failed", error=str(error))
@@ -229,16 +274,20 @@ def receive(source, out, dream, decoder, *, diversity=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("iq", type=Path, help="stereo I/Q WAV, or 12/48 kHz I/Q FLAC")
+    parser.add_argument("iq", type=Path, help="stereo I/Q WAV, 12/48 kHz I/Q FLAC, or raw signed interleaved .cs8")
     parser.add_argument("out", type=Path, help="new output directory")
     parser.add_argument("--dream", type=Path, default=os.getenv("KCBS_DREAM"),
                         help="finite-input Dream binary (default: KCBS_DREAM or a compatible local build)")
     parser.add_argument("--decoder", type=Path, default=ROOT / "work/evs_gcc_independent/EVS_dec")
+    parser.add_argument("--sample-rate", type=int, help="required for raw .cs8, in complex I/Q pairs per second")
+    parser.add_argument("--offset-hz", type=float, default=0.,
+                        help="CS8 channel frequency minus recording center in Hz (default 0)")
     parser.add_argument("--diversity", action="store_true",
                         help="combine CRC-checked A00002 transport from three native estimators of the same IQ")
     args = parser.parse_args()
     try:
-        report = receive(args.iq, args.out, args.dream, args.decoder, diversity=args.diversity)
+        report = receive(args.iq, args.out, args.dream, args.decoder, diversity=args.diversity,
+                         sample_rate=args.sample_rate, offset_hz=args.offset_hz)
     except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
         parser.exit(1, f"{parser.prog}: {error}\n")
     print(json.dumps(report, ensure_ascii=False, indent=2))

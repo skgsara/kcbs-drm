@@ -1,6 +1,6 @@
 # Which EVS speech and music parameters can be read directly from KCBS IQ?
 
-The receiver uses the packet layout previously verified on both November 27 frequencies. Each complete projected word supplies the mode and 21 clear payload octets. Packet loss can further reduce that set. Each reported field requires receipts for the octets that determine it. The receiver reads no other recording, known bulletin, or clear audio stream to generate these outputs. [Packet mapping check](../../nov27/validation/iq-projection-score.json)
+The receiver uses the packet layout previously verified on both November 27 frequencies. The coverage table below uses two other recordings, the November 15 3205 kHz IQ and `6140you.wav`. Each complete projected word supplies the mode and 21 clear payload octets. Packet loss can further reduce that set. Each reported field requires receipts for the octets that determine it. The receiver reads no other recording, known bulletin, or clear audio stream to generate these outputs. [Packet mapping check](../../nov27/validation/iq-projection-score.json)
 
 | From the three reception passes combined | 3205 kHz | 6140 kHz |
 | --- | ---: | ---: |
@@ -18,9 +18,20 @@ The receiver uses the packet layout previously verified on both November 27 freq
 | Slots with complete relative 0–2.8 kHz GSC excitation shape | 0 | 511 |
 | Slots with complete absolute 2.8–6.4 kHz GSC excitation targets | 1,281 | 1,264 |
 | Frames with all 16 nominal speech-filter interpolation weights | 3,072 | 6,776 |
+| GENERIC frames with a received concealment-class index | 1,591 | 2,886 |
+| GENERIC frames whose concealment class follows from one word | 1,254 | 2,118 |
+| Additional GENERIC classes determined from preceding good frames | 282 | 692 |
+| Frames with a known scale of the first eight LSF residual coordinates | 2,715 | 5,747 |
+| Frames with a known squared norm of those coordinates | 2,117 | 4,373 |
+| Frames with a known lattice leader for those coordinates | 1,346 | 2,575 |
+| Frames with at least one known residual coordinate sign | 466 | 868 |
+| Individual residual coordinate signs | 986 | 1,770 |
 | Subframes with an exact adaptive excitation filter selector | 9,210 | 20,330 |
 | TCX20 frames with both possible initial gain indices | 2,704 | 4 |
 | TCX20 frames with an exact long-term prediction flag | 1,721 | 1 |
+| TCX20 frames with bounded long-term prediction periods | 1,072 | 0 |
+| TCX20 frames with a relative music level estimate | 2,700 | 4 |
+| TCX20 frames with the predictor frequency confined to octave 2 | 218 | 0 |
 | HQ switching frames with two complete signed pulse tracks | 11 | 5 |
 | Complete 264-bit words | 0 | 0 |
 
@@ -29,6 +40,10 @@ The report counts each slot once per assembly. Field rows can include CRC-valid 
 ## Reading the exports
 
 In speech frames the transmitted midpoint index selects the weights with which EVS would combine the current and previous endpoint frequencies. The endpoint values themselves are unavailable. In TCX20 music frames the two possible gain indices follow directly from the two overlap-dependent bit offsets. Exact values and flags carry separate columns in the CSV. A separate archive holds the directly read 5 ms excitation tracks on `FA` transitions. [Speech weights](lsf-visible/README.md) · [Adaptive excitation filters](acelp-observed-extra/README.md) · [TCX20 music](tcx-observed/README.md) · [HQ transitions](hq-observed/README.md)
+
+In the two eligible GENERIC profiles, word octet 6 supplies the two-bit frame-erasure concealment class index. The CSV reports the final class immediately for indices 0 and 3. Indices 1 and 2 depend on the decoder’s previous good class. All 6,138 readings in the authored and development controls matched the stock decoder. [FEC class and history controls](fec-speech/README.md)
+
+The receiver also writes `direct-lsf-residual.npz`. Its masks identify which properties of the endpoint line spectral frequency (LSF) correction follow from the received bits. The scale, squared norm, lattice leader and coordinate signs describe the first eight residual coordinates before adding the other quantizer and predictor terms. The final filter frequencies still depend on those terms. The stock decoder confirmed all 8,588 reported scales and 3,020 signs across four development recordings. [Residual field definitions and stock comparison](endpoint-acoustics/README.md)
 
 The receiver now recognizes the unsharpened GENERIC layout as well as the sharpened version. Both carry the same ACELP core indices in the fields below. The pulse archive saves the original received mode. For three layout families, the CSV also exports four temporal gains, a frame gain and one quantized spectral coordinate for the superhigh-band extension. The values describe the extension before decoder history and synthesis filtering are applied. [Core-layout validation](unsharpened-generic/README.md) · [Extension replay test](../../../scripts/test_evs_direct_tbe.py)
 
@@ -41,6 +56,18 @@ The separate GSC NPZ preserves relative and absolute excitation targets with a m
 - **Transform modes.** On TCX20 the receiver reads the coder class and its associated voice activity flag. On HQ F8 it reads the high bit of the class. On HQ FA it reads the high-band switch gain and the adaptive-excitation filter selection when their respective octets arrive. Both switch fields matched all 47 eligible frames of a 3,600-frame authored control. [Gain trace](hq-control.json) · [Filter trace](hq-filter.json)
 
 On the published November 27 music excerpt, 1,005 previously supplied words overlapped the two fresh IQ projections. Each of the 810 TCX class and voice activity observations and each of the 195 HQ class bits agreed with the stock decoder. The trace reproduced the published PCM hash. The earlier programme reconstruction used comparison recordings for some words. This check validates the fields on real radio data. [Historical trace](nov27-trace.json) · [Programme provenance](../../../docs/november-2026.md)
+
+## Music measured on broadcast IQ
+
+The separate `estimated_tcx_music_level` report uses the two transmitted gain possibilities to estimate relative broadband level. Its prediction tracked historical PCM RMS across the 527 TCX slots at rank correlation 0.704. Using it to control the level of the 600-frame spectral estimate raised whole-passage RMS correlation from −0.011 to 0.488 on 3205 kHz and 0.487 on 6140 kHz. Spectral error increased to 11.68 dB. In a separate test, driving the renderer with the observed predictor-period intervals changed the spectral error by only 0.003 dB. [Level comparison and plot](on-air-level/README.md) · [Period-driven synthesis](tcx-harmonic-carrier/README.md)
+
+The 3205 kHz diversity CSV gives two explicit frequency intervals per eligible TCX20 frame, one for each legal overlap length. In 218 frames both intervals fall in scientific pitch octave 2. On a separate November 27 passage, each frequency provided 236 bounds. The strongest local repeat period in the historical reference lay inside the transmitted bounds for 220 of 235 scored frames. The within-mode shuffle averaged 51.5%. Instrument notes and vocal fundamental frequencies can differ from this local waveform statistic. [Field definitions and stock replay](tcx-ltp-pitch/README.md) · [Broadcast comparison and plot](tcx-ltp-pitch/on-air/README.md)
+
+Each November 27 recording independently supplied the received octets and prediction context for all 600 frames of the 5.20–17.20 s passage of *My Happy Country*. A spectral model trained on three unrelated music recordings gave byte-identical ordered estimates from the two frequencies. Its low-band spectral distance was **11.535 dB** on each, compared with 12.768 dB after shuffling at 3205 kHz and 12.743 dB at 6140 kHz. The ordered mean log-band level tracked the reference (rank correlation 0.547), while synthesized frame RMS had correlation −0.011. [On-air benchmark and IQ-only prediction method](on-air-music-quality/README.md)
+
+The comparison waveform came from the historical multi-recording reconstruction. Of its 600 words, 150 were supported by checksummed broadcast text and 450 were inferred using codec checks and comparison recordings. The new predictions used one IQ recording each, and the scorer used that historical waveform afterward. On the same passage, stock decoding at 25% additional random frame erasure gave 3.516 dB, and at 75% it gave 10.488 dB. Both IQ estimates scored beyond the 75% calibration endpoint. [Historical programme provenance](../../../docs/november-2026.md) · [Per-capture scores and erasure calibration](on-air-music-quality/receipt.json)
+
+On five development music recordings, all five directly predicted 32-band estimates likewise scored beyond 75% equivalent erasure. Even when the renderer received every reference spectral magnitude, 32 iterations of Griffin–Lim phase estimation reached a median 37.75% equivalent erasure. The roadmap target is 25%. [Development music spectra](music-spectrum/README.md) · [Phase-retrieval control](music-phase/README.md)
 
 ## From acoustic parameters to speech
 
@@ -57,6 +84,24 @@ Keeping the directly carried pulses in a stock decoder supplied with the clean L
 Following the December 1 group handoff, the receiver also reports directly carried differential pitch indices for later speech subframes and an exact physical period where the possible decoder states agree. The handoff’s partial speech decoder was separately tested with known early spectral and pitch octets. [Issue #4 results](../../../docs/issue-4-handoff.md)
 
 With 24 additional English-speaking actors, the original estimator reached median eSTOI 0.275 and Korean eSTOI 0.221. A separate neural estimator trained on English and Korean speech scored 0.268 and 0.190 respectively. An iterative phase estimator improved synthesis from reference bands, with no consistent gain on directly predicted bands. Supplying an independently known low-band LPC shape raised the original estimator from 0.245 to 0.567 median eSTOI. Learning that shape from directly received fields reached 0.237. All waveform experiments in this comparison used four development sources. [Speaker and language comparison](speech-generalization/README.md) · [Phase experiment](band-resynthesis/README.md) · [Reference LPC control](lpc-envelope/README.md) · [Predicted LPC](predicted-lpc/README.md)
+
+On the same four development recordings, the following controls measured how different sources of speech information affected whole-recording eSTOI.
+
+| Speech control | Measured result |
+| --- | --- |
+| Known speech filters | Median eSTOI rose from 0.245 to 0.447 with the previous stock LSF endpoint, 0.472 with the current endpoint and 0.484 with all four stock subframe filters. A model estimating filter response from the direct data reached 0.235. [Stock filter controls](speech-endpoint-control/README.md) |
+| Received endpoint and midpoint bits | Adding acoustic corrections learned from visible endpoint categories raised median eSTOI from 0.2373 to 0.2411. The median paired gain was 0.0034. Adding dequantized midpoint interpolation weights in a separate experiment gave 0.2375. [Endpoint categories](endpoint-acoustics/README.md) · [Midpoint weights](lsf-speech-check/README.md) |
+| Adaptive pitch feedback | Exact pitch and filter observations with a gain held from earlier in the frame were available in 1,964 of 58,472 subframes. Feedback moved median eSTOI from 0.26017 to 0.26056. [Adaptive feedback and shuffle](adaptive-carrier/README.md) |
+| Changes in the speech spectrum over time | Predicting both band levels and their changes gave median eSTOI 0.277, with 0.196 on Korean. The paired median change against the earlier ridge estimator was −0.004. [Temporal modulation study](speech-modulation/README.md) |
+| Decoder timing and phase | On all 48 six-second windows, the predicted band changes aligned best at the nominal frame timing among the three offsets tested. Giving the augmented ridge model the reference phase raised median eSTOI from 0.275 to 0.436. [Timing and phase controls](speech-alignment/README.md) |
+
+## Vowel identification at known times
+
+In 64 minutes of spontaneous Seoul speech, 2,612 manually segmented tokens covered the same six Korean vowels across 16 held-out speakers. Direct fields gave 27.4% balanced accuracy for one central word and 34.1% when pooled across the token. Using only each word’s first octet gave 24.2% and 32.4%. The median speaker-paired advantage from the pooled direct features over the strongest control was 2.2 percentage points. A separate estimator trained on 64,000 frames from these interviews scored 0.151 eSTOI on the Korean reading and 0.263 median on all four readings. The speech demonstration gate remains 0.60 on both. [Korean vowel study](vowel-korean/README.md) · [Speech spectrum experiment](seoul-spectrum/README.md)
+
+In a file-only DRM transmission, ten central frames per isolated synthetic vowel identified 128 of 192 six-way test items (66.7%) across four withheld artificial voice configurations. First-octet information alone gave 21.9%, the within-mode shuffle 20.3%, and clean stock spectra 91.7%. Inverting every filler octet in the transmitter left all 126,720 received octets identical. [Controlled IQ transmission](vowel-rf/README.md)
+
+In natural English read speech, a single central received word gave **22.78%** median balanced accuracy on 3,585 manually timed vowels from six held-out speakers. Sentence prompts were also withheld. The first octet alone gave 22.68% and the intact source spectrum gave 54.20%. Among the 2,870 longer vowels with at least three interior words, pooling improved the direct score on every speaker, from a median 22.00% to 29.86%. Pooling the first octet alone reached 27.77%, the within-octet shuffle reached 20.62%, and the clean spectrum reached 56.61%. This comparison measures six known labels at supplied vowel boundaries. [Natural vowel identification](vowel-natural/README.md) · [Duration-matched controls](vowel-natural/duration/README.md)
 
 ## Reproduction
 

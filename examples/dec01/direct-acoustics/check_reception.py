@@ -87,6 +87,44 @@ def check_hq_switch(directory, assembly):
     return dict(sha256=sha256(path), **counts)
 
 
+def check_music_level(directory, assembly):
+    info = assembly["estimated_tcx_music_level"]
+    with np.load(directory / assembly["direct_slots"]["file"], allow_pickle=False) as projection:
+        visible = np.arange(33) % 3 != 1
+        rows, slots = np.nonzero(projection["direct_octet_mask"][:, :, visible].all(axis=2))
+        coords = projection["ticks"][rows].astype(np.int64) * 20 + slots
+        tcx = projection["direct_octets"][rows, slots, 0] >= 0xfc
+    if len(coords) != info["complete_projection_slots"] or int(tcx.sum()) != info["estimated_slots"]:
+        raise ValueError("estimated TCX music coverage differs from eligible receiver slots")
+    if not tcx.any():
+        if info["runs_with_estimates"] or "file" in info:
+            raise ValueError("unexpected TCX music estimate without eligible slots")
+        return info
+    path = directory / info["file"]
+    with path.open(encoding="utf-8", newline="") as stream:
+        records = list(csv.DictReader(stream))
+    if (len(records) != tcx.sum() or
+            [(int(row["tick"]), int(row["slot"])) for row in records] != [divmod(int(c), 20) for c in coords[tcx]]):
+        raise ValueError(f"estimated TCX music coordinates disagree in {path}")
+    runs = np.split(np.arange(len(coords)), np.flatnonzero(np.diff(coords) != 1) + 1)
+    offset = run_count = 0
+    for run in runs:
+        count = int(tcx[run].sum())
+        if not count:
+            continue
+        group = records[offset:offset + count]
+        expected = (int(coords[run[0]]), int(coords[run[-1]]))
+        levels = np.array([float(row["predicted_relative_level_db"]) for row in group])
+        if (any((int(row["run_first_coordinate"]), int(row["run_last_coordinate"])) != expected for row in group)
+                or not np.isfinite(levels).all() or abs(levels.mean()) > 1e-9):
+            raise ValueError(f"invalid run or relative levels in {path}")
+        offset += count
+        run_count += 1
+    if run_count != info["runs_with_estimates"]:
+        raise ValueError("estimated TCX music run count differs")
+    return dict(sha256=sha256(path), **info)
+
+
 def check(directory, assembly):
     fields = assembly["direct_acoustics"]
     table = directory / fields["file"]
@@ -147,6 +185,30 @@ def check(directory, assembly):
         result["gsc"] = check_gsc(directory, assembly["direct_gsc_envelope"])
     if "direct_hq_switch" in assembly:
         result["hq_switch"] = check_hq_switch(directory, assembly)
+    if "direct_lsf_residual" in assembly:
+        observed = assembly["direct_lsf_residual"]
+        path = directory / observed["file"]
+        with np.load(path, allow_pickle=False) as residual:
+            mask = residual["coordinate_sign_mask"]
+            if (mask.dtype != bool or not np.array_equal(mask, residual["coordinate_sign"] != 0)
+                    or mask.shape != (observed["slots_with_fields"], 8)
+                    or mask.sum(0).tolist() != observed["by_coordinate_sign"]
+                    or int(mask.sum()) != observed["coordinate_signs"]):
+                raise ValueError(f"residual sign masks disagree in {path}")
+            for key in ("scale", "squared_norm", "leader"):
+                if residual[key + "_mask"].sum() != observed["slots_with_" + key]:
+                    raise ValueError(f"residual {key} count disagrees in {path}")
+        result["lsf_residual"] = dict(sha256=sha256(path), **observed)
+    if "assembled_text" in assembly:
+        summary = assembly["assembled_text"]
+        path = directory / summary["file"]
+        text = json.loads(path.read_bytes())
+        if (len(text["records"]) != summary["records"] or text["blocks_checked"] != assembly["crc_valid_assigned_units"]
+                or text["blocks_checked"] != summary["blocks_checked"]):
+            raise ValueError(f"assembled text totals disagree in {path}")
+        result["assembled_text"] = dict(sha256=sha256(path), **summary)
+    if "estimated_tcx_music_level" in assembly:
+        result["estimated_tcx_music_level"] = check_music_level(directory, assembly)
     return result
 
 
@@ -158,11 +220,22 @@ def receipt(directory, default_run=None):
                   primary=check(directory, report), diversity=check(directory, report["diversity"]))
     if default_run is not None:
         default_report = json.loads((default_run / "report.json").read_bytes())
-        if default_report != {key: val for key, val in report.items() if key != "diversity"}:
+        primary = {key: val for key, val in report.items() if key != "diversity"}
+        if report["diversity"].get("assembled_text", {}).get("records"):
+            if report["status"] != "received_text":
+                raise ValueError("receiver status omits the text recovered by diversity")
+            if not (report["text"]["records"] or report.get("assembled_text", {}).get("records")):
+                primary["status"] = "transport_only" if primary["native_rows"] else "signalling_only"
+        if default_report != primary:
             raise ValueError("the two-argument receiver's primary report differs from the diversity run")
         files = ["rf/msc.bin", "rf/signalling.bits"]
         files.extend(default_report[key]["file"] for key in ("direct_slots", "direct_acoustics", "direct_innovation",
                                                               "direct_gsc_envelope", "direct_hq_switch"))
+        if "direct_lsf_residual" in default_report:
+            files.append(default_report["direct_lsf_residual"]["file"])
+        level = default_report.get("estimated_tcx_music_level", {})
+        if "file" in level:
+            files.append(level["file"])
         digests = {file: sha256(default_run / file) for file in files}
         if any(sha256(directory / file) != digest for file, digest in digests.items()):
             raise ValueError("the two-argument receiver has a different primary output")

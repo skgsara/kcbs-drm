@@ -1,0 +1,315 @@
+{
+  "folds": [
+    {
+      "target": "librivox-ko-hyun-01",
+      "donors": [
+        "librivox-en-spc160-duringmusic",
+        "librivox-en-spc160-withaflower",
+        "librivox-en-spc160-anticipation"
+      ],
+      "source_sha256": "ed452141858a7573edca5254cf4ba1150dfb22d32dbb57f688a6ee424aa78c02",
+      "stream_sha256": "b4c2bfb0b5d55bc439e1ca05ad2cdb24079229e290916e1cce4704b534f1cbf3",
+      "pcm_sha256": "8106cd8a71d2cdb6c98f1ac4f198cddc6705860e0d4def939a9a80a44f6dcf28",
+      "input_band_f32le_sha256": "6072e4648e0bc21f19e57bee76c9b3a1b2fbc58dbd99ebfadb4c516bc4edee11",
+      "frames": 7500,
+      "samples": 4800000,
+      "coverage": {
+        "all_subframes": 30000,
+        "exact_lags": 624,
+        "feedback_subframes": 624,
+        "frames_with_feedback": 312,
+        "from_current_gain": 0,
+        "held_gain_by_age_subframes": {
+          "1": 0,
+          "2": 312,
+          "3": 312
+        },
+        "lowpass": 412,
+        "unfiltered": 212,
+        "changed_by_within_stratum_shuffle": 612
+      },
+      "render_counts": {
+        "pulse_only": {
+          "eligible_frames": 4424,
+          "frames": 7500,
+          "pulse_phase_bins": 1061760,
+          "all_bins": 4807500,
+          "core_band_bins": 1800000
+        },
+        "adaptive": {
+          "eligible_frames": 4424,
+          "frames": 7500,
+          "pulse_phase_bins": 1061760,
+          "all_bins": 4807500,
+          "core_band_bins": 1800000
+        },
+        "shuffled_feedback": {
+          "eligible_frames": 4424,
+          "frames": 7500,
+          "pulse_phase_bins": 1061760,
+          "all_bins": 4807500,
+          "core_band_bins": 1800000
+        }
+      },
+      "estoi": {
+        "pulse_only": 0.08420095698795266,
+        "adaptive": 0.08434944608357686,
+        "shuffled_feedback": 0.08420046853884738
+      },
+      "adaptive_minus": {
+        "pulse_only": 0.00014848909562420465,
+        "shuffled_feedback": 0.00014897754472947833
+      },
+      "carrier_f64le_sha256": {
+        "pulse_only": "953c9aa99bbacdb8623705fda822d4093469f50685c276947ef504ef88535d06",
+        "adaptive": "8b25e55ed24dfb3952830efef90621bb4652c9929bf7c3d4a998cf34edc9c4c9",
+        "shuffled_feedback": "a4870c65235009ab6f2ea0db012f543b7bac83f146374e9e5616967540855194"
+      },
+      "waveform_f64le_sha256": {
+        "pulse_only": "4caee49cf81cb6c5f4ca325237662a7fbf8353dbf653f3cef9643183dfc703e3",
+        "adaptive": "ba5afadedcbea45e7a513ed88ac99694487847dc6bff6523ce4c3c64489fde51",
+        "shuffled_feedback": "27545930962cb854e47e7c12cb39fcfc096d80add25e25bd9d73b4849fc862b9"
+      }
+    },
+    {
+      "target": "librivox-en-spc160-duringmusic",
+      "donors": [
+        "librivox-ko-hyun-01",
+        "librivox-en-spc160-withaflower",
+        "librivox-en-spc160-anticipation"
+      ],
+      "source_sha256": "ff853bd1263f8fed9f727ad78c716c964fa1f2ad8d61c4c6061dec6402500b10",
+      "stream_sha256": "e32be02b138700c038a2fdaec058795e62cf7492d76fee8204c0d38a9252dbf7",
+      "pcm_sha256": "99fa684dae568fe1eaa6c6fe76dbf11d6b53d93fb54b6e252d502028426f8e1e",
+      "input_band_f32le_sha256": "01f96381919b58b72ce31f86efd53716336ffadf28e6976f9f532bd136f0ed5f",
+      "frames": 2284,
+      "samples": 1461760,
+      "coverage": {
+        "all_subframes": 9136,
+        "exact_lags": 820,
+        "feedback_subframes": 820,
+        "frames_with_feedback": 410,
+        "from_current_gain": 0,
+        "held_gain_by_age_subframes": {
+          "1": 0,
+          "2": 410,
+          "3": 410
+        },
+        "lowpass": 569,
+        "unfiltered": 251,
+        "changed_by_within_stratum_shuffle": 811
+      },
+      "render_counts": {
+        "pulse_only": {
+          "eligible_frames": 1423,
+          "frames": 2284,
+          "pulse_phase_bins": 341520,
+          "all_bins": 1464044,
+          "core_band_bins": 548160
+        },
+        "adaptive": {
+          "eligible_frames": 1423,
+          "frames": 2284,
+          "pulse_phase_bins": 341520,
+          "all_bins": 1464044,
+          "core_band_bins": 548160
+        },
+        "shuffled_feedback": {
+          "eligible_frames": 1423,
+          "frames": 2284,
+          "pulse_phase_bins": 341520,
+          "all_bins": 1464044,
+          "core_band_bins": 548160
+        }
+      },
+      "estoi": {
+        "pulse_only": 0.27121905561518117,
+        "adaptive": 0.2718123530439782,
+        "shuffled_feedback": 0.2702852390868073
+      },
+      "adaptive_minus": {
+        "pulse_only": 0.0005932974287970461,
+        "shuffled_feedback": 0.0015271139571709225
+      },
+      "carrier_f64le_sha256": {
+        "pulse_only": "7d13123968584e0cc38f88b59189a04dcad288f8bf1bb5f4387120a5e912de23",
+        "adaptive": "712905196454610f9c0c057fac95fc67649ce3b247ddf73ee140098a3b555a04",
+        "shuffled_feedback": "41312d4d4b277c6bbda79ec43ae9c21771254a6431776b49312217e57c96fef9"
+      },
+      "waveform_f64le_sha256": {
+        "pulse_only": "ed1135a7dbd0c5da86a7678e8ea51d75335492a6330bfd84681ca6c9f0e2f5a0",
+        "adaptive": "61578d376fd12596f71e0f9eb34e0cb9df0bd33758b1cb5e815b1bce9cb6ad70",
+        "shuffled_feedback": "c2e5974b38adcef7185aebf804df50ab4d3446d3163358a5e9df0f2266f527e4"
+      }
+    },
+    {
+      "target": "librivox-en-spc160-withaflower",
+      "donors": [
+        "librivox-ko-hyun-01",
+        "librivox-en-spc160-duringmusic",
+        "librivox-en-spc160-anticipation"
+      ],
+      "source_sha256": "f76de68d452937db825456a3cfc7f76a248fb73dcb1e6ce441114652a1855e14",
+      "stream_sha256": "54767e310b47bca2f62c6f9f252aac581d275439424eea245134206db18608ff",
+      "pcm_sha256": "2be88a1f155b0b404a1423c49e400aef128259633e56281f349f6dfc7a5e713c",
+      "input_band_f32le_sha256": "e77207c93b0a30749c8da4dc7ed6e6e82d6b401a6c5d955c97e71f44a960d395",
+      "frames": 2412,
+      "samples": 1543680,
+      "coverage": {
+        "all_subframes": 9648,
+        "exact_lags": 170,
+        "feedback_subframes": 170,
+        "frames_with_feedback": 85,
+        "from_current_gain": 0,
+        "held_gain_by_age_subframes": {
+          "1": 0,
+          "2": 85,
+          "3": 85
+        },
+        "lowpass": 113,
+        "unfiltered": 57,
+        "changed_by_within_stratum_shuffle": 160
+      },
+      "render_counts": {
+        "pulse_only": {
+          "eligible_frames": 1275,
+          "frames": 2412,
+          "pulse_phase_bins": 306000,
+          "all_bins": 1546092,
+          "core_band_bins": 578880
+        },
+        "adaptive": {
+          "eligible_frames": 1275,
+          "frames": 2412,
+          "pulse_phase_bins": 306000,
+          "all_bins": 1546092,
+          "core_band_bins": 578880
+        },
+        "shuffled_feedback": {
+          "eligible_frames": 1275,
+          "frames": 2412,
+          "pulse_phase_bins": 306000,
+          "all_bins": 1546092,
+          "core_band_bins": 578880
+        }
+      },
+      "estoi": {
+        "pulse_only": 0.25091732539079814,
+        "adaptive": 0.2514142133751458,
+        "shuffled_feedback": 0.25084161499453506
+      },
+      "adaptive_minus": {
+        "pulse_only": 0.0004968879843476603,
+        "shuffled_feedback": 0.0005725983806107449
+      },
+      "carrier_f64le_sha256": {
+        "pulse_only": "90c1f012cdcab0492c52b380ffb619c1626d38ba5307688057aafcbc672fcf7d",
+        "adaptive": "3fbe9b3a6e85365638a7f88d6860c7aa4f63ec53552c89e83ee474f2dddabab7",
+        "shuffled_feedback": "6a760e6ac6873d000c74e93892130f97d56dc6d45c104e1872b9e7f7cc33fa1a"
+      },
+      "waveform_f64le_sha256": {
+        "pulse_only": "0d37496661eba466607c0cab45caa32cb00a87ec7ece1d1338bdfb6ce339bd45",
+        "adaptive": "b4751e7b3542e75e5afe346a89873d4cc85049c3c28a0395dc04e0ecfc9efdb9",
+        "shuffled_feedback": "2ffb2a28b2707e5d925c29a80fed27d2c770711ef67465acc1d7fa58ff72476e"
+      }
+    },
+    {
+      "target": "librivox-en-spc160-anticipation",
+      "donors": [
+        "librivox-ko-hyun-01",
+        "librivox-en-spc160-duringmusic",
+        "librivox-en-spc160-withaflower"
+      ],
+      "source_sha256": "02201621eb172d9969a3d4a735ae7f680520663ddc112963399109d3792b5618",
+      "stream_sha256": "7e04d59a58dff251f128891501d12105133e170f22c5e09357415fc4cc16769b",
+      "pcm_sha256": "2e2fdce7980c2826e86a2adaba69068519453a7c8bbff90e102268788fe0e8de",
+      "input_band_f32le_sha256": "1639042ea6716adfae3097f7eefa7cb865fcf8b62d00d99b726f5c4a7f7d5b91",
+      "frames": 2422,
+      "samples": 1550080,
+      "coverage": {
+        "all_subframes": 9688,
+        "exact_lags": 350,
+        "feedback_subframes": 350,
+        "frames_with_feedback": 175,
+        "from_current_gain": 0,
+        "held_gain_by_age_subframes": {
+          "1": 0,
+          "2": 175,
+          "3": 175
+        },
+        "lowpass": 223,
+        "unfiltered": 127,
+        "changed_by_within_stratum_shuffle": 338
+      },
+      "render_counts": {
+        "pulse_only": {
+          "eligible_frames": 1736,
+          "frames": 2422,
+          "pulse_phase_bins": 416640,
+          "all_bins": 1552502,
+          "core_band_bins": 581280
+        },
+        "adaptive": {
+          "eligible_frames": 1736,
+          "frames": 2422,
+          "pulse_phase_bins": 416640,
+          "all_bins": 1552502,
+          "core_band_bins": 581280
+        },
+        "shuffled_feedback": {
+          "eligible_frames": 1736,
+          "frames": 2422,
+          "pulse_phase_bins": 416640,
+          "all_bins": 1552502,
+          "core_band_bins": 581280
+        }
+      },
+      "estoi": {
+        "pulse_only": 0.26942965671480007,
+        "adaptive": 0.26969625421677285,
+        "shuffled_feedback": 0.26940652710332524
+      },
+      "adaptive_minus": {
+        "pulse_only": 0.0002665975019727762,
+        "shuffled_feedback": 0.00028972711344760205
+      },
+      "carrier_f64le_sha256": {
+        "pulse_only": "86f1c113c977c5ba2643788c47ca9e1f6daa4828f7dd3b0e699967ab491f9e6a",
+        "adaptive": "ba540589d5ab28f48d605694e7f68bd910d796514076b3bebe02ab3c0cac8078",
+        "shuffled_feedback": "9a7453e9ef787ae951538dba255af2a123cec8136702cf5d72bdc0fb408ae655"
+      },
+      "waveform_f64le_sha256": {
+        "pulse_only": "976526c7875f715db7ec7a4e8731bca1b78f621cf9e5d92eead0634e6b7a83b4",
+        "adaptive": "82c0a2094f335c92f5c534c05f4951f1ed16c3ee8582fbeb7d2f09b9e736d153",
+        "shuffled_feedback": "78d88ba78add0d0abf7cacc570b5b952bb789c17135a95b9914b916c723ac2c0"
+      }
+    }
+  ],
+  "medians": {
+    "estoi": {
+      "pulse_only": 0.2601734910527991,
+      "adaptive": 0.26055523379595935,
+      "shuffled_feedback": 0.26012407104893015
+    },
+    "adaptive_minus": {
+      "pulse_only": 0.0003817427431602183,
+      "shuffled_feedback": 0.00043116274702917345
+    }
+  },
+  "passed_development_criterion": false,
+  "sha256": {
+    "examples/dec01/direct-acoustics/adaptive-carrier/score_adaptive.py": "36487809cf15efcac37b217f1c0a405d9e2a725d3ee314c36de8766079629635",
+    "examples/dec01/direct-acoustics/adaptive-carrier/protocol.md": "a2735bc9562660cb9743d06d571459b213933c5c58c8cadedd1ed1238d5db1a7",
+    "examples/dec01/direct-acoustics/pulse-synthesis/evaluate.py": "4f634a725acc12beec77ef0f82976ac21e257e6b6c5d93da7ef84cb1c9d35a47",
+    "examples/dec01/direct-acoustics/pulse-synthesis/receipt.json": "4a2b81b0a22bea12e864515c8cd0c9ddc470906398e342a12ee1a0fc4a444988",
+    "examples/dec01/direct-acoustics/synthesis/score.py": "3aa3db0376e80f2b9f481f222729b1792111d977e57cd702cb5be7e220b6506f",
+    "examples/dec01/direct-acoustics/score.py": "9ba0b9820b516299d3385d6e951e5840e63d4793565f65d368d6603e08a8fe24",
+    "scripts/evs_direct_acoustics.py": "e6eb56615c6ac524da8c23379f7d11cb298ad0e13614c79441f47b91e5f7d370",
+    "scripts/evs_direct_pulses.py": "d4d0a0cc200d6d3821823585e2af51ce36233486903db1fc6362974210bcf6ff",
+    "scripts/evs_direct_adaptive_filter.py": "da88219dcc8d1c3d6b8c368b81916617e7f5b37a0c4a31fcea2b17de15ffa832",
+    "scripts/evs_direct_subframe_pitch.py": "1a385f9870ea03ab2e42474ddf5ca936a196e82d1fc4feea10ccf06b00a0e00d",
+    "scripts/evs_direct_gains.py": "2fb389700f1766d3b9a73774da71c8dac23f4695778e5b858c6d7b91ac1cd22b",
+    "work/evs_gcc_independent/EVS_cod": "3e266c30e60fb953a05e1ab66d814f725e750df136da65ce398ff55a0b4123f7",
+    "work/evs_gcc_independent/EVS_dec": "e07384175dad995379fb738a79e949cd2d25b002f65ad0fa6bda6b8f7a1f0184"
+  }
+}

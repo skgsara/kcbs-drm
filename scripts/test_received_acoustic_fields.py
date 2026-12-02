@@ -5,10 +5,48 @@ import unittest
 
 import numpy as np
 
+from evs_direct_fec import generic_fec_class, generic_fec_history
 from received_acoustic_fields import export_acoustic_fields, gsc_parameters
 
 
 class AcousticFieldTests(unittest.TestCase):
+    def test_fec_class_indices_with_and_without_history(self):
+        words = np.zeros((1, 20, 33), np.uint8)
+        known = np.zeros_like(words, bool)
+        words[0, :4, 0] = [0x50, 0x53, 0x98, 0x9b]
+        words[0, :4, 6] = [0, 64, 128, 192]
+        known[0, :4, 0] = known[0, :4, 6] = True
+        with TemporaryDirectory() as tmp:
+            src, dest = Path(tmp) / "slots.npz", Path(tmp) / "fields.csv"
+            np.savez(src, ticks=[8], direct_octets=words, direct_octet_mask=known)
+            report = export_acoustic_fields(src, dest)
+            with dest.open() as stream:
+                rows = list(csv.DictReader(stream))
+        self.assertEqual([row["fec_class_index"] for row in rows], ["0", "1", "2", "3"])
+        self.assertEqual([row["fec_class"] for row in rows], ["UNVOICED_CLAS", "", "", "ONSET"])
+        self.assertEqual([row["fec_class_from_history"] for row in rows],
+                         ["", "UNVOICED_TRANSITION", "VOICED_CLAS", ""])
+        self.assertEqual(report["fec_class_options_by_index"]["2"], ["VOICED_CLAS", "SIN_ONSET"])
+
+    def test_class_history_carries_only_through_observed_consecutive_slots(self):
+        words = np.zeros((3, 20, 33), np.uint8)
+        words[:, :, 0] = 0x50
+        words[:, :, 6] = 2 << 6
+        known = np.ones_like(words, bool)
+        known[0, 3, 6] = False
+        words[0, 6, 0] = 0x58  # VOICED determines the next last_good.
+        words[0, 8, 6] = 0  # GENERIC code 0, followed by two code 2 words.
+        known[0, 19, 0] = False
+        words[1, 19, 6] = 0
+        ticks = [5, 6, 8]
+        read = generic_fec_history(ticks, words, known, generic_fec_class(words, known))
+        self.assertEqual(read[0, :11].tolist(), [
+            "", "VOICED_CLAS", "VOICED_CLAS", "", "", "VOICED_CLAS", "", "VOICED_CLAS",
+            "", "SIN_ONSET", "VOICED_CLAS"])
+        self.assertEqual((read[1, 0], read[2, 0]), ("", ""))
+        read = generic_fec_history([5, 6, 7], words, known, generic_fec_class(words, known))
+        self.assertEqual(read[2, 0], "SIN_ONSET")
+
     def test_direct_midpoint_lsf_and_adaptive_excitation_have_independent_evidence(self):
         words = np.zeros((1, 20, 33), np.uint8)
         known = np.zeros_like(words, bool)
