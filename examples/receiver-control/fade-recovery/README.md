@@ -50,3 +50,5 @@ python -B "$study/verify.py"
 ```
 
 On the full 22:48 member and 29:43 November 27 IQ recordings, pilot centering added 44 and 745 supported words respectively. The member's 656 transform-only groups matched the earlier ledger byte for byte. A 5.20-second excerpt on November 27 includes a complete previously silent group. [Full recordings, packet audit and excerpt](long-results.md)
+
+An independent survey tested whether stable I/Q imbalance caused a mirror of the DRM pilots. None of 20 real recordings qualified for correction. The original 6140 kHz recording did detect a 20% injected image, while 16 real inputs lacked sufficient pilot observations for the full test. [Image measurements and planted controls](iq-image/README.md)

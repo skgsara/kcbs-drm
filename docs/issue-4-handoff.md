@@ -8,6 +8,8 @@ Three additional 3205 kHz recordings gained 13 complete CRC-checked data units a
 
 The normal listening command has now run on the entire 22:48.29 member IQ with this option. All 122,300 wire observations passed verification. It produced 1,344.48 seconds of supported estimates (98.26% of the recording), including **657 complete transform-only groups**. All 38,400 signed music samples of restored group 43,908,550 matched the earlier independent reconstruction. There are still zero verified complete 33-octet EVS words. [Listen to 12 seconds, with the restored sound at 5.00 s](../examples/receiver-control/fade-recovery/narrow-lines/listener/member/member-12s.flac) · [Complete member replay and evidence](../examples/receiver-control/fade-recovery/narrow-lines/listener/member/README.md)
 
+For 78 harmonic-HQ words in the member file, two directly received lag bits identified the source frequency bin of all 312 positions in the stock upper-band noise template. They map to 100 distinct lower-frequency values, which gives 212 exact equality constraints per word. This recovers part of the codec's spectral structure. The source amplitudes and the final tonal coefficients still need independent recovery. [Stock trace, absolute frequency ranges and member census](../examples/dec01/direct-acoustics/hq-harmonic-suffix/fold/README.md)
+
 ## What the reported numbers cover
 
 - **Music.** PWxDev reports recovery of 252 out of 284 selected music groups, or 302.4 seconds of the capture. The reported floating-point and fixed-point EVS output correlation is 0.999997. The proposed per-group acceptance threshold is above 0.999, together with other validity and clipping checks. We have not reproduced the 252 recovered groups.
