@@ -2,6 +2,8 @@
 
 The current quick start also enables the station-trained speech correction. It reproduced every speech sample from a separate render of the previous Edogawa reception. [Four-option command and full results](station/README.md)
 
+The graph-free listener also completed the full 22:48 member recording on 3205 kHz in 10:50. Both long outputs matched separately calculated references on all 43,712,000 signed samples. [Full member command and twelve-second listening excerpts](member-complete/README.md)
+
 This command read the complete three-minute Edogawa 6140 kHz recording and produced both signed listening WAVs. It works with the bundled speech models and the stable music option. The verified command ran with ONNX, ONNX Runtime and protobuf imports disabled, and with Python opening an ONNX graph denied. [Input IQ](../../../../../../nov27/validation/swb-gsc/7l4iou-6140-20261128T0002Z-iq48.flac) · [Complete results](results.json)
 
 ```sh

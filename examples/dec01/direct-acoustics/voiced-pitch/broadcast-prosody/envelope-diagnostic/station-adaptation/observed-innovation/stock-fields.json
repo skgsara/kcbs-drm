@@ -1,0 +1,101 @@
+{
+  "feature_source": "93f3e73ad785d0a859a0ca2fd7cc2dba29cfce2eb5f450a39ced4ac004d4e63c",
+  "stock_receipt": "0cf9f1b14b0e6c0a23668359997d4f79be6555ab095eed00d7377f4179006591",
+  "prior_unsharpened_stock_receipt": "56d314bedcc629f6f74973ea79a1769e33fe96f855517c462ff90d1e15ffbc65",
+  "prior_unsharpened_exact_samples": {
+    "encoder_output": 9072,
+    "cycled_two_lsf_bits": 9072
+  },
+  "prior_unsharpened_model": "Both stock fixtures share pulse payloads.",
+  "features": [
+    "pulse_energy",
+    "first_subframe_energy_fraction",
+    "signed_dot_10ms",
+    "signed_dot_first_5ms",
+    "signed_dot_last_5ms",
+    "pulse_power_fraction_100_300",
+    "pulse_power_fraction_300_600",
+    "pulse_power_fraction_600_900",
+    "pulse_power_fraction_900_1300",
+    "pulse_power_fraction_1300_1800",
+    "pulse_power_fraction_1800_2600",
+    "pulse_power_fraction_2600_3400",
+    "real_normalized_cross_power_100_300",
+    "real_normalized_cross_power_300_600",
+    "real_normalized_cross_power_600_900",
+    "real_normalized_cross_power_900_1300",
+    "real_normalized_cross_power_1300_1800",
+    "real_normalized_cross_power_1800_2600",
+    "real_normalized_cross_power_2600_3400"
+  ],
+  "sources": [
+    {
+      "source": "librivox-ko-hyun-01",
+      "stream": "b4c2bfb0b5d55bc439e1ca05ad2cdb24079229e290916e1cce4704b534f1cbf3",
+      "oracle": "ad5fc3528d88c042ee2f685fb328ff5df20a6cdd23b14b274b1582817470d073",
+      "eligible_words": 4424,
+      "exact_tracks": 28397,
+      "exact_samples": 454352,
+      "nonzero_exact_samples": 41254,
+      "sample_mismatches": 0,
+      "stress": {
+        "words": 256,
+        "drawn_scalar_rows_both_arms": 32,
+        "max_scalar_feature_absolute_error": 2.8860591472223973e-08,
+        "changed_halfwords": 249,
+        "supported_halfwords": 249
+      }
+    },
+    {
+      "source": "librivox-en-spc160-duringmusic",
+      "stream": "e32be02b138700c038a2fdaec058795e62cf7492d76fee8204c0d38a9252dbf7",
+      "oracle": "dfa2cd04c00b72c701507faca4565a4b93ea0f45802cbdc7824f2020d92746cf",
+      "eligible_words": 1423,
+      "exact_tracks": 9426,
+      "exact_samples": 150816,
+      "nonzero_exact_samples": 13578,
+      "sample_mismatches": 0,
+      "stress": {
+        "words": 256,
+        "drawn_scalar_rows_both_arms": 44,
+        "max_scalar_feature_absolute_error": 2.9640243259798638e-08,
+        "changed_halfwords": 341,
+        "supported_halfwords": 341
+      }
+    },
+    {
+      "source": "librivox-en-spc160-withaflower",
+      "stream": "54767e310b47bca2f62c6f9f252aac581d275439424eea245134206db18608ff",
+      "oracle": "f731ed7f1d0f83ea66c78f022f23129208b63bd209c2e50390f0d7daf7340d7a",
+      "eligible_words": 1275,
+      "exact_tracks": 8366,
+      "exact_samples": 133856,
+      "nonzero_exact_samples": 12078,
+      "sample_mismatches": 0,
+      "stress": {
+        "words": 256,
+        "drawn_scalar_rows_both_arms": 42,
+        "max_scalar_feature_absolute_error": 2.9772259213523e-08,
+        "changed_halfwords": 327,
+        "supported_halfwords": 328
+      }
+    },
+    {
+      "source": "librivox-en-spc160-anticipation",
+      "stream": "7e04d59a58dff251f128891501d12105133e170f22c5e09357415fc4cc16769b",
+      "oracle": "38b5234fcefc332fe36d58faab4c25040d1aab7099e594d395b6cb755f2de260",
+      "eligible_words": 1736,
+      "exact_tracks": 11530,
+      "exact_samples": 184480,
+      "nonzero_exact_samples": 16473,
+      "sample_mismatches": 0,
+      "stress": {
+        "words": 256,
+        "drawn_scalar_rows_both_arms": 52,
+        "max_scalar_feature_absolute_error": 2.9135885037945286e-08,
+        "changed_halfwords": 403,
+        "supported_halfwords": 404
+      }
+    }
+  ]
+}

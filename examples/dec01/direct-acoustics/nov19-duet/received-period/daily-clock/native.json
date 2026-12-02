@@ -1,0 +1,195 @@
+{
+  "protocol": "cf5feb7aac4b51a388acd85210e8f984e42f4ce40bdfb755df10eb3909030f9a",
+  "code": "b3cce4bd500109dbf94b6df18dffca1898802c7062928113445851d75071bf6a",
+  "prior": "440c650659b0f6713c61e42ca232e41c1ecf29fff65ed5ae19e19d9b1a35698c",
+  "duet_queries": "31e50aa53862d5989c6d065b78bb1c5ab0bd946c1c25cc7f8e8b080a9bd3bc10",
+  "solo_queries": "42c385f896368bd26f89dbe9d79363479c4693bfafb0c887a016d6516e80362c",
+  "solo_clocks": "bf144b3448a79d02749e06f67d90949763efff3e9f9b1c028491cc8a39e010e3",
+  "panels": {
+    "nov19-duet": {
+      "target": "170940",
+      "radio_samples": 1280000,
+      "sample_rate_hz": 32000,
+      "archive_file": "04_17_21",
+      "reference_seconds": 3.96,
+      "query_codes": 302,
+      "query_sha256": "c344e5b4b78d23666125d65ac74cfaec77a1de68a4921c1afdb8eee80c5087d0",
+      "archive_files": {
+        "04_17_21": {
+          "legal_placements": 546034,
+          "best_time_s": 3437.6952380952384,
+          "best_errors": 3953,
+          "best_bit_error": 0.4090438741721854
+        },
+        "23_05_37": {
+          "legal_placements": 113595,
+          "best_time_s": 2796.2380952380954,
+          "best_errors": 4188,
+          "best_bit_error": 0.4333609271523179
+        }
+      },
+      "predicted": {
+        "exact_prediction_s": 3437.6933333333336,
+        "expected_errors": 3953,
+        "nearest_s": 3437.6952380952384,
+        "near_errors": 3953,
+        "near_bit_error": 0.4090438741721854,
+        "all_placements_strictly_better_in_file": 0,
+        "lowest_distant_errors": 4153,
+        "distant_time_s": 21528.742857142857,
+        "distant_margin_bits": 0.020695364238410598,
+        "time_reversed_best_in_neighborhood": 4626,
+        "nominal_offset_error_s": 0.0019047619048251363
+      },
+      "whole_day_and_clock_located": true
+    },
+    "primary": {
+      "target": "173139",
+      "radio_samples": 3520000,
+      "sample_rate_hz": 32000,
+      "archive_file": "23_05_37",
+      "reference_seconds": 147.95,
+      "query_codes": 867,
+      "query_sha256": "af2dbd658aa6749feab67fd9f0d0b83d82fef53fbc0c04bae43ff392d689f46a",
+      "archive_files": {
+        "04_17_21": {
+          "legal_placements": 545469,
+          "best_time_s": 898.1142857142858,
+          "best_errors": 12165,
+          "best_bit_error": 0.43847318339100344
+        },
+        "23_05_37": {
+          "legal_placements": 113030,
+          "best_time_s": 632.4190476190477,
+          "best_errors": 12704,
+          "best_bit_error": 0.45790080738177624
+        }
+      },
+      "predicted": {
+        "exact_prediction_s": 632.4166666666667,
+        "expected_errors": 12704,
+        "nearest_s": 632.4190476190477,
+        "near_errors": 12704,
+        "near_bit_error": 0.45790080738177624,
+        "all_placements_strictly_better_in_file": 0,
+        "lowest_distant_errors": 12839,
+        "distant_time_s": 9501.885714285714,
+        "distant_margin_bits": 0.004865916955017301,
+        "time_reversed_best_in_neighborhood": 13547,
+        "nominal_offset_error_s": 0.0023809523809177335
+      },
+      "whole_day_and_clock_located": false
+    },
+    "adjacent": {
+      "target": "173139",
+      "radio_samples": 480000,
+      "sample_rate_hz": 32000,
+      "archive_file": "23_05_37",
+      "reference_seconds": 257.95,
+      "query_codes": 100,
+      "query_sha256": "346cc76d5991de11ddb0a17bac67e0361e8a973ed0b4eec74bdff14a5462807c",
+      "archive_files": {
+        "04_17_21": {
+          "legal_placements": 546236,
+          "best_time_s": 28627.733333333334,
+          "best_errors": 1186,
+          "best_bit_error": 0.370625
+        },
+        "23_05_37": {
+          "legal_placements": 113797,
+          "best_time_s": 9593.628571428571,
+          "best_errors": 1262,
+          "best_bit_error": 0.394375
+        }
+      },
+      "predicted": {
+        "exact_prediction_s": 742.4166666666667,
+        "expected_errors": 1466,
+        "nearest_s": 742.3619047619048,
+        "near_errors": 1466,
+        "near_bit_error": 0.458125,
+        "all_placements_strictly_better_in_file": 3544,
+        "lowest_distant_errors": 1262,
+        "distant_time_s": 9593.628571428571,
+        "distant_margin_bits": -0.06375,
+        "time_reversed_best_in_neighborhood": 1621,
+        "nominal_offset_error_s": -0.05476190476190368
+      },
+      "whole_day_and_clock_located": false
+    },
+    "first-half": {
+      "target": "173139",
+      "radio_samples": 1760000,
+      "sample_rate_hz": 32000,
+      "archive_file": "23_05_37",
+      "reference_seconds": 147.95,
+      "query_codes": 423,
+      "query_sha256": "39a09b07da063dc82bc98e5182ca7c13c801349b44ec7634d68d33b39bc0687f",
+      "archive_files": {
+        "04_17_21": {
+          "legal_placements": 545913,
+          "best_time_s": 898.1142857142858,
+          "best_errors": 5732,
+          "best_bit_error": 0.4234633569739953
+        },
+        "23_05_37": {
+          "legal_placements": 113474,
+          "best_time_s": 9315.676190476192,
+          "best_errors": 6041,
+          "best_bit_error": 0.44629137115839246
+        }
+      },
+      "predicted": {
+        "exact_prediction_s": 632.4166666666667,
+        "expected_errors": 6194,
+        "nearest_s": 632.4190476190477,
+        "near_errors": 6194,
+        "near_bit_error": 0.4575945626477541,
+        "all_placements_strictly_better_in_file": 94,
+        "lowest_distant_errors": 6041,
+        "distant_time_s": 9315.676190476192,
+        "distant_margin_bits": -0.011303191489361703,
+        "time_reversed_best_in_neighborhood": 6633,
+        "nominal_offset_error_s": 0.0023809523809177335
+      },
+      "whole_day_and_clock_located": false
+    },
+    "second-half": {
+      "target": "173139",
+      "radio_samples": 1760000,
+      "sample_rate_hz": 32000,
+      "archive_file": "23_05_37",
+      "reference_seconds": 202.95,
+      "query_codes": 423,
+      "query_sha256": "f096330593ff0dd210903bba16e493706a225a1ebe4588ffa1b4c490bf76928f",
+      "archive_files": {
+        "04_17_21": {
+          "legal_placements": 545913,
+          "best_time_s": 2555.304761904762,
+          "best_errors": 5792,
+          "best_bit_error": 0.42789598108747046
+        },
+        "23_05_37": {
+          "legal_placements": 113474,
+          "best_time_s": 9445.304761904763,
+          "best_errors": 6057,
+          "best_bit_error": 0.4474734042553192
+        }
+      },
+      "predicted": {
+        "exact_prediction_s": 687.4166666666667,
+        "expected_errors": 6115,
+        "nearest_s": 687.3904761904762,
+        "near_errors": 6115,
+        "near_bit_error": 0.45175827423167847,
+        "all_placements_strictly_better_in_file": 2,
+        "lowest_distant_errors": 6057,
+        "distant_time_s": 9445.304761904763,
+        "distant_margin_bits": -0.004284869976359338,
+        "time_reversed_best_in_neighborhood": 6600,
+        "nominal_offset_error_s": -0.026190476190549816
+      },
+      "whole_day_and_clock_located": false
+    }
+  }
+}

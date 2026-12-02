@@ -1,0 +1,88 @@
+{
+  "member": {
+    "source_wav": "84114263dedf1136c8aa867902fa6296e07a759817db971e099fa66dd669ddc6",
+    "station_wav": "6da1b862b4a096d8d6e0e5aae5db03af3c52a04aaff76ac37c44e14f17aa0945",
+    "signed_pcm": "7371f6797c26f3443224d7c20955caa2680b84252d9a0f23a0cc8d8d1cc1584f",
+    "model": "577385dc5124e7ca460497826e773b6055183a94d6b9696a9a7b65018e872110",
+    "gain": 1.0,
+    "peak": 13394,
+    "samples": 43712000,
+    "missing_word_samples": 688640,
+    "received_words": 67224,
+    "native_origin": 2634475500,
+    "projection": "3cfa51f979867ea57ce65b6c7682210ca40a7e4492697690a81b5d3f2f9a591b"
+  },
+  "edogawa": {
+    "source_wav": "973925fcbb51f32bea1f63ff5d11f851efadeb1b287f436211499b5d6eb8a5fd",
+    "station_wav": "0e697ed527a7c0e4c9141691d6a55350704486dbf40790b32f62687c4eaee514",
+    "signed_pcm": "774b728b3c63ca2e32121ed8ef9f56754ddac894db8113ad79beebf48b579e1a",
+    "model": "577385dc5124e7ca460497826e773b6055183a94d6b9696a9a7b65018e872110",
+    "gain": 1.0,
+    "peak": 16246,
+    "samples": 5657600,
+    "missing_word_samples": 1461120,
+    "received_words": 6557,
+    "native_origin": 2634489360,
+    "projection": "aca5abaad5aeb076e3afc4540787b297e192f20c51b017a60f85d44647ae867a"
+  },
+  "member_flac": "db8bf7a8b19639e920bce9f5215e2193acc9183b3de92eb9e13de3da3c79c873",
+  "independent_block_sizes": [
+    256,
+    191
+  ],
+  "clock_comparison": {
+    "all": {
+      "station": {
+        "words": 6478,
+        "seconds": 129.56,
+        "identical_samples": 17673,
+        "samples": 4145920,
+        "whole_words_identical": 0,
+        "waveform_correlation": 0.8375743657784749,
+        "rms_difference_pcm": 832.5146481483728,
+        "relative_rms_error": 1.544432708944488
+      },
+      "pitch_correlation": 0.8484536377440305
+    },
+    "interior": {
+      "station": {
+        "words": 3970,
+        "seconds": 79.4,
+        "identical_samples": 11258,
+        "samples": 2540800,
+        "whole_words_identical": 0,
+        "waveform_correlation": 0.8346616955210054,
+        "rms_difference_pcm": 766.3570253711523,
+        "relative_rms_error": 1.569292840478737
+      },
+      "pitch_correlation": 0.8388438035237679
+    },
+    "matched": {
+      "station": {
+        "words": 3101,
+        "seconds": 62.02,
+        "identical_samples": 8098,
+        "samples": 1984640,
+        "whole_words_identical": 0,
+        "waveform_correlation": 0.8287483829948279,
+        "rms_difference_pcm": 770.8560706001103,
+        "relative_rms_error": 1.5798645718326303
+      },
+      "pitch_correlation": 0.8313220815530682
+    },
+    "five_seconds_later": {
+      "station": {
+        "words": 3101,
+        "seconds": 62.02,
+        "identical_samples": 4189,
+        "samples": 1984640,
+        "whole_words_identical": 0,
+        "waveform_correlation": -0.006465888428292666,
+        "rms_difference_pcm": 1247.2152772228733,
+        "relative_rms_error": 2.556159710072533
+      },
+      "pitch_correlation": -0.0028431852662122972
+    }
+  },
+  "code": "a47e6d2df1b83aa587b9790c1318cfb71ce7e5491900c4c9a9067f4cfcad0662"
+}

@@ -1,0 +1,97 @@
+{
+  "protocol": "cab02d91c71912edc6b42d141641fb13c2c8ad0834f8cd75e89326c873d61cde",
+  "code": "0f1649817347a5a442cedd2dbdd67910f26a7d5ceae84ce0344a7eb8d78d4e1a",
+  "extractor": "93f3e73ad785d0a859a0ca2fd7cc2dba29cfce2eb5f450a39ced4ac004d4e63c",
+  "station_training": "75276b9aa2f7b0177b8e92e1404d28df298436bea46170a4902927e4a3d119ab",
+  "weights": "8a2fb3be401e4cab849de14d7284cfb0095449e9bc2ad1f256880fdf8bc5ec51",
+  "features": [
+    "pulse_energy",
+    "first_subframe_energy_fraction",
+    "signed_dot_10ms",
+    "signed_dot_first_5ms",
+    "signed_dot_last_5ms",
+    "pulse_power_fraction_100_300",
+    "pulse_power_fraction_300_600",
+    "pulse_power_fraction_600_900",
+    "pulse_power_fraction_900_1300",
+    "pulse_power_fraction_1300_1800",
+    "pulse_power_fraction_1800_2600",
+    "pulse_power_fraction_2600_3400",
+    "real_normalized_cross_power_100_300",
+    "real_normalized_cross_power_300_600",
+    "real_normalized_cross_power_600_900",
+    "real_normalized_cross_power_900_1300",
+    "real_normalized_cross_power_1300_1800",
+    "real_normalized_cross_power_1800_2600",
+    "real_normalized_cross_power_2600_3400"
+  ],
+  "target_count": 12,
+  "ridge": 0.1,
+  "field_columns": 19,
+  "nuisance_columns": 333,
+  "donors": {
+    "37442e8eaa6bcbf3dec3d9103c698378a92924db00d671a0d59890377125ad6b": {
+      "hops": 2400,
+      "active_hops": 2400,
+      "supported_hops": 2,
+      "physical_tracks": 7,
+      "classes": 2,
+      "moved": 0,
+      "shuffled": 2
+    },
+    "d24565acf36b9582d33eb82af195f9230fea96948e7e096271fc87e4402b1932": {
+      "hops": 2400,
+      "active_hops": 2400,
+      "supported_hops": 1722,
+      "physical_tracks": 5633,
+      "classes": 4,
+      "moved": 1722,
+      "shuffled": 1722
+    },
+    "8b03d5257b24839ff0d49ba6caa1692976a159adbcb08a4e73d963cbd7dcde6d": {
+      "hops": 2400,
+      "active_hops": 2400,
+      "supported_hops": 2066,
+      "physical_tracks": 6901,
+      "classes": 6,
+      "moved": 2066,
+      "shuffled": 2066
+    },
+    "deba2a75c4c6a556bfa0859224c77f29bbb567024524f5e739c5ec0ba06fd4b3": {
+      "hops": 2400,
+      "active_hops": 2400,
+      "supported_hops": 2146,
+      "physical_tracks": 7005,
+      "classes": 4,
+      "moved": 2146,
+      "shuffled": 2146
+    },
+    "1f135723a7ccb8b71a5b02c9ce961d7e02c71a591ee2f0f26b3671bed6c5ddbe": {
+      "hops": 2400,
+      "active_hops": 2400,
+      "supported_hops": 1734,
+      "physical_tracks": 5829,
+      "classes": 4,
+      "moved": 1734,
+      "shuffled": 1734
+    },
+    "bbd47dfb0c3df1bf04ed754d61b18a9c8cb69694ac6049cd69b2170794c2a79d": {
+      "hops": 2400,
+      "active_hops": 2400,
+      "supported_hops": 1134,
+      "physical_tracks": 3789,
+      "classes": 6,
+      "moved": 1134,
+      "shuffled": 1134
+    },
+    "90f4d55845ad9080dace38fc6ea532de418bf7cf2c50c5c7bd892bc1d380b858": {
+      "hops": 2400,
+      "active_hops": 2400,
+      "supported_hops": 2078,
+      "physical_tracks": 6968,
+      "classes": 6,
+      "moved": 2078,
+      "shuffled": 2078
+    }
+  }
+}
