@@ -1,0 +1,952 @@
+{
+  "protocol_sha256": "c11280159672c8f5135ebd2014d4e426d53f81c8cde96a7826103ac57cb4bef6",
+  "forecasts_sha256": "6661e7772dc2b13cd152f030bea284db34eaa0cdf6b209448d54a05dbbb25100",
+  "scorer_sha256": "527b94ea0f38ba1f54b84527000809e698e010eadeb911e73b4fa5207e117c22",
+  "sources": {
+    "address": {
+      "words": 4800,
+      "physically_signed": 76,
+      "eligible": 76,
+      "ranges_2s": [
+        {
+          "start_word": 1200,
+          "words": 100,
+          "eligible": 9,
+          "estoi": {
+            "source": 0.060511289643933104,
+            "matched": 0.057463864234239825,
+            "flipped": 0.055581606365222525,
+            "displaced": 0.055246719967375825
+          }
+        },
+        {
+          "start_word": 1300,
+          "words": 100,
+          "eligible": 6,
+          "estoi": {
+            "source": 0.024131089998347486,
+            "matched": 0.022450369735549338,
+            "flipped": 0.021164298643836357,
+            "displaced": 0.02177884573873059
+          }
+        },
+        {
+          "start_word": 1400,
+          "words": 100,
+          "eligible": 5,
+          "estoi": {
+            "source": -0.0006733782288531671,
+            "matched": -0.0020775139499154436,
+            "flipped": -0.0028815445370642258,
+            "displaced": -0.002142014102918189
+          }
+        },
+        {
+          "start_word": 1500,
+          "words": 100,
+          "eligible": 7,
+          "estoi": {
+            "source": 0.015142255241447083,
+            "matched": 0.017128042270844936,
+            "flipped": 0.018815177574724076,
+            "displaced": 0.017565073018408067
+          }
+        },
+        {
+          "start_word": 1700,
+          "words": 100,
+          "eligible": 5,
+          "estoi": {
+            "source": 0.21212215818773017,
+            "matched": 0.21214690453403995,
+            "flipped": 0.21143015675631496,
+            "displaced": 0.21218067278243496
+          }
+        },
+        {
+          "start_word": 2200,
+          "words": 100,
+          "eligible": 7,
+          "estoi": {
+            "source": 0.09506445174075574,
+            "matched": 0.09514023810924613,
+            "flipped": 0.09553621470488943,
+            "displaced": 0.09582816853694186
+          }
+        },
+        {
+          "start_word": 2300,
+          "words": 100,
+          "eligible": 3,
+          "estoi": {
+            "source": 0.006672684921311432,
+            "matched": 0.005909152275495737,
+            "flipped": 0.005940676941675258,
+            "displaced": 0.0059296535669235515
+          }
+        },
+        {
+          "start_word": 2400,
+          "words": 100,
+          "eligible": 7,
+          "estoi": {
+            "source": -0.021286712211145795,
+            "matched": -0.02043330355337708,
+            "flipped": -0.020532992690338283,
+            "displaced": -0.022834592516779776
+          }
+        },
+        {
+          "start_word": 2900,
+          "words": 100,
+          "eligible": 4,
+          "estoi": {
+            "source": 0.24556692855050377,
+            "matched": 0.24404504182050255,
+            "flipped": 0.24349269780718852,
+            "displaced": 0.24488298967975827
+          }
+        },
+        {
+          "start_word": 3800,
+          "words": 100,
+          "eligible": 6,
+          "estoi": {
+            "source": -0.040703197380653436,
+            "matched": -0.0384958546751052,
+            "flipped": -0.039779521361999776,
+            "displaced": -0.03805766524762676
+          }
+        }
+      ],
+      "arms": {
+        "source": {
+          "estoi": 0.18816992280312583,
+          "all_frame_mean_log_rms_db": 14.445135565737468,
+          "eligible_frame_median_log_rms_db": 23.02079944417386,
+          "eligible_frame_mean_log_rms_db": 20.38155737699736,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        },
+        "matched": {
+          "estoi": 0.18820100484721286,
+          "all_frame_mean_log_rms_db": 14.432783870700678,
+          "eligible_frame_median_log_rms_db": 22.40754137714594,
+          "eligible_frame_mean_log_rms_db": 19.806950230626274,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 46498
+        },
+        "flipped": {
+          "estoi": 0.18814829054216592,
+          "all_frame_mean_log_rms_db": 14.427539852854743,
+          "eligible_frame_median_log_rms_db": 21.848955214641776,
+          "eligible_frame_mean_log_rms_db": 19.567660896167553,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 47348
+        },
+        "displaced": {
+          "estoi": 0.1881901212025173,
+          "all_frame_mean_log_rms_db": 14.433089876154558,
+          "eligible_frame_median_log_rms_db": 22.259692368106734,
+          "eligible_frame_mean_log_rms_db": 19.81827090624568,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 46699
+        }
+      },
+      "eligible_block_mean_estoi_gain": {
+        "source": -0.0003270629661855654,
+        "flipped": 0.0004510170597071891,
+        "displaced": 0.00028990893782723326
+      }
+    },
+    "hourly": {
+      "words": 1200,
+      "physically_signed": 0,
+      "eligible": 0,
+      "ranges_2s": [],
+      "arms": {
+        "source": {
+          "estoi": 0.050249114035688165,
+          "all_frame_mean_log_rms_db": 10.034352231657122,
+          "eligible_frame_median_log_rms_db": null,
+          "eligible_frame_mean_log_rms_db": null,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        },
+        "matched": {
+          "estoi": 0.050249114035688165,
+          "all_frame_mean_log_rms_db": 10.034352231657122,
+          "eligible_frame_median_log_rms_db": null,
+          "eligible_frame_mean_log_rms_db": null,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        },
+        "flipped": {
+          "estoi": 0.050249114035688165,
+          "all_frame_mean_log_rms_db": 10.034352231657122,
+          "eligible_frame_median_log_rms_db": null,
+          "eligible_frame_mean_log_rms_db": null,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        },
+        "displaced": {
+          "estoi": 0.050249114035688165,
+          "all_frame_mean_log_rms_db": 10.034352231657122,
+          "eligible_frame_median_log_rms_db": null,
+          "eligible_frame_mean_log_rms_db": null,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        }
+      }
+    },
+    "oct04_3205": {
+      "words": 1200,
+      "physically_signed": 0,
+      "eligible": 0,
+      "ranges_2s": [],
+      "arms": {
+        "source": {
+          "estoi": 0.05378174638793505,
+          "all_frame_mean_log_rms_db": 9.143903004624333,
+          "eligible_frame_median_log_rms_db": null,
+          "eligible_frame_mean_log_rms_db": null,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        },
+        "matched": {
+          "estoi": 0.05378174638793505,
+          "all_frame_mean_log_rms_db": 9.143903004624333,
+          "eligible_frame_median_log_rms_db": null,
+          "eligible_frame_mean_log_rms_db": null,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        },
+        "flipped": {
+          "estoi": 0.05378174638793505,
+          "all_frame_mean_log_rms_db": 9.143903004624333,
+          "eligible_frame_median_log_rms_db": null,
+          "eligible_frame_mean_log_rms_db": null,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        },
+        "displaced": {
+          "estoi": 0.05378174638793505,
+          "all_frame_mean_log_rms_db": 9.143903004624333,
+          "eligible_frame_median_log_rms_db": null,
+          "eligible_frame_mean_log_rms_db": null,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        }
+      }
+    },
+    "oct08": {
+      "words": 1200,
+      "physically_signed": 0,
+      "eligible": 0,
+      "ranges_2s": [],
+      "arms": {
+        "source": {
+          "estoi": 0.13711761564963554,
+          "all_frame_mean_log_rms_db": 16.125668859347297,
+          "eligible_frame_median_log_rms_db": null,
+          "eligible_frame_mean_log_rms_db": null,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        },
+        "matched": {
+          "estoi": 0.13711761564963554,
+          "all_frame_mean_log_rms_db": 16.125668859347297,
+          "eligible_frame_median_log_rms_db": null,
+          "eligible_frame_mean_log_rms_db": null,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        },
+        "flipped": {
+          "estoi": 0.13711761564963554,
+          "all_frame_mean_log_rms_db": 16.125668859347297,
+          "eligible_frame_median_log_rms_db": null,
+          "eligible_frame_mean_log_rms_db": null,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        },
+        "displaced": {
+          "estoi": 0.13711761564963554,
+          "all_frame_mean_log_rms_db": 16.125668859347297,
+          "eligible_frame_median_log_rms_db": null,
+          "eligible_frame_mean_log_rms_db": null,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        }
+      }
+    },
+    "oct09": {
+      "words": 1200,
+      "physically_signed": 0,
+      "eligible": 0,
+      "ranges_2s": [],
+      "arms": {
+        "source": {
+          "estoi": 0.21456136578119558,
+          "all_frame_mean_log_rms_db": 15.693566606271057,
+          "eligible_frame_median_log_rms_db": null,
+          "eligible_frame_mean_log_rms_db": null,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        },
+        "matched": {
+          "estoi": 0.21456136578119558,
+          "all_frame_mean_log_rms_db": 15.693566606271057,
+          "eligible_frame_median_log_rms_db": null,
+          "eligible_frame_mean_log_rms_db": null,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        },
+        "flipped": {
+          "estoi": 0.21456136578119558,
+          "all_frame_mean_log_rms_db": 15.693566606271057,
+          "eligible_frame_median_log_rms_db": null,
+          "eligible_frame_mean_log_rms_db": null,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        },
+        "displaced": {
+          "estoi": 0.21456136578119558,
+          "all_frame_mean_log_rms_db": 15.693566606271057,
+          "eligible_frame_median_log_rms_db": null,
+          "eligible_frame_mean_log_rms_db": null,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        }
+      }
+    },
+    "s05": {
+      "words": 3000,
+      "physically_signed": 1,
+      "eligible": 1,
+      "ranges_2s": [],
+      "arms": {
+        "source": {
+          "estoi": 0.2681050637602562,
+          "all_frame_mean_log_rms_db": 6.9502002493588755,
+          "eligible_frame_median_log_rms_db": 9.566145106241267,
+          "eligible_frame_mean_log_rms_db": 9.566145106241267,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        },
+        "matched": {
+          "estoi": 0.2681050637602562,
+          "all_frame_mean_log_rms_db": 6.950223979562451,
+          "eligible_frame_median_log_rms_db": 9.612534330045913,
+          "eligible_frame_mean_log_rms_db": 9.612534330045913,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 614
+        },
+        "flipped": {
+          "estoi": 0.2681050637602562,
+          "all_frame_mean_log_rms_db": 6.950209235028812,
+          "eligible_frame_median_log_rms_db": 9.594401350051788,
+          "eligible_frame_mean_log_rms_db": 9.594401350051788,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 602
+        },
+        "displaced": {
+          "estoi": 0.2681050637602562,
+          "all_frame_mean_log_rms_db": 6.950223979562451,
+          "eligible_frame_median_log_rms_db": 9.612534330045913,
+          "eligible_frame_mean_log_rms_db": 9.612534330045913,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 614
+        }
+      }
+    },
+    "s10": {
+      "words": 3000,
+      "physically_signed": 2,
+      "eligible": 2,
+      "ranges_2s": [],
+      "arms": {
+        "source": {
+          "estoi": 0.3123713588035895,
+          "all_frame_mean_log_rms_db": 7.18322915271327,
+          "eligible_frame_median_log_rms_db": 11.650659022466481,
+          "eligible_frame_mean_log_rms_db": 11.650659022466481,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        },
+        "matched": {
+          "estoi": 0.31234854160309894,
+          "all_frame_mean_log_rms_db": 7.1831184799176455,
+          "eligible_frame_median_log_rms_db": 11.519350801808223,
+          "eligible_frame_mean_log_rms_db": 11.519350801808223,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 1213
+        },
+        "flipped": {
+          "estoi": 0.3123206733412906,
+          "all_frame_mean_log_rms_db": 7.1829544407978085,
+          "eligible_frame_median_log_rms_db": 11.322568117926306,
+          "eligible_frame_mean_log_rms_db": 11.322568117926306,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 1237
+        },
+        "displaced": {
+          "estoi": 0.31234854160309894,
+          "all_frame_mean_log_rms_db": 7.1831184799176455,
+          "eligible_frame_median_log_rms_db": 11.519350801808223,
+          "eligible_frame_mean_log_rms_db": 11.519350801808223,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 1213
+        }
+      }
+    },
+    "s15": {
+      "words": 3000,
+      "physically_signed": 14,
+      "eligible": 14,
+      "ranges_2s": [
+        {
+          "start_word": 200,
+          "words": 100,
+          "eligible": 4,
+          "estoi": {
+            "source": 0.18496401815532965,
+            "matched": 0.18584037810695264,
+            "flipped": 0.1863163323087669,
+            "displaced": 0.1841019597599458
+          }
+        }
+      ],
+      "arms": {
+        "source": {
+          "estoi": 0.33417871023640217,
+          "all_frame_mean_log_rms_db": 7.673369552325997,
+          "eligible_frame_median_log_rms_db": 13.036212457040449,
+          "eligible_frame_mean_log_rms_db": 11.969580530115193,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        },
+        "matched": {
+          "estoi": 0.33414664821071527,
+          "all_frame_mean_log_rms_db": 7.672400690125311,
+          "eligible_frame_median_log_rms_db": 13.016043298990404,
+          "eligible_frame_mean_log_rms_db": 11.81761669420777,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 8477
+        },
+        "flipped": {
+          "estoi": 0.33408365253871797,
+          "all_frame_mean_log_rms_db": 7.672266552737972,
+          "eligible_frame_median_log_rms_db": 12.97127078932576,
+          "eligible_frame_mean_log_rms_db": 11.796613945075705,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 8645
+        },
+        "displaced": {
+          "estoi": 0.3341187495659759,
+          "all_frame_mean_log_rms_db": 7.672125365614891,
+          "eligible_frame_median_log_rms_db": 12.8350867121772,
+          "eligible_frame_mean_log_rms_db": 11.783397429803513,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 8566
+        }
+      },
+      "eligible_block_mean_estoi_gain": {
+        "source": 0.0008763599516229958,
+        "flipped": -0.0004759542018142604,
+        "displaced": 0.0017384183470068315
+      }
+    },
+    "s20": {
+      "words": 3000,
+      "physically_signed": 3,
+      "eligible": 3,
+      "ranges_2s": [],
+      "arms": {
+        "source": {
+          "estoi": 0.35807856234803304,
+          "all_frame_mean_log_rms_db": 7.479983069040366,
+          "eligible_frame_median_log_rms_db": 9.51017023398556,
+          "eligible_frame_mean_log_rms_db": 10.394980442850613,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        },
+        "matched": {
+          "estoi": 0.35807113383432787,
+          "all_frame_mean_log_rms_db": 7.479768025959834,
+          "eligible_frame_median_log_rms_db": 9.493572078277758,
+          "eligible_frame_mean_log_rms_db": 10.259937143010601,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 1825
+        },
+        "flipped": {
+          "estoi": 0.3580856924173209,
+          "all_frame_mean_log_rms_db": 7.47981635041858,
+          "eligible_frame_median_log_rms_db": 9.624598312549065,
+          "eligible_frame_mean_log_rms_db": 10.306815847073013,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 1850
+        },
+        "displaced": {
+          "estoi": 0.35807113383432787,
+          "all_frame_mean_log_rms_db": 7.479768025959834,
+          "eligible_frame_median_log_rms_db": 9.493572078277758,
+          "eligible_frame_mean_log_rms_db": 10.259937143010601,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 1825
+        }
+      }
+    },
+    "s25": {
+      "words": 3000,
+      "physically_signed": 0,
+      "eligible": 0,
+      "ranges_2s": [],
+      "arms": {
+        "source": {
+          "estoi": 0.3111911793552493,
+          "all_frame_mean_log_rms_db": 7.382564148774352,
+          "eligible_frame_median_log_rms_db": null,
+          "eligible_frame_mean_log_rms_db": null,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        },
+        "matched": {
+          "estoi": 0.3111911793552493,
+          "all_frame_mean_log_rms_db": 7.382564148774352,
+          "eligible_frame_median_log_rms_db": null,
+          "eligible_frame_mean_log_rms_db": null,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        },
+        "flipped": {
+          "estoi": 0.3111911793552493,
+          "all_frame_mean_log_rms_db": 7.382564148774352,
+          "eligible_frame_median_log_rms_db": null,
+          "eligible_frame_mean_log_rms_db": null,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        },
+        "displaced": {
+          "estoi": 0.3111911793552493,
+          "all_frame_mean_log_rms_db": 7.382564148774352,
+          "eligible_frame_median_log_rms_db": null,
+          "eligible_frame_mean_log_rms_db": null,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        }
+      }
+    },
+    "s30": {
+      "words": 3000,
+      "physically_signed": 7,
+      "eligible": 7,
+      "ranges_2s": [],
+      "arms": {
+        "source": {
+          "estoi": 0.32235932240834064,
+          "all_frame_mean_log_rms_db": 8.317312017834205,
+          "eligible_frame_median_log_rms_db": 8.90446193289872,
+          "eligible_frame_mean_log_rms_db": 7.951226261715099,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        },
+        "matched": {
+          "estoi": 0.32232295414739,
+          "all_frame_mean_log_rms_db": 8.317144627417562,
+          "eligible_frame_median_log_rms_db": 8.457565731609924,
+          "eligible_frame_mean_log_rms_db": 7.9236064065855425,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 3635
+        },
+        "flipped": {
+          "estoi": 0.3222991881565325,
+          "all_frame_mean_log_rms_db": 8.316850579885422,
+          "eligible_frame_median_log_rms_db": 8.457565731609924,
+          "eligible_frame_mean_log_rms_db": 7.828716575635498,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 3634
+        },
+        "displaced": {
+          "estoi": 0.3223232211531858,
+          "all_frame_mean_log_rms_db": 8.316929906144964,
+          "eligible_frame_median_log_rms_db": 8.457565731609924,
+          "eligible_frame_mean_log_rms_db": 7.831252145478785,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 3527
+        }
+      }
+    },
+    "s35": {
+      "words": 3000,
+      "physically_signed": 0,
+      "eligible": 0,
+      "ranges_2s": [],
+      "arms": {
+        "source": {
+          "estoi": 0.29812423734412397,
+          "all_frame_mean_log_rms_db": 8.829154388496367,
+          "eligible_frame_median_log_rms_db": null,
+          "eligible_frame_mean_log_rms_db": null,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        },
+        "matched": {
+          "estoi": 0.29812423734412397,
+          "all_frame_mean_log_rms_db": 8.829154388496367,
+          "eligible_frame_median_log_rms_db": null,
+          "eligible_frame_mean_log_rms_db": null,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        },
+        "flipped": {
+          "estoi": 0.29812423734412397,
+          "all_frame_mean_log_rms_db": 8.829154388496367,
+          "eligible_frame_median_log_rms_db": null,
+          "eligible_frame_mean_log_rms_db": null,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        },
+        "displaced": {
+          "estoi": 0.29812423734412397,
+          "all_frame_mean_log_rms_db": 8.829154388496367,
+          "eligible_frame_median_log_rms_db": null,
+          "eligible_frame_mean_log_rms_db": null,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        }
+      }
+    },
+    "s40": {
+      "words": 3000,
+      "physically_signed": 1,
+      "eligible": 1,
+      "ranges_2s": [],
+      "arms": {
+        "source": {
+          "estoi": 0.35116691980388254,
+          "all_frame_mean_log_rms_db": 7.120709697373234,
+          "eligible_frame_median_log_rms_db": 4.125340269777661,
+          "eligible_frame_mean_log_rms_db": 4.125340269777661,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        },
+        "matched": {
+          "estoi": 0.35116691980388254,
+          "all_frame_mean_log_rms_db": 7.120752262557734,
+          "eligible_frame_median_log_rms_db": 4.24571366355847,
+          "eligible_frame_mean_log_rms_db": 4.24571366355847,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 557
+        },
+        "flipped": {
+          "estoi": 0.35116691980388254,
+          "all_frame_mean_log_rms_db": 7.120839296089975,
+          "eligible_frame_median_log_rms_db": 4.480071462210456,
+          "eligible_frame_mean_log_rms_db": 4.480071462210456,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 573
+        },
+        "displaced": {
+          "estoi": 0.35116691980388254,
+          "all_frame_mean_log_rms_db": 7.120752262557734,
+          "eligible_frame_median_log_rms_db": 4.24571366355847,
+          "eligible_frame_mean_log_rms_db": 4.24571366355847,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 557
+        }
+      }
+    },
+    "snow": {
+      "words": 4800,
+      "physically_signed": 29,
+      "eligible": 29,
+      "ranges_2s": [
+        {
+          "start_word": 1600,
+          "words": 100,
+          "eligible": 7,
+          "estoi": {
+            "source": 0.04897452045232905,
+            "matched": 0.0491143560866838,
+            "flipped": 0.04796509317558274,
+            "displaced": 0.04895319174886371
+          }
+        },
+        {
+          "start_word": 2300,
+          "words": 100,
+          "eligible": 4,
+          "estoi": {
+            "source": 0.007091182558087121,
+            "matched": 0.006637378639821572,
+            "flipped": 0.0060363912499308125,
+            "displaced": 0.006763075268050432
+          }
+        },
+        {
+          "start_word": 3800,
+          "words": 100,
+          "eligible": 4,
+          "estoi": {
+            "source": 0.10661869145915133,
+            "matched": 0.1069445868503247,
+            "flipped": 0.10632440161926267,
+            "displaced": 0.10679089144570843
+          }
+        }
+      ],
+      "arms": {
+        "source": {
+          "estoi": 0.10685969032234374,
+          "all_frame_mean_log_rms_db": 16.423837636260348,
+          "eligible_frame_median_log_rms_db": 16.362962224657036,
+          "eligible_frame_mean_log_rms_db": 17.597705408446345,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        },
+        "matched": {
+          "estoi": 0.10677121507646428,
+          "all_frame_mean_log_rms_db": 16.420807416602116,
+          "eligible_frame_median_log_rms_db": 16.095736792130474,
+          "eligible_frame_mean_log_rms_db": 17.234965489591048,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 17798
+        },
+        "flipped": {
+          "estoi": 0.10672387956373716,
+          "all_frame_mean_log_rms_db": 16.420025315163365,
+          "eligible_frame_median_log_rms_db": 15.807225228233849,
+          "eligible_frame_mean_log_rms_db": 17.135503434418126,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 17999
+        },
+        "displaced": {
+          "estoi": 0.10679615779063006,
+          "all_frame_mean_log_rms_db": 16.420766046447316,
+          "eligible_frame_median_log_rms_db": 16.10878505450091,
+          "eligible_frame_mean_log_rms_db": 17.228380606309592,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 17420
+        }
+      },
+      "eligible_block_mean_estoi_gain": {
+        "source": 3.975702420853933e-06,
+        "flipped": 0.0007901451773512797,
+        "displaced": 6.305437140249864e-05
+      }
+    },
+    "un-floor": {
+      "words": 4800,
+      "physically_signed": 10,
+      "eligible": 10,
+      "ranges_2s": [
+        {
+          "start_word": 400,
+          "words": 100,
+          "eligible": 3,
+          "estoi": {
+            "source": 0.24060265040027545,
+            "matched": 0.2421501174447671,
+            "flipped": 0.2422998401523341,
+            "displaced": 0.24198651948893263
+          }
+        }
+      ],
+      "arms": {
+        "source": {
+          "estoi": 0.26392542866609076,
+          "all_frame_mean_log_rms_db": 8.67448911890641,
+          "eligible_frame_median_log_rms_db": 10.047119224124286,
+          "eligible_frame_mean_log_rms_db": 9.726665533837465,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        },
+        "matched": {
+          "estoi": 0.2639590212852096,
+          "all_frame_mean_log_rms_db": 8.674313041158403,
+          "eligible_frame_median_log_rms_db": 10.022956988815523,
+          "eligible_frame_mean_log_rms_db": 9.66476479847681,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 6081
+        },
+        "flipped": {
+          "estoi": 0.26396703637212476,
+          "all_frame_mean_log_rms_db": 8.674522541852017,
+          "eligible_frame_median_log_rms_db": 10.22294491456833,
+          "eligible_frame_mean_log_rms_db": 9.757473333125604,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 6109
+        },
+        "displaced": {
+          "estoi": 0.26395433193774914,
+          "all_frame_mean_log_rms_db": 8.674439320308723,
+          "eligible_frame_median_log_rms_db": 10.08732415645747,
+          "eligible_frame_mean_log_rms_db": 9.705263873364663,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 5984
+        }
+      },
+      "eligible_block_mean_estoi_gain": {
+        "source": 0.0015474670444916572,
+        "flipped": -0.00014972270756699602,
+        "displaced": 0.00016359795583448244
+      }
+    },
+    "weather": {
+      "words": 4800,
+      "physically_signed": 0,
+      "eligible": 0,
+      "ranges_2s": [],
+      "arms": {
+        "source": {
+          "estoi": 0.3497471079728051,
+          "all_frame_mean_log_rms_db": 10.18516890483592,
+          "eligible_frame_median_log_rms_db": null,
+          "eligible_frame_mean_log_rms_db": null,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        },
+        "matched": {
+          "estoi": 0.3497471079728051,
+          "all_frame_mean_log_rms_db": 10.18516890483592,
+          "eligible_frame_median_log_rms_db": null,
+          "eligible_frame_mean_log_rms_db": null,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        },
+        "flipped": {
+          "estoi": 0.3497471079728051,
+          "all_frame_mean_log_rms_db": 10.18516890483592,
+          "eligible_frame_median_log_rms_db": null,
+          "eligible_frame_mean_log_rms_db": null,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        },
+        "displaced": {
+          "estoi": 0.3497471079728051,
+          "all_frame_mean_log_rms_db": 10.18516890483592,
+          "eligible_frame_median_log_rms_db": null,
+          "eligible_frame_mean_log_rms_db": null,
+          "signed_wav_rail_count": 0,
+          "clipped": 0,
+          "changed_samples": 0
+        }
+      }
+    }
+  },
+  "summary": {
+    "at_least_10": [
+      "address",
+      "s15",
+      "snow",
+      "un-floor"
+    ],
+    "win_envelope": [
+      "un-floor"
+    ],
+    "positive_whole_among_envelope_wins": [
+      "un-floor"
+    ],
+    "eligible_block_sources": [
+      "address",
+      "s15",
+      "snow",
+      "un-floor"
+    ],
+    "eligible_2s_blocks": 15,
+    "differences": {
+      "source": {
+        "median_source_block_mean": 0.0004401678270219249,
+        "within_source_block_95": [
+          0.00031021794211543927,
+          0.0007775731675697604
+        ]
+      },
+      "flipped": {
+        "median_source_block_mean": 0.00015064717607009655,
+        "within_source_block_95": [
+          -0.0001587569566030066,
+          0.00034071148522938765
+        ]
+      },
+      "displaced": {
+        "median_source_block_mean": 0.00022675344683085785,
+        "within_source_block_95": [
+          6.551600261033221e-05,
+          0.0005880872905353974
+        ]
+      }
+    },
+    "gates": {
+      "two_sufficient_sources": true,
+      "two_envelope_wins": false,
+      "positive_whole_on_two_envelope_wins": false,
+      "eligible_estoi_median_ge_point010": false,
+      "no_added_clipping": true
+    },
+    "passes": false
+  }
+}

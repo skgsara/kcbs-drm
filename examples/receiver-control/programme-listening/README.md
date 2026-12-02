@@ -23,6 +23,8 @@ python scripts/listen_kcbs_iq.py \
   work/listen-edogawa --reacquire
 ```
 
+Use `--recover-fades` for the extended pilot-centered reception. It includes reacquisition and only combines packets from additional identified, checked passes. The original 3205 kHz recording yielded 8,368 estimated words and the original 6140 kHz file yielded 9,512. [Pilot-centering measurements](../fade-recovery/README.md)
+
 Choose a new output directory. Stereo IQ WAV and FLAC carry their own sample rates. For headerless signed CS8 or little-endian CF32, set `--sample-rate` in complex pairs per second. Supply the signed `--offset-hz` if the service is away from the recording center. `--dream` selects a finite-input Dream installation. `--diversity` combines reception profiles on the same IQ, and `--reacquire` also tries later starts. Each run invokes the normal receiver once. Music synthesis reads the selected direct projection from that reception and applies the expanded spectral model, repeat-rate model and bass synthesis to each contiguous run. [Raw IQ formats](../cf32-entry/README.md) · [Normal receiver](../../../scripts/receive_drm_iq.py)
 
 ```sh
@@ -57,3 +59,5 @@ python examples/receiver-control/programme-listening/standalone.py \
 ```
 
 A fresh replay with the added harmonic HQ and FD-BWE acoustic fields reproduced both listening WAVs. The manifest history identifies the exact version used for each replay. [Current standalone receipt](../../dec01/direct-acoustics/hq-harmonic-suffix/programme-clean.json) · [Manifest history](../../dec01/direct-acoustics/hq-harmonic-suffix/runtime-manifests.json)
+
+On the November 19 duet the same receiver consumed all 62,746,880 complex pairs. Across four consecutive ten-second intervals, the signed listening track tracked the public performance's repeat frequency within one semitone on 630 of 1,491 measurable words. Moving the reference ahead by two seconds gave 136 of 1,485. The excerpt preserves the 2.02 seconds lost to reception gaps. [Listen to the 40-second IQ estimate](../../dec01/direct-acoustics/music-pitch/period-trajectory/artist-diversity/broadcast-transfer/duet-native-20-60s.flac) · [Clock and waveform checks](../../dec01/direct-acoustics/music-pitch/period-trajectory/artist-diversity/broadcast-transfer/README.md)

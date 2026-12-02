@@ -1,0 +1,34 @@
+{
+  "receiver_files": 67,
+  "dream_sha256": "3f24768b2a3075ad8cd4be6ada18dadaf695f69ffbb90b6fd38a175459471a82",
+  "staged_dream_libraries_sha256": {
+    "libspeexdsp.so.1": "1807fc27993c37d92c7e802baf1829f812f80ed4a4ef635411958012cdfffd56",
+    "libfftw3.so.3": "cd2c5964adadc66703a8c88cd308bf4bf75fc674e6490559482fdbfa182dc6cb",
+    "libpcap.so.0.8": "221fe09f13b357ef354caf2209c886f1c1f8161c5b26ff8ab73afa47dd922f28",
+    "libfdk-aac.so.2": "55442f713dddef67ee27c8e3c3f6f76f5e8fd34d6cb4c1c72770a4e41fb32458",
+    "libsndfile.so.1": "643e4862f5847d6e5ecb442222d93735a6d4190283df26d4b63d104141a9a056"
+  },
+  "runtime_manifest_sha256": "280e3c97fbbce2d5ee0dc84a31476217c0c27231de6610fbf6d1ecb8ab621434",
+  "iso_source": "0972ce82793b2559d6c21299f555b4db0776f7b8e349da3e6dabf1426537a7a0",
+  "sole_signals": [
+    "input.cf32"
+  ],
+  "signals_at_runtime": 1,
+  "complex_pairs": 3600000,
+  "archive": "d2cd436dba7c30abfbb395dd27caebebf6a37b37f3ac472d80cca2f1b4300a8e",
+  "projection_sha256": "a137bf937225c6ccb82d09fa8f7afd2426a6f0cb779ac54a14726b861e30e22e",
+  "signed_pulses": 3326,
+  "difference_intervals": 3326,
+  "complete_mixed_core_intervals": 615,
+  "checkout_read_guard": true,
+  "command": [
+    "scripts/receive_drm_iq.py",
+    "input.cf32",
+    "rx",
+    "--sample-rate",
+    "12000",
+    "--dream",
+    "build/dream-src/dream"
+  ],
+  "verifier": "607ba1afc472cbc3fbbac667735bcf5877d9a007eaa3c329a8937c3defd98a24"
+}

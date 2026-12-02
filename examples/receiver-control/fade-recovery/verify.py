@@ -23,15 +23,18 @@ def check_playback(out,x,direct):
             if sha(pcm)!=row["sha256"]:
                 raise ValueError("published PCM bytes differ")
             start=row["first_native_tick"]*20+row["first_slot"]
-            n=row["timeline_slots"]
+            wave,rate=sf.read(pcm,dtype="int16")
+            hop=rate//50
+            if rate%50 or wave.ndim!=1 or len(wave)%hop:
+                raise ValueError("unexpected WAV grid")
+            n=len(wave)//hop
+            if n!=row.get("timeline_slots",n) or len(wave)!=row.get("samples",len(wave)):
+                raise ValueError("declared receiver WAV length differs")
             m=np.zeros(n,bool)
             for k,count in row["received_ranges"]:
                 if k<0 or count<=0 or k+count>n or m[k:k+count].any():
                     raise ValueError("overlapping or invalid received WAV ranges")
                 m[k:k+count]=True
-            wave,rate=sf.read(pcm,dtype="int16")
-            if rate%50 or wave.ndim!=1 or len(wave)!=n*(rate//50):
-                raise ValueError("unexpected WAV grid")
             if np.any(wave.reshape(n,-1)[~m]):
                 raise ValueError("unreceived audio must be silent")
             coordinates.extend((start+np.flatnonzero(m)).tolist())
@@ -44,12 +47,12 @@ def check_playback(out,x,direct):
     return result
 
 
-def checks(name):
+def checks(name, delivery=None):
     pin,old=PINS[name]
     saved=original_labels(name)
     old_out=read(saved/"report.json")
     nominal=WORK/"nominal"/name
-    final=WORK/"delivered"/name
+    final=delivery or WORK/"delivered"/name
     x=read(final/"report.json")
     nominal_report=read(nominal/"report.json")
     native=read(final/x["receiver_report"])

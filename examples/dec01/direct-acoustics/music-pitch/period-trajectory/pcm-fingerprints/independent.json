@@ -1,0 +1,109 @@
+{
+  "original_result_sha256": "9a5901f82d43e850277f5618faebe630f71f2cfd2132e9d938712747584dbe78",
+  "original_queries_sha256": "31e50aa53862d5989c6d065b78bb1c5ab0bd946c1c25cc7f8e8b080a9bd3bc10",
+  "verifier_sha256": "74d54c9fe31fc6cc843147c7118ed18de24eefdd47801f2436a4a4b980273df9",
+  "reference_count": 20,
+  "inputs": {
+    "3205": {
+      "iq_sha256": "c3a47ab1cbe110e3cb428660273dc3204acad4dd489a1a2d0509b5c49fa7190c",
+      "wav_sha256": "3f749fa5ba862a87879a0afc99fd140ebd2f7c24cf263d438700e4d35b81c7f9",
+      "consumed_pairs": 360000
+    },
+    "duet": {
+      "iq_sha256": "ebfab80f511044e48966836b70516505c8ecccfce31c49277c9eae92908b3042",
+      "wav_sha256": "ac5adab7820945328e30134ef62c22918f3bf539f7a2b8104084d780869cb815",
+      "consumed_pairs": 62746880
+    }
+  },
+  "native_queries": {
+    "nov27-whole": {
+      "first_native_word": 2631293280,
+      "exclusive_last_native_word": 2631294600,
+      "received_words": 1320,
+      "gap_words": 0,
+      "signed_samples": 844800,
+      "sha256_s16le": "18abcd65efb9fd4e38a1407e5a1d65b10b8c06763bf120a7df205d4f92626d7c",
+      "subfingerprints": 192,
+      "sha256_codes": "d2ddc389e4428954276c284112141557b4f4c2caac68a7e700b8866b942f0be4"
+    },
+    "nov19-duet": {
+      "first_native_word": 2597251360,
+      "exclusive_last_native_word": 2597253360,
+      "received_words": 1899,
+      "gap_words": 101,
+      "signed_samples": 1280000,
+      "sha256_s16le": "f4f53d39fa3bde281bd519c607a6c663f1acd9149c7000a306073e6ef70666fd",
+      "subfingerprints": 302,
+      "sha256_codes": "c344e5b4b78d23666125d65ac74cfaec77a1de68a4921c1afdb8eee80c5087d0"
+    },
+    "nov27-first": {
+      "first_native_word": 2631293400,
+      "exclusive_last_native_word": 2631294000,
+      "received_words": 600,
+      "gap_words": 0,
+      "signed_samples": 384000,
+      "sha256_s16le": "e45e01a13f730df508f837793d040d0dd40e9a1357e8ec9e134b8a6b1956011a",
+      "subfingerprints": 75,
+      "sha256_codes": "00105113e280385ae111181e7fe4cff0b653d438c9d6cbcdb952255b46c9b52e"
+    },
+    "nov27-second": {
+      "first_native_word": 2631294000,
+      "exclusive_last_native_word": 2631294600,
+      "received_words": 600,
+      "gap_words": 0,
+      "signed_samples": 384000,
+      "sha256_s16le": "e7fc721e4ae4e8b2772ca07effb44950b93827062abddbe4c3464d458f6dc87c",
+      "subfingerprints": 75,
+      "sha256_codes": "46f214a30675656f9fa015ce49fb71f9016d9a9ead7d3810946333978b7e3490"
+    }
+  },
+  "method": "all placements counted by direct XOR and popcount",
+  "checks": {
+    "nov27-whole": {
+      "placements": 28799,
+      "identical_best_placements": 1,
+      "best_track": "track-17",
+      "best_index": 1751,
+      "best_bit_errors": 2576,
+      "exact_expected_index": 1008,
+      "expected_bit_errors": 2730,
+      "rank_at_expected_clock": 40,
+      "margin_to_wrong_track": -154
+    },
+    "nov19-duet": {
+      "placements": 26599,
+      "identical_best_placements": 1,
+      "best_track": "170940",
+      "best_index": 32,
+      "best_bit_errors": 3904,
+      "exact_expected_index": 32,
+      "expected_bit_errors": 3904,
+      "rank_at_expected_clock": 1,
+      "margin_to_wrong_track": 372,
+      "identical_shuffled_minima": 99,
+      "best_shuffled_bit_errors": 4182
+    },
+    "nov27-first": {
+      "placements": 31139,
+      "identical_best_placements": 1,
+      "best_track": "170940",
+      "best_index": 1916,
+      "best_bit_errors": 888,
+      "exact_expected_index": 1028,
+      "expected_bit_errors": 1045,
+      "rank_at_expected_clock": 497,
+      "margin_to_wrong_track": -157
+    },
+    "nov27-second": {
+      "placements": 31139,
+      "identical_best_placements": 1,
+      "best_track": "track-12",
+      "best_index": 291,
+      "best_bit_errors": 948,
+      "exact_expected_index": 1125,
+      "expected_bit_errors": 1082,
+      "rank_at_expected_clock": 742,
+      "margin_to_wrong_track": -134
+    }
+  }
+}

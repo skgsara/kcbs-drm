@@ -1,0 +1,19 @@
+# Adding a received 2.8–3.6 kHz excitation pulse to speech playback
+
+The experimental receiver reproduced **296.8 seconds** from the November 28 6140 kHz IQ alone. It found a usable signed pulse in 3,326 of 14,840 received 20 ms words. The overlay improved agreement with stock EVS in 12 of 13 qualifying authored sources. On two passages with independent AM audio it yielded **0.270317 and 0.214625 eSTOI**, well below the roadmap target of 0.60. The fixed-time signed waveform test also failed. [Single-IQ replay](verification.json) · [All measurements](results.json) · [Registration](protocol.md)
+
+| Native seconds | Words with signed pulses | Signed cosine, original / overlay | Overlay cosine with AM 5 s late | eSTOI, original / overlay | eSTOI, flipped / displaced |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 57–76 | 130 | −0.0215 / −0.0119 | +0.0143 | 0.270317 / 0.270317 | 0.270329 / 0.270320 |
+| 95–114 | 109 | −0.0125 / −0.0436 | −0.0147 | 0.214590 / 0.214625 | 0.214650 / 0.214587 |
+| 6–12, secondary | 31 | −0.0005 / +0.0081 | −0.0609 | 0.234681 / 0.234686 | 0.234685 / 0.234689 |
+
+Signed cosine compares all 16 coefficients in each eligible word’s measured 400 Hz band. The 95% intervals for the overlay’s cosine change from the original were −0.0019 to +0.0216 and −0.0443 to −0.0188 in the primary passages. The bootstrap resampled one-second blocks within each passage. The sign-flipped overlay gave a higher eSTOI on both primary passages. Their mean eSTOI gain over the original was 0.000018 against the 0.005 word-test threshold. The preregistered criteria therefore yielded no word-recognition run for this overlay. [Independent AM score checks](am-audit.json) · [Independent authored error and interval checks](effect-audit.json)
+
+## Listening on the original receiver clock
+
+The single-command research replay consumed all 3,600,000 complex samples. The 32 kHz signed waveform matched all 9,497,600 previously sealed samples. Of these, 1,124,856 changed relative to the contextual speech estimate. All samples outside eligible words retained their original values. The overlay produced zero clipped samples. Its maximum change in the primary intervals was 18 and 9 signed PCM counts respectively. [57–76 s original](../../contextual-speech/waveform-objective/headroom/nov28-57-76.wav) · [57–76 s overlay](nov28-57-76-overlay.wav) · [95–114 s original](../../contextual-speech/waveform-objective/headroom/nov28-95-114.wav) · [95–114 s overlay](nov28-95-114-overlay.wav)
+
+The transmitted sign describes a coefficient of the EVS core excitation. The speech waveform also depends on subsequent synthesis and receiver processing. Eight Seoul speakers trained the amplitude estimate and a separate eight selected delays of one and eight samples at 12.8 kHz for the two bands. The delays, gains and signs were fixed before scoring. The receiver changed half the difference between its predicted signed coefficient and the original waveform's projection in the same direction. The displaced control rotated bins and signs within the same group while preserving eligible times. [Field derivation](../README.md) · [Fixed models](fit.json) · [Forecasts](sealed.json) · [Reproduction](reproduce.md)
+
+Across 16 held-out authored transmissions, 13 supplied at least 25 eligible words. The October 9 broadcast had zero, October 8 had 12 and Seoul speaker s35 had three. On 12 of the 13 qualifying sources the overlay lowered normalized band squared error compared with the original, the flipped sign and the displaced pulses. The 2022 hourly aircheck was the one exception. Median error fell by 0.1831 against the original. Median signed cosine increased by 0.0484. Median whole-source eSTOI increased by 0.00000033. These observations support the high-band component on the authored stock decoder. The live-broadcast comparison supplies no verified words. [Per-source and per-band results](results.json)
