@@ -36,3 +36,20 @@ cmp work/nov19-cs8.json examples/receiver-control/cs8-entry/nov19.json
 ```
 
 The primary receiver emitted 53 native rows. Its transport assembler assigned 52 CRC-valid units to a counter and phase, covering 1,040 slots and 183,040 directly carried bits. Combining the three estimators produced the same counts. The odd-sample archive entered only the final byte comparison after reception. Both sample views originate at the same antenna. [Published window and even-pair hashes](../sign-iq/field/even-samples.json) · [Odd-view MSC](../sign-iq/field/odd-msc.bin)
+
+### Complete November 19 recording
+
+The same command also consumed all 298,538,240 complex sample pairs of the original 17:31:39 capture, or 327.345 seconds. Its SHA-256 is `0764eb4f22d318efdda8572efe78269796f6ae8bd6257b63738537c95617486f`. The one-pass receiver and the primary pass of the diversity receiver produced identical MSC, signalling, direct-field and estimated-level files. [Original recording](https://github.com/skgsara/kcbs-drm/releases/download/samples-2026-11-28/onair_drm_6.140MHz_0.912Msps_20261119-173139.cs8) · [Receiver receipts](whole-nov19.json)
+
+| Reception | CRC-valid assigned units | Complete groups | Slots in accepted units | Directly carried bits including partial units | TCX level estimates | Verified audio words |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Primary | 732 | 235 | 14,640 | 2,587,488 | 5,838 | 0 |
+| Three estimators on the same recording | 735 | 236 | 14,700 | 2,598,048 | 5,898 | 0 |
+
+```sh
+python scripts/receive_drm_iq.py original.cs8 work/nov19-default --sample-rate 912000
+python scripts/receive_drm_iq.py original.cs8 work/nov19-diversity --sample-rate 912000 --diversity
+python examples/dec01/direct-acoustics/check_reception.py work/nov19-diversity --default-runs work/nov19-default
+```
+
+The checker independently reads both reports and the underlying exports. Report and packet-provenance hashes include local paths. The original IQ, primary MSC and direct acoustic exports have content hashes that can be compared across work directories.
