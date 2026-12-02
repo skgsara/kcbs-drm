@@ -1,0 +1,90 @@
+{
+  "protocol": "17dd901907bdc32f066bd9ca43546b9f27c6bd3997312f794504a6301e1482dd",
+  "script": "826e41a448820f4b3e8fece7e5c836a1898566d84090c437771306ad31e96407",
+  "cases": {
+    "matched-earlier": {
+      "source": "e04f6ff1cd41eb3cfe84046f04de425ee129268494667ce4e76246365445f9df",
+      "peer": "bda3f500aaab2032de0e93c493e87650767be1504b29085679cf7082e4b5b952",
+      "seal": "fe82b1423130bb180255c1232b9520981ffb297257720c18d914f2d284bfa375",
+      "common_full_words": 5021,
+      "nonzero_full_words": 5021,
+      "gain": 1.0013925247515445,
+      "all_scaled": {
+        "words": 49,
+        "squared_error_over_silence": 0.9723075608747199,
+        "signed_cosine": 0.17138259519851132,
+        "signed_pearson": 0.1715020675591256,
+        "mean_band_level_error_db": 24.727759323817885,
+        "silence_band_level_error_db": 27.428445626636922,
+        "estimated_rms_counts": 261.7973139186348,
+        "peer_rms_counts": 2007.644675925102
+      },
+      "active_scaled": {
+        "words": 8,
+        "squared_error_over_silence": 0.7448627171422839,
+        "signed_cosine": 0.5202032643674166,
+        "signed_pearson": 0.5198077891951922,
+        "mean_band_level_error_db": 10.720294912475019,
+        "silence_band_level_error_db": 27.261998517241622,
+        "estimated_rms_counts": 647.9152958890149,
+        "peer_rms_counts": 1636.942934586832
+      }
+    },
+    "earlier-vs-current": {
+      "source": "e04f6ff1cd41eb3cfe84046f04de425ee129268494667ce4e76246365445f9df",
+      "peer": "bda3f500aaab2032de0e93c493e87650767be1504b29085679cf7082e4b5b952",
+      "seal": "fe82b1423130bb180255c1232b9520981ffb297257720c18d914f2d284bfa375",
+      "common_full_words": 5021,
+      "nonzero_full_words": 5021,
+      "gain": 0.5802562132846492,
+      "all_scaled": {
+        "words": 49,
+        "squared_error_over_silence": 0.9933136199729559,
+        "signed_cosine": 0.09214584246137959,
+        "signed_pearson": 0.09225033257190034,
+        "mean_band_level_error_db": 20.404524834371536,
+        "silence_band_level_error_db": 22.590658454595076,
+        "estimated_rms_counts": 151.69827442062228,
+        "peer_rms_counts": 1126.82123304048
+      },
+      "active_scaled": {
+        "words": 8,
+        "squared_error_over_silence": 0.9415593377893353,
+        "signed_cosine": 0.2724192424935774,
+        "signed_pearson": 0.27217968824413313,
+        "mean_band_level_error_db": 8.604232413972822,
+        "silence_band_level_error_db": 21.99430083784202,
+        "estimated_rms_counts": 375.4340748799193,
+        "peer_rms_counts": 943.2917421149131
+      }
+    },
+    "matched-current": {
+      "source": "e04f6ff1cd41eb3cfe84046f04de425ee129268494667ce4e76246365445f9df",
+      "peer": "bda3f500aaab2032de0e93c493e87650767be1504b29085679cf7082e4b5b952",
+      "seal": "2ac754aa106cf580b0b95c709bb70a901850a548b3c86793187c2a9df69119c4",
+      "common_full_words": 4941,
+      "nonzero_full_words": 4941,
+      "gain": 0.6065118017606008,
+      "all_scaled": {
+        "words": 47,
+        "squared_error_over_silence": 0.9920647432412325,
+        "signed_cosine": 0.09052094463061044,
+        "signed_pearson": 0.09052750041615017,
+        "mean_band_level_error_db": 20.315663877828626,
+        "silence_band_level_error_db": 21.756288277012175,
+        "estimated_rms_counts": 106.24146268776663,
+        "peer_rms_counts": 996.564347230796
+      },
+      "active_scaled": {
+        "words": 7,
+        "squared_error_over_silence": 0.8273971237581633,
+        "signed_cosine": 0.4221750852995777,
+        "signed_pearson": 0.42222632402872207,
+        "mean_band_level_error_db": 8.752464447954164,
+        "silence_band_level_error_db": 18.425228271043675,
+        "estimated_rms_counts": 275.29222772477794,
+        "peer_rms_counts": 553.6836924183337
+      }
+    }
+  }
+}
