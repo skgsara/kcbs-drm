@@ -296,8 +296,47 @@ def assemble_fade_union(directory, baseline, additional, recovery):
     return assemble(list(baseline), directory), baseline
 
 
+def assemble_clock_union(directory, stage, receipt, dumps, clock_dumps, clock):
+    """Admit native clock profiles one at a time without losing previous signed evidence."""
+    from drm_sample_clock import transport_retained
+
+    current = stage
+    accepted = 0
+    for arm in clock["arms"]:
+        included = 0
+        for entry in arm["passes"]:
+            wire = directory.parent / entry["directory"] / "rf/msc.bin"
+            if wire not in clock_dumps:
+                entry["transport_status"] = "no_matching_msc"
+                continue
+            attempt = stage / Path(entry["directory"]).name
+            attempt.mkdir()
+            proposed = {**dumps, wire: clock_dumps[wire]}
+            counts = assemble(list(proposed), attempt)
+            new = json.loads((attempt / "transport/report.json").read_bytes())
+            previous = current / "transport"
+            old = json.loads((previous / "report.json").read_bytes()) if previous.is_dir() else {}
+            prior_conflicts = {tuple(v) for v in old.get("conflicting_data_units", [])}
+            conflicts = [v for v in new["conflicting_data_units"] if tuple(v) not in prior_conflicts]
+            if (conflicts or new["reassembly_crc_failures"] > old.get("reassembly_crc_failures", 0)
+                    or (previous.is_dir() and not transport_retained(previous, attempt / "transport"))):
+                entry["transport_status"] = "quarantined"
+                entry["new_conflicting_data_units"] = conflicts
+                continue
+            entry["transport_status"] = "combined"
+            current, receipt, dumps = attempt, counts, proposed
+            included += 1
+        if arm["status"] == "eligible":
+            arm["status"] = "combined" if included else "quarantined"
+        accepted += included
+    clock["status"] = "combined" if accepted else "quarantined"
+    (current / "transport").rename(directory / "transport")
+    (current / "transport.log").rename(directory / "transport.log")
+    return receipt, dumps
+
+
 def combine_profiles(iq, out, dream, primary, initial_stat, additional_profiles=(), reacquire_extent=None,
-                     recover_fades=False, recover_narrow_lines=False):
+                     recover_fades=False, recover_narrow_lines=False, recover_sample_clock=False, clock_survey_input=None):
     result = dict(status="skipped", passes=[])
     if not kcbs_identity(primary["services"]):
         result["reason"] = "primary pass lacks an unambiguous A00002 data service"
@@ -327,6 +366,14 @@ def combine_profiles(iq, out, dream, primary, initial_stat, additional_profiles=
             wire = out / entry["directory"] / "rf/msc.bin"
             if wire in extra:
                 narrow[wire] = extra.pop(wire)
+    clock_dumps = {}
+    if identified and recover_sample_clock:
+        from drm_sample_clock import clock_passes
+        with TemporaryDirectory(dir=out) as scratch:
+            survey_source = iq if clock_survey_input is None else clock_survey_input
+            clock, clock_dumps = clock_passes(iq, survey_source, out, dream, Path(scratch), corrected_passes)
+            clock["survey_input"] = "original_container" if clock_survey_input is not None else "selected_channel"
+            result["sample_clock_recovery"] = clock
     final_stat = iq.stat()
     if any(getattr(initial_stat, key) != getattr(final_stat, key)
            for key in ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns")):
@@ -334,16 +381,20 @@ def combine_profiles(iq, out, dream, primary, initial_stat, additional_profiles=
     if not identified:
         result["reason"] = "at least one pass did not independently identify the A00002 data service"
         return result
-    if narrow:
-        # Establish which ordinary fade evidence is safe before trying the filtered
-        # traces. A contradictory filtered packet cannot discard an accepted fade.
-        with TemporaryDirectory(dir=directory) as scratch:
-            _, dumps = assemble_fade_union(Path(scratch), dumps, extra, result["fade_recovery"])
-        receipt, dumps = assemble_fade_union(directory, dumps, narrow, result["fade_recovery"]["narrow_lines"])
-    elif recover_fades or recover_narrow_lines:
-        receipt, dumps = assemble_fade_union(directory, dumps, extra, result["fade_recovery"])
-    else:
-        receipt = assemble(list(dumps), directory)
+    with TemporaryDirectory(dir=directory) as staging:
+        nominal = Path(staging) if clock_dumps else directory
+        if narrow:
+            # Establish which ordinary fade evidence is safe before trying the filtered
+            # traces. A contradictory filtered packet cannot discard an accepted fade.
+            with TemporaryDirectory(dir=directory) as scratch:
+                _, dumps = assemble_fade_union(Path(scratch), dumps, extra, result["fade_recovery"])
+            receipt, dumps = assemble_fade_union(nominal, dumps, narrow, result["fade_recovery"]["narrow_lines"])
+        elif recover_fades or recover_narrow_lines:
+            receipt, dumps = assemble_fade_union(nominal, dumps, extra, result["fade_recovery"])
+        else:
+            receipt = assemble(list(dumps), nominal)
+        if clock_dumps:
+            receipt, dumps = assemble_clock_union(directory, nominal, receipt, dumps, clock_dumps, clock)
     result.update(status="combined", **receipt)
     add_broadcast_outputs(result, out, directory / "transport", dumps)
     if dumps:
@@ -354,7 +405,8 @@ def combine_profiles(iq, out, dream, primary, initial_stat, additional_profiles=
 def receive(source, out, dream, decoder, *, diversity=False, sample_rate=None, offset_hz=0.0,
             additional_profiles=(), reacquire=False, estimate_speech=False, glottal_onsets=False, waveform_speech=False,
             estimate_music=False, refine_music=False, music_repeat_rate=False, recover_fades=False,
-            recover_narrow_lines=False):
+            recover_narrow_lines=False, recover_sample_clock=False):
+    recover_narrow_lines = recover_narrow_lines or recover_sample_clock
     recover_fades = recover_fades or recover_narrow_lines
     source = source.resolve(strict=True)
     out = out.resolve()
@@ -411,7 +463,9 @@ def receive(source, out, dream, decoder, *, diversity=False, sample_rate=None, o
                 extent = (pairs, rate) if reacquire or recover_fades else None
                 report["diversity"] = combine_profiles(iq, out, dream, counts, initial_stat, additional_profiles,
                                                        extent, recover_fades=recover_fades,
-                                                       recover_narrow_lines=recover_narrow_lines)
+                                                       recover_narrow_lines=recover_narrow_lines,
+                                                       recover_sample_clock=recover_sample_clock,
+                                                       clock_survey_input=source if suffix not in (".cs8", ".cf32") else None)
         final_stat = source.stat()
         if any(getattr(source_stat, key) != getattr(final_stat, key)
                for key in ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns")):
@@ -520,6 +574,8 @@ def main():
                         help="include reacquisition and two additional finite passes when DRM pilots support frequency correction")
     parser.add_argument("--recover-narrow-lines", action="store_true",
                         help="include fade recovery and try subtracting persistent off-grid lines before two extra passes")
+    parser.add_argument("--recover-sample-clock", action="store_true",
+                        help="include narrow-line recovery and try both signs of a measured clock offset for additional checked native packets")
     parser.add_argument("--estimate-speech", action="store_true",
                         help="also render a speech-trained waveform estimate from received KCBS fields")
     parser.add_argument("--glottal-onsets", action="store_true",
@@ -539,7 +595,7 @@ def main():
                          estimate_speech=args.estimate_speech, glottal_onsets=args.glottal_onsets,
                          waveform_speech=args.waveform_speech, estimate_music=args.estimate_music,
                          refine_music=args.refine_music, music_repeat_rate=args.music_repeat_rate, recover_fades=args.recover_fades,
-                         recover_narrow_lines=args.recover_narrow_lines)
+                         recover_narrow_lines=args.recover_narrow_lines, recover_sample_clock=args.recover_sample_clock)
     except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
         parser.exit(1, f"{parser.prog}: {error}\n")
     print(json.dumps(report, ensure_ascii=False, indent=2))

@@ -153,6 +153,15 @@ def describe_temporary_inputs(radio_dir, stage, native, iq):
                            centered_iq_sha256=recovery["centered_iq_sha256"],
                            subtracted_carrier_offset_hz=recovery["subtracted_carrier_offset_hz"],
                            subtracted_line_frequencies_hz=[line["hz"] for line in narrow["lines"]])
+        elif source.name in ("clock-measured.wav", "clock-inverted.wav"):
+            clock = native["diversity"]["sample_clock_recovery"]
+            sign = source.stem.removeprefix("clock-")
+            arm = next(arm for arm in clock["arms"] if arm["sign"] == sign)
+            from drm_sample_clock import source_descriptor
+            details = source_descriptor(clock, arm)
+            if record.get("sample_clock_input") != details:
+                raise ValueError("Clock-corrected input manifest differs from the radio receipt")
+            derived.update(details)
         elif source.name == "channel.wav" and source_channel.is_file():
             derived["transform"] = "centered IQ channel"
         else:
@@ -186,7 +195,7 @@ def listen(args):
             value = getattr(args, name)
             if value is not None:
                 command.extend(["--" + name.replace("_", "-"), str(value)])
-        for flag in ("diversity", "reacquire", "recover_fades", "recover_narrow_lines"):
+        for flag in ("diversity", "reacquire", "recover_fades", "recover_narrow_lines", "recover_sample_clock"):
             if getattr(args, flag, False):
                 command.append("--" + flag.replace("_", "-"))
         with (stage / "reception.log").open("w") as log:
@@ -285,6 +294,8 @@ def main():
                         help="include reacquisition and extra native passes with DRM pilot frequency correction")
     parser.add_argument("--recover-narrow-lines", action="store_true",
                         help="include fade recovery and extra reception from selective narrow-line subtraction")
+    parser.add_argument("--recover-sample-clock", action="store_true",
+                        help="include narrow-line recovery and try both signs of a measured clock offset for additional checked native packets")
     parser.add_argument("--reacquire", action="store_true", help="also try additional acquisition starts on this IQ")
     args = parser.parse_args()
     if args.released_speech and args.station_speech:
