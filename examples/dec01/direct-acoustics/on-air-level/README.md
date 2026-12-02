@@ -17,6 +17,8 @@ The ordinary IQ receiver now exports the underlying relative TCX levels via `est
 
 Improved level tracking slightly increased the spectral error on both recordings. The corresponding calibration gives 3.516 dB at 25% and 10.488 dB at 75% random frame loss. The historical reference uses 150 text-supported and 450 previously inferred broadcast frames in this passage. External comparison recordings contributed to the latter. The comparison establishes recoverable loudness variation against that reference. The music-quality target remains open. [Programme provenance](../../../../docs/november-2026.md)
 
+On the full November 19 *Mother's Voice* recording, the same receiver produced 5,838 TCX level estimates in its primary pass. The published 8.4-second comparison WAV could be placed to the sample within the longer historical MP3. Its position in the original IQ remained uncertain after independent timing controls, leaving the level correlation on that programme unverified. [Second programme and timing controls](nov19/README.md) · [Full default and diversity replays](../../../receiver-control/cs8-entry/README.md#complete-november-19-recording)
+
 From the repository root, prepare the three A1 donors, the two original IQ projections and stock EVS codec as in the adjacent broadcast music experiment. Then run
 
 ```sh
