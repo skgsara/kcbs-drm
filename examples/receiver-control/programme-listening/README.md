@@ -6,7 +6,7 @@ Run one command to produce two time-aligned listening files. Use `speech-001.wav
 
 ## Setup
 
-Use Linux or WSL, install the project requirements and build finite-input Dream. The default speech profile also needs a fixed Korean acoustic graph. The setup command downloads its pinned public parent and verifies both hashes. An existing parent can be supplied with `--source /path/to/model_int8.onnx`. Run these from the repository root. [Dream build instructions](../../../build/README.md) · [Public graph revision and hashes](../../dec01/direct-acoustics/contextual-speech/waveform-objective/headroom/prepare_model.py)
+Use Python 3.11 or later on Linux or WSL, install the project requirements and build finite-input Dream. The verified member and original-IQ replays used Python 3.12. The default speech profile also needs a fixed Korean acoustic graph. The setup command downloads its pinned public parent and verifies both hashes. An existing parent can be supplied with `--source /path/to/model_int8.onnx`. Run these from the repository root. [Dream build instructions](../../../build/README.md) · [Public graph revision and hashes](../../dec01/direct-acoustics/contextual-speech/waveform-objective/headroom/prepare_model.py)
 
 ```sh
 python -m pip install -r requirements.txt

@@ -1,0 +1,581 @@
+{
+  "seal": "15f180f8b590f699f962dbaee5aa7d21a08e1f4e18ab87a548b8970ea5016a28",
+  "results": {
+    "kss": {
+      "iq": "d1b38444030478c3155e09e8a6a3f4855e57fcefb3e533eed5c599c6749fbd32",
+      "stock": "88e3411e999d637b6c50ab47eb5d38b03a22b38a4c11fe7ec4a96751d5deb2ec",
+      "passed": false,
+      "geometry": [
+        {
+          "mode": 80,
+          "geometry": 0,
+          "active_words": 256,
+          "forecast": {
+            "words": 256,
+            "squared_error_over_silence": 1.0041944569036538,
+            "signed_cosine": 0.03400075353191272,
+            "signed_pearson": 0.03399346528095144,
+            "mean_band_level_error_db": 15.370408533836873,
+            "silence_band_level_error_db": 22.865928950894727,
+            "estimated_rms_counts": 163.3030549697438,
+            "peer_rms_counts": 1524.0898103558457
+          }
+        },
+        {
+          "mode": 80,
+          "geometry": 1,
+          "active_words": 256,
+          "forecast": {
+            "words": 256,
+            "squared_error_over_silence": 1.0015645702655345,
+            "signed_cosine": 0.05431673621200362,
+            "signed_pearson": 0.05431654785573264,
+            "mean_band_level_error_db": 14.78321837496739,
+            "silence_band_level_error_db": 21.630302021850948,
+            "estimated_rms_counts": 158.21371301374512,
+            "peer_rms_counts": 1302.067824982905
+          }
+        },
+        {
+          "mode": 88,
+          "geometry": 0,
+          "active_words": 256,
+          "forecast": {
+            "words": 256,
+            "squared_error_over_silence": 1.0010793539038096,
+            "signed_cosine": 0.0010760086808681859,
+            "signed_pearson": 0.0010780588135876619,
+            "mean_band_level_error_db": 25.26516569384897,
+            "silence_band_level_error_db": 40.27591469493138,
+            "estimated_rms_counts": 152.08697372524807,
+            "peer_rms_counts": 4480.110690068234
+          }
+        },
+        {
+          "mode": 88,
+          "geometry": 1,
+          "active_words": 256,
+          "forecast": {
+            "words": 256,
+            "squared_error_over_silence": 0.9995210926942759,
+            "signed_cosine": 0.024612950568238687,
+            "signed_pearson": 0.02461651160215566,
+            "mean_band_level_error_db": 25.086959522545897,
+            "silence_band_level_error_db": 40.16785990656597,
+            "estimated_rms_counts": 166.17335387726385,
+            "peer_rms_counts": 4631.68735036812
+          }
+        },
+        {
+          "mode": 116,
+          "geometry": 0,
+          "active_words": 130,
+          "forecast": {
+            "words": 130,
+            "squared_error_over_silence": 1.0000673475180035,
+            "signed_cosine": -0.001184513947464623,
+            "signed_pearson": -0.0011488923039568368,
+            "mean_band_level_error_db": 0.13679047270575906,
+            "silence_band_level_error_db": 0.13679047270575906,
+            "estimated_rms_counts": 0.03177444546511213,
+            "peer_rms_counts": 4.47081346926072
+          }
+        }
+      ],
+      "scores": {
+        "model": {
+          "0": {
+            "all_words": {
+              "words": 1280,
+              "squared_error_over_silence": 1.0005222852578874,
+              "signed_cosine": 0.018207953176689454,
+              "signed_pearson": 0.01820834174848285,
+              "mean_band_level_error_db": 16.115043207424,
+              "silence_band_level_error_db": 25.001893897232787,
+              "estimated_rms_counts": 143.13874274735323,
+              "peer_rms_counts": 3018.0178940732826
+            },
+            "active": {
+              "words": 1154,
+              "squared_error_over_silence": 1.0005222852580797,
+              "signed_cosine": 0.018207953180043524,
+              "signed_pearson": 0.018208384197176977,
+              "mean_band_level_error_db": 17.87457132192611,
+              "silence_band_level_error_db": 27.731736731766,
+              "estimated_rms_counts": 150.7506796141821,
+              "peer_rms_counts": 3178.51225882668
+            }
+          },
+          "-1": {
+            "all_words": {
+              "words": 1280,
+              "squared_error_over_silence": 1.0014010220788658,
+              "signed_cosine": 0.006729981162985017,
+              "signed_pearson": 0.006729691562430688,
+              "mean_band_level_error_db": 16.637633939033037,
+              "silence_band_level_error_db": 25.586579613899765,
+              "estimated_rms_counts": 143.13874274735323,
+              "peer_rms_counts": 3197.886077611596
+            },
+            "active": {
+              "words": 1154,
+              "squared_error_over_silence": 1.0014010220819696,
+              "signed_cosine": 0.006729981170439182,
+              "signed_pearson": 0.006729660469101039,
+              "mean_band_level_error_db": 18.45422135352018,
+              "silence_band_level_error_db": 28.380261616803896,
+              "estimated_rms_counts": 150.7506796141821,
+              "peer_rms_counts": 3367.9456011823527
+            }
+          },
+          "1": {
+            "all_words": {
+              "words": 1280,
+              "squared_error_over_silence": 1.0020941798049077,
+              "signed_cosine": 0.0036712665269575807,
+              "signed_pearson": 0.0036713752966640945,
+              "mean_band_level_error_db": 15.972215769892795,
+              "silence_band_level_error_db": 24.608813654966706,
+              "estimated_rms_counts": 143.13874274735323,
+              "peer_rms_counts": 2886.9965771728353
+            },
+            "active": {
+              "words": 1154,
+              "squared_error_over_silence": 1.002094179805576,
+              "signed_cosine": 0.0036712665275433964,
+              "signed_pearson": 0.0036713871890831445,
+              "mean_band_level_error_db": 17.716149207506742,
+              "silence_band_level_error_db": 27.2957378495298,
+              "estimated_rms_counts": 150.7506796141821,
+              "peer_rms_counts": 3040.5233945037116
+            }
+          }
+        },
+        "shuffled": {
+          "0": {
+            "all_words": {
+              "words": 1280,
+              "squared_error_over_silence": 1.0000660827752237,
+              "signed_cosine": 0.004512407618779979,
+              "signed_pearson": 0.004517415785582499,
+              "mean_band_level_error_db": 20.32072242145953,
+              "silence_band_level_error_db": 25.001893897232787,
+              "estimated_rms_counts": 41.67872546042956,
+              "peer_rms_counts": 3018.0178940732826
+            },
+            "active": {
+              "words": 1154,
+              "squared_error_over_silence": 1.000066082775248,
+              "signed_cosine": 0.004512407619611206,
+              "signed_pearson": 0.00451796287310828,
+              "mean_band_level_error_db": 22.539449479608486,
+              "silence_band_level_error_db": 27.731736731766,
+              "estimated_rms_counts": 43.89514723978426,
+              "peer_rms_counts": 3178.51225882668
+            }
+          },
+          "-1": {
+            "all_words": {
+              "words": 1280,
+              "squared_error_over_silence": 1.0002495305092935,
+              "signed_cosine": -0.0030562654767984456,
+              "signed_pearson": -0.0030600907921763437,
+              "mean_band_level_error_db": 20.916731258794254,
+              "silence_band_level_error_db": 25.586579613899765,
+              "estimated_rms_counts": 41.67872546042956,
+              "peer_rms_counts": 3197.886077611596
+            },
+            "active": {
+              "words": 1154,
+              "squared_error_over_silence": 1.0002495305098462,
+              "signed_cosine": -0.0030562654801835833,
+              "signed_pearson": -0.003060501958475429,
+              "mean_band_level_error_db": 23.20053380524839,
+              "silence_band_level_error_db": 28.380261616803896,
+              "estimated_rms_counts": 43.89514723978426,
+              "peer_rms_counts": 3367.9456011823527
+            }
+          },
+          "1": {
+            "all_words": {
+              "words": 1280,
+              "squared_error_over_silence": 1.0002038515852427,
+              "signed_cosine": 0.00015817115453162803,
+              "signed_pearson": 0.00015952715657243524,
+              "mean_band_level_error_db": 19.970515235174172,
+              "silence_band_level_error_db": 24.608813654966706,
+              "estimated_rms_counts": 41.67872546042956,
+              "peer_rms_counts": 2886.9965771728353
+            },
+            "active": {
+              "words": 1154,
+              "squared_error_over_silence": 1.0002038515853078,
+              "signed_cosine": 0.000158171154556867,
+              "signed_pearson": 0.00015967541841337173,
+              "mean_band_level_error_db": 22.151004766917627,
+              "silence_band_level_error_db": 27.2957378495298,
+              "estimated_rms_counts": 43.89514723978426,
+              "peer_rms_counts": 3040.5233945037116
+            }
+          }
+        },
+        "inverted": {
+          "0": {
+            "all_words": {
+              "words": 1280,
+              "squared_error_over_silence": 1.0039765570577095,
+              "signed_cosine": -0.018207953176689454,
+              "signed_pearson": -0.01820834174848285,
+              "mean_band_level_error_db": 16.115043207424,
+              "silence_band_level_error_db": 25.001893897232787,
+              "estimated_rms_counts": 143.13874274735323,
+              "peer_rms_counts": 3018.0178940732826
+            },
+            "active": {
+              "words": 1154,
+              "squared_error_over_silence": 1.0039765570591745,
+              "signed_cosine": -0.018207953180043524,
+              "signed_pearson": -0.018208384197176977,
+              "mean_band_level_error_db": 17.87457132192611,
+              "silence_band_level_error_db": 27.731736731766,
+              "estimated_rms_counts": 150.7506796141821,
+              "peer_rms_counts": 3178.51225882668
+            }
+          },
+          "-1": {
+            "all_words": {
+              "words": 1280,
+              "squared_error_over_silence": 1.0026059693709253,
+              "signed_cosine": -0.006729981162985017,
+              "signed_pearson": -0.006729691562430688,
+              "mean_band_level_error_db": 16.637633939033037,
+              "silence_band_level_error_db": 25.586579613899765,
+              "estimated_rms_counts": 143.13874274735323,
+              "peer_rms_counts": 3197.886077611596
+            },
+            "active": {
+              "words": 1154,
+              "squared_error_over_silence": 1.002605969376698,
+              "signed_cosine": -0.006729981170439182,
+              "signed_pearson": -0.006729660469101039,
+              "mean_band_level_error_db": 18.45422135352018,
+              "silence_band_level_error_db": 28.380261616803896,
+              "estimated_rms_counts": 150.7506796141821,
+              "peer_rms_counts": 3367.9456011823527
+            }
+          },
+          "1": {
+            "all_words": {
+              "words": 1280,
+              "squared_error_over_silence": 1.0028222727706066,
+              "signed_cosine": -0.0036712665269575807,
+              "signed_pearson": -0.0036713752966640945,
+              "mean_band_level_error_db": 15.972215769892795,
+              "silence_band_level_error_db": 24.608813654966706,
+              "estimated_rms_counts": 143.13874274735323,
+              "peer_rms_counts": 2886.9965771728353
+            },
+            "active": {
+              "words": 1154,
+              "squared_error_over_silence": 1.0028222727715073,
+              "signed_cosine": -0.0036712665275433964,
+              "signed_pearson": -0.0036713871890831445,
+              "mean_band_level_error_db": 17.716149207506742,
+              "silence_band_level_error_db": 27.2957378495298,
+              "estimated_rms_counts": 150.7506796141821,
+              "peer_rms_counts": 3040.5233945037116
+            }
+          }
+        }
+      }
+    },
+    "fleurs": {
+      "iq": "4dfc6f768882bd59774a0f2c2893ff2e7f4892cea623a33f4270cc17b38a74c7",
+      "stock": "b8b2eb0f972f876286432b673a5f215403b41ed33912d225671f0b155e732a19",
+      "passed": false,
+      "geometry": [
+        {
+          "mode": 80,
+          "geometry": 0,
+          "active_words": 256,
+          "forecast": {
+            "words": 256,
+            "squared_error_over_silence": 0.9967550612733564,
+            "signed_cosine": 0.06009673741329701,
+            "signed_pearson": 0.06009132782970107,
+            "mean_band_level_error_db": 17.01391216552726,
+            "silence_band_level_error_db": 28.501954939231787,
+            "estimated_rms_counts": 160.53526047176155,
+            "peer_rms_counts": 2025.793871292453
+          }
+        },
+        {
+          "mode": 80,
+          "geometry": 1,
+          "active_words": 256,
+          "forecast": {
+            "words": 256,
+            "squared_error_over_silence": 0.9921738594668897,
+            "signed_cosine": 0.08920006059916383,
+            "signed_pearson": 0.08920000117609657,
+            "mean_band_level_error_db": 16.997976838935397,
+            "silence_band_level_error_db": 28.795671609078436,
+            "estimated_rms_counts": 157.16285283358474,
+            "peer_rms_counts": 2020.7127088140214
+          }
+        },
+        {
+          "mode": 88,
+          "geometry": 0,
+          "active_words": 256,
+          "forecast": {
+            "words": 256,
+            "squared_error_over_silence": 0.9977127549931086,
+            "signed_cosine": 0.051951873082942586,
+            "signed_pearson": 0.051946802616209986,
+            "mean_band_level_error_db": 26.009508512887013,
+            "silence_band_level_error_db": 41.37629952688836,
+            "estimated_rms_counts": 154.36209814112172,
+            "peer_rms_counts": 4875.588649733978
+          }
+        },
+        {
+          "mode": 88,
+          "geometry": 1,
+          "active_words": 256,
+          "forecast": {
+            "words": 256,
+            "squared_error_over_silence": 0.9986462427650213,
+            "signed_cosine": 0.03691627682847502,
+            "signed_pearson": 0.036916257668576695,
+            "mean_band_level_error_db": 26.000318795849306,
+            "silence_band_level_error_db": 41.71612178897016,
+            "estimated_rms_counts": 163.26469512741826,
+            "peer_rms_counts": 4815.038349731724
+          }
+        },
+        {
+          "mode": 116,
+          "geometry": 0,
+          "active_words": 108,
+          "forecast": {
+            "words": 108,
+            "squared_error_over_silence": 1.0021884516442328,
+            "signed_cosine": -0.007296270795638206,
+            "signed_pearson": -0.007234786865318775,
+            "mean_band_level_error_db": 4.09220551632763,
+            "silence_band_level_error_db": 4.09220551632763,
+            "estimated_rms_counts": 0.9876479612546013,
+            "peer_rms_counts": 24.660257472522687
+          }
+        }
+      ],
+      "scores": {
+        "model": {
+          "0": {
+            "all_words": {
+              "words": 1280,
+              "squared_error_over_silence": 0.9976238349168747,
+              "signed_cosine": 0.049160786404582185,
+              "signed_pearson": 0.04916166438554223,
+              "mean_band_level_error_db": 17.56752244224514,
+              "silence_band_level_error_db": 28.441188752439093,
+              "estimated_rms_counts": 142.09515241586496,
+              "peer_rms_counts": 3320.944359451356
+            },
+            "active": {
+              "words": 1132,
+              "squared_error_over_silence": 0.9976238340125128,
+              "signed_cosine": 0.04916079575981146,
+              "signed_pearson": 0.04916178262918672,
+              "mean_band_level_error_db": 19.84409679500205,
+              "silence_band_level_error_db": 32.13940852384327,
+              "estimated_rms_counts": 151.09880637895628,
+              "peer_rms_counts": 3531.37052702118
+            }
+          },
+          "-1": {
+            "all_words": {
+              "words": 1280,
+              "squared_error_over_silence": 1.0025648096461706,
+              "signed_cosine": -0.010795847618752512,
+              "signed_pearson": -0.010796312413933496,
+              "mean_band_level_error_db": 17.868762753724692,
+              "silence_band_level_error_db": 28.76228837287679,
+              "estimated_rms_counts": 142.09515241586496,
+              "peer_rms_counts": 3466.9190636864932
+            },
+            "active": {
+              "words": 1132,
+              "squared_error_over_silence": 1.0025648104882652,
+              "signed_cosine": -0.010795849391033218,
+              "signed_pearson": -0.010796372056472103,
+              "mean_band_level_error_db": 20.183555861741475,
+              "silence_band_level_error_db": 32.50132334629509,
+              "estimated_rms_counts": 151.09880637895628,
+              "peer_rms_counts": 3686.5947742250983
+            }
+          },
+          "1": {
+            "all_words": {
+              "words": 1280,
+              "squared_error_over_silence": 1.0026812889410666,
+              "signed_cosine": -0.0075924265662921965,
+              "signed_pearson": -0.007591869824561169,
+              "mean_band_level_error_db": 17.387799998659055,
+              "silence_band_level_error_db": 28.225522312249193,
+              "estimated_rms_counts": 142.09515241586496,
+              "peer_rms_counts": 3175.850159253544
+            },
+            "active": {
+              "words": 1132,
+              "squared_error_over_silence": 1.002681560182125,
+              "signed_cosine": -0.007592810584162577,
+              "signed_pearson": -0.007592178926024257,
+              "mean_band_level_error_db": 19.612589989161535,
+              "silence_band_level_error_db": 31.867258329616813,
+              "estimated_rms_counts": 151.09880637895628,
+              "peer_rms_counts": 3376.912513454537
+            }
+          }
+        },
+        "shuffled": {
+          "0": {
+            "all_words": {
+              "words": 1280,
+              "squared_error_over_silence": 1.000212356085337,
+              "signed_cosine": -0.00248666968285626,
+              "signed_pearson": -0.002475871214225649,
+              "mean_band_level_error_db": 23.120299658561976,
+              "silence_band_level_error_db": 28.441188752439093,
+              "estimated_rms_counts": 40.83571213707663,
+              "peer_rms_counts": 3320.944359451356
+            },
+            "active": {
+              "words": 1132,
+              "squared_error_over_silence": 1.0002123561661593,
+              "signed_cosine": -0.0024866701560660423,
+              "signed_pearson": -0.0024745286701842706,
+              "mean_band_level_error_db": 26.122855484830275,
+              "silence_band_level_error_db": 32.13940852384327,
+              "estimated_rms_counts": 43.423208016898045,
+              "peer_rms_counts": 3531.37052702118
+            }
+          },
+          "-1": {
+            "all_words": {
+              "words": 1280,
+              "squared_error_over_silence": 0.9998576085492044,
+              "signed_cosine": 0.011933797121483783,
+              "signed_pearson": 0.011927947814239928,
+              "mean_band_level_error_db": 23.459436615618227,
+              "silence_band_level_error_db": 28.76228837287679,
+              "estimated_rms_counts": 40.83571213707663,
+              "peer_rms_counts": 3466.9190636864932
+            },
+            "active": {
+              "words": 1132,
+              "squared_error_over_silence": 0.9998576085024534,
+              "signed_cosine": 0.0119337990805739,
+              "signed_pearson": 0.011927223033501822,
+              "mean_band_level_error_db": 26.505165882257135,
+              "silence_band_level_error_db": 32.50132334629509,
+              "estimated_rms_counts": 43.423208016898045,
+              "peer_rms_counts": 3686.5947742250983
+            }
+          },
+          "1": {
+            "all_words": {
+              "words": 1280,
+              "squared_error_over_silence": 1.0000625757951482,
+              "signed_cosine": 0.003995795976223955,
+              "signed_pearson": 0.004003418691665465,
+              "mean_band_level_error_db": 22.90258094908956,
+              "silence_band_level_error_db": 28.225522312249193,
+              "estimated_rms_counts": 40.83571213707663,
+              "peer_rms_counts": 3175.850159253544
+            },
+            "active": {
+              "words": 1132,
+              "squared_error_over_silence": 1.0000625821253593,
+              "signed_cosine": 0.0039959980798660345,
+              "signed_pearson": 0.004004646376733346,
+              "mean_band_level_error_db": 25.848384703429243,
+              "silence_band_level_error_db": 31.867258329616813,
+              "estimated_rms_counts": 43.423208016898045,
+              "peer_rms_counts": 3376.912513454537
+            }
+          }
+        },
+        "inverted": {
+          "0": {
+            "all_words": {
+              "words": 1280,
+              "squared_error_over_silence": 1.006037718054859,
+              "signed_cosine": -0.049160786404582185,
+              "signed_pearson": -0.04916166438554223,
+              "mean_band_level_error_db": 17.56752244224514,
+              "silence_band_level_error_db": 28.441188752439093,
+              "estimated_rms_counts": 142.09515241586496,
+              "peer_rms_counts": 3320.944359451356
+            },
+            "active": {
+              "words": 1132,
+              "squared_error_over_silence": 1.0060377203527977,
+              "signed_cosine": -0.04916079575981146,
+              "signed_pearson": -0.04916178262918672,
+              "mean_band_level_error_db": 19.84409679500205,
+              "silence_band_level_error_db": 32.13940852384327,
+              "estimated_rms_counts": 151.09880637895628,
+              "peer_rms_counts": 3531.37052702118
+            }
+          },
+          "-1": {
+            "all_words": {
+              "words": 1280,
+              "squared_error_over_silence": 1.0007948951086054,
+              "signed_cosine": 0.010795847618752512,
+              "signed_pearson": 0.010796312413933496,
+              "mean_band_level_error_db": 17.868762753724692,
+              "silence_band_level_error_db": 28.76228837287679,
+              "estimated_rms_counts": 142.09515241586496,
+              "peer_rms_counts": 3466.9190636864932
+            },
+            "active": {
+              "words": 1132,
+              "squared_error_over_silence": 1.0007948953695904,
+              "signed_cosine": 0.010795849391033218,
+              "signed_pearson": 0.010796372056472103,
+              "mean_band_level_error_db": 20.183555861741475,
+              "silence_band_level_error_db": 32.50132334629509,
+              "estimated_rms_counts": 151.09880637895628,
+              "peer_rms_counts": 3686.5947742250983
+            }
+          },
+          "1": {
+            "all_words": {
+              "words": 1280,
+              "squared_error_over_silence": 1.0013224754504488,
+              "signed_cosine": 0.0075924265662921965,
+              "signed_pearson": 0.007591869824561169,
+              "mean_band_level_error_db": 17.387799998659055,
+              "silence_band_level_error_db": 28.225522312249193,
+              "estimated_rms_counts": 142.09515241586496,
+              "peer_rms_counts": 3175.850159253544
+            },
+            "active": {
+              "words": 1132,
+              "squared_error_over_silence": 1.0013226092329874,
+              "signed_cosine": 0.007592810584162577,
+              "signed_pearson": 0.007592178926024257,
+              "mean_band_level_error_db": 19.612589989161535,
+              "silence_band_level_error_db": 31.867258329616813,
+              "estimated_rms_counts": 151.09880637895628,
+              "peer_rms_counts": 3376.912513454537
+            }
+          }
+        }
+      }
+    }
+  }
+}

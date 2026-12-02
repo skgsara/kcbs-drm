@@ -14,7 +14,7 @@ From the repository root in Linux or WSL, install the Python requirements and bu
 python scripts/receive_drm_iq.py recording.wav work/my-reception
 ```
 
-To hear the estimates from a real broadcast, run this command on the bundled 180-second Edogawa recording. It uses one IQ and the models included in the repository. Open `work/listen/music-001.wav` or `work/listen/speech-001.wav`. The two files have the same timing. This recording yielded 128.76 seconds of received audio estimates and 48.04 seconds of silence within the listening files. [Setup and verification on three broadcast recordings](examples/receiver-control/programme-listening/README.md)
+To hear the estimates from a real broadcast, use Python 3.11 or later and run this command on the bundled 180-second Edogawa recording. It uses one IQ and the models included in the repository. Open `work/listen/music-001.wav` or `work/listen/speech-001.wav`. The two files have the same timing. This recording yielded 128.76 seconds of received audio estimates and 48.04 seconds of silence within the listening files. [Setup and verification on three broadcast recordings](examples/receiver-control/programme-listening/README.md)
 
 ```sh
 python scripts/listen_kcbs_iq.py examples/nov27/validation/swb-gsc/7l4iou-6140-20261128T0002Z-iq48.flac work/listen --reacquire --released-speech
