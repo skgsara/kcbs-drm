@@ -1,0 +1,46 @@
+{
+  "registry_sha256": "e24dc5ea2fbfe14e04f633c686f216b4d5ccbe62462180376d06ac2da4b0c852",
+  "checker_sha256": "d515226a7a9f5d969326a19ced1b285e5ddbccd8798747cd75091aa8a36d14ac",
+  "blocks": 32,
+  "participants": 16,
+  "training_minutes": 120.0,
+  "calibration_minutes": 8.0,
+  "total_words": 384000,
+  "training_words": 360000,
+  "calibration_words": 24000,
+  "native_samples_each_audio_arm": 245760000,
+  "bandwidth_frames": {
+    "SWB": 363162,
+    "WB": 20838
+  },
+  "training_bandwidth_frames": {
+    "SWB": 340662,
+    "WB": 19338
+  },
+  "calibration_bandwidth_frames": {
+    "WB": 1500,
+    "SWB": 22500
+  },
+  "source_input_clipped_samples": 102,
+  "released_output_preclip_overflow_samples": 11551,
+  "independently_parsed_visible_octets": 4752000,
+  "previously_pinned_full_four_minute_released_wavs": 8,
+  "repeat_first_blocks": {
+    "s01": {
+      "input_sha256": "4d254ee90c4a16b5a391dbe4c4df8e4748d98874442a13ce5fa98975e04dfa9a",
+      "g192_sha256": "77d2ddfd5d6947fb427dbd7fd78f3cc90531fb2a8ab330d65cad7220d9ced75f",
+      "stock_pcm_sha256": "170c5f0953cd186567099272413d40b14adcfb3426c6646429932e3c6d424cbb"
+    },
+    "s03": {
+      "input_sha256": "07672673843cb169585a486347faef71081007c63ca01cfa503c798de39cd812",
+      "g192_sha256": "eca9607f5f01945ef7ef6b81e295a19162758a718d2e817581d46b4ca6e56a75",
+      "stock_pcm_sha256": "bb6ae991d0360740cfe50d1122a3bbc41c2e72ae10069c5d87872501b8284a62"
+    }
+  },
+  "receiver_sha256": {
+    "scripts/estimate_kcbs_speech.py": "2614db994be4afafd64e06b19369f92d2612f9df63447ca01ca8a87f8be6f67a",
+    "models/received-speech-v1.npz": "70cabf1f23699d4621f3e130a11bf43220d8ae3e1dea3d29cec5ddf4e15c434e",
+    "models/received-waveform-speech-v1.npz": "10bcd62768e4c79725ca9837c9d2debb1a8bfdc8671f91cd03e00d2efa3ffab1",
+    "models/received-waveform-speech-v1.json": "b5debb98ee71a7784ae5e67a6c94ca9c58f86db871663964a4b16b276d638d1a"
+  }
+}
