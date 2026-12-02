@@ -1,0 +1,526 @@
+{
+  "protocol": "e24de6b9dfa5a0ed2c6f9684b88afd50873e504a3ba42f68567fcbb3ab7b345b",
+  "code": "808594fee986c0f5dd1fed42e524591a31e74ca857912615ee8436b20c23f58c",
+  "source_model": "b85f1ce1d6a6e0c9922513253ef4dcbf0b1120b7019c21c90a91668312af1bfa",
+  "weights": "3acfd90e09fbdf2429a5be30dc7b9f948412cb7846373d80656205c89643b490",
+  "bundled": "f040f016a785f5093d8a51e10047cfec73ab03bcea7641036ec20400ce8a03fe",
+  "studio": "9910ea48d696ed9a50f259b5cdac9ddd20d2a132798742b054f65bbd721bc265",
+  "arms": [
+    "baseline",
+    "dynamic",
+    "full",
+    "shuffled"
+  ],
+  "cases": {
+    "kss": {
+      "baseline": {
+        "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/kss-received.wav",
+        "sha256": "a070b0e4b7a686f49d799da851d6ef890011dd601364b28a51fc115ba6f930b9",
+        "harmonic_words": 2377,
+        "gain": 0.34314126622711166,
+        "maximum_signed_magnitude": 31456
+      },
+      "native": {
+        "path": "work/dec02-spectrum/kss-readback-labelled/programme-slots.npz",
+        "sha256": "b74df0ff4b55cf511dcc2451a8da62177e64788701bc6e6b5edc59072a7c6d68"
+      },
+      "first": 90000000,
+      "words": 7560,
+      "silent_words": 661,
+      "absent_words": 0,
+      "arms": {
+        "baseline": {
+          "pcm": "cb810239f92f8a7fc9d7ecb3fe03694d3efbda77244c7634580f9c50ab85e260",
+          "peak": 31456,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        },
+        "dynamic": {
+          "pcm": "e7d862088dead933b27c4ba3b8eba7531b89e37f36822d2d80bc98fd87e5d911",
+          "peak": 19440,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        },
+        "full": {
+          "pcm": "316e2b66da70414be75997eb65a928f28756cb9a54f1375661e2560b7b99731b",
+          "peak": 21701,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        },
+        "shuffled": {
+          "pcm": "5d89d52e1c6bc0f994ba8ab0323063346ba31a80567b4c94a8d4c2eca6c46b2d",
+          "peak": 31456,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        }
+      }
+    },
+    "fleurs": {
+      "baseline": {
+        "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/fleurs-received.wav",
+        "sha256": "e324d658a44417c1b1593da7f1af57d91e5270401ff0818b4c5cf41ca85f0a9a",
+        "harmonic_words": 3336,
+        "gain": 0.23189432636132631,
+        "maximum_signed_magnitude": 31456
+      },
+      "native": {
+        "path": "work/dec02-spectrum/korean-readback/bandwidth-control/a/programme-slots.npz",
+        "sha256": "5468426696ddec7afb5b202d9560b8086cc8eb85645a569a2e9210abdbcf6328"
+      },
+      "first": 90000000,
+      "words": 15660,
+      "silent_words": 664,
+      "absent_words": 0,
+      "arms": {
+        "baseline": {
+          "pcm": "2e266e17a4e84e603b736962edeb7818f63dbc1bc541fc743d2de3b4eee541c5",
+          "peak": 31456,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        },
+        "dynamic": {
+          "pcm": "1b173a2d877261cd8cf5de0680d0a48950f1bc8998baba299b7a70de6043109d",
+          "peak": 18918,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        },
+        "full": {
+          "pcm": "76df499a7354d22a3a2a5ff73eb20fcedc2b1b938e90d1adebd8989f76b26e1a",
+          "peak": 22354,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        },
+        "shuffled": {
+          "pcm": "1b8415e69e6364f8912880026b880eae236e5d895d24ad2046dd07f563ebec82",
+          "peak": 31456,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        }
+      }
+    },
+    "s05": {
+      "baseline": {
+        "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/s05-received.wav",
+        "sha256": "0c28fe8025631ac3d080316a8dda2260a1da1a998484a3abc6623770f0a4a51e",
+        "harmonic_words": 545,
+        "gain": 1.0,
+        "maximum_signed_magnitude": 14693
+      },
+      "native": {
+        "path": "work/dec02-spectrum/broadcast-prosody/envelope-estimator/s05-programme-slots.npz",
+        "sha256": "0e4a9814ea2d9e8768c7f3dfb6b6e39079bce02947af97c14126201747d34a63"
+      },
+      "first": 90000000,
+      "words": 3000,
+      "silent_words": 0,
+      "absent_words": 0,
+      "arms": {
+        "baseline": {
+          "pcm": "b4b7a8dd728dffcd66050f7ae5aa17bd186acfba8f7fd054008bbeaaead08cd5",
+          "peak": 14693,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        },
+        "dynamic": {
+          "pcm": "c305c360c3cc10285e54129573df6fd2b62eea4ae1b2afeb27e4022ec729e9c5",
+          "peak": 12009,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        },
+        "full": {
+          "pcm": "feb5f3aa480fc5a90c7539af96729390c6a17888ed498dcccc1bc0e705757696",
+          "peak": 13110,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        },
+        "shuffled": {
+          "pcm": "5cefd246f2519bc4fa48b46d12ade35a38ced192f2b40be738a4986ff923d589",
+          "peak": 16132,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        }
+      }
+    },
+    "s10": {
+      "baseline": {
+        "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/s10-received.wav",
+        "sha256": "d94c967b0d4b43ee7cbde3fcb9a8711bd8807c5d607632e505e490e4f32f74bf",
+        "harmonic_words": 736,
+        "gain": 1.0,
+        "maximum_signed_magnitude": 28893
+      },
+      "native": {
+        "path": "work/dec02-spectrum/broadcast-prosody/envelope-estimator/s10-programme-slots.npz",
+        "sha256": "ada54ca40e77abfa69f0be09fb6bf0892fff2d07ed21ec85b0bb119f40a7cd25"
+      },
+      "first": 90000000,
+      "words": 3000,
+      "silent_words": 0,
+      "absent_words": 0,
+      "arms": {
+        "baseline": {
+          "pcm": "53726e6adbaa762f2a481cdf1ca20d85aed46c1a37e8d19c6fcccc15cc3a68ca",
+          "peak": 28893,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        },
+        "dynamic": {
+          "pcm": "218e8f9c0cc2c73b7e17b18daca4ba8cf4675ce4e334ed0df0c96e7fb13e01a1",
+          "peak": 19561,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        },
+        "full": {
+          "pcm": "31502ba2e6d0cce72799882363c1286e722b37f88a35a6fbb2ea35aee190978a",
+          "peak": 23832,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        },
+        "shuffled": {
+          "pcm": "84ff5728b707f921fb20855620da8062b3066a3976c0f70e863b17a4f7fdd41c",
+          "peak": 31456,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        }
+      }
+    },
+    "s15": {
+      "baseline": {
+        "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/s15-received.wav",
+        "sha256": "00d30f96dab56dab64e348dc0bb1316da286a9fc78926f8af139befe29a39f95",
+        "harmonic_words": 530,
+        "gain": 0.8156052487340695,
+        "maximum_signed_magnitude": 31456
+      },
+      "native": {
+        "path": "work/dec02-spectrum/broadcast-prosody/envelope-estimator/s15-programme-slots.npz",
+        "sha256": "8e603e49c4d206133cd2d31e16fc7264deb33e48c5dc7985eefdc4845ac50279"
+      },
+      "first": 90000000,
+      "words": 3000,
+      "silent_words": 0,
+      "absent_words": 0,
+      "arms": {
+        "baseline": {
+          "pcm": "566bd46dfcd673f3bc900c6ce275c06d50bf25de98484442bc6c30b9e366d8f5",
+          "peak": 31456,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        },
+        "dynamic": {
+          "pcm": "9a8dc9fbdaef69b0cabff2c5fa21508c72b134b0336aca3a38c6b7f2f9e3649a",
+          "peak": 16910,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        },
+        "full": {
+          "pcm": "7ee838ee09a932c910aa088c761f6ac1325035a549b9bd0bef12befb2c223bb5",
+          "peak": 20981,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        },
+        "shuffled": {
+          "pcm": "e0a5e398a74f098855bb4afbfcd9271b56c45d128993442915bf4a30b5648f14",
+          "peak": 31456,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        }
+      }
+    },
+    "s20": {
+      "baseline": {
+        "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/s20-received.wav",
+        "sha256": "42d62efad36555565d3291f00e282537d5bdd33ba46ea03b604bb772de11ef5d",
+        "harmonic_words": 769,
+        "gain": 0.7028423905125089,
+        "maximum_signed_magnitude": 31456
+      },
+      "native": {
+        "path": "work/dec02-spectrum/broadcast-prosody/envelope-estimator/s20-programme-slots.npz",
+        "sha256": "02f61e788408a265d720e8b4e9e5ff2e9d17592741b020f63e40761e87db38e5"
+      },
+      "first": 90000000,
+      "words": 3000,
+      "silent_words": 0,
+      "absent_words": 0,
+      "arms": {
+        "baseline": {
+          "pcm": "0bec182901e0009441abcdd80e65513a1d97ed862898ef7fea88ed227823e04f",
+          "peak": 31456,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        },
+        "dynamic": {
+          "pcm": "29bc522710188a4a4d0d4aee61a9d09f32360eab604683d417b2b1ac7e4cae8e",
+          "peak": 16575,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        },
+        "full": {
+          "pcm": "b70a2359e7e6bfd3e206e6e8e594d336323bbd187d3b769e479709dbbc922fa2",
+          "peak": 20104,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        },
+        "shuffled": {
+          "pcm": "86ee1adeaaaab95bfe68230165f3078b06fc25e543ccfc7de1ce15e4f6c0c639",
+          "peak": 30839,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        }
+      }
+    },
+    "s25": {
+      "baseline": {
+        "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/s25-received.wav",
+        "sha256": "b34d6d44fd5f601906b5a7f3a8f547264c677452c110febd9ab0483f840d8095",
+        "harmonic_words": 493,
+        "gain": 1.0,
+        "maximum_signed_magnitude": 21972
+      },
+      "native": {
+        "path": "work/dec02-spectrum/broadcast-prosody/envelope-estimator/s25-programme-slots.npz",
+        "sha256": "b7d174a83a5c38978a28e1f6be33a455de42c180f52461d8e4daf3d318a31a14"
+      },
+      "first": 90000000,
+      "words": 3000,
+      "silent_words": 0,
+      "absent_words": 0,
+      "arms": {
+        "baseline": {
+          "pcm": "081ad4f7938a04f76db5e79db53a89bb9088a145d4327d9688c6749f28619f40",
+          "peak": 21972,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        },
+        "dynamic": {
+          "pcm": "87d0bbcab09c0e312412755207222fbcc3b319aa95408f8e3ddcce35b60a6c78",
+          "peak": 15664,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        },
+        "full": {
+          "pcm": "c1a3bd1b7a71c7b69eedaa668b820bd8606432c9989435dffa64b0eb46208a7a",
+          "peak": 19300,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        },
+        "shuffled": {
+          "pcm": "d5c4f0083b72cbc43c98bb79428bf8a8570b83f6cf04a3183e4440181c4f0e30",
+          "peak": 22245,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        }
+      }
+    },
+    "s30": {
+      "baseline": {
+        "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/s30-received.wav",
+        "sha256": "94510309eb1ce972fad3c32bdded3ffac20d6c16708440d428afbf074059f749",
+        "harmonic_words": 981,
+        "gain": 1.0,
+        "maximum_signed_magnitude": 21725
+      },
+      "native": {
+        "path": "work/dec02-spectrum/broadcast-prosody/envelope-estimator/s30-programme-slots.npz",
+        "sha256": "db809b4508abc6b4c1bb33f52ce83381f6205486720dadf311f22a71b9545216"
+      },
+      "first": 90000000,
+      "words": 3000,
+      "silent_words": 0,
+      "absent_words": 0,
+      "arms": {
+        "baseline": {
+          "pcm": "379996eea9927d7982118b9f07091a95154e98e2b74f6fdf4f8bdea922f1b2ff",
+          "peak": 21725,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        },
+        "dynamic": {
+          "pcm": "b05f7eacef0321818074f5c2bd25197dffd798267c2126ab0cbd89ddd05c3cc4",
+          "peak": 14944,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        },
+        "full": {
+          "pcm": "eed069d46eb3d7ba7aecaa310062c711f69aebeb4a681e674e43bc8f0841b82a",
+          "peak": 17017,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        },
+        "shuffled": {
+          "pcm": "bbab2d28ffbafe99891679f55d09c2e68699936b361f08d9810be800cee55415",
+          "peak": 21864,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        }
+      }
+    },
+    "s35": {
+      "baseline": {
+        "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/s35-received.wav",
+        "sha256": "6f95ae0b86f8a113a4b8b43a82c6e2ad5749c8bc2a189b838ae6ceb823ba393e",
+        "harmonic_words": 635,
+        "gain": 0.9054680448853116,
+        "maximum_signed_magnitude": 31456
+      },
+      "native": {
+        "path": "work/dec02-spectrum/broadcast-prosody/envelope-estimator/s35-programme-slots.npz",
+        "sha256": "4bc8cb427b25f0287ef9101cfdfd92b27b62c3de30ecd452bc1cd8ecdfee391e"
+      },
+      "first": 90000000,
+      "words": 3000,
+      "silent_words": 0,
+      "absent_words": 0,
+      "arms": {
+        "baseline": {
+          "pcm": "a8290d9f15682ee6a1a19861926280098c637ed6e801b118915e1ca41216e21f",
+          "peak": 31456,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        },
+        "dynamic": {
+          "pcm": "6d1524c1a8da4604d6ea811b7c9471792faefec82744cf4c0275cf827ef929d7",
+          "peak": 18688,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        },
+        "full": {
+          "pcm": "b4739c35b6b3dfc0111a8a8e88a748c30cfc0a1f1f1a41a018014f181ad01517",
+          "peak": 23051,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        },
+        "shuffled": {
+          "pcm": "c29411d65b68d8cb15517753762138bb6819bff04caccbe573a20f6dc5e74f19",
+          "peak": 31456,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        }
+      }
+    },
+    "s40": {
+      "baseline": {
+        "path": "work/dec02-spectrum/broadcast-prosody/bundled-harmonics/s40-received.wav",
+        "sha256": "adc5d59235dd7324f11e7f03675cff1e9bdedd729a3e3eee773dc982d7e66f68",
+        "harmonic_words": 648,
+        "gain": 1.0,
+        "maximum_signed_magnitude": 24995
+      },
+      "native": {
+        "path": "work/dec02-spectrum/broadcast-prosody/envelope-estimator/s40-programme-slots.npz",
+        "sha256": "fc88b8b2b8bcb073e5aa2deaee90524408811fde9ac37b84f30522bac6f4f70a"
+      },
+      "first": 90000000,
+      "words": 3000,
+      "silent_words": 0,
+      "absent_words": 0,
+      "arms": {
+        "baseline": {
+          "pcm": "2c4cdfefb8afe614bab5213fb4a938602bd026f321af2aad93d5eb9f9adb4f2a",
+          "peak": 24995,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        },
+        "dynamic": {
+          "pcm": "6df2b8f8a93d3dab9b7ed07594f7798b32387a6391882cdb295a3036c1aafedf",
+          "peak": 14240,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        },
+        "full": {
+          "pcm": "161dc39f1b387438f2fbbf5377c09aefa750cb7945e0bab3d05b16d27087bd4e",
+          "peak": 18987,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        },
+        "shuffled": {
+          "pcm": "a542f43295ee340dde58884c5a75c6d6103232741ef7c8b28c222cfa4de189ad",
+          "peak": 27901,
+          "rails": 0,
+          "filled_silent_samples": 0,
+          "filled_missing_samples": 0,
+          "passed": true
+        }
+      }
+    }
+  }
+}
