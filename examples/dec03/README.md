@@ -292,3 +292,22 @@ The protocol for the one held-out synthetic run and the one November 28 run is
 On November 28, 129 of 211 role-2 and 149 of 210 role-3 LSF keys passed the accept rule (61% / 71%).
 That is more than the DEV proxy's 26–30%: the live geometry has closer anchors and this programme is
 mostly speech. Hidden-role ACELP words raise the kept slots from 6,289 to 10,315 of 14,880.
+
+### Toward v2 (DEV only, not evaluated)
+
+Two changes raise real-data LSF accuracy on the DEV proxy (role 1, both captures pooled, 490 roles,
+each change trained on the other capture). Both are options in [`lsf_joint.py`](lsf-pair/lsf_joint.py)
+and are off by default, which is v1:
+- `--prior`: a per-coder-family prior over plaintext j0 and j1 values, from exact DEV role-0/1 words.
+- `--combine-w`: pick from the chain's top 32 by chain + w × table score.
+
+| solver | top-1 (j0, j1) | accepted | correct among accepted | correct among rejected |
+|---|---|---|---|---|
+| v1 | 0.620 | 0.286 | 0.943 | 0.491 |
+| v1 + `--combine-w 0.5` | 0.637 | | | |
+| `--prior` | 0.645 | 0.314 | 0.987 | 0.488 |
+| `--prior --combine-w 0.5` | **0.684** | | | |
+
+The accepted/rejected columns are blank for the `--combine-w` rows because they were scored offline
+from the saved top-32. A v2 needs its own freeze and a fresh reference recording, since November 28
+is spent for this method.

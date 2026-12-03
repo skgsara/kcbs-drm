@@ -40,9 +40,47 @@ V = np.arange(256)
 P_INV_TRUE = 0.05
 
 
-def frame_table(T, anchors, scales):
+def family(m):
+    m = int(m)
+    return 'G' if 0x50 <= m <= 0x53 or 0x98 <= m <= 0x9b else 'V' if 0x58 <= m <= 0x5b else \
+        'T' if 0x60 <= m <= 0x63 else 'I' if 0x70 <= m <= 0x77 else 'O'
+
+
+def train_prior(paths):
+    """Log P(plaintext j0) + log P(plaintext j1) per coder family, as a (65536,) table, from exact DEV words."""
+    sys.path.insert(0, str(ROOT/'scripts'))
+    from group_key_audit import group_words
+    c = {}
+    for path in paths:
+        z = np.load(path)
+        for g in np.flatnonzero(z['accepted']):
+            m, pl = group_words(z['du'][g])
+            ks = z['ks'][g]
+            for s in range(60):
+                if s % 4 == 0:
+                    p0, p1 = pl[s, 0] ^ ks[0], pl[s, 3] ^ ks[1]
+                elif s % 4 == 1:
+                    p0, p1 = pl[s, 0] ^ ks[11], pl[s, 3] ^ ks[12]
+                else:
+                    continue
+                h = c.setdefault(family(m[s]), np.ones((2, 256)))
+                h[0, p0] += 1
+                h[1, p1] += 1
+    out = {}
+    for f, h in c.items():
+        lp = np.log(h/h.sum(1, keepdims=True)) - np.log(1/256)
+        out[f] = (lp[0][:, None] + lp[1][None, :]).ravel()
+    return out
+
+
+PRIOR = None
+
+
+def frame_table(T, anchors, scales, fam=None):
     lsf, ber, inv = T[:, :16].astype(np.float64), T[:, 16] > 0, T[:, 17] > 0
     t = np.where(ber, np.log(1e-3), 0.0)
+    if PRIOR is not None and fam in PRIOR:
+        t = t + PRIOR[fam]
     for lag, a in anchors:
         t += lap(lsf - a, scales[lag]).sum(1)
     q = min(max(inv.mean(), 1e-3), 0.999)
@@ -83,6 +121,8 @@ def main():
     ap.add_argument('--rounds', type=int, default=2)
     ap.add_argument('--null-reps', type=int, default=100)
     ap.add_argument('--chain-k', type=int, default=32, help='re-score the top K keys by a full-group decoded LSF chain (0: off)')
+    ap.add_argument('--combine-w', type=float, default=0.0, help='pick from the chain top-K by chain + w * table score (v1: 0)')
+    ap.add_argument('--prior', nargs='*', default=None, help='DEV npz files for a j0/j1 plaintext prior per coder family (v2 experiment; off by default)')
     a = ap.parse_args()
     roles = [int(r) for r in a.roles.split(',')]
     ex = [int(x) for x in a.exclude_gids.split(',') if x] if ',' in a.exclude_gids or a.exclude_gids.isdigit() else []
@@ -90,6 +130,9 @@ def main():
         lo, hi = (int(x) for x in a.exclude_gids.split(':'))
         ex = list(range(lo, hi))
     scales = fit_scales(a.devvals, ex)
+    global PRIOR
+    if a.prior:
+        PRIOR = train_prior(a.prior)
     groups = load_groups(a.mode, a.src, a)
     rec = []
     t0 = time.time()
@@ -132,7 +175,7 @@ def main():
                                 if acelp(fr[u, 0]) and u in real:
                                     anchors.append((lag, real[u]))
                                 break
-                    tabs.append(frame_table(tables[s], anchors, scales))
+                    tabs.append(frame_table(tables[s], anchors, scales, family(fr[s, 0])))
                 S = key_scores(tabs, c0, c1)
                 k0, k1 = np.unravel_index(int(np.argmax(S)), S.shape)
                 best = (int(k0), int(k1))
@@ -149,7 +192,7 @@ def main():
                                           for s_, a_, b_ in zip(slots, c0, c1))
                         chain.append(chain_score(real_k, g2, scales, tabs, slots, c0, c1, kk) + order_valid)
                     chain = np.array(chain)
-                    oc = np.argsort(-chain)
+                    oc = np.argsort(-chain) if a.combine_w == 0 else np.argsort(-(chain + a.combine_w*S.ravel()[top]), kind='stable')
                     best = (int(top[oc[0]]) >> 8, int(top[oc[0]]) & 255)
                     chain_margin = chain[oc[0]] - chain[oc[1]] if len(oc) > 1 else np.inf
                     truth_rank = np.flatnonzero(top == (int(G['ks'][11*r]) << 8 | int(G['ks'][11*r + 1])))
