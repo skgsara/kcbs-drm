@@ -154,3 +154,27 @@ The truth was in the top 32 for 98.9% of roles. On DEV, and on hyun02, the same 
 
 So the re-ranker does not carry over to every speaker. Evaluations 2 and 3 are unchanged; they
 would describe v2, not rescue it.
+
+**2. Real broadcast (prospective):** still waiting for a new capture.
+
+**3. November 28 re-run (not prospective, descriptive only)**
+([scores](scores-nov28-rerun.json), [listener report](report-nov28-rerun.json)).
+- 229 live groups. LSF keys were solved for 211 / 210 roles (roles 2 / 3).
+- 189 / 188 passed the v2 accept rule; v1's rule would pass 130 / 146.
+- The re-ranker changed 34 / 29 picks from v1's.
+- eSTOI against the 6100 kHz AM simulcast, same harness, lag chosen on the secondary panels:
+
+| policy | 57–76 s | 95–114 s | 5 s shift control |
+|---|---|---|---|
+| `base` | 0.411 | 0.411 | 0.028 / −0.029 |
+| `base_g` | 0.423 | 0.425 | 0.028 / −0.018 |
+| v2 `solver_p_g` (primary) | 0.617 | 0.566 | 0.012 / −0.018 |
+| v2 `solver_all_p_g` | 0.617 | 0.566 | 0.012 / −0.015 |
+| v2 `shuffled_all_p_g` | 0.276 | 0.286 | 0.001 / −0.011 |
+| v1 `solver_p_g` (frozen run) | 0.573 | 0.564 | |
+| v1 `solver_all_p_g` (frozen run) | 0.612 | 0.567 | |
+
+On this broadcast, v2's gated listener matches applying every key, because it accepts about 90%
+of roles. Its keys are no better than v1's: every role, 0.617 / 0.566 against 0.612 / 0.567. The
+first panel is above 0.60 and the second is not. This run is not prospective, so it is not a
+milestone result.
