@@ -22,3 +22,22 @@ Notes written after the freeze. This file is not pinned by `MANIFEST.sha256` (`p
   - E1 has finished: its driver has exited and `examples/dec01/a3t-v2-e1/results/dev_summary.json` exists;
   - the user's go-ahead (protocol header and section 5);
   - no other registered job, B0 included, that would take the total above 3 workers.
+
+**Registered run, 2026-12-03.** E1 finished at 09:21:55 UTC, and its receipt was committed in `3f1fdfe`. Two environment repairs came first. The manifest and the code were not changed.
+- **Streams.** The nine eval streams were rebuilt with `examples/nov30/common/prepare_streams.py work/phase1/streams`. Each matches its pinned SHA-256.
+- **pystoi.** pystoi 0.4.1 was installed into the system Python with `--no-deps`, so numpy 2.5.3 and scipy 1.18.1 stayed as pinned.
+- **Preflight.** Strict preflight then passed, with no mismatches.
+
+`run_fill.py --registered --workers 1` started at 09:30 UTC, beside B0's registered run (1 worker). The total of 2 workers stayed within the memo's cap of 3. All 9 sources finished on their first attempt, by 09:52 UTC. There were no departures and no reruns. `summarize_fill.py --registered` ran once: **valid**, with control C1 at a maximum deviation of 1.4e-14.
+- **Part (i): SHIP.**
+  - Dm = 3.70, Sa = 0.490 (mode-blind 0.490).
+  - Mode-aware is better on 4 of 5 music sources.
+  - Cm = +0.34. The A1-style difference of medians is 4.39.
+  - Headline flags:
+    - ROBUSTNESS: the bootstrap 95% interval of Dm is [−1.76, 5.87] and includes 0 and 3;
+    - the dense calibration grid gives a different outcome (NO_SHIP_MUSIC, Dm 2.27) from A1's grid.
+  - What SHIP recommends: replacing `role1_donor` with the mode-aware fill, on near-pure content only. `role1_smooth` was not compared. The receiver change is a separate, reviewed change.
+- **Part (ii): DROP_J0TO4_ONLY.**
+  - No memo small class reaches 0.60 with the donor fill. The best is `j0j2`, at 0.593. Only full `j0to4` reaches it, at 0.747.
+  - Consequence: under the memo, speech hidden-byte recovery is dropped and A3.S closes. Reopening it needs a new registration.
+  - The December 3 hidden-role listeners (`examples/dec03/live*`) are separate registrations, each with its own freeze and held-out rule.
