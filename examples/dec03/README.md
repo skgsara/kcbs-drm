@@ -391,3 +391,30 @@ The largest weight is on the inversion count. True LSF vectors have pre-sort inv
 vectors and weighted this term lightly. Everything here is DEV-only and nothing has been frozen.
 `lsf_joint.py --rerank MODEL.pkl` applies a model fitted on both captures (`rerank.py fit`) inside
 the search, so role 3 is searched with role 2's re-ranked key in place. It is off by default.
+
+**Listener v2: frozen, then failed its held-out rule** ([live-v2/protocol.md](live-v2/protocol.md)).
+v2 is v1 plus the re-ranker, accepting a role at confidence ≥ 0.7; the threshold and policy were set
+from the DEV bands. It was frozen at `0cb1620`, then run once on am02, a new held-out reader:
+*금수회의록*, LibriVox, 500 groups. v1 ran once on the same set for comparison.
+
+| am02 | v1 | v2 |
+|---|---|---|
+| LSF top-1, pooled roles 2–3 | 0.948 | 0.931 |
+| roles accepted | 77% | 95% |
+| eSTOI, gated primary `solver_p_g` | 0.705 | 0.739 |
+| eSTOI, every role `solver_all_p_g` | 0.748 | 0.744 |
+
+v2 gains on the gated policy only through coverage. Its keys are worse on this reader: the
+re-ranker overturned 44 correct picks, mostly at confidence above 0.9, and fixed 24. The
+registered rule required v2's LSF top-1 to be at least v1's, so **v2 fails**.
+
+On the development data the same model helped: DEV 0.620 → 0.806, hyun02 0.94 → 0.96. Every
+feature subset tried (decoder-intrinsic only, without the prior, without the GMM densities) also
+helps on DEV and hyun02. So the failure does not show on the development data. A next version needs
+a diagnosis on am02, which is now spent, and new held-out speakers.
+
+**Ruled out for real data:** the November 19 wideband captures contain the 6100 kHz AM channel, but
+an earlier study found its modulation unusable as a reference, and that programme was music
+([nov19-same-iq-reference](../dec01/direct-acoustics/nov19-same-iq-reference/README.md)). A
+prospective real-data test still needs a new 6140 kHz IQ capture of speech with a simultaneous
+6100 kHz AM recording.

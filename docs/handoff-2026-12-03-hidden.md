@@ -24,6 +24,26 @@ one passage, and only by the variant the decision rule did not pick, so it is no
 [Results, tables and scripts](../examples/dec03/README.md) ·
 [frozen protocol](../examples/dec03/live/protocol.md)
 
+**Update, later on December 3 · re-ranker and listener v2.**
+- **Re-ranker.** [`rerank.py`](../examples/dec03/lsf-pair/rerank.py) is a learned re-ranker of the
+  LSF search's top 32. On the DEV proxy, cross-capture, it raises real-data top-1 from 0.620 to
+  0.806. Its strongest feature is the pre-sort inversion count.
+- **v2, frozen.** v2 is v1 with the re-ranker, accepting at confidence ≥ 0.7. It was frozen at
+  `0cb1620` ([protocol](../examples/dec03/live-v2/protocol.md)) and run once on a new held-out
+  reader, am02.
+- **v2 fails its rule.**
+  - Its gated eSTOI is 0.739, against v1's 0.705 on the same set, through coverage: 95% of roles
+    against 77%.
+  - Its LSF top-1 is 0.931 against v1's 0.948. The re-ranker overturned 44 correct picks on this
+    reader. The rule required top-1 at least v1's.
+- **Also measured** ([README §7–8](../examples/dec03/README.md)):
+  - the FCB damage is spread over roles 1–3;
+  - voicing-conditional gain substitution is another null fill;
+  - a wrong pitch key costs 0.024 eSTOI below the neighbour copy, and a right one gains 0.045.
+- **Real data.** A real-data test of any new version needs a new 6140 kHz IQ capture of speech with
+  a simultaneous 6100 kHz AM recording. The November 19 wideband files carry an unusable AM
+  channel, and their programme was music.
+
 ## What is new
 
 | Path | What it does |
@@ -46,6 +66,12 @@ git:
     `make_syn.py SRC 600 2026120302 work/syn/hyun02/syn.npz`.
   - na02: held out, now spent. Source `shortstories_2_na_128kb.mp3` from
     `short_stories_na_1412_librivox`, built with seed 2026120399.
+  - am02: held out for v2, now spent. Source `animalmeeting_02_ahn_128kb.mp3` from
+    `animal_meeting_1509_librivox`, built with seed 2026120397 (`work/syn/dl-am02`, `work/syn/am02`).
+- **Re-ranker files** (`work/dec03-rerank/`):
+  - the DEV candidate runs `joint-dev*-r1.npz` and `cands-dev*-r1.pkl`;
+  - the model `model-dev-both.pkl` (`rerank.py fit`);
+  - the hyun02 candidate runs `joint-syn-s{0,250}.npz` and `cands-syn-s{0,250}.pkl`.
 - **Decoders.**
   - The sweep decoder: `python examples/dec03/lsf-pair/lsf_sweep.py --build`.
   - The FCB dump decoder: `python examples/dec03/fcb/fcb_dump.py --build`.
@@ -83,3 +109,9 @@ git:
    `lsf_joint.py` gained these options after the v1 freeze, so v1 is the file at `a111459`.
 3. **The FCB bits are not recoverable** with the methods tried here. Copying them from a neighbour is
    the best fill found.
+4. **The re-ranker (after v2's failure).**
+   - am02 is spent. It may be used to diagnose why the re-ranker overturned correct picks there, for
+     example from a higher pre-sort inversion rate in that reader's true LSF vectors.
+   - A v3 needs new held-out speakers. LibriVox has only three Korean items. A multi-speaker
+     corpus such as Zeroth-Korean (OpenSLR 40) is one option.
+   - One conservative design: keep v1's pick and use the re-ranker only as the accept rule.
