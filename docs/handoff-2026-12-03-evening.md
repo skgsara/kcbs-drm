@@ -12,7 +12,7 @@ not yet scored. The next working session starts with the capture schedule below.
 | carousel-v1 arm M (registered at `1ed56c8`) | the carousel period changed 897 → 601 between 21:41 and 21:55 UTC; the per-group solver keys 92% of complete groups ([results](../examples/dec03/carousel-v1/results.md)) |
 | session M, descriptive v3 run | both segments void at the alignment check ([results](../examples/dec03/sessM-desc/results.md)) |
 | diagnosis | the 6100 kHz AM reference at the Japanese receivers usually is not KCBS, and the frozen alignment centre ignores a late first group |
-| capture amendment 2 | registered before session 2 ([amendment](../examples/dec03/capture/amend2/amendment.md)) |
+| capture amendment 2 | registered at `f701e2b` (16:37 UTC), before session 2 ([amendment](../examples/dec03/capture/amend2/amendment.md)) |
 | data branch `data-dec03-handoff` | session-1 recordings and the pinned `work/` runtime files, pushed (`5ed7084`) |
 
 ### The diagnosis in short

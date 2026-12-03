@@ -47,10 +47,10 @@ Notes written after the freeze. `protocol.md` is immutable from its registration
     work/cap-dec03/eval-s2`. The Edogawa backup (`... eval-s2-edo edo`) runs only if that gives no
     valid segment.
 
-## Amendment 2, before session 2 records (2026-12-03, registered about 16:40 UTC)
+## Amendment 2, before session 2 records (2026-12-03, registered at `f701e2b`, 16:37 UTC)
 
 [`amend2/amendment.md`](amend2/amendment.md) changes how sessions 2–4 are evaluated. It is registered
-in the commit that adds `amend2/MANIFEST.sha256`; the drafts before it (from `dbe02ff`) are not.
+in `f701e2b`, the commit that adds `amend2/MANIFEST.sha256`; the drafts before it (from `dbe02ff`) are not.
 - **Alignment centre** from the group-counter clock, checked against the 6140 kHz recording. The
   frozen centre ignored a late first group, which in session 1 was up to 172 s.
 - **AM reference:** coherent detection on KCBS's own 6100 kHz carrier, about 55 Hz low. In Japan two
