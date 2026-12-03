@@ -1,24 +1,49 @@
-# Dry run of `run_capture_eval2.sh` on session 1 (development; 2026-12-03, 15:33–15:36 UTC)
+# Dry runs of `run_capture_eval2.sh` on session 1 (development; 2026-12-03)
 
-Session 1's evaluation is final (no evaluation). This run only checks amendment 2's chain on real
-recordings. It decides nothing.
+Session 1's evaluation is final (no evaluation). These runs only check amendment 2's chain on real
+recordings, and they decide nothing.
 
-`bash examples/dec03/capture/amend2/run_capture_eval2.sh work/cap-dec03/raw 20261203T125500Z 20261203T140300Z work/amend2-dryrun-s1 jl1edu`
+## Registered runner (16:05 UTC)
 
-| JL1EDU segment | KCBS line, dB over the median | screen | eligible windows |
-|---|---|---|---|
-| 20261203T125521Z (408.8 s) | 35.3 | kept | 0 |
-| 20261203T130215Z (1,200 s) | 34.6 | kept | 0 |
-| 20261203T132221Z (1,200 s) | −3.3 | skipped | (not decoded) |
-| 20261203T134228Z (1,172 s) | 0.6 | skipped | (not decoded) |
+`bash examples/dec03/capture/amend2/run_capture_eval2.sh work/cap-dec03/raw 20261203T125500Z 20261203T140300Z work/amend2-dryrun-s1c`
 
-- **Result:** no segment satisfies the passage rule, so there is no evaluation.
-  - The carrier screen behaved as section 2 of the amendment predicts. It kept the two segments with
-    KCBS's 6100 kHz carrier and skipped the two recorded after it disappeared at about 13:08 UTC.
+| JL1EDU segment | worst 60 s block: dB over the median / dB over other carriers | screen |
+|---|---|---|
+| 20261203T125521Z (408.8 s) | 31.2 / −8.3 | skipped: the 0 Hz station within 8 dB of KCBS's carrier |
+| 20261203T130215Z (1,200 s) | −11.9 / −59.5 | skipped: KCBS's carrier lost from minute 8 |
+| 20261203T132221Z (1,200 s) | −5.3 / −50.0 | skipped |
+| 20261203T134228Z (1,172 s) | −3.0 / −49.3 | skipped |
+
+- **Result:** no usable segment (exit 3), so there is no evaluation.
+- **The early segments.** No session-1 segment had a reference clean enough to score under amendment 2.
+  In the two early segments, KCBS's line stood within a few dB of the 0 Hz station
+  (`kcbs_line_re_strongest_db` −1.5 and −7.1 dB over the whole file).
+- **The Edogawa path** (`... work/amend2-dryrun-s1c-edo edo`) also gives no usable segment (exit 3).
+  - Its server dropped the connection every few minutes, so only two of its segments reach 140 s.
+    The next longest are 118 s and 90 s.
+  - The screen skips both: 20261203T125532Z (31.8 / −5.7 dB) and 20261203T130615Z (−11.8 / −54.4 dB).
+
+## Draft runner (15:33–15:36 UTC; superseded)
+
+The draft screen was one whole-file figure, the KCBS line over the median.
+- **What it did.** It kept 20261203T125521Z (35.3 dB) and 20261203T130215Z (34.6 dB) and skipped the
+  later two (−3.3 and 0.6 dB).
+- **Why it was wrong.** It kept 130215Z even though KCBS's carrier is absent from minute 8 of that
+  recording. It also kept 125521Z, where another carrier is as strong as KCBS's.
+- **What it found.** Both kept segments had 0 eligible windows, so no segment satisfied the passage
+  rule.
+
+Checks from that run that still hold:
 - **`keyed_listen.py` is reproducible.** Its `keys.npz` for 20261203T130215Z is byte-identical to the
   frozen evaluation's.
 - **`counter_centre.py`** gives 172.396 s for 20261203T130215Z and 46.676 s for 20261203T125521Z. These
-  equal the hand computations behind section 1. The frozen `--centre-from` gives 0.02 s and 0.0 s for
-  the same segments.
-- **Steps 3–4 (listeners, scoring)** did not run, because nothing was chosen. Their commands are the
-  frozen runner's, apart from `--centre`. A negative `--centre` value was checked to parse.
+  equal the hand computations behind section 1 of the amendment. The frozen `--centre-from` gives
+  0.02 s and −0.02 s for the same segments.
+  - The registered version adds the clock check. All four session-1 segments pass it: their centres
+    are 46.676, 172.396, 15.976 and −0.404 s.
+  - Pairing 130215Z's keyed output with 125521Z's recording fails it (exit 5), as intended.
+- **Steps 3–5** (listeners, scoring, descriptive envelope figure) have not run on real data, because
+  nothing was chosen. Their commands are the frozen runner's, apart from `--centre`.
+  - The branch that tells a void alignment (exit 7) from a scorer crash was checked on November 28's
+    keyed output. A mismatched reference (session M seg01) gave exit 7, and a missing file gave
+    exit 1.
