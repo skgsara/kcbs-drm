@@ -104,3 +104,24 @@ A new container (this working session) records sessions 2–4 and runs their eva
     SHA-256 `33327126…` as pinned, 157 live groups, LSF roles solved 77 / 76 and accepted 61 / 64
     (roles 2 / 3), pitch 132 roles, gain 199. v1: accepted 46 / 47. Nothing was scored: session 1
     has no AM reference that passes the screen, and its evaluation is final.
+
+## Session 2: recorder status at 21:05 UTC (receipt status fields only)
+
+No recording was opened. Only these receipt fields were read: `started_utc`, `sample_seconds`,
+`wall_seconds` and `error`.
+- **All four loops run** (`pgrep -f record_loop.sh` gives 4). No loop was restarted, and no recorder
+  was signalled or reniced.
+- **JL1EDU breaks are network closes, not CPU starvation.**
+  - Each short JL1EDU segment ends with `ConnectionClosedError: no close frame received or sent`.
+    Its wall time exceeds its sample time by only 1.4–2.4 s.
+  - Full 1,200 s segments exceed theirs by 3.3–3.8 s.
+  - The loop reconnects within seconds, as amendment 2 expects.
+  - Segments so far (6100 / 6140 kHz): 260, 1200, 1013, 1200, 166 s and 259, 1200, 387, 194, 1200,
+    593 s.
+- **Edogawa is fragmenting.**
+  - 84 / 80 receipts hold 3,001 / 3,026 s of samples in about 65 minutes.
+  - Only 5 / 4 segments reach 60 s. The longest are 1,176 s (6100 kHz) and 1,200 s (6140 kHz).
+  - Since about 20:58 UTC most attempts last seconds. Errors: connection closes, plus HTTP 503 / 502
+    and read timeouts.
+  - This is the receiver's side and is outside the protocol's control. An Edogawa run is likely to
+    give no evaluation at the passage rule.
