@@ -1,0 +1,59 @@
+{
+ "keyed": "work/nov28/keyed",
+ "first_counter": 43914151,
+ "live_groups": 229,
+ "keyed_stream_sha256": "1653820b5ccedb744be7e772f8235d49c61577a528e3f30085d801b4f632dd3f",
+ "model": "/home/user/kcbs-drm/work/dec03-rerank/model-dev-both.pkl",
+ "model_sha256": "04e6db5a0ee38c1a3e915b81e8e5a537f6c0f939060a76828e0d1a8047242c57",
+ "threshold": 0.7,
+ "lsf_roles_solved": {
+  "2": 211,
+  "3": 210
+ },
+ "lsf_roles_accepted": {
+  "2": 189,
+  "3": 188
+ },
+ "lsf_roles_v1_rule": {
+  "2": 130,
+  "3": 146
+ },
+ "lsf_changed_from_v1_pick": {
+  "2": 34,
+  "3": 29
+ },
+ "pitch_roles": 399,
+ "gain_roles": 597,
+ "policies": {
+  "base": {
+   "kept_slots": 6289,
+   "changed_vs_keyed": 0,
+   "stream_sha256": "1653820b5ccedb744be7e772f8235d49c61577a528e3f30085d801b4f632dd3f",
+   "pcm_sha256": "de9eca5447af66f5b901061bef94c939d21f5bf0f7e3958befa994c8dedc64ef"
+  },
+  "base_g": {
+   "kept_slots": 6289,
+   "changed_vs_keyed": 2722,
+   "stream_sha256": "fb929d8b6a28630ce8521439a2b9949c9770e6212f5a3d610c2e18582edb15d9",
+   "pcm_sha256": "bacb968987bf445ddd234331f37aca370ab574a48f93fd964def94e4a637a654"
+  },
+  "solver_p_g": {
+   "kept_slots": 11641,
+   "changed_vs_keyed": 13426,
+   "stream_sha256": "49e816fa1f37b61b6951d4388ecc0ee6a1054290138d6136ef34f0953a818011",
+   "pcm_sha256": "ba3e19e4ac2920e26dbc8babebaaeb8f7e3866055dca89cebb2fef6bcb3a774c"
+  },
+  "solver_all_p_g": {
+   "kept_slots": 12003,
+   "changed_vs_keyed": 14150,
+   "stream_sha256": "c4383d05bcb2dc329f89be4b334e1d203f1621bbe17c0cf1f8f5e0c224c8b911",
+   "pcm_sha256": "a48b59b031e74716db8e8bbf09c7c9374b33244e65de6e24aaad9d7298fad8fe"
+  },
+  "shuffled_all_p_g": {
+   "kept_slots": 12003,
+   "changed_vs_keyed": 14150,
+   "stream_sha256": "ca6b5e4804602099533651e5805e4568f3aceb6643d75210e4a05f36de89ccbc",
+   "pcm_sha256": "eba90e81267603c0c9d88642613cc2756c08b8d9a8f1c610bf56466b47b79de9"
+  }
+ }
+}

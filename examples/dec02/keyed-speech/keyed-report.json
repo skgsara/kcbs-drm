@@ -1,0 +1,29 @@
+{
+ "transport": "work/nov28/keyed/rx/transport",
+ "first_counter": 43914151,
+ "timeline_slots": 14880,
+ "timeline_seconds": 297.6,
+ "groups_with_data": 248,
+ "complete_groups": 247,
+ "keys": {
+  "groups": 248,
+  "complete_groups": 247,
+  "accepted": 229,
+  "idle": 0,
+  "min_margin": 5.0,
+  "min_phases": 3,
+  "evs_audit": true,
+  "note": "accepted = role-0 EVS clean and margin over key bytes 0-11 at or above min_margin; evidence, not verification"
+ },
+ "slots": {
+  "exact_role0_words": 3435,
+  "role1_partial_fill_words": 2854,
+  "received_unkeyed_or_hidden_role_words": 8551
+ },
+ "erased_slots": 8591,
+ "role1_policy": "fill",
+ "rate_khz": 32,
+ "stream_sha256": "1653820b5ccedb744be7e772f8235d49c61577a528e3f30085d801b4f632dd3f",
+ "pcm_sha256": "de9eca5447af66f5b901061bef94c939d21f5bf0f7e3958befa994c8dedc64ef",
+ "note": "Exact audio only in role-0 words; role-1 fill and concealment are estimates."
+}

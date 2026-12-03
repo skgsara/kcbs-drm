@@ -1,0 +1,72 @@
+# Capture evaluation · addenda
+
+Notes written after the freeze. `protocol.md` is immutable from its registration commit (`b39d8cc`,
+`MANIFEST.sha256`).
+
+## Session 1: JL1EDU gives no evaluation; the Edogawa backup is run (2026-12-03, 14:05 UTC)
+
+- **The frozen runner on JL1EDU.** It ran at 14:02 UTC on the four JL1EDU 6140 segments: 408.8,
+  1,200, 1,200 and 1,172 s. `keyed_listen.py` took about 2 minutes per segment.
+  - **Capture choice:** no segment is valid. Their eligible windows number 0, 0, 2 and 1, where two
+    primary and two secondary windows are needed. The runner stopped at step 2, so no listener ran
+    and nothing was scored.
+- **Why, from the transport alone** (`score_capture.py select`):
+  - **Reception.** Yokohama's reception was poor. Complete groups were 29, 174, 327 and 291, out of
+    timelines of 343, 880, 1,111 and 742 s, and many windows received no data unit at all.
+  - **Content.** From about 13:09 UTC most received words were transform-coded (speech-type share
+    0.00–0.03), so the programme was music. Speech windows occur near 13:05–13:08, 13:26–13:28 and
+    13:52–13:54 UTC.
+- **The Edogawa backup.**
+  - The protocol's Recordings section names Edogawa (7L4IOU) as the backup, used only if no JL1EDU
+    segment qualifies, which is now the case. But `run_capture_eval.sh` handled the `jl1edu-` file
+    prefix only.
+  - It gains an optional fifth argument `RX`, the recording prefix (`edo` for Edogawa). Its default,
+    `jl1edu`, leaves the frozen call unchanged.
+  - Nothing else changes: the same steps, rules, thresholds and success rule. The partner is the same
+    receiver's 6100 kHz segment.
+  - The run: `run_capture_eval.sh work/cap-dec03/raw 20261203T125500Z 20261203T140300Z
+    work/cap-dec03/eval-s1-edo edo`.
+  - Edogawa's session-1 segments are short, because its server dropped the connection every few
+    minutes. Only 20261203T125532Z (365 s) and 20261203T130615Z (363 s) reach 140 s.
+- **If Edogawa gives no evaluation either:** session 2 records from 20:00 UTC (05:00 KST) with the same
+  loops, and is evaluated with the same rules, JL1EDU first.
+
+## Session 1: the Edogawa backup gives no evaluation either (14:07 UTC)
+
+- **Result.** The backup run kept two segments and found 0 eligible windows in each. Session 1 gives
+  **no evaluation**: no listener ran and nothing was scored.
+- **Edogawa's reception that evening was almost nil.**
+  - Segment 20261203T125532Z: 9 complete groups over a 306 s timeline. Only one window has data, 260
+    received words.
+  - Segment 20261203T130615Z: 6 complete groups over a 37 s timeline.
+- **Session 2.**
+  - `work/cap-dec03/start-s2.sh` starts the same four loops at 19:58 UTC, into
+    `work/cap-dec03/raw-s2`, until 23:30 UTC (05:00–08:30 KST).
+  - Session M recorded Edogawa DRM in the same morning hours.
+  - The evaluation is `run_capture_eval.sh work/cap-dec03/raw-s2 20261203T195500Z 20261203T233500Z
+    work/cap-dec03/eval-s2`. The Edogawa backup (`... eval-s2-edo edo`) runs only if that gives no
+    valid segment.
+
+## Amendment 2, before session 2 records (2026-12-03, registered at `f701e2b`, 16:37 UTC)
+
+[`amend2/amendment.md`](amend2/amendment.md) changes how sessions 2–4 are evaluated. It is registered
+in `f701e2b`, the commit that adds `amend2/MANIFEST.sha256`; the drafts before it (from `dbe02ff`) are not.
+- **Alignment centre** from the group-counter clock, checked against the 6140 kHz recording. The
+  frozen centre ignored a late first group, which in session 1 was up to 172 s.
+- **AM reference:** coherent detection on KCBS's own 6100 kHz carrier, about 55 Hz low. In Japan two
+  other stations share 6100 kHz and are often stronger, and they do not carry the DRM programme.
+- **Carrier screen.** It is computed on the AM channel alone, per 60 s block. In every block of the
+  partner, KCBS's line must be at least 20 dB over the median bin and at least 10 dB over any other
+  carrier. Every session-1 segment fails it.
+- **Reference check** before any listener, using only `keyed.wav` and the AM. The alignment peak must
+  reach at least 0.45 rather than the frozen 0.30, and every primary window must reach 0.5 × the peak.
+- **Sessions 3 and 4** on 2026-12-04, at the hours when KCBS's carrier was received:
+  - session 3, 00:25–04:05 UTC;
+  - session 4, 10:25–13:58 UTC.
+- **The first scored run decides,** in this order: session 2 JL1EDU, then Edogawa, then session 3,
+  then session 4. If none scores, the evaluation ends with no evaluation.
+- **Operations.** Restarts, crashes, reruns and run start times follow the amendment.
+- **Who records session 2.** The next working session's container records it. Session 1's
+  `work/cap-dec03/start-s2.sh` waiter was stopped and is not used.
+
+Everything else in `protocol.md` is unchanged. The frozen `run_capture_eval.sh` is not run on session 2.

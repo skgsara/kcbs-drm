@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "received_groups": 265,
+  "seeds": 0,
+  "proposals": 247,
+  "output": {
+    "path": "examples/dec01/b0-carousel/results/runs/SM-6140-del-k3-f50/keys.npz",
+    "keys": 91,
+    "by_provenance": {
+      "seed": 0,
+      "fill": 47,
+      "opening": 0,
+      "phrase": 44,
+      "xorlink": 0
+    },
+    "content_sha256": "50244539135d4aa0774259cbd10c4b788fb6ddb14ab72e708d6a03f18edff888",
+    "content_sha256_definition": "sha256(counters as u32 little-endian || ks (N,16) u8)"
+  },
+  "period": 700,
+  "xorlink": {
+    "enabled": true,
+    "blocked": false,
+    "blocked_detail": null,
+    "rule": "strict2",
+    "links": 0
+  }
+}

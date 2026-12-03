@@ -1,0 +1,240 @@
+{
+  "format": "kcbs-carousel-keys/1",
+  "created": "2026-12-03T09:29:58+00:00",
+  "git_head": "d97961a6c652854981cf1b8a3f1fb0c6791ad95e",
+  "tool": "scripts/recover_carousel_keys.py",
+  "inputs": [
+    {
+      "path": "examples/dec01/b0-carousel/work/run/edits/M-3205-ins-k1-f75.npz",
+      "sha256": "a4ea3c79c20ff3c909b22c17c4d854662e6a7f7b86bcfd332678adf4cb120711"
+    }
+  ],
+  "received_ticks": 3286,
+  "du_conflicts": [],
+  "seeds": 0,
+  "corpus": {
+    "files": [
+      {
+        "path": "contrib/kcbsdrm/reference/items_2026-11-25_1246KST_merged.json",
+        "sha256": "a282808a4e65e7a7baaeac999915075acc11fcc73c545982b44a1308e9cfeeb8"
+      }
+    ],
+    "excluded": [],
+    "texts": 94,
+    "phrases": 2529,
+    "disabled": false
+  },
+  "proposal_cache": null,
+  "received_groups": 1103,
+  "proposals": 965,
+  "proposals_by_class": {
+    "phrase": 532,
+    "fill": 417,
+    "opening": 16
+  },
+  "period": {
+    "mode": "auto",
+    "min_distance": 60,
+    "records_scanned": 247,
+    "distance_histogram_top": [
+      [
+        969,
+        158
+      ],
+      [
+        1938,
+        23
+      ]
+    ],
+    "period": 969,
+    "confirmed": true,
+    "gate_a_recurring_records": {
+      "969": 247,
+      "1938": 226
+    },
+    "gate_a_controls": {
+      "-3": 0,
+      "-2": 0,
+      "-1": 0,
+      "+1": 0,
+      "+2": 0,
+      "+3": 0
+    },
+    "rule": ">= 4 recurring records at P and more than twice the best of P-3/-2/-1/+1/+2/+3"
+  },
+  "link_rule": "strict2",
+  "ambiguous_source_filter": true,
+  "record_backed_sources": true,
+  "carousel_span": 4,
+  "control_offsets": [
+    -3,
+    -2,
+    -1,
+    1,
+    2,
+    3
+  ],
+  "seed_audit": {
+    "seeds_linked": 0,
+    "contradicted": 0,
+    "dropped": [],
+    "rule": "a seed is dropped when the default XOR-link from the other seeds (strict2, ambiguous-source filter, record-backed sources) gives its group a different key"
+  },
+  "status": "ok",
+  "rounds": [
+    {
+      "round": 1,
+      "records": 247,
+      "recurring_records": 247,
+      "pinning_records": 247,
+      "gate_a_added": 613,
+      "trusted": 613,
+      "ambiguous_values": 30,
+      "source_blocks": 1682,
+      "xorlink_candidates": 5,
+      "control_links": {
+        "-3": 0,
+        "-2": 0,
+        "-1": 0,
+        "+1": 0,
+        "+2": 0,
+        "+3": 0
+      },
+      "xorlink_added": 5
+    },
+    {
+      "round": 2,
+      "records": 247,
+      "recurring_records": 247,
+      "pinning_records": 247,
+      "gate_a_added": 0,
+      "trusted": 618,
+      "ambiguous_values": 30,
+      "source_blocks": 1682,
+      "xorlink_candidates": 0,
+      "control_links": {
+        "-3": 0,
+        "-2": 0,
+        "-1": 0,
+        "+1": 0,
+        "+2": 0,
+        "+3": 0
+      },
+      "xorlink_added": 0
+    }
+  ],
+  "records": 247,
+  "recurring_records": 247,
+  "xorlink": {
+    "enabled": true,
+    "blocked": false,
+    "blocked_detail": null,
+    "rule": "strict2",
+    "links": 5
+  },
+  "proposal_overridden": 0,
+  "control_panel": {
+    "strict2|filtered": {
+      "at_period": 0,
+      "controls": {
+        "-3": 0,
+        "-2": 0,
+        "-1": 0,
+        "+1": 0,
+        "+2": 0,
+        "+3": 0
+      }
+    },
+    "strict+second|filtered": {
+      "at_period": 1,
+      "controls": {
+        "-3": 0,
+        "-2": 0,
+        "-1": 0,
+        "+1": 0,
+        "+2": 0,
+        "+3": 0
+      }
+    },
+    "strict|filtered": {
+      "at_period": 1,
+      "controls": {
+        "-3": 0,
+        "-2": 0,
+        "-1": 0,
+        "+1": 0,
+        "+2": 0,
+        "+3": 0
+      }
+    },
+    "upstream|filtered": {
+      "at_period": 1,
+      "controls": {
+        "-3": 0,
+        "-2": 0,
+        "-1": 0,
+        "+1": 0,
+        "+2": 0,
+        "+3": 0
+      }
+    },
+    "strict2|unfiltered": {
+      "at_period": 3,
+      "controls": {
+        "-3": 0,
+        "-2": 0,
+        "-1": 0,
+        "+1": 0,
+        "+2": 0,
+        "+3": 0
+      }
+    },
+    "strict+second|unfiltered": {
+      "at_period": 4,
+      "controls": {
+        "-3": 0,
+        "-2": 0,
+        "-1": 0,
+        "+1": 0,
+        "+2": 0,
+        "+3": 0
+      }
+    },
+    "strict|unfiltered": {
+      "at_period": 4,
+      "controls": {
+        "-3": 0,
+        "-2": 0,
+        "-1": 0,
+        "+1": 0,
+        "+2": 0,
+        "+3": 0
+      }
+    },
+    "upstream|unfiltered": {
+      "at_period": 4,
+      "controls": {
+        "-3": 0,
+        "-2": 2,
+        "-1": 0,
+        "+1": 0,
+        "+2": 2,
+        "+3": 0
+      }
+    }
+  },
+  "note": "Labels for the 16-byte text tail only (ks[0..10] role 0, ks[11..15] role-1 j=0..4). Gate-A keys rest on a CRC-valid record recurring at the carousel period; XOR-link keys on two-displacement 128-bit agreement with record-backed copies and no link at P+-1..3. Seeds are inputs: only the seed audit checks them. Not audio masks.",
+  "output": {
+    "path": "examples/dec01/b0-carousel/results/runs/M-3205-ins-k1-f75/keys.npz",
+    "keys": 618,
+    "by_provenance": {
+      "seed": 0,
+      "fill": 304,
+      "opening": 12,
+      "phrase": 297,
+      "xorlink": 5
+    },
+    "content_sha256": "33d9b138ead8c4784e2b60c615f34a4c4395cef121e4339c2907d123ef9a3a2a",
+    "content_sha256_definition": "sha256(counters as u32 little-endian || ks (N,16) u8)"
+  }
+}

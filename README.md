@@ -6,6 +6,12 @@ DRM service information, checks received data packets, recovers Korean
 scrolling text and decodes supported audio frames using the 3GPP EVS reference
 decoder. Recovery varies with radio reception and the available text evidence.
 
+**December 3: exact audio words from one IQ.** A per-group text-tail key solver now recovers `ks[0..15]` for 93.8% of complete groups (2,272 of 2,423 on the sealed TEST captures, 0 adjudicated errors). It needs no carousel repeats or outside text, so the receiver can decode the exact role-0 EVS words. On the November 28 broadcast, keyed speech scores **0.411 / 0.411 eSTOI** against 0.306 / 0.269 for the shipped estimator. Music does not improve, and the 27 hidden key bytes per group remain unknown. [December 3 handoff](docs/handoff-2026-12-03.md) · [Results and scripts](examples/dec02/README.md)
+
+```sh
+work/venv311/bin/python scripts/keyed_listen.py recording.wav work/keyed-out
+```
+
 [December 2 session handoff, verified IQ audio and next experiments](docs/handoff-2026-12-02.md)
 
 ## Receive a recording from IQ
@@ -113,6 +119,8 @@ python scripts/receive_drm_iq.py examples/receiver-control/counter-discovery/iq4
 **December 1: the key sweep (C) is closed.** No weak or trivially keyed construction reproduces the revealed keystream bytes. That covers about 5.0 × 10^12 tuples in four cipher and generator families, and every 32-bit seed of 18 library random-number generators (5.24 × 10^13 windows as enumerated). All are null and independently reviewed, so the 27 hidden bytes per group are treated as not derivable from the counter. [Key-sweep results](examples/nov30/key-sweep/results.md) · [IQ-only roadmap](docs/iq-only-roadmap.md)
 
 **December 1 session.** The blind TCX20 role-1 rule, A3.1-T version 2, is frozen with a recorded hash. So is E1, its test on broadcast DEV captures with simulated masks. E1 has 1,297 of 2,441 planned instances and is to be resumed; no verdict yet. A mode-aware role-1 fill is also frozen, a carousel-edit test is ready to freeze, and a roles 2–3 design note is complete. The fill and carousel-edit runs wait for E1 and the user's go-ahead. [Start here: status, resume steps and open decisions](docs/handoff-2026-12-01.md)
+
+**December 3 session.** The per-group key solver was frozen before its one sealed TEST run. That run accepted 89.9–95.9% of complete groups per capture. All ten disagreements with the contributed labels were label errors. On November 27 all 285 role-0 words the keyed listener emitted equal the published programme octet for octet. Filling hidden roles 2–3 from neighbouring words lowered speech eSTOI. Role-0 words alone left the November 27 music at 14.28 dB, worse than the estimator's 8.92 dB. The A3 hidden-byte pipelines were developed in "condition B" (text-known role 0 and role-1 j0–j4). That condition now holds live for about 94% of groups, so they can run on real broadcasts next. [Handoff and resume points](docs/handoff-2026-12-03.md)
 
 Download the **23 original radio recordings** individually from the November 28 collection.
 The JSON index gives each recording’s original name, size, SHA-256 and direct download URL.

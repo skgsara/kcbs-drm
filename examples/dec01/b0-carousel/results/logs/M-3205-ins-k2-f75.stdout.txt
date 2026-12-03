@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "received_groups": 1102,
+  "seeds": 0,
+  "proposals": 954,
+  "output": {
+    "path": "examples/dec01/b0-carousel/results/runs/M-3205-ins-k2-f75/keys.npz",
+    "keys": 616,
+    "by_provenance": {
+      "seed": 0,
+      "fill": 302,
+      "opening": 12,
+      "phrase": 296,
+      "xorlink": 6
+    },
+    "content_sha256": "065be208d60e4153985d248b028835df2f84b74c5ab886429f806b95c63a38df",
+    "content_sha256_definition": "sha256(counters as u32 little-endian || ks (N,16) u8)"
+  },
+  "period": 969,
+  "xorlink": {
+    "enabled": true,
+    "blocked": false,
+    "blocked_detail": null,
+    "rule": "strict2",
+    "links": 6
+  }
+}
