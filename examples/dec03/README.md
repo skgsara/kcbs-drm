@@ -13,8 +13,18 @@ On synthetic KCBS-condition speech, recovering them lifts eSTOI from 0.472 to 0.
 the oracle for true j0–j2 and comes within 0.011 of true j0–j4. The fixed-codebook pulse bits cannot
 be recovered, and no fill beats copying them from a neighbour.
 
-The live listener and its frozen protocol are in [live](live/). Everything else here is development
-work:
+**Frozen listener, evaluated once.** The listener in [live](live/) uses solved keys where the LSF
+accept rule passes. It was frozen before evaluation ([protocol](live/protocol.md), commit `a111459`).
+- **November 28 broadcast, against the AM simulcast:** **0.573 / 0.564** eSTOI on the two primary
+  passages, up from 0.411 / 0.411 for the keyed listener.
+  - Shuffled-key control: 0.284 / 0.288.
+  - The no-accept-rule variant: 0.612 / 0.567.
+- **Held-out synthetic reader:** 0.698, up from 0.478.
+
+Both pass the pre-registered success rule. The 0.60 milestone is reached on one passage, and only by
+the variant the rule did not choose.
+
+Everything else here is development work:
 - byte value measured on the real November 28 broadcast;
 - probes on the two DEV captures;
 - a synthetic set with full truth;
@@ -270,3 +280,15 @@ not adopt it ([`combine_top.py`](lsf-pair/combine_top.py)).
 
 The protocol for the one held-out synthetic run and the one November 28 run is
 [live/protocol.md](live/protocol.md).
+
+### Results of the frozen runs
+
+| run | base | `solver_p_g` (primary) | `solver_all_p_g` | shuffled control |
+|---|---|---|---|---|
+| held-out synthetic na02 (eSTOI vs encoder input) | 0.478 | **0.698** | 0.745 | 0.324 |
+| November 28, 57–76 s (eSTOI vs AM) | 0.411 | **0.573** | 0.612 | 0.284 |
+| November 28, 95–114 s | 0.411 | **0.564** | 0.567 | 0.288 |
+
+On November 28, 129 of 211 role-2 and 149 of 210 role-3 LSF keys passed the accept rule (61% / 71%).
+That is more than the DEV proxy's 26–30%: the live geometry has closer anchors and this programme is
+mostly speech. Hidden-role ACELP words raise the kept slots from 6,289 to 10,315 of 14,880.

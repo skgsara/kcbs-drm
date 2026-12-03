@@ -106,3 +106,45 @@ which is within noise. It is not adopted in v1.
   - the 5 s shift control is at or below 0.05 for the primary.
 - The 0.60 speech milestone is reported, not required.
 - Failing either part is reported as a failure of v1. The policy is not re-tuned on these data.
+
+## Results (each run once, after the freeze at `a111459`)
+
+**1. Held-out synthetic na02, 500 groups**
+([log](heldout-na02.log), [scores](scores-heldout-na02.json)).
+- LSF top-1 is 0.956 / 0.944 for roles 2 / 3. The accept rule covers 78.4% / 75.0% of roles at
+  99.7% / 99.2% correct.
+- Pitch: 0.81–0.82 of key bits right on average.
+- Gains: 0.88–0.89 of key bits right on average.
+
+| policy | eSTOI |
+|---|---|
+| `base` | 0.478 |
+| `base_g` | 0.498 |
+| **`solver_p_g` (primary)** | **0.698** |
+| `solver_all_p_g` | 0.745 |
+| `shuffled_all_p_g` | 0.324 |
+| `exact` | 0.960 |
+
+The primary is base + 0.220, against the required +0.10. The shuffled control is below base.
+**Passes.**
+
+**2. November 28 speech** ([scores](scores-nov28.json), [listener report](report-nov28.json)).
+- 229 live groups.
+- LSF keys were solved for 211 / 210 roles (roles 2 / 3), and 129 / 149 passed the accept rule
+  (61% / 71%).
+- eSTOI against the 6100 kHz AM simulcast, with the lag chosen on the secondary panels:
+
+| policy | 57–76 s | 95–114 s | 5 s shift control |
+|---|---|---|---|
+| `base` | 0.411 | 0.411 | 0.028 / −0.029 |
+| `base_g` | 0.423 | 0.425 | 0.028 / −0.018 |
+| **`solver_p_g` (primary)** | **0.573** | **0.564** | 0.009 / −0.014 |
+| `solver_all_p_g` | 0.612 | 0.567 | 0.012 / −0.013 |
+| `shuffled_all_p_g` | 0.284 | 0.288 | 0.004 / −0.008 |
+
+- The primary is base + 0.162 / + 0.153, against the required +0.05.
+- The shuffled control is 0.289 / 0.276 below the primary, against the required 0.05.
+- The primary's shift control is at most 0.009, against the 0.05 limit.
+
+**Passes.** The 0.60 milestone is not reached by the primary (0.573 / 0.564). `solver_all_p_g`, the
+policy the decision rule did not pick, reaches 0.612 on the first panel and 0.567 on the second.
