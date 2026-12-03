@@ -369,12 +369,18 @@ def main():
     print(json.dumps(summary, indent=1))
 
 
-def solve_and_audit(counters, du, model, out, *, min_margin=None, decoder=None, evs=True, alternatives=6):
-    """Solve all groups, audit the best and alternative keys on role 0, write keys npz."""
+def solve_and_audit(counters, du, model, out, *, min_margin=None, decoder=None, evs=True, alternatives=6,
+                    present=None, min_phases=3):
+    """Solve all groups, audit the best and alternative keys on role 0, write keys npz.
+
+    present: optional (N, 3) bool of received phases (default all). Groups with fewer than
+    `min_phases` phases are solved but never accepted.
+    """
     min_margin = ACCEPT_MARGIN if min_margin is None else min_margin
     tails = np.asarray(du)[:, :, 698:714]
-    res = solve_capture(counters, tails, model, alternatives=alternatives)
     n = len(counters)
+    present = np.ones((n, 3), bool) if present is None else np.asarray(present, bool)
+    res = solve_capture(counters, tails, model, alternatives=alternatives, present=present)
     cands = []
     for i, r in enumerate(res):
         cands.append([r['ks']] + [np.frombuffer(bytes.fromhex(x['ks']), np.uint8) for x in r['alternatives']])
@@ -384,7 +390,7 @@ def solve_and_audit(counters, du, model, out, *, min_margin=None, decoder=None, 
         items, own = [], []
         for i, c in enumerate(cands):
             for j, k in enumerate(c):
-                items.append((du[i], k))
+                items.append((du[i], k, present[i]))
                 own.append((i, j))
         fl = role0_flags(items, decoder or TRACED)
         for (i, j), f in zip(own, fl):
@@ -406,14 +412,15 @@ def solve_and_audit(counters, du, model, out, *, min_margin=None, decoder=None, 
                 ks[i] = cands[i][j]
                 choice[i] = j
                 break
-        accepted[i] = choice[i] >= 0 and (margin05[i] >= min_margin or prov[i] == 'idle')
+        accepted[i] = (choice[i] >= 0 and present[i].sum() >= min_phases
+                       and (margin05[i] >= min_margin or prov[i] == 'idle'))
     np.savez_compressed(out, counters=np.asarray(counters, np.uint32), ks=ks, accepted=accepted,
                         candidate_mask=np.repeat(accepted[:, None], 16, axis=1),
                         margin_bytes0_11=margin05, margin=margin, role0_flags_best=best_flags,
-                        choice=choice, provenance=np.array(prov),
+                        choice=choice, provenance=np.array(prov), present=present,
                         model_sha256=hashlib.sha256(model.pmi.tobytes()).hexdigest())
-    return dict(groups=n, accepted=int(accepted.sum()), idle=prov.count('idle'),
-                min_margin=min_margin, evs_audit=evs,
+    return dict(groups=n, complete_groups=int(present.all(1).sum()), accepted=int(accepted.sum()),
+                idle=prov.count('idle'), min_margin=min_margin, min_phases=min_phases, evs_audit=evs,
                 note='accepted = role-0 EVS clean and margin over key bytes 0-11 at or above min_margin; '
                      'evidence, not verification')
 

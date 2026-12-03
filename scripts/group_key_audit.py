@@ -99,9 +99,14 @@ def decode_trace(frames, keep, decoder=TRACED, rate=16):
 
 
 def role0_flags(items, decoder=TRACED):
-    """Number of flagged role-0 words for each (du_row, ks16) item, decoded in one call."""
+    """Number of flagged role-0 words for each (du_row, ks16[, present]) item, decoded in one call.
+
+    present: optional (3,) bool; role-0 words of absent phases are not decoded.
+    """
     frames, keep, owner = [], [], []
-    for n, (du_row, ks16) in enumerate(items):
+    for n, item in enumerate(items):
+        du_row, ks16 = item[0], item[1]
+        present = np.ones(3, bool) if len(item) < 3 or item[2] is None else np.asarray(item[2], bool)
         modes, payload = group_words(du_row)
         plain = unmask(payload, np.asarray(ks16, np.uint8))
         f = np.zeros((60 + SPACER, 33), np.uint8)
@@ -109,6 +114,7 @@ def role0_flags(items, decoder=TRACED):
         f[:60, 1:] = plain
         k = np.zeros(60 + SPACER, bool)
         k[:60:4] = True
+        k[:60] &= np.repeat(present, 20)
         frames.append(f)
         keep.append(k)
         owner.append(np.full(60 + SPACER, n))
