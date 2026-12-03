@@ -29,7 +29,9 @@ Tests (pass criteria from the memo):
       and, on SYN, with the lost phase moved to index % 4 = 0, 2, 3 (coverage).
   T4  planted positive: mode 1 with C replaced by the oracle's core spectrum (after noise filling;
       also before it, H3_T4_SRC=org), on good frames (log only) and on SYN role-1-like lost frames:
-      g_k within +-0.5 dB in bands with pulses; offsets in noise-filled bands reported.
+      g_k within +-0.5 dB in bands with pulses (the memo's rule, judged as pass_); offsets in
+      noise-filled bands reported. Also judged, separately (plumbing_criterion_met): |g_k| <= 0.1 dB in
+      pulse bands the decoder renders at exactly E[k] (no gain tweak, fine gain or noise filling).
   T5  mode 5 (steps 1 and 9, C below bin 568, X above) on every role-1(-like) frame of the stream at
       once: whole-stream PCM within 1 LSB of the stock concealment of the same stream. Reported beside
       it, not part of the criterion: the same runs with the stock float edct() round trip
@@ -482,7 +484,13 @@ def main():
                      literal_criterion_met=bool(literal),
                      plumbing_criterion='|g_k| <= 0.1 dB in pulse bands where the stock decoder renders E[k] exactly '
                                         '(no pulse-density gain tweak, no fine gain, no noise filling in the band)',
-                     plumbing_criterion_met=bool(plumb), pass_=bool(plumb))
+                     plumbing_criterion_met=bool(plumb),
+                     verdict='the literal criterion (the memo\'s pass rule) is not met and pass_ reports that. The shortfall is the '
+                             'codec\'s own rendition of E[k] (pulse-density gain tweak in mdct_spectrum_denorm, fine gains of +-0.45 dB, '
+                             'noise filling; see pulse_components_db), which depends on TCQ and fine-gain bits that role 1 does not '
+                             'have, so the hook cannot reproduce it; memo point B.5 (choice of reference) decides what to do with it. '
+                             'The plumbing criterion isolates the hook: where the decoder renders E[k] exactly, the rescale returns g = 0 dB.',
+                     pass_=bool(literal))
 
     # ------------------------------------------------------------------ T5 evaluation
     t5 = {}
@@ -533,10 +541,13 @@ def main():
                                           arms=info)
 
     res['all_pass'] = all(res[t]['pass_'] for t in ('T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6'))
+    res['all_pass_with_T4_plumbing_criterion'] = all(res[t]['pass_'] for t in ('T0', 'T1', 'T2', 'T3', 'T5', 'T6')) \
+        and res['T4']['plumbing_criterion_met']
     res['commands'] = ['python3 examples/dec03/h3/build_h3.py',
                        'work/venv311/bin/python examples/dec03/h3/plumbing.py --jobs 2']
     OUT_JSON.write_text(json.dumps(res, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o)) + '\n')
-    print(json.dumps({t: res[t]['pass_'] for t in ('T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6')}))
+    print(json.dumps(dict({t: res[t]['pass_'] for t in ('T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6')},
+                          T4_plumbing=res['T4']['plumbing_criterion_met'])))
     if not a.keep_pcm:
         keep = {'stock_syn', 'stock_syn_r1'}
         for k in runs:
