@@ -46,3 +46,19 @@ Notes written after the freeze. `protocol.md` is immutable from its registration
   - The evaluation is `run_capture_eval.sh work/cap-dec03/raw-s2 20261203T195500Z 20261203T233500Z
     work/cap-dec03/eval-s2`. The Edogawa backup (`... eval-s2-edo edo`) runs only if that gives no
     valid segment.
+
+## Amendment 2, before session 2 records (2026-12-03, about 16:00 UTC)
+
+[`amend2/amendment.md`](amend2/amendment.md) changes how sessions 2–4 are evaluated:
+- **Alignment centre** from the group-counter clock. The frozen centre ignored a late first group,
+  which in session 1 was up to 172 s.
+- **AM reference:** coherent detection on KCBS's own 6100 kHz carrier, about 55 Hz low, with a 20 dB
+  carrier screen. In Japan two other stations share 6100 kHz and are often stronger. They do not carry
+  the DRM programme.
+- **Sessions 3 and 4** on 2026-12-04, at the hours when KCBS's carrier was received:
+  - session 3, 00:25–04:05 UTC;
+  - session 4, 10:25–13:58 UTC.
+- **The first run that scores decides,** in this order: session 2 JL1EDU, then Edogawa, then session 3,
+  then session 4.
+
+Everything else in `protocol.md` is unchanged. The frozen `run_capture_eval.sh` is not run on session 2.
