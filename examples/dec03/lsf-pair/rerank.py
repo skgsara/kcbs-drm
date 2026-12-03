@@ -263,7 +263,8 @@ def main():
             conf.append(p.max())
             hit.append(r['top'][int(np.argmax(s))] == r['truth'])
         conf, hit = np.array(conf), np.array(hit)
-        R['learned_conf_curve'] = {f'{q:.1f}': [float(np.mean(conf >= q)), float(hit[conf >= q].mean()) if (conf >= q).any() else None]
+        R['per_role'] = dict(conf=conf.tolist(), hit=hit.astype(int).tolist())
+        R['learned_conf_curve'] = {f'{q:.2f}': [float(np.mean(conf >= q)), float(hit[conf >= q].mean()) if (conf >= q).any() else None]
                                    for q in (0.5, 0.6, 0.7, 0.8, 0.9, 0.95)}
         a1 = np.array([r['acc'] for r in te])
         v1hit = np.array([r['v1'] == r['truth'] for r in te])

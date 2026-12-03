@@ -374,7 +374,8 @@ The re-ranker's softmax probability works as a confidence:
 | accept rule | coverage (12:46 / 04:48) | correct among accepted |
 |---|---|---|
 | v1 (beats the null, halves agree) | 0.30 / 0.26 | 0.966 / 0.902 |
-| re-ranker confidence ≥ 0.9 | 0.74 / 0.74 | 0.972 / 0.952 |
+| re-ranker confidence ≥ 0.95 | 0.74 / 0.74 | 0.972 / 0.952 |
+| re-ranker confidence ≥ 0.9 | 0.76 / 0.76 | 0.950 / 0.947 |
 | re-ranker confidence ≥ 0.7 | 0.86 / 0.80 | 0.900 / 0.930 |
 
 The largest weight is on the inversion count. True LSF vectors have pre-sort inversions in about
