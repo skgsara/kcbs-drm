@@ -1,0 +1,688 @@
+{
+ "phase": "setup",
+ "written_utc": "2026-12-03",
+ "scope": "development only (vb05, am02, hyun02, na02 and the DEV proxy are all development data now); no sealed TEST data, no session-E, November 27/28 or work/cap-dec03 data touched; no frozen file modified",
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "sklearn": "1.9.1",
+  "ffmpeg": "6.1.1-3ubuntu5",
+  "solver_interpreter": "python3 (system)",
+  "listener_interpreter": "work/venv311/bin/python (numpy 1.26.4)",
+  "cpu": "4 cores; four record_ubersdr_iq.py recorders running (~1.5 cores); all runs here under nice -n 19, at most 2 heavy at once; run_capture_eval2 was not running during this phase"
+ },
+ "frozen_inputs_sha256_all_match_live_v3_manifest": {
+  "examples/dec03/lsf-pair/lsf_joint.py": "3b6606e2caf2b2bab0ad6dca92b5bfaf688a5cb1699c65856be38e9ab91e3693",
+  "examples/dec03/lsf-pair/rerank.py": "7ddc24e360222e86c75f5eba2f54c97aa22c0b38cd5b56702cdc037154ddeb00",
+  "examples/dec03/lsf-pair/lsf_solve.py": "360df52393a00320d16ca0e7ca97213f9aeca984b094b830c310edf29851358f",
+  "examples/dec03/lsf-pair/lsf_sweep.py": "588791d0fdb1c2e931914f7b18f8362b52164ad330d0a4db0f9c4376905bee75",
+  "examples/dec03/syn/make_syn.py": "ad48ef8877bf634c0915e72d574ab8bb7d66a95ef5fe2c07c4413321b0e4bc9a",
+  "examples/dec03/syn/syn_listen.py": "351adcbd0742fb2e1b48bb52f86e7ff9576669a6a3c52d76a247d931ddded9a7",
+  "examples/dec03/live-v3/make_vb05.sh": "f55980dbcacc3cda05ecf25bdef4b7d5146d919b6d86add9b91811c9547bf141",
+  "examples/dec03/pitch-byte/pitch_solve.py": "a78bdf7dfbd69d53e45e4f145e0642e152c63a36a064f5198a46aab6fa29fae1",
+  "examples/dec03/gain-bytes/gain_solve.py": "84af0be84e67709094e9f0b29b41b84e8186296d1223dfc31ab59cfad8688a94",
+  "scripts/group_key_audit.py": "595ec3b2c2965a975f1bb3e0a1ea10c1504ab3dd9dcdb22672aafd328918c2f6",
+  "scripts/mask_method_params.py": "1cb1f7947a14dc69e6d9daace0cf8b7bbfd8b424ffde4068a49a3208a0e65922",
+  "work/dec03-lsf/EVS_dec_lsfsweep": "7b87d9d68b5347d9c4328b88a79944a653478344e85e3abadb8a90f5aa9e27c8",
+  "work/evs_gcc_independent/EVS_cod": "7c2b1467b51e44974ca1f04245d3c7ce48d3dba7f08ac802ccf8ca56862a82c0",
+  "work/devsets/devvals.npz": "1b03924fd59c0760d2a7a841b0a297386c2c3b1a78d5c8c06ffedea328a0d6e1",
+  "work/devsets/dev1246.npz": "fde67df9c4de9cd9ca629fbcdcf8bd86859c53faf519a238ebb1d04ee058376e",
+  "work/devsets/dev0448.npz": "1ad50661478596c03d155dfbe2a4e739546c7e94d29d532569fd765e8e520253",
+  "work/dec03-rerank/model-v3-signed-nostatic.pkl": "33327126991e8ffa0da81bc3a7094f2444cdd1007d14461b236b11de6e467c6f",
+  "work/dec03-rerank/rerank-cv-v3.json": "2892f08ba98b171476a97180829503b23fa265a9734e293a189509c11af85969"
+ },
+ "built": {
+  "files_sha256": {
+   "examples/dec03/v4-k64/lsf_joint_k.py": "6e6456ed92f65e22feff6da884b172ec41fc64f8f798d35198ecd13ae74d320e",
+   "examples/dec03/v4-k64/rerank_k.py": "15daabf2676310d9e29376880a360b3d9a7cdc966da711d9f3c9d7030e492233",
+   "examples/dec03/v4-k64/compare_runs.py": "6ec1f9600dbe4afb76740eb4aa66fca4dfe2467c58249aff43b649dbd2247ae2",
+   "examples/dec03/v4-k64/rerank_regress.py": "7131e87bedb7d6efef77537e72f23094039181f6a84fc898b36922aad5466ac0",
+   "examples/dec03/v4-k64/run_k64.sh": "0bd4080b886f9d40b4795aff2a1874761371a12d714dcf13a2648b013b1bf6a6"
+  },
+  "lsf_joint_k.py": "copy of lsf-pair/lsf_joint.py with the per-role body in solve_role(); --chain-k default 32 and every other default as frozen; saved top_keys/top_S/top_chain are max(32,K) wide; extra x_ arrays (x_K, x_top_rank, x_top_util, x_top_p, x_pick_rank, x_v1_rank, x_truth_rank, x_truth_ngt, x_truth_nge; with --emulate-k also x_e_k0/k1/conf/v1_k0/v1_k1/truth_in_top/src); --no-extra drops them; --emulate-k K' --emulate-out/--emulate-cands write the exact K' run in the frozen format. Imports lsf_solve and lsf_sweep read-only from examples/dec03/lsf-pair (sys.dont_write_bytecode set, no __pycache__ written there).",
+  "rerank_k.py": "copy of lsf-pair/rerank.py: features() builds (K, n_feat) for any K (default 32, rows past the real top-K NaN); --k K restricts saved roles to their first K candidates by table rank and then recomputes the v1 pick and v1 accept rule on those K as lsf_joint.py would (runs without --rerank only, asserted); --data DIR replaces work/dec03-rerank; rank() = rank_from_F(rank_features()). cand_features() and the fit are unchanged.",
+  "compare_runs.py": "array-by-array npz comparison, cands pickle comparison, and the offline K'-from-K check",
+  "rerank_regress.py": "frozen rerank.py (read-only import, module ROOT pointed at a scratch root) vs rerank_k.py: CV, fit, apply",
+  "run_k64.sh": "measurement runner for one synthetic set: K=64 search (two 250-group halves, v3 model) with exact K=32 emulation, pitch/gain once, merged joint64.npz / joint32.npz, LSF summary (fixed/lost, truth table ranks), syn_listen.py for both; checks pgrep -f run_capture_eval2 before heavy steps"
+ },
+ "regression": {
+  "verdict": "PASS: at K=32 the copies reproduce the frozen code bit for bit, and a K=64 run reproduces the K=32 run exactly (byte-identical npz and cands pickle)",
+  "dev_slice": {
+   "command_frozen": "python3 examples/dec03/lsf-pair/lsf_joint.py dev work/devsets/dev1246.npz OUT --roles 1 --groups 20 --exclude-gids 0:622 --rerank work/dec03-rerank/model-v3-signed-nostatic.pkl --save-cands CANDS",
+   "frozen_vs_copy_k32_noextra": {
+    "a": "work/v4-k64/reg/frozen32.npz",
+    "b": "work/v4-k64/reg/copy32n.npz",
+    "sha_a": "ffa634db8e5afbe07e464ca05f1b28f74ea6c2ad4952409e6fe2285b6650d15f",
+    "sha_b": "ffa634db8e5afbe07e464ca05f1b28f74ea6c2ad4952409e6fe2285b6650d15f",
+    "byte_identical": true,
+    "all_common_arrays_equal": true,
+    "only_in_b": [],
+    "only_in_a": [],
+    "arrays_equal": {
+     "gid": true,
+     "role": true,
+     "k0": true,
+     "k1": true,
+     "t0": true,
+     "t1": true,
+     "nframes": true,
+     "smax": true,
+     "null_max": true,
+     "null_q95": true,
+     "flips": true,
+     "j0_marg_best": true,
+     "j0_marg_margin": true,
+     "ev": true,
+     "od": true,
+     "truth_score": true,
+     "table_best": true,
+     "chain_margin": true,
+     "truth_in_top": true,
+     "top_keys": true,
+     "top_S": true,
+     "top_chain": true,
+     "conf": true,
+     "v1_k0": true,
+     "v1_k1": true
+    }
+   },
+   "frozen_vs_copy_k32_noextra_cands": {
+    "a": "/home/user/kcbs-drm/work/v4-k64/reg/frozen32-cands.pkl",
+    "b": "/home/user/kcbs-drm/work/v4-k64/reg/copy32n-cands.pkl",
+    "sha_a": "fd08a32a73c5101251d088e6381913843a4473a9e242d491abb9fad18235f69f",
+    "sha_b": "fd08a32a73c5101251d088e6381913843a4473a9e242d491abb9fad18235f69f",
+    "byte_identical": true,
+    "n_roles": [
+     20,
+     20
+    ],
+    "all_equal": true
+   },
+   "frozen_vs_copy_k32_with_extras": {
+    "a": "work/v4-k64/reg/frozen32.npz",
+    "b": "work/v4-k64/reg/copy32x.npz",
+    "sha_a": "ffa634db8e5afbe07e464ca05f1b28f74ea6c2ad4952409e6fe2285b6650d15f",
+    "sha_b": "77d070ad69d6630c5f325989a43aad789a1dae968a21ebe1429cd47918466543",
+    "byte_identical": false,
+    "all_common_arrays_equal": true,
+    "only_in_b": [
+     "x_K",
+     "x_top_rank",
+     "x_top_util",
+     "x_top_p",
+     "x_pick_rank",
+     "x_v1_rank",
+     "x_truth_rank",
+     "x_truth_ngt",
+     "x_truth_nge"
+    ],
+    "only_in_a": [],
+    "arrays_equal": {
+     "gid": true,
+     "role": true,
+     "k0": true,
+     "k1": true,
+     "t0": true,
+     "t1": true,
+     "nframes": true,
+     "smax": true,
+     "null_max": true,
+     "null_q95": true,
+     "flips": true,
+     "j0_marg_best": true,
+     "j0_marg_margin": true,
+     "ev": true,
+     "od": true,
+     "truth_score": true,
+     "table_best": true,
+     "chain_margin": true,
+     "truth_in_top": true,
+     "top_keys": true,
+     "top_S": true,
+     "top_chain": true,
+     "conf": true,
+     "v1_k0": true,
+     "v1_k1": true
+    }
+   },
+   "frozen_vs_copy_k32_with_extras_cands": {
+    "a": "/home/user/kcbs-drm/work/v4-k64/reg/frozen32-cands.pkl",
+    "b": "/home/user/kcbs-drm/work/v4-k64/reg/copy32x-cands.pkl",
+    "sha_a": "fd08a32a73c5101251d088e6381913843a4473a9e242d491abb9fad18235f69f",
+    "sha_b": "fd08a32a73c5101251d088e6381913843a4473a9e242d491abb9fad18235f69f",
+    "byte_identical": true,
+    "n_roles": [
+     20,
+     20
+    ],
+    "all_equal": true
+   },
+   "frozen_k32_vs_k64_emulated_k32": {
+    "a": "work/v4-k64/reg/frozen32.npz",
+    "b": "work/v4-k64/reg/k64-e32.npz",
+    "sha_a": "ffa634db8e5afbe07e464ca05f1b28f74ea6c2ad4952409e6fe2285b6650d15f",
+    "sha_b": "ffa634db8e5afbe07e464ca05f1b28f74ea6c2ad4952409e6fe2285b6650d15f",
+    "byte_identical": true,
+    "all_common_arrays_equal": true,
+    "only_in_b": [],
+    "only_in_a": [],
+    "arrays_equal": {
+     "gid": true,
+     "role": true,
+     "k0": true,
+     "k1": true,
+     "t0": true,
+     "t1": true,
+     "nframes": true,
+     "smax": true,
+     "null_max": true,
+     "null_q95": true,
+     "flips": true,
+     "j0_marg_best": true,
+     "j0_marg_margin": true,
+     "ev": true,
+     "od": true,
+     "truth_score": true,
+     "table_best": true,
+     "chain_margin": true,
+     "truth_in_top": true,
+     "top_keys": true,
+     "top_S": true,
+     "top_chain": true,
+     "conf": true,
+     "v1_k0": true,
+     "v1_k1": true
+    }
+   },
+   "frozen_k32_vs_k64_emulated_k32_cands": {
+    "a": "/home/user/kcbs-drm/work/v4-k64/reg/frozen32-cands.pkl",
+    "b": "/home/user/kcbs-drm/work/v4-k64/reg/k64-e32-cands.pkl",
+    "sha_a": "fd08a32a73c5101251d088e6381913843a4473a9e242d491abb9fad18235f69f",
+    "sha_b": "fd08a32a73c5101251d088e6381913843a4473a9e242d491abb9fad18235f69f",
+    "byte_identical": true,
+    "n_roles": [
+     20,
+     20
+    ],
+    "all_equal": true
+   },
+   "offline_k32_from_k64_saved_arrays": {
+    "roles": 20,
+    "same_state_roles": 20,
+    "mismatches": {},
+    "all_equal": true
+   },
+   "rerun_with_final_files": {
+    "copy_k32_noextra": {
+     "a": "work/v4-k64/reg/frozen32.npz",
+     "b": "work/v4-k64/reg/final/c32n.npz",
+     "sha_a": "ffa634db8e5afbe07e464ca05f1b28f74ea6c2ad4952409e6fe2285b6650d15f",
+     "sha_b": "ffa634db8e5afbe07e464ca05f1b28f74ea6c2ad4952409e6fe2285b6650d15f",
+     "byte_identical": true,
+     "all_common_arrays_equal": true,
+     "only_in_b": [],
+     "only_in_a": [],
+     "arrays_equal": {
+      "gid": true,
+      "role": true,
+      "k0": true,
+      "k1": true,
+      "t0": true,
+      "t1": true,
+      "nframes": true,
+      "smax": true,
+      "null_max": true,
+      "null_q95": true,
+      "flips": true,
+      "j0_marg_best": true,
+      "j0_marg_margin": true,
+      "ev": true,
+      "od": true,
+      "truth_score": true,
+      "table_best": true,
+      "chain_margin": true,
+      "truth_in_top": true,
+      "top_keys": true,
+      "top_S": true,
+      "top_chain": true,
+      "conf": true,
+      "v1_k0": true,
+      "v1_k1": true
+     }
+    },
+    "k64_emulated_k32": {
+     "a": "work/v4-k64/reg/frozen32.npz",
+     "b": "work/v4-k64/reg/final/k64-e32.npz",
+     "sha_a": "ffa634db8e5afbe07e464ca05f1b28f74ea6c2ad4952409e6fe2285b6650d15f",
+     "sha_b": "ffa634db8e5afbe07e464ca05f1b28f74ea6c2ad4952409e6fe2285b6650d15f",
+     "byte_identical": true,
+     "all_common_arrays_equal": true,
+     "only_in_b": [],
+     "only_in_a": [],
+     "arrays_equal": {
+      "gid": true,
+      "role": true,
+      "k0": true,
+      "k1": true,
+      "t0": true,
+      "t1": true,
+      "nframes": true,
+      "smax": true,
+      "null_max": true,
+      "null_q95": true,
+      "flips": true,
+      "j0_marg_best": true,
+      "j0_marg_margin": true,
+      "ev": true,
+      "od": true,
+      "truth_score": true,
+      "table_best": true,
+      "chain_margin": true,
+      "truth_in_top": true,
+      "top_keys": true,
+      "top_S": true,
+      "top_chain": true,
+      "conf": true,
+      "v1_k0": true,
+      "v1_k1": true
+     }
+    },
+    "cands_copy": {
+     "a": "/home/user/kcbs-drm/work/v4-k64/reg/frozen32-cands.pkl",
+     "b": "/home/user/kcbs-drm/work/v4-k64/reg/final/c32n-cands.pkl",
+     "sha_a": "fd08a32a73c5101251d088e6381913843a4473a9e242d491abb9fad18235f69f",
+     "sha_b": "fd08a32a73c5101251d088e6381913843a4473a9e242d491abb9fad18235f69f",
+     "byte_identical": true,
+     "n_roles": [
+      20,
+      20
+     ],
+     "all_equal": true
+    },
+    "cands_emulated": {
+     "a": "/home/user/kcbs-drm/work/v4-k64/reg/frozen32-cands.pkl",
+     "b": "/home/user/kcbs-drm/work/v4-k64/reg/final/k64-e32-cands.pkl",
+     "sha_a": "fd08a32a73c5101251d088e6381913843a4473a9e242d491abb9fad18235f69f",
+     "sha_b": "fd08a32a73c5101251d088e6381913843a4473a9e242d491abb9fad18235f69f",
+     "byte_identical": true,
+     "n_roles": [
+      20,
+      20
+     ],
+     "all_equal": true
+    }
+   },
+   "k64_vs_k32_on_this_slice": "top-1 0.90 vs 0.85 (one role fixed: truth at table rank 36, picked at K=64 with conf 1.0); truth in top-K 0.95 vs 0.90"
+  },
+  "syn_slice_vb05_10_groups_roles_2_3": {
+   "command_frozen": "python3 examples/dec03/lsf-pair/lsf_joint.py syn work/syn/vb05/syn.npz OUT --roles 2,3 --skip 0 --groups 10 --rerank work/dec03-rerank/model-v3-signed-nostatic.pkl",
+   "frozen_vs_copy_k32_with_extras": {
+    "a": "work/v4-k64/timing/f32.npz",
+    "b": "work/v4-k64/timing/t32.npz",
+    "sha_a": "af6bcb90b02bcce34d1500436c4913dbf09c7599be6d7a5b3cf4b92f2eb2b50e",
+    "sha_b": "00f2d26f2377c33115799642bd204615728cb982b9ddd6875ed8a9bfb3fcac31",
+    "byte_identical": false,
+    "all_common_arrays_equal": true,
+    "only_in_b": [
+     "x_K",
+     "x_top_rank",
+     "x_top_util",
+     "x_top_p",
+     "x_pick_rank",
+     "x_v1_rank",
+     "x_truth_rank",
+     "x_truth_ngt",
+     "x_truth_nge"
+    ],
+    "only_in_a": [],
+    "arrays_equal": {
+     "gid": true,
+     "role": true,
+     "k0": true,
+     "k1": true,
+     "t0": true,
+     "t1": true,
+     "nframes": true,
+     "smax": true,
+     "null_max": true,
+     "null_q95": true,
+     "flips": true,
+     "j0_marg_best": true,
+     "j0_marg_margin": true,
+     "ev": true,
+     "od": true,
+     "truth_score": true,
+     "table_best": true,
+     "chain_margin": true,
+     "truth_in_top": true,
+     "top_keys": true,
+     "top_S": true,
+     "top_chain": true,
+     "conf": true,
+     "v1_k0": true,
+     "v1_k1": true
+    }
+   },
+   "frozen_k32_vs_k64_emulated_k32": {
+    "a": "work/v4-k64/timing/f32.npz",
+    "b": "work/v4-k64/timing/t64-e32.npz",
+    "sha_a": "af6bcb90b02bcce34d1500436c4913dbf09c7599be6d7a5b3cf4b92f2eb2b50e",
+    "sha_b": "af6bcb90b02bcce34d1500436c4913dbf09c7599be6d7a5b3cf4b92f2eb2b50e",
+    "byte_identical": true,
+    "all_common_arrays_equal": true,
+    "only_in_b": [],
+    "only_in_a": [],
+    "arrays_equal": {
+     "gid": true,
+     "role": true,
+     "k0": true,
+     "k1": true,
+     "t0": true,
+     "t1": true,
+     "nframes": true,
+     "smax": true,
+     "null_max": true,
+     "null_q95": true,
+     "flips": true,
+     "j0_marg_best": true,
+     "j0_marg_margin": true,
+     "ev": true,
+     "od": true,
+     "truth_score": true,
+     "table_best": true,
+     "chain_margin": true,
+     "truth_in_top": true,
+     "top_keys": true,
+     "top_S": true,
+     "top_chain": true,
+     "conf": true,
+     "v1_k0": true,
+     "v1_k1": true
+    }
+   },
+   "offline_k32_from_k64_saved_arrays": {
+    "roles": 18,
+    "same_state_roles": 18,
+    "mismatches": {},
+    "all_equal": true
+   },
+   "note": "no role-2 pick differed between K=32 and K=64 in these 10 groups, so the K' track was not needed here"
+  },
+  "k_prime_track_test_vb05_40_groups": {
+   "commands": [
+    "lsf_joint_k.py syn work/syn/vb05/syn.npz OUT --roles 2,3 --skip 10 --groups 40 --rerank MODEL --chain-k 4 --emulate-k 1 --emulate-out E1 --save-cands C --emulate-cands E1C",
+    "lsf_joint_k.py syn ... --chain-k 1 --no-extra --save-cands C1"
+   ],
+   "purpose": "exercise the cross-role path: group 14 role 2 picked (100,11) at K=4 but (113,25) at K=1, so role 3 was re-solved on the K=1 track",
+   "k1_vs_emulated": {
+    "a": "work/v4-k64/reg/track-k1.npz",
+    "b": "work/v4-k64/reg/track-k4-e1.npz",
+    "sha_a": "8962d82363a4dbe51fb707ce71072754b11c5be8dd612584b18b9306177e8f61",
+    "sha_b": "8962d82363a4dbe51fb707ce71072754b11c5be8dd612584b18b9306177e8f61",
+    "byte_identical": true,
+    "all_common_arrays_equal": true,
+    "only_in_b": [],
+    "only_in_a": [],
+    "arrays_equal": {
+     "gid": true,
+     "role": true,
+     "k0": true,
+     "k1": true,
+     "t0": true,
+     "t1": true,
+     "nframes": true,
+     "smax": true,
+     "null_max": true,
+     "null_q95": true,
+     "flips": true,
+     "j0_marg_best": true,
+     "j0_marg_margin": true,
+     "ev": true,
+     "od": true,
+     "truth_score": true,
+     "table_best": true,
+     "chain_margin": true,
+     "truth_in_top": true,
+     "top_keys": true,
+     "top_S": true,
+     "top_chain": true,
+     "conf": true,
+     "v1_k0": true,
+     "v1_k1": true
+    }
+   },
+   "k1_vs_emulated_cands": {
+    "a": "/home/user/kcbs-drm/work/v4-k64/reg/track-k1-cands.pkl",
+    "b": "/home/user/kcbs-drm/work/v4-k64/reg/track-k4-e1-cands.pkl",
+    "sha_a": "27956ed89779d49429462f89fdae68c487df32f942992492a8410f0b15fbfae6",
+    "sha_b": "27956ed89779d49429462f89fdae68c487df32f942992492a8410f0b15fbfae6",
+    "byte_identical": true,
+    "n_roles": [
+     74,
+     74
+    ],
+    "all_equal": true
+   },
+   "offline_k1_from_k4_saved_arrays": {
+    "roles": 74,
+    "same_state_roles": 73,
+    "mismatches": {},
+    "all_equal": true
+   },
+   "note": "offline restriction is exact for the 73 same-state roles; the 74th (group 14 role 3) is exactly what --emulate-k re-solves"
+  },
+  "rerank_k": {
+   "inputs": "20 + 20 DEV roles (dev1246 --exclude-gids 0:622, dev0448 --exclude-gids 622:1805), lsf_joint_k.py --chain-k 64 without --rerank, with exact K=32 emulation (work/v4-k64/reg/dev64mini, dev32mini)",
+   "options": "--signed --drop static (the v3 recipe)",
+   "results": {
+    "k32": {
+     "cv_bytes_equal": true,
+     "cv_parsed_equal": true,
+     "model_bytes_equal": true,
+     "apply_bytes_equal": true,
+     "apply_pick_arrays_equal": {
+      "k0": true,
+      "k1": true,
+      "conf": true,
+      "v1_k0": true,
+      "v1_k1": true,
+      "gid": true,
+      "role": true,
+      "t0": true,
+      "t1": true
+     }
+    },
+    "k32r": {
+     "cv_bytes_equal": true,
+     "cv_parsed_equal": true,
+     "model_bytes_equal": true,
+     "apply_bytes_equal": false,
+     "apply_pick_arrays_equal": {
+      "k0": true,
+      "k1": true,
+      "conf": true,
+      "v1_k0": true,
+      "v1_k1": true,
+      "gid": true,
+      "role": true,
+      "t0": true,
+      "t1": true
+     }
+    }
+   },
+   "cv_pooled": {
+    "frozen": {
+     "n": 40,
+     "v1": 0.475,
+     "chain": 0.475,
+     "table": 0.475,
+     "chain_05table": 0.475,
+     "learned": 0.6,
+     "truth_in_top": 0.9,
+     "only_prior": 0.075,
+     "only_static": 0.35,
+     "only_pair": 0.45
+    },
+    "k32": {
+     "n": 40,
+     "v1": 0.475,
+     "chain": 0.475,
+     "table": 0.475,
+     "chain_05table": 0.475,
+     "learned": 0.6,
+     "truth_in_top": 0.9,
+     "only_prior": 0.075,
+     "only_static": 0.35,
+     "only_pair": 0.45
+    },
+    "k32r": {
+     "n": 40,
+     "v1": 0.475,
+     "chain": 0.475,
+     "table": 0.475,
+     "chain_05table": 0.475,
+     "learned": 0.6,
+     "truth_in_top": 0.9,
+     "only_prior": 0.075,
+     "only_static": 0.35,
+     "only_pair": 0.45
+    },
+    "k64": {
+     "n": 40,
+     "v1": 0.475,
+     "chain": 0.475,
+     "table": 0.475,
+     "chain_05table": 0.475,
+     "learned": 0.65,
+     "truth_in_top": 0.95,
+     "only_prior": 0.025,
+     "only_static": 0.375,
+     "only_pair": 0.5
+    }
+   },
+   "note": "k32 = rerank_k.py on the K=32 files, k32r = rerank_k.py --k 32 on the K=64 files; CV JSON and fitted model pickle are byte-identical to the frozen rerank.py in both cases; apply picks/conf identical (the k32r apply file also carries the 64-wide and x_ arrays, hence not byte-identical). k64 is a smoke test of CV/fit at K=64."
+  },
+  "runner_smoke_test": "bash examples/dec03/v4-k64/run_k64.sh work/syn/vb05/syn.npz work/v4-k64/smoke 2 (4 groups, pitch/gain pre-seeded): completed, rc 0"
+ },
+ "emulation_method": {
+  "within_a_role": "Everything before the chain re-score is independent of K (both rounds' tables, S, the round-1 key, the null, the split halves; flips and smax depend only on S and the pick). The candidates are top = argsort(-S.ravel())[:K], a prefix of one full argsort, so the K=32 candidates are exactly the K=64 candidates with table rank < 32, in the same order (ties included). Each candidate's chain score, decoded chain, BER/inversion counts and re-ranker features are computed from that candidate alone, so they are bitwise equal. K=32 v1 pick = top[argsort(-top_chain[:32])[0]] (chain_margin from the same order); K=32 re-ranker pick = argmax of softmax(x_top_util[:32]) and conf = that probability (verified bit-exact, conf included); truth in top-32 = x_truth_rank < 32.",
+  "across_roles": "Role 3 is decoded on top of role 2's chosen key. Where role 2's K=32 pick differs from its K=64 pick, role 3's tables, S and candidates differ, so role 3 at K=32 cannot be read off the K=64 run. lsf_joint_k.py --emulate-k 32 therefore keeps a K=32 track and re-solves role 3 at K=32 on it (x_e_src = 1), one extra role search for each such group. With --emulate-k no separate K=32 runs are needed; --emulate-out is the K=32 run's output, byte-identical to a frozen --chain-k 32 run.",
+  "offline_without_emulate_k": "exact for every role whose group state is the same: role 2 always, role 3 where role 2's K=32 and K=64 picks agree (compare_runs.py offline). DEV CV runs have one role (role 1), so restriction is always exact there; rerank_k.py --k 32 recomputes the v1 pick and accept rule as lsf_joint.py does.",
+  "caveats": [
+   "rerank_k.py --k K' and apply --k need runs made without --rerank (asserted); syn runs with --rerank are covered by --emulate-k instead",
+   "offline rerank_k.py apply on a roles-2,3 run is exact for role 2 only: role 3 was searched on the in-run role-2 pick",
+   "live (hidden_listen_v2.py) inputs have no truth: x_truth_* are meaningless there, and a K=64 live listener would need its own copy of hidden_listen_v2.py calling lsf_joint_k.py --chain-k 64"
+  ]
+ },
+ "synthetic_sets": {
+  "vb05": {
+   "builder": "bash examples/dec03/live-v3/make_vb05.sh; python3 -I examples/dec03/syn/make_syn.py work/syn/vb05/src.wav 600 2026120395 work/syn/vb05/syn.npz",
+   "sources": {
+    "work/syn/dl-voa/ep0.mp3": "b290d5775f380a9c0e27278cdef12b7a010dd3c179c356da49b2f2ac808027a2",
+    "work/syn/dl-voa/ep1.mp3": "e87aaa74e8a4b36b78468181b218770f57f28d26f8553971d4ac3ba1a4bc52b7",
+    "work/syn/dl-voa/ep2.mp3": "9e09c42082c38be7d9f9e48be623721253053f886932eb01da407160657e62f1",
+    "work/syn/dl-voa/ep3.mp3": "38f20235dd6b217e23aea96adf04861e9abf5d22cb1dd61ea89e9dc20af6d259",
+    "work/syn/dl-voa/ep4.mp3": "00d9b682763632f4c5926696acbe8a847431e8feb6f51afea5e9fe3d55cdf6a6"
+   },
+   "src_wav": "dc3405253d70dc9bf322ac8c032ddad67c87ae576d498ce20acf237ba84e6090",
+   "syn_npz": "5c44f77e51fa8970bd9f297609a7f0a3e36f92c7fe13ae25136e41199dcbff0e",
+   "verified": "all five episodes, src.wav (dc340525) and syn.npz (5c44f77e) match live-v3/MANIFEST.sha256",
+   "groups": 500,
+   "acelp_frac": 0.9467,
+   "note": "the feed copy work/syn/dl-voa/feed8419.xml (46787e72) was not re-fetched: make_vb05.sh hardcodes the five episode URLs, so the build does not read it"
+  },
+  "am02": {
+   "builder": "curl https://archive.org/download/animal_meeting_1509_librivox/animalmeeting_02_ahn_128kb.mp3 -> work/syn/dl-am02/src.mp3; python3 -I examples/dec03/syn/make_syn.py work/syn/dl-am02/src.mp3 600 2026120397 work/syn/am02/syn.npz",
+   "src_mp3": "26ed4b9f2bb190cf004d4633ef53ead66421fc1cc6f7e9953f118c193cc78950",
+   "src_sha1": "5dad6d868462dd52a1545536a5391a13675dc0c7",
+   "syn_npz": "798746842d723f60a117d80c141409965803f29614d5efa73b11afcba15a4ee8",
+   "verified": "src.mp3 (26ed4b9f, SHA-1 5dad6d86) and syn.npz (79874684) match live-v2/MANIFEST.sha256 and the protocol",
+   "groups": 500,
+   "acelp_frac": 0.9958
+  },
+  "na02": {
+   "builder": "curl https://archive.org/download/short_stories_na_1412_librivox/shortstories_2_na_128kb.mp3 -> work/syn/dl-na02/src.mp3; python3 -I examples/dec03/syn/make_syn.py work/syn/dl-na02/src.mp3 600 2026120399 work/syn/na02/syn.npz",
+   "src_mp3": "801731847099f20a6d3faf5080b6b0c7e1630cf30124342d99585e6f9225f666",
+   "syn_npz": "9f439e56ce6811db86014a3a262e902f27a86e368f6a51f29d6cdb2cfae180f1",
+   "verified": "src.mp3 (80173184) and syn.npz (9f439e56) match live/MANIFEST.sha256",
+   "groups": 500,
+   "acelp_frac": 0.9999
+  },
+  "hyun02": {
+   "builder": "curl https://archive.org/download/short_stories_hyun_1411_librivox/short_stories_02_hyun_128kb.mp3 -> work/syn/dl-hyun02/src.mp3; python3 -I examples/dec03/syn/make_syn.py work/syn/dl-hyun02/src.mp3 600 2026120302 work/syn/hyun02/syn.npz",
+   "src_mp3": "68f07d5ca8677317590af0fc1dd5b8634ae0749ba1bbddc3965962f73086f1fc",
+   "syn_npz": "985076f7787b33d5d2e3677cfff37e2fe825b6616909b958129e7ccbe20399dc",
+   "groups": 500,
+   "acelp_frac": 0.9048,
+   "verified": "no project-pinned SHA-256 exists for hyun02 (source or syn.npz); the source matches archive.org's own SHA-1 becc4c96 / MD5 a35c100e (work/syn/dl-hyun02-meta/files.xml). syn.npz is unverified against a pin; its eSTOI/LSF numbers can be checked against the hyun02 development results instead"
+  },
+  "downloads": "each in its own new directory (work/syn/dl-*), read only by ffmpeg; make_syn.py run with python3 -I; no blocked hosts"
+ },
+ "timings": {
+  "conditions": "nice -n 19, two runs concurrent, four live recorders using ~1.5 cores",
+  "syn_vb05_10_groups_roles_2_3_rerank_v3": {
+   "k32_copy_s": 48.4,
+   "k64_with_emulate32_s": 61.7,
+   "k32_frozen_s": 48.2,
+   "k1_40_groups_s": 160.2,
+   "k4_40_groups_s": 165.9,
+   "per_group_s": {
+    "K=1": 4.0,
+    "K=4": 4.15,
+    "K=32": 4.8,
+    "K=64": 6.2
+   },
+   "note": "the two-round 65,536-key sweep costs ~4.0 s per group (2 roles) at any K; the chain decode + re-ranker features add ~20 ms per candidate per role"
+  },
+  "dev_20_roles_role_1": {
+   "k32_rerank_frozen_s": 50.3,
+   "k32_rerank_copy_s": 51.6,
+   "k64_rerank_emulate32_s": 60.7,
+   "k64_no_rerank_emulate32_s": [
+    50.8,
+    48.6
+   ]
+  },
+  "other_10_groups": {
+   "pitch_solve_s": 0.3,
+   "gain_solve_s": 21.6,
+   "syn_listen_6_policies_s": 2.7
+  }
+ },
+ "estimates_500_groups_per_set": {
+  "lsf_k64_with_exact_k32": "500 x 6.2 s = ~51 min of one process; ~26 min wall as two 250-group halves; plus ~2.4 s per group whose role-2 pick changes (K=32 track), expected under a minute",
+  "lsf_k32_alone_for_reference": "500 x 4.8 s = ~40 min of one process; ~20 min wall in halves (not needed: the K=64 run writes the exact K=32 result)",
+  "pitch_gain_listen": "pitch < 1 min; gain_solve at most ~18 min (linear from 10 groups, which include its DEV training); syn_listen ~2-3 min per joint file (two per set)",
+  "per_set_run_k64_sh": "~45-50 min with 2 heavy processes; ~75-80 min if run_capture_eval2 is running (1 at a time)",
+  "two_sets_vb05_am02": "~1.5-1.7 h (2 heavy) or ~2.5 h (1 heavy)",
+  "dev_proxy_k64_with_exact_k32": "490 roles x ~2.5 s = ~20 min of one process; ~12 min wall with the two captures in parallel; rerank_k.py CV and fit a few minutes each",
+  "disk": "per set ~0.25 GB of K=64 cands pickles + ~0.6 GB of listener WAV/G.192 output; DEV ~0.2 GB; well under the 8 GB cap"
+ },
+ "measurement_commands": {
+  "before_each_heavy_step": "pgrep -f run_capture_eval2  (if it prints anything: one heavy process at a time; run_k64.sh checks this itself)",
+  "1_synthetic_sets_one_after_the_other": [
+   "bash examples/dec03/v4-k64/run_k64.sh work/syn/vb05/syn.npz work/v4-k64/vb05",
+   "bash examples/dec03/v4-k64/run_k64.sh work/syn/am02/syn.npz work/v4-k64/am02"
+  ],
+  "1_check": "work/v4-k64/vb05/joint32.npz is v3 exactly as frozen; its summary should reproduce examples/dec03/live-v3/heldout-vb05.log (role 2 / 3 top-1 0.951 / 0.918, v1 pick 0.914 / 0.922, accepted 0.973 / 0.979; eSTOI base 0.4698, solver_p_g 0.7159, solver_all_p_g 0.7176, shuffled_all_p_g 0.3344, exact 0.9405). K=64 vs K=32 per role: summary.txt (fixed/lost, truth table rank < 32 / < 64, accepted and correct among accepted at conf >= 0.7) and listen32.log / listen64.log",
+  "1_optional": [
+   "bash examples/dec03/v4-k64/run_k64.sh work/syn/hyun02/syn.npz work/v4-k64/hyun02   # syn.npz hash not pinned; compare with the hyun02 dev check in live-v3/protocol.md (v3: 0.974 / 0.954)",
+   "bash examples/dec03/v4-k64/run_k64.sh work/syn/na02/syn.npz work/v4-k64/na02"
+  ],
+  "2_dev_proxy_both_in_parallel": [
+   "mkdir -p work/v4-k64/dev64 work/v4-k64/dev32",
+   "PYTHONDONTWRITEBYTECODE=1 nice -n 19 python3 examples/dec03/v4-k64/lsf_joint_k.py dev work/devsets/dev1246.npz work/v4-k64/dev64/joint-dev1246-r1.npz --roles 1 --exclude-gids 0:622 --chain-k 64 --save-cands work/v4-k64/dev64/cands-dev1246-r1.pkl --emulate-k 32 --emulate-out work/v4-k64/dev32/joint-dev1246-r1.npz --emulate-cands work/v4-k64/dev32/cands-dev1246-r1.pkl > work/v4-k64/dev64/dev1246.log 2>&1",
+   "PYTHONDONTWRITEBYTECODE=1 nice -n 19 python3 examples/dec03/v4-k64/lsf_joint_k.py dev work/devsets/dev0448.npz work/v4-k64/dev64/joint-dev0448-r1.npz --roles 1 --exclude-gids 622:1805 --chain-k 64 --save-cands work/v4-k64/dev64/cands-dev0448-r1.pkl --emulate-k 32 --emulate-out work/v4-k64/dev32/joint-dev0448-r1.npz --emulate-cands work/v4-k64/dev32/cands-dev0448-r1.pkl > work/v4-k64/dev64/dev0448.log 2>&1",
+   "sha256sum work/v4-k64/dev32/*   # informative: pinned work/dec03-rerank/{joint,cands}-dev*-r1 hashes are in live-v3/MANIFEST.sha256 (fc3b2c16, a3cbf62d, 1df4d6aa, b5497247); the original command line was not recorded, so a mismatch alone is not a failure"
+  ],
+  "3_reranker": [
+   "PYTHONDONTWRITEBYTECODE=1 nice -n 19 python3 examples/dec03/v4-k64/rerank_k.py work/v4-k64/dev32/cv-v3.json --signed --drop static --data work/v4-k64/dev32   # must equal work/dec03-rerank/rerank-cv-v3.json (pooled learned 0.829, truth in top 0.943)",
+   "PYTHONDONTWRITEBYTECODE=1 nice -n 19 python3 examples/dec03/v4-k64/rerank_k.py work/v4-k64/dev64/cv-v3-k32r.json --signed --drop static --k 32 --data work/v4-k64/dev64   # must equal the line above",
+   "PYTHONDONTWRITEBYTECODE=1 nice -n 19 python3 examples/dec03/v4-k64/rerank_k.py work/v4-k64/dev64/cv-v3-k64.json --signed --drop static --k 64 --data work/v4-k64/dev64   # K=64 CV (weights refitted per fold on 64 candidates)",
+   "PYTHONDONTWRITEBYTECODE=1 nice -n 19 python3 examples/dec03/v4-k64/rerank_k.py fit work/v4-k64/dev32/model-check.pkl --signed --drop static --data work/v4-k64/dev32   # SHA-256 must be 33327126... (the v3 model)",
+   "PYTHONDONTWRITEBYTECODE=1 nice -n 19 python3 examples/dec03/v4-k64/rerank_k.py fit work/v4-k64/dev64/model-v3-k64fit.pkl --signed --drop static --k 64 --data work/v4-k64/dev64   # optional K=64-trained model; MODEL=... bash run_k64.sh ... to use it in-search"
+  ],
+  "note_cpu": "run step 2 while no synthetic set is running (it is 2 heavy processes); everything under nice -n 19"
+ }
+}
