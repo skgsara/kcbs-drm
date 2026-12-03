@@ -21,6 +21,77 @@
 5. **Run a one-day identifiability census on pseudo-hidden role 1 before building anything.**
    If pitch continuity alone does not put the true j2 first in most voiced-rich groups, stop.
 
+## Update · the December 3 byte-value measurement narrows the target to six bytes
+
+The experiment session measured, on the real November 28 broadcast, what a neighbour-filled
+masked byte costs in exact ACELP role-0 words (the byte is taken from the role-1 word after it).
+Primary-panel eSTOI against AM, baseline 0.411 / 0.411. I read j0–j2 in
+`examples/dec03/byte-value/scores.json` on `claude/confident-feynman-iuicnp`; the other rows are
+as reported to me.
+
+| replaced | eSTOI | loss |
+|---|---|---|
+| j0 | 0.301 / 0.321 | about 0.10 |
+| j1 | 0.358 / 0.359 | about 0.05 |
+| j2 | 0.373 / 0.392 | about 0.03 |
+| j3 | 0.410 / 0.404 | none |
+| j4 | 0.404 / 0.408 | none |
+| j0 and j1 | 0.282 / 0.301 | about 0.12 |
+| j0–j4 | 0.257 / 0.285 | about 0.14 |
+
+**What it settles.**
+- The scope is j0–j2 of roles 2 and 3: `ks[22..24]` and `ks[33..35]`. j3, j4 and the late bytes
+  are filled. This drops the `Q_i[p4]` table, step 2's "j4 given j2", and the j4 pitch-bit row
+  of the policy table.
+- For intelligibility the LSF bytes dominate, and j0 matters about twice as much as j1. This is
+  the opposite order from A1's energy-based map, where j2 was the must-exact byte.
+- A wrong j0 or j1 in one frame in four costs a quarter of the baseline score, so a wrong LSF
+  commit is clearly worse than abstaining. Concealment stays the fallback.
+
+**What it does not settle: the cost of a wrong j2.** The test understates it, for two reasons.
+A neighbour's pitch byte is a favourable wrong value, because adjacent lags are close in voiced
+speech; a wrong *key* byte applies one fixed XOR to all 15 frames and gives unrelated lags.
+And eSTOI is largely insensitive to pitch, while A1 measured 45–57 EERF for a random wrong j2.
+So I keep "commit or conceal, never guess" for j2. To price it properly, repeat the same
+experiment with one random XOR per group and byte, which is exactly what a false accept does.
+That run also gives the eSTOI cost per false accept, from which a tolerable false-accept rate
+follows instead of being assumed.
+
+**Prioritised design for the six bytes.** Per role there are two decisions.
+
+| | LSF pair (j0, j1) | pitch byte (j2) |
+|---|---|---|
+| hypotheses | 65,536, joint | 256 |
+| evidence | pre-reorder ordering, index validity, trajectory to anchored neighbours, forward link into the next role 0, selector-bit rate | lag transition to the neighbour's contour, weighted by first-subframe pitch gain |
+| needs neighbours | partly: ordering and validity are self-contained | entirely |
+| needs state | LSF predictor memory | none (if 1.1 confirms) |
+| value (this measurement) | high | low on eSTOI, unpriced otherwise |
+| order of work | first | second |
+
+1. **Build the LSF pair first.** It carries most of the measured value and has two terms that
+   need no neighbour and no density model, so it can be tested before any training.
+2. **Decide the pair hierarchically for confidence, exhaustively for search.** Search all 65,536
+   keys. Then report three decisions: the j0 byte (marginalised over j1), the j1 byte given j0,
+   and each bit's flip margin. Since j0 is worth twice j1, a role with j0 committed and j1 at
+   its best-scoring value is still worth decoding; the reverse is not.
+3. **Role 2 before role 3**, as before. Role 3's LSF evidence improves once role 2's LSF is
+   committed (its predictor memory becomes exact), and the role-3 → role-0 forward link is the
+   only term that tests role 3 against a fully exact frame.
+4. **Decode gate per role:** j0 committed and j2 committed. Otherwise conceal the role's ACELP
+   frames. If the random-XOR run shows a wrong j2 is cheap on real audio, relax the j2 half of
+   the gate; do not relax it on this measurement alone.
+5. **Controls, unchanged from section 2**, applied per decision: the per-frame random-mask null,
+   shifted context, wrong text key, planted positive, and the split-half audit on real hidden
+   roles. Add the random-XOR cost run above as the control that prices an error.
+6. **First experiment, revised:** on the DEV fit split, pseudo-hide role 1's j0–j2 and report the
+   true key's rank for the (j0, j1) pair under the ordering term alone, then with trajectory
+   added, and for j2 under the lag transition. If the ordering term alone ranks the true pair
+   in the top few of 65,536 on speech groups, the LSF half of the problem is in good shape.
+
+One caution on reading the table: the replaced frames were exact role-0 words whose own late
+bytes were right. A real role-2 or role-3 frame will also have filled late bytes, so the gain
+from committing j0–j2 there is not simply the inverse of these losses.
+
 ## What I verified and what I did not
 
 - **Verified by reading (this container):** the December 3 handoff, the dec02 README, the A1 and
