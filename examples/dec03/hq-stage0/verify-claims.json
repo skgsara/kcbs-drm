@@ -1,0 +1,302 @@
+{
+ "memo_commit": "ee6495f",
+ "method": "three independent read-only agents, each asked to refute; EVS TS 26.443 16.3.0 source at work/ref/evs/src/c-code",
+ "groups": [
+  {
+   "key": "field-map",
+   "claims": [
+    {
+     "id": "a",
+     "claim": "For an HQ_CORE low-rate frame at 13.2 kb/s SWB, the signalling read before hq_core_dec() is 7 bits, word bits 0-6.",
+     "verdict": "confirmed",
+     "evidence": "lib_com/bitstream.c:709-711 (13200 -> MODE1). mdct_switching_dec (bitstream.c:976-1003) reads ahead through decision_matrix_core_dec (bitstream.c:852-960) and then rewinds next_bit_pos unless the HQ/TCX bit selects TCX_20. decision_matrix_dec.c:152 (total_brate < 24.4k, so the ACELP table path is taken) and :197 (start_idx += get_next_indice(st, nBits)). rom_com.c:69-80: 'ACELP_13k20, 5', and SIG2IND(LR_MDCT, SWB, 0, 0) is entry 31 (11111), with rf bit 0. decision_matrix_dec.c:383 get_next_indice_tmp(st,1) skips the HQ/TCX core-switching flag at word bit 5 (bitstream.c:324-331 only advances the pointer). :387 reads core_switching_flag at word bit 6. :389-401 reads a last_L_frame bit only if that flag is 1. :407 reads bandwidth bits only above 16.4 kb/s. getPartialCopyInfo/get_rfFlag (bitstream.c:1797-1830) use get_indice, which does not advance the pointer. core_switching_dec.c has no get_next_indice call. hq_core_dec.c:80 'num_bits -= st->next_bit_pos' gives 264-7 = 257.",
+     "notes": "Exactly: bits 0-4 = 5-bit ACELP signalling index 31 (LR_MDCT, SWB). Bit 5 = HQ/TCX flag (0 for HQ). Bit 6 = ACELP->HQ core_switching_flag. Valid only when core_switching_flag = 0, i.e. mode byte 0xF8/0xF9. With the flag set (0xFA/0xFB) a 1-bit last_L_frame flag follows at word bit 7, so the signalling is 8 bits."
+    },
+    {
+     "id": "b",
+     "claim": "hqswb_clas is 2 bits at word bits 7-8; there is no HqVoicing bit at this rate.",
+     "verdict": "confirmed",
+     "evidence": "hq_lr_dec.c:94-99: if bwidth==SWB && bwe_br in {HQ_16k40, HQ_13k20}, 'hqswb_clas = get_next_indice(st,2)'. bwe_br = st->core_brate (hq_lr_dec.c:93) = total_brate - extl_brate (decision_matrix_dec.c:370). extl_brate stays 0 for HQ because every extension-layer branch requires core==ACELP_CORE. hq_core_dec.c:86-97: HqVoicing is read only if !core_switching_flag && core_brate > MINIMUM_RATE_TO_ENCODE_VOICING_FLAG (cnst.h:1767, 45000). No other read happens between decision_matrix_dec and hq_lr_dec. Class codes: cnst.h:1420-1423 (NORMAL=0, TRANSIENT=1, HARMONIC=2, HVQ=3).",
+     "notes": "High bit = word bit 7 (last bit of the mode byte), low bit = payload bit 0 (top bit of j0), as the memo says. 0xF8 means class 0 or 1. 0xF9 means class 2 or 3. In a core-switching frame the class sits at word bits 8-9, entirely inside j0."
+    },
+    {
+     "id": "c1",
+     "claim": "deng_cmode is 1 bit at word bit 9, read first in band_energy_dequant().",
+     "verdict": "confirmed",
+     "evidence": "hq_lr_dec.c:116-147: hq2_core_configure, get_usebit_npswb and the prev_SWB_peak_pos reset read no bits. hq_lr_dec.c:150 calls band_energy_dequant, which reads deng_cmode first (hq_lr_dec.c:1093, BITS_DE_CMODE=1, cnst.h:1049).",
+     "notes": ""
+    },
+    {
+     "id": "c2",
+     "claim": "Envelope, deng_cmode=1, not transient: 1 mode bit, a 5-bit first index, 21 Huffman codes, then 22 LSBs (one per band) as the last 22 bits.",
+     "verdict": "confirmed",
+     "evidence": "small_symbol_dec (hq_lr_dec.c:902-935) calls decode_envelope_indices (hq_env_dec.c:31-35): LCmode = get_next_indice(BITS_DE_HMODE=1), then difidx[0] = 5 bits (BITS_DE_FCOMP). If LCmode=0, hdecnrm_context codes N-1 = 21 bands (hdecnrm.c:173-205). If LCmode=1, hdecnrm_resize codes 21 bands (hdecnrm.c:207-266). Then hq_lr_dec.c:919-924 reads 22 one-bit LSBs after all MSB codes. 22 bands: rom_com.c:14222. Running sum: hq_lr_dec.c:1123-1127.",
+     "notes": "The 'mode bit' is the Huffman-mode bit LCmode at word bit 10. deng_cmode itself is bit 9. The first index sits at word bits 11-15. Two different Huffman schemes are possible (context, or resized unary-plus-sign); the memo does not name them, but its layout is right."
+    },
+    {
+     "id": "c3",
+     "claim": "Envelope, deng_cmode=1, transient: 8 bands, 1 mode bit, 5 bits, 7 Huffman codes, no LSBs. Also: a wrong j0 top bit turns a 22-band frame into an 8-band one.",
+     "verdict": "refuted",
+     "evidence": "hq2_core_com.c:214-222: for is_transient, '*bands = NUM_TIME_SWITCHING_BLOCKS * bands_sh' with NUM_TIME_SWITCHING_BLOCKS=4 (cnst.h:1436) and bands_sh=8 (xcore_config_32kHz_013200bps_short, rom_com.c:14224). So bands=32. hq2_bit_alloc.c special-cases 'is_transient && bands == 32'. band_energy_dequant(…, bands=32, …) calls small_symbol_dec_tran, then decode_envelope_indices(st,0,32,…,LOW_RATE_HQ_CORE_TRAN): 1 LCmode bit, 5-bit first index, then 31 codes from hdecnrm_tran (LCmode=1) or hdecnrm_context (LCmode=0). There are no LSBs (hq_lr_dec.c:870-893).",
+     "notes": "The correct layout is 32 bands (4 sub-blocks x 8): 1 LCmode bit, 5 bits, 31 Huffman codes, no LSBs. Energies are then reordered by reverse_transient_frame_energies. A wrong j0 top bit on an 0xF8 frame turns the 22-band layout into a 32-band one, not an 8-band one. The memo's own trace (TRANSIENT pointer up to 102) fits 31 codes, not 7."
+    },
+    {
+     "id": "c4",
+     "claim": "deng_cmode=0 (large_symbol_dec): mode bits, optional 7-bit absolute indices, then one Huffman code per band in band order, and in one sub-mode a block of LSBs.",
+     "verdict": "partly",
+     "evidence": "hq_lr_dec.c:960-1063. Read order: ns2mode (1 bit). If ns2mode=0: ns2mode0 and ns2mode1 (1+1 bits). When ns2mode1=1 there is a 5-bit outlier position (BITS_DE_8SPOS, cnst.h:1059) before the 7-bit absolute value(s) (BITS_ABS_ENG=7). When ns2mode0=1, band 0 is also coded as a 7-bit absolute value. Absolutely coded bands get no Huffman code (loops skip pos_outlyer, and band 0 when ns2mode0=1). If ns2mode=1: a 3-bit basic_shift (BITS_MAX_DEPTH), 22 Huffman codes, then 22 x basic_shift LSB bits (0-7 each).",
+     "notes": "The memo leaves out the 5-bit outlier-position field and the 3-bit shift field. 'One Huffman code per band' is wrong for bands coded absolutely. The general shape (mode bits, optional absolutes, Huffman in band order, an LSB block in one sub-mode) is right."
+    },
+    {
+     "id": "d1",
+     "claim": "p2a flags: 5 flags (last 5 bands), NORMAL only.",
+     "verdict": "confirmed",
+     "evidence": "hq_lr_dec.c:173-189. HARMONIC: set_s(p2a_flags, 1, har_bands), all 22 flags set to 1 with no bits read. Other classes: p2a_threshold_dequant (hq_lr_dec.c:1153-1174) reads p2a_bands bits. Long config p2a_bands=5 (rom_com.c:14222), so bands 17-21. TRANSIENT short config p2a_bands=0 (rom_com.c:14224), so 0 bits are read and all 32 flags are set to 1.",
+     "notes": "TRANSIENT does call the read function, but with p2a_bands=0 it reads nothing. For an invalid class 3 (bits '11', e.g. a wrong j0 top bit on an 0xF9 frame) the decoder would read 5 flags."
+    },
+    {
+     "id": "d2",
+     "claim": "Band-shortening flags: 0-4, one per last-4 band whose p2a flag is 1, NORMAL only.",
+     "verdict": "confirmed",
+     "evidence": "hq_lr_dec.c:130-133: flag_spt=1 only for HQ_NORMAL (SWB, non-transient, 13.2/16.4). hq_lr_dec.c:199-205 calls spt_shorten_domain_set_dec, which reads 1 bit for each k in bands-4..bands-1 (18-21) with p2a_flags[k]==1 and subtracts 1 from bit_budget (hq_lr_dec.c:1272-1279). Read after the 5 p2a flags.",
+     "notes": "Shortened widths come from bw_SPT_tbl (hq2_core_com.c:415-445), so the widths do not depend on peak positions; only the bin placement does."
+    },
+    {
+     "id": "e1",
+     "claim": "The TCQ block is bit_budget bits and always consumes exactly its budget.",
+     "verdict": "confirmed",
+     "evidence": "tcq_core_dec.c:143-152: nb_bytes = bit_budget>>3 bytes and k = bit_budget mod 8 bits are pulled with get_next_indice into a private buffer pbs before ar_decoder_start (:167). These are the only get_next_indice calls in the file. The arithmetic decoder works only on pbs (two zero flush bytes appended, :155-161), so st->next_bit_pos advances by exactly bit_budget, whatever the arithmetic decoder actually uses.",
+     "notes": "bit_budget here is the value after hq2_bit_alloc, which can lower it for NORMAL (hq2_bit_alloc.c:946-961). It is clamped to 0 if negative, with BER_detect (hq_lr_dec.c:768-772). The 'about 150-185' size is the memo's trace data and cannot be checked from source. The formula for NORMAL is 240 - E + R - S - F."
+    },
+    {
+     "id": "e2",
+     "claim": "Fine gains: Ngq = 4 bands x 1 bit.",
+     "verdict": "confirmed",
+     "evidence": "rom_com.c:14222/14224: gqlevs=2, Ngq=4 for both the long and short 13.2 kb/s SWB configs. hq_lr_dec.c:170 gqbits = log2(gqlevs) = 1. Read loop at hq_lr_dec.c:1233-1235, after TCQ (hq_lr_dec.c:787).",
+     "notes": "The 4 bands are the four with the largest allocation (k_sort[bands-4..bands-1])."
+    },
+    {
+     "id": "e3",
+     "claim": "Extension: lag indices for NORMAL are 2+2+1+1, one per last-4 band whose flag is 0; HARMONIC has 1+1 lag bits plus a 2-bit noise gain.",
+     "verdict": "partly",
+     "evidence": "Bit widths: bits_lagIndices_modeNormal = {2,2,1,1} (rom_com.c:12642) and bits_lagIndices_mode0_Har = {1,1} (rom_com.c:12660). DecodeSWBGenericParameters (swb_bwe_dec_lr.c:31-46) is driven by hf_parinitiz: nBands_search is 4 for NORMAL and 2 for HARMONIC. The HARMONIC 2-bit gain is read at swb_bwe_dec_lr.c:125, after the lags. The extension runs only for NORMAL or HARMONIC (hq_lr_dec.c:806). BUT hq2_bit_alloc.c:941-961 (NORMAL, num_bits < HQ_16k40_BIT = 328, hq2_bit_alloc.c:19): when the allocation converges, any last-4 band with p2a_flag=1 and Rk=0 has its flag reset to 0 in place, and bit_budget is lowered by that band's lag bits. swb_bwe_dec_lr receives the same p2a_flags array (hq_lr_dec.c:811).",
+     "notes": "The 'flag' that decides the lag reads is the p2a flag after allocation, not the transmitted one. The transmitted flags plus return_bits_normal2 (swb_bwe_com_lr.c:1759-1774) give only a lower bound on the lag-bit count. To find the real count, a receiver must run hq2_bit_alloc. Its inputs are the envelope, ebits, the flags and the table-based shortened widths, all of which are known without TCQ."
+    },
+    {
+     "id": "e4",
+     "claim": "The last three fields are right-aligned: the pointer always ends at word bit 264. With 6 lag bits, fine gains are word bits 254-257 and lag indices are 258-263 (clear octet 31).",
+     "verdict": "confirmed",
+     "evidence": "Budget identity, for non-switching frames with no error exit. Envelope accounting is exact: hcode_l counts bits as they are read for context Huffman (hdecnrm.c:20-33) and large_symbol_dec. resize_huffsizn (rom_com.c:12905) matches hdecnrm_resize's actual bit use (k+2 bits for k<=8, 10/11/11 for temp 6/5/25). huffsizn_tran (rom_com.c:12923) matches hdecnrm_tran (2/2/2/3/4/5/6/7/8/9 bits). E (ebits) is integer and ceil'd (hq_lr_dec.c:171). Totals: NORMAL 7+2+E+5+S+(240-E+R-S-F)+4+(6-R+F) = 264. HARMONIC 7+2+E+(247-E)+4+4 = 264 (hq2_bit_alloc_har takes bit_budget by value). TRANSIENT 7+2+E+(251-E)+4 = 264, with no extension.",
+     "notes": "It holds for all three valid classes. The tail positions differ by class. NORMAL with L lag bits: fine gains at 260-L..263-L. HARMONIC: fine gains 256-259, lags 260-261, gain 262-263. TRANSIENT: fine gains are the last 4 bits, 260-263. Exceptions where the tail stops short of 264: early returns on a band-energy range failure or bit_budget<2 (hq_lr_dec.c:152-160, 208-213), the bit_budget<0 clamp, and core-switching frames (see f). The memo's statement that 254-257 is two bits of j10 and two of octet 31 checks out (j10 = word bits 248-255)."
+    },
+    {
+     "id": "f",
+     "claim": "Core switching: in the first HQ frame after ACELP, core_switching_hq_prepare_dec() changes num_bits before the envelope is read, which moves everything (marked inferred in the memo).",
+     "verdict": "confirmed",
+     "evidence": "hq_core_dec.c:66-80: the call comes before 'num_bits -= next_bit_pos' and before hq_lr_dec. core_switching_dec.c:614-684 only does arithmetic on *num_bits: -1 LP flag, -ACB_bits_tbl, -gain_bits_tbl(TRANSITION), -FCB_bits_tbl, and -(NOOFGAINBITS1+AUDIODELAYBITS) = -12 for SWB. core_switching_dec.c contains no get_next_indice, so it reads no bits. The subtracted bits are read AFTER hq_core_dec: evs_dec.c:224 core_switching_post_dec, then core_switching_dec.c:425 acelp_core_switch_dec, then decod_gen_voic_core_switch (acelp_core_switch_dec.c:122) and the BWE delay and gain reads (acelp_core_switch_dec.c:207-208). The start shift comes from decision_matrix_dec.c:389-401, the extra last_L_frame bit.",
+     "notes": "The memo is right but names only one of the mechanisms. In an 0xFA/0xFB frame: signalling is 8 bits, hqswb_clas is at word bits 8-9, deng_cmode at 10. HQ's num_bits drops, and the HQ fields end before ACELP-subframe and BWE bits that fill the end of the word. Reading the tables for 0xFA at 13.2 kb/s (cbrate 13200, ACB idx 208 = 10, gain idx 212 = 6, FCB idx 208 = 36): about 1+10+6+36+12 = 65 bits. HQ would then end near word bit 199, and the last 12 bits are BWE delay and gain, not lag indices. I did not trace this. The table entries may be off if lp_filt_exc_dec does not read the LP flag at this rate. 0xFB uses the 16 kHz tables."
+    },
+    {
+     "id": "g",
+     "claim": "Empirical columns of the table: envelope 'word bits 10 to 53-137' and TCQ 'about 150-185'.",
+     "verdict": "unverifiable",
+     "evidence": "These are trace statistics, not facts of the source. They fit the budget formula (NORMAL TCQ = 240 - E + R - S - F) and the max-pointer table (138 after the envelope, i.e. last bit 137). The envelope starts at 10 only in the sense that LCmode is word bit 10.",
+     "notes": "Not checked by running anything (the task was read-only)."
+    }
+   ],
+   "extra_findings": [
+    "The design rule 'H3 needs none of the allocation' does not hold, and neither does design point 1 (set st->next_bit_pos = 264 minus a lag-bit count taken from the flags). In NORMAL frames hq2_bit_alloc (lib_com/hq2_bit_alloc.c:941-961) can reset a top-4 p2a flag from 1 to 0 when that band gets no allocation, and then moves its 2/2/1/1 lag bits out of the TCQ budget. The extension then reads that extra lag index and fills that band. A role-1 H3 receiver must run hq2_bit_alloc, which is deterministic and needs no TCQ data, to learn the lag count and the fine-gain position. Using only the transmitted flags can put the read pointer 1-6 bits too late.",
+    "Summary item 2 says the band-shortening flags decide how many lag bits are read. They do not, directly: lag reads depend only on the p2a flags of bands 18-21 after allocation. The shortening flags change band_width before hq2_bit_alloc, so they can influence the flag reset indirectly.",
+    "TRANSIENT frames have 32 bands (4 x 8), not 8. This affects the envelope layout and the 'wrong j0 top bit' failure mode (22 bands become 32).",
+    "There is a fourth layout: hqswb_clas = 3 (HQ_HVQ). It occurs if j0's top bit is wrong on an 0xF9 (HARMONIC) frame. The decoder does not reject it: 22 bands, no lag reserve, 5 p2a flags read, no shortening flags, no extension. The total is still 264 (7+2+E+5+(246-E)+4). A wrong j0 bit on 0xF9 therefore gives a silent misparse, not a BER exit.",
+    "Mode bytes 0xFC-0xFF (word bit 5 = 1) are TCX_20 frames: mdct_switching_dec switches them to MODE2. They are not HQ. 0xFA/0xFB are ACELP->HQ core-switching HQ frames with 8 signalling bits, consistent with the memo's note that 0xFA differs in its first seven bits.",
+    "get_next_indice (lib_com/bitstream.c:264-291) does not advance the pointer when a read would pass bit 264; it sets BER_detect and returns 0. If a wrong key or misparse inflates ebits, later reads stop advancing and the pointer can end short of 264. The pointer-based eligibility rule is unaffected as long as it is applied before the TCQ step."
+   ]
+  },
+  {
+   "key": "class-and-modes",
+   "claims": [
+    {
+     "id": "a1",
+     "claim": "Bits 0-6 of a 13.2 kb/s HQ word are signalling read before hq_core_dec() (7 bits), and hqswb_clas is word bits 7-8.",
+     "verdict": "partly",
+     "evidence": "Paths are under work/ref/evs/src/c-code. bitstream.c:704-706: codec_mode=MODE1 at 13200. bitstream.c:976-1012 (mdct_switching_dec): mdct_sw_enable=MODE1 and a read-ahead with decision_matrix_core_dec. decision_matrix_dec.c:152-155: below 24.4k core=ACELP_CORE, so no core bit. decision_matrix_dec.c:194-213: nBits=acelp_sig_tbl entry, which is 5 at 13.2k (rom_com.c:70). The 32 entries at rom_com.c:71-81 put SIG2IND(LR_MDCT,SWB,0,0) at index 31 (11111), so coder_type=LR_MDCT(6), core=HQ_CORE, bwidth=SWB. Index 30 (11110) is LR_MDCT WB and 29 (11101) is LR_MDCT NB. decision_matrix_dec.c:380-383: bit 5 is the HQ/TCX flag, skipped with get_next_indice_tmp; bitstream.c:925-930 makes it TCX_20_CORE when it is 1. decision_matrix_dec.c:387: bit 6 is core_switching_flag. decision_matrix_dec.c:389-401: only when that flag is 1, bit 7 is last_L_frame. decision_matrix_dec.c:407: bandwidth bits only above 16.4k. hq_core_dec.c:83-86: HqVoicing only when !core_switching_flag && core_brate>45000 (cnst.h:1767). hq_lr_dec.c:96-98: SWB at 13.2k reads hqswb_clas=get_next_indice(st,2). get_next_indice is MSB first (bitstream.c:282-286), and octets unpack MSB first (bitstream.c:53-62, mask 0x80). The encoder index order matches: IND_ACELP_SIGNALLING, IND_MDCT_CORE, IND_BWE_FLAG, IND_HQ_SWITCHING_FLG, IND_LAST_L_FRAME (cnst.h:219-223), then IND_HQ2_SWB_CLAS (cnst.h:307); encoder side at decision_matrix_enc.c:496-536 and hq_lr_enc.c:180.",
+     "notes": "True only when core_switching_flag=0 (mode octets 0xF8/0xF9). When the flag is 1 (0xFA/0xFB) the signalling is 8 bits (0-7) and hqswb_clas is word bits 8-9."
+    },
+    {
+     "id": "a2",
+     "claim": "'The class straddles the mode byte': hqswb_clas's high bit is the mode octet's last bit and its low bit is payload bit 0 (top bit of j0).",
+     "verdict": "partly",
+     "evidence": "Holds for core_switching_flag=0. The 7 signalling bits leave word bit 7 (LSB of the mode octet) as the class MSB, and word bit 8 = payload bit 0 = MSB of payload octet 0 = j0 (KEYED octet 0) as the class LSB (hq_lr_dec.c:98; MSB-first reads at bitstream.c:282-286). For 0xFA/0xFB, bit 7 is consumed by last_L_frame (decision_matrix_dec.c:394), so the whole 2-bit class is payload bits 0-1, the top two bits of j0.",
+     "notes": "In 0xFA/0xFB frames the mode octet carries no class information at all."
+    },
+    {
+     "id": "a3",
+     "claim": "Mode octet 0xF8 can be HQ_NORMAL or HQ_TRANSIENT; the clear mode byte does not separate them, j0 does.",
+     "verdict": "confirmed",
+     "evidence": "0xF8 = 11111|0|0|0: index 31 = LR_MDCT SWB (HQ_CORE), HQ/TCX flag 0, no ACELP->HQ switch, class MSB 0. hqswb_clas is therefore 00 (HQ_NORMAL=0) or 01 (HQ_TRANSIENT=1), set by j0's MSB (hq_lr_dec.c:98-105; cnst.h:1420-1421). is_transient=1 only for class 1 (hq_lr_dec.c:101-105)."
+    },
+    {
+     "id": "a4",
+     "claim": "Mode octet 0xF9 is HARMONIC.",
+     "verdict": "partly",
+     "evidence": "0xF9 = 11111|0|0|1, so the class is 10 (HQ_HARMONIC=2) or 11 (3 = HQ_HVQ's value), set by j0's MSB. At 13.2k the LR encoder only writes HQ_TRANSIENT, or the output of peak_avrg_ratio, which returns only HQ_NORMAL or HQ_HARMONIC (hq_lr_enc.c:166-180; hq_classifier_enc.c:128,191). So 11 never occurs in a compliant 13.2 stream, and every valid 0xF9 frame is HARMONIC. The decoder does not reject class 3. It parses it as a 22-band non-transient frame: no get_usebit_npswb reservation and no flag_spt (hq_lr_dec.c:122-133), 5 p2a bits read (hq_lr_dec.c:181-184), no return_bits_normal2, generic hq2_bit_alloc, and no swb_bwe_dec_lr extension (hq_lr_dec.c:806, 829-833). No BER flag is raised unless the range or bit_budget checks fire.",
+     "notes": "For roles 0-1, j0 is known, so this is moot there. For hidden roles a wrong j0 MSB on 0xF9 gives this off-spec class-3 parse, not NORMAL."
+    },
+    {
+     "id": "a5",
+     "claim": "Constant values HQ_NORMAL/HQ_TRANSIENT/HQ_HARMONIC/HQ_HVQ.",
+     "verdict": "confirmed",
+     "evidence": "cnst.h:1420-1423: HQ_NORMAL 0, HQ_TRANSIENT 1, HQ_HARMONIC 2, HQ_HVQ 3 (also HQ_GEN_SWB 4, HQ_GEN_FB 5 at 1424-1425). Related: HQ_CORE 3, TCX_20_CORE 1 (cnst.h:77-79); LR_MDCT 6 (cnst.h:430); LOW_RATE_HQ_CORE 1 (cnst.h:1044); LRMDCT_CROSSOVER_POINT 16400 (cnst.h:1072)."
+    },
+    {
+     "id": "a6",
+     "claim": "Memo: 'A wrong j0 top bit turns a 22-band frame into an 8-band one'; transient envelope = 8 bands, 1 mode bit, 5 bits, 7 Huffman codes, no LSBs.",
+     "verdict": "refuted",
+     "evidence": "hq2_core_com.c:174-185 picks xcore_config_32kHz_013200bps_short = {8, 568/4, band_width_142_8_8..., ..., p2a_bands 0} (rom_com.c:14224). hq2_core_com.c:210-223 then expands it: *bands = NUM_TIME_SWITCHING_BLOCKS*bands_sh = 4*8 = 32 and *length *= 4 (cnst.h:1436). The transient envelope therefore has 32 bands. decode_envelope_indices (hq_env_dec.c:31-57) reads LCmode (1 bit) and a 5-bit first index, then either hdecnrm_tran with m=N-1 = 31 codes (hdecnrm.c:290) or hdecnrm_context over 32 norms. There are no LSBs (small_symbol_dec_tran, hq_lr_dec.c:870-893), and the order is reversed by reverse_transient_frame_energies (hq_lr_dec.c:1138-1141). The long config is 22 bands over 568 bins with p2a_bands 5 (rom_com.c:14222).",
+     "notes": "So a wrong j0 MSB on 0xF8 turns a 22-band frame into a 32-band (4x8) frame. The memo's trace (TRANSIENT never past bit 102) fits 32 bands, since at least 10+1+5+31*2 = 78 bits are needed. It does not fit 8 bands."
+    },
+    {
+     "id": "b1",
+     "claim": "Open question 3 / 'its first seven bits differ, so check its layout': what are 0xFA (and 0xFB) frames?",
+     "verdict": "confirmed",
+     "evidence": "0xFA = 11111|0|1|0 and 0xFB = 11111|0|1|1. Both are HQ_CORE, LR-MDCT SWB (LOW_RATE_HQ_CORE, decision_matrix_dec.c:461-464) with core_switching_flag=1: the first HQ frame after an ACELP frame. The encoder sets the flag only when last_core is ACELP_CORE or AMR_WB_CORE (decision_matrix_enc.c:497-516). Bit 7 is last_L_frame: 0 = L_FRAME (12.8 kHz ACELP) for 0xFA, 1 = L_FRAME16k for 0xFB (decision_matrix_dec.c:394-401). Decode path: read_indices -> mdct_switching_dec read-ahead (5 sig bits, HQ/TCX flag 0, rewind; bitstream.c:988-1012) -> evs_dec.c:160 decision_matrix_dec -> core_switching_pre_dec (reads no bits) -> hq_core_dec(core_switching_flag=1) (evs_dec.c:217). There, core_switching_hq_prepare_dec subtracts the ACELP switching-subframe budget from num_bits (core_switching_dec.c:614-680): 1 LP-flag bit + ACB 10 + gain(TRANSITION) 6 + FCB 36 = 53 bits, plus BWE AUDIODELAYBITS 6 + NOOFGAINBITS1 6 = 12 (cnst.h:1496-1498). I got the table values by compiling rom_com.c in a scratch build: 53 bits for both 0xFA (cbrate 13.2k) and 0xFB (cbrate 14.8k). Next comes num_bits -= next_bit_pos (8), with HqVoicing not read. hq_lr_dec then gets num_bits = 264-65-8 = 191: hqswb_clas at word bits 8-9 (NORMAL, TRANSIENT or HARMONIC all possible), deng_cmode at bit 10, envelope from bit 11, and every later HQ field shifted by +1 bit with a budget 64 bits smaller (189 after the class versus 255). After hq_core_dec, core_switching_post_dec -> acelp_core_switch_dec (core_switching_dec.c:422-425) reads the 65 switching bits: pit_decode, lp_filt_exc_dec 1 bit (lp_exc_d.c:43), inov_decode, gain_dec_mless (acelp_core_switch_dec.c:497-528), then AUDIODELAYBITS and NOOFGAINBITS1 (acelp_core_switch_dec.c:207-208). The bitstream order agrees: the IND_CORE_SWITCHING_* indices come last in the enum (cnst.h:380-382), and push_indice/write order follows the index ID (bitstream.c:158-190).",
+     "notes": "The memo's inferred line, 'core_switching_hq_prepare_dec() changes num_bits before the envelope is read', is confirmed. It also misses the extra signalling bit. The 0xFB case needs a preceding 16 kHz-internal ACELP frame. At a constant 13.2 kb/s, active ACELP uses L_FRAME (decision_matrix_dec.c:484-492), so 0xFB is probably absent from the broadcast (inferred, not traced)."
+    },
+    {
+     "id": "b2",
+     "claim": "Is 0xFA a different class, e.g. HVQ (only at higher rates)?",
+     "verdict": "confirmed",
+     "evidence": "HVQ exists only in the high-rate path. hq_classifier_enc (which calls hvq_classifier) is called only from hq_hr_enc (hq_hr_enc.c:71). hq_hr_enc runs only for NORMAL_HQ_CORE (hq_core_enc.c:128-136), i.e. SWB/WB above LRMDCT_CROSSOVER_POINT=16400 (decision_matrix_dec.c:461-468). hvq_classifier also needs class HARMONIC with last_core not ACELP (hq_classifier_enc.c:229), and HQ_HVQ is set at hq_classifier_enc.c:457,469. At 13.2k SWB the class field can only carry 0/1/2. 0xFA is not a class; it is the ACELP->HQ switching flag.",
+     "notes": "For the question 'not HQ at all?': only 0xFC-0xFF (bit 5 = 1) are not HQ. They are TCX_20 via MDCT switching (codec_mode MODE2, mdct_sw MODE1; bitstream.c:925-930, 996-1001), and their bits 6-7 are the 2-bit TCX coder_type (dec_prm.c:177-182)."
+    },
+    {
+     "id": "c1",
+     "claim": "TRANSIENT at 13.2 kb/s SWB is coded with 8 bands (is_transient path in hq2_core_configure).",
+     "verdict": "refuted",
+     "evidence": "The is_transient path (hq2_core_com.c:174-178, bwe_br == ACELP_13k20) selects the 8-band short config, but hq2_core_configure then multiplies it to 32 bands and length 568 (hq2_core_com.c:210-223; NUM_TIME_SWITCHING_BLOCKS=4, cnst.h:1436). band_start/band_end are built over all 32 (hq2_core_com.c:226-232). band_energy_dequant, the range check and bit allocation all run with bands=32 (hq_lr_dec.c:150-160).",
+     "notes": "8 bands per short block x 4 blocks. The memo's '8 bands, 7 Huffman codes' should be '32 bands, 31 codes'."
+    },
+    {
+     "id": "c2",
+     "claim": "Does TRANSIENT read p2a flags? (memo: p2a_flags and band-shortening flags are NORMAL only)",
+     "verdict": "confirmed",
+     "evidence": "For class != HARMONIC, hq_lr_dec calls p2a_threshold_dequant(st,p2a_flags,bands,p2a_bands) (hq_lr_dec.c:181-184). That function reads one bit per band in [bands-p2a_bands, bands) (hq_lr_dec.c:1153-1173), and p2a_bands = 0 in the 13.2k short config (rom_com.c:14224). So TRANSIENT reads 0 p2a bits and all its flags are 1. flag_spt (shortening flags) is set only for HQ_NORMAL (hq_lr_dec.c:130-133, 199-205). return_bits_normal2 is NORMAL only (186-189). HARMONIC sets the flags to 1 without reading (176-179). TRANSIENT also reserves no usebit (122-128) and runs no swb_bwe_dec_lr extension (806, 829-833). Fine gains (Ngq=4, gqlevs=2) are still read.",
+     "notes": "Only NORMAL reads p2a bits (5), plus the off-spec class 3."
+    }
+   ],
+   "extra_findings": [
+    "Mode-octet map at 13.2 kb/s (MSB first): bits 0-4 are the ACELP signalling index. 11111 = LR_MDCT SWB, 11110 = LR_MDCT WB (0xF0-0xF7, where bit 7 would be a 1-bit transient flag, not a 2-bit class: hq_lr_dec.c:107-111), 11101 = LR_MDCT NB. Bit 5 is the HQ/TCX flag (1 gives TCX_20, so 0xFC-0xFF are TCX). Bit 6 is the ACELP->HQ switch flag. Bit 7 is the class MSB (0xF8/0xF9) or last_L_frame (0xFA/0xFB). Index 31 has rf bit 0, so these are never channel-aware frames (bitstream.c:1796-1817).",
+    "Possible crib for hidden roles, inferred from encoder behaviour: a compliant 13.2k encoder never writes class 11. So in any 0xF9 word, payload bit 0 must be 0, and in 0xFA/0xFB words the top two payload bits must not be 11. If the XOR mask byte for j0 is shared by a role's words in a group, one 0xF9 word of a hidden role fixes the MSB of that role's j0 key byte, and 0xFA/0xFB words exclude one of four top-bit patterns.",
+    "In 0xFA/0xFB frames the memo's right-aligned positions (fine gains at word bits 254-257, lag indices at 258-263) do not hold. The 65 ACELP switching-subframe and BWE bits are read after all HQ fields, so the HQ fields end about 65 bits earlier, around word bit 198 if HQ uses its whole 189-bit budget (inferred; not traced). In such frames the clear octet 31 holds ACELP FCB/gain/BWE bits, not lag indices. The envelope also starts one bit later (deng_cmode at bit 10).",
+    "Memo section D says 'the first HQ frame after ACELP or TCX parses differently'. The TCX part is wrong for the parse: after TCX the encoder resets last_core to HQ_CORE (core_switching_enc.c:46-48), so core_switching_flag=0 and the frame is an ordinary 0xF8/0xF9 frame. Only decoder state and overlap differ.",
+    "Class-3 frames (0xF9 with j0 MSB = 1, off-spec) leave prev_hqswb_clas=3. The next frame then resets prev_SWB_peak_pos, because the class is != HQ_NORMAL (hq_lr_dec.c:136-147), so a bad hidden-role decode can also affect the next exact frame's shortened bands.",
+    "I compiled rom_com.c with a small helper in the scratchpad (/tmp/claude-0/-home-user-kcbs-drm/21e5ca61-d5a1-56dd-bf54-a27f154a655e/scratchpad/bits/t.c) only to read ACB_bits_tbl/gain_bits_tbl/FCB_bits_tbl at 13.2k (10/6/36). Nothing was written in the project, and the reference tree was not modified."
+   ]
+  },
+  {
+   "key": "state-and-extension",
+   "claims": [
+    {
+     "id": "a1",
+     "claim": "spt_shorten_domain_pre() centres each shortened band on st->prev_SWB_peak_pos (the previous frame's decoded peak position).",
+     "verdict": "partly",
+     "evidence": "lib_com/hq2_core_com.c:415-445. If prev_SWB_peak_pos[j] != 0: new_start = peak - w/2, new_end = peak + w/2, clamped into the original band (lines 426-435). If it is 0: the window is centred on (band_start+band_end)/2 (lines 439-444). The widths w come from bw_SPT_tbl[0] = {15,31,31,31} at 13.2 kb/s (lib_com/rom_com.c:12652-12656). Called at lib_dec/hq_lr_dec.c:199-205 only when flag_spt = 1 (SWB, class NORMAL, lines 122-134). spt_shorten_domain_set_dec applies the window only to last-4 bands whose transmitted p2a flag is 1 and whose read shortening bit is 1 (hq_lr_dec.c:1272-1285). The peak is argmax |y2| in the ORIGINAL band, after the BWE and post_hq2_swb (hq_lr_dec.c:816-818; hq2_core_com.c:522-549). It is forced to 0 when that band's p2a flag is 0 or npulses is 0 (hq_lr_dec.c:819-825), and committed only for NORMAL frames (lib_com/swb_bwe_com_lr.c:2036-2043).",
+     "notes": "Mechanism confirmed. Two qualifiers: (1) centring happens only when the stored peak is non-zero, otherwise the band centre is used; (2) the window is clamped into the band. hq2_bit_alloc() takes no positions and no state (lib_com/hq2_bit_alloc.c:695-707), and TCQ uses band_start only to place pulses (lib_dec/tcq_core_dec.c:212-267). So bit parsing, allocation, pulse count, magnitudes and the band gain do not depend on the peaks; only the pulse bins do. This confirms the memo's '(inferred)' statement."
+    },
+    {
+     "id": "a2",
+     "claim": "An exact NORMAL word that sets a shortening flag decodes differently depending on the previous frame, which in our receiver is a concealed frame (memo: 'decoded against the peak positions of the concealed role-3 frame before it').",
+     "verdict": "partly",
+     "evidence": "Writers of prev_SWB_peak_pos: hq_lr_dec.c:143 (reset), updat_prev_frm swb_bwe_com_lr.c:2041 (update), init_dec.c:306, core_switching_dec.c:90 and :269. Writers of prev_hqswb_clas: swb_bwe_com_lr.c:2024/2033 (via hq_lr_dec.c:858), hq_hr_dec.c:268, init_dec.c:321. None of these runs in a bfi frame: hq_core_dec.c:129-158 calls only hq_ecu() (or HQ_FEC_processing at 8 kHz), and hq_lr_dec is reached only when !bfi (hq_core_dec.c:159-171). In a bfi frame st->core keeps the last core (evs_dec.c:158-172 skip decision_matrix_dec), so there is no core-switch reset in the next good HQ frame.",
+     "notes": "The dependence is real, but its source is wrong in the memo. Concealed frames neither write nor reset prev_SWB_peak_pos or prev_hqswb_clas. An exact role-0 NORMAL word therefore uses the state of the LAST GOOD HQ-LR frame. In a role-0-only receiver that is normally the previous role-0 word, 4 frames (80 ms) earlier: its peaks if it was NORMAL with p2a=1 and npulses>0 in that band, otherwise 0 (band centre). After an ACELP role 0 the peaks are reset to 0 by core_switching_pre_dec. The stock full-stream reference instead uses the true role-3 frame's peaks or class. The side effect therefore exists (role-0 output can differ from the reference decode), but it comes from stale role-0 state, not from the concealed role-3 frame."
+    },
+    {
+     "id": "a3",
+     "claim": "Is prev_SWB_peak_pos reset or updated in concealed (bfi) frames, or when prev_hqswb_clas != HQ_NORMAL?",
+     "verdict": "confirmed",
+     "evidence": "bfi frames: no write anywhere on the bfi path (hq_core_dec.c:129-158; grep over lib_dec and lib_com). prev_hqswb_clas != HQ_NORMAL: hq_lr_dec.c:136-147 zero all 4 entries (j = 0..3) at the start of every good SWB 13.2/16.4 HQ-LR frame, before the envelope is parsed; the zeroing persists in st. Other resets: ACELP/AMR-WB -> HQ (core_switching_dec.c:260-271, which also resets last_ni_gain, last_env, last_max_pos_pulse, prev_frm_hfe2 and prev_stab_hfe2), MODE2 TCX -> HQ (core_switching_dec.c:82-93), and init. Update: only at the end of a good NORMAL frame (swb_bwe_com_lr.c:2036-2043). A good TRANSIENT or HARMONIC frame leaves the peaks untouched but sets prev_hqswb_clas, so the next frame zeroes them.",
+     "notes": "Answer: not touched in bfi frames; zeroed when prev_hqswb_clas != NORMAL. prev_hqswb_clas itself is also frozen through bfi frames and through ACELP frames. The memo's wording, which ties the peaks to the concealed frame, is refuted by this."
+    },
+    {
+     "id": "a4",
+     "claim": "Quantify which bins and bands are affected by the shortening and peak-centring at 13.2 kb/s SWB.",
+     "verdict": "confirmed",
+     "evidence": "band_width_568_22_6_2_0_0 = {6x6,7,8,9,10,11,13,16,19,23,28,34,42,55,68,84,105} (rom_com.c:14200; config rom_com.c:14222: 22 bands, 568 bins, p2a_bands 5). Bins are 25 Hz on the 640-bin inner grid.",
+     "notes": "Shortenable bands are 18-21 (0-based). Band 18: bins 256-310 (6.400-7.775 kHz), window 15 bins, default 276-290, start range 256-296. Band 19: bins 311-378 (7.775-9.475 kHz), window 31 bins, default 329-359, start range 311-348. Band 20: bins 379-462 (9.475-11.575 kHz), window 31, default 405-435, start range 379-432. Band 21: bins 463-567 (11.575-14.2 kHz), window 31, default 500-530, start range 463-537. Band 17 (214-255) has a p2a flag but is never shortened. Only bands with transmitted p2a=1 AND shortening bit=1 move. What changes: where the TCQ pulses sit inside the original band; the noise fill, which fills the remaining zero bins with the same random sequence in shifted order (ni_gain unchanged because the pulse energy and peak are the same); and the next frame's prev_SWB_peak_pos. Energies and the bit pointer are unchanged."
+    },
+    {
+     "id": "b1",
+     "claim": "Memo B.8 / open question 4: post_hq2_swb() (or anything after TCQ) zeroes or empties a top band whose npulses is 0 when its p2a flag is 1, so an estimator's energy there would be wiped.",
+     "verdict": "refuted",
+     "evidence": "post_hq2_swb (swb_bwe_com_lr.c:1821-1864) only copies m[lowlength..] into y2 and, for top bands with p2a==0 && npulses==0, COUNTS non-zero bins into npulses. It zeroes nothing. mdct_spectrum_denorm (hq2_core_com.c:36-61) writes y2 only where Eyy>0, so a band with no pulses is untouched. Fine gain (hq_lr_dec.c:1233-1241) only scales. hq2_noise_inject (hq2_noise_inject.c:224-233) adds noise only to bins where y2hat==0. With npulses==0 it uses Ep=env and ni_gain = 1.1*env (NORMAL), smoothed with last_ni_gain. DecodeSWBSubbands NORMAL copies y2_ni into p2a==1 top bands (swb_bwe_dec_lr.c:194-199). HARMONIC: Gettonl_scalfact copies codbuf=y2_ni for p2a==1 bands (swb_bwe_com_lr.c:1728-1733), then lines 141-147 copy that back. updat_prev_frm copies y2 to t_audio (swb_bwe_com_lr.c:1989-1998).",
+     "notes": "Nothing wipes energy in a p2a=1 top band, as long as it is placed in y2 before the y2_ni copy (hq_lr_dec.c:800), or in y2_ni itself. Exceptions: bins 564-567 are always scaled by 1/2, 1/4, 1/8, 1/16 (swb_bwe_dec_lr.c:263-266). Energy put into a p2a==0 top band IS overwritten by the extension (swb_bwe_dec_lr.c:187-193, xSynth_har). In a stock decode an empty p2a=1 band gets uniform noise at about 0.40*2^be (-3.9 dB) before smoothing. Side effects if H3 leaves npulses=0: prev_SWB_peak_pos_tmp is zeroed (hq_lr_dec.c:821-823), and last_env/last_ni_gain are written as if the band were empty."
+    },
+    {
+     "id": "b2",
+     "claim": "Premise of B.8 and of section A: a top band keeps its transmitted p2a flag ('a top band with p2a_flags = 1 is coded by pulses, not by the extension'; 'H3 itself needs none of the allocation... needs the flags only to know how many lag bits to read and which top bands the extension fills').",
+     "verdict": "refuted",
+     "evidence": "hq2_bit_alloc gets hq_lr_dec's p2a_flags array itself, not a copy (hq_lr_dec.c:764). For SWB, NORMAL, num_bits < 328 (always true at 13.2), after convergence it sets p2a_flags[bands-4+k] = 0 for every top band with Rk == 0 and subtracts bits_lagIndices_modeNormal[k] = {2,2,1,1} from the budget (hq2_bit_alloc.c:911-956; rom_com.c:12642). DecodeSWBGenericParameters then reads lag bits for every band whose FINAL flag is 0 (swb_bwe_dec_lr.c:40-47), and the extension fills those bands. HARMONIC: hq2_bit_alloc_har/Bits2indvsb_fx also zero p2a flags of subbands with too few bits (hq2_bit_alloc.c:246-252, 685-689). In HARMONIC the lag bits are fixed, but which bands are synthesised changes.",
+     "notes": "The flags that decide the lag-bit count and the extension bands depend on the allocation, which needs the full envelope, ebits, bit_budget and the shortening bits. Setting next_bit_pos = 264 minus the lag bits counted from the transmitted flags misreads the lags in any frame where a flag flips. At normal loop exit every remaining p2a=1 top band has Rk>0, so 'p2a=1 & npulses=0' is essentially absent in stock NORMAL decodes. H3 must run hq2_bit_alloc, though not TCQ."
+    },
+    {
+     "id": "c1",
+     "claim": "hq_ecu() below 48 kb/s picks fec_alg (pitch-based) vs hq_phase_ecu by prev_bfi, ph_ecu_HqVoicing, corr > 0.85 and old_is_transient.",
+     "verdict": "confirmed",
+     "evidence": "FEC_HQ_phase_ecu.c:1741-1757: fec_alg if (total_brate < 48000 && (ph_ecu_HqVoicing || corr > 0.85) && !prev_bfi && (!old_is_transient[0] || old_is_transient[1])); otherwise hq_phase_ecu. fec_alg sets last_fec=1, ph_ecu_active=0, time_offs=output_frame. At 13.2 kb/s HqVoicing is never read and is set to 0 (hq_core_dec.c:86-98, MINIMUM_RATE_TO_ENCODE_VOICING_FLAG = 45000 at cnst.h:1767), so ph_ecu_HqVoicing = 0 (hq_core_dec.c:108-117).",
+     "notes": "At 13.2 kb/s the branch reduces to corr > 0.85 && !prev_bfi && (!T[0] || T[1]). Memo B.2 says 'pitch correlation above 0.85 or the voicing flag'. The voicing flag is always 0 here, and B.2 omits the transient condition: if the last good frame was TRANSIENT and the one before was not, the phase ECU is used even when corr > 0.85."
+    },
+    {
+     "id": "c2",
+     "claim": "With prev_bfi = 1 the phase ECU is always taken (roles 2-3), continuing from the stored prototype with a growing time offset.",
+     "verdict": "partly",
+     "evidence": "Both rate branches require !prev_bfi for fec_alg (FEC_HQ_phase_ecu.c:1741-1743), so prev_bfi=1 always gives hq_phase_ecu. Inside it (lines 1645-1676): if the previous lost frame used fec_alg (last_fec=1, time_offs == output_frame), it RE-ANALYSES (trans_ana + spec_ana on prev_good_synth at offset time_offs). Otherwise it reuses X_sav and adds output_frame to time_offs. The synthesis history behind prev_good_synth is rewritten every MODE1 frame, including bfi frames (evs_dec.c:883-908).",
+     "notes": "'Always phase ECU' is confirmed. 'Continuing from the stored prototype' fails when role 1 was concealed with fec_alg: role 2 then takes a new prototype. Also, env_stab (the music-content input to trans_ana) is updated only in hq_hr_dec (hq_hr_dec.c:161-184), so at 13.2 kb/s HQ-LR it stays at its initial 0.75 (init_dec.c:348)."
+    },
+    {
+     "id": "c3",
+     "claim": "ecu_rec is the TDA (windowed, time-domain-aliased) frame.",
+     "verdict": "confirmed",
+     "evidence": "hq_phase_ecu -> rec_frame -> rec_wtda -> wtda(..., ALDO_WINDOW, ALDO_WINDOW, output_frame) (FEC_HQ_phase_ecu.c:983-984, 1031, 1690). fec_alg -> wtda(..., ALDO, ALDO, output_frame) (line 1607). In bfi frames with output_frame >= 16k, inverse_transform is skipped (hq_core_dec.c:241) and t_audio_q = ecu_rec goes straight to window_ola(t_audio_q, ..., ALDO, ALDO, prev_bfi && !ph_ecu_active, ...) (hq_core_dec.c:281-283). This is the slot that holds wtda_audio = inverse_transform output in good frames (line 287).",
+     "notes": "Length output_frame (960 at 48 kHz), at the output rate."
+    },
+    {
+     "id": "c4",
+     "claim": "edct() of ecu_rec gives MDCT coefficients on the same scale as good-frame t_audio_q (memo B.4: domain/scale of band_energy vs t_audio_q vs ECU output; t_audio_q is multiplied by sqrt(output_frame/NORM_MDCT_FACTOR) after hq_lr_dec).",
+     "verdict": "confirmed",
+     "evidence": "Good non-transient frame: inverse_transform = edct(in_mdct, out, L=output_frame) (trans_inv.c:855-857), applied to t_audio_q AFTER t_audio_q[0..inner_frame-1] *= sqrt(output_frame/160) (hq_core_dec.c:181-190; NORM_MDCT_FACTOR = L_FRAME8k at cnst.h:1046). I checked numerically, reading the table from rom_com.c and writing no files: edct with edct_table_N equals the orthonormal DCT-IV sqrt(2/N)cos(pi/N(n+1/2)(k+1/2)) to 3e-9 for N=960, 640 and 160, and M*M = I. So wtda = edct(X) implies X = edct(wtda). The encoder uses the same pair: wtda -> edct -> *sqrt(160/N_in) (lib_enc/hq_core_enc.c:61, 76-87). Encoder band energy: band_energy[k] = log2(sum t_audio_nominal^2 + 0.018) (lib_enc/hq_lr_enc.c:1393-1403). Decoder: gamma = sqrt(2^be/Eyy), so sum y2^2 = 2^be (hq2_core_com.c:47-59).",
+     "notes": "edct_{output_frame}(ecu_rec) is on the POST-ener_match t_audio_q scale. To reach the band_energy (nominal) scale, multiply amplitudes by sqrt(160/output_frame). Bin k is (k+0.5)*25 Hz both at 640/32 kHz and at 960/48 kHz, so band bins map 1:1. Good-frame t_audio_q is zero for bins 568-959; the ECU spectrum need not be. Transient good frames use 4 short iedct blocks, so this identity holds only for non-transient frames."
+    },
+    {
+     "id": "c5",
+     "claim": "Concrete scale factor between band_energy[k] (log2) and the energy of t_audio_q coefficients in band k.",
+     "verdict": "confirmed",
+     "evidence": "Derived from c4: E_k = sum over band k of t_audio_q[i]^2 after ener_match = (output_frame/160) * sum y2^2 = (output_frame/160) * 2^band_energy[k], for a TCQ-coded band.",
+     "notes": "At 48 kHz output (960): E_k = 6 * 2^be, i.e. log2 E_k = be + 2.585, or 10log10 E_k = 3.0103*be + 7.78 dB. At 32 kHz output (640): factor 4 (be + 2; +6.02 dB). Before ener_match (y2 / hq_lr_dec yout): factor 1. The same factor applies to edct_{output_frame}(ecu_rec). The relation is exact only for pulse-coded bands without gain_tweak or fine gain. Departures: gain_tweak (pd/0.40)^0.26 in energy when pd < 0.40 (hq2_core_com.c:50-55; pd_thresh 0.40, ld_slope 0.13); fine gain 2^{+/-0.15} in energy (+/-0.45 dB) on 4 bands; extension bands <= 0.81*2^be (lagGains*0.9, then noiseinj_hf ni_scale 0.6-1.0); empty noise-filled bands about 0.40*2^be before smoothing; bins 564-567 tapered. Quantiser step 0.6 log2 = 1.81 dB."
+    },
+    {
+     "id": "d1",
+     "claim": "Memo B.6: decoder state written by hq_lr_dec for the next frame: prev_SWB_peak_pos, prev_hqswb_clas, prev_frm_hfe2, prev_stab_hfe2, last_ni_gain, last_env (and the overlap buffer).",
+     "verdict": "partly",
+     "evidence": "hq_lr_dec writes: prev_SWB_peak_pos (zeroed at :143; updated via updat_prev_frm swb_bwe_com_lr.c:2041 for NORMAL); prev_hqswb_clas (:2024); prev_frm_hfe2 and prev_stab_hfe2 (HARMONIC: har_est and swb_bwe_dec_lr.c:132-139; zeroed for non-HARMONIC at swb_bwe_com_lr.c:2025-2028); last_ni_gain[0..21], last_env[0..21] and last_max_pos_pulse (hq2_noise_inject.c:237-239); prev_En_sb[0..3] (NORMAL, p2a==0 top bands, noiseinj_hf swb_bwe_com_lr.c:1449); prev_ni_ratio (HARMONIC, noise_extr_corcod :1518); prev_ener_shb and prev_SWB_fenv (hq_lr_dec.c:842-856); BER_detect (:158, :210, :770). The hq_core_dec good path adds HqVoicing and ph_ecu_HqVoicing (0 at 13.2), old_coeffs[0..159], prev_sign_switch/_2, old_is_transient[0..2] (FEC_HQ_core.c:401-423, 571-579), st->t_audio_q[0..255] (hq_core_dec.c:232), old_out via window_ola, preecho_sb memories (only if !bfi && !prev_bfi), oldHqVoicing, old_pitch_buf and mem_pitch_gain. evs_dec writes the synthesis history (prev_good_synth) every frame.",
+     "notes": "The memo's list is correct but incomplete. It misses prev_En_sb, prev_ni_ratio, last_max_pos_pulse, prev_ener_shb/prev_SWB_fenv, old_coeffs, prev_sign_switch, old_is_transient, st->t_audio_q, the preecho memories and the synthesis history that seeds the next ECU. An H3 frame with npulses=0 also leaves prev_SWB_peak_pos at 0 (hq_lr_dec.c:821-823)."
+    },
+    {
+     "id": "d2",
+     "claim": "What the bfi path in hq_core_dec writes instead; and B.6: 'if H3 frames are flagged bad, the good-frame path also resets the noise-fill memories and takes the post-loss overlap branch'.",
+     "verdict": "partly",
+     "evidence": "The bfi path (hq_core_dec.c:129-158, 228-233, 281-283, 322-360) writes: ECU state (time_offs, X_sav, num_p, plocs, plocsi, last_fec, ph_ecu_active, mag_chg_1st, Xavg, beta_mute, and ni_seed_forfec in fec_alg); old_is_transient shift ([2]<-[1], [1]<-[0], [0] kept); previoussynth shift; HqVoicing=0; fer_samples=0; st->t_audio_q[0..255] <- the first 256 TDA SAMPLES of ecu_rec, i.e. time-domain values in a coefficient memory; old_out via window_ola; oldHqVoicing/oldgapsynth; old_pitch_buf and mem_pitch_gain. It writes none of the hq_lr_dec state listed in d1. Next good frame with prev_bfi=1: last_ni_gain, last_env and last_max_pos_pulse are reset (hq_core_dec.c:163-168). window_ola gets use_bfi_win = prev_bfi && !ph_ecu_active (:287). preecho_sb is skipped (:290).",
+     "notes": "The noise-fill reset is confirmed. The 'post-loss overlap branch' is taken only if the last concealment was fec_alg (ph_ecu_active=0); after the phase ECU, the normal OLA is used. Not reset after a loss: prev_En_sb, prev_ni_ratio, prev_SWB_peak_pos, prev_hqswb_clas and prev_frm_hfe2/prev_stab_hfe2. These persist from the last good HQ-LR frame across any number of bfi frames."
+    }
+   ],
+   "extra_findings": [
+    "hq2_bit_alloc() rewrites p2a_flags in place at 13.2 kb/s NORMAL (lib_com/hq2_bit_alloc.c:911-956). Every top band with Rk==0 is flipped 1->0 and its lag bits {2,2,1,1} are charged. HARMONIC allocation also zeroes flags (hq2_bit_alloc.c:246-252, 685-689). So the lag-bit count and which top bands the extension fills depend on the full allocation, not only on the 5 transmitted flags and the shortening bits. The memo's 'H3 needs none of the allocation' and its plan to set next_bit_pos = 264 minus the lag bits counted from the transmitted flags are wrong in frames with a flip. H3 must run hq2_bit_alloc (cheap; it needs no TCQ).",
+    "In a role-0-only receiver, prev_hqswb_clas and prev_SWB_peak_pos for an exact role-0 frame come from the previous role-0 HQ-LR frame (80 ms back), or are 0 after an ACELP role 0 (core_switching_dec.c:260-271). The full-stream reference uses role 3. A count on DEV should therefore compare the receiver state with the reference state per shortened band, not just count frames with a shortening flag. Differences occur only when the two prev_SWB_peak_pos[j] values differ and the band's p2a and shortening bits are both 1.",
+    "At 13.2 kb/s HQ-LR, st->env_stab is never updated: only hq_hr_dec writes it (hq_hr_dec.c:161-184). It stays at its initial 0.75 (init_dec.c:348), so the phase ECU's music/speech attenuation thresholds are fixed at +1 frame. env_stab_plc stays 0, but it matters only at 48 kb/s and above.",
+    "In bfi frames hq_core_dec copies the first 256 samples of the ECU's TDA frame into st->t_audio_q (hq_core_dec.c:232), the memory used for MDCT coefficients in bandwidth switching. An H3 variant that runs the bfi path and also wants edct(ecu_rec) must not treat st->t_audio_q as coefficients.",
+    "The synthesis history behind prev_good_synth is rewritten in every MODE1 frame, bfi frames included (evs_dec.c:883-908). The memo's statement that the prototype stays the last exact frame in a burst holds only for X_sav when no fec_alg concealment preceded it. If role 1 used fec_alg, role 2's phase ECU re-analyses a history that already contains role 1's concealed output (FEC_HQ_phase_ecu.c:1645-1663).",
+    "Verification method: source reading of the files under /home/user/kcbs-drm/work/ref/evs/src/c-code (lib_dec/hq_lr_dec.c, hq_core_dec.c, swb_bwe_dec_lr.c, FEC_HQ_phase_ecu.c, FEC_HQ_core.c, core_switching_dec.c, evs_dec.c; lib_com/hq2_core_com.c, hq2_noise_inject.c, hq2_bit_alloc.c, swb_bwe_com_lr.c, edct.c, trans_inv.c, rom_com.c; lib_enc/hq_core_enc.c, hq_lr_enc.c), plus one in-memory numpy check of the edct normalisation. No files were written and the decoder was not run."
+   ]
+  }
+ ]
+}
