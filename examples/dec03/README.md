@@ -347,3 +347,38 @@ and are off by default, which is v1:
 The accepted/rejected columns are blank for the `--combine-w` rows because they were scored offline
 from the saved top-32. A v2 needs its own freeze and a fresh reference recording, since November 28
 is spent for this method.
+
+**A learned re-ranker for the top 32 ([`rerank.py`](lsf-pair/rerank.py)).** The truth is in the
+chain's top 32 for 94% of DEV roles, but v1 picks it only 62% of the time. `lsf_joint.py
+--save-cands` now saves every top-32 candidate's decoded LSF chain. A conditional-logit model over
+the 32 candidates then combines seven features:
+- v1's table and chain scores;
+- the plaintext prior;
+- full-covariance GMM densities, of each decoded LSF vector and of each consecutive pair at lags 1, 3
+  and 4;
+- the number of frames whose LSF decode raised BER_detect;
+- the number of frames with pre-sort inversions.
+
+Two folds: each capture is tested once, with the densities, prior and weights learned on the other.
+
+| pick from the top 32 | 2026-11-25 12:46 (293) | 04:48 (197) | pooled (490) |
+|---|---|---|---|
+| v1 (chain) | 0.666 | 0.553 | 0.620 |
+| chain + 0.5 × table | 0.669 | 0.589 | 0.637 |
+| pair density alone | 0.703 | 0.741 | 0.718 |
+| **re-ranker** | **0.799** | **0.817** | **0.806** |
+| truth anywhere in the top 32 (ceiling) | 0.945 | 0.939 | 0.943 |
+
+The re-ranker's softmax probability works as a confidence:
+
+| accept rule | coverage (12:46 / 04:48) | correct among accepted |
+|---|---|---|
+| v1 (beats the null, halves agree) | 0.30 / 0.26 | 0.966 / 0.902 |
+| re-ranker confidence ≥ 0.9 | 0.74 / 0.74 | 0.972 / 0.952 |
+| re-ranker confidence ≥ 0.7 | 0.86 / 0.80 | 0.900 / 0.930 |
+
+The largest weight is on the inversion count. True LSF vectors have pre-sort inversions in about
+1.1% of frames; wrong candidates in the top 32 have them in 13–19%. v1's table assumed 5% for true
+vectors and weighted this term lightly. Everything here is DEV-only and nothing has been frozen.
+`lsf_joint.py --rerank MODEL.pkl` applies a model fitted on both captures (`rerank.py fit`) inside
+the search, so role 3 is searched with role 2's re-ranked key in place. It is off by default.

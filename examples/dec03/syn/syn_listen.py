@@ -277,6 +277,8 @@ def main():
     ap.add_argument('--gain', help='gain_solve.py output (.npy): 13-bit gain key per (group, role)')
     ap.add_argument('--gain-truth', action='store_true', help='use the true gain key column instead (oracle)')
     ap.add_argument('--policies', help='comma list to run (default all)')
+    ap.add_argument('--conf-thr', type=float, default=None,
+                    help='v2: accept a role when the re-ranker confidence (joint conf) is at least this, instead of v1\'s rule')
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -289,6 +291,8 @@ def main():
         for i in range(len(J['gid'])):
             acc = (J['smax'][i] > J['null_max'][i]) and all(J['ev'][i] == [J['k0'][i], J['k1'][i]]) \
                 and all(J['od'][i] == [J['k0'][i], J['k1'][i]])
+            if a.conf_thr is not None:
+                acc = bool(J['conf'][i] >= a.conf_thr)
             keys[(int(J['gid'][i]), int(J['role'][i]))] = (int(J['k0'][i]), int(J['k1'][i]), bool(acc))
         policies[1:1] = ['solver', 'solver_all']
         G = int(J['gid'].max()) + 1

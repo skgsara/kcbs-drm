@@ -22,6 +22,13 @@ scored. Two rounds: the second decodes the role with its first-round key in plac
 Saved per group and role: best key, the best key with each of the 16 key bits flipped (re-optimised:
 the flip margin), the j0 byte maximised over j1, a 100-replicate per-frame random-mask null, the
 even/odd split-half keys, and the truth (never used by the search).
+
+v2 options, all off by default (v1 is the file at a111459; with the defaults this file behaves the same):
+  --prior DEV.npz ...  j0/j1 plaintext prior per coder family in the table
+  --combine-w W        pick from the chain top-K by chain + W * table score
+  --rerank MODEL.pkl   pick from the chain top-K by rerank.py's learned model; saves its softmax
+                       confidence (conf) and the v1 pick (v1_k0, v1_k1)
+  --save-cands PATH    save every top-K candidate's decoded chain and per-frame table entries
 """
 import argparse
 from pathlib import Path
@@ -123,6 +130,7 @@ def main():
     ap.add_argument('--chain-k', type=int, default=32, help='re-score the top K keys by a full-group decoded LSF chain (0: off)')
     ap.add_argument('--combine-w', type=float, default=0.0, help='pick from the chain top-K by chain + w * table score (v1: 0)')
     ap.add_argument('--prior', nargs='*', default=None, help='DEV npz files for a j0/j1 plaintext prior per coder family (v2 experiment; off by default)')
+    ap.add_argument('--rerank', default=None, help='rerank.py model: pick from the chain top-K by the learned re-ranker and save its softmax confidence (v2; off by default)')
     ap.add_argument('--save-cands', default=None, help='also save every chain top-K candidate\'s decoded LSF chain and per-frame table entries (v2 re-ranker data; off by default)')
     a = ap.parse_args()
     roles = [int(r) for r in a.roles.split(',')]
@@ -134,6 +142,12 @@ def main():
     global PRIOR
     if a.prior:
         PRIOR = train_prior(a.prior)
+    model = None
+    if a.rerank:
+        import pickle
+        from rerank import rank
+        with open(a.rerank, 'rb') as fh:
+            model = pickle.load(fh)
     groups = load_groups(a.mode, a.src, a)
     rec = []
     cands = []
@@ -201,6 +215,16 @@ def main():
                     oc = np.argsort(-chain) if a.combine_w == 0 else np.argsort(-(chain + a.combine_w*S.ravel()[top]), kind='stable')
                     best = (int(top[oc[0]]) >> 8, int(top[oc[0]]) & 255)
                     chain_margin = chain[oc[0]] - chain[oc[1]] if len(oc) > 1 else np.inf
+                    v1_best = best
+                    conf = np.nan
+                    if model is not None:
+                        idx = [((c0 ^ (int(k_) >> 8)) << 8) | (c1 ^ (int(k_) & 255)) for k_ in top]
+                        ber_k = np.array([[tables[s_][ix[i_], 16] > 0 for i_, s_ in enumerate(slots)] for ix in idx])
+                        inv_k = np.array([[tables[s_][ix[i_], 17] > 0 for i_, s_ in enumerate(slots)] for ix in idx])
+                        _, pk = rank(model, top, S.ravel()[top], chain, cand_real, ber_k, inv_k, slots, fr[:, 0], g2, c0, c1)
+                        bi = int(np.argmax(pk))
+                        best = (int(top[bi]) >> 8, int(top[bi]) & 255)
+                        conf = float(pk[bi])
                     truth_rank = np.flatnonzero(top == (int(G['ks'][11*r]) << 8 | int(G['ks'][11*r + 1])))
                     chain_truth_in_top = len(truth_rank) > 0
                 rf[slots, 1] = (c0 ^ best[0]).astype(np.uint8)
@@ -236,7 +260,9 @@ def main():
                             truth_in_top=chain_truth_in_top if a.chain_k else False,
                             top_keys=np.pad(top, (0, max(0, 32 - len(top))), constant_values=-1)[:32] if a.chain_k else np.full(32, -1),
                             top_S=np.pad(S.ravel()[top], (0, max(0, 32 - len(top))))[:32] if a.chain_k else np.zeros(32),
-                            top_chain=np.pad(chain, (0, max(0, 32 - len(chain))))[:32] if a.chain_k else np.zeros(32)))
+                            top_chain=np.pad(chain, (0, max(0, 32 - len(chain))))[:32] if a.chain_k else np.zeros(32),
+                            conf=conf if a.chain_k else np.nan,
+                            v1_k0=v1_best[0] if a.chain_k else best[0], v1_k1=v1_best[1] if a.chain_k else best[1]))
             if a.save_cands and a.chain_k:
                 idx = [((c0 ^ (int(k_) >> 8)) << 8) | (c1 ^ (int(k_) & 255)) for k_ in top]
                 cands.append(dict(gid=G['gid'], role=r, top=top.astype(np.int32), real=cand_real,
