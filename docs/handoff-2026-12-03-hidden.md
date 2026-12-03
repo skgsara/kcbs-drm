@@ -146,8 +146,11 @@ git:
 3. **The FCB bits are not recoverable** with the methods tried here. Copying them from a neighbour is
    the best fill found.
 4. **Listener v3 passed on vb05.** The re-ranker's limit is now role 3's search: its truth
-   is in the top 32 for 93% of roles. A wider candidate list for role 3, conditioned on role 2's
-   key, is the next lever. Any change needs its own freeze and new held-out speakers. vb05 is now
+   is in the top 32 for 93% of roles.
+   - In 30 of the 34 misses, role 2's key was right. So the cause lies in role 3's own search, not
+     in a wrong role-2 key.
+   - A wider candidate list for role 3 is the next lever. This diagnosis was made on vb05 after its
+     evaluation. Any change needs its own freeze and new held-out speakers. vb05 is now
    spent, and so are am02, na02 and November 28. The real-broadcast test of v3 waits for a new
    6140 kHz IQ capture of speech with a simultaneous 6100 kHz AM recording:
    `hidden_listen_v2.py KEYED OUT --model work/dec03-rerank/model-v3-signed-nostatic.pkl`.
