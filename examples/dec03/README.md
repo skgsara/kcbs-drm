@@ -378,6 +378,14 @@ The re-ranker's softmax probability works as a confidence:
 | re-ranker confidence ≥ 0.9 | 0.76 / 0.76 | 0.950 / 0.947 |
 | re-ranker confidence ≥ 0.7 | 0.86 / 0.80 | 0.900 / 0.930 |
 
+It gains at every amount of evidence (DEV, pooled):
+
+| active (non-INACTIVE) frames in the role | roles | v1 | re-ranker |
+|---|---|---|---|
+| 0–4 | 106 | 0.387 | 0.547 |
+| 5–9 | 150 | 0.647 | 0.860 |
+| 10–15 | 234 | 0.709 | 0.889 |
+
 The largest weight is on the inversion count. True LSF vectors have pre-sort inversions in about
 1.1% of frames; wrong candidates in the top 32 have them in 13–19%. v1's table assumed 5% for true
 vectors and weighted this term lightly. Everything here is DEV-only and nothing has been frozen.
