@@ -70,3 +70,34 @@ in `f701e2b`, the commit that adds `amend2/MANIFEST.sha256`; the drafts before i
   `work/cap-dec03/start-s2.sh` waiter was stopped and is not used.
 
 Everything else in `protocol.md` is unchanged. The frozen `run_capture_eval.sh` is not run on session 2.
+
+## Sessions 2–4: recording container and preflight (2026-12-03, 18:53–19:10 UTC)
+
+A new container (this working session) records sessions 2–4 and runs their evaluations.
+- **Environment.** Rebuilt as the [evening handoff](../../../docs/handoff-2026-12-03-evening.md#environment)
+  says: `work/venv311` and `work/venv-rec` with the listed pins, `pcm_v4.py` from the pinned commit
+  (SHA-256 `85a34424…`), Dream from `build/build.sh` (exit 0), the EVS source from `26443-g30.zip`
+  (SHA-256 `ca1db258…`, as registered), then `restore_handoff.sh`: 12 runtime files restored and
+  verified, 686 session-1 recordings rebuilt, and all 8 manifest-pinned `work/` hashes OK.
+- **Connectivity probe, 18:58 UTC.** One 10 s `record_ubersdr_iq.py` call per receiver on 6140 kHz
+  (JL1EDU and Edogawa), into the session scratch directory, outside every session window. Both
+  granted iq48 and reached their 480,000 sample pairs. The two WAVs were deleted unopened; only the
+  recorder receipts were read.
+- **Loops armed, 18:58 UTC.** `start_session.sh` was launched for sessions 2, 3 and 4 with the exact
+  commands in amendment 2. All three waiters reported their start and end times.
+- **Missing piece of the environment, found before any run.** The listeners (`hidden_listen.py`,
+  `hidden_listen_v2.py`) start their solvers with `--python python3`, the system interpreter, not
+  `work/venv311`. In this container that interpreter (Python 3.13.18, numpy 2.5.3) had no scipy or
+  scikit-learn, so `lsf_joint.py` failed at `from scipy.optimize import minimize`. The v3 model
+  pickle records scikit-learn 1.9.1 and NumPy 2 (`numpy._core`), and the a3s-fill addenda pin the
+  system interpreter at numpy 2.5.3 and scipy 1.18.1. Installed into the system interpreter:
+  scipy 1.18.1, scikit-learn 1.9.1 (with joblib 1.6.0, threadpoolctl 3.8.0, narwhals, cloudpickle),
+  soundfile 0.14.0 and pystoi 0.4.1. No file, rule, threshold or input changed.
+- **Preflight on development data (session 1, already final).**
+  - The registered runner on session 1 JL1EDU (`work/amend2-dryrun-s1e`) reproduces
+    [`dryrun-s1.md`](amend2/dryrun-s1.md): exit 3, and the same four screen figures
+    (31.2 / −8.32, −11.88 / −59.46, −5.3 / −49.98, −2.95 / −49.29 dB).
+  - `keyed_listen.py` on `jl1edu-6140-20261203T130215Z` exits 0 with 174 complete groups, as in
+    the session-1 notes above.
+  - Steps 3's two listeners were then run on that keyed output as a smoke test (they have not run on
+    a capture before); the result is recorded below when they finish.
