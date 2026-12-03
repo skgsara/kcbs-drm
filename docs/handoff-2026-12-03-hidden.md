@@ -44,6 +44,35 @@ one passage, and only by the variant the decision rule did not pick, so it is no
   a simultaneous 6100 kHz AM recording. The November 19 wideband files carry an unusable AM
   channel, and their programme was music.
 
+**Update, end of December 3 · E1, B0 and a3s-fill finished; listener v3 passed.**
+- **E1** finished at 09:21 UTC, with 2,441 records and an identical determinism check. Its verdict
+  is **FAIL_M4_PASS_M7**:
+  - leaks at m = 4–7: 29 of 624, 4 of 572, 0 of 544, 0 of 514;
+  - the 6140 capture's m = 4 leaks: 0 of 187;
+  - W4 = 79, so E2 runs v2.1;
+  - j9 is not allowed on broadcast;
+  - broadcast TCX20 commits stay exploratory; the next step is a v3 taking eligibility from the
+    leak curve, tested on E3 ([summary](../examples/dec01/a3t-v2-e1/results/dev_summary.json),
+    [addenda](../examples/dec01/a3t-v2-e1/addenda.md)).
+- **B0**, registered at `f74f452`, ran 138 of 138 runs.
+  - Overall **PASS**: REPRODUCED_I1, 623/623 and 365/365 seedless, 0 wrong keys.
+  - Edit arm **EDIT_NOT_HANDLED**, with the session-M signature REPRODUCED.
+  - The memo's order stands. Next is the per-segment v1 run on session M, which needs the user's OK
+    for the rebuild ([addenda](../examples/dec01/b0-carousel/addenda.md)).
+- **a3s-fill** ran its registered run: 9 of 9 sources, valid. Its two parts:
+  - **Part (i): SHIP.** Dm 3.70, Sa 0.490. Headline flags: the bootstrap 95% interval [−1.76, 5.87]
+    includes 0 and 3, and the dense grid gives NO_SHIP_MUSIC.
+  - **Part (ii): DROP_J0TO4_ONLY.** The best memo small class, `j0j2`, reaches 0.593; only full
+    `j0to4` reaches 0.60, at 0.747. A3.S closes under the memo
+    ([addenda](../examples/dec01/a3s-fill/addenda.md)).
+  - Before the run, `work/phase1/streams` was rebuilt to its pinned hashes, and pystoi 0.4.1 was
+    installed with `--no-deps`.
+- **Listener v3** is v2 with a signed re-ranker that drops the static density. It was frozen at
+  `d97961a` ([protocol](../examples/dec03/live-v3/protocol.md)) and run once on vb05: five VOA
+  Korean news briefings, new speakers.
+  - **It passes.** Gated eSTOI 0.716 against v1's 0.652, and pooled LSF top-1 0.934 against 0.916.
+  - Role 3 is level with v1. Its truth is in the top 32 for only 93% of roles.
+
 ## What is new
 
 | Path | What it does |
@@ -68,9 +97,13 @@ git:
     `short_stories_na_1412_librivox`, built with seed 2026120399.
   - am02: held out for v2, now spent. Source `animalmeeting_02_ahn_128kb.mp3` from
     `animal_meeting_1509_librivox`, built with seed 2026120397 (`work/syn/dl-am02`, `work/syn/am02`).
+  - vb05: held out for v3, now spent. Built by `examples/dec03/live-v3/make_vb05.sh` (downloads in
+    `work/syn/dl-voa`), then `make_syn.py work/syn/vb05/src.wav 600 2026120395 work/syn/vb05/syn.npz`.
+  - ps20: Pansori TEDxKR, rejected as WB-coded (`work/syn/dl-pansori`, `work/syn/ps20`). Unused.
 - **Re-ranker files** (`work/dec03-rerank/`):
   - the DEV candidate runs `joint-dev*-r1.npz` and `cands-dev*-r1.pkl`;
-  - the model `model-dev-both.pkl` (`rerank.py fit`);
+  - the models `model-dev-both.pkl` (v2, `rerank.py fit`) and `model-v3-signed-nostatic.pkl` (v3,
+    `rerank.py fit MODEL --signed --drop static`, reproducible byte for byte);
   - the hyun02 candidate runs `joint-syn-s{0,250}.npz` and `cands-syn-s{0,250}.pkl`.
 - **Decoders.**
   - The sweep decoder: `python examples/dec03/lsf-pair/lsf_sweep.py --build`.
@@ -90,9 +123,12 @@ git:
 
 ## Where to resume
 
-1. **E1** is still running (1,771 of 2,441 instances at 04:10 UTC, about 1.8 per minute). Keep the waiter armed. See
-   the [December 1 handoff](handoff-2026-12-01.md) for the waiter, the summarizer steps, and the
-   shutdown steps if a session must end first.
+1. **E1, B0 and a3s-fill are finished** (update block above). The open next steps from their
+   decision rules:
+   - E2 runs v2.1 (E1, widening dropped);
+   - a leak-curve v3 tested on E3 (E1);
+   - the session-M per-segment v1 run (B0), which needs the user's OK for the rebuild;
+   - the separate, reviewed receiver change if `role1_donor` is to be replaced (a3s-fill part i).
 2. **Real-data LSF accuracy is the lever.** The synthetic set is clean read speech, and real
    programme audio cuts top-1 by about 20 points.
    - **Already measured on DEV.** Two `lsf_joint.py` options, both off by default, which is v1:
@@ -104,14 +140,14 @@ git:
        terms;
      - DEV-like synthetic material: broadcast speech with music beds.
 
-   A v2 needs its own freeze and a fresh reference recording: a KCBS DRM IQ capture of speech with
+   Any new version needs its own freeze and a fresh reference recording: a KCBS DRM IQ capture of speech with
    a simultaneous AM simulcast. November 28 is spent for this method. Note that
    `lsf_joint.py` gained these options after the v1 freeze, so v1 is the file at `a111459`.
 3. **The FCB bits are not recoverable** with the methods tried here. Copying them from a neighbour is
    the best fill found.
-4. **The re-ranker (after v2's failure).**
-   - am02 is spent. It may be used to diagnose why the re-ranker overturned correct picks there, for
-     example from a higher pre-sort inversion rate in that reader's true LSF vectors.
-   - A v3 needs new held-out speakers. LibriVox has only three Korean items. A multi-speaker
-     corpus such as Zeroth-Korean (OpenSLR 40) is one option.
-   - One conservative design: keep v1's pick and use the re-ranker only as the accept rule.
+4. **Listener v3 passed on vb05.** The re-ranker's limit is now role 3's search: its truth
+   is in the top 32 for 93% of roles. A wider candidate list for role 3, conditioned on role 2's
+   key, is the next lever. Any change needs its own freeze and new held-out speakers. vb05 is now
+   spent, and so are am02, na02 and November 28. The real-broadcast test of v3 waits for a new
+   6140 kHz IQ capture of speech with a simultaneous 6100 kHz AM recording:
+   `hidden_listen_v2.py KEYED OUT --model work/dec03-rerank/model-v3-signed-nostatic.pkl`.

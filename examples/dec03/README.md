@@ -433,8 +433,35 @@ Sign-constrained variants: quality scores weighted ≥ 0, counts ≤ 0, fitted t
 | signed, without static density or prior | 0.843 | 0.787 | 0.955 | 0.950 |
 | signed, decoder-intrinsic only | 0.816 | 0.706 | 0.954 | 0.965 |
 
-The signed variant without the static density is the candidate for a v3. It needs its own freeze
-and held-out speakers that no version has seen.
+**Listener v3: frozen, then passed its held-out rule** ([live-v3/protocol.md](live-v3/protocol.md)).
+v3 is v2 with the signed re-ranker that drops the static density.
+- Threshold 0.7 and the gated primary, set by v2's rules from the v3 DEV bands.
+- Frozen at `d97961a`, then run once on vb05: 600 s from five VOA Korean news briefings, made of
+  newsreaders, reporters and interviewees no version had seen. The selection rule was fixed before
+  download.
+- A Pansori TEDxKR set was tried first and rejected before any run. It is 16 kHz audio, so the
+  encoder coded it as WB, which the listener does not handle.
+- v1 ran once on vb05 for comparison.
+
+| vb05 (487 groups) | v1 | v3 |
+|---|---|---|
+| LSF top-1, role 2 / role 3 | 0.914 / 0.918 | 0.951 / 0.918 |
+| LSF top-1, pooled | 0.916 | **0.934** |
+| roles accepted | 66% | 98% |
+| eSTOI, gated primary `solver_p_g` | 0.652 | **0.716** |
+| eSTOI, every role `solver_all_p_g` | 0.715 | 0.718 |
+| eSTOI `base` / `shuffled_all_p_g` | 0.470 / 0.334 | 0.470 / 0.334 |
+
+All four parts of the rule are met:
+- primary at least base + 0.10;
+- shuffled below base;
+- primary at least v1's primary + 0.01;
+- pooled top-1 at least v1's.
+
+**v3 passes.** The gain is on role 2: 26 picks fixed, 8 lost. Role 3 is level with v1. The truth was
+in the top 32 for only 93% of role-3 roles, against 99% for role 2, so the search, not the
+re-ranker, limits role 3. As with v2, most of the gated eSTOI gain is coverage. v3's keys are only
+slightly better when every role is applied.
 
 **Ruled out for real data:** the November 19 wideband captures contain the 6100 kHz AM channel, but
 an earlier study found its modulation unusable as a reference, and that programme was music
