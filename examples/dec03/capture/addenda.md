@@ -30,3 +30,19 @@ Notes written after the freeze. `protocol.md` is immutable from its registration
     minutes. Only 20261203T125532Z (365 s) and 20261203T130615Z (363 s) reach 140 s.
 - **If Edogawa gives no evaluation either:** session 2 records from 20:00 UTC (05:00 KST) with the same
   loops, and is evaluated with the same rules, JL1EDU first.
+
+## Session 1: the Edogawa backup gives no evaluation either (14:07 UTC)
+
+- **Result.** The backup run kept two segments and found 0 eligible windows in each. Session 1 gives
+  **no evaluation**: no listener ran and nothing was scored.
+- **Edogawa's reception that evening was almost nil.**
+  - Segment 20261203T125532Z: 9 complete groups over a 306 s timeline. Only one window has data, 260
+    received words.
+  - Segment 20261203T130615Z: 6 complete groups over a 37 s timeline.
+- **Session 2.**
+  - `work/cap-dec03/start-s2.sh` starts the same four loops at 19:58 UTC, into
+    `work/cap-dec03/raw-s2`, until 23:30 UTC (05:00–08:30 KST).
+  - Session M recorded Edogawa DRM in the same morning hours.
+  - The evaluation is `run_capture_eval.sh work/cap-dec03/raw-s2 20261203T195500Z 20261203T233500Z
+    work/cap-dec03/eval-s2`. The Edogawa backup (`... eval-s2-edo edo`) runs only if that gives no
+    valid segment.
