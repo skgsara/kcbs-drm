@@ -20,7 +20,7 @@ v1 once per segment ([log](results/arm-M.log), [summary with per-segment rows](r
 | seg06 | 11-28 23:40, 1,187 | 784 | 638 | 586 | **601** confirmed | 302 | 294 | 0 | 8 |
 | **total** | | **5,455** | **4,383** | **4,034** | 5 of 6 | **2,291** | **2,222** | **3** | **66** |
 
-- **The carousel period changed during session M.** It was 897 until at least 21:42 UTC and 601 from
+- **The carousel period changed during session M.** It was 897 until at least 21:41 UTC (seg02's end) and 601 from
   21:55 UTC.
   - Every segment with enough data confirms one of the two periods. Every strict2/filtered control at
     P±1..3 is clean, and XOR-linking was never blocked.
