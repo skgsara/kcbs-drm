@@ -39,6 +39,39 @@ synthetic development music listed below.
     below 2^band_energy;
   - HARMONIC frames get worse: +0.76 dB synthetic, +0.80 dB DEV-B.
 
+## Decision: closed, not registered (consult memo `69cf5e3`, 22:16 UTC)
+
+The consult memo's follow-up (`docs/consult/…-hq-music-decisions.md` on the consult branch, commit
+`69cf5e3`) recommends closing role-1 H3 without a registered protocol. This README is the
+descriptive record. **Not registered, not held out.**
+- **Why.**
+  - The whole-stream effect (−0.02 dB synthetic, estimated −0.04 to −0.09 dB on broadcast) is far
+    below the 5.4 dB gap to the music target.
+  - On music the output would be the estimator anyway. Keyed decoding scores 14.28 dB on November
+    27, against 8.92 dB for the estimator.
+  - A registration would spend scarce held-out music to confirm a sign that is already known.
+- **Fine structure is the limit.** An envelope-exact frame scores 8.56 dB per frame and an exact
+  frame 0.98 dB. So 7.6 of the 8.6 dB is fine structure, which no envelope can supply.
+- **Withdrawn.** The memo withdraws its stage (i) rule item 1 (1.0 dB over the passage) and T4's
+  ±0.5 dB as pass criteria. The spec's `edct()` steps should read "double-precision DCT-IV".
+- **The role-2/3 envelope beam (stage ii) is not built.** Exact envelopes for every hidden HQ frame
+  would close about 0.2 dB, 3–5% of the gap (the memo's estimate).
+- **One by-product is kept in view: HQ envelopes as evidence for the speech keys.**
+  - A hidden role's j0..j3 key bytes also unmask its HQ frames' envelopes. In a role that mixes HQ
+    and ACELP frames, envelope plausibility is evidence for the key bytes, independent of the LSF
+    model.
+  - Count on the DEV group sets (clear mode octets, accepted groups): roles with at least 2 HQ and at
+    least 4 ACELP frames.
+
+    | | dev0448 | dev1246 |
+    |---|---|---|
+    | share of all roles 1 / 2 / 3 | 2.5 / 2.6 / 3.0% | 11.7 / 11.6 / 12.1% |
+    | share of the roles with at least 4 ACELP frames | 13.7 / 14.5 / 16.2% | 22.1 / 21.9 / 22.7% |
+
+  - Such roles have about 5 HQ frames each. This is above the memo's "a few percent" drop line.
+  - The envelope spans j0..j3, so the evidence is joint with the pitch byte j2 and with j3. Using it
+    needs a beam like issue #6's, and it is not started.
+
 ## Build (`build_h3.py`, `h3_hook.c`, `h3_hook.h`, `h3.patch`, `build.json`)
 
 `build_h3.py` copies the EVS 16.3.0 reference tree to `work/h3/src`, adds the hook and patches
