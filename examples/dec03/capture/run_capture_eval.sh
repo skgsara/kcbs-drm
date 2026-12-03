@@ -1,29 +1,30 @@
 #!/bin/bash
 # Frozen real-broadcast evaluation of hidden-role listener v3 on one recording session (protocol.md).
-#   bash examples/dec03/capture/run_capture_eval.sh RAW_DIR FROM_STAMP TO_STAMP OUT
+#   bash examples/dec03/capture/run_capture_eval.sh RAW_DIR FROM_STAMP TO_STAMP OUT [RX]
+# RX is the recording prefix: jl1edu (default, primary) or edo (Edogawa backup; addenda.md).
 # RAW_DIR holds record_loop.sh output; FROM/TO bound the segment stamps (e.g. 20261203T125500Z).
 set -euo pipefail
-RAW=$1; FROM=$2; TO=$3; OUT=$4
+RAW=$1; FROM=$2; TO=$3; OUT=$4; RX=${5:-jl1edu}
 cd "$(dirname "$0")/../../.."
 PY="env PYTHONDONTWRITEBYTECODE=1 work/venv311/bin/python"
 mkdir "$OUT"
-partner() {  # the JL1EDU 6100 segment whose stamp is within 10 s of the 6140 stamp, else nothing
+partner() {  # the same receiver's 6100 segment whose stamp is within 10 s of the 6140 stamp, else nothing
   $PY -c "
 import sys, pathlib, datetime as d
 f = lambda s: d.datetime.strptime(s, '%Y%m%dT%H%M%SZ')
 t = f(sys.argv[2]); best = None
-for p in sorted(pathlib.Path(sys.argv[1]).glob('jl1edu-6100-*.wav')):
+for p in sorted(pathlib.Path(sys.argv[1]).glob(sys.argv[3] + '-6100-*.wav')):
     s = p.stem.split('-')[-1]
     dt = abs((f(s) - t).total_seconds())
     if dt <= 10 and (best is None or dt < best[0]): best = (dt, p)
-print(best[1] if best else '')" "$RAW" "$1"
+print(best[1] if best else '')" "$RAW" "$1" "$RX"
 }
 seconds() { $PY -c "import json,sys; print(json.load(open(sys.argv[1])).get('sample_seconds', 0))" "$1" 2>/dev/null || echo 0; }
 
 # 1. Candidate segments: JL1EDU 6140 with a JL1EDU 6100 partner (stamps within 10 s), both >= 140 s.
 keyed=(); pids=()
-for f in "$RAW"/jl1edu-6140-*.wav; do
-  stamp=${f##*/jl1edu-6140-}; stamp=${stamp%.wav}
+for f in "$RAW"/"$RX"-6140-*.wav; do
+  stamp=${f##*/"$RX"-6140-}; stamp=${stamp%.wav}
   [[ "$stamp" < "$FROM" || "$stamp" > "$TO" ]] && continue
   am=$(partner "$stamp")
   [ -n "$am" ] && [ -s "$am" ] || { echo "skip $stamp: no 6100 partner"; continue; }
@@ -67,5 +68,5 @@ args=()
 for p in base base_g solver_p_g solver_all_p_g shuffled_all_p_g; do args+=("$p=$OUT/v3/$p.wav"); done
 args+=("v1_solver_p_g=$OUT/v1/solver_p_g.wav" "v1_solver_all_p_g=$OUT/v1/solver_all_p_g.wav")
 $PY examples/dec03/capture/score_capture.py score "$chosen" "$OUT/am.wav" "$OUT/scores.json" "${args[@]}" \
-    --centre-from "$RAW/jl1edu-6140-$stamp.wav.timing.csv" "$am_iq.timing.csv" \
+    --centre-from "$RAW/$RX-6140-$stamp.wav.timing.csv" "$am_iq.timing.csv" \
     --rule-v3 solver_p_g base shuffled_all_p_g v1_solver_p_g | tee "$OUT/scores.log"
