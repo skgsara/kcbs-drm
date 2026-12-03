@@ -17,6 +17,13 @@ Policies (every stream: role 0 exact; role 1 j0-j4 exact with j5-j10 copied from
                 role 1 subframes 1-3) rewritten to the nearest pitch gain and NN% of the code gain
   <policy>_fv   the same, with every unknown FCB bit chosen so the pulses line up with the adaptive
                 excitation (fcb/fcb_fill.py, one decode pass)
+  orx_<r1>_<r2>_<r3>  oracle: true role-1 late bytes r1, true role-2 bytes r2, true role-3 bytes r3
+                (byte lists like 0-4+6-9 or none); other unknown bytes as in oracle_lsf
+  <policy>_vcNN the same, with voicing-conditional gain substitution (vc_fill): in every subframe with
+                unknown FCB bits and pitch gain >= NN/100, the gain index with the smallest code gain at
+                the energy-compensating pitch gain; _vnNN without the compensation (same pitch gain)
+  rndp_*        control: the solver_* policy with every role's j2 key replaced by a random byte (the cost
+                of a falsely accepted pitch key)
   shuffled_*    control: the solver_* policy with every role's solved keys taken from another group of
                 the same role (derange(), seed 20261203)
 Scored with eSTOI against the encoder input (32 kHz), over the whole decoded span.
@@ -119,8 +126,10 @@ def stream(plain, policy, keys=None, cipher=None, pitch=None, gain=None):
                     damp(fr[g, s], alpha, (1, 2, 3))
     if policy == 'base':
         return fr.reshape(-1, 33), good.reshape(-1)
-    if policy.startswith('orc_'):
+    true_r = {}
+    if policy.startswith('orc_') or policy.startswith('orx_'):
         # orc_<roles 2-3 true bytes>_<role 1 true late bytes>, lists like 0-4+5+7+9 or none
+        # orx_<role 1 true late bytes>_<role 2 true bytes>_<role 3 true bytes>
         def parse(t):
             out = []
             for part in t.split('+'):
@@ -129,11 +138,16 @@ def stream(plain, policy, keys=None, cipher=None, pitch=None, gain=None):
                 lo, _, hi = part.partition('-')
                 out += list(range(int(lo), int(hi or lo) + 1))
             return np.array(out, int)
-        _, a23, a1 = policy.split('_')
-        b23, b1 = parse(a23), parse(a1)
+        if policy.startswith('orc_'):
+            _, a23, a1 = policy.split('_')
+            true_r = {2: parse(a23), 3: parse(a23)}
+        else:
+            _, a1, a2, a3 = policy.split('_')
+            true_r = {2: parse(a2), 3: parse(a3)}
+        b1 = parse(a1)
         if len(b1):
             fr[:, 1::4][:, :, 1 + KEYED[b1]] = plain[:, 1::4][:, :, 1 + KEYED[b1]]
-        policy, true23 = 'orc', b23
+        policy = 'orc'
     for g in range(G):
         for r in (2, 3):
             for s in range(r, 60, 4):
@@ -152,8 +166,8 @@ def stream(plain, policy, keys=None, cipher=None, pitch=None, gain=None):
                     if policy == 'oracle_lsf_p' and (g, r) in pitch:
                         f[7] = cipher[g, s, 7] ^ pitch[(g, r)]
                 elif policy == 'orc':
-                    if len(true23):
-                        f[1 + KEYED[true23]] = plain[g, s, 1 + KEYED[true23]]
+                    if len(true_r[r]):
+                        f[1 + KEYED[true_r[r]]] = plain[g, s, 1 + KEYED[true_r[r]]]
                 elif policy == 'oracle_j012':
                     f[1 + KEYED[:3]] = plain[g, s, 1 + KEYED[:3]]
                 elif policy == 'oracle_early':
@@ -179,13 +193,78 @@ def fcb_align(f, good):
     """Unknown FCB bits (role 1: bytes j5-j10; roles 2-3: j2-j10) set to line up with the adaptive excitation."""
     sys.path.insert(0, str(ROOT/'examples/dec03/fcb'))
     from fcb_fill import align
+    return align(f, good, unknown_fcb(f, good))
+
+
+def unknown_fcb(f, good):
+    """(N, 264) mask of frame bits the receiver does not know (role 1: bytes j5-j10; roles 2-3: j2-j10)."""
     role = np.arange(len(f)) % 4
     unknown = np.zeros((len(f), 264), bool)
     for j in range(11):
         cols = np.arange(8 + 24*j, 16 + 24*j)
         sel = good & (((role == 1) & (j >= 5)) | ((role >= 2) & (j >= 2)))
         unknown[np.ix_(np.flatnonzero(sel), cols)] = True
-    return align(f, good, unknown)
+    return unknown
+
+
+def vc_fill(f, good, thr, comp=True, passes=1):
+    """Voicing-conditional gain substitution in subframes whose FCB bits are unknown.
+
+    Where the decoded pitch gain is at least thr, the gain index is replaced by the table entry with the
+    smallest code gain among entries whose pitch gain is within 0.08 of a target: the decoded pitch gain,
+    or (comp) sqrt(gp^2 + gc^2 Ec/Ev), which keeps the excitation energy with the innovation removed
+    (Ev, Ec: energies of the decoded adaptive and fixed excitation). Other subframes are left alone.
+    """
+    sys.path.insert(0, str(ROOT/'examples/dec03/fcb'))
+    sys.path.insert(0, str(ROOT/'examples/dec03/gain-bytes'))
+    import fcb_dump as F
+    from gain_solve import Q6
+    unknown = unknown_fcb(f, good)
+    f = f.copy()
+    n_sub = n_rew = 0
+    for _ in range(passes):
+        R = F.dump(f, good)
+        bits = np.unpackbits(f, axis=1)
+        for rec in R:
+            i, pos, nb = int(rec['frame']), int(rec['pos']), int(rec['nbits'])
+            if not unknown[i, pos:pos+nb].any():
+                continue
+            m = int(f[i, 0])
+            fam = 'G' if 0x50 <= m <= 0x53 or 0x98 <= m <= 0x9b else 'V' if 0x58 <= m <= 0x5b else None
+            if fam is None:
+                continue
+            n_sub += 1
+            gp, gc = float(rec['gp']), float(rec['gc'])
+            if gp < thr:
+                continue
+            ev = float(np.mean(rec['v'].astype(float)**2))
+            ec = float(np.mean(rec['code'].astype(float)**2))
+            tgt = np.sqrt(gp**2 + gc**2*ec/ev) if (comp and ev > 1e-9) else gp
+            tgt = min(tgt, float(Q6[:, 0].max()))
+            ok = np.flatnonzero(np.abs(Q6[:, 0] - tgt) <= 0.08)
+            idx = int(ok[np.argmin(Q6[ok, 1])]) if len(ok) else int(np.argmin(np.abs(Q6[:, 0] - tgt)))
+            gpos = GPOS[fam][int(rec['i_subfr']) // 64] - 8
+            bits[i, gpos:gpos+6] = (idx >> np.arange(5, -1, -1)) & 1
+            n_rew += 1
+        f = np.packbits(bits, axis=1)
+    print(f'vc_fill thr={thr} comp={comp}: {n_rew} of {n_sub} unknown-FCB subframes rewritten', flush=True)
+    return f
+
+
+def band_env_err(ref, dec, fs=32000):
+    """Mean absolute band-energy error (dB) in 1/3-octave bands 150-8000 Hz, 32 ms frames, active frames."""
+    n = 1024
+    m = min(len(ref), len(dec)) // n * n
+    w = np.hanning(n)
+    def bands(x):
+        X = np.abs(np.fft.rfft(x[:m].reshape(-1, n)*w, axis=1))**2
+        fr = np.fft.rfftfreq(n, 1/fs)
+        c = 150*2**(np.arange(19)/3)
+        B = np.stack([X[:, (fr >= c_/2**(1/6)) & (fr < c_*2**(1/6))].sum(1) for c_ in c if c_ < 8000], 1)
+        return 10*np.log10(B + 1e-3)
+    R, D = bands(ref), bands(dec)
+    act = R.max(1) > R.max() - 50
+    return float(np.mean(np.abs(R[act] - D[act])))
 
 
 def main():
@@ -229,23 +308,39 @@ def main():
     n = len(plain)*60*640
     ref = pcm[:n].astype(float)
     res = {}
+    env = {}
     for p in policies:
-        q = p[:-3] if p.endswith('_fv') else p
+        vc = None
+        q = p
+        for suf in ('_vc', '_vn'):
+            if suf in q and q.rsplit(suf, 1)[1].isdigit():
+                q, t_ = q.rsplit(suf, 1)
+                vc = (int(t_)/100, suf == '_vc')
+        q = q[:-3] if q.endswith('_fv') else q
         if q.startswith('shuffled_'):
             f, good = stream(plain, q.replace('shuffled_', 'solver_'), derange(keys), cipher, derange(pitch), derange(gain))
+        elif q.startswith('rndp_'):
+            # control: the solver_* policy with every role's j2 key replaced by an independent random byte
+            rng = np.random.default_rng(20261203)
+            rp = {k: int(rng.integers(256)) for k in sorted(pitch)}
+            f, good = stream(plain, q.replace('rndp_', 'solver_'), keys, cipher, rp, gain)
         else:
             f, good = stream(plain, q, keys, cipher, pitch, gain)
         if p.endswith('_fv'):
             f = fcb_align(f, good)
+        if vc is not None:
+            f = vc_fill(f, good, *vc)
         write_g192(out/f'{p}.192', f, good)
         dec = decode(out/f'{p}.192', out/f'{p}.wav', 32, ROOT/'work/evs_gcc_independent/EVS_dec').astype(float)
         m = min(len(dec), len(ref))
         np.random.seed(0)
         res[p] = float(stoi(ref[:m], dec[:m], 32000, extended=True))
-        print(p, round(res[p], 4), flush=True)
+        env[p] = band_env_err(ref[:m], dec[:m])
+        print(p, round(res[p], 4), 'env_dB', round(env[p], 2), flush=True)
     if keys:
         acc_roles = {r: np.mean([keys[k][2] for k in keys if k[1] == r]) for r in (2, 3)}
         res['accept_rate'] = acc_roles
+    res['band_env_err_dB'] = env
     (out/'scores.json').write_text(json.dumps(res, indent=1, default=float))
 
 

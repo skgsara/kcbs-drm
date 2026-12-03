@@ -218,8 +218,32 @@ rest differ only through pitch sharpening.
   | code gain × 0.5 | 0.583 |
   | code gain × 0.3 | 0.573 |
   | unknown pulse bits chosen to correlate with v ([`fcb_fill.py`](fcb/fcb_fill.py)) | 0.593 |
+  | voicing-conditional gain substitution (`_vc50`): where the decoded pitch gain is ≥ 0.5, the gain index with the smallest code gain at pitch gain √(gp² + gc²·Ec/Ev), which keeps the excitation energy | 0.586 |
+  | the same at pitch gain ≥ 0.7 (`_vc70`) | 0.586 |
+  | the same without the energy compensation (`_vn50`) | 0.583 |
 
-  Neither beats the neighbour copy.
+  None beats the neighbour copy. The gain substitution rewrites 82% of the subframes with unknown
+  FCB bits. It also slightly raises the band-envelope error, 4.85 dB against 4.80 (mean absolute
+  1/3-octave band-energy error, active 32 ms frames).
+- **Where the FCB damage comes from.** Same 40 groups. Each run starts from true j0–j4 in roles 2–3
+  (0.608) and makes one role's remaining bytes exact
+  ([`syn_listen.py`](syn/syn_listen.py) `orx_<role 1>_<role 2>_<role 3>`):
+
+  | made exact | eSTOI | gain |
+  |---|---|---|
+  | nothing | 0.608 | |
+  | role-1 late bytes j5–j10 | 0.655 | +0.047 |
+  | role-2 j5–j10 | 0.646 | +0.038 |
+  | role-3 j5–j9 | 0.643 | +0.035 |
+  | role-3 j3–j5 only (subframes 0–1) | 0.613 | +0.004 |
+  | role-3 j6–j9 only (subframes 2–3) | 0.632 | +0.024 |
+  | roles 2 and 3 | 0.695 | +0.087 |
+  | roles 1, 2 and 3 | 0.795 | +0.187 |
+
+  The damage is spread over all three hidden roles, not concentrated just before the exact frame.
+  The roles add up more than linearly: each wrong role also corrupts the excitation memory the next
+  one starts from. Within role 3, the last two subframes carry most of it, as expected from the
+  adaptive codebook's reach into the next role-0 frame.
 
 ## 8. What the solvers are worth on synthetic speech ([`syn_listen.py`](syn/syn_listen.py))
 
@@ -242,6 +266,18 @@ from the role-0 word before.
 
 The solvers recover what the oracle for j0–j2 gives, and the gain bits make up most of j3–j4's
 value. Wrong keys are expensive: the shuffled control is 0.14 below concealment.
+
+**What a wrong pitch key costs.** 40 groups, every solved role (`solver_all_*`):
+
+| j2 in roles 2–3 | eSTOI |
+|---|---|
+| solved key (`solver_all_p_g`) | 0.591 |
+| copied from the nearest exact word (`solver_all_g`) | 0.546 |
+| an independent random key per group and role (`rndp_all_p_g`) | 0.522 |
+
+A wrong j2 key costs 0.024 below the neighbour copy and a right one gains 0.045. Applying a pitch
+key therefore pays whenever it is right more than about 35% of the time. v1 applies it without an
+accept rule. With the LSF accept rule (`solver_p_g` / `rndp_p_g`) the numbers are 0.566 and 0.504.
 
 Further oracles (40 groups, `orc_<roles 2–3 bytes>_<role-1 late bytes>`):
 - true j0–j4 in roles 2–3: 0.608;

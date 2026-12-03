@@ -123,6 +123,7 @@ def main():
     ap.add_argument('--chain-k', type=int, default=32, help='re-score the top K keys by a full-group decoded LSF chain (0: off)')
     ap.add_argument('--combine-w', type=float, default=0.0, help='pick from the chain top-K by chain + w * table score (v1: 0)')
     ap.add_argument('--prior', nargs='*', default=None, help='DEV npz files for a j0/j1 plaintext prior per coder family (v2 experiment; off by default)')
+    ap.add_argument('--save-cands', default=None, help='also save every chain top-K candidate\'s decoded LSF chain and per-frame table entries (v2 re-ranker data; off by default)')
     a = ap.parse_args()
     roles = [int(r) for r in a.roles.split(',')]
     ex = [int(x) for x in a.exclude_gids.split(',') if x] if ',' in a.exclude_gids or a.exclude_gids.isdigit() else []
@@ -135,6 +136,7 @@ def main():
         PRIOR = train_prior(a.prior)
     groups = load_groups(a.mode, a.src, a)
     rec = []
+    cands = []
     t0 = time.time()
     for gi, G in enumerate(groups):
         fr = G['frames'].copy()
@@ -182,12 +184,16 @@ def main():
                 if a.chain_k and rnd == a.rounds - 1:
                     top = np.argsort(-S.ravel())[:a.chain_k]
                     chain = []
-                    for key in top:
+                    cand_real = np.full((len(top), 60, 16), np.nan, np.float32)
+                    for ci, key in enumerate(top):
                         kk = (int(key) >> 8, int(key) & 255)
                         trial = rf.copy()
                         trial[slots, 1] = (c0 ^ kk[0]).astype(np.uint8)
                         trial[slots, 4] = (c1 ^ kk[1]).astype(np.uint8)
                         real_k, _ = sweep(trial, g2, [])
+                        for f_, v_ in real_k.items():
+                            if 0 <= f_ < 60:
+                                cand_real[ci, f_] = v_
                         order_valid = sum(np.log(1e-3) if tables[s_][((a_ ^ kk[0]) << 8) | (b_ ^ kk[1]), 16] > 0 else 0.0
                                           for s_, a_, b_ in zip(slots, c0, c1))
                         chain.append(chain_score(real_k, g2, scales, tabs, slots, c0, c1, kk) + order_valid)
@@ -231,11 +237,23 @@ def main():
                             top_keys=np.pad(top, (0, max(0, 32 - len(top))), constant_values=-1)[:32] if a.chain_k else np.full(32, -1),
                             top_S=np.pad(S.ravel()[top], (0, max(0, 32 - len(top))))[:32] if a.chain_k else np.zeros(32),
                             top_chain=np.pad(chain, (0, max(0, 32 - len(chain))))[:32] if a.chain_k else np.zeros(32)))
+            if a.save_cands and a.chain_k:
+                idx = [((c0 ^ (int(k_) >> 8)) << 8) | (c1 ^ (int(k_) & 255)) for k_ in top]
+                cands.append(dict(gid=G['gid'], role=r, top=top.astype(np.int32), real=cand_real,
+                                  tab=np.array([[tabs[i][ix[i]] for i in range(n)] for ix in idx], np.float32),
+                                  ber=np.array([[tables[s_][ix[i], 16] > 0 for i, s_ in enumerate(slots)] for ix in idx]),
+                                  inv=np.array([[tables[s_][ix[i], 17] > 0 for i, s_ in enumerate(slots)] for ix in idx]),
+                                  slots=np.array(slots, np.int32), modes=fr[:, 0].copy(), good=g2.copy(),
+                                  truth=(int(G['ks'][11*r]) << 8) | int(G['ks'][11*r + 1])))
             fr = rf
             good[r::4] = True
         if (gi + 1) % 20 == 0:
             print(gi + 1, f'{time.time()-t0:.0f}s', flush=True)
     np.savez_compressed(a.out, **{k: np.array([x[k] for x in rec]) for k in rec[0]})
+    if a.save_cands:
+        import pickle
+        with open(a.save_cands, 'wb') as fh:
+            pickle.dump(cands, fh, protocol=4)
 
 
 if __name__ == '__main__':
