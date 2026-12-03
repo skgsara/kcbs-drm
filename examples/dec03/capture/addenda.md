@@ -99,5 +99,8 @@ A new container (this working session) records sessions 2–4 and runs their eva
     (31.2 / −8.32, −11.88 / −59.46, −5.3 / −49.98, −2.95 / −49.29 dB).
   - `keyed_listen.py` on `jl1edu-6140-20261203T130215Z` exits 0 with 174 complete groups, as in
     the session-1 notes above.
-  - Steps 3's two listeners were then run on that keyed output as a smoke test (they have not run on
-    a capture before); the result is recorded below when they finish.
+  - Step 3's two listeners were then run on that keyed output as a smoke test (they had not run on a
+    capture before), in `work/envcheck/`. Both exit 0 and write all five policy streams. v3: model
+    SHA-256 `33327126…` as pinned, 157 live groups, LSF roles solved 77 / 76 and accepted 61 / 64
+    (roles 2 / 3), pitch 132 roles, gain 199. v1: accepted 46 / 47. Nothing was scored: session 1
+    has no AM reference that passes the screen, and its evaluation is final.
