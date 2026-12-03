@@ -125,3 +125,39 @@ No recording was opened. Only these receipt fields were read: `started_utc`, `sa
     and read timeouts.
   - This is the receiver's side and is outside the protocol's control. An Edogawa run is likely to
     give no evaluation at the passage rule.
+
+## Session 2: both runs give no evaluation (2026-12-03, 23:30–23:36 UTC)
+
+- **Start.** An operational wrapper, `work/cap-dec03/run-s2.sh` (not a protocol file), waited for all
+  four session-2 `record_loop.sh` processes to exit. They exited at 23:30:09. The wrapper then
+  started the registered runs in amendment 2's order, with the registered commands.
+- **Session 2 JL1EDU** (`run_capture_eval2.sh work/cap-dec03/raw-s2 20261203T195500Z
+  20261203T233500Z work/cap-dec03/eval-s2`). It ran 23:30:09–23:32:53 and **exited 4: no valid
+  passage.**
+  - Carrier screen: one in-window 6140 segment passed, 20261203T220232Z (1,200 s). Its worst 60 s
+    block had the KCBS carrier 45.97 dB over the median and 17.24 dB over the other carriers.
+  - Every other segment either failed the screen or had no qualifying 6100 partner. Where one
+    failed, the KCBS carrier was 28.8–46.4 dB over the median but 2.0–15.4 dB below another carrier.
+  - That segment was decoded. It has 3 eligible windows; validity needs 2 primary plus at least 2
+    secondary.
+- **Session 2 Edogawa** (the same command with `work/cap-dec03/eval-s2-edo edo`). It ran because
+  JL1EDU gave no evaluation, from 23:32:53 to 23:36:13, and **exited 8: failed reference check.**
+  - Two segments passed the screen:
+    - 20261203T220040Z: 50.35 / 18.23 dB. Not valid, 3 eligible windows.
+    - 20261203T222046Z: 40.53 / 24.11 dB. Valid, 12 eligible windows, and chosen.
+  - `ref_check.py` on the chosen segment: coarse peak 0.093, below 0.45. The runner-up, 0.087, is
+    above 0.7 × the peak. The primary windows correlate at −0.033 and 0.028, below 0.5 × the peak.
+- **Session 2 therefore gives no evaluation.** Session 3 (00:25–04:05 UTC) is next.
+- **Reading (descriptive, decides nothing).**
+  - Between about 22:00 and 22:40 UTC both receivers had KCBS's own 6100 kHz carrier isolated.
+  - Yet the AM programme did not follow the keyed DRM audio.
+  - This fits the evening handoff's caution: the DRM service carries the second programme, so 6100
+    kHz matches it only when the two share a feed.
+- **Carousel-v1 arm P is deferred** until after session 3's evaluation, and run before session 4
+  starts at 10:25.
+  - Its protocol only says it runs once, after session 2's capture evaluation has finished, so the
+    deferral changes no input or rule.
+  - Reason: it decodes every eligible session-1 and session-2 6140 recording with up to 3
+    `keyed_listen.py` jobs, then runs v1 for up to 3,600 s per segment.
+  - Started now, it would overlap session 3's recording, which is the session most likely to score.
+    The loops record at normal priority on a 4-core machine.
