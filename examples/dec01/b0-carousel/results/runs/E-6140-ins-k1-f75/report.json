@@ -1,0 +1,101 @@
+{
+  "format": "kcbs-carousel-keys/1",
+  "created": "2026-12-03T09:32:17+00:00",
+  "git_head": "d97961a6c652854981cf1b8a3f1fb0c6791ad95e",
+  "tool": "scripts/recover_carousel_keys.py",
+  "inputs": [
+    {
+      "path": "examples/dec01/b0-carousel/work/run/edits/E-6140-ins-k1-f75.npz",
+      "sha256": "f4e953475310ecfdbe1c8a257374419fc75523210f4399a03be85e6c6f42a5f8"
+    }
+  ],
+  "received_ticks": 1737,
+  "du_conflicts": [],
+  "seeds": 0,
+  "corpus": {
+    "files": [
+      {
+        "path": "contrib/kcbsdrm/reference/items_2026-11-25.json",
+        "sha256": "67ff049a9ea1511d0125ed89cc0dd84063d69bd6934418877290269a86fb81a0"
+      }
+    ],
+    "excluded": [],
+    "texts": 127,
+    "phrases": 3183,
+    "disabled": false
+  },
+  "proposal_cache": null,
+  "received_groups": 582,
+  "proposals": 515,
+  "proposals_by_class": {
+    "fill": 221,
+    "phrase": 292,
+    "opening": 2
+  },
+  "period": {
+    "mode": "auto",
+    "min_distance": 60,
+    "records_scanned": 132,
+    "distance_histogram_top": [
+      [
+        700,
+        47
+      ],
+      [
+        701,
+        22
+      ],
+      [
+        1401,
+        6
+      ]
+    ],
+    "period": 700,
+    "confirmed": false,
+    "gate_a_recurring_records": {
+      "700": 87,
+      "701": 44,
+      "1401": 56
+    },
+    "gate_a_controls": {
+      "-3": 0,
+      "-2": 0,
+      "-1": 0,
+      "+1": 44,
+      "+2": 0,
+      "+3": 0
+    },
+    "rule": ">= 4 recurring records at P and more than twice the best of P-3/-2/-1/+1/+2/+3"
+  },
+  "link_rule": "strict2",
+  "ambiguous_source_filter": true,
+  "record_backed_sources": true,
+  "carousel_span": 4,
+  "control_offsets": [
+    -3,
+    -2,
+    -1,
+    1,
+    2,
+    3
+  ],
+  "status": "no_confirmed_period",
+  "xorlink": {
+    "enabled": false,
+    "blocked": null
+  },
+  "note": "Labels for the 16-byte text tail only (ks[0..10] role 0, ks[11..15] role-1 j=0..4). Gate-A keys rest on a CRC-valid record recurring at the carousel period; XOR-link keys on two-displacement 128-bit agreement with record-backed copies and no link at P+-1..3. Seeds are inputs: only the seed audit checks them. Not audio masks.",
+  "output": {
+    "path": "examples/dec01/b0-carousel/results/runs/E-6140-ins-k1-f75/keys.npz",
+    "keys": 0,
+    "by_provenance": {
+      "seed": 0,
+      "fill": 0,
+      "opening": 0,
+      "phrase": 0,
+      "xorlink": 0
+    },
+    "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "content_sha256_definition": "sha256(counters as u32 little-endian || ks (N,16) u8)"
+  }
+}

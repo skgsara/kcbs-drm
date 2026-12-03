@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "received_groups": 290,
+  "seeds": 0,
+  "proposals": 256,
+  "output": {
+    "path": "examples/dec01/b0-carousel/results/runs/SE-6140-ins-k1-f50/keys.npz",
+    "keys": 91,
+    "by_provenance": {
+      "seed": 0,
+      "fill": 47,
+      "opening": 0,
+      "phrase": 44,
+      "xorlink": 0
+    },
+    "content_sha256": "941f41c3e49f03aad35d4bf9306af83788f9d906ab7ff34a602d9c348b2b237a",
+    "content_sha256_definition": "sha256(counters as u32 little-endian || ks (N,16) u8)"
+  },
+  "period": 701,
+  "xorlink": {
+    "enabled": true,
+    "blocked": false,
+    "blocked_detail": null,
+    "rule": "strict2",
+    "links": 0
+  }
+}

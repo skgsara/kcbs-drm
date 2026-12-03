@@ -1,0 +1,111 @@
+{
+  "format": "kcbs-carousel-keys/1",
+  "created": "2026-12-03T09:28:04+00:00",
+  "git_head": "f74f4527f9af0e3078b69cc8616fd30580c426d9",
+  "tool": "scripts/recover_carousel_keys.py",
+  "inputs": [
+    {
+      "path": "examples/dec01/b0-carousel/work/run/edits/E-3205-del-k3-f50.npz",
+      "sha256": "bb663f4736e2a34b9ce910aa651681dfd9b56b22d8d143e9920ebe6a892d4c68"
+    }
+  ],
+  "received_ticks": 3132,
+  "du_conflicts": [],
+  "seeds": 0,
+  "corpus": {
+    "files": [
+      {
+        "path": "contrib/kcbsdrm/reference/items_2026-11-25_1246KST_merged.json",
+        "sha256": "a282808a4e65e7a7baaeac999915075acc11fcc73c545982b44a1308e9cfeeb8"
+      }
+    ],
+    "excluded": [],
+    "texts": 94,
+    "phrases": 2529,
+    "disabled": false
+  },
+  "proposal_cache": null,
+  "received_groups": 1044,
+  "proposals": 923,
+  "proposals_by_class": {
+    "phrase": 500,
+    "fill": 407,
+    "opening": 16
+  },
+  "period": {
+    "mode": "auto",
+    "min_distance": 60,
+    "records_scanned": 237,
+    "distance_histogram_top": [
+      [
+        966,
+        84
+      ],
+      [
+        969,
+        62
+      ],
+      [
+        1932,
+        19
+      ],
+      [
+        1935,
+        5
+      ],
+      [
+        1938,
+        1
+      ]
+    ],
+    "period": 966,
+    "confirmed": false,
+    "gate_a_recurring_records": {
+      "966": 163,
+      "969": 121,
+      "1932": 118,
+      "1935": 98,
+      "1938": 12
+    },
+    "gate_a_controls": {
+      "-3": 0,
+      "-2": 0,
+      "-1": 0,
+      "+1": 104,
+      "+2": 8,
+      "+3": 121
+    },
+    "rule": ">= 4 recurring records at P and more than twice the best of P-3/-2/-1/+1/+2/+3"
+  },
+  "link_rule": "strict2",
+  "ambiguous_source_filter": true,
+  "record_backed_sources": true,
+  "carousel_span": 4,
+  "control_offsets": [
+    -3,
+    -2,
+    -1,
+    1,
+    2,
+    3
+  ],
+  "status": "no_confirmed_period",
+  "xorlink": {
+    "enabled": false,
+    "blocked": null
+  },
+  "note": "Labels for the 16-byte text tail only (ks[0..10] role 0, ks[11..15] role-1 j=0..4). Gate-A keys rest on a CRC-valid record recurring at the carousel period; XOR-link keys on two-displacement 128-bit agreement with record-backed copies and no link at P+-1..3. Seeds are inputs: only the seed audit checks them. Not audio masks.",
+  "output": {
+    "path": "examples/dec01/b0-carousel/results/runs/E-3205-del-k3-f50/keys.npz",
+    "keys": 0,
+    "by_provenance": {
+      "seed": 0,
+      "fill": 0,
+      "opening": 0,
+      "phrase": 0,
+      "xorlink": 0
+    },
+    "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "content_sha256_definition": "sha256(counters as u32 little-endian || ks (N,16) u8)"
+  }
+}

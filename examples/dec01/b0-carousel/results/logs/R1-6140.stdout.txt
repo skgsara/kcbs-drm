@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "received_groups": 682,
+  "seeds": 0,
+  "proposals": 581,
+  "output": {
+    "path": "examples/dec01/b0-carousel/results/runs/R1-6140/keys.npz",
+    "keys": 380,
+    "by_provenance": {
+      "seed": 0,
+      "fill": 172,
+      "opening": 5,
+      "phrase": 178,
+      "xorlink": 25
+    },
+    "content_sha256": "1f22f1dbeb785283fe92b717e65c17db39082d7adfaed01d97058c1e92523340",
+    "content_sha256_definition": "sha256(counters as u32 little-endian || ks (N,16) u8)"
+  },
+  "period": 700,
+  "xorlink": {
+    "enabled": true,
+    "blocked": false,
+    "blocked_detail": null,
+    "rule": "strict2",
+    "links": 25
+  }
+}
