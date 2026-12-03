@@ -68,15 +68,18 @@ git:
    the [December 1 handoff](handoff-2026-12-01.md) for the waiter, the summarizer steps, and the
    shutdown steps if a session must end first.
 2. **Real-data LSF accuracy is the lever.** The synthetic set is clean read speech, and real
-   programme audio cuts top-1 by about 20 points. Candidates:
-   - pick from the chain's top 32 by chain + 0.5 × table score (+2 points on DEV);
-   - a prior over quantiser indices (VOICED, TC and INACTIVE j0/j1 values are 0.3–0.8 bits from
-     uniform);
-   - LSF transition densities fitted with correlation across dimensions, not independent Laplace
-     terms;
-   - DEV-like synthetic material: broadcast speech with music beds.
+   programme audio cuts top-1 by about 20 points.
+   - **Already measured on DEV.** Two `lsf_joint.py` options, both off by default, which is v1:
+     `--prior DEV.npz` (a j0/j1 plaintext prior per coder family) and `--combine-w 0.5` (chain +
+     table pick). Together they raise pooled DEV top-1 from 0.620 to 0.684 and accepted-key accuracy
+     from 0.943 to 0.987 ([README](../examples/dec03/README.md#toward-v2-dev-only-not-evaluated)).
+   - **Still open:**
+     - LSF transition densities fitted with correlation across dimensions, not independent Laplace
+       terms;
+     - DEV-like synthetic material: broadcast speech with music beds.
 
-   Any v2 needs its own freeze and a new held-out reference recording. November 28 is now spent for
-   this method.
+   A v2 needs its own freeze and a fresh reference recording: a KCBS DRM IQ capture of speech with
+   a simultaneous AM simulcast. November 28 is spent for this method. Note that
+   `lsf_joint.py` gained these options after the v1 freeze, so v1 is the file at `a111459`.
 3. **The FCB bits are not recoverable** with the methods tried here. Copying them from a neighbour is
    the best fill found.
