@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Re-rank the joint LSF search's top-32 keys with learned LSF densities (v2 development, DEV only).
 
-    python examples/dec03/lsf-pair/rerank.py OUT.json                 # cross-capture folds on DEV
-    python examples/dec03/lsf-pair/rerank.py fit MODEL.pkl [--lag2 3|0]  # deployable model from both DEV captures
+    python examples/dec03/lsf-pair/rerank.py OUT.json [--signed] [--drop F,...]   # cross-capture folds on DEV
+    python examples/dec03/lsf-pair/rerank.py fit MODEL.pkl [--lag2 3|0] [--signed] [--drop F,...]
     python examples/dec03/lsf-pair/rerank.py apply MODEL.pkl MODE SRC JOINT.npz CANDS.pkl OUT.npz
 
 Inputs (from lsf_joint.py dev ... --save-cands, role 1 pseudo-hidden, scales fitted on the other capture):
@@ -23,6 +23,10 @@ capture's groups), the j0/j1 plaintext prior, and the weights of a conditional-l
 Reported per fold and pooled: top-1 of the v1 pick (chain), of the table argmax, of chain + 0.5 table,
 of the learned model, and of each single new feature; the share of roles whose truth is in the top 32;
 and accuracy against coverage for the learned model's softmax confidence, beside v1's accept rule.
+
+--signed bounds the weights of the quality scores (table, chain, prior, static, pair) at >= 0 and of the
+counts (nber, ninv) at <= 0; --drop fixes the named features' weights at 0. Without either, the fit is
+unbounded (v2's model).
 
 `fit` trains the same model on both DEV captures. The live roles see consecutive decoded frames 2 apart
 (role 2 before role 3 is solved), which never occurs between exact real frames, so by default the
@@ -48,6 +52,31 @@ from lsf_solve import acelp, load_groups  # noqa: E402
 CAPS = {'dev1246': (0, 622), 'dev0448': (622, 1805)}
 LAGS = (1, 3, 4)
 FEATS = ('table', 'chain', 'prior', 'static', 'pair', 'nber', 'ninv')
+SIGN = (1, 1, 1, 1, 1, -1, -1)          # sign a weight may take under --signed: quality scores >= 0, counts <= 0
+
+
+def bounds(signed=False, drop=()):
+    """L-BFGS-B bounds for the weights; None (unbounded, v2) when neither option is used."""
+    if not signed and not drop:
+        return None
+    out = []
+    for f, sg in zip(FEATS, SIGN):
+        if f in drop:
+            out.append((0.0, 0.0))
+        elif signed:
+            out.append((0.0, None) if sg > 0 else (None, 0.0))
+        else:
+            out.append((None, None))
+    return out
+
+
+def options(argv):
+    signed = '--signed' in argv
+    drop = tuple(argv[argv.index('--drop') + 1].split(',')) if '--drop' in argv else ()
+    assert all(d in FEATS for d in drop), drop
+    return signed, drop
+
+
 SC = 1000.0
 
 
@@ -106,7 +135,7 @@ def features(C, J, frames, static, pair, prior):
     return F
 
 
-def fit_model(caps, lag2=3):
+def fit_model(caps, lag2=3, signed=False, drop=()):
     """Deployable model from the given DEV captures: densities, prior and conditional-logit weights."""
     gids = np.concatenate([np.arange(*CAPS[c]) for c in caps])
     static, pair = fit_densities(gids)
@@ -125,11 +154,13 @@ def fit_model(caps, lag2=3):
                 Fs.append(F[ok])
                 ys.append(int(y[0]))
     sd = standardise(Fs)
-    w = minimize(nll, np.zeros(len(FEATS)), args=([F/sd for F in Fs], ys), jac=True, method='L-BFGS-B').x
+    w = minimize(nll, np.zeros(len(FEATS)), args=([F/sd for F in Fs], ys), jac=True, method='L-BFGS-B',
+                 bounds=bounds(signed, drop)).x
     if lag2:
         pair = dict(pair)
         pair[2] = pair[lag2]
-    return dict(static=static, pair=pair, prior=prior, w=w/sd, caps=list(caps), lag2=lag2, feats=FEATS)
+    return dict(static=static, pair=pair, prior=prior, w=w/sd, caps=list(caps), lag2=lag2, feats=FEATS,
+                signed=signed, drop=list(drop))
 
 
 def rank(model, *args):
@@ -198,9 +229,9 @@ def apply(model_path, mode, src, joint, cands, out):
 
 def main():
     if sys.argv[1] == 'fit':
-        # rerank.py fit MODEL.pkl [--lag2 3|0]
+        # rerank.py fit MODEL.pkl [--lag2 3|0] [--signed] [--drop static,...]
         lag2 = int(sys.argv[sys.argv.index('--lag2') + 1]) if '--lag2' in sys.argv else 3
-        model = fit_model(tuple(CAPS), lag2)
+        model = fit_model(tuple(CAPS), lag2, *options(sys.argv))
         with open(sys.argv[2], 'wb') as fh:
             pickle.dump(model, fh, protocol=4)
         print('weights', dict(zip(FEATS, np.round(model['w'], 4).tolist())))
@@ -210,6 +241,7 @@ def main():
         apply(*sys.argv[2:8])
         return
     out = Path(sys.argv[1])
+    signed, drop = options(sys.argv)
     data = {}
     for cap in CAPS:
         J = np.load(ROOT/f'work/dec03-rerank/joint-{cap}-r1.npz')
@@ -241,7 +273,8 @@ def main():
         sd = standardise([r['F'] for r in tr])
         Fs = [r['F']/sd for r in tr]
         ys = [r['y'] for r in tr]
-        w = minimize(nll, np.zeros(len(FEATS)), args=(Fs, ys), jac=True, method='L-BFGS-B').x
+        w = minimize(nll, np.zeros(len(FEATS)), args=(Fs, ys), jac=True, method='L-BFGS-B',
+                     bounds=bounds(signed, drop)).x
         te = rows[test]
         def top1(pick):
             return float(np.mean([r['top'][pick(r)] == r['truth'] for r in te]))
