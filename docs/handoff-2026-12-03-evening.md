@@ -97,6 +97,12 @@ As in the [December 3 handoff](handoff-2026-12-03.md#environment) and the
 [hidden-role handoff](handoff-2026-12-03-hidden.md#environment). A fresh container needs:
 - **Analysis venv.** Python 3.11 at `work/venv311` with `numpy==1.26.4 scipy==1.13.1
   scikit-learn==1.5.2 soundfile==0.14.0 pystoi==0.4.1 threadpoolctl==3.8.0 joblib==1.6.0`.
+- **System `python3` for the solvers.** The listeners run `lsf_joint.py`, `pitch_solve.py` and
+  `gain_solve.py` with the system interpreter (`--python python3`), not the venv. It must be Python
+  3.13.18 with numpy 2.5.3, scipy 1.18.1 and scikit-learn 1.9.1 (the v3 model pickle records 1.9.1),
+  plus soundfile and pystoi: `python3 -m pip install scikit-learn==1.9.1 numpy==2.5.3 scipy==1.18.1
+  soundfile==0.14.0` and `python3 -m pip install --no-deps pystoi==0.4.1`. Without them the v3 run
+  fails at step 3 (added 2026-12-03 19:10 UTC, see the capture addenda).
 - **Recorder venv.** `work/venv-rec` with `websockets==15.0.1`, and the UberSDR client:
   - `pcm_v4.py` from `raw.githubusercontent.com/madpsy/ka9q_ubersdr/8134b1fa5d989de776999ae80145c9a0b8d46e2e/clients/python/pcm_v4.py`;
   - placed in `work/ext/ka9q_ubersdr/clients/python/`.
