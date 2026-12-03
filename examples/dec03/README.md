@@ -410,8 +410,31 @@ registered rule required v2's LSF top-1 to be at least v1's, so **v2 fails**.
 
 On the development data the same model helped: DEV 0.620 → 0.806, hyun02 0.94 → 0.96. Every
 feature subset tried (decoder-intrinsic only, without the prior, without the GMM densities) also
-helps on DEV and hyun02. So the failure does not show on the development data. A next version needs
-a diagnosis on am02, which is now spent, and new held-out speakers.
+helps on DEV and hyun02. So the failure does not show on the development data.
+
+**Diagnosis on am02 (after its evaluation; am02 is now development data).** 100 groups were re-run
+with `--save-cands`. Where the re-ranker overturned a correct v1 pick, two features favoured the
+wrong candidate every time:
+- the static GMM density of LSF vectors, learned on DEV broadcast audio, by about 14 nats on
+  average: a new speaker's true vectors can look atypical to it;
+- v1's chain score, through a negative learned weight, a collinearity artefact of the DEV fit.
+
+The inversion count and the table score favoured the truth. True vectors have inversions in 1.5% of
+frames for this reader and 0.6% for hyun02.
+
+Sign-constrained variants: quality scores weighted ≥ 0, counts ≤ 0, fitted the same way.
+
+| re-ranker variant | DEV 12:46 | DEV 04:48 | hyun02 | am02 diagnosis (100 groups) |
+|---|---|---|---|---|
+| v1 pick (chain) | 0.666 | 0.553 | 0.941 | 0.930 |
+| v2 (free weights, all features) | 0.799 | 0.817 | 0.960 | 0.910 |
+| signed, all features | 0.795 | 0.817 | 0.967 | 0.905 |
+| **signed, without the static density** | **0.840** | **0.812** | **0.964** | **0.950** |
+| signed, without static density or prior | 0.843 | 0.787 | 0.955 | 0.950 |
+| signed, decoder-intrinsic only | 0.816 | 0.706 | 0.954 | 0.965 |
+
+The signed variant without the static density is the candidate for a v3. It needs its own freeze
+and held-out speakers that no version has seen.
 
 **Ruled out for real data:** the November 19 wideband captures contain the 6100 kHz AM channel, but
 an earlier study found its modulation unusable as a reference, and that programme was music
