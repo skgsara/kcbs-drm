@@ -1,0 +1,562 @@
+{
+ "kind": "Adversarial critique of the H3 development results (build, code review, SYN pilot, DEV pilot). Development only; nothing registered, nothing committed.",
+ "date": "2026-12-03",
+ "inputs_sha256": {
+  "examples/dec03/h3/pilot-syn.json": "b5f56b39fe9c830c90448a358261a66b8854f3faf5a474564e299379ace0d840",
+  "examples/dec03/h3/pilot-dev.json": "7ea9e0d5df933d3bae8e67bbf83a7bd6aa85700628f61f651fe0c45a37368236",
+  "examples/dec03/h3/pilot-dev-frames.npz": "c9061a1140f06a9164122c8bd0ea115b493cae4087f456b4e15757fd989d7c1b",
+  "examples/dec03/h3/plumbing.json": "e40a4ec28019a8bf728cb3ed8c1ee7e4ae20bc5d860e9800cdc3d51d9661daeb",
+  "examples/dec03/h3/build.json": "e46afe27bafbf94971707e64b187541dc3bae7222d0f41bbae314b4a4799ef83"
+ },
+ "method": "Own code, own bootstrap seeds: work/h3/critique/{recompute_syn,recompute_dev,level_shape,geo_level,reweight,framing_check,devA_role0}.py, outputs beside them (*.json). Read only the saved per-frame npz files and the pilots' PCM (work/h3/pilot-syn/pcm, work/h3/pilot-dev/pcm). Per-frame LSD recomputed from PCM matches the pilots' saved per-frame values to 0.0 dB on all 1,419 SYN S1 frames and 2,448 DEV-B targets. Bootstrap: ratio-of-sums over resampled (stream, group) clusters, 4,000 resamples; also 5-group blocks and stream-stratified. All nice 15, one process.",
+ "verdict": [
+  "The headline numbers reproduce exactly. Every arm is scored on the same frame set, the bootstrap resamples (stream/capture, group) clusters with unique keys, and wider blocks or stratification do not change any interval materially.",
+  "On frames it touches, H3 is a real, repeatable gain over stock concealment: SYN S1 -0.37 dB (9/9 streams); DEV-B -1.12 dB (file frames). Role 1's own envelope clearly beats the anchor and the shuffled envelope.",
+  "About half of the gain over keyed is level, measured in the dB-domain way LSD scores it. The specified plc_gain is a weak level control for an LSD metric: on SYN it is worse than doing nothing. Against a fair level-only control, H3's shape margin is about 0.2 dB on SYN and 0.5 dB on DEV-B, not the 0.47 and 0.88 reported.",
+  "The E = 2^band_energy bias (review F1) is real. It costs H3 about 0.15-0.23 dB per hooked frame against a codec-decode reference. Whether it is a bias at all depends on the reference, which is not yet chosen (against the input, H3 gains -0.94 dB on S1, not -0.37).",
+  "For the music target H3 is negligible. Passage effect -0.021 dB on SYN (63.89% vs 64.02% equivalent erasure); estimated -0.04 to -0.09 dB on broadcast. Perfect role 1 gives only 48% on SYN. H3 cannot move an 8.92 dB passage towards 3.516 dB by more than about 2% of the gap.",
+  "HARMONIC frames get worse under H3 in both data sets. DEV-B is not the real role-1 condition and overstates magnitudes about 2x. pilot_dev's 74-sample framing is wrong."
+ ],
+ "recomputed": {
+  "SYN_S1_file_frames_n1419": {
+   "means_lsd": {
+    "keyed": 8.9323,
+    "plc_gain": 9.0391,
+    "h3": 8.5647,
+    "h3_noise": 8.5434,
+    "h3_shuf": 12.0458,
+    "h3_anchor": 9.0343,
+    "exact1": 0.9769,
+    "exact1_S1": 0.9813,
+    "h3_unmasked": 8.5647,
+    "null_eps": 8.9326,
+    "n": 1419
+   },
+   "h3-keyed": {
+    "mean": -0.3676,
+    "ci95": [
+     -0.4263,
+     -0.3119
+    ],
+    "n": 1419
+   },
+   "h3-plc_gain": {
+    "mean": -0.4744,
+    "ci95": [
+     -0.5255,
+     -0.4256
+    ],
+    "n": 1419
+   },
+   "h3-h3_shuf": {
+    "mean": -3.4811,
+    "ci95": [
+     -3.7971,
+     -3.1961
+    ],
+    "n": 1419
+   },
+   "h3-h3_anchor": {
+    "mean": -0.4696,
+    "ci95": [
+     -0.5134,
+     -0.4278
+    ],
+    "n": 1419
+   },
+   "h3-h3_anchor_where_anchor_acted": {
+    "mean": -0.47,
+    "ci95": [
+     -0.5156,
+     -0.4275
+    ],
+    "n": 1414
+   },
+   "h3-h3_noise": {
+    "mean": 0.0213,
+    "ci95": [
+     -0.0114,
+     0.0547
+    ],
+    "n": 1419
+   },
+   "plc_gain-keyed": {
+    "mean": 0.1068,
+    "ci95": [
+     0.0661,
+     0.1476
+    ],
+    "n": 1419
+   },
+   "h3_anchor-keyed": {
+    "mean": 0.102,
+    "ci95": [
+     0.0617,
+     0.1444
+    ],
+    "n": 1419
+   },
+   "exact1_S1-h3": {
+    "mean": -7.5835,
+    "ci95": [
+     -7.6359,
+     -7.5304
+    ],
+    "n": 1419
+   },
+   "streams_with_h3_below_keyed": 9,
+   "streams_with_plc_gain_below_keyed": 0,
+   "ci95_h3-keyed_block5groups": [
+    -0.4352,
+    -0.3056
+   ],
+   "ci95_h3-keyed_stratified": [
+    -0.4226,
+    -0.3167
+   ],
+   "vs_input_reference_h3-keyed_from_pilot_json": -0.9438
+  },
+  "SYN_passage_all_active_n47028": {
+   "h3-keyed": {
+    "mean": -0.0205,
+    "ci95": [
+     -0.0241,
+     -0.0173
+    ],
+    "n": 47028
+   },
+   "h3-plc_gain": {
+    "mean": -0.0214,
+    "ci95": [
+     -0.0244,
+     -0.0186
+    ],
+    "n": 47028
+   },
+   "h3-h3_shuf": {
+    "mean": -0.1326,
+    "ci95": [
+     -0.152,
+     -0.1148
+    ],
+    "n": 47028
+   },
+   "h3-h3_anchor": {
+    "mean": -0.0219,
+    "ci95": [
+     -0.0249,
+     -0.0192
+    ],
+    "n": 47028
+   },
+   "ceiling_exact1_S1-keyed": {
+    "mean": -0.2952,
+    "ci95": [
+     -0.325,
+     -0.2669
+    ],
+    "n": 47028
+   },
+   "exact1-keyed": {
+    "mean": -2.5949,
+    "ci95": [
+     -2.6227,
+     -2.5682
+    ],
+    "n": 47028
+   },
+   "whole_stream_gain_split": {
+    "total_mean": -0.02054,
+    "share_from_S1_slots": 0.54,
+    "share_from_slot_after_S1": 0.459,
+    "share_elsewhere": 0.001,
+    "ceiling_exact1_S1_minus_keyed": -0.2952,
+    "S1_share_of_active": 0.0302
+   },
+   "equivalent_erasure_on_SYN_curve_pct": {
+    "keyed": 64.02,
+    "h3": 63.89,
+    "exact1_S1": 62.29,
+    "exact1": 48.38
+   }
+  },
+  "SYN_role0_damage": {
+   "h3-keyed": {
+    "mean": -0.0007,
+    "ci95": [
+     -0.0021,
+     0.0007
+    ],
+    "n": 11753
+   },
+   "h3-null_eps": {
+    "mean": -0.0008,
+    "ci95": [
+     -0.0022,
+     0.0007
+    ],
+    "n": 11753
+   }
+  },
+  "DEVB_targets_file_frames_n2448": {
+   "h3-keyed": {
+    "mean": -1.1171,
+    "ci95": [
+     -1.207,
+     -1.0303
+    ],
+    "n": 2448
+   },
+   "h3-plc_gain": {
+    "mean": -0.8781,
+    "ci95": [
+     -0.944,
+     -0.8161
+    ],
+    "n": 2448
+   },
+   "h3-h3_shuf": {
+    "mean": -4.2608,
+    "ci95": [
+     -4.4434,
+     -4.0885
+    ],
+    "n": 2448
+   },
+   "h3-h3_anchor": {
+    "mean": -1.056,
+    "ci95": [
+     -1.1355,
+     -0.9781
+    ],
+    "n": 2448
+   },
+   "h3-h3_noise": {
+    "mean": 0.0062,
+    "ci95": [
+     -0.0163,
+     0.0284
+    ],
+    "n": 2448
+   },
+   "plc_gain-keyed": {
+    "mean": -0.2389,
+    "ci95": [
+     -0.3025,
+     -0.1767
+    ],
+    "n": 2448
+   },
+   "h3_anchor-keyed": {
+    "mean": -0.0611,
+    "ci95": [
+     -0.0989,
+     -0.0233
+    ],
+    "n": 2448
+   },
+   "oracle-h3": {
+    "mean": -4.155,
+    "ci95": [
+     -4.1982,
+     -4.11
+    ],
+    "n": 2448
+   },
+   "h3-h3_anchor_both_acted": {
+    "mean": -1.0506,
+    "ci95": [
+     -1.13,
+     -0.9738
+    ],
+    "n": 2437
+   },
+   "per_capture_h3-keyed": [
+    {
+     "mean": -1.0823,
+     "ci95": [
+      -1.1938,
+      -0.9779
+     ],
+     "n": 1554
+    },
+    {
+     "mean": -1.1774,
+     "ci95": [
+      -1.3315,
+      -1.0329
+     ],
+     "n": 894
+    }
+   ],
+   "per_capture_h3-plc_gain": [
+    {
+     "mean": -0.7936,
+     "ci95": [
+      -0.8708,
+      -0.7216
+     ],
+     "n": 1554
+    },
+    {
+     "mean": -1.0251,
+     "ci95": [
+      -1.1425,
+      -0.9165
+     ],
+     "n": 894
+    }
+   ]
+  },
+  "DEVB_targets_pilot_aligned74_n2446_reproduced": {
+   "h3-keyed": -1.0288,
+   "h3-plc_gain": -0.7672,
+   "h3-h3_shuf": -3.7506,
+   "h3-h3_anchor": -0.9186,
+   "h3-h3_noise": 0.0101,
+   "plc_gain-keyed": -0.2615
+  },
+  "DEVB_even_cycle_damage_vs_ref_minus_keyed": {
+   "plc_gain": [
+    -0.0006,
+    0.0003
+   ],
+   "h3": [
+    -0.0006,
+    0.0004
+   ],
+   "h3_noise": [
+    -0.0012,
+    0.0002
+   ],
+   "h3_shuf": [
+    -0.0005,
+    0.0011
+   ],
+   "h3_anchor": [
+    -0.0006,
+    0.0004
+   ]
+  },
+  "DEVA_role0_change_beyond_null_eps_file_frames_no_truth": {
+   "role0_all:plc_gain-null_eps": 0.0818,
+   "role0_after_hook:plc_gain-null_eps": 0.1639,
+   "role0_all:h3-null_eps": 0.0797,
+   "role0_after_hook:h3-null_eps": 0.158,
+   "role0_all:h3_noise-null_eps": 0.1032,
+   "role0_after_hook:h3_noise-null_eps": 0.2197,
+   "role0_all:h3_anchor-null_eps": 0.0787,
+   "role0_after_hook:h3_anchor-null_eps": 0.1516
+  }
+ },
+ "confounds": {
+  "level_vs_shape": {
+   "finding": "LSD^2 = level^2 + between-band + within-band. With an oracle broadband dB level given to both arms, H3 is still better than keyed by 0.32 dB (SYN) and 0.58 dB (DEV-B), so the band shape carries real information. But H3 as built beats keyed-with-oracle-level by only 0.09 dB on SYN (0.44 DEV-B), because H3's own dB-mean level is +1.6 dB hot on SYN S1 (F1 bias, dominated by the many 1.4-6 kHz bins on LSD's linear grid).",
+   "syn": {
+    "h3 - keyed_with_oracle_broadband_level": -0.0902,
+    "h3_lvl_orc - keyed_lvl_orc (shape gain beyond any level fix)": -0.3202,
+    "h3_band_orc - keyed_band_orc (fine-structure change)": -0.0727,
+    "plc_gain - keyed_with_oracle_broadband_level": 0.3842,
+    "h3_band_orc - h3_noise_band_orc": -0.0033
+   },
+   "devB": {
+    "h3 - keyed_with_oracle_broadband_level": -0.4365,
+    "h3_lvl_orc - keyed_lvl_orc (shape gain beyond any level fix)": -0.579,
+    "h3_band_orc - keyed_band_orc (fine-structure change)": -0.1403,
+    "plc_gain - keyed_with_oracle_broadband_level": 0.4416,
+    "h3_band_orc - h3_noise_band_orc": -0.0021
+   },
+   "plc_gain_is_a_weak_control": "plc_gain matches total power (sum E / sum S), which the strongest low bands dominate, using the hot E. LSD weights every 50 Hz bin equally in dB. On SYN S1 plc_gain - keyed = +0.107 [+0.066, +0.148], 0/9 streams below keyed, so it is a strawman. A realizable dB-domain (geometric) level-only control was approximated offline by setting keyed's per-frame dB-mean level to H3's, debiased leave-one-stream-out:",
+   "geometric_level_control_offline_approx": {
+    "syn": {
+     "geo-keyed": -0.2005,
+     "h3-geo": -0.1671,
+     "h3_debiased-geo": -0.3948
+    },
+    "devB": {
+     "geo-keyed": -0.6352,
+     "h3-geo": -0.4818,
+     "h3_debiased-geo": -0.6282
+    },
+    "caveat": "dB-domain approximation of a gain (ignores the +1 floor and the overlap with neighbouring frames). It must be built as a hook mode and decoded before anyone relies on it."
+   },
+   "tonal_measure": "The 6 dB tonal gain is level. Position-only, H3 vs plc_gain on SYN is +0.0023 [-0.0019, +0.0065] and H3 vs keyed is -0.0041 [-0.0086, +0.0003]. H3 vs h3_noise ties on LSD (SYN +0.021 [-0.011, +0.055]; DEV-B +0.006 [-0.016, +0.028]). There is no evidence that the predicted fine structure helps. Bark distance is nearly tautological for an envelope method."
+  },
+  "F1_bias_cost": {
+   "per_band_offset_h3_dB_on_LSD_grid_syn_S1": [
+    -0.47,
+    -0.11,
+    0.34,
+    0.01,
+    0.34,
+    0.32,
+    0.28,
+    0.78,
+    0.5,
+    1.0,
+    0.83,
+    1.57,
+    1.76,
+    2.24,
+    2.24,
+    2.2,
+    2.35,
+    2.16,
+    2.6,
+    2.29,
+    2.99,
+    3.13,
+    1.22,
+    -0.32
+   ],
+   "syn_S1": {
+    "h3": 8.5647,
+    "h3_debiased_per_band_LOSO": 8.337,
+    "h3_debiased-keyed": -0.5953,
+    "h3_debiased-h3_anchor_debiased": -0.4394
+   },
+   "devB": {
+    "h3": 8.5654,
+    "h3_debiased_per_band_LOSO": 8.419,
+    "h3_debiased-keyed": -1.2635
+   },
+   "reference_dependence": "Against input_pcm instead of the clean decode, H3 - keyed on SYN S1 is -0.944 [-1.015, -0.874]. The hot bands are the encoder's measured energy. Debiasing helps against a codec-decode reference and hurts against a recording reference, so choose the reference before fixing F1."
+  },
+  "same_frame_set": "Yes. On SYN, h3, plc_gain, h3_noise, h3_shuf, h3_unmasked and null_eps acted on exactly S1 in every stream, and no arm acted outside S1. h3_anchor fell back on 5 S1 frames: restricted, H3 - anchor is -0.4700 vs -0.4696. On DEV-B, every arm is scored on the same targets; the anchor did not act on 11, and restricted, H3 - anchor is -1.051 vs -1.056. Review F3 is real but negligible here.",
+  "bootstrap": "Group-resampling verified. Cluster keys are stream*1e5+group (SYN) and capture*1e9+counter (DEV), unique across streams and captures. Statistic: frame-weighted ratio of sums. My seeds, 5-group blocks and stream-stratified resampling all give the same intervals within about 0.01 dB.",
+  "selection": "S1 and eligibility come from known bits and decoder routing only (no truth). The active mask comes from the reference and is applied to every arm. h3_unmasked equals h3 exactly in both pilots. Neither pilot selected among variants on these frames yet. Excluding HARMONIC, debiasing, or choosing a control after seeing this data is a development choice; it needs held-out confirmation.",
+  "harmonic": {
+   "syn_h3-keyed": 0.7601,
+   "syn_ci95": [
+    0.5351,
+    0.9979
+   ],
+   "syn_n": 61,
+   "devB_h3-keyed_file": 0.8026,
+   "devB_ci95": [
+    0.5196,
+    1.1218
+   ],
+   "devB_n": 50
+  },
+  "devB_not_role1_condition": {
+   "finding": "The B target is the 4th frame of a 7-frame erasure: prev_bfi = 1, the phase ECU runs on a prototype 80 ms old, and the anchor is 80 ms old. PLC misses a median +2.7 dB of level there, against +1.0 dB on real role 1 (DEV-A). Reweighting per-frame gains to DEV-A's |g| distribution shrinks B's effects. SYN, which is the true role-1 condition with truth, is the better guide to magnitude. The memo's design (a pseudo frame right after an exact frame) is not possible on DEV, because role-3 words have no truth.",
+   "h3-keyed_reweighted_to_devA_g": {
+    "from_syn": -0.318,
+    "from_devB": -0.743
+   },
+   "h3-plc_gain_reweighted": {
+    "from_syn": -0.411,
+    "from_devB": -0.644
+   },
+   "h3-anchor_reweighted": {
+    "from_syn": -0.444,
+    "from_devB": -0.897
+   }
+  },
+  "framing": {
+   "finding": "File frame i is decoder frame i. On isolated hooked frames, the first sample H3 changes by >= 8 LSB is at 640i+0 to 640i+9 (SYN), and at 640i+0 (median +3) on DEV-B. On DEV-B the RMS change in [640i-74, 640i) is 0.0-0.16 LSB. pilot_dev's \"aligned\" 74-sample shift is therefore wrong and dilutes the per-slot numbers. The file-frame values (h3-keyed -1.12, h3-plc_gain -0.88, h3-anchor -1.06, h3-shuf -4.26) are the ones to quote. The DEV-A role-0 change beyond null_eps is about the same in file framing (+0.080 on all role-0 slots, +0.158 on those right after a hook), still without truth.",
+   "check": {
+    "syn_wjs04": {
+     "n_isolated": 33,
+     "first_changed_sample_rel_640i": {
+      "min": 0,
+      "p5": 0.0,
+      "median": 1.0,
+      "p95": 5.0,
+      "max": 9
+     },
+     "share_first_before_640i": 0.0,
+     "rms_diff_in_640i_minus74_to_640i": 0.5694947974514994
+    },
+    "syn_seashore": {
+     "n_isolated": 39,
+     "first_changed_sample_rel_640i": {
+      "min": 0,
+      "p5": 0.0,
+      "median": 1.0,
+      "p95": 5.0,
+      "max": 9
+     },
+     "share_first_before_640i": 0.0,
+     "rms_diff_in_640i_minus74_to_640i": 0.43495883620084
+    },
+    "devB_dev0448": {
+     "n_isolated": 205,
+     "first_changed_sample_rel_640i": {
+      "min": 0,
+      "p5": 0.0,
+      "median": 3.0,
+      "p95": 115.99999999999991,
+      "max": 188
+     },
+     "share_first_before_640i": 0.0,
+     "rms_diff_in_640i_minus74_to_640i": 0.0
+    },
+    "devA_dev0448": {
+     "n_isolated": 190,
+     "first_changed_sample_rel_640i": {
+      "min": -460,
+      "p5": 0.0,
+      "median": 4.0,
+      "p95": 170.09999999999997,
+      "max": 315
+     },
+     "share_first_before_640i": 0.015789473684210527,
+     "rms_diff_in_640i_minus74_to_640i": 0.25993762245501817
+    },
+    "devB_dev1246": {
+     "n_isolated": 152,
+     "first_changed_sample_rel_640i": {
+      "min": 0,
+      "p5": 0.0,
+      "median": 3.0,
+      "p95": 35.74999999999983,
+      "max": 121
+     },
+     "share_first_before_640i": 0.0,
+     "rms_diff_in_640i_minus74_to_640i": 0.1643989873053573
+    },
+    "devA_dev1246": {
+     "n_isolated": 143,
+     "first_changed_sample_rel_640i": {
+      "min": -640,
+      "p5": 1.0,
+      "median": 5.0,
+      "p95": 42.900000000000006,
+      "max": 147
+     },
+     "share_first_before_640i": 0.006993006993006993,
+     "rms_diff_in_640i_minus74_to_640i": 0.2847473987257497
+    }
+   }
+  }
+ },
+ "code_review_findings": {
+  "F1_E_bias": "Confirmed and quantified (above). It is a design issue, not a code bug. It handicaps h3, plc_gain, h3_noise, anchor and shuf alike, so it mostly cancels in h3 vs anchor and h3 vs shuf. It does not cancel in h3 vs keyed or h3 vs plc_gain. It invalidates no sign; it understates h3 vs a decode reference and shifts the item-2 margin.",
+  "F2_test_switches": "Not realized in these runs. Every SYN run's recorded environment (work/h3/pilot-syn/runs.json sig.env) holds only H3_ASSERT_SOFT, plus H3_ROLE1_PTR_LIMIT=0 for the anchor and H3_T5_CTRL=1 for null_eps. DEV runs.json does not record the environment; pilot_dev.py strips H3_* and sets the same variables. The fix is still needed before a freeze.",
+  "F3_donor_eligibility": "Real but negligible here: 5 SYN and 11 DEV-B anchor fallbacks, and restricting changes nothing at the second decimal.",
+  "build_T4": "The literal T4 failure is the F1 bias seen from the plumbing side. The \"plumbing criterion\" passes and checks the band tables, but it hides the bias. Keep the literal result in the record.",
+  "build_T5_chaos": "The decoder amplifies a 1-ulp perturbation into thousands of LSB downstream. On the SYN passage, null_eps - keyed is +0.0004 dB, which is small against H3's -0.021, so chaos does not explain the passage effect. Keep null_eps in every run."
+ },
+ "what_the_evidence_supports": {
+  "h3_beats_plc_gain": "Yes, against the specified plc_gain (SYN S1 -0.47 [-0.53, -0.43]; DEV-B -0.88 [-0.94, -0.82]). But that control is weak. Against an approximate fair dB-domain level control the margin is about 0.17 dB (SYN) and 0.48 dB (DEV-B) for H3 as built, and about 0.39 / 0.63 if H3 is debiased. Item 2's 0.3 dB margin on SYN is therefore not secure until a fair level-only arm is decoded. On the passage, item 2 fails (-0.021 dB).",
+  "own_envelope_beats_anchor_and_shuffle": "Yes, robustly. SYN S1: H3 - anchor -0.47 [-0.51, -0.43], 9/9 streams; H3 - shuffle -3.48. DEV-B: -1.06 and -4.26 (file frames). Debiased, H3 - anchor stays -0.44 on SYN. Caveat: on SYN the anchor arm is itself worse than keyed (+0.10), and the shuffle is an easy null (level error RMS 8 dB). Neither is the hard false-accept null that Stage (ii) needs.",
+  "distance_to_exact1": "Far. SYN S1: H3 8.56 vs exact1_S1 0.98 dB, so H3 recovers about 5% of the keyed-to-exact gap against the decode reference (about 63% against input, 8.53 vs 7.97). Passage: keyed 9.07, h3 9.05, exact1_S1 8.78, exact1 6.48 dB. DEV-B: H3 8.57 vs oracle 4.41 dB.",
+  "music_target": "Stage (i) H3 cannot contribute materially. Hooked frames are 3.0% of SYN frames and about 6.8% of DEV frames. The passage gain is the per-frame gain x share x about 1.85 (46% of it lands in the next slot's overlap). That is -0.021 dB on SYN and an estimated -0.04 to -0.09 dB on broadcast. Against the November 27 figures (estimator 8.92 dB, 25% target 3.516 dB), that is at most about 2% of the 5.4 dB gap. Even exact role 1 reaches only 48% equivalent erasure on SYN. The 25% target needs correct fine structure on roles 2-3, not envelopes. Item 1 (1.0 dB on the passage) cannot be met on any material with this HQ share.",
+  "what_it_does_show": "Role 1's known bits carry usable, frame-specific envelope information on real broadcast words: eligible 96.4%, the 264 assert silent, and H3 independent of the masked octets. On frames it touches it gives a few tenths of a dB beyond level correction."
+ },
+ "must_fix_or_rerun_before_freeze": [
+  "1. Choose the reference first (codec decode vs recording or input; memo B.5). The H3 effect differs by 2.5x (-0.37 vs -0.94 dB on SYN S1), and the sign of the F1 correction depends on the choice.",
+  "2. F1: if the reference is a decode, fit the per-band rendition offset (band, class, allocation) on development data only and apply it in every hook arm (h3, plc_gain, h3_noise, anchor, shuf). Re-run T4 against the corrected target, then both pilots.",
+  "3. Add a fair level-only arm as a hook mode: one dB-domain (band-width-weighted geometric-mean) gain from the same debiased E and S. Score item 2 against it, and keep plc_gain as specified for the record. The offline estimate puts the SYN margin near 0.2 dB, under the 0.3 threshold.",
+  "4. Freeze the class policy. HARMONIC is worse than keyed in both data sets (SYN +0.76 [+0.54, +1.00], n=61; DEV-B +0.80 [+0.52, +1.12], n=50). Either NORMAL only with fallback, or keep it and say so. Record that this choice came from development data.",
+  "5. Re-derive the rule thresholds from development data and say so. Item 1 is unattainable by construction (the SYN ceiling for perfect hooked frames is -0.30 dB). Score items 1-3 on the hooked role-1 slots plus the next slot, or on hooked-slot scope with the passage reported, and give an attainable passage criterion.",
+  "6. Correct pilot_dev framing to file frames (drop the 74-sample shift) and regenerate pilot-dev.json. Quote file-frame numbers.",
+  "7. State plainly that DEV-B is a prev_bfi=1 condition with an 80 ms prototype and anchor. Use SYN for magnitudes, and do not carry B's -1.0 dB into any power or threshold calculation.",
+  "8. F2: write a header with the patch sha and every H3_* value to H3_LOG, and have the harness assert it. Or require H3_TEST=1 for test switches. Record the environment in DEV runs.json too.",
+  "9. F3: pair every control comparison on frames where both arms acted, or separate the eligibility word from the envelope word in the hook.",
+  "10. Run the estimator arm (product comparison, descriptive), which neither pilot ran. Add a harder Stage-(ii)-style null (nearest wrong envelope / best wrong key) if the anchor and shuffle results are to be read as evidence about false accepts.",
+  "11. Choose held-out synthetic music whose HQ share is close to broadcast: SYN has S1 = 12% of role-1 slots, DEV 27%, and the passage effect scales with it. Drop the tonal (6 dB) measure as fine-structure evidence or report it position-only."
+ ]
+}
