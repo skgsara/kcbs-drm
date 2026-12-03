@@ -18,6 +18,16 @@ channel at −22 kHz in the same Edogawa recording.
 
 On November 28 the same search gave 0.686 against a runner-up of 0.202.
 
+Both full runs ended "alignment void: nothing scored" (seg02 at about 15:10 UTC, as its pre-check said).
+
+**Later diagnosis ([capture amendment 2](../capture/amend2/amendment.md), section 2).** KCBS's own 6100 kHz
+carrier sits about 55 Hz low (−54 Hz in the November 28 file, −57 Hz in session 1). In session M's
+recordings no line near −55 Hz shows: it is at least 40 dB below the strongest line. The two carriers
+analysed below belong to other stations, whose programmes differ from the DRM's. So the void verdicts
+are correct. Separately, run.sh's `--centre 0` ignores a late first group. seg01's first group starts
+about 3.6 s into its recording, and seg02's up to 46 s in. Neither changes the verdict, because the
+programme carrier is absent.
+
 **What the AM channel holds.** It has two carriers of similar strength:
 - one at the tuned 6100 kHz;
 - one 87 to 89 Hz below it, 1.3 dB stronger in seg01 (`am_sync.py`'s receipt). This second carrier
