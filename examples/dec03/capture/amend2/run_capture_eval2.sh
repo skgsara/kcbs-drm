@@ -7,13 +7,15 @@
 #     candidate is kept only if, in every 60 s block of the partner, the KCBS carrier stands at least
 #     20 dB above the median bin within +-200 Hz and at least 10 dB above any other carrier there;
 #   - the alignment centre comes from the group-counter clock (counter_centre.py), not --centre-from,
-#     and the run gives no evaluation if that clock disagrees with the chosen 6140 recording.
+#     and the run gives no evaluation if that clock disagrees with the chosen 6140 recording;
+#   - before any listener, ref_check.py checks the reference on keyed.wav alone: coarse peak >= 0.45,
+#     the frozen runner-up rule, and every primary window >= 0.5 x the peak, else no evaluation.
 # Everything else (passage rule, choice, listeners, scoring, rule) is the frozen code, unchanged.
 # Also: at most 3 keyed_listen jobs at once; a partner on which am_coherent fails is screened out; after a
 # scored run, the frozen envelope reference is scored as well (scores-envelope.json, descriptive only).
 # Exit codes: 0 scored (the run decides); 3 no usable segment, 4 no valid passage, 5 counter clock
-# inconsistent, 7 alignment void (each: no evaluation). Any other non-zero exit (6: a keyed_listen job
-# killed by a signal) is an infrastructure failure, handled as amendment.md says.
+# inconsistent, 8 reference check failed, 7 alignment void (each: no evaluation). Any other non-zero
+# exit (6: a keyed_listen job killed by a signal) is an infrastructure failure, as amendment.md says.
 set -euo pipefail
 RAW=$1; FROM=$2; TO=$3; OUT=$4; RX=${5:-jl1edu}
 cd "$(dirname "$0")/../../../.."
@@ -100,10 +102,16 @@ am_iq=$(cat "$OUT/partner-$stamp.txt")
 cp "$OUT/am-$stamp.wav" "$OUT/am.wav"; cp "$OUT/am-$stamp.json" "$OUT/am.json"
 $PY $CAP/score_capture.py select "$chosen" --json "$OUT/selection.json" > /dev/null
 f6140="$RAW/$RX-6140-$stamp.wav"
-if ! centre=$($PY $CAP/amend2/counter_centre.py "$chosen" "$am_iq.timing.csv" "$f6140"); then
-  echo "counter clock inconsistent with $f6140: no evaluation"; exit 5
-fi
+st=0
+centre=$($PY $CAP/amend2/counter_centre.py "$chosen" "$am_iq.timing.csv" "$f6140") || st=$?
+if [ "$st" -eq 5 ]; then echo "counter clock inconsistent with $f6140: no evaluation"; exit 5; fi
+[ "$st" -eq 0 ] || { echo "counter_centre failed (status $st)"; exit "$st"; }
 echo "$centre" > "$OUT/centre.txt"
+st=0
+$PY $CAP/amend2/ref_check.py "$chosen" "$OUT/am.wav" "$centre" "$OUT/ref_check.json" > "$OUT/ref_check.log" 2>&1 || st=$?
+cat "$OUT/ref_check.log"
+if [ "$st" -eq 8 ]; then echo "reference check failed: no evaluation"; exit 8; fi
+[ "$st" -eq 0 ] || { echo "ref_check failed (status $st)"; exit "$st"; }
 
 # 3. Listeners: v3 (primary solver_p_g) and v1 for comparison (frozen).
 $PY examples/dec03/live-v2/hidden_listen_v2.py "$chosen" "$OUT/v3" \

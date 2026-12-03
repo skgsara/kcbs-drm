@@ -47,18 +47,26 @@ Notes written after the freeze. `protocol.md` is immutable from its registration
     work/cap-dec03/eval-s2`. The Edogawa backup (`... eval-s2-edo edo`) runs only if that gives no
     valid segment.
 
-## Amendment 2, before session 2 records (2026-12-03, about 16:00 UTC)
+## Amendment 2, before session 2 records (2026-12-03, registered about 16:40 UTC)
 
-[`amend2/amendment.md`](amend2/amendment.md) changes how sessions 2–4 are evaluated:
-- **Alignment centre** from the group-counter clock. The frozen centre ignored a late first group,
-  which in session 1 was up to 172 s.
-- **AM reference:** coherent detection on KCBS's own 6100 kHz carrier, about 55 Hz low, with a 20 dB
-  carrier screen. In Japan two other stations share 6100 kHz and are often stronger. They do not carry
-  the DRM programme.
+[`amend2/amendment.md`](amend2/amendment.md) changes how sessions 2–4 are evaluated. It is registered
+in the commit that adds `amend2/MANIFEST.sha256`; the drafts before it (from `dbe02ff`) are not.
+- **Alignment centre** from the group-counter clock, checked against the 6140 kHz recording. The
+  frozen centre ignored a late first group, which in session 1 was up to 172 s.
+- **AM reference:** coherent detection on KCBS's own 6100 kHz carrier, about 55 Hz low. In Japan two
+  other stations share 6100 kHz and are often stronger, and they do not carry the DRM programme.
+- **Carrier screen.** It is computed on the AM channel alone, per 60 s block. In every block of the
+  partner, KCBS's line must be at least 20 dB over the median bin and at least 10 dB over any other
+  carrier. Every session-1 segment fails it.
+- **Reference check** before any listener, using only `keyed.wav` and the AM. The alignment peak must
+  reach at least 0.45 rather than the frozen 0.30, and every primary window must reach 0.5 × the peak.
 - **Sessions 3 and 4** on 2026-12-04, at the hours when KCBS's carrier was received:
   - session 3, 00:25–04:05 UTC;
   - session 4, 10:25–13:58 UTC.
-- **The first run that scores decides,** in this order: session 2 JL1EDU, then Edogawa, then session 3,
-  then session 4.
+- **The first scored run decides,** in this order: session 2 JL1EDU, then Edogawa, then session 3,
+  then session 4. If none scores, the evaluation ends with no evaluation.
+- **Operations.** Restarts, crashes, reruns and run start times follow the amendment.
+- **Who records session 2.** The next working session's container records it. Session 1's
+  `work/cap-dec03/start-s2.sh` waiter was stopped and is not used.
 
 Everything else in `protocol.md` is unchanged. The frozen `run_capture_eval.sh` is not run on session 2.

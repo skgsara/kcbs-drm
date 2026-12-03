@@ -476,3 +476,42 @@ an earlier study found its modulation unusable as a reference, and that programm
 ([nov19-same-iq-reference](../dec01/direct-acoustics/nov19-same-iq-reference/README.md)). A
 prospective real-data test still needs a new 6140 kHz IQ capture of speech with a simultaneous
 6100 kHz AM recording.
+
+## 10. The prospective capture test of v3 ([capture](capture/), [carousel-v1](carousel-v1/), [sessM-desc](sessM-desc/))
+
+**The protocol.** The real-broadcast test of v3 was frozen at `b39d8cc`
+([protocol](capture/protocol.md)). It records 6140 kHz IQ and 6100 kHz AM from two Japanese UberSDR
+receivers, picks speech passages from the transport alone, and scores v3 against the AM simulcast.
+
+**Session 1** (2026-12-03, 12:55–14:03 UTC) gave **no evaluation**: no segment met the passage rule
+([addenda](capture/addenda.md)).
+- Yokohama's reception was poor, and the programme was mostly music.
+- Edogawa's reception was almost nil.
+
+**Session M (opened), with the frozen harness applied descriptively:** void at the alignment check
+on both segments ([results](sessM-desc/results.md)).
+
+**Carousel-v1 arm M.**
+- **Period change.** Session M's carousel period changed from 897 to 601 between 21:41 and 21:55 UTC,
+  which explains B0's session-M signature.
+- **Solver coverage.** The per-group solver keys 92% of complete groups ([results](carousel-v1/results.md)).
+
+**Diagnosis** ([amendment 2](capture/amend2/amendment.md), sections 1–3).
+- **The centre.** The frozen alignment centre ignored a late first group, up to 172 s late in session 1.
+- **The reference.** At the Japanese receivers, three carriers share 6100 kHz:
+  - KCBS's own carrier sits about 55 Hz low. It was November 28's reference, and was received in
+    session 1 only until about 13:08 UTC.
+  - Two stronger stations carry other programmes.
+  - The frozen envelope reference follows the strongest carrier.
+
+**Amendment 2,** registered before session 2, changes the following for sessions 2–4:
+- **Reference.** Coherent detection on KCBS's line.
+- **Carrier screen.** It runs per minute and uses the AM channel alone. KCBS's line must be at least
+  20 dB over the median and at least 10 dB over any other carrier, in every 60 s block. November 28
+  passes, and every session-1 segment fails.
+- **Centre.** It comes from the group-counter clock, with a consistency check.
+- **Reference check, before any listener.** The alignment peak must reach at least 0.45, calibrated on
+  November 28 with added noise, and every primary window must agree with the AM.
+- **Sessions.** Sessions 3 and 4 are added on December 4.
+
+The first scored run decides. [Handoff and runbook](../../docs/handoff-2026-12-03-evening.md).

@@ -3,9 +3,11 @@
 Session 1's evaluation is final (no evaluation). These runs only check amendment 2's chain on real
 recordings, and they decide nothing.
 
-## Registered runner (16:05 UTC)
+## Registered runner (16:36 UTC)
 
-`bash examples/dec03/capture/amend2/run_capture_eval2.sh work/cap-dec03/raw 20261203T125500Z 20261203T140300Z work/amend2-dryrun-s1c`
+`bash examples/dec03/capture/amend2/run_capture_eval2.sh work/cap-dec03/raw 20261203T125500Z 20261203T140300Z work/amend2-dryrun-s1d`
+
+The same result was given by the revision before the reference check was added (`work/amend2-dryrun-s1c`).
 
 | JL1EDU segment | worst 60 s block: dB over the median / dB over other carriers | screen |
 |---|---|---|
@@ -18,7 +20,8 @@ recordings, and they decide nothing.
 - **The early segments.** No session-1 segment had a reference clean enough to score under amendment 2.
   In the two early segments, KCBS's line stood within a few dB of the 0 Hz station
   (`kcbs_line_re_strongest_db` −1.5 and −7.1 dB over the whole file).
-- **The Edogawa path** (`... work/amend2-dryrun-s1c-edo edo`) also gives no usable segment (exit 3).
+- **The Edogawa path** (`... work/amend2-dryrun-s1c-edo edo`, the revision before the reference check)
+  also gives no usable segment (exit 3).
   - Its server dropped the connection every few minutes, so only two of its segments reach 140 s.
     The next longest are 118 s and 90 s.
   - The screen skips both: 20261203T125532Z (31.8 / −5.7 dB) and 20261203T130615Z (−11.8 / −54.4 dB).
@@ -44,6 +47,12 @@ Checks from that run that still hold:
   - Pairing 130215Z's keyed output with 125521Z's recording fails it (exit 5), as intended.
 - **Steps 3–5** (listeners, scoring, descriptive envelope figure) have not run on real data, because
   nothing was chosen. Their commands are the frozen runner's, apart from `--centre`.
+  - `ref_check.py` was run on November 28's keyed output:
+    - The clean reference passes: peak 0.693, primary windows 0.855 and 0.824.
+    - The noise ladder passes down to peak 0.52 and fails from 0.448 (exit 8).
+    - The wrong reference, session M seg01, fails (exit 8).
+  - The runner's centre step maps `counter_centre.py`'s exit 5 to no evaluation, and any other
+    failure (a missing keyed directory gave exit 1) to a crash.
   - The branch that tells a void alignment (exit 7) from a scorer crash was checked on November 28's
     keyed output. A mismatched reference (session M seg01) gave exit 7, and a missing file gave
     exit 1.
