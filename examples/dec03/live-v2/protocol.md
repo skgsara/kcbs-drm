@@ -115,4 +115,42 @@ with everything learned on the other, 490 roles. Pooled by confidence band:
 
 ## Results
 
-(Filled in after each run.)
+**1. Held-out synthetic am02, 500 groups, each listener run once after the freeze**
+([v2 log](heldout-am02.log), [v2 scores](scores-heldout-am02.json), [v1 log](heldout-am02-v1.log),
+[v1 scores](scores-heldout-am02-v1.json)).
+
+| | v1 | v2 |
+|---|---|---|
+| LSF top-1, role 2 / role 3 | 0.934 / 0.962 | 0.924 / 0.938 |
+| LSF top-1, pooled | **0.948** | **0.931** |
+| roles accepted, role 2 / role 3 | 78.4% / 75.6% | 95.8% / 94.8% |
+| correct among accepted | 99.5% / 98.9% | 94.8% / 96.6% |
+| eSTOI `base` | 0.486 | 0.486 |
+| eSTOI `base_g` | 0.504 | 0.504 |
+| eSTOI `solver_p_g` (primary) | 0.705 | **0.739** |
+| eSTOI `solver_all_p_g` | 0.748 | 0.744 |
+| eSTOI `shuffled_all_p_g` | 0.324 | 0.323 |
+| eSTOI `exact` | 0.952 | 0.952 |
+
+Pitch and gain keys are identical in both runs: 0.80–0.81 of j2 key bits right, 0.92 of gain bits.
+
+Against the success rule:
+- v2's primary is base + 0.254. Required: +0.10. **Met.**
+- `shuffled_all_p_g` is below base. **Met.**
+- v2's primary is v1's primary + 0.034. Required: +0.01. **Met.**
+- v2's pooled LSF top-1 is 0.931, below v1's 0.948. Required: at least v1's. **Not met.**
+
+**v2 fails its held-out rule.** Its gated listener scores higher than v1's only because its accept
+rule passes about 96% of roles instead of about 77%. Its keys are less accurate on this reader:
+applied to every role, v2 is 0.744 against v1's 0.748.
+
+Within the v2 run, the re-ranker changed 53 role-2 and 38 role-3 picks:
+- 44 were right before and wrong after (22 per role), most at confidence above 0.9;
+- 24 were wrong before and right after.
+
+The truth was in the top 32 for 98.9% of roles. On DEV, and on hyun02, the same model raised top-1:
+- DEV, cross-capture: 0.620 → 0.806;
+- hyun02: 0.942 → 0.966 and 0.938 → 0.950.
+
+So the re-ranker does not carry over to every speaker. Evaluations 2 and 3 are unchanged; they
+would describe v2, not rescue it.
