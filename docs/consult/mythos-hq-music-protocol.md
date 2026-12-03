@@ -33,6 +33,160 @@ on synthetic signals (section "What I ran"), nothing here was run.
    fingerprint-matched broadcast passage; stage (ii) only if stage (i) passes. Scheduling is
    integration. v4 needs one cheap rerun before it deserves a freeze.
 
+## Update · Stage 0 results and errata (later on December 3)
+
+The experiment session ran Stage 0 on the two DEV captures
+(`examples/dec03/hq-stage0/` on `claude/keen-tesla-rkap43`) and had three readers check this memo
+against the source. I have not fetched that branch. The figures below are as reported to me. I
+re-read the source for corrections 2, 5 and 8 and for everything the hook spec relies on.
+
+**What Stage 0 settles (real role-0 and role-1 words).**
+- **Claim 1 holds on DEV for the envelope.** It ended by word bit 127 on all 8,635 role-1 HQ words.
+- **The pointer rule costs under 1%.** 8,564 of 8,635 role-1 HQ words are eligible (99.18%). 66 are
+  switch frames and 5 have flags past bit 128.
+- **Role 0, for the j0–j3 question.** The envelope is complete by bit 104 in 84.3% of words and the
+  flags in 66.4% (72.7% and 51.3% on the two captures). My toy figures were 81% and 49%.
+- **Classes.** 0xF8 is NORMAL 8,455 times and TRANSIENT 13 times. 0xF9 is HARMONIC (129). 0xFA is
+  the ACELP→HQ switch frame (55): class at word bits 8–9, envelope from 10, HQ fields end at 199,
+  and bits 199–263 are the ACELP switch block. `deng_cmode` is 1 in 93%.
+- **Shortening flags** are set in 20 of 8,510 role-0 NORMAL words (0.24%).
+- **Last core.** A role-0-only stream decodes 12% of role-0 HQ words with a last core other than
+  HQ, against 3.6% in the broadcast. This matters for the hook's eligibility (below).
+
+**Errata to the text below.** Each is also marked in place.
+
+| # | I wrote | Correct |
+|---|---|---|
+| 1 | TRANSIENT has 8 bands | 32 bands (4 blocks × 8), 1 mode bit, 5 bits, 31 codes, no LSBs. A wrong j0 top bit turns 22 bands into 32 |
+| 2 | H3 needs none of the allocation; set the pointer from the transmitted flags | `hq2_bit_alloc()` rewrites `p2a_flags` in NORMAL frames: a top-4 band with a flag of 1 and no bits allocated is set to 0, and its lag bits are charged to the TCQ budget. **H3 must run the allocation.** It is deterministic and needs no TCQ data. On DEV the extension reads 6 bits in 97.8% of NORMAL words |
+| 3 | an exact role-0 word with a shortening flag uses the concealed role 3's peaks | concealed frames write nothing there. It uses the last good HQ frame's peaks (80 ms back), or 0 after ACELP |
+| 4 | open question: does `post_hq2_swb()` zero a tonal top band with no pulses | no. Only bins 564–567 are rolled off. A top band with flag 0 is overwritten by the extension |
+| 5 | `deng_cmode` = 0 layout | it also has a 5-bit outlier position and a 3-bit shift |
+| 6 | (not stated) | `env_stab` is never updated at this rate. The concealment always sees 0.75 |
+| 7 | 0xFA layout unknown | the switch frame, as above. 0xFC–0xFF are TCX20 |
+| 8 | the first HQ frame after ACELP or TCX parses differently | only after ACELP |
+
+**A crib from erratum 7's reader, worth keeping.** A compliant encoder never writes class 3 at this
+rate. So payload bit 0 of every 0xF9 word is 0. One 0xF9 word in a hidden role fixes the top bit of
+that role's j0 key byte. Stage (ii) should use it as a hard constraint and count how many roles it
+reaches.
+
+## H3 decoder-hook specification (replaces design points B.1–B.6)
+
+**Principle: an H3 frame is a stock concealed frame whose aliased time-domain frame is replaced.**
+The decoder is told the frame is lost. The frame's bits reach the hook through a side buffer. All
+parsing runs on a snapshot of the decoder state that is then restored. Nothing the next exact word
+reads is changed, so exact frames decode by the same logic as in the keyed baseline, and the arms
+differ only in the replaced frame. I chose the lost-frame path over the good-frame path because
+the good path would change `prev_bfi`, the noise-fill memories and the overlap branch for the next
+exact word (old point B.6).
+
+### Eligibility (decided by the harness and the hook, no truth needed)
+
+1. The word's mode byte is 0xF8 or 0xF9. Not 0xFA.
+2. The stock decoder routes this lost frame to `hq_core_dec()`: `st->last_core == HQ_CORE`, MODE1,
+   32 kHz output, SWB. The hook sits in that branch, so this holds by construction. Count the
+   role-1 HQ words that fail it because role 0 before them was not HQ.
+3. The class read from the side bits is NORMAL or HARMONIC. TRANSIENT is ineligible: its envelope
+   is on four short blocks and the concealment frame is a long block (13 words on DEV).
+4. After the parse: no range failure, `bit_budget` ≥ 2 before and ≥ 0 after the allocation, and
+   for role 1 the pointer after the flags is at most 128.
+5. Otherwise the hook does nothing and the frame is the stock concealment.
+
+### Insertion points
+
+- **Harness.** Write the frame as lost (`0x6B20`) in the G.192 stream. Give the hook
+  `h3_bits[264]` (the word as 0/1 soft values in the decoder's own format) and `h3_mode` per frame:
+  0 off, 1 `h3`, 2 `plc_gain`, 3 `h3_noise`, 4 oracle (test only), 5 pass-through (test only).
+  The shuffled and anchor arms are mode 1 with another word's bits.
+- **`hq_core_dec()`, lost-frame branch,** directly after the `hq_ecu(...)` call and before the
+  `old_is_transient` shift: `if( h3_mode ) h3_apply( st, t_audio_q, output_frame );`.
+  At that point `t_audio_q` holds the concealment's frame in the windowed, aliased time domain
+  (both concealment branches end in `wtda()`), and the concealment state has advanced as stock.
+- **`hq_lr_dec.c`,** a second entry `hq_lr_dec_h3( st, C, E, flags, mode )` that shares the body of
+  `hq_lr_dec()` so the static helpers are reused. One `if` separates the two paths (step 4).
+- **No change anywhere else.** In particular none in `evs_dec()`, the bit reader or `window_ola()`.
+
+### `h3_apply()` step by step
+
+1. **Coefficients of the concealment frame.** `edct( t_audio_q, X, 640 )`, then
+   `C[i] = 0.5f * X[i]` for i < 568 and 0 above. The long-block transform is `edct()` in both
+   directions, and 0.5 is `sqrt(NORM_MDCT_FACTOR/640)`, the encoder's `ener_match`. `C` is in the
+   domain of `y2[]` inside `hq_lr_dec()`.
+2. **Snapshot.** `sv = *st;` into a static or heap `Decoder_State` (it is too large for the
+   stack). The bit buffer is an array inside the structure, so the restore brings it back. Copy `h3_bits` into `st->bit_stream`, set
+   `st->next_bit_pos = 7`, `st->bfi = 0`, `st->BER_detect = 0`.
+3. **Parse and allocate,** by the stock code with `num_bits = 264 − 7`: the class, 
+   `hq2_core_configure()`, the `prev_hqswb_clas` test, `band_energy_dequant()`, the range check,
+   `p2a_threshold_dequant()` and `return_bits_normal2()`, the band save and shortening flags, the
+   `bit_budget < 2` check, the `Ep[]` computation, and `hq2_bit_alloc()` or `hq2_bit_alloc_har()`.
+   Keep a copy `E[k] = Ep[k]` now, because `hq2_noise_inject()` would overwrite `Ep[]`.
+   For role 1 the state these read (`prev_hqswb_clas`, `prev_SWB_peak_pos`, `prev_frm_hfe2`,
+   `prev_stab_hfe2`, `prev_ni_ratio`) is what the exact role-0 word left, which is also what the
+   encoder had.
+4. **Replace fields 7 and 8.** Where stock calls `tcq_core_LR_dec()`:
+   - **modes 1–3:** `st->next_bit_pos += bit_budget + Ngq * gqbits;` with `bit_budget` as returned
+     by the allocation. Do not call `tcq_core_LR_dec()`, `mdct_spectrum_denorm()`,
+     `mdct_spectrum_fine_gain_dec()` or `hq2_noise_inject()`. Set `npulses[]` to 0 and `ni_seed`
+     to 0. Restore the band tables if a shortening flag changed them, so the rescale uses the
+     original 22 bands.
+   - **mode 4 (oracle):** run the stock calls unchanged.
+5. **Rescale (mode 1).** For each band k, with `S_k = Σ C[i]²` over `band_start[k]..band_end[k]`:
+
+   `g_k = sqrt( E[k] / max( S_k, 1e-3 * E[k] ) )`, `y2[i] = g_k * C[i]`.
+
+   The floor caps a band's gain at +30 dB. Count the bands that hit it. `E[k]` is the band's total
+   energy at nominal level: `mdct_spectrum_denorm()` uses the same quantity as `Eyy` target. Set
+   `y2_ni = y2`.
+   - **mode 3:** as mode 1 with `C[i]` replaced by `|C[i]|` times a sign from a seeded generator.
+6. **Extension, stock.** `preset_hq2_swb()`, `swb_bwe_dec_lr()`, `post_hq2_swb()` and the final
+   copy, exactly as in `hq_lr_dec()` for NORMAL and HARMONIC. The lag indices and the HARMONIC
+   noise gain are now read from the right place. **Assert `st->next_bit_pos == 264` afterwards.**
+   The sum is an identity of the parse arithmetic, so a failure is a plumbing bug, not a property
+   of the word.
+7. **Do not run** the `prev_ener_shb` update or `updat_prev_frm()`. They only write state.
+8. **Restore.** `*st = sv;`. Everything the parse and the extension wrote is gone.
+9. **Back to the time domain.** `edct( 2.0f * y2, t_audio_q, 640 )` with bins from 568 up zero.
+   The stock lost-frame path continues: the `old_is_transient` shift, `previoussynth`, and
+   `window_ola( t_audio_q, ... )` with the stock arguments.
+10. **Mode 2, `plc_gain`.** Steps 1–3 and 8 only, then one gain on the stock frame:
+    `g = sqrt( Σ_k E[k] / max( Σ_k S_k, 1e-3 * Σ_k E[k] ) )`, `t_audio_q[i] *= g` for all i.
+    The gain is applied in the aliased time domain. That equals scaling the MDCT spectrum, because
+    the transform is linear, and it avoids two extra transforms. The `edct()` in step 1 is needed
+    only to measure `S_k` on the coder's bins.
+    So **yes, implement `plc_gain` in the same hook, as one scalar from the same `E` and `S`.**
+    It shares eligibility with `h3` exactly, which is what makes it the clean level-only control.
+
+### What this fixes from the old list
+
+| old point | resolution |
+|---|---|
+| B.1 read pointer | step 4 advances by the post-allocation `bit_budget` plus the fine-gain bits; step 6 asserts 264 |
+| B.2 which concealment | stock decides. Log `st->ph_ecu_active` and `st->last_fec` after `hq_ecu()` per frame and report LSD per branch. `HqVoicing` is 0 at this rate, so the gap synthesis is unused. `env_stab` is the constant 0.75 |
+| B.3 burst or re-analysis | burst, by construction: frames stay lost, so `prev_bfi` is 0 on role 1 and 1 on roles 2–3, as in the claim. Re-analysis is a different hook and is not in this spec |
+| B.4 domain | steps 1 and 9, checked by tests T1 and T4 |
+| B.5 `Ep` against decoder output | unchanged: report per-band offsets from T4 before choosing the reference |
+| B.6 state | snapshot and restore. The only state an H3 frame changes relative to stock concealment is the audio itself: `old_out` and the synthesis history the next concealment analyses |
+
+**One consequence to know.** On roles 2–3 in stage (ii), the snapshot state is one or two frames
+stale, and the concealment prototype is still the last exact frame. Carrying H3's parse state from
+role 1 to role 2 is a variant, to be tried on development data only if stage (i) passes.
+
+### Plumbing tests, in order
+
+| test | what | pass |
+|---|---|---|
+| T0 | hook compiled in, `h3_mode` 0 on every frame | PCM byte-identical to the stock decoder on every stream used |
+| T1 | `edct( edct( x ) )` on random and on real frames, length 640; and on exact good frames `edct( wtda_audio )` against the scaled `t_audio_q` | relative error under 1e-5. This proves the transform is its own inverse at unit scale; if it is not, the 0.5 and 2.0 above change and nothing else does |
+| T2 | **the bit-exact test.** On every good HQ NORMAL and HARMONIC frame, call the oracle (mode 4) on a snapshot just before the stock `hq_lr_dec()` call in the good-frame branch, with the frame's own bits as side bits, restore, then let stock run. Compare the two `yout[]` arrays with `memcmp` | identical on every such frame of the syn-dev streams and of the DEV role-0 words, and the PCM stays byte-identical to stock. This proves the side-bit reader, the snapshot and restore, the parse, the allocation and the extension |
+| T3 | modes 1–3 on every eligible frame | the step-6 assert never fires |
+| T4 | planted positive for the rescale: mode 1 on good frames with `C` replaced by the oracle's core spectrum before the extension | `g_k` within ±0.5 dB of 0 in bands that carried pulses; report the offsets in noise-filled bands. This is old point B.4's level check |
+| T5 | mode 5: steps 1 and 9 with `y2 = C` below bin 568 and the original `X` above | PCM within 1 LSB of stock concealment |
+| T6 | `plc_gain` with `E` taken from `S` | `g` = 1 and PCM byte-identical to stock concealment |
+
+T2 cannot cover the rescale itself, which has no stock counterpart. T3–T5 bound it: the pointer,
+the level and the two transforms.
+
 ## What I verified and what I did not
 
 - **Read (this container):** the three December 3 handoffs, the roadmap's music lines, the a3h2 and
@@ -91,12 +245,13 @@ that role 1 knew every bit of it.
 - **The class straddles the mode byte.** Its high bit is the mode byte's last bit and its low bit is
   payload bit 0, the top bit of j0. In my encode 0xF8 was NORMAL in 1,092 frames and TRANSIENT in
   169, and 0xF9 was always HARMONIC. So **the clear mode byte does not separate NORMAL from
-  TRANSIENT**; j0 does. A wrong j0 top bit turns a 22-band frame into an 8-band one. I saw no 0xFA
+  TRANSIENT**; j0 does. A wrong j0 top bit turns a 22-band frame into a 32-band one (erratum 1). I saw no 0xFA
   frame; its first seven bits differ, so check its layout before treating it like the others.
 - **Envelope layout** (`band_energy_dequant()`, 22 bands, step 0.6 in log2 energy, about 1.8 dB):
   - `deng_cmode` = 1, not transient (1,111 of 1,311 frames): 1 mode bit, a 5-bit first index,
     21 Huffman codes, then **22 LSBs, one per band, as the last 22 bits**.
-  - `deng_cmode` = 1, transient: 8 bands, 1 mode bit, 5 bits, 7 Huffman codes, no LSBs.
+  - `deng_cmode` = 1, transient: 32 bands, 1 mode bit, 5 bits, 31 Huffman codes, no LSBs
+    (erratum 1).
   - `deng_cmode` = 0 (`large_symbol_dec()`): mode bits, optional 7-bit absolute indices, then one
     Huffman code per band in band order, and in one sub-mode a block of LSBs.
   - Band energies are a running sum of the decoded differences, from band 0 upwards.
@@ -105,7 +260,8 @@ that role 1 knew every bit of it.
   With 6 lag bits, the lag indices are word bits 258–263: payload octet 31, **clear**. The fine
   gains are word bits 254–257: two bits in j10 and two in octet 31. This matches the "fine-gain
   bits of j10" in the hq-stage2 README.
-- **Core switching moves everything.** In the first HQ frame after ACELP,
+- **Core switching moves everything** (see errata 7 and 8: only after ACELP, mode byte 0xFA).
+  In the first HQ frame after ACELP,
   `core_switching_hq_prepare_dec()` changes `num_bits` before the envelope is read *(inferred from
   the call; I did not trace such a frame)*. Those frames need their own check or exclusion.
 
@@ -149,12 +305,13 @@ that role 1 knew every bit of it.
   `spt_shorten_domain_pre()` centres each shortened band on the **previous frame's decoded peak
   position**. The widths come from a table, so the allocation does not depend on the peaks
   *(inferred: I did not read `hq2_bit_alloc()`)*, but the bin positions of the last four bands do.
-- **A side effect that already exists.** An exact role-0 NORMAL word that sets a shortening flag is
-  decoded against the peak positions of the concealed role-3 frame before it. Its top four bands
+- **A side effect that already exists** (corrected by erratum 3: the peaks are those of the last
+  good HQ frame, 80 ms back). An exact role-0 NORMAL word that sets a shortening flag is
+  decoded against peak positions the encoder did not use. Its top four bands
   can land on the wrong bins today. This is worth one count on DEV role-0 words: how many set a
   shortening flag.
-- **H3 itself needs none of the allocation.** It skips the TCQ block. It needs the flags only to
-  know how many lag bits to read and which top bands the extension fills.
+- **H3 needs the allocation too** (erratum 2). It skips the TCQ block, but the allocation rewrites
+  the flags that decide how many lag bits the extension reads and which top bands it fills.
 
 ## B. Is H3 a sound estimator?
 
@@ -162,6 +319,9 @@ that role 1 knew every bit of it.
 with the transmitted ones.** The details decide whether the measured gain is real.
 
 ### Design points to fix before any measurement
+
+*Points 1–6 are superseded by the hook specification above. They are kept as the reasoning behind
+it. Point 1's pointer rule is wrong in frames where the allocation flips a flag (erratum 2).*
 
 1. **Read pointer.** H3 skips fields 7 and 8, so `swb_bwe_dec_lr()` would read lag indices from the
    start of the TCQ block. Set `st->next_bit_pos` to 264 minus the lag-bit count first. For role 1
@@ -249,8 +409,8 @@ with the transmitted ones.** The details decide whether the measured gain is rea
 
 ### Stage 0 · checks before development (hours, no listening test)
 
-1. **Bit-exactness of the hook.** An H3 build that is given the true TCQ output must reproduce the
-   stock decode bit for bit. This proves the plumbing (pointer, domains, state) before H3's own
+1. **Bit-exactness of the hook** (now test T2 of the hook specification). An H3 build that is
+   given the true TCQ output must reproduce the stock decode bit for bit. This proves the plumbing (pointer, domains, state) before H3's own
    path is used.
 2. **Field map on DEV.** From the two DEV captures' exact role-0 words: the pointer after fields 4
    and 6, the `deng_cmode` and class shares, the share of core-switch frames, and the share that
@@ -426,7 +586,7 @@ lists every look at data, including the issue #6 text.
 
 **Integration, not a protocol of its own.** Choosing a decoder per frame from the clear mode byte
 adds no estimator. Three parts of it do carry decisions and belong in the music protocol's freeze:
-- **Eligibility at core switches.** The first HQ frame after ACELP or TCX parses differently (A),
+- **Eligibility at core switches.** The first HQ frame after ACELP parses differently (A, erratum 8),
   and concealment state crosses cores. The rule for those frames is part of stage (i)'s method.
 - **The class bit is in j0.** For roles 2–3 the scheduler cannot tell NORMAL from TRANSIENT until
   j0 is committed. This belongs to stage (ii).
@@ -458,7 +618,7 @@ they may be session E.
 1. Does issue #6 count word bits or payload bits? One line from the author settles claim 1's tail.
 2. On DEV role-0 words, how often does the pointer after field 6 pass 128, and how often is
    `deng_cmode` 0? (Stage 0, item 2.)
-3. What is the layout of 0xFA frames?
-4. Does `post_hq2_swb()` or the extension zero a top band when `npulses` is 0? (B.8.)
+3. ~~What is the layout of 0xFA frames?~~ Answered by Stage 0 (erratum 7).
+4. ~~Does `post_hq2_swb()` or the extension zero a top band when `npulses` is 0?~~ No (erratum 4).
 5. Which reference will the rule use on synthetic data: exact decode or encoder input? I recommend
    the exact decode in the rule and both in the report.
