@@ -163,4 +163,47 @@ They come from the v3 two-fold cross-capture run on the DEV proxy (`rerank.py OU
 
 ## Results
 
-Not yet run.
+The protocol above is as frozen at `d97961a`, which `MANIFEST.sha256` pins. This section was added
+after the runs.
+
+**1. Held-out synthetic vb05: 487 live groups, each listener run once after the freeze**
+([v3 log](heldout-vb05.log), [v3 scores](scores-heldout-vb05.json), [v1 log](heldout-vb05-v1.log),
+[v1 scores](scores-heldout-vb05-v1.json)).
+
+| | v1 | v3 |
+|---|---|---|
+| LSF top-1, role 2 / role 3 | 0.914 / 0.918 | 0.951 / 0.918 |
+| LSF top-1, pooled | **0.916** (892 / 974) | **0.934** (910 / 974) |
+| roles accepted, role 2 / role 3 | 69.4% / 62.6% | 97.3% / 97.9% |
+| correct among accepted | 99.4% / 99.3% | 96.8% / 93.7% |
+| eSTOI `base` | 0.470 | 0.470 |
+| eSTOI `base_g` | 0.489 | 0.489 |
+| eSTOI `solver_p_g` (primary) | 0.652 | **0.716** |
+| eSTOI `solver_all_p_g` | 0.715 | 0.718 |
+| eSTOI `shuffled_all_p_g` | 0.334 | 0.334 |
+| eSTOI `exact` | 0.940 | 0.940 |
+
+Pitch and gain keys are identical in both runs: 0.78–0.80 of j2 key bits right, 0.97 of gain bits.
+
+Against the success rule:
+- v3's primary is base + 0.246. Required: +0.10. **Met.**
+- `shuffled_all_p_g` (0.334) is below base (0.470). **Met.**
+- v3's primary is v1's primary + 0.064. Required: +0.01. **Met.**
+- v3's pooled LSF top-1 is 0.934, against v1's 0.916. Required: at least v1's. **Met.**
+
+**v3 passes its held-out rule on vb05.**
+
+What carries the gain:
+- **Role 2.** The re-ranker changed 47 of v1's role-2 picks: 26 from wrong to right, 8 from right to
+  wrong, and 13 from one wrong key to another.
+- **Role 3.** It is level with v1 at 0.918. Of 38 changed picks, 3 went from wrong to right and 5
+  from right to wrong.
+- **Truth in the top 32.** The truth was there for 98.8% of role-2 roles but only 93.0% of role-3
+  roles. A re-ranker of the top 32 cannot reach the rest.
+- **Picks lost.** Five of the 13 picks turned from right to wrong were at confidence ≥ 0.9.
+- **Where the eSTOI gain comes from.** Most of the gated gain is coverage: 97.6% of roles accepted
+  against v1's 66%. Applied to every role, v3's keys score 0.718, against v1's 0.715.
+- **Rejected roles.** 23 roles fell below 0.7, and 17% of them were correct. That supports the
+  gated primary.
+
+**2. Real broadcast (prospective):** waiting for a new capture.
