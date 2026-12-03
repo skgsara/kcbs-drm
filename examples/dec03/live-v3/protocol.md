@@ -206,4 +206,18 @@ What carries the gain:
 - **Rejected roles.** 23 roles fell below 0.7, and 17% of them were correct. That supports the
   gated primary.
 
+**v2 on vb05 (descriptive only, not part of the rule)**
+([log](heldout-vb05-v2.log), [scores](scores-heldout-vb05-v2.json)):
+
+| | v1 | v2 | v3 |
+|---|---|---|---|
+| LSF top-1, role 2 / role 3 | 0.914 / 0.918 | 0.924 / 0.877 | 0.951 / 0.918 |
+| LSF top-1, pooled | 0.916 | 0.900 | 0.934 |
+| eSTOI, gated primary | 0.652 | 0.710 | 0.716 |
+| eSTOI, every role | 0.715 | 0.712 | 0.718 |
+
+v2's failure recurs on these new speakers: its pooled top-1 is again below v1's, by 1.5 points, and
+role 3 loses 4 points. Signing the weights and dropping the static density removed that loss, the
+fix the am02 diagnosis pointed to.
+
 **2. Real broadcast (prospective):** waiting for a new capture.
