@@ -463,6 +463,14 @@ in the top 32 for only 93% of role-3 roles, against 99% for role 2, so the searc
 re-ranker, limits role 3. As with v2, most of the gated eSTOI gain is coverage. v3's keys are only
 slightly better when every role is applied.
 
+Two runs outside v3's rule:
+- **v2 on vb05 (descriptive).** Pooled top-1 is 0.900, below v1's 0.916, so v2's am02 failure
+  recurs on new speakers.
+- **v3 on November 28 (post hoc, descriptive).** The panels score 0.617 / 0.567, the same as v2.
+  November 28 cannot claim the 0.60 milestone for any version.
+
+A prospective real-broadcast test still needs a new capture.
+
 **Ruled out for real data:** the November 19 wideband captures contain the 6100 kHz AM channel, but
 an earlier study found its modulation unusable as a reference, and that programme was music
 ([nov19-same-iq-reference](../dec01/direct-acoustics/nov19-same-iq-reference/README.md)). A

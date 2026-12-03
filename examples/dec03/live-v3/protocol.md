@@ -221,3 +221,26 @@ role 3 loses 4 points. Signing the weights and dropping the static density remov
 fix the am02 diagnosis pointed to.
 
 **2. Real broadcast (prospective):** waiting for a new capture.
+
+**3. November 28 (post hoc, descriptive only).** This run is not in the frozen protocol. November 28
+was spent for v1 and v2, and v1's and v2's results there were known before v3 was designed. So it
+cannot pass or fail v3, and it cannot claim the 0.60 milestone. It ran once:
+`hidden_listen_v2.py work/nov28/keyed work/dec03-live-v3/nov28 --model
+work/dec03-rerank/model-v3-signed-nostatic.pkl`. It was scored with `score_am.py`, using the same
+panels, lag rule and shift control ([scores](scores-nov28-descriptive.json),
+[report](report-nov28-descriptive.json)).
+- 229 live groups. LSF keys were solved for 211 / 210 roles (roles 2 / 3), and 189 / 190 passed the
+  accept rule.
+- v3 changed 31 / 23 picks from v1's. 401 of 421 picks equal v2's.
+
+| policy | 57–76 s | 95–114 s | 5 s shift control |
+|---|---|---|---|
+| `base` | 0.411 | 0.411 | 0.028 / −0.029 |
+| v3 `solver_p_g` (primary) | 0.617 | 0.567 | 0.012 / −0.014 |
+| v3 `solver_all_p_g` | 0.617 | 0.567 | 0.012 / −0.014 |
+| v3 `shuffled_all_p_g` | 0.278 | 0.287 | 0.000 / −0.010 |
+| v2 `solver_p_g` (its descriptive run) | 0.617 | 0.566 | |
+| v1 `solver_p_g` (frozen run) | 0.573 | 0.564 | |
+
+On this broadcast v3 is practically identical to v2. Its gain over v1's gated listener is coverage,
+as on vb05. The second panel stays below 0.60.
