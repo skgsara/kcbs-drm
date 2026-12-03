@@ -71,7 +71,7 @@ def key_scores(tabs, c0, c1):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('mode', choices=('syn', 'dev'))
+    ap.add_argument('mode', choices=('syn', 'dev', 'synr1'))
     ap.add_argument('src')
     ap.add_argument('out')
     ap.add_argument('--roles', default='2,3')
@@ -184,7 +184,10 @@ def main():
                             ev=np.array(half(ev)), od=np.array(half(od)),
                             truth_score=S[int(G['ks'][11*r]), int(G['ks'][11*r + 1])],
                             table_best=int(np.argmax(S)), chain_margin=chain_margin if a.chain_k else np.nan,
-                            truth_in_top=chain_truth_in_top if a.chain_k else False))
+                            truth_in_top=chain_truth_in_top if a.chain_k else False,
+                            top_keys=np.pad(top, (0, max(0, 32 - len(top))), constant_values=-1)[:32] if a.chain_k else np.full(32, -1),
+                            top_S=np.pad(S.ravel()[top], (0, max(0, 32 - len(top))))[:32] if a.chain_k else np.zeros(32),
+                            top_chain=np.pad(chain, (0, max(0, 32 - len(chain))))[:32] if a.chain_k else np.zeros(32)))
             fr = rf
             good[r::4] = True
         if (gi + 1) % 20 == 0:

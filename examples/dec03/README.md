@@ -1,13 +1,24 @@
-# December 3: which hidden ACELP bytes matter, and whether they can be identified
+# December 3: which hidden ACELP bytes matter, and recovering them
 
 With exact role-0 words from one IQ ([December 2](../dec02/README.md)), the next lever is the 27
-hidden key bytes per group. This directory has three kinds of work:
-- measurements on the real November 28 broadcast of what each masked byte is worth;
-- development probes on the two DEV captures of whether the bytes can be identified from codec
-  structure;
-- the bit layouts these rest on.
+hidden key bytes per group.
 
-Nothing here is registered or frozen. All of it is development work.
+**Result:** three of the hidden ACELP fields can be recovered from codec structure alone, using the
+exact role-0/1 neighbours:
+- the LSF pair (j0, j1);
+- the coarse pitch (j2);
+- the gain-index bits of j5/j7/j9.
+
+On synthetic KCBS-condition speech, recovering them lifts eSTOI from 0.472 to 0.692. That matches
+the oracle for true j0–j2 and comes within 0.011 of true j0–j4. The fixed-codebook pulse bits cannot
+be recovered, and no fill beats copying them from a neighbour.
+
+The live listener and its frozen protocol are in [live](live/). Everything else here is development
+work:
+- byte value measured on the real November 28 broadcast;
+- probes on the two DEV captures;
+- a synthetic set with full truth;
+- the bit layouts the work rests on.
 
 ## 1. Bit layouts at 13.2 kb/s SWB ([acelp-fields](acelp-fields/), [pitch-byte](pitch-byte/))
 
@@ -97,4 +108,165 @@ LSF vector and decoder flags. [`lsf_score.py`](lsf-pair/lsf_score.py) scores fou
 - LSF transitions to the received ACELP neighbours;
 - the number of gaps at the 70 Hz reorder clamp, which fires on about 13% of exact frames.
 
-Results are pending.
+One byte at a time does not work. j0 holds the stage-1 low bits and the top of the lattice index, and
+j1 holds the rest of the lattice index, so the pair is not separable. An alternating search
+(`lsf_solve.py`) converged to confident wrong answers.
+
+### Joint (j0, j1) search ([`lsf_sweep.py`](lsf-pair/lsf_sweep.py), [`lsf_joint.py`](lsf-pair/lsf_joint.py))
+
+The patched decoder runs `lsf_end_dec()` for all 65,536 plaintext pairs at each hidden frame, from that
+frame's real predictor state, and restores the state after each call. Per frame, each pair is scored
+by:
+- the decoder's BER flag;
+- pre-sort inversions;
+- Laplace distance to the nearest exact role-0/1 ACELP frame on each side (up to 3 frames away), with
+  per-lag scales fitted on the other DEV capture.
+
+A key pair is scored by summing over the role's frames, `S(k0, k1) = Σ t[(c0 ^ k0) << 8 | (c1 ^ k1)]`.
+The top 32 pairs are then re-scored by decoding the whole group and measuring the decoded LSF chain.
+This fixes role 3, whose right-hand role-0 anchor is itself predicted from role 3. Role 2 is solved
+first, and role 3 is solved on top of it.
+
+Accept rule, from the Mythos consult: the best score beats the maximum of 100 random-mask null keys,
+and the even and odd halves of the role's frames pick the same pair.
+
+Synthetic hidden roles, 500 groups ([section 8](#8-what-the-solvers-are-worth-on-synthetic-speech-synsyn_listenpy)):
+
+| role | top-1 (j0, j1) | truth in chain top-32 | beats null | halves agree | accepted | correct among accepted | correct among rejected |
+|---|---|---|---|---|---|---|---|
+| 2 | 0.942 | 0.996 | 0.994 | 0.786 | 0.786 | 0.992 (3 wrong) | 0.757 |
+| 3 | 0.940 | 0.966 | 0.976 | 0.736 | 0.736 | 0.989 (4 wrong) | 0.803 |
+
+## 5. Pitch byte j2 on synthetic hidden roles ([`pitch_solve.py`](pitch-byte/pitch_solve.py))
+
+The section 3 scorer runs with the anchors available in a live group:
+- role 1's full contour (j2 known);
+- every GENERIC frame's clear sf2/sf3;
+- role 0's sf0 at lag 1 or 2;
+- the GENERIC in-frame step.
+
+Role 2 is solved first, and its contour then anchors role 3. Over 491 / 492 synthetic hidden roles:
+
+| role | byte top-1 | bits 7–5 all right | bit 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2 | 0.165 | 0.866 | 0.89 | 0.90 | 0.92 | 0.88 | 0.79 | 0.69 | 0.56 | 0.49 |
+| 3 | 0.152 | 0.852 | 0.90 | 0.90 | 0.90 | 0.88 | 0.88 | 0.65 | 0.56 | 0.50 |
+
+## 6. Gain bits of j5, j7, j9 ([gain-bytes](gain-bytes/))
+
+At 13.2 kb/s, GENERIC and VOICED code one 6-bit index per subframe through `gain_dec_mless()`:
+- the pitch gain is `gain_qua_mless_6b[2i]`;
+- the code gain divided by the innovation gain is `gain_qua_mless_6b[2i+1] · 10^(Es_pred/20)`, which
+  does not depend on the unknown pulses.
+
+Es_pred is clear: GENERIC bits 50–53 (4b), VOICED 47–51 (5b). The gain fields sit at:
+- GENERIC: 93, 134, 178, 227;
+- VOICED: 91, 139, 179, 227.
+
+Thirteen key bits reach them: j5 bits 1–0 (GENERIC sf1), j7 bits 5–0 (sf2) and j9 bits 4–0 (sf3).
+sf0 is clear in every role.
+
+[`gain_solve.py`](gain-bytes/gain_solve.py) scores all 8,192 values of those bits. The score is the
+log-density of the subframe-to-subframe changes in pitch gain and in log normalised code gain. It
+includes the transition into the next frame's clear sf0 and, where the previous frame is exact, the
+transition from its sf3. Densities are trained on DEV exact role-0 words.
+
+| target | n | all 13 bits | mean per bit | per bit at flip margin ≥ 4 / coverage |
+|---|---|---|---|---|
+| synthetic role 1 | 488 | 0.566 | 0.89 | 0.97 / 0.75 |
+| synthetic role 2 | 488 | 0.537 | 0.88 | 0.97 / 0.75 |
+| synthetic role 3 | 490 | 0.541 | 0.89 | 0.97 / 0.73 |
+| DEV 12:46 role 0, pseudo-hidden (trained on 04:48) | 276 | 0.529 | 0.87 | 0.96 / 0.70 |
+| DEV 04:48 role 0, pseudo-hidden (trained on 12:46) | 163 | 0.460 | 0.84 | 0.97 / 0.58 |
+
+The DEV proxy is harder than the live case. A pseudo-hidden role 0 has no exact neighbour on its left
+(role 3), so it gets only one transition per frame boundary.
+
+## 7. Fixed-codebook bits: not identifiable, and no better fill ([fcb](fcb/))
+
+The masked bytes also carry FCB pulse bits:
+- GENERIC: j3, j4 bits 5–0, j5 bits 7–2, j6, j7 bits 7–6, j8, j9 bits 7–5;
+- VOICED: about the same, plus j2 bit 0 and all of j4.
+
+The codebooks are 28 bits for sf0–sf2 and 36 bits for sf3 (VOICED sf1 is also 36). Both use fixed
+per-track bit fields: 2+2+1+1 or 2×4 pulses, combinatorial track states.
+
+[`fcb_dump.py`](fcb/fcb_dump.py) dumps every subframe's adaptive excitation v from a patched decoder
+and ports the index decoder. The port matches the decoder's pulse signs on 812 of 840 subframes; the
+rest differ only through pitch sharpening.
+- **Identification ([`fcb_probe.py`](fcb/fcb_probe.py)):** XOR each byte's FCB bits and ask whether
+  the true value best aligns its pulses with |v| or with signed v, summed over the role's frames.
+  Even with the exact past, the true byte's median rank is about half (e.g. j3: 120 of 256). There is
+  no signal, as expected: the innovation is coded against the target after the pitch contribution
+  is removed.
+- **Fill alternatives:** both were tested on synthetic, 40 groups, on top of the solver policy below
+  (0.590).
+
+  | fill | eSTOI |
+  |---|---|
+  | code gain × 0.7 (same pitch gain) | 0.589 |
+  | code gain × 0.5 | 0.583 |
+  | code gain × 0.3 | 0.573 |
+  | unknown pulse bits chosen to correlate with v ([`fcb_fill.py`](fcb/fcb_fill.py)) | 0.593 |
+
+  Neither beats the neighbour copy.
+
+## 8. What the solvers are worth on synthetic speech ([`syn_listen.py`](syn/syn_listen.py))
+
+The synthetic set ([`make_syn.py`](syn/make_syn.py)) is 600 s of a Korean LibriVox reading (hyun02),
+encoded exactly as KCBS does. It is cut into 500 groups with random 44-byte keys. eSTOI is measured
+against the encoder input. Every policy keeps role 0 exact and role 1 j0–j4 exact, with j5–j10 copied
+from the role-0 word before.
+
+| policy (500 groups, 600 s) | eSTOI |
+|---|---|
+| `base`: roles 2–3 concealed (today's keyed listener) | 0.472 |
+| `base_g`: + role-1 gain bits from the solver | 0.486 |
+| `oracle_lsf`: roles 2–3 with true j0, j1; other unknown bytes from the nearest exact word | 0.626 |
+| `oracle_j012`: true j0–j2 | 0.687 |
+| `orc_0-4_none`: true j0–j4 | 0.703 |
+| **`solver_all_p_g`**: solved (j0, j1), j2 and gain bits in every hidden role, plus role-1 gains | **0.692** |
+| `solver_p_g`: the same, roles 2–3 only where the LSF accept rule passes (others concealed) | 0.656 |
+| `shuffled_all_p_g`: control, every role's solved keys taken from another group | 0.329 |
+| `exact`: the clear stream | 0.890 |
+
+The solvers recover what the oracle for j0–j2 gives, and the gain bits make up most of j3–j4's
+value. Wrong keys are expensive: the shuffled control is 0.14 below concealment.
+
+Further oracles (40 groups, `orc_<roles 2–3 bytes>_<role-1 late bytes>`):
+- true j0–j4 in roles 2–3: 0.608;
+- all of j0–j10 in roles 2–3: 0.695;
+- all of that plus role-1 j5–j10: 0.795.
+
+So the remaining gap is mostly the unidentifiable FCB bits and the error they carry, through the
+adaptive codebook, into the next exact frames.
+
+## 9. The live listener ([live](live/))
+
+[`hidden_listen.py`](live/hidden_listen.py) runs the three solvers on a `keyed_listen.py` output, using
+only what is known live. It splices the recovered hidden-role words into the keyed listener's
+timeline, after checking that its rebuilt `base` stream is byte-identical to the keyed stream.
+
+Smoke test on the edogawa capture (76 accepted complete groups, no reference audio):
+- `base` reproduces the keyed stream hash `3177cd2f…`.
+- The solver policy adds about 2,050 hidden-role words.
+- The real broadcast is harder than the synthetic set:
+  - the accept rule passes 46% of role-2 and 58% of role-3 roles (synthetic: 79% and 74%);
+  - the even/odd halves agree in 52% of roles (synthetic: 76%);
+  - INACTIVE ACELP words (0x74–77) are 27% of the stream (synthetic: 12.5%).
+
+**DEV proxy with truth, on the real broadcast.** Role 1 is pseudo-hidden, so its keys are known.
+LSF top-1 is 0.666 and 0.553 on the two captures, against 0.84 for synthetic in the same geometry.
+The accept rule still holds: 94% correct among accepted roles, though at only 26–30% coverage.
+Accuracy among rejected roles is 0.49, so the frozen listener applies LSF keys only where the
+accept rule passes (`solver_p_g`).
+
+Two things lower real-data accuracy:
+- roles with few active frames: 0.35–0.41 top-1 with 0–4 active frames, 0.67–0.72 with 10–15;
+- per-frame evidence that is weaker overall than on clean read speech.
+
+Choosing among the chain's top 32 by chain + table score would add about 2 points on DEV; v1 does
+not adopt it ([`combine_top.py`](lsf-pair/combine_top.py)).
+
+The protocol for the one held-out synthetic run and the one November 28 run is
+[live/protocol.md](live/protocol.md).

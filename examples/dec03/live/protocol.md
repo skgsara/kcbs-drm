@@ -28,8 +28,8 @@ development data only: syn hyun02 and the two DEV captures.
   - `solver_all_p_g`: every solved role.
   - `shuffled_all_p_g`: control. `solver_all_p_g` with each role's solved keys taken from another
     group of the same role, a fixed derangement with seed 20261203.
-- **Primary policy: PRIMARY_TBD.** It is chosen by the rule below, which was written (02:47 UTC)
-  before the DEV proxy results were read.
+- **Primary policy: `solver_p_g`.** It was chosen by the rule below. The rule was committed
+  (`2c8a163`, 02:44 UTC) before the DEV proxy results were read.
   - The DEV proxy runs `lsf_joint.py` in `dev` mode on role 1 of both DEV captures (key truth known),
     with scales fitted on the other capture.
   - If the pooled top-1 (j0, j1) accuracy among roles the accept rule *rejects* is at least 0.50,
@@ -44,7 +44,42 @@ development data only: syn hyun02 and the two DEV captures.
 
 ## Development results that set the policy
 
-DEV_TBD
+**Synthetic hyun02, 500 groups** (the development set; [README §4, §8](../README.md)):
+- LSF top-1 is 0.942 / 0.940 (roles 2 / 3).
+- The accept rule covers 78.6% / 73.6% of roles at 99.2% / 98.9% correct.
+- eSTOI:
+
+  | policy | eSTOI |
+  |---|---|
+  | `base` | 0.472 |
+  | `base_g` | 0.486 |
+  | `solver_p_g` | 0.656 |
+  | `solver_all_p_g` | 0.692 |
+  | `shuffled_all_p_g` | 0.329 |
+  | `exact` | 0.890 |
+
+**DEV proxy, real broadcast.** Role 1 is pseudo-hidden. The left exact role 0 is 1 frame away, the
+right one 3 frames away, and roles 2–3 are concealed. Scales are fitted on the other capture.
+
+| capture | roles | top-1 (j0, j1) | j0 right | truth in chain top-32 | accepted | correct among accepted | correct among rejected |
+|---|---|---|---|---|---|---|---|
+| 2026-11-25 12:46 | 293 | 0.666 | 0.812 | 0.945 | 0.304 | 0.966 (3 wrong) | 0.534 |
+| 2026-11-25 04:48 | 197 | 0.553 | 0.761 | 0.939 | 0.259 | 0.902 (5 wrong) | 0.432 |
+| pooled | 490 | 0.620 | | | 0.286 | 0.943 | **0.491** |
+
+Pooled accuracy among rejected roles is 0.491, below 0.50, so the primary is `solver_p_g`.
+
+Calibration of the proxy:
+- In the same geometry, synthetic role 1 gives top-1 0.84, with 0.714 among rejected roles (100
+  groups). Live roles 2–3 on synthetic give 0.94. So the proxy geometry costs about 10 points, and
+  real programme audio about 20 more.
+- On the edogawa capture, live roles 2–3 pass the accept rule at 46% / 58%.
+- In the DEV runs, real accuracy rises with the number of active (non-INACTIVE) frames per role:
+  0.35–0.41 with 0–4 active frames, 0.67–0.72 with 10–15.
+
+The DEV proxy was run twice, the second time saving the top-32 scores, and gave identical keys.
+Picking from the top 32 by chain + 0.5 × table score would raise pooled DEV top-1 from 0.620 to 0.637,
+which is within noise. It is not adopted in v1.
 
 ## Evaluations (each to run once, in this order)
 
@@ -52,11 +87,13 @@ DEV_TBD
    read by Eun Ju Choi (LibriVox, `shortstories_2_na_128kb.mp3`, SHA-256 `801731847099f20a…`). The
    first 600 s are encoded exactly like hyun02 (seed 2026120399): 500 groups,
    `work/syn/na02/syn.npz`. Run all three solvers on all groups, then `syn_listen.py` for `base`,
-   `base_g`, `solver_p_g`, `solver_all_p_g` and `shuffled_all_p_g`. Report eSTOI against the
-   encoder input, plus LSF, pitch and gain key accuracy against the true keys.
+   `base_g`, `solver_p_g`, `solver_all_p_g` and `shuffled_all_p_g`, with `exact` as a reference.
+   Report eSTOI against the encoder input, plus LSF, pitch and gain key accuracy against the true
+   keys. Runner: [`run_heldout.sh`](run_heldout.sh).
 2. **November 28 speech.** Run `hidden_listen.py` on `work/nov28/keyed` (keyed stream SHA-256
    `1653820b…`, 229 accepted groups), then `score_am.py` with the 6100 kHz AM reference for all five
-   policies. Primary panels are 57–76 and 95–114 s. The lag is chosen on the secondary panels. The
+   policies. The reference is `work/nov28/am/6100.wav`; `score_am.py` checks its SHA-256,
+   `c9215072…`. Primary panels are 57–76 and 95–114 s. The lag is chosen on the secondary panels. The
    5 s shift control is included.
 
 ## Success rule (stated before any evaluation run)

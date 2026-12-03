@@ -62,6 +62,17 @@ def lap(d, scale, w=0.85, broad=1500.0):
 def load_groups(mode, path, a):
     """List of dicts: frames (60,33) with known plaintext and cipher elsewhere, known (60,11), ks44 (truth)."""
     out = []
+    if mode == 'synr1':
+        # synthetic groups in the DEV proxy geometry: role 1 pseudo-hidden, only role 0 known
+        z = np.load(path)
+        for g in range(a.skip, min(len(z['plain']), a.skip + a.groups)):
+            plain, cipher = z['plain'][g], z['cipher'][g]
+            known = np.zeros((60, 11), bool)
+            known[0::4] = True
+            fr = cipher.copy()
+            fr[0::4] = plain[0::4]
+            out.append(dict(gid=g, frames=fr, known=known, plain=plain, ks=z['ks'][g]))
+        return out
     if mode == 'syn':
         z = np.load(path)
         for g in range(a.skip, min(len(z['plain']), a.skip + a.groups)):
