@@ -13,6 +13,12 @@ Policies (every stream: role 0 exact; role 1 j0-j4 exact with j5-j10 copied from
   solver_all    j0, j1 from lsf_joint.py for every solved role, no accept rule
   exact         the clear stream
   <policy>_g    the same, with the gain bits of j5/j7/j9 (gain_solve.py's 13-bit key) in roles 1-3
+  <policy>_aNN  the same, with the gain index of every subframe that has unknown FCB bits (roles 2-3, and
+                role 1 subframes 1-3) rewritten to the nearest pitch gain and NN% of the code gain
+  <policy>_fv   the same, with every unknown FCB bit chosen so the pulses line up with the adaptive
+                excitation (fcb/fcb_fill.py, one decode pass)
+  shuffled_*    control: the solver_* policy with every role's solved keys taken from another group of
+                the same role (derange(), seed 20261203)
 Scored with eSTOI against the encoder input (32 kHz), over the whole decoded span.
 """
 import argparse
@@ -38,6 +44,19 @@ def acelp(m):
 GBYTES = ((5, 0x03, 11), (7, 0x3f, 5), (9, 0x1f, 0))   # (byte j, key-bit mask, shift in the 13-bit gain key)
 
 
+def derange(d, seed=20261203):
+    """Move every (group, role) value to another group of the same role (fixed cyclic shift of a permutation)."""
+    out = {}
+    for r in sorted({k[1] for k in d}):
+        ks = sorted(k for k in d if k[1] == r)
+        if len(ks) < 2:
+            continue
+        perm = np.random.default_rng(seed + r).permutation(len(ks))
+        for i in range(len(ks)):
+            out[ks[perm[i]]] = d[ks[perm[(i + 1) % len(ks)]]]
+    return out
+
+
 def put_gain(f, c, k13):
     """Overwrite the gain bits of j5, j7, j9 in frame f with ciphertext c ^ the 13-bit gain key."""
     for j, m, sh in GBYTES:
@@ -45,8 +64,37 @@ def put_gain(f, c, k13):
         f[1 + KEYED[j]] = (f[1 + KEYED[j]] & ~m & 0xff) | ((c[1 + KEYED[j]] ^ kj) & m)
 
 
+GPOS = {'G': (93, 134, 178, 227), 'V': (91, 139, 179, 227)}
+_Q6 = None
+
+
+def damp(f, alpha, subframes):
+    """Rewrite the gain index of the given subframes: same pitch gain (nearest), code gain times alpha."""
+    global _Q6
+    if _Q6 is None:
+        sys.path.insert(0, str(ROOT/'examples/dec03/gain-bytes'))
+        from gain_solve import Q6
+        _Q6 = Q6
+    m = int(f[0])
+    fam = 'G' if 0x50 <= m <= 0x53 or 0x98 <= m <= 0x9b else 'V' if 0x58 <= m <= 0x5b else None
+    if fam is None:
+        return
+    b = np.unpackbits(f[1:])
+    for k in subframes:
+        pos = GPOS[fam][k] - 8
+        i = int(b[pos:pos+6].dot(1 << np.arange(5, -1, -1)))
+        gp, gc = _Q6[i]
+        cost = (_Q6[:, 0] - gp)**2/0.01 + (np.log(np.maximum(_Q6[:, 1], 1e-6)) - np.log(alpha*gc))**2
+        b[pos:pos+6] = (int(np.argmin(cost)) >> np.arange(5, -1, -1)) & 1
+    f[1:] = np.packbits(b)
+
+
 def stream(plain, policy, keys=None, cipher=None, pitch=None, gain=None):
     G = len(plain)
+    alpha = None
+    if '_a' in policy and policy.rsplit('_a', 1)[1].isdigit():
+        policy, a_ = policy.rsplit('_a', 1)
+        alpha = int(a_)/100
     use_gain = policy.endswith('_g')
     if use_gain:
         policy = policy[:-2]
@@ -64,6 +112,11 @@ def stream(plain, policy, keys=None, cipher=None, pitch=None, gain=None):
                 for s in range(1, 60, 4):
                     if acelp(plain[g, s, 0]):
                         put_gain(fr[g, s], cipher[g, s], gain[(g, 1)])
+    if alpha is not None:
+        for g in range(G):
+            for s in range(1, 60, 4):
+                if acelp(plain[g, s, 0]):
+                    damp(fr[g, s], alpha, (1, 2, 3))
     if policy == 'base':
         return fr.reshape(-1, 33), good.reshape(-1)
     if policy.startswith('orc_'):
@@ -115,9 +168,24 @@ def stream(plain, policy, keys=None, cipher=None, pitch=None, gain=None):
                         f[7] = cipher[g, s, 7] ^ pitch[(g, r)]
                 if use_gain and (g, r) in gain:
                     put_gain(f, cipher[g, s], gain[(g, r)])
+                if alpha is not None:
+                    damp(f, alpha, range(4))
                 fr[g, s] = f
                 good[g, s] = True
     return fr.reshape(-1, 33), good.reshape(-1)
+
+
+def fcb_align(f, good):
+    """Unknown FCB bits (role 1: bytes j5-j10; roles 2-3: j2-j10) set to line up with the adaptive excitation."""
+    sys.path.insert(0, str(ROOT/'examples/dec03/fcb'))
+    from fcb_fill import align
+    role = np.arange(len(f)) % 4
+    unknown = np.zeros((len(f), 264), bool)
+    for j in range(11):
+        cols = np.arange(8 + 24*j, 16 + 24*j)
+        sel = good & (((role == 1) & (j >= 5)) | ((role >= 2) & (j >= 2)))
+        unknown[np.ix_(np.flatnonzero(sel), cols)] = True
+    return align(f, good, unknown)
 
 
 def main():
@@ -162,7 +230,13 @@ def main():
     ref = pcm[:n].astype(float)
     res = {}
     for p in policies:
-        f, good = stream(plain, p, keys, cipher, pitch, gain)
+        q = p[:-3] if p.endswith('_fv') else p
+        if q.startswith('shuffled_'):
+            f, good = stream(plain, q.replace('shuffled_', 'solver_'), derange(keys), cipher, derange(pitch), derange(gain))
+        else:
+            f, good = stream(plain, q, keys, cipher, pitch, gain)
+        if p.endswith('_fv'):
+            f = fcb_align(f, good)
         write_g192(out/f'{p}.192', f, good)
         dec = decode(out/f'{p}.192', out/f'{p}.wav', 32, ROOT/'work/evs_gcc_independent/EVS_dec').astype(float)
         m = min(len(dec), len(ref))
