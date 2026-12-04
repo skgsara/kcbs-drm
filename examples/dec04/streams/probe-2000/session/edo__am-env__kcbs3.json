@@ -1,0 +1,2917 @@
+{
+ "receiver": "edo",
+ "kind": "am-env",
+ "target": "kcbs3",
+ "max_lag_s": 9000.0,
+ "windows": 459,
+ "pieces": [
+  {
+   "name": "edo-6100-20261204T195931Z",
+   "t0": "2026-12-04T19:59:34.675954+00:00",
+   "seconds": 1200.0
+  },
+  {
+   "name": "edo-6100-20261204T201939Z",
+   "t0": "2026-12-04T20:19:41.756003+00:00",
+   "seconds": 1200.0
+  },
+  {
+   "name": "edo-6100-20261204T203945Z",
+   "t0": "2026-12-04T20:39:46.696108+00:00",
+   "seconds": 298.96
+  },
+  {
+   "name": "edo-6100-20261204T204546Z",
+   "t0": "2026-12-04T20:45:47.976195+00:00",
+   "seconds": 79.58
+  },
+  {
+   "name": "edo-6100-20261204T204719Z",
+   "t0": "2026-12-04T20:47:20.896218+00:00",
+   "seconds": 154.16
+  },
+  {
+   "name": "edo-6100-20261204T204958Z",
+   "t0": "2026-12-04T20:50:00.296239+00:00",
+   "seconds": 1200.0
+  },
+  {
+   "name": "edo-6100-20261204T211005Z",
+   "t0": "2026-12-04T21:10:07.816425+00:00",
+   "seconds": 1200.0
+  },
+  {
+   "name": "edo-6100-20261204T213011Z",
+   "t0": "2026-12-04T21:30:12.596579+00:00",
+   "seconds": 1200.0
+  },
+  {
+   "name": "edo-6100-20261204T215015Z",
+   "t0": "2026-12-04T21:50:17.936722+00:00",
+   "seconds": 1200.0
+  },
+  {
+   "name": "edo-6100-20261204T221021Z",
+   "t0": "2026-12-04T22:10:23.276765+00:00",
+   "seconds": 110.42
+  },
+  {
+   "name": "edo-6100-20261204T221216Z",
+   "t0": "2026-12-04T22:12:19.096769+00:00",
+   "seconds": 1063.2
+  }
+ ],
+ "min_usable_windows": 230,
+ "peak": 0.07001085092383637,
+ "lag_s": 56.34,
+ "usable_at_peak": 456,
+ "null_reversed_max": 0.02408656232212549,
+ "frac_best_near_peak": 0.096,
+ "verdict": "shared_stretches",
+ "stretches": [
+  {
+   "start_utc": "2026-12-04T20:16:13.075954+00:00",
+   "windows": 3,
+   "lag_s": 155.39,
+   "mean_best_value": 0.617
+  },
+  {
+   "start_utc": "2026-12-04T21:22:36.616425+00:00",
+   "windows": 4,
+   "lag_s": 3593.1,
+   "mean_best_value": 0.595
+  },
+  {
+   "start_utc": "2026-12-04T22:05:20.336722+00:00",
+   "windows": 15,
+   "lag_s": 56.34,
+   "mean_best_value": 0.766
+  },
+  {
+   "start_utc": "2026-12-04T22:10:23.276765+00:00",
+   "windows": 5,
+   "lag_s": 56.34,
+   "mean_best_value": 0.863
+  },
+  {
+   "start_utc": "2026-12-04T22:12:19.096769+00:00",
+   "windows": 3,
+   "lag_s": 56.34,
+   "mean_best_value": 0.646
+  },
+  {
+   "start_utc": "2026-12-04T22:13:55.096769+00:00",
+   "windows": 7,
+   "lag_s": 56.34,
+   "mean_best_value": 0.766
+  },
+  {
+   "start_utc": "2026-12-04T22:17:07.096769+00:00",
+   "windows": 4,
+   "lag_s": 55.8,
+   "mean_best_value": 0.76
+  },
+  {
+   "start_utc": "2026-12-04T22:20:38.296769+00:00",
+   "windows": 9,
+   "lag_s": -3498.44,
+   "mean_best_value": 0.76
+  },
+  {
+   "start_utc": "2026-12-04T22:23:31.096769+00:00",
+   "windows": 15,
+   "lag_s": 55.92,
+   "mean_best_value": 0.674
+  }
+ ],
+ "top_best_lag_bins": [
+  {
+   "windows": 30,
+   "lag_s": 56.5
+  },
+  {
+   "windows": 23,
+   "lag_s": 56.0
+  },
+  {
+   "windows": 12,
+   "lag_s": -3498.5
+  },
+  {
+   "windows": 7,
+   "lag_s": 3593.0
+  },
+  {
+   "windows": 5,
+   "lag_s": 39.0
+  },
+  {
+   "windows": 4,
+   "lag_s": 155.5
+  },
+  {
+   "windows": 3,
+   "lag_s": 185.0
+  },
+  {
+   "windows": 2,
+   "lag_s": 356.5
+  }
+ ],
+ "per_window": [
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 0.0,
+   "best_lag_s": 7371.51,
+   "best_value": 0.735
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 19.2,
+   "best_lag_s": 180.04,
+   "best_value": 0.604
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 38.4,
+   "best_lag_s": 5594.92,
+   "best_value": 0.641
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 57.6,
+   "best_lag_s": 1051.78,
+   "best_value": 0.522
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 76.8,
+   "best_lag_s": 2077.65,
+   "best_value": 0.509
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 96.0,
+   "best_lag_s": 6924.83,
+   "best_value": 0.484
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 115.2,
+   "best_lag_s": 5483.0,
+   "best_value": 0.473
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 134.4,
+   "best_lag_s": 1079.17,
+   "best_value": 0.6
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 153.6,
+   "best_lag_s": 1531.7,
+   "best_value": 0.36
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 172.8,
+   "best_lag_s": 185.21,
+   "best_value": 0.512
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 192.0,
+   "best_lag_s": 7483.78,
+   "best_value": 0.282
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 211.2,
+   "best_lag_s": 185.21,
+   "best_value": 0.445
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 230.4,
+   "best_lag_s": 185.21,
+   "best_value": 0.502
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 249.6,
+   "best_lag_s": 8518.32,
+   "best_value": 0.24
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 268.8,
+   "best_lag_s": 8275.03,
+   "best_value": 0.239
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 288.0,
+   "best_lag_s": 5661.25,
+   "best_value": 0.311
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 307.2,
+   "best_lag_s": 1264.38,
+   "best_value": 0.335
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 326.4,
+   "best_lag_s": 414.0,
+   "best_value": 0.408
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 345.6,
+   "best_lag_s": 6559.4,
+   "best_value": 0.37
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 364.8,
+   "best_lag_s": 6461.48,
+   "best_value": 0.293
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 384.0,
+   "best_lag_s": 5390.64,
+   "best_value": 0.368
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 403.2,
+   "best_lag_s": 6965.05,
+   "best_value": 0.38
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 422.4,
+   "best_lag_s": 5211.97,
+   "best_value": 0.5
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 441.6,
+   "best_lag_s": -316.8,
+   "best_value": 0.352
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 460.8,
+   "best_lag_s": 2489.33,
+   "best_value": 0.528
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 480.0,
+   "best_lag_s": 4962.0,
+   "best_value": 0.352
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 499.2,
+   "best_lag_s": 8428.04,
+   "best_value": 0.256
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 518.4,
+   "best_lag_s": 1492.65,
+   "best_value": 0.294
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 537.6,
+   "best_lag_s": 6486.27,
+   "best_value": 0.28
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 556.8,
+   "best_lag_s": 250.28,
+   "best_value": 0.295
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 576.0,
+   "best_lag_s": 5393.31,
+   "best_value": 0.257
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 595.2,
+   "best_lag_s": 360.89,
+   "best_value": 0.24
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 614.4,
+   "best_lag_s": -405.77,
+   "best_value": 0.35
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 633.6,
+   "best_lag_s": 6767.1,
+   "best_value": 0.268
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 652.8,
+   "best_lag_s": -517.5,
+   "best_value": 0.413
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 672.0,
+   "best_lag_s": 6381.09,
+   "best_value": 0.434
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 691.2,
+   "best_lag_s": 6708.2,
+   "best_value": 0.601
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 710.4,
+   "best_lag_s": 6191.65,
+   "best_value": 0.389
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 729.6,
+   "best_lag_s": 239.97,
+   "best_value": 0.566
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 748.8,
+   "best_lag_s": 2368.15,
+   "best_value": 0.543
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 768.0,
+   "best_lag_s": 6096.9,
+   "best_value": 0.42
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 787.2,
+   "best_lag_s": 6322.0,
+   "best_value": 0.414
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 806.4,
+   "best_lag_s": 4869.34,
+   "best_value": 0.559
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 825.6,
+   "best_lag_s": 6279.51,
+   "best_value": 0.384
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 844.8,
+   "best_lag_s": 764.98,
+   "best_value": 0.289
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 864.0,
+   "best_lag_s": 1149.86,
+   "best_value": 0.292
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 883.2,
+   "best_lag_s": 4709.97,
+   "best_value": 0.384
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 902.4,
+   "best_lag_s": 1646.05,
+   "best_value": 0.343
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 921.6,
+   "best_lag_s": 1453.06,
+   "best_value": 0.276
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 940.8,
+   "best_lag_s": 155.39,
+   "best_value": 0.542
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 960.0,
+   "best_lag_s": 311.2,
+   "best_value": 0.424
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 979.2,
+   "best_lag_s": 4884.05,
+   "best_value": 0.641
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 998.4,
+   "best_lag_s": 155.39,
+   "best_value": 0.614
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 1017.6,
+   "best_lag_s": 155.39,
+   "best_value": 0.648
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 1036.8,
+   "best_lag_s": 155.39,
+   "best_value": 0.588
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 1056.0,
+   "best_lag_s": 5477.33,
+   "best_value": 0.324
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 1075.2,
+   "best_lag_s": 2701.46,
+   "best_value": 0.511
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 1094.4,
+   "best_lag_s": 939.63,
+   "best_value": 0.647
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 1113.6,
+   "best_lag_s": 5499.08,
+   "best_value": 0.757
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 1132.8,
+   "best_lag_s": -827.61,
+   "best_value": 0.437
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 1152.0,
+   "best_lag_s": 1053.54,
+   "best_value": 0.574
+  },
+  {
+   "piece": "edo-6100-20261204T195931Z",
+   "start_s": 1171.2,
+   "best_lag_s": 2510.39,
+   "best_value": 0.678
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 0.0,
+   "best_lag_s": 4382.11,
+   "best_value": 0.735
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 19.2,
+   "best_lag_s": 5807.11,
+   "best_value": 0.549
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 38.4,
+   "best_lag_s": 6121.37,
+   "best_value": 0.537
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 57.6,
+   "best_lag_s": 4329.86,
+   "best_value": 0.564
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 76.8,
+   "best_lag_s": 4311.3,
+   "best_value": 0.367
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 96.0,
+   "best_lag_s": 1.14,
+   "best_value": 0.293
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 115.2,
+   "best_lag_s": 2738.92,
+   "best_value": 0.216
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 134.4,
+   "best_lag_s": 7516.89,
+   "best_value": 0.274
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 153.6,
+   "best_lag_s": 4274.0,
+   "best_value": 0.546
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 172.8,
+   "best_lag_s": 854.97,
+   "best_value": 0.521
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 192.0,
+   "best_lag_s": 906.18,
+   "best_value": 0.292
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 211.2,
+   "best_lag_s": 5596.84,
+   "best_value": 0.326
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 230.4,
+   "best_lag_s": 810.21,
+   "best_value": 0.758
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 249.6,
+   "best_lag_s": -483.26,
+   "best_value": 0.366
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 268.8,
+   "best_lag_s": 5612.26,
+   "best_value": 0.367
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 288.0,
+   "best_lag_s": 4099.23,
+   "best_value": 0.606
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 307.2,
+   "best_lag_s": 3917.39,
+   "best_value": 0.24
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 326.4,
+   "best_lag_s": 5489.32,
+   "best_value": 0.411
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 345.6,
+   "best_lag_s": 1361.99,
+   "best_value": 0.319
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 364.8,
+   "best_lag_s": -740.75,
+   "best_value": 0.481
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 384.0,
+   "best_lag_s": -134.79,
+   "best_value": 0.445
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 403.2,
+   "best_lag_s": 657.15,
+   "best_value": 0.424
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 422.4,
+   "best_lag_s": 1424.43,
+   "best_value": 0.308
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 441.6,
+   "best_lag_s": 760.19,
+   "best_value": 0.293
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 460.8,
+   "best_lag_s": 2120.94,
+   "best_value": 0.278
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 480.0,
+   "best_lag_s": -1397.29,
+   "best_value": 0.206
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 499.2,
+   "best_lag_s": 318.6,
+   "best_value": 0.249
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 518.4,
+   "best_lag_s": 3471.32,
+   "best_value": 0.268
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 537.6,
+   "best_lag_s": -699.59,
+   "best_value": 0.283
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 556.8,
+   "best_lag_s": 1950.27,
+   "best_value": 0.316
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 576.0,
+   "best_lag_s": 5684.05,
+   "best_value": 0.275
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 595.2,
+   "best_lag_s": 3829.29,
+   "best_value": 0.571
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 614.4,
+   "best_lag_s": 3555.85,
+   "best_value": 0.612
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 633.6,
+   "best_lag_s": -1639.94,
+   "best_value": 0.252
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 652.8,
+   "best_lag_s": 5630.8,
+   "best_value": 0.258
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 672.0,
+   "best_lag_s": 6946.25,
+   "best_value": 0.216
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 691.2,
+   "best_lag_s": 3906.24,
+   "best_value": 0.338
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 710.4,
+   "best_lag_s": -645.79,
+   "best_value": 0.287
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 729.6,
+   "best_lag_s": -280.52,
+   "best_value": 0.317
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 748.8,
+   "best_lag_s": 506.59,
+   "best_value": 0.24
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 768.0,
+   "best_lag_s": -704.22,
+   "best_value": 0.262
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 787.2,
+   "best_lag_s": 1668.26,
+   "best_value": 0.218
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 806.4,
+   "best_lag_s": 3330.61,
+   "best_value": 0.225
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 825.6,
+   "best_lag_s": 1840.22,
+   "best_value": 0.223
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 844.8,
+   "best_lag_s": 517.88,
+   "best_value": 0.326
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 864.0,
+   "best_lag_s": -1090.42,
+   "best_value": 0.513
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 883.2,
+   "best_lag_s": 447.6,
+   "best_value": 0.236
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 902.4,
+   "best_lag_s": -1327.43,
+   "best_value": 0.212
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 921.6,
+   "best_lag_s": -155.0,
+   "best_value": 0.33
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 940.8,
+   "best_lag_s": 1741.13,
+   "best_value": 0.228
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 960.0,
+   "best_lag_s": 5202.91,
+   "best_value": 0.633
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 979.2,
+   "best_lag_s": -1868.75,
+   "best_value": 0.256
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 998.4,
+   "best_lag_s": -242.74,
+   "best_value": 0.353
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 1017.6,
+   "best_lag_s": -711.17,
+   "best_value": 0.443
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 1036.8,
+   "best_lag_s": -1454.23,
+   "best_value": 0.289
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 1056.0,
+   "best_lag_s": 3366.64,
+   "best_value": 0.419
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 1075.2,
+   "best_lag_s": -40.73,
+   "best_value": 0.516
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 1094.4,
+   "best_lag_s": -65.33,
+   "best_value": 0.742
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 1113.6,
+   "best_lag_s": -1049.69,
+   "best_value": 0.495
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 1132.8,
+   "best_lag_s": -132.0,
+   "best_value": 0.3
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 1152.0,
+   "best_lag_s": -344.77,
+   "best_value": 0.483
+  },
+  {
+   "piece": "edo-6100-20261204T201939Z",
+   "start_s": 1171.2,
+   "best_lag_s": 125.6,
+   "best_value": 0.333
+  },
+  {
+   "piece": "edo-6100-20261204T203945Z",
+   "start_s": 0.0,
+   "best_lag_s": 327.72,
+   "best_value": 0.251
+  },
+  {
+   "piece": "edo-6100-20261204T203945Z",
+   "start_s": 19.2,
+   "best_lag_s": -1160.05,
+   "best_value": 0.342
+  },
+  {
+   "piece": "edo-6100-20261204T203945Z",
+   "start_s": 38.4,
+   "best_lag_s": 3424.39,
+   "best_value": 0.359
+  },
+  {
+   "piece": "edo-6100-20261204T203945Z",
+   "start_s": 57.6,
+   "best_lag_s": -1013.97,
+   "best_value": 0.454
+  },
+  {
+   "piece": "edo-6100-20261204T203945Z",
+   "start_s": 76.8,
+   "best_lag_s": -632.16,
+   "best_value": 0.451
+  },
+  {
+   "piece": "edo-6100-20261204T203945Z",
+   "start_s": 96.0,
+   "best_lag_s": -2267.99,
+   "best_value": 0.271
+  },
+  {
+   "piece": "edo-6100-20261204T203945Z",
+   "start_s": 115.2,
+   "best_lag_s": 2770.75,
+   "best_value": 0.243
+  },
+  {
+   "piece": "edo-6100-20261204T203945Z",
+   "start_s": 134.4,
+   "best_lag_s": 4486.62,
+   "best_value": 0.337
+  },
+  {
+   "piece": "edo-6100-20261204T203945Z",
+   "start_s": 153.6,
+   "best_lag_s": -672.72,
+   "best_value": 0.231
+  },
+  {
+   "piece": "edo-6100-20261204T203945Z",
+   "start_s": 172.8,
+   "best_lag_s": 4316.92,
+   "best_value": 0.266
+  },
+  {
+   "piece": "edo-6100-20261204T203945Z",
+   "start_s": 192.0,
+   "best_lag_s": 1306.84,
+   "best_value": 0.201
+  },
+  {
+   "piece": "edo-6100-20261204T203945Z",
+   "start_s": 211.2,
+   "best_lag_s": 125.58,
+   "best_value": 0.456
+  },
+  {
+   "piece": "edo-6100-20261204T203945Z",
+   "start_s": 230.4,
+   "best_lag_s": -1663.89,
+   "best_value": 0.675
+  },
+  {
+   "piece": "edo-6100-20261204T203945Z",
+   "start_s": 249.6,
+   "best_lag_s": 3215.91,
+   "best_value": 0.367
+  },
+  {
+   "piece": "edo-6100-20261204T203945Z",
+   "start_s": 268.8,
+   "best_lag_s": 287.75,
+   "best_value": 0.453
+  },
+  {
+   "piece": "edo-6100-20261204T204546Z",
+   "start_s": 0.0,
+   "best_lag_s": 2823.33,
+   "best_value": 0.558
+  },
+  {
+   "piece": "edo-6100-20261204T204546Z",
+   "start_s": 19.2,
+   "best_lag_s": 4577.63,
+   "best_value": 0.451
+  },
+  {
+   "piece": "edo-6100-20261204T204546Z",
+   "start_s": 38.4,
+   "best_lag_s": 3796.68,
+   "best_value": 0.569
+  },
+  {
+   "piece": "edo-6100-20261204T204546Z",
+   "start_s": 57.6,
+   "best_lag_s": -337.0,
+   "best_value": 0.424
+  },
+  {
+   "piece": "edo-6100-20261204T204719Z",
+   "start_s": 0.0,
+   "best_lag_s": 829.7,
+   "best_value": 0.229
+  },
+  {
+   "piece": "edo-6100-20261204T204719Z",
+   "start_s": 19.2,
+   "best_lag_s": 2546.5,
+   "best_value": 0.311
+  },
+  {
+   "piece": "edo-6100-20261204T204719Z",
+   "start_s": 38.4,
+   "best_lag_s": -395.54,
+   "best_value": 0.316
+  },
+  {
+   "piece": "edo-6100-20261204T204719Z",
+   "start_s": 57.6,
+   "best_lag_s": 3835.22,
+   "best_value": 0.289
+  },
+  {
+   "piece": "edo-6100-20261204T204719Z",
+   "start_s": 76.8,
+   "best_lag_s": 2427.71,
+   "best_value": 0.37
+  },
+  {
+   "piece": "edo-6100-20261204T204719Z",
+   "start_s": 96.0,
+   "best_lag_s": -910.01,
+   "best_value": 0.447
+  },
+  {
+   "piece": "edo-6100-20261204T204719Z",
+   "start_s": 115.2,
+   "best_lag_s": -2625.48,
+   "best_value": 0.294
+  },
+  {
+   "piece": "edo-6100-20261204T204719Z",
+   "start_s": 134.4,
+   "best_lag_s": 2736.63,
+   "best_value": 0.374
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 0.0,
+   "best_lag_s": -1747.0,
+   "best_value": 0.432
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 19.2,
+   "best_lag_s": 2584.37,
+   "best_value": 0.544
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 38.4,
+   "best_lag_s": 2522.18,
+   "best_value": 0.43
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 57.6,
+   "best_lag_s": -2199.26,
+   "best_value": 0.294
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 76.8,
+   "best_lag_s": -1410.25,
+   "best_value": 0.334
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 96.0,
+   "best_lag_s": 2514.98,
+   "best_value": 0.332
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 115.2,
+   "best_lag_s": 3779.75,
+   "best_value": 0.276
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 134.4,
+   "best_lag_s": -1873.36,
+   "best_value": 0.37
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 153.6,
+   "best_lag_s": -850.89,
+   "best_value": 0.382
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 172.8,
+   "best_lag_s": -1920.87,
+   "best_value": 0.379
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 192.0,
+   "best_lag_s": 2369.07,
+   "best_value": 0.576
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 211.2,
+   "best_lag_s": -685.61,
+   "best_value": 0.523
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 230.4,
+   "best_lag_s": -1777.61,
+   "best_value": 0.576
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 249.6,
+   "best_lag_s": -1039.43,
+   "best_value": 0.363
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 268.8,
+   "best_lag_s": -1815.49,
+   "best_value": 0.289
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 288.0,
+   "best_lag_s": -2575.14,
+   "best_value": 0.311
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 307.2,
+   "best_lag_s": 2265.53,
+   "best_value": 0.517
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 326.4,
+   "best_lag_s": 2316.97,
+   "best_value": 0.296
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 345.6,
+   "best_lag_s": 2228.06,
+   "best_value": 0.392
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 364.8,
+   "best_lag_s": -1165.18,
+   "best_value": 0.41
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 384.0,
+   "best_lag_s": -446.8,
+   "best_value": 0.506
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 403.2,
+   "best_lag_s": -2983.2,
+   "best_value": 0.418
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 422.4,
+   "best_lag_s": -1197.38,
+   "best_value": 0.609
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 441.6,
+   "best_lag_s": -1512.05,
+   "best_value": 0.525
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 460.8,
+   "best_lag_s": -1182.23,
+   "best_value": 0.315
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 480.0,
+   "best_lag_s": 2366.02,
+   "best_value": 0.619
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 499.2,
+   "best_lag_s": 2599.47,
+   "best_value": 0.292
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 518.4,
+   "best_lag_s": 2051.16,
+   "best_value": 0.352
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 537.6,
+   "best_lag_s": -1287.43,
+   "best_value": 0.447
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 556.8,
+   "best_lag_s": 2013.77,
+   "best_value": 0.439
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 576.0,
+   "best_lag_s": 3772.56,
+   "best_value": 0.635
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 595.2,
+   "best_lag_s": -3418.71,
+   "best_value": 0.768
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 614.4,
+   "best_lag_s": 4456.4,
+   "best_value": 0.224
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 633.6,
+   "best_lag_s": 3067.91,
+   "best_value": 0.358
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 652.8,
+   "best_lag_s": 1690.73,
+   "best_value": 0.342
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 672.0,
+   "best_lag_s": -1901.71,
+   "best_value": 0.254
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 691.2,
+   "best_lag_s": 1879.93,
+   "best_value": 0.289
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 710.4,
+   "best_lag_s": -2732.37,
+   "best_value": 0.27
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 729.6,
+   "best_lag_s": 5185.19,
+   "best_value": 0.346
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 748.8,
+   "best_lag_s": 307.23,
+   "best_value": 0.311
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 768.0,
+   "best_lag_s": -346.25,
+   "best_value": 0.316
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 787.2,
+   "best_lag_s": -3459.35,
+   "best_value": 0.283
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 806.4,
+   "best_lag_s": -2354.73,
+   "best_value": 0.32
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 825.6,
+   "best_lag_s": 4710.43,
+   "best_value": 0.303
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 844.8,
+   "best_lag_s": -408.47,
+   "best_value": 0.271
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 864.0,
+   "best_lag_s": -1243.1,
+   "best_value": 0.253
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 883.2,
+   "best_lag_s": 1471.89,
+   "best_value": 0.419
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 902.4,
+   "best_lag_s": 1447.36,
+   "best_value": 0.315
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 921.6,
+   "best_lag_s": -3118.13,
+   "best_value": 0.279
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 940.8,
+   "best_lag_s": -469.0,
+   "best_value": 0.318
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 960.0,
+   "best_lag_s": 4261.21,
+   "best_value": 0.286
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 979.2,
+   "best_lag_s": 642.35,
+   "best_value": 0.295
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 998.4,
+   "best_lag_s": -2814.0,
+   "best_value": 0.424
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 1017.6,
+   "best_lag_s": 3575.17,
+   "best_value": 0.242
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 1036.8,
+   "best_lag_s": 4383.31,
+   "best_value": 0.27
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 1056.0,
+   "best_lag_s": 1429.01,
+   "best_value": 0.303
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 1075.2,
+   "best_lag_s": -3443.79,
+   "best_value": 0.279
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 1094.4,
+   "best_lag_s": -3777.6,
+   "best_value": 0.403
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 1113.6,
+   "best_lag_s": 4831.82,
+   "best_value": 0.351
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 1132.8,
+   "best_lag_s": 4622.79,
+   "best_value": 0.27
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 1152.0,
+   "best_lag_s": -1962.24,
+   "best_value": 0.291
+  },
+  {
+   "piece": "edo-6100-20261204T204958Z",
+   "start_s": 1171.2,
+   "best_lag_s": -2736.87,
+   "best_value": 0.3
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 0.0,
+   "best_lag_s": 1487.09,
+   "best_value": 0.229
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 19.2,
+   "best_lag_s": 4852.5,
+   "best_value": 0.295
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 38.4,
+   "best_lag_s": -1784.19,
+   "best_value": 0.281
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 57.6,
+   "best_lag_s": 2818.91,
+   "best_value": 0.25
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 76.8,
+   "best_lag_s": 1517.37,
+   "best_value": 0.33
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 96.0,
+   "best_lag_s": 627.09,
+   "best_value": 0.281
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 115.2,
+   "best_lag_s": 2779.37,
+   "best_value": 0.339
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 134.4,
+   "best_lag_s": -3255.48,
+   "best_value": 0.268
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 153.6,
+   "best_lag_s": -917.42,
+   "best_value": 0.294
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 172.8,
+   "best_lag_s": 3169.42,
+   "best_value": 0.28
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 192.0,
+   "best_lag_s": 2778.72,
+   "best_value": 0.32
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 211.2,
+   "best_lag_s": -3804.77,
+   "best_value": 0.264
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 230.4,
+   "best_lag_s": -3453.29,
+   "best_value": 0.416
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 249.6,
+   "best_lag_s": 4032.42,
+   "best_value": 0.307
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 268.8,
+   "best_lag_s": -3033.24,
+   "best_value": 0.305
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 288.0,
+   "best_lag_s": 3801.76,
+   "best_value": 0.295
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 307.2,
+   "best_lag_s": 4448.85,
+   "best_value": 0.323
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 326.4,
+   "best_lag_s": -3526.91,
+   "best_value": 0.354
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 345.6,
+   "best_lag_s": 3549.75,
+   "best_value": 0.265
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 364.8,
+   "best_lag_s": -2648.22,
+   "best_value": 0.379
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 384.0,
+   "best_lag_s": -4198.42,
+   "best_value": 0.491
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 403.2,
+   "best_lag_s": 2387.54,
+   "best_value": 0.437
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 422.4,
+   "best_lag_s": -3380.6,
+   "best_value": 0.584
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 441.6,
+   "best_lag_s": -3406.05,
+   "best_value": 0.439
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 460.8,
+   "best_lag_s": 1158.87,
+   "best_value": 0.278
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 480.0,
+   "best_lag_s": 3593.1,
+   "best_value": 0.338
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 499.2,
+   "best_lag_s": -4394.53,
+   "best_value": 0.284
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 518.4,
+   "best_lag_s": -2962.91,
+   "best_value": 0.328
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 537.6,
+   "best_lag_s": 3593.1,
+   "best_value": 0.307
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 556.8,
+   "best_lag_s": -3651.4,
+   "best_value": 0.269
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 576.0,
+   "best_lag_s": -677.41,
+   "best_value": 0.334
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 595.2,
+   "best_lag_s": -1508.33,
+   "best_value": 0.265
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 614.4,
+   "best_lag_s": -4696.78,
+   "best_value": 0.274
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 633.6,
+   "best_lag_s": 3701.04,
+   "best_value": 0.31
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 652.8,
+   "best_lag_s": 38.86,
+   "best_value": 0.307
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 672.0,
+   "best_lag_s": 471.85,
+   "best_value": 0.417
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 691.2,
+   "best_lag_s": 550.73,
+   "best_value": 0.268
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 710.4,
+   "best_lag_s": 38.87,
+   "best_value": 0.314
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 729.6,
+   "best_lag_s": 38.86,
+   "best_value": 0.309
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 748.8,
+   "best_lag_s": 3593.1,
+   "best_value": 0.412
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 768.0,
+   "best_lag_s": 3593.1,
+   "best_value": 0.725
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 787.2,
+   "best_lag_s": 3593.1,
+   "best_value": 0.613
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 806.4,
+   "best_lag_s": 3593.1,
+   "best_value": 0.628
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 825.6,
+   "best_lag_s": 38.86,
+   "best_value": 0.543
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 844.8,
+   "best_lag_s": 38.86,
+   "best_value": 0.403
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 864.0,
+   "best_lag_s": 3593.1,
+   "best_value": 0.323
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 883.2,
+   "best_lag_s": -4137.87,
+   "best_value": 0.567
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 902.4,
+   "best_lag_s": -3079.85,
+   "best_value": 0.561
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 921.6,
+   "best_lag_s": -4135.78,
+   "best_value": 0.492
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 940.8,
+   "best_lag_s": 1848.62,
+   "best_value": 0.424
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 960.0,
+   "best_lag_s": 1205.34,
+   "best_value": 0.51
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 979.2,
+   "best_lag_s": -4484.07,
+   "best_value": 0.567
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 998.4,
+   "best_lag_s": 1486.44,
+   "best_value": 0.342
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 1017.6,
+   "best_lag_s": 1494.75,
+   "best_value": 0.323
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 1036.8,
+   "best_lag_s": -5059.89,
+   "best_value": 0.51
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 1056.0,
+   "best_lag_s": -3815.11,
+   "best_value": 0.312
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 1075.2,
+   "best_lag_s": 2056.12,
+   "best_value": 0.36
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 1094.4,
+   "best_lag_s": 2041.45,
+   "best_value": 0.551
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 1113.6,
+   "best_lag_s": -4380.17,
+   "best_value": 0.645
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 1132.8,
+   "best_lag_s": 2004.6,
+   "best_value": 0.725
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 1152.0,
+   "best_lag_s": 211.6,
+   "best_value": 0.714
+  },
+  {
+   "piece": "edo-6100-20261204T211005Z",
+   "start_s": 1171.2,
+   "best_lag_s": 255.8,
+   "best_value": 0.545
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 0.0,
+   "best_lag_s": 194.79,
+   "best_value": 0.578
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 19.2,
+   "best_lag_s": 944.21,
+   "best_value": 0.588
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 38.4,
+   "best_lag_s": -4209.48,
+   "best_value": 0.479
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 57.6,
+   "best_lag_s": 83.87,
+   "best_value": 0.623
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 76.8,
+   "best_lag_s": -2603.68,
+   "best_value": 0.544
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 96.0,
+   "best_lag_s": 356.51,
+   "best_value": 0.587
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 115.2,
+   "best_lag_s": -4585.82,
+   "best_value": 0.457
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 134.4,
+   "best_lag_s": 617.37,
+   "best_value": 0.308
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 153.6,
+   "best_lag_s": 746.85,
+   "best_value": 0.239
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 172.8,
+   "best_lag_s": -3280.54,
+   "best_value": 0.274
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 192.0,
+   "best_lag_s": 5.59,
+   "best_value": 0.549
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 211.2,
+   "best_lag_s": 2048.89,
+   "best_value": 0.27
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 230.4,
+   "best_lag_s": -3465.68,
+   "best_value": 0.27
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 249.6,
+   "best_lag_s": -98.7,
+   "best_value": 0.576
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 268.8,
+   "best_lag_s": -4050.99,
+   "best_value": 0.361
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 288.0,
+   "best_lag_s": -4887.9,
+   "best_value": 0.427
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 307.2,
+   "best_lag_s": -4542.27,
+   "best_value": 0.316
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 326.4,
+   "best_lag_s": -174.7,
+   "best_value": 0.372
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 345.6,
+   "best_lag_s": -348.32,
+   "best_value": 0.419
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 364.8,
+   "best_lag_s": 813.33,
+   "best_value": 0.466
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 384.0,
+   "best_lag_s": -3300.08,
+   "best_value": 0.236
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 403.2,
+   "best_lag_s": -3313.48,
+   "best_value": 0.283
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 422.4,
+   "best_lag_s": -2084.38,
+   "best_value": 0.441
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 441.6,
+   "best_lag_s": -4517.84,
+   "best_value": 0.262
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 460.8,
+   "best_lag_s": -3694.17,
+   "best_value": 0.287
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 480.0,
+   "best_lag_s": 824.12,
+   "best_value": 0.258
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 499.2,
+   "best_lag_s": -4078.65,
+   "best_value": 0.319
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 518.4,
+   "best_lag_s": -333.45,
+   "best_value": 0.31
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 537.6,
+   "best_lag_s": -3828.84,
+   "best_value": 0.45
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 556.8,
+   "best_lag_s": -418.67,
+   "best_value": 0.25
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 576.0,
+   "best_lag_s": -4794.14,
+   "best_value": 0.526
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 595.2,
+   "best_lag_s": 567.43,
+   "best_value": 0.728
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 614.4,
+   "best_lag_s": -2703.09,
+   "best_value": 0.332
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 633.6,
+   "best_lag_s": 1328.13,
+   "best_value": 0.307
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 652.8,
+   "best_lag_s": -4834.87,
+   "best_value": 0.319
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 672.0,
+   "best_lag_s": -3860.56,
+   "best_value": 0.36
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 691.2,
+   "best_lag_s": -2722.54,
+   "best_value": 0.356
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 710.4,
+   "best_lag_s": -5857.61,
+   "best_value": 0.52
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 729.6,
+   "best_lag_s": -4889.25,
+   "best_value": 0.709
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 748.8,
+   "best_lag_s": -5098.47,
+   "best_value": 0.297
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 768.0,
+   "best_lag_s": -4746.64,
+   "best_value": 0.717
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 787.2,
+   "best_lag_s": -628.11,
+   "best_value": 0.359
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 806.4,
+   "best_lag_s": -2969.25,
+   "best_value": 0.257
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 825.6,
+   "best_lag_s": -675.76,
+   "best_value": 0.49
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 844.8,
+   "best_lag_s": 1837.64,
+   "best_value": 0.364
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 864.0,
+   "best_lag_s": -709.55,
+   "best_value": 0.29
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 883.2,
+   "best_lag_s": 693.75,
+   "best_value": 0.31
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 902.4,
+   "best_lag_s": 58.69,
+   "best_value": 0.486
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 921.6,
+   "best_lag_s": -697.71,
+   "best_value": 0.404
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 940.8,
+   "best_lag_s": -4771.23,
+   "best_value": 0.661
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 960.0,
+   "best_lag_s": -4123.11,
+   "best_value": 0.396
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 979.2,
+   "best_lag_s": 533.77,
+   "best_value": 0.421
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 998.4,
+   "best_lag_s": -833.53,
+   "best_value": 0.436
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 1017.6,
+   "best_lag_s": 474.78,
+   "best_value": 0.323
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 1036.8,
+   "best_lag_s": -6306.42,
+   "best_value": 0.319
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 1056.0,
+   "best_lag_s": -5442.07,
+   "best_value": 0.396
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 1075.2,
+   "best_lag_s": 611.08,
+   "best_value": 0.384
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 1094.4,
+   "best_lag_s": -5752.22,
+   "best_value": 0.35
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 1113.6,
+   "best_lag_s": -2774.82,
+   "best_value": 0.524
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 1132.8,
+   "best_lag_s": -5089.37,
+   "best_value": 0.437
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 1152.0,
+   "best_lag_s": -3889.61,
+   "best_value": 0.327
+  },
+  {
+   "piece": "edo-6100-20261204T213011Z",
+   "start_s": 1171.2,
+   "best_lag_s": 483.13,
+   "best_value": 0.449
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 0.0,
+   "best_lag_s": -3610.29,
+   "best_value": 0.408
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 19.2,
+   "best_lag_s": -52.75,
+   "best_value": 0.631
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 38.4,
+   "best_lag_s": -5403.61,
+   "best_value": 0.501
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 57.6,
+   "best_lag_s": -4750.38,
+   "best_value": 0.482
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 76.8,
+   "best_lag_s": -3248.01,
+   "best_value": 0.265
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 96.0,
+   "best_lag_s": -2066.43,
+   "best_value": 0.309
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 115.2,
+   "best_lag_s": 356.46,
+   "best_value": 0.37
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 134.4,
+   "best_lag_s": 572.49,
+   "best_value": 0.47
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 153.6,
+   "best_lag_s": -3820.13,
+   "best_value": 0.494
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 172.8,
+   "best_lag_s": -4866.62,
+   "best_value": 0.369
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 192.0,
+   "best_lag_s": -602.04,
+   "best_value": 0.68
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 211.2,
+   "best_lag_s": -1245.4,
+   "best_value": 0.486
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 230.4,
+   "best_lag_s": -82.61,
+   "best_value": 0.31
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 249.6,
+   "best_lag_s": -4349.76,
+   "best_value": 0.356
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 268.8,
+   "best_lag_s": -4965.2,
+   "best_value": 0.538
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 288.0,
+   "best_lag_s": -5585.78,
+   "best_value": 0.412
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 307.2,
+   "best_lag_s": -4687.87,
+   "best_value": 0.403
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 326.4,
+   "best_lag_s": 102.66,
+   "best_value": 0.467
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 345.6,
+   "best_lag_s": -4923.63,
+   "best_value": 0.53
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 364.8,
+   "best_lag_s": -3681.54,
+   "best_value": 0.282
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 384.0,
+   "best_lag_s": -4874.38,
+   "best_value": 0.516
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 403.2,
+   "best_lag_s": -3926.9,
+   "best_value": 0.476
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 422.4,
+   "best_lag_s": -5852.65,
+   "best_value": 0.589
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 441.6,
+   "best_lag_s": -3972.19,
+   "best_value": 0.615
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 460.8,
+   "best_lag_s": -4064.99,
+   "best_value": 0.285
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 480.0,
+   "best_lag_s": -5604.46,
+   "best_value": 0.325
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 499.2,
+   "best_lag_s": -1158.66,
+   "best_value": 0.229
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 518.4,
+   "best_lag_s": -6345.1,
+   "best_value": 0.261
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 537.6,
+   "best_lag_s": 1631.49,
+   "best_value": 0.245
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 556.8,
+   "best_lag_s": -1823.25,
+   "best_value": 0.419
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 576.0,
+   "best_lag_s": -4101.89,
+   "best_value": 0.694
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 595.2,
+   "best_lag_s": -5221.76,
+   "best_value": 0.373
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 614.4,
+   "best_lag_s": -1380.21,
+   "best_value": 0.371
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 633.6,
+   "best_lag_s": -3686.8,
+   "best_value": 0.293
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 652.8,
+   "best_lag_s": -2618.55,
+   "best_value": 0.351
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 672.0,
+   "best_lag_s": -3631.83,
+   "best_value": 0.378
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 691.2,
+   "best_lag_s": -1719.86,
+   "best_value": 0.341
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 710.4,
+   "best_lag_s": -258.82,
+   "best_value": 0.351
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 729.6,
+   "best_lag_s": 1750.71,
+   "best_value": 0.335
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 748.8,
+   "best_lag_s": -2023.99,
+   "best_value": 0.387
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 768.0,
+   "best_lag_s": -6232.14,
+   "best_value": 0.314
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 787.2,
+   "best_lag_s": -6166.7,
+   "best_value": 0.428
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 806.4,
+   "best_lag_s": 55.38,
+   "best_value": 0.243
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 825.6,
+   "best_lag_s": -4958.22,
+   "best_value": 0.352
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 844.8,
+   "best_lag_s": -4170.9,
+   "best_value": 0.333
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 864.0,
+   "best_lag_s": 604.0,
+   "best_value": 0.375
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 883.2,
+   "best_lag_s": -1859.38,
+   "best_value": 0.325
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 902.4,
+   "best_lag_s": 56.34,
+   "best_value": 0.688
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 921.6,
+   "best_lag_s": 56.34,
+   "best_value": 0.823
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 940.8,
+   "best_lag_s": 56.34,
+   "best_value": 0.778
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 960.0,
+   "best_lag_s": 56.34,
+   "best_value": 0.78
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 979.2,
+   "best_lag_s": 56.34,
+   "best_value": 0.698
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 998.4,
+   "best_lag_s": 56.34,
+   "best_value": 0.69
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 1017.6,
+   "best_lag_s": 56.34,
+   "best_value": 0.7
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 1036.8,
+   "best_lag_s": 56.34,
+   "best_value": 0.767
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 1056.0,
+   "best_lag_s": 56.34,
+   "best_value": 0.818
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 1075.2,
+   "best_lag_s": 56.34,
+   "best_value": 0.773
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 1094.4,
+   "best_lag_s": 56.34,
+   "best_value": 0.742
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 1113.6,
+   "best_lag_s": 56.34,
+   "best_value": 0.787
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 1132.8,
+   "best_lag_s": 56.34,
+   "best_value": 0.782
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 1152.0,
+   "best_lag_s": 56.34,
+   "best_value": 0.79
+  },
+  {
+   "piece": "edo-6100-20261204T215015Z",
+   "start_s": 1171.2,
+   "best_lag_s": 56.34,
+   "best_value": 0.874
+  },
+  {
+   "piece": "edo-6100-20261204T221021Z",
+   "start_s": 0.0,
+   "best_lag_s": 56.34,
+   "best_value": 0.85
+  },
+  {
+   "piece": "edo-6100-20261204T221021Z",
+   "start_s": 19.2,
+   "best_lag_s": 56.34,
+   "best_value": 0.897
+  },
+  {
+   "piece": "edo-6100-20261204T221021Z",
+   "start_s": 38.4,
+   "best_lag_s": 56.34,
+   "best_value": 0.896
+  },
+  {
+   "piece": "edo-6100-20261204T221021Z",
+   "start_s": 57.6,
+   "best_lag_s": 56.34,
+   "best_value": 0.837
+  },
+  {
+   "piece": "edo-6100-20261204T221021Z",
+   "start_s": 76.8,
+   "best_lag_s": 56.34,
+   "best_value": 0.835
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 0.0,
+   "best_lag_s": 56.34,
+   "best_value": 0.759
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 19.2,
+   "best_lag_s": 56.34,
+   "best_value": 0.703
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 38.4,
+   "best_lag_s": 56.34,
+   "best_value": 0.477
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 57.6,
+   "best_lag_s": -2416.53,
+   "best_value": 0.387
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 76.8,
+   "best_lag_s": -2411.44,
+   "best_value": 0.463
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 96.0,
+   "best_lag_s": 56.34,
+   "best_value": 0.635
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 115.2,
+   "best_lag_s": 56.34,
+   "best_value": 0.851
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 134.4,
+   "best_lag_s": 56.34,
+   "best_value": 0.81
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 153.6,
+   "best_lag_s": 56.34,
+   "best_value": 0.731
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 172.8,
+   "best_lag_s": 56.34,
+   "best_value": 0.667
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 192.0,
+   "best_lag_s": 56.34,
+   "best_value": 0.833
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 211.2,
+   "best_lag_s": 56.34,
+   "best_value": 0.837
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 230.4,
+   "best_lag_s": -6337.87,
+   "best_value": 0.539
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 249.6,
+   "best_lag_s": -6101.13,
+   "best_value": 0.271
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 268.8,
+   "best_lag_s": -2647.7,
+   "best_value": 0.493
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 288.0,
+   "best_lag_s": 55.8,
+   "best_value": 0.823
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 307.2,
+   "best_lag_s": 55.8,
+   "best_value": 0.776
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 326.4,
+   "best_lag_s": 55.8,
+   "best_value": 0.734
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 345.6,
+   "best_lag_s": 55.8,
+   "best_value": 0.707
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 364.8,
+   "best_lag_s": -3498.44,
+   "best_value": 0.738
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 384.0,
+   "best_lag_s": -3498.44,
+   "best_value": 0.728
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 403.2,
+   "best_lag_s": 55.8,
+   "best_value": 0.757
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 422.4,
+   "best_lag_s": 55.8,
+   "best_value": 0.776
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 441.6,
+   "best_lag_s": -3498.44,
+   "best_value": 0.7
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 460.8,
+   "best_lag_s": 55.8,
+   "best_value": 0.628
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 480.0,
+   "best_lag_s": 55.8,
+   "best_value": 0.651
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 499.2,
+   "best_lag_s": -3498.44,
+   "best_value": 0.731
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 518.4,
+   "best_lag_s": -3498.44,
+   "best_value": 0.716
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 537.6,
+   "best_lag_s": -3498.44,
+   "best_value": 0.683
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 556.8,
+   "best_lag_s": -3498.44,
+   "best_value": 0.732
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 576.0,
+   "best_lag_s": -3498.44,
+   "best_value": 0.788
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 595.2,
+   "best_lag_s": -3498.44,
+   "best_value": 0.881
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 614.4,
+   "best_lag_s": -3498.44,
+   "best_value": 0.822
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 633.6,
+   "best_lag_s": -3498.44,
+   "best_value": 0.758
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 652.8,
+   "best_lag_s": -3498.44,
+   "best_value": 0.727
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 672.0,
+   "best_lag_s": 55.8,
+   "best_value": 0.679
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 691.2,
+   "best_lag_s": 55.93,
+   "best_value": 0.828
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 710.4,
+   "best_lag_s": 55.92,
+   "best_value": 0.681
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 729.6,
+   "best_lag_s": 55.93,
+   "best_value": 0.609
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 748.8,
+   "best_lag_s": 55.92,
+   "best_value": 0.678
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 768.0,
+   "best_lag_s": 55.92,
+   "best_value": 0.736
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 787.2,
+   "best_lag_s": 55.92,
+   "best_value": 0.759
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 806.4,
+   "best_lag_s": 55.92,
+   "best_value": 0.807
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 825.6,
+   "best_lag_s": 55.93,
+   "best_value": 0.774
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 844.8,
+   "best_lag_s": 55.92,
+   "best_value": 0.761
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 864.0,
+   "best_lag_s": 55.92,
+   "best_value": 0.647
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 883.2,
+   "best_lag_s": 55.93,
+   "best_value": 0.517
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 902.4,
+   "best_lag_s": 55.92,
+   "best_value": 0.605
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 921.6,
+   "best_lag_s": 55.92,
+   "best_value": 0.415
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 940.8,
+   "best_lag_s": 55.92,
+   "best_value": 0.616
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 960.0,
+   "best_lag_s": -3866.54,
+   "best_value": 0.382
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 979.2,
+   "best_lag_s": -296.04,
+   "best_value": 0.368
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 998.4,
+   "best_lag_s": -4220.62,
+   "best_value": 0.319
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 1017.6,
+   "best_lag_s": -2072.0,
+   "best_value": 0.465
+  },
+  {
+   "piece": "edo-6100-20261204T221216Z",
+   "start_s": 1036.8,
+   "best_lag_s": -3393.81,
+   "best_value": 0.344
+  }
+ ]
+}

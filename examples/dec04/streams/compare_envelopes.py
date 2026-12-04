@@ -111,7 +111,7 @@ def scan(ref_env, grid, window, max_lag):
         nb = cb[wn:wn + n] - cb[:n]
         var = np.maximum(s2 - s1 ** 2 / wn, 0.0)
         r = dot / (np.sqrt(var) + 1e-12)
-        r[nb > 0] = np.nan
+        r[(nb > 0) | (var <= 1e-6 * wn)] = np.nan  # flat target window (digital silence): unusable
         per[i, :n] = r
     usable = np.sum(~np.isnan(per), axis=0)
     mean = np.where(usable >= 0.75 * len(starts), np.nanmean(np.where(np.isnan(per), np.nan, per), axis=0), np.nan)

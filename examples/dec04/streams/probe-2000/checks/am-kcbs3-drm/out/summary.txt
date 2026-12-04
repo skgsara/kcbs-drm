@@ -1,0 +1,35 @@
+CLAIM A per segment (19.2 s windows fully inside segment, ncc>null max)
+ jl1edu 22:05:13-22:16:19: windows 32 matched 32  L median +56.340 min +56.337 max +56.342  slope -0.50 ms/min  ncc 0.36-0.79
+ jl1edu 22:17:04-22:23:45: windows 19 matched 19  L median +55.800 min +55.797 max +55.802  slope -0.62 ms/min  ncc 0.31-0.63
+ jl1edu 22:23:45-22:28:19: windows 14 matched 14  L median +55.925 min +55.923 max +55.926  slope -0.58 ms/min  ncc 0.43-0.62
+ edo    22:05:13-22:16:19: windows 32 matched 32  L median +56.339 min +56.336 max +56.342  slope -0.55 ms/min  ncc 0.28-0.75
+ edo    22:17:04-22:23:45: windows 20 matched 20  L median +55.799 min +55.796 max +55.801  slope -0.61 ms/min  ncc 0.48-0.72
+ edo    22:23:45-22:28:19: windows 13 matched 13  L median +55.924 min +55.921 max +55.924  slope -0.42 ms/min  ncc 0.32-0.69
+CLAIM B clusters (AM - DRM), windows above reversed-null max
+ drm_jl1edu__am_jl1edu: windows 13, above null max 9, null max 0.253; best-lag list: +118.684 +118.683 +118.684 +118.688 +118.686 +118.687 +120.947 +120.946 +120.948
+    near +118.69 (+-15 ms): 6 median +118.685
+    near +120.39 (+-15 ms): 0 
+    near +120.95 (+-15 ms): 3 median +120.947
+    near +120.98 (+-15 ms): 0 
+    within +-0.25 s of +120.39: 0  within +-1 s: 3
+ drm_jl1edu__am_edo: windows 13, above null max 9, null max 0.251; best-lag list: +118.683 +118.687 +118.686 +118.688 +118.689 +118.688 +120.948 +120.946 +120.949
+    near +118.69 (+-15 ms): 6 median +118.687
+    near +120.39 (+-15 ms): 0 
+    near +120.95 (+-15 ms): 3 median +120.948
+    near +120.98 (+-15 ms): 0 
+    within +-0.25 s of +120.39: 0  within +-1 s: 3
+ drm_edo__am_jl1edu: windows 22, above null max 22, null max 0.209; best-lag list: +118.686 +118.687 +120.946 +120.947 +120.948 +120.947 +120.948 +120.949 +120.946 +120.957 +120.946 +120.952 +120.975 +120.977 +120.984 +120.982 +120.982 +120.975 +120.977 +120.981 +120.981 +120.980
+    near +118.69 (+-15 ms): 2 median +118.686
+    near +120.39 (+-15 ms): 0 
+    near +120.95 (+-15 ms): 10 median +120.947
+    near +120.98 (+-15 ms): 10 median +120.981
+    within +-0.25 s of +120.39: 0  within +-1 s: 20
+ drm_edo__am_edo: windows 22, above null max 22, null max 0.234; best-lag list: +118.687 +118.688 +120.948 +120.946 +120.948 +120.950 +120.948 +120.950 +120.948 +120.950 +120.950 +120.952 +120.979 +120.982 +120.985 +120.982 +120.983 +120.981 +120.981 +120.982 +120.985 +120.982
+    near +118.69 (+-15 ms): 2 median +118.688
+    near +120.39 (+-15 ms): 0 
+    near +120.95 (+-15 ms): 10 median +120.949
+    near +120.98 (+-15 ms): 10 median +120.982
+    within +-0.25 s of +120.39: 0  within +-1 s: 20
+AM-AM 22:00-22:30 waveform: n 21 L ms [0.69, 1.52, 1.54, 1.5, 0.28, 3.2, 1.41, 1.77, 1.78, 1.8, 1.81, 1.79, 1.8, 0.19, 1.76, 0.79, 1.72, 0.77, 0.78, 0.79, 1.63]
+AM-AM 22:00-22:30 feature-level: windows 91 above null max 91 median L 0.0009 s, min -0.0001 max 0.0022 null max 0.158
+AM-AM whole session feature: matched 456 of 463  |L|<0.02: 428  L~0.945: 27

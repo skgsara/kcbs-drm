@@ -13,7 +13,8 @@
 - For each window: the normalised correlation at every lag within +-max-lag (lag = target time minus
   reference time), its best lag and value. Accumulated: the common-shift mean at each lag over the windows
   usable there (reported where at least half the windows are usable), and the same against the
-  time-reversed target as the chance level.
+  time-reversed target as the chance level. A target window whose envelope is flat (digital silence, as where
+  a DRM render's reception failed) is unusable at that lag.
 - Reading, as PLAN.md: carrying = peak >= null max + 0.15 and >= 75% of the windows usable at the peak lag
   have their best lag within +-0.5 s of it; shared stretches = >= 3 consecutive windows (within one
   segment) whose best lags lie within +-0.5 s of the run's first and whose best value exceeds the null max.
@@ -35,6 +36,7 @@ import compare_envelopes as ce  # noqa: E402
 import analyse_probe as ap  # noqa: E402
 
 WN = 1920  # 19.2 s at 100 Hz
+FLAT = 1e-6  # a target window whose log-envelope variance is at most this is flat (digital silence)
 
 
 def env_of(wav):
@@ -111,8 +113,9 @@ def scan(ref, tgt, M):
                 s1 = c1[lo + WN:lo + WN + m] - c1[lo:lo + m]
                 s2 = c2[lo + WN:lo + WN + m] - c2[lo:lo + m]
                 nb = cb[lo + WN:lo + WN + m] - cb[lo:lo + m]
-                rr = dot / (np.sqrt(np.maximum(s2 - s1 ** 2 / WN, 0.0)) + 1e-12)
-                rr[nb > 0] = np.nan
+                var = s2 - s1 ** 2 / WN
+                rr = dot / (np.sqrt(np.maximum(var, 0.0)) + 1e-12)
+                rr[(nb > 0) | (var <= FLAT * WN)] = np.nan  # flat target (e.g. a silent DRM render): unusable
                 r[lo - a:lo - a + m] = rr
             ok = np.isfinite(r)
             tot[ok] += r[ok]
@@ -135,7 +138,10 @@ def value_at(w, tgt, i):
     if np.isnan(v).any():
         return np.nan
     v = v - v.mean()
-    return float(w['_w'] @ v / (np.linalg.norm(v) + 1e-12))
+    nv = np.linalg.norm(v)
+    if nv ** 2 <= FLAT * WN:
+        return np.nan
+    return float(w['_w'] @ v / nv)
 
 
 def main():

@@ -1,0 +1,103 @@
+N 908402 NF 921600
+windows 105
+0 jl1edu 19.2 0 175.294 0.7755 2s
+20 jl1edu 10.0 18 175.014 0.7925 44s
+40 jl1edu 10.0 111 176.734 0.8095 85s
+60 edo 19.2 52 176.894 0.802 126s
+80 edo 10.0 69 176.734 0.8615 167s
+100 edo 10.0 102 176.894 0.8703 205s
+observed clusters {'jl1edu_19.2': (6, 175.014), 'edo_19.2': (20, 176.81400000000002), 'pooled_19.2': (23, 176.81400000000002), 'jl1edu_10.0': (13, 175.014), 'edo_10.0': (37, 176.81400000000002), 'pooled_10.0': (46, 176.81400000000002)}
+{
+ "jl1edu_19.2": {
+  "n_windows": 13,
+  "obs_cluster": 6,
+  "obs_centre": 175.014,
+  "null_p95": 2.0,
+  "null_p99": 2.0,
+  "null_max": 2,
+  "null_mean": 1.129,
+  "p_value": 0.000999000999000999,
+  "null_hist": [
+   0,
+   871,
+   129
+  ]
+ },
+ "edo_19.2": {
+  "n_windows": 22,
+  "obs_cluster": 20,
+  "obs_centre": 176.814,
+  "null_p95": 2.0,
+  "null_p99": 2.0,
+  "null_max": 2,
+  "null_mean": 1.061,
+  "p_value": 0.000999000999000999,
+  "null_hist": [
+   0,
+   939,
+   61
+  ]
+ },
+ "pooled_19.2": {
+  "n_windows": 35,
+  "obs_cluster": 23,
+  "obs_centre": 176.814,
+  "null_p95": 2.0,
+  "null_p99": 2.0,
+  "null_max": 2,
+  "null_mean": 1.299,
+  "p_value": 0.000999000999000999,
+  "null_hist": [
+   0,
+   701,
+   299
+  ]
+ },
+ "jl1edu_10.0": {
+  "n_windows": 29,
+  "obs_cluster": 13,
+  "obs_centre": 175.014,
+  "null_p95": 2.0,
+  "null_p99": 2.0,
+  "null_max": 2,
+  "null_mean": 1.223,
+  "p_value": 0.000999000999000999,
+  "null_hist": [
+   0,
+   777,
+   223
+  ]
+ },
+ "edo_10.0": {
+  "n_windows": 41,
+  "obs_cluster": 37,
+  "obs_centre": 176.814,
+  "null_p95": 2.0,
+  "null_p99": 2.0,
+  "null_max": 2,
+  "null_mean": 1.565,
+  "p_value": 0.000999000999000999,
+  "null_hist": [
+   0,
+   435,
+   565
+  ]
+ },
+ "pooled_10.0": {
+  "n_windows": 70,
+  "obs_cluster": 46,
+  "obs_centre": 176.814,
+  "null_p95": 2.0,
+  "null_p99": 3.0,
+  "null_max": 3,
+  "null_mean": 2.009,
+  "p_value": 0.000999000999000999,
+  "null_hist": [
+   0,
+   34,
+   923,
+   43
+  ]
+ }
+}
+done 217s
