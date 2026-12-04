@@ -49,9 +49,10 @@ def jobs():
                   inputs=['work/v4-k64/analyse/model-k64-signed-nostatic.pkl', f'{PC}/synr1/vb05/joint256.npz',
                           f'{PC}/synr1/am02/joint256.npz'],
                   outputs=[f'{T}/picks-refit.npz', f'{T}/ties-test.json', f'{T}/ties-test.npz']))
-    J.append(dict(name='C3', needs=['C1', 'C2'],
+    J.append(dict(name='C3', needs=['C1', 'C2', 'T4'],
                   steps=[['python3', f'{CODE}/calib_apply.py', 'apply', '--model', C256],
                          ['python3', f'{CODE}/calib_apply.py', 'fixups', '--model', C256],
+                         ['python3', f'{CODE}/calib_apply.py', 'exact', '--model', C256],
                          ['python3', f'{CODE}/calib_apply.py', 'finish', '--model', C256]],
                   inputs=[C256, V3, f'{PC}/synr1/vb05/joint256.npz', f'{PC}/synr1/am02/joint256.npz'] + LSF_CODE,
                   outputs=[f'{PC}/calib/fixup-list.json', f'{PC}/calib/picks.npz', f'{PC}/calib/apply.json']))
@@ -64,8 +65,20 @@ def jobs():
                   inputs=[f'{PC}/calib/picks.npz', D9, 'examples/dec03/syn/syn_listen.py',
                           'examples/dec03/v4-k64/analyse.py'],
                   outputs=[f'{PC}/listen/{s}-{t}/scores.json' for s in SYN for t in ('k32-v3', 'k256-c256')]))
-    J.append(dict(name='C6', needs=['C4', 'C5'],
+    # C6 needs only C4 here: C5 needs D9 (C256's DEV threshold), which does not exist (line D stopped at D8); without
+    # D9, calib_analyse.py reports G3/G4 as not evaluable and skips the eSTOI section (NOTES.md, 18:35).
+    J.append(dict(name='C6', needs=['C4'],
                   steps=[['python3', f'{CODE}/calib_analyse.py', '--d9', D9, '--out', f'{PC}/calib/report.json']],
                   inputs=[f'{PC}/calib/picks.npz', f'{PC}/ties/syn.npz', D9],
+                  outputs=[f'{PC}/calib/report.json']))
+    # Descriptive additions after D8's failure (NOTES.md 19:05): C5d = listen_run.py without D9 (C256 at 0.7, tag
+    # k256-c256-t0p7); C6b = calib_analyse.py again with that eSTOI section and the secondary usability readings.
+    J.append(dict(name='C5d', needs=['C3'],
+                  steps=[['python3', f'{CODE}/listen_run.py', '--d9', D9]],
+                  inputs=[f'{PC}/calib/picks.npz', 'examples/dec03/syn/syn_listen.py', 'examples/dec03/v4-k64/analyse.py'],
+                  outputs=[f'{PC}/listen/{s}-{t}/scores.json' for s in SYN for t in ('k32-v3', 'k256-c256-t0p7')]))
+    J.append(dict(name='C6b', needs=['C4', 'C5d'],
+                  steps=[['python3', f'{CODE}/calib_analyse.py', '--d9', D9, '--out', f'{PC}/calib/report.json']],
+                  inputs=[f'{PC}/calib/picks.npz', f'{PC}/ties/syn.npz'],
                   outputs=[f'{PC}/calib/report.json']))
     return J

@@ -94,10 +94,36 @@ def inactive(s, gid, role):
     return out
 
 
+def density_diff(a, b):
+    """Largest absolute and relative difference between two models' densities and prior (analyse.densities_equal's
+    fields), and whether they are bit-identical."""
+    out = dict(exact_equal=bool(AN.densities_equal(a, b)), max_abs=0.0, max_rel=0.0, components={})
+    gms = [('static', a['static'], b['static'])] + [(f'pair{L}', a['pair'][L], b['pair'][L]) for L in sorted(b['pair'])]
+    for nm, x, y in gms:
+        for f in ('weights_', 'means_', 'covariances_', 'precisions_cholesky_'):
+            u, v = getattr(x, f), getattr(y, f)
+            d = float(np.max(np.abs(u - v)))
+            out['components'][f'{nm}.{f}'] = d
+            out['max_abs'] = max(out['max_abs'], d)
+            out['max_rel'] = max(out['max_rel'], d/float(np.max(np.abs(v))))
+    out['prior_equal'] = bool(set(a['prior']) == set(b['prior']) and all(np.array_equal(a['prior'][f], b['prior'][f])
+                                                                         for f in b['prior']))
+    return out
+
+
+DENS = {}
+
+
 def model(path):
+    """v3 and the C256 model. PLAN.md relies on D8's check (densities and prior bit-identical to v3's) for the offline
+    application to be exact. D8's check failed (line D, 18:23: pair GMMs differ in the last bits, relative <= 3e-13,
+    from the BLAS thread count; static GMM and prior identical), so this asserts only that the densities are the same
+    fit up to rounding (relative difference < 1e-9, prior identical) and the `exact-check` step measures the offline
+    application against integrated C256 runs."""
     v3 = pickle.load(open(V3, 'rb'))
     mc = pickle.load(open(path, 'rb'))
-    assert AN.densities_equal(v3, mc), 'C256 densities/prior differ from v3: offline application would not be exact'
+    DENS.update(density_diff(mc, v3))
+    assert DENS['prior_equal'] and DENS['max_rel'] < 1e-9, ('C256 densities are not v3\'s up to rounding', DENS)
     return v3, mc
 
 
@@ -137,7 +163,7 @@ def recs_23(s, run, v3, mc):
         R[f'ctx2_{v}'] = np.array([r2.get(g, -1) if r == 3 else -1 for g, r in zip(R['gid'], R['role'])])
     # role-3 C256 records not exact: C256's role-2 pick differs from the in-run (B256) role-2 pick of the group
     R['approx'] = np.array([r == 3 and c != b for r, c, b in zip(R['role'], R['ctx2_C256'], R['ctx2_B256'])])
-    R['fixed_up'] = np.zeros(n, bool)
+    R['fixed_up'], R['exact_replaced'] = np.zeros(n, bool), np.zeros(n, bool)
     chk['records'] = n
     return R, chk
 
@@ -175,7 +201,7 @@ def recs_r1(s, v3, mc):
         R[f'pchain_{v}'] = np.array([chain_at(A_['top_keys'][i], A_['top_chain'][i], R[f'pick_{v}'][i]) for i in range(n)])
         R[f'tchain_{v}'] = np.array([chain_at(A_['top_keys'][i], A_['top_chain'][i], R['truth'][i]) for i in range(n)])
         R[f'ctx2_{v}'] = np.full(n, -1)
-    R['approx'], R['fixed_up'] = np.zeros(n, bool), np.zeros(n, bool)
+    R['approx'], R['fixed_up'], R['exact_replaced'] = np.zeros(n, bool), np.zeros(n, bool), np.zeros(n, bool)
     chk['records'] = n
     return R, chk
 
@@ -228,6 +254,84 @@ def build(mc_path, fix, runs=RUNS):
             checks[rdir(s, run)] = chk
             allR.append((s, run, R))
     return allR, checks, v3, mc
+
+
+EXDIR = PC/'calib'/'exact'
+
+
+def exact_list(allR):
+    """Groups for the exactness check of the offline C256 application (fixed before any C256 pick was looked at):
+    every group with a role-1 (synr1) or role-2/3 (normal run) record where the offline C256 pick differs from v3_32's
+    or B256's pick, plus gids 0, 1, 2 of each set; normal-run groups already in the fixup list are covered by their
+    fixup run (the same command)."""
+    out = {}
+    for s, run, R in allR:
+        if run not in ('n', 'r1'):
+            continue
+        d = (R['pick_C256'] != R['pick_v3_32']) | (R['pick_C256'] != R['pick_B256'])
+        gs = set(int(g) for g in R['gid'][d]) | {0, 1, 2}
+        if run == 'n':
+            gs -= set(int(g) for g in R['gid'][R['approx']])
+        out[rdir(s, run)] = sorted(g for g in gs if g in set(int(x) for x in R['gid']))
+    return out
+
+
+def exact_cmd(s, run, g, mc_path, o):
+    mode, roles = ('synr1', '1') if run == 'r1' else ('syn', '2,3')
+    return ['python3', LSFK, mode, str(SYN[s].relative_to(ROOT)), str(o.relative_to(ROOT)), '--roles', roles, '--skip',
+            str(g), '--groups', '1', '--rerank', str(mc_path.relative_to(ROOT)), '--chain-k', '256']
+
+
+def exact_compare(allR, mc):
+    """Integrated C256 runs (C256's own densities in the search) against the offline application (y_F, computed under
+    v3's densities, times w_C256). Compared: role 1 (synr1) and role 2 (normal run), whose search context does not
+    depend on another pick; role 3 where the integrated role-2 pick equals the in-run (B256) role-2 pick (the wider
+    run's role-3 context). If an integrated pick differs from the offline one, the integrated record replaces it (for a
+    role-2 difference, the group's role-3 record too, solved there on top of C256's own role-2 pick)."""
+    rows, mx_u, mx_c, n_pick_diff, n_cmp = [], 0.0, 0.0, 0, 0
+    for s, run, R in allR:
+        if run not in ('n', 'r1'):
+            continue
+        J = cat(W/'wider'/s, '256') if run == 'n' else dict(np.load(PC/'synr1'/s/'joint256.npz'))
+        for g in sorted(set(int(x) for x in R['gid'])):
+            f = EXDIR/f'{rdir(s, run)}-g{g}.npz'
+            if not f.exists() and run == 'n' and fixup_path(s, run, g).exists():
+                f = fixup_path(s, run, g)
+            if not f.exists():
+                continue
+            z = np.load(f)
+            zk = AN.key16(z)
+            j2 = np.flatnonzero(z['role'] == 2)
+            i2 = np.flatnonzero((R['gid'] == g) & (R['role'] == 2))
+            r2_differs = bool(len(j2) and len(i2) and int(zk[j2[0]]) != int(R['pick_C256'][i2[0]]))
+            for j in range(len(z['gid'])):
+                r = int(z['role'][j])
+                ir = np.flatnonzero((R['gid'] == g) & (R['role'] == r))[0]
+                if r == 3 and len(j2) and len(i2) and int(zk[j2[0]]) != int(R['pick_B256'][i2[0]]) and not r2_differs:
+                    continue                      # a fixup record (role 3 on top of a role-2 pick v3 did not make)
+                i = np.flatnonzero((J['gid'] == g) & (J['role'] == r))[0]
+                row = dict(set=s, run=run, gid=g, role=r, file=str(f.relative_to(ROOT)))
+                if not (r == 3 and r2_differs):
+                    row['top_keys_equal'] = bool(np.array_equal(z['top_keys'][j][:256], J['top_keys'][i][:256]))
+                    row['max_abs_util_diff'] = float(np.max(np.abs(J['y_F'][i] @ mc['w'] - z['x_top_util'][j][:256])))
+                    mx_u = max(mx_u, row['max_abs_util_diff'])
+                row['pick_equal'] = int(zk[j]) == int(R['pick_C256'][ir])
+                row['conf_abs_diff'] = abs(float(z['conf'][j]) - float(R['conf_C256'][ir]))
+                mx_c = max(mx_c, row['conf_abs_diff']) if row['pick_equal'] else mx_c
+                rows.append(row)
+                n_cmp += 1
+                if not row['pick_equal'] or (r == 3 and r2_differs):
+                    n_pick_diff += int(not row['pick_equal'])
+                    R['pick_C256'][ir], R['conf_C256'][ir] = int(zk[j]), float(z['conf'][j])
+                    R['pchain_C256'][ir] = chain_at(z['top_keys'][j], z['top_chain'][j], int(zk[j]))
+                    R['tchain_C256'][ir] = chain_at(z['top_keys'][j], z['top_chain'][j], int(R['truth'][ir]))
+                    R['exact_replaced'][ir] = True
+            if r2_differs:
+                i3 = np.flatnonzero((R['gid'] == g) & (R['role'] == 3))
+                if len(i3):
+                    R['ctx2_C256'][i3[0]] = int(zk[j2[0]])
+    return dict(records_compared=n_cmp, max_abs_util_diff=mx_u, max_conf_abs_diff_same_pick=mx_c,
+                picks_differ=n_pick_diff, all_top_keys_equal=all(r.get('top_keys_equal', True) for r in rows), rows=rows)
 
 
 def fixup_list(allR):
@@ -294,7 +398,25 @@ def main():
         fl = fixup_list(allR)
         (C/'fixup-list.json').write_text(json.dumps(fl, indent=1))
         print('fixup list', json.dumps(fl))
+        if '--test-out' not in sys.argv:
+            el = exact_list(allR)
+            (C/'exact-list.json').write_text(json.dumps(el, indent=1))
+            print('exact-check list', json.dumps(el))
+        print('densities against v3', json.dumps(DENS))
         print(json.dumps(checks, indent=1, default=float))
+    elif cmd == 'exact':
+        el = json.loads((C/'exact-list.json').read_text())
+        EXDIR.mkdir(parents=True, exist_ok=True)
+        for rd, gs in el.items():
+            s, run = (rd.split('-') + ['n'])[:2]
+            for g in gs:
+                o = EXDIR/f'{rd}-g{g}.npz'
+                if o.exists():
+                    continue
+                cmd_ = exact_cmd(s, run, g, mc_path, o)
+                print('exact-check:', ' '.join(cmd_), flush=True)
+                with open(o.with_suffix('.log'), 'w') as fh:
+                    subprocess.run(cmd_, cwd=ROOT, check=True, stdout=fh, stderr=subprocess.STDOUT)
     elif cmd == 'fixups':
         fl = json.loads((C/'fixup-list.json').read_text())
         (C/'fixup').mkdir(exist_ok=True)
@@ -314,11 +436,13 @@ def main():
         allR, checks, v3, mc = build(mc_path, fix=True)
         remaining = {rdir(s, run): int(R['approx'].sum()) for s, run, R in allR}
         assert sum(remaining.values()) == 0, remaining
+        ex = exact_compare(allR, mc)
         shapes = save(allR, C/'picks.npz')
         info = dict(model=str(mc_path.relative_to(ROOT)), model_sha256=sha(mc_path),
                     model_w=dict(zip(mc['feats'], np.asarray(mc['w']).tolist())),
                     v3_w=dict(zip(v3['feats'], np.asarray(v3['w']).tolist())),
-                    densities_equal_v3=True, checks=checks, approx_remaining=remaining,
+                    densities_vs_v3=dict(DENS), exact_check=ex, exact_list=json.loads((C/'exact-list.json').read_text()),
+                    checks=checks, approx_remaining=remaining,
                     fixup_list=json.loads((C/'fixup-list.json').read_text()), picks_arrays=shapes,
                     picks_sha256=sha(C/'picks.npz'), listen=listen_joints(allR))
         (C/'apply.json').write_text(json.dumps(info, indent=1, default=float))

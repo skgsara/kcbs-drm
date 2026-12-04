@@ -111,7 +111,7 @@ def main():
                              fixed_roles=x['fixed_roles'], lost_roles=x['lost_roles']) for cv, x in pc.items()}
         res['paired'] = P
         D = rep['decisions']
-        res['decisions'] = dict(
+        res['decisions_report'] = dict(
             b256=dict(rule='pooled top-1 C256 - A: lower 95% bound > 0 under exact AND audio scoring (sboot)',
                       exact=iv(D['b256']['exact']), audio=iv(D['b256']['audio']),
                       fixed_lost_exact=[D['b256']['mcnemar_exact']['fixed'], D['b256']['mcnemar_exact']['lost']],
@@ -128,6 +128,21 @@ def main():
                       C256=[D['d256']['C256_thr']['k'], D['d256']['C256_thr']['n'], r4(D['d256']['C256_thr']['p'])],
                       paired_sboot=iv(D['d256']['paired']['sboot']), pass_=D['d256']['pass_']),
             threshold_policy_C256=D['threshold_policy_C256'])
+    diag = load('cv/diag-blas.json')
+    if m and not m['pass']:
+        res['regression_failure'] = dict(
+            jobs=['D8 (check_model: densities_equal_v3 false)', 'D7 (cvfold_k check: F[:64] not bit-equal for every role)'],
+            line_d_status='stopped per PLAN.md section 2 after D8 failed; D6, D9 and R not run; no K=256 outcome computed',
+            diagnosed_cause='BLAS thread count: PLAN.md prefix sets OMP/OPENBLAS/MKL_NUM_THREADS=1; v3 and the K=64 round '
+                            'were fitted with OpenBLAS default threading (4 on this machine). Only the 32-dim pair GMMs '
+                            'differ (last bits); the static GMM, prior, keys, truths and v1 fields are bit-identical.',
+            d8_density_diff=dict(static='bit-identical', pair_weights_max_abs=5.6e-14, pair_means_max_abs=4.0e-13,
+                                 pair_covariances_max_abs=1.3e-13, same_em_iterations=True),
+            d7_diagnosis=diag)
+        res['decisions'] = dict(b256='not evaluated', c256='not evaluated', d256='not evaluated',
+                                note='PLAN.md section 9: a failed regression check gives no outcome on the criteria; the failure '
+                                     'is explained by a configuration cause (the BLAS thread setting), so the owner decides on a '
+                                     'rerun in the reference BLAS environment or an amended check')
     res['inputs_sha256'] = {str(p.relative_to(ROOT)): sha(p) for p in
                             [PD/'dev/report.json', PD/'dev/per-role.npz', PD/'ties/dev.npz', PD/'cv/cvfold-dev1246.pkl',
                              PD/'cv/cvfold-dev0448.pkl', PD/'model/model-k256-signed-nostatic.pkl']

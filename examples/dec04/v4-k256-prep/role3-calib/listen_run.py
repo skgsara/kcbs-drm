@@ -28,20 +28,27 @@ POL = 'base,base_g,solver_p_g,solver_all_p_g,shuffled_all_p_g,exact'
 
 
 def main():
-    d9 = json.loads((ROOT/sys.argv[sys.argv.index('--d9') + 1]).read_text())
-    tp = d9['decisions']['threshold_policy_C256']['audio']
-    thr = float(tp['threshold'])
+    d9p = ROOT/sys.argv[sys.argv.index('--d9') + 1]
+    if d9p.exists():
+        tp = json.loads(d9p.read_text())['decisions']['threshold_policy_C256']['audio']
+        thr, tag_c, pol = float(tp['threshold']), 'k256-c256', tp['policy']
+    else:
+        # D9 does not exist (line D stopped at D8): a descriptive run of C256 at v3's threshold 0.7 instead, under its
+        # own tag so that it cannot be taken for PLAN.md's k256-c256 run (NOTES.md 19:05). Its use: the per-block SD.
+        thr, tag_c, pol = 0.7, 'k256-c256-t0p7', None
     L = PC/'listen'
-    info = dict(thr_c256_audio=thr, policy_c256_audio=tp['policy'], runs=[])
+    info = dict(d9=str(d9p.relative_to(ROOT)), d9_exists=d9p.exists(), thr_c256=thr, tag_c256=tag_c, policy_c256_audio=pol,
+                runs=[])
     env = dict(os.environ, OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1', MKL_NUM_THREADS='1', PYTHONDONTWRITEBYTECODE='1')
     for s in ('vb05', 'am02'):
-        for tag, t in (('k32-v3', 0.7), ('k256-c256', thr)):
+        for tag, t in (('k32-v3', 0.7), (tag_c, thr)):
             d = L/f'{s}-{tag}'
+            jt = 'k256-c256' if tag.startswith('k256-c256') else tag      # the joint file (C3) is the same for both
             cmds = [[PY, 'examples/dec03/syn/syn_listen.py', f'work/syn/{s}/syn.npz', str(d.relative_to(ROOT)), '--groups', '250',
-                     '--joint', str((L/f'{s}-{tag}.npz').relative_to(ROOT)), '--pitch', f'work/v4-k64/{s}/pitch.npy',
+                     '--joint', str((L/f'{s}-{jt}.npz').relative_to(ROOT)), '--pitch', f'work/v4-k64/{s}/pitch.npy',
                      '--gain', f'work/v4-k64/{s}/gain.npy', '--conf-thr', repr(t), '--policies', POL],
                     [PY, 'examples/dec03/v4-k64/analyse.py', 'segstoi', str(d.relative_to(ROOT)), f'work/syn/{s}/syn.npz',
-                     str((L/f'{s}-{tag}.npz').relative_to(ROOT))]]
+                     str((L/f'{s}-{jt}.npz').relative_to(ROOT))]]
             rec = dict(set=s, tag=tag, thr=t, cmds=[' '.join(c) for c in cmds], rc=[])
             if (d/'scores.json').exists() and (d/'segments.npz').exists():
                 rec['skipped_existing'] = True

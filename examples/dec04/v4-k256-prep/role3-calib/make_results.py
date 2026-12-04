@@ -47,7 +47,7 @@ def main():
         report=rep,
         checks=dict(c0=j(PC/'smoke/check.json'), c1=j(PC/'synr1/vb05/check.json'), c2=j(PC/'synr1/am02/check.json'),
                     c3=dict(checks=ap['checks'], approx_remaining=ap['approx_remaining'], fixup_list=ap['fixup_list'],
-                            densities_equal_v3=ap['densities_equal_v3'], model=ap['model'], model_sha256=ap['model_sha256'],
+                            densities_vs_v3=ap['densities_vs_v3'], exact_check={k: v for k, v in ap['exact_check'].items() if k != 'rows'}, exact_list=ap['exact_list'], picks_sha256=ap['picks_sha256'], listen_joints_sha256=ap['listen'], model=ap['model'], model_sha256=ap['model_sha256'],
                             model_w=ap['model_w'], v3_w=ap['v3_w']) if ap else None,
                     c4=dict(precheck=ties['precheck'], self_check=ties['self_check'], n_keys_decoded=ties['n_keys_decoded'],
                             per_run_role=ties['per_run_role'], wrong_picks_by_variant=ties['wrong_picks_by_variant'],
