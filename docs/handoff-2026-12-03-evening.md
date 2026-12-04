@@ -84,6 +84,11 @@ These claims are external and not reproduced here.
      - its own freeze;
      - new held-out speakers;
      - its own prospective capture test.
+   - **Measured since (2026-12-04, development data only):** [`examples/dec03/v4-k64/README.md`](../examples/dec03/v4-k64/README.md).
+     - K = 64 is a **STOP**. Synthetic role-3 top-1 rose +0.006 (6 fixed, 0 lost), but the DEV
+       criterion failed (+0.010 [−0.004, +0.024]), and the eSTOI gain is under +0.003.
+     - K = 256 looks better on synthetic data (+0.010 over K = 64), but it is unmeasured on DEV.
+     - The null finding: with the truth deleted, v3's 0.7 gate still accepts 70–83% of roles.
    - **Caveat.** Their files `7l4iou-part-0X.cf32` may be parts of session M or session E. Session E
      is reserved for v2's test and must not be used for development here.
 3. **Per-frame scheduling** across HQ, TCX20 and ACELP within a superframe. This is a receiver
@@ -123,10 +128,11 @@ As in the [December 3 handoff](handoff-2026-12-03.md#environment) and the
 | before 19:58, Dec 3 | launch session 2: `setsid nohup bash examples/dec03/capture/amend2/start_session.sh 2026-12-03T19:58:00Z 23:30 work/cap-dec03/raw-s2 > work/cap-dec03/start-s2.log 2>&1 < /dev/null &` |
 | any time before 00:25 | launch session 3 the same way: `2026-12-04T00:25:00Z 04:05 work/cap-dec03/raw-s3`, log `start-s3.log` |
 | any time before 10:25 | launch session 4: `2026-12-04T10:25:00Z 13:58 work/cap-dec03/raw-s4`, log `start-s4.log` |
+| 10:05–10:15 Dec 4 | amendment 3 (registered at `7dafd18`): `bash work/cap-dec03/switch-s4.sh examples/dec03/capture/amend3/MANIFEST.sha256` replaces the amendment-2 waiter with the grid starter; then `setsid nohup bash work/cap-dec03/run-s4.sh >> work/cap-dec03/run-s4.log 2>&1 < /dev/null &` |
 | after 23:30 and the loops exit | `run_capture_eval2.sh work/cap-dec03/raw-s2 20261203T195500Z 20261203T233500Z work/cap-dec03/eval-s2`; then `... eval-s2-edo edo` if that gives no evaluation |
 | after session 2's evaluation | carousel-v1 arm P: `bash examples/dec03/carousel-v1/run_check.sh P work/carousel-v1` |
 | after 04:05 Dec 4 | session 3 runs (`raw-s3`, window `20261204T002000Z`–`20261204T041000Z`, `eval-s3`, then `eval-s3-edo`), unless a run has already decided |
-| after 13:58 Dec 4 | session 4 runs, the same way |
+| after 13:58 Dec 4 | session 4 runs, the same way; after the switch, `run-s4.sh` starts them once every loop has exited |
 
 **Keeping the container alive.** The cloud container is reclaimed after inactivity, which would stop
 the loops.
@@ -152,8 +158,9 @@ for them.
 
 - If v3 scores, record the verdict in `examples/dec03/capture/results.md` and update the README and
   roadmap.
-- Then choose between the issue #6 directions: the music protocol, or v4 with role 3 at K = 64.
-  Either needs its own registration and held-out data.
+- Then choose between the issue #6 directions: the music protocol, or a new v4 round. K = 64 was
+  measured and stopped. A v4 round would start from K = 256 and the critique's list in
+  `examples/dec03/v4-k64/README.md`. Either needs its own registration and held-out data.
 
 ## Data-hygiene notes (this session)
 
