@@ -286,3 +286,13 @@ No recording was opened. Only these receipt fields were read: `started_utc`, `sa
 - **Runs.** `run-s4.sh` was launched at 10:05:40. It waits for 13:58 and for every session-4 loop,
   waiter and recorder to exit, then starts the registered runs in amendment 2's order.
 - **`check-s4.sh` at 10:05:43:** mode grid, one grid waiter, no loops, `raw-s4` absent, OK.
+
+## Session 4 recording (2026-12-04, from 10:25 UTC)
+
+- **Start.** The grid starter (PID 1167) launched the four `record_loop_grid.sh` loops at 10:25:01:
+  jl1edu-6140, jl1edu-6100, edo-6140 and edo-6100.
+  - All four have anchor 1796379900 and run at nice 0.
+  - Their first segments are stamped `20261204T102501Z`, the same second, with `--seconds 1189`
+    (to 10:44:50).
+- **`check-s4.sh` at 10:26:59:** OK. Four recorders are in flight, and the fallback criterion is met
+  for every label.
