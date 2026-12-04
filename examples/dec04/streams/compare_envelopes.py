@@ -27,7 +27,7 @@ import sys
 
 import numpy as np
 import soundfile as sf
-from scipy.signal import butter, resample_poly, sosfiltfilt
+from scipy.signal import butter, fftconvolve, resample_poly, sosfiltfilt
 
 sys.dont_write_bytecode = True
 RATE = 12000
@@ -86,20 +86,33 @@ def stream_grid(runs, t_ref0, max_lag, ref_len_s):
 
 
 def scan(ref_env, grid, window, max_lag):
+    """Per-window normalised correlation at every lag, by FFT (same values as the direct formula:
+    w is zero-mean and unit-norm, so w.(v - mean v) = w.v)."""
     wn = int(round(window * 100))
+    M = int(max_lag * 100)
     starts = list(range(0, len(ref_env) - wn + 1, wn))
-    lags = np.arange(-int(max_lag * 100), int(max_lag * 100) + 1)
+    lags = np.arange(-M, M + 1)
     per = np.full((len(starts), len(lags)), np.nan)
+    bad = np.isnan(grid)
+    g0 = np.where(bad, 0.0, grid)
     for i, s in enumerate(starts):
         w = ref_env[s:s + wn] - ref_env[s:s + wn].mean()
         w /= np.linalg.norm(w) + 1e-12
-        for j, L in enumerate(lags):
-            k = s + int(max_lag * 100) + L
-            seg = grid[k:k + wn]
-            if len(seg) < wn or np.isnan(seg).any():
-                continue
-            v = seg - seg.mean()
-            per[i, j] = float(w @ v / (np.linalg.norm(v) + 1e-12))
+        seg, sb = g0[s:s + wn + 2 * M], bad[s:s + wn + 2 * M]
+        if len(seg) < wn:
+            continue
+        dot = fftconvolve(seg, w[::-1], mode='valid')
+        c1 = np.concatenate([[0.0], np.cumsum(seg)])
+        c2 = np.concatenate([[0.0], np.cumsum(seg ** 2)])
+        cb = np.concatenate([[0], np.cumsum(sb)])
+        n = len(dot)
+        s1 = c1[wn:wn + n] - c1[:n]
+        s2 = c2[wn:wn + n] - c2[:n]
+        nb = cb[wn:wn + n] - cb[:n]
+        var = np.maximum(s2 - s1 ** 2 / wn, 0.0)
+        r = dot / (np.sqrt(var) + 1e-12)
+        r[nb > 0] = np.nan
+        per[i, :n] = r
     usable = np.sum(~np.isnan(per), axis=0)
     mean = np.where(usable >= 0.75 * len(starts), np.nanmean(np.where(np.isnan(per), np.nan, per), axis=0), np.nan)
     return lags / 100.0, per, mean, starts
