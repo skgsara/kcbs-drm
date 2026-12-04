@@ -270,3 +270,19 @@ No recording was opened. Only these receipt fields were read: `started_utc`, `sa
 - **The switch** is unchanged. It is made at 10:05–10:15 against the relaunched waiter.
   - At 09:36 the switch's read-only preflight passed against PID 259.
   - The recorder environment (`work/venv-rec`, websockets 15.0.1) is intact.
+
+## Amendment 3 switch (2026-12-04, 10:05 UTC)
+
+- **Preflight.** `work/cap-dec03/switch-s4.sh --check examples/dec03/capture/amend3/MANIFEST.sha256 179`
+  passed every check at 10:05:22.
+  - PID 179 is the amendment-2 waiter relaunched after the 09:46 restart. It replaces the default 202.
+- **Switch.** The same command without `--check` ran at 10:05:31 and **exited 0: SWITCHED.**
+  - It stopped PID 179 at 10:05:31.
+  - It confirmed that no waiter or loop of either kind remained.
+  - It armed `amend3/start_session_grid.sh 2026-12-04T10:25:00Z 13:58 work/cap-dec03/raw-s4` as PID
+    1167, at nice 0. Its log reads the same waiting line.
+  - Output: `work/cap-dec03/switch-s4.out`.
+- **Session 4 is therefore recorded with `record_loop_grid.sh`** (ANCHOR 1796379900), under amendment 3.
+- **Runs.** `run-s4.sh` was launched at 10:05:40. It waits for 13:58 and for every session-4 loop,
+  waiter and recorder to exit, then starts the registered runs in amendment 2's order.
+- **`check-s4.sh` at 10:05:43:** mode grid, one grid waiter, no loops, `raw-s4` absent, OK.
