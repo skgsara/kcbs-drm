@@ -224,7 +224,9 @@ class LoadSolvers(unittest.TestCase):
     def setUp(self):
         import json
         import tempfile
+        import shutil
         self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
         self.model = self.tmp/'model.pkl'
         self.model.write_bytes(b'model')
         self.msha = S.sha256(self.model)

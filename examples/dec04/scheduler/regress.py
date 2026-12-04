@@ -95,6 +95,9 @@ def main():
     (out/'regress.json').write_text(json.dumps(res, indent=1) + '\n')
     print(json.dumps(dict(name=a.name, checks=res['checks'],
                           treatments={g: G[g]['treatments'] for g in GATES}), indent=1))
+    failed = [k for k, v in res['checks'].items() if not all(v.values())]
+    if failed:
+        raise SystemExit(f'bit-exact check failed: {", ".join(failed)}')
 
 
 if __name__ == '__main__':

@@ -128,6 +128,7 @@ def schedule(K, cfg, lsf=None, pitch=None, gain=None):
     counters, du, present, accepted = K['counters'], K['du'], K['present'], K['accepted']
     first, frames0, keep0 = K['first'], K['frames0'], K['keep0']
     lsf, pitch, gain = lsf or {}, pitch or {}, gain or {}
+    solved_gain = set(gain)          # the decision log records every solved gain key, used or not
     if not cfg.use_role1_gain:
         # role 1's gain key would otherwise also reach role-2 words through their role-1 template
         gain = {k: v for k, v in gain.items() if k[1] != 1}
@@ -159,7 +160,7 @@ def schedule(K, cfg, lsf=None, pitch=None, gain=None):
                           prev_received=bool(s > 0 and on[s-1]), live=li is not None,
                           lsf_solved=bool(info), v1_pass=info.get('v1_pass', False),
                           v3_pass=info.get('v3_pass', False),
-                          gain_solved=li is not None and (li, role) in gain)
+                          gain_solved=li is not None and (li, role) in solved_gain)
             t, why = decide(role, cls, ev, cfg)
             n = base + s
             if t == EXACT:
@@ -259,8 +260,22 @@ def main(argv=None):
     if not (a.recording or a.keyed or a.transport):
         ap.error('give a recording, --keyed or --transport')
     cfg = Config(gate=a.gate, role1_gain=None if a.role1_gain == 'auto' else a.role1_gain == 'on')
+    need_solvers = cfg.gate != 'none' or cfg.use_role1_gain
+    if a.hidden and not need_solvers:
+        print(f'warning: --hidden {a.hidden} is ignored: --gate none with role-1 gain off uses no solver output',
+              file=sys.stderr)
+    if need_solvers:
+        model = Path(a.model)
+        if not model.is_file():
+            raise SystemExit(f're-ranker model {model} not found (restore it with restore_handoff.sh)')
+        if model.resolve() == V3_MODEL.resolve() and sha256(model) != V3_MODEL_SHA256:
+            raise SystemExit(f'{model} does not hash to the frozen v3 model ({V3_MODEL_SHA256[:12]}...)')
+        if sha256(model) != V3_MODEL_SHA256:
+            print(f'warning: --model {model} is not the frozen v3 model', file=sys.stderr)
     out = Path(a.out)
-    out.mkdir(parents=True, exist_ok=False)
+    if out.exists() and (not out.is_dir() or any(out.iterdir())):
+        raise SystemExit(f'{out} exists and is not an empty directory')
+    out.mkdir(parents=True, exist_ok=True)      # created after the input checks; an empty one is reused
     keyed = keyed_from_input(a, out)
     K = load_keyed(keyed)
     probe = out/'keyed-check.192'
@@ -271,7 +286,7 @@ def main(argv=None):
         raise SystemExit('rebuilt keyed stream differs from keyed_listen.py output')
     lsf = pitch = gain = None
     solver_src = model_sha = None
-    if cfg.gate != 'none' or cfg.use_role1_gain:
+    if need_solvers:
         hidden = Path(a.hidden) if a.hidden else out/'hidden'
         if not a.hidden:
             run_hidden(keyed, hidden, a.model, a.python)
