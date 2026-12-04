@@ -1,0 +1,76 @@
+{
+ "keyed": "work/cap-dec03/eval-s4-edo/keyed-20261204T102501Z",
+ "am": "work/cap-dec03/eval-s4-edo/am.wav",
+ "centre_s": 3.819,
+ "primary": [
+  [
+   970.8,
+   990.0
+  ],
+  [
+   990.0,
+   1009.2
+  ]
+ ],
+ "secondary": [
+  [
+   356.4,
+   375.6
+  ],
+  [
+   375.6,
+   394.8
+  ],
+  [
+   490.8,
+   510.0
+  ],
+  [
+   510.0,
+   529.2
+  ],
+  [
+   529.2,
+   548.4
+  ],
+  [
+   913.2,
+   932.4
+  ],
+  [
+   932.4,
+   951.6
+  ],
+  [
+   951.6,
+   970.8
+  ],
+  [
+   1009.2,
+   1028.4
+  ],
+  [
+   1028.4,
+   1047.6
+  ]
+ ],
+ "coarse": {
+  "offset_s": -7.061,
+  "grid_offset_s": -7.06,
+  "correlation": 0.09812023920625901,
+  "runner_up_beyond_0p5s": 0.08653097598029427,
+  "runner_up_offset_s": -15.59
+ },
+ "primary_window_correlation": {
+  "970.8-990": 0.01456864515031895,
+  "990-1009.2": 0.051453490720682955
+ },
+ "min_peak": 0.45,
+ "min_window_ratio": 0.5,
+ "passed": false,
+ "reasons": [
+  "coarse peak 0.098 < 0.45",
+  "runner-up 0.087 > 0.7 x peak",
+  "primary window 970.8-990 correlates 0.015 < 0.5 x peak"
+ ]
+}

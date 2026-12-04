@@ -1,0 +1,80 @@
+{
+  "status": "transport_only",
+  "source": "/home/user/kcbs-drm/work/cap-dec03/raw-s2/jl1edu-6140-20261203T220232Z.wav",
+  "source_format": "WAV",
+  "source_bytes": 230400044,
+  "sample_pairs": 57600000,
+  "sample_rate_hz": 48000,
+  "channel_offset_hz": 0.0,
+  "dream": "/home/user/kcbs-drm/build/dream-src/dream",
+  "services": [
+    {
+      "service_id": "A00002",
+      "short_id": 0,
+      "audio_ca": 0,
+      "language_code": 0,
+      "service": "data",
+      "service_descriptor": 0,
+      "data_ca": 0,
+      "count": 2964
+    },
+    {
+      "service_id": "F46464",
+      "short_id": 3,
+      "audio_ca": 1,
+      "language_code": 0,
+      "service": "data",
+      "service_descriptor": 0,
+      "data_ca": 0,
+      "count": 1
+    }
+  ],
+  "service_labels": [
+    "조선중앙제2라지오방송"
+  ],
+  "native_rows": 2984,
+  "rows_728_bytes": 2984,
+  "crc_valid_packets": 6649,
+  "consumed_sample_pairs": 57600000,
+  "crc_valid_assigned_units": 1111,
+  "unique_complete_counters": 293,
+  "audio": {
+    "supplied_words": 0,
+    "pcm_samples": 0,
+    "runs": [],
+    "reason": "FAC did not identify the clear data service EF0201"
+  },
+  "text": {
+    "status": "unavailable",
+    "records": 0
+  }
+}
+{
+ "transport": "work/cap-dec03/eval-s2/keyed-20261203T220232Z/rx/transport",
+ "first_counter": 44334150,
+ "timeline_slots": 59580,
+ "timeline_seconds": 1191.6,
+ "groups_with_data": 457,
+ "complete_groups": 293,
+ "keys": {
+  "groups": 457,
+  "complete_groups": 293,
+  "accepted": 270,
+  "idle": 0,
+  "min_margin": 5.0,
+  "min_phases": 3,
+  "evs_audit": true,
+  "note": "accepted = role-0 EVS clean and margin over key bytes 0-11 at or above min_margin; evidence, not verification"
+ },
+ "slots": {
+  "exact_role0_words": 4050,
+  "role1_partial_fill_words": 3626,
+  "received_unkeyed_or_hidden_role_words": 14544
+ },
+ "erased_slots": 51904,
+ "role1_policy": "fill",
+ "rate_khz": 32,
+ "stream_sha256": "e6e53f2556e34267ec095a1090c4df0d756f18a412e5520983517443ef6f0e83",
+ "pcm_sha256": "7528daae2a7cf7bd50a8d095da01eebdf720e2f8fd2013de84b424f6e79f630a",
+ "note": "Exact audio only in role-0 words; role-1 fill and concealment are estimates."
+}

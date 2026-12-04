@@ -1,0 +1,334 @@
+{
+  "source_sha256": "6a3653dab2d1380e69e93106e63400ad77357b13f0959976b37cfd8bd18de62a",
+  "blocks": {
+    "FAC": {
+      "observed": 2997,
+      "crc_passed": 2965,
+      "crc_failed": 32
+    },
+    "SDC": {
+      "observed": 1001,
+      "crc_passed": 835,
+      "crc_failed": 166
+    }
+  },
+  "fac_services": [
+    {
+      "service_id": "A00002",
+      "short_id": 0,
+      "audio_ca": 0,
+      "language_code": 0,
+      "service": "data",
+      "service_descriptor": 0,
+      "data_ca": 0,
+      "count": 2964
+    },
+    {
+      "service_id": "F46464",
+      "short_id": 3,
+      "audio_ca": 1,
+      "language_code": 0,
+      "service": "data",
+      "service_descriptor": 0,
+      "data_ca": 0,
+      "count": 1
+    }
+  ],
+  "fac_channel_parameters": [
+    {
+      "base_enhancement": 0,
+      "rm_flag": 0,
+      "spectrum_occupancy": 3,
+      "interleaver_depth_flag": 1,
+      "msc_mode": 3,
+      "sdc_mode": 0,
+      "number_of_services_code": 1,
+      "count": 2965
+    }
+  ],
+  "fac_identities": {
+    "1": 989,
+    "2": 988,
+    "3": 988
+  },
+  "sdc_crc_passed_with_framing_error": {},
+  "sdc_entity_counts": {
+    "0": 835,
+    "1": 835,
+    "5": 835,
+    "8": 17,
+    "12": 835
+  },
+  "sdc_entities": [
+    {
+      "type": 0,
+      "version_flag": 0,
+      "raw_hex": "06010002d8",
+      "count": 835,
+      "protection_level_a": 0,
+      "protection_level_b": 1,
+      "streams": [
+        {
+          "stream_id": 0,
+          "part_a_bytes": 0,
+          "part_b_bytes": 728
+        }
+      ]
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e11c1",
+      "count": 1,
+      "mjd": 61378,
+      "signalled_utc_minute": "2026-12-04T07:01Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e11c2",
+      "count": 1,
+      "mjd": 61378,
+      "signalled_utc_minute": "2026-12-04T07:02Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e11c4",
+      "count": 1,
+      "mjd": 61378,
+      "signalled_utc_minute": "2026-12-04T07:04Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e11c5",
+      "count": 1,
+      "mjd": 61378,
+      "signalled_utc_minute": "2026-12-04T07:05Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e11c7",
+      "count": 1,
+      "mjd": 61378,
+      "signalled_utc_minute": "2026-12-04T07:07Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e11c8",
+      "count": 1,
+      "mjd": 61378,
+      "signalled_utc_minute": "2026-12-04T07:08Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e11c9",
+      "count": 1,
+      "mjd": 61378,
+      "signalled_utc_minute": "2026-12-04T07:09Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e11ca",
+      "count": 1,
+      "mjd": 61378,
+      "signalled_utc_minute": "2026-12-04T07:10Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e11cb",
+      "count": 1,
+      "mjd": 61378,
+      "signalled_utc_minute": "2026-12-04T07:11Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e11cc",
+      "count": 1,
+      "mjd": 61378,
+      "signalled_utc_minute": "2026-12-04T07:12Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e11ce",
+      "count": 1,
+      "mjd": 61378,
+      "signalled_utc_minute": "2026-12-04T07:14Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e11cf",
+      "count": 1,
+      "mjd": 61378,
+      "signalled_utc_minute": "2026-12-04T07:15Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e11d0",
+      "count": 1,
+      "mjd": 61378,
+      "signalled_utc_minute": "2026-12-04T07:16Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e11d1",
+      "count": 1,
+      "mjd": 61378,
+      "signalled_utc_minute": "2026-12-04T07:17Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e11d2",
+      "count": 1,
+      "mjd": 61378,
+      "signalled_utc_minute": "2026-12-04T07:18Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e11d3",
+      "count": 1,
+      "mjd": 61378,
+      "signalled_utc_minute": "2026-12-04T07:19Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e11d4",
+      "count": 1,
+      "mjd": 61378,
+      "signalled_utc_minute": "2026-12-04T07:20Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 5,
+      "version_flag": 0,
+      "raw_hex": "0850c1b30000",
+      "count": 835,
+      "short_id": 0,
+      "stream_id": 0,
+      "packet_mode": true,
+      "enhancement_flag": 0,
+      "application_domain": 1,
+      "data_unit_indicator": 1,
+      "packet_id": 0,
+      "packet_data_bytes": 179,
+      "dab_user_application_type": 0
+    },
+    {
+      "type": 12,
+      "version_flag": 0,
+      "raw_hex": "0ac02d2d2d6b70",
+      "count": 835,
+      "short_id": 0,
+      "language": "---",
+      "country": "kp"
+    },
+    {
+      "type": 1,
+      "version_flag": 0,
+      "raw_hex": "3e10eca1b0ec84a0eca491ec9599eca09c32eb9dbceca780ec98a4ebb0a9ec86a1",
+      "count": 835,
+      "short_id": 0,
+      "label": "조선중앙제2라지오방송"
+    }
+  ],
+  "time_entity_occurrences": [
+    {
+      "sdc_block_index": 11,
+      "raw_hex": "06877e11c1"
+    },
+    {
+      "sdc_block_index": 61,
+      "raw_hex": "06877e11c2"
+    },
+    {
+      "sdc_block_index": 161,
+      "raw_hex": "06877e11c4"
+    },
+    {
+      "sdc_block_index": 211,
+      "raw_hex": "06877e11c5"
+    },
+    {
+      "sdc_block_index": 311,
+      "raw_hex": "06877e11c7"
+    },
+    {
+      "sdc_block_index": 361,
+      "raw_hex": "06877e11c8"
+    },
+    {
+      "sdc_block_index": 411,
+      "raw_hex": "06877e11c9"
+    },
+    {
+      "sdc_block_index": 461,
+      "raw_hex": "06877e11ca"
+    },
+    {
+      "sdc_block_index": 511,
+      "raw_hex": "06877e11cb"
+    },
+    {
+      "sdc_block_index": 561,
+      "raw_hex": "06877e11cc"
+    },
+    {
+      "sdc_block_index": 661,
+      "raw_hex": "06877e11ce"
+    },
+    {
+      "sdc_block_index": 711,
+      "raw_hex": "06877e11cf"
+    },
+    {
+      "sdc_block_index": 761,
+      "raw_hex": "06877e11d0"
+    },
+    {
+      "sdc_block_index": 811,
+      "raw_hex": "06877e11d1"
+    },
+    {
+      "sdc_block_index": 861,
+      "raw_hex": "06877e11d2"
+    },
+    {
+      "sdc_block_index": 911,
+      "raw_hex": "06877e11d3"
+    },
+    {
+      "sdc_block_index": 961,
+      "raw_hex": "06877e11d4"
+    }
+  ]
+}
