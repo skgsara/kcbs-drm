@@ -44,6 +44,10 @@ registration, made before its data exist.
     - Dec 4 10:25–10:45 UTC, a KST evening (both receivers).
   - This fits the caution that the DRM service carries a different programme from 6100 kHz AM, at
     least at these hours. It does not prove it.
+  - A later descriptive diagnosis on development data ([refdiag](../../dec04/refdiag/README.md))
+    finds the three peaks at chance. Outside the ±30 s search, the DRM matched the AM in one
+    recorded item in session 2 (AM first by 260 s) and probably in a shorter stretch in session 4
+    (DRM first by 714 s, found post hoc). It changes no registered result.
 - **The carrier was rarely usable.**
   - **Daytime (session 3).** From about 00:45 UTC, KCBS's carrier was at most 3.3 dB over the median
     in every screened segment.
@@ -62,6 +66,10 @@ registration, made before its data exist.
 - **A reference that carries the DRM programme itself.** For example, the same programme published
   elsewhere at a known time, or a simultaneous channel verified to share the DRM feed (as 6100 kHz
   did on November 28).
+  - Among points a new protocol could weigh, the later diagnosis
+    ([refdiag](../../dec04/refdiag/README.md)) lists a check of programme identity on development
+    data before registering, with a wide lag search against same-AM nulls. The shared audio it found
+    came at −260 s and +714 s, not at November 28's −5 s.
 - **Receivers.** The December 3 evening handoff planned receivers nearer Pyongyang if this test gave
   no evaluation.
   - They would help the carrier screen, which stopped session 3 and most session-4 segments.
