@@ -447,6 +447,10 @@ def report():
     out['cost'] = cost()
     P('== cost')
     P('   ' + json.dumps(out['cost']))
+    out['headline'] = headline(out)
+    P('== headline')
+    for k, v in out['headline'].items():
+        P(f'   {k}: {v}')
     ins = [A.V3, A.REFIT, HERE/'lsf_joint_k.py', HERE/'lsf_joint_w.py', HERE/'rerank_k.py', HERE/'wider_run.py',
            HERE/'wider_timing.sh', HERE/'analyse.py', WD/'jobs.jsonl']
     for run in out['regression']:
@@ -459,6 +463,32 @@ def report():
     (HERE/'wider.json').write_text(json.dumps(A.jsonable(out), indent=1) + '\n')
     (WD/'report.log').write_text('\n'.join(lines) + '\n')
     print('\n'.join(lines))
+
+
+def headline(out):
+    """Compact numbers for the report (all taken from the sections above)."""
+    h = {}
+
+    def pd(x):
+        return f"{x['k64']['p']:.3f} -> {x['k256']['p']:.3f} ({fmt_d(x['diff'])}, fixed/lost {x['mcnemar']['fixed']}/{x['mcnemar']['lost']}, McNemar p {x['mcnemar']['p']:.3g})"
+
+    for key, d in out['paired'].items():
+        h[f'{key} truth in list'] = f"{d['truth_in_list']['k64']['p']:.3f} -> {d['truth_in_list']['k256']['p']:.3f} ({fmt_d(d['truth_in_list']['diff'])})"
+        h[f'{key} top-1 v3'] = pd(d['top1_v3'])
+        h[f'{key} top-1 refit'] = pd(d['top1_refit'])
+        for nm, lab in (('v3', 'v3'), ('rf', 'refit')):
+            x = d[f'accept_{nm}']
+            h[f'{key} {lab} accepted / correct|acc'] = (
+                f"{x['accepted']['k64']['p']:.3f} -> {x['accepted']['k256']['p']:.3f} ({fmt_d(x['accepted']['diff'])}) / "
+                f"{x['correct_among_accepted']['k64']['p']:.3f} -> {x['correct_among_accepted']['k256']['p']:.3f} ({fmt_d(x['correct_among_accepted']['diff'])})")
+    for key, d in out['nulls'].items():
+        for nm, lab in (('v3', 'v3'), ('rf', 'refit')):
+            x = d[f'accept_{nm}_0p7']
+            h[f'{key} truth-deleted acceptance {lab}'] = f"{fmt_p(x['k64'])} -> {fmt_p(x['k256'])} (paired {fmt_d(x['diff'])})"
+    c = out.get('cost', {})
+    if 'timing_per_group_s' in c:
+        h['cost per group (timing job, K=64 / K=256)'] = f"{c['timing_per_group_s'].get('64')} s / {c['timing_per_group_s'].get('256')} s (+{100*c.get('timing_increase_k256_over_k64', float('nan')):.0f}%)"
+    return h
 
 
 def concat(Rl, idx):
