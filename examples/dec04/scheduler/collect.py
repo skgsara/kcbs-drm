@@ -42,6 +42,20 @@ def main():
             lines.append(f"| {n if g == 'none' else ''} | {g} | {received} of {slots} | {t['exact']} | {t['fill']} "
                          f"({v['reasons'].get('role1_fill_gain', 0)}) | {t['solved']} | {t['conceal']} | "
                          f"{v['kept_slots']} | {ok} |")
+    lines2 = ['| recording | keyed ACELP/inactive role-2/3 slots | live | solved (v1 / v3 / all) | v3 rejected | '
+              'unsolved | TCX20 slots concealed (roles 1-3) | HQ slots concealed (roles 1-3) |',
+              '|---|---:|---:|---|---:|---:|---:|---:|']
+    for n in names:
+        R = {g: runs[n]['gates'][g]['reasons'] for g in runs[n]['gates']}
+        v3 = R['v3']
+        hidden = sum(x for k, x in v3.items() if k.startswith('hidden_') and k.split('_')[1] not in ('tcx20', 'hq', 'other'))
+        notlive = v3.get('hidden_group_incomplete', 0)
+        solved = ' / '.join(str(sum(x for k, x in R[g].items() if k.endswith('_accept'))) for g in ('v1', 'v3', 'all'))
+        tcx = v3.get('role1_tcx20_conceal', 0) + v3.get('hidden_tcx20_conceal', 0)
+        hq = v3.get('role1_hq_conceal', 0) + v3.get('hidden_hq_conceal', 0)
+        lines2.append(f"| {n} | {hidden} | {hidden - notlive} | {solved} | {v3.get('hidden_v3_reject', 0)} | "
+                      f"{v3.get('hidden_unsolved', 0)} | {tcx} | {hq} |")
+    lines += ['', 'Hidden roles (2-3) and transform words, from the decision logs:', ''] + lines2
     out.write_text(json.dumps(res, indent=1) + '\n')
     md = out.with_suffix('.md')
     md.write_text('# Scheduled receiver: treatment counts and regression checks (development data)\n\n'
