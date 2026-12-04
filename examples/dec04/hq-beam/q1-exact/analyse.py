@@ -253,6 +253,13 @@ def nogate(recs):
         kept = sum(r['truth']['kept'][2] == 1 for r in rs)
         out = dict(roles=n, top1_env_exact=rate(top1, n), env_exact_in_final=rate(anyx, n), truth_key_in_final=rate(kept, n),
                    top1_key_exact=rate(sum(bool(r['cands'] and r['cands'][0]['key_exact']) for r in rs), n))
+        # top-1 failures split (main arm): the truth's own stage-3 score beats the top finalist (search error: the
+        # beam pruned a winner) or does not (model error: a wrong envelope scores at least as high as the truth)
+        wrong = [r for r in rs if r['cands'] and not r['cands'][0]['env_exact']]
+        ts = [r['truth']['tS'][2] for r in wrong]
+        out['top1_wrong'] = len(wrong)
+        out['top1_wrong_search_error'] = sum(t is not None and t > r['cands'][0]['S'] for t, r in zip(ts, wrong))
+        out['top1_wrong_model_error'] = sum(t is None or t <= r['cands'][0]['S'] for t, r in zip(ts, wrong))
         for st in range(3):
             rk = [r['truth']['rank'][st] for r in rs]
             surv = [x for x in rk if x > 0]
@@ -292,6 +299,19 @@ def gate_power_n3(recs):
     nf = sum(len(r['cands']) for r in recs)
     return dict(finalists=nf, pass_share=(sum(c.get('g264', False) for r in recs for c in r['cands'])/nf if nf else None),
                 roles_no_pass=sum(not any(c.get('g264') for c in r['cands']) for r in recs), roles=len(recs))
+
+
+def margin_curve(recs):
+    """Descriptive, in-sample, not a decision: main-arm roles ranked by Delta (no tau_F, no calibration). Envelope-exact
+    count among the top M, and the largest M whose exact share is >= 0.85 (the best any Delta threshold could do)."""
+    st = sorted([s for s in (role_stat(r) for r in recs) if s['delta'] is not None], key=lambda s: -s['delta'])
+    ex = np.cumsum([s['env_exact'] for s in st])
+    top = {}
+    for M in (25, 50, 93, 150, 186, 300):
+        if M <= len(st):
+            top[str(M)] = dict(exact=int(ex[M - 1]), share=float(ex[M - 1]/M), delta_at_M=float(st[M - 1]['delta']))
+    ok = [m + 1 for m in range(len(st)) if ex[m]/(m + 1) >= 0.85]
+    return dict(roles_with_delta=len(st), top=top, max_M_share_ge_085=(max(ok) if ok else 0))
 
 
 def per_frame_ident(set_name, ids):
@@ -345,7 +365,7 @@ def main():
         S = dict(evaluation=evaluate(s, ev_arms), nogate_main=nogate(arms['main']), nogate_n2=nogate(arms['n2']),
                  nogate_n1=nogate(arms['n1']),
                  gate_power={arm: gate_power(arms[arm]) for arm in ('main', 'n1', 'n2')},
-                 sensitivity_runnerup_inf=evaluate(s, arms, ru_mode='inf'))
+                 sensitivity_runnerup_inf=evaluate(s, arms, ru_mode='inf'), margin_curve_main=margin_curve(arms['main']))
         S['rule71'] = rule71(S['evaluation']['pooled']['G6'])
         S['rule72'] = rule72_set(S['evaluation']['pooled']['Gboth'])
         S['rule71_sens_runnerup_inf'] = rule71(S['sensitivity_runnerup_inf']['pooled']['G6'])

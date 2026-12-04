@@ -56,3 +56,32 @@
 - 17:42 **D1 done** (dev1246 normal, 293 roles): rc 0, wall 1,592 s, CPU 1,476 s (5.04 s per role; plan 20–37 min).
   Checks pass: emulated K=64 pickle byte-identical to `work/v4-k64/dev64/cands-dev1246-r1.pkl` (SHA-256 81a5dd9b…,
   then deleted); emulated npz equal on every non-`x_` array; first 64 columns equal. D4 started (D3 and D4 running).
+- 17:45–18:07 The machine was loaded (load average 5–7 on 4 cores: another workflow's `hq-beam` job and a recording
+  ran beside this line's 2 jobs and line C's 1), so wall times stretched; CPU per role stayed ~5 s (normal) and
+  ~5.0–5.1 s (truth-deleted).
+- 18:06 **D4 done** (dev0448 truth-deleted, 197 roles): rc 0, wall 1,463 s, CPU 980 s (4.97 s per role; plan
+  17–28 min). Checks pass against `work/v4-k64/devtd64/` (pickle byte-identical, SHA-256 3ff7609f…, deleted; npz equal
+  on non-`x_` arrays; first 64 columns equal).
+- 18:07 **D3 done** (dev1246 truth-deleted, 293 roles): rc 0, wall 2,015 s, CPU 1,506 s (5.14 s per role; plan
+  25–42 min). Checks pass (pickle SHA-256 8948b386…, deleted). Truth-deleted sanity on both K=256 files: no pick and
+  no v1 pick equals the truth, the truth is never listed, `x_td_full_eq_slots` = 0 everywhere, and every removed key
+  decodes to the truth's LSF vectors (`x_td_removed_not_full_eq_slots` = 0); 47 roles (14 + 33) had an 8-key class
+  removed, 443 only the truth.
+  D1–D4 together: 4,961 s CPU = 1.38 h (pilot projection 1.54 h; plan nominal 1.25 h, upper 2.2 h).
+- 18:07 **D5 done** (tie audio, DEV): rc 0, wall 21 s, CPU 14 s, 819 decodes (490 truths + 329 keys).
+  - Pre-check passes: on dev1246 gids 2, 3, 6 the sweep build's PCM for the truth key equals the stock decoder's
+    (`work/evs_gcc_independent/EVS_dec`), 19,200 samples each.
+  - Self-checks pass: all 490 truth decodes and all 329 key decodes equal their saved chains in the K=256 pickles
+    bit for bit (the decoding context is reproduced exactly).
+  - **47 roles** (dev1246 14, dev0448 33) list keys LSF-equivalent to the truth, **7 keys each** (329 keys), the 8-key
+    classes the critique found; every one is LSF-equal on every frame of the group, not only the role's ACELP frames;
+    every tie role's ACELP frames are all INACTIVE-coded; the 7 keys differ from the truth in the low 3 bits of k1
+    (XOR 1–7).
+  - **Audio: in every tie role exactly one key is PCM-identical to the truth: the one that differs in the lowest bit of
+    k1 (XOR 1), 47 of 47.** The other six (XOR 2–7, 282 keys) all decode to different PCM: SNR 11.9–63.0 dB against the
+    truth, 35–59 of the 60 frames differ. So no tie role has all its ties PCM-identical, and none has none:
+    audio-identical scoring sits strictly between exact and LSF-equivalent scoring.
+  - None of the 12 natural misses (truth not in the K=256 list) lists a key LSF-equivalent to its truth.
+  - Linked at the plan's path for the prerequisite-2 role: `work/v4-k256-prep/ties/dev.{json,npz}` →
+    `dev-k256/ties/`.
+- 18:07 D8 (both-capture fit, K=256) and D7 (fold features, test dev1246) running; D6 queued.

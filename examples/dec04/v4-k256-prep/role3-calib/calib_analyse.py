@@ -296,7 +296,7 @@ def main():
     thrC, policy = float(tp['audio']['threshold']), tp['audio']['policy']
     P, H = load()
     out = dict(phase='v4-k256-prep line C (prerequisite 3), development data only; DRAFT: not frozen, not registered',
-               d9_report=str(d9p.relative_to(ROOT)), thr_C256_audio_DEV=thrC, policy_C256_audio_DEV=policy,
+               d9_report=str(d9p.relative_to(ROOT) if d9p.is_relative_to(ROOT) else d9p), thr_C256_audio_DEV=thrC, policy_C256_audio_DEV=policy,
                thr_policy_C256_DEV_all_conventions=tp, bootstrap=dict(B=B, seed=SEED, units='(set, gid)', strata='set'))
     T1 = top1_section(P, H)
     out['roles'] = T1

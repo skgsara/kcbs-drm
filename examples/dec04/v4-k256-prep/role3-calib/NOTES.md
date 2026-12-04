@@ -51,3 +51,11 @@
     bootstrap; the per-block standard deviation is the SD of the 10-group block means of that difference.
   - **f_C, l_C** are C256's role-3 fixed and lost counts over v3_32 (exact) on all role-3 records of the normal runs;
     p_f and p_l divide by 491 as PLAN.md writes them (the actual role-3 count is reported beside).
+- 17:58 Machine load rose to about 9 (other workflows' jobs and recordings at nice 10, not this workflow's); C1 slowed
+  from 7 to about 14 s per group. Nothing of theirs was touched.
+- 18:00 Light code test of `calib_analyse.py` (21.7 s CPU, no decoder, outside the slot as above) on stand-in files in
+  the scratch directory: the K=64 refit as "C256", vb05/am02 role-2 records relabelled as fake role-1 records, hits =
+  exact, a stand-in D9 file with threshold 0.7. Every section ran. As a check of the plumbing, the stand-in reproduces
+  the K=64 round's published K=256 readings: role-3 fixes over K=32 7/0 with truth table ranks 33–157, the refit's
+  role-2 losses with truth at table rank 0 (vb05 gid 84, 95; am02 gid 31), v3's K=32 td3 acceptance 0.830 on vb05.
+  None of these stand-in figures is a result of this round.
