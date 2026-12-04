@@ -1,4 +1,4 @@
-# Amendment 3 (grid-aligned recording for session 4) · design consult (2026-12-04, about 05:30 UTC)
+# Amendment 3 (grid-aligned recording for session 4) · design consult (2026-12-04, 04:30 UTC)
 
 Consult memo only. It registers nothing and changes no frozen file. Sources read: `protocol.md`,
 `addenda.md`, `amend2/amendment.md`, `amend2/start_session.sh`, `amend2/run_capture_eval2.sh`,
