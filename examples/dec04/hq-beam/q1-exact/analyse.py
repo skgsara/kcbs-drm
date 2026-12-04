@@ -86,6 +86,7 @@ def role_stat(r, ru_mode='abstain'):
         return out
     b = c[g[0]]
     out.update(best=g[0], env_exact=bool(b['env_exact']), key_exact=bool(b['key_exact']),
+               j01_exact=(b['key'][:4] == r['truth']['key'][:4]),
                near_exact=bool(b['near_exact']), err_db=b['err_db'], F=b['F'])
     if not math.isfinite(b['S']):
         out['reason'] = 'best_neginf'
@@ -158,6 +159,7 @@ def summarize_commits(cm, by_frames=False):
                                         sum(lo <= s['n_frames'] <= hi for s in cm)) for lo, hi, lab in FRAME_BINS}
     return dict(committed=n, env_exact=rate(e, n), false_commit=rate(n - e, n), **extra,
                 key_exact=rate(sum(s['key_exact'] for s in cm), n), near_exact=rate(sum(s['near_exact'] for s in cm), n),
+                j01_exact=rate(sum(s.get('j01_exact', False) for s in cm), n),
                 err_db_mean=(float(np.mean(errs)) if errs else None),
                 err_db_mean_wrong=(float(np.mean([s['err_db'] for s in cm if not s['env_exact'] and
                                                   s['err_db'] is not None])) if n - e else None))
@@ -167,7 +169,7 @@ def evaluate(set_name, arms, cal_override=None, ru_mode='abstain'):
     """Out-of-fold evaluation of one set. cal_override: (main, n1, n2) records used to calibrate every fold."""
     st = {a: [role_stat(r, ru_mode) for r in arms[a]] for a in arms}
     res = dict(per_fold={}, pooled={})
-    pooled = {g: dict(main=[], main_all=0, n1=[0, 0], n2=[0, 0], n3=[0, 0]) for g in ('G6', 'Gboth')}
+    pooled = {g: dict(main=[], main_all=0, n1=[0, 0], n2=[0, 0], n3=[0, 0], n1a=0, n2a=0) for g in ('G6', 'Gboth')}
     for fold in FOLDS[set_name]:
         cal = [f for f in FOLDS[set_name] if f != fold][0]
         if cal_override is None:
@@ -198,12 +200,17 @@ def evaluate(set_name, arms, cal_override=None, ru_mode='abstain'):
             pooled[g]['n1'][1] += n1
             pooled[g]['n2'][0] += k2
             pooled[g]['n2'][1] += n2
+            pooled[g]['n1a'] += sum(s['n_a'] >= 1 for s in st['n1'] if s['fold'] == fold)
+            pooled[g]['n2a'] += sum(s['n_a'] >= 1 for s in st['n2'] if s['fold'] == fold)
         res['per_fold'][fold] = fr
     for g in ('G6', 'Gboth'):
         P = pooled[g]
         res['pooled'][g] = dict(roles=P['main_all'], commit=rate(len(P['main']), P['main_all']),
                                 **summarize_commits(P['main'], by_frames=True), n1_false=rate(*P['n1']),
                                 n2_false=rate(*P['n2']))
+        # descriptive: the same false commits as a share of the null roles that have at least one anchor
+        res['pooled'][g]['n1_false_among_anchored'] = rate(P['n1'][0], P['n1a'])
+        res['pooled'][g]['n2_false_among_anchored'] = rate(P['n2'][0], P['n2a'])
         if 'n3' in st:
             res['pooled'][g]['n3_false'] = rate(*P['n3'])
         res['pooled'][g]['commit_by_frames'] = {
@@ -252,7 +259,10 @@ def nogate(recs):
         anyx = sum(any(c['env_exact'] for c in r['cands']) for r in rs)
         kept = sum(r['truth']['kept'][2] == 1 for r in rs)
         out = dict(roles=n, top1_env_exact=rate(top1, n), env_exact_in_final=rate(anyx, n), truth_key_in_final=rate(kept, n),
-                   top1_key_exact=rate(sum(bool(r['cands'] and r['cands'][0]['key_exact']) for r in rs), n))
+                   top1_key_exact=rate(sum(bool(r['cands'] and r['cands'][0]['key_exact']) for r in rs), n),
+                   top1_near_exact=rate(sum(bool(r['cands'] and r['cands'][0]['near_exact']) for r in rs), n),
+                   top1_j01_exact=rate(sum(bool(r['cands'] and r['cands'][0]['key'][:4] == r['truth']['key'][:4])
+                                           for r in rs), n))
         # top-1 failures split (main arm): the truth's own stage-3 score beats the top finalist (search error: the
         # beam pruned a winner) or does not (model error: a wrong envelope scores at least as high as the truth)
         wrong = [r for r in rs if r['cands'] and not r['cands'][0]['env_exact']]
