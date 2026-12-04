@@ -575,6 +575,7 @@ def grid_job(arg):
                 if real:
                     lagp = (np.arange(P) - w['f0'] - s_exp)/FR
                     e['best_lag_s'] = round(float(lagp[tops[0][0]]), 2)
+                    e['lag_range_s'] = [round(float(lagp[ok][0]), 2), round(float(lagp[ok][-1]), 2)]
                     near = ok & (np.abs(lagp) <= 30)
                     if near.any():
                         b = int(np.argmax(np.where(near, c, -np.inf)))
@@ -688,9 +689,13 @@ def m3(infos, G):
             for s, rules in rr['sets'].items():
                 t['sets'][s] = {}
                 for rule, summ in rules.items():
-                    ch = chance({gname(nk): G[nk][0][k]['sets'][s][rule] for nk in null_keys}, summ.get('n_shifts', 0),
-                                summ.get('peak'))
-                    t['sets'][s][rule] = dict(summ, chance=ch)
+                    nulls = {gname(nk): G[nk][0][k]['sets'][s][rule] for nk in null_keys}
+                    ch = chance(nulls, summ.get('n_shifts', 0), summ.get('peak'))
+                    b30 = summ.get('best_within_pm30s', {}).get('value')
+                    ch30 = chance(nulls, 6001, b30)
+                    ch30 = {a: ch30.get(a) for a in ('n_shifts_real', 'resampled_max_median', 'resampled_max_p95',
+                                                     'p_emp_resampled')}
+                    t['sets'][s][rule] = dict(summ, chance=ch, chance_pm30s=ch30)
             # per-window best lag over the whole grid: clusters (time-varying delay), with null clusters
             pw = [w for w in rr['perwin'] if 'best' in w and w['keyed_groups'] >= 8]
             n_cl, at = cluster([w['best_lag_s'] for w in pw])
@@ -717,7 +722,7 @@ def m3(infos, G):
                                             top3=sorted(bl, key=lambda x: -x['max'])[:3],
                                             null_best_block_median=r4(np.median(nb)), null_best_block_max=r4(max(nb)),
                                             n_null_grids_at_or_above=int(sum(x >= b['max'] for x in nb)), n_null_grids=len(nb))
-            t['per_window'] = [{a: w[a] for a in ('start_s', 'keyed_groups', 'best', 'best_lag_s', 'best_within_pm30s',
+            t['per_window'] = [{a: w[a] for a in ('start_s', 'keyed_groups', 'best', 'best_lag_s', 'best_within_pm30s', 'lag_range_s',
                                                    'at_fixed_lags', *PROBES) if a in w} for w in rr['perwin']]
             e['targets'][tname] = t
         res[k] = e
@@ -749,7 +754,7 @@ def m4(infos, G):
             for h in hs:
                 grp = [x for x in hs if x[2] == h[2] and abs(x[3] - h[3]) <= 1.0]
                 out.append((len({x[0] for x in grp}), h[2], h[3], r4(np.mean([x[1] for x in grp]))))
-            out = sorted(set(out), key=lambda c: (-c[0], -c[3]))
+            out = sorted(set(out), key=lambda c: (-c[0], -c[3], c[1], c[2]))
             uniq = []
             for c in out:
                 if all(not (c[1] == u[1] and abs(c[2] - u[2]) <= 1.0) for u in uniq):
