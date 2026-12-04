@@ -6,6 +6,16 @@
  "refit_model": "work/v4-k64/analyse/model-k64-signed-nostatic.pkl",
  "densities_equal_v3_refit": true,
  "k64_definition": "exact K=64 result emulated inside the K=256 run (lsf_joint_k.py --emulate-k 64)",
+ "notes": [
+  "Search: lsf_joint_w.py = lsf_joint_k.py imported unchanged plus the re-ranker features saved (y_F, x_e_F); --chain-k 256 --emulate-k 64 --rerank v3, roles 2,3 (td2: role 2 alone), no candidate pickles.",
+  "K=64 is the exact --chain-k 64 result emulated inside the K=256 run (first 64 candidates by table rank; role 3 re-solved on the K=64 track where role 2's K=64 and K=256 picks differ, x_e_src = 1). It reproduces the measure phase's K=64 runs of the same groups field for field (regression section).",
+  "Groups: the first 250 of each set (vb05: 241 with hidden ACELP roles, am02: 250), fixed before any K=256 output existed. vb05 is the set the 93% diagnosis was made on (post hoc) and am02 informed v3's design.",
+  "refit = the analyse phase's chosen variant C, applied offline to the saved features; role-3 records whose group has a refit role-2 pick different from v3's are replaced by one-group integrated refit runs (fixups).",
+  "Accept threshold 0.7 everywhere. The frozen band rule needs DEV proxy lists at the same K; the DEV proxy was not run at K=256, so neither the threshold nor the DEV cross-capture top-1 (memo criterion b) is measured at K=256.",
+  "Truth-deleted null: <set>-td3 = role 3 with the true key and every LSF-equivalent key removed before the top-K cut, role 2 solved normally (checked equal to the normal run); <set>-td2 = role 2 alone deleted. Every accepted null role is a false accept.",
+  "K=32 numbers are context only: the frozen v3 result of the same groups from the measure phase (joint32-a.npz).",
+  "No eSTOI was computed in this phase."
+ ],
  "regression": {
   "vb05": {
    "records": 482,
@@ -42,8 +52,8 @@
      "remaining_approx": 0
     },
     "256": {
-     "applied": 0,
-     "remaining_approx": 1
+     "applied": 1,
+     "remaining_approx": 0
     }
    }
   },
@@ -82,8 +92,8 @@
      "remaining_approx": 0
     },
     "256": {
-     "applied": 0,
-     "remaining_approx": 1
+     "applied": 1,
+     "remaining_approx": 0
     }
    }
   },
@@ -122,8 +132,128 @@
      "remaining_approx": 0
     },
     "256": {
+     "applied": 1,
+     "remaining_approx": 0
+    }
+   }
+  },
+  "am02-td3": {
+   "records": 500,
+   "measure_records": 500,
+   "same_records": true,
+   "fields_compared": 25,
+   "fields_differ": [],
+   "x_e_consistent": true,
+   "truth_rank_equal_where_state_same": true,
+   "k64_track_roles": 0,
+   "measure_file": "work/v4-k64/am02-td3/joint64-a.npz",
+   "feature_check_vs_analyse_feat_pkl": {
+    "records": 250,
+    "top_equal": 250,
+    "max_abs_feature_diff": 1.1368683772161603e-12
+   },
+   "v3_offline_check": {
+    "64": {
+     "max_abs_util_diff_vs_in_run": null,
+     "v3_picks_equal_in_run": 500,
+     "records": 500,
+     "max_abs_conf_diff_vs_in_run": 0.0
+    },
+    "256": {
+     "max_abs_util_diff_vs_in_run": 0.0,
+     "v3_picks_equal_in_run": 500,
+     "records": 500,
+     "max_abs_conf_diff_vs_in_run": 0.0
+    }
+   },
+   "refit_fixups": {
+    "64": {
      "applied": 0,
-     "remaining_approx": 1
+     "remaining_approx": 0
+    },
+    "256": {
+     "applied": 1,
+     "remaining_approx": 0
+    }
+   }
+  },
+  "vb05-td2": {
+   "records": 241,
+   "measure_records": 241,
+   "same_records": true,
+   "fields_compared": 25,
+   "fields_differ": [],
+   "x_e_consistent": true,
+   "truth_rank_equal_where_state_same": true,
+   "k64_track_roles": 0,
+   "measure_file": "work/v4-k64/vb05-td2/joint64-a.npz",
+   "feature_check_vs_analyse_feat_pkl": {
+    "records": 241,
+    "top_equal": 241,
+    "max_abs_feature_diff": 7.389644451905042e-13
+   },
+   "v3_offline_check": {
+    "64": {
+     "max_abs_util_diff_vs_in_run": null,
+     "v3_picks_equal_in_run": 241,
+     "records": 241,
+     "max_abs_conf_diff_vs_in_run": 0.0
+    },
+    "256": {
+     "max_abs_util_diff_vs_in_run": 0.0,
+     "v3_picks_equal_in_run": 241,
+     "records": 241,
+     "max_abs_conf_diff_vs_in_run": 0.0
+    }
+   },
+   "refit_fixups": {
+    "64": {
+     "applied": 0,
+     "remaining_approx": 0
+    },
+    "256": {
+     "applied": 0,
+     "remaining_approx": 0
+    }
+   }
+  },
+  "am02-td2": {
+   "records": 250,
+   "measure_records": 250,
+   "same_records": true,
+   "fields_compared": 25,
+   "fields_differ": [],
+   "x_e_consistent": true,
+   "truth_rank_equal_where_state_same": true,
+   "k64_track_roles": 0,
+   "measure_file": "work/v4-k64/am02-td2/joint64-a.npz",
+   "feature_check_vs_analyse_feat_pkl": {
+    "records": 250,
+    "top_equal": 250,
+    "max_abs_feature_diff": 9.663381206337363e-13
+   },
+   "v3_offline_check": {
+    "64": {
+     "max_abs_util_diff_vs_in_run": null,
+     "v3_picks_equal_in_run": 250,
+     "records": 250,
+     "max_abs_conf_diff_vs_in_run": 0.0
+    },
+    "256": {
+     "max_abs_util_diff_vs_in_run": 0.0,
+     "v3_picks_equal_in_run": 250,
+     "records": 250,
+     "max_abs_conf_diff_vs_in_run": 0.0
+    }
+   },
+   "refit_fixups": {
+    "64": {
+     "applied": 0,
+     "remaining_approx": 0
+    },
+    "256": {
+     "applied": 0,
+     "remaining_approx": 0
     }
    }
   }
@@ -842,7 +972,7 @@
    },
    "refit_approx_roles": {
     "64": 0,
-    "256": 1
+    "256": 0
    },
    "wrong_pick_table_tie_with_truth": {
     "v3_k64": 0,
@@ -1696,7 +1826,7 @@
    },
    "refit_approx_roles": {
     "64": 0,
-    "256": 1
+    "256": 0
    },
    "wrong_pick_table_tie_with_truth": {
     "v3_k64": 2,
@@ -2518,7 +2648,7 @@
    },
    "refit_approx_roles": {
     "64": 0,
-    "256": 2
+    "256": 0
    },
    "wrong_pick_table_tie_with_truth": {
     "v3_k64": 2,
@@ -3512,7 +3642,7 @@
     "conf_q10_50_90_k256": [
      0.5083209588674438,
      0.9341629682254218,
-     0.9998905006488428
+     0.9998911759255621
     ]
    },
    "accept_v3_0p7_k32": {
@@ -3557,11 +3687,595 @@
    },
    "refit_approx_roles": {
     "64": 0,
-    "256": 1
+    "256": 0
    },
    "role2_equals_normal_run": {
     "role2_records": 241,
     "mismatches": 0
+   }
+  },
+  "am02-td3": {
+   "role": 3,
+   "n": 250,
+   "sanity": {
+    "pick_equals_truth": 0,
+    "truth_in_list": 0,
+    "full_eq_slots_nonzero": 0,
+    "removed_not_equal_slots_nonzero": 0
+   },
+   "accept_v3_0p7": {
+    "k64": {
+     "k": 192,
+     "n": 250,
+     "p": 0.768,
+     "lo": 0.7118582531392634,
+     "hi": 0.8160300047349385
+    },
+    "k256": {
+     "k": 178,
+     "n": 250,
+     "p": 0.712,
+     "lo": 0.6529921633129403,
+     "hi": 0.7645910854532194
+    },
+    "diff": {
+     "d": -0.056,
+     "lo": -0.096,
+     "hi": -0.016
+    },
+    "conf_q10_50_90_k64": [
+     0.5486549147674702,
+     0.946286857480771,
+     0.9999094634089873
+    ],
+    "conf_q10_50_90_k256": [
+     0.5113439760901638,
+     0.9077090783762776,
+     0.9998515622871937
+    ]
+   },
+   "accept_rf_0p7": {
+    "k64": {
+     "k": 196,
+     "n": 250,
+     "p": 0.784,
+     "lo": 0.7288955001859427,
+     "hi": 0.8305084745762712
+    },
+    "k256": {
+     "k": 181,
+     "n": 250,
+     "p": 0.724,
+     "lo": 0.6655137581859878,
+     "hi": 0.775706278246181
+    },
+    "diff": {
+     "d": -0.06,
+     "lo": -0.104,
+     "hi": -0.02
+    },
+    "conf_q10_50_90_k64": [
+     0.5869801911686804,
+     0.95684199982326,
+     0.9999596909431135
+    ],
+    "conf_q10_50_90_k256": [
+     0.5283035991674717,
+     0.931618488088076,
+     0.9999389386285382
+    ]
+   },
+   "accept_v3_0p7_k32": {
+    "k": 189,
+    "n": 250,
+    "p": 0.756,
+    "lo": 0.699147815859017,
+    "hi": 0.8051036543491759
+   },
+   "v1_rule_k32": {
+    "k": 23,
+    "n": 250,
+    "p": 0.092,
+    "lo": 0.06208656638760557,
+    "hi": 0.13426265296808712
+   },
+   "diff_k256_refit_vs_k32_v3": {
+    "d": -0.032,
+    "lo": -0.092,
+    "hi": 0.028
+   },
+   "v1_rule": {
+    "k64": {
+     "k": 22,
+     "n": 250,
+     "p": 0.088,
+     "lo": 0.058830921041025906,
+     "hi": 0.12963936909266374
+    },
+    "k256": {
+     "k": 22,
+     "n": 250,
+     "p": 0.088,
+     "lo": 0.058830921041025906,
+     "hi": 0.12963936909266374
+    },
+    "diff": {
+     "d": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    }
+   },
+   "refit_approx_roles": {
+    "64": 0,
+    "256": 0
+   },
+   "role2_equals_normal_run": {
+    "role2_records": 250,
+    "mismatches": 0
+   }
+  },
+  "vb05-td2": {
+   "role": 2,
+   "n": 241,
+   "sanity": {
+    "pick_equals_truth": 0,
+    "truth_in_list": 0,
+    "full_eq_slots_nonzero": 0,
+    "removed_not_equal_slots_nonzero": 0
+   },
+   "accept_v3_0p7": {
+    "k64": {
+     "k": 182,
+     "n": 241,
+     "p": 0.7551867219917012,
+     "lo": 0.6971752035600173,
+     "hi": 0.8051904075126107
+    },
+    "k256": {
+     "k": 176,
+     "n": 241,
+     "p": 0.7302904564315352,
+     "lo": 0.670968229539832,
+     "hi": 0.782386102403759
+    },
+    "diff": {
+     "d": -0.024896265560165973,
+     "lo": -0.07053941908713693,
+     "hi": 0.02074688796680498
+    },
+    "conf_q10_50_90_k64": [
+     0.47619261996031065,
+     0.9309031652476718,
+     0.9995745162770515
+    ],
+    "conf_q10_50_90_k256": [
+     0.4848532025909546,
+     0.9056512593904691,
+     0.9994115301852851
+    ]
+   },
+   "accept_rf_0p7": {
+    "k64": {
+     "k": 181,
+     "n": 241,
+     "p": 0.7510373443983402,
+     "lo": 0.6927914301140636,
+     "hi": 0.8014056344370584
+    },
+    "k256": {
+     "k": 184,
+     "n": 241,
+     "p": 0.7634854771784232,
+     "lo": 0.7059627287376533,
+     "hi": 0.8127399753779871
+    },
+    "diff": {
+     "d": 0.012448132780082987,
+     "lo": -0.029045643153526972,
+     "hi": 0.05394190871369295
+    },
+    "conf_q10_50_90_k64": [
+     0.5014031179249488,
+     0.9547441638557682,
+     0.9998057831780037
+    ],
+    "conf_q10_50_90_k256": [
+     0.5063108461531505,
+     0.9209610847443979,
+     0.9996917092826683
+    ]
+   },
+   "accept_v3_0p7_k32": {
+    "k": 182,
+    "n": 241,
+    "p": 0.7551867219917012,
+    "lo": 0.6971752035600173,
+    "hi": 0.8051904075126107
+   },
+   "v1_rule_k32": {
+    "k": 18,
+    "n": 241,
+    "p": 0.07468879668049792,
+    "lo": 0.047763131422600615,
+    "hi": 0.1149608501230191
+   },
+   "diff_k256_refit_vs_k32_v3": {
+    "d": 0.008298755186721992,
+    "lo": -0.04149377593360996,
+    "hi": 0.058091286307053944
+   },
+   "v1_rule": {
+    "k64": {
+     "k": 18,
+     "n": 241,
+     "p": 0.07468879668049792,
+     "lo": 0.047763131422600615,
+     "hi": 0.1149608501230191
+    },
+    "k256": {
+     "k": 18,
+     "n": 241,
+     "p": 0.07468879668049792,
+     "lo": 0.047763131422600615,
+     "hi": 0.1149608501230191
+    },
+    "diff": {
+     "d": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    }
+   },
+   "refit_approx_roles": {
+    "64": 0,
+    "256": 0
+   }
+  },
+  "am02-td2": {
+   "role": 2,
+   "n": 250,
+   "sanity": {
+    "pick_equals_truth": 0,
+    "truth_in_list": 0,
+    "full_eq_slots_nonzero": 0,
+    "removed_not_equal_slots_nonzero": 0
+   },
+   "accept_v3_0p7": {
+    "k64": {
+     "k": 182,
+     "n": 250,
+     "p": 0.728,
+     "lo": 0.66969832089097,
+     "hi": 0.7794006447632017
+    },
+    "k256": {
+     "k": 172,
+     "n": 250,
+     "p": 0.688,
+     "lo": 0.6280876301153657,
+     "hi": 0.7422220433187758
+    },
+    "diff": {
+     "d": -0.04,
+     "lo": -0.084,
+     "hi": 0.004
+    },
+    "conf_q10_50_90_k64": [
+     0.48876478661552225,
+     0.9233191153659016,
+     0.999784922590376
+    ],
+    "conf_q10_50_90_k256": [
+     0.4574832853675678,
+     0.8790513539028098,
+     0.9996314958719756
+    ]
+   },
+   "accept_rf_0p7": {
+    "k64": {
+     "k": 183,
+     "n": 250,
+     "p": 0.732,
+     "lo": 0.6738883512130036,
+     "hi": 0.7830895436631711
+    },
+    "k256": {
+     "k": 172,
+     "n": 250,
+     "p": 0.688,
+     "lo": 0.6280876301153657,
+     "hi": 0.7422220433187758
+    },
+    "diff": {
+     "d": -0.044,
+     "lo": -0.088,
+     "hi": -0.004
+    },
+    "conf_q10_50_90_k64": [
+     0.5185755311990277,
+     0.9333604828286659,
+     0.9999053493722999
+    ],
+    "conf_q10_50_90_k256": [
+     0.4580918348574091,
+     0.9181763519120716,
+     0.9998416757106733
+    ]
+   },
+   "accept_v3_0p7_k32": {
+    "k": 187,
+    "n": 250,
+    "p": 0.748,
+    "lo": 0.6907047090119511,
+    "hi": 0.7977889027522356
+   },
+   "v1_rule_k32": {
+    "k": 22,
+    "n": 250,
+    "p": 0.088,
+    "lo": 0.058830921041025906,
+    "hi": 0.12963936909266374
+   },
+   "diff_k256_refit_vs_k32_v3": {
+    "d": -0.06,
+    "lo": -0.116,
+    "hi": -0.004
+   },
+   "v1_rule": {
+    "k64": {
+     "k": 22,
+     "n": 250,
+     "p": 0.088,
+     "lo": 0.058830921041025906,
+     "hi": 0.12963936909266374
+    },
+    "k256": {
+     "k": 22,
+     "n": 250,
+     "p": 0.088,
+     "lo": 0.058830921041025906,
+     "hi": 0.12963936909266374
+    },
+    "diff": {
+     "d": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    }
+   },
+   "refit_approx_roles": {
+    "64": 0,
+    "256": 0
+   }
+  },
+  "pooled-td2": {
+   "role": 2,
+   "n": 491,
+   "sanity": {
+    "pick_equals_truth": 0,
+    "truth_in_list": 0,
+    "full_eq_slots_nonzero": 0,
+    "removed_not_equal_slots_nonzero": 0
+   },
+   "accept_v3_0p7": {
+    "k64": {
+     "k": 364,
+     "n": 491,
+     "p": 0.7413441955193483,
+     "lo": 0.7008422784417532,
+     "hi": 0.7780988615109106
+    },
+    "k256": {
+     "k": 348,
+     "n": 491,
+     "p": 0.7087576374745418,
+     "lo": 0.667072951790051,
+     "hi": 0.7472010300255442
+    },
+    "diff": {
+     "d": -0.032586558044806514,
+     "lo": -0.06313645621181263,
+     "hi": 0.0
+    },
+    "conf_q10_50_90_k64": [
+     0.48300513007428103,
+     0.929498850642894,
+     0.9997655612650507
+    ],
+    "conf_q10_50_90_k256": [
+     0.46848152875706894,
+     0.8932345093666797,
+     0.9995968515861916
+    ]
+   },
+   "accept_rf_0p7": {
+    "k64": {
+     "k": 364,
+     "n": 491,
+     "p": 0.7413441955193483,
+     "lo": 0.7008422784417532,
+     "hi": 0.7780988615109106
+    },
+    "k256": {
+     "k": 356,
+     "n": 491,
+     "p": 0.725050916496945,
+     "lo": 0.6839250933437451,
+     "hi": 0.7626824675403843
+    },
+    "diff": {
+     "d": -0.016293279022403257,
+     "lo": -0.04684317718940937,
+     "hi": 0.014256619144602852
+    },
+    "conf_q10_50_90_k64": [
+     0.5143816944338525,
+     0.9458038039976401,
+     0.9998964922147371
+    ],
+    "conf_q10_50_90_k256": [
+     0.4820251683216897,
+     0.9197038369136387,
+     0.99980370306789
+    ]
+   },
+   "accept_v3_0p7_k32": {
+    "k": 369,
+    "n": 491,
+    "p": 0.7515274949083504,
+    "lo": 0.7114502417099038,
+    "hi": 0.787699385160594
+   },
+   "v1_rule_k32": {
+    "k": 40,
+    "n": 491,
+    "p": 0.0814663951120163,
+    "lo": 0.06039520075051288,
+    "hi": 0.10903598692651348
+   },
+   "diff_k256_refit_vs_k32_v3": {
+    "d": -0.026476578411405296,
+    "lo": -0.06313645621181263,
+    "hi": 0.010183299389002037
+   },
+   "v1_rule": {
+    "k64": {
+     "k": 40,
+     "n": 491,
+     "p": 0.0814663951120163,
+     "lo": 0.06039520075051288,
+     "hi": 0.10903598692651348
+    },
+    "k256": {
+     "k": 40,
+     "n": 491,
+     "p": 0.0814663951120163,
+     "lo": 0.06039520075051288,
+     "hi": 0.10903598692651348
+    },
+    "diff": {
+     "d": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    }
+   },
+   "refit_approx_roles": {
+    "64": 0,
+    "256": 0
+   }
+  },
+  "pooled-td3": {
+   "role": 3,
+   "n": 491,
+   "sanity": {
+    "pick_equals_truth": 0,
+    "truth_in_list": 0,
+    "full_eq_slots_nonzero": 0,
+    "removed_not_equal_slots_nonzero": 0
+   },
+   "accept_v3_0p7": {
+    "k64": {
+     "k": 387,
+     "n": 491,
+     "p": 0.7881873727087576,
+     "lo": 0.749879716175621,
+     "hi": 0.8220204635990787
+    },
+    "k256": {
+     "k": 359,
+     "n": 491,
+     "p": 0.7311608961303462,
+     "lo": 0.690261221431366,
+     "hi": 0.7684714316034637
+    },
+    "diff": {
+     "d": -0.05702647657841141,
+     "lo": -0.08757637474541752,
+     "hi": -0.028513238289205704
+    },
+    "conf_q10_50_90_k64": [
+     0.5605031501016432,
+     0.94131120968844,
+     0.9999271134700738
+    ],
+    "conf_q10_50_90_k256": [
+     0.5000149289996514,
+     0.9103051699384448,
+     0.9998259956837297
+    ]
+   },
+   "accept_rf_0p7": {
+    "k64": {
+     "k": 394,
+     "n": 491,
+     "p": 0.8024439918533605,
+     "lo": 0.7649362629531492,
+     "hi": 0.835255798506518
+    },
+    "k256": {
+     "k": 364,
+     "n": 491,
+     "p": 0.7413441955193483,
+     "lo": 0.7008422784417532,
+     "hi": 0.7780988615109106
+    },
+    "diff": {
+     "d": -0.06109979633401222,
+     "lo": -0.09368635437881874,
+     "hi": -0.03054989816700611
+    },
+    "conf_q10_50_90_k64": [
+     0.5926290286835679,
+     0.9536396494736054,
+     0.9999674476762673
+    ],
+    "conf_q10_50_90_k256": [
+     0.5219869160423523,
+     0.9334131150559132,
+     0.999925130152767
+    ]
+   },
+   "accept_v3_0p7_k32": {
+    "k": 389,
+    "n": 491,
+    "p": 0.7922606924643585,
+    "lo": 0.7541747632265562,
+    "hi": 0.8258088113152772
+   },
+   "v1_rule_k32": {
+    "k": 41,
+    "n": 491,
+    "p": 0.0835030549898167,
+    "lo": 0.062148196437257594,
+    "hi": 0.11132468862333551
+   },
+   "diff_k256_refit_vs_k32_v3": {
+    "d": -0.05091649694501019,
+    "lo": -0.09368635437881874,
+    "hi": -0.010183299389002037
+   },
+   "v1_rule": {
+    "k64": {
+     "k": 40,
+     "n": 491,
+     "p": 0.0814663951120163,
+     "lo": 0.06039520075051288,
+     "hi": 0.10903598692651348
+    },
+    "k256": {
+     "k": 39,
+     "n": 491,
+     "p": 0.07942973523421588,
+     "lo": 0.05864651673071743,
+     "hi": 0.10674297356274214
+    },
+    "diff": {
+     "d": -0.002036659877800407,
+     "lo": -0.006109979633401222,
+     "hi": 0.0
+    }
+   },
+   "refit_approx_roles": {
+    "64": 0,
+    "256": 0
    }
   }
  },
@@ -3627,10 +4341,100 @@
     "groups": 125,
     "per_group_s": 21.64,
     "overlapped_with": [
-     "vb05-td3-k256-a1"
+     "vb05-td3-k256-a1",
+     "am02-td3-k256-a1"
+    ],
+    "eval_busy_seen": false
+   },
+   "am02-td3-k256-a1": {
+    "wall_s": 2687.4,
+    "paused_s": 0.0,
+    "groups": 125,
+    "per_group_s": 21.5,
+    "overlapped_with": [
+     "vb05-td3-k256-a2",
+     "am02-td3-k256-a2"
+    ],
+    "eval_busy_seen": false
+   },
+   "am02-td3-k256-a2": {
+    "wall_s": 2672.1,
+    "paused_s": 0.0,
+    "groups": 125,
+    "per_group_s": 21.38,
+    "overlapped_with": [
+     "am02-td3-k256-a1",
+     "vb05-td2-k256-a1"
+    ],
+    "eval_busy_seen": false
+   },
+   "vb05-td2-k256-a1": {
+    "wall_s": 1125.9,
+    "paused_s": 0.0,
+    "groups": 125,
+    "per_group_s": 9.01,
+    "overlapped_with": [
+     "am02-td3-k256-a2",
+     "vb05-td2-k256-a2"
+    ],
+    "eval_busy_seen": false
+   },
+   "vb05-td2-k256-a2": {
+    "wall_s": 1261.1,
+    "paused_s": 0.0,
+    "groups": 125,
+    "per_group_s": 10.09,
+    "overlapped_with": [
+     "vb05-td2-k256-a1",
+     "am02-td2-k256-a1"
+    ],
+    "eval_busy_seen": false
+   },
+   "am02-td2-k256-a1": {
+    "wall_s": 1381.6,
+    "paused_s": 0.0,
+    "groups": 125,
+    "per_group_s": 11.05,
+    "overlapped_with": [
+     "vb05-td2-k256-a2",
+     "am02-td2-k256-a2"
+    ],
+    "eval_busy_seen": false
+   },
+   "am02-td2-k256-a2": {
+    "wall_s": 1306.6,
+    "paused_s": 0.0,
+    "groups": 125,
+    "per_group_s": 10.45,
+    "overlapped_with": [
+     "am02-td2-k256-a1"
     ],
     "eval_busy_seen": false
    }
+  },
+  "timing_blocks_s": {
+   "64": [
+    138.556234419,
+    148.107056066
+   ],
+   "256": [
+    297.366017021,
+    287.91148914
+   ]
+  },
+  "timing_per_group_s": {
+   "64": 9.56,
+   "256": 19.51
+  },
+  "timing_increase_k256_over_k64": 1.042,
+  "timing_extra_s_per_candidate_per_role": 0.0259,
+  "timing_job": {
+   "start": "2026-12-04T08:08:54Z",
+   "end": "2026-12-04T08:23:40Z",
+   "eval_busy_seen": false,
+   "overlapped_with": [
+    "am02-td2-k256-a2"
+   ]
   },
   "analyse_phase_timing_per_group_s": {
    "timing_am02_k32_per_group_s": 6.62,
@@ -3669,7 +4473,18 @@
   "pooled-role3 v3 accepted / correct|acc": "0.984 -> 0.978 (-0.0061 [-0.0143, +0.0000]) / 0.969 -> 0.983 (+0.0144 [+0.0041, +0.0266])",
   "pooled-role3 refit accepted / correct|acc": "0.982 -> 0.982 (+0.0000 [-0.0061, +0.0061]) / 0.969 -> 0.979 (+0.0104 [+0.0001, +0.0211])",
   "vb05-td3 truth-deleted acceptance v3": "195/241 = 0.809 [0.755, 0.854] -> 181/241 = 0.751 [0.693, 0.801] (paired -0.0581 [-0.1037, -0.0166])",
-  "vb05-td3 truth-deleted acceptance refit": "198/241 = 0.822 [0.768, 0.865] -> 183/241 = 0.759 [0.702, 0.809] (paired -0.0622 [-0.1120, -0.0166])"
+  "vb05-td3 truth-deleted acceptance refit": "198/241 = 0.822 [0.768, 0.865] -> 183/241 = 0.759 [0.702, 0.809] (paired -0.0622 [-0.1120, -0.0166])",
+  "am02-td3 truth-deleted acceptance v3": "192/250 = 0.768 [0.712, 0.816] -> 178/250 = 0.712 [0.653, 0.765] (paired -0.0560 [-0.0960, -0.0160])",
+  "am02-td3 truth-deleted acceptance refit": "196/250 = 0.784 [0.729, 0.831] -> 181/250 = 0.724 [0.666, 0.776] (paired -0.0600 [-0.1040, -0.0200])",
+  "vb05-td2 truth-deleted acceptance v3": "182/241 = 0.755 [0.697, 0.805] -> 176/241 = 0.730 [0.671, 0.782] (paired -0.0249 [-0.0705, +0.0207])",
+  "vb05-td2 truth-deleted acceptance refit": "181/241 = 0.751 [0.693, 0.801] -> 184/241 = 0.763 [0.706, 0.813] (paired +0.0124 [-0.0290, +0.0539])",
+  "am02-td2 truth-deleted acceptance v3": "182/250 = 0.728 [0.670, 0.779] -> 172/250 = 0.688 [0.628, 0.742] (paired -0.0400 [-0.0840, +0.0040])",
+  "am02-td2 truth-deleted acceptance refit": "183/250 = 0.732 [0.674, 0.783] -> 172/250 = 0.688 [0.628, 0.742] (paired -0.0440 [-0.0880, -0.0040])",
+  "pooled-td2 truth-deleted acceptance v3": "364/491 = 0.741 [0.701, 0.778] -> 348/491 = 0.709 [0.667, 0.747] (paired -0.0326 [-0.0631, +0.0000])",
+  "pooled-td2 truth-deleted acceptance refit": "364/491 = 0.741 [0.701, 0.778] -> 356/491 = 0.725 [0.684, 0.763] (paired -0.0163 [-0.0468, +0.0143])",
+  "pooled-td3 truth-deleted acceptance v3": "387/491 = 0.788 [0.750, 0.822] -> 359/491 = 0.731 [0.690, 0.768] (paired -0.0570 [-0.0876, -0.0285])",
+  "pooled-td3 truth-deleted acceptance refit": "394/491 = 0.802 [0.765, 0.835] -> 364/491 = 0.741 [0.701, 0.778] (paired -0.0611 [-0.0937, -0.0305])",
+  "cost per group (timing job, K=64 / K=256)": "9.56 s / 19.51 s (+104%)"
  },
  "inputs_sha256": {
   "work/dec03-rerank/model-v3-signed-nostatic.pkl": "33327126991e8ffa0da81bc3a7094f2444cdd1007d14461b236b11de6e467c6f",
@@ -3680,7 +4495,7 @@
   "examples/dec03/v4-k64/wider_run.py": "72a420ce077d35454863dbbe97ea95ba5f4268e69600bbee18b2a8317aab4842",
   "examples/dec03/v4-k64/wider_timing.sh": "2da8e154e28845e064f1e15c4a53265175fa3881e7ef8f27fc8a607c20f01f82",
   "examples/dec03/v4-k64/analyse.py": "42cbd7dd3a3e34c35f94753a2183b11cd61562b41c8489681d842bb8d810bc5e",
-  "work/v4-k64/wider/jobs.jsonl": "76a68bfb7b0e1b45c3a3709ee67b74314f4074f3dc67f8b89a9982fc8cc8c180",
+  "work/v4-k64/wider/jobs.jsonl": "d98c799446f290487186b7feb96e9ec6777331541c0e881a62c8e35a7029c208",
   "work/v4-k64/wider/vb05/joint256-a1.npz": "e9ef79d9a07251c3545507433b20a3df413dd340fbaefca835f9f521fa7757e9",
   "work/v4-k64/wider/vb05/joint256-a2.npz": "43642062b8800b15d03a709921038a1c4b6260e8b8d2bbd827048aaed6fdd0b3",
   "work/v4-k64/wider/vb05/joint64e-a1.npz": "7b00588fd5d433f573d3a7e4e8201c582d2f738e9ca1b1f96b4a67eabe3fe286",
@@ -3698,7 +4513,33 @@
   "work/v4-k64/wider/vb05-td3/joint64e-a1.npz": "681e996444398c17e73fab70eecd2f7309e77caeaee53631822b822485386139",
   "work/v4-k64/wider/vb05-td3/joint64e-a2.npz": "bfeb59467bcb6e3bb8a7c895423531db5f1ebe93232fb5dfb1e6b03e232715bf",
   "work/v4-k64/vb05-td3/joint64-a.npz": "f47007e185c7a51952a9992894e96f4baeab26d37b0d2cd6510057f3b076f098",
-  "work/v4-k64/analyse/feat-vb05-td3.pkl": "450aa9e70e2eb53bf258d8e678de506600e6188e2ae2d2e906301841a65b118d"
+  "work/v4-k64/analyse/feat-vb05-td3.pkl": "450aa9e70e2eb53bf258d8e678de506600e6188e2ae2d2e906301841a65b118d",
+  "work/v4-k64/wider/am02-td3/joint256-a1.npz": "fea678ce1432f5a9706f0e578a2eff427c5d702f737e00d5678ec03841735316",
+  "work/v4-k64/wider/am02-td3/joint256-a2.npz": "c74834df72d2c8e62a4bf89609bd203c5a5e1569a7b18b0d67354b7cc7f70d73",
+  "work/v4-k64/wider/am02-td3/joint64e-a1.npz": "7a2a0795a6c0151ed2eb43c71b0973a6c9598bb6752f01176cae1366890add7a",
+  "work/v4-k64/wider/am02-td3/joint64e-a2.npz": "8acfb52fe94a5afc774c77321b770aa5bc5c9a5e7ef4db519c1bb4fe9cf31fa4",
+  "work/v4-k64/am02-td3/joint64-a.npz": "97a123caf9371861748e3b39a427e46411915968b470997c76d99eee3191d52b",
+  "work/v4-k64/analyse/feat-am02-td3.pkl": "cb2c02cbcaf00424a9df4461dbef2833bea63c90f4f7af04d20c4abc819a1694",
+  "work/v4-k64/wider/vb05-td2/joint256-a1.npz": "c6eeb4a5b73b849d8cae42112207e53fed1174e67089f5d2c8651c197eb93874",
+  "work/v4-k64/wider/vb05-td2/joint256-a2.npz": "c0eead9cafc559d0b2aa5e20d95031f9e8465bdcef03bb580790852d9b5b9ca2",
+  "work/v4-k64/wider/vb05-td2/joint64e-a1.npz": "f21f125a77c3b690a8fa5d43669881d8813512dd5855db2d3ef7ebe5a1af345f",
+  "work/v4-k64/wider/vb05-td2/joint64e-a2.npz": "de12f0744f6b3e51d29dbcfa8f63f795ecee7699b09c686ab70b005b0faaedbb",
+  "work/v4-k64/vb05-td2/joint64-a.npz": "cd4bd4bae0287ad753cb61866e441409c939617b63d5b6a9941c3b43271f40cc",
+  "work/v4-k64/analyse/feat-vb05-td2.pkl": "a127cd9c90318174974c897da0152e5292a56434f26c7d9a8a616d38a661c236",
+  "work/v4-k64/wider/am02-td2/joint256-a1.npz": "ee31f2397382c4339d30cf48d9ccecd8e61138da525b64b808d77da645e36b47",
+  "work/v4-k64/wider/am02-td2/joint256-a2.npz": "bfc0b34b1022d072fb72c880450862fc6c407325e506cfbccf7cea6fcfadb125",
+  "work/v4-k64/wider/am02-td2/joint64e-a1.npz": "1915b7d0796950a7a3356ce7b5c01a7d5f4c603c2b4d08626c3700357fb8d0d3",
+  "work/v4-k64/wider/am02-td2/joint64e-a2.npz": "76cd8693c238a061f439b47a0a939c904a5f73a37e17ca1d93561ff211077abb",
+  "work/v4-k64/am02-td2/joint64-a.npz": "22050de5a60653f0856b6ea1d19187fd9e34c4c9264648d169d148f8c6b8fe5f",
+  "work/v4-k64/analyse/feat-am02-td2.pkl": "67c7e4f518376f3c87ff1e6488663f2a44a714663680cc9622ab35231697d86f",
+  "work/v4-k64/wider/fixup/am02-g31-e64.npz": "19b242f6d1f5a9a65f1859a1dd5c3c0808de914eb47803afd84534a5c3384ae8",
+  "work/v4-k64/wider/fixup/am02-g31.npz": "48d7ea9e17476f515229b39f9340097ac91e441cb31d2d3ef23eb9934a1611e6",
+  "work/v4-k64/wider/fixup/am02-td3-g31-e64.npz": "a3f87f19436693ad8a5b50a4c1320575d25ad2155547edb404a69fda2ff6874a",
+  "work/v4-k64/wider/fixup/am02-td3-g31.npz": "e2e0ca0b56d65c8dedae725ad61019f2c09e41d3bf77c50f599c6850289bb65a",
+  "work/v4-k64/wider/fixup/vb05-g95-e64.npz": "b0c871a090ebbd0d57e5f690e5fa4426735a488018790ab96a58a1c1e1895783",
+  "work/v4-k64/wider/fixup/vb05-g95.npz": "8104acada3baca6c4f9bc5349002f3ccca0d578a895b12e50e26cb78fad99355",
+  "work/v4-k64/wider/fixup/vb05-td3-g95-e64.npz": "1ad05deaed705a2a281d5ed191ef9402b13ea5e092802a7a324eaa3a2b2077f5",
+  "work/v4-k64/wider/fixup/vb05-td3-g95.npz": "b89341bce7418d7d0dc117c418da2ddeddc7fa1c92b4da1367b1768f4877f125"
  },
  "report_lines": [
   "v4-k64 wider phase: K=64 (emulated, exact) against K=256, roles 2 and 3, first 250 groups of each set (--skip 0 --groups 250; jobs a1 = groups 0-124, a2 = 125-249)",
@@ -3706,9 +4547,15 @@
   "   vb05: emulated K=64 vs measure-phase work/v4-k64/vb05/joint64-a.npz: same records True (482), 25 fields, differ []; x_e_ consistent True; truth rank equal True; K=64 track roles 1",
   "   am02: emulated K=64 vs measure-phase work/v4-k64/am02/joint64-a.npz: same records True (500), 25 fields, differ []; x_e_ consistent True; truth rank equal True; K=64 track roles 0",
   "   vb05-td3: emulated K=64 vs measure-phase work/v4-k64/vb05-td3/joint64-a.npz: same records True (482), 25 fields, differ []; x_e_ consistent True; truth rank equal True; K=64 track roles 1",
-  "   vb05: x_e_F vs analyse feat pickle {'records': 482, 'top_equal': 482, 'max_abs_feature_diff': 1.0231815394945443e-12}; v3 offline {64: {'max_abs_util_diff_vs_in_run': None, 'v3_picks_equal_in_run': 482, 'records': 482, 'max_abs_conf_diff_vs_in_run': 0.0}, 256: {'max_abs_util_diff_vs_in_run': 0.0, 'v3_picks_equal_in_run': 482, 'records': 482, 'max_abs_conf_diff_vs_in_run': 0.0}}; refit fixups {64: {'applied': 0, 'remaining_approx': 0}, 256: {'applied': 0, 'remaining_approx': 1}}",
-  "   am02: x_e_F vs analyse feat pickle {'records': 500, 'top_equal': 500, 'max_abs_feature_diff': 1.1368683772161603e-12}; v3 offline {64: {'max_abs_util_diff_vs_in_run': None, 'v3_picks_equal_in_run': 500, 'records': 500, 'max_abs_conf_diff_vs_in_run': 0.0}, 256: {'max_abs_util_diff_vs_in_run': 0.0, 'v3_picks_equal_in_run': 500, 'records': 500, 'max_abs_conf_diff_vs_in_run': 0.0}}; refit fixups {64: {'applied': 0, 'remaining_approx': 0}, 256: {'applied': 0, 'remaining_approx': 1}}",
-  "   vb05-td3: x_e_F vs analyse feat pickle {'records': 241, 'top_equal': 241, 'max_abs_feature_diff': 9.094947017729282e-13}; v3 offline {64: {'max_abs_util_diff_vs_in_run': None, 'v3_picks_equal_in_run': 482, 'records': 482, 'max_abs_conf_diff_vs_in_run': 0.0}, 256: {'max_abs_util_diff_vs_in_run': 0.0, 'v3_picks_equal_in_run': 482, 'records': 482, 'max_abs_conf_diff_vs_in_run': 0.0}}; refit fixups {64: {'applied': 0, 'remaining_approx': 0}, 256: {'applied': 0, 'remaining_approx': 1}}",
+  "   am02-td3: emulated K=64 vs measure-phase work/v4-k64/am02-td3/joint64-a.npz: same records True (500), 25 fields, differ []; x_e_ consistent True; truth rank equal True; K=64 track roles 0",
+  "   vb05-td2: emulated K=64 vs measure-phase work/v4-k64/vb05-td2/joint64-a.npz: same records True (241), 25 fields, differ []; x_e_ consistent True; truth rank equal True; K=64 track roles 0",
+  "   am02-td2: emulated K=64 vs measure-phase work/v4-k64/am02-td2/joint64-a.npz: same records True (250), 25 fields, differ []; x_e_ consistent True; truth rank equal True; K=64 track roles 0",
+  "   vb05: x_e_F vs analyse feat pickle {'records': 482, 'top_equal': 482, 'max_abs_feature_diff': 1.0231815394945443e-12}; v3 offline {64: {'max_abs_util_diff_vs_in_run': None, 'v3_picks_equal_in_run': 482, 'records': 482, 'max_abs_conf_diff_vs_in_run': 0.0}, 256: {'max_abs_util_diff_vs_in_run': 0.0, 'v3_picks_equal_in_run': 482, 'records': 482, 'max_abs_conf_diff_vs_in_run': 0.0}}; refit fixups {64: {'applied': 0, 'remaining_approx': 0}, 256: {'applied': 1, 'remaining_approx': 0}}",
+  "   am02: x_e_F vs analyse feat pickle {'records': 500, 'top_equal': 500, 'max_abs_feature_diff': 1.1368683772161603e-12}; v3 offline {64: {'max_abs_util_diff_vs_in_run': None, 'v3_picks_equal_in_run': 500, 'records': 500, 'max_abs_conf_diff_vs_in_run': 0.0}, 256: {'max_abs_util_diff_vs_in_run': 0.0, 'v3_picks_equal_in_run': 500, 'records': 500, 'max_abs_conf_diff_vs_in_run': 0.0}}; refit fixups {64: {'applied': 0, 'remaining_approx': 0}, 256: {'applied': 1, 'remaining_approx': 0}}",
+  "   vb05-td3: x_e_F vs analyse feat pickle {'records': 241, 'top_equal': 241, 'max_abs_feature_diff': 9.094947017729282e-13}; v3 offline {64: {'max_abs_util_diff_vs_in_run': None, 'v3_picks_equal_in_run': 482, 'records': 482, 'max_abs_conf_diff_vs_in_run': 0.0}, 256: {'max_abs_util_diff_vs_in_run': 0.0, 'v3_picks_equal_in_run': 482, 'records': 482, 'max_abs_conf_diff_vs_in_run': 0.0}}; refit fixups {64: {'applied': 0, 'remaining_approx': 0}, 256: {'applied': 1, 'remaining_approx': 0}}",
+  "   am02-td3: x_e_F vs analyse feat pickle {'records': 250, 'top_equal': 250, 'max_abs_feature_diff': 1.1368683772161603e-12}; v3 offline {64: {'max_abs_util_diff_vs_in_run': None, 'v3_picks_equal_in_run': 500, 'records': 500, 'max_abs_conf_diff_vs_in_run': 0.0}, 256: {'max_abs_util_diff_vs_in_run': 0.0, 'v3_picks_equal_in_run': 500, 'records': 500, 'max_abs_conf_diff_vs_in_run': 0.0}}; refit fixups {64: {'applied': 0, 'remaining_approx': 0}, 256: {'applied': 1, 'remaining_approx': 0}}",
+  "   vb05-td2: x_e_F vs analyse feat pickle {'records': 241, 'top_equal': 241, 'max_abs_feature_diff': 7.389644451905042e-13}; v3 offline {64: {'max_abs_util_diff_vs_in_run': None, 'v3_picks_equal_in_run': 241, 'records': 241, 'max_abs_conf_diff_vs_in_run': 0.0}, 256: {'max_abs_util_diff_vs_in_run': 0.0, 'v3_picks_equal_in_run': 241, 'records': 241, 'max_abs_conf_diff_vs_in_run': 0.0}}; refit fixups {64: {'applied': 0, 'remaining_approx': 0}, 256: {'applied': 0, 'remaining_approx': 0}}",
+  "   am02-td2: x_e_F vs analyse feat pickle {'records': 250, 'top_equal': 250, 'max_abs_feature_diff': 9.663381206337363e-13}; v3 offline {64: {'max_abs_util_diff_vs_in_run': None, 'v3_picks_equal_in_run': 250, 'records': 250, 'max_abs_conf_diff_vs_in_run': 0.0}, 256: {'max_abs_util_diff_vs_in_run': 0.0, 'v3_picks_equal_in_run': 250, 'records': 250, 'max_abs_conf_diff_vs_in_run': 0.0}}; refit fixups {64: {'applied': 0, 'remaining_approx': 0}, 256: {'applied': 0, 'remaining_approx': 0}}",
   "== paired K=64 -> K=256 (normal runs); acc = conf >= 0.7",
   "-- vb05 role 2 (n 241)",
   "   truth_in_list: K=64 238/241 = 0.988 [0.964, 0.996]  K=256 239/241 = 0.992 [0.970, 0.998]  paired +0.0041 [+0.0000, +0.0124]  fixed/lost 1/0 p 1",
@@ -3740,7 +4587,7 @@
   "       correct|rej K=64 1/6 = 0.167 [0.030, 0.564] K=256 1/6 = 0.167 [0.030, 0.564];  natural misses accepted K=64 10/14 = 0.714 [0.454, 0.883] K=256 5/9 = 0.556 [0.267, 0.811]",
   "   K=32 v3 (frozen, same groups): truth in list 224/241 = 0.929 [0.890, 0.955] top-1 222/241 = 0.921 [0.880, 0.949] acc 236/241 = 0.979 [0.952, 0.991] c|acc 222/236 = 0.941 [0.903, 0.964]",
   "       top-1 K=256 v3 - K=32 v3 +0.0249 [+0.0083, +0.0456] (6/0); K=256 refit - K=32 v3 +0.0249 [+0.0083, +0.0456] (6/0); c|acc K=256 refit - K=32 v3 +0.0253 [+0.0042, +0.0502]",
-  "   newly listed {'n': 5, 'truth_rank': [77, 89, 112, 157, 189], 'correct_v3_k256': 4, 'correct_refit_k256': 4};  refit approx {'64': 0, '256': 1};  wrong picks tied with truth {'v3_k64': 0, 'v3_k256': 0, 'rf_k64': 0, 'rf_k256': 0}",
+  "   newly listed {'n': 5, 'truth_rank': [77, 89, 112, 157, 189], 'correct_v3_k256': 4, 'correct_refit_k256': 4};  refit approx {'64': 0, '256': 0};  wrong picks tied with truth {'v3_k64': 0, 'v3_k256': 0, 'rf_k64': 0, 'rf_k256': 0}",
   "     {'model': 'v3', 'gid': 22, 'role': 3, 'change': 'fixed', 'truth_rank': 112, 'conf64': 0.9945849819627175, 'conf256': 0.9999999808162042, 'pick256_table_rank': 112}",
   "     {'model': 'v3', 'gid': 116, 'role': 3, 'change': 'fixed', 'truth_rank': 77, 'conf64': 0.7755774291050754, 'conf256': 0.9999999991429396, 'pick256_table_rank': 77}",
   "     {'model': 'v3', 'gid': 220, 'role': 3, 'change': 'fixed', 'truth_rank': 157, 'conf64': 0.9961563591740432, 'conf256': 0.999999999887534, 'pick256_table_rank': 157}",
@@ -3777,7 +4624,7 @@
   "       correct|rej K=64 1/3 = 0.333 [0.061, 0.792] K=256 1/3 = 0.333 [0.061, 0.792];  natural misses accepted K=64 2/2 = 1.000 [0.342, 1.000] K=256 1/1 = 1.000 [0.207, 1.000]",
   "   K=32 v3 (frozen, same groups): truth in list 248/250 = 0.992 [0.971, 0.998] top-1 245/250 = 0.980 [0.954, 0.991] acc 248/250 = 0.992 [0.971, 0.998] c|acc 245/248 = 0.988 [0.965, 0.996]",
   "       top-1 K=256 v3 - K=32 v3 +0.0040 [+0.0000, +0.0120] (1/0); K=256 refit - K=32 v3 +0.0040 [+0.0000, +0.0120] (1/0); c|acc K=256 refit - K=32 v3 +0.0040 [-0.0001, +0.0122]",
-  "   newly listed {'n': 1, 'truth_rank': [116], 'correct_v3_k256': 1, 'correct_refit_k256': 1};  refit approx {'64': 0, '256': 1};  wrong picks tied with truth {'v3_k64': 2, 'v3_k256': 2, 'rf_k64': 2, 'rf_k256': 2}",
+  "   newly listed {'n': 1, 'truth_rank': [116], 'correct_v3_k256': 1, 'correct_refit_k256': 1};  refit approx {'64': 0, '256': 0};  wrong picks tied with truth {'v3_k64': 2, 'v3_k256': 2, 'rf_k64': 2, 'rf_k256': 2}",
   "     {'model': 'v3', 'gid': 214, 'role': 3, 'change': 'fixed', 'truth_rank': 116, 'conf64': 0.9944761352031912, 'conf256': 0.9863654034374781, 'pick256_table_rank': 116}",
   "     {'model': 'rf', 'gid': 214, 'role': 3, 'change': 'fixed', 'truth_rank': 116, 'conf64': 0.9972687209841621, 'conf256': 0.986010278233297, 'pick256_table_rank': 116}",
   "-- synthetic pooled role 2 (n 491)",
@@ -3811,7 +4658,7 @@
   "       correct|rej K=64 2/9 = 0.222 [0.063, 0.547] K=256 2/9 = 0.222 [0.063, 0.547];  natural misses accepted K=64 12/16 = 0.750 [0.505, 0.898] K=256 6/10 = 0.600 [0.313, 0.832]",
   "   K=32 v3 (frozen, same groups): truth in list 472/491 = 0.961 [0.940, 0.975] top-1 467/491 = 0.951 [0.928, 0.967] acc 484/491 = 0.986 [0.971, 0.993] c|acc 467/484 = 0.965 [0.944, 0.978]",
   "       top-1 K=256 v3 - K=32 v3 +0.0143 [+0.0041, +0.0265] (7/0); K=256 refit - K=32 v3 +0.0143 [+0.0041, +0.0265] (7/0); c|acc K=256 refit - K=32 v3 +0.0144 [+0.0023, +0.0269]",
-  "   newly listed {'n': 6, 'truth_rank': [77, 89, 112, 116, 157, 189], 'correct_v3_k256': 5, 'correct_refit_k256': 5};  refit approx {'64': 0, '256': 2};  wrong picks tied with truth {'v3_k64': 2, 'v3_k256': 2, 'rf_k64': 2, 'rf_k256': 2}",
+  "   newly listed {'n': 6, 'truth_rank': [77, 89, 112, 116, 157, 189], 'correct_v3_k256': 5, 'correct_refit_k256': 5};  refit approx {'64': 0, '256': 0};  wrong picks tied with truth {'v3_k64': 2, 'v3_k256': 2, 'rf_k64': 2, 'rf_k256': 2}",
   "     {'model': 'v3', 'gid': 22, 'role': 3, 'change': 'fixed', 'truth_rank': 112, 'conf64': 0.9945849819627175, 'conf256': 0.9999999808162042, 'pick256_table_rank': 112}",
   "     {'model': 'v3', 'gid': 116, 'role': 3, 'change': 'fixed', 'truth_rank': 77, 'conf64': 0.7755774291050754, 'conf256': 0.9999999991429396, 'pick256_table_rank': 77}",
   "     {'model': 'v3', 'gid': 220, 'role': 3, 'change': 'fixed', 'truth_rank': 157, 'conf64': 0.9961563591740432, 'conf256': 0.999999999887534, 'pick256_table_rank': 157}",
@@ -3835,10 +4682,29 @@
   "-- vb05-td3 role 3 n 241  sanity {'pick_equals_truth': 0, 'truth_in_list': 0, 'full_eq_slots_nonzero': 0, 'removed_not_equal_slots_nonzero': 0}  role 2 = normal run: {'role2_records': 241, 'mismatches': 0}",
   "   v3 at 0.7: K=64 195/241 = 0.809 [0.755, 0.854]  K=256 181/241 = 0.751 [0.693, 0.801]  paired -0.0581 [-0.1037, -0.0166]  conf q10/50/90 [0.582, 0.931, 1.0] -> [0.498, 0.916, 1.0]",
   "   rf at 0.7: K=64 198/241 = 0.822 [0.768, 0.865]  K=256 183/241 = 0.759 [0.702, 0.809]  paired -0.0622 [-0.1120, -0.0166]  conf q10/50/90 [0.598, 0.952, 1.0] -> [0.508, 0.934, 1.0]",
-  "   v1 rule (v1 pick): K=64 18/241 = 0.075 [0.048, 0.115]  K=256 17/241 = 0.071 [0.045, 0.110]  paired -0.0041 [-0.0124, +0.0000];  refit approx roles {'64': 0, '256': 1}",
+  "   v1 rule (v1 pick): K=64 18/241 = 0.075 [0.048, 0.115]  K=256 17/241 = 0.071 [0.045, 0.110]  paired -0.0041 [-0.0124, +0.0000];  refit approx roles {'64': 0, '256': 0}",
   "   K=32 v3 at 0.7 (frozen, same groups): 200/241 = 0.830 [0.777, 0.872]; K=256 refit - K=32 v3 -0.0705 [-0.1286, -0.0124]; v1 rule K=32 18/241 = 0.075 [0.048, 0.115]",
+  "-- am02-td3 role 3 n 250  sanity {'pick_equals_truth': 0, 'truth_in_list': 0, 'full_eq_slots_nonzero': 0, 'removed_not_equal_slots_nonzero': 0}  role 2 = normal run: {'role2_records': 250, 'mismatches': 0}",
+  "   v3 at 0.7: K=64 192/250 = 0.768 [0.712, 0.816]  K=256 178/250 = 0.712 [0.653, 0.765]  paired -0.0560 [-0.0960, -0.0160]  conf q10/50/90 [0.549, 0.946, 1.0] -> [0.511, 0.908, 1.0]",
+  "   rf at 0.7: K=64 196/250 = 0.784 [0.729, 0.831]  K=256 181/250 = 0.724 [0.666, 0.776]  paired -0.0600 [-0.1040, -0.0200]  conf q10/50/90 [0.587, 0.957, 1.0] -> [0.528, 0.932, 1.0]",
+  "   v1 rule (v1 pick): K=64 22/250 = 0.088 [0.059, 0.130]  K=256 22/250 = 0.088 [0.059, 0.130]  paired +0.0000 [+0.0000, +0.0000];  refit approx roles {'64': 0, '256': 0}",
+  "   K=32 v3 at 0.7 (frozen, same groups): 189/250 = 0.756 [0.699, 0.805]; K=256 refit - K=32 v3 -0.0320 [-0.0920, +0.0280]; v1 rule K=32 23/250 = 0.092 [0.062, 0.134]",
+  "-- vb05-td2 role 2 n 241  sanity {'pick_equals_truth': 0, 'truth_in_list': 0, 'full_eq_slots_nonzero': 0, 'removed_not_equal_slots_nonzero': 0}",
+  "   v3 at 0.7: K=64 182/241 = 0.755 [0.697, 0.805]  K=256 176/241 = 0.730 [0.671, 0.782]  paired -0.0249 [-0.0705, +0.0207]  conf q10/50/90 [0.476, 0.931, 1.0] -> [0.485, 0.906, 0.999]",
+  "   rf at 0.7: K=64 181/241 = 0.751 [0.693, 0.801]  K=256 184/241 = 0.763 [0.706, 0.813]  paired +0.0124 [-0.0290, +0.0539]  conf q10/50/90 [0.501, 0.955, 1.0] -> [0.506, 0.921, 1.0]",
+  "   v1 rule (v1 pick): K=64 18/241 = 0.075 [0.048, 0.115]  K=256 18/241 = 0.075 [0.048, 0.115]  paired +0.0000 [+0.0000, +0.0000];  refit approx roles {'64': 0, '256': 0}",
+  "   K=32 v3 at 0.7 (frozen, same groups): 182/241 = 0.755 [0.697, 0.805]; K=256 refit - K=32 v3 +0.0083 [-0.0415, +0.0581]; v1 rule K=32 18/241 = 0.075 [0.048, 0.115]",
+  "-- am02-td2 role 2 n 250  sanity {'pick_equals_truth': 0, 'truth_in_list': 0, 'full_eq_slots_nonzero': 0, 'removed_not_equal_slots_nonzero': 0}",
+  "   v3 at 0.7: K=64 182/250 = 0.728 [0.670, 0.779]  K=256 172/250 = 0.688 [0.628, 0.742]  paired -0.0400 [-0.0840, +0.0040]  conf q10/50/90 [0.489, 0.923, 1.0] -> [0.457, 0.879, 1.0]",
+  "   rf at 0.7: K=64 183/250 = 0.732 [0.674, 0.783]  K=256 172/250 = 0.688 [0.628, 0.742]  paired -0.0440 [-0.0880, -0.0040]  conf q10/50/90 [0.519, 0.933, 1.0] -> [0.458, 0.918, 1.0]",
+  "   v1 rule (v1 pick): K=64 22/250 = 0.088 [0.059, 0.130]  K=256 22/250 = 0.088 [0.059, 0.130]  paired +0.0000 [+0.0000, +0.0000];  refit approx roles {'64': 0, '256': 0}",
+  "   K=32 v3 at 0.7 (frozen, same groups): 187/250 = 0.748 [0.691, 0.798]; K=256 refit - K=32 v3 -0.0600 [-0.1160, -0.0040]; v1 rule K=32 22/250 = 0.088 [0.059, 0.130]",
+  "-- pooled td2 v3 at 0.7: K=64 364/491 = 0.741 [0.701, 0.778]  K=256 348/491 = 0.709 [0.667, 0.747]  paired -0.0326 [-0.0631, +0.0000]",
+  "-- pooled td2 rf at 0.7: K=64 364/491 = 0.741 [0.701, 0.778]  K=256 356/491 = 0.725 [0.684, 0.763]  paired -0.0163 [-0.0468, +0.0143]",
+  "-- pooled td3 v3 at 0.7: K=64 387/491 = 0.788 [0.750, 0.822]  K=256 359/491 = 0.731 [0.690, 0.768]  paired -0.0570 [-0.0876, -0.0285]",
+  "-- pooled td3 rf at 0.7: K=64 394/491 = 0.802 [0.765, 0.835]  K=256 364/491 = 0.741 [0.701, 0.778]  paired -0.0611 [-0.0937, -0.0305]",
   "== cost",
-  "   {\"jobs\": {\"vb05-k256-a1\": {\"wall_s\": 2297.1, \"paused_s\": 0.0, \"groups\": 125, \"per_group_s\": 18.38, \"overlapped_with\": [\"vb05-k256-a2\"], \"eval_busy_seen\": false}, \"vb05-k256-a2\": {\"wall_s\": 2432.2, \"paused_s\": 0.0, \"groups\": 125, \"per_group_s\": 19.46, \"overlapped_with\": [\"vb05-k256-a1\", \"am02-k256-a1\"], \"eval_busy_seen\": false}, \"am02-k256-a1\": {\"wall_s\": 2551.8, \"paused_s\": 0.0, \"groups\": 125, \"per_group_s\": 20.41, \"overlapped_with\": [\"vb05-k256-a2\", \"am02-k256-a2\"], \"eval_busy_seen\": false}, \"am02-k256-a2\": {\"wall_s\": 2612.4, \"paused_s\": 0.0, \"groups\": 125, \"per_group_s\": 20.9, \"overlapped_with\": [\"am02-k256-a1\", \"vb05-td3-k256-a1\"], \"eval_busy_seen\": false}, \"vb05-td3-k256-a1\": {\"wall_s\": 2614.8, \"paused_s\": 0.0, \"groups\": 125, \"per_group_s\": 20.92, \"overlapped_with\": [\"am02-k256-a2\", \"vb05-td3-k256-a2\"], \"eval_busy_seen\": false}, \"vb05-td3-k256-a2\": {\"wall_s\": 2704.5, \"paused_s\": 0.0, \"groups\": 125, \"per_group_s\": 21.64, \"overlapped_with\": [\"vb05-td3-k256-a1\"], \"eval_busy_seen\": false}}, \"analyse_phase_timing_per_group_s\": {\"timing_am02_k32_per_group_s\": 6.62, \"timing_am02_k64_per_group_s\": 8.16}}",
+  "   {\"jobs\": {\"vb05-k256-a1\": {\"wall_s\": 2297.1, \"paused_s\": 0.0, \"groups\": 125, \"per_group_s\": 18.38, \"overlapped_with\": [\"vb05-k256-a2\"], \"eval_busy_seen\": false}, \"vb05-k256-a2\": {\"wall_s\": 2432.2, \"paused_s\": 0.0, \"groups\": 125, \"per_group_s\": 19.46, \"overlapped_with\": [\"vb05-k256-a1\", \"am02-k256-a1\"], \"eval_busy_seen\": false}, \"am02-k256-a1\": {\"wall_s\": 2551.8, \"paused_s\": 0.0, \"groups\": 125, \"per_group_s\": 20.41, \"overlapped_with\": [\"vb05-k256-a2\", \"am02-k256-a2\"], \"eval_busy_seen\": false}, \"am02-k256-a2\": {\"wall_s\": 2612.4, \"paused_s\": 0.0, \"groups\": 125, \"per_group_s\": 20.9, \"overlapped_with\": [\"am02-k256-a1\", \"vb05-td3-k256-a1\"], \"eval_busy_seen\": false}, \"vb05-td3-k256-a1\": {\"wall_s\": 2614.8, \"paused_s\": 0.0, \"groups\": 125, \"per_group_s\": 20.92, \"overlapped_with\": [\"am02-k256-a2\", \"vb05-td3-k256-a2\"], \"eval_busy_seen\": false}, \"vb05-td3-k256-a2\": {\"wall_s\": 2704.5, \"paused_s\": 0.0, \"groups\": 125, \"per_group_s\": 21.64, \"overlapped_with\": [\"vb05-td3-k256-a1\", \"am02-td3-k256-a1\"], \"eval_busy_seen\": false}, \"am02-td3-k256-a1\": {\"wall_s\": 2687.4, \"paused_s\": 0.0, \"groups\": 125, \"per_group_s\": 21.5, \"overlapped_with\": [\"vb05-td3-k256-a2\", \"am02-td3-k256-a2\"], \"eval_busy_seen\": false}, \"am02-td3-k256-a2\": {\"wall_s\": 2672.1, \"paused_s\": 0.0, \"groups\": 125, \"per_group_s\": 21.38, \"overlapped_with\": [\"am02-td3-k256-a1\", \"vb05-td2-k256-a1\"], \"eval_busy_seen\": false}, \"vb05-td2-k256-a1\": {\"wall_s\": 1125.9, \"paused_s\": 0.0, \"groups\": 125, \"per_group_s\": 9.01, \"overlapped_with\": [\"am02-td3-k256-a2\", \"vb05-td2-k256-a2\"], \"eval_busy_seen\": false}, \"vb05-td2-k256-a2\": {\"wall_s\": 1261.1, \"paused_s\": 0.0, \"groups\": 125, \"per_group_s\": 10.09, \"overlapped_with\": [\"vb05-td2-k256-a1\", \"am02-td2-k256-a1\"], \"eval_busy_seen\": false}, \"am02-td2-k256-a1\": {\"wall_s\": 1381.6, \"paused_s\": 0.0, \"groups\": 125, \"per_group_s\": 11.05, \"overlapped_with\": [\"vb05-td2-k256-a2\", \"am02-td2-k256-a2\"], \"eval_busy_seen\": false}, \"am02-td2-k256-a2\": {\"wall_s\": 1306.6, \"paused_s\": 0.0, \"groups\": 125, \"per_group_s\": 10.45, \"overlapped_with\": [\"am02-td2-k256-a1\"], \"eval_busy_seen\": false}}, \"timing_blocks_s\": {\"64\": [138.556234419, 148.107056066], \"256\": [297.366017021, 287.91148914]}, \"timing_per_group_s\": {\"64\": 9.56, \"256\": 19.51}, \"timing_increase_k256_over_k64\": 1.042, \"timing_extra_s_per_candidate_per_role\": 0.0259, \"timing_job\": {\"start\": \"2026-12-04T08:08:54Z\", \"end\": \"2026-12-04T08:23:40Z\", \"eval_busy_seen\": false, \"overlapped_with\": [\"am02-td2-k256-a2\"]}, \"analyse_phase_timing_per_group_s\": {\"timing_am02_k32_per_group_s\": 6.62, \"timing_am02_k64_per_group_s\": 8.16}}",
   "== headline",
   "   vb05-role2 truth in list: 0.988 -> 0.992 (+0.0041 [+0.0000, +0.0124])",
   "   vb05-role2 top-1 v3: 0.934 -> 0.938 (+0.0041 [+0.0000, +0.0124], fixed/lost 1/0, McNemar p 1)",
@@ -3871,6 +4737,17 @@
   "   pooled-role3 v3 accepted / correct|acc: 0.984 -> 0.978 (-0.0061 [-0.0143, +0.0000]) / 0.969 -> 0.983 (+0.0144 [+0.0041, +0.0266])",
   "   pooled-role3 refit accepted / correct|acc: 0.982 -> 0.982 (+0.0000 [-0.0061, +0.0061]) / 0.969 -> 0.979 (+0.0104 [+0.0001, +0.0211])",
   "   vb05-td3 truth-deleted acceptance v3: 195/241 = 0.809 [0.755, 0.854] -> 181/241 = 0.751 [0.693, 0.801] (paired -0.0581 [-0.1037, -0.0166])",
-  "   vb05-td3 truth-deleted acceptance refit: 198/241 = 0.822 [0.768, 0.865] -> 183/241 = 0.759 [0.702, 0.809] (paired -0.0622 [-0.1120, -0.0166])"
+  "   vb05-td3 truth-deleted acceptance refit: 198/241 = 0.822 [0.768, 0.865] -> 183/241 = 0.759 [0.702, 0.809] (paired -0.0622 [-0.1120, -0.0166])",
+  "   am02-td3 truth-deleted acceptance v3: 192/250 = 0.768 [0.712, 0.816] -> 178/250 = 0.712 [0.653, 0.765] (paired -0.0560 [-0.0960, -0.0160])",
+  "   am02-td3 truth-deleted acceptance refit: 196/250 = 0.784 [0.729, 0.831] -> 181/250 = 0.724 [0.666, 0.776] (paired -0.0600 [-0.1040, -0.0200])",
+  "   vb05-td2 truth-deleted acceptance v3: 182/241 = 0.755 [0.697, 0.805] -> 176/241 = 0.730 [0.671, 0.782] (paired -0.0249 [-0.0705, +0.0207])",
+  "   vb05-td2 truth-deleted acceptance refit: 181/241 = 0.751 [0.693, 0.801] -> 184/241 = 0.763 [0.706, 0.813] (paired +0.0124 [-0.0290, +0.0539])",
+  "   am02-td2 truth-deleted acceptance v3: 182/250 = 0.728 [0.670, 0.779] -> 172/250 = 0.688 [0.628, 0.742] (paired -0.0400 [-0.0840, +0.0040])",
+  "   am02-td2 truth-deleted acceptance refit: 183/250 = 0.732 [0.674, 0.783] -> 172/250 = 0.688 [0.628, 0.742] (paired -0.0440 [-0.0880, -0.0040])",
+  "   pooled-td2 truth-deleted acceptance v3: 364/491 = 0.741 [0.701, 0.778] -> 348/491 = 0.709 [0.667, 0.747] (paired -0.0326 [-0.0631, +0.0000])",
+  "   pooled-td2 truth-deleted acceptance refit: 364/491 = 0.741 [0.701, 0.778] -> 356/491 = 0.725 [0.684, 0.763] (paired -0.0163 [-0.0468, +0.0143])",
+  "   pooled-td3 truth-deleted acceptance v3: 387/491 = 0.788 [0.750, 0.822] -> 359/491 = 0.731 [0.690, 0.768] (paired -0.0570 [-0.0876, -0.0285])",
+  "   pooled-td3 truth-deleted acceptance refit: 394/491 = 0.802 [0.765, 0.835] -> 364/491 = 0.741 [0.701, 0.778] (paired -0.0611 [-0.0937, -0.0305])",
+  "   cost per group (timing job, K=64 / K=256): 9.56 s / 19.51 s (+104%)"
  ]
 }
