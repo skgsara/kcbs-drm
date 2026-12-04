@@ -188,10 +188,13 @@ No recording was opened. Only these receipt fields were read: `started_utc`, `sa
 - **Recording.** The four session-3 loops ran from 00:25:00 to 04:05:25 into `work/cap-dec03/raw-s3`.
   - Files: 15 / 14 (JL1EDU 6140 / 6100) and 12 / 12 (Edogawa 6140 / 6100).
   - Every finished receipt kept real time: its wall clock ran 1.3–4.8 s past its sample count.
-  - JL1EDU closed its stream ("ConnectionClosedError: no close frame received or sent") 10 times
-    across the two loops, at about 01:09, 01:35, 02:02, 03:02 and five times after 03:42. At 02:02 and
-    03:02 both loops dropped together. Edogawa dropped once on 6140, at about 01:37. Each loop
+  - Each drop showed as "ConnectionClosedError: no close frame received or sent", and each loop
     restarted in about 4 s.
+    - JL1EDU dropped 11 times across its two loops:
+      - 6100: 01:09:43, 02:02:35, 03:02:36, 03:51:25, 04:02:39.
+      - 6140: 01:35:18, 02:02:34, 03:02:37, 03:46:12, 03:53:09, 04:02:38.
+      - At 02:02, 03:02 and 04:02 both loops dropped together.
+    - Edogawa dropped 3 times: 6140 at 01:36:58, 6100 at 01:43:20, 6140 at 03:55:31.
   - No receipt shows any other error. No loop was restarted by hand.
 - **Start.** `work/cap-dec03/run-s3.sh` (operational, not a protocol file) waited for 04:05 and for
   all four loops to exit (04:05:25). It then ran the registered commands in amendment 2's order.
@@ -218,7 +221,8 @@ No recording was opened. Only these receipt fields were read: `started_utc`, `sa
   - **Segment drift after a drop.** `record_loop.sh` starts each new segment 3 s after the last one
     ends. So once one loop of a receiver drops, its segments start at different times from its
     partner's for the rest of the session, and the 10 s stamp-match rule no longer pairs them.
-    - Edogawa: one 6140 drop at 01:37 left its 8 later segments (2 h 28 min) unpaired.
+    - Edogawa: the 6140 drop at 01:36:58 and the 6100 drop at 01:43:20 left the two loops starting
+      segments about 6 min apart. So all 8 later 6140 segments (2 h 28 min) went unpaired.
     - JL1EDU: 5 segments were lost this way.
     - In session 3 this cost nothing scoreable, since the carrier was absent anyway. In session 4 it
       could.
