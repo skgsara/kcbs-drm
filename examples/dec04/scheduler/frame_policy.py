@@ -34,11 +34,12 @@ def mode_class(mode):
 
     acelp     0x50-0x9f except 0x70-0x77: SWB GEN/VOI TBE, TRA, AUD(GSC), the NB/WB *0 modes, SWB BWE
     inactive  0x70-0x77: SWB INA(GSC), still ACELP-coded (keyed_listen.is_acelp counts it as ACELP)
-    tcx20     MDCT modes (index >= 29) with bit 2 set (0xfc-0xff on KCBS)
-    hq        MDCT modes with bit 2 clear (0xf8-0xfb on KCBS)
-    other     everything else; on KCBS mostly WB ACELP modes 0x28-0x4f (bandwidth switching), which
-              appear in exact role-0 words (about 5% of received slots on two session-2 captures);
-              no measurement of their hidden bytes exists, so roles 1-3 conceal them
+    tcx20     MDCT modes (index >= 29) with bit 2 set (on KCBS mostly 0xfc-0xff; 0xf7 also seen on DEV)
+    hq        MDCT modes with bit 2 clear (on KCBS mostly 0xf8-0xfb; 0xf0, 0xf2 also seen on DEV)
+    other     everything else; on DEV 12:46 the WB ACELP modes 0x28-0x4f (bandwidth switching). Role 0
+              of a keyed group is exact whatever its class; no measurement of their hidden bytes exists,
+              so roles 1-3 conceal them: 5.9% and 7.3% of received slots on s2 Edogawa 22:00 and
+              s2 JL1EDU (examples/dec04/scheduler/results.md)
     """
     m = int(mode)
     index = m >> 3

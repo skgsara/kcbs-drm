@@ -1,12 +1,14 @@
 # Per-frame scheduling: design note (development, integration only)
 
 **What this is.** It joins the existing receiver pieces into one path. Each 20 ms slot gets one
-treatment, chosen from the slot's role, its clear mode byte and the evidence available. The pieces are
-reused unchanged:
-- `scripts/keyed_listen.py` (exact role 0, role-1 fill);
+treatment, chosen from the slot's role, its clear mode byte and the evidence available. It builds on:
+- `scripts/keyed_listen.py` (exact role 0, role-1 fill), reused unchanged;
 - the frozen v3 hidden-role listener (`examples/dec03/live-v2/hidden_listen_v2.py` with
-  `model-v3-signed-nostatic.pkl`, [protocol](../../dec03/live-v3/protocol.md));
-- the concealment of everything else.
+  `model-v3-signed-nostatic.pkl`, [protocol](../../dec03/live-v3/protocol.md)). It is run unchanged as
+  a subprocess for its solver outputs, and its word builder `syn_listen.stream` is reused unchanged.
+  Its group splice is re-implemented per slot in `scheduler.py`. Tests and stream hashes show the
+  re-implementation equal to the original;
+- the decoder's concealment of everything else.
 
 **What it is not.** It is not an evaluation. Nothing here is registered or frozen, and nothing is
 scored against held-out data. No figure in this note is new evidence about any listener. Every number
@@ -31,9 +33,9 @@ Code: [`frame_policy.py`](frame_policy.py) (pure policy), [`scheduler.py`](sched
 |---|---|---|
 | ACELP | 0x50–0x9f except 0x70–0x77 (SWB GEN/VOI TBE, TRA, AUD, BWE) | about 29% (GEN TBE 16.1, VOI TBE 9.1, TRA 3.1, AUD 0.5) |
 | inactive | 0x70–0x77 (SWB INA, GSC-coded ACELP) | 9.9% |
-| TCX20 | MDCT modes with bit 2 set (0xfc–0xff on KCBS) | 34.7% |
-| HQ | MDCT modes with bit 2 clear (0xf8–0xfb on KCBS) | 26.5% |
-| other | anything else; on KCBS mostly WB ACELP modes 0x28–0x4f | all roles, share of received slots: about 0.2% on DEV, but 7.9% and 9.7% on s2 Edogawa 22:00 and s2 JL1EDU (this step's logs) |
+| TCX20 | MDCT modes with bit 2 set (on KCBS mostly 0xfc–0xff) | 34.7% |
+| HQ | MDCT modes with bit 2 clear (on KCBS mostly 0xf8–0xfb) | 26.5% |
+| other | anything else; on DEV 12:46, WB ACELP modes 0x28–0x4f | all roles, share of received slots: about 0.2% on DEV, but 7.9% and 9.7% on s2 Edogawa 22:00 and s2 JL1EDU (this step's logs) |
 
 ACELP and inactive together are exactly `keyed_listen.is_acelp` (0x50 ≤ mode < 0xa0). A unit test
 checks this over all 256 bytes, so the scheduler treats them as the existing listeners do.

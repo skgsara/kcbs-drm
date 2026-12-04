@@ -55,14 +55,32 @@ Switches:
   `--hidden`, the hidden run's report must name this model, or the scheduler refuses. For gates v3 and
   all, it also refuses a report that names no model, or a `joint.npz` with no confidences. Its
   `report.json` records the model hash.
+  - A missing model file is refused, and so is a file at the default path that does not hash to the
+    frozen v3 model (`33327126…`). Any other model only draws a warning.
+  - **What the model check proves.** The frozen `hidden_listen_v2.py` reuses an existing
+    `joint.npz`, `pitch.npy` and `gain.npy` in its output directory. It writes `model_sha256` from the
+    `--model` of its latest run. So the check proves which model that run named, not which model made
+    a reused `joint.npz`. That is a limit of the frozen listener, which is left unchanged.
+  - Every hidden run here started in an empty directory, with one exception: November 28's run was
+    restarted after its gain solver failed for want of the EVS source. It reused the `joint.npz` and
+    `pitch.npy` that the same command, with the same model, had just written.
 - `--role1-gain off` keeps role 1's gain key out of everything: the role-1 fill words, and the role-2
-  solved words, which start from the role-1 word.
+  solved words, which start from the role-1 word. The `gain_solved` column still records whether the
+  solver found a key.
+- `--hidden` with `--gate none` and role-1 gain off is ignored, with a warning: no solver output is
+  used.
 - `--python`: the solver interpreter. The default is `python3`.
+
+`OUT` must not exist, or must be an empty directory; it is created only after the input checks pass.
+`regress.py` exits non-zero when any bit-exact check fails.
 
 Outputs in `OUT/`:
 - `scheduled.192` and `scheduled.wav` (32 kHz);
 - `decisions.csv`, one row per slot, with columns `slot, t_s, counter, role, mode, mode_class,
-  received, keyed, live, lsf_solved, v1_pass, v3_conf, gain_solved, treatment, reason`;
+  received, keyed, live, lsf_solved, v1_pass, v3_conf, gain_solved, treatment, reason`.
+  - Under the default `--gate none` with role-1 gain off, no solver output is loaded. `live`,
+    `lsf_solved`, `v1_pass` and `gain_solved` are then 0, and `v3_conf` is empty, in every row.
+  - Unreceived slots have an empty `mode` and `mode_class`;
 - `report.json`, with:
   - the treatment counts overall and by reason;
   - the counts by role × mode class, which cover received slots only;
@@ -176,7 +194,8 @@ How to read the table:
   - Both are acceptance, not accuracy. On live broadcast there is no truth for hidden roles (see
     DESIGN.md on the null).
 - **Words every gate conceals by class.** These are TCX20, HQ and 'other' words in roles 1–3. The
-  'other' words are WB ACELP modes 0x28–0x4f. The counts cover all received slots, keyed or not, and
+  'other' words are WB ACELP modes 0x28–0x4f on DEV 12:46, the only recording whose bytes were
+  inspected. The counts cover all received slots, keyed or not, and
   are given as a share of all received slots. Role 0 of a keyed group is exact whatever its class.
   The full table is in [results.md](results.md).
   - **TCX20 and HQ:** 62.5% on DEV 04:48 (mostly music), 38.6% on DEV 12:46, 17.5% on s2 Edogawa
