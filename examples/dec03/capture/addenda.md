@@ -237,13 +237,15 @@ No recording was opened. Only these receipt fields were read: `started_utc`, `sa
   - So a loop that restarts after a drop is back in step with its partner at the next boundary.
   - The evaluation, its rules, thresholds and window, the receivers, frequencies, times and run order
     are unchanged.
-  - Restarts use the registered START.
+  - Restarts use the registered START. The amendment also sets switch, partial-loss and fallback
+    rules for session 4.
 - **Why.** Session 3 lost every Edogawa 6140 segment after 01:37, and 5 of 15 at JL1EDU, to the frozen
   loop's stamp drift after single drops (section above).
 - **How it was decided.**
   - An external design consult recommended it in this form, if the tests passed by 10:05.
   - The scripts were tested on a simulated clock (55 cases) and with a stub recorder in real time.
-  - A live dry run on 5000/10000 kHz (07:45–08:08 UTC) met every criterion fixed in advance.
+  - A live dry run on 5000/10000 kHz (07:45–08:08 UTC) met every criterion fixed in advance but one:
+    an unplanned receiver close at 08:02:45 left two error receipts.
   - Independent reviewers checked timing, pairing against the frozen loop, and deployment. Their
     confirmed findings are fixed or disclosed in the amendment.
 - **The switch.** Between 10:05 and 10:15 UTC the amendment-2 session-4 waiter is stopped by PID, and
