@@ -182,3 +182,43 @@ No recording was opened. Only these receipt fields were read: `started_utc`, `sa
   - `work/venv-rec` with websockets 15.0.1; `pcm_v4.py`, Dream and the EVS binaries present;
     `work/venv311` intact.
   - No file, rule, threshold or input changed.
+
+## Session 3: both runs give no evaluation (2026-12-04, 04:05–04:07 UTC)
+
+- **Recording.** The four session-3 loops ran from 00:25:00 to 04:05:25 into `work/cap-dec03/raw-s3`.
+  - Files: 15 / 14 (JL1EDU 6140 / 6100) and 12 / 12 (Edogawa 6140 / 6100).
+  - Every finished receipt kept real time: its wall clock ran 1.3–4.8 s past its sample count.
+  - JL1EDU closed its stream ("ConnectionClosedError: no close frame received or sent") 10 times
+    across the two loops, at about 01:09, 01:35, 02:02, 03:02 and five times after 03:42. At 02:02 and
+    03:02 both loops dropped together. Edogawa dropped once on 6140, at about 01:37. Each loop
+    restarted in about 4 s.
+  - No receipt shows any other error. No loop was restarted by hand.
+- **Start.** `work/cap-dec03/run-s3.sh` (operational, not a protocol file) waited for 04:05 and for
+  all four loops to exit (04:05:25). It then ran the registered commands in amendment 2's order.
+- **Session 3 JL1EDU** (`run_capture_eval2.sh work/cap-dec03/raw-s3 20261204T002000Z
+  20261204T041000Z work/cap-dec03/eval-s3`). It ran 04:05:25–04:06:28 and **exited 3: no usable
+  segment.** By 6140 segment:
+  - 002500Z: the KCBS carrier was 40.18 dB over the median but 2.71 dB below another carrier.
+  - 004507Z, and every segment from 020239Z to 034255Z (7 in all): the KCBS carrier was at or below
+    the median, −5.06 to −0.15 dB.
+  - 010513Z: its 6100 partner ended 930 s early (a drop).
+  - 012520Z, 013524Z, 015530Z, 034617Z, 035313Z: no 6100 partner within 10 s.
+  - 040243Z: 137 s, under the 140 s minimum.
+- **Session 3 Edogawa** (the same command with `work/cap-dec03/eval-s3-edo edo`). It ran because
+  JL1EDU gave no evaluation, from 04:06:28 to 04:07:02, and **exited 3: no usable segment.**
+  - 002500Z: 44.55 dB over the median but 4.89 dB below another carrier.
+  - 004508Z, 010513Z, 012518Z: the KCBS carrier was −8.08 to +3.28 dB over the median.
+  - All 8 later segments, 013704Z to 035537Z: no 6100 partner within 10 s.
+- **Session 3 therefore gives no evaluation.** Session 4 (10:25–13:58 UTC, armed by the
+  `start_session.sh` waiter since 23:58) is the last registered session.
+- **Reading (descriptive, decides nothing).**
+  - From about 00:45 UTC (09:45 KST) onward, neither receiver showed KCBS's 6100 kHz carrier above
+    the noise in any screened segment. That fits daytime absorption at 6 MHz over this path, or the
+    carrier being off. Session 4 is in the KST evening.
+  - **Segment drift after a drop.** `record_loop.sh` starts each new segment 3 s after the last one
+    ends. So once one loop of a receiver drops, its segments start at different times from its
+    partner's for the rest of the session, and the 10 s stamp-match rule no longer pairs them.
+    - Edogawa: one 6140 drop at 01:37 left its 8 later segments (2 h 28 min) unpaired.
+    - JL1EDU: 5 segments were lost this way.
+    - In session 3 this cost nothing scoreable, since the carrier was absent anyway. In session 4 it
+      could.
