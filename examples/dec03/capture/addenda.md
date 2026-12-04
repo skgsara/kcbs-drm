@@ -262,6 +262,11 @@ No recording was opened. Only these receipt fields were read: `started_utc`, `sa
 - **Relaunched at 09:36 UTC.** The waiter was relaunched with amendment 2's exact command and the
   registered START, as after the 23:56 restart. Its log reports the same start and end times as
   before. The earlier log is kept as `start-s4.before-restart2.log`.
-- **The switch** is unchanged. It is made at 10:05–10:15 against the relaunched waiter (PID 259).
+- **A second restart at about 09:46 UTC** stopped the relaunched waiter (PID 259) in the same way.
+  - It was relaunched at 09:46:57 with the same command, and is now PID 179.
+  - Its earlier log is kept as `start-s4.before-restart3.log`.
+  - Both restarts followed idle periods of about 10–25 minutes. A background watcher process now keeps
+    the session active.
+- **The switch** is unchanged. It is made at 10:05–10:15 against the relaunched waiter.
   - At 09:36 the switch's read-only preflight passed against PID 259.
   - The recorder environment (`work/venv-rec`, websockets 15.0.1) is intact.
