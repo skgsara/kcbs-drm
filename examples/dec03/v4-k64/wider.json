@@ -86,6 +86,46 @@
      "remaining_approx": 1
     }
    }
+  },
+  "vb05-td3": {
+   "records": 482,
+   "measure_records": 482,
+   "same_records": true,
+   "fields_compared": 25,
+   "fields_differ": [],
+   "x_e_consistent": true,
+   "truth_rank_equal_where_state_same": true,
+   "k64_track_roles": 1,
+   "measure_file": "work/v4-k64/vb05-td3/joint64-a.npz",
+   "feature_check_vs_analyse_feat_pkl": {
+    "records": 241,
+    "top_equal": 241,
+    "max_abs_feature_diff": 9.094947017729282e-13
+   },
+   "v3_offline_check": {
+    "64": {
+     "max_abs_util_diff_vs_in_run": null,
+     "v3_picks_equal_in_run": 482,
+     "records": 482,
+     "max_abs_conf_diff_vs_in_run": 0.0
+    },
+    "256": {
+     "max_abs_util_diff_vs_in_run": 0.0,
+     "v3_picks_equal_in_run": 482,
+     "records": 482,
+     "max_abs_conf_diff_vs_in_run": 0.0
+    }
+   },
+   "refit_fixups": {
+    "64": {
+     "applied": 0,
+     "remaining_approx": 0
+    },
+    "256": {
+     "applied": 0,
+     "remaining_approx": 1
+    }
+   }
   }
  },
  "paired": {
@@ -3403,7 +3443,128 @@
    }
   ]
  },
- "nulls": {},
+ "nulls": {
+  "vb05-td3": {
+   "role": 3,
+   "n": 241,
+   "sanity": {
+    "pick_equals_truth": 0,
+    "truth_in_list": 0,
+    "full_eq_slots_nonzero": 0,
+    "removed_not_equal_slots_nonzero": 0
+   },
+   "accept_v3_0p7": {
+    "k64": {
+     "k": 195,
+     "n": 241,
+     "p": 0.8091286307053942,
+     "lo": 0.754814199155827,
+     "hi": 0.853742516696381
+    },
+    "k256": {
+     "k": 181,
+     "n": 241,
+     "p": 0.7510373443983402,
+     "lo": 0.6927914301140636,
+     "hi": 0.8014056344370584
+    },
+    "diff": {
+     "d": -0.058091286307053944,
+     "lo": -0.1037344398340249,
+     "hi": -0.016597510373443983
+    },
+    "conf_q10_50_90_k64": [
+     0.5815898920659152,
+     0.931204261245211,
+     0.9999412214480674
+    ],
+    "conf_q10_50_90_k256": [
+     0.49771150662983316,
+     0.9158447883731244,
+     0.9997455553371556
+    ]
+   },
+   "accept_rf_0p7": {
+    "k64": {
+     "k": 198,
+     "n": 241,
+     "p": 0.8215767634854771,
+     "lo": 0.76830824922648,
+     "hi": 0.8647541061902465
+    },
+    "k256": {
+     "k": 183,
+     "n": 241,
+     "p": 0.7593360995850622,
+     "lo": 0.7015655984682045,
+     "hi": 0.8089685591259297
+    },
+    "diff": {
+     "d": -0.06224066390041494,
+     "lo": -0.11203319502074689,
+     "hi": -0.016597510373443983
+    },
+    "conf_q10_50_90_k64": [
+     0.5984577650799586,
+     0.9524147656117053,
+     0.9999846028309037
+    ],
+    "conf_q10_50_90_k256": [
+     0.5083209588674438,
+     0.9341629682254218,
+     0.9998905006488428
+    ]
+   },
+   "accept_v3_0p7_k32": {
+    "k": 200,
+    "n": 241,
+    "p": 0.8298755186721992,
+    "lo": 0.7773504157710093,
+    "hi": 0.8720490326887297
+   },
+   "v1_rule_k32": {
+    "k": 18,
+    "n": 241,
+    "p": 0.07468879668049792,
+    "lo": 0.047763131422600615,
+    "hi": 0.1149608501230191
+   },
+   "diff_k256_refit_vs_k32_v3": {
+    "d": -0.07053941908713693,
+    "lo": -0.12863070539419086,
+    "hi": -0.012448132780082987
+   },
+   "v1_rule": {
+    "k64": {
+     "k": 18,
+     "n": 241,
+     "p": 0.07468879668049792,
+     "lo": 0.047763131422600615,
+     "hi": 0.1149608501230191
+    },
+    "k256": {
+     "k": 17,
+     "n": 241,
+     "p": 0.07053941908713693,
+     "lo": 0.04450414356351977,
+     "hi": 0.11005129146059377
+    },
+    "diff": {
+     "d": -0.004149377593360996,
+     "lo": -0.012448132780082987,
+     "hi": 0.0
+    }
+   },
+   "refit_approx_roles": {
+    "64": 0,
+    "256": 1
+   },
+   "role2_equals_normal_run": {
+    "role2_records": 241,
+    "mismatches": 0
+   }
+  }
+ },
  "cost": {
   "jobs": {
    "vb05-k256-a1": {
@@ -3444,7 +3605,29 @@
     "groups": 125,
     "per_group_s": 20.9,
     "overlapped_with": [
-     "am02-k256-a1"
+     "am02-k256-a1",
+     "vb05-td3-k256-a1"
+    ],
+    "eval_busy_seen": false
+   },
+   "vb05-td3-k256-a1": {
+    "wall_s": 2614.8,
+    "paused_s": 0.0,
+    "groups": 125,
+    "per_group_s": 20.92,
+    "overlapped_with": [
+     "am02-k256-a2",
+     "vb05-td3-k256-a2"
+    ],
+    "eval_busy_seen": false
+   },
+   "vb05-td3-k256-a2": {
+    "wall_s": 2704.5,
+    "paused_s": 0.0,
+    "groups": 125,
+    "per_group_s": 21.64,
+    "overlapped_with": [
+     "vb05-td3-k256-a1"
     ],
     "eval_busy_seen": false
    }
@@ -3453,6 +3636,40 @@
    "timing_am02_k32_per_group_s": 6.62,
    "timing_am02_k64_per_group_s": 8.16
   }
+ },
+ "headline": {
+  "vb05-role2 truth in list": "0.988 -> 0.992 (+0.0041 [+0.0000, +0.0124])",
+  "vb05-role2 top-1 v3": "0.934 -> 0.938 (+0.0041 [+0.0000, +0.0124], fixed/lost 1/0, McNemar p 1)",
+  "vb05-role2 top-1 refit": "0.934 -> 0.934 (+0.0000 [-0.0124, +0.0124], fixed/lost 1/1, McNemar p 1)",
+  "vb05-role2 v3 accepted / correct|acc": "0.971 -> 0.963 (-0.0083 [-0.0207, +0.0000]) / 0.949 -> 0.953 (+0.0039 [-0.0006, +0.0124])",
+  "vb05-role2 refit accepted / correct|acc": "0.971 -> 0.967 (-0.0041 [-0.0124, +0.0000]) / 0.949 -> 0.953 (+0.0041 [-0.0006, +0.0129])",
+  "vb05-role3 truth in list": "0.942 -> 0.963 (+0.0207 [+0.0041, +0.0415])",
+  "vb05-role3 top-1 v3": "0.929 -> 0.946 (+0.0166 [+0.0041, +0.0332], fixed/lost 4/0, McNemar p 0.125)",
+  "vb05-role3 top-1 refit": "0.929 -> 0.946 (+0.0166 [+0.0041, +0.0332], fixed/lost 4/0, McNemar p 0.125)",
+  "vb05-role3 v3 accepted / correct|acc": "0.975 -> 0.967 (-0.0083 [-0.0207, +0.0000]) / 0.949 -> 0.974 (+0.0253 [+0.0083, +0.0468])",
+  "vb05-role3 refit accepted / correct|acc": "0.975 -> 0.975 (+0.0000 [-0.0124, +0.0124]) / 0.949 -> 0.966 (+0.0170 [+0.0000, +0.0382])",
+  "am02-role2 truth in list": "0.992 -> 0.992 (+0.0000 [+0.0000, +0.0000])",
+  "am02-role2 top-1 v3": "0.960 -> 0.960 (+0.0000 [+0.0000, +0.0000], fixed/lost 0/0, McNemar p 1)",
+  "am02-role2 top-1 refit": "0.960 -> 0.956 (-0.0040 [-0.0120, +0.0000], fixed/lost 0/1, McNemar p 1)",
+  "am02-role2 v3 accepted / correct|acc": "0.984 -> 0.980 (-0.0040 [-0.0120, +0.0000]) / 0.976 -> 0.976 (-0.0001 [-0.0004, +0.0000])",
+  "am02-role2 refit accepted / correct|acc": "0.988 -> 0.980 (-0.0080 [-0.0200, +0.0000]) / 0.972 -> 0.976 (+0.0039 [-0.0003, +0.0120])",
+  "am02-role3 truth in list": "0.992 -> 0.996 (+0.0040 [+0.0000, +0.0120])",
+  "am02-role3 top-1 v3": "0.980 -> 0.984 (+0.0040 [+0.0000, +0.0120], fixed/lost 1/0, McNemar p 1)",
+  "am02-role3 top-1 refit": "0.980 -> 0.984 (+0.0040 [+0.0000, +0.0120], fixed/lost 1/0, McNemar p 1)",
+  "am02-role3 v3 accepted / correct|acc": "0.992 -> 0.988 (-0.0040 [-0.0120, +0.0000]) / 0.988 -> 0.992 (+0.0040 [-0.0001, +0.0122])",
+  "am02-role3 refit accepted / correct|acc": "0.988 -> 0.988 (+0.0000 [+0.0000, +0.0000]) / 0.988 -> 0.992 (+0.0040 [+0.0000, +0.0122])",
+  "pooled-role2 truth in list": "0.990 -> 0.992 (+0.0020 [+0.0000, +0.0061])",
+  "pooled-role2 top-1 v3": "0.947 -> 0.949 (+0.0020 [+0.0000, +0.0061], fixed/lost 1/0, McNemar p 1)",
+  "pooled-role2 top-1 refit": "0.947 -> 0.945 (-0.0020 [-0.0102, +0.0041], fixed/lost 1/2, McNemar p 1)",
+  "pooled-role2 v3 accepted / correct|acc": "0.978 -> 0.971 (-0.0061 [-0.0143, +0.0000]) / 0.963 -> 0.964 (+0.0019 [-0.0003, +0.0060])",
+  "pooled-role2 refit accepted / correct|acc": "0.980 -> 0.974 (-0.0061 [-0.0143, +0.0000]) / 0.960 -> 0.964 (+0.0039 [-0.0002, +0.0102])",
+  "pooled-role3 truth in list": "0.967 -> 0.980 (+0.0122 [+0.0041, +0.0224])",
+  "pooled-role3 top-1 v3": "0.955 -> 0.965 (+0.0102 [+0.0020, +0.0204], fixed/lost 5/0, McNemar p 0.0625)",
+  "pooled-role3 top-1 refit": "0.955 -> 0.965 (+0.0102 [+0.0020, +0.0204], fixed/lost 5/0, McNemar p 0.0625)",
+  "pooled-role3 v3 accepted / correct|acc": "0.984 -> 0.978 (-0.0061 [-0.0143, +0.0000]) / 0.969 -> 0.983 (+0.0144 [+0.0041, +0.0266])",
+  "pooled-role3 refit accepted / correct|acc": "0.982 -> 0.982 (+0.0000 [-0.0061, +0.0061]) / 0.969 -> 0.979 (+0.0104 [+0.0001, +0.0211])",
+  "vb05-td3 truth-deleted acceptance v3": "195/241 = 0.809 [0.755, 0.854] -> 181/241 = 0.751 [0.693, 0.801] (paired -0.0581 [-0.1037, -0.0166])",
+  "vb05-td3 truth-deleted acceptance refit": "198/241 = 0.822 [0.768, 0.865] -> 183/241 = 0.759 [0.702, 0.809] (paired -0.0622 [-0.1120, -0.0166])"
  },
  "inputs_sha256": {
   "work/dec03-rerank/model-v3-signed-nostatic.pkl": "33327126991e8ffa0da81bc3a7094f2444cdd1007d14461b236b11de6e467c6f",
@@ -3463,7 +3680,7 @@
   "examples/dec03/v4-k64/wider_run.py": "72a420ce077d35454863dbbe97ea95ba5f4268e69600bbee18b2a8317aab4842",
   "examples/dec03/v4-k64/wider_timing.sh": "2da8e154e28845e064f1e15c4a53265175fa3881e7ef8f27fc8a607c20f01f82",
   "examples/dec03/v4-k64/analyse.py": "42cbd7dd3a3e34c35f94753a2183b11cd61562b41c8489681d842bb8d810bc5e",
-  "work/v4-k64/wider/jobs.jsonl": "c79bfbf24b445381e0f3d54681996839ababe8c4019ac98fba98a59aa491509a",
+  "work/v4-k64/wider/jobs.jsonl": "76a68bfb7b0e1b45c3a3709ee67b74314f4074f3dc67f8b89a9982fc8cc8c180",
   "work/v4-k64/wider/vb05/joint256-a1.npz": "e9ef79d9a07251c3545507433b20a3df413dd340fbaefca835f9f521fa7757e9",
   "work/v4-k64/wider/vb05/joint256-a2.npz": "43642062b8800b15d03a709921038a1c4b6260e8b8d2bbd827048aaed6fdd0b3",
   "work/v4-k64/wider/vb05/joint64e-a1.npz": "7b00588fd5d433f573d3a7e4e8201c582d2f738e9ca1b1f96b4a67eabe3fe286",
@@ -3475,15 +3692,23 @@
   "work/v4-k64/wider/am02/joint64e-a1.npz": "843fff964d6538fe2ebd0c791061012b29376b00520ec1de2cd17eb44c03b630",
   "work/v4-k64/wider/am02/joint64e-a2.npz": "3a8edce601d51f06588c238097888b7c48bb24f24e053fefd0af41cc1d3de97a",
   "work/v4-k64/am02/joint64-a.npz": "e069beb0da924e8ea373d27d4eb898ce2b942d438a6282728f77b303652e0a49",
-  "work/v4-k64/analyse/feat-am02.pkl": "98e343ff6f527351aa50dbbd9bc473754190062430acaaa8bf8692863bf581c7"
+  "work/v4-k64/analyse/feat-am02.pkl": "98e343ff6f527351aa50dbbd9bc473754190062430acaaa8bf8692863bf581c7",
+  "work/v4-k64/wider/vb05-td3/joint256-a1.npz": "6c9548c20b9ba1e2d8cdfd714877acfc1ab67198a7138aa352098ea09f6e9a3b",
+  "work/v4-k64/wider/vb05-td3/joint256-a2.npz": "77eb3e83a9ff3c2009c58bfb8cabe95377627fbfb1d6573a23ba834383c06713",
+  "work/v4-k64/wider/vb05-td3/joint64e-a1.npz": "681e996444398c17e73fab70eecd2f7309e77caeaee53631822b822485386139",
+  "work/v4-k64/wider/vb05-td3/joint64e-a2.npz": "bfeb59467bcb6e3bb8a7c895423531db5f1ebe93232fb5dfb1e6b03e232715bf",
+  "work/v4-k64/vb05-td3/joint64-a.npz": "f47007e185c7a51952a9992894e96f4baeab26d37b0d2cd6510057f3b076f098",
+  "work/v4-k64/analyse/feat-vb05-td3.pkl": "450aa9e70e2eb53bf258d8e678de506600e6188e2ae2d2e906301841a65b118d"
  },
  "report_lines": [
   "v4-k64 wider phase: K=64 (emulated, exact) against K=256, roles 2 and 3, first 250 groups of each set (--skip 0 --groups 250; jobs a1 = groups 0-124, a2 = 125-249)",
   "== checks",
   "   vb05: emulated K=64 vs measure-phase work/v4-k64/vb05/joint64-a.npz: same records True (482), 25 fields, differ []; x_e_ consistent True; truth rank equal True; K=64 track roles 1",
   "   am02: emulated K=64 vs measure-phase work/v4-k64/am02/joint64-a.npz: same records True (500), 25 fields, differ []; x_e_ consistent True; truth rank equal True; K=64 track roles 0",
+  "   vb05-td3: emulated K=64 vs measure-phase work/v4-k64/vb05-td3/joint64-a.npz: same records True (482), 25 fields, differ []; x_e_ consistent True; truth rank equal True; K=64 track roles 1",
   "   vb05: x_e_F vs analyse feat pickle {'records': 482, 'top_equal': 482, 'max_abs_feature_diff': 1.0231815394945443e-12}; v3 offline {64: {'max_abs_util_diff_vs_in_run': None, 'v3_picks_equal_in_run': 482, 'records': 482, 'max_abs_conf_diff_vs_in_run': 0.0}, 256: {'max_abs_util_diff_vs_in_run': 0.0, 'v3_picks_equal_in_run': 482, 'records': 482, 'max_abs_conf_diff_vs_in_run': 0.0}}; refit fixups {64: {'applied': 0, 'remaining_approx': 0}, 256: {'applied': 0, 'remaining_approx': 1}}",
   "   am02: x_e_F vs analyse feat pickle {'records': 500, 'top_equal': 500, 'max_abs_feature_diff': 1.1368683772161603e-12}; v3 offline {64: {'max_abs_util_diff_vs_in_run': None, 'v3_picks_equal_in_run': 500, 'records': 500, 'max_abs_conf_diff_vs_in_run': 0.0}, 256: {'max_abs_util_diff_vs_in_run': 0.0, 'v3_picks_equal_in_run': 500, 'records': 500, 'max_abs_conf_diff_vs_in_run': 0.0}}; refit fixups {64: {'applied': 0, 'remaining_approx': 0}, 256: {'applied': 0, 'remaining_approx': 1}}",
+  "   vb05-td3: x_e_F vs analyse feat pickle {'records': 241, 'top_equal': 241, 'max_abs_feature_diff': 9.094947017729282e-13}; v3 offline {64: {'max_abs_util_diff_vs_in_run': None, 'v3_picks_equal_in_run': 482, 'records': 482, 'max_abs_conf_diff_vs_in_run': 0.0}, 256: {'max_abs_util_diff_vs_in_run': 0.0, 'v3_picks_equal_in_run': 482, 'records': 482, 'max_abs_conf_diff_vs_in_run': 0.0}}; refit fixups {64: {'applied': 0, 'remaining_approx': 0}, 256: {'applied': 0, 'remaining_approx': 1}}",
   "== paired K=64 -> K=256 (normal runs); acc = conf >= 0.7",
   "-- vb05 role 2 (n 241)",
   "   truth_in_list: K=64 238/241 = 0.988 [0.964, 0.996]  K=256 239/241 = 0.992 [0.970, 0.998]  paired +0.0041 [+0.0000, +0.0124]  fixed/lost 1/0 p 1",
@@ -3607,7 +3832,45 @@
   "   am02-role3 role2_right: n 240 top-64 0.996 top-128 1.000 top-256 1.000 top-512 1.000 top-1024 1.000  K=64 misses by rank {'64-127': 1, '128-255': 0, '256-1023': 0, '>=1024': 0}",
   "   am02-role3 role2_wrong: n 10 top-64 0.900 top-128 0.900 top-256 0.900 top-512 1.000 top-1024 1.000  K=64 misses by rank {'64-127': 0, '128-255': 0, '256-1023': 1, '>=1024': 0}",
   "== truth-deleted nulls (acceptance = false-accept rate; every accepted null role is wrong)",
+  "-- vb05-td3 role 3 n 241  sanity {'pick_equals_truth': 0, 'truth_in_list': 0, 'full_eq_slots_nonzero': 0, 'removed_not_equal_slots_nonzero': 0}  role 2 = normal run: {'role2_records': 241, 'mismatches': 0}",
+  "   v3 at 0.7: K=64 195/241 = 0.809 [0.755, 0.854]  K=256 181/241 = 0.751 [0.693, 0.801]  paired -0.0581 [-0.1037, -0.0166]  conf q10/50/90 [0.582, 0.931, 1.0] -> [0.498, 0.916, 1.0]",
+  "   rf at 0.7: K=64 198/241 = 0.822 [0.768, 0.865]  K=256 183/241 = 0.759 [0.702, 0.809]  paired -0.0622 [-0.1120, -0.0166]  conf q10/50/90 [0.598, 0.952, 1.0] -> [0.508, 0.934, 1.0]",
+  "   v1 rule (v1 pick): K=64 18/241 = 0.075 [0.048, 0.115]  K=256 17/241 = 0.071 [0.045, 0.110]  paired -0.0041 [-0.0124, +0.0000];  refit approx roles {'64': 0, '256': 1}",
+  "   K=32 v3 at 0.7 (frozen, same groups): 200/241 = 0.830 [0.777, 0.872]; K=256 refit - K=32 v3 -0.0705 [-0.1286, -0.0124]; v1 rule K=32 18/241 = 0.075 [0.048, 0.115]",
   "== cost",
-  "   {\"jobs\": {\"vb05-k256-a1\": {\"wall_s\": 2297.1, \"paused_s\": 0.0, \"groups\": 125, \"per_group_s\": 18.38, \"overlapped_with\": [\"vb05-k256-a2\"], \"eval_busy_seen\": false}, \"vb05-k256-a2\": {\"wall_s\": 2432.2, \"paused_s\": 0.0, \"groups\": 125, \"per_group_s\": 19.46, \"overlapped_with\": [\"vb05-k256-a1\", \"am02-k256-a1\"], \"eval_busy_seen\": false}, \"am02-k256-a1\": {\"wall_s\": 2551.8, \"paused_s\": 0.0, \"groups\": 125, \"per_group_s\": 20.41, \"overlapped_with\": [\"vb05-k256-a2\", \"am02-k256-a2\"], \"eval_busy_seen\": false}, \"am02-k256-a2\": {\"wall_s\": 2612.4, \"paused_s\": 0.0, \"groups\": 125, \"per_group_s\": 20.9, \"overlapped_with\": [\"am02-k256-a1\"], \"eval_busy_seen\": false}}, \"analyse_phase_timing_per_group_s\": {\"timing_am02_k32_per_group_s\": 6.62, \"timing_am02_k64_per_group_s\": 8.16}}"
+  "   {\"jobs\": {\"vb05-k256-a1\": {\"wall_s\": 2297.1, \"paused_s\": 0.0, \"groups\": 125, \"per_group_s\": 18.38, \"overlapped_with\": [\"vb05-k256-a2\"], \"eval_busy_seen\": false}, \"vb05-k256-a2\": {\"wall_s\": 2432.2, \"paused_s\": 0.0, \"groups\": 125, \"per_group_s\": 19.46, \"overlapped_with\": [\"vb05-k256-a1\", \"am02-k256-a1\"], \"eval_busy_seen\": false}, \"am02-k256-a1\": {\"wall_s\": 2551.8, \"paused_s\": 0.0, \"groups\": 125, \"per_group_s\": 20.41, \"overlapped_with\": [\"vb05-k256-a2\", \"am02-k256-a2\"], \"eval_busy_seen\": false}, \"am02-k256-a2\": {\"wall_s\": 2612.4, \"paused_s\": 0.0, \"groups\": 125, \"per_group_s\": 20.9, \"overlapped_with\": [\"am02-k256-a1\", \"vb05-td3-k256-a1\"], \"eval_busy_seen\": false}, \"vb05-td3-k256-a1\": {\"wall_s\": 2614.8, \"paused_s\": 0.0, \"groups\": 125, \"per_group_s\": 20.92, \"overlapped_with\": [\"am02-k256-a2\", \"vb05-td3-k256-a2\"], \"eval_busy_seen\": false}, \"vb05-td3-k256-a2\": {\"wall_s\": 2704.5, \"paused_s\": 0.0, \"groups\": 125, \"per_group_s\": 21.64, \"overlapped_with\": [\"vb05-td3-k256-a1\"], \"eval_busy_seen\": false}}, \"analyse_phase_timing_per_group_s\": {\"timing_am02_k32_per_group_s\": 6.62, \"timing_am02_k64_per_group_s\": 8.16}}",
+  "== headline",
+  "   vb05-role2 truth in list: 0.988 -> 0.992 (+0.0041 [+0.0000, +0.0124])",
+  "   vb05-role2 top-1 v3: 0.934 -> 0.938 (+0.0041 [+0.0000, +0.0124], fixed/lost 1/0, McNemar p 1)",
+  "   vb05-role2 top-1 refit: 0.934 -> 0.934 (+0.0000 [-0.0124, +0.0124], fixed/lost 1/1, McNemar p 1)",
+  "   vb05-role2 v3 accepted / correct|acc: 0.971 -> 0.963 (-0.0083 [-0.0207, +0.0000]) / 0.949 -> 0.953 (+0.0039 [-0.0006, +0.0124])",
+  "   vb05-role2 refit accepted / correct|acc: 0.971 -> 0.967 (-0.0041 [-0.0124, +0.0000]) / 0.949 -> 0.953 (+0.0041 [-0.0006, +0.0129])",
+  "   vb05-role3 truth in list: 0.942 -> 0.963 (+0.0207 [+0.0041, +0.0415])",
+  "   vb05-role3 top-1 v3: 0.929 -> 0.946 (+0.0166 [+0.0041, +0.0332], fixed/lost 4/0, McNemar p 0.125)",
+  "   vb05-role3 top-1 refit: 0.929 -> 0.946 (+0.0166 [+0.0041, +0.0332], fixed/lost 4/0, McNemar p 0.125)",
+  "   vb05-role3 v3 accepted / correct|acc: 0.975 -> 0.967 (-0.0083 [-0.0207, +0.0000]) / 0.949 -> 0.974 (+0.0253 [+0.0083, +0.0468])",
+  "   vb05-role3 refit accepted / correct|acc: 0.975 -> 0.975 (+0.0000 [-0.0124, +0.0124]) / 0.949 -> 0.966 (+0.0170 [+0.0000, +0.0382])",
+  "   am02-role2 truth in list: 0.992 -> 0.992 (+0.0000 [+0.0000, +0.0000])",
+  "   am02-role2 top-1 v3: 0.960 -> 0.960 (+0.0000 [+0.0000, +0.0000], fixed/lost 0/0, McNemar p 1)",
+  "   am02-role2 top-1 refit: 0.960 -> 0.956 (-0.0040 [-0.0120, +0.0000], fixed/lost 0/1, McNemar p 1)",
+  "   am02-role2 v3 accepted / correct|acc: 0.984 -> 0.980 (-0.0040 [-0.0120, +0.0000]) / 0.976 -> 0.976 (-0.0001 [-0.0004, +0.0000])",
+  "   am02-role2 refit accepted / correct|acc: 0.988 -> 0.980 (-0.0080 [-0.0200, +0.0000]) / 0.972 -> 0.976 (+0.0039 [-0.0003, +0.0120])",
+  "   am02-role3 truth in list: 0.992 -> 0.996 (+0.0040 [+0.0000, +0.0120])",
+  "   am02-role3 top-1 v3: 0.980 -> 0.984 (+0.0040 [+0.0000, +0.0120], fixed/lost 1/0, McNemar p 1)",
+  "   am02-role3 top-1 refit: 0.980 -> 0.984 (+0.0040 [+0.0000, +0.0120], fixed/lost 1/0, McNemar p 1)",
+  "   am02-role3 v3 accepted / correct|acc: 0.992 -> 0.988 (-0.0040 [-0.0120, +0.0000]) / 0.988 -> 0.992 (+0.0040 [-0.0001, +0.0122])",
+  "   am02-role3 refit accepted / correct|acc: 0.988 -> 0.988 (+0.0000 [+0.0000, +0.0000]) / 0.988 -> 0.992 (+0.0040 [+0.0000, +0.0122])",
+  "   pooled-role2 truth in list: 0.990 -> 0.992 (+0.0020 [+0.0000, +0.0061])",
+  "   pooled-role2 top-1 v3: 0.947 -> 0.949 (+0.0020 [+0.0000, +0.0061], fixed/lost 1/0, McNemar p 1)",
+  "   pooled-role2 top-1 refit: 0.947 -> 0.945 (-0.0020 [-0.0102, +0.0041], fixed/lost 1/2, McNemar p 1)",
+  "   pooled-role2 v3 accepted / correct|acc: 0.978 -> 0.971 (-0.0061 [-0.0143, +0.0000]) / 0.963 -> 0.964 (+0.0019 [-0.0003, +0.0060])",
+  "   pooled-role2 refit accepted / correct|acc: 0.980 -> 0.974 (-0.0061 [-0.0143, +0.0000]) / 0.960 -> 0.964 (+0.0039 [-0.0002, +0.0102])",
+  "   pooled-role3 truth in list: 0.967 -> 0.980 (+0.0122 [+0.0041, +0.0224])",
+  "   pooled-role3 top-1 v3: 0.955 -> 0.965 (+0.0102 [+0.0020, +0.0204], fixed/lost 5/0, McNemar p 0.0625)",
+  "   pooled-role3 top-1 refit: 0.955 -> 0.965 (+0.0102 [+0.0020, +0.0204], fixed/lost 5/0, McNemar p 0.0625)",
+  "   pooled-role3 v3 accepted / correct|acc: 0.984 -> 0.978 (-0.0061 [-0.0143, +0.0000]) / 0.969 -> 0.983 (+0.0144 [+0.0041, +0.0266])",
+  "   pooled-role3 refit accepted / correct|acc: 0.982 -> 0.982 (+0.0000 [-0.0061, +0.0061]) / 0.969 -> 0.979 (+0.0104 [+0.0001, +0.0211])",
+  "   vb05-td3 truth-deleted acceptance v3: 195/241 = 0.809 [0.755, 0.854] -> 181/241 = 0.751 [0.693, 0.801] (paired -0.0581 [-0.1037, -0.0166])",
+  "   vb05-td3 truth-deleted acceptance refit: 198/241 = 0.822 [0.768, 0.865] -> 183/241 = 0.759 [0.702, 0.809] (paired -0.0622 [-0.1120, -0.0166])"
  ]
 }

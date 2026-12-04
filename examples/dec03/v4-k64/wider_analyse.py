@@ -362,6 +362,23 @@ def report():
                refit_model=str(A.REFIT.relative_to(ROOT)), densities_equal_v3_refit=A.densities_equal(v3, rf),
                k64_definition='exact K=64 result emulated inside the K=256 run (lsf_joint_k.py --emulate-k 64)')
     assert out['densities_equal_v3_refit']
+    out['notes'] = [
+        'Search: lsf_joint_w.py = lsf_joint_k.py imported unchanged plus the re-ranker features saved (y_F, x_e_F); '
+        '--chain-k 256 --emulate-k 64 --rerank v3, roles 2,3 (td2: role 2 alone), no candidate pickles.',
+        'K=64 is the exact --chain-k 64 result emulated inside the K=256 run (first 64 candidates by table rank; role 3 '
+        're-solved on the K=64 track where role 2\'s K=64 and K=256 picks differ, x_e_src = 1). It reproduces the measure '
+        'phase\'s K=64 runs of the same groups field for field (regression section).',
+        'Groups: the first 250 of each set (vb05: 241 with hidden ACELP roles, am02: 250), fixed before any K=256 output '
+        'existed. vb05 is the set the 93% diagnosis was made on (post hoc) and am02 informed v3\'s design.',
+        'refit = the analyse phase\'s chosen variant C, applied offline to the saved features; role-3 records whose '
+        'group has a refit role-2 pick different from v3\'s are replaced by one-group integrated refit runs (fixups).',
+        'Accept threshold 0.7 everywhere. The frozen band rule needs DEV proxy lists at the same K; the DEV proxy was not '
+        'run at K=256, so neither the threshold nor the DEV cross-capture top-1 (memo criterion b) is measured at K=256.',
+        'Truth-deleted null: <set>-td3 = role 3 with the true key and every LSF-equivalent key removed before the top-K '
+        'cut, role 2 solved normally (checked equal to the normal run); <set>-td2 = role 2 alone deleted. Every accepted '
+        'null role is a false accept.',
+        'K=32 numbers are context only: the frozen v3 result of the same groups from the measure phase (joint32-a.npz).',
+        'No eSTOI was computed in this phase.']
     lines = []
     P = lines.append
     P(f"v4-k64 wider phase: K=64 (emulated, exact) against K=256, roles 2 and 3, {out['groups']}")
