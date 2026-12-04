@@ -75,6 +75,13 @@ These claims are external and not reproduced here.
      registered music protocol: role 1 H3 first, which needs no search, then the role-2/3 beam with
      its gate. The reference is November 27's published programme, which is spent for the keyed music
      numbers, or a new music capture.
+   - **Measured since (2026-12-03, development data only):**
+     [`examples/dec03/h3/README.md`](../examples/dec03/h3/README.md).
+     - Role-1 H3 works on real broadcast words. But its whole-stream effect is −0.02 dB (−0.04 to
+       −0.09 dB estimated on broadcast), at most about 2% of the gap. It was closed without
+       registration.
+     - The role-2/3 beam would close about 3–5% of the gap; 7.6 of the 8.6 dB per frame is fine
+       structure.
 2. **Role 3 widened to K = 64 (a v4 candidate).**
    - **Their claims.** It raises role-3 acceptance on real IQ, for example from 37/44 to 42/44.
    - **Assessment.** It agrees with the vb05 diagnosis: role 3's truth was in the top 32 for 93% of
@@ -88,7 +95,8 @@ These claims are external and not reproduced here.
      - K = 64 is a **STOP**. Synthetic role-3 top-1 rose +0.006 (6 fixed, 0 lost), but the DEV
        criterion failed (+0.010 [−0.004, +0.024]), and the eSTOI gain is under +0.003.
      - K = 256 looks better on synthetic data (+0.010 over K = 64), but it is unmeasured on DEV.
-     - The null finding: with the truth deleted, v3's 0.7 gate still accepts 70–83% of roles.
+     - The null finding: with the true key class deleted, frozen v3's 0.7 gate still accepts
+       77–83% of roles on the synthetic sets (58% on DEV). The v1 rule accepts 8–12%.
    - **Caveat.** Their files `7l4iou-part-0X.cf32` may be parts of session M or session E. Session E
      is reserved for v2's test and must not be used for development here.
 3. **Per-frame scheduling** across HQ, TCX20 and ACELP within a superframe. This is a receiver
@@ -158,8 +166,8 @@ for them.
 
 - If v3 scores, record the verdict in `examples/dec03/capture/results.md` and update the README and
   roadmap.
-- Then choose between the issue #6 directions: the music protocol, or a new v4 round. K = 64 was
-  measured and stopped. A v4 round would start from K = 256 and the critique's list in
+- Then choose among the remaining directions. Role-1 H3 was closed on December 3, so a music
+  protocol would rest on the role-2/3 beam. K = 64 was measured and stopped. A v4 round would start from K = 256 and the critique's list in
   `examples/dec03/v4-k64/README.md`. Either needs its own registration and held-out data.
 
 ## Data-hygiene notes (this session)

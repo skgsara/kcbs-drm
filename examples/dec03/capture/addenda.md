@@ -310,9 +310,12 @@ No recording was opened. Only these receipt fields were read: `started_utc`, `sa
       - 6100 at 11:11:46;
       - both loops at 11:17:31, 11:44:23 and 12:24:46;
       - 6100's 11:45:00 connect closed at once (0.0 s), and it retried at 11:45:05.
-    - From 12:25 to 13:52 its server mostly refused connections. There were 268 / 265 attempts of
-      under 140 s, ending in closes, HTTP 502 / 503 or handshake timeouts. Between them it recorded
-      five longer pieces (345–720 s).
+    - From 12:25 to 13:52 its server mostly dropped or refused connections. There were 268 / 265
+      attempts of under 140 s, ending in:
+      - closes, mostly under 1 s after connecting (201 / 196);
+      - HTTP 502 / 503 (59 / 60);
+      - read and handshake timeouts (8 / 9).
+    - Between those attempts it recorded five longer pieces (345–720 s).
   - Every receipt of at least 140 s kept real time: its wall clock ran 1.4–11.0 s past its sample
     count.
 - **Start.** `work/cap-dec03/run-s4.sh` (operational, not a protocol file) waited for 13:58 and for
@@ -332,7 +335,7 @@ No recording was opened. Only these receipt fields were read: `started_utc`, `sa
   - 102501Z was valid, with 32 eligible windows, and was chosen. Its primary windows were 414.0–433.2
     and 471.6–490.8 s.
   - `ref_check.py`: coarse peak 0.058, below 0.45. The runner-up, 0.056, is above 0.7 × the peak.
-    The primary windows correlate at 0.093 and −0.169, below 0.5 × the peak.
+    The primary window 471.6–490.8 s correlates at −0.169, below 0.5 × the peak (414.0–433.2 s: 0.093).
 - **Session 4 Edogawa** (the same command with `work/cap-dec03/eval-s4-edo edo`). It ran because
   JL1EDU gave no evaluation, from 14:01:43 to 14:04:47, and **exited 8: failed reference check.**
   - Pairing: of the 12 6140 segments of at least 140 s, 9 were paired.
@@ -365,22 +368,34 @@ No recording was opened. Only these receipt fields were read: `started_utc`, `sa
 - **What that means.** No hidden-role listener output was scored. The test neither supports nor refutes
   v3 on a live broadcast. Any further session needs a new registration, made before its data exist.
 - **Reading (descriptive, decides nothing).**
-  - **The reference, not the reception, stopped it.** In three runs a segment had KCBS's own 6100 kHz
-    carrier isolated and a valid passage, yet the AM programme did not follow the keyed DRM audio:
-    - session 2 Edogawa: coarse peak 0.093;
-    - session 4 JL1EDU: 0.058;
-    - session 4 Edogawa: 0.098.
+  - **Reception stopped most runs. Where it allowed a check, the reference check failed.**
+    - Five of the eight runs stopped before any reference check:
+      - session 1 on eligible windows;
+      - session 2 JL1EDU on a passage with 3 eligible windows;
+      - session 3 on the carrier screen and on unpaired segments.
+    - In the other three, a segment had KCBS's own 6100 kHz carrier isolated and a valid passage, yet
+      the AM programme did not align with the keyed DRM audio:
+      - session 2 Edogawa: coarse peak 0.093;
+      - session 4 JL1EDU: 0.058;
+      - session 4 Edogawa: 0.098.
 
-    The threshold is 0.45. The three runs span two receivers, a KST morning and a KST evening. This
-    fits the evening handoff's caution that the DRM service carries a different programme from
-    6100 kHz AM, at least at these hours.
+      The threshold is 0.45.
+    - The three runs cover two broadcast intervals, Dec 3 22:20–22:40 UTC (a KST morning) and Dec 4
+      10:25–10:45 UTC (a KST evening, seen at both receivers).
+    - Noise alone does not explain them. By amendment 2's noise calibration, those carrier levels
+      (40.5–43.9 dB over the median in the worst block) would predict coarse peaks of about
+      0.47–0.52.
+    - This fits the evening handoff's caution that the DRM service carries a different programme
+      from 6100 kHz AM, though it does not prove it.
   - **The 6100 kHz channel.** From 10:45 UTC (19:45 KST), every screened segment had at least one
     60 s block in which another station on 6100 kHz was stronger than KCBS's carrier.
     - KCBS's carrier itself faded. Its worst block was 17.1 dB over the median at 13:05 UTC, and
       below the median from 13:25 UTC (22:25 KST).
-  - **The grid loops did what amendment 3 intended.**
-    - JL1EDU paired 12 of 13 segments through four drops, three of them joint.
-    - The disclosed simultaneous-connect case cost one Edogawa cell.
-    - Edogawa's server outage, not the loops, left most of its later cells unscored.
-  - **A new capture test** would need a reference that carries the DRM programme itself. A nearer
-    receiver alone would not help, since the AM programme differed even where the carrier was clean.
+  - **The grid loops behaved as amendment 3 described.**
+    - JL1EDU paired 12 of 13 segments. Its one single drop (6140, 11:08:45) cost the rest of that
+      cell, as designed.
+    - Edogawa paired 9 of its 12 segments of at least 140 s. It lost one to a single 6100 drop, one
+      to the disclosed simultaneous-connect case (114500Z), and one during the outage (133007Z).
+    - Edogawa's outage cut its later pieces to 345–720 s. Four of its five later cells still had a
+      paired piece, and each failed the carrier screen, as JL1EDU's same cells did.
+  - What a new test might need is discussed in [`results.md`](results.md), outside this reading.
