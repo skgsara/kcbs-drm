@@ -7,10 +7,22 @@
 - **What was known.** No session of this protocol has been scored, so no test outcome was known when
   this was written.
 
-**It changes only when the session-4 record loops cut segments.** Unchanged:
+**What it changes, for session 4 only:**
+- when the record loops cut segments (point 1);
+- the starter, which also refuses a second waiter (point 2);
+- the switch to it (point 3);
+- the restart clause (point 4);
+- a fallback rule (point 5);
+- the run-start rule, which now covers both loop kinds (point 6).
+
+Loop logs are appended to rather than truncated.
+
+**Unchanged:**
 - the evaluation (`amend2/run_capture_eval2.sh` and everything it calls, as pinned by
   `amend2/MANIFEST.sha256`), with its rules, thresholds and evaluation window;
-- the receivers, frequencies, session times, segment length (1,200 s) and the recorder with its options;
+- the receivers, frequencies and session times;
+- the recorder and its options;
+- the 1,200 s cell length. Complete segments are now 1,190 s, because of the 10 s guard;
 - the run order and the decision rule.
 
 Sessions 2 and 3 are final and are not re-evaluated.
@@ -29,8 +41,11 @@ failure of the frozen loop that does not depend on the signal.
   - Edogawa: one drop on each frequency, at 01:36:58 and 01:43:20, left the two loops starting about
     6 min apart. All 8 later 6140 segments (2 h 28 min) went unpaired.
   - JL1EDU: 5 of 15 6140 segments.
-  - In session 3 this cost nothing scoreable, because the KCBS carrier was absent in daytime. Session 4
-    is the KST evening, when sessions 1 and 2 received the carrier.
+  - In session 3 this probably cost nothing scoreable. In every screened segment from 00:45 UTC the
+    KCBS carrier was within a few dB of the median bin (−8.1 to +3.3 dB), far below the screen's
+    20 dB. That fits daytime absorption or the carrier being off. The unpaired segments were never
+    screened.
+  - Session 4 is the KST evening (19:25–22:58 KST), the hours in which session 1 received the carrier.
 - **The fix.** The recorder now cuts every segment on a grid fixed by the clock at the registered START.
   A restarted loop is then back in step with its partner at the next boundary, so a single drop costs
   at most one 20-minute cell.
@@ -57,10 +72,13 @@ failure of the frozen loop that does not depend on the signal.
      the boundary, in the same second.
    - **Why 140.** A segment under 140 s can be neither a candidate nor a partner under the frozen
      rules, so not recording it loses nothing usable.
-   - SEGMENT_S defaults to 1,200 and must exceed 150 (MIN + GUARD). Session 4 never passes it.
+   - SEGMENT_S defaults to 1,200 and must exceed 150 (MIN + GUARD). The script does not check this,
+     and a smaller value records nothing. Session 4 never passes it.
    - **First segment.** The starter polls the clock every 30 s, so the four loops start together up to
-     30 s after 10:25:00. Their first stamps are 1025xx with xx ≤ 31, equal across the loops, and
-     the first segment runs 1,160–1,190 s to 10:44:50. Every later stamp falls on a boundary.
+     about 31 s after 10:25:00. Their first stamps are 1025xx with xx ≤ 31, within 1 s of each other,
+     because each loop reads the clock itself. The first segment runs 1,159–1,190 s, to 10:44:50.
+   - **Later stamps.** A segment that follows a complete segment or a wait starts on a boundary. A
+     restart after a drop is stamped mid-cell.
 2. **[`start_session_grid.sh`](start_session_grid.sh)** is `../amend2/start_session.sh`, launching
    `record_loop_grid.sh` with its START epoch as ANCHOR. It refuses to start while any other session
    waiter or loop of either kind exists for the same OUTDIR.
@@ -73,24 +91,46 @@ failure of the frozen loop that does not depend on the signal.
      ```
 
    - It runs at normal priority. The operational script [`ops/switch-s4.sh`](ops/switch-s4.sh) does
-     this with preflight checks:
-     - the amendment-3 files match this manifest;
+     this. Its preflight checks:
+     - amendment 3 and this manifest are committed and pushed, and the files match the manifest;
      - PID 202 is the amendment-2 waiter and has launched nothing;
-     - no loop exists for `raw-s4`;
-     - it is before 10:15.
-   - **If the switch is not done by 10:15:** the amendment-2 waiter is left to run, and session 4 is
-     recorded and evaluated exactly as amendment 2 registered it.
+     - no loop or recorder exists for `raw-s4`, and `raw-s4` does not exist;
+     - the shell runs at nice 0;
+     - it is before 10:15. The deadline is checked at preflight only.
+   - **If the preflight fails or 10:15 has passed:** nothing is done. The amendment-2 waiter is left to
+     run, and session 4 is recorded and evaluated exactly as amendment 2 registered it.
+   - **If PID 202 has been stopped but the grid starter does not come up:** the script stops the grid
+     starter it launched. If nothing else then remains for `raw-s4`, it re-arms the amendment-2 waiter
+     with PID 202's command line (exit 4, log `start-s4-rearm.log`). Session 4 is then recorded under
+     amendment 2.
+   - **If it cannot re-arm** (exit 5): exactly one waiter is restored by hand at once. That is the
+     amendment-2 command, unless a grid waiter is already armed and waiting.
+   - **Two waiters.** If an amendment-2 waiter is ever armed next to the grid waiter, for example by a
+     mistaken re-arm, the grid starter refuses when it wakes. The amendment-2 loops then record
+     session 4, and `check-s4.sh` flags the second waiter before 10:25 so that it can be removed.
 4. **If the loops stop early,** for example because the container restarts, they are restarted as
    soon as this is noticed with the same command and the **registered START**. Amendment 2 used the
    current time instead, which would move the grid. The script starts at once when START is past, and
    no recording is looked at first.
    - [`ops/rearm-s4.sh`](ops/rearm-s4.sh) does this. It refuses while any waiter, loop or recorder
      remains, after a declared fallback, or within 10 minutes of END.
-5. **Fallback.** Suppose the grid loops, judged from the process list and receipt status fields alone,
-   produce no receipt within 5 minutes after 10:25 or after any boundary, while their processes are
-   alive.
-   - Then they are stopped, and `amend2/start_session.sh` is started with the current time as START.
-   - Session 4 is evaluated on whatever files exist.
+   - **If only some of the four loops stop,** neither script can restart them, because both refuse
+     while any loop remains. Each lost loop is restarted by hand with its own command line, as the
+     starter launches it, with the registered ANCHOR 1796379900.
+   - **After a declared fallback (point 5),** amendment 2's restart rule applies, with the current time
+     as START.
+5. **Fallback.** This applies when grid loops are alive, but for some label no new segment's receipt
+   *file* (`LABEL-*.wav.json`) stamped at or after the boundary minus 10 s exists 5 minutes after
+   10:25 or after any boundary.
+   - The receipt file is created when a recorder starts. Its status fields are filled only when the
+     recorder exits.
+   - The test reads the process list and file names alone. `check-s4.sh` performs it.
+   - In that case the grid loops are stopped and `amend2/start_session.sh` is started with the current
+     time as START. Session 4 is evaluated on whatever files exist.
+   - `ops/fallback-s4.sh --go` does this.
+     - It stops the loop shells by PID with SIGTERM. A recorder already running finishes its segment, so
+       recordings of both loop kinds can overlap briefly in `raw-s4`.
+     - It refuses before START, within 10 minutes of END, and while no grid loop is alive.
    - This is for a grid loop that runs but does not record. Loops that are not running are restarted
      under point 4 instead.
 6. **When a run starts.** A session-4 run starts only after all of its `record_loop_grid.sh` and
@@ -101,30 +141,48 @@ failure of the frozen loop that does not depend on the signal.
 - **Joint drops.** After both loops of a receiver drop together, the frozen loops restart side by side
   with full segments and stay paired. The grid loops record only to the next boundary, or wait if less
   than 150 s remain.
-  - JL1EDU closes both streams about once an hour, at hh:02:3x–hh:02:5x: 02:02:35, 03:02:36 and
-    04:02:38 in session 3, and 08:02:45 in the dry run below.
+  - JL1EDU closes both streams about once an hour, at hh:02:34–hh:02:45: 02:02:34/35, 03:02:36/37 and
+    04:02:38/39 in session 3 (none at 01:02), and 08:02:45 in the dry run below.
   - With session 4's boundaries at hh:05, each such close loses about 2.5 minutes of recording at
     JL1EDU, about 3–4% of its paired time.
   - The anchor is deliberately not moved off hh:05: the phase of the close rests on a handful of
     stamps.
 - **The end of the session.** A joint drop whose restart leaves 140–149 s before END ends the grid
   loops, where the frozen loop would pair a 140–149 s tail. The last segment is 13:45:00–13:57:50
-  (770 s), 10 s shorter than the frozen loop's.
+  (770 s). The frozen loop, drifting about 5 s per segment, would end on a last segment of about
+  720 s.
+- **A single drop early in a cell.** If one loop drops in the first 3–20 s of a cell, the grid loses
+  that cell. The frozen loop's restart, 3 s later, can still land within 10 s of the partner's stamp.
+  - In a reviewer's sweep of single drops in one cell, this gave the grid one pair fewer in 6 of 38
+    placements. Drops later in the cell gave it up to 8 pairs more.
+  - Two further sweeps of single drops found one such case each (1 of 64 and 1 of 32).
 - **The guard** costs 10 s per cell, about 2 minutes over the session.
 - **Fragments.** A paired fragment between a joint drop and a boundary can be shorter than the frozen
   loop's segment would have been, and so less likely to hold a valid passage.
 - **Simultaneous connects.** At each boundary all loops connect in the same second. If a receiver event
   in a cell's first seconds drops only the 6100 connection, `partner()` picks the broken file (stamp
   difference 0) over the retry, and the cell is lost.
+  - A joint close recurring exactly at hh:05:00 would cost one cell an hour: 8 of 11 pairs against
+    the frozen loop's 11 in a stub test.
 - **Not new.** The nearest-stamp choice in `partner()` and its lack of a fallback are evaluation code,
   and stay as registered.
 - **Latency.** Stamps stay on the boundary while connect latency plus recorder exit stays under about
   7 s. Session 3's worst case was 4.8 s. A slower connect delays only the next stamp, and the 10 s rule
-  still pairs up to about 16 s.
+  still pairs up to about 17 s.
 
-**On balance.** The drop lists below show what a single drop costs the frozen loop. The grid loop
-pairs fewer only when nearly every drop in a session hits both loops together. In development
-simulations that was 0.2% of random draws, and never with session 3's real drops.
+**On balance.** The grid loop can pair fewer segments than the frozen loop in the cases above:
+- a joint drop whose restart leaves 140–149 s before END (4 of 10 placements in a sweep, one pair
+  fewer each);
+- a single drop in a cell's first 3–20 s (one pair fewer);
+- a joint close recurring exactly at a boundary (three pairs fewer).
+
+Joint drops elsewhere near a boundary cost the grid seconds, not pairs, in the reviewers' sweeps.
+
+A single drop anywhere else costs the frozen loop the rest of the session, or until a joint drop,
+and costs the grid one cell.
+- With session 3's real drop lists, the grid pairs more at both receivers (table below).
+- In the final Monte Carlo (120 draws), the grid paired at least as many segments in every draw.
+- Its paired seconds were sometimes lower: by at most 1,346 s at JL1EDU and 100 s at Edogawa.
 
 ## Is the change outcome-neutral?
 
@@ -140,9 +198,10 @@ simulations that was 0.2% of random draws, and never with session 3's real drops
 ## Tests
 
 - **Simulated clock.** The real `record_loop_grid.sh` and the frozen `record_loop.sh` were run with
-  `date`, `sleep` and `timeout` shimmed and a stub recorder. The frozen pairing rules were applied;
-  their checker was re-read against `run_capture_eval2.sh` lines 28–65 and cross-checked by the
-  registered runner on 40 raw directories. 55 cases, 0 failed assertions.
+  `date`, `sleep` and `timeout` shimmed and a stub recorder. The frozen pairing rules were applied.
+  Their checker was re-read against `run_capture_eval2.sh` lines 28–65, and cross-checked on 109 raw
+  directories against those lines copied unchanged (step 1 only, with paths adapted). 55 cases, 0
+  failed assertions.
 
   | case | grid pairs (paired 6140 s) | frozen pairs (s) |
   |---|---|---|
@@ -157,10 +216,11 @@ simulations that was 0.2% of random draws, and never with session 3's real drops
 
   - The frozen-loop simulation reproduces session 3's real skip list: the same JL1EDU and Edogawa
     segments are lost, for the same reasons.
-  - **Monte Carlo, 60 draws per receiver,** with drops at the same instants for both loops:
-    - JL1EDU-like (hourly joint closes plus session 3's rate of single drops): the grid pairs +2.5
-      segments on average, and never fewer.
-    - Edogawa-like: +5.7, and never fewer.
+  - **Monte Carlo, 60 draws per receiver.** The grid and frozen loops get the same drop times.
+    - JL1EDU-like (hourly joint closes plus independent single drops at session 3's rate): the grid
+      pairs +2.5 segments on average, and never fewer.
+    - Edogawa-like (independent single drops only): +5.7, and never fewer.
+    - Paired seconds were lower in some draws: at most −1,346 s (JL1EDU) and −100 s (Edogawa).
 - **Real clock, stub recorder.** `start_session_grid.sh` and the operational scripts were run in a
   copied tree. They covered refusals, the "waiting" line, anchors, labels and frequencies, a stand-in
   amendment-2 waiter, and the two-waiter refusal.
@@ -169,9 +229,15 @@ simulations that was 0.2% of random draws, and never with session 3's real drops
     10000 kHz (time-signal channels, not KCBS), with SEG 300.
   - Recorders were killed at 07:51:00 (one) and 07:58:20 (both of Edogawa's). JL1EDU also closed both
     streams on its own at 08:02:45.
-  - Every outcome matched predictions written before the run. Every pair's stamps were equal to the
-    second, complete segments were 290 s and the last 170 s, and wall − sample was 2.6–4.8 s. The
-    loops waited when under 150 s remained, all exited within 4 s of END, and no recorder was left.
+  - It met every pass criterion fixed before the run.
+    - Every pair's stamps were equal to the second.
+    - Complete segments were 290 s and the last 170 s; wall − sample was 2.6–4.8 s.
+    - The loops waited when under 150 s remained, all exited within 4 s of END, and no recorder was
+      left.
+  - The outcomes matched the predictions with two differences:
+    - JL1EDU's 07:50 segment went unpaired on the 140 s minimum, not on the covers rule as predicted;
+    - the unplanned 08:02:45 close cut both 08:00 JL1EDU segments to 165.7 s. They paired, and the
+      loops waited for 08:05 as designed.
 - **Reviews.** Independent reviewers checked bash and timing, pairing against the frozen loop, and
   deployment. Their confirmed findings are fixed or disclosed above.
   - A guard against two armed waiters was added to the starter.
