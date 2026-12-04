@@ -6,8 +6,10 @@ Every 20 ms slot of the received timeline gets one of four treatments, chosen fr
   exact     the word is decoded as received with its known key bytes, and every keyed byte is known
             (role 0 of a keyed group: ks[0..10] cover all eleven masked bytes)
   solved    a hidden role (2 or 3) whose LSF key pair (j0, j1) a solver found and the chosen gate
-            accepted; j2 from the pitch solver, gain bits from the gain solver, other unknown bytes
-            copied from the nearest exact word (examples/dec03/syn/syn_listen.py:stream)
+            accepted; j2 from the pitch solver, gain bits from the gain solver; the other masked bytes
+            come from a template word (examples/dec03/syn/syn_listen.py:stream, frozen): role 2 starts
+            from the role-1 fill word before it, role 3 from the role-0 word after it, except at slot
+            59, which starts from itself and so keeps its own ciphertext in those bytes
   fill      role 1 of a keyed group: j0-j4 exact (ks[11..15]), j5-j10 copied from the role-0 word
             before it (A1's best no-hidden-byte policy); optionally with role 1's solved gain bits
   conceal   erased; the EVS decoder conceals the frame
@@ -34,7 +36,9 @@ def mode_class(mode):
     inactive  0x70-0x77: SWB INA(GSC), still ACELP-coded (keyed_listen.is_acelp counts it as ACELP)
     tcx20     MDCT modes (index >= 29) with bit 2 set (0xfc-0xff on KCBS)
     hq        MDCT modes with bit 2 clear (0xf8-0xfb on KCBS)
-    other     everything else (never seen in exact KCBS role-0 words; no measurement exists)
+    other     everything else; on KCBS mostly WB ACELP modes 0x28-0x4f (bandwidth switching), which
+              appear in exact role-0 words (about 5% of received slots on two session-2 captures);
+              no measurement of their hidden bytes exists, so roles 1-3 conceal them
     """
     m = int(mode)
     index = m >> 3

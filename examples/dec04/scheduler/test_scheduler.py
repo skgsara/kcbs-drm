@@ -189,12 +189,83 @@ class Assembly(unittest.TestCase):
             np.testing.assert_array_equal(keep, ref_keep)
             np.testing.assert_array_equal(frames[keep], ref_frames[ref_keep])
 
+    def test_role1_gain_off(self):
+        """--role1-gain off: role-1 words without gain bits, and role 1's gain key kept out of role-2 words."""
+        K = synthetic_capture(7)
+        from hidden_listen import live_groups
+        sel = live_groups(K['counters'], K['du'], K['present'], K['ks16'], K['accepted'])[0]
+        rng = np.random.default_rng(77)
+        lsf, keys, gain = {}, {}, {}
+        for g in range(len(sel)):
+            gain[(g, 1)] = int(rng.integers(1, 1 << 13))
+            for r in (2, 3):
+                k = tuple(int(x) for x in rng.integers(0, 256, 2))
+                lsf[(g, r)] = dict(v3=k, v1=k, conf=0.9, v3_pass=True, v1_pass=True)
+                keys[(g, r)] = k + (True,)
+        frames, keep, rows = S.schedule(K, Config('v3', role1_gain=False), lsf, {}, gain)
+        ref_frames, ref_keep = v3_splice(K, keys, {}, {})
+        np.testing.assert_array_equal(keep, ref_keep)
+        np.testing.assert_array_equal(frames[keep], ref_frames[ref_keep])
+        self.assertFalse(any(r[14] == 'role1_fill_gain' for r in rows))
+        on, _, _ = S.schedule(K, Config('v3'), lsf, {}, gain)
+        self.assertTrue((on != frames).any())      # with gain on, role-1 (and some role-2) words differ
+
     def test_summary_counts(self):
         K = synthetic_capture(5)
         _, keep, rows = S.schedule(K, Config('none'))
         s = S.summarize(rows)
         self.assertEqual(sum(s['treatments'].values()), len(rows))
         self.assertEqual(s['treatments'][EXACT] + s['treatments'][FILL] + s['treatments'][SOLVED], int(keep.sum()))
+
+
+class LoadSolvers(unittest.TestCase):
+    """The refusals of scheduler.load_solvers on a fake hidden_listen_v2.py output."""
+
+    def setUp(self):
+        import json
+        import tempfile
+        self.tmp = Path(tempfile.mkdtemp())
+        self.model = self.tmp/'model.pkl'
+        self.model.write_bytes(b'model')
+        self.msha = S.sha256(self.model)
+        self.json = json
+
+    def write(self, report=True, keyed='k', model='same', gids=(0, 1), conf=0.9):
+        d = self.tmp/f'h{len(list(self.tmp.iterdir()))}'
+        d.mkdir()
+        if report:
+            r = dict(keyed_stream_sha256=keyed)
+            if model == 'same':
+                r['model_sha256'] = self.msha
+            elif model is not None:
+                r['model_sha256'] = model
+            (d/'report.json').write_text(self.json.dumps(r))
+        n = len(gids)
+        np.savez(d/'joint.npz', gid=np.array(gids), role=np.full(n, 2), k0=np.zeros(n, int), k1=np.zeros(n, int),
+                 v1_k0=np.zeros(n, int), v1_k1=np.zeros(n, int), conf=np.full(n, conf), smax=np.ones(n),
+                 null_max=np.zeros(n), ev=np.zeros((n, 2), int), od=np.zeros((n, 2), int),
+                 top_keys=np.full((n, 32), -1), top_S=np.zeros((n, 32)))
+        np.save(d/'pitch.npy', np.array([[0, 2, 5]]))
+        np.save(d/'gain.npy', np.array([[0, 1, 7]]))
+        return d
+
+    def test_accepts_a_good_run(self):
+        lsf, pitch, gain, m = S.load_solvers(self.write(), 'k', self.model, 'v3', 2)
+        self.assertEqual(m, self.msha)
+        self.assertEqual(len(lsf), 2)
+        self.assertTrue(lsf[(0, 2)]['v3_pass'])
+
+    def test_refusals(self):
+        cases = [(dict(report=False), 'v3'), (dict(keyed='other'), 'v3'), (dict(model='f'*64), 'v1'),
+                 (dict(model=None), 'v3'), (dict(model=None), 'all'), (dict(gids=(0, 5)), 'v3'),
+                 (dict(conf=float('nan')), 'v3')]
+        for kw, gate in cases:
+            with self.assertRaises(SystemExit, msg=str(kw)):
+                S.load_solvers(self.write(**kw), 'k', self.model, gate, 2)
+
+    def test_v1_without_model_or_confidences(self):
+        lsf, _, _, m = S.load_solvers(self.write(model=None, conf=float('nan')), 'k', self.model, 'v1', 2)
+        self.assertIsNone(m)
 
 
 if __name__ == '__main__':

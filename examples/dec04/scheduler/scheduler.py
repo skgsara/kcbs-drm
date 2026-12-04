@@ -31,6 +31,7 @@ from frame_policy import (CONCEAL, EXACT, FILL, SOLVED, TREATMENTS, Config, Evid
                           mode_class)
 
 V3_MODEL = ROOT/'work/dec03-rerank/model-v3-signed-nostatic.pkl'
+V3_MODEL_SHA256 = '33327126991e8ffa0da81bc3a7094f2444cdd1007d14461b236b11de6e467c6f'   # live-v3/protocol.md
 V3_THRESHOLD = 0.7          # hidden_listen_v2.THRESHOLD (frozen in live-v3/protocol.md)
 DECODER = ROOT/'work/evs_gcc_independent/EVS_dec'
 HIDDEN_LISTENER = D3/'live-v2/hidden_listen_v2.py'
@@ -64,18 +65,32 @@ def run_hidden(keyed, out, model, python):
         subprocess.run(cmd, check=True, stdout=fh, stderr=subprocess.STDOUT)
 
 
-def load_solvers(hidden, keyed_sha, model):
-    """Solver outputs of a hidden_listen_v2.py run on the same keyed stream (and, if recorded, model)."""
+def load_solvers(hidden, keyed_sha, model, gate, n_live):
+    """Solver outputs of a hidden_listen_v2.py run on the same keyed stream with the given model.
+
+    Refuses: a directory without report.json; a report on another keyed stream; a report naming another
+    re-ranker model; for gates v3 and all, a report that names no model (the v1 listener's report has
+    none, and its joint.npz has no confidences); a (gid, role) record at or past the live-group count;
+    --gate v3 when every confidence is NaN (lsf_joint.py ran without --rerank).
+    Returns lsf, pitch, gain and the model hash the report names (or None)."""
     hidden = Path(hidden)
     rep_path = hidden/'report.json'
-    if rep_path.exists():
-        hrep = json.loads(rep_path.read_text())
-        if hrep.get('keyed_stream_sha256') != keyed_sha:
-            raise SystemExit(f'{hidden} was run on a different keyed stream')
-        if model is not None and hrep.get('model_sha256') not in (None, sha256(model)):
-            raise SystemExit(f'{hidden} was run with a different re-ranker model')
+    if not rep_path.exists():
+        raise SystemExit(f'{hidden} has no report.json: not a hidden_listen_v2.py output')
+    hrep = json.loads(rep_path.read_text())
+    if hrep.get('keyed_stream_sha256') != keyed_sha:
+        raise SystemExit(f'{hidden} was run on a different keyed stream')
+    model_sha = hrep.get('model_sha256')
+    if model_sha is None and gate in ('v3', 'all'):
+        raise SystemExit(f'{hidden}/report.json names no re-ranker model; gate {gate} needs a re-ranked run')
+    if model_sha is not None and model_sha != sha256(model):
+        raise SystemExit(f'{hidden} was run with re-ranker model {model_sha[:12]}..., not {model}')
     from null_summary import v1_rule
     J = dict(np.load(hidden/'joint.npz'))
+    if len(J['gid']) and int(J['gid'].max()) >= n_live:
+        raise SystemExit(f'{hidden}/joint.npz has group ids past the {n_live} live groups of this keyed output')
+    if gate == 'v3' and len(J['conf']) and np.isnan(J['conf']).all():
+        raise SystemExit(f'{hidden}/joint.npz has no re-ranker confidences; gate v3 cannot be applied')
     v1 = v1_rule(J, True)
     lsf = {}
     for i in range(len(J['gid'])):
@@ -84,15 +99,21 @@ def load_solvers(hidden, keyed_sha, model):
                       conf=float(J['conf'][i]), v3_pass=bool(J['conf'][i] >= V3_THRESHOLD), v1_pass=bool(v1[i]))
     pitch = {(int(r[0]), int(r[1])): int(r[2]) for r in np.load(hidden/'pitch.npy')}
     gain = {(int(r[0]), int(r[1])): int(r[2]) for r in np.load(hidden/'gain.npy')}
-    return lsf, pitch, gain
+    for name, d in (('pitch.npy', pitch), ('gain.npy', gain)):
+        if d and max(g for g, _ in d) >= n_live:
+            raise SystemExit(f'{hidden}/{name} has group ids past the {n_live} live groups of this keyed output')
+    return lsf, pitch, gain, model_sha
 
 
 def solved_words(K, lsf, pitch, gain, gate):
     """Per live group (G, 60, 33): every solved role-2/3 ACELP word and role 1 with its gain bits,
     built by syn_listen.stream('solver_all_p_g') with the gate's pick (v1 pick for gate v1, else v3's).
-    A role-2/3 word depends only on its own key and its neighbour word (role 1 before, role 0 after),
-    never on whether other roles were accepted, so selecting words per slot afterwards gives the same
-    words as stream('solver_p_g') with that gate's accept flags."""
+    Copy sources (frozen in syn_listen.stream, kept for bit-exactness): a role-2 word starts from the
+    role-1 fill word before it (j5-j10 copied from role 0, plus role 1's gain bits when it has a gain
+    key); a role-3 word starts from the role-0 word after it, except at slot 59, where it starts from
+    itself, so its unkeyed masked bytes stay ciphertext. Clear bytes are the word's own. A role-2/3 word
+    therefore never depends on whether another role-2/3 word was accepted, so selecting words per slot
+    afterwards gives the same words as stream('solver_p_g') with that gate's accept flags."""
     from hidden_listen import live_groups
     from syn_listen import stream
     sel, plain, cipher, _ = live_groups(K['counters'], K['du'], K['present'], K['ks16'], K['accepted'])
@@ -107,6 +128,9 @@ def schedule(K, cfg, lsf=None, pitch=None, gain=None):
     counters, du, present, accepted = K['counters'], K['du'], K['present'], K['accepted']
     first, frames0, keep0 = K['first'], K['frames0'], K['keep0']
     lsf, pitch, gain = lsf or {}, pitch or {}, gain or {}
+    if not cfg.use_role1_gain:
+        # role 1's gain key would otherwise also reach role-2 words through their role-1 template
+        gain = {k: v for k, v in gain.items() if k[1] != 1}
     need_solved = bool(lsf or gain)
     live_index = {}
     F = None
@@ -129,7 +153,7 @@ def schedule(K, cfg, lsf=None, pitch=None, gain=None):
         for s in range(60):
             role = s % 4
             mode = int(modes[s])
-            cls = mode_class(mode) if on[s] else 'other'
+            cls = mode_class(mode) if on[s] else ''      # not received: no mode byte
             info = lsf.get((li, role), {}) if li is not None else {}
             ev = Evidence(received=bool(on[s]), keyed=bool(i is not None and accepted[i]),
                           prev_received=bool(s > 0 and on[s-1]), live=li is not None,
@@ -161,7 +185,8 @@ def summarize(rows):
     table = Counter((r[3], r[5], r[13]) for r in rows if r[6])
     out = dict(slots=len(rows), treatments={k: t.get(k, 0) for k in TREATMENTS},
                reasons=dict(sorted(by_reason.items())), received_slots=sum(r[6] for r in rows),
-               by_role_class={})
+               by_role_class={},
+               by_role_class_note='received slots only (received or not, every slot is in treatments)')
     for (role, cls, tr), n in sorted(table.items()):
         out['by_role_class'].setdefault(f'role{role}', {}).setdefault(cls, {})[tr] = n
     return out
@@ -220,10 +245,13 @@ def main(argv=None):
     ap.add_argument('--gate', choices=('none', 'v1', 'v3', 'all'), default='v3',
                     help='accept rule for solved roles 2-3 (default v3; see DESIGN.md)')
     ap.add_argument('--role1-gain', choices=('auto', 'on', 'off'), default='auto',
-                    help="role 1's solved gain bits in its fill words (auto: on unless --gate none)")
+                    help="role 1's solved gain bits (auto: on unless --gate none); off also keeps them out "
+                         "of role-2 solved words, which start from the role-1 word")
     ap.add_argument('--hidden', help='existing hidden_listen_v2.py output on the same keyed stream '
                                      '(joint.npz, pitch.npy, gain.npy); otherwise the solvers are run')
-    ap.add_argument('--model', default=str(V3_MODEL), help='re-ranker model for the solver run (frozen v3)')
+    ap.add_argument('--model', default=str(V3_MODEL),
+                    help='re-ranker model (default: the frozen v3 model); with --hidden, the model the '
+                         'hidden run must have used')
     ap.add_argument('--python', default='python3', help='interpreter for the solvers (see the runbook)')
     ap.add_argument('--rate', type=int, default=32, choices=(8, 16, 32, 48))
     ap.add_argument('--decoder', default=str(DECODER))
@@ -242,18 +270,19 @@ def main(argv=None):
     if keyed_sha != K['rep']['stream_sha256']:
         raise SystemExit('rebuilt keyed stream differs from keyed_listen.py output')
     lsf = pitch = gain = None
-    solver_src = None
+    solver_src = model_sha = None
     if cfg.gate != 'none' or cfg.use_role1_gain:
         hidden = Path(a.hidden) if a.hidden else out/'hidden'
         if not a.hidden:
             run_hidden(keyed, hidden, a.model, a.python)
-        lsf, pitch, gain = load_solvers(hidden, keyed_sha, a.model if not a.hidden else None)
+        from hidden_listen import live_groups
+        n_live = len(live_groups(K['counters'], K['du'], K['present'], K['ks16'], K['accepted'])[0])
+        lsf, pitch, gain, model_sha = load_solvers(hidden, keyed_sha, a.model, cfg.gate, n_live)
         solver_src = str(hidden)
-        if cfg.gate == 'none':
-            lsf = {}
     frames, keep, rows = schedule(K, cfg, lsf, pitch, gain)
     res = write_outputs(out, frames, keep, rows, a.rate, a.decoder)
-    report = dict(keyed=str(keyed), keyed_stream_sha256=keyed_sha, solvers=solver_src, gate=cfg.gate,
+    report = dict(keyed=str(keyed), keyed_stream_sha256=keyed_sha, solvers=solver_src,
+                  model_sha256=model_sha, gate=cfg.gate,
                   role1_gain=cfg.use_role1_gain, v3_threshold=V3_THRESHOLD, rate_khz=a.rate,
                   first_counter=K['first'], **res, summary=summarize(rows),
                   note='Integration output, development data only. Only exact words are known to be right; '

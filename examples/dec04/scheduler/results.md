@@ -37,15 +37,31 @@ Written by `collect.py` from `regress.py` outputs. Counts are 20 ms slots of the
 |  | v3 | 14840 of 14880 | 3435 | 2854 (2722) | 5391 | 3200 | 11680 | stream + PCM identical |
 |  | all | 14840 of 14880 | 3435 | 2854 (2722) | 5714 | 2877 | 12003 | stream + PCM identical |
 
-Hidden roles (2-3) and transform words, from the decision logs:
+Hidden roles (2-3) under each gate, from the decision logs (keyed groups):
 
-| recording | keyed ACELP/inactive role-2/3 slots | live | solved (v1 / v3 / all) | v3 rejected | unsolved | TCX20 slots concealed (roles 1-3) | HQ slots concealed (roles 1-3) |
-|---|---:|---:|---|---:|---:|---:|---:|
-| dev1246 | 9398 | 9398 | 5621 / 8722 / 9398 | 676 | 0 | 7117 | 7872 |
-| dev0448 | 6364 | 6364 | 3170 / 4935 / 6364 | 1429 | 0 | 27527 | 19441 |
-| cap-s2-edo-220040Z | 9257 | 9257 | 7182 / 9086 / 9257 | 171 | 0 | 43 | 16 |
-| cap-s2-edo-222046Z | 13140 | 13140 | 9165 / 12541 / 13140 | 599 | 0 | 2486 | 2900 |
-| cap-s2-jl1edu-220232Z | 7255 | 7255 | 5829 / 7119 / 7255 | 136 | 0 | 10 | 6 |
-| cap-s4-edo-102501Z | 8342 | 8342 | 6283 / 8232 / 8342 | 110 | 0 | 1782 | 3569 |
-| cap-s4-jl1edu-102501Z | 15206 | 15206 | 11054 / 14934 / 15206 | 272 | 0 | 4954 | 5448 |
-| nov28 | 5714 | 5714 | 4011 / 5391 / 5714 | 323 | 0 | 1120 | 617 |
+| recording | keyed ACELP/inactive role-2/3 slots | live | solved (v1 / v3 / all) | v3 rejected | unsolved |
+|---|---:|---:|---|---:|---:|
+| dev1246 | 9398 | 9398 | 5621 / 8722 / 9398 | 676 | 0 |
+| dev0448 | 6364 | 6364 | 3170 / 4935 / 6364 | 1429 | 0 |
+| cap-s2-edo-220040Z | 9257 | 9257 | 7182 / 9086 / 9257 | 171 | 0 |
+| cap-s2-edo-222046Z | 13140 | 13140 | 9165 / 12541 / 13140 | 599 | 0 |
+| cap-s2-jl1edu-220232Z | 7255 | 7255 | 5829 / 7119 / 7255 | 136 | 0 |
+| cap-s4-edo-102501Z | 8342 | 8342 | 6283 / 8232 / 8342 | 110 | 0 |
+| cap-s4-jl1edu-102501Z | 15206 | 15206 | 11054 / 14934 / 15206 | 272 | 0 |
+| nov28 | 5714 | 5714 | 4011 / 5391 / 5714 | 323 | 0 |
+
+Words that every gate conceals by mode class: TCX20, HQ and other words in roles 1-3, counted over all received slots (keyed or not), with their share of all received slots. Role 0 of a keyed group is exact whatever its class.
+
+| recording | received slots | TCX20, roles 1-3 | HQ, roles 1-3 | other, roles 1-3 | all three (share of received) |
+|---|---:|---:|---:|---:|---:|
+| dev1246 | 40740 | 7510 (18.4%) | 8212 (20.2%) | 207 (0.5%) | 15929 (39.1%) |
+| dev0448 | 79140 | 29008 (36.7%) | 20486 (25.9%) | 0 (0.0%) | 49494 (62.5%) |
+| cap-s2-edo-220040Z | 28060 | 45 (0.2%) | 19 (0.1%) | 1657 (5.9%) | 1721 (6.1%) |
+| cap-s2-edo-222046Z | 42880 | 3657 (8.5%) | 3835 (8.9%) | 583 (1.4%) | 8075 (18.8%) |
+| cap-s2-jl1edu-220232Z | 22220 | 10 (0.0%) | 17 (0.1%) | 1620 (7.3%) | 1647 (7.4%) |
+| cap-s4-edo-102501Z | 29860 | 2619 (8.8%) | 4262 (14.3%) | 0 (0.0%) | 6881 (23.0%) |
+| cap-s4-jl1edu-102501Z | 48920 | 5426 (11.1%) | 5846 (12.0%) | 0 (0.0%) | 11272 (23.0%) |
+| nov28 | 14840 | 1185 (8.0%) | 664 (4.5%) | 0 (0.0%) | 1849 (12.5%) |
+
+Model: every row's hidden_listen_v2.py run names re-ranker model SHA-256 33327126991e... (regress.py fails on any other).
+Note: hidden_report.lsf_roles_v1_rule in results.json is hidden_listen_v2.py's count (v1 rule on the final v3 pick); gate v1 applies the rule to the v1 pick, so the two counts differ slightly.

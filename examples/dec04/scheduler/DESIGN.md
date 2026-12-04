@@ -10,7 +10,8 @@ reused unchanged:
 
 **What it is not.** It is not an evaluation. Nothing here is registered or frozen, and nothing is
 scored against held-out data. No figure in this note is new evidence about any listener. Every number
-is quoted from the linked results.
+is quoted from the linked results, except the shares of 'other' words, which were counted from this
+step's decision logs ([results.md](results.md)).
 
 Code: [`frame_policy.py`](frame_policy.py) (pure policy), [`scheduler.py`](scheduler.py) (assembly),
 [`../../../scripts/scheduled_listen.py`](../../../scripts/scheduled_listen.py) (entry point).
@@ -20,7 +21,7 @@ Code: [`frame_policy.py`](frame_policy.py) (pure policy), [`scheduler.py`](sched
 | treatment | what the decoder gets |
 |---|---|
 | **exact** | the word with every masked byte decrypted (role 0 of a keyed group: `ks[0..10]` cover its eleven masked bytes) |
-| **solved** | a hidden role-2/3 ACELP word: j0, j1 from the gate-accepted LSF key, j2 from the pitch solver, gain bits from the gain solver, other masked bytes copied from the nearest exact word (`syn_listen.stream`) |
+| **solved** | a hidden role-2/3 ACELP word: j0, j1 from the gate-accepted LSF key, j2 from the pitch solver, gain bits from the gain solver, the other masked bytes from a template word, as frozen in `syn_listen.stream`: role 2 starts from the role-1 fill word before it (itself partly copied), role 3 from the role-0 word after it, except at slot 59, which starts from itself and so keeps its own ciphertext in those bytes (frozen behaviour, kept for bit-exactness) |
 | **fill** | role-1 ACELP word: j0–j4 exact (`ks[11..15]`), j5–j10 copied from the role-0 word before it; with role 1's solved gain bits where the solvers ran and a gate is on |
 | **conceal** | an erased G.192 frame; the EVS decoder conceals it |
 
@@ -30,9 +31,9 @@ Code: [`frame_policy.py`](frame_policy.py) (pure policy), [`scheduler.py`](sched
 |---|---|---|
 | ACELP | 0x50–0x9f except 0x70–0x77 (SWB GEN/VOI TBE, TRA, AUD, BWE) | about 29% (GEN TBE 16.1, VOI TBE 9.1, TRA 3.1, AUD 0.5) |
 | inactive | 0x70–0x77 (SWB INA, GSC-coded ACELP) | 9.9% |
-| TCX20 | MDCT modes with bit 2 set (0xfc–0xff) | 34.7% |
-| HQ | MDCT modes with bit 2 clear (0xf8–0xfb) | 26.5% |
-| other | anything else; on DEV, only WB ACELP modes 0x28–0x4f | about 0.2% of DEV slots |
+| TCX20 | MDCT modes with bit 2 set (0xfc–0xff on KCBS) | 34.7% |
+| HQ | MDCT modes with bit 2 clear (0xf8–0xfb on KCBS) | 26.5% |
+| other | anything else; on KCBS mostly WB ACELP modes 0x28–0x4f | all roles, share of received slots: about 0.2% on DEV, but 7.9% and 9.7% on s2 Edogawa 22:00 and s2 JL1EDU (this step's logs) |
 
 ACELP and inactive together are exactly `keyed_listen.is_acelp` (0x50 ≤ mode < 0xa0). A unit test
 checks this over all 256 bytes, so the scheduler treats them as the existing listeners do.
@@ -86,10 +87,13 @@ in v4-k64 uses (`null_summary.v1_rule(J, use_v1=True)`). It is not a bit-exact r
 listener.
 
 **Why v3 is the default.**
-1. **It is the only gate whose listener passed a held-out rule.** On vb05, v3's primary is base
-   + 0.246 eSTOI and v1's primary + 0.064. With `--gate v3` the scheduler reproduces that listener's
-   primary stream bit for bit (see the README).
-2. **On every development measure, its coverage is worth more than v1's precision.**
+1. **It passed the later and stricter held-out rule.** v1 passed its own held-out rule (na02, and
+   November 28; [v1 protocol](../../dec03/live/protocol.md)). v3 then passed a rule that also
+   required it to beat v1 on new speakers: on vb05, v3's primary is base + 0.246 eSTOI and v1's
+   primary + 0.064. With `--gate v3` the scheduler reproduces that listener's primary stream bit for
+   bit (see the README).
+2. **On every measure available (held-out vb05, development hyun02, spent November 28), its coverage
+   is worth more than v1's precision.**
    - vb05: 0.716 against 0.652.
    - hyun02: 0.693 against 0.656.
    - Nov 28 (descriptive): 0.617 / 0.567 against 0.573 / 0.564.
@@ -105,8 +109,9 @@ listener.
 - **Choose v1 on input that may be out of distribution.** Examples are a new receiver, a non-speech
   programme, or a passage where many roles are rejected. v1 trades about 30% of coverage for a gate
   that rejects 88–98% of null picks.
-- **Every decision row records both verdicts** (`v1_pass`, `v3_conf`). A run can therefore be
-  re-scheduled under the other gate from the same solver outputs (`--hidden`), with no new search.
+- **Every decision row records both verdicts** (`v1_pass`, `v3_conf`) whenever the solvers ran
+  (gate v1, v3 or all, or `--role1-gain on`). A run can therefore be re-scheduled under the other gate
+  from the same solver outputs (`--hidden`), with no new search.
 
 No gate is tested against the null on broadcast. As the v4-k64 critique says, any later version should
 report this null and use a gate tested against it. This note does not change that.

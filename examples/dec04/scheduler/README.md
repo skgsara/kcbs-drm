@@ -2,12 +2,16 @@
 
 One receiver path from one IQ recording, or from a `keyed_listen.py` output, to one G.192 stream and
 WAV. Every 20 ms slot gets one treatment, decided from its role, its clear mode byte and the evidence:
-**exact**, **solved** (gate-accepted), **fill** or **conceal**. The existing components are reused
+**exact**, **solved** (gate-accepted), **fill** or **conceal**. These existing components are reused
 unchanged:
 - `scripts/keyed_listen.py`;
-- the frozen v3 hidden-role listener's solvers and stream assembly;
-- `syn_listen.stream`;
-- `null_summary.v1_rule`.
+- the frozen v3 hidden-role listener (`hidden_listen_v2.py` with the v3 model), run as a subprocess
+  for its solver outputs;
+- `hidden_listen.live_groups`, `syn_listen.stream` (which builds every solved and gain word) and
+  `null_summary.v1_rule`.
+
+The listener's group splice is re-implemented per slot in `scheduler.py`. The unit tests and the
+hash checks below show it equal to the original.
 
 **This is integration, not an evaluation.**
 - Nothing here is registered, frozen or scored against held-out data, and nothing claims a milestone.
@@ -46,16 +50,25 @@ Switches:
 - `--gate none|v1|v3|all`: the accept rule for solved roles 2–3. The default is `v3`; see
   [DESIGN.md](DESIGN.md#roles-23-gate).
 - `--role1-gain auto|on|off`: role 1's solved gain bits. `auto` turns them on unless `--gate none`.
-- `--model`: the re-ranker for the solver run. The default is the frozen
-  `work/dec03-rerank/model-v3-signed-nostatic.pkl`.
+- `--model`: the re-ranker. The default is the frozen
+  `work/dec03-rerank/model-v3-signed-nostatic.pkl`. The scheduler runs the solvers with it. With
+  `--hidden`, the hidden run's report must name this model, or the scheduler refuses. For gates v3 and
+  all, it also refuses a report that names no model, or a `joint.npz` with no confidences. Its
+  `report.json` records the model hash.
+- `--role1-gain off` keeps role 1's gain key out of everything: the role-1 fill words, and the role-2
+  solved words, which start from the role-1 word.
 - `--python`: the solver interpreter. The default is `python3`.
 
 Outputs in `OUT/`:
 - `scheduled.192` and `scheduled.wav` (32 kHz);
 - `decisions.csv`, one row per slot, with columns `slot, t_s, counter, role, mode, mode_class,
   received, keyed, live, lsf_solved, v1_pass, v3_conf, gain_solved, treatment, reason`;
-- `report.json`, with the treatment counts overall, by reason and by role × mode class, the stream and
-  PCM hashes, and the gate;
+- `report.json`, with:
+  - the treatment counts overall and by reason;
+  - the counts by role × mode class, which cover received slots only;
+  - the stream and PCM hashes;
+  - the gate;
+  - the solver directory and the model hash;
 - `keyed/` and `hidden/` when it ran those steps.
 
 **Note on `--sample-rate`.** When `--sample-rate` or `--offset-hz` is given, the scheduler runs
@@ -92,9 +105,10 @@ work/venv311/bin/python examples/dec03/live-v2/hidden_listen_v2.py $PWD/work/sch
     --model work/dec03-rerank/model-v3-signed-nostatic.pkl
 work/venv311/bin/python examples/dec04/scheduler/regress.py cap-s2-edo-220040Z work/sched/cap/<rec>/keyed work/sched/cap/<rec>/v3 work/sched/regress
 
-# November 28 (release samples-2026-11-28: 6140-12k.cf32 and 6100-12k.cf32; spent, descriptive only)
-work/venv311/bin/python examples/nov28/four-frequency/member-100239/receive_am.py 6100-12k.cf32 work/sched/nov28/6100.wav
-work/venv311/bin/python scripts/receive_drm_iq.py $PWD/6140-12k.cf32 $PWD/work/sched/nov28/keyed-tmp/rx --sample-rate 12000
+# November 28 (release samples-2026-11-28: 6140-12k.cf32 and 6100-12k.cf32, downloaded into their own
+# directory work/sched/nov28-dl; spent, descriptive only)
+work/venv311/bin/python examples/nov28/four-frequency/member-100239/receive_am.py work/sched/nov28-dl/6100-12k.cf32 work/sched/nov28/6100.wav
+work/venv311/bin/python scripts/receive_drm_iq.py $PWD/work/sched/nov28-dl/6140-12k.cf32 $PWD/work/sched/nov28/keyed-tmp/rx --sample-rate 12000
 work/venv311/bin/python scripts/keyed_listen.py --transport $PWD/work/sched/nov28/keyed-tmp/rx/transport $PWD/work/sched/nov28/keyed-t
 work/venv311/bin/python examples/dec03/live-v2/hidden_listen_v2.py $PWD/work/sched/nov28/keyed-t $PWD/work/sched/nov28/v3 \
     --model work/dec03-rerank/model-v3-signed-nostatic.pkl
@@ -107,7 +121,11 @@ work/venv311/bin/python -m unittest examples/dec04/scheduler/test_scheduler.py -
 
 ### Bit-exact checks
 
-Every check passed on all eight development recordings:
+Every check passed on all eight development recordings. The `v3` and `all` rows use the listener's own
+solver outputs through `--hidden`, so they test the scheduler's assembly and gate on identical solver
+files. Every hidden run names the frozen v3 re-ranker model, SHA-256 `33327126…`, and `regress.py` fails
+on any other. The table was regenerated with the reviewed code: `regress.py --force` re-ran every gate
+from the same solver outputs, and every hash is unchanged.
 
 | check | what is compared | DEV 12:46 | DEV 04:48 | s2 Edo 22:00 | s2 Edo 22:20 | s2 JL1EDU 22:02 | s4 Edo 10:25 | s4 JL1EDU 10:25 | Nov 28 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -123,11 +141,12 @@ Further consistency checks:
 - **End to end from IQ.** `scheduled_listen.py 6140-12k.cf32 OUT --sample-rate 12000`, with the default
   gate, ran the receiver, `keyed_listen.py` and the solvers itself. It gave the same stream and PCM as
   the v3 check above.
-- **Unit tests.** `test_scheduler.py` runs 13 tests, all passing:
+- **Unit tests.** `test_scheduler.py` runs 17 tests, all passing:
   - the policy rules;
   - the ACELP classes against `keyed_listen.is_acelp` over all 256 mode bytes;
   - for random synthetic data units, that per-slot selection equals `hidden_listen_v2.py`'s group
-    splice under both the v3 and v1 flags.
+    splice under the v3 and v1 flags, and under `--role1-gain off`;
+  - the solver-input refusals of `load_solvers`.
 
 ### Frame-treatment counts
 
@@ -156,9 +175,18 @@ How to read the table:
   - v1 admits 50–80%.
   - Both are acceptance, not accuracy. On live broadcast there is no truth for hidden roles (see
     DESIGN.md on the null).
-- **Transform words.** Under every gate, TCX20 and HQ words of roles 1–3 are concealed. They are 59% of
-  received slots on DEV 04:48 (mostly music), 13% on s2 Edogawa 22:20, 18–21% on the session-4
-  captures, and under 1% on s2 Edogawa 22:00 and s2 JL1EDU.
+- **Words every gate conceals by class.** These are TCX20, HQ and 'other' words in roles 1–3. The
+  'other' words are WB ACELP modes 0x28–0x4f. The counts cover all received slots, keyed or not, and
+  are given as a share of all received slots. Role 0 of a keyed group is exact whatever its class.
+  The full table is in [results.md](results.md).
+  - **TCX20 and HQ:** 62.5% on DEV 04:48 (mostly music), 38.6% on DEV 12:46, 17.5% on s2 Edogawa
+    22:20, 23.0% on each session-4 capture and 12.5% on Nov 28. They are under 0.3% on s2 Edogawa
+    22:00 and s2 JL1EDU.
+  - **'other':** 5.9% and 7.3% of received slots on those last two captures, which is where they
+    matter. Elsewhere they are at most 1.4%.
+- **Two v1-rule counts.** `hidden_report.lsf_roles_v1_rule` in results.json is `hidden_listen_v2.py`'s
+  count: the v1 rule applied to the final v3 pick. Gate v1 applies the rule to the v1 pick, so the
+  two counts differ slightly.
 
 ### Descriptive eSTOI (November 28 only; spent; decides nothing)
 
@@ -179,9 +207,15 @@ a bit-exact v1 listener (see DESIGN.md).
 
 **No eSTOI elsewhere.**
 - The DEV captures have no reference audio.
-- For the session 2 and 4 captures, the 6100 kHz AM did not align with the keyed DRM audio: the
-  registered reference checks failed, with coarse peaks 0.058–0.098 against 0.45. Scoring against it
-  would be meaningless.
+- The session 2 and 4 captures have no usable reference.
+  - Registered reference checks ran on three of the five segments: s2 Edogawa 22:20 (coarse peak
+    0.093) and both session-4 segments (0.058 and 0.098), against 0.45. All three failed.
+  - s2 Edogawa 22:00 and s2 JL1EDU had no check.
+  - The reviewed diagnosis (`docs/handoff-2026-12-04.md` and `examples/dec04/refdiag/` on the main
+    working branch) found the failures at chance. Only s2 Edogawa 22:20 matched its AM, and only
+    outside the registered search: the DRM matched AM audio from 260 s earlier, at 0.409, for about 9–10
+    minutes.
+  - No fixed alignment exists for these segments, so no eSTOI was computed on them.
 
 ## What this does not do
 

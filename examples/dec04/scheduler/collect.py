@@ -21,7 +21,8 @@ def main():
     for n in names:
         r = runs[n]
         c = r['checks']
-        res[n] = dict(checks=c, keyed_report=r['keyed_report'], hidden_report=r['hidden_report'],
+        res[n] = dict(checks=c, hidden_model_sha256=r['hidden_model_sha256'],
+                      keyed_report=r['keyed_report'], hidden_report=r['hidden_report'],
                       gates={g: dict(treatments=v['treatments'], kept_slots=v['kept_slots'],
                                      role1_fill_gain=v['reasons'].get('role1_fill_gain', 0),
                                      hidden_accept=sum(x for k, x in v['reasons'].items() if k.endswith('_accept')),
@@ -43,19 +44,35 @@ def main():
                          f"({v['reasons'].get('role1_fill_gain', 0)}) | {t['solved']} | {t['conceal']} | "
                          f"{v['kept_slots']} | {ok} |")
     lines2 = ['| recording | keyed ACELP/inactive role-2/3 slots | live | solved (v1 / v3 / all) | v3 rejected | '
-              'unsolved | TCX20 slots concealed (roles 1-3) | HQ slots concealed (roles 1-3) |',
-              '|---|---:|---:|---|---:|---:|---:|---:|']
+              'unsolved |', '|---|---:|---:|---|---:|---:|']
+    lines3 = ['| recording | received slots | TCX20, roles 1-3 | HQ, roles 1-3 | other, roles 1-3 | '
+              'all three (share of received) |', '|---|---:|---:|---:|---:|---:|']
     for n in names:
         R = {g: runs[n]['gates'][g]['reasons'] for g in runs[n]['gates']}
         v3 = R['v3']
         hidden = sum(x for k, x in v3.items() if k.startswith('hidden_') and k.split('_')[1] not in ('tcx20', 'hq', 'other'))
         notlive = v3.get('hidden_group_incomplete', 0)
         solved = ' / '.join(str(sum(x for k, x in R[g].items() if k.endswith('_accept'))) for g in ('v1', 'v3', 'all'))
-        tcx = v3.get('role1_tcx20_conceal', 0) + v3.get('hidden_tcx20_conceal', 0)
-        hq = v3.get('role1_hq_conceal', 0) + v3.get('hidden_hq_conceal', 0)
         lines2.append(f"| {n} | {hidden} | {hidden - notlive} | {solved} | {v3.get('hidden_v3_reject', 0)} | "
-                      f"{v3.get('hidden_unsolved', 0)} | {tcx} | {hq} |")
-    lines += ['', 'Hidden roles (2-3) and transform words, from the decision logs:', ''] + lines2
+                      f"{v3.get('hidden_unsolved', 0)} |")
+        brc = runs[n]['gates']['v3']['by_role_class']        # received slots only, keyed or not
+        cnt = {cls: sum(sum(brc.get(f'role{r}', {}).get(cls, {}).values()) for r in (1, 2, 3))
+               for cls in ('tcx20', 'hq', 'other')}
+        rec = sum(sum(sum(v.values()) for v in brc[f'role{r}'].values()) for r in range(4) if f'role{r}' in brc)
+        tot = sum(cnt.values())
+        res[n]['roles123_received_by_class'] = dict(cnt, received_slots=rec)
+        lines3.append(f"| {n} | {rec} | {cnt['tcx20']} ({100*cnt['tcx20']/rec:.1f}%) | {cnt['hq']} "
+                      f"({100*cnt['hq']/rec:.1f}%) | {cnt['other']} ({100*cnt['other']/rec:.1f}%) | "
+                      f"{tot} ({100*tot/rec:.1f}%) |")
+    lines += ['', 'Hidden roles (2-3) under each gate, from the decision logs (keyed groups):', ''] + lines2
+    lines += ['', 'Words that every gate conceals by mode class: TCX20, HQ and other words in roles 1-3, counted over '
+              'all received slots (keyed or not), with their share of all received slots. Role 0 of a keyed group '
+              'is exact whatever its class.', ''] + lines3
+    lines += ['', 'Model: every row\'s hidden_listen_v2.py run names re-ranker model SHA-256 '
+              + ', '.join(sorted({res[n]['hidden_model_sha256'][:12] + '...' for n in names}))
+              + ' (regress.py fails on any other).',
+              'Note: hidden_report.lsf_roles_v1_rule in results.json is hidden_listen_v2.py\'s count (v1 rule on the '
+              'final v3 pick); gate v1 applies the rule to the v1 pick, so the two counts differ slightly.']
     out.write_text(json.dumps(res, indent=1) + '\n')
     md = out.with_suffix('.md')
     md.write_text('# Scheduled receiver: treatment counts and regression checks (development data)\n\n'
