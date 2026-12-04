@@ -7,10 +7,16 @@ evaluation runs; `run` records them in work/v4-k64/analyse/jobs.jsonl):
   python3 analyse.py run NAME [--out PATH ...] -- CMD ...   run CMD under nice 19, append a jobs.jsonl line
   python3 analyse.py cvfold TEST                            DEV fold features (test capture TEST)
   python3 analyse.py synfeat RUN ...                        re-ranker features of saved synthetic candidates
-  python3 analyse.py fixup ...                              (see cmd_fixup) role-3 re-solve list for the refit
+  python3 analyse.py fixup-list                             groups whose refit role-2 pick differs from v3's (role 3
+                                                            then needs a one-group integrated run; none were found)
   python3 analyse.py listen-prep                            joint.npz files for syn_listen.py
-  work/venv311/bin/python analyse.py segstoi DIR SYN        per-segment eSTOI of a syn_listen.py output dir
+  work/venv311/bin/python analyse.py segstoi DIR SYN JOINT  per-segment eSTOI of a syn_listen.py output dir
   python3 analyse.py report                                 everything else; writes results.json
+
+Order used (2026-12-04; job records in work/v4-k64/analyse/jobs.jsonl): cvfold dev1246 and cvfold dev0448 (in
+parallel); rerank_k.py fit --k 64 on dev64 (the K=64 refit, work/v4-k64/analyse/model-k64-signed-nostatic.pkl) and
+rerank_k.py fit on dev32 (must reproduce the v3 pickle, SHA-256 33327126...); synfeat for the normal and null runs;
+fixup-list; listen-prep; analyse_listen.sh (frozen syn_listen.py, then segstoi); analyse_timing.sh; report.
 
 Inputs (all made by the setup and measure phases, see measure.json): work/v4-k64/{vb05,am02}/ (normal runs, K=64
 with the exact K=32 emulated, v3 re-ranker in the search, candidates saved), work/v4-k64/dev64 and dev32 (DEV proxy,
@@ -1196,6 +1202,21 @@ def jsonable(o):
     return o
 
 
+def INPUTS():
+    fs = [V3, CV_V3, REFIT, AD/'model-k32-check.pkl', W/'measure'/'jobs.jsonl', HERE/'lsf_joint_k.py', HERE/'rerank_k.py',
+          ROOT/'examples/dec03/syn/syn_listen.py', ROOT/'examples/dec03/live-v3/scores-heldout-vb05.json']
+    for run in ('vb05', 'am02') + tuple(r[0] for r in NULL_RUNS):
+        fs += [W/run/'joint32.npz', W/run/'joint64.npz', AD/f'feat-{run}.pkl']
+    for d in ('dev64', 'dev32', 'devtd64', 'devtd32'):
+        fs += sorted((W/d).glob('joint-*.npz'))
+    fs += [AD/'cvfold-dev1246.pkl', AD/'cvfold-dev0448.pkl']
+    for s_ in ('vb05', 'am02'):
+        fs += [W/s_/'pitch.npy', W/s_/'gain.npy', SYN[s_]]
+        for t in ('k32-v3', 'k64-v3', 'k64-refit'):
+            fs += [AD/'listen'/f'{s_}-{t}.npz', AD/'listen'/f'{s_}-{t}'/'scores.json', AD/'listen'/f'{s_}-{t}'/'segments.npz']
+    return fs
+
+
 def cmd_report():
     out = dict(phase='v4-k64 analyse (development data only)', written_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                analyse_py_sha256=sha(Path(__file__)))
@@ -1309,6 +1330,8 @@ def cmd_report():
     tr = np.concatenate([load_joint(s_, 64)['x_truth_rank'][load_joint(s_, 64)['role'] == 3] for s_ in ('vb05', 'am02')])
     miss = tr >= 64
     share = float(((tr >= 64) & (tr < 256)).sum()/miss.sum()) if miss.any() else 0.0
+    out['inputs_sha256'] = {str(f.relative_to(ROOT)): sha(f) for f in INPUTS() if f.exists()}
+    out['job_log'] = 'work/v4-k64/analyse/jobs.jsonl'
     out['k256'] = dict(role3_k64_list_misses=int(miss.sum()), with_rank_lt_256=int(((tr >= 64) & (tr < 256)).sum()),
                        share=share, want=share >= 0.30, ranks=sorted(int(x) for x in tr[miss]))
     lines.append(f"== K=256: role-3 K=64 list misses (vb05 + am02): {int(miss.sum())}, truth rank < 256 in {out['k256']['with_rank_lt_256']} ({share:.3f}); want K=256: {share >= 0.30}")
