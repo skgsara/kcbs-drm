@@ -161,3 +161,24 @@ No recording was opened. Only these receipt fields were read: `started_utc`, `sa
     `keyed_listen.py` jobs, then runs v1 for up to 3,600 s per segment.
   - Started now, it would overlap session 3's recording, which is the session most likely to score.
     The loops record at normal priority on a 4-core machine.
+
+## Container restart between sessions 2 and 3 (2026-12-03, about 23:56 UTC)
+
+- **What happened.** The container restarted at about 23:56 UTC. The disk was kept, but every process
+  stopped.
+- **Nothing was recording.** Session 2's loops had exited at 23:30, and session 3 starts at 00:25.
+  So no recording was cut short.
+- **What stopped.** The two `start_session.sh` waiters for sessions 3 and 4, and the operational
+  wrapper `work/cap-dec03/run-s3.sh`.
+- **Relaunched at 23:58 UTC.**
+  - Both waiters, with amendment 2's exact commands and their registered START times
+    (2026-12-04T00:25:00Z and 2026-12-04T10:25:00Z). Their logs report the same start and end times
+    as before.
+  - The wrapper `run-s3.sh`.
+  - The earlier logs are kept as `start-s3.before-restart.log`, `start-s4.before-restart.log` and
+    `run-s3.before-restart.log`.
+- **Environment check after the restart.** It needs no recording.
+  - System `python3` 3.13.18 with numpy 2.5.3, scipy 1.18.1 and scikit-learn 1.9.1.
+  - `work/venv-rec` with websockets 15.0.1; `pcm_v4.py`, Dream and the EVS binaries present;
+    `work/venv311` intact.
+  - No file, rule, threshold or input changed.
