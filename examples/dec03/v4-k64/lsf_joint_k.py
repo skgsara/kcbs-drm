@@ -261,13 +261,13 @@ def pick_from(top, chain, S_top, combine_w, F, model, k):
     return v1i, margin, bi, float(pk[bi]), s, pk
 
 
-def solve_role(G, fr, good, r, a, K, scales, model, emulate_k=0, null=None):
+def solve_role(G, fr, good, r, a, K, scales, model, emulate_k=0, null_mode=None):
     """The frozen per-role loop body. fr/good are the group state before this role (not modified).
     Returns None when the role has no ACELP frame (the frozen `continue`), else a dict with the record, the
     candidate dict (or None), the new frame array rf and, if emulate_k, the K' record, candidate dict and rf.
-    null: None (normal), 'td' (--truth-deleted on this role) or 'rm' (--random-mask-null on this role; the masking
+    null_mode: None (normal), 'td' (--truth-deleted on this role) or 'rm' (--random-mask-null on this role; the masking
     itself is applied to G by the caller, so here it only labels the record)."""
-    td = null == 'td'
+    td = null_mode == 'td'
     null_on = bool(getattr(a, 'truth_deleted', False) or getattr(a, 'random_mask_null', None) is not None)
     n_eq = []
     known = G['known']
@@ -414,7 +414,7 @@ def solve_role(G, fr, good, r, a, K, scales, model, emulate_k=0, null=None):
                  inv=np.array([[tables[s_][ix[i], 17] > 0 for i, s_ in enumerate(slots)] for ix in idx]),
                  slots=np.array(slots, np.int32), modes=fr[:, 0].copy(), good=g2.copy(),
                  truth=truth)
-        if null == 'rm':
+        if null_mode == 'rm':
             d['c0'], d['c1'] = c0.astype(np.int32), c1.astype(np.int32)
         return d
 
@@ -438,7 +438,7 @@ def solve_role(G, fr, good, r, a, K, scales, model, emulate_k=0, null=None):
             x['x_pick_rank'], x['x_v1_rank'] = bi, v1i
             x['x_truth_rank'] = int(np.flatnonzero(order == truth)[0])
         if null_on:
-            x['x_null'] = 1 if td else 2 if null == 'rm' else 0
+            x['x_null'] = 1 if td else 2 if null_mode == 'rm' else 0
             x['x_td_n_equiv'] = n_eq[-1][0] if td else -1
             x['x_td_n_equiv_r1'] = n_eq[0][0] if td else -1
             x['x_td_n_flagdiff'] = n_eq[-1][1] if td else -1
