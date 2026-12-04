@@ -19,7 +19,7 @@ import json
 
 import numpy as np
 
-from common import FR, WIN, am_env, am_files, ncc_all, peak_summary, q, r4, save, unit
+from common import FR, WIN, am_env, am_files, ncc_all, parabolic, peak_summary, q, r4, save, unit
 
 LAG = 1500
 
@@ -78,7 +78,8 @@ def pair(jl, edo):
         jl1edu=jl['name'], edo=edo['name'], s0_s=round(s0/FR, 3),
         t0_difference_s=round(jl['t0'] - edo['t0'], 3),
         overlap_utc=[f'{ov_a:.2f}', f'{ov_b:.2f}'], overlap_s=round(ov_b - ov_a, 1), n_windows=len(starts),
-        common_shift=dict(peak=r4(pk['peak']), lag_s=pk['lag_s'], runner_up=r4(pk['runner_up']),
+        common_shift=dict(peak=r4(pk['peak']), lag_s=pk['lag_s'],
+                          lag_refined_s=round(parabolic(lags, stat, kpk)/FR, 4), runner_up=r4(pk['runner_up']),
                           runner_up_lag_s=pk['runner_up_lag_s']),
         common_shift_null_reversed=dict(peak=r4(npk['peak']), lag_s=npk['lag_s']),
         per_window_best=q(best), per_window_best_mean=r4(best.mean()),

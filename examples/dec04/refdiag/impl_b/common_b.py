@@ -41,6 +41,7 @@ EDGE_GROUPS = 25
 R1, R2 = 100, 20          # frame rates of F1 and F2
 BANDS2 = [(300, 800), (800, 1500), (1500, 2500), (2500, 3400)]
 FLOOR_DB = 70.0
+MIN_VAR = 0.01            # dB^2 per frame (summed over bands): minimum variance of a correlated segment
 
 AM_DIRS = {
     ('s1', 'J'): ROOT/'work/amend2-dryrun-s1e',
@@ -258,9 +259,12 @@ class Prepared:
         N = nwin
         s1 = self.c1[:, N:] - self.c1[:, :-N]
         s2 = self.c2[:, N:] - self.c2[:, :-N]
-        self.den = np.sqrt(np.maximum((s2 - s1*s1/N).sum(axis=0), 0))
+        var = (s2 - s1*s1/N).sum(axis=0)
+        self.den = np.sqrt(np.maximum(var, 0))
         self.full = (self.cv[N:] - self.cv[:-N]) == N
-        self.ok = self.full & (self.den > 1e-9)
+        # a segment must vary: summed per-frame variance > MIN_VAR (dB^2); a constant (floored) segment has
+        # zero variance and only round-off in var, which would give spurious |corr| > 1
+        self.ok = self.full & (var > MIN_VAR*N)
 
     def ncc(self, w):
         """w: B x N window. Returns corr[p] for p = 0..L-N (NaN where the AM is not fully covered)."""
@@ -295,9 +299,10 @@ def local_ncc(w, a, va, wm=None):
     s1 = cut(A*Mf[None, :])
     s2 = cut(A2*Mf[None, :])
     cnt = np.rint(cut(rev(m.astype(float))*sfft.rfft(va.astype(float), nfft)))
-    den = np.sqrt(np.maximum((s2 - s1*s1/M).sum(axis=0), 0))
+    var = (s2 - s1*s1/M).sum(axis=0)
+    den = np.sqrt(np.maximum(var, 0))
     out = np.full(L - N + 1, np.nan)
-    ok = (cnt >= M - 0.5) & (den > 1e-9)
+    ok = (cnt >= M - 0.5) & (var > MIN_VAR*M)
     out[ok] = num[ok]/den[ok]
     return out
 
@@ -307,7 +312,9 @@ def window_corr(w, seg, wm=None):
     m = np.ones(w.shape[1], bool) if wm is None else wm.astype(bool)
     x = w[:, m] - w[:, m].mean(axis=1, keepdims=True)
     y = seg[:, m] - seg[:, m].mean(axis=1, keepdims=True)
-    return float((x*y).sum()/(np.linalg.norm(x)*np.linalg.norm(y) + 1e-12))
+    if (y*y).sum() <= MIN_VAR*m.sum() or (x*x).sum() <= MIN_VAR*m.sum():
+        return float('nan')
+    return float((x*y).sum()/(np.linalg.norm(x)*np.linalg.norm(y)))
 
 
 def peaks(c, k, sep):
