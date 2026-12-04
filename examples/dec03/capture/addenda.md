@@ -226,3 +226,27 @@ No recording was opened. Only these receipt fields were read: `started_utc`, `sa
     - JL1EDU: 5 segments were lost this way.
     - In session 3 this cost nothing scoreable, since the carrier was absent anyway. In session 4 it
       could.
+
+## Amendment 3: grid-aligned recording for session 4 (registered 2026-12-04, before 10:25 UTC)
+
+- **What it is.** [`amend3/amendment.md`](amend3/amendment.md) is registered by the commit that adds
+  [`amend3/MANIFEST.sha256`](amend3/MANIFEST.sha256), before any session-4 recording exists. No session
+  had been scored, so no test outcome was known.
+- **What it changes.** Session 4's record loops cut segments on a clock grid anchored at the
+  registered START (10:25:00 + k × 1,200 s), each ending 10 s before its boundary.
+  - So a loop that restarts after a drop is back in step with its partner at the next boundary.
+  - The evaluation, its rules, thresholds and window, the receivers, frequencies, times and run order
+    are unchanged.
+  - Restarts use the registered START.
+- **Why.** Session 3 lost every Edogawa 6140 segment after 01:37, and 5 of 15 at JL1EDU, to the frozen
+  loop's stamp drift after single drops (section above).
+- **How it was decided.**
+  - An external design consult recommended it in this form, if the tests passed by 10:05.
+  - The scripts were tested on a simulated clock (55 cases) and with a stub recorder in real time.
+  - A live dry run on 5000/10000 kHz (07:45–08:08 UTC) met every criterion fixed in advance.
+  - Independent reviewers checked timing, pairing against the frozen loop, and deployment. Their
+    confirmed findings are fixed or disclosed in the amendment.
+- **The switch.** Between 10:05 and 10:15 UTC the amendment-2 session-4 waiter is stopped by PID, and
+  `amend3/start_session_grid.sh` is armed with the same START, END and OUTDIR.
+  - If that is not done by 10:15, the amendment-2 waiter records session 4 as registered.
+  - The outcome of the switch is recorded below.

@@ -130,11 +130,20 @@ As in the [December 3 handoff](handoff-2026-12-03.md#environment) and the
 
 **Keeping the container alive.** The cloud container is reclaimed after inactivity, which would stop
 the loops.
-- **During recording.** Schedule check-ins with `send_later` during the recording windows. At each one,
-  check the loop processes with `pgrep -f record_loop.sh` and count the files in `raw-sN`, but do not
-  open any recording.
-- **If the loops have stopped.** Restart them as amendment 2 says: the same command, with the current
-  time as START.
+- **During recording.** Schedule check-ins with `send_later` during the recording windows.
+  - **Session 4:** run `bash work/cap-dec03/check-s4.sh` at each one. It lists the waiters, the loops
+    of both kinds with their anchors, the recorders, `run-s4.sh` and the receipt status fields, and
+    prints `ACT:` lines. It never opens a recording.
+  - **Sessions 2–3:** count the files in `raw-sN`, and check the loops with `pgrep -f record_loop`,
+    which matches both loop scripts.
+  - Never open a recording.
+- **If the loops have stopped.**
+  - **Session 4 after the amendment-3 switch:** restart with the registered START, never the current
+    time: `bash work/cap-dec03/rearm-s4.sh`. It refuses if a waiter, loop or recorder is still there,
+    if a fallback was declared, or within 10 minutes of END. Then relaunch `run-s4.sh` if it says so.
+    See `examples/dec03/capture/amend3/amendment.md`.
+  - **Session 4 after a declared fallback, and sessions without the switch:** restart as amendment 2
+    says, with the same command and the current time as START.
 
 Push results after each run. The recordings themselves stay out of git until a data branch is made
 for them.
