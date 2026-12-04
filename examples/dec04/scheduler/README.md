@@ -105,4 +105,100 @@ python3 examples/dec04/scheduler/collect.py work/sched/regress examples/dec04/sc
 work/venv311/bin/python -m unittest examples/dec04/scheduler/test_scheduler.py -v
 ```
 
-RESULTS_PLACEHOLDER
+### Bit-exact checks
+
+Every check passed on all eight development recordings:
+
+| check | what is compared | DEV 12:46 | DEV 04:48 | s2 Edo 22:00 | s2 Edo 22:20 | s2 JL1EDU 22:02 | s4 Edo 10:25 | s4 JL1EDU 10:25 | Nov 28 |
+|---|---|---|---|---|---|---|---|---|---|
+| `--gate none` = `keyed_listen.py` | `keyed.192` and PCM SHA-256 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--gate v3` = v3 listener | `solver_p_g.192` and PCM SHA-256, kept slots | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--gate all` = v3 listener | `solver_all_p_g.192` and PCM SHA-256 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+
+Further consistency checks:
+- **The inputs reproduce the recorded runs.** The five capture keyed streams, rebuilt from the restored
+  IQ, equal the registered runs' `stream_sha256` on `data-dec04-capture` (`eval/`). The November 28
+  keyed stream equals `1653820b…`. The November 28 v3 run reproduces every policy hash in
+  `examples/dec03/live-v3/report-nov28-descriptive.json`.
+- **End to end from IQ.** `scheduled_listen.py 6140-12k.cf32 OUT --sample-rate 12000`, with the default
+  gate, ran the receiver, `keyed_listen.py` and the solvers itself. It gave the same stream and PCM as
+  the v3 check above.
+- **Unit tests.** `test_scheduler.py` runs 13 tests, all passing:
+  - the policy rules;
+  - the ACELP classes against `keyed_listen.is_acelp` over all 256 mode bytes;
+  - for random synthetic data units, that per-slot selection equals `hidden_listen_v2.py`'s group
+    splice under both the v3 and v1 flags.
+
+### Frame-treatment counts
+
+These are the counts per recording. [results.md](results.md) has the same table plus the hidden-role
+outcomes; [results.json](results.json) adds the counts by role × mode class.
+
+| recording | slots received | exact | fill (with gain bits under v1/v3) | solved: v1 / v3 / all | conceal under v3 |
+|---|---:|---:|---:|---|---:|
+| DEV 12:46 (dev1246) | 40,740 of 40,860 | 9,735 | 4,701 (4,446) | 5,621 / 8,722 / 9,398 | 17,702 |
+| DEV 04:48 (dev0448) | 79,140 of 82,200 | 18,840 | 3,188 (2,502) | 3,170 / 4,935 / 6,364 | 55,237 |
+| s2 Edogawa 22:00:40 | 28,060 of 56,340 | 5,115 | 4,626 (4,580) | 7,182 / 9,086 / 9,257 | 37,513 |
+| s2 Edogawa 22:20:46 | 42,880 of 59,820 | 8,505 | 6,568 (6,344) | 9,165 / 12,541 / 13,140 | 32,206 |
+| s2 JL1EDU 22:02:32 | 22,220 of 59,580 | 4,050 | 3,626 (3,581) | 5,829 / 7,119 / 7,255 | 44,785 |
+| s4 Edogawa 10:25:01 | 29,860 of 58,200 | 5,955 | 4,172 (4,141) | 6,283 / 8,232 / 8,342 | 39,841 |
+| s4 JL1EDU 10:25:01 | 48,920 of 55,140 | 11,070 | 7,602 (7,518) | 11,054 / 14,934 / 15,206 | 21,534 |
+| Nov 28 (spent) | 14,840 of 14,880 | 3,435 | 2,854 (2,722) | 4,011 / 5,391 / 5,714 | 3,200 |
+
+How to read the table:
+- **Slots.** "Slots" are 20 ms slots between the first and last received group. A slot not received is
+  concealed.
+- **Hidden roles.** Every keyed group was complete (keyed_listen.py accepts only three-phase groups),
+  so every keyed role-2/3 ACELP slot had a solved LSF key. The gate alone decides between solved and
+  concealed.
+- **Gate acceptance on role-2/3 ACELP slots.**
+  - v3 admits 78–99%: 93% on DEV 12:46, 78% on DEV 04:48, 95–99% on the captures, 94% on Nov 28.
+  - v1 admits 50–80%.
+  - Both are acceptance, not accuracy. On live broadcast there is no truth for hidden roles (see
+    DESIGN.md on the null).
+- **Transform words.** Under every gate, TCX20 and HQ words of roles 1–3 are concealed. They are 59% of
+  received slots on DEV 04:48 (mostly music), 13% on s2 Edogawa 22:20, 18–21% on the session-4
+  captures, and under 1% on s2 Edogawa 22:00 and s2 JL1EDU.
+
+### Descriptive eSTOI (November 28 only; spent; decides nothing)
+
+November 28 is the only development recording with a reference that carries the DRM programme: the
+6100 kHz AM simulcast, `score_am.py` panels and lag rule. It is spent, and these numbers are not
+claims.
+
+| gate | 57–76 s | 95–114 s | 5 s shift control |
+|---|---|---|---|
+| none (= keyed_listen.py) | 0.411 | 0.411 | 0.028 / −0.029 |
+| v1 | 0.573 | 0.564 | 0.009 / −0.014 |
+| v3 (default) | 0.617 | 0.567 | 0.012 / −0.014 |
+| all | 0.617 | 0.567 | 0.012 / −0.014 |
+
+The `none` and `v3` rows equal the published November 28 figures, as the bit-exact checks require. The
+v1 row equals the frozen v1 listener's published figures to three decimals, although this gate is not
+a bit-exact v1 listener (see DESIGN.md).
+
+**No eSTOI elsewhere.**
+- The DEV captures have no reference audio.
+- For the session 2 and 4 captures, the 6100 kHz AM did not align with the keyed DRM audio: the
+  registered reference checks failed, with coarse peaks 0.058–0.098 against 0.45. Scoring against it
+  would be meaningless.
+
+## What this does not do
+
+- **Every hidden role-1 byte past j4 is still a copy, and roles 2–3 are gate-accepted, not verified.**
+  Only role-0 words are known to be exact.
+- **Music gets nothing new.** TCX20/HQ hidden words are concealed. Switching to the estimator for music
+  passages is not part of this step.
+- **No new gate.** The v3 gate's weakness against an absent truth (v4-k64) is documented, not fixed.
+  Choosing `--gate v1`, or re-scheduling from saved solver outputs with `--hidden`, is the only
+  mitigation offered here.
+
+## Data hygiene
+
+- **Read:** the DEV group sets (`work/devsets`), the five 6140 kHz segments on `data-dec04-capture`
+  (rebuilt with its `restore.py` under `python -I`), and November 28's `6140-12k.cf32` and
+  `6100-12k.cf32` from the `samples-2026-11-28` release (descriptive only). The 6100 kHz partners on
+  `data-dec04-capture` were not opened.
+- **Not touched:** the sealed TEST references and keys, session E, and November 27.
+- **Files:** no tracked file was modified; all work is in new files.
+- **Jobs:** all heavy jobs ran under `nice -n 19`.

@@ -1,0 +1,3273 @@
+{
+ "dev1246": {
+  "checks": {
+   "none_vs_keyed_listen": {
+    "stream": true,
+    "pcm": true
+   },
+   "v3_vs_hidden_listen_v2_solver_p_g": {
+    "stream": true,
+    "pcm": true,
+    "kept": true
+   },
+   "all_vs_hidden_listen_v2_solver_all_p_g": {
+    "stream": true,
+    "pcm": true
+   }
+  },
+  "keyed_report": {
+   "slots": {
+    "exact_role0_words": 9735,
+    "role1_partial_fill_words": 4701,
+    "received_unkeyed_or_hidden_role_words": 26304
+   },
+   "erased_slots": 26424,
+   "keys": {
+    "groups": 679,
+    "complete_groups": 679,
+    "accepted": 649,
+    "idle": 0,
+    "min_margin": 5.0,
+    "min_phases": 3,
+    "evs_audit": true,
+    "note": "accepted = role-0 EVS clean and margin over key bytes 0-11 at or above min_margin; evidence, not verification"
+   }
+  },
+  "hidden_report": {
+   "live_groups": 649,
+   "lsf_roles_solved": {
+    "2": 387,
+    "3": 387
+   },
+   "lsf_roles_accepted": {
+    "2": 326,
+    "3": 328
+   },
+   "lsf_roles_v1_rule": {
+    "2": 208,
+    "3": 196
+   },
+   "pitch_roles": 715,
+   "gain_roles": 1072
+  },
+  "gates": {
+   "none": {
+    "treatments": {
+     "exact": 9735,
+     "solved": 0,
+     "fill": 4701,
+     "conceal": 26424
+    },
+    "kept_slots": 14436,
+    "role1_fill_gain": 0,
+    "hidden_accept": 0,
+    "hidden_reject": 0,
+    "stream_sha256": "2a632130cd52f00a21eb8becb96bcc26db209bd640a3fd84229bc0befc9ac613",
+    "pcm_sha256": "7560f3e08002d3933c8ac392376c614899f81d619b2c14884fc50a4805de34cc",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 116,
+       "exact": 3330
+      },
+      "hq": {
+       "conceal": 117,
+       "exact": 2646
+      },
+      "inactive": {
+       "conceal": 58,
+       "exact": 1371
+      },
+      "other": {
+       "conceal": 30,
+       "exact": 37
+      },
+      "tcx20": {
+       "conceal": 129,
+       "exact": 2351
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 116,
+       "fill": 3341
+      },
+      "hq": {
+       "conceal": 2739
+      },
+      "inactive": {
+       "conceal": 60,
+       "fill": 1360
+      },
+      "other": {
+       "conceal": 69
+      },
+      "tcx20": {
+       "conceal": 2500
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 3446
+      },
+      "hq": {
+       "conceal": 2739
+      },
+      "inactive": {
+       "conceal": 1430
+      },
+      "other": {
+       "conceal": 69
+      },
+      "tcx20": {
+       "conceal": 2501
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 3434
+      },
+      "hq": {
+       "conceal": 2734
+      },
+      "inactive": {
+       "conceal": 1439
+      },
+      "other": {
+       "conceal": 69
+      },
+      "tcx20": {
+       "conceal": 2509
+      }
+     }
+    }
+   },
+   "v1": {
+    "treatments": {
+     "exact": 9735,
+     "solved": 5621,
+     "fill": 4701,
+     "conceal": 20803
+    },
+    "kept_slots": 20057,
+    "role1_fill_gain": 4446,
+    "hidden_accept": 5621,
+    "hidden_reject": 3777,
+    "stream_sha256": "b3960794d3a6ab6944f4bded317bccfb04800c3a563e82e6fb1e2d9ab7340a5c",
+    "pcm_sha256": "ed7ea5aaa4fb8349391ecb219153816a312704ce820b5bc12e3d0edee56af4c9",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 116,
+       "exact": 3330
+      },
+      "hq": {
+       "conceal": 117,
+       "exact": 2646
+      },
+      "inactive": {
+       "conceal": 58,
+       "exact": 1371
+      },
+      "other": {
+       "conceal": 30,
+       "exact": 37
+      },
+      "tcx20": {
+       "conceal": 129,
+       "exact": 2351
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 116,
+       "fill": 3341
+      },
+      "hq": {
+       "conceal": 2739
+      },
+      "inactive": {
+       "conceal": 60,
+       "fill": 1360
+      },
+      "other": {
+       "conceal": 69
+      },
+      "tcx20": {
+       "conceal": 2500
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 1253,
+       "solved": 2193
+      },
+      "hq": {
+       "conceal": 2739
+      },
+      "inactive": {
+       "conceal": 726,
+       "solved": 704
+      },
+      "other": {
+       "conceal": 69
+      },
+      "tcx20": {
+       "conceal": 2501
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 1446,
+       "solved": 1988
+      },
+      "hq": {
+       "conceal": 2734
+      },
+      "inactive": {
+       "conceal": 703,
+       "solved": 736
+      },
+      "other": {
+       "conceal": 69
+      },
+      "tcx20": {
+       "conceal": 2509
+      }
+     }
+    }
+   },
+   "v3": {
+    "treatments": {
+     "exact": 9735,
+     "solved": 8722,
+     "fill": 4701,
+     "conceal": 17702
+    },
+    "kept_slots": 23158,
+    "role1_fill_gain": 4446,
+    "hidden_accept": 8722,
+    "hidden_reject": 676,
+    "stream_sha256": "a05a0e890967b21c6fd58da463b71496b05e22e829e0a34d8cea78695ef65d68",
+    "pcm_sha256": "e3ecfc54e914e679351c677115ffbe80d8f7d2fef311da9a1bda0f30e3dd841b",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 116,
+       "exact": 3330
+      },
+      "hq": {
+       "conceal": 117,
+       "exact": 2646
+      },
+      "inactive": {
+       "conceal": 58,
+       "exact": 1371
+      },
+      "other": {
+       "conceal": 30,
+       "exact": 37
+      },
+      "tcx20": {
+       "conceal": 129,
+       "exact": 2351
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 116,
+       "fill": 3341
+      },
+      "hq": {
+       "conceal": 2739
+      },
+      "inactive": {
+       "conceal": 60,
+       "fill": 1360
+      },
+      "other": {
+       "conceal": 69
+      },
+      "tcx20": {
+       "conceal": 2500
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 221,
+       "solved": 3225
+      },
+      "hq": {
+       "conceal": 2739
+      },
+      "inactive": {
+       "conceal": 307,
+       "solved": 1123
+      },
+      "other": {
+       "conceal": 69
+      },
+      "tcx20": {
+       "conceal": 2501
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 198,
+       "solved": 3236
+      },
+      "hq": {
+       "conceal": 2734
+      },
+      "inactive": {
+       "conceal": 301,
+       "solved": 1138
+      },
+      "other": {
+       "conceal": 69
+      },
+      "tcx20": {
+       "conceal": 2509
+      }
+     }
+    }
+   },
+   "all": {
+    "treatments": {
+     "exact": 9735,
+     "solved": 9398,
+     "fill": 4701,
+     "conceal": 17026
+    },
+    "kept_slots": 23834,
+    "role1_fill_gain": 4446,
+    "hidden_accept": 9398,
+    "hidden_reject": 0,
+    "stream_sha256": "feec1a5bbffa95bea7cc55edbb2c29ec9fcdd470db9f1d552118eaf5ae3a3c42",
+    "pcm_sha256": "d4d02ec7bebdfd716ba40ac7d7eaf3f6a471e71cf3aa0d7174a01e2fdf99af58",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 116,
+       "exact": 3330
+      },
+      "hq": {
+       "conceal": 117,
+       "exact": 2646
+      },
+      "inactive": {
+       "conceal": 58,
+       "exact": 1371
+      },
+      "other": {
+       "conceal": 30,
+       "exact": 37
+      },
+      "tcx20": {
+       "conceal": 129,
+       "exact": 2351
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 116,
+       "fill": 3341
+      },
+      "hq": {
+       "conceal": 2739
+      },
+      "inactive": {
+       "conceal": 60,
+       "fill": 1360
+      },
+      "other": {
+       "conceal": 69
+      },
+      "tcx20": {
+       "conceal": 2500
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 117,
+       "solved": 3329
+      },
+      "hq": {
+       "conceal": 2739
+      },
+      "inactive": {
+       "conceal": 59,
+       "solved": 1371
+      },
+      "other": {
+       "conceal": 69
+      },
+      "tcx20": {
+       "conceal": 2501
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 119,
+       "solved": 3315
+      },
+      "hq": {
+       "conceal": 2734
+      },
+      "inactive": {
+       "conceal": 56,
+       "solved": 1383
+      },
+      "other": {
+       "conceal": 69
+      },
+      "tcx20": {
+       "conceal": 2509
+      }
+     }
+    }
+   }
+  }
+ },
+ "dev0448": {
+  "checks": {
+   "none_vs_keyed_listen": {
+    "stream": true,
+    "pcm": true
+   },
+   "v3_vs_hidden_listen_v2_solver_p_g": {
+    "stream": true,
+    "pcm": true,
+    "kept": true
+   },
+   "all_vs_hidden_listen_v2_solver_all_p_g": {
+    "stream": true,
+    "pcm": true
+   }
+  },
+  "keyed_report": {
+   "slots": {
+    "exact_role0_words": 18840,
+    "role1_partial_fill_words": 3188,
+    "received_unkeyed_or_hidden_role_words": 57112
+   },
+   "erased_slots": 60172,
+   "keys": {
+    "groups": 1319,
+    "complete_groups": 1319,
+    "accepted": 1256,
+    "idle": 0,
+    "min_margin": 5.0,
+    "min_phases": 3,
+    "evs_audit": true,
+    "note": "accepted = role-0 EVS clean and margin over key bytes 0-11 at or above min_margin; evidence, not verification"
+   }
+  },
+  "hidden_report": {
+   "live_groups": 1256,
+   "lsf_roles_solved": {
+    "2": 308,
+    "3": 305
+   },
+   "lsf_roles_accepted": {
+    "2": 188,
+    "3": 190
+   },
+   "lsf_roles_v1_rule": {
+    "2": 112,
+    "3": 109
+   },
+   "pitch_roles": 443,
+   "gain_roles": 659
+  },
+  "gates": {
+   "none": {
+    "treatments": {
+     "exact": 18840,
+     "solved": 0,
+     "fill": 3188,
+     "conceal": 60172
+    },
+    "kept_slots": 22028,
+    "role1_fill_gain": 0,
+    "hidden_accept": 0,
+    "hidden_reject": 0,
+    "stream_sha256": "00edcbd45326da13d96f83a8b3d6f334024b1f224ff923b7ca4c79a35909d69b",
+    "pcm_sha256": "4132e70844325dc5c7fef3c11c4786f65ef690ba5ed95ad470855bd5f305b387",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 46,
+       "exact": 1471
+      },
+      "hq": {
+       "conceal": 352,
+       "exact": 6481
+      },
+      "inactive": {
+       "conceal": 55,
+       "exact": 1722
+      },
+      "tcx20": {
+       "conceal": 492,
+       "exact": 9166
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 44,
+       "fill": 1474
+      },
+      "hq": {
+       "conceal": 6838
+      },
+      "inactive": {
+       "conceal": 55,
+       "fill": 1714
+      },
+      "tcx20": {
+       "conceal": 9660
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 1527
+      },
+      "hq": {
+       "conceal": 6813
+      },
+      "inactive": {
+       "conceal": 1763
+      },
+      "tcx20": {
+       "conceal": 9682
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 1503
+      },
+      "hq": {
+       "conceal": 6835
+      },
+      "inactive": {
+       "conceal": 1781
+      },
+      "tcx20": {
+       "conceal": 9666
+      }
+     }
+    }
+   },
+   "v1": {
+    "treatments": {
+     "exact": 18840,
+     "solved": 3170,
+     "fill": 3188,
+     "conceal": 57002
+    },
+    "kept_slots": 25198,
+    "role1_fill_gain": 2502,
+    "hidden_accept": 3170,
+    "hidden_reject": 3194,
+    "stream_sha256": "2d4a5245d35e758a3ad4a263a86611f7a0b83757a3ffaf1cc40aceba67910c8f",
+    "pcm_sha256": "f985487a8e206874abd3877d175f4f361f1825783c31af6966f3a78386be8aff",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 46,
+       "exact": 1471
+      },
+      "hq": {
+       "conceal": 352,
+       "exact": 6481
+      },
+      "inactive": {
+       "conceal": 55,
+       "exact": 1722
+      },
+      "tcx20": {
+       "conceal": 492,
+       "exact": 9166
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 44,
+       "fill": 1474
+      },
+      "hq": {
+       "conceal": 6838
+      },
+      "inactive": {
+       "conceal": 55,
+       "fill": 1714
+      },
+      "tcx20": {
+       "conceal": 9660
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 595,
+       "solved": 932
+      },
+      "hq": {
+       "conceal": 6813
+      },
+      "inactive": {
+       "conceal": 1104,
+       "solved": 659
+      },
+      "tcx20": {
+       "conceal": 9682
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 657,
+       "solved": 846
+      },
+      "hq": {
+       "conceal": 6835
+      },
+      "inactive": {
+       "conceal": 1048,
+       "solved": 733
+      },
+      "tcx20": {
+       "conceal": 9666
+      }
+     }
+    }
+   },
+   "v3": {
+    "treatments": {
+     "exact": 18840,
+     "solved": 4935,
+     "fill": 3188,
+     "conceal": 55237
+    },
+    "kept_slots": 26963,
+    "role1_fill_gain": 2502,
+    "hidden_accept": 4935,
+    "hidden_reject": 1429,
+    "stream_sha256": "4da74fb127c12a66ee3465ed0a0508f0662e56d83983305bf1a828ff92c5d3a6",
+    "pcm_sha256": "40d9e990bc9aaf6a392ec6104bdcfeecbd67f69563d8437f098915fee67b267d",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 46,
+       "exact": 1471
+      },
+      "hq": {
+       "conceal": 352,
+       "exact": 6481
+      },
+      "inactive": {
+       "conceal": 55,
+       "exact": 1722
+      },
+      "tcx20": {
+       "conceal": 492,
+       "exact": 9166
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 44,
+       "fill": 1474
+      },
+      "hq": {
+       "conceal": 6838
+      },
+      "inactive": {
+       "conceal": 55,
+       "fill": 1714
+      },
+      "tcx20": {
+       "conceal": 9660
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 145,
+       "solved": 1382
+      },
+      "hq": {
+       "conceal": 6813
+      },
+      "inactive": {
+       "conceal": 667,
+       "solved": 1096
+      },
+      "tcx20": {
+       "conceal": 9682
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 148,
+       "solved": 1355
+      },
+      "hq": {
+       "conceal": 6835
+      },
+      "inactive": {
+       "conceal": 679,
+       "solved": 1102
+      },
+      "tcx20": {
+       "conceal": 9666
+      }
+     }
+    }
+   },
+   "all": {
+    "treatments": {
+     "exact": 18840,
+     "solved": 6364,
+     "fill": 3188,
+     "conceal": 53808
+    },
+    "kept_slots": 28392,
+    "role1_fill_gain": 2502,
+    "hidden_accept": 6364,
+    "hidden_reject": 0,
+    "stream_sha256": "69ba6dea36a18fda72e700fc29eed04595ef5e209732afecbe561546da14903c",
+    "pcm_sha256": "cce2a8eda6012f944b8b80196759cb2202323aaacbab7dde30c705ac794c1743",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 46,
+       "exact": 1471
+      },
+      "hq": {
+       "conceal": 352,
+       "exact": 6481
+      },
+      "inactive": {
+       "conceal": 55,
+       "exact": 1722
+      },
+      "tcx20": {
+       "conceal": 492,
+       "exact": 9166
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 44,
+       "fill": 1474
+      },
+      "hq": {
+       "conceal": 6838
+      },
+      "inactive": {
+       "conceal": 55,
+       "fill": 1714
+      },
+      "tcx20": {
+       "conceal": 9660
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 51,
+       "solved": 1476
+      },
+      "hq": {
+       "conceal": 6813
+      },
+      "inactive": {
+       "conceal": 53,
+       "solved": 1710
+      },
+      "tcx20": {
+       "conceal": 9682
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 47,
+       "solved": 1456
+      },
+      "hq": {
+       "conceal": 6835
+      },
+      "inactive": {
+       "conceal": 59,
+       "solved": 1722
+      },
+      "tcx20": {
+       "conceal": 9666
+      }
+     }
+    }
+   }
+  }
+ },
+ "cap-s2-edo-220040Z": {
+  "checks": {
+   "none_vs_keyed_listen": {
+    "stream": true,
+    "pcm": true
+   },
+   "v3_vs_hidden_listen_v2_solver_p_g": {
+    "stream": true,
+    "pcm": true,
+    "kept": true
+   },
+   "all_vs_hidden_listen_v2_solver_all_p_g": {
+    "stream": true,
+    "pcm": true
+   }
+  },
+  "keyed_report": {
+   "slots": {
+    "exact_role0_words": 5115,
+    "role1_partial_fill_words": 4626,
+    "received_unkeyed_or_hidden_role_words": 18319
+   },
+   "erased_slots": 46599,
+   "keys": {
+    "groups": 580,
+    "complete_groups": 373,
+    "accepted": 341,
+    "idle": 0,
+    "min_margin": 5.0,
+    "min_phases": 3,
+    "evs_audit": true,
+    "note": "accepted = role-0 EVS clean and margin over key bytes 0-11 at or above min_margin; evidence, not verification"
+   }
+  },
+  "hidden_report": {
+   "live_groups": 341,
+   "lsf_roles_solved": {
+    "2": 313,
+    "3": 314
+   },
+   "lsf_roles_accepted": {
+    "2": 307,
+    "3": 303
+   },
+   "lsf_roles_v1_rule": {
+    "2": 243,
+    "3": 239
+   },
+   "pitch_roles": 614,
+   "gain_roles": 922
+  },
+  "gates": {
+   "none": {
+    "treatments": {
+     "exact": 5115,
+     "solved": 0,
+     "fill": 4626,
+     "conceal": 46599
+    },
+    "kept_slots": 9741,
+    "role1_fill_gain": 0,
+    "hidden_accept": 0,
+    "hidden_reject": 0,
+    "stream_sha256": "2c17dc371dfd72d24fe19aac2bb369bb3705ee61c9daed9d20c989dce9971d0a",
+    "pcm_sha256": "1aaee3745175400ab654112947b93c09f7b814bb0e4ccacad03eb964cde306df",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 1495,
+       "exact": 3827
+      },
+      "hq": {
+       "exact": 7
+      },
+      "inactive": {
+       "conceal": 319,
+       "exact": 801
+      },
+      "other": {
+       "conceal": 85,
+       "exact": 468
+      },
+      "tcx20": {
+       "conceal": 1,
+       "exact": 12
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 1491,
+       "fill": 3823
+      },
+      "hq": {
+       "conceal": 8
+      },
+      "inactive": {
+       "conceal": 323,
+       "fill": 803
+      },
+      "other": {
+       "conceal": 553
+      },
+      "tcx20": {
+       "conceal": 14
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 5319
+      },
+      "hq": {
+       "conceal": 8
+      },
+      "inactive": {
+       "conceal": 1121
+      },
+      "other": {
+       "conceal": 552
+      },
+      "tcx20": {
+       "conceal": 15
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 5323
+      },
+      "hq": {
+       "conceal": 3
+      },
+      "inactive": {
+       "conceal": 1121
+      },
+      "other": {
+       "conceal": 552
+      },
+      "tcx20": {
+       "conceal": 16
+      }
+     }
+    }
+   },
+   "v1": {
+    "treatments": {
+     "exact": 5115,
+     "solved": 7182,
+     "fill": 4626,
+     "conceal": 39417
+    },
+    "kept_slots": 16923,
+    "role1_fill_gain": 4580,
+    "hidden_accept": 7182,
+    "hidden_reject": 2075,
+    "stream_sha256": "22b1489c9153273fed1411f4a2dc97ed579730de438c94b9c44d511765972e5a",
+    "pcm_sha256": "4c16cb974f2a451834898e9dacbacf886396df69a60ae47561318fd2c1473c0c",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 1495,
+       "exact": 3827
+      },
+      "hq": {
+       "exact": 7
+      },
+      "inactive": {
+       "conceal": 319,
+       "exact": 801
+      },
+      "other": {
+       "conceal": 85,
+       "exact": 468
+      },
+      "tcx20": {
+       "conceal": 1,
+       "exact": 12
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 1491,
+       "fill": 3823
+      },
+      "hq": {
+       "conceal": 8
+      },
+      "inactive": {
+       "conceal": 323,
+       "fill": 803
+      },
+      "other": {
+       "conceal": 553
+      },
+      "tcx20": {
+       "conceal": 14
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 2326,
+       "solved": 2993
+      },
+      "hq": {
+       "conceal": 8
+      },
+      "inactive": {
+       "conceal": 489,
+       "solved": 632
+      },
+      "other": {
+       "conceal": 552
+      },
+      "tcx20": {
+       "conceal": 15
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 2366,
+       "solved": 2957
+      },
+      "hq": {
+       "conceal": 3
+      },
+      "inactive": {
+       "conceal": 521,
+       "solved": 600
+      },
+      "other": {
+       "conceal": 552
+      },
+      "tcx20": {
+       "conceal": 16
+      }
+     }
+    }
+   },
+   "v3": {
+    "treatments": {
+     "exact": 5115,
+     "solved": 9086,
+     "fill": 4626,
+     "conceal": 37513
+    },
+    "kept_slots": 18827,
+    "role1_fill_gain": 4580,
+    "hidden_accept": 9086,
+    "hidden_reject": 171,
+    "stream_sha256": "3616676a04534d9767348a1efa92a84af58171430167762508b1ba6a0b2ae02e",
+    "pcm_sha256": "431b88dd387a3602df0e467c5dc291f6f1980f80f52ae32b438a45515d0eb798",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 1495,
+       "exact": 3827
+      },
+      "hq": {
+       "exact": 7
+      },
+      "inactive": {
+       "conceal": 319,
+       "exact": 801
+      },
+      "other": {
+       "conceal": 85,
+       "exact": 468
+      },
+      "tcx20": {
+       "conceal": 1,
+       "exact": 12
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 1491,
+       "fill": 3823
+      },
+      "hq": {
+       "conceal": 8
+      },
+      "inactive": {
+       "conceal": 323,
+       "fill": 803
+      },
+      "other": {
+       "conceal": 553
+      },
+      "tcx20": {
+       "conceal": 14
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 1507,
+       "solved": 3812
+      },
+      "hq": {
+       "conceal": 8
+      },
+      "inactive": {
+       "conceal": 368,
+       "solved": 753
+      },
+      "other": {
+       "conceal": 552
+      },
+      "tcx20": {
+       "conceal": 15
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 1541,
+       "solved": 3782
+      },
+      "hq": {
+       "conceal": 3
+      },
+      "inactive": {
+       "conceal": 382,
+       "solved": 739
+      },
+      "other": {
+       "conceal": 552
+      },
+      "tcx20": {
+       "conceal": 16
+      }
+     }
+    }
+   },
+   "all": {
+    "treatments": {
+     "exact": 5115,
+     "solved": 9257,
+     "fill": 4626,
+     "conceal": 37342
+    },
+    "kept_slots": 18998,
+    "role1_fill_gain": 4580,
+    "hidden_accept": 9257,
+    "hidden_reject": 0,
+    "stream_sha256": "f6eadc3afe65f89bfc43aca9db37130498d4f5e22946f36223fdde04f1048696",
+    "pcm_sha256": "7582216be670ecbbd9c1af41da98f08178170bc35c6824af424c3775ed3ccad8",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 1495,
+       "exact": 3827
+      },
+      "hq": {
+       "exact": 7
+      },
+      "inactive": {
+       "conceal": 319,
+       "exact": 801
+      },
+      "other": {
+       "conceal": 85,
+       "exact": 468
+      },
+      "tcx20": {
+       "conceal": 1,
+       "exact": 12
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 1491,
+       "fill": 3823
+      },
+      "hq": {
+       "conceal": 8
+      },
+      "inactive": {
+       "conceal": 323,
+       "fill": 803
+      },
+      "other": {
+       "conceal": 553
+      },
+      "tcx20": {
+       "conceal": 14
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 1490,
+       "solved": 3829
+      },
+      "hq": {
+       "conceal": 8
+      },
+      "inactive": {
+       "conceal": 323,
+       "solved": 798
+      },
+      "other": {
+       "conceal": 552
+      },
+      "tcx20": {
+       "conceal": 15
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 1493,
+       "solved": 3830
+      },
+      "hq": {
+       "conceal": 3
+      },
+      "inactive": {
+       "conceal": 321,
+       "solved": 800
+      },
+      "other": {
+       "conceal": 552
+      },
+      "tcx20": {
+       "conceal": 16
+      }
+     }
+    }
+   }
+  }
+ },
+ "cap-s2-edo-222046Z": {
+  "checks": {
+   "none_vs_keyed_listen": {
+    "stream": true,
+    "pcm": true
+   },
+   "v3_vs_hidden_listen_v2_solver_p_g": {
+    "stream": true,
+    "pcm": true,
+    "kept": true
+   },
+   "all_vs_hidden_listen_v2_solver_all_p_g": {
+    "stream": true,
+    "pcm": true
+   }
+  },
+  "keyed_report": {
+   "slots": {
+    "exact_role0_words": 8505,
+    "role1_partial_fill_words": 6568,
+    "received_unkeyed_or_hidden_role_words": 27807
+   },
+   "erased_slots": 44747,
+   "keys": {
+    "groups": 817,
+    "complete_groups": 620,
+    "accepted": 567,
+    "idle": 0,
+    "min_margin": 5.0,
+    "min_phases": 3,
+    "evs_audit": true,
+    "note": "accepted = role-0 EVS clean and margin over key bytes 0-11 at or above min_margin; evidence, not verification"
+   }
+  },
+  "hidden_report": {
+   "live_groups": 567,
+   "lsf_roles_solved": {
+    "2": 466,
+    "3": 463
+   },
+   "lsf_roles_accepted": {
+    "2": 434,
+    "3": 429
+   },
+   "lsf_roles_v1_rule": {
+    "2": 320,
+    "3": 302
+   },
+   "pitch_roles": 893,
+   "gain_roles": 1342
+  },
+  "gates": {
+   "none": {
+    "treatments": {
+     "exact": 8505,
+     "solved": 0,
+     "fill": 6568,
+     "conceal": 44747
+    },
+    "kept_slots": 15073,
+    "role1_fill_gain": 0,
+    "hidden_accept": 0,
+    "hidden_reject": 0,
+    "stream_sha256": "80e57567f5caddf3d9af8cdfc67ae34b74d8151654fea2f19852e25eceaac0a7",
+    "pcm_sha256": "8f8eb8a3aac790cd232721db9c178b8297408ef77d2b3907d834ba94db3cb6b0",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 1142,
+       "exact": 5024
+      },
+      "hq": {
+       "conceal": 310,
+       "exact": 964
+      },
+      "inactive": {
+       "conceal": 317,
+       "exact": 1543
+      },
+      "other": {
+       "conceal": 54,
+       "exact": 142
+      },
+      "tcx20": {
+       "conceal": 392,
+       "exact": 832
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 1142,
+       "fill": 5027
+      },
+      "hq": {
+       "conceal": 1273
+      },
+      "inactive": {
+       "conceal": 318,
+       "fill": 1541
+      },
+      "other": {
+       "conceal": 195
+      },
+      "tcx20": {
+       "conceal": 1224
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 6172
+      },
+      "hq": {
+       "conceal": 1281
+      },
+      "inactive": {
+       "conceal": 1857
+      },
+      "other": {
+       "conceal": 195
+      },
+      "tcx20": {
+       "conceal": 1215
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 6167
+      },
+      "hq": {
+       "conceal": 1281
+      },
+      "inactive": {
+       "conceal": 1861
+      },
+      "other": {
+       "conceal": 193
+      },
+      "tcx20": {
+       "conceal": 1218
+      }
+     }
+    }
+   },
+   "v1": {
+    "treatments": {
+     "exact": 8505,
+     "solved": 9165,
+     "fill": 6568,
+     "conceal": 35582
+    },
+    "kept_slots": 24238,
+    "role1_fill_gain": 6344,
+    "hidden_accept": 9165,
+    "hidden_reject": 3975,
+    "stream_sha256": "00e26bcb0dbc1a688b68bb5a3d06a29188f8db3e3cc1be569e53afe0590dc861",
+    "pcm_sha256": "691bd349e351dcf9a15779b22bca6298811aa831136365d3d27b49608f365101",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 1142,
+       "exact": 5024
+      },
+      "hq": {
+       "conceal": 310,
+       "exact": 964
+      },
+      "inactive": {
+       "conceal": 317,
+       "exact": 1543
+      },
+      "other": {
+       "conceal": 54,
+       "exact": 142
+      },
+      "tcx20": {
+       "conceal": 392,
+       "exact": 832
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 1142,
+       "fill": 5027
+      },
+      "hq": {
+       "conceal": 1273
+      },
+      "inactive": {
+       "conceal": 318,
+       "fill": 1541
+      },
+      "other": {
+       "conceal": 195
+      },
+      "tcx20": {
+       "conceal": 1224
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 2431,
+       "solved": 3741
+      },
+      "hq": {
+       "conceal": 1281
+      },
+      "inactive": {
+       "conceal": 839,
+       "solved": 1018
+      },
+      "other": {
+       "conceal": 195
+      },
+      "tcx20": {
+       "conceal": 1215
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 2625,
+       "solved": 3542
+      },
+      "hq": {
+       "conceal": 1281
+      },
+      "inactive": {
+       "conceal": 997,
+       "solved": 864
+      },
+      "other": {
+       "conceal": 193
+      },
+      "tcx20": {
+       "conceal": 1218
+      }
+     }
+    }
+   },
+   "v3": {
+    "treatments": {
+     "exact": 8505,
+     "solved": 12541,
+     "fill": 6568,
+     "conceal": 32206
+    },
+    "kept_slots": 27614,
+    "role1_fill_gain": 6344,
+    "hidden_accept": 12541,
+    "hidden_reject": 599,
+    "stream_sha256": "3e8d2f758e50649688bb861b62c48f0b3fe0f758dcd4aedf6b88cee44445dce8",
+    "pcm_sha256": "596ab2e395f85a2e3b8d77543861822dea20937cce66c51eb59ab1a1fc902203",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 1142,
+       "exact": 5024
+      },
+      "hq": {
+       "conceal": 310,
+       "exact": 964
+      },
+      "inactive": {
+       "conceal": 317,
+       "exact": 1543
+      },
+      "other": {
+       "conceal": 54,
+       "exact": 142
+      },
+      "tcx20": {
+       "conceal": 392,
+       "exact": 832
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 1142,
+       "fill": 5027
+      },
+      "hq": {
+       "conceal": 1273
+      },
+      "inactive": {
+       "conceal": 318,
+       "fill": 1541
+      },
+      "other": {
+       "conceal": 195
+      },
+      "tcx20": {
+       "conceal": 1224
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 1152,
+       "solved": 5020
+      },
+      "hq": {
+       "conceal": 1281
+      },
+      "inactive": {
+       "conceal": 579,
+       "solved": 1278
+      },
+      "other": {
+       "conceal": 195
+      },
+      "tcx20": {
+       "conceal": 1215
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 1185,
+       "solved": 4982
+      },
+      "hq": {
+       "conceal": 1281
+      },
+      "inactive": {
+       "conceal": 600,
+       "solved": 1261
+      },
+      "other": {
+       "conceal": 193
+      },
+      "tcx20": {
+       "conceal": 1218
+      }
+     }
+    }
+   },
+   "all": {
+    "treatments": {
+     "exact": 8505,
+     "solved": 13140,
+     "fill": 6568,
+     "conceal": 31607
+    },
+    "kept_slots": 28213,
+    "role1_fill_gain": 6344,
+    "hidden_accept": 13140,
+    "hidden_reject": 0,
+    "stream_sha256": "50a59b99a4f59f198ea58d95d6145c4738a47f10d964def372b9e1eb9894c2f6",
+    "pcm_sha256": "41f46d4656eb39e0f90fdd8db5dae3b6b5dc20209b12a8a5842478932042ea4d",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 1142,
+       "exact": 5024
+      },
+      "hq": {
+       "conceal": 310,
+       "exact": 964
+      },
+      "inactive": {
+       "conceal": 317,
+       "exact": 1543
+      },
+      "other": {
+       "conceal": 54,
+       "exact": 142
+      },
+      "tcx20": {
+       "conceal": 392,
+       "exact": 832
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 1142,
+       "fill": 5027
+      },
+      "hq": {
+       "conceal": 1273
+      },
+      "inactive": {
+       "conceal": 318,
+       "fill": 1541
+      },
+      "other": {
+       "conceal": 195
+      },
+      "tcx20": {
+       "conceal": 1224
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 1122,
+       "solved": 5050
+      },
+      "hq": {
+       "conceal": 1281
+      },
+      "inactive": {
+       "conceal": 336,
+       "solved": 1521
+      },
+      "other": {
+       "conceal": 195
+      },
+      "tcx20": {
+       "conceal": 1215
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 1124,
+       "solved": 5043
+      },
+      "hq": {
+       "conceal": 1281
+      },
+      "inactive": {
+       "conceal": 335,
+       "solved": 1526
+      },
+      "other": {
+       "conceal": 193
+      },
+      "tcx20": {
+       "conceal": 1218
+      }
+     }
+    }
+   }
+  }
+ },
+ "cap-s2-jl1edu-220232Z": {
+  "checks": {
+   "none_vs_keyed_listen": {
+    "stream": true,
+    "pcm": true
+   },
+   "v3_vs_hidden_listen_v2_solver_p_g": {
+    "stream": true,
+    "pcm": true,
+    "kept": true
+   },
+   "all_vs_hidden_listen_v2_solver_all_p_g": {
+    "stream": true,
+    "pcm": true
+   }
+  },
+  "keyed_report": {
+   "slots": {
+    "exact_role0_words": 4050,
+    "role1_partial_fill_words": 3626,
+    "received_unkeyed_or_hidden_role_words": 14544
+   },
+   "erased_slots": 51904,
+   "keys": {
+    "groups": 457,
+    "complete_groups": 293,
+    "accepted": 270,
+    "idle": 0,
+    "min_margin": 5.0,
+    "min_phases": 3,
+    "evs_audit": true,
+    "note": "accepted = role-0 EVS clean and margin over key bytes 0-11 at or above min_margin; evidence, not verification"
+   }
+  },
+  "hidden_report": {
+   "live_groups": 270,
+   "lsf_roles_solved": {
+    "2": 243,
+    "3": 244
+   },
+   "lsf_roles_accepted": {
+    "2": 238,
+    "3": 239
+   },
+   "lsf_roles_v1_rule": {
+    "2": 192,
+    "3": 194
+   },
+   "pitch_roles": 480,
+   "gain_roles": 720
+  },
+  "gates": {
+   "none": {
+    "treatments": {
+     "exact": 4050,
+     "solved": 0,
+     "fill": 3626,
+     "conceal": 51904
+    },
+    "kept_slots": 7676,
+    "role1_fill_gain": 0,
+    "hidden_accept": 0,
+    "hidden_reject": 0,
+    "stream_sha256": "e6e53f2556e34267ec095a1090c4df0d756f18a412e5520983517443ef6f0e83",
+    "pcm_sha256": "7528daae2a7cf7bd50a8d095da01eebdf720e2f8fd2013de84b424f6e79f630a",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 1108,
+       "exact": 2907
+      },
+      "hq": {
+       "conceal": 4,
+       "exact": 4
+      },
+      "inactive": {
+       "conceal": 270,
+       "exact": 717
+      },
+      "other": {
+       "conceal": 123,
+       "exact": 419
+      },
+      "tcx20": {
+       "exact": 3
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 1105,
+       "fill": 2915
+      },
+      "hq": {
+       "conceal": 5
+      },
+      "inactive": {
+       "conceal": 273,
+       "fill": 711
+      },
+      "other": {
+       "conceal": 542
+      },
+      "tcx20": {
+       "conceal": 4
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 4020
+      },
+      "hq": {
+       "conceal": 6
+      },
+      "inactive": {
+       "conceal": 987
+      },
+      "other": {
+       "conceal": 539
+      },
+      "tcx20": {
+       "conceal": 3
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 4037
+      },
+      "hq": {
+       "conceal": 6
+      },
+      "inactive": {
+       "conceal": 970
+      },
+      "other": {
+       "conceal": 539
+      },
+      "tcx20": {
+       "conceal": 3
+      }
+     }
+    }
+   },
+   "v1": {
+    "treatments": {
+     "exact": 4050,
+     "solved": 5829,
+     "fill": 3626,
+     "conceal": 46075
+    },
+    "kept_slots": 13505,
+    "role1_fill_gain": 3581,
+    "hidden_accept": 5829,
+    "hidden_reject": 1426,
+    "stream_sha256": "b1261539026f5115b884999f8de576f57959ebf0ab85a7d72610cc48a4eacbda",
+    "pcm_sha256": "aa0fac9f34ca7b33cfbaf4d1b53497b174a3af60d1340b7f0f36b6e6b7537207",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 1108,
+       "exact": 2907
+      },
+      "hq": {
+       "conceal": 4,
+       "exact": 4
+      },
+      "inactive": {
+       "conceal": 270,
+       "exact": 717
+      },
+      "other": {
+       "conceal": 123,
+       "exact": 419
+      },
+      "tcx20": {
+       "exact": 3
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 1105,
+       "fill": 2915
+      },
+      "hq": {
+       "conceal": 5
+      },
+      "inactive": {
+       "conceal": 273,
+       "fill": 711
+      },
+      "other": {
+       "conceal": 542
+      },
+      "tcx20": {
+       "conceal": 4
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 1675,
+       "solved": 2345
+      },
+      "hq": {
+       "conceal": 6
+      },
+      "inactive": {
+       "conceal": 409,
+       "solved": 578
+      },
+      "other": {
+       "conceal": 539
+      },
+      "tcx20": {
+       "conceal": 3
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 1672,
+       "solved": 2365
+      },
+      "hq": {
+       "conceal": 6
+      },
+      "inactive": {
+       "conceal": 429,
+       "solved": 541
+      },
+      "other": {
+       "conceal": 539
+      },
+      "tcx20": {
+       "conceal": 3
+      }
+     }
+    }
+   },
+   "v3": {
+    "treatments": {
+     "exact": 4050,
+     "solved": 7119,
+     "fill": 3626,
+     "conceal": 44785
+    },
+    "kept_slots": 14795,
+    "role1_fill_gain": 3581,
+    "hidden_accept": 7119,
+    "hidden_reject": 136,
+    "stream_sha256": "2ff6d952a2c084d6c270dbaa82e1ed9e271b520e9ddf90e5fb97814903a9b437",
+    "pcm_sha256": "1bcbd976293450aa85bc8ea24f18e5a841e5bd6f096028d77899c43d727ba918",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 1108,
+       "exact": 2907
+      },
+      "hq": {
+       "conceal": 4,
+       "exact": 4
+      },
+      "inactive": {
+       "conceal": 270,
+       "exact": 717
+      },
+      "other": {
+       "conceal": 123,
+       "exact": 419
+      },
+      "tcx20": {
+       "exact": 3
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 1105,
+       "fill": 2915
+      },
+      "hq": {
+       "conceal": 5
+      },
+      "inactive": {
+       "conceal": 273,
+       "fill": 711
+      },
+      "other": {
+       "conceal": 542
+      },
+      "tcx20": {
+       "conceal": 4
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 1132,
+       "solved": 2888
+      },
+      "hq": {
+       "conceal": 6
+      },
+      "inactive": {
+       "conceal": 322,
+       "solved": 665
+      },
+      "other": {
+       "conceal": 539
+      },
+      "tcx20": {
+       "conceal": 3
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 1113,
+       "solved": 2924
+      },
+      "hq": {
+       "conceal": 6
+      },
+      "inactive": {
+       "conceal": 328,
+       "solved": 642
+      },
+      "other": {
+       "conceal": 539
+      },
+      "tcx20": {
+       "conceal": 3
+      }
+     }
+    }
+   },
+   "all": {
+    "treatments": {
+     "exact": 4050,
+     "solved": 7255,
+     "fill": 3626,
+     "conceal": 44649
+    },
+    "kept_slots": 14931,
+    "role1_fill_gain": 3581,
+    "hidden_accept": 7255,
+    "hidden_reject": 0,
+    "stream_sha256": "abcd904c489c8c813356ef7f26fb027d2de8482a9929ec68b09d6217f7f9f274",
+    "pcm_sha256": "3e56d817a1ad3e7f439d77b4d13eda93a25344bdf139df1fa0f3acb8ca6a6602",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 1108,
+       "exact": 2907
+      },
+      "hq": {
+       "conceal": 4,
+       "exact": 4
+      },
+      "inactive": {
+       "conceal": 270,
+       "exact": 717
+      },
+      "other": {
+       "conceal": 123,
+       "exact": 419
+      },
+      "tcx20": {
+       "exact": 3
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 1105,
+       "fill": 2915
+      },
+      "hq": {
+       "conceal": 5
+      },
+      "inactive": {
+       "conceal": 273,
+       "fill": 711
+      },
+      "other": {
+       "conceal": 542
+      },
+      "tcx20": {
+       "conceal": 4
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 1107,
+       "solved": 2913
+      },
+      "hq": {
+       "conceal": 6
+      },
+      "inactive": {
+       "conceal": 272,
+       "solved": 715
+      },
+      "other": {
+       "conceal": 539
+      },
+      "tcx20": {
+       "conceal": 3
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 1111,
+       "solved": 2926
+      },
+      "hq": {
+       "conceal": 6
+      },
+      "inactive": {
+       "conceal": 269,
+       "solved": 701
+      },
+      "other": {
+       "conceal": 539
+      },
+      "tcx20": {
+       "conceal": 3
+      }
+     }
+    }
+   }
+  }
+ },
+ "cap-s4-edo-102501Z": {
+  "checks": {
+   "none_vs_keyed_listen": {
+    "stream": true,
+    "pcm": true
+   },
+   "v3_vs_hidden_listen_v2_solver_p_g": {
+    "stream": true,
+    "pcm": true,
+    "kept": true
+   },
+   "all_vs_hidden_listen_v2_solver_all_p_g": {
+    "stream": true,
+    "pcm": true
+   }
+  },
+  "keyed_report": {
+   "slots": {
+    "exact_role0_words": 5955,
+    "role1_partial_fill_words": 4172,
+    "received_unkeyed_or_hidden_role_words": 19733
+   },
+   "erased_slots": 48073,
+   "keys": {
+    "groups": 569,
+    "complete_groups": 433,
+    "accepted": 397,
+    "idle": 0,
+    "min_margin": 5.0,
+    "min_phases": 3,
+    "evs_audit": true,
+    "note": "accepted = role-0 EVS clean and margin over key bytes 0-11 at or above min_margin; evidence, not verification"
+   }
+  },
+  "hidden_report": {
+   "live_groups": 397,
+   "lsf_roles_solved": {
+    "2": 280,
+    "3": 280
+   },
+   "lsf_roles_accepted": {
+    "2": 275,
+    "3": 274
+   },
+   "lsf_roles_v1_rule": {
+    "2": 218,
+    "3": 200
+   },
+   "pitch_roles": 556,
+   "gain_roles": 832
+  },
+  "gates": {
+   "none": {
+    "treatments": {
+     "exact": 5955,
+     "solved": 0,
+     "fill": 4172,
+     "conceal": 48073
+    },
+    "kept_slots": 10127,
+    "role1_fill_gain": 0,
+    "hidden_accept": 0,
+    "hidden_reject": 0,
+    "stream_sha256": "2e97a7d741ecfc0f6d7ef1d7dbad02575f1c43a918fa9adc3f39bc2b8dca01a5",
+    "pcm_sha256": "89f85de0201cd0bdb20d56edaac4f8b64b01f5d01646f033d3c2483485b49d94",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 767,
+       "exact": 3238
+      },
+      "hq": {
+       "conceal": 237,
+       "exact": 1194
+      },
+      "inactive": {
+       "conceal": 233,
+       "exact": 929
+      },
+      "tcx20": {
+       "conceal": 273,
+       "exact": 594
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 764,
+       "fill": 3241
+      },
+      "hq": {
+       "conceal": 1416
+      },
+      "inactive": {
+       "conceal": 236,
+       "fill": 931
+      },
+      "tcx20": {
+       "conceal": 877
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 4003
+      },
+      "hq": {
+       "conceal": 1421
+      },
+      "inactive": {
+       "conceal": 1169
+      },
+      "tcx20": {
+       "conceal": 872
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 4003
+      },
+      "hq": {
+       "conceal": 1425
+      },
+      "inactive": {
+       "conceal": 1167
+      },
+      "tcx20": {
+       "conceal": 870
+      }
+     }
+    }
+   },
+   "v1": {
+    "treatments": {
+     "exact": 5955,
+     "solved": 6283,
+     "fill": 4172,
+     "conceal": 41790
+    },
+    "kept_slots": 16410,
+    "role1_fill_gain": 4141,
+    "hidden_accept": 6283,
+    "hidden_reject": 2059,
+    "stream_sha256": "2c970a84522db58c5609c6d1bfccaf368bc1f55f648c3e6257ad4de59dabd77c",
+    "pcm_sha256": "90321be683c40adbad28d3c8d8df29ff8591c85a7e38a74bbe4e1e45c407c965",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 767,
+       "exact": 3238
+      },
+      "hq": {
+       "conceal": 237,
+       "exact": 1194
+      },
+      "inactive": {
+       "conceal": 233,
+       "exact": 929
+      },
+      "tcx20": {
+       "conceal": 273,
+       "exact": 594
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 764,
+       "fill": 3241
+      },
+      "hq": {
+       "conceal": 1416
+      },
+      "inactive": {
+       "conceal": 236,
+       "fill": 931
+      },
+      "tcx20": {
+       "conceal": 877
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 1410,
+       "solved": 2593
+      },
+      "hq": {
+       "conceal": 1421
+      },
+      "inactive": {
+       "conceal": 477,
+       "solved": 692
+      },
+      "tcx20": {
+       "conceal": 872
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 1661,
+       "solved": 2342
+      },
+      "hq": {
+       "conceal": 1425
+      },
+      "inactive": {
+       "conceal": 511,
+       "solved": 656
+      },
+      "tcx20": {
+       "conceal": 870
+      }
+     }
+    }
+   },
+   "v3": {
+    "treatments": {
+     "exact": 5955,
+     "solved": 8232,
+     "fill": 4172,
+     "conceal": 39841
+    },
+    "kept_slots": 18359,
+    "role1_fill_gain": 4141,
+    "hidden_accept": 8232,
+    "hidden_reject": 110,
+    "stream_sha256": "72d875682deb136454998beb82231afde1a88e80d65fc3bf2b0d9d9573d4f715",
+    "pcm_sha256": "0de6469cb0004bd1db1e0298fe1a10b43ce2e2772baf029093c8bbbf724f4eb2",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 767,
+       "exact": 3238
+      },
+      "hq": {
+       "conceal": 237,
+       "exact": 1194
+      },
+      "inactive": {
+       "conceal": 233,
+       "exact": 929
+      },
+      "tcx20": {
+       "conceal": 273,
+       "exact": 594
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 764,
+       "fill": 3241
+      },
+      "hq": {
+       "conceal": 1416
+      },
+      "inactive": {
+       "conceal": 236,
+       "fill": 931
+      },
+      "tcx20": {
+       "conceal": 877
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 780,
+       "solved": 3223
+      },
+      "hq": {
+       "conceal": 1421
+      },
+      "inactive": {
+       "conceal": 268,
+       "solved": 901
+      },
+      "tcx20": {
+       "conceal": 872
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 799,
+       "solved": 3204
+      },
+      "hq": {
+       "conceal": 1425
+      },
+      "inactive": {
+       "conceal": 263,
+       "solved": 904
+      },
+      "tcx20": {
+       "conceal": 870
+      }
+     }
+    }
+   },
+   "all": {
+    "treatments": {
+     "exact": 5955,
+     "solved": 8342,
+     "fill": 4172,
+     "conceal": 39731
+    },
+    "kept_slots": 18469,
+    "role1_fill_gain": 4141,
+    "hidden_accept": 8342,
+    "hidden_reject": 0,
+    "stream_sha256": "4c412f49ec8254c295b822cfb2e3172d20ffc364c7adfbec7495f7e6797d7725",
+    "pcm_sha256": "4987e835e5827a0f8e056e11cae88069aeb4d7fae08f6675a329ce0daf0daf14",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 767,
+       "exact": 3238
+      },
+      "hq": {
+       "conceal": 237,
+       "exact": 1194
+      },
+      "inactive": {
+       "conceal": 233,
+       "exact": 929
+      },
+      "tcx20": {
+       "conceal": 273,
+       "exact": 594
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 764,
+       "fill": 3241
+      },
+      "hq": {
+       "conceal": 1416
+      },
+      "inactive": {
+       "conceal": 236,
+       "fill": 931
+      },
+      "tcx20": {
+       "conceal": 877
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 762,
+       "solved": 3241
+      },
+      "hq": {
+       "conceal": 1421
+      },
+      "inactive": {
+       "conceal": 238,
+       "solved": 931
+      },
+      "tcx20": {
+       "conceal": 872
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 770,
+       "solved": 3233
+      },
+      "hq": {
+       "conceal": 1425
+      },
+      "inactive": {
+       "conceal": 230,
+       "solved": 937
+      },
+      "tcx20": {
+       "conceal": 870
+      }
+     }
+    }
+   }
+  }
+ },
+ "cap-s4-jl1edu-102501Z": {
+  "checks": {
+   "none_vs_keyed_listen": {
+    "stream": true,
+    "pcm": true
+   },
+   "v3_vs_hidden_listen_v2_solver_p_g": {
+    "stream": true,
+    "pcm": true,
+    "kept": true
+   },
+   "all_vs_hidden_listen_v2_solver_all_p_g": {
+    "stream": true,
+    "pcm": true
+   }
+  },
+  "keyed_report": {
+   "slots": {
+    "exact_role0_words": 11070,
+    "role1_partial_fill_words": 7602,
+    "received_unkeyed_or_hidden_role_words": 30248
+   },
+   "erased_slots": 36468,
+   "keys": {
+    "groups": 832,
+    "complete_groups": 797,
+    "accepted": 738,
+    "idle": 0,
+    "min_margin": 5.0,
+    "min_phases": 3,
+    "evs_audit": true,
+    "note": "accepted = role-0 EVS clean and margin over key bytes 0-11 at or above min_margin; evidence, not verification"
+   }
+  },
+  "hidden_report": {
+   "live_groups": 738,
+   "lsf_roles_solved": {
+    "2": 515,
+    "3": 515
+   },
+   "lsf_roles_accepted": {
+    "2": 499,
+    "3": 499
+   },
+   "lsf_roles_v1_rule": {
+    "2": 382,
+    "3": 354
+   },
+   "pitch_roles": 1010,
+   "gain_roles": 1513
+  },
+  "gates": {
+   "none": {
+    "treatments": {
+     "exact": 11070,
+     "solved": 0,
+     "fill": 7602,
+     "conceal": 36468
+    },
+    "kept_slots": 18672,
+    "role1_fill_gain": 0,
+    "hidden_accept": 0,
+    "hidden_reject": 0,
+    "stream_sha256": "9aee660606d0f9142a562d9f0d220c13f1cc7474f2bc65fb33da53fcd1d65bb1",
+    "pcm_sha256": "5299db8504fae4d0a99e7df169acfca582f04833bfaaf9cc61e96fc051e80e97",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 661,
+       "exact": 5961
+      },
+      "hq": {
+       "conceal": 134,
+       "exact": 1819
+      },
+      "inactive": {
+       "conceal": 208,
+       "exact": 1641
+      },
+      "tcx20": {
+       "conceal": 157,
+       "exact": 1649
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 665,
+       "fill": 5957
+      },
+      "hq": {
+       "conceal": 1948
+      },
+      "inactive": {
+       "conceal": 205,
+       "fill": 1645
+      },
+      "tcx20": {
+       "conceal": 1810
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 6609
+      },
+      "hq": {
+       "conceal": 1950
+      },
+      "inactive": {
+       "conceal": 1865
+      },
+      "tcx20": {
+       "conceal": 1806
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 6621
+      },
+      "hq": {
+       "conceal": 1948
+      },
+      "inactive": {
+       "conceal": 1851
+      },
+      "tcx20": {
+       "conceal": 1810
+      }
+     }
+    }
+   },
+   "v1": {
+    "treatments": {
+     "exact": 11070,
+     "solved": 11054,
+     "fill": 7602,
+     "conceal": 25414
+    },
+    "kept_slots": 29726,
+    "role1_fill_gain": 7518,
+    "hidden_accept": 11054,
+    "hidden_reject": 4152,
+    "stream_sha256": "eb2d4ffc5058fe57aefb5a23b19071d4a6f256b70419f579fe553729ef7e3299",
+    "pcm_sha256": "f5fe6e59f9a20b743c92192bfb048da77c6b522e5342a2ea9050f58181798317",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 661,
+       "exact": 5961
+      },
+      "hq": {
+       "conceal": 134,
+       "exact": 1819
+      },
+      "inactive": {
+       "conceal": 208,
+       "exact": 1641
+      },
+      "tcx20": {
+       "conceal": 157,
+       "exact": 1649
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 665,
+       "fill": 5957
+      },
+      "hq": {
+       "conceal": 1948
+      },
+      "inactive": {
+       "conceal": 205,
+       "fill": 1645
+      },
+      "tcx20": {
+       "conceal": 1810
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 2078,
+       "solved": 4531
+      },
+      "hq": {
+       "conceal": 1950
+      },
+      "inactive": {
+       "conceal": 666,
+       "solved": 1199
+      },
+      "tcx20": {
+       "conceal": 1806
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 2445,
+       "solved": 4176
+      },
+      "hq": {
+       "conceal": 1948
+      },
+      "inactive": {
+       "conceal": 703,
+       "solved": 1148
+      },
+      "tcx20": {
+       "conceal": 1810
+      }
+     }
+    }
+   },
+   "v3": {
+    "treatments": {
+     "exact": 11070,
+     "solved": 14934,
+     "fill": 7602,
+     "conceal": 21534
+    },
+    "kept_slots": 33606,
+    "role1_fill_gain": 7518,
+    "hidden_accept": 14934,
+    "hidden_reject": 272,
+    "stream_sha256": "69f8077f3ac480b7750f70a38dc6c16decf0b67a087601d6968c72db3ad0daee",
+    "pcm_sha256": "2e1e36af6564a5b91bcc7a60e62ec3afe1f1e5fc724c206fca5cfd22bdd678ab",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 661,
+       "exact": 5961
+      },
+      "hq": {
+       "conceal": 134,
+       "exact": 1819
+      },
+      "inactive": {
+       "conceal": 208,
+       "exact": 1641
+      },
+      "tcx20": {
+       "conceal": 157,
+       "exact": 1649
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 665,
+       "fill": 5957
+      },
+      "hq": {
+       "conceal": 1948
+      },
+      "inactive": {
+       "conceal": 205,
+       "fill": 1645
+      },
+      "tcx20": {
+       "conceal": 1810
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 713,
+       "solved": 5896
+      },
+      "hq": {
+       "conceal": 1950
+      },
+      "inactive": {
+       "conceal": 293,
+       "solved": 1572
+      },
+      "tcx20": {
+       "conceal": 1806
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 720,
+       "solved": 5901
+      },
+      "hq": {
+       "conceal": 1948
+      },
+      "inactive": {
+       "conceal": 286,
+       "solved": 1565
+      },
+      "tcx20": {
+       "conceal": 1810
+      }
+     }
+    }
+   },
+   "all": {
+    "treatments": {
+     "exact": 11070,
+     "solved": 15206,
+     "fill": 7602,
+     "conceal": 21262
+    },
+    "kept_slots": 33878,
+    "role1_fill_gain": 7518,
+    "hidden_accept": 15206,
+    "hidden_reject": 0,
+    "stream_sha256": "76456dff1e6a2cba3ffa515ea1f19a02d25ae237a77533047b8f44922b493fba",
+    "pcm_sha256": "3539bee2baf1c0f712cfe25824863b138e3fcd445a842034e297d71830d8bd82",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 661,
+       "exact": 5961
+      },
+      "hq": {
+       "conceal": 134,
+       "exact": 1819
+      },
+      "inactive": {
+       "conceal": 208,
+       "exact": 1641
+      },
+      "tcx20": {
+       "conceal": 157,
+       "exact": 1649
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 665,
+       "fill": 5957
+      },
+      "hq": {
+       "conceal": 1948
+      },
+      "inactive": {
+       "conceal": 205,
+       "fill": 1645
+      },
+      "tcx20": {
+       "conceal": 1810
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 659,
+       "solved": 5950
+      },
+      "hq": {
+       "conceal": 1950
+      },
+      "inactive": {
+       "conceal": 211,
+       "solved": 1654
+      },
+      "tcx20": {
+       "conceal": 1806
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 658,
+       "solved": 5963
+      },
+      "hq": {
+       "conceal": 1948
+      },
+      "inactive": {
+       "conceal": 212,
+       "solved": 1639
+      },
+      "tcx20": {
+       "conceal": 1810
+      }
+     }
+    }
+   }
+  }
+ },
+ "nov28": {
+  "checks": {
+   "none_vs_keyed_listen": {
+    "stream": true,
+    "pcm": true
+   },
+   "v3_vs_hidden_listen_v2_solver_p_g": {
+    "stream": true,
+    "pcm": true,
+    "kept": true
+   },
+   "all_vs_hidden_listen_v2_solver_all_p_g": {
+    "stream": true,
+    "pcm": true
+   }
+  },
+  "keyed_report": {
+   "slots": {
+    "exact_role0_words": 3435,
+    "role1_partial_fill_words": 2854,
+    "received_unkeyed_or_hidden_role_words": 8551
+   },
+   "erased_slots": 8591,
+   "keys": {
+    "groups": 248,
+    "complete_groups": 247,
+    "accepted": 229,
+    "idle": 0,
+    "min_margin": 5.0,
+    "min_phases": 3,
+    "evs_audit": true,
+    "note": "accepted = role-0 EVS clean and margin over key bytes 0-11 at or above min_margin; evidence, not verification"
+   }
+  },
+  "hidden_report": {
+   "live_groups": 229,
+   "lsf_roles_solved": {
+    "2": 211,
+    "3": 210
+   },
+   "lsf_roles_accepted": {
+    "2": 189,
+    "3": 190
+   },
+   "lsf_roles_v1_rule": {
+    "2": 129,
+    "3": 145
+   },
+   "pitch_roles": 399,
+   "gain_roles": 597
+  },
+  "gates": {
+   "none": {
+    "treatments": {
+     "exact": 3435,
+     "solved": 0,
+     "fill": 2854,
+     "conceal": 8591
+    },
+    "kept_slots": 6289,
+    "role1_fill_gain": 0,
+    "hidden_accept": 0,
+    "hidden_reject": 0,
+    "stream_sha256": "1653820b5ccedb744be7e772f8235d49c61577a528e3f30085d801b4f632dd3f",
+    "pcm_sha256": "de9eca5447af66f5b901061bef94c939d21f5bf0f7e3958befa994c8dedc64ef",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 181,
+       "exact": 2093
+      },
+      "hq": {
+       "conceal": 15,
+       "exact": 198
+      },
+      "inactive": {
+       "conceal": 56,
+       "exact": 770
+      },
+      "tcx20": {
+       "conceal": 23,
+       "exact": 374
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 182,
+       "fill": 2084
+      },
+      "hq": {
+       "conceal": 228
+      },
+      "inactive": {
+       "conceal": 58,
+       "fill": 770
+      },
+      "tcx20": {
+       "conceal": 388
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 2256
+      },
+      "hq": {
+       "conceal": 221
+      },
+      "inactive": {
+       "conceal": 837
+      },
+      "tcx20": {
+       "conceal": 396
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 2259
+      },
+      "hq": {
+       "conceal": 215
+      },
+      "inactive": {
+       "conceal": 835
+      },
+      "tcx20": {
+       "conceal": 401
+      }
+     }
+    }
+   },
+   "v1": {
+    "treatments": {
+     "exact": 3435,
+     "solved": 4011,
+     "fill": 2854,
+     "conceal": 4580
+    },
+    "kept_slots": 10300,
+    "role1_fill_gain": 2722,
+    "hidden_accept": 4011,
+    "hidden_reject": 1703,
+    "stream_sha256": "941a464c9a9566fe6d4c8988cfc7dd45fcbd668146cc55d545cdc9f2ad3f59bc",
+    "pcm_sha256": "907d9fcbd6d4a942c577af5e7cc5c3e33f0b1abb1682e06d8b6e5e31cf378fee",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 181,
+       "exact": 2093
+      },
+      "hq": {
+       "conceal": 15,
+       "exact": 198
+      },
+      "inactive": {
+       "conceal": 56,
+       "exact": 770
+      },
+      "tcx20": {
+       "conceal": 23,
+       "exact": 374
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 182,
+       "fill": 2084
+      },
+      "hq": {
+       "conceal": 228
+      },
+      "inactive": {
+       "conceal": 58,
+       "fill": 770
+      },
+      "tcx20": {
+       "conceal": 388
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 811,
+       "solved": 1445
+      },
+      "hq": {
+       "conceal": 221
+      },
+      "inactive": {
+       "conceal": 411,
+       "solved": 426
+      },
+      "tcx20": {
+       "conceal": 396
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 597,
+       "solved": 1662
+      },
+      "hq": {
+       "conceal": 215
+      },
+      "inactive": {
+       "conceal": 357,
+       "solved": 478
+      },
+      "tcx20": {
+       "conceal": 401
+      }
+     }
+    }
+   },
+   "v3": {
+    "treatments": {
+     "exact": 3435,
+     "solved": 5391,
+     "fill": 2854,
+     "conceal": 3200
+    },
+    "kept_slots": 11680,
+    "role1_fill_gain": 2722,
+    "hidden_accept": 5391,
+    "hidden_reject": 323,
+    "stream_sha256": "ff3c90ad027bfeb0c13fc46235ea0e5d3b93ede9d9cad8a183c6e4053fc5e187",
+    "pcm_sha256": "9f60efc1594f99d5cf0b4a7dcfcd18c323ec6ab0aa79ba91aa3ddbe3ac7b653f",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 181,
+       "exact": 2093
+      },
+      "hq": {
+       "conceal": 15,
+       "exact": 198
+      },
+      "inactive": {
+       "conceal": 56,
+       "exact": 770
+      },
+      "tcx20": {
+       "conceal": 23,
+       "exact": 374
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 182,
+       "fill": 2084
+      },
+      "hq": {
+       "conceal": 228
+      },
+      "inactive": {
+       "conceal": 58,
+       "fill": 770
+      },
+      "tcx20": {
+       "conceal": 388
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 219,
+       "solved": 2037
+      },
+      "hq": {
+       "conceal": 221
+      },
+      "inactive": {
+       "conceal": 188,
+       "solved": 649
+      },
+      "tcx20": {
+       "conceal": 396
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 210,
+       "solved": 2049
+      },
+      "hq": {
+       "conceal": 215
+      },
+      "inactive": {
+       "conceal": 179,
+       "solved": 656
+      },
+      "tcx20": {
+       "conceal": 401
+      }
+     }
+    }
+   },
+   "all": {
+    "treatments": {
+     "exact": 3435,
+     "solved": 5714,
+     "fill": 2854,
+     "conceal": 2877
+    },
+    "kept_slots": 12003,
+    "role1_fill_gain": 2722,
+    "hidden_accept": 5714,
+    "hidden_reject": 0,
+    "stream_sha256": "d14739104fdd1e08a5b71891c2768317f52b1ebbef693ecdcdad97df955694d2",
+    "pcm_sha256": "c7ca4473dab89a8c0844d5064aafb40a9c5b05b0f4107a02cf2188d1d573fa6a",
+    "by_role_class": {
+     "role0": {
+      "acelp": {
+       "conceal": 181,
+       "exact": 2093
+      },
+      "hq": {
+       "conceal": 15,
+       "exact": 198
+      },
+      "inactive": {
+       "conceal": 56,
+       "exact": 770
+      },
+      "tcx20": {
+       "conceal": 23,
+       "exact": 374
+      }
+     },
+     "role1": {
+      "acelp": {
+       "conceal": 182,
+       "fill": 2084
+      },
+      "hq": {
+       "conceal": 228
+      },
+      "inactive": {
+       "conceal": 58,
+       "fill": 770
+      },
+      "tcx20": {
+       "conceal": 388
+      }
+     },
+     "role2": {
+      "acelp": {
+       "conceal": 179,
+       "solved": 2077
+      },
+      "hq": {
+       "conceal": 221
+      },
+      "inactive": {
+       "conceal": 57,
+       "solved": 780
+      },
+      "tcx20": {
+       "conceal": 396
+      }
+     },
+     "role3": {
+      "acelp": {
+       "conceal": 176,
+       "solved": 2083
+      },
+      "hq": {
+       "conceal": 215
+      },
+      "inactive": {
+       "conceal": 61,
+       "solved": 774
+      },
+      "tcx20": {
+       "conceal": 401
+      }
+     }
+    }
+   }
+  },
+  "estoi_descriptive": {
+   "none": {
+    "primary": {
+     "57-76": 0.41110048149929307,
+     "95-114": 0.41104149003636525
+    },
+    "lag_ms": 5.0,
+    "shift_control": {
+     "57-76": 0.02843107575723472,
+     "95-114": -0.02886269088294988
+    }
+   },
+   "v1": {
+    "primary": {
+     "57-76": 0.5732395553712978,
+     "95-114": 0.5639137293905424
+    },
+    "lag_ms": 0.0,
+    "shift_control": {
+     "57-76": 0.008936672289728853,
+     "95-114": -0.013937968971246195
+    }
+   },
+   "v3": {
+    "primary": {
+     "57-76": 0.6172387528737587,
+     "95-114": 0.5668410612478401
+    },
+    "lag_ms": 0.0,
+    "shift_control": {
+     "57-76": 0.011844365825980486,
+     "95-114": -0.014027573781674267
+    }
+   },
+   "all": {
+    "primary": {
+     "57-76": 0.6170937400459582,
+     "95-114": 0.5668378931482061
+    },
+    "lag_ms": 0.0,
+    "shift_control": {
+     "57-76": 0.011874599373854263,
+     "95-114": -0.014030282413486065
+    }
+   }
+  },
+  "estoi_note": "November 28 is spent: descriptive only, decides nothing, no claim. score_am.py panels and lag rule as in the dec02/dec03 runs."
+ }
+}
