@@ -454,7 +454,13 @@ def write_json():
             'Null runs: --truth-deleted / --random-mask-null of lsf_joint_k.py (docstring). <set>-td3 / -rm3: --roles 2,3 '
             '--null-roles 3 (role 2 solved normally; its records must equal the normal run, null_summary.py checks it); '
             '<set>-td2 / -rm2: --roles 2 --null-roles 2 (role 3 not reported). DEV td: role 1, no re-ranker. '
-            f'Random-mask seed {SEED_RM}, masks from numpy default_rng([seed, gid, role]).'],
+            f'Random-mask seed {SEED_RM}, masks from numpy default_rng([seed, gid, role]).',
+            'null_regression: before-vb05 / before-dev were run by hand with the file before the change (records added to '
+            'jobs.jsonl by hand, kind null_regression_before); the first attempt of the 12 null_regression jobs failed in 15 s '
+            '(rc 1: the new solve_role parameter `null` was shadowed by the v1 null array); fixed (renamed null_mode) and all '
+            '12 re-run (the failed records are kept and marked superseded). compare.json: all PASS.',
+            'Summaries: work/v4-k64/<set>/summary.txt (normal), work/v4-k64/<set>-td3|td2|rm3|rm2/summary.txt and '
+            'work/v4-k64/devtd64/summary.txt (null_summary.py; accepted = conf >= 0.7, the v3 threshold, provisional at K=64).'],
         null_regression=(json.loads((ROOT/R/'compare.json').read_text()) if (ROOT/R/'compare.json').exists() else None),
         runs=runs)
     if out['null_regression'] is not None:
