@@ -252,3 +252,16 @@ No recording was opened. Only these receipt fields were read: `started_utc`, `sa
   `amend3/start_session_grid.sh` is armed with the same START, END and OUTDIR.
   - If that is not done by 10:15, the amendment-2 waiter records session 4 as registered.
   - The outcome of the switch is recorded below.
+
+## Container restart before session 4 (2026-12-04, about 09:35 UTC)
+
+- **What happened.** The container restarted at about 09:35 UTC, after amendment 3's registration
+  (`7dafd18`, 09:10 UTC). The disk was kept, but every process stopped, including the session-4
+  amendment-2 waiter (PID 202).
+- **Nothing was recording.** Session 4 starts at 10:25, and `raw-s4` did not exist.
+- **Relaunched at 09:36 UTC.** The waiter was relaunched with amendment 2's exact command and the
+  registered START, as after the 23:56 restart. Its log reports the same start and end times as
+  before. The earlier log is kept as `start-s4.before-restart2.log`.
+- **The switch** is unchanged. It is made at 10:05–10:15 against the relaunched waiter (PID 259).
+  - At 09:36 the switch's read-only preflight passed against PID 259.
+  - The recorder environment (`work/venv-rec`, websockets 15.0.1) is intact.
