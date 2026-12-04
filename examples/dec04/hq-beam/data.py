@@ -12,7 +12,8 @@ ks[11..14] (j0..j3) are the truth; j4..j10 stay ciphertext. Role 0 is exact (ks[
 SYN. Every word is known plaintext. Roles 2 and 3 are hidden by a random 11-byte key per (stream, group, role):
 numpy default_rng([20261204, stream index, group, role]).integers(0, 256, 11); j0..j10 masked as on air. Role 0
 exact; role 1 has j0..j4 known (its envelope is an anchor only where all 22 bands are final with j5..j10 unknown,
-i.e. every band horizon <= 128).
+i.e. every band horizon <= 128). For the score fit, the SYN calibration entries also carry every slot's exact envelope
+(all words known), so that true pairs at lags 1, 2 and 3 can be counted over whole streams (fit.py).
 
 Searched frames: 0xF8/0xF9 words of the hidden role. Anchors (PLAN 4.3): for each searched frame the nearest exact
 22-band HQ envelope (an 0xF8/0xF9 word of class NORMAL or HARMONIC whose 22 band energies are all final and in range)
@@ -172,7 +173,9 @@ def build_syn():
                                   truth=keys[(g, r)][:4].copy(), truth_j4=int(keys[(g, r)][4]),
                                   truth_km=np.full(33, 0xFF, np.uint8)))
         hq = np.isin(fr_all[:, 0], HQ)
-        calib_words.append(dict(fold=FOLD[name], unit=SHORT[name], words=fr_all[hq], roles=role[hq]))
+        Ef, Vf = exact_envelopes(fr_all, km_full, np.ones(n, bool))
+        calib_words.append(dict(fold=FOLD[name], unit=SHORT[name], words=fr_all[hq], roles=role[hq],
+                                envE=Ef.astype(np.float32), envV=Vf))
     return roles, calib_words
 
 

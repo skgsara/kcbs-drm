@@ -588,7 +588,7 @@ def syn_k64_round(s):
             ok.append(o)
             hw.append(h)
         res[(nm, K)] = dict(pick=p, conf=np.asarray(confs[(nm, K)], float), lsf_raw=ok, how=hw)
-    return dict(J=J, t=t, neq=neq, res=res, chk=chk, cls=cls_all)
+    return dict(J=J, t=t, neq=neq, res=res, chk=chk, cls=cls_all, Fz=Fz, pos=pos)
 
 
 def syn_wider(s, v3, rf):
@@ -724,6 +724,8 @@ def cmd_syn():
             keys = sorted(int(k) for k in J['top_keys'][i][:64][c]) if c is not None else None
             trs.append(dict(gid=g, role=r, truth=int(t[i]), td_class_size=int(A64['neq'][i]), truth_rank=int(J['x_truth_rank'][i]),
                             inferred_class_k64=keys, xors=(sorted(k ^ int(t[i]) for k in keys if k != int(t[i])) if keys else None),
+                            prior_feature_distinct_values_in_class=(int(len(np.unique(A64['Fz']['F'][A64['pos'][(g, r)]][:64][c, 2])))
+                                                                    if c is not None else None),
                             acelp_families=sorted({CV.family(x) for x in m}), acelp_mode_bytes=sorted({f'0x{x:02x}' for x in m}),
                             picks={f'{nm}_K{K}': int(d['pick'][i]) for (nm, K), d in A64['res'].items()},
                             confs={f'{nm}_K{K}': float(d['conf'][i]) for (nm, K), d in A64['res'].items()}))

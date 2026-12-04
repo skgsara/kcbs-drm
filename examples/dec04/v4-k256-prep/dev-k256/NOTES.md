@@ -50,3 +50,9 @@
 - Coordination: the prerequisite-2 role (`examples/dec04/v4-k256-prep/lsf-identical/`) reads
   `work/v4-k256-prep/ties/dev.json`; this line writes D5 to `work/v4-k256-prep/dev-k256/ties/`. Once D5 passes, links
   are made at the plan's path. Likewise for the D8 model at `work/v4-k256-prep/model/` (line C's C3 needs it).
+- 17:33 **D2 done** (dev0448 normal, 197 roles): rc 0, wall 1,081 s, CPU 1,000 s (5.08 s per role; plan 13–25 min).
+  Checks pass: emulated K=64 pickle byte-identical to `work/v4-k64/dev64/cands-dev0448-r1.pkl` (SHA-256 49443f1d…,
+  then deleted); emulated npz equal on every non-`x_` array; first 64 columns of the K=256 records equal. D3 started.
+- 17:42 **D1 done** (dev1246 normal, 293 roles): rc 0, wall 1,592 s, CPU 1,476 s (5.04 s per role; plan 20–37 min).
+  Checks pass: emulated K=64 pickle byte-identical to `work/v4-k64/dev64/cands-dev1246-r1.pkl` (SHA-256 81a5dd9b…,
+  then deleted); emulated npz equal on every non-`x_` array; first 64 columns equal. D4 started (D3 and D4 running).

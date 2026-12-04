@@ -6,6 +6,7 @@ pointer-at-264 gate.
     python3 $H/heavy.py --label p0-parser -- $PY $H/validate.py parser
     python3 $H/heavy.py --label p0-gate   -- $PY $H/validate.py gate
     python3 $H/heavy.py --label p0-h3     -- $PY $H/validate.py h3check
+    python3 $H/heavy.py --label p0-beamcheck -- $PY $H/validate.py beamcheck
 
 parser   (hard gate; any mismatch is an error):
   (a) every DEV role-0 and role-1 0xF8 NORMAL word (as rebuilt from the npz; role 1 with j5..j10 ciphertext) against
@@ -25,6 +26,7 @@ gate     the gate decoder's own dequantised band energies and pointer after the 
 h3check  the gate copy against the H3 binary work/h3/EVS_dec_h3 (run read-only, never rebuilt): PCM of a stream with
          no side file must be identical; H3 mode-1 log rows on lost role-1 frames must match the gate's rows for the
          same words.
+beamcheck the beam's stage-1 scores and truth rank, and the Q2 helper eb.emax, against brute force by one-shot scoring.
 Writes work/hq-beam/p0-<cmd>.json.
 """
 import json
@@ -231,7 +233,8 @@ def cmd_gate():
         pick = rng.choice(len(cw), size=min(500, len(cw)), replace=False)
         rk = rng.integers(0, 256, (len(pick), 200, 4)).astype(np.uint8)
         rw = eb.apply_key(np.repeat(cw[pick], 200, 0), rk.reshape(-1, 4))
-        gr = gate.passes(gate.run_gate(rw, tag=f'p0-random-{name}'))
+        grr = gate.run_gate(rw, tag=f'p0-random-{name}')
+        gr = gate.passes(grr)
         nm_keys = np.repeat(tk[pick][:, None, :], 32, 1).copy()
         jj = rng.integers(0, 4, (len(pick), 32))
         vv = rng.integers(1, 256, (len(pick), 32)).astype(np.uint8)
@@ -239,16 +242,37 @@ def cmd_gate():
             for b in range(32):
                 nm_keys[a, b, jj[a, b]] ^= vv[a, b]
         nw = eb.apply_key(np.repeat(cw[pick], 32, 0), nm_keys.reshape(-1, 4))
-        gn = gate.passes(gate.run_gate(nw, tag=f'p0-nearmiss-{name}'))
+        gnr = gate.run_gate(nw, tag=f'p0-nearmiss-{name}')
+        gn = gate.passes(gnr)
+
+        def why(rec):
+            ok_ = gate.passes(rec)
+            out_ = {gate.REASONS[int(r_)]: int(c_) for r_, c_ in zip(*np.unique(rec['reason'][~ok_], return_counts=True))}
+            out_['ok_but_ptr_end_not_264'] = int(((rec['reason'] == 0) & (rec['ptr_end'] != 264)).sum())
+            return out_
         reasons = {}
         for r_, c_ in zip(*np.unique(gt['reason'], return_counts=True)):
             reasons[gate.REASONS[int(r_)]] = int(c_)
         fail_idx = np.flatnonzero(~pas)
+        # state sensitivity (PLAN 4.6): the same truth words gated from two other priming states; the words whose
+        # record (reason, class, pointers, budgets) changes are the state-affected frames, listed
+        diff_idx = set()
+        for alt in gate.ALT_PRIMES:
+            ga = gate.run_gate(truth_words, tag=f'p0-truth-{name}-alt', priming=alt)
+            for f_ in ('reason', 'clas', 'ptr_after_env', 'ptr_after_flags', 'budget_pre', 'budget_post', 'ptr_end'):
+                diff_idx |= set(np.flatnonzero(ga[f_] != gt[f_]).tolist())
+        owners = [(ro['unit'], int(ro['group']), int(ro['role']), int(fr['slot'])) for ro in roles for fr in ro['frames']]
+        state_dep = [dict(unit=owners[i][0], group=owners[i][1], role=owners[i][2], slot=owners[i][3],
+                          ptr_after_flags=int(gt['ptr_after_flags'][i]), budget_post=int(gt['budget_post'][i]))
+                     for i in sorted(diff_idx)]
         pw[name] = dict(truth_words=len(cw), truth_pass=int(pas.sum()), truth_pass_rate=round(float(pas.mean()), 5),
+                        state_dependent_words=len(state_dep), state_dependent_list=state_dep,
                         truth_reasons=reasons,
                         truth_fail_ptr_end=[int(x) for x in gt['ptr_end'][fail_idx][:20]],
                         random_words=len(gr), random_pass_rate=round(float(gr.mean()), 5),
+                        random_fail_reasons=why(grr),
                         nearmiss_words=len(gn), nearmiss_pass_rate=round(float(gn.mean()), 5),
+                        nearmiss_fail_reasons=why(gnr),
                         roles=len(roles), roles_truth_pass=int(sum(
                             all(pas[o:o + len(ro['frames'])]) for o, ro in zip(
                                 np.cumsum([0] + [len(r['frames']) for r in roles[:-1]]), roles))))
@@ -266,5 +290,71 @@ def cmd_h3check():
     print(json.dumps(res, indent=1))
 
 
+def _splitmix(x):
+    M = 0xFFFFFFFFFFFFFFFF
+    x = (x + 0x9E3779B97F4A7C15) & M
+    x = ((x ^ (x >> 30))*0xBF58476D1CE4E5B9) & M
+    x = ((x ^ (x >> 27))*0x94D049BB133111EB) & M
+    return x ^ (x >> 31)
+
+
+def cmd_beamcheck():
+    """The beam's internal scoring and ranking against brute force with one-shot scoring (eb.score):
+    (1) stage 1: all 65,536 (j0,j1) scored one-shot with j0,j1 known; the truth's stage-1 score must equal tS[0] and
+        its rank under (score desc, seeded tie key asc) must equal the beam's info[0];
+    (2) eb.emax (the Q2 helper): for the true (j0,j1), the max over all 65,536 (j2,j3) by one-shot scoring must equal
+        emax's value, and must be >= the truth's stage-3 score.
+    On 6 seeded SYN roles and 4 seeded DEV roles with 1-4 frames, fold models as in beam.py."""
+    import fit
+    res = []
+    for setname, nsel in (('syn', 6), ('dev', 4)):
+        data = pickle.load(open(WORK/f'data-{setname}.pkl', 'rb'))
+        folds = ('dev0448', 'dev1246') if setname == 'dev' else ('A', 'B')
+        rng = np.random.default_rng([SEED, 11, len(setname)])
+        cand = [i for i, r in enumerate(data['roles']) if 1 <= len(r['frames']) <= 4]
+        for i in rng.choice(cand, size=nsel, replace=False):
+            ro = data['roles'][i]
+            cal = [f for f in folds if f != ro['fold']][0]
+            model = fit.fit([r for r in data['roles'] if r['fold'] == cal], [c for c in data['calib'] if c['fold'] == cal],
+                            cal, dev=(setname == 'dev'))
+            cw = np.array([fr['cw'] for fr in ro['frames']], np.uint8)
+            anchors = [dict(anchors=fr['anchors']) for fr in ro['frames']]
+            nF = len(cw)
+            b = eb.beam(cw, anchors, model, truth=ro['truth'].astype(np.int32))
+            # (1) stage 1 brute force
+            j01 = np.arange(65536)
+            keys = np.stack([j01 >> 8, j01 & 255], 1).astype(np.uint8)
+            # rows: frame-major blocks of 65,536 (np.repeat orders frame by frame), keys cycling inside each block
+            W = eb.apply_key(np.repeat(cw, 65536, 0), keys[np.tile(np.arange(65536), nF)], js=(0, 1))
+            fr_ctx = [anchors[f] for f in range(nF) for _ in range(65536)]
+            sc = eb.score(W, eb.known_mask({0, 1})[0], fr_ctx, model).reshape(nF, 65536).sum(0)
+            tkey = int(ro['truth'][0])*256 + int(ro['truth'][1])
+            seed = 20261204
+            tk = np.array([_splitmix(seed ^ (k << 16) ^ 0x1000000000) for k in range(65536)], dtype=np.uint64)
+            ts = sc[tkey]
+            better = (sc > ts) | ((sc == ts) & (tk < tk[tkey]))
+            r1 = int(better.sum()) + 1
+            # (2) emax brute force over (j2, j3) at the true (j0, j1)
+            em, arg = eb.emax(cw, anchors, model, ro['truth'][0], ro['truth'][1])
+            j23 = np.arange(65536)
+            k4 = np.stack([np.full(65536, ro['truth'][0]), np.full(65536, ro['truth'][1]), j23 >> 8, j23 & 255], 1)
+            W4 = eb.apply_key(np.repeat(cw, 65536, 0), k4.astype(np.uint8)[np.tile(np.arange(65536), nF)])
+            sc4 = eb.score(W4, eb.known_mask({0, 1, 2, 3})[0], fr_ctx, model).reshape(nF, 65536).sum(0)
+            res.append(dict(role=f"{ro['set']}:{ro['unit']}:{ro['group']}:r{ro['role']}", n_frames=nF,
+                            stage1_truth_score_equal=bool(abs(ts - b['tS'][0]) <= 1e-9*max(1, abs(ts)) or
+                                                          (np.isneginf(ts) and np.isneginf(b['tS'][0]))),
+                            stage1_rank_bruteforce=r1, stage1_rank_beam=int(b['info'][0]),
+                            emax=em, emax_bruteforce=float(sc4.max()), emax_equal=bool(em == float(sc4.max())),
+                            emax_arg_score=float(sc4[arg[0]*256 + arg[1]]),
+                            emax_ge_truth=bool(em >= b['tS'][2] or np.isneginf(b['tS'][2]))))
+    ok = all(r['stage1_truth_score_equal'] and r['stage1_rank_bruteforce'] == r['stage1_rank_beam'] and r['emax_equal']
+             and r['emax_ge_truth'] and r['emax_arg_score'] == r['emax'] for r in res)
+    out = dict(roles=res, verdict='PASS' if ok else 'FAIL')
+    (WORK/'p0-beamcheck.json').write_text(json.dumps(out, indent=1) + '\n')
+    print(json.dumps(out, indent=1))
+    if not ok:
+        raise SystemExit(1)
+
+
 if __name__ == '__main__':
-    {'parser': cmd_parser, 'gate': cmd_gate, 'h3check': cmd_h3check}[sys.argv[1]]()
+    {'parser': cmd_parser, 'gate': cmd_gate, 'h3check': cmd_h3check, 'beamcheck': cmd_beamcheck}[sys.argv[1]]()

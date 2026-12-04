@@ -46,35 +46,38 @@ def _check_binary():
     return info
 
 
-_PRIME = None
+_PRIME = {}
+ALT_PRIMES = (('librosa-vibeace', 400), ('wjs-04-merry-laughter', 1200))   # state-sensitivity check only
 
 
-def prime():
-    """(g192 path, side path, k, sha256 of the stream)."""
-    global _PRIME
-    if _PRIME is not None:
-        return _PRIME
+def prime(stream=PRIME_STREAM, kmin=12):
+    """(g192 path, side path, k, sha256 of the stream). The study's priming is prime(); the alternatives (ALT_PRIMES)
+    are used only to list the words whose gate record depends on the decoder state."""
+    key = (stream, kmin)
+    if key in _PRIME:
+        return _PRIME[key]
     TMP.mkdir(parents=True, exist_ok=True)
-    fr = np.load(ROOT/'work/h3/syn'/f'{PRIME_STREAM}.npz')['frames'].astype(np.uint8)
-    k = next(i for i in range(12, len(fr)) if all(fr[i - d, 0] == 0xF8 for d in range(1, 5)) and fr[i, 0] == 0xF8)
+    fr = np.load(ROOT/'work/h3/syn'/f'{stream}.npz')['frames'].astype(np.uint8)
+    k = next(i for i in range(kmin, len(fr)) if all(fr[i - d, 0] == 0xF8 for d in range(1, 5)) and fr[i, 0] == 0xF8)
     keep = np.ones(k + 1, bool)
     keep[k] = False
-    g = TMP/'prime.192'
+    tag = '' if key == (PRIME_STREAM, 12) else f'-{stream}-{kmin}'
+    g = TMP/f'prime{tag}.192'
     write_g192(g, fr[:k + 1], keep)
-    side = TMP/'prime.side'
+    side = TMP/f'prime{tag}.side'
     rec = np.zeros(1, SIDE_DT)
     rec['i'] = k
     rec['m'] = 6
     rec['w'] = fr[k]
     side.write_bytes(rec.tobytes())
-    _PRIME = (g, side, k, sha(g))
-    return _PRIME
+    _PRIME[key] = (g, side, k, sha(g))
+    return _PRIME[key]
 
 
-def run_gate(words, energies=False, tag='batch', chunk=400000):
+def run_gate(words, energies=False, tag='batch', chunk=400000, priming=None):
     """Gate records for each 33-octet word (structured array)."""
     _check_binary()
-    g, side, k, _ = prime()
+    g, side, k, _ = prime(*(priming or (PRIME_STREAM, 12)))
     W = np.ascontiguousarray(np.asarray(words, np.uint8).reshape(-1, 33))
     dt = REC_E_DT if energies else REC_DT
     out = np.zeros(len(W), dt)
@@ -97,7 +100,7 @@ def passes(rec):
     return (rec['reason'] == 0) & (rec['ptr_end'] == 264)
 
 
-def h3_crosscheck(n_frames=600):
+def h3_crosscheck(n_frames=3000):
     """The gate copy against the H3 binary (run read-only).
     (1) A DEV stream with no side file: PCM identical (gate vs H3 binary).
     (2) Role-1 words of dev1246 in the Stage-0 stream-A erasure pattern (role 0 good, other slots lost), every role-1
@@ -153,10 +156,13 @@ def h3_crosscheck(n_frames=600):
                        capture_output=True, timeout=3600)
         res['mode1_pcm_identical_gate_vs_h3'] = (td/'h3m1.raw').read_bytes() == (td/'gm1.raw').read_bytes()
         rows = {int(r['frame_index']): r for r in csv.DictReader(open(td/'h3.csv'))}
-    hooked = sorted(rows)
+    hooked_all = sorted(rows)
+    hooked = [fi for fi in hooked_all if fr[fi, 0] in (0xF8, 0xF9)]
+    res['hooked_rows'] = len(hooked_all)
+    res['hooked_rows_not_F8_F9'] = len(hooked_all) - len(hooked)
     g = run_gate(fr[hooked], tag='h3check')
     agree = dict(rows=len(hooked), reason=0, clas=0, ptr_after_flags=0, budget_post=0, ptr_end=0, all=0,
-                 h3_ptr_limit_rows=0, h3_ok_rows=0)
+                 h3_ptr_limit_rows=0, h3_ok_rows=0, h3_transient_rows=0, transient_rows_gate_ok_264=0)
     diffs = []
     for t, fi in enumerate(hooked):
         r = rows[fi]
@@ -166,6 +172,11 @@ def h3_crosscheck(n_frames=600):
             agree['h3_ptr_limit_rows'] += 1
         if h3_reason == 'ok':
             agree['h3_ok_rows'] += 1
+        if h3_reason == 'transient':
+            # expected difference: mode 6 parses TRANSIENT words through the same path (build_gate.py)
+            agree['h3_transient_rows'] += 1
+            agree['transient_rows_gate_ok_264'] += int(gr == 'ok' and int(g['ptr_end'][t]) == 264)
+            continue
         same = dict(reason=(h3_reason == gr) or (h3_reason == 'ptr_limit' and gr == 'ok'),
                     clas=int(r['class']) == int(g['clas'][t]),
                     ptr_after_flags=int(r['ptr_after_flags']) == int(g['ptr_after_flags'][t]),
@@ -176,6 +187,7 @@ def h3_crosscheck(n_frames=600):
         agree['all'] += int(all(same.values()))
         if not all(same.values()) and len(diffs) < 10:
             diffs.append(dict(frame=fi, h3=r, gate={n: int(g[n][t]) for n in REC_DT.names}))
+    agree['compared'] = agree['rows'] - agree['h3_transient_rows']
     res['mode1_rows_vs_gate'] = agree
     res['differences'] = diffs
     return res
