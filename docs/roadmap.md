@@ -64,10 +64,16 @@ In priority order; the research detail and gates are in the [IQ-only roadmap](iq
    false-accept rate, and recover whole HQ roles. HQ is the cleanest exact-music target.
 4. **Speech**: the fixed-codebook bits, then a registered capture under a frozen protocol to turn the 0.70–0.75
    eSTOI development result into a confirmed one.
-5. **Coverage**: raise the 22–33% complete-group figure with packet-level multi-receiver merge and wider
-   text-key coverage (archive templates, carousel handling).
-6. **Gaps**: a hybrid estimator-splice render for unkeyed stretches, scored against the real bursty gap
-   run-lengths (`examples/dec05/music/gap_patterns.json`), never i.i.d. erasure.
+5. **Coverage is the December-4 floor, and it is a reception problem.** E3
+   ([`examples/dec05/music/E3.md`](../examples/dec05/music/E3.md)) imposed the real bursty gap patterns and
+   found that a *missing* group has no bits to work with, so no fill (estimator or PLC) moves the single-receiver
+   end-to-end figure (coverage 0.23–0.24, bursts to 187 groups). The lever is packet-level multi-receiver merge
+   to turn missing groups into received ones (+51% complete groups with two receivers), plus wider text-key
+   coverage (archive templates, carousel handling).
+6. **Gaps that *are* received**: E3 showed the music estimator cuts a received-unkeyed group from LSD ~55
+   (concealed) to ~10 — adopt it there. The estimator does not help inside keyed groups (role-0-anchored PLC is
+   as good) or in missing groups (no bits), so the adopted gap policy is: estimator for received-unkeyed groups,
+   PLC for missing groups.
 
 ## Upstream contribution
 
