@@ -2,19 +2,33 @@
 # Provenance of `core/` (clean-room rebuild of the KCBS-2 L1 chain)
 
 *Clean-room, derived from `SPEC.md`.* This file records what the implementer read, what was run, what was
-deliberately not read, and one accidental exposure. It is a statement of fact by the implementing agent, not
-a legal opinion; the owner decides what it is worth.
+deliberately not read, and the accidental exposures that happened. It is a statement of fact, not a legal opinion.
+It was corrected once after independent verification (section "Corrections"); the corrected facts were checked
+against the workflow transcripts, and only for the one question "which oracle source lines were displayed to whom".
+
+## Process facts (stated plainly)
+
+* **`SPEC.md` and the code of `core/` were written by the same agent** (the implementer). There was no separation
+  between a specification author and an implementer: the "clean side / dirty side" arrangement of a two-party
+  clean room does not exist here. What separated the implementer from the oracle is only that the implementer was
+  told not to read the oracle's source, that it ran the oracle as a black box, and that its one exposure (below) is
+  declared.
+* A **verifier** (a second agent) tested the finished core and wrote findings; it did not write `core/` code. A
+  **fixer** (a third agent, this revision) applied the verifier's findings on the clean side.
+* **The legal sufficiency of the clean-room claim is not assessed here.** Whether the claim is good enough, and
+  what licence `core/` may carry, are the owner's decisions; this file only supplies the facts.
 
 ## Roles
 
-* **Clean side (this implementer).** Derived `SPEC.md` by experiment and wrote `kcbs_core.[ch]`,
-  `kcbs_salvage.c`, `transport_to_npz.py`, `exhaustive.py`, `fuzzgen.py`, `test_core.py`, `test_core_c.c`,
-  `Makefile`. No other source of salvage/assembly logic was consulted.
+* **Clean side (the implementer, later the fixer).** The implementer derived `SPEC.md` by experiment and wrote
+  `kcbs_core.[ch]`, `kcbs_salvage.c`, `transport_to_npz.py`, `exhaustive.py`, `fuzzgen.py`, `test_core.py`,
+  `test_core_c.c`, `Makefile`. The fixer edited those files and `SPEC.md` (see "Revision after verification").
+  No other source of salvage/assembly logic was consulted.
 * **Oracle.** `scripts/salvage_msc_packets.py`, executed only as a black box: its command line (public
   `--help`) and the files it writes (`data_units.npz`, `groups.npz`, `packets.npz`, `report.json`,
-  `provenance.json`). Its source was not opened (but see "Accidental exposure").
+  `provenance.json`). Its source was not opened by the implementer or the fixer (but see the declared exposures).
 
-## Files read (complete list)
+## Files read by the implementer (complete list)
 
 Read in full unless noted:
 
@@ -35,17 +49,28 @@ Read in full unless noted:
 * Data treated as black-box bytes: `dumps/*.msc.bin`, `work/soft/*/msc.bin`,
   `work/reflabel/keyed/*/rx/rf/msc.bin`, and the oracle's output files for them (including the
   `report.json` of `work/reflabel/keyed/edo-6140-20261204T214752Z/rx/` and its `transport/` directory listing)
+* **Receiver logs and listings the implementer also displayed** (omitted from the first version of this list;
+  none of them is forbidden), all under `work/reflabel/keyed/edo-6140-20261204T214752Z/rx/` unless noted:
+  `transport.log` (whole), `demod.log` (first 20 lines), `transport/report.json` (printed, cut at 4000
+  characters), `rf/manifest.json` (first 30 lines), and `report.json` of the `rx` directory (printed as a nested
+  summary with every value cut to 200 characters); directory listings of `rf/`, `transport/`, `rx/`, of `dumps`,
+  `work/soft`, `work/reflabel/keyed`, `docs`, and `work/streams/probe-2000/iq/`; `wc -l` line counts (not contents)
+  of `README.md`, `build/README.md`, `examples/dec05/live-map/README.md`, `docs/NOTICE.md`, `docs/CREDITS.md`,
+  `docs/roadmap.md`, `scripts/keyed_listen.py`, `scripts/group_key_audit.py`, `scripts/group_text_keys.py` and
+  `scripts/merge_transports.py`; `git status --short`.
 
-## Files NOT read
+## Files NOT read (implementer and fixer)
 
 * `contrib/kcbsdrm/reference`, `contrib/kcbsdrm/keys` (sealed): not opened, listed, hashed or searched.
 * `/home/user/quarantine`: not opened.
 * The source of `scripts/salvage_msc_packets.py`, `tail_fill_audit.py`, `kcbs_decode_fast.py`,
   `parse_text_records.py`, `native_text_records.py`, `recover_carousel_keys.py`, `render_supported_nonidle.py`,
-  `drm_row_alignment.py`, `drm_diversity.py` and their tests; no `git show/diff/blame/log -p` of them.
+  `drm_row_alignment.py`, `drm_diversity.py` and their tests; no `git show/diff/blame/log -p` of them. (Exposure
+  exceptions: the lines declared below.)
 * `examples/dec05/live-map/prototypes/` (the README says `incremental.py` there ports the salvage rules; it
   was not opened, because it may derive from the original).
-* `scripts/group_store.py`, `scripts/group_text_keys.py`, `scripts/receive_drm_iq.py` (not needed; not opened).
+* `scripts/group_store.py`, `scripts/group_text_keys.py`, `scripts/receive_drm_iq.py` (not needed; not opened;
+  `wc -l` printed the line counts of the second one).
 * Nothing under `examples/dec03/` or `models/`.
 
 ## Oracle commands run
@@ -67,18 +92,71 @@ Working directory for every oracle invocation: `/home/user/kcbs-drm`. The output
    --unit-merge`.
 4. A scratch Python window model (not in the repository) was written *from the observations* and compared with
    the oracle on the exhaustive sets before the C code; it is not part of the deliverable.
+5. **Fixer, revision after verification.** The oracle was run only through a wrapper that sends its stderr to a file
+   and shows the last line of it; the files it wrote (`*.npz` read with `np.load`, `report.json`, and the zip
+   member list of the archives) were read. Runs: one real dump and the hand-built inputs of finding 3 (an empty
+   input, a truncated tail with and without `--allow-truncated-tail`) for the archive members, dtypes, shapes and
+   the keys of `report.json`; a directory, `/dev/null`, an existing `--out` directory, an existing `--out` regular
+   file, two `--out` options and a missing `--out` for the CLI behaviours of SPEC 8.3; hand-built records (bad
+   data-unit CRC, wrong header, both, wrong lengths, with and without a truncated tail) for the
+   `rejected_record_observations` key of SPEC 4.2; then the differential tests of `core/test_core.py` and
+   `core/exhaustive.py`, which run the oracle through `subprocess` with captured output.
 
-## Accidental exposure (declared)
+## Accidental exposures (declared)
 
-The first oracle invocation of the session reused an output directory that already existed. Python printed the
-resulting traceback, which echoed two source lines of the oracle's command-line wrapper (about lines 171 and
-201): the statement that creates the output directory with `exist_ok=False`, and the call
-`salvage(a.inputs, a.out, transport_only=..., save_packets=..., allow_truncated_tail=...)` that passes the
-four command-line options to a function named `salvage`. That is wrapper code, not salvage logic. The only
-facts taken from it, "the output directory must not exist" and "the CLI forwards its four options", are also
-visible from the public error message (`FileExistsError`), from `--help`, and from the live-map README (which
-names `salvage()`). Nothing from those lines was used in `core/`. After this, the harness showed only the last
-line of the oracle's stderr (the exception message), so no further source lines were displayed.
+### The implementer
+
+Corrected from the first version of this file, which said that the first oracle invocation had reused an existing
+output directory. The transcript shows the following.
+
+* Before this the oracle had been run twice, without any source line being displayed: `--help` (the implementer's
+  4th Bash call) and a real run with only its standard output piped to `head` (the 8th Bash call). A search of the
+  implementer's transcript finds no oracle stack frame in either result.
+* The exposure came from the implementer's **12th Bash call (25th tool call overall)**, the first use of the
+  implementer's own scratch wrapper (a small `run_oracle` helper that captured the oracle's stderr and the call
+  printed `stderr[-1500:]`). The run reused an output directory that already existed, so Python printed a traceback
+  that ended in `FileExistsError` for that directory. The printed result was 13 lines: the first line, then three
+  stack frames and the exception line. The oracle frames were at **line 201** (followed by 4 printed lines: two
+  physical source lines of one statement, the call to `salvage(...)` that passes the command-line options, each
+  followed by its marker line) and at **line 171** (followed by 2 printed lines: one physical source line, the
+  statement that creates the output directory with `exist_ok=False`, and its marker line); the third frame (2
+  lines) belongs to the Python standard library. So the exposure was **three physical lines of the oracle's
+  command-line wrapper in two statements**, one of them spanning two physical lines, not "two source lines" as the
+  first version said. The description of what those statements were is the implementer's own, and has not been
+  re-checked against the displayed text by the fixer, who deliberately did not read it.
+* That is wrapper code, not salvage logic. The only facts taken from it, "the output directory must not exist" and
+  "the CLI forwards its four options", are also visible from the public error message (`FileExistsError`), from
+  `--help`, and from the live-map README (which names `salvage()`). Nothing from those lines was used in `core/`.
+* The implementer's very next oracle-related call (13th Bash call) rewrote the wrapper to keep only the last line of
+  stderr; a search of every tool result of the implementer's transcript for oracle stack frames found this one and
+  no other.
+
+### The verifier
+
+The verifier ran the oracle on a file holding a single zero-length record and let the full standard error print
+(its 42nd Bash call, 44th tool call). The traceback displayed oracle lines: the wrapper's `salvage(...)` call near
+line 201 (two physical lines: the call and its `allow_truncated_tail` argument line), a `recs = list(records(...))`
+assignment near line 79, and the `raise ValueError(...)` statement for `bad record length` near line 39 of
+`scripts/salvage_msc_packets.py`: four physical lines of the oracle in three frames. In two further oracle runs of
+the same call (a missing file and a directory) the verifier piped the output through `tail -2`, which printed only
+a caret marker line and the exception line; a later run (an empty directory) used `tail -1`. None of the verifier's findings or tests uses what was displayed, and
+the verifier did not write any `core/` code. The verifier's transcript was checked only for these facts.
+
+### The fixer
+
+No oracle source line was displayed to the fixer. The fixer's checks of the two transcripts above printed only
+structure (frame line numbers, counts of printed lines per frame, the exception line) and the agents' own commands,
+never the displayed lines. If the fixer notices that it has seen oracle source, it must say so here; it has not.
+
+## Revision after verification (what changed in `core/`, and why it is a clean-side change)
+
+Findings of the independent verifier, applied by the fixer: refusing non-regular inputs; reporting dropped
+conflicts and defining every counter in `--unit-merge` mode (SPEC 6.2); the groups/report extras of the oracle's
+`--transport-only` output (SPEC 5.4, 8.2); the CLI contract, `--force` and a single `-o` (SPEC 8.3); stale comment
+section numbers; this file. All facts about the oracle used for this revision come from its output files
+(SPEC evidence E25..E29). A latent defect of the merge index (every unit dropped) found while doing this is fixed in
+`kcbs_merge_finish`, and the differential comparison of whole archive files exposed one more key of the oracle's
+report, `rejected_record_observations` (SPEC 4.2, E29), which the core now counts and prints.
 
 ## Independence statements
 

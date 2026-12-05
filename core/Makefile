@@ -32,6 +32,8 @@ test_core_c_san: test_core_c.c $(SRC) $(HDR)
 # make test: unit vectors in C, then the unittest suite (hand vectors + differential tests
 # against scripts/salvage_msc_packets.py used as a black box + fuzz). KCBS_FUZZ_CASES
 # (default 120) sets the number of fuzz cases; KCBS_NO_ORACLE=1 skips oracle comparisons.
+# kcbs_salvage refuses an existing -o file without --force (SPEC 8.3); the tests and exhaustive.py
+# always write to fresh temporary names, so nothing here needs --force.
 test: kcbs_salvage libkcbs_core.so test_core_c
 	./test_core_c
 	$(PYTHON) test_core.py -v

@@ -22,8 +22,9 @@ OUT_DIR (created, must not exist) receives:
   report.json     the counters the original's report.json carries (same names and order; its
                   files = the number of inputs), including the constant candidate_key_groups,
                   verified_text_key_groups, note and text_candidates_evaluated it writes under
-                  --transport-only, then the core's own extra key records. It does not carry
-                  truncated_tails_ignored (the KCT1 file does not hold it; kcbs_salvage prints it).
+                  --transport-only, then the core's own extra key records. It does not carry the two
+                  keys the original writes only when they apply, rejected_record_observations and
+                  truncated_tails_ignored (the KCT1 file does not hold them; kcbs_salvage prints both).
 """
 import argparse
 import json

@@ -895,7 +895,7 @@ class MergeReport(Case):
         """No oracle needed: the per-input salvages come from the core's own pooled runs (which the differential
         tests check against the oracle); the merge-mode numbers are derived independently of the merge code."""
         dropped = quarantined = 0
-        for seed in range(500, 560):
+        for seed in range(500, 800):
             files, trunc, desc = fuzzgen.make_case(seed)
             if len(files) < 2:
                 continue

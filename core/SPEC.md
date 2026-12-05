@@ -103,6 +103,12 @@ A record is **unusable** if any of:
 3. `all_good` but the DU CRC fails (an "intact record with a bad data-unit CRC").
 
 Every other record is **usable**. A record is **intact** if it is usable and `all_good`.
+
+*Reasons* [observed behaviour, E29]. The oracle counts rejected records by reason in its report (8.2): a
+728-octet record with `hdr_anomaly` is `unexpected_packet_header` (also when its data-unit CRC is wrong as well:
+the header reason takes precedence), and an `all_good` record whose DU CRC fails is `complete_du_crc`. A record
+of another length breaks runs like any unusable record but is not counted under either reason. Each record counts
+once, whether or not it lies in a window. The core counts them the same way.
 Unusable records are ordinary members of the stream that never satisfy a rule, so they break every window
 containing them. A record with a failing DU CRC is also never pooled by rule A (standalone).
 
@@ -169,11 +175,11 @@ different observations; an intact single record has already been checked by 4.2.
   `tails (G,3,16) = du[698:714]`; E20). Under `--transport-only` the oracle writes four more members into the
   same file, in this order after `tails` (E25): `candidate_ks` uint8 `(G,16)`, `candidate_mask` bool `(G,16)`,
   `fill_offset` int16 `(G,)`, `verified` bool `(G,16)`. They are placeholders there: `candidate_ks` all zero,
-  `candidate_mask` all false, `fill_offset` all `-1`, `verified` all false (observed on every oracle run of E29;
+  `candidate_mask` all false, `fill_offset` all `-1`, `verified` all false (observed on every oracle run of E30;
   for an empty run the shapes are `(0,16)`, `(0,16)`, `(0,)`, `(0,16)`). The core does not search for text keys
   and has nothing to put there, so `core/transport_to_npz.py` writes exactly these placeholders: its
   `groups.npz` equals the oracle's byte for byte (the zip members carry the fixed date 1980-01-01, so whole files
-  are comparable; E25, E29). A consumer that expects the members does not need the oracle's text stage to get them.
+  are comparable; E25, E30). A consumer that expects the members does not need the oracle's text stage to get them.
 * **Counters** (E12): `crc_good_data_units` = units; `salvaged_complete_groups` = complete groups;
   `original_complete_groups` = baseline groups (rule B hits, counted once per counter);
   `extra_groups` = complete groups that are not baseline groups; `missing_baseline_groups` = baseline counters
@@ -216,6 +222,7 @@ the same value.
 | `conflicting_data_units` (`n_conflicts` and the conflict entries) | **the coordinates the merge dropped**: held by two or more inputs with differing bytes, sorted by `(counter, phase)`, with no unit and no packet row in the result. A coordinate that one input alone quarantined (5.2) is not in this list but in `input_quarantined_data_units`. The count is also printed on stderr: `kcbs_salvage: --unit-merge dropped N conflicting coordinates`, N the length of this list |
 | `reassembly_crc_failures` (`reassembly_failures`) | the sum over the inputs of the 5.3 failures of each input's own salvage; the merged units are CRC-checked, so the merge adds none. A coordinate that fails in two inputs counts twice |
 | `truncated_tails_ignored` | as in pooled mode |
+| `rejected_record_observations` (JSON only, only if non-empty) | the reasons of 4.2 summed over the records of all inputs, as in pooled mode |
 | `unit_merge` (JSON only) | `true`; the key does not exist in pooled mode |
 | `input_quarantined_data_units` (JSON only) | the sorted, de-duplicated coordinates that some input's own salvage quarantined (5.2). Each is absent from that input only: another input may still hold a unit for it and then the coordinate is in the result. The KCT1 file does not carry this list. The key does not exist in pooled mode |
 
@@ -278,19 +285,25 @@ byte-identical to the oracle's `data_units.npz`, `packets.npz` and `groups.npz` 
 `missing_baseline_groups`, `crc_good_data_units`, `conflicting_data_units`, `reassembly_crc_failures`,
 `truncated_tails_ignored`. The eight counters that the oracle also reports are compared with it in the tests.
 `truncated_tails_ignored` is a list of objects `{file, record, kind, declared, bytes}` (`kind` is `header` or
-`payload`; `declared` only for `payload`; section 3). `--unit-merge` prints the same keys, with the meanings of 6.2,
-followed by `unit_merge` and `input_quarantined_data_units`; the pooled-mode output does not change.
+`payload`; `declared` only for `payload`; section 3). After it comes, **only if at least one record was
+rejected**, `rejected_record_observations`: an object `{"complete_du_crc": N, "unexpected_packet_header": M}`
+that lists the reasons of 4.2 that occurred, with the number of records, summed over all inputs (the oracle writes
+the same object, in order of first occurrence; the core uses a fixed order, which makes no difference to a JSON
+reader). `--unit-merge` prints the same keys, with the meanings of 6.2, followed by `unit_merge` and
+`input_quarantined_data_units`; the pooled-mode output of an input with no rejected record does not change.
 
 **`report.json` of `core/transport_to_npz.py`, and the oracle's.** Under `--transport-only` the oracle's
 `report.json` holds, in this order (E25): `files`, `assigned_record_observations`, `original_complete_groups`,
 `salvaged_complete_groups`, `extra_groups`, `missing_baseline_groups`, `crc_good_data_units`,
 `conflicting_data_units`, `reassembly_crc_failures`, `candidate_key_groups` (0), `verified_text_key_groups` (0),
-`note` (the string `Packet/DU CRCs verify container integrity, not text or codec keys.`), then, only if a truncated
-tail was ignored, `truncated_tails_ignored`, and last `text_candidates_evaluated` (false). It has no `records`
-key. The four constants are placeholders of the text stage the core does not have. `transport_to_npz.py` writes
-the same keys in the same order with the same values (`files` is the number of inputs; this key was called
-`n_files` in the converter's earlier report), omits `truncated_tails_ignored` because the KCT1 file does not
-carry it (`kcbs_salvage` prints it on stdout), and appends the core's own key `records`.
+`note` (the string `Packet/DU CRCs verify container integrity, not text or codec keys.`), then, only if at least
+one record was rejected, `rejected_record_observations` (4.2, E29), then, only if a truncated tail was ignored,
+`truncated_tails_ignored`, and last `text_candidates_evaluated` (false). It has no `records` key. The four
+constants are placeholders of the text stage the core does not have. `transport_to_npz.py` writes the same keys in
+the same order with the same values (`files` is the number of inputs; this key was called `n_files` in the
+converter's earlier report) except the two conditional ones, `rejected_record_observations` and
+`truncated_tails_ignored`, which it omits because the KCT1 file does not carry them (`kcbs_salvage` prints both
+on stdout), and appends the core's own key `records`.
 
 ### 8.3 Command line and exit status of `kcbs_salvage`
 
@@ -361,7 +374,12 @@ packet and so shows the assignment of every record. Hand-built inputs are reprod
 | E21 | Real data, oracle vs core, identical `data_units`, `packets`, `groups` and the eight counters: the six `dumps/*.msc.bin` (sha256 prefixes `e3b85c65`, `425c1366`, `f25a3e9f`, `241d63a6`, `1abe947a`, `73add720`; units 210, 267, 726, 732, 674, 241; rows 211, 268, 731, 735, 690, 241; the six together: 2646 units, 865 groups); the five Dec-4 dumps (431, 1313, 85, 920, 226 units); all eleven in one call (5191 units, 1543 complete groups). |
 | E22 | `--unit-merge` against the original committed `scripts/merge_transports.py` (git `4792bc40`) on the oracle's per-file transports: the five Dec-4 dumps (2540 units, 676 complete groups), jl1edu 220059Z with edo 220757Z (2029 units, 552 complete groups, 0 conflicts: the overlap-window numbers quoted in `examples/dec05/live-map/README.md`), the six bundled dumps (2646), and bundled plus Dec-4 (5186): all identical. |
 | E23 | Word layout checked against `scripts/group_key_audit.group_words` on random units (60 words, 33 octets each, identical), and by index-pattern units in `test_core_c.c`. |
-| E24 | Final C core (`kcbs_salvage`, not the scratch model) against the oracle, output arrays and the eight counters compared per batch: `core/exhaustive.py` over the E8/E9/E10 symbol sets, 8 232 + 19 683 + 43 923 = 71 838 sequences, 0 mismatching batches; deterministic fuzz corpus (`core/fuzzgen.py`, 1-3 files per case, 10 % truncated tails), seeds 10000..11999 through `test_core.py fuzz` and a second, independent run of seeds 1000..2999: 4 000 cases, 0 mismatches; coverage of the second run (2 000 cases): conflicts 492, reassembly failures 270, extra groups 157, missing-baseline groups 371, cases with units 1 948, truncated tails 207, multi-file 1 007, baseline groups 1 679. `make test` (39 tests, 1 skipped = `KCBS_EXHAUSTIVE=full`) and `make sanitize` (ASan + UBSan, same tests) pass. |
+| E24 | (State before the revision of E25..E30; E30 is the re-run.) Final C core (`kcbs_salvage`, not the scratch model) against the oracle, output arrays and the eight counters compared per batch: `core/exhaustive.py` over the E8/E9/E10 symbol sets, 8 232 + 19 683 + 43 923 = 71 838 sequences, 0 mismatching batches; deterministic fuzz corpus (`core/fuzzgen.py`, 1-3 files per case, 10 % truncated tails), seeds 10000..11999 through `test_core.py fuzz` and a second, independent run of seeds 1000..2999: 4 000 cases, 0 mismatches; coverage of the second run (2 000 cases): conflicts 492, reassembly failures 270, extra groups 157, missing-baseline groups 371, cases with units 1 948, truncated tails 207, multi-file 1 007, baseline groups 1 679. `make test` (39 tests, 1 skipped = `KCBS_EXHAUSTIVE=full`) and `make sanitize` (ASan + UBSan, same tests) pass. |
+| E25 | The oracle's extra output under `--transport-only`, read with `np.load` / `json.load` from the files it wrote (`dumps/hl5ntr.ddns.net_2026-03-16T19_49_43Z_3205.000__c000.msc.bin`, 69 complete groups): `groups.npz` members in this order `counters` u4 `(69,)`, `du` u1 `(69,3,716)`, `tails` u1 `(69,3,16)`, `candidate_ks` u1 `(69,16)` all 0, `candidate_mask` bool `(69,16)` all false, `fill_offset` i2 `(69,)` all -1, `verified` bool `(69,16)` all false. Empty input: the same seven members with shapes `(0,)`, `(0,3,716)`, `(0,3,16)`, `(0,16)`, `(0,16)`, `(0,)`, `(0,16)`. `data_units.npz` and `packets.npz` have only the members of E20. `report.json` (indent 2, no trailing newline): keys in the order of 8.2; `candidate_key_groups` 0, `verified_text_key_groups` 0, `note` `Packet/DU CRCs verify container integrity, not text or codec keys.`, `text_candidates_evaluated` false; with `--allow-truncated-tail` on a file ending in a 10-octet payload tail `truncated_tails_ignored` appears between `note` and `text_candidates_evaluated`, and is absent when no tail was ignored (also with the switch). All zip members carry the date 1980-01-01, so whole files can be compared: for that dump `cmp` of the oracle's `data_units.npz`, `packets.npz`, `groups.npz` against the ones `kcbs_salvage` + `transport_to_npz.py --packets --groups` write: identical, under `python3` (NumPy 2.5.3) and under `work/venv311/bin/python` (NumPy 1.26.4). |
+| E26 | Input kinds. `salvage_msc_packets.py DIR --transport-only --out OUT`: exit 1, `IsADirectoryError`, OUT not created; `FILE DIR` the same. `/dev/null` as input: exit 0 and an empty result (as E2). |
+| E27 | Oracle command-line behaviour. `--out` naming an existing directory: exit 1, `FileExistsError`; naming an existing regular file: exit 1, `FileExistsError`; `--out A --out B`: B is created, A is not (last wins); no arguments, or a missing `--out`: argparse usage error, exit 2; the same input file twice is accepted. Together with E2, E3, E26: every runtime failure seen is exit 1. |
+| E28 | `--unit-merge` report. `core/test_core.py` class `MergeReport`: a hand vector (inputs a, b, c; V-series style) whose expected JSON, KCT1 header and conflict list are written out; the sorted-conflicts vector (three inputs, two coordinates); a single-input equivalence over fuzz seeds 1..60 (every counter and array equal to pooled mode, pooled quarantine moved to `input_quarantined_data_units`); and the counters of 6.2 derived from first principles (a Python merge reference plus a Python rule-B reference written from 4.4) for the fuzz inputs, in two forms: per-input salvages from the core's own pooled runs, seeds 500..799 (142 multi-file cases, 22 of them with dropped coordinates, 41 coordinates dropped in all, 19 with an input-internal quarantine), and per-input salvages taken from the oracle, seeds 500..539 (19 multi-file cases, 4 with dropped coordinates), where the oracle's pooled `original_complete_groups` must equal the number of distinct rule-B counters (it does in every case). Before the change the KCT1 `n_conflicts` and the JSON list were 0 and `[]` whenever the merge dropped something. |
+| E29 | `rejected_record_observations` of the oracle's `report.json`, found when whole `report.json` files were compared. Hand-built records through the oracle: all four packets good, DU CRC wrong: `{"complete_du_crc": 1}`; one good packet with header 0x55 at position 0, 1, 2 or 3, or packets 0 and 3 good with packet 3's header wrong: `{"unexpected_packet_header": 1}`; wrong header and wrong DU CRC in one record: `unexpected_packet_header` (precedence); three such records: 3; two files: summed; records of 1, 100, 727, 729, 1456 octets and 1 MiB, masks 1111/1001/1000/0001/0000, phase nibble 3, a damaged packet with a wrong header (CRC bad): not counted, key absent. Several reasons: object order is that of first occurrence (D then H: `complete_du_crc` first; H then D: `unexpected_packet_header` first). Position among the keys: after `note`, before `truncated_tails_ignored`. |
 
 ## 11. Limits and open points
 
@@ -372,3 +390,8 @@ packet and so shows the assignment of every record. Hand-built inputs are reprod
 * Behaviour for phases 3..15 is "never assigned"; nothing in the oracle gives them a meaning.
 * Frame-clock or trailer-fragment alignment (README: 183 of 187 located) is *not* part of the oracle's rules
   and is not implemented here.
+* `--unit-merge` works on finished units: partial packets are not merged, and the list of coordinates that one
+  input alone quarantined (`input_quarantined_data_units`) is JSON only, not in KCT1 (6.2).
+* KCT1 does not carry `rejected_record_observations` or `truncated_tails_ignored`; `kcbs_salvage` prints both on
+  stdout, and the converter's `report.json` omits them (8.2). A KCT1 file alone therefore cannot tell how many
+  records were rejected.
