@@ -7,9 +7,14 @@ leaves to "freeze before the capture" is frozen by a commit that precedes the fi
 is input: capture both receivers at once, one music-heavy and one speech period chosen from the clear mode bytes,
 the streams alongside when up, more than one night. **Window, site and antenna are owner inputs.**
 
-> **Revision 2 (2026-12-05, same day).** The owner answered the six §7 questions; the answers and what this plan did
-> with them are in §7, the listening-session and monitoring designs are §8–§9. **The plan is still a draft until the
-> owner signs off revision 2 (§10); no recording starts before that.**
+> **Revision 2 (2026-12-05, same day) — SIGNED OFF by the owner the same day.** The owner answered the six §7
+> questions; the answers and what this plan did with them are in §7, the listening-session and monitoring designs are
+> §8–§9. The owner then (a) signed off revision 2, (b) agreed the §8 aggregation rule as suggested, and (c) said yes
+> to the §10 scout. **Frozen by this sign-off** (the plan's stated proposals, adopted unchanged): the §3 programme
+> rule and thresholds, the playout deadline **D = 4 s** (inside the protocol's 3–5 s; it affects analysis only, not
+> recording, and is the one value the sign-off did not name, so it is flagged to the owner), the §8 listening
+> design and rule, the §9 watcher, the committer bound dropped. Everything the registered blocks need is therefore
+> decided; what remains is building the §5 analysis pieces, which are committed before any registered block is analysed.
 
 > **Sign-off status: confirmed.** The repository records the M1 protocol as frozen by owner sign-off on 2026-12-05
 > (commits `9ae1c02`, `536a79d`; night handoff item 1 "DONE"). The session brief described it as awaiting sign-off;
@@ -172,11 +177,11 @@ to listen; the repo cannot do it. My proposal is that **the owner listens**, as 
 - **Size.** 40 test trials + about 20 validity and identical trials = about 60 trials × about 25 s = about
   25 min, in **two sittings** (fresh ears). The order is shuffled across programmes; the key is a file the owner
   does not open until the answers are saved.
-- **Pass (protocol, unchanged):** the shipped policy fails only if the listener **prefers an alternative**; a tie
-  passes. The protocol does not say how many excerpts per programme that is. **Open decision for the owner, to be
-  made before listening:** my suggestion is a programme fails if the alternative is preferred in more excerpts
-  than the shipped policy is, with ties ignored, and every single preference for an alternative is listed by name
-  so it can be inspected. A stricter reading ("any preference fails") is also defensible; choose one.
+- **Pass (protocol, unchanged text; aggregation decided by the owner 2026-12-05):** the shipped policy fails only
+  if the listener **prefers an alternative**; a tie passes. The protocol did not say how many excerpts per
+  programme that is. **Rule (agreed): a programme fails if the alternative is preferred in more excerpts than the
+  shipped policy is, ties ignored, and every single preference for an alternative is listed by name so it can be
+  inspected.** The stricter "any preference fails" reading was considered and not adopted.
 - **Not in the repo:** the WAV clips and the answer sheet never enter the repository; they are sent to the owner
   as files, and only the answers (a small CSV) are committed.
 
@@ -204,10 +209,11 @@ after 10–25 idle minutes with no background task; scheduled check-ins alone di
   (02:54 KST), a little over four hours before Korean sunrise; a registered block starting tonight would be a partial
   night. My preference is the first full Korean night after sign-off, with the scout at the beginning of it.
 
-## 10. What I need from the owner to start
+## 10. Owner decisions: status
 
-1. Sign-off on revision 2 of this plan (bands, nights, thresholds kept, committer bound dropped, listening format, watcher).
-2. The aggregation rule in §8 (one line).
-3. The yes (or no) to scout 3205 and 6140 kHz from JL1EDU and Edogawa for about 1 h in total, in the first night.
-4. Later, per host, the yes to any new receiver from the survey.
-5. At the start of each night, the go-ahead to pack to a named data branch.
+1. Sign-off on revision 2: **given** (2026-12-05).
+2. The §8 aggregation rule: **agreed as suggested** (2026-12-05).
+3. Scout 3205 and 6140 kHz from JL1EDU and Edogawa, about 1 h of connection in total: **yes** (2026-12-05). Scout
+   plan: `examples/dec05/m1-capture/SCOUT.md`.
+4. Still needed later, per host: the yes to any new receiver from the survey.
+5. Still needed at the start of each night: the go-ahead to pack to a named data branch.
