@@ -12,9 +12,12 @@ Several transports are unioned by (counter, phase) first-wins (a data unit that 
 any receiver; merge_transports.py is the checked version).  Windows are placed with the counter clock
 T(c) = 1795934381.232 + (c - 44e6)*1.2 s.
 
-Used for (1) choosing a music-heavy hour LIVE during a capture, from the newest recording cell, and (2) the
-HQ-share report the M1 protocol (section 6) requires.  The THRESHOLDS below are a proposal in
-docs/M1-capture-plan-2026-12-05.md, not frozen values.
+Used for (1) choosing a music-heavy hour LIVE during a development capture or scout, from the newest recording cell,
+and (2) the HQ-share report the M1 protocol (section 6) requires.  The THRESHOLDS below are FROZEN: by section 3 of
+docs/M1-capture-plan-2026-12-05.md (revision 2, signed off by the owner on 2026-12-05) and by
+examples/dec05/m1-capture/ANALYSIS-SPEC.md (0.1, section 4.5), which imports this file unchanged.  They are not
+re-tuned after any registered block exists.  On a registered block this module is run only by the analysis driver
+after the freeze commit (ANALYSIS-SPEC 0.5), never to look at a block live.
 """
 import argparse
 import datetime as dt
@@ -29,8 +32,9 @@ sys.path.insert(0, str(ROOT/'scripts'))
 from group_key_audit import MODE_POSITIONS  # noqa: E402
 
 T_REF, C_REF, GROUP_S = 1795934381.232, 44_000_000, 1.2
-# Proposal (owner decides): a window is "music" when transform words (HQ + TCX20) are at least this share of the
-# received words, and TCX-/HQ-heavy when that family is at least this share of the transform words.
+# Frozen (capture plan section 3, revision 2, owner sign-off 2026-12-05; ANALYSIS-SPEC 0.1): a window is "music" when
+# transform words (HQ + TCX20) are at least this share of the received words, and TCX-/HQ-heavy when that family is
+# at least this share of the transform words.
 MUSIC_SHARE, FAMILY_SHARE, MIN_WORDS = 0.50, 0.60, 2000
 POS = np.array(MODE_POSITIONS)
 ROLE = np.arange(20) % 4
@@ -84,8 +88,8 @@ MIN_PROGRAMME_WINDOWS = 2
 
 
 def programmes(rows, window_s, min_windows=MIN_PROGRAMME_WINDOWS):
-    """Programmes = maximal runs of CONSECUTIVE windows carrying the SAME music label (proposal, section 3 of the
-    capture plan).  A speech, too-few-words or differently-labelled window ends a run; a run needs min_windows.
+    """Programmes = maximal runs of CONSECUTIVE windows carrying the SAME music label (frozen, section 3 of the
+    capture plan, revision 2).  A speech, too-few-words or differently-labelled window ends a run; a run needs min_windows.
     Words are summed over the run; the run keeps its label (it is by construction the label of every window)."""
     out, run = [], []
 

@@ -1,9 +1,18 @@
 # M1 registered capture - analysis spec: causal replay, three-number coverage scorer, gate drift log
 
-Status: SPEC (stage 1), written 2026-12-05 for freezing by a commit that precedes the first registered block being
-analysed. Nothing in this file has been run on registered data; there is none yet. This document specifies; it does
-not implement. The implementation (stage 2) must reproduce every formula, constant and worked example below to the
-digit, and the tests of section 6.8 are the acceptance bar.
+Status: SPEC (stage 1, revision 1 after the independent stage-1 review of 2026-12-05; examples/dec05/m1-capture/spec-reviews/
+replay-review-stage1.txt), for freezing by a commit that precedes the first registered block being analysed. Nothing in
+this file has been run on registered data; there is none yet. This document specifies; it does not implement. The
+implementation (stage 2) must reproduce every formula, constant and worked example below to the digit, and the tests of
+section 6.8 are the acceptance bar. Choices that belong to the owner or to Mythos are applied here with the
+recommended option, marked inline as [PENDING DECISION <id>: owner|Mythos|both], and listed with question,
+recommendation and cost of each option in the table "Pending decisions" in 8.5; a frozen spec has that table empty.
+
+Interface with the sibling specs (ROLE1-TRUTH-SPEC.md, LISTEN-SESSION-SPEC.md, same directory). Names fixed by the
+orchestrator: statuses S1..S7 are the group statuses of 4.2 (S5 = partial); the margin strata of ROLE1-TRUTH-SPEC are
+M8HI (margin over all eight columns, margin8 >= ACCEPT_MARGIN = 5.0) and M8LO (margin8 < 5.0); this spec writes
+S1_m8 for the groups of S1 that are M8HI. Consumers read the outputs of 6.2 (keys_<kHz>.npz, units_<kHz>.npz,
+groups_<kHz>.csv, report.json); a frequency whose report has valid = false is not measured and consumers refuse it.
 
 Plan rows this spec closes (docs/M1-capture-plan-2026-12-05.md section 5): "causal replay at a stated playout
 deadline", "three-number coverage scorer per class", "gate drift log (accept rate, margin histogram)". It instantiates
@@ -12,16 +21,29 @@ the frozen protocol (docs/M1-protocol-2026-12-05.md sections 0, 3, 7) and the ke
 
 Labelling convention: every number below that comes from a prototype is marked "FEASIBILITY CHECK ON DEVELOPMENT
 DATA" (Dec-4 recordings, Dec-5 scout cells). None is a registered result, none tunes a rule that is not already
-written as a constant here, and the reproduction commands are in section 8.3.
+written as a constant here. The expected tables the stage-2 implementation must reproduce are committed as small
+fixtures in examples/dec05/m1-capture/results/spec-evidence/analysis/ (called "the fixtures" below; index and
+generating method in section 8.3); this spec cites the fixtures, not any session scratch file.
 
 ## 0. Conventions, status and frozen inputs
 
 0.1 Frozen by earlier sign-off, used here unchanged:
 - D = 4 s, measured from the arrival of the group's phase-2 data unit at the first-arriving receiver (plan section 5;
-  owner confirmed 2026-12-05). The group's key must be ready by then, else the group is concealed live.
+  owner confirmed 2026-12-05). The group's key must be ready by then, else the group is concealed live. Plan section 5
+  adds: "any later data (a second receiver, a late key) is used only if it arrives within D of that moment". This spec
+  applies that text literally: the admission cutoff of a group is t_ref + D with no safety margin (3.3). The effective
+  admission window is therefore exactly the plan text, and the replay does not charge the key latency (solver plus
+  live transport finalisation, 3.7) against D. That is optimistic by the key latency for a group that completes close
+  to the cutoff. 3.7 prints the latency measures and a sensitivity table for margins of 0, 0.5 and 1 s as output only,
+  with no consequence for any verdict. [PENDING DECISION A1: owner] keep the literal D (recommended) or add a fixed
+  0.5 s margin (cutoff = t_ref + 3.5 s).
 - Programme rule and thresholds: the code in `examples/dec05/m1-capture/mode_mix.py` (300 s windows; speech if
   transform share < 50 percent; TCX-heavy / HQ-heavy at 60 percent of transform words; at least 2000 words; programme =
-  maximal run of at least 2 consecutive windows with the same music label). Imported, never re-implemented.
+  maximal run of at least 2 consecutive windows with the same music label). Imported, never re-implemented. The
+  thresholds are frozen by plan section 3 (revision 2, owner sign-off 2026-12-05) and by this spec; the header comment
+  of mode_mix.py, which still called them a proposal, was corrected to say so (comment text only; the output on the
+  Dec-4 and DEV test inputs is byte-identical before and after, fixture mode_mix_identity.json) and its pin in 6.5 was
+  recomputed.
 - Key acceptance: `scripts/group_text_keys.py` (frozen) with ACCEPT_MARGIN = 5.0 (value read from the module at run
   time and asserted equal to 5.0), role-0 EVS audit (`scripts/group_key_audit.py role0_flags`, decoder TRACED),
   min_phases = 3.
@@ -34,11 +56,13 @@ written as a constant here, and the reproduction commands are in section 8.3.
 |---|---|---|
 | T_REF_MS, C_REF | 1795934381232, 44000000 | counter clock: T(c) = T_REF_MS + 1200*(c - C_REF) ms (integer) |
 | W_MS | 300000 | analysis window; window index = floor(T(c) / W_MS); 250 counters per window |
-| D_MS | 4000 | frozen playout deadline after phase-2 arrival at the first-arriving receiver |
-| LAMBDA_MS | 500 | fixed key-latency budget; admission cutoff = t_ref + D_MS - LAMBDA_MS = t_ref + 3500 ms |
+| D_MS | 4000 | frozen playout deadline after phase-2 arrival at the first-arriving receiver; admission cutoff = t_ref + D_MS (3.3) |
+| LAMBDA_SENS_MS | 0, 500, 1000 | margins of the latency sensitivity table (3.7); OUTPUT ONLY, never used to admit a unit or decide a status |
 | S1_MS | 150 | pass-1 budget for the previous-group context (section 3.5) |
 | KD_PRIOR_S | 3.72 | last-resort receiver-to-counter-clock offset, from five Dec-4 cells (section 2.4) |
-| KD_BAND_S | 0.40 | first-block clock check band (section 7, C1); less than the 432 ms window-boundary margin |
+| KD_MIN_UNITS | 20 | least number of E-based units for a per-cell Kd (2.4) and for the C1 evaluation of a cell |
+| KD_BAND_S | 0.40 | INFO band of check C1 (section 7): abs(Kd_cell - KD_PRIOR_S) beyond it is printed, never gates |
+| SPREAD_MAX_S | 0.10 | C1 validity limit on the spread of K(u) within a cell (section 7) |
 | OUTLIER_S | 0.25 | a unit whose E-based arrival is further than this from the counter-clock model is re-placed |
 | BREAK_NS | 1000000 | clock-map break threshold (1 ms) |
 | ANCHOR_SAMPLES | 192000 | clock-map anchor spacing (4 s at 48 kHz) |
@@ -46,9 +70,11 @@ written as a constant here, and the reproduction commands are in section 8.3.
 | COVER_LEAD_S, COVER_TAIL_S | 0.8, 0.8 | margins of the "recorded span" test (section 4.2, S6/S7) |
 | MODEL | models/kcbs-text-keys-v1.npz | text-key model (pinned by sha256 in section 6.5) |
 
-Why 432 ms: with T_REF_MS = 1795934381232, T(c) mod 300000 takes the 250 values 432, 1632, ..., 299232 ms, so no
-group start lies within 432 ms of a window boundary (checked, section 8.3 item 11). A constant error in the clock of up
-to 0.4 s therefore cannot move a group into another window; C1 enforces that band.
+Windows come from the counter clock alone. A group belongs to the window floor(T(c) / W_MS) (1.4); no receiver
+timestamp, Kd or clock map enters that assignment, so no clock error of any size can move a group into another window.
+T_REF_MS is a constant of this spec: it is never re-estimated from registered data, whatever C1 shows (7, C1). Since
+W_MS / 1200 = 250 exactly, every window holds 250 counters; with T_REF_MS = 1795934381232 the values T(c) mod 300000 are
+432, 1632, ..., 299232 ms (a fact of the constant, fixture window_arithmetic.json, not a tolerance).
 
 0.3 Arithmetic. Every timestamp is an integer count of nanoseconds since the Unix epoch, computed with Python ints.
 numpy int64 is NOT safe for the clock map: (sample - first_sample) * (last_ns - first_ns) reaches 1.7e19 for a 600 s
@@ -56,14 +82,18 @@ cell (6.9e19 for 1200 s) and overflows int64 (limit 9.2e18) (it did in a prototy
 Python ints or an explicit float slope. Comparisons "arrival <= cutoff" are integer comparisons (T4 tests the
 boundary: exactly cutoff is admitted, cutoff + 1 ns is late).
 
-0.4 Hygiene. The analysis driver reads only: the block directory, the per-cell outputs it makes under its own OUT
-directory, and the repo files pinned in section 6.5. It never opens anything under contrib/kcbsdrm/reference or
+0.4 Hygiene. The analysis driver reads only: the block directory, the committed block manifest (1.6), the per-cell
+outputs it makes under its own OUT directory, the repo files pinned in section 6.5 and the canary inputs of 6.5. It never opens anything under contrib/kcbsdrm/reference or
 contrib/kcbsdrm/keys, never recurses over the repo root, never writes under examples/dec03, models, or
 scripts/group_text_keys.py. No wav/flac enters a tracked directory. No decision below depends on the outcome of
 any registered number (section 8.1 lists the decisions and where each is fixed).
 
 0.5 Order of operations on a registered block (fixes what may be looked at before what):
-1. block.json (inputs manifest and pins) is written and checked against the freeze commit. No decoding yet.
+0. The block manifest (1.6) is committed: block span B0 B1 equal to the start_block.sh START and END, the explicit list
+   of cell stems with sha256 of wav, receipt and timing file, and the frequencies present. It is made from file names
+   and file hashes only (no decoding, no mode mix). The driver refuses to run without it (6.10).
+1. block.json (copy of the manifest, pins, canary result) is written and checked against the freeze commit. The canary
+   of 6.5 passes, else the run is refused. No registered decoding yet.
 2. Cold pass per cell (receive_drm_iq.py) and timing pass per cell (section 2.2). Output: transports, E positions.
 3. labels.json: window labels and programmes, from clear mode bytes of the union transport only (no key, no keying
    outcome is read). Written and hashed BEFORE step 4 runs, so selection cannot be steered by outcome.
@@ -83,9 +113,11 @@ BLOCKDIR/
   (loop.log, watch.log and *.err files are not read)
 ```
 
-Cell identity = file stem. site = text before the first "-" (jl1edu or edo); kHz = second field (6140 or 3205); stamp
-= the trailing [0-9]{8}T[0-9]{6}Z. Optional extra fields between kHz and stamp (a scout used "r1") are ignored. The
-cell's nominal grid slot is not used for anything; a cell's span comes from its own clock map (1.5).
+Cell identity = file stem, which must match the regular expression ^(jl1edu|edo)-(6140|3205)-[0-9]{8}T[0-9]{6}Z$:
+site = text before the first "-", kHz = second field, stamp = the trailing field. A *.wav in BLOCKDIR whose stem does
+not match (a scout cell carries an extra field such as "r1") is not parsed as a cell: it makes the manifest step and the
+driver refuse (1.6, 6.10), so no scout or foreign file can enter a block silently. The cell's nominal grid slot is not
+used for anything; a cell's span comes from its own clock map (1.5).
 
 Receipt fields used (names as in the Dec-4 and scout receipts): started_utc, sample_pairs, sample_rate_hz (must be
 48000), packets, timestamped_packets, timestamp_jumps_over_one_sample, max_abs_timestamp_jump_ns,
@@ -118,22 +150,56 @@ sample_offset is contiguous (checked on three scout csvs of 600 s, 384 s and 13 
   the driver is run with --keep-strace (10.7 MB per cell).
 Both passes are deterministic functions of the wav. Re-running them is always allowed and must give identical hashes.
 
-1.4 Block, window and group mapping. A block is a pre-fixed UTC span [B0, B1) of one night, fixed in advance. The
+Cold-pass state of a cell, decided by the artefacts on disk and never by the exit code of receive_drm_iq.py (FEASIBILITY
+CHECK ON DEVELOPMENT DATA: every Dec-5 scout cell that did not lock has rx/report.json status no_msc_output, an rf/
+directory without msc.bin and no transport directory at all; the scout report script died on the missing
+rx/transport/data_units.npz. By the reviewer's reading of receive_drm_iq.py the transport is written before the later
+exporter modules run, so an exception in one of them exits with code 1 although a complete transport is on disk):
+| state | artefacts | consequence |
+|---|---|---|
+| ok | rf/msc.bin non-empty with size a multiple of 732, and transport/data_units.npz and transport/provenance.json load (counters, phases, du of shape (N, 716) uint8, equal lengths N >= 0) | the cell has its units. If the exit code was not 0 the cell is also flagged cold_exit_nonzero (printed, no other effect) |
+| no_lock | wav valid (V1, V2 pass) and rf/msc.bin absent or of size 0 | zero units; timing pass skipped; the cell counts as RECORDED (its span is a covered span, so its groups are S6 where no other cell holds them); reported as no_lock; C5 and C1 are "not applicable" for it |
+| cold_pass_failed | msc.bin non-empty but the transport is absent or does not load, or msc.bin size is not a multiple of 732, or the pass was killed by the time limit | zero units; timing pass skipped; counted as RECORDED (S6 where nothing else holds the groups), reported as cold_pass_failed and counted separately from no_lock; never repaired |
+A cell whose wav fails V1 or V2 has no valid recording at all and is excluded (its time is S7 unless another cell covers
+it); that is not a cold-pass state. No cell state stops the block. The Kd of a cell with zero units comes from 2.4
+(sibling cells, block, prior).
+
+1.4 Block, window and group mapping. A block is a pre-fixed UTC span [B0, B1) of one night, fixed in advance and
+written in the committed block manifest (1.6); B0 and B1 are never taken from the command line or from the data. The
 analysis windows of a frequency are all 300 s windows [w*300 s, (w+1)*300 s) wholly inside [B0, B1) (a 6 h block
-has 72). A window that is only partly inside the span is an EDGE window: it appears in the per-window table with
-edge=true and is excluded from every class, programme and total row (rule fixed here; no window is dropped for
-any outcome). A group (counter c) belongs to the window floor(T(c)/300000 ms); a group is atomic, all 60 words belong
+has 72). A window that is only partly inside the span is an EDGE window: it appears in the per-window table and in
+labels_<kHz>.json with edge=true and is excluded from every class, programme and total row (rule fixed here; no window
+is dropped for any outcome). Edge windows are labelled (a row is generated for them like for any window) but are
+REMOVED from the list of rows before mode_mix.programmes() is called, so an edge window never starts, extends or
+splits a programme; because windows are consecutive in start_epoch, removal only cuts a run at the block edge.
+A group (counter c) belongs to the window floor(T(c)/300000 ms); a group is atomic, all 60 words belong
 to that window. The 250 counters of window w are c = ceil((w*300000 - T_REF_MS)/1200) + C_REF + (0..249). The two
 frequencies are scored separately, never pooled (protocol section 6); within one frequency the two sites are merged.
+Reception ends at B1 while a group on air at T(c) arrives about 3.7 s later (Kd), so the last non-edge window of a block
+loses the groups with T(c) + Kd + 0.8 s > B1 (COVER_TAIL_S, 4.2): at most 4 of its 250 groups (1.6 percent of that
+window) are S7 by construction (not reception loss); this is stated, not corrected, and N1_rec (4.4) excludes them.
 
 1.5 Clock handling: the map M_cell from a wav sample index to unix ns, in decreasing order of preference.
-- Tier K1, csv map (default when V4 passes). Level of packet i: L_i = t_i - (s_i * 10^9 // 48000) (integer ns). A BREAK
-  lies between consecutive timestamped packets i-1, i when |L_i - L_{i-1}| > BREAK_NS. Breaks cut the cell into
-  segments. Inside a segment, anchors sit at samples k*ANCHOR_SAMPLES (k = 0, 1, ...) clipped to the segment ends;
-  the anchor level is the median of L_i over packets with s_i within MEDIAN_HALF_SAMPLES of the anchor (widened to
-  the nearest packets if there are none), median of an even count = the lower middle value (integer). M(s) =
-  (s * 10^9 // 48000) + piecewise-linear interpolation of the anchor levels (integer arithmetic, floor). A cell
-  without breaks has 301 anchors per 1200 s. A sample index in a break gap (between the segments) is not placeable by M.
+- Tier K1, csv map (default when V4 passes). Packets are the csv rows in file order; packet i has first sample s_i
+  (sample_offset) and timestamp t_i (receiver_unix_ns); rows with an empty timestamp are not timestamped packets: they
+  carry no level and never create a break. Level of a timestamped packet: L_i = t_i - (s_i * 10^9 // 48000) (integer
+  ns, Python floor division). A BREAK lies between two consecutive timestamped packets i-1, i when |L_i - L_{i-1}| >
+  BREAK_NS (strictly greater). Breaks cut the cell into SEGMENTS of consecutive timestamped packets. The segments TILE
+  the wav: segment j covers the sample indices [a_j, b_j) with a_0 = 0, b_j = a_{j+1} = s_i of the first timestamped
+  packet after the break, and b_last = sample_pairs. Hence every sample index of the wav lies in exactly one segment
+  and is placeable; "break gap" means a TIME gap (or overlap) between M_j(b_j) and M_{j+1}(b_j), never a gap in
+  samples. Inside a segment j with timestamped packets from sample f_j (first) to e_j (last) the anchors are: f_j, then
+  every multiple k*ANCHOR_SAMPLES strictly between f_j and e_j, then e_j (a segment with one timestamped packet has one
+  anchor). The level of an anchor at sample x is the lower median (sorted ascending, index (n-1)//2, integer) of L_i
+  over the segment's timestamped packets with abs(s_i - x) <= MEDIAN_HALF_SAMPLES; if there is none, the level of the
+  single nearest timestamped packet of the segment (tie: the one with the smaller s_i). For a sample s in segment j:
+  between the first and last anchor, level(s) = l0 + ((s - x0) * (l1 - l0)) // (x1 - x0) with (x0, l0), (x1, l1) the
+  neighbouring anchors (Python ints, floor); below the first anchor and above the last anchor, constant extrapolation
+  (the level of the first resp. last anchor). M_j(s) = (s * 10^9 // 48000) + level(s). A cell without breaks and with
+  the first and last timestamped packet near the ends has 301 anchors per 1200 s. The time span of segment j is
+  [M_j(a_j), M_j(b_j)]. K1 and K2 differ by less than 30 us on every scout csv (FEASIBILITY CHECK ON DEVELOPMENT DATA,
+  fixture clock_scout.csv), far below any tolerance of this spec, so these details change no status; they are fixed
+  so that two implementations give the same integers.
   Why medians and breaks: the per-packet timestamp scatter is a few microseconds to 30 microseconds (scout cells:
   steps between -17 and +30 us versus nominal), a step is therefore either scatter (< 1 ms) or a real clock step;
   an edge-preserving level keeps a real step sharp where a plain linear fit would smear it over the whole cell.
@@ -141,33 +207,68 @@ frequencies are scored separately, never pooled (protocol section 6); within one
   with the receipt's first/last timestamp pairs, Python ints. Valid only if receipt.max_abs_timestamp_jump_ns < BREAK_NS;
   otherwise the cell has no usable clock map and only arrival tier A3 applies (flagged `clock_break_no_csv`).
 - Tier K3, none (no_receipt cell): span from the stamp; only A3.
-Cell span in unix ns: [M(0), M(sample_pairs)] with the first and last placeable samples; for a segmented map the
-span is the union of segment spans (the break gap counts as unrecorded).
+Cell span in unix ns: [M(0), M(sample_pairs)] for K2; for K1 each segment j has its own span [M_j(a_j), M_j(b_j)] and
+the cell span is the set of those spans (time between segments counts as unrecorded: covered(c), 4.2, requires its
+whole test interval inside ONE segment span).
 Receiver clock offsets between sites are NOT corrected (a measured offset is tens of milliseconds, 2.8; check C3).
 
 FEASIBILITY CHECK ON DEVELOPMENT DATA (clock): no timing csv survives for the Dec-4 cells, so the Dec-4 dry run can only
-use the receipt-linear map K2. On three Dec-5 scout cells (600 s, 384 s and 13 s of data; these
-cells did not lock, so they carry no units) the receipt-linear map differs from the csv timestamps by -8.8..+11.6 us (600 s
-cell), -29.4..+6.4 us and -4.3..+12.6 us; the same computation in int64 gave a bogus 640 s on the 600 s cell, the reason
-for 0.3. Across the 12 scout csvs with at least 50 timestamped rows the largest step against the nominal rate is 29.7 us
-and none exceeds 1 ms, so K1 and K2 agree to about 30 us there. No clock break has been seen in any csv; the break logic
-is exercised by synthetic tests only (T1).
+use the receipt-linear map K2. On the 22 Dec-5 scout csvs with at least 50 timestamped rows (scout rounds 1 and 2; the
+check uses the csv only, no unit is involved) sample_offset is contiguous, the largest per-packet step against the
+nominal rate is 29.7 us, no step exceeds 1 ms, no break is found, and K1 as written above minus K2 lies in -29.5..+23.9 us
+over the timestamped packets (fixture clock_scout.csv, one row per csv). On the 600 s, 384 s and 13 s cells of scout
+round 1 the receipt-linear map differs from the raw csv timestamps by -8.8..+11.6 us, -29.4..+6.4 us and -4.3..+12.6 us;
+the same computation in int64 gave a bogus 640 s on the 600 s cell, the reason for 0.3. No clock break has been seen in
+any csv; the break logic is exercised by synthetic tests only (T1; a synthetic 1200 s csv with 10 us noise, 5 ms step
+and five untimestamped first rows gives 2 segments tiling the wav and a maximum K1 error of 1.1 us).
+
+1.6 Block manifest and the refusal rules (fixes what may be chosen after seeing data: the block span, the cell list and
+the frequency list). Before step 1 of 0.5 the block manifest is COMMITTED to the repository at
+examples/dec05/m1-capture/blocks/<block_id>/manifest.json (block_id = START as YYYYMMDDTHHMMSSZ). It is made from file
+names and file hashes only (no decoding, no mode mix, no look at any content), and has these keys:
+```
+{"manifest_version": 1, "block_id": str,
+ "start_utc": "YYYY-MM-DDTHH:MM:SSZ",   # B0 = the START argument of start_block.sh, verbatim
+ "end_utc":   "YYYY-MM-DDTHH:MM:SSZ",   # B1 = date of START plus the END HH:MM argument of start_block.sh, seconds 00
+ "frequencies_khz": [int, ...],         # sorted ascending, the frequencies of the cells below (3205 and/or 6140)
+ "cells": [{"stem": str, "site": "jl1edu"|"edo", "khz": int, "wav_bytes": int, "wav_sha256": hex,
+            "receipt_sha256": hex|null, "timing_csv_sha256": hex|null}, ...]}   # sorted by stem, every cell once
+```
+Rules: (1) the cell list is every *.wav file of BLOCKDIR, none omitted and none added later; a stem that does not match
+the regular expression of 1.1 or whose stamp lies outside [B0, B1) stops the manifest step (the owner removes the
+foreign file first, and nothing is analysed meanwhile). (2) sha256 are of the files as they lie on disk (the wav hash is
+of the whole file; the PCM hash of V2 is a separate check against the receipt). (3) The span in the manifest equals the
+arguments the recording was started with; the driver has no --span and no --freqs option. (4) The manifest is the only
+source of B0, B1, the cell list and the frequency list: the analysis reports EVERY frequency of frequencies_khz and
+states any of 6140, 3205 that has no cell ("not recorded"); it never drops a frequency or a cell for an outcome.
+(5) A manifest that is not tracked by git, or differs from its committed version (git diff against HEAD), makes the
+driver refuse (6.10); block.json records the commit id of the manifest and the HEAD commit id. Cells recorded but unusable (no_lock, cold_pass_failed, failed V1
+or V2) stay in the manifest and in the report with their state.
 
 ## 2. Arrival model
 
 2.1 What the transport records give. Dream (offline patch, build/apply_kcbs_patch.py) writes one record per 400 ms
 DRM frame to the dump: 732 bytes = u32 length + 728 bytes, holding one 716-byte data unit (DU, 4 packets x 182
 bytes with CRCs). A record carries NO timestamp. rx/transport/provenance.json maps each key "counter,phase,packet"
-to a list of [dump path, record index]. For every Dec-4 cell all packets of a unit point to the same single record
-(feasibility check on development data: 5 cells, 3406 units in provenance, zero units with more than one record). The record index r and the unit's tick
-t = 3*c + phase are related by t - r = constant within a lock segment; the constant was one value per cell on all 5
-Dec-4 cells (feasibility check on development data: offsets 133218195, 133219243, 133216260, 133221211, 133222266). Hence record order IS air order; what is
-unknown is only the wall time at which each record was produced.
+(packet 0..3) to a list of [dump path, record index], one entry per CRC-valid copy of that packet. A unit of
+rx/transport/data_units.npz (first row of its (counter, phase) key in file order) exists only when all four of its
+packets are CRC-valid, but the packets of one unit may in principle come from different records (the salvage pools
+packets by (counter, phase, packet)). For every Dec-4 cell all packets of a unit point to the same single record
+(FEASIBILITY CHECK ON DEVELOPMENT DATA, fixture kd_cells.csv: 5 cells, 2975 units in data_units.npz, 3406 (counter,
+phase) keys in provenance of which the other 431 have fewer than four valid packets, zero units with more than one
+record). The record index r and the unit's tick t = 3*c + phase are related by t - r = constant within a lock segment;
+the constant was one value per cell on all 5 Dec-4 cells (offsets 133218195, 133219243, 133216260, 133221211,
+133222266). Hence record order IS air order; what is unknown is only the wall time at which each record was produced.
 
-Record of a unit: rec(u) = the single record index in its provenance entries. If a unit lists more than one distinct
-record (never seen on development data): rec(u) = the smallest index (first copy wins, as GroupStore does inside a
-source); the cell is flagged `multi_record_units` with the count, and the driver also computes the largest-index
-variant and reports the number of units whose in-time status would change (C4).
+Record of a unit (causal definition): a unit exists at the receiver when its LAST needed packet is in. For each packet
+q = 0..3 of the unit let rec_q = the smallest record index among the provenance entries of (c, p, q) (the earliest
+valid copy of that packet; an entry whose dump path is not this cell's rf/msc.bin voids E for the cell, flag multi_dump,
+tier A3). Then rec(u) = max over q of rec_q. A missing provenance key for a packet of a unit makes rec(u) missing (tier
+A3 for that unit). When all four packets point to one record, rec(u) is that record. The cell is flagged
+`multi_record_units` with the count of units whose entries list more than one distinct record. The smallest-index
+variant rec_min(u) = the smallest index over all packets and copies is NON-causal (it can place a unit before its last
+packet exists) and is used only as a sensitivity report: C4 prints the number of units whose in-time status would
+change under rec_min(u).
 
 2.2 Exact emission position E(r) (tier E). Dream is a causal, deterministic decoder: record r is written at a fixed
 input position. The timing pass re-runs it on the cell wav in the same configuration as the cold pass and observes
