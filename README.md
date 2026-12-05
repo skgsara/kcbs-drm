@@ -142,7 +142,7 @@ framing. Amateur operators contributed the November 19 and November 27
 recordings used below. [KoryoFront’s original decoder](https://github.com/KoryoFront/kcbs2-drm-decode) ·
 [Martyn’s KCBSDRM](https://github.com/martynw/KCBSDRM) · [Credits](docs/CREDITS.md)
 
-Planned receiver integrations are listed in the [KiwiSDR, Dream and DecDRM roadmap](docs/roadmap.md). The plan for decoding the hidden audio roles from raw IQ alone, with the results of its first decision gates, is in the [IQ-only roadmap](docs/iq-only-roadmap.md).
+The project's goal — decode KCBS-2 from raw I/Q alone, with good audio for music (TCX20 and HQ) and speech, and contribute the decoder upstream to Dream, DecDRM, OpenWebRX/OpenWebRX+, KiwiSDR and onair — is in the [top-level roadmap](docs/roadmap.md), with the quality bar for each content class and its current standing. The hidden-role research from raw IQ, with its registered decision gates, is in the [IQ-only roadmap](docs/iq-only-roadmap.md), and the per-host integration, licence and reach analysis is in the [upstream desk study](docs/upstream-hosts-2026-12-05.md).
 
 We compared 3250/6100 kHz AM and 3205/6140 kHz DRM using simultaneous
 four-channel IQ. The November 27 11:05 handoff also supports a shared AM/DRM

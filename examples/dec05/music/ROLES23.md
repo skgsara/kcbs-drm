@@ -94,9 +94,10 @@ floor (E3), HQ in HQ-rich roles (E1-HQ), and the free-truth decode (role 0 + rol
   implemented here**, so this "truth-in-set" measures only the geometric V subset (`j0` b0–b1, `j2`,
   `j3`, `j4`); the full `j0..j4` prefix (V **and** I) is not validated. Since roles 2–3 are stopped,
   the LSF chooser is deferred with them; it must run before any roles-2–3 reopening.
-- **Role 1 is a stand-in for roles 2–3**, and a favourable one: its reference (same-cycle role 0,
-  20 ms) is *better* than the role-3 reference (following role 0, 80 ms) and role 2 (recovered
-  neighbours), so role-1 numbers are an **upper bound** on roles 2–3. The STOP therefore transfers
-  conservatively.
+- **Role 1 is a stand-in for roles 2–3.** Its reference (same-cycle role 0, 20 ms away) is a **fair**
+  analogue of the role-3 reference (the *following* group's role 0, also 20 ms away — corrected from an
+  earlier "80 ms"; Mythos reply 2026-12-05, correction 4), and an **optimistic** one for role 2 (nearest
+  role 0 is 40 ms away). So role-1 numbers are a fair estimate for role 3 and an upper bound for role 2;
+  the STOP transfers to role 3 fairly and to role 2 conservatively.
 - **Truth gate.** Scored only accepted-key groups; the earlier draft's claim that the 11 wrong-key
   groups were excluded was true only after the counter-vs-index fix in this revision.

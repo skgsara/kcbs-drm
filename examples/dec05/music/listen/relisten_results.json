@@ -1,0 +1,81 @@
+{
+ "excerpt_1": {
+  "source": "wangjaesan-02-seashore",
+  "window_s": [
+   20.0,
+   45.0
+  ],
+  "slots": {
+   "slot_1": {
+    "arm": "near",
+    "lsd": 2.15,
+    "mblsd": 0.84
+   },
+   "slot_2": {
+    "arm": "ref",
+    "lsd": 0.0,
+    "mblsd": 0.0
+   },
+   "slot_3": {
+    "arm": "conceal",
+    "lsd": 9.43,
+    "mblsd": 4.82
+   },
+   "slot_4": {
+    "arm": "broken",
+    "lsd": 24.4,
+    "mblsd": 25.0
+   },
+   "slot_5": {
+    "arm": "commit",
+    "lsd": 8.68,
+    "mblsd": 4.44
+   }
+  }
+ },
+ "excerpt_2": {
+  "source": "nov27-programme",
+  "window_s": [
+   20.0,
+   45.0
+  ],
+  "slots": {
+   "slot_1": {
+    "arm": "ref",
+    "lsd": 0.0,
+    "mblsd": 0.0
+   },
+   "slot_2": {
+    "arm": "commit",
+    "lsd": 8.82,
+    "mblsd": 4.09
+   },
+   "slot_3": {
+    "arm": "broken",
+    "lsd": 19.26,
+    "mblsd": 17.63
+   },
+   "slot_4": {
+    "arm": "near",
+    "lsd": 2.24,
+    "mblsd": 0.92
+   },
+   "slot_5": {
+    "arm": "conceal",
+    "lsd": 9.02,
+    "mblsd": 4.25
+   }
+  }
+ },
+ "owner_rankings": {
+  "excerpt_1": {
+   "raw": "1_1 = 1_2 > 1_5 (>? 1_5 slightly better than 1_3, not definitive) 1_3 >>> 1_4",
+   "decoded": "near = ref > commit (>=?) conceal >>> broken"
+  },
+  "excerpt_2": {
+   "raw": "2_4 (>? slightly better than 2_1, not definitive) 2_1 > 2_5 > 2_2 >>> 2_3",
+   "decoded": "near (>=?) ref > conceal > commit >>> broken"
+  }
+ },
+ "scored": "2026-12-05, owner, single listener, blind (mapping revealed after scoring)"
+}
