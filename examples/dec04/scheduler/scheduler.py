@@ -213,7 +213,12 @@ def keyed_from_input(a, out):
     keyed = out/'keyed'
     py = sys.executable
     if a.transport:
-        cmd = [py, str(ROOT/'scripts/keyed_listen.py'), '--transport', str(Path(a.transport).resolve()), str(keyed)]
+        # one --transport: keyed_listen.py as before; two or more: keyed_listen.py merges them into
+        # keyed/merged-transport and its report.json['transport'] points there (load_keyed reads it)
+        cmd = [py, str(ROOT/'scripts/keyed_listen.py')]
+        for t in a.transport:
+            cmd += ['--transport', str(Path(t).resolve())]
+        cmd.append(str(keyed))
     elif a.sample_rate is None and a.offset_hz is None:
         cmd = [py, str(ROOT/'scripts/keyed_listen.py'), str(Path(a.recording).resolve()), str(keyed)]
     else:
@@ -240,7 +245,9 @@ def main(argv=None):
     ap.add_argument('out')
     src = ap.add_mutually_exclusive_group()
     src.add_argument('--keyed', help='existing keyed_listen.py output directory')
-    src.add_argument('--transport', help='existing receive_drm_iq.py transport directory')
+    src.add_argument('--transport', action='append', metavar='DIR',
+                     help='existing receive_drm_iq.py transport directory; give it two or more times to '
+                          "merge several receivers' transports (keyed_listen.py --transport A --transport B)")
     ap.add_argument('--sample-rate', type=float)
     ap.add_argument('--offset-hz', type=float)
     ap.add_argument('--gate', choices=('none', 'v1', 'v3', 'all'), default='v3',
@@ -302,6 +309,8 @@ def main(argv=None):
                   first_counter=K['first'], **res, summary=summarize(rows),
                   note='Integration output, development data only. Only exact words are known to be right; '
                        'solved words are accepted by the gate, not verified; fill and concealment are estimates.')
+    if 'merge' in K['rep']:                     # a multi-receiver keyed run: carry its merge provenance
+        report['transport_merge'] = K['rep']['merge']
     (out/'report.json').write_text(json.dumps(report, indent=1) + '\n')
     s = report['summary']
     print(json.dumps(dict(gate=cfg.gate, role1_gain=cfg.use_role1_gain, treatments=s['treatments'],

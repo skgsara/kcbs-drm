@@ -3,10 +3,16 @@
 
     python scripts/keyed_listen.py recording.wav work/keyed-out [--sample-rate N] [--offset-hz F]
     python scripts/keyed_listen.py --transport work/rx/transport work/keyed-out
+    python scripts/keyed_listen.py --transport work/rxA/transport --transport work/rxB/transport work/keyed-out
 
 Steps, all from the one recording:
   1. the whole-file receiver (receive_drm_iq.py) demodulates the IQ into CRC-checked data units,
-     unless --transport points at an existing receiver output;
+     unless --transport points at an existing receiver output. Given two or more times, --transport
+     merges the receivers' data units (group_store.GroupStore: the first copy of a (counter, phase)
+     wins within a receiver; a unit that two receivers hold with different bytes is dropped) into
+     OUT/merged-transport/ (data_units.npz and merge.json) and decodes that; report.json then records
+     the merge under 'merge' and its 'transport' is the merged directory. One --transport: no merge,
+     no extra file. A recording argument is ignored when --transport is given;
   2. group_text_keys.py recovers ks[0..15] for each group from its own text tails, with the frozen
      acceptance rule (role-0 EVS audit and margin);
   3. every 20 ms slot of the received timeline is written to one ITU-T G.192 stream:
@@ -35,6 +41,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
 from group_key_audit import KEYED, MODE_POSITIONS, PACKET_STARTS, write_g192  # noqa: E402
+from group_store import GroupStore  # noqa: E402
 from group_text_keys import TextModel, solve_and_audit  # noqa: E402
 
 MODEL = ROOT/'models/kcbs-text-keys-v1.npz'
@@ -63,6 +70,14 @@ def load_transport(transport):
                 du[i, p] = seen[(c, p)]
                 present[i, p] = True
     return np.array(counters, np.int64), du, present
+
+
+def merge_transport_dirs(transports, out):
+    """Merge two or more transport directories with GroupStore into out (data_units.npz + merge.json).
+
+    The first copy of a (counter, phase) wins within a receiver; a unit that receivers hold with
+    different bytes is dropped from the merge and counted. Returns the merge.json content."""
+    return GroupStore.from_transports(transports).write_transport(out)
 
 
 def words(du_row):
@@ -133,7 +148,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('recording', nargs='?')
     ap.add_argument('out')
-    ap.add_argument('--transport', help='existing receive_drm_iq.py transport directory')
+    ap.add_argument('--transport', action='append', metavar='DIR',
+                    help='existing receive_drm_iq.py transport directory; give it two or more times to merge '
+                         "several receivers' transports into OUT/merged-transport (see above)")
     ap.add_argument('--sample-rate', type=float)
     ap.add_argument('--offset-hz', type=float)
     ap.add_argument('--role1', choices=('fill', 'conceal'), default='fill')
@@ -141,10 +158,17 @@ def main():
     ap.add_argument('--model', default=str(MODEL))
     ap.add_argument('--decoder', default=str(DECODER))
     a = ap.parse_args()
+    if a.transport and len({Path(t).resolve() for t in a.transport}) != len(a.transport):
+        ap.error('--transport names the same directory twice')
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=False)
-    if a.transport:
-        transport = Path(a.transport)
+    merge = None
+    if a.transport and len(a.transport) > 1:
+        merged = out/'merged-transport'
+        merge = merge_transport_dirs(a.transport, merged)
+        transport = merged.resolve()            # absolute: downstream loaders may run from another directory
+    elif a.transport:
+        transport = Path(a.transport[0])
     else:
         if not a.recording:
             ap.error('give a recording or --transport')
@@ -175,6 +199,8 @@ def main():
                   stream_sha256=hashlib.sha256(stream.read_bytes()).hexdigest(),
                   pcm_sha256=hashlib.sha256(pcm.tobytes()).hexdigest(),
                   note='Exact audio only in role-0 words; role-1 fill and concealment are estimates.')
+    if merge is not None:
+        report['merge'] = merge
     (out/'report.json').write_text(json.dumps(report, indent=1) + '\n')
     print(json.dumps(report, indent=1))
 

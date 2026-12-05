@@ -1,0 +1,765 @@
+#!/usr/bin/env python3
+"""Soft combining across the two December-4 receivers: the measurement frozen in PLAN.md (development; decides nothing).
+
+    work/venv311/bin/python examples/dec05/soft-combining/soft_dec04.py validate-nov28
+    work/venv311/bin/python examples/dec05/soft-combining/soft_dec04.py sanity
+    work/venv311/bin/python examples/dec05/soft-combining/soft_dec04.py run        # the four pairs, both runs
+    work/venv311/bin/python examples/dec05/soft-combining/soft_dec04.py aggregate  # tables, bootstrap, kill statement
+
+The frozen pieces are composed, never edited: drm_diversity.read_site / map_blocks / soft_candidates / resolve_row,
+drm_row_alignment.witnessed_pairs, drm_msc_cells.combine / decode and the repo's ordinary parser
+salvage_msc_packets.salvage (it assigns the counter and phase of every unit). drm_diversity.compare() computes its
+pair list internally, so `build_output` is the compare-like function that takes an explicit pair list.
+Heavy outputs (combined MSC dumps, transports) go to work/soft-out/, small result files to results/.
+"""
+import argparse
+from collections import Counter
+import contextlib
+import datetime as dt
+import io
+import json
+import math
+from pathlib import Path
+import struct
+import sys
+
+import numpy as np
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+import drm_diversity as dd  # noqa: E402
+import drm_msc_cells as mc  # noqa: E402
+import drm_row_alignment as ra  # noqa: E402
+import salvage_msc_packets as sv  # noqa: E402
+
+C_REF, T_REF, GROUP_S = 44_000_000, 1795934381.232, 1.2   # counter clock, analyse_probe.py
+WINDOW = (2.0, 5.0)           # PLAN.md: a group is both-covered if both recordings contain [T(c)+2.0, T(c)+5.0]
+FRAME_S = 0.4                 # one native row = one 400 ms DRM frame
+BLOCK_S = 60.0                # bootstrap cluster length
+RESAMPLES, SEED = 2000, 20261205
+KILL_RATIO = 0.10
+FALSE_ACCEPT = 2.0 ** -32     # packet CRC16 then whole-DU CRC16
+SHIFTS = {"block_minus1": (-1, 0), "block_plus1": (1, 0), "cell_minus1": (0, -1), "cell_plus1": (0, 1)}
+LISTS = ("A0", "A01")         # A0 = published witnessed pairs; A01 = A0 plus the A1 interval fill
+
+WORK = ROOT / "work"
+IQ_RECEIPTS = WORK / "dec04-pack" / "iq-receipts"
+OBSERVED = WORK / "soft"
+FULL = WORK / "reflabel" / "keyed"
+OUT = WORK / "soft-out"
+RESULTS = HERE / "results"
+DECODER = WORK / "fusion-decoder" / "decoder"
+NOV28 = WORK / "obs-replay-nov28"
+NOV28_FUSION = ROOT / "examples/nov28/same-6140-1232/diversity/fusion"
+NOV28_ROWS = ROOT / "examples/nov28/same-6140-1232/diversity/alignment/row-pairs.json"
+
+JL = ("jl1edu-6140-20261204T220059Z", "jl1edu-6140-20261204T222105Z")
+EDO = ("edo-6140-20261204T214752Z", "edo-6140-20261204T220757Z", "edo-6140-20261204T222802Z")
+PAIRS = {"p1": (JL[0], EDO[0]), "p2": (JL[0], EDO[1]), "p3": (JL[1], EDO[1]), "p4": (JL[1], EDO[2])}
+
+
+# ---------------------------------------------------------------- counter clock and both-covered counters
+
+def counter_time(c):
+    """Start (epoch seconds) of group `c` on the counter clock."""
+    return T_REF + (c - C_REF) * GROUP_S
+
+
+def receipt_span(receipt):
+    """(start, end) epoch seconds of a recording: receipt start + sample pairs / sample rate."""
+    start = dt.datetime.fromisoformat(receipt["started_utc"]).timestamp()
+    return start, start + receipt["sample_pairs"] / receipt["sample_rate_hz"]
+
+
+def covered_counters(spans, window=WINDOW):
+    """Counters whose [T(c)+window[0], T(c)+window[1]] lies inside every span (closed intervals)."""
+    lo, hi = max(s for s, _ in spans), min(e for _, e in spans)
+    if hi - lo < window[1] - window[0]:
+        return []
+    first = math.floor(C_REF + (lo - window[0] - T_REF) / GROUP_S) - 2
+    last = math.ceil(C_REF + (hi - window[1] - T_REF) / GROUP_S) + 2
+    return [c for c in range(first, last + 1)
+            if all(s <= counter_time(c) + window[0] and counter_time(c) + window[1] <= e for s, e in spans)]
+
+
+# ---------------------------------------------------------------- A1 alignment
+
+def a1_pairs(a0):
+    """Fill the rows strictly between consecutive A0 anchors at constant offset.
+
+    Only when i2 - i1 == j2 - j1 (both receivers emitted one row per frame in between). A span that does not match
+    is rejected; nothing is extrapolated before the first or after the last anchor. Returns (extra, stats).
+    """
+    anchors = sorted(a0)
+    extra = []
+    stats = Counter(anchors=len(anchors), intervals=max(len(anchors) - 1, 0), adjacent=0, filled=0, rejected=0,
+                    rejected_gap_rows=0)
+    for (i1, j1), (i2, j2) in zip(anchors, anchors[1:]):
+        di, dj = i2 - i1, j2 - j1
+        if di != dj:
+            stats["rejected"] += 1
+            stats["rejected_gap_rows"] += max(di - 1, 0)
+        elif di <= 1:
+            stats["adjacent"] += 1
+        else:
+            stats["filled"] += 1
+            extra.extend((i1 + k, j1 + k) for k in range(1, di))
+    stats["extra_rows"] = len(extra)
+    return extra, dict(stats)
+
+
+def leave_one_out(a0):
+    """Remove each interior anchor, predict it from its two neighbours, count hits.
+
+    A prediction exists only when the neighbours' spans match (i3 - i1 == j3 - j1); it is j1 + (i2 - i1).
+    """
+    anchors = sorted(a0)
+    interior = max(len(anchors) - 2, 0)
+    predictable = hits = 0
+    for (i1, j1), (i2, j2), (i3, j3) in zip(anchors, anchors[1:], anchors[2:]):
+        if i3 - i1 != j3 - j1:
+            continue
+        predictable += 1
+        hits += int(j1 + (i2 - i1) == j2)
+    return dict(interior=interior, predictable=predictable, hits=hits, misses=predictable - hits,
+                unpredictable=interior - predictable, hit_rate=hits / predictable if predictable else None)
+
+
+# ---------------------------------------------------------------- unit sets (counter, phase) -> 716 bytes
+
+def load_units(path):
+    z = np.load(path)
+    return {(int(c), int(p)): bytes(d) for c, p, d in zip(z["counters"], z["phases"], z["du"])}
+
+
+def restrict(units, covered):
+    return {k: v for k, v in units.items() if k[0] in covered}
+
+
+def union_units(*sets):
+    """Union by (counter, phase); on a coordinate that carries different bytes the first set wins and it is listed."""
+    result, conflicts = {}, []
+    for units in sets:
+        for key, du in units.items():
+            if key not in result:
+                result[key] = du
+            elif result[key] != du:
+                conflicts.append(key)
+    return result, sorted(set(conflicts))
+
+
+def complete_groups(units):
+    counters = {c for c, _ in units}
+    return {c for c in counters if all((c, p) in units for p in range(3))}
+
+
+def gained(base, other):
+    """Coordinates of `other` absent from `base`, and coordinates present in both with different bytes."""
+    new = sorted(k for k in other if k not in base)
+    conflict = sorted(k for k in other if k in base and base[k] != other[k])
+    return new, conflict
+
+
+def block_id(counter):
+    return int(math.floor(counter_time(counter) / BLOCK_S))
+
+
+def block_sums(base, new_keys):
+    """{60 s block: [units in base, units gained]} for a unit set and a list of gained coordinates."""
+    sums = {}
+    for c, _ in base:
+        sums.setdefault(block_id(c), [0, 0])[0] += 1
+    for c, _ in new_keys:
+        sums.setdefault(block_id(c), [0, 0])[1] += 1
+    return sums
+
+
+def merge_block_sums(*parts):
+    total = {}
+    for part in parts:
+        for b, (den, num) in part.items():
+            slot = total.setdefault(b, [0, 0])
+            slot[0] += den
+            slot[1] += num
+    return total
+
+
+def ratio(num, den):
+    return num / den if den else None
+
+
+def bootstrap_ratio(sums, resamples=RESAMPLES, seed=SEED):
+    """Cluster bootstrap over blocks: resample blocks with replacement, ratio of block sums, 95 % percentile interval."""
+    arr = np.asarray([sums[b] for b in sorted(sums)], dtype=float).reshape(-1, 2)
+    n = len(arr)
+    if n == 0 or arr[:, 0].sum() == 0:
+        return dict(point=None, lo=None, hi=None, blocks=n, resamples=resamples, seed=seed, usable=0)
+    point = arr[:, 1].sum() / arr[:, 0].sum()
+    idx = np.random.default_rng(seed).integers(0, n, size=(resamples, n))
+    den, num = arr[idx, 0].sum(axis=1), arr[idx, 1].sum(axis=1)
+    ok = den > 0
+    values = num[ok] / den[ok]
+    lo, hi = np.percentile(values, [2.5, 97.5])
+    return dict(point=float(point), lo=float(lo), hi=float(hi), blocks=n, resamples=resamples, seed=seed,
+                usable=int(ok.sum()))
+
+
+def kill_statement(point, lo, hi, threshold=KILL_RATIO):
+    if point is None:
+        return "not measurable (no both-covered units in the baseline)"
+    met = point < threshold
+    text = (f"gain over the union {point * 100:+.2f}% (95% block-bootstrap interval {lo * 100:+.2f}% to {hi * 100:+.2f}%): "
+            f"{'below' if met else 'at or above'} the pre-registered +{threshold * 100:.0f}%, so the kill condition is "
+            f"{'MET (soft combining dropped as a coverage lever)' if met else 'NOT met (soft combining survives)'}")
+    if met and hi >= threshold:
+        text += "; the interval reaches the bar"
+    if not met and lo < threshold:
+        text += "; the interval reaches below the bar"
+    return text
+
+
+# ---------------------------------------------------------------- the compare-like driver on an explicit pair list
+
+class Site:
+    """One receiver's observer trace: native rows, soft blocks and the row -> block binding of map_blocks."""
+
+    def __init__(self, path):
+        self.path = Path(path)
+        self.rows, self.blocks, self.meta = dd.read_site(self.path)
+        self.bound = dd.map_blocks(self.rows, self.blocks)
+        self.meta["uniquely_bound_blocks"] = len(self.bound)
+
+
+def untested(left_row, right_row):
+    """Reason a row pair is excluded from soft decoding by the frozen integrity barrier (else None)."""
+    return (dd.integrity_barrier(left_row, ra.valid_packets(left_row))
+            or dd.integrity_barrier(right_row, ra.valid_packets(right_row)))
+
+
+def tested_pairs(left_rows, right_rows, pairs):
+    return [(li, ri) for li, ri in pairs if not untested(left_rows[li], right_rows[ri])]
+
+
+def shifted_candidates(pairs, left, right, decoder, block_shift=0, cell_shift=0):
+    """drm_diversity.soft_candidates with the peer taken `block_shift` blocks away and `cell_shift` cells away.
+
+    Statement-for-statement the frozen function; only the peer lookup (ri + block_shift) and the cell shift passed to
+    combine differ. With both shifts 0 it must equal soft_candidates (checked in every run).
+    """
+    result, failures = {}, {}
+    for start in range(0, len(pairs), 16):
+        batch = []
+        for li, ri in pairs[start:start + 16]:
+            a, b = left.get(li), right.get(ri + block_shift)
+            if a is None or b is None:
+                failures[li] = "no_unique_native_to_soft_binding"
+                continue
+            reason = dd.unsupported(a) or dd.unsupported(b)
+            if reason or a.geometry() != b.geometry():
+                failures[li] = reason or "incompatible_cell_geometry"
+                continue
+            batch.append((li, a, b))
+        baseline = [(block, block.cells) for _, a, b in batch for block in (a, b)]
+        original = iter(mc.decode(decoder, baseline))
+        jobs, indices = [], []
+        for li, a, b in batch:
+            lbits, rbits = next(original), next(original)
+            if lbits != a.hard or rbits != b.hard:
+                failures[li] = "standalone_hard_decision_mismatch"
+                continue
+            try:
+                with np.errstate(over="raise", invalid="raise", divide="raise"):
+                    cells = mc.combine(a, b, cell_shift)
+            except (OverflowError, FloatingPointError):
+                failures[li] = "unrepresentable_cell_weights"
+                continue
+            jobs.append((a, cells))
+            indices.append(li)
+        for li, bits in zip(indices, mc.decode(decoder, jobs), strict=True):
+            result[li] = bits[:728]
+    return result, failures
+
+
+def build_output(left_rows, right_rows, pairs, candidates):
+    """Left-chronology rows after resolve_row on every listed pair (candidates None = hard pool only).
+
+    Raises if any CRC-valid left packet is lost or altered, as drm_diversity.compare does.
+    """
+    output = list(left_rows)
+    ledger = []
+    for li, ri in pairs:
+        row, entry = dd.resolve_row(left_rows[li], right_rows[ri], None if candidates is None else candidates.get(li))
+        output[li] = row
+        entry.update(left_row=li, right_row=ri)
+        ledger.append(entry)
+    for original, row in zip(left_rows, output, strict=True):
+        prior, final = ra.valid_packets(original), ra.valid_packets(row)
+        if any(final.get(q) != packet for q, packet in prior.items()):
+            raise ValueError("an existing CRC-valid left packet was lost or altered")
+    return output, ledger
+
+
+def dump_bytes(rows):
+    return b"".join(struct.pack("<I", len(row)) + row for row in rows)
+
+
+def salvage_dump(rows, directory):
+    """Write the rows as an MSC dump and run the repo's ordinary parser; returns (units, report)."""
+    directory = Path(directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / "msc.bin").write_bytes(dump_bytes(rows))
+    with contextlib.redirect_stdout(io.StringIO()):
+        sv.salvage([str(directory / "msc.bin")], directory / "transport", transport_only=True)
+    return (load_units(directory / "transport" / "data_units.npz"),
+            json.loads((directory / "transport" / "report.json").read_text()))
+
+
+GRADE_KEYS = ("rows", "left_packets", "right_packets", "union_packets", "combined_packets", "matching_packets",
+              "added_packets", "lost_packets", "conflicting_packets", "left_dus", "right_dus", "union_dus",
+              "combined_dus", "matching_dus", "added_dus", "lost_dus", "conflicting_dus")
+
+
+def grade_row(left, right, candidate):
+    """The 12:32 grading of fusion/combine.py: a candidate against the union of the two receivers' valid packets."""
+    a, b, out = ra.valid_packets(left), ra.valid_packets(right), ra.valid_packets(candidate)
+    if any(a[q] != b[q] for q in a.keys() & b.keys()):
+        raise ValueError("two accepted physical packets disagree at a reference coordinate")
+    union = {**a, **b}
+    counts = Counter(rows=1, left_packets=len(a), right_packets=len(b), union_packets=len(union),
+                     combined_packets=len(out))
+    for q in range(4):
+        if q in union and q in out:
+            counts["matching_packets" if union[q] == out[q] else "conflicting_packets"] += 1
+        elif q in out:
+            counts["added_packets"] += 1
+        elif q in union:
+            counts["lost_packets"] += 1
+    ref, new = dd.data_unit(union), dd.data_unit(out)
+    counts.update(left_dus=int(dd.data_unit(a) is not None), right_dus=int(dd.data_unit(b) is not None),
+                  union_dus=int(ref is not None), combined_dus=int(new is not None))
+    if ref and new:
+        counts["matching_dus" if ref == new else "conflicting_dus"] += 1
+    elif new:
+        counts["added_dus"] += 1
+    elif ref:
+        counts["lost_dus"] += 1
+    return counts
+
+
+def row_table(left_rows, right_rows, pairs, hard_rows, soft_rows, candidates):
+    """Packets and complete DUs of the paired rows: left, right, hard pool (U2), soft candidate, soft output."""
+    table = Counter(rows=len(pairs))
+    for li, ri in pairs:
+        a, b = ra.valid_packets(left_rows[li]), ra.valid_packets(right_rows[ri])
+        table["both_receivers_decoded_a_packet"] += int(bool(a) and bool(b))
+        table["only_one_receiver_decoded_a_packet"] += int(bool(a) != bool(b))
+        table["neither_receiver_decoded_a_packet"] += int(not a and not b)
+        for name, row in (("left", left_rows[li]), ("right", right_rows[ri]), ("hard_pool", hard_rows[li]),
+                          ("soft_output", soft_rows[li])):
+            packets = ra.valid_packets(row)
+            table[f"{name}_packets"] += len(packets)
+            table[f"{name}_dus"] += int(dd.data_unit(packets) is not None)
+        cand = candidates.get(li)
+        if cand is not None:
+            packets = ra.valid_packets(cand)
+            table["soft_candidate_rows"] += 1
+            table["soft_candidate_packets"] += len(packets)
+            table["soft_candidate_dus"] += int(dd.data_unit(packets) is not None)
+    return dict(table)
+
+
+# ---------------------------------------------------------------- Nov-28 validation of the driver
+
+def nov28_published():
+    return json.loads((NOV28_FUSION / "metrics.json").read_text())["variants"]
+
+
+def validate_nov28(decoder=DECODER, observer=NOV28):
+    left, right = Site(observer / "edogawa"), Site(observer / "yokohama")
+    pairs, alignment = ra.witnessed_pairs(left.rows, right.rows)
+    published = json.loads(NOV28_ROWS.read_text())
+    cohort = {(p["edogawa_row"], p["yokohama_row"]): p["cohort"] for p in published}
+    same_pairs = set(pairs) == set(cohort)
+    report = dict(edogawa=dict(native_rows=len(left.rows), bound_blocks=len(left.bound)),
+                  yokohama=dict(native_rows=len(right.rows), bound_blocks=len(right.bound)),
+                  witnessed_pairs=len(pairs), published_row_map_pairs=len(cohort), pair_set_equals_published=same_pairs,
+                  a0_hand_alignment_stats={k: v for k, v in alignment.items() if k != "rejections"})
+    extra, a1 = a1_pairs(pairs)
+    report["a1_on_nov28"] = dict(a1, leave_one_out=leave_one_out(pairs))
+    names = {"left_packets": "edogawa_packets", "right_packets": "yokohama_packets", "left_dus": "edogawa_dus",
+             "right_dus": "yokohama_dus"}
+    variants, all_equal = {}, same_pairs
+    tested = tested_pairs(left.rows, right.rows, pairs)
+    report["pairs_excluded_by_integrity_barrier"] = len(pairs) - len(tested)
+    frozen_result, frozen_failures = dd.soft_candidates(tested, left.bound, right.bound, decoder)
+    own_result, own_failures = shifted_candidates(tested, left.bound, right.bound, decoder)
+    report["shifted_candidates_equals_frozen_soft_candidates"] = (frozen_result == own_result
+                                                                  and frozen_failures == own_failures)
+    published_variants = nov28_published()
+    for label, (block_shift, cell_shift) in dict(aligned=(0, 0), **SHIFTS).items():
+        candidates, failures = (frozen_result, frozen_failures) if label == "aligned" else shifted_candidates(
+            tested, left.bound, right.bound, decoder, block_shift, cell_shift)
+        cohorts = {c: Counter(dict.fromkeys(GRADE_KEYS, 0)) for c in ("calibration", "guard", "evaluation")}
+        for li, ri in pairs:
+            if li in candidates:
+                cohorts[cohort[li, ri]].update(grade_row(left.rows[li], right.rows[ri], candidates[li]))
+        mine = {c: {names.get(k, k): v for k, v in d.items()} for c, d in cohorts.items()}
+        theirs = published_variants[label]["by_cohort"]
+        equal = all(mine[c][k] == theirs[c][k] for c in mine for k in theirs[c])
+        all_equal &= equal
+        variants[label] = dict(equals_published=equal, skipped=len(pairs) - len(candidates),
+                               published_skipped=published_variants[label]["skipped"],
+                               skip_reasons=dict(Counter(failures.values())),
+                               evaluation=mine["evaluation"], published_evaluation=theirs["evaluation"],
+                               calibration=mine["calibration"], guard=mine["guard"])
+    report["variants"] = variants
+    report["every_variant_equals_published_metrics_json"] = all_equal
+    # End to end through the ordinary parser: both chronologies, A0 only, with the aligned soft candidates.
+    runs = {}
+    for tag, (a, b, prs, cand) in {"left-edogawa": (left, right, pairs, frozen_result)}.items():
+        hard_rows, _ = build_output(a.rows, b.rows, prs, None)
+        soft_rows, ledger = build_output(a.rows, b.rows, prs, cand)
+        cold, cold_report = salvage_dump(a.rows, OUT / "nov28" / tag / "cold")
+        hard, _ = salvage_dump(hard_rows, OUT / "nov28" / tag / "hard-A0")
+        soft, soft_report = salvage_dump(soft_rows, OUT / "nov28" / tag / "soft-A0")
+        gained_soft = sorted(set(soft) - set(hard))
+        runs[tag] = dict(rows_changed=sum(x != y for x, y in zip(a.rows, soft_rows)),
+                         soft_gain_rows=[(e["left_row"], e["right_row"], e["soft_added"]) for e in ledger
+                                         if e["status"] == "soft_gain"],
+                         cold_units=len(cold), hard_pool_units=len(hard), soft_units=len(soft),
+                         units_gained_over_hard_pool=gained_soft, units_gained_over_cold=len(set(soft) - set(cold)),
+                         hard_pool_units_not_in_cold=len(set(hard) - set(cold)),
+                         coordinates_of_soft_only_units=[list(k) for k in gained_soft],
+                         salvage_conflicts=soft_report["conflicting_data_units"])
+    report["parser_end_to_end"] = runs
+    report["note"] = ("grade = fusion/combine.py's grade() on the witnessed pairs of drm_row_alignment (cohorts from the "
+                      "published row-pairs.json). equals_published compares every counted field of the 73-pair evaluation "
+                      "and of the calibration and guard cohorts with fusion/metrics.json.")
+    return report
+
+
+# ---------------------------------------------------------------- sanity: cold observer dump vs full transport (U1c vs U1)
+
+def sanity():
+    report = {}
+    for name in JL + EDO:
+        observed, full = OBSERVED / name / "msc.bin", FULL / name / "rx"
+        cold, cold_report = salvage_dump(dd.ra.parse_msc(observed.read_bytes()), OUT / "cold" / name)
+        units = load_units(full / "transport" / "data_units.npz")
+        receipt = json.loads((IQ_RECEIPTS / f"{name}.wav.json").read_text())
+        report[name] = dict(
+            observer_msc_sha256=dd.digest(observed.read_bytes()),
+            full_receiver_msc_sha256=dd.digest((full / "rf" / "msc.bin").read_bytes()),
+            msc_identical=observed.read_bytes() == (full / "rf" / "msc.bin").read_bytes(),
+            full_receiver_profile=json.loads((full / "rf" / "manifest.json").read_text()).get("reception_profile"),
+            full_receiver_mlciter=json.loads((full / "rf" / "manifest.json").read_text()).get("mlc_iterations"),
+            sample_pairs=receipt["sample_pairs"],
+            cold_units=len(cold), full_units=len(units),
+            cold_coordinates_subset_of_full=set(cold) <= set(units),
+            cold_not_in_full=len(set(cold) - set(units)), full_not_in_cold=len(set(units) - set(cold)),
+            coordinates_with_different_bytes=sum(units[k] != cold[k] for k in set(cold) & set(units)),
+            cold_complete_groups=len(complete_groups(cold)), full_complete_groups=len(complete_groups(units)))
+    report["every_recording_cold_equals_full"] = all(
+        r["msc_identical"] and r["cold_not_in_full"] == 0 and r["full_not_in_cold"] == 0
+        and r["coordinates_with_different_bytes"] == 0 for r in report.values())
+    return report
+
+
+# ---------------------------------------------------------------- the four pairs
+
+def pair_geometry(receipts):
+    """Both-covered counters of each pair from the receipts and the counter clock."""
+    spans = {n: receipt_span(receipts[n]) for n in JL + EDO}
+    covered = {pid: covered_counters([spans[a], spans[b]]) for pid, (a, b) in PAIRS.items()}
+    return spans, covered
+
+
+def load_receipts():
+    return {n: json.loads((IQ_RECEIPTS / f"{n}.wav.json").read_text()) for n in JL + EDO}
+
+
+def run_direction(tag, left, right, decoder, directory, covered):
+    """One pair, one chronology (`left` is the reference): everything up to the unit sets; returns the run record."""
+    a0, alignment = ra.witnessed_pairs(left.rows, right.rows)
+    extra, a1 = a1_pairs(a0)
+    a01 = sorted(a0 + extra)
+    assert len(set(li for li, _ in a01)) == len(a01) and len(set(ri for _, ri in a01)) == len(a01)
+    rec = dict(tag=tag, left=left.meta, right=right.meta,
+               alignment=dict(a0_pairs=len(a0), a1_extra_rows=len(extra), a1=a1, leave_one_out=leave_one_out(a0),
+                              stats={k: v for k, v in alignment.items() if k not in ("rejections", "left", "right")}),
+               lists={})
+    base_cold = salvage_dump(left.rows, directory / "cold")[0]
+    rec["cold_units_all"] = len(base_cold)
+    for name, pairs in (("A0", a0), ("A01", a01)):
+        tested = tested_pairs(left.rows, right.rows, pairs)
+        cand, fail = dd.soft_candidates(tested, left.bound, right.bound, decoder)
+        again, again_fail = shifted_candidates(tested, left.bound, right.bound, decoder)
+        assert cand == again and fail == again_fail, "shifted_candidates(0, 0) differs from the frozen soft_candidates"
+        hard_rows, hard_ledger = build_output(left.rows, right.rows, pairs, None)
+        soft_rows, soft_ledger = build_output(left.rows, right.rows, pairs, cand)
+        hard_units, _ = salvage_dump(hard_rows, directory / name / "hard")
+        soft_units, soft_report = salvage_dump(soft_rows, directory / name / "soft")
+        gains = [(e["left_row"], e["right_row"], e["soft_added"]) for e in soft_ledger if e["status"] == "soft_gain"]
+        item = dict(pairs=len(pairs), tested=len(tested), row_table=row_table(left.rows, right.rows, pairs, hard_rows,
+                                                                              soft_rows, cand),
+                    statuses=dict(Counter(e["status"] for e in soft_ledger)),
+                    hard_statuses=dict(Counter(e["status"] for e in hard_ledger)),
+                    skip_reasons=dict(Counter(fail.values())), soft_decoded_rows=len(cand),
+                    soft_gain_rows=gains, soft_dump_sha256=dd.digest(dump_bytes(soft_rows)),
+                    hard_dump_sha256=dd.digest(dump_bytes(hard_rows)),
+                    soft_conflicts=soft_report["conflicting_data_units"], controls={})
+        # A1-only rows (not an A0 pair) summarised separately: where cells are the only second opinion.
+        if name == "A01":
+            a1_set = set(extra)
+            item["a1_rows"] = row_table(left.rows, right.rows, extra, hard_rows, soft_rows, cand)
+            item["a1_soft_gain_rows"] = [g for g in gains if (g[0], g[1]) in a1_set]
+        for label, (block_shift, cell_shift) in SHIFTS.items():
+            ccand, cfail = shifted_candidates(tested, left.bound, right.bound, decoder, block_shift, cell_shift)
+            rows, ledger = build_output(left.rows, right.rows, pairs, ccand)
+            control = dict(attempts=len(ccand), skip_reasons=dict(Counter(cfail.values())),
+                           valid_candidate_rows=sum(dd.data_unit(ra.valid_packets(c)) is not None
+                                                    for c in ccand.values()),
+                           soft_gain_rows=[(e["left_row"], e["right_row"], e["soft_added"]) for e in ledger
+                                           if e["status"] == "soft_gain"],
+                           identical_to_hard_pool_dump=rows == hard_rows)
+            if rows != hard_rows:
+                salvage_dump(rows, directory / name / f"control-{label}")
+            item["controls"][label] = control
+        rec["lists"][name] = item
+        rec["lists"][name]["attempts"] = len(cand)
+    (directory / "run.json").write_text(json.dumps(rec, indent=1, default=str))
+    return rec
+
+
+def run_all(decoder, only=None):
+    receipts = load_receipts()
+    spans, covered = pair_geometry(receipts)
+    sites = {}
+
+    def site(name):
+        if name not in sites:
+            sites[name] = Site(OBSERVED / name)
+        return sites[name]
+
+    for pid, (jl, edo) in PAIRS.items():
+        if only and pid not in only:
+            continue
+        print(f"[{pid}] {jl} x {edo}: {len(covered[pid])} both-covered counters", file=sys.stderr, flush=True)
+        for tag, a, b in (("left-jl", jl, edo), ("left-edo", edo, jl)):
+            directory = OUT / pid / tag
+            if (directory / "run.json").exists():
+                print(f"[{pid}] {tag}: run.json exists, skipped", file=sys.stderr, flush=True)
+                continue
+            run_direction(tag, site(a), site(b), decoder, directory, set(covered[pid]))
+            print(f"[{pid}] {tag} done", file=sys.stderr, flush=True)
+        for name in list(sites):
+            if all(name not in PAIRS[q] for q in list(PAIRS)[list(PAIRS).index(pid) + 1:]):
+                del sites[name]
+
+
+# ---------------------------------------------------------------- aggregation
+
+def pair_tables(pid, covered, listname):
+    """Unit and group counts of one pair for one pair list, both chronologies, against U1."""
+    jl, edo = PAIRS[pid]
+    cov = set(covered)
+    full = {n: restrict(load_units(FULL / n / "rx" / "transport" / "data_units.npz"), cov) for n in (jl, edo)}
+    cold = {n: restrict(load_units(OUT / "cold" / n / "transport" / "data_units.npz"), cov) for n in (jl, edo)}
+    runs = {tag: OUT / pid / tag for tag in ("left-jl", "left-edo")}
+    u1, u1_conflicts = union_units(full[jl], full[edo])
+    u1c, u1c_conflicts = union_units(cold[jl], cold[edo])
+    hard = {t: restrict(load_units(d / listname / "hard" / "transport" / "data_units.npz"), cov) for t, d in runs.items()}
+    soft = {t: restrict(load_units(d / listname / "soft" / "transport" / "data_units.npz"), cov) for t, d in runs.items()}
+    u2_alone, u2_alone_conflicts = union_units(*hard.values())
+    u2, u2_conflicts = union_units(u1, *hard.values())
+    soft_set, soft_conflicts = union_units(u1, *soft.values())
+    new_over_u1, conflict_over_u1 = gained(u1, soft_set)
+    new_over_u2, _ = gained(u2, soft_set)
+    new_u2_over_u1, _ = gained(u1, u2)
+    new_over_u1c, _ = gained(u1c, soft_set)
+    per_run = {}
+    for t in runs:
+        s, c = union_units(u1, soft[t])
+        h, _ = union_units(u1, hard[t])
+        new, conflict = gained(u1, s)
+        per_run[t] = dict(soft_units=len(s), soft_gained_over_u1=len(new), soft_conflicts_with_u1=len(conflict),
+                          hard_pool_units=len(h), hard_pool_gained_over_u1=len(gained(u1, h)[0]),
+                          soft_gained_over_hard_pool=len(gained(h, s)[0]))
+    all_bytes = {du for d in (*full.values(), *cold.values()) for du in d.values()}
+    # bytes of a gained unit already present at another coordinate of U1 (a displaced copy, not new content)
+    u1_bytes = {du: k for k, du in u1.items()}
+    elsewhere = [k for k in new_over_u1 if soft_set[k] in u1_bytes]
+    u1_groups, soft_groups = complete_groups(u1), complete_groups(soft_set)
+    result = dict(
+        both_covered_counters=len(cov),
+        units=dict(u1=len(u1), u1c=len(u1c), u2_alone=len(u2_alone), u2=len(u2), soft=len(soft_set)),
+        groups=dict(u1=len(u1_groups), u1c=len(complete_groups(u1c)), u2=len(complete_groups(u2)), soft=len(soft_groups)),
+        per_receiver_units={n: len(full[n]) for n in (jl, edo)},
+        per_receiver_groups={n: len(complete_groups(full[n])) for n in (jl, edo)},
+        gained_over_u1=len(new_over_u1), gained_over_u1c=len(new_over_u1c), gained_over_u2=len(new_over_u2),
+        hard_pool_gained_over_u1=len(new_u2_over_u1),
+        soft_only_over_u1_and_u2=len(set(new_over_u1) - set(new_u2_over_u1)),
+        groups_gained_over_u1=len(soft_groups - u1_groups),
+        groups_gained_over_u2=len(soft_groups - complete_groups(u2)),
+        conflicts=dict(u1_between_receivers=len(u1_conflicts), u1c_between_receivers=len(u1c_conflicts),
+                       u2_between_runs=len(u2_conflicts), soft_vs_u1_or_between_runs=len(soft_conflicts),
+                       soft_coordinate_carrying_other_bytes_than_u1=len(conflict_over_u1)),
+        gained_bytes_already_at_another_u1_coordinate=len(elsewhere),
+        gained_units_whose_bytes_are_in_either_receivers_own_data=sum(soft_set[k] in all_bytes for k in new_over_u1),
+        per_run=per_run,
+        ratio_over_u1=ratio(len(new_over_u1), len(u1)), ratio_over_u1c=ratio(len(new_over_u1c), len(u1c)),
+        ratio_over_u2=ratio(len(new_over_u2), len(u2)),
+        ratio_groups_over_u1=ratio(len(soft_groups) - len(u1_groups), len(u1_groups)),
+        gained_coordinates=[list(k) for k in new_over_u1])
+    sums = block_sums(u1, new_over_u1)
+    return result, sums, dict(u1=u1, hard=hard, soft=soft, full=full, cold=cold, covered=cov, all_bytes=all_bytes)
+
+
+def control_tables(pid, listname, ctx):
+    """Soft-gained units of each shifted-peer control (bytes absent from both receivers' own data and the hard pool)."""
+    out = {}
+    cov = ctx["covered"]
+    hard_bytes = {du for h in ctx["hard"].values() for du in h.values()}
+    known = ctx["all_bytes"] | hard_bytes
+    for label in SHIFTS:
+        units, rows = {}, 0
+        for tag in ("left-jl", "left-edo"):
+            directory = OUT / pid / tag / listname / f"control-{label}"
+            if (directory / "transport" / "data_units.npz").exists():
+                for k, du in restrict(load_units(directory / "transport" / "data_units.npz"), cov).items():
+                    units.setdefault(k, du)
+        gained_units = sorted(k for k, du in units.items() if du not in known)
+        by_coordinate_only = sorted(k for k in units if k not in ctx["u1"] and k not in
+                                    {k2 for h in ctx["hard"].values() for k2 in h})
+        out[label] = dict(units_with_new_bytes=len(gained_units), units_new_coordinate=len(by_coordinate_only),
+                          coordinates=[list(k) for k in gained_units])
+    return out
+
+
+def aggregate(out_dir=RESULTS):
+    out_dir.mkdir(exist_ok=True)
+    receipts = load_receipts()
+    spans, covered = pair_geometry(receipts)
+    covered_sets = [set(c) for c in covered.values()]
+    assert all(not (a & b) for i, a in enumerate(covered_sets) for b in covered_sets[i + 1:]), "pairs share a counter"
+    geometry = {pid: dict(recordings=PAIRS[pid], both_covered_counters=len(c), first_counter=min(c), last_counter=max(c),
+                          both_covered_airtime_s=round(len(c) * GROUP_S, 1),
+                          first_utc=dt.datetime.fromtimestamp(counter_time(min(c)) + WINDOW[0], dt.timezone.utc).isoformat(),
+                          last_utc=dt.datetime.fromtimestamp(counter_time(max(c)) + WINDOW[1], dt.timezone.utc).isoformat())
+                for pid, c in covered.items()}
+    headline = {"spans_utc": {n: [dt.datetime.fromtimestamp(s, dt.timezone.utc).isoformat(),
+                                 dt.datetime.fromtimestamp(e, dt.timezone.utc).isoformat()] for n, (s, e) in spans.items()},
+                "pairs": geometry, "lists": {}}
+    for listname in LISTS:
+        per_pair, sums, controls = {}, {}, {}
+        for pid in PAIRS:
+            tables, pair_sums, ctx = pair_tables(pid, covered[pid], listname)
+            tables["bootstrap"] = bootstrap_ratio(pair_sums)
+            tables["kill_statement"] = kill_statement(tables["bootstrap"]["point"], tables["bootstrap"]["lo"],
+                                                      tables["bootstrap"]["hi"])
+            runs = {t: json.loads((OUT / pid / t / "run.json").read_text()) for t in ("left-jl", "left-edo")}
+            tables["alignment"] = {t: dict(r["alignment"], a0_pairs=r["alignment"]["a0_pairs"]) for t, r in runs.items()}
+            tables["rows"] = {t: dict(r["lists"][listname]["row_table"], native_rows_left=r["left"]["native_rows"],
+                                      native_rows_right=r["right"]["native_rows"]) for t, r in runs.items()}
+            tables["skip_reasons"] = {t: r["lists"][listname]["skip_reasons"] for t, r in runs.items()}
+            tables["row_statuses"] = {t: r["lists"][listname]["statuses"] for t, r in runs.items()}
+            tables["soft_decoded_rows"] = {t: r["lists"][listname]["soft_decoded_rows"] for t, r in runs.items()}
+            tables["row_level_soft_gain_rows"] = {t: len(r["lists"][listname]["soft_gain_rows"]) for t, r in runs.items()}
+            tables["a1_rows"] = {t: r["lists"][listname].get("a1_rows") for t, r in runs.items()}
+            tables["a1_row_level_soft_gain_rows"] = {t: len(r["lists"][listname].get("a1_soft_gain_rows", []))
+                                                      for t, r in runs.items()}
+            tables["attempts"] = sum(r["lists"][listname]["attempts"] for r in runs.values())
+            ctl = control_tables(pid, listname, ctx)
+            for label in SHIFTS:
+                ctl[label].update(attempts=sum(r["lists"][listname]["controls"][label]["attempts"] for r in runs.values()),
+                                  soft_gain_rows=sum(len(r["lists"][listname]["controls"][label]["soft_gain_rows"])
+                                                     for r in runs.values()),
+                                  valid_candidate_rows=sum(r["lists"][listname]["controls"][label]["valid_candidate_rows"]
+                                                           for r in runs.values()),
+                                  skip_reasons=dict(sum((Counter(r["lists"][listname]["controls"][label]["skip_reasons"])
+                                                         for r in runs.values()), Counter())))
+            tables["controls"] = ctl
+            per_pair[pid] = tables
+            sums[pid] = pair_sums
+            tables.pop("gained_coordinates") if False else None
+        pooled_sums = merge_block_sums(*sums.values())
+        pooled = dict(units={k: sum(per_pair[p]["units"][k] for p in per_pair) for k in per_pair["p1"]["units"]},
+                      groups={k: sum(per_pair[p]["groups"][k] for p in per_pair) for k in per_pair["p1"]["groups"]},
+                      both_covered_counters=sum(per_pair[p]["both_covered_counters"] for p in per_pair))
+        for key in ("gained_over_u1", "gained_over_u1c", "gained_over_u2", "hard_pool_gained_over_u1",
+                    "soft_only_over_u1_and_u2", "groups_gained_over_u1", "groups_gained_over_u2", "attempts",
+                    "gained_bytes_already_at_another_u1_coordinate",
+                    "gained_units_whose_bytes_are_in_either_receivers_own_data"):
+            pooled[key] = sum(per_pair[p][key] for p in per_pair)
+        pooled["conflicts"] = {k: sum(per_pair[p]["conflicts"][k] for p in per_pair) for k in per_pair["p1"]["conflicts"]}
+        pooled["per_run"] = {t: {k: sum(per_pair[p]["per_run"][t][k] for p in per_pair)
+                                 for k in per_pair["p1"]["per_run"][t]} for t in ("left-jl", "left-edo")}
+        pooled["ratio_over_u1"] = ratio(pooled["gained_over_u1"], pooled["units"]["u1"])
+        pooled["ratio_over_u1c"] = ratio(pooled["gained_over_u1c"], pooled["units"]["u1c"])
+        pooled["ratio_over_u2"] = ratio(pooled["gained_over_u2"], pooled["units"]["u2"])
+        pooled["ratio_hard_pool_over_u1"] = ratio(pooled["hard_pool_gained_over_u1"], pooled["units"]["u1"])
+        pooled["ratio_soft_only_over_u1"] = ratio(pooled["soft_only_over_u1_and_u2"], pooled["units"]["u1"])
+        pooled["ratio_groups_over_u1"] = ratio(pooled["groups_gained_over_u1"], pooled["groups"]["u1"])
+        pooled["bootstrap"] = bootstrap_ratio(pooled_sums)
+        pooled["bootstrap_soft_only"] = None
+        pooled["kill_statement"] = kill_statement(pooled["bootstrap"]["point"], pooled["bootstrap"]["lo"],
+                                                  pooled["bootstrap"]["hi"])
+        pooled["kill_condition_met"] = pooled["ratio_over_u1"] < KILL_RATIO
+        pooled["false_accept"] = dict(attempts=pooled["attempts"], per_attempt=FALSE_ACCEPT,
+                                      expected_false_accepts=pooled["attempts"] * FALSE_ACCEPT)
+        pooled["controls"] = {label: dict(
+            units_with_new_bytes=sum(per_pair[p]["controls"][label]["units_with_new_bytes"] for p in per_pair),
+            units_new_coordinate=sum(per_pair[p]["controls"][label]["units_new_coordinate"] for p in per_pair),
+            attempts=sum(per_pair[p]["controls"][label]["attempts"] for p in per_pair),
+            soft_gain_rows=sum(per_pair[p]["controls"][label]["soft_gain_rows"] for p in per_pair),
+            valid_candidate_rows=sum(per_pair[p]["controls"][label]["valid_candidate_rows"] for p in per_pair))
+            for label in SHIFTS}
+        pooled["controls_attempts_total"] = sum(c["attempts"] for c in pooled["controls"].values())
+        pooled["controls_false_accept_expected"] = pooled["controls_attempts_total"] * FALSE_ACCEPT
+        headline["lists"][listname] = dict(pooled=pooled, pairs=per_pair)
+        # per-pair files (all numbers the README quotes)
+        for pid, tables in per_pair.items():
+            (out_dir / f"pair-{pid}-{listname}.json").write_text(json.dumps(tables, indent=1, default=str) + "\n")
+    # A1 validation summary (the two chronologies of every pair)
+    a1 = {pid: {t: json.loads((OUT / pid / t / "run.json").read_text())["alignment"] for t in ("left-jl", "left-edo")}
+          for pid in PAIRS}
+    (out_dir / "alignment.json").write_text(json.dumps(a1, indent=1) + "\n")
+    lean = json.loads(json.dumps(headline, default=str))
+    for listname in lean["lists"]:
+        for pid in lean["lists"][listname]["pairs"]:
+            lean["lists"][listname]["pairs"][pid].pop("gained_coordinates", None)
+    (out_dir / "headline.json").write_text(json.dumps(lean, indent=1) + "\n")
+    return headline
+
+
+def jsonable(obj):
+    return json.loads(json.dumps(obj, default=str))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("command", choices=("validate-nov28", "sanity", "run", "aggregate"))
+    parser.add_argument("--decoder", type=Path, default=DECODER)
+    parser.add_argument("--only", nargs="*", help="pair ids (p1..p4) for `run`")
+    args = parser.parse_args()
+    RESULTS.mkdir(exist_ok=True)
+    if args.command == "validate-nov28":
+        report = validate_nov28(args.decoder.resolve())
+        (RESULTS / "validation-nov28.json").write_text(json.dumps(jsonable(report), indent=1) + "\n")
+        print(json.dumps({k: report[k] for k in ("pair_set_equals_published", "shifted_candidates_equals_frozen_soft_candidates",
+                                                  "every_variant_equals_published_metrics_json")}))
+    elif args.command == "sanity":
+        report = sanity()
+        (RESULTS / "sanity-u1c-vs-u1.json").write_text(json.dumps(jsonable(report), indent=1) + "\n")
+        print(json.dumps({n: (r["cold_units"], r["full_units"], r["msc_identical"]) for n, r in report.items()
+                          if isinstance(r, dict)}))
+    elif args.command == "run":
+        run_all(args.decoder.resolve(), set(args.only) if args.only else None)
+    else:
+        aggregate()
+
+
+if __name__ == "__main__":
+    main()
