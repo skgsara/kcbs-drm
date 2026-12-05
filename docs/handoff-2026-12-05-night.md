@@ -32,7 +32,7 @@ and overnight handoffs on one point:** the estimator is **no longer** the receiv
    end below listening resolution); the **deployable committer gave no reliable audible benefit over conceal**
    (split one excerpt each way). → committer and estimator both **off by default**.
 
-5. **M1 protocol drafted for freeze** ([`M1-protocol-2026-12-05.md`](M1-protocol-2026-12-05.md), DRAFT). Folds
+5. **M1 protocol FROZEN** ([`M1-protocol-2026-12-05.md`](M1-protocol-2026-12-05.md); owner sign-off 2026-12-05). Folds
    the six conditions with Mythos's Q1/Q6 and the re-listen: live receiver at 3–5 s latency; coverage as three
    numbers per class (received, keyed|received, committed|keyed); conditions 2–3 are **listening checks** for
    fallback arms (every listen embeds a hidden reference + a floor anchor; tie = pass; fine differences out of
@@ -40,8 +40,9 @@ and overnight handoffs on one point:** the estimator is **no longer** the receiv
 
 ## Next (Mythos's order, owner follows it)
 
-1. **M1 freeze** — awaits owner **sign-off** on the draft, then the registered capture is taken and measured
-   against it (truth = role-0-as-hidden; ≥ 3 programmes, ≥ 2 sessions, one TCX-heavy one HQ-heavy).
+1. **M1 freeze — DONE (owner sign-off, 2026-12-05).** The protocol is frozen; the registered capture is taken
+   and measured against it next (truth = role-0-as-hidden; ≥ 3 programmes, ≥ 2 sessions, one TCX-heavy one
+   HQ-heavy). M1 is *met* only once that capture is measured.
 2. **Two-receiver packet merge — the next build and the coverage lever.** `scripts/merge_transports.py` already
    unions CRC-checked data units (Dec-4: best receiver 22 % → merged 33 % complete groups, +51 %, 0 conflicts).
    Wire it into the scheduled/live path and measure soft combining across receivers (kill: < +10 % units over
