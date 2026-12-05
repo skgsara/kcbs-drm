@@ -20,6 +20,7 @@ import io
 import json
 import math
 from pathlib import Path
+import shutil
 import struct
 import sys
 
@@ -309,6 +310,7 @@ def salvage_dump(rows, directory):
     """Write the rows as an MSC dump and run the repo's ordinary parser; returns (units, report)."""
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
+    shutil.rmtree(directory / "transport", ignore_errors=True)   # our own work output; salvage wants a fresh directory
     (directory / "msc.bin").write_bytes(dump_bytes(rows))
     with contextlib.redirect_stdout(io.StringIO()):
         sv.salvage([str(directory / "msc.bin")], directory / "transport", transport_only=True)
@@ -385,7 +387,7 @@ def validate_nov28(decoder=DECODER, observer=NOV28):
     report = dict(edogawa=dict(native_rows=len(left.rows), bound_blocks=len(left.bound)),
                   yokohama=dict(native_rows=len(right.rows), bound_blocks=len(right.bound)),
                   witnessed_pairs=len(pairs), published_row_map_pairs=len(cohort), pair_set_equals_published=same_pairs,
-                  a0_hand_alignment_stats={k: v for k, v in alignment.items() if k != "rejections"})
+                  a0_alignment_stats={k: v for k, v in alignment.items() if k != "rejections"})
     extra, a1 = a1_pairs(pairs)
     report["a1_on_nov28"] = dict(a1, leave_one_out=leave_one_out(pairs))
     names = {"left_packets": "edogawa_packets", "right_packets": "yokohama_packets", "left_dus": "edogawa_dus",
@@ -446,7 +448,7 @@ def sanity():
     report = {}
     for name in JL + EDO:
         observed, full = OBSERVED / name / "msc.bin", FULL / name / "rx"
-        cold, cold_report = salvage_dump(dd.ra.parse_msc(observed.read_bytes()), OUT / "cold" / name)
+        cold, cold_report = salvage_dump(ra.parse_msc(observed.read_bytes()), OUT / "cold" / name)
         units = load_units(full / "transport" / "data_units.npz")
         receipt = json.loads((IQ_RECEIPTS / f"{name}.wav.json").read_text())
         report[name] = dict(
@@ -565,32 +567,35 @@ def pair_tables(pid, covered, listname):
     """Unit and group counts of one pair for one pair list, both chronologies, against U1."""
     jl, edo = PAIRS[pid]
     cov = set(covered)
-    full = {n: restrict(load_units(FULL / n / "rx" / "transport" / "data_units.npz"), cov) for n in (jl, edo)}
-    cold = {n: restrict(load_units(OUT / "cold" / n / "transport" / "data_units.npz"), cov) for n in (jl, edo)}
     runs = {tag: OUT / pid / tag for tag in ("left-jl", "left-edo")}
+    # whole transports first (the byte sets of the controls use them unrestricted), then restricted to both-covered
+    full_all = {n: load_units(FULL / n / "rx" / "transport" / "data_units.npz") for n in (jl, edo)}
+    cold_all = {n: load_units(OUT / "cold" / n / "transport" / "data_units.npz") for n in (jl, edo)}
+    hard_all = {t: load_units(d / listname / "hard" / "transport" / "data_units.npz") for t, d in runs.items()}
+    soft_all = {t: load_units(d / listname / "soft" / "transport" / "data_units.npz") for t, d in runs.items()}
+    full, cold = ({n: restrict(u, cov) for n, u in m.items()} for m in (full_all, cold_all))
+    hard, soft = ({t: restrict(u, cov) for t, u in m.items()} for m in (hard_all, soft_all))
     u1, u1_conflicts = union_units(full[jl], full[edo])
     u1c, u1c_conflicts = union_units(cold[jl], cold[edo])
-    hard = {t: restrict(load_units(d / listname / "hard" / "transport" / "data_units.npz"), cov) for t, d in runs.items()}
-    soft = {t: restrict(load_units(d / listname / "soft" / "transport" / "data_units.npz"), cov) for t, d in runs.items()}
-    u2_alone, u2_alone_conflicts = union_units(*hard.values())
+    u2_alone, _ = union_units(*hard.values())
     u2, u2_conflicts = union_units(u1, *hard.values())
     soft_set, soft_conflicts = union_units(u1, *soft.values())
     new_over_u1, conflict_over_u1 = gained(u1, soft_set)
     new_over_u2, _ = gained(u2, soft_set)
-    new_u2_over_u1, _ = gained(u1, u2)
+    new_hard_over_u1, _ = gained(u1, u2)
     new_over_u1c, _ = gained(u1c, soft_set)
+    soft_only = sorted(set(new_over_u1) - set(new_hard_over_u1))        # gained over U1 and not given by the hard pool
     per_run = {}
     for t in runs:
-        s, c = union_units(u1, soft[t])
+        s, _ = union_units(u1, soft[t])
         h, _ = union_units(u1, hard[t])
         new, conflict = gained(u1, s)
         per_run[t] = dict(soft_units=len(s), soft_gained_over_u1=len(new), soft_conflicts_with_u1=len(conflict),
                           hard_pool_units=len(h), hard_pool_gained_over_u1=len(gained(u1, h)[0]),
                           soft_gained_over_hard_pool=len(gained(h, s)[0]))
-    all_bytes = {du for d in (*full.values(), *cold.values()) for du in d.values()}
-    # bytes of a gained unit already present at another coordinate of U1 (a displaced copy, not new content)
-    u1_bytes = {du: k for k, du in u1.items()}
-    elsewhere = [k for k in new_over_u1 if soft_set[k] in u1_bytes]
+    own_bytes = {du for m in (full_all, cold_all) for u in m.values() for du in u.values()}
+    u1_bytes = set(u1.values())
+    elsewhere = [k for k in new_over_u1 if soft_set[k] in u1_bytes]     # a displaced copy, not new content
     u1_groups, soft_groups = complete_groups(u1), complete_groups(soft_set)
     result = dict(
         both_covered_counters=len(cov),
@@ -599,137 +604,175 @@ def pair_tables(pid, covered, listname):
         per_receiver_units={n: len(full[n]) for n in (jl, edo)},
         per_receiver_groups={n: len(complete_groups(full[n])) for n in (jl, edo)},
         gained_over_u1=len(new_over_u1), gained_over_u1c=len(new_over_u1c), gained_over_u2=len(new_over_u2),
-        hard_pool_gained_over_u1=len(new_u2_over_u1),
-        soft_only_over_u1_and_u2=len(set(new_over_u1) - set(new_u2_over_u1)),
-        groups_gained_over_u1=len(soft_groups - u1_groups),
-        groups_gained_over_u2=len(soft_groups - complete_groups(u2)),
+        hard_pool_gained_over_u1=len(new_hard_over_u1), soft_only_over_u1_and_u2=len(soft_only),
+        groups_gained_over_u1=len(soft_groups - u1_groups), groups_gained_over_u2=len(soft_groups - complete_groups(u2)),
         conflicts=dict(u1_between_receivers=len(u1_conflicts), u1c_between_receivers=len(u1c_conflicts),
-                       u2_between_runs=len(u2_conflicts), soft_vs_u1_or_between_runs=len(soft_conflicts),
+                       u2_vs_u1_or_between_runs=len(u2_conflicts), soft_vs_u1_or_between_runs=len(soft_conflicts),
                        soft_coordinate_carrying_other_bytes_than_u1=len(conflict_over_u1)),
         gained_bytes_already_at_another_u1_coordinate=len(elsewhere),
-        gained_units_whose_bytes_are_in_either_receivers_own_data=sum(soft_set[k] in all_bytes for k in new_over_u1),
+        gained_units_whose_bytes_are_in_either_receivers_own_data=sum(soft_set[k] in own_bytes for k in new_over_u1),
         per_run=per_run,
         ratio_over_u1=ratio(len(new_over_u1), len(u1)), ratio_over_u1c=ratio(len(new_over_u1c), len(u1c)),
         ratio_over_u2=ratio(len(new_over_u2), len(u2)),
+        ratio_hard_pool_over_u1=ratio(len(new_hard_over_u1), len(u1)),
+        ratio_soft_only_over_u1=ratio(len(soft_only), len(u1)),
         ratio_groups_over_u1=ratio(len(soft_groups) - len(u1_groups), len(u1_groups)),
-        gained_coordinates=[list(k) for k in new_over_u1])
-    sums = block_sums(u1, new_over_u1)
-    return result, sums, dict(u1=u1, hard=hard, soft=soft, full=full, cold=cold, covered=cov, all_bytes=all_bytes)
+        gained_coordinates=[list(k) for k in new_over_u1], soft_only_coordinates=[list(k) for k in soft_only])
+    sums = dict(headline=block_sums(u1, new_over_u1), soft_only=block_sums(u1, soft_only),
+                hard_pool=block_sums(u1, new_hard_over_u1))
+    ctx = dict(u1=u1, hard=hard, covered=cov, own_bytes=own_bytes,
+               hard_bytes={du for u in hard_all.values() for du in u.values()},
+               hard_coordinates={k for u in hard.values() for k in u})
+    return result, sums, ctx
 
 
 def control_tables(pid, listname, ctx):
-    """Soft-gained units of each shifted-peer control (bytes absent from both receivers' own data and the hard pool)."""
+    """Soft-gained units of each shifted-peer control.
+
+    A unit counts only if its bytes are absent from both receivers' own transports (full and cold) and from the
+    hard-pool dump of the same list, so a displaced copy of existing content and the shift-invariant hard-pool units
+    are not credited. A control dump identical to the hard-pool dump holds no soft unit and is not salvaged.
+    """
     out = {}
-    cov = ctx["covered"]
-    hard_bytes = {du for h in ctx["hard"].values() for du in h.values()}
-    known = ctx["all_bytes"] | hard_bytes
+    known = ctx["own_bytes"] | ctx["hard_bytes"]
     for label in SHIFTS:
-        units, rows = {}, 0
+        units = {}
         for tag in ("left-jl", "left-edo"):
-            directory = OUT / pid / tag / listname / f"control-{label}"
-            if (directory / "transport" / "data_units.npz").exists():
-                for k, du in restrict(load_units(directory / "transport" / "data_units.npz"), cov).items():
+            path = OUT / pid / tag / listname / f"control-{label}" / "transport" / "data_units.npz"
+            if path.exists():
+                for k, du in restrict(load_units(path), ctx["covered"]).items():
                     units.setdefault(k, du)
-        gained_units = sorted(k for k, du in units.items() if du not in known)
-        by_coordinate_only = sorted(k for k in units if k not in ctx["u1"] and k not in
-                                    {k2 for h in ctx["hard"].values() for k2 in h})
-        out[label] = dict(units_with_new_bytes=len(gained_units), units_new_coordinate=len(by_coordinate_only),
-                          coordinates=[list(k) for k in gained_units])
+        new_bytes = sorted(k for k, du in units.items() if du not in known)
+        new_coordinate = sorted(k for k in units if k not in ctx["u1"] and k not in ctx["hard_coordinates"])
+        out[label] = dict(units_with_new_bytes=len(new_bytes), units_new_coordinate=len(new_coordinate),
+                          coordinates=[list(k) for k in new_bytes])
     return out
+
+
+def sum_dicts(dicts):
+    total = Counter()
+    for d in dicts:
+        total.update(d)
+    return dict(total)
+
+
+def run_record(pid, tag):
+    return json.loads((OUT / pid / tag / "run.json").read_text())
+
+
+def pair_report(pid, covered, listname):
+    """Everything one pair contributes to one pair list (units, groups, controls, rows, skip reasons)."""
+    tables, sums, ctx = pair_tables(pid, covered, listname)
+    boot = {key: bootstrap_ratio(value) for key, value in sums.items()}
+    tables["bootstrap"] = boot["headline"]
+    tables["bootstrap_soft_only"] = boot["soft_only"]
+    tables["bootstrap_hard_pool"] = boot["hard_pool"]
+    tables["kill_statement"] = kill_statement(boot["headline"]["point"], boot["headline"]["lo"], boot["headline"]["hi"])
+    runs = {t: run_record(pid, t) for t in ("left-jl", "left-edo")}
+    lists = {t: r["lists"][listname] for t, r in runs.items()}
+    tables["rows"] = {t: dict(l["row_table"], native_rows_left=runs[t]["left"]["native_rows"],
+                              native_rows_right=runs[t]["right"]["native_rows"], pairs=l["pairs"], tested=l["tested"])
+                      for t, l in lists.items()}
+    tables["skip_reasons"] = {t: l["skip_reasons"] for t, l in lists.items()}
+    tables["row_statuses"] = {t: l["statuses"] for t, l in lists.items()}
+    tables["soft_decoded_rows"] = {t: l["soft_decoded_rows"] for t, l in lists.items()}
+    tables["row_level_soft_gain_rows"] = {t: len(l["soft_gain_rows"]) for t, l in lists.items()}
+    tables["row_level_soft_gain_detail"] = {t: l["soft_gain_rows"] for t, l in lists.items()}
+    tables["a1_rows"] = {t: l.get("a1_rows") for t, l in lists.items()}
+    tables["a1_row_level_soft_gain_rows"] = {t: len(l.get("a1_soft_gain_rows", [])) for t, l in lists.items()}
+    tables["attempts"] = sum(l["attempts"] for l in lists.values())
+    ctl = control_tables(pid, listname, ctx)
+    for label in SHIFTS:
+        cs = [l["controls"][label] for l in lists.values()]
+        ctl[label].update(attempts=sum(c["attempts"] for c in cs), soft_gain_rows=sum(len(c["soft_gain_rows"]) for c in cs),
+                          valid_candidate_rows=sum(c["valid_candidate_rows"] for c in cs),
+                          identical_to_hard_pool_dump=[c["identical_to_hard_pool_dump"] for c in cs],
+                          skip_reasons=sum_dicts(c["skip_reasons"] for c in cs))
+    tables["controls"] = ctl
+    return tables, sums
 
 
 def aggregate(out_dir=RESULTS):
     out_dir.mkdir(exist_ok=True)
-    receipts = load_receipts()
-    spans, covered = pair_geometry(receipts)
-    covered_sets = [set(c) for c in covered.values()]
-    assert all(not (a & b) for i, a in enumerate(covered_sets) for b in covered_sets[i + 1:]), "pairs share a counter"
-    geometry = {pid: dict(recordings=PAIRS[pid], both_covered_counters=len(c), first_counter=min(c), last_counter=max(c),
-                          both_covered_airtime_s=round(len(c) * GROUP_S, 1),
-                          first_utc=dt.datetime.fromtimestamp(counter_time(min(c)) + WINDOW[0], dt.timezone.utc).isoformat(),
-                          last_utc=dt.datetime.fromtimestamp(counter_time(max(c)) + WINDOW[1], dt.timezone.utc).isoformat())
-                for pid, c in covered.items()}
-    headline = {"spans_utc": {n: [dt.datetime.fromtimestamp(s, dt.timezone.utc).isoformat(),
-                                 dt.datetime.fromtimestamp(e, dt.timezone.utc).isoformat()] for n, (s, e) in spans.items()},
-                "pairs": geometry, "lists": {}}
+    spans, covered = pair_geometry(load_receipts())
+    sets = [set(c) for c in covered.values()]
+    assert all(not (a & b) for i, a in enumerate(sets) for b in sets[i + 1:]), "two pairs share a counter"
+
+    def utc(t):
+        return dt.datetime.fromtimestamp(t, dt.timezone.utc).isoformat()
+
+    headline = dict(
+        spans_utc={n: [utc(s), utc(e)] for n, (s, e) in spans.items()},
+        pairs={pid: dict(recordings=PAIRS[pid], both_covered_counters=len(c), first_counter=min(c), last_counter=max(c),
+                         both_covered_airtime_s=round(len(c) * GROUP_S, 1), first_utc=utc(counter_time(min(c)) + WINDOW[0]),
+                         last_utc=utc(counter_time(max(c)) + WINDOW[1])) for pid, c in covered.items()},
+        lists={})
     for listname in LISTS:
-        per_pair, sums, controls = {}, {}, {}
+        per_pair, sums = {}, {}
         for pid in PAIRS:
-            tables, pair_sums, ctx = pair_tables(pid, covered[pid], listname)
-            tables["bootstrap"] = bootstrap_ratio(pair_sums)
-            tables["kill_statement"] = kill_statement(tables["bootstrap"]["point"], tables["bootstrap"]["lo"],
-                                                      tables["bootstrap"]["hi"])
-            runs = {t: json.loads((OUT / pid / t / "run.json").read_text()) for t in ("left-jl", "left-edo")}
-            tables["alignment"] = {t: dict(r["alignment"], a0_pairs=r["alignment"]["a0_pairs"]) for t, r in runs.items()}
-            tables["rows"] = {t: dict(r["lists"][listname]["row_table"], native_rows_left=r["left"]["native_rows"],
-                                      native_rows_right=r["right"]["native_rows"]) for t, r in runs.items()}
-            tables["skip_reasons"] = {t: r["lists"][listname]["skip_reasons"] for t, r in runs.items()}
-            tables["row_statuses"] = {t: r["lists"][listname]["statuses"] for t, r in runs.items()}
-            tables["soft_decoded_rows"] = {t: r["lists"][listname]["soft_decoded_rows"] for t, r in runs.items()}
-            tables["row_level_soft_gain_rows"] = {t: len(r["lists"][listname]["soft_gain_rows"]) for t, r in runs.items()}
-            tables["a1_rows"] = {t: r["lists"][listname].get("a1_rows") for t, r in runs.items()}
-            tables["a1_row_level_soft_gain_rows"] = {t: len(r["lists"][listname].get("a1_soft_gain_rows", []))
-                                                      for t, r in runs.items()}
-            tables["attempts"] = sum(r["lists"][listname]["attempts"] for r in runs.values())
-            ctl = control_tables(pid, listname, ctx)
-            for label in SHIFTS:
-                ctl[label].update(attempts=sum(r["lists"][listname]["controls"][label]["attempts"] for r in runs.values()),
-                                  soft_gain_rows=sum(len(r["lists"][listname]["controls"][label]["soft_gain_rows"])
-                                                     for r in runs.values()),
-                                  valid_candidate_rows=sum(r["lists"][listname]["controls"][label]["valid_candidate_rows"]
-                                                           for r in runs.values()),
-                                  skip_reasons=dict(sum((Counter(r["lists"][listname]["controls"][label]["skip_reasons"])
-                                                         for r in runs.values()), Counter())))
-            tables["controls"] = ctl
-            per_pair[pid] = tables
-            sums[pid] = pair_sums
-            tables.pop("gained_coordinates") if False else None
-        pooled_sums = merge_block_sums(*sums.values())
-        pooled = dict(units={k: sum(per_pair[p]["units"][k] for p in per_pair) for k in per_pair["p1"]["units"]},
-                      groups={k: sum(per_pair[p]["groups"][k] for p in per_pair) for k in per_pair["p1"]["groups"]},
-                      both_covered_counters=sum(per_pair[p]["both_covered_counters"] for p in per_pair))
-        for key in ("gained_over_u1", "gained_over_u1c", "gained_over_u2", "hard_pool_gained_over_u1",
-                    "soft_only_over_u1_and_u2", "groups_gained_over_u1", "groups_gained_over_u2", "attempts",
-                    "gained_bytes_already_at_another_u1_coordinate",
-                    "gained_units_whose_bytes_are_in_either_receivers_own_data"):
-            pooled[key] = sum(per_pair[p][key] for p in per_pair)
-        pooled["conflicts"] = {k: sum(per_pair[p]["conflicts"][k] for p in per_pair) for k in per_pair["p1"]["conflicts"]}
-        pooled["per_run"] = {t: {k: sum(per_pair[p]["per_run"][t][k] for p in per_pair)
-                                 for k in per_pair["p1"]["per_run"][t]} for t in ("left-jl", "left-edo")}
+            per_pair[pid], sums[pid] = pair_report(pid, covered[pid], listname)
+        keys = ("gained_over_u1", "gained_over_u1c", "gained_over_u2", "hard_pool_gained_over_u1", "soft_only_over_u1_and_u2",
+                "groups_gained_over_u1", "groups_gained_over_u2", "attempts", "gained_bytes_already_at_another_u1_coordinate",
+                "gained_units_whose_bytes_are_in_either_receivers_own_data", "both_covered_counters")
+        pooled = {k: sum(per_pair[p][k] for p in per_pair) for k in keys}
+        pooled["units"] = sum_dicts(per_pair[p]["units"] for p in per_pair)
+        pooled["groups"] = sum_dicts(per_pair[p]["groups"] for p in per_pair)
+        pooled["conflicts"] = sum_dicts(per_pair[p]["conflicts"] for p in per_pair)
+        pooled["per_run"] = {t: sum_dicts(per_pair[p]["per_run"][t] for p in per_pair) for t in ("left-jl", "left-edo")}
         pooled["ratio_over_u1"] = ratio(pooled["gained_over_u1"], pooled["units"]["u1"])
         pooled["ratio_over_u1c"] = ratio(pooled["gained_over_u1c"], pooled["units"]["u1c"])
         pooled["ratio_over_u2"] = ratio(pooled["gained_over_u2"], pooled["units"]["u2"])
         pooled["ratio_hard_pool_over_u1"] = ratio(pooled["hard_pool_gained_over_u1"], pooled["units"]["u1"])
         pooled["ratio_soft_only_over_u1"] = ratio(pooled["soft_only_over_u1_and_u2"], pooled["units"]["u1"])
         pooled["ratio_groups_over_u1"] = ratio(pooled["groups_gained_over_u1"], pooled["groups"]["u1"])
-        pooled["bootstrap"] = bootstrap_ratio(pooled_sums)
-        pooled["bootstrap_soft_only"] = None
+        for key, source in (("bootstrap", "headline"), ("bootstrap_soft_only", "soft_only"),
+                            ("bootstrap_hard_pool", "hard_pool")):
+            pooled[key] = bootstrap_ratio(merge_block_sums(*(sums[p][source] for p in sums)))
         pooled["kill_statement"] = kill_statement(pooled["bootstrap"]["point"], pooled["bootstrap"]["lo"],
                                                   pooled["bootstrap"]["hi"])
+        pooled["kill_statement_soft_only"] = kill_statement(
+            pooled["bootstrap_soft_only"]["point"], pooled["bootstrap_soft_only"]["lo"], pooled["bootstrap_soft_only"]["hi"])
         pooled["kill_condition_met"] = pooled["ratio_over_u1"] < KILL_RATIO
-        pooled["false_accept"] = dict(attempts=pooled["attempts"], per_attempt=FALSE_ACCEPT,
+        pooled["kill_condition_met_soft_only"] = pooled["ratio_soft_only_over_u1"] < KILL_RATIO
+        pooled["false_accept"] = dict(attempts=pooled["attempts"], probability_per_attempt=FALSE_ACCEPT,
                                       expected_false_accepts=pooled["attempts"] * FALSE_ACCEPT)
-        pooled["controls"] = {label: dict(
-            units_with_new_bytes=sum(per_pair[p]["controls"][label]["units_with_new_bytes"] for p in per_pair),
-            units_new_coordinate=sum(per_pair[p]["controls"][label]["units_new_coordinate"] for p in per_pair),
-            attempts=sum(per_pair[p]["controls"][label]["attempts"] for p in per_pair),
-            soft_gain_rows=sum(per_pair[p]["controls"][label]["soft_gain_rows"] for p in per_pair),
-            valid_candidate_rows=sum(per_pair[p]["controls"][label]["valid_candidate_rows"] for p in per_pair))
-            for label in SHIFTS}
+        pooled["controls"] = {label: {k: sum(per_pair[p]["controls"][label][k] for p in per_pair)
+                                      for k in ("units_with_new_bytes", "units_new_coordinate", "attempts", "soft_gain_rows",
+                                                "valid_candidate_rows")} for label in SHIFTS}
         pooled["controls_attempts_total"] = sum(c["attempts"] for c in pooled["controls"].values())
-        pooled["controls_false_accept_expected"] = pooled["controls_attempts_total"] * FALSE_ACCEPT
+        pooled["controls_expected_false_accepts"] = pooled["controls_attempts_total"] * FALSE_ACCEPT
+        pooled["rows"] = {t: sum_dicts(per_pair[p]["rows"][t] for p in per_pair) for t in ("left-jl", "left-edo")}
+        pooled["skip_reasons"] = {t: sum_dicts(per_pair[p]["skip_reasons"][t] for p in per_pair) for t in ("left-jl", "left-edo")}
         headline["lists"][listname] = dict(pooled=pooled, pairs=per_pair)
-        # per-pair files (all numbers the README quotes)
         for pid, tables in per_pair.items():
             (out_dir / f"pair-{pid}-{listname}.json").write_text(json.dumps(tables, indent=1, default=str) + "\n")
-    # A1 validation summary (the two chronologies of every pair)
-    a1 = {pid: {t: json.loads((OUT / pid / t / "run.json").read_text())["alignment"] for t in ("left-jl", "left-edo")}
-          for pid in PAIRS}
-    (out_dir / "alignment.json").write_text(json.dumps(a1, indent=1) + "\n")
+    # A1 validation (leave-one-out, extra rows, airtime) for both chronologies of every pair
+    a1 = {}
+    for pid in PAIRS:
+        a1[pid] = {}
+        airtime = len(covered[pid]) * GROUP_S
+        for tag in ("left-jl", "left-edo"):
+            al = run_record(pid, tag)["alignment"]
+            a1[pid][tag] = dict(al, a1_extra_airtime_s=round(al["a1_extra_rows"] * FRAME_S, 1),
+                                both_covered_airtime_s=round(airtime, 1),
+                                a1_extra_share_of_both_covered_airtime=al["a1_extra_rows"] * FRAME_S / airtime)
+    total = {tag: dict(interior=sum(a1[p][tag]["leave_one_out"]["interior"] for p in a1),
+                       predictable=sum(a1[p][tag]["leave_one_out"]["predictable"] for p in a1),
+                       hits=sum(a1[p][tag]["leave_one_out"]["hits"] for p in a1),
+                       a0_pairs=sum(a1[p][tag]["a0_pairs"] for p in a1),
+                       a1_extra_rows=sum(a1[p][tag]["a1_extra_rows"] for p in a1)) for tag in ("left-jl", "left-edo")}
+    airtime = sum(len(c) for c in covered.values()) * GROUP_S
+    for tag, t in total.items():
+        t["hit_rate"] = ratio(t["hits"], t["predictable"])
+        t["a1_extra_share_of_both_covered_airtime"] = t["a1_extra_rows"] * FRAME_S / airtime
+    (out_dir / "alignment.json").write_text(json.dumps(dict(pairs=a1, pooled=total, both_covered_airtime_s=airtime), indent=1) + "\n")
     lean = json.loads(json.dumps(headline, default=str))
     for listname in lean["lists"]:
-        for pid in lean["lists"][listname]["pairs"]:
-            lean["lists"][listname]["pairs"][pid].pop("gained_coordinates", None)
+        for tables in lean["lists"][listname]["pairs"].values():
+            for key in ("gained_coordinates", "soft_only_coordinates", "row_level_soft_gain_detail"):
+                tables.pop(key, None)
+            for c in tables["controls"].values():
+                c.pop("coordinates", None)
     (out_dir / "headline.json").write_text(json.dumps(lean, indent=1) + "\n")
     return headline
 
