@@ -1,8 +1,9 @@
 # Koryo Front probe, 2026-12-04 20:00–22:30 UTC: does a stream carry the DRM programme? (development)
 
 **This is development work and decides nothing.**
-- It follows [PLAN.md](PLAN.md). The recordings are development data in `work/streams/probe-2000/` and are not
-  committed. None of them may be used in a later registered test.
+- It follows [PLAN.md](PLAN.md). The recordings are development data. They are not in the code tree; part of
+  them is on the data branch `data-dec04-streams` (see Files). None of them may be used in a later registered
+  test.
 - Several of the analyses below were chosen after the data were seen, and each one is marked. The plan fixed
   only the first: per-segment comparisons with its reading rules.
 - An adversarial review (three fact-checkers, three critics) was applied. The re-checks it prompted are
@@ -538,5 +539,10 @@ The protocol would need to be registered before fresh sessions are recorded, as 
 - **Independent checks:** `probe-2000/checks/`. Scripts and small outputs from the four checks, the
   session-wide sweep and the re-checks after the review. Feature files are not kept. The scripts' paths point
   at this folder; they were run from a scratch copy of it.
-- **Scripts:** `analyse_probe.py`, `session_search.py` (flat-window guard added after the run) and
-  `drm_lag_cluster.py`.
+- **Scripts:** `start_probe.sh` (with `hls_record.py`) recorded the probe; `analyse_probe.py` (with
+  `am_line.py` and `compare_envelopes.py`), `session_search.py` (flat-window guard added after the run) and
+  `drm_lag_cluster.py` analysed it.
+- **Data:** the data branch `data-dec04-streams` holds the keyed DRM renders, the line0 and −55 Hz AM audio,
+  the KCBS-3 and Pyongyang FM captures, every receipt, and the I/Q of the 10 recordings that overlap
+  22:00–22:30 UTC (packed by `pack_streams.py`; its `restore_probe.py` rebuilds this probe's directory).
+  The rest of the I/Q was not kept.

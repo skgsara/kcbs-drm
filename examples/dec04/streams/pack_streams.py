@@ -40,7 +40,7 @@ PROBE = ROOT/'work/streams/probe-2000'
 PROBE_RESTORE = Path(__file__).resolve().parent/'restore_probe.py'
 RESTORE_REF = 'origin/data-dec04-capture:restore.py'  # git show; fetch that branch by name first
 SPAN = (datetime(2026, 12, 4, 22, 0, tzinfo=timezone.utc), datetime(2026, 12, 4, 22, 30, tzinfo=timezone.utc))
-MIN_OVERLAP_S = 120
+MIN_OVERLAP_S = 60  # keeps the two short Edogawa files (110 and 117 s); drops the JL1EDU files ending 22:00:54
 AM_LINES = ['line0', 'line-55']
 KCBS_SAMPLE = 20
 
@@ -130,7 +130,9 @@ def main():
     (stage/'.gitignore').write_text('*.wav\n')
     table = '\n'.join(f'| `{r["recording"]}` | {r["started"]} | {r["seconds"]} | {r["overlap_s"]} | {r["parts"]} | '
                       f'`{r["pcm"]}…` |' for r in rows)
-    (stage/'README.md').write_text(README.format(table=table, n_iq=len(rows), min_ov=MIN_OVERLAP_S))
+    rest_gb = round(sum(w.stat().st_size for w in (PROBE/'iq').glob('*.wav')
+                        if not (stage/'iq'/w.stem).is_dir())/1e9, 1)
+    (stage/'README.md').write_text(README.format(table=table, n_iq=len(rows), min_ov=MIN_OVERLAP_S, rest_gb=rest_gb))
     lines = sorted(f'{digest(p)}  {p.relative_to(stage)}' for p in stage.rglob('*')
                    if p.is_file() and p.name != 'MANIFEST.sha256')
     (stage/'MANIFEST.sha256').write_text('\n'.join(lines) + '\n')
@@ -160,7 +162,7 @@ registered, and none of it may serve as fresh data for a confirmatory test.
 - `iq/<recording>/`: the raw I/Q of the {n_iq} recordings (6140 and 6100 kHz, both receivers) that overlap
   22:00–22:30 UTC by at least {min_ov} s: `part-NN.flac` (300 s parts of the signed 16-bit stereo I/Q at 48 kHz),
   `parts.json`, `receipt.json` (the recorder's receipt) and `timing.csv.gz` (packet timing). The rest of the
-  probe's I/Q (about 4.4 GB) was not packed.
+  probe's I/Q ({rest_gb} GB as WAV) was not packed.
 - `iq-receipts/`: every recording's receipt, packed or not, so that the whole session's timing is on record.
 - `flac.json`: for every FLAC in `keyed/` and `amwav/`, the original WAV's rate, frames and PCM SHA-256.
 - `restore.py` (as on `data-dec04-capture`) and `restore_probe.py`.
