@@ -33,9 +33,10 @@ better, 1.0 = clean) is the speech scale.
 > sounds good." **M2 stays an ongoing research goal**, and dedicated M2 solver spend (further TCX20 solver work,
 > roles 2–3, the two-signal mode) is **on hold**. Speech and the codec-free/key-free layers are unaffected by this.
 
-> **M1 freeze drafted + blind re-listen (owner, 2026-12-05 evening).** The M1 protocol is drafted for freeze:
-> [`M1-protocol-2026-12-05.md`](M1-protocol-2026-12-05.md) (DRAFT, pending owner sign-off + the registered
-> capture). It fixes M1 as a **live receiver at a 3-5 s playout latency**, reports coverage as three numbers
+> **M1 protocol FROZEN + blind re-listen (owner sign-off, 2026-12-05).** The M1 protocol is frozen:
+> [`M1-protocol-2026-12-05.md`](M1-protocol-2026-12-05.md) (owner signed off 2026-12-05; the registered
+> capture is measured against it next, not yet run). It fixes M1 as a **live receiver at a 3-5 s playout
+> latency**, reports coverage as three numbers
 > per class (received, keyed|received, committed|keyed), and -- because the owner's blind re-listen showed both
 > metrics rank the fallback arms opposite to the ear -- makes conditions 2-3 **listening checks** for fallback
 > arms (hidden reference + floor anchor in every listen, tie = pass, fine differences out of scope). The blind
