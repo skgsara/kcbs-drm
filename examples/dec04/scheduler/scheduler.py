@@ -266,6 +266,9 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if not (a.recording or a.keyed or a.transport):
         ap.error('give a recording, --keyed or --transport')
+    if a.transport and len({Path(t).resolve() for t in a.transport}) != len(a.transport):
+        # keyed_listen.py refuses it too, but only after this script has made OUT and started the child
+        ap.error('--transport names the same directory twice')
     cfg = Config(gate=a.gate, role1_gain=None if a.role1_gain == 'auto' else a.role1_gain == 'on')
     need_solvers = cfg.gate != 'none' or cfg.use_role1_gain
     if a.hidden and not need_solvers:

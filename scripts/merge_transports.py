@@ -22,6 +22,14 @@ from group_store import GroupStore  # noqa: E402
 # The rule lives in group_store.GroupStore (first copy wins within an input; differing copies across inputs
 # are all dropped; the result does not depend on input order). keyed_listen.py --transport A --transport B
 # applies the same store. The module docstring above is the usage text and is kept byte-for-byte.
+#
+# Validation is STRICTER than the old script's: GroupStore.add() raises ValueError for a phase outside 0..2, a
+# du that is not uint8 or not 716 bytes, and a counter >= 2**32 (or < 0); the old script passed such rows
+# through unchecked (it would write a phase 3, or a du of another length, into OUT). No real transport is
+# affected: salvage_msc_packets.py (lines 176-179, the writer of every data_units.npz this merges) saves
+# uint32 counters, uint8 phases from its 0/1/2 assignment and uint8 du reshaped to N x 716. The error comes
+# after OUT has been created, as every error after the mkdir always did here. Pinned by
+# test_merge_transports.test_invalid_rows_are_rejected_unlike_the_old_script.
 
 
 def main():

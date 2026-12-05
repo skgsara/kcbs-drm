@@ -12,7 +12,8 @@ Steps, all from the one recording:
      wins within a receiver; a unit that two receivers hold with different bytes is dropped) into
      OUT/merged-transport/ (data_units.npz and merge.json) and decodes that; report.json then records
      the merge under 'merge' and its 'transport' is the merged directory. One --transport: no merge,
-     no extra file. A recording argument is ignored when --transport is given;
+     no extra file. A recording argument is ignored when --transport is given (a warning on stderr
+     names it: 'keyed_listen.py --transport A B OUT' decodes A only; B needs its own --transport);
   2. group_text_keys.py recovers ks[0..15] for each group from its own text tails, with the frozen
      acceptance rule (role-0 EVS audit and margin);
   3. every 20 ms slot of the received timeline is written to one ITU-T G.192 stream:
@@ -158,8 +159,15 @@ def main():
     ap.add_argument('--model', default=str(MODEL))
     ap.add_argument('--decoder', default=str(DECODER))
     a = ap.parse_args()
+    if a.transport and a.recording:
+        print(f"warning: ignoring the positional argument {a.recording!r}: it is read as a recording, but "
+              f"--transport was given, so only the --transport directories are decoded ({', '.join(a.transport)}). "
+              f"If {a.recording!r} is a transport directory, put --transport in front of it.", file=sys.stderr)
     if a.transport and len({Path(t).resolve() for t in a.transport}) != len(a.transport):
         ap.error('--transport names the same directory twice')
+    for t in a.transport or ():                 # before OUT exists, so a failed run leaves no empty OUT behind
+        if not (Path(t)/'data_units.npz').is_file():
+            ap.error(f'--transport {t}: no data_units.npz in that directory')
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=False)
     merge = None

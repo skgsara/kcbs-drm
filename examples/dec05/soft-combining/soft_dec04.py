@@ -7,6 +7,8 @@
     work/venv311/bin/python examples/dec05/soft-combining/soft_dec04.py aggregate  # tables, bootstrap, kill statement
     work/venv311/bin/python examples/dec05/soft-combining/soft_dec04.py crosscheck # plain-set recomputation of the pooled counts
     work/venv311/bin/python examples/dec05/soft-combining/soft_dec04.py supplement-iterations  # not in PLAN.md
+    work/venv311/bin/python examples/dec05/soft-combining/soft_dec04.py alignment-control      # whole-alignment negative control
+    work/venv311/bin/python examples/dec05/soft-combining/soft_dec04.py a1-evidence            # evidence for A1 other than leave-one-out
 
 The frozen pieces are composed, never edited: drm_diversity.read_site / map_blocks / soft_candidates / resolve_row,
 drm_row_alignment.witnessed_pairs, drm_msc_cells.combine / decode and the repo's ordinary parser
@@ -44,7 +46,10 @@ FRAME_S = 0.4                 # one native row = one 400 ms DRM frame
 BLOCK_S = 60.0                # bootstrap cluster length
 RESAMPLES, SEED = 2000, 20261205
 KILL_RATIO = 0.10
-FALSE_ACCEPT = 2.0 ** -32     # packet CRC16 then whole-DU CRC16
+PACKET_SLOTS = 4
+# Upper bound per attempt: a wrong candidate can be accepted only through the packet slots it adds (at most four per
+# row), each of which must pass its packet CRC16 and then the whole-DU CRC16: at most 2^-32 per slot.
+FALSE_ACCEPT = PACKET_SLOTS * 2.0 ** -32
 SHIFTS = {"block_minus1": (-1, 0), "block_plus1": (1, 0), "cell_minus1": (0, -1), "cell_plus1": (0, 1)}
 LISTS = ("A0", "A01")         # A0 = published witnessed pairs; A01 = A0 plus the A1 interval fill
 
@@ -164,6 +169,16 @@ def gained(base, other):
     new = sorted(k for k in other if k not in base)
     conflict = sorted(k for k in other if k in base and base[k] != other[k])
     return new, conflict
+
+
+def unmerged_conflicts(base, runs):
+    """Coordinates where each run's own unit set carries other bytes than `base`, compared BEFORE any union.
+
+    `union_units(base, run)` lets `base` win, so a conflict counted after it ("gained(base, merged)") is 0 by
+    construction. Returns ({run: coordinates}, sorted union of those coordinates).
+    """
+    per_run = {name: gained(base, units)[1] for name, units in runs.items()}
+    return per_run, sorted(set().union(*per_run.values()))
 
 
 def block_id(counter):
@@ -595,7 +610,8 @@ def pair_tables(pid, covered, listname):
     u2_alone, _ = union_units(*hard.values())
     u2, u2_conflicts = union_units(u1, *hard.values())
     soft_set, soft_conflicts = union_units(u1, *soft.values())
-    new_over_u1, conflict_over_u1 = gained(u1, soft_set)
+    new_over_u1, _ = gained(u1, soft_set)       # the conflict half of gained(u1, soft_set) is 0 by construction (U1 wins)
+    soft_vs_u1, soft_vs_u1_union = unmerged_conflicts(u1, soft)
     new_over_u2, _ = gained(u2, soft_set)
     new_hard_over_u1, _ = gained(u1, u2)
     new_over_u1c, _ = gained(u1c, soft_set)
@@ -611,8 +627,8 @@ def pair_tables(pid, covered, listname):
     for t in runs:
         s, _ = union_units(u1, soft[t])
         h, _ = union_units(u1, hard[t])
-        new, conflict = gained(u1, s)
-        per_run[t] = dict(soft_units=len(s), soft_gained_over_u1=len(new), soft_conflicts_with_u1=len(conflict),
+        new, _ = gained(u1, s)
+        per_run[t] = dict(soft_units=len(s), soft_gained_over_u1=len(new), soft_conflicts_with_u1=len(soft_vs_u1[t]),
                           hard_pool_units=len(h), hard_pool_gained_over_u1=len(gained(u1, h)[0]),
                           soft_gained_over_hard_pool=len(gained(h, s)[0]))
     own_bytes = {du for m in (full_all, cold_all) for u in m.values() for du in u.values()}
@@ -632,7 +648,7 @@ def pair_tables(pid, covered, listname):
         groups_gained_over_u1=len(soft_groups - u1_groups), groups_gained_over_u2=len(soft_groups - complete_groups(u2)),
         conflicts=dict(u1_between_receivers=len(u1_conflicts), u1c_between_receivers=len(u1c_conflicts),
                        u2_vs_u1_or_between_runs=len(u2_conflicts), soft_vs_u1_or_between_runs=len(soft_conflicts),
-                       soft_coordinate_carrying_other_bytes_than_u1=len(conflict_over_u1)),
+                       soft_coordinate_carrying_other_bytes_than_u1=len(soft_vs_u1_union)),
         gained_bytes_already_at_another_u1_coordinate=len(elsewhere),
         gained_units_whose_bytes_are_in_either_receivers_own_data=sum(soft_set[k] in own_bytes for k in new_over_u1),
         per_run=per_run,
@@ -767,7 +783,8 @@ def aggregate(out_dir=RESULTS):
             pooled["bootstrap_soft_only"]["point"], pooled["bootstrap_soft_only"]["lo"], pooled["bootstrap_soft_only"]["hi"])
         pooled["kill_condition_met"] = pooled["ratio_over_u1"] < KILL_RATIO
         pooled["kill_condition_met_soft_only"] = pooled["ratio_soft_only_over_u1"] < KILL_RATIO
-        pooled["false_accept"] = dict(attempts=pooled["attempts"], probability_per_attempt=FALSE_ACCEPT,
+        pooled["false_accept"] = dict(attempts=pooled["attempts"], packet_slots=PACKET_SLOTS,
+                                      probability_per_attempt=FALSE_ACCEPT,
                                       expected_false_accepts=pooled["attempts"] * FALSE_ACCEPT)
         pooled["controls"] = {label: {k: sum(per_pair[p]["controls"][label][k] for p in per_pair)
                                       for k in ("units_with_new_bytes", "units_new_coordinate", "attempts", "soft_gain_rows",
@@ -872,15 +889,41 @@ def supplement_iterations(decoder, iterations=(1, 2, 4)):
     return report
 
 
+def crosscheck_counts(u1, soft_runs, hard_runs):
+    """One pair's pooled counts by plain set arithmetic, without the helpers above.
+
+    `soft_runs` / `hard_runs` map each chronology to its own unit set (already restricted to both-covered counters).
+    The chronologies are compared with U1 one at a time and with each other, never merged first: merging by
+    `dict.update` would let the second chronology overwrite the bytes of the first and hide a disagreement.
+    """
+    soft_keys = set(u1).union(*soft_runs.values())
+    hard_keys = set(u1).union(*hard_runs.values())
+    runs = list(soft_runs.values())
+    return Counter(
+        covered_units_u1=len(u1), soft=len(soft_keys), gained_over_u1=len(soft_keys - set(u1)),
+        gained_over_u2=len(soft_keys - hard_keys),
+        byte_disagreements_with_u1=sum(u1[k] != units[k] for units in runs for k in set(u1) & set(units)),
+        byte_disagreements_between_chronologies=sum(a[k] != b[k] for i, a in enumerate(runs) for b in runs[i + 1:]
+                                                    for k in set(a) & set(b)),
+        complete_groups_u1=len({c for c, _ in u1 if all((c, q) in u1 for q in range(3))}),
+        complete_groups_soft=len({c for c, _ in soft_keys if all((c, q) in soft_keys for q in range(3))}))
+
+
+CROSSCHECK_SCOPE = ("aggregation arithmetic and the both-covered window only: it re-reads the salvage outputs of the "
+                    "runs and recomputes the pooled counts; it does not re-run or re-check the combine, resolve_row or "
+                    "salvage pipeline that produced those outputs")
+
+
 def crosscheck():
     """Recompute the pooled unit counts with plain set arithmetic straight from the files, without the helpers above.
 
     Both-covered is re-derived per unit from the receipts (no covered_counters); SOFT, U2 and U1 are plain sets of
-    coordinates read from the salvage outputs; the result must equal results/headline.json exactly.
+    coordinates read from the salvage outputs; the result must equal results/headline.json exactly. Scope: see
+    CROSSCHECK_SCOPE (it is a check of the aggregation, not of the soft-combining pipeline).
     """
     receipts = load_receipts()
     headline = json.loads((RESULTS / "headline.json").read_text())
-    out = {}
+    out = dict(scope=CROSSCHECK_SCOPE)
     for listname in LISTS:
         total = Counter()
         for pid, (jl, edo) in PAIRS.items():
@@ -896,26 +939,17 @@ def crosscheck():
                         if inside((int(c), int(p)))}
 
             u1 = {**coordinates(FULL / jl / "rx/transport/data_units.npz"), **coordinates(FULL / edo / "rx/transport/data_units.npz")}
-            soft = {}
-            hard = {}
-            for tag in ("left-jl", "left-edo"):
-                soft.update(coordinates(OUT / pid / tag / listname / "soft/transport/data_units.npz"))
-                hard.update(coordinates(OUT / pid / tag / listname / "hard/transport/data_units.npz"))
-            soft_all, hard_all = {**soft, **u1}, {**hard, **u1}
-            total["covered_units_u1"] += len(u1)
-            total["soft"] += len(soft_all)
-            total["gained_over_u1"] += len(set(soft_all) - set(u1))
-            total["gained_over_u2"] += len(set(soft_all) - set(hard_all))
-            total["byte_disagreements_with_u1"] += sum(u1[k] != soft[k] for k in set(u1) & set(soft))
-            total["complete_groups_u1"] += len({c for c, _ in u1 if all((c, q) in u1 for q in range(3))})
-            total["complete_groups_soft"] += len({c for c, _ in soft_all if all((c, q) in soft_all for q in range(3))})
+            runs = {tag: OUT / pid / tag / listname for tag in ("left-jl", "left-edo")}
+            soft = {tag: coordinates(d / "soft/transport/data_units.npz") for tag, d in runs.items()}
+            hard = {tag: coordinates(d / "hard/transport/data_units.npz") for tag, d in runs.items()}
+            total.update(crosscheck_counts(u1, soft, hard))
         pooled = headline["lists"][listname]["pooled"]
         expected = dict(covered_units_u1=pooled["units"]["u1"], soft=pooled["units"]["soft"],
                         gained_over_u1=pooled["gained_over_u1"], gained_over_u2=pooled["gained_over_u2"],
-                        byte_disagreements_with_u1=0, complete_groups_u1=pooled["groups"]["u1"],
-                        complete_groups_soft=pooled["groups"]["soft"])
+                        byte_disagreements_with_u1=0, byte_disagreements_between_chronologies=0,
+                        complete_groups_u1=pooled["groups"]["u1"], complete_groups_soft=pooled["groups"]["soft"])
         out[listname] = dict(recomputed=dict(total), headline_json=expected, equal=dict(total) == expected)
-    out["all_equal"] = all(v["equal"] for v in out.values())
+    out["all_equal"] = all(v["equal"] for k, v in out.items() if k in LISTS)
     return out
 
 
@@ -944,7 +978,7 @@ def main():
     elif args.command == "crosscheck":
         report = crosscheck()
         (RESULTS / "crosscheck.json").write_text(json.dumps(jsonable(report), indent=1) + "\n")
-        print(json.dumps(report["all_equal"]), json.dumps({k: v["recomputed"] for k, v in report.items() if k != "all_equal"}))
+        print(json.dumps(report["all_equal"]), json.dumps({k: report[k]["recomputed"] for k in LISTS}))
     elif args.command == "supplement-iterations":
         report = supplement_iterations(args.decoder.resolve())
         (RESULTS / "supplement-mlc-iterations.json").write_text(json.dumps(jsonable(report), indent=1) + "\n")
