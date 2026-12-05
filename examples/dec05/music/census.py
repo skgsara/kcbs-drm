@@ -162,8 +162,17 @@ def main():
                     help='Dec-4 keyed transport dirs (mode-byte ceiling)')
     a = ap.parse_args()
     t0 = time.time()
+    import hashlib
+    prov = {}
+    for _, (path, _b) in DEV.items():
+        p = ROOT / path
+        if p.exists():
+            prov[path] = hashlib.sha256(p.read_bytes()).hexdigest()
+    probe = ROOT / 'work/a3h/tcx20/probe/tcx_probe'
+    if probe.exists():
+        prov['tcx_probe'] = hashlib.sha256(probe.read_bytes()).hexdigest()
     out = dict(experiment='eligibility-ceiling census (PLAN.md Experiment 1)',
-               plan='examples/dec05/music/PLAN.md', captures={})
+               plan='examples/dec05/music/PLAN.md', provenance=prov, captures={})
     with TcxPool(2) as tp:
         for cap, (path, band) in DEV.items():
             c = census_capture(tp, str(ROOT / path))

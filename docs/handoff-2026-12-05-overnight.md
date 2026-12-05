@@ -17,13 +17,16 @@
   M2 (the 25% line) stays a research goal. **Eligibility is not the binding constraint** — it is a
   ceiling that assumes a perfect gate-accepted solver with full `j0..j10` evidence, which does not
   exist. The gap is evidence and solver capability *inside* eligible groups.
-- **E2 — roles 2–3 front end on role-1 real geometry → STOP.** Pooled over 907 real role-1 roles,
-  truth-in-set at K=64 is **24.3%** (3205 28.9%, 6140 8.7%), far below the 40% kill line. The binding
-  factor is **j3 (IGF continuity)**, the design's unmeasured `q3`: top-2 only 47.2%. Even an **oracle
-  j3** (perfect prior) gives only 53.1% at K=64 — below the 70% build threshold. **Decision: stop
-  TCX20 roles 2–3, do not build the checkpointed probe.** This matches the memo's ranking (roles 2–3
-  were rank 4, gated behind exactly this test) and frees the budget for the coverage floor, HQ in
-  HQ-rich roles, and the free-truth decode.
+- **E2 — roles 2–3 front end on role-1 real geometry → STOP (do not build now).** Pooled over 821
+  accepted role-1 roles, truth-in-set at K=64 is **25.1%** (3205 29.8%, 6140 9.8%), below the 40% kill
+  line. The binding factor is **j3 (IGF continuity)**, the design's unmeasured `q3`: top-2 only 46.8%.
+  A *perfect* j3 (oracle) gives 57.7% at K=64 — below the 70% build threshold, so the probe is not
+  worth building; but 57.7% sits in the design's 40–70% "one redesign" band, so roles 2–3 are a
+  **redesign candidate (needs a dedicated IGF prior), not dead**. **Decision: stop TCX20 roles 2–3 and
+  do not build the checkpointed probe; reopen only if an IGF prior lifts `q3`.** Frees the budget for
+  the coverage floor, HQ in HQ-rich roles, and the free-truth decode. *(Numbers are post-review: the
+  j2-extraction and wrong-key-exclusion bugs the review found were fixed and E2 re-run; the verdict is
+  unchanged.)*
 - **E3 — coverage floor, foundation laid.** Real gap patterns extracted: DEV coverage 0.96–1.00 with
   short gaps; **single-receiver Dec-4 coverage 0.24–0.69 with concealed-gap bursts up to 187 groups
   (~3.7 min)**; merged-2200 0.52. Confirms the memo's "fades are bursty": the gap model for any
@@ -60,9 +63,10 @@ slightly under-count). ctx-HM for roles 2–3 is bounded (est = group roles-0–
 
 Full writeup: `examples/dec05/music/ROLES23.md`. Role 1 is the only hidden role with broadcast truth
 (`ks[11..15]`); its same-cycle role-0 reference is a *better* geometry than roles 2–3, so the STOP
-transfers conservatively. j0 header exact 0.998; j2 LTP in-set 0.830; **j3 IGF top-2 0.472**; j4 top-4
-0.557 (shuffled control 0.179). Empirical joint (no independence assumption): K=64 **0.243**, K=256
-0.323; oracle-j3 K=64 0.531, K=256 0.681.
+transfers conservatively. j0 header exact 0.998; j2 LTP in-set 0.889; **j3 IGF top-2 0.468**; j4 top-4
+0.565 (shuffled control 0.177). Empirical joint (no independence assumption): K=64 **0.251**, K=256
+0.328; oracle-j3 K=64 0.577, K=256 0.739. The pre-registered LSF chooser for the 14 invisible bits was
+**not** run (deferred with roles 2–3).
 
 ## What's next (in memo-ranked order, budget freed by the E2 STOP)
 
@@ -106,5 +110,33 @@ transfers conservatively. j0 header exact 0.998; j2 LTP in-set 0.830; **j3 IGF t
 
 ## Review outcome
 
-*(To be appended when the adversarial review workflow completes; this handoff was committed while it
-ran so no work was left untracked. Check `git log` for a follow-up commit titled "music review:".)*
+An adversarial review workflow (4 reviewers over E1-metric, E2-geometry, hygiene, conclusions; each
+finding then verified by an independent agent; 27 agents, read-only) ran over the E1/E2 code, metrics
+and conclusions. **Both headline decisions survived** — E1 not-killed and E2 STOP are robust — but it
+found two real E2 code bugs and several framing fixes, all now applied:
+
+- **E2 bug — j2 LTP mask extraction was bit-reversed** (used `V&0x1F`/`(V>>5)&3` instead of
+  `(V>>3)&0x1F`/`(V>>1)&3`; symptom: `j2_gain_rank==1` for every row). Fixed and E2 re-run. Corrected
+  j2 in-set 0.889 (was a vacuous 0.830); the binding factor (j3) and the verdict are unchanged.
+- **E2 bug — the wrong-key exclusion was a dead no-op** (`gi in bad` compared a 0-based array index to
+  capture counters, so nothing was excluded). Fixed to match by counter; also added an accepted-key
+  truth gate. Pooled joint K=64 moved 0.243 → 0.251 (STOP unchanged).
+- **E1 — the `0xF8` LR proxy direction was backwards** in the plan and script (labelled an upper-bound
+  over-count; it actually under-counts by ~2%). Corrected in `census.py`, `CENSUS.md`, and a dated
+  correction appended to the pre-registered `PLAN.md` (kill threshold untouched).
+- **E1 — base mismatch disclosed.** The 86/66/53% are word-shares; the memo's 70–80% commit target is
+  in role-groups (eligibility ~47%/32% there). This is now stated, with the harder-role ceiling
+  T8∪H13 = 73%/41%.
+- **E2 — oracle-j3 overclaim corrected.** The earlier draft said "the STOP does not hinge on the IGF
+  proxy." The oracle-j3 bound (57.7% at K=64) is below the 70% *build* line but above the 40% *kill*
+  line, so it settles "do not build now," not "roles 2–3 are dead." ROLES23.md now classifies roles
+  2–3 as a **redesign candidate needing a dedicated IGF prior**, the one measured lever that could
+  reopen them.
+- **Hygiene — provenance.** Input and probe SHA-256 hashes are now recorded in both
+  `roles23_frontend.json` and `census.json`. The sealed-tree isolation and truth-usage checks passed
+  with no findings; the PLAN was confirmed committed before any result.
+- **E2 — LSF chooser not implemented.** The pre-registered LSF-continuity chooser for the 14 invisible
+  bits was not run; ROLES23.md now says so and defers it with roles 2–3.
+
+Review fixes are in commits titled `music review fixes …`. The full verified findings are in the
+workflow result (not committed; 23 confirmed findings, 1 flagged fix-now).

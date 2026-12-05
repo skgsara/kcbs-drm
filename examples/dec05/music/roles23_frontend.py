@@ -81,24 +81,32 @@ def main():
     a = ap.parse_args()
     t0 = time.time()
     rng = np.random.default_rng(23)
-    # wrong-key groups to exclude
+    # wrong-key groups to exclude (keys are capture COUNTERS, not array indices)
+    import hashlib
     bad = set()
+    prov = {}
     for p in ['work/a3h/tcx20/results/wrong_key_check.json']:
         q = ROOT / p
         if q.exists():
             bad |= set(int(g) for g in json.loads(q.read_text()).get('groups', []))
+            prov[p] = hashlib.sha256(q.read_bytes()).hexdigest()
+    probe = ROOT / 'work/a3h/tcx20/probe/tcx_probe'
+    if probe.exists():
+        prov['tcx_probe'] = hashlib.sha256(probe.read_bytes()).hexdigest()
     out = dict(experiment='roles 2-3 front end on role-1 real geometry (PLAN.md Exp 2)',
-               excluded_wrong_key_groups=sorted(bad), min_cycles=a.min_cycles, captures={})
+               excluded_wrong_key_counters=sorted(bad), min_cycles=a.min_cycles,
+               truth_gate='accepted (devset key-acceptance flag)', provenance=prov, captures={})
     allrows = []
     with TcxPool(2) as tp:
         for cap, (path, band) in DEV.items():
             z = np.load(ROOT / path, allow_pickle=True)
             du, ks, modes = z['du'], z['ks'], z['modes']
-            crc_ok = None
-            # build cases
+            counters, accepted = z['counters'].astype(np.int64), z['accepted'].astype(bool)
+            prov[path] = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
+            # build cases: exclude wrong-key counters, require the group's key accepted (valid truth)
             cases = []
             for gi in range(len(du)):
-                if gi in bad:
+                if int(counters[gi]) in bad or not accepted[gi]:
                     continue
                 f = group_frames_from_du(du[gi]).copy()
                 f[0::4, 1 + KEYED] ^= ks[gi][:11]
@@ -148,9 +156,11 @@ def main():
                 else:
                     dlag = np.minimum(np.abs(lagc[:, on] - lag0[on][None]), 32).sum(1)   # (256,)
                     dgain = np.abs(gainc[:, on] - gain0[on][None]).sum(1)
-                    # distinct lag masks: the candidate delta on j2 low-5 bits (b0..b4)
-                    lagmask = np.arange(256) & 0x1F
-                    gainmask = (np.arange(256) >> 5) & 0x3
+                    # distinct lag/gain masks from the j2-byte XOR delta.  j2 is read MSB-first as
+                    # lag-low-5 (byte bits b7..b3), gain (b2,b1), ctx-HM (b0): per the README layout,
+                    # design.md and dec_prm.c.  So lag delta = (V>>3)&0x1F, gain = (V>>1)&3, ctxhm = V&1.
+                    lagmask = (np.arange(256) >> 3) & 0x1F
+                    gainmask = (np.arange(256) >> 1) & 0x3
                     # best (min) continuity per distinct mask value
                     lag_by = {m: dlag[lagmask == m].min() for m in range(32)}
                     gain_by = {m: dgain[gainmask == m].min() for m in range(4)}
