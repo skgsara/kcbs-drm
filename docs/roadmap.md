@@ -24,6 +24,13 @@ below are **development** measurements unless marked registered; the sealed TEST
 Equivalent i.i.d. frame erasure (lower is better) is the music scale from the A1 harness; eSTOI (higher is
 better, 1.0 = clean) is the speech scale.
 
+> **Ship-bar decision (owner, 2026-12-05).** Good IQ-only *music* (M2 = 25% equivalent erasure) is not reachable
+> this winter for either family (TCX20 `j9` unverifiable + roles 2–3 stopped; HQ whole-role acceptance broken;
+> Mythos Q0, [`consult/mythos-evening-reply-2026-12-05.md`](consult/mythos-evening-reply-2026-12-05.md)). The
+> **shippable bar is M1** — music handled deliberately, safely and measured (the six M1 conditions), *not* "music
+> sounds good." **M2 stays an ongoing research goal**, and dedicated M2 solver spend (further TCX20 solver work,
+> roles 2–3, the two-signal mode) is **on hold**. Speech and the codec-free/key-free layers are unaffected by this.
+
 | class | share of frames | bar | where it stands today |
 |---|---|---|---|
 | **Role 0 (any class)** | 25% (1 slot in 4) | exact wherever the group is keyed | **met** where keyed: text-tail solver keys 93.8% of complete groups on sealed TEST, 0 adjudicated errors |
