@@ -203,6 +203,19 @@ Run with `work/venv311/bin/python`. The keyed directories are `scripts/keyed_lis
 (`data-dec04-streams`); their streams reproduce the packed hashes. v3 runs are
 `examples/dec03/live-v2/hidden_listen_v2.py KEYED OUT --model work/dec03-rerank/model-v3-signed-nostatic.pkl`.
 
+## Music is not covered yet
+
+On December 4, the received complete groups at 22:00–22:27 UTC are 96–99% ACELP (speech-coder) words,
+so everything above measures speech. v3 changes only ACELP words of the hidden roles. TCX20 and HQ
+(transform) words, which EVS uses for music and other non-speech audio, stay concealed in roles 1–3.
+Only role 0, one word in four, is exact. Across earlier broadcasts the word mix was about 35% ACELP,
+35% TCX20 and 27% HQ. The December 3 keyed listener left music where it was (14.28 dB, worse than 75%
+equivalent erasure). A1 found near misses in TCX20 worse than concealment and HQ needing bytes 1–5
+exact. Listen: [21:59:10 UTC music, keyed render](listen/keyed-music-215910.flac). Only 12% of its
+slots are exact words: partial reception, then concealment of roles 1–3. v3's render is identical
+here. The stream reference fits only two music groups (22:03:32–22:03:37) in these recordings, too few
+to measure. Labelling TCX20/HQ keys needs a reference period with music (item 4 of the next steps).
+
 ## Limits
 
 - One evening, one programme, about 26 minutes of near-live carriage. Speech-heavy; music not assessed.
