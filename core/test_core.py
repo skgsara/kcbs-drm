@@ -10,6 +10,8 @@ Clean-room, derived from core/SPEC.md.
 Layers:
   HandVectors      hand-built inputs whose expected outputs follow from SPEC rules alone
   Container        container-level errors and the truncated-tail switch (compared with the oracle)
+  Cli              the command-line contract of kcbs_salvage: exit codes, --force, -o once (SPEC 8.3)
+  MergeReport      what --unit-merge reports (dropped conflicts, every counter; SPEC 6.2, 8.2)
   Words / Merge    60-word extraction against the layout in scripts/group_key_audit.py (a clean,
                    readable file) and the unit merge against the rule of scripts/merge_transports.py
   Differential     the core against scripts/salvage_msc_packets.py run as a black box (only its
@@ -21,6 +23,7 @@ Environment:
   KCBS_FUZZ_CASES=N     fuzz cases in the default run (120), KCBS_FUZZ_SEED=S first seed (1)
   KCBS_EXHAUSTIVE=full  also run the larger exhaustive sets (several minutes)
 """
+import binascii
 import ctypes
 import importlib.util
 import json
@@ -79,9 +82,13 @@ def run_oracle(paths, flags=()):
         if p.returncode:
             return p.returncode, None, None
         arrays = {n: dict(np.load(out / (n + '.npz'))) for n in ('data_units', 'packets', 'groups')}
+        arrays['_bytes'] = {n: (out / (n + '.npz')).read_bytes() for n in ('data_units', 'packets', 'groups')}
         return 0, json.loads((out / 'report.json').read_text()), arrays
     finally:
         shutil.rmtree(td, ignore_errors=True)
+
+
+GROUP_KEYS = exhaustive.GROUP_KEYS
 
 
 def compare(core, oracle):
@@ -95,14 +102,20 @@ def compare(core, oracle):
     diffs = []
     for name, mine, keys in (('data_units', tr['du'], ('counters', 'phases', 'du')),
                              ('packets', tr['pk'], ('ticks', 'packets', 'packet_ok')),
-                             ('groups', tr['gr'], ('counters', 'du', 'tails'))):
+                             ('groups', tr['gr'], GROUP_KEYS)):
+        if list(arr[name]) != list(keys):                # same members, same order
+            diffs.append('%s members oracle=%r' % (name, list(arr[name])))
         for k in keys:
+            if k not in arr[name]:
+                continue
             a = arr[name][k]
             if a.dtype != mine[k].dtype or a.shape != mine[k].shape or not np.array_equal(a, mine[k]):
                 diffs.append('%s.%s' % (name, k))
     for k in KEYS:
         if rep_o[k] != rep_c[k]:
             diffs.append('report.%s oracle=%r core=%r' % (k, rep_o[k], rep_c[k]))
+    diffs += exhaustive.npz_file_differences(tr['t'], arr['_bytes'])
+    diffs += exhaustive.report_json_differences(tr['t'], rep_o)
     return diffs
 
 
@@ -394,6 +407,170 @@ class Container(Case):
     def test_missing_file(self):
         self.assertEqual(run_core([self.td / 'absent.bin'])[0], 1)
 
+    def test_directory_input_is_refused(self):             # SPEC 3: the oracle fails with IsADirectoryError
+        d = self.td / 'adir'
+        d.mkdir()
+        good = self.f([self.rec(self.du(p, 5, p)) for p in range(3)])
+        for flags in ((), ('--unit-merge',), ('--allow-truncated-tail',)):
+            for paths in ([d], [good, d], [d, good]):
+                rc, err, _, _ = run_core(paths, flags)
+                self.assertEqual(rc, 1, '%r %r' % (flags, [p.name for p in paths]))
+                self.assertIn('not a regular file', err)
+                self.assertIn(str(d), err)
+        if HAVE_ORACLE:
+            for paths in ([d], [good, d]):
+                self.assertNotEqual(run_oracle(paths)[0], 0)
+
+    def test_other_non_regular_inputs_are_refused(self):    # device and FIFO: refused without being opened
+        rc, err, _, _ = run_core(['/dev/null'])
+        self.assertEqual(rc, 1)
+        self.assertIn('not a regular file', err)
+        fifo = self.td / 'fifo.bin'
+        os.mkfifo(fifo)
+        p = subprocess.run([str(CLI), '-o', str(self.td / 'o.kct'), str(fifo)], capture_output=True, text=True,
+                           timeout=60)                   # must not block waiting for a writer
+        self.assertEqual(p.returncode, 1)
+        self.assertIn('not a regular file', p.stderr)
+        if HAVE_ORACLE:                                     # deliberate difference: the oracle reads /dev/null as empty
+            self.assertEqual(run_oracle(['/dev/null'])[0], 0)
+
+    def test_symlink_to_a_regular_file_is_an_input(self):
+        good = self.f([self.rec(self.du(p, 5, p)) for p in range(3)])
+        link = self.td / 'link.msc.bin'
+        os.symlink(good, link)
+        _, _, rep, tr = self.check([link])
+        self.assertEqual(len(units(tr)), 3)
+
+
+# --------------------------------------------------------------- command line
+
+POOLED_JSON_KEYS = ['files', 'records', 'assigned_record_observations', 'original_complete_groups',
+                    'salvaged_complete_groups', 'extra_groups', 'missing_baseline_groups',
+                    'crc_good_data_units', 'conflicting_data_units', 'reassembly_crc_failures',
+                    'truncated_tails_ignored']
+MERGE_JSON_KEYS = POOLED_JSON_KEYS + ['unit_merge', 'input_quarantined_data_units']
+
+
+class Cli(Case):
+    """The command-line contract (SPEC 8.3): exit 0 success; 1 I/O or format error, no report and no output;
+    2 usage error. OUT must not exist unless --force is given; -o may be given once."""
+
+    def cli(self, *args):
+        p = subprocess.run([str(CLI), *map(str, args)], capture_output=True, text=True, timeout=120)
+        return p.returncode, p.stdout, p.stderr
+
+    def good(self):
+        return self.f([self.rec(self.du(10 * c + p, 200 + c, p)) for c in range(2) for p in range(3)])
+
+    def test_success_exit_0_report_on_stdout(self):
+        out = self.td / 'o.kct'
+        rc, so, se = self.cli('-o', out, self.good())
+        self.assertEqual(rc, 0, se)
+        rep = json.loads(so)
+        self.assertEqual(list(rep), POOLED_JSON_KEYS)         # the pooled-mode report format (SPEC 8.2)
+        self.assertEqual(rep['crc_good_data_units'], 6)
+        self.assertEqual(T.read_kct(out.read_bytes())['crc_good_data_units'], 6)
+
+    def test_usage_errors_exit_2_and_write_nothing(self):
+        g, out, out2 = self.good(), self.td / 'u.kct', self.td / 'v.kct'
+        cases = {'no arguments': [], 'no -o': [g], 'no input': ['-o', out], 'unknown option': ['--bogus', '-o', out, g],
+                 '-o without a name': [g, '-o'], 'repeated -o': ['-o', out, '-o', out2, g],
+                 'repeated -o, same name': ['-o', out, '-o', out, g], '-h': ['-h', '-o', out, g],
+                 '-o repeated after the inputs': ['-o', out, g, '-o', out2]}
+        for name, args in cases.items():
+            rc, so, se = self.cli(*args)
+            self.assertEqual(rc, 2, '%s: %s' % (name, se))
+            self.assertEqual(so, '', name)
+            self.assertIn('usage', se, name)
+            self.assertFalse(out.exists() or out2.exists(), name)
+        rc, _, se = self.cli('-o', out, '-o', out2, g)
+        self.assertIn('more than once', se)
+        if HAVE_ORACLE:                                       # the oracle's own usage errors are exit 2 as well
+            p = subprocess.run([sys.executable, str(ORACLE)], cwd=ROOT, capture_output=True, text=True)
+            self.assertEqual(p.returncode, 2)
+
+    def test_io_and_format_errors_exit_1_without_report_or_output(self):
+        out = self.td / 'e.kct'
+        d = self.td / 'adir'
+        d.mkdir()
+        zero = self.td / 'zero.bin'
+        zero.write_bytes(struct.pack('<I', 0))
+        trunc = self.f([], struct.pack('<I', 728) + bytes(5))
+        short = self.f([], b'\x01\x02')
+        good = self.good()
+        for name, args, msg in (('missing', [self.td / 'absent.bin'], 'cannot open'),
+                                ('directory', [d], 'not a regular file'),
+                                ('good then missing', [good, self.td / 'absent.bin'], 'cannot open'),
+                                ('bad length', [zero], 'bad record length'),
+                                ('truncated record', [trunc], 'truncated record'),
+                                ('truncated header', [short], 'truncated record header'),
+                                ('merge mode too', ['--unit-merge', good, d], 'not a regular file')):
+            rc, so, se = self.cli('-o', out, *args)
+            self.assertEqual(rc, 1, name)
+            self.assertEqual(so, '', name)
+            self.assertIn(msg, se, name)
+            self.assertFalse(out.exists(), name)
+
+    def test_existing_output_is_refused_unless_force(self):
+        g, out = self.good(), self.td / 'x.kct'
+        out.write_bytes(b'precious')
+        for flags in ((), ('--unit-merge',), ('--allow-truncated-tail',)):
+            rc, so, se = self.cli(*flags, '-o', out, g)
+            self.assertEqual(rc, 1, flags)
+            self.assertEqual(so, '')
+            self.assertIn('exists', se)
+            self.assertIn('--force', se)
+            self.assertEqual(out.read_bytes(), b'precious')
+        # refused before any input is read
+        rc, _, se = self.cli('-o', out, self.td / 'absent.bin')
+        self.assertEqual(rc, 1)
+        self.assertIn('exists', se)
+        rc, so, se = self.cli('--force', '-o', out, g)
+        self.assertEqual(rc, 0, se)
+        self.assertEqual(T.read_kct(out.read_bytes())['crc_good_data_units'], 6)
+        self.assertEqual(json.loads(so)['crc_good_data_units'], 6)
+        # --force on a name that does not exist, given twice, after the inputs
+        new = self.td / 'new.kct'
+        rc, _, se = self.cli(g, '--force', '--force', '-o', new)
+        self.assertEqual(rc, 0, se)
+        self.assertEqual(new.read_bytes(), out.read_bytes())
+        # a failed run with --force leaves the existing file alone
+        rc, _, _ = self.cli('--force', '-o', out, self.td / 'absent.bin')
+        self.assertEqual(rc, 1)
+        self.assertEqual(T.read_kct(out.read_bytes())['crc_good_data_units'], 6)
+        if HAVE_ORACLE:                                       # the oracle refuses an existing --out too
+            os.mkdir(self.td / 'existing_out')
+            p = subprocess.run([sys.executable, str(ORACLE), str(g), '--transport-only', '--out',
+                                str(self.td / 'existing_out')], cwd=ROOT, capture_output=True, text=True)
+            self.assertEqual(p.returncode, 1)
+
+    def test_output_that_is_not_a_regular_file_is_refused(self):
+        g, d = self.good(), self.td / 'dout'
+        d.mkdir()
+        for flags in ((), ('--force',)):
+            rc, _, se = self.cli(*flags, '-o', d, g)
+            self.assertEqual(rc, 1)
+            self.assertTrue('exists' in se or 'not a regular file' in se, se)
+        rc, _, se = self.cli('--force', '-o', '/dev/null', g)
+        self.assertEqual(rc, 1)
+        self.assertIn('not a regular file', se)
+        rc, _, se = self.cli('-o', self.td / 'no_such_dir' / 'x.kct', g)
+        self.assertEqual(rc, 1)
+        self.assertIn('cannot write', se)
+
+    def test_output_may_not_be_an_input(self):
+        g = self.good()
+        before = g.read_bytes()
+        alias = {'same name': g, 'symlink': self.td / 'sym.kct', 'hard link': self.td / 'hard.kct'}
+        os.symlink(g, alias['symlink'])
+        os.link(g, alias['hard link'])
+        for name, o in alias.items():
+            rc, so, se = self.cli('--force', '-o', o, g)
+            self.assertEqual(rc, 1, name)
+            self.assertEqual(so, '')
+            self.assertIn('also the output', se, name)
+            self.assertEqual(g.read_bytes(), before, name)
+
 
 # ---------------------------------------------------------- words and merge
 
@@ -508,6 +685,235 @@ class MergeRule(Case):
         got, err = self.merged(dumps)
         want = {(int(c), int(p)): bytes(d) for c, p, d in zip(ref['counters'], ref['phases'], ref['du'])}
         self.assertEqual(got, want)
+
+
+def fast_crc(b):
+    return binascii.crc_hqx(b, 0xFFFF) ^ 0xFFFF
+
+
+def parse_records(data):
+    """Complete records of a dump (a truncated tail and anything after a bad length is dropped)."""
+    recs, off = [], 0
+    while off + 4 <= len(data):
+        n = struct.unpack_from('<I', data, off)[0]
+        if n == 0 or n > 1048576 or off + 4 + n > len(data):
+            break
+        recs.append(data[off + 4:off + 4 + n])
+        off += 4 + n
+    return recs
+
+
+def intact_phase_counter(rec):
+    """(phase, counter) of a SPEC 4.2 intact record (728 octets, four good packets with the expected headers,
+    good data-unit CRC); None otherwise."""
+    if len(rec) != 728:
+        return None
+    du = b''
+    for k in range(4):
+        pk = rec[182 * k:182 * k + 182]
+        if fast_crc(pk[:180]) != (pk[180] << 8 | pk[181]) or pk[0] != HDR[k]:
+            return None
+        du += pk[1:180]
+    if fast_crc(du[:714]) != (du[714] << 8 | du[715]):
+        return None
+    return du[1] >> 4, int.from_bytes(du[664:668], 'big')
+
+
+def baseline_counters(data):
+    """Counters of the SPEC 4.4 (rule B) hits of one dump: three consecutive intact records, phases 0, 1, 2."""
+    recs = [intact_phase_counter(r) for r in parse_records(data)]
+    return {a[1] for a, b, c in zip(recs, recs[1:], recs[2:]) if a and b and c and (a[0], b[0], c[0]) == (0, 1, 2)}
+
+
+class MergeReport(Case):
+    """--unit-merge: what the machine-readable output says (SPEC 6.2, 8.2). A coordinate the merge drops because
+    its copies differ is listed in conflicting_data_units (JSON, and the KCT1 conflict list and n_conflicts)."""
+
+    def merged(self, paths, flags=()):
+        rc, err, rep, tr = run_core(paths, ['--unit-merge', *flags])
+        self.assertEqual(rc, 0, err)
+        return err, rep, tr
+
+    def vectors(self):
+        g = [self.rec(self.du(10 + p, 1100, p)) for p in range(3)]
+        h = [self.rec(self.du(20 + p, 1100, p)) for p in range(3)]       # same coordinates, other content
+        k = [self.rec(self.du(30 + p, 1101, p)) for p in range(3)]
+        a = self.f(g[:2] + k)            # (1100,0) alone, (1100,1) unassigned; group 1101 is a rule-B hit
+        b = self.f(g + [h[0]])           # group 1100 is a rule-B hit, then (1100,0) seen with other content:
+        #                                  quarantined inside this input (so b holds only (1100,1), (1100,2))
+        c = self.f(h[:1] + [self.rec(self.du(99, 0, 1))])      # (1100,0) with the other content
+        return a, b, c
+
+    def test_hand_vector_dropped_conflict_is_reported(self):
+        a, b, c = self.vectors()
+        err, rep, tr = self.merged([a, b])           # nothing dropped by the merge; b's own quarantine is listed apart
+        self.assertEqual(list(rep), MERGE_JSON_KEYS)
+        self.assertEqual((rep['files'], rep['records'], rep['assigned_record_observations']), (2, 9, 8))
+        self.assertEqual((rep['crc_good_data_units'], rep['salvaged_complete_groups']), (6, 2))
+        self.assertEqual((rep['original_complete_groups'], rep['extra_groups'], rep['missing_baseline_groups']), (2, 0, []))
+        self.assertEqual(rep['conflicting_data_units'], [])
+        self.assertEqual(rep['input_quarantined_data_units'], [[1100, 0]])
+        self.assertIs(rep['unit_merge'], True)
+        self.assertIn('dropped 0 conflicting', err)
+        err, rep, tr = self.merged([a, b, c])        # c's copy of (1100,0) differs from a's: the merge drops it
+        self.assertEqual(rep['conflicting_data_units'], [[1100, 0]])
+        self.assertEqual(tr['t']['conflicting_data_units'], [[1100, 0]])          # the KCT1 conflict list
+        self.assertEqual((rep['crc_good_data_units'], rep['salvaged_complete_groups']), (5, 1))
+        self.assertEqual((rep['original_complete_groups'], rep['extra_groups'], rep['missing_baseline_groups']),
+                         (2, 0, [1100]))
+        self.assertEqual(rep['input_quarantined_data_units'], [[1100, 0]])
+        self.assertIn('dropped 1 conflicting', err)
+        self.assertNotIn((1100, 0), units(tr))
+        self.assertEqual(len(rows(tr)), 5)                                          # a packet row per unit, nothing else
+        kct = self.td / 'kept.kct'
+        run_core([a, b, c], ['--unit-merge'], keep=kct)
+        self.assertEqual(struct.unpack_from('<I', kct.read_bytes(), 16)[0], 1)    # header n_conflicts
+        # the same inputs in another order give the same report
+        err2, rep2, tr2 = self.merged([c, b, a])
+        self.assertEqual(rep2['conflicting_data_units'], [[1100, 0]])
+        self.assertEqual({k: v for k, v in rep2.items() if k != 'files'}, {k: v for k, v in rep.items() if k != 'files'})
+
+    def test_conflicts_are_sorted_and_each_listed_once(self):
+        # three inputs disagree about two coordinates; the list is sorted whatever the order of discovery
+        a = self.f([self.rec(self.du(1, 2000, 0)), self.rec(self.du(2, 1990, 0))])
+        b = self.f([self.rec(self.du(3, 2000, 0)), self.rec(self.du(4, 1990, 0))])
+        c = self.f([self.rec(self.du(5, 2000, 0))])
+        for order in ([a, b, c], [c, b, a], [b, c, a]):
+            _, rep, tr = self.merged(order)
+            self.assertEqual(rep['conflicting_data_units'], [[1990, 0], [2000, 0]])
+            self.assertEqual(tr['t']['conflicting_data_units'], [[1990, 0], [2000, 0]])
+            self.assertEqual(rep['crc_good_data_units'], 0)
+            self.assertEqual(rep['missing_baseline_groups'], [])     # no rule-B hit: nothing baseline
+
+    def test_pooled_mode_format_is_unchanged(self):
+        a, b, c = self.vectors()
+        rc, err, rep, tr = run_core([a, b, c])
+        self.assertEqual(rc, 0, err)
+        self.assertEqual(list(rep), POOLED_JSON_KEYS)
+        self.assertEqual(rep['conflicting_data_units'], [[1100, 0]])           # pooled: quarantined, whatever the input
+
+    def test_single_input_merge_equals_pooled(self):
+        """With one input the merge changes nothing: every counter and every array equals pooled mode's, and the
+        coordinates the input quarantined are listed apart (they are not conflicts the merge dropped)."""
+        seen_quarantine = 0
+        for seed in range(1, 61):
+            files, trunc, desc = fuzzgen.make_case(seed)
+            p = self.td / ('s%d.msc.bin' % seed)
+            p.write_bytes(files[0])
+            flags = ['--allow-truncated-tail'] if trunc else []
+            rc, err, rep_p, tr_p = run_core([p], flags)
+            self.assertEqual(rc, 0, err)
+            rc, err, rep_m, tr_m = run_core([p], ['--unit-merge', *flags])
+            self.assertEqual(rc, 0, err)
+            self.assertEqual(rep_m['conflicting_data_units'], [], 'seed %d' % seed)
+            self.assertEqual(rep_m['input_quarantined_data_units'], rep_p['conflicting_data_units'], 'seed %d' % seed)
+            seen_quarantine += bool(rep_p['conflicting_data_units'])
+            for k in POOLED_JSON_KEYS:
+                if k != 'conflicting_data_units':
+                    self.assertEqual(rep_m[k], rep_p[k], 'seed %d (%s) %s' % (seed, desc, k))
+            self.assertEqual(units(tr_m), units(tr_p), 'seed %d' % seed)
+        self.assertGreater(seen_quarantine, 0, 'the corpus never exercised an input-internal conflict')
+
+    def expected_counters(self, paths, flags, per_input):
+        """Every merge-mode counter from first principles (SPEC 6.2): per_input[i] = (units, reassembly failures,
+        quarantined coordinates, assigned records) of input i salvaged on its own."""
+        want, conflicts = MergeRule.reference([u for u, _, _, _ in per_input])
+        complete = {c for (c, _) in want if all((c, q) in want for q in range(3))}
+        base = set()
+        records = 0
+        for pth in paths:
+            data = Path(pth).read_bytes()
+            base |= baseline_counters(data)
+            records += len(parse_records(data))
+        quar = sorted({tuple(x) for _, _, q, _ in per_input for x in q})
+        return dict(files=len(paths), records=records,
+                    assigned_record_observations=sum(a for _, _, _, a in per_input),
+                    original_complete_groups=len(base), salvaged_complete_groups=len(complete),
+                    extra_groups=len(complete - base), missing_baseline_groups=sorted(base - complete),
+                    crc_good_data_units=len(want), conflicting_data_units=[list(k) for k in sorted(conflicts)],
+                    reassembly_crc_failures=sum(r for _, r, _, _ in per_input),
+                    input_quarantined_data_units=[list(x) for x in quar]), want
+
+    def check_merge_counters(self, seed, paths, flags, per_input):
+        want_counters, want = self.expected_counters(paths, flags, per_input)
+        rc, err, rep, tr = run_core(paths, ['--unit-merge', *flags])
+        self.assertEqual(rc, 0, err)
+        label = 'seed %d' % seed
+        self.assertEqual(units(tr), want, label)
+        for k, v in want_counters.items():
+            self.assertEqual(rep[k], v, '%s %s' % (label, k))
+        # the KCT1 file carries the same numbers as the JSON
+        t = tr['t']
+        for k in ('records', 'assigned_record_observations', 'original_complete_groups', 'salvaged_complete_groups',
+                  'extra_groups', 'crc_good_data_units', 'reassembly_crc_failures', 'conflicting_data_units',
+                  'missing_baseline_groups'):
+            self.assertEqual(t[k], rep[k], '%s KCT %s' % (label, k))
+        self.assertEqual(t['n_files'], rep['files'])
+        # arithmetic that every mode must satisfy: baseline groups that are complete = complete - extra
+        self.assertEqual(rep['salvaged_complete_groups'] - rep['extra_groups'],
+                         rep['original_complete_groups'] - len(rep['missing_baseline_groups']), label)
+        self.assertEqual(len(rows(tr)), len(want), label)
+        return len(rep['conflicting_data_units'])
+
+    def per_input_from_core(self, paths, flags):
+        out = []
+        for pth in paths:
+            rc, err, rep, tr = run_core([pth], flags)
+            self.assertEqual(rc, 0, err)
+            out.append((units(tr), rep['reassembly_crc_failures'], rep['conflicting_data_units'],
+                        rep['assigned_record_observations']))
+        return out
+
+    def test_fuzz_merge_counters_from_core_single_runs(self):
+        """No oracle needed: the per-input salvages come from the core's own pooled runs (which the differential
+        tests check against the oracle); the merge-mode numbers are derived independently of the merge code."""
+        dropped = quarantined = 0
+        for seed in range(500, 560):
+            files, trunc, desc = fuzzgen.make_case(seed)
+            if len(files) < 2:
+                continue
+            paths = []
+            for i, b in enumerate(files):
+                p = self.td / ('c%d_%d.msc.bin' % (seed, i))
+                p.write_bytes(b)
+                paths.append(p)
+            flags = ['--allow-truncated-tail'] if trunc else []
+            per = self.per_input_from_core(paths, flags)
+            dropped += self.check_merge_counters(seed, paths, flags, per)
+            quarantined += sum(bool(q) for _, _, q, _ in per)
+        self.assertGreater(dropped, 0, 'the corpus never made the merge drop a coordinate')
+        self.assertGreater(quarantined, 0, 'the corpus never exercised an input-internal conflict')
+
+    @unittest.skipUnless(HAVE_ORACLE, 'oracle not available')
+    def test_fuzz_merge_counters_from_oracle_single_runs(self):
+        """The same, with the per-input salvages taken from the oracle, and the baseline-group count checked
+        against the oracle's pooled original_complete_groups (the number of distinct rule-B counters)."""
+        dropped = 0
+        for seed in range(500, 540):
+            files, trunc, desc = fuzzgen.make_case(seed)
+            if len(files) < 2:
+                continue
+            paths = []
+            for i, b in enumerate(files):
+                p = self.td / ('m%d_%d.msc.bin' % (seed, i))
+                p.write_bytes(b)
+                paths.append(p)
+            flags = ['--allow-truncated-tail'] if trunc else []
+            per = []
+            for p in paths:
+                rc, rep, arr = run_oracle([p], flags)
+                self.assertEqual(rc, 0)
+                per.append(({(int(c), int(ph)): bytes(d) for c, ph, d in
+                             zip(arr['data_units']['counters'], arr['data_units']['phases'], arr['data_units']['du'])},
+                            rep['reassembly_crc_failures'], rep['conflicting_data_units'],
+                            rep['assigned_record_observations']))
+            want_counters, _ = self.expected_counters(paths, flags, per)
+            rc, rep_pooled, _ = run_oracle(paths, flags)
+            self.assertEqual(rc, 0)
+            self.assertEqual(rep_pooled['original_complete_groups'], want_counters['original_complete_groups'],
+                             'seed %d (%s): rule-B counters' % (seed, desc))
+            dropped += self.check_merge_counters(seed, paths, flags, per)
+        self.assertGreater(dropped, 0, 'the corpus never made the merge drop a coordinate')
 
 
 # ------------------------------------------------------------- differential

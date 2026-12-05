@@ -104,6 +104,31 @@ def build_file(rng, off, syms, base):
     return fuzzgen.dump_bytes(recs)
 
 
+GROUP_KEYS = ('counters', 'du', 'tails', 'candidate_ks', 'candidate_mask', 'fill_offset', 'verified')
+ORACLE_FILES = ('data_units', 'packets', 'groups')
+
+
+def npz_file_differences(t, oracle_bytes):
+    """Whole-file comparison: the archives transport_to_npz writes for the parsed transport `t` must equal
+    the oracle's byte for byte (oracle_bytes: name -> file contents)."""
+    diffs = []
+    with tempfile.TemporaryDirectory(dir=os.environ.get('KCBS_TMP')) as td:
+        T.write_outputs(t, td, packets=True, groups=True)
+        for name in ORACLE_FILES:
+            if (Path(td) / (name + '.npz')).read_bytes() != oracle_bytes[name]:
+                diffs.append('%s.npz bytes differ' % name)
+    return diffs
+
+
+def report_json_differences(t, rep_o):
+    """The report.json transport_to_npz writes against the oracle's: every key the oracle writes
+    (truncated_tails_ignored excepted: the KCT1 file does not carry it), same names, order and values."""
+    mine = T.report_dict(t)
+    mine.pop('records')
+    want = [(k, v) for k, v in rep_o.items() if k != 'truncated_tails_ignored']
+    return [] if list(mine.items()) == want else ['report.json: oracle=%r core=%r' % (want, list(mine.items()))]
+
+
 def run_batch(items, seed, workdir):
     rng = random.Random(seed)
     paths = []
@@ -123,11 +148,15 @@ def run_batch(items, seed, workdir):
     diffs = []
     for name, mine, keys in (('data_units', du, ('counters', 'phases', 'du')),
                              ('packets', pk, ('ticks', 'packets', 'packet_ok')),
-                             ('groups', gr, ('counters', 'du', 'tails'))):
+                             ('groups', gr, GROUP_KEYS)):
         z = np.load(workdir / 'o' / (name + '.npz'))
+        if list(z.files) != list(keys):
+            diffs.append('%s members oracle=%r' % (name, list(z.files)))
         for k in keys:
-            if z[k].dtype != mine[k].dtype or not np.array_equal(z[k], mine[k]):
+            if k not in z.files or z[k].dtype != mine[k].dtype or not np.array_equal(z[k], mine[k]):
                 diffs.append('%s.%s' % (name, k))
+    diffs += npz_file_differences(t, {n: (workdir / 'o' / (n + '.npz')).read_bytes() for n in ORACLE_FILES})
+    diffs += report_json_differences(t, json.loads((workdir / 'o' / 'report.json').read_text()))
     return diffs
 
 

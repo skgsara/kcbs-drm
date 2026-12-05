@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Convert a KCT1 transport written by kcbs_salvage into NumPy archives.
 
-Clean-room, derived from core/SPEC.md section 8 (the KCT1 layout).
+Clean-room, derived from core/SPEC.md section 8 (the KCT1 layout and the archive layouts).
 
     python core/transport_to_npz.py IN.kct OUT_DIR [--packets] [--groups]
 
@@ -14,9 +14,16 @@ OUT_DIR (created, must not exist) receives:
                   at least one CRC-good packet, is not quarantined, and, if all four packets are
                   present, whose assembled unit passes its CRC.
   groups.npz      with --groups: counters uint32 (G,), du uint8 (G, 3, 716), tails uint8 (G, 3, 16)
-                  for the counters that have units in all three phases (tails = du[698:714]).
-  report.json     the header counters of the transport, the conflicting coordinates and the
-                  baseline groups that are not complete.
+                  for the counters that have units in all three phases (tails = du[698:714]), then
+                  the four arrays the original tool also writes under --transport-only, as the
+                  placeholders it writes there (SPEC 5.4): candidate_ks uint8 (G, 16) zeros,
+                  candidate_mask bool (G, 16) False, fill_offset int16 (G,) all -1, verified bool
+                  (G, 16) False. The member order is the original's.
+  report.json     the counters the original's report.json carries (same names and order; its
+                  files = the number of inputs), including the constant candidate_key_groups,
+                  verified_text_key_groups, note and text_candidates_evaluated it writes under
+                  --transport-only, then the core's own extra key records. It does not carry
+                  truncated_tails_ignored (the KCT1 file does not hold it; kcbs_salvage prints it).
 """
 import argparse
 import json
@@ -68,6 +75,11 @@ def read_kct(data):
                 units=(uc, up, udu), rows=(pc, pp, pok, pbody))
 
 
+# what the original tool writes into report.json under --transport-only (SPEC 8.2)
+OBSERVED_NOTE = 'Packet/DU CRCs verify container integrity, not text or codec keys.'
+GROUP_PLACEHOLDER_WIDTH = 16
+
+
 def to_arrays(t):
     uc, up, udu = t['units']
     pc, pp, pok, pbody = t['rows']
@@ -86,8 +98,45 @@ def to_arrays(t):
     for i, c in enumerate(cs):
         for p in range(3):
             du[i, p] = by[c][p]
-    groups = dict(counters=np.array(cs, np.uint32), du=du, tails=du[:, :, 698:714].copy())
+    g = len(cs)
+    groups = dict(counters=np.array(cs, np.uint32), du=du, tails=du[:, :, 698:714].copy(),
+                  candidate_ks=np.zeros((g, GROUP_PLACEHOLDER_WIDTH), np.uint8),
+                  candidate_mask=np.zeros((g, GROUP_PLACEHOLDER_WIDTH), bool),
+                  fill_offset=np.full(g, -1, np.int16),
+                  verified=np.zeros((g, GROUP_PLACEHOLDER_WIDTH), bool))
     return data_units, pk, groups
+
+
+def report_dict(t):
+    """The contents of report.json: the original's keys in the original's order, then the core's own."""
+    return dict(files=t['n_files'],
+                assigned_record_observations=t['assigned_record_observations'],
+                original_complete_groups=t['original_complete_groups'],
+                salvaged_complete_groups=t['salvaged_complete_groups'],
+                extra_groups=t['extra_groups'],
+                missing_baseline_groups=t['missing_baseline_groups'],
+                crc_good_data_units=t['crc_good_data_units'],
+                conflicting_data_units=t['conflicting_data_units'],
+                reassembly_crc_failures=t['reassembly_crc_failures'],
+                candidate_key_groups=0,
+                verified_text_key_groups=0,
+                note=OBSERVED_NOTE,
+                text_candidates_evaluated=False,
+                records=t['records'])
+
+
+def write_outputs(t, out, packets=False, groups=False):
+    """Write the archives of a parsed transport into the existing directory `out`; returns the report."""
+    out = Path(out)
+    data_units, pk, gr = to_arrays(t)
+    np.savez_compressed(out / 'data_units.npz', **data_units)
+    if packets:
+        np.savez_compressed(out / 'packets.npz', **pk)
+    if groups:
+        np.savez_compressed(out / 'groups.npz', **gr)
+    rep = report_dict(t)
+    (out / 'report.json').write_text(json.dumps(rep, indent=2) + '\n')
+    return rep
 
 
 def main(argv=None):
@@ -100,15 +149,8 @@ def main(argv=None):
     t = read_kct(Path(a.kct).read_bytes())
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=False)
-    data_units, pk, groups = to_arrays(t)
-    np.savez_compressed(out / 'data_units.npz', **data_units)
-    if a.packets:
-        np.savez_compressed(out / 'packets.npz', **pk)
-    if a.groups:
-        np.savez_compressed(out / 'groups.npz', **groups)
-    rep = {k: v for k, v in t.items() if k not in ('units', 'rows')}
-    (out / 'report.json').write_text(json.dumps(rep, indent=1) + '\n')
-    print(json.dumps(rep, indent=1))
+    rep = write_outputs(t, out, a.packets, a.groups)
+    print(json.dumps(rep, indent=2))
     return 0
 
 

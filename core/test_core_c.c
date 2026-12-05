@@ -277,6 +277,81 @@ static void test_merge_and_words(void)
     CHECK(payload[19][31] == du[0][106 + 131 * 4 + 31]);
 }
 
+static void test_merge_dropped_list(void)
+{
+    /* SPEC 6.2: the coordinates the merge drops are kept, sorted, not only counted */
+    uint8_t a[716], b[716], c[716], keep[716], out[3][716];
+    kcbs_merge m;
+    unsigned i;
+    make_du(a, 0, 50);
+    make_du(b, 0, 50);
+    make_du(c, 1, 0);
+    make_du(keep, 2, 0);
+    kcbs_merge_init(&m);
+    kcbs_merge_begin_source(&m);
+    CHECK(kcbs_merge_add(&m, 50, 2, a) == KCBS_OK);      /* (50,2) is found first, (40,1) second: the list must sort */
+    CHECK(kcbs_merge_add(&m, 40, 1, a) == KCBS_OK);
+    CHECK(kcbs_merge_add(&m, 60, 0, keep) == KCBS_OK);
+    kcbs_merge_begin_source(&m);
+    CHECK(kcbs_merge_add(&m, 50, 2, b) == KCBS_OK);
+    CHECK(kcbs_merge_add(&m, 40, 1, c) == KCBS_OK);
+    kcbs_merge_begin_source(&m);
+    CHECK(kcbs_merge_add(&m, 40, 1, a) == KCBS_OK);      /* a third opinion on a coordinate already flagged */
+    CHECK(kcbs_merge_finish(&m) == KCBS_OK);
+    CHECK(m.conflicts == 2 && m.n == 1 && m.dropped != NULL);
+    CHECK(m.dropped[0].counter == 40 && m.dropped[0].phase == 1);
+    CHECK(m.dropped[1].counter == 50 && m.dropped[1].phase == 2);
+    CHECK(m.u[0].counter == 60 && m.u[0].phase == 0);
+    CHECK(kcbs_merge_finish(&m) == KCBS_OK);              /* a second call changes nothing */
+    CHECK(m.conflicts == 2 && m.n == 1 && m.dropped[0].counter == 40 && m.dropped[1].counter == 50);
+    kcbs_merge_free(&m);
+    CHECK(m.dropped == NULL && m.conflicts == 0);
+
+    /* every unit dropped: the index must not keep pointing at them */
+    kcbs_merge_init(&m);
+    kcbs_merge_begin_source(&m);
+    for (i = 0; i < 3; i++)
+        CHECK(kcbs_merge_add(&m, 70, i, a) == KCBS_OK);
+    kcbs_merge_begin_source(&m);
+    for (i = 0; i < 3; i++)
+        CHECK(kcbs_merge_add(&m, 70, i, b) == KCBS_OK);
+    CHECK(kcbs_merge_finish(&m) == KCBS_OK);
+    CHECK(m.n == 0 && m.conflicts == 3 && m.dropped[0].counter == 70 && m.dropped[2].phase == 2);
+    CHECK(kcbs_merge_complete_groups(&m) == 0 && !kcbs_merge_group(&m, 70, out));
+    kcbs_merge_free(&m);
+
+    /* no conflicts at all: no list, no failure */
+    kcbs_merge_init(&m);
+    kcbs_merge_begin_source(&m);
+    CHECK(kcbs_merge_add(&m, 80, 0, a) == KCBS_OK);
+    CHECK(kcbs_merge_finish(&m) == KCBS_OK);
+    CHECK(m.conflicts == 0 && m.dropped == NULL && m.n == 1);
+    kcbs_merge_free(&m);
+}
+
+static void test_pool_mark_quarantined(void)
+{
+    uint8_t du[716], rec[728];
+    kcbs_pool pool;
+    kcbs_source src;
+    kcbs_pool_summary sum;
+    kcbs_pool_init(&pool);
+    CHECK(kcbs_pool_mark_quarantined(&pool, 7, 1) == KCBS_OK);   /* creates an empty, withheld entry */
+    CHECK(kcbs_pool_mark_quarantined(&pool, 7, 3) == KCBS_EINVAL);
+    make_du(du, 0, 8);
+    make_rec(rec, du);
+    kcbs_source_init(&src, &pool);
+    push(&src, rec, 728);                                    /* (8,0) arrives, then is withheld by the caller */
+    CHECK(kcbs_pool_mark_quarantined(&pool, 8, 0) == KCBS_OK);
+    CHECK(kcbs_pool_mark_baseline(&pool, 9) == KCBS_OK);     /* an empty baseline entry: counted, never a row */
+    CHECK(kcbs_pool_finish(&pool, &sum) == KCBS_OK);
+    CHECK(pool_state(&pool, 7, 1) == KCBS_ST_QUARANTINED && pool_state(&pool, 8, 0) == KCBS_ST_QUARANTINED);
+    CHECK(sum.quarantined == 2 && sum.units == 0 && sum.rows == 0);
+    CHECK(sum.baseline_groups == 1 && sum.baseline_missing == 1 && sum.complete_groups == 0);
+    CHECK(kcbs_kct_size(&pool, &sum) == 64 + 2 * 8 + 4);
+    kcbs_pool_free(&pool);
+}
+
 static void test_kct(void)
 {
     uint8_t du[716], rec[728], *blob;
@@ -328,6 +403,8 @@ int main(void)
     test_inspect();
     test_runs_and_pool();
     test_merge_and_words();
+    test_merge_dropped_list();
+    test_pool_mark_quarantined();
     test_kct();
     test_growth();
     printf("test_core_c: %d checks, %d failures\n", checks, failures);

@@ -73,7 +73,7 @@ void kcbs_inspect(const uint8_t *rec, size_t len, kcbs_rec_info *out);
 /* ---- packet pool: all CRC-good packets, keyed by (counter, phase, packet) ---- */
 
 #define KCBS_E_QUARANTINED 0x01u /* two CRC-good copies disagreed: whole coordinate withheld */
-#define KCBS_E_BASELINE    0x02u /* coordinate was assigned by an intact 0/1/2 run (SPEC 4.5) */
+#define KCBS_E_BASELINE    0x02u /* coordinate was assigned by an intact 0/1/2 run (SPEC 4.4, rule B) */
 
 enum { KCBS_ST_PARTIAL = 0, KCBS_ST_UNIT = 1, KCBS_ST_CRCFAIL = 2, KCBS_ST_QUARANTINED = 3 };
 
@@ -112,6 +112,11 @@ int  kcbs_pool_reserve(kcbs_pool *p, size_t entries);
 int  kcbs_pool_add_packet(kcbs_pool *p, uint32_t counter, unsigned phase, unsigned q,
                           const uint8_t body[KCBS_PKT_BODY]);
 int  kcbs_pool_mark_baseline(kcbs_pool *p, uint32_t counter);
+/* Withhold the coordinate exactly as if two CRC-good copies of one of its packets had
+ * disagreed (SPEC 5.2): an empty entry is created if needed, and packets offered to it
+ * later are ignored. The unit-merge front end uses this to carry the coordinates the
+ * merge dropped into the one KCT1 writer. Returns KCBS_EINVAL for phase > 2. */
+int  kcbs_pool_mark_quarantined(kcbs_pool *p, uint32_t counter, unsigned phase);
 /* Sort entries by (counter, phase), rebuild the index and set every entry's state. */
 int  kcbs_pool_finish(kcbs_pool *p, kcbs_pool_summary *sum);
 /* Assemble the 716-octet unit of an entry (state KCBS_ST_UNIT) into du. */
@@ -157,6 +162,11 @@ typedef struct kcbs_unit {
     uint8_t  du[KCBS_DU_LEN];
 } kcbs_unit;
 
+typedef struct kcbs_coord {
+    uint32_t counter;
+    uint8_t  phase;
+} kcbs_coord;
+
 typedef struct kcbs_merge {
     kcbs_unit *u;
     size_t     n, cap;
@@ -164,6 +174,7 @@ typedef struct kcbs_merge {
     size_t     slot_cap;
     uint32_t   source;         /* current source number (1-based); 0 = none begun */
     size_t     conflicts;      /* coordinates dropped for differing copies (after finish) */
+    kcbs_coord *dropped;       /* those coordinates, sorted by (counter, phase); conflicts entries */
 } kcbs_merge;
 
 void kcbs_merge_init(kcbs_merge *m);
@@ -174,7 +185,11 @@ void kcbs_merge_begin_source(kcbs_merge *m);
 int  kcbs_merge_add(kcbs_merge *m, uint32_t counter, unsigned phase, const uint8_t du[KCBS_DU_LEN]);
 /* Add every KCBS_ST_UNIT entry of a finished pool as one input. */
 int  kcbs_merge_add_pool(kcbs_merge *m, const kcbs_pool *p);
-/* Drop coordinates whose copies differ, sort by (counter, phase). */
+/* Drop coordinates whose copies differ, sort by (counter, phase). The dropped coordinates are
+ * kept in m->dropped (m->conflicts of them, sorted), so a caller can report which units the
+ * merge refused to trust. Call it once, after the last input: adding units afterwards is not
+ * supported (a second call with nothing added changes nothing). If the dropped list cannot be
+ * allocated nothing is modified. */
 int  kcbs_merge_finish(kcbs_merge *m);
 /* Number of counters holding units in all three phases (after finish). */
 size_t kcbs_merge_complete_groups(const kcbs_merge *m);

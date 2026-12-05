@@ -66,6 +66,13 @@ A dump file is a sequence of records, each a little-endian u32 length `n` follow
 * A record whose length is not 728 is accepted and is **unusable** (4.2): it breaks every run that spans it
   (E7). A 1 MiB record is therefore harmless.
 * An empty file is valid and contributes nothing (E2).
+* An input that is not a regular file is an error: `PATH is not a regular file`, exit status 1, nothing is
+  output. The oracle fails on a directory (`IsADirectoryError`, exit 1, E26) and so does the core. The oracle
+  reads a device such as `/dev/null` as an empty file (E26); the core is deliberately stricter and refuses every
+  non-regular input (directory, FIFO, device) before opening it, so a FIFO cannot block the run. A symbolic
+  link to a regular file is followed. A read error part-way through a file is an error too (`read error in PATH`).
+* Every error of this section ends the run with exit status 1 (section 8.3); no report is printed and no output
+  file is left behind.
 * Each input file is one **source**: runs never span two files (E15). Files are processed independently and
   their packets pooled (6.1).
 
@@ -159,12 +166,21 @@ different observations; an intact single record has already been checked by 4.2.
   coordinate that failed reassembly. Packets that were never received are zero. Sorted by `(counter, phase)`.
   The oracle's `packets.npz` uses `tick = 3 * counter + phase` as an int64 and a `packet_ok` mask (E20).
 * **Complete groups**: counters that have units in all three phases (`groups.npz`: `counters`, `du (G,3,716)`,
-  `tails (G,3,16) = du[698:714]`; E20).
+  `tails (G,3,16) = du[698:714]`; E20). Under `--transport-only` the oracle writes four more members into the
+  same file, in this order after `tails` (E25): `candidate_ks` uint8 `(G,16)`, `candidate_mask` bool `(G,16)`,
+  `fill_offset` int16 `(G,)`, `verified` bool `(G,16)`. They are placeholders there: `candidate_ks` all zero,
+  `candidate_mask` all false, `fill_offset` all `-1`, `verified` all false (observed on every oracle run of E29;
+  for an empty run the shapes are `(0,16)`, `(0,16)`, `(0,)`, `(0,16)`). The core does not search for text keys
+  and has nothing to put there, so `core/transport_to_npz.py` writes exactly these placeholders: its
+  `groups.npz` equals the oracle's byte for byte (the zip members carry the fixed date 1980-01-01, so whole files
+  are comparable; E25, E29). A consumer that expects the members does not need the oracle's text stage to get them.
 * **Counters** (E12): `crc_good_data_units` = units; `salvaged_complete_groups` = complete groups;
   `original_complete_groups` = baseline groups (rule B hits, counted once per counter);
   `extra_groups` = complete groups that are not baseline groups; `missing_baseline_groups` = baseline counters
   that are not complete at the end (for example because a conflict removed a unit);
   `conflicting_data_units` = quarantined `[counter, phase]` pairs; `reassembly_crc_failures` (5.3).
+  These definitions are those of the default pooled mode. Section 6.2 gives, key by key, what every counter
+  means in `--unit-merge` mode.
 
 ## 6. Several sources
 
@@ -174,13 +190,43 @@ Every file is salvaged independently (4.x) and all packets are offered to one po
 units that no single file could assemble (E16: five Dec-4 receivers give 2545 units pooled against 2540 when
 units are merged afterwards).
 
-### 6.2 Unit-level merge (the rule of `scripts/merge_transports.py`) [documented, E22]
+### 6.2 Unit-level merge (the rule of `scripts/merge_transports.py`) [documented, E22; reporting E28]
 
 Inputs are finished transports (CRC-checked units). Units are keyed by `(counter, phase)`. Within one input
-the first copy of a key wins. A key held by two or more inputs with differing bytes is dropped from the result
+the first copy of a key wins. A key held by two or more inputs with differing bytes is **dropped** from the result
 and counted; identical copies are one unit. The result does not depend on the order of the inputs and is
 sorted by `(counter, phase)`. `kcbs_salvage --unit-merge` salvages each input separately (with its own pool,
 so a conflict inside one input removes that coordinate from that input) and then merges the units this way.
+
+**What the report says in this mode.** "Input salvage" means the pooled-mode salvage (4.x, 5.x) of one input
+file on its own; "the result" is the merged unit set. Every number below is a function of the result and of the
+input salvages and does not depend on the order of the inputs. The KCT1 field (8.1) and the JSON key (8.2) carry
+the same value.
+
+| JSON key (KCT1 field) | meaning with `--unit-merge` |
+|---|---|
+| `files` | number of inputs (as in pooled mode) |
+| `records` | records read, summed over the inputs (as in pooled mode) |
+| `assigned_record_observations` | the sum over the inputs of the records each input's own salvage assigned (as in pooled mode, where the oracle also sums per file) |
+| `crc_good_data_units` (`n_units`) | units in the result |
+| `salvaged_complete_groups` (`complete_groups`) | counters that have units of all three phases in the result |
+| `original_complete_groups` (`baseline_groups`) | the number of distinct counters hit by rule B (4.4) in at least one input's own salvage, whether or not any unit of the group survives. It is the same number pooled mode reports for the same inputs (E28), so the two modes are comparable |
+| `extra_groups` (`extra_groups`) | complete groups of the result whose counter is not a baseline counter |
+| `missing_baseline_groups` (`baseline_missing` and the counter list at the end) | the baseline counters that are not complete groups of the result, sorted |
+| `conflicting_data_units` (`n_conflicts` and the conflict entries) | **the coordinates the merge dropped**: held by two or more inputs with differing bytes, sorted by `(counter, phase)`, with no unit and no packet row in the result. A coordinate that one input alone quarantined (5.2) is not in this list but in `input_quarantined_data_units`. The count is also printed on stderr: `kcbs_salvage: --unit-merge dropped N conflicting coordinates`, N the length of this list |
+| `reassembly_crc_failures` (`reassembly_failures`) | the sum over the inputs of the 5.3 failures of each input's own salvage; the merged units are CRC-checked, so the merge adds none. A coordinate that fails in two inputs counts twice |
+| `truncated_tails_ignored` | as in pooled mode |
+| `unit_merge` (JSON only) | `true`; the key does not exist in pooled mode |
+| `input_quarantined_data_units` (JSON only) | the sorted, de-duplicated coordinates that some input's own salvage quarantined (5.2). Each is absent from that input only: another input may still hold a unit for it and then the coordinate is in the result. The KCT1 file does not carry this list. The key does not exist in pooled mode |
+
+In this mode the packet rows (`n_rows`, `packets.npz`) are exactly one per unit with all four packets present:
+the merge works on finished units, so partial coordinates are not carried. With a single input the merge
+changes nothing: every counter, unit and packet row equals the pooled-mode result, except that
+`conflicting_data_units` is empty and the coordinates the input quarantined are listed in
+`input_quarantined_data_units` instead (E28). A consumer that gates on "was any coordinate withheld because
+copies disagreed" must therefore read `conflicting_data_units` (and, for conflicts inside one input,
+`input_quarantined_data_units`); before this was specified the KCT1 header and the JSON carried 0 and an empty
+list in this mode and only stderr said anything.
 
 ## 7. Groups and the 60 words [documented, E23]
 
@@ -203,12 +249,13 @@ unmasked here. The last payload ends at `du[662]`, where the opaque trailer star
  6  u16 header_len = 64
  8  u32 n_units
 12  u32 n_rows                  packet rows (5.4)
-16  u32 n_conflicts             quarantined coordinates
+16  u32 n_conflicts             coordinates withheld because copies disagreed: the quarantined ones
+                                (pooled mode, 5.2) or the ones the merge dropped (--unit-merge, 6.2)
 20  u32 n_files
 24  u64 records                 records read
 32  u64 records_assigned
 40  u32 reassembly_failures
-44  u32 baseline_groups
+44  u32 baseline_groups        5.4 (pooled) or 6.2 (--unit-merge)
 48  u32 complete_groups
 52  u32 extra_groups
 56  u32 baseline_missing        number of counters listed at the end
@@ -220,15 +267,58 @@ unmasked here. The last payload ends at `du[662]`, where the opaque trailer star
 ```
 
 `core/transport_to_npz.py` converts it to `data_units.npz` (`counters` uint32 `(N,)`, `phases` uint8 `(N,)`,
-`du` uint8 `(N, 716)`), and optionally `packets.npz` and `groups.npz` with the layouts of 5.4, plus
-`report.json`.
+`du` uint8 `(N, 716)`), and optionally `packets.npz` and `groups.npz` with the layouts of 5.4 (`groups.npz`
+including the four placeholder members the oracle writes, E25), plus `report.json` (8.2). Its archives are
+byte-identical to the oracle's `data_units.npz`, `packets.npz` and `groups.npz` for the same input.
 
-### 8.2 JSON report on stdout
+### 8.2 JSON reports
 
-Keys: `files`, `records`, `assigned_record_observations`, `original_complete_groups`,
+**stdout of `kcbs_salvage`.** Pooled mode (the default) prints, in this order: `files`, `records`,
+`assigned_record_observations`, `original_complete_groups`, `salvaged_complete_groups`, `extra_groups`,
+`missing_baseline_groups`, `crc_good_data_units`, `conflicting_data_units`, `reassembly_crc_failures`,
+`truncated_tails_ignored`. The eight counters that the oracle also reports are compared with it in the tests.
+`truncated_tails_ignored` is a list of objects `{file, record, kind, declared, bytes}` (`kind` is `header` or
+`payload`; `declared` only for `payload`; section 3). `--unit-merge` prints the same keys, with the meanings of 6.2,
+followed by `unit_merge` and `input_quarantined_data_units`; the pooled-mode output does not change.
+
+**`report.json` of `core/transport_to_npz.py`, and the oracle's.** Under `--transport-only` the oracle's
+`report.json` holds, in this order (E25): `files`, `assigned_record_observations`, `original_complete_groups`,
 `salvaged_complete_groups`, `extra_groups`, `missing_baseline_groups`, `crc_good_data_units`,
-`conflicting_data_units`, `reassembly_crc_failures`, `truncated_tails_ignored`. The eight counters that the
-oracle also reports are compared with it in the tests.
+`conflicting_data_units`, `reassembly_crc_failures`, `candidate_key_groups` (0), `verified_text_key_groups` (0),
+`note` (the string `Packet/DU CRCs verify container integrity, not text or codec keys.`), then, only if a truncated
+tail was ignored, `truncated_tails_ignored`, and last `text_candidates_evaluated` (false). It has no `records`
+key. The four constants are placeholders of the text stage the core does not have. `transport_to_npz.py` writes
+the same keys in the same order with the same values (`files` is the number of inputs; this key was called
+`n_files` in the converter's earlier report), omits `truncated_tails_ignored` because the KCT1 file does not
+carry it (`kcbs_salvage` prints it on stdout), and appends the core's own key `records`.
+
+### 8.3 Command line and exit status of `kcbs_salvage`
+
+    kcbs_salvage [--allow-truncated-tail] [--unit-merge] [--force] -o OUT.kct IN.msc.bin [IN.msc.bin ...]
+
+Options may stand before or after the inputs. An argument that starts with `-` (and is more than that one
+character) is an option; `-o` takes the next argument whatever it looks like. There is no `--help`, no `--`
+and no standard input.
+
+| status | meaning |
+|---|---|
+| 0 | success: `OUT` written, the report on stdout (with `--unit-merge` also one line on stderr, 6.2) |
+| 1 | I/O or format error: one line `kcbs_salvage: ...` on stderr, nothing on stdout, no `OUT` left behind (a failed write removes the partial file). Causes: an input that cannot be opened or read, is not a regular file or is also the output (section 3); a bad or truncated record without `--allow-truncated-tail` (3); `OUT` exists without `--force`, is not a regular file, or cannot be created or written; out of memory |
+| 2 | usage error: the reason and the usage line on stderr, nothing read or written. Causes: an unknown option (including `-h`), `-o` without a name, **`-o` given more than once** (even with the same name), no `-o`, no input |
+
+The checks run in this order: usage (2), whether `OUT` exists (1), the inputs in the order given (1), the write
+of `OUT` (1). The oracle's own classes (E27): argparse usage errors exit 2; every other failure it showed (bad
+record length, truncation, missing input, directory input, existing `--out`) exits 1 with a Python traceback;
+success is 0.
+
+**Overwrite rule** [decision for the core; the oracle has no switch]. `OUT` is a file and must not exist: any
+existing path (file, directory, device, symbolic link to one of those) is refused before any input is read, and
+`OUT` is created exclusively (`O_EXCL`), so two runs cannot both succeed; a dangling symbolic link is caught
+there. `--force` allows replacing an existing **regular** file; with `--force` a directory, device or FIFO is
+still refused. `OUT` must not be one of the inputs (same device and inode, so symbolic and hard links count),
+`--force` or not, so a recording cannot be overwritten by its own transport. The oracle's analogue is that
+`--out` is a directory which must not exist (`FileExistsError`, exit 1, for a directory or a file alike); a
+repeated `--out` is accepted there and the last one wins (E27), while the core rejects a repeated `-o`.
 
 ## 9. Streaming implementation [design, not a behaviour of the oracle]
 

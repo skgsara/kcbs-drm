@@ -255,6 +255,19 @@ int kcbs_pool_mark_baseline(kcbs_pool *p, uint32_t counter)
     return KCBS_OK;
 }
 
+int kcbs_pool_mark_quarantined(kcbs_pool *p, uint32_t counter, unsigned phase)
+{
+    int err = KCBS_OK;
+    kcbs_entry *e;
+    if (phase >= KCBS_PHASES)
+        return KCBS_EINVAL;
+    e = pool_get(p, counter, phase, &err);
+    if (!e)
+        return err;
+    e->flags = (uint8_t)(e->flags | KCBS_E_QUARANTINED);
+    return KCBS_OK;
+}
+
 void kcbs_entry_du(const kcbs_entry *e, uint8_t du[KCBS_DU_LEN])
 {
     unsigned q;
@@ -435,6 +448,7 @@ void kcbs_merge_free(kcbs_merge *m)
 {
     free(m->u);
     free(m->slot);
+    free(m->dropped);
     memset(m, 0, sizeof *m);
 }
 
@@ -534,12 +548,30 @@ static int unit_cmp(const void *a, const void *b)
     return (int)x->phase - (int)y->phase;
 }
 
+static int coord_cmp(const void *a, const void *b)
+{
+    const kcbs_coord *x = (const kcbs_coord *)a, *y = (const kcbs_coord *)b;
+    if (x->counter != y->counter)
+        return x->counter < y->counter ? -1 : 1;
+    return (int)x->phase - (int)y->phase;
+}
+
 int kcbs_merge_finish(kcbs_merge *m)
 {
-    size_t i, w = 0;
-    m->conflicts = 0;
+    size_t i, w = 0, nd = 0;
+    for (i = 0; i < m->n; i++)
+        if (m->u[i].flags & 1u)
+            nd++;
+    if (nd) {                                         /* room for the dropped list first: nothing changes on failure */
+        kcbs_coord *d = (kcbs_coord *)realloc(m->dropped, (m->conflicts + nd) * sizeof *d);
+        if (!d)
+            return KCBS_ENOMEM;
+        m->dropped = d;
+    }
     for (i = 0; i < m->n; i++) {
         if (m->u[i].flags & 1u) {
+            m->dropped[m->conflicts].counter = m->u[i].counter;
+            m->dropped[m->conflicts].phase = m->u[i].phase;
             m->conflicts++;
             continue;
         }
@@ -548,11 +580,13 @@ int kcbs_merge_finish(kcbs_merge *m)
         w++;
     }
     m->n = w;
+    if (m->conflicts > 1)
+        qsort(m->dropped, m->conflicts, sizeof *m->dropped, coord_cmp);
     if (m->n > 1)
         qsort(m->u, m->n, sizeof *m->u, unit_cmp);
-    if (m->n)
-        return merge_rebuild_index(m, m->n);
-    return KCBS_OK;
+    /* always rebuilt: with every unit dropped (n == 0) the old index would still point at the
+     * dropped entries and kcbs_merge_group() would return them */
+    return merge_rebuild_index(m, m->n);
 }
 
 static const kcbs_unit *merge_find(const kcbs_merge *m, uint32_t counter, unsigned phase)
