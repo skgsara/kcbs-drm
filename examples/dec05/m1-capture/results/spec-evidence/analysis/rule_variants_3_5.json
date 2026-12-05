@@ -1,0 +1,307 @@
+{
+ "batch_accepted_per_cell": [
+  225,
+  318,
+  78,
+  54,
+  18
+ ],
+ "cells": [
+  "jl1edu-6140-20261204T220059Z",
+  "edo-6140-20261204T220757Z",
+  "edo-6140-20261204T214752Z",
+  "jl1edu-6140-20261204T222105Z",
+  "edo-6140-20261204T222802Z"
+ ],
+ "complete_per_cell": [
+  {
+   "accepted": 225,
+   "both": 225,
+   "both_diff": [
+    [
+     44406372,
+     [
+      14
+     ]
+    ]
+   ],
+   "both_ks0_10": 225,
+   "both_ks16": 224,
+   "margin_equal": 228,
+   "only_ref": [],
+   "only_variant": [],
+   "same_set": 249
+  },
+  {
+   "accepted": 319,
+   "both": 318,
+   "both_diff": [
+    [
+     44406886,
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     44407189,
+     [
+      14,
+      15
+     ]
+    ]
+   ],
+   "both_ks0_10": 317,
+   "both_ks16": 316,
+   "margin_equal": 320,
+   "only_ref": [],
+   "only_variant": [
+    44406761
+   ],
+   "same_set": 340
+  },
+  {
+   "accepted": 78,
+   "both": 78,
+   "both_diff": [],
+   "both_ks0_10": 78,
+   "both_ks16": 78,
+   "margin_equal": 80,
+   "only_ref": [],
+   "only_variant": [],
+   "same_set": 86
+  },
+  {
+   "accepted": 53,
+   "both": 53,
+   "both_diff": [],
+   "both_ks0_10": 53,
+   "both_ks16": 53,
+   "margin_equal": 54,
+   "only_ref": [
+    44407214
+   ],
+   "only_variant": [],
+   "same_set": 58
+  },
+  {
+   "accepted": 18,
+   "both": 18,
+   "both_diff": [],
+   "both_ks0_10": 18,
+   "both_ks16": 18,
+   "margin_equal": 21,
+   "only_ref": [],
+   "only_variant": [],
+   "same_set": 22
+  }
+ ],
+ "rule_definitions": {
+  "batchfull": "prev_unit and next_unit as keyed_listen.py (batch context)",
+  "batchrule": "c-1 with phase 2 present, pass-1 on its present mask",
+  "chain": "prev_unit from the final causal result of c-1",
+  "complete": "R_complete of 3.5 without the S1_MS readiness test (always met in a single cell: gaps are 1.2 s)",
+  "none": "no prev_unit"
+ },
+ "rules": {
+  "batchfull": {
+   "accept_set_equal_to_batch": 757,
+   "accepted": 693,
+   "accepted_per_cell": [
+    225,
+    318,
+    78,
+    54,
+    18
+   ],
+   "both_accepted": 693,
+   "key_differences": [
+    [
+     44406886,
+     [
+      0,
+      1
+     ]
+    ]
+   ],
+   "ks0_10_identical": 692,
+   "ks16_identical": 692,
+   "margin_equal_1e3": 757,
+   "only_batch": [],
+   "only_variant": []
+  },
+  "batchrule": {
+   "accept_set_equal_to_batch": 755,
+   "accepted": 693,
+   "accepted_per_cell": [
+    225,
+    319,
+    78,
+    53,
+    18
+   ],
+   "both_accepted": 692,
+   "key_differences": [
+    [
+     44406372,
+     [
+      14
+     ]
+    ],
+    [
+     44406886,
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     44407189,
+     [
+      14,
+      15
+     ]
+    ]
+   ],
+   "ks0_10_identical": 691,
+   "ks16_identical": 689,
+   "margin_equal_1e3": 727,
+   "only_batch": [
+    44407214
+   ],
+   "only_variant": [
+    44406761
+   ]
+  },
+  "chain": {
+   "accept_set_equal_to_batch": 755,
+   "accepted": 693,
+   "accepted_per_cell": [
+    225,
+    319,
+    78,
+    53,
+    18
+   ],
+   "both_accepted": 692,
+   "key_differences": [
+    [
+     44406372,
+     [
+      14
+     ]
+    ],
+    [
+     44406886,
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     44407189,
+     [
+      14,
+      15
+     ]
+    ]
+   ],
+   "ks0_10_identical": 691,
+   "ks16_identical": 689,
+   "margin_equal_1e3": 727,
+   "only_batch": [
+    44407214
+   ],
+   "only_variant": [
+    44406761
+   ]
+  },
+  "complete": {
+   "accept_set_equal_to_batch": 755,
+   "accepted": 693,
+   "accepted_per_cell": [
+    225,
+    319,
+    78,
+    53,
+    18
+   ],
+   "both_accepted": 692,
+   "key_differences": [
+    [
+     44406372,
+     [
+      14
+     ]
+    ],
+    [
+     44406886,
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     44407189,
+     [
+      14,
+      15
+     ]
+    ]
+   ],
+   "ks0_10_identical": 691,
+   "ks16_identical": 689,
+   "margin_equal_1e3": 703,
+   "only_batch": [
+    44407214
+   ],
+   "only_variant": [
+    44406761
+   ]
+  },
+  "none": {
+   "accept_set_equal_to_batch": 754,
+   "accepted": 692,
+   "accepted_per_cell": [
+    224,
+    319,
+    78,
+    53,
+    18
+   ],
+   "both_accepted": 691,
+   "key_differences": [
+    [
+     44406372,
+     [
+      14
+     ]
+    ],
+    [
+     44406886,
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     44407189,
+     [
+      14,
+      15
+     ]
+    ]
+   ],
+   "ks0_10_identical": 690,
+   "ks16_identical": 688,
+   "margin_equal_1e3": 486,
+   "only_batch": [
+    44406392,
+    44407214
+   ],
+   "only_variant": [
+    44406761
+   ]
+  }
+ }
+}

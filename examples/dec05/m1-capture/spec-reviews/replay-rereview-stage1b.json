@@ -1,0 +1,248 @@
+{
+ "verdict": "freeze_with_changes",
+ "summary": "No blocker. All 19 stage-1 changes are in the text and the reviser's numbers hold: I re-ran code and reproduced exactly the E parse (fresh strace of the canary cell; E sha256, 2994 records, msc.bin identity on all 5 cells), the canary hashes from a fresh cold pass (data_units 90d2bb97..., msc.bin 9b0e96a6...), the 12-group audit canary, Kd per cell, the worked examples to the nanosecond, a from-text replay of the Dec-4 pair (506/495/46/0/0/266/530/152, words, R1_8 7263, E3_8 32, both histograms, share20 133, choice_hist 548,0,0,1,0,0,3), the 3.10 comparison (2 flips of 757, 692/691/689/703; merged pair 506=506, 505, 503, 515), the 5.3 batch reference, F1-F3 values and power points, the D x LAMBDA and delta sweeps, C13 (0 flips, 27.1 and 56.2 ms), K1 minus K2 on 20 scout csvs, window arithmetic and the mode_mix comment-only claim; all 7 hard pins and all 20 fixture hashes equal; ASCII, no TODO. What blocks a clean freeze is text, not numbers: 3 major findings (the protocol codec-gate audit is pointed at a spec that specifies a different audit and no pending marker exists; 4.9 does not fix which blocks enter the M1 aggregate; the C1 spread rule that voids a whole frequency is an unmarked owner or Mythos choice) and about 14 minor items (a wrong last-window S7 figure because the recorder stops 10 s before END, several internal contradictions, a weak audit canary, an over-strict EVS_dec_traced hard pin, missing tests, inline marker format for 7 of 13 pending ids). Stage 2 cannot be asked to implement some of these without a question, so fix the text first.",
+ "prior_check": [
+  {
+   "review_change": "0 E parsing",
+   "status": "applied",
+   "note": "2.2 states max end offset of read and pread64 after the LAST successful openat, lseek never raises it, openat resets; T2 carries the real probe pattern (verified against the real log: 4 openat, reads 12,4,4,2,2,4,4,2,2,4,4, lseek 230400000 SEEK_CUR = 230400044, lseek 44 SEEK_SET); C5 sanity added. My own parser reproduces E (sha256, first, last, spacing) on all 5 cells and the naive variant gives 57600000 everywhere."
+  },
+  {
+   "review_change": "1 rec(u) = max over packets of min record",
+   "status": "partly",
+   "note": "2.1 defines it correctly and keeps rec_min (smallest index) as the sensitivity report, but check C4 says the sensitivity is the largest-index variant, which contradicts 2.1; no test covers rec(u) or multi_dump."
+  },
+  {
+   "review_change": "2 cold-pass states by artefacts",
+   "status": "applied",
+   "note": "1.3 state table (ok, no_lock, cold_pass_failed), 6.6, T15 and C5 not-applicable are in; consequences S6 and counted separately are consistent with 2.7 and 4.2. Residual: per-cell time limit referred to but never defined; truncated vs V2 clash (new finding)."
+  },
+  {
+   "review_change": "3 canary plus hashes; Dream hash INFO",
+   "status": "applied",
+   "note": "Canary hashes reproduced by me from a fresh cold pass; Dream and EVS_dec are INFO. EVS_dec_traced stayed a hard pin although it is a gitignored build artefact rebuilt today (same fragility the review described) and the 12-group audit canary only covers the choice-0 accepted path (new findings)."
+  },
+  {
+   "review_change": "4 C1 structure; OQ10 fix",
+   "status": "applied",
+   "note": "C1 is now a spread test only, offset clause INFO, 432 ms sentence removed, T_REF never re-estimated, OQ10 fixed. The remaining choice to void a whole frequency is unmarked (new finding)."
+  },
+  {
+   "review_change": "5 LAMBDA / literal D",
+   "status": "applied",
+   "note": "Cutoff t_ref + 4000 ms, equality admits, LAMBDA output only, A1 pending, 0.1 states the optimism. The C2 wording asking for S1/S2/S3/S4 counts of nine runs is ambiguous (new finding)."
+  },
+  {
+   "review_change": "6 S1_m8, R1_8, E3_8, by-class drift, codec-gate sentence, S5 label",
+   "status": "partly",
+   "note": "S1_m8 495, R1_8 7263/130/32/0, E3_8 32 reproduced; by-label-class and by-word-class drift output, ROLE1:M8HI and M8LO naming are in. The codec-gate sentence points to ROLE1-TRUTH-SPEC, whose 4.3 is a different audit (role-1 ks[11..15]); no pending marker (new finding)."
+  },
+  {
+   "review_change": "7 block manifest, refusals, 4.9 aggregation",
+   "status": "partly",
+   "note": "1.6 manifest, R1-R8, 4.9 integer sums, session by UTC date are in and T16 and T18 exist. 4.9 does not say that every committed block enters the report, and it says it reads only coverage and drift json although step 7 reads labels json (new finding)."
+  },
+  {
+   "review_change": "8 honest music label",
+   "status": "applied",
+   "note": "4.4 caption, label_caveat field, per-label-class window count and N1 beside music rows, A4 pending."
+  },
+  {
+   "review_change": "9 six candidates, choice_hist of 7",
+   "status": "applied",
+   "note": "3.6, 5.5, T7, 6.2 consistent; my replay: every group has exactly 6 candidates, choice values only 0, 3, -1 on the pair."
+  },
+  {
+   "review_change": "10 C13",
+   "status": "applied",
+   "note": "C13 defined, a3_flips in report.json, T14; I reproduced 0 membership flips and 27.143 and 56.205 ms. T14 wording remove E (tier A3 with own-cell Kd) cannot be a real fallback since Kd needs E; it is the C13 what-if mode."
+  },
+  {
+   "review_change": "11 Kd lower median, minimum 20",
+   "status": "applied",
+   "note": "2.4 and C1 use one unit set and KD_MIN_UNITS 20; Kd values reproduced to the ns."
+  },
+  {
+   "review_change": "12 K1 exact",
+   "status": "applied",
+   "note": "I implemented K1 from 1.5 alone: K1 minus K2 min and max equal clock_scout.csv on the 20 cells with a receipt; 0 breaks. Two of the 22 fixture cells have an unreadable receipt so K2 is undefined for them."
+  },
+  {
+   "review_change": "13 integer F1/F2, pooling, float32",
+   "status": "applied",
+   "note": "Integer tests and pooling reproduce the fixture p-values, chi2, df and the power points 0.78, 0.8367, 0.85, 0.85."
+  },
+  {
+   "review_change": "14 idle null plus flag",
+   "status": "applied",
+   "note": "5.1, 6.2 and T10 specify null plus idle flag, bin 13, share20."
+  },
+  {
+   "review_change": "15 first copy file order; conflicts on all admitted copies; T5 modulo implausible",
+   "status": "partly",
+   "note": "Text is in 3.2, 3.3, T5. The run-time assertion that rec(u) of the rows is non-decreasing in file order is undefined per row because rec(u) is per key from provenance (new finding)."
+  },
+  {
+   "review_change": "16 edge windows and last-window S7",
+   "status": "partly",
+   "note": "Edge windows are labelled and removed before programmes(), T19 exists. The stated tail of 4 groups and 1.6 points assumes reception ends at B1, but record_loop_grid.sh stops GUARD = 10 s before END, giving 10 to 12 groups (4.0 to 4.8 points) (new finding)."
+  },
+  {
+   "review_change": "17 fixtures instead of scratch refs; mode_mix header",
+   "status": "applied",
+   "note": "No scratch path in the spec; 20 fixtures hash-verified; mode_mix change is docstring and comment only (AST identical, outputs identical, pin 74d2c14e recomputed)."
+  },
+  {
+   "review_change": "18 idle-machine budget; 3 h stop",
+   "status": "applied",
+   "note": "6.4, 6.6, R7, A7; arithmetic of the budget rechecked (32 s per cell, 38 min, 23 min, 48 min); the 3 h stop output is defined."
+  },
+  {
+   "review_change": "reviser not_applied: 0.5 s margin as default",
+   "status": "not_applied",
+   "note": "Reason accepted: the orchestrator fixed literal D; A1 pending with the sensitivity table."
+  },
+  {
+   "review_change": "reviser not_applied: night-1 early decoding (OQ8)",
+   "status": "not_applied",
+   "note": "Reason accepted: plan section 9 stands; recorded as A3 with recommendation no."
+  },
+  {
+   "review_change": "reviser not_applied: edits to sibling specs and protocol",
+   "status": "not_applied",
+   "note": "Acceptable for this step; the mismatches listed in 8.4 (LISTEN layout du (N,3,716), mode_mix hash line 107, LAMBDA 0.5 in its section 12, ROLE1 stratum names) must be closed by the orchestrator before any freeze."
+  }
+ ],
+ "new_findings": [
+  {
+   "severity": "major",
+   "section": "3.6 ownership note, 8.5",
+   "claim": "The protocol section 7 codec-gate audit (exact TCX20/HQ termination checks on role-0 frames testing ks[0..10] in transform groups) is declared owned by ROLE1-TRUTH-SPEC, but that spec in the working tree specifies a different audit and the ownership choice is not marked pending.",
+   "evidence": "ROLE1-TRUTH-SPEC 4.3 (tier C codec gate) decodes role-1 words unmasked with ks[11..15] for M8HI groups, diagnostic only; grep for terminat in that spec finds nothing and its mentions of ks[0..10] are descriptions of the role-0 EVS audit; the stage-1 review escalated the scope of this audit to the owner (here, in ROLE1, or dropped with a reason) and the reviser chose ROLE1 without a marker; the plan table row says codec-gate audit of role-0 frames while the role-1 truth candidate is a codec-gate audit of role-1 frames, two different things. That file is being revised in parallel, so the target may still change.",
+   "change": "Either specify the role-0 termination audit and its report row here, or get written confirmation that the final ROLE1-TRUTH-SPEC contains it; add a pending decision (owner) with options here, in ROLE1, or dropped with a stated reason, and mark it inline in 3.6 in the convention format."
+  },
+  {
+   "severity": "major",
+   "section": "4.9",
+   "claim": "4.9 fixes sums, sessions and programmes but not which blocks enter the M1 aggregate, so a block (for example one with a voided or partial frequency) can be left out of the session manifest after its numbers are seen; it also says aggregate_blocks reads only coverage and drift json while step 7 needs labels json, and it does not say how valid false or partial frequencies are treated across blocks.",
+   "evidence": "4.9 item 2 only says the session manifest lists block ids and manifest sha256; item 5 covers absent frequencies, not absent blocks; the first paragraph says it reads coverage_<kHz>.json and drift_<kHz>.json and nothing else, item 7 reads labels_<kHz>.json; 6.2 says valid false is listed as not measured but 4.9 never mentions it.",
+   "change": "State that the session manifest lists every committed block manifest under blocks/ with no omission and is committed before the first block is analysed or is derived mechanically from the directory; refuse an aggregation that omits a committed block; list valid-false and partial frequency-blocks as not measured and name them; add labels json to the inputs."
+  },
+  {
+   "severity": "major",
+   "section": "7 C1, 8.5",
+   "claim": "Whether a failed C1 spread test voids the whole frequency, with a single bad cell sufficient and SPREAD_MAX_S = 0.10 s, is an owner or Mythos choice that is applied silently; A13 covers only the amendment form.",
+   "evidence": "Stage-1 escalation named whether C1 should void a frequency at all (reviewer recommendation: flag only); C1 consequence text makes one failing cell set valid false for the frequency, and a receiver clock step of a few tenths of a second on one cell in one block (the situation K1 breaks are built for) would make 1.4826 x MAD exceed 0.10 s and remove the frequency from the aggregate; no marker in 7 and no table row.",
+   "change": "Add a pending decision (both) for void versus flag, cell-level versus frequency-level scope and the 0.10 s constant, with the recommended option applied and costs; mark it inline at C1."
+  },
+  {
+   "severity": "minor",
+   "section": "1.4, 4.5, 8.3 window_arithmetic.json, T19",
+   "claim": "The last-window S7 tail is stated as at most 4 groups (1.6 points) on the premise that reception ends at B1; the recorder stops 10 s earlier.",
+   "evidence": "examples/dec03/capture/amend3/record_loop_grid.sh: GUARD=10, final stop = END, dur = stop - now - GUARD, so the last cell ends about B1 - 10 s; with Kd 3.72 s and an aligned B1 I count 4 groups if the cell ends at B1, 10 at B1 - 8 s and 12 (4.8 points) at B1 - 10 s; every interior cell boundary also loses about 10 groups (already handled by covered(c)).",
+   "change": "Restate the tail as about 10 to 12 groups (4.0 to 4.8 points) derived from GUARD, regenerate window_arithmetic.json and the T19 expectation, and say the interior guard gaps are S7 too."
+  },
+  {
+   "severity": "minor",
+   "section": "2.1 vs C4 (section 7)",
+   "claim": "2.1 says the sensitivity report is the smallest-index variant rec_min, C4 says the largest-index variant.",
+   "evidence": "2.1: C4 prints the number of units whose in-time status would change under rec_min(u); C4 row: the driver also reports the in-time flips of the largest-index variant (2.1); the reviser summary repeats largest-index.",
+   "change": "Pick one (rec_min as stage 1 asked, or both) and use the same words in 2.1, C4 and 8.1; add a test for rec(u) = max over packets of min record and for multi_dump."
+  },
+  {
+   "severity": "minor",
+   "section": "3.2",
+   "claim": "The copy_order_mismatch assertion compares rec(u) of the rows of a key, but rec(u) is defined per key from provenance, not per row, so the assertion cannot be implemented on the duplicate rows it is meant for.",
+   "evidence": "2.1 defines rec(u) as max over q of the minimum record over the provenance entries of (c,p,q); data_units.npz rows carry no record index; Dec-4 has no duplicate keys so the path is unexercised.",
+   "change": "Define how rows are paired with records (for example the i-th row of a key with the i-th smallest record of its packets) or replace the assertion by a count and listing of keys with more than one row, file-order first row used."
+  },
+  {
+   "severity": "minor",
+   "section": "0.5 step 5, 6.4, 3.10, 7 (C9, C1, C5)",
+   "claim": "First-block-only wording contradicts the per-block application of C1, C5 and C9.",
+   "evidence": "0.5 step 5: first-block checks on the first block only, results never fed back; section 7 end: only C1 (valid false) and C5 (tier fall-back) change what the report computes, C9 and C10 run once per block; 6.4 and 3.10: C9 on the first block only.",
+   "change": "State per check which blocks it runs on; say C1 and C5 act on every cell of every block and the rest are report-only."
+  },
+  {
+   "severity": "minor",
+   "section": "6.2 block.json versus 0.5",
+   "claim": "block.json is said to be written before any decoding yet is specified to contain the cold-pass state and tier results.",
+   "evidence": "6.2 block.json row: written before any decoding, content includes cold-pass state of 1.3 and canary result; 0.5 step 2 produces cold-pass states after step 1.",
+   "change": "Split into block.json (manifest, pins, canary, V1-V4) written before decoding and a per-cell state file written after the passes."
+  },
+  {
+   "severity": "minor",
+   "section": "1.2 V1/V2, 1.3",
+   "claim": "A truncated cell is declared usable by V1 but must fail V2, which then excludes it.",
+   "evidence": "V1: a shorter wav is truncated and usable; V2: sha256 of the PCM bytes equals receipt.iq_pcm_sha256; 1.3: a cell failing V1 or V2 is excluded; a shorter file cannot match the hash of the full PCM.",
+   "change": "Define V2 for a truncated cell (hash of the prefix is not checkable, so state the rule) or drop the truncated state; give cold_pass_failed a defined per-cell wall limit or delete killed by the time limit."
+  },
+  {
+   "severity": "minor",
+   "section": "7 C2, 2.8, 3.7, 6.4",
+   "claim": "C2 asks for S1/S2/S3/S4 counts of nine runs of the admission step, but S1 versus S2 needs the solver; a literal implementer reruns the replay nine times (about 3.5 h) and trips the 3 h stop.",
+   "evidence": "The fixture sensitivity_D_lambda.csv holds only complete_any, complete_in, late; C13 says no solver is needed; D = 5 s admits groups never keyed in the single run.",
+   "change": "Define the table as complete_in and late counts without solver, plus the S1 groups removed by each LAMBDA taken from the single literal run (C10 counts), and say so."
+  },
+  {
+   "severity": "minor",
+   "section": "6.5 pins and canary",
+   "claim": "EVS_dec_traced is a hard pin though it is a gitignored build artefact rebuilt today, contradicting the reason Dream was demoted; the audit canary exercises only the choice-0 accepted path; the canary wav and the Dec-4 dry-run inputs have no stated restore source.",
+   "evidence": "ls: work/evs_traced/EVS_dec_traced mtime 2026-12-05 17:27 and work/ is gitignored; all 12 canary groups have choice 0 and accepted, while the same cell has groups 44406142 and 44406809 with all six flags 2 (choice -1) without context; work/streams/probe-2000 wav (230 MB) is untracked and the other four Dec-4 wavs and receipts used by T12 have no hash in the spec.",
+   "change": "Make the TRACED binary INFO (the audit canary decides) or pin the source and build recipe; add 44406142 and 44406809 to the audit canary; name the data branch or path from which the canary and dry-run inputs are restored and pin their sha256."
+  },
+  {
+   "severity": "minor",
+   "section": "6.8 test plan",
+   "claim": "No test covers several rules that change numbers or validity.",
+   "evidence": "T1-T19 do not mention C1 spread and valid false, rec(u) max of min and multi_dump, the 0.25 s outlier gate boundary, the sibling and block Kd fallback order, the truncated state, or the 3 h partial path; T14 remove E with own-cell Kd is not a real fallback.",
+   "change": "Add those tests and fix the T14 wording to the C13 what-if mode."
+  },
+  {
+   "severity": "minor",
+   "section": "4.6, 4.7, C11",
+   "claim": "The unreliable marking of N1_hat has two definitions: 4.6 marks any class with abs(b_k) > 0.05, C11 only classes with Wrx >= 500 words, and the toy marks ACELP with Wrx = 260.",
+   "evidence": "4.6 text, C11 row, 4.7 last bullet; TCX20 in the toy has b = 0.10 and is not mentioned.",
+   "change": "Fix one rule, state the flag value for classes below 500 words, and make T9 and the toy agree."
+  },
+  {
+   "severity": "minor",
+   "section": "inline markers, 8.2, 8.5",
+   "claim": "Seven of the 13 pending ids (A3, A8 to A13) have no inline marker in the required format at the point where the choice is applied.",
+   "evidence": "Conforming markers exist for A1 (3 places), A2, A4, A5, A6, A7; A8 to A13 appear only as bare [A8] to [A13] tags in the 8.2 open questions and A3 only as the words pending decision A3 in section 7; the table has all 13 rows with question, recommendation and cost.",
+   "change": "Add [PENDING DECISION id: who] at 3.5, 4.4, 4.6, 5.4, 1.4, C1 and 0.5 or section 7 for A8 to A13 and A3."
+  },
+  {
+   "severity": "minor",
+   "section": "2.2, 2.1, 6.1, 4.4, 6.5, 7",
+   "claim": "Small implementability gaps an engineer would have to ask about.",
+   "evidence": "The timing command uses the relative path build/dream-src/dream while the cwd is the timing directory; the multi_dump test compares the provenance dump path with this cell rf/msc.bin without saying realpath or absolute (provenance stores an absolute path); --dry-run-dec4 has no manifest but R1 requires one; N1_site cell-alone cutoff is not defined; the MAD median type is not given (1 us difference); the C5 spot check names the first cell of each site at 6140 kHz without a rule when it has no E or 6140 is absent; Clopper-Pearson edge cases x = 0 and x = n are unspecified.",
+   "change": "Fix each with one sentence."
+  },
+  {
+   "severity": "minor",
+   "section": "2.6, 2.8, 1.5, 4.2, 8.4, header",
+   "claim": "Consistency nits.",
+   "evidence": "Inter-site std is 0.0001 s in 2.6 and 0.00015 s in 2.8 (computed 0.000150); the 22 scout csvs of clock_scout.csv include two without a readable receipt so K1 minus K2 is undefined for them; held means merged_any in 4.2 and groups csv but merged_in in units npz; the status line still reads stage 1 revision 1; R1 B0 B1 equality with the start_block.sh arguments is unchecked by machine because the script keeps no record.",
+   "change": "Align the numbers, fixture count (20 of 22) and names; have start_block.sh write START and END into OUTDIR and hash that file into the manifest (orchestrator task)."
+  }
+ ],
+ "rechecks": [
+  "After the text fixes, regenerate window_arithmetic.json and any T19 expectation if the last-window tail is restated, and rerun the tail computation with GUARD 10 s.",
+  "Rerun mode_mix identity and all sha256sum pins if EVS_dec_traced is demoted or any pinned file is touched; recompute the spec sha256 for R6.",
+  "If the audit canary is extended, regenerate canary.json from the cold pass of the canary cell and confirm choice -1 for 44406142 and 44406809 in isolation.",
+  "Rerun the Dec-4 pair replay and the five-cell comparison after any change to 3.2 to 3.6 (expected 506/495/46/0/0/266/530/152, 693 vs 693 with 2 flips) and the F1-F3 values after any change to 5.2 to 5.4.",
+  "Check that ROLE1-TRUTH-SPEC and LISTEN-SESSION-SPEC still agree with 6.2 (keys and units layout, S1_m8 and ROLE1:M8HI names, mode_mix pin, LAMBDA and D constants, codec-gate ownership) once they are revised.",
+  "Not re-run by me: rule_variants_3_5.json (none, chained, next_unit variants) and audit_history_3_6.json (590-group batch versus per-group audit calls); only 44406886 was seen through the replay and batch comparison.",
+  "Nothing has been run on a registered block, K1 on a real Dream cell, 3205 kHz, any music, a late group or a conflict; those remain synthetic-test-only, as 8.4 says."
+ ],
+ "pending_audit": "The table 8.5 lists A1 to A13 each with who, question, applied recommendation and cost, and every id in the text exists in the table with the same who (A1 owner, A2 owner, A3 owner, A4 Mythos, A5 Mythos, A6 both, A7 owner, A8 Mythos, A9 owner, A10 Mythos, A11 owner, A12 owner, A13 both); no table id lacks text. But only A1 (three places), A2, A4, A5, A6 and A7 carry an inline marker in the required [PENDING DECISION id: who] form; A8 to A13 appear only as bare [A8]..[A13] tags in the 8.2 open questions and A3 only as the words pending decision A3 in section 7, none at the point where the choice is applied (3.5, 4.4, 4.6, 5.4, 1.4, C1). Silently decided or only half marked: (1) who owns the protocol section 7 codec-gate audit (stage-1 owner escalation, resolved here by a pointer to ROLE1-TRUTH-SPEC whose 4.3 specifies a different audit), (2) whether a failed C1 spread voids the whole frequency, with one bad cell sufficient and the 0.10 s constant (A13 covers only the amendment form; the reviewer recommended flag only), (3) which blocks enter the aggregate and how valid-false or partial frequency-blocks are treated, (4) keeping the last window (with its S7 tail) in aggregates, which A12 covers only for edge windows, and (5) analyst constants backed by development data but not owner-signed and not listed (S1_MS 150 ms live pass-1 budget, COVER margins 0.8 s, OUTLIER 0.25 s; 8.4 admits the last two are unvalidated). A1 literal D and its cost description are accurate; the wording of A5 and its isolated-audit evidence (44406886 only) are accurate.",
+ "escalate": [
+  "Owner: scope and owner of the protocol section 7 codec-gate audit of role-0 frames in transform groups (this spec, ROLE1-TRUTH-SPEC, or dropped with a stated reason); the current pointer target specifies a different audit.",
+  "Owner or Mythos: whether a failed C1 spread should void a frequency (reviewer recommendation: flag only), cell versus frequency scope, and the 0.10 s limit.",
+  "Owner: that every committed block manifest enters the M1 aggregate and how valid-false or partial frequency-blocks are reported (post-data selection risk in 4.9), together with A2.",
+  "Orchestrator: close the sibling-spec interface mismatches listed in 8.4 before any freeze commit, and add START and END recording to start_block.sh.",
+  "Pending table items for the owner: A1 literal D versus 0.5 s margin, A2 session definition, A3 night-1 clock checks, A7 analysis during recording, A9 N1 denominator, A11 drift constants, A12 edge windows; for Mythos: A4 music label wording, A5 bound transfer to the isolated audit, A8 context rule, A10 imputed per-class N1; for both: A6 eight-column threshold, A13 amendment form after a C1 failure."
+ ],
+ "evidence_file": "/tmp/claude-0/s/620788846405/scratchpad/rereview-replay/EVIDENCE-REREVIEW.txt"
+}

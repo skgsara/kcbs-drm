@@ -1,0 +1,37 @@
+{
+ "description": "The three groups of the merged Dec-4 pair (jl1edu 220059 + edo 220757, 552 complete groups) whose replay key (ANALYSIS-SPEC 3.4-3.6 isolated audit) differs from the batch keys.npz key, with the audit status under each key (the other groups unchanged).",
+ "groups": [
+  {
+   "batch_cell": "jl1edu-6140-20261204T220059Z",
+   "counter": 44406372,
+   "differing_key_bytes": [
+    14
+   ],
+   "margin8_replay": 0.23383967578411102,
+   "status_with_batch_key": "V",
+   "status_with_replay_key": "W"
+  },
+  {
+   "batch_cell": "edo-6140-20261204T220757Z",
+   "counter": 44407189,
+   "differing_key_bytes": [
+    14,
+    15
+   ],
+   "margin8_replay": 2.422055959701538,
+   "status_with_batch_key": "W",
+   "status_with_replay_key": "V"
+  },
+  {
+   "batch_cell": "edo-6140-20261204T220757Z",
+   "counter": 44406886,
+   "differing_key_bytes": [
+    0,
+    1
+   ],
+   "margin8_replay": 16.33080220222473,
+   "status_with_batch_key": "NF",
+   "status_with_replay_key": "D"
+  }
+ ]
+}

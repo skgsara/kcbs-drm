@@ -1,0 +1,74 @@
+RE-REVIEW OF examples/dec05/m1-capture/ANALYSIS-SPEC.md (sha256 6887cca0935224796df9d2bc8250eeacfc7b8cc1a495dab93e104d90324d4a8f, 1189 lines)
+Reviewer scratch: /tmp/claude-0/s/620788846405/scratchpad/rereview-replay/
+Nothing tracked was edited; no git write command was run. No sealed path, no quarantine, no forbidden script source was opened.
+
+== A. MECHANICAL ==
+A1 ASCII: grep -P non-ASCII -> none; tabs none; CR none; TODO/FIXME/TBD none; line count 1189.
+A2 Spec sha256 = 6887cca0... (equals the reviser claim).
+A3 Hard pins recomputed with sha256sum, all 7 equal the table of 6.5 and pins.json:
+   scripts/group_text_keys.py 104c5013...; group_key_audit.py 595ec3b2...; group_store.py 43d26581...; keyed_listen.py 6572edd3...;
+   models/kcbs-text-keys-v1.npz a8bce147...; examples/dec05/m1-capture/mode_mix.py 74d2c14e...; work/evs_traced/EVS_dec_traced 7d3027db...
+   INFO pins (receive_drm_iq.py e810ccc1, record_ubersdr_iq.py fb2c2a54, apply_kcbs_patch.py 2870790c, dream 48a9ab71, EVS_dec 3e81f982) equal pins.json info_only.
+   Canary wav work/streams/probe-2000/iq/jl1edu-6140-20261204T220059Z.wav sha256 0e4a4a38... equal.
+A4 Fixtures: MANIFEST.json lists 20 files; sha256 and byte counts of all 20 recomputed: 20 of 20 equal; all ASCII; no extra file in the directory.
+A5 mode_mix.py: git diff fa025fda^ fa025fda shows docstring and comment text only; AST with docstrings stripped identical; sha256 before 40c17714... after 74d2c14e...;
+   re-run of the current file on the Dec-4 pair gives pair.json sha256 502887f2... and pair.txt cb7cac0c..., equal to mode_mix_identity.json.
+A6 Section numbering: diff of numbered headings HEAD(fa025fda) vs working copy: only 4.9, 6.10, 8.5 added; none renumbered.
+A7 git status at review time: ANALYSIS-SPEC.md modified, ROLE1-TRUTH-SPEC.md modified (another agent, parallel), spec-evidence/ untracked.
+
+== B. RE-RUN OF NUMBERS (own code, written from the spec text) ==
+B1 E parse (2.2). Fresh strace run on the canary cell (nice 10, 14.1 s wall): 2994 records, E[0]=119040, E[-1]=57583360, 2994 distinct, nondecreasing,
+   sha256(E int64 LE) 4b367887... equal to timing_E.csv; timing msc.bin sha256 9b0e96a6... equal to the cold pass msc.bin.
+   Naive parse (lseek raises pos) gives E=57600000 for every record, 1 distinct value (rejected by the C5 sanity conditions).
+   The real per-open pattern in strace.log (4 openat; header reads 12,4,4,2,2,4,4,2,2,4,4; lseek 0 SEEK_CUR; lseek 230400000 SEEK_CUR = 230400044; two lseek 0;
+   lseek 44 SEEK_SET; 4-byte read; lseek 44 SEEK_SET; the last open also lseek 48 then 44) matches T2 text. Single pid, no unfinished/resumed lines.
+   Four other cells parsed from the reviser strace logs by my parser: E sha256, E_first, E_last, spacing histograms equal timing_E.csv; their msc.bin equal the
+   cold pass msc.bin (all 5 of 5).
+B2 C5 prefix check (record 100): prefix files (no header rewrite) of 2038400, 2039040, 2037760 pairs give 100, 101, 100 records. E[100]=2039040. Holds as written.
+B3 Fresh cold pass of the canary cell (receive_drm_iq.py default options, nice 10, 14.6 s): data_units.npz sha256 90d2bb97d12efb654bd2ee14b2d76eaf923e418fb97879f2061a350fbe14e1a9
+   and rf/msc.bin 9b0e96a678ceb6cff833a16c79ef6e37f86ed49f81d5e9dff628a1fcfc6772cb: both equal the canary of 6.5. Provenance dump path is an absolute path of the
+   cold-pass rf/msc.bin.
+B4 Audit canary (12 groups, indices round(linspace(0,248,12)) = 0,23,45,68,90,113,135,158,180,203,225,248): choice, accepted, margin5 and margin8 (repr float32),
+   ks, ncands equal canary.json for 12 of 12. All 12 are choice 0 and accepted. In the same cell the groups 44406142 and 44406809 (no context) have all six candidate
+   flags equal to 2 (choice -1); they are not in the canary.
+B5 Kd (2.4, 2.1 rec(u) = max over packets of min record): per cell Kd 3.690939, 3.718186, 3.684772, 3.730353, 3.738234 s; K mean, std equal kd_cells.csv; multi-record units 0;
+   Kd_ns jl cell 3690938743 equals worked_examples.json. 1.4826*MAD 0.039313 vs fixture 0.039314 (median type of the MAD is not specified; 1 us).
+B6 Worked examples: arrivals (ns) of counters 44406093, 44406391, 44406392 equal worked_examples.json to the nanosecond; offsets 3.717808645 / 3.691141755 / 3.664474864.
+   3.5 solve example: pass-1 ks 34bfaa0c85376c16222d5247e8d92909, prev_unit 48372, margin_bytes0_11 4.134799 without hint, 5.346545 with, margin_all8 2.349593: equal.
+B7 Independent replay of the Dec-4 pair (replay2.py; literal cutoff t_ref + 4000 ms, own Kd per cell, K2, isolated 6-candidate audit, float32 margins), 63 s:
+   complete_in 552, complete_any 552, conflicts 0, max completion lag 0 ms, accepted 506, no prev 136 (prev_used 416).
+   Status table: window rows 65/64/6/0/0/26/105/48; 72/69/13/0/0/45/120/0; 75/74/7/0/0/71/97/0; 112/110/9/0/0/62/67/0; 131/128/10/0/0/47/62/0; 51/50/1/0/0/15/79/104
+   (S1/S1_m8/S2/S3/S4/S5/S6/S7); total 506/495/46/0/0/266/530/152. Equal to 4.8 and dryrun_table_4_8.csv.
+   Words: Wrx [32376 622 122 0], Wkeyed [29691 547 122 0], R0 [7423 136 31 0], R1 [7424 134 32 0], R1_8 [7263 130 32 0], E3 32, E3_8 32, Waf [180 0 0 0], Wmf [2505 75 0 0],
+   held units 2029, groups with data 818: equal to 4.8 and dryrun_words.json.
+   hist margin_bytes0_11 19,8,8,2,9,24,19,88,75,69,32,137,60,2; hist margin_all8 21,10,12,4,10,35,39,148,140,93,34,6,0,0; share20 133/552; choice_hist 548,0,0,1,0,0,3 (last = -1);
+   audit fail 3; margin fail 43; every group has exactly 6 candidates; float64 vs float32 accept differences 0: equal to 5.3 and dryrun_drift_reference.json.
+   Compared with the batch run on the merged transport (reviser keys.npz and stage-1 keys.npz): accept sets identical (506), ks[0..10] equal 505, ks16 equal 503, margins equal 515.
+B8 Per-cell replay (replay_single.py) vs batch keys.npz, five Dec-4 cells: 757 groups, accepted 693 vs 693, only-batch 1 (44407214, replay 4.2738, batch 5.8277),
+   only-replay 1 (44406761, replay 8.4435, batch 4.1896), both 692, ks[0..10] equal 691, ks16 equal 689, margins equal (1e-3) 703: equal to 3.10.
+B9 5.3 batch reference recomputed from the five keys.npz: 757 complete, 693 accepted (0.9155), hist5 28,11,8,5,12,30,30,118,107,96,46,185,79,2,
+   hist8 35,17,16,6,11,44,55,177,206,123,60,7,0,0, share20 190, per cell 225/249 318/341 78/86 54/59 18/22, audit fail 3, margin fail 61, choice hist 746,1,0,4,0,3,none 3: equal.
+B10 Drift rule (5.4) implemented with the integer F1/F2 tests and the stated F3 pooling (scipy 1.13.1): batch cells edo 22:07 (318/341 p 0.04654, share 93 p 0.3481,
+   chi2 5.125 df 11 p 0.9250) and jl 22:00 (225/249 p 1.0, share 63 p 0.9417, chi2 2.883 df 10 p 0.9840), dry-run windows 22:15 and 22:20, block: equal to drift_flag_check.json.
+   F1 low-side power: n=100 -> 78 (0.78), n=300 -> 251 (0.8367), n=600 -> 510 (0.85), n=1500 -> 1275 (0.85): equal to 5.4.
+B11 2.8 / sensitivity: admission-only sweeps: D x LAMBDA grid 279/279/0 in all 9 cells; delta sweep 272 (<= -5), 273 (-4.5), 279 (-4.25..4.25), 278 (4.5), 276 (>= 5): equal.
+   First-arriving phase-2 over the 623 counters: jl 144, edo 172, 316 events; shared units 204, mean jl-edo -0.02752 s, std 0.000150 s (spec 2.6 writes std 0.0001, 2.8 writes 0.00015).
+   Overlap complete: jl alone 132, edo alone 185, union 279 (both 39).
+B12 C13 / a3_sensitivity.json: with all arrivals replaced by the model (own Kd, then 3.72 s): membership flips 0 and 0; max abs t_complete shift 27.143 ms and 56.205 ms: equal.
+B13 K1 (1.5) implemented from the text, run on the 22 scout csvs with at least 50 timestamped rows: the 20 cells with a valid receipt give K1 minus K2 min and max equal to
+   clock_scout.csv (range -29.5..+23.9 us); 0 breaks; 2 cells (edo-3205-r1-...180209Z and edo-6140-r1-...180209Z) have an unreadable receipt, so K2 from the receipt is undefined for them
+   although they are in the fixture and in the count of 22.
+B14 Window arithmetic: 428572 counters in 43e6..46e6: integer window = mode_mix float window in all; T(c) mod 300000 takes exactly the 250 values 432..299232.
+B15 mode_mix labels of the pair windows (words 4960 6360 6880 9000 9900 3480; HQ 111 171 399 2 0 0; TCX20 14 79 90 1 2 0): equal to 4.8.
+B16 Last-window S7 tail: scripts examples/dec03/capture/amend3/record_loop_grid.sh sets GUARD=10 and for the final segment stop=END, dur=stop-now-GUARD, so the last cell ends about
+   B1 - 10 s (minus a few s of connect time). Computed for an aligned B1 and Kd 3.72 s: recorder ends at B1 -> 4 groups (1.6 pct); ends at B1-10 s -> 12 groups (4.8 pct);
+   at B1-8 s -> 10 groups (4.0 pct). The spec (1.4, 4.5, fixture window_arithmetic.json, T19) states 4 groups and 1.6 points.
+B17 start_block.sh: START full date-time, END HH:MM of the same UTC date; 1.6 end_utc rule matches. The script keeps no record of START and END (as 6.10 R1 says).
+
+== C. NOT RE-RUN ==
+C1 rule_variants_3_5.json counts for the none, chained and next_unit variants (informational, A8).
+C2 audit_history_3_6.json (batch decoder call versus per-group and per-candidate calls on 590 groups): only the consequence for group 44406886 (replay choice 0, batch choice 1) was seen via B7/B8.
+C3 Timing pass and replay on a registered block, K1 on a real Dream cell, 3205 kHz, any music: no data exists.
+
+== D. TEXT CHECKS (by reading) ==
+See the structured answer: prior_check (19 changes) and new_findings.

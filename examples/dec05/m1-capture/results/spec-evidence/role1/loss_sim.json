@@ -1,0 +1,1103 @@
+{
+ "description": "Loss simulation (throwaway, development data, not evidence): accepted groups of a dev set are dropped with numpy default_rng(20261205 + 100 * scenario_index + trial); iid keeps each accepted group with probability keep; bursty20 is a two-state Markov chain with mean bad run 20 groups and stationary keep fraction keep (spec rules, M8HI population). dev0448 spans 27.4 min (1364 groups), dev1246 13.6 min.",
+ "summary": [
+  {
+   "D_share_of_audited": [
+    0.03248031496062992,
+    0.03248031496062992
+   ],
+   "F_cons": [
+    5,
+    5
+   ],
+   "N_c": [
+    105,
+    105
+   ],
+   "V": [
+    978,
+    978
+   ],
+   "accepted_M8HI": [
+    1163,
+    1163
+   ],
+   "cov_aud": [
+    0.8736027515047291,
+    0.8736027515047291
+   ],
+   "cov_crc": [
+    0.8452278589853827,
+    0.8452278589853827
+   ],
+   "keep": 1.0,
+   "kind": "iid",
+   "set": "dev0448",
+   "trials": 1
+  },
+  {
+   "D_share_of_audited": [
+    0.4058219178082192,
+    0.45200698080279234
+   ],
+   "F_cons": [
+    0,
+    1
+   ],
+   "N_c": [
+    79,
+    85
+   ],
+   "V": [
+    313,
+    346
+   ],
+   "accepted_M8HI": [
+    761,
+    790
+   ],
+   "cov_aud": [
+    0.7296587926509186,
+    0.7822784810126582
+   ],
+   "cov_crc": [
+    0.4126149802890933,
+    0.43979721166032953
+   ],
+   "keep": 0.67,
+   "kind": "iid",
+   "set": "dev0448",
+   "trials": 5
+  },
+  {
+   "D_share_of_audited": [
+    0.4957983193277311,
+    0.5725190839694656
+   ],
+   "F_cons": [
+    0,
+    1
+   ],
+   "N_c": [
+    24,
+    41
+   ],
+   "V": [
+    56,
+    125
+   ],
+   "accepted_M8HI": [
+    508,
+    557
+   ],
+   "cov_aud": [
+    0.2578740157480315,
+    0.4923954372623574
+   ],
+   "cov_crc": [
+    0.11023622047244094,
+    0.23954372623574144
+   ],
+   "keep": 0.45,
+   "kind": "iid",
+   "set": "dev0448",
+   "trials": 5
+  },
+  {
+   "D_share_of_audited": [
+    0.06550802139037433,
+    0.07221350078492936
+   ],
+   "F_cons": [
+    3,
+    5
+   ],
+   "N_c": [
+    96,
+    105
+   ],
+   "V": [
+    531,
+    730
+   ],
+   "accepted_M8HI": [
+    667,
+    885
+   ],
+   "cov_aud": [
+    0.8605697151424287,
+    0.8892655367231639
+   ],
+   "cov_crc": [
+    0.8035982008995503,
+    0.8282485875706215
+   ],
+   "keep": 0.67,
+   "kind": "bursty20",
+   "set": "dev0448",
+   "trials": 5
+  },
+  {
+   "D_share_of_audited": [
+    0.10551558752997602,
+    0.1309255079006772
+   ],
+   "F_cons": [
+    2,
+    4
+   ],
+   "N_c": [
+    84,
+    101
+   ],
+   "V": [
+    325,
+    449
+   ],
+   "accepted_M8HI": [
+    457,
+    599
+   ],
+   "cov_aud": [
+    0.8140043763676149,
+    0.8635477582846004
+   ],
+   "cov_crc": [
+    0.7155361050328227,
+    0.7619047619047619
+   ],
+   "keep": 0.45,
+   "kind": "bursty20",
+   "set": "dev0448",
+   "trials": 5
+  },
+  {
+   "D_share_of_audited": [
+    0.03986135181975736,
+    0.03986135181975736
+   ],
+   "F_cons": [
+    1,
+    1
+   ],
+   "N_c": [
+    92,
+    92
+   ],
+   "V": [
+    553,
+    553
+   ],
+   "accepted_M8HI": [
+    610,
+    610
+   ],
+   "cov_aud": [
+    0.9459016393442623,
+    0.9459016393442623
+   ],
+   "cov_crc": [
+    0.9081967213114754,
+    0.9081967213114754
+   ],
+   "keep": 1.0,
+   "kind": "iid",
+   "set": "dev1246",
+   "trials": 1
+  },
+  {
+   "D_share_of_audited": [
+    0.29955947136563876,
+    0.40522875816993464
+   ],
+   "F_cons": [
+    0,
+    1
+   ],
+   "N_c": [
+    46,
+    63
+   ],
+   "V": [
+    159,
+    197
+   ],
+   "accepted_M8HI": [
+    380,
+    416
+   ],
+   "cov_aud": [
+    0.5973684210526315,
+    0.7415458937198067
+   ],
+   "cov_crc": [
+    0.4117647058823529,
+    0.4782608695652174
+   ],
+   "keep": 0.67,
+   "kind": "iid",
+   "set": "dev1246",
+   "trials": 5
+  },
+  {
+   "D_share_of_audited": [
+    0.3302752293577982,
+    0.40404040404040403
+   ],
+   "F_cons": [
+    0,
+    1
+   ],
+   "N_c": [
+    13,
+    27
+   ],
+   "V": [
+    36,
+    72
+   ],
+   "accepted_M8HI": [
+    257,
+    287
+   ],
+   "cov_aud": [
+    0.22957198443579765,
+    0.3992673992673993
+   ],
+   "cov_crc": [
+    0.14007782101167315,
+    0.2673992673992674
+   ],
+   "keep": 0.45,
+   "kind": "iid",
+   "set": "dev1246",
+   "trials": 5
+  },
+  {
+   "D_share_of_audited": [
+    0.05263157894736842,
+    0.08533333333333333
+   ],
+   "F_cons": [
+    1,
+    1
+   ],
+   "N_c": [
+    81,
+    89
+   ],
+   "V": [
+    287,
+    396
+   ],
+   "accepted_M8HI": [
+    328,
+    446
+   ],
+   "cov_aud": [
+    0.9236453201970444,
+    0.9461883408071748
+   ],
+   "cov_crc": [
+    0.8448275862068966,
+    0.8901345291479821
+   ],
+   "keep": 0.67,
+   "kind": "bursty20",
+   "set": "dev1246",
+   "trials": 5
+  },
+  {
+   "D_share_of_audited": [
+    0.06666666666666667,
+    0.0992063492063492
+   ],
+   "F_cons": [
+    0,
+    1
+   ],
+   "N_c": [
+    63,
+    79
+   ],
+   "V": [
+    227,
+    307
+   ],
+   "accepted_M8HI": [
+    279,
+    361
+   ],
+   "cov_aud": [
+    0.8970099667774086,
+    0.925207756232687
+   ],
+   "cov_crc": [
+    0.8136200716845878,
+    0.853185595567867
+   ],
+   "keep": 0.45,
+   "kind": "bursty20",
+   "set": "dev1246",
+   "trials": 5
+  }
+ ],
+ "trials": [
+  {
+   "D": 33,
+   "D_share_of_audited": 0.03248031496062992,
+   "F_cons": 5,
+   "Nc_crc": 105,
+   "V": 978,
+   "accepted": 1163,
+   "cov_aud": 0.8736027515047291,
+   "cov_crc": 0.8452278589853827,
+   "keep": 1.0,
+   "kind": "iid",
+   "n_crc": 983,
+   "seed": 20261205,
+   "set": "dev0448",
+   "trial": 0,
+   "ub_cluster_cons": 0.04438214017260865,
+   "x_cons": 1
+  },
+  {
+   "D": 234,
+   "D_share_of_audited": 0.420863309352518,
+   "F_cons": 1,
+   "Nc_crc": 79,
+   "V": 321,
+   "accepted": 762,
+   "cov_aud": 0.7296587926509186,
+   "cov_crc": 0.4225721784776903,
+   "keep": 0.67,
+   "kind": "iid",
+   "n_crc": 322,
+   "seed": 20261305,
+   "set": "dev0448",
+   "trial": 0,
+   "ub_cluster_cons": 0.05864463025033958,
+   "x_cons": 1
+  },
+  {
+   "D": 276,
+   "D_share_of_audited": 0.44660194174757284,
+   "F_cons": 1,
+   "Nc_crc": 85,
+   "V": 341,
+   "accepted": 790,
+   "cov_aud": 0.7822784810126582,
+   "cov_crc": 0.43291139240506327,
+   "keep": 0.67,
+   "kind": "iid",
+   "n_crc": 342,
+   "seed": 20261306,
+   "set": "dev0448",
+   "trial": 1,
+   "ub_cluster_cons": 0.054596015041443825,
+   "x_cons": 1
+  },
+  {
+   "D": 259,
+   "D_share_of_audited": 0.45200698080279234,
+   "F_cons": 1,
+   "Nc_crc": 85,
+   "V": 313,
+   "accepted": 761,
+   "cov_aud": 0.7529566360052562,
+   "cov_crc": 0.4126149802890933,
+   "keep": 0.67,
+   "kind": "iid",
+   "n_crc": 314,
+   "seed": 20261307,
+   "set": "dev0448",
+   "trial": 2,
+   "ub_cluster_cons": 0.054596015041443825,
+   "x_cons": 1
+  },
+  {
+   "D": 255,
+   "D_share_of_audited": 0.4300168634064081,
+   "F_cons": 0,
+   "Nc_crc": 82,
+   "V": 338,
+   "accepted": 778,
+   "cov_aud": 0.7622107969151671,
+   "cov_crc": 0.43444730077120824,
+   "keep": 0.67,
+   "kind": "iid",
+   "n_crc": 338,
+   "seed": 20261308,
+   "set": "dev0448",
+   "trial": 3,
+   "ub_cluster_cons": 0.03587403171067115,
+   "x_cons": 0
+  },
+  {
+   "D": 237,
+   "D_share_of_audited": 0.4058219178082192,
+   "F_cons": 1,
+   "Nc_crc": 80,
+   "V": 346,
+   "accepted": 789,
+   "cov_aud": 0.7401774397972116,
+   "cov_crc": 0.43979721166032953,
+   "keep": 0.67,
+   "kind": "iid",
+   "n_crc": 347,
+   "seed": 20261309,
+   "set": "dev0448",
+   "trial": 4,
+   "ub_cluster_cons": 0.057928682117781724,
+   "x_cons": 1
+  },
+  {
+   "D": 133,
+   "D_share_of_audited": 0.5135135135135135,
+   "F_cons": 1,
+   "Nc_crc": 41,
+   "V": 125,
+   "accepted": 526,
+   "cov_aud": 0.4923954372623574,
+   "cov_crc": 0.23954372623574144,
+   "keep": 0.45,
+   "kind": "iid",
+   "n_crc": 126,
+   "seed": 20261405,
+   "set": "dev0448",
+   "trial": 0,
+   "ub_cluster_cons": 0.11055312897984333,
+   "x_cons": 1
+  },
+  {
+   "D": 146,
+   "D_share_of_audited": 0.5572519083969466,
+   "F_cons": 0,
+   "Nc_crc": 38,
+   "V": 116,
+   "accepted": 557,
+   "cov_aud": 0.4703770197486535,
+   "cov_crc": 0.20825852782764812,
+   "keep": 0.45,
+   "kind": "iid",
+   "n_crc": 116,
+   "seed": 20261406,
+   "set": "dev0448",
+   "trial": 1,
+   "ub_cluster_cons": 0.07580765168296455,
+   "x_cons": 0
+  },
+  {
+   "D": 97,
+   "D_share_of_audited": 0.5449438202247191,
+   "F_cons": 1,
+   "Nc_crc": 27,
+   "V": 80,
+   "accepted": 526,
+   "cov_aud": 0.33840304182509506,
+   "cov_crc": 0.15399239543726237,
+   "keep": 0.45,
+   "kind": "iid",
+   "n_crc": 81,
+   "seed": 20261407,
+   "set": "dev0448",
+   "trial": 2,
+   "ub_cluster_cons": 0.16397439474530717,
+   "x_cons": 1
+  },
+  {
+   "D": 75,
+   "D_share_of_audited": 0.5725190839694656,
+   "F_cons": 0,
+   "Nc_crc": 24,
+   "V": 56,
+   "accepted": 508,
+   "cov_aud": 0.2578740157480315,
+   "cov_crc": 0.11023622047244094,
+   "keep": 0.45,
+   "kind": "iid",
+   "n_crc": 56,
+   "seed": 20261408,
+   "set": "dev0448",
+   "trial": 3,
+   "ub_cluster_cons": 0.11734615615494873,
+   "x_cons": 0
+  },
+  {
+   "D": 118,
+   "D_share_of_audited": 0.4957983193277311,
+   "F_cons": 0,
+   "Nc_crc": 41,
+   "V": 120,
+   "accepted": 525,
+   "cov_aud": 0.4533333333333333,
+   "cov_crc": 0.22857142857142856,
+   "keep": 0.45,
+   "kind": "iid",
+   "n_crc": 120,
+   "seed": 20261409,
+   "set": "dev0448",
+   "trial": 4,
+   "ub_cluster_cons": 0.07046111727016406,
+   "x_cons": 0
+  },
+  {
+   "D": 49,
+   "D_share_of_audited": 0.06550802139037433,
+   "F_cons": 3,
+   "Nc_crc": 104,
+   "V": 696,
+   "accepted": 850,
+   "cov_aud": 0.88,
+   "cov_crc": 0.8223529411764706,
+   "keep": 0.67,
+   "kind": "bursty20",
+   "n_crc": 699,
+   "seed": 20261505,
+   "set": "dev0448",
+   "trial": 0,
+   "ub_cluster_cons": 0.04480122652379555,
+   "x_cons": 1
+  },
+  {
+   "D": 46,
+   "D_share_of_audited": 0.07221350078492936,
+   "F_cons": 4,
+   "Nc_crc": 105,
+   "V": 587,
+   "accepted": 729,
+   "cov_aud": 0.8737997256515775,
+   "cov_crc": 0.8106995884773662,
+   "keep": 0.67,
+   "kind": "bursty20",
+   "n_crc": 591,
+   "seed": 20261506,
+   "set": "dev0448",
+   "trial": 1,
+   "ub_cluster_cons": 0.04438214017260865,
+   "x_cons": 1
+  },
+  {
+   "D": 38,
+   "D_share_of_audited": 0.06620209059233449,
+   "F_cons": 5,
+   "Nc_crc": 96,
+   "V": 531,
+   "accepted": 667,
+   "cov_aud": 0.8605697151424287,
+   "cov_crc": 0.8035982008995503,
+   "keep": 0.67,
+   "kind": "bursty20",
+   "n_crc": 536,
+   "seed": 20261507,
+   "set": "dev0448",
+   "trial": 2,
+   "ub_cluster_cons": 0.048462071705057154,
+   "x_cons": 1
+  },
+  {
+   "D": 54,
+   "D_share_of_audited": 0.06861499364675985,
+   "F_cons": 3,
+   "Nc_crc": 105,
+   "V": 730,
+   "accepted": 885,
+   "cov_aud": 0.8892655367231639,
+   "cov_crc": 0.8282485875706215,
+   "keep": 0.67,
+   "kind": "bursty20",
+   "n_crc": 733,
+   "seed": 20261508,
+   "set": "dev0448",
+   "trial": 3,
+   "ub_cluster_cons": 0.04438214017260865,
+   "x_cons": 1
+  },
+  {
+   "D": 53,
+   "D_share_of_audited": 0.06910039113428944,
+   "F_cons": 4,
+   "Nc_crc": 105,
+   "V": 710,
+   "accepted": 883,
+   "cov_aud": 0.8686296715741789,
+   "cov_crc": 0.8086070215175538,
+   "keep": 0.67,
+   "kind": "bursty20",
+   "n_crc": 714,
+   "seed": 20261509,
+   "set": "dev0448",
+   "trial": 4,
+   "ub_cluster_cons": 0.04438214017260865,
+   "x_cons": 1
+  },
+  {
+   "D": 47,
+   "D_share_of_audited": 0.10904872389791183,
+   "F_cons": 2,
+   "Nc_crc": 96,
+   "V": 382,
+   "accepted": 504,
+   "cov_aud": 0.8551587301587301,
+   "cov_crc": 0.7619047619047619,
+   "keep": 0.45,
+   "kind": "bursty20",
+   "n_crc": 384,
+   "seed": 20261605,
+   "set": "dev0448",
+   "trial": 0,
+   "ub_cluster_cons": 0.048462071705057154,
+   "x_cons": 1
+  },
+  {
+   "D": 62,
+   "D_share_of_audited": 0.12062256809338522,
+   "F_cons": 3,
+   "Nc_crc": 101,
+   "V": 449,
+   "accepted": 599,
+   "cov_aud": 0.8580968280467446,
+   "cov_crc": 0.7545909849749582,
+   "keep": 0.45,
+   "kind": "bursty20",
+   "n_crc": 452,
+   "seed": 20261606,
+   "set": "dev0448",
+   "trial": 1,
+   "ub_cluster_cons": 0.0461073499248891,
+   "x_cons": 1
+  },
+  {
+   "D": 45,
+   "D_share_of_audited": 0.12096774193548387,
+   "F_cons": 2,
+   "Nc_crc": 84,
+   "V": 325,
+   "accepted": 457,
+   "cov_aud": 0.8140043763676149,
+   "cov_crc": 0.7155361050328227,
+   "keep": 0.45,
+   "kind": "bursty20",
+   "n_crc": 327,
+   "seed": 20261607,
+   "set": "dev0448",
+   "trial": 2,
+   "ub_cluster_cons": 0.05523152168719419,
+   "x_cons": 1
+  },
+  {
+   "D": 44,
+   "D_share_of_audited": 0.10551558752997602,
+   "F_cons": 4,
+   "Nc_crc": 84,
+   "V": 369,
+   "accepted": 497,
+   "cov_aud": 0.8390342052313883,
+   "cov_crc": 0.7505030181086519,
+   "keep": 0.45,
+   "kind": "bursty20",
+   "n_crc": 373,
+   "seed": 20261608,
+   "set": "dev0448",
+   "trial": 3,
+   "ub_cluster_cons": 0.05523152168719419,
+   "x_cons": 1
+  },
+  {
+   "D": 58,
+   "D_share_of_audited": 0.1309255079006772,
+   "F_cons": 3,
+   "Nc_crc": 98,
+   "V": 382,
+   "accepted": 513,
+   "cov_aud": 0.8635477582846004,
+   "cov_crc": 0.7504873294346979,
+   "keep": 0.45,
+   "kind": "bursty20",
+   "n_crc": 385,
+   "seed": 20261609,
+   "set": "dev0448",
+   "trial": 4,
+   "ub_cluster_cons": 0.047491903920603436,
+   "x_cons": 1
+  },
+  {
+   "D": 23,
+   "D_share_of_audited": 0.03986135181975736,
+   "F_cons": 1,
+   "Nc_crc": 92,
+   "V": 553,
+   "accepted": 610,
+   "cov_aud": 0.9459016393442623,
+   "cov_crc": 0.9081967213114754,
+   "keep": 1.0,
+   "kind": "iid",
+   "n_crc": 554,
+   "seed": 20261205,
+   "set": "dev1246",
+   "trial": 0,
+   "ub_cluster_cons": 0.05052636087695896,
+   "x_cons": 1
+  },
+  {
+   "D": 110,
+   "D_share_of_audited": 0.36303630363036304,
+   "F_cons": 1,
+   "Nc_crc": 63,
+   "V": 192,
+   "accepted": 412,
+   "cov_aud": 0.7354368932038835,
+   "cov_crc": 0.4684466019417476,
+   "keep": 0.67,
+   "kind": "iid",
+   "n_crc": 193,
+   "seed": 20261305,
+   "set": "dev1246",
+   "trial": 0,
+   "ub_cluster_cons": 0.07309861726047191,
+   "x_cons": 1
+  },
+  {
+   "D": 109,
+   "D_share_of_audited": 0.3550488599348534,
+   "F_cons": 1,
+   "Nc_crc": 58,
+   "V": 197,
+   "accepted": 414,
+   "cov_aud": 0.7415458937198067,
+   "cov_crc": 0.4782608695652174,
+   "keep": 0.67,
+   "kind": "iid",
+   "n_crc": 198,
+   "seed": 20261306,
+   "set": "dev1246",
+   "trial": 1,
+   "ub_cluster_cons": 0.07919781050002477,
+   "x_cons": 1
+  },
+  {
+   "D": 68,
+   "D_share_of_audited": 0.29955947136563876,
+   "F_cons": 0,
+   "Nc_crc": 46,
+   "V": 159,
+   "accepted": 380,
+   "cov_aud": 0.5973684210526315,
+   "cov_crc": 0.41842105263157897,
+   "keep": 0.67,
+   "kind": "iid",
+   "n_crc": 159,
+   "seed": 20261307,
+   "set": "dev1246",
+   "trial": 2,
+   "ub_cluster_cons": 0.06304930167405447,
+   "x_cons": 0
+  },
+  {
+   "D": 99,
+   "D_share_of_audited": 0.38076923076923075,
+   "F_cons": 0,
+   "Nc_crc": 54,
+   "V": 161,
+   "accepted": 391,
+   "cov_aud": 0.6649616368286445,
+   "cov_crc": 0.4117647058823529,
+   "keep": 0.67,
+   "kind": "iid",
+   "n_crc": 161,
+   "seed": 20261308,
+   "set": "dev1246",
+   "trial": 3,
+   "ub_cluster_cons": 0.05396576709737626,
+   "x_cons": 0
+  },
+  {
+   "D": 124,
+   "D_share_of_audited": 0.40522875816993464,
+   "F_cons": 1,
+   "Nc_crc": 60,
+   "V": 181,
+   "accepted": 416,
+   "cov_aud": 0.7355769230769231,
+   "cov_crc": 0.4375,
+   "keep": 0.67,
+   "kind": "iid",
+   "n_crc": 182,
+   "seed": 20261309,
+   "set": "dev1246",
+   "trial": 4,
+   "ub_cluster_cons": 0.07663999493450441,
+   "x_cons": 1
+  },
+  {
+   "D": 36,
+   "D_share_of_audited": 0.3302752293577982,
+   "F_cons": 1,
+   "Nc_crc": 27,
+   "V": 72,
+   "accepted": 273,
+   "cov_aud": 0.3992673992673993,
+   "cov_crc": 0.2673992673992674,
+   "keep": 0.45,
+   "kind": "iid",
+   "n_crc": 73,
+   "seed": 20261405,
+   "set": "dev1246",
+   "trial": 0,
+   "ub_cluster_cons": 0.16397439474530717,
+   "x_cons": 1
+  },
+  {
+   "D": 37,
+   "D_share_of_audited": 0.36633663366336633,
+   "F_cons": 0,
+   "Nc_crc": 25,
+   "V": 64,
+   "accepted": 287,
+   "cov_aud": 0.3519163763066202,
+   "cov_crc": 0.2229965156794425,
+   "keep": 0.45,
+   "kind": "iid",
+   "n_crc": 64,
+   "seed": 20261406,
+   "set": "dev1246",
+   "trial": 1,
+   "ub_cluster_cons": 0.11292814500684321,
+   "x_cons": 0
+  },
+  {
+   "D": 43,
+   "D_share_of_audited": 0.39090909090909093,
+   "F_cons": 0,
+   "Nc_crc": 24,
+   "V": 67,
+   "accepted": 287,
+   "cov_aud": 0.3832752613240418,
+   "cov_crc": 0.23344947735191637,
+   "keep": 0.45,
+   "kind": "iid",
+   "n_crc": 67,
+   "seed": 20261407,
+   "set": "dev1246",
+   "trial": 2,
+   "ub_cluster_cons": 0.11734615615494873,
+   "x_cons": 0
+  },
+  {
+   "D": 23,
+   "D_share_of_audited": 0.3898305084745763,
+   "F_cons": 0,
+   "Nc_crc": 13,
+   "V": 36,
+   "accepted": 257,
+   "cov_aud": 0.22957198443579765,
+   "cov_crc": 0.14007782101167315,
+   "keep": 0.45,
+   "kind": "iid",
+   "n_crc": 36,
+   "seed": 20261408,
+   "set": "dev1246",
+   "trial": 3,
+   "ub_cluster_cons": 0.20581666518655062,
+   "x_cons": 0
+  },
+  {
+   "D": 40,
+   "D_share_of_audited": 0.40404040404040403,
+   "F_cons": 0,
+   "Nc_crc": 23,
+   "V": 59,
+   "accepted": 264,
+   "cov_aud": 0.375,
+   "cov_crc": 0.22348484848484848,
+   "keep": 0.45,
+   "kind": "iid",
+   "n_crc": 59,
+   "seed": 20261409,
+   "set": "dev1246",
+   "trial": 4,
+   "ub_cluster_cons": 0.12212338890652301,
+   "x_cons": 0
+  },
+  {
+   "D": 25,
+   "D_share_of_audited": 0.05924170616113744,
+   "F_cons": 1,
+   "Nc_crc": 89,
+   "V": 396,
+   "accepted": 446,
+   "cov_aud": 0.9461883408071748,
+   "cov_crc": 0.8901345291479821,
+   "keep": 0.67,
+   "kind": "bursty20",
+   "n_crc": 397,
+   "seed": 20261505,
+   "set": "dev1246",
+   "trial": 0,
+   "ub_cluster_cons": 0.052193770838550514,
+   "x_cons": 1
+  },
+  {
+   "D": 16,
+   "D_share_of_audited": 0.05263157894736842,
+   "F_cons": 1,
+   "Nc_crc": 81,
+   "V": 287,
+   "accepted": 328,
+   "cov_aud": 0.926829268292683,
+   "cov_crc": 0.8780487804878049,
+   "keep": 0.67,
+   "kind": "bursty20",
+   "n_crc": 288,
+   "seed": 20261506,
+   "set": "dev1246",
+   "trial": 1,
+   "ub_cluster_cons": 0.05722999982329168,
+   "x_cons": 1
+  },
+  {
+   "D": 23,
+   "D_share_of_audited": 0.06353591160220995,
+   "F_cons": 1,
+   "Nc_crc": 83,
+   "V": 338,
+   "accepted": 389,
+   "cov_aud": 0.9305912596401028,
+   "cov_crc": 0.87146529562982,
+   "keep": 0.67,
+   "kind": "bursty20",
+   "n_crc": 339,
+   "seed": 20261507,
+   "set": "dev1246",
+   "trial": 2,
+   "ub_cluster_cons": 0.05588199386843552,
+   "x_cons": 1
+  },
+  {
+   "D": 32,
+   "D_share_of_audited": 0.08533333333333333,
+   "F_cons": 1,
+   "Nc_crc": 81,
+   "V": 342,
+   "accepted": 406,
+   "cov_aud": 0.9236453201970444,
+   "cov_crc": 0.8448275862068966,
+   "keep": 0.67,
+   "kind": "bursty20",
+   "n_crc": 343,
+   "seed": 20261508,
+   "set": "dev1246",
+   "trial": 3,
+   "ub_cluster_cons": 0.05722999982329168,
+   "x_cons": 1
+  },
+  {
+   "D": 35,
+   "D_share_of_audited": 0.08353221957040573,
+   "F_cons": 1,
+   "Nc_crc": 87,
+   "V": 383,
+   "accepted": 446,
+   "cov_aud": 0.9394618834080718,
+   "cov_crc": 0.8609865470852018,
+   "keep": 0.67,
+   "kind": "bursty20",
+   "n_crc": 384,
+   "seed": 20261509,
+   "set": "dev1246",
+   "trial": 4,
+   "ub_cluster_cons": 0.05336787937288497,
+   "x_cons": 1
+  },
+  {
+   "D": 18,
+   "D_share_of_audited": 0.06741573033707865,
+   "F_cons": 0,
+   "Nc_crc": 68,
+   "V": 249,
+   "accepted": 293,
+   "cov_aud": 0.9112627986348123,
+   "cov_crc": 0.8498293515358362,
+   "keep": 0.45,
+   "kind": "bursty20",
+   "n_crc": 249,
+   "seed": 20261605,
+   "set": "dev1246",
+   "trial": 0,
+   "ub_cluster_cons": 0.043098564820088364,
+   "x_cons": 0
+  },
+  {
+   "D": 26,
+   "D_share_of_audited": 0.07784431137724551,
+   "F_cons": 1,
+   "Nc_crc": 79,
+   "V": 307,
+   "accepted": 361,
+   "cov_aud": 0.925207756232687,
+   "cov_crc": 0.853185595567867,
+   "keep": 0.45,
+   "kind": "bursty20",
+   "n_crc": 308,
+   "seed": 20261606,
+   "set": "dev1246",
+   "trial": 1,
+   "ub_cluster_cons": 0.05864463025033958,
+   "x_cons": 1
+  },
+  {
+   "D": 25,
+   "D_share_of_audited": 0.0992063492063492,
+   "F_cons": 0,
+   "Nc_crc": 63,
+   "V": 227,
+   "accepted": 279,
+   "cov_aud": 0.9032258064516129,
+   "cov_crc": 0.8136200716845878,
+   "keep": 0.45,
+   "kind": "bursty20",
+   "n_crc": 227,
+   "seed": 20261607,
+   "set": "dev1246",
+   "trial": 2,
+   "ub_cluster_cons": 0.04643845148393823,
+   "x_cons": 0
+  },
+  {
+   "D": 24,
+   "D_share_of_audited": 0.08695652173913043,
+   "F_cons": 0,
+   "Nc_crc": 77,
+   "V": 252,
+   "accepted": 303,
+   "cov_aud": 0.9108910891089109,
+   "cov_crc": 0.8316831683168316,
+   "keep": 0.45,
+   "kind": "bursty20",
+   "n_crc": 252,
+   "seed": 20261608,
+   "set": "dev1246",
+   "trial": 3,
+   "ub_cluster_cons": 0.038158510711545454,
+   "x_cons": 0
+  },
+  {
+   "D": 18,
+   "D_share_of_audited": 0.06666666666666667,
+   "F_cons": 0,
+   "Nc_crc": 77,
+   "V": 252,
+   "accepted": 301,
+   "cov_aud": 0.8970099667774086,
+   "cov_crc": 0.8372093023255814,
+   "keep": 0.45,
+   "kind": "bursty20",
+   "n_crc": 252,
+   "seed": 20261609,
+   "set": "dev1246",
+   "trial": 4,
+   "ub_cluster_cons": 0.038158510711545454,
+   "x_cons": 0
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "lines": [
+  "{'counters': (2029,), 'phases': (2029,), 'du': (2029, 716)} {'counters': (818,), 'ks': (818, 16), 'accepted': (818,), 'candidate_mask': (818, 16), 'margin_bytes0_11': (818,), 'margin': (818,), 'role0_flags_best': (818,), 'choice': (818,), 'provenance': (818,), 'present': (818, 3), 'model_sha256': ()}",
+  "span groups 1287 S1 506 S2 46 S5 266 S6 469",
+  "eligible 8-windows (stride 1): 196  with gap>=60: 102",
+  "non-overlapping (sep 25) selectable: 21",
+  "selectable per 500-group block {0: 9, 1: 7, 2: 5}",
+  "longest run of consecutive complete groups 23",
+  "--- variants of eligibility on the same Dec-4 merged pair statuses (speech; supply only) ---",
+  "max_S5=1 first_S1=True last_S1=False min_S1=4 sep=25 -> eligible 196, non-overlapping 21, of which with gap 16",
+  "max_S5=0 first_S1=True last_S1=False min_S1=4 sep=25 -> eligible 134, non-overlapping 17, of which with gap 13",
+  "max_S5=0 first_S1=True last_S1=True min_S1=4 sep=25 -> eligible 124, non-overlapping 17, of which with gap 13",
+  "max_S5=0 first_S1=True last_S1=False min_S1=3 sep=25 -> eligible 134, non-overlapping 17, of which with gap 13",
+  "max_S5=1 first_S1=True last_S1=False min_S1=4 sep=40 -> eligible 196, non-overlapping 15, of which with gap 13",
+  "max_S5=0 first_S1=False last_S1=False min_S1=4 sep=25 -> eligible 148, non-overlapping 17, of which with gap 14",
+  "sep 8 -> (eligible, non-overlapping, with gap) (196, 37, 21)",
+  "sep 12 -> (eligible, non-overlapping, with gap) (196, 31, 20)",
+  "sep 16 -> (eligible, non-overlapping, with gap) (196, 27, 18)",
+  "sep 25 -> (eligible, non-overlapping, with gap) (196, 21, 16)"
+ ],
+ "what": "FC7 supply of windows on the Dec-4 merged pair (statuses only; script fc7_p4b_supply.py in sources.json, taken from the stage-1 writer prototypes)"
+}

@@ -1,164 +1,289 @@
 # LISTEN-SESSION-SPEC: blind listening session generator and scorer for the M1 "music covered" capture
 
-Status: SPEC, stage 1, written before any registered capture data exists. To be frozen with the other M1 pieces.
-Stage 2 implements it as `examples/dec05/m1-capture/listen_session.py` plus tests; this document is the contract and
-the implementation may not choose anything this document fixes. Where a choice is still open it is in section 14 with a
-recommendation and its cost, and the owner or Mythos settles it BEFORE the freeze commit, never after data.
+Status: SPEC, stage 1, revision 1 after the independent stage-1 review of 2026-12-05 (examples/dec05/m1-capture/spec-reviews/
+listen-review-stage1.txt, verdict not_ready, 17 changes; writer notes in the same directory); this revision has not been
+reviewed again, and the pending decisions of Appendix E are open; for freezing by a commit that
+precedes the first registered listening kit being built. Nothing in this file has been run on registered data; there is none
+yet. This document specifies; it does not implement. Stage 2 implements it as `examples/dec05/m1-capture/listen_session.py`
+plus tests; this document is the contract and the implementation may not choose anything this document fixes. Choices that belong
+to the owner or to Mythos are applied here with the recommended option, marked inline as [PENDING DECISION <id>: owner|Mythos|both],
+and listed with question, recommendation and cost of each option in the table "Pending decisions" (Appendix E, the last section);
+a frozen spec has that table empty. Ids L1-L13 are pending decisions; the level rules are written LR0-LR3, the unit tests UT1-UT20,
+the build checks B1-B16 and the feasibility checks FC1-FC15, so no id is used twice.
 
 It instantiates `docs/M1-capture-plan-2026-12-05.md` section 8 (listening session) and `docs/M1-protocol-2026-12-05.md`
 sections 2, 3 and 6 (never worse than the simple alternatives; gaps measured; blind A/B on >= 20 music excerpts). It
-changes no word of either. The aggregation rule is the one the owner agreed on 2026-12-05 (plan section 8): a programme
-fails if the alternative is preferred in more excerpts than the shipped policy is, ties ignored, and every single
+changes no word of either; where this spec reads a protocol sentence literally and the reading costs something, the cost is
+said and the choice is a pending decision. The aggregation rule is the one the owner agreed on 2026-12-05 (plan section 8): a
+programme fails if the alternative is preferred in more excerpts than the shipped policy is, ties ignored, and every single
 preference for an alternative is listed by name.
 
-Labelling. Every number in sections 13 and 15 marked FEASIBILITY CHECK ON DEVELOPMENT DATA comes from cheap runs on
-development data (March/November group sets, the public-domain dev streams, the Dec-4 merged pair). They show that the
-method runs and what to expect. They are not results and may not be cited as evidence about the registered capture.
-No registered data was read. No listening was done. Scratch evidence and the throwaway prototypes that produced the
-numbers: `/tmp/claude-0/s/620788846405/scratchpad/listen-spec/EVIDENCE.txt` and `.../listen-spec/proto/` (`run_all.sh`
-reproduces every number; the seeds in the prototypes differ from the constants fixed below, so the numbers are
-method-level, not bit-level).
+Interface with the sibling specs (ANALYSIS-SPEC.md, ROLE1-TRUTH-SPEC.md, same directory). Names fixed by the orchestrator:
+statuses S1..S7 are the group statuses of ANALYSIS-SPEC 4.2 (S5 = partial); the margin strata are M8HI (margin over all eight
+columns, margin8 >= ACCEPT_MARGIN = 5.0, read from the frozen `scripts/group_text_keys.py`) and M8LO (margin8 < 5.0); the
+replay outputs read are those of ANALYSIS-SPEC 6.2 (keys_<kHz>.npz, units_<kHz>.npz, groups_<kHz>.csv, labels_<kHz>.json,
+report.json); a frequency whose report has valid = false is not measured and is refused (2.2). "Capture session" and "night"
+are used as in ANALYSIS-SPEC 4.9 (one UTC date of block start); "listening session" is this spec's object (2.3).
 
-Pins at writing: HEAD 2a1545bc (all 21 file hashes of section 3 were re-checked unchanged at HEAD 82350b11 after other
-processes had moved HEAD; the numbers of section 15 were measured at 2a1545bc on the same pinned files). The v3 re-ranker model (`work/dec03-rerank/model-v3-signed-nostatic.pkl`, sha256
-33327126991e8ffa0da81bc3a7094f2444cdd1007d14461b236b11de6e467c6f) is NOT present in this tree, so the shipped policy
-with the v3 gate could not be run; section 4 says what that means.
+Labelling. Every number in sections 13 and 15 marked FEASIBILITY CHECK ON DEVELOPMENT DATA comes from runs on development
+data (March/November group sets, the development streams of docs/CREDITS.md provenance, the Dec-4 merged pair). They show
+that the method runs and what to expect. They are not results and may not be cited as evidence about the registered capture.
+No registered data was read. No listening was done. The numbers were regenerated by running code at HEAD fa025fda with the
+shipped v3 gate restored (stage 1 had only a PROXY); the committed tables are the small fixtures in
+`examples/dec05/m1-capture/results/spec-evidence/listen/` (called "the fixtures" below; index and generating method in
+`index.json`, scripts in `sources.json`, list in section 15). This spec cites the fixtures, not any session scratch file.
+
+Pins at revision: HEAD fa025fda; all pinned hashes of section 3 were recomputed there (one changed: mode_mix.py, comment-only).
 
 ## 0. What this session decides and what it does not
 
 The session answers one question per programme: does a listener, hearing two clips of the same 9.6 s of broadcast music
 in blind pairs, prefer conceal-only or estimator-alone to what the shipped receiver plays. It is condition 2 of the
-protocol (and, through the gap stretches it concentrates on, the listening half of condition 3). It is not a quality
-score of the shipped receiver, not a comparison with the broadcast original (which does not exist for registered
-content), and not evidence about any listener but the owner (section 12).
+protocol (blind A/B on at least 20 music excerpts with a hidden reference and a floor anchor, ties pass), read literally:
+fewer than 20 excerpts means condition 2 is NOT_MEASURED (6.5, 11.6).
+
+Of protocol condition 3 the session covers ONLY the received-unkeyed part: words that arrived in time but whose group was not
+keyed in time (status S2, and the received words of the one S5 group an excerpt may contain), which the live receiver
+conceals and which every excerpt concentrates on. It does NOT cover the reception gaps of condition 3: PLC of missing groups
+(S6, S7) and the concealment of late groups (S3, S4) never occur in an excerpt (6.2 clause 2) and are not judged by ear; they
+are covered by the coverage numbers of ANALYSIS-SPEC only. Whether condition 3 needs a listening session on missing-group PLC
+is a pending decision [PENDING DECISION L10: owner] (recommended: no, the coverage numbers and the stock decoder's PLC are
+the evidence; if yes, a second kit type is a new numbered amendment, not part of this spec).
+
+The session is not a quality score of the shipped receiver, not a comparison with the broadcast original (which does not
+exist for registered content), and not evidence about any listener but the owner (section 12).
 
 Not in scope and not done here: choosing the capture, the replay itself (ANALYSIS-SPEC), the committer bound, the
-role-1 truth audit (ROLE1-TRUTH-SPEC), the gap-only estimator-vs-conceal development listen (GAPONLY, separate kit).
+role-1 truth audit (ROLE1-TRUTH-SPEC), the gap-only estimator-vs-conceal development listen (GAPONLY, finished: conceal above
+estimator in 4 of 4, examples/dec05/music/listen/GAPONLY-RESULTS.md).
 
 ## 1. Decisions in one table
 
 | # | Decision | Fixed value |
 |---|---|---|
-| D1 | Arms | S shipped (scheduler.schedule with the pinned Config, section 4), C conceal-only (S with every FILL and SOLVED slot concealed: role-0 exact words only), E estimator-alone (music estimator on the clear octets of the in-time units, nothing from the keys). G (estimator in gap stretches only) is defined but OFF (OQ2). |
+| D1 | Arms | S shipped (scheduler.schedule with Config() = gate v3, role-1 gain auto, plus the M8 rule of 4.2, solver run by the generator), C conceal-only (S with every FILL and SOLVED slot concealed: role-0 exact words only), E estimator-alone (music estimator on the clear octets of the in-time units, nothing from the keys). The estimator is retired as an M1 gap fill, so the gap-only arm G is closed: not built, not selectable (L2 asks whether the E half stays). |
 | D2 | Trial format | Pair of two clips of the same excerpt, answer first / second / tie / void. 9.6 s clips (8 groups, 307,200 samples at 32 kHz, mono, 16 bit). |
-| D3 | Size | N_EX = 20 excerpts; 3 to 8 per (frequency, programme); at most 6 programmes; N_EX_MIN = 12 (below it no session, "not measured"). Trials = 2 N_EX + 20 = 60, two sittings of 30. |
-| D4 | Selection | Frozen rule of section 6, computed from replay output only (status, keys, units, labels); no audio and no listening enters it. Two mechanical replacements only (near-silence, panel rail), section 6.6. |
-| D5 | Render | Per (frequency, programme) span, every arm decoded once with full decoder history by the stock TS 26.443 decoder, lost slots as G.192 bad frames; the excerpt is cut from the span decode. Cold-start per excerpt is not allowed (section 15, FC12). |
-| D6 | Levels | No loudness normalisation anywhere. S, C, REF, S_dev, FLOOR keep the decoder's own level. E is scaled by one gain per excerpt to the active-frame RMS of S (rule L1, OQ3). |
-| D7 | Reference | Hidden reference only on a development-truth panel of 10 windows from 4 public-domain dev streams (the registered broadcast has no truth). Floors are frame-loss floors: Q_R = 0.90 on the panel, Q_S = 0.80 on registered S. |
-| D8 | Validity trials | VF-S 4, VI 6, VF-R 4, VR 6, plus every T-C trial whose two clips are sample-identical (null C, counted as an identical pair). Gate G1, G2, G3 and a void limit, section 11.2. A failed gate discards the session, exactly as the protocol says. |
-| D9 | Aggregation | Per (programme, alternative): s = shipped preferred, a = alternative preferred, ties ignored, null pairs excluded; FAIL iff a > s. Every a is listed by name. A programme fails if it fails against either alternative. No exemption for thin programmes. |
-| D10 | Blinding | Trial ids are positions in a seeded shuffle, clip names carry no arm, canonical WAV headers, equal sizes, independent TPDF dither per clip, no hash of any arm audio is committed before the sittings end. Key sealed; only its sha256 is committed before listening. |
-| D11 | Determinism | One SALT derived from the frozen inputs, all randomness from seeded generators named in section 9; rebuild is byte-identical. No re-selection, no re-draw, no re-run after an answer exists (section 9.6). |
-| D12 | Before freeze | A dry run on development data and an optional pilot sitting on a development kit (section 13, OQ7). |
+| D3 | Size | N_EX = 20 excerpts required by protocol section 6; 3 to 8 per programme; at most 6 programmes; at least one used programme per label family present (6.5). 10 <= total < 20: built and scored as SUPPLEMENTARY, CONDITION2_LISTEN reads NOT_MEASURED; total < 10: no session. Trials = 2 N + 20 = 60, two sittings of 30. |
+| D4 | Selection | Frozen rule of section 6 from replay output only (status, keys, units, labels); fill_slots counts FILL slots only; no listening enters it. Two mechanical replacements only (near-silence, rail), applied after rendering a replacement pool (6.6, 6.9). |
+| D5 | Render | Per (block, frequency, programme) span, every arm decoded once with full decoder history by the stock TS 26.443 decoder, lost slots as G.192 bad frames; the excerpt is cut from the span decode. The solver of the v3 gate is run by the generator on the used spans only. Cold-start per excerpt is not allowed (7.2, FC12). |
+| D6 | Levels | No loudness normalisation anywhere. S, C, REF, S_dev, FLOOR keep the decoder's own level. E is scaled by one gain per excerpt to the active-frame RMS of S (rule LR1, L12). |
+| D7 | Reference | Hidden reference only on a development-truth panel of 10 windows from 4 development streams, enumerated in 5.1 (the registered broadcast has no truth; L3). Floors are frame-loss floors: Q_R = 0.90 on the panel, Q_S = 0.80 on registered S. |
+| D8 | Validity trials and gates | VF-S 4, VI 6, VF-R 4, VR 6. Gates G1, G2, G3 and a void limit (11.2). G3 is evaluated on the six designed identical pairs VI only (at most 1 of 6 preferred); null T-C pairs are reported separately. The gate values were set from assumed listener models and may be changed ONCE by a numbered amendment after a pilot sitting on the development panel and before any registered excerpt is rendered (13.3). A failed gate discards the session, as the protocol says. |
+| D9 | Aggregation | Per (programme, alternative): s = shipped preferred, a = alternative preferred, ties ignored, null pairs excluded; FAIL iff a - s >= TOL with TOL = 1 (that is a > s, the agreed rule; L7). Every a is listed by name. A programme fails if it fails against either alternative. No exemption for thin programmes. |
+| D10 | Blinding | Trial ids are positions in a seeded order, clip names carry no arm, canonical WAV headers, equal sizes, independent TPDF dither per clip. No hash of any arm audio is committed before the sittings end. Only sha256(selection.json) and sha256 of the sealed key and of the kit zips are committed before listening; selection.json itself and the key are published after scoring. |
+| D11 | Determinism and order | One SALT derived from the spec hash and the hash of the FINAL selection (after replacements); all randomness from seeded generators and named numpy calls (section 9); rebuild is byte-identical. Order of operations is normative (6.9). No re-selection, no re-draw, no re-run after an answer exists (9.6). |
+| D12 | Null pairs and the conceal-only half | A T-C trial is null iff the keep masks of S and C are identical over the 8 groups (treatment, not sample identity: decoder state never reconverges, FC3). A null pair is two copies of the S clip. A programme is C_TESTED only if at least 3 of its excerpts have fill_slots >= 12; otherwise it has no T-C trials and its excerpts get a second E trial (T-E2) instead (6.8, L1). |
+| D13 | Session line and disposition | Three-valued, never a bare PASS: value, coverage of halves, programmes listened k of K, unused programmes (11.6). A FAIL stands for the session; the only follow-up is a new full session under a new SALT, reported beside it (11.8, L11). |
+| D14 | Before and after freeze | Dry run on development data with the real v3 gate: done (section 15). Pilot sitting on the development panel only after the freeze and before any registered render; one numbered amendment allowed (13.3, L5). |
 
 ## 2. Inputs: the replay interface as a field list
 
-The generator reads only the replay outputs of ANALYSIS-SPEC section 6.2 plus one additive file (request R1). It never
-reads IQ, never re-runs the receiver, never uses a number it computed from audio to choose anything except the two
-mechanical replacements of section 6.6.
+The generator reads only the replay outputs of ANALYSIS-SPEC section 6.2, the block manifests (ANALYSIS-SPEC 1.6) and the
+listen manifest (2.3). It never reads IQ, never re-runs the receiver, never uses a number it computed from audio to choose
+anything except the two mechanical replacements of section 6.6.
+
+2.1 Fields.
 
 | field | file | type | used for |
 |---|---|---|---|
-| counter | groups_<kHz>.csv | int | group id; T(c) = 1795934381.232 + (c - 44000000) * 1.2 s only for reporting |
-| window_ms, edge | groups_<kHz>.csv | int, 0/1 | window of the group; edge windows are never selected |
-| status | groups_<kHz>.csv | S1..S7 | eligibility, gap and fill counts (4.2 of ANALYSIS-SPEC) |
-| held | groups_<kHz>.csv | 0-7, bit p = phase p | units that exist at all |
-| admitted | groups_<kHz>.csv | 0-7 | phases admitted in time (merged_in): the only units the live receiver and arm E may use |
+| counter | groups_<kHz>.csv | int | group id; T(c) = T_REF_MS + 1200 * (c - C_REF) ms (integer) only for reporting |
+| window_ms, edge | groups_<kHz>.csv | int, 0/1 | window of the group; groups of edge windows are never selected |
+| status | groups_<kHz>.csv | S1..S7 | eligibility, gap and fill counts (ANALYSIS-SPEC 4.2) |
+| held, admitted | groups_<kHz>.csv | 0-7, bit p = phase p | held = units that exist at all; admitted = phases admitted in time (merged_in): the only units the live receiver and arm E may use |
 | accepted | groups_<kHz>.csv, keys_<kHz>.npz | 0/1 | group keyed in time |
-| counters, ks (N,16), accepted | keys_<kHz>.npz | arrays | keys exactly as the causal replay used them |
-| window rows, programmes | labels_<kHz>.json | json | per window label and transform share; programme start_utc, minutes, windows, label |
-| R1: counters (N,), du (N,3,716), held (N,3), in_time (N,3) | units_<kHz>.npz (NEW) | uint8, bool | the merged data-unit bytes the replay used (after first-copy-wins and conflict drop), so the generator never re-derives them. in_time must equal the admitted bits of the csv. |
-| pins, constants | report.json | json | D = 4 s, LAMBDA = 0.5 s, C_REF, W_MS = 300000, sha256 of every output, spec sha256. The generator refuses to run if the constants differ from section 12 of this file. |
-| hidden-solver outputs | hidden_<kHz>/ (joint.npz, pitch.npy, gain.npy) | npz/npy | only if the shipped Config uses the v3 gate (R2): produced by the pinned `hidden_listen_v2.py` on the adapter keyed dir, with the model sha256 recorded. |
+| margin8 | keys_<kHz>.npz (float32, +inf for idle provenance), groups csv (empty for idle) | float | M8HI / M8LO of a keyed group: M8HI iff margin8 >= ACCEPT_MARGIN or provenance idle (4.2) |
+| counters, ks (N,16), accepted (N) | keys_<kHz>.npz | uint32, uint8, bool | keys exactly as the causal replay used them; rows ONLY for complete_in groups (padding rule 4.1) |
+| counters (N), phases (N), du (N,716), held (N), in_time (N) | units_<kHz>.npz and units_<kHz>.json | int64, uint8, uint8, bool, bool | one row per (counter, phase) with at least one copy in any source; du = merged ADMITTED unit bytes after the cutoff and conflict rule of ANALYSIS-SPEC 3.3 (all zero if not held); held = the unit is in merged_in; in_time = at least one copy arrived by the cutoff; held implies in_time. The generator uses exactly the rows with held true; held must equal the admitted bits of the csv (B6). The sidecar lists the cell stems and the sha256 of every input. |
+| window rows, programmes, edge | labels_<kHz>.json | json | per window label and transform share; programme start_utc, minutes, windows, label (edge windows never start or extend a programme) |
+| valid, reasons, constants, sha256 of every output, spec sha256, pins | report.json | json | refusal (2.2); constants check; the generator copies every sha256 into selection.json |
+| block span, cell list, frequencies | blocks/<block_id>/manifest.json | json | ANALYSIS-SPEC 1.6; the generator refuses a manifest that is untracked or differs from HEAD |
+| block ids and manifest sha256 | session manifest of ANALYSIS-SPEC 4.9 | json | which blocks exist; the listen manifest (2.3) names the blocks the listening session reads |
 
-R1 request (OQ10): add `units_<kHz>.npz` to ANALYSIS-SPEC 6.2 (about 38 MB per frequency for a 6 h night, compressed
-less). Fallback if it is refused: rebuild the units from `cells/<stem>/rx/transport` with `GroupStore.from_transports`
-and assert, for every counter, `held` and `admitted` equal to the csv, else stop. That duplicates replay logic and is
-the less safe path.
+ANALYSIS-SPEC 6.2 lists units_<kHz>.npz and the padding convention as written here (request R1 of stage 1 is closed). The hidden-solver
+outputs (stage-1 request R2) are NOT produced by the replay: the generator runs the shipped solver itself, offline, on the
+spans of the used programmes only (4.2).
 
-Programmes and music windows come from `mode_mix.py` (pinned in ANALYSIS-SPEC 6.5): classes ACELP 0x50-0x9F, HQ 0xF8-0xFB,
+Programmes and music windows come from `mode_mix.py` (pinned in section 3): classes ACELP 0x50-0x9F, HQ 0xF8-0xFB,
 TCX20 0xFC-0xFF, windows of 300 s, a programme = a run of at least two same-label music windows
 (thresholds 0.50 / 0.60 / 2000). The generator calls `mode_mix.classify` for word classes and trusts `labels_<kHz>.json`
 for programme spans; it never re-labels.
 
+2.2 Refusals (each stops the build for the named input, prints the rule, writes nothing for the owner).
+1. A frequency of a block whose report.json entry has valid = false (ANALYSIS-SPEC section 7, C1) is not measured: the generator
+   refuses it, lists it with its reasons in selection.json (`refused`) and in the qualifiers of the session line, and its
+   programmes count as unused (reason `frequency_invalid`) and as part of K.
+2. A block whose manifest is not tracked or differs from HEAD, or whose analysis output was produced against another spec
+   sha256 than the one pinned in the listen manifest, or whose output hashes differ from report.json.
+3. Constants: report.json must carry T_REF_MS = 1795934381232, C_REF = 44000000, W_MS = 300000, D_MS = 4000 with cutoff
+   t_ref + D_MS (LAMBDA = 0, no safety margin; the sensitivity rows of ANALYSIS-SPEC C2 are never read) and ACCEPT_MARGIN = 5.0;
+   the generator also reads ACCEPT_MARGIN from the frozen module and asserts equality. The constants of this spec (the table at
+   the head of section 6, section 9.3, the gate table of 11.2) are compiled into the generator and printed at the start of
+   every run; test UT19 compares the printed table with the text of this file.
+
+2.3 Programme identity and the listen manifest. A programme is the triple (block_id, frequency_khz, start_utc). Frequencies
+are never pooled, no programme spans blocks (ANALYSIS-SPEC 4.9). The listening session reads the programmes of every block
+named in `results/listen/listen-manifest.json` (block ids, sha256 of each block manifest and of the analysis spec the outputs
+were made with, committed before the generator runs); the default is every registered block, so that the 20 excerpts of
+protocol section 6 can come from more than one capture night. [PENDING DECISION L13: owner] pool all registered blocks into one
+listening session (recommended) or run one session per capture night; cost: per-night sessions each need 20 excerpts and
+the supply of one night is probably short (FC7).
+
 ## 3. Pins
 
-Fixed by hash at the freeze (the generator recomputes at start and refuses on mismatch). Values are as measured at HEAD
-2a1545bc and are the inputs the prototypes used.
+Fixed by hash at the freeze (the generator recomputes at start and refuses on mismatch). Values were recomputed at HEAD
+fa025fda and are the inputs the dry run used; the full list with flags is `pins.json` in the fixtures.
 
-| file | sha256 |
-|---|---|
-| scripts/keyed_listen.py | 6572edd3eabed863379211e28a82b24bf550a7f40e6efd6e665360a22e60d6a7 |
-| scripts/group_key_audit.py | 595ec3b2c2965a975f1bb3e0a1ea10c1504ab3dd9dcdb22672aafd328918c2f6 |
-| examples/dec04/scheduler/scheduler.py | 337d02d4e3346e6ec7209ab3a9103dd0473799be94b5293cfc2fe186a27b9489 |
-| examples/dec04/scheduler/frame_policy.py | 9e318d8ca7f0380fc6be9ef534d26feebd5df6759211d9b8321f17658188b2cb |
-| examples/dec03/live-v2/hidden_listen_v2.py | d405a0032fd2a236f6b54e5451d5926486f0d5b6b54c73c38d1b4aaad018ffc3 |
-| examples/dec03/live/hidden_listen.py | ec46877ec426eefc909359439f013e173b0af82866bbbd7cb825ef0285e02cfb |
-| examples/dec03/syn/syn_listen.py | 351adcbd0742fb2e1b48bb52f86e7ff9576669a6a3c52d76a247d931ddded9a7 |
-| examples/dec03/v4-k64/null_summary.py | a1aaa75243eeaddd9e018049c455a2e22431f6f8271aece1da3d4a6f1dc87848 |
-| scripts/group_text_keys.py (frozen) | 104c501358cec749abf3ff2b2a585662363a4648915e9846360def97146e7b6e |
-| scripts/group_store.py | 43d2658100adfe4e7a715f9b4253d497ffea2796f53cf16fd9625aa6f8dade55 |
-| scripts/project_evs_group.py | 370777650c91ec1bfabae1a3c4ffe3b7f9e99bdb6dc172be02fc1b7f3308be9a |
-| scripts/estimate_kcbs_music.py | 27e3fc660175c947c1b753beef8c0530eda46021774694c3aac3704523cdc525 |
-| scripts/kcbs_music_waveform.py | e31a122b3ea463a52fb5fedcbdab13fd9f9d4bb4e1e4da614669520ef79fd19e |
-| scripts/estimate_kcbs_speech.py (DIRECT column set) | 2614db994be4afafd64e06b19369f92d2612f9df63447ca01ca8a87f8be6f67a |
-| models/kcbs-music-estimator-v1.npz | 5f19ee30099d7d9cc9637ed2feb30702b7b96d7d8beeb18b624e2d5c1eb8c01c |
-| examples/dec05/m1-capture/mode_mix.py | 40c17714d6cf492e9ce2204812c6d1de4800692524570cb8e745c19e5adf83a3 |
-| work/evs_gcc_independent/EVS_dec | 3e81f98289a5083dbacb93ffb23524519974d5a68083f31d0d823c05ede60872 |
-| work/phase1/streams/eval/nov27-programme.npz | 932ac6533cecbcafd72e8ee3246fed3a1fe3f5cd8b6227b9e74c816b18f53484 |
-| work/phase1/streams/eval/wangjaesan-02-seashore.npz | fb2e422cea76e439e5fea79f0954b8acb1cc3bc34d8c81d98830721719d4f12d |
-| work/phase1/streams/prior/wjs-01-happy-country.npz | 1b16350767c42c486ac11162e40c7e71a56d83017c442daccee3b1191e4a2cbf |
-| work/phase1/streams/prior/wjs-07-wellside.npz | 7d63330224c0cf34d70d116821e90ad9009a53c54b450ff23d5dcc3a8c840256 |
-| v3 re-ranker model (only if the freeze ships the v3 gate) | 33327126991e8ffa0da81bc3a7094f2444cdd1007d14461b236b11de6e467c6f (ABSENT at HEAD 2a1545bc) |
+3.1 Stage-1 pins (21 files).
+
+| file | sha256 | note |
+|---|---|---|
+| scripts/keyed_listen.py | 6572edd3eabed863379211e28a82b24bf550a7f40e6efd6e665360a22e60d6a7 | equal to the stage-1 value; NOT equal to the live-v3 manifest line (6c60eb40...): the file gained merge code after that manifest, S behaviour on the dev span was checked identical (section 15, FC15) |
+| scripts/group_key_audit.py | 595ec3b2c2965a975f1bb3e0a1ea10c1504ab3dd9dcdb22672aafd328918c2f6 | equal to the stage-1 value; equal to the repository manifest line |
+| examples/dec04/scheduler/scheduler.py | 337d02d4e3346e6ec7209ab3a9103dd0473799be94b5293cfc2fe186a27b9489 | equal to the stage-1 value |
+| examples/dec04/scheduler/frame_policy.py | 9e318d8ca7f0380fc6be9ef534d26feebd5df6759211d9b8321f17658188b2cb | equal to the stage-1 value |
+| examples/dec03/live-v2/hidden_listen_v2.py | d405a0032fd2a236f6b54e5451d5926486f0d5b6b54c73c38d1b4aaad018ffc3 | equal to the stage-1 value; equal to the repository manifest line |
+| examples/dec03/live/hidden_listen.py | ec46877ec426eefc909359439f013e173b0af82866bbbd7cb825ef0285e02cfb | equal to the stage-1 value; equal to the repository manifest line |
+| examples/dec03/syn/syn_listen.py | 351adcbd0742fb2e1b48bb52f86e7ff9576669a6a3c52d76a247d931ddded9a7 | equal to the stage-1 value; equal to the repository manifest line |
+| examples/dec03/v4-k64/null_summary.py | a1aaa75243eeaddd9e018049c455a2e22431f6f8271aece1da3d4a6f1dc87848 | equal to the stage-1 value |
+| scripts/group_text_keys.py | 104c501358cec749abf3ff2b2a585662363a4648915e9846360def97146e7b6e | equal to the stage-1 value |
+| scripts/group_store.py | 43d2658100adfe4e7a715f9b4253d497ffea2796f53cf16fd9625aa6f8dade55 | equal to the stage-1 value |
+| scripts/project_evs_group.py | 370777650c91ec1bfabae1a3c4ffe3b7f9e99bdb6dc172be02fc1b7f3308be9a | equal to the stage-1 value |
+| scripts/estimate_kcbs_music.py | 27e3fc660175c947c1b753beef8c0530eda46021774694c3aac3704523cdc525 | equal to the stage-1 value |
+| scripts/kcbs_music_waveform.py | e31a122b3ea463a52fb5fedcbdab13fd9f9d4bb4e1e4da614669520ef79fd19e | equal to the stage-1 value |
+| scripts/estimate_kcbs_speech.py | 2614db994be4afafd64e06b19369f92d2612f9df63447ca01ca8a87f8be6f67a | equal to the stage-1 value |
+| models/kcbs-music-estimator-v1.npz | 5f19ee30099d7d9cc9637ed2feb30702b7b96d7d8beeb18b624e2d5c1eb8c01c | equal to the stage-1 value |
+| work/evs_gcc_independent/EVS_dec | 3e81f98289a5083dbacb93ffb23524519974d5a68083f31d0d823c05ede60872 | equal to the stage-1 value; equal to the repository manifest line |
+| work/phase1/streams/eval/nov27-programme.npz | 932ac6533cecbcafd72e8ee3246fed3a1fe3f5cd8b6227b9e74c816b18f53484 | equal to the stage-1 value |
+| work/phase1/streams/eval/wangjaesan-02-seashore.npz | fb2e422cea76e439e5fea79f0954b8acb1cc3bc34d8c81d98830721719d4f12d | equal to the stage-1 value |
+| work/phase1/streams/prior/wjs-01-happy-country.npz | 1b16350767c42c486ac11162e40c7e71a56d83017c442daccee3b1191e4a2cbf | equal to the stage-1 value |
+| work/phase1/streams/prior/wjs-07-wellside.npz | 7d63330224c0cf34d70d116821e90ad9009a53c54b450ff23d5dcc3a8c840256 | equal to the stage-1 value |
+| examples/dec05/m1-capture/mode_mix.py | 74d2c14ec72fcea1abd5f0d52adccfdbd989a8c6b7535cddd91a103240d522f3 | CHANGED from the stage-1 value 40c17714d6cf492e9ce2204812c6d1de4800692524570cb8e745c19e5adf83a3: comment-only edit, recorded in ANALYSIS-SPEC 6.5; output identical |
+
+3.2 Shipped-chain pins (the shipped policy is fixed by these files and by the model, not by the names of scripts).
+
+| file | sha256 | role |
+|---|---|---|
+| work/dec03-rerank/model-v3-signed-nostatic.pkl | 33327126991e8ffa0da81bc3a7094f2444cdd1007d14461b236b11de6e467c6f | v3 re-ranker model (restored from origin/data-dec03-handoff; equals examples/dec03/live-v3 MANIFEST) |
+| examples/dec03/lsf-pair/lsf_joint.py | 3b6606e2caf2b2bab0ad6dca92b5bfaf688a5cb1699c65856be38e9ab91e3693 | solver chain: LSF joint search, called by hidden_listen_v2.py; equal to the repository manifest line |
+| examples/dec03/lsf-pair/lsf_solve.py | 360df52393a00320d16ca0e7ca97213f9aeca984b094b830c310edf29851358f | solver chain: LSF solver module; equal to the repository manifest line |
+| examples/dec03/lsf-pair/lsf_sweep.py | 588791d0fdb1c2e931914f7b18f8362b52164ad330d0a4db0f9c4376905bee75 | solver chain: LSF sweep module; equal to the repository manifest line |
+| examples/dec03/lsf-pair/rerank.py | 7ddc24e360222e86c75f5eba2f54c97aa22c0b38cd5b56702cdc037154ddeb00 | the re-ranker code (loads the model); equal to the repository manifest line |
+| examples/dec03/pitch-byte/pitch_solve.py | a78bdf7dfbd69d53e45e4f145e0642e152c63a36a064f5198a46aab6fa29fae1 | solver chain: pitch byte, called by hidden_listen_v2.py; equal to the repository manifest line |
+| examples/dec03/pitch-byte/pitch_dev2.py | 8429d8ea052b58d6ea60e875bb1caf227a80fd8d15d39e4e15d7e935910b0da5 | solver chain: pitch module; equal to the repository manifest line |
+| examples/dec03/gain-bytes/gain_solve.py | 84af0be84e67709094e9f0b29b41b84e8186296d1223dfc31ab59cfad8688a94 | solver chain: gain bytes, called by hidden_listen_v2.py (reads rom_com.c); equal to the repository manifest line |
+| scripts/mask_method_params.py | 1cb1f7947a14dc69e6d9daace0cf8b7bbfd8b424ffde4068a49a3208a0e65922 | solver chain: mask parameters module; equal to the repository manifest line |
+| work/devsets/devvals.npz | 1b03924fd59c0760d2a7a841b0a297386c2c3b1a78d5c8c06ffedea328a0d6e1 | DEV densities read by lsf_joint.py (restored from the data branch); equal to the repository manifest line |
+| work/devsets/dev0448.npz | 1ad50661478596c03d155dfbe2a4e739546c7e94d29d532569fd765e8e520253 | DEVELOPMENT input of the dry run only, not a registered input; equal to the repository manifest line |
+| work/devsets/dev1246.npz | fde67df9c4de9cd9ca629fbcdcf8bd86859c53faf519a238ebb1d04ee058376e | DEVELOPMENT input of the dry run only, not a registered input; equal to the repository manifest line |
+| work/dec03-lsf/EVS_dec_lsfsweep | 7b87d9d68b5347d9c4328b88a79944a653478344e85e3abadb8a90f5aa9e27c8 | EVS decoder build read by the LSF solver (restored); equal to the repository manifest line |
+| work/ref/evs/src/c-code/lib_com/rom_com.c | fa30b288027e5172242c1fff5a743383bcdb544e4571ef3815352db54a0b27e5 | EVS ROM tables read by gain_solve.py |
+
+The EVS C source tree under `work/ref/evs/src/c-code` (the tree `gain_solve.py` reads through `rom_com.c`) is pinned by its
+listing: 406 files (*.c and *.h), `sha256sum` lines with a ./ prefix sorted by path under LC_ALL=C; the sha256 of that listing
+is 904308e25b220efb6e476b720f13de1c71fb8217aedf876450f925077a4cfcff (per-file hashes in `evs-c-tree.csv`). The restored
+`work/dec03-rerank/rerank-cv-v3.json` (sha256 2892f08ba98b171476a97180829503b23fa265a9734e293a189509c11af85969, in both
+repository manifests) is not read by the chain and is not pinned. The dev0448 and dev1246 rows of 3.2 are dry-run
+inputs, not registered inputs.
+
+3.3 Interpreters and environment (recorded in `pins.json`; the generator asserts them and refuses on mismatch, because the
+solver output could differ). Decoder side, estimator and generator: `work/venv311/bin/python`, Python 3.11.18, numpy 1.26.4,
+scipy 1.13.1, scikit-learn 1.5.2. Solver chain: `python3` = /usr/local/bin/python3, Python 3.13.18, numpy 2.5.3, scipy 1.18.1,
+scikit-learn 1.9.1, invoked as `hidden_listen_v2.py --python python3` (the three solver scripts run under it). gcc 13.3.0
+(EVS_dec_lsfsweep is a restored binary, not rebuilt). Environment of every job: `PYTHONHASHSEED=0`, `OMP_NUM_THREADS=1`,
+`OPENBLAS_NUM_THREADS=1`, `MKL_NUM_THREADS=1`, `nice -n 10`, at most 2 heavy processes. Decoder call:
+`EVS_dec -q -no_delay_cmp 32 stream.192 out.raw`.
+
+3.4 Restore without network (done once at revision; the generator only verifies). The model, `devvals.npz` and
+`EVS_dec_lsfsweep` live on the already fetched local ref origin/data-dec03-handoff and were copied with
+`git show origin/data-dec03-handoff:artifacts/<explicit path>` for exactly four paths (work/dec03-rerank/model-v3-signed-nostatic.pkl,
+work/dec03-rerank/rerank-cv-v3.json, work/devsets/devvals.npz, work/dec03-lsf/EVS_dec_lsfsweep), no tree listing, no network. Each hash
+was checked against the repository manifests `examples/dec03/live-v3/MANIFEST.sha256` and `examples/dec03/capture/MANIFEST.sha256`
+(`sha256sum -c` over their work/ lines that exist: all pass). A machine without those files restores them the same way
+(`examples/dec03/capture/restore_handoff.sh`); the generator never fetches.
 
 The generator is its own module. It imports `keyed_listen` (load_transport, keyed_timeline, words, decode, is_acelp),
-`group_key_audit` (write_g192), `scheduler` and `frame_policy`, `project_evs_group`, the music estimator and `mode_mix`
-as pinned above. It does NOT import `examples/dec05/music/listen/gaponly_listen.py` (that file is still changing); what
+`group_key_audit` (write_g192, MODE_POSITIONS), `scheduler` and `frame_policy`, `project_evs_group`, the music estimator and
+`mode_mix` as pinned above. It does NOT import `examples/dec05/music/listen/gaponly_listen.py` (that file is still changing); what
 the GAPONLY kit did and is reused here (canonical WAV header and fixed mtime, 64-sample edge ramp for G, a seeded
-trial-independent naming scheme, V8 no rail sample) is restated in this document.
-
-Environment: `work/venv311/bin/python`, numpy 1.26.4, scipy 1.13.1, `PYTHONHASHSEED=0`, one BLAS thread, every job under
-`nice -n 10`, at most 2 heavy processes. Decoder call: `EVS_dec -q -no_delay_cmp 32 stream.192 out.raw`.
+trial-independent naming scheme, no rail sample) is restated in this document.
 
 ## 4. Arms
 
-All arms are built from the same frames: the keyed timeline of the (frequency, programme) span and the in-time units.
-Slots are 20 ms = 640 samples; a group is 60 slots = 38,400 samples. A lost slot is written to the G.192 stream as a bad
-frame (sync word 0x6B20, length word 0, as `group_key_audit.write_g192` does); a kept slot as sync 0x6B21, length 264, 264
-soft bits (0x81 / 0x7F). Concealment of a received-unkeyed group and PLC of a missing group are therefore the same
-decoder act at the stream level: a lost frame. The decoder's concealment is what the receiver would do; no other
-concealment is added.
+All arms are built from the same frames: the keyed timeline of the span and the in-time units. Slots are 20 ms = 640 samples;
+a group is 60 slots = 38,400 samples. A lost slot is written to the G.192 stream as a bad frame (sync word 0x6B20, length
+word 0, as `group_key_audit.write_g192` does); a kept slot as sync 0x6B21, length 264, 264 soft bits (0x81 / 0x7F).
+Concealment of a received-unkeyed group and PLC of a missing group are therefore the same decoder act at the stream level: a
+lost frame. The decoder's concealment is what the receiver would do; no other concealment is added.
 
-Adapter keyed directory. For each (frequency, programme) span the generator writes a directory in the format
-`scheduler.load_keyed` reads: `report.json` (key `transport` -> the directory below, `first_counter`), `transport/data_units.npz`
-(counters, phases, du) holding ONLY the in-time units of R1, `keys.npz` (counters, ks, accepted, present) from
-`keys_<kHz>.npz` with `accepted` equal to the in-time acceptance, `present` equal to `in_time`. Late units never enter:
-the live receiver cannot play them and arm E may not use them. The span is
-counters [c_lo(p) - 25, c_hi(p) + 5], clipped to the groups the replay has, where [c_lo, c_hi] is the programme span.
+4.1 Adapter keyed directory and the padding rule. For each (block, frequency, programme) span (7.1 step 2) the generator
+writes a directory in the format `scheduler.load_keyed` reads, which indexes `ks` and `accepted` positionally by the counters of
+the transport:
+- `transport/data_units.npz`: counters, phases, du of exactly the rows of units_<kHz>.npz with held true and counter in the
+  span, sorted by (counter, phase), du bytes copied unchanged. Late units (in_time false) and conflict-dropped units never
+  enter: the live receiver cannot play them and arm E may not use them.
+- `keys.npz`: counters = the sorted distinct counters of that transport; `present` (N,3) bool, present[i, p] true iff the
+  transport has a row (counter i, phase p). PADDING RULE (written here, by the generator, not by the replay): for a counter
+  that has a row in keys_<kHz>.npz, `ks` and `accepted` are copied from that row; for every transport counter with NO keys row
+  (groups that are not complete_in: S3, S4, S5) `accepted` is false and `ks` is 16 zero bytes. A key row is only ever used when
+  its counter is in the transport. Assertion B6: for every counter, accepted equals the accepted bit of groups_<kHz>.csv.
+- `report.json`: `transport` (path of the directory above), `first_counter` (the first transport counter) and `stream_sha256`
+  (the sha256 of the G.192 stream `keyed_timeline(..., 'fill')` gives on this transport; `hidden_listen_v2.py` and `load_solvers`
+  refuse a mismatch).
+Counters of the span with no admitted unit are not in the transport; the timeline writes lost frames for them.
+
+4.2 The shipped arm S in full.
+1. Config: `frame_policy.Config()` = gate 'v3', role1_gain None (auto: on, because the gate is not none); the v3 acceptance
+   threshold of the pinned scheduler (confidence >= 0.7) is not changed.
+2. Solver, run by the generator (not by the replay): on each span's adapter directory the generator runs, with the environment of
+   3.3, `hidden_listen_v2.py KEYED_DIR OUT --model work/dec03-rerank/model-v3-signed-nostatic.pkl --python python3 --policies base`,
+   which calls `lsf_joint.py`, `pitch_solve.py` and `gain_solve.py`, and then `scheduler.load_solvers(OUT, stream_sha256,
+   V3_MODEL, 'v3', n_live)` and `scheduler.schedule(K, Config(), lsf, pitch, gain)`. The solver runs on the spans of the used
+   programmes only; never on a whole night and never during selection (selection needs no solver output, 6.3). The model sha256
+   goes into the key. If any pin of 3.2 or 3.3 is missing or differs there is no PROXY mode: the generator stops with "shipped
+   policy not buildable" (test UT15); it never falls back to gate none, because the arm would be mislabelled "shipped".
+3. The M8 rule (frozen protocol section 7: the full eight-column margin gates every use of role-1 bytes). The pinned
+   `scheduler.py` and `keyed_listen.keyed_timeline` fill role 1 with ks[11..15] in every accepted group; they do not yet
+   implement the M8 gate (making them conform is a stage-2 task owned by the orchestrator). The generator therefore applies, to the
+   output of `scheduler.schedule`, this post-filter: for every counter with accepted true and margin8 < ACCEPT_MARGIN (M8LO),
+   every slot with role 1 (slot mod 4 == 1) and treatment FILL, and every slot with role 2 and treatment SOLVED, becomes CONCEAL
+   (keep cleared). Reason: role-1 fill words use ks[11..15], and a role-2 solved word is built from the role-1 fill word before
+   it (frame_policy docstring), so it uses them too; a role-3 solved word is built from the role-0 word after it and role 0 is
+   exact in every keyed group, so role 3 and role 0 are not touched. Idle-provenance groups carry margin8 = +inf and are M8HI.
+   When the scheduler is made to conform and re-pinned, check B13 asserts that the post-filter changes no slot. [PENDING DECISION
+   L8: both] apply the M8 gate to arm S (recommended: yes, the protocol text and the contract say so) or keep the shipped
+   receiver's accept-only fill; cost of ungated: S would play role-1 bytes the protocol does not allow, and S and C would
+   differ in M8LO groups by an unlicensed fill; cost of gated: S is the policy as it should ship, not as the pinned code ships
+   today, until stage 2 changes the code.
+4. Reports: whether or not the rule changes anything, selection.json and the scorer output print per excerpt and per programme the
+   number of role-1 fill slots the ungated receiver would have filled in M8LO groups (`fill_m8lo`: role-1 ACELP-class slots of
+   S1 groups with M8LO) and the numbers the post-filter removed (`m8lo_removed_fill`, `m8lo_removed_solved`).
 
 | arm | what it is | treatment of each slot |
 |---|---|---|
-| S shipped | `scheduler.schedule(K, Config, lsf, pitch, gain)` with the Config pinned at the freeze (gate v3, role-1 gain auto) | the shipped decision table of protocol section 1: role 0 of a keyed group EXACT; role 1 ACELP FILL (j0-j4 exact, the rest copied from the role-0 word before it, plus solved gain bits where solved); roles 2 and 3 ACELP SOLVED if the v3 gate passes; everything else, every received-unkeyed group and every missing group CONCEAL |
-| C conceal-only | S with FILL and SOLVED slots turned into CONCEAL | role 0 of a keyed group EXACT; everything else lost. Same keep mask as S minus the slots whose S treatment is FILL or SOLVED. This is `keyed_timeline(..., role1='conceal')` with the roles-2/3 solved words also removed. |
-| E estimator-alone | the pinned music estimator on the clear octets only | `projected_octets(du[p], ones(4, bool))` for every in-time unit, ticks = 3 * (c - c0) + p, `direct_octets` and `direct_octet_mask` into `MUS.render`; contiguous runs are rendered, gaps and missing words are silence (as in E3 arm b). No key, no exact word, no concealment is used. The estimator renders every slot of the received units, including the role-0 words S plays exactly. Rendered on the whole span and cut (partition invariance with +-5 groups of context also held, FC4, and is a build check B9). |
-| G gap-only (OFF) | S outside gap stretches, E (gain-matched) inside | stretch = maximal run of consecutive groups with status S2 or S5 inside the excerpt; samples inside the stretch are S * (1 - w) + E * w, w = linear ramp (arange(64) + 1) / 65 at both inner edges, 1 between. Defined so that adding it (OQ2) is mechanical. |
-| FLOOR(S) | S with extra loss | every kept slot of S is dropped independently with probability Q_S = 0.80 (generator `default_rng([20261205, 41, excerpt_index])`), then decoded as above |
-| REF | the panel stream decoded with every frame good | development truth, panel only |
-| S_dev | the shipped policy on a clean stream | panel stream frames with only role-0 slots kept (slot index mod 4 == 0), decoded; this is what S and C give on pure transform music when every group is keyed |
-| FLOOR(R) | REF with extra loss | every slot of the panel stream dropped with probability Q_R = 0.90 (generator `default_rng([20261205, 42, panel_index])`), decoded |
+| S shipped | `scheduler.schedule(K, Config(), lsf, pitch, gain)` followed by the M8 rule of 4.2 | the shipped decision table of protocol section 1: role 0 of a keyed group EXACT; role 1 ACELP FILL (j0-j4 exact, the rest copied from the role-0 word before it, plus solved gain bits where solved) in M8HI groups; roles 2 and 3 ACELP SOLVED if the v3 gate passes (role 2 in M8HI groups only); everything else, every received-unkeyed group and every missing group CONCEAL |
+| C conceal-only | S with FILL and SOLVED slots turned into CONCEAL | role 0 of a keyed group EXACT; everything else lost. Same keep mask as S minus the slots whose S treatment is FILL or SOLVED. This is `keyed_timeline(..., role1='conceal')` with the solved words also removed. |
+| E estimator-alone | the pinned music estimator on the clear octets only | `projected_octets(du[p], ones(4, bool))` for every in-time unit, ticks = 3 * (c - c0) + p, `direct_octets` and `direct_octet_mask` into `MUS.render`; contiguous runs are rendered, gaps and missing words are silence (as in E3 arm b). No key, no exact word, no concealment is used. The estimator renders every slot of the received units, including the role-0 words S plays exactly. Rendered on the whole span and cut (partition invariance with +-5 groups of context also held, FC4, and is build check B9). |
+| G gap-only | CLOSED | not built: the estimator is retired as an M1 gap fill (protocol section 4 as amended at da5538d3; GAPONLY: conceal above estimator in 4 of 4). Its stage-1 definition is dropped from this text; adding the arm back would be a numbered amendment. |
+| FLOOR(S) | S with extra loss | keep_F = keep_S & (rng.random(n) >= Q_S) with Q_S = 0.80, rng = `np.random.default_rng([20261205, 41, flo_index])`, n = the number of slots of the decoded span (prefix property: rng.random(n)[:m] equals rng.random(m)), flo_index = the 0-based index of the window in the pass-1 list of 6.9 step 2; decoded from the span start to the window end (a kept slot is kept iff its draw is >= Q_S) |
+| REF | the panel stream decoded with every frame good | development truth, panel only; the whole stream is decoded and the window cut |
+| S_dev | the shipped policy on a clean stream | panel stream frames with only role-0 slots kept (slot index mod 4 == 0), whole stream decoded; what S and C give on pure transform music when every group is keyed |
+| FLOOR(R) | REF with extra loss | keep = rng.random(n_slots) >= Q_R with Q_R = 0.90, rng = `np.random.default_rng([20261205, 42, panel_index])`, n_slots = the number of slots of the whole panel stream, panel_index = 0-based index in the list of 5.1 (a candidate window is evaluated with the index it would receive), whole stream decoded, window cut |
 
-Where the v3 model is absent (the state at HEAD 2a1545bc) the shipped Config cannot be built: `scheduler` needs the
-hidden-solver outputs for the gate. The generator must then stop with "shipped policy not buildable" and not fall back to
-gate none, because the arm would be mislabelled "shipped". The dry run uses an explicit `--proxy-policy gate-none`
-(S_proxy = role 0 exact plus role-1 fill, no solved roles) and prints the word PROXY on every output. On a TCX- or
-HQ-heavy programme S_proxy and the shipped S differ only in solved roles 2 and 3, which exist for ACELP words only.
+C is identical to S wherever S has no FILL or SOLVED slot, but the two audio clips are NOT sample-identical after the first
+differing slot of a span: the decoder state never reconverges (4.3). On pure transform music S and C have the same keep mask
+nearly everywhere: role 1 TCX20/HQ is concealed by policy and roles 2 and 3 of transform words are concealed by policy
+(protocol section 1). This is a property of the shipped policy, not a defect of the test, and it is measured: FC3, FC6.
 
-C is identical to S wherever S has no FILL or SOLVED slot. On pure transform music that is everywhere: role 1 TCX20/HQ
-is concealed by policy and roles 2 and 3 of transform words are concealed by policy (protocol section 1). This is a
-property of the shipped policy, not a defect of the test, and it is measured: FC3. The generator detects it on audio
-after the cut (the two clips are sample-identical before fade and dither) and marks the trial `null` (section 9.2); the
-scorer treats it as an identical pair, never as evidence for or against C.
+4.3 Null by treatment (replaces sample identity). A T-C trial is NULL iff keep_S and keep_C are identical over the 480 slots
+of the excerpt (equivalently: no slot of the excerpt has S treatment FILL or SOLVED after the M8 rule). The test uses keep masks,
+never audio, because after any earlier FILL or SOLVED slot of the span the S and C decodes differ in decoder state even where
+the treatment of the window is identical: on dev0448, of 220 windows after the first keep difference, 41 have identical S and
+C keep masks and 0 of the 41 are sample-identical (error energy of S minus C is 0.2 dB of the window energy at the median, 0.4 dB
+at most; FC3). For a null trial the pair is built from TWO COPIES OF THE S CLIP with independent dither streams; the decoded C
+clip is never used. Consequences: (a) a null pair is a designed identical pair, listed in the key with null true, reported
+descriptively beside G3 and never counted for or against C (11.2, 11.3); (b) in a non-null pair the two clips differ by the
+FILL/SOLVED slots AND by decoder-state propagation of those slots through the rest of the span (12); (c) the scorer reports per
+programme the number of T-C trials whose treatment differs: only those are informative.
 
 ## 5. Hidden reference and floor anchor
 
@@ -172,36 +297,104 @@ only exact audio is the role-0 words. A "reference" excerpt of registered conten
 
 | option | what | for | against |
 |---|---|---|---|
-| A (recommended, frozen default) | Development-truth panel: 10 windows of 8 groups from 4 public-domain dev streams (all frames known): REF = full decode; S_dev = role-0 only; FLOOR(R) = 90 % frame loss. Validity trials VF-R and VR on the panel; VF-S and VI on registered S. | exact reference, same decoder, same clip format, zero dependence on the capture | not the broadcast content; the listener may find the panel easier or harder than the registered music; validity only |
+| A (recommended, frozen default) | Development-truth panel: 10 windows of 8 groups from 4 development streams (all frames known): REF = full decode; S_dev = role-0 only; FLOOR(R) = 90 % frame loss. Validity trials VF-R and VR on the panel; VF-S and VI on registered S. | exact reference, same decoder, same clip format, zero dependence on the capture | not the broadcast content; the listener may find the panel easier or harder than the registered music; validity only |
 | B | A plus a broadcast truth for the registered excerpts, if one is ever obtained (a lossless or HLS reference aligned to the same counters) | reference on the real content | does not exist now; alignment and codec path unknown; cannot be a freeze dependency |
 | C | No reference | none | violates protocol section 2 as written |
 
-Panel rule (frozen, option A). Sources in this order: nov27, seashore, happy, well (the four pinned files of section 3).
-For each source, candidate windows start at groups g = 5, 15, 25, ... (stride 10) with start + 8 <= number of groups in
-the stream. A candidate is eligible if at least 95 % of its 480 words have mode byte >= 0xF8 (music) and at least
-90 % of its 20 ms frames of REF have energy above the activity threshold (frame energy > 640 * (32768 * 10^(-60/20))^2,
-i.e. above -60 dBFS rms), and none of REF, S_dev or FLOOR(R) for the window contains a rail sample (-32768 or
-32767; replacement rule section 6.6). The panel takes the k-th eligible window of each source in turn (k = 0, 1, ...;
-sources in order; skip a source that has no k-th window) until 10 windows. Panel index pw01..pw10 is the order taken.
-Pilot panel (section 13): the same rule applied from the END of each source, sources seashore, happy, well only
-(nov27 is too short), so the pilot panel and the registered panel never share a window.
+[PENDING DECISION L3: owner and Mythos] accept option A as the substitute for a broadcast reference and floor (recommended;
+costs above). The development streams are the four pinned files of section 3 (nov27 programme, seashore, happy, well); their
+provenance is that of docs/CREDITS.md (recordings named there); the clips are never committed.
 
-Floor choice (OQ8). The floor is a frame-loss floor, not noise: it keeps the content and the decoder's own artefacts and
-degrades the same way the arms degrade, so rejecting it shows the listener can rank concealment quality. Q_R = 0.90 on
-REF gives, on the dev panel, about -5.8 dB level and an LSD of 22 dB against REF (FC9). Q_S = 0.80 on registered S is the
-value at which FLOOR(S) has an LSD of about 24 dB against S on the dev S_proxy (FC13), the same size of spectral damage
-as the panel floor; its level offset against S is about -13.5 dB, which is a loudness cue the pilot must confirm does not
-make the floor trivial in a way the real arm differences are not. Alternative floors (noise at matched rms as in GAPONLY,
-a low-pass anchor) are in OQ8.
+5.1 The registered panel (normative list; computed once, 0-based indices). The lists below are the output of the rule that
+follows, applied once, by sequential reading. The LIST, not the rule, is normative; the rule is kept so that a test (UT5) can
+regenerate and compare it (fixtures `panel-registered.csv`, `panel-eligible-starts.json`, `panel-registered-skips.json`). Group indices
+are 0-based positions of the first of the 8 groups in the stream.
+
+| index | window id | source | start group (0-based, first group of 8) |
+|---|---|---|---|
+| 0 | pw00 | nov27 | 5 |
+| 1 | pw01 | seashore | 5 |
+| 2 | pw02 | happy | 5 |
+| 3 | pw03 | well | 5 |
+| 4 | pw04 | nov27 | 15 |
+| 5 | pw05 | seashore | 25 |
+| 6 | pw06 | happy | 15 |
+| 7 | pw07 | well | 15 |
+| 8 | pw08 | seashore | 35 |
+| 9 | pw09 | happy | 25 |
+
+Mean over the ten windows (FC9): rms REF -23.65 dBFS, S_dev -25.21, FLOOR(R) -29.82; LSD against REF: S_dev 9.27 dB, FLOOR(R)
+21.91 dB; no rail sample in REF, S_dev or FLOOR(R) of any listed window. The window ids pw00..pw09 are the 0-based indices;
+trial ids and `excerpt_or_panel_id` use them.
+
+The rule (regeneration only). Sources in this order: nov27, seashore, happy, well. For each source, candidate windows start at
+groups g = 5, 15, 25, ... (stride 10) with g + 8 <= number of groups in the stream. A candidate is eligible if at least 95 % of
+its 480 words have mode byte >= 0xF8 (music) and at least 90 % of the 20 ms frames of REF in the window have energy above the
+activity threshold (sum of squares of the 640 samples > 640 * (32768 * 10^(-60/20))^2, i.e. above -60 dBFS rms). The eligible
+starts are in `panel-eligible-starts.json` (nov27 5, 15; seashore 5..115; happy 5..85; well 5..85). The panel takes the
+k-th eligible window of each source in turn (k = 0, 1, ...; sources in order; a source that has no k-th window is skipped in
+that turn) until 10 windows. A taken candidate must have no rail sample (-32768 or 32767) in the window of REF, S_dev or
+FLOOR(R); FLOOR(R) is drawn for the candidate with `panel_index` = the number of windows already taken (the index the candidate
+would receive); a candidate with a rail sample is skipped and the next eligible start of the SAME source is tried in the same
+turn. One skip occurred: seashore start 15 (index 5 would have been its index; 5 rail samples in FLOOR(R)); seashore start 25
+was taken in its place.
+
+5.2 The pilot panel (normative list; development use only, never shares a window with 5.1). Rule: the same procedure from the
+END of each source's eligible list (the highest start first), sources seashore, happy, well only (nov27 is too short), 12 windows,
+FLOOR(R) draws with seed tag 43 (`default_rng([20261205, 43, panel_index])`); no candidate was skipped
+(`panel-pilot-skips.json`). Window ids pp00..pp11.
+
+| index | window id | source | start group (0-based, first group of 8) |
+|---|---|---|---|
+| 0 | pp00 | seashore | 115 |
+| 1 | pp01 | happy | 85 |
+| 2 | pp02 | well | 85 |
+| 3 | pp03 | seashore | 105 |
+| 4 | pp04 | happy | 75 |
+| 5 | pp05 | well | 75 |
+| 6 | pp06 | seashore | 95 |
+| 7 | pp07 | happy | 65 |
+| 8 | pp08 | well | 65 |
+| 9 | pp09 | seashore | 85 |
+| 10 | pp10 | happy | 55 |
+| 11 | pp11 | well | 55 |
+
+Pilot FLOOR(S_dev) (used by trial kind PF-S, 13.3): `panel-pilot-floor-sdev.csv`: at Q = 0.80 the level against S_dev is -8.1 dB at the
+median and the LSD 32.3 dB; at Q = 0.50 -2.8 dB and 12.7 dB; no rail sample in any of the 24 clips.
+
+Floor choice (L5; values final only after the pilot of 13.3). The floor is a frame-loss floor, not noise: it keeps the content
+and the decoder's own artefacts and degrades the same way the arms degrade, so rejecting it shows the listener can rank
+concealment quality. Q_R = 0.90 on REF gives, on the registered panel, about -6.2 dB level and an LSD of 21.9 dB against REF
+(FC9). Q_S = 0.80 on registered S gives, on the real-gate dev S, a median level of -13.8 dB against S and an LSD of 24.4 dB
+(FC13: 20 windows; stage 1 quoted -13.5 dB and 23.7 dB on the proxy), the same size of spectral damage as the panel floor; the level
+offset is a loudness cue the pilot must confirm does not make the floor trivial in a way the real arm differences are not.
+Alternative floors (noise at matched rms as in GAPONLY, a low-pass anchor) were considered and are not built; Q_S = 0.50
+(level -8.5 dB, LSD 11.5 dB, FC13) is the one fallback value the amendment of 13.3 may choose.
 
 ## 6. Excerpt selection (frozen rule)
 
-Constants: WG = 8 groups, MIN_SEP = 25 groups, MIN_S1 = 4, TR_MIN = 0.80, GAP_MIN = 60 words, FILL_MIN = 12 slots,
-N_EX = 20, MIN_PER = 3, MAX_PER = 8, P_MAX = 6, N_EX_MIN = 12.
+Constants (all compiled into the generator, printed at every start, compared with this table by test UT19):
 
-6.1 Units of selection. A programme is a pair (frequency, programme) taken from `labels_<kHz>.json`: every programme whose
-label begins with `music-` (music-TCX-heavy, music-HQ-heavy, music-mixed; the labels of `mode_mix`). Frequencies are never pooled.
-Programme counter span [c_lo, c_hi] = ceil((start_epoch - T_REF) / 1.2) + C_REF for `start_utc`, c_lo + 250 * windows - 1.
+| constant | value | constant | value |
+|---|---|---|---|
+| WG | 8 groups per excerpt | MIN_PER, MAX_PER | 3, 8 excerpts per programme |
+| MIN_SEP | 25 groups between window starts | P_MAX | 6 programmes |
+| MIN_S1 | 4 S1 groups per excerpt | MIN_C_INFO | 3 (6.8) |
+| TR_MIN | 0.80 transform share | N_EX | 20 (protocol section 6) |
+| GAP_MIN | 60 words | N_BUILD_MIN | 10 |
+| FILL_MIN | 12 slots | POOL_MAX | 4 replacement windows per programme |
+| SILENCE_DBFS | -50 | ACTIVE_DBFS | -60 |
+
+P_MAX = 6 because 6 x MIN_PER = 18 <= N_EX = 20 (with 7 programmes the minimum could not be met); the number of trials (2 N + 20)
+does not depend on the number of programmes. N_BUILD_MIN = 10 is the least N for which the validity excerpts VF-S (4) and VI (6) can
+be disjoint; it is a build minimum, not a verdict threshold.
+
+6.1 Units of selection. A programme is the triple (block_id, frequency_khz, start_utc) taken from the `programmes` of
+`labels_<kHz>.json` of a block of the listen manifest (2.3) whose frequency is not refused (2.2): every programme whose label
+begins with `music-` (music-TCX-heavy, music-HQ-heavy, music-mixed; the labels of `mode_mix`). Frequencies and blocks are
+never pooled. Programme counter span (integers, no floats): start_ms = 1000 * start_epoch of `start_utc`; c_lo = C_REF +
+(start_ms - T_REF_MS + 1199) // 1200 (Python floor division, i.e. ceil((start_ms - T_REF_MS) / 1200) as in ANALYSIS-SPEC 1.4);
+c_hi = c_lo + 250 * windows - 1, windows = the programme's `windows`.
 
 6.2 Eligible window. A start counter c0 with c_lo <= c0 and c0 + 7 <= c_hi such that, for the 8 groups c0 .. c0 + 7:
 
@@ -210,185 +403,283 @@ Programme counter span [c_lo, c_hi] = ceil((start_epoch - T_REF) / 1.2) + C_REF 
 3. at most one group is S5;
 4. the first group c0 is S1;
 5. at least MIN_S1 = 4 groups are S1;
-6. transform share >= TR_MIN: the words of class HQ or TCX20 over all words of the in-time units in the 8 groups,
-   divided by the number of those words, is at least 0.80 (the excerpt is music, not a speech stretch inside a
-   programme).
+6. transform share >= TR_MIN: (number of words of class HQ or TCX20) divided by (number of ALL words) over the admitted
+   units (rows with held true) of the 8 groups is at least 0.80 (the excerpt is music, not a speech stretch inside a programme;
+   class by `mode_mix.classify` on the mode bytes at `MODE_POSITIONS`).
 
-6.3 Quantities computed from replay output without listening (these are the "concentrated on gap stretches where the
+M8HI or M8LO does not affect eligibility.
+
+6.3 Quantities computed from replay output without listening and without the solver (the "concentrated on gap stretches where the
 arms differ" quantities):
 
-- gap_words(c0) = 60 * n_S2 + 20 * (in-time units held in S5 groups). These are received words of groups that were not
+- gap_words(c0) = 60 * n_S2 + 20 * (admitted units in the S5 groups). These are received words of groups that were not
   keyed: exactly the words where S conceals and E renders, so the places where those two arms differ. Missing words
   are not counted (S PLC, E silence: both audibly empty).
-- fill_slots(c0) = the number of slots in the S1 groups whose S treatment is FILL or SOLVED, computed by
-  `frame_policy.decide` from the replay fields (role = slot mod 4, class from the mode byte via `mode_mix.classify`,
-  keyed, received, donor present). These are the places where S and C differ. With the v3 gate absent only FILL
-  exists.
+- fill_slots(c0) = FILL SLOTS ONLY: the number of slots with role 1 (word index mod 4 == 1; word w = 20 p + j, role = w mod 4)
+  in the S1 groups of the window that are M8HI (accepted and margin8 >= ACCEPT_MARGIN, or idle) and whose mode byte is of class ACELP or
+  INACTIVE (0x50-0x9F, `frame_policy.mode_class` in {acelp, inactive}); in an S1 group every unit is admitted, so the donor
+  condition (the role-0 word before it was received) always holds. These are the slots where S and C differ through the role-1
+  fill. fill_m8lo(c0) is the same count over the M8LO groups (reported, never used to rank). SOLVED slots (roles 2 and 3, v3 gate)
+  need the solver output, so they are NOT used in selection: they are counted after rendering (`solved_slots`, by role) and
+  reported in selection.json and in the scorer output. Review change 3 asked for exactly this split.
 
 6.4 Ranking. Eligible windows of a programme are sorted by the tuple
 (0 if gap_words >= GAP_MIN and fill_slots >= FILL_MIN else 1, 0 if gap_words >= GAP_MIN else 1, -gap_words,
 -fill_slots, c0), ascending. The list is walked in that order and a window is taken if its c0 differs by at least
 MIN_SEP from every window already taken (so excerpts are at least 17 groups = 20.4 s apart). The taken windows are
-the programme's selectable list L_p, in rank order, n_p = len(L_p).
+the programme's selectable list L_p, in rank order, n_p = len(L_p); rank = 0-based position in L_p.
 
 6.5 Allocation.
-1. Programmes with n_p >= 1 are ordered by (n_p >= MIN_PER first, minutes descending, start_utc ascending, frequency
-   ascending); the first P_MAX = 6 are used, the rest are listed as unused.
-2. a_p = min(n_p, MIN_PER) for each used programme (thin programme: n_p < MIN_PER, flagged `thin`, still judged by the
-   same rule in section 11).
-3. While sum a_p < N_EX: give one more excerpt to the programme with the smallest a_p among those with
-   a_p < min(n_p, MAX_PER) (ties: the programme order of step 1); if none is left stop.
-4. The excerpts of a programme are the first a_p windows of L_p. Excerpt ids e01.. are assigned by (programme order,
-   c0 ascending).
+1. Candidate programmes: those with n_p >= 1, ordered by the key (0 if n_p >= MIN_PER else 1, -minutes, start_utc, block_id,
+   frequency_khz), ascending. This is the order of step 1.
+2. Reservation: for each label family in the order music-TCX-heavy, music-HQ-heavy, music-mixed, the first candidate of that
+   label in the order of step 1, if any, is reserved. Reserved programmes are used (this is what keeps a short HQ-heavy programme,
+   which protocol condition 5 needs, from being dropped by the ordering by minutes: allocation-examples.json, case A).
+3. Walk the candidates in the order of step 1 and add programmes not yet used until P_MAX are used.
+4. a_p = min(n_p, MIN_PER) for each used programme (thin programme: n_p < MIN_PER, flagged `thin`, still judged by the same
+   rule in section 11).
+5. While sum a_p < N_EX: give one more excerpt to the programme with the smallest a_p among those with a_p < min(n_p, MAX_PER)
+   (ties: the order of step 1); if none is left stop.
+6. The excerpts of a programme are the first a_p windows of L_p. Programme index 0.. = the used programmes in the order of step 1.
+7. Unused: every programme with n_p = 0 (reason `no_selectable_window`), every candidate beyond P_MAX (reason `beyond_P_MAX`) and every
+   programme of a refused frequency (reason `frequency_invalid`) is listed in selection.json and in the qualifiers of the session
+   line (11.6). K of the session line = the number of music programmes in the labels files of the blocks of the listen manifest,
+   refused frequencies included.
 
-Shortfall rule: if sum a_p < N_EX nothing is relaxed. With N_EX_MIN <= total < N_EX the session runs with that many
-excerpts (trial count 2 * total + 20) and the report says "reduced: total < 20 excerpts required by protocol section 6";
-with total < N_EX_MIN there is no session and condition 2 reads "not measured on this capture". The allocation is
-printed whatever the outcome (selection report).
+Shortfall rule: if sum a_p < N_EX nothing is relaxed (no threshold is lowered, no window added). Protocol-literal reading
+(orchestrator decision; the frozen protocol, section 6, requires at least 20 excerpts): with N_BUILD_MIN <= total < N_EX the session may
+still be built, run and scored, but it is labelled SUPPLEMENTARY, every programme verdict is printed with that label, and
+CONDITION2_LISTEN reads NOT_MEASURED ("fewer than the 20 excerpts protocol section 6 requires"); with total < N_BUILD_MIN there is
+no session and condition 2 reads "not measured on this capture". [PENDING DECISION L9: owner] the alternative is a numbered
+protocol amendment that admits 12 to 19 excerpts; cost of the literal reading: a short supply of music (FC7: about 0.8 selectable
+windows per airtime minute on a rough night) can leave condition 2 unmeasured; cost of the amendment: a smaller listening test
+than the protocol text says. The allocation is printed whatever the outcome (selection report).
 
-6.6 The two mechanical replacements (fixed now, the only places audio enters selection).
-- Near silence: after rendering, an excerpt whose S clip has rms below -50 dBFS over the 8 groups is dropped and the
-  next window of the same programme in L_p order that respects MIN_SEP replaces it (a pair of near-silent clips is not a
-  listening test, and E fabricates energy there, FC5). If L_p has no replacement the programme keeps fewer excerpts.
-- Rail: an excerpt or panel window with any sample at -32768 or 32767 in any of its clips before dither is dropped and
-  replaced the same way (V8 of the GAPONLY kit).
-Every replacement is written to the selection report with its reason. Nothing else may remove or swap an excerpt.
+6.6 The two mechanical replacements (fixed now, the only places audio enters selection) and the replacement pool.
+- Pool: for each used programme, the windows of L_p after its first a_p, in rank order, at most POOL_MAX = 4. Every window of
+  L_p is at least MIN_SEP from every other, so any pool window respects the separation.
+- Near silence: an excerpt whose S clip (cut, before fade and dither) has rms below SILENCE_DBFS = -50 dBFS over the 8 groups is
+  dropped (a pair of near-silent clips is not a listening test, and E fabricates energy there, FC5).
+- Rail: an excerpt with any sample at -32768 or 32767 before dither in S, in E after the gain of LR1, in its FLOOR(S) clip, or (only
+  if its T-C trial is not null, 4.3) in C, is dropped (V8 of the GAPONLY kit). The panel windows were checked once (5.1).
+- A dropped excerpt is replaced by the first pool window of the same programme, in rank order, that is not used and does not itself
+  fail the two tests (all pool windows are rendered in 6.9 step 3 so this is decided before the SALT exists). If the pool of the
+  programme is empty the programme keeps fewer excerpts and the allocation is not redone; the total may fall below 20, with the
+  consequence of the shortfall rule above.
+Every replacement is written to selection.json with its reason (`near_silence` or `rail`) and the c0 it replaced. Nothing else may
+remove or swap an excerpt. A dither-only rail sample (a sample that reaches the rail only through the dither of 9.5) is not a
+replacement reason: the clip is re-drawn (9.5).
 
-6.7 Output: `results/listen/selection.json` (committed before the kit is built): per excerpt id, frequency, programme
-start_utc, c0, the 8 status letters, gap_words, fill_slots, rank, replacement reason or null; per programme n_eligible
-(stride 1), n_selectable, a_p, thin flag, unused list; sha256 of every replay file read. The selection is public before
-listening; it contains nothing about arms or order.
+6.7 Output: `results/listen/selection.json` (FINAL, after the replacements; written at 6.9 step 5; only its sha256 is committed before
+the sittings, the file is published with the key after scoring): per excerpt id, block_id, frequency_khz, programme index and
+start_utc, c0, the 8 status letters, gap_words, fill_slots, fill_m8lo, rank, flo_index, solved_slots (role 2, role 3),
+m8lo_removed_fill, m8lo_removed_solved, s_rms_dbfs, null_c (true/false, null for a C_NOT_TESTED programme), replacement reason
+and replaced c0 or null; per programme block_id, frequency_khz, start_utc, label, minutes, n_eligible (stride 1), n_selectable,
+a_p, thin, c_tested (6.8), the pool windows with a used flag, the unused list with reasons; per session total, supplementary flag,
+refused frequencies with reasons, sha256 of every replay file read, spec sha256, the pins digest. The public hash reveals nothing
+about arms or order; the file itself says which T-C trials are null and would let the listener infer that most S-versus-C pairs
+are identical (a bias toward tie and PASS), which is why it is withheld until after scoring (review change 12).
+
+6.8 C_TESTED programmes (L1). After the replacements a programme is C_TESTED iff at least MIN_C_INFO = 3 of its excerpts have
+fill_slots >= FILL_MIN = 12 (the rendered FILL count equals fill_slots, B7); otherwise it is C_NOT_TESTED. A C_NOT_TESTED programme
+gets no T-C trials: each of its excerpts gets a second E trial T-E2 (the same S/E pair, reversed presentation order, independent
+dither) in the place of the T-C trial, the programme's C half reads C_NOT_TESTED, and the session line counts it (11.6). The number
+of trials stays 2 N + 20. A C_TESTED programme gets a T-C trial for every excerpt; those whose keep masks are identical are null
+(4.3) and are listened to as designed identical pairs. [PENDING DECISION L1: owner and Mythos] options: (a) as written: drop the
+T-C trials of programmes with fewer than 3 informative excerpts and give the trials to E (recommended); (b) draw the T-C excerpts of
+such programmes from windows of transform share >= 0.50 inside the programme (these have more role-1 ACELP fill, but they
+are more speech-like and not what a music night's typical window is); (c) keep the C half on every programme and report the
+null result (the half costs listening time and can only give null or noise pairs on TCX- and HQ-heavy music: dev0448 TCX-heavy
+programme, 0 of 257 eligible windows with fill_slots >= 12, FC6).
+
+6.9 Order of operations (normative; the generator has no other order; each step uses only what the steps before it produced).
+1. Verify the pins (3), the constants and report.json hashes, the block manifests, the refusals (2.2); read the listen manifest.
+2. Pass 1, replay output only, no audio: eligible windows (6.2), gap_words and fill_slots (6.3), ranking and L_p (6.4), allocation
+   (6.5) and the pool (6.6) for every programme of every valid frequency. Assign flo_index, 0-based: first the pass-1 chosen windows
+   in the order (programme index, c0 ascending), then the pool windows in the order (programme index, rank). Print the allocation;
+   stop if the total is below N_BUILD_MIN.
+3. Render, which needs SEED and the pins but NOT the SALT: for every programme with a chosen or pool window, the span (7.1 step 2), the
+   adapter directory, the solver, S, C, E and FLOOR(S) for every chosen and pool window; the cut clips, the null flags of 4.3, the
+   LR1 gain of E, the near-silence and rail tests, and the solved counts.
+4. Apply the replacements of 6.6 mechanically, programme by programme; recompute total, thin and C_TESTED (6.8); assign the final
+   excerpt ids e01..eNN by (programme index, c0 ascending).
+5. Write the final selection.json (6.7) and compute its sha256. Write custody.json with that sha256, the spec sha256 and HEAD, and
+   stop (phase `select` ends). The commit of custody.json is a precondition of step 6 (build check B16). selection.json is not
+   committed and not sent to the owner.
+6. Phase `kit`: SALT (9.3) from the spec sha256 and sha256(selection.json). Trial list (9.4), clip numbers, fade, dither (a dither
+   rail sample re-draws that clip with the next dither stream index r, logged: 9.5), WAV, zips.
+7. key.json is written under `_internal` and sealed; custody.json gains sha256(key.json) and the sha256 of each kit zip; commit.
+8. Sittings, answers committed, key released, scoring and publication: 9.6.
 
 ## 7. Render path
 
-7.1 Per (frequency, programme) span:
+7.1 Per (block, frequency, programme) span (step 3 of 6.9):
 
 1. Verify pins (section 3) and the replay `report.json` constants and output hashes.
-2. Build the adapter keyed directory (section 4). `scheduler.load_keyed` rebuilds `keyed_timeline` and must give a stream
-   whose sha256 equals the one the adapter recorded (build check B6).
-3. S: `scheduler.schedule` (hidden-solver outputs from the pinned `hidden_listen_v2.py` if the Config uses v3);
-   frames, keep, decision rows. C: keep_C = keep_S with every slot whose decision row is `fill` or `solved` cleared, same frames.
-4. E: `MUS.render` on the projected octets of the in-time units (section 4); write into a span-length int16 array at
-   word offset `(first_native_tick * 20 + first_slot - base) * 640`; zeros where no run exists.
-5. FLOOR(S): per excerpt, keep_F = keep_S & (rng.random(n) >= 0.80), the generator seeded as in section 4, decoded over
-   the span.
-6. Decode S, C and every FLOOR(S) with `EVS_dec -q -no_delay_cmp 32` over the whole span: one decode per arm per span for
-   S and C; one per excerpt for FLOOR(S) (the loss pattern is per excerpt). Output length must equal slots * 640 samples.
-7. Cut each excerpt: samples [(c0 - c_first) * 38400, (c0 - c_first + 8) * 38400) of each arm's span array.
-8. Null flag for T-C: C cut equals S cut sample for sample.
-9. Level rule (section 8) for E. 10. Fade, dither, WAV (section 9.5).
+2. Span: c_start = max(c_lo - 25, first counter of the block), c_stop = min(c_hi + 5, last counter of the block, 5 + the largest
+   c0 + 7 over the chosen and pool windows of the programme); c_lo, c_hi as in 6.1. Counters are those of groups_<kHz>.csv (one row per
+   counter on air). The span start rule is normative: every arm is decoded from c_start, never from a later point (7.2).
+3. Build the adapter keyed directory (4.1). `scheduler.load_keyed` rebuilds `keyed_timeline` and must give a stream whose sha256
+   equals the one the adapter recorded (build check B6).
+4. Solver (4.2 item 2) on that directory.
+5. S: `scheduler.schedule` with the solver outputs, then the M8 rule (4.2 item 3): frames, keep, decision rows. C: keep_C = keep_S with
+   every slot whose decision row is `fill` or `solved` cleared, same frames.
+6. E: `MUS.render` on the projected octets of the in-time units (section 4); write into a span-length int16 array at word offset
+   `(first_native_tick * 20 + first_slot - base) * 640`; zeros where no run exists.
+7. FLOOR(S): for each chosen and pool window w, keep_F = keep_S & (default_rng([20261205, 41, flo_index(w)]).random(n) >= 0.80) with n = the
+   number of slots of the decoded span, decoded from c_start to the window end (c0 + 7).
+8. Decode S and C with `EVS_dec -q -no_delay_cmp 32` over the whole span (one decode per arm per span), and one FLOOR(S)
+   decode per chosen or pool window. Output length must equal slots * 640 samples.
+9. Cut each excerpt: samples [(c0 - c_start) * 38400, (c0 - c_start + 8) * 38400) of each arm's span array.
+10. Null flag of T-C by treatment (4.3). 11. Level rule LR1 (section 8) for E. 12. After the SALT exists: fade, dither, WAV (9.5).
 
-7.2 Why full history. The decoder keeps state (concealment history, noise levels, bandwidth). A cold decoder started a
-few groups before the excerpt does not reproduce what a running receiver plays: on the dev S_proxy, windows decoded from
-10 groups before differ from the full-history decode in 6 of 8 windows, and in one (quiet) window the difference was as
-large as the window's own energy (FC12; the cause was not investigated, concealment history is the likely one). A decode that starts at the span start and ends
-at the window end is bit-identical to the full-span decode inside the window (4 of 4 windows, FC12), so the cut is
-causal and reproducible. Decode cost is small: about 16 ms per group for an arm (FC2).
+7.2 Why full history. The decoder keeps state (concealment history, noise levels, bandwidth) that never washes out. On the dev
+S (real v3 gate, dev0448, 8 random windows, FC12), windows decoded from a lead-in of 0, 1, 2, 5, 10, 25, 50, 100 and 200 groups differ from the
+full-history decode in 8, 8, 8, 7, 7, 5, 5, 5 and 5 of 8 windows; at 200 groups the error energy is still -2.7 dB of the window's own
+energy at the median (up to +0.3 dB at the worst window); the stage-1 reviewer's own eight windows differed at every lead up to 200. A
+decode that starts at the span start and ends at the window end is bit-identical to the full-span decode inside the window (4 of 4
+windows, FC12), so the cut is causal and reproducible; the span start rule of 7.1 step 2 is therefore normative (a different start
+is a different audio). Decode cost is small: 15 ms per group for an arm (FC2).
 
-7.3 Build checks (all asserted at build; any failure stops the build with a message and writes nothing for the owner):
+7.3 Build checks (all asserted at build; any failure stops the build with a message and writes nothing for the owner; 7.5 says what a
+failure after the freeze means):
 
 | id | check |
 |---|---|
-| B1 | the replay statuses of the 8 groups equal those in selection.json |
-| B2 | selection is reproduced byte for byte from the replay files (two runs, same sha256) |
+| B1 | the replay statuses of the 8 groups of every excerpt, read again from groups_<kHz>.csv at the end of the build, equal those in selection.json |
+| B2 | two complete runs of steps 1 to 5 of 6.9 (also with --jobs 1 and --jobs 2) give selection.json with the same sha256; two runs of steps 6 and 7 give kit zips with the same sha256 |
 | B3 | every clip: 307,200 samples, mono, 32,000 Hz, 16 bit, canonical 44-byte header, 614,444 bytes |
 | B4 | every WAV has the same size and the same header bytes; mtime fixed to 2026-12-05T12:00:00Z |
-| B5 | no clip contains -32768 or 32767 after dither |
-| B6 | the keyed stream rebuilt by the adapter hashes to the recorded value; the S decode has slots * 640 samples |
-| B7 | S treatment counts per group: EXACT = 15 per S1 group, FILL + SOLVED only in S1 groups, no kept slot in S2 or S5 groups, for every excerpt |
-| B8 | if fill_slots == 0 then S and C have identical keep masks and the T-C trial is null (the converse is not asserted) |
-| B9 | E on the excerpt with +-5 groups of context equals E cut from the span render, for 2 excerpts chosen by the seeded generator `rng_for('b9')` |
-| B10 | every trial kind count equals the formula of section 9.1; sitting sizes differ by at most 2 |
+| B5 | no clip that enters a trial contains -32768 or 32767 after dither. The clips covered: S, E after the LR1 gain, C (non-null T-C only), every FLOOR(S) (before the SALT, 6.6), REF, S_dev, FLOOR(R) (checked once, 5.1). A sample that reaches the rail through the dither alone is not a stop: the clip is re-drawn (9.5) |
+| B6 | adapter: for every transport counter, accepted equals the csv accepted bit; held rows equal the admitted bits of the csv; the keyed stream rebuilt by the adapter hashes to the recorded value; the S decode has slots * 640 samples |
+| B7 | S treatment counts per group: EXACT = 15 per S1 group, FILL + SOLVED only in S1 groups, no kept slot in S2 or S5 groups, no FILL and no role-2 SOLVED slot in an M8LO group, for every excerpt; the rendered FILL count of every excerpt equals fill_slots of 6.3 |
+| B8 | for every T-C trial: null == (keep_S == keep_C over the 480 slots); fill count 0 and solved count 0 imply null. The build never asserts sample identity |
+| B9 | E on the excerpt with +-5 groups of context equals E cut from the span render, for 2 excerpts chosen by `rng_for('b9').permutation(N)[:2]` (this check runs after the SALT) |
+| B10 | every trial kind count equals the formula of section 9.1 (including T-E2); the two sittings have exactly N + 10 trials each |
 | B11 | the key hash printed at the end equals the hash of the key file on disk; no file under a tracked directory is a wav or flac |
-| B12 | the kit zip has only the clips (no key, no listing of arms), stored not compressed, with fixed timestamps; entry names equal the trial ids |
+| B12 | the kit zip of a sitting holds only the clips of that sitting (two per trial, no key, no listing of arms, NO sheet: the sheet of Appendix A is a separate file), stored not compressed, with fixed timestamps; entry names equal the clip names of 9.5 |
+| B13 | if the scheduler pinned in 3.2 implements the M8 gate (a new pin), the post-filter of 4.2 changes no slot |
+| B14 | solver provenance: the model sha256 and every pin of 3.2 and the interpreter versions of 3.3 are recomputed and equal; the hidden-solver report's keyed_stream_sha256 equals the adapter's |
+| B15 | inputs: constants of 2.2 equal; refused frequencies listed; block manifests tracked and unchanged; every sha256 of report.json equals that of the file read |
+| B16 | phase `kit` starts only if HEAD contains a commit of custody.json holding the sha256 of the selection.json found in the work directory (6.9 step 5); section 17 holds at most one amendment of the values of 13.3, and if it holds one, `git merge-base --is-ancestor <amendment commit> <custody.json commit>` is true |
+
+7.4 Cost and total build budget (FC2, FC4, FC14; development span of 579 groups, 502 live groups, `nice -n 10`, one BLAS thread, 4 cores
+shared with another job). Stock decode 15 ms per group per arm; estimator 31 ms per group; scheduler 0.2 s per span; solver chain
+(`hidden_listen_v2.py`) 199.3 s wall for the span, of which LSF 162.9 s, gain 25.5 s, pitch 0.5 s and the stream/decode tail
+9.9 s: 0.376 s per live group for the solver stages alone, 0.344 s per span group in all (`solver-timing.json`). Per programme span of G
+groups, the build costs about G * (0.376 * f_live + 2 * 0.015 + 0.031) + 0.015 * sum over its chosen and pool windows of
+(c0 + 8 - c_start) seconds, f_live <= 1 the share of live groups; with at most 44 windows (20 chosen, up to 24 pool) the bound is
+0.437 * G_total + 0.015 * 44 * G_max seconds on one core. Six programmes of 30 minutes (G_total about 9000 groups, G_max 1500):
+about 4900 s (1.4 h); six of 60 minutes (18,000 and 3000): about 9900 s (2.7 h); `--jobs 2` roughly halves both; the solver is
+86 % of the cost. The generator prints the estimate before step 3 of 6.9 and never shortens a span or skips an arm to fit it.
+Stage 1 quoted the stock decoder only.
+
+7.5 When a build check fails. A failing check stops the build; nothing is written for the owner. Before any answer exists the
+generator or this spec may be changed to remove the cause only through a numbered amendment (section 17) committed together with the
+failing check's output and its id; no check is ever relaxed, disabled, skipped or reworded without one, and a changed spec has a new
+sha256 and hence a new SALT. After an answer exists nothing is rebuilt (9.6). A check that fails only on registered data is
+therefore an event the owner can see in the repository, never a silent edit.
 
 ## 8. Loudness and level matching
 
-L0. No loudness normalisation to a target, no peak normalisation, no per-clip gain, anywhere, except L1. Every clip
+LR0. No loudness normalisation to a target, no peak normalisation, no per-clip gain, anywhere, except LR1. Every clip
 keeps the level the decoder produced. (The GAPONLY `normalise` is for its own source files and is not used.)
 
-L1. Arm E only, one gain per excerpt (OQ3, default ON). Active frames = the 20 ms frames of the S clip (cut, before
-fade) whose energy exceeds 640 * (32768 * 10^(-60/20))^2. L_S and L_E are 10 log10 of the mean square over the samples
-of those frames in S and in E. g = 10^((L_S - L_E) / 20), clipped to [0.125, 8.0]; if max |g * E| > 32000 the gain is
-32000 / max |E|. E' = rint(g * E), int16, then fade and dither. The applied g, L_S and L_E go into the key and the scorer
-output. Reason: the estimator is quiet by construction (dev median E-S -11.5 dB, 92 % of windows beyond 3 dB, FC5), and
-an unmatched, quieter clip loses a "which is better" judgement for loudness alone, which would make the estimator half
-too easy to pass. S itself is never scaled.
+LR1. Arm E only, one gain per excerpt. [PENDING DECISION L12: Mythos] confirm the default: match (a) or none (b); cost: (a) is one processing step on
+one arm that the listener cannot see, and it makes S lose more often (stricter for S); (b) leaves E about 11 dB quieter in 92 % of dev windows, so a
+loudness-biased listener passes the shipped policy by default and the E half becomes easy. Active frames = the 20 ms frames of the S
+clip (cut, before fade) whose energy (sum of squares of the 640 samples) exceeds 640 * (32768 * 10^(ACTIVE_DBFS/20))^2, ACTIVE_DBFS = -60.
+L_S and L_E are 10 log10 of the mean square over the samples of those frames in S and in E. g = 10^((L_S - L_E) / 20), clipped to
+[0.125, 8.0]; if S has no active frame g = 1; if max |g * E| > 32000 the gain is 32000 / max |E|. E' = rint(g * E), int16, then fade
+and dither. The applied g, L_S and L_E go into the key and the scorer output. Reason: the estimator is quiet by construction (dev
+median E-S -11.46 dB, 92 % of windows beyond 3 dB, FC5), and an unmatched, quieter clip loses a "which is better" judgement for
+loudness alone, which would make the estimator half too easy to pass. After the gain the E-S window difference is +0.47 dB at the
+median (p10 0.00, p90 1.66); the gain median is 3.86 (11.7 dB), range 0.95 to 4.23; the clamp and the peak cap never bound (FC5).
+S itself is never scaled.
 
-L2. S, C, REF, S_dev, FLOOR: no matching. S and C come from one decoder and one gain; in the dev span their active-frame
-levels differ by 0.00 dB on average, 0.42 dB at most (FC5). The floors are deliberately lower in level (section 5).
+LR2. S, C, REF, S_dev, FLOOR: no matching. S and C come from one decoder and one gain; on the dev span with the real gate their window
+levels differ by -0.02 dB on average and 0.81 dB at most (FC5). A null pair is two copies of S. The floors are deliberately lower
+in level (section 5).
 
-L3. Listener side (sheet): set the volume once for the whole sitting and do not touch it; same playback chain for both
+LR3. Listener side (sheet): set the volume once for the whole sitting and do not touch it; same playback chain for both
 sittings; no equaliser. Recorded in the answer notes (section 10).
 
 ## 9. Trial list, seeds, balancing, sittings, blinding, key
 
-9.1 Trials. N = number of excerpts (20 by default). Test trials: T-C (S vs C) and T-E (S vs E), one of each per excerpt,
-2 N in all. Validity trials, fixed numbers: VF-S 4 (S vs FLOOR(S)), VI 6 (S vs S), VF-R 4 (REF vs FLOOR(R)),
-VR 6 (REF vs S_dev). Total 2 N + 20 = 60. Two sittings of N + 10 = 30 trials (about 25 s per trial: two clips of 9.6 s plus the decision, so
-about 13 minutes per sitting). If G is enabled (OQ2) T-G adds N more trials
-(80, two sittings of 40). Null T-C trials stay in the list (they are the identical pairs of the C half) so that the list
-does not depend on which pairs turn out null.
+9.1 Trials. N = number of final excerpts (20 for condition 2; 10 to 19 supplementary). Test trials, 2 N in all: for each excerpt
+one T-E (S vs E) and one "C-slot" trial, which is T-C (S vs C) if the excerpt's programme is C_TESTED (6.8) and T-E2 (S vs E again, the
+presentation order reversed relative to the excerpt's T-E, independent dither) otherwise. Validity trials, fixed numbers: VF-S 4
+(S vs FLOOR(S)), VI 6 (S vs a second copy of S), VF-R 4 (REF vs FLOOR(R)), VR 6 (REF vs S_dev). Total 2 N + 20 = 60 at N = 20.
+Two sittings of exactly N + 10 trials (30 at N = 20; about 25 s per trial, two clips of 9.6 s plus the decision, so about 13 minutes per
+sitting). Null T-C trials stay in the list (they are the designed identical pairs of the C half). There is no T-G (arm G is closed).
 
-9.2 Trial record fields (key): trial id (`s<sitting>_<position>`), sitting, position, kind, excerpt id or panel id,
-programme index (-1 for the panel), arm of clip 1 and of clip 2, `ref_first` (clip 1 is the a-arm), `null` (T-C only,
-section 7.1 step 8), E gain, L_S, L_E, clip serials, dither seeds. The a-arm of each kind is: T-C S, T-E S, VF-S S,
-VF-R REF, VR REF, VI the first of two identical copies.
+9.2 Trial record fields (key): trial id (`s<sitting>_<position:02d>`, position 1-based in the sitting), sitting, position, kind, excerpt id
+or panel id, programme index (-1 for the panel), arm of clip 1 and of clip 2, `ref_first` (clip 1 is the a-arm), `null` (T-C only, 4.3), E
+gain, L_S, L_E, clip serials, dither stream indices r used (`dither_redraws`). The a-arm of each kind is: T-C S, T-E S, T-E2 S, VF-S S,
+VF-R REF, VR REF, VI the first of two identical copies; a null T-C trial: S, the first of two identical copies.
 
 9.3 Seeds and salt.
 - SEED = 20261205 (clip-level streams: dither, FLOOR draws).
-- SALT = first 32 hex of sha256("M1-LISTEN-V1|" + sha256(this spec file) + "|" + sha256(selection.json) + "|" + attempt),
-  attempt = "1" for the first build. Nothing in it is chosen by a person at build time.
-- rng_for(purpose) = numpy default_rng(int.from_bytes(sha256(SALT + "|" + purpose)[:8], "little")); purposes:
-  `validity`, `sitting`, `position`, `order`, `b9`.
-- dither of clip k: default_rng([SEED, 31, k]) with k = 2 * (T_before + position - 1) + (0 for clip 1, 1 for clip 2),
-  T_before = the number of trials in earlier sittings (0 for sitting 1, 30 for sitting 2 at N = 20).
+- SALT = first 32 hex characters of sha256 of the ASCII string "M1-LISTEN-V1|" + spec_sha256 + "|" + selection_sha256 + "|" + attempt, where spec_sha256 is
+  the sha256 of this file as committed (the generator reads the blob at HEAD and refuses if the working-tree file differs),
+  selection_sha256 the sha256 of the FINAL selection.json (6.9 step 5), attempt = "1" for the first build. Nothing in it is chosen
+  by a person at build time.
+- `rng_for(purpose)` = `numpy.random.default_rng(int.from_bytes(hashlib.sha256((SALT + "|" + purpose).encode("ascii")).digest()[:8],
+  "little"))`; purposes: `validity`, `sitting`, `position`, `order`, `b9`. Every call below is a method of the generator named, called in
+  the order written.
+- dither of clip serial k, draw r: `numpy.random.default_rng([SEED, 31, k, r])`, r = 0 for the first draw, k = 2 * (T_before + position - 1) + (0 for
+  clip 1, 1 for clip 2), T_before = 0 for sitting 1 and N + 10 for sitting 2.
+- FLOOR(S): `default_rng([SEED, 41, flo_index])` (section 4 arms table, 6.9 step 2); FLOOR(R): `default_rng([SEED, 42, panel_index])`; pilot floors: tags 43 and 44 (13.3).
+  All indices are 0-based unless a trial id or position is named (1-based).
 
-9.4 Construction (all by the generators above; rows are created in a fixed order: for each excerpt in id order T-C then T-E;
-then VF-S in the order of perm[:4]; VI in the order of perm[4:10]; VF-R in the order of pp[:4]; VR in the order of pp[4:10]).
-1. `validity`: perm = permutation(N): VF-S excerpts = perm[:4], VI excerpts = perm[4:10] (so they are disjoint, N >= 10
-   guaranteed by N_EX_MIN = 12); pp = permutation(10 panel windows): VF-R = pp[:4], VR = pp[4:10].
-2. Sitting of test trials (`sitting`): excerpts sorted by (programme, random draw); the type of the first test trial
-   alternates T-C, T-E along that order from a random start bit; that test trial goes to sitting 1, the other to sitting 2.
-   So the two test trials of an excerpt are never in the same sitting, and each sitting holds N / 2 of each type
-   (within 1), programme by programme. Validity trials alternate sittings 1, 2 in row order.
-3. Position (`position`): within each stratum the clip order alternates (a-arm first / second) starting from a random bit,
-   strata = (kind, programme) for T-C and T-E, (kind) for the validity kinds, so each stratum is balanced to within one
-   and the validity kinds exactly.
-4. Order within a sitting (`order`): rejection sampling of permutations, at most 200,000 attempts, with constraints: no two
-   consecutive test trials from the same programme; no three consecutive trials of the same kind; no run of more than 6
-   consecutive test trials (so validity trials are spread). If no order is found the build stops; the constraints are
-   never relaxed.
+9.4 Construction. Rows are created in a fixed order: for each excerpt in id order its C-slot trial then its T-E; then VF-S in the order of
+perm[:4]; VI in the order of perm[4:10]; VF-R in the order of pp[:4]; VR in the order of pp[4:10]. The excerpt index is the 0-based place in id order.
+1. `validity`: g = rng_for('validity'); perm = g.permutation(N): VF-S excerpts = perm[:4], VI excerpts = perm[4:10] (disjoint; N >= 10 guaranteed
+   by N_BUILD_MIN); then pp = g.permutation(10) (second call on the same generator): VF-R = panel windows pp[:4], VR = pp[4:10] (indices of 5.1).
+2. `sitting`: g = rng_for('sitting'); r = g.random(N); b = int(g.integers(0, 2)) (in this order). Sort the excerpts by (programme index, r[i]); the excerpt
+   at 0-based place k of that order sends its C-slot trial to sitting 1 if (b + k) is even, else to sitting 2, and its T-E to the other sitting. So the
+   two test trials of an excerpt are never in the same sitting, and each sitting holds N / 2 (within 1) of each type, programme by programme. The j-th row
+   (0-based, creation order) of each validity kind goes to sitting 1 + (j mod 2). Each sitting then holds N test trials and 10 validity trials.
+3. `position`: g = rng_for('position'); strata sorted by key = (kind, programme index) for T-C and T-E and (kind, -1) for VF-S, VI, VF-R, VR; T-E2 trials belong
+   to no stratum. For each stratum in sorted order, items in creation order: od = g.permutation(len(items)); s = int(g.integers(0, 2)); the item
+   items[od[k]] gets ref_first = bool((s + k) % 2), k = 0, 1, ...; ref_first true means the a-arm plays first. Each stratum is balanced to within one and
+   the validity kinds exactly. The ref_first of a T-E2 trial is the negation of the ref_first of the T-E of the same excerpt.
+4. `order`: g = rng_for('order'); for sitting 1 and then sitting 2 (one generator): T = the rows of the sitting in creation order; repeat seq = [T[i] for i in
+   g.permutation(len(T))] and accept the first seq with: no two consecutive test trials (T-C, T-E, T-E2) from the same programme; no three consecutive
+   trials of the same kind; no run of more than 6 consecutive test trials (so validity trials are spread). At most 200,000 attempts per sitting; if none is
+   found the build stops (7.5); the constraints are never relaxed. Trial ids are assigned in the accepted order.
 
-9.5 Clips. Cut (7.1), E gain (L1), then fade, dither, WAV:
-- fade: raised cosine over 640 samples (20 ms) at both ends, `sin(0.5 * pi * (arange(640) + 0.5) / 640) ** 2`, on every clip
-  including REF;
-- dither: TPDF, `d = rng.random(n) - rng.random(n)`, `rint(y + d)` clipped to int16, the stream of section 9.3. Every clip
-  has its own stream, so the two copies of an identical pair differ in the last bits (max 2 LSB in FC10) and no
-  payload equals any arm array;
+9.5 Clips. Cut (7.1 step 9), E gain (LR1), then fade, dither, WAV (after the SALT exists):
+- fade: raised cosine over 640 samples (20 ms) at both ends, r = `sin(0.5 * pi * (arange(640) + 0.5) / 640) ** 2`, y[:640] *= r, y[-640:] *= r[::-1], on every
+  clip including REF;
+- dither: TPDF, g = default_rng([SEED, 31, k, r]), `d = g.random(n) - g.random(n)` (two successive calls, n = 307,200), y' = `rint(y + d)` clipped to int16.
+  Every clip has its own stream, so the two copies of an identical pair differ in the last bits (max 2 LSB in FC10) and no payload equals any arm
+  array. If y' contains -32768 or 32767 the clip is re-drawn with the next dither stream index r + 1 (up to r = 9; a clip that still has a rail sample at r = 9
+  stops the build); the clip serial k and the final r are logged in the key (`dither_redraws`). The re-draw touches only that clip's dither, never the
+  selection or the trial list;
 - WAV: `wave` module, mono, 32,000 Hz, 16 bit, 44-byte header, mtime 2026-12-05T12:00:00Z;
-- names: `<trial id>_1.wav` (plays first) and `<trial id>_2.wav`, trial id = `s<sitting>_<position>` (position = place in the
-  seeded order). Nothing in a name, a header, an mtime or a zip entry depends on arm, excerpt, programme or kind;
-- kit: one zip per sitting, ZIP_STORED, fixed timestamps (1980-01-01), entries sorted by name, plus the sheet (Appendix A).
+- names: `<trial id>_1.wav` (plays first) and `<trial id>_2.wav`, trial id = `s<sitting>_<position:02d>` (position = place in the seeded order). Nothing in a
+  name, a header, an mtime or a zip entry depends on arm, excerpt, programme or kind;
+- kit: one zip per sitting, ZIP_STORED, fixed timestamps (1980-01-01), entries sorted by name, the clips only; the owner sheet (Appendix A) is a separate
+  text file outside the zip (B12).
 
 9.6 Blinding and custody timeline.
-1. Freeze commit: this spec, the generator, the scorer, the pins.
-2. Replay of the registered block, `selection.json` built and committed with its hash. No audio exists yet.
-3. Build the kit once (`attempt 1`). The key and the per-arm arrays stay under `work/listen-m1/<session>/_internal/` (untracked,
-   never sent to the owner). Commit only `sha256(key.json)` and the sha256 of each kit zip, in
-   `results/listen/custody.json`. NO hash of any arm array, G.192 stream or span decode is committed before the last
-   sitting is saved (a hash of an arm array would unblind a clip by hashing: this is exactly what the first GAPONLY
-   kit commit exposed, per the comment on WAV_POLARITY in `gaponly_listen.py` (committed at b1d70fae) and the commit 4fc06b78 it
-   names; here the per-clip dither makes payloads unique and the rule keeps those hashes out of git until after scoring).
-4. Send the kit to the owner as files (no repository copy). No wav or flac under a tracked directory (B11).
-5. Sittings. Two, separated by at least 1 hour (a day is better); each in one go, volume fixed. The first answer of each
-   trial is final.
-6. The owner saves `answers-<session>.csv` and commits it BEFORE opening the key. Only then is the key released to the
-   scorer. The scorer checks `sha256(key.json)` against `custody.json`.
-7. Scorer output, key.json, selection.json, answers and custody are committed together.
-8. No rebuild after an answer exists. If a build is found broken before any answer, it is rebuilt with the same SALT
-   (attempt 1) and the reason is written to custody.json. A second session (attempt 2, new SALT) is allowed only under
-   OQ12.
+1. Freeze commit: this spec, the generator, the scorer, the pins (and, if the pilot of 13.3 is run, Amendment 1 before step 3).
+2. Replay of the registered blocks (ANALYSIS-SPEC); `results/listen/listen-manifest.json` committed. No audio exists yet.
+3. Phase `select` (6.9 steps 1 to 5). Commit `results/listen/custody.json` holding sha256(selection.json), the spec sha256 and HEAD. selection.json is NOT
+   committed and not sent. NO hash of any arm array, G.192 stream or span decode is committed before the last sitting is saved (a hash of an arm array would
+   unblind a clip by hashing: this is exactly what the first GAPONLY kit commit exposed, per the comment on WAV_POLARITY in `gaponly_listen.py` (committed at
+   b1d70fae) and the commit 4fc06b78 it names; here the per-clip dither makes payloads unique and the rule keeps those hashes out of git until after scoring).
+4. Phase `kit` (6.9 steps 6 and 7). The key and the per-arm arrays stay under `work/listen-m1/<session>/_internal/` (untracked, never sent to the owner).
+   Commit only sha256(key.json) and the sha256 of each kit zip, added to custody.json.
+5. Send the kit to the owner as files (no repository copy). No wav or flac under a tracked directory (B11).
+6. Sittings. Two, separated by at least 1 hour (a day is better); each in one go, volume fixed. The first answer of each trial is final.
+7. The owner saves `answers-<session>.csv` and commits it BEFORE opening the key. Only then is the key released to the scorer. The scorer checks
+   sha256(key.json) and sha256(selection.json) against custody.json.
+8. Scorer output, key.json, selection.json (published now), answers and custody are committed together.
+9. No rebuild after an answer exists. If a build is found broken before any answer, it is rebuilt from the same inputs (the SALT changes only if the spec or the
+   selection changed) and the reason is written to custody.json under `rebuilds`, through the amendment rule of 7.5 if the spec changes. A second session
+   (attempt 2, new SALT) is allowed only under 11.8.
 
 ## 10. Answers CSV
 
@@ -401,341 +692,390 @@ One file, `results/listen/answers-<session>.csv`, UTF-8, LF, header exactly
 | sitting | 1 or 2, equal to the key's sitting for that trial |
 | answer | exactly one of `first`, `second`, `tie`, `void` (lower case) |
 | saved_utc | ISO 8601 UTC or empty |
-| note | free text (csv quoting allowed); by convention the first row of each sitting names the playback chain and states whether the volume was fixed |
+| note | free text (csv quoting allowed); by convention the first row of each sitting names the playback chain and states whether the volume was fixed; REQUIRED and non-empty on every `void` row, naming the reason |
 
 `first` = the clip that plays first is better, `second` likewise, `tie` = cannot tell or equally good, `void` = the trial
 could not be judged (interruption, wrong file, playback fault). Not allowed: missing or extra trials, duplicates,
-other values, answers for a sitting that was not played (reported INCOMPLETE).
+other values, a `void` row with an empty note, answers for a sitting that was not played (reported INCOMPLETE).
 
 ## 11. Scorer
 
 `listen_session.py score --key KEY --answers CSV --out DIR`. Deterministic, no random numbers, scipy only for
 exact binomial limits.
 
-11.1 Structure. The key hash equals custody.json; trial ids of the CSV equal the key's; every answer legal; sittings match.
-Else status INCOMPLETE (no verdict). Voids: more than 3 in all -> status DISCARD (too many unjudged trials).
+11.1 Structure. sha256(key.json) and sha256(selection.json) equal custody.json; trial ids of the CSV equal the key's; every answer legal; every void has a
+note; sittings match. Else status INCOMPLETE (no verdict). Voids: more than 3 in all -> status DISCARD (too many unjudged trials). The void count per
+trial kind is printed.
 
-11.2 Mapping. For each trial, the answer and `ref_first` give the preferred side: `a` (S, REF, or the first copy for VI),
-`b`, `tie` or `void`. Validity gate (every threshold fixed here):
+11.2 Mapping and validity gates. For each trial, the answer and `ref_first` give the preferred side: `a` (S, REF, or the first copy for VI and null T-C), `b`,
+`tie` or `void`. Gate values (every threshold fixed here; set from ASSUMED listener models, not from data, and changeable once by Amendment 1, 13.3):
 
-- G1 floor rejected: over VF-S and VF-R (8 trials), n1 = non-void trials, c1 = trials answered `a`. Pass iff
-  c1 >= n1 - 1 AND the count of `a` in VF-S >= min(3, non-void VF-S) AND the count of `a` in VF-R >= min(3, non-void VF-R).
-  A tie on a floor trial is not a rejection.
-- G2 reference not beaten: over VR (6 trials): count of `a` (REF) >= 3 AND count of `b` (S_dev) <= 1.
-- G3 identical pairs are ties: identical trials = VI plus every T-C trial with `null`; n_id = non-void; pref = answers `a`
-  or `b`. Pass iff pref <= floor(n_id / 3).
-Any gate failed -> status DISCARD, "too coarse", with the three results printed. Nothing else is computed or printed
-as a verdict.
+| gate | definition | value |
+|---|---|---|
+| G1 floor rejected | over VF-S and VF-R (8 trials): n1 = non-void trials, c1 = trials answered `a`; a tie on a floor trial is not a rejection | pass iff c1 >= n1 - 1 AND the count of `a` in VF-S >= min(3, non-void VF-S) AND the count of `a` in VF-R >= min(3, non-void VF-R) |
+| G2 reference not beaten | over VR (6 trials) | pass iff count of `a` (REF) >= 3 AND count of `b` (S_dev) <= 1 |
+| G3 identical pairs are ties | the SIX DESIGNED identical pairs VI only: n_id = non-void VI trials, pref = answers `a` or `b` | pass iff pref <= G3_MAX = 1 |
+| void limit | all trials | at most 3 voids, each with a note |
 
-11.3 Per programme and alternative (status VALID only). For programme p and X in {C, E}: the trials of kind T-X in p that
-are not null and not void are the informative ones, n = a + s + t; s = answers `a`, a = answers `b`, t = ties. Verdict:
+Null T-C trials are NOT part of G3: they are printed beside it (n_null non-void, pref_null) and enter the calibration of 11.5 as a second
+estimate of the identical-pair noise. Any gate failed -> status DISCARD, "too coarse", with the gate results printed. Nothing else is
+computed or printed as a verdict.
 
-- FAIL iff a > s;
+Assumed listener models (not measured; the gates were tuned on them in stage 1, honest 0.70 / 0.91 / 0.93 for three REF rules, and are
+re-evaluated here for the frozen G3 limit; exact sums in `gate-exact.json`):
+
+| model | floor trial (a, tie, b) | VR trial (a, tie, b) | identical pair preferred | pass G1 | pass G2 | pass G3 | pass all |
+|---|---|---|---|---|---|---|---|
+| honest | .97 .02 .01 | .85 .10 .05 | 0.08 | 0.978 | 0.964 | 0.923 | 0.869 |
+| lazy-honest | .90 .08 .02 | .50 .45 .05 | 0.05 | 0.813 | 0.645 | 0.967 | 0.507 |
+| sloppy | .85 .10 .05 | .60 .30 .10 | 0.25 | 0.657 | 0.758 | 0.534 | 0.266 |
+| always tie | 0 1 0 | 0 1 0 | 0 | 0 | 0 | 1.000 | 0 |
+| random | 1/3 each | 1/3 each | 2/3 | 0.003 | 0.189 | 0.018 | 0.000 |
+| always first | .5 0 .5 | .5 0 .5 | 1 | 0.035 | 0.109 | 0 | 0 |
+
+With the stage-1 rule for G3 (a third of a pool of identical pairs, here floor(6/3) = 2) the honest listener passed all gates with 0.934; the stricter
+fixed limit costs about 0.065 of honest passes and buys a gate that no longer loosens with the supply of registered data (stage 1: from 2 of 6 up to about 8
+of 26). A third of identical pairs was also far looser than the aggregation rule tolerates: at 33 % noise the rule false-fails 0.37 per programme and
+alternative (FC8). The G2 values (REF >= 3, S_dev <= 1 of 6) were loosened in stage 1 from (4, 0) to raise the assumed honest pass rate; they stay, and that is
+a statement about assumed listeners, not evidence.
+
+11.3 Per programme and alternative (status VALID only). For programme p and X in {C, E}: the informative trials are for C the T-C trials of p that are not null and
+not void, for E the T-E and T-E2 trials of p that are not void; n = a + s + t; s = answers `a` (shipped preferred), a = answers `b`, t = ties. Verdict:
+- FAIL iff a - s >= TOL, TOL = 1 (that is a > s, the agreed rule) [PENDING DECISION L7: owner]: the alternative is TOL = 2 (a >= s + 2); at n = 7 and noise
+  0.10 the false-fail rate per programme and alternative is 0.229 (TOL 1) against 0.035 (TOL 2), and 0.79 against 0.19 over 3 programmes and 2 alternatives, at the
+  price of power against a strong true preference 0.95 against 0.86 and against a weak one 0.72 against 0.48 (FC8); the recommendation applied is the agreed text;
 - PASS otherwise (including a = s, including all ties);
-- NOT_TESTABLE_IDENTICAL if every T-C trial of p is null (X = C only);
-- NO_ANSWERS if the trials exist and every one is void.
-A programme fails if either of its two verdicts is FAIL. Thin programmes (a_p < 3) use the same rule and are flagged,
-never exempted. Frequencies are separate programmes.
+- NOT_TESTABLE_IDENTICAL if every T-C trial of p is null (C only; by 6.8 a C_TESTED programme has at least 3 non-null T-C trials, so this is a guard);
+- C_NOT_TESTED if p has no T-C trials (6.8; C only);
+- NOT_MEASURED if the trials exist and every one is void or null.
+programme_verdict: FAIL if either half is FAIL; PASS if no half is FAIL and at least one half is PASS; NOT_MEASURED otherwise. Thin programmes (a_p < 3) use the same
+rule and are flagged, never exempted. Frequencies and blocks are separate programmes. The T-E and T-E2 trials of one excerpt are the same pair presented twice; they are
+counted as two trials, and the counts per programme are printed so the dependence is visible (12).
 
-11.4 Listing. Every answer `b` of a non-null T-C or T-E trial, whatever the verdict of its programme, is printed as a
-row: trial id, sitting, position, excerpt id, frequency, programme start_utc, alternative, counters (c0 .. c0 + 7), the 8
-status letters, gap_words, fill_slots, and for E the applied gain and L_S, L_E. Ties are not listed (they never fail);
-their number is in the per-programme counts.
+11.4 Listing. Every answer `b` of a non-null T-C, T-E or T-E2 trial, whatever the verdict of its programme, is printed as a row: trial id, sitting, position, excerpt id,
+block, frequency, programme start_utc, alternative, counters (c0 .. c0 + 7), the 8 status letters, gap_words, fill_slots, solved_slots, fill_m8lo, and for E the applied
+gain and L_S, L_E. Ties are not listed (they never fail); their number is in the per-programme counts.
 
-11.5 Calibration (informative, never a gate). From G3: r_hat = pref / n_id with the exact one-sided 95 % upper limit.
-For each programme and alternative: n informative trials and P_noise_fail = P(a > s) when each trial is preferred to the
-alternative with probability r_hat / 2 and to the shipped with probability r_hat / 2 (exact multinomial sum). It
-shows how much of a FAIL a listener with that identical-pair noise would produce alone (FC8: at r = 0.10 and n = 7 it is
-0.23 per programme and alternative, 0.79 over 3 programmes and 2 alternatives).
+11.5 Calibration (informative, never a gate). From the VI trials: r_hat = pref / n_id with the exact one-sided 95 % upper limit; from the null T-C trials the same ratio is
+printed as a second estimate. For each programme and alternative: n informative trials and P_noise_fail = P(a - s >= TOL) when each trial is preferred to the
+alternative with probability r_hat / 2 and to the shipped with probability r_hat / 2 (exact multinomial sum). It shows how much of a FAIL a listener with that
+identical-pair noise would produce alone (FC8: at r = 0.10 and n = 7 it is 0.23 per programme and alternative, 0.79 over 3 programmes and 2 alternatives).
 
-11.6 Session line. `CONDITION2_LISTEN` = NOT_MEASURED if status is not VALID or total excerpts < N_EX_MIN; FAIL if any
-programme fails; PASS otherwise. Qualifiers printed with it: reduced session (total < 20), thin programmes, programmes
-whose C half is NOT_TESTABLE_IDENTICAL (and the total of informative C trials), counts n per programme and
-alternative, voids, r_hat. The scorer never writes a sentence about quality. The wording is section 12.
+11.6 Session line. Three-valued, never a bare PASS. `CONDITION2_LISTEN` = NOT_MEASURED if status is not VALID, or total excerpts < N_EX (the session is then
+SUPPLEMENTARY), or no programme has a verdict other than NOT_MEASURED; FAIL if any programme verdict is FAIL; PASS otherwise. It is printed with these fields on
+the same line group and in listen-result.json, never alone:
+- programmes listened k of K (k = programmes with a verdict other than NOT_MEASURED; K from the labels files, 6.5 step 7);
+- halves per programme and in count: BOTH (the C half and the E half each have a PASS or FAIL verdict), E_ONLY (the C half is C_NOT_TESTED, NOT_TESTABLE_IDENTICAL or
+  NOT_MEASURED and the E half has a verdict), NEITHER; the counts b, e, n of the programmes listened, and the total of informative C trials;
+- label families listened or present-but-not-listened (TCX-heavy, HQ-heavy, mixed);
+- total excerpts against the 20 required, and the SUPPLEMENTARY flag;
+- the unused programmes with reasons (`no_selectable_window`, `beyond_P_MAX`, `frequency_invalid`), the refused frequencies with their reasons, thin programmes;
+- voids by kind, r_hat with its upper limit, and the totals of fill_m8lo and of the slots the M8 rule removed.
+The scorer never writes a sentence about quality. The wording of a PASS in a report is section 12.
 
 11.7 Output: `listen-result.json` (Appendix C) and a printed table. Same input, same bytes.
 
+11.8 Disposition (new; replaces the stage-1 sentence that a fail is "listened to again"). [PENDING DECISION L11: owner]
+1. A FAIL stands for that session. It is never reinterpreted as an alarm, no listed `b` is re-auditioned to confirm or overturn a verdict, and nothing is
+   re-run after the answers exist.
+2. The only follow-up is a NEW FULL session (attempt 2: new SALT, same frozen rules; a second listener if the owner agrees, L4), reported BESIDE the first and never
+   replacing it; the report prints both. A follow-up cannot change the first session's CONDITION2_LISTEN.
+3. After a DISCARD (gate failed, voids, structure) or an INCOMPLETE session one repeat is allowed (attempt 2, new SALT, same excerpts); the DISCARD stays in the record
+   and programme verdicts come from the valid session only; a second DISCARD means condition 2 reads NOT_MEASURED on this capture and the owner decides by a numbered amendment.
+4. A SUPPLEMENTARY session (fewer than 20 excerpts) is never reported as condition 2.
+
 ## 12. Honest limits (what a pass does and does not show)
 
-One listener. The owner, who knows the policy and has heard these arms before. The result is that listener's blind
-preference on these clips. It says nothing about other listeners, other nights or other programmes. A second listener
-is OQ6; two listeners are scored separately and never pooled to rescue a failure.
+One listener, and an informed one. The owner knows the policy, the arms and the hypothesis, and has heard these arms before. The result is that
+listener's blind preference on these clips. It says nothing about other listeners, other nights or other programmes. [PENDING DECISION L4: owner and
+Mythos] a single informed listener (recommended for the registered session, with the catch trials that are already in it: floors, reference, identical pairs)
+or a second listener under its own SALT, scored separately and never pooled to rescue a failure, or additional catch trials; cost of a second listener: one more
+person-hour per listener, no generator work; cost of more catch trials: longer sittings and more gate failures on assumed models.
 
-Small numbers. About 20 excerpts in about 3 programmes, so 5 to 8 informative trials per programme per alternative,
-and the two test trials of one excerpt share the S audio (not independent). With the agreed rule, a = 1, s = 0 already
-fails a programme. For n = 7: a listener who is indifferent and always says tie never fails (and is stopped by G1 and G2);
-a listener whose answers contain a little noise (5 % of trials each way) fails a programme against one alternative 23 % of
-the time, and a session of 3 programmes and 2 alternatives 79 % of the time (FC8). A fail is therefore an alarm that is
-listed and listened to again, not proof; a pass is real only because ties and silence are blocked by the validity gate.
-Power in the other direction: if an alternative were truly preferred in half the excerpts and the shipped policy in 5 %
-(n = 7) the rule catches it with probability 0.95 against that one alternative; a weak preference (30 % against 10 %)
-0.72 (FC8).
+Arm identity is audible. The estimator renders every slot from a model and has its own timbre (and is level-matched only in active-frame rms, LR1); a listener who
+knows the hypothesis can often tell which clip is E, and the fill of the shipped policy may be audible too. Blind labels hide the arm in the file names, not in the ears;
+the hidden reference, the floors and the identical pairs are what show that the listener still judges the sound and not the label.
 
-What a VALID PASS shows. The owner, listening blind and in pairs, did not prefer conceal-only to the shipped policy, and
-did not prefer estimator-alone (level-matched, L1) to it, more often than they preferred the shipped policy, in each
-programme; the owner rejected the floors and was not beaten by the shipped policy on a development reference and called
-identical clips alike. In words for the report: "In a blind pair session by one listener on N excerpts, the shipped
-policy was not worse than conceal-only or estimator-alone in any programme."
+Small numbers and dependence. About 20 excerpts in about 3 programmes, so 5 to 8 informative trials per programme per alternative. The test trials of one excerpt share
+the S audio, and the T-E and T-E2 trials of one excerpt are the same pair presented twice; the excerpts of one programme come from one broadcast stretch, one decoder state
+and one estimator, and several can lie only 20 s apart (MIN_SEP 25 groups); so the trials are not independent and the exact sums of FC8 are optimistic about
+independence. With the agreed rule, a = 1, s = 0 already fails a programme. For n = 7: a listener who is indifferent and always says tie never fails (and is stopped
+by G1 and G2); a listener whose answers contain a little noise (5 % of trials each way) fails a programme against one alternative 23 % of the time, and a session of
+3 programmes and 2 alternatives 79 % of the time (FC8). A FAIL is nevertheless a FAIL of the session (11.8): it is not an alarm to be listened to again and no
+post-data audition may overturn or confirm it; the way to learn more is a new full session under a new SALT reported beside it. A PASS is real only because ties and
+silence are blocked by the validity gate. Power in the other direction: if an alternative were truly preferred in half the excerpts and the shipped policy in 5 %
+(n = 7) the rule catches it with probability 0.95 against that one alternative; a weak preference (30 % against 10 %) 0.72 (FC8).
+
+The gate values were set from assumed listener models. G1, G2 and G3_MAX (11.2), Q_S and Q_R (5.2) and TOL (11.3) were chosen from listener models that are
+assumptions of the writer, not from data (gate-exact.json); the one amendment of 13.3 is the only way to change them, after a pilot sitting on the development panel and before any
+registered excerpt is rendered.
+
+T-E is a stress test on worst-gap windows. Ranking by gap_words (6.4) takes the windows with the most received-unkeyed words (up to 4 S2 groups plus 4 S1 groups, 240
+words), the worst gap windows of a programme, not a typical window. Where S conceals the whole of those words and E renders them, a preference for E there is the
+test the protocol asks for; it says nothing about the many windows with no gap. In a non-null T-C pair the two clips also differ through decoder-state propagation of the
+FILL and SOLVED slots into the rest of the span, so a preference between them is not a clean judgement of the fill (4.3).
+
+S is the policy gated on the full eight-column margin (4.2, L8); the pinned receiver code does not yet gate; if the policy question is answered the other way the S arm and
+the C half change, and the amendment rule of 7.5 applies.
+
+What a VALID PASS shows. The owner, listening blind and in pairs, did not prefer conceal-only to the shipped policy, and did not prefer estimator-alone (level-matched,
+LR1) to it, more often than they preferred the shipped policy, in each programme listened; the owner rejected the floors and was not beaten by the shipped policy on a
+development reference and called the designed identical clips alike. In words for the report: "In a blind pair session by one informed listener on N excerpts, the shipped policy
+was not worse than conceal-only or estimator-alone in any listened programme" followed by the session line of 11.6.
 
 What it does not show.
 - That the shipped policy sounds good, or close to the broadcast original: the reference lives on development music.
-- That the shipped policy is better than conceal-only on TCX- or HQ-heavy music. There the two are the same audio (FC3);
-  the C half there is NOT_TESTABLE_IDENTICAL and must be reported so. The conceal-only half is measured only on the
-  informative excerpts (ACELP fill in keyed groups); the report states how many.
+- That the shipped policy is better than conceal-only on TCX- or HQ-heavy music. There the two are the same audio or nearly (FC3); a programme with fewer than 3 informative
+  excerpts is C_NOT_TESTED and must be reported so; the conceal-only half is measured only on the informative excerpts (ACELP fill in M8HI keyed groups); the report states how many.
 - That an unmatched estimator would lose. The estimator is level-matched; unmatched it is about 11 dB quieter (FC5).
-- Anything about long gaps. Eligibility needs a keyed first group, 4 keyed groups of 8 and no late or missing group; the
-  excerpts are short gap stretches of one to four received-unkeyed groups, not outages. Outages are covered by the
-  coverage numbers, not by ear.
-- Anything about latency or the playout buffer: the render is the decision rule applied to the recorded slots.
+- Anything about condition 3 beyond the received-unkeyed words (section 0): PLC of missing groups and the concealment of late groups are not in any excerpt; eligibility needs a
+  keyed first group, 4 keyed groups of 8 and no late or missing group; the excerpts are short gap stretches of one to four received-unkeyed groups, not outages. Outages are
+  covered by the coverage numbers, not by ear.
+- Anything about latency or the playout buffer: the render is the decision rule applied to the recorded slots (D = 4 s, no safety margin, ANALYSIS-SPEC 0.1).
 - Any statement for the committer, role-1 key accuracy, or speech.
 - Reproducibility across machines beyond the pins (section 3).
 
-If the session is DISCARD or the excerpts are fewer than 12, condition 2 is "not measured on this capture", stated that way,
-not as a pass.
+If the session is DISCARD, INCOMPLETE or the excerpts are fewer than 20, condition 2 is "not measured on this capture", stated that way, not as a pass.
 
 ## 13. Dry run on development data and tests
 
-13.1 Dry run before the freeze (all outputs under `work/listen-m1-dry/`, untracked; every printed line carries PROXY;
-nothing registered):
-1. Adapters from development group sets: `work/devsets/dev0448.npz` (March, has a TCX-heavy programme 19:45-19:55 and
-   mixed ACELP stretches) and `dev1246.npz`; `--proxy-policy gate-none`. The replay fields are synthesised from the
-   set (counters, du, ks, accepted, in-time = present); `labels` from `mode_mix` on the units. Expected from the
-   prototypes: dev0448 has one programme, 257 eligible windows, 11 selectable; dev1246 has no programme (FC6). So the dry
-   run needs the Dec-4 merged pair too (for supply) and, when stage 2 of the replay exists, the Dec-4 dry-run output of
-   ANALYSIS-SPEC 6.9 (`--dry-run-dec4`).
-2. Panel: build the pilot panel (section 5) from the dev streams; REF, S_dev, FLOOR(R) with metrics (levels, LSD, rail).
-3. Build the kit with `SALT = sha256("M1-LISTEN-DRY|...")` and all checks B1-B12; rebuild twice and compare hashes.
-4. Score simulated answer files (ideal, alternative better, always tie, random, always first) and check the status and
-   verdict of each (FC11).
-5. Optional pilot sitting by the owner on the dry kit (OQ7): gives r_hat, floor and reference behaviour, clip format,
-   timing. The owner's pilot answers are development data; they enter no registered number and fix no threshold that
-   is not already frozen here, except where OQ4 or OQ8 is still open.
+13.1 Dry run before the freeze. Done at this revision, with the REAL v3 gate (no PROXY), on development data (`dev0448`, counters 43679422 to 43680000), with
+fixtures: the solver chain run by the pinned `hidden_listen_v2.py` (FC14), S by `scheduler.schedule(Config())`, C, the estimator, FLOOR(S) at the spec seeds, the dev stand-ins of
+selection (FC6), the panel lists (5.1, 5.2) and the exact validity-gate and aggregation numbers (FC8, gate-exact.json). Still to do with the generator in stage 2, before the freeze (all
+outputs under `work/listen-m1-dry/`, untracked; nothing registered):
+1. Adapters from the Dec-4 dry-run output of ANALYSIS-SPEC 6.9 (units_<kHz>.npz, keys_<kHz>.npz, groups_<kHz>.csv, labels_<kHz>.json); the development group sets
+   `work/devsets/dev0448.npz` (March, has a TCX-heavy programme 19:45-19:55 and mixed ACELP stretches) and `dev1246.npz` supply the music stretches (dev0448: one programme, 257 eligible
+   windows, 11 selectable; dev1246: no programme; FC6).
+2. The panel of 5.1 and 5.2 regenerated and compared with the lists of this spec (UT5).
+3. Build the kit with the dry-run salt (first 32 hex of sha256("M1-LISTEN-DRY|" + spec sha256 + "|" + selection sha256 + "|1")) and all checks B1-B16; rebuild twice and compare hashes.
+4. Score simulated answer files (ideal, alternative better, always tie, random, always first) and check the status and verdict of each (FC11, UT14).
 
-13.2 Tests (synthetic, no network, no registered data; stage-2 target `work/venv311/bin/python -m pytest
-examples/dec05/m1-capture/tests/test_listen_session.py`):
+13.2 Tests (synthetic, no network, no registered data; stage-2 target `work/venv311/bin/python -m pytest examples/dec05/m1-capture/tests/test_listen_session.py`):
 
 | id | what | pass |
 |---|---|---|
-| L1 | eligibility on random status strings: every clause of 6.2, S5 count, first S1, edge windows | exactly the windows a naive reference implementation accepts |
-| L2 | ranking and non-overlap on constructed lists (ties in gap and fill, equal c0 distance) | the order of 6.4; separation >= 25 |
-| L3 | allocation: P = 1..8 programmes with n_p in {0, 1, 2, 3, 5, 9}; N_EX = 20 | rules of 6.5 including P_MAX, thin, shortfall, never more than 8 per programme |
-| L4 | gap_words and fill_slots on a toy window with known S1, S2, S5 groups and word classes | the integers worked out by hand |
-| L5 | arms on a toy keyed timeline: keep masks of S, C, FLOOR(S); C = S minus FILL and SOLVED | exact masks; C keeps only role 0 of keyed groups |
-| L6 | E placement: runs with gaps, offset formula, silence in gaps, partition invariance (+-5 groups) | equal arrays |
-| L7 | level rule L1: gains, clip to [0.125, 8], peak cap, silent S | exact |
-| L8 | fade, dither, WAV: size 614,444, header, mtime, no rail, identical pair not bit-identical, zip stored | exact |
-| L9 | trial list: counts, sittings (no excerpt with both test trials in one sitting), balance to within one, constraints of order, determinism, a different SALT differs | as 9.4 |
-| L10 | scorer: structure errors, void limit, G1, G2, G3 on constructed answer sets at every threshold edge | status as 11.2 |
-| L11 | scorer: a > s, a = s, all tie, null C, all void, thin programme, listing of every `b` | as 11.3 and 11.4 |
-| L12 | scorer calibration: P_noise_fail against a brute-force enumeration | equal to 1e-12 |
-| L13 | custody: key hash mismatch refused; no arm hash in the committed files | refused |
-| L14 | end-to-end on a tiny synthetic span with a stub decoder: kit and scorer round trip with simulated listeners | status and verdict as expected |
-| L15 | the generator refuses to build S as "shipped" when the v3 model or its hash is missing | refusal |
-| L16 | selection and kit are byte-identical across two runs and with `--jobs 1` and `2` | equal sha256 |
+| UT1 | eligibility on random status strings: every clause of 6.2, S5 count, first S1, edge windows, transform share over all words | exactly the windows a naive reference implementation accepts |
+| UT2 | ranking and non-overlap on constructed lists (ties in gap and fill, equal c0 distance) | the order of 6.4; separation >= 25 |
+| UT3 | allocation: P = 1..8 programmes with n_p in {0, 1, 2, 3, 5, 9, 11}, label families, N_EX = 20; the three cases of allocation-examples.json | rules of 6.5 including reservation, P_MAX, thin, shortfall, never more than 8 per programme |
+| UT4 | gap_words, fill_slots (FILL only, M8HI only), fill_m8lo on a toy window with known S1, S2, S5, M8HI and M8LO groups and word classes | the integers worked out by hand |
+| UT5 | panel: regenerate the lists of 5.1 and 5.2 including the rail skip | byte-equal to panel-registered.csv and panel-pilot.csv |
+| UT6 | arms on a toy keyed timeline: keep masks of S, C, FLOOR(S); C = S minus FILL and SOLVED; M8 post-filter (role-1 FILL and role-2 SOLVED removed in M8LO, role 3 and role 0 kept); padding rule of 4.1 | exact masks |
+| UT7 | E placement: runs with gaps, offset formula, silence in gaps, partition invariance (+-5 groups) | equal arrays |
+| UT8 | level rule LR1: gains, clip to [0.125, 8], peak cap, silent S (g = 1) | exact |
+| UT9 | fade, dither, WAV: size 614,444, header, mtime, no rail, dither-only rail re-draws with r + 1 and logs it, identical pair not bit-identical, zip stored, sheet outside the zip | exact |
+| UT10 | trial list: counts including T-E2 and null, sittings of exactly N + 10 (no excerpt with both test trials in one sitting), balance to within one, order constraints, determinism, a different SALT differs, the generator calls named in 9.4 in the order written | as 9.4 |
+| UT11 | scorer: structure errors, void limit and note rule, G1, G2, G3 (VI only; null pairs not in G3) on constructed answer sets at every threshold edge | status as 11.2 |
+| UT12 | scorer: a - s = 1 FAIL, a = s PASS, all tie, null C, C_NOT_TESTED, NOT_MEASURED, thin programme, listing of every `b` including T-E2, the fields of the session line | as 11.3, 11.4, 11.6 |
+| UT13 | scorer calibration: P_noise_fail against a brute-force enumeration | equal to 1e-12 |
+| UT14 | end-to-end on a tiny synthetic span with a stub decoder: kit and scorer round trip with simulated listeners | status and verdict as expected |
+| UT15 | the generator refuses to build S as "shipped" when the v3 model, a solver pin or an interpreter version is missing or differs; no PROXY mode | refusal |
+| UT16 | selection and kit are byte-identical across two runs and with `--jobs 1` and `2` | equal sha256 |
+| UT17 | custody: key hash mismatch refused; selection hash checked; phase `kit` refused without the committed selection hash (B16); no arm hash and no selection.json in the committed files before scoring | refused |
+| UT18 | refusals: a frequency with valid false (listed, programmes unused, counted in K), an untracked block manifest, a constants mismatch | refusal and listing |
+| UT19 | the constants printed at start equal the tables of section 6, 9.3 and 11.2 of this file | equal |
+| UT20 | replacement pool: near-silence and rail replacements in rank order, empty pool, ids assigned after replacement, flo_index fixed before replacement | as 6.6, 6.9 |
 
-## 14. Open questions (owner or Mythos; recommendation and cost; settle before the freeze)
+13.3 Pilot sitting and the one numbered amendment (L5). A pilot sitting on the DEVELOPMENT panel only (no registered excerpt exists in it, none is rendered for it), run
+after the freeze commit and before any registered excerpt is rendered. It gives the owner's identical-pair noise, floor and reference behaviour, clip format and timing.
+- Pilot kit: built by `listen_session.py kit --pilot` from the pinned development streams; no registered replay output is read. 24 trials in one sitting (about 10 minutes):
+  PF-R 6 (REF vs FLOOR(R) on pp00..pp05, draws tag 43), PF-S 6 (S_dev vs FLOOR(S_dev) with Q_S = 0.80 on pp00..pp05: keep = (slot index mod 4 == 0) & (default_rng([20261205, 44, panel_index]).random(n_slots) >= 0.80), whole stream decoded, window cut), PR 6 (REF vs S_dev on pp06..pp11), PI 6
+  (REF vs a second copy of the same REF clip, independent dither, on pp06..pp11). The a-arm plays first iff the pilot window index is even (three of six in each kind, no random draw); the
+  order is `g = default_rng(int.from_bytes(sha256(("M1-LISTEN-PILOT|" + spec_sha256 + "|order").encode("ascii")).digest()[:8], "little"))`, accepted seq = [rows[i] for i in g.permutation(24)] with
+  no three consecutive trials of one kind, at most 200,000 attempts. Clips, fade, dither (stream [SEED, 31, k, r] with k = 2 * (position - 1) + (0 or 1)), WAV and zip as 9.5; a pilot clip with a rail sample before
+  dither stops the pilot build (none exists in the fixtures: `panel-pilot.csv`, `panel-pilot-floor-sdev.csv`).
+- Pilot scoring: `listen_session.py score --pilot` prints, per kind, the counts of a, tie, b, void and the per-window answers; it computes no verdict. The pilot answers are development data;
+  they enter no registered number.
+- What the amendment may change, once: G1 (the 7-of-8 and 3-per-kind thresholds), G2 (REF >= 3, S_dev <= 1), G3_MAX, Q_S (to 0.50 at most as the one fallback, level -8.5 dB and LSD 11.5 dB, or
+  to a value between), Q_R, TOL. It may not change N_EX, the trial counts, the selection rule, the panel lists, the arms or any rule of sections 4 to 9. Evidence it must cite: the pilot answers (sha256) and the
+  counts above; the pilot's floor level cues (FLOOR(S_dev) at Q 0.80 is -8.1 dB at the median against S_dev; at Q 0.50 -2.8 dB) are the reason Q_S is the one value that may move.
+- Form and timing: Amendment 1 is a numbered paragraph in section 17 with the date, the pilot answers file sha256, the old and the new value of each changed constant and the sentence "no registered excerpt
+  has been rendered"; it is committed after the pilot answers and before custody.json first exists, so that `git merge-base --is-ancestor <amendment commit> <custody.json commit>` holds (checked
+  by the generator: B16). The spec file then has a new sha256 and the SALT follows it. At most one amendment of the values named above is permitted before the registered render; a second one makes the
+  generator refuse. If the pilot is not run, the values of this spec stand.
 
-OQ1. Meaning of conceal-only after the estimator withdrew from gaps (protocol section 1: received-unkeyed groups are
-concealed, not estimated). Options: (a) C = role-0 exact, everything else concealed (E3 arm a) [recommended];
-(b) C = everything concealed, nothing exact (a floor-type arm); (c) drop the C half. Cost: (a) makes C identical to S on
-pure transform music, so the C half is untestable on TCX- and HQ-heavy programmes (FC3), reported as such; (b) is beaten
-by anything and says nothing about the fill; (c) removes half of protocol section 6's text. Recommendation (a), null pairs
-reported as NOT_TESTABLE_IDENTICAL and counted among the identical pairs.
+## 14. Questions of stage 1: closed, converted or pending
 
-OQ2. Add arm G (estimator in gap stretches only, gain-matched)? Not in the protocol; E3 killed the hybrid. Cost: +N
-trials (80 in all, two sittings of 40, about 35 minutes) and a third alternative, which raises the multiplicity of the
-agreed rule (FC8). Recommendation: off, and decide after the GAPONLY outcome: if the owner prefers the estimator in
-real gaps there, add G before the freeze, not after.
+Every open question of stage 1 is closed here or converted to a pending decision in Appendix E; nothing is hidden elsewhere.
 
-OQ3. Level-match E to S (rule L1)? (a) match [recommended] (b) none. Cost: (a) one processing step on one arm, the listener
-cannot see it, it makes S lose more often (stricter for S); (b) E is about 11 dB quieter in 92 % of dev windows, so a
-loudness-biased listener passes the shipped policy by default and the E half becomes easy. Mythos to confirm: the
-frozen default is (a).
-
-OQ4. The agreed aggregation rule (a > s fails, ties ignored) is very noise sensitive at n = 5 to 8. Keep it, or adopt a
-tolerance (FAIL iff a >= s + 2)? At n = 7 the false-fail rate per programme and alternative at noise 0.10 is 0.23 (rule) vs
-0.035 (tolerance 2); over 3 programmes and 2 alternatives 0.79 vs about 0.19 (from 1 - (1 - 0.035)^6, independence assumed); power against a strong true preference
-0.95 vs 0.86, against a weak one 0.72 vs 0.48 (FC8). The rule is the owner's (plan section 8, 2026-12-05); it is NOT changed here.
-Recommendation: keep it for now, print the calibration of 11.5, and decide by the pilot's r_hat (OQ7): if the owner's
-identical-pair noise exceeds 5 %, adopt tolerance 2. Cost of keeping: a likely listed fail that needs a second look;
-cost of changing: a weaker catch of a real regression and a departure from an agreed text. Either must be frozen before
-the registered session.
-
-OQ5. Reference source: A (development panel, frozen default) or A plus B (broadcast truth if ever available). Cost of A: not
-the broadcast content. Cost of B: does not exist now; cannot be a freeze dependency. Recommendation A.
-
-OQ6. A second listener. Recommendation: optional; if available, the same kit under its own SALT, scored separately, never
-pooled. Cost: one more person-hour per listener; no extra generator work.
-
-OQ7. A pilot sitting on the dry kit before the freeze. Recommendation: yes (about 25 minutes). It gives r_hat, tests the
-floors and the clip format, and settles OQ4 and OQ8 with data that is not registered. Cost: owner time and some
-familiarity with the dev panel (the pilot panel is disjoint from the registered panel, section 5).
-
-OQ8. Floor type. (a) frame-loss floors, Q_R = 0.90, Q_S = 0.80 [frozen default]; (b) noise at matched rms in the stretches
-(GAPONLY style: trivially obvious); (c) a low-pass anchor. Cost of (a): FLOOR(S) is about 13.5 dB quieter than S (FC13),
-a loudness cue; if the pilot shows the floor is rejected by loudness alone, Q_S = 0.50 (level -8 dB, LSD 11 dB) is the
-fallback to freeze before the registered session. The choice between (a) values is made once, at the freeze.
-
-OQ9. Does a programme whose C half is wholly identical pass the C half? The protocol says the shipped policy fails only
-if an alternative is preferred; identical arms cannot be preferred. Options: (a) arithmetic pass, printed as
-NOT_TESTABLE_IDENTICAL and never described as "better than conceal-only" [recommended]; (b) require at least one
-informative C pair set of >= 5 trials in the capture before any statement about the conceal-only half; (c) require an
-ACELP-containing programme. Cost: (a) can be over-read; (b) and (c) may leave the half unmeasured on a capture that has only
-transform programmes.
-
-OQ10. R1: `units_<kHz>.npz` in ANALYSIS-SPEC 6.2 (and R2: hidden-solver outputs recorded by the replay when the v3 gate is
-shipped). Recommendation: accept R1 before the ANALYSIS-SPEC freeze. Cost of refusing: the generator duplicates the merge
-logic and asserts against the csv; a mismatch stops the session.
-
-OQ11. N_EX and per-programme n. Fixed at 20 (the protocol minimum), 3 to 8 per programme. More excerpts (for instance 30) would
-raise power only slightly (n = 10: 0.98 / 0.79 against the strong / weak preference, FC8) and add 20 trials; the real limit
-is supply (FC7: 21 selectable windows in a rough 25-minute Dec-4 span, supply on a music night unknown). Shortfall rule 6.5
-is fixed. Recommendation: keep 20; do not lower any eligibility threshold if supply falls short.
-
-OQ12. Repeat after a DISCARD (gate failed). Recommendation: one repeat with attempt 2 (new SALT, same excerpts), both
-sessions reported with the DISCARD kept in the record; programme verdicts come from the valid session only. Cost: a second
-look at the validity gate, which can only produce a valid session, not a better programme verdict; owner time.
+| stage-1 id | question | now | where |
+|---|---|---|---|
+| OQ1 | meaning of conceal-only after the estimator withdrew from gaps | C = role-0 exact only, null by treatment, C_TESTED rule | 4.2, 4.3, 6.8; L1 |
+| OQ2 | add arm G | closed: off (the GAPONLY outcome is known: conceal above estimator in 4 of 4; protocol section 4 amended at da5538d3) | 4; D1; new question L2 (does the E half stay) |
+| OQ3 | level-match E to S | LR1 applied | 8; L12 |
+| OQ4 | aggregation rule against tolerance 2 | TOL = 1 (the agreed text) written into the frozen text | 11.3; L7 |
+| OQ5 | reference source | option A (development panel) applied | 5; L3 |
+| OQ6 | second listener | single listener applied, second listener a follow-up under 11.8 | 12, 11.8; L4 |
+| OQ7 | pilot sitting | after the freeze, before any registered render, with one amendment | 13.3; L5 |
+| OQ8 | floor type and values | frame-loss floors, Q_R 0.90 and Q_S 0.80 frozen, Q_S 0.50 the one fallback by amendment | 5.2, 13.3; L5 |
+| OQ9 | a wholly identical conceal-only half | closed: never a PASS; C_NOT_TESTED and NOT_TESTABLE_IDENTICAL | 6.8, 11.3; L1 |
+| OQ10 | units file and solver outputs | closed: units_<kHz>.npz is in ANALYSIS-SPEC 6.2; the generator runs the solver | 2.1, 4.2 |
+| OQ11 | N_EX and per-programme n | closed: 20 (protocol minimum), 3 to 8, below 20 NOT_MEASURED | 6.5; L9 |
+| OQ12 | repeat after a DISCARD | closed: one repeat, attempt 2 | 11.8; L11 |
+| new | reserved programme slots and sitting length | applied | 6.5; L6 |
+| new | S gated on M8 | applied | 4.2; L8 |
+| new | PLC of missing groups for condition 3 | not covered | 0; L10 |
+| new | pooling of capture nights | all registered blocks | 2.3; L13 |
 
 ## 15. Feasibility results (FEASIBILITY CHECK ON DEVELOPMENT DATA; method checks, not results)
 
-All run with `nice -n 10`, on this machine, at HEAD 2a1545bc, reproducible with `proto/run_all.sh`. "S-proxy" = role 0 exact
-plus role-1 fill (the v3 model is absent, so roles 2 and 3 are never solved).
+All run with `nice -n 10`, on this machine (4 cores shared with one other job), at HEAD fa025fda, scripts in `sources.json`, outputs in the fixtures. "S" is the shipped arm
+with the REAL v3 gate (`Config()`, solver run by the pinned chain) wherever a line says S; stage 1 used a PROXY (role 0 exact plus role-1 fill) and every number below was
+regenerated. The development sets carry no margin8, so the M8 rule (4.2) was not exercised: every accepted group counts as M8HI in FC2, FC3, FC6.
 
-FC1 class mix (dev0448, 7 counter windows; dev1246, 4): transform share and the ACELP share of roles 1-3 words in accepted
-groups: dev0448 1.00/0 %, 1.00/0 %, 0.89/11.4 %, 0.83/17.9 %, 0.41/60.4 %, 0.98/1.8 %, 0.73/30.0 %; dev1246 0.29/68.5 %, 0.87/12.5 %,
-0.29/70.6 %, 0.49/49.6 %. Transform-heavy music has almost no role-1 ACELP fill.
+FC1 class mix on the real mode_mix 300 s windows (`fc1-class-mix.json`; stage 1 used counter windows and its transform shares were wrong). dev0448, 7 windows from
+2026-11-24T19:45Z (label, transform share / ACELP share of the words of roles 1-3 in accepted groups): TCX-heavy 1.00 / 0.0 %, TCX-heavy 1.00 / 0.0 %, HQ-heavy 0.86 / 14.2 %,
+mixed 0.85 / 15.1 %, speech 0.40 / 63.0 %, HQ-heavy 0.97 / 2.8 %, too-few-words 0.67 / 36.8 %; one programme (19:45, 10 minutes, TCX-heavy). dev1246, 4 windows: speech
+0.33 / 63.9 %, mixed 0.88 / 11.9 %, speech 0.29 / 70.8 %, too-few-words 0.22 / 76.5 %; no programme. The conclusion stands: transform-heavy music has little role-1 ACELP fill.
 
-FC2 S-proxy vs C on dev0448, counters 43679422 to 43680000 (564 groups, 502 accepted): good slots S 7904, C 7530 (374 slots
-differ, all role-1 ACELP fill); active-frame RMS -28.82 vs -28.84 dBFS; 12,968 of 34,740 frames have some sample differing
-(decoder memory propagates the difference); 227 of 572 stride-1 windows of 8 groups contain a differing frame. Decode cost
-9.2 s per arm for 564 groups (about 16 ms per group).
+FC2 S against C on dev0448, counters 43679422 to 43680000 (579 timeline groups, 564 rows, 502 accepted; `fc2-fc3-null-real-gate.json`): good slots S 8059 (EXACT 7530, FILL 374 of which 78
+carry solved role-1 gain bits, SOLVED 155: role 2 67, role 3 88), C 7530, so 529 slots differ; RMS over the whole span S -28.84 and C -28.84 dBFS, over active frames -26.68 and
+-26.68 dBFS (stage 1 labelled the whole-span values as active-frame); 13,171 of 34,740 frames have some sample differing (decoder memory propagates the difference); 227 of 572
+stride-1 windows of 8 groups contain a differing frame. Decode 8.9 s per arm for 579 groups (15 ms per group); scheduler 0.2 s.
 
-FC3 inside the dev TCX-heavy programme (mode_mix, 19:45-19:55, counters 43679266 to 43679765), the S-proxy and C outputs are
-sample-identical over the part present in the set; the first differing frame is in counter 43679774, after the programme
-ends. Of 72 non-overlapping 8-group windows of the 579-group span, 28 differ. On transform music the C half is a null.
+FC3 inside the dev TCX-heavy programme (mode_mix, 19:45-19:55, counters 43679266 to 43679765, the part present in the set), S and C are sample-identical; the first differing frame and the
+first keep-mask difference are in counter 43679774, after the programme ends. Of 72 non-overlapping 8-group windows of the span, 28 differ. NULL BY TREATMENT, not by samples: of the 220 stride-1
+windows at or after counter 43679774, 41 have identical keep masks for S and C and 0 of those 41 are sample-identical (error energy of S minus C relative to the window energy: median 0.2 dB,
+p10 0.0, p90 0.3, max 0.4). Stride-1 windows with FILL >= 12: 37 of 572; with SOLVED >= 1: 86; with FILL = 0 and SOLVED = 0: 386; with FILL = 0 and SOLVED > 0: 0. This is why B8 asserts mask
+equality and never sample identity (4.3).
 
-FC4 estimator on the same span: 15.7 s for 564 groups (about 28 ms per group), no rail samples, one rendered file; windows of
-8 groups rendered alone with +-5 groups of context equal the whole-span render in 4 of 4 random windows (max abs
-difference 0).
+FC4 estimator on the same span: 18.2 s for 564 rows (about 31 ms per group), no rail samples, one rendered file; windows of 8 groups rendered with +-5 groups of context equal the whole-span
+render in 4 of 4 random windows (max abs difference 0).
 
-FC5 levels (dev0448 span, 72 non-overlapping 8-group windows): windows with S above -50 dBFS: 50; E minus S rms difference median
--11.46 dB (p10 -12.22, p90 -3.64, min -12.44, max +0.91), 92 % beyond 3 dB; C minus S mean -0.00 dB, max 0.42 dB. Windows with S
-at or below -50 dBFS: 22; S median -70.7 dBFS, E median -33.7 dBFS (E fabricates energy in near silence), hence the
-near-silence replacement of 6.6.
+FC5 levels (dev0448 span, 72 non-overlapping 8-group windows; `fc4-fc5-fc12-level-history.json`): windows with S above -50 dBFS: 50; E minus S rms difference median -11.46 dB (p10 -12.22,
+p90 -3.70, min -12.44, max +0.78), 92 % beyond 3 dB; C minus S mean -0.02 dB, max abs 0.81 dB (stage 1, proxy: 0.00 and 0.42). Windows with S at or below -50 dBFS: 22; S median -70.7 dBFS, E median
+-33.7 dBFS (E fabricates energy in near silence), hence the near-silence replacement of 6.6. Rule LR1 over the 50 windows: gain median 3.86 (11.7 dB), range 0.95 to 4.23, clamp and peak cap never
+bind; after the gain E minus S median +0.47 dB (p10 0.00, p90 1.66).
 
-FC6 selection rule on dev data (stand-in for replay output, speech excluded by TR_MIN): dev0448 has one programme (TCX-heavy,
-10 min, label from mode_mix): 257 eligible stride-1 windows, 109 with gap_words >= 60, 0 with fill_slots >= 12, 11
-selectable at MIN_SEP 25 (top by gap: 240, 180, 120, 120, 120, 60, 60, 60 words). dev1246 has no programme under the
-thresholds (windows speech, mixed, speech, too few words). The dev sets are not capture-like (no deadline, no S5).
+FC6 selection rule on dev data (stand-in for replay output, accepted = S1, otherwise S2, all three units admitted; speech excluded by TR_MIN; `fc6-selection.json`): dev0448 has one programme (TCX-heavy,
+10 min, label from mode_mix): 257 eligible stride-1 windows, 109 with gap_words >= 60, 0 with fill_slots >= 12 (FILL only), 11 selectable at MIN_SEP 25 (top by gap: 240, 180, 120, 120, 120, 60, 60,
+60 words); 0 of the first 3 selected would be C-informative, so the programme would be C_NOT_TESTED (6.8). dev1246 has no programme under the thresholds (windows speech, mixed, speech, too few words).
+The dev sets are not capture-like (no deadline, no S5).
 
-FC7 supply on a rough real night (Dec-4 merged pair, speech content, so only the supply of statuses is tested, 6140 kHz,
-1287 groups: S1 506, S2 46, S5 266, S6 469): 196 eligible windows, 21 selectable at MIN_SEP 25 (16 with gap >= 60), 102
-eligible with gap >= 60, longest run of consecutive complete groups 23. Variants: no S5 allowed 134 / 17 / 13; last group
-also S1 124 / 17 / 13; MIN_S1 3 134 / 17 / 13; MIN_SEP 40 196 / 15 / 13; MIN_SEP 8 / 12 / 16: 37 / 31 / 27 selectable. Supply is
-thin on a rough night: about 0.8 selectable windows per minute of airtime (21 in 25.7 minutes). In this check S5 groups
-count 20 gap words each (the held-unit counts of the real replay output were not available), which does not change the
-test gap_words >= 60.
+FC7 supply on a rough real night (Dec-4 merged pair, speech content, so only the supply of statuses is tested, 6140 kHz, 1287 groups: S1 506, S2 46, S5 266, S6 469; `fc7-supply.json`): 196 eligible windows, 21
+selectable at MIN_SEP 25 (16 with gap >= 60), 102 eligible with gap >= 60, longest run of consecutive complete groups 23; per 500-group block 9, 7, 5 selectable. Variants (eligible / selectable / selectable with gap): no S5 allowed 134 / 17 / 13; last group also
+S1 124 / 17 / 13; MIN_S1 3 134 / 17 / 13; MIN_SEP 40 196 / 15 / 13; MIN_SEP 8 / 12 / 16: 37 / 31 / 27 selectable. Supply is thin on a rough night: about 0.8 selectable windows per minute of airtime (21 in 25.7
+minutes). In this check S5 groups count 20 gap words each (the held-unit counts of the real replay output were not available), which does not change the test gap_words >= 60. The input of this check is the stage-1
+writer's scratch (not committed); only its script is in the fixtures.
 
-FC8 properties of the aggregation rule (no data; exact sums): fail iff a > s, ties ignored. Per programme and alternative, n = 5 / 7 /
-10: noise 0.10 (each side 0.05): 0.186 / 0.229 / 0.275; noise 0.33: 0.344 / 0.369 / 0.391; random 3-way answers 0.395 / 0.410 / 0.424;
-shipped truly better (0.5 vs 0.05): 0.021 / 0.012 / 0.005; alternative truly better (0.5 vs 0.05): 0.906 / 0.952 / 0.982; weak
-(0.3 vs 0.1): 0.649 / 0.718 / 0.788. Session level (P programmes, 2 alternatives, n = 7): P = 3 noise 0 / 0.1 / 0.33: 0.000 / 0.791 /
-0.936; P = 4: 0.000 / 0.876 / 0.975. Tolerance variants (a - s >= tol), n = 7 per alternative: tol 1 / 2 / 3 at noise 0.10: 0.229 / 0.035 /
-0.003; noise 0.20: 0.321 / 0.093 / 0.017; power strong 0.952 / 0.856 / 0.672, weak 0.718 / 0.477 / 0.243.
+FC8 properties of the aggregation rule (no data; exact sums; `fc8-aggregation-rule.csv`): fail iff a - s >= TOL, ties ignored. Per programme and alternative, n = 5 / 7 / 10, TOL = 1: noise 0.10 (each side 0.05):
+0.186 / 0.229 / 0.275; noise 0.33: 0.344 / 0.369 / 0.391; random 3-way answers 0.395 / 0.410 / 0.424; shipped truly better (0.5 vs 0.05): 0.021 / 0.012 / 0.005; alternative truly better (0.5 vs 0.05): 0.906 / 0.952 /
+0.982; weak (0.3 vs 0.1): 0.649 / 0.718 / 0.788. Session level (P programmes, 2 alternatives, n = 7), TOL = 1: P = 3 noise 0 / 0.1 / 0.33: 0.000 / 0.791 / 0.936; P = 4: 0.000 / 0.876 / 0.975; TOL = 2: P = 3: 0.000 / 0.191 /
+0.641; P = 4: 0.000 / 0.246 / 0.745. Tolerance variants at n = 7 per alternative, TOL 1 / 2 / 3: noise 0.10: 0.229 / 0.035 / 0.003; noise 0.33: 0.369 / 0.158 / 0.048; power strong 0.952 / 0.856 / 0.672, weak 0.718 / 0.477 / 0.243;
+n = 10: strong 0.982 / 0.943 / 0.859, weak 0.788 / 0.606 / 0.397.
 
-FC9 validity panel on dev streams (10 windows of 8 groups from nov27, seashore, happy, well; selection by the section 5
-rule): mean rms REF -22.6 dBFS, S_dev -24.2, FLOOR(0.90) -28.4; mean LSD against REF: S_dev 9.33 dB, FLOOR 22.05 dB. One of the 10
-windows (seashore, group 15) had 2 rail samples across its three arms; under rule 6.6 it is replaced by the next eligible
-window (the prototype did not apply the rail rule). Per-window values are in EVIDENCE.txt.
+FC9 validity panel (the lists of 5.1 and 5.2, `panel-registered.csv`, `panel-pilot.csv`): registered panel, mean rms REF -23.65 dBFS, S_dev -25.21, FLOOR(R) -29.82; mean LSD against REF: S_dev 9.27 dB, FLOOR(R) 21.91 dB; no rail sample in
+any of the ten windows after one skipped candidate (seashore start 15, 5 rail samples in FLOOR(R)). Pilot panel (12 windows): mean rms REF -21.68, S_dev -23.32, FLOOR(R) -27.40; LSD S_dev 9.16 dB, FLOOR(R) 21.29 dB. Stage 1's
+FLOOR numbers (-28.4 dB, 22.05 dB) moved with the seed; these are at the spec seeds.
 
-FC10 clip format: WAV 614,444 bytes = 44 + 2 * 307,200 for every clip; one distinct header over four test clips; two copies of
-the same excerpt dithered independently differ by at most 2 LSB (not bit-identical); stored zip entries have equal sizes and
-four distinct CRCs.
+FC10 clip format with the revised calls of 9.5 (`fc10-clip-format.json`): WAV 614,444 bytes = 44 + 2 * 307,200; the header of two clips is identical; two copies of one excerpt with independent dither differ by at most 2 LSB and are not
+bit-identical; the dither alone moves a sample by at most 1 LSB from the faded value; the re-draw with r + 1 differs from r = 0; stored zip entries have equal sizes and two distinct CRCs; the zip is byte-identical on rebuild.
 
-FC11 trial builder and scorer prototypes (synthetic excerpts 7 / 7 / 6 with 5 null C; throwaway code, same rules as sections
-9 and 11): 60 trials, 30 per sitting; kinds per sitting T-C 10, T-E 10, VR 3, VI 3, VF-S 2, VF-R 2; balance within one (T-C
-10 of 20 with the a-arm first, VF-S 2 of 4, VI 3 of 6); zero excerpts with both test trials in one sitting; order found in 1,334 and
-197 attempts (cap 200,000); deterministic and salt-dependent. Simulated listeners: ideal (S always better than E, ties
-elsewhere) VALID, all programmes PASS; E better than S in every T-E trial VALID, all programmes FAIL; always tie DISCARD
-(G1 and G2 fail); random answers DISCARD. Validity gate pass probability under ASSUMED listener models (not measured):
-honest 0.934, lazy-honest 0.520, sloppy 0.415, always tie 0.000, random 0.000, always first 0.000 (thresholds as in 11.2:
-7 of 8, REF at least 3 and S_dev at most 1 of 6, at most a third of six identical pairs; the listener models are my
-assumptions, not data).
+FC11 reference trial builder and scorer (`fc11-builder-scorer.json`; synthetic excerpts 7 / 7 / 6 in three programmes, programme 0 C_NOT_TESTED, one null C; throwaway code with the calls of 9.4 and the rules of 11): 60 trials, 30 per sitting; kinds per
+sitting 1 / 2: T-C 7 / 6, T-E 10 / 10, T-E2 3 / 4, VR 3 / 3, VI 3 / 3, VF-S 2 / 2, VF-R 2 / 2; balance: T-C 6 of 13 with the a-arm first, T-E 10 of 20, T-E2 3 of 7 (the reverse of its T-E in every case), VF-S 2 of 4, VI 3 of 6, VF-R 2 of 4, VR 3 of 6; zero
+excerpts with both test trials in one sitting; VF-S and VI excerpts disjoint; order found in 706 and 628 attempts (cap 200,000), over 30 salts a median of 373 and a maximum of 1168; N = 10 gives 40 trials and N = 13 gives 46 with sittings of equal size; deterministic and salt-dependent. Simulated
+listeners: ideal (S always better than E, ties elsewhere) VALID, every programme PASS (programme 0 on its E half only); E better than S in every T-E and T-E2 trial VALID, all programmes FAIL; always tie DISCARD (G1 and G2 fail); random answers DISCARD; always first DISCARD.
+The gate pass probabilities under the ASSUMED listener models are in 11.2.
 
-FC12 render timing and causality (dev0448, S-proxy, 8 random windows): decoding from 10 groups of lead-in instead of from the span
-start changes the window in 6 of 8 windows (rms difference up to 9.9 LSB; error energy median -35.8 dB of the window, one
-window as large as its own energy); lead 0, 1, 2, 5 differ in 8, 8, 8, 6 of 8. A decode from the span start to the window end equals
-the full-span decode inside the window in 4 of 4 windows (bit-identical). Hence the full-history rule of section 7.2.
+FC12 render causality (dev0448, S with the real gate, 8 windows at group offsets 288, 306, 324, 351, 368, 380, 509, 563): decoding from a lead-in of 0, 1, 2, 5, 10, 25, 50, 100, 200 groups instead of the span start changes the window in 8, 8, 8, 7, 7, 5, 5, 5, 5 of
+8 windows; at 200 groups the error energy relative to the window is -2.7 dB at the median (min -46.1, max +0.3). A decode from the span start to the window end equals the full-span decode inside the window in 4 of 4 windows (bit-identical). The stage-1 reviewer's windows
+differed in 8 of 8 at every lead; stage 1 had understated the history dependence (6 of 8 at a lead of 10). Hence the span start rule of 7.1 step 2 is normative.
 
-FC13 FLOOR(S) on the dev S_proxy (active 8-group windows, 50): drop probability 0.5 / 0.8 / 0.9 of the kept slots: level versus S
-median -8.2 / -13.5 / -16.6 dB, LSD versus S median 11.0 / 23.7 / 32.9 dB. Q_S = 0.80 matches the panel floor's LSD (22 dB);
-the level cue is the reason for OQ8.
+FC13 FLOOR(S) on the real-gate S of dev0448 at the spec seeds (`fc13-floor-s.csv`; the first 20 non-overlapping 8-group windows with S above -50 dBFS, flo_index = 0..19): drop probability 0.5 / 0.8 / 0.9 of the kept slots: level versus S median -8.5 / -13.8 / -17.5 dB (p10 -10.3 / -15.9 / -19.7,
+p90 -6.7 / -12.6 / -14.3), LSD versus S median 11.5 / 24.4 / 33.2 dB, no rail sample. Q_S = 0.80 matches the panel floor's LSD (21.9 dB); the level cue is the reason Q_S is the one value the amendment may move (13.3).
+
+FC14 solver wall time and build budget (`solver-timing.json`; see 7.4): the shipped chain on the 579-group dev span with 502 live groups: 199.3 s in all (LSF 162.9 s, gain 25.5 s, pitch 0.5 s, stream and base decode 9.9 s, setup 0.5 s), 0.376 s per live group for the solver stages, 0.344 s per span group for the
+whole chain; it solved 69 role-2 and 69 role-3 (group, role) pairs and the v3 gate accepted 9 and 11 of them (155 SOLVED slots). Budget: about 0.44 s per span group plus the FLOOR(S) decodes, 1.4 h for six 30-minute programmes and 2.7 h for six 60-minute programmes on one core.
+
+FC15 pins and restore (`pins.json`, `keyed-listen-equality.json`, `evs-c-tree.csv`): at HEAD fa025fda 20 of the 21 stage-1 hashes are equal to the stage-1 values and mode_mix.py changed (comment-only, ANALYSIS-SPEC 6.5); 18 of the 35 pinned files are equal to lines of the repository manifests and one (keyed_listen.py) is not, 16 are in no manifest;
+the model, devvals.npz and EVS_dec_lsfsweep were restored from the local ref origin/data-dec03-handoff by four explicit paths (3.4) and `sha256sum -c` against the two manifests passed for their lines; `scripts/keyed_listen.py` differs from the live-v3 manifest line (6c60eb40...) because it gained merge
+code after it, and its `keyed_timeline` output on the dev0448 span (first counter, frames, keep mask, kinds) equals that of the manifest-version copy (taken from commit 75b5c392, scratch only).
 
 ## 16. Unverified
 
-- No registered data was read and nothing here is a result. The registered music supply (excerpts per programme) is
-  unknown; the shortfall rule exists for that.
-- The shipped S with the v3 gate was not run (model absent); roles 2 and 3 solved words are not exercised by any number
-  above, so the number of slots where S and C differ on ACELP stretches is understated.
-- The generator, the replay and `units_<kHz>.npz` do not exist yet; the field list was checked against the text of
-  ANALYSIS-SPEC only. `labels_<kHz>.json`, the adapter keyed directory and `scheduler.load_keyed` on replay output were not
-  exercised; the dev numbers use development group sets.
-- No one listened. Whether an honest listener rejects FLOOR(S) and FLOOR(R), prefers REF to S_dev, and calls identical clips
-  alike is untested; the listener models behind FC11 and the gate probabilities are assumptions.
-- Whether the owner finds the dev panel representative of the broadcast, and whether the floor's level offset (FC13) is a
-  usable cue, is untested (OQ7, OQ8).
+- No registered data was read and nothing here is a result. The registered music supply (excerpts per programme) is unknown; the shortfall rule exists for that. FC7 is a supply of statuses on speech and its input was not committed.
+- The M8 rule was not run on any data: the development sets have no margin8 and every accepted group counted as M8HI in FC2, FC3 and FC6 (the Dec-4 dry run of ANALYSIS-SPEC has 495 of 506 S1 groups at or above 5.0). The effect of the post-filter on S, C and the
+  fill counts is unmeasured.
+- The generator, the replay and `units_<kHz>.npz` do not exist yet; the field list was checked against the text of ANALYSIS-SPEC 6.2 only. `labels_<kHz>.json`, the adapter keyed directory on replay output and `scheduler.load_keyed` on replay output were not exercised; the
+  numbers use a hand-written adapter (`mk_keyed.py`) on development group sets.
+- The solver cost on a registered night is an extrapolation from one 579-group span with other jobs sharing the machine; whether solver outputs of a group depend on the span it is solved in was not tested (the span rule of 7.1 fixes the span, so reproducibility does not depend on it). The solver
+  chain runs under another interpreter (Python 3.13, numpy 2.5.3) than the generator; cross-machine identity of its output is not claimed.
+- No one listened. Whether an honest listener rejects FLOOR(S) and FLOOR(R), prefers REF to S_dev, and calls identical clips alike is untested; the listener models behind the gate probabilities (11.2, FC11) are assumptions.
+- Whether the owner finds the dev panel representative of the broadcast, and whether the floor's level offset (FC13: -13.8 dB on S; -8.1 dB on S_dev) is a usable cue, is untested (13.3, L3, L5).
 - The estimator was run on dev data only; its behaviour on the registered music, and its quietness (FC5), may differ.
-- Cross-machine bit identity of the decoder and the estimator is not claimed; same-machine decode was repeated and
-  bit-identical (FC12).
-- The prototypes used seeds different from the constants of section 9.3, so FC numbers are method-level.
-- HEAD moved while this was written (2a1545bc to 82350b11, by other processes: the GAPONLY audit-fix commit b1d70fae and two
-  automatic WIP snapshots, a4c4df39 and 82350b11, that already contain earlier drafts of this very file). This work ran no git
-  command that writes; the spec does not depend on `gaponly_listen.py` and the pinned hashes were rechecked.
+- Cross-machine bit identity of the decoder and the estimator is not claimed; same-machine decode was repeated and bit-identical (FC12).
+- Feasibility of the order constraints of 9.4 was shown for N = 10, 13 and 20 with three programmes only (FC11); six programmes of three or four excerpts were not tried. Whether the ranking of 6.4 buries C-informative windows (fill_slots >= 12 but gap_words < 60) on a real programme is unknown; 6.8 uses the chosen windows only.
+- The M1 conditions on programme counts and families are evaluated by ANALYSIS-SPEC 4.9, not here; this spec only guarantees that a present label family is listened (6.5) when it has a selectable window.
 
-## Appendix A. Owner sheet (text sent with each kit)
+## 17. Amendments
 
-You will hear 30 pairs per sitting, two sittings. In each pair the first clip plays, then the second; both are about 10
+None. A numbered amendment is a paragraph here with its number, date, the failing build check or the pilot answers it rests on (id or sha256), the old and the new value of each changed constant, and the sentence "no registered excerpt has been rendered" where 13.3 requires it. Rules: 7.5 and 13.3.
+
+## Appendix A. Owner sheet (text sent with each kit, a separate file, never inside the zip)
+
+You will hear N + 10 pairs per sitting (30 at 20 excerpts), two sittings. In each pair the first clip plays, then the second; both are about 10
 seconds of broadcast music. Say which sounds better as music coming from a radio: first, second, or tie (you cannot tell,
 or they are equally good). Some pairs are two copies of the same clip; some pairs are clearly broken on purpose. Answer
 each pair on its own. You may replay a pair as often as you like; your first answer stands.
 
 Set the volume once at the start of a sitting and leave it. Use the same headphones or speakers for both sittings. Do not
 open the key file, the kit's metadata or any analysis tool until your answers are saved and committed. If a pair could
-not be judged (interruption, wrong file), answer `void`. Write your answers in answers-<session>.csv with the header
+not be judged (interruption, wrong file), answer `void` and write the reason in the note column; a void without a note makes the file incomplete. Write your answers in answers-<session>.csv with the header
 `trial,sitting,answer,saved_utc,note`, one line per pair, in the first line of each sitting write what you used to
 listen and whether the volume was fixed. Do not edit the answers after the file is committed.
 
 ## Appendix B. key.json (sealed until the answers are committed)
 
 ```
-{ "session", "salt", "seed", "spec_sha256", "selection_sha256", "replay_report_sha256": {kHz: sha256}, "pins": {...},
-  "policy": {"shipped": true | false (false = PROXY), "config", "v3_model_sha256"},
-  "excerpts": [ {id, frequency_khz, programme_start_utc, c0, statuses, gap_words, fill_slots, rank, replaced_for,
-                 e_gain, l_s_db, l_e_db} ],
-  "panel":    [ {id, source, source_sha256, start_group, q_r} ],
+{ "session", "salt", "seed", "attempt", "spec_sha256", "selection_sha256", "replay_report_sha256": {block_id/kHz: sha256}, "pins": {...}, "interpreters": {...},
+  "policy": {"shipped": true, "config": "Config() gate v3 role1_gain auto", "m8_rule": true, "v3_model_sha256", "solver_wall_s"},
+  "excerpts": [ {id, block_id, frequency_khz, programme_index, programme_start_utc, c0, statuses, gap_words, fill_slots, fill_m8lo, solved_slots: {2, 3},
+                 m8lo_removed_fill, m8lo_removed_solved, rank, flo_index, replaced_for, c_tested, null_c, e_gain, l_s_db, l_e_db} ],
+  "panel":    [ {id, source, source_sha256, start_group, q_r, panel_index} ],
   "trials":   [ {trial, sitting, position, kind, excerpt_or_panel_id, programme, clip1_arm, clip2_arm, ref_first,
-                 null, clip_serials: [k1, k2]} ] }
+                 null, clip_serials: [k1, k2], dither_redraws: [r1, r2]} ] }
 ```
 
 ## Appendix C. listen-result.json (scorer output, deterministic)
 
 ```
-{ "status": "INCOMPLETE" | "DISCARD" | "VALID", "reason", "key_sha256", "answers_sha256", "voids",
-  "validity": {"G1": {n1, c1, vfs, vfr, pass}, "G2": {ref, sdev, tie, pass}, "G3": {n_id, pref, pass}},
-  "r_hat": {value, upper95},
-  "programmes": [ {frequency_khz, programme_start_utc, label, minutes, thin, n_excerpts,
+{ "status": "INCOMPLETE" | "DISCARD" | "VALID", "reason", "key_sha256", "selection_sha256", "answers_sha256", "voids": {total, by_kind},
+  "validity": {"G1": {n1, c1, vfs, vfr, pass}, "G2": {ref, sdev, tie, pass}, "G3": {n_id, pref, g3_max, pass}, "null_pairs": {n, pref}},
+  "r_hat": {value, upper95, null_value},
+  "programmes": [ {block_id, frequency_khz, programme_start_utc, label, minutes, thin, c_tested, n_excerpts,
                    "C": {verdict, n, shipped, alt, tie, null_trials, p_noise_fail},
-                   "E": {verdict, n, shipped, alt, tie, p_noise_fail}, programme_verdict} ],
-  "alt_preferences": [ {trial, sitting, position, excerpt, frequency_khz, programme_start_utc, alternative, c0,
-                        statuses, gap_words, fill_slots, e_gain, l_s_db, l_e_db} ],
-  "condition2_listen": "NOT_MEASURED" | "FAIL" | "PASS", "qualifiers": [...], "total_excerpts",
+                   "E": {verdict, n, shipped, alt, tie, trials_te, trials_te2, p_noise_fail}, halves: "BOTH" | "E_ONLY" | "NEITHER", programme_verdict,
+                   fill_slots, fill_m8lo, solved_slots, m8lo_removed} ],
+  "alt_preferences": [ {trial, sitting, position, excerpt, block_id, frequency_khz, programme_start_utc, alternative, c0,
+                        statuses, gap_words, fill_slots, solved_slots, fill_m8lo, e_gain, l_s_db, l_e_db} ],
+  "condition2_listen": "NOT_MEASURED" | "FAIL" | "PASS", "session_line", "supplementary", "programmes_listened": {k, K}, "halves_count": {both, e_only, neither},
+  "families": {...}, "unused": [ {key, reason} ], "refused": [ {block_id, frequency_khz, reasons} ], "qualifiers": [...], "total_excerpts",
   "position_bias": {first_share_among_non_tie} }
 ```
 
 ## Appendix D. File layout
 
 Tracked: `examples/dec05/m1-capture/LISTEN-SESSION-SPEC.md` (this file), later `listen_session.py`,
-`tests/test_listen_session.py`, and under `examples/dec05/m1-capture/results/listen/`: `selection.json`, `custody.json`,
-`answers-<session>.csv`, `listen-result.json`, `key.json` (after scoring). Untracked, never in the repository:
-`work/listen-m1/<session>/kit/` (clips, zips, sheet) and `work/listen-m1/<session>/_internal/` (key before release,
+`tests/test_listen_session.py`, and under `examples/dec05/m1-capture/results/listen/`: `listen-manifest.json`, `custody.json` (sha256 of selection.json and key.json and the kit zips; before the sittings), `answers-<session>.csv`,
+`listen-result.json`, `selection.json` and `key.json` (after scoring only). Pilot: `results/listen-pilot/answers-pilot.csv`. Fixtures: `results/spec-evidence/listen/`. Untracked, never in the repository:
+`work/listen-m1/<session>/kit/` (clips, zips, sheet) and `work/listen-m1/<session>/_internal/` (selection.json and key before release,
 arm arrays, span decodes, metrics). Dry-run products: `work/listen-m1-dry/`.
+
+## Appendix E. Pending decisions
+
+The only list. Every item is applied above with the recommended option; a frozen spec has this table empty. Ids L1-L13 are pending decisions (level rules are LR0-LR3, tests UT1-UT20).
+
+| id | who | question | recommendation (applied) | cost of each option |
+|---|---|---|---|---|
+| L1 | owner and Mythos | The conceal-only half on transform music, where S and C have the same keep mask nearly everywhere (dev0448 TCX-heavy programme: 0 of 257 eligible windows with fill_slots >= 12): (a) drop the T-C trials of programmes without enough informative windows and give them to E, (b) draw T-C excerpts from lower transform-share windows, (c) keep the half as a reported null | (a): C_TESTED needs 3 excerpts with fill_slots >= 12, else T-E2 trials in place of T-C (6.8) | (a) the C half is untested on pure-transform programmes (printed C_NOT_TESTED), the E half gets two dependent trials per excerpt there; (b) the C half is tested on more speech-like windows, not the music the capture is about, and the selection rule gets a second threshold; (c) listening time that can only give null or noise pairs, and the programme still reads PASS |
+| L2 | owner and Mythos | Does the shipped-versus-estimator-alone half stay now that the estimator is retired as an M1 gap fill (protocol section 4 as amended at da5538d3; protocol section 2 text unchanged)? | keep (T-E, plus T-E2 where C is not tested) | keep: 20 to 27 of 60 trials, it tests a policy that is no longer shipped but the protocol still asks for shipped versus the simple alternatives; drop: 40 trials (two sittings of 20), no estimator pins, no LR1, but the frozen protocol text would need a numbered amendment request |
+| L3 | owner and Mythos | Is the development-panel hidden reference and floor an accepted substitute for a broadcast reference (protocol section 2), the registered broadcast having no truth? | option A (5) | A: validity only, not the broadcast content, the listener may find the panel easier or harder; B (broadcast truth) does not exist and cannot be a freeze dependency; C (none) violates protocol section 2 |
+| L4 | owner and Mythos | One informed listener (the owner, who knows the policy and the hypothesis), or a second listener, or additional catch trials? | single listener with the built-in catch trials; a second listener only as a follow-up session scored separately (11.8) | second listener: one more person-hour, may disagree, reported beside, never pooled; more catch trials: longer sittings and a lower gate pass probability on assumed models; single informed listener: arm identity is audible (12), the result is that listener's only |
+| L5 | owner | The pilot sitting on the development panel and the one-time numbered amendment of G1, G2, G3_MAX, Q_S, Q_R, TOL (13.3) | pilot after the freeze and before any registered render; one amendment | no pilot: the values from assumed models stand (honest pass 0.869, lazy-honest 0.507) and a mis-set gate or a trivial floor costs a repeat session; pilot: about 10 minutes of owner time and some familiarity with the development panel (disjoint from the registered one), and the amendment may not be repeated |
+| L6 | owner | Programme-slot reservation (one used slot per label family present), P_MAX = 6, sitting length (two sittings of 30, about 13 minutes each) | as 6.5 and 9.1 | reservation: a short HQ-heavy programme cannot be dropped for a longer TCX-heavy one, at the price of an unused longer programme (allocation-examples.json case A); larger P_MAX: fewer excerpts per programme, thinner verdicts; longer sittings (more than 20 excerpts): 2 trials per excerpt more, power at n = 10 0.98 / 0.79 against 0.95 / 0.72 at n = 7 (FC8) |
+| L7 | owner | Aggregation rule tolerance written into the frozen text: a > s (TOL 1, the agreed text of plan section 8) or a >= s + 2 (TOL 2) | TOL = 1 | TOL 1: false fail per programme and alternative 0.23 at n = 7 and noise 0.10, 0.79 over 3 programmes and 2 alternatives, every alternative preference counts; TOL 2: 0.035 and 0.19, power against a strong true preference 0.86 against 0.95 and against a weak one 0.48 against 0.72, and a departure from the agreed text (FC8) |
+| L8 | both | Arm S gated on the full eight-column margin (M8 >= 5.0) for role-1 fill and for the role-2 solved words built from it (4.2), although the pinned receiver code fills on accepted only | gated (frozen protocol section 7 and the contract) | gated: S is the policy as it should ship, the post-filter is a transitional device (B13) and the code change is the orchestrator's; ungated: S plays role-1 bytes the protocol does not license in M8LO groups (11 of 506 Dec-4 S1 groups, ANALYSIS-SPEC A6) |
+| L9 | owner | A listening session with fewer than 20 excerpts: NOT_MEASURED (protocol-literal) or a numbered protocol amendment admitting 12 to 19 | NOT_MEASURED; a supplementary session may still be run | literal: short music supply can leave condition 2 unmeasured (FC7); amendment: a smaller listening test than the protocol text says |
+| L10 | owner | Does condition 3 need a listening session on missing-group PLC and late groups (not covered, section 0)? | no: coverage numbers only | no: nothing of S3, S4, S6, S7 audio is heard; yes: a second kit type, a new selection rule and more trials, by numbered amendment |
+| L11 | owner | Disposition of a FAIL and of a DISCARD (11.8) | FAIL stands; the only follow-up is a new full session under a new SALT reported beside it; one repeat after a DISCARD | re-listening to the listed preferences (rejected: an undefined post-data action that could overturn or manufacture a verdict); unlimited repeats (rejected: the first PASS wins) |
+| L12 | Mythos | Level-match E to S per excerpt (LR1)? | match | match: one hidden step on one arm, S loses more often (stricter for S); none: E is about 11 dB quieter in 92 % of dev windows and the E half becomes easy to pass |
+| L13 | owner | One listening session over all registered blocks (2.3) or one per capture night? | one session over all registered blocks, programmes never pooled across blocks or frequencies | per night: each session needs 20 excerpts and one night's supply is probably short (FC7); one session: nights are pooled only in the excerpt count |

@@ -1,0 +1,33 @@
+{
+ "C_REF": 44000000,
+ "GROUP_MS": 1200,
+ "T_REF_MS": 1795934381232,
+ "W_MS": 300000,
+ "counters_per_window": 250,
+ "example_windows": {
+  "1796421600000": {
+   "first_T_ms": 1796421600432,
+   "first_counter": 44406016,
+   "last_T_ms": 1796421899232,
+   "last_counter": 44406265
+  },
+  "1796423100000": {
+   "first_T_ms": 1796423100432,
+   "first_counter": 44407266,
+   "last_T_ms": 1796423399232,
+   "last_counter": 44407515
+  }
+ },
+ "last_window_tail": {
+  "Kd_prior_ns": 3720000000,
+  "block_end_ms": 1796423400000,
+  "counters_whose_cover_fails": 4,
+  "cover_tail_ns": 800000000,
+  "first": 44407512,
+  "rule": "covered(c) needs T(c) + Kd + 0.8 s <= end of the clock-map span; with the span ending at B1 the last ceil((Kd + 0.8 s)/1.2 s) counters of the last window are S7",
+  "share_of_window": 0.016
+ },
+ "residue_rule": "T(c) mod 300000 takes exactly the 250 values 432 + 1200 j, j = 0..249 (checked over 20000 random counters in 43e6..46e6, rng seed 0)",
+ "window_residues_ms_first": 432,
+ "window_residues_ms_last": 299232
+}

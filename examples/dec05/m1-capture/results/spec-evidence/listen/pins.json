@@ -1,0 +1,247 @@
+{
+ "environment": {
+  "MKL_NUM_THREADS": "1",
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "PYTHONHASHSEED": "0",
+  "nice": "10"
+ },
+ "evs_c_tree": {
+  "file_count": 406,
+  "files": "*.c and *.h, sorted by path (LC_ALL=C), lines of sha256sum with ./ prefix",
+  "root": "work/ref/evs/src/c-code",
+  "tree_sha256": "904308e25b220efb6e476b720f13de1c71fb8217aedf876450f925077a4cfcff"
+ },
+ "head": "fa025fda1fd96ca82ee30862fc09e780a92a731b",
+ "interpreters": {
+  "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "driver_and_decoder_side": {
+   "numpy": "1.26.4",
+   "path": "work/venv311/bin/python",
+   "python": "3.11.18",
+   "scikit_learn": "1.5.2",
+   "scipy": "1.13.1"
+  },
+  "machine": "Intel Xeon 2.30GHz, 4 cores, Linux 6.18 (nproc 4)",
+  "solver_chain": {
+   "invoked_as": "hidden_listen_v2.py --python python3",
+   "numpy": "2.5.3",
+   "path": "/usr/local/bin/python3",
+   "python": "3.13.18",
+   "scikit_learn": "1.9.1",
+   "scipy": "1.18.1"
+  }
+ },
+ "pins": [
+  {
+   "file": "scripts/keyed_listen.py",
+   "manifest": false,
+   "old_spec": true,
+   "sha256": "6572edd3eabed863379211e28a82b24bf550a7f40e6efd6e665360a22e60d6a7"
+  },
+  {
+   "file": "scripts/group_key_audit.py",
+   "manifest": true,
+   "old_spec": true,
+   "sha256": "595ec3b2c2965a975f1bb3e0a1ea10c1504ab3dd9dcdb22672aafd328918c2f6"
+  },
+  {
+   "file": "examples/dec04/scheduler/scheduler.py",
+   "manifest": null,
+   "old_spec": true,
+   "sha256": "337d02d4e3346e6ec7209ab3a9103dd0473799be94b5293cfc2fe186a27b9489"
+  },
+  {
+   "file": "examples/dec04/scheduler/frame_policy.py",
+   "manifest": null,
+   "old_spec": true,
+   "sha256": "9e318d8ca7f0380fc6be9ef534d26feebd5df6759211d9b8321f17658188b2cb"
+  },
+  {
+   "file": "examples/dec03/live-v2/hidden_listen_v2.py",
+   "manifest": true,
+   "old_spec": true,
+   "sha256": "d405a0032fd2a236f6b54e5451d5926486f0d5b6b54c73c38d1b4aaad018ffc3"
+  },
+  {
+   "file": "examples/dec03/live/hidden_listen.py",
+   "manifest": true,
+   "old_spec": true,
+   "sha256": "ec46877ec426eefc909359439f013e173b0af82866bbbd7cb825ef0285e02cfb"
+  },
+  {
+   "file": "examples/dec03/syn/syn_listen.py",
+   "manifest": true,
+   "old_spec": true,
+   "sha256": "351adcbd0742fb2e1b48bb52f86e7ff9576669a6a3c52d76a247d931ddded9a7"
+  },
+  {
+   "file": "examples/dec03/v4-k64/null_summary.py",
+   "manifest": null,
+   "old_spec": true,
+   "sha256": "a1aaa75243eeaddd9e018049c455a2e22431f6f8271aece1da3d4a6f1dc87848"
+  },
+  {
+   "file": "scripts/group_text_keys.py",
+   "manifest": null,
+   "old_spec": true,
+   "sha256": "104c501358cec749abf3ff2b2a585662363a4648915e9846360def97146e7b6e"
+  },
+  {
+   "file": "scripts/group_store.py",
+   "manifest": null,
+   "old_spec": true,
+   "sha256": "43d2658100adfe4e7a715f9b4253d497ffea2796f53cf16fd9625aa6f8dade55"
+  },
+  {
+   "file": "scripts/project_evs_group.py",
+   "manifest": null,
+   "old_spec": true,
+   "sha256": "370777650c91ec1bfabae1a3c4ffe3b7f9e99bdb6dc172be02fc1b7f3308be9a"
+  },
+  {
+   "file": "scripts/estimate_kcbs_music.py",
+   "manifest": null,
+   "old_spec": true,
+   "sha256": "27e3fc660175c947c1b753beef8c0530eda46021774694c3aac3704523cdc525"
+  },
+  {
+   "file": "scripts/kcbs_music_waveform.py",
+   "manifest": null,
+   "old_spec": true,
+   "sha256": "e31a122b3ea463a52fb5fedcbdab13fd9f9d4bb4e1e4da614669520ef79fd19e"
+  },
+  {
+   "file": "scripts/estimate_kcbs_speech.py",
+   "manifest": null,
+   "old_spec": true,
+   "sha256": "2614db994be4afafd64e06b19369f92d2612f9df63447ca01ca8a87f8be6f67a"
+  },
+  {
+   "file": "models/kcbs-music-estimator-v1.npz",
+   "manifest": null,
+   "old_spec": true,
+   "sha256": "5f19ee30099d7d9cc9637ed2feb30702b7b96d7d8beeb18b624e2d5c1eb8c01c"
+  },
+  {
+   "file": "examples/dec05/m1-capture/mode_mix.py",
+   "manifest": null,
+   "old_spec": false,
+   "sha256": "74d2c14ec72fcea1abd5f0d52adccfdbd989a8c6b7535cddd91a103240d522f3"
+  },
+  {
+   "file": "work/evs_gcc_independent/EVS_dec",
+   "manifest": true,
+   "old_spec": true,
+   "sha256": "3e81f98289a5083dbacb93ffb23524519974d5a68083f31d0d823c05ede60872"
+  },
+  {
+   "file": "work/phase1/streams/eval/nov27-programme.npz",
+   "manifest": null,
+   "old_spec": true,
+   "sha256": "932ac6533cecbcafd72e8ee3246fed3a1fe3f5cd8b6227b9e74c816b18f53484"
+  },
+  {
+   "file": "work/phase1/streams/eval/wangjaesan-02-seashore.npz",
+   "manifest": null,
+   "old_spec": true,
+   "sha256": "fb2e422cea76e439e5fea79f0954b8acb1cc3bc34d8c81d98830721719d4f12d"
+  },
+  {
+   "file": "work/phase1/streams/prior/wjs-01-happy-country.npz",
+   "manifest": null,
+   "old_spec": true,
+   "sha256": "1b16350767c42c486ac11162e40c7e71a56d83017c442daccee3b1191e4a2cbf"
+  },
+  {
+   "file": "work/phase1/streams/prior/wjs-07-wellside.npz",
+   "manifest": null,
+   "old_spec": true,
+   "sha256": "7d63330224c0cf34d70d116821e90ad9009a53c54b450ff23d5dcc3a8c840256"
+  },
+  {
+   "file": "work/dec03-rerank/model-v3-signed-nostatic.pkl",
+   "manifest": true,
+   "old_spec": null,
+   "sha256": "33327126991e8ffa0da81bc3a7094f2444cdd1007d14461b236b11de6e467c6f"
+  },
+  {
+   "file": "examples/dec03/lsf-pair/lsf_joint.py",
+   "manifest": true,
+   "old_spec": null,
+   "sha256": "3b6606e2caf2b2bab0ad6dca92b5bfaf688a5cb1699c65856be38e9ab91e3693"
+  },
+  {
+   "file": "examples/dec03/lsf-pair/lsf_solve.py",
+   "manifest": true,
+   "old_spec": null,
+   "sha256": "360df52393a00320d16ca0e7ca97213f9aeca984b094b830c310edf29851358f"
+  },
+  {
+   "file": "examples/dec03/lsf-pair/lsf_sweep.py",
+   "manifest": true,
+   "old_spec": null,
+   "sha256": "588791d0fdb1c2e931914f7b18f8362b52164ad330d0a4db0f9c4376905bee75"
+  },
+  {
+   "file": "examples/dec03/lsf-pair/rerank.py",
+   "manifest": true,
+   "old_spec": null,
+   "sha256": "7ddc24e360222e86c75f5eba2f54c97aa22c0b38cd5b56702cdc037154ddeb00"
+  },
+  {
+   "file": "examples/dec03/pitch-byte/pitch_solve.py",
+   "manifest": true,
+   "old_spec": null,
+   "sha256": "a78bdf7dfbd69d53e45e4f145e0642e152c63a36a064f5198a46aab6fa29fae1"
+  },
+  {
+   "file": "examples/dec03/pitch-byte/pitch_dev2.py",
+   "manifest": true,
+   "old_spec": null,
+   "sha256": "8429d8ea052b58d6ea60e875bb1caf227a80fd8d15d39e4e15d7e935910b0da5"
+  },
+  {
+   "file": "examples/dec03/gain-bytes/gain_solve.py",
+   "manifest": true,
+   "old_spec": null,
+   "sha256": "84af0be84e67709094e9f0b29b41b84e8186296d1223dfc31ab59cfad8688a94"
+  },
+  {
+   "file": "scripts/mask_method_params.py",
+   "manifest": true,
+   "old_spec": null,
+   "sha256": "1cb1f7947a14dc69e6d9daace0cf8b7bbfd8b424ffde4068a49a3208a0e65922"
+  },
+  {
+   "file": "work/devsets/devvals.npz",
+   "manifest": true,
+   "old_spec": null,
+   "sha256": "1b03924fd59c0760d2a7a841b0a297386c2c3b1a78d5c8c06ffedea328a0d6e1"
+  },
+  {
+   "file": "work/devsets/dev0448.npz",
+   "manifest": true,
+   "old_spec": null,
+   "sha256": "1ad50661478596c03d155dfbe2a4e739546c7e94d29d532569fd765e8e520253"
+  },
+  {
+   "file": "work/devsets/dev1246.npz",
+   "manifest": true,
+   "old_spec": null,
+   "sha256": "fde67df9c4de9cd9ca629fbcdcf8bd86859c53faf519a238ebb1d04ee058376e"
+  },
+  {
+   "file": "work/dec03-lsf/EVS_dec_lsfsweep",
+   "manifest": true,
+   "old_spec": null,
+   "sha256": "7b87d9d68b5347d9c4328b88a79944a653478344e85e3abadb8a90f5aa9e27c8"
+  },
+  {
+   "file": "work/ref/evs/src/c-code/lib_com/rom_com.c",
+   "manifest": null,
+   "old_spec": null,
+   "sha256": "fa30b288027e5172242c1fff5a743383bcdb544e4571ef3815352db54a0b27e5"
+  }
+ ]
+}

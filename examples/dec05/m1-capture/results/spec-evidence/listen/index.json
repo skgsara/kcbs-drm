@@ -1,0 +1,27 @@
+{
+ "files": {
+  "allocation-examples.json": "worked examples of the allocation rule of 6.5 (family reservation, thin and empty programmes)",
+  "evs-c-tree.csv": "file,sha256 of every .c and .h file under work/ref/evs/src/c-code (406 files, sorted by path, LC_ALL=C); tree_sha256 in pins.json is the sha256 of the sha256sum-format listing",
+  "fc1-class-mix.json": "FC1",
+  "fc10-clip-format.json": "FC10 clip format with the revised dither calls",
+  "fc11-builder-scorer.json": "FC11 reference builder and scorer",
+  "fc13-floor-s.csv, fc13-floor-summary.json": "FC13: FLOOR(S) on the real-gate S of dev0448 at the spec seeds",
+  "fc2-fc3-null-real-gate.json": "FC2, FC3 and the null-by-treatment statistics with the real v3 gate",
+  "fc4-fc5-fc12-level-history.json": "FC4, FC5, rule LR1 gains, FC12",
+  "fc6-selection.json": "FC6",
+  "fc7-supply.json": "FC7",
+  "fc8-aggregation-rule.csv": "FC8: false-fail and power of FAIL iff a - s >= TOL, exact sums, TOL 1, 2, 3",
+  "gate-exact.json": "exact pass probabilities of G1, G2, G3 under the assumed listener models of section 11.2, for the frozen G3 limit (G3_max_1) and the stage-1 rule",
+  "keyed-listen-equality.json": "keyed_timeline output of the current scripts/keyed_listen.py equals that of the live-v3 manifest version on the dev0448 span",
+  "panel-pilot-floor-sdev.csv": "FLOOR(S_dev) of the pilot panel windows at Q = 0.8 and 0.5 (section 13.3)",
+  "panel-registered.csv, panel-pilot.csv, panel-eligible-starts.json, panel-*-skips.json": "FC9 and section 5: the enumerated validity panels (source, start group, 0-based index), the eligible starts per source, the windows skipped for rail samples, and per-window levels and LSD",
+  "pins.json": "sha256 of every pinned file (section 3), HEAD, interpreter and package versions, EVS C source tree hash; flags say whether the hash equals the stage-1 spec value (old_spec) and the repository manifest line (manifest)",
+  "solver-timing.json": "FC14: wall time of the shipped v3 solver chain per stage on a 579-group dev span",
+  "sources.json": "the prototype scripts"
+ },
+ "generated": "2026-12-05",
+ "head_at_generation": "fa025fda1fd96ca82ee30862fc09e780a92a731b",
+ "how_to_regenerate": "Each script is listed in sources.json (text, one list entry per line); the scripts read the pinned inputs of pins.json, write under a scratch directory named inside each script, and print the lines stored in the fc*.json files. The solver run (solver-timing.json) is: PYTHONHASHSEED=0 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 nice -n 10 work/venv311/bin/python examples/dec03/live-v2/hidden_listen_v2.py KEYED_DIR OUT_DIR --model work/dec03-rerank/model-v3-signed-nostatic.pkl --python python3 --policies base, with KEYED_DIR written by mk_keyed.py dev0448 43679422 43680000 KEYED_DIR (579 timeline groups, 564 rows present in the set).",
+ "interpreter": "work/venv311/bin/python (numpy 1.26.4, scipy 1.13.1)",
+ "purpose": "Evidence fixtures cited by examples/dec05/m1-capture/LISTEN-SESSION-SPEC.md. Every file is the output of a prototype run on DEVELOPMENT data (FEASIBILITY CHECK ON DEVELOPMENT DATA) or an exact enumeration; none is a registered result."
+}

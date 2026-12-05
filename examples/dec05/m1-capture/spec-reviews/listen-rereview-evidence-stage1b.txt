@@ -1,0 +1,80 @@
+RE-REVIEW OF LISTEN-SESSION-SPEC.md (revised, sha256 38becd59a82d629f66bd4e8933ee18e37bb46ebb89c4f0229affa02b56da36ef, 1081 lines)
+Reviewer evidence. All scripts in /tmp/claude-0/s/620788846405/scratchpad/rereview-listen/. Nothing sealed or clean-room was opened; nothing tracked was edited; no git write command was run.
+
+R0 hygiene
+  python: 0 non-ASCII bytes, 0 tabs, 0 CR, 0 TODO/TBD/FIXME; headings 0-17 plus Appendices A-E; Appendix E is last; section numbers 0-14 unchanged vs HEAD (14 renamed, number kept).
+  fixtures: 24 files, 135,529 bytes, ASCII, untracked (git status ??). Spec and ANALYSIS-SPEC are modified-uncommitted.
+
+R1 pins (pincheck.py)
+  35 table rows of sections 3.1 and 3.2 parsed from the spec text; sha256 of every file recomputed: bad 0. pins.json has the same 35 files and equal hashes.
+  EVS C tree: 406 files, LC_ALL=C sorted, sha256sum listing hash 904308e25b220efb6e476b720f13de1c71fb8217aedf876450f925077a4cfcff = spec. rerank-cv-v3.json 2892f08b... = spec text.
+  Interpreters: /usr/local/bin/python3 3.13.18 numpy 2.5.3 scipy 1.18.1 sklearn 1.9.1; work/venv311/bin/python 3.11.18 numpy 1.26.4 scipy 1.13.1 sklearn 1.5.2; gcc 13.3.0: all equal to 3.3.
+  Manifest flags: 18 true, 1 false (keyed_listen.py), 16 none: recomputed from the two MANIFEST.sha256 files, all flags and all text claims consistent. work/ lines of both manifests that exist all pass (model, rerank-cv-v3.json, devvals.npz, dev0448, dev1246, EVS_dec_lsfsweep, EVS_dec, EVS_cod).
+  commits cited (b1d70fae, 4fc06b78, 75b5c392, da5538d3) exist.
+
+R2 pin closure (closure.py, imports under work/venv311/bin/python -I with the sys.path the generator needs)
+  Modules from the repo loaded by importing the pinned decoder-side modules: 21; 8 are NOT pinned:
+    scripts/build_evs_gcc_independent.py d69cf9e3b5eaa514bac5edb3925227502d7b17a3ab59b940635fef781281d308
+    scripts/check_evs_origin.py 9c62f1e7fce30215e2ada9b0a52f5c0f2e983546d52e8e9fdf5a95c0898dc556
+    scripts/compare_evs_group.py 632c8153c19db8b6051e0f2ee71484468536b28833e1e00259cb4ee90a8505c3
+    scripts/evs_direct_acoustics.py e6eb56615c6ac524da8c23379f7d11cb298ad0e13614c79441f47b91e5f7d370   (imported by kcbs_music_waveform: arm E audio)
+    scripts/evs_direct_tcx.py 2160e606e501f205ed03f3fddf28de448d9f9e991b5dff4e2a3586436a94efb9   (imported by kcbs_music_waveform: arm E audio)
+    scripts/received_evs_packets.py 166bd6978719ea177ae9a55937bb63588e531291f5a26c005bb65441280cb75d
+    scripts/render_continuous.py 803978808649436ab494c4e6b0b5d4986a64c47161d74fdd37008313ffd71e10
+    scripts/tail_fill_audit.py e488d2448c484e082c2ee1a06d6a1a79cd7aa38abac3db7ee45da9ebf7b09123   (clean-room file: hash only, source not read)
+  Also not recorded in 3.3: pystoi 0.4.1 (top-level import of syn_listen) and threadpoolctl 3.8.0 (kcbs_music_waveform) in work/venv311.
+  project_evs_group imports check_evs_origin (PROJECTED_OCTETS), compare_evs_group, received_evs_packets, render_continuous, tail_fill_audit: they decide which octets arm E sees.
+
+R3 gate probabilities (gates.py, own exact enumeration from 11.2 text): honest G1 .9777 G2 .9638 G3 .9227 all .8694; lazy .8131 .6452 .9672 .5074; sloppy .6572 .7582 .5339 .2660; tie 0 0 1 0; random .0026 .1893 .0178 0; first .0352 .1094 0 0; old G3 (floor(6/3)=2) honest all .9342. All equal to the spec table and gate-exact.json.
+
+R4 aggregation rule (fc8.py): n=5/7/10 TOL1 noise .10 .1864/.2294/.2751; noise .33 .3441/.3689/.3906; random .3951/.4102/.4242; shipped better .0213/.0118/.0048; alt better .9063/.9522/.9816; weak .6491/.7180/.7878; session P=3 .7906, P=4 .8756; TOL2 .0347 .1583 .8557 .4768, session P=3 .1910; TOL3 .0031 .0480 .6717 .2431. All equal to FC8 and to the L7 cost text.
+
+R5 panels (panel_mine.py, own implementation from the rule text of 5.1/5.2, EVS_dec decodes of the four pinned streams)
+  eligible starts nov27 [5,15], seashore 5..115, happy 5..85, well 5..85 = panel-eligible-starts.json.
+  registered list (idx,source,start): (0 nov27 5)(1 seashore 5)(2 happy 5)(3 well 5)(4 nov27 15)(5 seashore 25)(6 happy 15)(7 well 15)(8 seashore 35)(9 happy 25); one skip: idx 5 seashore 15 rail counts (0,0,5). = spec 5.1.
+  pilot list: seashore 115, happy 85, well 85, seashore 105, happy 75, well 75, seashore 95, happy 65, well 65, seashore 85, happy 55, well 55; no skip. = spec 5.2.
+  FC9 means (fc9.py): registered REF -23.65, S_dev -25.21, FLOOR(R) -29.82; pilot -21.68, -23.32, -27.40. Equal.
+  Pilot FLOOR(S_dev) (pilot_sdev.py, tag 44): level vs S_dev median -8.1 dB at Q 0.8 and -2.8 dB at Q 0.5, rail 0. Equal to 5.2.
+
+R6 S versus C on dev0448 with the real v3 gate (fc23.py; scheduler.load_keyed, load_solvers, schedule from the reviser's solver output hidden0448, model sha 33327126...)
+  treatments conceal 26681 exact 7530 fill 374 solved 155; S good 8059, C good 7530; RMS whole span -28.84/-28.84, active frames -26.68/-26.68; frames differing 13171 of 34740; stride-1 windows differing 227 of 572; first keep difference counter 43679774; windows at/after 220, same mask 41, sample-identical 0, error energy median 0.18 dB max 0.43 dB. All equal to FC2/FC3 and 4.3. S.npy and C.npy equal the reviser arrays bit for bit.
+  Decoder note: EVS_dec with and without -no_delay_cmp gives different samples (max abs diff 42594) although equal length; keyed_listen.decode omits the flag.
+
+R7 levels and LR1 (fc5.py, lr1.py)
+  windows with S above -50 dBFS 50; E minus S median -11.457, p10 -12.216, p90 -3.705, min -12.437, max +0.779; share beyond 3 dB 0.92; C minus S mean -0.015, max abs 0.807; 22 low windows S median -70.73, E median -33.70. Equal to FC5.
+  LR1 gain: with L_S and L_E over the S-active frames (the text of LR1): median 3.878 (11.77 dB), range 0.947 to 4.197, after gain E minus S median +0.407, p90 +1.97; clamp binds 0, peak cap binds 0.
+  With L_E over E's OWN active frames (what the reviser prototype dry2.py does): median 3.864, range 0.953 to 4.227 = the numbers quoted in the spec (3.86, 0.95 to 4.23, +0.47, p90 1.66). So the quoted LR1 numbers come from a different rule than the written one. The peak-cap count in the prototype is a hard-coded 0 (computed here: 0).
+
+R8 selection rule on dev0448 (fc6.py, own implementation of 6.1-6.4; mode_mix.windows/programmes)
+  one programme 2026-11-24T19:45:00Z music-TCX-heavy 2 windows, c_lo 43679266 c_hi 43679765; eligible 257, gap_words>=60 109, fill_slots>=12 0, selectable 11; top (c0,gap,fill) = (43679536,240,0)(43679492,180,0)(43679453,120,0)(43679631,120,0)(43679660,120,0)(43679422,60,0)(43679572,60,0)(43679600,60,0)(43679753,60,0)(43679693,0,0)(43679721,0,0). Equal to FC6. S rms of all 11 is -25.7 to -29.0 dBFS, no near-silence, no rail.
+  FC1 (fc1.py): all 11 window labels, transform shares, ACELP shares equal the fixture (TCX 1.00/0.0, 1.00/0.0, HQ .864/14.2, mixed .851/15.1, speech .403/63.0, HQ .971/2.8, few .671/36.8; dev1246 .335/63.9, .878/11.9, .287/70.8, .223/76.5).
+
+R9 FC13 (fc13.py, FLOOR(S) at the spec seeds, first 20 non-overlapping windows with S above -50 dBFS, decode span start to window end): level vs S median -8.5 / -13.8 / -17.5 dB (p10 -10.3/-15.9/-19.7, p90 -6.7/-12.6/-14.3) for Q 0.5/0.8/0.9. Equal.
+
+R10 FC12 (fc12.py): windows at group offsets 288 306 324 351 368 380 509 563; lead 0: 8 of 8 differ (median -12.8 dB); lead 10: 7 of 8 (-19.9); lead 25: 5 of 8 (-3.0); lead 200: 5 of 8 (-2.7); prefix decode to window end equals full decode inside the window (window 351): True. Equal.
+
+R11 trial builder (builder.py, own implementation of 9.3 and 9.4 including the order constraints)
+  allocations (7,7,6), (8,8,4), (8,6,3,3), (3x6+2), (8,2) N=10, (8,4) N=12, (5,5) N=10, (4,4,3,3,3,3), (8,8,3,1); 20 salts each; order found in every case; maximum attempts 3346 (8,8,4), medians 19 to 815; cap of 200,000 never approached. Sitting counts N+10, test trials per sitting N, validity 10 per sitting as claimed.
+
+R12 role-3 dependence on role-1 key bytes (mk_k2.py, solv/; shipped chain hidden_listen_v2.py --policies base on dev0448 counters 43679780 to 43679859, 77 groups of which 65 live)
+  run A: ks as in the dev set; run B: ks[11:16] XOR 0x55 (role-1 key bytes wrong). Compare joint.npz (role, k0, k1):
+  role 2: 28 records, key pair changed in 9; role 3: 27 records, key pair changed in 16 (e.g. group 1 role 3 (59,150,conf .368) -> (227,84,.551); group 5 role 3 (254,128,.395) -> (39,66,.257)).
+  Cause (read, not edited): hidden_listen.live_groups builds plain with ks[11:16] on role-1 words and lsf_joint.py docstring: the likelihood uses the LSF change to the nearest exact ACELP frame (role 0 OR role 1) within 3 frames, and the stock decoder runs with role 1 j0-j4 exact.
+  So a role-3 SOLVED key is found with role-1 bytes (ks[11..15]); the M8 post-filter of 4.2 item 3 leaves role-3 SOLVED slots in M8LO groups although the stated reason (role 3 is built from the role-0 word) covers only how the word is assembled, not how its key was found.
+  Solver cost: this ACELP-rich slice took about 75 s for 65 live groups (about 1.15 s per live group, machine shared) against 0.376 s per live group in the 579-group span; cost scales with ACELP density.
+
+R13 cross-spec reads (ANALYSIS-SPEC.md working tree)
+  6.2 report.json field list has no constants object (T_REF_MS, C_REF, W_MS, D_MS, ACCEPT_MARGIN are not listed); 2.2 item 3 of the listen spec refuses a report that does not carry them.
+  6.4: a partial frequency (3 h stop rule) is listed as not measured exactly like valid false; 2.2 item 1 of the listen spec refuses valid false only.
+  line 1167: ANALYSIS-SPEC still says the listen spec carries LAMBDA = 0.5 s and a different units layout (stale, orchestrator list).
+  4.2: S1 = complete_in and accepted, S5 = 1 or 2 phases held (merged_any): an S5 group may have zero admitted units.
+
+R14 other text checks
+  Markers: inline [PENDING DECISION ...] present for L1 L3 L4 L7 L8 L9 L10 L11 L12 L13; absent for L2, L5, L6 (only referenced by id). Table rows L1-L13 all present. 'who' tokens: owner and Mythos (L1-L4) versus both (L8) while the convention token is both.
+  L2 cost text says keep = 20 to 27 of 60 trials; E trials are N + (excerpts in C_NOT_TESTED programmes) = 20 to 40; 27 is the FC11 synthetic example. Drop = 40 trials ignores that C_NOT_TESTED programmes then have no test trial at all.
+  7.1 step 2 c_start = max(c_lo - 25, first counter of the block) and step 9 cut offset (c0 - c_start) * 38400, but keyed_timeline starts the stream at counters[0] = first transport counter (4.1 first_counter) which is later than c_start whenever c_start has no admitted unit (Dec-4 merged 6140: 469 of 1287 groups S6).
+  6.9 step 2 stops below N_BUILD_MIN only before replacements; 9.4 step 1 needs N >= 10 for disjoint VF-S and VI.
+  9.6 step 8 publishes key.json and selection.json after scoring a DISCARDed or INCOMPLETE attempt; 11.8.3 allows a repeat with the same excerpts.
+  B16 checks the amendment commit against the custody.json commit, but the select phase renders and writes selection.json before custody.json exists.
+
+NOT RE-RUN: FC4 (estimator partition invariance), FC7 (input uncommitted), FC10, FC11 (reference builder, only own builder run), FC14 timing on the full span (only a slice), M8 rule on data (dev sets carry no margin8).

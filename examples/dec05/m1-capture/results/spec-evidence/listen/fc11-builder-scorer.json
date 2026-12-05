@@ -1,0 +1,33 @@
+{
+ "lines": [
+  "trials 60 per sitting {1: 30, 2: 30} order attempts [706, 628]",
+  "kinds per sitting {1: {'T-C': 7, 'T-E': 10, 'T-E2': 3, 'VF-R': 2, 'VF-S': 2, 'VI': 3, 'VR': 3}, 2: {'T-C': 6, 'T-E': 10, 'T-E2': 4, 'VF-R': 2, 'VF-S': 2, 'VI': 3, 'VR': 3}}",
+  "T-C 13 a-arm first 6",
+  "T-E 20 a-arm first 10",
+  "T-E2 7 a-arm first 3",
+  "VF-S 4 a-arm first 2",
+  "VI 6 a-arm first 3",
+  "VF-R 4 a-arm first 2",
+  "VR 6 a-arm first 3",
+  " prog 0 T-E 7 a-arm first 4",
+  " prog 0 T-E2 7 a-arm first 3",
+  " prog 1 T-C 7 a-arm first 3",
+  " prog 1 T-E 7 a-arm first 3",
+  " prog 2 T-C 6 a-arm first 3",
+  " prog 2 T-E 6 a-arm first 3",
+  "excerpts with both test trials in the same sitting: 0",
+  "VF-S and VI excerpts disjoint: True",
+  "T-E2 reversed relative to T-E in all True",
+  "deterministic: True ; different salt differs: True",
+  "ideal -> VALID {'G1': True, 'G2': True, 'G3': True, 'n1': 8, 'c1': 8, 'vi_pref': 0} verdicts {0: ('C_NOT_TESTED', 'PASS', 'PASS'), 1: ('PASS', 'PASS', 'PASS'), 2: ('PASS', 'PASS', 'PASS')} null_pairs {'n': 1, 'pref': 0}",
+  "alt_better_E -> VALID {'G1': True, 'G2': True, 'G3': True, 'n1': 8, 'c1': 8, 'vi_pref': 0} verdicts {0: ('C_NOT_TESTED', 'FAIL', 'FAIL'), 1: ('PASS', 'FAIL', 'FAIL'), 2: ('PASS', 'FAIL', 'FAIL')} null_pairs {'n': 1, 'pref': 0}",
+  "tie-always -> DISCARD {'G1': False, 'G2': False, 'G3': True, 'n1': 8, 'c1': 0, 'vi_pref': 0}  null_pairs {'n': 1, 'pref': 0}",
+  "random -> DISCARD {'G1': False, 'G2': False, 'G3': False, 'n1': 8, 'c1': 5, 'vi_pref': 4}  null_pairs {'n': 1, 'pref': 1}",
+  "always-first -> DISCARD {'G1': False, 'G2': False, 'G3': False, 'n1': 8, 'c1': 4, 'vi_pref': 6}  null_pairs {'n': 1, 'pref': 1}",
+  "order attempts over 30 salts: median 373.0 max 1168",
+  "N 10 trials 40 per sitting {1: 20, 2: 20} attempts [12, 4]",
+  "N 13 trials 46 per sitting {1: 23, 2: 23} attempts [11, 1]",
+  "N 20 trials 60 per sitting {1: 30, 2: 30} attempts [254, 80]"
+ ],
+ "what": "FC11 reference trial builder and scorer with simulated listeners (builder_ref.py)"
+}

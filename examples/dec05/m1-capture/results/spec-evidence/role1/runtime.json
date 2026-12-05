@@ -1,0 +1,38 @@
+{
+ "description": "Runtime of the prototype audit (scratch, numpy 1.26.4, one core, nice -n 10, 4-core shared host): audit_s = classify on the whole set (block table, records, statuses, localisation); localise = one (failing record, suspect group) pair, 8 columns x 65,535 values vectorised over the candidate values; control_s = the planted-error control (60 planted) with its localisation calls. Measurement, not a gate.",
+ "timing.json": {
+  "dec4merged": {
+   "accepted": 506,
+   "audit_s": 1.57,
+   "groups": 552
+  },
+  "dev0448": {
+   "accepted": 1183,
+   "audit_s": 3.26,
+   "groups": 1319
+  },
+  "dev1246": {
+   "accepted": 622,
+   "audit_s": 0.65,
+   "groups": 679
+  }
+ },
+ "timing_loc.json": {
+  "dec4merged": {
+   "audit_localise_calls": 5,
+   "audit_s": 1.8,
+   "control_localise_calls": 67,
+   "control_s": 28.4,
+   "localise_s": 28.4,
+   "per_call_s": 0.424
+  },
+  "dev1246": {
+   "audit_localise_calls": 2,
+   "audit_s": 0.65,
+   "control_localise_calls": 85,
+   "control_s": 33.12,
+   "localise_s": 33.12,
+   "per_call_s": 0.39
+  }
+ }
+}

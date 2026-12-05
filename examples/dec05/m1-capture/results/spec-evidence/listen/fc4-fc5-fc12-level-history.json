@@ -1,0 +1,27 @@
+{
+ "lines": [
+  "estimator whole span: 18.2 s for 564 rows (timeline 579 groups), rail samples 0, files 1",
+  "FC4 window start 43679964 context +-5 equal to whole-span estimator: True (max abs diff 0)",
+  "FC4 window start 43679603 context +-5 equal to whole-span estimator: True (max abs diff 0)",
+  "FC4 window start 43679883 context +-5 equal to whole-span estimator: True (max abs diff 0)",
+  "FC4 window start 43679645 context +-5 equal to whole-span estimator: True (max abs diff 0)",
+  "FC4 invariant 4 of 4",
+  "FC5 windows S>-50 dBFS: 50 ; E-S rms diff dB median -11.46 p10 -12.22 p90 -3.70 min -12.44 max 0.78 ; share |diff|>3dB 0.92",
+  "FC5 C-S rms diff dB mean -0.02 max abs 0.81",
+  "FC5 windows S<=-50: 22 ; S median -70.7 ; E median -33.7",
+  "L1 gain (active-frame matched, clipped) over 50 windows with active frames in S and E: median 3.86 (11.7 dB) min 0.95 max 4.23 ; clamp binds in 0",
+  "L1 after gain: whole-window E minus S dB median 0.47 p10 -0.00 p90 1.66 ; peak cap (|gE|>32000) binds in windows: 0",
+  "FC12 window group offsets [288, 306, 324, 351, 368, 380, 509, 563]",
+  "FC12 lead   0 groups: windows differing from full-history decode 8 of 8 ; error energy rel. window dB (median -12.8 min -29.4 max 0.5)",
+  "FC12 lead   1 groups: windows differing from full-history decode 8 of 8 ; error energy rel. window dB (median -31.7 min -67.6 max 0.6)",
+  "FC12 lead   2 groups: windows differing from full-history decode 8 of 8 ; error energy rel. window dB (median -33.9 min -70.8 max 0.5)",
+  "FC12 lead   5 groups: windows differing from full-history decode 7 of 8 ; error energy rel. window dB (median -19.9 min -67.2 max 0.7)",
+  "FC12 lead  10 groups: windows differing from full-history decode 7 of 8 ; error energy rel. window dB (median -19.9 min -67.2 max 0.7)",
+  "FC12 lead  25 groups: windows differing from full-history decode 5 of 8 ; error energy rel. window dB (median -3.0 min -36.3 max 0.2)",
+  "FC12 lead  50 groups: windows differing from full-history decode 5 of 8 ; error energy rel. window dB (median -2.9 min -46.2 max 0.3)",
+  "FC12 lead 100 groups: windows differing from full-history decode 5 of 8 ; error energy rel. window dB (median -3.1 min -46.1 max 0.2)",
+  "FC12 lead 200 groups: windows differing from full-history decode 5 of 8 ; error energy rel. window dB (median -2.7 min -46.1 max 0.3)",
+  "FC12 decode from span start to window end equals full-span decode inside the window: 4 of 4"
+ ],
+ "what": "FC4 estimator partition invariance, FC5 levels, rule LR1 gain, FC12 decoder history (dry2.py)"
+}

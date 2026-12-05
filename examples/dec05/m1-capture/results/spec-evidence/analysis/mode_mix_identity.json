@@ -1,0 +1,38 @@
+{
+ "change": "comment and docstring text only (module docstring paragraph on frozen thresholds, the comment above MUSIC_SHARE, FAMILY_SHARE, MIN_WORDS, the docstring of programmes()); the parsed AST without docstrings is identical",
+ "file": "examples/dec05/m1-capture/mode_mix.py",
+ "inputs": {
+  "dec4_all": "the five Dec-4 transports of 3.5 (300 s windows)",
+  "dec4_pair": "work/reflabel/keyed/{jl1edu-6140-20261204T220059Z,edo-6140-20261204T220757Z}/rx/transport (300 s windows)",
+  "dev0448": "work/devsets/dev0448.npz stored as data_units.npz (300 s windows)",
+  "dev1246": "work/devsets/dev1246.npz stored as data_units.npz (300 s windows)",
+  "dev_both_60": "dev0448 + dev1246 together with --window-s 60"
+ },
+ "output_sha256_after": {
+  "dec4_all.json": "291738c9fa4dc603c9f0ad2105f505aaea8856f41bde11d667c178bf9b4e5c67",
+  "dec4_all.txt": "5ebce29762a68aacb186235b662798f9368d47f77bb9d07f78528d223e97fd2d",
+  "dec4_pair.json": "502887f20478341761e07b84c846772d58bd44cf790571bd295c077cb6bbbf34",
+  "dec4_pair.txt": "cb7cac0c0628faf679709cf430f74708b591803b52cdbec95f48c771c2a28e6b",
+  "dev0448.json": "62450bf36df1886990c64f1236e264b4433c8e49e1ff5fdadbb367b6e160c958",
+  "dev0448.txt": "312509336bcf35a95851700f64b35ce30fa1ca898093f80ed8bc36450d9f0239",
+  "dev1246.json": "f589b84283a6ccfdaa4e000452d38f63d875075d7d9fb784318295081e824313",
+  "dev1246.txt": "fc09f6947131b9aafa31c1c5723d01c0b7994fea097f655e4d5899f68c7b8dee",
+  "dev_both_60.json": "3136a994f6e3ea98d49a40c3fe7cecf3181ee741b777751ce77c8e6ed8e0cfe9",
+  "dev_both_60.txt": "32f725eb6c19e17798950166ab5122696a0b47b691d9683e6fe60c51de0c5af8"
+ },
+ "output_sha256_before": {
+  "dec4_all.json": "291738c9fa4dc603c9f0ad2105f505aaea8856f41bde11d667c178bf9b4e5c67",
+  "dec4_all.txt": "5ebce29762a68aacb186235b662798f9368d47f77bb9d07f78528d223e97fd2d",
+  "dec4_pair.json": "502887f20478341761e07b84c846772d58bd44cf790571bd295c077cb6bbbf34",
+  "dec4_pair.txt": "cb7cac0c0628faf679709cf430f74708b591803b52cdbec95f48c771c2a28e6b",
+  "dev0448.json": "62450bf36df1886990c64f1236e264b4433c8e49e1ff5fdadbb367b6e160c958",
+  "dev0448.txt": "312509336bcf35a95851700f64b35ce30fa1ca898093f80ed8bc36450d9f0239",
+  "dev1246.json": "f589b84283a6ccfdaa4e000452d38f63d875075d7d9fb784318295081e824313",
+  "dev1246.txt": "fc09f6947131b9aafa31c1c5723d01c0b7994fea097f655e4d5899f68c7b8dee",
+  "dev_both_60.json": "3136a994f6e3ea98d49a40c3fe7cecf3181ee741b777751ce77c8e6ed8e0cfe9",
+  "dev_both_60.txt": "32f725eb6c19e17798950166ab5122696a0b47b691d9683e6fe60c51de0c5af8"
+ },
+ "outputs_identical": true,
+ "sha256_after": "74d2c14ec72fcea1abd5f0d52adccfdbd989a8c6b7535cddd91a103240d522f3",
+ "sha256_before": "40c17714d6cf492e9ce2204812c6d1de4800692524570cb8e745c19e5adf83a3"
+}

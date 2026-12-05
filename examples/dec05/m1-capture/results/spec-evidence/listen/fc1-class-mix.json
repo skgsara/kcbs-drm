@@ -1,0 +1,31 @@
+{
+ "lines": [
+  "dev0448 groups 1319 accepted 1183",
+  "   2026-11-24T19:45:00Z words 5520 transform_share 1.0 hq 0 tcx 5520 music-TCX-heavy",
+  "   2026-11-24T19:50:00Z words 14700 transform_share 1.0 hq 0 tcx 14700 music-TCX-heavy",
+  "   2026-11-24T19:55:00Z words 14520 transform_share 0.864 hq 9430 tcx 3109 music-HQ-heavy",
+  "   2026-11-24T20:00:00Z words 14400 transform_share 0.851 hq 5802 tcx 6456 music-mixed",
+  "   2026-11-24T20:05:00Z words 13560 transform_share 0.403 hq 2481 tcx 2987 speech",
+  "   2026-11-24T20:10:00Z words 14880 transform_share 0.971 hq 9067 tcx 5386 music-HQ-heavy",
+  "   2026-11-24T20:15:00Z words 1560 transform_share 0.671 hq 539 tcx 508 too-few-words",
+  "  programmes [('2026-11-24T19:45:00Z', 10.0, 'music-TCX-heavy')]",
+  "   window 5985165: groups   92 transform share 1.00 | accepted   82, roles1-3 words 3690, ACELP share 0.0%",
+  "   window 5985166: groups  245 transform share 1.00 | accepted  221, roles1-3 words 9945, ACELP share 0.0%",
+  "   window 5985167: groups  242 transform share 0.86 | accepted  212, roles1-3 words 9540, ACELP share 14.2%",
+  "   window 5985168: groups  240 transform share 0.85 | accepted  217, roles1-3 words 9765, ACELP share 15.1%",
+  "   window 5985169: groups  226 transform share 0.40 | accepted  200, roles1-3 words 9000, ACELP share 63.0%",
+  "   window 5985170: groups  248 transform share 0.97 | accepted  229, roles1-3 words 10305, ACELP share 2.8%",
+  "   window 5985171: groups   26 transform share 0.67 | accepted   22, roles1-3 words 990, ACELP share 36.8%",
+  "dev1246 groups 679 accepted 622",
+  "   2026-11-25T03:45:00Z words 9720 transform_share 0.335 hq 1546 tcx 1710 speech",
+  "   2026-11-25T03:50:00Z words 15000 transform_share 0.878 hq 6500 tcx 6675 music-mixed",
+  "   2026-11-25T03:55:00Z words 14940 transform_share 0.287 hq 2828 tcx 1459 speech",
+  "   2026-11-25T04:00:00Z words 1080 transform_share 0.223 hq 98 tcx 143 too-few-words",
+  "  programmes []",
+  "   window 5985261: groups  162 transform share 0.33 | accepted  144, roles1-3 words 6480, ACELP share 63.9%",
+  "   window 5985262: groups  250 transform share 0.88 | accepted  230, roles1-3 words 10350, ACELP share 11.9%",
+  "   window 5985263: groups  249 transform share 0.29 | accepted  231, roles1-3 words 10395, ACELP share 70.8%",
+  "   window 5985264: groups   18 transform share 0.22 | accepted   17, roles1-3 words 765, ACELP share 76.5%"
+ ],
+ "what": "FC1: mode_mix 300 s windows of dev0448 and dev1246 and the ACELP share of roles 1-3 words in accepted groups per window (script fc1.py in sources.json, taken from the stage-1 reviewer)"
+}

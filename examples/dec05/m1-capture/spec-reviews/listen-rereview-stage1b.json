@@ -1,0 +1,271 @@
+{
+ "verdict": "freeze_with_changes",
+ "summary": "The revision is a large real improvement and most of what I could re-run reproduces: 35 of 35 pins recompute and equal the tables and pins.json; the EVS tree listing hash, interpreter versions and the four commits check out; the gate pass probabilities, the FC8 aggregation numbers, both panel lists and their level means, the real-gate S versus C numbers (FC2/FC3: 0 of 41 same-mask windows sample-identical), FC1, FC5 (E vs S levels), FC6, FC9, FC12, FC13 and the pilot floor levels all reproduce from my own code; an independent implementation of the 9.4 builder found a valid order in every tested allocation (max 3346 attempts against the 200000 cap). The spec is ASCII, has no tabs and no TODO, and section numbers 0-14 are stable. I found five major findings, all fixable by bounded text changes with no redesign: (M1) the span origin in 7.1 is ambiguous between c_start and the first transport counter, so two implementers produce different audio on about a third of rough-night windows; (M2) the pin set is not import-closed (eight unpinned repo modules plus two package versions, two of them change arm E audio, and the E call arguments are not fully stated); (M3) the M8 post-filter rationale is wrong for role 3, because I perturbed role-1 key bytes in the pinned LSF stage and the role-3 key changed in 16 of 27 records and the role-2 key in 9 of 28, so role-3 SOLVED slots in M8LO groups still rest on role-1 bytes (protocol section 7); (M4) a repeat session after DISCARD or FAIL is not blind because key.json and selection.json are published after the failed attempt and the repeat reuses the same excerpts; (M5) the two documents disagree on the interface (LISTEN 2.2 refuses a report.json without constants that ANALYSIS-SPEC 6.2 never lists, and partial frequencies that ANALYSIS-SPEC 6.4 calls not measured are not refused). There are also eleven minors, the most visible being that the LR1 numbers quoted in 7.2 and FC5 come from a different rule than the written one (E own active frames versus S-active frames) and that the inline pending markers for L2, L5 and L6 are missing. Stage 2 (generator, tests UT1..UT20, the B checks and the dry run of 13.1) does not exist yet and remains a freeze prerequisite. Recommendation: apply the five major fixes, regenerate the LR1 numbers, add the three markers, then freeze; I did not run FC4, FC7, FC10, FC11 or the full-span FC14 timing.",
+ "prior_check": [
+  {
+   "review_change": "0 null by treatment (T-C pair is two copies of S when keep masks are identical)",
+   "status": "applied",
+   "note": "4.3 and B8 are mask-only; I reproduced FC3 on the real gate (41 same-mask windows after the first keep difference, 0 sample-identical, error median 0.18 dB, max 0.43 dB), so the premise of a null by treatment is correct and the rule is checkable; m8 notes the rail test of C must mean the mask-based null."
+  },
+  {
+   "review_change": "1 interface to ANALYSIS-SPEC (units, padding, refusal, strata)",
+   "status": "partly",
+   "note": "units_<kHz>.npz layout, padding rule, M8HI/M8LO strata and the valid=false refusal are done; but 2.2 item 3 requires constants that ANALYSIS-SPEC 6.2 does not put in report.json, and partial=true frequencies are not refused although ANALYSIS-SPEC 6.4 marks them not measured (finding M5)."
+  },
+  {
+   "review_change": "2 12 to 19 excerpts could print a verdict against protocol section 6",
+   "status": "applied",
+   "note": "Protocol-literal: below 20 excerpts reads NOT_MEASURED, sessions of 10 to 19 are SUPPLEMENTARY; the not-applied amendment alternative is kept as L9, a reasonable choice because it needs a protocol amendment; minor m3 notes N_BUILD_MIN is only checked before replacements."
+  },
+  {
+   "review_change": "3 shipped arm never run, solver scripts not pinned, fill_slots needs the solver",
+   "status": "partly",
+   "note": "Real v3 gate restored, solver scripts, re-ranker, model, devvals, dev sets, EVS tree and both interpreters pinned and recomputed (35 of 35); fill_slots counts FILL only; but the import closure is not pinned (8 modules, two feed arm E audio), pystoi and threadpoolctl versions are missing, and the E call arguments are incomplete (finding M2). Replacing restore_handoff.sh by git show of four explicit paths is an acceptable reason (no network, explicit-path rule) and the hashes verify."
+  },
+  {
+   "review_change": "4 order contradiction (selection committed before audio, rail after vs before dither)",
+   "status": "applied",
+   "note": "6.9 is a consistent eight-step order, SALT derived from the hash of the final selection.json, rail re-draw with the next dither stream index is defined; my independent builder terminates; only m3 (N_BUILD_MIN after replacements) and m7 (B16 does not enforce amendment before registered renders) remain."
+  },
+  {
+   "review_change": "5 programmes can go unlistened while the line prints PASS",
+   "status": "applied",
+   "note": "One used slot reserved per label family, three-valued line with k of K, unused programmes listed with reasons; allocation-examples.json is consistent with the text; m5 notes the L2 cost text is miscounted."
+  },
+  {
+   "review_change": "6 a FAIL is described as an alarm to listen to again",
+   "status": "partly",
+   "note": "The FAIL-stands rule is applied and the stage-1 sentence is deleted, but the one repeat after DISCARD (and any new session on the same excerpts) is not blind because the key and selection of the first attempt are published (finding M4)."
+  },
+  {
+   "review_change": "7 role-1 fill without the eight-column margin",
+   "status": "partly",
+   "note": "Applied as M8-gated per orchestrator decision 1 (the not-applied recommendation keep accepted is rightly overridden); role 1 FILL and role 2 SOLVED are gated but role 3 SOLVED is not, on the stated ground that it depends only on the exact role-0 word; my perturbation run shows role-3 keys are found using role-1 bytes (finding M3)."
+  },
+  {
+   "review_change": "8 G3 pooled with null trials; thresholds tuned on assumed models",
+   "status": "partly",
+   "note": "G3 is on VI only with limit 1 and all pass probabilities reproduce exactly (honest 0.8694, lazy 0.5074, sloppy 0.266, tie 0, random 0, first 0; old rule 0.934); the not-applied request to pilot before freeze is replaced by a post-freeze numbered amendment, an acceptable reason, but it is the pending decision L5 and has no inline marker (m2)."
+  },
+  {
+   "review_change": "9 panel rule circular and under-specified",
+   "status": "applied",
+   "note": "Both enumerated lists regenerate from my own implementation of the rule text (registered skip: seashore 15 with rail counts 0,0,5); the rule text is kept for UT5 and indexing by flo_index is justified because final ids exist only after replacements."
+  },
+  {
+   "review_change": "10 TR_MIN removes informative C windows (OQ9)",
+   "status": "applied",
+   "note": "Option (a) applied (MIN_C_INFO 3, FILL_MIN 12, T-E2 substitution); FC6 reproduces (257 eligible, 109 with gap >= 60, 0 with fill >= 12, 11 selectable); options (b) and (c) are costed in L1."
+  },
+  {
+   "review_change": "11 section 0 claims the listening half of condition 3",
+   "status": "applied",
+   "note": "Rewritten to cover only the received-unkeyed part by ear; m9 notes the claim that missing-group PLC never occurs in an excerpt is slightly false for S5 groups with zero admitted units."
+  },
+  {
+   "review_change": "12 selection.json public before listening",
+   "status": "applied",
+   "note": "Only the sha256 of the final selection.json is committed (6.9 step 5, custody.json); publication after scoring is the source of the repeat-session problem in M4."
+  },
+  {
+   "review_change": "13 spec predates da5538d3 (estimator retired)",
+   "status": "applied",
+   "note": "Header, D1, arm G closed, protocol section 4 as amended recorded, commit exists; whether the E half stays is L2."
+  },
+  {
+   "review_change": "14 ambiguities and slips",
+   "status": "partly",
+   "note": "Named numpy calls, 0-based bases, integer c_lo, NOT_MEASURED, void notes are fixed and my builder implements 9.4 unambiguously; new ambiguities remain: span origin (M1), LSD undefined, rms reference 32768 not stated, kind sort order implicit, keyed_listen.decode omits -no_delay_cmp while 7.1 step 8 uses it (m4)."
+  },
+  {
+   "review_change": "15 feasibility text errors",
+   "status": "partly",
+   "note": "FC1, FC2, FC3, FC5, FC6, FC9, FC12, FC13 and the pilot floors were regenerated and reproduce from my code; the LR1 gain numbers quoted (3.86, 0.95 to 4.23, +0.47, p90 1.66) come from E own active frames, not the S-active-frame rule written in LR1 (written rule: 3.878, 0.947 to 4.197, +0.41, p90 1.97, peak cap 0 binds) (m1)."
+  },
+  {
+   "review_change": "16 cost and bias notes missing",
+   "status": "applied",
+   "note": "Budget and solver share stated, bias notes in section 12 present; I measured the solver cost at about 1.15 s per live group on an ACELP-rich slice against 0.376 s on the quoted span, so the cost is ACELP-density dependent (about 3x), which section 16 only partly acknowledges (m10)."
+  },
+  {
+   "review_change": "item (a) conform to the INTERFACE CONTRACT",
+   "status": "partly",
+   "note": "Same as change 1: layout, padding, strata, literal D = 4000 ms with LAMBDA 0, programme identity and manifests are done; constants-in-report and partial-frequency gaps remain (M5); ANALYSIS-SPEC line 1167 sibling note is stale (m10)."
+  },
+  {
+   "review_change": "item (b) restore gate and rerun with the real gate",
+   "status": "applied",
+   "note": "git show of four explicit paths, hashes verify against both manifests; my real-gate S and C arrays equal the reviser arrays bit for bit; the 0.376 s per live group is true for the quoted span only (m10)."
+  },
+  {
+   "review_change": "item (c) enumerate registered and pilot panels",
+   "status": "applied",
+   "note": "10 and 12 windows regenerate exactly (tags 42, 43, 44), one rail skip recorded, panel-eligible-starts.json reproduces, REF/S_dev/FLOOR(R) means -23.65/-25.21/-29.82 and -21.68/-23.32/-27.40 reproduce."
+  },
+  {
+   "review_change": "item (d) order of operations",
+   "status": "applied",
+   "note": "6.9 and B16 are consistent with 9.6; B16 only checks the amendment against the custody.json commit, not against the renders that happen at 6.9 steps 3 to 5 (m7)."
+  },
+  {
+   "review_change": "item (e) programme-slot reservation, three-valued line, unused list",
+   "status": "applied",
+   "note": "Present in 6.5 and 11.6; session line carries k of K, halves, families, total versus 20, unused list with reasons, refused frequencies and the supplementary flag."
+  },
+  {
+   "review_change": "item (f) a FAIL stands",
+   "status": "partly",
+   "note": "Text says only a new full session under a new SALT is reported beside the first, but that session is not independent or blind when it reuses excerpts whose key was published (M4)."
+  },
+  {
+   "review_change": "item (g) G3 on designed identical pairs and amendable gate values",
+   "status": "applied",
+   "note": "Verified numerically (gates.py); one numbered amendment after the pilot is defined in 13.3; B16 enforcement is weaker than the prose (m7); L5 marker missing inline (m2)."
+  },
+  {
+   "review_change": "item (h) section 0 wording on condition 3",
+   "status": "applied",
+   "note": "Wording is correct; only the S5 zero-admitted-units corner (m9) contradicts a sentence in section 0."
+  },
+  {
+   "review_change": "item (i) fix the feasibility text errors by rerunning",
+   "status": "partly",
+   "note": "All FC numbers I re-ran reproduce except the LR1 gain figures (m1); FC4, FC7 (input uncommitted), FC10, FC11 were not re-run by me."
+  }
+ ],
+ "new_findings": [
+  {
+   "severity": "major",
+   "section": "7.1 steps 2, 6, 7, 9 and 4.1",
+   "claim": "The origin of the rendered span is ambiguous between c_start and the first transport counter, so the cut offset, the E tick placement and the FLOOR(S) slot origin can be implemented two ways that give different audio.",
+   "evidence": "Step 2 sets c_start = max(c_lo - 25, first block counter) and step 9 cuts at (c0 - c_start) * 38400; but keyed_timeline (scripts/keyed_listen.py, used by the mk_keyed adapter prototype) starts the stream at counters[0], the first counter with an admitted unit, which is later than c_start whenever c_start itself has no admitted unit; that happens about one time in three on rough nights (Dec-4 6140 kHz merged: S6 in 469 of 1287 groups). The E tick formula 3*(c - c0)+p reuses the symbol c0 (window start) and refers to an undefined base. One implementer pads lost frames back to c_start, another shifts the origin to the first transport counter; the cut then differs by whole 38400-sample steps.",
+   "change": "Define one origin, either the first transport counter (state c_origin = first counter with an admitted unit at or after c_start, and cut at (c0 - c_origin) * 38400) or pad the missing leading groups to c_start with the 4.1 padding rule; rename the E tick base distinctly from c0; use the same origin for E placement and the FLOOR(S) slot positions; add a unit test with a span whose c_start has no admitted unit."
+  },
+  {
+   "severity": "major",
+   "section": "3.1 to 3.3 (pins) and 7.1 step 7",
+   "claim": "The pin set is not closed under imports: eight repo modules imported by the pinned decoder-side code are unpinned, two of them change arm E audio, two package versions are not recorded, and the E call arguments are incomplete.",
+   "evidence": "Importing the pinned modules under work/venv311/bin/python -I loads 21 repo modules, 8 unpinned: scripts/build_evs_gcc_independent.py d69cf9e3..., check_evs_origin.py 9c62f1e7..., compare_evs_group.py 632c8153..., evs_direct_acoustics.py e6eb5661..., evs_direct_tcx.py 2160e606..., received_evs_packets.py 166bd697..., render_continuous.py 80397880..., tail_fill_audit.py e488d244... (hash only, source not read). evs_direct_acoustics and evs_direct_tcx are imported by the pinned kcbs_music_waveform; project_evs_group imports check_evs_origin, compare_evs_group, received_evs_packets, render_continuous and tail_fill_audit, which decide which octets arm E sees. pystoi 0.4.1 and threadpoolctl 3.8.0 in work/venv311 are not in 3.3. 7.1 does not give the full E call (no-refinement flag and MUS.render(proj, out, load_model(MUS.MODEL), iter_run, MUS.digest(MUS.MODEL))).",
+   "change": "Add the eight files (and their sha256) to the pin table or pin the whole scripts closure by a listing hash like the EVS tree; add pystoi and threadpoolctl to 3.3; write the E call verbatim in 7.1 and have the generator verify the import closure by computing the set of loaded repo modules and comparing it with the pin list (a unit test)."
+  },
+  {
+   "severity": "major",
+   "section": "4.2 item 3 (M8 post-filter) and L8",
+   "claim": "The stated reason for leaving role-3 SOLVED slots untouched in M8LO groups is wrong: the LSF solver finds role-3 and role-2 keys using role-1 bytes, so those slots still rest on role-1 bytes that protocol section 7 requires the eight-column margin for.",
+   "evidence": "lsf_joint docstring: the likelihood anchors on the nearest exact ACELP frame of role 0 or role 1 within 3 frames. Experiment on dev0448 counters 43679780 to 43679859 (77 groups, 65 live, shipped hidden_listen_v2 LSF stage, own mk_k2.py): XOR of ks[11..15] with 0x55 (role-1 key bytes made wrong) changed the role-3 key pair in 16 of 27 records and the role-2 key pair in 9 of 28; the confidence differs only at 1e-8 noise where the key is unchanged. About 2 percent of keyed groups are M8LO (11 of 506 in the Dec-4 dry run), so the effect is small but real, and 4.2 as written does not meet the protocol rule it cites.",
+   "change": "Either remove all SOLVED slots (roles 2 and 3) in M8LO groups in the post-filter, or state the dependence, apply the filter to role 3 as well, and list the residual as an explicit pending decision under L8 with the cost (about 2 percent of keyed groups)."
+  },
+  {
+   "severity": "major",
+   "section": "9.6 step 8 and 11.8",
+   "claim": "A repeat session after DISCARD or INCOMPLETE (and any new session after a FAIL) is not blind and not independent: key.json and selection.json of the first attempt are published after scoring and the repeat reuses the same excerpts.",
+   "evidence": "9.6 step 8 publishes key.json and selection.json after scoring regardless of the disposition; 11.8 allows one repeat after a DISCARD with a new SALT on the same excerpts; section 12 states arm identity is audible. A listener who has the key can recognise which clip is E (or FLOOR) in the repeat, so the repeat measures memory, not hearing; the same holds for a follow-up after a FAIL.",
+   "change": "Withhold key.json and selection.json of a DISCARDed or INCOMPLETE attempt until the repeat has been scored; state that a repeat or follow-up on identical excerpts is not independent evidence after a FAIL and is reported only as a descriptive second session; add the custody of keys after DISCARD or FAIL to L11."
+  },
+  {
+   "severity": "major",
+   "section": "2.2 items 1 and 3 (interface with ANALYSIS-SPEC 6.2 and 6.4)",
+   "claim": "The two specifications disagree: LISTEN refuses every conforming report.json, and it does not refuse partial frequencies that ANALYSIS-SPEC declares not measured.",
+   "evidence": "LISTEN 2.2 item 3 refuses a report.json lacking T_REF_MS, C_REF, W_MS, D_MS and ACCEPT_MARGIN; ANALYSIS-SPEC 6.2 (working tree) lists the report.json fields and none of these constants is among them. ANALYSIS-SPEC 6.4 marks frequencies with the 3 h stop rule (partial = true) as not measured and publishes no units or keys for them, while LISTEN 2.2 item 1 refuses only valid = false.",
+   "change": "Either add a constants object to the ANALYSIS-SPEC 6.2 report.json field list or move the constants check to a file both specs name (and update UT19); make 2.2 refuse partial = true as well, list such frequencies in selection.json as refused, and commit the ANALYSIS-SPEC change together with the freeze."
+  },
+  {
+   "severity": "minor",
+   "section": "LR1, 7.2, FC5",
+   "claim": "The LR1 numbers quoted in the text come from a different rule than the one written.",
+   "evidence": "LR1 says L_E is the mean square over the frames active in S. My implementation of that text (lr1.py) gives gain median 3.878 (11.77 dB), range 0.947 to 4.197, after-gain E minus S median +0.41 dB, p10 about 0, p90 +1.97, clamp and peak cap bind in 0 windows. The quoted 3.86, 0.95 to 4.23, +0.47 and p90 1.66 only come out when L_E is taken over E own active frames (3.864, 0.953 to 4.227), which is what the prototype dry2.py does; the prototype also hard-codes the peak-cap count as 0.",
+   "change": "Regenerate the quoted LR1 numbers from the written rule, or rewrite LR1 to say E own active frames and re-check B and UT that depend on it; compute the peak-cap count instead of hard-coding it."
+  },
+  {
+   "severity": "minor",
+   "section": "Appendix E and sections 11.2, 11.8, 13.3 (pending markers)",
+   "claim": "Inline pending-decision markers are missing for L2, L5 and L6 and a few conventions are inconsistent.",
+   "evidence": "Markers [PENDING DECISION] exist inline for L1, L3, L4, L7, L8, L9, L10, L11, L12 and L13 but L2, L5 and L6 are only referenced by id; the who column says owner and Mythos in L1 to L4 where L8 uses the convention token both; the floor type (frame-loss floor versus noise or low-pass) is a design choice not stated in the question text of L5; the contract names ANALYSIS-SPEC A1 (the 0.5 s margin) as an owner decision but LISTEN does not cross-reference it.",
+   "change": "Add the three inline markers with the Appendix E id; use the token both; add the floor type to L5 question text; add one sentence citing ANALYSIS-SPEC A1 next to the D = 4 s cutoff."
+  },
+  {
+   "severity": "minor",
+   "section": "6.9 step 2 and 9.4 step 1",
+   "claim": "N_BUILD_MIN is only checked before replacements, so after step 4 the total can fall below 10 and VF-S (4) and VI (6) cannot be disjoint.",
+   "evidence": "6.9 step 2 tests the minimum in pass 1; 9.4 step 1 draws perm[4:10] for VI and needs N >= 10; no rule is stated for N < 10 after near-silence or rail replacements.",
+   "change": "Re-check N_BUILD_MIN after the last replacement and refuse (NOT_MEASURED, no session) if it is violated, and add this to B5."
+  },
+  {
+   "severity": "minor",
+   "section": "3.3, 6.6, 9.4 step 3, UT5, 7.1 step 8",
+   "claim": "Undefined or contradictory small items.",
+   "evidence": "LSD is used in numbers and in UT5 (byte-equal panel CSVs) but never defined; the rms reference (32768) for the near-silence threshold in 6.6 is not stated; the kind sort order in 9.4 step 3 is implicit (lexicographic); 3.3 lists keyed_listen.decode among the imports but that function omits -no_delay_cmp (decode output differs from the flagged call, max abs sample difference 42594, same length) while 7.1 step 8 uses -no_delay_cmp.",
+   "change": "Define LSD with its formula, state 32768 and lexicographic ASCII order, and state that arm decodes call EVS_dec directly with -q -no_delay_cmp 32 and never keyed_listen.decode."
+  },
+  {
+   "severity": "minor",
+   "section": "L2 cost text and 11.6",
+   "claim": "The L2 cost text is miscounted.",
+   "evidence": "It says keep costs 20 to 27 of 60 trials; the number of E trials is N plus the excerpts in C_NOT_TESTED programmes, i.e. 20 to 40, and 27 is only the FC11 example; drop (40 trials) omits that C_NOT_TESTED programmes then have no test trial at all.",
+   "change": "Correct the L2 text to the 20 to 40 range with the formula and state the consequence for C_NOT_TESTED programmes."
+  },
+  {
+   "severity": "minor",
+   "section": "13.1 and B15, B16",
+   "claim": "The dry-run clause asks for all checks B1 to B16 but B15 and B16 need manifests and a custody commit that a dry run does not have.",
+   "evidence": "13.1 says all checks B1-B16; B15 and B16 compare against block manifests and the custody.json commit; no dry-run mode is defined.",
+   "change": "Name B1 to B14 for the dry run and state how B15 and B16 are exercised (synthetic custody commit in a temporary repository)."
+  },
+  {
+   "severity": "minor",
+   "section": "B16 and 13.3",
+   "claim": "B16 enforces only that the amendment precedes the custody.json commit, not that it precedes any registered render.",
+   "evidence": "Registered renders happen in 6.9 steps 3 to 5, before custody.json exists, so the claim in 13.3 (amendment before any registered excerpt is rendered) rests on a sentence.",
+   "change": "Add a log of render start times to the select output and have B16 compare the amendment commit time with the earliest registered render, or reorder so that no registered render precedes the amendment check."
+  },
+  {
+   "severity": "minor",
+   "section": "6.8 and 4.3",
+   "claim": "The rail test of C applies only if its T-C trial is not null, but C_TESTED is decided after the replacements.",
+   "evidence": "6.8 sets C_TESTED after step 4 replacements; the rail test in 9.5 conditions on non-null T-C; the text does not say that non-null means mask-based (B8) at that point.",
+   "change": "State that for the rail test of C non-null means the keep masks of S and C differ in the final selection, evaluated before C_TESTED is known."
+  },
+  {
+   "severity": "minor",
+   "section": "Section 0 and 4.1",
+   "claim": "An S5 group may have zero admitted units or missing phases, so the sentence that decoder PLC of a missing group never occurs inside an excerpt is slightly false.",
+   "evidence": "ANALYSIS-SPEC 4.2: S5 means 1 or 2 phases held; a group whose held phase has no admitted unit has no transport counter, and the padding rule fills it; the decoder then conceals it.",
+   "change": "Qualify the sentence (no S6 or S7 groups; S5 groups with no admitted unit are padded and concealed) and say that such padded groups are counted in the excerpt report."
+  },
+  {
+   "severity": "minor",
+   "section": "15 (FC7, FC14), 16 and ANALYSIS-SPEC line 1167",
+   "claim": "Evidence and sibling-document notes are uncommitted or stale and the solver cost depends on the content.",
+   "evidence": "FC7 input is uncommitted (acknowledged); on an ACELP-rich slice (dev0448 counters 43679780 to 43679859, 65 live groups) the LSF stage took about 75 s, about 1.15 s per live group, against 0.376 s on the quoted 579-group span (about 3x); the note at ANALYSIS-SPEC line 1167 still says LISTEN carries LAMBDA = 0.5 s and a different units layout; ANALYSIS-SPEC edits are uncommitted.",
+   "change": "Commit the FC7 input with the fixtures, give the solver budget as a range by ACELP density (or per live group with the worst case), update the line 1167 note, and commit the ANALYSIS-SPEC changes in the same freeze commit."
+  },
+  {
+   "severity": "minor",
+   "section": "13.3 pilot flow",
+   "claim": "Pilot clips for PF-S and PR reuse windows across kinds.",
+   "evidence": "The pilot list of 12 windows feeds more than one trial kind from the same window; this is a design note rather than an error and does not change any computed number.",
+   "change": "One sentence in 5.2 saying that pilot windows are reused across kinds on purpose."
+  }
+ ],
+ "rechecks": [
+  "Re-run pincheck on the final spec and the new closure rows (all pins equal, closure.py reports 0 unpinned repo modules, pystoi and threadpoolctl versions recorded)",
+  "Re-run lr1.py after the LR1 numbers are regenerated or the rule is rewritten, and compare with the quoted gain median, range, after-gain E minus S median and p90",
+  "Re-run an independent span-origin test with c_start lacking an admitted unit and confirm both a padded and a shifted implementation give identical samples under the new 7.1 text (cut offset, E ticks, FLOOR(S) slots)",
+  "Re-run the role-3 and role-2 perturbation (XOR of ks[11..15]) after the M8 post-filter text is changed and confirm no SOLVED slot in an M8LO group depends on role-1 bytes (or that the residual is declared and pended)",
+  "Re-check that the ANALYSIS-SPEC 6.2 report.json field list and LISTEN 2.2 refuse and accept the same reports, including partial=true and valid=false, by running a synthetic report through both text rules",
+  "Re-run gates.py, fc8.py, panel_mine.py, fc23.py, fc6.py, fc12.py, fc13.py, builder.py against any renumbered section or changed constant to confirm all expected-number tables still reproduce",
+  "Check the key and selection custody text for DISCARD and INCOMPLETE attempts (9.6 step 8, 11.8, L11) for blindness of the repeat",
+  "Check that every pending decision in Appendix E has an inline marker with the same id and that the who tokens use the convention",
+  "At stage 2: run the dry run of 13.1 on dev0448 with the generator, unit tests UT1 to UT20 and B1 to B14, and confirm solver timing on an ACELP-rich span"
+ ],
+ "pending_audit": "Appendix E lists L1 to L13, each with a question, recommendation and cost; inline markers exist in the body for L1, L3, L4, L7, L8, L9, L10, L11, L12 and L13 but are missing for L2 (does the E half stay after da5538d3), L5 (post-freeze amendment of gate values after the pilot) and L6 (programme-slot reservation and line wording), which are only referenced by id; the who column says owner and Mythos in L1 to L4 where the convention token is both; the L2 cost text is wrong (20 to 40 trials by formula, not 20 to 27, and C_NOT_TESTED programmes then lose their only test trial). Choices that are silently decided or not covered by a row: the floor type (frame-loss floor versus noise or low-pass) is not in the L5 question text; the A1 margin (ANALYSIS-SPEC 0.5 s versus the frozen 4 s cutoff) is named as an owner decision in the contract but is not cross-referenced in LISTEN; the role-3 and role-2 SOLVED dependence on role-1 bytes (finding M3) belongs under L8 and is not mentioned there; custody of keys after DISCARD or FAIL (finding M4) belongs under L11 and is not mentioned; thin programmes are never exempted (disclosed in D9, acceptable); CONDITION2_LISTEN can read PASS with zero C-tested programmes (covered in substance by L1); the choice of E own active frames versus S-active frames for LR1 (finding m1) is silently ambiguous. No choice of data-dependent thresholds is left to be made after seeing registered data except the one numbered amendment of 13.3, which is pended as L5.",
+ "escalate": [
+  "Owner or orchestrator: decide how M8LO groups treat role-3 and role-2 SOLVED slots (remove them, or accept and disclose the residual of about 2 percent of keyed groups), under L8",
+  "Owner or orchestrator: custody of key.json and selection.json after a DISCARD, INCOMPLETE or FAIL (withhold until the repeat is scored) and whether a repeat on identical excerpts counts as evidence at all, under L11",
+  "Owner: the A1 margin (0.5 s in ANALYSIS-SPEC versus the frozen literal D = 4 s with LAMBDA 0) needs an explicit cross-reference and sign-off",
+  "Orchestrator: add a constants object to the ANALYSIS-SPEC 6.2 report.json field list and a partial=true refusal to the interface contract, update the stale note at ANALYSIS-SPEC line 1167, and commit the ANALYSIS-SPEC edits together with the LISTEN freeze commit",
+  "Orchestrator: the pin set must be extended (8 unpinned modules, 2 package versions) before the freeze commit because two of them change arm E audio",
+  "Stage 2 is not started: the generator, unit tests UT1 to UT20, checks B1 to B16 and the 13.1 dry run do not exist yet and remain a freeze prerequisite"
+ ],
+ "evidence_file": "/tmp/claude-0/s/620788846405/scratchpad/rereview-listen/EVIDENCE.txt"
+}

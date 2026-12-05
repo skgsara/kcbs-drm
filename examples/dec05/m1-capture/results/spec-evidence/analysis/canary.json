@@ -1,0 +1,140 @@
+{
+ "E_checks": {
+  "E0": 119040,
+  "E_distinct": 2994,
+  "E_last": 57583360,
+  "records": 2994
+ },
+ "audit_canary": {
+  "groups": [
+   {
+    "accepted": true,
+    "choice": 0,
+    "counter": 44406093,
+    "ks": "419d9503a7ba501285af8cf3bcb8ab74",
+    "margin5": "52.61753463745117",
+    "margin8": "20.08597183227539",
+    "ncands": 6
+   },
+   {
+    "accepted": true,
+    "choice": 0,
+    "counter": 44406143,
+    "ks": "21857b46de091b441496b9d37cbd9e5e",
+    "margin5": "50.918792724609375",
+    "margin8": "7.927542686462402",
+    "ncands": 6
+   },
+   {
+    "accepted": true,
+    "choice": 0,
+    "counter": 44406179,
+    "ks": "f31ccc0d44f510266e54955124426fc9",
+    "margin5": "20.733238220214844",
+    "margin8": "20.733238220214844",
+    "ncands": 6
+   },
+   {
+    "accepted": true,
+    "choice": 0,
+    "counter": 44406245,
+    "ks": "0dac134626c224f8097aa736e802db8e",
+    "margin5": "12.272250175476074",
+    "margin8": "12.272250175476074",
+    "ncands": 6
+   },
+   {
+    "accepted": true,
+    "choice": 0,
+    "counter": 44406380,
+    "ks": "48ee6695267d88d52e10d1e56b5bec4e",
+    "margin5": "45.32988739013672",
+    "margin8": "9.507280349731445",
+    "ncands": 6
+   },
+   {
+    "accepted": true,
+    "choice": 0,
+    "counter": 44406418,
+    "ks": "f8b8a84e649989fcd63282a156f51951",
+    "margin5": "36.224491119384766",
+    "margin8": "30.17977523803711",
+    "ncands": 6
+   },
+   {
+    "accepted": true,
+    "choice": 0,
+    "counter": 44406458,
+    "ks": "aae84ba802f5c8ac2254d157f10f37db",
+    "margin5": "20.147361755371094",
+    "margin8": "20.147361755371094",
+    "ncands": 6
+   },
+   {
+    "accepted": true,
+    "choice": 0,
+    "counter": 44406525,
+    "ks": "a6443de9aa2b462bb89969d763e73c43",
+    "margin5": "14.019561767578125",
+    "margin8": "14.019561767578125",
+    "ncands": 6
+   },
+   {
+    "accepted": true,
+    "choice": 0,
+    "counter": 44406753,
+    "ks": "cd4cfb8be44dbfb6a7eb6efeb2583157",
+    "margin5": "55.69898223876953",
+    "margin8": "18.596302032470703",
+    "ncands": 6
+   },
+   {
+    "accepted": true,
+    "choice": 0,
+    "counter": 44406816,
+    "ks": "35c286df3c45c34d3ada1ef4a86076b7",
+    "margin5": "22.4090576171875",
+    "margin8": "17.630821228027344",
+    "ncands": 6
+   },
+   {
+    "accepted": true,
+    "choice": 0,
+    "counter": 44406977,
+    "ks": "bf8fbed43c9bd0dd9b6f5bdab16123b1",
+    "margin5": "47.562843322753906",
+    "margin8": "14.027082443237305",
+    "ncands": 6
+   },
+   {
+    "accepted": true,
+    "choice": 0,
+    "counter": 44407037,
+    "ks": "29aca31be227175854d86dc758d7d4a9",
+    "margin5": "46.003562927246094",
+    "margin8": "30.42193031311035",
+    "ncands": 6
+   }
+  ],
+  "n_complete": 249,
+  "rule": "12 complete groups of this cell, indices round(linspace(0, n_complete - 1, 12)) over the sorted complete counters; pass-1 style solve (solve_group, present all three, alternatives=6, prev_unit None), isolated audit of 3.6; compare every field exactly"
+ },
+ "cell": "jl1edu-6140-20261204T220059Z",
+ "cold_pass": "work/venv311/bin/python scripts/receive_drm_iq.py WAV OUT (default options)",
+ "data_unit_rows": 920,
+ "expected_sha256": {
+  "data_units_npz": "90d2bb97d12efb654bd2ee14b2d76eaf923e418fb97879f2061a350fbe14e1a9",
+  "msc_bin": "9b0e96a678ceb6cff833a16c79ef6e37f86ed49f81d5e9dff628a1fcfc6772cb"
+ },
+ "records": 2994,
+ "reproduced_2026_12_05": {
+  "cold_wall_s": 15.2,
+  "data_units_npz": "90d2bb97d12efb654bd2ee14b2d76eaf923e418fb97879f2061a350fbe14e1a9",
+  "msc_bin": "9b0e96a678ceb6cff833a16c79ef6e37f86ed49f81d5e9dff628a1fcfc6772cb",
+  "timing_wall_s": 15.1
+ },
+ "timing_pass": "QT_QPA_PLATFORM=offscreen KCBS_DUMP_MSC=PATH DREAM_FILE_OFFLINE=1 strace -f -y -s 0 -e trace=openat,read,pread64,write,lseek -o strace.log build/dream-src/dream -c 6 --sigsrate 48000 -m 1 -f WAV --mlciter 1",
+ "wav": "work/streams/probe-2000/iq/jl1edu-6140-20261204T220059Z.wav",
+ "wav_note": "development file, not tracked by git; the canary is refused if it is missing",
+ "wav_sha256": "0e4a4a38202422ab044e969f0a3bacc080b05d1fab858272b1f6b31ec697ee16"
+}
