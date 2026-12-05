@@ -31,6 +31,16 @@ better, 1.0 = clean) is the speech scale.
 > sounds good." **M2 stays an ongoing research goal**, and dedicated M2 solver spend (further TCX20 solver work,
 > roles 2–3, the two-signal mode) is **on hold**. Speech and the codec-free/key-free layers are unaffected by this.
 
+> **M1 freeze drafted + blind re-listen (owner, 2026-12-05 evening).** The M1 protocol is drafted for freeze:
+> [`M1-protocol-2026-12-05.md`](M1-protocol-2026-12-05.md) (DRAFT, pending owner sign-off + the registered
+> capture). It fixes M1 as a **live receiver at a 3-5 s playout latency**, reports coverage as three numbers
+> per class (received, keyed|received, committed|keyed), and -- because the owner's blind re-listen showed both
+> metrics rank the fallback arms opposite to the ear -- makes conditions 2-3 **listening checks** for fallback
+> arms (hidden reference + floor anchor in every listen, tie = pass, fine differences out of scope). The blind
+> re-listen ([`RELISTEN.md`](../examples/dec05/music/listen/RELISTEN.md)) also found the deployable committer
+> gives **no reliable audible benefit over conceal**, so it stays off by default. **Next build: the
+> two-receiver packet merge** (item 5 -- the coverage lever), then the registered capture.
+
 | class | share of frames | bar | where it stands today |
 |---|---|---|---|
 | **Role 0 (any class)** | 25% (1 slot in 4) | exact wherever the group is keyed | **met** where keyed: text-tail solver keys 93.8% of complete groups on sealed TEST, 0 adjudicated errors |
@@ -42,7 +52,10 @@ better, 1.0 = clean) is the speech scale.
 Two cross-cutting bars from the music-strategy consult, both required before any music claim ships upstream
 ([M1 definition](consult/mythos-music-strategy.md)): a **complete policy table** — every (role, family, key
 state, gap) cell has a named rule, no decoder default — and **never worse than the simple alternatives**
-(conceal-only, estimator-alone) on real-broadcast audio, on two metrics, with a blind listening check.
+(conceal-only, estimator-alone) on real-broadcast audio. The full conditions, folded with Mythos's keying
+reply and the owner's blind re-listen, are drafted for freeze in [`M1-protocol-2026-12-05.md`](M1-protocol-2026-12-05.md);
+note the "never worse" clause for fallback arms is judged by a blind listening check (hidden reference +
+floor anchor, tie = pass), not the metrics, which the re-listen showed rank the fallback arms opposite to the ear.
 
 ## The IQ-only pipeline, end to end
 
@@ -75,7 +88,9 @@ In priority order; the research detail and gates are in the [IQ-only roadmap](iq
    solver's music value, corrected ([`TCX20-POLICY.md`](../examples/dec05/music/ea/TCX20-POLICY.md)), is **~2–3
    points** off concealment at broadcast eligibility (role-1-only; roles 2–3 stopped; `j9` unverifiable), so this
    is **not** an M2 path. Per Mythos Q0, stop further TCX20 solver work; keep the committer off by default as an
-   opportunistic M1 commit, and move the barred-byte question to the Q8 listen + second metric.
+   opportunistic M1 commit, and move the barred-byte question to the Q8 listen + second metric. **Q8 listen done
+(blind, owner, 2026-12-05):** the deployable committer gave **no reliable audible benefit over conceal**
+([`RELISTEN.md`](../examples/dec05/music/listen/RELISTEN.md)), so it stays **off by default** in M1.
 3. **HQ whole-role recovery**: the `j0..j3` envelope beam is reliable (DEV out-of-fold top-1 99.4% at ≥9
    frames, margin gate ~33% at 0 wrong in-sample; [`Q1-DEV-2026-12-05.md`](../examples/dec04/hq-beam/Q1-DEV-2026-12-05.md)),
    but envelopes close only ~2–5% of the music gap. Next: build the G264 TCQ-termination gate (rebuild `work/h3`),
