@@ -1,6 +1,6 @@
 # Music coverage map · December 5
 
-A desk map of everything the repository knows about the transform words (TCX20 and HQ) of the hidden roles, written by a research workflow (six readers: TCX20, HQ, field map, targets, data, evidence; a synthesis; a critique) and checked against the repository where marked. Development reading only: nothing here is registered, and figures from spent data (November 27/28) are descriptive. Sealed TEST material, Session E and `contrib/kcbsdrm/reference|keys` were not read.
+A desk map of everything the repository knows about the transform words (TCX20 and HQ) of the hidden roles, written by a research workflow (six readers: TCX20, HQ, field map, targets, data, evidence; a synthesis; a critique, which did not deliver its review, so the independent review is the consult memo instead) and checked against the repository where marked. Development reading only: nothing here is registered, and figures from spent data (November 27/28) are descriptive. Sealed TEST material, Session E and `contrib/kcbsdrm/reference|keys` were not read.
 
 Companion notes: [prior art](../../../docs/prior-art-2026-12-05.md), [cross-airing identity](README.md).
 
