@@ -11,7 +11,10 @@ per group are the research frontier. This file is the top-level plan. Depth is i
 
 - [December 5 M1 build handoff](handoff-2026-12-05-m1-build.md) — **start here**: two-receiver merge and soft
   combining measured, gap-only listen (estimator retired as an M1 gap fill), clean-room core, scout rounds 1–2,
-  what is built and what is not.
+  what is built and what is not. Addendum (later the same day): the three analysis specs were revised twice and
+  independently re-reviewed (still WIP, not frozen), Mythos answered five questions on them
+  ([`consult/mythos-specs-reply-2026-12-05.md`](consult/mythos-specs-reply-2026-12-05.md)), and the one wrong
+  reflabel key was traced to a batch-audit effect ([`KEY-44406886.md`](../examples/dec05/reflabel/KEY-44406886.md)).
 - [December 5 night handoff](handoff-2026-12-05-night.md) — keying correction, blind re-listen,
   M1 freeze draft. Supersedes the evening handoff on the gap policy.
 - [December 5 evening handoff](handoff-2026-12-05-evening.md) — the music policy decisions (EA killed, E3 hybrid

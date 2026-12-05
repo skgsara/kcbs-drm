@@ -107,3 +107,31 @@ builder snapshots "WIP (unreviewed)". Commit by explicit path.
    block with `start_block.sh START END OUTDIR` (must not cross midnight UTC), run `watch.sh` in the background with
    a two-hourly fallback check, and do health checks only while recording.
 5. Soft combining stays a post-M1 offline candidate. M2 stays on hold.
+
+## Addendum (later on 2026-12-05): spec revisions, Mythos reply, the one wrong reflabel key
+
+Written after the sections above. Nothing here changes a registered result; no sealed path was opened.
+
+- **Analysis specs.** `ANALYSIS-SPEC.md`, `ROLE1-TRUTH-SPEC.md`, `LISTEN-SESSION-SPEC.md` were revised against their
+  stage-1 reviews and re-reviewed by fresh agents (all three "freeze with changes", no spec-level blocker), then a
+  cross-spec pass found 2 blockers (the `report.json` interface; the protocol-7 role-0 codec-gate audit had no
+  owner), 10 majors and a union of 42 pending decisions. All of it is in
+  `examples/dec05/m1-capture/spec-reviews/` (commit ae032394). A third revision round (stage 1c) was running when
+  this was written. The specs stay **WIP, not frozen**, until that round and a fresh check finish and the owner
+  has answered the decisions that are theirs.
+- **Mythos reply** on the five spec questions:
+  [`consult/mythos-specs-reply-2026-12-05.md`](consult/mythos-specs-reply-2026-12-05.md) (briefing:
+  `mythos-briefing-2026-12-05-specs.md`). Advice only. Main points: the 0-in-1,782 bound does not formally
+  transfer to the history-free gate (freeze the live rule as top key only, isolated audit, no fallback); the
+  role-1 headline is CRC-verified plus failures at group level with the cluster figure as a sensitivity line;
+  gating role-1 fill on the eight-column margin is conformance, not a policy change; the development-panel
+  reference is a listener check, not a broadcast reference, and the session must be labelled single listener,
+  aware of the hypotheses; drop the empty conceal-only half and keep the estimator half at about 8 to 10 trials.
+- **Counter 44406886** (the one wrong reflabel key, [`KEY-44406886.md`](../examples/dec05/reflabel/KEY-44406886.md)):
+  the batch harness took alternative candidate 1 because decoder state carries across groups in its single
+  audit call; in isolation the top candidate (margin 39.4) is audit-clean and its tail looks correct. The wrong-key
+  explanation is probable, not CRC-proven; the stored label and gfit could not be rechecked (reference data is not
+  in the container). The published "885 of 886" is unchanged until rescored by whoever holds the sealed data.
+- **Still pending from the list above:** scout rounds 3 and 4 (about 08:30 UTC on December 6), the owner's decisions
+  on the specs, the stage-2 build of the analysis pieces, the M8 gate in the shipped receiver (to be done as a
+  wrapper module, no pinned file edited), and the owner's go-ahead for any data-branch pack at the start of the night.
