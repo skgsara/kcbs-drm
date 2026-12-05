@@ -7,6 +7,10 @@ leaves to "freeze before the capture" is frozen by a commit that precedes the fi
 is input: capture both receivers at once, one music-heavy and one speech period chosen from the clear mode bytes,
 the streams alongside when up, more than one night. **Window, site and antenna are owner inputs.**
 
+> **Revision 2 (2026-12-05, same day).** The owner answered the six §7 questions; the answers and what this plan did
+> with them are in §7, the listening-session and monitoring designs are §8–§9. **The plan is still a draft until the
+> owner signs off revision 2 (§10); no recording starts before that.**
+
 > **Sign-off status: confirmed.** The repository records the M1 protocol as frozen by owner sign-off on 2026-12-05
 > (commits `9ae1c02`, `536a79d`; night handoff item 1 "DONE"). The session brief described it as awaiting sign-off;
 > the owner then confirmed in this session that they signed off, so the brief's wording was stale. That confirms the
@@ -39,13 +43,22 @@ floor anchor in every listen (protocol §2, §6).
 - **Recording:** the grid-aligned loops of amendment 3 (`examples/dec03/capture/amend3/record_loop_grid.sh`,
   `start_session_grid.sh`), 1,200 s cells, so one dropped connection costs one cell and both sites' cells pair. 48 kHz
   stereo I/Q, packet timing on.
-- **Band:** 6140 kHz is the proven path from Japan in the Dec-4 early-morning-KST window. Whether to add 3205 kHz
-  (the other band the protocol counts separately) is an **owner decision**: it doubles the sites' load, and I have
-  no measurement here of 3205 kHz reception quality on the intended nights. For reference only, the census's two DEV
-  captures differ: dev0448 (3205 kHz) held 44,082 hidden music words with 86 % gate-eligible, dev1246 (6140 kHz)
-  14,580 with 66 %; their durations are not compared here, so this says nothing about which band carries more music.
-- **Hours:** record the **whole** of each owner-chosen window (about 1.4 GB/h for two sites on one band; the
-  container has about 55 GB free). Programmes are then selected by a frozen rule from the clear mode bytes (§3);
+- **Band:** **both 6140 and 3205 kHz at once, at night** (owner, 2026-12-05: "it really depends on shortwave
+  propagation"). Four I/Q channels (2 sites × 2 bands), 0.7 GB per channel-hour. Every December session so far
+  recorded 6140 kHz only; **3205 kHz has never been recorded from either Japanese site**, so whether it is heard
+  there at all is unknown and is what the scout below tests. Counts are reported per frequency, never pooled (protocol §6).
+  For reference only: in the two March DEV captures (single recordings, different hours) the 5-minute windows
+  labelled music were 6 of 7 at 3205 kHz and 1 of 4 at 6140 kHz. That says nothing about December or about which
+  band is better from Japan.
+- **Scout (development data, not registered):** before the first registered block, at most about 1 h in total of
+  short probes (10 min per band per site at two or three hours of the night) to see which band is open at which
+  hour. The registered blocks are then fixed **in advance** as whole blocks (below); the scout only places them.
+  Windows are never trimmed after the fact: every recorded window is reported, music or not, so the received
+  coverage is not conditioned on good minutes.
+- **Hours:** record the **whole** of each pre-fixed block (2.8 GB/h for four channels; the container has about
+  52 GB free, so a 6 h block is about 17 GB and **at most two blocks fit before packing**). "Night" here is Korean
+  darkness (sunset about 17:15 KST, sunrise about 07:30 KST in December, i.e. about 08:15–22:30 UTC); 3205 kHz is
+  a night band and 6140 kHz also works near dawn and dusk. Programmes are then selected by a frozen rule from the clear mode bytes (§3);
   there is no live choosing that could be steered by outcome. The Dec-4 evidence is that 22:00–22:27 UTC was
   96–99 % ACELP; windows with transform content were at 21:55 UTC (559 TCX20 words) and 22:25 UTC. Which UTC hours
   carry music on a given night is **not known in advance**, so ≥ 2 nights and a window of several hours each is
@@ -68,8 +81,27 @@ otherwise `music-TCX-heavy` if TCX20 is ≥ 60 % of transform words, `music-HQ-h
   analysed; none is dropped for outcome.
 - Required: ≥ 3 programmes, ≥ 2 sessions (nights), ≥ 1 TCX-heavy and ≥ 1 HQ-heavy; the HQ share of transform words
   is reported per programme and per frequency.
-- **Owner decides:** the 50 % / 60 % / 2,000 / 10-min values. They are my proposal from the census word mix
-  (about 35 % ACELP / 35 % TCX20 / 27 % HQ across earlier broadcasts; an HQ-heavy re-encode was 56 % HQ), not frozen.
+- **Programme, made executable (revision 2).** The prose above left open how a programme gets its family. Rule now
+  in `mode_mix.py programmes()`: a programme is a **maximal run of ≥ 2 consecutive windows carrying the same music
+  label**; a speech, too-few-words or differently-labelled window ends the run. The 50 % / 60 % / 2,000 / 10-min
+  values are my recommendation to **keep** (owner asked for my opinion), from the March real-broadcast data:
+  - *music share 50 %:* the eleven 5-minute windows of the two DEV captures have transform shares (sorted) 0.29,
+    0.29, 0.41, 0.49, then 0.73, 0.83, 0.87, 0.89, 0.98, 1.00, 1.00: **no window lies between 0.49 and 0.73**, and
+    50 % sits in that gap near its low edge (the 0.49 window is a 34-group partial one). Any cut in the gap gives
+    the same labels; I would still keep the proposed 50 % rather than tune on eleven windows. (The March
+    Korean-receiver dumps agree: every full minute is 0 % or 100 %.)
+  - *family share 60 %:* HQ share of transform words runs 0.00, 0.00, 0.73, 0.47, 0.65, 0.39 over the six music
+    windows of the 3205 kHz capture. 0.60 (or 0.55) separates the two HQ-heavy windows from the mixed one; a cut of
+    0.50 would turn the 0.53-TCX window into a TCX-heavy one. A tiny sample, so I would not move it.
+  - *2,000 words:* a full 300 s window holds up to 15,000 words, so this is about 13 % reception; it only keeps the
+    label from resting on a handful of words. It does not make a window useful. Reception is reported per window anyway.
+  - **The real risk is the HQ-heavy requirement, not the thresholds.** In the 27 min 3205 kHz capture the two
+    HQ-heavy windows (0.73 and 0.65) are **separate single windows** (a mixed and a speech window sit between
+    them), so the ≥ 2-same-label rule yields **one TCX-heavy programme and zero HQ-heavy programmes** there. HQ-heavy
+    music does air; stretches of ≥ 10 min may be rare. The sample is one capture, so I will not tune the rule on it.
+    **If an HQ-heavy programme has not appeared after the planned nights, the protocol's condition 5 is not met and
+    the answer is more nights, not a lower threshold** — an openly numbered protocol amendment would be the owner's
+    call, never a quiet change to 60 %.
 
 ## 4. The committer bound as a by-product (optional)
 
@@ -81,7 +113,14 @@ Dec 4) × 50 groups/min. That gives **≈ 37 min of TCX-heavy music on air per s
 group carries TCX in role 1, so plan **≥ 60 min** of TCX-heavy airtime per session. If a night falls short, the
 committer simply stays off (it ships off regardless); that is not an M1 failure.
 
-## 5. Must be built and frozen BEFORE the first recording
+**Recommendation (owner asked for an opinion): do not pursue the bound as part of M1.** The committer ships off,
+so M1's condition 4 needs no bound, and the bar is expensive: ≥ 60 min of TCX-heavy airtime *per frequency and per
+capture*, i.e. about twice that over two bands, on top of whatever HQ-heavy airtime the HQ requirement already
+needs, and a TCX-heavy hour is not guaranteed on any night. Cost without a shipped feature. The counts
+(commits, wrong commits, truth-deleted accepts) are computed as a **by-product** and reported as they fall out; if
+the owner ever wants the committer on by default, that is a dedicated later capture with the airtime planned for it.
+
+## 5. Must be built and frozen BEFORE the capture is analysed (revision 2: recording may start earlier, §9)
 
 | piece | status | note |
 |---|---|---|
@@ -102,12 +141,73 @@ capture is not used to tune anything (the combiner, the gate, the thresholds, th
 Sealed `contrib/kcbsdrm/reference|keys` untouched; listener v3 frozen; no raw audio or I/Q in `main` (data branches
 only, with the owner's go-ahead).
 
-## 7. Decisions for the owner
+## 7. Owner replies (2026-12-05) and what the plan does with them
 
-1. (Resolved: the owner confirmed the M1 freeze sign-off in this session.)
-2. Bands (6140 only, or 6140 + 3205), the nightly windows and number of nights, and whether the two sites stay JL1EDU + Edogawa.
-3. The selection thresholds in §3 and the playout deadline D (§5).
-4. Whether to pursue the committer bound (§4) at all, given the committer ships off.
-5. Who listens, and how many arms: ≥ 20 excerpts × (shipped, conceal-only, estimator-alone, floor, reference) is a long
-   session; the protocol's rules (tie = pass) allow fewer arms per excerpt if the owner prefers.
-6. When recording may start and who watches the container.
+| # | question | owner's reply | outcome in this plan |
+|---|---|---|---|
+| 1 | M1 sign-off | confirmed | recorded (header) |
+| 2 | bands, nights | "depends on shortwave propagation, so if we can get better results from monitoring both of them at night, do it" | **both 6140 and 3205 kHz, at night** (§2); scout first; whole pre-fixed blocks; at least two nights, more if the HQ-heavy requirement is not met (§3) |
+| 3 | sites | "up to you to explore ... if you can find any online SDRs that work better, go for it" | JL1EDU + Edogawa stay the baseline; a public-listing survey is under way (results go to a short note, no connection to any new server before the owner's yes on the specific host) |
+| 4 | selection thresholds | "what's your opinion?" | **keep 50 % / 60 % / 2,000 / 10 min**, with the programme rule made executable (§3). The risk is HQ-heavy supply, not the cuts |
+| 5 | committer bound | "what's your opinion?" | **drop it as an M1 requirement**; counts as a by-product (§4) |
+| 6 | listening session | "wdym? what's your idea?" | §8 |
+| 7 | recording start, container | "you should monitor the container ... what's your idea?" | §9 |
+
+## 8. Listening session (what condition 2 and 3 ask the owner to do)
+
+The frozen protocol (§2, §6) turns "never worse" and "gaps measured" into a **blind listening check**: the shipped
+policy is compared by ear with conceal-only and with estimator-alone on real broadcast music, per programme. Someone has
+to listen; the repo cannot do it. My proposal is that **the owner listens**, as in the November re-listen
+(`examples/dec05/music/listen/RELISTEN.md`), but in a lighter form:
+
+- **Material.** ≥ 20 excerpts of ~8–10 s, chosen by a frozen rule (not by ear) from the selected music programmes,
+  at least a few per programme, concentrated on gap stretches where the arms differ. Played from the shipped
+  receiver's replay, so what is heard is what a listener would hear live.
+- **Format: pairs, not rankings.** Each trial plays two clips in random order; the answer is *first better /
+  second better / can't tell*. Every excerpt appears twice: shipped vs conceal-only, shipped vs estimator-alone.
+- **Validity trials inside the same session (protocol §2).** Reference vs floor anchor (reference must win), shipped vs
+  floor (floor must lose), reference vs shipped (reference should not lose), and identical-clip pairs (must be
+  "can't tell"). If the floor is not rejected or the reference not preferred, the session is discarded as too
+  coarse, exactly as written.
+- **Size.** 40 test trials + about 20 validity and identical trials = about 60 trials × about 25 s = about
+  25 min, in **two sittings** (fresh ears). The order is shuffled across programmes; the key is a file the owner
+  does not open until the answers are saved.
+- **Pass (protocol, unchanged):** the shipped policy fails only if the listener **prefers an alternative**; a tie
+  passes. The protocol does not say how many excerpts per programme that is. **Open decision for the owner, to be
+  made before listening:** my suggestion is a programme fails if the alternative is preferred in more excerpts
+  than the shipped policy is, with ties ignored, and every single preference for an alternative is listed by name
+  so it can be inspected. A stricter reading ("any preference fails") is also defensible; choose one.
+- **Not in the repo:** the WAV clips and the answer sheet never enter the repository; they are sent to the owner
+  as files, and only the answers (a small CSV) are committed.
+
+This is separate from the earlier, still-pending **gap-only estimator-vs-conceal listen on real content**
+(a development check, not registered; the kit is being prepared and will use the same pairs format).
+
+## 9. Starting and monitoring a recording
+
+What earlier sessions teach (`docs/handoff-2026-12-04.md`, `docs/handoff-2026-12-01.md`): the container restarted
+after 10–25 idle minutes with no background task; scheduled check-ins alone did not stop it; none occurred once a
+`run_in_background` watcher was kept running; a watcher's search patterns must live inside its script file.
+
+- **Watcher.** One `run_in_background` script (to be written and committed first, `examples/dec05/m1-capture/watch.sh`)
+  loops every 5 min and appends a status line: cells recorded per site and band, newest receipt age, free disk. It **exits, and so wakes me,** on: a site or band silent for more than
+  two grid periods, free disk under 10 GB, or all loops finished. Its search patterns live in the script, not on its
+  command line. A `send_later` check-in every 2 h is the fallback.
+- **Health checks only while recording.** File sizes and receipts only. **No mode-mix or decoding of a registered
+  block before the analysis pieces of §5 are committed**, so nothing is tuned on the capture. Recording itself may
+  begin before those pieces are built, which costs no frozen decision, but the two that must be frozen first
+  by commit are the programme rule (§3) and the playout deadline D.
+- **Grid loops** as in §2 (1,200 s cells, one dropped connection costs one cell).
+- **Packing.** The disk allows two blocks. Packing a night to a `data-*` branch needs the owner's go-ahead; I will
+  ask once, naming the branch and the size, **at the start of the night**, so the capture never waits on me.
+- **Start.** Not before the owner signs off revision 2 (§10). The container clock at the time of this note is 17:54 UTC
+  (02:54 KST), a little over four hours before Korean sunrise; a registered block starting tonight would be a partial
+  night. My preference is the first full Korean night after sign-off, with the scout at the beginning of it.
+
+## 10. What I need from the owner to start
+
+1. Sign-off on revision 2 of this plan (bands, nights, thresholds kept, committer bound dropped, listening format, watcher).
+2. The aggregation rule in §8 (one line).
+3. The yes (or no) to scout 3205 and 6140 kHz from JL1EDU and Edogawa for about 1 h in total, in the first night.
+4. Later, per host, the yes to any new receiver from the survey.
+5. At the start of each night, the go-ahead to pack to a named data branch.
