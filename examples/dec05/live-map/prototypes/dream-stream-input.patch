@@ -1,0 +1,47 @@
+--- a/src/util/FileTyper.cpp
++++ b/src/util/FileTyper.cpp
+@@ -29,6 +29,7 @@
+ #include <cstdio>
+ #include <cstdlib>
+ #include <cstring>
++#include <sys/stat.h>
+ 
+ #ifdef HAVE_LIBSNDFILE
+ # include <sndfile.h>
+@@ -54,6 +55,18 @@
+         s = str;
+     else
+         s = str.substr(0, n);
++    // KCBS_STREAM: never probe-open a pipe/stdin (each probe would consume and close it);
++    // treat raw I/Q extensions as PCM instead of falling through to the RSCI/pcap reader.
++    {
++        struct stat st;
++        if (s == "-" || (stat(s.c_str(), &st) == 0 && (S_ISFIFO(st.st_mode) || S_ISCHR(st.st_mode))))
++            return pcm;
++        size_t dot = s.rfind('.');
++        std::string ext = dot == string::npos ? string() : s.substr(dot + 1);
++        if (ext.size() >= 2 && (ext.compare(0, 2, "iq") == 0 || ext.compare(0, 2, "IQ") == 0 ||
++                                ext.compare(0, 2, "if") == 0 || ext.compare(0, 2, "IF") == 0))
++            return pcm;
++    }
+ #ifdef HAVE_LIBSNDFILE
+     SF_INFO info;
+     info.format=0;
+--- a/src/sound/audiofilein.cpp
++++ b/src/sound/audiofilein.cpp
+@@ -150,6 +150,15 @@
+         case fmt_raw_mono:
+         case fmt_raw_stereo:
+         case fmt_other:
++            if (!sfinfo.seekable)
++            {   /* KCBS_STREAM: pipe or stdin; libsndfile reads it sequentially */
++                if (iFileChannels < 1 || iFileChannels > 2)
++                {
++                    sf_close((SNDFILE*)pFileReceiver);
++                    pFileReceiver = nullptr;
++                }
++                break;
++            }
+             count = sf_seek((SNDFILE*)pFileReceiver, 1, SEEK_SET);
+             /* Must contain at least one sample, mono or stereo */
+             if (sf_error((SNDFILE*)pFileReceiver) || count != 1 || iFileChannels < 1 || iFileChannels > 2)

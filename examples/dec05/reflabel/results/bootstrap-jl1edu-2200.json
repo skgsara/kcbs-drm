@@ -1,0 +1,64 @@
+{
+ "score": "work/reflabel/score-jl1edu-2200.json",
+ "windows": 29,
+ "stretches": 15,
+ "hop_slots": 120,
+ "reps": 10000,
+ "ci95": {
+  "keyed": {
+   "mean": 0.4551,
+   "lo": 0.4233,
+   "hi": 0.4898
+  },
+  "base_g": {
+   "mean": 0.4728,
+   "lo": 0.4398,
+   "hi": 0.5071
+  },
+  "v3_gated": {
+   "mean": 0.6993,
+   "lo": 0.6644,
+   "hi": 0.7372
+  },
+  "v3_all": {
+   "mean": 0.6998,
+   "lo": 0.6643,
+   "hi": 0.7383
+  },
+  "shuffled": {
+   "mean": 0.3018,
+   "lo": 0.2814,
+   "hi": 0.3211
+  },
+  "label_lsf": {
+   "mean": 0.7013,
+   "lo": 0.6659,
+   "hi": 0.7394
+  },
+  "codec_ceiling": {
+   "mean": 0.9224,
+   "lo": 0.9095,
+   "hi": 0.9346
+  },
+  "shift5_keyed": {
+   "mean": 0.0129,
+   "lo": -0.0033,
+   "hi": 0.0281
+  },
+  "v3_gated-keyed": {
+   "mean": 0.2442,
+   "lo": 0.2285,
+   "hi": 0.2615
+  },
+  "codec_ceiling-v3_gated": {
+   "mean": 0.2231,
+   "lo": 0.1943,
+   "hi": 0.249
+  },
+  "label_lsf-v3_gated": {
+   "mean": 0.0019,
+   "lo": 0.0,
+   "hi": 0.0041
+  }
+ }
+}

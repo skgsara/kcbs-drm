@@ -1,0 +1,105 @@
+{
+ "validation": {
+  "records": 51,
+  "exact": 45,
+  "accepted": 42,
+  "accepted_exact": 42,
+  "accepted_wrong": 0,
+  "strict": 40,
+  "strict_wrong": 0,
+  "gated": 42,
+  "gated_wrong": 0,
+  "inv_rate_exact_mean": 0.01663003663003663,
+  "by_role": {
+   "0": {
+    "n": 25,
+    "exact": 22
+   },
+   "1": {
+    "n": 26,
+    "exact": 23
+   }
+  },
+  "min_margin_exact": 3.6789785249779356,
+  "wrong": [
+   {
+    "file": "labels-edo-6140-20261204T214752Z.npz",
+    "counter": 44406027,
+    "role": 1,
+    "nframes": 15,
+    "margin": 1.1,
+    "acc": false
+   },
+   {
+    "file": "labels-edo-6140-20261204T214752Z.npz",
+    "counter": 44406027,
+    "role": 0,
+    "nframes": 15,
+    "margin": 11.7,
+    "acc": false
+   },
+   {
+    "file": "labels-edo-6140-20261204T214752Z.npz",
+    "counter": 44406168,
+    "role": 1,
+    "nframes": 15,
+    "margin": 5.0,
+    "acc": false
+   },
+   {
+    "file": "labels-edo-6140-20261204T214752Z.npz",
+    "counter": 44406168,
+    "role": 0,
+    "nframes": 15,
+    "margin": 0.4,
+    "acc": false
+   },
+   {
+    "file": "labels-edo-6140-20261204T214752Z.npz",
+    "counter": 44406192,
+    "role": 1,
+    "nframes": 14,
+    "margin": 0.2,
+    "acc": false
+   },
+   {
+    "file": "labels-edo-6140-20261204T214752Z.npz",
+    "counter": 44406192,
+    "role": 0,
+    "nframes": 15,
+    "margin": 0.3,
+    "acc": false
+   }
+  ]
+ },
+ "hidden": {
+  "records": 51,
+  "accepted": 44,
+  "by_role": {
+   "2": {
+    "n": 26,
+    "accepted": 22
+   },
+   "3": {
+    "n": 25,
+    "accepted": 22
+   }
+  },
+  "strict": 42,
+  "inv_rate_accepted_mean": 0.009090909090909092,
+  "base_inv_accepted_mean": 0.31914352362369486,
+  "ber_rate_accepted_mean": 0.0,
+  "shift": [
+   0.0
+  ],
+  "unique_labels": 44,
+  "receiver_conflicts": 0,
+  "unique_groups_both_roles": 22,
+  "checked": 44,
+  "inv_rate_checked_mean": 0.009090909090909092,
+  "unique_labels_checked": 44,
+  "receiver_conflicts_checked": 0,
+  "gated": 44,
+  "unique_labels_gated": 44
+ }
+}
