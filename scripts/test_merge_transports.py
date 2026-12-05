@@ -136,6 +136,51 @@ class MergeTest(unittest.TestCase):
                 self.assertEqual(runs['old'][1], runs['new'][1], name)
                 self.assertEqual(runs['old'][2], runs['new'][2], name)
 
+    def test_invalid_rows_are_rejected_unlike_the_old_script(self):
+        """INTENDED: validation is stricter than the old script's (see the comment in merge_transports.py). A phase
+        outside 0..2, a du that is not uint8 or not 716 bytes, and a counter >= 2**32 raise ValueError; the old
+        script passed such rows through (each bad input is merged alone here: the old np.stack would fail on a mix
+        of du lengths, but not on one length). No transport receive_drm_iq.py writes has any of these."""
+        good_du = np.zeros((1, 716), np.uint8)
+        cases = {                                    # name: (counters, phases, du, does the old script pass it through?)
+            'phase 3': (np.array([7], np.uint32), np.array([3], np.uint8), good_du, True),
+            'phase 255': (np.array([7], np.uint32), np.array([255], np.uint8), good_du, True),
+            'du of 700 bytes': (np.array([7], np.uint32), np.array([1], np.uint8), np.zeros((1, 700), np.uint8), True),
+            'du of 717 bytes': (np.array([7], np.uint32), np.array([1], np.uint8), np.zeros((1, 717), np.uint8), True),
+            'du int16': (np.array([7], np.uint32), np.array([1], np.uint8), good_du.astype(np.int16), True),
+            'du uint16 x 358 (716 bytes)': (np.array([7], np.uint32), np.array([1], np.uint8),
+                                            np.zeros((1, 358), np.uint16), True),
+            'counter 2**32': (np.array([2**32], np.uint64), np.array([1], np.uint8), good_du, None),   # old: numpy-version dependent
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            old = tmp/'merge_old.py'
+            old.write_text(OLD_SOURCE)
+            for i, (name, (counters, phases, du_, old_passes)) in enumerate(cases.items()):
+                d = tmp/f'bad{i}'
+                d.mkdir()
+                np.savez(d/'data_units.npz', counters=counters, phases=phases, du=du_)
+                new = subprocess.run([sys.executable, str(SCRIPT), str(tmp/f'new{i}'), str(d)],
+                                     capture_output=True, text=True)
+                self.assertNotEqual(new.returncode, 0, name)
+                self.assertIn('ValueError', new.stderr, name)
+                self.assertFalse((tmp/f'new{i}'/'data_units.npz').exists(), name)       # nothing half-written
+                if old_passes:
+                    was = subprocess.run([sys.executable, str(old), str(tmp/f'old{i}'), str(d)],
+                                         capture_output=True, text=True)
+                    self.assertEqual(was.returncode, 0, (name, was.stderr))               # the old script let it through
+                    self.assertTrue((tmp/f'old{i}'/'data_units.npz').exists(), name)
+            # the boundary values that stay valid: phase 2, counters 0 and 2**32-1, still identical to the old script
+            edge = tmp/'edge'
+            edge.mkdir()
+            np.savez(edge/'data_units.npz', counters=np.array([0, 2**32 - 1, 2**31], np.uint32),
+                     phases=np.array([2, 0, 1], np.uint8), du=np.stack([np.full(716, v, np.uint8) for v in (1, 2, 3)]))
+            runs = [subprocess.run([sys.executable, str(sc), str(tmp/f'edge-{tag}'), str(edge)], check=True,
+                                   capture_output=True, text=True) for tag, sc in (('old', old), ('new', SCRIPT))]
+            self.assertEqual(runs[0].stdout, runs[1].stdout)
+            for name in ('merge.json', 'data_units.npz'):
+                self.assertEqual((tmp/'edge-old'/name).read_bytes(), (tmp/'edge-new'/name).read_bytes(), name)
+
     def test_refuses_existing_output(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)

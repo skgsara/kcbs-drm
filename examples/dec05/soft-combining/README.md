@@ -9,24 +9,70 @@ baseline union.
 
 ## Verdict
 
+**The kill is met under the published A0 alignment (+9.7 %, interval +6.8 to +13.2 %, straddles the bar) and not met under A0+A1 (+55.7 %); A1 is an addition of this study.** "Met" means the kill condition is satisfied, that is, soft combining would be DROPPED as a coverage lever (gain below +10 %); "not met" means it survives. The A0 reading is inconclusive on its own (0.3 point below the bar, interval reaching above it), and the A0+A1 reading stands or falls with A1, whose support is listed below and is weaker than a direct check.
+
 | Pair list | Units gained over U1 (pooled) | Ratio, 95 % block-bootstrap interval | +10 % kill |
 |---|---:|---|---|
-| **A0** (published alignment: rows paired through a CRC-valid packet that both receivers decoded) | 229 of 2,356 | **+9.7 %** (+6.8 % to +13.2 %) | **met on the point estimate**, by 0.3 point; the interval straddles the bar, so A0 alone is inconclusive. Of the 229, 117 come from plain packet pooling and 112 from the cells: **+4.8 %** (+3.1 % to +6.8 %), clearly below. |
-| **A0 + A1** (A1 = constant-offset fill between A0 anchors, validated below) | 1,312 of 2,356 | **+55.7 %** (+40.7 % to +74.6 %) | **not met**. Of the 1,312, 139 come from pooling and 1,173 from the cells: **+49.8 %** (+35.8 % to +68.2 %). |
+| **A0** (published alignment: rows paired through a CRC-valid packet that both receivers decoded) | 229 of 2,356 | **+9.7 %** (+6.8 % to +13.2 %) | **met** (soft combining would be dropped) on the point estimate, by 0.3 point; the interval straddles the bar, so A0 alone is inconclusive. Of the 229, 117 come from plain packet pooling and 112 from the cells: **+4.8 %** (+3.1 % to +6.8 %), clearly below. |
+| **A0 + A1** (A1 = constant-offset fill between A0 anchors, evidence below) | 1,312 of 2,356 | **+55.7 %** (+40.7 % to +74.6 %) | **not met** (soft combining survives). Of the 1,312, 139 come from pooling and 1,173 from the cells: **+49.8 %** (+35.8 % to +68.2 %). |
 
 The plan's prior ("more likely below +10 % than above") held for A0 and failed for A0 + A1. The reason is the one the
 plan itself named: A0 needs a packet that **both** receivers decoded, so it excludes the rows where one receiver lost
 everything, which is where cell combining helps most. A0 pairs 1,501 rows (about 35 % of the both-covered airtime at
-0.4 s per row); A1 adds 2,590 rows (60 %), so A0 + A1 pairs about 95 %. A1 is added by me and labelled as such; its pairing is validated three ways (leave-one-out 1,493 of
-1,493, shifted-peer controls 0 of 32,726 attempts, 3,700 of 4,091 aligned candidates CRC-valid) and every gained unit
-passes its own transmitted CRCs. Complete groups, which is what the key solver and the listener use, go from 643 to
-1,182 (+83.8 %) under A0 + A1, against 750 (+16.6 %) under A0. No coordinate carries different bytes in the two
-chronologies or against U1 (0 conflicts); 1,311 and 1,310 of the 1,312 gained units appear in the JL1EDU-left and
-Edogawa-left runs respectively.
+0.4 s per row); A1 adds 2,590 rows (60 %), so A0 + A1 pairs about 95 %. Every gained unit passes its own transmitted
+CRCs. Complete groups, which is what the key solver and the listener use, go from 643 to 1,182 (+83.8 %) under A0 + A1,
+against 750 (+16.6 %) under A0. No coordinate carries different bytes in the two chronologies or against U1 (0
+conflicts, counted on each chronology's own unit set before the union); 1,311 and 1,310 of the 1,312 gained units appear
+in the JL1EDU-left and Edogawa-left runs respectively.
+
+**What supports A1, and what does not.** A1 is added by me and labelled as such, and the pairing of an A1 row is an
+inference: A0 pairs the rows that share a witnessed valid packet, A1 fills the rows between two anchors at the anchors'
+constant offset.
+
+- The leave-one-out (1,493 of 1,493) is **tautological**, not a validation: each pair has a single constant row offset
+  (+1,935, -1,048, +1,968 and -1,055 rows), so predicting an anchor from its neighbours at that offset cannot miss. The
+  shifted-peer controls (0 of 32,726 attempts) test the soft candidate, not the alignment.
+- A1-only CRC validity: the cell candidate is a complete CRC-valid DU on **2,210 of the 2,590 A1 rows (85.3 %)**. The
+  "3,700 of 4,091" quoted under "Rows, packets and data units" includes the 1,501 A0 rows (1,490 valid). The rate
+  depends on the alignment (below, a wrong alignment gives 6 valid candidates in 8,182 rows) but it comes out of the
+  same decoder that is being evaluated; it is not an independent check of the pairing.
+- **There is no direct hard-packet check of A1**: no A1 row has a hard packet at the same ordinal at both receivers
+  (0 of 2,590 per chronology; 42 of them have a valid packet at both receivers, always at different ordinals), so no
+  packet that both receivers decoded confirms any A1 pair. By construction these are the rows A0 could not anchor.
+- Independent evidence found by the two reviewers and now computed by the driver (`a1-evidence`,
+  [results/a1-evidence.json](results/a1-evidence.json)):
+  1. (phase - row index) mod 3 is constant with **0 change points in all five recordings** (rows with a valid packet 0:
+     1,384 / 361 / 949 / 1,904 / 121; the phase is the DU's own byte, not a parser output), and the class difference of
+     each pair equals the A0 offset mod 3 in all four pairs.
+  2. 3 x counter + phase - row is **one value over all salvage provenance entries** of each recording (3,979 / 978 /
+     2,033 / 5,716 / 378 entries; the phase-0 entries alone, whose counter comes from the unit's own counter packet,
+     also give one value), and for each pair the two recordings' constants differ by exactly the A0 offset (+1,935,
+     -1,048, +1,968, -1,055). So no row was dropped or inserted between the rows the parser could place, in either
+     recording, unless a drop and an equal insertion fall between two consecutive placed rows.
+  3. Tail-fill coherence (the 48 tail bytes of a complete group have exactly one text-consistent fill candidate in
+     `tail_fill_audit.fill_candidates`): **38.4 % (207 of 539)** of the groups newly completed under A0 + A1, against
+     **37.3 % (240 of 643)** of U1's own groups, and 0 of 539 for shuffled negative controls (phase 0 of a group with
+     phases 1 and 2 of two other groups). Newly completed groups are as coherent as the receivers' own.
+  4. The whole-alignment negative control (section "Whole-alignment negative control"): the A0 + A1 list with a
+     random peer row or every peer row shifted by one credits 2 units (random, committed draw; 1 to 13 over 20 further
+     draws, never 0) and 0 units (+1 row), against 1,312 for the true list; it yields 6 and 0 valid soft candidates
+     against 7,400, and 2,802 and 3,033 refused rows against 0. A wrong alignment is rejected by the row rule and by
+     the candidate CRC, but it is **not** credited exactly 0 units.
+
+**A1 buffering latency.** A1 can fill a row only once the next anchor has arrived, because it needs both ends of the
+interval. The longest gaps between consecutive anchors are 64, 156, 138 and 50 rows (p1 to p4), up to 156 x 0.4 s =
+62 s (`max_anchor_gap_rows` in a1-evidence.json). So **A1 as built is an offline / archival result**. A causal variant
+(carry the last anchor's constant offset forward, no look-ahead) is untested; whether that offset stays valid until the
+next anchor arrives is the open question for any live use, and four pairs with one offset each cannot answer it.
 
 What this does not say: it does not say the live path should adopt cell combining (the plan's "survives" branch needs
 both receivers' cells in one place, about 142 kB/s per receiver as written by the observer, uncompressed, against 1.8 kB/s for the raw data units), and the
-baseline U1 is a single-pass union (next section), so the figure is against a weak baseline.
+baseline U1 is a single-pass union (next section), so the figure is against a weak baseline. How weak matters as a
+number, not a direction: if a stronger baseline already held x of the 1,312 gained units (and nothing else new), the
+A0 + A1 ratio would be (1,312 - x) / (2,356 + x), which falls below +10 % only if **x >= 979** (about 75 % of the
+gained units). The one stronger-receiver measurement I have, more MLC iterations on a single receiver, recovered only
+11 to 12 of the 1,067 soft-gain rows (supplementary section); other reception profiles and the reacquire pass are
+untested.
 
 ## What U1 is (read this before the ratios)
 
@@ -47,8 +93,9 @@ same SHA-256, and the salvaged units are the same sets with the same bytes
 So **every cold-pass unit is already in U1, U1c = U1 exactly**, and U1c is not an independent control: every U1c
 ratio below equals the U1 ratio (`gained_over_u1c` equals `gained_over_u1` in every pair file). The cold single-pass
 cells are exactly the pass that produced U1. The live default may add the `linear-time` (`mlciter=2`) and reacquire
-passes (`receive_drm_iq.py --additional-profiles`, `--reacquire`); those would enlarge U1 and can only shrink a
-relative gain. I did not run them. One partial check is below (extra MLC iterations on a single receiver).
+passes (`receive_drm_iq.py --additional-profiles`, `--reacquire`); those would enlarge U1 and lower the ratio, and
+whether that flips the verdict is a number, not a direction: see "What this does not say" for the flip condition. I did
+not run them. One partial check is below (extra MLC iterations on a single receiver).
 
 ## Headline tables
 
@@ -95,7 +142,10 @@ Per pair (A0 + A1) the cells-beyond-pool count is 274 / 648 / 189 / 62 for p1 to
 CRC-valid row of one receiver and only received a counter and phase because a recovered neighbour completed a 0/1/2 run
 in the parser (227 of the 1,173 under A0 + A1; the Nov-28 Yokohama chronology shows the same effect). Units whose bytes
 sit at another coordinate of U1 (a displaced copy): 0. Coordinates carrying other bytes than U1 (conflicts): 0, between
-receivers, between runs, and between soft and U1. Units gained over U2 as complete groups: 475 under A0 + A1, 49 under A0.
+receivers, between runs, and between soft and U1. The live check is `conflicts.soft_vs_u1_or_between_runs` (the union's
+own conflict list); `soft_coordinate_carrying_other_bytes_than_u1` and `per_run.soft_conflicts_with_u1` are computed
+from each chronology's unmerged unit set against U1 (an earlier version of the driver counted them after the union,
+where U1 wins and they are 0 by construction; the values did not change). Units gained over U2 as complete groups: 475 under A0 + A1, 49 under A0.
 
 Per chronology (pooled, A0 + A1): left = JL1EDU gains 1,311 over U1 (1,173 beyond the pool), left = Edogawa gains 1,310
 (1,173 beyond the pool); under A0, 186 and 202 (96 and 97 beyond the pool). The union of the two runs adds 1 to 2 units
@@ -117,7 +167,8 @@ A0 only: 414 / 735 / 258 / 94 rows paired, all with a packet decoded by both rec
 here are row-level counts on the paired rows, not units with coordinates.
 
 Of the 2,590 A1 rows per chronology, 42 have a packet decoded by both receivers, 2,011 by exactly one, 537 by neither.
-The cell candidate is a complete CRC-valid DU on 3,700 of the 4,091 paired rows. 1,067 rows per chronology end in
+The cell candidate is a complete CRC-valid DU on 3,700 of the 4,091 paired rows: 1,490 of the 1,501 A0 rows and
+**2,210 of the 2,590 A1 rows (85.3 %)**. 1,067 rows per chronology end in
 `soft_gain` (949 of them with a coordinate assigned by the parser); 301 of those had no valid packet at either receiver
 (four soft-added packets), 167 gained three, 217 two, 382 one. 217 rows were refused as `unconfirmed_soft_packets`
 (soft packets with a valid packet CRC but no valid whole-DU CRC). Skip reasons from `soft_candidates` on the headline
@@ -138,9 +189,13 @@ nowhere. Validation before use, leave-one-out over interior A0 pairs (remove eac
 | p4 | 94 | 121 | 42.0 % | 92 / 92 | 0 |
 | pooled | 1,501 | 2,590 | 60.5 % (1,036 s of 1,714 s at 0.4 s per row) | **1,493 / 1,493 (100 %)** | 0 |
 
-(Same figures for the Edogawa-left chronology; `results/alignment.json`.) Because each pair has a single offset, the
-leave-one-out validates a constant offset at the anchors only; the controls and the CRC validity of the aligned
-candidates are the evidence for the rows between them. A wrong pairing cannot create a unit (the DU CRC would fail).
+(Same figures for the Edogawa-left chronology; `results/alignment.json`.) The leave-one-out is **tautological** here:
+each pair has a single constant row offset (+1,935, -1,048, +1,968, -1,055 rows), so predicting an anchor from its
+neighbours at that offset cannot miss, and 1,493 of 1,493 says nothing beyond "there is one offset at the anchors". It
+is not evidence about the rows between the anchors; "What supports A1, and what does not" under the Verdict and the
+negative control below are. A wrong pairing cannot create a unit with false content except through a false CRC accept
+(bound below); it can still move genuine packets onto a wrong row and have the parser credit a few units (negative
+control below).
 
 ## Controls and false-accept arithmetic
 
@@ -158,9 +213,54 @@ valid DU here: the Nov-28 calibration finding (a wrong block can return a displa
 control counting rule is in the addendum (item 3). Hard decisions preserved: `build_output` raises if any CRC-valid
 left packet changes, in every run; it never raised.
 
-False accepts: a soft candidate must pass a packet CRC16 and the whole-DU CRC16, 2^-32 per attempt for one added
-packet (less for more). Attempts: 8,182 (A0 + A1, both chronologies) and 3,002 (A0, a subset of the same rows), 32,726 in the A0 + A1 controls.
-Expected false accepts: 1.9e-6 for the A0 + A1 headline, 7.6e-6 for its controls; observed 0 in the controls.
+False accepts: a soft candidate enters a row only through the packet slots it adds (at most four per row), each of which
+must pass its packet CRC16, and the whole-DU CRC16 must then pass: at most **4 x 2^-32 per attempt** (four packet slots,
+9.3e-10). Attempts: 8,182 (A0 + A1, both chronologies) and 3,002 (A0, a subset of the same rows), 32,726 in the A0 + A1
+controls. Expected false accepts: **at most 7.6e-6 over the 8,182 headline attempts** (A0 + A1; 2.8e-6 for the 3,002 A0
+attempts) and at most 3.0e-5 over the 32,726 control attempts; observed 0 in the controls. (The first version of this
+page said 2^-32 per attempt and 1.9e-6; that counted one packet slot.)
+
+## Whole-alignment negative control
+
+Added after review (not in PLAN.md; `soft_dec04.py alignment-control`, [results/alignment-negative-control.json](results/alignment-negative-control.json)).
+The A0 + A1 pair list is broken on purpose and pushed through the headline pipeline: the same pair list feeds the hard
+pool and the soft path (`resolve_row`, frozen `soft_candidates`), the repo parser assigns coordinates, the dumps are
+restricted to both-covered counters, united with U1 and counted over U1 exactly as the headline counts them. Modes:
+`true` (positive control: must reproduce the headline and the run dumps), `random_peer` (every left row paired with a
+random other peer row that has a bound soft block; fixed seed per pair and chronology) and `offset_plus1` (every peer
+row + 1, for both paths). Pooled over four pairs and both chronologies:
+
+| pair list | rows tested | valid whole-DU soft candidates (bytes in neither receiver's data) | rows refused by `resolve_row`, hard pool / soft | units credited over U1, hard pool / soft (soft, bytes in neither receiver's data) | coordinates carrying other bytes than U1, hard / soft | left-receiver units lost, hard / soft |
+|---|---:|---:|---:|---:|---:|---:|
+| true | 8,182 | 7,400 (2,856) | 0 / 0 | 139 / **1,312** (1,312) | 0 / 0 | 0 / 0 |
+| random peer row | 8,182 | 6 (0) | 2,802 / 2,803 | 2 / 2 (1) | 6 / 6 | 6 / 6 |
+| every peer row + 1 | 8,180 | 0 (0) | 3,033 / 3,035 | 0 / 0 (0) | 0 / 0 | 0 / 0 |
+
+- The positive control holds: the true list through this code path gives 139 and 1,312 over U1, and all 16
+  hard and soft dumps (four pairs, two chronologies) have the SHA-256 recorded in the run files.
+- The **conflict counter trips**: a refused row is one whose status is not `hard_pool`, `soft_gain` or
+  `unconfirmed_soft_packets` (random: 2,779 `independent_packet_conflict`, 23 `hard_union_du_crc_failed`, 1
+  `crc_valid_wrong_header`; the true list has none). Under the random alignment the parser also loses 6 units the left
+  receiver had on its own and reports 6 coordinates with other bytes than U1.
+- **The credited units are not 0 under the random alignment.** The committed draw credits 2 units in the hard pool and in
+  the soft path (soft adds nothing over the hard pool), 1 of them with bytes in neither receiver's data. Twenty
+  further random draws (hard pool only, the soft path is not decoded there) credit 1 to 13 units (median 7), 1 to 7 of
+  them with new bytes, and none credits 0; every draw refuses 2,738 to 2,859 rows. I traced the two units of the
+  committed draw by hand (a throwaway script, not in the repository): one is a complete CRC-valid DU of the other
+  receiver copied onto an empty row whose slot in the parser's 0/1/2 run happens to be the DU's own phase (a displaced
+  copy, bytes already in a receiver's data); the other is a correct DU whose packets were spread over two left rows,
+  the second of which received the missing packet because the random pick was the true partner of the first (the parser
+  merges the packets of one coordinate across rows). Neither is a false CRC accept (bound 3.0e-5 over all control
+  attempts). So the "0 credited units" that a reviewer's own run of this control gave for a random alignment was one
+  draw (a different seed), not a property of the pipeline; the +1 shift is a single deterministic list and credits 0.
+- What the control does show: a wrong alignment is told apart by 1,312 against at most 13 credited units (about 1 %), 7,400
+  against 6 valid candidates, and 0 against about 2,800 refused rows; it does not show that the credit metric is
+  exactly 0 under a wrong alignment, and it says nothing about individual A1 pairs (the true list's A1 rows have no
+  packet at a shared ordinal, so they can neither conflict nor confirm; under the broken lists a refusal needs both
+  rows of a pair to hold a valid packet at one ordinal with different bytes). It leaves the headline untouched: the headline pools only rows paired by A0 or
+  A1 at the one offset that the other evidence supports. For A0 alone note that the point estimate is 7 units
+  (0.3 point) below the bar; the A0 rows are witnessed pairs (0 refused rows in the A0 run), so the wrong-alignment
+  floor does not enter the A0 count, but the margin is of the same size as that floor.
 
 ## Validation of the driver on November 28
 
@@ -188,15 +288,18 @@ artefact, at least for this decoder. It does not test other Dream reception prof
 ## Caveats
 
 - **Baseline.** U1 is the single `wiener`, `mlciter=1` pass, identical to the cold pass (above). A multi-profile live
-  receiver would hold more of the A1 rows and shrink the relative gain by an amount I did not measure.
+  receiver would hold some of the gained units already. The A0 + A1 ratio stays at or above +10 % unless a stronger
+  baseline already holds at least 979 of the 1,312 gained units (flip condition under "What this does not say"); the
+  only measurement I have of a stronger single receiver (more MLC iterations) recovered 11 to 12 of the 1,067 rows.
 - **Cold single-pass cells.** Cells come from the published cold configuration, one pass per recording; the full
   transports in U1 are the same pass, so there is no multi-pass advantage in U1 (the reverse of what the task text assumed).
 - **Both receivers are in the Tokyo area** and sampled the same transmission within a single evening (22:00 to 22:30 UTC
   on December 4). Their fades are partly common; the measured diversity gain is what that geometry gives, not what
   distant receivers would give. One evening of development data; nothing here is a registered result.
 - **A1 is mine** (plan: "added here, labelled as such"). It relies on neither receiver dropping a row between anchors;
-  in these four pairs a single offset holds throughout. A live implementation needs anchors often enough to notice a
-  drop; the plan's A0-only reading (+9.7 %) is the safe lower bound.
+  in these four pairs a single offset holds throughout, and the evidence that it holds between the anchors is indirect
+  (see "What supports A1"). A1 also needs the NEXT anchor, so it is an offline result (buffering latency below); a live
+  implementation needs anchors often enough to notice a drop; the plan's A0-only reading (+9.7 %) is the safe lower bound.
 - **Coordinates are assigned on one chronology** by the repo's parser; 227 of the 1,173 beyond-pool units are
   coordinate-only (bytes already present). The "bytes new" counts are the conservative reading (+40.2 %).
 - **Cost of the live variant.** Cells must reach one place: `cells.bin` is 170 MB per 20 min per receiver (about
@@ -216,35 +319,68 @@ artefact, at least for this decoder. It does not test other Dream reception prof
    script was edited.
 5. `crosscheck`: pooled counts recomputed with plain set arithmetic straight from the salvage outputs, with the
    both-covered window re-derived per unit from the receipts, equal `headline.json` exactly (`results/crosscheck.json`).
+   **Scope: the aggregation arithmetic and the window logic only.** It re-reads the salvage outputs of the runs; it does
+   not re-run or re-check the combine, `resolve_row`, parser or salvage pipeline that produced them (the Nov-28
+   validation, the controls and the reviewers' independent reruns are what cover that). Each chronology is now compared
+   with U1 and with the other chronology separately; the first version merged them with `dict.update`, so the second
+   overwrote the first and a disagreement in the first could not show.
 6. The supplementary MLC-iteration check is outside the plan and labelled as such.
 7. No driver defect was found after the headline run, so nothing was re-run. The four pairs ran with one version of
    the run path (p4 first as a smoke test, then p1 to p3 with the same code). The "bytes new" classification and the
    second Nov-28 chronology were added to the aggregator and the validation before any pair was aggregated, and
    `crosscheck` and the supplementary check after; none of these touches a rule, a window or the combiner.
+8. **Pre-registration rests on timestamps for the addendum.** `PLAN.md` was committed (e03079c4, 17:31:36) before any
+   December-4 cell trace existed. `PLAN-addendum.md` was not: it was committed in a9d2c4b8 at 17:56:32, after the runs.
+   That it was fixed before the headline rests on file timestamps only: the addendum's mtime is 17:46:01, the first
+   December-4 soft output (`work/soft-out/p4/left-jl/A0/soft/msc.bin`) was written at 17:46:06 and the first
+   `run.json` at 17:46:21. File times can be set by hand and are not a registration; treat the addendum's readings as
+   the builder's account supported by those times. The driver also changed after the runs (git history of
+   `soft_dec04.py`: 85847b29 before them, a9d2c4b8 and 4fc06b78 after), see item 7 for what.
+9. **Revision after review (this revision).** No headline number changed (`aggregate` was re-run; every headline field
+   and every `pair-*.json` field other than the ones named here is identical). Changed: (a) the two conflict
+   diagnostics now compare each chronology's unmerged unit set with U1 (values unchanged, 0); (b) the false-accept
+   bound is `4 x 2^-32` per attempt, so `false_accept.probability_per_attempt`, `false_accept.expected_false_accepts`
+   and `controls_expected_false_accepts` in `headline.json` changed (a new `false_accept.packet_slots` field) and no
+   other field did; (c) `crosscheck` compares chronologies separately and says what it covers (new fields
+   `scope` and `byte_disagreements_between_chronologies`); (d) new subcommands `alignment-control` and `a1-evidence`
+   with new result files (the control does NOT credit 0 units under a random alignment: 2 on the committed draw, 1 to
+   13 on 20 more; see "Whole-alignment negative control"); (e) 12 new unit tests; (f) this README. `PLAN.md` and `PLAN-addendum.md` are untouched; the
+   addendum's statements that more passes "could only shrink a relative soft gain" and that the false-accept
+   probability is "bounded by 2^-32" are superseded here (flip condition; 4 x 2^-32) and left as written because it
+   is a pre-registration text.
 
 ## Files and reproduction
 
 | File | What |
 |---|---|
-| `soft_dec04.py` | the driver: `validate-nov28`, `sanity`, `run`, `aggregate`, `crosscheck`, `supplement-iterations` |
-| `test_soft_dec04.py` | 23 unit tests on synthetic data (A1 fill, windows, unit counting, ratio and bootstrap, build_output, parser round trip, shifted candidates) |
+| `soft_dec04.py` | the driver: `validate-nov28`, `sanity`, `run`, `aggregate`, `crosscheck`, `supplement-iterations`, `alignment-control`, `a1-evidence` |
+| `test_soft_dec04.py` | 35 unit tests on synthetic data (A1 fill, windows, unit counting, ratio and bootstrap, build_output, parser round trip, shifted candidates, unmerged conflicts, crosscheck, whole-alignment control, A1 evidence) |
 | `PLAN.md`, `PLAN-addendum.md` | the frozen plan; the readings fixed before the headline |
 | `results/headline.json` | pooled and per-pair tables for A0 and A0 + A1, bootstrap, kill statements, controls, rows, skip reasons |
 | `results/pair-p{1..4}-{A0,A01}.json` | per-pair detail including the gained coordinates |
 | `results/alignment.json` | A0, A1, leave-one-out, airtime shares |
+| `results/alignment-negative-control.json` | the whole-alignment negative control (random peer row, +1 row), per pair and chronology |
+| `results/a1-evidence.json` | phase-mod-3, counter constants, anchor gaps, A1-row packet overlap, tail-fill coherence |
 | `results/sanity-u1c-vs-u1.json`, `validation-nov28.json`, `crosscheck.json`, `supplement-mlc-iterations.json` | the checks above |
 
 Heavy outputs (combined MSC dumps, transports) are in `work/soft-out/`, not in the repository.
 
 ```sh
 py=work/venv311/bin/python; d=examples/dec05/soft-combining
-$py $d/test_soft_dec04.py                      # 23 tests
+$py $d/test_soft_dec04.py                      # 35 tests
 $py $d/soft_dec04.py validate-nov28            # reproduces fusion/metrics.json from the replayed traces
 $py $d/soft_dec04.py sanity                    # U1c versus U1
 nice -n 10 $py $d/soft_dec04.py run            # four pairs, both chronologies, controls (about 10 min)
 $py $d/soft_dec04.py aggregate && $py $d/soft_dec04.py crosscheck
 nice -n 10 $py $d/soft_dec04.py supplement-iterations
+nice -n 10 $py $d/soft_dec04.py alignment-control   # about 5 min; --only p4 writes work/soft-out/alignment-control-partial.json
+$py $d/soft_dec04.py a1-evidence
 ```
+
+Status of these files: everything in this folder is committed, in WIP snapshot commits whose messages say
+"unreviewed" (`PLAN.md` e03079c4; driver 85847b29, ca97271e, a9d2c4b8, 4fc06b78; tests, addendum and the first results
+a9d2c4b8; README and results 4fc06b78). They are committed, not reviewed as separate commits; two independent
+reviewers reproduced the numbers byte for byte, and this revision is the follow-up to their findings.
 
 Inputs: `work/soft/<name>/{msc.bin,cells.bin}` (cold single-pass observer traces, pinned Dream with
 `dream-msc-observer.patch`), `work/reflabel/keyed/<name>/rx/transport/data_units.npz` (U1), receipts in

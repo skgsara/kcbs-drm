@@ -302,5 +302,172 @@ class DriverTests(unittest.TestCase):
         self.assertEqual((result, failures), ({}, {0: "standalone_hard_decision_mismatch"}))
 
 
+class ConflictAndCrosscheckTests(unittest.TestCase):
+    def test_conflicts_are_found_before_the_union(self):
+        u1 = {(1, 0): b"y", (1, 1): b"p"}
+        runs = {"left-jl": {(1, 0): b"OTHER", (2, 0): b"n"}, "left-edo": {(1, 0): b"y", (1, 1): b"p"}}
+        per_run, union = sd.unmerged_conflicts(u1, runs)
+        self.assertEqual(per_run, {"left-jl": [(1, 0)], "left-edo": []})
+        self.assertEqual(union, [(1, 0)])
+        # the merged route cannot see it: U1 wins in union_units, so gained(u1, merged) has no conflict by construction
+        merged, listed = sd.union_units(u1, *runs.values())
+        self.assertEqual(sd.gained(u1, merged)[1], [])
+        self.assertEqual(listed, [(1, 0)])             # only the union's own conflict list is live
+        self.assertEqual(sd.unmerged_conflicts(u1, {}), ({}, []))
+
+    def test_crosscheck_compares_each_chronology_with_u1_and_with_each_other(self):
+        u1 = {(10, 0): b"y", (10, 1): b"p", (10, 2): b"q"}
+        agree = {(10, 0): b"y", (11, 0): b"a"}
+        clean = sd.crosscheck_counts(u1, {"left-jl": agree, "left-edo": dict(agree)}, {"left-jl": {}, "left-edo": {}})
+        self.assertEqual((clean["byte_disagreements_with_u1"], clean["byte_disagreements_between_chronologies"]), (0, 0))
+        self.assertEqual((clean["covered_units_u1"], clean["soft"], clean["gained_over_u1"]), (3, 4, 1))
+        self.assertEqual((clean["complete_groups_u1"], clean["complete_groups_soft"]), (1, 1))
+        # the first chronology disagrees with U1, the second one agrees: dict.update would have let the second overwrite
+        first_wrong = sd.crosscheck_counts(u1, {"left-jl": {(10, 0): b"OTHER"}, "left-edo": {(10, 0): b"y"}}, {})
+        self.assertEqual(first_wrong["byte_disagreements_with_u1"], 1)
+        self.assertEqual(first_wrong["byte_disagreements_between_chronologies"], 1)
+        # the two chronologies disagree on a coordinate U1 does not have
+        between = sd.crosscheck_counts(u1, {"left-jl": {(12, 0): b"a"}, "left-edo": {(12, 0): b"b"}}, {})
+        self.assertEqual((between["byte_disagreements_with_u1"], between["byte_disagreements_between_chronologies"]), (0, 1))
+        hard = sd.crosscheck_counts(u1, {"left-jl": {(13, 0): b"a"}, "left-edo": {}}, {"left-jl": {(13, 0): b"a"}, "left-edo": {}})
+        self.assertEqual((hard["gained_over_u1"], hard["gained_over_u2"]), (1, 0))
+
+    def test_false_accept_bound_is_four_packet_slots(self):
+        self.assertEqual(sd.FALSE_ACCEPT, 4 * 2.0 ** -32)
+        self.assertAlmostEqual(8182 * sd.FALSE_ACCEPT, 7.62e-6, places=8)
+
+
+class AlignmentControlTests(unittest.TestCase):
+    def setUp(self):
+        # distinct bodies in every packet, so that a wrong peer row can never agree with the true one by accident
+        self.du = [make_du(500 + i // 3, i % 3, fill=29 * i + 3) for i in range(6)]
+        self.rows = [row_of(d) for d in self.du]
+
+    def test_random_peer_pairs_never_keep_the_true_partner_and_are_seeded(self):
+        pairs = [(i, i + 100) for i in range(60)]
+        got = sd.random_peer_pairs(pairs, range(100, 160), 7)
+        self.assertEqual([li for li, _ in got], [li for li, _ in pairs])
+        self.assertTrue(all(ri != true and 100 <= ri < 160 for (_, ri), (_, true) in zip(got, pairs)))
+        self.assertEqual(got, sd.random_peer_pairs(pairs, range(100, 160), 7))
+        self.assertNotEqual(got, sd.random_peer_pairs(pairs, range(100, 160), 8))
+        self.assertEqual(sd.random_peer_pairs([(0, 5)], {4, 5}, 1), [(0, 4)])
+        with self.assertRaises(ValueError):
+            sd.random_peer_pairs(pairs, [100], 1)
+
+    def test_offset_pairs_shift_the_whole_alignment_and_drop_the_edge(self):
+        self.assertEqual(sd.offset_pairs([(0, 0), (1, 3), (2, 4)], 1, 5), [(0, 1), (1, 4)])
+        self.assertEqual(sd.offset_pairs([(0, 0), (1, 3)], -1, 5), [(1, 2)])
+        variants = sd.alignment_variants([(0, 1), (1, 2), (2, 3)], {1, 2, 3, 4}, 5, [1, 2, 3])
+        self.assertEqual(set(variants), set(sd.CONTROL_MODES))
+        self.assertEqual((variants["true"], variants["offset_plus1"]), ([(0, 1), (1, 2), (2, 3)], [(0, 2), (1, 3), (2, 4)]))
+
+    def test_a_broken_alignment_credits_nothing_and_trips_the_conflict_counter(self):
+        left = [lose(r, 0, 1) for r in self.rows]          # packets 2, 3 only
+        right = [lose(r, 3) for r in self.rows]            # packets 0, 1, 2
+        n = len(self.rows)
+        true_pairs = [(i, i) for i in range(n)]
+        broken = {"offset_plus1": [(i, (i + 1) % n) for i in range(n)],
+                  "random_peer": sd.random_peer_pairs(true_pairs, range(n), 11)}
+        with TemporaryDirectory() as directory:
+            good = sd.control_outputs(left, right, true_pairs, None, Path(directory) / "true")
+            for name in ("hard", "soft"):
+                self.assertEqual(good[name][1]["refused_rows"], 0)
+                self.assertEqual(sd.credit_over_u1({}, [good[name][0]])["credited"], n)   # the pooled rows complete 6 units
+            self.assertEqual(set(good["hard"][0]), {(500, p) for p in range(3)} | {(501, p) for p in range(3)})
+            for mode, pairs in broken.items():
+                self.assertTrue(all(ri != li for li, ri in pairs))
+                outputs = sd.control_outputs(left, right, pairs, None, Path(directory) / mode)
+                for name in ("hard", "soft"):
+                    units, summary = outputs[name]
+                    self.assertEqual(sd.credit_over_u1({}, [units])["credited"], 0, mode)
+                    self.assertEqual(summary["statuses"], {"independent_packet_conflict": n}, mode)
+                    self.assertEqual(summary["refused_rows"], n, mode)
+                    self.assertEqual(summary["rows_changed_vs_left"], 0, mode)         # a refused row keeps the left bytes
+
+    def test_wrong_soft_candidates_conflict_where_the_true_ones_gain(self):
+        left = [lose(r, 0, 1) for r in self.rows]           # packets 2, 3
+        right = [lose(r, 0, 1, 2, 3) for r in self.rows]    # nothing: only the soft path can complete a row
+        pairs = [(i, i) for i in range(len(self.rows))]
+        n = len(pairs)
+        shifted = {i: self.rows[(i + 1) % n] for i in range(n)}      # a whole-DU candidate of the next row
+        with TemporaryDirectory() as directory:
+            right_candidates = sd.control_outputs(left, right, pairs, dict(enumerate(self.rows)), Path(directory) / "a")
+            wrong_candidates = sd.control_outputs(left, right, pairs, shifted, Path(directory) / "b")
+        units, summary = right_candidates["soft"]
+        self.assertEqual((summary["statuses"], sd.credit_over_u1({}, [units])["credited"]), ({"soft_gain": n}, n))
+        units, summary = wrong_candidates["soft"]
+        self.assertEqual((summary["statuses"], summary["refused_rows"]), ({"soft_packet_conflict": n}, n))
+        self.assertEqual(sd.credit_over_u1({}, [units])["credited"], 0)
+
+    def test_credit_counts_only_what_u1_lacks_and_lists_conflicts_before_merging(self):
+        u1 = {(1, 0): b"a", (1, 1): b"b"}
+        got = sd.credit_over_u1(u1, [{(1, 0): b"OTHER", (2, 0): b"c"}, {(2, 0): b"c", (3, 0): b"d"}], own_bytes={b"d"})
+        self.assertEqual({k: v for k, v in got.items() if k != "coordinates"},
+                         dict(credited=2, credited_with_new_bytes=1, conflicts=1))
+        self.assertEqual(got["coordinates"], [[2, 0, False], [3, 0, True]])
+        self.assertEqual(sd.credit_over_u1(u1, [{}, dict(u1)])["credited"], 0)
+
+
+class A1EvidenceTests(unittest.TestCase):
+    def test_phase_minus_row_class_is_constant_until_a_row_is_dropped(self):
+        rows = [row_of(make_du(500 + i // 3, i % 3)) for i in range(9)]
+        summary, mode = sd.phase_row_classes(rows)
+        self.assertEqual((summary["classes"], summary["change_points"], mode), ({"0": 9}, 0, 0))
+        dropped = rows[:4] + rows[5:]                          # one row lost inside the recording
+        summary, _ = sd.phase_row_classes(dropped)
+        self.assertEqual(sorted(summary["classes"]), ["0", "1"])
+        self.assertEqual((summary["change_points"], summary["first_change_rows"]), (1, [4]))
+        late = [b"short"] + rows[:3]                           # a row of another size still counts as a row
+        self.assertEqual(sd.phase_row_classes(late)[0]["classes"], {"2": 3})   # phases 0, 1, 2 at rows 1, 2, 3
+        self.assertEqual(sd.phase_row_classes([b"x"])[1], None)
+
+    def test_provenance_constant_is_one_value_unless_a_row_is_dropped(self):
+        prov = {"500,0,0": [["f", 0]], "500,1,3": [["f", 1]], "500,2,2": [["f", 2], ["f", 2]], "501,0,0": [["f", 3]]}
+        summary, value = sd.provenance_constants(prov)
+        self.assertEqual((summary["entries"], summary["distinct_values"], value), (5, 1, 1500))
+        self.assertEqual((summary["phase0_entries"], summary["phase0_distinct_values"]), (2, 1))
+        prov["501,0,0"] = [["f", 2]]
+        summary, _ = sd.provenance_constants(prov)
+        self.assertEqual((summary["distinct_values"], summary["phase0_distinct_values"]), (2, 2))
+
+    def test_anchor_gaps_and_a1_row_evidence(self):
+        self.assertEqual(sd.anchor_gaps([(10, 1), (0, 0), (4, 5)]), [4, 6])
+        self.assertEqual(sd.anchor_gaps([(1, 1)]), [])
+        rows = [row_of(d) for d in (make_du(500, 0), make_du(500, 1), make_du(500, 2))]
+        left = [lose(rows[0], 0, 1), lose(rows[1], 0, 1), lose(rows[2], 0, 1)]     # packets 2, 3
+        right = [lose(rows[0], 2, 3), rows[1], lose(rows[0], 0, 1)]                # 0 1 | all four | 2 3 of DU 0
+        got = sd.a1_row_evidence(left, right, [(0, 0), (1, 1), (2, 2)])
+        self.assertEqual(got["rows"], 3)
+        self.assertEqual(got["rows_with_a_valid_packet_at_both_receivers"], 3)
+        self.assertEqual(got["rows_with_the_same_ordinal_valid_at_both_receivers"], 2)
+        self.assertEqual((got["same_ordinal_bytes_equal"], got["same_ordinal_bytes_differ"]), (1, 1))
+
+    def test_shuffled_tail_fill_mixes_three_different_groups_and_is_seeded(self):
+        counters = list(range(20))
+        units = {(c, q): bytes(698) + bytes([c, q]) * 8 + bytes(2) for c in counters for q in range(3)}
+        seen = []
+
+        def stub(tails):
+            seen.append(tuple(int(t[0]) for t in np.asarray(tails).reshape(3, 16)))
+            return []
+
+        with mock.patch.object(sd.tf, "fill_candidates", stub):
+            self.assertEqual(sd.tail_fill_unique(units, counters), (0, 20))
+            self.assertEqual(seen[0], (0, 0, 0))                 # a real group has one counter in all three tails
+            seen.clear()
+            self.assertEqual(sd.shuffled_tail_fill_unique(units, counters, 5), (0, 20))
+            first = list(seen)
+            seen.clear()
+            sd.shuffled_tail_fill_unique(units, counters, 5)
+            self.assertEqual(seen, first)
+            seen.clear()
+            sd.shuffled_tail_fill_unique(units, counters, 6)
+            self.assertNotEqual(seen, first)
+        self.assertEqual(len(first), 20)
+        self.assertTrue(all(len(set(t)) == 3 for t in first))    # three different groups, none of them a true group
+        self.assertEqual(sd.shuffled_tail_fill_unique(units, [0, 1], 5), (0, 0))   # too few groups to mix
+        self.assertEqual(sd.tail_fill_unique({}, [1, 2]), (0, 0))
+
+
 if __name__ == "__main__":
     unittest.main()

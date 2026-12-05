@@ -13,10 +13,22 @@ because of the second receiver would still be complete before a playout deadline
 The model, every number an assumption:
   arrival of unit (c, phase) at the merger from receiver A  = T(c) + 2.8 + 0.4*phase + 0.4 s
   from receiver B                                            = the same + L s
-  (live-map estimate: phase-0 frame on air about T(c)+2.8 s, 0.4 s per phase, 0.4 s transport. T(c) is
-  the counter clock, T(c) = 1795934381.232 + (c - 44000000)*1.2 s, examples/dec04/streams/analyse_probe.py.)
+  This is an OPTIMISTIC FLOOR, 0.2-1.0 s earlier than the live-map README (S4, architecture B), not that
+  README's estimate. The README gives: the phase-0 frame on air at T(c)+2.6..3.0 s; Dream emits a record about
+  0.8 s after a frame's first sample (0.4 s of frame plus about 0.4 s), so phase 2 (frame start 0.8 s after
+  phase 0's) is emitted at T(c)+4.2..4.6 s; transport adds 0..0.4 s, so phase 2 arrives at T(c)+4.2..5.0 s and
+  phase p at T(c)+3.4..4.2+0.4*p. The formula above takes the middle of the frame start (2.8) and then only
+  adds the frame length (0.4): it is the instant the phase's frame ends on air. It leaves out Dream's 0.4 s
+  emission delay after the frame end and the 0..0.4 s of transport, and it ignores the +-0.2 s spread of
+  the frame start. Its minimum completion, phase 2 at T(c)+4.0 s (t_min), is therefore 0.2-1.0 s below the
+  README's 4.2-5.0 s. (T(c) is the counter clock, T(c) = 1795934381.232 + (c - 44000000)*1.2 s,
+  examples/dec04/streams/analyse_probe.py.) The README constants are kept below as README_* and used only to
+  state how far the floor is from them.
   completion of group c = max over phases of the EARLIEST arrival over the receivers that hold the phase.
-  A group is in time for deadline D when completion - T(c) <= D.
+  A group is in time for deadline D when completion - T(c) <= D. (This D is measured from T(c). The M1 plan,
+  docs/M1-capture-plan-2026-12-05.md, measures its D = 4 s from the arrival of the group's last data unit at
+  the first-arriving receiver instead, because phase 2 cannot arrive before T(c)+4.2 s: this model is not
+  that replay.)
   union-only gain = groups complete in the union (group_store.GroupStore, the merge rule) but not complete
   in receiver A alone. The reverse direction (lag on A, gain over B) is reported too.
   L (extra lag of the second receiver) in {0, 1, 2, 5} s; D in {3, 4, 5} s.
@@ -25,10 +37,20 @@ The model, every number an assumption:
   first receiver was not recording at all; with two receivers listening at the same time only the overlap
   window is the realistic gain.
 
+WHAT THE RESULT IS. It reduces to L <= D - t_min. A gain group is in time iff L <= D - t, where t is the
+model's arrival of the latest phase that only the lagged receiver holds (t = 3.2 + 0.4*phase s). For almost
+every gain group that phase is 2, so t = t_min = 4.0 s and the in-time share is a step: all of the gain groups for
+L <= D - 4.0, none above (a handful of groups whose latest lagged-only phase is 0 or 1 stay in time for 0.4-0.8 s more lag).
+The tables restate the model's constants times the gain-group count; the recordings enter only through that
+count and through how many groups have which phase held only by the lagged receiver (printed and in the
+JSON). With the README's phase-2 arrival (4.2-5.0 s) instead of 4.0 s the thresholds are L <= D - 4.2 ..
+D - 5.0: D = 3 s and D = 4 s (from T(c)) are then never met, even at L = 0, and D = 5 s needs L <= 0.8 .. 0 s.
+
 THE INTER-RECEIVER LAG L IS UNMEASURED. Nothing here was measured live: both recordings were made
 separately, their units are merged offline, and the web-SDR network and server lags are not in the data.
-The arrival formula is the live-map desk estimate, not a measurement. D = 3 s lies below the model's own
-minimum completion time of 4.0 s (phase 2 at 2.8 + 0.8 + 0.4), so no group is ever in time at D = 3.
+The arrival formula is an optimistic desk floor, not a measurement and not the README's range. D = 3 s lies
+below the model's own minimum completion time of 4.0 s (phase 2 at 2.8 + 0.8 + 0.4), so no group is ever in
+time at D = 3; D = 4 s is met only because of the 0.2-1.0 s by which the floor undercuts the README.
 The results say how sensitive the gain is to L and D, not what a live system would achieve.
 """
 import argparse
@@ -44,14 +66,29 @@ BASE = ROOT/'work/reflabel/keyed'
 DEFAULT_A = BASE/'jl1edu-6140-20261204T220059Z/rx/transport'
 DEFAULT_B = BASE/'edo-6140-20261204T220757Z/rx/transport'
 C_REF, T_REF, GROUP_S = 44_000_000, 1795934381.232, 1.2
-FIRST_PHASE_MS, PHASE_MS, TRANSPORT_MS = 2800, 400, 400          # live-map estimate
+# The model: middle of the README's frame-start range, then one frame (0.4 s) per phase and one frame length to its end.
+FIRST_PHASE_MS, PHASE_MS, FRAME_END_MS = 2800, 400, 400
+# The live-map README (S4, architecture B) for the same quantities. The model's arrival is its frame END; the README's
+# is the Dream emission (0.8 s after the frame's first sample) plus transport.
+README_FIRST_PHASE_MS = (2600, 3000)     # phase-0 frame first sample on air, after T(c)
+README_EMISSION_MS = 800                 # Dream emits a record this long after its frame's first sample
+README_TRANSPORT_MS = (0, 400)
 LAGS_S = (0, 1, 2, 5)
 DEADLINES_S = (3, 4, 5)
 
 
 def arrival_ms(phase, lag_ms=0):
-    """Arrival of a phase at the merger, in integer milliseconds after T(c)."""
-    return FIRST_PHASE_MS + PHASE_MS*phase + TRANSPORT_MS + lag_ms
+    """Arrival of a phase at the merger, in integer milliseconds after T(c): the model's optimistic floor."""
+    return FIRST_PHASE_MS + PHASE_MS*phase + FRAME_END_MS + lag_ms
+
+
+def readme_arrival_ms(phase):
+    """The README's (earliest, latest) arrival of a phase, in ms after T(c) (phase 2: 4200, 5000)."""
+    return tuple(first + PHASE_MS*phase + README_EMISSION_MS + tr
+                 for first, tr in zip(README_FIRST_PHASE_MS, README_TRANSPORT_MS))
+
+
+T_MIN_MS = arrival_ms(2)                 # the model's minimum completion: phase 2 on the unlagged receiver (4000)
 
 
 def completion_ms_ms(c, held_a, held_b, lag_a_ms, lag_b_ms):
@@ -79,6 +116,11 @@ def table(union, alone, held_a, held_b, lagged, window=None):
     if window is not None:
         union = {c for c in union if window[0] <= c <= window[1]}
     gain = sorted(union - alone)
+    lagged_held, other_held = (held_b, held_a) if lagged == 'B' else (held_a, held_b)
+    latest_only = dict.fromkeys(('phase0', 'phase1', 'phase2'), 0)      # latest phase only the lagged receiver holds
+    for c in gain:
+        only = [p for p in range(3) if (c, p) in lagged_held and (c, p) not in other_held]
+        latest_only[f'phase{max(only)}'] += 1       # a gain group always has one: the unlagged receiver lacks a phase
     rows = []
     for lag in LAGS_S:
         lag_a, lag_b = (0, lag) if lagged == 'B' else (lag, 0)
@@ -102,7 +144,8 @@ def table(union, alone, held_a, held_b, lagged, window=None):
             lag_a, lag_b = (0, lag_ms) if lagged == 'B' else (lag_ms, 0)
             n = sum(1 for c in gain if completion_ms_ms(c, held_a, held_b, lag_a, lag_b) <= 1000*d)
             sweep[f'D{d}'].append(dict(lag_s=lag_ms/1000, groups=n, share=round(n/len(gain), 4) if gain else None))
-    return dict(gain_groups=len(gain), rows=rows, sweep_L_0_to_6s=sweep)
+    return dict(gain_groups=len(gain), latest_phase_held_only_by_the_lagged_receiver=latest_only, rows=rows,
+                sweep_L_0_to_6s=sweep)
 
 
 def main():
@@ -129,13 +172,35 @@ def main():
     in_win = lambda groups: sum(1 for c in groups if lo <= c <= hi)     # noqa: E731
     result = dict(
         kind='MODEL, NOT A MEASUREMENT',
-        warning='The inter-receiver lag L is unmeasured; the arrival formula is the live-map desk estimate; '
-                'D=3 s is below the model minimum completion (4.0 s), so no group is in time at D=3.',
-        model=dict(arrival_s='T(c) + 2.8 + 0.4*phase + 0.4 (+ L for the lagged receiver)',
+        warning='The inter-receiver lag L is unmeasured; the arrival formula is an OPTIMISTIC desk floor 0.2-1.0 s '
+                'earlier than the live-map README (phase 2 arrives at T(c)+4.2..5.0 s there, 4.0 s here); '
+                'D=3 s is below the model minimum completion (4.0 s), so no group is in time at D=3. '
+                'The result reduces to L <= D - t_min.',
+        model=dict(arrival_s='T(c) + 2.8 + 0.4*phase + 0.4 (+ L for the lagged receiver): the instant the frame ends on '
+                             'air at the middle of the README frame-start range; an OPTIMISTIC FLOOR',
                    completion='max over phases of the earliest arrival over the receivers holding the phase',
                    in_time='completion - T(c) <= D', union_only_gain='complete in the union, not complete in the unlagged receiver alone',
                    counter_clock=dict(C_REF=C_REF, T_REF=T_REF, group_s=GROUP_S),
                    lags_s=list(LAGS_S), deadlines_s=list(DEADLINES_S)),
+        readme_range=dict(
+            source='examples/dec05/live-map/README.md, architecture B: phase-0 frame on air T(c)+2.6..3.0 s, Dream emits '
+                   'about 0.8 s after a frame first sample, transport 0..0.4 s',
+            phase_arrival_s={f'phase{p}': [x/1000 for x in readme_arrival_ms(p)] for p in range(3)},
+            model_phase_arrival_s={f'phase{p}': arrival_ms(p)/1000 for p in range(3)},
+            model_floor_below_readme_s={f'phase{p}': [(x - arrival_ms(p))/1000 for x in readme_arrival_ms(p)]
+                                        for p in range(3)}),
+        reduces_to=dict(
+            statement='L <= D - t_min. A gain group is in time iff L <= D - t, t = the model arrival of the latest phase '
+                      'that only the lagged receiver holds (3.2 + 0.4*phase s). For almost every gain group that is '
+                      'phase 2, t = t_min = 4.0 s: the in-time share is a step in L at D - t_min, so the tables '
+                      'restate the model constants times the gain-group count. See '
+                      'latest_phase_held_only_by_the_lagged_receiver in each table for the exceptions.',
+            t_min_s=T_MIN_MS/1000,
+            max_lag_s_for_a_group_whose_phase2_only_the_lagged_receiver_holds={
+                f'D{d}': dict(model_floor=(1000*d - T_MIN_MS)/1000,
+                              readme_best_case=(1000*d - readme_arrival_ms(2)[0])/1000,
+                              readme_worst_case=(1000*d - readme_arrival_ms(2)[1])/1000) for d in DEADLINES_S},
+            negative_means='even L = 0 is too late'),
         inputs=[dict(transport=str(d), sha256=s, units=len(h), complete_groups=len(complete_set(h)))
                 for d, s, h in ((dir_a, shas[0], held_a), (dir_b, shas[1], held_b))],
         union=dict(units=store.unit_count(), complete_groups=len(union), conflicts=len(store.conflicts()),
@@ -165,7 +230,15 @@ def main():
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, indent=1) + '\n')
-    print('MODEL, NOT A MEASUREMENT. Inter-receiver lag L is unmeasured; arrivals are the live-map desk estimate.')
+    print('MODEL, NOT A MEASUREMENT. Inter-receiver lag L is unmeasured; arrivals are an OPTIMISTIC desk floor.')
+    r2 = readme_arrival_ms(2)
+    print(f'Phase 2 arrives at T(c)+{T_MIN_MS/1000} s in the model (t_min) but T(c)+{r2[0]/1000}..{r2[1]/1000} s in the live-map '
+          f'README: the floor is {(r2[0] - T_MIN_MS)/1000}-{(r2[1] - T_MIN_MS)/1000} s optimistic.')
+    def thresholds(t_ms):
+        return '; '.join(f'D={d}: ' + (f'L <= {(1000*d - t_ms)/1000:g} s' if 1000*d >= t_ms else 'never') for d in DEADLINES_S)
+    print(f'The result reduces to L <= D - t_min (t_min = {T_MIN_MS/1000} s). A gain group whose phase 2 only the lagged receiver '
+          f'holds is in time iff L <= D - t_min: {thresholds(T_MIN_MS)}. With the README phase-2 arrival instead: '
+          f'best case ({r2[0]/1000} s) {thresholds(r2[0])}; worst case ({r2[1]/1000} s) {thresholds(r2[1])}.')
     print(f"A={dir_a.parent.parent.name}: {result['inputs'][0]['complete_groups']} complete groups; "
           f"B={dir_b.parent.parent.name}: {result['inputs'][1]['complete_groups']}; union {len(union)}")
     ow = result['overlap_window']
@@ -175,7 +248,8 @@ def main():
                        ('in_overlap_window_lag_on_B_gain_over_A', 'lag on B, gain over A, overlap window only'),
                        ('in_overlap_window_lag_on_A_gain_over_B', 'lag on A, gain over B, overlap window only')):
         t = result[key]
-        print(f"{label}: {t['gain_groups']} gain groups {t['composition']}")
+        print(f"{label}: {t['gain_groups']} gain groups {t['composition']}; latest phase held only by the lagged "
+              f"receiver {t['latest_phase_held_only_by_the_lagged_receiver']}")
         print('   L(s)  ' + '  '.join(f'D={d}s in time' for d in DEADLINES_S))
         for r in t['rows']:
             print(f"   {r['lag_s']:>4}  " + '  '.join(

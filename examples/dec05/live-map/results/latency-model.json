@@ -1,8 +1,8 @@
 {
  "kind": "MODEL, NOT A MEASUREMENT",
- "warning": "The inter-receiver lag L is unmeasured; the arrival formula is the live-map desk estimate; D=3 s is below the model minimum completion (4.0 s), so no group is in time at D=3.",
+ "warning": "The inter-receiver lag L is unmeasured; the arrival formula is an OPTIMISTIC desk floor 0.2-1.0 s earlier than the live-map README (phase 2 arrives at T(c)+4.2..5.0 s there, 4.0 s here); D=3 s is below the model minimum completion (4.0 s), so no group is in time at D=3. The result reduces to L <= D - t_min.",
  "model": {
-  "arrival_s": "T(c) + 2.8 + 0.4*phase + 0.4 (+ L for the lagged receiver)",
+  "arrival_s": "T(c) + 2.8 + 0.4*phase + 0.4 (+ L for the lagged receiver): the instant the frame ends on air at the middle of the README frame-start range; an OPTIMISTIC FLOOR",
   "completion": "max over phases of the earliest arrival over the receivers holding the phase",
   "in_time": "completion - T(c) <= D",
   "union_only_gain": "complete in the union, not complete in the unlagged receiver alone",
@@ -22,6 +22,64 @@
    4,
    5
   ]
+ },
+ "readme_range": {
+  "source": "examples/dec05/live-map/README.md, architecture B: phase-0 frame on air T(c)+2.6..3.0 s, Dream emits about 0.8 s after a frame first sample, transport 0..0.4 s",
+  "phase_arrival_s": {
+   "phase0": [
+    3.4,
+    4.2
+   ],
+   "phase1": [
+    3.8,
+    4.6
+   ],
+   "phase2": [
+    4.2,
+    5.0
+   ]
+  },
+  "model_phase_arrival_s": {
+   "phase0": 3.2,
+   "phase1": 3.6,
+   "phase2": 4.0
+  },
+  "model_floor_below_readme_s": {
+   "phase0": [
+    0.2,
+    1.0
+   ],
+   "phase1": [
+    0.2,
+    1.0
+   ],
+   "phase2": [
+    0.2,
+    1.0
+   ]
+  }
+ },
+ "reduces_to": {
+  "statement": "L <= D - t_min. A gain group is in time iff L <= D - t, t = the model arrival of the latest phase that only the lagged receiver holds (3.2 + 0.4*phase s). For almost every gain group that is phase 2, t = t_min = 4.0 s: the in-time share is a step in L at D - t_min, so the tables restate the model constants times the gain-group count. See latest_phase_held_only_by_the_lagged_receiver in each table for the exceptions.",
+  "t_min_s": 4.0,
+  "max_lag_s_for_a_group_whose_phase2_only_the_lagged_receiver_holds": {
+   "D3": {
+    "model_floor": -1.0,
+    "readme_best_case": -1.2,
+    "readme_worst_case": -2.0
+   },
+   "D4": {
+    "model_floor": 0.0,
+    "readme_best_case": -0.2,
+    "readme_worst_case": -1.0
+   },
+   "D5": {
+    "model_floor": 1.0,
+    "readme_best_case": 0.8,
+    "readme_worst_case": 0.0
+   }
+  },
+  "negative_means": "even L = 0 is too late"
  },
  "inputs": [
   {
@@ -57,6 +115,11 @@
  },
  "lag_on_B_gain_over_A": {
   "gain_groups": 303,
+  "latest_phase_held_only_by_the_lagged_receiver": {
+   "phase0": 2,
+   "phase1": 1,
+   "phase2": 300
+  },
   "rows": [
    {
     "lag_s": 0,
@@ -365,6 +428,11 @@
  },
  "lag_on_A_gain_over_B": {
   "gain_groups": 211,
+  "latest_phase_held_only_by_the_lagged_receiver": {
+   "phase0": 1,
+   "phase1": 6,
+   "phase2": 204
+  },
   "rows": [
    {
     "lag_s": 0,
@@ -673,6 +741,11 @@
  },
  "in_overlap_window_lag_on_B_gain_over_A": {
   "gain_groups": 147,
+  "latest_phase_held_only_by_the_lagged_receiver": {
+   "phase0": 2,
+   "phase1": 1,
+   "phase2": 144
+  },
   "rows": [
    {
     "lag_s": 0,
@@ -981,6 +1054,11 @@
  },
  "in_overlap_window_lag_on_A_gain_over_B": {
   "gain_groups": 94,
+  "latest_phase_held_only_by_the_lagged_receiver": {
+   "phase0": 1,
+   "phase1": 6,
+   "phase2": 87
+  },
   "rows": [
    {
     "lag_s": 0,

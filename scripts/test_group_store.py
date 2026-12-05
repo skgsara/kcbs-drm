@@ -1,18 +1,23 @@
-"""group_store.GroupStore: the merge rule, order independence, events, transport files, and the repeatable
---transport argument of keyed_listen.py and the scheduler.
+"""group_store.GroupStore: the merge rule, order independence, events, thread safety, transport files, and the
+repeatable --transport argument of keyed_listen.py and the scheduler.
 
 The reference is an embedded copy of the merge loop of the old scripts/merge_transports.py (HEAD before
 GroupStore existed), run on in-memory sources.
 """
 import contextlib
+import copy
+import hashlib
 import io
 import itertools
 import json
+import os
 from pathlib import Path
 import random
 import subprocess
 import sys
 import tempfile
+import threading
+import time
 import unittest
 from unittest import mock
 
@@ -27,9 +32,31 @@ MERGE_SCRIPT = SCRIPTS/'merge_transports.py'
 SCHEDULER_DIR = SCRIPTS.parent/'examples/dec04/scheduler'
 
 
+PHASES_ = group_store.PHASES
+
+
 def du(v):
     """A 716-byte unit that is identifiable by the value v (0..255)."""
     return bytes([v]) * 716
+
+
+@contextlib.contextmanager
+def chdir(path):
+    old = os.getcwd()
+    os.chdir(path)
+    try:
+        yield
+    finally:
+        os.chdir(old)
+
+
+def save_transport(d, rows):
+    """A transport directory (data_units.npz) holding rows [(counter, phase, du_bytes), ...] in that order."""
+    d.mkdir(parents=True)
+    np.savez(d/'data_units.npz', counters=np.array([r[0] for r in rows], np.uint32),
+             phases=np.array([r[1] for r in rows], np.uint8),
+             du=np.array([np.frombuffer(r[2], np.uint8) for r in rows], np.uint8).reshape(-1, 716))
+    return d
 
 
 def old_merge(sources):
@@ -381,6 +408,394 @@ class GroupStoreTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 store.add_transport(dirs[0], source=0)
 
+    # ---------------------------------------------------------------- review items: byte comparison
+
+    def test_a_conflict_that_differs_in_one_byte_only(self):
+        """The cross-source comparison looks at every byte: first, middle and last each decide alone."""
+        for pos in (0, 357, 358, 714, 715):
+            other = bytearray(du(1))
+            other[pos] ^= 0x01
+            s = GroupStore()
+            self.assertEqual(s.add('a', 5, 0, du(1)), 'new')
+            self.assertEqual(s.add('b', 5, 0, bytes(other)), 'conflict', pos)
+            self.assertFalse(s.has_unit(5, 0), pos)
+            self.assertEqual(s.conflicts(), [(5, 0)], pos)
+            s = GroupStore()                                          # and the same bytes are never a conflict
+            s.add('a', 5, 0, du(1))
+            self.assertEqual(s.add('b', 5, 0, du(1)), 'duplicate')
+
+    def test_a_late_conflict_that_differs_in_the_last_byte_only(self):
+        s = GroupStore()
+        for src in 'ab':
+            for phase in PHASES_:
+                s.add(src, 6, phase, du(phase + 1))
+        last = bytearray(du(3))
+        last[-1] ^= 0x80
+        self.assertEqual(s.add('c', 6, 2, bytes(last)), 'conflict')
+        self.assertEqual(s.conflicts(), [(6, 2)])
+        self.assertEqual(s.complete_groups(), [])
+
+    # ---------------------------------------------------------------- review items: callbacks
+
+    def test_callback_sees_the_store_already_updated(self):
+        seen = []
+
+        def cb(c, src):
+            seen.append(dict(src=src, complete=s.is_complete(c), count=s.complete_group_count(),
+                             groups=s.complete_groups(), events=s.events, units=[s.has_unit(c, p) for p in PHASES_],
+                             unit_count=s.unit_count(), arrays=len(s.arrays()[0]), merged=s.report()['merged_complete_groups']))
+
+        s = GroupStore(on_group_complete=cb)
+        for phase in (2, 0, 1):
+            s.add('a', 40, phase, du(phase))
+        for phase in PHASES_:
+            s.add('a', 41, phase, du(phase))
+        for phase in PHASES_:                                         # group 42: two sources, the last phase from b
+            s.add('a' if phase < 2 else 'b', 42, phase, du(phase))
+        self.assertEqual([x['src'] for x in seen], ['a', 'a', 'b'])
+        for k, x in enumerate(seen, 1):                               # inside the k-th callback
+            self.assertTrue(x['complete'], k)
+            self.assertEqual((x['count'], x['merged']), (k, k))
+            self.assertEqual(x['groups'], [40 + i for i in range(k)])
+            self.assertEqual(x['events'], [(40 + i, ['a', 'a', 'b'][i]) for i in range(k)])    # already recorded
+            self.assertEqual(x['units'], [True] * 3)
+            self.assertEqual((x['unit_count'], x['arrays']), (3 * k, 3 * k))
+
+    def test_a_raising_callback_leaves_the_store_consistent(self):
+        calls = []
+
+        def boom(c, src):
+            calls.append((c, src))
+            raise RuntimeError('boom')
+
+        s = GroupStore(on_group_complete=boom)
+        s.add('a', 1, 0, du(1))
+        s.add('a', 1, 1, du(1))
+        with self.assertRaises(RuntimeError):
+            s.add('a', 1, 2, du(1))
+        self.assertTrue(s.is_complete(1))                             # the unit is in, the event is recorded
+        self.assertEqual((s.complete_group_count(), s.events, s.stats['new']), (1, [(1, 'a')], 3))
+        self.assertEqual(s.add('a', 1, 2, du(1)), 'duplicate')       # a retry is a duplicate and calls nothing
+        self.assertEqual(calls, [(1, 'a')])
+        s = GroupStore(on_group_complete=boom)                        # add_many stops at the raising row
+        with self.assertRaises(RuntimeError):
+            s.add_many('a', [5, 5, 5, 6], [0, 1, 2, 0], [du(1)] * 4)
+        self.assertEqual((s.unit_count(), s.has_unit(6, 0)), (3, False))
+        got = []                                                      # the lock was released: another thread can use the store
+        t = threading.Thread(target=lambda: got.append(s.add('b', 6, 0, du(1))), daemon=True)
+        t.start()
+        t.join(5)
+        self.assertEqual(got, ['new'])
+
+    # ---------------------------------------------------------------- review items: aliasing
+
+    def test_inputs_are_copied_not_aliased(self):
+        s = GroupStore()
+        ba = bytearray(du(1))
+        arr = np.full(716, 2, np.uint8)
+        backing = bytearray(du(3))
+        mv = memoryview(backing)
+        mat = np.full((2, 716), 5, np.uint8)
+        strided = np.full((716, 2), 6, np.uint8)
+        for phase, unit in ((0, ba), (1, arr), (2, mv)):
+            s.add('a', 1, phase, unit)
+        s.add('a', 2, 0, mat[0])                                      # a row view of a bigger array
+        s.add('a', 2, 1, strided[:, 0])                               # a non-contiguous view
+        ba[:] = du(9)                                                 # the caller reuses its buffers
+        arr[:] = 9
+        backing[:] = du(9)
+        mat[:] = 9
+        strided[:] = 9
+        expect = {(1, 0): du(1), (1, 1): du(2), (1, 2): du(3), (2, 0): du(5), (2, 1): du(6)}
+        for (c, p), v in expect.items():
+            self.assertEqual(s.get_unit(c, p).tobytes(), v, (c, p))
+            self.assertEqual(s.add('b', c, p, v), 'duplicate', (c, p))      # a second copy of the original agrees
+        counters, phases, rows = s.arrays()
+        self.assertEqual([r.tobytes() for r in rows], [expect[k] for k in sorted(expect)])
+        self.assertEqual(s.conflicts(), [])
+
+    def test_outputs_are_copies_not_the_internal_state(self):
+        s = GroupStore()
+        for src in 'ab':
+            for c in (50, 51):
+                for phase in PHASES_:
+                    s.add(src, c, phase, du(c - 49 + phase))
+        s.add('c', 51, 1, du(99))                                     # a conflict, so conflicts() is not empty
+        before = copy.deepcopy((state(s), s.events, s.conflicts(), s.complete_groups(), s.sources, s.report()))
+        counters, phases, rows = s.arrays()
+        self.assertTrue(all(a.flags.writeable for a in (counters, phases, rows)))
+        counters[:] = 0
+        phases[:] = 7
+        rows[:] = 0
+        ev = s.events
+        ev.append(('x', 'y'))
+        ev.clear()
+        d = s.drain_events()
+        d.append(('x', 'y'))
+        s.conflicts().append((0, 0))
+        s.complete_groups().append(0)
+        s.sources.append('z')
+        rep = s.report()
+        rep['inputs'].append({})
+        rep['inputs'][0]['units'] = -1
+        rep['merged_units'] = -1
+        after = (state(s), s.events, s.conflicts(), s.complete_groups(), s.sources, s.report())
+        self.assertEqual(after, before)
+
+    def test_array_inputs_are_checked_by_dtype_not_only_by_length(self):
+        """These all have 716 bytes, so only the dtype check can refuse them (np.int64 x 716 is too long anyway)."""
+        s = GroupStore()
+        for bad in (np.zeros(358, np.uint16), np.zeros(716, np.int8), np.zeros(179, np.float32),
+                    np.zeros(179, np.uint32)):
+            self.assertEqual(len(bad.tobytes()), 716)
+            with self.assertRaises(ValueError):
+                s.add('a', 1, 0, bad)
+        self.assertEqual((s.unit_count(), s.sources, s.stats['new']), (0, [], 0))   # a refusal registers nothing
+        self.assertEqual(s.add('a', 1, 0, np.zeros(716, np.uint8)), 'new')
+
+    def test_arrays_dtypes_and_counters_at_the_uint32_edges(self):
+        edges = (0, 2**31 - 1, 2**31, 2**32 - 1)
+        s = GroupStore()
+        for c in edges:
+            for phase in PHASES_:
+                s.add('a', c, phase, du((c + phase) % 251))
+        s.add('a', np.uint32(2**32 - 1), np.uint8(0), du(0))          # numpy scalars: a repeat of a key already held
+        counters, phases, rows = s.arrays()
+        self.assertEqual((counters.dtype, phases.dtype, rows.dtype), (np.uint32, np.uint8, np.uint8))
+        self.assertEqual(rows.shape, (12, 716))
+        self.assertEqual(counters.tolist(), [c for c in edges for _ in PHASES_])
+        self.assertEqual(phases.tolist(), [0, 1, 2] * 4)
+        self.assertEqual(s.complete_groups(), list(edges))
+        self.assertEqual([c for c, _ in s.events], list(edges))
+        for bad in (2**32, -1):
+            with self.assertRaises(ValueError):
+                s.add('a', bad, 0, du(1))
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)/'m'
+            s.write_transport(out)
+            with np.load(out/'data_units.npz') as z:                  # the file keeps uint32 and the values
+                self.assertEqual((z['counters'].dtype, z['counters'].tolist()), (np.uint32, counters.tolist()))
+            c2, p2, d2, _ = read_transport_units(out)                 # read back as positive int64, not wrapped
+            self.assertEqual((c2.dtype, c2.tolist()), (np.int64, counters.tolist()))
+            self.assertEqual(state(GroupStore.from_transports([out])), dict(state(s), conflicts=[]))
+
+    def test_add_many(self):
+        counters = np.array([1, 1, 1, 2, 1], np.uint32)
+        phases = np.array([0, 1, 2, 0, 0], np.uint8)
+        rows = np.stack([np.full(716, v, np.uint8) for v in (1, 2, 3, 4, 9)])
+        seen = []
+        s = GroupStore(on_group_complete=lambda c, src: seen.append((c, src)))
+        tally = s.add_many('a', counters, phases, rows)
+        self.assertEqual(tally, dict(new=4, duplicate=1, conflict=0))   # the last row repeats (1, 0): first copy wins
+        self.assertEqual(s.get_unit(1, 0).tobytes(), du(1))
+        self.assertEqual(seen, [(1, 'a')])                            # callbacks fire from inside add_many
+        self.assertEqual(s.add_many('b', [1, 2], [0, 0], [du(1), du(5)]), dict(new=0, duplicate=1, conflict=1))
+        self.assertEqual(s.conflicts(), [(2, 0)])
+        self.assertEqual(s.add_many('c', [], [], np.zeros((0, 716), np.uint8)), dict(new=0, duplicate=0, conflict=0))
+        rng = random.Random(9)                                        # and it is exactly add() in row order
+        for trial in range(100):
+            sources = random_sources(rng, n_sources=3)
+            one, two = GroupStore(), GroupStore()
+            for i, srows in enumerate(sources):
+                tally = dict.fromkeys(('new', 'duplicate', 'conflict'), 0)
+                for c, p, d in srows:
+                    tally[one.add(i, c, p, d)] += 1
+                self.assertEqual(two.add_many(i, [r[0] for r in srows], [r[1] for r in srows], [r[2] for r in srows]),
+                                 tally)
+            self.assertEqual((state(one), one.stats, one.conflict_log), (state(two), two.stats, two.conflict_log))
+
+    # ---------------------------------------------------------------- review items: late conflicts, diagnostics
+
+    def test_late_conflict_keeps_the_event_and_uncompletes_the_group(self):
+        seen = []
+        s = GroupStore(on_group_complete=lambda c, src: seen.append((c, src)))
+        for c in (30, 31):
+            for phase in PHASES_:
+                s.add('a', c, phase, du(phase))
+        self.assertEqual(s.drain_events(), [(30, 'a'), (31, 'a')])    # a consumer has already taken both
+        self.assertEqual(s.add('b', 30, 1, du(9)), 'conflict')
+        self.assertEqual(s.events, [(30, 'a'), (31, 'a')])            # not retracted ...
+        self.assertEqual(seen, [(30, 'a'), (31, 'a')])
+        self.assertEqual(s.drain_events(), [])                        # ... and nothing new is announced
+        self.assertFalse(s.is_complete(30))                           # ... while the state moved on
+        self.assertTrue(s.is_complete(31))
+        self.assertEqual((s.complete_group_count(), s.complete_groups()), (1, [31]))
+        self.assertEqual(len(s.events) - s.complete_group_count(), 1)   # events over-count by the un-completed group
+        rep = s.report()
+        self.assertEqual((rep['merged_units'], rep['merged_complete_groups'], rep['conflicting_units_dropped']), (5, 1, 1))
+        self.assertEqual([(x['units'], x['complete_groups']) for x in rep['inputs']], [(6, 2), (1, 0)])   # a still holds 2
+        self.assertEqual((s.source_unit_count('a'), s.source_complete_group_count('a')), (6, 2))
+        self.assertEqual(s.stats, dict(new=6, duplicate=0, conflict=1, agreed=0))
+        self.assertEqual(s.conflict_log, [(30, 1, 'b')])
+        self.assertEqual(s.add('c', 30, 1, du(1)), 'conflict')        # it cannot come back, and no new event
+        self.assertEqual((s.events, seen), ([(30, 'a'), (31, 'a')], [(30, 'a'), (31, 'a')]))
+        with tempfile.TemporaryDirectory() as tmp:
+            s.write_transport(Path(tmp)/'m')
+            self.assertEqual(GroupStore.from_transports([Path(tmp)/'m']).complete_groups(), [31])
+
+    def test_stats_conflict_log_and_statuses_depend_on_arrival_order_but_the_merged_set_does_not(self):
+        x, y = du(1), du(2)
+        results = {}
+        for order in itertools.permutations((('a', x), ('b', y), ('c', x))):
+            s = GroupStore()
+            statuses = [s.add(src, 4, 0, d) for src, d in order]
+            results[''.join(src for src, _ in order)] = (statuses, s.conflict_log, dict(s.stats))
+            self.assertEqual((s.conflicts(), s.unit_count(), len(s.arrays()[0])), ([(4, 0)], 0, 0))
+            self.assertEqual(s.stats['new'], 1)                       # ... which is not the merged-unit count (0)
+        self.assertEqual(results['abc'][0], ['new', 'conflict', 'conflict'])         # the module docstring's example
+        self.assertEqual(results['acb'][0], ['new', 'duplicate', 'conflict'])
+        self.assertEqual(results['acb'][2], dict(new=1, duplicate=1, conflict=1, agreed=1))
+        self.assertEqual(results['abc'][2], dict(new=1, duplicate=0, conflict=2, agreed=0))
+        self.assertEqual(results['abc'][1], [(4, 0, 'b'), (4, 0, 'c')])
+        self.assertEqual(results['bac'][1], [(4, 0, 'a'), (4, 0, 'c')])              # the "wrong" copy is just the later one
+        self.assertEqual(results['acb'][1], [(4, 0, 'b')])
+        self.assertGreater(len({repr(v) for v in results.values()}), 1)
+
+    # ---------------------------------------------------------------- review items: events, retention, threads
+
+    def test_drain_events_takes_one_length_snapshot(self):
+        """An add() that lands between the slice and the bookmark update must be returned by the NEXT drain.
+        White box: _events is a list that completes a group right after it has been sliced."""
+        for keep in (True, False):
+            hooks = []
+
+            class Hook(list):
+                def __getitem__(self, i):
+                    r = super().__getitem__(i)
+                    if isinstance(i, slice) and hooks:
+                        hooks.pop()()
+                    return r
+
+            s = GroupStore(keep_events=keep)
+            for phase in PHASES_:
+                s.add('a', 1, phase, du(1))
+            s._events = Hook(s._events)
+            hooks.append(lambda: [s.add('a', 2, phase, du(1)) for phase in PHASES_])
+            first, second, third = s.drain_events(), s.drain_events(), s.drain_events()
+            self.assertEqual((first, second, third), ([(1, 'a')], [(2, 'a')], []), keep)
+
+    def test_default_keeps_every_event_and_drain_only_moves_a_bookmark(self):
+        s = GroupStore()
+        for c in range(3):
+            for phase in PHASES_:
+                s.add('a', c, phase, du(1))
+        self.assertEqual(s.drain_events(), [(0, 'a'), (1, 'a'), (2, 'a')])
+        self.assertEqual(s.events, [(0, 'a'), (1, 'a'), (2, 'a')])    # still all of them
+        for phase in PHASES_:
+            s.add('a', 3, phase, du(1))
+        self.assertEqual(s.drain_events(), [(3, 'a')])
+        self.assertEqual(len(s.events), 4)
+
+    def test_keep_events_false_releases_drained_events(self):
+        s = GroupStore(keep_events=False)
+        for c in range(3):
+            for phase in PHASES_:
+                s.add('a', c, phase, du(1))
+        self.assertEqual(s.events, [(0, 'a'), (1, 'a'), (2, 'a')])    # undrained events are visible
+        self.assertEqual(s.drain_events(), [(0, 'a'), (1, 'a'), (2, 'a')])
+        self.assertEqual(s.events, [])
+        self.assertEqual(len(s._events), 0)                           # white box: the memory is really released
+        self.assertEqual(s.drain_events(), [])
+        for phase in PHASES_:
+            s.add('a', 3, phase, du(1))
+        self.assertEqual(s.events, [(3, 'a')])
+        self.assertEqual(s.drain_events(), [(3, 'a')])
+        self.assertEqual((s.events, s.complete_group_count(), s.complete_groups()), ([], 4, [0, 1, 2, 3]))
+
+    def test_readers_and_a_writer_share_a_store(self):
+        """One writer, two readers, about two seconds. The store starts with 2000 groups; the writer then keeps
+        adding groups and, with each, makes a later source disagree about a unit added at a random earlier time,
+        so merged units and masks are deleted while the readers walk them. Without the lock complete_groups()
+        dies with RuntimeError (dictionary changed size during iteration) and arrays() with KeyError (a key
+        sorted, then dropped); the first exception in any thread ends the run and fails the test."""
+        store = GroupStore()
+        for c in range(2000):
+            for phase in PHASES_:
+                store.add('a', c, phase, du(c % 250))
+        stop = threading.Event()
+        errors, drained = [], [[], []]
+
+        def guarded(fn):
+            def run():
+                try:
+                    fn()
+                except BaseException as e:                            # noqa: BLE001 - reported below
+                    errors.append(f'{fn.__name__}: {type(e).__name__}: {e}')
+                finally:
+                    stop.set()
+            return run
+
+        def writer():
+            rng, dropped, c = random.Random(1), set(), 2000
+            deadline = time.monotonic() + 2.0
+            while time.monotonic() < deadline and not stop.is_set() and c < 14000:
+                for phase in PHASES_:
+                    store.add('a', c, phase, du(c % 250))
+                k = rng.randrange(c)
+                if k not in dropped:
+                    dropped.add(k)
+                    store.add('b', k, 1, du(251))                     # differs from a's copy: (k, 1) is dropped
+                c += 1
+
+        def check_snapshot(counters, phases, rows):
+            n = len(counters)
+            assert len(phases) == n == len(rows), 'ragged arrays'
+            order = counters.astype(np.int64)*4 + phases
+            assert (np.diff(order) > 0).all(), 'not sorted by (counter, phase)'
+            assert (rows == (counters % 250).astype(np.uint8)[:, None]).all(), 'a row of another unit'
+
+        def reader_groups():
+            seen = 0
+            while not stop.is_set():
+                groups = store.complete_groups()
+                assert groups == sorted(set(groups)), 'complete_groups not sorted and unique'
+                store.conflicts()
+                rep = store.report()
+                assert rep['merged_complete_groups']*3 <= rep['merged_units'], rep
+                store.is_complete(groups[-1])
+                ev = store.events
+                assert len(ev) >= seen, 'events shrank'
+                seen = len(ev)
+                drained[0].extend(store.drain_events())
+
+        def reader_arrays():
+            while not stop.is_set():
+                check_snapshot(*store.arrays())
+                store.unit_count()
+                store.has_unit(3, 1)
+                store.get_unit(4, 0)
+                store.source_unit_count('a')
+                drained[1].extend(store.drain_events())
+
+        old = sys.getswitchinterval()
+        sys.setswitchinterval(1e-6)                                   # interleave the threads as finely as possible
+        threads = [threading.Thread(target=guarded(f), daemon=True) for f in (writer, reader_groups, reader_arrays)]
+        try:
+            for t in threads:
+                t.start()
+            for t in threads:
+                t.join(60)
+        finally:
+            sys.setswitchinterval(old)
+        self.assertFalse(any(t.is_alive() for t in threads), 'a thread is stuck (deadlock?)')
+        self.assertEqual(errors, [])
+        check_snapshot(*store.arrays())
+        everything = drained[0] + drained[1] + store.drain_events()   # every event came out of exactly one drain
+        self.assertEqual(sorted(everything), sorted(store.events))
+        self.assertEqual(len(everything), len(set(everything)))
+        self.assertGreater(len(everything), 2000)                     # the preloaded groups plus whatever the writer added
+
+    def test_add_transport_provenance_is_the_normalised_path(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            save_transport(Path(tmp)/'d', [(1, 0, du(1))])
+            with chdir(tmp):
+                for spelling in ('d', 'd/', './d', 'd//', 'd/.', Path('d/')):
+                    s = GroupStore()
+                    self.assertEqual(s.add_transport(spelling), 'd')
+                    self.assertEqual([x['transport'] for x in s.report()['inputs']], ['d'], spelling)
+                    s = GroupStore.from_transports([spelling])
+                    self.assertEqual([x['transport'] for x in s.report()['inputs']], ['d'], spelling)
+
     def test_importing_has_no_side_effects(self):
         r = subprocess.run([sys.executable, '-c', 'import sys; sys.path.insert(0, %r); import group_store; '
                             'print(sorted(m for m in sys.modules if m.split(".")[0] in ("scipy","torch","matplotlib")))'
@@ -412,12 +827,16 @@ class KeyedListenTransportArgTest(unittest.TestCase):
             np.savez(out, ks=np.zeros((n, 16), np.uint8), accepted=present.all(1))
             return dict(fake=True)
 
-        with mock.patch.object(sys, 'argv', ['keyed_listen.py'] + argv), \
-                mock.patch.object(self.kl, 'solve_and_audit', fake_solve), \
-                mock.patch.object(self.kl.TextModel, 'load', return_value=object()), \
-                mock.patch.object(self.kl, 'decode', return_value=np.zeros(16, np.int16)), \
-                contextlib.redirect_stdout(io.StringIO()):
-            self.kl.main()
+        err = io.StringIO()
+        try:
+            with mock.patch.object(sys, 'argv', ['keyed_listen.py'] + argv), \
+                    mock.patch.object(self.kl, 'solve_and_audit', fake_solve), \
+                    mock.patch.object(self.kl.TextModel, 'load', return_value=object()), \
+                    mock.patch.object(self.kl, 'decode', return_value=np.zeros(16, np.int16)), \
+                    contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+                self.kl.main()
+        finally:
+            self.stderr = err.getvalue()                  # what the run wrote to stderr (also when it exits)
         return seen
 
     def fixture(self, tmp):
@@ -505,11 +924,72 @@ class KeyedListenTransportArgTest(unittest.TestCase):
             rep = json.loads((out/'report.json').read_text())
             self.assertEqual(rep['transport'], str(out/'rx'/'transport'))
             self.assertNotIn('merge', rep)
-            out2 = Path(tmp)/'ignored'                   # a recording next to --transport is ignored, as before
+            self.assertEqual(self.stderr, '')            # nothing to warn about in recording mode
+            out2 = Path(tmp)/'ignored'                   # a recording next to --transport is ignored, as before ...
             with mock.patch.object(self.kl.subprocess, 'run') as run:
                 self.run_main(['--transport', str(a), '--transport', str(b), str(Path(tmp)/'in.wav'), str(out2)])
             run.assert_not_called()
             self.assertTrue((out2/'merged-transport'/'merge.json').exists())
+            self.assertIn(str(Path(tmp)/'in.wav'), self.stderr)      # ... but no longer silently (see the next test)
+
+    def test_a_stray_positional_next_to_transport_is_warned_about_by_name(self):
+        """'keyed_listen.py --transport A B OUT' decodes A only; B is read as a recording. The behaviour stays,
+        the silence goes: stderr names B and says that a --transport flag may be missing."""
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b, c = self.fixture(tmp)
+            out = Path(tmp)/'out'
+            seen = self.run_main(['--transport', str(a), str(b), str(out)])
+            self.assertEqual(seen['counters'].tolist(), [10, 11, 12])            # still A only
+            self.assertFalse((out/'merged-transport').exists())
+            self.assertTrue(self.stderr.startswith('warning: '), self.stderr)
+            self.assertIn(repr(str(b)), self.stderr)                             # names the ignored argument
+            self.assertIn('--transport', self.stderr)                            # and the missing flag
+            self.assertIn(str(a), self.stderr)                                   # and what is decoded instead
+            out2 = Path(tmp)/'out2'                                              # correct usage: no warning
+            self.run_main(['--transport', str(a), '--transport', str(b), str(out2)])
+            self.assertEqual(self.stderr, '')
+            out3 = Path(tmp)/'out3'
+            self.run_main(['--transport', str(a), str(out3)])
+            self.assertEqual(self.stderr, '')
+
+    def test_merge_json_is_byte_identical_to_merge_transports_for_any_spelling_of_a_path(self):
+        """keyed_listen records the inputs as typed; merge_transports.py records str(Path(arg)): 'a/' is 'a'."""
+        with tempfile.TemporaryDirectory() as tmp:
+            self.fixture(tmp)
+            with chdir(tmp):
+                for i, spelled in enumerate((('a/', './b'), ('./a', 'b/'), ('a//', 'b/.'), ('a', 'b'))):
+                    out = Path(tmp)/f'out{i}'
+                    self.run_main(['--transport', spelled[0], '--transport', spelled[1], str(out)])
+                    off = f'off{i}'
+                    subprocess.run([sys.executable, str(MERGE_SCRIPT), off, *spelled], check=True, capture_output=True)
+                    merged = out/'merged-transport'
+                    self.assertEqual((Path(tmp)/off/'merge.json').read_bytes(), (merged/'merge.json').read_bytes(), spelled)
+                    self.assertEqual((Path(tmp)/off/'data_units.npz').read_bytes(), (merged/'data_units.npz').read_bytes())
+                    rep = json.loads((merged/'merge.json').read_text())
+                    self.assertEqual([x['transport'] for x in rep['inputs']], ['a', 'b'], spelled)
+                    self.assertEqual(json.loads((out/'report.json').read_text())['merge'], rep)
+
+    def test_a_transport_without_data_units_is_refused_before_OUT_exists(self):
+        """A failed run must not leave an empty OUT behind: the rerun after fixing the input would then fail
+        with FileExistsError."""
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b, c = self.fixture(tmp)
+            empty = Path(tmp)/'empty'
+            empty.mkdir()
+            for argv in (['--transport', str(a), '--transport', str(empty)],
+                         ['--transport', str(empty), '--transport', str(a)],
+                         ['--transport', str(empty)],
+                         ['--transport', str(Path(tmp)/'missing')]):
+                out = Path(tmp)/'out'
+                with self.assertRaises(SystemExit) as cm:
+                    self.run_main(argv + [str(out)])
+                self.assertEqual(cm.exception.code, 2, argv)
+                self.assertIn('data_units.npz', self.stderr)
+                self.assertTrue(any(x in self.stderr for x in (str(empty), str(Path(tmp)/'missing'))), self.stderr)
+                self.assertFalse(out.exists(), argv)
+            save_transport(Path(tmp)/'fixed', [(20, 0, du(1)), (20, 1, du(2)), (20, 2, du(3))])
+            self.run_main(['--transport', str(a), '--transport', str(Path(tmp)/'fixed'), str(Path(tmp)/'out')])  # rerun
+            self.assertTrue((Path(tmp)/'out'/'merged-transport'/'merge.json').exists())
 
     def test_existing_output_directory_is_still_refused(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -547,6 +1027,22 @@ class SchedulerTransportArgTest(unittest.TestCase):
         self.assertEqual(a.transport, ['X', 'Y'])
         a = self.capture_args(['--gate', 'none', '--role1-gain', 'off', '--transport', 'X'])
         self.assertEqual(a.transport, ['X'])
+
+    def test_same_transport_twice_fails_early_with_a_clear_message(self):
+        """Two spellings of one directory (resolved paths): refused before OUT is made or keyed_listen.py is run."""
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(self.sch.subprocess, 'run') as run:
+            out = Path(tmp)/'o'
+            for second in ('X', './X', 'X/', 'Y/../X'):
+                err = io.StringIO()
+                with contextlib.redirect_stderr(err), self.assertRaises(SystemExit) as cm:
+                    self.sch.main([str(out), '--gate', 'none', '--role1-gain', 'off', '--transport', 'X',
+                                   '--transport', second])
+                self.assertEqual(cm.exception.code, 2)
+                self.assertIn('--transport names the same directory twice', err.getvalue())
+                self.assertFalse(out.exists())
+            run.assert_not_called()
+            seen = self.capture_args(['--gate', 'none', '--role1-gain', 'off', '--transport', 'X', '--transport', 'Y'])
+            self.assertEqual(seen.transport, ['X', 'Y'])                       # distinct directories still pass
 
     def test_transport_still_excludes_keyed(self):
         with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stderr(io.StringIO()), \

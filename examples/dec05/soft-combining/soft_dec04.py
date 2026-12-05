@@ -39,6 +39,7 @@ import drm_msc_cells as mc  # noqa: E402
 from drm_msc_cells import Block  # noqa: E402
 import drm_row_alignment as ra  # noqa: E402
 import salvage_msc_packets as sv  # noqa: E402
+import tail_fill_audit as tf  # noqa: E402
 
 C_REF, T_REF, GROUP_S = 44_000_000, 1795934381.232, 1.2   # counter clock, analyse_probe.py
 WINDOW = (2.0, 5.0)           # PLAN.md: a group is both-covered if both recordings contain [T(c)+2.0, T(c)+5.0]
@@ -953,6 +954,346 @@ def crosscheck():
     return out
 
 
+# ---------------------------------------------------------------- whole-alignment negative control
+
+NORMAL_STATUSES = ("hard_pool", "soft_gain", "unconfirmed_soft_packets")   # resolve_row outcomes without a refusal
+CONTROL_MODES = ("true", "random_peer", "offset_plus1")
+BROKEN_MODES = ("random_peer", "offset_plus1")
+CONTROL_SUBDIR = "alignment-control"
+SWEEP_SEEDS = 20              # extra random-peer draws (hard pool only) beside the committed one
+
+
+def random_peer_pairs(pairs, peer_rows, seed):
+    """Every pair keeps its left row; its peer row becomes a random row of `peer_rows` other than the true partner."""
+    rows = sorted(peer_rows)
+    if len(rows) < 2:
+        raise ValueError("need at least two peer rows to pick a wrong one")
+    rng = np.random.default_rng(seed)
+    result = []
+    for li, ri in pairs:
+        pick = ri
+        while pick == ri:
+            pick = rows[int(rng.integers(len(rows)))]
+        result.append((li, pick))
+    return result
+
+
+def offset_pairs(pairs, offset, n_peer_rows):
+    """The whole alignment shifted by `offset` peer rows; pairs that fall off the peer dump are dropped."""
+    return [(li, ri + offset) for li, ri in pairs if 0 <= ri + offset < n_peer_rows]
+
+
+def alignment_variants(pairs, peer_rows, n_peer_rows, seed):
+    """The true pair list and the two deliberately broken ones, as {mode: pair list}."""
+    return dict(true=list(pairs), random_peer=random_peer_pairs(pairs, peer_rows, seed),
+                offset_plus1=offset_pairs(pairs, 1, n_peer_rows))
+
+
+def control_outputs(left_rows, right_rows, pairs, candidates, directory, names=("hard", "soft")):
+    """Hard-pool and soft dumps of one pair list, built and parsed exactly as in the headline run.
+
+    Returns {"hard" | "soft": (units, summary)} for `names`. The summary has the resolve_row status counts,
+    `refused_rows` (every row whose status is outside NORMAL_STATUSES: a packet conflict, a failed union CRC, an
+    integrity barrier: the conflict counter of the frozen row rule) and the parser's own count of conflicting units.
+    """
+    result = {}
+    for name, cand in (("hard", None), ("soft", candidates)):
+        if name not in names:
+            continue
+        rows, ledger = build_output(left_rows, right_rows, pairs, cand)
+        units, report = salvage_dump(rows, Path(directory) / name)
+        statuses = Counter(e["status"] for e in ledger)
+        result[name] = (units, dict(
+            statuses=dict(statuses), refused_rows=sum(n for st, n in statuses.items() if st not in NORMAL_STATUSES),
+            parser_conflicts=len(report["conflicting_data_units"]),
+            rows_changed_vs_left=sum(a != b for a, b in zip(left_rows, rows)), dump_sha256=dd.digest(dump_bytes(rows))))
+    return result
+
+
+def credit_over_u1(u1, run_units, own_bytes=frozenset()):
+    """What the headline credits on one pair: the coordinates of U1 + the runs that U1 lacks.
+
+    `run_units` are the chronologies' unit sets already restricted to both-covered counters. `conflicts` come from the
+    union itself (U1 first, then each run), so a run that disagrees with U1 or with the other run is counted;
+    `credited_with_new_bytes` leaves out units whose bytes are already in `own_bytes`; `coordinates` lists the credited
+    units as [counter, phase, bytes_already_in_own_bytes].
+    """
+    merged, conflicts = union_units(u1, *run_units)
+    new, _ = gained(u1, merged)
+    return dict(credited=len(new), credited_with_new_bytes=sum(merged[k] not in own_bytes for k in new),
+                conflicts=len(conflicts), coordinates=[[*k, merged[k] in own_bytes] for k in new])
+
+
+def alignment_control(decoder, only=None):
+    """Break the row alignment on purpose and push it through the whole headline pipeline (A0 + A1 list).
+
+    Modes: `true` (the real list: must reproduce the headline and the run dumps), `random_peer` (every left row paired
+    with a random other peer row that has a bound soft block; fixed seed per pair and chronology) and `offset_plus1`
+    (every peer row + 1). The same pair list feeds the hard pool and the soft path; both dumps go through the repo's
+    parser, are restricted to both-covered counters, united with U1 and counted as the headline counts them.
+    """
+    receipts = load_receipts()
+    _, covered = pair_geometry(receipts)
+    published = json.loads((RESULTS / "headline.json").read_text())["lists"]["A01"]["pooled"]
+    report = dict(
+        note=("NEGATIVE CONTROL, not part of PLAN.md: the A0 + A1 pair list with the peer row replaced by a random row, or "
+              "shifted by one row, for the hard pool and the soft path together. Credit = coordinates on both-covered "
+              "counters that U1 lacks, counted as in headline.json. refused_rows = rows resolve_row refused to pool "
+              "(packet conflict, failed union CRC, integrity barrier)."),
+        seed=SEED, modes=list(CONTROL_MODES), pairs={}, pooled={}, checks={})
+    pooled = {m: Counter() for m in CONTROL_MODES}
+    statuses = {m: {"hard": Counter(), "soft": Counter()} for m in CONTROL_MODES}
+    sweep = [Counter() for _ in range(SWEEP_SEEDS)]
+    dumps_equal_run_json = []
+    for pi, (pid, (jl, edo)) in enumerate(PAIRS.items(), start=1):
+        if only and pid not in only:
+            continue
+        cov = set(covered[pid])
+        full_all = {n: load_units(FULL / n / "rx" / "transport" / "data_units.npz") for n in (jl, edo)}
+        cold_all = {n: load_units(OUT / "cold" / n / "transport" / "data_units.npz") for n in (jl, edo)}
+        own_bytes = {du for m in (full_all, cold_all) for u in m.values() for du in u.values()}
+        u1, _ = union_units(*(restrict(full_all[n], cov) for n in (jl, edo)))
+        sites = {n: Site(OBSERVED / n) for n in (jl, edo)}
+        units_by_mode = {m: {"hard": [], "soft": []} for m in CONTROL_MODES}
+        per_chronology = {m: {} for m in CONTROL_MODES}
+        sweep_units = [[] for _ in range(SWEEP_SEEDS)]
+        sweep_refused = [0] * SWEEP_SEEDS
+        for ci, (tag, a, b) in enumerate((("left-jl", jl, edo), ("left-edo", edo, jl))):
+            left, right = sites[a], sites[b]
+            a0, _ = ra.witnessed_pairs(left.rows, right.rows)
+            a01 = sorted(a0 + a1_pairs(a0)[0])
+            variants = alignment_variants(a01, right.bound, len(right.rows), [SEED, pi, ci])
+            recorded = run_record(pid, tag)["lists"]["A01"]
+            for mode in CONTROL_MODES:
+                pairs = variants[mode]
+                tested = tested_pairs(left.rows, right.rows, pairs)
+                cand, fail = dd.soft_candidates(tested, left.bound, right.bound, decoder)
+                outputs = control_outputs(left.rows, right.rows, pairs, cand, OUT / CONTROL_SUBDIR / pid / tag / mode)
+                valid = [dd.data_unit(ra.valid_packets(c)) for c in cand.values()]
+                record = dict(pairs=len(pairs), tested=len(tested), soft_decoded_rows=len(cand),
+                              skip_reasons=dict(Counter(fail.values())),
+                              valid_candidate_rows=sum(du is not None for du in valid),
+                              valid_candidate_rows_with_bytes_in_no_receiver=sum(du is not None and du not in own_bytes
+                                                                                 for du in valid))
+                for name, (units, summary) in outputs.items():
+                    units = restrict(units, cov)
+                    units_by_mode[mode][name].append(units)
+                    record[name] = dict(summary, left_units_lost=sum(k not in units for k in restrict(full_all[a], cov)))
+                    statuses[mode][name].update(summary["statuses"])
+                if mode == "true":
+                    dumps_equal_run_json.append(dict(
+                        pair=pid, chronology=tag,
+                        hard=record["hard"]["dump_sha256"] == recorded["hard_dump_sha256"],
+                        soft=record["soft"]["dump_sha256"] == recorded["soft_dump_sha256"]))
+                per_chronology[mode][tag] = record
+                print(f"[{pid}] {tag} {mode}: {len(pairs)} pairs, {len(cand)} soft decodes", file=sys.stderr, flush=True)
+            for n in range(SWEEP_SEEDS):         # more random draws, hard pool only (no decoder needed)
+                drawn = random_peer_pairs(a01, right.bound, [SEED, pi, ci, 1 + n])
+                units, summary = control_outputs(left.rows, right.rows, drawn, None, OUT / CONTROL_SUBDIR / pid / tag / "sweep",
+                                                 names=("hard",))["hard"]
+                sweep_units[n].append(restrict(units, cov))
+                sweep_refused[n] += summary["refused_rows"]
+        for mode in CONTROL_MODES:
+            hard = credit_over_u1(u1, units_by_mode[mode]["hard"], own_bytes)
+            soft = credit_over_u1(u1, units_by_mode[mode]["soft"], own_bytes)
+            item = dict(credited_hard_pool=hard["credited"], credited_soft=soft["credited"],
+                        credited_soft_with_new_bytes=soft["credited_with_new_bytes"],
+                        coordinate_conflicts_hard_pool=hard["conflicts"], coordinate_conflicts_soft=soft["conflicts"],
+                        chronologies=per_chronology[mode])
+            if mode in BROKEN_MODES:
+                item["credited_soft_coordinates_counter_phase_bytes_already_in_a_receiver"] = soft["coordinates"]
+            report["pairs"].setdefault(pid, {})[mode] = item
+            counts = pooled[mode]
+            counts.update(credited_hard_pool=hard["credited"], credited_soft=soft["credited"],
+                          credited_soft_with_new_bytes=soft["credited_with_new_bytes"],
+                          coordinate_conflicts_hard_pool=hard["conflicts"], coordinate_conflicts_soft=soft["conflicts"])
+            for rec in per_chronology[mode].values():
+                counts.update(pairs=rec["pairs"], tested=rec["tested"], soft_decoded_rows=rec["soft_decoded_rows"],
+                              valid_candidate_rows=rec["valid_candidate_rows"],
+                              valid_candidate_rows_with_bytes_in_no_receiver=rec["valid_candidate_rows_with_bytes_in_no_receiver"])
+                for name in ("hard", "soft"):
+                    counts.update({f"refused_rows_{name}": rec[name]["refused_rows"],
+                                   f"parser_conflicts_{name}": rec[name]["parser_conflicts"],
+                                   f"left_units_lost_{name}": rec[name]["left_units_lost"]})
+            if mode == CONTROL_MODES[-1]:
+                for n in range(SWEEP_SEEDS):
+                    credit = credit_over_u1(u1, sweep_units[n], own_bytes)
+                    sweep[n].update(credited_hard_pool=credit["credited"], credited_with_new_bytes=credit["credited_with_new_bytes"],
+                                    coordinate_conflicts=credit["conflicts"], refused_rows=sweep_refused[n])
+    for mode in CONTROL_MODES:
+        report["pooled"][mode] = dict(pooled[mode], resolve_row_statuses={n: dict(c) for n, c in statuses[mode].items()})
+    report["random_peer_seed_sweep"] = dict(
+        note=("random_peer redrawn with SWEEP_SEEDS further seeds ([seed, pair, chronology, n]), hard pool only: the soft "
+              "path is not decoded here (it adds nothing over the hard pool under the committed random_peer draw)."),
+        seeds=SWEEP_SEEDS, per_seed=[dict(c) for c in sweep],
+        max_credited_hard_pool=max((c["credited_hard_pool"] for c in sweep), default=0),
+        max_credited_with_new_bytes=max((c["credited_with_new_bytes"] for c in sweep), default=0),
+        seeds_crediting_zero=sum(c["credited_hard_pool"] == 0 for c in sweep),
+        min_refused_rows=min((c["refused_rows"] for c in sweep), default=0))
+    broken = [report["pooled"][m] for m in BROKEN_MODES]
+    full_run = not only
+    report["checks"] = dict(
+        all_pairs_run=full_run,
+        true_list_reproduces_headline=(full_run and report["pooled"]["true"]["credited_soft"] == published["gained_over_u1"]
+                                       and report["pooled"]["true"]["credited_hard_pool"] == published["hard_pool_gained_over_u1"]),
+        true_list_dumps_equal_run_json=dict(all=all(d["hard"] and d["soft"] for d in dumps_equal_run_json),
+                                            detail=dumps_equal_run_json),
+        true_list_refused_rows=report["pooled"]["true"]["refused_rows_hard"] + report["pooled"]["true"]["refused_rows_soft"],
+        broken_lists_credit_zero_units=all(b["credited_hard_pool"] == 0 and b["credited_soft"] == 0
+                                           and b["credited_soft_with_new_bytes"] == 0 for b in broken),
+        broken_lists_credited_soft_units={m: report["pooled"][m]["credited_soft"] for m in BROKEN_MODES},
+        broken_lists_credited_soft_units_with_new_bytes={m: report["pooled"][m]["credited_soft_with_new_bytes"]
+                                                         for m in BROKEN_MODES},
+        true_list_credited_soft_units=report["pooled"]["true"]["credited_soft"],
+        broken_lists_trip_the_conflict_counter=all(b["refused_rows_hard"] > 0 and b["refused_rows_soft"] > 0 for b in broken),
+        random_peer_loses_units_or_conflicts=(report["pooled"]["random_peer"]["left_units_lost_soft"]
+                                              + report["pooled"]["random_peer"]["parser_conflicts_soft"]
+                                              + report["pooled"]["random_peer"]["coordinate_conflicts_soft"]) > 0)
+    return report
+
+
+# ---------------------------------------------------------------- evidence for A1 other than the leave-one-out
+
+def phase_row_classes(rows):
+    """(phase - row index) mod 3 over the rows with a valid packet 0, which carries the DU phase (byte 1, high nibble).
+
+    Returns (summary, most common class). One class and no change point means the receiver emitted exactly one row per
+    frame for as long as the packet-0 rows reach (a dropped or inserted row would change the class, unless it is a
+    multiple of three rows).
+    """
+    seq = []
+    for i, row in enumerate(rows):
+        packet = ra.valid_packets(row).get(0)
+        if packet is not None:
+            phase = packet[2] >> 4
+            seq.append((i, phase, (phase - i) % 3))
+    classes = Counter(c for _, _, c in seq)
+    changes = [seq[t][0] for t in range(1, len(seq)) if seq[t][2] != seq[t - 1][2]]
+    summary = dict(rows_with_valid_packet0=len(seq), classes={str(k): v for k, v in sorted(classes.items())},
+                   phase_values={str(k): v for k, v in sorted(Counter(p for _, p, _ in seq).items())},
+                   change_points=len(changes), first_change_rows=changes[:10])
+    return summary, (classes.most_common(1)[0][0] if classes else None)
+
+
+def provenance_constants(provenance):
+    """3 * counter + phase - row over every provenance entry of a salvage run (key "counter,phase,ordinal" -> [[dump, row]]).
+
+    One value means the parser's absolute frame number advances by exactly one per row everywhere: no row was dropped or
+    inserted anywhere in the recording (a stronger statement than the mod-3 one). Returns (summary, most common value).
+    """
+    values, phase0 = Counter(), Counter()
+    for key, entries in provenance.items():
+        counter, phase, _ = map(int, key.split(","))
+        for _, row in entries:
+            values[3 * counter + phase - row] += 1
+            if phase == 0:
+                phase0[3 * counter - row] += 1
+    summary = dict(entries=sum(values.values()), distinct_values=len(values),
+                   most_common={str(k): v for k, v in values.most_common(5)},
+                   phase0_entries=sum(phase0.values()), phase0_distinct_values=len(phase0))
+    return summary, (values.most_common(1)[0][0] if values else None)
+
+
+def anchor_gaps(a0):
+    """Row gaps (left rows) between consecutive A0 anchors: A1 can fill a row only once the next anchor has arrived."""
+    anchors = sorted(a0)
+    return [i2 - i1 for (i1, _), (i2, _) in zip(anchors, anchors[1:])]
+
+
+def a1_row_evidence(left_rows, right_rows, extra):
+    """What the hard decisions say about the A1 rows themselves: is there any direct packet check of the pairing?"""
+    counts = Counter(rows=len(extra))
+    for i, j in extra:
+        a, b = ra.valid_packets(left_rows[i]), ra.valid_packets(right_rows[j])
+        same = a.keys() & b.keys()
+        counts["rows_with_a_valid_packet_at_both_receivers"] += int(bool(a) and bool(b))
+        counts["rows_with_the_same_ordinal_valid_at_both_receivers"] += int(bool(same))
+        counts["same_ordinal_bytes_equal"] += int(bool(same) and all(a[q] == b[q] for q in same))
+        counts["same_ordinal_bytes_differ"] += int(any(a[q] != b[q] for q in same))
+    return dict(counts)
+
+
+def tail_fill_unique(units, counters):
+    """(complete groups whose 3 x 16 tail bytes have exactly one fill candidate, complete groups tested)."""
+    unique = tested = 0
+    for c in counters:
+        if all((c, q) in units for q in range(3)):
+            tails = np.array([list(units[c, q][698:714]) for q in range(3)], dtype=np.uint8)
+            tested += 1
+            unique += len(tf.fill_candidates(tails)) == 1
+    return unique, tested
+
+
+def shuffled_tail_fill_unique(units, counters, seed):
+    """Negative control: phase 0 of group c with phases 1 and 2 taken from two other, different groups of `counters`."""
+    counters = sorted(counters)
+    rng = np.random.default_rng(seed)
+    mixed = {}
+    for n, c in enumerate(counters):
+        others = counters[:n] + counters[n + 1:]
+        if len(others) < 2:
+            continue
+        c1, c2 = (others[int(i)] for i in rng.choice(len(others), 2, replace=False))
+        mixed.update({(c, 0): units[c, 0], (c, 1): units[c1, 1], (c, 2): units[c2, 2]})
+    return tail_fill_unique(mixed, counters)
+
+
+def a1_evidence():
+    """Evidence for the A1 pairing that does not go through the leave-one-out (which is tautological: one offset per pair)."""
+    _, covered = pair_geometry(load_receipts())
+    rows = {n: ra.parse_msc((OBSERVED / n / "msc.bin").read_bytes()) for n in JL + EDO}
+    phase, constant, recordings = {}, {}, {}
+    for n in JL + EDO:
+        summary, phase[n] = phase_row_classes(rows[n])
+        provenance, constant[n] = provenance_constants(json.loads((OUT / "cold" / n / "transport" / "provenance.json").read_text()))
+        recordings[n] = dict(phase_minus_row_mod_3=summary, salvage_provenance_3c_plus_phase_minus_row=provenance)
+    report = dict(
+        note=("Evidence for A1 other than the leave-one-out. phase_minus_row_mod_3: per recording, the (phase - row) mod 3 "
+              "class of every row with a valid packet 0. salvage_provenance: 3 * counter + phase - row over every provenance "
+              "entry of the cold salvage. tail_fill: share of complete groups whose 48 tail bytes have exactly one "
+              "tail_fill_audit.fill_candidates hit (an independent content check of assembled groups)."),
+        recordings=recordings, pairs={}, tail_fill={})
+    for pid, (jl, edo) in PAIRS.items():
+        a0, _ = ra.witnessed_pairs(rows[jl], rows[edo])
+        extra, _ = a1_pairs(a0)
+        offsets = Counter(j - i for i, j in a0)
+        gaps = anchor_gaps(a0)
+        item = dict(a0_offsets={str(k): v for k, v in offsets.items()},
+                    row_offset_from_phase_class=(phase[jl] - phase[edo]) % 3,
+                    a0_offset_mod_3=next(iter(offsets)) % 3 if len(offsets) == 1 else None,
+                    row_offset_from_counter_constants=constant[jl] - constant[edo],
+                    counter_constants_equal_a0_offset=len(offsets) == 1 and constant[jl] - constant[edo] in offsets,
+                    max_anchor_gap_rows=max(gaps, default=0), max_anchor_gap_s=max(gaps, default=0) * FRAME_S,
+                    a1_rows=a1_row_evidence(rows[jl], rows[edo], extra))
+        item["phase_class_consistent_with_a0_offset"] = item["row_offset_from_phase_class"] == item["a0_offset_mod_3"]
+        report["pairs"][pid] = item
+    report["max_anchor_gap_rows_over_pairs"] = max(p["max_anchor_gap_rows"] for p in report["pairs"].values())
+    report["max_anchor_gap_s_over_pairs"] = report["max_anchor_gap_rows_over_pairs"] * FRAME_S
+    report["all_recordings_one_phase_class_and_no_change_point"] = all(
+        len(r["phase_minus_row_mod_3"]["classes"]) == 1 and r["phase_minus_row_mod_3"]["change_points"] == 0
+        for r in recordings.values())
+    report["all_recordings_one_counter_constant"] = all(r["salvage_provenance_3c_plus_phase_minus_row"]["distinct_values"] == 1
+                                                         for r in recordings.values())
+    for listname in LISTS:
+        total = Counter()
+        for pi, (pid, (jl, edo)) in enumerate(PAIRS.items(), start=1):
+            cov = set(covered[pid])
+            u1, _ = union_units(*(restrict(load_units(FULL / n / "rx" / "transport" / "data_units.npz"), cov) for n in (jl, edo)))
+            soft, _ = union_units(u1, *(restrict(load_units(OUT / pid / tag / listname / "soft" / "transport" / "data_units.npz"), cov)
+                                        for tag in ("left-jl", "left-edo")))
+            old = complete_groups(u1)
+            new = sorted(complete_groups(soft) - old)
+            u1_unique, u1_n = tail_fill_unique(u1, sorted(old))
+            new_unique, new_n = tail_fill_unique(soft, new)
+            neg_unique, neg_n = shuffled_tail_fill_unique(soft, new, [SEED, pi])
+            total.update(u1_unique=u1_unique, u1_groups=u1_n, new_unique=new_unique, new_groups=new_n,
+                         shuffled_unique=neg_unique, shuffled_groups=neg_n)
+        report["tail_fill"][listname] = dict(total, u1_rate=ratio(total["u1_unique"], total["u1_groups"]),
+                                             new_rate=ratio(total["new_unique"], total["new_groups"]),
+                                             shuffled_rate=ratio(total["shuffled_unique"], total["shuffled_groups"]))
+    return report
+
+
 def jsonable(obj):
     return json.loads(json.dumps(obj, default=str))
 
@@ -960,9 +1301,9 @@ def jsonable(obj):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=("validate-nov28", "sanity", "run", "aggregate", "crosscheck",
-                                                  "supplement-iterations"))
+                                                  "supplement-iterations", "alignment-control", "a1-evidence"))
     parser.add_argument("--decoder", type=Path, default=DECODER)
-    parser.add_argument("--only", nargs="*", help="pair ids (p1..p4) for `run`")
+    parser.add_argument("--only", nargs="*", help="pair ids (p1..p4) for `run` and `alignment-control`")
     args = parser.parse_args()
     RESULTS.mkdir(exist_ok=True)
     if args.command == "validate-nov28":
@@ -983,6 +1324,16 @@ def main():
         report = supplement_iterations(args.decoder.resolve())
         (RESULTS / "supplement-mlc-iterations.json").write_text(json.dumps(jsonable(report), indent=1) + "\n")
         print(json.dumps(report["pooled"]))
+    elif args.command == "alignment-control":
+        report = alignment_control(args.decoder.resolve(), set(args.only) if args.only else None)
+        target = OUT / "alignment-control-partial.json" if args.only else RESULTS / "alignment-negative-control.json"
+        target.parent.mkdir(parents=True, exist_ok=True)       # a partial run (--only) never replaces the committed result
+        target.write_text(json.dumps(jsonable(report), indent=1) + "\n")
+        print(json.dumps(report["checks"]["broken_lists_credit_zero_units"]), json.dumps(report["checks"]))
+    elif args.command == "a1-evidence":
+        report = a1_evidence()
+        (RESULTS / "a1-evidence.json").write_text(json.dumps(jsonable(report), indent=1) + "\n")
+        print(json.dumps(report["tail_fill"]))
     elif args.command == "run":
         run_all(args.decoder.resolve(), set(args.only) if args.only else None)
     else:

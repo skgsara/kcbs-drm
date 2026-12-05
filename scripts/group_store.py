@@ -48,16 +48,16 @@ in the order a, c, b they give new, duplicate (a cross-source confirmation), con
 the number of add() calls that put a key into the merged set, NOT the merged-unit count: a key that is
 dropped later stays counted there. The merged-unit count is unit_count().
 
-Thread safety. Every method takes one internal re-entrant lock (threading.RLock), so one writer thread and
-any number of reader threads may share a store: a reader sees the state between two add() calls (never half
-of one), and arrays(), complete_groups(), report() and events return consistent snapshots (copies; the
-caller may modify them). add_many() and add_transport() lock per unit, not per batch, so a reader may see
-a batch half applied. Several writer threads are also safe, but feed any one source from one thread
-(first copy wins is about order inside a source). arrays() sorts under the lock and copies outside it;
-write_transport() holds the lock a little longer so that its arrays and its report are one snapshot, and
-writes its files outside the lock. stats and conflict_log are plain attributes that
-add() updates under the lock: reading them directly never fails (single dict and list operations) but is
-not a snapshot consistent with the other accessors.
+Thread safety. Every public method takes one internal re-entrant lock (threading.RLock; add_transport() reads
+its file before it takes it), so one writer thread and any number of reader threads may share a store: a
+reader sees the state between two add() calls (never half of one), and arrays(), complete_groups(),
+report() and events return consistent snapshots (copies; the caller may modify them). add_many() and
+add_transport() lock per unit, not per batch, so a reader may see a batch half applied. Several writer
+threads are also safe, but feed any one source from one thread (first copy wins is about order inside a
+source). arrays() sorts under the lock and copies outside it; write_transport() holds the lock a little
+longer so that its arrays and its report are one snapshot, and writes its files outside the lock. stats and
+conflict_log are plain attributes that add() updates under the lock: reading them directly never fails
+(single dict and list operations) but is not a snapshot consistent with the other accessors.
 
 Callbacks. on_group_complete runs on the thread that called add(), with the lock held, after the store is
 fully updated: the unit is merged, the counts and events include it, and is_complete(counter) is True, so

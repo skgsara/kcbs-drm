@@ -1,0 +1,1179 @@
+{
+ "note": "NEGATIVE CONTROL, not part of PLAN.md: the A0 + A1 pair list with the peer row replaced by a random row, or shifted by one row, for the hard pool and the soft path together. Credit = coordinates on both-covered counters that U1 lacks, counted as in headline.json. refused_rows = rows resolve_row refused to pool (packet conflict, failed union CRC, integrity barrier).",
+ "seed": 20261205,
+ "modes": [
+  "true",
+  "random_peer",
+  "offset_plus1"
+ ],
+ "pairs": {
+  "p1": {
+   "true": {
+    "credited_hard_pool": 31,
+    "credited_soft": 305,
+    "credited_soft_with_new_bytes": 305,
+    "coordinate_conflicts_hard_pool": 0,
+    "coordinate_conflicts_soft": 0,
+    "chronologies": {
+     "left-jl": {
+      "pairs": 1010,
+      "tested": 1010,
+      "soft_decoded_rows": 1010,
+      "skip_reasons": {},
+      "valid_candidate_rows": 835,
+      "valid_candidate_rows_with_bytes_in_no_receiver": 347,
+      "hard": {
+       "statuses": {
+        "hard_pool": 1010
+       },
+       "refused_rows": 0,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 271,
+       "dump_sha256": "0ad644757b2df07bc296d61f764194110559b706098b2ab95f6fb415d8a93ff3",
+       "left_units_lost": 0
+      },
+      "soft": {
+       "statuses": {
+        "hard_pool": 654,
+        "soft_gain": 270,
+        "unconfirmed_soft_packets": 86
+       },
+       "refused_rows": 0,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 444,
+       "dump_sha256": "c475923a06267254ca84b12e00f64f2ddfe7fbd1d4c2ad3f90d4ca362e337fb3",
+       "left_units_lost": 0
+      }
+     },
+     "left-edo": {
+      "pairs": 1010,
+      "tested": 1010,
+      "soft_decoded_rows": 1010,
+      "skip_reasons": {},
+      "valid_candidate_rows": 835,
+      "valid_candidate_rows_with_bytes_in_no_receiver": 347,
+      "hard": {
+       "statuses": {
+        "hard_pool": 1010
+       },
+       "refused_rows": 0,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 405,
+       "dump_sha256": "92690555874db0dbf450aef5ee43f52d9f74765cc7bcc55b8fc80f63d2184a06",
+       "left_units_lost": 0
+      },
+      "soft": {
+       "statuses": {
+        "hard_pool": 654,
+        "soft_gain": 270,
+        "unconfirmed_soft_packets": 86
+       },
+       "refused_rows": 0,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 588,
+       "dump_sha256": "87d70697bbb0ab9a9fdf383bfa9ad2261c60434c1360934bf9317ab6ac2ed65b",
+       "left_units_lost": 0
+      }
+     }
+    }
+   },
+   "random_peer": {
+    "credited_hard_pool": 0,
+    "credited_soft": 0,
+    "credited_soft_with_new_bytes": 0,
+    "coordinate_conflicts_hard_pool": 3,
+    "coordinate_conflicts_soft": 3,
+    "chronologies": {
+     "left-jl": {
+      "pairs": 1010,
+      "tested": 1010,
+      "soft_decoded_rows": 1010,
+      "skip_reasons": {},
+      "valid_candidate_rows": 0,
+      "valid_candidate_rows_with_bytes_in_no_receiver": 0,
+      "hard": {
+       "statuses": {
+        "hard_pool": 764,
+        "hard_union_du_crc_failed": 3,
+        "independent_packet_conflict": 243
+       },
+       "refused_rows": 246,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 153,
+       "dump_sha256": "bf626495a73e73b7b9fd3e09705c48cdce45604d96c1ab9686d6609cca75791f",
+       "left_units_lost": 0
+      },
+      "soft": {
+       "statuses": {
+        "hard_pool": 763,
+        "hard_union_du_crc_failed": 3,
+        "independent_packet_conflict": 243,
+        "crc_valid_wrong_header": 1
+       },
+       "refused_rows": 247,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 153,
+       "dump_sha256": "bf626495a73e73b7b9fd3e09705c48cdce45604d96c1ab9686d6609cca75791f",
+       "left_units_lost": 0
+      }
+     },
+     "left-edo": {
+      "pairs": 1010,
+      "tested": 1010,
+      "soft_decoded_rows": 1010,
+      "skip_reasons": {},
+      "valid_candidate_rows": 1,
+      "valid_candidate_rows_with_bytes_in_no_receiver": 0,
+      "hard": {
+       "statuses": {
+        "hard_pool": 686,
+        "independent_packet_conflict": 321,
+        "hard_union_du_crc_failed": 3
+       },
+       "refused_rows": 324,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 242,
+       "dump_sha256": "91dd06d2ea6c6c8f9bbd8783c1edb7b534fc6e4ce4d9706a2a2b6892003c6006",
+       "left_units_lost": 0
+      },
+      "soft": {
+       "statuses": {
+        "hard_pool": 686,
+        "independent_packet_conflict": 321,
+        "hard_union_du_crc_failed": 3
+       },
+       "refused_rows": 324,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 242,
+       "dump_sha256": "91dd06d2ea6c6c8f9bbd8783c1edb7b534fc6e4ce4d9706a2a2b6892003c6006",
+       "left_units_lost": 0
+      }
+     }
+    },
+    "credited_soft_coordinates_counter_phase_bytes_already_in_a_receiver": []
+   },
+   "offset_plus1": {
+    "credited_hard_pool": 0,
+    "credited_soft": 0,
+    "credited_soft_with_new_bytes": 0,
+    "coordinate_conflicts_hard_pool": 0,
+    "coordinate_conflicts_soft": 0,
+    "chronologies": {
+     "left-jl": {
+      "pairs": 1010,
+      "tested": 1010,
+      "soft_decoded_rows": 1010,
+      "skip_reasons": {},
+      "valid_candidate_rows": 0,
+      "valid_candidate_rows_with_bytes_in_no_receiver": 0,
+      "hard": {
+       "statuses": {
+        "independent_packet_conflict": 410,
+        "hard_pool": 594,
+        "hard_union_du_crc_failed": 6
+       },
+       "refused_rows": 416,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 175,
+       "dump_sha256": "90c65dc6be289e8ec40bc077f509486192c4997806d7ed8e83df9d2d3563c6a5",
+       "left_units_lost": 0
+      },
+      "soft": {
+       "statuses": {
+        "independent_packet_conflict": 410,
+        "hard_pool": 594,
+        "hard_union_du_crc_failed": 6
+       },
+       "refused_rows": 416,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 175,
+       "dump_sha256": "90c65dc6be289e8ec40bc077f509486192c4997806d7ed8e83df9d2d3563c6a5",
+       "left_units_lost": 0
+      }
+     },
+     "left-edo": {
+      "pairs": 1010,
+      "tested": 1010,
+      "soft_decoded_rows": 1010,
+      "skip_reasons": {},
+      "valid_candidate_rows": 0,
+      "valid_candidate_rows_with_bytes_in_no_receiver": 0,
+      "hard": {
+       "statuses": {
+        "hard_pool": 600,
+        "independent_packet_conflict": 403,
+        "hard_union_du_crc_failed": 7
+       },
+       "refused_rows": 410,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 243,
+       "dump_sha256": "99e4b79f155142e4496f68e406ce444ecdda4b848b37b7febc0611e72c8e73b7",
+       "left_units_lost": 0
+      },
+      "soft": {
+       "statuses": {
+        "hard_pool": 600,
+        "independent_packet_conflict": 403,
+        "hard_union_du_crc_failed": 7
+       },
+       "refused_rows": 410,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 243,
+       "dump_sha256": "99e4b79f155142e4496f68e406ce444ecdda4b848b37b7febc0611e72c8e73b7",
+       "left_units_lost": 0
+      }
+     }
+    },
+    "credited_soft_coordinates_counter_phase_bytes_already_in_a_receiver": []
+   }
+  },
+  "p2": {
+   "true": {
+    "credited_hard_pool": 85,
+    "credited_soft": 733,
+    "credited_soft_with_new_bytes": 733,
+    "coordinate_conflicts_hard_pool": 0,
+    "coordinate_conflicts_soft": 0,
+    "chronologies": {
+     "left-jl": {
+      "pairs": 1940,
+      "tested": 1940,
+      "soft_decoded_rows": 1940,
+      "skip_reasons": {},
+      "valid_candidate_rows": 1843,
+      "valid_candidate_rows_with_bytes_in_no_receiver": 777,
+      "hard": {
+       "statuses": {
+        "hard_pool": 1940
+       },
+       "refused_rows": 0,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 1003,
+       "dump_sha256": "3533a4741e8b9ef5c4ee4b939f035b3b2da7abc2c4ae1a17b75a6f290657e72e",
+       "left_units_lost": 0
+      },
+      "soft": {
+       "statuses": {
+        "soft_gain": 556,
+        "unconfirmed_soft_packets": 60,
+        "hard_pool": 1324
+       },
+       "refused_rows": 0,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 1267,
+       "dump_sha256": "6168a8e6efe6eac1263463234167c09686298ac9f8164a1760abf2fc90f7fcbe",
+       "left_units_lost": 0
+      }
+     },
+     "left-edo": {
+      "pairs": 1940,
+      "tested": 1940,
+      "soft_decoded_rows": 1940,
+      "skip_reasons": {},
+      "valid_candidate_rows": 1843,
+      "valid_candidate_rows_with_bytes_in_no_receiver": 777,
+      "hard": {
+       "statuses": {
+        "hard_pool": 1940
+       },
+       "refused_rows": 0,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 535,
+       "dump_sha256": "ba22d2342c7f1d172a3810ac2af567b0427a8845a9a516c696b650ccf8253826",
+       "left_units_lost": 0
+      },
+      "soft": {
+       "statuses": {
+        "soft_gain": 556,
+        "unconfirmed_soft_packets": 60,
+        "hard_pool": 1324
+       },
+       "refused_rows": 0,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 958,
+       "dump_sha256": "0595c6899f9d78d1ae528e1c01d79f73a76d167ec04db48287cdd3fad2d9a209",
+       "left_units_lost": 0
+      }
+     }
+    }
+   },
+   "random_peer": {
+    "credited_hard_pool": 2,
+    "credited_soft": 2,
+    "credited_soft_with_new_bytes": 1,
+    "coordinate_conflicts_hard_pool": 0,
+    "coordinate_conflicts_soft": 0,
+    "chronologies": {
+     "left-jl": {
+      "pairs": 1940,
+      "tested": 1940,
+      "soft_decoded_rows": 1940,
+      "skip_reasons": {},
+      "valid_candidate_rows": 1,
+      "valid_candidate_rows_with_bytes_in_no_receiver": 0,
+      "hard": {
+       "statuses": {
+        "independent_packet_conflict": 769,
+        "hard_pool": 1162,
+        "hard_union_du_crc_failed": 9
+       },
+       "refused_rows": 778,
+       "parser_conflicts": 4,
+       "rows_changed_vs_left": 696,
+       "dump_sha256": "9ec9025505684d323a94cb7741ed985131198dac9bcc74a6ceff10a99ebdd34c",
+       "left_units_lost": 4
+      },
+      "soft": {
+       "statuses": {
+        "independent_packet_conflict": 769,
+        "hard_pool": 1162,
+        "hard_union_du_crc_failed": 9
+       },
+       "refused_rows": 778,
+       "parser_conflicts": 4,
+       "rows_changed_vs_left": 696,
+       "dump_sha256": "9ec9025505684d323a94cb7741ed985131198dac9bcc74a6ceff10a99ebdd34c",
+       "left_units_lost": 4
+      }
+     },
+     "left-edo": {
+      "pairs": 1940,
+      "tested": 1940,
+      "soft_decoded_rows": 1940,
+      "skip_reasons": {},
+      "valid_candidate_rows": 1,
+      "valid_candidate_rows_with_bytes_in_no_receiver": 0,
+      "hard": {
+       "statuses": {
+        "independent_packet_conflict": 821,
+        "hard_pool": 1111,
+        "hard_union_du_crc_failed": 8
+       },
+       "refused_rows": 829,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 260,
+       "dump_sha256": "5d54b641a62f19a0bb1fdd5571f40693a28ce3d7a3bbb049e5ab43f0776185cb",
+       "left_units_lost": 0
+      },
+      "soft": {
+       "statuses": {
+        "independent_packet_conflict": 821,
+        "hard_pool": 1111,
+        "hard_union_du_crc_failed": 8
+       },
+       "refused_rows": 829,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 260,
+       "dump_sha256": "5d54b641a62f19a0bb1fdd5571f40693a28ce3d7a3bbb049e5ab43f0776185cb",
+       "left_units_lost": 0
+      }
+     }
+    },
+    "credited_soft_coordinates_counter_phase_bytes_already_in_a_receiver": [
+     [
+      44406556,
+      1,
+      true
+     ],
+     [
+      44406858,
+      0,
+      false
+     ]
+    ]
+   },
+   "offset_plus1": {
+    "credited_hard_pool": 0,
+    "credited_soft": 0,
+    "credited_soft_with_new_bytes": 0,
+    "coordinate_conflicts_hard_pool": 0,
+    "coordinate_conflicts_soft": 0,
+    "chronologies": {
+     "left-jl": {
+      "pairs": 1940,
+      "tested": 1940,
+      "soft_decoded_rows": 1940,
+      "skip_reasons": {},
+      "valid_candidate_rows": 0,
+      "valid_candidate_rows_with_bytes_in_no_receiver": 0,
+      "hard": {
+       "statuses": {
+        "hard_pool": 1186,
+        "independent_packet_conflict": 744,
+        "hard_union_du_crc_failed": 10
+       },
+       "refused_rows": 754,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 741,
+       "dump_sha256": "ff6c6d832d84d615666cbaf602c0cc203f149679602a39a26c982e74a021e7a4",
+       "left_units_lost": 0
+      },
+      "soft": {
+       "statuses": {
+        "hard_pool": 1186,
+        "independent_packet_conflict": 744,
+        "hard_union_du_crc_failed": 10
+       },
+       "refused_rows": 754,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 741,
+       "dump_sha256": "ff6c6d832d84d615666cbaf602c0cc203f149679602a39a26c982e74a021e7a4",
+       "left_units_lost": 0
+      }
+     },
+     "left-edo": {
+      "pairs": 1939,
+      "tested": 1939,
+      "soft_decoded_rows": 1939,
+      "skip_reasons": {},
+      "valid_candidate_rows": 0,
+      "valid_candidate_rows_with_bytes_in_no_receiver": 0,
+      "hard": {
+       "statuses": {
+        "independent_packet_conflict": 731,
+        "hard_pool": 1199,
+        "hard_union_du_crc_failed": 9
+       },
+       "refused_rows": 740,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 286,
+       "dump_sha256": "495f9fd6cd7cb247a93fa550423922127161aa30033dd47dfa50230247ffbc30",
+       "left_units_lost": 0
+      },
+      "soft": {
+       "statuses": {
+        "independent_packet_conflict": 731,
+        "hard_pool": 1198,
+        "hard_union_du_crc_failed": 9,
+        "crc_valid_wrong_header": 1
+       },
+       "refused_rows": 741,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 286,
+       "dump_sha256": "495f9fd6cd7cb247a93fa550423922127161aa30033dd47dfa50230247ffbc30",
+       "left_units_lost": 0
+      }
+     }
+    },
+    "credited_soft_coordinates_counter_phase_bytes_already_in_a_receiver": []
+   }
+  },
+  "p3": {
+   "true": {
+    "credited_hard_pool": 14,
+    "credited_soft": 203,
+    "credited_soft_with_new_bytes": 203,
+    "coordinate_conflicts_hard_pool": 0,
+    "coordinate_conflicts_soft": 0,
+    "chronologies": {
+     "left-jl": {
+      "pairs": 926,
+      "tested": 926,
+      "soft_decoded_rows": 926,
+      "skip_reasons": {},
+      "valid_candidate_rows": 822,
+      "valid_candidate_rows_with_bytes_in_no_receiver": 229,
+      "hard": {
+       "statuses": {
+        "hard_pool": 926
+       },
+       "refused_rows": 0,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 605,
+       "dump_sha256": "da55d93dba5dad9f1b8f989dcdb5fff3654fc0ae3b9fdcd1316f2134c644b8d4",
+       "left_units_lost": 0
+      },
+      "soft": {
+       "statuses": {
+        "hard_pool": 685,
+        "soft_gain": 179,
+        "unconfirmed_soft_packets": 62
+       },
+       "refused_rows": 0,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 684,
+       "dump_sha256": "8df3db9419b3972e596f1bee26304b2d2217afd66fd4f324a2e7b8ea9caf0078",
+       "left_units_lost": 0
+      }
+     },
+     "left-edo": {
+      "pairs": 926,
+      "tested": 926,
+      "soft_decoded_rows": 926,
+      "skip_reasons": {},
+      "valid_candidate_rows": 822,
+      "valid_candidate_rows_with_bytes_in_no_receiver": 229,
+      "hard": {
+       "statuses": {
+        "hard_pool": 926
+       },
+       "refused_rows": 0,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 96,
+       "dump_sha256": "7de2f93333516ab0781c11bea46826fba511ef971096a653398f069d77632695",
+       "left_units_lost": 0
+      },
+      "soft": {
+       "statuses": {
+        "hard_pool": 685,
+        "soft_gain": 179,
+        "unconfirmed_soft_packets": 62
+       },
+       "refused_rows": 0,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 246,
+       "dump_sha256": "5d1416549f2456fe778381f61a1cf8e5424242db6df083af51f4a488cfe22ad2",
+       "left_units_lost": 0
+      }
+     }
+    }
+   },
+   "random_peer": {
+    "credited_hard_pool": 0,
+    "credited_soft": 0,
+    "credited_soft_with_new_bytes": 0,
+    "coordinate_conflicts_hard_pool": 0,
+    "coordinate_conflicts_soft": 0,
+    "chronologies": {
+     "left-jl": {
+      "pairs": 926,
+      "tested": 926,
+      "soft_decoded_rows": 926,
+      "skip_reasons": {},
+      "valid_candidate_rows": 0,
+      "valid_candidate_rows_with_bytes_in_no_receiver": 0,
+      "hard": {
+       "statuses": {
+        "hard_pool": 703,
+        "independent_packet_conflict": 223
+       },
+       "refused_rows": 223,
+       "parser_conflicts": 2,
+       "rows_changed_vs_left": 481,
+       "dump_sha256": "2ee78bd151df8fa993040d63c75a6a1ecc885bd9c4c019c34b271b68d6969a42",
+       "left_units_lost": 2
+      },
+      "soft": {
+       "statuses": {
+        "hard_pool": 703,
+        "independent_packet_conflict": 223
+       },
+       "refused_rows": 223,
+       "parser_conflicts": 2,
+       "rows_changed_vs_left": 481,
+       "dump_sha256": "2ee78bd151df8fa993040d63c75a6a1ecc885bd9c4c019c34b271b68d6969a42",
+       "left_units_lost": 2
+      }
+     },
+     "left-edo": {
+      "pairs": 926,
+      "tested": 926,
+      "soft_decoded_rows": 926,
+      "skip_reasons": {},
+      "valid_candidate_rows": 2,
+      "valid_candidate_rows_with_bytes_in_no_receiver": 0,
+      "hard": {
+       "statuses": {
+        "hard_pool": 642,
+        "independent_packet_conflict": 284
+       },
+       "refused_rows": 284,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 59,
+       "dump_sha256": "20be220fab938b1545611f49c379ab02c94f1651abe9758c17f788522b360231",
+       "left_units_lost": 0
+      },
+      "soft": {
+       "statuses": {
+        "hard_pool": 642,
+        "independent_packet_conflict": 284
+       },
+       "refused_rows": 284,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 59,
+       "dump_sha256": "20be220fab938b1545611f49c379ab02c94f1651abe9758c17f788522b360231",
+       "left_units_lost": 0
+      }
+     }
+    },
+    "credited_soft_coordinates_counter_phase_bytes_already_in_a_receiver": []
+   },
+   "offset_plus1": {
+    "credited_hard_pool": 0,
+    "credited_soft": 0,
+    "credited_soft_with_new_bytes": 0,
+    "coordinate_conflicts_hard_pool": 0,
+    "coordinate_conflicts_soft": 0,
+    "chronologies": {
+     "left-jl": {
+      "pairs": 926,
+      "tested": 926,
+      "soft_decoded_rows": 926,
+      "skip_reasons": {},
+      "valid_candidate_rows": 0,
+      "valid_candidate_rows_with_bytes_in_no_receiver": 0,
+      "hard": {
+       "statuses": {
+        "independent_packet_conflict": 262,
+        "hard_pool": 664
+       },
+       "refused_rows": 262,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 492,
+       "dump_sha256": "3a732e5ff54c1d2ada5c22c9c870f04755fbebe548d609cad95288a438bb29a8",
+       "left_units_lost": 0
+      },
+      "soft": {
+       "statuses": {
+        "independent_packet_conflict": 262,
+        "hard_pool": 664
+       },
+       "refused_rows": 262,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 492,
+       "dump_sha256": "3a732e5ff54c1d2ada5c22c9c870f04755fbebe548d609cad95288a438bb29a8",
+       "left_units_lost": 0
+      }
+     },
+     "left-edo": {
+      "pairs": 926,
+      "tested": 926,
+      "soft_decoded_rows": 926,
+      "skip_reasons": {},
+      "valid_candidate_rows": 0,
+      "valid_candidate_rows_with_bytes_in_no_receiver": 0,
+      "hard": {
+       "statuses": {
+        "independent_packet_conflict": 261,
+        "hard_pool": 662,
+        "hard_union_du_crc_failed": 3
+       },
+       "refused_rows": 264,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 37,
+       "dump_sha256": "890f1a8f301a22e75fbfbd58fdcfe7377d5a8dbf06c41d1b376aa6dec7eb2955",
+       "left_units_lost": 0
+      },
+      "soft": {
+       "statuses": {
+        "independent_packet_conflict": 261,
+        "hard_pool": 661,
+        "hard_union_du_crc_failed": 3,
+        "crc_valid_wrong_header": 1
+       },
+       "refused_rows": 265,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 37,
+       "dump_sha256": "890f1a8f301a22e75fbfbd58fdcfe7377d5a8dbf06c41d1b376aa6dec7eb2955",
+       "left_units_lost": 0
+      }
+     }
+    },
+    "credited_soft_coordinates_counter_phase_bytes_already_in_a_receiver": []
+   }
+  },
+  "p4": {
+   "true": {
+    "credited_hard_pool": 9,
+    "credited_soft": 71,
+    "credited_soft_with_new_bytes": 71,
+    "coordinate_conflicts_hard_pool": 0,
+    "coordinate_conflicts_soft": 0,
+    "chronologies": {
+     "left-jl": {
+      "pairs": 215,
+      "tested": 215,
+      "soft_decoded_rows": 215,
+      "skip_reasons": {},
+      "valid_candidate_rows": 200,
+      "valid_candidate_rows_with_bytes_in_no_receiver": 75,
+      "hard": {
+       "statuses": {
+        "hard_pool": 215
+       },
+       "refused_rows": 0,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 62,
+       "dump_sha256": "e07e1025478ee16aa3c05525544ea8983424fd3c73f4da00c5cf10ce285cd72a",
+       "left_units_lost": 0
+      },
+      "soft": {
+       "statuses": {
+        "hard_pool": 144,
+        "unconfirmed_soft_packets": 9,
+        "soft_gain": 62
+       },
+       "refused_rows": 0,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 111,
+       "dump_sha256": "ac003d2e40303fa71d95f0ddd5d93a3a92c7117080e407f5277d01b2e658b8dc",
+       "left_units_lost": 0
+      }
+     },
+     "left-edo": {
+      "pairs": 215,
+      "tested": 215,
+      "soft_decoded_rows": 215,
+      "skip_reasons": {},
+      "valid_candidate_rows": 200,
+      "valid_candidate_rows_with_bytes_in_no_receiver": 75,
+      "hard": {
+       "statuses": {
+        "hard_pool": 215
+       },
+       "refused_rows": 0,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 72,
+       "dump_sha256": "5dcb20e195b82dd8ada411a8e97895dd8db1458e8739e7f3787ba13e06edab11",
+       "left_units_lost": 0
+      },
+      "soft": {
+       "statuses": {
+        "hard_pool": 144,
+        "unconfirmed_soft_packets": 9,
+        "soft_gain": 62
+       },
+       "refused_rows": 0,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 111,
+       "dump_sha256": "0c7943ea440de8f0abc63147ba5ab4bcb3c6babf2b21962ee06c8a4c128cbddb",
+       "left_units_lost": 0
+      }
+     }
+    }
+   },
+   "random_peer": {
+    "credited_hard_pool": 0,
+    "credited_soft": 0,
+    "credited_soft_with_new_bytes": 0,
+    "coordinate_conflicts_hard_pool": 3,
+    "coordinate_conflicts_soft": 3,
+    "chronologies": {
+     "left-jl": {
+      "pairs": 215,
+      "tested": 215,
+      "soft_decoded_rows": 215,
+      "skip_reasons": {},
+      "valid_candidate_rows": 0,
+      "valid_candidate_rows_with_bytes_in_no_receiver": 0,
+      "hard": {
+       "statuses": {
+        "independent_packet_conflict": 72,
+        "hard_pool": 143
+       },
+       "refused_rows": 72,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 40,
+       "dump_sha256": "af228dc50fdb15b8481d501e2776180ed71cd3758692ea2830271394580a9ba3",
+       "left_units_lost": 0
+      },
+      "soft": {
+       "statuses": {
+        "independent_packet_conflict": 72,
+        "hard_pool": 143
+       },
+       "refused_rows": 72,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 40,
+       "dump_sha256": "af228dc50fdb15b8481d501e2776180ed71cd3758692ea2830271394580a9ba3",
+       "left_units_lost": 0
+      }
+     },
+     "left-edo": {
+      "pairs": 215,
+      "tested": 215,
+      "soft_decoded_rows": 215,
+      "skip_reasons": {},
+      "valid_candidate_rows": 1,
+      "valid_candidate_rows_with_bytes_in_no_receiver": 0,
+      "hard": {
+       "statuses": {
+        "independent_packet_conflict": 46,
+        "hard_pool": 169
+       },
+       "refused_rows": 46,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 22,
+       "dump_sha256": "8ea89f49a4d6df54304e9914226523fcd19893c671830f125ba6e656a0478357",
+       "left_units_lost": 0
+      },
+      "soft": {
+       "statuses": {
+        "independent_packet_conflict": 46,
+        "hard_pool": 169
+       },
+       "refused_rows": 46,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 22,
+       "dump_sha256": "8ea89f49a4d6df54304e9914226523fcd19893c671830f125ba6e656a0478357",
+       "left_units_lost": 0
+      }
+     }
+    },
+    "credited_soft_coordinates_counter_phase_bytes_already_in_a_receiver": []
+   },
+   "offset_plus1": {
+    "credited_hard_pool": 0,
+    "credited_soft": 0,
+    "credited_soft_with_new_bytes": 0,
+    "coordinate_conflicts_hard_pool": 0,
+    "coordinate_conflicts_soft": 0,
+    "chronologies": {
+     "left-jl": {
+      "pairs": 215,
+      "tested": 215,
+      "soft_decoded_rows": 215,
+      "skip_reasons": {},
+      "valid_candidate_rows": 0,
+      "valid_candidate_rows_with_bytes_in_no_receiver": 0,
+      "hard": {
+       "statuses": {
+        "hard_pool": 121,
+        "independent_packet_conflict": 94
+       },
+       "refused_rows": 94,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 43,
+       "dump_sha256": "4981b96e32fef79cefccde576968080364222078b5a137a7bc01c0fc3a1b6d27",
+       "left_units_lost": 0
+      },
+      "soft": {
+       "statuses": {
+        "hard_pool": 121,
+        "independent_packet_conflict": 94
+       },
+       "refused_rows": 94,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 43,
+       "dump_sha256": "4981b96e32fef79cefccde576968080364222078b5a137a7bc01c0fc3a1b6d27",
+       "left_units_lost": 0
+      }
+     },
+     "left-edo": {
+      "pairs": 214,
+      "tested": 214,
+      "soft_decoded_rows": 214,
+      "skip_reasons": {},
+      "valid_candidate_rows": 0,
+      "valid_candidate_rows_with_bytes_in_no_receiver": 0,
+      "hard": {
+       "statuses": {
+        "hard_pool": 121,
+        "independent_packet_conflict": 93
+       },
+       "refused_rows": 93,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 43,
+       "dump_sha256": "72a9fdc68344ca89d07093441202122ee24b202163c9684fd58139b10144f528",
+       "left_units_lost": 0
+      },
+      "soft": {
+       "statuses": {
+        "hard_pool": 121,
+        "independent_packet_conflict": 93
+       },
+       "refused_rows": 93,
+       "parser_conflicts": 0,
+       "rows_changed_vs_left": 43,
+       "dump_sha256": "72a9fdc68344ca89d07093441202122ee24b202163c9684fd58139b10144f528",
+       "left_units_lost": 0
+      }
+     }
+    },
+    "credited_soft_coordinates_counter_phase_bytes_already_in_a_receiver": []
+   }
+  }
+ },
+ "pooled": {
+  "true": {
+   "credited_hard_pool": 139,
+   "credited_soft": 1312,
+   "credited_soft_with_new_bytes": 1312,
+   "coordinate_conflicts_hard_pool": 0,
+   "coordinate_conflicts_soft": 0,
+   "pairs": 8182,
+   "tested": 8182,
+   "soft_decoded_rows": 8182,
+   "valid_candidate_rows": 7400,
+   "valid_candidate_rows_with_bytes_in_no_receiver": 2856,
+   "refused_rows_hard": 0,
+   "parser_conflicts_hard": 0,
+   "left_units_lost_hard": 0,
+   "refused_rows_soft": 0,
+   "parser_conflicts_soft": 0,
+   "left_units_lost_soft": 0,
+   "resolve_row_statuses": {
+    "hard": {
+     "hard_pool": 8182
+    },
+    "soft": {
+     "hard_pool": 5614,
+     "soft_gain": 2134,
+     "unconfirmed_soft_packets": 434
+    }
+   }
+  },
+  "random_peer": {
+   "credited_hard_pool": 2,
+   "credited_soft": 2,
+   "credited_soft_with_new_bytes": 1,
+   "coordinate_conflicts_hard_pool": 6,
+   "coordinate_conflicts_soft": 6,
+   "pairs": 8182,
+   "tested": 8182,
+   "soft_decoded_rows": 8182,
+   "valid_candidate_rows": 6,
+   "valid_candidate_rows_with_bytes_in_no_receiver": 0,
+   "refused_rows_hard": 2802,
+   "parser_conflicts_hard": 6,
+   "left_units_lost_hard": 6,
+   "refused_rows_soft": 2803,
+   "parser_conflicts_soft": 6,
+   "left_units_lost_soft": 6,
+   "resolve_row_statuses": {
+    "hard": {
+     "hard_pool": 5380,
+     "hard_union_du_crc_failed": 23,
+     "independent_packet_conflict": 2779
+    },
+    "soft": {
+     "hard_pool": 5379,
+     "hard_union_du_crc_failed": 23,
+     "independent_packet_conflict": 2779,
+     "crc_valid_wrong_header": 1
+    }
+   }
+  },
+  "offset_plus1": {
+   "credited_hard_pool": 0,
+   "credited_soft": 0,
+   "credited_soft_with_new_bytes": 0,
+   "coordinate_conflicts_hard_pool": 0,
+   "coordinate_conflicts_soft": 0,
+   "pairs": 8180,
+   "tested": 8180,
+   "soft_decoded_rows": 8180,
+   "valid_candidate_rows": 0,
+   "valid_candidate_rows_with_bytes_in_no_receiver": 0,
+   "refused_rows_hard": 3033,
+   "parser_conflicts_hard": 0,
+   "left_units_lost_hard": 0,
+   "refused_rows_soft": 3035,
+   "parser_conflicts_soft": 0,
+   "left_units_lost_soft": 0,
+   "resolve_row_statuses": {
+    "hard": {
+     "independent_packet_conflict": 2998,
+     "hard_pool": 5147,
+     "hard_union_du_crc_failed": 35
+    },
+    "soft": {
+     "independent_packet_conflict": 2998,
+     "hard_pool": 5145,
+     "hard_union_du_crc_failed": 35,
+     "crc_valid_wrong_header": 2
+    }
+   }
+  }
+ },
+ "checks": {
+  "all_pairs_run": true,
+  "true_list_reproduces_headline": true,
+  "true_list_dumps_equal_run_json": {
+   "all": true,
+   "detail": [
+    {
+     "pair": "p1",
+     "chronology": "left-jl",
+     "hard": true,
+     "soft": true
+    },
+    {
+     "pair": "p1",
+     "chronology": "left-edo",
+     "hard": true,
+     "soft": true
+    },
+    {
+     "pair": "p2",
+     "chronology": "left-jl",
+     "hard": true,
+     "soft": true
+    },
+    {
+     "pair": "p2",
+     "chronology": "left-edo",
+     "hard": true,
+     "soft": true
+    },
+    {
+     "pair": "p3",
+     "chronology": "left-jl",
+     "hard": true,
+     "soft": true
+    },
+    {
+     "pair": "p3",
+     "chronology": "left-edo",
+     "hard": true,
+     "soft": true
+    },
+    {
+     "pair": "p4",
+     "chronology": "left-jl",
+     "hard": true,
+     "soft": true
+    },
+    {
+     "pair": "p4",
+     "chronology": "left-edo",
+     "hard": true,
+     "soft": true
+    }
+   ]
+  },
+  "true_list_refused_rows": 0,
+  "broken_lists_credit_zero_units": false,
+  "broken_lists_credited_soft_units": {
+   "random_peer": 2,
+   "offset_plus1": 0
+  },
+  "broken_lists_credited_soft_units_with_new_bytes": {
+   "random_peer": 1,
+   "offset_plus1": 0
+  },
+  "true_list_credited_soft_units": 1312,
+  "broken_lists_trip_the_conflict_counter": true,
+  "random_peer_loses_units_or_conflicts": true
+ },
+ "random_peer_seed_sweep": {
+  "note": "random_peer redrawn with SWEEP_SEEDS further seeds ([seed, pair, chronology, n]), hard pool only: the soft path is not decoded here (it adds nothing over the hard pool under the committed random_peer draw).",
+  "seeds": 20,
+  "per_seed": [
+   {
+    "credited_hard_pool": 8,
+    "credited_with_new_bytes": 3,
+    "coordinate_conflicts": 1,
+    "refused_rows": 2772
+   },
+   {
+    "credited_hard_pool": 13,
+    "credited_with_new_bytes": 7,
+    "coordinate_conflicts": 4,
+    "refused_rows": 2805
+   },
+   {
+    "credited_hard_pool": 11,
+    "credited_with_new_bytes": 5,
+    "coordinate_conflicts": 3,
+    "refused_rows": 2818
+   },
+   {
+    "credited_hard_pool": 6,
+    "credited_with_new_bytes": 3,
+    "coordinate_conflicts": 8,
+    "refused_rows": 2738
+   },
+   {
+    "credited_hard_pool": 2,
+    "credited_with_new_bytes": 1,
+    "coordinate_conflicts": 0,
+    "refused_rows": 2813
+   },
+   {
+    "credited_hard_pool": 6,
+    "credited_with_new_bytes": 2,
+    "coordinate_conflicts": 9,
+    "refused_rows": 2836
+   },
+   {
+    "credited_hard_pool": 8,
+    "credited_with_new_bytes": 3,
+    "coordinate_conflicts": 4,
+    "refused_rows": 2843
+   },
+   {
+    "credited_hard_pool": 5,
+    "credited_with_new_bytes": 3,
+    "coordinate_conflicts": 3,
+    "refused_rows": 2854
+   },
+   {
+    "credited_hard_pool": 7,
+    "credited_with_new_bytes": 5,
+    "coordinate_conflicts": 3,
+    "refused_rows": 2812
+   },
+   {
+    "credited_hard_pool": 1,
+    "credited_with_new_bytes": 1,
+    "coordinate_conflicts": 7,
+    "refused_rows": 2855
+   },
+   {
+    "credited_hard_pool": 8,
+    "credited_with_new_bytes": 3,
+    "coordinate_conflicts": 5,
+    "refused_rows": 2781
+   },
+   {
+    "credited_hard_pool": 10,
+    "credited_with_new_bytes": 5,
+    "coordinate_conflicts": 2,
+    "refused_rows": 2823
+   },
+   {
+    "credited_hard_pool": 7,
+    "credited_with_new_bytes": 4,
+    "coordinate_conflicts": 14,
+    "refused_rows": 2818
+   },
+   {
+    "credited_hard_pool": 5,
+    "credited_with_new_bytes": 3,
+    "coordinate_conflicts": 7,
+    "refused_rows": 2859
+   },
+   {
+    "credited_hard_pool": 9,
+    "credited_with_new_bytes": 4,
+    "coordinate_conflicts": 3,
+    "refused_rows": 2819
+   },
+   {
+    "credited_hard_pool": 4,
+    "credited_with_new_bytes": 2,
+    "coordinate_conflicts": 15,
+    "refused_rows": 2812
+   },
+   {
+    "credited_hard_pool": 5,
+    "credited_with_new_bytes": 4,
+    "coordinate_conflicts": 8,
+    "refused_rows": 2777
+   },
+   {
+    "credited_hard_pool": 7,
+    "credited_with_new_bytes": 3,
+    "coordinate_conflicts": 10,
+    "refused_rows": 2803
+   },
+   {
+    "credited_hard_pool": 8,
+    "credited_with_new_bytes": 5,
+    "coordinate_conflicts": 7,
+    "refused_rows": 2824
+   },
+   {
+    "credited_hard_pool": 1,
+    "credited_with_new_bytes": 1,
+    "coordinate_conflicts": 0,
+    "refused_rows": 2843
+   }
+  ],
+  "max_credited_hard_pool": 13,
+  "max_credited_with_new_bytes": 7,
+  "seeds_crediting_zero": 0,
+  "min_refused_rows": 2738
+ }
+}
