@@ -46,11 +46,13 @@ def spectrum_db(wav):
 
 
 def decode(wav, out):
-    out.mkdir(parents=True, exist_ok=True)
+    out.parent.mkdir(parents=True, exist_ok=True)         # keyed_listen creates OUT itself and refuses an existing one
     r = subprocess.run([str(PY), str(ROOT/'scripts/keyed_listen.py'), str(wav), str(out)],
                        capture_output=True, text=True, timeout=3600)
-    (out/'run.log').write_text(r.stdout[-4000:] + '\n' + r.stderr[-4000:])
+    Path(str(out) + '.log').write_text(r.stdout[-4000:] + '\n' + r.stderr[-4000:])
     if r.returncode:
+        if not list(out.glob('rx/transport/data_units.npz')) and 'crc_valid_packets": 0' in r.stdout + r.stderr:
+            return dict(decode='no-lock', data_units=0, du_share=0.0)     # the receiver ran and found no DRM service
         return dict(decode='failed', note=r.stderr.strip().splitlines()[-1][:120] if r.stderr.strip() else '')
     rep = json.loads((out/'report.json').read_text())
     z = np.load(Path(rep['transport'])/'data_units.npz')
@@ -63,7 +65,16 @@ def decode(wav, out):
 
 def one(args):
     wav, out_root, min_s = args
-    rec = json.loads(Path(str(wav) + '.json').read_text())
+    try:
+        rec = json.loads(Path(str(wav) + '.json').read_text())
+    except (ValueError, OSError):                 # a recorder killed before it wrote its receipt: size the file instead
+        try:
+            info = sf.info(wav)
+            secs = info.frames/info.samplerate
+        except Exception:
+            secs = max(0, wav.stat().st_size - 44)/(4*48000)
+        rec = dict(sample_seconds=secs, error='no-receipt',
+                   started_utc=wav.stem.split('-')[-1])
     row = dict(file=wav.name, channel='-'.join(wav.name.split('-')[:2]), start_utc=rec['started_utc'][:19],
                sample_s=round(rec['sample_seconds'], 1), error=(rec.get('error') or '')[:40])
     try:
