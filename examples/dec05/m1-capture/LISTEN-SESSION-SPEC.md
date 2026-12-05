@@ -19,7 +19,8 @@ numbers: `/tmp/claude-0/s/620788846405/scratchpad/listen-spec/EVIDENCE.txt` and 
 reproduces every number; the seeds in the prototypes differ from the constants fixed below, so the numbers are
 method-level, not bit-level).
 
-Pins at writing: HEAD 2a1545bc. The v3 re-ranker model (`work/dec03-rerank/model-v3-signed-nostatic.pkl`, sha256
+Pins at writing: HEAD 2a1545bc (all 21 file hashes of section 3 were re-checked unchanged at HEAD 82350b11 after other
+processes had moved HEAD; the numbers of section 15 were measured at 2a1545bc on the same pinned files). The v3 re-ranker model (`work/dec03-rerank/model-v3-signed-nostatic.pkl`, sha256
 33327126991e8ffa0da81bc3a7094f2444cdd1007d14461b236b11de6e467c6f) is NOT present in this tree, so the shipped policy
 with the v3 gate could not be run; section 4 says what that means.
 
@@ -377,7 +378,7 @@ then VF-S in the order of perm[:4]; VI in the order of perm[4:10]; VF-R in the o
    never sent to the owner). Commit only `sha256(key.json)` and the sha256 of each kit zip, in
    `results/listen/custody.json`. NO hash of any arm array, G.192 stream or span decode is committed before the last
    sitting is saved (a hash of an arm array would unblind a clip by hashing: this is exactly what the first GAPONLY
-   kit commit exposed, per the comment on WAV_POLARITY in the working-tree `gaponly_listen.py` and commit 4fc06b78 it
+   kit commit exposed, per the comment on WAV_POLARITY in `gaponly_listen.py` (committed at b1d70fae) and the commit 4fc06b78 it
    names; here the per-clip dither makes payloads unique and the rule keeps those hashes out of git until after scoring).
 4. Send the kit to the owner as files (no repository copy). No wav or flac under a tracked directory (B11).
 5. Sittings. Two, separated by at least 1 hour (a day is better); each in one go, volume fixed. The first answer of each
@@ -687,8 +688,9 @@ the level cue is the reason for OQ8.
 - Cross-machine bit identity of the decoder and the estimator is not claimed; same-machine decode was repeated and
   bit-identical (FC12).
 - The prototypes used seeds different from the constants of section 9.3, so FC numbers are method-level.
-- `examples/dec05/music/listen/gaponly_listen.py` has uncommitted edits in the working tree (not made by this work); this spec
-  does not depend on that file.
+- HEAD moved while this was written (2a1545bc to 82350b11, by other processes: the GAPONLY audit-fix commit b1d70fae and two
+  automatic WIP snapshots, a4c4df39 and 82350b11, that already contain earlier drafts of this very file). This work ran no git
+  command that writes; the spec does not depend on `gaponly_listen.py` and the pinned hashes were rechecked.
 
 ## Appendix A. Owner sheet (text sent with each kit)
 
