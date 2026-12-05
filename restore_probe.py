@@ -2,9 +2,10 @@
 
 Usage, from the data branch root:  python restore_probe.py OUT
 OUT must not exist. Writes OUT/keyed/<recording>/ (keyed.wav and the packed files), OUT/amwav/ (WAV and JSON),
-OUT/streams/ (copied) and OUT/iq/<recording>.wav with .wav.json and .wav.timing.csv beside it: the layout of
-work/streams/probe-2000/ that examples/dec04/streams/analyse_probe.py, session_search.py, drm_lag_cluster.py and
-the probe-2000/checks/ scripts read. Every WAV's PCM SHA-256 and frame count is checked against flac.json, and
+OUT/streams/ (copied), every receipt as OUT/iq/<recording>.wav.json, and OUT/iq/<recording>.wav with
+.wav.timing.csv beside it for the packed I/Q: the layout of work/streams/probe-2000/ that
+examples/dec04/streams/analyse_probe.py, session_search.py, drm_lag_cluster.py and the probe-2000/checks/
+scripts read. Every WAV's PCM SHA-256 and frame count is checked against flac.json, and
 every I/Q WAV against its recorder receipt (by restore.py). Requires the Python SoundFile package.
 """
 import argparse
@@ -53,6 +54,8 @@ def main():
         shutil.copy2(p, out/'amwav'/p.name)
     shutil.copytree(HERE/'streams', out/'streams')
     (out/'iq').mkdir()
+    for rj in sorted((HERE/'iq-receipts').glob('*.wav.json')):
+        shutil.copy2(rj, out/'iq'/rj.name)
     for d in sorted(p for p in (HERE/'iq').iterdir() if p.is_dir()):
         wav = out/'iq'/f'{d.name}.wav'
         restore(d, wav)

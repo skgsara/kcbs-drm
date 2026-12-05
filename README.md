@@ -31,8 +31,11 @@ registered, and none of it may serve as fresh data for a confirmatory test.
 python restore_probe.py OUT
 ```
 
-writes `OUT/keyed/<recording>/keyed.wav`, `OUT/amwav/*.wav`, `OUT/streams/` and `OUT/iq/<recording>.wav` with its
-`.wav.json` and `.wav.timing.csv`, checking every PCM SHA-256 against `flac.json` or the receipt. `OUT` then has the
+writes `OUT/keyed/<recording>/keyed.wav`, `OUT/amwav/*.wav`, `OUT/streams/`, every recording's receipt as
+`OUT/iq/<recording>.wav.json`, and `OUT/iq/<recording>.wav` with `.wav.timing.csv` for the packed I/Q, checking
+every PCM SHA-256 against `flac.json` or the receipt. `session_search.py`'s AM modes find segments through
+`iq/*.wav`, so on a restored directory they cover only the packed I/Q (21:50–22:30 UTC) unless that glob is
+changed. `OUT` then has the
 layout of `work/streams/probe-2000/` that `analyse_probe.py`, `session_search.py`, `drm_lag_cluster.py` and the
 scripts in `probe-2000/checks/` read (only the line0 and −55 Hz AM audio, and I/Q for 22:00–22:30 only).
 One I/Q recording alone: `python restore.py iq/<recording> <recording>.wav`.
