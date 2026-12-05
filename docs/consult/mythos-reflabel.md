@@ -97,8 +97,7 @@ Why not the quantised track:
 - **Gains:** the hard case. Code gain depends on level and on the innovation. Before labelling any
   gain bit, measure how well the reference encoder predicts the **clear sf0 gain index**. If that
   transfer is weak, do not issue gain labels from the reference alone.
-- **Transform frames:** band energies tolerate ±1 ms. Coefficient signs would need coherence far
-  below one sample through AAC and two chains. Assume that is not available until shown.
+- **Transform frames:** band energies tolerate ±1 ms. Coefficient signs need sub-sample coherence; assume none.
 
 ## Q2. When is a label trustworthy?
 
@@ -141,8 +140,7 @@ flipped, re-optimised, as `lsf_joint` stores **[repo]**). A 16-bit label is the 
 | (4b) GF(2) relations | ≤ 0.5–1% per bit, strict-margin bits only | exact linear algebra breaks on one wrong row. See Q3 for the noise-tolerant design |
 | (4c) training and validation | 3–5% for training; ≤ 1% for any held-back validation split | fitted densities tolerate some noise; a validation set does not |
 
-Keep two tiers in the label file: **strict** (for 4b and validation) and **standard** (4a, training),
-plus the raw margins so tiers can be redrawn.
+Keep two tiers, **strict** (4b, validation) and **standard** (4a, training), plus the raw margins.
 
 ## Q3. The GF(2) relation test
 
@@ -153,8 +151,7 @@ be clear about the odds and the scope.
   (`pair_keypredict.py`, key-sweep stage 0). Cipher and hash screens ran on 14 full keys.
 - **What is new:** hidden bits against the same group's known bits. Fourteen rows could never test
   that; a few hundred can.
-- **What a relation would require:** a generator that is linear over GF(2) with at most about 128 bits
-  of state, or an affine key expansion. Everything measured so far says "block cipher or hash".
+- **What a hit would require:** a GF(2)-linear generator with at most about 128 state bits, or an affine expansion.
 
 **Design.**
 - **Per target bit, not per key.** Row = one group where that hidden bit has a strict label and
@@ -198,8 +195,7 @@ be clear about the odds and the scope.
 
 ## Q4. Hygiene
 
-- **Tag and store.** Label files carry a DEV-STREAMS tag, the labeller's commit, input hashes, and the
-  margins. They hold key bits, not audio, so they can live in the code tree if the owner agrees.
+- **Tag and store.** Label files carry a DEV-STREAMS tag, the labeller's commit, input hashes and margins.
 - **Never as truth or reference in a registered test.** They may train or tune solvers. Anything they
   train is a new version with its own freeze. v3 stays frozen and is only measured.
 - **Circularity.** Labels come from the reference term alone. If a combined score is ever used for
@@ -232,9 +228,8 @@ Ranked by expected movement toward the goals, with cost in mind.
      across dimensions, fitted on broadcast speech with music beds, and a re-ranker trained on real
      roles 2–3 rather than on pseudo-hidden role 1.
    - Validate leave-one-item-out. Then freeze as v4 for a registered test on fresh mornings.
-2. **Role 3's search, measured on air.** Truth in the top 32 was 93% on synthetic data **[repo]**.
-   Labels show whether that limit holds on the broadcast and whether a wider list would pay. This
-   comes free with step 1.
+2. **Role 3's search, measured on air.** Truth in the top 32 was 93% on synthetic data **[repo]**;
+   labels show whether a wider list would pay. It comes free with step 1.
 3. **Register the stream-referenced capture test.** The stream is a far cleaner eSTOI reference than
    AM. It needs the 07:00 KST carriage to repeat on other mornings, which the handoff already plans.
    Add the per-group clear-field carriage gate to the protocol.
@@ -245,8 +240,8 @@ Ranked by expected movement toward the goals, with cost in mind.
    reference recovers them, byte by byte in bitstream order. Decide on that before labelling any
    hidden transform byte. A positive result would give the first on-air truth for the TCX20 commit
    rules and a candidate evidence type for j10, which has none today **[repo]**.
-6. **Music in general stays far.** The 25% line needs nearly every hidden byte exact on nearly every
-   role **[repo]**. Labels do not change that; they only make the rules measurable on air.
+   Music itself stays far: the 25% line needs nearly every hidden byte exact on nearly every role
+   **[repo]**, and labels only make the rules measurable on air.
 
 **Which hidden bytes deserve real-data labels first.**
 
@@ -261,9 +256,7 @@ Ranked by expected movement toward the goals, with cost in mind.
 
 ## What I could not check
 
-- Every **[spec]** item above, in particular the internal rate at 13.2 kb/s, the analysis window and
-  lookahead figures, where LP analysis sits relative to the core decision, the bandwidth dependence of
-  the LSF codebooks, and the LSF memory update after TCX and HQ frames.
+- Every **[spec]** item above; the LSF memory update after TCX and HQ frames is the least certain.
 - The speech/music and mode mix of the 22:00–22:26 UTC span, which sets how many roles can be labelled
   and how many rows the GF(2) test gets. Count ACELP active frames per role from the clear mode bytes
   before anything else; it is a five-minute job and it sizes the whole plan.
