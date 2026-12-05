@@ -17,10 +17,12 @@ a gap-local near anchor and a deliberately broken floor anchor.
             for nov27-programme; archive.org for the others; pins are checked, a mismatch aborts)
   select    real gap patterns (DEV group sets + Dec-4 receivers) -> excerpt windows and stretches
             -> gaponly_selection.json (no audio)
-  render    arms, splices, validity checks V1-V8, blinded WAVs, mapping_SPOILER.json, owner sheet
-            -> work/listen-gaponly/{kit/,mapping_SPOILER.json,_internal/}  (audio never in the repository)
-  metrics   LSD and MBLSD per arm, gap-only and whole clip -> gaponly_metrics.json (by ARM name, not clip name,
-            so it does not unblind; keep it away from the owner until the ranking is in)
+  render    arms, splices, validity checks V1-V9, blinded WAVs, mapping_SPOILER.json, owner sheet
+            -> work/listen-gaponly/{kit/,mapping_SPOILER.json,_internal/}  (audio never in the repository);
+            every WAV is written with the sign of its samples inverted (WAV_POLARITY, below)
+  metrics   LSD and MBLSD per arm, gap-only and whole clip -> work/listen-gaponly/_internal/gaponly_metrics.json
+            (by ARM name, not clip name; kept OUT of the repository tree, away from the owner until the ranking is
+            in; a render recreates _internal/, so run metrics after it)
   score     owner's rankings + spoiler map -> per-excerpt validity, estimator-vs-conceal outcome, decision rule
   sheet     rewrite the owner sheet from the existing spoiler map (names unchanged)
   selftest  the ranking parser and the decision rule on invented rankings
@@ -53,7 +55,7 @@ STREAMS = WORK / 'phase1/streams'
 EVS_DEC = WORK / 'evs_gcc_independent/EVS_dec'
 EVS_COD = WORK / 'evs_gcc_independent/EVS_cod'
 SELECTION = HERE / 'gaponly_selection.json'
-METRICS = HERE / 'gaponly_metrics.json'
+METRICS_DEFAULT = WORK / 'listen-gaponly/_internal/gaponly_metrics.json'   # untracked: per-arm numbers, not for the owner
 VALIDITY = HERE / 'gaponly_validity.json'
 SHEET = HERE / 'GAPONLY.md'
 
@@ -66,6 +68,19 @@ SEED = 20261205
 MAX_PER_CAPTURE = 2
 ARMS = ('REF', 'CONCEAL', 'ESTIMATOR', 'NEAR', 'FLOOR')
 FIXED_MTIME = int(dt.datetime(2026, 12, 5, 12, 0, 0, tzinfo=dt.timezone.utc).timestamp())
+# Sign of every sample of every kit WAV (all 20 clips, uniformly), applied only where a WAV is written: the arm
+# arrays in _internal/arms-E*.npz, the metrics and checks V1-V8 stay in the arms' own polarity. Why: the first commit
+# of this kit (4fc06b78) pushed per-arm SHA-256 values of the arm arrays in gaponly_validity.json, and git history
+# cannot be rewritten; a clip payload equal to one of them would be unblinded by hashing. With -x no payload equals
+# any of those values. -x is exact because no arm has a rail sample (V8: no -32768), relative differences between
+# clips and the bit-identity outside the stretches are unchanged, and absolute polarity does not matter for a
+# ranking. It protects against accidental unblinding by hashing, not against someone who applies the step on
+# purpose. The kit built before this constant existed was rewritten in place with the same step (same header, same
+# mtime), so a new render with this constant reproduces that audio (with new random clip names).
+WAV_POLARITY = -1
+# Sources whose music the estimator was scored on / selected against (not held out). The excerpt from such a source
+# counts as in-selection in the decision rule (GAPONLY-PLAN.md section 8): an estimator win there is discounted.
+IN_SELECTION_SOURCES = ('nov27-programme',)
 
 ENC = ['-q', '-max_band', 'SWB', '13200', '32']
 TARGET_DBFS, PEAK_DBFS = -20.0, -1.0
@@ -73,8 +88,8 @@ ARCHIVE = 'https://archive.org/download/'
 WJS = ARCHIVE + 'wangjaesangyongumaktan-che1chip/'
 
 # Eligible = real programme-type music, NOT an estimator donor (donors: librosa brahms/fishin/vibeace), not syn-test.
-# `pin` = SHA-256 of the stream npz (A3.S fill_lib.SOURCE_SHA256 and its prior-pool pins; wjs-07 by the
-# 2026-12-01 handoff, 8 hex digits only).
+# `pin` = SHA-256 of the stream npz (A3.S fill_lib.SOURCE_SHA256 and its prior-pool pins; wjs-07 from
+# examples/nov30/a3h/tcx20/results/l2_test.json, full 64 hex digits).
 SOURCES = {
     'nov27-programme': dict(pool='eval', kind='g192', path='examples/nov27/programme.192.gz',
                             pin='932ac6533cecbcafd72e8ee3246fed3a1fe3f5cd8b6227b9e74c816b18f53484',
@@ -94,7 +109,8 @@ SOURCES = {
     'wjs-07-wellside': dict(
         pool='prior', kind='url', start=0, seconds=120, sha256=None,
         url=WJS + '07.%20%EC%83%98%EB%AC%BC%ED%84%B0%EC%97%90%EC%84%9C%20%20%3D%20By%20The%20Wellside.mp3',
-        pin='7d633302', what='Wangjaesan Light Music Band recording'),
+        pin='7d63330224c0cf34d70d116821e90ad9009a53c54b450ff23d5dcc3a8c840256',
+        what='Wangjaesan Light Music Band recording'),
 }
 EXCERPT_SOURCES = list(SOURCES)          # excerpts 1..4 in this order
 DEV_PINS = {                             # data-dec03-handoff artifacts/MANIFEST.sha256
@@ -508,8 +524,26 @@ def stretch_frame_mask(ex):
 
 # ----------------------------------------------------------------------------------------------- wav, names
 
+def delivered(pcm):
+    """The int16 samples that go into a kit WAV: the arm audio with WAV_POLARITY applied (see the constant)."""
+    a = np.asarray(pcm, np.int16)
+    if WAV_POLARITY == -1:
+        if (a == -32768).any():
+            raise ValueError('a rail sample (-32768) cannot be sign-inverted exactly')
+        return (-a.astype(np.int32)).astype('<i2')
+    if WAV_POLARITY != 1:
+        raise ValueError('WAV_POLARITY must be 1 or -1')
+    return a.astype('<i2')
+
+
+def wav_payload(path):
+    """Bytes after the canonical 44-byte header of a kit WAV."""
+    b = Path(path).read_bytes()
+    return b[44:]
+
+
 def write_wav(path, pcm):
-    a = np.asarray(pcm, '<i2')
+    a = delivered(pcm)
     w = wave.open(str(path), 'wb')
     w.setnchannels(1)
     w.setsampwidth(2)
@@ -589,12 +623,15 @@ def cmd_render(a):
             p = kit / f'{name}.wav'
             write_wav(p, arms[arm])
             clip_map[name] = dict(arm=arm, sha256=sha256_file(p), bytes=p.stat().st_size)
+        v['V9_wav_payload_is_the_arm_audio_with_WAV_POLARITY_applied'] = all(
+            wav_payload(kit / f'{n}.wav') == delivered(arms[c['arm']]).tobytes() for n, c in clip_map.items())
         spoiler['excerpts'][eid] = dict(source=src, what=ex['what'], window_s=ex['window_s'],
                                         pattern=ex['pattern'], stretches=ex['stretches'], clips=clip_map)
-        hashes[eid] = {k: sha256_bytes(arms[k].tobytes()) for k in ARMS}
+        hashes[eid] = {k: sha256_bytes(delivered(arms[k]).tobytes()) for k in ARMS}   # = payload hash of the delivered WAV
         checks[eid] = v
         print(eid, src, {k: x for k, x in v.items() if not k.startswith('V8_rail')}, flush=True)
-    spoiler['arm_audio_sha256_int16'] = hashes
+    spoiler['wav_polarity'] = WAV_POLARITY
+    spoiler['arm_audio_sha256_int16'] = hashes       # of the delivered int16 samples (polarity applied)
     (out / 'mapping_SPOILER.json').write_text(json.dumps(spoiler, indent=1) + '\n')
     write_sheet(sel, spoiler, kit)
     # V3: files
@@ -660,9 +697,10 @@ About 12 minutes.
 
 **The situation being imitated.** The receiver has the clear bits of a stretch of music but not the key for it, so
 it cannot decode that stretch. It has to play *something* for the 1.2 to 2.4 s (one or two groups) until the music
-is keyed again. The real receiver patterns for where this happens, taken from the DEV and December 4 captures, have
-been laid over real programme music (real music with a known true decode, not synthetic noise; none of it was used
-to fit the estimator). Everything outside those stretches is the exact decode.
+is keyed again. The real receiver patterns for where this happens, taken from the DEV captures (none of the
+December 4 captures offered a window as dense as the DEV ones), have been laid over real programme music (real music with a known true decode, not
+synthetic noise). The estimator was fitted on other music, but not all of this is held out from it: Excerpt 1 is not
+(see the limits at the end). Everything outside those stretches is the exact decode.
 
 ## What you have
 
@@ -692,6 +730,11 @@ For **each excerpt separately** (compare only within the same excerpt):
    non-broken ones. It helps to read the ranking.
 
 Same headphones and same volume for all twenty clips; do not normalise. Do not compare outside the listed times.
+
+**Volume.** One clip per excerpt contains a loud, harsh broadband noise burst inside its stretch (I am not saying
+which). Start with the volume low, set it on the first two seconds of any clip (they are the same exact music in all
+of them and come before any stretch), and do not raise it afterwards.
+
 What to send back:
 
 ```
@@ -705,25 +748,26 @@ and interpreted.
 
 - **Floor sanity.** One clip per excerpt is deliberately broken. It must land last. If it does not, that excerpt
   was too coarse to trust.
-- **Reference sanity.** The exact clip must be first or second (a tie for first counts). If not, the listen cannot
-  separate the true music from a damaged stand-in on that excerpt.
+- **Reference sanity.** At most one clip may be ranked strictly above the exact clip (clips you tie with it are not
+  above it; a tie for first counts as first). If two or more clips sit above it, the listen cannot separate the true
+  music from a damaged stand-in on that excerpt.
 - **Fine end.** The lightly damaged clip is close to the true one. If you cannot separate them, the listen is
   coarse at the top end (as in the last one). That is information, not an error.
 - **The decision.** The two stand-ins are the real question. If you prefer one clearly, say so; if you cannot
   separate them, say so. By the M1 rule, a tie means the shipped policy is not worse.
 
-No numbers are shown on purpose; they would bias you (the last two listens showed that both metrics rank these
-fallbacks opposite to the ear). Rank by ear alone.
+No numbers are shown on purpose; they would bias you. Rank by ear alone.
 
 ## After you open the spoiler: the validity check
 
 Apply it to each excerpt, or run `gaponly_listen.py score` on your rankings and it does it for you:
 
 - the deliberately broken clip must be ranked **last, strictly** (not tied with anything), **and**
-- the exact reference must be ranked **first or second** (a tie for first counts as first).
+- the exact reference must have **at most one clip ranked strictly above it** (clips tied with it are not above it;
+  a tie for first counts as first). For example `CONCEAL ≈ NEAR > REF` fails: two clips sit above the reference.
 
-If either fails, **discard that excerpt**. If fewer than three of the four excerpts pass, **discard the whole
-listen** and treat the question as not yet answered.
+If either fails, **you may discard that excerpt** (`score` leaves it out of the decision). If fewer than three of
+the four excerpts pass, **you may discard the whole listen** and treat the question as not yet answered.
 
 ## Limits, stated before you listen
 
@@ -731,8 +775,24 @@ One listener, four excerpts. The stretches are short (1.2 or 2.4 s) because that
 runs are, and these four windows are the densest ones the real patterns offer (25 to 35 % of the clip), so this is a
 stress test of the stand-in, not a typical night. The context around the stretches is the exact decode, which is the
 most revealing background for a stand-in, not the most typical one. The loud blip that a real decoder makes right
-after a concealed stretch has been removed from every clip so that only the stand-in itself differs. One excerpt is
-from the Nov 27 programme you heard in the last listen (different clips). Nothing here tests keying or coverage.
+after a concealed stretch has been removed from every clip so that only the stand-in itself differs. The exact
+context and the removed transient both favour concealment.
+
+**Not all of it is held out from the estimator.** It was fitted on other music, but it was scored and its model was
+selected on one fixed 12 s passage of the Nov 27 programme, and **Excerpt 1 contains that passage** (6.4 s of
+Excerpt 1's 8.4 s of stretches lie inside it). Excerpt 3 is the same song as that passage, from a CD recording
+(other seconds); Excerpts 2 and 4 do not overlap it. The decision rule treats Excerpt 1 accordingly (see
+`GAPONLY-PLAN.md`, section 8).
+
+**What a negative result covers.** Only Excerpt 1 is broadcast material (and it is the one that is not held out);
+Excerpts 2 to 4 are CD recordings re-encoded with the same codec. With the exact context and the cut recovery
+transient, a result of "retire the estimator" means retired under these conditions, not under the deployed
+role-0-only context; the transient-inclusive role-0-only follow-up stays required before any restore (see
+`GAPONLY-PLAN.md`, section 8).
+
+**Familiarity.** Excerpt 1 is from the Nov 27 programme you heard in the last listen (different clips; its last
+6.4 s cover seconds you also heard there). Excerpt 2 was heard in earlier listens (different seconds). Nothing here
+tests keying or coverage.
 """
 
 
@@ -742,6 +802,7 @@ def cmd_metrics(a):
     out = Path(a.out)
     if not out.is_absolute():
         out = ROOT / out
+    target = out / '_internal' / 'gaponly_metrics.json'
     sel = json.loads(SELECTION.read_text())
     res = dict(
         note='LSD (50-8000 Hz, mean over active frames) and MBLSD (24 mel bands, dB), both vs the REF clip, by ARM '
@@ -759,9 +820,9 @@ def cmd_metrics(a):
         k: dict(lsd=round(float(np.mean([e['arms'][k]['gap_only']['lsd'] for e in res['excerpts'].values()])), 3),
                 mblsd=round(float(np.mean([e['arms'][k]['gap_only']['mblsd'] for e in res['excerpts'].values()])), 3))
         for k in ARMS}
-    METRICS.write_text(json.dumps(res, indent=1) + '\n')
+    target.write_text(json.dumps(res, indent=1) + '\n')
     print(json.dumps(res['mean_over_excerpts_gap_only'], indent=1))
-    print('wrote', METRICS)
+    print('wrote', target, '(untracked; not for the owner before the ranking is in)')
 
 
 # ----------------------------------------------------------------------------------------------- scoring
@@ -783,47 +844,60 @@ def parse_ranking(text):
 
 
 def judge_excerpt(levels, clip_map):
-    """Validity (floor strictly last and alone; REF in the first or second level) and the conceal/estimator verdict."""
+    """Validity and the conceal/estimator verdict. Valid = FLOOR strictly last and alone, and REF has AT MOST ONE
+    clip ranked strictly above it (clips tied with REF, or tied with each other, are not above it; a tie for first
+    counts as first). So CONCEAL and NEAR tied above REF is NOT valid: two clips sit above it."""
     arm_of = {n: v['arm'] for n, v in clip_map.items()}
     seen = [n for lv in levels for n in lv]
     if sorted(seen) != sorted(arm_of) or len(set(seen)) != len(seen):
         return dict(error=f'ranking must name each of {sorted(arm_of)} exactly once, got {seen}')
     level = {arm_of[n]: i for i, lv in enumerate(levels) for n in lv}
     floor_last = level['FLOOR'] == len(levels) - 1 and len(levels[-1]) == 1
-    ref_top = level['REF'] <= 1
+    above_ref = sum(1 for arm, lv in level.items() if lv < level['REF'])
+    ref_top = above_ref <= 1
     c, e = level['CONCEAL'], level['ESTIMATOR']
     verdict = 'conceal_better' if c < e else ('tie' if c == e else 'estimator_better')
-    return dict(floor_strictly_last=floor_last, ref_first_or_second=ref_top, valid=bool(floor_last and ref_top),
+    return dict(floor_strictly_last=floor_last, clips_above_ref=above_ref, ref_at_most_one_clip_above=ref_top,
+                valid=bool(floor_last and ref_top),
                 near_vs_ref='near_above_ref' if level['NEAR'] < level['REF'] else (
                     'tie' if level['NEAR'] == level['REF'] else 'ref_above_near'),
                 conceal_vs_estimator=verdict, levels_by_arm={k: v for k, v in sorted(level.items(), key=lambda kv: kv[1])})
 
 
-def decide(verdicts):
-    """GAPONLY-PLAN.md section 8 over the valid excerpts."""
+def decide(verdicts, in_selection=None):
+    """GAPONLY-PLAN.md section 8 over the valid excerpts. `in_selection` (optional, parallel to `verdicts`) marks the
+    excerpts that are in-selection for the estimator: an estimator win there is discounted, i.e. it is not counted
+    as a win towards RESTORE_CANDIDATE (it stays in the count n of valid excerpts, and it still blocks RETIRE, the
+    cautious side); a conceal win there counts as usual."""
     n = len(verdicts)
+    ins = list(in_selection) if in_selection is not None else [False] * n
+    assert len(ins) == n
     if n < 3:
         return 'DISCARD', f'only {n} valid excerpt(s); fewer than 3 of 4'
     est = sum(v == 'estimator_better' for v in verdicts)
+    est_counted = sum(v == 'estimator_better' and not i for v, i in zip(verdicts, ins))
     con = sum(v == 'conceal_better' for v in verdicts)
     if est == 0 and con >= -(-n // 2):
         return 'RETIRE', f'estimator never above conceal; conceal strictly above in {con} of {n}'
-    if est > n / 2 and con == 0:
-        return 'RESTORE_CANDIDATE', f'estimator strictly above conceal in {est} of {n}, conceal never above (needs a second listener and the transient-inclusive context)'
-    return 'INCONCLUSIVE', f'estimator above conceal in {est}, conceal above in {con}, ties {n - est - con} of {n} valid; the estimator stays off, not retired'
+    if est_counted > n / 2 and con == 0:
+        return 'RESTORE_CANDIDATE', f'estimator strictly above conceal in {est_counted} of {n} (not counting the in-selection excerpt), conceal never above (needs a second listener and the transient-inclusive context)'
+    disc = f' ({est - est_counted} of them on the in-selection excerpt, discounted)' if est != est_counted else ''
+    return 'INCONCLUSIVE', f'estimator above conceal in {est}{disc}, conceal above in {con}, ties {n - est - con} of {n} valid; the estimator stays off, not retired'
 
 
 def cmd_score(a):
     spoiler = json.loads(Path(a.spoiler).read_text())
-    per, verdicts = {}, []
+    per, verdicts, ins = {}, [], []
     for text in a.ranking:
         eid, levels = parse_ranking(text)
         eid = eid or levels[0][0].split('-')[0]
         r = judge_excerpt(levels, spoiler['excerpts'][eid]['clips'])
+        r['in_selection_for_estimator'] = spoiler['excerpts'][eid]['source'] in IN_SELECTION_SOURCES
         per[eid] = r
         if 'error' not in r and r['valid']:
             verdicts.append(r['conceal_vs_estimator'])
-    outcome, why = decide(verdicts)
+            ins.append(r['in_selection_for_estimator'])
+    outcome, why = decide(verdicts, ins)
     res = dict(per_excerpt=per, valid_excerpts=len(verdicts), outcome=outcome, why=why)
     if a.metrics and Path(a.metrics).exists():
         m = json.loads(Path(a.metrics).read_text())['excerpts']
@@ -858,6 +932,17 @@ def cmd_selftest(_):
     assert not judge_excerpt(parse_ranking('E1-aaa > E1-bbb > E1-eee > E1-ccc > E1-ddd')[1], clips)['valid']   # floor not last
     assert not judge_excerpt(parse_ranking('E1-ccc > E1-ddd > E1-aaa > E1-bbb > E1-eee')[1], clips)['valid']   # ref third
     assert judge_excerpt(parse_ranking('E1-ccc ≈ E1-aaa > E1-bbb > E1-ddd > E1-eee')[1], clips)['valid']       # tie for first
+    # REF acceptable only if AT MOST ONE clip is strictly above it (plan section 7): the level index is not the test
+    r = judge_excerpt(parse_ranking('E1-ccc ≈ E1-bbb > E1-aaa > E1-ddd > E1-eee')[1], clips)   # CONCEAL ~ NEAR > REF
+    assert r['clips_above_ref'] == 2 and not r['ref_at_most_one_clip_above'] and not r['valid'], r   # old rule: valid
+    r = judge_excerpt(parse_ranking('E1-ccc > E1-aaa > E1-bbb > E1-ddd > E1-eee')[1], clips)       # one clip above: ok
+    assert r['clips_above_ref'] == 1 and r['valid'], r
+    r = judge_excerpt(parse_ranking('E1-ccc > E1-aaa ≈ E1-bbb > E1-ddd > E1-eee')[1], clips)       # tied with REF, one above
+    assert r['clips_above_ref'] == 1 and r['valid'], r
+    r = judge_excerpt(parse_ranking('E1-aaa ≈ E1-bbb ≈ E1-ccc > E1-ddd > E1-eee')[1], clips)       # three-way tie for first
+    assert r['clips_above_ref'] == 0 and r['valid'], r
+    r = judge_excerpt(parse_ranking('E1-ccc ≈ E1-ddd > E1-aaa > E1-bbb > E1-eee')[1], clips)       # two stand-ins above REF
+    assert r['clips_above_ref'] == 2 and not r['valid'], r
     assert 'error' in judge_excerpt(parse_ranking('E1-aaa > E1-bbb > E1-ccc > E1-ddd')[1], clips)
     assert decide(['conceal_better'] * 3 + ['tie'])[0] == 'RETIRE'
     assert decide(['conceal_better', 'conceal_better', 'tie', 'tie'])[0] == 'RETIRE'
@@ -866,6 +951,17 @@ def cmd_selftest(_):
     assert decide(['estimator_better'] * 3 + ['tie'])[0] == 'RESTORE_CANDIDATE'
     assert decide(['estimator_better', 'estimator_better', 'conceal_better'])[0] == 'INCONCLUSIVE'
     assert decide(['conceal_better', 'conceal_better'])[0] == 'DISCARD'
+    # in-selection excerpt (E1): an estimator win there is discounted for RESTORE, a conceal win there still counts
+    assert decide(['estimator_better'] * 3 + ['tie'])[0] == 'RESTORE_CANDIDATE'                               # no discount: 3 of 4
+    assert decide(['estimator_better'] * 3 + ['tie'], [True, False, False, False])[0] == 'INCONCLUSIVE'       # E1 win discounted: 2 of 4
+    assert decide(['estimator_better'] * 2 + ['tie'] * 2, [True, False, False, False])[0] == 'INCONCLUSIVE'      # 1 counted
+    assert decide(['estimator_better', 'estimator_better', 'estimator_better'], [True, False, False])[0] == 'RESTORE_CANDIDATE'
+    assert decide(['estimator_better', 'estimator_better', 'tie'], [True, False, False])[0] == 'INCONCLUSIVE'    # 1 counted of 3
+    assert decide(['estimator_better', 'estimator_better', 'estimator_better', 'estimator_better'], [True, False, False, False])[0] == 'RESTORE_CANDIDATE'
+    assert decide(['estimator_better', 'tie', 'tie', 'tie'], [False, False, False, False])[0] == 'INCONCLUSIVE'
+    assert decide(['conceal_better'] * 3 + ['estimator_better'], [False, False, False, True])[0] == 'INCONCLUSIVE'   # E1 win blocks RETIRE
+    assert decide(['conceal_better'] + ['estimator_better'] * 3, [True, False, False, False])[0] == 'INCONCLUSIVE'   # conceal win on E1 blocks RESTORE
+    assert decide(['conceal_better'] * 4, [True, False, False, False])[0] == 'RETIRE'
     # splice: identity outside, ramp inside, REF untouched
     ref = (np.arange(4 * 38400) % 200 - 100).astype(np.int16)
     arm = np.zeros_like(ref)
@@ -888,7 +984,7 @@ def main():
     p = sub.add_parser('score')
     p.add_argument('--spoiler', required=True)
     p.add_argument('--ranking', action='append', required=True, help='"E1: name > name ~ name > ..." one per excerpt')
-    p.add_argument('--metrics', default=str(METRICS))
+    p.add_argument('--metrics', default=str(METRICS_DEFAULT))
     p.add_argument('--out-json')
     p.set_defaults(fn=cmd_score)
     sub.add_parser('selftest').set_defaults(fn=cmd_selftest)

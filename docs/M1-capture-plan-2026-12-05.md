@@ -187,7 +187,8 @@ to listen; the repo cannot do it. My proposal is that **the owner listens**, as 
   as files, and only the answers (a small CSV) are committed.
 
 This is separate from the earlier, still-pending **gap-only estimator-vs-conceal listen on real content**
-(a development check, not registered; the kit is being prepared and will use the same pairs format).
+(a development check, not registered; the kit is being prepared; this development check uses the RELISTEN ranking
+format (rank all five clips, ties marked), while the registered session uses pairs).
 
 ## 9. Starting and monitoring a recording
 

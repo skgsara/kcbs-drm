@@ -8,9 +8,10 @@ About 12 minutes.
 
 **The situation being imitated.** The receiver has the clear bits of a stretch of music but not the key for it, so
 it cannot decode that stretch. It has to play *something* for the 1.2 to 2.4 s (one or two groups) until the music
-is keyed again. The real receiver patterns for where this happens, taken from the DEV and December 4 captures, have
-been laid over real programme music (real music with a known true decode, not synthetic noise; none of it was used
-to fit the estimator). Everything outside those stretches is the exact decode.
+is keyed again. The real receiver patterns for where this happens, taken from the DEV captures (none of the
+December 4 captures offered a window as dense as the DEV ones), have been laid over real programme music (real music with a known true decode, not
+synthetic noise). The estimator was fitted on other music, but not all of this is held out from it: Excerpt 1 is not
+(see the limits at the end). Everything outside those stretches is the exact decode.
 
 ## What you have
 
@@ -43,6 +44,11 @@ For **each excerpt separately** (compare only within the same excerpt):
    non-broken ones. It helps to read the ranking.
 
 Same headphones and same volume for all twenty clips; do not normalise. Do not compare outside the listed times.
+
+**Volume.** One clip per excerpt contains a loud, harsh broadband noise burst inside its stretch (I am not saying
+which). Start with the volume low, set it on the first two seconds of any clip (they are the same exact music in all
+of them and come before any stretch), and do not raise it afterwards.
+
 What to send back:
 
 ```
@@ -63,25 +69,26 @@ and interpreted.
 
 - **Floor sanity.** One clip per excerpt is deliberately broken. It must land last. If it does not, that excerpt
   was too coarse to trust.
-- **Reference sanity.** The exact clip must be first or second (a tie for first counts). If not, the listen cannot
-  separate the true music from a damaged stand-in on that excerpt.
+- **Reference sanity.** At most one clip may be ranked strictly above the exact clip (clips you tie with it are not
+  above it; a tie for first counts as first). If two or more clips sit above it, the listen cannot separate the true
+  music from a damaged stand-in on that excerpt.
 - **Fine end.** The lightly damaged clip is close to the true one. If you cannot separate them, the listen is
   coarse at the top end (as in the last one). That is information, not an error.
 - **The decision.** The two stand-ins are the real question. If you prefer one clearly, say so; if you cannot
   separate them, say so. By the M1 rule, a tie means the shipped policy is not worse.
 
-No numbers are shown on purpose; they would bias you (the last two listens showed that both metrics rank these
-fallbacks opposite to the ear). Rank by ear alone.
+No numbers are shown on purpose; they would bias you. Rank by ear alone.
 
 ## After you open the spoiler: the validity check
 
 Apply it to each excerpt, or run `gaponly_listen.py score` on your rankings and it does it for you:
 
 - the deliberately broken clip must be ranked **last, strictly** (not tied with anything), **and**
-- the exact reference must be ranked **first or second** (a tie for first counts as first).
+- the exact reference must have **at most one clip ranked strictly above it** (clips tied with it are not above it;
+  a tie for first counts as first). For example `CONCEAL ≈ NEAR > REF` fails: two clips sit above the reference.
 
-If either fails, **discard that excerpt**. If fewer than three of the four excerpts pass, **discard the whole
-listen** and treat the question as not yet answered.
+If either fails, **you may discard that excerpt** (`score` leaves it out of the decision). If fewer than three of
+the four excerpts pass, **you may discard the whole listen** and treat the question as not yet answered.
 
 ## Limits, stated before you listen
 
@@ -89,5 +96,21 @@ One listener, four excerpts. The stretches are short (1.2 or 2.4 s) because that
 runs are, and these four windows are the densest ones the real patterns offer (25 to 35 % of the clip), so this is a
 stress test of the stand-in, not a typical night. The context around the stretches is the exact decode, which is the
 most revealing background for a stand-in, not the most typical one. The loud blip that a real decoder makes right
-after a concealed stretch has been removed from every clip so that only the stand-in itself differs. One excerpt is
-from the Nov 27 programme you heard in the last listen (different clips). Nothing here tests keying or coverage.
+after a concealed stretch has been removed from every clip so that only the stand-in itself differs. The exact
+context and the removed transient both favour concealment.
+
+**Not all of it is held out from the estimator.** It was fitted on other music, but it was scored and its model was
+selected on one fixed 12 s passage of the Nov 27 programme, and **Excerpt 1 contains that passage** (6.4 s of
+Excerpt 1's 8.4 s of stretches lie inside it). Excerpt 3 is the same song as that passage, from a CD recording
+(other seconds); Excerpts 2 and 4 do not overlap it. The decision rule treats Excerpt 1 accordingly (see
+`GAPONLY-PLAN.md`, section 8).
+
+**What a negative result covers.** Only Excerpt 1 is broadcast material (and it is the one that is not held out);
+Excerpts 2 to 4 are CD recordings re-encoded with the same codec. With the exact context and the cut recovery
+transient, a result of "retire the estimator" means retired under these conditions, not under the deployed
+role-0-only context; the transient-inclusive role-0-only follow-up stays required before any restore (see
+`GAPONLY-PLAN.md`, section 8).
+
+**Familiarity.** Excerpt 1 is from the Nov 27 programme you heard in the last listen (different clips; its last
+6.4 s cover seconds you also heard there). Excerpt 2 was heard in earlier listens (different seconds). Nothing here
+tests keying or coverage.

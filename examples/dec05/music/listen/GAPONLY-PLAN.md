@@ -3,7 +3,8 @@
 Written **before any arm was rendered and before any metric was computed**. It fixes the question, the
 content-selection rule, the arms, the validity checks and the reading of the result. What the rule picks (the
 "Applied" section at the end, then `gaponly_selection.json`) is filled in only after this text; the arm
-renders and `gaponly_metrics.json` come after that. Nothing here is registered; development data; the owner's
+renders and the metrics file (`gaponly_metrics.json`, now untracked under `work/listen-gaponly/_internal/`, see §8 and §11)
+come after that. Nothing here is registered; development data; the owner's
 ear decides. Generator: [`gaponly_listen.py`](gaponly_listen.py). Owner's sheet: [`GAPONLY.md`](GAPONLY.md).
 
 ## 1. The question
@@ -136,11 +137,16 @@ Automated at build time (`gaponly_listen.py render`, results in `gaponly_validit
   **V5** source npz SHA-256 equals the pin and the DEV sets equal the manifest; **V6** the stock decode with delay
   compensation equals the stored `clean_pcm` (the decoder is the registered one); **V7** the estimator waveform is
   unchanged when run on the whole stream instead of the 20-group window ±5 (partition invariance); **V8** no
-  clipping (rail samples counted per arm).
+  clipping (rail samples counted per arm); **V9** every kit WAV payload equals its arm audio with the one uniform
+  sign inversion `WAV_POLARITY` applied (§11).
 
 At scoring (`gaponly_listen.py score`, owner's rankings plus the spoiler map): an excerpt is **valid** only if
-`FLOOR` is ranked strictly last (alone) **and** `REF` is ranked first or second (a tie with first counts as
-first). The owner may discard any excerpt, or the whole listen if fewer than 3 of 4 are valid.
+`FLOOR` is ranked strictly last (alone) **and** `REF` has **at most one clip ranked strictly above it** (clips tied
+with `REF` are not above it, tied clips are not above each other, and a tie for first counts as first). A ranking
+with `CONCEAL` and `NEAR` tied above `REF` is therefore not valid: two clips sit above it. (Amended after the audit
+and before any ranking exists; the first wording, "first or second", let that ranking count `REF` as second, and
+`V9` above was added at the same time.) The owner may discard any excerpt, or the whole listen if fewer than 3 of 4
+are valid.
 
 ## 8. Reading the result (proposal; the owner decides)
 
@@ -148,14 +154,32 @@ Over the valid excerpts, with ties meaning "conceal not worse" (M1 §2):
 
 - **Retire the estimator as an M1 gap fill** (stays in the repository as research code): `ESTIMATOR` is never
   ranked strictly above `CONCEAL`, and `CONCEAL` is strictly above `ESTIMATOR` in at least half of the valid excerpts.
+  **Scope of RETIRE: retired under these conditions, not under deployed role-0-only context.** Only E1 is broadcast
+  material (and it is in-selection for the estimator, below); E2 to E4 are CD recordings re-encoded with the same
+  codec. Outside the stretches the context is exact and the recovery transient is cut (§5, refinements 1 and 2), which
+  favours concealment. The transient-inclusive, role-0-only follow-up therefore stays required for any RESTORE, and a
+  RETIRE here says nothing about the deployed receiver beyond these conditions.
 - **Restore candidate** (not automatic): `ESTIMATOR` strictly above `CONCEAL` in more than half of the valid
   excerpts and `CONCEAL` never strictly above. Needs a second listener and the transient-inclusive, role-0-only
   context before M1 changes.
 - **Inconclusive** otherwise (mostly ties or split): the estimator stays off by default, not retired.
 
-After the listen, and only then, `gaponly_metrics.json` (LSD and MBLSD, gap-only and whole clip, per arm) is
-compared with the ordering the ear gave, as RELISTEN did: does either metric put `CONCEAL` and `ESTIMATOR` in the
-ear's order?
+**E1 is in-selection for the estimator** (added after the audit, before any ranking exists). The estimator was fitted
+on librosa donors, but it was *scored and its model selected* on one fixed 12 s passage of the Nov 27 programme
+(stream time 5.20 to 17.20 s), and E1 (`nov27-programme`, window 2.4 to 26.4 s) contains it: 6.4 s of E1's 8.4 s of
+stretches lie inside that passage (the passage is 2.8 to 14.8 s of the clip; the stretches inside it are 3.6-4.8,
+6.0-8.4, 9.6-10.8, 12.0-13.2 s and the first 0.4 s of 14.4-15.6 s). E3 is the same song as that passage, from a CD
+recording, other seconds (the audit's finding): not in-selection, so not discounted, but not independent in musical
+content either. The rule, implemented in `gaponly_listen.py score` (`IN_SELECTION_SOURCES`, `decide`):
+
+- an `ESTIMATOR` win on E1 is **discounted**: it does not count as a win toward a RESTORE candidate (E1 stays in the
+  number of valid excerpts, so it counts as a non-win), and it still blocks RETIRE (the cautious side);
+- a `CONCEAL` win on E1 still counts, towards RETIRE, and against RESTORE.
+
+After the listen, and only then, `work/listen-gaponly/_internal/gaponly_metrics.json` (LSD and MBLSD, gap-only and
+whole clip, per arm) is compared with the ordering the ear gave, as RELISTEN did: does either metric put `CONCEAL` and
+`ESTIMATOR` in the ear's order? The file is not in the tracked tree any more (it was tracked from the first commit
+onward, so git history still holds a copy of it, by arm name, not by clip name; history cannot be rewritten).
 
 ## 9. Limits stated in advance
 
@@ -198,13 +222,48 @@ at ±3.5 σ. No other arm or window changed, and no metric had been computed.
 
 Order of events, so the sequence is checkable from the files: this plan (§1 to §9) → `gaponly_listen.py select`
 → §10 → first render (V8 failed once, amendment above) → second render, all of V1 to V8 passed → first
-`metrics` run (`gaponly_metrics.json`, **not shown to the owner**) → owner-sheet wording and the place where arm
+`metrics` run (`gaponly_metrics.json`, **not shown to the owner**; since the audit it lives untracked at
+`work/listen-gaponly/_internal/gaponly_metrics.json`) → owner-sheet wording and the place where arm
 hashes are stored changed, third render with new random clip names. The arm audio and `gaponly_metrics.json` were
 bit-for-bit identical between the second and third render (recomputed and compared), so nothing about the arms, the
 windows or the rule moved after a metric existed. The two things that did change after the first metrics run were
 the owner-sheet wording (a list of sound descriptors that could prime the ear was removed; plain-text references
 instead of relative links) and moving the per-arm audio hashes from the tracked validity file to the spoiler map
 (a hash of an arm would unblind a clip).
+
+**What this order rests on.** The order selection → arms → metrics rests on the builder's statement and on file
+modification times, not on separate commits: the first commit that holds any of it (`4fc06b78`) already contained the
+plan, the selection, the validity file and the metrics together, and the plan and the validity file were edited again
+in the next commit (`7f07387a`). A reader who needs more than that has only the rule, which the audit's independent
+re-implementation from the plan text reproduced (all four windows, runs, scores and source assignment).
+
+**Audit corrections (2026-12-05, after the audit and before the kit went to the owner and before any ranking exists).**
+Audio, names, selection and §2 to §5 are unchanged; what changed:
+
+1. *Unblinding by git history.* The first commit's validity file carried the per-arm audio SHA-256 values of the arm
+   arrays, they were pushed, and they matched all 20 kit WAV payloads. History cannot be rewritten (`7f07387a` removed
+   them from the file; `4fc06b78` still has them). Every kit WAV was therefore rewritten once with
+   the sign of every sample inverted (`WAV_POLARITY = -1` in `gaponly_listen.py`, applied only where a WAV is written;
+   exact, because no arm has a rail sample, V8), header and modification time unchanged, names unchanged. No hash in
+   history now equals the payload hash of any delivered clip (checked), relative differences between clips and the
+   bit-identity outside the stretches are unchanged (re-checked on the rewritten files, V9), and a new render with
+   the constant reproduces that audio. This protects against accidental unblinding by hashing; it does not protect
+   against someone who applies the documented sign inversion on purpose.
+2. *Held-out claim.* The sheet said none of the music was used to fit the estimator; that is true for the fit donors,
+   but E1 contains the passage the estimator was scored and selected on. The sheet now says so, and §8 discounts an
+   estimator win on E1.
+3. *Sheet wording.* "DEV and December 4 captures" is now "DEV captures" (§10: all four windows are DEV); the
+   parenthesis saying how the earlier listens ranked the two metrics (priming) is gone; a loudness note was added (one
+   clip per excerpt carries a loud noise burst); the limits state the scope of a negative result (§8, RETIRE row) and
+   that E2 was heard in earlier listens (different seconds).
+4. *Metrics file.* `gaponly_metrics.json` was tracked, with per-arm numbers, while the sheet says no numbers are shown;
+   it is now untracked at `work/listen-gaponly/_internal/gaponly_metrics.json` (history still holds the first copy).
+5. *Validity semantics* (§7): `REF` is acceptable only if at most one clip is ranked strictly above it; the selftest has
+   the case.
+6. *Listening format.* `docs/M1-capture-plan-2026-12-05.md` §8 had said this kit would use the registered session's
+   pairs format; this development check uses the RELISTEN ranking format (rank all five, ties marked).
+7. *Pin.* The `wjs-07-wellside` source pin is now the full 64-digit SHA-256 (the value in
+   `examples/nov30/a3h/tcx20/results/l2_test.json`; it equals the rebuilt stream npz).
 
 Independent check from the finished WAV files (not from the generator's arrays): all 20 files have one identical
 44-byte header, 768,000 samples each, one size (1,536,044 bytes), one modification time; in every excerpt all five
