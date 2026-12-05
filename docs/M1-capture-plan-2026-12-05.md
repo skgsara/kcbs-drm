@@ -186,9 +186,10 @@ to listen; the repo cannot do it. My proposal is that **the owner listens**, as 
 - **Not in the repo:** the WAV clips and the answer sheet never enter the repository; they are sent to the owner
   as files, and only the answers (a small CSV) are committed.
 
-This is separate from the earlier, still-pending **gap-only estimator-vs-conceal listen on real content**
-(a development check, not registered; the kit is being prepared; this development check uses the RELISTEN ranking
-format (rank all five clips, ties marked), while the registered session uses pairs).
+This is separate from the earlier **gap-only estimator-vs-conceal listen on real content**, a development check, not
+registered, which was run on 2026-12-05 (it used the RELISTEN ranking format, rank all five clips, ties marked, while the
+registered session uses pairs): conceal above the estimator in 4 of 4, so the estimator is retired as an M1 gap fill
+(`examples/dec05/music/listen/GAPONLY-RESULTS.md`, protocol section 4).
 
 ## 9. Starting and monitoring a recording
 
