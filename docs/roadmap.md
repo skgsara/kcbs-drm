@@ -89,11 +89,14 @@ In priority order; the research detail and gates are in the [IQ-only roadmap](iq
    end-to-end figure (coverage 0.23–0.24, bursts to 187 groups). The lever is packet-level multi-receiver merge
    to turn missing groups into received ones (+51% complete groups with two receivers), plus wider text-key
    coverage (archive templates, carousel handling).
-6. **Gaps that *are* received — estimator withdrawn (owner listen, 2026-12-05).** E3's metric case for the
-   estimator (LSD ~55 concealed → ~10) **did not survive the ear**: the owner ranked `conceal` **above** both
-   estimator arms (`hybrid` bad, `estimator` worst), while committed arms (f0.5/f1) were good. Both metrics
-   mis-ranked the fallbacks; per Mythos's Q8 rule the ear wins — the estimator lowers spectral distance while
-   sounding worse. The replacement is **conceal, not estimate**
+6. **Gaps that *are* received — estimator dropped as default (owner listen, 2026-12-05).** E3's metric case
+   for the estimator (LSD ~55 concealed → ~10) **did not survive the ear**: the owner ranked `conceal`
+   **above** both estimator arms (`hybrid` bad, `estimator` worst), while the *idealized* committed arms
+   (f0.5/f1) were good. Both metrics mis-ranked the fallbacks; per Mythos's Q8 rule the ear wins. Mythos
+   adds: drop as default but do **not** retire — the proper test is estimator vs conceal on *real* content,
+   gap stretches only, blind; and the *deployable* committer (role-1-only, f ≈ 0.10–0.15) is still unheard
+   ([`consult/mythos-keying-reply-2026-12-05.md`](consult/mythos-keying-reply-2026-12-05.md)). The default
+   is **conceal, not estimate**
    ([`gap-strategy-2026-12-05.md`](gap-strategy-2026-12-05.md)): a received-unkeyed group is **concealed**;
    missing groups → PLC. Keying reality that sizes this: the frozen per-group solver already keys ~90 % of
    *received* groups live, in seconds, no carousel (history-independent → ~flat, no warm-up ramp); carousel

@@ -2,10 +2,17 @@
 
 > **Owner verdict (2026-12-05).** By ear: **exact ≈ `commit_f1` ≈ `commit_f0.5` (good) > `conceal`
 > (acceptable) > `hybrid` (bad) > `estimator` (worst).** Both metrics mis-ranked the fallbacks (they put
-> `hybrid` best, `conceal` worst). Per Mythos's Q8 rule the ear wins → the **estimator is withdrawn** from
-> the gap policy; the committed arms are validated. Follow-up in
-> [`../../../../docs/gap-strategy-2026-12-05.md`](../../../../docs/gap-strategy-2026-12-05.md). A second
-> listen on real Dec-4 content is pending.
+> `hybrid` best, `conceal` worst). Per Mythos's Q8 rule the ear wins → the **estimator is dropped as the
+> default** gap fill.
+>
+> **Mythos caveat (do not over-read this listen).** It does not *retire* the estimator: this excerpt is
+> syn-dev with an imposed pattern, whereas the estimator's real test is estimator-vs-conceal on *real*
+> broadcast content, **gap stretches only**, run **blind** (hidden reference + a deliberately damaged
+> anchor + a second excerpt). "exact ≈ f1 ≈ f0.5" may mean the listen was not discriminating. And the
+> `commit_f1/f0.5` arms are the **idealized** committer (all roles) — the **deployable** arm (role-1-only,
+> f ≈ 0.10–0.15) has not been heard. The blind re-listen with those proper anchors is Mythos's next step.
+> Follow-ups: [`../../../../docs/gap-strategy-2026-12-05.md`](../../../../docs/gap-strategy-2026-12-05.md),
+> [`../../../../docs/consult/mythos-keying-reply-2026-12-05.md`](../../../../docs/consult/mythos-keying-reply-2026-12-05.md).
 
 Mythos's #1 next step ([`mythos-evening-reply-2026-12-05.md`](../../../../docs/consult/mythos-evening-reply-2026-12-05.md),
 Q8): **no music go/no-go should rest on the equivalent-erasure scale until a human has heard the anchor arms and

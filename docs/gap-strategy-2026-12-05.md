@@ -23,8 +23,15 @@ the music **estimator lowers spectral distance while sounding worse** — the cl
 fill. The metrics are kept for ordering *committed* arms (where they agree with the ear: f0.5/f1 are
 genuinely good), not for grading the estimator against concealment.
 
-**Consequence: the estimator is withdrawn from the gap policy.** The committed path (recovering hidden
-roles → f0.5/f1) is perceptually validated and is where the quality lives.
+**Consequence: the estimator is dropped as the default** (gap rule = conceal + PLC) — **but not retired.**
+Mythos (reply, [`mythos-keying-reply-2026-12-05.md`](consult/mythos-keying-reply-2026-12-05.md)) notes
+the listen does not close the line: it used syn-dev content with an imposed pattern, whereas the
+estimator's only adopted use is received-unkeyed gaps, so the test that matters is estimator vs conceal on
+**real broadcast content, gap stretches only, blind**. And "exact ≈ f1 ≈ f0.5" may mean the listen was
+not discriminating (a forgiving excerpt or a coarse listen). Also: the committed arms that sounded good are
+the **idealized** ones (all three roles); the **deployable** committer (role-1-only, effective f ≈
+0.10–0.15) has **not** been heard — so "committer good" is not yet a shippable claim. Next step is the
+blind re-listen with proper anchors.
 
 ## 2. Keying reality: the per-group solver already does the live heavy lifting
 
@@ -35,7 +42,8 @@ gain is smaller than a first look suggested.
 - **Live baseline ~90 %, in seconds, no carousel.** The frozen per-group solver
   ([`scripts/group_text_keys.py`](../scripts/group_text_keys.py), `ACCEPT_MARGIN=5.0`, frozen
   2026-12-02) keys ~88–90 % of *received* groups on the two clean Dec-4 captures (93.8 % of *complete*
-  groups on sealed TEST, 0 adjudicated errors), solving each group from its own three phases. It is
+  groups on sealed TEST; Mythos refines the error bound to 0 in the 1,782 *labelled* of 2,272 accepted →
+  one-sided 95 % bound ~0.17 %), solving each group from its own three phases. It is
   **history-independent**, so this fraction is ~flat from the first ~minute — there is no dramatic warm-up
   to wait through. (The roadmap's "30–55 % live" is the *superseded* strict-carousel-gate method, not this
   solver.)
@@ -68,19 +76,36 @@ the rest, conceal (the measured carousel top-up is small, and guessing is worse 
 
 ## 4. Status / open
 
-- **Owner-confirmed:** estimator out; conceal > estimator by ear; committed arms good.
+- **Owner-confirmed:** estimator off by default; conceal > estimator by ear on the syn-dev-with-pattern
+  listen (not yet the real-content gap-only test).
 - **Established:** the frozen per-group solver is the live baseline (~90 % of received on clean captures,
-  0 adjudicated errors on sealed TEST, history-independent → ~flat, no warm-up ramp).
+  history-independent → ~flat, no warm-up ramp).
 - **Small / deprioritized:** carousel rescue (XOR-link 2–7 %, already "dropped" per the Dec-1 memo).
 - **The actual music lever remains coverage** → multi-receiver packet merge (Mythos's step 4).
-- **Needs Mythos:** (a) is the frozen `margin≥5` gate safe to deploy *live* with no adjudication? (b) what
-  fraction of `margin 0.5–5` rejects actually carry a confirmable carousel record (reconciling the ~97 %
-  upper bound with the 2–7 % measured yield)? (c) carousel period is session-dependent (601–969 blocks ×
-  0.4 s = **4.0–6.5 min**, and changed mid-session in M) — how should a buffered receiver handle a period
-  change? (d) is M1 best expressed as a buffered progressive receiver at a stated latency? Consult sent
-  2026-12-05.
-- **Buildable now (not blocked):** the live warm-up curve, by counter-windowed replay of the existing
-  tools — but expected ~flat given per-group independence, so low priority vs the coverage/merge lever.
-- **Licence:** `recover_carousel_keys.py` is an explicit KoryoFront port (its own docstring) — it **cannot
-  be the clean-room artifact**; any adopted carousel-confirm must be reimplemented from the documented spec
-  ([`upstream-koryofront-licence-2026-12-05.md`](upstream-koryofront-licence-2026-12-05.md)).
+
+Mythos answered the consult ([`mythos-keying-reply-2026-12-05.md`](consult/mythos-keying-reply-2026-12-05.md)):
+
+- **Q1 — live-safe, with four additions.** The `margin≥5` gate is per-group and history-free, so batch and
+  live make the same decisions; a wrong key costs one 1.2 s group and does not propagate. Additions: (a)
+  state the bound as 0/1,782 labelled → ~0.17 %; (b) the gate covers key bytes 0–11 only, so role-1 bytes
+  **12–15 (j1–j4) are accepted on neither the margin nor the EVS audit** — report their accuracy separately
+  and require the full eight-column margin wherever role-1 bytes are used; (c) add the exact TCX20/HQ
+  termination checks as a per-group codec audit in transform groups; (d) log accept rate + margin histogram
+  for drift. **A 3–5 s playout buffer is the sensible stated latency.**
+- **Q3/Q4 — if carousel-confirm is ever used:** confirm by a **known-plaintext crib** (accepted non-fill
+  block → key → other two phases must decode to previously-adjacent accepted blocks), never on CRC-16 alone
+  (~2⁻¹⁶ × trials). Make it **content-addressed**, not period-indexed, so a period change costs nothing.
+- **Q6 — M1 is the live receiver, not a buffered progressive one.** Buffered/late-key is a separate,
+  optional recording layer, reported apart, never holding live audio (conceal at the playout deadline).
+  Coverage reported per class as **three numbers: received, keyed|received, committed|keyed.**
+- **Q7 — leave carousel-confirm out of the upstream artifact** (2–7 % yield); and a session that read the
+  KF port cannot "clean-room" it in the strict sense — a licence call for the owner.
+- **Buildable now but deprioritized:** the live warm-up curve (counter-windowed replay) — expected ~flat.
+- **Licence:** `recover_carousel_keys.py` is an explicit KoryoFront port — it **cannot be the clean-room
+  artifact** ([`upstream-koryofront-licence-2026-12-05.md`](upstream-koryofront-licence-2026-12-05.md)).
+
+**Next (Mythos's updated order):** (1) **blind re-listen** with proper anchors — the deployable
+role-1-only committer arm (f ≈ 0.10–0.15) and a gap-only estimator-vs-conceal comparison on real content,
+blinded with a hidden reference + a damaged anchor + a second excerpt; (2) protocol freeze with the Q6
+changes; (3) two-receiver merge; (4) registered capture; (5) optional codec-gate alternative-selection and
+the HQ uniqueness test.
