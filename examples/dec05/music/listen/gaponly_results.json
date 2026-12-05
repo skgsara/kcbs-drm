@@ -1,0 +1,97 @@
+{
+ "per_excerpt": {
+  "E1": {
+   "floor_strictly_last": true,
+   "clips_above_ref": 0,
+   "ref_at_most_one_clip_above": true,
+   "valid": true,
+   "near_vs_ref": "tie",
+   "conceal_vs_estimator": "conceal_better",
+   "levels_by_arm": {
+    "NEAR": 0,
+    "REF": 0,
+    "CONCEAL": 1,
+    "ESTIMATOR": 2,
+    "FLOOR": 3
+   },
+   "in_selection_for_estimator": true
+  },
+  "E2": {
+   "floor_strictly_last": true,
+   "clips_above_ref": 0,
+   "ref_at_most_one_clip_above": true,
+   "valid": true,
+   "near_vs_ref": "tie",
+   "conceal_vs_estimator": "conceal_better",
+   "levels_by_arm": {
+    "REF": 0,
+    "NEAR": 0,
+    "CONCEAL": 1,
+    "ESTIMATOR": 2,
+    "FLOOR": 3
+   },
+   "in_selection_for_estimator": false
+  },
+  "E3": {
+   "floor_strictly_last": true,
+   "clips_above_ref": 0,
+   "ref_at_most_one_clip_above": true,
+   "valid": true,
+   "near_vs_ref": "tie",
+   "conceal_vs_estimator": "conceal_better",
+   "levels_by_arm": {
+    "REF": 0,
+    "NEAR": 0,
+    "CONCEAL": 1,
+    "ESTIMATOR": 2,
+    "FLOOR": 3
+   },
+   "in_selection_for_estimator": false
+  },
+  "E4": {
+   "floor_strictly_last": true,
+   "clips_above_ref": 0,
+   "ref_at_most_one_clip_above": true,
+   "valid": true,
+   "near_vs_ref": "tie",
+   "conceal_vs_estimator": "conceal_better",
+   "levels_by_arm": {
+    "REF": 0,
+    "NEAR": 0,
+    "CONCEAL": 1,
+    "ESTIMATOR": 2,
+    "FLOOR": 3
+   },
+   "in_selection_for_estimator": false
+  }
+ },
+ "valid_excerpts": 4,
+ "outcome": "RETIRE",
+ "why": "estimator never above conceal; conceal strictly above in 4 of 4",
+ "metric_vs_ear_gap_only": {
+  "E1": {
+   "lsd": "estimator_better",
+   "lsd_agrees_with_ear": false,
+   "mblsd": "estimator_better",
+   "mblsd_agrees_with_ear": false
+  },
+  "E2": {
+   "lsd": "estimator_better",
+   "lsd_agrees_with_ear": false,
+   "mblsd": "estimator_better",
+   "mblsd_agrees_with_ear": false
+  },
+  "E3": {
+   "lsd": "estimator_better",
+   "lsd_agrees_with_ear": false,
+   "mblsd": "estimator_better",
+   "mblsd_agrees_with_ear": false
+  },
+  "E4": {
+   "lsd": "estimator_better",
+   "lsd_agrees_with_ear": false,
+   "mblsd": "estimator_better",
+   "mblsd_agrees_with_ear": false
+  }
+ }
+}
