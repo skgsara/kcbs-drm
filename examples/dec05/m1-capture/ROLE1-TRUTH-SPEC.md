@@ -48,7 +48,7 @@ carousel N_c stops growing with airtime and a zero-failure cluster bound cannot 
   payload positions 0, 3, 6, 9, 12. `ks[16..42]` (the rest of the role-1, role-2, role-3 masks) are hidden and
   are not recoverable from the text. The same `ks[11..15]` mask all fifteen role-1 words of the group.
 * Bytes 12-15 are `ks[12], ks[13], ks[14], ks[15]` = role-1 j1, j2, j3, j4. `ks[12], ks[13]` are text column
-  6; `ks[14], ks[15]` are column 7. Byte 11 (role-1 j0) is the low byte of column 5 together with `ks[10]`
+  6; `ks[14], ks[15]` are column 7. Byte 11 (role-1 j0) is the high byte of column 5 (bytes 10 and 11)
   and is covered by the margin.
 
 ### 1.2 What the existing gates see
@@ -60,8 +60,9 @@ carousel N_c stops growing with airtime and a zero-failure cluster bound cannot 
   section 7 therefore requires M8 >= 5.0 wherever role-1 bytes are used: role-1 fill, the optional TCX20
   committer, role-1 pseudo-hidden truth. This spec defines stratum S5 = accepted AND M8 >= 5.0 and S0 = accepted
   AND M8 < 5.0 (idle-provenance groups have M8 = infinity and are handled by rule 3.9).
-* The solver's score never evaluates the record CRC (the CRC columns are scored with a flat 1/65536 mixture term; `crc16` is called
-  only by the idle-message check, by grep of the file). That is why a CRC audit of its output is not circular.
+* The solver's score never evaluates the record CRC: the CRC columns are scored with a flat 1/65536 mixture term and
+  `crc16` is called only by the idle-message check (by grep of the file). That is why a CRC audit of its output is
+  not circular.
 
 ### 1.3 Where role-1 bytes 12-15 are used in M1
 
@@ -77,7 +78,7 @@ carousel N_c stops growing with airtime and a zero-failure cluster bound cannot 
 
 The replay at delay D is causal: the solver sees the previous unit only, never the next. Its keys can differ
 from the file-exact (batch) keys in `ks[14]`. FEASIBILITY on the five Dec-4 recordings (693 causal-accepted
-groups): the two key sets differed in 2 groups (counters 44407189 columns 7 bytes 14,15; 44406372 byte 14), in one
+groups): the two key sets differed in 2 groups (counter 44407189, column 7, bytes 14 and 15; counter 44406372, byte 14), in one
 the causal key is the wrong one and in the other the file-exact key is. Accepted sets differed in 2 groups. So the
 audit input is always the keys as used (rule 3.1), never a re-solve.
 
@@ -151,7 +152,7 @@ header, text or CRC and is covered by the CRC).
    plausible repair of that record. Cleared by attribution: counted in the conservative
    failure count only.
 4. U: a suspect, not W, not Uc. Failure (unresolved).
-5. D: not V; one of its three blocks equals (16 bytes) a seed block at a different stream index. Seeds: blocks
+5. D: none of 1-4; one of its three blocks equals (16 bytes) a seed block at a different stream index. Seeds: blocks
    fully inside `crc_ok` records, >= 8 distinct byte values, not F. Cluster = cluster of the seed with the
    lowest stream index.
 6. NF: not V and not suspect and not D, and one of its three blocks has 12-15 bytes equal to 0xBB. Failure,
@@ -183,8 +184,9 @@ sum over the group's three phases of `lp[u_p XOR key16] - lp[u_p XOR cur16]`, wh
 of the cipher tail column and lp = `TextModel.lp_unit0` for column 0 and `TextModel.lp_unit` for columns 1-7
 (the frozen model). Plausible iff gain >= PLAUS = -10.0 nats. g is W iff exactly one CRC-valid repair is plausible;
 the localisation is that repair's column and changed bytes. About 8 CRC-valid repairs exist for any suspect by
-chance (8 of 524,280; FEASIBILITY), so plausibility and uniqueness do the work, and it affects only W versus U/Uc,
-never a passing status.
+chance (8 of 524,280; FEASIBILITY), so plausibility and uniqueness do the work. It decides W versus U versus Uc. Uc is the
+only status that lowers the adjudicated failure count without a CRC-valid record of its own, which is why F_cons is
+always printed and why the planted control reports false clears (planted groups ending Uc).
 
 ### 3.8 Output
 
@@ -290,6 +292,8 @@ bounds (2); V-only bounds (2); S-bound; tier (6.4).
 
 ### 6.4 Tiers
 
+Evaluated on stratum S5, per frequency, and separately for the music subset (R8).
+
 * Bounded: N_c >= 299 and coverage >= 0.80.
 * Partial: 59 <= N_c <= 298, or N_c >= 299 with coverage < 0.80.
 * Not measured on this capture: N_c < 59, or planted control failure (FB3), or inputs missing (FB2).
@@ -387,8 +391,8 @@ in failing records (this is why Uc and the adjudicated count exist).
   0.9 %; wrong `ks[14]` 1.0 %, `ks[15]` 0.9 % (blind), `ks[11]` 44.5 %, `ks[12]` 13.7 %. TCX/HQ power measured on dev0448 only.
 * Role-1 ACELP exposure (role-1 words with mode byte 0x50-0x9f in S5 accepted groups, by status): dev0448 2989 words,
   80.7 % in V, 87.7 % in V or D; dev1246 4320 words, 88.6 % and 93.8 %; Dec-4 merged 7263 words, 58.4 % and 80.3 %.
-  A live CRC gate on role-1 fill would have dropped the rest (6 to 42 percent of the words) and removed 0 observed
-  adjudicated S5 failures (not recommended, Q6).
+  A live CRC gate on role-1 fill would have dropped 11, 6 and 20 percent of the words (V and D kept) or 19, 11 and 42
+  percent (V only), and removed 0 observed adjudicated S5 failures (not recommended, Q6).
 
 ## 8. Fixed parameters
 
@@ -434,10 +438,10 @@ in failing records (this is why Uc and the adjudicated count exist).
   in 1,782 labelled (sealed TEST); this is one out-of-sample data point against it. Recommendation: report such
   cases (R2) with no change of claim; extend the same audit to the role-0 key as a free by-product. Cost: none
   beyond reading the list.
-* Q6 Live CRC gating of role-1 fill inside the replay. Not recommended: it would drop 6 to 42 percent of the S5
-  ACELP role-1 words (those in groups that are not V or D, or not V if D is not counted: 11 to 42 percent), needs future data
-  units the causal path does not have, and would have removed 0 observed adjudicated S5 failures. Cost of declining:
-  none.
+* Q6 Live CRC gating of role-1 fill inside the replay. Not recommended: it would drop 6 to 20 percent of the S5
+  ACELP role-1 words if V and D groups are kept, 11 to 42 percent if only V groups are kept (section 7.4), it needs
+  later data units that the causal path does not have, and it would have removed 0 observed adjudicated S5
+  failures. Cost of declining: none.
 * Q7 Optional reflabel run (Tier D) if streams are up. Recommendation: no new work; weakest source and covers
   `ks[11], ks[12]` only.
 * Q8 Grammar drift on a new capture. A changed record grammar only lowers coverage (records not parsed), never
