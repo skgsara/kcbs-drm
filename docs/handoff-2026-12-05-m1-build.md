@@ -1,0 +1,109 @@
+# Handoff: 2026-12-05, M1 build day (merge, soft combining, gap-only listen, clean-room core, scout)
+
+Development session on branch `claude/tender-bell-x2xnof`. **No registered result changed.** Sealed
+`contrib/kcbsdrm/reference|keys` data was never opened, hashed or searched (two hygiene disclosures below).
+Listener v3 stays frozen. Nothing is recording or armed. No pull request. Start from
+[`roadmap.md`](roadmap.md), [`M1-protocol-2026-12-05.md`](M1-protocol-2026-12-05.md) (frozen) and
+[`M1-capture-plan-2026-12-05.md`](M1-capture-plan-2026-12-05.md) (revision 2, owner signed off).
+
+This handoff continues [`handoff-2026-12-05-night.md`](handoff-2026-12-05-night.md). Everything below is
+development data and descriptive unless it says "owner decision".
+
+## Where M1 stands
+
+| piece | state |
+|---|---|
+| protocol | frozen. Section 4 amended with the owner's yes: the estimator is **retired as an M1 gap fill** (commit da5538d3) |
+| capture plan | revision 2 signed off; **D = 4 s after the group's last (phase-2) data unit arrives at the first-arriving receiver** (owner-confirmed). Arrival = recording clock of the unit's last frame + Dream emission delay 0.4–0.8 s, from the packet timing; **not** measured from T(c) |
+| recorder | the registered loop `examples/dec03/capture/amend3/record_loop_grid.sh` (sha256 c0420a43…) is unchanged; `examples/dec05/m1-capture/start_block.sh` starts it with the 6140 + 3205 channel list |
+| scout | rounds 1 and 2 done (below). Rounds 3 and 4 are planned for the start of the next night (about 08:30 UTC, December 6) |
+| analysis pieces | specified, **not built**: causal replay at D, three-number scorer, gate drift log, role-1 byte 12–15 truth runner, listening-session generator and scorer. The specs (`ANALYSIS-SPEC.md`, `ROLE1-TRUTH-SPEC.md`, `LISTEN-SESSION-SPEC.md`) are committed as **WIP (unreviewed), not frozen**; an independent review workflow was still running when this was written |
+| registered block | none started. **Nothing may be analysed with `mode_mix` or decoded from a registered block before the analysis pieces are committed** |
+
+## Results this session
+
+1. **Two receivers lose independently, and the union is the coverage lever.**
+   `examples/dec05/live-map/common_loss.py`, `results/common-loss.json` (Dec 4, 6140 kHz, 1,428 both-covered
+   counters, 1,714 s). Complete groups: JL1EDU 307, Edogawa 417, union of data units 643 (+54.2 % over the best
+   single receiver). Both-incomplete observed 55.1 % against 55.6 % if independent. Longest union outage 47
+   groups; 162 union-not-complete bursts. Shared store: `scripts/group_store.py`, `scripts/merge_transports.py`
+   (first-wins, conflicts dropped and counted; 0 conflicts on this data), `scripts/keyed_listen.py` (repeatable
+   `--transport`), `examples/dec04/scheduler/scheduler.py`; 53 store and merge tests, 17 scheduler tests.
+   `examples/dec05/live-map/latency_model.py` is a **desk model, not a measurement**: the inter-receiver lag is
+   unmeasured, so whether a union gain arrives inside D is a question for the causal replay on a registered block.
+
+2. **Soft combining: measured, not shipped.** `examples/dec05/soft-combining/` (README, `results/headline.json`).
+   Gain in CRC-valid data units over the union (2,356 units): **A0 +229 (+9.7 %, 95 % interval +6.8 to +13.2 %)**;
+   A0 + A1 +1,312 (+55.7 %). The pre-fixed kill (below +10 %) is met on the A0 point estimate and not met under
+   A0 + A1. A1 is an alignment fill I added; it has no direct hard-packet confirmation, and the evidence for it is
+   listed in the README (constant row offsets, phase and counter constants, a negative control that credits 1 to 13
+   units, never 0). **Decision: M1 stays on the data-unit union.** Soft combining is a post-M1 offline candidate; a
+   causal variant (the form that would run live at D) was not tested.
+
+3. **Gap-only blind listen on real content: the estimator is retired as an M1 gap fill.** Kit and plan under
+   `examples/dec05/music/listen/` (`GAPONLY-PLAN.md`, `GAPONLY.md`, `gaponly_listen.py`), results in
+   `GAPONLY-RESULTS.md` and `gaponly_results.json` (commit 476c646e). The owner ranked conceal above the estimator
+   in **4 of 4** excerpts, with the exact clip and the lightly damaged clip tied at the top and the floor last in
+   every excerpt (validity passed). The metrics ranked them the other way (conceal LSD about 45–48, estimator about
+   10–12), so for the second time the ear and the metrics disagree. Limits stated in the results file: one listener,
+   four excerpts, stress-test densities, the exact decode as context; excerpt 1 is in the estimator's selection set.
+   A "retired" result covers these conditions, not the role-0-only deployed context. The kit is on disk only
+   (`work/listen-gaponly/`), never committed; clips were sign-inverted to defeat hash matching against git history.
+
+4. **Clean-room salvage/assembly core.** `core/` (C core, CLI `kcbs_salvage`, `SPEC.md`, `PROVENANCE.md`, 55
+   Python tests, 5,071 C checks, exhaustive and fuzz generators). Black-box differential-tested against the oracle
+   `scripts/salvage_msc_packets.py`. **Process caveat, stated plainly in PROVENANCE:** the SPEC author and the
+   implementer were the same agent, so this is not a two-person clean room, and I have not assessed whether it is
+   legally sufficient. Licence and any relicensing are the owner's decision.
+
+5. **Scout (development, never pooled with registered blocks).** `scout.sh`, `scout_report.py`, `SCOUT.md`,
+   results `examples/dec05/m1-capture/results/scout-r1.csv` and `scout-r2.csv`.
+   - Round 1 (about 18:40 UTC): no DRM lock, either band, either site.
+   - Round 2 (20:40–20:51 UTC, 05:40 KST): **JL1EDU 6140 locked**: 3 segments, 590.9 s, 633 data units (43 % of
+     the possible 150 per minute over the round); its 366 s segment had 168 complete groups and 155 accepted keys,
+     with clear mode words HQ 2,666, TCX20 7,744, ACELP 130 (music-heavy). In-band power only about 2–4 dB.
+     JL1EDU 3205: 1 segment of 600 s, in-band 22 dB, **7 data units** (essentially closed). Edogawa 3205 and 6140:
+     11 short segments each, about 50 s of sample in total each, **0 data units**, ended by `ConnectionClosedError`
+     (21 of the 26 segments carry that error, 1 a `TimeoutError`). **The cause of the Edogawa drops is not
+     established**, and neither is why 3205 was closed at 05:40 KST.
+   - By the frozen placement rule (at least 30 % of possible data units in the nearest round), JL1EDU 6140 qualifies
+     on round 2. Where the first registered block starts is decided after rounds 3 and 4.
+
+6. **Kiwi receivers are not usable through this container's egress path** (details in `SITES.md`): the proxy
+   tunnels HTTP CONNECT, but plain-text websocket streaming never gets a reply after the handshake. The owner's
+   own relay server was tried and withdrawn by the owner (no server details recorded). No further Kiwi connection
+   without the owner's say-so.
+
+## Disclosures (read before trusting the clean-room and sealed-data statements)
+
+- **Sealed file names listed once.** In this session I ran `git ls-tree -r --name-only origin/data-dec05-reflabel
+  | head -50` while orienting on the data branches. It printed the **names** of files under `contrib/kcbsdrm/keys`
+  and `contrib/kcbsdrm/reference`. No sealed file was opened, hashed or searched, and every later agent was told to
+  give `git ls-tree` explicit non-contrib paths.
+- **A recursive search by a fixer agent was denied** (the clean-room fixer's 12th Bash call; see
+  `core/PROVENANCE.md`, "Accidental exposures"). The denial held; nothing was read.
+- `core/PROVENANCE.md` lists the other declared exposures of the oracle's source (three physical lines, standard
+  library only) and the one undeclared item found by the independent check, which I corrected.
+
+## Rules that still apply
+
+Never open `/home/user/quarantine`. Never run a plain `git fetch origin` (fetch data branches by name only).
+A data-branch push needs the owner's go-ahead, asked per night at the start of the night, naming branch and size.
+No audio or binaries in the repo. No agent reads the source of the at-risk scripts (`salvage_msc_packets.py`,
+`tail_fill_audit.py`, `kcbs_decode_fast.py`, `parse_text_records.py`, `native_text_records.py`,
+`recover_carousel_keys.py`, `render_supported_nonidle.py`, `drm_row_alignment.py`, `drm_diversity.py`); the oracle
+runs only as a black box. Do not circumvent the egress policy or the receivers' per-IP time limits. Label unreviewed
+builder snapshots "WIP (unreviewed)". Commit by explicit path.
+
+## Next steps, in order
+
+1. Collect the analysis-specs review, apply its required changes, **decide what the hidden reference is on a real
+   broadcast excerpt** (there is no true audio; the owner or Mythos if it needs escalating), then freeze the three
+   specs and commit.
+2. Build and independently verify the analysis pieces, committed before any registered block is analysed.
+3. Scout rounds 3 and 4 at about 08:30 UTC on December 6 (at most 40 minutes of connection in total across all
+   four rounds; run `scout_report.py` after each). Place the first registered block by the frozen rule.
+4. At the start of the night: ask the owner for the data-branch pack go-ahead (named branch and size). Start the
+   block with `start_block.sh START END OUTDIR` (must not cross midnight UTC), run `watch.sh` in the background with
+   a two-hourly fallback check, and do health checks only while recording.
+5. Soft combining stays a post-M1 offline candidate. M2 stays on hold.
