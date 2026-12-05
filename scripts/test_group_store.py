@@ -68,7 +68,7 @@ def random_sources(rng, n_sources=None, counters=6, values=3, max_rows=30):
 
 def feed(sources, order=None, store=None):
     """Feed sources into a store. order: a list of (source index, row index) to add, default source by source."""
-    store = store or GroupStore()
+    store = GroupStore() if store is None else store
     for i in range(len(sources)):
         store.register_source(i)
     if order is None:
@@ -486,6 +486,30 @@ class KeyedListenTransportArgTest(unittest.TestCase):
                 self.run_main(['--transport', str(a), '--transport', str(a/'..'/'a'), str(out)])
             self.assertEqual(cm.exception.code, 2)
             self.assertFalse(out.exists())
+
+    def test_recording_mode_still_runs_the_receiver_and_transport_ignores_a_recording(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b, c = self.fixture(tmp)
+
+            def fake_receiver(cmd, check):               # stands in for receive_drm_iq.py: leaves a transport
+                rx = Path(cmd[4])/'transport'
+                rx.mkdir(parents=True)
+                (rx/'data_units.npz').write_bytes((a/'data_units.npz').read_bytes())
+                return mock.Mock(returncode=0)
+
+            out = Path(tmp)/'rec'
+            with mock.patch.object(self.kl.subprocess, 'run', side_effect=fake_receiver) as run:
+                self.run_main([str(Path(tmp)/'in.wav'), str(out)])
+            cmd = run.call_args[0][0]
+            self.assertEqual([Path(cmd[1]).name, cmd[2], cmd[3]], ['receive_drm_iq.py', str(Path(tmp)/'in.wav'), str(out/'rx')])
+            rep = json.loads((out/'report.json').read_text())
+            self.assertEqual(rep['transport'], str(out/'rx'/'transport'))
+            self.assertNotIn('merge', rep)
+            out2 = Path(tmp)/'ignored'                   # a recording next to --transport is ignored, as before
+            with mock.patch.object(self.kl.subprocess, 'run') as run:
+                self.run_main([str(Path(tmp)/'in.wav'), '--transport', str(a), '--transport', str(b), str(out2)])
+            run.assert_not_called()
+            self.assertTrue((out2/'merged-transport'/'merge.json').exists())
 
     def test_existing_output_directory_is_still_refused(self):
         with tempfile.TemporaryDirectory() as tmp:

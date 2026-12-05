@@ -32,6 +32,7 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 import drm_diversity as dd  # noqa: E402
 import drm_msc_cells as mc  # noqa: E402
+from drm_msc_cells import Block  # noqa: E402
 import drm_row_alignment as ra  # noqa: E402
 import salvage_msc_packets as sv  # noqa: E402
 
@@ -418,23 +419,27 @@ def validate_nov28(decoder=DECODER, observer=NOV28):
                                calibration=mine["calibration"], guard=mine["guard"])
     report["variants"] = variants
     report["every_variant_equals_published_metrics_json"] = all_equal
-    # End to end through the ordinary parser: both chronologies, A0 only, with the aligned soft candidates.
+    # End to end through the ordinary parser: both chronologies, A0 only, aligned soft candidates.
     runs = {}
-    for tag, (a, b, prs, cand) in {"left-edogawa": (left, right, pairs, frozen_result)}.items():
+    for tag, (a, b) in {"left-edogawa": (left, right), "left-yokohama": (right, left)}.items():
+        prs, _ = ra.witnessed_pairs(a.rows, b.rows)
+        cand, _ = dd.soft_candidates(tested_pairs(a.rows, b.rows, prs), a.bound, b.bound, decoder)
         hard_rows, _ = build_output(a.rows, b.rows, prs, None)
         soft_rows, ledger = build_output(a.rows, b.rows, prs, cand)
-        cold, cold_report = salvage_dump(a.rows, OUT / "nov28" / tag / "cold")
+        cold, _ = salvage_dump(a.rows, OUT / "nov28" / tag / "cold")
         hard, _ = salvage_dump(hard_rows, OUT / "nov28" / tag / "hard-A0")
         soft, soft_report = salvage_dump(soft_rows, OUT / "nov28" / tag / "soft-A0")
         gained_soft = sorted(set(soft) - set(hard))
-        runs[tag] = dict(rows_changed=sum(x != y for x, y in zip(a.rows, soft_rows)),
-                         soft_gain_rows=[(e["left_row"], e["right_row"], e["soft_added"]) for e in ledger
-                                         if e["status"] == "soft_gain"],
-                         cold_units=len(cold), hard_pool_units=len(hard), soft_units=len(soft),
-                         units_gained_over_hard_pool=gained_soft, units_gained_over_cold=len(set(soft) - set(cold)),
-                         hard_pool_units_not_in_cold=len(set(hard) - set(cold)),
-                         coordinates_of_soft_only_units=[list(k) for k in gained_soft],
-                         salvage_conflicts=soft_report["conflicting_data_units"])
+        gain_rows = [(e["left_row"], e["right_row"], e["soft_added"]) for e in ledger if e["status"] == "soft_gain"]
+        gain_dus = [dd.data_unit(ra.valid_packets(soft_rows[li])) for li, _, _ in gain_rows]
+        runs[tag] = dict(
+            pairs=len(prs), rows_changed=sum(x != y for x, y in zip(a.rows, soft_rows)), soft_gain_rows=gain_rows,
+            soft_gain_units_with_an_assigned_coordinate=[[list(k) for k, du in soft.items() if du == g] for g in gain_dus],
+            cold_units=len(cold), hard_pool_units=len(hard), soft_units=len(soft),
+            complete_groups=dict(cold=len(complete_groups(cold)), hard_pool=len(complete_groups(hard)),
+                                 soft=len(complete_groups(soft))),
+            units_gained_over_cold=len(set(soft) - set(cold)), units_gained_over_hard_pool=[list(k) for k in gained_soft],
+            salvage_conflicts=soft_report["conflicting_data_units"])
     report["parser_end_to_end"] = runs
     report["note"] = ("grade = fusion/combine.py's grade() on the witnessed pairs of drm_row_alignment (cohorts from the "
                       "published row-pairs.json). equals_published compares every counted field of the 73-pair evaluation "
@@ -503,7 +508,9 @@ def run_direction(tag, left, right, decoder, directory, covered):
         soft_rows, soft_ledger = build_output(left.rows, right.rows, pairs, cand)
         hard_units, _ = salvage_dump(hard_rows, directory / name / "hard")
         soft_units, soft_report = salvage_dump(soft_rows, directory / name / "soft")
-        gains = [(e["left_row"], e["right_row"], e["soft_added"]) for e in soft_ledger if e["status"] == "soft_gain"]
+        gains = [(e["left_row"], e["right_row"], e["soft_added"],
+                  dd.digest(dd.data_unit(ra.valid_packets(soft_rows[e["left_row"]]))))
+                 for e in soft_ledger if e["status"] == "soft_gain"]
         item = dict(pairs=len(pairs), tested=len(tested), row_table=row_table(left.rows, right.rows, pairs, hard_rows,
                                                                               soft_rows, cand),
                     statuses=dict(Counter(e["status"] for e in soft_ledger)),
@@ -563,6 +570,12 @@ def run_all(decoder, only=None):
 
 # ---------------------------------------------------------------- aggregation
 
+def raw_du_bytes(rows):
+    """Bytes of every complete CRC-valid data unit in a list of native rows, whether or not it has a coordinate."""
+    found = (dd.data_unit(ra.valid_packets(row)) for row in rows)
+    return {du for du in found if du is not None}
+
+
 def pair_tables(pid, covered, listname):
     """Unit and group counts of one pair for one pair list, both chronologies, against U1."""
     jl, edo = PAIRS[pid]
@@ -585,6 +598,13 @@ def pair_tables(pid, covered, listname):
     new_hard_over_u1, _ = gained(u1, u2)
     new_over_u1c, _ = gained(u1c, soft_set)
     soft_only = sorted(set(new_over_u1) - set(new_hard_over_u1))        # gained over U1 and not given by the hard pool
+    # Content that no receiver holds as a complete CRC-valid row of its own cold pass, nor the hard pool as one:
+    # a gained unit outside this set only received a coordinate (its bytes were already there, unassigned).
+    raw = raw_du_bytes(ra.parse_msc((OBSERVED / jl / "msc.bin").read_bytes())) \
+        | raw_du_bytes(ra.parse_msc((OBSERVED / edo / "msc.bin").read_bytes()))
+    raw_hard = {du for d in runs.values() for du in raw_du_bytes(ra.parse_msc((d / listname / "hard" / "msc.bin").read_bytes()))}
+    fresh = sorted(k for k in new_over_u1 if soft_set[k] not in raw)
+    soft_only_fresh = sorted(k for k in soft_only if soft_set[k] not in raw and soft_set[k] not in raw_hard)
     per_run = {}
     for t in runs:
         s, _ = union_units(u1, soft[t])
@@ -605,6 +625,8 @@ def pair_tables(pid, covered, listname):
         per_receiver_groups={n: len(complete_groups(full[n])) for n in (jl, edo)},
         gained_over_u1=len(new_over_u1), gained_over_u1c=len(new_over_u1c), gained_over_u2=len(new_over_u2),
         hard_pool_gained_over_u1=len(new_hard_over_u1), soft_only_over_u1_and_u2=len(soft_only),
+        gained_over_u1_with_bytes_new_to_both_cold_dumps=len(fresh),
+        soft_only_with_bytes_new_to_both_cold_dumps_and_hard_pool=len(soft_only_fresh),
         groups_gained_over_u1=len(soft_groups - u1_groups), groups_gained_over_u2=len(soft_groups - complete_groups(u2)),
         conflicts=dict(u1_between_receivers=len(u1_conflicts), u1c_between_receivers=len(u1c_conflicts),
                        u2_vs_u1_or_between_runs=len(u2_conflicts), soft_vs_u1_or_between_runs=len(soft_conflicts),
@@ -616,13 +638,16 @@ def pair_tables(pid, covered, listname):
         ratio_over_u2=ratio(len(new_over_u2), len(u2)),
         ratio_hard_pool_over_u1=ratio(len(new_hard_over_u1), len(u1)),
         ratio_soft_only_over_u1=ratio(len(soft_only), len(u1)),
+        ratio_soft_only_fresh_over_u1=ratio(len(soft_only_fresh), len(u1)),
         ratio_groups_over_u1=ratio(len(soft_groups) - len(u1_groups), len(u1_groups)),
-        gained_coordinates=[list(k) for k in new_over_u1], soft_only_coordinates=[list(k) for k in soft_only])
+        gained_coordinates=[list(k) for k in new_over_u1], soft_only_coordinates=[list(k) for k in soft_only],
+        soft_only_fresh_coordinates=[list(k) for k in soft_only_fresh])
     sums = dict(headline=block_sums(u1, new_over_u1), soft_only=block_sums(u1, soft_only),
-                hard_pool=block_sums(u1, new_hard_over_u1))
+                hard_pool=block_sums(u1, new_hard_over_u1), soft_only_fresh=block_sums(u1, soft_only_fresh))
     ctx = dict(u1=u1, hard=hard, covered=cov, own_bytes=own_bytes,
                hard_bytes={du for u in hard_all.values() for du in u.values()},
-               hard_coordinates={k for u in hard.values() for k in u})
+               hard_coordinates={k for u in hard.values() for k in u},
+               soft_digests={t: {dd.digest(du) for du in u.values()} for t, u in soft_all.items()})
     return result, sums, ctx
 
 
@@ -667,6 +692,7 @@ def pair_report(pid, covered, listname):
     tables["bootstrap"] = boot["headline"]
     tables["bootstrap_soft_only"] = boot["soft_only"]
     tables["bootstrap_hard_pool"] = boot["hard_pool"]
+    tables["bootstrap_soft_only_fresh"] = boot["soft_only_fresh"]
     tables["kill_statement"] = kill_statement(boot["headline"]["point"], boot["headline"]["lo"], boot["headline"]["hi"])
     runs = {t: run_record(pid, t) for t in ("left-jl", "left-edo")}
     lists = {t: r["lists"][listname] for t, r in runs.items()}
@@ -678,6 +704,8 @@ def pair_report(pid, covered, listname):
     tables["soft_decoded_rows"] = {t: l["soft_decoded_rows"] for t, l in lists.items()}
     tables["row_level_soft_gain_rows"] = {t: len(l["soft_gain_rows"]) for t, l in lists.items()}
     tables["row_level_soft_gain_detail"] = {t: l["soft_gain_rows"] for t, l in lists.items()}
+    tables["row_level_soft_gain_rows_with_assigned_coordinate"] = {
+        t: sum(g[3] in ctx["soft_digests"][t] for g in l["soft_gain_rows"]) for t, l in lists.items()}
     tables["a1_rows"] = {t: l.get("a1_rows") for t, l in lists.items()}
     tables["a1_row_level_soft_gain_rows"] = {t: len(l.get("a1_soft_gain_rows", [])) for t, l in lists.items()}
     tables["attempts"] = sum(l["attempts"] for l in lists.values())
@@ -713,7 +741,8 @@ def aggregate(out_dir=RESULTS):
             per_pair[pid], sums[pid] = pair_report(pid, covered[pid], listname)
         keys = ("gained_over_u1", "gained_over_u1c", "gained_over_u2", "hard_pool_gained_over_u1", "soft_only_over_u1_and_u2",
                 "groups_gained_over_u1", "groups_gained_over_u2", "attempts", "gained_bytes_already_at_another_u1_coordinate",
-                "gained_units_whose_bytes_are_in_either_receivers_own_data", "both_covered_counters")
+                "gained_units_whose_bytes_are_in_either_receivers_own_data", "both_covered_counters",
+                "gained_over_u1_with_bytes_new_to_both_cold_dumps", "soft_only_with_bytes_new_to_both_cold_dumps_and_hard_pool")
         pooled = {k: sum(per_pair[p][k] for p in per_pair) for k in keys}
         pooled["units"] = sum_dicts(per_pair[p]["units"] for p in per_pair)
         pooled["groups"] = sum_dicts(per_pair[p]["groups"] for p in per_pair)
@@ -725,8 +754,10 @@ def aggregate(out_dir=RESULTS):
         pooled["ratio_hard_pool_over_u1"] = ratio(pooled["hard_pool_gained_over_u1"], pooled["units"]["u1"])
         pooled["ratio_soft_only_over_u1"] = ratio(pooled["soft_only_over_u1_and_u2"], pooled["units"]["u1"])
         pooled["ratio_groups_over_u1"] = ratio(pooled["groups_gained_over_u1"], pooled["groups"]["u1"])
+        pooled["ratio_soft_only_fresh_over_u1"] = ratio(pooled["soft_only_with_bytes_new_to_both_cold_dumps_and_hard_pool"],
+                                                       pooled["units"]["u1"])
         for key, source in (("bootstrap", "headline"), ("bootstrap_soft_only", "soft_only"),
-                            ("bootstrap_hard_pool", "hard_pool")):
+                            ("bootstrap_hard_pool", "hard_pool"), ("bootstrap_soft_only_fresh", "soft_only_fresh")):
             pooled[key] = bootstrap_ratio(merge_block_sums(*(sums[p][source] for p in sums)))
         pooled["kill_statement"] = kill_statement(pooled["bootstrap"]["point"], pooled["bootstrap"]["lo"],
                                                   pooled["bootstrap"]["hi"])
@@ -769,12 +800,74 @@ def aggregate(out_dir=RESULTS):
     lean = json.loads(json.dumps(headline, default=str))
     for listname in lean["lists"]:
         for tables in lean["lists"][listname]["pairs"].values():
-            for key in ("gained_coordinates", "soft_only_coordinates", "row_level_soft_gain_detail"):
+            for key in ("gained_coordinates", "soft_only_coordinates", "soft_only_fresh_coordinates",
+                        "row_level_soft_gain_detail"):
                 tables.pop(key, None)
             for c in tables["controls"].values():
                 c.pop("coordinates", None)
     (out_dir / "headline.json").write_text(json.dumps(lean, indent=1) + "\n")
     return headline
+
+
+def with_iterations(block, iterations):
+    header = list(block.header)
+    header[11] = iterations
+    return Block(tuple(header), block.cells, block.hard)
+
+
+def single_receiver_gain_rows(pairs, left, right, decoder, side, iterations):
+    """Rows on which ONE receiver's own cells, decoded with `iterations` MLC iterations, complete a unit.
+
+    Supplementary (not in PLAN.md): the same acceptance rule as the soft candidate (resolve_row against the hard
+    union), but the candidate is a single receiver's cells decoded again with more iterations. Returns
+    (rows that gain, rows decoded, rows whose k-iteration bits differ from the receiver's own hard bits).
+    """
+    site = left if side == "left" else right
+    jobs, keys = [], []
+    for li, ri in pairs:
+        block = site.bound.get(li if side == "left" else ri)
+        if block is None or dd.unsupported(block):
+            continue
+        jobs.append((with_iterations(block, iterations), block.cells))
+        keys.append((li, ri, block))
+    gained, changed = set(), 0
+    for (li, ri, block), bits in zip(keys, mc.decode(decoder, jobs), strict=True):
+        changed += int(bits != block.hard)
+        _, entry = dd.resolve_row(left.rows[li], right.rows[ri], bits[:728])
+        if entry["status"] == "soft_gain":
+            gained.add((li, ri))
+    return gained, len(keys), changed
+
+
+def supplement_iterations(decoder, iterations=(1, 2, 4)):
+    """Does one receiver with more MLC iterations already recover the rows that cell combining recovers?"""
+    report = dict(note="SUPPLEMENTARY, not part of PLAN.md or the kill: the A0+A1 pair list, JL1EDU as the reference "
+                       "chronology; a row 'gains' when resolve_row accepts the candidate and the unit CRC completes it.",
+                  pairs={}, pooled={})
+    totals = Counter()
+    for pid, (jl, edo) in PAIRS.items():
+        left, right = Site(OBSERVED / jl), Site(OBSERVED / edo)
+        a0, _ = ra.witnessed_pairs(left.rows, right.rows)
+        pairs = tested_pairs(left.rows, right.rows, sorted(a0 + a1_pairs(a0)[0]))
+        record = json.loads((OUT / pid / "left-jl" / "run.json").read_text())["lists"]["A01"]
+        both = {(g[0], g[1]) for g in record["soft_gain_rows"]}
+        item = dict(pairs=len(pairs), two_receiver_soft_gain_rows=len(both),
+                    native_iterations_in_trace=dict(Counter(b.header[11] for b in left.blocks)))
+        for k in iterations:
+            gl, n, changed_l = single_receiver_gain_rows(pairs, left, right, decoder, "left", k)
+            gr, _, changed_r = single_receiver_gain_rows(pairs, left, right, decoder, "right", k)
+            either = gl | gr
+            item[f"iterations_{k}"] = dict(
+                rows_decoded=n, bits_differ_from_native_left=changed_l, bits_differ_from_native_right=changed_r,
+                gain_rows_left_alone=len(gl), gain_rows_right_alone=len(gr), gain_rows_either=len(either),
+                gain_rows_both_receivers_combined=len(both), combined_rows_also_recovered_by_one_receiver=len(both & either),
+                combined_rows_not_recovered_by_either_alone=len(both - either), single_receiver_rows_not_in_combined=len(either - both))
+            for key, value in item[f"iterations_{k}"].items():
+                totals[(k, key)] += value
+        report["pairs"][pid] = item
+    report["pooled"] = {f"iterations_{k}": {key: totals[(k, key)] for kk, key in list(totals) if kk == k}
+                        for k in iterations}
+    return report
 
 
 def jsonable(obj):
@@ -783,7 +876,7 @@ def jsonable(obj):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("validate-nov28", "sanity", "run", "aggregate"))
+    parser.add_argument("command", choices=("validate-nov28", "sanity", "run", "aggregate", "supplement-iterations"))
     parser.add_argument("--decoder", type=Path, default=DECODER)
     parser.add_argument("--only", nargs="*", help="pair ids (p1..p4) for `run`")
     args = parser.parse_args()
@@ -798,6 +891,10 @@ def main():
         (RESULTS / "sanity-u1c-vs-u1.json").write_text(json.dumps(jsonable(report), indent=1) + "\n")
         print(json.dumps({n: (r["cold_units"], r["full_units"], r["msc_identical"]) for n, r in report.items()
                           if isinstance(r, dict)}))
+    elif args.command == "supplement-iterations":
+        report = supplement_iterations(args.decoder.resolve())
+        (RESULTS / "supplement-mlc-iterations.json").write_text(json.dumps(jsonable(report), indent=1) + "\n")
+        print(json.dumps(report["pooled"]))
     elif args.command == "run":
         run_all(args.decoder.resolve(), set(args.only) if args.only else None)
     else:

@@ -463,6 +463,7 @@
  "every_variant_equals_published_metrics_json": true,
  "parser_end_to_end": {
   "left-edogawa": {
+   "pairs": 135,
    "rows_changed": 53,
    "soft_gain_rows": [
     [
@@ -480,13 +481,69 @@
      ]
     ]
    ],
+   "soft_gain_units_with_an_assigned_coordinate": [
+    [],
+    []
+   ],
    "cold_units": 67,
    "hard_pool_units": 122,
    "soft_units": 122,
-   "units_gained_over_hard_pool": [],
+   "complete_groups": {
+    "cold": 17,
+    "hard_pool": 38,
+    "soft": 38
+   },
    "units_gained_over_cold": 55,
-   "hard_pool_units_not_in_cold": 55,
-   "coordinates_of_soft_only_units": [],
+   "units_gained_over_hard_pool": [],
+   "salvage_conflicts": []
+  },
+  "left-yokohama": {
+   "pairs": 135,
+   "rows_changed": 5,
+   "soft_gain_rows": [
+    [
+     109,
+     106,
+     [
+      0
+     ]
+    ],
+    [
+     120,
+     117,
+     [
+      0
+     ]
+    ]
+   ],
+   "soft_gain_units_with_an_assigned_coordinate": [
+    [],
+    [
+     [
+      43945691,
+      1
+     ]
+    ]
+   ],
+   "cold_units": 200,
+   "hard_pool_units": 204,
+   "soft_units": 206,
+   "complete_groups": {
+    "cold": 65,
+    "hard_pool": 66,
+    "soft": 67
+   },
+   "units_gained_over_cold": 6,
+   "units_gained_over_hard_pool": [
+    [
+     43945691,
+     1
+    ],
+    [
+     43945691,
+     2
+    ]
+   ],
    "salvage_conflicts": []
   }
  },
