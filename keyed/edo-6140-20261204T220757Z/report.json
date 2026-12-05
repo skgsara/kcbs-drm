@@ -1,0 +1,29 @@
+{
+ "transport": "work/streams/probe-2000/keyed/edo-6140-20261204T220757Z/rx/transport",
+ "first_counter": 44406436,
+ "timeline_slots": 56640,
+ "timeline_seconds": 1132.8,
+ "groups_with_data": 548,
+ "complete_groups": 341,
+ "keys": {
+  "groups": 548,
+  "complete_groups": 341,
+  "accepted": 318,
+  "idle": 0,
+  "min_margin": 5.0,
+  "min_phases": 3,
+  "evs_audit": true,
+  "note": "accepted = role-0 EVS clean and margin over key bytes 0-11 at or above min_margin; evidence, not verification"
+ },
+ "slots": {
+  "exact_role0_words": 4770,
+  "role1_partial_fill_words": 4723,
+  "received_unkeyed_or_hidden_role_words": 16767
+ },
+ "erased_slots": 47147,
+ "role1_policy": "fill",
+ "rate_khz": 32,
+ "stream_sha256": "2fe501cf1891e4a64f188fab1b7c5bfa5a08c66423d67c55f7f9e300ebd4d2ac",
+ "pcm_sha256": "a17eb6d7725948b4f165abf5870643b1bedbac9d3cc2bf3ef76ed167e80719f9",
+ "note": "Exact audio only in role-0 words; role-1 fill and concealment are estimates."
+}

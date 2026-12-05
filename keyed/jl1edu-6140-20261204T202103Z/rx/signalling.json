@@ -1,0 +1,245 @@
+{
+  "source_sha256": "7992a1cf490aed7ce7516274f82a88cb9b1e251e51360e3629e58103477dd905",
+  "blocks": {
+    "FAC": {
+      "observed": 1491,
+      "crc_passed": 703,
+      "crc_failed": 788
+    },
+    "SDC": {
+      "observed": 580,
+      "crc_passed": 170,
+      "crc_failed": 410
+    }
+  },
+  "fac_services": [
+    {
+      "service_id": "4268E1",
+      "short_id": 2,
+      "audio_ca": 0,
+      "language_code": 0,
+      "service": "data",
+      "service_descriptor": 0,
+      "data_ca": 0,
+      "count": 1
+    },
+    {
+      "service_id": "A00002",
+      "short_id": 0,
+      "audio_ca": 0,
+      "language_code": 0,
+      "service": "data",
+      "service_descriptor": 0,
+      "data_ca": 0,
+      "count": 698
+    },
+    {
+      "service_id": "A67BAF",
+      "short_id": 2,
+      "audio_ca": 0,
+      "language_code": 0,
+      "service": "data",
+      "service_descriptor": 0,
+      "data_ca": 0,
+      "count": 1
+    },
+    {
+      "service_id": "2FCAFC",
+      "short_id": 3,
+      "audio_ca": 1,
+      "language_code": 8,
+      "service": "audio",
+      "service_descriptor": 4,
+      "data_ca": 0,
+      "count": 1
+    },
+    {
+      "service_id": "819D6F",
+      "short_id": 0,
+      "audio_ca": 1,
+      "language_code": 11,
+      "service": "data",
+      "service_descriptor": 18,
+      "data_ca": 1,
+      "count": 1
+    },
+    {
+      "service_id": "F13744",
+      "short_id": 1,
+      "audio_ca": 1,
+      "language_code": 13,
+      "service": "audio",
+      "service_descriptor": 2,
+      "data_ca": 0,
+      "count": 1
+    }
+  ],
+  "fac_channel_parameters": [
+    {
+      "base_enhancement": 0,
+      "rm_flag": 0,
+      "spectrum_occupancy": 3,
+      "interleaver_depth_flag": 0,
+      "msc_mode": 0,
+      "sdc_mode": 0,
+      "number_of_services_code": 0,
+      "count": 1
+    },
+    {
+      "base_enhancement": 0,
+      "rm_flag": 0,
+      "spectrum_occupancy": 3,
+      "interleaver_depth_flag": 1,
+      "msc_mode": 3,
+      "sdc_mode": 0,
+      "number_of_services_code": 1,
+      "count": 699
+    },
+    {
+      "base_enhancement": 0,
+      "rm_flag": 0,
+      "spectrum_occupancy": 3,
+      "interleaver_depth_flag": 1,
+      "msc_mode": 3,
+      "sdc_mode": 1,
+      "number_of_services_code": 7,
+      "count": 1
+    },
+    {
+      "base_enhancement": 0,
+      "rm_flag": 1,
+      "spectrum_occupancy": 0,
+      "interleaver_depth_flag": 1,
+      "msc_mode": 3,
+      "sdc_mode": 0,
+      "number_of_services_code": 6,
+      "count": 1
+    },
+    {
+      "base_enhancement": 0,
+      "rm_flag": 0,
+      "spectrum_occupancy": 6,
+      "interleaver_depth_flag": 0,
+      "msc_mode": 0,
+      "sdc_mode": 1,
+      "number_of_services_code": 6,
+      "count": 1
+    }
+  ],
+  "fac_identities": {
+    "1": 236,
+    "2": 240,
+    "3": 227
+  },
+  "sdc_crc_passed_with_framing_error": {},
+  "sdc_entity_counts": {
+    "0": 170,
+    "1": 170,
+    "5": 170,
+    "8": 4,
+    "12": 170
+  },
+  "sdc_entities": [
+    {
+      "type": 0,
+      "version_flag": 0,
+      "raw_hex": "06010002d8",
+      "count": 170,
+      "protection_level_a": 0,
+      "protection_level_b": 1,
+      "streams": [
+        {
+          "stream_id": 0,
+          "part_a_bytes": 0,
+          "part_b_bytes": 728
+        }
+      ]
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e1964",
+      "count": 1,
+      "mjd": 61379,
+      "signalled_utc_minute": "2026-12-05T05:36Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e1965",
+      "count": 1,
+      "mjd": 61379,
+      "signalled_utc_minute": "2026-12-05T05:37Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e1966",
+      "count": 1,
+      "mjd": 61379,
+      "signalled_utc_minute": "2026-12-05T05:38Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e1967",
+      "count": 1,
+      "mjd": 61379,
+      "signalled_utc_minute": "2026-12-05T05:39Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 5,
+      "version_flag": 0,
+      "raw_hex": "0850c1b30000",
+      "count": 170,
+      "short_id": 0,
+      "stream_id": 0,
+      "packet_mode": true,
+      "enhancement_flag": 0,
+      "application_domain": 1,
+      "data_unit_indicator": 1,
+      "packet_id": 0,
+      "packet_data_bytes": 179,
+      "dab_user_application_type": 0
+    },
+    {
+      "type": 12,
+      "version_flag": 0,
+      "raw_hex": "0ac02d2d2d6b70",
+      "count": 170,
+      "short_id": 0,
+      "language": "---",
+      "country": "kp"
+    },
+    {
+      "type": 1,
+      "version_flag": 0,
+      "raw_hex": "3e10eca1b0ec84a0eca491ec9599eca09c32eb9dbceca780ec98a4ebb0a9ec86a1",
+      "count": 170,
+      "short_id": 0,
+      "label": "조선중앙제2라지오방송"
+    }
+  ],
+  "time_entity_occurrences": [
+    {
+      "sdc_block_index": 417,
+      "raw_hex": "06877e1964"
+    },
+    {
+      "sdc_block_index": 467,
+      "raw_hex": "06877e1965"
+    },
+    {
+      "sdc_block_index": 517,
+      "raw_hex": "06877e1966"
+    },
+    {
+      "sdc_block_index": 567,
+      "raw_hex": "06877e1967"
+    }
+  ]
+}

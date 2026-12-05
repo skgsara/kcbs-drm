@@ -1,0 +1,26 @@
+/home/user/kcbs-drm/work/venv311/lib/python3.11/site-packages/numpy/core/fromnumeric.py:3504: RuntimeWarning: Mean of empty slice.
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/home/user/kcbs-drm/work/venv311/lib/python3.11/site-packages/numpy/core/_methods.py:129: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/home/user/kcbs-drm/examples/dec04/streams/am_line.py:26: RuntimeWarning: invalid value encountered in divide
+  a = np.real(m * np.conj(ph) / (np.abs(ph) + 1e-12))
+Traceback (most recent call last):
+  File "/home/user/kcbs-drm/examples/dec04/streams/am_line.py", line 30, in <module>
+    print(json.dumps(dict(source=iq, offset_hz=f0, offset_quantiles=[float(q) for q in np.quantile(offs, [0, .25, .5, .75, 1])], seconds=len(a) / RATE)))
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/kcbs-drm/work/venv311/lib/python3.11/site-packages/numpy/lib/function_base.py", line 4543, in quantile
+    return _quantile_unchecked(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/kcbs-drm/work/venv311/lib/python3.11/site-packages/numpy/lib/function_base.py", line 4555, in _quantile_unchecked
+    return _ureduce(a,
+           ^^^^^^^^^^^
+  File "/home/user/kcbs-drm/work/venv311/lib/python3.11/site-packages/numpy/lib/function_base.py", line 3823, in _ureduce
+    r = func(a, **kwargs)
+        ^^^^^^^^^^^^^^^^^
+  File "/home/user/kcbs-drm/work/venv311/lib/python3.11/site-packages/numpy/lib/function_base.py", line 4722, in _quantile_ureduce_func
+    result = _quantile(arr,
+             ^^^^^^^^^^^^^^
+  File "/home/user/kcbs-drm/work/venv311/lib/python3.11/site-packages/numpy/lib/function_base.py", line 4831, in _quantile
+    slices_having_nans = np.isnan(arr[-1, ...])
+                                  ~~~^^^^^^^^^
+IndexError: index -1 is out of bounds for axis 0 with size 0

@@ -1,0 +1,91 @@
+{
+  "status": "transport_only",
+  "source": "/home/user/kcbs-drm/work/streams/probe-2000/iq/jl1edu-6140-20261204T202103Z.wav",
+  "source_format": "WAV",
+  "source_bytes": 230400044,
+  "sample_pairs": 57600000,
+  "sample_rate_hz": 48000,
+  "channel_offset_hz": 0.0,
+  "dream": "/home/user/kcbs-drm/build/dream-src/dream",
+  "services": [
+    {
+      "service_id": "4268E1",
+      "short_id": 2,
+      "audio_ca": 0,
+      "language_code": 0,
+      "service": "data",
+      "service_descriptor": 0,
+      "data_ca": 0,
+      "count": 1
+    },
+    {
+      "service_id": "A00002",
+      "short_id": 0,
+      "audio_ca": 0,
+      "language_code": 0,
+      "service": "data",
+      "service_descriptor": 0,
+      "data_ca": 0,
+      "count": 698
+    },
+    {
+      "service_id": "A67BAF",
+      "short_id": 2,
+      "audio_ca": 0,
+      "language_code": 0,
+      "service": "data",
+      "service_descriptor": 0,
+      "data_ca": 0,
+      "count": 1
+    },
+    {
+      "service_id": "2FCAFC",
+      "short_id": 3,
+      "audio_ca": 1,
+      "language_code": 8,
+      "service": "audio",
+      "service_descriptor": 4,
+      "data_ca": 0,
+      "count": 1
+    },
+    {
+      "service_id": "819D6F",
+      "short_id": 0,
+      "audio_ca": 1,
+      "language_code": 11,
+      "service": "data",
+      "service_descriptor": 18,
+      "data_ca": 1,
+      "count": 1
+    },
+    {
+      "service_id": "F13744",
+      "short_id": 1,
+      "audio_ca": 1,
+      "language_code": 13,
+      "service": "audio",
+      "service_descriptor": 2,
+      "data_ca": 0,
+      "count": 1
+    }
+  ],
+  "service_labels": [
+    "조선중앙제2라지오방송"
+  ],
+  "native_rows": 515,
+  "rows_728_bytes": 515,
+  "crc_valid_packets": 1960,
+  "consumed_sample_pairs": 57600000,
+  "crc_valid_assigned_units": 478,
+  "unique_complete_counters": 155,
+  "audio": {
+    "supplied_words": 0,
+    "pcm_samples": 0,
+    "runs": [],
+    "reason": "FAC did not identify the clear data service EF0201"
+  },
+  "text": {
+    "status": "unavailable",
+    "records": 0
+  }
+}

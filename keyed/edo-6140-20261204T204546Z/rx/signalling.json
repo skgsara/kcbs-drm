@@ -1,0 +1,116 @@
+{
+  "source_sha256": "ef213b48379bfbb10ea40aade77821b8734a3d8f57cd0ad31f30a96e1ae7852e",
+  "blocks": {
+    "FAC": {
+      "observed": 196,
+      "crc_passed": 192,
+      "crc_failed": 4
+    },
+    "SDC": {
+      "observed": 68,
+      "crc_passed": 10,
+      "crc_failed": 58
+    }
+  },
+  "fac_services": [
+    {
+      "service_id": "A00002",
+      "short_id": 0,
+      "audio_ca": 0,
+      "language_code": 0,
+      "service": "data",
+      "service_descriptor": 0,
+      "data_ca": 0,
+      "count": 192
+    }
+  ],
+  "fac_channel_parameters": [
+    {
+      "base_enhancement": 0,
+      "rm_flag": 0,
+      "spectrum_occupancy": 3,
+      "interleaver_depth_flag": 1,
+      "msc_mode": 3,
+      "sdc_mode": 0,
+      "number_of_services_code": 1,
+      "count": 192
+    }
+  ],
+  "fac_identities": {
+    "1": 63,
+    "2": 65,
+    "3": 64
+  },
+  "sdc_crc_passed_with_framing_error": {},
+  "sdc_entity_counts": {
+    "0": 10,
+    "1": 10,
+    "5": 10,
+    "8": 1,
+    "12": 10
+  },
+  "sdc_entities": [
+    {
+      "type": 0,
+      "version_flag": 0,
+      "raw_hex": "06010002d8",
+      "count": 10,
+      "protection_level_a": 0,
+      "protection_level_b": 1,
+      "streams": [
+        {
+          "stream_id": 0,
+          "part_a_bytes": 0,
+          "part_b_bytes": 728
+        }
+      ]
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e196c",
+      "count": 1,
+      "mjd": 61379,
+      "signalled_utc_minute": "2026-12-05T05:44Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 5,
+      "version_flag": 0,
+      "raw_hex": "0850c1b30000",
+      "count": 10,
+      "short_id": 0,
+      "stream_id": 0,
+      "packet_mode": true,
+      "enhancement_flag": 0,
+      "application_domain": 1,
+      "data_unit_indicator": 1,
+      "packet_id": 0,
+      "packet_data_bytes": 179,
+      "dab_user_application_type": 0
+    },
+    {
+      "type": 12,
+      "version_flag": 0,
+      "raw_hex": "0ac02d2d2d6b70",
+      "count": 10,
+      "short_id": 0,
+      "language": "---",
+      "country": "kp"
+    },
+    {
+      "type": 1,
+      "version_flag": 0,
+      "raw_hex": "3e10eca1b0ec84a0eca491ec9599eca09c32eb9dbceca780ec98a4ebb0a9ec86a1",
+      "count": 10,
+      "short_id": 0,
+      "label": "조선중앙제2라지오방송"
+    }
+  ],
+  "time_entity_occurrences": [
+    {
+      "sdc_block_index": 2,
+      "raw_hex": "06877e196c"
+    }
+  ]
+}

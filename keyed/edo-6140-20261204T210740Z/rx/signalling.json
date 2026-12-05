@@ -1,0 +1,194 @@
+{
+  "source_sha256": "1ca43969039674a1d5b946f8893db7b834f21ab4dc894a57c601b778ca306a3e",
+  "blocks": {
+    "FAC": {
+      "observed": 1777,
+      "crc_passed": 1682,
+      "crc_failed": 95
+    },
+    "SDC": {
+      "observed": 650,
+      "crc_passed": 360,
+      "crc_failed": 290
+    }
+  },
+  "fac_services": [
+    {
+      "service_id": "A00002",
+      "short_id": 0,
+      "audio_ca": 0,
+      "language_code": 0,
+      "service": "data",
+      "service_descriptor": 0,
+      "data_ca": 0,
+      "count": 1682
+    }
+  ],
+  "fac_channel_parameters": [
+    {
+      "base_enhancement": 0,
+      "rm_flag": 0,
+      "spectrum_occupancy": 3,
+      "interleaver_depth_flag": 1,
+      "msc_mode": 3,
+      "sdc_mode": 0,
+      "number_of_services_code": 1,
+      "count": 1682
+    }
+  ],
+  "fac_identities": {
+    "1": 561,
+    "2": 561,
+    "3": 560
+  },
+  "sdc_crc_passed_with_framing_error": {},
+  "sdc_entity_counts": {
+    "0": 360,
+    "1": 360,
+    "5": 360,
+    "8": 7,
+    "12": 360
+  },
+  "sdc_entities": [
+    {
+      "type": 0,
+      "version_flag": 0,
+      "raw_hex": "06010002d8",
+      "count": 360,
+      "protection_level_a": 0,
+      "protection_level_b": 1,
+      "streams": [
+        {
+          "stream_id": 0,
+          "part_a_bytes": 0,
+          "part_b_bytes": 728
+        }
+      ]
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e198f",
+      "count": 1,
+      "mjd": 61379,
+      "signalled_utc_minute": "2026-12-05T06:15Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e1990",
+      "count": 1,
+      "mjd": 61379,
+      "signalled_utc_minute": "2026-12-05T06:16Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e1992",
+      "count": 1,
+      "mjd": 61379,
+      "signalled_utc_minute": "2026-12-05T06:18Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e1996",
+      "count": 1,
+      "mjd": 61379,
+      "signalled_utc_minute": "2026-12-05T06:22Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e1997",
+      "count": 1,
+      "mjd": 61379,
+      "signalled_utc_minute": "2026-12-05T06:23Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e1998",
+      "count": 1,
+      "mjd": 61379,
+      "signalled_utc_minute": "2026-12-05T06:24Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e1999",
+      "count": 1,
+      "mjd": 61379,
+      "signalled_utc_minute": "2026-12-05T06:25Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 5,
+      "version_flag": 0,
+      "raw_hex": "0850c1b30000",
+      "count": 360,
+      "short_id": 0,
+      "stream_id": 0,
+      "packet_mode": true,
+      "enhancement_flag": 0,
+      "application_domain": 1,
+      "data_unit_indicator": 1,
+      "packet_id": 0,
+      "packet_data_bytes": 179,
+      "dab_user_application_type": 0
+    },
+    {
+      "type": 12,
+      "version_flag": 0,
+      "raw_hex": "0ac02d2d2d6b70",
+      "count": 360,
+      "short_id": 0,
+      "language": "---",
+      "country": "kp"
+    },
+    {
+      "type": 1,
+      "version_flag": 0,
+      "raw_hex": "3e10eca1b0ec84a0eca491ec9599eca09c32eb9dbceca780ec98a4ebb0a9ec86a1",
+      "count": 360,
+      "short_id": 0,
+      "label": "조선중앙제2라지오방송"
+    }
+  ],
+  "time_entity_occurrences": [
+    {
+      "sdc_block_index": 106,
+      "raw_hex": "06877e198f"
+    },
+    {
+      "sdc_block_index": 156,
+      "raw_hex": "06877e1990"
+    },
+    {
+      "sdc_block_index": 256,
+      "raw_hex": "06877e1992"
+    },
+    {
+      "sdc_block_index": 456,
+      "raw_hex": "06877e1996"
+    },
+    {
+      "sdc_block_index": 506,
+      "raw_hex": "06877e1997"
+    },
+    {
+      "sdc_block_index": 556,
+      "raw_hex": "06877e1998"
+    },
+    {
+      "sdc_block_index": 606,
+      "raw_hex": "06877e1999"
+    }
+  ]
+}

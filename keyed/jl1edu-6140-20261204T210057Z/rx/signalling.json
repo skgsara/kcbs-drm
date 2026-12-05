@@ -1,0 +1,203 @@
+{
+  "source_sha256": "e932d487cca030e02a3395a1a3b569f91f455209c97d958c9dd7b7e1d5a14d55",
+  "blocks": {
+    "FAC": {
+      "observed": 1003,
+      "crc_passed": 595,
+      "crc_failed": 408
+    },
+    "SDC": {
+      "observed": 483,
+      "crc_passed": 103,
+      "crc_failed": 380
+    }
+  },
+  "fac_services": [
+    {
+      "service_id": "A00002",
+      "short_id": 0,
+      "audio_ca": 0,
+      "language_code": 0,
+      "service": "data",
+      "service_descriptor": 0,
+      "data_ca": 0,
+      "count": 592
+    },
+    {
+      "service_id": "60B434",
+      "short_id": 0,
+      "audio_ca": 1,
+      "language_code": 15,
+      "service": "audio",
+      "service_descriptor": 0,
+      "data_ca": 0,
+      "count": 1
+    },
+    {
+      "service_id": "9F85EC",
+      "short_id": 1,
+      "audio_ca": 0,
+      "language_code": 3,
+      "service": "data",
+      "service_descriptor": 4,
+      "data_ca": 1,
+      "count": 1
+    },
+    {
+      "service_id": "0167DA",
+      "short_id": 3,
+      "audio_ca": 1,
+      "language_code": 4,
+      "service": "data",
+      "service_descriptor": 20,
+      "data_ca": 1,
+      "count": 1
+    }
+  ],
+  "fac_channel_parameters": [
+    {
+      "base_enhancement": 0,
+      "rm_flag": 0,
+      "spectrum_occupancy": 3,
+      "interleaver_depth_flag": 1,
+      "msc_mode": 3,
+      "sdc_mode": 0,
+      "number_of_services_code": 1,
+      "count": 592
+    },
+    {
+      "base_enhancement": 0,
+      "rm_flag": 0,
+      "spectrum_occupancy": 6,
+      "interleaver_depth_flag": 0,
+      "msc_mode": 1,
+      "sdc_mode": 1,
+      "number_of_services_code": 1,
+      "count": 1
+    },
+    {
+      "base_enhancement": 0,
+      "rm_flag": 0,
+      "spectrum_occupancy": 3,
+      "interleaver_depth_flag": 0,
+      "msc_mode": 2,
+      "sdc_mode": 1,
+      "number_of_services_code": 0,
+      "count": 1
+    },
+    {
+      "base_enhancement": 1,
+      "rm_flag": 0,
+      "spectrum_occupancy": 1,
+      "interleaver_depth_flag": 0,
+      "msc_mode": 2,
+      "sdc_mode": 0,
+      "number_of_services_code": 9,
+      "count": 1
+    }
+  ],
+  "fac_identities": {
+    "0": 1,
+    "1": 198,
+    "2": 199,
+    "3": 197
+  },
+  "sdc_crc_passed_with_framing_error": {},
+  "sdc_entity_counts": {
+    "0": 103,
+    "1": 103,
+    "5": 103,
+    "8": 3,
+    "12": 103
+  },
+  "sdc_entities": [
+    {
+      "type": 0,
+      "version_flag": 0,
+      "raw_hex": "06010002d8",
+      "count": 103,
+      "protection_level_a": 0,
+      "protection_level_b": 1,
+      "streams": [
+        {
+          "stream_id": 0,
+          "part_a_bytes": 0,
+          "part_b_bytes": 728
+        }
+      ]
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e1990",
+      "count": 1,
+      "mjd": 61379,
+      "signalled_utc_minute": "2026-12-05T06:16Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e1991",
+      "count": 1,
+      "mjd": 61379,
+      "signalled_utc_minute": "2026-12-05T06:17Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 8,
+      "version_flag": 0,
+      "raw_hex": "06877e1993",
+      "count": 1,
+      "mjd": 61379,
+      "signalled_utc_minute": "2026-12-05T06:19Z",
+      "local_offset_minutes": null
+    },
+    {
+      "type": 5,
+      "version_flag": 0,
+      "raw_hex": "0850c1b30000",
+      "count": 103,
+      "short_id": 0,
+      "stream_id": 0,
+      "packet_mode": true,
+      "enhancement_flag": 0,
+      "application_domain": 1,
+      "data_unit_indicator": 1,
+      "packet_id": 0,
+      "packet_data_bytes": 179,
+      "dab_user_application_type": 0
+    },
+    {
+      "type": 12,
+      "version_flag": 0,
+      "raw_hex": "0ac02d2d2d6b70",
+      "count": 103,
+      "short_id": 0,
+      "language": "---",
+      "country": "kp"
+    },
+    {
+      "type": 1,
+      "version_flag": 0,
+      "raw_hex": "3e10eca1b0ec84a0eca491ec9599eca09c32eb9dbceca780ec98a4ebb0a9ec86a1",
+      "count": 103,
+      "short_id": 0,
+      "label": "조선중앙제2라지오방송"
+    }
+  ],
+  "time_entity_occurrences": [
+    {
+      "sdc_block_index": 324,
+      "raw_hex": "06877e1990"
+    },
+    {
+      "sdc_block_index": 374,
+      "raw_hex": "06877e1991"
+    },
+    {
+      "sdc_block_index": 474,
+      "raw_hex": "06877e1993"
+    }
+  ]
+}

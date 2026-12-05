@@ -1,0 +1,29 @@
+{
+ "transport": "work/streams/probe-2000/keyed/jl1edu-6140-20261204T210057Z/rx/transport",
+ "first_counter": 44403870,
+ "timeline_slots": 4740,
+ "timeline_seconds": 94.8,
+ "groups_with_data": 45,
+ "complete_groups": 26,
+ "keys": {
+  "groups": 45,
+  "complete_groups": 26,
+  "accepted": 26,
+  "idle": 0,
+  "min_margin": 5.0,
+  "min_phases": 3,
+  "evs_audit": true,
+  "note": "accepted = role-0 EVS clean and margin over key bytes 0-11 at or above min_margin; evidence, not verification"
+ },
+ "slots": {
+  "exact_role0_words": 390,
+  "role1_partial_fill_words": 390,
+  "received_unkeyed_or_hidden_role_words": 1380
+ },
+ "erased_slots": 3960,
+ "role1_policy": "fill",
+ "rate_khz": 32,
+ "stream_sha256": "968036dbf98df6bd348b7fd360543902662bf61359d3f08c2484563dbb90c4bc",
+ "pcm_sha256": "e9f0489756eb2d01e20aa6bba3daf54f6382a1215d7e5f3cd374e0a2886265ce",
+ "note": "Exact audio only in role-0 words; role-1 fill and concealment are estimates."
+}

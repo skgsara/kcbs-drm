@@ -1,0 +1,51 @@
+{
+  "status": "transport_only",
+  "source": "/home/user/kcbs-drm/work/streams/probe-2000/iq/edo-6140-20261204T204719Z.wav",
+  "source_format": "WAV",
+  "source_bytes": 230400044,
+  "sample_pairs": 57600000,
+  "sample_rate_hz": 48000,
+  "channel_offset_hz": 0.0,
+  "dream": "/home/user/kcbs-drm/build/dream-src/dream",
+  "services": [
+    {
+      "service_id": "A00002",
+      "short_id": 0,
+      "audio_ca": 0,
+      "language_code": 0,
+      "service": "data",
+      "service_descriptor": 0,
+      "data_ca": 0,
+      "count": 1861
+    },
+    {
+      "service_id": "19BFD4",
+      "short_id": 2,
+      "audio_ca": 0,
+      "language_code": 6,
+      "service": "data",
+      "service_descriptor": 26,
+      "data_ca": 0,
+      "count": 1
+    }
+  ],
+  "service_labels": [
+    "조선중앙제2라지오방송"
+  ],
+  "native_rows": 1855,
+  "rows_728_bytes": 1855,
+  "crc_valid_packets": 2503,
+  "consumed_sample_pairs": 57600000,
+  "crc_valid_assigned_units": 346,
+  "unique_complete_counters": 90,
+  "audio": {
+    "supplied_words": 0,
+    "pcm_samples": 0,
+    "runs": [],
+    "reason": "FAC did not identify the clear data service EF0201"
+  },
+  "text": {
+    "status": "unavailable",
+    "records": 0
+  }
+}
