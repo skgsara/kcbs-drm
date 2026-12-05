@@ -35,5 +35,11 @@ candidate hosts; everything else below is the subagent's report and is unverifie
   Remote Control, if offered), not from this container. A VPN or another proxy chain from inside the container would
   bypass the egress policy the sandbox enforces, and is not something I will set up; it would also not address the
   receivers' own per-IP time limits, which I will not try to get around.
+- **Owner's own server as a relay (2026-12-05, withdrawn by the owner).** The owner offered a server of theirs for a tunnel and put
+  its connection details in the environment. Findings, no server details recorded here: a post-quantum SSH key type could not be
+  loaded by stock OpenSSH 9.6 (replaced by the owner with a P-384 key, which loads); direct SSH from this container is refused
+  (as for any non-443 port); through the egress proxy the CONNECT was accepted (200) on the configured port and on 443 but no SSH
+  banner came back and the connection was reset, so authentication was never reached and no command was run on the server. The
+  owner then removed the variables and the idea is dropped. The Kiwi route stays: not usable from this container.
 - Nothing was recorded from any Kiwi; the ~10 connections were handshake tests (a few seconds each, user name
   `kcbs-drm-research`). No further Kiwi connections will be made without the owner's say-so.
