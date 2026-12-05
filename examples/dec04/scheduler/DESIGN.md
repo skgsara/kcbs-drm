@@ -67,9 +67,11 @@ an unkeyed group, is concealed in every row.
 concealed, as keyed_listen.py does today. Keyed decoding on November 27's music scores 14.28 dB,
 against 8.92 dB for the estimator — i.e. inside a *keyed* group the role-0-anchored decode beats the
 estimator, so the estimator does **not** replace it there. E3 ([`examples/dec05/music/E3.md`](../../dec05/music/E3.md))
-later measured where the estimator does help and the adopted gap policy is per-group, not a blanket
-switch: keyed groups → role-0 exact + hidden concealed; **received-unkeyed** groups → music estimator
-(LSD ~10 vs ~55 concealed); **missing** groups → EVS PLC (the estimator is silent there). Wiring that
+later measured where the estimator *seemed* to help on the LSD scale. **That estimator arm was withdrawn
+on 2026-12-05** after an owner listen ranked concealment above it ([`gap-strategy-2026-12-05.md`](../../../docs/gap-strategy-2026-12-05.md)):
+the adopted per-group policy is now keyed groups → role-0 exact + hidden concealed (committer where
+available); **received-unkeyed** groups → hold in a latency buffer, promote to role-0-exact if the ~4.7-min
+carousel confirms the key, else **conceal** (not estimator); **missing** groups → EVS PLC. Wiring that
 per-group policy in is not part of this step.
 
 ## Roles 2–3 gate

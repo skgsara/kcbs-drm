@@ -1,0 +1,24 @@
+=== dev0448  (n=1319 received groups) ===
+   gate margin>=  15: keyed 0.549
+   gate margin>=  10: keyed 0.777
+   gate margin>=   5: keyed 0.882
+   gate margin>=   2: keyed 0.933
+   gate margin>=   1: keyed 0.955
+   gate margin>= 0.5: keyed 0.972
+   current keyed (batch gate): 0.897
+   rejects 0.103: carousel-rescuable(>=0.5) 106/136  likely-dead(<0.5) 30/136
+   dwell headroom (clean capture): +8.0 pts  -> ceiling ~97.7%
+
+=== dev1246  (n=679 received groups) ===
+   gate margin>=  15: keyed 0.532
+   gate margin>=  10: keyed 0.784
+   gate margin>=   5: keyed 0.898
+   gate margin>=   2: keyed 0.940
+   gate margin>=   1: keyed 0.956
+   gate margin>= 0.5: keyed 0.971
+   current keyed (batch gate): 0.916
+   rejects 0.084: carousel-rescuable(>=0.5) 40/57  likely-dead(<0.5) 17/57
+   dwell headroom (clean capture): +5.9 pts  -> ceiling ~97.5%
+
+Carousel period ~4.7 min (docs/received-hq-blind-recovery-handoff-2026-11-30.zh.md):
+a full pass is the dwell needed to harvest one complete copy of every carouselling record.

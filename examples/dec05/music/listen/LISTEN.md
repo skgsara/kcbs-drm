@@ -1,5 +1,12 @@
 # Music listening gate — anchor arms for the owner (2026-12-05)
 
+> **Owner verdict (2026-12-05).** By ear: **exact ≈ `commit_f1` ≈ `commit_f0.5` (good) > `conceal`
+> (acceptable) > `hybrid` (bad) > `estimator` (worst).** Both metrics mis-ranked the fallbacks (they put
+> `hybrid` best, `conceal` worst). Per Mythos's Q8 rule the ear wins → the **estimator is withdrawn** from
+> the gap policy; the committed arms are validated. Follow-up in
+> [`../../../../docs/gap-strategy-2026-12-05.md`](../../../../docs/gap-strategy-2026-12-05.md). A second
+> listen on real Dec-4 content is pending.
+
 Mythos's #1 next step ([`mythos-evening-reply-2026-12-05.md`](../../../../docs/consult/mythos-evening-reply-2026-12-05.md),
 Q8): **no music go/no-go should rest on the equivalent-erasure scale until a human has heard the anchor arms and
 confirmed the scale orders them the way the ear does.** Neither Claude nor Mythos can listen — this is for the

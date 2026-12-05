@@ -89,10 +89,15 @@ In priority order; the research detail and gates are in the [IQ-only roadmap](iq
    end-to-end figure (coverage 0.23–0.24, bursts to 187 groups). The lever is packet-level multi-receiver merge
    to turn missing groups into received ones (+51% complete groups with two receivers), plus wider text-key
    coverage (archive templates, carousel handling).
-6. **Gaps that *are* received**: E3 showed the music estimator cuts a received-unkeyed group from LSD ~55
-   (concealed) to ~10 — adopt it there. The estimator does not help inside keyed groups (role-0-anchored PLC is
-   as good) or in missing groups (no bits), so the adopted gap policy is: estimator for received-unkeyed groups,
-   PLC for missing groups.
+6. **Gaps that *are* received — estimator withdrawn (owner listen, 2026-12-05).** E3's metric case for the
+   estimator (LSD ~55 concealed → ~10) **did not survive the ear**: the owner ranked `conceal` **above** both
+   estimator arms (`hybrid` bad, `estimator` worst), while committed arms (f0.5/f1) were good. Both metrics
+   mis-ranked the fallbacks; per Mythos's Q8 rule the ear wins — the estimator lowers spectral distance while
+   sounding worse. The replacement is **progressive key accumulation + conceal**
+   ([`gap-strategy-2026-12-05.md`](gap-strategy-2026-12-05.md)): a received-unkeyed group is held in a latency
+   buffer and promoted to role-0-exact if the ~4.7-min text carousel confirms its key (clean-capture ceiling
+   ~97 %), else **concealed**; missing groups → PLC. Quality rises with time-on-frequency — a tunable
+   latency/quality knob (live seconds ~30–55 % → buffered ~5 min ~80 %+ → offline ~97 %).
 
 ## Upstream contribution
 
