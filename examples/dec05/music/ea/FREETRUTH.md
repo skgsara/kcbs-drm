@@ -13,6 +13,13 @@ spectral (LSD, ESR); eSTOI needs contiguous audio and is measured elsewhere (`ex
 
 Counts (both caps): TCX20 ~8.6 k, HQ ~3.8 k, ACELP ~1.9 k role-0 active frames.
 
+> **Scope (Mythos reply 2026-12-05, correction 2).** In this pose the *truth* has roles 1–3 concealed and the
+> conceal arm conceals every frame (∞, LSD 60.9), so the equivalent-erasure numbers here are **not on the A1
+> stream scale** (there, random-filling all eleven bytes 60.7 % *beats* concealment — the opposite of A1's steady
+> state, where all-random >75 % and conceal ≈64 %). **Use these curves for ordering *within* a class, not as
+> absolute stream equivalent-erasure.** In particular, "`randomfill_8` 29.8 % matches the 28.2 % full-commit
+> stream floor" was two different regimes agreeing, not a confirmation.
+
 ## Results — equivalent i.i.d. erasure % (and raw LSD 50–8000 Hz), mean of caps and draws
 
 | policy (knowledge) | TCX20 (music) | HQ (music) | ACELP (speech) |
@@ -41,10 +48,17 @@ there those rows decode the word exactly and only measure overlap spill-over):
 
 ## Findings
 
-1. **The EA-kill holds on real content.** At the `j0..j8` state, EA's best (ea_9_p1, 33.9%) loses to plain
-   random-fill (randomfill_8, 29.8%); zeroing unknown signs (p0, 52.3%) is far worse. This matches the syn-dev
-   pricing tightly (syn: random-fill 27.6%, ea_9_p1 34.3%), so the decision — **random-fill the tail, no EA for
-   TCX20** — transfers from syn-dev to the real broadcast.
+1. **The EA-kill holds on real content — on the LSD / equivalent-erasure scale.** At the `j0..j8` state, EA's best
+   (ea_9_p1, 33.9%) loses to plain random-fill (randomfill_8, 29.8%); zeroing unknown signs (p0, 52.3%) is far
+   worse. This matches the syn-dev pricing tightly (syn: random-fill 27.6%, ea_9_p1 34.3%), so the decision —
+   **random-fill the tail, no EA for TCX20** — transfers from syn-dev to the real broadcast, and the kill rests on
+   the syn-dev stream pricing (27.6 vs 34.3), which is enough under the keep rule.
+   - **ESR caveat (Mythos correction 2).** On an **energy-error (ESR)** scale the ordering flips at the `j0..j8`
+     state: raw ESR dB is `ea_9_p0` (zeroed signs) **0.05** < `randomfill_8` **0.45** < `ea_9_p1` **1.66**. Zeroing
+     unknown signs minimises energy error but digs spectral valleys, so it **loses on LSD by construction** and
+     wins on ESR. The kill is therefore **scale-dependent**: it is firm on the decision scale (LSD / equivalent
+     erasure, where the stream pricing lives), but "EA closed for good" should wait for the Q8 second
+     (non-saturating) metric and a listen, since an energy-weighted ear might prefer the zeroed-sign fill.
 
 2. **Per-class prefix curves on real on-air audio** (no new capture needed):
    - **TCX20 (music):** usable only from ~`j8` (29.8%), good at `j9` (18.6%); concealment off-scale. `j9` is

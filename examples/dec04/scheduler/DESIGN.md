@@ -65,8 +65,12 @@ an unkeyed group, is concealed in every row.
 
 **Music.** Music words are TCX20 or HQ, so a music passage gets role 0 exact and everything else
 concealed, as keyed_listen.py does today. Keyed decoding on November 27's music scores 14.28 dB,
-against 8.92 dB for the estimator. A receiver that wants the best music output should switch to the
-estimator for music passages. That switch is not part of this step.
+against 8.92 dB for the estimator — i.e. inside a *keyed* group the role-0-anchored decode beats the
+estimator, so the estimator does **not** replace it there. E3 ([`examples/dec05/music/E3.md`](../../dec05/music/E3.md))
+later measured where the estimator does help and the adopted gap policy is per-group, not a blanket
+switch: keyed groups → role-0 exact + hidden concealed; **received-unkeyed** groups → music estimator
+(LSD ~10 vs ~55 concealed); **missing** groups → EVS PLC (the estimator is silent there). Wiring that
+per-group policy in is not part of this step.
 
 ## Roles 2–3 gate
 

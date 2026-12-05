@@ -28,7 +28,7 @@ better, 1.0 = clean) is the speech scale.
 |---|---|---|---|
 | **Role 0 (any class)** | 25% (1 slot in 4) | exact wherever the group is keyed | **met** where keyed: text-tail solver keys 93.8% of complete groups on sealed TEST, 0 adjudicated errors |
 | **Speech, hidden roles** (ACELP) | ~35% × ¾ | intelligible: eSTOI ≥ 0.60, and never worse than concealment | listener v3 scored 0.699 / 0.750 eSTOI on two receivers' recordings of the real Dec-4 broadcast (dev; conceal 0.455/0.485, clean 0.922/0.942); LSF keys matched 98.3% of reference labels. Needs a registered capture and the fixed-codebook (`j2`) bits |
-| **Music, TCX20** (transform) | ~35% | M2: 25% equivalent erasure inside keyed groups | per-committed-role ceiling **~29.8%** (random-fill the tail once `j5..j8` is in); priced end-to-end as music ([`TCX20-POLICY.md`](../examples/dec05/music/ea/TCX20-POLICY.md)): at the solver's verified 72% commit the stream is **40.6%**, at full commit **28.2%** — the **commit rate is the bottleneck, not per-role quality**, and crossing 25% also needs `j9` (barred; free truth puts `randomfill_9` at 18.6%). `j10` blind; erasure-aware decode was built, validated and **killed** (random-fill is better) |
+| **Music, TCX20** (transform) | ~35% | M2: 25% equivalent erasure inside keyed groups | **not reachable IQ-only** (Mythos Q0): the only solver is role-1 `j5..j8`, roles 2–3 are stopped (E2), and `j9` is unverifiable with today's evidence (`j10` blind). Priced as music ([`TCX20-POLICY.md`](../examples/dec05/music/ea/TCX20-POLICY.md), corrected): the role-1-only committer at broadcast eligibility is worth **~62% equivalent erasure — ≈2–3 points off concealment (64.6%)**, not a halving. Keep it only as an opportunistic **M1** committer, off by default; erasure-aware decode was built, validated and **killed** (random-fill wins on LSD) |
 | **Music, HQ** (transform) | ~27% | whole-role exact commits with a bounded false-accept rate | best IQ-only bet for exact music: on DEV out-of-fold the `j0..j3` envelope beam is top-1 **99.4%** at ≥9 frames and a per-role margin gate commits ~33% at **0 wrong** (in-sample) ([`Q1-DEV-2026-12-05.md`](../examples/dec04/hq-beam/Q1-DEV-2026-12-05.md)); late bytes cheap (`randomfill_9` 8.7%). But this is **envelope-only** (fine structure is ~7.6 of 8.6 dB/frame); whole-role decode + the G264 gate (needs `work/h3`) and a held-out threshold are the next step |
 | **Coverage** | — | the audio above, for most of the airtime | complete groups cover **22%** of the time on one Japanese receiver, **33%** merged across two; the larger limit for a live receiver |
 
@@ -62,12 +62,13 @@ In priority order; the research detail and gates are in the [IQ-only roadmap](iq
    ([`FREETRUTH.md`](../examples/dec05/music/ea/FREETRUTH.md)): TCX20 usable from `j8` (29.8%), good at `j9`
    (18.6%); HQ degrades gracefully (`randomfill_9` 8.7%); ACELP hinges on `j2`. The EA-kill holds on real content.
    These are the per-class bars the rest of the list works toward. (Syn-dev pricing: [`README.md`](../examples/dec05/music/ea/README.md).)
-2. **TCX20 `j5..j8` solver — raise commit recall, and reach `j9`.** Correctness is settled on syn-dev (0 wrong,
-   bound 1.75% at `n_gate ≥ 4`) and is unmeasurable on real DEV (no role-1 `j5+` truth). The solver's music value
-   is now measured ([`TCX20-POLICY.md`](../examples/dec05/music/ea/TCX20-POLICY.md)): at the verified 72% commit
-   it halves the concealment gap (64→40.6% equivalent erasure), but even full commit stops at 28.2% because the
-   tail stays random. So the two levers are **commit recall at zero wrong** and a **route to the barred `j9`
-   byte** — not a better tail policy (erasure-aware decode is out; random-fill wins).
+2. **TCX20 `j5..j8` solver — hold as an M1 committer, no further M2 spend.** Correctness is settled on syn-dev
+   (0 wrong, bound 1.75% at `n_gate ≥ 4`) and **also measured on real DEV** via the role-0-posed-as-role-1 adapter
+   (738/738 exact at `m = 5–7`); the registered on-air bound needs only a fresh capture + a frozen protocol. The
+   solver's music value, corrected ([`TCX20-POLICY.md`](../examples/dec05/music/ea/TCX20-POLICY.md)), is **~2–3
+   points** off concealment at broadcast eligibility (role-1-only; roles 2–3 stopped; `j9` unverifiable), so this
+   is **not** an M2 path. Per Mythos Q0, stop further TCX20 solver work; keep the committer off by default as an
+   opportunistic M1 commit, and move the barred-byte question to the Q8 listen + second metric.
 3. **HQ whole-role recovery**: the `j0..j3` envelope beam is reliable (DEV out-of-fold top-1 99.4% at ≥9
    frames, margin gate ~33% at 0 wrong in-sample; [`Q1-DEV-2026-12-05.md`](../examples/dec04/hq-beam/Q1-DEV-2026-12-05.md)),
    but envelopes close only ~2–5% of the music gap. Next: build the G264 TCQ-termination gate (rebuild `work/h3`),
