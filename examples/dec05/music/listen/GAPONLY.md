@@ -1,14 +1,16 @@
 # Gap-only blind listen: scoring sheet for the owner (2026-12-05)
 
-Mythos's third point ([`mythos-keying-reply`](../../../../docs/consult/mythos-keying-reply-2026-12-05.md)): the
-estimator was never judged on the one thing it is for. This listen is that test, and nothing else. It decides
-whether the music estimator is **retired** or stays a parked option. The estimator is off by default either way.
+The last two listens did not ask the question that decides whether the music estimator is retired (Mythos, point 3 of
+`docs/consult/mythos-keying-reply-2026-12-05.md`). This listen asks it and nothing else: **on real programme
+music, with the real receiver pattern of "clear bits received, no key", and with everything outside the stretches
+identical, which stand-in do you prefer for the stretch?** The estimator is off by default whatever you hear.
+About 12 minutes.
 
-**The situation being imitated.** The receiver has the clear bits of a stretch of music but not the key for it,
-so it cannot decode that stretch. It has to play *something* for the 1.2 to 2.4 s (one or two groups) until the
-music is keyed again. The real receiver patterns for where this happens, taken from the DEV and December 4
-captures, have been laid over real programme music (the audio is real music with a known true decode, not synthetic
-noise; none of it was used to fit the estimator). Everything outside those stretches is the exact decode.
+**The situation being imitated.** The receiver has the clear bits of a stretch of music but not the key for it, so
+it cannot decode that stretch. It has to play *something* for the 1.2 to 2.4 s (one or two groups) until the music
+is keyed again. The real receiver patterns for where this happens, taken from the DEV and December 4 captures, have
+been laid over real programme music (real music with a known true decode, not synthetic noise; none of it was used
+to fit the estimator). Everything outside those stretches is the exact decode.
 
 ## What you have
 
@@ -19,10 +21,10 @@ nothing to hear anywhere else.
 
 | | clips | the five clips differ only here (seconds from the start of the clip) |
 |---|---|---|
-| **Excerpt 1** | `E1-c5k`, `E1-egz`, `E1-gum`, `E1-n82`, `E1-ubs` | 3.6 to 4.8 s, 6.0 to 8.4 s, 9.6 to 10.8 s, 12.0 to 13.2 s, 14.4 to 15.6 s, 20.4 to 21.6 s (8.4 s of 24.0 s) |
-| **Excerpt 2** | `E2-2xj`, `E2-33h`, `E2-3zh`, `E2-84w`, `E2-hc3` | 2.4 to 3.6 s, 6.0 to 7.2 s, 9.6 to 10.8 s, 12.0 to 13.2 s, 16.8 to 18.0 s, 20.4 to 21.6 s (7.2 s of 24.0 s) |
-| **Excerpt 3** | `E3-4b4`, `E3-5s8`, `E3-gms`, `E3-jgr`, `E3-jz6` | 3.6 to 4.8 s, 12.0 to 13.2 s, 15.6 to 16.8 s, 18.0 to 19.2 s, 20.4 to 21.6 s (6.0 s of 24.0 s) |
-| **Excerpt 4** | `E4-axa`, `E4-dkh`, `E4-dmn`, `E4-ep6`, `E4-f5c` | 2.4 to 3.6 s, 6.0 to 7.2 s, 16.8 to 18.0 s, 19.2 to 21.6 s (6.0 s of 24.0 s) |
+| **Excerpt 1** | `E1-n4b`, `E1-ujs`, `E1-vpb`, `E1-vs7`, `E1-zx3` | 3.6 to 4.8 s, 6.0 to 8.4 s, 9.6 to 10.8 s, 12.0 to 13.2 s, 14.4 to 15.6 s, 20.4 to 21.6 s (8.4 s of 24.0 s) |
+| **Excerpt 2** | `E2-2hz`, `E2-836`, `E2-gcn`, `E2-ute`, `E2-xuw` | 2.4 to 3.6 s, 6.0 to 7.2 s, 9.6 to 10.8 s, 12.0 to 13.2 s, 16.8 to 18.0 s, 20.4 to 21.6 s (7.2 s of 24.0 s) |
+| **Excerpt 3** | `E3-32s`, `E3-6kn`, `E3-78s`, `E3-7hy`, `E3-wjj` | 3.6 to 4.8 s, 12.0 to 13.2 s, 15.6 to 16.8 s, 18.0 to 19.2 s, 20.4 to 21.6 s (6.0 s of 24.0 s) |
+| **Excerpt 4** | `E4-dc5`, `E4-tx5`, `E4-udc`, `E4-ufk`, `E4-unj` | 2.4 to 3.6 s, 6.0 to 7.2 s, 16.8 to 18.0 s, 19.2 to 21.6 s (6.0 s of 24.0 s) |
 
 In each excerpt the five clips are: **the true music** (exact, hidden), **a lightly damaged copy of it**, **two
 candidate stand-ins** for the stretch (what a receiver could play when it cannot decode it; I am not saying which
@@ -32,17 +34,30 @@ is which), and **one deliberately broken** clip. Names carry no information. I a
 
 For **each excerpt separately** (compare only within the same excerpt):
 
-1. **Rank all five, best to worst**, for how you would rather hear it, e.g. `E1-abc > E1-def > E1-ghj > E1-kmn > E1-pqr`.
-2. **Mark any pair you genuinely cannot tell apart with `≈`** (e.g. `E1-abc ≈ E1-def`). A tie is a result, not a
+1. **Rank all five, best to worst**, for how you would rather hear it, e.g. `E1-xxx > E1-yyy > E1-zzz > ...`
+   (write the real names).
+2. **Mark any pair you genuinely cannot tell apart with `≈`** (e.g. `E1-xxx ≈ E1-yyy`). A tie is a result, not a
    failure. Say so whenever it is true.
 3. One line on **where the first clearly bad step is**: the first clip that sounds obviously wrong, not just subtly.
-4. If you want, one line on **what you hear in the stretch** of the clips you rank lowest of the non-broken ones
-   (a hole, a fade, a ghost of the music, a swirl, noise, a click). It helps to read the ranking.
+4. If you want, one line in your own words on **what you hear in the stretch** of the clips you rank lowest of the
+   non-broken ones. It helps to read the ranking.
 
 Same headphones and same volume for all twenty clips; do not normalise. Do not compare outside the listed times.
+What to send back:
 
-Then open `mapping_SPOILER.json` **after** the rankings are written down, or send me the four rankings and I will
-open it and interpret.
+```
+E1: ...  >  ...  ≈  ...  >  ...  >  ...
+    first clearly bad step: ...
+E2: ...  >  ...  ≈  ...  >  ...  >  ...
+    first clearly bad step: ...
+E3: ...  >  ...  ≈  ...  >  ...  >  ...
+    first clearly bad step: ...
+E4: ...  >  ...  ≈  ...  >  ...  >  ...
+    first clearly bad step: ...
+```
+
+Then open `mapping_SPOILER.json` **after** the rankings are written down, or send the rankings and have them opened
+and interpreted.
 
 ## What it checks (so you know why, not which)
 
@@ -70,7 +85,9 @@ listen** and treat the question as not yet answered.
 
 ## Limits, stated before you listen
 
-One listener, four excerpts. The stretches are short (1.2 or 2.4 s) because that is what real unkeyed-but-received
-runs are. The context around the stretches is the exact decode, which is the most revealing background for a
-stand-in, not the most typical one. The loud blip that a real decoder makes right after a concealed stretch has been
-removed from every clip so that only the stand-in itself differs. Nothing here tests keying or coverage.
+One listener, four excerpts. The stretches are short (1.2 or 2.4 s) because that is what real received-but-unkeyed
+runs are, and these four windows are the densest ones the real patterns offer (25 to 35 % of the clip), so this is a
+stress test of the stand-in, not a typical night. The context around the stretches is the exact decode, which is the
+most revealing background for a stand-in, not the most typical one. The loud blip that a real decoder makes right
+after a concealed stretch has been removed from every clip so that only the stand-in itself differs. One excerpt is
+from the Nov 27 programme you heard in the last listen (different clips). Nothing here tests keying or coverage.

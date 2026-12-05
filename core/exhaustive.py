@@ -43,7 +43,7 @@ import transport_to_npz as T  # noqa: E402
 
 ROOT = HERE.parent
 ORACLE = ROOT / 'scripts' / 'salvage_msc_packets.py'
-CLI = Path(os.environ.get('KCBS_SALVAGE', HERE / 'kcbs_salvage'))
+CLI = Path(os.environ.get('KCBS_SALVAGE', HERE / 'kcbs_salvage')).resolve()
 
 MASKS = ('1111', '1001', '1000', '0001', '1011', '1101', '0000', '0111')
 

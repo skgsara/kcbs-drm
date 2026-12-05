@@ -22,6 +22,7 @@ a gap-local near anchor and a deliberately broken floor anchor.
   metrics   LSD and MBLSD per arm, gap-only and whole clip -> gaponly_metrics.json (by ARM name, not clip name,
             so it does not unblind; keep it away from the owner until the ranking is in)
   score     owner's rankings + spoiler map -> per-excerpt validity, estimator-vs-conceal outcome, decision rule
+  sheet     rewrite the owner sheet from the existing spoiler map (names unchanged)
   selftest  the ranking parser and the decision rule on invented rankings
 
 Development data; descriptive; decides nothing registered -- the owner's ear decides. Sealed contrib/ paths are
@@ -593,11 +594,14 @@ def cmd_render(a):
         hashes[eid] = {k: sha256_bytes(arms[k].tobytes()) for k in ARMS}
         checks[eid] = v
         print(eid, src, {k: x for k, x in v.items() if not k.startswith('V8_rail')}, flush=True)
+    spoiler['arm_audio_sha256_int16'] = hashes
+    (out / 'mapping_SPOILER.json').write_text(json.dumps(spoiler, indent=1) + '\n')
+    write_sheet(sel, spoiler, kit)
     # V3: files
     wavs = sorted(kit.glob('*.wav'))
     sizes = {w.stat().st_size for w in wavs}
     mt = {int(w.stat().st_mtime) for w in wavs}
-    heads = {w.read_bytes()[:44][:4] + w.read_bytes()[8:40] for w in wavs}     # RIFF tag + fmt chunk, length-free
+    heads = {w.read_bytes()[:4] + w.read_bytes()[8:36] for w in wavs}          # RIFF tag + 'WAVE' + fmt chunk, length-free
     fmt = set()
     for w in wavs:
         r = wave.open(str(w))
@@ -606,23 +610,31 @@ def cmd_render(a):
     checks['V3_files'] = dict(count=len(wavs), one_size=len(sizes) == 1, size_bytes=sorted(sizes), one_mtime=len(mt) == 1,
                               one_format=len(fmt) == 1, format=sorted(map(list, fmt)), one_header=len(heads) == 1,
                               no_two_clips_identical=len(set(digests)) == len(digests),
-                              no_other_files_in_kit=sorted(p.name for p in kit.iterdir() if not p.name.endswith('.wav')) == [])
-    (out / 'mapping_SPOILER.json').write_text(json.dumps(spoiler, indent=1) + '\n')
-    sheet = owner_sheet(sel, spoiler)
-    SHEET.write_text(sheet)
-    (kit / 'GAPONLY.md').write_text(sheet)
-    os.utime(kit / 'GAPONLY.md', (FIXED_MTIME, FIXED_MTIME))
+                              kit_is_only_the_wavs_and_the_sheet=sorted(p.name for p in kit.iterdir() if p.suffix != '.wav') == ['GAPONLY.md'])
     allok = all(all(x for k, x in v.items() if isinstance(x, bool)) for e, v in checks.items() if e.startswith('E'))
     allok = allok and all(x for k, x in checks['V3_files'].items() if isinstance(x, bool))
     VALIDITY.write_text(json.dumps(dict(
-        note='build-time validity checks of the gap-only kit (no metrics); arm audio SHA-256 are over the int16 clip '
-             'bytes, keyed by ARM name; they do not reveal the clip names',
-        all_ok=allok, checks=checks, arm_audio_sha256=hashes), indent=1) + '\n')
+        note='build-time validity checks of the gap-only kit (no metrics, no clip names). The per-arm audio SHA-256 '
+             'are kept in work/listen-gaponly/mapping_SPOILER.json, because an arm hash would unblind a clip.',
+        all_ok=allok, checks=checks), indent=1) + '\n')
     print('\nall build-time checks ok:', allok)
     print('kit (send to the owner):', kit)
     print('spoiler (do not send until scored):', out / 'mapping_SPOILER.json')
     if not allok:
         sys.exit(1)
+
+
+def write_sheet(sel, spoiler, kit):
+    sheet = owner_sheet(sel, spoiler)
+    SHEET.write_text(sheet)
+    (kit / 'GAPONLY.md').write_text(sheet)
+    os.utime(kit / 'GAPONLY.md', (FIXED_MTIME, FIXED_MTIME))
+
+
+def cmd_sheet(a):
+    out = Path(a.out) if Path(a.out).is_absolute() else ROOT / a.out
+    write_sheet(json.loads(SELECTION.read_text()), json.loads((out / 'mapping_SPOILER.json').read_text()), out / 'kit')
+    print('sheet rewritten from the existing spoiler map; clip names unchanged')
 
 
 def fmt_times(ex):
@@ -637,17 +649,20 @@ def owner_sheet(sel, spoiler):
         rows.append(f'| **Excerpt {eid[1:]}** | {", ".join("`" + n + "`" for n in names)} | {fmt_times(ex)} '
                     f'({ex["gap_seconds"]:.1f} s of 24.0 s) |')
     table = '\n'.join(rows)
+    template = '\n'.join(f'E{i}: ...  >  ...  ≈  ...  >  ...  >  ...\n    first clearly bad step: ...' for i in range(1, len(sel['excerpts']) + 1))
     return f"""# Gap-only blind listen: scoring sheet for the owner (2026-12-05)
 
-Mythos's third point ([`mythos-keying-reply`](../../../../docs/consult/mythos-keying-reply-2026-12-05.md)): the
-estimator was never judged on the one thing it is for. This listen is that test, and nothing else. It decides
-whether the music estimator is **retired** or stays a parked option. The estimator is off by default either way.
+The last two listens did not ask the question that decides whether the music estimator is retired (Mythos, point 3 of
+`docs/consult/mythos-keying-reply-2026-12-05.md`). This listen asks it and nothing else: **on real programme
+music, with the real receiver pattern of "clear bits received, no key", and with everything outside the stretches
+identical, which stand-in do you prefer for the stretch?** The estimator is off by default whatever you hear.
+About 12 minutes.
 
-**The situation being imitated.** The receiver has the clear bits of a stretch of music but not the key for it,
-so it cannot decode that stretch. It has to play *something* for the 1.2 to 2.4 s (one or two groups) until the
-music is keyed again. The real receiver patterns for where this happens, taken from the DEV and December 4
-captures, have been laid over real programme music (the audio is real music with a known true decode, not synthetic
-noise; none of it was used to fit the estimator). Everything outside those stretches is the exact decode.
+**The situation being imitated.** The receiver has the clear bits of a stretch of music but not the key for it, so
+it cannot decode that stretch. It has to play *something* for the 1.2 to 2.4 s (one or two groups) until the music
+is keyed again. The real receiver patterns for where this happens, taken from the DEV and December 4 captures, have
+been laid over real programme music (real music with a known true decode, not synthetic noise; none of it was used
+to fit the estimator). Everything outside those stretches is the exact decode.
 
 ## What you have
 
@@ -668,17 +683,23 @@ is which), and **one deliberately broken** clip. Names carry no information. I a
 
 For **each excerpt separately** (compare only within the same excerpt):
 
-1. **Rank all five, best to worst**, for how you would rather hear it, e.g. `E1-abc > E1-def > E1-ghj > E1-kmn > E1-pqr`.
-2. **Mark any pair you genuinely cannot tell apart with `≈`** (e.g. `E1-abc ≈ E1-def`). A tie is a result, not a
+1. **Rank all five, best to worst**, for how you would rather hear it, e.g. `E1-xxx > E1-yyy > E1-zzz > ...`
+   (write the real names).
+2. **Mark any pair you genuinely cannot tell apart with `≈`** (e.g. `E1-xxx ≈ E1-yyy`). A tie is a result, not a
    failure. Say so whenever it is true.
 3. One line on **where the first clearly bad step is**: the first clip that sounds obviously wrong, not just subtly.
-4. If you want, one line on **what you hear in the stretch** of the clips you rank lowest of the non-broken ones
-   (a hole, a fade, a ghost of the music, a swirl, noise, a click). It helps to read the ranking.
+4. If you want, one line in your own words on **what you hear in the stretch** of the clips you rank lowest of the
+   non-broken ones. It helps to read the ranking.
 
 Same headphones and same volume for all twenty clips; do not normalise. Do not compare outside the listed times.
+What to send back:
 
-Then open `mapping_SPOILER.json` **after** the rankings are written down, or send me the four rankings and I will
-open it and interpret.
+```
+{template}
+```
+
+Then open `mapping_SPOILER.json` **after** the rankings are written down, or send the rankings and have them opened
+and interpreted.
 
 ## What it checks (so you know why, not which)
 
@@ -706,10 +727,12 @@ listen** and treat the question as not yet answered.
 
 ## Limits, stated before you listen
 
-One listener, four excerpts. The stretches are short (1.2 or 2.4 s) because that is what real unkeyed-but-received
-runs are. The context around the stretches is the exact decode, which is the most revealing background for a
-stand-in, not the most typical one. The loud blip that a real decoder makes right after a concealed stretch has been
-removed from every clip so that only the stand-in itself differs. Nothing here tests keying or coverage.
+One listener, four excerpts. The stretches are short (1.2 or 2.4 s) because that is what real received-but-unkeyed
+runs are, and these four windows are the densest ones the real patterns offer (25 to 35 % of the clip), so this is a
+stress test of the stand-in, not a typical night. The context around the stretches is the exact decode, which is the
+most revealing background for a stand-in, not the most typical one. The loud blip that a real decoder makes right
+after a concealed stretch has been removed from every clip so that only the stand-in itself differs. One excerpt is
+from the Nov 27 programme you heard in the last listen (different clips). Nothing here tests keying or coverage.
 """
 
 
@@ -806,7 +829,7 @@ def cmd_score(a):
         m = json.loads(Path(a.metrics).read_text())['excerpts']
         agree = {}
         for eid, r in per.items():
-            if 'error' in r or eid not in m:
+            if 'error' in r or not r['valid'] or eid not in m:
                 continue
             g = m[eid]['arms']
             ear = r['conceal_vs_estimator']
@@ -858,7 +881,7 @@ def main():
     sub = ap.add_subparsers(dest='cmd', required=True)
     sub.add_parser('sources').set_defaults(fn=cmd_sources)
     sub.add_parser('select').set_defaults(fn=cmd_select)
-    for name, fn in (('render', cmd_render), ('metrics', cmd_metrics)):
+    for name, fn in (('render', cmd_render), ('metrics', cmd_metrics), ('sheet', cmd_sheet)):
         p = sub.add_parser(name)
         p.add_argument('--out', default='work/listen-gaponly')
         p.set_defaults(fn=fn)

@@ -167,16 +167,24 @@ static int write_file(const char *path, const uint8_t *data, size_t n)
 int main(int argc, char **argv)
 {
     const char *out = NULL;
-    const char *inputs[256];
+    const char **inputs = NULL;
     int n_in = 0, unit_merge = 0, i, rc = 1;
     kcbs_pool pool, merged_pool;
     kcbs_merge merge;
     kcbs_stats total;
     kcbs_pool_summary sum;
-    tail_note notes[64];
+    tail_note *notes = NULL;
     size_t n_notes = 0, sz, merge_conflicts = 0;
     uint8_t *buf = NULL, *blob = NULL;
 
+    inputs = (const char **)malloc((size_t)argc * sizeof *inputs);
+    notes = (tail_note *)calloc((size_t)argc, sizeof *notes);   /* each input yields at most one note */
+    if (!inputs || !notes) {
+        fprintf(stderr, "kcbs_salvage: out of memory\n");
+        free(inputs);
+        free(notes);
+        return 1;
+    }
     for (i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "--allow-truncated-tail")) {
             g_allow_tail = 1;
@@ -186,22 +194,25 @@ int main(int argc, char **argv)
             out = argv[++i];
         } else if (argv[i][0] == '-' && argv[i][1]) {
             fprintf(stderr, "usage: %s [--allow-truncated-tail] [--unit-merge] -o OUT.kct IN.msc.bin ...\n", argv[0]);
+            free(inputs);
+            free(notes);
             return 2;
-        } else if (n_in < 256) {
-            inputs[n_in++] = argv[i];
         } else {
-            fprintf(stderr, "kcbs_salvage: too many inputs\n");
-            return 2;
+            inputs[n_in++] = argv[i];
         }
     }
     if (!out || n_in == 0) {
         fprintf(stderr, "usage: %s [--allow-truncated-tail] [--unit-merge] -o OUT.kct IN.msc.bin ...\n", argv[0]);
+        free(inputs);
+        free(notes);
         return 2;
     }
 
     buf = (uint8_t *)malloc(KCBS_MAX_REC);
     if (!buf) {
         fprintf(stderr, "kcbs_salvage: out of memory\n");
+        free(inputs);
+        free(notes);
         return 1;
     }
     kcbs_pool_init(&pool);
@@ -213,7 +224,7 @@ int main(int argc, char **argv)
         for (i = 0; i < n_in; i++) {
             kcbs_source src;
             kcbs_source_init(&src, &pool);
-            if (salvage_file(inputs[i], &src, buf, notes, &n_notes, 64) != 0)
+            if (salvage_file(inputs[i], &src, buf, notes, &n_notes, (size_t)argc) != 0)
                 goto done;
             total.records += src.stats.records;
             total.records_assigned += src.stats.records_assigned;
@@ -229,7 +240,7 @@ int main(int argc, char **argv)
             int r;
             kcbs_pool_init(&one);
             kcbs_source_init(&src, &one);
-            if (salvage_file(inputs[i], &src, buf, notes, &n_notes, 64) != 0 ||
+            if (salvage_file(inputs[i], &src, buf, notes, &n_notes, (size_t)argc) != 0 ||
                 kcbs_pool_finish(&one, NULL) != KCBS_OK) {
                 kcbs_pool_free(&one);
                 goto done;
@@ -285,6 +296,8 @@ int main(int argc, char **argv)
 done:
     free(blob);
     free(buf);
+    free(inputs);
+    free(notes);
     kcbs_pool_free(&pool);
     kcbs_pool_free(&merged_pool);
     kcbs_merge_free(&merge);

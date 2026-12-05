@@ -43,7 +43,7 @@ import exhaustive  # noqa: E402
 import fuzzgen  # noqa: E402
 import transport_to_npz as T  # noqa: E402
 
-CLI = Path(os.environ.get('KCBS_SALVAGE', HERE / 'kcbs_salvage'))
+CLI = Path(os.environ.get('KCBS_SALVAGE', HERE / 'kcbs_salvage')).resolve()
 LIB = HERE / 'libkcbs_core.so'
 ORACLE = ROOT / 'scripts' / 'salvage_msc_packets.py'
 HAVE_ORACLE = ORACLE.exists() and not os.environ.get('KCBS_NO_ORACLE')
@@ -595,7 +595,7 @@ class DifferentialFuzz(unittest.TestCase):
 
 class CUnit(unittest.TestCase):
     def test_c_vectors(self):
-        exe = Path(os.environ.get('KCBS_TEST_C', HERE / 'test_core_c'))
+        exe = Path(os.environ.get('KCBS_TEST_C', HERE / 'test_core_c')).resolve()
         if not exe.exists():
             self.skipTest('test_core_c not built')
         p = subprocess.run([str(exe)], capture_output=True, text=True)

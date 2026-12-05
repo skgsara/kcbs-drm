@@ -97,8 +97,8 @@ stream; only then is the stretch cut in.
 | `REF` (hidden reference) | the exact decode |
 | `CONCEAL` (shipped policy) | every frame of the stretch is a lost frame (G.192 `0x6B20`); stock EVS PLC |
 | `ESTIMATOR` (the candidate) | the music estimator's waveform (`estimate_kcbs_music`, default coarse model, same code path as E3 arm c) for the stretch's words, estimator run over the 20-group window ±5 groups of context with every word received |
-| `NEAR` (fine anchor) | exact, with 12 % i.i.d. lost frames inside the stretch (EVS PLC), seeded; expected near-indistinguishable from `REF`, as in RELISTEN |
-| `FLOOR` (deliberately broken) | seeded Gaussian white noise (truncated at ±3.5 σ) at the REF stretch's RMS, i.e. static where the music was; must rank last |
+| `NEAR` (fine anchor) | exact, with 12 % i.i.d. lost frames inside the stretch (EVS PLC), seed `[20261205, 7, excerpt]`; expected near-indistinguishable from `REF`, as in RELISTEN |
+| `FLOOR` (deliberately broken) | Gaussian white noise, seed `[20261205, 9, excerpt]` (truncated at ±3.5 σ) at the REF stretch's RMS, i.e. static where the music was; must rank last |
 
 Splice: `out = REF` everywhere; inside a stretch `out = REF·(1−w) + arm·w` with `w` a 64-sample linear ramp
 (2 ms) at each edge **inside** the stretch and 1 between; identical for every arm except `REF`. So outside the
@@ -136,7 +136,7 @@ Automated at build time (`gaponly_listen.py render`, results in `gaponly_validit
   **V5** source npz SHA-256 equals the pin and the DEV sets equal the manifest; **V6** the stock decode with delay
   compensation equals the stored `clean_pcm` (the decoder is the registered one); **V7** the estimator waveform is
   unchanged when run on the whole stream instead of the 20-group window ±5 (partition invariance); **V8** no
-  clipping (rail samples counted per arm), no NaN.
+  clipping (rail samples counted per arm).
 
 At scoring (`gaponly_listen.py score`, owner's rankings plus the spoiler map): an excerpt is **valid** only if
 `FLOOR` is ranked strictly last (alone) **and** `REF` is ranked first or second (a tie with first counts as
@@ -193,3 +193,34 @@ Things the rule did, stated plainly:
 **Amendment during the first render (before any metric existed):** the first render failed check V8 once, one clipped
 (rail) sample in the `FLOOR` noise of E3, a Gaussian tail beyond 4 σ at that stretch's level. The noise is now truncated
 at ±3.5 σ. No other arm or window changed, and no metric had been computed.
+
+## 11. After the render (record, not rule)
+
+Order of events, so the sequence is checkable from the files: this plan (§1 to §9) → `gaponly_listen.py select`
+→ §10 → first render (V8 failed once, amendment above) → second render, all of V1 to V8 passed → first
+`metrics` run (`gaponly_metrics.json`, **not shown to the owner**) → owner-sheet wording and the place where arm
+hashes are stored changed, third render with new random clip names. The arm audio and `gaponly_metrics.json` were
+bit-for-bit identical between the second and third render (recomputed and compared), so nothing about the arms, the
+windows or the rule moved after a metric existed. The two things that did change after the first metrics run were
+the owner-sheet wording (a list of sound descriptors that could prime the ear was removed; plain-text references
+instead of relative links) and moving the per-arm audio hashes from the tracked validity file to the spoiler map
+(a hash of an arm would unblind a clip).
+
+Independent check from the finished WAV files (not from the generator's arrays): all 20 files have one identical
+44-byte header, 768,000 samples each, one size (1,536,044 bytes), one modification time; in every excerpt all five
+clips are identical outside the stretches and equal the REF clip there; the kit directory holds only the 20 WAVs and
+`GAPONLY.md`.
+
+Findings made on the way, recorded here because they bear on how earlier results read (nothing was edited):
+
+1. **The estimator was fitted on the librosa sources**, not on the Wangjaesan or Nov 27 material.
+   `examples/dec05/music/E3.md` caveats say the opposite ("strongest on its Wangjaesan training domain
+   (nov27-programme, wangjaesan-02-seashore) and the librosa sources are out of domain");
+   `models/kcbs-music-estimator-v1.json` lists `librosa-brahms/fishin/vibeace` as the donors. E3's "estimator win
+   holds on all five" therefore includes three in-sample sources. The two held-out ones in that table (Nov 27,
+   seashore) are the ones the owner heard.
+2. **E3's Dec-4 rows treat every counter with at least one data unit as received and keyed** (`gap_patterns.py`,
+   `e3.py` `pattern_states`): partial groups (1 or 2 phases, 131 of 217 on `edo-6140-20261204T214752Z`) count as
+   keyed, and the `accepted` flag is ignored. The "keyed 1.0" Dec-4 rows of E3 and the zero received-unkeyed counts in
+   `gap_patterns.json` are artefacts. With the flag and complete groups only, accepted groups are 8.5 %, 33.7 %,
+   35.3 %, 23.3 % and 12.3 % of the span of the five receivers (E3's coverage 0.24 to 0.69 is counters with any data unit).

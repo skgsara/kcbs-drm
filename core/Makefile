@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Clean-room KCBS-2 L1 core build. Derived from core/SPEC.md.
-CC      ?= gcc
-CSTD    := -std=c99 -Wall -Wextra -Werror -pedantic
+# make's built-in default is CC=cc, so "?=" would never select gcc; override only that default
+ifeq ($(origin CC),default)
+CC      := gcc
+endif
+CSTD   := -std=c99 -Wall -Wextra -Werror -pedantic
 OPT     ?= -O2
 PYTHON  ?= python3
 SRC     := kcbs_core.c
