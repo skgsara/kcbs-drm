@@ -250,3 +250,7 @@ to measure. Labelling TCX20/HQ keys needs a reference period with music (item 4 
 - Labelled roles and scored windows are the well-received, keyed, speech-rich ones.
 - The checked tier and the gfit finding are post hoc. The codec ceiling is a re-encode of the stream audio.
 - Development data: nothing here may serve a registered test.
+
+## Addendum (2026-12-05, after the headline)
+
+The one wrong label (counter 44406886) is probably a key error of the batch audit, not a reference problem; see [KEY-44406886.md](KEY-44406886.md). The numbers above are unchanged until the study can be rescored with the reference data.

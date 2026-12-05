@@ -1,0 +1,11 @@
+calibration groups (accepted, complete, edo 22:07:57, batch key in place, >=4 role-0 ACELP frames): 315
+smoothness rank of the batch key among 65536 hypotheses: rank 0 in 98 ; rank<=5 in 143 ; rank<=50 in 194 ; max rank 34696 ; groups with rank>1000: 63
+inverted-LSF rate at the batch key: mean 0.031, median 0.000, 95th pct 0.133, max 0.400
+BER-flagged frames at batch key: total 0
+trajectory |dLSF| over 80 ms, median per group: median 140.6 Hz, 5th-95th pct 76.1-186.1, max 232.6
+decode_cand0_hyp_cand0 {'smooth_Hz': 159.382, 'smooth_rank': 0, 'ber_frames': 0, 'inv_frames': 0, 'inv_rate': 0.0}
+decode_cand0_hyp_cand1 {'smooth_Hz': 231.681, 'smooth_rank': 30293, 'ber_frames': 0, 'inv_frames': 7, 'inv_rate': 0.467}
+decode_cand1_hyp_cand0 {'smooth_Hz': 170.829, 'smooth_rank': 4, 'ber_frames': 0, 'inv_frames': 0, 'inv_rate': 0.0}
+decode_cand1_hyp_cand1 {'smooth_Hz': 225.029, 'smooth_rank': 23299, 'ber_frames': 0, 'inv_frames': 6, 'inv_rate': 0.4}
+groups in calibration with inv_rate >= 0.4: 1 ; with traj_med >= 213.6: 3 ; with smooth_rank >= 23299: 5
+5 worst calibration groups by smooth_rank: [(44406555, 34696, 0.0, 158.4), (44406974, 33338, 0.0, 162.5), (44407320, 33128, 0.07, 185.1), (44406565, 27234, 0.0, 209.3), (44406886, 23299, 0.4, 213.6)]
