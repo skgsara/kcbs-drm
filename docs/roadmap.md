@@ -1,11 +1,106 @@
-# KCBS receiver integration roadmap
+# KCBS-2 DRM roadmap — raw IQ to good audio, and upstream
 
-The December 2 standalone receiver runs from a single broadcast IQ. On the two original recordings it produced 167.52 seconds of supported estimates on 3205 kHz and 195.14 seconds on 6140 kHz. Intelligible Korean broadcast speech and music quality equivalent to 25% EVS frame erasure remain open milestones. Since December 3, the same IQ also yields exact role-0 EVS words for about 94% of complete groups, through per-group text-tail keys; keyed speech scores 0.411 eSTOI. Hidden-role listener v3 then recovers the LSF, pitch and gain key bytes of hidden ACELP roles and passed its held-out synthetic test (vb05: 0.716 eSTOI against 0.470 keyed). Its registered capture test ended on December 4 with no evaluation (no programme-carrying reference). On December 5, against the KCBS-3 stream, which carried the DRM programme near-live on December 4 at 07:00–07:26 KST, v3 scored 0.699 and 0.750 eSTOI on two receivers' recordings of the real broadcast, against 0.455 and 0.485 keyed and 0.922 and 0.942 for an error-free EVS chain, and its hidden-role LSF keys matched 98.3% of reference labels (development data, descriptive). For a realtime receiver, coverage is now the larger limit: complete groups cover 22% of the time on one Japanese receiver and 33% with two receivers merged. [December 5 handoff](handoff-2026-12-05.md) · [Reference-label results](../examples/dec05/reflabel/README.md) · [December 4 handoff](handoff-2026-12-04.md) · [December 3 evening handoff and capture runbook](handoff-2026-12-03-evening.md) · [December 3 handoff](handoff-2026-12-03.md) · [December 2 handoff and resume points](handoff-2026-12-02.md) · [IQ-only roadmap and current measurements](iq-only-roadmap.md) · [Original 3205 command and audio](../examples/receiver-control/fade-recovery/sample-clock/delivery/original-3205/README.md) · [Original 6140 command and audio](../examples/receiver-control/fade-recovery/sample-clock/delivery/original-6140/README.md)
+**The goal.** Decode North Korea's KCBS-2 DRM service from a raw I/Q recording alone, produce good-quality
+audio for every content class it carries — music (EVS TCX20 and HQ transform frames) and speech (EVS ACELP)
+— and contribute the decoder to the open receiver projects so anyone can listen: Dream, DecDRM, OpenWebRX /
+OpenWebRX+, KiwiSDR, and onair.
 
-The earlier handoffs record the receiver design and the mask-prediction benchmark used below. [November 28 receiver handoff](receiver-handoff-2026-11-28.md) · [November 30 benchmark](mask-benchmark-handoff-2026-11-30.md)
+Nothing in the broadcast is decoded with a key from a receiver: the whole chain runs from the I/Q. Role-0 EVS
+words (one slot in four) come out exact wherever a group's text tail is recovered; the other 27 masked bytes
+per group are the research frontier. This file is the top-level plan. Depth is in two companion documents:
 
-1. **KiwiSDR first.** Fork KiwiSDR, check out the fork locally, and add KCBS decoding to its DRM receiver. Test with recorded KCBS IQ and submit a pull request to the upstream project. [KiwiSDR upstream](https://github.com/jks-prv/KiwiSDR)
-2. **Dream, after KiwiSDR.** Fork the Dream DRM receiver from SourceForge. Once the project owner creates the GitHub repository, bring the fork there and add KCBS decoding. [Dream upstream](https://sourceforge.net/projects/drm/)
-3. **DecDRM.** Add KCBS decoding to DecDRM, verify it against the recorded samples, and submit a pull request to its upstream project. [DecDRM upstream](https://github.com/CasualArclamp/DecDRM)
+- [IQ-only roadmap and decision gates](iq-only-roadmap.md) — the hidden-byte research, its registered gates,
+  and the per-day measurements.
+- [Upstream hosts desk study](upstream-hosts-2026-12-05.md) — per-project integration, licence and reach
+  analysis for KiwiSDR, OpenWebRX+, Dream and DecDRM, with the recommended architecture (one decoder, many
+  thin adapters) and order of work.
 
-For each receiver, report the service ID, text checksum results, and number of received EVS frames supplied to the audio decoder. The existing November examples provide reference packets, frame counts, and audio for comparison. [Reference decodes](november-2026.md)
+## Quality bars, per content class
+
+"Good audio" is not one number. Each content class has its own bar and its own current standing. All figures
+below are **development** measurements unless marked registered; the sealed TEST data decides nothing here.
+Equivalent i.i.d. frame erasure (lower is better) is the music scale from the A1 harness; eSTOI (higher is
+better, 1.0 = clean) is the speech scale.
+
+| class | share of frames | bar | where it stands today |
+|---|---|---|---|
+| **Role 0 (any class)** | 25% (1 slot in 4) | exact wherever the group is keyed | **met** where keyed: text-tail solver keys 93.8% of complete groups on sealed TEST, 0 adjudicated errors |
+| **Speech, hidden roles** (ACELP) | ~35% × ¾ | intelligible: eSTOI ≥ 0.60, and never worse than concealment | listener v3 scored 0.699 / 0.750 eSTOI on two receivers' recordings of the real Dec-4 broadcast (dev; conceal 0.455/0.485, clean 0.922/0.942); LSF keys matched 98.3% of reference labels. Needs a registered capture and the fixed-codebook (`j2`) bits |
+| **Music, TCX20** (transform) | ~35% | M2: 25% equivalent erasure inside keyed groups | cheap path ceiling **~27.6%** (conceal until `j5..j8` committed, then random-fill the tail); gated on the `j5..j8` solver clearing its wrong-commit bar. `j9` is barred, `j10` blind; erasure-aware decode was built, validated and **killed** (random-fill is better) |
+| **Music, HQ** (transform) | ~27% | whole-role exact commits with a bounded false-accept rate | best IQ-only bet for exact music: envelope beam top-1 96.4% at 10–15 frames; `j10` is cheap (no barrier). Probe rebuild and a measured false-accept rate are the next step |
+| **Coverage** | — | the audio above, for most of the airtime | complete groups cover **22%** of the time on one Japanese receiver, **33%** merged across two; the larger limit for a live receiver |
+
+Two cross-cutting bars from the music-strategy consult, both required before any music claim ships upstream
+([M1 definition](consult/mythos-music-strategy.md)): a **complete policy table** — every (role, family, key
+state, gap) cell has a named rule, no decoder default — and **never worse than the simple alternatives**
+(conceal-only, estimator-alone) on real-broadcast audio, on two metrics, with a blind listening check.
+
+## The IQ-only pipeline, end to end
+
+| stage | status |
+|---|---|
+| RF → MSC packets (DRM demod, CRC, reassembly) | works; yield depends on the receiver and on multi-receiver merge |
+| Transport (counter, phase, 60-word groups) | solved; two receivers agree on all 10,560 directly carried bits |
+| Text tail → role-0 keys `ks[0..15]` | solved per group (Dec 3): 93.8% of complete groups, 0 adjudicated errors |
+| Role-0 audio (15 of 60 words) | exact wherever `ks[0..15]` is known |
+| Keystream itself | no weak construction (gate C **closed**); the 27 hidden bytes are not derivable from the counter |
+| The 27 hidden bytes | **the blocker.** Speech LSF/pitch/gain bytes largely solved (listener v3); TCX20 `j5..j8` solver commits 132/170 syn-dev role-1 roles with 0 wrong; HQ whole-role promising; `j9` barred, several bytes open |
+
+Per-group bit-exact recovery of all 60 words from codec redundancy was **retired** (gate A2) and the milestone
+moved from bit-exact to **perceptual** — listenable audio measured as above. The hidden-byte work now aims at
+exact commits that clear a wrong-commit bar (0 wrong in ≥300 commits on fresh truth, 0 accepts in ≥300
+truth-deleted pools, per frequency), with everything else concealed or filled by a named policy.
+
+## Work remaining to "good audio from IQ"
+
+In priority order; the research detail and gates are in the [IQ-only roadmap](iq-only-roadmap.md).
+
+1. **Free-truth measurement on real captures** — role 0, and role-1 `j0..j4`, posed as hidden on the keyed
+   Dec-4 recordings, to price every policy against exact truth with real on-air geometry. (The syn-dev TCX20
+   pricing is done; see [`examples/dec05/music/ea/README.md`](../examples/dec05/music/ea/README.md).)
+2. **TCX20 `j5..j8` solver to the wrong-commit bar**, then ship the decided policy: conceal until committed,
+   then random-fill `j9/j10`. This is the path to the 25% music bar; erasure-aware decode is out.
+3. **HQ whole-role recovery**: rebuild the HQ enumeration probe, measure the envelope-beam + TCQ-termination
+   false-accept rate, and recover whole HQ roles. HQ is the cleanest exact-music target.
+4. **Speech**: the fixed-codebook bits, then a registered capture under a frozen protocol to turn the 0.70–0.75
+   eSTOI development result into a confirmed one.
+5. **Coverage**: raise the 22–33% complete-group figure with packet-level multi-receiver merge and wider
+   text-key coverage (archive templates, carousel handling).
+6. **Gaps**: a hybrid estimator-splice render for unkeyed stretches, scored against the real bursty gap
+   run-lengths (`examples/dec05/music/gap_patterns.json`), never i.i.d. erasure.
+
+## Upstream contribution
+
+Music must be covered (bar M1) before the music path goes upstream; the codec-free, key-free parts
+(recognition, export, salvage, role-0 text) can go sooner. The architecture is **one shared decoder, thin
+per-host adapters**, handing over at the raw 728-byte MSC frame, with EVS always built by the user (its
+reference code has no redistribution licence). Recommended order and the per-host licence, reach and
+acceptance analysis are in the [upstream desk study](upstream-hosts-2026-12-05.md); the summary:
+
+1. **Shared core + `kcbsd`** in this repository first (no upstream change): `libkcbs-core` (transport, salvage,
+   merge, group/word extraction, G.192/MIME) and `libkcbs-keys` (text-tail solver), plus a source-agnostic
+   live receiver that merges any number of receivers at packet level and feeds a user-built EVS stage.
+2. **KiwiSDR** — recognise KCBS-2 and show a panel notice instead of dead air; fix the DPRK station-list
+   entries; a `--drm-rsci` option for kiwiclient. Largest reach near Korea. [jks-prv/KiwiSDR](https://github.com/jks-prv/KiwiSDR)
+3. **DecDRM** — codec-free group assembly, key solver, Korean text, status and G.192 export in-tree; an EVS
+   loader only if the maintainer agrees. [CasualArclamp/DecDRM](https://github.com/CasualArclamp/DecDRM)
+4. **Dream** — a generic data-unit/stream export and offline finite-file input upstream, then an out-of-tree
+   KCBS plug-in (the shared core plus the user's EVS). Dream is also the demodulator the others embed.
+   [Drm-tools/dream](https://github.com/Drm-tools/dream) (the GitHub repository now exists;
+   [SourceForge](https://sourceforge.net/projects/drm/))
+5. **OpenWebRX+ / OpenWebRX** — a new `kcbs` mode modelled on TETRA, with an external user-installed
+   `kcbs-receiver` binary and an optional once-per-frequency background service.
+   [luarvique/openwebrx](https://github.com/luarvique/openwebrx), [jketterl/openwebrx](https://github.com/jketterl/openwebrx)
+6. **onair** — listed by the project owner as a target; it needs the same desk study the four hosts above
+   received (integration point, licence fit, reach, maintainer) before an integration is designed.
+7. **SDRangel** — optional fifth host: a `modemdrm` KCBS component with an optional `find_package` for the
+   shared core and a user EVS build.
+
+For every host, report the service ID, text-checksum results, and the number of EVS frames supplied to the
+audio decoder. The November examples provide reference packets, frame counts and audio for comparison.
+[Reference decodes](november-2026.md)
+
+Open decisions for the owner (full list in the [desk study](upstream-hosts-2026-12-05.md#open-questions-for-user)):
+the shared-core licence (GPL-2.0-or-later vs the repo's GPL-3.0-only, and which authors must consent); whether
+the first PRs are codec-free and key-free; and when maintainers may be contacted (the desk study made no
+contact and opened no issue).
