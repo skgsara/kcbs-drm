@@ -102,6 +102,9 @@ them to a data branch needs the user's go-ahead.
 ## Added after the probe (2026-12-05)
 
 Nothing above this heading was changed after the probe's recordings began. The probe also used the following:
+- **The whole-session search tool**, `session_search.py`, for the search beyond ±300 s named above. It was
+  committed at `9078d25` (20:33 UTC), during the session. After the run, flat target windows were made unusable
+  in it and in `compare_envelopes.py`.
 - **Addendum A**, a lag-cluster reading for sparse DRM renders. It was written after one DRM segment had been
   seen, and committed at `e640ae9` (22:32 UTC). Its text is the docstring of `drm_lag_cluster.py`.
 - **Later analyses**, all chosen after the data were seen: four independent checks, a session-wide sweep and
