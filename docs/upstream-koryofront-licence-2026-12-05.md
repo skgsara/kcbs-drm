@@ -20,7 +20,8 @@ figure is wrong.)
 **The good news: the single most load-bearing upstream file looks clean.** The text-tail key solver chosen for
 `libkcbs-keys`, `scripts/group_text_keys.py` (429 ln), is self-contained (stdlib + numpy), post-dates KoryoFront's
 Nov-28 snapshot, carries no KF attribution, and uses a distinct per-group method. So does the multi-receiver merge
-`scripts/merge_transports.py` (61 ln, added 2026-12-05). These need only **relicensing consent from this repo's own
+`scripts/merge_transports.py` (61 ln, added 2026-12-05; its merge rule now lives in `scripts/group_store.py`, written
+later the same day as a refactor of that file, so the two carry the same provenance and are treated together). These need only **relicensing consent from this repo's own
 authors** (GPL-3.0-only → GPL-2.0-or-later/MIT), not KoryoFront.
 
 **At risk — the on-path packet-salvage + assembly chain.** These share KoryoFront filenames/functions (inside the
@@ -55,7 +56,7 @@ so reimplementing **from the spec, not from KF source** is feasible and is alrea
    `len=((b0&7)<<4)|(b1&0x0F)`, `seq=b1>>4`, last-flag `b0&0x20`, UTF-16LE, CRC-16, 0x00 pad, 0xBB fill. ~50–80 ln.
 4. **G.192/MIME writer** — already clean; confirm authorship, no rewrite.
 
-`group_text_keys.py` and `merge_transports.py`: no rewrite if confirmed clean — relicensing consent only.
+`group_text_keys.py`, `merge_transports.py` and `group_store.py`: no rewrite if confirmed clean — relicensing consent only.
 
 ## Open questions for the owner (decisions)
 
