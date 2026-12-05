@@ -1,0 +1,106 @@
+VERDICT not_ready
+SUMMARY The audit idea is sound and most of the machinery reproduces: from the spec text alone I re-implemented sections 3.2-3.7 and 4.1 and matched the dev0448 and dev1246 regression rows exactly, the planted control (115 of 120 flagged, d_lo 0.9144, 44 and 56 collateral), the CRC rank table, the cluster-growth curves and the A2 dictionary false-confirm counts. But it is not ready to freeze. (1) The cluster id double counts texts (header toggle bit), so the headline cluster bound is anti-conservative by about a factor of two and the statement that the same text always has the same id is false on dev. (2) The Dec-4 merged row and the role-0 escape (Q5) come from a batch-style audit that the replay spec explicitly replaces; under the replay semantics group 44406886 is correctly keyed and the NF failure disappears. (3) The protocol requirement that role-1 use needs the eight-column margin is not enforced by the receiver code or by the replay spec, while this spec excludes the failing M8 < 5 stratum from every claim. (4) Rounding rule, pooling rule, headline sentence, Uc handling, interface names and a few definitions contradict each other or the sibling spec. All fixes are mechanical except the tier thresholds and the unit of the bound, which go to the owner; after the fixes the dev tables must be regenerated and re-checked by an independent implementation. Evidence file and scripts are under the scratch directory named in evidence_file; nothing sealed, quarantined or clean-room was touched and no git write command was run.
+
+--- change 0 [blocker] 3.3, 0, 2, 5, 7.1, 7.4, Q1
+CLAIM: Cluster id (SHA-256 of the first 12 record bytes) counts the same carousel text twice: header byte b0 bit 7 toggles on every carousel repeat (0x05 / 0x85), so the spec statement that the same text always has the same cluster id is false and N_c, x_c and the headline cluster bound are wrong by about 2x.
+EVIDENCE: dev0448 failing records at counters 43679489, 43679812, 43680135, 43680458, 43680781 (spacing 323) have b0 = 0x85, 0x05, 0x85, 0x05, 0x85 and map to 2 cluster ids although the spec calls them one text. crc_ok records: dev0448 213 distinct ids vs 108 with bit 7 masked vs 107 distinct full texts; dev1246 173 vs 92 vs 92. Audited S5 N_c 209 -> 105 and 173 -> 92; cluster bounds adjudicated / conservative 1.42 / 2.98 -> 2.81 / 4.44 pct (dev0448) and 1.72 / 2.71 -> 3.20 / 5.05 pct (dev1246); Dec-4 merged with replay-semantics keys N_c 78, 3.77 / 7.85 pct. So the saturation floor is about 2.8 to 3.2 pct, not 1.4 pct, and N_c >= 299 is unreachable on a carousel of about 100 texts. Files: clus2.py, clus3.py, run_mask.py in the reviewer scratch directory.
+CHANGE: Define cluster id as SHA-256 of bytes([R[0] & 0x7F]) followed by R[1:12] (or of R[2:12]); delete or restate the sentence that the same text always has the same id; regenerate section 7.1, 7.4, the section 0 finding, Q1 and the zero-failure remarks; add a pre-fixed invariance line to the report (distinct ids among crc_ok records versus distinct full-text hashes of R[2:L+2]) with a fixed rule that a ratio above 1.10 withdraws the cluster-level headline (FB2); owner re-decides the tier thresholds with the corrected floor (see escalate).
+
+--- change 1 [major] 7.1 Dec-4 row, 1.4, Q5, 7.4
+CLAIM: The Dec-4 merged regression row and the role-0 escape of Q5 come from keys made by a batch-style audit (one role-0 decoder call for all candidates, decoder history carried), not by the isolated per-candidate audit that ANALYSIS-SPEC section 3.6 fixes for the replay, so the row cannot be reproduced by a stage-2 run on replay output and Q5 describes an artefact.
+EVIDENCE: Writer causal.py calls role0_flags once over all items and keeps candidate 1 (ks 282946db...) for group 44406886. Isolated audit (my isolated_replay.py, 506 of 552 accepted, equal to ANALYSIS-SPEC 3.10) returns flag 0 for both candidates and so picks candidate 0 (ks 0d6546db...), whose phase-1 block is exactly 16 x 0xBB, whose phase-2 starts with a valid header 05 4c, and whose phase-0 block equals a seed block (status D). Only this group differs from the writer keys. Audit on replay-semantics keys: V 290 D 108 Uc 3 NF 0 N 94 N_c 100 F 0 F_cons 3, cluster 2.95 / 6.16, group 0.74 / 1.92 versus spec NF 1, F 1, F_cons 4, 4.61 / 7.50, 1.18 / 2.27. ANALYSIS-SPEC 3.10 lists 3 differing groups, spec 1.4 says 2.
+CHANGE: Regenerate the Dec-4 merged row from keys produced with the section 3.6 semantics (or drop the row and say so); rewrite Q5 to say that the NF group is the batch-audit history artefact already documented in ANALYSIS-SPEC 3.6, that under the replay it is keyed correctly, and that the open question is whether the 0 in 1,782 bound of protocol section 7 was measured with the history-carrying harness; fix the 2 versus 3 groups statement in 1.4.
+
+--- change 2 [major] 1.2, 1.3, D5, Q3, R3, 10
+CLAIM: The spec premise that role-1 bytes are used only where M8 >= 5.0 is not implemented: the receiver applies role-1 fill to every accepted group, so the stratum S0 (M8 < 5.0), which the spec excludes from every claim and which has the high wrong-key rate, is exactly where shipped role-1 fill is still applied.
+EVIDENCE: scripts/keyed_listen.py keyed_timeline uses ks[11..15] for role-1 ACELP words in every group with accepted True; examples/dec04/scheduler/scheduler.py calls keyed_timeline(..., accepted, 'fill'); ANALYSIS-SPEC section 3.6 says the replay only carries margin8 and S1 uses all accepted groups; grep for M8 gating in scripts, examples/dec04 and examples/dec05/m1-capture finds none. Dev S0 audited wrong 8 of 34 (5/15, 1/10, 2/9) against 0 adjudicated failures in S5; S0 is 1.7 to 2.2 pct of accepted groups, so about 0.4 to 0.5 pct of groups carry a wrong role-1 key unless gated, comparable to the S5 group bound.
+CHANGE: State in the spec that role-1 fill must be applied only when accepted and M8 >= 5.0, name the owner of that receiver and ANALYSIS-SPEC change, and make it a precondition of the audit report; until then R3 must report role-1 words used from S0 groups and the S0 failure counts beside the S5 headline, and the headline sentence must say that the shipped receiver as built also uses S0 groups.
+
+--- change 3 [major] 5, 7.1, 8, 0
+CLAIM: The rounding rule (percentages rounded UP to two decimals) contradicts the spec own zero-failure table and regression table, which are round-to-nearest, so a stage-2 implementation of the rule cannot reproduce 7.1 exactly as 4.2 requires.
+EVIDENCE: Exact zero-failure bounds 4.95076, 2.98067, 1.99048, 0.99691, 0.49971 pct become 4.96, 2.99, 2.00, 1.00, 0.50 under UP versus table 4.95, 2.98, 1.99, 1.00, 0.50; dev0448 cluster adj 1.42314 -> 1.43 (table 1.42), cons 2.98153 -> 2.99 (2.98), group adj 0.29442 -> 0.30 (0.29), cons 1.03194 -> 1.04 (1.03).
+CHANGE: Pick one rule (UP is the safer for a bound) and regenerate every table value and the zero-failure line with it; tier comparisons must use the unrounded bound.
+
+--- change 4 [major] 3.1 versus 5 and W4
+CLAIM: Section 3.1 runs one audit over the whole capture per frequency while section 5 and W4 forbid pooling across sessions; the plan requires at least two nights, so the unit of the bound (per night or per capture and frequency) is contradictory and left to the analyst.
+EVIDENCE: 3.1: one call over the whole capture at that frequency; 5: bounds are never pooled across frequencies, sessions or captures; W4 same; plan section 3 requires at least 2 sessions (nights); protocol section 5 says per capture and per frequency.
+CHANGE: Fix the unit: bound per capture and frequency (all nights in one call, as protocol section 5 says), delete sessions from W4 and section 5, and add per-night counts as a companion table with no bound, or state the opposite; either way N_c is counted once per unit.
+
+--- change 5 [major] 6.5, W1, 2, 6.3 R1
+CLAIM: The fixed headline sentence says this certifies the 16-byte key of audited groups, but audited includes D (dictionary confirm, weak, false-confirm 0.6 to 1.2 pct conditional on a wrong key) and Uc (cleared by attribution, no evidence of its own); W1 allows verified only for status V. D is 27 pct of audited on Dec-4 merged and rises to 40-50 pct when groups are lost.
+EVIDENCE: Dec-4 merged D 107 or 108 of 401 audited; dev0448 D 33 of 1016; loss simulation on dev0448 (iid keep 0.67) D 243-290 of 526-626 audited, V 279-339; A2 reproduces 24 of 19560 and 7 of 11060.
+CHANGE: Make the CRC-only (V plus failures) bound the headline and D, Uc counts and bounds the supplement, or at minimum put V, D, Uc counts inside the headline sentence and replace certifies by CRC-verifies for the V groups and weakly confirms for the D groups; print the D share of audited with every bound.
+
+--- change 6 [major] 3.4, 3.7, 6.5, W6, D1, summary
+CLAIM: The headline uses the adjudicated count in which Uc groups are cleared by the plausibility of another suspect repair; this lowers the headline bound (dev0448 1.42 vs 2.98 pct) using the same language model the audit is claimed to be independent of, and the choice was made after seeing dev data.
+EVIDENCE: All 5 dev0448 Uc groups sit next to S0 W groups at 323-group spacing; planted control: 60 neighbours became Uc, 40 U, 0 became a spurious W, 48 of 48 W repairs equal the original key, PLAUS between -2 and -20 gives identical statuses and -30 turns every W and Uc into U. The control supports attribution on dev but the claimed independence from the language model is false for Uc.
+CHANGE: Headline bound on F_cons, adjudicated beside it (reverse the current order) or print both bounds in the sentence; correct D1 and the summary to say that V is independent of the model and Uc is not; add neighbour-became-W count to the planted-control report.
+
+--- change 7 [major] 3.1, 3.8, 6.3 R3, ANALYSIS-SPEC 6.2
+CLAIM: The audit inputs named in 3.1 are not all in the replay output contract and the names differ: keys npz has margin5 and margin8, no du, no present, no provenance; 3.1 says first copy of each unit wins while ANALYSIS-SPEC 3.3 drops conflicting units and admits only units within the cutoff; M8 belongs to the best candidate while ks may be a later candidate (choice > 0).
+EVIDENCE: ANALYSIS-SPEC 6.2 keys_<kHz>.npz fields counters, ks, accepted, margin5, margin8, choice, t_complete_ns, prev_used; ANALYSIS-SPEC 3.4 record margin_all8 = R2 margin and ks of the chosen candidate; Dec-4 batch keys have choice > 0 in 1 accepted group (44406886).
+CHANGE: Name the exact files and fields (keys_<kHz>.npz plus the admitted merged du saved by the replay), use margin8 and margin5, delete the first-copy-wins sentence, state that the S5 test uses the margin of the best candidate and list groups with choice > 0 in the report.
+
+--- change 8 [major] 10, Q8, 6.6
+CLAIM: No pre-fixed grammar-validity rule: if the record grammar or CRC range differs on the registered capture, a high crc_fail share would be read as key failures (F large) or as a collapse at the analyst discretion after seeing data.
+EVIDENCE: Dev crc_fail share of non-incomplete records is 5 of 428, 1 of 242, 2 of 126; Q8 only says record-state counts are printed so that a collapse is visible; FB1 and FB2 have no numeric trigger for it.
+CHANGE: Add a fixed rule, for example: if crc_ok is below 90 pct of parsed non-incomplete records, or fewer than 30 crc_ok records exist, the audit is reported as grammar-unverified (FB2) and no failure count is published; fix the numbers now from dev.
+
+--- change 9 [major] 3.4 items 5 and 6
+CLAIM: Self-contradiction: item 6 defines NF as not D and in the next sentence says a D group with a near-fill block is NF, not D; precedence list puts D before NF.
+EVIDENCE: 3.4 text; my implementation and the writer prototype both give D precedence, which contradicts the sentence.
+CHANGE: Choose one rule (recommend NF before D, because B refutes A2) and state it in the precedence list and in item 6; rerun the regression to show no dev change.
+
+--- change 10 [minor] 3.7
+CLAIM: Ambiguity: when a repair changes column 0 of the header block, is L (and nb) re-derived or held fixed.
+EVIDENCE: Spec says only that the repair is CRC-valid iff R recomputed has a matching CRC; both the writer and my implementation hold L fixed.
+CHANGE: State that L and nb are held fixed during repair.
+
+--- change 11 [minor] 1.1, 10, 4.3
+CLAIM: The premise that text-tail key bytes ks[11..15] are the masks of role-1 j0..j4 is what turns a CRC result into a statement about role-1 bytes, but it is not in the list of unverified items and the codec-gate false-alarm rate on V groups is not used to check it on the registered capture.
+EVIDENCE: Section 10 lists header grammar, independence, coverage; evidence for the mapping is only Tier C dev rates (right key 0.4 pct flagged versus 33 pct for wrong ks[13]) and Tier D for ks[11], ks[12].
+CHANGE: Add the mapping to section 10 and fix in advance a threshold on the Tier C rate among V groups (dev 0.4 pct for ACELP) above which the certifies-bytes-12-15 sentence is withdrawn.
+
+--- change 12 [minor] 7.4
+CLAIM: Exposure drop percentage does not match the spec own word breakdown.
+EVIDENCE: dev0448 words V 2411, D 210, Uc 19, N 349 of 2989: dropping all but V and D is 368 words = 12.3 pct, spec says 11; the other five percentages (6, 20, 19, 11, 42) check out.
+CHANGE: Correct 11 to 12 or state which statuses are dropped.
+
+--- change 13 [minor] header, 7, 9 evidence path
+CLAIM: The frozen spec cites a non-durable scratch path and uncommitted prototypes, and stage 2 is required to reproduce 7.1 from gitignored work/ data and keys from an uncommitted prototype.
+EVIDENCE: Header cites /tmp/claude-0/.../role1truth/evidence.txt and final5.py, control5.py, causal.py; work/devsets, work/reflabel are gitignored.
+CHANGE: Commit the evidence table (CSV of per-group statuses for the three dev rows) under examples/dec05/m1-capture/results/ and cite it; state which keys files stage 2 regenerates its regression from.
+
+--- change 14 [minor] 5, 4.1, R1
+CLAIM: The S-bound assumes real wrong keys are detected at the planted rate, but real errors are LM-plausible and not uniform over S5, and nothing in the report says so; 4.1 reports only planted groups ending Uc, not neighbours turning W.
+EVIDENCE: Planted keys are random in bytes 12-15 and drawn uniformly over S5; 7 of 8 planted groups whose baseline status was N were still flagged through the near-fill path.
+CHANGE: Add the assumption to W3 and to the R1 table note, forbid quoting the S-bound without it, and add neighbour-became-W to the control table.
+
+--- change 15 [minor] 3.4, 3.9, 4.1, 6.3, 6.6
+CLAIM: Edge cases undefined: idle listed last in precedence but excluded from all statuses; whether idle groups can be planted; coverage and tiers when zero groups are accepted; FB3 text for the incomplete control has no k and n; R4 phases present is constant (all accepted groups have 3 phases) and the 30 min block has no anchor; R3 refers to a replay use list that does not exist; R8 does not say whether edge windows count.
+EVIDENCE: Spec text; ANALYSIS-SPEC 3.3 complete_in requires all three phases and 1.4 excludes edge windows from coverage.
+CHANGE: Put I first in the precedence, exclude idle from the plant list, define coverage as undefined and the tier as not measured at zero accepted, give FB3 an incomplete wording, anchor the 30 min blocks at the capture start in UTC, derive R3 from du mode bytes, and say that R8 uses non-edge windows only.
+
+--- change 16 [minor] 6.4, Q1, 9
+CLAIM: Tier realism: coverage >= 0.80 and N_c >= 59 depend strongly on the loss pattern, and no runtime budget is stated.
+EVIDENCE: Loss simulation on dev0448 (throwaway, reviewer seed 12345): iid keep 0.67 coverage 0.68-0.79, N_c 89-121; iid keep 0.45 coverage 0.31-0.45, N_c 27-47 (below 59); bursty loss (mean bad run 20) coverage 0.84-0.87. My vectorised audit takes 1 s (dev1246) to 6 s (dev0448) including localisation; the control re-runs the audit once per frequency.
+CHANGE: State the coverage and N_c outcomes the owner should expect, add a one-line runtime budget (audit and control under 2 min per frequency per 10000 groups, vectorised repair search) and keep the tier thresholds fixed only after the owner answers Q1.
+
+RECHECKS
+ - "Independent implementation of 3.2-3.7 from the spec text (audit_spec.py): dev0448 S5 acc 1163 V 978 D 33 W 0 U 0 Uc 5 NF 0 N 147 aud 1016 N_c 209 F 0 F_cons 5, bounds 1.42 / 2.98 cluster and 0.29 / 1.03 group (unrounded 1.42314 / 2.98153 / 0.29442 / 1.03194): REPRODUCES; dev1246 acc 610 V 553 D 23 Uc 1 N 33 aud 577 N_c 173, 1.72 / 2.71 and 0.52 / 0.82: REPRODUCES; S0 rows (20 acc V 10 W 5 N 5; 12 acc V 7 D 2 W 1 N 2) REPRODUCE."
+ - "Dec-4 merged row with the writer causal keys: V 290 D 107 Uc 3 NF 1 N 94 N_c 101 F 1 F_cons 4, 4.61 / 7.50 and 1.18 / 2.27, V-only 291 / 100 / 4.66 / 1.62: reproduces with those keys, but NOT with keys from the ANALYSIS-SPEC 3.6 isolated audit (only group 44406886 changes; row becomes D 108 NF 0 N_c 100 F 0 F_cons 3, 2.95 / 6.16 and 0.74 / 1.92)."
+ - "Planted-error control from 4.1 text (seed 20261205, 60 per set): 115 of 120 flagged, 5 blind, 0 left V or D, d_lo 0.9144, by kind 31/32, 42/45, 42/43, collateral 44 and 56: REPRODUCES; extra: 48 of 48 W repairs equal the original key, neighbours 60 Uc, 40 U, 0 spurious W."
+ - "Cluster growth dev0448 54, 108, 206, 206, 209 and dev1246 36, 68, 126, 173, 173, mean groups per cluster 4.86 and 3.34: REPRODUCES, but the cluster id itself is defective (distinct texts 105 and 92; see change 1)."
+ - "CRC syndrome rank of column errors in a six-block L=92 record: 16 for six patterns, 15 for a1 {0,1} and a2 {4,5}, for columns 6, 7 and 6+7: REPRODUCES."
+ - "A2 dictionary false-confirm: dev0448 24 of 19560 keys (24 of 1956 pairs), dev1246 7 of 11060: REPRODUCES. M8 selectivity 8 wrong of 34 (5/15, 1/10, 2/9): REPRODUCES."
+ - "Zero-failure bounds 4.95076, 2.98067, 1.99048, 0.99691, 0.49971 pct: numerically right but they contradict the stated UP rounding (4.96, 2.99, 2.00)."
+ - "PLAUS sensitivity: identical W/U/Uc for -2 to -20 on both dev sets, cliff at -30 (W and Uc become U); exposure percentages: five of six match, dev0448 11 should be 12.3; fill-share check: no sign that audited groups favour fill-containing groups."
+ - "Not re-run: Tier C codec-gate rates (decoder time), Dec-4 per-recording rows, shuffled-key unit test."
+
+ESCALATE
+ - "Owner (with Mythos if wanted): with the corrected cluster definition the saturation floor on a carousel of about 100 texts is about 2.8 to 3.2 pct at zero failures, so the bounded tier (N_c >= 299) is unreachable and N_c >= 59 needs 59 distinct texts; decide whether to keep cluster level and the thresholds, lower them by a numbered amendment, or report group level, and whether a different night carries different texts (unmeasured)."
+ - "Owner: M1 receiver must apply the eight-column margin M8 >= 5.0 before using role-1 bytes (protocol section 7) but neither keyed_listen.py, the scheduler nor ANALYSIS-SPEC does; decide who changes it and whether S0 role-1 use is allowed."
+ - "Owner: the spec attaches no decision rule to the audit (W8, Q2); either pre-commit a rule for default-on role-1 fill before the first block is analysed or state that the read-out is outside M1 and will be decided post hoc."
+ - "Mythos: can the dictionary confirm D (weak, 0.6 to 1.2 pct false-confirm conditional on a wrong key, 27 pct of audited on Dec-4 merged) enter a headline, or only the CRC-only bound; is cluster-level independence acceptable when the same text occurs under several group alignments (102 of 105 dev0448 texts) and failures depend on the window."
+ - "Mythos or owner: protocol section 7 quotes 0 errors in 1,782 labelled and calls the gate history-free; the batch harness carries decoder state across groups (group 44406886 flips) while the replay audit is isolated, so the two are different decision functions; was the sealed-TEST figure measured with the history-carrying harness."
+ - "Owner and Mythos (already Q4): single CRC-16 trial per record is acceptable only with the pre-fixed grammar-validity gate requested in change 9."
