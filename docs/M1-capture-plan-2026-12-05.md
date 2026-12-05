@@ -11,7 +11,7 @@ the streams alongside when up, more than one night. **Window, site and antenna a
 > questions; the answers and what this plan did with them are in §7, the listening-session and monitoring designs are
 > §8–§9. The owner then (a) signed off revision 2, (b) agreed the §8 aggregation rule as suggested, and (c) said yes
 > to the §10 scout. **Frozen by this sign-off** (the plan's stated proposals, adopted unchanged): the §3 programme
-> rule and thresholds, the playout deadline **D = 4 s after the group's last data unit arrives** (§5; inside the protocol's 3–5 s; it affects analysis only, not
+> rule and thresholds, the playout deadline **D = 4 s after the group's last data unit arrives** (§5; **owner confirmed this definition, 2026-12-05**; inside the protocol's 3–5 s; it affects analysis only, not
 > recording, and is the one value the sign-off did not name, so it was flagged; **the owner then agreed it
 > explicitly**, 2026-12-05), the §8 listening
 > design and rule, the §9 watcher, the committer bound dropped. Everything the registered blocks need is therefore
