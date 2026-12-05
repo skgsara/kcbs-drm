@@ -44,3 +44,30 @@ metrics mis-rank these arms. Rank by ear alone.
 
 **Next after your rankings:** the real-content gap-only estimator-vs-conceal listen (Mythos point 3 — the
 one that actually decides whether the estimator ever comes back), then the M1 protocol freeze.
+
+## Results (owner, blind, 2026-12-05)
+
+Scored blind, mapping revealed after. Raw rankings and metrics: [`relisten_results.json`](relisten_results.json).
+
+| | owner's ranking, decoded | metric order (LSD) |
+|---|---|---|
+| Excerpt 1 (seashore) | **near = ref** > commit (≥?) conceal **>>>** broken | ref 0 < near 2.15 < commit 8.68 < conceal 9.43 < broken 24.4 |
+| Excerpt 2 (nov27) | **near (≥?) ref** > conceal > commit **>>>** broken | ref 0 < near 2.24 < commit 8.82 < conceal 9.02 < broken 19.26 |
+
+1. **Floor: passed.** `broken` clearly last both times, and the near-perfect pair clearly above the fallback
+   pair. The listen resolves coarse differences.
+2. **Fine end: not resolved.** `ref` vs `near` (exact vs 12 % scattered single-frame erasure with EVS PLC)
+   was a tie in excerpt 1 and leaned *toward* `near` in excerpt 2. Either such losses are inaudible or the
+   listen is coarse there; either way, differences of that size are below this listen's resolution. The
+   first listen's "exact ≈ f1 ≈ f0.5" therefore cannot be read as perceptual equivalence.
+3. **Deployable committer vs conceal: no reliable audible benefit.** Excerpt 1 slight, uncertain preference
+   for `commit`; excerpt 2 a preference for `conceal`. The metric favoured `commit` by < 1 LSD both times.
+   Consistent with the pricing (~2–3 points). **The committer stays off by default for M1.**
+4. **Pattern (hypothesis, two listens):** the ear prefers clean concealment to partly-wrong content — the
+   estimator (guessed content) ranked worst in listen 1, the committer (exact early bytes + random tail)
+   ranked ≤ conceal in excerpt 2. To be tested on real content, gap stretches only, before the estimator is
+   retired.
+
+**Consequences for the M1 freeze:** every listening check must embed a hidden reference and a floor anchor
+as a validity check, "not worse" passes on `≈`, and the fine end is out of scope for listening. Limitations:
+one listener, two excerpts, syn-dev content.

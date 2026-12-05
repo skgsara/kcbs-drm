@@ -78,6 +78,11 @@ the rest, conceal (the measured carousel top-up is small, and guessing is worse 
 
 - **Owner-confirmed:** estimator off by default; conceal > estimator by ear on the syn-dev-with-pattern
   listen (not yet the real-content gap-only test).
+- **Blind re-listen (owner, 2026-12-05;
+  [`RELISTEN.md`](../examples/dec05/music/listen/RELISTEN.md#results-owner-blind-2026-12-05)):** floor anchor
+  clearly last (listen resolves coarse differences); exact vs 12 %-erasure **not** separated (fine end out of
+  listening's resolution); the **deployable committer gave no reliable audible benefit over conceal** (split,
+  one excerpt each way) → **committer stays off by default.**
 - **Established:** the frozen per-group solver is the live baseline (~90 % of received on clean captures,
   history-independent → ~flat, no warm-up ramp).
 - **Small / deprioritized:** carousel rescue (XOR-link 2–7 %, already "dropped" per the Dec-1 memo).
