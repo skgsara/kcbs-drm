@@ -19,13 +19,14 @@
     opening (about 3 s) or in the test window (4–7 s), the DRM ran a few seconds after KCBS-3 on air; that is
     not shown.
     - In the stronger post-hoc matcher, 36 of the 37 informative windows (at least 20% good slots) match. They
-      come from both receivers and cover 10.5 min of distinct air time, with gaps of at most 3.4 min and the
-      same lag on both sides of each gap.
-    - 29 of those windows have their best lag over the whole stream (±9,000 s) inside the 8 s near-live band,
-      and 7 more at its 3,554.24 s repeat. Chance is about 0.001 per window.
+      come from both receivers and cover 10.1 min of distinct air time, with gaps of at most 3.4 min. In 13 of
+      the 15 gaps the lag is the same on both sides; the other two hold lag steps.
+    - 29 of those windows have their best lag over the whole stream (about 9,065 s of lags) within the same
+      2.4 s (174.54–176.90 s), and 7 more 3,554.24 s from it. That is far beyond chance wherever such a band
+      falls.
     - After the review, 35 of 36 weaker windows (10–20% good slots) also match, with none against Pyongyang FM.
-      They move the start back to 22:00:02–22:00:41 (07:00 KST). The last earlier window, at 21:51:24, matched
-      nothing.
+      They move the first matched window back to 22:00:02–22:00:41 (07:00 KST). The join itself lies between
+      21:51:24, a window that matched nothing, and 22:00:41.
     - The lag ranged over 2.4 s (174.54–176.91 s), stepping by up to 1.7 s at item junctions. At one junction
       (22:14:24–22:14:56) the DRM, with good reception, carried neither KCBS-3's material nor 6100 kHz's for
       about 30 s.
@@ -44,7 +45,7 @@
     - There are about 17 minutes of informative windows (20:05–20:16 and 20:38–20:59, and one window at
       21:17:05), and 31 more weak windows.
     - None matched either stream at the 22:00 lags, and none matched like 22:00 (r ≈ 0.9 at a stable lag)
-      anywhere within ±300 s, apart from one shared item (at 20:56).
+      anywhere within ±300 s, apart from one weakly supported shared item (at 20:56).
     - 20:16–20:38 and 20:59–21:17 have no informative window.
     - The DRM aired single recorded items that Pyongyang FM or KCBS-3 aired at other times. Each one repeats
       in consecutive windows at one lag.
@@ -56,7 +57,8 @@
     55.80 and 55.92 s), apart from 45 s at 22:16:19–22:17:04. This includes the plan's only "carrying" reading
     (Edogawa's AM segment at 22:10:23).
   - At other times it shared shorter stretches (up to about 7 minutes) with KCBS-3 or Pyongyang FM, at
-    stream-stamp lags from about −43 to +60 min. The −55 Hz detector adds one more, at +102 min.
+    stream-stamp lags from about −43 to +60 min. The −55 Hz detector adds one more, on Edogawa only, at +102 min
+    (unconfirmed: JL1EDU's windows then do not show it).
   - **The KCBS stream carried no programme at all** (a constant −61 dBFS idle floor), so the expected KCBS
     match could not be tested.
 - **The DRM against the 6100 kHz AM directly, with no stream involved:** at 22:03–22:26 the AM ran 118.69 s,
@@ -68,12 +70,15 @@
     - 6100 kHz (taken as KCBS) aired it too, two minutes later.
     - At one junction the DRM did not carry KCBS-3's material for about 30 s. At 07:26:18 KST it left KCBS-3 at
       the same point in the programme where 6100 kHz left it.
+    - 6100 kHz did not carry the first three minutes: its match begins at the content junction near 22:06
+      (AM 22:05:13), while the DRM's begins by content 22:03.
     - KCBS-3 and Pyongyang FM show the same kind of offsets during the broadcast-day opening they share.
-    - So a programme that several channels air from 07:00 KST fits at least as well as a relay of the third
-      programme.
+    - So a programme that several channels air in this half hour, each joining or leaving at item boundaries,
+      fits at least as well as a relay of the third programme.
   - **None of the three paths is a fixed-delay copy of another.** Between the two airings of the repeated
     item, the DRM's lag against KCBS-3 changed by about 102 s and 6100 kHz's by about 17 s. So the AM − DRM
-    delay changed by about 85 s, with no stream involved.
+    offset changed by about 85 s: 35.5 s at 21:18, from two lags against the same KCBS-3 airing (so the
+    stream's own timing cancels), and 120.9 s measured directly at 22:15.
   - **It is not a full-time relay.** In the tested windows of 05:05–06:17 KST the DRM carried a programme
     found on neither the KCBS-3 nor the Pyongyang FM stream live. Whether that was its own programme or KCBS's
     could not be tested.
@@ -177,9 +182,11 @@
     0.2 s reached at most 2–3 windows. The observed clusters are 6–46 windows (by receiver and window
     length). No draw reached 4 windows in any group (p < 0.001), but the six groups overlap, and the two
     segments were chosen after the match was seen.
-  - A statistic that needs no band: 29 of the 37 informative windows at 22:01–22:26 have their best lag over
-    the whole stream (±9,000 s) inside the 8 s near-live band, and 7 more at its 3,554.24 s repeat. Chance is
-    about 0.001 per window.
+  - A statistic that does not rest on the band's null: 29 of the 37 informative windows at 22:01–22:26 have
+    their best lag over the whole stream (about 9,065 s of lags per window) within the same 2.4 s
+    (174.54–176.90 s), and 7 more 3,554.24 s from it. An 8 s band fixed in advance would catch a uniformly
+    spread best lag with chance about 0.001 per window. This band was set from these lags, but 29 of 37 inside
+    2.4 s is far beyond chance wherever the band falls.
   - Against the time-reversed stream, the best r has a median of 0.31.
 - **Both receivers, at the same UTC.** Both decode the same signal, so their agreement is a timing check, not a
   second sample.
@@ -205,7 +212,8 @@ window in the 20:05–21:19 row (21:18:02) matches KCBS-3 at 74.40 s, outside th
   p ≤ 0.01, about the 1.2 expected by chance. None repeats in a neighbouring window.
   - Pyongyang FM at 179.09 s (20:05:30, r 0.51), the lag of the opening's Pyongyang FM matches;
   - Pyongyang FM at 172.05 s (20:07:44, r 0.21);
-  - KCBS-3 at 179.69 s (20:45:58, r 0.57), whose best lag is −2,578 s on both streams.
+  - KCBS-3 at 179.69 s (20:45:58, r 0.57), whose best lag is about −2,577 s on both streams (−2,577.78 and
+    −2,576.11 s).
 - Calls with r below about 0.6 are not evidence of identity: the 8 s-band null also passes material that is
   merely similar.
 
@@ -237,17 +245,17 @@ from each other.
 
 **In the tested windows of 20:05–21:17** the DRM carried something else.
 - **Reception was no worse where it counts.**
-  - 15 of the 58 informative windows had at least the matched span's median of 31% good slots.
+  - 15 of the 57 informative windows had at least the matched span's median of 31% good slots.
   - In the matched span, 8 of the 9 informative windows with under 26% good slots matched, and so did 35 of
     the 36 weaker ones.
-  - In this hour the same matcher found the shared items below at r 0.81–0.93, so the renders here can be
-    matched.
-- **The windows cover about 17 of the 74 minutes** (20:05–20:16 and 20:38–20:59, and one window at 21:17:05),
+  - In this hour the same matcher found the shared items below at r 0.78–0.93 in all but one window (0.60),
+    so the renders here can be matched.
+- **The windows cover about 17 of the 72 minutes** (20:05–20:16 and 20:38–20:59, and one window at 21:17:05),
   with 31 weaker windows in the same stretches. 20:16–20:38 and 20:59–21:17 have no informative window.
 - **The first minutes are the tail of the opening.** JL1EDU's eight windows at 20:05:30–20:07:44 had 40–50%
   good slots. Their best r against either stream, at any lag, was 0.18–0.55, at lags that change from window
   to window. Against Pyongyang FM, six of them fall in the stream's PDT 20:04–20:11, the end of the shared
-  opening (shared until KCBS-3 PDT 20:08:37), at r 0.18–0.24: similar material, not a relay.
+  opening (shared until KCBS-3 PDT 20:08:37), at r 0.18–0.23: similar material, not a relay.
 
 **Relays at other delays (after the review).** The near-live band favours finding a relay at the 22:00–22:26
 delay only. So each informative window also got its best r within ±300 s, with a null from 600 s bands far
@@ -265,15 +273,17 @@ in consecutive windows at one lag. A repeat on the other receiver at the same ai
 both receivers decode the same signal.
 - **Pyongyang FM:**
   - +2,210.26 s at 20:37:42–20:38:20 (two consecutive windows on each receiver, r 0.81–0.92);
-  - +5,805.50 s at 20:52:41–20:55:33 (both receivers, r 0.82–0.87);
+  - +5,805.50 s at 20:51:05 and 20:52:22–20:55:33 (13 windows: ten consecutive on JL1EDU, two on Edogawa and
+    one at 20:51:05; r 0.78–0.92);
   - +6,523.66 s at 20:14:35–20:16:30 (Edogawa, five windows, r 0.84–0.87).
 - **KCBS-3:**
-  - −281.67 s at 20:56:12–20:56:50 (JL1EDU, two windows, r 0.92 and 0.60);
+  - −281.67 s at 20:56:12–20:56:50 (JL1EDU, two windows, r 0.92 and 0.60; weakly supported, since the second
+    window is at r 0.60);
   - +2,814.79 s at 20:46:36–20:47:14 and 20:48:12 (JL1EDU, three windows, r 0.81–0.93);
   - +74.40 s at 21:17:50–21:24:14, the repeated item below.
 - **Single windows with no neighbour at the same lag are not listed.** The best r over a whole stream has no
-  null of its own, and single windows with pauses reach 0.84–0.93 by chance. For example, JL1EDU 20:56:12
-  reaches 0.92 against KCBS-3 and 0.84 against Pyongyang FM, at unrelated lags.
+  null of its own, and single windows can reach about 0.84 by chance: JL1EDU 20:56:12 reaches 0.84 against
+  Pyongyang FM at +4,994.93 s, a lag no other window shares.
 
 They look like recorded items reused across channels.
 
@@ -386,7 +396,8 @@ The lag here is AM time minus DRM time (`am-kcbs3-drm` and `timing` checks).
     - This holds in the eight files in which the receiver kept frame sync, so that record index and counter
       stay locked (`checks/timing/t1b_records.json`). They span JL1EDU 19:59–20:10, 20:41–20:58 and
       22:01–22:30, and Edogawa 19:59–20:16, 20:39–20:44 and 22:08–22:27.
-    - Every lag change from 22:02 to 22:24 falls inside them; the one at about 22:00:30 does not.
+    - Every lag change from 22:02 to 22:21:45 DRM UTC (content 22:05–22:24) falls inside them; the one at about
+      22:00:30 does not.
     - Counter jumps come only in whole 1.2 s groups, so this rules them out.
     - The other files lost frame sync and give no usable value (`checks/timing/t1d_sdc_out.txt`).
   - **I/Q timestamps:** clean, apart from the one fault below.
@@ -427,17 +438,19 @@ The lag here is AM time minus DRM time (`am-kcbs3-drm` and `timing` checks).
   - Between the two airings of the repeated item (21:18 and 22:15), the DRM's lag against KCBS-3 changed by
     about 102 s and 6100 kHz's by about 17 s. The DRM aired the item 3,451.9 s apart, 6100 kHz 3,537.3 s and
     KCBS-3 3,554.24 s (from the lags).
-  - The AM − DRM delay changed by about 85 s between the airings (implied 35.5 s, measured 120.9 s). That
-    change involves no stream, so a step in the stream's own delay cannot explain it.
+  - The AM − DRM offset changed by about 85 s between the airings. The 35.5 s at 21:18 comes from two lags
+    against the same KCBS-3 airing, so the stream's own timing cancels in it, and the 120.9 s at 22:15 was
+    measured with no stream. A step in the stream's delay cannot explain the change.
 - **One receiver fault.** JL1EDU's 6100 kHz file from 21:00:58 lost about 0.945 s of samples at 21:12:06–08:
   its timestamps jump by a net 0.945 s while the sample count runs on without a break (the receipt lists six
   jumps). For the rest of that file its AM time is 0.945 s early.
 - **How the paths line up in time:**
   - The stream reaches us about 30 s after the DRM. Its stamps lead the receive time by about 146.8 s, and
     176.75 − 146.8 ≈ 30.
-  - If 6100 kHz was live, the DRM ran about 3 s behind it at the 20:00 opening: 2.7–3.6 s, from windows
-    covering the same moments, on both streams. The pairs are KCBS-3 180.03 − 176.39 s at 19:59:52, and
-    KCBS-3 185.21 − 182.54 s and Pyongyang FM 181.22 − 178.54 s at about 20:02:35.
+  - If 6100 kHz was live, the DRM ran about 3 s behind it at the 20:00 opening. Two pairs of windows covering
+    the same moments give 2.7 s (KCBS-3 185.21 − 182.54 s and Pyongyang FM 181.22 − 178.54 s, at about
+    20:02:35). A third gives 3.6 s, but its DRM window matched at only r 0.52 (KCBS-3 180.03 − 176.39 s, at
+    19:59:52).
   - The test-window anchor (6100 kHz against KCBS-3 at +181.19 s, four hours earlier) gives 4–7 s. Either is in
     the range of DRM coding delay.
   - Neither shows that the AM was live: it ran 119–121 s behind the DRM at 22:05–22:28, and about 35 s behind
@@ -456,7 +469,8 @@ The lag here is AM time minus DRM time (`am-kcbs3-drm` and `timing` checks).
 ## What this does and does not show
 
 - **Shows, on one morning:**
-  - The DRM aired the KCBS-3 stream's programme near-live from 07:00 KST (22:00:02–22:00:41 UTC) until
+  - The DRM aired the KCBS-3 stream's programme near-live from 07:00 KST at the latest (first matched windows
+    22:00:02 and 22:00:41 UTC; there is no window at 21:51:43–22:00:02, so it may have started earlier) until
     07:26:18 KST. Its match then ended, with good reception, at the same point in the programme (stream time
     about 22:29:15) where 6100 kHz's match ended two minutes later. The DRM did not follow KCBS-3 past it.
   - At 06:17–06:24 KST the DRM aired a recorded item that KCBS-3 aired twice, at a lag about 102 s different
@@ -474,8 +488,8 @@ The lag here is AM time minus DRM time (`am-kcbs3-drm` and `timing` checks).
       before 22:00 only the weak envelope search compared the DRM with 6100 kHz.
     - Two readings remain open. The DRM may have taken the third programme's feed for this half hour, or the
       DRM, the third programme and 6100 kHz may each have aired a common programme.
-    - Three observations fit the second reading at least as well: the junction at 07:14 KST, the common end at
-      07:26 KST, and the repeated item's different spacings.
+    - Four observations fit the second reading at least as well: the junction at 07:14 KST, 6100 kHz's later
+      start, the common end at 07:26 KST, and the repeated item's different spacings.
   - **Anything about KCBS's own programme.** The KCBS stream was idle. 6100 kHz is taken as KCBS here, but two
     carriers were on 6100 kHz in the test window and the detectors cannot separate them.
   - **Whether Koryo Front's labels are right.** "KCBS-3" is the site's label, not checked here.
@@ -484,9 +498,10 @@ The lag here is AM time minus DRM time (`am-kcbs3-drm` and `timing` checks).
 - **Selection:**
   - The near-live band (172–180 s), the matcher, the 20% rule and the re-checks all came after the
     22:01–22:26 match had been seen. The 74.40 s band came after a reviewer pointed at one window.
-  - Not every statistic depends on the band. 29 of the 37 informative windows at 22:01–22:26 have their best
-    lag over the whole stream inside the 8 s band, and 7 more at its 3,554.24 s repeat; chance is about 0.001
-    per window. The weak windows repeat this: 27 of 36 in the band and 8 more at the repeat.
+  - Not every statistic depends on the band's null. 29 of the 37 informative windows at 22:01–22:26 have their
+    best lag over the whole stream within the same 2.4 s, and 7 more 3,554.24 s from it, far beyond chance
+    wherever such a band falls. The weak windows repeat this: 27 of 36 within 174.53–176.90 s and 8 more at the
+    repeat.
   - The 20:05–21:17 "no match" reading uses the same band, which favours finding a relay at the 22:00–22:26
     delay only. The ±300 s re-check found no relay-like match at another delay there, apart from the repeated
     item at 21:18. Its null, though, is lenient at low r and diluted where KCBS-3 repeats material.
@@ -498,7 +513,8 @@ Nothing registered. Listener v3 stays frozen.
 
 **KCBS-3 as a reference.** Under PLAN.md, a stream that carries the DRM programme becomes the candidate
 reference for a new capture test. KCBS-3 carried it here, but only part of the time, at a lag that steps by up
-to 1.7 s at item junctions, and an hour earlier at a lag about 102 s different. A protocol that used it would
+to 1.7 s at item junctions; an hour earlier the two shared only one recorded item, at a lag about 102 s
+different. A protocol that used it would
 need these, all fixed in advance:
 - a per-window carriage check, with this matcher, its near-live band and its null;
 - a local lag search of about ±2 s for each window;
