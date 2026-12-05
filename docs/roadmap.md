@@ -93,11 +93,12 @@ In priority order; the research detail and gates are in the [IQ-only roadmap](iq
    estimator (LSD ~55 concealed → ~10) **did not survive the ear**: the owner ranked `conceal` **above** both
    estimator arms (`hybrid` bad, `estimator` worst), while committed arms (f0.5/f1) were good. Both metrics
    mis-ranked the fallbacks; per Mythos's Q8 rule the ear wins — the estimator lowers spectral distance while
-   sounding worse. The replacement is **progressive key accumulation + conceal**
-   ([`gap-strategy-2026-12-05.md`](gap-strategy-2026-12-05.md)): a received-unkeyed group is held in a latency
-   buffer and promoted to role-0-exact if the ~4.7-min text carousel confirms its key (clean-capture ceiling
-   ~97 %), else **concealed**; missing groups → PLC. Quality rises with time-on-frequency — a tunable
-   latency/quality knob (live seconds ~30–55 % → buffered ~5 min ~80 %+ → offline ~97 %).
+   sounding worse. The replacement is **conceal, not estimate**
+   ([`gap-strategy-2026-12-05.md`](gap-strategy-2026-12-05.md)): a received-unkeyed group is **concealed**;
+   missing groups → PLC. Keying reality that sizes this: the frozen per-group solver already keys ~90 % of
+   *received* groups live, in seconds, no carousel (history-independent → ~flat, no warm-up ramp); carousel
+   rescue is a small top-up (measured XOR-link 2–7 %, already deprioritized). So **coverage — never-received
+   groups — is the real limiter, and item 5's multi-receiver merge is the lever, not single-receiver dwell.**
 
 ## Upstream contribution
 
