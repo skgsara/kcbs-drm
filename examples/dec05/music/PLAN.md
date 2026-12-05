@@ -35,6 +35,13 @@ Definitions used throughout:
   `0xF8` frames are transient; `docs/handoff-review-2026-11-30.md:104`). The proxy is validated
   against the probe-derived control (below); if it misses the control badly the LR columns are
   reported as proxy-only and E1-HQ reruns them once the probe is rebuilt.
+  - **Correction (post-run, 2026-12-05, from the independent review; does not change any kill rule):**
+    the direction above is wrong. The controls show the `0xF8` proxy **under-counts** true LR frames by
+    ~2% (accepted ≥9-LR groups 506/504/501 vs the memo's 513/518/512), because some LR frames are
+    `0xF9/0xFA` non-transient, not because `0xF8` is a superset. So the H-columns slightly **under-count**
+    and `CEIL` is not a strict upper bound on the HQ axis. The 0.3% transient figure is about `0xF8`
+    frames only and does not bound the `0xF9/0xFA` LR frames the proxy misses. The kill threshold
+    (T6 ∪ H9 < 70% on both DEV) is unchanged.
 
 ---
 

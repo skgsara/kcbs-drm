@@ -12,7 +12,9 @@ sealed contrib/ tree is not touched.  Gate frames (TCX20 without ctx-HM): read e
 roles 0-1 with the TCX20 probe after de-masking j0..j10 (role 0) / j0..j4 (role 1); for
 roles 2-3 the ctx-HM flag is not readable, so two columns are given -- CEIL (ctx-HM = 0, every
 TCX20 frame a gate frame) and EST (the group's roles 0-1 ctx-HM rate applied).  HQ LR frames
-use the clear 0xF8 count as an upper-bound proxy until the HQ probe is rebuilt.
+use the clear 0xF8 count as a proxy until the HQ probe is rebuilt; it UNDER-counts true LR frames
+by ~2% (some LR frames are 0xF9/0xFA non-transient), so the H-columns slightly under-count and the
+CEIL column is not a strict upper bound on the HQ axis.
 """
 import argparse
 import json

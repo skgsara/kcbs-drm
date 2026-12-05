@@ -17,20 +17,23 @@ hidden music words.
 - **est** column: roles 2–3 ctx-HM is not readable (its bits sit in masked `j0`), so gate frames
   there are estimated as `n_tcx × (1 − r)`, with `r` the group's roles-0–1 ctx-HM rate.
 - **ceil** column: roles 2–3 assume no ctx-HM (`r = 0`); an upper bound.
-- **HQ LR frames** use the clear `0xF8` count as a proxy (the HQ probe is not yet rebuilt); it is
-  marginally conservative — see controls — so H-columns slightly under-count.
+- **HQ LR frames** use the clear `0xF8` count as a proxy (the HQ probe is not yet rebuilt); it
+  **under-counts** true LR frames by ~2% (some LR frames are `0xF9/0xFA` non-transient — see
+  controls), so the H-columns slightly under-count.
 
-## Controls (all reproduce)
+## Controls
 
-| control | memo / MAP | here |
-|---|---|---|
-| role 0 = share of music words | 25.0% (both) | **25.0% / 25.0%** (exact) |
-| role-0 ≥6-gate role-fraction, all accepted groups | 49.3% / 25.3% (3205 / 6140) | **47.2% / 24.4%** |
-| groups with ≥9 LR frames, accepted, roles 1/2/3 | 513 / 518 / 512 of 1,805 | **506 / 504 / 501** of 1,805 |
+| control | memo / MAP | here | gap |
+|---|---|---|---|
+| role 0 = share of music words | 25.0% (both) | 24.99% / 25.00% | exact to rounding |
+| role-0 ≥6-gate role-fraction, all accepted groups | 49.3% / 25.3% (3205 / 6140) | 47.2% / 24.4% | ~2 pts / ~1 pt low |
+| groups with ≥9 LR frames, accepted, roles 1/2/3 | 513 / 518 / 512 of 1,805 | 506 / 504 / 501 of 1,805 | ~2% low |
 
-The `0xF8` LR proxy lands ~1.5% below the probe-derived LR count (a few LR frames are `0xF9/0xFA`
-non-transient), so it is a slight under-count, not an over-count. Gate counting matches the MAP
-once the denominator is **all accepted groups** (the MAP's), not TCX-bearing roles only.
+The role-0 share reproduces exactly; the gate-fraction and ≥9-LR controls land ~1–2% low. The `0xF8`
+LR proxy lands ~2% below the probe-derived LR count because some LR frames are `0xF9/0xFA`
+non-transient (the proxy **under-counts** — it is not a superset of LR, so the `CEIL` column is not a
+strict upper bound on the HQ axis). Gate counting matches the MAP once the denominator is **all
+accepted groups** (the MAP's), not TCX-bearing roles only.
 
 ## Result
 
@@ -43,8 +46,21 @@ Share of hidden music words in a gate-eligible (role, family), weighted by trans
 | Dec-4 merged 22:00 | 6140 | 3,467 | 0.264 | 0.271 | **0.535** | 0.576 | — |
 
 (The Dec-4 22:00 hour is largely speech; its 3,467 music words make its ceiling indicative, not
-decisive. T6 and H9 are near-disjoint — a role's frames tend to be one family — so the union is
-close to additive.)
+decisive. T6 and H9 are disjoint by construction — T6 counts only TCX20 words, H9 only HQ words — so
+the union is exactly their sum.)
+
+**Base note (important).** These shares are **word-shares** (weighted by transform words). The commit
+requirement they are compared against — the memo's "70–80% of hidden role-GROUPS exact" — is stated in
+**role-groups**, a different base. Measured as a role-group fraction, eligibility is only ~47% (3205) /
+~32% (6140) at ≥6 gate frames (the `control_role0_ge6gate_frac_allaccepted` control). The word-share is
+higher because gate-eligible roles carry more music words than ineligible ones, and this base switch is
+why the word-share ceiling overshoots the memo's ~45–65% / 30–45% forecast. Read the 86/66/53% as "share
+of **audible music** that sits in an eligible role," and the ~47/32% as "share of **roles**." Both are
+ceilings; neither is an achievable recovery rate.
+
+**Harder-role ceiling.** For the roles-2–3-appropriate thresholds (T8 ∪ H13, ≥8 gate / ≥13 LR), the
+word-share ceiling is 73% (3205) / 41% (6140) — so at 6140 even the ceiling for the hard thresholds is
+below the 70% line. See `union_T8_H13` in `census.json`.
 
 ## Verdict against the pre-registered kill rule
 
