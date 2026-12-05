@@ -198,8 +198,8 @@ a low-pass anchor) are in OQ8.
 Constants: WG = 8 groups, MIN_SEP = 25 groups, MIN_S1 = 4, TR_MIN = 0.80, GAP_MIN = 60 words, FILL_MIN = 12 slots,
 N_EX = 20, MIN_PER = 3, MAX_PER = 8, P_MAX = 6, N_EX_MIN = 12.
 
-6.1 Units of selection. A programme is a pair (frequency, programme) taken from `labels_<kHz>.json`, all music-labelled
-programmes (the programmes list of coverage rows, labels TCX-heavy, HQ-heavy, mixed). Frequencies are never pooled.
+6.1 Units of selection. A programme is a pair (frequency, programme) taken from `labels_<kHz>.json`: every programme whose
+label begins with `music-` (music-TCX-heavy, music-HQ-heavy, music-mixed; the labels of `mode_mix`). Frequencies are never pooled.
 Programme counter span [c_lo, c_hi] = ceil((start_epoch - T_REF) / 1.2) + C_REF for `start_utc`, c_lo + 250 * windows - 1.
 
 6.2 Eligible window. A start counter c0 with c_lo <= c0 and c0 + 7 <= c_hi such that, for the 8 groups c0 .. c0 + 7:
@@ -209,8 +209,8 @@ Programme counter span [c_lo, c_hi] = ceil((start_epoch - T_REF) / 1.2) + C_REF 
 3. at most one group is S5;
 4. the first group c0 is S1;
 5. at least MIN_S1 = 4 groups are S1;
-6. transform share >= TR_MIN: the words of class HQ or TCX20 over all words of the units that exist (held) in the 8
-   groups, divided by the number of those words, is at least 0.80 (the excerpt is music, not a speech stretch inside a
+6. transform share >= TR_MIN: the words of class HQ or TCX20 over all words of the in-time units in the 8 groups,
+   divided by the number of those words, is at least 0.80 (the excerpt is music, not a speech stretch inside a
    programme).
 
 6.3 Quantities computed from replay output without listening (these are the "concentrated on gap stretches where the
@@ -324,7 +324,8 @@ sittings; no equaliser. Recorded in the answer notes (section 10).
 
 9.1 Trials. N = number of excerpts (20 by default). Test trials: T-C (S vs C) and T-E (S vs E), one of each per excerpt,
 2 N in all. Validity trials, fixed numbers: VF-S 4 (S vs FLOOR(S)), VI 6 (S vs S), VF-R 4 (REF vs FLOOR(R)),
-VR 6 (REF vs S_dev). Total 2 N + 20 = 60. Two sittings of N + 10 = 30 trials. If G is enabled (OQ2) T-G adds N more trials
+VR 6 (REF vs S_dev). Total 2 N + 20 = 60. Two sittings of N + 10 = 30 trials (about 25 s per trial: two clips of 9.6 s plus the decision, so
+about 13 minutes per sitting). If G is enabled (OQ2) T-G adds N more trials
 (80, two sittings of 40). Null T-C trials stay in the list (they are the identical pairs of the C half) so that the list
 does not depend on which pairs turn out null.
 
@@ -376,8 +377,8 @@ then VF-S in the order of perm[:4]; VI in the order of perm[4:10]; VF-R in the o
    never sent to the owner). Commit only `sha256(key.json)` and the sha256 of each kit zip, in
    `results/listen/custody.json`. NO hash of any arm array, G.192 stream or span decode is committed before the last
    sitting is saved (a hash of an arm array would unblind a clip by hashing: this is exactly what the first GAPONLY
-   kit commit exposed, see `gaponly_listen.py` WAV_POLARITY; here the per-clip dither makes payloads unique and the
-   rule keeps those hashes out of git until after scoring).
+   kit commit exposed, per the comment on WAV_POLARITY in the working-tree `gaponly_listen.py` and commit 4fc06b78 it
+   names; here the per-clip dither makes payloads unique and the rule keeps those hashes out of git until after scoring).
 4. Send the kit to the owner as files (no repository copy). No wav or flac under a tracked directory (B11).
 5. Sittings. Two, separated by at least 1 hour (a day is better); each in one go, volume fixed. The first answer of each
    trial is final.
@@ -552,7 +553,7 @@ frozen default is (a).
 
 OQ4. The agreed aggregation rule (a > s fails, ties ignored) is very noise sensitive at n = 5 to 8. Keep it, or adopt a
 tolerance (FAIL iff a >= s + 2)? At n = 7 the false-fail rate per programme and alternative at noise 0.10 is 0.23 (rule) vs
-0.035 (tolerance 2); over 3 programmes and 2 alternatives 0.79 vs about 0.2; power against a strong true preference
+0.035 (tolerance 2); over 3 programmes and 2 alternatives 0.79 vs about 0.19 (from 1 - (1 - 0.035)^6, independence assumed); power against a strong true preference
 0.95 vs 0.86, against a weak one 0.72 vs 0.48 (FC8). The rule is the owner's (plan section 8, 2026-12-05); it is NOT changed here.
 Recommendation: keep it for now, print the calibration of 11.5, and decide by the pilot's r_hat (OQ7): if the owner's
 identical-pair noise exceeds 5 %, adopt tolerance 2. Cost of keeping: a likely listed fail that needs a second look;
@@ -630,7 +631,9 @@ FC7 supply on a rough real night (Dec-4 merged pair, speech content, so only the
 1287 groups: S1 506, S2 46, S5 266, S6 469): 196 eligible windows, 21 selectable at MIN_SEP 25 (16 with gap >= 60), 102
 eligible with gap >= 60, longest run of consecutive complete groups 23. Variants: no S5 allowed 134 / 17 / 13; last group
 also S1 124 / 17 / 13; MIN_S1 3 134 / 17 / 13; MIN_SEP 40 196 / 15 / 13; MIN_SEP 8 / 12 / 16: 37 / 31 / 27 selectable. Supply is
-thin on a rough night: about one selectable window per minute of airtime.
+thin on a rough night: about 0.8 selectable windows per minute of airtime (21 in 25.7 minutes). In this check S5 groups
+count 20 gap words each (the held-unit counts of the real replay output were not available), which does not change the
+test gap_words >= 60.
 
 FC8 properties of the aggregation rule (no data; exact sums): fail iff a > s, ties ignored. Per programme and alternative, n = 5 / 7 /
 10: noise 0.10 (each side 0.05): 0.186 / 0.229 / 0.275; noise 0.33: 0.344 / 0.369 / 0.391; random 3-way answers 0.395 / 0.410 / 0.424;
@@ -654,8 +657,9 @@ FC11 trial builder and scorer prototypes (synthetic excerpts 7 / 7 / 6 with 5 nu
 197 attempts (cap 200,000); deterministic and salt-dependent. Simulated listeners: ideal (S always better than E, ties
 elsewhere) VALID, all programmes PASS; E better than S in every T-E trial VALID, all programmes FAIL; always tie DISCARD
 (G1 and G2 fail); random answers DISCARD. Validity gate pass probability under ASSUMED listener models (not measured):
-honest 0.934, lazy-honest 0.520, sloppy 0.415, always tie 0.000, random 0.000, always first 0.000 (thresholds 7/8, 3 and 1, a third of
-the identical pairs).
+honest 0.934, lazy-honest 0.520, sloppy 0.415, always tie 0.000, random 0.000, always first 0.000 (thresholds as in 11.2:
+7 of 8, REF at least 3 and S_dev at most 1 of 6, at most a third of six identical pairs; the listener models are my
+assumptions, not data).
 
 FC12 render timing and causality (dev0448, S-proxy, 8 random windows): decoding from 10 groups of lead-in instead of from the span
 start changes the window in 6 of 8 windows (rms difference up to 9.9 LSB; error energy median -35.8 dB of the window, one
@@ -701,22 +705,30 @@ listen and whether the volume was fixed. Do not edit the answers after the file 
 
 ## Appendix B. key.json (sealed until the answers are committed)
 
-`{ "session", "salt", "seed", "spec_sha256", "selection_sha256", "replay_report_sha256": {kHz: sha256}, "pins": {...},
-"policy": {"shipped": true|false (false = PROXY), "config", "v3_model_sha256"},
-"excerpts": [ {id, frequency_khz, programme_start_utc, c0, statuses, gap_words, fill_slots, rank, replaced_for,
-e_gain, l_s_db, l_e_db} ],
-"panel": [ {id, source, source_sha256, start_group, q_r} ],
-"trials": [ {trial, sitting, position, kind, excerpt_or_panel_id, programme, clip1_arm, clip2_arm, ref_first, null,
-clip_serials: [k1, k2]} ] }`
+```
+{ "session", "salt", "seed", "spec_sha256", "selection_sha256", "replay_report_sha256": {kHz: sha256}, "pins": {...},
+  "policy": {"shipped": true | false (false = PROXY), "config", "v3_model_sha256"},
+  "excerpts": [ {id, frequency_khz, programme_start_utc, c0, statuses, gap_words, fill_slots, rank, replaced_for,
+                 e_gain, l_s_db, l_e_db} ],
+  "panel":    [ {id, source, source_sha256, start_group, q_r} ],
+  "trials":   [ {trial, sitting, position, kind, excerpt_or_panel_id, programme, clip1_arm, clip2_arm, ref_first,
+                 null, clip_serials: [k1, k2]} ] }
+```
 
 ## Appendix C. listen-result.json (scorer output, deterministic)
 
-`{ "status": INCOMPLETE | DISCARD | VALID, "reason", "key_sha256", "answers_sha256", "voids", "validity": {G1: {n1, c1,
-vfs, vfr, pass}, G2: {ref, sdev, tie, pass}, G3: {n_id, pref, pass}}, "r_hat": {value, upper95}, "programmes": [ {frequency_khz,
-programme_start_utc, label, minutes, thin, n_excerpts, C: {verdict, n, shipped, alt, tie, null_trials, p_noise_fail}, E:
-{verdict, n, shipped, alt, tie, p_noise_fail}, programme_verdict} ], "alt_preferences": [ {trial, sitting, position,
-excerpt, frequency_khz, programme_start_utc, alternative, c0, statuses, gap_words, fill_slots, e_gain, l_s_db, l_e_db} ],
-"condition2_listen": NOT_MEASURED | FAIL | PASS, "qualifiers": [...], "total_excerpts", "position_bias": {first_share_among_non_tie} }`
+```
+{ "status": "INCOMPLETE" | "DISCARD" | "VALID", "reason", "key_sha256", "answers_sha256", "voids",
+  "validity": {"G1": {n1, c1, vfs, vfr, pass}, "G2": {ref, sdev, tie, pass}, "G3": {n_id, pref, pass}},
+  "r_hat": {value, upper95},
+  "programmes": [ {frequency_khz, programme_start_utc, label, minutes, thin, n_excerpts,
+                   "C": {verdict, n, shipped, alt, tie, null_trials, p_noise_fail},
+                   "E": {verdict, n, shipped, alt, tie, p_noise_fail}, programme_verdict} ],
+  "alt_preferences": [ {trial, sitting, position, excerpt, frequency_khz, programme_start_utc, alternative, c0,
+                        statuses, gap_words, fill_slots, e_gain, l_s_db, l_e_db} ],
+  "condition2_listen": "NOT_MEASURED" | "FAIL" | "PASS", "qualifiers": [...], "total_excerpts",
+  "position_bias": {first_share_among_non_tie} }
+```
 
 ## Appendix D. File layout
 
