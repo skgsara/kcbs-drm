@@ -11,7 +11,7 @@ the streams alongside when up, more than one night. **Window, site and antenna a
 > questions; the answers and what this plan did with them are in §7, the listening-session and monitoring designs are
 > §8–§9. The owner then (a) signed off revision 2, (b) agreed the §8 aggregation rule as suggested, and (c) said yes
 > to the §10 scout. **Frozen by this sign-off** (the plan's stated proposals, adopted unchanged): the §3 programme
-> rule and thresholds, the playout deadline **D = 4 s** (inside the protocol's 3–5 s; it affects analysis only, not
+> rule and thresholds, the playout deadline **D = 4 s after the group's last data unit arrives** (§5; inside the protocol's 3–5 s; it affects analysis only, not
 > recording, and is the one value the sign-off did not name, so it was flagged; **the owner then agreed it
 > explicitly**, 2026-12-05), the §8 listening
 > design and rule, the §9 watcher, the committer bound dropped. Everything the registered blocks need is therefore
@@ -132,7 +132,7 @@ the owner ever wants the committer on by default, that is a dedicated later capt
 |---|---|---|
 | two-receiver merge in the scheduled path | in progress this session (`scripts/group_store.py`) | M1's gap rule assumes it |
 | soft-combining decision | in progress (`examples/dec05/soft-combining/`, +10 % kill) | decides whether cells must be recorded/shipped |
-| **causal replay at a stated playout deadline** | **not built** | M1 is a *live* receiver at 3–5 s: the replay must key with `prev_unit` only (live-map: same accepted set on JL1EDU, 1 byte of ks[14] differs), stop at deadline D, count late groups as concealed. Freeze D (proposal 4 s) |
+| **causal replay at a stated playout deadline** | **not built** | M1 is a *live* receiver at 3–5 s: the replay must key with `prev_unit` only (live-map: same accepted set on JL1EDU, 1 byte of ks[14] differs), stop at deadline D, count late groups as concealed. **D = 4 s, measured from the arrival of the group's last (phase-2) data unit at the first-arriving receiver** (arrival = recording clock of the unit's last frame + Dream's emission delay of about 0.4–0.8 s, from the packet timing). It is NOT measured from the group's air time T(c): phase 2 cannot arrive before about T(c)+4.2–5.0 s (live-map README), so a 4 s limit from T(c) would conceal every group. Any later data (a second receiver, a late key) is used only if it arrives within D of that moment |
 | three-number coverage scorer per class | not built | received / keyed given received / committed given keyed |
 | role-0-as-hidden truth runner | exists on dev (`examples/dec05/music/ea/freetruth_role0.py`) | freeze on this capture's format |
 | committer + truth-deleted pools | exists on dev (`ea/`) | needed only for §4 |
