@@ -7,10 +7,10 @@ leaves to "freeze before the capture" is frozen by a commit that precedes the fi
 is input: capture both receivers at once, one music-heavy and one speech period chosen from the clear mode bytes,
 the streams alongside when up, more than one night. **Window, site and antenna are owner inputs.**
 
-> **Sign-off status to confirm.** The repository records the M1 protocol as frozen by owner sign-off on 2026-12-05
-> (commits `9ae1c02`, `536a79d`; night handoff item 1 "DONE"). The brief for this session described it as awaiting
-> sign-off. I treated the repository as authoritative for *planning*, which is reversible; I will not start a recording
-> or change the frozen text on that basis. Please confirm.
+> **Sign-off status: confirmed.** The repository records the M1 protocol as frozen by owner sign-off on 2026-12-05
+> (commits `9ae1c02`, `536a79d`; night handoff item 1 "DONE"). The session brief described it as awaiting sign-off;
+> the owner then confirmed in this session that they signed off, so the brief's wording was stale. That confirms the
+> **protocol freeze only**. This capture plan is still a draft: no recording starts until the owner answers §7.
 
 ## 1. What the capture must deliver
 
@@ -104,7 +104,7 @@ only, with the owner's go-ahead).
 
 ## 7. Decisions for the owner
 
-1. Confirm the M1 freeze/sign-off status above.
+1. (Resolved: the owner confirmed the M1 freeze sign-off in this session.)
 2. Bands (6140 only, or 6140 + 3205), the nightly windows and number of nights, and whether the two sites stay JL1EDU + Edogawa.
 3. The selection thresholds in §3 and the playout deadline D (§5).
 4. Whether to pursue the committer bound (§4) at all, given the committer ships off.
