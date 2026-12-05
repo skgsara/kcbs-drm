@@ -98,3 +98,13 @@ probe. Listener v3 stays frozen.
 
 No raw recording or stream audio is committed. The recordings stay in `work/` (gitignored). Packing
 them to a data branch needs the user's go-ahead.
+
+## Added after the probe (2026-12-05)
+
+Nothing above this heading was changed after the probe's recordings began. The probe also used the following:
+- **Addendum A**, a lag-cluster reading for sparse DRM renders. It was written after one DRM segment had been
+  seen, and committed at `e640ae9` (22:32 UTC). Its text is the docstring of `drm_lag_cluster.py`.
+- **Later analyses**, all chosen after the data were seen: four independent checks, a session-wide sweep and
+  the re-checks that followed a review. They are described and marked in [probe-2000.md](probe-2000.md).
+
+Results: [probe-2000.md](probe-2000.md). They are development results and decide nothing.
