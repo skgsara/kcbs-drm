@@ -5,6 +5,8 @@
     work/venv311/bin/python examples/dec05/soft-combining/soft_dec04.py sanity
     work/venv311/bin/python examples/dec05/soft-combining/soft_dec04.py run        # the four pairs, both runs
     work/venv311/bin/python examples/dec05/soft-combining/soft_dec04.py aggregate  # tables, bootstrap, kill statement
+    work/venv311/bin/python examples/dec05/soft-combining/soft_dec04.py crosscheck # plain-set recomputation of the pooled counts
+    work/venv311/bin/python examples/dec05/soft-combining/soft_dec04.py supplement-iterations  # not in PLAN.md
 
 The frozen pieces are composed, never edited: drm_diversity.read_site / map_blocks / soft_candidates / resolve_row,
 drm_row_alignment.witnessed_pairs, drm_msc_cells.combine / decode and the repo's ordinary parser
@@ -870,13 +872,61 @@ def supplement_iterations(decoder, iterations=(1, 2, 4)):
     return report
 
 
+def crosscheck():
+    """Recompute the pooled unit counts with plain set arithmetic straight from the files, without the helpers above.
+
+    Both-covered is re-derived per unit from the receipts (no covered_counters); SOFT, U2 and U1 are plain sets of
+    coordinates read from the salvage outputs; the result must equal results/headline.json exactly.
+    """
+    receipts = load_receipts()
+    headline = json.loads((RESULTS / "headline.json").read_text())
+    out = {}
+    for listname in LISTS:
+        total = Counter()
+        for pid, (jl, edo) in PAIRS.items():
+            spans = [receipt_span(receipts[jl]), receipt_span(receipts[edo])]
+
+            def inside(key):
+                t = T_REF + (key[0] - C_REF) * 1.2
+                return all(t + 2.0 >= a and t + 5.0 <= b for a, b in spans)
+
+            def coordinates(path):
+                z = np.load(path)
+                return {(int(c), int(p)): bytes(d) for c, p, d in zip(z["counters"], z["phases"], z["du"])
+                        if inside((int(c), int(p)))}
+
+            u1 = {**coordinates(FULL / jl / "rx/transport/data_units.npz"), **coordinates(FULL / edo / "rx/transport/data_units.npz")}
+            soft = {}
+            hard = {}
+            for tag in ("left-jl", "left-edo"):
+                soft.update(coordinates(OUT / pid / tag / listname / "soft/transport/data_units.npz"))
+                hard.update(coordinates(OUT / pid / tag / listname / "hard/transport/data_units.npz"))
+            soft_all, hard_all = {**soft, **u1}, {**hard, **u1}
+            total["covered_units_u1"] += len(u1)
+            total["soft"] += len(soft_all)
+            total["gained_over_u1"] += len(set(soft_all) - set(u1))
+            total["gained_over_u2"] += len(set(soft_all) - set(hard_all))
+            total["byte_disagreements_with_u1"] += sum(u1[k] != soft[k] for k in set(u1) & set(soft))
+            total["complete_groups_u1"] += len({c for c, _ in u1 if all((c, q) in u1 for q in range(3))})
+            total["complete_groups_soft"] += len({c for c, _ in soft_all if all((c, q) in soft_all for q in range(3))})
+        pooled = headline["lists"][listname]["pooled"]
+        expected = dict(covered_units_u1=pooled["units"]["u1"], soft=pooled["units"]["soft"],
+                        gained_over_u1=pooled["gained_over_u1"], gained_over_u2=pooled["gained_over_u2"],
+                        byte_disagreements_with_u1=0, complete_groups_u1=pooled["groups"]["u1"],
+                        complete_groups_soft=pooled["groups"]["soft"])
+        out[listname] = dict(recomputed=dict(total), headline_json=expected, equal=dict(total) == expected)
+    out["all_equal"] = all(v["equal"] for v in out.values())
+    return out
+
+
 def jsonable(obj):
     return json.loads(json.dumps(obj, default=str))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("validate-nov28", "sanity", "run", "aggregate", "supplement-iterations"))
+    parser.add_argument("command", choices=("validate-nov28", "sanity", "run", "aggregate", "crosscheck",
+                                                  "supplement-iterations"))
     parser.add_argument("--decoder", type=Path, default=DECODER)
     parser.add_argument("--only", nargs="*", help="pair ids (p1..p4) for `run`")
     args = parser.parse_args()
@@ -891,6 +941,10 @@ def main():
         (RESULTS / "sanity-u1c-vs-u1.json").write_text(json.dumps(jsonable(report), indent=1) + "\n")
         print(json.dumps({n: (r["cold_units"], r["full_units"], r["msc_identical"]) for n, r in report.items()
                           if isinstance(r, dict)}))
+    elif args.command == "crosscheck":
+        report = crosscheck()
+        (RESULTS / "crosscheck.json").write_text(json.dumps(jsonable(report), indent=1) + "\n")
+        print(json.dumps(report["all_equal"]), json.dumps({k: v["recomputed"] for k, v in report.items() if k != "all_equal"}))
     elif args.command == "supplement-iterations":
         report = supplement_iterations(args.decoder.resolve())
         (RESULTS / "supplement-mlc-iterations.json").write_text(json.dumps(jsonable(report), indent=1) + "\n")

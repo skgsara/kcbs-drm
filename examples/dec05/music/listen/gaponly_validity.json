@@ -1,0 +1,125 @@
+{
+ "note": "build-time validity checks of the gap-only kit (no metrics); arm audio SHA-256 are over the int16 clip bytes, keyed by ARM name; they do not reveal the clip names",
+ "all_ok": true,
+ "checks": {
+  "E1": {
+   "V5_source_sha256_equals_pin": true,
+   "V6_stock_decode_with_delay_cmp_equals_stored_clean_pcm": true,
+   "V4_rebuilt_arms_bit_identical": true,
+   "V7_estimator_partition_invariant": true,
+   "V1_outside_stretches_bit_identical_to_REF": true,
+   "V2_non_REF_arms_differ_inside": true,
+   "V2_non_REF_arms_pairwise_distinct": true,
+   "V8_no_rail_samples": true,
+   "V8_rail_samples_by_arm": {
+    "REF": 0,
+    "CONCEAL": 0,
+    "ESTIMATOR": 0,
+    "NEAR": 0,
+    "FLOOR": 0
+   }
+  },
+  "E2": {
+   "V5_source_sha256_equals_pin": true,
+   "V6_stock_decode_with_delay_cmp_equals_stored_clean_pcm": true,
+   "V4_rebuilt_arms_bit_identical": true,
+   "V7_estimator_partition_invariant": true,
+   "V1_outside_stretches_bit_identical_to_REF": true,
+   "V2_non_REF_arms_differ_inside": true,
+   "V2_non_REF_arms_pairwise_distinct": true,
+   "V8_no_rail_samples": true,
+   "V8_rail_samples_by_arm": {
+    "REF": 0,
+    "CONCEAL": 0,
+    "ESTIMATOR": 0,
+    "NEAR": 0,
+    "FLOOR": 0
+   }
+  },
+  "E3": {
+   "V5_source_sha256_equals_pin": true,
+   "V6_stock_decode_with_delay_cmp_equals_stored_clean_pcm": true,
+   "V4_rebuilt_arms_bit_identical": true,
+   "V7_estimator_partition_invariant": true,
+   "V1_outside_stretches_bit_identical_to_REF": true,
+   "V2_non_REF_arms_differ_inside": true,
+   "V2_non_REF_arms_pairwise_distinct": true,
+   "V8_no_rail_samples": true,
+   "V8_rail_samples_by_arm": {
+    "REF": 0,
+    "CONCEAL": 0,
+    "ESTIMATOR": 0,
+    "NEAR": 0,
+    "FLOOR": 0
+   }
+  },
+  "E4": {
+   "V5_source_sha256_equals_pin": true,
+   "V6_stock_decode_with_delay_cmp_equals_stored_clean_pcm": true,
+   "V4_rebuilt_arms_bit_identical": true,
+   "V7_estimator_partition_invariant": true,
+   "V1_outside_stretches_bit_identical_to_REF": true,
+   "V2_non_REF_arms_differ_inside": true,
+   "V2_non_REF_arms_pairwise_distinct": true,
+   "V8_no_rail_samples": true,
+   "V8_rail_samples_by_arm": {
+    "REF": 0,
+    "CONCEAL": 0,
+    "ESTIMATOR": 0,
+    "NEAR": 0,
+    "FLOOR": 0
+   }
+  },
+  "V3_files": {
+   "count": 20,
+   "one_size": true,
+   "size_bytes": [
+    1536044
+   ],
+   "one_mtime": true,
+   "one_format": true,
+   "format": [
+    [
+     1,
+     2,
+     32000,
+     768000,
+     "NONE"
+    ]
+   ],
+   "one_header": true,
+   "no_two_clips_identical": true,
+   "no_other_files_in_kit": true
+  }
+ },
+ "arm_audio_sha256": {
+  "E1": {
+   "REF": "bb2c2ef54d3726bd4a55c91010decfe4055d8dc0ef3e8fb0685c97b55228374a",
+   "CONCEAL": "3988529c457699577948efa4a016c65ab369972a85b5c5736165a8c20e924d83",
+   "ESTIMATOR": "ae8387e7cbc3e80b3730613edd0a749d09c2af8a459f514bf6ad49b5f3ebba95",
+   "NEAR": "67c3729ccb6a9c6ba2c81175aa0a17254ee442fc2e1225ab7aeaaa27e531a72f",
+   "FLOOR": "bad709f659cce9d13b54ce7af16905b88ede239dd08ad1ba04ee7b9106eb6d02"
+  },
+  "E2": {
+   "REF": "fa4aa3aeb8425eca09420a12708466e0cd3b64dfcd9f1f4f8107a8e47a68463f",
+   "CONCEAL": "4a5339c98865423f8e8b5e9b09b6f014e749ee9ed59cbf31c833e4186ee28b06",
+   "ESTIMATOR": "49861b55e2e26824fabaa6de174ffbdd1d051ffe99906a0a5fd3383b9116033d",
+   "NEAR": "f7a71bdf7f921e2a010704b350b0a833c867492de3f87c44f13a0ea6fb1a96c9",
+   "FLOOR": "07725bdc7ac055c2db5a53ee761cb18dab82ff8d387169093add56c20e52e966"
+  },
+  "E3": {
+   "REF": "636c96144e338101852a19c5d14b326660af8940165a5d76c02e9775679194ee",
+   "CONCEAL": "f252d8ce6c3ba0aee6ede939b72ec3429978f7c36c3706eb9dc9db1c20b24feb",
+   "ESTIMATOR": "b3141819c6582c393ee29f2357d5ce42aaf18a664767a6b66ef9caf30e117529",
+   "NEAR": "0e07e22be0687cdfcc8db9a06bbedcd7e218f368a82601288434fefcb37d6c55",
+   "FLOOR": "2ee33fc63973965b6ac204a10597e9fa97579c572f623c3b6eb46a48808cfe8f"
+  },
+  "E4": {
+   "REF": "23ac810a766616c88f8ef8bb2b662b33e98fb548b5bd65d1afa1bbccd1193690",
+   "CONCEAL": "71225988270efb8312bb655a574d157331edc82eb3d418a72b7e8488a0209416",
+   "ESTIMATOR": "35c6904b47018d8a093eedaf7e11652798cd1a45d999672eb0cb7caaddb7a511",
+   "NEAR": "8163f17705a4cee07aa1a14f79b7e0f3389f55059a9ac365c8993e3165bfb916",
+   "FLOOR": "aa5aa066dec3e549ed24fd4f0b13597ed457ef4836e2331c2608c86cf5eed04b"
+  }
+ }
+}

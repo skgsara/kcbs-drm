@@ -1,0 +1,335 @@
+/* SPDX-License-Identifier: GPL-3.0-only
+ *
+ * test_core_c.c -- hand-built vectors for the KCBS-2 L1 core. Clean-room, derived from
+ * core/SPEC.md: every expectation below is written from the SPEC rule it cites, not
+ * from any other implementation.
+ */
+#include "kcbs_core.h"
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+static int failures, checks;
+
+#define CHECK(cond) do { checks++; if (!(cond)) { failures++; \
+    fprintf(stderr, "FAIL %s:%d: %s\n", __FILE__, __LINE__, #cond); } } while (0)
+
+/* ---- builders (SPEC section 2) ---- */
+
+static uint32_t lcg_state = 12345;
+static uint8_t rnd(void)
+{
+    lcg_state = lcg_state * 1664525u + 1013904223u;
+    return (uint8_t)(lcg_state >> 24);
+}
+
+static void put_crc(uint8_t *pkt)
+{
+    uint16_t c = kcbs_crc16(pkt, 180);
+    pkt[180] = (uint8_t)(c >> 8);
+    pkt[181] = (uint8_t)c;
+}
+
+/* random data unit with the given phase and (phase 0) counter, valid unit CRC */
+static void make_du(uint8_t du[716], unsigned phase, uint32_t counter)
+{
+    unsigned i;
+    uint16_t c;
+    for (i = 0; i < 716; i++)
+        du[i] = rnd();
+    du[1] = (uint8_t)((phase << 4) | (du[1] & 15));
+    if (phase == 0) {
+        du[664] = (uint8_t)(counter >> 24); du[665] = (uint8_t)(counter >> 16);
+        du[666] = (uint8_t)(counter >> 8);  du[667] = (uint8_t)counter;
+    }
+    c = kcbs_crc16(du, 714);
+    du[714] = (uint8_t)(c >> 8);
+    du[715] = (uint8_t)c;
+}
+
+static void make_rec(uint8_t rec[728], const uint8_t du[716])
+{
+    unsigned k;
+    for (k = 0; k < 4; k++) {
+        rec[182 * k] = kcbs_packet_header[k];
+        memcpy(rec + 182 * k + 1, du + 179 * k, 179);
+        put_crc(rec + 182 * k);
+    }
+}
+
+static void damage(uint8_t rec[728], unsigned k)   /* make packet k fail its CRC */
+{
+    rec[182 * k + 1 + 7] ^= 0x10;
+}
+
+static int pool_state(kcbs_pool *p, uint32_t c, unsigned ph)
+{
+    size_t i;
+    for (i = 0; i < p->n; i++)
+        if (p->e[i].counter == c && p->e[i].phase == ph)
+            return p->e[i].state;
+    return -1;
+}
+
+static int push(kcbs_source *s, const uint8_t *rec, size_t len)
+{
+    return kcbs_source_push(s, rec, len);
+}
+
+/* ---- tests ---- */
+
+static void test_crc(void)
+{
+    const uint8_t kat[9] = { '1', '2', '3', '4', '5', '6', '7', '8', '9' };
+    uint8_t du[716], rec[728];
+    CHECK(kcbs_crc16(kat, 9) == 0xD64E);          /* SPEC 2.1: poly 1021, init FFFF, xorout FFFF */
+    CHECK(kcbs_crc16(kat, 0) == 0x0000);
+    make_du(du, 1, 0);
+    CHECK(kcbs_du_crc_ok(du));
+    du[100] ^= 1;
+    CHECK(!kcbs_du_crc_ok(du));
+    make_du(du, 0, 7);
+    make_rec(rec, du);
+    CHECK(kcbs_packet_crc_ok(rec) && kcbs_packet_crc_ok(rec + 182) &&
+          kcbs_packet_crc_ok(rec + 364) && kcbs_packet_crc_ok(rec + 546));
+    damage(rec, 2);
+    CHECK(!kcbs_packet_crc_ok(rec + 364));
+}
+
+static void test_inspect(void)
+{
+    uint8_t du[716], rec[728];
+    kcbs_rec_info in;
+    make_du(du, 0, 0x01020304u);
+    make_rec(rec, du);
+    kcbs_inspect(rec, 728, &in);
+    CHECK(in.usable && in.intact && in.pkt_ok == 15 && in.has_phase && in.phase == 0 &&
+          in.has_counter && in.counter == 0x01020304u);
+    kcbs_inspect(rec, 727, &in);                 /* SPEC 4.2: length != 728 is unusable */
+    CHECK(!in.usable && !in.intact);
+    rec[182 * 1] = 0x55;                         /* wrong header on a CRC-good packet */
+    put_crc(rec + 182);
+    kcbs_inspect(rec, 728, &in);
+    CHECK(!in.usable);
+    make_rec(rec, du);
+    rec[182 * 1] = 0x55;                         /* wrong header but the CRC is not recomputed: packet is bad */
+    kcbs_inspect(rec, 728, &in);
+    CHECK(in.usable && in.pkt_ok == 0x0D);       /* packet 1 is simply CRC-bad */
+    make_rec(rec, du);
+    du[3] ^= 1;                                  /* unit CRC wrong, all packets good */
+    make_rec(rec, du);
+    kcbs_inspect(rec, 728, &in);
+    CHECK(!in.usable && in.pkt_ok == 15);
+    make_du(du, 3, 0);                           /* phase nibble 3 is a valid record with phase 3 */
+    make_rec(rec, du);
+    kcbs_inspect(rec, 728, &in);
+    CHECK(in.usable && in.phase == 3);
+    make_du(du, 1, 0);
+    make_rec(rec, du);
+    damage(rec, 0);
+    kcbs_inspect(rec, 728, &in);
+    CHECK(in.usable && !in.has_phase && in.pkt_ok == 0x0E);
+}
+
+static void test_runs_and_pool(void)
+{
+    uint8_t du[3][716], rec[3][728], r0b[728];
+    kcbs_pool pool;
+    kcbs_source src;
+    kcbs_pool_summary sum;
+    unsigned ph;
+
+    /* 0/1/2 intact (rule B): three units, one baseline group */
+    kcbs_pool_init(&pool);
+    kcbs_source_init(&src, &pool);
+    for (ph = 0; ph < 3; ph++) { make_du(du[ph], ph, 500); make_rec(rec[ph], du[ph]); }
+    for (ph = 0; ph < 3; ph++) CHECK(push(&src, rec[ph], 728) == KCBS_OK);
+    CHECK(kcbs_pool_finish(&pool, &sum) == KCBS_OK);
+    CHECK(sum.units == 3 && sum.complete_groups == 1 && sum.baseline_groups == 1 && sum.extra_groups == 0);
+    CHECK(src.stats.records_assigned == 3);
+    kcbs_pool_free(&pool);
+
+    /* 1/2 alone: nothing */
+    kcbs_pool_init(&pool);
+    kcbs_source_init(&src, &pool);
+    push(&src, rec[1], 728);
+    push(&src, rec[2], 728);
+    kcbs_pool_finish(&pool, &sum);
+    CHECK(sum.units == 0 && pool.n == 0);
+    kcbs_pool_free(&pool);
+
+    /* rule C: 0(1001) 1(1000) 2(1000) 0'(1001, counter+1): phases 1, 2 are assigned from packet 0 only */
+    {
+        uint8_t duN[716], recN[728], a[728], b[728], c[728], d[728];
+        kcbs_pool_init(&pool);
+        kcbs_source_init(&src, &pool);
+        make_du(du[0], 0, 900);  make_rec(a, du[0]);  damage(a, 1); damage(a, 2);
+        make_du(du[1], 1, 0);    make_rec(b, du[1]);  damage(b, 1); damage(b, 2); damage(b, 3);
+        make_du(du[2], 2, 0);    make_rec(c, du[2]);  damage(c, 1); damage(c, 2); damage(c, 3);
+        make_du(duN, 0, 901);    make_rec(d, duN);    damage(d, 1); damage(d, 2);
+        (void)recN;
+        push(&src, a, 728); push(&src, b, 728); push(&src, c, 728); push(&src, d, 728);
+        kcbs_pool_finish(&pool, &sum);
+        CHECK(pool.n == 4 && sum.units == 0 && sum.rows == 4);
+        CHECK(pool_state(&pool, 900, 1) == KCBS_ST_PARTIAL && pool_state(&pool, 900, 2) == KCBS_ST_PARTIAL);
+        CHECK(pool_state(&pool, 901, 0) == KCBS_ST_PARTIAL);
+        CHECK(src.stats.records_assigned == 4);
+        kcbs_pool_free(&pool);
+
+        /* the second counter must be exactly the first + 1 (mod 2^32) */
+        kcbs_pool_init(&pool);
+        kcbs_source_init(&src, &pool);
+        make_du(duN, 0, 902);  make_rec(d, duN);  damage(d, 1); damage(d, 2);
+        push(&src, a, 728); push(&src, b, 728); push(&src, c, 728); push(&src, d, 728);
+        kcbs_pool_finish(&pool, &sum);
+        CHECK(pool.n == 2);                          /* only the two standalone phase-0 records */
+        kcbs_pool_free(&pool);
+
+        kcbs_pool_init(&pool);
+        kcbs_source_init(&src, &pool);
+        make_du(du[0], 0, 0xFFFFFFFFu);  make_rec(a, du[0]);  damage(a, 1); damage(a, 2);
+        make_du(duN, 0, 0);              make_rec(d, duN);    damage(d, 1); damage(d, 2);
+        push(&src, a, 728); push(&src, b, 728); push(&src, c, 728); push(&src, d, 728);
+        kcbs_pool_finish(&pool, &sum);
+        CHECK(pool.n == 4);                          /* wrap-around counts as +1 */
+        CHECK(pool_state(&pool, 0xFFFFFFFFu, 1) == KCBS_ST_PARTIAL);
+        kcbs_pool_free(&pool);
+    }
+
+    /* a conflict: the same coordinate observed with a different CRC-good packet quarantines it */
+    kcbs_pool_init(&pool);
+    kcbs_source_init(&src, &pool);
+    make_du(du[0], 0, 77);  make_rec(rec[0], du[0]);
+    memcpy(r0b, rec[0], 728);
+    r0b[182 * 1 + 20] ^= 0x01;
+    put_crc(r0b + 182);                              /* a CRC-good packet 1 that differs */
+    {
+        kcbs_source other;
+        kcbs_source_init(&other, &pool);
+        push(&src, rec[0], 728);
+        push(&other, r0b, 728);                      /* r0b: unit CRC now wrong, so unusable: no conflict */
+        kcbs_pool_finish(&pool, &sum);
+        CHECK(sum.units == 1 && sum.quarantined == 0);
+        kcbs_pool_free(&pool);
+
+        kcbs_pool_init(&pool);
+        kcbs_source_init(&src, &pool);
+        kcbs_source_init(&other, &pool);
+        memcpy(r0b, rec[0], 728);
+        damage(r0b, 2);                              /* packet 2 bad so the record is not 'intact' ... */
+        r0b[182 * 1 + 20] ^= 0x01;
+        put_crc(r0b + 182);                          /* ... and packet 1 differs but is CRC-good */
+        push(&src, rec[0], 728);
+        push(&other, r0b, 728);
+        kcbs_pool_finish(&pool, &sum);
+        CHECK(sum.quarantined == 1 && sum.units == 0 && pool_state(&pool, 77, 0) == KCBS_ST_QUARANTINED);
+    }
+    kcbs_pool_free(&pool);
+}
+
+static void test_merge_and_words(void)
+{
+    uint8_t du[3][716], dx[716], out[3][716];
+    kcbs_merge m;
+    unsigned ph, i;
+    uint8_t words[60][33], mode[20], payload[20][32];
+
+    kcbs_merge_init(&m);
+    for (ph = 0; ph < 3; ph++)
+        make_du(du[ph], ph, 40);
+    kcbs_merge_begin_source(&m);
+    for (ph = 0; ph < 3; ph++) CHECK(kcbs_merge_add(&m, 40, ph, du[ph]) == KCBS_OK);
+    memcpy(dx, du[1], 716);
+    dx[5] ^= 1;
+    CHECK(kcbs_merge_add(&m, 40, 1, dx) == KCBS_OK);   /* same input: first copy wins, no conflict */
+    kcbs_merge_begin_source(&m);
+    CHECK(kcbs_merge_add(&m, 40, 0, du[0]) == KCBS_OK);   /* identical copy: fine */
+    CHECK(kcbs_merge_add(&m, 40, 1, dx) == KCBS_OK);      /* differing copy: conflict */
+    CHECK(kcbs_merge_add(&m, 41, 0, du[0]) == KCBS_OK);
+    CHECK(kcbs_merge_finish(&m) == KCBS_OK);
+    CHECK(m.conflicts == 1 && m.n == 3);                  /* (40,1) dropped; (40,0), (40,2), (41,0) kept */
+    CHECK(kcbs_merge_complete_groups(&m) == 0);
+    CHECK(!kcbs_merge_group(&m, 40, out));
+    kcbs_merge_free(&m);
+
+    /* word extraction layout (SPEC 7): payload of role r, cycle c starts at {7,40,73,106}[r] + 131 c */
+    for (ph = 0; ph < 3; ph++)
+        for (i = 0; i < 716; i++)
+            du[ph][i] = (uint8_t)(i + 37 * ph);
+    kcbs_extract_words((const uint8_t (*)[716])du, words);
+    {
+        unsigned c, r;
+        static const unsigned start[4] = { 7, 40, 73, 106 };
+        for (ph = 0; ph < 3; ph++)
+            for (c = 0; c < 5; c++)
+                for (r = 0; r < 4; r++) {
+                    unsigned w = ph * 20 + 4 * c + r, b = start[r] + 131 * c, k;
+                    unsigned mpos = r == 0 ? 2 + c : b - 1;
+                    CHECK(words[w][0] == du[ph][mpos]);
+                    for (k = 0; k < 32; k++)
+                        CHECK(words[w][1 + k] == du[ph][b + k]);
+                }
+    }
+    kcbs_extract_unit_words(du[0], mode, payload);
+    CHECK(mode[0] == du[0][2] && mode[1] == du[0][39] && mode[2] == du[0][72] && mode[3] == du[0][105]);
+    CHECK(mode[4] == du[0][3] && mode[19] == du[0][105 + 131 * 4]);
+    CHECK(payload[19][31] == du[0][106 + 131 * 4 + 31]);
+}
+
+static void test_kct(void)
+{
+    uint8_t du[716], rec[728], *blob;
+    kcbs_pool pool;
+    kcbs_source src;
+    kcbs_pool_summary sum;
+    size_t need, got;
+    make_du(du, 0, 9);
+    make_rec(rec, du);
+    kcbs_pool_init(&pool);
+    kcbs_source_init(&src, &pool);
+    push(&src, rec, 728);
+    kcbs_pool_finish(&pool, &sum);
+    need = kcbs_kct_size(&pool, &sum);
+    CHECK(need == 64 + 2 * 724);                     /* one unit + one packet row */
+    blob = (uint8_t *)malloc(need);
+    got = kcbs_kct_write(&pool, &sum, &src.stats, 1, blob, need);
+    CHECK(got == need && memcmp(blob, "KCT1", 4) == 0 && blob[8] == 1 && blob[12] == 1);
+    CHECK(kcbs_kct_write(&pool, &sum, &src.stats, 1, blob, need - 1) == 0);
+    CHECK(blob[64 + 4] == 0 && memcmp(blob + 64 + 8, du, 716) == 0);
+    free(blob);
+    kcbs_pool_free(&pool);
+}
+
+static void test_growth(void)
+{
+    /* many coordinates: forces the pool to grow several times; all must survive */
+    kcbs_pool pool;
+    kcbs_source src;
+    kcbs_pool_summary sum;
+    uint8_t du[716], rec[728];
+    uint32_t c;
+    kcbs_pool_init(&pool);
+    kcbs_source_init(&src, &pool);
+    for (c = 0; c < 3000; c++) {
+        make_du(du, 0, c * 7u);
+        make_rec(rec, du);
+        CHECK(push(&src, rec, 728) == KCBS_OK);
+    }
+    CHECK(kcbs_pool_finish(&pool, &sum) == KCBS_OK);
+    CHECK(sum.units == 3000 && pool.n == 3000);
+    CHECK(pool.e[0].counter == 0 && pool.e[2999].counter == 2999u * 7u);
+    kcbs_pool_free(&pool);
+}
+
+int main(void)
+{
+    test_crc();
+    test_inspect();
+    test_runs_and_pool();
+    test_merge_and_words();
+    test_kct();
+    test_growth();
+    printf("test_core_c: %d checks, %d failures\n", checks, failures);
+    return failures ? 1 : 0;
+}

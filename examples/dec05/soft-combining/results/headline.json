@@ -1,0 +1,2462 @@
+{
+ "spans_utc": {
+  "jl1edu-6140-20261204T220059Z": [
+   "2026-12-04T22:00:59.216500+00:00",
+   "2026-12-04T22:20:59.216500+00:00"
+  ],
+  "jl1edu-6140-20261204T222105Z": [
+   "2026-12-04T22:21:05.694123+00:00",
+   "2026-12-04T22:30:00.694123+00:00"
+  ],
+  "edo-6140-20261204T214752Z": [
+   "2026-12-04T21:47:52.469027+00:00",
+   "2026-12-04T22:07:52.469027+00:00"
+  ],
+  "edo-6140-20261204T220757Z": [
+   "2026-12-04T22:07:57.286066+00:00",
+   "2026-12-04T22:27:57.286066+00:00"
+  ],
+  "edo-6140-20261204T222802Z": [
+   "2026-12-04T22:28:02.902782+00:00",
+   "2026-12-04T22:30:00.902782+00:00"
+  ]
+ },
+ "pairs": {
+  "p1": {
+   "recordings": [
+    "jl1edu-6140-20261204T220059Z",
+    "edo-6140-20261204T214752Z"
+   ],
+   "both_covered_counters": 342,
+   "first_counter": 44406064,
+   "last_counter": 44406405,
+   "both_covered_airtime_s": 410.4,
+   "first_utc": "2026-12-04T22:01:00.032000+00:00",
+   "last_utc": "2026-12-04T22:07:52.232000+00:00"
+  },
+  "p2": {
+   "recordings": [
+    "jl1edu-6140-20261204T220059Z",
+    "edo-6140-20261204T220757Z"
+   ],
+   "both_covered_counters": 649,
+   "first_counter": 44406412,
+   "last_counter": 44407060,
+   "both_covered_airtime_s": 778.8,
+   "first_utc": "2026-12-04T22:07:57.632000+00:00",
+   "last_utc": "2026-12-04T22:20:58.232000+00:00"
+  },
+  "p3": {
+   "recordings": [
+    "jl1edu-6140-20261204T222105Z",
+    "edo-6140-20261204T220757Z"
+   ],
+   "both_covered_counters": 341,
+   "first_counter": 44407069,
+   "last_counter": 44407409,
+   "both_covered_airtime_s": 409.2,
+   "first_utc": "2026-12-04T22:21:06.032000+00:00",
+   "last_utc": "2026-12-04T22:27:57.032000+00:00"
+  },
+  "p4": {
+   "recordings": [
+    "jl1edu-6140-20261204T222105Z",
+    "edo-6140-20261204T222802Z"
+   ],
+   "both_covered_counters": 96,
+   "first_counter": 44407417,
+   "last_counter": 44407512,
+   "both_covered_airtime_s": 115.2,
+   "first_utc": "2026-12-04T22:28:03.632000+00:00",
+   "last_utc": "2026-12-04T22:30:00.632000+00:00"
+  }
+ },
+ "lists": {
+  "A0": {
+   "pooled": {
+    "gained_over_u1": 229,
+    "gained_over_u1c": 229,
+    "gained_over_u2": 112,
+    "hard_pool_gained_over_u1": 117,
+    "soft_only_over_u1_and_u2": 112,
+    "groups_gained_over_u1": 107,
+    "groups_gained_over_u2": 49,
+    "attempts": 3002,
+    "gained_bytes_already_at_another_u1_coordinate": 0,
+    "gained_units_whose_bytes_are_in_either_receivers_own_data": 0,
+    "both_covered_counters": 1428,
+    "gained_over_u1_with_bytes_new_to_both_cold_dumps": 125,
+    "soft_only_with_bytes_new_to_both_cold_dumps_and_hard_pool": 81,
+    "units": {
+     "u1": 2356,
+     "u1c": 2356,
+     "u2_alone": 2473,
+     "u2": 2473,
+     "soft": 2585
+    },
+    "groups": {
+     "u1": 643,
+     "u1c": 643,
+     "u2": 701,
+     "soft": 750
+    },
+    "conflicts": {
+     "u1_between_receivers": 0,
+     "u1c_between_receivers": 0,
+     "u2_vs_u1_or_between_runs": 0,
+     "soft_vs_u1_or_between_runs": 0,
+     "soft_coordinate_carrying_other_bytes_than_u1": 0
+    },
+    "per_run": {
+     "left-jl": {
+      "soft_units": 2542,
+      "soft_gained_over_u1": 186,
+      "soft_conflicts_with_u1": 0,
+      "hard_pool_units": 2446,
+      "hard_pool_gained_over_u1": 90,
+      "soft_gained_over_hard_pool": 96
+     },
+     "left-edo": {
+      "soft_units": 2558,
+      "soft_gained_over_u1": 202,
+      "soft_conflicts_with_u1": 0,
+      "hard_pool_units": 2461,
+      "hard_pool_gained_over_u1": 105,
+      "soft_gained_over_hard_pool": 97
+     }
+    },
+    "ratio_over_u1": 0.09719864176570459,
+    "ratio_over_u1c": 0.09719864176570459,
+    "ratio_over_u2": 0.04528912252325111,
+    "ratio_hard_pool_over_u1": 0.04966044142614601,
+    "ratio_soft_only_over_u1": 0.04753820033955857,
+    "ratio_groups_over_u1": 0.16640746500777606,
+    "ratio_soft_only_fresh_over_u1": 0.03438030560271647,
+    "bootstrap": {
+     "point": 0.09719864176570459,
+     "lo": 0.06817251822714128,
+     "hi": 0.13248081841432224,
+     "blocks": 30,
+     "resamples": 2000,
+     "seed": 20261205,
+     "usable": 2000
+    },
+    "bootstrap_soft_only": {
+     "point": 0.04753820033955857,
+     "lo": 0.031164367567799417,
+     "hi": 0.06802447317968771,
+     "blocks": 30,
+     "resamples": 2000,
+     "seed": 20261205,
+     "usable": 2000
+    },
+    "bootstrap_hard_pool": {
+     "point": 0.04966044142614601,
+     "lo": 0.032319891007316796,
+     "hi": 0.06998476915880493,
+     "blocks": 30,
+     "resamples": 2000,
+     "seed": 20261205,
+     "usable": 2000
+    },
+    "bootstrap_soft_only_fresh": {
+     "point": 0.03438030560271647,
+     "lo": 0.02169218376592471,
+     "hi": 0.051142136585793224,
+     "blocks": 30,
+     "resamples": 2000,
+     "seed": 20261205,
+     "usable": 2000
+    },
+    "kill_statement": "gain over the union +9.72% (95% block-bootstrap interval +6.82% to +13.25%): below the pre-registered +10%, so the kill condition is MET (soft combining dropped as a coverage lever); the interval reaches the bar",
+    "kill_statement_soft_only": "gain over the union +4.75% (95% block-bootstrap interval +3.12% to +6.80%): below the pre-registered +10%, so the kill condition is MET (soft combining dropped as a coverage lever)",
+    "kill_condition_met": true,
+    "kill_condition_met_soft_only": true,
+    "false_accept": {
+     "attempts": 3002,
+     "probability_per_attempt": 2.3283064365386963e-10,
+     "expected_false_accepts": 6.989575922489166e-07
+    },
+    "controls": {
+     "block_minus1": {
+      "units_with_new_bytes": 0,
+      "units_new_coordinate": 0,
+      "attempts": 3002,
+      "soft_gain_rows": 0,
+      "valid_candidate_rows": 0
+     },
+     "block_plus1": {
+      "units_with_new_bytes": 0,
+      "units_new_coordinate": 0,
+      "attempts": 3000,
+      "soft_gain_rows": 0,
+      "valid_candidate_rows": 0
+     },
+     "cell_minus1": {
+      "units_with_new_bytes": 0,
+      "units_new_coordinate": 0,
+      "attempts": 3002,
+      "soft_gain_rows": 0,
+      "valid_candidate_rows": 0
+     },
+     "cell_plus1": {
+      "units_with_new_bytes": 0,
+      "units_new_coordinate": 0,
+      "attempts": 3002,
+      "soft_gain_rows": 0,
+      "valid_candidate_rows": 0
+     }
+    },
+    "controls_attempts_total": 12006,
+    "controls_expected_false_accepts": 2.7953647077083588e-06,
+    "rows": {
+     "left-jl": {
+      "rows": 1501,
+      "both_receivers_decoded_a_packet": 1501,
+      "only_one_receiver_decoded_a_packet": 0,
+      "neither_receiver_decoded_a_packet": 0,
+      "left_packets": 5045,
+      "left_dus": 979,
+      "right_packets": 5038,
+      "right_dus": 950,
+      "hard_pool_packets": 5864,
+      "hard_pool_dus": 1392,
+      "soft_output_packets": 6002,
+      "soft_output_dus": 1499,
+      "soft_candidate_rows": 1501,
+      "soft_candidate_packets": 5993,
+      "soft_candidate_dus": 1490,
+      "native_rows_left": 8652,
+      "native_rows_right": 9229,
+      "pairs": 1501,
+      "tested": 1501
+     },
+     "left-edo": {
+      "rows": 1501,
+      "both_receivers_decoded_a_packet": 1501,
+      "only_one_receiver_decoded_a_packet": 0,
+      "neither_receiver_decoded_a_packet": 0,
+      "left_packets": 5038,
+      "left_dus": 950,
+      "right_packets": 5045,
+      "right_dus": 979,
+      "hard_pool_packets": 5864,
+      "hard_pool_dus": 1392,
+      "soft_output_packets": 6002,
+      "soft_output_dus": 1499,
+      "soft_candidate_rows": 1501,
+      "soft_candidate_packets": 5993,
+      "soft_candidate_dus": 1490,
+      "native_rows_left": 9229,
+      "native_rows_right": 8652,
+      "pairs": 1501,
+      "tested": 1501
+     }
+    },
+    "skip_reasons": {
+     "left-jl": {},
+     "left-edo": {}
+    }
+   },
+   "pairs": {
+    "p1": {
+     "both_covered_counters": 342,
+     "units": {
+      "u1": 527,
+      "u1c": 527,
+      "u2_alone": 557,
+      "u2": 557,
+      "soft": 586
+     },
+     "groups": {
+      "u1": 144,
+      "u1c": 144,
+      "u2": 158,
+      "soft": 175
+     },
+     "per_receiver_units": {
+      "jl1edu-6140-20261204T220059Z": 393,
+      "edo-6140-20261204T214752Z": 258
+     },
+     "per_receiver_groups": {
+      "jl1edu-6140-20261204T220059Z": 113,
+      "edo-6140-20261204T214752Z": 55
+     },
+     "gained_over_u1": 59,
+     "gained_over_u1c": 59,
+     "gained_over_u2": 29,
+     "hard_pool_gained_over_u1": 30,
+     "soft_only_over_u1_and_u2": 29,
+     "gained_over_u1_with_bytes_new_to_both_cold_dumps": 35,
+     "soft_only_with_bytes_new_to_both_cold_dumps_and_hard_pool": 24,
+     "groups_gained_over_u1": 31,
+     "groups_gained_over_u2": 17,
+     "conflicts": {
+      "u1_between_receivers": 0,
+      "u1c_between_receivers": 0,
+      "u2_vs_u1_or_between_runs": 0,
+      "soft_vs_u1_or_between_runs": 0,
+      "soft_coordinate_carrying_other_bytes_than_u1": 0
+     },
+     "gained_bytes_already_at_another_u1_coordinate": 0,
+     "gained_units_whose_bytes_are_in_either_receivers_own_data": 0,
+     "per_run": {
+      "left-jl": {
+       "soft_units": 575,
+       "soft_gained_over_u1": 48,
+       "soft_conflicts_with_u1": 0,
+       "hard_pool_units": 550,
+       "hard_pool_gained_over_u1": 23,
+       "soft_gained_over_hard_pool": 25
+      },
+      "left-edo": {
+       "soft_units": 582,
+       "soft_gained_over_u1": 55,
+       "soft_conflicts_with_u1": 0,
+       "hard_pool_units": 556,
+       "hard_pool_gained_over_u1": 29,
+       "soft_gained_over_hard_pool": 26
+      }
+     },
+     "ratio_over_u1": 0.11195445920303605,
+     "ratio_over_u1c": 0.11195445920303605,
+     "ratio_over_u2": 0.05206463195691203,
+     "ratio_hard_pool_over_u1": 0.056925996204933584,
+     "ratio_soft_only_over_u1": 0.05502846299810247,
+     "ratio_soft_only_fresh_over_u1": 0.04554079696394687,
+     "ratio_groups_over_u1": 0.2152777777777778,
+     "bootstrap": {
+      "point": 0.11195445920303605,
+      "lo": 0.05859764432165188,
+      "hi": 0.2043694235943916,
+      "blocks": 8,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "bootstrap_soft_only": {
+      "point": 0.05502846299810247,
+      "lo": 0.01906241989987043,
+      "hi": 0.10928677636796189,
+      "blocks": 8,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "bootstrap_hard_pool": {
+      "point": 0.056925996204933584,
+      "lo": 0.027691699604743082,
+      "hi": 0.10433166424585276,
+      "blocks": 8,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "bootstrap_soft_only_fresh": {
+      "point": 0.04554079696394687,
+      "lo": 0.013355530731238513,
+      "hi": 0.10097908451911537,
+      "blocks": 8,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "kill_statement": "gain over the union +11.20% (95% block-bootstrap interval +5.86% to +20.44%): at or above the pre-registered +10%, so the kill condition is NOT met (soft combining survives); the interval reaches below the bar",
+     "rows": {
+      "left-jl": {
+       "rows": 414,
+       "both_receivers_decoded_a_packet": 414,
+       "only_one_receiver_decoded_a_packet": 0,
+       "neither_receiver_decoded_a_packet": 0,
+       "left_packets": 1461,
+       "left_dus": 308,
+       "right_packets": 1331,
+       "right_dus": 229,
+       "hard_pool_packets": 1614,
+       "hard_pool_dus": 384,
+       "soft_output_packets": 1656,
+       "soft_output_dus": 414,
+       "soft_candidate_rows": 414,
+       "soft_candidate_packets": 1654,
+       "soft_candidate_dus": 412,
+       "native_rows_left": 2994,
+       "native_rows_right": 2963,
+       "pairs": 414,
+       "tested": 414
+      },
+      "left-edo": {
+       "rows": 414,
+       "both_receivers_decoded_a_packet": 414,
+       "only_one_receiver_decoded_a_packet": 0,
+       "neither_receiver_decoded_a_packet": 0,
+       "left_packets": 1331,
+       "left_dus": 229,
+       "right_packets": 1461,
+       "right_dus": 308,
+       "hard_pool_packets": 1614,
+       "hard_pool_dus": 384,
+       "soft_output_packets": 1656,
+       "soft_output_dus": 414,
+       "soft_candidate_rows": 414,
+       "soft_candidate_packets": 1654,
+       "soft_candidate_dus": 412,
+       "native_rows_left": 2963,
+       "native_rows_right": 2994,
+       "pairs": 414,
+       "tested": 414
+      }
+     },
+     "skip_reasons": {
+      "left-jl": {},
+      "left-edo": {}
+     },
+     "row_statuses": {
+      "left-jl": {
+       "hard_pool": 384,
+       "soft_gain": 30
+      },
+      "left-edo": {
+       "hard_pool": 384,
+       "soft_gain": 30
+      }
+     },
+     "soft_decoded_rows": {
+      "left-jl": 414,
+      "left-edo": 414
+     },
+     "row_level_soft_gain_rows": {
+      "left-jl": 30,
+      "left-edo": 30
+     },
+     "row_level_soft_gain_rows_with_assigned_coordinate": {
+      "left-jl": 21,
+      "left-edo": 23
+     },
+     "a1_rows": {
+      "left-jl": null,
+      "left-edo": null
+     },
+     "a1_row_level_soft_gain_rows": {
+      "left-jl": 0,
+      "left-edo": 0
+     },
+     "attempts": 828,
+     "controls": {
+      "block_minus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 828,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {}
+      },
+      "block_plus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 828,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {}
+      },
+      "cell_minus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 828,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {}
+      },
+      "cell_plus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 828,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {}
+      }
+     }
+    },
+    "p2": {
+     "both_covered_counters": 649,
+     "units": {
+      "u1": 1085,
+      "u1c": 1085,
+      "u2_alone": 1151,
+      "u2": 1151,
+      "soft": 1214
+     },
+     "groups": {
+      "u1": 283,
+      "u1c": 283,
+      "u2": 315,
+      "soft": 340
+     },
+     "per_receiver_units": {
+      "jl1edu-6140-20261204T220059Z": 524,
+      "edo-6140-20261204T220757Z": 765
+     },
+     "per_receiver_groups": {
+      "jl1edu-6140-20261204T220059Z": 136,
+      "edo-6140-20261204T220757Z": 185
+     },
+     "gained_over_u1": 129,
+     "gained_over_u1c": 129,
+     "gained_over_u2": 63,
+     "hard_pool_gained_over_u1": 66,
+     "soft_only_over_u1_and_u2": 63,
+     "gained_over_u1_with_bytes_new_to_both_cold_dumps": 71,
+     "soft_only_with_bytes_new_to_both_cold_dumps_and_hard_pool": 42,
+     "groups_gained_over_u1": 57,
+     "groups_gained_over_u2": 25,
+     "conflicts": {
+      "u1_between_receivers": 0,
+      "u1c_between_receivers": 0,
+      "u2_vs_u1_or_between_runs": 0,
+      "soft_vs_u1_or_between_runs": 0,
+      "soft_coordinate_carrying_other_bytes_than_u1": 0
+     },
+     "gained_bytes_already_at_another_u1_coordinate": 0,
+     "gained_units_whose_bytes_are_in_either_receivers_own_data": 0,
+     "per_run": {
+      "left-jl": {
+       "soft_units": 1192,
+       "soft_gained_over_u1": 107,
+       "soft_conflicts_with_u1": 0,
+       "hard_pool_units": 1136,
+       "hard_pool_gained_over_u1": 51,
+       "soft_gained_over_hard_pool": 56
+      },
+      "left-edo": {
+       "soft_units": 1198,
+       "soft_gained_over_u1": 113,
+       "soft_conflicts_with_u1": 0,
+       "hard_pool_units": 1145,
+       "hard_pool_gained_over_u1": 60,
+       "soft_gained_over_hard_pool": 53
+      }
+     },
+     "ratio_over_u1": 0.11889400921658987,
+     "ratio_over_u1c": 0.11889400921658987,
+     "ratio_over_u2": 0.05473501303214596,
+     "ratio_hard_pool_over_u1": 0.060829493087557605,
+     "ratio_soft_only_over_u1": 0.05806451612903226,
+     "ratio_soft_only_fresh_over_u1": 0.03870967741935484,
+     "ratio_groups_over_u1": 0.20141342756183744,
+     "bootstrap": {
+      "point": 0.11889400921658987,
+      "lo": 0.06641559520512719,
+      "hi": 0.17860325509464248,
+      "blocks": 14,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "bootstrap_soft_only": {
+      "point": 0.05806451612903226,
+      "lo": 0.030733156999514503,
+      "hi": 0.09329093130098896,
+      "blocks": 14,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "bootstrap_hard_pool": {
+      "point": 0.060829493087557605,
+      "lo": 0.030586015102503562,
+      "hi": 0.10169572855330362,
+      "blocks": 14,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "bootstrap_soft_only_fresh": {
+      "point": 0.03870967741935484,
+      "lo": 0.020141418211120067,
+      "hi": 0.06419326787702558,
+      "blocks": 14,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "kill_statement": "gain over the union +11.89% (95% block-bootstrap interval +6.64% to +17.86%): at or above the pre-registered +10%, so the kill condition is NOT met (soft combining survives); the interval reaches below the bar",
+     "rows": {
+      "left-jl": {
+       "rows": 735,
+       "both_receivers_decoded_a_packet": 735,
+       "only_one_receiver_decoded_a_packet": 0,
+       "neither_receiver_decoded_a_packet": 0,
+       "left_packets": 2452,
+       "left_dus": 461,
+       "right_packets": 2464,
+       "right_dus": 461,
+       "hard_pool_packets": 2870,
+       "hard_pool_dus": 678,
+       "soft_output_packets": 2938,
+       "soft_output_dus": 733,
+       "soft_candidate_rows": 735,
+       "soft_candidate_packets": 2932,
+       "soft_candidate_dus": 727,
+       "native_rows_left": 2994,
+       "native_rows_right": 2993,
+       "pairs": 735,
+       "tested": 735
+      },
+      "left-edo": {
+       "rows": 735,
+       "both_receivers_decoded_a_packet": 735,
+       "only_one_receiver_decoded_a_packet": 0,
+       "neither_receiver_decoded_a_packet": 0,
+       "left_packets": 2464,
+       "left_dus": 461,
+       "right_packets": 2452,
+       "right_dus": 461,
+       "hard_pool_packets": 2870,
+       "hard_pool_dus": 678,
+       "soft_output_packets": 2938,
+       "soft_output_dus": 733,
+       "soft_candidate_rows": 735,
+       "soft_candidate_packets": 2932,
+       "soft_candidate_dus": 727,
+       "native_rows_left": 2993,
+       "native_rows_right": 2994,
+       "pairs": 735,
+       "tested": 735
+      }
+     },
+     "skip_reasons": {
+      "left-jl": {},
+      "left-edo": {}
+     },
+     "row_statuses": {
+      "left-jl": {
+       "soft_gain": 55,
+       "hard_pool": 680
+      },
+      "left-edo": {
+       "soft_gain": 55,
+       "hard_pool": 680
+      }
+     },
+     "soft_decoded_rows": {
+      "left-jl": 735,
+      "left-edo": 735
+     },
+     "row_level_soft_gain_rows": {
+      "left-jl": 55,
+      "left-edo": 55
+     },
+     "row_level_soft_gain_rows_with_assigned_coordinate": {
+      "left-jl": 37,
+      "left-edo": 38
+     },
+     "a1_rows": {
+      "left-jl": null,
+      "left-edo": null
+     },
+     "a1_row_level_soft_gain_rows": {
+      "left-jl": 0,
+      "left-edo": 0
+     },
+     "attempts": 1470,
+     "controls": {
+      "block_minus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 1470,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {}
+      },
+      "block_plus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 1469,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {
+        "no_unique_native_to_soft_binding": 1
+       }
+      },
+      "cell_minus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 1470,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {}
+      },
+      "cell_plus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 1470,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {}
+      }
+     }
+    },
+    "p3": {
+     "both_covered_counters": 341,
+     "units": {
+      "u1": 605,
+      "u1c": 605,
+      "u2_alone": 617,
+      "u2": 617,
+      "soft": 633
+     },
+     "groups": {
+      "u1": 176,
+      "u1c": 176,
+      "u2": 183,
+      "soft": 189
+     },
+     "per_receiver_units": {
+      "jl1edu-6140-20261204T222105Z": 128,
+      "edo-6140-20261204T220757Z": 547
+     },
+     "per_receiver_groups": {
+      "jl1edu-6140-20261204T222105Z": 33,
+      "edo-6140-20261204T220757Z": 156
+     },
+     "gained_over_u1": 28,
+     "gained_over_u1c": 28,
+     "gained_over_u2": 16,
+     "hard_pool_gained_over_u1": 12,
+     "soft_only_over_u1_and_u2": 16,
+     "gained_over_u1_with_bytes_new_to_both_cold_dumps": 16,
+     "soft_only_with_bytes_new_to_both_cold_dumps_and_hard_pool": 12,
+     "groups_gained_over_u1": 13,
+     "groups_gained_over_u2": 6,
+     "conflicts": {
+      "u1_between_receivers": 0,
+      "u1c_between_receivers": 0,
+      "u2_vs_u1_or_between_runs": 0,
+      "soft_vs_u1_or_between_runs": 0,
+      "soft_coordinate_carrying_other_bytes_than_u1": 0
+     },
+     "gained_bytes_already_at_another_u1_coordinate": 0,
+     "gained_units_whose_bytes_are_in_either_receivers_own_data": 0,
+     "per_run": {
+      "left-jl": {
+       "soft_units": 629,
+       "soft_gained_over_u1": 24,
+       "soft_conflicts_with_u1": 0,
+       "hard_pool_units": 616,
+       "hard_pool_gained_over_u1": 11,
+       "soft_gained_over_hard_pool": 13
+      },
+      "left-edo": {
+       "soft_units": 630,
+       "soft_gained_over_u1": 25,
+       "soft_conflicts_with_u1": 0,
+       "hard_pool_units": 616,
+       "hard_pool_gained_over_u1": 11,
+       "soft_gained_over_hard_pool": 14
+      }
+     },
+     "ratio_over_u1": 0.04628099173553719,
+     "ratio_over_u1c": 0.04628099173553719,
+     "ratio_over_u2": 0.02593192868719611,
+     "ratio_hard_pool_over_u1": 0.019834710743801654,
+     "ratio_soft_only_over_u1": 0.026446280991735537,
+     "ratio_soft_only_fresh_over_u1": 0.019834710743801654,
+     "ratio_groups_over_u1": 0.07386363636363637,
+     "bootstrap": {
+      "point": 0.04628099173553719,
+      "lo": 0.02040816326530612,
+      "hi": 0.08108893777498424,
+      "blocks": 7,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "bootstrap_soft_only": {
+      "point": 0.026446280991735537,
+      "lo": 0.01532033426183844,
+      "hi": 0.04265719644169601,
+      "blocks": 7,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "bootstrap_hard_pool": {
+      "point": 0.019834710743801654,
+      "lo": 0.0031580881002241084,
+      "hi": 0.04213401994843161,
+      "blocks": 7,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "bootstrap_soft_only_fresh": {
+      "point": 0.019834710743801654,
+      "lo": 0.011418578478947694,
+      "hi": 0.03009100016697277,
+      "blocks": 7,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "kill_statement": "gain over the union +4.63% (95% block-bootstrap interval +2.04% to +8.11%): below the pre-registered +10%, so the kill condition is MET (soft combining dropped as a coverage lever)",
+     "rows": {
+      "left-jl": {
+       "rows": 258,
+       "both_receivers_decoded_a_packet": 258,
+       "only_one_receiver_decoded_a_packet": 0,
+       "neither_receiver_decoded_a_packet": 0,
+       "left_packets": 797,
+       "left_dus": 137,
+       "right_packets": 915,
+       "right_dus": 196,
+       "hard_pool_packets": 1008,
+       "hard_pool_dus": 239,
+       "soft_output_packets": 1032,
+       "soft_output_dus": 258,
+       "soft_candidate_rows": 258,
+       "soft_candidate_packets": 1031,
+       "soft_candidate_dus": 257,
+       "native_rows_left": 1332,
+       "native_rows_right": 2993,
+       "pairs": 258,
+       "tested": 258
+      },
+      "left-edo": {
+       "rows": 258,
+       "both_receivers_decoded_a_packet": 258,
+       "only_one_receiver_decoded_a_packet": 0,
+       "neither_receiver_decoded_a_packet": 0,
+       "left_packets": 915,
+       "left_dus": 196,
+       "right_packets": 797,
+       "right_dus": 137,
+       "hard_pool_packets": 1008,
+       "hard_pool_dus": 239,
+       "soft_output_packets": 1032,
+       "soft_output_dus": 258,
+       "soft_candidate_rows": 258,
+       "soft_candidate_packets": 1031,
+       "soft_candidate_dus": 257,
+       "native_rows_left": 2993,
+       "native_rows_right": 1332,
+       "pairs": 258,
+       "tested": 258
+      }
+     },
+     "skip_reasons": {
+      "left-jl": {},
+      "left-edo": {}
+     },
+     "row_statuses": {
+      "left-jl": {
+       "hard_pool": 239,
+       "soft_gain": 19
+      },
+      "left-edo": {
+       "hard_pool": 239,
+       "soft_gain": 19
+      }
+     },
+     "soft_decoded_rows": {
+      "left-jl": 258,
+      "left-edo": 258
+     },
+     "row_level_soft_gain_rows": {
+      "left-jl": 19,
+      "left-edo": 19
+     },
+     "row_level_soft_gain_rows_with_assigned_coordinate": {
+      "left-jl": 10,
+      "left-edo": 11
+     },
+     "a1_rows": {
+      "left-jl": null,
+      "left-edo": null
+     },
+     "a1_row_level_soft_gain_rows": {
+      "left-jl": 0,
+      "left-edo": 0
+     },
+     "attempts": 516,
+     "controls": {
+      "block_minus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 516,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {}
+      },
+      "block_plus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 516,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {}
+      },
+      "cell_minus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 516,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {}
+      },
+      "cell_plus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 516,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {}
+      }
+     }
+    },
+    "p4": {
+     "both_covered_counters": 96,
+     "units": {
+      "u1": 139,
+      "u1c": 139,
+      "u2_alone": 148,
+      "u2": 148,
+      "soft": 152
+     },
+     "groups": {
+      "u1": 40,
+      "u1c": 40,
+      "u2": 45,
+      "soft": 46
+     },
+     "per_receiver_units": {
+      "jl1edu-6140-20261204T222105Z": 94,
+      "edo-6140-20261204T222802Z": 81
+     },
+     "per_receiver_groups": {
+      "jl1edu-6140-20261204T222105Z": 25,
+      "edo-6140-20261204T222802Z": 21
+     },
+     "gained_over_u1": 13,
+     "gained_over_u1c": 13,
+     "gained_over_u2": 4,
+     "hard_pool_gained_over_u1": 9,
+     "soft_only_over_u1_and_u2": 4,
+     "gained_over_u1_with_bytes_new_to_both_cold_dumps": 3,
+     "soft_only_with_bytes_new_to_both_cold_dumps_and_hard_pool": 3,
+     "groups_gained_over_u1": 6,
+     "groups_gained_over_u2": 1,
+     "conflicts": {
+      "u1_between_receivers": 0,
+      "u1c_between_receivers": 0,
+      "u2_vs_u1_or_between_runs": 0,
+      "soft_vs_u1_or_between_runs": 0,
+      "soft_coordinate_carrying_other_bytes_than_u1": 0
+     },
+     "gained_bytes_already_at_another_u1_coordinate": 0,
+     "gained_units_whose_bytes_are_in_either_receivers_own_data": 0,
+     "per_run": {
+      "left-jl": {
+       "soft_units": 146,
+       "soft_gained_over_u1": 7,
+       "soft_conflicts_with_u1": 0,
+       "hard_pool_units": 144,
+       "hard_pool_gained_over_u1": 5,
+       "soft_gained_over_hard_pool": 2
+      },
+      "left-edo": {
+       "soft_units": 148,
+       "soft_gained_over_u1": 9,
+       "soft_conflicts_with_u1": 0,
+       "hard_pool_units": 144,
+       "hard_pool_gained_over_u1": 5,
+       "soft_gained_over_hard_pool": 4
+      }
+     },
+     "ratio_over_u1": 0.09352517985611511,
+     "ratio_over_u1c": 0.09352517985611511,
+     "ratio_over_u2": 0.02702702702702703,
+     "ratio_hard_pool_over_u1": 0.06474820143884892,
+     "ratio_soft_only_over_u1": 0.02877697841726619,
+     "ratio_soft_only_fresh_over_u1": 0.02158273381294964,
+     "ratio_groups_over_u1": 0.15,
+     "bootstrap": {
+      "point": 0.09352517985611511,
+      "lo": 0.059322033898305086,
+      "hi": 0.2857142857142857,
+      "blocks": 2,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "bootstrap_soft_only": {
+      "point": 0.02877697841726619,
+      "lo": 0.0,
+      "hi": 0.19047619047619047,
+      "blocks": 2,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "bootstrap_hard_pool": {
+      "point": 0.06474820143884892,
+      "lo": 0.059322033898305086,
+      "hi": 0.09523809523809523,
+      "blocks": 2,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "bootstrap_soft_only_fresh": {
+      "point": 0.02158273381294964,
+      "lo": 0.0,
+      "hi": 0.14285714285714285,
+      "blocks": 2,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "kill_statement": "gain over the union +9.35% (95% block-bootstrap interval +5.93% to +28.57%): below the pre-registered +10%, so the kill condition is MET (soft combining dropped as a coverage lever); the interval reaches the bar",
+     "rows": {
+      "left-jl": {
+       "rows": 94,
+       "both_receivers_decoded_a_packet": 94,
+       "only_one_receiver_decoded_a_packet": 0,
+       "neither_receiver_decoded_a_packet": 0,
+       "left_packets": 335,
+       "left_dus": 73,
+       "right_packets": 328,
+       "right_dus": 64,
+       "hard_pool_packets": 372,
+       "hard_pool_dus": 91,
+       "soft_output_packets": 376,
+       "soft_output_dus": 94,
+       "soft_candidate_rows": 94,
+       "soft_candidate_packets": 376,
+       "soft_candidate_dus": 94,
+       "native_rows_left": 1332,
+       "native_rows_right": 280,
+       "pairs": 94,
+       "tested": 94
+      },
+      "left-edo": {
+       "rows": 94,
+       "both_receivers_decoded_a_packet": 94,
+       "only_one_receiver_decoded_a_packet": 0,
+       "neither_receiver_decoded_a_packet": 0,
+       "left_packets": 328,
+       "left_dus": 64,
+       "right_packets": 335,
+       "right_dus": 73,
+       "hard_pool_packets": 372,
+       "hard_pool_dus": 91,
+       "soft_output_packets": 376,
+       "soft_output_dus": 94,
+       "soft_candidate_rows": 94,
+       "soft_candidate_packets": 376,
+       "soft_candidate_dus": 94,
+       "native_rows_left": 280,
+       "native_rows_right": 1332,
+       "pairs": 94,
+       "tested": 94
+      }
+     },
+     "skip_reasons": {
+      "left-jl": {},
+      "left-edo": {}
+     },
+     "row_statuses": {
+      "left-jl": {
+       "hard_pool": 91,
+       "soft_gain": 3
+      },
+      "left-edo": {
+       "hard_pool": 91,
+       "soft_gain": 3
+      }
+     },
+     "soft_decoded_rows": {
+      "left-jl": 94,
+      "left-edo": 94
+     },
+     "row_level_soft_gain_rows": {
+      "left-jl": 3,
+      "left-edo": 3
+     },
+     "row_level_soft_gain_rows_with_assigned_coordinate": {
+      "left-jl": 2,
+      "left-edo": 3
+     },
+     "a1_rows": {
+      "left-jl": null,
+      "left-edo": null
+     },
+     "a1_row_level_soft_gain_rows": {
+      "left-jl": 0,
+      "left-edo": 0
+     },
+     "attempts": 188,
+     "controls": {
+      "block_minus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 188,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {}
+      },
+      "block_plus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 187,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {
+        "no_unique_native_to_soft_binding": 1
+       }
+      },
+      "cell_minus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 188,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {}
+      },
+      "cell_plus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 188,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {}
+      }
+     }
+    }
+   }
+  },
+  "A01": {
+   "pooled": {
+    "gained_over_u1": 1312,
+    "gained_over_u1c": 1312,
+    "gained_over_u2": 1173,
+    "hard_pool_gained_over_u1": 139,
+    "soft_only_over_u1_and_u2": 1173,
+    "groups_gained_over_u1": 539,
+    "groups_gained_over_u2": 475,
+    "attempts": 8182,
+    "gained_bytes_already_at_another_u1_coordinate": 0,
+    "gained_units_whose_bytes_are_in_either_receivers_own_data": 0,
+    "both_covered_counters": 1428,
+    "gained_over_u1_with_bytes_new_to_both_cold_dumps": 1018,
+    "soft_only_with_bytes_new_to_both_cold_dumps_and_hard_pool": 946,
+    "units": {
+     "u1": 2356,
+     "u1c": 2356,
+     "u2_alone": 2495,
+     "u2": 2495,
+     "soft": 3668
+    },
+    "groups": {
+     "u1": 643,
+     "u1c": 643,
+     "u2": 707,
+     "soft": 1182
+    },
+    "conflicts": {
+     "u1_between_receivers": 0,
+     "u1c_between_receivers": 0,
+     "u2_vs_u1_or_between_runs": 0,
+     "soft_vs_u1_or_between_runs": 0,
+     "soft_coordinate_carrying_other_bytes_than_u1": 0
+    },
+    "per_run": {
+     "left-jl": {
+      "soft_units": 3667,
+      "soft_gained_over_u1": 1311,
+      "soft_conflicts_with_u1": 0,
+      "hard_pool_units": 2494,
+      "hard_pool_gained_over_u1": 138,
+      "soft_gained_over_hard_pool": 1173
+     },
+     "left-edo": {
+      "soft_units": 3666,
+      "soft_gained_over_u1": 1310,
+      "soft_conflicts_with_u1": 0,
+      "hard_pool_units": 2493,
+      "hard_pool_gained_over_u1": 137,
+      "soft_gained_over_hard_pool": 1173
+     }
+    },
+    "ratio_over_u1": 0.5568760611205433,
+    "ratio_over_u1c": 0.5568760611205433,
+    "ratio_over_u2": 0.4701402805611222,
+    "ratio_hard_pool_over_u1": 0.05899830220713073,
+    "ratio_soft_only_over_u1": 0.49787775891341257,
+    "ratio_groups_over_u1": 0.838258164852255,
+    "ratio_soft_only_fresh_over_u1": 0.40152801358234297,
+    "bootstrap": {
+     "point": 0.5568760611205433,
+     "lo": 0.4068412943751242,
+     "hi": 0.7458347122822983,
+     "blocks": 30,
+     "resamples": 2000,
+     "seed": 20261205,
+     "usable": 2000
+    },
+    "bootstrap_soft_only": {
+     "point": 0.49787775891341257,
+     "lo": 0.35813634749674517,
+     "hi": 0.6816836287434148,
+     "blocks": 30,
+     "resamples": 2000,
+     "seed": 20261205,
+     "usable": 2000
+    },
+    "bootstrap_hard_pool": {
+     "point": 0.05899830220713073,
+     "lo": 0.03827789604428906,
+     "hi": 0.08409378523564588,
+     "blocks": 30,
+     "resamples": 2000,
+     "seed": 20261205,
+     "usable": 2000
+    },
+    "bootstrap_soft_only_fresh": {
+     "point": 0.40152801358234297,
+     "lo": 0.28185462306549575,
+     "hi": 0.5564214663266386,
+     "blocks": 30,
+     "resamples": 2000,
+     "seed": 20261205,
+     "usable": 2000
+    },
+    "kill_statement": "gain over the union +55.69% (95% block-bootstrap interval +40.68% to +74.58%): at or above the pre-registered +10%, so the kill condition is NOT met (soft combining survives)",
+    "kill_statement_soft_only": "gain over the union +49.79% (95% block-bootstrap interval +35.81% to +68.17%): at or above the pre-registered +10%, so the kill condition is NOT met (soft combining survives)",
+    "kill_condition_met": false,
+    "kill_condition_met_soft_only": false,
+    "false_accept": {
+     "attempts": 8182,
+     "probability_per_attempt": 2.3283064365386963e-10,
+     "expected_false_accepts": 1.9050203263759613e-06
+    },
+    "controls": {
+     "block_minus1": {
+      "units_with_new_bytes": 0,
+      "units_new_coordinate": 0,
+      "attempts": 8182,
+      "soft_gain_rows": 0,
+      "valid_candidate_rows": 0
+     },
+     "block_plus1": {
+      "units_with_new_bytes": 0,
+      "units_new_coordinate": 0,
+      "attempts": 8180,
+      "soft_gain_rows": 0,
+      "valid_candidate_rows": 0
+     },
+     "cell_minus1": {
+      "units_with_new_bytes": 0,
+      "units_new_coordinate": 0,
+      "attempts": 8182,
+      "soft_gain_rows": 0,
+      "valid_candidate_rows": 0
+     },
+     "cell_plus1": {
+      "units_with_new_bytes": 0,
+      "units_new_coordinate": 0,
+      "attempts": 8182,
+      "soft_gain_rows": 0,
+      "valid_candidate_rows": 0
+     }
+    },
+    "controls_attempts_total": 32726,
+    "controls_expected_false_accepts": 7.6196156442165375e-06,
+    "rows": {
+     "left-jl": {
+      "rows": 4091,
+      "both_receivers_decoded_a_packet": 1543,
+      "only_one_receiver_decoded_a_packet": 2011,
+      "neither_receiver_decoded_a_packet": 537,
+      "left_packets": 6974,
+      "left_dus": 1319,
+      "right_packets": 9988,
+      "right_dus": 1914,
+      "hard_pool_packets": 12743,
+      "hard_pool_dus": 2717,
+      "soft_output_packets": 15264,
+      "soft_output_dus": 3784,
+      "soft_candidate_rows": 4091,
+      "soft_candidate_packets": 15584,
+      "soft_candidate_dus": 3700,
+      "native_rows_left": 8652,
+      "native_rows_right": 9229,
+      "pairs": 4091,
+      "tested": 4091
+     },
+     "left-edo": {
+      "rows": 4091,
+      "both_receivers_decoded_a_packet": 1543,
+      "only_one_receiver_decoded_a_packet": 2011,
+      "neither_receiver_decoded_a_packet": 537,
+      "left_packets": 9988,
+      "left_dus": 1914,
+      "right_packets": 6974,
+      "right_dus": 1319,
+      "hard_pool_packets": 12743,
+      "hard_pool_dus": 2717,
+      "soft_output_packets": 15264,
+      "soft_output_dus": 3784,
+      "soft_candidate_rows": 4091,
+      "soft_candidate_packets": 15584,
+      "soft_candidate_dus": 3700,
+      "native_rows_left": 9229,
+      "native_rows_right": 8652,
+      "pairs": 4091,
+      "tested": 4091
+     }
+    },
+    "skip_reasons": {
+     "left-jl": {},
+     "left-edo": {}
+    }
+   },
+   "pairs": {
+    "p1": {
+     "both_covered_counters": 342,
+     "units": {
+      "u1": 527,
+      "u1c": 527,
+      "u2_alone": 558,
+      "u2": 558,
+      "soft": 832
+     },
+     "groups": {
+      "u1": 144,
+      "u1c": 144,
+      "u2": 158,
+      "soft": 265
+     },
+     "per_receiver_units": {
+      "jl1edu-6140-20261204T220059Z": 393,
+      "edo-6140-20261204T214752Z": 258
+     },
+     "per_receiver_groups": {
+      "jl1edu-6140-20261204T220059Z": 113,
+      "edo-6140-20261204T214752Z": 55
+     },
+     "gained_over_u1": 305,
+     "gained_over_u1c": 305,
+     "gained_over_u2": 274,
+     "hard_pool_gained_over_u1": 31,
+     "soft_only_over_u1_and_u2": 274,
+     "gained_over_u1_with_bytes_new_to_both_cold_dumps": 238,
+     "soft_only_with_bytes_new_to_both_cold_dumps_and_hard_pool": 224,
+     "groups_gained_over_u1": 121,
+     "groups_gained_over_u2": 107,
+     "conflicts": {
+      "u1_between_receivers": 0,
+      "u1c_between_receivers": 0,
+      "u2_vs_u1_or_between_runs": 0,
+      "soft_vs_u1_or_between_runs": 0,
+      "soft_coordinate_carrying_other_bytes_than_u1": 0
+     },
+     "gained_bytes_already_at_another_u1_coordinate": 0,
+     "gained_units_whose_bytes_are_in_either_receivers_own_data": 0,
+     "per_run": {
+      "left-jl": {
+       "soft_units": 831,
+       "soft_gained_over_u1": 304,
+       "soft_conflicts_with_u1": 0,
+       "hard_pool_units": 557,
+       "hard_pool_gained_over_u1": 30,
+       "soft_gained_over_hard_pool": 274
+      },
+      "left-edo": {
+       "soft_units": 832,
+       "soft_gained_over_u1": 305,
+       "soft_conflicts_with_u1": 0,
+       "hard_pool_units": 558,
+       "hard_pool_gained_over_u1": 31,
+       "soft_gained_over_hard_pool": 274
+      }
+     },
+     "ratio_over_u1": 0.5787476280834914,
+     "ratio_over_u1c": 0.5787476280834914,
+     "ratio_over_u2": 0.4910394265232975,
+     "ratio_hard_pool_over_u1": 0.058823529411764705,
+     "ratio_soft_only_over_u1": 0.5199240986717267,
+     "ratio_soft_only_fresh_over_u1": 0.4250474383301708,
+     "ratio_groups_over_u1": 0.8402777777777778,
+     "bootstrap": {
+      "point": 0.5787476280834914,
+      "lo": 0.25095585720060953,
+      "hi": 1.1721054184866013,
+      "blocks": 8,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "bootstrap_soft_only": {
+      "point": 0.5199240986717267,
+      "lo": 0.21398820748786804,
+      "hi": 1.093873825979089,
+      "blocks": 8,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "bootstrap_hard_pool": {
+      "point": 0.058823529411764705,
+      "lo": 0.027864438839848675,
+      "hi": 0.10979647830417373,
+      "blocks": 8,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "bootstrap_soft_only_fresh": {
+      "point": 0.4250474383301708,
+      "lo": 0.15650741350906094,
+      "hi": 0.9206111696522652,
+      "blocks": 8,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "kill_statement": "gain over the union +57.87% (95% block-bootstrap interval +25.10% to +117.21%): at or above the pre-registered +10%, so the kill condition is NOT met (soft combining survives)",
+     "rows": {
+      "left-jl": {
+       "rows": 1010,
+       "both_receivers_decoded_a_packet": 422,
+       "only_one_receiver_decoded_a_packet": 401,
+       "neither_receiver_decoded_a_packet": 187,
+       "left_packets": 2219,
+       "left_dus": 447,
+       "right_packets": 1857,
+       "right_dus": 312,
+       "hard_pool_packets": 2898,
+       "hard_pool_dus": 608,
+       "soft_output_packets": 3571,
+       "soft_output_dus": 878,
+       "soft_candidate_rows": 1010,
+       "soft_candidate_packets": 3653,
+       "soft_candidate_dus": 835,
+       "native_rows_left": 2994,
+       "native_rows_right": 2963,
+       "pairs": 1010,
+       "tested": 1010
+      },
+      "left-edo": {
+       "rows": 1010,
+       "both_receivers_decoded_a_packet": 422,
+       "only_one_receiver_decoded_a_packet": 401,
+       "neither_receiver_decoded_a_packet": 187,
+       "left_packets": 1857,
+       "left_dus": 312,
+       "right_packets": 2219,
+       "right_dus": 447,
+       "hard_pool_packets": 2898,
+       "hard_pool_dus": 608,
+       "soft_output_packets": 3571,
+       "soft_output_dus": 878,
+       "soft_candidate_rows": 1010,
+       "soft_candidate_packets": 3653,
+       "soft_candidate_dus": 835,
+       "native_rows_left": 2963,
+       "native_rows_right": 2994,
+       "pairs": 1010,
+       "tested": 1010
+      }
+     },
+     "skip_reasons": {
+      "left-jl": {},
+      "left-edo": {}
+     },
+     "row_statuses": {
+      "left-jl": {
+       "hard_pool": 654,
+       "soft_gain": 270,
+       "unconfirmed_soft_packets": 86
+      },
+      "left-edo": {
+       "hard_pool": 654,
+       "soft_gain": 270,
+       "unconfirmed_soft_packets": 86
+      }
+     },
+     "soft_decoded_rows": {
+      "left-jl": 1010,
+      "left-edo": 1010
+     },
+     "row_level_soft_gain_rows": {
+      "left-jl": 270,
+      "left-edo": 270
+     },
+     "row_level_soft_gain_rows_with_assigned_coordinate": {
+      "left-jl": 225,
+      "left-edo": 225
+     },
+     "a1_rows": {
+      "left-jl": {
+       "rows": 596,
+       "both_receivers_decoded_a_packet": 8,
+       "only_one_receiver_decoded_a_packet": 401,
+       "neither_receiver_decoded_a_packet": 187,
+       "left_packets": 758,
+       "left_dus": 139,
+       "right_packets": 526,
+       "right_dus": 83,
+       "hard_pool_packets": 1284,
+       "hard_pool_dus": 224,
+       "soft_output_packets": 1915,
+       "soft_output_dus": 464,
+       "soft_candidate_rows": 596,
+       "soft_candidate_packets": 1999,
+       "soft_candidate_dus": 423
+      },
+      "left-edo": {
+       "rows": 596,
+       "both_receivers_decoded_a_packet": 8,
+       "only_one_receiver_decoded_a_packet": 401,
+       "neither_receiver_decoded_a_packet": 187,
+       "left_packets": 526,
+       "left_dus": 83,
+       "right_packets": 758,
+       "right_dus": 139,
+       "hard_pool_packets": 1284,
+       "hard_pool_dus": 224,
+       "soft_output_packets": 1915,
+       "soft_output_dus": 464,
+       "soft_candidate_rows": 596,
+       "soft_candidate_packets": 1999,
+       "soft_candidate_dus": 423
+      }
+     },
+     "a1_row_level_soft_gain_rows": {
+      "left-jl": 240,
+      "left-edo": 240
+     },
+     "attempts": 2020,
+     "controls": {
+      "block_minus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 2020,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {}
+      },
+      "block_plus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 2020,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {}
+      },
+      "cell_minus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 2020,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {}
+      },
+      "cell_plus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 2020,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {}
+      }
+     }
+    },
+    "p2": {
+     "both_covered_counters": 649,
+     "units": {
+      "u1": 1085,
+      "u1c": 1085,
+      "u2_alone": 1170,
+      "u2": 1170,
+      "soft": 1818
+     },
+     "groups": {
+      "u1": 283,
+      "u1c": 283,
+      "u2": 319,
+      "soft": 588
+     },
+     "per_receiver_units": {
+      "jl1edu-6140-20261204T220059Z": 524,
+      "edo-6140-20261204T220757Z": 765
+     },
+     "per_receiver_groups": {
+      "jl1edu-6140-20261204T220059Z": 136,
+      "edo-6140-20261204T220757Z": 185
+     },
+     "gained_over_u1": 733,
+     "gained_over_u1c": 733,
+     "gained_over_u2": 648,
+     "hard_pool_gained_over_u1": 85,
+     "soft_only_over_u1_and_u2": 648,
+     "gained_over_u1_with_bytes_new_to_both_cold_dumps": 560,
+     "soft_only_with_bytes_new_to_both_cold_dumps_and_hard_pool": 511,
+     "groups_gained_over_u1": 305,
+     "groups_gained_over_u2": 269,
+     "conflicts": {
+      "u1_between_receivers": 0,
+      "u1c_between_receivers": 0,
+      "u2_vs_u1_or_between_runs": 0,
+      "soft_vs_u1_or_between_runs": 0,
+      "soft_coordinate_carrying_other_bytes_than_u1": 0
+     },
+     "gained_bytes_already_at_another_u1_coordinate": 0,
+     "gained_units_whose_bytes_are_in_either_receivers_own_data": 0,
+     "per_run": {
+      "left-jl": {
+       "soft_units": 1818,
+       "soft_gained_over_u1": 733,
+       "soft_conflicts_with_u1": 0,
+       "hard_pool_units": 1170,
+       "hard_pool_gained_over_u1": 85,
+       "soft_gained_over_hard_pool": 648
+      },
+      "left-edo": {
+       "soft_units": 1818,
+       "soft_gained_over_u1": 733,
+       "soft_conflicts_with_u1": 0,
+       "hard_pool_units": 1170,
+       "hard_pool_gained_over_u1": 85,
+       "soft_gained_over_hard_pool": 648
+      }
+     },
+     "ratio_over_u1": 0.6755760368663595,
+     "ratio_over_u1c": 0.6755760368663595,
+     "ratio_over_u2": 0.5538461538461539,
+     "ratio_hard_pool_over_u1": 0.07834101382488479,
+     "ratio_soft_only_over_u1": 0.5972350230414747,
+     "ratio_soft_only_fresh_over_u1": 0.47096774193548385,
+     "ratio_groups_over_u1": 1.0777385159010602,
+     "bootstrap": {
+      "point": 0.6755760368663595,
+      "lo": 0.4485700835824013,
+      "hi": 1.0199192687907628,
+      "blocks": 14,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "bootstrap_soft_only": {
+      "point": 0.5972350230414747,
+      "lo": 0.3842512870852509,
+      "hi": 0.922918870626941,
+      "blocks": 14,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "bootstrap_hard_pool": {
+      "point": 0.07834101382488479,
+      "lo": 0.040694992705741014,
+      "hi": 0.1284326623006138,
+      "blocks": 14,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "bootstrap_soft_only_fresh": {
+      "point": 0.47096774193548385,
+      "lo": 0.2899399677054944,
+      "hi": 0.748696558915537,
+      "blocks": 14,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "kill_statement": "gain over the union +67.56% (95% block-bootstrap interval +44.86% to +101.99%): at or above the pre-registered +10%, so the kill condition is NOT met (soft combining survives)",
+     "rows": {
+      "left-jl": {
+       "rows": 1940,
+       "both_receivers_decoded_a_packet": 757,
+       "only_one_receiver_decoded_a_packet": 1008,
+       "neither_receiver_decoded_a_packet": 175,
+       "left_packets": 3383,
+       "left_dus": 624,
+       "right_packets": 4943,
+       "right_dus": 921,
+       "hard_pool_packets": 6280,
+       "hard_pool_dus": 1315,
+       "soft_output_packets": 7537,
+       "soft_output_dus": 1871,
+       "soft_candidate_rows": 1940,
+       "soft_candidate_packets": 7637,
+       "soft_candidate_dus": 1843,
+       "native_rows_left": 2994,
+       "native_rows_right": 2993,
+       "pairs": 1940,
+       "tested": 1940
+      },
+      "left-edo": {
+       "rows": 1940,
+       "both_receivers_decoded_a_packet": 757,
+       "only_one_receiver_decoded_a_packet": 1008,
+       "neither_receiver_decoded_a_packet": 175,
+       "left_packets": 4943,
+       "left_dus": 921,
+       "right_packets": 3383,
+       "right_dus": 624,
+       "hard_pool_packets": 6280,
+       "hard_pool_dus": 1315,
+       "soft_output_packets": 7537,
+       "soft_output_dus": 1871,
+       "soft_candidate_rows": 1940,
+       "soft_candidate_packets": 7637,
+       "soft_candidate_dus": 1843,
+       "native_rows_left": 2993,
+       "native_rows_right": 2994,
+       "pairs": 1940,
+       "tested": 1940
+      }
+     },
+     "skip_reasons": {
+      "left-jl": {},
+      "left-edo": {}
+     },
+     "row_statuses": {
+      "left-jl": {
+       "soft_gain": 556,
+       "unconfirmed_soft_packets": 60,
+       "hard_pool": 1324
+      },
+      "left-edo": {
+       "soft_gain": 556,
+       "unconfirmed_soft_packets": 60,
+       "hard_pool": 1324
+      }
+     },
+     "soft_decoded_rows": {
+      "left-jl": 1940,
+      "left-edo": 1940
+     },
+     "row_level_soft_gain_rows": {
+      "left-jl": 556,
+      "left-edo": 556
+     },
+     "row_level_soft_gain_rows_with_assigned_coordinate": {
+      "left-jl": 513,
+      "left-edo": 513
+     },
+     "a1_rows": {
+      "left-jl": {
+       "rows": 1205,
+       "both_receivers_decoded_a_packet": 22,
+       "only_one_receiver_decoded_a_packet": 1008,
+       "neither_receiver_decoded_a_packet": 175,
+       "left_packets": 931,
+       "left_dus": 163,
+       "right_packets": 2479,
+       "right_dus": 460,
+       "hard_pool_packets": 3410,
+       "hard_pool_dus": 637,
+       "soft_output_packets": 4599,
+       "soft_output_dus": 1138,
+       "soft_candidate_rows": 1205,
+       "soft_candidate_packets": 4705,
+       "soft_candidate_dus": 1116
+      },
+      "left-edo": {
+       "rows": 1205,
+       "both_receivers_decoded_a_packet": 22,
+       "only_one_receiver_decoded_a_packet": 1008,
+       "neither_receiver_decoded_a_packet": 175,
+       "left_packets": 2479,
+       "left_dus": 460,
+       "right_packets": 931,
+       "right_dus": 163,
+       "hard_pool_packets": 3410,
+       "hard_pool_dus": 637,
+       "soft_output_packets": 4599,
+       "soft_output_dus": 1138,
+       "soft_candidate_rows": 1205,
+       "soft_candidate_packets": 4705,
+       "soft_candidate_dus": 1116
+      }
+     },
+     "a1_row_level_soft_gain_rows": {
+      "left-jl": 501,
+      "left-edo": 501
+     },
+     "attempts": 3880,
+     "controls": {
+      "block_minus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 3880,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {}
+      },
+      "block_plus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 3879,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {
+        "no_unique_native_to_soft_binding": 1
+       }
+      },
+      "cell_minus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 3880,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {}
+      },
+      "cell_plus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 3880,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {}
+      }
+     }
+    },
+    "p3": {
+     "both_covered_counters": 341,
+     "units": {
+      "u1": 605,
+      "u1c": 605,
+      "u2_alone": 619,
+      "u2": 619,
+      "soft": 808
+     },
+     "groups": {
+      "u1": 176,
+      "u1c": 176,
+      "u2": 185,
+      "soft": 263
+     },
+     "per_receiver_units": {
+      "jl1edu-6140-20261204T222105Z": 128,
+      "edo-6140-20261204T220757Z": 547
+     },
+     "per_receiver_groups": {
+      "jl1edu-6140-20261204T222105Z": 33,
+      "edo-6140-20261204T220757Z": 156
+     },
+     "gained_over_u1": 203,
+     "gained_over_u1c": 203,
+     "gained_over_u2": 189,
+     "hard_pool_gained_over_u1": 14,
+     "soft_only_over_u1_and_u2": 189,
+     "gained_over_u1_with_bytes_new_to_both_cold_dumps": 165,
+     "soft_only_with_bytes_new_to_both_cold_dumps_and_hard_pool": 156,
+     "groups_gained_over_u1": 87,
+     "groups_gained_over_u2": 78,
+     "conflicts": {
+      "u1_between_receivers": 0,
+      "u1c_between_receivers": 0,
+      "u2_vs_u1_or_between_runs": 0,
+      "soft_vs_u1_or_between_runs": 0,
+      "soft_coordinate_carrying_other_bytes_than_u1": 0
+     },
+     "gained_bytes_already_at_another_u1_coordinate": 0,
+     "gained_units_whose_bytes_are_in_either_receivers_own_data": 0,
+     "per_run": {
+      "left-jl": {
+       "soft_units": 808,
+       "soft_gained_over_u1": 203,
+       "soft_conflicts_with_u1": 0,
+       "hard_pool_units": 619,
+       "hard_pool_gained_over_u1": 14,
+       "soft_gained_over_hard_pool": 189
+      },
+      "left-edo": {
+       "soft_units": 808,
+       "soft_gained_over_u1": 203,
+       "soft_conflicts_with_u1": 0,
+       "hard_pool_units": 619,
+       "hard_pool_gained_over_u1": 14,
+       "soft_gained_over_hard_pool": 189
+      }
+     },
+     "ratio_over_u1": 0.33553719008264465,
+     "ratio_over_u1c": 0.33553719008264465,
+     "ratio_over_u2": 0.3053311793214863,
+     "ratio_hard_pool_over_u1": 0.023140495867768594,
+     "ratio_soft_only_over_u1": 0.31239669421487604,
+     "ratio_soft_only_fresh_over_u1": 0.2578512396694215,
+     "ratio_groups_over_u1": 0.4943181818181818,
+     "bootstrap": {
+      "point": 0.33553719008264465,
+      "lo": 0.17089452603471295,
+      "hi": 0.6124721603563474,
+      "blocks": 7,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "bootstrap_soft_only": {
+      "point": 0.31239669421487604,
+      "lo": 0.1519674355495251,
+      "hi": 0.5792061116987623,
+      "blocks": 7,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "bootstrap_hard_pool": {
+      "point": 0.023140495867768594,
+      "lo": 0.005616416978776529,
+      "hi": 0.04684684684684685,
+      "blocks": 7,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "bootstrap_soft_only_fresh": {
+      "point": 0.2578512396694215,
+      "lo": 0.12643987381059452,
+      "hi": 0.48665442141170207,
+      "blocks": 7,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "kill_statement": "gain over the union +33.55% (95% block-bootstrap interval +17.09% to +61.25%): at or above the pre-registered +10%, so the kill condition is NOT met (soft combining survives)",
+     "rows": {
+      "left-jl": {
+       "rows": 926,
+       "both_receivers_decoded_a_packet": 268,
+       "only_one_receiver_decoded_a_packet": 520,
+       "neither_receiver_decoded_a_packet": 138,
+       "left_packets": 910,
+       "left_dus": 154,
+       "right_packets": 2712,
+       "right_dus": 587,
+       "hard_pool_packets": 2918,
+       "hard_pool_dus": 652,
+       "soft_output_packets": 3336,
+       "soft_output_dus": 831,
+       "soft_candidate_rows": 926,
+       "soft_candidate_packets": 3458,
+       "soft_candidate_dus": 822,
+       "native_rows_left": 1332,
+       "native_rows_right": 2993,
+       "pairs": 926,
+       "tested": 926
+      },
+      "left-edo": {
+       "rows": 926,
+       "both_receivers_decoded_a_packet": 268,
+       "only_one_receiver_decoded_a_packet": 520,
+       "neither_receiver_decoded_a_packet": 138,
+       "left_packets": 2712,
+       "left_dus": 587,
+       "right_packets": 910,
+       "right_dus": 154,
+       "hard_pool_packets": 2918,
+       "hard_pool_dus": 652,
+       "soft_output_packets": 3336,
+       "soft_output_dus": 831,
+       "soft_candidate_rows": 926,
+       "soft_candidate_packets": 3458,
+       "soft_candidate_dus": 822,
+       "native_rows_left": 2993,
+       "native_rows_right": 1332,
+       "pairs": 926,
+       "tested": 926
+      }
+     },
+     "skip_reasons": {
+      "left-jl": {},
+      "left-edo": {}
+     },
+     "row_statuses": {
+      "left-jl": {
+       "hard_pool": 685,
+       "soft_gain": 179,
+       "unconfirmed_soft_packets": 62
+      },
+      "left-edo": {
+       "hard_pool": 685,
+       "soft_gain": 179,
+       "unconfirmed_soft_packets": 62
+      }
+     },
+     "soft_decoded_rows": {
+      "left-jl": 926,
+      "left-edo": 926
+     },
+     "row_level_soft_gain_rows": {
+      "left-jl": 179,
+      "left-edo": 179
+     },
+     "row_level_soft_gain_rows_with_assigned_coordinate": {
+      "left-jl": 156,
+      "left-edo": 156
+     },
+     "a1_rows": {
+      "left-jl": {
+       "rows": 668,
+       "both_receivers_decoded_a_packet": 10,
+       "only_one_receiver_decoded_a_packet": 520,
+       "neither_receiver_decoded_a_packet": 138,
+       "left_packets": 113,
+       "left_dus": 17,
+       "right_packets": 1797,
+       "right_dus": 391,
+       "hard_pool_packets": 1910,
+       "hard_pool_dus": 413,
+       "soft_output_packets": 2304,
+       "soft_output_dus": 573,
+       "soft_candidate_rows": 668,
+       "soft_candidate_packets": 2427,
+       "soft_candidate_dus": 565
+      },
+      "left-edo": {
+       "rows": 668,
+       "both_receivers_decoded_a_packet": 10,
+       "only_one_receiver_decoded_a_packet": 520,
+       "neither_receiver_decoded_a_packet": 138,
+       "left_packets": 1797,
+       "left_dus": 391,
+       "right_packets": 113,
+       "right_dus": 17,
+       "hard_pool_packets": 1910,
+       "hard_pool_dus": 413,
+       "soft_output_packets": 2304,
+       "soft_output_dus": 573,
+       "soft_candidate_rows": 668,
+       "soft_candidate_packets": 2427,
+       "soft_candidate_dus": 565
+      }
+     },
+     "a1_row_level_soft_gain_rows": {
+      "left-jl": 160,
+      "left-edo": 160
+     },
+     "attempts": 1852,
+     "controls": {
+      "block_minus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 1852,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {}
+      },
+      "block_plus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 1852,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {}
+      },
+      "cell_minus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 1852,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {}
+      },
+      "cell_plus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 1852,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {}
+      }
+     }
+    },
+    "p4": {
+     "both_covered_counters": 96,
+     "units": {
+      "u1": 139,
+      "u1c": 139,
+      "u2_alone": 148,
+      "u2": 148,
+      "soft": 210
+     },
+     "groups": {
+      "u1": 40,
+      "u1c": 40,
+      "u2": 45,
+      "soft": 66
+     },
+     "per_receiver_units": {
+      "jl1edu-6140-20261204T222105Z": 94,
+      "edo-6140-20261204T222802Z": 81
+     },
+     "per_receiver_groups": {
+      "jl1edu-6140-20261204T222105Z": 25,
+      "edo-6140-20261204T222802Z": 21
+     },
+     "gained_over_u1": 71,
+     "gained_over_u1c": 71,
+     "gained_over_u2": 62,
+     "hard_pool_gained_over_u1": 9,
+     "soft_only_over_u1_and_u2": 62,
+     "gained_over_u1_with_bytes_new_to_both_cold_dumps": 55,
+     "soft_only_with_bytes_new_to_both_cold_dumps_and_hard_pool": 55,
+     "groups_gained_over_u1": 26,
+     "groups_gained_over_u2": 21,
+     "conflicts": {
+      "u1_between_receivers": 0,
+      "u1c_between_receivers": 0,
+      "u2_vs_u1_or_between_runs": 0,
+      "soft_vs_u1_or_between_runs": 0,
+      "soft_coordinate_carrying_other_bytes_than_u1": 0
+     },
+     "gained_bytes_already_at_another_u1_coordinate": 0,
+     "gained_units_whose_bytes_are_in_either_receivers_own_data": 0,
+     "per_run": {
+      "left-jl": {
+       "soft_units": 210,
+       "soft_gained_over_u1": 71,
+       "soft_conflicts_with_u1": 0,
+       "hard_pool_units": 148,
+       "hard_pool_gained_over_u1": 9,
+       "soft_gained_over_hard_pool": 62
+      },
+      "left-edo": {
+       "soft_units": 208,
+       "soft_gained_over_u1": 69,
+       "soft_conflicts_with_u1": 0,
+       "hard_pool_units": 146,
+       "hard_pool_gained_over_u1": 7,
+       "soft_gained_over_hard_pool": 62
+      }
+     },
+     "ratio_over_u1": 0.5107913669064749,
+     "ratio_over_u1c": 0.5107913669064749,
+     "ratio_over_u2": 0.4189189189189189,
+     "ratio_hard_pool_over_u1": 0.06474820143884892,
+     "ratio_soft_only_over_u1": 0.4460431654676259,
+     "ratio_soft_only_fresh_over_u1": 0.39568345323741005,
+     "ratio_groups_over_u1": 0.65,
+     "bootstrap": {
+      "point": 0.5107913669064749,
+      "lo": 0.19491525423728814,
+      "hi": 2.2857142857142856,
+      "blocks": 2,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "bootstrap_soft_only": {
+      "point": 0.4460431654676259,
+      "lo": 0.13559322033898305,
+      "hi": 2.1904761904761907,
+      "blocks": 2,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "bootstrap_hard_pool": {
+      "point": 0.06474820143884892,
+      "lo": 0.059322033898305086,
+      "hi": 0.09523809523809523,
+      "blocks": 2,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "bootstrap_soft_only_fresh": {
+      "point": 0.39568345323741005,
+      "lo": 0.1016949152542373,
+      "hi": 2.0476190476190474,
+      "blocks": 2,
+      "resamples": 2000,
+      "seed": 20261205,
+      "usable": 2000
+     },
+     "kill_statement": "gain over the union +51.08% (95% block-bootstrap interval +19.49% to +228.57%): at or above the pre-registered +10%, so the kill condition is NOT met (soft combining survives)",
+     "rows": {
+      "left-jl": {
+       "rows": 215,
+       "both_receivers_decoded_a_packet": 96,
+       "only_one_receiver_decoded_a_packet": 82,
+       "neither_receiver_decoded_a_packet": 37,
+       "left_packets": 462,
+       "left_dus": 94,
+       "right_packets": 476,
+       "right_dus": 94,
+       "hard_pool_packets": 647,
+       "hard_pool_dus": 142,
+       "soft_output_packets": 820,
+       "soft_output_dus": 204,
+       "soft_candidate_rows": 215,
+       "soft_candidate_packets": 836,
+       "soft_candidate_dus": 200,
+       "native_rows_left": 1332,
+       "native_rows_right": 280,
+       "pairs": 215,
+       "tested": 215
+      },
+      "left-edo": {
+       "rows": 215,
+       "both_receivers_decoded_a_packet": 96,
+       "only_one_receiver_decoded_a_packet": 82,
+       "neither_receiver_decoded_a_packet": 37,
+       "left_packets": 476,
+       "left_dus": 94,
+       "right_packets": 462,
+       "right_dus": 94,
+       "hard_pool_packets": 647,
+       "hard_pool_dus": 142,
+       "soft_output_packets": 820,
+       "soft_output_dus": 204,
+       "soft_candidate_rows": 215,
+       "soft_candidate_packets": 836,
+       "soft_candidate_dus": 200,
+       "native_rows_left": 280,
+       "native_rows_right": 1332,
+       "pairs": 215,
+       "tested": 215
+      }
+     },
+     "skip_reasons": {
+      "left-jl": {},
+      "left-edo": {}
+     },
+     "row_statuses": {
+      "left-jl": {
+       "hard_pool": 144,
+       "unconfirmed_soft_packets": 9,
+       "soft_gain": 62
+      },
+      "left-edo": {
+       "hard_pool": 144,
+       "unconfirmed_soft_packets": 9,
+       "soft_gain": 62
+      }
+     },
+     "soft_decoded_rows": {
+      "left-jl": 215,
+      "left-edo": 215
+     },
+     "row_level_soft_gain_rows": {
+      "left-jl": 62,
+      "left-edo": 62
+     },
+     "row_level_soft_gain_rows_with_assigned_coordinate": {
+      "left-jl": 55,
+      "left-edo": 55
+     },
+     "a1_rows": {
+      "left-jl": {
+       "rows": 121,
+       "both_receivers_decoded_a_packet": 2,
+       "only_one_receiver_decoded_a_packet": 82,
+       "neither_receiver_decoded_a_packet": 37,
+       "left_packets": 127,
+       "left_dus": 21,
+       "right_packets": 148,
+       "right_dus": 30,
+       "hard_pool_packets": 275,
+       "hard_pool_dus": 51,
+       "soft_output_packets": 444,
+       "soft_output_dus": 110,
+       "soft_candidate_rows": 121,
+       "soft_candidate_packets": 460,
+       "soft_candidate_dus": 106
+      },
+      "left-edo": {
+       "rows": 121,
+       "both_receivers_decoded_a_packet": 2,
+       "only_one_receiver_decoded_a_packet": 82,
+       "neither_receiver_decoded_a_packet": 37,
+       "left_packets": 148,
+       "left_dus": 30,
+       "right_packets": 127,
+       "right_dus": 21,
+       "hard_pool_packets": 275,
+       "hard_pool_dus": 51,
+       "soft_output_packets": 444,
+       "soft_output_dus": 110,
+       "soft_candidate_rows": 121,
+       "soft_candidate_packets": 460,
+       "soft_candidate_dus": 106
+      }
+     },
+     "a1_row_level_soft_gain_rows": {
+      "left-jl": 59,
+      "left-edo": 59
+     },
+     "attempts": 430,
+     "controls": {
+      "block_minus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 430,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {}
+      },
+      "block_plus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 429,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {
+        "no_unique_native_to_soft_binding": 1
+       }
+      },
+      "cell_minus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 430,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {}
+      },
+      "cell_plus1": {
+       "units_with_new_bytes": 0,
+       "units_new_coordinate": 0,
+       "attempts": 430,
+       "soft_gain_rows": 0,
+       "valid_candidate_rows": 0,
+       "identical_to_hard_pool_dump": [
+        true,
+        true
+       ],
+       "skip_reasons": {}
+      }
+     }
+    }
+   }
+  }
+ }
+}

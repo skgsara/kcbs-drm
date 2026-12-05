@@ -1,0 +1,320 @@
+{
+ "rule": "GAPONLY-PLAN.md section 4",
+ "window_groups": 20,
+ "window_s": 24.0,
+ "pool": [
+  {
+   "capture": "dev0448",
+   "input_sha256": "1ad50661478596c03d155dfbe2a4e739546c7e94d29d532569fd765e8e520253",
+   "span": 1370,
+   "keyed": 1183,
+   "received_unkeyed": 136,
+   "missing": 51,
+   "longest_unkeyed_run": 2,
+   "candidate_windows": 224,
+   "best_candidate_score": 7
+  },
+  {
+   "capture": "dev1246",
+   "input_sha256": "fde67df9c4de9cd9ca629fbcdcf8bd86859c53faf519a238ebb1d04ee058376e",
+   "span": 681,
+   "keyed": 622,
+   "received_unkeyed": 57,
+   "missing": 2,
+   "longest_unkeyed_run": 2,
+   "candidate_windows": 124,
+   "best_candidate_score": 6
+  },
+  {
+   "capture": "edo-6140-20261204T214752Z",
+   "input_sha256": "fd8097a98c853ff72b766b84bc3da1a539982c68a665cce56528954d39bde52b",
+   "span": 913,
+   "keyed": 78,
+   "received_unkeyed": 8,
+   "missing": 827,
+   "longest_unkeyed_run": 1,
+   "candidate_windows": 0,
+   "best_candidate_score": 0
+  },
+  {
+   "capture": "edo-6140-20261204T220757Z",
+   "input_sha256": "1e8d620b7204b5594ae8703f0f6341ba13cb85edcbf79504621e9054bd175b9f",
+   "span": 944,
+   "keyed": 318,
+   "received_unkeyed": 23,
+   "missing": 603,
+   "longest_unkeyed_run": 2,
+   "candidate_windows": 1,
+   "best_candidate_score": 2
+  },
+  {
+   "capture": "edo-6140-20261204T222802Z",
+   "input_sha256": "dbbf9aae56a24cfb237e6e46671e81df7b4edcc794e7a987554a0ef15e985a0c",
+   "span": 51,
+   "keyed": 18,
+   "received_unkeyed": 4,
+   "missing": 29,
+   "longest_unkeyed_run": 1,
+   "candidate_windows": 0,
+   "best_candidate_score": 0
+  },
+  {
+   "capture": "jl1edu-6140-20261204T220059Z",
+   "input_sha256": "15aa94c559fce9cb8c538359e5d00c1b8b9f88836304247a42b6349f22c6c756",
+   "span": 966,
+   "keyed": 225,
+   "received_unkeyed": 24,
+   "missing": 717,
+   "longest_unkeyed_run": 2,
+   "candidate_windows": 2,
+   "best_candidate_score": 3
+  },
+  {
+   "capture": "jl1edu-6140-20261204T222105Z",
+   "input_sha256": "071b89783102479f86eb45daabc6aa572fc4de6f5cc012fb3a76bc80b063e071",
+   "span": 440,
+   "keyed": 54,
+   "received_unkeyed": 5,
+   "missing": 381,
+   "longest_unkeyed_run": 1,
+   "candidate_windows": 0,
+   "best_candidate_score": 0
+  }
+ ],
+ "excerpts": [
+  {
+   "excerpt": "E1",
+   "source": "nov27-programme",
+   "what": "real KCBS broadcast (Nov 27 programme, EVS re-encode)",
+   "stream_sha256": "932ac6533cecbcafd72e8ee3246fed3a1fe3f5cd8b6227b9e74c816b18f53484",
+   "stream_groups": 25,
+   "content": {
+    "start_group": 2,
+    "shifted_groups": 0,
+    "music_share": 0.98,
+    "active_share": 1.0
+   },
+   "window_s": [
+    2.4,
+    26.4
+   ],
+   "pattern": {
+    "capture": "dev0448",
+    "start_index": 436,
+    "first_counter": 43679858,
+    "score": 7,
+    "n_runs": 6
+   },
+   "stretches": [
+    {
+     "offset_group": 3,
+     "groups": 1,
+     "start_s": 3.6,
+     "end_s": 4.8
+    },
+    {
+     "offset_group": 5,
+     "groups": 2,
+     "start_s": 6.0,
+     "end_s": 8.4
+    },
+    {
+     "offset_group": 8,
+     "groups": 1,
+     "start_s": 9.6,
+     "end_s": 10.8
+    },
+    {
+     "offset_group": 10,
+     "groups": 1,
+     "start_s": 12.0,
+     "end_s": 13.2
+    },
+    {
+     "offset_group": 12,
+     "groups": 1,
+     "start_s": 14.4,
+     "end_s": 15.6
+    },
+    {
+     "offset_group": 17,
+     "groups": 1,
+     "start_s": 20.4,
+     "end_s": 21.6
+    }
+   ],
+   "gap_seconds": 8.4
+  },
+  {
+   "excerpt": "E2",
+   "source": "wangjaesan-02-seashore",
+   "what": "Wangjaesan Light Music Band recording",
+   "stream_sha256": "fb2e422cea76e439e5fea79f0954b8acb1cc3bc34d8c81d98830721719d4f12d",
+   "stream_groups": 125,
+   "content": {
+    "start_group": 52,
+    "shifted_groups": 0,
+    "music_share": 1.0,
+    "active_share": 1.0
+   },
+   "window_s": [
+    62.4,
+    86.4
+   ],
+   "pattern": {
+    "capture": "dev1246",
+    "start_index": 42,
+    "first_counter": 43703395,
+    "score": 6,
+    "n_runs": 6
+   },
+   "stretches": [
+    {
+     "offset_group": 2,
+     "groups": 1,
+     "start_s": 2.4,
+     "end_s": 3.6
+    },
+    {
+     "offset_group": 5,
+     "groups": 1,
+     "start_s": 6.0,
+     "end_s": 7.2
+    },
+    {
+     "offset_group": 8,
+     "groups": 1,
+     "start_s": 9.6,
+     "end_s": 10.8
+    },
+    {
+     "offset_group": 10,
+     "groups": 1,
+     "start_s": 12.0,
+     "end_s": 13.2
+    },
+    {
+     "offset_group": 14,
+     "groups": 1,
+     "start_s": 16.8,
+     "end_s": 18.0
+    },
+    {
+     "offset_group": 17,
+     "groups": 1,
+     "start_s": 20.4,
+     "end_s": 21.6
+    }
+   ],
+   "gap_seconds": 7.2
+  },
+  {
+   "excerpt": "E3",
+   "source": "wjs-01-happy-country",
+   "what": "Wangjaesan Light Music Band recording",
+   "stream_sha256": "1b16350767c42c486ac11162e40c7e71a56d83017c442daccee3b1191e4a2cbf",
+   "stream_groups": 100,
+   "content": {
+    "start_group": 40,
+    "shifted_groups": 0,
+    "music_share": 0.9917,
+    "active_share": 1.0
+   },
+   "window_s": [
+    48.0,
+    72.0
+   ],
+   "pattern": {
+    "capture": "dev1246",
+    "start_index": 535,
+    "first_counter": 43703888,
+    "score": 5,
+    "n_runs": 5
+   },
+   "stretches": [
+    {
+     "offset_group": 3,
+     "groups": 1,
+     "start_s": 3.6,
+     "end_s": 4.8
+    },
+    {
+     "offset_group": 10,
+     "groups": 1,
+     "start_s": 12.0,
+     "end_s": 13.2
+    },
+    {
+     "offset_group": 13,
+     "groups": 1,
+     "start_s": 15.6,
+     "end_s": 16.8
+    },
+    {
+     "offset_group": 15,
+     "groups": 1,
+     "start_s": 18.0,
+     "end_s": 19.2
+    },
+    {
+     "offset_group": 17,
+     "groups": 1,
+     "start_s": 20.4,
+     "end_s": 21.6
+    }
+   ],
+   "gap_seconds": 6.0
+  },
+  {
+   "excerpt": "E4",
+   "source": "wjs-07-wellside",
+   "what": "Wangjaesan Light Music Band recording",
+   "stream_sha256": "7d63330224c0cf34d70d116821e90ad9009a53c54b450ff23d5dcc3a8c840256",
+   "stream_groups": 100,
+   "content": {
+    "start_group": 40,
+    "shifted_groups": 0,
+    "music_share": 1.0,
+    "active_share": 1.0
+   },
+   "window_s": [
+    48.0,
+    72.0
+   ],
+   "pattern": {
+    "capture": "dev0448",
+    "start_index": 95,
+    "first_counter": 43679517,
+    "score": 5,
+    "n_runs": 4
+   },
+   "stretches": [
+    {
+     "offset_group": 2,
+     "groups": 1,
+     "start_s": 2.4,
+     "end_s": 3.6
+    },
+    {
+     "offset_group": 5,
+     "groups": 1,
+     "start_s": 6.0,
+     "end_s": 7.2
+    },
+    {
+     "offset_group": 14,
+     "groups": 1,
+     "start_s": 16.8,
+     "end_s": 18.0
+    },
+    {
+     "offset_group": 16,
+     "groups": 2,
+     "start_s": 19.2,
+     "end_s": 21.6
+    }
+   ],
+   "gap_seconds": 6.0
+  }
+ ]
+}

@@ -492,7 +492,7 @@ class KeyedListenTransportArgTest(unittest.TestCase):
             a, b, c = self.fixture(tmp)
 
             def fake_receiver(cmd, check):               # stands in for receive_drm_iq.py: leaves a transport
-                rx = Path(cmd[4])/'transport'
+                rx = Path(cmd[3])/'transport'
                 rx.mkdir(parents=True)
                 (rx/'data_units.npz').write_bytes((a/'data_units.npz').read_bytes())
                 return mock.Mock(returncode=0)
@@ -507,7 +507,7 @@ class KeyedListenTransportArgTest(unittest.TestCase):
             self.assertNotIn('merge', rep)
             out2 = Path(tmp)/'ignored'                   # a recording next to --transport is ignored, as before
             with mock.patch.object(self.kl.subprocess, 'run') as run:
-                self.run_main([str(Path(tmp)/'in.wav'), '--transport', str(a), '--transport', str(b), str(out2)])
+                self.run_main(['--transport', str(a), '--transport', str(b), str(Path(tmp)/'in.wav'), str(out2)])
             run.assert_not_called()
             self.assertTrue((out2/'merged-transport'/'merge.json').exists())
 

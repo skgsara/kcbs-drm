@@ -1,0 +1,76 @@
+# Gap-only blind listen: scoring sheet for the owner (2026-12-05)
+
+Mythos's third point ([`mythos-keying-reply`](../../../../docs/consult/mythos-keying-reply-2026-12-05.md)): the
+estimator was never judged on the one thing it is for. This listen is that test, and nothing else. It decides
+whether the music estimator is **retired** or stays a parked option. The estimator is off by default either way.
+
+**The situation being imitated.** The receiver has the clear bits of a stretch of music but not the key for it,
+so it cannot decode that stretch. It has to play *something* for the 1.2 to 2.4 s (one or two groups) until the
+music is keyed again. The real receiver patterns for where this happens, taken from the DEV and December 4
+captures, have been laid over real programme music (the audio is real music with a known true decode, not synthetic
+noise; none of it was used to fit the estimator). Everything outside those stretches is the exact decode.
+
+## What you have
+
+**Four excerpts, five clips each, 24.0 s each**, opaque names, all the same length and format. Within an excerpt
+the five clips are the same music and are **identical, sample for sample, everywhere except inside the listed
+stretches**. So listen **at the listed times** (start a couple of seconds early, for the way in and out); there is
+nothing to hear anywhere else.
+
+| | clips | the five clips differ only here (seconds from the start of the clip) |
+|---|---|---|
+| **Excerpt 1** | `E1-c5k`, `E1-egz`, `E1-gum`, `E1-n82`, `E1-ubs` | 3.6 to 4.8 s, 6.0 to 8.4 s, 9.6 to 10.8 s, 12.0 to 13.2 s, 14.4 to 15.6 s, 20.4 to 21.6 s (8.4 s of 24.0 s) |
+| **Excerpt 2** | `E2-2xj`, `E2-33h`, `E2-3zh`, `E2-84w`, `E2-hc3` | 2.4 to 3.6 s, 6.0 to 7.2 s, 9.6 to 10.8 s, 12.0 to 13.2 s, 16.8 to 18.0 s, 20.4 to 21.6 s (7.2 s of 24.0 s) |
+| **Excerpt 3** | `E3-4b4`, `E3-5s8`, `E3-gms`, `E3-jgr`, `E3-jz6` | 3.6 to 4.8 s, 12.0 to 13.2 s, 15.6 to 16.8 s, 18.0 to 19.2 s, 20.4 to 21.6 s (6.0 s of 24.0 s) |
+| **Excerpt 4** | `E4-axa`, `E4-dkh`, `E4-dmn`, `E4-ep6`, `E4-f5c` | 2.4 to 3.6 s, 6.0 to 7.2 s, 16.8 to 18.0 s, 19.2 to 21.6 s (6.0 s of 24.0 s) |
+
+In each excerpt the five clips are: **the true music** (exact, hidden), **a lightly damaged copy of it**, **two
+candidate stand-ins** for the stretch (what a receiver could play when it cannot decode it; I am not saying which
+is which), and **one deliberately broken** clip. Names carry no information. I am not telling you the order.
+
+## Your task
+
+For **each excerpt separately** (compare only within the same excerpt):
+
+1. **Rank all five, best to worst**, for how you would rather hear it, e.g. `E1-abc > E1-def > E1-ghj > E1-kmn > E1-pqr`.
+2. **Mark any pair you genuinely cannot tell apart with `≈`** (e.g. `E1-abc ≈ E1-def`). A tie is a result, not a
+   failure. Say so whenever it is true.
+3. One line on **where the first clearly bad step is**: the first clip that sounds obviously wrong, not just subtly.
+4. If you want, one line on **what you hear in the stretch** of the clips you rank lowest of the non-broken ones
+   (a hole, a fade, a ghost of the music, a swirl, noise, a click). It helps to read the ranking.
+
+Same headphones and same volume for all twenty clips; do not normalise. Do not compare outside the listed times.
+
+Then open `mapping_SPOILER.json` **after** the rankings are written down, or send me the four rankings and I will
+open it and interpret.
+
+## What it checks (so you know why, not which)
+
+- **Floor sanity.** One clip per excerpt is deliberately broken. It must land last. If it does not, that excerpt
+  was too coarse to trust.
+- **Reference sanity.** The exact clip must be first or second (a tie for first counts). If not, the listen cannot
+  separate the true music from a damaged stand-in on that excerpt.
+- **Fine end.** The lightly damaged clip is close to the true one. If you cannot separate them, the listen is
+  coarse at the top end (as in the last one). That is information, not an error.
+- **The decision.** The two stand-ins are the real question. If you prefer one clearly, say so; if you cannot
+  separate them, say so. By the M1 rule, a tie means the shipped policy is not worse.
+
+No numbers are shown on purpose; they would bias you (the last two listens showed that both metrics rank these
+fallbacks opposite to the ear). Rank by ear alone.
+
+## After you open the spoiler: the validity check
+
+Apply it to each excerpt, or run `gaponly_listen.py score` on your rankings and it does it for you:
+
+- the deliberately broken clip must be ranked **last, strictly** (not tied with anything), **and**
+- the exact reference must be ranked **first or second** (a tie for first counts as first).
+
+If either fails, **discard that excerpt**. If fewer than three of the four excerpts pass, **discard the whole
+listen** and treat the question as not yet answered.
+
+## Limits, stated before you listen
+
+One listener, four excerpts. The stretches are short (1.2 or 2.4 s) because that is what real unkeyed-but-received
+runs are. The context around the stretches is the exact decode, which is the most revealing background for a
+stand-in, not the most typical one. The loud blip that a real decoder makes right after a concealed stretch has been
+removed from every clip so that only the stand-in itself differs. Nothing here tests keying or coverage.
