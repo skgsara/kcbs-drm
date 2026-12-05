@@ -1,0 +1,3183 @@
+{
+ "memo": "HQ music consult memo (commit ee6495f), stage 0 item 2: field map on DEV words",
+ "decoder": "work/hq-stage0/trace/EVS_dec_hqtrace",
+ "stock_decoder": "work/evs_gcc_independent/EVS_dec",
+ "decode_command": "EVS_dec -q 32 in.192 out.raw",
+ "bit_numbering": "word bits from the start of the 33-octet word (payload bit p = word bit p+8); j4 = 104..111, j5 = 128..135",
+ "streams": {
+  "A": "role 0 exact, all other slots erased",
+  "B": "role 0 exact, role 1 good with j0..j4 unmasked and j5..j10 ciphertext (word bits >= 128 garbage), roles 2-3 erased"
+ },
+ "pcm_check": {
+  "dev0448_A": {
+   "stream_sha256": "128b1cd79027179704239e36bb50062ca80f6768f604bac8cb4ed3b9d364bd69",
+   "trace_pcm_sha256": "43ee9f8f2597bbec9dc057c82855a2816827c8047d7dfdbeeb1041f5a219774a",
+   "stock_pcm_sha256": "43ee9f8f2597bbec9dc057c82855a2816827c8047d7dfdbeeb1041f5a219774a",
+   "identical": true
+  },
+  "dev0448_B": {
+   "stream_sha256": "cfe4559c6806325010300ffabebc61c046a67fd706ee3843e2b3975c19c067db",
+   "trace_pcm_sha256": "3f5f10062df32bbb39dda6f841b45290f4fc68be87bef2a4fb7ee67dc0988eb3",
+   "stock_pcm_sha256": "3f5f10062df32bbb39dda6f841b45290f4fc68be87bef2a4fb7ee67dc0988eb3",
+   "identical": true
+  },
+  "dev1246_A": {
+   "stream_sha256": "464b3a4f383663bbd741ebc834850c994419c6f2347636dbaba968192ff47773",
+   "trace_pcm_sha256": "5393a68ebda44acc8321076030eb47873af3496ea6ab1893e8fe1a70cd72e586",
+   "stock_pcm_sha256": "5393a68ebda44acc8321076030eb47873af3496ea6ab1893e8fe1a70cd72e586",
+   "identical": true
+  },
+  "dev1246_B": {
+   "stream_sha256": "db9ae8d80f8ff18cb4f9b37e1676206f0c4a6a75cac22a22144cf1f6b1becdf2",
+   "trace_pcm_sha256": "dab35b3295020fe82fd5a2d026d624cb84a822cac52e913f3e71b8b5cd6f9bc9",
+   "stock_pcm_sha256": "dab35b3295020fe82fd5a2d026d624cb84a822cac52e913f3e71b8b5cd6f9bc9",
+   "identical": true
+  }
+ },
+ "role0_A_vs_B_consistency": {
+  "dev0448": {
+   "role0_frames": 6081,
+   "fields_differing_A_vs_B": {}
+  },
+  "dev1246": {
+   "role0_frames": 2571,
+   "fields_differing_A_vs_B": {}
+  }
+ },
+ "captures": {
+  "dev0448": {
+   "timeline": {
+    "first_counter": 43679422,
+    "last_counter": 43680791,
+    "slots": 82200,
+    "groups_in_file": 1319,
+    "accepted_groups": 1183,
+    "good_slots_A": 17745,
+    "good_slots_B": 35490
+   },
+   "role0_streamA": {
+    "hq_mode_words": 6081,
+    "decoded_as_hq": 6081,
+    "not_decoded_as_hq": [],
+    "by_mode": {
+     "0xf8": 5956,
+     "0xf9": 98,
+     "0xfa": 27
+    },
+    "by_mode_clas": {
+     "0xf8,NORMAL": 5951,
+     "0xf8,TRANSIENT": 5,
+     "0xf9,HARMONIC": 98,
+     "0xfa,NORMAL": 27
+    },
+    "mode_FA_FB": {
+     "n": 27,
+     "csw_flag": {
+      "1": 27
+     },
+     "clas": {
+      "NORMAL": 27
+     },
+     "env_start": {
+      "10": 27
+     },
+     "num_bits": {
+      "191": 27
+     },
+     "prev_slot_family": {
+      "ACELP": 27
+     },
+     "dec_last_core": {
+      "ACELP": 24,
+      "HQ": 3
+     },
+     "ext_end": {
+      "199": 27
+     },
+     "cmode1_share": 0.9259
+    },
+    "csw_flag_by_mode": {
+     "0xf8,csw=0": 5956,
+     "0xf9,csw=0": 98,
+     "0xfa,csw=1": 27
+    },
+    "env_start_by_mode": {
+     "0xf8,9": 5956,
+     "0xf9,9": 98,
+     "0xfa,10": 27
+    },
+    "num_bits_non_csw": {
+     "257": 6054
+    },
+    "cmode1_share": 0.9375,
+    "core_switch": {
+     "csw_flag": 27,
+     "csw_flag_share": 0.0044,
+     "prev_slot_family": {
+      "HQ": 5879,
+      "ACELP": 27,
+      "missing": 51,
+      "TCX": 124
+     },
+     "prev_slot_non_hq_share": 0.0248,
+     "prev_slot_acelp_share": 0.0044,
+     "csw_given_prev_acelp": 1.0,
+     "prev_acelp_given_csw": 1.0,
+     "dec_last_core_in": {
+      "ACELP": 100,
+      "HQ": 5530,
+      "TCX20": 451
+     },
+     "dec_last_core_in_non_hq_share": 0.0906,
+     "dec_last_core_in_acelp_not_csw": 76,
+     "dec_last_core_in_hq_but_csw": 2,
+     "note": "csw = ACELP->HQ core_switching_flag read from the bitstream (mode octet bit 6, i.e. 0xFA/0xFB); prev_slot_* = clear mode octet of the previous broadcast slot; dec_last_core_in = decoder st->last_core before the frame (in stream A the previous slot is concealed, so it reflects the last good frame)"
+    },
+    "range_fail": 0,
+    "bitbudget_lt2_fail": 0,
+    "bitalloc_lt0_fail": 0,
+    "all": {
+     "n": 6081,
+     "cmode1_share": 0.9375,
+     "env_end": {
+      "n": 6081,
+      "le104": 5350,
+      "share_le104": 0.8798,
+      "le112": 5986,
+      "share_le112": 0.9844,
+      "le128": 6081,
+      "share_le128": 1.0,
+      "le136": 6081,
+      "share_le136": 1.0,
+      "max": 121,
+      "p50": 95.0,
+      "p99": 114.0
+     },
+     "p2a_end": {
+      "n": 5983,
+      "le104": 4423,
+      "share_le104": 0.7393,
+      "le112": 5608,
+      "share_le112": 0.9373,
+      "le128": 5983,
+      "share_le128": 1.0,
+      "le136": 5983,
+      "share_le136": 1.0,
+      "max": 126,
+      "p50": 100.0,
+      "p99": 119.0
+     },
+     "flags_end": {
+      "n": 6081,
+      "le104": 4423,
+      "share_le104": 0.7273,
+      "le112": 5666,
+      "share_le112": 0.9318,
+      "le128": 6081,
+      "share_le128": 1.0,
+      "le136": 6081,
+      "share_le136": 1.0,
+      "max": 127,
+      "p50": 100.0,
+      "p99": 119.0
+     },
+     "env_end_gt128_by_cmode": {},
+     "flags_end_gt128_by_cmode": {},
+     "env_end_tail_gt116": {
+      "117": 8,
+      "118": 3,
+      "119": 2,
+      "120": 3,
+      "121": 2
+     },
+     "flags_end_tail_gt120": {
+      "121": 13,
+      "122": 10,
+      "123": 4,
+      "124": 3,
+      "125": 4,
+      "126": 1,
+      "127": 1
+     },
+     "p2a_bits": {
+      "5": 5978,
+      "0": 5
+     },
+     "ext_bits": {
+      "6": 5861,
+      "5": 91,
+      "4": 120,
+      "0": 5,
+      "3": 3,
+      "1": 1
+     },
+     "tcq_start_tcq_end": {
+      "tcq_start": {
+       "n": 6081,
+       "le104": 4423,
+       "share_le104": 0.7273,
+       "le112": 5666,
+       "share_le112": 0.9318,
+       "le128": 6081,
+       "share_le128": 1.0,
+       "le136": 6081,
+       "share_le136": 1.0,
+       "max": 127,
+       "p50": 100.0,
+       "p99": 119.0
+      },
+      "tcq_end": {
+       "254": 5834,
+       "256": 120,
+       "255": 91,
+       "189": 27,
+       "260": 5,
+       "257": 3,
+       "259": 1
+      }
+     }
+    },
+    "NORMAL": {
+     "n": 5978,
+     "cmode1_share": 0.9373,
+     "env_end": {
+      "n": 5978,
+      "le104": 5276,
+      "share_le104": 0.8826,
+      "le112": 5884,
+      "share_le112": 0.9843,
+      "le128": 5978,
+      "share_le128": 1.0,
+      "le136": 5978,
+      "share_le136": 1.0,
+      "max": 121,
+      "p50": 95.0,
+      "p99": 114.0
+     },
+     "p2a_end": {
+      "n": 5978,
+      "le104": 4418,
+      "share_le104": 0.739,
+      "le112": 5603,
+      "share_le112": 0.9373,
+      "le128": 5978,
+      "share_le128": 1.0,
+      "le136": 5978,
+      "share_le136": 1.0,
+      "max": 126,
+      "p50": 100.0,
+      "p99": 119.0
+     },
+     "flags_end": {
+      "n": 5978,
+      "le104": 4349,
+      "share_le104": 0.7275,
+      "le112": 5564,
+      "share_le112": 0.9307,
+      "le128": 5978,
+      "share_le128": 1.0,
+      "le136": 5978,
+      "share_le136": 1.0,
+      "max": 127,
+      "p50": 100.0,
+      "p99": 119.0
+     },
+     "env_end_gt128_by_cmode": {},
+     "flags_end_gt128_by_cmode": {},
+     "env_end_tail_gt116": {
+      "117": 8,
+      "118": 3,
+      "119": 2,
+      "120": 3,
+      "121": 2
+     },
+     "flags_end_tail_gt120": {
+      "121": 13,
+      "122": 10,
+      "123": 4,
+      "124": 3,
+      "125": 4,
+      "126": 1,
+      "127": 1
+     },
+     "p2a_bits": {
+      "5": 5978
+     },
+     "ext_bits": {
+      "6": 5861,
+      "5": 91,
+      "4": 22,
+      "3": 3,
+      "1": 1
+     },
+     "tcq_start_tcq_end": {
+      "tcq_start": {
+       "n": 5978,
+       "le104": 4349,
+       "share_le104": 0.7275,
+       "le112": 5564,
+       "share_le112": 0.9307,
+       "le128": 5978,
+       "share_le128": 1.0,
+       "le136": 5978,
+       "share_le136": 1.0,
+       "max": 127,
+       "p50": 100.0,
+       "p99": 119.0
+      },
+      "tcq_end": {
+       "254": 5834,
+       "255": 91,
+       "189": 27,
+       "256": 22,
+       "257": 3,
+       "259": 1
+      }
+     }
+    },
+    "TRANSIENT": {
+     "n": 5,
+     "cmode1_share": 0.4,
+     "env_end": {
+      "n": 5,
+      "le104": 5,
+      "share_le104": 1.0,
+      "le112": 5,
+      "share_le112": 1.0,
+      "le128": 5,
+      "share_le128": 1.0,
+      "le136": 5,
+      "share_le136": 1.0,
+      "max": 87,
+      "p50": 79.0,
+      "p99": 86.68
+     },
+     "p2a_end": {
+      "n": 5,
+      "le104": 5,
+      "share_le104": 1.0,
+      "le112": 5,
+      "share_le112": 1.0,
+      "le128": 5,
+      "share_le128": 1.0,
+      "le136": 5,
+      "share_le136": 1.0,
+      "max": 87,
+      "p50": 79.0,
+      "p99": 86.68
+     },
+     "flags_end": {
+      "n": 5,
+      "le104": 5,
+      "share_le104": 1.0,
+      "le112": 5,
+      "share_le112": 1.0,
+      "le128": 5,
+      "share_le128": 1.0,
+      "le136": 5,
+      "share_le136": 1.0,
+      "max": 87,
+      "p50": 79.0,
+      "p99": 86.68
+     },
+     "env_end_gt128_by_cmode": {},
+     "flags_end_gt128_by_cmode": {},
+     "env_end_tail_gt116": {},
+     "flags_end_tail_gt120": {},
+     "p2a_bits": {
+      "0": 5
+     },
+     "ext_bits": {
+      "0": 5
+     },
+     "tcq_start_tcq_end": {
+      "tcq_start": {
+       "n": 5,
+       "le104": 5,
+       "share_le104": 1.0,
+       "le112": 5,
+       "share_le112": 1.0,
+       "le128": 5,
+       "share_le128": 1.0,
+       "le136": 5,
+       "share_le136": 1.0,
+       "max": 87,
+       "p50": 79.0,
+       "p99": 86.68
+      },
+      "tcq_end": {
+       "260": 5
+      }
+     }
+    },
+    "HARMONIC": {
+     "n": 98,
+     "cmode1_share": 0.9796,
+     "env_end": {
+      "n": 98,
+      "le104": 69,
+      "share_le104": 0.7041,
+      "le112": 97,
+      "share_le112": 0.9898,
+      "le128": 98,
+      "share_le128": 1.0,
+      "le136": 98,
+      "share_le136": 1.0,
+      "max": 113,
+      "p50": 102.0,
+      "p99": 110.09
+     },
+     "p2a_end": {
+      "n": 0
+     },
+     "flags_end": {
+      "n": 98,
+      "le104": 69,
+      "share_le104": 0.7041,
+      "le112": 97,
+      "share_le112": 0.9898,
+      "le128": 98,
+      "share_le128": 1.0,
+      "le136": 98,
+      "share_le136": 1.0,
+      "max": 113,
+      "p50": 102.0,
+      "p99": 110.09
+     },
+     "env_end_gt128_by_cmode": {},
+     "flags_end_gt128_by_cmode": {},
+     "env_end_tail_gt116": {},
+     "flags_end_tail_gt120": {},
+     "p2a_bits": {},
+     "ext_bits": {
+      "4": 98
+     },
+     "tcq_start_tcq_end": {
+      "tcq_start": {
+       "n": 98,
+       "le104": 69,
+       "share_le104": 0.7041,
+       "le112": 97,
+       "share_le112": 0.9898,
+       "le128": 98,
+       "share_le128": 1.0,
+       "le136": 98,
+       "share_le136": 1.0,
+       "max": 113,
+       "p50": 102.0,
+       "p99": 110.09
+      },
+      "tcq_end": {
+       "256": 98
+      }
+     }
+    },
+    "shortening": {
+     "normal": 5978,
+     "read_ge1": 1077,
+     "set_ge1": 6,
+     "set_ge1_share": 0.001,
+     "n_set_hist": {
+      "0": 5972,
+      "1": 6
+     },
+     "n_read_hist": {
+      "0": 4901,
+      "1": 956,
+      "2": 103,
+      "3": 17,
+      "4": 1
+     },
+     "set_ge1_dec_prev_clas": {
+      "NORMAL": 6
+     },
+     "set_ge1_with_set_flag_on_zero_peak": 2,
+     "set_ge1_with_set_flag_on_nonzero_peak": 4,
+     "set_ge1_prev_slot_family": {
+      "HQ": 6
+     }
+    },
+    "ext_end": {
+     "n": 6081,
+     "eq264": 6054,
+     "hist": {
+      "264": 6054,
+      "199": 27
+     },
+     "by_clas": {
+      "NORMAL": {
+       "264": 5951,
+       "199": 27
+      },
+      "TRANSIENT": {
+       "264": 5
+      },
+      "HARMONIC": {
+       "264": 98
+      }
+     },
+     "fg_end_minus_tcq_end": {
+      "4": 6081
+     },
+     "tcq_used_minus_budget": {
+      "0": 6081
+     },
+     "flags_to_tcq_gap": {
+      "0": 6081
+     },
+     "fg_end_hist": {
+      "258": 5834,
+      "260": 120,
+      "259": 91,
+      "193": 27,
+      "264": 5,
+      "261": 3,
+      "263": 1
+     },
+     "non_csw_eq264": 6054,
+     "non_csw": 6054,
+     "csw_ext_end": {
+      "199": 27
+     }
+    }
+   },
+   "role1_streamB": {
+    "hq_mode_words": 6082,
+    "decoded_as_hq": 6082,
+    "not_decoded_as_hq": [],
+    "by_mode": {
+     "0xf8": 5955,
+     "0xf9": 101,
+     "0xfa": 26
+    },
+    "by_mode_clas": {
+     "0xf8,NORMAL": 5951,
+     "0xf8,TRANSIENT": 4,
+     "0xf9,HARMONIC": 101,
+     "0xfa,NORMAL": 26
+    },
+    "mode_FA_FB": {
+     "n": 26,
+     "csw_flag": {
+      "1": 26
+     },
+     "clas": {
+      "NORMAL": 26
+     },
+     "env_start": {
+      "10": 26
+     },
+     "num_bits": {
+      "191": 26
+     },
+     "prev_slot_family": {
+      "ACELP": 26
+     },
+     "dec_last_core": {
+      "ACELP": 26
+     },
+     "ext_end": {
+      "199": 26
+     },
+     "cmode1_share": 0.9231
+    },
+    "csw_flag_by_mode": {
+     "0xf8,csw=0": 5955,
+     "0xf9,csw=0": 101,
+     "0xfa,csw=1": 26
+    },
+    "env_start_by_mode": {
+     "0xf8,9": 5955,
+     "0xf9,9": 101,
+     "0xfa,10": 26
+    },
+    "num_bits_non_csw": {
+     "257": 6056
+    },
+    "cmode1_share": 0.9423,
+    "core_switch": {
+     "csw_flag": 26,
+     "csw_flag_share": 0.0043,
+     "prev_slot_family": {
+      "ACELP": 26,
+      "HQ": 5933,
+      "TCX": 123
+     },
+     "prev_slot_non_hq_share": 0.0245,
+     "prev_slot_acelp_share": 0.0043,
+     "csw_given_prev_acelp": 1.0,
+     "prev_acelp_given_csw": 1.0,
+     "dec_last_core_in": {
+      "ACELP": 26,
+      "HQ": 5933,
+      "TCX20": 123
+     },
+     "dec_last_core_in_non_hq_share": 0.0245,
+     "dec_last_core_in_acelp_not_csw": 0,
+     "dec_last_core_in_hq_but_csw": 0,
+     "note": "csw = ACELP->HQ core_switching_flag read from the bitstream (mode octet bit 6, i.e. 0xFA/0xFB); prev_slot_* = clear mode octet of the previous broadcast slot; dec_last_core_in = decoder st->last_core before the frame (in stream A the previous slot is concealed, so it reflects the last good frame)"
+    },
+    "range_fail": 0,
+    "bitbudget_lt2_fail": 0,
+    "bitalloc_lt0_fail": 0,
+    "all": {
+     "n": 6082,
+     "cmode1_share": 0.9423,
+     "env_end": {
+      "n": 6082,
+      "le104": 5340,
+      "share_le104": 0.878,
+      "le112": 5975,
+      "share_le112": 0.9824,
+      "le128": 6082,
+      "share_le128": 1.0,
+      "le136": 6082,
+      "share_le136": 1.0,
+      "max": 123,
+      "p50": 95.0,
+      "p99": 114.0
+     },
+     "p2a_end": {
+      "n": 5981,
+      "le104": 4376,
+      "share_le104": 0.7317,
+      "le112": 5610,
+      "share_le112": 0.938,
+      "le128": 5981,
+      "share_le128": 1.0,
+      "le136": 5981,
+      "share_le136": 1.0,
+      "max": 128,
+      "p50": 100.0,
+      "p99": 119.0
+     },
+     "flags_end": {
+      "n": 6082,
+      "le104": 4403,
+      "share_le104": 0.7239,
+      "le112": 5680,
+      "share_le112": 0.9339,
+      "le128": 6082,
+      "share_le128": 1.0,
+      "le136": 6082,
+      "share_le136": 1.0,
+      "max": 128,
+      "p50": 100.0,
+      "p99": 119.0
+     },
+     "env_end_gt128_by_cmode": {},
+     "flags_end_gt128_by_cmode": {},
+     "env_end_tail_gt116": {
+      "117": 4,
+      "118": 4,
+      "119": 6,
+      "120": 3,
+      "122": 1,
+      "123": 1
+     },
+     "flags_end_tail_gt120": {
+      "121": 8,
+      "122": 7,
+      "123": 5,
+      "124": 4,
+      "125": 5,
+      "126": 1,
+      "127": 1,
+      "128": 1
+     },
+     "p2a_bits": {
+      "5": 5977,
+      "0": 4
+     },
+     "ext_bits": {
+      "6": 5867,
+      "5": 84,
+      "3": 4,
+      "4": 121,
+      "0": 5,
+      "2": 1
+     },
+     "tcq_start_tcq_end": {
+      "tcq_start": {
+       "n": 6082,
+       "le104": 4403,
+       "share_le104": 0.7239,
+       "le112": 5680,
+       "share_le112": 0.9339,
+       "le128": 6082,
+       "share_le128": 1.0,
+       "le136": 6082,
+       "share_le136": 1.0,
+       "max": 128,
+       "p50": 100.0,
+       "p99": 119.0
+      },
+      "tcq_end": {
+       "254": 5841,
+       "256": 121,
+       "255": 84,
+       "189": 26,
+       "260": 5,
+       "257": 4,
+       "258": 1
+      }
+     }
+    },
+    "NORMAL": {
+     "n": 5977,
+     "cmode1_share": 0.9424,
+     "env_end": {
+      "n": 5977,
+      "le104": 5260,
+      "share_le104": 0.88,
+      "le112": 5874,
+      "share_le112": 0.9828,
+      "le128": 5977,
+      "share_le128": 1.0,
+      "le136": 5977,
+      "share_le136": 1.0,
+      "max": 123,
+      "p50": 95.0,
+      "p99": 114.0
+     },
+     "p2a_end": {
+      "n": 5977,
+      "le104": 4373,
+      "share_le104": 0.7316,
+      "le112": 5607,
+      "share_le112": 0.9381,
+      "le128": 5977,
+      "share_le128": 1.0,
+      "le136": 5977,
+      "share_le136": 1.0,
+      "max": 128,
+      "p50": 100.0,
+      "p99": 119.0
+     },
+     "flags_end": {
+      "n": 5977,
+      "le104": 4323,
+      "share_le104": 0.7233,
+      "le112": 5579,
+      "share_le112": 0.9334,
+      "le128": 5977,
+      "share_le128": 1.0,
+      "le136": 5977,
+      "share_le136": 1.0,
+      "max": 128,
+      "p50": 100.0,
+      "p99": 119.0
+     },
+     "env_end_gt128_by_cmode": {},
+     "flags_end_gt128_by_cmode": {},
+     "env_end_tail_gt116": {
+      "117": 3,
+      "118": 4,
+      "119": 6,
+      "120": 3,
+      "122": 1,
+      "123": 1
+     },
+     "flags_end_tail_gt120": {
+      "121": 8,
+      "122": 7,
+      "123": 5,
+      "124": 4,
+      "125": 5,
+      "126": 1,
+      "127": 1,
+      "128": 1
+     },
+     "p2a_bits": {
+      "5": 5977
+     },
+     "ext_bits": {
+      "6": 5867,
+      "5": 84,
+      "3": 4,
+      "4": 20,
+      "2": 1,
+      "0": 1
+     },
+     "tcq_start_tcq_end": {
+      "tcq_start": {
+       "n": 5977,
+       "le104": 4323,
+       "share_le104": 0.7233,
+       "le112": 5579,
+       "share_le112": 0.9334,
+       "le128": 5977,
+       "share_le128": 1.0,
+       "le136": 5977,
+       "share_le136": 1.0,
+       "max": 128,
+       "p50": 100.0,
+       "p99": 119.0
+      },
+      "tcq_end": {
+       "254": 5841,
+       "255": 84,
+       "189": 26,
+       "256": 20,
+       "257": 4,
+       "258": 1,
+       "260": 1
+      }
+     }
+    },
+    "TRANSIENT": {
+     "n": 4,
+     "cmode1_share": 0.5,
+     "env_end": {
+      "n": 4,
+      "le104": 3,
+      "share_le104": 0.75,
+      "le112": 3,
+      "share_le112": 0.75,
+      "le128": 4,
+      "share_le128": 1.0,
+      "le136": 4,
+      "share_le136": 1.0,
+      "max": 114,
+      "p50": 81.5,
+      "p99": 113.16
+     },
+     "p2a_end": {
+      "n": 4,
+      "le104": 3,
+      "share_le104": 0.75,
+      "le112": 3,
+      "share_le112": 0.75,
+      "le128": 4,
+      "share_le128": 1.0,
+      "le136": 4,
+      "share_le136": 1.0,
+      "max": 114,
+      "p50": 81.5,
+      "p99": 113.16
+     },
+     "flags_end": {
+      "n": 4,
+      "le104": 3,
+      "share_le104": 0.75,
+      "le112": 3,
+      "share_le112": 0.75,
+      "le128": 4,
+      "share_le128": 1.0,
+      "le136": 4,
+      "share_le136": 1.0,
+      "max": 114,
+      "p50": 81.5,
+      "p99": 113.16
+     },
+     "env_end_gt128_by_cmode": {},
+     "flags_end_gt128_by_cmode": {},
+     "env_end_tail_gt116": {},
+     "flags_end_tail_gt120": {},
+     "p2a_bits": {
+      "0": 4
+     },
+     "ext_bits": {
+      "0": 4
+     },
+     "tcq_start_tcq_end": {
+      "tcq_start": {
+       "n": 4,
+       "le104": 3,
+       "share_le104": 0.75,
+       "le112": 3,
+       "share_le112": 0.75,
+       "le128": 4,
+       "share_le128": 1.0,
+       "le136": 4,
+       "share_le136": 1.0,
+       "max": 114,
+       "p50": 81.5,
+       "p99": 113.16
+      },
+      "tcq_end": {
+       "260": 4
+      }
+     }
+    },
+    "HARMONIC": {
+     "n": 101,
+     "cmode1_share": 0.9505,
+     "env_end": {
+      "n": 101,
+      "le104": 77,
+      "share_le104": 0.7624,
+      "le112": 98,
+      "share_le112": 0.9703,
+      "le128": 101,
+      "share_le128": 1.0,
+      "le136": 101,
+      "share_le136": 1.0,
+      "max": 117,
+      "p50": 101.0,
+      "p99": 113.0
+     },
+     "p2a_end": {
+      "n": 0
+     },
+     "flags_end": {
+      "n": 101,
+      "le104": 77,
+      "share_le104": 0.7624,
+      "le112": 98,
+      "share_le112": 0.9703,
+      "le128": 101,
+      "share_le128": 1.0,
+      "le136": 101,
+      "share_le136": 1.0,
+      "max": 117,
+      "p50": 101.0,
+      "p99": 113.0
+     },
+     "env_end_gt128_by_cmode": {},
+     "flags_end_gt128_by_cmode": {},
+     "env_end_tail_gt116": {
+      "117": 1
+     },
+     "flags_end_tail_gt120": {},
+     "p2a_bits": {},
+     "ext_bits": {
+      "4": 101
+     },
+     "tcq_start_tcq_end": {
+      "tcq_start": {
+       "n": 101,
+       "le104": 77,
+       "share_le104": 0.7624,
+       "le112": 98,
+       "share_le112": 0.9703,
+       "le128": 101,
+       "share_le128": 1.0,
+       "le136": 101,
+       "share_le136": 1.0,
+       "max": 117,
+       "p50": 101.0,
+       "p99": 113.0
+      },
+      "tcq_end": {
+       "256": 101
+      }
+     }
+    },
+    "shortening": {
+     "normal": 5977,
+     "read_ge1": 1053,
+     "set_ge1": 5,
+     "set_ge1_share": 0.0008,
+     "n_set_hist": {
+      "0": 5972,
+      "1": 2,
+      "2": 3
+     },
+     "n_read_hist": {
+      "0": 4924,
+      "1": 940,
+      "2": 96,
+      "4": 3,
+      "3": 14
+     },
+     "set_ge1_dec_prev_clas": {
+      "NORMAL": 5
+     },
+     "set_ge1_with_set_flag_on_zero_peak": 0,
+     "set_ge1_with_set_flag_on_nonzero_peak": 5,
+     "set_ge1_prev_slot_family": {
+      "HQ": 5
+     }
+    },
+    "ext_end": {
+     "n": 6082,
+     "eq264": 6056,
+     "hist": {
+      "264": 6056,
+      "199": 26
+     },
+     "by_clas": {
+      "NORMAL": {
+       "264": 5951,
+       "199": 26
+      },
+      "TRANSIENT": {
+       "264": 4
+      },
+      "HARMONIC": {
+       "264": 101
+      }
+     },
+     "fg_end_minus_tcq_end": {
+      "4": 6082
+     },
+     "tcq_used_minus_budget": {
+      "0": 6082
+     },
+     "flags_to_tcq_gap": {
+      "0": 6082
+     },
+     "fg_end_hist": {
+      "258": 5841,
+      "260": 121,
+      "259": 84,
+      "193": 26,
+      "264": 5,
+      "261": 4,
+      "262": 1
+     },
+     "non_csw_eq264": 6056,
+     "non_csw": 6056,
+     "csw_ext_end": {
+      "199": 26
+     }
+    },
+    "eligible": {
+     "n": 6056,
+     "share_of_hq_mode": 0.9957,
+     "share_of_decoded": 0.9957,
+     "by_clas": {
+      "NORMAL": 5951,
+      "HARMONIC": 101,
+      "TRANSIENT": 4
+     },
+     "ineligible_reasons": {
+      "csw": 26
+     }
+    },
+    "eligible_alt_prev_slot_hq": 0.9755,
+    "eligible_note": "memo rule: HQ mode octet, decoded as HQ, core_switching_flag 0, every band_energy in [-6.7, 45], pointer after p2a and band-shortening flags <= 128; eligible_alt_prev_slot_hq additionally requires the previous broadcast slot to be HQ (excludes TCX->HQ and other->HQ transitions)",
+    "env_exact_le128": 1.0,
+    "garbage_effects_after_bit128": {
+     "bitalloc_lt0": 0,
+     "bitbudget_lt2": 0,
+     "ext_end_hist": {
+      "264": 6056,
+      "199": 26
+     }
+    }
+   }
+  },
+  "dev1246": {
+   "timeline": {
+    "first_counter": 43703353,
+    "last_counter": 43704033,
+    "slots": 40860,
+    "groups_in_file": 679,
+    "accepted_groups": 622,
+    "good_slots_A": 9330,
+    "good_slots_B": 18660
+   },
+   "role0_streamA": {
+    "hq_mode_words": 2571,
+    "decoded_as_hq": 2571,
+    "not_decoded_as_hq": [],
+    "by_mode": {
+     "0xf8": 2512,
+     "0xf9": 31,
+     "0xfa": 28
+    },
+    "by_mode_clas": {
+     "0xf8,NORMAL": 2504,
+     "0xf8,TRANSIENT": 8,
+     "0xf9,HARMONIC": 31,
+     "0xfa,NORMAL": 28
+    },
+    "mode_FA_FB": {
+     "n": 28,
+     "csw_flag": {
+      "1": 28
+     },
+     "clas": {
+      "NORMAL": 28
+     },
+     "env_start": {
+      "10": 28
+     },
+     "num_bits": {
+      "191": 28
+     },
+     "prev_slot_family": {
+      "ACELP": 28
+     },
+     "dec_last_core": {
+      "ACELP": 25,
+      "HQ": 3
+     },
+     "ext_end": {
+      "199": 28
+     },
+     "cmode1_share": 0.8214
+    },
+    "csw_flag_by_mode": {
+     "0xf8,csw=0": 2512,
+     "0xf9,csw=0": 31,
+     "0xfa,csw=1": 28
+    },
+    "env_start_by_mode": {
+     "0xf8,9": 2512,
+     "0xf9,9": 31,
+     "0xfa,10": 28
+    },
+    "num_bits_non_csw": {
+     "257": 2543
+    },
+    "cmode1_share": 0.9117,
+    "core_switch": {
+     "csw_flag": 28,
+     "csw_flag_share": 0.0109,
+     "prev_slot_family": {
+      "HQ": 2404,
+      "TCX": 131,
+      "ACELP": 28,
+      "missing": 8
+     },
+     "prev_slot_non_hq_share": 0.0618,
+     "prev_slot_acelp_share": 0.0109,
+     "csw_given_prev_acelp": 1.0,
+     "prev_acelp_given_csw": 1.0,
+     "dec_last_core_in": {
+      "TCX20": 376,
+      "HQ": 2088,
+      "ACELP": 107
+     },
+     "dec_last_core_in_non_hq_share": 0.1879,
+     "dec_last_core_in_acelp_not_csw": 82,
+     "dec_last_core_in_hq_but_csw": 3,
+     "note": "csw = ACELP->HQ core_switching_flag read from the bitstream (mode octet bit 6, i.e. 0xFA/0xFB); prev_slot_* = clear mode octet of the previous broadcast slot; dec_last_core_in = decoder st->last_core before the frame (in stream A the previous slot is concealed, so it reflects the last good frame)"
+    },
+    "range_fail": 0,
+    "bitbudget_lt2_fail": 0,
+    "bitalloc_lt0_fail": 0,
+    "all": {
+     "n": 2571,
+     "cmode1_share": 0.9117,
+     "env_end": {
+      "n": 2571,
+      "le104": 1939,
+      "share_le104": 0.7542,
+      "le112": 2454,
+      "share_le112": 0.9545,
+      "le128": 2571,
+      "share_le128": 1.0,
+      "le136": 2571,
+      "share_le136": 1.0,
+      "max": 127,
+      "p50": 99.0,
+      "p99": 118.0
+     },
+     "p2a_end": {
+      "n": 2540,
+      "le104": 1345,
+      "share_le104": 0.5295,
+      "le112": 2168,
+      "share_le112": 0.8535,
+      "le128": 2537,
+      "share_le128": 0.9988,
+      "le136": 2540,
+      "share_le136": 1.0,
+      "max": 132,
+      "p50": 104.0,
+      "p99": 123.0
+     },
+     "flags_end": {
+      "n": 2571,
+      "le104": 1318,
+      "share_le104": 0.5126,
+      "le112": 2169,
+      "share_le112": 0.8436,
+      "le128": 2568,
+      "share_le128": 0.9988,
+      "le136": 2571,
+      "share_le136": 1.0,
+      "max": 133,
+      "p50": 104.0,
+      "p99": 123.0
+     },
+     "env_end_gt128_by_cmode": {},
+     "flags_end_gt128_by_cmode": {
+      "cmode1": 2,
+      "cmode0": 1
+     },
+     "env_end_tail_gt116": {
+      "117": 8,
+      "118": 16,
+      "119": 4,
+      "120": 4,
+      "121": 2,
+      "122": 3,
+      "123": 1,
+      "124": 1,
+      "125": 1,
+      "127": 1
+     },
+     "flags_end_tail_gt120": {
+      "121": 18,
+      "122": 12,
+      "123": 12,
+      "124": 7,
+      "125": 6,
+      "126": 1,
+      "127": 5,
+      "128": 1,
+      "129": 1,
+      "131": 1,
+      "133": 1
+     },
+     "p2a_bits": {
+      "5": 2532,
+      "0": 8
+     },
+     "ext_bits": {
+      "6": 2459,
+      "5": 22,
+      "0": 8,
+      "4": 79,
+      "2": 2,
+      "3": 1
+     },
+     "tcq_start_tcq_end": {
+      "tcq_start": {
+       "n": 2571,
+       "le104": 1318,
+       "share_le104": 0.5126,
+       "le112": 2169,
+       "share_le112": 0.8436,
+       "le128": 2568,
+       "share_le128": 0.9988,
+       "le136": 2571,
+       "share_le136": 1.0,
+       "max": 133,
+       "p50": 104.0,
+       "p99": 123.0
+      },
+      "tcq_end": {
+       "254": 2431,
+       "256": 79,
+       "189": 28,
+       "255": 22,
+       "260": 8,
+       "258": 2,
+       "257": 1
+      }
+     }
+    },
+    "NORMAL": {
+     "n": 2532,
+     "cmode1_share": 0.9139,
+     "env_end": {
+      "n": 2532,
+      "le104": 1913,
+      "share_le104": 0.7555,
+      "le112": 2418,
+      "share_le112": 0.955,
+      "le128": 2532,
+      "share_le128": 1.0,
+      "le136": 2532,
+      "share_le136": 1.0,
+      "max": 127,
+      "p50": 99.0,
+      "p99": 118.0
+     },
+     "p2a_end": {
+      "n": 2532,
+      "le104": 1337,
+      "share_le104": 0.528,
+      "le112": 2160,
+      "share_le112": 0.8531,
+      "le128": 2529,
+      "share_le128": 0.9988,
+      "le136": 2532,
+      "share_le136": 1.0,
+      "max": 132,
+      "p50": 104.0,
+      "p99": 123.0
+     },
+     "flags_end": {
+      "n": 2532,
+      "le104": 1292,
+      "share_le104": 0.5103,
+      "le112": 2133,
+      "share_le112": 0.8424,
+      "le128": 2529,
+      "share_le128": 0.9988,
+      "le136": 2532,
+      "share_le136": 1.0,
+      "max": 133,
+      "p50": 104.0,
+      "p99": 123.0
+     },
+     "env_end_gt128_by_cmode": {},
+     "flags_end_gt128_by_cmode": {
+      "cmode1": 2,
+      "cmode0": 1
+     },
+     "env_end_tail_gt116": {
+      "117": 8,
+      "118": 16,
+      "119": 4,
+      "120": 3,
+      "121": 2,
+      "122": 3,
+      "123": 1,
+      "124": 1,
+      "125": 1,
+      "127": 1
+     },
+     "flags_end_tail_gt120": {
+      "121": 18,
+      "122": 12,
+      "123": 12,
+      "124": 7,
+      "125": 6,
+      "126": 1,
+      "127": 5,
+      "128": 1,
+      "129": 1,
+      "131": 1,
+      "133": 1
+     },
+     "p2a_bits": {
+      "5": 2532
+     },
+     "ext_bits": {
+      "6": 2459,
+      "5": 22,
+      "4": 48,
+      "2": 2,
+      "3": 1
+     },
+     "tcq_start_tcq_end": {
+      "tcq_start": {
+       "n": 2532,
+       "le104": 1292,
+       "share_le104": 0.5103,
+       "le112": 2133,
+       "share_le112": 0.8424,
+       "le128": 2529,
+       "share_le128": 0.9988,
+       "le136": 2532,
+       "share_le136": 1.0,
+       "max": 133,
+       "p50": 104.0,
+       "p99": 123.0
+      },
+      "tcq_end": {
+       "254": 2431,
+       "256": 48,
+       "189": 28,
+       "255": 22,
+       "258": 2,
+       "257": 1
+      }
+     }
+    },
+    "TRANSIENT": {
+     "n": 8,
+     "cmode1_share": 0.5,
+     "env_end": {
+      "n": 8,
+      "le104": 8,
+      "share_le104": 1.0,
+      "le112": 8,
+      "share_le112": 1.0,
+      "le128": 8,
+      "share_le128": 1.0,
+      "le136": 8,
+      "share_le136": 1.0,
+      "max": 91,
+      "p50": 80.5,
+      "p99": 90.72
+     },
+     "p2a_end": {
+      "n": 8,
+      "le104": 8,
+      "share_le104": 1.0,
+      "le112": 8,
+      "share_le112": 1.0,
+      "le128": 8,
+      "share_le128": 1.0,
+      "le136": 8,
+      "share_le136": 1.0,
+      "max": 91,
+      "p50": 80.5,
+      "p99": 90.72
+     },
+     "flags_end": {
+      "n": 8,
+      "le104": 8,
+      "share_le104": 1.0,
+      "le112": 8,
+      "share_le112": 1.0,
+      "le128": 8,
+      "share_le128": 1.0,
+      "le136": 8,
+      "share_le136": 1.0,
+      "max": 91,
+      "p50": 80.5,
+      "p99": 90.72
+     },
+     "env_end_gt128_by_cmode": {},
+     "flags_end_gt128_by_cmode": {},
+     "env_end_tail_gt116": {},
+     "flags_end_tail_gt120": {},
+     "p2a_bits": {
+      "0": 8
+     },
+     "ext_bits": {
+      "0": 8
+     },
+     "tcq_start_tcq_end": {
+      "tcq_start": {
+       "n": 8,
+       "le104": 8,
+       "share_le104": 1.0,
+       "le112": 8,
+       "share_le112": 1.0,
+       "le128": 8,
+       "share_le128": 1.0,
+       "le136": 8,
+       "share_le136": 1.0,
+       "max": 91,
+       "p50": 80.5,
+       "p99": 90.72
+      },
+      "tcq_end": {
+       "260": 8
+      }
+     }
+    },
+    "HARMONIC": {
+     "n": 31,
+     "cmode1_share": 0.8387,
+     "env_end": {
+      "n": 31,
+      "le104": 18,
+      "share_le104": 0.5806,
+      "le112": 28,
+      "share_le112": 0.9032,
+      "le128": 31,
+      "share_le128": 1.0,
+      "le136": 31,
+      "share_le136": 1.0,
+      "max": 120,
+      "p50": 103.0,
+      "p99": 118.8
+     },
+     "p2a_end": {
+      "n": 0
+     },
+     "flags_end": {
+      "n": 31,
+      "le104": 18,
+      "share_le104": 0.5806,
+      "le112": 28,
+      "share_le112": 0.9032,
+      "le128": 31,
+      "share_le128": 1.0,
+      "le136": 31,
+      "share_le136": 1.0,
+      "max": 120,
+      "p50": 103.0,
+      "p99": 118.8
+     },
+     "env_end_gt128_by_cmode": {},
+     "flags_end_gt128_by_cmode": {},
+     "env_end_tail_gt116": {
+      "120": 1
+     },
+     "flags_end_tail_gt120": {},
+     "p2a_bits": {},
+     "ext_bits": {
+      "4": 31
+     },
+     "tcq_start_tcq_end": {
+      "tcq_start": {
+       "n": 31,
+       "le104": 18,
+       "share_le104": 0.5806,
+       "le112": 28,
+       "share_le112": 0.9032,
+       "le128": 31,
+       "share_le128": 1.0,
+       "le136": 31,
+       "share_le136": 1.0,
+       "max": 120,
+       "p50": 103.0,
+       "p99": 118.8
+      },
+      "tcq_end": {
+       "256": 31
+      }
+     }
+    },
+    "shortening": {
+     "normal": 2532,
+     "read_ge1": 635,
+     "set_ge1": 14,
+     "set_ge1_share": 0.0055,
+     "n_set_hist": {
+      "0": 2518,
+      "1": 14
+     },
+     "n_read_hist": {
+      "0": 1897,
+      "1": 540,
+      "2": 75,
+      "4": 2,
+      "3": 18
+     },
+     "set_ge1_dec_prev_clas": {
+      "NORMAL": 14
+     },
+     "set_ge1_with_set_flag_on_zero_peak": 9,
+     "set_ge1_with_set_flag_on_nonzero_peak": 5,
+     "set_ge1_prev_slot_family": {
+      "HQ": 14
+     }
+    },
+    "ext_end": {
+     "n": 2571,
+     "eq264": 2543,
+     "hist": {
+      "264": 2543,
+      "199": 28
+     },
+     "by_clas": {
+      "NORMAL": {
+       "264": 2504,
+       "199": 28
+      },
+      "TRANSIENT": {
+       "264": 8
+      },
+      "HARMONIC": {
+       "264": 31
+      }
+     },
+     "fg_end_minus_tcq_end": {
+      "4": 2571
+     },
+     "tcq_used_minus_budget": {
+      "0": 2571
+     },
+     "flags_to_tcq_gap": {
+      "0": 2571
+     },
+     "fg_end_hist": {
+      "258": 2431,
+      "260": 79,
+      "193": 28,
+      "259": 22,
+      "264": 8,
+      "262": 2,
+      "261": 1
+     },
+     "non_csw_eq264": 2543,
+     "non_csw": 2543,
+     "csw_ext_end": {
+      "199": 28
+     }
+    }
+   },
+   "role1_streamB": {
+    "hq_mode_words": 2553,
+    "decoded_as_hq": 2553,
+    "not_decoded_as_hq": [],
+    "by_mode": {
+     "0xf8": 2481,
+     "0xf9": 32,
+     "0xfa": 40
+    },
+    "by_mode_clas": {
+     "0xf8,NORMAL": 2465,
+     "0xf8,TRANSIENT": 16,
+     "0xf9,HARMONIC": 32,
+     "0xfa,NORMAL": 40
+    },
+    "mode_FA_FB": {
+     "n": 40,
+     "csw_flag": {
+      "1": 40
+     },
+     "clas": {
+      "NORMAL": 40
+     },
+     "env_start": {
+      "10": 40
+     },
+     "num_bits": {
+      "191": 40
+     },
+     "prev_slot_family": {
+      "ACELP": 40
+     },
+     "dec_last_core": {
+      "ACELP": 40
+     },
+     "ext_end": {
+      "199": 40
+     },
+     "cmode1_share": 0.95
+    },
+    "csw_flag_by_mode": {
+     "0xf8,csw=0": 2481,
+     "0xf9,csw=0": 32,
+     "0xfa,csw=1": 40
+    },
+    "env_start_by_mode": {
+     "0xf8,9": 2481,
+     "0xf9,9": 32,
+     "0xfa,10": 40
+    },
+    "num_bits_non_csw": {
+     "257": 2513
+    },
+    "cmode1_share": 0.9236,
+    "core_switch": {
+     "csw_flag": 40,
+     "csw_flag_share": 0.0157,
+     "prev_slot_family": {
+      "HQ": 2409,
+      "ACELP": 40,
+      "TCX": 103,
+      "other": 1
+     },
+     "prev_slot_non_hq_share": 0.056,
+     "prev_slot_acelp_share": 0.0157,
+     "csw_given_prev_acelp": 1.0,
+     "prev_acelp_given_csw": 1.0,
+     "dec_last_core_in": {
+      "HQ": 2410,
+      "ACELP": 40,
+      "TCX20": 103
+     },
+     "dec_last_core_in_non_hq_share": 0.056,
+     "dec_last_core_in_acelp_not_csw": 0,
+     "dec_last_core_in_hq_but_csw": 0,
+     "note": "csw = ACELP->HQ core_switching_flag read from the bitstream (mode octet bit 6, i.e. 0xFA/0xFB); prev_slot_* = clear mode octet of the previous broadcast slot; dec_last_core_in = decoder st->last_core before the frame (in stream A the previous slot is concealed, so it reflects the last good frame)"
+    },
+    "range_fail": 0,
+    "bitbudget_lt2_fail": 0,
+    "bitalloc_lt0_fail": 0,
+    "all": {
+     "n": 2553,
+     "cmode1_share": 0.9236,
+     "env_end": {
+      "n": 2553,
+      "le104": 1931,
+      "share_le104": 0.7564,
+      "le112": 2418,
+      "share_le112": 0.9471,
+      "le128": 2553,
+      "share_le128": 1.0,
+      "le136": 2553,
+      "share_le136": 1.0,
+      "max": 127,
+      "p50": 99.0,
+      "p99": 119.0
+     },
+     "p2a_end": {
+      "n": 2521,
+      "le104": 1339,
+      "share_le104": 0.5311,
+      "le112": 2158,
+      "share_le112": 0.856,
+      "le128": 2517,
+      "share_le128": 0.9984,
+      "le136": 2521,
+      "share_le136": 1.0,
+      "max": 132,
+      "p50": 104.0,
+      "p99": 124.0
+     },
+     "flags_end": {
+      "n": 2553,
+      "le104": 1309,
+      "share_le104": 0.5127,
+      "le112": 2154,
+      "share_le112": 0.8437,
+      "le128": 2548,
+      "share_le128": 0.998,
+      "le136": 2553,
+      "share_le136": 1.0,
+      "max": 134,
+      "p50": 104.0,
+      "p99": 125.0
+     },
+     "env_end_gt128_by_cmode": {},
+     "flags_end_gt128_by_cmode": {
+      "cmode1": 5
+     },
+     "env_end_tail_gt116": {
+      "117": 11,
+      "118": 13,
+      "119": 12,
+      "120": 6,
+      "121": 6,
+      "122": 1,
+      "123": 3,
+      "124": 2,
+      "125": 2,
+      "127": 1
+     },
+     "flags_end_tail_gt120": {
+      "121": 10,
+      "122": 9,
+      "123": 14,
+      "124": 10,
+      "125": 11,
+      "126": 8,
+      "127": 2,
+      "128": 3,
+      "129": 2,
+      "130": 1,
+      "131": 1,
+      "134": 1
+     },
+     "p2a_bits": {
+      "5": 2505,
+      "0": 16
+     },
+     "ext_bits": {
+      "6": 2427,
+      "0": 16,
+      "4": 87,
+      "5": 21,
+      "2": 2
+     },
+     "tcq_start_tcq_end": {
+      "tcq_start": {
+       "n": 2553,
+       "le104": 1309,
+       "share_le104": 0.5127,
+       "le112": 2154,
+       "share_le112": 0.8437,
+       "le128": 2548,
+       "share_le128": 0.998,
+       "le136": 2553,
+       "share_le136": 1.0,
+       "max": 134,
+       "p50": 104.0,
+       "p99": 125.0
+      },
+      "tcq_end": {
+       "254": 2387,
+       "256": 87,
+       "189": 40,
+       "255": 21,
+       "260": 16,
+       "258": 2
+      }
+     }
+    },
+    "NORMAL": {
+     "n": 2505,
+     "cmode1_share": 0.9261,
+     "env_end": {
+      "n": 2505,
+      "le104": 1894,
+      "share_le104": 0.7561,
+      "le112": 2376,
+      "share_le112": 0.9485,
+      "le128": 2505,
+      "share_le128": 1.0,
+      "le136": 2505,
+      "share_le136": 1.0,
+      "max": 127,
+      "p50": 99.0,
+      "p99": 119.0
+     },
+     "p2a_end": {
+      "n": 2505,
+      "le104": 1323,
+      "share_le104": 0.5281,
+      "le112": 2142,
+      "share_le112": 0.8551,
+      "le128": 2501,
+      "share_le128": 0.9984,
+      "le136": 2505,
+      "share_le136": 1.0,
+      "max": 132,
+      "p50": 104.0,
+      "p99": 124.0
+     },
+     "flags_end": {
+      "n": 2505,
+      "le104": 1272,
+      "share_le104": 0.5078,
+      "le112": 2112,
+      "share_le112": 0.8431,
+      "le128": 2500,
+      "share_le128": 0.998,
+      "le136": 2505,
+      "share_le136": 1.0,
+      "max": 134,
+      "p50": 104.0,
+      "p99": 125.0
+     },
+     "env_end_gt128_by_cmode": {},
+     "flags_end_gt128_by_cmode": {
+      "cmode1": 5
+     },
+     "env_end_tail_gt116": {
+      "117": 10,
+      "118": 13,
+      "119": 12,
+      "120": 6,
+      "121": 6,
+      "122": 1,
+      "123": 3,
+      "124": 2,
+      "125": 1,
+      "127": 1
+     },
+     "flags_end_tail_gt120": {
+      "121": 10,
+      "122": 9,
+      "123": 14,
+      "124": 10,
+      "125": 10,
+      "126": 8,
+      "127": 2,
+      "128": 3,
+      "129": 2,
+      "130": 1,
+      "131": 1,
+      "134": 1
+     },
+     "p2a_bits": {
+      "5": 2505
+     },
+     "ext_bits": {
+      "6": 2427,
+      "4": 55,
+      "5": 21,
+      "2": 2
+     },
+     "tcq_start_tcq_end": {
+      "tcq_start": {
+       "n": 2505,
+       "le104": 1272,
+       "share_le104": 0.5078,
+       "le112": 2112,
+       "share_le112": 0.8431,
+       "le128": 2500,
+       "share_le128": 0.998,
+       "le136": 2505,
+       "share_le136": 1.0,
+       "max": 134,
+       "p50": 104.0,
+       "p99": 125.0
+      },
+      "tcq_end": {
+       "254": 2387,
+       "256": 55,
+       "189": 40,
+       "255": 21,
+       "258": 2
+      }
+     }
+    },
+    "TRANSIENT": {
+     "n": 16,
+     "cmode1_share": 0.5625,
+     "env_end": {
+      "n": 16,
+      "le104": 16,
+      "share_le104": 1.0,
+      "le112": 16,
+      "share_le112": 1.0,
+      "le128": 16,
+      "share_le128": 1.0,
+      "le136": 16,
+      "share_le136": 1.0,
+      "max": 88,
+      "p50": 82.5,
+      "p99": 88.0
+     },
+     "p2a_end": {
+      "n": 16,
+      "le104": 16,
+      "share_le104": 1.0,
+      "le112": 16,
+      "share_le112": 1.0,
+      "le128": 16,
+      "share_le128": 1.0,
+      "le136": 16,
+      "share_le136": 1.0,
+      "max": 88,
+      "p50": 82.5,
+      "p99": 88.0
+     },
+     "flags_end": {
+      "n": 16,
+      "le104": 16,
+      "share_le104": 1.0,
+      "le112": 16,
+      "share_le112": 1.0,
+      "le128": 16,
+      "share_le128": 1.0,
+      "le136": 16,
+      "share_le136": 1.0,
+      "max": 88,
+      "p50": 82.5,
+      "p99": 88.0
+     },
+     "env_end_gt128_by_cmode": {},
+     "flags_end_gt128_by_cmode": {},
+     "env_end_tail_gt116": {},
+     "flags_end_tail_gt120": {},
+     "p2a_bits": {
+      "0": 16
+     },
+     "ext_bits": {
+      "0": 16
+     },
+     "tcq_start_tcq_end": {
+      "tcq_start": {
+       "n": 16,
+       "le104": 16,
+       "share_le104": 1.0,
+       "le112": 16,
+       "share_le112": 1.0,
+       "le128": 16,
+       "share_le128": 1.0,
+       "le136": 16,
+       "share_le136": 1.0,
+       "max": 88,
+       "p50": 82.5,
+       "p99": 88.0
+      },
+      "tcq_end": {
+       "260": 16
+      }
+     }
+    },
+    "HARMONIC": {
+     "n": 32,
+     "cmode1_share": 0.9062,
+     "env_end": {
+      "n": 32,
+      "le104": 21,
+      "share_le104": 0.6562,
+      "le112": 26,
+      "share_le112": 0.8125,
+      "le128": 32,
+      "share_le128": 1.0,
+      "le136": 32,
+      "share_le136": 1.0,
+      "max": 125,
+      "p50": 102.0,
+      "p99": 122.52000000000001
+     },
+     "p2a_end": {
+      "n": 0
+     },
+     "flags_end": {
+      "n": 32,
+      "le104": 21,
+      "share_le104": 0.6562,
+      "le112": 26,
+      "share_le112": 0.8125,
+      "le128": 32,
+      "share_le128": 1.0,
+      "le136": 32,
+      "share_le136": 1.0,
+      "max": 125,
+      "p50": 102.0,
+      "p99": 122.52000000000001
+     },
+     "env_end_gt128_by_cmode": {},
+     "flags_end_gt128_by_cmode": {},
+     "env_end_tail_gt116": {
+      "117": 1,
+      "125": 1
+     },
+     "flags_end_tail_gt120": {
+      "125": 1
+     },
+     "p2a_bits": {},
+     "ext_bits": {
+      "4": 32
+     },
+     "tcq_start_tcq_end": {
+      "tcq_start": {
+       "n": 32,
+       "le104": 21,
+       "share_le104": 0.6562,
+       "le112": 26,
+       "share_le112": 0.8125,
+       "le128": 32,
+       "share_le128": 1.0,
+       "le136": 32,
+       "share_le136": 1.0,
+       "max": 125,
+       "p50": 102.0,
+       "p99": 122.52000000000001
+      },
+      "tcq_end": {
+       "256": 32
+      }
+     }
+    },
+    "shortening": {
+     "normal": 2505,
+     "read_ge1": 685,
+     "set_ge1": 18,
+     "set_ge1_share": 0.0072,
+     "n_set_hist": {
+      "0": 2487,
+      "1": 18
+     },
+     "n_read_hist": {
+      "0": 1820,
+      "1": 587,
+      "2": 74,
+      "3": 23,
+      "4": 1
+     },
+     "set_ge1_dec_prev_clas": {
+      "NORMAL": 17,
+      "HARMONIC": 1
+     },
+     "set_ge1_with_set_flag_on_zero_peak": 4,
+     "set_ge1_with_set_flag_on_nonzero_peak": 14,
+     "set_ge1_prev_slot_family": {
+      "HQ": 18
+     }
+    },
+    "ext_end": {
+     "n": 2553,
+     "eq264": 2513,
+     "hist": {
+      "264": 2513,
+      "199": 40
+     },
+     "by_clas": {
+      "NORMAL": {
+       "264": 2465,
+       "199": 40
+      },
+      "TRANSIENT": {
+       "264": 16
+      },
+      "HARMONIC": {
+       "264": 32
+      }
+     },
+     "fg_end_minus_tcq_end": {
+      "4": 2553
+     },
+     "tcq_used_minus_budget": {
+      "0": 2553
+     },
+     "flags_to_tcq_gap": {
+      "0": 2553
+     },
+     "fg_end_hist": {
+      "258": 2387,
+      "260": 87,
+      "193": 40,
+      "259": 21,
+      "264": 16,
+      "262": 2
+     },
+     "non_csw_eq264": 2513,
+     "non_csw": 2513,
+     "csw_ext_end": {
+      "199": 40
+     }
+    },
+    "eligible": {
+     "n": 2508,
+     "share_of_hq_mode": 0.9824,
+     "share_of_decoded": 0.9824,
+     "by_clas": {
+      "NORMAL": 2460,
+      "TRANSIENT": 16,
+      "HARMONIC": 32
+     },
+     "ineligible_reasons": {
+      "csw": 40,
+      "flags_end>128": 5
+     }
+    },
+    "eligible_alt_prev_slot_hq": 0.9416,
+    "eligible_note": "memo rule: HQ mode octet, decoded as HQ, core_switching_flag 0, every band_energy in [-6.7, 45], pointer after p2a and band-shortening flags <= 128; eligible_alt_prev_slot_hq additionally requires the previous broadcast slot to be HQ (excludes TCX->HQ and other->HQ transitions)",
+    "env_exact_le128": 1.0,
+    "garbage_effects_after_bit128": {
+     "bitalloc_lt0": 0,
+     "bitbudget_lt2": 0,
+     "ext_end_hist": {
+      "264": 2513,
+      "199": 40
+     }
+    }
+   }
+  },
+  "pooled": {
+   "role0_streamA": {
+    "hq_mode_words": 8652,
+    "decoded_as_hq": 8652,
+    "not_decoded_as_hq": [],
+    "by_mode": {
+     "0xf8": 8468,
+     "0xf9": 129,
+     "0xfa": 55
+    },
+    "by_mode_clas": {
+     "0xf8,NORMAL": 8455,
+     "0xf8,TRANSIENT": 13,
+     "0xf9,HARMONIC": 129,
+     "0xfa,NORMAL": 55
+    },
+    "mode_FA_FB": {
+     "n": 55,
+     "csw_flag": {
+      "1": 55
+     },
+     "clas": {
+      "NORMAL": 55
+     },
+     "env_start": {
+      "10": 55
+     },
+     "num_bits": {
+      "191": 55
+     },
+     "prev_slot_family": {
+      "ACELP": 55
+     },
+     "dec_last_core": {
+      "ACELP": 49,
+      "HQ": 6
+     },
+     "ext_end": {
+      "199": 55
+     },
+     "cmode1_share": 0.8727
+    },
+    "csw_flag_by_mode": {
+     "0xf8,csw=0": 8468,
+     "0xf9,csw=0": 129,
+     "0xfa,csw=1": 55
+    },
+    "env_start_by_mode": {
+     "0xf8,9": 8468,
+     "0xf9,9": 129,
+     "0xfa,10": 55
+    },
+    "num_bits_non_csw": {
+     "257": 8597
+    },
+    "cmode1_share": 0.9298,
+    "core_switch": {
+     "csw_flag": 55,
+     "csw_flag_share": 0.0064,
+     "prev_slot_family": {
+      "HQ": 8283,
+      "ACELP": 55,
+      "missing": 59,
+      "TCX": 255
+     },
+     "prev_slot_non_hq_share": 0.0358,
+     "prev_slot_acelp_share": 0.0064,
+     "csw_given_prev_acelp": 1.0,
+     "prev_acelp_given_csw": 1.0,
+     "dec_last_core_in": {
+      "ACELP": 207,
+      "HQ": 7618,
+      "TCX20": 827
+     },
+     "dec_last_core_in_non_hq_share": 0.1195,
+     "dec_last_core_in_acelp_not_csw": 158,
+     "dec_last_core_in_hq_but_csw": 5,
+     "note": "csw = ACELP->HQ core_switching_flag read from the bitstream (mode octet bit 6, i.e. 0xFA/0xFB); prev_slot_* = clear mode octet of the previous broadcast slot; dec_last_core_in = decoder st->last_core before the frame (in stream A the previous slot is concealed, so it reflects the last good frame)"
+    },
+    "range_fail": 0,
+    "bitbudget_lt2_fail": 0,
+    "bitalloc_lt0_fail": 0,
+    "all": {
+     "n": 8652,
+     "cmode1_share": 0.9298,
+     "env_end": {
+      "n": 8652,
+      "le104": 7289,
+      "share_le104": 0.8425,
+      "le112": 8440,
+      "share_le112": 0.9755,
+      "le128": 8652,
+      "share_le128": 1.0,
+      "le136": 8652,
+      "share_le136": 1.0,
+      "max": 127,
+      "p50": 96.0,
+      "p99": 115.0
+     },
+     "p2a_end": {
+      "n": 8523,
+      "le104": 5768,
+      "share_le104": 0.6768,
+      "le112": 7776,
+      "share_le112": 0.9124,
+      "le128": 8520,
+      "share_le128": 0.9996,
+      "le136": 8523,
+      "share_le136": 1.0,
+      "max": 132,
+      "p50": 101.0,
+      "p99": 120.0
+     },
+     "flags_end": {
+      "n": 8652,
+      "le104": 5741,
+      "share_le104": 0.6635,
+      "le112": 7835,
+      "share_le112": 0.9056,
+      "le128": 8649,
+      "share_le128": 0.9997,
+      "le136": 8652,
+      "share_le136": 1.0,
+      "max": 133,
+      "p50": 101.0,
+      "p99": 121.0
+     },
+     "env_end_gt128_by_cmode": {},
+     "flags_end_gt128_by_cmode": {
+      "cmode1": 2,
+      "cmode0": 1
+     },
+     "env_end_tail_gt116": {
+      "117": 16,
+      "118": 19,
+      "119": 6,
+      "120": 7,
+      "121": 4,
+      "122": 3,
+      "123": 1,
+      "124": 1,
+      "125": 1,
+      "127": 1
+     },
+     "flags_end_tail_gt120": {
+      "121": 31,
+      "122": 22,
+      "123": 16,
+      "124": 10,
+      "125": 10,
+      "126": 2,
+      "127": 6,
+      "128": 1,
+      "129": 1,
+      "131": 1,
+      "133": 1
+     },
+     "p2a_bits": {
+      "5": 8510,
+      "0": 13
+     },
+     "ext_bits": {
+      "6": 8320,
+      "5": 113,
+      "4": 199,
+      "0": 13,
+      "3": 4,
+      "1": 1,
+      "2": 2
+     },
+     "tcq_start_tcq_end": {
+      "tcq_start": {
+       "n": 8652,
+       "le104": 5741,
+       "share_le104": 0.6635,
+       "le112": 7835,
+       "share_le112": 0.9056,
+       "le128": 8649,
+       "share_le128": 0.9997,
+       "le136": 8652,
+       "share_le136": 1.0,
+       "max": 133,
+       "p50": 101.0,
+       "p99": 121.0
+      },
+      "tcq_end": {
+       "254": 8265,
+       "256": 199,
+       "255": 113,
+       "189": 55,
+       "260": 13,
+       "257": 4,
+       "258": 2,
+       "259": 1
+      }
+     }
+    },
+    "NORMAL": {
+     "n": 8510,
+     "cmode1_share": 0.9303,
+     "env_end": {
+      "n": 8510,
+      "le104": 7189,
+      "share_le104": 0.8448,
+      "le112": 8302,
+      "share_le112": 0.9756,
+      "le128": 8510,
+      "share_le128": 1.0,
+      "le136": 8510,
+      "share_le136": 1.0,
+      "max": 127,
+      "p50": 96.0,
+      "p99": 115.0
+     },
+     "p2a_end": {
+      "n": 8510,
+      "le104": 5755,
+      "share_le104": 0.6763,
+      "le112": 7763,
+      "share_le112": 0.9122,
+      "le128": 8507,
+      "share_le128": 0.9996,
+      "le136": 8510,
+      "share_le136": 1.0,
+      "max": 132,
+      "p50": 101.0,
+      "p99": 120.0
+     },
+     "flags_end": {
+      "n": 8510,
+      "le104": 5641,
+      "share_le104": 0.6629,
+      "le112": 7697,
+      "share_le112": 0.9045,
+      "le128": 8507,
+      "share_le128": 0.9996,
+      "le136": 8510,
+      "share_le136": 1.0,
+      "max": 133,
+      "p50": 101.0,
+      "p99": 121.0
+     },
+     "env_end_gt128_by_cmode": {},
+     "flags_end_gt128_by_cmode": {
+      "cmode1": 2,
+      "cmode0": 1
+     },
+     "env_end_tail_gt116": {
+      "117": 16,
+      "118": 19,
+      "119": 6,
+      "120": 6,
+      "121": 4,
+      "122": 3,
+      "123": 1,
+      "124": 1,
+      "125": 1,
+      "127": 1
+     },
+     "flags_end_tail_gt120": {
+      "121": 31,
+      "122": 22,
+      "123": 16,
+      "124": 10,
+      "125": 10,
+      "126": 2,
+      "127": 6,
+      "128": 1,
+      "129": 1,
+      "131": 1,
+      "133": 1
+     },
+     "p2a_bits": {
+      "5": 8510
+     },
+     "ext_bits": {
+      "6": 8320,
+      "5": 113,
+      "4": 70,
+      "3": 4,
+      "1": 1,
+      "2": 2
+     },
+     "tcq_start_tcq_end": {
+      "tcq_start": {
+       "n": 8510,
+       "le104": 5641,
+       "share_le104": 0.6629,
+       "le112": 7697,
+       "share_le112": 0.9045,
+       "le128": 8507,
+       "share_le128": 0.9996,
+       "le136": 8510,
+       "share_le136": 1.0,
+       "max": 133,
+       "p50": 101.0,
+       "p99": 121.0
+      },
+      "tcq_end": {
+       "254": 8265,
+       "255": 113,
+       "256": 70,
+       "189": 55,
+       "257": 4,
+       "258": 2,
+       "259": 1
+      }
+     }
+    },
+    "TRANSIENT": {
+     "n": 13,
+     "cmode1_share": 0.4615,
+     "env_end": {
+      "n": 13,
+      "le104": 13,
+      "share_le104": 1.0,
+      "le112": 13,
+      "share_le112": 1.0,
+      "le128": 13,
+      "share_le128": 1.0,
+      "le136": 13,
+      "share_le136": 1.0,
+      "max": 91,
+      "p50": 80.0,
+      "p99": 90.52
+     },
+     "p2a_end": {
+      "n": 13,
+      "le104": 13,
+      "share_le104": 1.0,
+      "le112": 13,
+      "share_le112": 1.0,
+      "le128": 13,
+      "share_le128": 1.0,
+      "le136": 13,
+      "share_le136": 1.0,
+      "max": 91,
+      "p50": 80.0,
+      "p99": 90.52
+     },
+     "flags_end": {
+      "n": 13,
+      "le104": 13,
+      "share_le104": 1.0,
+      "le112": 13,
+      "share_le112": 1.0,
+      "le128": 13,
+      "share_le128": 1.0,
+      "le136": 13,
+      "share_le136": 1.0,
+      "max": 91,
+      "p50": 80.0,
+      "p99": 90.52
+     },
+     "env_end_gt128_by_cmode": {},
+     "flags_end_gt128_by_cmode": {},
+     "env_end_tail_gt116": {},
+     "flags_end_tail_gt120": {},
+     "p2a_bits": {
+      "0": 13
+     },
+     "ext_bits": {
+      "0": 13
+     },
+     "tcq_start_tcq_end": {
+      "tcq_start": {
+       "n": 13,
+       "le104": 13,
+       "share_le104": 1.0,
+       "le112": 13,
+       "share_le112": 1.0,
+       "le128": 13,
+       "share_le128": 1.0,
+       "le136": 13,
+       "share_le136": 1.0,
+       "max": 91,
+       "p50": 80.0,
+       "p99": 90.52
+      },
+      "tcq_end": {
+       "260": 13
+      }
+     }
+    },
+    "HARMONIC": {
+     "n": 129,
+     "cmode1_share": 0.9457,
+     "env_end": {
+      "n": 129,
+      "le104": 87,
+      "share_le104": 0.6744,
+      "le112": 125,
+      "share_le112": 0.969,
+      "le128": 129,
+      "share_le128": 1.0,
+      "le136": 129,
+      "share_le136": 1.0,
+      "max": 120,
+      "p50": 102.0,
+      "p99": 115.16
+     },
+     "p2a_end": {
+      "n": 0
+     },
+     "flags_end": {
+      "n": 129,
+      "le104": 87,
+      "share_le104": 0.6744,
+      "le112": 125,
+      "share_le112": 0.969,
+      "le128": 129,
+      "share_le128": 1.0,
+      "le136": 129,
+      "share_le136": 1.0,
+      "max": 120,
+      "p50": 102.0,
+      "p99": 115.16
+     },
+     "env_end_gt128_by_cmode": {},
+     "flags_end_gt128_by_cmode": {},
+     "env_end_tail_gt116": {
+      "120": 1
+     },
+     "flags_end_tail_gt120": {},
+     "p2a_bits": {},
+     "ext_bits": {
+      "4": 129
+     },
+     "tcq_start_tcq_end": {
+      "tcq_start": {
+       "n": 129,
+       "le104": 87,
+       "share_le104": 0.6744,
+       "le112": 125,
+       "share_le112": 0.969,
+       "le128": 129,
+       "share_le128": 1.0,
+       "le136": 129,
+       "share_le136": 1.0,
+       "max": 120,
+       "p50": 102.0,
+       "p99": 115.16
+      },
+      "tcq_end": {
+       "256": 129
+      }
+     }
+    },
+    "shortening": {
+     "normal": 8510,
+     "read_ge1": 1712,
+     "set_ge1": 20,
+     "set_ge1_share": 0.0024,
+     "n_set_hist": {
+      "0": 8490,
+      "1": 20
+     },
+     "n_read_hist": {
+      "0": 6798,
+      "1": 1496,
+      "2": 178,
+      "3": 35,
+      "4": 3
+     },
+     "set_ge1_dec_prev_clas": {
+      "NORMAL": 20
+     },
+     "set_ge1_with_set_flag_on_zero_peak": 11,
+     "set_ge1_with_set_flag_on_nonzero_peak": 9,
+     "set_ge1_prev_slot_family": {
+      "HQ": 20
+     }
+    },
+    "ext_end": {
+     "n": 8652,
+     "eq264": 8597,
+     "hist": {
+      "264": 8597,
+      "199": 55
+     },
+     "by_clas": {
+      "NORMAL": {
+       "264": 8455,
+       "199": 55
+      },
+      "TRANSIENT": {
+       "264": 13
+      },
+      "HARMONIC": {
+       "264": 129
+      }
+     },
+     "fg_end_minus_tcq_end": {
+      "4": 8652
+     },
+     "tcq_used_minus_budget": {
+      "0": 8652
+     },
+     "flags_to_tcq_gap": {
+      "0": 8652
+     },
+     "fg_end_hist": {
+      "258": 8265,
+      "260": 199,
+      "259": 113,
+      "193": 55,
+      "264": 13,
+      "261": 4,
+      "262": 2,
+      "263": 1
+     },
+     "non_csw_eq264": 8597,
+     "non_csw": 8597,
+     "csw_ext_end": {
+      "199": 55
+     }
+    }
+   },
+   "role1_streamB": {
+    "hq_mode_words": 8635,
+    "decoded_as_hq": 8635,
+    "not_decoded_as_hq": [],
+    "by_mode": {
+     "0xf8": 8436,
+     "0xf9": 133,
+     "0xfa": 66
+    },
+    "by_mode_clas": {
+     "0xf8,NORMAL": 8416,
+     "0xf8,TRANSIENT": 20,
+     "0xf9,HARMONIC": 133,
+     "0xfa,NORMAL": 66
+    },
+    "mode_FA_FB": {
+     "n": 66,
+     "csw_flag": {
+      "1": 66
+     },
+     "clas": {
+      "NORMAL": 66
+     },
+     "env_start": {
+      "10": 66
+     },
+     "num_bits": {
+      "191": 66
+     },
+     "prev_slot_family": {
+      "ACELP": 66
+     },
+     "dec_last_core": {
+      "ACELP": 66
+     },
+     "ext_end": {
+      "199": 66
+     },
+     "cmode1_share": 0.9394
+    },
+    "csw_flag_by_mode": {
+     "0xf8,csw=0": 8436,
+     "0xf9,csw=0": 133,
+     "0xfa,csw=1": 66
+    },
+    "env_start_by_mode": {
+     "0xf8,9": 8436,
+     "0xf9,9": 133,
+     "0xfa,10": 66
+    },
+    "num_bits_non_csw": {
+     "257": 8569
+    },
+    "cmode1_share": 0.9368,
+    "core_switch": {
+     "csw_flag": 66,
+     "csw_flag_share": 0.0076,
+     "prev_slot_family": {
+      "ACELP": 66,
+      "HQ": 8342,
+      "TCX": 226,
+      "other": 1
+     },
+     "prev_slot_non_hq_share": 0.0338,
+     "prev_slot_acelp_share": 0.0076,
+     "csw_given_prev_acelp": 1.0,
+     "prev_acelp_given_csw": 1.0,
+     "dec_last_core_in": {
+      "ACELP": 66,
+      "HQ": 8343,
+      "TCX20": 226
+     },
+     "dec_last_core_in_non_hq_share": 0.0338,
+     "dec_last_core_in_acelp_not_csw": 0,
+     "dec_last_core_in_hq_but_csw": 0,
+     "note": "csw = ACELP->HQ core_switching_flag read from the bitstream (mode octet bit 6, i.e. 0xFA/0xFB); prev_slot_* = clear mode octet of the previous broadcast slot; dec_last_core_in = decoder st->last_core before the frame (in stream A the previous slot is concealed, so it reflects the last good frame)"
+    },
+    "range_fail": 0,
+    "bitbudget_lt2_fail": 0,
+    "bitalloc_lt0_fail": 0,
+    "all": {
+     "n": 8635,
+     "cmode1_share": 0.9368,
+     "env_end": {
+      "n": 8635,
+      "le104": 7271,
+      "share_le104": 0.842,
+      "le112": 8393,
+      "share_le112": 0.972,
+      "le128": 8635,
+      "share_le128": 1.0,
+      "le136": 8635,
+      "share_le136": 1.0,
+      "max": 127,
+      "p50": 96.0,
+      "p99": 116.0
+     },
+     "p2a_end": {
+      "n": 8502,
+      "le104": 5715,
+      "share_le104": 0.6722,
+      "le112": 7768,
+      "share_le112": 0.9137,
+      "le128": 8498,
+      "share_le128": 0.9995,
+      "le136": 8502,
+      "share_le136": 1.0,
+      "max": 132,
+      "p50": 101.0,
+      "p99": 121.0
+     },
+     "flags_end": {
+      "n": 8635,
+      "le104": 5712,
+      "share_le104": 0.6615,
+      "le112": 7834,
+      "share_le112": 0.9072,
+      "le128": 8630,
+      "share_le128": 0.9994,
+      "le136": 8635,
+      "share_le136": 1.0,
+      "max": 134,
+      "p50": 101.0,
+      "p99": 121.0
+     },
+     "env_end_gt128_by_cmode": {},
+     "flags_end_gt128_by_cmode": {
+      "cmode1": 5
+     },
+     "env_end_tail_gt116": {
+      "117": 15,
+      "118": 17,
+      "119": 18,
+      "120": 9,
+      "121": 6,
+      "122": 2,
+      "123": 4,
+      "124": 2,
+      "125": 2,
+      "127": 1
+     },
+     "flags_end_tail_gt120": {
+      "121": 18,
+      "122": 16,
+      "123": 19,
+      "124": 14,
+      "125": 16,
+      "126": 9,
+      "127": 3,
+      "128": 4,
+      "129": 2,
+      "130": 1,
+      "131": 1,
+      "134": 1
+     },
+     "p2a_bits": {
+      "5": 8482,
+      "0": 20
+     },
+     "ext_bits": {
+      "6": 8294,
+      "5": 105,
+      "3": 4,
+      "4": 208,
+      "0": 21,
+      "2": 3
+     },
+     "tcq_start_tcq_end": {
+      "tcq_start": {
+       "n": 8635,
+       "le104": 5712,
+       "share_le104": 0.6615,
+       "le112": 7834,
+       "share_le112": 0.9072,
+       "le128": 8630,
+       "share_le128": 0.9994,
+       "le136": 8635,
+       "share_le136": 1.0,
+       "max": 134,
+       "p50": 101.0,
+       "p99": 121.0
+      },
+      "tcq_end": {
+       "254": 8228,
+       "256": 208,
+       "255": 105,
+       "189": 66,
+       "260": 21,
+       "257": 4,
+       "258": 3
+      }
+     }
+    },
+    "NORMAL": {
+     "n": 8482,
+     "cmode1_share": 0.9376,
+     "env_end": {
+      "n": 8482,
+      "le104": 7154,
+      "share_le104": 0.8434,
+      "le112": 8250,
+      "share_le112": 0.9726,
+      "le128": 8482,
+      "share_le128": 1.0,
+      "le136": 8482,
+      "share_le136": 1.0,
+      "max": 127,
+      "p50": 96.0,
+      "p99": 116.0
+     },
+     "p2a_end": {
+      "n": 8482,
+      "le104": 5696,
+      "share_le104": 0.6715,
+      "le112": 7749,
+      "share_le112": 0.9136,
+      "le128": 8478,
+      "share_le128": 0.9995,
+      "le136": 8482,
+      "share_le136": 1.0,
+      "max": 132,
+      "p50": 101.0,
+      "p99": 121.0
+     },
+     "flags_end": {
+      "n": 8482,
+      "le104": 5595,
+      "share_le104": 0.6596,
+      "le112": 7691,
+      "share_le112": 0.9067,
+      "le128": 8477,
+      "share_le128": 0.9994,
+      "le136": 8482,
+      "share_le136": 1.0,
+      "max": 134,
+      "p50": 101.0,
+      "p99": 121.19000000000051
+     },
+     "env_end_gt128_by_cmode": {},
+     "flags_end_gt128_by_cmode": {
+      "cmode1": 5
+     },
+     "env_end_tail_gt116": {
+      "117": 13,
+      "118": 17,
+      "119": 18,
+      "120": 9,
+      "121": 6,
+      "122": 2,
+      "123": 4,
+      "124": 2,
+      "125": 1,
+      "127": 1
+     },
+     "flags_end_tail_gt120": {
+      "121": 18,
+      "122": 16,
+      "123": 19,
+      "124": 14,
+      "125": 15,
+      "126": 9,
+      "127": 3,
+      "128": 4,
+      "129": 2,
+      "130": 1,
+      "131": 1,
+      "134": 1
+     },
+     "p2a_bits": {
+      "5": 8482
+     },
+     "ext_bits": {
+      "6": 8294,
+      "5": 105,
+      "3": 4,
+      "4": 75,
+      "2": 3,
+      "0": 1
+     },
+     "tcq_start_tcq_end": {
+      "tcq_start": {
+       "n": 8482,
+       "le104": 5595,
+       "share_le104": 0.6596,
+       "le112": 7691,
+       "share_le112": 0.9067,
+       "le128": 8477,
+       "share_le128": 0.9994,
+       "le136": 8482,
+       "share_le136": 1.0,
+       "max": 134,
+       "p50": 101.0,
+       "p99": 121.19000000000051
+      },
+      "tcq_end": {
+       "254": 8228,
+       "255": 105,
+       "256": 75,
+       "189": 66,
+       "257": 4,
+       "258": 3,
+       "260": 1
+      }
+     }
+    },
+    "TRANSIENT": {
+     "n": 20,
+     "cmode1_share": 0.55,
+     "env_end": {
+      "n": 20,
+      "le104": 19,
+      "share_le104": 0.95,
+      "le112": 19,
+      "share_le112": 0.95,
+      "le128": 20,
+      "share_le128": 1.0,
+      "le136": 20,
+      "share_le136": 1.0,
+      "max": 114,
+      "p50": 82.5,
+      "p99": 109.05999999999997
+     },
+     "p2a_end": {
+      "n": 20,
+      "le104": 19,
+      "share_le104": 0.95,
+      "le112": 19,
+      "share_le112": 0.95,
+      "le128": 20,
+      "share_le128": 1.0,
+      "le136": 20,
+      "share_le136": 1.0,
+      "max": 114,
+      "p50": 82.5,
+      "p99": 109.05999999999997
+     },
+     "flags_end": {
+      "n": 20,
+      "le104": 19,
+      "share_le104": 0.95,
+      "le112": 19,
+      "share_le112": 0.95,
+      "le128": 20,
+      "share_le128": 1.0,
+      "le136": 20,
+      "share_le136": 1.0,
+      "max": 114,
+      "p50": 82.5,
+      "p99": 109.05999999999997
+     },
+     "env_end_gt128_by_cmode": {},
+     "flags_end_gt128_by_cmode": {},
+     "env_end_tail_gt116": {},
+     "flags_end_tail_gt120": {},
+     "p2a_bits": {
+      "0": 20
+     },
+     "ext_bits": {
+      "0": 20
+     },
+     "tcq_start_tcq_end": {
+      "tcq_start": {
+       "n": 20,
+       "le104": 19,
+       "share_le104": 0.95,
+       "le112": 19,
+       "share_le112": 0.95,
+       "le128": 20,
+       "share_le128": 1.0,
+       "le136": 20,
+       "share_le136": 1.0,
+       "max": 114,
+       "p50": 82.5,
+       "p99": 109.05999999999997
+      },
+      "tcq_end": {
+       "260": 20
+      }
+     }
+    },
+    "HARMONIC": {
+     "n": 133,
+     "cmode1_share": 0.9398,
+     "env_end": {
+      "n": 133,
+      "le104": 98,
+      "share_le104": 0.7368,
+      "le112": 124,
+      "share_le112": 0.9323,
+      "le128": 133,
+      "share_le128": 1.0,
+      "le136": 133,
+      "share_le136": 1.0,
+      "max": 125,
+      "p50": 102.0,
+      "p99": 117.0
+     },
+     "p2a_end": {
+      "n": 0
+     },
+     "flags_end": {
+      "n": 133,
+      "le104": 98,
+      "share_le104": 0.7368,
+      "le112": 124,
+      "share_le112": 0.9323,
+      "le128": 133,
+      "share_le128": 1.0,
+      "le136": 133,
+      "share_le136": 1.0,
+      "max": 125,
+      "p50": 102.0,
+      "p99": 117.0
+     },
+     "env_end_gt128_by_cmode": {},
+     "flags_end_gt128_by_cmode": {},
+     "env_end_tail_gt116": {
+      "117": 2,
+      "125": 1
+     },
+     "flags_end_tail_gt120": {
+      "125": 1
+     },
+     "p2a_bits": {},
+     "ext_bits": {
+      "4": 133
+     },
+     "tcq_start_tcq_end": {
+      "tcq_start": {
+       "n": 133,
+       "le104": 98,
+       "share_le104": 0.7368,
+       "le112": 124,
+       "share_le112": 0.9323,
+       "le128": 133,
+       "share_le128": 1.0,
+       "le136": 133,
+       "share_le136": 1.0,
+       "max": 125,
+       "p50": 102.0,
+       "p99": 117.0
+      },
+      "tcq_end": {
+       "256": 133
+      }
+     }
+    },
+    "shortening": {
+     "normal": 8482,
+     "read_ge1": 1738,
+     "set_ge1": 23,
+     "set_ge1_share": 0.0027,
+     "n_set_hist": {
+      "0": 8459,
+      "1": 20,
+      "2": 3
+     },
+     "n_read_hist": {
+      "0": 6744,
+      "1": 1527,
+      "2": 170,
+      "4": 4,
+      "3": 37
+     },
+     "set_ge1_dec_prev_clas": {
+      "NORMAL": 22,
+      "HARMONIC": 1
+     },
+     "set_ge1_with_set_flag_on_zero_peak": 4,
+     "set_ge1_with_set_flag_on_nonzero_peak": 19,
+     "set_ge1_prev_slot_family": {
+      "HQ": 23
+     }
+    },
+    "ext_end": {
+     "n": 8635,
+     "eq264": 8569,
+     "hist": {
+      "264": 8569,
+      "199": 66
+     },
+     "by_clas": {
+      "NORMAL": {
+       "264": 8416,
+       "199": 66
+      },
+      "TRANSIENT": {
+       "264": 20
+      },
+      "HARMONIC": {
+       "264": 133
+      }
+     },
+     "fg_end_minus_tcq_end": {
+      "4": 8635
+     },
+     "tcq_used_minus_budget": {
+      "0": 8635
+     },
+     "flags_to_tcq_gap": {
+      "0": 8635
+     },
+     "fg_end_hist": {
+      "258": 8228,
+      "260": 208,
+      "259": 105,
+      "193": 66,
+      "264": 21,
+      "261": 4,
+      "262": 3
+     },
+     "non_csw_eq264": 8569,
+     "non_csw": 8569,
+     "csw_ext_end": {
+      "199": 66
+     }
+    },
+    "eligible": {
+     "n": 8564,
+     "share_of_hq_mode": 0.9918,
+     "share_of_decoded": 0.9918,
+     "by_clas": {
+      "NORMAL": 8411,
+      "HARMONIC": 133,
+      "TRANSIENT": 20
+     },
+     "ineligible_reasons": {
+      "csw": 66,
+      "flags_end>128": 5
+     }
+    },
+    "eligible_alt_prev_slot_hq": 0.9655,
+    "eligible_note": "memo rule: HQ mode octet, decoded as HQ, core_switching_flag 0, every band_energy in [-6.7, 45], pointer after p2a and band-shortening flags <= 128; eligible_alt_prev_slot_hq additionally requires the previous broadcast slot to be HQ (excludes TCX->HQ and other->HQ transitions)",
+    "env_exact_le128": 1.0,
+    "garbage_effects_after_bit128": {
+     "bitalloc_lt0": 0,
+     "bitbudget_lt2": 0,
+     "ext_end_hist": {
+      "264": 8569,
+      "199": 66
+     }
+    }
+   }
+  }
+ }
+}

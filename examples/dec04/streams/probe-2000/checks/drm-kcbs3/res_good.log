@@ -1,0 +1,103 @@
+N 908402 NF 921600
+windows 105
+0 jl1edu 19.2 0 175.304 0.8576 2s
+20 jl1edu 10.0 18 175.024 0.8854 38s
+40 jl1edu 10.0 111 176.744 0.9019 78s
+60 edo 19.2 52 176.904 0.904 116s
+80 edo 10.0 69 176.744 0.9264 154s
+100 edo 10.0 102 176.904 0.9211 190s
+observed clusters {'jl1edu_19.2': (6, 175.024), 'edo_19.2': (20, 176.824), 'pooled_19.2': (23, 176.824), 'jl1edu_10.0': (13, 175.024), 'edo_10.0': (37, 176.824), 'pooled_10.0': (46, 176.824)}
+{
+ "jl1edu_19.2": {
+  "n_windows": 13,
+  "obs_cluster": 6,
+  "obs_centre": 175.024,
+  "null_p95": 2.0,
+  "null_p99": 2.0,
+  "null_max": 2,
+  "null_mean": 1.12,
+  "p_value": 0.000999000999000999,
+  "null_hist": [
+   0,
+   880,
+   120
+  ]
+ },
+ "edo_19.2": {
+  "n_windows": 22,
+  "obs_cluster": 20,
+  "obs_centre": 176.824,
+  "null_p95": 2.0,
+  "null_p99": 2.0,
+  "null_max": 2,
+  "null_mean": 1.088,
+  "p_value": 0.000999000999000999,
+  "null_hist": [
+   0,
+   912,
+   88
+  ]
+ },
+ "pooled_19.2": {
+  "n_windows": 35,
+  "obs_cluster": 23,
+  "obs_centre": 176.824,
+  "null_p95": 2.0,
+  "null_p99": 2.0,
+  "null_max": 2,
+  "null_mean": 1.368,
+  "p_value": 0.000999000999000999,
+  "null_hist": [
+   0,
+   632,
+   368
+  ]
+ },
+ "jl1edu_10.0": {
+  "n_windows": 29,
+  "obs_cluster": 13,
+  "obs_centre": 175.024,
+  "null_p95": 2.0,
+  "null_p99": 2.0,
+  "null_max": 2,
+  "null_mean": 1.288,
+  "p_value": 0.000999000999000999,
+  "null_hist": [
+   0,
+   712,
+   288
+  ]
+ },
+ "edo_10.0": {
+  "n_windows": 41,
+  "obs_cluster": 37,
+  "obs_centre": 176.824,
+  "null_p95": 2.0,
+  "null_p99": 2.0,
+  "null_max": 2,
+  "null_mean": 1.582,
+  "p_value": 0.000999000999000999,
+  "null_hist": [
+   0,
+   418,
+   582
+  ]
+ },
+ "pooled_10.0": {
+  "n_windows": 70,
+  "obs_cluster": 46,
+  "obs_centre": 176.824,
+  "null_p95": 2.0,
+  "null_p99": 3.0,
+  "null_max": 3,
+  "null_mean": 1.981,
+  "p_value": 0.000999000999000999,
+  "null_hist": [
+   0,
+   57,
+   905,
+   38
+  ]
+ }
+}
+done 201s

@@ -75,6 +75,13 @@ These claims are external and not reproduced here.
      registered music protocol: role 1 H3 first, which needs no search, then the role-2/3 beam with
      its gate. The reference is November 27's published programme, which is spent for the keyed music
      numbers, or a new music capture.
+   - **Measured since (2026-12-03, development data only):**
+     [`examples/dec03/h3/README.md`](../examples/dec03/h3/README.md).
+     - Role-1 H3 works on real broadcast words. But its whole-stream effect is −0.02 dB (−0.04 to
+       −0.09 dB estimated on broadcast), at most about 2% of the gap. It was closed without
+       registration.
+     - The role-2/3 beam would close about 3–5% of the gap; 7.6 of the 8.6 dB per frame is fine
+       structure.
 2. **Role 3 widened to K = 64 (a v4 candidate).**
    - **Their claims.** It raises role-3 acceptance on real IQ, for example from 37/44 to 42/44.
    - **Assessment.** It agrees with the vb05 diagnosis: role 3's truth was in the top 32 for 93% of
@@ -84,6 +91,12 @@ These claims are external and not reproduced here.
      - its own freeze;
      - new held-out speakers;
      - its own prospective capture test.
+   - **Measured since (2026-12-04, development data only):** [`examples/dec03/v4-k64/README.md`](../examples/dec03/v4-k64/README.md).
+     - K = 64 is a **STOP**. Synthetic role-3 top-1 rose +0.006 (6 fixed, 0 lost), but the DEV
+       criterion failed (+0.010 [−0.004, +0.024]), and the eSTOI gain is under +0.003.
+     - K = 256 looks better on synthetic data (+0.010 over K = 64), but it is unmeasured on DEV.
+     - The null finding: with the true key class deleted, frozen v3's 0.7 gate still accepts
+       77–83% of roles on the synthetic sets (58% on DEV). The v1 rule accepts 8–12%.
    - **Caveat.** Their files `7l4iou-part-0X.cf32` may be parts of session M or session E. Session E
      is reserved for v2's test and must not be used for development here.
 3. **Per-frame scheduling** across HQ, TCX20 and ACELP within a superframe. This is a receiver
@@ -97,6 +110,12 @@ As in the [December 3 handoff](handoff-2026-12-03.md#environment) and the
 [hidden-role handoff](handoff-2026-12-03-hidden.md#environment). A fresh container needs:
 - **Analysis venv.** Python 3.11 at `work/venv311` with `numpy==1.26.4 scipy==1.13.1
   scikit-learn==1.5.2 soundfile==0.14.0 pystoi==0.4.1 threadpoolctl==3.8.0 joblib==1.6.0`.
+- **System `python3` for the solvers.** The listeners run `lsf_joint.py`, `pitch_solve.py` and
+  `gain_solve.py` with the system interpreter (`--python python3`), not the venv. It must be Python
+  3.13.18 with numpy 2.5.3, scipy 1.18.1 and scikit-learn 1.9.1 (the v3 model pickle records 1.9.1),
+  plus soundfile and pystoi: `python3 -m pip install scikit-learn==1.9.1 numpy==2.5.3 scipy==1.18.1
+  soundfile==0.14.0` and `python3 -m pip install --no-deps pystoi==0.4.1`. Without them the v3 run
+  fails at step 3 (added 2026-12-03 19:10 UTC, see the capture addenda).
 - **Recorder venv.** `work/venv-rec` with `websockets==15.0.1`, and the UberSDR client:
   - `pcm_v4.py` from `raw.githubusercontent.com/madpsy/ka9q_ubersdr/8134b1fa5d989de776999ae80145c9a0b8d46e2e/clients/python/pcm_v4.py`;
   - placed in `work/ext/ka9q_ubersdr/clients/python/`.
@@ -117,18 +136,28 @@ As in the [December 3 handoff](handoff-2026-12-03.md#environment) and the
 | before 19:58, Dec 3 | launch session 2: `setsid nohup bash examples/dec03/capture/amend2/start_session.sh 2026-12-03T19:58:00Z 23:30 work/cap-dec03/raw-s2 > work/cap-dec03/start-s2.log 2>&1 < /dev/null &` |
 | any time before 00:25 | launch session 3 the same way: `2026-12-04T00:25:00Z 04:05 work/cap-dec03/raw-s3`, log `start-s3.log` |
 | any time before 10:25 | launch session 4: `2026-12-04T10:25:00Z 13:58 work/cap-dec03/raw-s4`, log `start-s4.log` |
+| 10:05–10:15 Dec 4 | amendment 3 (registered at `7dafd18`): `bash work/cap-dec03/switch-s4.sh examples/dec03/capture/amend3/MANIFEST.sha256` replaces the amendment-2 waiter with the grid starter; then `setsid nohup bash work/cap-dec03/run-s4.sh >> work/cap-dec03/run-s4.log 2>&1 < /dev/null &` |
 | after 23:30 and the loops exit | `run_capture_eval2.sh work/cap-dec03/raw-s2 20261203T195500Z 20261203T233500Z work/cap-dec03/eval-s2`; then `... eval-s2-edo edo` if that gives no evaluation |
 | after session 2's evaluation | carousel-v1 arm P: `bash examples/dec03/carousel-v1/run_check.sh P work/carousel-v1` |
 | after 04:05 Dec 4 | session 3 runs (`raw-s3`, window `20261204T002000Z`–`20261204T041000Z`, `eval-s3`, then `eval-s3-edo`), unless a run has already decided |
-| after 13:58 Dec 4 | session 4 runs, the same way |
+| after 13:58 Dec 4 | session 4 runs, the same way; after the switch, `run-s4.sh` starts them once every loop has exited |
 
 **Keeping the container alive.** The cloud container is reclaimed after inactivity, which would stop
 the loops.
-- **During recording.** Schedule check-ins with `send_later` during the recording windows. At each one,
-  check the loop processes with `pgrep -f record_loop.sh` and count the files in `raw-sN`, but do not
-  open any recording.
-- **If the loops have stopped.** Restart them as amendment 2 says: the same command, with the current
-  time as START.
+- **During recording.** Schedule check-ins with `send_later` during the recording windows.
+  - **Session 4:** run `bash work/cap-dec03/check-s4.sh` at each one. It lists the waiters, the loops
+    of both kinds with their anchors, the recorders, `run-s4.sh` and the receipt status fields, and
+    prints `ACT:` lines. It never opens a recording.
+  - **Sessions 2–3:** count the files in `raw-sN`, and check the loops with `pgrep -f record_loop`,
+    which matches both loop scripts.
+  - Never open a recording.
+- **If the loops have stopped.**
+  - **Session 4 after the amendment-3 switch:** restart with the registered START, never the current
+    time: `bash work/cap-dec03/rearm-s4.sh`. It refuses if a waiter, loop or recorder is still there,
+    if a fallback was declared, or within 10 minutes of END. Then relaunch `run-s4.sh` if it says so.
+    See `examples/dec03/capture/amend3/amendment.md`.
+  - **Session 4 after a declared fallback, and sessions without the switch:** restart as amendment 2
+    says, with the same command and the current time as START.
 
 Push results after each run. The recordings themselves stay out of git until a data branch is made
 for them.
@@ -137,8 +166,9 @@ for them.
 
 - If v3 scores, record the verdict in `examples/dec03/capture/results.md` and update the README and
   roadmap.
-- Then choose between the issue #6 directions: the music protocol, or v4 with role 3 at K = 64.
-  Either needs its own registration and held-out data.
+- Then choose among the remaining directions. Role-1 H3 was closed on December 3, so a music
+  protocol would rest on the role-2/3 beam. K = 64 was measured and stopped. A v4 round would start from K = 256 and the critique's list in
+  `examples/dec03/v4-k64/README.md`. Either needs its own registration and held-out data.
 
 ## Data-hygiene notes (this session)
 

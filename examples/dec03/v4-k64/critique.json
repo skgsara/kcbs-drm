@@ -1,0 +1,3308 @@
+{
+ "phase": "v4-k64 critique (development data only)",
+ "code": "examples/dec03/v4-k64/critique.py (independent of analyse.py / wider_analyse.py; imports the frozen rerank.py, lsf_joint.py, lsf_solve.py read-only for the density fit, the prior and the cipher bytes)",
+ "critique_sha256": "8986b5bb444d6d0f6d61969fc5032bf728ccf073541fc16009259df8e2af9e22",
+ "scratch": "work/v4-k64/critique/",
+ "recomputed": {
+  "vb05 role 2": {
+   "truth_in_top32": 0.9877,
+   "truth_in_top64": 0.9918,
+   "truth_in_top128": 0.9938,
+   "truth_in_top256": 0.9938,
+   "top1_v3_k32": 0.9507,
+   "top1_v3_k64": 0.9487,
+   "top1_diff": [
+    -0.0021,
+    -0.0123,
+    0.0062
+   ],
+   "fixed": 2,
+   "lost": 3,
+   "mcnemar_p": 1.0,
+   "top1_refit_k64": 0.9487,
+   "accepted_k32": 0.9733,
+   "accepted_k64": 0.9733,
+   "accepted_refit": 0.9754,
+   "c_acc_k32": 0.9684,
+   "c_acc_k64": 0.9684,
+   "c_acc_refit": 0.9663,
+   "wrong_accepted_k32": 15,
+   "wrong_accepted_k64_v3": 15,
+   "wrong_accepted_k64_refit": 16,
+   "natural_misses_accepted": {
+    "k32": [
+     5,
+     6
+    ],
+    "k64_v3": [
+     3,
+     4
+    ],
+    "k64_refit": [
+     3,
+     4
+    ]
+   }
+  },
+  "vb05 role 3": {
+   "truth_in_top32": 0.9302,
+   "truth_in_top64": 0.9425,
+   "truth_in_top128": 0.9528,
+   "truth_in_top256": 0.963,
+   "top1_v3_k32": 0.9179,
+   "top1_v3_k64": 0.9281,
+   "top1_diff": [
+    0.0103,
+    0.0021,
+    0.0205
+   ],
+   "fixed": 5,
+   "lost": 0,
+   "mcnemar_p": 0.0625,
+   "top1_refit_k64": 0.9281,
+   "accepted_k32": 0.9795,
+   "accepted_k64": 0.9713,
+   "accepted_refit": 0.9713,
+   "c_acc_k32": 0.9371,
+   "c_acc_k64": 0.9535,
+   "c_acc_refit": 0.9535,
+   "wrong_accepted_k32": 30,
+   "wrong_accepted_k64_v3": 22,
+   "wrong_accepted_k64_refit": 22,
+   "natural_misses_accepted": {
+    "k32": [
+     25,
+     34
+    ],
+    "k64_v3": [
+     17,
+     28
+    ],
+    "k64_refit": [
+     17,
+     28
+    ]
+   }
+  },
+  "am02 role 2": {
+   "truth_in_top32": 0.99,
+   "truth_in_top64": 0.99,
+   "truth_in_top128": 0.992,
+   "truth_in_top256": 0.992,
+   "top1_v3_k32": 0.962,
+   "top1_v3_k64": 0.962,
+   "top1_diff": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fixed": 0,
+   "lost": 0,
+   "mcnemar_p": 1.0,
+   "top1_refit_k64": 0.962,
+   "accepted_k32": 0.984,
+   "accepted_k64": 0.982,
+   "accepted_refit": 0.986,
+   "c_acc_k32": 0.9756,
+   "c_acc_k64": 0.9776,
+   "c_acc_refit": 0.9736,
+   "wrong_accepted_k32": 12,
+   "wrong_accepted_k64_v3": 11,
+   "wrong_accepted_k64_refit": 13,
+   "natural_misses_accepted": {
+    "k32": [
+     4,
+     5
+    ],
+    "k64_v3": [
+     4,
+     5
+    ],
+    "k64_refit": [
+     4,
+     5
+    ]
+   }
+  },
+  "am02 role 3": {
+   "truth_in_top32": 0.988,
+   "truth_in_top64": 0.99,
+   "truth_in_top128": 0.994,
+   "truth_in_top256": 0.994,
+   "top1_v3_k32": 0.98,
+   "top1_v3_k64": 0.982,
+   "top1_diff": [
+    0.002,
+    0.0,
+    0.006
+   ],
+   "fixed": 1,
+   "lost": 0,
+   "mcnemar_p": 1.0,
+   "top1_refit_k64": 0.982,
+   "accepted_k32": 0.988,
+   "accepted_k64": 0.99,
+   "accepted_refit": 0.988,
+   "c_acc_k32": 0.9879,
+   "c_acc_k64": 0.9879,
+   "c_acc_refit": 0.9879,
+   "wrong_accepted_k32": 6,
+   "wrong_accepted_k64_v3": 6,
+   "wrong_accepted_k64_refit": 6,
+   "natural_misses_accepted": {
+    "k32": [
+     5,
+     6
+    ],
+    "k64_v3": [
+     5,
+     5
+    ],
+    "k64_refit": [
+     5,
+     5
+    ]
+   }
+  },
+  "synthetic pooled role 3": {
+   "top1": [
+    0.9493,
+    0.9554
+   ],
+   "diff": [
+    0.0061,
+    0.002,
+    0.0111
+   ],
+   "diff_block10": [
+    0.0061,
+    0.002,
+    0.0112
+   ],
+   "fixed_lost": [
+    6,
+    0
+   ],
+   "mcnemar_p": 0.0312,
+   "c_acc": [
+    0.9629,
+    0.9711
+   ],
+   "c_acc_diff": [
+    0.0081,
+    0.0011,
+    0.0154
+   ],
+   "wrong_accepted_k32_k64v3": [
+    36,
+    28
+   ]
+  },
+  "synthetic pooled role 2": {
+   "top1": [
+    0.9564,
+    0.9554
+   ],
+   "diff": [
+    -0.001,
+    -0.0061,
+    0.003
+   ],
+   "fixed_lost": [
+    2,
+    3
+   ]
+  },
+  "DEV cross-capture": {
+   "A": {
+    "top1": {
+     "dev1246": 0.8396,
+     "dev0448": 0.8122
+    },
+    "pooled": 0.8286,
+    "band_rule_threshold": 0.7,
+    "accepted": 0.8571,
+    "c_acc": 0.919,
+    "wrong_accepted": 34,
+    "c_rej": [
+     20,
+     70
+    ],
+    "truth_deleted": {
+     "n": 490,
+     "acc": 286,
+     "rate": 0.5836734693877551,
+     "wilson": [
+      0.539540231236768,
+      0.6265049136031969
+     ]
+    },
+    "natural_misses_acc": [
+     21,
+     28
+    ],
+    "ece": 0.082,
+    "bands": [
+     [
+      0.9,
+      385,
+      0.9532
+     ],
+     [
+      0.8,
+      12,
+      0.5
+     ],
+     [
+      0.7,
+      23,
+      0.5652
+     ],
+     [
+      0.6,
+      22,
+      0.3182
+     ],
+     [
+      0.5,
+      15,
+      0.4
+     ],
+     [
+      0.0,
+      33,
+      0.2121
+     ]
+    ]
+   },
+   "B": {
+    "top1": {
+     "dev1246": 0.8362,
+     "dev0448": 0.8376
+    },
+    "pooled": 0.8367,
+    "band_rule_threshold": 0.7,
+    "accepted": 0.8449,
+    "c_acc": 0.9396,
+    "wrong_accepted": 25,
+    "c_rej": [
+     21,
+     76
+    ],
+    "truth_deleted": {
+     "n": 490,
+     "acc": 268,
+     "rate": 0.5469387755102041,
+     "wilson": [
+      0.5026675183191917,
+      0.5904797580544473
+     ]
+    },
+    "natural_misses_acc": [
+     11,
+     20
+    ],
+    "ece": 0.0697,
+    "bands": [
+     [
+      0.9,
+      379,
+      0.9736
+     ],
+     [
+      0.8,
+      18,
+      0.5
+     ],
+     [
+      0.7,
+      17,
+      0.6471
+     ],
+     [
+      0.6,
+      22,
+      0.3182
+     ],
+     [
+      0.5,
+      21,
+      0.3333
+     ],
+     [
+      0.0,
+      33,
+      0.2121
+     ]
+    ]
+   },
+   "C": {
+    "top1": {
+     "dev1246": 0.8396,
+     "dev0448": 0.8376
+    },
+    "pooled": 0.8388,
+    "band_rule_threshold": 0.7,
+    "accepted": 0.8367,
+    "c_acc": 0.9439,
+    "wrong_accepted": 23,
+    "c_rej": [
+     24,
+     80
+    ],
+    "truth_deleted": {
+     "n": 490,
+     "acc": 276,
+     "rate": 0.563265306122449,
+     "wilson": [
+      0.5190254805832991,
+      0.6065208484420402
+     ]
+    },
+    "natural_misses_acc": [
+     10,
+     20
+    ],
+    "ece": 0.0678,
+    "bands": [
+     [
+      0.9,
+      383,
+      0.9687
+     ],
+     [
+      0.8,
+      16,
+      0.5
+     ],
+     [
+      0.7,
+      11,
+      0.7273
+     ],
+     [
+      0.6,
+      26,
+      0.3077
+     ],
+     [
+      0.5,
+      19,
+      0.4737
+     ],
+     [
+      0.0,
+      35,
+      0.2
+     ]
+    ]
+   }
+  },
+  "DEV paired": {
+   "B_minus_A": {
+    "diff": [
+     0.0082,
+     -0.0061,
+     0.0224
+    ],
+    "fixed": 8,
+    "lost": 4,
+    "p": 0.3877
+   },
+   "C_minus_A": {
+    "diff": [
+     0.0102,
+     -0.0041,
+     0.0245
+    ],
+    "fixed": 9,
+    "lost": 4,
+    "p": 0.2668
+   },
+   "C_minus_B": {
+    "diff": [
+     0.002,
+     0.0,
+     0.0061
+    ],
+    "fixed": 1,
+    "lost": 0,
+    "p": 1.0
+   },
+   "C_minus_A_dev1246": {
+    "diff": [
+     0.0,
+     -0.0194,
+     0.0189
+    ],
+    "fixed": 4,
+    "lost": 4,
+    "p": 1.0
+   },
+   "C_minus_A_dev0448": {
+    "diff": [
+     0.0254,
+     0.0052,
+     0.05
+    ],
+    "fixed": 5,
+    "lost": 0,
+    "p": 0.0625
+   },
+   "C_minus_A_block10": {
+    "diff": [
+     0.0102,
+     -0.0021,
+     0.0233
+    ],
+    "fixed": 9,
+    "lost": 4,
+    "p": 0.2668
+   },
+   "C_minus_A_truth_deleted": [
+    -0.0204,
+    -0.0571,
+    0.0163
+   ]
+  },
+  "DEV A reproduces rerank-cv-v3.json": {
+   "dev1246": {
+    "n": 293,
+    "n_frozen": 293,
+    "hit_equal": true,
+    "conf_maxdiff": 7.808198532188726e-13,
+    "learned": 0.8395904436860068,
+    "learned_frozen": 0.8395904436860068,
+    "w_maxreldiff": 5.854482295742159e-11
+   },
+   "dev0448": {
+    "n": 197,
+    "n_frozen": 197,
+    "hit_equal": true,
+    "conf_maxdiff": 5.336842079373127e-13,
+    "learned": 0.8121827411167513,
+    "learned_frozen": 0.8121827411167513,
+    "w_maxreldiff": 3.0709036723892795e-10
+   }
+  },
+  "DEV decision (refit unless worse in cross-capture top-1)": "C",
+  "nulls (acceptance at 0.7 = false-accept rate)": {
+   "vb05-td3": {
+    "n": 487,
+    "v3_k32": [
+     404,
+     0.8296
+    ],
+    "v3_k64": [
+     389,
+     0.7988
+    ],
+    "v3_k64_minus_k32": [
+     -0.0308,
+     -0.0595,
+     -0.0021
+    ],
+    "refit_k64": [
+     396,
+     0.8131
+    ],
+    "refit_k64_minus_v3_k32": [
+     -0.0164,
+     -0.0452,
+     0.0144
+    ],
+    "refit_offline_exact_roles": 487,
+    "null_pick_eq_truth": [
+     0,
+     0
+    ]
+   },
+   "vb05-td2": {
+    "n": 487,
+    "v3_k32": [
+     377,
+     0.7741
+    ],
+    "v3_k64": [
+     365,
+     0.7495
+    ],
+    "v3_k64_minus_k32": [
+     -0.0246,
+     -0.0534,
+     0.0041
+    ],
+    "refit_k64": [
+     373,
+     0.7659
+    ],
+    "refit_k64_minus_v3_k32": [
+     -0.0082,
+     -0.0411,
+     0.0226
+    ],
+    "refit_offline_exact_roles": 487,
+    "null_pick_eq_truth": [
+     0,
+     0
+    ]
+   },
+   "vb05-rm3": {
+    "n": 241,
+    "v3_k32": [
+     180,
+     0.7469
+    ],
+    "v3_k64": [
+     171,
+     0.7095
+    ],
+    "v3_k64_minus_k32": [
+     -0.0373,
+     -0.0913,
+     0.0166
+    ],
+    "refit_k64": [
+     171,
+     0.7095
+    ],
+    "refit_k64_minus_v3_k32": [
+     -0.0373,
+     -0.0954,
+     0.0207
+    ],
+    "refit_offline_exact_roles": 241,
+    "null_pick_eq_truth": [
+     0,
+     0
+    ]
+   },
+   "vb05-rm2": {
+    "n": 241,
+    "v3_k32": [
+     180,
+     0.7469
+    ],
+    "v3_k64": [
+     169,
+     0.7012
+    ],
+    "v3_k64_minus_k32": [
+     -0.0456,
+     -0.0996,
+     0.0083
+    ],
+    "refit_k64": [
+     175,
+     0.7261
+    ],
+    "refit_k64_minus_v3_k32": [
+     -0.0207,
+     -0.0788,
+     0.0373
+    ],
+    "refit_offline_exact_roles": 241,
+    "null_pick_eq_truth": [
+     0,
+     0
+    ]
+   },
+   "am02-td3": {
+    "n": 500,
+    "v3_k32": [
+     396,
+     0.792
+    ],
+    "v3_k64": [
+     386,
+     0.772
+    ],
+    "v3_k64_minus_k32": [
+     -0.02,
+     -0.05,
+     0.008
+    ],
+    "refit_k64": [
+     394,
+     0.788
+    ],
+    "refit_k64_minus_v3_k32": [
+     -0.004,
+     -0.038,
+     0.03
+    ],
+    "refit_offline_exact_roles": 500,
+    "null_pick_eq_truth": [
+     0,
+     0
+    ]
+   },
+   "am02-td2": {
+    "n": 500,
+    "v3_k32": [
+     384,
+     0.768
+    ],
+    "v3_k64": [
+     377,
+     0.754
+    ],
+    "v3_k64_minus_k32": [
+     -0.014,
+     -0.042,
+     0.014
+    ],
+    "refit_k64": [
+     379,
+     0.758
+    ],
+    "refit_k64_minus_v3_k32": [
+     -0.01,
+     -0.042,
+     0.022
+    ],
+    "refit_offline_exact_roles": 500,
+    "null_pick_eq_truth": [
+     0,
+     0
+    ]
+   },
+   "DEV truth deleted (fold models)": {
+    "A": {
+     "n": 490,
+     "acc": 286,
+     "rate": 0.5836734693877551,
+     "wilson": [
+      0.539540231236768,
+      0.6265049136031969
+     ]
+    },
+    "B": {
+     "n": 490,
+     "acc": 268,
+     "rate": 0.5469387755102041,
+     "wilson": [
+      0.5026675183191917,
+      0.5904797580544473
+     ]
+    },
+    "C": {
+     "n": 490,
+     "acc": 276,
+     "rate": 0.563265306122449,
+     "wilson": [
+      0.5190254805832991,
+      0.6065208484420402
+     ]
+    }
+   }
+  },
+  "wider K=64 -> K=256 (first 250 groups)": {
+   "vb05": {
+    "role2": {
+     "truth_in_list": [
+      0.9876,
+      0.9917
+     ],
+     "top1_v3": [
+      0.9336,
+      0.9378
+     ],
+     "fixed_lost_v3": [
+      1,
+      0
+     ],
+     "top1_refit": [
+      0.9336,
+      0.9336
+     ],
+     "fixed_lost_refit": [
+      1,
+      1
+     ],
+     "lost_refit": [
+      {
+       "gid": 95,
+       "truth_rank": 0,
+       "pick_rank": 113
+      }
+     ],
+     "fixed_truth_rank": [
+      97
+     ]
+    },
+    "role3": {
+     "truth_in_list": [
+      0.9419,
+      0.9627
+     ],
+     "top1_v3": [
+      0.9295,
+      0.9461
+     ],
+     "fixed_lost_v3": [
+      4,
+      0
+     ],
+     "top1_refit": [
+      0.9295,
+      0.9461
+     ],
+     "fixed_lost_refit": [
+      4,
+      0
+     ],
+     "lost_refit": [],
+     "fixed_truth_rank": [
+      112,
+      77,
+      157,
+      89
+     ]
+    },
+    "k64_emulation_equals_measure": true,
+    "fields": 25
+   },
+   "am02": {
+    "role2": {
+     "truth_in_list": [
+      0.992,
+      0.992
+     ],
+     "top1_v3": [
+      0.96,
+      0.96
+     ],
+     "fixed_lost_v3": [
+      0,
+      0
+     ],
+     "top1_refit": [
+      0.96,
+      0.956
+     ],
+     "fixed_lost_refit": [
+      0,
+      1
+     ],
+     "lost_refit": [
+      {
+       "gid": 31,
+       "truth_rank": 0,
+       "pick_rank": 105
+      }
+     ],
+     "fixed_truth_rank": []
+    },
+    "role3": {
+     "truth_in_list": [
+      0.992,
+      0.996
+     ],
+     "top1_v3": [
+      0.98,
+      0.984
+     ],
+     "fixed_lost_v3": [
+      1,
+      0
+     ],
+     "top1_refit": [
+      0.98,
+      0.984
+     ],
+     "fixed_lost_refit": [
+      1,
+      0
+     ],
+     "lost_refit": [],
+     "fixed_truth_rank": [
+      116
+     ]
+    },
+    "k64_emulation_equals_measure": true,
+    "fields": 25
+   },
+   "vb05-td3": {
+    "role2": {
+     "td_acc_v3": [
+      234,
+      232
+     ],
+     "td_acc_refit": [
+      234,
+      233
+     ],
+     "n": 241,
+     "td_v3_diff": [
+      -0.0083,
+      -0.0207,
+      0.0
+     ],
+     "td_refit_diff": [
+      -0.0041,
+      -0.0124,
+      0.0
+     ]
+    },
+    "role3": {
+     "td_acc_v3": [
+      195,
+      181
+     ],
+     "td_acc_refit": [
+      198,
+      183
+     ],
+     "n": 241,
+     "td_v3_diff": [
+      -0.0581,
+      -0.1037,
+      -0.0166
+     ],
+     "td_refit_diff": [
+      -0.0622,
+      -0.112,
+      -0.0166
+     ]
+    },
+    "k64_emulation_equals_measure": true,
+    "fields": 25
+   },
+   "am02-td3": {
+    "role2": {
+     "td_acc_v3": [
+      246,
+      245
+     ],
+     "td_acc_refit": [
+      247,
+      245
+     ],
+     "n": 250,
+     "td_v3_diff": [
+      -0.004,
+      -0.012,
+      0.0
+     ],
+     "td_refit_diff": [
+      -0.008,
+      -0.02,
+      0.0
+     ]
+    },
+    "role3": {
+     "td_acc_v3": [
+      192,
+      178
+     ],
+     "td_acc_refit": [
+      196,
+      181
+     ],
+     "n": 250,
+     "td_v3_diff": [
+      -0.056,
+      -0.096,
+      -0.02
+     ],
+     "td_refit_diff": [
+      -0.06,
+      -0.104,
+      -0.02
+     ]
+    },
+    "k64_emulation_equals_measure": true,
+    "fields": 25
+   },
+   "vb05-td2": {
+    "role2": {
+     "td_acc_v3": [
+      182,
+      176
+     ],
+     "td_acc_refit": [
+      181,
+      184
+     ],
+     "n": 241,
+     "td_v3_diff": [
+      -0.0249,
+      -0.0705,
+      0.0207
+     ],
+     "td_refit_diff": [
+      0.0124,
+      -0.029,
+      0.0539
+     ]
+    },
+    "k64_emulation_equals_measure": true,
+    "fields": 25
+   },
+   "am02-td2": {
+    "role2": {
+     "td_acc_v3": [
+      182,
+      172
+     ],
+     "td_acc_refit": [
+      183,
+      172
+     ],
+     "n": 250,
+     "td_v3_diff": [
+      -0.04,
+      -0.084,
+      0.004
+     ],
+     "td_refit_diff": [
+      -0.044,
+      -0.088,
+      0.0
+     ]
+    },
+    "k64_emulation_equals_measure": true,
+    "fields": 25
+   }
+  },
+  "wider pooled": {
+   "pooled_role2": {
+    "fixed": 1,
+    "lost": 0,
+    "fixed_refit": 1,
+    "lost_refit": 2,
+    "n": 491,
+    "mcnemar_p_v3": 1.0
+   },
+   "pooled_role3": {
+    "fixed": 5,
+    "lost": 0,
+    "fixed_refit": 5,
+    "lost_refit": 0,
+    "n": 491,
+    "mcnemar_p_v3": 0.0625
+   }
+  },
+  "eSTOI": {
+   "vb05": {
+    "inputs": {
+     "k32-v3": {
+      "keys_equal": true,
+      "accept_equal": true
+     },
+     "k64-v3": {
+      "keys_equal": true,
+      "accept_equal": true
+     },
+     "k64-refit": {
+      "keys_equal": true,
+      "accept_equal": true
+     }
+    },
+    "scores": {
+     "k32-v3": {
+      "base": 0.4698,
+      "solver_p_g": 0.7159,
+      "solver_all_p_g": 0.7176,
+      "shuffled_all_p_g": 0.3344,
+      "exact": 0.9405
+     },
+     "k64-v3": {
+      "base": 0.4698,
+      "solver_p_g": 0.7181,
+      "solver_all_p_g": 0.7189,
+      "shuffled_all_p_g": 0.3339,
+      "exact": 0.9405
+     },
+     "k64-refit": {
+      "base": 0.4698,
+      "solver_p_g": 0.7182,
+      "solver_all_p_g": 0.7188,
+      "shuffled_all_p_g": 0.3341,
+      "exact": 0.9405
+     }
+    },
+    "diffs": {
+     "k64-v3:solver_p_g": {
+      "score_diff": 0.0022,
+      "block10": [
+       0.0022,
+       0.0005,
+       0.0042
+      ],
+      "block50": [
+       0.0022,
+       0.0005,
+       0.004
+      ],
+      "by_episode": [
+       -0.0011,
+       0.0047,
+       0.0025,
+       0.0033,
+       0.0016
+      ]
+     },
+     "k64-v3:solver_all_p_g": {
+      "score_diff": 0.0013,
+      "block10": [
+       0.0013,
+       -0.0002,
+       0.0029
+      ],
+      "block50": [
+       0.0013,
+       0.0001,
+       0.0025
+      ],
+      "by_episode": [
+       -0.0005,
+       0.0031,
+       0.0015,
+       0.0015,
+       0.0007
+      ]
+     },
+     "k64-v3:shuffled_all_p_g": {
+      "score_diff": -0.0005,
+      "block10": [
+       -0.0005,
+       -0.0012,
+       0.0001
+      ],
+      "block50": [
+       -0.0005,
+       -0.0013,
+       0.0002
+      ],
+      "by_episode": [
+       -0.0005,
+       -0.0017,
+       -0.0004,
+       0.0002,
+       0.0001
+      ]
+     },
+     "k64-refit:solver_p_g": {
+      "score_diff": 0.0023,
+      "block10": [
+       0.0023,
+       0.0005,
+       0.0043
+      ],
+      "block50": [
+       0.0023,
+       0.0005,
+       0.0041
+      ],
+      "by_episode": [
+       -0.0011,
+       0.0047,
+       0.0025,
+       0.0034,
+       0.0017
+      ]
+     },
+     "k64-refit:solver_all_p_g": {
+      "score_diff": 0.0012,
+      "block10": [
+       0.0012,
+       -0.0003,
+       0.0028
+      ],
+      "block50": [
+       0.0012,
+       0.0,
+       0.0024
+      ],
+      "by_episode": [
+       -0.0005,
+       0.0031,
+       0.0014,
+       0.001,
+       0.0007
+      ]
+     },
+     "k64-refit:shuffled_all_p_g": {
+      "score_diff": -0.0003,
+      "block10": [
+       -0.0003,
+       -0.0011,
+       0.0003
+      ],
+      "block50": [
+       -0.0003,
+       -0.0012,
+       0.0004
+      ],
+      "by_episode": [
+       -0.0005,
+       -0.0014,
+       -0.0004,
+       0.0005,
+       0.0004
+      ]
+     }
+    }
+   },
+   "am02": {
+    "inputs": {
+     "k32-v3": {
+      "keys_equal": true,
+      "accept_equal": true
+     },
+     "k64-v3": {
+      "keys_equal": true,
+      "accept_equal": true
+     },
+     "k64-refit": {
+      "keys_equal": true,
+      "accept_equal": true
+     }
+    },
+    "scores": {
+     "k32-v3": {
+      "base": 0.4855,
+      "solver_p_g": 0.7514,
+      "solver_all_p_g": 0.7513,
+      "shuffled_all_p_g": 0.3229,
+      "exact": 0.9522
+     },
+     "k64-v3": {
+      "base": 0.4855,
+      "solver_p_g": 0.7516,
+      "solver_all_p_g": 0.7519,
+      "shuffled_all_p_g": 0.3228,
+      "exact": 0.9522
+     },
+     "k64-refit": {
+      "base": 0.4855,
+      "solver_p_g": 0.7514,
+      "solver_all_p_g": 0.7519,
+      "shuffled_all_p_g": 0.3228,
+      "exact": 0.9522
+     }
+    },
+    "diffs": {
+     "k64-v3:solver_p_g": {
+      "score_diff": 0.0002,
+      "block10": [
+       0.0002,
+       -0.0011,
+       0.0015
+      ],
+      "block50": [
+       0.0002,
+       -0.0001,
+       0.0006
+      ],
+      "by_episode": null
+     },
+     "k64-v3:solver_all_p_g": {
+      "score_diff": 0.0006,
+      "block10": [
+       0.0006,
+       -0.0001,
+       0.0018
+      ],
+      "block50": [
+       0.0006,
+       0.0,
+       0.0014
+      ],
+      "by_episode": null
+     },
+     "k64-v3:shuffled_all_p_g": {
+      "score_diff": -0.0001,
+      "block10": [
+       -0.0001,
+       -0.0005,
+       0.0002
+      ],
+      "block50": [
+       -0.0001,
+       -0.0004,
+       0.0002
+      ],
+      "by_episode": null
+     },
+     "k64-refit:solver_p_g": {
+      "score_diff": 0.0,
+      "block10": [
+       0.0,
+       -0.0014,
+       0.0014
+      ],
+      "block50": [
+       0.0,
+       -0.0008,
+       0.0006
+      ],
+      "by_episode": null
+     },
+     "k64-refit:solver_all_p_g": {
+      "score_diff": 0.0006,
+      "block10": [
+       0.0006,
+       -0.0001,
+       0.0018
+      ],
+      "block50": [
+       0.0006,
+       0.0,
+       0.0014
+      ],
+      "by_episode": null
+     },
+     "k64-refit:shuffled_all_p_g": {
+      "score_diff": -0.0001,
+      "block10": [
+       -0.0001,
+       -0.0005,
+       0.0002
+      ],
+      "block50": [
+       -0.0001,
+       -0.0004,
+       0.0002
+      ],
+      "by_episode": null
+     }
+    }
+   },
+   "vb05_k32_equals_frozen_v3_scores": {
+    "base": true,
+    "solver_p_g": true,
+    "solver_all_p_g": true,
+    "shuffled_all_p_g": true,
+    "exact": true
+   },
+   "syn_listen_rerun_here": {
+    "vb05-k64-v3": {
+     "solver_p_g": {
+      "here": 0.7181200730330253,
+      "analyse": 0.7181200730330253,
+      "equal": true
+     },
+     "solver_all_p_g": {
+      "here": 0.7189134632041975,
+      "analyse": 0.7189134632041975,
+      "equal": true
+     },
+     "accept_rate_equal": true
+    },
+    "am02-k64-refit": {
+     "solver_p_g": {
+      "here": 0.7514301403856153,
+      "analyse": 0.7514301403856153,
+      "equal": true
+     },
+     "solver_all_p_g": {
+      "here": 0.7518976437779951,
+      "analyse": 0.7518976437779951,
+      "equal": true
+     },
+     "accept_rate_equal": true
+    }
+   }
+  }
+ },
+ "checks": {
+  "emulation": {
+   "vb05": {
+    "x_e_k_eq_joint32": true,
+    "x_e_conf_eq_joint32": true,
+    "x_e_tit_eq_joint32": true,
+    "src1_roles": 8,
+    "src0_k32_pick_from_util_mismatch": 0,
+    "src0_k32_conf_from_util_maxdiff": 0.0,
+    "src0_truth_in_top32_eq_rank_lt_32": true,
+    "truth_in_top64_eq_rank_lt_64": true,
+    "k64_pick_eq_argmax_util": true
+   },
+   "am02": {
+    "x_e_k_eq_joint32": true,
+    "x_e_conf_eq_joint32": true,
+    "x_e_tit_eq_joint32": true,
+    "src1_roles": 1,
+    "src0_k32_pick_from_util_mismatch": 0,
+    "src0_k32_conf_from_util_maxdiff": 0.0,
+    "src0_truth_in_top32_eq_rank_lt_32": true,
+    "truth_in_top64_eq_rank_lt_64": true,
+    "k64_pick_eq_argmax_util": true
+   }
+  },
+  "role3_changes_vs_role2_changes": {
+   "vb05": {
+    "role2_pick_changed_groups": 8,
+    "role3_fixed_there": 0,
+    "role3_lost_there": 0,
+    "top1_excluding_those_groups": [
+     0.0104,
+     0.0021,
+     0.0209
+    ]
+   },
+   "am02": {
+    "role2_pick_changed_groups": 1,
+    "role3_fixed_there": 0,
+    "role3_lost_there": 0,
+    "top1_excluding_those_groups": [
+     0.002,
+     0.0,
+     0.006
+    ]
+   }
+  },
+  "split_by_role2": {
+   "vb05": {
+    "role2_right_k64": {
+     "n": 462,
+     "rank_lt_32": 0.9372294372294372,
+     "rank_lt_64": 0.9502164502164502,
+     "rank_lt_128": 0.961038961038961,
+     "rank_lt_256": 0.9675324675324676,
+     "rank_lt_1024": 0.9826839826839827,
+     "k64_misses": 23
+    },
+    "role2_wrong_k64": {
+     "n": 25,
+     "rank_lt_32": 0.8,
+     "rank_lt_64": 0.8,
+     "rank_lt_128": 0.8,
+     "rank_lt_256": 0.88,
+     "rank_lt_1024": 0.92,
+     "k64_misses": 5
+    },
+    "k32_list_misses": 34,
+    "k32_list_misses_role2_right_k32track": 30,
+    "k32_list_misses_role2_wrong_k32track": 4
+   },
+   "am02": {
+    "role2_right_k64": {
+     "n": 481,
+     "rank_lt_32": 0.9896049896049897,
+     "rank_lt_64": 0.9916839916839917,
+     "rank_lt_128": 0.9958419958419958,
+     "rank_lt_256": 0.9958419958419958,
+     "rank_lt_1024": 0.9958419958419958,
+     "k64_misses": 4
+    },
+    "role2_wrong_k64": {
+     "n": 19,
+     "rank_lt_32": 0.9473684210526315,
+     "rank_lt_64": 0.9473684210526315,
+     "rank_lt_128": 0.9473684210526315,
+     "rank_lt_256": 0.9473684210526315,
+     "rank_lt_1024": 1.0,
+     "k64_misses": 1
+    },
+    "k32_list_misses": 6,
+    "k32_list_misses_role2_right_k32track": 5,
+    "k32_list_misses_role2_wrong_k32track": 1
+   }
+  },
+  "vb05_role3_fixes": {
+   "gids": [
+    69,
+    112,
+    264,
+    375,
+    422
+   ],
+   "truth_rank": [
+    37,
+    33,
+    52,
+    59,
+    53
+   ],
+   "conf_k64": [
+    0.9991,
+    0.9871,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "per_episode": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "episode_cluster_interval": [
+    0.0103,
+    0.0102,
+    0.0104
+   ]
+  },
+  "features": {
+   "refit_densities_prior_equal_v3": true,
+   "note": "own batched features reproduce in-run v3 utilities to <= 3.4e-13 on every saved K=64 list (normal and null runs); picks identical"
+  },
+  "calibration": {
+   "syn": {
+    "vb05": {
+     "role2": {
+      "ece_k32": 0.0358,
+      "ece_k64": 0.0364,
+      "ece_refit": 0.0366,
+      "bands_k64_n_correct_meanconf": [
+       [
+        0.9,
+        470,
+        0.9723,
+        0.9984
+       ],
+       [
+        0.8,
+        3,
+        0.3333,
+        0.8379
+       ],
+       [
+        0.7,
+        1,
+        1.0,
+        0.7024
+       ],
+       [
+        0.6,
+        4,
+        0.5,
+        0.6583
+       ],
+       [
+        0.5,
+        4,
+        0.25,
+        0.5772
+       ],
+       [
+        0.0,
+        5,
+        0.0,
+        0.34
+       ]
+      ]
+     },
+     "role3": {
+      "ece_k32": 0.0657,
+      "ece_k64": 0.0537,
+      "ece_refit": 0.0537,
+      "bands_k64_n_correct_meanconf": [
+       [
+        0.9,
+        461,
+        0.9675,
+        0.999
+       ],
+       [
+        0.8,
+        7,
+        0.4286,
+        0.8796
+       ],
+       [
+        0.7,
+        5,
+        0.4,
+        0.7432
+       ],
+       [
+        0.6,
+        8,
+        0.125,
+        0.6516
+       ],
+       [
+        0.5,
+        3,
+        0.0,
+        0.5422
+       ],
+       [
+        0.0,
+        3,
+        0.0,
+        0.2906
+       ]
+      ]
+     }
+    },
+    "am02": {
+     "role2": {
+      "ece_k32": 0.0274,
+      "ece_k64": 0.0275,
+      "ece_refit": 0.0275,
+      "bands_k64_n_correct_meanconf": [
+       [
+        0.9,
+        485,
+        0.9835,
+        0.9985
+       ],
+       [
+        0.8,
+        5,
+        0.4,
+        0.8642
+       ],
+       [
+        0.7,
+        1,
+        1.0,
+        0.7912
+       ],
+       [
+        0.6,
+        4,
+        0.25,
+        0.6523
+       ],
+       [
+        0.5,
+        2,
+        0.0,
+        0.5343
+       ],
+       [
+        0.0,
+        3,
+        0.0,
+        0.4366
+       ]
+      ]
+     },
+     "role3": {
+      "ece_k32": 0.0144,
+      "ece_k64": 0.0142,
+      "ece_refit": 0.0134,
+      "bands_k64_n_correct_meanconf": [
+       [
+        0.9,
+        492,
+        0.9878,
+        0.9993
+       ],
+       [
+        0.8,
+        2,
+        1.0,
+        0.8851
+       ],
+       [
+        0.7,
+        1,
+        1.0,
+        0.7836
+       ],
+       [
+        0.6,
+        4,
+        0.5,
+        0.6452
+       ],
+       [
+        0.5,
+        0,
+        null,
+        null
+       ],
+       [
+        0.0,
+        1,
+        0.0,
+        0.4174
+       ]
+      ]
+     }
+    }
+   },
+   "dev": {
+    "A": {
+     "ece": 0.082,
+     "bands": [
+      [
+       0.9,
+       385,
+       0.9532,
+       0.9948
+      ],
+      [
+       0.8,
+       12,
+       0.5,
+       0.856
+      ],
+      [
+       0.7,
+       23,
+       0.5652,
+       0.742
+      ],
+      [
+       0.6,
+       22,
+       0.3182,
+       0.645
+      ],
+      [
+       0.5,
+       15,
+       0.4,
+       0.5417
+      ],
+      [
+       0.0,
+       33,
+       0.2121,
+       0.4092
+      ]
+     ]
+    },
+    "B": {
+     "ece": 0.0697,
+     "bands": [
+      [
+       0.9,
+       379,
+       0.9736,
+       0.9956
+      ],
+      [
+       0.8,
+       18,
+       0.5,
+       0.8596
+      ],
+      [
+       0.7,
+       17,
+       0.6471,
+       0.7491
+      ],
+      [
+       0.6,
+       22,
+       0.3182,
+       0.647
+      ],
+      [
+       0.5,
+       21,
+       0.3333,
+       0.5351
+      ],
+      [
+       0.0,
+       33,
+       0.2121,
+       0.3984
+      ]
+     ]
+    },
+    "C": {
+     "ece": 0.0678,
+     "bands": [
+      [
+       0.9,
+       383,
+       0.9687,
+       0.9952
+      ],
+      [
+       0.8,
+       16,
+       0.5,
+       0.8487
+      ],
+      [
+       0.7,
+       11,
+       0.7273,
+       0.753
+      ],
+      [
+       0.6,
+       26,
+       0.3077,
+       0.6502
+      ],
+      [
+       0.5,
+       19,
+       0.4737,
+       0.5455
+      ],
+      [
+       0.0,
+       35,
+       0.2,
+       0.3981
+      ]
+     ]
+    }
+   }
+  },
+  "truth_deleted_equivalence": {
+   "vb05-td3": {
+    "roles": 487,
+    "truth_in_normal64": 459,
+    "list_consistent": 155,
+    "removed_eq_chain_equal": 155,
+    "td_cands_equal_truth_chain": 0,
+    "class_seen_complete": 459,
+    "class_size_mismatch": 0,
+    "truth_absent_but_removed": 0,
+    "examples": [
+     {
+      "gid": 0,
+      "removed": [
+       42576,
+       45392,
+       42064,
+       44112,
+       46673,
+       48208,
+       47696,
+       46672,
+       45136,
+       42578,
+       45398,
+       41296,
+       42322,
+       46160,
+       44585,
+       42540,
+       47453,
+       43088,
+       42835,
+       42320,
+       48863,
+       45405,
+       44370,
+       43005,
+       42325,
+       48639,
+       41042,
+       48870,
+       48586,
+       42995,
+       41555,
+       48213,
+       48895,
+       47440,
+       42066,
+       44124
+      ],
+      "E_in": [
+       42576
+      ]
+     },
+     {
+      "gid": 1,
+      "removed": [
+       26804,
+       26292,
+       26799,
+       27036,
+       25780,
+       27009,
+       26942,
+       27066,
+       32436,
+       28852,
+       26938,
+       26294,
+       26230
+      ],
+      "E_in": [
+       26804
+      ]
+     },
+     {
+      "gid": 2,
+      "removed": [
+       13632,
+       15861,
+       12871,
+       13680,
+       15684,
+       15611,
+       16266,
+       13758,
+       14551,
+       15370,
+       13473,
+       14673,
+       15384,
+       13658,
+       13596,
+       15798,
+       15449,
+       15334,
+       15564
+      ],
+      "E_in": [
+       13632
+      ]
+     },
+     {
+      "gid": 3,
+      "removed": [
+       31123,
+       27027,
+       31890,
+       30867,
+       30099,
+       27282,
+       28242,
+       32658,
+       31635,
+       30865,
+       32179,
+       28306,
+       30918,
+       31887,
+       31087,
+       30866,
+       25239,
+       32670,
+       31007,
+       27795,
+       31195,
+       30995,
+       28220,
+       25234,
+       31119,
+       28138,
+       25768
+      ],
+      "E_in": [
+       31123
+      ]
+     },
+     {
+      "gid": 5,
+      "removed": [
+       42467,
+       44515,
+       41957,
+       47588,
+       42211,
+       42141,
+       42334,
+       42114,
+       48594,
+       42046,
+       42318,
+       49127,
+       48611,
+       42505,
+       42352,
+       42342,
+       42329,
+       41703,
+       47931,
+       42464,
+       42492,
+       47887,
+       43799,
+       42447,
+       42047,
+       41988,
+       42301,
+       41443
+      ],
+      "E_in": [
+       42467
+      ]
+     }
+    ]
+   },
+   "vb05-td2": {
+    "roles": 487,
+    "truth_in_normal64": 483,
+    "list_consistent": 90,
+    "removed_eq_chain_equal": 90,
+    "td_cands_equal_truth_chain": 0,
+    "class_seen_complete": 483,
+    "class_size_mismatch": 0,
+    "truth_absent_but_removed": 0,
+    "examples": [
+     {
+      "gid": 0,
+      "removed": [
+       2843,
+       3820,
+       3702,
+       7963,
+       2855,
+       6939,
+       3614,
+       2921,
+       2828,
+       2817,
+       3600,
+       3008,
+       2879
+      ],
+      "E_in": [
+       2843
+      ]
+     },
+     {
+      "gid": 1,
+      "removed": [
+       44051,
+       44317,
+       41752,
+       44047,
+       44131,
+       44238,
+       44319,
+       44292,
+       48770,
+       44339,
+       44061,
+       41234,
+       44314,
+       44281
+      ],
+      "E_in": [
+       44051
+      ]
+     },
+     {
+      "gid": 2,
+      "removed": [
+       9673,
+       9264,
+       11044,
+       9506,
+       13257,
+       8681,
+       9504,
+       11260,
+       9174,
+       9657,
+       16342,
+       11227,
+       9931,
+       11208,
+       14294
+      ],
+      "E_in": [
+       9673
+      ]
+     },
+     {
+      "gid": 3,
+      "removed": [
+       41268,
+       41257,
+       47925,
+       48946,
+       43818,
+       45610,
+       44855,
+       43575,
+       45175,
+       44853,
+       41017,
+       45813,
+       41278,
+       45941,
+       48949,
+       43820
+      ],
+      "E_in": [
+       41268
+      ]
+     },
+     {
+      "gid": 6,
+      "removed": [
+       19424,
+       18912,
+       19083,
+       20161,
+       17376,
+       18400,
+       21165,
+       24513,
+       18337,
+       21421,
+       19110,
+       17966,
+       19306
+      ],
+      "E_in": [
+       19424
+      ]
+     }
+    ]
+   },
+   "am02-td3": {
+    "roles": 500,
+    "truth_in_normal64": 495,
+    "list_consistent": 108,
+    "removed_eq_chain_equal": 110,
+    "td_cands_equal_truth_chain": 0,
+    "class_seen_complete": 495,
+    "class_size_mismatch": 0,
+    "truth_absent_but_removed": 0,
+    "examples": [
+     {
+      "gid": 0,
+      "removed": [
+       14730,
+       14492,
+       13704,
+       15496,
+       12957,
+       12171,
+       13545,
+       12427
+      ],
+      "E_in": [
+       14730
+      ]
+     },
+     {
+      "gid": 1,
+      "removed": [
+       29593,
+       29081,
+       28825,
+       30617,
+       29690,
+       29541,
+       29337,
+       29569,
+       29645,
+       31385,
+       29545,
+       29597,
+       29605,
+       29595,
+       30090,
+       30624,
+       29076,
+       30511,
+       29481,
+       29657,
+       30561,
+       29085,
+       29863,
+       29749,
+       28916,
+       29667,
+       29487
+      ],
+      "E_in": [
+       29593
+      ]
+     },
+     {
+      "gid": 2,
+      "removed": [
+       15025,
+       14513,
+       15028,
+       12977,
+       14991,
+       15016,
+       14769,
+       14976,
+       15359,
+       16054,
+       9905,
+       15274,
+       16305,
+       15247,
+       15156,
+       15322,
+       15027,
+       14913,
+       15793,
+       15173,
+       15024,
+       15189,
+       15346,
+       15337,
+       15088,
+       14895,
+       14001,
+       15043,
+       15251,
+       10124,
+       15239,
+       9954,
+       15329,
+       8881,
+       15198,
+       15268,
+       15202,
+       14915,
+       15006,
+       15053,
+       16016,
+       15347,
+       10161,
+       15282,
+       15291,
+       14996,
+       14942
+      ],
+      "E_in": [
+       15025
+      ]
+     },
+     {
+      "gid": 3,
+      "removed": [
+       41739,
+       41741,
+       40972,
+       41935,
+       43019,
+       40965,
+       44042,
+       42254,
+       41343,
+       41640,
+       43275,
+       41338,
+       41545,
+       42462,
+       41937,
+       41738,
+       42075,
+       42457,
+       41289
+      ],
+      "E_in": [
+       41739
+      ]
+     },
+     {
+      "gid": 4,
+      "removed": [
+       48611,
+       47661,
+       48604,
+       48354,
+       47587,
+       47991,
+       47931,
+       48268,
+       49125,
+       46563,
+       47753,
+       48390,
+       47887,
+       47932,
+       47114,
+       48387,
+       47625,
+       48098,
+       47897,
+       42467,
+       47843,
+       47662,
+       48408,
+       47878,
+       42669,
+       48099,
+       48621,
+       47869,
+       48248,
+       48134,
+       48078,
+       47330,
+       42925,
+       48011,
+       48616,
+       48625,
+       48009,
+       47369,
+       47909,
+       47757,
+       47676,
+       48503,
+       47915,
+       47902,
+       48070,
+       48365
+      ],
+      "E_in": [
+       48611
+      ]
+     }
+    ]
+   },
+   "am02-td2": {
+    "roles": 500,
+    "truth_in_normal64": 495,
+    "list_consistent": 57,
+    "removed_eq_chain_equal": 60,
+    "td_cands_equal_truth_chain": 0,
+    "class_seen_complete": 495,
+    "class_size_mismatch": 0,
+    "truth_absent_but_removed": 0,
+    "examples": [
+     {
+      "gid": 0,
+      "removed": [
+       22016,
+       20493
+      ],
+      "E_in": [
+       22016
+      ]
+     },
+     {
+      "gid": 1,
+      "removed": [
+       35322,
+       35165,
+       35321,
+       35078,
+       37370,
+       35203,
+       35293,
+       35166,
+       35258,
+       35267,
+       35320,
+       35121,
+       35326,
+       35272,
+       35325,
+       35189,
+       35184,
+       35221,
+       35236,
+       35095,
+       35081,
+       35263,
+       35066,
+       35247,
+       35234,
+       34830,
+       35249,
+       35216,
+       35032,
+       35124,
+       35260,
+       35250,
+       34941,
+       35175,
+       35083,
+       35231,
+       34958
+      ],
+      "E_in": [
+       35322
+      ]
+     },
+     {
+      "gid": 2,
+      "removed": [
+       55049,
+       55051,
+       55153,
+       54901,
+       54784,
+       54798,
+       54790,
+       55164,
+       56920,
+       55157,
+       52851,
+       51601,
+       55054,
+       55091,
+       57204,
+       55043
+      ],
+      "E_in": [
+       55049
+      ]
+     },
+     {
+      "gid": 3,
+      "removed": [
+       6883,
+       7138,
+       6891,
+       6888,
+       7290,
+       7143
+      ],
+      "E_in": [
+       6883
+      ]
+     },
+     {
+      "gid": 4,
+      "removed": [
+       4569,
+       5103,
+       4318,
+       4441,
+       5045,
+       1497,
+       4418,
+       5002,
+       7129,
+       4520,
+       4953,
+       4484,
+       5071,
+       4606,
+       4553,
+       2009,
+       4570,
+       4494,
+       4541,
+       6617,
+       4596,
+       4528,
+       5057,
+       4576,
+       4501
+      ],
+      "E_in": [
+       4569
+      ]
+     }
+    ]
+   },
+   "dev1246": {
+    "roles": 293,
+    "truth_in_normal64": 280,
+    "list_consistent": 128,
+    "removed_eq_chain_equal": 134,
+    "td_cands_equal_truth_chain": 0,
+    "class_seen_complete": 280,
+    "class_size_mismatch": 0,
+    "truth_absent_but_removed": 0,
+    "examples": [
+     {
+      "gid": 2,
+      "removed": [
+       26420,
+       10036,
+       26436,
+       26164,
+       26611,
+       26546,
+       26522,
+       26459,
+       26165,
+       25334,
+       26271,
+       26568,
+       26450,
+       26419,
+       26203,
+       26597
+      ],
+      "E_in": [
+       26420
+      ]
+     },
+     {
+      "gid": 6,
+      "removed": [
+       17770,
+       20037,
+       17791,
+       19822,
+       18263,
+       20086,
+       23120,
+       17787,
+       22139,
+       18118,
+       23398,
+       23893,
+       16801,
+       20536,
+       24134,
+       22881,
+       17356,
+       17009
+      ],
+      "E_in": [
+       17770
+      ]
+     },
+     {
+      "gid": 8,
+      "removed": [
+       2962,
+       3996,
+       3474,
+       2736,
+       3730,
+       3317,
+       2788,
+       3060,
+       7058,
+       6588,
+       6382,
+       6554,
+       6238,
+       2643,
+       1156
+      ],
+      "E_in": [
+       2962
+      ]
+     },
+     {
+      "gid": 9,
+      "removed": [
+       28914,
+       29168,
+       25948,
+       26788,
+       27739,
+       25964,
+       30493,
+       31966,
+       30224,
+       30107
+      ],
+      "E_in": [
+       28914
+      ]
+     },
+     {
+      "gid": 11,
+      "removed": [
+       44602,
+       44699,
+       44848,
+       45034,
+       44597,
+       44603,
+       44717,
+       45043,
+       44707,
+       44586,
+       45032,
+       44653,
+       44685,
+       45048,
+       44688,
+       44780,
+       44672,
+       44731,
+       44820,
+       44930,
+       45026
+      ],
+      "E_in": [
+       44602
+      ]
+     }
+    ]
+   },
+   "dev0448": {
+    "roles": 197,
+    "truth_in_normal64": 190,
+    "list_consistent": 82,
+    "removed_eq_chain_equal": 94,
+    "td_cands_equal_truth_chain": 0,
+    "class_seen_complete": 190,
+    "class_size_mismatch": 0,
+    "truth_absent_but_removed": 0,
+    "examples": [
+     {
+      "gid": 349,
+      "removed": [
+       31338,
+       31339,
+       31341,
+       31340,
+       31336,
+       31337,
+       31343,
+       31342,
+       46671,
+       46670,
+       46666,
+       46667,
+       46664,
+       46665,
+       46668,
+       46669
+      ],
+      "E_in": [
+       31338,
+       31339,
+       31341,
+       31340,
+       31336,
+       31337,
+       31343,
+       31342
+      ]
+     },
+     {
+      "gid": 350,
+      "removed": [
+       28377,
+       28376,
+       28379,
+       28378,
+       28381,
+       28380,
+       28383,
+       28382,
+       41193,
+       41192,
+       41194,
+       41195,
+       41196,
+       41197,
+       41199,
+       41198,
+       47801,
+       47800,
+       47807,
+       47806,
+       47802,
+       47803,
+       47805,
+       47804
+      ],
+      "E_in": [
+       28377,
+       28376,
+       28379,
+       28378,
+       28381,
+       28380,
+       28383,
+       28382
+      ]
+     },
+     {
+      "gid": 351,
+      "removed": [
+       17008,
+       17009,
+       17010,
+       17011,
+       17012,
+       17013,
+       17014,
+       17015,
+       17984,
+       17985,
+       17986,
+       17987,
+       17988,
+       17989,
+       17990,
+       17991
+      ],
+      "E_in": [
+       17008,
+       17009,
+       17010,
+       17011,
+       17012,
+       17013,
+       17014,
+       17015
+      ]
+     },
+     {
+      "gid": 353,
+      "removed": [
+       55549,
+       55548,
+       55551,
+       55550,
+       55547,
+       55546,
+       55545,
+       55544
+      ],
+      "E_in": [
+       55549,
+       55548,
+       55551,
+       55550,
+       55547,
+       55546,
+       55545,
+       55544
+      ]
+     },
+     {
+      "gid": 355,
+      "removed": [
+       28423,
+       28422,
+       28421,
+       28420,
+       28419,
+       28418,
+       28417,
+       28416
+      ],
+      "E_in": [
+       28423,
+       28422,
+       28421,
+       28420,
+       28419,
+       28418,
+       28417,
+       28416
+      ]
+     }
+    ]
+   }
+  },
+  "lsf_equivalent_picks": {
+   "vb05": {
+    "role2": {
+     "lsf_top1_v3": {
+      "a": 0.9507186858316222,
+      "b": 0.9486652977412731,
+      "diff": [
+       -0.002053388090349076,
+       -0.012320328542094456,
+       0.006160164271047228
+      ],
+      "fixed": 2,
+      "lost": 3,
+      "mcnemar_p": 1.0,
+      "n": 487
+     },
+     "lsf_equiv_wrong_picks": [
+      0,
+      0,
+      0
+     ],
+     "lsf_top1_refit": 0.9486652977412731
+    },
+    "role3": {
+     "lsf_top1_v3": {
+      "a": 0.917864476386037,
+      "b": 0.9281314168377823,
+      "diff": [
+       0.01026694045174538,
+       0.002053388090349076,
+       0.02053388090349076
+      ],
+      "fixed": 5,
+      "lost": 0,
+      "mcnemar_p": 0.0625,
+      "n": 487
+     },
+     "lsf_equiv_wrong_picks": [
+      0,
+      0,
+      0
+     ],
+     "lsf_top1_refit": 0.9281314168377823
+    }
+   },
+   "am02": {
+    "role2": {
+     "lsf_top1_v3": {
+      "a": 0.968,
+      "b": 0.968,
+      "diff": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "fixed": 0,
+      "lost": 0,
+      "mcnemar_p": 1.0,
+      "n": 500
+     },
+     "lsf_equiv_wrong_picks": [
+      3,
+      3,
+      3
+     ],
+     "lsf_top1_refit": 0.968
+    },
+    "role3": {
+     "lsf_top1_v3": {
+      "a": 0.986,
+      "b": 0.988,
+      "diff": [
+       0.002,
+       0.0,
+       0.006
+      ],
+      "fixed": 1,
+      "lost": 0,
+      "mcnemar_p": 1.0,
+      "n": 500
+     },
+     "lsf_equiv_wrong_picks": [
+      3,
+      3,
+      3
+     ],
+     "lsf_top1_refit": 0.988
+    }
+   },
+   "dev": {
+    "A": {
+     "top1_exact": 0.8285714285714286,
+     "top1_lsf": 0.889795918367347,
+     "lsf_equiv_wrong": {
+      "dev1246": 10,
+      "dev0448": 20
+     },
+     "wrong": {
+      "dev1246": 47,
+      "dev0448": 37
+     },
+     "top1_lsf_by_cap": {
+      "dev1246": 0.8737201365187713,
+      "dev0448": 0.9137055837563451
+     },
+     "bands_lsf": [
+      {
+       "lo": 0.9,
+       "hi": null,
+       "n": 385,
+       "correct": 0.9532467532467532,
+       "mean_conf": 0.9947709472854395
+      },
+      {
+       "lo": 0.8,
+       "hi": 0.9,
+       "n": 12,
+       "correct": 0.5,
+       "mean_conf": 0.8559566487150742
+      },
+      {
+       "lo": 0.7,
+       "hi": 0.8,
+       "n": 23,
+       "correct": 0.6521739130434783,
+       "mean_conf": 0.742000622680119
+      },
+      {
+       "lo": 0.6,
+       "hi": 0.7,
+       "n": 22,
+       "correct": 0.7272727272727273,
+       "mean_conf": 0.6450103846057493
+      },
+      {
+       "lo": 0.5,
+       "hi": 0.6,
+       "n": 15,
+       "correct": 0.6666666666666666,
+       "mean_conf": 0.541662165313633
+      },
+      {
+       "lo": 0.0,
+       "hi": 0.5,
+       "n": 33,
+       "correct": 0.6666666666666666,
+       "mean_conf": 0.4092317638100785
+      }
+     ],
+     "band_rule_threshold_lsf": 0.0,
+     "acc_lsf": {
+      "n": 490,
+      "accepted": 0.8571428571428571,
+      "n_acc": 420,
+      "correct_among_accepted": 0.9238095238095239,
+      "wrong_accepted": 32,
+      "correct_among_rejected": [
+       48,
+       70
+      ]
+     }
+    },
+    "B": {
+     "top1_exact": 0.8367346938775511,
+     "top1_lsf": 0.8979591836734694,
+     "lsf_equiv_wrong": {
+      "dev1246": 10,
+      "dev0448": 20
+     },
+     "wrong": {
+      "dev1246": 48,
+      "dev0448": 32
+     },
+     "top1_lsf_by_cap": {
+      "dev1246": 0.8703071672354948,
+      "dev0448": 0.9390862944162437
+     },
+     "bands_lsf": [
+      {
+       "lo": 0.9,
+       "hi": null,
+       "n": 379,
+       "correct": 0.9736147757255936,
+       "mean_conf": 0.995564576216239
+      },
+      {
+       "lo": 0.8,
+       "hi": 0.9,
+       "n": 18,
+       "correct": 0.5,
+       "mean_conf": 0.859602385087479
+      },
+      {
+       "lo": 0.7,
+       "hi": 0.8,
+       "n": 17,
+       "correct": 0.7647058823529411,
+       "mean_conf": 0.7491375179109979
+      },
+      {
+       "lo": 0.6,
+       "hi": 0.7,
+       "n": 22,
+       "correct": 0.7272727272727273,
+       "mean_conf": 0.6470314536126979
+      },
+      {
+       "lo": 0.5,
+       "hi": 0.6,
+       "n": 21,
+       "correct": 0.5238095238095238,
+       "mean_conf": 0.5350812800113742
+      },
+      {
+       "lo": 0.0,
+       "hi": 0.5,
+       "n": 33,
+       "correct": 0.6666666666666666,
+       "mean_conf": 0.39840575058488625
+      }
+     ],
+     "band_rule_threshold_lsf": 0.0,
+     "acc_lsf": {
+      "n": 490,
+      "accepted": 0.8448979591836735,
+      "n_acc": 414,
+      "correct_among_accepted": 0.9444444444444444,
+      "wrong_accepted": 23,
+      "correct_among_rejected": [
+       49,
+       76
+      ]
+     }
+    },
+    "C": {
+     "top1_exact": 0.8387755102040816,
+     "top1_lsf": 0.9,
+     "lsf_equiv_wrong": {
+      "dev1246": 10,
+      "dev0448": 20
+     },
+     "wrong": {
+      "dev1246": 47,
+      "dev0448": 32
+     },
+     "top1_lsf_by_cap": {
+      "dev1246": 0.8737201365187713,
+      "dev0448": 0.9390862944162437
+     },
+     "bands_lsf": [
+      {
+       "lo": 0.9,
+       "hi": null,
+       "n": 383,
+       "correct": 0.9686684073107049,
+       "mean_conf": 0.995229221585931
+      },
+      {
+       "lo": 0.8,
+       "hi": 0.9,
+       "n": 16,
+       "correct": 0.5,
+       "mean_conf": 0.8486656671629433
+      },
+      {
+       "lo": 0.7,
+       "hi": 0.8,
+       "n": 11,
+       "correct": 0.9090909090909091,
+       "mean_conf": 0.7530056208720933
+      },
+      {
+       "lo": 0.6,
+       "hi": 0.7,
+       "n": 26,
+       "correct": 0.6538461538461539,
+       "mean_conf": 0.6501979678632821
+      },
+      {
+       "lo": 0.5,
+       "hi": 0.6,
+       "n": 19,
+       "correct": 0.6842105263157895,
+       "mean_conf": 0.545469538642774
+      },
+      {
+       "lo": 0.0,
+       "hi": 0.5,
+       "n": 35,
+       "correct": 0.6285714285714286,
+       "mean_conf": 0.3980612472582407
+      }
+     ],
+     "band_rule_threshold_lsf": 0.0,
+     "acc_lsf": {
+      "n": 490,
+      "accepted": 0.8367346938775511,
+      "n_acc": 410,
+      "correct_among_accepted": 0.948780487804878,
+      "wrong_accepted": 21,
+      "correct_among_rejected": [
+       52,
+       80
+      ]
+     }
+    },
+    "B_minus_A_lsf": {
+     "a": 0.889795918367347,
+     "b": 0.8979591836734694,
+     "diff": [
+      0.00816326530612245,
+      -0.006122448979591836,
+      0.022448979591836733
+     ],
+     "fixed": 8,
+     "lost": 4,
+     "mcnemar_p": 0.3876953125,
+     "n": 490
+    },
+    "B_minus_A_lsf_dev1246": {
+     "a": 0.8737201365187713,
+     "b": 0.8703071672354948,
+     "diff": [
+      -0.0034129692832764505,
+      -0.021052631578947368,
+      0.013745704467353952
+     ],
+     "fixed": 3,
+     "lost": 4,
+     "mcnemar_p": 1.0,
+     "n": 293
+    },
+    "B_minus_A_lsf_dev0448": {
+     "a": 0.9137055837563451,
+     "b": 0.9390862944162437,
+     "diff": [
+      0.025380710659898477,
+      0.005235602094240838,
+      0.05
+     ],
+     "fixed": 5,
+     "lost": 0,
+     "mcnemar_p": 0.0625,
+     "n": 197
+    },
+    "C_minus_A_lsf": {
+     "a": 0.889795918367347,
+     "b": 0.9,
+     "diff": [
+      0.01020408163265306,
+      -0.004081632653061225,
+      0.024489795918367346
+     ],
+     "fixed": 9,
+     "lost": 4,
+     "mcnemar_p": 0.266845703125,
+     "n": 490
+    },
+    "C_minus_A_lsf_dev1246": {
+     "a": 0.8737201365187713,
+     "b": 0.8737201365187713,
+     "diff": [
+      0.0,
+      -0.019356404635139365,
+      0.018867924528301886
+     ],
+     "fixed": 4,
+     "lost": 4,
+     "mcnemar_p": 1.0,
+     "n": 293
+    },
+    "C_minus_A_lsf_dev0448": {
+     "a": 0.9137055837563451,
+     "b": 0.9390862944162437,
+     "diff": [
+      0.025380710659898477,
+      0.005235602094240838,
+      0.05
+     ],
+     "fixed": 5,
+     "lost": 0,
+     "mcnemar_p": 0.0625,
+     "n": 197
+    }
+   }
+  },
+  "input_hashes": {
+   "job_outputs_checked": 173,
+   "mismatched_job_outputs": {},
+   "results_inputs_checked": 67,
+   "mismatched_results_inputs": [],
+   "missing_results_inputs": [],
+   "wider_inputs_checked": 53,
+   "mismatched_wider_inputs": [],
+   "missing_wider_inputs": []
+  }
+ },
+ "analyse_reported": {
+  "go_stop": "STOP",
+  "chosen": "C",
+  "thresholds": {
+   "v3_frozen_k32": 0.7,
+   "B_v3_weights_k64": 0.7,
+   "C_refit_k64": 0.7,
+   "chosen": "C",
+   "chosen_threshold": 0.7
+  }
+ },
+ "refit_weights_reproduced": {
+  "k32": {
+   "n_train": 462,
+   "w": [
+    0.09080342285711744,
+    0.0,
+    0.8913087229677952,
+    0.0,
+    0.30901532918000996,
+    -0.0047998089050452514,
+    -2.5325084812934016
+   ],
+   "w_ref": [
+    0.0908034228571195,
+    0.0,
+    0.891308722967791,
+    0.0,
+    0.30901532918001384,
+    -0.004799808903648468,
+    -2.5325084812933887
+   ],
+   "max_abs_diff": 1.3967837303452413e-12
+  },
+  "k64": {
+   "n_train": 470,
+   "w": [
+    0.0948114362152259,
+    0.0,
+    0.9016097761661921,
+    0.0,
+    0.3426308384507279,
+    -0.00021088520897661692,
+    -2.565063889514278
+   ],
+   "w_ref": [
+    0.09481143621523049,
+    0.0,
+    0.9016097761661944,
+    0.0,
+    0.34263083845074,
+    -0.00021088520901474216,
+    -2.565063889514274
+   ],
+   "max_abs_diff": 3.8125237558986336e-14
+  }
+ },
+ "reproduces": [
+  "truth-in-top-K (32/64/128/256) for vb05 and am02 roles 2 and 3, the split by role 2 right/wrong, and the K=32 list-miss split (vb05 30 right / 4 wrong, am02 5 / 1)",
+  "v3 top-1 K=32 -> K=64: vb05 role 3 0.918 -> 0.928 (5/0), role 2 0.951 -> 0.949 (2/3); am02 role 3 0.980 -> 0.982 (1/0), role 2 0.962 -> 0.962 (0/0); synthetic pooled role 3 +0.0061 [+0.0020, +0.0111], 6/0, McNemar p 0.031",
+  "accepted / correct among accepted / correct among rejected / natural-miss acceptance for v3 at K=32 and K=64 and for the refit C, every cell of Item 2 and the natural-miss table",
+  "accepted wrong keys at 0.7, role 3: vb05 30 -> 22 (v3 K=64) -> 22 (C); am02 6 -> 6 -> 6; pooled 36 -> 28. Role 2: vb05 15 -> 15 -> 16, am02 12 -> 11 -> 13",
+  "DEV two-fold cross-capture A / B / C: top-1 per capture and pooled, bands, band-rule threshold 0.7 for all three, accept / c|acc / c|rej, natural misses, truth-deleted acceptance with fold models (0.584 / 0.547 / 0.563); A equals work/dec03-rerank/rerank-cv-v3.json role for role (hits equal, confidence within 8e-13)",
+  "DEV paired C - A +0.0102 [-0.0041, +0.0245], 9/4, p 0.27; by capture dev1246 4/4, dev0448 5/0; decision rule picks C (C 0.8388 >= B 0.8367)",
+  "the refit weights (both DEV captures, K=64 lists, signed, static dropped) from my own features: max abs difference 4e-14 from the analyse pickle; the K=32 recipe gives v3's weights (1.4e-12); model-k32-check.pkl is byte-identical to the v3 pickle (SHA-256 33327126...)",
+  "own batched re-ranker features reproduce the in-run v3 utilities to <= 3.4e-13 on every saved K=64 list (6 normal and 6 null runs), identical picks; the refit shares v3's densities and prior exactly",
+  "null acceptance at 0.7 (v3 K=32, v3 K=64, C K=64) for vb05/am02 td3 and td2 and vb05 rm3/rm2; every null pick is wrong and the truth is never listed in a td run",
+  "eSTOI: the joint files fed to syn_listen.py carry exactly my picks and accept decisions (all six); two policies re-run here with the frozen syn_listen.py give the analyse scores float for float (vb05 K=64 v3, am02 K=64 C); vb05 K=32 equals the frozen live-v3 scores for all five policies",
+  "wider K=64 -> K=256: every headline number of wider.json (truth in list, v3 and refit top-1 with fixed/lost, refit role-2 losses at table rank 0 -> picks of rank 113 (vb05 g95) and 105 (am02 g31), td3/td2 acceptance for v3 and refit); the emulated K=64 equals the measure K=64 runs in all 25 fields for all 6 runs",
+  "ties: only 8-key classes (am02 4+4 roles, DEV 14+33), none straddling K = 32/64/128/256"
+ ],
+ "does_not_reproduce": [],
+ "minor_notes": [
+  "Nothing failed to reproduce. Intervals differ from analyse.py only in the bootstrap seed (my stratified group bootstrap gives the same bounds to 4 decimals for the headline differences).",
+  "The truth-deleted null removes the truth class from round 1 too, so wherever the truth was the normal round-1 pick (table rank 0) round 2 is decoded on a different key and the td list is not the normal list minus the class: 332/487 (vb05 td3), 397/487 (vb05 td2), 391/500 (am02 td3), 443/500 (am02 td2), 165/293 and 115/197 (DEV). This is documented in lsf_joint_k.py, is the coherent emulation of \"the truth is absent from the key space\", and is identical on both K tracks, so the paired K comparison is valid. In every role whose table scores were unchanged the td list is exactly the normal order minus the removed keys.",
+  "The analyse phase ran one read-only git status (disclosed there). This critique also ran one read-only `git status --short` with its output discarded, against rule 6 (disclosed here)."
+ ],
+ "confounds": {
+  "k32_emulation_exact": "Yes. Inside each K=64 file the x_e fields equal joint32.npz; for every src-0 role the K=32 pick and confidence recomputed from x_top_util[:32] match bit for bit, and the first 32 candidates, chain and table scores equal joint32. The 8 + 1 src-1 roles (role 3 re-solved on the K=32 track) cannot be checked from saved arrays, but the whole vb05 K=32 output reproduces the frozen v3 held-out log and its eSTOI floats exactly.",
+  "role3_vs_role2_changes": "Not a driver. Role 2's pick changed in 8 vb05 groups and 1 am02 group (exactly the x_e_src = 1 groups); none of the 6 role-3 fixes and no role-3 loss is in those groups. Excluding them, vb05 role 3 is still 5/0.",
+  "calibration": "Overconfident at the top and poorly resolved in the middle at both K: on DEV the >=0.9 band holds ~78% of roles at 0.95-0.97 correct with mean confidence 0.995 (vb05 role 3: 0.96-0.97 correct at 0.999); the 0.8-0.9 band is 0.50 correct at mean confidence 0.85-0.86. ECE falls slightly with K=64 (DEV A 0.082 -> B 0.070 -> C 0.068; vb05 role 3 0.066 -> 0.054). The confidence is conditional on the truth being listed: with the truth deleted 56-83% of roles still pass 0.7 (v1 rule 3-12%).",
+  "threshold_rederivation": "Followed the frozen band rule correctly: bands (exact-key scoring) give 0.7 for B and C, as for A, and v2's policy rule still gives solver_p_g (correct among rejected 0.28-0.30). But the rule is fragile to how LSF-identical keys are scored: counting a pick that decodes to the truth's LSF vectors as right (DEV: 30 of A's 84 wrong picks, 10 + 20 by capture, in all three variants), every band down to <0.5 is >= 0.40 correct, so the band rule would give 0.0 (accept all) for A, B and C and the policy rule would flip to solver_all_p_g (LSF-correct among rejected 0.65-0.69). Top-1 differences are unchanged under that scoring (C - A 9/4).",
+  "truth_deleted_set": "Exactly the LSF-equivalent set, within what the saved lists show: in every role whose truth was in the normal top-64, the number of normal candidates whose whole-group decoded LSF vectors equal the truth's on all ACELP frames of the role equals the in-run class size x_td_n_equiv (459/459, 483/483, 495/495, 495/495, DEV 280/280, 190/190), no td candidate decodes to the truth's vectors (0 in all runs), and the in-run full-decode checks are all 0. No flag-differing equivalents occurred. See minor_notes for the round-1 effect.",
+  "dev_proxy_vs_role3": "Not a fair stand-in, and the memo's criterion (b) should be read as a real-audio check rather than a role-3 check. DEV role 1 pseudo-hidden has only role 0 exact: an exact left anchor at lag 1 and the next role 0 at lag 3 behind two erased frames, with no solved role upstream. Live role 3 has its exact left anchor (role 1) at lag 2 behind a solved, possibly wrong role 2, and its right anchor (role 0) at lag 1 predicted directly from role 3 itself, the reason the chain re-score exists. DEV role 1 is geometrically closer to live role 2 (exact lag-1 left anchor, right anchor behind erased frames), and on synthetic data role 2 gains nothing from K=64 (2 fixed / 3 lost pooled) while DEV gains 9/4: a different mechanism (harder real audio), not evidence about role 3. DEV also carries 47 eight-key LSF ties (9.6% of roles) that no K can resolve, and the two captures disagree (dev1246 4/4, dev0448 5/0).",
+  "selection_bias": "Material. vb05 is the set on which the 93% diagnosis was made after its evaluation, and its role-3 truth-in-top-32 (0.930) is the lowest of any set (am02 0.988); 5 of the 6 pooled fixes are there (one per episode, so not clustered in time). Without vb05 the synthetic evidence is am02 1/0 (p 1). am02 itself informed v3. The pooled interval excluding 0 is therefore mostly a post-hoc reading.",
+  "bootstrap_units": "Group resampling (roles 2 and 3 of a group together; pooled sets stratified by set) reproduces the analyse intervals; 10-group blocks and, for vb05, episode clusters give the same bounds because the fixes are spread out. With 6 fixed / 0 lost the percentile interval's exclusion of 0 carries about the information of the exact McNemar p = 0.031; one lost role would make it marginal. DEV C - A with 10-group blocks is [-0.0021, +0.0233], still including 0; at capture level there are only 2 clusters.",
+  "restart_validity": "No invalid output in use. Every input of analyse and wider has a completed rc-0 line; all 173 post-restart job outputs with recorded end hashes, the 67 inputs hashed in results.json and the 53 in wider.json match the current files. The pre-restart vb05 and DEV outputs (no end hashes; written 23:31-23:46, before the 23:56 restart) load cleanly (npz CRC, pickles) and reproduce the frozen v3 vb05 log and eSTOI and rerank-cv-v3.json exactly. The killed am02 run was deleted and rerun from scratch (00:06-00:42)."
+ },
+ "verdict": {
+  "k64": "STOP, as the analyse phase concluded. (a) synthetic pooled role-3 top-1 +0.0061 [+0.0020, +0.0111], 6/0, passes, but 5 of 6 fixes are on the post-hoc diagnosis set; (b) DEV top-1 C - A +0.0102 [-0.0041, +0.0245], 9/4, p 0.27, fails; (c) role-3 correct among accepted does not fall (pooled +0.008, vb05 +0.016, am02 0.000, DEV +0.025), passes; (d) truth-deleted acceptance does not rise (C at K=64 minus v3 at K=32 between -0.004 and -0.037, all intervals include 0), passes. The gain is not only acceptance. eSTOI solver_p_g: vb05 +0.0022 [+0.0005, +0.0042], am02 +0.0002 [-0.0011, +0.0015], against the memo's bound of about +0.01. Cost +23% per group.",
+  "k256": "Not freezable under the memo either. On the first 250 groups, K=256 over K=64 gives pooled role-3 top-1 +0.0102 [+0.0020, +0.0204], 5/0 (p 0.0625; vb05 4, am02 1; truth ranks 77-157), and 7/0 over K=32; truth-deleted role-3 acceptance falls about 6 points. But criterion (b) is unmeasured (no DEV run at K=256), the threshold was not re-derived at K=256, no eSTOI was computed, the K=64 refit applied at K=256 loses two role-2 picks whose truth is at table rank 0 (a sign it does not transfer to a 4x longer list), and cost about doubles (9.6 -> 19.5 s per group). It is a candidate for a new pre-registered development round, not evidence for a v4."
+ },
+ "before_any_v4_freeze": [
+  "Measure the DEV proxy at the chosen K (K=256 if pursued): cross-capture refit, band-rule threshold, policy rule, truth-deleted null. Criterion (b) cannot be waived.",
+  "Settle how LSF-identical 8-key ties are scored: decode both keys of each tie (they differ in the low 3 bits of k1 on INACTIVE-only roles) and measure the audio difference. The answer moves the band-rule threshold on DEV from 0.7 to 0.0 and flips the policy rule, so it must be fixed before thresholds are frozen.",
+  "Calibrate the DEV proxy against role 3: lsf_solve.load_groups already has a synr1 mode (DEV geometry on synthetic groups); running roles 1 (synr1) and 3 (syn) on the same synthetic audio at K=32/64 shows how proxy gains map to role-3 gains. A DEV variant with role 0 pseudo-hidden (its right neighbour role 1 is exact at lag 1 and predicted from it, like role 3's right anchor) may be a closer real-data proxy; check feasibility.",
+  "State a powered rule before looking: only ~1% of role-3 roles change between K=32 and K=64 (6 of 987 here), so a fresh 500-group set yields a handful of discordant pairs. Pool several fresh sets or frame the K change as non-inferiority (top-1 and correct-among-accepted not lower, truth-deleted acceptance not higher, cost within budget), with the eSTOI prize stated in advance.",
+  "Fresh held-out data: hyun02, na02, am02, vb05, both DEV captures and November 27/28 are spent or development. A v4 needs (i) at least one new synthetic set of unseen speakers, chosen by a rule fixed before download (for example the next VOA Korean briefings after this date by the make_vb05.sh rule, with the SWB usability check and a new seed), and (ii) a prospective 6140 kHz IQ capture with a simultaneous 6100 kHz AM recording made after the v4 freeze; tonight's capture recordings belong to v3's registered evaluation and must not be used for v4 development.",
+  "Housekeeping before commit: remove examples/dec03/v4-k64/__pycache__ (stray .pyc written 05:33 and 06:51, none by this critique)."
+ ],
+ "deleted_after_critique": {
+  "note": "synthetic candidate pickles (normal and null runs), reproducible with the measure_run.py commands in measure.json; their K=64 re-ranker features under v3 densities/prior are kept in work/v4-k64/critique/feat-*.npz; DEV candidate pickles (dev32, dev64, devtd32, devtd64, 354 MB) are kept because any DEV refit needs them",
+  "files": {
+   "work/v4-k64/am02/cands32-a.pkl": {
+    "sha256": "3ff4c74cbb4ebf873af595df14bfe3c95a6be7598d2b974b4179c9f40c9b37ce",
+    "bytes": 63183337
+   },
+   "work/v4-k64/am02/cands32-b.pkl": {
+    "sha256": "53bbdd22c28710d31f9b1ad8fb83a8a184772968c7d5deb89f5985ca53b35411",
+    "bytes": 63178141
+   },
+   "work/v4-k64/am02/cands64-a.pkl": {
+    "sha256": "788dd2df3326a5a7505ea05049e2361162f8634484a6e046be6e7f158b50a804",
+    "bytes": 126125957
+   },
+   "work/v4-k64/am02/cands64-b.pkl": {
+    "sha256": "b6ccf63e66e0c2a453419c856c87fc4066e3568aa4cbb2d4f494279ca6cec3df",
+    "bytes": 126115193
+   },
+   "work/v4-k64/am02-td2/cands32-a.pkl": {
+    "sha256": "3462f629b1cc03c0c2b4de534181bfbdc87ee9a5484634446bcadade538abfa4",
+    "bytes": 31591710
+   },
+   "work/v4-k64/am02-td2/cands32-b.pkl": {
+    "sha256": "36f4b193bc9d5867410b577df22e6eed45c7e0f76a4be222f9d522eddbdc64d6",
+    "bytes": 31589014
+   },
+   "work/v4-k64/am02-td2/cands64-a.pkl": {
+    "sha256": "42910657c088342e400b4cb983843d6ef5d0f7adc349cea6aff4673f381e89c6",
+    "bytes": 63062924
+   },
+   "work/v4-k64/am02-td2/cands64-b.pkl": {
+    "sha256": "ddabc614edad487fa471f9cad3649da2a18f1959c92bf69e4ac4cec0279d5c1d",
+    "bytes": 63057348
+   },
+   "work/v4-k64/am02-td3/cands32-a.pkl": {
+    "sha256": "c3fc0390882507ebd602a3dbef530754a65e092839c8a86381d68088b274ba29",
+    "bytes": 63183337
+   },
+   "work/v4-k64/am02-td3/cands32-b.pkl": {
+    "sha256": "2b0597dfe1db7ab25be34eef532fb36d1b35cf9f33273261e4b64be58b8bcdb1",
+    "bytes": 63178141
+   },
+   "work/v4-k64/am02-td3/cands64-a.pkl": {
+    "sha256": "4ee17a415e2a122d585cdec9a5a79af829e508e7e7e10ac387a2fc1a1f7f6f59",
+    "bytes": 126125957
+   },
+   "work/v4-k64/am02-td3/cands64-b.pkl": {
+    "sha256": "ed83d15e577b0afdae11b7928d2252d754fab6d9f8926d52487142f8ce3ca3c2",
+    "bytes": 126115193
+   },
+   "work/v4-k64/vb05/cands32-a.pkl": {
+    "sha256": "adfccef86354b5601005f4af4fc8a6ed786612a82fd686163a3365702e5601c2",
+    "bytes": 60876853
+   },
+   "work/v4-k64/vb05/cands32-b.pkl": {
+    "sha256": "79bb9ddac1c546dd35d27f27a8bd558eeee7ec0b3dc4d15a78651d3fcc7ec225",
+    "bytes": 62130446
+   },
+   "work/v4-k64/vb05/cands64-a.pkl": {
+    "sha256": "53081f8788c7e9da60500f7d8f44b91f96fd57b8c34ffe8a0563f4f956c41941",
+    "bytes": 121522367
+   },
+   "work/v4-k64/vb05/cands64-b.pkl": {
+    "sha256": "43526f54e68e17de90f021be20f4cb10fb9d35caf1ef6cba9b411e943e679058",
+    "bytes": 124024502
+   },
+   "work/v4-k64/vb05-rm2/cands32-a.pkl": {
+    "sha256": "0bd13a97d7dba0195a2880e9cbd62ba4907344878e2bbf6b6270c33e14108e3f",
+    "bytes": 14922253
+   },
+   "work/v4-k64/vb05-rm2/cands32-b.pkl": {
+    "sha256": "dc58f45643f21a69c1afefe57881a247043ea75822735c421bddcea385c8f27a",
+    "bytes": 15560342
+   },
+   "work/v4-k64/vb05-rm2/cands64-a.pkl": {
+    "sha256": "9fdcc253f65daeae89f46248e2a141aa5635bc7d71ebe3df3b37669acac88557",
+    "bytes": 29766459
+   },
+   "work/v4-k64/vb05-rm2/cands64-b.pkl": {
+    "sha256": "72e331411d0d47d3a935970fbc49ade3b439805c99e7f207cac1790f2f6f9f8b",
+    "bytes": 31038989
+   },
+   "work/v4-k64/vb05-rm3/cands32-a.pkl": {
+    "sha256": "2cb8a87ce397b4dfbaab4a97e9eee374ddde27c521c942c438123cb097263aed",
+    "bytes": 29822965
+   },
+   "work/v4-k64/vb05-rm3/cands32-b.pkl": {
+    "sha256": "efd62c8557a27ba92caf4c70170bd7514476ec4692164bcb358a57a3f77226da",
+    "bytes": 31097811
+   },
+   "work/v4-k64/vb05-rm3/cands64-a.pkl": {
+    "sha256": "23b389d1830b84c5a4b6bc2f5b8010066d7dcf350ae5ad5ebc69ac7badf04aff",
+    "bytes": 59511377
+   },
+   "work/v4-k64/vb05-rm3/cands64-b.pkl": {
+    "sha256": "12c4a923659a3cb735d7c9647c272207c49ea68034cbe6311d69f932d6c59096",
+    "bytes": 62054913
+   },
+   "work/v4-k64/vb05-td2/cands32-a.pkl": {
+    "sha256": "aaf2e335de85827403f2c3722574b6062c66dfb60451461b05b4038813ea802c",
+    "bytes": 30438664
+   },
+   "work/v4-k64/vb05-td2/cands32-b.pkl": {
+    "sha256": "c58887c895e15728750c9d575b2f608a4a23ecd7b6e0cc6efa994f276534d8b1",
+    "bytes": 31065264
+   },
+   "work/v4-k64/vb05-td2/cands64-a.pkl": {
+    "sha256": "5573b852e13132f7c3ba9eee65eb37c2a1ec55251e5d1463d8a79fa388efc6d0",
+    "bytes": 60761517
+   },
+   "work/v4-k64/vb05-td2/cands64-b.pkl": {
+    "sha256": "22fca199aaeb4c9732cfcab853ad1e19d0f6c9ef4aa29d7dab1d5564629a7770",
+    "bytes": 62012196
+   },
+   "work/v4-k64/vb05-td3/cands32-a.pkl": {
+    "sha256": "54bd07b3c73d25c964b34856896d53914a20397ff7e2d82a492ba83660c71c5a",
+    "bytes": 60876853
+   },
+   "work/v4-k64/vb05-td3/cands32-b.pkl": {
+    "sha256": "df6735c1632583eb11ff463f471c1c6b825422e380d46585f735141330cd0030",
+    "bytes": 62130446
+   },
+   "work/v4-k64/vb05-td3/cands64-a.pkl": {
+    "sha256": "9fd7a2427315a826a7b5ae56c60d4229b749c5ba94007d94886341cdcf3d5d5b",
+    "bytes": 121522367
+   },
+   "work/v4-k64/vb05-td3/cands64-b.pkl": {
+    "sha256": "014bff0e521d88af0eb0b69942e6d910c983493029435c684e006f172cb52cb8",
+    "bytes": 124024502
+   }
+  }
+ }
+}

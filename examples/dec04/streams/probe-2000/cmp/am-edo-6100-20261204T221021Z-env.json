@@ -1,0 +1,144 @@
+{
+ "label": "edo-6100-20261204T221021Z:env",
+ "kind": "am",
+ "detector": "env",
+ "ref": "work/streams/probe-2000/amwav/edo-6100-20261204T221021Z.wav",
+ "ref_t0": "2026-12-04T22:10:23.276765+00:00",
+ "ref_seconds": 110.42,
+ "max_lag_s": 300.0,
+ "window_s": 19.2,
+ "streams": {
+  "kcbs": {
+   "peak": 0.08325788537080517,
+   "lag_s": 295.37,
+   "runner_up": 0.06379260306847753,
+   "per_window_at_peak": [
+    0.127,
+    0.013,
+    0.082,
+    0.112,
+    0.083
+   ],
+   "per_window_best_lag_s": [
+    201.73,
+    -270.45,
+    -26.45,
+    -207.29,
+    238.74
+   ],
+   "windows": 5,
+   "per_window_best_value": [
+    0.158,
+    0.153,
+    0.166,
+    0.149,
+    0.174
+   ],
+   "null_reversed_max": 0.0787472201858678,
+   "reading": {
+    "verdict": "no_match",
+    "frac_best_near_peak": 0.0,
+    "usable_windows": 5,
+    "stretches": []
+   },
+   "runs": [
+    {
+     "t0": "2026-12-04T22:05:12.567000+00:00",
+     "first_seq": 1796397817,
+     "segments": 122,
+     "seconds": 731.989
+    }
+   ]
+  },
+  "kcbs3": {
+   "peak": 0.8567459955676323,
+   "lag_s": 56.34,
+   "runner_up": 0.12156772966520804,
+   "per_window_at_peak": [
+    0.839,
+    0.89,
+    0.892,
+    0.835,
+    0.828
+   ],
+   "per_window_best_lag_s": [
+    56.34,
+    56.34,
+    56.34,
+    56.34,
+    56.34
+   ],
+   "windows": 5,
+   "per_window_best_value": [
+    0.839,
+    0.89,
+    0.892,
+    0.835,
+    0.828
+   ],
+   "null_reversed_max": 0.15596522067989493,
+   "reading": {
+    "verdict": "carrying",
+    "frac_best_near_peak": 1.0,
+    "usable_windows": 5,
+    "stretches": [
+     {
+      "first_window": 0,
+      "windows": 5,
+      "lag_s": 56.34
+     }
+    ]
+   },
+   "runs": [
+    {
+     "t0": "2026-12-04T22:05:16.092000+00:00",
+     "first_seq": 1796332201,
+     "segments": 121,
+     "seconds": 725.995
+    }
+   ]
+  },
+  "pyfm": {
+   "peak": 0.15101361079268827,
+   "lag_s": 193.64,
+   "runner_up": 0.14296403151841255,
+   "per_window_at_peak": [
+    0.116,
+    0.12,
+    0.108,
+    0.222,
+    0.189
+   ],
+   "per_window_best_lag_s": [
+    183.62,
+    261.98,
+    149.61,
+    107.95,
+    -234.29
+   ],
+   "windows": 5,
+   "per_window_best_value": [
+    0.242,
+    0.366,
+    0.315,
+    0.281,
+    0.344
+   ],
+   "null_reversed_max": 0.14461001502558757,
+   "reading": {
+    "verdict": "no_match",
+    "frac_best_near_peak": 0.0,
+    "usable_windows": 5,
+    "stretches": []
+   },
+   "runs": [
+    {
+     "t0": "2026-12-04T22:05:16.091000+00:00",
+     "first_seq": 1796332201,
+     "segments": 121,
+     "seconds": 725.995
+    }
+   ]
+  }
+ }
+}
