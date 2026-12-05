@@ -158,6 +158,33 @@ receivers' units that overlap are byte-identical (0 conflicts of 2,540 merged un
 676 complete groups against 449 for Edogawa and 308 for JL1EDU alone ([merge](results/merge-2200.json)).
 `keyed_listen.py --transport` keys 618 of them. The listener does not merge receivers yet.
 
+**What merging buys a listener** ([`score_coverage.py`](score_coverage.py), [result](results/coverage-overlap.json)).
+- **Method.**
+  - The scorer uses 113 windows of 4.8 s on one DRM-time grid over 22:08–22:21 UTC, where both receivers
+    recorded.
+  - Every window whose programme lag is defined is scored. Reception gaps and concealment count, as a
+    listener hears them; `score_ref.py`, by contrast, scores only keyed speech windows.
+  - The v3 render of the merged transport finished after the restart.
+- **Results** (eSTOI against the stream, mean over windows):
+
+  | render | JL1EDU alone | Edogawa alone | both merged |
+  |---|---|---|---|
+  | keyed | 0.162 | 0.242 | 0.330 |
+  | v3 (`solver_p_g`) | 0.245 | 0.372 | **0.510** |
+  | windows fully in keyed groups | 12% | 15% | 27% |
+
+- **Paired block bootstrap** (blocks of 8 windows, 10,000 draws):
+  - merged v3 minus Edogawa v3: +0.138 (0.056–0.201);
+  - merged v3 minus merged keyed: +0.180 (0.151–0.202).
+- **What this shows.**
+  - Coverage, not only per-frame quality, decides what a listener gets.
+  - A second receiver roughly doubles the keyed share and adds about as much as v3 does on one receiver
+    (Edogawa v3 minus keyed: +0.130).
+- **Listen.** The same 9.6 s at 22:19:16 UTC
+  ([note](listen/merge-221916.json)):
+  - [Edogawa alone, v3](listen/edo-v3-221916.flac), window eSTOI about 0.29 there;
+  - [both receivers merged, v3](listen/merged-v3-221916.flac), about 0.75.
+
 ## Is the keystream structured? (GF(2), hidden bytes)
 
 [`gf2.py`](gf2.py) asks whether a labelled hidden key bit (`ks[22]`, `ks[23]`, `ks[33]`, `ks[34]`, strict
@@ -175,7 +202,7 @@ first direct test on hidden key bytes; it agrees with gate C's null.
   [`reftrack.py`](reftrack.py), [`calib.py`](calib.py), [`reflabel.py`](reflabel.py),
   [`summarise.py`](summarise.py), [`compare_v3.py`](compare_v3.py), [`disagree.py`](disagree.py),
   [`label_listen.py`](label_listen.py), [`score_ref.py`](score_ref.py), [`codec_ceiling.py`](codec_ceiling.py),
-  [`gf2.py`](gf2.py), and [`scripts/merge_transports.py`](../../../scripts/merge_transports.py) with its test.
+  [`gf2.py`](gf2.py), [`score_coverage.py`](score_coverage.py), and [`scripts/merge_transports.py`](../../../scripts/merge_transports.py) with its test.
 - Results: [`results/`](results/): per-file label tables (`labels/*.npz`, keys only: counter, role,
   label, truth for validation roles, scores), group fits, alignment windows, summaries, comparisons and
   scores. No recording, stream audio or reference audio is committed; those stay in the container
