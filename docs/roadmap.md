@@ -9,6 +9,8 @@ Nothing in the broadcast is decoded with a key from a receiver: the whole chain 
 words (one slot in four) come out exact wherever a group's text tail is recovered; the other 27 masked bytes
 per group are the research frontier. This file is the top-level plan. Depth is in two companion documents:
 
+- [December 5 evening handoff](handoff-2026-12-05-evening.md) — the music policy decisions (EA killed, E3 hybrid
+  adopted) and the fork for the next session.
 - [IQ-only roadmap and decision gates](iq-only-roadmap.md) — the hidden-byte research, its registered gates,
   and the per-day measurements.
 - [Upstream hosts desk study](upstream-hosts-2026-12-05.md) — per-project integration, licence and reach
