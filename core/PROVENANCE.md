@@ -3,7 +3,7 @@
 
 *Clean-room, derived from `SPEC.md`.* This file records what the implementer read, what was run, what was
 deliberately not read, and the accidental exposures that happened. It is a statement of fact, not a legal opinion.
-It was corrected once after independent verification (section "Corrections"); the corrected facts were checked
+It was corrected once after independent verification (section "Revision after verification" and the account below); the corrected facts were checked
 against the workflow transcripts, and only for the one question "which oracle source lines were displayed to whom".
 
 ## Process facts (stated plainly)
@@ -142,11 +142,21 @@ the same call (a missing file and a directory) the verifier piped the output thr
 a caret marker line and the exception line; a later run (an empty directory) used `tail -1`. None of the verifier's findings or tests uses what was displayed, and
 the verifier did not write any `core/` code. The verifier's transcript was checked only for these facts.
 
+An earlier verifier call (its 27th Bash call, 28th tool call), made while scanning the implementer's transcript, printed
+two oracle frame header lines (the file path with line numbers 201 and 171) and one standard-library frame; no source
+text was shown by it. It is listed here because the independent check of this revision found it undeclared.
+
 ### The fixer
 
 No oracle source line was displayed to the fixer. The fixer's checks of the two transcripts above printed only
 structure (frame line numbers, counts of printed lines per frame, the exception line) and the agents' own commands,
 never the displayed lines. If the fixer notices that it has seen oracle source, it must say so here; it has not.
+
+Disclosed after the independent check of the fix pass: in its 12th Bash call (23rd tool call) the fixer ran a recursive
+`grep -n` over `scripts`, `examples`, `docs`, `build` and `README.md` looking for the strings `rejected_record_observations`
+and similar report keys, and removed hits in the oracle scripts from the output with a `grep -v` (the clean-room rules
+forbid grepping the oracle's content). The result was empty, so no content was displayed, but the search read those files
+in the sense of scanning them. Nothing from it was used.
 
 ## Revision after verification (what changed in `core/`, and why it is a clean-side change)
 
