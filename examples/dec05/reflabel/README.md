@@ -19,7 +19,7 @@ programme reference.
 |---|---|
 | Pseudo-hidden validation, standard tier (pooled, 4 files) | **885 of 886** accepted keys exact (1 wrong) |
 | The same, gated tier (post hoc; group fit under the null's 1st percentile) | 884 of 884 exact |
-| Shifted-reference null (+3 groups), standard tier | **0 of 328** hidden and 0 of 328 validation roles accepted |
+| Shifted-reference nulls (−3, +3, +10 groups), standard tier | **0 of 984** hidden and 0 of 984 validation roles accepted |
 | Hidden-role labels, standard / gated tier | 887 / 885 (807 / 805 unique (counter, role); both hidden roles in 403 groups) |
 | Frozen v3's LSF key equals the label: JL1EDU 22:00:59 / Edogawa 22:07:57 / unique roles | **97.8%** of 315 / 98.6% of 506 / **98.3%** of 765 |
 | v3 / label disagreements (13 unique), withheld codec evidence | favours the label or ties in 10 of the 11 outside the misfitting group 44406886, v3 in 1 |
@@ -36,8 +36,10 @@ Per-receiver detail is in [Second receiver](#second-receiver) below.
 
 **The labels are right.** On pseudo-hidden keys whose truth is known from the text (role 1 `j0`,`j1` and
 role 0 `j0`,`j1`, labelled exactly as a hidden role is), the standard tier fixed in the plan accepted 886
-keys, of which 885 are exact. With the reference moved by 3.6 s, so that it no longer carries the frame's
-audio, it accepted none, hidden or validation. Under the label key the decoded LSF are inverted before
+keys, of which 885 are exact. With the reference moved by −3.6, +3.6 or +12 s, so that it no longer carries the
+frame's audio, it accepted none of 1,968 roles, hidden or validation (95% upper bound on the false-accept
+rate about 0.3%; [+3](results/summary-null-shift3-jl1edu-2200.json),
+[−3](results/summary-null-shift-3-jl1edu-2200.json), [+10](results/summary-null-shift10-jl1edu-2200.json)). Under the label key the decoded LSF are inverted before
 sorting in 1.3% of frames, against 32% over all keys of the same frames and 2.4% for exact keys. No label
 decodes an invalid index. The label score uses neither.
 
