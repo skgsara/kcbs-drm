@@ -1,0 +1,64 @@
+{
+ "score": "work/reflabel/score-edo-2207-all.json",
+ "windows": 52,
+ "stretches": 26,
+ "hop_slots": 120,
+ "reps": 10000,
+ "ci95": {
+  "keyed": {
+   "mean": 0.4729,
+   "lo": 0.4456,
+   "hi": 0.4943
+  },
+  "base_g": {
+   "mean": 0.4929,
+   "lo": 0.4634,
+   "hi": 0.515
+  },
+  "v3_gated": {
+   "mean": 0.7312,
+   "lo": 0.6929,
+   "hi": 0.7558
+  },
+  "v3_all": {
+   "mean": 0.7316,
+   "lo": 0.6927,
+   "hi": 0.7566
+  },
+  "shuffled": {
+   "mean": 0.328,
+   "lo": 0.3066,
+   "hi": 0.3453
+  },
+  "label_lsf": {
+   "mean": 0.7325,
+   "lo": 0.6943,
+   "hi": 0.7572
+  },
+  "codec_ceiling": {
+   "mean": 0.9374,
+   "lo": 0.9245,
+   "hi": 0.9464
+  },
+  "shift5_keyed": {
+   "mean": -0.0056,
+   "lo": -0.016,
+   "hi": 0.0048
+  },
+  "v3_gated-keyed": {
+   "mean": 0.2583,
+   "lo": 0.2394,
+   "hi": 0.2736
+  },
+  "codec_ceiling-v3_gated": {
+   "mean": 0.2062,
+   "lo": 0.1877,
+   "hi": 0.2338
+  },
+  "label_lsf-v3_gated": {
+   "mean": 0.0013,
+   "lo": 0.0002,
+   "hi": 0.0028
+  }
+ }
+}

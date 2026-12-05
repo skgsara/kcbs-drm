@@ -6,8 +6,9 @@ and the union over receivers (labels for one counter must agree across receivers
 
 Acceptance rule (fixed before reading any hidden-role output): nframes >= 4, margin >= 10, both
 split-half picks equal the full pick, and smax - null_max >= 20. Strict: also every per-bit flip
-margin >= 20 and nframes >= 6. Checked (post hoc, see checked()): standard, and the group's own
-validation roles exact.
+margin >= 20 and nframes >= 6. Post hoc, after one wrong standard-tier validation label: gated
+(standard and gfit under the null's 1st percentile, see gated()) and checked (standard, and the
+group's own validation roles exact, see checked()).
 """
 import json
 from pathlib import Path
@@ -23,6 +24,17 @@ def accept(z):
 
 def strict(z):
     return accept(z) & (z['flips'].min(1) >= 20) & (z['nframes'] >= 6)
+
+
+GFIT_NULL_P01 = 115.6   # Hz: 1st percentile of gfit in the +3-group shifted-reference null (jl1edu 22:00:59)
+
+
+def gated(z):
+    """Post hoc, after the one wrong standard-tier validation label: standard tier, and the group's own
+    exact role-0 words fit the reference (gfit, median Hz) better than the 1st percentile of the
+    shifted-reference null. The threshold comes from the null, not from validation outcomes, and gfit
+    uses only keys known live, so validation can still test it (consult memo mythos-next-direction F1)."""
+    return accept(z) & (z['gfit'] < GFIT_NULL_P01)
 
 
 def checked(z):
@@ -47,11 +59,12 @@ def main():
         acc = accept(z)
         st = strict(z)
         ck = checked(z)
+        gt = gated(z)
         for i in range(n):
             rows.append(dict(file=Path(p).name, counter=int(z['counter'][i]), role=int(z['role'][i]), val=bool(z['val'][i]),
                              k=(int(z['k0'][i]), int(z['k1'][i])), t=(int(z['t0'][i]), int(z['t1'][i])),
                              nframes=int(z['nframes'][i]), margin=float(z['margin'][i]), acc=bool(acc[i]),
-                             strict=bool(st[i]), checked=bool(ck[i]), gfit=float(z['gfit'][i]), inv=float(z['inv_rate'][i]),
+                             strict=bool(st[i]), checked=bool(ck[i]), gated=bool(gt[i]), gfit=float(z['gfit'][i]), inv=float(z['inv_rate'][i]),
                              base_inv=float(z['base_inv'][i]), ber=float(z['ber_rate'][i]), shift=float(z['shift'][i])))
     res = {}
     v = [r for r in rows if r['val']]
@@ -60,6 +73,7 @@ def main():
                              accepted_exact=sum(r['acc'] and r['k'] == r['t'] for r in v),
                              accepted_wrong=sum(r['acc'] and r['k'] != r['t'] for r in v),
                              strict=sum(r['strict'] for r in v), strict_wrong=sum(r['strict'] and r['k'] != r['t'] for r in v),
+                             gated=sum(r['gated'] for r in v), gated_wrong=sum(r['gated'] and r['k'] != r['t'] for r in v),
                              inv_rate_exact_mean=float(np.mean([r['inv'] for r in v if r['k'] == r['t']])) if v else None,
                              by_role={str(rr): dict(n=sum(r['role'] == rr for r in v),
                                                     exact=sum(r['role'] == rr and r['k'] == r['t'] for r in v))
@@ -83,6 +97,7 @@ def main():
         return lab, conflicts
     lab, conflicts = union('acc')
     labc, conflicts_c = union('checked')
+    labg, _ = union('gated')
     res['hidden'] = dict(records=len(last), accepted=sum(r['acc'] for r in last.values()),
                          by_role={str(rr): dict(n=sum(1 for k in last if k[2] == rr),
                                                 accepted=sum(1 for k, r in last.items() if k[2] == rr and r['acc']))
@@ -97,7 +112,8 @@ def main():
                          checked=sum(r['checked'] for r in last.values()),
                          inv_rate_checked_mean=float(np.mean([r['inv'] for r in last.values() if r['checked']]))
                          if any(r['checked'] for r in last.values()) else None,
-                         unique_labels_checked=len(labc), receiver_conflicts_checked=conflicts_c)
+                         unique_labels_checked=len(labc), receiver_conflicts_checked=conflicts_c,
+                         gated=sum(r['gated'] for r in last.values()), unique_labels_gated=len(labg))
     Path(out).write_text(json.dumps(res, indent=1) + '\n')
     print(json.dumps(res, indent=1))
 
