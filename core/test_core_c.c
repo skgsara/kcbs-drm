@@ -130,6 +130,46 @@ static void test_inspect(void)
     damage(rec, 0);
     kcbs_inspect(rec, 728, &in);
     CHECK(in.usable && !in.has_phase && in.pkt_ok == 0x0E);
+    CHECK(in.reject == KCBS_REJ_NONE);
+}
+
+static void test_reject_reasons(void)
+{
+    /* SPEC 4.2: why a record is unusable; a header anomaly takes precedence over a bad unit CRC */
+    uint8_t du[716], rec[728], dup[716];
+    kcbs_rec_info in;
+    kcbs_pool pool;
+    kcbs_source src;
+    make_du(du, 0, 5);
+    memcpy(dup, du, 716);
+    dup[3] ^= 1;                                     /* unit CRC wrong */
+    make_rec(rec, dup);
+    kcbs_inspect(rec, 728, &in);
+    CHECK(!in.usable && in.reject == KCBS_REJ_DU_CRC);
+    rec[182 * 2] = 0x55;
+    put_crc(rec + 364);
+    kcbs_inspect(rec, 728, &in);
+    CHECK(!in.usable && in.reject == KCBS_REJ_HEADER);
+    kcbs_inspect(rec, 100, &in);
+    CHECK(!in.usable && in.reject == KCBS_REJ_NONE);   /* another length: unusable, not a rejection */
+    kcbs_inspect(rec, 728, &in);
+    kcbs_pool_init(&pool);
+    kcbs_source_init(&src, &pool);
+    make_rec(rec, dup);
+    push(&src, rec, 728);                            /* du crc */
+    push(&src, rec, 728);                            /* du crc */
+    damage(rec, 0);                                  /* packet 0 now fails its CRC: usable, not a rejection */
+    push(&src, rec, 728);
+    push(&src, rec, 100);
+    make_rec(rec, du);
+    push(&src, rec, 728);                            /* clean */
+    make_rec(rec, du);
+    rec[182 * 3] = 0x55;
+    put_crc(rec + 546);
+    push(&src, rec, 728);                            /* header */
+    CHECK(src.stats.records == 6 && src.stats.rejected_du_crc == 2 && src.stats.rejected_header == 1);
+    CHECK(src.stats.records_unusable == 4);          /* 2 du-crc + the 100-octet record + 1 header */
+    kcbs_pool_free(&pool);
 }
 
 static void test_runs_and_pool(void)
@@ -401,6 +441,7 @@ int main(void)
 {
     test_crc();
     test_inspect();
+    test_reject_reasons();
     test_runs_and_pool();
     test_merge_and_words();
     test_merge_dropped_list();

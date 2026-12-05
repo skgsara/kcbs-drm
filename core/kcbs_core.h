@@ -57,9 +57,16 @@ int kcbs_du_crc_ok(const uint8_t du[KCBS_DU_LEN]);
 /* Expected header octet of each physical packet position: 80 01 02 43. */
 extern const uint8_t kcbs_packet_header[KCBS_PKTS];
 
+/* Why a 728-octet record is unusable (kcbs_rec_info.reject; SPEC 4.2). A header anomaly takes
+ * precedence over a bad data-unit CRC. A record of another length is unusable with reject 0. */
+#define KCBS_REJ_NONE    0u
+#define KCBS_REJ_HEADER  1u /* a CRC-good packet carries an unexpected header octet */
+#define KCBS_REJ_DU_CRC  2u /* all four packets good, data-unit CRC bad */
+
 typedef struct kcbs_rec_info {
     uint8_t  pkt_ok;      /* bit k set: packet k has a good CRC */
     uint8_t  usable;      /* 0 = record is unusable (see SPEC 4.2) and breaks every run */
+    uint8_t  reject;      /* KCBS_REJ_*: the reason, for a 728-octet unusable record */
     uint8_t  intact;      /* usable, all four packets good and the data-unit CRC good */
     uint8_t  has_phase;   /* packet 0 good: phase below is valid */
     uint8_t  phase;       /* du[1] >> 4 (0..15; only 0, 1, 2 are valid phases) */
@@ -129,6 +136,8 @@ typedef struct kcbs_stats {
     uint64_t records;          /* records pushed (any length) */
     uint64_t records_assigned; /* records that contributed to at least one coordinate */
     uint64_t records_unusable; /* records with usable == 0 */
+    uint64_t rejected_header;  /* of those: KCBS_REJ_HEADER */
+    uint64_t rejected_du_crc;  /* of those: KCBS_REJ_DU_CRC */
     uint64_t packets_good;     /* CRC-good packets in 728-octet records */
 } kcbs_stats;
 

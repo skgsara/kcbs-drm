@@ -120,12 +120,16 @@ def npz_file_differences(t, oracle_bytes):
     return diffs
 
 
+# keys the oracle's report.json carries only when there is something to say; the KCT1 file does not carry them
+CONDITIONAL_REPORT_KEYS = ('truncated_tails_ignored', 'rejected_record_observations')
+
+
 def report_json_differences(t, rep_o):
-    """The report.json transport_to_npz writes against the oracle's: every key the oracle writes
-    (truncated_tails_ignored excepted: the KCT1 file does not carry it), same names, order and values."""
+    """The report.json transport_to_npz writes against the oracle's: every key the oracle writes (the two
+    CONDITIONAL_REPORT_KEYS excepted), same names, order and values."""
     mine = T.report_dict(t)
     mine.pop('records')
-    want = [(k, v) for k, v in rep_o.items() if k != 'truncated_tails_ignored']
+    want = [(k, v) for k, v in rep_o.items() if k not in CONDITIONAL_REPORT_KEYS]
     return [] if list(mine.items()) == want else ['report.json: oracle=%r core=%r' % (want, list(mine.items()))]
 
 
@@ -156,7 +160,12 @@ def run_batch(items, seed, workdir):
             if k not in z.files or z[k].dtype != mine[k].dtype or not np.array_equal(z[k], mine[k]):
                 diffs.append('%s.%s' % (name, k))
     diffs += npz_file_differences(t, {n: (workdir / 'o' / (n + '.npz')).read_bytes() for n in ORACLE_FILES})
-    diffs += report_json_differences(t, json.loads((workdir / 'o' / 'report.json').read_text()))
+    rep_o = json.loads((workdir / 'o' / 'report.json').read_text())
+    diffs += report_json_differences(t, rep_o)
+    rep_c = json.loads(c.stdout)
+    if rep_c.get('rejected_record_observations', {}) != rep_o.get('rejected_record_observations', {}):
+        diffs.append('rejected_record_observations oracle=%r core=%r' % (rep_o.get('rejected_record_observations'),
+                                                                        rep_c.get('rejected_record_observations')))
     return diffs
 
 

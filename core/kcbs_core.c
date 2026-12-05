@@ -90,15 +90,19 @@ void kcbs_inspect(const uint8_t *rec, size_t len, kcbs_rec_info *out)
         }
     }
     out->pkt_ok = ok;
-    if (header_anomaly)
+    if (header_anomaly) {
+        out->reject = KCBS_REJ_HEADER;
         return;                         /* a good packet in the wrong header position */
+    }
 
     if (ok == 0x0F) {                   /* all four good: the unit CRC must hold as well */
         uint8_t du[KCBS_DU_LEN];
         for (k = 0; k < KCBS_PKTS; k++)
             memcpy(du + k * KCBS_PKT_BODY, rec + k * KCBS_PKT_LEN + 1, KCBS_PKT_BODY);
-        if (!kcbs_du_crc_ok(du))
+        if (!kcbs_du_crc_ok(du)) {
+            out->reject = KCBS_REJ_DU_CRC;
             return;
+        }
         out->intact = 1;
     }
     out->usable = 1;
@@ -395,6 +399,10 @@ int kcbs_source_push(kcbs_source *s, const uint8_t *rec, size_t len)
     s->stats.records++;
     if (!cur->info.usable)
         s->stats.records_unusable++;
+    if (cur->info.reject == KCBS_REJ_HEADER)
+        s->stats.rejected_header++;
+    else if (cur->info.reject == KCBS_REJ_DU_CRC)
+        s->stats.rejected_du_crc++;
 
     /* (a) a usable phase-0 record with its phase and counter packets */
     if (cur->info.usable && cur->info.has_phase && cur->info.phase == 0 && cur->info.has_counter) {

@@ -114,6 +114,12 @@ def compare(core, oracle):
     for k in KEYS:
         if rep_o[k] != rep_c[k]:
             diffs.append('report.%s oracle=%r core=%r' % (k, rep_o[k], rep_c[k]))
+    if rep_c.get('rejected_record_observations', {}) != rep_o.get('rejected_record_observations', {}):
+        diffs.append('report.rejected_record_observations oracle=%r core=%r' % (
+            rep_o.get('rejected_record_observations'), rep_c.get('rejected_record_observations')))
+    if rep_c.get('truncated_tails_ignored') != rep_o.get('truncated_tails_ignored', []):
+        diffs.append('report.truncated_tails_ignored oracle=%r core=%r' % (
+            rep_o.get('truncated_tails_ignored'), rep_c.get('truncated_tails_ignored')))
     diffs += exhaustive.npz_file_differences(tr['t'], arr['_bytes'])
     diffs += exhaustive.report_json_differences(tr['t'], rep_o)
     return diffs
@@ -348,6 +354,21 @@ class HandVectors(Case):
     def test_v18_empty_input(self):
         _, _, rep, tr = self.check([self.f([])])
         self.assertEqual((len(units(tr)), rep['assigned_record_observations']), (0, 0))
+
+    def test_v20_rejected_record_counts(self):               # SPEC 4.2, 8.2
+        bad_du = bytearray(self.du(3, 783, 0))
+        bad_du[100] ^= 1                                     # unit CRC wrong, packet CRCs recomputed
+        h = list(HDR)
+        h[2] = 0x55
+        both = bytearray(self.du(4, 784, 0))
+        both[100] ^= 1                                       # wrong header AND wrong unit CRC: counted as header
+        recs = [self.rec(bytes(bad_du)), self.rec(self.du(4, 785, 0), hdrs=h), self.rec(bytes(both), hdrs=h),
+                bytes(100), self.rec(self.du(5, 786, 0), bad=(1, 2))]
+        _, _, rep, tr = self.check([self.f(recs), self.f(recs[:1])])
+        self.assertEqual(rep['rejected_record_observations'], {'complete_du_crc': 2, 'unexpected_packet_header': 2})
+        self.assertEqual(list(units(tr)), [])
+        _, _, rep, _ = self.check([self.f([self.rec(self.du(5, 787, 0))])])
+        self.assertNotIn('rejected_record_observations', rep)   # present only when something was rejected
 
     def test_v19_output_is_sorted_and_typed(self):
         recs = [self.rec(self.du(5, 4000, 0)), self.rec(self.du(6, 7, 0)), self.rec(self.du(7, 4000000000, 0))]
@@ -811,13 +832,14 @@ class MergeReport(Case):
             for k in POOLED_JSON_KEYS:
                 if k != 'conflicting_data_units':
                     self.assertEqual(rep_m[k], rep_p[k], 'seed %d (%s) %s' % (seed, desc, k))
+            self.assertEqual(rep_m.get('rejected_record_observations'), rep_p.get('rejected_record_observations'))
             self.assertEqual(units(tr_m), units(tr_p), 'seed %d' % seed)
         self.assertGreater(seen_quarantine, 0, 'the corpus never exercised an input-internal conflict')
 
     def expected_counters(self, paths, flags, per_input):
         """Every merge-mode counter from first principles (SPEC 6.2): per_input[i] = (units, reassembly failures,
-        quarantined coordinates, assigned records) of input i salvaged on its own."""
-        want, conflicts = MergeRule.reference([u for u, _, _, _ in per_input])
+        quarantined coordinates, assigned records, rejected-record counts) of input i salvaged on its own."""
+        want, conflicts = MergeRule.reference([x[0] for x in per_input])
         complete = {c for (c, _) in want if all((c, q) in want for q in range(3))}
         base = set()
         records = 0
@@ -825,14 +847,19 @@ class MergeReport(Case):
             data = Path(pth).read_bytes()
             base |= baseline_counters(data)
             records += len(parse_records(data))
-        quar = sorted({tuple(x) for _, _, q, _ in per_input for x in q})
+        quar = sorted({tuple(c) for x in per_input for c in x[2]})
+        rejected = {}
+        for x in per_input:
+            for k, v in x[4].items():
+                rejected[k] = rejected.get(k, 0) + v
         return dict(files=len(paths), records=records,
-                    assigned_record_observations=sum(a for _, _, _, a in per_input),
+                    assigned_record_observations=sum(x[3] for x in per_input),
                     original_complete_groups=len(base), salvaged_complete_groups=len(complete),
                     extra_groups=len(complete - base), missing_baseline_groups=sorted(base - complete),
                     crc_good_data_units=len(want), conflicting_data_units=[list(k) for k in sorted(conflicts)],
-                    reassembly_crc_failures=sum(r for _, r, _, _ in per_input),
-                    input_quarantined_data_units=[list(x) for x in quar]), want
+                    reassembly_crc_failures=sum(x[1] for x in per_input),
+                    input_quarantined_data_units=[list(x) for x in quar],
+                    rejected_record_observations=rejected), want
 
     def check_merge_counters(self, seed, paths, flags, per_input):
         want_counters, want = self.expected_counters(paths, flags, per_input)
@@ -841,7 +868,7 @@ class MergeReport(Case):
         label = 'seed %d' % seed
         self.assertEqual(units(tr), want, label)
         for k, v in want_counters.items():
-            self.assertEqual(rep[k], v, '%s %s' % (label, k))
+            self.assertEqual(rep.get(k, {}) if k == 'rejected_record_observations' else rep[k], v, '%s %s' % (label, k))
         # the KCT1 file carries the same numbers as the JSON
         t = tr['t']
         for k in ('records', 'assigned_record_observations', 'original_complete_groups', 'salvaged_complete_groups',
@@ -861,7 +888,7 @@ class MergeReport(Case):
             rc, err, rep, tr = run_core([pth], flags)
             self.assertEqual(rc, 0, err)
             out.append((units(tr), rep['reassembly_crc_failures'], rep['conflicting_data_units'],
-                        rep['assigned_record_observations']))
+                        rep['assigned_record_observations'], rep.get('rejected_record_observations', {})))
         return out
 
     def test_fuzz_merge_counters_from_core_single_runs(self):
@@ -880,7 +907,7 @@ class MergeReport(Case):
             flags = ['--allow-truncated-tail'] if trunc else []
             per = self.per_input_from_core(paths, flags)
             dropped += self.check_merge_counters(seed, paths, flags, per)
-            quarantined += sum(bool(q) for _, _, q, _ in per)
+            quarantined += sum(bool(x[2]) for x in per)
         self.assertGreater(dropped, 0, 'the corpus never made the merge drop a coordinate')
         self.assertGreater(quarantined, 0, 'the corpus never exercised an input-internal conflict')
 
@@ -906,7 +933,7 @@ class MergeReport(Case):
                 per.append(({(int(c), int(ph)): bytes(d) for c, ph, d in
                              zip(arr['data_units']['counters'], arr['data_units']['phases'], arr['data_units']['du'])},
                             rep['reassembly_crc_failures'], rep['conflicting_data_units'],
-                            rep['assigned_record_observations']))
+                            rep['assigned_record_observations'], rep.get('rejected_record_observations', {})))
             want_counters, _ = self.expected_counters(paths, flags, per)
             rc, rep_pooled, _ = run_oracle(paths, flags)
             self.assertEqual(rc, 0)

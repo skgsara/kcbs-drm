@@ -167,6 +167,16 @@ static int salvage_file(const char *path, const struct stat *out_st, kcbs_source
     return 0;
 }
 
+static void add_stats(kcbs_stats *t, const kcbs_stats *s)
+{
+    t->records += s->records;
+    t->records_assigned += s->records_assigned;
+    t->records_unusable += s->records_unusable;
+    t->rejected_header += s->rejected_header;
+    t->rejected_du_crc += s->rejected_du_crc;
+    t->packets_good += s->packets_good;
+}
+
 static int complete_at(const kcbs_pool *p, size_t i)
 {
     return i + 2 < p->n && p->e[i].phase == 0 && p->e[i].state == KCBS_ST_UNIT &&
@@ -211,6 +221,15 @@ static void report(const kcbs_pool *p, const kcbs_pool_summary *sum, const kcbs_
         printf(", \"bytes\": %lu}", (unsigned long)notes[i].bytes);
     }
     printf("]");
+    if (st->rejected_header || st->rejected_du_crc) {   /* only when there is one, as in the oracle's report */
+        printf(",\n \"rejected_record_observations\": {");
+        if (st->rejected_du_crc)
+            printf("\"complete_du_crc\": %lu", (unsigned long)st->rejected_du_crc);
+        if (st->rejected_header)
+            printf("%s\"unexpected_packet_header\": %lu", st->rejected_du_crc ? ", " : "",
+                   (unsigned long)st->rejected_header);
+        printf("}");
+    }
     if (in_quar) {
         printf(",\n \"unit_merge\": true,\n \"input_quarantined_data_units\": [");
         for (i = 0, first = 1; i < in_quar->n; i++) {
@@ -378,10 +397,7 @@ int main(int argc, char **argv)
             kcbs_source_init(&src, &pool);
             if (salvage_file(inputs[i], out_exists ? &out_st : NULL, &src, buf, notes, &n_notes, (size_t)argc) != 0)
                 goto done;
-            total.records += src.stats.records;
-            total.records_assigned += src.stats.records_assigned;
-            total.records_unusable += src.stats.records_unusable;
-            total.packets_good += src.stats.packets_good;
+            add_stats(&total, &src.stats);
         }
         if (kcbs_pool_finish(&pool, &sum) != KCBS_OK)
             goto done;
@@ -398,10 +414,7 @@ int main(int argc, char **argv)
                 kcbs_pool_free(&one);
                 goto done;
             }
-            total.records += src.stats.records;
-            total.records_assigned += src.stats.records_assigned;
-            total.records_unusable += src.stats.records_unusable;
-            total.packets_good += src.stats.packets_good;
+            add_stats(&total, &src.stats);
             merge_reassembly += one_sum.reassembly_failures;
             r = note_input(&one, &merged_pool, &in_quar);
             if (r == KCBS_OK)
