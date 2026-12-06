@@ -199,3 +199,20 @@ Written after the sections above. Nothing here changes a registered result; no s
   and `watch.sh` now counts the record loops as well as the recorders (a 8 s hole between cells gave a false alarm).
 - **Build lanes resumed at 14:56 UTC** (lane A from step 4b, lane B from the step 7 verification); results and commits follow.
   Nothing is frozen; no analysis of block 1 yet.
+
+## Addendum 2026-12-06, 16:05 UTC: scout round 4, block 2 placed
+
+- **Scout round 4 (15:45 to 15:56 UTC): no lock on any channel (share 0.00 at 6140 and 3205 kHz, both sites).** That finished the scout
+  (40 of 40 minutes). Numbers for all four rounds, recomputed, in `results/scout-r1.csv` to `scout-r4.csv` and
+  `results/placement-block2-2026-12-06.md`. Correction there: an earlier version of that note (commit 3236c787) wrongly said round 2
+  gave no decodable data; JL1EDU 6140 kHz gave share 0.43 at 20:40 UTC on Dec 5, mostly transform (music-type) words
+  (139 ACELP, 3,350 HQ, 9,171 TCX20 words).
+- **Owner decisions (genuine answers, about 16:05 UTC):** "second block, yes" (earlier); "Time of day: start 20:45 UTC tonight": the
+  frozen rule's "nearest scout round" is read as nearest in time of day. **Block 2: START 2026-12-06T20:45:00Z, END 23:55 UTC (3 h 10 min,
+  about 9 GB), id `20261206T204500Z`, `work/m1-blocks/20261206T204500Z`.** And "Pause during recording": the build workers (lanes A and B) are
+  stopped before 20:45 and resumed after the block (`resumeFromRunId`; finished calls replay from the journal).
+- **Local stage of block 1 deleted** (the owner had said so; the removal went through at 16:00 UTC): `work/data-dec06-m1-block1` is gone,
+  30 GB free. The branch head `71d8721533adc6ac9f6e5095402b9acac3c38e3e` was checked on GitHub just before. The raw IQ of block 1 is
+  still in `work/m1-blocks/20261206T085500Z/` for the analysis.
+- **Committed:** the step 4b builder snapshot (drift log, checks C1 to C13) as "WIP (unreviewed)", commit 998ff8fe; its independent
+  verification has not reported yet.
