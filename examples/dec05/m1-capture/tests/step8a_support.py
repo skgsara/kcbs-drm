@@ -92,11 +92,15 @@ def make_du(modes, phase):
 # group specs: dicts
 #   counter, status 'S1'..'S7', stratum 'hi' | 'lo' | 'idle' (S1 only), modes (60,), phases (held and admitted phases), edge, mixed_rx
 # ----------------------------------------------------------------------------------------------------------------
-def grp(counter, status='S1', stratum='hi', modes=None, phases=None, edge=0, mixed_rx=0, margin8=None):
+def grp(counter, status='S1', stratum='hi', modes=None, phases=None, edge=0, mixed_rx=0, margin8=None, late=()):
+    """late: ((phase, in_time), ...): rows of units_<kHz>.npz that are NOT held (held false, du None, bytes zero): a copy that arrived
+    after the cutoff (in_time false) or was dropped by a conflict (in_time true). They are not admitted units and never in `phases`."""
     if phases is None:
         phases = (0, 1, 2) if status in ('S1', 'S2') else ()
+    late = tuple((int(p), bool(t)) for p, t in late)
+    assert not {p for p, _ in late} & set(phases), 'a phase is either admitted or a late row'
     return dict(counter=int(counter), status=status, stratum=stratum, modes=modes if modes is not None else modes60(),
-                phases=tuple(phases), edge=edge, mixed_rx=mixed_rx, margin8=margin8, record=None, du=None)
+                phases=tuple(phases), edge=edge, mixed_rx=mixed_rx, margin8=margin8, record=None, du=None, late=late)
 
 
 def _m8(g):
@@ -180,6 +184,8 @@ def write_frequency(out_dir, khz, gs, programmes, spec_sha=SPEC_SHA, *, valid=Tr
         for p in g['phases']:
             du = g['du'][p] if g.get('du') is not None else make_du(g['modes'], p)
             unit_rows.append((g['counter'], p, bytes(du), True))
+        for p, in_time in g.get('late', ()):                 # a row for every (counter, phase) with any copy: held false, no bytes
+            unit_rows.append((g['counter'], p, None, in_time))
     outputs = interface.write_frequency_block(out_dir, khz, recs, unit_rows, group_rows(gs), _sidecar_cells(khz), None, spec_sha)
     if labels:
         name = 'labels_%d.json' % khz
@@ -246,6 +252,56 @@ def keys_accepted(counter, value):
         a['accepted'] = a['accepted'].copy()
         a['accepted'][i] = value
         detnpz.write_npz(p, a)
+    return fn
+
+
+def units_edit(edit):
+    """Rewrite units_<kHz>.npz through edit(arrays) (a dict of writable arrays: counters, phases, du, held, in_time) and the npz_sha256 of
+    the sidecar with it, so that only the cross-file checks (B6) can see the change."""
+    def fn(out_dir, khz):
+        p = Path(out_dir) / ('units_%d.npz' % khz)
+        with np.load(p) as z:
+            a = {k: z[k].copy() for k in z.files}
+        edit(a)
+        detnpz.write_npz(p, a)
+        sp = Path(out_dir) / ('units_%d.json' % khz)
+        d = json.loads(sp.read_text())
+        d['npz_sha256'] = contract.sha256_file(p)
+        sp.write_text(contract.dumps_json(d))
+    return fn
+
+
+def units_held(counter, phase, held):
+    """Set the held bit of one row of units_<kHz>.npz (cleared: the bytes are zeroed; set: a filler unit, in_time true)."""
+    def edit(a):
+        i = int(np.flatnonzero((a['counters'] == counter) & (a['phases'] == phase))[0])
+        a['held'][i] = bool(held)
+        a['in_time'][i] = True if held else a['in_time'][i]
+        a['du'][i] = 0x11 if held else 0
+    return units_edit(edit)
+
+
+def units_drop_row(counter, phase):
+    """Remove one row of units_<kHz>.npz."""
+    def edit(a):
+        keep = ~((a['counters'] == counter) & (a['phases'] == phase))
+        for k in list(a):
+            a[k] = a[k][keep]
+    return units_edit(edit)
+
+
+def csv_set(counter, column, value):
+    """Rewrite one cell of groups_<kHz>.csv."""
+    def fn(out_dir, khz):
+        gp = Path(out_dir) / ('groups_%d.csv' % khz)
+        lines = gp.read_text().rstrip('\n').split('\n')
+        cols = lines[0].split(',')
+        for k, line in enumerate(lines[1:], 1):
+            f = line.split(',')
+            if int(f[cols.index('counter')]) == counter:
+                f[cols.index(column)] = str(value)
+                lines[k] = ','.join(f)
+        gp.write_text('\n'.join(lines) + '\n')
     return fn
 
 
@@ -364,10 +420,11 @@ class Night:
     (valid, partial, reasons, labels, mutate). report_constants: override of the constants of every report (a LAMBDA_MS test).
     The repository root is tmp_path/'repo' (tracked: the block manifests, session-manifest.json, listen-manifest.json), the output root
     tmp_path/'out' (OUTROOT/<block_id>/...). untracked_manifest: block ids whose manifest is written but not added. listen_blocks:
-    the block ids of listen-manifest.json (default every block, the rest omitted with a reason)."""
+    the block ids of listen-manifest.json (default every block, the rest omitted with a reason). untracked_session / untracked_listen: the
+    session-manifest.json / listen-manifest.json is written but not tracked."""
 
     def __init__(self, tmp_path, blocks, *, report_constants=None, untracked_manifest=(), listen_blocks=None, commit=True,
-                 spec_sha=SPEC_SHA, untracked_session=False, report_spec_sha=None):
+                 spec_sha=SPEC_SHA, untracked_session=False, report_spec_sha=None, untracked_listen=False):
         self.tmp = Path(tmp_path)
         self.repo = self.tmp / 'repo'
         self.out = self.tmp / 'out'
@@ -397,6 +454,7 @@ class Night:
         self.listen_path = self.m1 / 'results' / 'listen' / 'listen-manifest.json'
         self.untracked = set(untracked_manifest)
         self.untracked_session = untracked_session
+        self.untracked_listen = untracked_listen
         self.listen_blocks = list(blocks) if listen_blocks is None else list(listen_blocks)
         self.write_session()
         self.write_listen()
@@ -422,6 +480,8 @@ class Night:
             git(self.repo, 'rm', '-q', '--cached', '-r', '--', str((self.m1 / 'blocks' / bid).relative_to(self.repo)))
         if self.untracked_session:
             git(self.repo, 'rm', '-q', '--cached', '--', str(self.session_path.relative_to(self.repo)))
+        if self.untracked_listen:
+            git(self.repo, 'rm', '-q', '--cached', '--', str(self.listen_path.relative_to(self.repo)))
         git(self.repo, 'commit', '-q', '-m', 'night')
 
     def read(self, **kw):
