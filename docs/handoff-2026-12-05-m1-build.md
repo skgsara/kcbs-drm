@@ -135,3 +135,17 @@ Written after the sections above. Nothing here changes a registered result; no s
 - **Still pending from the list above:** scout rounds 3 and 4 (about 08:30 UTC on December 6), the owner's decisions
   on the specs, the stage-2 build of the analysis pieces, the M8 gate in the shipped receiver (to be done as a
   wrapper module, no pinned file edited), and the owner's go-ahead for any data-branch pack at the start of the night.
+
+## Addendum (2026-12-06, early): specs at stage 1e, owner decision list
+
+Written after the sections above. Nothing here changes a registered result; no sealed path was opened.
+
+- **Specs.** Stages 1d and 1e are committed (`spec-reviews/README.md`, sections "Stage 1d" and "Stage 1e"). The
+  stage-1d contract check found no blocker (two text majors, both closed in stage 1e: key custody after a failed
+  listening session, and a Departures row for L10 as request A-8). Verdicts after 1e: ANALYSIS freeze-ready, ROLE1 and
+  LISTEN freeze-with-changes on small items, since applied by hand and checked mechanically only. Still WIP, not frozen.
+- **Owner decisions.** [`M1-owner-decisions-2026-12-06.md`](M1-owner-decisions-2026-12-06.md): eight amendment requests
+  (A-1 to A-8), nine other owner items, the operational go-aheads, and the defaults. The freeze commit, the pilot
+  and the first look at a registered block wait for the answers. Stage 2 (the build of the analysis pieces) does not.
+- **Still pending:** scout rounds 3 and 4 (about 08:30 UTC), the registered block, the stage-2 build, the data-branch
+  pack go-ahead at the start of a night with data.

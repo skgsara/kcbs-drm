@@ -201,10 +201,8 @@ R_complete of ANALYSIS-SPEC 3.5) only when the previous group is complete and re
 live receiver has prev_unit only if it runs pass 1 on the previous group, which is a receiver design choice and not part of
 the measured gate (the field `prev_used` records it per group). next_unit is never used: the neighbour pass of the batch
 harness conditions on later groups, is not causal and is NOT part of the live rule (top key only, isolated audit, no
-fallback; rule LA, 1.2). Training contamination: the character model v1 was trained on DEV text (7.0) and, as the Mythos
-reply says (advice, not verified here), on general Korean text; whether the 1,782 labelled sealed-TEST groups overlap the
-text the model was trained or fitted on is not stated in the protocol and is unknown to this spec; nothing here claims they
-are disjoint.
+fallback; rule LA, 1.2). Training contamination: the text model was trained on general Korean text plus the two DEV captures;
+overlap with the 1,782 sealed-TEST groups is not verified.
 
 ### 1.5 Role-1 fill rule RF and the receiver as built
 
@@ -278,11 +276,16 @@ ANALYSIS-SPEC 4.9) [PENDING DECISION A2: owner]. Every committed block manifest 
 its numbers are seen; every output states which blocks entered and lists every other block with its reasons. The audit reads, for
 each block, exactly the report named in session-manifest.json: a second report of a block (attempt 2 of the re-analysis after the
 3 h stop, ANALYSIS-SPEC 6.4) is never read and enters nothing [PENDING DECISION A15: owner]. The audit stops with the refusal
-`block_not_in_manifest` (exit 2) on a block directory or a frequency that is not in session-manifest.json, and with
+`block_not_in_manifest` (exit 2) on a block directory that is not in session-manifest.json, or on a frequency in the
+`report.json` of a block that the manifest of that block does not list (session-manifest.json carries no frequency: the
+frequencies of a block are read from its block manifest, ANALYSIS-SPEC 4.9 item 0), and with
 `manifest_mismatch` (exit 2) on a block whose committed block manifest
 `examples/dec05/m1-capture/blocks/<block_id>/manifest.json` does not hash to manifest_sha256 or differs from the copy in the
 block's `block.json`, whose `report.json` does not hash to report_sha256, or whose spec sha256 differs from that of
-session-manifest.json. The replay output tree of a block is read from `OUTROOT/<block_id>/` (3.13).
+session-manifest.json. `manifest_mismatch` (exit 2) is also the refusal for a hash that fails in the outputs check or the sidecar check of
+the keys and units files below (a `keys_<kHz>.npz` or `units_<kHz>.npz` that does not hash to the sha256 that report.json lists for it
+under outputs, or a `units_<kHz>.npz` that does not hash to the npz_sha256 of its sidecar). The replay output tree of a block is read
+from `OUTROOT/<block_id>/` (3.13).
 
 Per-block validity (contract C-1) and refusal granularity (decision D3-3; the same sentence as ANALYSIS-SPEC 0.1 and 4.9). The
 `report.json` of a block is {spec_sha256, constants: {T_REF_MS: 1795934381232, C_REF: 44000000, W_MS: 300000, D_MS: 4000,
@@ -290,6 +293,9 @@ LAMBDA_MS: 0, ACCEPT_MARGIN: 5.0}, pins, canary, frequencies: {<kHz>: {valid: bo
 outputs: {file: sha256}, checks: {}, totals: {}}}}. The audit reads the constants from report.json, asserts them equal to the values
 above and equal across blocks, and asserts ACCEPT_MARGIN equal to the value imported from `scripts/group_text_keys.py` and to 5.0
 (refusal `constants_mismatch`, exit 2). A frequency-block whose report.json entry has valid=false or partial=true contributes nothing and is listed NOT MEASURED with block id and reasons; the other blocks of the same frequency are summed and the frequency line states n of m blocks measured; other frequencies are unaffected; every committed block is listed either way (no omission after the numbers are seen) [PENDING DECISION A2: owner]. The reasons are valid_false (valid=false) and partial (partial=true, the 3 h stop of ANALYSIS-SPEC 6.4).
+In the line n of m blocks measured (`blocks_measured` {n, m}, 3.8), m is the number of blocks of session-manifest.json whose block manifest
+lists the frequency and n is the number of those that are measured for it (valid=true, partial=false and none of the reasons listed
+below); a block whose manifest does not list the frequency is absent for it (below), not a missing block, and is in neither n nor m.
 The same treatment applies to a frequency-block whose files this audit cannot read as written in this section: a keys file that is a
 legacy file (reason `legacy_choice`, 1.2), a groups file without the column mixed_rx (reason `missing_column_mixed_rx`, 1.2), a keys
 file without margin8 (reason `margin8_missing`) and an accepted group with a missing phase (reason `units_incomplete`, counters
@@ -316,7 +322,8 @@ Reads, per block, from its tree (ANALYSIS-SPEC 6.2, dtypes exactly as written th
 * `units_<kHz>.json` (the sidecar): frequency_khz, cutoff {base: t_ref, D_MS: 4000, LAMBDA_MS: 0}, npz_sha256, the cell
   stems with their input hashes, the manifest commit and the spec sha256 (contract C-1). The audit checks frequency_khz, D_MS
   = 4000 and LAMBDA_MS = 0, and that the sha256 of `units_<kHz>.npz` equals npz_sha256 and the hash that report.json lists
-  under outputs for that file; the same outputs check is made for `keys_<kHz>.npz`.
+  under outputs for that file; the same outputs check is made for `keys_<kHz>.npz`; a sha256 that does not match in these hash checks is
+  the refusal `manifest_mismatch` (exit 2).
 * Padding rule: per block the audit works over the union of the counters of both files; a counter with a units row and no
   keys row gets accepted = false and ks = 0 and has no entry in the block table. An accepted group must have its three
   phases in the units file; if one is missing the frequency-block is NOT MEASURED (reason units_incomplete) and the counters are
@@ -451,7 +458,7 @@ was fixed from development data before any registered data and is listed with R1
 `role1_truth_<kHz>.json` per frequency (keys sorted, ASCII; also written for a frequency that is not measured, with
 `measured: false`, the `reasons` and the FB2 or FB3 sentence in `fb_statement`). Top-level keys, exact: `anomalies`, `blocks` (one
 entry per block of session-manifest.json, measured or not: block_id, manifest_sha256, report_sha256, outputs, valid, partial,
-measured, reasons, b0_utc_date), `blocks_measured` ({n, m}), `bounds` (H_g, A_g, P_g, H_c, A_c, P_c, S_bound and d_lo, each {value,
+measured, reasons, b0_utc_date), `blocks_measured` ({n, m}, defined in 3.1), `bounds` (H_g, A_g, P_g, H_c, A_c, P_c, S_bound and d_lo, each {value,
 pct}; the cluster entries are null when the invariance gate failed), `capture_id`, `control` (section 4: planted, flagged_adj,
 flagged_cons, left_VD, per_kind, collateral, d_hat, d_lo, status), `correlation_caveat` (the CAV sentence of 6.5), `counts` ({M8HI,
 M8LO, I}; M8HI and M8LO each hold accepted, V, D, W, U, Uc, NF, N, audited, n_crc, n_crc_adj, F, F_cons, F_nospan, N_c, x_c,
@@ -459,7 +466,10 @@ N_c_adj, x_c_adj, N_c_aud, groups_per_text; I holds accepted), `coverage` ({audi
 `exposure` (T3: role1_acelp_words {M8HI, M8LO, I, all}, m8lo_share {value, pct} = M8LO over all, by_status for M8HI and M8LO,
 role2_acelp_words_M8LO, role3_acelp_words_M8LO), `fb_statement`, `frequency_khz`, `gates` ({valid, grammar: {crc_ok, parsed,
 pass}, invariance: {ids, texts, pass}}), `inputs` (sha256 of keys, units, units sidecar, groups, report and block manifest of every
-measured block), `interpreter` (python, numpy, scipy), `measured`, `mixed_rx` ({count}), `model_sha256`, `near_fill`, `nights`,
+measured block), `interpreter` (python, numpy, scipy), `measured`, `mixed_rx` ({count}), `model_sha256`, `near_fill` (a list, empty when none, as in every development row of `role1_truth_dev.json`; one entry per block with
+12-15 bytes equal to 0xBB in an NF group: counter, phase (0..2), fill_bytes (12..15) and differing_positions (the byte positions 0..15 of
+that block that are not 0xBB, ascending); these positions are computed by the audit from the units and appear in no other file, because
+`status_<kHz>.csv` has no byte-position column), `nights`,
 `parameters` (section 8), `per_night` (T10), `pins` (result and the table of 3.12 with the traced-decoder row), `reasons`,
 `rescue` ({count, list, choice_minus1}: the rows with rescue = 1 and the rows with choice -1, each as counter, alt_choice, margin5; 1.2), `rf_conformance` ({id, sha256} or null), `rf_gate`, `role0_audit_wording` (1.4), `role0_gate` (4.5:
 per stratum M8HI, M8LO, I and for audit_failed, the keys groups_tested, words and flagged_frames by family, groups_with_flag),
@@ -483,8 +493,8 @@ bracket of FB1 is omitted when bounds.H_c is null; <tier> tier; <freq> as above.
 fixtures `status_<set>.csv`), `role1_report_<kHz>.txt` (the sentences of 6.5, 6.6 and 6.9, generated from the JSON and from
 nothing else, and the tables) and `role1_manifest.json` (sha256 of every output, no timestamps); the only non-deterministic output
 is `runtime.json` (3.13). Source of the tables: T1, T3, T6, T7, T9 and T11 from the JSON keys above; T2 (the W list, the byte
-histogram, the near-fill and F_nospan lists), T4 and T10 from `status_<kHz>.csv`, the constants of report.json and the block
-manifests (group time T(c), 3.1; the rescue list and the anomalies are JSON keys); T8 from `t8`; T5 is not produced by this entry
+histogram and the F_nospan list), T4 and T10 from `status_<kHz>.csv`, the constants of report.json and the block
+manifests (group time T(c), 3.1; the rescue list, the near-fill list and the anomalies are JSON keys); T8 from `t8`; T5 is not produced by this entry
 point (the batch keys are not an input of 3.1; a separate stage-2 comparison script prints it on request, as fixture
 `causal_vs_batch.json` shows).
 
@@ -1020,13 +1030,13 @@ merged Dec-4 transport) and are run by the orchestrator, not by the self-test. P
 | TS11 | Idle row: a synthetic idle group (margin8 = +inf) is status I, in no stratum, never planted, listed in the I row; M8-usable = M8HI + I | counts |
 | TS12 | Rescue rule LA and the keys fields of D3-1 (fixture `rescue_cases.json`): rescue = 1 iff choice -1 and alt_choice >= 1 and margin5 >= 5.0 on the float32 value (4.9999995 gives 0, 5.0 gives 1); rescue rows go to `rescue` and to no stratum and are never audited; a stored rescue that differs from the recomputed rule is the anomaly `rescue_field_mismatch` and the stored field is the count; a row with choice > 0, or accepted true with choice -1, refuses the frequency-block with `legacy_choice` and is counted nowhere; the real Dec-4 rows give 0 rescues | the `rescue` list and counts; the refusal reason |
 | TS13 | Pins: any single changed byte in one of the six hard-pin files, in the model, or in the pins of one block report gives `pin_mismatch` (exit 2); a changed traced decoder gives `traced_decoder_changed` (exit 2) and invalidates no block and touches no report.json; a wrong interpreter gives `interpreter_mismatch`; constants unequal across blocks or ACCEPT_MARGIN not 5.0 give `constants_mismatch` | exit 2 and `role1_refusal.json` |
-| TS14 | session-manifest.json and per-block validity (D3-3): a block directory not in session-manifest.json (`block_not_in_manifest`, exit 2); a block manifest or report that does not hash (`manifest_mismatch`, exit 2); valid false or partial true in one block of a frequency makes that frequency-block NOT MEASURED with its reasons, the other blocks of the frequency are pooled, the frequency line states n of m blocks measured, other frequencies are unaffected and every block is listed; all blocks of a frequency out gives FB2; an absent frequency in one block is not a refusal; a second report of a block is never read | the reasons; counts of the pooled blocks; FB2 with the block table |
+| TS14 | session-manifest.json and per-block validity (D3-3): a block directory not in session-manifest.json (`block_not_in_manifest`, exit 2); a block manifest or report that does not hash (`manifest_mismatch`, exit 2); a `keys_<kHz>.npz` or `units_<kHz>.npz` changed after report.json was written, or a `units_<kHz>.npz` that does not hash to the npz_sha256 of its sidecar (`manifest_mismatch`, exit 2); a report.json frequency that the block manifest does not list (`block_not_in_manifest`, exit 2); valid false or partial true in one block of a frequency makes that frequency-block NOT MEASURED with its reasons, the other blocks of the frequency are pooled, the frequency line states n of m blocks measured, other frequencies are unaffected and every block is listed; all blocks of a frequency out gives FB2; an absent frequency in one block is not a refusal; a second report of a block is never read | the reasons; counts of the pooled blocks; FB2 with the block table |
 | TS15 | Pooling across blocks: counters not unique and ascending across the measured blocks give `counter_overlap`; D seeds and cluster ids pooled over the measured blocks in session order; T10 per night over measured frequency-blocks | counts |
 | TS16 | Units padding rule: a counter with units rows and no keys row gets accepted false and no table entry; an accepted group missing a phase gives `units_incomplete` (the frequency-block is NOT MEASURED); a groups file without the column mixed_rx gives `missing_column_mixed_rx`; the mixed_rx count of the Dec-4 fixture is 1 (counter 44406706) | counters listed; the reasons |
 | TS17 | Interface (DRY-1, 6.11): dtypes and casts of ANALYSIS-SPEC 6.2 round trip (including choice int16, alt_choice int16 and rescue uint8); margin test on the float32 value (the float32 just below 5.0, 4.9999995, is M8LO; 5.0 is M8HI); units sidecar hash check; the refusals and anomalies of the negative cases of 6.11 | `interface_dryrun.json` (key input_refusals_prototype_reader) |
 | TS18 | Tier C (D): one decoder call per group; flag rule; withdrawal edge: n = 99 gives "P1 not tested", n = 100 with k = 2 no withdrawal and k = 3 withdrawal (50 k > n) | `tierc_summary.json`, `tierc_<set>.csv` |
 | TS19 | Role-0 gate 4.5 (D): one decoder call per group with `ks[0..10]`; zero flagged frames on the three development sets; a flagged frame is printed as `codec_audit_mismatch`; the visibility table of 7.5; the audit_failed row on the Dec-4 fixture (4 groups, 8 ACELP frames flagged, no transform frame) | `role0_gate.json`, `audit_failures.json` |
-| TS20 | Sentences: the templates of 6.5 and 6.6 filled from `role1_truth_<kHz>.json` only; as_built and gated RFS; SENS and SENS_withdrawn; P1S with and without the not-tested clause; forbidden words of W2 absent; W9 phrases absent | fixtures `role1_truth_dev.json` (the input) and `sentences_dev.json` (the output) |
+| TS20 | Sentences: the templates of 6.5 and 6.6 filled from `role1_truth_<kHz>.json` only; as_built and gated RFS; SENS and SENS_withdrawn; P1S with and without the not-tested clause; forbidden words of W2 absent outside the one negation of FB1 ("no reading of it as error-free is permitted"); W9 phrases absent | fixtures `role1_truth_dev.json` (the input) and `sentences_dev.json` (the output) |
 | TS21 | RR: RR0, RR1 (F = 1; H_g just above 0.02; FB4; reason order F_ge_1, Hg_above_2pct, FB4) and RR2 (H_g exactly 0.02 unrounded gives RR2); zero failures at n_crc 148 give RR1 and at 149 give RR2 | the three development rows give RR2, RR2, RR1; `derived.json` key `rr_zero_failure_boundary` |
 | TS22 | Shuffled-key unit test (4.2): no V and no D among the swapped groups | `shuffle_test.json` |
 | TS23 | Determinism: two runs (and --jobs 1 and 2) give identical sha256 of every output except `runtime.json`; ASCII only; sorted keys; no timestamp | identical hashes |
@@ -1077,7 +1087,7 @@ of its files, so the fixtures are the reference). Every fixture is regenerated b
 
 | File | Content | Regenerated from |
 |---|---|---|
-| inputs_<set>.csv | counter, margin8, choice, ks_hex, tail0_hex, tail1_hex, tail2_hex: accepted groups only, cipher tails `du[p][698:714]` (dev0448 1183 rows, dev1246 622, dec4merged 506; the Dec-4 margin8 is the float32 value of the replay written as its exact float64 widening, the dev margin8 the float64 of the batch harness) | the regression input: stage 2 regenerates 7.1 from these files and `modes_<set>.csv` alone |
+| inputs_<set>.csv | counter, margin8, choice, ks_hex, tail0_hex, tail1_hex, tail2_hex: accepted groups only, cipher tails `du[p][698:714]` (dev0448 1183 rows, dev1246 622, dec4merged 506; the Dec-4 margin8 is the float32 value of the replay written as its exact float64 widening, the dev margin8 the float64 of the batch harness, taken as stored and not the replay-solver margin8: LISTEN-SESSION-SPEC header of 15) | the regression input: stage 2 regenerates 7.1 from these files and `modes_<set>.csv` alone |
 | modes_<set>.csv | counter, modes_hex: the 60 mode bytes of the group (MODE_POSITIONS of the three data units), accepted groups only | same; the word counts of `status_<set>.csv` and T3 come from here |
 | status_<set>.csv | counter, stratum (M8HI, M8LO, I), margin8, status, cluster, repair_col, repair_bytes, repair_gain, crc_valid_repairs, r1_acelp_words, r1_tcx20_words, r1_hq_words, r2_acelp_words, r3_acelp_words, r0_tcx20_words, r0_hq_words, other_e8_f7_words, span12_15 | the audit on inputs_<set>.csv and modes_<set>.csv; compared exactly (repair_gain after formatting with %.3f) |
 | regression.json | per set and stratum counts, bounds, records, grammar, invariance, saturation, exposure, words by stratum, span12_15, M8LO groups, failing records; rule variants new, masked_dfirst, stage1 | the audit on inputs_<set>.csv |
@@ -1097,7 +1107,8 @@ of its files, so the fixtures are the reference). Every fixture is regenerated b
 | runtime.json | 6.8 | timing run |
 
 DEV runs use the stored file-exact keys of `work/devsets/dev0448.npz` (1183 of 1319 groups accepted) and
-`dev1246.npz` (622 of 679); the v1 model was trained on DEV text: in-sample, optimistic. The merged Dec-4 run uses the
+`dev1246.npz` (622 of 679); the text model was trained on general Korean text plus the two DEV captures; overlap with the
+1,782 sealed-TEST groups is not verified; the two DEV runs are therefore in-sample, optimistic. The merged Dec-4 run uses the
 ANALYSIS-SPEC 3.4-3.6 replay keys (506 of 552 merged complete groups accepted; out of sample), read from `keys_dec4merged.csv`,
 which is the replay table of ANALYSIS-SPEC (its committed fixture `analysis/dryrun_keys.csv` plus the mixed_rx column of its pair run).
 The prototype's own isolated replay of revision 2 (the units arrays, session scratch, hash in MANIFEST) agrees with that table on the
@@ -1304,8 +1315,8 @@ recommendation applied in the text.
   holds the sealed data. The open question, answered by the wording of 1.4 (contract C-10), is whether the protocol section 7
   figure (0 errors in 1,782 labelled on sealed TEST, bound about 0.17 %, "history-free") transfers to the isolated live gate:
   it does not, it is quoted only as measured with the batch harness (shared decoder state, alternative-candidate fallback,
-  neighbour pass; the 1,782 are not stratified by family, and the text model was trained on general Korean text plus the two DEV
-  captures) [PENDING DECISION A5: both] (merged with ANALYSIS-SPEC A5, which was R4 of revision 1). A related free by-product: a
+  neighbour pass; the 1,782 are not stratified by family; the text model was trained on general Korean text plus the two DEV
+  captures; overlap with the 1,782 sealed-TEST groups is not verified) [PENDING DECISION A5: both] (merged with ANALYSIS-SPEC A5, which was R4 of revision 1). A related free by-product: a
   CRC-valid record certifies all 16 key bytes including `ks[0..10]`, so the V count is also a count of role-0 keys with a CRC
   witness [PENDING DECISION R11: owner].
 * Q6 Live CRC gating of role-1 fill inside the replay. Not recommended [PENDING DECISION R8: owner]: it would drop
@@ -1409,11 +1420,12 @@ outside ASCII are written as -> for the arrow, >= for the greater-or-equal sign 
 |---|---|---|---|
 | A5 | protocol 7: "Bound: **0 errors in the 1,782 labelled** of 2,272 accepted on sealed TEST -> one-sided 95 % bound **~0.17 %**." | The bound is quoted only as measured with the batch harness, with the wording of 1.4 (contract C-10); no bound is claimed for the live gate (row A5) | A-1 |
 | A14 | protocol 7: "The frozen per-group gate (`group_text_keys.py`, `ACCEPT_MARGIN=5.0`) is **per-group and history-free**, so batch and live make the same decisions." | Rule LA (1.2): only the top candidate may be accepted, after the isolated per-candidate role-0 audit and margin5 >= 5.0, no alternative fallback; batch and live differ by design (row A14) | A-2 |
-| X3 | protocol 7: "M1 **reports their accuracy separately**, and **requires the full eight-column margin wherever role-1 bytes are used** (the role-1 fill, the committer, role-1 pseudo-hidden truth)." | Rule RF (1.5): role-1 fill and the role-2 and role-3 solved slots built from it are used only in M8-usable groups, by the wrapper receiver_m8.py | none: conformance with the quoted sentence, a dated receiver change |
+| X3 | protocol 7: "M1 **reports their accuracy separately**, and **requires the full eight-column margin wherever role-1 bytes are used** (the role-1 fill, the committer, role-1 pseudo-hidden truth)." | Rule RF (1.5): role-1 fill and the role-2 and role-3 solved slots built from it are used only in M8-usable groups, by the wrapper receiver_m8.py; idle-provenance groups have no margin (margin +inf by the module, accepted without one) and are M8-usable by contract C-4, which reads the sentence as requiring a margin where one exists; 0 idle groups on the Dec-4 pair; if the owner reads it literally, idle groups are concealed for role-1 fill and the wrapper test T21 of ANALYSIS-SPEC changes one line | none: conformance on that reading (owner reading, pending decision X3), a dated receiver change |
 | R1 | no frozen text: the tiers 299 and 59 and the coverage floor 0.80 appear in neither the protocol nor the plan | 5.1 and the change log of revision 2: group-level tiers, cluster line kept as sensitivity, committed with the freeze before any registered block is analysed | none: spec-level choice made before the freeze |
 | X1 | protocol 7: "**Codec-gate audit:** in transform groups, the exact TCX20/HQ termination checks on role-0 frames test `ks[0..10]` directly, per group, no latency - run as an audit." | 4.5: the gate is run and reported (report only, no bound); it is zero by construction among accepted groups and its informative line is the audit failures by codec family; whether that satisfies the sentence is the owner's reading in row X1 | none stated: no departure unless the owner reads the sentence as requiring a gate that can fail, which would be a new amendment request |
 | R3 | protocol 1, policy table row for role 1 ACELP / inactive, keyed: "**fill** from the role-0 neighbour, j0-j4 exact, + gain bits where solved (v3)" | Rule RR (6.9) is a report sentence only; the policy row is unchanged until the owner amends it (contract C-8) | none: no departure |
 
-A row that finds no departure says so and is not an amendment. The amendment requests A-1 and A-2 are written down and committed by
+Rows X1 and R3 are local no-departure notes of this spec and are not in the table of ANALYSIS-SPEC 8.5. A row that finds no departure says so
+and is not an amendment. The amendment requests A-1 and A-2 are written down and committed by
 the owner, with those of the other two specs, before any registered block is opened; until then the applied option is the pending
 decision named in its row, with the recommended choice applied.

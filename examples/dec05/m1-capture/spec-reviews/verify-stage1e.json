@@ -1,0 +1,84 @@
+{
+ "verdicts": {
+  "replay": "freeze_ready",
+  "role1": "freeze_with_changes",
+  "listen": "freeze_with_changes"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "spec": "LISTEN-SESSION-SPEC.md",
+   "claim": "Three places still state as fact that the development sets carry no margin8, while the header of 15 and 13.1 item 3 now say they store no usable margin8 and that treating every accepted dev group as M8HI is a declared simplification.",
+   "evidence": "Line 1288 (FC18: 'because the development sets carry no margin8'), line 1295 (N3 sample: 'every accepted group M8-usable because the set has no margin8') and line 1304 (section 16: 'because the development sets carry no margin8') were not touched; the header of 15 (line 1197) and 13.1 item 3 (line 1105) were. No number is wrong. My recompute with the pinned solver as a black box gives 9 of 502 accepted FC2-span rows with margin8 < 5.0, so line 1295 is the one that reads as a fact about the data.",
+   "change": "Append 'declared simplification, header of 15' (or reword to 'because the development sets store no usable margin8, header of 15') at lines 1288, 1295 and 1304."
+  },
+  {
+   "severity": "minor",
+   "spec": "LISTEN-SESSION-SPEC.md",
+   "claim": "F1 is closed in the text but no test asserts the published half of the custody rule: key.json and selection.json are published after a VALID scoring whatever its verdict.",
+   "evidence": "UT24 (line 1141) asserts only 'key and selection withheld after DISCARD and INCOMPLETE'; UT17 (line 1134) asserts no key.json or selection.json in committed files before scoring or after DISCARD or INCOMPLETE. 9.6 step 8 and 9.7 item 1 define publication after VALID (PASS or FAIL). The fixer reported this as an open question.",
+   "change": "Add to UT24: 'key and selection published in the scoring commit after a VALID scoring, PASS or FAIL'."
+  },
+  {
+   "severity": "minor",
+   "spec": "LISTEN-SESSION-SPEC.md",
+   "claim": "The header-of-15 count '14 of 1,805 are genuine M8LO' reproduces only if 'the stored key is the top candidate' is tested on key bytes 0 to 11; on all 16 bytes it is 12.",
+   "evidence": "Black-box rerun (m8.py): over 1,805 accepted rows, margin8 < 5.0 in 23, margin5 >= 5 and ks[0..11] equal to the top candidate in 14, and with all 16 bytes equal in 12 (dev1246 counters 43703416 and 43703531 differ from the top candidate only in bytes 12-15). The spec parenthesis lists 'key bytes 0 to 11' but does not say the comparison is on them. All other numbers reproduce exactly (5 of 502, 9, 4, 6, 23, 2 of 1,805, 0 of 502).",
+   "change": "Write 'the stored ks[0..11] equals the top candidate' in the definition. Optionally note that the throwaway check script is not a fixture, so the numbers are not regenerable from MANIFEST.json."
+  },
+  {
+   "severity": "minor",
+   "spec": "ROLE1-TRUTH-SPEC.md",
+   "claim": "The new normative refusal clauses of 3.1 have no test: hash failures of the outputs or sidecar files giving manifest_mismatch, and a report.json frequency that the block manifest does not list giving block_not_in_manifest.",
+   "evidence": "TS14 (line 1033) covers 'a block manifest or report that does not hash (manifest_mismatch)' and 'a block directory not in session-manifest.json (block_not_in_manifest)' only; interface_dryrun.json input_refusals_prototype_reader has no outputs-hash, sidecar-hash or frequency-not-in-manifest case.",
+   "change": "Add the two cases to TS14 (a keys_<kHz>.npz or units_<kHz>.npz altered after report.json, a units npz not matching npz_sha256, a report.json frequency absent from its block manifest), each expecting exit 2."
+  },
+  {
+   "severity": "minor",
+   "spec": "ROLE1-TRUTH-SPEC.md / LISTEN-SESSION-SPEC.md",
+   "claim": "Cross-spec tension on the stored development margin: LISTEN now says the stored margin field of dev0448.npz and dev1246.npz is neither margin8 nor margin5 of the pinned solver, but ROLE1 uses that same field as the margin8 column of inputs_<set>.csv and stratifies M8HI/M8LO from it.",
+   "evidence": "ROLE1 7.0 (line 1090) calls it 'the dev margin8 the float64 of the batch harness'; inputs_dev0448.csv has 20 of 1183 and inputs_dev1246.csv 12 of 622 rows below 5.0 (M8LO). My recompute: stored margin within 0.01 of the no-context solver margin8 in 2 of 1,805 rows. Both can be true (batch harness margin with neighbour context versus no-context solver), but neither spec says so.",
+   "change": "One clause in ROLE1 7.0: the dev margin8 column is the stored batch-harness margin taken as given, not the replay solver margin8 (LISTEN header of 15)."
+  },
+  {
+   "severity": "minor",
+   "spec": "ANALYSIS-SPEC.md / ROLE1-TRUTH-SPEC.md",
+   "claim": "The X3 row amendment cell still reads 'none: conformance with the quoted sentence' while the applied cell now says conformance holds on the reading that a margin is required where one exists.",
+   "evidence": "ANALYSIS 8.5 row X3 (line 1574) and ROLE1 11.1 row X3 (line 1423): applied cell appended per F3; amendment cell unchanged. Fixer question 2. Idle groups are 0 in dryrun_keys.csv (552 rows, prov text in all), as the new text says.",
+   "change": "Optional: 'none: conformance on that reading (owner reading, pending decision X3)'. Tied to the owner reading in decision X3, so not blocking."
+  },
+  {
+   "severity": "minor",
+   "spec": "results/spec-evidence/analysis/MANIFEST.json, results/spec-evidence/role1/MANIFEST.json",
+   "claim": "Only the listen MANIFEST.json records the spec sha256; the analysis and role1 manifests record none, so check (2) 'recorded spec sha equals current' cannot be applied to them.",
+   "evidence": "analysis MANIFEST keys: description, files, spec; role1: date, description, files, ..., spec. No fixture in analysis, role1 or listen contains the old or new sha of its spec. All 23 and 32 file entries verify against disk; listen 38 of 38 verify and its spec_sha256_at_generation equals the current sha. The fixer's note is correct.",
+   "change": "Orchestrator choice at the freeze commit: add spec_sha256_at_generation to both manifests (no circularity), or leave as is."
+  },
+  {
+   "severity": "minor",
+   "spec": "orchestrator: contract-check-stage1d.json pending_union",
+   "claim": "The stage-1d pending_union still lists L2 and X5 as who = both, while the three specs now carry owner (the owner decision).",
+   "evidence": "pending_audit: L2 marker line 97 and row 1390 owner; X5 marker line 104 and row 1417 owner; contract-check-stage1d.json pending_union L2 both, X5 both (stage-1c union had owner). All other 43 decisions agree between the union and the specs and across the three specs (A6 and R7 are one decision, both).",
+   "change": "Update pending_union L2 and X5 to owner (or re-derive the union from the specs)."
+  },
+  {
+   "severity": "minor",
+   "spec": "LISTEN-SESSION-SPEC.md / results/spec-evidence/listen/MANIFEST.json",
+   "claim": "Informational, from the fixer questions: the Status line still reads 'stage 1d, revision 3' and 'This revision has not been reviewed again'; the listen manifest still says head_at_generation 461bb952 (spec text 'Pins at revision: HEAD 461bb952') while HEAD is f4636b1e; LISTEN carries no training-contamination sentence (the role1 finding asked for one sentence in all three; LISTEN states no such point).",
+   "evidence": "LISTEN line 3; MANIFEST head_at_generation; grep for trained, training, contaminat, Korean finds nothing in LISTEN. All 45 pin-table paths equal disk, so the stale HEAD pointer affects no hash.",
+   "change": "Orchestrator at the freeze commit: pin script and status line. Nothing to add for contamination unless the owner wants it in LISTEN."
+  }
+ ],
+ "summary": "No blocker and no major finding. (1) All 49 diff hunks (ANALYSIS 9, ROLE1 13, LISTEN 27) map to contract-check F1..F9 (idx 0..8), a rereview new_finding, or the L2/X5 who = owner decision; the only edit not named in a finding is '- for the em dash' in the ANALYSIS transliteration list, which the new L10 quote needs. Only six files changed (three specs, listen MANIFEST, role1 MANIFEST, role1 rescue_cases.json), nothing untracked, no pinned file touched. (2) Specs: 0 non-ASCII, 0 tabs, 0 TODO. MANIFESTs verify: analysis 23/23, role1 32/32, listen 38/38; the listen manifest's recorded spec sha equals the current one; analysis and role1 manifests record no spec sha (as the fixer said). All 45 pin-table paths equal disk. (3) Pending audit clean: every marker exact, one row per id with the same who, no late marker, A15 in all three specs, L2 and X5 owner everywhere, no id with differing who between specs; the stage-1d pending_union file still says both for L2 and X5. (4) Key custody is consistent in every place, with only a missing test assertion for the published half. (5) A-1..A-8 appear once each in the Departures table; all 16 quoted frozen strings, including the L10 row, are found word for word using only the stated transliteration; no 'A-1 to A-7' remains. (6) A2 sentence, C-10 sentence and label_caveat are one variant each across the specs, with the same hash prefixes as the stage-1d check and identical to HEAD. (7) All touched references resolve. (8) The margin8 statement reproduces: 5 genuine M8LO of 502 (9 with margin8 < 5.0, 4 alternative-candidate acceptances, 6 stored keys != top), 23 of 1,805 with margin8 < 5.0, 2 of 1,805 with stored margin within 0.01 of margin8, 0 of 502; '14 of 1,805 genuine' holds on key bytes 0..11 and is 12 on all 16 bytes. Verdicts: ANALYSIS freeze_ready; ROLE1 and LISTEN freeze_with_changes only because of the small text and test items listed (no number or policy is wrong in any spec).",
+ "pending_union_who_conflicts": [
+  "L2: contract-check-stage1d.json pending_union says both; LISTEN marker (line 97) and Appendix E row (line 1390) say owner; ANALYSIS and ROLE1 have no L2 marker or row",
+  "X5: contract-check-stage1d.json pending_union says both; LISTEN marker (line 104) and Appendix E row (line 1417) say owner; ANALYSIS and ROLE1 have no X5 marker or row (ANALYSIS 8.5 says X5 concerns LISTEN only)",
+  "Between the three specs themselves no id has a different who (45 ids, A6 and R7 are one decision, both)"
+ ],
+ "shas": {
+  "ANALYSIS-SPEC.md": "c009befa85cbde224ea176de799772fb4fb2973bbfd6b3b8d38e1ade7f5b81fc",
+  "ROLE1-TRUTH-SPEC.md": "3c2a447cb40b73a1698338bba721affe40ae0b32f8836a7247c5a8d703224174",
+  "LISTEN-SESSION-SPEC.md": "b40c98db4a345c24ac104b10471182a7640570a973470e25256fe6e07ab5a43d"
+ },
+ "evidence_file": "/tmp/claude-0/s/620788846405/scratchpad/wf1e/verify/EVIDENCE.txt"
+}

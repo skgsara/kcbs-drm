@@ -1,0 +1,71 @@
+{
+ "spec_path": "/home/user/kcbs-drm/examples/dec05/m1-capture/ANALYSIS-SPEC.md",
+ "sha256": "c009befa85cbde224ea176de799772fb4fb2973bbfd6b3b8d38e1ade7f5b81fc",
+ "lines": 1576,
+ "summary": "ANALYSIS-SPEC.md edited for contract-check F2, F3, F4, F5, F7, F9 and role-1 re-review index 6. It is now 1576 lines and 205944 bytes, with 0 non-ASCII bytes, 0 tabs, 0 CR and no TODO. The new sha256 is c009befa85cbde224ea176de799772fb4fb2973bbfd6b3b8d38e1ade7f5b81fc; the previous one was d9c3501eb4526f16fe34a75b79305a8a95ecfc3e137ec1cb34970ccd54beed35. The script that checks the Departures table quotes now covers 16 quotes (11 before) and all match after transliteration. The amendment column holds A-8 exactly once, and no A-7 remains outside the L4 row. I changed no pending-decision recommendation, test or number, edited no other file, and ran no git state change. The edits are uncommitted for the orchestrator to commit.",
+ "applied": [
+  {
+   "finding": "F2 (L10 row, A-8)",
+   "where": "8.5 Departures table, new row 'LISTEN L10' between the LISTEN L4 row and the X3 row (about line 1573)",
+   "how": "Frozen cell quotes protocol 3 heading, plan 1 row 3 (two fragments) and plan 8 title word for word; applied cell is the finding's text plus the L10 cost sentence 'nothing of S3, S4, S6, S7 audio is heard'; amendment cell A-8. I added ', - for the em dash' to the transliteration note because the protocol 3 heading has an em dash. By script, all 4 new quotes are substrings of the frozen files after transliteration and A-8 appears once in the amendment column."
+  },
+  {
+   "finding": "F2 (A-1 to A-7 changed to A-1 to A-8)",
+   "where": "Line 1399 (item 19 of 8.1), line 1522 (8.4 list), line 1556 (Departures rule paragraph)",
+   "how": "Three replacements of 'A-1 to A-7' by 'A-1 to A-8'. The form 'A-1 .. A-7' does not occur in this spec."
+  },
+  {
+   "finding": "F3 (X3 idle provenance)",
+   "where": "8.5 Departures table, X3 row, applied cell",
+   "how": "Appended the finding's sentence: idle groups have no margin (+inf by the module), are M8-usable by contract C-4, and under the literal reading are concealed and T21 changes one line. The finding's '0 idle groups on the Dec-4 pair' is stated as '0 idle groups in the 552-group Dec-4 dry run (fixture dryrun_keys.csv: prov is text in every row)'. A script count gives prov=text for all 552 rows."
+  },
+  {
+   "finding": "F4 (L2 row repository sentence and F.6)",
+   "where": "8.5 Departures table, LISTEN L2 row, frozen cell and applied cell",
+   "how": "Frozen cell now adds plan 8: '**Not in the repo:** the WAV clips and the answer sheet never enter the repository; ... only the answers (a small CSV) are committed.' with the source bold kept; the script check passes after joining the line break in the plan. Applied cell appends the LISTEN Appendix F.6 sentence, with '(9.7)' written '(LISTEN-SESSION-SPEC 9.7)' so it is not read as an ANALYSIS section. I checked the sentence against LISTEN F.6 as it stands now."
+  },
+  {
+   "finding": "F5 (rule paragraph)",
+   "where": "Departures rule paragraph, after '...commit id of each numbered amendment.'",
+   "how": "Appended the finding's sentence: the applied-sentence column is the proposed text of the request (A-4 has the longer draft in LISTEN Appendix F), and the owner approves or declines each row before the freeze commit. I wrote 'a row with an amendment number' instead of 'a row' so the none rows are excluded."
+  },
+  {
+   "finding": "F7 (RR1 wording)",
+   "where": "Line 725, in 3.11 (the finding says 4.4, but the RR1 passage is in 3.11)",
+   "how": "'The sentence RR1 of ROLE1-TRUTH-SPEC 6.9 reads:' changed to 'says in substance:'. The unrelated 'RR0 ... reads not measured' is untouched."
+  },
+  {
+   "finding": "F9 (pointer nits)",
+   "where": "T21 (about line 1285) and the LISTEN L1 row in the Departures table",
+   "how": "T21 now reads 'LISTEN-SESSION-SPEC 3.1 and 3.5'; the L1 row now reads 'the session line counts it (LISTEN-SESSION-SPEC 11.6)'. The ROLE1 11.1 part of F9 is not in this spec."
+  },
+  {
+   "finding": "role-1 re-review new finding index 6 (training-contamination sentence)",
+   "where": "3.6, lines 650-653 ('Three further statements go with it')",
+   "how": "Replaced 'the text model models/kcbs-text-keys-v1.npz was trained on ... not on sealed TEST' with the statement 'in exactly these words: \"the text model was trained on general Korean text plus the two DEV captures; overlap with the 1,782 sealed-TEST groups is not verified\"' followed by '(model models/kcbs-text-keys-v1.npz, training in examples/dec02/README.md)'. I quoted it so the one sentence, with its internal semicolon, stays intact inside the semicolon-separated list. A grep finds the sentence once. It is the only place this spec states the training or contamination point; the other 'sealed TEST' mentions concern the 0.17 percent bound."
+  }
+ ],
+ "not_applied": [
+  {
+   "finding": "MANIFEST.json spec-sha update",
+   "reason": "results/spec-evidence/analysis/MANIFEST.json has only the keys description, files and spec (the spec path). It records no spec sha, and no fixture in that directory contains the old or new spec sha (searched all 23 files). Nothing was changed, so no field was invented. The sibling listen manifest does carry spec_sha256_at_generation, but the analysis one does not."
+  },
+  {
+   "finding": "LISTEN L2 and X5 who value (replay re-rereview index 0, listen re-review index 2)",
+   "reason": "This spec has no pending row or marker for L2 or X5. 8.5 says X5 and X6 concern LISTEN-SESSION-SPEC only. The Departures rows LISTEN L2 and LISTEN X5 carry no who. The brief's single who value, OWNER, would apply in LISTEN-SESSION-SPEC and the pending union."
+  },
+  {
+   "finding": "F2 alternative reading (owner reads the frozen sentences as satisfied by the coverage numbers)",
+   "reason": "That variant makes the row read 'none' and is an owner choice. I applied the finding's primary text with A-8."
+  },
+  {
+   "finding": "F2 and F9 parts that sit in other files",
+   "reason": "Adding 'A-8 = L10' to LISTEN Appendix E and the three A-1 to A-7 changes at LISTEN lines 1192, 1326 and 1423 belong to the LISTEN fixer. The ROLE1 11.1 X3 row and the rows X1 and R3 sentence belong to the ROLE1 fixer."
+  }
+ ],
+ "manifest_verified": "results/spec-evidence/analysis/MANIFEST.json lists 23 files, and the directory holds the same 23 plus MANIFEST.json. The sha256 and byte length of every listed file equal disk (0 differences). No fixture was modified in this stage.",
+ "questions": [
+  "ANALYSIS MANIFEST.json has no spec_sha256 field and no fixture records the spec sha, so the brief's premise does not hold for this spec. Should the orchestrator add a spec_sha256_at_generation field like the listen manifest has, or leave it as is?",
+  "The X3 row amendment cell still says 'none: conformance with the quoted sentence'. With the F3 text appended to the applied cell, the conformance holds only on the reading that the sentence requires a margin where one exists. I left the cell unchanged because F3 did not ask for a change there. Does the owner want 'none: conformance on that reading' instead?"
+ ]
+}

@@ -43,3 +43,20 @@ session is stated two opposite ways; no Departures row for L10) and 7 minors, al
 distinct decisions, 13 need the owner (as numbered amendment requests or owner action), the rest stay at the
 recommended default. The specs are still WIP: **re-reviewed three times, not frozen** (the freeze waits for the
 owner's answers).
+
+## Stage 1e (2026-12-06, workflow wf_2056321c-8ff)
+
+A last text-fix pass on the stage-1d findings: three fixers (one per spec) applied the two majors (key custody after a
+failed listening session was stated two opposite ways; no Departures row for L10, now request A-8) and the minors of
+the stage-1d contract check and re-reviews; one fresh verifier then checked every diff hunk against the findings, the
+ASCII/tab/TODO rules, the fixture manifests, the pending-decision audit, the key-custody wording, the amendment
+numbering and quotes, and the byte-identical shared sentences. Files: `<spec>-fixer-report-stage1e.json`,
+`verify-stage1e.json`, `verify-evidence-stage1e.txt`. Verifier: no blocker, no major; ANALYSIS "freeze ready", ROLE1
+and LISTEN "freeze with changes" (small text and test items only). The orchestrator then applied the verifier's seven
+minor text items by hand (LISTEN: three "no margin8" statements, UT24 published-after-VALID assertion, the genuine-M8LO
+definition on ks[0..11], status line; ROLE1: two TS14 refusal cases, the dev margin8 clause; ANALYSIS and ROLE1: the
+X3 amendment cell). Those seven edits were checked only mechanically (ASCII, fixture manifests), not re-reviewed.
+`L2` and `X5` now carry who = owner in LISTEN (Mythos was already consulted on both); the stage-1c and stage-1d
+`pending_union` dumps in this directory still say "both" and are kept verbatim. The analysis and role-1 fixture
+manifests record no spec sha; the freeze commit's pin script decides whether to add one. Pending decisions: 44
+distinct ids, unchanged.

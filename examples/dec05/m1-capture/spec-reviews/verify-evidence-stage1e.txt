@@ -1,0 +1,60 @@
+Stage 1e independent verification (read-only). Scripts in this directory (python3, read-only):
+manifest_check.py, pending_audit.py, quote_check.py, sentence_check.py, refs.py, m8.py (solver as a black box, bytecode off).
+
+SPEC SHA256 (current disk):
+  ANALYSIS-SPEC.md       c009befa85cbde224ea176de799772fb4fb2973bbfd6b3b8d38e1ade7f5b81fc  (HEAD f4636b1e: d9c3501e...)
+  ROLE1-TRUTH-SPEC.md    3c2a447cb40b73a1698338bba721affe40ae0b32f8836a7247c5a8d703224174  (HEAD: aef30029...)
+  LISTEN-SESSION-SPEC.md b40c98db4a345c24ac104b10471182a7640570a973470e25256fe6e07ab5a43d  (HEAD: 243dcfcc...)
+git status: only 6 files modified (3 specs, listen/MANIFEST.json, role1/MANIFEST.json, role1/rescue_cases.json); nothing untracked; no pinned file touched.
+
+(1) HUNK MAP (git diff -U0 vs f4636b1e: ANALYSIS 9 hunks, ROLE1 13, LISTEN 27; all mapped, none unrequested)
+ ANALYSIS: 651 training sentence = role1 nf6 | 725 reads->says in substance = F7 idx6 | 1285 T21 3.1 and 3.5 = F9 idx8 | 1399, 1522 A-1..A-8 = F2 idx1
+  1555 rule paragraph: A-1..A-8 (F2) plus "- for the em dash" (supports the L10 quote, consequential) | 1559 proposed-text sentence = F5 idx4
+  1565 L1 row (LISTEN-SESSION-SPEC 11.6) = F9; L2 row quote plus F.6 = F4 idx3 | 1570 L10 row = F2; X3 row = F3 idx2
+ ROLE1: 204 + 1100 + 1307 training sentence = role1 nf6 | 281, 285, 319 block_not_in_manifest frequency clause and manifest_mismatch for outputs/sidecar = role1 nf2, nf1
+  292 m defined = nf0 | 454 "defined in 3.1" = nf0 consequence | 462 near_fill fields, 486 T2 source = nf3 | 1029 TS20 = nf4 | 1412 X3 row = F3 | 1417 X1/R3 sentence = F9
+  fixtures: rescue_cases.json name rename (nf8) and MANIFEST rescue_cases.json bytes 5166 + sha
+ LISTEN: 61 L9 + L1 markers, 96 L8 marker, 108 D12, 363 L8, 606 L9 = listen nf1 | 96 L2 owner, 104 X5 owner, 1391, 1417 = owner decision
+  71, 1192, 1326, 1399 L10 depends, 1422 A-8 = F2 | 154, 158, 1402 file names = listen nf0 | 158 check C2 = F8 idx7 | 175 + 1412 A15 = F6 idx5
+  292 + 1137 pin list = role1 nf7 | 879, 1027, 1180, 1188, 1399 L11 = F1 idx0 | 1105 + 1198 margin8 = listen nf3 | 1409 A2 question + 1422 namespace = F8 idx7
+  listen/MANIFEST.json spec_sha256_at_generation updated
+
+(2) ASCII/tabs/TODO: all three specs 0 non-ASCII bytes, 0 tabs, 0 TODO, 0 CR. Changed JSON files ascii and valid.
+  MANIFESTs: analysis 23/23, role1 32/32, listen 38/38 files equal disk (sha256 and bytes), no unlisted file in the directories.
+  Spec sha recorded: listen MANIFEST spec_sha256_at_generation == current. analysis and role1 MANIFEST.json record NO spec sha, and no fixture in
+  analysis/role1/listen contains the old or new sha of its own spec (searched all files). role1 source_hashes (10 repo files) all equal disk.
+  All 45 pin-table paths in the three specs equal their files on disk.
+
+(3) PENDING AUDIT: ANALYSIS 52 markers/20 ids/20 rows; ROLE1 45/19/19; LISTEN 26/26/26. Every marker matches the exact form
+  [PENDING DECISION <id>: owner|Mythos|both]; the only other "PENDING DECISION" strings are the template texts of the convention. Each id has exactly one
+  table row with the same who as every marker. No id marked later than its first textual use (hits at ANALYSIS 148 and ROLE1 lines 24-27 are id-range lists
+  in the conventions text; ROLE1 line 50 "A2 dictionary" is a source label). L1, L9 at LISTEN line 61 (section 0), L8 at D1 line 96. A15 present in all three.
+  L2 and X5: owner in the marker and the row (LISTEN lines 97, 104, 1390, 1417); no other who anywhere.
+  Cross-spec union: 45 ids (44 decisions, A6=R7), no id with a different who between specs. Against spec-reviews/contract-check-stage1d.json pending_union:
+  L2 and X5 are "both" there, "owner" in LISTEN now (stage-1c union had owner): the union file needs the owner decision.
+
+(4) KEY CUSTODY (LISTEN): 9.7 heading and item 1, 9.6 step 8, D10, 6.7, Appendix D, F.6, UT17, UT24 (withheld part), OQ12, L11 cell, line 1188, section 12 all say:
+  withheld after DISCARD or INCOMPLETE, published after a VALID scoring whatever the verdict. 5.3 line 491 and 9.7 item 4 agree. No contradiction left.
+  Gap only: no test asserts publication after a VALID FAIL (UT24 asserts only the withheld half; UT17 only no key before scoring or after DISCARD/INCOMPLETE).
+
+(5) AMENDMENTS: ANALYSIS Departures table has 11 rows; amendment cells A-1..A-8 once each (A5, A14, L1, L2, L3, X5, L4, L10); X3, R1, A12 none.
+  All quoted frozen strings (16) are found in docs/M1-protocol-2026-12-05.md or docs/M1-capture-plan-2026-12-05.md using ONLY the stated transliteration
+  (-> >= x and em dash -> "-"); L10 quotes: protocol 3 heading, plan 1 row 3 cells "gap frames scored separately (listening)" and "reported; listening check as 2",
+  plan 8 title. No spec says "A-1 to A-7" or ends the list at A-7; ROLE1 names only A-1 and A-2 (its own rows).
+
+(6) SENTENCES: A2 sentence (hash prefix 48b975752d2f, whitespace-collapsed, from "A frequency-block whose report.json entry" to the A2 marker), C-10 sentence
+  (95f4e74adcd4), label_caveat (51febd05b792): one variant each, same prefixes as the stage-1d check, in ANALYSIS (A2 x2, C-10 x2, caveat x1), ROLE1 (A2 x1 capital A plus the D13 row with lower-case a, C-10 x1, caveat x1),
+  LISTEN (A2 x1, C-10 x1, caveat x1); identical to HEAD.
+
+(7) REFERENCES: all ANALYSIS-SPEC / ROLE1-TRUTH-SPEC / LISTEN-SESSION-SPEC section refs in the added lines resolve (0.7, 3.12, 4.9 item 0 and 8, 6.4, 6.5, 8.5, 0, 3.1, 3.5, 6.8, 9.1,
+  9.7, 11.6, Appendix F, F.6, ROLE1 3.12, 6.9, 3.8, 3.1); T21, TS20, UT19, UT23, UT24, B13, B16, FC19 exist; contract C-4 used as before; check C2, refusal R1..R11,
+  check C1..C13, C-1..C-13 as ANALYSIS 0.7. No bare "listen manifest" or "session manifest" phrase remains. Header of 15 exists (unnumbered paragraph). The receiver_m8.py row is in LISTEN 3.5.
+  Facts checked: 0 idle groups in dryrun_keys.csv (552 rows, prov text in all); near_fill is [] in every role1_truth_dev.json row; status csv has no byte-position column; rescue case renamed, no stale reference;
+  session-manifest.json has no frequency field (ANALYSIS 4.9 item 0), report_sha256 yes.
+
+(8) MARGIN8 (pinned solver as a black box: TextModel v1, solve_group(du[:,698:714], alternatives=2), margin8 = min of column_margin, margin5 = min of first six):
+  FC2 span dev0448 counters 43679422..43680000: 564 rows, 502 accepted; margin8 < 5.0 in 9; genuine M8LO (margin5 >= 5 and stored key is top) 5:
+  43679448, 43679490, 43679506, 43679771, 43679813; alternative-candidate acceptances (margin5 < 5, stored != top) 4: 43679524, 43679536, 43679847, 43679859;
+  stored key != top in 6 (those 4 and 43679637, 43679960); stored margin within 0.01 of margin8 in 0 of 502. => "5 of 502" CONFIRMED.
+  Both sets 1805 accepted rows (1183 + 622): margin8 < 5.0 in 23 (CONFIRMED); stored margin within 0.01 of margin8 in 2 (43703920, 43703928) (CONFIRMED);
+  genuine M8LO 14 if the stored-key test is on key bytes 0..11 (as the spec parenthesis says), 12 if all 16 bytes (dev1246 43703416 and 43703531 differ only in bytes 12-15).
