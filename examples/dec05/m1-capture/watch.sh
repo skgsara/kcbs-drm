@@ -22,7 +22,8 @@ status() {
     n=$(ls "$DIR"/"$ch"-*.wav 2>/dev/null | wc -l)
     b=$(du -cb "$DIR"/"$ch"-*.wav 2>/dev/null | tail -1 | cut -f1); b=${b:-0}
     newest=$(ls -t "$DIR"/"$ch"-*.wav 2>/dev/null | head -1)
-    if [ -n "$newest" ]; then age=$(( now - $(stat -c %Y "$newest") )); else age=-1; fi
+    # A file written after $now was read gives -1 (the recorder wrote during this pass): that is age 0, not "no file".
+    if [ -n "$newest" ]; then age=$(( now - $(stat -c %Y "$newest") )); [ "$age" -lt 0 ] && age=0; else age=-1; fi
     line="$line $ch:${n}f/$(( b / 1048576 ))MB/age${age}s"
     eval "AGE_$(echo "$ch" | tr - _)=$age"
   done
