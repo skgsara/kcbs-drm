@@ -1,0 +1,49 @@
+{
+ "description": "Shuffled-key unit test (spec 4.2): ks swapped between random pairs of accepted M8HI non-idle groups (default_rng(20261205); order = permutation(S); pairs (order[0], order[1]), (order[2], order[3]) ...; a pair with equal keys is skipped); status counts of the swapped groups before and after. Expected: no V and no D after.",
+ "sets": {
+  "dec4merged": {
+   "S": 495,
+   "after": {
+    "N": 492,
+    "U": 2
+   },
+   "before": {
+    "D": 108,
+    "N": 94,
+    "Uc": 3,
+    "V": 289
+   },
+   "pairs": 247,
+   "swapped_groups": 494
+  },
+  "dev0448": {
+   "S": 1163,
+   "after": {
+    "N": 1158,
+    "U": 4
+   },
+   "before": {
+    "D": 33,
+    "N": 147,
+    "Uc": 5,
+    "V": 977
+   },
+   "pairs": 581,
+   "swapped_groups": 1162
+  },
+  "dev1246": {
+   "S": 610,
+   "after": {
+    "N": 610
+   },
+   "before": {
+    "D": 23,
+    "N": 33,
+    "Uc": 1,
+    "V": 553
+   },
+   "pairs": 305,
+   "swapped_groups": 610
+  }
+ }
+}

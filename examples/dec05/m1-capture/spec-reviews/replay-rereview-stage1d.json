@@ -1,0 +1,165 @@
+{
+ "verdict": "freeze_ready",
+ "summary": "ANALYSIS-SPEC.md revision 3 (sha256 d9c3501eb4526f16fe34a75b79305a8a95ecfc3e137ec1cb34970ccd54beed35, equal to tag A) has no blocker and no major finding; the only open items are the pending decisions. Stage-1c majors N1 (choice/alt_choice/rescue), N2 (per frequency-block NOT MEASURED, one A2 sentence identical in the three specs) and N3 (EVS_dec_traced INFO only, six hard pins) are closed, and all 16 stage-1c findings and every G finding that concerns this spec are applied. D3-6: all 11 quoted frozen sentences exist word for word in the protocol and plan and no row is misattributed. Regression, re-run by code: all 552 Dec-4 dry-run keys equal dryrun_keys.csv; 3 of 552 keys differ from the batch-merged run as 3.10 says; the two single-cell flips and the 3.5 worked example (4.1348 without the hint, 5.3465 with prev_unit 48372, all-8 margin 2.3496) reproduce; the 17-group audit canary, a fresh cold pass and a fresh strace E parse match the fixtures; fixtures MANIFEST has 23 files with 0 differences; six hard pins and seven INFO pins equal the files on disk; 0 non-ASCII bytes, 0 TODO, tests T1..T27 consecutive. Pending audit is clean: 20 ids, marker form at or before first use, who equal in marker and table, A15 present. Two caveats: first, sibling specs were still being edited, so the sibling findings are a point-in-time snapshot (one minor who mismatch, below) and the contract check should be re-run once they are final; second, a first-pass list of small text items was lost in a context reset and could not be rebuilt, so I report only items re-verified after the reset and none of the lost items touched a number, id or pin as far as the re-run checks show. Uncommitted state: the spec, both siblings and the changed fixtures MANIFEST.json and canary.json must go into the freeze commit together with regenerated pins.json and MANIFEST.json.",
+ "prior_check": [
+  {
+   "review_change": "N1 major: keys npz choice/alt_choice/rescue spelling differs between A and ROLE1",
+   "status": "applied",
+   "note": "A header line 18, 3.6 and T17: choice in {0,-1}, alt_choice int16 first passing alternative or -1, rescue uint8 = choice == -1 and alt_choice >= 1 and margin5 >= 5.0; ROLE1 reads the rescue column; dryrun_keys.csv reproduced by my replay"
+  },
+  {
+   "review_change": "N2 major: three different rules for an invalid or partial frequency",
+   "status": "applied",
+   "note": "4.9 item 0 and A2: per frequency-block NOT MEASURED, other blocks keep contributing; the A2 sentence is identical in ANALYSIS, ROLE1 and LISTEN (sentence-identity script)"
+  },
+  {
+   "review_change": "N3 major: EVS_dec_traced hard pin versus INFO pin",
+   "status": "applied",
+   "note": "6.5 lists six hard pins and the traced decoder and its source as INFO with the reason; pins.json has 6 hard and 7 info pins; ROLE1 3.12 recomputes the six hard pins"
+  },
+  {
+   "review_change": "N4 minor: float32 margin spelling",
+   "status": "applied",
+   "note": "repr(float(x)) of the float64 widening written in 3.6, 6.2, 6.5 and T17; canary.json and dryrun_keys.csv hold that spelling"
+  },
+  {
+   "review_change": "N5 minor: music window count M rounding",
+   "status": "applied",
+   "note": "integer test 2 x (hq + tcx20) >= words with words >= 1 (line 857); printed share is display only; mode_mix.label() compared as a black box"
+  },
+  {
+   "review_change": "N6 minor: T21 claim about ks[11..15] read paths",
+   "status": "applied",
+   "note": "lines 750-752: T21 claims only equal slot decisions with ks[11..15] zeroed in M8LO groups; the LSF solver read path is stated, not denied"
+  },
+  {
+   "review_change": "N7 minor: C5 and C1 must run before replay and labels",
+   "status": "applied",
+   "note": "step 2b runs check C5 and check C1 first; line 134 says only they change what the report computes"
+  },
+  {
+   "review_change": "N8 minor: re-analysis after the 3 h stop unspecified",
+   "status": "applied",
+   "note": "6.4 plus pending A15 (owner): once, idle machine, second report never replaces the first; refusal R11 for attempt 2; A15 row and marker present"
+  },
+  {
+   "review_change": "N9 minor: block never manifested cannot be detected",
+   "status": "applied",
+   "note": "recorded-blocks registry results/session/recorded-blocks.txt (4.9 item 0) and refusal R10"
+  },
+  {
+   "review_change": "N10 minor: C-10 sentence true only for same inputs",
+   "status": "applied",
+   "note": "C-10 sentence identical in the three specs after whitespace normalisation; 3.10 gives 3 differing keys with live causal context, which I reproduced"
+  },
+  {
+   "review_change": "N11 minor: tier names collide with pending ids; late markers",
+   "status": "applied",
+   "note": "line 148-150 convention; first markers A2 line 22, X7 line 86, A3 line 113; scripts found no bare tier, check or refusal id"
+  },
+  {
+   "review_change": "N12 minor: SPREAD_MAX_S owned twice",
+   "status": "applied",
+   "note": "lines 76 and 95: decided by A13 alone, not listed under A11"
+  },
+  {
+   "review_change": "N13 minor: mixed_rx two definitions",
+   "status": "applied",
+   "note": "ROLE1 lines 142-144 quote the ANALYSIS 3.3 definition as a required column"
+  },
+  {
+   "review_change": "N14 minor: block-end tail one or two versus 10 to 12 groups",
+   "status": "applied",
+   "note": "ROLE1 line 342 refers to ANALYSIS 1.4 with 10 to 12 groups; ANALYSIS lines 242, 879, 1430 agree; window_arithmetic.json agrees"
+  },
+  {
+   "review_change": "N15 minor: pin table naming and scheduler.py",
+   "status": "applied",
+   "note": "lines 732-737 and 1285 name the pin tables (ANALYSIS 6.5, ROLE1 3.12, LISTEN 3.1 and 3.5) and one generating script"
+  },
+  {
+   "review_change": "N16 minor: LISTEN not at contract v2",
+   "status": "applied",
+   "note": "LISTEN now has the receiver_m8 pin row in 3.5, the C-10 sentence, A5 row and marker, partial and valid_false refusals (point in time)"
+  },
+  {
+   "review_change": "G1 major rescue fields, G2 mixed_rx, G3 frequency-block consequence, G4 traced decoder pin",
+   "status": "applied",
+   "note": "same fixes as N1, N13, N2 and N3 respectively"
+  },
+  {
+   "review_change": "G6 major: departures from frozen text need numbered amendment requests",
+   "status": "applied",
+   "note": "Departures table lines 1552-1572 with A-1..A-7; 11 of 11 quoted sentences found word for word in protocol and plan; rule that amendments commit before any registered block is opened is line 1399"
+  },
+  {
+   "review_change": "G7 minor: protocol 3 3-point clause has no owner",
+   "status": "applied",
+   "note": "X1 row and line 142: fourth unowned deliverable, report line only, reads not measured without an estimator-alone number"
+  },
+  {
+   "review_change": "G8 minor: condition 5 counts per frequency",
+   "status": "applied",
+   "note": "part of the A2 row and 4.9"
+  },
+  {
+   "review_change": "G11 minor: music caption identical across specs",
+   "status": "applied",
+   "note": "4.4 caption identical (224 characters) in ANALYSIS line 854, ROLE1 line 797 and LISTEN line 543"
+  },
+  {
+   "review_change": "G13 minor: manifest names",
+   "status": "applied",
+   "note": "line 154: session-manifest.json and listen-manifest.json are never called by one name"
+  },
+  {
+   "review_change": "G14 minor: A6 and R7 who",
+   "status": "applied",
+   "note": "ANALYSIS A6 both, ROLE1 R7 both, markers both"
+  },
+  {
+   "review_change": "G16 minor: N3_solved sourcing",
+   "status": "applied",
+   "note": "line 846 and X2 row: listen.n3_solved_sample in the LISTEN report line, outside every sum"
+  },
+  {
+   "review_change": "G18 minor: markers at first use",
+   "status": "applied",
+   "note": "scripted audit: every one of the 20 ids has the exact marker string at or before first application"
+  },
+  {
+   "review_change": "G19 minor: id namespaces",
+   "status": "applied",
+   "note": "line 150: check C1..C13, refusal R1..R11, contract items C-1..C-13 with hyphen, amendment requests A-1.. with hyphen, tiers written tier A1..A3"
+  },
+  {
+   "review_change": "G5, G9, G10, G12, G15, G17 (sibling specs)",
+   "status": "applied",
+   "note": "point-in-time sibling check: LISTEN N_C_MIN rule present; LISTEN no longer has a block-tail 8 to 10 sentence; ROLE1 line 342 fixed; receiver_m8 row cited as 3.5; LISTEN A5 row line 1411 and marker line 1077; LISTEN F.6 holds the plan 8 files sentence"
+  }
+ ],
+ "new_findings": [
+  {
+   "severity": "minor",
+   "section": "LISTEN-SESSION-SPEC L2 and X5 who value versus contract-check-stage1c pending_union",
+   "claim": "Two pending ids carry a different who value in LISTEN than in the stage-1c union: L2 and X5 are owner in the union and both in LISTEN, in the marker and in the table",
+   "evidence": "LISTEN table lines 1391 and 1417 and markers lines 97 and 104 read both; spec-reviews/contract-check-stage1c.json pending_union reads owner for L2 and X5; neither id has a row in ANALYSIS 8.5, so ANALYSIS is not affected",
+   "change": "Orchestrator: decide the single who value for L2 and X5 and make the union and LISTEN agree; no edit to ANALYSIS-SPEC.md"
+  }
+ ],
+ "rechecks": [
+  "Re-run the contract check (C-1..C-13, D3-1..D3-11) once ROLE1-TRUTH-SPEC and LISTEN-SESSION-SPEC are final, because both changed while this review ran",
+  "At the freeze commit regenerate pins.json and all three fixture MANIFEST.json files with the one pin script and re-verify the sha256 of every listed file; MANIFEST.json and canary.json of the analysis fixtures are modified and uncommitted",
+  "Stage 2: tests T1..T27 are not run because no implementation exists; check C9 and the check C1 void-rule injection need the first registered block or a planted bad block",
+  "Confirm after any further edit that the spec sha256 in the freeze commit is the one the sibling specs and fixtures cite, and that 0 non-ASCII bytes and 0 TODO still hold"
+ ],
+ "pending_audit": "Clean. 20 ids in the 8.5 table (A1..A15, X1, X2, X3, X4, X7); each has the exact marker string [PENDING DECISION id: owner|Mythos|both] at or before its first application (A2 line 22, A1 line 47, A13 line 76, A15 line 85, X7 line 86, A3 line 113); who equal in marker and table for all 20 (owner 12: A1 A2 A3 A7 A9 A11 A12 A14 A15 X1 X4 X7; Mythos 4: A4 A8 A10 X2; both 4: A5 A6 A13 X3); every row has question, recommendation, cost of each option and depends-on; ids equal the stage-1c union for A1..A14, X1..X4 and X7, A6 is both here and in ROLE1 R7 (the union had owner), A15 is new in stage 1d and present in the table and in ROLE1; the header says a frozen spec has that table empty; only mismatch is LISTEN L2 and X5 (both) against the union (owner).",
+ "escalate": [
+  "Owner decisions with recommendation applied: A1 literal cutoff t_ref + D, A2 blocks, session, night and per-frequency NOT MEASURED rule, A3 clock checks stay after analysis pieces are committed, A7 never analyse while recording, A9 airtime denominator, A11 drift and analyst constants, A12 edge windows excluded, A14 live accept rule LA top candidate only, A15 one idle-machine re-analysis after the 3 h stop with the first report kept, X1 owners for the unowned deliverables, X4 read-out rule RR is a report sentence only, X7 disk 47 GB free against 52 GB and schedule",
+  "Both owner and Mythos: A5 (0.17 percent sealed-TEST bound is not transferred to the live gate), A6 (eight-column margin threshold 5.0), A13 (void rule of check C1 spread), X3 (scope of the M8 gate)",
+  "Mythos: A4 (honest music caption), A8 (R_complete context rule), A10 (per-word-class N1 only as labelled imputation), X2 (N3_committer = 0, N3_solved a sample)",
+  "Amendment requests A-1 to A-7 of the Departures table (ANALYSIS 8.5) must be committed before any registered block is opened; docs/M1-protocol-2026-12-05.md and docs/M1-capture-plan-2026-12-05.md were not edited by this review",
+  "Orchestrator: settle the who value of LISTEN L2 and X5 (union owner, LISTEN both)"
+ ],
+ "evidence_file": "/tmp/claude-0/s/620788846405/scratchpad/rereview-analysis-1d/EVIDENCE-REREVIEW-1D.txt"
+}

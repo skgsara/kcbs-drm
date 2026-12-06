@@ -1,0 +1,787 @@
+{
+ "both_covered_counters": 341,
+ "units": {
+  "u1": 605,
+  "u1c": 605,
+  "u2_alone": 617,
+  "u2": 617,
+  "soft": 633
+ },
+ "groups": {
+  "u1": 176,
+  "u1c": 176,
+  "u2": 183,
+  "soft": 189
+ },
+ "per_receiver_units": {
+  "jl1edu-6140-20261204T222105Z": 128,
+  "edo-6140-20261204T220757Z": 547
+ },
+ "per_receiver_groups": {
+  "jl1edu-6140-20261204T222105Z": 33,
+  "edo-6140-20261204T220757Z": 156
+ },
+ "gained_over_u1": 28,
+ "gained_over_u1c": 28,
+ "gained_over_u2": 16,
+ "hard_pool_gained_over_u1": 12,
+ "soft_only_over_u1_and_u2": 16,
+ "gained_over_u1_with_bytes_new_to_both_cold_dumps": 16,
+ "soft_only_with_bytes_new_to_both_cold_dumps_and_hard_pool": 12,
+ "groups_gained_over_u1": 13,
+ "groups_gained_over_u2": 6,
+ "conflicts": {
+  "u1_between_receivers": 0,
+  "u1c_between_receivers": 0,
+  "u2_vs_u1_or_between_runs": 0,
+  "soft_vs_u1_or_between_runs": 0,
+  "soft_coordinate_carrying_other_bytes_than_u1": 0
+ },
+ "gained_bytes_already_at_another_u1_coordinate": 0,
+ "gained_units_whose_bytes_are_in_either_receivers_own_data": 0,
+ "per_run": {
+  "left-jl": {
+   "soft_units": 629,
+   "soft_gained_over_u1": 24,
+   "soft_conflicts_with_u1": 0,
+   "hard_pool_units": 616,
+   "hard_pool_gained_over_u1": 11,
+   "soft_gained_over_hard_pool": 13
+  },
+  "left-edo": {
+   "soft_units": 630,
+   "soft_gained_over_u1": 25,
+   "soft_conflicts_with_u1": 0,
+   "hard_pool_units": 616,
+   "hard_pool_gained_over_u1": 11,
+   "soft_gained_over_hard_pool": 14
+  }
+ },
+ "ratio_over_u1": 0.04628099173553719,
+ "ratio_over_u1c": 0.04628099173553719,
+ "ratio_over_u2": 0.02593192868719611,
+ "ratio_hard_pool_over_u1": 0.019834710743801654,
+ "ratio_soft_only_over_u1": 0.026446280991735537,
+ "ratio_soft_only_fresh_over_u1": 0.019834710743801654,
+ "ratio_groups_over_u1": 0.07386363636363637,
+ "gained_coordinates": [
+  [
+   44407073,
+   2
+  ],
+  [
+   44407075,
+   1
+  ],
+  [
+   44407076,
+   1
+  ],
+  [
+   44407076,
+   2
+  ],
+  [
+   44407079,
+   1
+  ],
+  [
+   44407079,
+   2
+  ],
+  [
+   44407080,
+   0
+  ],
+  [
+   44407080,
+   1
+  ],
+  [
+   44407080,
+   2
+  ],
+  [
+   44407082,
+   1
+  ],
+  [
+   44407109,
+   1
+  ],
+  [
+   44407126,
+   1
+  ],
+  [
+   44407127,
+   0
+  ],
+  [
+   44407135,
+   1
+  ],
+  [
+   44407201,
+   0
+  ],
+  [
+   44407201,
+   1
+  ],
+  [
+   44407201,
+   2
+  ],
+  [
+   44407203,
+   1
+  ],
+  [
+   44407254,
+   2
+  ],
+  [
+   44407287,
+   0
+  ],
+  [
+   44407323,
+   1
+  ],
+  [
+   44407323,
+   2
+  ],
+  [
+   44407365,
+   0
+  ],
+  [
+   44407365,
+   1
+  ],
+  [
+   44407365,
+   2
+  ],
+  [
+   44407375,
+   0
+  ],
+  [
+   44407375,
+   1
+  ],
+  [
+   44407375,
+   2
+  ]
+ ],
+ "soft_only_coordinates": [
+  [
+   44407075,
+   1
+  ],
+  [
+   44407080,
+   0
+  ],
+  [
+   44407080,
+   1
+  ],
+  [
+   44407080,
+   2
+  ],
+  [
+   44407126,
+   1
+  ],
+  [
+   44407127,
+   0
+  ],
+  [
+   44407201,
+   0
+  ],
+  [
+   44407201,
+   1
+  ],
+  [
+   44407201,
+   2
+  ],
+  [
+   44407254,
+   2
+  ],
+  [
+   44407287,
+   0
+  ],
+  [
+   44407323,
+   1
+  ],
+  [
+   44407323,
+   2
+  ],
+  [
+   44407375,
+   0
+  ],
+  [
+   44407375,
+   1
+  ],
+  [
+   44407375,
+   2
+  ]
+ ],
+ "soft_only_fresh_coordinates": [
+  [
+   44407075,
+   1
+  ],
+  [
+   44407080,
+   0
+  ],
+  [
+   44407080,
+   1
+  ],
+  [
+   44407080,
+   2
+  ],
+  [
+   44407127,
+   0
+  ],
+  [
+   44407201,
+   0
+  ],
+  [
+   44407201,
+   1
+  ],
+  [
+   44407201,
+   2
+  ],
+  [
+   44407254,
+   2
+  ],
+  [
+   44407287,
+   0
+  ],
+  [
+   44407323,
+   1
+  ],
+  [
+   44407375,
+   0
+  ]
+ ],
+ "bootstrap": {
+  "point": 0.04628099173553719,
+  "lo": 0.02040816326530612,
+  "hi": 0.08108893777498424,
+  "blocks": 7,
+  "resamples": 2000,
+  "seed": 20261205,
+  "usable": 2000
+ },
+ "bootstrap_soft_only": {
+  "point": 0.026446280991735537,
+  "lo": 0.01532033426183844,
+  "hi": 0.04265719644169601,
+  "blocks": 7,
+  "resamples": 2000,
+  "seed": 20261205,
+  "usable": 2000
+ },
+ "bootstrap_hard_pool": {
+  "point": 0.019834710743801654,
+  "lo": 0.0031580881002241084,
+  "hi": 0.04213401994843161,
+  "blocks": 7,
+  "resamples": 2000,
+  "seed": 20261205,
+  "usable": 2000
+ },
+ "bootstrap_soft_only_fresh": {
+  "point": 0.019834710743801654,
+  "lo": 0.011418578478947694,
+  "hi": 0.03009100016697277,
+  "blocks": 7,
+  "resamples": 2000,
+  "seed": 20261205,
+  "usable": 2000
+ },
+ "kill_statement": "gain over the union +4.63% (95% block-bootstrap interval +2.04% to +8.11%): below the pre-registered +10%, so the kill condition is MET (soft combining dropped as a coverage lever)",
+ "rows": {
+  "left-jl": {
+   "rows": 258,
+   "both_receivers_decoded_a_packet": 258,
+   "only_one_receiver_decoded_a_packet": 0,
+   "neither_receiver_decoded_a_packet": 0,
+   "left_packets": 797,
+   "left_dus": 137,
+   "right_packets": 915,
+   "right_dus": 196,
+   "hard_pool_packets": 1008,
+   "hard_pool_dus": 239,
+   "soft_output_packets": 1032,
+   "soft_output_dus": 258,
+   "soft_candidate_rows": 258,
+   "soft_candidate_packets": 1031,
+   "soft_candidate_dus": 257,
+   "native_rows_left": 1332,
+   "native_rows_right": 2993,
+   "pairs": 258,
+   "tested": 258
+  },
+  "left-edo": {
+   "rows": 258,
+   "both_receivers_decoded_a_packet": 258,
+   "only_one_receiver_decoded_a_packet": 0,
+   "neither_receiver_decoded_a_packet": 0,
+   "left_packets": 915,
+   "left_dus": 196,
+   "right_packets": 797,
+   "right_dus": 137,
+   "hard_pool_packets": 1008,
+   "hard_pool_dus": 239,
+   "soft_output_packets": 1032,
+   "soft_output_dus": 258,
+   "soft_candidate_rows": 258,
+   "soft_candidate_packets": 1031,
+   "soft_candidate_dus": 257,
+   "native_rows_left": 2993,
+   "native_rows_right": 1332,
+   "pairs": 258,
+   "tested": 258
+  }
+ },
+ "skip_reasons": {
+  "left-jl": {},
+  "left-edo": {}
+ },
+ "row_statuses": {
+  "left-jl": {
+   "hard_pool": 239,
+   "soft_gain": 19
+  },
+  "left-edo": {
+   "hard_pool": 239,
+   "soft_gain": 19
+  }
+ },
+ "soft_decoded_rows": {
+  "left-jl": 258,
+  "left-edo": 258
+ },
+ "row_level_soft_gain_rows": {
+  "left-jl": 19,
+  "left-edo": 19
+ },
+ "row_level_soft_gain_detail": {
+  "left-jl": [
+   [
+    15,
+    1983,
+    [
+     2
+    ],
+    "dfbe6eff32fc1f78538bfcae2ad7d20923fa195b44e9954fe5ecb775372ec11d"
+   ],
+   [
+    25,
+    1993,
+    [
+     2
+    ],
+    "041dd3684876d9441731ada7d2ec840eb1b4cbf435a2d072b88b9527d7ddaa53"
+   ],
+   [
+    29,
+    1997,
+    [
+     3
+    ],
+    "d76152262e1f4c346e18a21657b306b829da1cccf266046e14fc81cbc79fab14"
+   ],
+   [
+    30,
+    1998,
+    [
+     1
+    ],
+    "6202d96c9aa0e1d971c7ea9f5fef356d9801d326a10853a837759d18f4fc08c9"
+   ],
+   [
+    31,
+    1999,
+    [
+     2
+    ],
+    "8fec961cb066d99cf13b824ee8eddcdafdd34ae3ec2043698181be09adf27a2d"
+   ],
+   [
+    153,
+    2121,
+    [
+     1
+    ],
+    "e3f1b64919db8b2084cfc0aaef46b4dbcafbe6039fbf6895f73ba08839e8540e"
+   ],
+   [
+    170,
+    2138,
+    [
+     0,
+     2,
+     3
+    ],
+    "bde9233ce525776c941431930b0938bcb3dc3df88d60780a337eba90f0c03e56"
+   ],
+   [
+    387,
+    2355,
+    [
+     0
+    ],
+    "6b273e94d27566e3fc2fb26641c402985f93007133ead93cf018cfdaa30ee7b3"
+   ],
+   [
+    390,
+    2358,
+    [
+     0,
+     1
+    ],
+    "59f5d1c02703ee7b04930350229e0f9f4bde8c66ef1b0491159aca11eb3780f5"
+   ],
+   [
+    391,
+    2359,
+    [
+     0
+    ],
+    "d0c380f76184e974dd70b4501cee47aff3d6be80a5a734c6131be2889c2bb146"
+   ],
+   [
+    392,
+    2360,
+    [
+     1
+    ],
+    "d9b685cf859cfdc033a18effd691947f798aa170c530e28133ca681c54d177c5"
+   ],
+   [
+    393,
+    2361,
+    [
+     0
+    ],
+    "528d5cbb13ac3990469ea4af4c36f0be4f08d672e49503bf2c3829dec961e3e6"
+   ],
+   [
+    394,
+    2362,
+    [
+     0
+    ],
+    "2414fe2c201a4f7762bc005a96b11d197d14abd42a9ca5fda4a52676d4d63c7a"
+   ],
+   [
+    553,
+    2521,
+    [
+     3
+    ],
+    "c65d57045fbdca286315e47a947ebc032105ff380c44e61f6a744c87490f4778"
+   ],
+   [
+    624,
+    2592,
+    [
+     0
+    ],
+    "94e26ccabb536b3c5826837874a2aea8e90a822556af64b73865525b55093e32"
+   ],
+   [
+    630,
+    2598,
+    [
+     0
+    ],
+    "317b8a833747a888834252b51a96d7fdf39a48b3b1737f47aa740fb13fe3190e"
+   ],
+   [
+    650,
+    2618,
+    [
+     0,
+     1
+    ],
+    "b98e6f9bd9e31655fab66f1bcb8771d4d4fe41df74ef45421cd8c42c68f6d882"
+   ],
+   [
+    759,
+    2727,
+    [
+     0,
+     2
+    ],
+    "6aa5b3c256dda4266c4511a20ec1dcf16e765db4a625c73d5426ab6b7d9ac925"
+   ],
+   [
+    914,
+    2882,
+    [
+     0
+    ],
+    "c2d19091eda0474edb67e459cee4446b76362ed02d3d70c01895b315efe443d1"
+   ]
+  ],
+  "left-edo": [
+   [
+    1983,
+    15,
+    [
+     2
+    ],
+    "dfbe6eff32fc1f78538bfcae2ad7d20923fa195b44e9954fe5ecb775372ec11d"
+   ],
+   [
+    1993,
+    25,
+    [
+     2
+    ],
+    "041dd3684876d9441731ada7d2ec840eb1b4cbf435a2d072b88b9527d7ddaa53"
+   ],
+   [
+    1997,
+    29,
+    [
+     3
+    ],
+    "d76152262e1f4c346e18a21657b306b829da1cccf266046e14fc81cbc79fab14"
+   ],
+   [
+    1998,
+    30,
+    [
+     1
+    ],
+    "6202d96c9aa0e1d971c7ea9f5fef356d9801d326a10853a837759d18f4fc08c9"
+   ],
+   [
+    1999,
+    31,
+    [
+     2
+    ],
+    "8fec961cb066d99cf13b824ee8eddcdafdd34ae3ec2043698181be09adf27a2d"
+   ],
+   [
+    2121,
+    153,
+    [
+     1
+    ],
+    "e3f1b64919db8b2084cfc0aaef46b4dbcafbe6039fbf6895f73ba08839e8540e"
+   ],
+   [
+    2138,
+    170,
+    [
+     0,
+     2,
+     3
+    ],
+    "bde9233ce525776c941431930b0938bcb3dc3df88d60780a337eba90f0c03e56"
+   ],
+   [
+    2355,
+    387,
+    [
+     0
+    ],
+    "6b273e94d27566e3fc2fb26641c402985f93007133ead93cf018cfdaa30ee7b3"
+   ],
+   [
+    2358,
+    390,
+    [
+     0,
+     1
+    ],
+    "59f5d1c02703ee7b04930350229e0f9f4bde8c66ef1b0491159aca11eb3780f5"
+   ],
+   [
+    2359,
+    391,
+    [
+     0
+    ],
+    "d0c380f76184e974dd70b4501cee47aff3d6be80a5a734c6131be2889c2bb146"
+   ],
+   [
+    2360,
+    392,
+    [
+     1
+    ],
+    "d9b685cf859cfdc033a18effd691947f798aa170c530e28133ca681c54d177c5"
+   ],
+   [
+    2361,
+    393,
+    [
+     0
+    ],
+    "528d5cbb13ac3990469ea4af4c36f0be4f08d672e49503bf2c3829dec961e3e6"
+   ],
+   [
+    2362,
+    394,
+    [
+     0
+    ],
+    "2414fe2c201a4f7762bc005a96b11d197d14abd42a9ca5fda4a52676d4d63c7a"
+   ],
+   [
+    2521,
+    553,
+    [
+     3
+    ],
+    "c65d57045fbdca286315e47a947ebc032105ff380c44e61f6a744c87490f4778"
+   ],
+   [
+    2592,
+    624,
+    [
+     0
+    ],
+    "94e26ccabb536b3c5826837874a2aea8e90a822556af64b73865525b55093e32"
+   ],
+   [
+    2598,
+    630,
+    [
+     0
+    ],
+    "317b8a833747a888834252b51a96d7fdf39a48b3b1737f47aa740fb13fe3190e"
+   ],
+   [
+    2618,
+    650,
+    [
+     0,
+     1
+    ],
+    "b98e6f9bd9e31655fab66f1bcb8771d4d4fe41df74ef45421cd8c42c68f6d882"
+   ],
+   [
+    2727,
+    759,
+    [
+     0,
+     2
+    ],
+    "6aa5b3c256dda4266c4511a20ec1dcf16e765db4a625c73d5426ab6b7d9ac925"
+   ],
+   [
+    2882,
+    914,
+    [
+     0
+    ],
+    "c2d19091eda0474edb67e459cee4446b76362ed02d3d70c01895b315efe443d1"
+   ]
+  ]
+ },
+ "row_level_soft_gain_rows_with_assigned_coordinate": {
+  "left-jl": 10,
+  "left-edo": 11
+ },
+ "a1_rows": {
+  "left-jl": null,
+  "left-edo": null
+ },
+ "a1_row_level_soft_gain_rows": {
+  "left-jl": 0,
+  "left-edo": 0
+ },
+ "attempts": 516,
+ "controls": {
+  "block_minus1": {
+   "units_with_new_bytes": 0,
+   "units_new_coordinate": 0,
+   "coordinates": [],
+   "attempts": 516,
+   "soft_gain_rows": 0,
+   "valid_candidate_rows": 0,
+   "identical_to_hard_pool_dump": [
+    true,
+    true
+   ],
+   "skip_reasons": {}
+  },
+  "block_plus1": {
+   "units_with_new_bytes": 0,
+   "units_new_coordinate": 0,
+   "coordinates": [],
+   "attempts": 516,
+   "soft_gain_rows": 0,
+   "valid_candidate_rows": 0,
+   "identical_to_hard_pool_dump": [
+    true,
+    true
+   ],
+   "skip_reasons": {}
+  },
+  "cell_minus1": {
+   "units_with_new_bytes": 0,
+   "units_new_coordinate": 0,
+   "coordinates": [],
+   "attempts": 516,
+   "soft_gain_rows": 0,
+   "valid_candidate_rows": 0,
+   "identical_to_hard_pool_dump": [
+    true,
+    true
+   ],
+   "skip_reasons": {}
+  },
+  "cell_plus1": {
+   "units_with_new_bytes": 0,
+   "units_new_coordinate": 0,
+   "coordinates": [],
+   "attempts": 516,
+   "soft_gain_rows": 0,
+   "valid_candidate_rows": 0,
+   "identical_to_hard_pool_dump": [
+    true,
+    true
+   ],
+   "skip_reasons": {}
+  }
+ }
+}

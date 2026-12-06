@@ -1,0 +1,71 @@
+EVIDENCE - stage 1d independent re-review of ANALYSIS-SPEC.md (revision 3)
+Spec: /home/user/kcbs-drm/examples/dec05/m1-capture/ANALYSIS-SPEC.md
+sha256 (re-computed at the end of the review): d9c3501eb4526f16fe34a75b79305a8a95ecfc3e137ec1cb34970ccd54beed35 (equals the tag A hash given in the task)
+Branch claude/tender-bell-x2xnof. No tracked file was edited, nothing was committed. Scratch only under this directory.
+
+0. HONEST NOTE ON SCOPE
+- The first pass of this review ended with a list of small text-level items (called m1 to m13 in my working notes). The text of that list did not survive a context reset and I could not rebuild it from the transcript (the reasoning was not stored). I did not invent replacements.
+- Everything below was re-run or re-read after the reset. None of the numbers, ids, pins or fixtures below depends on the lost list.
+- The verdict rests on what is listed here: no blocker, no major. The only items I can still state as concrete are the two sibling who-mismatches in section 6.
+
+1. STAGE-1C FINDINGS (replay-rereview-stage1c.json, N1..N16) - checked against the working-tree spec
+N1 major choice/alt_choice: applied. Header line 18 and 3.6 (lines 547-549, 618): choice in {0,-1}, alt_choice = first j in 1..5 with f_j == 0 else -1, rescue = choice == -1 and alt_choice >= 1 and margin5 >= 5.0; T17 (line 1281) tests the three fields on random keys. Contract fixture dryrun_keys.csv carries the same columns.
+N2 major refusal granularity: applied. 4.9 item 0 and A2 row: per frequency-block NOT MEASURED, other blocks of the frequency keep contributing, recorded-blocks registry (line 117) and R10; the ROLE1 text on the same point was compared by a sentence-identity script (a2sent.py): identical A2 sentence in the three specs.
+N3 major traced decoder pin: applied. 6.5 (lines 1212-1220): six hard pins, EVS_dec_traced and decoder_traced.c are INFO only with the reason; pins.json hard_pins = 6 files, info_only = 7 files; ROLE1 3.12 says it recomputes the six hard pins.
+N4 float spelling: applied. Line 1137, 1236 and T17: repr(float(x)) of the float64 widening; canary.json and dryrun_keys.csv hold that spelling (checked by code).
+N5 M count: applied. Line 857: integer test 2 x (hq + tcx20) >= words with words >= 1; mode_mix.label() read as a black box and compared (identical on the fixture data).
+N6 T21 claim: applied. Lines 750-752: T21 now only claims equal slot decisions with ks[11..15] zeroed in M8LO groups; the other read path (hidden-role LSF solver) is stated, not claimed away.
+N7 steps 2b: applied. Step 2b (line 122): check C5 and check C1 first; line 134 says only C1 and C5 change what the report computes.
+N8 3 h stop: applied. 6.4 and pending A15 (table line 1545; marker line 85): once, idle machine, second report never replaces the first, aggregate_blocks reads the first only; refusal R11 for attempt 2.
+N9 registry: applied. results/session/recorded-blocks.txt appended by start_block.sh (4.9 item 0); R10 refuses a registry entry without a manifest.
+N10 C-10 sentence: applied. Sentence identity script (c10.py) on whitespace-normalised text: identical in the three specs; the 3-group difference with the live causal context is stated (3.10; I re-ran it: 3 of 552 keys differ from the batch-merged run).
+N11 ids and markers: applied. Line 148-150: tiers always written tier A1..A3, pending ids only inside the marker; first markers A2 line 22, X7 line 86, A3 line 113, all before the first application; script found no bare tier, check or refusal id.
+N12 SPREAD_MAX_S: applied. Lines 76 and 95: decided by A13 alone; A11 row does not list it.
+N13 mixed_rx: applied. ROLE1 lines 142-144 quote the ANALYSIS 3.3 definition, required column, refusal missing_column_mixed_rx.
+N14 block end: applied. ROLE1 line 342 refers to the S7 tail of ANALYSIS 1.4, 10 to 12 groups; ANALYSIS lines 242, 879, 1430 agree.
+N15 pin table naming: applied. Lines 732, 736-737, 1285 name the pin tables (ANALYSIS 6.5 plus LISTEN 3.1 and 3.5, ROLE1 3.12) and the one generating script.
+N16 LISTEN at contract v2: applied (point in time). LISTEN has the receiver_m8 pin row in 3.5, the C-10 sentence, the A5 row (line 1411) and marker (line 1077), refusals for valid_false and partial blocks.
+
+2. CONTRACT-CHECK FINDINGS (contract-check-stage1c.json, G1..G19) concerning this spec
+G1 rescue fields: applied (as N1). G2 mixed_rx: applied (3.3 definition, ROLE1 quotes it). G3 frequency-block consequence: applied (A2 text identical in the three specs). G4 traced decoder: applied (as N3).
+G5 LISTEN N_C_MIN: sibling only; LISTEN lines 61, 109, 654-655 carry N_C_MIN = 20 and the NOT_MEASURED line. Not an ANALYSIS item.
+G6 Departures table: applied. Table at lines 1552-1572 with amendment requests A-1..A-7; 11 quoted frozen sentences all found word for word (see section 3).
+G7 3-point clause: applied. X1 row (line 1546) names it as a fourth unowned deliverable, a report line, not a gate; line 142.
+G8 condition 5 per frequency: applied. Part of the A2 row (per-frequency reading of the condition 5 counts).
+G9 LISTEN tail: sibling; the only 8-to-10 left in LISTEN is the estimator trial count (L2), not the block tail. G10 ROLE1 tail: applied (see N14).
+G11 caption: applied. The 4.4 sentence (Music figures cover well-received music only: ... music windows qualified.) is byte-identical (224 characters after whitespace normalisation) in ANALYSIS line 854, ROLE1 line 797 and LISTEN line 543.
+G12 receiver_m8 row citation: applied (ROLE1 line 230 and LISTEN line 289 say 3.5).
+G13 manifest names: applied. Line 154: the two manifests are never called by one name; full file names used (grep of manifest wording found no bare use).
+G14 A6/R7 who: applied. ANALYSIS A6 both, ROLE1 R7 both, markers both.
+G15 LISTEN A5: applied (row line 1411, marker line 1077).
+G16 N3_solved: applied. Line 846: listen.n3_solved_sample in the LISTEN report line, outside every sum; X2 row.
+G17 LISTEN plan 8 custody sentence: sibling; not re-read in full. G18 markers at first use: applied (see section 5). G19 id namespaces: applied (line 150: checks written check C1..C13, refusals refusal R1..R11, contract items C-1..C-13 with hyphen, amendment requests A-1..).
+
+3. D3-1..D3-11 AND C-1..C-13 AGAINST THE SIBLINGS
+- D3-6: quotes.py checked every quoted frozen sentence of the Departures table against docs/M1-protocol-2026-12-05.md and docs/M1-capture-plan-2026-12-05.md (normalised only for the three ASCII substitutions the table itself declares): 11 of 11 found word for word; each row is attributed to the right document and section; the ROLE1 section 11.1 and LISTEN appendix rows quote the same sentences. No misattribution.
+- D3-2 (mixed_rx), D3-3 (refusal ids), D3-9 (panel attempt 2): cross-references checked with scripts: all ANALYSIS section references in ROLE1 (67) and LISTEN (71) point to existing headings, all ROLE1 and LISTEN references inside ANALYSIS point to existing headings; cited tests T8, T12, check C2, refusals exist.
+- C-1..C-13: C-10 identical; A2 identical; A4 caption identical; pin tables generated by one script (stated in the three specs); choice/alt_choice/rescue fields agree in the three specs (keys fields read by ROLE1 3.1 and LISTEN keys table); mixed_rx agrees; block tail 10 to 12 agrees; refusal names for valid_false, partial, legacy_choice, missing_column_mixed_rx agree.
+- Mismatches found (point in time, siblings were still being edited): see section 6.
+
+4. REGRESSION PASS (code run, not read)
+- Dec-4 dry run, independent replay with the pinned scheduler and group store (black boxes): all 552 keys equal dryrun_keys.csv (choice, alt_choice, rescue, margins as repr of the float64 widening); status table (dryrun_table_4_8.csv), words, histograms, share20, R23, R23_8 and mixed_rx reproduced.
+- 3 of 552 keys differ from the batch-merged run (3.10 text says 3; fixture merged_pair_comparison_3_10.json agrees); two single-cell accept flips reproduced (flips.py); the 3.5 worked example reproduced: counter 44406392 margin_bytes0_11 4.1348 without the hint and 5.3465 with prev_unit 48372, all-8 margin 2.3496; counter 44406094 margin 6.708 either way (hint.py).
+- 17-group audit canary run fresh (canary17.py): matches canary.json. Fresh cold pass and fresh strace timing pass on the canary cell: output hashes equal the fixture; E parse (parseE.py) hash equals timing_E.csv.
+- Window arithmetic (window_arithmetic.json): 250 counters per 300 s window, T(c) = 1795934381232 + 1200*(c-44000000) ms, last window loses 10 to 12 counters: consistent with lines 242, 879, 1430.
+- Fixtures MANIFEST.json (results/spec-evidence/analysis): 23 files, 0 missing, 0 sha256 differences (re-run at the end). The listen (32) and role1 (34) manifests also verified earlier in the session.
+- pins.json: six hard pins equal the files on disk and appear in the spec; seven INFO pins equal the files on disk (five are named by path in the spec with the values in pins.json under info_only; the two traced-decoder values are also written in the spec).
+- Text hygiene: 0 non-ASCII bytes, 0 TODO, 0 tabs. Tests T1..T27 consecutive, none cited above T27. Amendment requests A-1..A-7 all present.
+- Git state: ANALYSIS-SPEC.md, the two sibling specs and several fixture files are modified and uncommitted; the freeze commit must contain them together with regenerated MANIFEST.json and pins.json.
+
+5. PENDING AUDIT
+- 20 ids in the 8.5 table: A1..A15, X1, X2, X3, X4, X7; every id has one marker form [PENDING DECISION <id>: owner|Mythos|both] at or before its first application; who values: markers = table for all 20 (table: owner 12 = A1 A2 A3 A7 A9 A11 A12 A14 A15 X1 X4 X7; Mythos 4 = A4 A8 A10 X2; both 4 = A5 A6 A13 X3; marker occurrences in the text: owner 36, both 9, Mythos 7); no id appears with two different who values.
+- Against the stage-1c union: A1..A14, X1..X4, X7 equal; A6 is both here and in ROLE1 R7 (the union had owner, finding G14 asked for one value; now one value); A15 is new in stage 1d and is in the table and in ROLE1 (row and marker); LISTEN has no A15 row (not required: LISTEN reads session-manifest.json, ANALYSIS 4.9 item 9).
+- Each table row has question, recommendation, cost of each option and depends-on; the sentence that a frozen spec has that table empty is in the header.
+
+6. SIBLING MISMATCHES (ids and who) at the time of the review
+- LISTEN-SESSION-SPEC L2: table line 1391 and marker line 97 say both; contract-check-stage1c pending_union says owner.
+- LISTEN-SESSION-SPEC X5: table line 1417 and marker line 104 say both; pending_union says owner.
+- Neither id has a row in ANALYSIS 8.5; so the question is which value the orchestrator union should hold, not an ANALYSIS edit.
+
+7. NOT RUN
+- Stage-2 tests T1..T27 (no implementation exists); check C9 and the check C1 void-rule injection (need the first registered block or a planted bad block); no registered data; no re-run of the full contract check script on the final siblings (they were still changing).

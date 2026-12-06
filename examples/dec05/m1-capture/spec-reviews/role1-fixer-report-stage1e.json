@@ -1,0 +1,69 @@
+{
+ "spec_path": "/home/user/kcbs-drm/examples/dec05/m1-capture/ROLE1-TRUTH-SPEC.md",
+ "sha256": "3c2a447cb40b73a1698338bba721affe40ae0b32f8836a7247c5a8d703224174",
+ "lines": 1431,
+ "applied": [
+  {
+   "finding": "role1 idx0: blocks_measured.m undefined",
+   "where": "3.1 (after the reasons sentence of the per-block validity paragraph); pointer added in 3.8 key list",
+   "how": "Added: m = number of blocks of session-manifest.json whose block manifest lists the frequency; n = those measured for it (valid=true, partial=false, none of the reasons listed below); a block whose manifest does not list the frequency is in neither. Same definition as ANALYSIS 4.9 item 0. 3.8 now reads blocks_measured ({n, m}, defined in 3.1). The shared D3-3 sentence is left untouched."
+  },
+  {
+   "finding": "role1 idx1: no refusal reason for outputs/sidecar hash mismatch",
+   "where": "3.1 refusal paragraph and the units_<kHz>.json (sidecar) bullet",
+   "how": "Stated that manifest_mismatch (exit 2) also covers the outputs check (keys and units npz against report.json outputs) and the sidecar check (units npz against npz_sha256). Added the same pointer at the end of the sidecar bullet. No new check was added."
+  },
+  {
+   "finding": "role1 idx2: block_not_in_manifest frequency clause unsatisfiable",
+   "where": "3.1 refusal paragraph",
+   "how": "Reworded: block_not_in_manifest on a block directory not in session-manifest.json, or on a frequency in a block's report.json that the manifest of that block does not list. States that session-manifest.json carries no frequency and that the frequencies are read from the block manifest (ANALYSIS 4.9 item 0)."
+  },
+  {
+   "finding": "role1 idx3: near_fill has no field list; byte-position source does not exist",
+   "where": "3.8 key list (near_fill) and 3.8 table-source sentence",
+   "how": "near_fill is now a list (matching the fixtures, where it is [] in every dev row and variant), one entry per block with 12-15 bytes equal to 0xBB in an NF group: counter, phase, fill_bytes, differing_positions. Positions are computed by the audit from the units; status_<kHz>.csv has no such column. Moved the near-fill list out of the status-csv sources into the JSON-key sources (with the rescue list and the anomalies). Positions kept, not dropped."
+  },
+  {
+   "finding": "role1 idx4: TS20 vs FB1 negation",
+   "where": "6.10 test TS20",
+   "how": "Reworded to: forbidden words of W2 absent outside the one negation of FB1 (\"no reading of it as error-free is permitted\"). Checked in sentences_dev.json: error-free occurs only in the 6 FB1 negations, and no other W2 word occurs."
+  },
+  {
+   "finding": "role1 idx5 and contract-check F9 third nit: X1 and R3 not in ANALYSIS 8.5",
+   "where": "11.1, sentence added after the table",
+   "how": "Added: \"Rows X1 and R3 are local no-departure notes of this spec and are not in the table of ANALYSIS-SPEC 8.5.\" Nothing was added to ANALYSIS."
+  },
+  {
+   "finding": "role1 idx6: training-contamination wording (1.4, Q5, 7.0)",
+   "where": "1.4 (Training contamination sentence), section 9 Q5 (inside the A5 parenthesis), 7.0 (paragraph after the fixture table)",
+   "how": "Each now carries 'the text model was trained on general Korean text plus the two DEV captures; overlap with the 1,782 sealed-TEST groups is not verified'. Removed the Mythos-advice and 'unknown to this spec' wording of 1.4, and the 'v1 model trained on DEV text' wording of 7.0 (now 'the two DEV runs are therefore in-sample, optimistic'). The A5 marker is unchanged. C-10 sentence and rendered sentences are untouched."
+  },
+  {
+   "finding": "role1 idx8: rename no_rescue_float64_literal_rounds_up",
+   "where": "fixture results/spec-evidence/role1/rescue_cases.json",
+   "how": "Renamed to rescue_float64_literal_rounds_up (expected_rescue 1, float32 value 5.0). The old name occurred nowhere else: not in this spec, the other two specs, or any fixture or manifest. The spec-review JSONs that quote it are historical records and were not edited."
+  },
+  {
+   "finding": "contract-check F3: X3 idle-provenance sentence",
+   "where": "11.1, X3 row, applied-here cell",
+   "how": "Appended the F3 sentence: idle-provenance groups have no margin (+inf by the module, accepted without one) and are M8-usable by contract C-4; 0 idle groups on the Dec-4 pair; if the owner reads the sentence literally, idle groups are concealed and the wrapper test T21 changes one line. Wrote 'T21 of ANALYSIS-SPEC' because T21 is an ANALYSIS test. Checked the 0 idle groups on Dec-4: status_dec4merged.csv has strata M8HI 495 and M8LO 11 and no I; keys_dec4merged.csv has 0 infinite margin8."
+  },
+  {
+   "finding": "MANIFEST.json and fixture hashes after the edits",
+   "where": "results/spec-evidence/role1/MANIFEST.json",
+   "how": "Updated the rescue_cases.json entry (bytes 5169 -> 5166, sha256 8fe047b2c39ad69142e69f91dc63c573650736025fd4926f67aad1e886351d85). Re-hashed all 32 listed files: 32 ok, 0 bad, none extra on disk."
+  }
+ ],
+ "not_applied": [
+  {
+   "finding": "contract-check: change every mention of 'A-1 to A-7' to 'A-1 to A-8'",
+   "reason": "ROLE1-TRUTH-SPEC.md contains no 'A-1 to A-7' range, and no 'A-7' or 'A-8' at all (grep). It names only the requests that concern it (A-1 and A-2 in Q11, 11.1 and the section 11 header) and generic 'A-1, A-2, ...' pointers. Those are not the range, so there was nothing to change."
+  },
+  {
+   "finding": "role1 idx7: LISTEN 3.5 pin list",
+   "reason": "Assigned to the LISTEN fixer. LISTEN-SESSION-SPEC.md was not touched."
+  }
+ ],
+ "manifest_verified": "/home/user/kcbs-drm/examples/dec05/m1-capture/results/spec-evidence/role1/MANIFEST.json: all 32 listed files match disk on bytes and sha256 (32 ok, 0 bad), and no unlisted file is present. The role1 MANIFEST records the spec only as the path key 'spec' and has no spec_sha256 field. I found no fixture file that records this spec's sha256, so there was no spec hash to update, and I added no new key. The prior spec sha256 aef30029... appeared nowhere in the fixtures.",
+ "summary": "I applied role1 indexes 0, 1, 2, 3, 4, 5, 6 and 8, plus contract-check F3 and the third nit of F9. The spec is now 1431 lines with sha256 3c2a447cb40b73a1698338bba721affe40ae0b32f8836a7247c5a8d703224174. Besides the spec I edited only the rescue_cases.json case name and its MANIFEST.json entry. Pending-decision markers are unchanged (45 markers, same ids, same order as HEAD). The spec, rescue_cases.json and MANIFEST.json have no non-ASCII characters, tabs or TODO. Sections 6.5, 6.6 and 6.9 and the C-10 sentence were not touched, so sentences_dev.json needs no re-render. Two items are not applied. First, the 'A-1 to A-7' range does not occur in this spec, so there was nothing to change. Second, index 7 belongs to the LISTEN fixer. Two choices of mine need checking. For near_fill I kept the byte positions and defined the key as a per-block list, which matches the empty-list form in the fixtures. For the manifest_mismatch extension I covered only the hash checks the spec already makes (keys and units npz against report.json outputs, units npz against its sidecar), so no new check was introduced."
+}

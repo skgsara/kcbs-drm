@@ -1,0 +1,792 @@
+{
+ "A_3prog_all_C_tested_7_7_6": {
+  "CONDITION2_LISTEN_by_listener_as_built": {
+   "alt_better_C": "NOT_MEASURED (conceal-only half under-sampled: 19 informative of 20)",
+   "alt_better_E": "NOT_MEASURED (conceal-only half under-sampled: 19 informative of 20)",
+   "always-first": "NOT_MEASURED (status DISCARD)",
+   "ideal": "NOT_MEASURED (conceal-only half under-sampled: 19 informative of 20)",
+   "random": "NOT_MEASURED (status DISCARD)",
+   "tie-always": "NOT_MEASURED (status DISCARD)"
+  },
+  "CONDITION2_LISTEN_ideal_listener_as_built": "NOT_MEASURED (conceal-only half under-sampled: 19 informative of 20)",
+  "CONDITION2_LISTEN_ideal_listener_best_case_no_null": "PASS",
+  "N": 20,
+  "T_C": 20,
+  "T_C_per_programme": {
+   "0": 7,
+   "1": 7,
+   "2": 6
+  },
+  "T_E": 10,
+  "T_E_per_programme": {
+   "0": 4,
+   "1": 3,
+   "2": 3
+  },
+  "VFS_VI_disjoint": true,
+  "c_tested_programmes": [
+   0,
+   1,
+   2
+  ],
+  "deterministic": true,
+  "excerpts_with_both_test_trials_in_one_sitting": 0,
+  "first_share": {
+   "T-C": [
+    10,
+    20
+   ],
+   "T-E": [
+    5,
+    10
+   ],
+   "VF-R": [
+    2,
+    4
+   ],
+   "VF-S": [
+    2,
+    4
+   ],
+   "VI": [
+    3,
+    6
+   ],
+   "VR": [
+    3,
+    6
+   ]
+  },
+  "informative_C_as_built": 19,
+  "informative_C_best_case_no_null": 20,
+  "kinds_per_sitting": {
+   "1": {
+    "T-C": 10,
+    "T-E": 5,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   },
+   "2": {
+    "T-C": 10,
+    "T-E": 5,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   }
+  },
+  "nulls_as_built": 1,
+  "order_attempts_30_salts_max": 202,
+  "order_attempts_30_salts_median": 85.0,
+  "order_attempts_salt_testsalt": [
+   65,
+   38
+  ],
+  "per_sitting": {
+   "1": 25,
+   "2": 25
+  },
+  "salt_dependent": true,
+  "simulated_listeners": {
+   "alt_better_C": "VALID p0:FAIL/PASS/FAIL,p1:FAIL/PASS/FAIL,p2:FAIL/PASS/FAIL",
+   "alt_better_E": "VALID p0:PASS/FAIL/FAIL,p1:PASS/FAIL/FAIL,p2:PASS/FAIL/FAIL",
+   "always-first": "DISCARD",
+   "ideal": "VALID p0:PASS/PASS/PASS,p1:PASS/PASS/PASS,p2:PASS/PASS/PASS",
+   "random": "DISCARD",
+   "tie-always": "DISCARD"
+  },
+  "trials": 50
+ },
+ "B_3prog_one_C_not_tested_7_7_6": {
+  "CONDITION2_LISTEN_by_listener_as_built": {
+   "alt_better_C": "NOT_MEASURED (conceal-only half under-sampled: 12 informative of 20)",
+   "alt_better_E": "NOT_MEASURED (conceal-only half under-sampled: 12 informative of 20)",
+   "always-first": "NOT_MEASURED (status DISCARD)",
+   "ideal": "NOT_MEASURED (conceal-only half under-sampled: 12 informative of 20)",
+   "random": "NOT_MEASURED (status DISCARD)",
+   "tie-always": "NOT_MEASURED (status DISCARD)"
+  },
+  "CONDITION2_LISTEN_ideal_listener_as_built": "NOT_MEASURED (conceal-only half under-sampled: 12 informative of 20)",
+  "CONDITION2_LISTEN_ideal_listener_best_case_no_null": "NOT_MEASURED (conceal-only half under-sampled: 13 informative of 20)",
+  "N": 20,
+  "T_C": 13,
+  "T_C_per_programme": {
+   "1": 7,
+   "2": 6
+  },
+  "T_E": 11,
+  "T_E_per_programme": {
+   "0": 7,
+   "1": 2,
+   "2": 2
+  },
+  "VFS_VI_disjoint": true,
+  "c_tested_programmes": [
+   1,
+   2
+  ],
+  "deterministic": true,
+  "excerpts_with_both_test_trials_in_one_sitting": 0,
+  "first_share": {
+   "T-C": [
+    6,
+    13
+   ],
+   "T-E": [
+    6,
+    11
+   ],
+   "VF-R": [
+    2,
+    4
+   ],
+   "VF-S": [
+    2,
+    4
+   ],
+   "VI": [
+    3,
+    6
+   ],
+   "VR": [
+    3,
+    6
+   ]
+  },
+  "informative_C_as_built": 12,
+  "informative_C_best_case_no_null": 13,
+  "kinds_per_sitting": {
+   "1": {
+    "T-C": 7,
+    "T-E": 5,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   },
+   "2": {
+    "T-C": 6,
+    "T-E": 6,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   }
+  },
+  "nulls_as_built": 1,
+  "order_attempts_30_salts_max": 46,
+  "order_attempts_30_salts_median": 14.5,
+  "order_attempts_salt_testsalt": [
+   14,
+   6
+  ],
+  "per_sitting": {
+   "1": 22,
+   "2": 22
+  },
+  "salt_dependent": true,
+  "simulated_listeners": {
+   "alt_better_C": "VALID p0:C_NOT_TESTED/PASS/PASS,p1:FAIL/PASS/FAIL,p2:FAIL/PASS/FAIL",
+   "alt_better_E": "VALID p0:C_NOT_TESTED/FAIL/FAIL,p1:PASS/FAIL/FAIL,p2:PASS/FAIL/FAIL",
+   "always-first": "DISCARD",
+   "ideal": "VALID p0:C_NOT_TESTED/PASS/PASS,p1:PASS/PASS/PASS,p2:PASS/PASS/PASS",
+   "random": "DISCARD",
+   "tie-always": "DISCARD"
+  },
+  "trials": 44
+ },
+ "C_3prog_two_C_not_tested_7_7_6": {
+  "CONDITION2_LISTEN_by_listener_as_built": {
+   "alt_better_C": "NOT_MEASURED (conceal-only half under-sampled: 6 informative of 20)",
+   "alt_better_E": "NOT_MEASURED (conceal-only half under-sampled: 6 informative of 20)",
+   "always-first": "NOT_MEASURED (status DISCARD)",
+   "ideal": "NOT_MEASURED (conceal-only half under-sampled: 6 informative of 20)",
+   "random": "NOT_MEASURED (status DISCARD)",
+   "tie-always": "NOT_MEASURED (status DISCARD)"
+  },
+  "CONDITION2_LISTEN_ideal_listener_as_built": "NOT_MEASURED (conceal-only half under-sampled: 6 informative of 20)",
+  "CONDITION2_LISTEN_ideal_listener_best_case_no_null": "NOT_MEASURED (conceal-only half under-sampled: 6 informative of 20)",
+  "N": 20,
+  "T_C": 6,
+  "T_C_per_programme": {
+   "2": 6
+  },
+  "T_E": 16,
+  "T_E_per_programme": {
+   "0": 7,
+   "1": 7,
+   "2": 2
+  },
+  "VFS_VI_disjoint": true,
+  "c_tested_programmes": [
+   2
+  ],
+  "deterministic": true,
+  "excerpts_with_both_test_trials_in_one_sitting": 0,
+  "first_share": {
+   "T-C": [
+    3,
+    6
+   ],
+   "T-E": [
+    9,
+    16
+   ],
+   "VF-R": [
+    2,
+    4
+   ],
+   "VF-S": [
+    2,
+    4
+   ],
+   "VI": [
+    3,
+    6
+   ],
+   "VR": [
+    3,
+    6
+   ]
+  },
+  "informative_C_as_built": 6,
+  "informative_C_best_case_no_null": 6,
+  "kinds_per_sitting": {
+   "1": {
+    "T-C": 3,
+    "T-E": 8,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   },
+   "2": {
+    "T-C": 3,
+    "T-E": 8,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   }
+  },
+  "nulls_as_built": 0,
+  "order_attempts_30_salts_max": 65,
+  "order_attempts_30_salts_median": 12.0,
+  "order_attempts_salt_testsalt": [
+   9,
+   12
+  ],
+  "per_sitting": {
+   "1": 21,
+   "2": 21
+  },
+  "salt_dependent": true,
+  "simulated_listeners": {
+   "alt_better_C": "VALID p0:C_NOT_TESTED/PASS/PASS,p1:C_NOT_TESTED/PASS/PASS,p2:FAIL/PASS/FAIL",
+   "alt_better_E": "VALID p0:C_NOT_TESTED/FAIL/FAIL,p1:C_NOT_TESTED/FAIL/FAIL,p2:PASS/FAIL/FAIL",
+   "always-first": "DISCARD",
+   "ideal": "VALID p0:C_NOT_TESTED/PASS/PASS,p1:C_NOT_TESTED/PASS/PASS,p2:PASS/PASS/PASS",
+   "random": "DISCARD",
+   "tie-always": "DISCARD"
+  },
+  "trials": 42
+ },
+ "D_3prog_all_C_not_tested_7_7_6": {
+  "CONDITION2_LISTEN_by_listener_as_built": {
+   "alt_better_C": "NOT_MEASURED (conceal-only half under-sampled: 0 informative of 20)",
+   "alt_better_E": "NOT_MEASURED (conceal-only half under-sampled: 0 informative of 20)",
+   "always-first": "NOT_MEASURED (status DISCARD)",
+   "ideal": "NOT_MEASURED (conceal-only half under-sampled: 0 informative of 20)",
+   "random": "NOT_MEASURED (status DISCARD)",
+   "tie-always": "NOT_MEASURED (status DISCARD)"
+  },
+  "CONDITION2_LISTEN_ideal_listener_as_built": "NOT_MEASURED (conceal-only half under-sampled: 0 informative of 20)",
+  "CONDITION2_LISTEN_ideal_listener_best_case_no_null": "NOT_MEASURED (conceal-only half under-sampled: 0 informative of 20)",
+  "N": 20,
+  "T_C": 0,
+  "T_C_per_programme": {},
+  "T_E": 20,
+  "T_E_per_programme": {
+   "0": 7,
+   "1": 7,
+   "2": 6
+  },
+  "VFS_VI_disjoint": true,
+  "c_tested_programmes": [],
+  "deterministic": true,
+  "excerpts_with_both_test_trials_in_one_sitting": 0,
+  "first_share": {
+   "T-C": [
+    0,
+    0
+   ],
+   "T-E": [
+    10,
+    20
+   ],
+   "VF-R": [
+    2,
+    4
+   ],
+   "VF-S": [
+    2,
+    4
+   ],
+   "VI": [
+    3,
+    6
+   ],
+   "VR": [
+    3,
+    6
+   ]
+  },
+  "informative_C_as_built": 0,
+  "informative_C_best_case_no_null": 0,
+  "kinds_per_sitting": {
+   "1": {
+    "T-E": 10,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   },
+   "2": {
+    "T-E": 10,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   }
+  },
+  "nulls_as_built": 0,
+  "order_attempts_30_salts_max": 90,
+  "order_attempts_30_salts_median": 22.0,
+  "order_attempts_salt_testsalt": [
+   23,
+   30
+  ],
+  "per_sitting": {
+   "1": 20,
+   "2": 20
+  },
+  "salt_dependent": true,
+  "simulated_listeners": {
+   "alt_better_C": "VALID p0:C_NOT_TESTED/PASS/PASS,p1:C_NOT_TESTED/PASS/PASS,p2:C_NOT_TESTED/PASS/PASS",
+   "alt_better_E": "VALID p0:C_NOT_TESTED/FAIL/FAIL,p1:C_NOT_TESTED/FAIL/FAIL,p2:C_NOT_TESTED/FAIL/FAIL",
+   "always-first": "DISCARD",
+   "ideal": "VALID p0:C_NOT_TESTED/PASS/PASS,p1:C_NOT_TESTED/PASS/PASS,p2:C_NOT_TESTED/PASS/PASS",
+   "random": "DISCARD",
+   "tie-always": "DISCARD"
+  },
+  "trials": 40
+ },
+ "E_6prog_all_C_tested_4_4_3_3_3_3": {
+  "CONDITION2_LISTEN_by_listener_as_built": {
+   "alt_better_C": "FAIL",
+   "alt_better_E": "FAIL",
+   "always-first": "NOT_MEASURED (status DISCARD)",
+   "ideal": "PASS",
+   "random": "NOT_MEASURED (status DISCARD)",
+   "tie-always": "NOT_MEASURED (status DISCARD)"
+  },
+  "CONDITION2_LISTEN_ideal_listener_as_built": "PASS",
+  "CONDITION2_LISTEN_ideal_listener_best_case_no_null": "PASS",
+  "N": 20,
+  "T_C": 20,
+  "T_C_per_programme": {
+   "0": 4,
+   "1": 4,
+   "2": 3,
+   "3": 3,
+   "4": 3,
+   "5": 3
+  },
+  "T_E": 12,
+  "T_E_per_programme": {
+   "0": 2,
+   "1": 2,
+   "2": 2,
+   "3": 2,
+   "4": 2,
+   "5": 2
+  },
+  "VFS_VI_disjoint": true,
+  "c_tested_programmes": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "deterministic": true,
+  "excerpts_with_both_test_trials_in_one_sitting": 0,
+  "first_share": {
+   "T-C": [
+    11,
+    20
+   ],
+   "T-E": [
+    6,
+    12
+   ],
+   "VF-R": [
+    2,
+    4
+   ],
+   "VF-S": [
+    2,
+    4
+   ],
+   "VI": [
+    3,
+    6
+   ],
+   "VR": [
+    3,
+    6
+   ]
+  },
+  "informative_C_as_built": 20,
+  "informative_C_best_case_no_null": 20,
+  "kinds_per_sitting": {
+   "1": {
+    "T-C": 10,
+    "T-E": 6,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   },
+   "2": {
+    "T-C": 10,
+    "T-E": 6,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   }
+  },
+  "nulls_as_built": 0,
+  "order_attempts_30_salts_max": 60,
+  "order_attempts_30_salts_median": 19.0,
+  "order_attempts_salt_testsalt": [
+   9,
+   7
+  ],
+  "per_sitting": {
+   "1": 26,
+   "2": 26
+  },
+  "salt_dependent": true,
+  "simulated_listeners": {
+   "alt_better_C": "VALID p0:FAIL/PASS/FAIL,p1:FAIL/PASS/FAIL,p2:FAIL/PASS/FAIL,p3:FAIL/PASS/FAIL,p4:FAIL/PASS/FAIL,p5:FAIL/PASS/FAIL",
+   "alt_better_E": "VALID p0:PASS/FAIL/FAIL,p1:PASS/FAIL/FAIL,p2:PASS/FAIL/FAIL,p3:PASS/FAIL/FAIL,p4:PASS/FAIL/FAIL,p5:PASS/FAIL/FAIL",
+   "always-first": "DISCARD",
+   "ideal": "VALID p0:PASS/PASS/PASS,p1:PASS/PASS/PASS,p2:PASS/PASS/PASS,p3:PASS/PASS/PASS,p4:PASS/PASS/PASS,p5:PASS/PASS/PASS",
+   "random": "DISCARD",
+   "tie-always": "DISCARD"
+  },
+  "trials": 52
+ },
+ "F_N10_two_prog_5_5_C_tested": {
+  "CONDITION2_LISTEN_by_listener_as_built": {
+   "alt_better_C": "NOT_MEASURED (supplementary: 10 excerpts of 20)",
+   "alt_better_E": "NOT_MEASURED (supplementary: 10 excerpts of 20)",
+   "always-first": "NOT_MEASURED (status DISCARD)",
+   "ideal": "NOT_MEASURED (supplementary: 10 excerpts of 20)",
+   "random": "NOT_MEASURED (status DISCARD)",
+   "tie-always": "NOT_MEASURED (status DISCARD)"
+  },
+  "CONDITION2_LISTEN_ideal_listener_as_built": "NOT_MEASURED (supplementary: 10 excerpts of 20)",
+  "CONDITION2_LISTEN_ideal_listener_best_case_no_null": "NOT_MEASURED (supplementary: 10 excerpts of 20)",
+  "N": 10,
+  "T_C": 10,
+  "T_C_per_programme": {
+   "0": 5,
+   "1": 5
+  },
+  "T_E": 10,
+  "T_E_per_programme": {
+   "0": 5,
+   "1": 5
+  },
+  "VFS_VI_disjoint": true,
+  "c_tested_programmes": [
+   0,
+   1
+  ],
+  "deterministic": true,
+  "excerpts_with_both_test_trials_in_one_sitting": 0,
+  "first_share": {
+   "T-C": [
+    4,
+    10
+   ],
+   "T-E": [
+    6,
+    10
+   ],
+   "VF-R": [
+    2,
+    4
+   ],
+   "VF-S": [
+    2,
+    4
+   ],
+   "VI": [
+    3,
+    6
+   ],
+   "VR": [
+    3,
+    6
+   ]
+  },
+  "informative_C_as_built": 10,
+  "informative_C_best_case_no_null": 10,
+  "kinds_per_sitting": {
+   "1": {
+    "T-C": 5,
+    "T-E": 5,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   },
+   "2": {
+    "T-C": 5,
+    "T-E": 5,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   }
+  },
+  "nulls_as_built": 0,
+  "order_attempts_30_salts_max": 187,
+  "order_attempts_30_salts_median": 16.0,
+  "order_attempts_salt_testsalt": [
+   23,
+   19
+  ],
+  "per_sitting": {
+   "1": 20,
+   "2": 20
+  },
+  "salt_dependent": true,
+  "simulated_listeners": {
+   "alt_better_C": "VALID p0:FAIL/PASS/FAIL,p1:FAIL/PASS/FAIL",
+   "alt_better_E": "VALID p0:PASS/FAIL/FAIL,p1:PASS/FAIL/FAIL",
+   "always-first": "DISCARD",
+   "ideal": "VALID p0:PASS/PASS/PASS,p1:PASS/PASS/PASS",
+   "random": "DISCARD",
+   "tie-always": "DISCARD"
+  },
+  "trials": 40
+ },
+ "G_N13_8_5_C_tested": {
+  "CONDITION2_LISTEN_by_listener_as_built": {
+   "alt_better_C": "NOT_MEASURED (supplementary: 13 excerpts of 20)",
+   "alt_better_E": "NOT_MEASURED (supplementary: 13 excerpts of 20)",
+   "always-first": "NOT_MEASURED (status DISCARD)",
+   "ideal": "NOT_MEASURED (supplementary: 13 excerpts of 20)",
+   "random": "NOT_MEASURED (status DISCARD)",
+   "tie-always": "NOT_MEASURED (status DISCARD)"
+  },
+  "CONDITION2_LISTEN_ideal_listener_as_built": "NOT_MEASURED (supplementary: 13 excerpts of 20)",
+  "CONDITION2_LISTEN_ideal_listener_best_case_no_null": "NOT_MEASURED (supplementary: 13 excerpts of 20)",
+  "N": 13,
+  "T_C": 13,
+  "T_C_per_programme": {
+   "0": 8,
+   "1": 5
+  },
+  "T_E": 10,
+  "T_E_per_programme": {
+   "0": 5,
+   "1": 5
+  },
+  "VFS_VI_disjoint": true,
+  "c_tested_programmes": [
+   0,
+   1
+  ],
+  "deterministic": true,
+  "excerpts_with_both_test_trials_in_one_sitting": 0,
+  "first_share": {
+   "T-C": [
+    7,
+    13
+   ],
+   "T-E": [
+    6,
+    10
+   ],
+   "VF-R": [
+    2,
+    4
+   ],
+   "VF-S": [
+    2,
+    4
+   ],
+   "VI": [
+    3,
+    6
+   ],
+   "VR": [
+    3,
+    6
+   ]
+  },
+  "informative_C_as_built": 13,
+  "informative_C_best_case_no_null": 13,
+  "kinds_per_sitting": {
+   "1": {
+    "T-C": 6,
+    "T-E": 5,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   },
+   "2": {
+    "T-C": 7,
+    "T-E": 5,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   }
+  },
+  "nulls_as_built": 0,
+  "order_attempts_30_salts_max": 307,
+  "order_attempts_30_salts_median": 61.0,
+  "order_attempts_salt_testsalt": [
+   28,
+   123
+  ],
+  "per_sitting": {
+   "1": 21,
+   "2": 22
+  },
+  "salt_dependent": true,
+  "simulated_listeners": {
+   "alt_better_C": "VALID p0:FAIL/PASS/FAIL,p1:FAIL/PASS/FAIL",
+   "alt_better_E": "VALID p0:PASS/FAIL/FAIL,p1:PASS/FAIL/FAIL",
+   "always-first": "DISCARD",
+   "ideal": "VALID p0:PASS/PASS/PASS,p1:PASS/PASS/PASS",
+   "random": "DISCARD",
+   "tie-always": "DISCARD"
+  },
+  "trials": 43
+ },
+ "H_6prog_4_4_3_3_3_3_three_C_tested_(programmes_2_3_5)": {
+  "CONDITION2_LISTEN_by_listener_as_built": {
+   "alt_better_C": "NOT_MEASURED (conceal-only half under-sampled: 9 informative of 20)",
+   "alt_better_E": "NOT_MEASURED (conceal-only half under-sampled: 9 informative of 20)",
+   "always-first": "NOT_MEASURED (status DISCARD)",
+   "ideal": "NOT_MEASURED (conceal-only half under-sampled: 9 informative of 20)",
+   "random": "NOT_MEASURED (status DISCARD)",
+   "tie-always": "NOT_MEASURED (status DISCARD)"
+  },
+  "CONDITION2_LISTEN_ideal_listener_as_built": "NOT_MEASURED (conceal-only half under-sampled: 9 informative of 20)",
+  "CONDITION2_LISTEN_ideal_listener_best_case_no_null": "NOT_MEASURED (conceal-only half under-sampled: 9 informative of 20)",
+  "N": 20,
+  "T_C": 9,
+  "T_C_per_programme": {
+   "2": 3,
+   "3": 3,
+   "5": 3
+  },
+  "T_E": 17,
+  "T_E_per_programme": {
+   "0": 4,
+   "1": 4,
+   "2": 2,
+   "3": 2,
+   "4": 3,
+   "5": 2
+  },
+  "VFS_VI_disjoint": true,
+  "c_tested_programmes": [
+   2,
+   3,
+   5
+  ],
+  "deterministic": true,
+  "excerpts_with_both_test_trials_in_one_sitting": 0,
+  "first_share": {
+   "T-C": [
+    5,
+    9
+   ],
+   "T-E": [
+    9,
+    17
+   ],
+   "VF-R": [
+    2,
+    4
+   ],
+   "VF-S": [
+    2,
+    4
+   ],
+   "VI": [
+    3,
+    6
+   ],
+   "VR": [
+    3,
+    6
+   ]
+  },
+  "informative_C_as_built": 9,
+  "informative_C_best_case_no_null": 9,
+  "kinds_per_sitting": {
+   "1": {
+    "T-C": 5,
+    "T-E": 8,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   },
+   "2": {
+    "T-C": 4,
+    "T-E": 9,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   }
+  },
+  "nulls_as_built": 0,
+  "order_attempts_30_salts_max": 20,
+  "order_attempts_30_salts_median": 7.0,
+  "order_attempts_salt_testsalt": [
+   10,
+   7
+  ],
+  "per_sitting": {
+   "1": 23,
+   "2": 23
+  },
+  "salt_dependent": true,
+  "simulated_listeners": {
+   "alt_better_C": "VALID p0:C_NOT_TESTED/PASS/PASS,p1:C_NOT_TESTED/PASS/PASS,p2:FAIL/PASS/FAIL,p3:FAIL/PASS/FAIL,p4:C_NOT_TESTED/PASS/PASS,p5:FAIL/PASS/FAIL",
+   "alt_better_E": "VALID p0:C_NOT_TESTED/FAIL/FAIL,p1:C_NOT_TESTED/FAIL/FAIL,p2:PASS/FAIL/FAIL,p3:PASS/FAIL/FAIL,p4:C_NOT_TESTED/FAIL/FAIL,p5:PASS/FAIL/FAIL",
+   "always-first": "DISCARD",
+   "ideal": "VALID p0:C_NOT_TESTED/PASS/PASS,p1:C_NOT_TESTED/PASS/PASS,p2:PASS/PASS/PASS,p3:PASS/PASS/PASS,p4:C_NOT_TESTED/PASS/PASS,p5:PASS/PASS/PASS",
+   "random": "DISCARD",
+   "tie-always": "DISCARD"
+  },
+  "trials": 46
+ }
+}

@@ -12,12 +12,24 @@ both copies are then dropped and counted. OUT_TRANSPORT gets data_units.npz (sor
 phase) and merge.json (inputs, their SHA-256, per-input and merged unit and complete-group counts).
 Only data_units.npz is merged; the per-receiver estimator archives are not.
 """
-import hashlib
 import json
 from pathlib import Path
 import sys
 
-import numpy as np
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from group_store import GroupStore  # noqa: E402
+
+# The rule lives in group_store.GroupStore (first copy wins within an input; differing copies across inputs
+# are all dropped; the result does not depend on input order). keyed_listen.py --transport A --transport B
+# applies the same store. The module docstring above is the usage text and is kept byte-for-byte.
+#
+# Validation is STRICTER than the old script's: GroupStore.add() raises ValueError for a phase outside 0..2, a
+# du that is not uint8 or not 716 bytes, and a counter >= 2**32 (or < 0); the old script passed such rows
+# through unchecked (it would write a phase 3, or a du of another length, into OUT). No real transport is
+# affected: salvage_msc_packets.py (lines 176-179, the writer of every data_units.npz this merges) saves
+# uint32 counters, uint8 phases from its 0/1/2 assignment and uint8 du reshaped to N x 716. The error comes
+# after OUT has been created, as every error after the mkdir always did here. Pinned by
+# test_merge_transports.test_invalid_rows_are_rejected_unlike_the_old_script.
 
 
 def main():
@@ -25,35 +37,7 @@ def main():
         raise SystemExit(__doc__)
     out, ins = Path(sys.argv[1]), [Path(p) for p in sys.argv[2:]]
     out.mkdir(parents=True, exist_ok=False)
-    units, info, conflicts = {}, [], set()
-    for t in ins:
-        path = t/'data_units.npz'
-        with np.load(path) as z:
-            c, p, du = z['counters'].astype(np.int64), z['phases'].astype(np.int64), z['du']
-        mine = {}
-        for ci, pi, d in zip(c, p, du):
-            mine.setdefault((int(ci), int(pi)), d)
-        for k, d in mine.items():
-            if k in units and not np.array_equal(units[k], d):
-                conflicts.add(k)
-            units.setdefault(k, d)
-        groups = {}
-        for (ci, pi) in mine:
-            groups.setdefault(ci, set()).add(pi)
-        info.append(dict(transport=str(t), sha256=hashlib.sha256(path.read_bytes()).hexdigest(), units=len(mine),
-                         complete_groups=sum(1 for s in groups.values() if s == {0, 1, 2})))
-    for k in conflicts:
-        units.pop(k, None)
-    keys = sorted(units)
-    groups = {}
-    for (ci, pi) in keys:
-        groups.setdefault(ci, set()).add(pi)
-    np.savez_compressed(out/'data_units.npz', counters=np.array([k[0] for k in keys], np.uint32),
-                        phases=np.array([k[1] for k in keys], np.uint8),
-                        du=np.stack([units[k] for k in keys]) if keys else np.zeros((0, 716), np.uint8))
-    rep = dict(inputs=info, merged_units=len(keys), conflicting_units_dropped=len(conflicts),
-               merged_complete_groups=sum(1 for s in groups.values() if s == {0, 1, 2}))
-    (out/'merge.json').write_text(json.dumps(rep, indent=1) + '\n')
+    rep = GroupStore.from_transports(ins).write_transport(out)
     print(json.dumps(rep, indent=1))
 
 

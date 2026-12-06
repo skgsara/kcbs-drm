@@ -1,0 +1,551 @@
+{
+ "edogawa": {
+  "native_rows": 218,
+  "bound_blocks": 218
+ },
+ "yokohama": {
+  "native_rows": 220,
+  "bound_blocks": 220
+ },
+ "witnessed_pairs": 135,
+ "published_row_map_pairs": 135,
+ "pair_set_equals_published": true,
+ "a0_alignment_stats": {
+  "left": {
+   "native_rows": 218,
+   "unsupported_rows": 0,
+   "valid_packets": 451
+  },
+  "right": {
+   "native_rows": 220,
+   "unsupported_rows": 0,
+   "valid_packets": 859
+  },
+  "shared_distinct_wires": 444,
+  "nonunique_shared_wires": 0,
+  "candidate_pairs": 135,
+  "accepted_pairs": 135,
+  "accepted_witnesses": 444,
+  "rejected_pairs": 0,
+  "rejection_reasons": {}
+ },
+ "a1_on_nov28": {
+  "anchors": 135,
+  "intervals": 134,
+  "adjacent": 121,
+  "filled": 13,
+  "rejected": 0,
+  "rejected_gap_rows": 0,
+  "extra_rows": 63,
+  "leave_one_out": {
+   "interior": 133,
+   "predictable": 133,
+   "hits": 133,
+   "misses": 0,
+   "unpredictable": 0,
+   "hit_rate": 1.0
+  }
+ },
+ "pairs_excluded_by_integrity_barrier": 0,
+ "shifted_candidates_equals_frozen_soft_candidates": true,
+ "variants": {
+  "aligned": {
+   "equals_published": true,
+   "skipped": 0,
+   "published_skipped": 0,
+   "skip_reasons": {},
+   "evaluation": {
+    "rows": 73,
+    "edogawa_packets": 261,
+    "yokohama_packets": 284,
+    "union_packets": 290,
+    "combined_packets": 292,
+    "matching_packets": 290,
+    "added_packets": 2,
+    "lost_packets": 0,
+    "conflicting_packets": 0,
+    "edogawa_dus": 54,
+    "yokohama_dus": 68,
+    "union_dus": 71,
+    "combined_dus": 73,
+    "matching_dus": 71,
+    "added_dus": 2,
+    "lost_dus": 0,
+    "conflicting_dus": 0
+   },
+   "published_evaluation": {
+    "rows": 73,
+    "edogawa_packets": 261,
+    "yokohama_packets": 284,
+    "union_packets": 290,
+    "combined_packets": 292,
+    "matching_packets": 290,
+    "added_packets": 2,
+    "lost_packets": 0,
+    "conflicting_packets": 0,
+    "edogawa_dus": 54,
+    "yokohama_dus": 68,
+    "union_dus": 71,
+    "combined_dus": 73,
+    "matching_dus": 71,
+    "added_dus": 2,
+    "lost_dus": 0,
+    "conflicting_dus": 0
+   },
+   "calibration": {
+    "rows": 55,
+    "edogawa_packets": 169,
+    "yokohama_packets": 220,
+    "union_packets": 220,
+    "combined_packets": 220,
+    "matching_packets": 220,
+    "added_packets": 0,
+    "lost_packets": 0,
+    "conflicting_packets": 0,
+    "edogawa_dus": 26,
+    "yokohama_dus": 55,
+    "union_dus": 55,
+    "combined_dus": 55,
+    "matching_dus": 55,
+    "added_dus": 0,
+    "lost_dus": 0,
+    "conflicting_dus": 0
+   },
+   "guard": {
+    "rows": 7,
+    "edogawa_packets": 20,
+    "yokohama_packets": 28,
+    "union_packets": 28,
+    "combined_packets": 28,
+    "matching_packets": 28,
+    "added_packets": 0,
+    "lost_packets": 0,
+    "conflicting_packets": 0,
+    "edogawa_dus": 2,
+    "yokohama_dus": 7,
+    "union_dus": 7,
+    "combined_dus": 7,
+    "matching_dus": 7,
+    "added_dus": 0,
+    "lost_dus": 0,
+    "conflicting_dus": 0
+   }
+  },
+  "block_minus1": {
+   "equals_published": true,
+   "skipped": 0,
+   "published_skipped": 0,
+   "skip_reasons": {},
+   "evaluation": {
+    "rows": 73,
+    "edogawa_packets": 261,
+    "yokohama_packets": 284,
+    "union_packets": 290,
+    "combined_packets": 0,
+    "matching_packets": 0,
+    "added_packets": 0,
+    "lost_packets": 290,
+    "conflicting_packets": 0,
+    "edogawa_dus": 54,
+    "yokohama_dus": 68,
+    "union_dus": 71,
+    "combined_dus": 0,
+    "matching_dus": 0,
+    "added_dus": 0,
+    "lost_dus": 71,
+    "conflicting_dus": 0
+   },
+   "published_evaluation": {
+    "rows": 73,
+    "edogawa_packets": 261,
+    "yokohama_packets": 284,
+    "union_packets": 290,
+    "combined_packets": 0,
+    "matching_packets": 0,
+    "added_packets": 0,
+    "lost_packets": 290,
+    "conflicting_packets": 0,
+    "edogawa_dus": 54,
+    "yokohama_dus": 68,
+    "union_dus": 71,
+    "combined_dus": 0,
+    "matching_dus": 0,
+    "added_dus": 0,
+    "lost_dus": 71,
+    "conflicting_dus": 0
+   },
+   "calibration": {
+    "rows": 55,
+    "edogawa_packets": 169,
+    "yokohama_packets": 220,
+    "union_packets": 220,
+    "combined_packets": 4,
+    "matching_packets": 0,
+    "added_packets": 0,
+    "lost_packets": 216,
+    "conflicting_packets": 4,
+    "edogawa_dus": 26,
+    "yokohama_dus": 55,
+    "union_dus": 55,
+    "combined_dus": 1,
+    "matching_dus": 0,
+    "added_dus": 0,
+    "lost_dus": 54,
+    "conflicting_dus": 1
+   },
+   "guard": {
+    "rows": 7,
+    "edogawa_packets": 20,
+    "yokohama_packets": 28,
+    "union_packets": 28,
+    "combined_packets": 0,
+    "matching_packets": 0,
+    "added_packets": 0,
+    "lost_packets": 28,
+    "conflicting_packets": 0,
+    "edogawa_dus": 2,
+    "yokohama_dus": 7,
+    "union_dus": 7,
+    "combined_dus": 0,
+    "matching_dus": 0,
+    "added_dus": 0,
+    "lost_dus": 7,
+    "conflicting_dus": 0
+   }
+  },
+  "block_plus1": {
+   "equals_published": true,
+   "skipped": 0,
+   "published_skipped": 0,
+   "skip_reasons": {},
+   "evaluation": {
+    "rows": 73,
+    "edogawa_packets": 261,
+    "yokohama_packets": 284,
+    "union_packets": 290,
+    "combined_packets": 0,
+    "matching_packets": 0,
+    "added_packets": 0,
+    "lost_packets": 290,
+    "conflicting_packets": 0,
+    "edogawa_dus": 54,
+    "yokohama_dus": 68,
+    "union_dus": 71,
+    "combined_dus": 0,
+    "matching_dus": 0,
+    "added_dus": 0,
+    "lost_dus": 71,
+    "conflicting_dus": 0
+   },
+   "published_evaluation": {
+    "rows": 73,
+    "edogawa_packets": 261,
+    "yokohama_packets": 284,
+    "union_packets": 290,
+    "combined_packets": 0,
+    "matching_packets": 0,
+    "added_packets": 0,
+    "lost_packets": 290,
+    "conflicting_packets": 0,
+    "edogawa_dus": 54,
+    "yokohama_dus": 68,
+    "union_dus": 71,
+    "combined_dus": 0,
+    "matching_dus": 0,
+    "added_dus": 0,
+    "lost_dus": 71,
+    "conflicting_dus": 0
+   },
+   "calibration": {
+    "rows": 55,
+    "edogawa_packets": 169,
+    "yokohama_packets": 220,
+    "union_packets": 220,
+    "combined_packets": 4,
+    "matching_packets": 0,
+    "added_packets": 0,
+    "lost_packets": 216,
+    "conflicting_packets": 4,
+    "edogawa_dus": 26,
+    "yokohama_dus": 55,
+    "union_dus": 55,
+    "combined_dus": 1,
+    "matching_dus": 0,
+    "added_dus": 0,
+    "lost_dus": 54,
+    "conflicting_dus": 1
+   },
+   "guard": {
+    "rows": 7,
+    "edogawa_packets": 20,
+    "yokohama_packets": 28,
+    "union_packets": 28,
+    "combined_packets": 0,
+    "matching_packets": 0,
+    "added_packets": 0,
+    "lost_packets": 28,
+    "conflicting_packets": 0,
+    "edogawa_dus": 2,
+    "yokohama_dus": 7,
+    "union_dus": 7,
+    "combined_dus": 0,
+    "matching_dus": 0,
+    "added_dus": 0,
+    "lost_dus": 7,
+    "conflicting_dus": 0
+   }
+  },
+  "cell_minus1": {
+   "equals_published": true,
+   "skipped": 0,
+   "published_skipped": 0,
+   "skip_reasons": {},
+   "evaluation": {
+    "rows": 73,
+    "edogawa_packets": 261,
+    "yokohama_packets": 284,
+    "union_packets": 290,
+    "combined_packets": 0,
+    "matching_packets": 0,
+    "added_packets": 0,
+    "lost_packets": 290,
+    "conflicting_packets": 0,
+    "edogawa_dus": 54,
+    "yokohama_dus": 68,
+    "union_dus": 71,
+    "combined_dus": 0,
+    "matching_dus": 0,
+    "added_dus": 0,
+    "lost_dus": 71,
+    "conflicting_dus": 0
+   },
+   "published_evaluation": {
+    "rows": 73,
+    "edogawa_packets": 261,
+    "yokohama_packets": 284,
+    "union_packets": 290,
+    "combined_packets": 0,
+    "matching_packets": 0,
+    "added_packets": 0,
+    "lost_packets": 290,
+    "conflicting_packets": 0,
+    "edogawa_dus": 54,
+    "yokohama_dus": 68,
+    "union_dus": 71,
+    "combined_dus": 0,
+    "matching_dus": 0,
+    "added_dus": 0,
+    "lost_dus": 71,
+    "conflicting_dus": 0
+   },
+   "calibration": {
+    "rows": 55,
+    "edogawa_packets": 169,
+    "yokohama_packets": 220,
+    "union_packets": 220,
+    "combined_packets": 0,
+    "matching_packets": 0,
+    "added_packets": 0,
+    "lost_packets": 220,
+    "conflicting_packets": 0,
+    "edogawa_dus": 26,
+    "yokohama_dus": 55,
+    "union_dus": 55,
+    "combined_dus": 0,
+    "matching_dus": 0,
+    "added_dus": 0,
+    "lost_dus": 55,
+    "conflicting_dus": 0
+   },
+   "guard": {
+    "rows": 7,
+    "edogawa_packets": 20,
+    "yokohama_packets": 28,
+    "union_packets": 28,
+    "combined_packets": 0,
+    "matching_packets": 0,
+    "added_packets": 0,
+    "lost_packets": 28,
+    "conflicting_packets": 0,
+    "edogawa_dus": 2,
+    "yokohama_dus": 7,
+    "union_dus": 7,
+    "combined_dus": 0,
+    "matching_dus": 0,
+    "added_dus": 0,
+    "lost_dus": 7,
+    "conflicting_dus": 0
+   }
+  },
+  "cell_plus1": {
+   "equals_published": true,
+   "skipped": 0,
+   "published_skipped": 0,
+   "skip_reasons": {},
+   "evaluation": {
+    "rows": 73,
+    "edogawa_packets": 261,
+    "yokohama_packets": 284,
+    "union_packets": 290,
+    "combined_packets": 0,
+    "matching_packets": 0,
+    "added_packets": 0,
+    "lost_packets": 290,
+    "conflicting_packets": 0,
+    "edogawa_dus": 54,
+    "yokohama_dus": 68,
+    "union_dus": 71,
+    "combined_dus": 0,
+    "matching_dus": 0,
+    "added_dus": 0,
+    "lost_dus": 71,
+    "conflicting_dus": 0
+   },
+   "published_evaluation": {
+    "rows": 73,
+    "edogawa_packets": 261,
+    "yokohama_packets": 284,
+    "union_packets": 290,
+    "combined_packets": 0,
+    "matching_packets": 0,
+    "added_packets": 0,
+    "lost_packets": 290,
+    "conflicting_packets": 0,
+    "edogawa_dus": 54,
+    "yokohama_dus": 68,
+    "union_dus": 71,
+    "combined_dus": 0,
+    "matching_dus": 0,
+    "added_dus": 0,
+    "lost_dus": 71,
+    "conflicting_dus": 0
+   },
+   "calibration": {
+    "rows": 55,
+    "edogawa_packets": 169,
+    "yokohama_packets": 220,
+    "union_packets": 220,
+    "combined_packets": 0,
+    "matching_packets": 0,
+    "added_packets": 0,
+    "lost_packets": 220,
+    "conflicting_packets": 0,
+    "edogawa_dus": 26,
+    "yokohama_dus": 55,
+    "union_dus": 55,
+    "combined_dus": 0,
+    "matching_dus": 0,
+    "added_dus": 0,
+    "lost_dus": 55,
+    "conflicting_dus": 0
+   },
+   "guard": {
+    "rows": 7,
+    "edogawa_packets": 20,
+    "yokohama_packets": 28,
+    "union_packets": 28,
+    "combined_packets": 0,
+    "matching_packets": 0,
+    "added_packets": 0,
+    "lost_packets": 28,
+    "conflicting_packets": 0,
+    "edogawa_dus": 2,
+    "yokohama_dus": 7,
+    "union_dus": 7,
+    "combined_dus": 0,
+    "matching_dus": 0,
+    "added_dus": 0,
+    "lost_dus": 7,
+    "conflicting_dus": 0
+   }
+  }
+ },
+ "every_variant_equals_published_metrics_json": true,
+ "parser_end_to_end": {
+  "left-edogawa": {
+   "pairs": 135,
+   "rows_changed": 53,
+   "soft_gain_rows": [
+    [
+     106,
+     109,
+     [
+      0
+     ]
+    ],
+    [
+     117,
+     120,
+     [
+      0
+     ]
+    ]
+   ],
+   "soft_gain_units_with_an_assigned_coordinate": [
+    [],
+    []
+   ],
+   "cold_units": 67,
+   "hard_pool_units": 122,
+   "soft_units": 122,
+   "complete_groups": {
+    "cold": 17,
+    "hard_pool": 38,
+    "soft": 38
+   },
+   "units_gained_over_cold": 55,
+   "units_gained_over_hard_pool": [],
+   "salvage_conflicts": []
+  },
+  "left-yokohama": {
+   "pairs": 135,
+   "rows_changed": 5,
+   "soft_gain_rows": [
+    [
+     109,
+     106,
+     [
+      0
+     ]
+    ],
+    [
+     120,
+     117,
+     [
+      0
+     ]
+    ]
+   ],
+   "soft_gain_units_with_an_assigned_coordinate": [
+    [],
+    [
+     [
+      43945691,
+      1
+     ]
+    ]
+   ],
+   "cold_units": 200,
+   "hard_pool_units": 204,
+   "soft_units": 206,
+   "complete_groups": {
+    "cold": 65,
+    "hard_pool": 66,
+    "soft": 67
+   },
+   "units_gained_over_cold": 6,
+   "units_gained_over_hard_pool": [
+    [
+     43945691,
+     1
+    ],
+    [
+     43945691,
+     2
+    ]
+   ],
+   "salvage_conflicts": []
+  }
+ },
+ "note": "grade = fusion/combine.py's grade() on the witnessed pairs of drm_row_alignment (cohorts from the published row-pairs.json). equals_published compares every counted field of the 73-pair evaluation and of the calibration and guard cohorts with fusion/metrics.json."
+}

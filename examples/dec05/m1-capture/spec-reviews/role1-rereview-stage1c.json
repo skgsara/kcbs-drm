@@ -1,0 +1,234 @@
+{
+ "verdict": "freeze_with_changes",
+ "summary": "No blocker. Spec sha256 0ebc4396... unchanged during review; ASCII, no TODO, 7 of 7 pins equal the files, MANIFEST 28 of 28 files verified. My own implementation from the spec text reproduces with 0 mismatches: status CSVs and table 7.1 (3 sets, 2311 groups), planted control, PLAUS sweep, shuffle test, T3 exposure, zero-failure and tier edge cases, TS1 rounding, Tier C (4600 group-family rows), role-0 gate and power table, loss-sim table, same-text spread (34 of 134, 0 of 0, 2 of 11), saturation, group 44406886. Two majors: (1) the rescue line tests choice > 0 but ANALYSIS 6.2 writes choice in {0,-1} plus alt_choice, so the rescue count is always 0 and no fixture can show it; (2) the RR1 sentence says role-1 fill ships switched off, contradicting contract C-8 and W11, printed beside the as-built sentence that says fill is applied, and RR1 fires at zero failures for 59 <= n_crc <= 148 (u(0,148)=2.004 percent) while RR0 leaves policy unchanged below 59; the R3 cost cell does not say so although the reviser report claims it. Minor: EVS_dec_traced is a hard pin in 3.12 but INFO only in ANALYSIS 6.5; mixed_rx definition differs; whole-frequency refusal differs from ANALYSIS 4.9 for the same id A2; LISTEN on disk is still the stage-1b text so several forward references cannot be confirmed; 3.8 key list lacks fields the sentences need; marker placement and X7; several definitions the reviser report says were added are absent (R3 cost, T10 population, conflicts, no_crc_ok_record, R11 line in T9). Fix the two majors, the cross-spec items and re-check against the revised LISTEN spec, then freeze.",
+ "prior_check": [
+  {
+   "review_change": "Stage-1b 1 (major): multi-block input and per-block validity rule undefined",
+   "status": "applied",
+   "note": "3.1 fixes all manifest blocks in one call, whole frequency refused on any valid=false or partial=true, counter_overlap, pooled seeds and ids, T10 night from T(c); cross-spec policy difference with ANALYSIS 4.9 is new finding 5"
+  },
+  {
+   "review_change": "Stage-1b 2 (major) and consistency F17: pin table, test list, dry run, entry point",
+   "status": "partly",
+   "note": "3.12, 3.13, TS1..TS24 and DRY-1 exist and the 7 hashes equal the files; the table makes EVS_dec_traced a hard pin while ANALYSIS 6.5 lists it INFO only (new finding 3); DRY-2 and the tests are specified, not run"
+  },
+  {
+   "review_change": "Stage-1b 3 (major) and consistency F2/F5: protocol 7 role-0 codec gate has no owner",
+   "status": "applied",
+   "note": "4.5, T11, TS19, 3.8 role0_gate, evaluation step 9 and row X1; my independent run equals role0_gate.json (1403 groups tested, 0 flags, power table equal); ANALYSIS 3.6 points to R 4.5; by-construction caveat is new finding 11"
+  },
+  {
+   "review_change": "Stage-1b 4: control step 4 versus step 6 on neighbour-became-W",
+   "status": "applied",
+   "note": "4.1 steps 4 and 6 say expected 0, printed, not a failure by itself; control rerun gives 0 neighbours became W on all three sets"
+  },
+  {
+   "review_change": "Stage-1b 5: cluster-invariance failure path contradictory",
+   "status": "applied",
+   "note": "only the cluster line is withdrawn (3.11, 6.4, SENS_withdrawn, FB2 excludes it, TS8); consistent in every place checked"
+  },
+  {
+   "review_change": "Stage-1b 6 and consistency F14: field types and sidecar disagree with ANALYSIS 6.2",
+   "status": "partly",
+   "note": "dtypes, casts, float32 margin test and npz hash from report.json now equal ANALYSIS 6.2; but choice is described as 0..5 or -1 while the writer stores 0 or -1 plus alt_choice (new finding 1)"
+  },
+  {
+   "review_change": "Stage-1b 7 and consistency F13: M8HI means different sets with idle groups",
+   "status": "applied",
+   "note": "header, 1.2, 3.9, section 8 and ANALYSIS S1_m8 = S1_m8hi + S1_idle agree; LISTEN on disk still defines M8HI with idle (finding 6)"
+  },
+  {
+   "review_change": "Stage-1b 8: tested and P1-not-tested undefined",
+   "status": "applied",
+   "note": "4.3 defines tested as at least 3 role-1 words of the family and prints P1 not tested below n = 100; P1S has the not-tested clause; TS18 edges 99, 100"
+  },
+  {
+   "review_change": "Stage-1b 9: R3 cost cell omits consequences of RR",
+   "status": "not_applied",
+   "note": "no text about n_crc <= 148, RR1 firing at zero failures, grammar_unverified mapping to RR0 or a protocol 1 amendment; the reviser report claims the non-monotone cost was added (new finding 2)"
+  },
+  {
+   "review_change": "Stage-1b 10: PLAUS sensitivity and plateau claim",
+   "status": "applied",
+   "note": "3.7 and 7.5 numbers reproduced: F_cons 5/1/3 at every PLAUS, F moves only at -2 (Dec-4 3) and at -25 and -30"
+  },
+  {
+   "review_change": "Stage-1b 11: same-text same-outcome overclaim",
+   "status": "partly",
+   "note": "3.3 weakened and numbers reproduce (34 of 134, 0 of 0, 2 of 11); 7.4 still says nearly the same solver outcome with spreads up to 6.79 (finding 10)"
+  },
+  {
+   "review_change": "Stage-1b 12: numbers not regenerable from recipes",
+   "status": "partly",
+   "note": "planted control, shuffle and stable-sort dictionary recipes are in the text; dictionary tie direction is ambiguous (6 versus 7 on dev1246); loss-sim and Tier C power seeds are only in fixture descriptions, not in the spec text as the reviser report says (finding 10)"
+  },
+  {
+   "review_change": "Stage-1b 13: Uc share, F_lo, T9 and T10 terms, unreachable reason",
+   "status": "partly",
+   "note": "Uc share printed (DICT, T1, W3) and F_lo defined; T9 conflicts undefined, T10 population not stated, no_crc_ok_record and zero_accepted still listed though unreachable (finding 9)"
+  },
+  {
+   "review_change": "Consistency F1: report.json, units sidecar, valid and partial interface",
+   "status": "applied",
+   "note": "3.1 report.json schema and sidecar keys equal ANALYSIS 6.2 text; partial added to FB2 reasons"
+  },
+  {
+   "review_change": "Consistency F3: session manifest undefined",
+   "status": "applied",
+   "note": "session-manifest.json fields equal ANALYSIS 4.9 item 0; whole-frequency refusal versus ANALYSIS per-block not-measured is new finding 5"
+  },
+  {
+   "review_change": "Consistency F4 and Mythos Q1: 0.17 percent wording, contract C-10",
+   "status": "applied",
+   "note": "R 1.4 contains the contract sentence verbatim (string compare true), same as ANALYSIS 3.6; field role0_audit_wording, T9, END and W10 use it"
+  },
+  {
+   "review_change": "Consistency F6 and C-3: M8 gate scope role-1 only versus role-2/3 solved",
+   "status": "applied",
+   "note": "RF in 1.5 gates role-1 fill and role-2 and role-3 solved slots and equals ANALYSIS 3.12; T3 upper bound line wrongly includes idle groups (finding 9); LISTEN on disk still gates role 2 only (finding 6)"
+  },
+  {
+   "review_change": "Consistency F8 and C-8: RR1 can switch fill off while LISTEN arm S measures fill on",
+   "status": "partly",
+   "note": "D9, 6.9, W11 and X4 say RR is a report sentence only, but the RR1 sentence still says ships switched off and the Dec-4 fixture prints it beside the as-built sentence (finding 2)"
+  },
+  {
+   "review_change": "Consistency F11: receiver conformance edit versus pinned files",
+   "status": "applied",
+   "note": "1.5 and 3.12 use the wrapper receiver_m8.py with no pinned edit and one regenerating script, equal to ANALYSIS 3.12"
+  },
+  {
+   "review_change": "Consistency F18: sealed-data hygiene sentence",
+   "status": "applied",
+   "note": "last bullet of section 10"
+  },
+  {
+   "review_change": "Consistency F21: T4 anchored on t_complete_ns",
+   "status": "applied",
+   "note": "3.1, T4 and T10 use T(c) from the report constants; t_complete_ns never used for binning"
+  },
+  {
+   "review_change": "Consistency F22: T8 windows versus programmes",
+   "status": "applied",
+   "note": "T8b added with qualified-window counts; M1 music sentence reads T8b"
+  },
+  {
+   "review_change": "Consistency F24: runtime omits Tier C and pair growth",
+   "status": "applied",
+   "note": "6.8 states one decoder call per accepted group for each gate and 0.45 s per further pair; figures equal runtime.json"
+  },
+  {
+   "review_change": "Consistency F26: block.json named as block manifest",
+   "status": "applied",
+   "note": "3.1 reads blocks/<block_id>/manifest.json and checks equality with the copy in block.json, as ANALYSIS 6.2"
+  }
+ ],
+ "new_findings": [
+  {
+   "severity": "major",
+   "section": "1.2, 3.1, 6.3 T2, 6.10 TS12, 8, 7.5 versus ANALYSIS 6.2 and 3.6",
+   "claim": "The rescue line of rule LA tests choice > 0, but the producer writes choice in {0,-1} and a separate alt_choice, so the rescue count is silently always 0 and the C-3 and A14 rescue line is not delivered.",
+   "evidence": "R 1.2: rescue is choice > 0 with margin5 >= ACCEPT_MARGIN; R 3.1: choice int16 (0..5, -1); R TS12 and section 8 repeat choice > 0. ANALYSIS 6.2: choice (int16, the live decision of rule LA: 0 or -1), alt_choice (offline: first alternative 1..5 that passes, else -1); ANALYSIS 3.6 item 4: rescue = choice == -1 and alt_choice >= 1 and margin5 >= ACCEPT_MARGIN, also a groups csv column rescue. analysis/dryrun_keys.csv holds only choice 0 and -1 (counter 44407245 is choice -1, alt_choice 3, margin5 0.0438) while R 1.2 calls it the group with choice 3; R inputs_dec4merged.csv has choice 0 in all 506 rows so no fixture or test can expose it.",
+   "change": "Read alt_choice; define rescue as choice == -1 and alt_choice >= 1 and margin5 >= ACCEPT_MARGIN and assert equality with the groups csv column rescue; fix 1.2, 3.1, T2, TS12, section 8, 7.5 and the 44407245 sentence; keep audit population accepted AND choice == 0; regenerate the inputs fixture with the ANALYSIS choice and alt_choice and add a synthetic rescue row to TS12."
+  },
+  {
+   "severity": "major",
+   "section": "6.9 RR1, 6.5, 11 R3, versus C-8 and W11",
+   "claim": "The RR1 sentence says role-1 fill ships switched off, contradicting contract C-8, W11 and the line RR is a report sentence only, and it fires with zero failures for 59 <= n_crc <= 148 while RR0 below 59 leaves policy unchanged; the R3 cost cell does not state this.",
+   "evidence": "6.9 RR1: Role-1 fill from M8HI groups ships switched off at <freq> kHz ... until the owner amends the rule; W11: no sentence says that the audit or RR changes the receiver, the policy table or a LISTEN arm. sentences_dev.json (dec4merged) prints the RR1 sentence and then the as-built sentence that the receiver applies role-1 fill to every accepted group. Computed u(0,148)=0.020038 and u(0,149)=0.019905, so Hg_above_2pct fires at zero failures up to n_crc 148, RR2 needs n_crc >= 149, RR0 covers n_crc < 59: non-monotone in evidence. Spec grep finds no 148, no non-monotone text, no grammar_unverified-to-RR0 or amendment cost in R3, although the reviser report says the cost cell was extended.",
+   "change": "Reword RR1 as a report sentence (the audit does not support default-on role-1 fill from M8HI groups at <freq> kHz; policy table of protocol 1 unchanged until the owner amends it); delete the line saying the audit can only switch fill off or make it a statement about the sentence; add to R3 the four costs (zero-failure firing up to 148, grammar_unverified maps to RR0, a protocol 1 amendment would be needed, F depends on PLAUS); regenerate sentences_dev.json."
+  },
+  {
+   "severity": "minor",
+   "section": "3.12, 6.10 TS13, 8 versus ANALYSIS 6.5",
+   "claim": "R makes EVS_dec_traced a hard pin and a pin_mismatch refusal, while ANALYSIS 6.5 lists it as INFO only and never a refusal, and R calls its table a copy of the ANALYSIS hard-pin table.",
+   "evidence": "R 3.12: recomputes every file of the hard-pin table of ANALYSIS-SPEC 6.5 and refuses on any difference; table has 7 rows including work/evs_traced/EVS_dec_traced. ANALYSIS 6.5: Hard pins (six files); INFO only ... TRACED audit decoder (a gitignored build product rebuilt on 2026-12-05, which is why it is not a hard pin); analysis/pins.json has 6 hard_pins and the decoder under info_only. R rule that ANALYSIS 6.5 governs resolves it only after the fact.",
+   "change": "Make the R table the six ANALYSIS hard pins, print the traced decoder hash as an info row, keep the zero-flag anomaly of 4.5 as the behavioural check, align TS13."
+  },
+  {
+   "severity": "minor",
+   "section": "1.2, T9 versus ANALYSIS 3.3 and 6.2",
+   "claim": "The definition of the mixed_rx column differs, so the printed mixed-receiver count (contract C-5) would carry the ANALYSIS number under a different R definition.",
+   "evidence": "R 1.2: mixed_rx is 1 iff the earliest admitted copies of the three phases do not all come from one receiver. ANALYSIS 6.2 and 3.3: mixed_rx 0/1: complete_in and not complete at any single site alone (t_ref and cutoff per site); Dec-4 pair: 1 of 552.",
+   "change": "State that mixed_rx is read as ANALYSIS 3.3 defines it and drop the R definition."
+  },
+  {
+   "severity": "minor",
+   "section": "3.1, 11 A2 versus ANALYSIS 4.9 item 0 and row A2",
+   "claim": "Two different policies share pending id A2: R refuses the whole frequency when any block is invalid or partial; ANALYSIS reports that frequency-block as not measured and sums the other blocks.",
+   "evidence": "R 3.1: if ANY block has valid = false or partial = true at this frequency the WHOLE frequency is refused, nothing is dropped. ANALYSIS 4.9: a frequency-block with valid = false or partial = true is reported as NOT MEASURED ... and contributes to no sum ... its block stays in the list [PENDING DECISION A2]. R row A2 does not state the cost that one partial block voids the frequency's role-1 evidence for the whole session.",
+   "change": "One wording in both specs and both A2 rows; if the whole-frequency refusal stays, add its cost to R A2 and say in ANALYSIS 4.9 that the ROLE1 audit refuses the frequency while coverage sums the other blocks."
+  },
+  {
+   "severity": "minor",
+   "section": "1.5, header, D9, 6.9 versus LISTEN-SESSION-SPEC on disk",
+   "claim": "R makes statements about LISTEN-SESSION-SPEC that the file on disk (stage-1b text, mtime 2026-12-05 22:29, not revised to contract v2) contradicts or does not contain.",
+   "evidence": "R 1.5: LISTEN-SESSION-SPEC section 4.2 gates the same set (role-1 fill and role-2 and role-3 solved); L 4.2 item 3 conceals role-1 FILL and role-2 SOLVED only and says role 3 is not touched. R: LISTEN reads rr_result and rr_sentence, post-filter set is M8-usable, LISTEN carries the provenance note; L line 94 and 251 define M8HI as margin8 >= ACCEPT_MARGIN or idle (idle groups are M8HI), no rr_result, no M8-usable, no provenance note, no C-10 or sealed-data sentence.",
+   "change": "Re-check C-4, C-8, C-3 and C-10 against the revised LISTEN spec before freeze; no R text change needed if L adopts contract v2."
+  },
+  {
+   "severity": "minor",
+   "section": "3.8, 6.3, 6.5",
+   "claim": "The exact top-level key list of role1_truth_<kHz>.json lacks fields the mandatory sentences and tables need, although sentences are generated from the JSON alone (TS20).",
+   "evidence": "3.8 has no key for T2 W list and histogram, T3 exposure (n_lo, s_lo, n_all of the as-built sentence), T4, T5; HL1 needs a capture id and a night count that no key or session manifest field supplies; n_crc_lo only by counts.M8LO; T5 replay versus batch has no input in 3.1 or 3.13 so it can never be produced.",
+   "change": "Add exposure and localisation keys, define capture id and nights, or state which tables derive from status_<kHz>.csv and which sentence field comes from where; mark T5 as not produced by this entry point."
+  },
+  {
+   "severity": "minor",
+   "section": "11 and first points of use (C-13)",
+   "claim": "Pending convention gaps: several markers are not at the first point of use, X7 is used but not marked or listed, and R7 and Depends on cells differ from the union.",
+   "evidence": "Markers R6 line 1140, R7 line 1133, R8 line 1158, R11 line 1157 sit in section 9 though first used at lines 1004, 16-17, 1057, 1070; R10 marker first at 3.10 while PLAUS (3.7) and the D8 gates come earlier; 3.12 states the contract C-11 schedule with no X7 marker or row; R7 who is owner while the union row A6+R7 and ANALYSIS A6 say both; Depends on: union R1 R2,R3,R10, R text A2; union R8 R5, R text none; union R10 R1, R text none; Tier C flag rule 2 ACELP frames, 1 TCX20 frame, 3 words, planted-control sizes 60/30/spacing 4 and the single UP rounding rule are fixed from development data with no marker (R10 row lists only the withdrawal threshold).",
+   "change": "Move or add markers at first use, add X7 as a row or state it is not R, set R7 who to both and align Depends on, extend R10 or name the other fixed choices in the header."
+  },
+  {
+   "severity": "minor",
+   "section": "6.3 T9 T10 T3, 6.6 FB2, 4.3, 4.5, 11 R11",
+   "claim": "Small definitions and one recommendation the reviser report lists as applied are absent or wrong.",
+   "evidence": "R11 recommendation (report the CRC-witnessed role-0 key count in T9) is not in the T9 list; T9 conflicts undefined; T10 clusters seen has no stated population; FB2 reasons no_crc_ok_record and zero_accepted are unreachable (grammar gate crc_ok >= 30 and the tier rule come first); n_crc_lo of the as-built sentence undefined; T3 says role-2/3 words of M8LO and idle groups are the upper bound of slots RF conceals but idle groups are M8-usable; 4.3 gives HQ as 0xf8-0xfa while 4.5 and mode_mix.classify use 0xF8-0xFB (no 0xFB word in fixtures, no number changes); 4.5 triggers only on TCX20 and HQ while frame_policy.mode_class treats 0xE8-0xF7 as transform.",
+   "change": "Add the R11 line to T9, define conflicts and the T10 population, drop or reorder the unreachable reasons, define n_crc_lo, remove idle from the T3 upper-bound sentence, use one HQ range, state the 0xE8-0xF7 treatment in 4.5."
+  },
+  {
+   "severity": "minor",
+   "section": "4.2 dictionary recipe, 4.3, 6.8, 7.4, 10",
+   "claim": "Recipes and wording that still leave regenerated numbers ambiguous or overclaim.",
+   "evidence": "Dictionary: stable argsort of the negated score gives 6 of 1106 on dev1246 (spec), stable argsort ascending then reversed gives 7 (dict_neg.log, dict_rev.log); loss-sim seeds default_rng(20261205 + 100 * scenario_index + trial) and Tier C and role-0 power seeds exist only in fixture descriptions; the saturation cut at 25 percent gives 60 (floor) or 61 (ceil) on dev1246 and the spec does not say which; 7.4 and section 10 still say the same text with different keys gives nearly the same solver outcome although 34 of 134 families differ above 1e-3 with maximum spread 6.79.",
+   "change": "State argsort of the negated score, ties to the lower index; copy the seed formulas into 4.3, 6.8 and 7.5; state the cut rule; replace nearly the same outcome by the measured spread."
+  },
+  {
+   "severity": "minor",
+   "section": "4.5, 11 X1 (escalate)",
+   "claim": "The role-0 transform codec gate cannot fail by construction, so whether it satisfies protocol 7 run as an audit is a reading left to the owner or Mythos, and row X1 asks only who owns it.",
+   "evidence": "4.5: accepted groups passed the same decoder call at acceptance, expected flags 0 in every row, a flag only means pin, decoder or stored-key mismatch; 7.5 shows it sees ks[0..4] and almost nothing of ks[5..10]; independent run reproduces 0 flags and the power table.",
+   "change": "Add the question to row X1 (is a by-construction zero-flag audit acceptable as the protocol 7 deliverable) with the cost of a different audit."
+  },
+  {
+   "severity": "minor",
+   "section": "1.4",
+   "claim": "1.4 says replay and batch keys differ in three of 552 merged groups while the contract sentence says the live gate differs on 1 of 757, with no sentence saying these are different comparisons.",
+   "evidence": "R 1.4 lists counters 44406372, 44407189, 44406886; ANALYSIS 3.10: the differs on 1 of the wording is the same-input comparison (batchfull variant, counter 44406886 only).",
+   "change": "Add one sentence stating that the one group is the same-input decision-function difference and the other two are context effects on role-1 bytes."
+  }
+ ],
+ "rechecks": [
+  "Status regression with my own implementation of 3.2-3.7 on dev0448, dev1246 and Dec-4 merged: 0 mismatches over 2311 groups; table 7.1 counts, bounds, tiers and N_c equal",
+  "Planted control seed 20261205: planted counters, flagged 58/57/46, d_lo and S-bound, collateral, repair equals original: equal to control.json and 7.3",
+  "PLAUS sweep, shuffled-key test, zero-failure table, TS1 rounding, TS3 tier edge cases (299/373, 299/374, 1000/1250, 79999/100000), T3 exposure percentages: equal",
+  "Tier C codec gate with my own stream builder (4600 group-family rows, 0 mismatches), false-alarm 2/179, 0/295, 1/285 and TCX20 0/825, operating characteristics and power: equal",
+  "Role-0 gate 4.5 own run: tested counts, words by family, 0 flags and byte-visibility table equal role0_gate.json and 7.5",
+  "Same-text spread after compaction: 34 of 134, 0 of 0, 2 of 11, max 6.79 and 4.24; saturation 51,103,105,105,105 / 30,61,89,90,92 / 16,29,54,69,78; clusters with several phases 0 of 108, 86 of 92, 33 of 78",
+  "Dictionary false-confirm 24/6/1 with the stable negated-score sort, 7 on dev1246 with the reversed sort; loss-sim table of 6.8 and runtime figures equal their fixtures; group 44406886 story reproduced",
+  "Float32 versus float64 margin8 fixtures: no stratum flip (closest margins 4.954, 4.983, 5.002); accepted set and ks equal ANALYSIS dryrun_keys.csv for 506 groups",
+  "Pins: 7 of 7 sha256 equal files on disk, keyed_listen.py applies ks[11:16] to every accepted group and neither receiver file reads margin8; MANIFEST 28 of 28 files, no extra, ASCII; spec sha256 unchanged; C-10 sentence string-equal to the contract and to ANALYSIS 3.6",
+  "Not re-run: sealed data (never touched), exact loss-sim trial draws, DRY-2, any refusal path, the tests of 6.10 as code, per-recording Dec-4 rows; LISTEN-SESSION-SPEC could only be compared as the unrevised stage-1b text"
+ ],
+ "pending_audit": "Markers: 17 distinct ids (R1, R2, R3, R5, R6, R7, R8, R9, R10, R11, A2, A4, A5, A14, X1, X3, X4) with 35 inline occurrences, all in the exact format PENDING DECISION id colon owner|Mythos|both in square brackets; the table has the same 17 ids, who letters agree between marker and row, each row has recommendation, cost and depends-on; R4 is merged into A5 (both); R1 is owner as the orchestrator decided (the union said both). Issues: R6, R7, R8 and R11 markers stand in section 9 not at first use and R10 starts at 3.10 after PLAUS and the D8 gates; X7 (C-11 schedule, owner) is used in 3.12 without marker or row; R7 who is owner but the union row A6+R7 and ANALYSIS A6 say both; Depends on cells differ from the union for R1, R8, R10; R11 recommendation (T9 line) not applied; R3 cost cell lacks the non-monotone firing at zero failures up to n_crc 148, grammar_unverified to RR0, the protocol 1 amendment and F depending on PLAUS; choices fixed from development data without a marker: Tier C flag rule (2 ACELP frames, 1 TCX20 frame, 3 words), planted-control sizes 60/30/spacing 4, single UP rounding rule, and the post-data change of the headline unit to group level, which is disclosed in the change log and R1.",
+ "escalate": [
+  "Orchestrator: fix the rescue field contract between ANALYSIS 6.2 (choice 0 or -1 plus alt_choice) and ROLE1 (finding 1) before the LISTEN and ANALYSIS revisions are frozen; one definition, one fixture",
+  "Owner (R3, X4): RR1 must be a report sentence; decide the RR1 wording and whether zero-failure firing for 59 <= n_crc <= 148 is intended",
+  "Orchestrator: one wording for pending id A2 in ANALYSIS 4.9 and ROLE1 3.1 (whole-frequency refusal versus per-block not measured), one definition of mixed_rx, and the pin status of EVS_dec_traced in ANALYSIS 6.5 versus ROLE1 3.12",
+  "Orchestrator: LISTEN-SESSION-SPEC on disk is still the stage-1b text; contract items C-3, C-4, C-8 and C-10 cannot be confirmed for it until it is revised, then re-run the cross-spec grep",
+  "Owner or Mythos (X1): whether a role-0 codec gate that is zero by construction satisfies protocol section 7 run as an audit",
+  "Orchestrator: commit the role1 fixtures (21 paths modified or untracked) and the generated pin tables with the spec; add X7 handling and move the R6, R7, R8, R10, R11 markers to first use"
+ ],
+ "evidence_file": "/tmp/claude-0/s/620788846405/scratchpad/rereview-role1c/EVIDENCE-ROLE1-REREVIEW-1C.txt"
+}

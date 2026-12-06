@@ -4,8 +4,10 @@
     work/venv311/bin/python scripts/scheduled_listen.py OUT --keyed KEYED_DIR [--gate v3|v1|none|all]
     work/venv311/bin/python scripts/scheduled_listen.py recording.wav OUT [--sample-rate N] [--gate ...]
     work/venv311/bin/python scripts/scheduled_listen.py OUT --transport RX/transport [--gate ...]
+    work/venv311/bin/python scripts/scheduled_listen.py OUT --transport RXA/transport --transport RXB/transport [--gate ...]
 
-One receiver path from one IQ (or a keyed_listen.py output) to one G.192 stream and WAV. Every 20 ms
+One receiver path from one IQ (or a keyed_listen.py output) to one G.192 stream and WAV. With --transport given
+two or more times, keyed_listen.py merges the receivers' data units first (OUT/keyed/merged-transport). Every 20 ms
 slot gets one treatment, decided from its role, its clear mode byte and the evidence:
   exact    role 0 of a keyed group
   fill     role 1 ACELP of a keyed group: j0-j4 exact, j5-j10 from the role-0 word before (+ gain bits)

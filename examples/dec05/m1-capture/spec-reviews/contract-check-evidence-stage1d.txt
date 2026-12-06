@@ -1,0 +1,70 @@
+STAGE 1D CROSS-SPEC CONTRACT CHECK - EVIDENCE (read-only; no tracked file edited)
+Files read in full: ANALYSIS-SPEC.md (1572 lines), ROLE1-TRUTH-SPEC.md (1419), LISTEN-SESSION-SPEC.md (1453), docs/M1-protocol-2026-12-05.md, docs/M1-capture-plan-2026-12-05.md, spec-reviews/contract-check-stage1c.json, docs/consult/mythos-specs-reply-2026-12-05.md.
+All three specs are uncommitted working-tree text (git status: M for each); HEAD = 461bb952 (stage 1c WIP commit).
+Scripts (all in this directory, run with python3 -I, read-only): check1.py markers and non-ASCII; check2.py pending tables; check3.py union; check4-6.py C-10 and A2 sentence identity; check7-8.py section resolution; check9.py Departures quotes vs protocol and plan; check10.py contract item quotes (output contract_quotes.txt); check11.py test and check id resolution; check13.py sha256 pins vs disk; check14.py constants; check20.py fixture MANIFEST.json; check22.py marker-at-first-use; check23-24.py caption identity.
+
+== 1. Mechanical results ==
+- Non-ASCII characters: 0 in each of the three specs.
+- C-10 sentence (The 0.17 percent bound ... measures its own error rate.): one distinct variant, sha256 prefix 95f4e74adcd4, in ANALYSIS (2 places), ROLE1 (1), LISTEN (1). The following explanatory sentence (3 of 552 merged groups differ in key: 44406886 in ks[0..10]; 44406372 and 44407189 in role-1 bytes only; all three among the 506 groups accepted by both) is present in all three with the same counters.
+- A2 sentence (A frequency-block whose report.json entry has valid=false or partial=true contributes nothing ... no omission after the numbers are seen [PENDING DECISION A2: owner]): 398 characters, sha256 prefix 48b975752d2f, identical in ANALYSIS (interface paragraph and 4.9 area), ROLE1 (interface and D13), LISTEN (interface paragraph).
+- label_caveat (Music figures cover well-received music only ... N of M music windows qualified.): identical in the three specs (sha256 prefix 51febd05b792).
+- Pending markers: ANALYSIS 52 well-formed markers (20 ids), ROLE1 45 (19 ids), LISTEN 25 (25 ids); every id in a table has a marker and every marker id has a table row, in each spec; no id has two different who values; no id is first used (outside the naming-convention paragraphs ANALYSIS 0.7 and ROLE1 interface) before its marker.
+- Pending tables: ANALYSIS 20 rows (A1-A15, X1-X4, X7), ROLE1 19 rows (R1-R3, R5-R11, A2, A4, A5, A14, A15, X1, X3, X4, X7), LISTEN 25 rows (L1-L13, A1, A2, A4, A5, A14, X1-X7). Union 45 table ids; R7 and A6 are one decision (merged), R4 is merged into A5, so 44 distinct decisions (stage 1c: 43; the new one is A15). union.tsv holds the full rows.
+- Bare ids not defined in any table: none (R0 and R23 in ANALYSIS are word-count names).
+- Cross-spec section references (ANALYSIS-SPEC n.m, ROLE1-TRUTH-SPEC n.m, LISTEN-SESSION-SPEC n.m, ROLE1 n.m, LISTEN n.m): all resolve (two regex false positives: 1.4, 10 to 12). Within-spec section references: all resolve (the hits listed by the script were decimals such as 0.17).
+- Cross-spec test and check ids: ANALYSIS T1-T27, ROLE1 TS1-TS25 plus output tables T1-T10, LISTEN B1-B18, UT1-UT24, FC1-FC19, OQ1-OQ12: all cross-spec citations resolve; the only gaps are by design (ROLE1 has no R4: merged into A5).
+- Pins: ANALYSIS 6.5 six hard pins, ROLE1 3.12 seven rows (six hard plus traced decoder), LISTEN 43 pins: 56 table rows, every sha256 equals the file on disk; no hash conflict for any file listed in more than one spec (5 files in all three, 1 in two).
+- Fixture MANIFEST.json under results/spec-evidence/{analysis,role1,listen}: 23, 32 and 38 entries, all hash-equal to disk, no unlisted file.
+- Departures table (ANALYSIS 8.5, lines 1551-1572): 10 rows; every quotation (A5, A14, L1, L2 x2, L3, X5 x2, L4, X3, A12) is found word for word in the protocol or the plan after ASCII normalisation (dep_quotes.txt); ROLE1 R1 has no quotation by design (tiers 299, 59 and 0.80 occur in neither frozen file: grep confirmed). ROLE1 11.1 repeats A5, A14, X3 rows byte-identical to ANALYSIS.
+- Zero-failure bounds recomputed: n=59 4.9508 (printed 4.96, rounded up), n=148 2.0038 (RR1), n=149 1.9905 (RR2), n=299 0.9969 (printed 1.00), n=1782 0.168 (protocol 0.17).
+
+== 2. G1..G19 of contract-check-stage1c.json ==
+G1 rescue vs alt_choice: CLOSED. ANALYSIS 3.6 item 4: rescue = (choice == -1 and alt_choice >= 1 and margin5 >= ACCEPT_MARGIN); ROLE1 1.2 and TS12: rescue = 1 iff choice == -1 and alt_choice >= 1 and margin5 >= 5.0 on the float32 value; LISTEN 2.4 same; legacy choice > 0 refused (legacy_choice) 6/7/4 mentions; Dec-4 sentence (choice 0 in 548 and -1 in 4, rescue 0 in 552, alt_choice >= 1 in 44407245) in ANALYSIS and LISTEN.
+G2 mixed_rx: CLOSED. ANALYSIS 3.3 complete_in and not complete at any single site; ROLE1 3.1 D3-2 states the same; LISTEN 2.4; required column; refusal missing_column_mixed_rx in all three.
+G3 block validity: CLOSED. Identical A2 sentence; ROLE1 TS14, LISTEN B15 refuse per frequency-block (valid_false, partial); ANALYSIS 4.9 item 6 and ROLE1 line 300 read condition 5 per frequency.
+G4 traced decoder pin: CLOSED. ANALYSIS 6.5 INFO only (line 1214-1222) plus traced_decoder_changed note; ROLE1 3.12 seven rows with traced_decoder_changed of that audit alone; LISTEN 3.5 keeps its own closed pin set and says it does not pin the traced decoder.
+G5 CONDITION2_LISTEN: CLOSED. LISTEN 11.6: NOT_MEASURED (conceal-only half under-sampled: n informative of N_C_MIN) when n_info < N_C_MIN = 20, E-half verdicts printed beside; null by construction; B15 and UT12 carry it.
+G6 Departures: CLOSED with one omission (see finding F2: L10).
+G7 3-point clause: CLOSED. ANALYSIS 0.6 and X1 name four deliverables; ROLE1 and LISTEN X1 rows agree; ROLE1 4.5 owns the codec gate; X1 cost cell has the zero-by-construction sentence.
+G8 condition 5 per frequency: CLOSED (ANALYSIS 4.9 item 6 lines 997-1000; ROLE1 lines 300-302).
+G9 LISTEN S7 8 to 10: CLOSED (LISTEN line 687: 10 to 12 groups, 10 with 8 s guard and 12 with 10 s guard).
+G10 ROLE1 one or two groups: CLOSED (ROLE1 lines 340-342: 10 to 12 groups).
+G11 T8 caption: CLOSED (caption identical; windows_qualified = n and windows_total = m defined in ROLE1 and tied to music_qualified in ANALYSIS 4.4).
+G12 receiver_m8.py pin row 3.1 vs 3.5: CLOSED (ANALYSIS and LISTEN cite 3.5; the pin row itself is empty by design until the freeze-time pin script; see finding F8).
+G13 manifest names: CLOSED (full names session-manifest.json and listen-manifest.json at every use; LISTEN interface paragraph states the difference).
+G14 R7 who: CLOSED (ROLE1 R7 both, ANALYSIS A6 both).
+G15 LISTEN A5 row: CLOSED (Appendix E second table has A5 with the C-10 sentence, marker at line 1077).
+G16 N3_solved: CLOSED (sample over excerpt windows with a kit, n solved of n eligible, outside every coverage sum, key listen.n3_solved_sample; ANALYSIS 4.4 and LISTEN 11.6).
+G17 plan 8 files: CLOSED in text (Appendix F.6 lists the generator-committed files by name and says the answers CSV is the only listener input) but see finding F5: the Departures row A-4 does not quote the plan 8 sentence the F.6 text departs from.
+G18 markers at first use: CLOSED (script check22).
+G19 id namespaces: CLOSED with a nit (LISTEN Appendix E writes check C-k and refusal R-k while ANALYSIS 0.7 writes check C1 and refusal R1; see finding F9).
+
+== 3. Contract items (location of the sentence in each spec; A = ANALYSIS, R = ROLE1, L = LISTEN) ==
+C-1 report.json: A 0.2 constants table line 68 and 6.2; R line 288 (full schema as the contract) and line 316 (units sidecar); L 2.2 line 156 and 2.1 line 131. AGREE.
+C-2 session-manifest.json: A 4.9 line 975 {version: 1, spec_sha256, blocks:[{block_id, manifest_sha256, report_sha256}]} sorted by (UTC date of B0, B0); R line 275 same; L 2.3 line 171 listen-manifest.json is a subset with omitted block reasons. AGREE.
+C-3 receiver_m8.py rules RF and LA: A 3.12 and 3.6; R 1.2 and 1.5; L 4.2 item 3, 3.5 line 289. AGREE (module pinned in LISTEN 3.5, pin row empty until freeze).
+C-4 idle row and M8-usable: A 4.2 line 16; R line 19; L line 30. AGREE.
+C-5 mixed-receiver completeness: A line 529; R line 141; L line 183. AGREE (12 data units, each unit possibly from a different receiver).
+C-6 other_e8_f7: A line 802; R line 668; L line 560. AGREE.
+C-7 N3_committer = 0 and N3_solved sample: A line 838 and 4.4; L X2 row line 1414 and 11.6; ROLE1 has no third number and no mention (not required). AGREE.
+C-8 RR report only: A line 724; R line 57 and 6.9; L X4 row line 1416. AGREE.
+C-9 role-0 codec gate ROLE1 4.5: A line 658; R D12 line 60 and 4.5; L X1 row line 1413. AGREE.
+C-10: byte-identical (see section 1). AGREE.
+C-11 disk and schedule: A 6.4 and X7 (6 GB refusal R9, 10.6 GB remain); L line 751-752 (15 GB generator, 6 GB analysis, pack night 1 first); R X7 row. AGREE (thresholds are for different programs).
+C-12 recorder block timing: A line 239 (GUARD_S = 10 s, recording ends 8 to 10 s before B1); R line 341; L line 687. AGREE.
+C-13 marker convention: all markers use the exact string form; tables hold question, recommendation, cost and depends-on columns in all three. AGREE.
+
+== 4. Stage 1d decisions ==
+D3-1 rescue fields: AGREE (G1). D3-2 mixed_rx: AGREE (G2). D3-3 refusal granularity: AGREE (identical sentence). D3-4 traced decoder pin: AGREE (G4). D3-5 conceal-only half: AGREE (G5).
+D3-6 Departures table: ANALYSIS 8.5 has it; ROLE1 11.1 and LISTEN Appendix E/F point to it; omission of L10 and of the plan 8 repository sentence (F2, F5).
+D3-7: AGREE. D3-8 RR wording: ROLE1 6.9 holds the full sentence RR1 with all three facts; ANALYSIS 4.4 paraphrases it under the word reads (F7, minor).
+D3-9: CONFLICT inside LISTEN (F1). D3-10: ANALYSIS carries A15 and recorded-blocks.txt (8 mentions, T26, 4.9 item 0); ROLE1 carries A15 row and the rule that only the report named in session-manifest.json is read; LISTEN has no A15 row and no mention (F6, minor).
+D3-11: canary float spelling repr(float(x)) of the float64 widening (A 6.2 line 1137, 3.6, fixtures); music window count M unrounded (A line 856); T21 sentence about no other path deleted (A line 752 states the LSF-solver path instead; R line 234 same); C1 and C5 first (A line 134 and 7 Order line 1343); SPREAD_MAX_S owned by A13 only (A lines 76, 95, 1541); LISTEN cites pin row 3.5; full manifest names; ROLE1 R7 both; LISTEN A5 row; S7 tail 10 to 12 everywhere; N3_solved sample; Appendix F.6; caption verbatim. All done.
+
+== 5. Departures table vs frozen text: see check9.py output dep_quotes.txt ==
+Plan 1 row 3 says gap frames scored separately (listening) and listening check as 2; protocol 3 heading is (condition 3) a listening check; plan 8 title says what condition 2 and 3 ask the owner to do. LISTEN 0 and L10 apply no condition-3 listening session (recommendation: no) and the Departures table has no row for it.
+Plan 8: Not in the repo: the WAV clips and the answer sheet never enter the repository ... and only the answers (a small CSV) are committed. LISTEN D/F.6 commits custody.json, listen-manifest.json, trial-order.json, listen-result.json, key.json, selection.json as well; F.6 says it is part of A-4, the Departures row for A-4 does not quote this sentence.
+Protocol 7: requires the full eight-column margin wherever role-1 bytes are used. Idle-provenance groups carry margin +inf by module convention and are M8-usable (C-4); Dec-4 has 0 idle groups; the X3 row says conformance without mentioning idle.
+
+== 6. Union of pending decisions ==
+See union.tsv in this directory (45 table ids, 44 distinct decisions; canonical row: ANALYSIS for A and X1-X4 X7, ROLE1 for R, LISTEN for L and X5 X6). who: owner 27, both 11, Mythos 7 (counting R7 separately).

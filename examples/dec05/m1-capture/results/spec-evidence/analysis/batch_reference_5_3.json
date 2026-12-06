@@ -1,0 +1,184 @@
+{
+ "batch_as_stored": {
+  "per_cell": {
+   "edo-6140-20261204T214752Z": {
+    "accepted": 78,
+    "complete": 86,
+    "groups_in_file": 217
+   },
+   "edo-6140-20261204T220757Z": {
+    "accepted": 318,
+    "complete": 341,
+    "groups_in_file": 548
+   },
+   "edo-6140-20261204T222802Z": {
+    "accepted": 18,
+    "complete": 22,
+    "groups_in_file": 35
+   },
+   "jl1edu-6140-20261204T220059Z": {
+    "accepted": 225,
+    "complete": 249,
+    "groups_in_file": 379
+   },
+   "jl1edu-6140-20261204T222105Z": {
+    "accepted": 54,
+    "complete": 59,
+    "groups_in_file": 100
+   }
+  },
+  "total": {
+   "accepted": 693,
+   "accepted_via_alternative": 1,
+   "audit_fail": 3,
+   "choice_hist": [
+    746,
+    1,
+    0,
+    4,
+    0,
+    3,
+    3
+   ],
+   "complete": 757,
+   "hist_margin_all8": [
+    35,
+    17,
+    16,
+    6,
+    11,
+    44,
+    55,
+    177,
+    206,
+    123,
+    60,
+    7,
+    0,
+    0
+   ],
+   "hist_margin_bytes0_11": [
+    28,
+    11,
+    8,
+    5,
+    12,
+    30,
+    30,
+    118,
+    107,
+    96,
+    46,
+    185,
+    79,
+    2
+   ],
+   "idle": 0,
+   "margin_fail": 61,
+   "provenance_all_text": true,
+   "rate_den": 757,
+   "rate_num": 693,
+   "share20_den": 757,
+   "share20_num": 190
+  }
+ },
+ "la_single_cell_replay": {
+  "per_cell": {
+   "edo-6140-20261204T214752Z": {
+    "accepted": 78,
+    "audit_fail": 2,
+    "complete": 86,
+    "margin_fail": 6,
+    "no_prev_context": 52,
+    "rescue": 0
+   },
+   "edo-6140-20261204T220757Z": {
+    "accepted": 319,
+    "audit_fail": 2,
+    "complete": 341,
+    "margin_fail": 20,
+    "no_prev_context": 101,
+    "rescue": 0
+   },
+   "edo-6140-20261204T222802Z": {
+    "accepted": 18,
+    "audit_fail": 2,
+    "complete": 22,
+    "margin_fail": 2,
+    "no_prev_context": 10,
+    "rescue": 0
+   },
+   "jl1edu-6140-20261204T220059Z": {
+    "accepted": 225,
+    "audit_fail": 2,
+    "complete": 249,
+    "margin_fail": 22,
+    "no_prev_context": 65,
+    "rescue": 0
+   },
+   "jl1edu-6140-20261204T222105Z": {
+    "accepted": 53,
+    "audit_fail": 1,
+    "complete": 59,
+    "margin_fail": 5,
+    "no_prev_context": 24,
+    "rescue": 0
+   }
+  },
+  "total": {
+   "accepted": 693,
+   "alt_pass_top_fail": 5,
+   "audit_fail_top": 9,
+   "choice_hist_offline": [
+    748,
+    0,
+    0,
+    2,
+    0,
+    3,
+    4
+   ],
+   "complete": 757,
+   "hist_margin_all8": [
+    35,
+    17,
+    15,
+    6,
+    12,
+    45,
+    59,
+    198,
+    193,
+    117,
+    52,
+    8,
+    0,
+    0
+   ],
+   "hist_margin_bytes0_11": [
+    28,
+    11,
+    8,
+    4,
+    13,
+    29,
+    30,
+    119,
+    109,
+    94,
+    44,
+    187,
+    79,
+    2
+   ],
+   "idle": 0,
+   "margin_fail": 55,
+   "rate_den": 757,
+   "rate_num": 693,
+   "rescue": 0,
+   "share20_den": 757,
+   "share20_num": 177
+  }
+ },
+ "note": "batch_as_stored = scripts/keyed_listen.py + solve_and_audit keys.npz of the five Dec-4 rx transports (history-carrying batch audit, alternative fallback, next_unit), rows with all three phases present; la_single_cell_replay = each of the five cells replayed alone under the causal gate of the spec (R_complete context, LA top-candidate audit, isolated calls, literal cutoff); this is the 5.3 reference for the registered-run constants"
+}

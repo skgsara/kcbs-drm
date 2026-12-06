@@ -1,0 +1,39 @@
+{
+ "both_covered_counters": 1428,
+ "both_covered_seconds": 1713.6,
+ "complete_jl1edu": 307,
+ "complete_edogawa": 417,
+ "complete_union_of_units": 643,
+ "complete_either_alone": 641,
+ "gain_over_best_single_pct": 54.2,
+ "joint_states": {
+  "complete/complete": 83,
+  "complete/empty": 155,
+  "complete/partial": 69,
+  "empty/complete": 291,
+  "empty/empty": 479,
+  "empty/partial": 183,
+  "partial/complete": 43,
+  "partial/empty": 93,
+  "partial/partial": 32
+ },
+ "independence": {
+  "p_jl_incomplete": 0.7850140056022409,
+  "p_edo_incomplete": 0.707983193277311,
+  "p_edo_incomplete_given_jl_incomplete": 0.7020517395182873,
+  "p_jl_incomplete_given_edo_incomplete": 0.7784371909000989,
+  "if_independent_both_incomplete": 0.5557767224536874,
+  "observed_both_incomplete": 0.5511204481792717
+ },
+ "union_not_complete_bursts": {
+  "count": 162,
+  "longest": 47,
+  "share_of_both_covered_airtime_in_bursts_ge": {
+   "ge1": 0.5497198879551821,
+   "ge5": 0.39215686274509803,
+   "ge10": 0.31022408963585435,
+   "ge50": 0.0
+  }
+ },
+ "note": "Development data; descriptive. Complete = all three phases CRC-valid at one site (units from several recordings of the same site are pooled)."
+}

@@ -1,0 +1,121 @@
+{
+ "description": "Evidence fixtures cited by examples/dec05/m1-capture/ANALYSIS-SPEC.md. Development data only (Dec-4 recordings, Dec-5 scout cells); every file was produced by running code in a throwaway session prototype of the spec and is ASCII.",
+ "files": {
+  "a3_sensitivity.json": {
+   "bytes": 1162,
+   "produced_by": "reference prototype of ANALYSIS-SPEC, pair jl1edu 22:00:59 + edo 22:07:57, run three times (E-placed, all A3 own Kd, all A3 Kd 3.72 s); 2.7, C13, T14",
+   "sha256": "0d7f5302b5ea8aec72c6e45361222025635e9633b749085357932dcd895e9f45"
+  },
+  "audit_history_3_6.json": {
+   "bytes": 1511,
+   "produced_by": "batch role0_flags call vs per-group vs per-candidate calls on the two largest Dec-4 cells (590 complete groups); 3.6",
+   "sha256": "761459063b204537683690e5329dc896f19ccc439fc8e039096d37fdf857b13a"
+  },
+  "batch_reference_5_3.json": {
+   "bytes": 3175,
+   "produced_by": "work/reflabel/keyed/<cell>/keys.npz of the five Dec-4 cells, complete groups; 5.3",
+   "sha256": "108583516dbd92cccdb481004c5db1338a78c70745b24e15543fb133102a4a8b"
+  },
+  "c1_spread.json": {
+   "bytes": 29335,
+   "produced_by": "C1 spread of the five Dec-4 cells and the injection sensitivity (step, ramp, jitter) behind SPREAD_MAX_S = 0.10 s and the A13 void rule; 7 (C1)",
+   "sha256": "61e0e814830d90576f2b65f5111e8937ece7cf9f64d59e3be543a032163c25e8"
+  },
+  "canary.json": {
+   "bytes": 7258,
+   "produced_by": "cold pass + timing pass on the canary wav (hashes), strace E parse, 17-group audit canary (accept, top-fail, alternative-pass-without-rescue, margin-reject cases); 6.5",
+   "sha256": "1300d3e2c0318f4598563341a1115a52ad85acbea458c839a7dc922fdcd9be76"
+  },
+  "clock_scout.csv": {
+   "bytes": 1371,
+   "produced_by": "K1 versus K2 on the Dec-5 scout timing csvs with at least 50 timestamped rows; 1.5",
+   "sha256": "282f657d1cbd989ba54e037669e64b34cf9138993e6cf39c0eb12a70efbefed5"
+  },
+  "dev_inputs.json": {
+   "bytes": 3963,
+   "produced_by": "sha256 of the development inputs of the dry run (five wavs, receipts, data_units.npz, provenance.json, msc.bin) and how to restore them; 1.1, 8.4",
+   "sha256": "4510fea3c3170d04f2d1df475e3d6778eeeb4854dcd885581a4b18914a5e9dfa"
+  },
+  "drift_flag_check.json": {
+   "bytes": 3526,
+   "produced_by": "F1-F3 (integer tests, fixed pooling) on the batch cells and the dry-run windows, power points of F1; 5.4",
+   "sha256": "1e33276f740902147b942b0db40044c34fc156a4dc3574210cd00d7fd83c6ddb"
+  },
+  "dryrun_drift_reference.json": {
+   "bytes": 4624,
+   "produced_by": "per-window drift quantities of the 552-group dry run, REF_HIST5; 5.3",
+   "sha256": "b6326b0cac62cd139423c2e543a18ff481034e6018daadb2698db9606a618de6"
+  },
+  "dryrun_keys.csv": {
+   "bytes": 58242,
+   "produced_by": "per-group keys of the 552-group dry run under LA (choice, alt_choice, margin5, margin8, ks hex); 6.2, 3.10",
+   "sha256": "a80a2d6d3d575736f498a10d54ea4c0758d4f0ce6ed76e36704dba5ab4f7bf24"
+  },
+  "dryrun_table_4_8.csv": {
+   "bytes": 827,
+   "produced_by": "status table of the 552-group dry run under the LA rule (S1, S1_m8hi, S1_idle, S2 split, rescue, mixed-receiver, N3_committer); 4.8",
+   "sha256": "fc5e38c95ea746ed113916922b6fba1694e30d3b0868a63bd70dd0ad8cf58076"
+  },
+  "dryrun_words.json": {
+   "bytes": 7020,
+   "produced_by": "word accounting of the dry run under LA (Wrx, Wkeyed, R0, R1, R1_8, R23, R23_8, E3, E3_8, Waf, Wmf, Wresc, Wlate, Wpart, N1_unit, other_e8_f7); 4.8",
+   "sha256": "ee8ef1677dafbe999d0784048a0bf5427e89e54f086ee2a43ca16d52c624e98e"
+  },
+  "kd_cells.csv": {
+   "bytes": 937,
+   "produced_by": "per-cell Kd and K statistics from data_units rows and the E parse of five Dec-4 cells; 2.4",
+   "sha256": "345f377223e8941eabe7529a5a5b8a20307aa8463283ea166cd296fe1ba84eb3"
+  },
+  "merged_pair_comparison_3_10.json": {
+   "bytes": 3285,
+   "produced_by": "replay against batch keys.npz (five cells) and against the batch run on the merged pair transport; 3.10",
+   "sha256": "10ba5e2f2d8e4d4ac7ab0191486a76b83cb95be0811762ce743302e581705ecd"
+  },
+  "mode_mix_identity.json": {
+   "bytes": 2716,
+   "produced_by": "sha256 of the outputs of mode_mix.py before and after the comment-only edit on Dec-4 and DEV inputs; 0.1",
+   "sha256": "a1a50f815896931b196b59f5c8e4c39f3a4831cd72f0a5ef8f9aa815c865a614"
+  },
+  "pins.json": {
+   "bytes": 1751,
+   "produced_by": "sha256 of the hard-pinned and info-only files on 2026-12-05; 6.5",
+   "sha256": "80d79e3bb105803ae0f707f63b9b879b40ed25e374123f0757ba96cbeaec4228"
+  },
+  "rule_variants_3_5.json": {
+   "bytes": 5374,
+   "produced_by": "five prev/next context rules under the LA rule against the stored batch keys, five Dec-4 cells, isolated audit; 3.5",
+   "sha256": "1f9e45d8b7548dc230f96e4dd6aedca89fb29fd4d04b6556d02161b729d527d2"
+  },
+  "sensitivity_D_lambda.csv": {
+   "bytes": 323,
+   "produced_by": "D x LAMBDA grid of the admission step on the jl1edu + edo overlap (623 counters, 279 complete); 2.8",
+   "sha256": "76daa6feaacdd9ade623cc6e973c463481d2618f0dfa947e6fc132b1c5af7c5b"
+  },
+  "sensitivity_delta.csv": {
+   "bytes": 690,
+   "produced_by": "shift of all edo arrivals by delta seconds before admission, same overlap; 2.8",
+   "sha256": "14645305fdda9f91d7d6c4255f7200fe028e4e75cdc3f7d241a265aec1bb7d6a"
+  },
+  "strace_probe.json": {
+   "bytes": 1472,
+   "produced_by": "real strace probe pattern of the canary cell and the naive-parse failure; 2.2, T2",
+   "sha256": "76c5e432236f7feabe759a4f98710e406de43ab2435a4c124c60790c638f95a6"
+  },
+  "timing_E.csv": {
+   "bytes": 944,
+   "produced_by": "E per cell (record count, first, last, sha256, spacing histogram), five Dec-4 cells; 2.2",
+   "sha256": "fb76ac6ca472bf0f006c8407d200f7de9af64369f06791b555d9dd35c3ef7798"
+  },
+  "window_arithmetic.json": {
+   "bytes": 2620,
+   "produced_by": "T(c) mod 300000 values, window counter ranges, last-window tail from the real recorder end (GUARD 10 s); 0.2, 4.5",
+   "sha256": "9d31ea147d45b352fc3ff54c22bad45034e2dff30e2a94366d22f238ae2257fc"
+  },
+  "worked_examples.json": {
+   "bytes": 2847,
+   "produced_by": "arrival example of 2.9 and context examples of 3.5 (jl1edu 22:00:59)",
+   "sha256": "f8cd0b1bbde94b89b8e57023817f130d8d3acbbe15c604ade05ce93bf1de15ec"
+  }
+ },
+ "spec": "examples/dec05/m1-capture/ANALYSIS-SPEC.md"
+}

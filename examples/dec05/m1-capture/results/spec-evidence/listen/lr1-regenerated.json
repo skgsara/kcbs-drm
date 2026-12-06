@@ -1,0 +1,34 @@
+{
+ "C_minus_S_dB": {
+  "max_abs": 0.81,
+  "mean": -0.02
+ },
+ "E_minus_S_dB": {
+  "max": 0.78,
+  "median": -11.46,
+  "min": -12.44,
+  "p10": -12.22,
+  "p90": -3.7,
+  "share_beyond_3dB": 0.92
+ },
+ "LR1_gain": {
+  "clamp_binds": 0,
+  "max": 4.197,
+  "median": 3.878,
+  "median_dB": 11.77,
+  "min": 0.947,
+  "peak_cap_binds": 0
+ },
+ "after_gain_E_minus_S_dB": {
+  "median": 0.41,
+  "p10": -0.0,
+  "p90": 1.97
+ },
+ "quiet_E_median_dBFS": -33.7,
+ "quiet_S_median_dBFS": -70.7,
+ "rule": "L_S and L_E over the frames active in S (the written rule of LR1); E own-active-frame variant NOT used",
+ "windows_S_above_minus50": 50,
+ "windows_S_at_or_below_minus50": 22,
+ "windows_no_active_frame": 0,
+ "windows_with_active_S": 50
+}

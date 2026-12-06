@@ -1,0 +1,471 @@
+{
+ "slice": "dev0448 counters 43679780..43679859 (77 groups in the set, 65 live)",
+ "perturbed_group_counters": [
+  43679786,
+  43679802,
+  43679819,
+  43679837,
+  43679853
+ ],
+ "perturbation": "ks[11:16] XOR 0x55 in those five groups only (role-1 key bytes made wrong)",
+ "records_total": 55,
+ "records_in_perturbed_groups": 6,
+ "changed_in_perturbed_groups": 4,
+ "keys_changed_in_perturbed_groups": 2,
+ "by_role_in_perturbed_groups": {
+  "2": {
+   "records": 3,
+   "changed": 2
+  },
+  "3": {
+   "records": 3,
+   "changed": 2
+  }
+ },
+ "records_in_other_groups": 49,
+ "changed_in_other_groups": 0,
+ "max_conf_abs_diff_other_groups": 0.0,
+ "reach": "the effect is group-local: every record of every other group, including the groups at offsets +-1 and +-2 of a perturbed group, is unchanged",
+ "records": [
+  {
+   "counter": 43679780,
+   "role": 2,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": -6,
+   "changed": false
+  },
+  {
+   "counter": 43679780,
+   "role": 3,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": -6,
+   "changed": false
+  },
+  {
+   "counter": 43679782,
+   "role": 2,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": -4,
+   "changed": false
+  },
+  {
+   "counter": 43679782,
+   "role": 3,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": -4,
+   "changed": false
+  },
+  {
+   "counter": 43679784,
+   "role": 2,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": -2,
+   "changed": false
+  },
+  {
+   "counter": 43679784,
+   "role": 3,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": -2,
+   "changed": false
+  },
+  {
+   "counter": 43679785,
+   "role": 2,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": -1,
+   "changed": false
+  },
+  {
+   "counter": 43679785,
+   "role": 3,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": -1,
+   "changed": false
+  },
+  {
+   "counter": 43679786,
+   "role": 2,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": 0,
+   "changed": false
+  },
+  {
+   "counter": 43679786,
+   "role": 3,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": 0,
+   "changed": false
+  },
+  {
+   "counter": 43679787,
+   "role": 2,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": 1,
+   "changed": false
+  },
+  {
+   "counter": 43679787,
+   "role": 3,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": 1,
+   "changed": false
+  },
+  {
+   "counter": 43679788,
+   "role": 2,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": 2,
+   "changed": false
+  },
+  {
+   "counter": 43679788,
+   "role": 3,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": 2,
+   "changed": false
+  },
+  {
+   "counter": 43679789,
+   "role": 2,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": 3,
+   "changed": false
+  },
+  {
+   "counter": 43679789,
+   "role": 3,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": 3,
+   "changed": false
+  },
+  {
+   "counter": 43679790,
+   "role": 2,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": 4,
+   "changed": false
+  },
+  {
+   "counter": 43679790,
+   "role": 3,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": 4,
+   "changed": false
+  },
+  {
+   "counter": 43679791,
+   "role": 2,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": 5,
+   "changed": false
+  },
+  {
+   "counter": 43679791,
+   "role": 3,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": 5,
+   "changed": false
+  },
+  {
+   "counter": 43679792,
+   "role": 2,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": 6,
+   "changed": false
+  },
+  {
+   "counter": 43679792,
+   "role": 3,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": 6,
+   "changed": false
+  },
+  {
+   "counter": 43679793,
+   "role": 2,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": 7,
+   "changed": false
+  },
+  {
+   "counter": 43679793,
+   "role": 3,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": 7,
+   "changed": false
+  },
+  {
+   "counter": 43679794,
+   "role": 2,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": 8,
+   "changed": false
+  },
+  {
+   "counter": 43679794,
+   "role": 3,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": 8,
+   "changed": false
+  },
+  {
+   "counter": 43679795,
+   "role": 2,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": -7,
+   "changed": false
+  },
+  {
+   "counter": 43679795,
+   "role": 3,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": -7,
+   "changed": false
+  },
+  {
+   "counter": 43679796,
+   "role": 2,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": -6,
+   "changed": false
+  },
+  {
+   "counter": 43679797,
+   "role": 2,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": -5,
+   "changed": false
+  },
+  {
+   "counter": 43679797,
+   "role": 3,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": -5,
+   "changed": false
+  },
+  {
+   "counter": 43679798,
+   "role": 2,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": -4,
+   "changed": false
+  },
+  {
+   "counter": 43679798,
+   "role": 3,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": -4,
+   "changed": false
+  },
+  {
+   "counter": 43679799,
+   "role": 2,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": -3,
+   "changed": false
+  },
+  {
+   "counter": 43679799,
+   "role": 3,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": -3,
+   "changed": false
+  },
+  {
+   "counter": 43679801,
+   "role": 2,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": -1,
+   "changed": false
+  },
+  {
+   "counter": 43679801,
+   "role": 3,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": -1,
+   "changed": false
+  },
+  {
+   "counter": 43679802,
+   "role": 2,
+   "keys_changed": false,
+   "conf_abs_diff": 0.177718645,
+   "offset_to_nearest_perturbed": 0,
+   "changed": true
+  },
+  {
+   "counter": 43679802,
+   "role": 3,
+   "keys_changed": true,
+   "conf_abs_diff": 0.016881008,
+   "offset_to_nearest_perturbed": 0,
+   "changed": true
+  },
+  {
+   "counter": 43679803,
+   "role": 2,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": 1,
+   "changed": false
+  },
+  {
+   "counter": 43679803,
+   "role": 3,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": 1,
+   "changed": false
+  },
+  {
+   "counter": 43679804,
+   "role": 2,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": 2,
+   "changed": false
+  },
+  {
+   "counter": 43679804,
+   "role": 3,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": 2,
+   "changed": false
+  },
+  {
+   "counter": 43679809,
+   "role": 2,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": 7,
+   "changed": false
+  },
+  {
+   "counter": 43679809,
+   "role": 3,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": 7,
+   "changed": false
+  },
+  {
+   "counter": 43679813,
+   "role": 2,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": -6,
+   "changed": false
+  },
+  {
+   "counter": 43679813,
+   "role": 3,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": -6,
+   "changed": false
+  },
+  {
+   "counter": 43679841,
+   "role": 2,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": 4,
+   "changed": false
+  },
+  {
+   "counter": 43679841,
+   "role": 3,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": 4,
+   "changed": false
+  },
+  {
+   "counter": 43679848,
+   "role": 2,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": -5,
+   "changed": false
+  },
+  {
+   "counter": 43679848,
+   "role": 3,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": -5,
+   "changed": false
+  },
+  {
+   "counter": 43679853,
+   "role": 2,
+   "keys_changed": false,
+   "conf_abs_diff": 0.155142064,
+   "offset_to_nearest_perturbed": 0,
+   "changed": true
+  },
+  {
+   "counter": 43679853,
+   "role": 3,
+   "keys_changed": true,
+   "conf_abs_diff": 0.102791591,
+   "offset_to_nearest_perturbed": 0,
+   "changed": true
+  },
+  {
+   "counter": 43679859,
+   "role": 2,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": 6,
+   "changed": false
+  },
+  {
+   "counter": 43679859,
+   "role": 3,
+   "keys_changed": false,
+   "conf_abs_diff": 0.0,
+   "offset_to_nearest_perturbed": 6,
+   "changed": false
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "E_distinct": 2994,
+ "E_first": [
+  119040,
+  136960,
+  154880
+ ],
+ "E_last": 57583360,
+ "E_nondecreasing": true,
+ "cell": "jl1edu-6140-20261204T220059Z",
+ "first_msc_write_line": 389,
+ "naive_parse_E_first": [
+  57600000,
+  57600000,
+  57600000
+ ],
+ "naive_parse_E_max": 57600000,
+ "naive_parse_note": "a parser that lets lseek raise the position reads 230400044 after the first probe and places every record at the end of the file: E[0] = 57600000 = sample_pairs; C5 (E[0] below 10 percent of sample_pairs, more than one distinct value) rejects it",
+ "openat_count_of_wav": 4,
+ "records": 2994,
+ "sample_pairs": 57600000,
+ "seek_note": "each open reads the 44-byte header with small reads and lseek(fd, 0, SEEK_CUR), then probes the end of file with lseek(fd, 230400000, SEEK_CUR) = 230400044, then lseek(fd, 44, SEEK_SET) = 44; the last open is the real decode",
+ "seek_pattern_per_open": [
+  [
+   0,
+   "SEEK_CUR",
+   12
+  ],
+  [
+   0,
+   "SEEK_CUR",
+   12
+  ],
+  [
+   0,
+   "SEEK_CUR",
+   20
+  ],
+  [
+   0,
+   "SEEK_CUR",
+   36
+  ],
+  [
+   0,
+   "SEEK_CUR",
+   44
+  ],
+  [
+   0,
+   "SEEK_CUR",
+   44
+  ],
+  [
+   230400000,
+   "SEEK_CUR",
+   230400044
+  ],
+  [
+   0,
+   "SEEK_CUR",
+   230400044
+  ],
+  [
+   0,
+   "SEEK_CUR",
+   230400044
+  ],
+  [
+   44,
+   "SEEK_SET",
+   44
+  ],
+  [
+   44,
+   "SEEK_SET",
+   44
+  ],
+  [
+   0,
+   "SEEK_CUR",
+   12
+  ],
+  [
+   0,
+   "SEEK_CUR",
+   12
+  ]
+ ],
+ "strace_flags": "-f -y -s 0 -e trace=openat,read,pread64,write,lseek"
+}

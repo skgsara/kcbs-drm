@@ -1,0 +1,125 @@
+{
+ "description": "Power of the codec gate on M8HI V groups of the three sets pooled (groups with at least 3 role-1 words of the family): key bytes of ks[11..15] replaced by random different values, numpy default_rng([20261206, set_index, counter, variant_index, repeat]) per group, 3 draws per group for the wrong-key variants and 1 for right; one decoder call per group. Revision 2: per-group seeding (revision 1 used one sequential generator).",
+ "rows": {
+  "ACELP:col6": {
+   "draws_per_group": 3,
+   "flagged": 699,
+   "groups": 2277,
+   "rate": 0.3069828722002635
+  },
+  "ACELP:col7": {
+   "draws_per_group": 3,
+   "flagged": 24,
+   "groups": 2277,
+   "rate": 0.010540184453227932
+  },
+  "ACELP:ks11": {
+   "draws_per_group": 3,
+   "flagged": 18,
+   "groups": 2277,
+   "rate": 0.007905138339920948
+  },
+  "ACELP:ks11_15": {
+   "draws_per_group": 3,
+   "flagged": 763,
+   "groups": 2277,
+   "rate": 0.33509003074220467
+  },
+  "ACELP:ks12": {
+   "draws_per_group": 3,
+   "flagged": 15,
+   "groups": 2277,
+   "rate": 0.006587615283267457
+  },
+  "ACELP:ks12_15": {
+   "draws_per_group": 3,
+   "flagged": 707,
+   "groups": 2277,
+   "rate": 0.31049626701800614
+  },
+  "ACELP:ks13": {
+   "draws_per_group": 3,
+   "flagged": 733,
+   "groups": 2277,
+   "rate": 0.32191480017566976
+  },
+  "ACELP:ks14": {
+   "draws_per_group": 3,
+   "flagged": 17,
+   "groups": 2277,
+   "rate": 0.007465963987703118
+  },
+  "ACELP:ks15": {
+   "draws_per_group": 3,
+   "flagged": 25,
+   "groups": 2277,
+   "rate": 0.010979358805445762
+  },
+  "ACELP:right": {
+   "draws_per_group": 1,
+   "flagged": 3,
+   "groups": 759,
+   "rate": 0.003952569169960474
+  },
+  "TCX20:col6": {
+   "draws_per_group": 3,
+   "flagged": 1939,
+   "groups": 2475,
+   "rate": 0.7834343434343435
+  },
+  "TCX20:col7": {
+   "draws_per_group": 3,
+   "flagged": 2360,
+   "groups": 2475,
+   "rate": 0.9535353535353536
+  },
+  "TCX20:ks11": {
+   "draws_per_group": 3,
+   "flagged": 1826,
+   "groups": 2475,
+   "rate": 0.7377777777777778
+  },
+  "TCX20:ks11_15": {
+   "draws_per_group": 3,
+   "flagged": 2286,
+   "groups": 2475,
+   "rate": 0.9236363636363636
+  },
+  "TCX20:ks12": {
+   "draws_per_group": 3,
+   "flagged": 592,
+   "groups": 2475,
+   "rate": 0.2391919191919192
+  },
+  "TCX20:ks12_15": {
+   "draws_per_group": 3,
+   "flagged": 2376,
+   "groups": 2475,
+   "rate": 0.96
+  },
+  "TCX20:ks13": {
+   "draws_per_group": 3,
+   "flagged": 1698,
+   "groups": 2475,
+   "rate": 0.686060606060606
+  },
+  "TCX20:ks14": {
+   "draws_per_group": 3,
+   "flagged": 2348,
+   "groups": 2475,
+   "rate": 0.9486868686868687
+  },
+  "TCX20:ks15": {
+   "draws_per_group": 3,
+   "flagged": 309,
+   "groups": 2475,
+   "rate": 0.12484848484848485
+  },
+  "TCX20:right": {
+   "draws_per_group": 1,
+   "flagged": 0,
+   "groups": 825,
+   "rate": 0.0
+  }
+ }
+}

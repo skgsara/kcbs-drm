@@ -1,0 +1,99 @@
+{
+ "note": "build-time validity checks of the gap-only kit (no metrics, no clip names). The per-arm audio SHA-256 are kept in work/listen-gaponly/mapping_SPOILER.json, because an arm hash would unblind a clip.",
+ "all_ok": true,
+ "checks": {
+  "E1": {
+   "V5_source_sha256_equals_pin": true,
+   "V6_stock_decode_with_delay_cmp_equals_stored_clean_pcm": true,
+   "V4_rebuilt_arms_bit_identical": true,
+   "V7_estimator_partition_invariant": true,
+   "V1_outside_stretches_bit_identical_to_REF": true,
+   "V2_non_REF_arms_differ_inside": true,
+   "V2_non_REF_arms_pairwise_distinct": true,
+   "V8_no_rail_samples": true,
+   "V8_rail_samples_by_arm": {
+    "REF": 0,
+    "CONCEAL": 0,
+    "ESTIMATOR": 0,
+    "NEAR": 0,
+    "FLOOR": 0
+   },
+   "V9_wav_payload_is_the_arm_audio_with_WAV_POLARITY_applied": true
+  },
+  "E2": {
+   "V5_source_sha256_equals_pin": true,
+   "V6_stock_decode_with_delay_cmp_equals_stored_clean_pcm": true,
+   "V4_rebuilt_arms_bit_identical": true,
+   "V7_estimator_partition_invariant": true,
+   "V1_outside_stretches_bit_identical_to_REF": true,
+   "V2_non_REF_arms_differ_inside": true,
+   "V2_non_REF_arms_pairwise_distinct": true,
+   "V8_no_rail_samples": true,
+   "V8_rail_samples_by_arm": {
+    "REF": 0,
+    "CONCEAL": 0,
+    "ESTIMATOR": 0,
+    "NEAR": 0,
+    "FLOOR": 0
+   },
+   "V9_wav_payload_is_the_arm_audio_with_WAV_POLARITY_applied": true
+  },
+  "E3": {
+   "V5_source_sha256_equals_pin": true,
+   "V6_stock_decode_with_delay_cmp_equals_stored_clean_pcm": true,
+   "V4_rebuilt_arms_bit_identical": true,
+   "V7_estimator_partition_invariant": true,
+   "V1_outside_stretches_bit_identical_to_REF": true,
+   "V2_non_REF_arms_differ_inside": true,
+   "V2_non_REF_arms_pairwise_distinct": true,
+   "V8_no_rail_samples": true,
+   "V8_rail_samples_by_arm": {
+    "REF": 0,
+    "CONCEAL": 0,
+    "ESTIMATOR": 0,
+    "NEAR": 0,
+    "FLOOR": 0
+   },
+   "V9_wav_payload_is_the_arm_audio_with_WAV_POLARITY_applied": true
+  },
+  "E4": {
+   "V5_source_sha256_equals_pin": true,
+   "V6_stock_decode_with_delay_cmp_equals_stored_clean_pcm": true,
+   "V4_rebuilt_arms_bit_identical": true,
+   "V7_estimator_partition_invariant": true,
+   "V1_outside_stretches_bit_identical_to_REF": true,
+   "V2_non_REF_arms_differ_inside": true,
+   "V2_non_REF_arms_pairwise_distinct": true,
+   "V8_no_rail_samples": true,
+   "V8_rail_samples_by_arm": {
+    "REF": 0,
+    "CONCEAL": 0,
+    "ESTIMATOR": 0,
+    "NEAR": 0,
+    "FLOOR": 0
+   },
+   "V9_wav_payload_is_the_arm_audio_with_WAV_POLARITY_applied": true
+  },
+  "V3_files": {
+   "count": 20,
+   "one_size": true,
+   "size_bytes": [
+    1536044
+   ],
+   "one_mtime": true,
+   "one_format": true,
+   "format": [
+    [
+     1,
+     2,
+     32000,
+     768000,
+     "NONE"
+    ]
+   ],
+   "one_header": true,
+   "no_two_clips_identical": true,
+   "kit_is_only_the_wavs_and_the_sheet": true
+  }
+ }
+}

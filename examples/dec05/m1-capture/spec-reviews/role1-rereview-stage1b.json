@@ -1,0 +1,200 @@
+{
+ "verdict": "freeze_with_changes",
+ "summary": "No blocker. All 17 stage-1 changes (0-16) are applied and none applied wrongly. The core machinery is correct and reproducible: my own implementation of 3.2-3.7 and 4.1 written from the spec text reproduces the committed status CSVs exactly (3 sets, 2311 groups, 0 mismatches on status, cluster, repair column, gain, crc-valid repair count), every cell of tables 7.1 and 7.3, the planted counters, S-bound, d_lo, the T3 exposure numbers, the 6.8 loss table (vs loss_sim.json), the zero-failure table, the Tier C false-alarm counts (independent decoder runs, 0 mismatches in 4600 group-family rows), and all 19 fixture hashes in MANIFEST.json. The cluster-id mask, the gates, NF-before-D (0 status changes), the Dec-4 row from isolated-audit keys and the group 44406886 story all check out. Open items are all mechanical but three are major for freeze: (1) the multi-block input and per-block validity rule of 3.1 is undefined and leaves a post-hoc choice (ANALYSIS-SPEC writes one output tree and one valid flag per block); (2) freeze readiness: the spec has no pin table for the code it imports or runs (group_text_keys.py, group_key_audit.py, EVS_dec_traced, versions), no test list, no dry run through the npz interface, no entry point; (3) the protocol section 7 codec-gate audit of role-0 frames is delegated to this spec by ANALYSIS-SPEC 3.6 but this spec only has the role-1 Tier C. Minor items: a contradiction in 4.1 on whether a nonzero neighbour-became-W count is a failure, an undefined output for the cluster-gate failure path, dtype and sidecar mismatches with the ANALYSIS-SPEC working tree, M8HI idle handling differs across the three specs, the R3 cost cell omits RR consequences, PLAUS sensitivity of F is undisclosed (Dec-4 flips at -2), an overclaim that the same text gives the same M8, and several feasibility numbers that cannot be regenerated exactly from the stated recipes.",
+ "prior_check": [
+  {
+   "review_change": "0 (blocker) cluster id must mask bit 7 of record byte 0; add invariance line",
+   "status": "applied",
+   "note": "3.3 id is sha256 of bytes([R[0] & 0x7F]) + R[1:12]; 3.11 gate 10 x ids <= 11 x texts; my reimplementation gives ids 108/92/78 against 213/173/100 unmasked and N_c 105/92/78; sentence about same text same id restated as a proxy; section 0, Q1, 7.1 and 7.4 regenerated."
+  },
+  {
+   "review_change": "1 regenerate Dec-4 merged row from isolated per-candidate audit keys; rewrite Q5; fix 2 versus 3 groups",
+   "status": "applied",
+   "note": "Committed Dec-4 inputs equal the isolated replay npz (accepted set, ks, margin8, choice, tails); row V 290 D 108 Uc 3 N 94 N_c 78 reproduced; 1.4 lists three groups; Q5 verified on data (44406886 is D, margin8 16.33, phase 1 block exactly fill, phase 2 header 05 4c, L 92)."
+  },
+  {
+   "review_change": "2 make the M8 gate explicit; report role-1 words from M8LO; headline states receiver as built",
+   "status": "applied",
+   "note": "1.5 rule RF and receiver as built (keyed_timeline applies ks[11:16] to every accepted group, confirmed by reading it); T3 M8LO words 63/117/161 and W-group words 18/15/30 recomputed; as_built and gated sentence forms with rf_gate; the precondition became a toggle, acceptable; R5 pending."
+  },
+  {
+   "review_change": "3 one rounding rule UP to two decimals; tier tests on unrounded values",
+   "status": "applied",
+   "note": "D11 and section 5; all 7.1 percentages, zero-failure and one-failure tables recomputed with ceil(v x 10000 - 1e-9) / 100 and equal; only nit is the operating-characteristics prose printing 0.02 percent for 0.0239 (UP gives 0.03)."
+  },
+  {
+   "review_change": "4 fix the unit per capture and frequency; delete sessions from W4 and section 5; per-night companion",
+   "status": "applied",
+   "note": "D6, 3.1, section 5, section 8 and W4 consistent; T10 per-night table without bound. Side effect: how several per-block output trees are combined is still undefined (new finding 1)."
+  },
+  {
+   "review_change": "5 headline is the CRC-only count; D and Uc supplementary; D share beside every bound",
+   "status": "applied",
+   "note": "Population V + F_cons, sentence says CRC-verified for V and dictionary-confirmed for D, D share printed beside bounds (3.25/3.99/26.94 percent reproduced); the contract also asks for the Uc share, which is not printed (minor finding)."
+  },
+  {
+   "review_change": "6 headline bound on F_cons with adjudicated beside; correct D1 and summary; add neighbour-became-W",
+   "status": "applied",
+   "note": "D1 corrected, W6 and 6.5 give F_cons with F beside; neighbour-became-W 0/0/0 reproduced; but 4.1 step 4 says the control requires 0 while step 6 says a nonzero count is not a failure (minor finding)."
+  },
+  {
+   "review_change": "7 name exact inputs; delete first-copy-wins; M8 test uses best candidate margin; list choice > 0",
+   "status": "applied",
+   "note": "3.1 names files and fields, first-copy sentence gone, 1.2 and T2 handle choice > 0 (none on dev rows, confirmed). Dtypes and sidecar content disagree with the ANALYSIS-SPEC working tree (minor finding)."
+  },
+  {
+   "review_change": "8 grammar-validity gate",
+   "status": "applied",
+   "note": "3.10 gate crc_ok >= 30 and 10 x crc_ok >= 9 x parsed; dev shares 98.84/99.59/98.42 reproduced (423/428, 241/242, 124/126); passes on all three sets."
+  },
+  {
+   "review_change": "9 NF before D",
+   "status": "applied",
+   "note": "Precedence I, V, W, Uc, U, NF, D, N in 3.4 and section 8; rerun with D before NF changes no status on any of the three sets; no near-fill block exists on dev data at all."
+  },
+  {
+   "review_change": "10 L and nb held fixed in repair",
+   "status": "applied",
+   "note": "3.7 and section 8 state it; this is what my implementation did and it matches every fixture row."
+  },
+  {
+   "review_change": "11 mapping premise in section 10 and pre-fixed Tier C withdrawal threshold",
+   "status": "applied",
+   "note": "P1 in 1.1 and section 10; rule n >= 100 and 50 k > n in 4.3; reference ACELP 3 of 759 (2/179, 0/295, 1/285) and TCX20 0 of 825 reproduced by independent decoder runs; operating characteristics reproduced; the word tested is not defined in 4.3 (minor finding)."
+  },
+  {
+   "review_change": "12 exposure percentage 11 should be 12",
+   "status": "applied",
+   "note": "12.32 percent and the other exposure percentages (6.16, 19.54, 19.34, 11.42, 41.61, 80.67 to 93.85) recomputed from the status CSVs and equal."
+  },
+  {
+   "review_change": "13 commit fixtures and cite them instead of scratch paths",
+   "status": "applied",
+   "note": "19 fixtures cited in 7.0, all sha256 and sizes in MANIFEST.json verified, ASCII, not gitignored; they are untracked, so the orchestrator must commit them in the same commit as the spec. Declining to commit is correct under the hard rules and the not_applied reason is acceptable."
+  },
+  {
+   "review_change": "14 S-bound assumption in W3 and R1 note; neighbour-became-W in control table",
+   "status": "applied",
+   "note": "Assumption sentence in section 5 and W3; neighbour-became-W column in 7.3; S-bound 1.01/0.89/2.37 reproduced."
+  },
+  {
+   "review_change": "15 edge cases (I first, idle not plantable, zero accepted, FB3 incomplete, 30-minute anchor, R3 from du, R8 non-edge)",
+   "status": "applied",
+   "note": "All present; T3 role-1 ACELP words recomputed from du mode bytes for Dec-4 with 0 mismatches; reason no_crc_ok_record is unreachable because the grammar gate needs crc_ok >= 30 first (minor)."
+  },
+  {
+   "review_change": "16 expected coverage and N_c outcomes, runtime budget, thresholds fixed only after owner answers",
+   "status": "applied",
+   "note": "6.8 table equals loss_sim.json summary cell by cell; runtime budget consistent with my timings (audit 0.6 to 3.4 s, planted control 28 to 45 s); thresholds kept pending R1; the loss trials themselves cannot be regenerated from the stated recipe."
+  }
+ ],
+ "new_findings": [
+  {
+   "severity": "major",
+   "section": "3.1",
+   "claim": "The rule for combining several blocks and for a block whose report is invalid is not fixed, so which data enter the bound can be chosen after seeing data.",
+   "evidence": "ANALYSIS-SPEC 6.2 writes one OUT tree per block (analyze_block.py --block BLOCKDIR --out OUT) each with its own report.json valid flag per frequency, while 3.1 speaks of one call over all blocks, names one valid flag, gives no input list, order, duplicate-counter rule, or what happens when only one block of a frequency has valid false (refuse the frequency, or drop the block).",
+   "change": "Fix: the audit takes the OUT trees of every manifest block of the frequency in ascending (UTC date of B0, B0); if any of those reports has valid false at that frequency the whole frequency is refused (reason valid_false, nothing dropped); counters must be unique across blocks else refuse; T10 night comes from the tree."
+  },
+  {
+   "severity": "major",
+   "section": "3.1, 7.0, 8 (freeze readiness)",
+   "claim": "The spec has no pin table for the code it imports or runs, no test list, no dry run through the real npz interface and no entry point or command line, so a stage-2 build could pass while using different code.",
+   "evidence": "Only models/kcbs-text-keys-v1.npz is pinned (matches). The audit imports scripts/group_text_keys.py (TextModel, ACCEPT_MARGIN), scripts/group_key_audit.py (MODE_POSITIONS, decode_trace, KEYED, SPACER) and runs work/evs_traced/EVS_dec_traced, none pinned; ANALYSIS-SPEC 6.5 pins them (104c5013..., 595ec3b2..., 7d3027db...; I verified they equal the files). Section 4.2 and 7.0 are the only test mentions; the rf-gate flag is the only command-line item.",
+   "change": "Add a hard-pin table (the four files above, numpy 1.26.4, scipy 1.13.1, python 3.11) with refuse-on-mismatch; add a test table (statuses and precedence on synthetic blocks, gate boundaries crc_ok 29/30 and ratio exactly 0.9 and 1.10, rounding 0.07, tier boundaries, FB texts, planted counters equal control.json, status CSV regeneration, refusal paths); add a dry run: run the audit on the Dec-4 dry-run replay output and reproduce the Dec-4 row, 3 differing groups and T3; define the command line."
+  },
+  {
+   "severity": "major",
+   "section": "4.3, cross-spec with ANALYSIS-SPEC 3.6",
+   "claim": "The protocol section 7 bullet Codec-gate audit (exact TCX20/HQ termination checks on role-0 frames testing ks[0..10], run as an audit) has no owner: ANALYSIS-SPEC says it is owned by this spec, but this spec only defines Tier C on role-1 words.",
+   "evidence": "ANALYSIS-SPEC 3.6 ownership note says it is not implemented or scored there and is owned by ROLE1-TRUTH-SPEC; ANALYSIS-SPEC line 1169 repeats it; grep of ROLE1 finds no termination or role-0 transform audit; plan section 1 lists codec-gate audit of role-0 frames as a reported item. Tier C names a different test under a similar name and could be reported as the protocol audit.",
+   "change": "Either add a short report item for the role-0 transform audit (per word class HQ and TCX20: role-0 audit flags among accepted groups) or state that Tier C is not that audit and point to ANALYSIS-SPEC 5.1 word-class counts Waf and Wmf, and correct the ANALYSIS-SPEC pointer; orchestrator to assign."
+  },
+  {
+   "severity": "minor",
+   "section": "4.1 steps 4 and 6",
+   "claim": "Contradiction on whether a nonzero neighbour-became-W count fails the control.",
+   "evidence": "Step 4 says the control requires 0 and the report prints it; step 6 says a count above 0 is reported, not a failure; D8 lists only planted groups left V or D as invalidating.",
+   "change": "Replace the words the control requires 0 by expected 0 and keep step 6 as the rule."
+  },
+  {
+   "severity": "minor",
+   "section": "3.11, 6.4, 6.5, 6.6 FB2, 6.9 RR0",
+   "claim": "The cluster-invariance failure path gives contradictory or undefined outputs.",
+   "evidence": "3.11 prints group-level bounds alone, but FB2 says the frequency was not measured and cannot bound the capture, 6.4 makes the tier not measured, RR0 says not measured, and 6.5 has no variant without H_c and N_c.",
+   "change": "State that in this path the group-level bounds are a supplementary table under FB2 with no headline sentence and no tier, RR0 applies."
+  },
+  {
+   "severity": "minor",
+   "section": "3.1",
+   "claim": "Field types and sidecar content disagree with ANALYSIS-SPEC 6.2.",
+   "evidence": "ROLE1 says counters int64 and margins float64 and phases int8; ANALYSIS-SPEC says keys counters uint32, margin5 and margin8 float32 (compared as float32 widened to float64, 5.1), choice int16, units phases uint8. ROLE1 says the sidecar holds frequency, cutoff and the npz sha256; ANALYSIS-SPEC sidecar holds cell stems and input hashes, the output hashes are in report.json.",
+   "change": "Say fields are read as saved and cast on load (margins float32 to float64); take the npz hash from report.json."
+  },
+  {
+   "severity": "minor",
+   "section": "1.2, header",
+   "claim": "M8HI means different sets in the three specs when idle groups exist.",
+   "evidence": "ROLE1 M8HI is non-idle; ANALYSIS-SPEC S1_m8 includes idle provenance and says it is ROLE1:M8HI; LISTEN-SESSION-SPEC line 94 defines M8HI as margin8 >= 5.0 or idle. No idle group on the dev rows, so the counts agree there only.",
+   "change": "State in 1.2 that ANALYSIS-SPEC S1_m8 equals M8HI plus idle groups, and align the cross-citation."
+  },
+  {
+   "severity": "minor",
+   "section": "4.3",
+   "claim": "The denominator of the withdrawal rule, tested, is not defined, and the sentence about bytes 12-15 stays in force when n is below 100 for both families without saying P1 was untested.",
+   "evidence": "4.3 says n = M8HI V groups tested; the definition (at least 3 role-1 words of the family) appears only in fixtures and 7.4; Dec-4 has 2 testable TCX20 V groups.",
+   "change": "Define tested in 4.3 and print P1 not tested in T7 and beside the sentence when n < 100 for every family."
+  },
+  {
+   "severity": "minor",
+   "section": "6.9, 11 R3",
+   "claim": "The cost cell of R3 omits consequences of the recommended rule RR.",
+   "evidence": "u(0, n) > 0.02 for n <= 148, so RR1 fires with zero failures whenever n_crc <= 148 while RR0 (N_c < 59) leaves the policy unchanged, non-monotone in evidence; RR0 also maps grammar_unverified, which a high wrong-key rate can cause, to unchanged; RR1 would switch off a row of the frozen protocol section 1 table and the shipped arm used by LISTEN-SESSION-SPEC, which needs an owner amendment; F at RR1 depends on PLAUS.",
+   "change": "Add these four costs to R3 and say whether RR needs a numbered amendment of protocol section 1."
+  },
+  {
+   "severity": "minor",
+   "section": "3.7, 7.4",
+   "claim": "Sensitivity of F to PLAUS is not disclosed, and the stage-1 plateau claim fails on the Dec-4 row now in the spec.",
+   "evidence": "Own runs: F_cons is 5/1/3 for PLAUS -2, -10, -20, -25, -30; F is 0/0/0 at -10 and -20 but Dec-4 merged has F 3 at -2 (three M8HI groups become U), 2 at -25; dev0448 and dev1246 have F 5 and 1 at -25 and -30.",
+   "change": "Add a PLAUS sensitivity line to 7.4, state that F and the RR1 criterion F >= 1 depend on it while F_cons does not."
+  },
+  {
+   "severity": "minor",
+   "section": "3.3, 7.4",
+   "claim": "Overclaim that the same text with different keys gives the same solver outcome (same M8, same repair).",
+   "evidence": "Same text, same alignment, whole group inside the record: dev0448 35 of 135 families have M8 spread above 1e-3 (max 6.79, alternating 15.07 and 8.27 on a two-repeat period); Dec-4 2 of 12 (max 4.24).",
+   "change": "Weaken to failures repeat with the text on dev data and keep the function-of-text assumption in section 10."
+  },
+  {
+   "severity": "minor",
+   "section": "4.2, 5, 6.8, 7.4",
+   "claim": "Several quoted numbers cannot be regenerated exactly from the stated recipes.",
+   "evidence": "Dictionary false-confirm on dev1246 gives 7 hits with default argsort and 6 with a stable sort (ties at LM rank 10); loss_sim keep-mask recipe not stated (seven plausible recipes miss 762/321/234/79); Tier C power draw order not stated (my ks13 30.74 percent against 29.43); shuffled-key pairing not stated (my recipe gives zero V and zero D, expectation holds); operating-characteristics prose rounds 0.0239 to 0.02 and uses integers; groups per cluster not UP rounded.",
+   "change": "State tie-break and draw recipes or mark these numbers approximate; spell out the shuffled-key pairing."
+  },
+  {
+   "severity": "minor",
+   "section": "5, W3, 6.5",
+   "claim": "The Uc share is not printed beside bounds although the interface contract asks for D and Uc shares, and small definitions are missing.",
+   "evidence": "W3 and T1 list only the D share; F_lo in the as_built sentence does not say F or F_cons; T10 does not say which population its clusters are counted over; T9 conflicts is undefined; reason no_crc_ok_record is unreachable.",
+   "change": "Add Uc/audited beside every bound, define F_lo as F_cons of M8LO, state the T10 population (V + F_cons) and drop or define the unreachable reason."
+  }
+ ],
+ "rechecks": [
+  "Own implementation of 3.2-3.7 from spec text on the three committed inputs CSVs: 0 mismatches against status CSVs (status, cluster, repair column and gain, crc-valid repair count) and equal 7.1 rows and bounds",
+  "Planted control 4.1 re-implemented: planted counters, per-kind, baseline, collateral, W repair equals original, d_lo and S-bound equal control.json and 7.3",
+  "Tier C codec gate re-run with own stream builder on all three sets (4600 group-family rows, 0 mismatches); false-alarm 2/179, 0/295, 1/285, TCX20 0/825; operating characteristics and zero-failure tables recomputed with scipy",
+  "T3 role-1 words recomputed from du mode bytes for Dec-4 (0 mismatches) and exposure percentages from status CSVs; MANIFEST sha256 of 19 fixtures and pins verified; Dec-4 inputs equal the isolated replay npz",
+  "NF-before-D regression, shuffled-key test, PLAUS sweep, same-text M8 test, id versus text counts, dictionary false-confirm and a loss-sim spot check run; pending marker table cross-checked programmatically",
+  "Not re-run: sealed data, exact loss-sim trials, exact Tier C power draws, per-recording Dec-4 rows"
+ ],
+ "pending_audit": "Programmatic cross-check: 19 inline markers (R1 x4, R3 x3, R5 x2, R9 x2, R10 x2, R2, R4, R6, R7, R8, R11 once each) and 11 table rows R1-R11; no marker is missing from the table and no row lacks an inline marker; the who letters (owner, Mythos, both) agree in every row; each row has a recommendation, and costs for each option are present (R1 has an options table K, L, G; R3 lists four options); ASCII only, no TODO. Gaps in costs and silent choices: the R3 cost cell omits four consequences of RR (RR1 fires with zero failures whenever n_crc is at most 148 while N_c below 59 leaves policy unchanged; RR0 maps grammar_unverified to unchanged; RR1 switches off a row of the frozen protocol section 1 table and the shipped arm of the listening spec, so a numbered amendment is implied; F at RR1 depends on PLAUS); PLAUS = -10, the Tier C flag rule (2 frames ACELP, 1 frame TCX20, 3 words), the planted-control sizes and the single UP rounding rule (which prints lower bounds and coverage up to 0.01 high) were fixed from development data without a marker, which is defensible but should be named in R10 or the header; the music-subset tier (T8) reuses the R1 thresholds without saying so. Interface choices that need the orchestrator, not a marker: who owns the protocol section 7 role-0 codec-gate audit, M8HI idle handling across specs, per-block validity rule.",
+ "escalate": [
+  "Orchestrator: assign an owner to the protocol section 7 Codec-gate audit of role-0 frames (ANALYSIS-SPEC 3.6 points here, this spec does not cover it) and reconcile the M8HI idle definition, dtypes and sidecar content across the three specs before any is frozen",
+  "Orchestrator: commit the 19 untracked fixtures in the same commit as the spec, add the pin table, test list, dry run and per-block validity rule before freeze",
+  "Owner (R3): the cost cell should state that RR can switch off a frozen protocol policy row (amendment implied), fires on small n_crc with zero failures, and treats grammar_unverified as unchanged; decide whether RR1 uses F or F_cons",
+  "Owner and Mythos (R1, already pending): with 78 to 105 distinct texts the bounded tier is unreachable and the zero-failure floor is 2.82 to 3.77 percent; T10 will show whether other nights bring new texts"
+ ],
+ "evidence_file": "/tmp/claude-0/s/620788846405/scratchpad/rereview-role1/EVIDENCE-ROLE1-REREVIEW.txt"
+}

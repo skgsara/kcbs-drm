@@ -1,0 +1,307 @@
+{
+ "verdict": "freeze_with_changes",
+ "summary": "Spec A (sha256 d17734b2... recomputed, 1442 lines, ASCII, no TODO, no tab or CR) is a faithful, well-reproduced revision. I re-derived every regenerated number independently from the text and existing prototypes: the 4.8 dry-run table, words, keys and margins of all 552 pair groups, drift reference, the 17-group audit canary (0 mismatches once the float spelling is read as the float64 widening), Kd and spread of the five Dec-4 cells, window and last-window arithmetic, the toy example 4.7 (by hand), the disk arithmetic, LA under the batch own context (757 groups: 693 = 693 accepts, keys differ only at 44406886), and LA on the five single cells with R_complete (completed: 693/757, audit fail 9, margin fail 55, alt pass 5, rescue 0, histograms equal 5.3). The six hard pins equal the files, MANIFEST.json verifies 23 of 23, the C-10 sentence is identical in A and ROLE1, and the 19 pending ids (A1-A14, X1, X2, X3, X4, X7) have exact inline markers whose who equals the table who and the union. No number in A is wrong. What blocks freezing is text: three cross-spec mismatches that would silently change or refuse outputs (choice versus alt_choice and rescue in ROLE1; whole-frequency versus frequency-block refusal in ROLE1; EVS_dec_traced hard pin in ROLE1 against INFO in A), plus about a dozen minor ambiguities in A (float spelling in the canary, transform_share rounding in the music count M, a false sentence in T21, order of C1 and C5 against the replay, no re-run rule after the 3 h stop, no registry of recorded blocks). LISTEN-SESSION-SPEC is still at HEAD (not at contract v2). Not run by me: a fresh Dream strace timing pass (existing logs reused), C9 as a separate run, the C1 injection table, tests T1-T27 (no implementation). Evidence file has the details.",
+ "prior_check": [
+  {
+   "review_change": "N1 codec-gate audit owned by ROLE1 but ROLE1 specified another audit",
+   "status": "applied",
+   "note": "A 0.6 and 3.6 only point to ROLE1 4.5, which now specifies the role-0 termination audit (ks[0..10], one decode_trace call per group, report only, test T11); X1 owner marked inline and in the table."
+  },
+  {
+   "review_change": "N2 which blocks enter the aggregate",
+   "status": "partly",
+   "note": "Session manifest, R10, T26 and A2 are in and labels json is in the read list; but the list comes from committed block manifests so a recorded block that never gets one is invisible, and ROLE1 3.1 refuses the whole frequency on one invalid or partial block while A 4.9 drops only that frequency-block."
+  },
+  {
+   "review_change": "N3 C1 void rule applied silently",
+   "status": "applied",
+   "note": "A13 both with inline marker at C1, rule k>=2 or 5k>n_eval, SPREAD_MAX_S 0.10; I recomputed Kd and spread on the five cells (0.0393 to 0.0395 s) and the ramp formula by hand; the 240-case injection table was not re-simulated by me."
+  },
+  {
+   "review_change": "N4 last-window S7 tail premised on reception to B1",
+   "status": "applied",
+   "note": "GUARD_S=10, 10 to 12 groups (4.0 to 4.8 points), interior gaps S7, window_arithmetic.json and T19 regenerated and my arithmetic agrees; ROLE1 3.1 still says one or two groups and the real recording end is recorded only once start_end.txt exists (orchestrator task)."
+  },
+  {
+   "review_change": "N5 rec_min versus largest-index variant",
+   "status": "applied",
+   "note": "rec(u) = max over packets of the minimum record in 2.1, C4, 8.1 and T23; rec_min named as the sensitivity variant only."
+  },
+  {
+   "review_change": "N6 copy_order_mismatch assertion not implementable",
+   "status": "applied",
+   "note": "Assertion removed; first row in file order wins, duplicate keys counted in multi_row_keys, T5 exercises it synthetically."
+  },
+  {
+   "review_change": "N7 first-block-only wording contradicts per-block C1, C5, C9",
+   "status": "applied",
+   "note": "7.1 and 0.5 step 5 give the scope per check; but 0.5 places C1 and C5 after the replay while section 7 Order runs them first (see new finding on order)."
+  },
+  {
+   "review_change": "N8 block.json written before decoding yet holds cold-pass state",
+   "status": "applied",
+   "note": "block.json holds manifest copy, pins, canary and V1-V4 before decoding; cold-pass state and tiers moved to cells/<stem>/cell.json (6.2, 0.5 steps 1-2)."
+  },
+  {
+   "review_change": "N9 truncated cell usable by V1 but fails V2",
+   "status": "applied",
+   "note": "truncated is its own state, excluded like a V1 failure, time is S7; CELL_WALL_LIMIT_S kills map to cold_pass_failed or tier A3; T15 and T24 cover it."
+  },
+  {
+   "review_change": "N10 C2 table would rerun the replay nine times",
+   "status": "applied",
+   "note": "C2 defined as complete_in and late counts without the solver plus S1 removed per LAMBDA from the single literal run; no nine replays."
+  },
+  {
+   "review_change": "N11 EVS_dec_traced hard pin, thin canary, no restore source",
+   "status": "partly",
+   "note": "A demotes the traced decoder to INFO, six hard pins equal disk (recomputed), audit canary has 17 groups with edge cases, restore source and dev_inputs.json given; but ROLE1 3.12 still lists EVS_dec_traced as a refusing hard-pin row."
+  },
+  {
+   "review_change": "N12 tests missing for rules that change numbers or validity",
+   "status": "applied",
+   "note": "T20-T27 added and every T-number cross-reference in A matches the table (T14 is the C13 what-if, T22 C1, T24 fallbacks); tests not executed (no implementation)."
+  },
+  {
+   "review_change": "N13 two definitions of the N1_hat unreliable flag",
+   "status": "applied",
+   "note": "One rule (Wrx < 500 gives few_words, or abs(b) > 0.05 gives bias) in 4.6, C11, A10 and the toy; toy arithmetic recomputed by hand and consistent."
+  },
+  {
+   "review_change": "N14 pending ids without inline marker",
+   "status": "applied",
+   "note": "All 19 ids carry the exact marker format at first or later use, who equal to the table and the union; first-use placement nits for A2, A3, X7 listed in pending_audit."
+  },
+  {
+   "review_change": "N15 small implementability gaps",
+   "status": "applied",
+   "note": "Absolute REPO path in the timing command, realpath compare for multi_dump, dry-run manifest under OUT, lower median index, C5 spot-check none case, Clopper-Pearson x=0 and x=n are all stated."
+  },
+  {
+   "review_change": "N16 consistency nits and start_block.sh record",
+   "status": "partly",
+   "note": "std 0.00015 s, 20 of 22 readable receipts, status line and held naming fixed; START/END record left to the orchestrator (start_end_sha256 null until start_block.sh writes start_end.txt, R1 stays a review duty)."
+  },
+  {
+   "review_change": "F1 report.json, units sidecar, valid and partial are one contract",
+   "status": "applied",
+   "note": "6.2 matches C-1 key for key and ROLE1 3.1 reads the same fields; LISTEN 2.2 (HEAD) still refuses only valid=false."
+  },
+  {
+   "review_change": "F2 owner of the protocol 7 role-0 codec gate",
+   "status": "applied",
+   "note": "ROLE1 4.5 exists as owner (report only), A keeps a pointer; X1 owner marked."
+  },
+  {
+   "review_change": "F3 session manifest undefined, three block lists",
+   "status": "applied",
+   "note": "Defined in 4.9 step 0 with R10 and T26; ROLE1 3.1 takes exactly the same list; LISTEN listen-manifest not yet revised."
+  },
+  {
+   "review_change": "F4 wording of the 0.17 percent bound",
+   "status": "applied",
+   "note": "C-10 sentence is character-identical in A 3.6, A row A5 and ROLE1; the differs-on-1 holds for the same-input batchfull variant (reproduced) and the live-context replay differs on 3 groups, see minor finding."
+  },
+  {
+   "review_change": "F5 plan deliverables owned by no spec",
+   "status": "applied",
+   "note": "0.6 names the condition-1 counter and the role-0-as-hidden runner as orchestrator stage-2 pieces; X1 owner."
+  },
+  {
+   "review_change": "F6 M8 gate covers different slots",
+   "status": "applied",
+   "note": "3.12 rule RF (role-1 fill and role-2/3 solved slots concealed in M8LO), counters R1_8, E3_8, R23_8, X3 both; sibling texts must match (LISTEN unrevised)."
+  },
+  {
+   "review_change": "F7 third number zero for every row",
+   "status": "applied",
+   "note": "N3_committer 0/S1 and 0/S1_m8 (and word level), N3_solved not_measured read from LISTEN solved_slots (field exists there); X2 Mythos."
+  },
+  {
+   "review_change": "F11 receiver conformance edits pinned files",
+   "status": "applied",
+   "note": "Wrapper receiver_m8.py, no pinned file edited, pin tables regenerated by one script in the freeze commit; T21 wording on v3 is wrong (new finding)."
+  },
+  {
+   "review_change": "F12 disk budget gap",
+   "status": "applied",
+   "note": "R9 refusal below 6 GB, 47-33.6=13.4 and 13.4-2.8=10.6 GB checked, schedule written, X7 owner."
+  },
+  {
+   "review_change": "F13 idle groups, three role-1 use sets",
+   "status": "applied",
+   "note": "S1_idle own stratum, M8-usable = M8HI plus idle, S1_m8 = S1_m8hi + S1_idle, S1_idle = 0 on Dec-4 (reproduced)."
+  },
+  {
+   "review_change": "F14 dtype differences producer versus consumers",
+   "status": "applied",
+   "note": "6.2 fixes dtypes, consumers cast counters to int64 and margins to float64 and test 5.0 on float32; ROLE1 reads the same dtypes."
+  },
+  {
+   "review_change": "F15 two word-class definitions",
+   "status": "applied",
+   "note": "other includes 0xE8-0xF7 and other_e8_f7 is printed (0 on Dec-4, reproduced); ROLE1 4.5 prints it too."
+  },
+  {
+   "review_change": "F16 LISTEN FC7 quotes different Dec-4 counts",
+   "status": "applied",
+   "note": "No A text change needed; the A side (1500 counters, S6, S7, 552 complete) reproduces from my run; LISTEN FC7 cannot be re-checked until LISTEN is revised."
+  },
+  {
+   "review_change": "F19 pending-marker convention not met everywhere",
+   "status": "applied",
+   "note": "19 of 19 ids marked inline in the exact format and listed with six columns; empty-table sentence present."
+  },
+  {
+   "review_change": "F20 C9 and C10 scope ambiguous",
+   "status": "applied",
+   "note": "7.1 and 0.5 step 5: C1 and C5 every cell, C9 first block of each frequency, rest report-only; 90 min budget and C10 total exclude C9."
+  },
+  {
+   "review_change": "F21 ROLE1 T4 anchors on receiver clock",
+   "status": "applied",
+   "note": "A 1.4 states the counter clock; ROLE1 3.1 now bins on T(c) from report constants and never on t_complete_ns."
+  },
+  {
+   "review_change": "F23 analysis cannot start while recorders run, schedule unstated",
+   "status": "applied",
+   "note": "A7 default never (R7) and the schedule (analyse after later recorders stop or after packing, pack night 1 first) is written in 6.4, X7 owner."
+  },
+  {
+   "review_change": "F25 stale sibling description in 8.4",
+   "status": "applied",
+   "note": "8.4 rewritten neutrally: siblings read the 6.2 files as written, open points live in the cross-spec report and pending tables."
+  }
+ ],
+ "new_findings": [
+  {
+   "severity": "major",
+   "section": "6.2 keys npz (choice, alt_choice) against ROLE1-TRUTH-SPEC 1.2 and 3.1 and TS12",
+   "claim": "ROLE1 identifies rescues as rows with choice > 0 and margin5 >= 5.0 and reads choice as 0..5 or -1, but A writes choice only as 0 or -1 and puts the alternative in alt_choice and a rescue column, so ROLE1 reports zero rescues whatever the data.",
+   "evidence": "A 6.2: choice (int16, the live decision of rule LA: 0 or -1), alt_choice (int16, first alternative 1..5 that passes, else -1). ROLE1 3.1: choice (N,) int16 (0..5, -1); ROLE1 1.2: a group where only an alternative (choice 1 to 5) would pass is a rescue: choice > 0 with margin5 >= ACCEPT_MARGIN. alt_choice is read nowhere in ROLE1.",
+   "change": "Make ROLE1 read alt_choice (and the rescue column of groups csv) for the rescue line and treat choice as 0 or -1; keep the accepted AND choice == 0 population; or write both spellings in contract C-3 so one text governs."
+  },
+  {
+   "severity": "major",
+   "section": "4.9 item 0 and 5 against ROLE1-TRUTH-SPEC 3.1 and LISTEN 2.2",
+   "claim": "Three different rules for an invalid or partial frequency: A drops only that frequency-block and aggregates the other blocks, ROLE1 refuses the whole frequency for the session, LISTEN (HEAD) refuses per frequency-block; the three outputs then cover different block sets.",
+   "evidence": "A 4.9: a frequency-block with valid = false or partial = true is reported as NOT MEASURED, contributes to no sum, its block stays in the list; a frequency is aggregated over the blocks that measure it. ROLE1 3.1: if the report of ANY block has valid = false or partial = true at this frequency, the WHOLE frequency is refused, nothing is re-run on the remaining blocks. Contract C-2 says not measured for that frequency, which fits both readings.",
+   "change": "Owner decision under A2: write one rule in all three specs (recommended: per frequency-block as A and LISTEN, with ROLE1 pooling only measured blocks and printing the not-measured ones), or make A 4.9 void the frequency for the whole session."
+  },
+  {
+   "severity": "major",
+   "section": "6.5 pins against ROLE1-TRUTH-SPEC 3.12",
+   "claim": "A makes EVS_dec_traced an INFO pin (canary decides) but ROLE1 3.12 presents its pin table as the copy of A hard-pin table and refuses with pin_mismatch on the traced decoder, so the tables differ before the freeze script even runs.",
+   "evidence": "A 6.5: six hard pins, traced decoder and decoder_traced.c INFO only (gitignored build product). ROLE1 3.12 table has seven rows including work/evs_traced/EVS_dec_traced 7d3027db...; refusal pin_mismatch on a difference with the table or with the pins of report.json.",
+   "change": "Demote the traced decoder to INFO in ROLE1 (its own audit canary and T11 decide), or promote it in A; one script must generate both tables (contract C-3)."
+  },
+  {
+   "severity": "minor",
+   "section": "6.5 canary and 6.2 csv: Python repr of the float32 value",
+   "claim": "The spelling of margins is ambiguous: numpy repr of a float32 is the shortest float32 text, the fixtures hold the repr of the float64 widening, so a literal implementer fails the canary and T12.",
+   "evidence": "canary.json margin5 52.61753463745117 (also dryrun_keys.csv, worked_examples.json); numpy 1.26.4 repr(np.float32) prints 52.617535. My first compare mismatched on 17 of 17 groups until I compared repr(float(value)); R5 would refuse the run.",
+   "change": "Write repr(float(x)) of the exact float64 widening of the float32 value (17 significant digits as in the fixtures) in 6.5, 6.2 and T17."
+  },
+  {
+   "severity": "minor",
+   "section": "4.4 label caveat, music window count M",
+   "claim": "M is defined with transform_share >= 0.50 but mode_mix.windows rounds transform_share to 3 decimals while label() uses the unrounded counts, so a window at 0.4996 reads 0.5 in the row and is not music by label.",
+   "evidence": "mode_mix.py: transform_share=round(transform/words, 3) in windows(); label(words, transform, hq, tcx20) takes counts. 7494 transform of 15000 words gives 0.4996, rounded 0.5.",
+   "change": "Define M with the integer test 2 x (hq + tcx20) >= words (as the label does) and say the row field is for display only."
+  },
+  {
+   "severity": "minor",
+   "section": "3.12 and T21 (rule RF)",
+   "claim": "The sentence saying T21 also shows that v3 reads ks[11..15] by no other path contradicts the reason for rule RF and cannot be shown by T21.",
+   "evidence": "3.12: role-2/3 SOLVED slots are concealed because the solved words are built from the role-1 fill word (the LISTEN re-reviewer saw the role-3 key change in 16 of 27 records); T21 compares slot decisions where those slots are concealed in both runs.",
+   "change": "Delete the claim or restrict it to non-concealed slots (role-0 exact and conceal slots identical with ks[11..15] zeroed)."
+  },
+  {
+   "severity": "minor",
+   "section": "0.5 step 3 and 5 against section 7 Order",
+   "claim": "0.5 runs all checks after replay and scoring, but C1 (cell excluded) and C5 (tier A3 for a cell or the block) change the replay and the labels input, and section 7 Order says they run first; 6.7 forbids a re-run after a number is seen.",
+   "evidence": "0.5 step 5 follows step 4; section 7: Order C5, C1, C6, C4, C3 run first, only C1 and C5 change what the report computes; step 3 labels.json is hashed from the union transport before step 4.",
+   "change": "Insert C5 and C1 between step 2 and step 3 in 0.5 and say excluded cells are absent from the union transport used for labels."
+  },
+  {
+   "severity": "minor",
+   "section": "6.4 and 6.7 (3 h stop)",
+   "claim": "Nothing says whether a block may be re-analysed after a frequency stops partial at the 3 h wall; partial is a wall-clock, load-dependent event and 6.7 only allows hash-matching re-runs.",
+   "evidence": "6.4: unfinished frequency is partial = true and listed as not measured; 6.7: re-runs are allowed only to reproduce, the rerun must hash-match; BLOCK_WALL_LIMIT_S 10800.",
+   "change": "Write the rule now (recommended: no re-run, not measured; or one idle-machine re-run with the same constants that replaces the partial output and is named in the session manifest) and mark it pending for the owner."
+  },
+  {
+   "severity": "minor",
+   "section": "4.9 item 0",
+   "claim": "A recorded block that never receives a committed manifest cannot be detected, so a block can still be left out after its numbers are seen.",
+   "evidence": "The session manifest lists every committed block manifest; start_block.sh keeps no record and start_end_sha256 is null until the script writes start_end.txt.",
+   "change": "Have the orchestrator commit a recorded-blocks registry (start_end.txt per block) before analysis and make R10 refuse a registry entry without a manifest."
+  },
+  {
+   "severity": "minor",
+   "section": "3.6 C-10 sentence (differs on 1)",
+   "claim": "The fixed sentence says the live gate differs on 1 of 757 groups, true only for the same-input variant; with the live causal context the decision differs on 3 groups.",
+   "evidence": "Reproduced: batchfull gives 693 = 693 accepts and one key difference (44406886); 3.10 reports 2 accept flips (44406761, 44407214) plus that key under R_complete.",
+   "change": "Add the clause with the same inputs to the contract sentence in A, ROLE1 and LISTEN together (contract C-10 owner), or point to 3.10 in the sentence."
+  },
+  {
+   "severity": "minor",
+   "section": "8.5 and arrival tier names",
+   "claim": "Arrival tiers A1, A2, A3 (2.2 to 2.5, csv column tiers) share their names with pending ids A1, A2, A3; first markers of A2 (line 918), A3 (line 1254) and X7 (line 1103) come after their first application.",
+   "evidence": "Plain A3 at lines 165, 180, 243; A2 at 389, 863; X7 constant MIN_FREE_OUT_GB at line 81; A2 applied in 0.5 step 6 (line 119).",
+   "change": "State that tier names are never pending ids (pending ids are always written inside the marker) and move the A2, A3, X7 markers to 0.5 and 0.2."
+  },
+  {
+   "severity": "minor",
+   "section": "0.2 A11 against A13",
+   "claim": "SPREAD_MAX_S is owned twice: A11 (owner) lists it among analyst constants and A13 (both) decides its value.",
+   "evidence": "Row A11 includes SPREAD_MAX_S; row A13 includes the constant 0.10 s.",
+   "change": "Remove SPREAD_MAX_S from A11 or state that A13 governs."
+  },
+  {
+   "severity": "minor",
+   "section": "3.3 mixed_receiver against ROLE1-TRUTH-SPEC 1.2",
+   "claim": "ROLE1 describes mixed_rx as earliest admitted copies not all from one receiver, A defines it as not complete at any single site alone; the counts differ (21 against 1 on the Dec-4 pair by my count) although ROLE1 reads A column.",
+   "evidence": "A 3.3 and 4.8: mixed_receiver = 1 of 552; my replay: 21 under the ROLE1 definition.",
+   "change": "ROLE1 should quote the A definition; keep one name per definition."
+  },
+  {
+   "severity": "minor",
+   "section": "1.4 against ROLE1-TRUTH-SPEC 3.1 (block ends)",
+   "claim": "ROLE1 says the last one or two groups of a block can be incomplete, A says the last window loses 10 to 12 groups by construction.",
+   "evidence": "A 1.4: 10 to 12 of 250 groups (GUARD_S = 10 plus about 3.7 s Kd); ROLE1 3.1: last one or two groups.",
+   "change": "ROLE1 states 10 to 12 groups at a block end and refers to ANALYSIS 1.4."
+  },
+  {
+   "severity": "minor",
+   "section": "3.12 and T21 pin wording against contract C-3",
+   "claim": "The contract lists scheduler.py among the pinned files, A hard-pin table has six files without it, and 3.12 and T21 say every pinned file is unchanged without naming the table.",
+   "evidence": "A 6.5 table; LISTEN 3.1 pins examples/dec04/scheduler/scheduler.py 337d02d4...",
+   "change": "Name the tables (A 6.5 plus LISTEN 3.1) in 3.12 and T21."
+  },
+  {
+   "severity": "minor",
+   "section": "LISTEN-SESSION-SPEC (HEAD) against contract v2",
+   "claim": "LISTEN is not yet at contract v2, so A cannot be frozen against it: no partial refusal, no C-10 sentence, no receiver_m8 pin, no 15 GB or memory-mapped rule, M8HI includes idle.",
+   "evidence": "LISTEN 2.2 lists only valid=false; the C-10 string is absent; line 94 M8HI including idle; no 15 GB rule.",
+   "change": "Re-run the contract check when LISTEN is revised."
+  }
+ ],
+ "rechecks": [
+  "Re-run the contract check C-1..C-13 once ROLE1 is corrected for choice and alt_choice, the invalid-or-partial rule, the traced-decoder pin and mixed_rx, and once LISTEN-SESSION-SPEC is revised to contract v2.",
+  "After the float-spelling fix, rerun the 17-group audit canary compare and the dryrun_keys.csv equality with repr(float(value)); a stage-2 run of T12 must be done.",
+  "Recompute the pin tables, pins.json and the MANIFEST.json sha256 of all fixtures on the freeze commit that adds receiver_m8.py; confirm the spec sha256 recorded in the freeze commit.",
+  "A fresh Dream strace timing pass on the canary cell and the C9 batch comparison on the merged pair were not run in this review (existing strace logs reused); run them in the stage-2 dry run.",
+  "The two single-cell accept flips of 3.10 (44406761, 44407214) were not checked one by one by singleLA (totals and histograms only); check them in the stage-2 dry run.",
+  "Re-simulate the C1 injection table (240 step cases, ramp, jitter) when the implementation exists."
+ ],
+ "pending_audit": "19 rows A1-A14, X1, X2, X3, X4, X7 are in table 8.5 with six columns (id, who, question, recommendation applied, cost of each option, depends on); each id has an inline marker in the exact string format and the marker who equals the table who for all 19, and equals the cross-spec union (A5 and A6 merged rows, who both; A13 both; X3 both; A4, A8, A10, X2 Mythos; rest owner); X5 and X6 are LISTEN-only and absent, correct. The recommended option is applied everywhere and the empty-table sentence is present. Gaps: first-use placement of A2 (marker at 4.9, first applied in 0.5 step 6), A3 (marker only in section 7) and X7 (marker in 6.4, constant at 0.2); A1-A3 collide with arrival-tier names; SPREAD_MAX_S sits under A11 owner and A13 both; silent decisions not covered by any row: the re-run policy after the 3 h partial stop, and the registry of recorded blocks (post-data selection risk); BIAS_MIN_WORDS = 500 is covered by A10 and MIN_FREE_OUT_GB by X7.",
+ "escalate": [
+  "Owner (A2): one rule for an invalid or partial frequency-block across ANALYSIS 4.9, ROLE1 3.1 and LISTEN 2.2 (frequency-block versus whole frequency).",
+  "Owner: rule for re-analysis after the 3 h stop (no re-run, or one idle-machine re-run) and a recorded-blocks registry so no block can be left out; ties to start_block.sh writing start_end.txt (orchestrator task).",
+  "Orchestrator: single source for the pin tables (traced decoder INFO or hard), the choice versus alt_choice and rescue schema, the mixed_rx definition and the C-10 clause same inputs across the three specs.",
+  "Owner (X1): owner of the condition-1 counter and the role-0-as-hidden truth runner, and of the ROLE1 4.5 codec gate.",
+  "Orchestrator: LISTEN-SESSION-SPEC still at HEAD, not at contract v2; freeze of the set waits for it."
+ ],
+ "evidence_file": "/tmp/claude-0/s/620788846405/scratchpad/rereview-A/EVIDENCE-REREVIEW-A.txt"
+}

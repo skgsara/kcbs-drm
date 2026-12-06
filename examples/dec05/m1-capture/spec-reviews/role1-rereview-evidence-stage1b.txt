@@ -1,0 +1,52 @@
+ROLE1-TRUTH-SPEC revision 1 independent re-review: evidence (plain text; scripts in the same directory)
+Spec sha256 checked: ce2aa82f0c65e30b67e33f4d9d80a1848d1e84deb773b7b663af039b828b64b9 (equals reviser claim).
+Directory: /tmp/claude-0/s/620788846405/scratchpad/rereview-role1/
+No tracked file edited; no git write command run; sealed/quarantined/clean-room material not touched.
+
+A. WHAT WAS RUN
+1. audit_i.py (own implementation of spec 3.2-3.7 written from the spec text only, input = committed inputs_<set>.csv) + run_cmp.py:
+   status_<set>.csv comparison, per group: status, cluster id, repair column, repair gain (%.3f), crc_valid_repairs.
+   dev0448 1183 rows 0 mismatches; dev1246 622 rows 0 mismatches; dec4merged 506 rows 0 mismatches.
+   Spec 7.1 rows reproduced: dev0448 acc 1163 V 978 D 33 Uc 5 N 147 aud 1016 n_crc 983 N_c 105 F 0 F_cons 5 x_c 1;
+   dev1246 acc 610 V 553 D 23 Uc 1 N 33 aud 577 n_crc 554 N_c 92 F_cons 1; dec4merged acc 495 V 290 D 108 Uc 3 N 94 aud 401 n_crc 293 N_c 78 (N_c_adj 77) F_cons 3 x_c 2.
+   Unrounded bounds, UP-rounded: H_c/H_g 4.44/1.07, 5.06/0.86, 7.86/2.63; A_c/A_g 2.82/0.31, 3.21/0.55, 3.82/1.03; D share 3.25, 3.99, 26.94;
+   CRC cov 84.53, 90.82, 59.20; P_c/P_g 4.44/1.04, 5.06/0.82, 7.86/1.93; audited cov 87.37, 94.60, 81.02. All equal the spec.
+   M8LO rows: dev0448 20 (V10 W5 N5), dev1246 12 (V7 D2 W1 N2), Dec-4 11 (V4 D3 W2 N2): equal.
+   Record states: crc_ok/crc_fail/incomplete 423/5/67, 241/1/17, 124/2/77; grammar share 98.84/99.59/98.42 percent (UP); ids vs texts 108/107, 92/92, 78/78; unmasked ids 213/173/100.
+2. ctrl_i.py (planted control from 4.1 text): planted counters equal control.json planted_counters on all three sets; per kind, baseline status of planted
+   (V52 N6 D2; V51 D7 N2; V36 N9 D15), W repairs equal original key (27/27, 21/21, 20/20), collateral (to_Uc 36/24/28, to_U 20/20/9, to_D 33/37/8, to_N 0/6/31, to_W 0/0/0),
+   d_lo 89.88/87.59/65.96, S-bound 1.01/0.89/2.37: all equal to the spec 7.3 table and control.json. 161 of 180 flagged, 0 left V or D, 0 ended Uc, 19 ended N.
+3. MANIFEST.json: sha256 and byte size of all 19 fixture files verified (0 bad). All fixtures ASCII, not gitignored, untracked (orchestrator must commit them with the spec).
+   models/kcbs-text-keys-v1.npz sha256 equals spec pin a8bce147...; scripts/group_text_keys.py 104c5013..., group_key_audit.py 595ec3b2..., keyed_listen.py 6572edd3..., EVS_dec_traced 7d3027db... equal the ANALYSIS-SPEC 6.5 pins and MANIFEST source_hashes (ROLE1 spec itself pins only the model).
+4. Dec-4 fixture inputs vs reviewer isolated replay npz (reviewer-role1/iso-merged.npz sha 429d6e3f... = MANIFEST source hash): accepted counters, ks, margin8 identical; tails equal du[698:714]; choice > 0 among accepted: 0.
+   44406886: status D, margin8 16.33, choice 0, phase 1 block exactly 16 x 0xBB, phase 2 block starts 05 4c (L = 92); 44406372 W (M8LO 0.2338); 44407189 V (2.42): equal to 1.4 and Q5.
+5. T3: r1_acelp_words recomputed from du mode bytes (MODE_POSITIONS, word index mod 4 == 1, 0x50-0x9f) for Dec-4: 0 mismatches vs status_dec4merged.csv. Exposure percentages recomputed from the status CSVs:
+   V 80.67/88.59/58.40, V or D 87.69/93.85/80.47, dropped (V,D kept) 12.32/6.16/19.54, dropped (V only) 19.34/11.42/41.61, M8LO words 63/117/161 = 2.07/2.64/2.17 percent, in W groups 18/15/30: all equal.
+6. Tier C (4.3) re-run with own stream builder on all three sets (tierc_i.py, tierc_dev.py): words and flagged-frame counts equal tierc_*.csv in every row (990, 2366, 1244 group-family rows, 0 mismatches);
+   ACELP V flagged 2/179, 0/295, 1/285 (3/759 = 0.40 percent), TCX20 0/825; N flagged 2 (dev0448); M8LO W flagged TCX20 3/3 (dev0448), ACELP 1/1 (dev1246).
+   Power spot check (power_i.py, own draw order, default_rng(20261206)): wrong ks13 30.74 percent (spec 29.43), ks11 0.92 (0.75), ks14 0.61 (0.58): same magnitudes; exact values depend on the unspecified draw order.
+7. Withdrawal operating characteristics recomputed (scipy binom): 0.004 -> 0.7755 percent (n 100), 0.0239 percent (n 300), 0 (n 759); 0.02 -> 32.3, 39.4, 45.1 percent; 0.05 -> 88.2, 99.34, 99.9986 percent. Spec prints 0.02 percent for 0.0239 (UP rule gives 0.03).
+8. Zero-failure and one-failure tables recomputed with scipy: 59/78/92/99/105/149/299/598 -> 4.96/3.77/3.21/2.99/2.82/2.00/1.00/0.50; one failure at 59/78/92/105/299 -> 7.79/5.94/5.06/4.44/1.58; minimal N for 5,3,2,1,0.5 percent: 59, 99, 149, 299, 598. All equal. UP rounding guard 1e-9 verified (0.07 -> 7.00 not 7.01).
+9. Loss table 6.8: compared cell by cell to loss_sim.json summary: equal. Could NOT regenerate: loss_sim RNG recipe (how the keep mask is drawn from default_rng(seed)) is not documented; seven plausible recipes gave 771-783 accepted, V 281-351, N_c 76-82 for the seed 20261305 trial, none exactly 762/321/234/79.
+10. Dictionary false confirm (dict_i.py): dev0448 24 of 1956 pairs, dec4merged 1 of 580; dev1246 7 of 1106 with numpy default argsort but 6 of 1106 with a stable sort (ties in the LM score at rank 10): tie-break is unspecified.
+11. NF-before-D: with D-before-NF the statuses are identical on all three sets (0 changes); no near-fill (12-15 BB bytes) block exists in any accepted group on dev data (only exact fill blocks: 576, 298, 242).
+12. Shuffled-key test (shuffle_i.py; recipe = default_rng(20261205).permutation of M8HI rows, consecutive pairs swapped): swapped groups end N 610 (dev1246); N 492 + U 2 (Dec-4); N 1158 + U 4 (dev0448): zero V and zero D. The expectation of 4.2 holds; the pairing recipe is not specified in the spec.
+13. PLAUS sensitivity (plaus_i.py): F_cons (headline count) invariant 5/1/3 for PLAUS in {-2,-10,-20,-25,-30}. F (adjudicated) is not: dev0448 0 at -2..-20, 5 at -25/-30; dev1246 0 at -2..-20, 1 at -25/-30;
+    Dec-4 merged 3 at -2.0 (three M8HI groups become U), 0 at -10 and -20, 2 at -25, 3 at -30. The stage-1 plateau claim (-2 to -20 identical) holds for dev0448/dev1246 but not for the Dec-4 row now in the spec.
+14. M8 selectivity (7.4): 26 right (V or D), 8 wrong (W); wrong margins 0.234 .. 1.349; right 0.164 .. 4.954; right below 2.5: 10; right 2.5-5: 16; wrong 2.5-5: 0. Equal. (Right includes weak D confirmations.)
+15. Saturation curves (50 percent point etc.): 51/103/105/105/105, 30/61(60 floor)/89/90/92, 16/29/54/69/78 equal (the fraction-to-count conversion, floor or ceil, is not specified; dev1246 25 percent point gives 60 with floor and 61 with ceil). Record start phase: 0 of 108, 86 of 92, 33 of 78 equal. b0 0x05/0x85 = 199/182 on dev0448 equal.
+16. Claim check "same text with different keys gives the same solver outcome (same M8, same repair)" (7.4, 3.3): same text + same alignment inside the record, whole group inside the record: dev0448 135 families with more than one instance, 35 have M8 spread above 1e-3 (max 6.79; alternating 15.07 / 8.27 on a two-repeat period); Dec-4: 12 families, 2 differ (max 4.24). Statement is an overclaim.
+17. RR boundary: u(0, n) > 0.02 for n <= 148 (0.02004 at 148; 0.01990 at 149). So with F_cons = 0, RR1 (rule Hg_above_2pct) fires whenever n_crc <= 148, while RR0 (tier not measured, N_c < 59) leaves the policy unchanged.
+18. Uc cluster mode (first failing record containing it versus record in which Uc was established): identical on all dev sets.
+19. Receiver code: keyed_listen.py keyed_timeline applies plain[1::4][:, KEYED[:5]] ^= k[11:16] for every accepted group; no margin read; scheduler.py calls it with accepted, 'fill' (claim of 1.5 confirmed). float32 flips of the 5.0 test: none on the three sets (no group within 1e-5 of 5.0).
+20. ANALYSIS-SPEC working-tree interface (6.2): keys npz counters uint32, margin5/margin8 float32, choice int16; units npz phases uint8; sidecar units_<kHz>.json lists cell stems and input sha256 only (no frequency field, no cutoff, no npz hash; output hashes are in report.json);
+    one OUT tree per block (analyze_block.py --block ... --out ...), each with its own report.json valid flag. ANALYSIS-SPEC S1_m8 includes idle-provenance groups; LISTEN-SESSION-SPEC treats idle as M8HI; ROLE1 M8HI excludes idle.
+    ANALYSIS-SPEC 3.6 ownership note says the protocol section 7 "Codec-gate audit" (role-0 termination checks, ks[0..10]) is owned by ROLE1-TRUTH-SPEC; ROLE1 4.3 Tier C is a role-1 test and no section covers the role-0 audit.
+
+B. SPEC INTERNAL CHECKS
+- Pending markers: 19 inline markers (R1 x4, R3 x3, R5 x2, R9 x2, R10 x2, R2, R4, R6, R7, R8, R11 x1 each); 11 table rows R1-R11; no id missing either way; who letters equal in every row. ASCII only; no TODO/TBD/FIXME; S5/S0 occur once (header mapping sentence).
+- Section 4.1 step 4 says the neighbour-became-W count "requires 0"; step 6 says a count above 0 "is reported, not a failure".
+- FB2 reason no_crc_ok_record is unreachable (grammar gate needs crc_ok >= 30 first).
+- 3.11 failure path: group-level bounds printed alone while FB2/6.4/RR0 call the frequency not measured and 6.5 has no variant without H_c.
+
+C. NOT RE-RUN: sealed data (not allowed); loss_sim exact trials; tierc_power exact draws; runtime figures (own run: audit 3.4 s on dev0448, 0.6 s dev1246, 1.8 s Dec-4; planted control 45 s, 34 s, 28 s on a shared host: consistent with the budget).

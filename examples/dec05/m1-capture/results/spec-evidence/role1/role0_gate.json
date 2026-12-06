@@ -1,0 +1,243 @@
+{
+ "description": "Role-0 transform codec gate (spec 4.5) on the development sets: summary = per stratum, accepted groups holding at least one TCX20 or HQ role-0 word (groups_tested), role-0 words decoded by family (words_<family>), flagged frames by family (flagged_<family>, absent when 0) and groups with a flag (groups_with_flag, absent when 0); groups_no_transform_word = accepted groups of the stratum with no TCX20 or HQ role-0 word. power = M8HI V groups with at least one transform role-0 word, one wrong byte j of ks[0..10] replaced by a random different value (numpy default_rng([20261207, set_index, counter, j]), one draw per (group, j)): n groups, groups flagged on any family (any), on a TCX20 or HQ role-0 frame (transform), TCX20 (tcx20), HQ (hq), ACELP (acelp); absent keys are 0.",
+ "power": {
+  "dec4merged": {
+   "0": {
+    "any": 12,
+    "hq": 11,
+    "n": 15,
+    "tcx20": 2,
+    "transform": 12
+   },
+   "1": {
+    "any": 4,
+    "hq": 2,
+    "n": 15,
+    "tcx20": 2,
+    "transform": 4
+   },
+   "10": {
+    "any": 2,
+    "hq": 2,
+    "n": 15,
+    "transform": 2
+   },
+   "2": {
+    "acelp": 4,
+    "any": 6,
+    "hq": 1,
+    "n": 15,
+    "tcx20": 2,
+    "transform": 3
+   },
+   "3": {
+    "acelp": 1,
+    "any": 4,
+    "n": 15,
+    "tcx20": 3,
+    "transform": 3
+   },
+   "4": {
+    "n": 15
+   },
+   "5": {
+    "n": 15
+   },
+   "6": {
+    "n": 15
+   },
+   "7": {
+    "n": 15
+   },
+   "8": {
+    "any": 1,
+    "hq": 1,
+    "n": 15,
+    "transform": 1
+   },
+   "9": {
+    "n": 15
+   }
+  },
+  "dev0448": {
+   "0": {
+    "any": 719,
+    "hq": 431,
+    "n": 850,
+    "tcx20": 448,
+    "transform": 719
+   },
+   "1": {
+    "acelp": 2,
+    "any": 307,
+    "hq": 118,
+    "n": 850,
+    "tcx20": 198,
+    "transform": 305
+   },
+   "10": {
+    "any": 6,
+    "hq": 6,
+    "n": 850,
+    "transform": 6
+   },
+   "2": {
+    "acelp": 22,
+    "any": 459,
+    "hq": 49,
+    "n": 850,
+    "tcx20": 403,
+    "transform": 443
+   },
+   "3": {
+    "any": 579,
+    "n": 850,
+    "tcx20": 579,
+    "transform": 579
+   },
+   "4": {
+    "acelp": 3,
+    "any": 49,
+    "n": 850,
+    "tcx20": 46,
+    "transform": 46
+   },
+   "5": {
+    "n": 850
+   },
+   "6": {
+    "n": 850
+   },
+   "7": {
+    "n": 850
+   },
+   "8": {
+    "any": 3,
+    "hq": 3,
+    "n": 850,
+    "transform": 3
+   },
+   "9": {
+    "n": 850
+   }
+  },
+  "dev1246": {
+   "0": {
+    "acelp": 1,
+    "any": 308,
+    "hq": 257,
+    "n": 353,
+    "tcx20": 188,
+    "transform": 308
+   },
+   "1": {
+    "acelp": 2,
+    "any": 68,
+    "hq": 50,
+    "n": 353,
+    "tcx20": 18,
+    "transform": 66
+   },
+   "10": {
+    "any": 13,
+    "hq": 12,
+    "n": 353,
+    "transform": 12
+   },
+   "2": {
+    "acelp": 24,
+    "any": 233,
+    "hq": 16,
+    "n": 353,
+    "tcx20": 208,
+    "transform": 215
+   },
+   "3": {
+    "any": 236,
+    "n": 353,
+    "tcx20": 236,
+    "transform": 236
+   },
+   "4": {
+    "acelp": 3,
+    "any": 66,
+    "n": 353,
+    "tcx20": 62,
+    "transform": 62
+   },
+   "5": {
+    "n": 353
+   },
+   "6": {
+    "acelp": 3,
+    "any": 3,
+    "n": 353
+   },
+   "7": {
+    "acelp": 1,
+    "any": 1,
+    "n": 353
+   },
+   "8": {
+    "any": 1,
+    "hq": 1,
+    "n": 353,
+    "transform": 1
+   },
+   "9": {
+    "n": 353
+   }
+  }
+ },
+ "summary": {
+  "dec4merged": {
+   "M8HI": {
+    "groups_no_transform_word": 472,
+    "groups_tested": 23,
+    "words_ACELP": 182,
+    "words_HQ": 132,
+    "words_TCX20": 31
+   },
+   "M8LO": {
+    "groups_no_transform_word": 10,
+    "groups_tested": 1,
+    "words_ACELP": 11,
+    "words_HQ": 4
+   }
+  },
+  "dev0448": {
+   "M8HI": {
+    "groups_no_transform_word": 162,
+    "groups_tested": 1001,
+    "words_ACELP": 564,
+    "words_HQ": 6024,
+    "words_TCX20": 8427
+   },
+   "M8LO": {
+    "groups_no_transform_word": 4,
+    "groups_tested": 16,
+    "words_ACELP": 5,
+    "words_HQ": 57,
+    "words_TCX20": 178
+   }
+  },
+  "dev1246": {
+   "M8HI": {
+    "groups_no_transform_word": 231,
+    "groups_tested": 379,
+    "words_ACELP": 887,
+    "words_HQ": 2525,
+    "words_TCX20": 2269,
+    "words_other": 2,
+    "words_other_e8_f7": 2
+   },
+   "M8LO": {
+    "groups_no_transform_word": 6,
+    "groups_tested": 6,
+    "words_ACELP": 25,
+    "words_HQ": 46,
+    "words_TCX20": 19
+   }
+  }
+ }
+}

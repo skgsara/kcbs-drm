@@ -1,0 +1,20 @@
+{
+ "lines": [
+  "schedule wall s 0.2 ; config gate v3 role1_gain True ; model 33327126991e8ffa",
+  "treatments {'exact': 7530, 'solved': 155, 'fill': 374, 'conceal': 26681}",
+  "reasons {'hidden_hq_conceal': 4051, 'hidden_tcx20_conceal': 10259, 'hidden_v3_accept': 155, 'hidden_v3_reject': 595, 'missing': 900, 'role0_keyed': 7530, 'role1_fill': 296, 'role1_fill_gain': 78, 'role1_hq_conceal': 2028, 'role1_tcx20_conceal': 5128, 'unkeyed_group': 3720}",
+  "S good slots 8059 C good slots 7530 FILL 374 SOLVED 155 differing 529",
+  "SOLVED by role {2: 67, 3: 88} FILL with gain 78 FILL plain 296",
+  "decode s: S 8.9 C 8.9 ; groups 579",
+  "RMS dBFS whole span S -28.84 C -28.84 ; active-frame S -26.68 C -26.68",
+  "frames with a differing sample 13171 of 34740",
+  "stride-1 8-group windows 572 with a differing frame 227",
+  "non-overlapping 8-group windows 72 S!=C 28",
+  "programme counters 43679266..43679765 ; S==C sample-identical inside programme part present: True",
+  "first differing frame in counter 43679774",
+  "first keep difference at group offset 352 counter 43679774 ; windows at/after: 220 ; same keep mask: 41 ; of those sample-identical: 0",
+  "same-treatment windows with differing audio: error energy rel. to window dB median 0.2 p10 0.0 p90 0.3 max 0.4",
+  "stride-1 windows with FILL>=12: 37 ; SOLVED>=1: 86 ; FILL==0 and SOLVED==0: 386 ; FILL==0 and SOLVED>0: 0"
+ ],
+ "what": "FC2, FC3 and the null-by-treatment statistics with the real v3 gate on dev0448 (dry1.py)"
+}

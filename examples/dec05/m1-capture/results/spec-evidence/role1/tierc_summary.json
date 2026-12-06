@@ -1,0 +1,53 @@
+{
+ "description": "Codec-gate audit (spec 4.3) per set, ONE decoder call per group (history-free), counts of (family, stratum, status) tested and flagged; tested = at least 3 role-1 words of the family; flagged: ACELP at least 2 flagged role-1 frames, TCX20 at least 1. Per-group rows in tierc_<set>.csv.",
+ "summary": {
+  "dec4merged": {
+   "ACELP|M8HI|D|tested": 107,
+   "ACELP|M8HI|N|tested": 93,
+   "ACELP|M8HI|Uc|tested": 3,
+   "ACELP|M8HI|V|flagged": 1,
+   "ACELP|M8HI|V|tested": 285,
+   "ACELP|M8LO|D|tested": 3,
+   "ACELP|M8LO|N|tested": 2,
+   "ACELP|M8LO|V|tested": 4,
+   "ACELP|M8LO|W|tested": 2,
+   "TCX20|M8HI|D|tested": 1,
+   "TCX20|M8HI|V|tested": 2
+  },
+  "dev0448": {
+   "ACELP|M8HI|D|tested": 14,
+   "ACELP|M8HI|N|flagged": 2,
+   "ACELP|M8HI|N|tested": 26,
+   "ACELP|M8HI|Uc|tested": 2,
+   "ACELP|M8HI|V|flagged": 2,
+   "ACELP|M8HI|V|tested": 179,
+   "ACELP|M8LO|N|tested": 1,
+   "ACELP|M8LO|V|tested": 2,
+   "ACELP|M8LO|W|tested": 1,
+   "TCX20|M8HI|D|tested": 14,
+   "TCX20|M8HI|N|tested": 88,
+   "TCX20|M8HI|Uc|tested": 2,
+   "TCX20|M8HI|V|tested": 587,
+   "TCX20|M8LO|N|tested": 4,
+   "TCX20|M8LO|V|tested": 6,
+   "TCX20|M8LO|W|flagged": 3,
+   "TCX20|M8LO|W|tested": 3
+  },
+  "dev1246": {
+   "ACELP|M8HI|D|tested": 16,
+   "ACELP|M8HI|N|tested": 18,
+   "ACELP|M8HI|Uc|tested": 1,
+   "ACELP|M8HI|V|tested": 295,
+   "ACELP|M8LO|D|tested": 1,
+   "ACELP|M8LO|N|tested": 2,
+   "ACELP|M8LO|V|tested": 5,
+   "ACELP|M8LO|W|flagged": 1,
+   "ACELP|M8LO|W|tested": 1,
+   "TCX20|M8HI|D|tested": 8,
+   "TCX20|M8HI|N|tested": 12,
+   "TCX20|M8HI|V|tested": 236,
+   "TCX20|M8LO|D|tested": 1,
+   "TCX20|M8LO|V|tested": 2
+  }
+ }
+}

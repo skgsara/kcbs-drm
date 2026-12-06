@@ -1,0 +1,137 @@
+{
+ "Kd_ns": 3690938743,
+ "cell": "jl1edu-6140-20261204T220059Z",
+ "example_2_9": {
+  "E_at_rec": [
+   1733120,
+   1751040,
+   1768960
+  ],
+  "T_ms": 1796421692832,
+  "arrival_ns": [
+   1796421696549808645,
+   1796421696923141755,
+   1796421697296474864
+  ],
+  "complete_in": true,
+  "counter": 44406093,
+  "cutoff_ns": 1796421701296474864,
+  "offset_from_T_plus_0p4p_s": [
+   3.717808645,
+   3.691141755,
+   3.664474864
+  ],
+  "rec": [
+   84,
+   85,
+   86
+  ],
+  "receipt_first": [
+   2880,
+   1796421660503163604
+  ],
+  "receipt_last": [
+   57599760,
+   1796422860437443745
+  ],
+  "sample_pairs": 57600000,
+  "t_complete_ns": 1796421697296474864,
+  "t_ref_ns": 1796421697296474864,
+  "tiers": [
+   "A2",
+   "A2",
+   "A2"
+  ],
+  "window_start_ms": 1796421600000
+ },
+ "example_3_5_hint_changes_accept": {
+  "S1_ns": 150000000,
+  "cur": {
+   "T_ms": 1796422051632,
+   "arrival_ns": [
+    1796422055349593396,
+    1796422055722926505,
+    1796422056096259614
+   ],
+   "complete_in": true,
+   "counter": 44406392,
+   "cutoff_ns": 1796422060096259614,
+   "offset_from_T_plus_0p4p_s": [
+    3.717593396,
+    3.690926505,
+    3.664259614
+   ],
+   "t_complete_ns": 1796422056096259614,
+   "t_ref_ns": 1796422056096259614,
+   "tiers": [
+    "A2",
+    "A2",
+    "A2"
+   ]
+  },
+  "gap_ns": 1199999280,
+  "prev": {
+   "T_ms": 1796422050432,
+   "arrival_ns": [
+    1796422054149594116,
+    1796422054522927225,
+    1796422054896260334
+   ],
+   "complete_in": true,
+   "counter": 44406391,
+   "cutoff_ns": 1796422058896260334,
+   "offset_from_T_plus_0p4p_s": [
+    3.717594116,
+    3.690927225,
+    3.664260334
+   ],
+   "t_complete_ns": 1796422054896260334,
+   "t_ref_ns": 1796422054896260334,
+   "tiers": [
+    "A2",
+    "A2",
+    "A2"
+   ]
+  },
+  "prev_pass1_ks": "34bfaa0c85376c16222d5247e8d92909",
+  "prev_unit": 48372,
+  "with_hint": {
+   "accepted": true,
+   "choice": 0,
+   "margin5": "5.346545219421387",
+   "margin8": "2.349592685699463"
+  },
+  "without_hint": {
+   "accepted": false,
+   "choice": 0,
+   "margin5": "4.134799003601074",
+   "margin8": "2.349592685699463"
+  }
+ },
+ "example_3_5_neutral": {
+  "counter": 44406094,
+  "prev_counter": 44406093,
+  "prev_unit": 48059,
+  "with_hint": {
+   "accepted": true,
+   "choice": 0,
+   "margin5": "6.708065509796143"
+  },
+  "without_hint": {
+   "accepted": true,
+   "choice": 0,
+   "margin5": "6.708065509796143"
+  }
+ },
+ "example_LA_alternative_pass": {
+  "accepted": false,
+  "alt_choice": 3,
+  "choice": -1,
+  "counter": 44407245,
+  "margin5": "0.043829113245010376",
+  "note": "top candidate fails the isolated role-0 audit; candidate 3 would pass, but margin5 0.0438 < 5.0, so the batch fallback would not have accepted it either",
+  "rescue": false,
+  "source": "pair run (jl1edu 22:00:59 + edo 22:07:57), complete_in group, context per 3.5"
+ },
+ "receipt_map": "K2 (receipt-linear), integer ns"
+}

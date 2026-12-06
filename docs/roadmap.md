@@ -9,8 +9,14 @@ Nothing in the broadcast is decoded with a key from a receiver: the whole chain 
 words (one slot in four) come out exact wherever a group's text tail is recovered; the other 27 masked bytes
 per group are the research frontier. This file is the top-level plan. Depth is in two companion documents:
 
-- [December 5 night handoff](handoff-2026-12-05-night.md) — **start here**: keying correction, blind re-listen,
-  M1 freeze draft; the next build is the two-receiver merge. Supersedes the evening handoff on the gap policy.
+- [December 5 M1 build handoff](handoff-2026-12-05-m1-build.md) — **start here**: two-receiver merge and soft
+  combining measured, gap-only listen (estimator retired as an M1 gap fill), clean-room core, scout rounds 1–2,
+  what is built and what is not. Addendum (later the same day): the three analysis specs were revised twice and
+  independently re-reviewed (still WIP, not frozen), Mythos answered five questions on them
+  ([`consult/mythos-specs-reply-2026-12-05.md`](consult/mythos-specs-reply-2026-12-05.md)), and the one wrong
+  reflabel key was traced to a batch-audit effect ([`KEY-44406886.md`](../examples/dec05/reflabel/KEY-44406886.md)).
+- [December 5 night handoff](handoff-2026-12-05-night.md) — keying correction, blind re-listen,
+  M1 freeze draft. Supersedes the evening handoff on the gap policy.
 - [December 5 evening handoff](handoff-2026-12-05-evening.md) — the music policy decisions (EA killed, E3 hybrid
   adopted — note the hybrid/estimator was later dropped; see the night handoff) and the fork for the next session.
 - [IQ-only roadmap and decision gates](iq-only-roadmap.md) — the hidden-byte research, its registered gates,
@@ -41,8 +47,9 @@ better, 1.0 = clean) is the speech scale.
 > metrics rank the fallback arms opposite to the ear -- makes conditions 2-3 **listening checks** for fallback
 > arms (hidden reference + floor anchor in every listen, tie = pass, fine differences out of scope). The blind
 > re-listen ([`RELISTEN.md`](../examples/dec05/music/listen/RELISTEN.md)) also found the deployable committer
-> gives **no reliable audible benefit over conceal**, so it stays off by default. **Next build: the
-> two-receiver packet merge** (item 5 -- the coverage lever), then the registered capture.
+> gives **no reliable audible benefit over conceal**, so it stays off by default. **The
+> two-receiver merge is built** (item 5); next are the analysis pieces, then the registered capture
+> ([M1 build handoff](handoff-2026-12-05-m1-build.md)).
 
 | class | share of frames | bar | where it stands today |
 |---|---|---|---|
@@ -106,7 +113,11 @@ In priority order; the research detail and gates are in the [IQ-only roadmap](iq
    found that a *missing* group has no bits to work with, so no fill (estimator or PLC) moves the single-receiver
    end-to-end figure (coverage 0.23–0.24, bursts to 187 groups). The lever is packet-level multi-receiver merge
    to turn missing groups into received ones (+51% complete groups with two receivers), plus wider text-key
-   coverage (archive templates, carousel handling).
+   coverage (archive templates, carousel handling). **Done 2026-12-05:** the shared group store and merge are in
+   (`scripts/group_store.py`); on the Dec-4 pair the two receivers lose independently and the union gives +54.2%
+   complete groups over the best single receiver ([handoff](handoff-2026-12-05-m1-build.md)). Soft combining adds
+   +9.7% data units over the union under the published alignment (+55.7% with an added alignment fill, A1, that has
+   no direct hard-packet check); M1 stays on the union and soft combining is a post-M1 offline candidate.
 6. **Gaps that *are* received — estimator dropped as default (owner listen, 2026-12-05).** E3's metric case
    for the estimator (LSD ~55 concealed → ~10) **did not survive the ear**: the owner ranked `conceal`
    **above** both estimator arms (`hybrid` bad, `estimator` worst), while the *idealized* committed arms
@@ -120,6 +131,9 @@ In priority order; the research detail and gates are in the [IQ-only roadmap](iq
    *received* groups live, in seconds, no carousel (history-independent → ~flat, no warm-up ramp); carousel
    rescue is a small top-up (measured XOR-link 2–7 %, already deprioritized). So **coverage — never-received
    groups — is the real limiter, and item 5's multi-receiver merge is the lever, not single-receiver dwell.**
+   **Real-content gap-only listen done (owner, 2026-12-05):** conceal above the estimator in 4 of 4 valid excerpts,
+   the metrics the other way; the estimator is **retired as an M1 gap fill** (protocol section 4,
+   [`GAPONLY-RESULTS.md`](../examples/dec05/music/listen/GAPONLY-RESULTS.md)). It stays in the repository as research code.
 
 ## Upstream contribution
 

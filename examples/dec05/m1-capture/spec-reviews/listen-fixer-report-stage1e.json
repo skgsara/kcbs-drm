@@ -1,0 +1,77 @@
+{
+ "spec_path": "/home/user/kcbs-drm/examples/dec05/m1-capture/LISTEN-SESSION-SPEC.md",
+ "sha256": "b40c98db4a345c24ac104b10471182a7640570a973470e25256fe6e07ab5a43d",
+ "lines": 1453,
+ "applied": [
+  {
+   "finding": "F1 (contract-check index 0): key.json and selection.json custody",
+   "where": "Appendix E row L11 recommendation cell; section 14 row OQ12; section 12 (last sentence); 9.7 heading; section 14 'new' row on custody of the key",
+   "how": "L11 cell now reads 'key and selection withheld after a DISCARD or an INCOMPLETE session and published after a VALID scoring whatever its verdict'; OQ12 reads 'withheld after DISCARD or INCOMPLETE'; section 12 reads 'a failed session that stands and a follow-up on new excerpts (9.7)'; the 9.7 heading and the section 14 row no longer say 'after a failed session'. Checked and already consistent, no edit: 9.6 step 8, 9.7 items 1-5, Appendix D, F.6, B16 (does not mention custody), UT24 (withheld after DISCARD and INCOMPLETE), D10, D13, 5.3, 11.8. The follow-up on new excerpts already uses the disjoint panel of 5.3 with the memory-assisted label (9.7 item 4)."
+  },
+  {
+   "finding": "F2 (index 1): L10 = request A-8 of ANALYSIS-SPEC 8.5",
+   "where": "Section 0 (L10 sentence); Appendix E row L10 (depends-on cell); Appendix E Departures paragraph; section 14 row on departures; section 17 text",
+   "how": "Section 0 now states the recommended L10 option departs from the frozen 'listening check' sentences (protocol 3 heading, plan 1 row 3, plan 8 title), is request A-8 of the Departures table of ANALYSIS-SPEC 8.5, and that nothing of S3, S4, S6, S7 audio is heard. The L10 row depends-on cell reads 'Departures row L10 = A-8' (same pattern as L1 = A-3). The row list now ends 'L4 = A-7 and L10 = A-8'. All three 'A-1 to A-7' ranges (section 14, section 17, Appendix E) read 'A-1 to A-8'. The A-8 row already exists in ANALYSIS-SPEC 8.5 line 1573."
+  },
+  {
+   "finding": "F5/F6 (index 5): second report of a re-analysed block; A15 row",
+   "where": "2.3 (new sentence with the A15 marker, before the 'Order (stage-1d decision D3-9)' sentence); Appendix E second table, new row A15 between A14 and X1",
+   "how": "2.3 says the generator reads exactly the report named by report_sha256 in session-manifest.json and that a second report of a re-analysed block (attempt 2 after the 3 h stop, ANALYSIS-SPEC 6.4) enters nothing here, with [PENDING DECISION A15: owner] at this first use. The A15 table row carries the ANALYSIS question and recommendation (owner), the cost cell adapted to 'counted nowhere (here included)', and depends on 'A2, A7 (ANALYSIS-SPEC)'. Marker and table checked by script: 26 markers in the body, 26 distinct ids, 26 table rows, no id missing, no duplicate, who equal in marker and row for every id."
+  },
+  {
+   "finding": "F8 (index 7): namespace sentence, check C2, A2 question",
+   "where": "Appendix E Departures paragraph (last sentence); 2.2 item 3 (line ~158); Appendix E second table row A2",
+   "how": "Namespace sentence now reads 'Refusal ids are written refusal R1 to refusal R11, check ids check C1 to check C13, contract items C-1 to C-13 with the hyphen, and arrival tiers ...'. 'sensitivity rows of ANALYSIS-SPEC C2' now reads 'check C2 of ANALYSIS-SPEC'. The LISTEN A2 question is replaced by the ANALYSIS A2 question text (blocks entering the aggregate; session, night and cross-block aggregation; valid=false or partial=true consequence; per-frequency reading of the condition 5 counts), with '(4.9)' written '(ANALYSIS-SPEC 4.9)' so it is not read as LISTEN 4.9."
+  },
+  {
+   "finding": "listen-rereview new_findings[0]: bare 'listen manifest' / 'session manifest'",
+   "where": "2.2 item 2 (line ~154-155, the phrase was split across a line break); 2.2 item 3 (line ~159); Appendix E row L13 depends-on cell",
+   "how": "All three bare uses replaced by listen-manifest.json, listen-manifest.json, session-manifest.json. Whitespace-normalised regex over the whole file finds no other bare 'listen manifest', 'session manifest' or 'capture session manifest'. The remaining bare 'manifest' words are block manifests or the repository MANIFEST.sha256 lines and were left."
+  },
+  {
+   "finding": "listen-rereview new_findings[1]: pending markers at first use (L1, L9, L8)",
+   "where": "Section 0 line 61 (L9 and L1 markers); D1 row (L8 marker); D12 row, 4.2 item 3 and 6.5 (later mentions)",
+   "how": "[PENDING DECISION L9: owner] and [PENDING DECISION L1: both] now sit at the section 0 sentence on the 20-excerpt and N_C_MIN rules; [PENDING DECISION L8: both] sits in D1 right after 'the receiver wrapper of 4.2', on the same line as the X3 marker. The later mentions are rewritten without the marker: D12 '(6.8; pending decision L1, marked in section 0)', 4.2 item 3 'Pending decision L8 (marked in D1): apply the wrapper ...', 6.5 'Pending decision L9 (marked in section 0): the alternative is ...'. Appendix E rows for L1, L8, L9 unchanged."
+  },
+  {
+   "finding": "listen-rereview new_findings[2]: L2 and X5 who = owner",
+   "where": "D1 row (L2 marker), D8 row (X5 marker), Appendix E first table row L2, Appendix E second table row X5",
+   "how": "Both markers and both table rows changed from 'both' to 'owner'. Grep of the file finds no other place that prints a who for L2 or X5 (the L2 question still cites 'Mythos Q5' as the source of the question, which is not a who)."
+  },
+  {
+   "finding": "listen-rereview new_findings[3]: dev sets store no usable margin8",
+   "where": "Header of section 15 (line ~1197); 13.1 item 3 (line ~1105)",
+   "how": "Both places now say the dev sets store no usable margin8, that FC2, FC3 and FC6 treat every accepted dev group as M8HI, that this overstates role-1 FILL and role-2/3 SOLVED slots by at most about 1 to 2 percent (5 M8LO groups of 502) and counts 4 to 6 alternative-candidate acceptances that rule LA would not take, and that the stored margin field of dev0448.npz and dev1246.npz is neither margin8 nor margin5 and must not be used as margin8 by the stage-2 dev adapter. The section 15 header also lists the counters. Counts re-verified by my own script (/tmp/claude-0/s/620788846405/scratchpad/wf1e/listen/devm8.py) with scripts/group_text_keys.py imported read-only and solve_group as a black box on du[:,698:714], alternatives=2: FC2 span 502 accepted rows, 9 with margin8 < 5.0, of which 5 genuine M8LO (counters 43679448, 43679490, 43679506, 43679771, 43679813) and 4 alternative-candidate (43679524, 43679536, 43679847, 43679859); 6 of 502 have a stored key different from the top candidate (those 4 plus 43679637, 43679960); stored margin equals margin8 within 0.01 in 0 of 502. Extra whole-set figures I computed and added: 14 of 1,805 accepted rows genuine M8LO, 23 of 1,805 below 5.0, stored margin within 0.01 of margin8 in 2 of 1,805. These match the reviewer's numbers. No fixture exists for this check; the text says it is a throwaway script, not a fixture."
+  },
+  {
+   "finding": "role1-rereview new_findings[7]: ROLE1-TRUTH-SPEC 3.12 in the pin-script copies list and UT19",
+   "where": "3.5 (both lists: the amendment-commit list and the 'generates the pin tables' list); UT19 row",
+   "how": "3.5 now names ROLE1-TRUTH-SPEC 3.12 beside ANALYSIS-SPEC 6.5 in both lists and says UT19 compares the printed pins with this text and with the pin table of ROLE1-TRUTH-SPEC 3.12. UT19 now reads 'the pins printed equal the tables of section 3 and the pin table of ROLE1-TRUTH-SPEC 3.12 (which the one pin script generates, 3.5)'."
+  },
+  {
+   "finding": "Spec sha in the fixtures MANIFEST",
+   "where": "results/spec-evidence/listen/MANIFEST.json, key spec_sha256_at_generation",
+   "how": "Only MANIFEST.json records the spec sha (grep of the old sha over the directory). Old 243dcfcc...61da replaced by b40c98db4a345c24ac104b10471182a7640570a973470e25256fe6e07ab5a43d by a single-string replacement that keeps the file format."
+  }
+ ],
+ "not_applied": [
+  {
+   "finding": "Training-contamination sentence (task instruction)",
+   "reason": "LISTEN-SESSION-SPEC.md states no text-model training or contamination point anywhere. Grep for trained, training, contaminat, overlap with, text model and Korean finds nothing. The only 1,782 mention is the C-10 audit sentence of the A5 marker, which does not carry that point, so no edit was made."
+  },
+  {
+   "finding": "contract-check index 4 (F5): applied-sentence column is the proposed text of each request",
+   "reason": "The edit is a sentence appended to the rule paragraph of the ANALYSIS-SPEC 8.5 Departures table. It is not in the two files this task may edit, and it contains no LISTEN text. It is already present in ANALYSIS-SPEC.md lines ~1559-1560. I read F5/F6 as the LISTEN-relevant part, index 5."
+  },
+  {
+   "finding": "F1 clause on UT24",
+   "reason": "UT24 already says key and selection are withheld after DISCARD and INCOMPLETE, which matches the recommended reading, so I did not change a test. Adding a 'published after a VALID scoring' assertion to UT24 is left to the orchestrator."
+  }
+ ],
+ "manifest_verified": "Verified at /home/user/kcbs-drm/examples/dec05/m1-capture/results/spec-evidence/listen/MANIFEST.json: all 38 listed files have sha256 and byte count equal to disk, no unlisted or missing file, and spec_sha256_at_generation equals the sha256 of LISTEN-SESSION-SPEC.md (b40c98db4a345c24ac104b10471182a7640570a973470e25256fe6e07ab5a43d). I changed no fixture file and edited no other file. The spec has no non-ASCII character, no tab and no TODO (checked), and its git diff shows only the intended 35 lines.",
+ "summary": "Applied the stage-1e fixes to LISTEN-SESSION-SPEC.md. The L11 cell, OQ12, section 12, the 9.7 heading and one section 14 row now match the rule that key and selection are withheld after DISCARD or INCOMPLETE and published after a VALID scoring. Nothing else needed changing for custody. L10 is stated as request A-8, and every A-1..A-7 range now reads A-1..A-8. The 2.3 sentence on the report named in session-manifest.json and the A15 marker and table row are in. The namespace sentence, check C2 and the ANALYSIS A2 question text are done. All bare 'listen manifest' and 'session manifest' phrases now use the file names. The L1, L9 and L8 markers moved to first use, and L2 and X5 are marked owner. The dev-set margin8 caveat is in the section 15 header and 13.1 item 3. ROLE1-TRUTH-SPEC 3.12 is in the 3.5 pin lists and UT19. The spec states no training-contamination point, so no change was made there. The fixtures MANIFEST.json has the new spec sha and verifies.\n\nTwo things for the orchestrator. The decision-D3-9 wording in the stage-1d brief should be read as 'withheld after DISCARD or INCOMPLETE'. The Status line at the top still says stage 1d revision 3, and I did not touch it.",
+ "questions": [
+  "Should the Status line at the top of LISTEN-SESSION-SPEC.md be updated to name the stage-1e revision? I left it alone because the task did not ask for it.",
+  "Should UT24 also assert that key and selection are published after a VALID scoring whatever its verdict? I left the test unchanged because the finding did not ask for it."
+ ]
+}

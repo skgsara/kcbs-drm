@@ -1,0 +1,381 @@
+{
+ "both_covered_counters": 96,
+ "units": {
+  "u1": 139,
+  "u1c": 139,
+  "u2_alone": 148,
+  "u2": 148,
+  "soft": 152
+ },
+ "groups": {
+  "u1": 40,
+  "u1c": 40,
+  "u2": 45,
+  "soft": 46
+ },
+ "per_receiver_units": {
+  "jl1edu-6140-20261204T222105Z": 94,
+  "edo-6140-20261204T222802Z": 81
+ },
+ "per_receiver_groups": {
+  "jl1edu-6140-20261204T222105Z": 25,
+  "edo-6140-20261204T222802Z": 21
+ },
+ "gained_over_u1": 13,
+ "gained_over_u1c": 13,
+ "gained_over_u2": 4,
+ "hard_pool_gained_over_u1": 9,
+ "soft_only_over_u1_and_u2": 4,
+ "gained_over_u1_with_bytes_new_to_both_cold_dumps": 3,
+ "soft_only_with_bytes_new_to_both_cold_dumps_and_hard_pool": 3,
+ "groups_gained_over_u1": 6,
+ "groups_gained_over_u2": 1,
+ "conflicts": {
+  "u1_between_receivers": 0,
+  "u1c_between_receivers": 0,
+  "u2_vs_u1_or_between_runs": 0,
+  "soft_vs_u1_or_between_runs": 0,
+  "soft_coordinate_carrying_other_bytes_than_u1": 0
+ },
+ "gained_bytes_already_at_another_u1_coordinate": 0,
+ "gained_units_whose_bytes_are_in_either_receivers_own_data": 0,
+ "per_run": {
+  "left-jl": {
+   "soft_units": 146,
+   "soft_gained_over_u1": 7,
+   "soft_conflicts_with_u1": 0,
+   "hard_pool_units": 144,
+   "hard_pool_gained_over_u1": 5,
+   "soft_gained_over_hard_pool": 2
+  },
+  "left-edo": {
+   "soft_units": 148,
+   "soft_gained_over_u1": 9,
+   "soft_conflicts_with_u1": 0,
+   "hard_pool_units": 144,
+   "hard_pool_gained_over_u1": 5,
+   "soft_gained_over_hard_pool": 4
+  }
+ },
+ "ratio_over_u1": 0.09352517985611511,
+ "ratio_over_u1c": 0.09352517985611511,
+ "ratio_over_u2": 0.02702702702702703,
+ "ratio_hard_pool_over_u1": 0.06474820143884892,
+ "ratio_soft_only_over_u1": 0.02877697841726619,
+ "ratio_soft_only_fresh_over_u1": 0.02158273381294964,
+ "ratio_groups_over_u1": 0.15,
+ "gained_coordinates": [
+  [
+   44407442,
+   1
+  ],
+  [
+   44407442,
+   2
+  ],
+  [
+   44407447,
+   0
+  ],
+  [
+   44407447,
+   1
+  ],
+  [
+   44407447,
+   2
+  ],
+  [
+   44407448,
+   0
+  ],
+  [
+   44407467,
+   1
+  ],
+  [
+   44407473,
+   1
+  ],
+  [
+   44407473,
+   2
+  ],
+  [
+   44407484,
+   1
+  ],
+  [
+   44407484,
+   2
+  ],
+  [
+   44407489,
+   2
+  ],
+  [
+   44407502,
+   2
+  ]
+ ],
+ "soft_only_coordinates": [
+  [
+   44407447,
+   0
+  ],
+  [
+   44407447,
+   1
+  ],
+  [
+   44407447,
+   2
+  ],
+  [
+   44407448,
+   0
+  ]
+ ],
+ "soft_only_fresh_coordinates": [
+  [
+   44407447,
+   0
+  ],
+  [
+   44407447,
+   1
+  ],
+  [
+   44407448,
+   0
+  ]
+ ],
+ "bootstrap": {
+  "point": 0.09352517985611511,
+  "lo": 0.059322033898305086,
+  "hi": 0.2857142857142857,
+  "blocks": 2,
+  "resamples": 2000,
+  "seed": 20261205,
+  "usable": 2000
+ },
+ "bootstrap_soft_only": {
+  "point": 0.02877697841726619,
+  "lo": 0.0,
+  "hi": 0.19047619047619047,
+  "blocks": 2,
+  "resamples": 2000,
+  "seed": 20261205,
+  "usable": 2000
+ },
+ "bootstrap_hard_pool": {
+  "point": 0.06474820143884892,
+  "lo": 0.059322033898305086,
+  "hi": 0.09523809523809523,
+  "blocks": 2,
+  "resamples": 2000,
+  "seed": 20261205,
+  "usable": 2000
+ },
+ "bootstrap_soft_only_fresh": {
+  "point": 0.02158273381294964,
+  "lo": 0.0,
+  "hi": 0.14285714285714285,
+  "blocks": 2,
+  "resamples": 2000,
+  "seed": 20261205,
+  "usable": 2000
+ },
+ "kill_statement": "gain over the union +9.35% (95% block-bootstrap interval +5.93% to +28.57%): below the pre-registered +10%, so the kill condition is MET (soft combining dropped as a coverage lever); the interval reaches the bar",
+ "rows": {
+  "left-jl": {
+   "rows": 94,
+   "both_receivers_decoded_a_packet": 94,
+   "only_one_receiver_decoded_a_packet": 0,
+   "neither_receiver_decoded_a_packet": 0,
+   "left_packets": 335,
+   "left_dus": 73,
+   "right_packets": 328,
+   "right_dus": 64,
+   "hard_pool_packets": 372,
+   "hard_pool_dus": 91,
+   "soft_output_packets": 376,
+   "soft_output_dus": 94,
+   "soft_candidate_rows": 94,
+   "soft_candidate_packets": 376,
+   "soft_candidate_dus": 94,
+   "native_rows_left": 1332,
+   "native_rows_right": 280,
+   "pairs": 94,
+   "tested": 94
+  },
+  "left-edo": {
+   "rows": 94,
+   "both_receivers_decoded_a_packet": 94,
+   "only_one_receiver_decoded_a_packet": 0,
+   "neither_receiver_decoded_a_packet": 0,
+   "left_packets": 328,
+   "left_dus": 64,
+   "right_packets": 335,
+   "right_dus": 73,
+   "hard_pool_packets": 372,
+   "hard_pool_dus": 91,
+   "soft_output_packets": 376,
+   "soft_output_dus": 94,
+   "soft_candidate_rows": 94,
+   "soft_candidate_packets": 376,
+   "soft_candidate_dus": 94,
+   "native_rows_left": 280,
+   "native_rows_right": 1332,
+   "pairs": 94,
+   "tested": 94
+  }
+ },
+ "skip_reasons": {
+  "left-jl": {},
+  "left-edo": {}
+ },
+ "row_statuses": {
+  "left-jl": {
+   "hard_pool": 91,
+   "soft_gain": 3
+  },
+  "left-edo": {
+   "hard_pool": 91,
+   "soft_gain": 3
+  }
+ },
+ "soft_decoded_rows": {
+  "left-jl": 94,
+  "left-edo": 94
+ },
+ "row_level_soft_gain_rows": {
+  "left-jl": 3,
+  "left-edo": 3
+ },
+ "row_level_soft_gain_detail": {
+  "left-jl": [
+   [
+    1130,
+    75,
+    [
+     1
+    ],
+    "9c3cfd6fdcc82f1f8feacb5ac3367d61445de556f49457f4ca8a004f7370b0fe"
+   ],
+   [
+    1131,
+    76,
+    [
+     1,
+     3
+    ],
+    "26efd58f5d98d99412972518cb7bdf28897952edb6b40caed12e297b2ec3bf01"
+   ],
+   [
+    1133,
+    78,
+    [
+     0
+    ],
+    "bddbfc3fe242d527a9f5594fc045afdf27ce90718d04548e64de859cb08b32e2"
+   ]
+  ],
+  "left-edo": [
+   [
+    75,
+    1130,
+    [
+     1
+    ],
+    "9c3cfd6fdcc82f1f8feacb5ac3367d61445de556f49457f4ca8a004f7370b0fe"
+   ],
+   [
+    76,
+    1131,
+    [
+     1,
+     3
+    ],
+    "26efd58f5d98d99412972518cb7bdf28897952edb6b40caed12e297b2ec3bf01"
+   ],
+   [
+    78,
+    1133,
+    [
+     0
+    ],
+    "bddbfc3fe242d527a9f5594fc045afdf27ce90718d04548e64de859cb08b32e2"
+   ]
+  ]
+ },
+ "row_level_soft_gain_rows_with_assigned_coordinate": {
+  "left-jl": 2,
+  "left-edo": 3
+ },
+ "a1_rows": {
+  "left-jl": null,
+  "left-edo": null
+ },
+ "a1_row_level_soft_gain_rows": {
+  "left-jl": 0,
+  "left-edo": 0
+ },
+ "attempts": 188,
+ "controls": {
+  "block_minus1": {
+   "units_with_new_bytes": 0,
+   "units_new_coordinate": 0,
+   "coordinates": [],
+   "attempts": 188,
+   "soft_gain_rows": 0,
+   "valid_candidate_rows": 0,
+   "identical_to_hard_pool_dump": [
+    true,
+    true
+   ],
+   "skip_reasons": {}
+  },
+  "block_plus1": {
+   "units_with_new_bytes": 0,
+   "units_new_coordinate": 0,
+   "coordinates": [],
+   "attempts": 187,
+   "soft_gain_rows": 0,
+   "valid_candidate_rows": 0,
+   "identical_to_hard_pool_dump": [
+    true,
+    true
+   ],
+   "skip_reasons": {
+    "no_unique_native_to_soft_binding": 1
+   }
+  },
+  "cell_minus1": {
+   "units_with_new_bytes": 0,
+   "units_new_coordinate": 0,
+   "coordinates": [],
+   "attempts": 188,
+   "soft_gain_rows": 0,
+   "valid_candidate_rows": 0,
+   "identical_to_hard_pool_dump": [
+    true,
+    true
+   ],
+   "skip_reasons": {}
+  },
+  "cell_plus1": {
+   "units_with_new_bytes": 0,
+   "units_new_coordinate": 0,
+   "coordinates": [],
+   "attempts": 188,
+   "soft_gain_rows": 0,
+   "valid_candidate_rows": 0,
+   "identical_to_hard_pool_dump": [
+    true,
+    true
+   ],
+   "skip_reasons": {}
+  }
+ }
+}

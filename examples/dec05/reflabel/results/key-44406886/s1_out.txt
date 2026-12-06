@@ -1,0 +1,57 @@
+groups 548 target index 212 present [ True  True  True]
+  neighbour 44406877 [True, False, True]
+  neighbour 44406878 [True, False, False]
+  neighbour 44406883 None
+  neighbour 44406884 None
+  neighbour 44406885 None
+  neighbour 44406887 [True, True, True]
+  neighbour 44406888 None
+  neighbour 44406889 [False, True, False]
+previous group with data: 44406878 gap (groups missing in between): 7
+next group with data: 44406887
+reflabel keys.npz ks 282946db2dada1328af2e38197ba7377 choice 1 accepted True margin_bytes0_11 39.36919021606445 margin_all8 20.07521629333496 role0_flags_best 1 prov text
+context: prev_unit None next_unit 46
+solve time 0.2 s
+
+== isolated_noctx provenance text score -73.4101842418313 margin_all8 16.33080220222473 margin_bytes0_11 39.36918880790472 column_margin [39.37, 51.91, 65.61, 62.61, 67.15, 72.58, 45.73, 16.33]
+  cand 0: 0d6546db2dada1328af2e38197ba7377 {}
+  cand 1: 282946db2dada1328af2e38197ba7377 {'score': -112.779}
+  cand 2: 34ee46db2dada1328af2e38197ba7377 {'score': -113.125}
+  cand 3: aa1f46db2dada1328af2e38197ba7377 {'score': -117.233}
+  cand 4: 0d1b46db2dada1328af2e38197ba7377 {'score': -117.257}
+  cand 5: 8d6946db2dada1328af2e38197ba7377 {'score': -117.47}
+  isolated per-candidate role0 flags: [0, 0, 0, 0, 0, 0]
+  one call, this group only, all candidates: [0, 0, 0, 0, 0, 0]
+
+== batch_ctx provenance text score -69.66577086597681 margin_all8 20.075215578079224 margin_bytes0_11 39.36918880790472 column_margin [39.37, 51.91, 65.61, 62.61, 67.15, 72.58, 49.47, 20.08]
+  cand 0: 0d6546db2dada1328af2e38197ba7377 {}
+  cand 1: 282946db2dada1328af2e38197ba7377 {'score': -109.035}
+  cand 2: 34ee46db2dada1328af2e38197ba7377 {'score': -109.38}
+  cand 3: aa1f46db2dada1328af2e38197ba7377 {'score': -113.489}
+  cand 4: 0d1b46db2dada1328af2e38197ba7377 {'score': -113.512}
+  cand 5: 8a6546db2dada1328af2e38197ba7377 {'score': -113.781}
+  isolated per-candidate role0 flags: [0, 0, 0, 0, 0, 0]
+  one call, this group only, all candidates: [0, 0, 0, 0, 0, 0]
+
+reflabel key == candidate 1 (batch_ctx): True ; == candidate 0: False
+reflabel key == candidate 1 (isolated_noctx): True ; == candidate 0: False
+cand0 vs cand1 byte-by-byte (batch_ctx):
+  ks[ 0] cand0 0d  cand1 28  DIFF
+  ks[ 1] cand0 65  cand1 29  DIFF
+  ks[ 2] cand0 46  cand1 46  
+  ks[ 3] cand0 db  cand1 db  
+  ks[ 4] cand0 2d  cand1 2d  
+  ks[ 5] cand0 ad  cand1 ad  
+  ks[ 6] cand0 a1  cand1 a1  
+  ks[ 7] cand0 32  cand1 32  
+  ks[ 8] cand0 8a  cand1 8a  
+  ks[ 9] cand0 f2  cand1 f2  
+  ks[10] cand0 e3  cand1 e3  
+  ks[11] cand0 81  cand1 81  
+  ks[12] cand0 97  cand1 97  
+  ks[13] cand0 ba  cand1 ba  
+  ks[14] cand0 73  cand1 73  
+  ks[15] cand0 77  cand1 77  
+differing byte positions: [0, 1]
+cand0 tail plaintext per phase (hex): ['200030002e0035007e0032006d004615', 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', '054c5cb820007cc7a0acb5c2c8b2e4b2']
+cand1 tail plaintext per phase (hex): ['054c30002e0035007e0032006d004615', '9ef7bbbbbbbbbbbbbbbbbbbbbbbbbbbb', '20005cb820007cc7a0acb5c2c8b2e4b2']

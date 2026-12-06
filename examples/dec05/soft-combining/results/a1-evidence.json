@@ -1,0 +1,231 @@
+{
+ "note": "Evidence for A1 other than the leave-one-out. phase_minus_row_mod_3: per recording, the (phase - row) mod 3 class of every row with a valid packet 0. salvage_provenance: 3 * counter + phase - row over every provenance entry of the cold salvage. tail_fill: share of complete groups whose 48 tail bytes have exactly one tail_fill_audit.fill_candidates hit (an independent content check of assembled groups).",
+ "recordings": {
+  "jl1edu-6140-20261204T220059Z": {
+   "phase_minus_row_mod_3": {
+    "rows_with_valid_packet0": 1384,
+    "classes": {
+     "0": 1384
+    },
+    "phase_values": {
+     "0": 460,
+     "1": 454,
+     "2": 470
+    },
+    "change_points": 0,
+    "first_change_rows": []
+   },
+   "salvage_provenance_3c_plus_phase_minus_row": {
+    "entries": 3979,
+    "distinct_values": 1,
+    "most_common": {
+     "133218195": 3979
+    },
+    "phase0_entries": 1625,
+    "phase0_distinct_values": 1
+   }
+  },
+  "jl1edu-6140-20261204T222105Z": {
+   "phase_minus_row_mod_3": {
+    "rows_with_valid_packet0": 361,
+    "classes": {
+     "1": 361
+    },
+    "phase_values": {
+     "0": 117,
+     "1": 117,
+     "2": 127
+    },
+    "change_points": 0,
+    "first_change_rows": []
+   },
+   "salvage_provenance_3c_plus_phase_minus_row": {
+    "entries": 978,
+    "distinct_values": 1,
+    "most_common": {
+     "133221211": 978
+    },
+    "phase0_entries": 432,
+    "phase0_distinct_values": 1
+   }
+  },
+  "edo-6140-20261204T214752Z": {
+   "phase_minus_row_mod_3": {
+    "rows_with_valid_packet0": 949,
+    "classes": {
+     "0": 949
+    },
+    "phase_values": {
+     "0": 295,
+     "1": 323,
+     "2": 331
+    },
+    "change_points": 0,
+    "first_change_rows": []
+   },
+   "salvage_provenance_3c_plus_phase_minus_row": {
+    "entries": 2033,
+    "distinct_values": 1,
+    "most_common": {
+     "133216260": 2033
+    },
+    "phase0_entries": 945,
+    "phase0_distinct_values": 1
+   }
+  },
+  "edo-6140-20261204T220757Z": {
+   "phase_minus_row_mod_3": {
+    "rows_with_valid_packet0": 1904,
+    "classes": {
+     "1": 1904
+    },
+    "phase_values": {
+     "0": 645,
+     "1": 611,
+     "2": 648
+    },
+    "change_points": 0,
+    "first_change_rows": []
+   },
+   "salvage_provenance_3c_plus_phase_minus_row": {
+    "entries": 5716,
+    "distinct_values": 1,
+    "most_common": {
+     "133219243": 5716
+    },
+    "phase0_entries": 2288,
+    "phase0_distinct_values": 1
+   }
+  },
+  "edo-6140-20261204T222802Z": {
+   "phase_minus_row_mod_3": {
+    "rows_with_valid_packet0": 121,
+    "classes": {
+     "0": 121
+    },
+    "phase_values": {
+     "0": 42,
+     "1": 39,
+     "2": 40
+    },
+    "change_points": 0,
+    "first_change_rows": []
+   },
+   "salvage_provenance_3c_plus_phase_minus_row": {
+    "entries": 378,
+    "distinct_values": 1,
+    "most_common": {
+     "133222266": 378
+    },
+    "phase0_entries": 153,
+    "phase0_distinct_values": 1
+   }
+  }
+ },
+ "pairs": {
+  "p1": {
+   "a0_offsets": {
+    "1935": 414
+   },
+   "row_offset_from_phase_class": 0,
+   "a0_offset_mod_3": 0,
+   "row_offset_from_counter_constants": 1935,
+   "counter_constants_equal_a0_offset": true,
+   "max_anchor_gap_rows": 64,
+   "max_anchor_gap_s": 25.6,
+   "a1_rows": {
+    "rows": 596,
+    "rows_with_a_valid_packet_at_both_receivers": 8,
+    "rows_with_the_same_ordinal_valid_at_both_receivers": 0,
+    "same_ordinal_bytes_equal": 0,
+    "same_ordinal_bytes_differ": 0
+   },
+   "phase_class_consistent_with_a0_offset": true
+  },
+  "p2": {
+   "a0_offsets": {
+    "-1048": 735
+   },
+   "row_offset_from_phase_class": 2,
+   "a0_offset_mod_3": 2,
+   "row_offset_from_counter_constants": -1048,
+   "counter_constants_equal_a0_offset": true,
+   "max_anchor_gap_rows": 156,
+   "max_anchor_gap_s": 62.400000000000006,
+   "a1_rows": {
+    "rows": 1205,
+    "rows_with_a_valid_packet_at_both_receivers": 22,
+    "rows_with_the_same_ordinal_valid_at_both_receivers": 0,
+    "same_ordinal_bytes_equal": 0,
+    "same_ordinal_bytes_differ": 0
+   },
+   "phase_class_consistent_with_a0_offset": true
+  },
+  "p3": {
+   "a0_offsets": {
+    "1968": 258
+   },
+   "row_offset_from_phase_class": 0,
+   "a0_offset_mod_3": 0,
+   "row_offset_from_counter_constants": 1968,
+   "counter_constants_equal_a0_offset": true,
+   "max_anchor_gap_rows": 138,
+   "max_anchor_gap_s": 55.2,
+   "a1_rows": {
+    "rows": 668,
+    "rows_with_a_valid_packet_at_both_receivers": 10,
+    "rows_with_the_same_ordinal_valid_at_both_receivers": 0,
+    "same_ordinal_bytes_equal": 0,
+    "same_ordinal_bytes_differ": 0
+   },
+   "phase_class_consistent_with_a0_offset": true
+  },
+  "p4": {
+   "a0_offsets": {
+    "-1055": 94
+   },
+   "row_offset_from_phase_class": 1,
+   "a0_offset_mod_3": 1,
+   "row_offset_from_counter_constants": -1055,
+   "counter_constants_equal_a0_offset": true,
+   "max_anchor_gap_rows": 50,
+   "max_anchor_gap_s": 20.0,
+   "a1_rows": {
+    "rows": 121,
+    "rows_with_a_valid_packet_at_both_receivers": 2,
+    "rows_with_the_same_ordinal_valid_at_both_receivers": 0,
+    "same_ordinal_bytes_equal": 0,
+    "same_ordinal_bytes_differ": 0
+   },
+   "phase_class_consistent_with_a0_offset": true
+  }
+ },
+ "tail_fill": {
+  "A0": {
+   "u1_unique": 240,
+   "u1_groups": 643,
+   "new_unique": 42,
+   "new_groups": 107,
+   "shuffled_unique": 0,
+   "shuffled_groups": 107,
+   "u1_rate": 0.37325038880248834,
+   "new_rate": 0.3925233644859813,
+   "shuffled_rate": 0.0
+  },
+  "A01": {
+   "u1_unique": 240,
+   "u1_groups": 643,
+   "new_unique": 207,
+   "new_groups": 539,
+   "shuffled_unique": 0,
+   "shuffled_groups": 539,
+   "u1_rate": 0.37325038880248834,
+   "new_rate": 0.38404452690166974,
+   "shuffled_rate": 0.0
+  }
+ },
+ "max_anchor_gap_rows_over_pairs": 156,
+ "max_anchor_gap_s_over_pairs": 62.400000000000006,
+ "all_recordings_one_phase_class_and_no_change_point": true,
+ "all_recordings_one_counter_constant": true
+}

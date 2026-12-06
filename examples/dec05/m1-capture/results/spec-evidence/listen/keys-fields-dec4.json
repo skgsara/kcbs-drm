@@ -1,0 +1,49 @@
+{
+ "accepted_column": {
+  "0": 46,
+  "1": 506
+ },
+ "accepted_groups": 506,
+ "accepted_with_choice_ne_0": 0,
+ "alt_choice": {
+  "-1": 551,
+  "3": 1
+ },
+ "choice": {
+  "-1": 4,
+  "0": 548
+ },
+ "counter_range": [
+  44406093,
+  44407379
+ ],
+ "counters_fit_int64": true,
+ "edge": {
+  "float32_5.0_widened": "5.0",
+  "float32_below_5.0_widened": "4.999999523162842",
+  "note": "the float32 neighbour below 5.0 widens exactly to 4.999999523162842 and is M8LO; a float32 margin compared with 5.0 gives the same answer as its exact float64 widening compared with 5.0",
+  "test_on_float32_value_5.0": true,
+  "test_on_float32_value_below": false
+ },
+ "groups_with_alt_choice_ge_1": [
+  [
+   44407245,
+   3,
+   0.043829113245010376,
+   0
+  ]
+ ],
+ "margin_text_is_exact_float32_widening": true,
+ "rescue": {
+  "0": 552
+ },
+ "rescue_recomputed_equals_column": true,
+ "rows": 552,
+ "rows_with_choice_gt_0": 0,
+ "source": "examples/dec05/m1-capture/results/spec-evidence/analysis/dryrun_keys.csv",
+ "strata_among_accepted": {
+  "M8HI": 495,
+  "M8LO": 11,
+  "idle": 0
+ }
+}

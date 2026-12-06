@@ -23,7 +23,7 @@ the music **estimator lowers spectral distance while sounding worse** — the cl
 fill. The metrics are kept for ordering *committed* arms (where they agree with the ear: f0.5/f1 are
 genuinely good), not for grading the estimator against concealment.
 
-**Consequence: the estimator is dropped as the default** (gap rule = conceal + PLC) — **but not retired.**
+**Consequence: the estimator is dropped as the default** (gap rule = conceal + PLC) — **but not retired.** *(Update, later the same day: the real-content gap-only listen it asks for was run and the owner retired the estimator as an M1 gap fill; see `examples/dec05/music/listen/GAPONLY-RESULTS.md` and M1 protocol section 4.)*
 Mythos (reply, [`mythos-keying-reply-2026-12-05.md`](consult/mythos-keying-reply-2026-12-05.md)) notes
 the listen does not close the line: it used syn-dev content with an imposed pattern, whereas the
 estimator's only adopted use is received-unkeyed gaps, so the test that matters is estimator vs conceal on

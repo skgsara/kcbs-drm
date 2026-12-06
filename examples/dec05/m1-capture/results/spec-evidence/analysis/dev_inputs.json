@@ -1,0 +1,56 @@
+{
+ "cells": {
+  "edo-6140-20261204T214752Z": {
+   "data_units_npz_sha256": "bb5b1f2955ac4f0f2653cf85690105ef5b4cac9e62ee47d88fe7477cb606125e",
+   "msc_bin_sha256": "e71305daa74f7d03d6b0c22677178b6c2ffce51295dfa48c94ac427a97f91539",
+   "provenance_json_sha256": "48aeeb104930e93951622ac741aeacbd36cdb8dc449b96bc016694c20c2d8b20",
+   "receipt": "work/dec04-pack/iq-receipts/edo-6140-20261204T214752Z.wav.json",
+   "receipt_sha256": "ea6488f907527e3d48350c0f2c7110a855cf5754aa503ebef49f37678e5d6f19",
+   "wav": "work/streams/probe-2000/iq/edo-6140-20261204T214752Z.wav",
+   "wav_bytes": 230400044,
+   "wav_sha256": "8b753600028b00a6001a7e7114da13cac18347405a5eec62ddd103a8c242677b"
+  },
+  "edo-6140-20261204T220757Z": {
+   "data_units_npz_sha256": "c847cada0204d116112338ecfaaedc9e72e54c5cf016103caf6aecb7e097fe72",
+   "msc_bin_sha256": "4a700c69e629024a10bc13e8ca6ac4479adff0e34281a3d921b9dc0f8567f77c",
+   "provenance_json_sha256": "ffc6b85978bc48dba7c3979e6bb9ecaf3e235e66c66bf50e273917e8977061b8",
+   "receipt": "work/dec04-pack/iq-receipts/edo-6140-20261204T220757Z.wav.json",
+   "receipt_sha256": "97adaeeaa641783a639709d380a402cd45e43fcaa59b945b98c9f686e927010d",
+   "wav": "work/streams/probe-2000/iq/edo-6140-20261204T220757Z.wav",
+   "wav_bytes": 230400044,
+   "wav_sha256": "c323689d423651dd57c88bbb8b789a7a80d7df482bb84cd2a48ae3421baacdf6"
+  },
+  "edo-6140-20261204T222802Z": {
+   "data_units_npz_sha256": "6bcb5eccf1eb9322e0fe1001026d378c951de30655caaf071d303380e6dd85dc",
+   "msc_bin_sha256": "fd646cc90809351c373cec0fd7a15907012544b739f5436cbf80f00c85eed476",
+   "provenance_json_sha256": "337be4dd6a61ff1112a1f914e0782d83dc53399e37f7cb6e9150125e86bdca8e",
+   "receipt": "work/dec04-pack/iq-receipts/edo-6140-20261204T222802Z.wav.json",
+   "receipt_sha256": "e5ec7b4cc300b5a8b11760cafb0654a97c7211d7d856c57a350f8bcd5637ae7e",
+   "wav": "work/streams/probe-2000/iq/edo-6140-20261204T222802Z.wav",
+   "wav_bytes": 22656044,
+   "wav_sha256": "02c33005fb71bb3cb4d4055dbbfc3f5762aeb09ae0c142a3e60bbcddd0ebd6e6"
+  },
+  "jl1edu-6140-20261204T220059Z": {
+   "data_units_npz_sha256": "90d2bb97d12efb654bd2ee14b2d76eaf923e418fb97879f2061a350fbe14e1a9",
+   "msc_bin_sha256": "9b0e96a678ceb6cff833a16c79ef6e37f86ed49f81d5e9dff628a1fcfc6772cb",
+   "provenance_json_sha256": "4aa2352df9f7d4fdd587606a466e1be86341eb720954603daf487dcd3e50c02f",
+   "receipt": "work/dec04-pack/iq-receipts/jl1edu-6140-20261204T220059Z.wav.json",
+   "receipt_sha256": "e28ef27f028e0e7efa6bcbd165b746995f9b57fcb67ede9b6f2e133d45096925",
+   "wav": "work/streams/probe-2000/iq/jl1edu-6140-20261204T220059Z.wav",
+   "wav_bytes": 230400044,
+   "wav_sha256": "0e4a4a38202422ab044e969f0a3bacc080b05d1fab858272b1f6b31ec697ee16"
+  },
+  "jl1edu-6140-20261204T222105Z": {
+   "data_units_npz_sha256": "02ba27141ba62ef0f4af083e9598409592d909a0f1b5d431f2c82bac56ea3b0e",
+   "msc_bin_sha256": "284e16e1d76bf8980322a159425020a8d673e9922947f652f5e60436cd776a80",
+   "provenance_json_sha256": "912c64d5ab2a8d295fdd4697f809a4ec55e5876e75974b17354106909f9ff002",
+   "receipt": "work/dec04-pack/iq-receipts/jl1edu-6140-20261204T222105Z.wav.json",
+   "receipt_sha256": "5f2edd76918dbddca324eac02cce59950cd5a85e1d1e11a8d3e4d0e5b122cdaa",
+   "wav": "work/streams/probe-2000/iq/jl1edu-6140-20261204T222105Z.wav",
+   "wav_bytes": 102720044,
+   "wav_sha256": "6eb8545cf2b24c94d02259c8a3f946825e8b5d465e2fb6672979f204134f769b"
+  }
+ },
+ "note": "sha256 of the development inputs of the T12 dry run and the five-cell comparison (6.9); the driver in --dry-run-dec4 mode refuses on any mismatch",
+ "restore": "raw I/Q of the 10 recordings overlapping 22:00-22:30 UTC and every receipt are on the data branch data-dec04-streams (docs/handoff-2026-12-04.md, section Data), rebuilt by its restore_probe.py into work/streams/probe-2000/iq and work/dec04-pack/iq-receipts; the transports under work/reflabel/keyed/<cell>/rx are byte-identical to a cold pass of the wav (6.4) and are rebuilt by the cold pass when absent"
+}

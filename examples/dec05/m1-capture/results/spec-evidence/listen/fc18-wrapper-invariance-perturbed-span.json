@@ -1,0 +1,42 @@
+{
+ "without_wrapper": {
+  "identical": false,
+  "slots_differing": 16
+ },
+ "with_wrapper": {
+  "identical": true,
+  "slots_differing": 0
+ },
+ "differing_slots_without_wrapper_by_group_role_decision": {
+  "('M8LO', 1, 'fill:role1_fill')": 16
+ },
+ "slots_cut_by_wrapper_base": {
+  "total": 16,
+  "by": {
+   "(1, 'fill', 'role1_fill')": 16
+  }
+ },
+ "slots_cut_by_wrapper_perturbed": {
+  "total": 16,
+  "by": {
+   "(1, 'fill', 'role1_fill')": 16
+  }
+ },
+ "solved_slots_in_M8LO_groups": {
+  "base": 0,
+  "perturbed": 0
+ },
+ "solved_slots_total": {
+  "base": 155,
+  "perturbed": 155
+ },
+ "role1_fill_slots_in_M8LO_groups": {
+  "base": 16
+ },
+ "n_perturbed_groups": 23,
+ "n_groups": 564,
+ "n_accepted": 502,
+ "kept_slots_base": 8059,
+ "kept_slots_base_wrapped": 8043,
+ "perturbed_run": "span"
+}

@@ -1,0 +1,178 @@
+{
+ "verdict": "freeze_with_changes",
+ "summary": "No blocker and no major finding in LISTEN-SESSION-SPEC.md (sha256 243dcfcc...561da, 1453 lines by wc -l, the reviser report says 1454; uncommitted). All 9 stage-1c findings and the 15 contract-check G findings that concern L are applied, except G12 (full file names) which is partly applied and G18 (first-use markers) whose class recurs. What I verified by running code or by grep: ASCII, no TODO, no tab; fixtures MANIFEST 38 of 38 sha256 and its spec sha; 43 of 43 pin hashes equal disk, spec tables and pins.json; independent reproduction of the 11.2 gate probabilities, FC8 (session level exactly 1/3 noise), FC11 structures A to H (H = 46/23/9/17 with three C_TESTED programmes), FC19 informative counts, the attempt-2 panel of 5.3 (happy start 45 skipped with 47 rail samples, pp00 appended), Dec-4 key-field counts (0 rescues, alt_choice >= 1 in 44407245, one mixed-receiver group), FC16 origins and the FC7 1287 = 1500 - 213 reconciliation; the A2 sentence is byte-equal (398 characters) in L, ANALYSIS and ROLE1 and the C-10 sentence is equal; keys fields, mixed_rx, N3 sample, RF/LA, other_e8_f7 scope agree with ANALYSIS 6.2, 3.3, 3.6, 4.3, 4.4; D3-6: every frozen sentence of the Departures rows that concern L exists word for word in the protocol or plan and L's mapping A5 = A-1 ... L4 = A-7 equals the ANALYSIS table, X3 a conformance row, R1 no frozen text; 25 inline markers in the exact string format, each id once, ids and who tokens equal the 25 Appendix E rows. The open question of the previous context is settled: the stored margin field of the development sets is not the pinned solver's margin8 (0 of 502 span rows within 0.01), so the spec's no margin8 is true for the stored field, but the pinned solver does compute margin8 on the dev data and 5 of 502 accepted dev groups are M8LO, so the every accepted group counts as M8HI premise is a declared simplification (minor, finding 4). What keeps this from freeze_ready: four concrete minor text items below plus the open pending decisions. Not re-run by me: FC1-FC6, FC9, FC10, FC12-FC15, FC17, FC18 solver perturbation runs; B1-B18 and UT1-UT24 cannot run until stage 2 exists; the B16 git commands were never run on a history that holds an amendment. Evidence in the evidence_file.",
+ "prior_check": [
+  {
+   "review_change": "Stage-1c finding 1: consumer cast rule (counters int64, margins float64, 5.0 test on the float32 value) missing in L 2.1",
+   "status": "applied",
+   "note": "Lines 37 and 179-180 state it exactly, with the 4.999999523162842 example as M8LO; B15 and UT18/UT23 cite the cast; matches ANALYSIS 6.2"
+  },
+  {
+   "review_change": "Stage-1c finding 2: mixed-receiver groups printed per excerpt only, not per frequency among all complete groups",
+   "status": "applied",
+   "note": "2.4 (line 184) defines mixed_receiver_all {mixed_receiver, complete_in} per block and frequency from groups_<kHz>.csv over ALL complete_in groups; printed in selection.json and the session line (line 1002)"
+  },
+  {
+   "review_change": "Stage-1c finding 3: other_e8_f7 has two scopes in L and ANALYSIS 4.3",
+   "status": "applied",
+   "note": "6.2 clause 6 now counts class other words with mode byte 0xE8-0xF7 over admitted units of the S1 and S2 groups of the excerpt, excludes the S5 group, and says it is comparable with the ANALYSIS 4.3 per-window count only as a count over those groups"
+  },
+  {
+   "review_change": "Stage-1c finding 4: L2 cost text and structure H label inaccurate",
+   "status": "applied",
+   "note": "L2 row now says 2 to 4 E excerpts per C_TESTED programme and every excerpt of a C_NOT_TESTED programme (up to 8), 40 to 52 trials; FC11 H has three C_TESTED programmes; my builder reproduces 46 / 23 / 9 / 17"
+  },
+  {
+   "review_change": "Stage-1c finding 5: L2 and X5 who differ from the union; X3, A14, L6 markers after first use",
+   "status": "applied",
+   "note": "L2 and X5 set to both as asked and X3, A14, L6 markers moved to D1 and D3; but L2 and X5 then differ from the stage-1d brief and the contract-check union (owner), and the same first-use gap exists for L1, L8, L9 (new findings 2 and 3)"
+  },
+  {
+   "review_change": "Stage-1c finding 6: follow-up session reuses the development panel (memory-assisted)",
+   "status": "applied",
+   "note": "5.3 gives a fresh attempt-2 list with seed tag 45 (9 fresh windows plus pp00), labelled memory-assisted with panel_fresh 9; I reproduced the list, the skip of happy 45 (47 rail samples) and the means; meets D3-9 disjoint when supply allows"
+  },
+  {
+   "review_change": "Stage-1c finding 7: nothing requires Amendment 1 before the listen manifest",
+   "status": "applied",
+   "note": "B16 part d (merge-base --is-ancestor amendment commit, listen-manifest.json commit), 13.3 timing, git log --first-parent --reverse -G regex given; pilot answers commit must precede the amendment; commands not run on a real history"
+  },
+  {
+   "review_change": "Stage-1c finding 8: notation slips (a and s counts, noise 0.33, FC16 label)",
+   "status": "applied",
+   "note": "n_alt and n_ship in 11.3 and UT12, 1/3 quoted once, FC16 span label 43679422 to 43679640"
+  },
+  {
+   "review_change": "Stage-1c finding 9: refusal granularity differs between L and ROLE1",
+   "status": "applied",
+   "note": "2.2 item 1 refuses per frequency-block (valid_false, partial), n of m blocks measured; the A2 sentence is byte-equal in L, ANALYSIS and ROLE1; ROLE1 3.1 refuses the same frequency-block"
+  },
+  {
+   "review_change": "G1 keys npz fields (choice 0/-1, alt_choice, rescue, legacy_choice)",
+   "status": "applied",
+   "note": "2.1 line 129 lists choice int16, alt_choice int16, rescue uint8; 2.2 item 5 legacy_choice refusal; line 351 never reads alt_choice or rescue; UT18; feasibility sentences restated (0 rescues, 44407245)"
+  },
+  {
+   "review_change": "G2 mixed_rx definition and required column",
+   "status": "applied",
+   "note": "Line 130: complete_in and not complete at any single site alone (ANALYSIS 3.3), REQUIRED column, refusal missing_column_mixed_rx (2.2 item 6, B15, UT18)"
+  },
+  {
+   "review_change": "G3 block validity consequence (valid false or partial)",
+   "status": "applied",
+   "note": "Per frequency-block refusal with the identical A2 sentence marked A2 owner at line 36; 2.2 item 1; UT18 and B15"
+  },
+  {
+   "review_change": "G4 traced decoder pin and generated table copies",
+   "status": "applied",
+   "note": "L keeps its own import-closed pin set, the traced decoder is not pinned, and table copies are written by one pin script at freeze (line 292, contract C-3)"
+  },
+  {
+   "review_change": "G5 CONDITION2_LISTEN can print PASS on fewer than 20 informative C excerpts",
+   "status": "applied",
+   "note": "N_C_MIN = 20 in the constants table, 6.8, 11.6 (NOT_MEASURED with conceal-only half under-sampled: n informative of N_C_MIN, E verdicts printed beside), D13, B15 (n_best), UT12, FC11 and FC19; null by construction printed; L1 marker both"
+  },
+  {
+   "review_change": "G6 Departures from frozen text table with quoted sentences",
+   "status": "applied",
+   "note": "Appendix E points to ANALYSIS 8.5; L rows A5 = A-1, A14 = A-2, L1 = A-3, L2 = A-4, L3 = A-5, X5 = A-6, L4 = A-7 equal the ANALYSIS table; I opened the protocol and plan and every quoted frozen sentence exists word for word with no misattribution; X3 conformance and R1 no frozen text correct"
+  },
+  {
+   "review_change": "G7 protocol 3 3-point clause as fourth unowned deliverable (X1)",
+   "status": "applied",
+   "note": "X1 row (line 1413) and the X1 marker at line 81 name the 3-point clause as a reported metric, not a gate; the cost-cell sentence on the ROLE1 4.5 gate is ANALYSIS and ROLE1 text"
+  },
+  {
+   "review_change": "G8 condition 5 night counts per frequency",
+   "status": "applied",
+   "note": "Concerns ANALYSIS 4.9; L has no condition 5 and carries the identical A2 sentence; night is used as in ANALYSIS 4.9 (line 38)"
+  },
+  {
+   "review_change": "G9 S7 tail 8 to 10 versus 10 to 12 groups",
+   "status": "applied",
+   "note": "6.9 (lines 687-688) says the last 10 to 12 groups, 10 with a guard of 8 s and 12 with 10 s, real recording end, contract C-12"
+  },
+  {
+   "review_change": "G11 receiver_m8.py pin row cited as 3.1",
+   "status": "applied",
+   "note": "Lines 289 and 347 cite 3.5; the pin row sits in 3.5"
+  },
+  {
+   "review_change": "G12 full file names session-manifest.json and listen-manifest.json at every use",
+   "status": "partly",
+   "note": "Interface paragraph states the rule and almost all uses comply, but line 159 still writes the listen manifest and Appendix E row L13 (line 1402) writes the session manifest (finding 1)"
+  },
+  {
+   "review_change": "G15 A5 row and marker missing in L",
+   "status": "applied",
+   "note": "Marker A5 both at the C-10 sentence (line 1077) and row A5 in the second Appendix E table (line 1411)"
+  },
+  {
+   "review_change": "G16 N3_solved sourcing from L",
+   "status": "applied",
+   "note": "listen.n3_solved_sample = n solved of n eligible slots over excerpt windows with a kit, outside every coverage sum, session line only, never in report.json (lines 637-638, 1002, 1090); X2 Mythos marker"
+  },
+  {
+   "review_change": "G17 Appendix F does not say which files a session commits",
+   "status": "applied",
+   "note": "F.6 states the answers CSV is the only file holding listener answers and lists listen-manifest.json, custody.json and trial-order.json by name, no audio; part of request A-4"
+  },
+  {
+   "review_change": "G18 pending markers not at first use",
+   "status": "partly",
+   "note": "Concerned ROLE1 and ANALYSIS; the same class recurs in L for L1, L8, L9 (finding 2)"
+  },
+  {
+   "review_change": "G19 id namespace collisions (A-k, R-k, C-k)",
+   "status": "applied",
+   "note": "Appendix E closing paragraph: refusal R-k, check C-k, contract C-k, tier A1 to A3; a bare A5 is a pending decision; A-1 to A-7 are requests with the hyphen"
+  }
+ ],
+ "new_findings": [
+  {
+   "severity": "minor",
+   "section": "Interface paragraph line 38 vs lines 159 and 1402 (6.1 refusal text and Appendix E row L13) and stage-1d decision D3-11",
+   "claim": "Two places still say the listen manifest and the session manifest without the file name, although D3-11 and the interface paragraph require the full file name at every use.",
+   "evidence": "Regex over the spec finds exactly two bare phrases: line 159 the SALT follows the analysis spec sha256 of the listen manifest, and line 1402 (row L13 depends-on cell) A2 (the session manifest); line 38 states the rule that the full name is written at every use.",
+   "change": "Line 159: replace the listen manifest by listen-manifest.json; line 1402: replace the session manifest by session-manifest.json."
+  },
+  {
+   "severity": "minor",
+   "section": "Pending markers L1, L9 and L8 versus contract C-13 (marker at the first point of use)",
+   "claim": "L1 and L9 are first applied in section 0 (lines 59-61) but marked at line 108 and line 606, and L8 is first applied in D1 (line 96, the wrapper) but marked at line 363.",
+   "evidence": "Line 61: fewer than 20 excerpts means condition 2 is NOT_MEASURED and so does a conceal-only half with fewer than N_C_MIN = 20 informative excerpts; markers: L1 line 108 (D13), L9 line 606 (6.5), L8 line 363 (4.2 item 3), while X3 and A14 are marked at line 96-97; python regex over all 25 markers.",
+   "change": "Add [PENDING DECISION L9: owner] and [PENDING DECISION L1: both] at the sentence in section 0 (line 61) and [PENDING DECISION L8: both] in D1 next to the X3 marker, or move the markers there; keep each id once only if the later mention is rewritten without the marker."
+  },
+  {
+   "severity": "minor",
+   "section": "Pending who tokens L2 and X5 (marker lines 97 and 104, Appendix E rows) versus the orchestrator brief and the contract-check union",
+   "claim": "L2 and X5 are marked both in L; the stage-1d brief decision 2(e) says L2 owner, decision 4 says X5 owner, and contract-check-stage1c pending_union has L2 owner and X5 owner; only consistency-stage1b has both.",
+   "evidence": "Brief: mark it [PENDING DECISION L2: owner] (Mythos Q5) and record it as pending X5 (owner); contract-check-stage1c.json pending_union L2 who owner, X5 who owner; L: [PENDING DECISION L2: both] at line 97 and [PENDING DECISION X5: both] at line 104; ANALYSIS and ROLE1 set no who for them (X5 concerns LISTEN only); all other 23 ids equal both unions.",
+   "change": "Orchestrator to choose one source of truth: either set L2 and X5 to owner in the markers and rows (and in the Departures remark if it carries a who), or amend the union to both; do not leave the two unions in disagreement at freeze."
+  },
+  {
+   "severity": "minor",
+   "section": "Header of 15 (line 1198), 13.1 item 3 (line 1105), FC18 (1289), 1296, 1305 and 16: the development sets carry no margin8",
+   "claim": "The development sets store no margin8, but the pinned solver computes it on their unit bytes, and the premise every accepted dev group counts as M8HI and the wrapper is the identity there is a declared simplification: 5 of 502 accepted dev groups are M8LO and 4 more are stand-in acceptances by an alternative candidate.",
+   "evidence": "work/devsets/dev0448.npz stores a float64 margin that equals the solver margin8 within 0.01 in 0 of 502 accepted span rows (counter 43679448: stored 0.164, margin8 3.726, margin5 15.078); G.solve_group(du[:,698:714], alternatives=2) over the span gives margin8 < 5.0 in 9 of 502 accepted rows: 43679448, 43679490, 43679506, 43679771, 43679813 (margin5 >= 5, genuine M8LO, about 1.0 percent) and 43679524, 43679536, 43679847, 43679859 (margin5 < 5, stored key is not the top candidate, so rule LA would not accept them); 6 of 502 rows have a stored key differing from the top candidate.",
+   "change": "Say in the header of 15 and in 13.1 item 3 that the dev sets store no usable margin8 and that the FC2/FC3/FC6 numbers treat every accepted dev group as M8HI, which overstates role-1 FILL and role-2/3 SOLVED slots by at most about 1 to 2 percent (5 M8LO groups of 502) and counts 4 to 6 alternative-candidate acceptances that rule LA would not take; or recompute margin8 with the pinned solver in the stage-2 adapter and declare M8LO from it."
+  }
+ ],
+ "rechecks": [
+  "After the four minor edits recompute the spec sha256, the 43 pin rows and pins.json, regenerate fixtures MANIFEST.json (38 files) and re-run the gate-exact, FC8, FC11, FC19 and panel scripts against the final text; the SALT and the dry-run salt follow the spec sha256.",
+  "When stage 2 exists run B1 to B14 and UT1 to UT24 on dev0448 with the dry-run salt, rebuild twice and compare hashes; run UT23 on synthetic M8LO groups and the FC18 perturbation runs through receiver_m8.py (FC18 solver reproduction was not re-run by me); add the receiver_m8.py sha256 to 3.5 and pins.json.",
+  "Run B16 and B17 on the temporary git repository of 13.1 item 5 with a synthetic Amendment 1: the git log --first-parent --reverse -G regex and the merge-base --is-ancestor commands have never run on a history that holds an amendment (the spec says so at line 1319).",
+  "Not re-run by me and worth one independent pass at freeze: FC1 to FC6, FC9, FC10, FC12, FC13 (real-gate S versus C, level history, selection on dev0448, floor levels), FC14 solver timing, FC15 keyed_listen equality, FC17 import closure.",
+  "sources.json lists throwaway scripts that refer to reviser scratch directories, so the fixtures are evidence but not regenerable by a third party; decide whether the frozen spec needs those scripts committed under examples/dec05/m1-capture/results/spec-evidence/listen/.",
+  "Second pass once ANALYSIS-SPEC.md and ROLE1-TRUTH-SPEC.md are final (both are uncommitted and revised in parallel): re-check the A2 sentence, the C-10 sentence, the Departures table rows and amendment numbers A-1 to A-7, section numbers 3.12, 3.6, 4.5, 4.9, 6.2, 6.5 and the field names rr_result and rr_sentence against L.",
+  "Provenance of the stored margin field of work/devsets/dev0448.npz and dev1246.npz is unexplained (it is neither margin8 nor margin5 of the pinned solver; it is never above margin5 in 481 of 502 span rows); it is harmless while no spec reads it, but must not be used as margin8 by the stage-2 dev adapter."
+ ],
+ "pending_audit": "25 inline markers in the exact string format [PENDING DECISION id: owner|Mythos|both], each id exactly once: A1 owner, A2 owner, A4 Mythos, A5 both, A14 owner, L1 both, L2 both, L3 both, L4 both, L5 owner, L6 owner, L7 owner, L8 both, L9 owner, L10 owner, L11 owner, L12 Mythos, L13 owner, X1 owner, X2 Mythos, X3 both, X4 owner, X5 both, X6 owner, X7 owner; the 25 rows of Appendix E (two tables) carry the same ids and the same who tokens, and every row has the question, the recommendation applied, the cost of each option and depends-on; the two stray lines that contain the word PENDING (line 13 and line 1384) are prose about the convention, not markers. Compared with the pending unions: all 25 equal consistency-stage1b where the id exists there (A5 and A14 are not in that union) and equal contract-check-stage1c except L2 and X5 (both in L, owner in the contract-check union and in the stage-1d brief, finding 3). First-use placement: A2, X1, L4, X3, A14, L2, L6, L12, L3, X5, L5, X6, L7, L11, A1, L13, X4, A4, X2, X7 and A5 are marked at or before their first use; L1 and L9 (first stated at lines 59-61, marked at lines 108 and 606) and L8 (first applied at line 96, marked at line 363) are not (finding 2). A15 (D3-10) is present in ANALYSIS-SPEC (0.2, 4.9 item 8, 6.4, table 8.5) and ROLE1-TRUTH-SPEC (3.1 and row A15 owner); L does not mention it and does not need a row, because L reads the report whose report_sha256 is in session-manifest.json, so a second report of a re-analysed block is never read. Nothing silently decided that I found: N_BUILD_MIN, void limit, E_TARGET, RE_MIN, N_C_MIN, TOL, P_MAX, the gate values and the Amendment 1 scope are each in a marked row or fixed with a stated reason.",
+ "escalate": [
+  "Owner and Mythos decisions L1 to L13, A1, A2, A4, A5, A14 and X1 to X7 stay open by design; those that change numbers are A1 (cutoff 4.0 s versus 3.5 s changes S, C, E and the SALT), L2 (size of the E half and the plan amendment A-4), L5 (one amendment of gate values after the pilot), L7 (TOL 1 versus 2), X5 (literal protocol 2 and plan 8 wording: honest listener passes all gates 0.842 versus 0.443) and L1/L9 (N_C_MIN = 20 makes condition 2 often NOT_MEASURED on TCX- and HQ-heavy music).",
+  "Orchestrator: choose the who token of L2 and X5 (owner in the brief and the contract-check union, both in L and the stage-1b union) and make the two unions agree before the freeze commit.",
+  "Orchestrator: the dev-set margin premise (finding 4) is a wording fix, but the stage-2 adapter must not read the stored margin field as margin8; decide whether to recompute margin8 on dev data with the pinned solver.",
+  "Orchestrator: this spec, ANALYSIS-SPEC.md, ROLE1-TRUTH-SPEC.md, the fixtures and pins.json are uncommitted on branch claude/tender-bell-x2xnof; stage 2 (generator, scorer, receiver_m8.py, tests UT1 to UT24, checks B1 to B18, dry-run kit, B15 to B18 exercise) does not exist; freeze needs both plus a second pass over the siblings once they are final."
+ ],
+ "evidence_file": "/tmp/claude-0/s/620788846405/scratchpad/rr1d-listen/EVIDENCE.txt"
+}

@@ -1,0 +1,250 @@
+{
+ "A_hq_short_would_be_dropped_without_reservation": {
+  "a_p": {
+   "b1|3205|2026-12-06T18:00:00Z": 4,
+   "b1|6140|2026-12-06T18:00:00Z": 4,
+   "b1|6140|2026-12-06T19:30:00Z": 3,
+   "b2|3205|2026-12-07T18:00:00Z": 3,
+   "b2|6140|2026-12-07T18:00:00Z": 3,
+   "b2|6140|2026-12-07T21:00:00Z": 3
+  },
+  "input": [
+   {
+    "block": "b1",
+    "khz": 6140,
+    "label": "music-TCX-heavy",
+    "minutes": 60,
+    "n_p": 9,
+    "start_utc": "2026-12-06T18:00:00Z"
+   },
+   {
+    "block": "b1",
+    "khz": 3205,
+    "label": "music-TCX-heavy",
+    "minutes": 55,
+    "n_p": 8,
+    "start_utc": "2026-12-06T18:00:00Z"
+   },
+   {
+    "block": "b1",
+    "khz": 6140,
+    "label": "music-mixed",
+    "minutes": 50,
+    "n_p": 7,
+    "start_utc": "2026-12-06T19:30:00Z"
+   },
+   {
+    "block": "b2",
+    "khz": 6140,
+    "label": "music-TCX-heavy",
+    "minutes": 45,
+    "n_p": 6,
+    "start_utc": "2026-12-07T18:00:00Z"
+   },
+   {
+    "block": "b2",
+    "khz": 3205,
+    "label": "music-mixed",
+    "minutes": 40,
+    "n_p": 6,
+    "start_utc": "2026-12-07T18:00:00Z"
+   },
+   {
+    "block": "b2",
+    "khz": 6140,
+    "label": "music-TCX-heavy",
+    "minutes": 35,
+    "n_p": 5,
+    "start_utc": "2026-12-07T19:00:00Z"
+   },
+   {
+    "block": "b2",
+    "khz": 6140,
+    "label": "music-TCX-heavy",
+    "minutes": 30,
+    "n_p": 5,
+    "start_utc": "2026-12-07T20:00:00Z"
+   },
+   {
+    "block": "b2",
+    "khz": 6140,
+    "label": "music-HQ-heavy",
+    "minutes": 10,
+    "n_p": 3,
+    "start_utc": "2026-12-07T21:00:00Z"
+   }
+  ],
+  "total": 20,
+  "unused": [
+   {
+    "key": [
+     "b2",
+     6140,
+     "2026-12-07T19:00:00Z"
+    ],
+    "reason": "beyond_P_MAX"
+   },
+   {
+    "key": [
+     "b2",
+     6140,
+     "2026-12-07T20:00:00Z"
+    ],
+    "reason": "beyond_P_MAX"
+   }
+  ],
+  "used_in_order": [
+   [
+    "b1",
+    6140,
+    "2026-12-06T18:00:00Z"
+   ],
+   [
+    "b1",
+    3205,
+    "2026-12-06T18:00:00Z"
+   ],
+   [
+    "b1",
+    6140,
+    "2026-12-06T19:30:00Z"
+   ],
+   [
+    "b2",
+    6140,
+    "2026-12-07T18:00:00Z"
+   ],
+   [
+    "b2",
+    3205,
+    "2026-12-07T18:00:00Z"
+   ],
+   [
+    "b2",
+    6140,
+    "2026-12-07T21:00:00Z"
+   ]
+  ]
+ },
+ "B_thin_and_empty": {
+  "a_p": {
+   "b1|6140|2026-12-06T18:00:00Z": 2,
+   "b1|6140|2026-12-06T19:00:00Z": 1,
+   "b2|6140|2026-12-07T18:00:00Z": 8
+  },
+  "input": [
+   {
+    "block": "b1",
+    "khz": 6140,
+    "label": "music-TCX-heavy",
+    "minutes": 20,
+    "n_p": 2,
+    "start_utc": "2026-12-06T18:00:00Z"
+   },
+   {
+    "block": "b1",
+    "khz": 6140,
+    "label": "music-HQ-heavy",
+    "minutes": 10,
+    "n_p": 1,
+    "start_utc": "2026-12-06T19:00:00Z"
+   },
+   {
+    "block": "b1",
+    "khz": 6140,
+    "label": "music-mixed",
+    "minutes": 10,
+    "n_p": 0,
+    "start_utc": "2026-12-06T20:00:00Z"
+   },
+   {
+    "block": "b2",
+    "khz": 6140,
+    "label": "music-TCX-heavy",
+    "minutes": 30,
+    "n_p": 11,
+    "start_utc": "2026-12-07T18:00:00Z"
+   }
+  ],
+  "total": 11,
+  "unused": [
+   {
+    "key": [
+     "b1",
+     6140,
+     "2026-12-06T20:00:00Z"
+    ],
+    "reason": "no_selectable_window"
+   }
+  ],
+  "used_in_order": [
+   [
+    "b2",
+    6140,
+    "2026-12-07T18:00:00Z"
+   ],
+   [
+    "b1",
+    6140,
+    "2026-12-06T18:00:00Z"
+   ],
+   [
+    "b1",
+    6140,
+    "2026-12-06T19:00:00Z"
+   ]
+  ]
+ },
+ "C_three_programmes": {
+  "a_p": {
+   "b1|6140|2026-12-06T18:00:00Z": 8,
+   "b1|6140|2026-12-06T19:00:00Z": 4,
+   "b2|6140|2026-12-07T18:00:00Z": 8
+  },
+  "input": [
+   {
+    "block": "b1",
+    "khz": 6140,
+    "label": "music-TCX-heavy",
+    "minutes": 30,
+    "n_p": 9,
+    "start_utc": "2026-12-06T18:00:00Z"
+   },
+   {
+    "block": "b1",
+    "khz": 6140,
+    "label": "music-HQ-heavy",
+    "minutes": 15,
+    "n_p": 4,
+    "start_utc": "2026-12-06T19:00:00Z"
+   },
+   {
+    "block": "b2",
+    "khz": 6140,
+    "label": "music-mixed",
+    "minutes": 20,
+    "n_p": 12,
+    "start_utc": "2026-12-07T18:00:00Z"
+   }
+  ],
+  "total": 20,
+  "unused": [],
+  "used_in_order": [
+   [
+    "b1",
+    6140,
+    "2026-12-06T18:00:00Z"
+   ],
+   [
+    "b2",
+    6140,
+    "2026-12-07T18:00:00Z"
+   ],
+   [
+    "b1",
+    6140,
+    "2026-12-06T19:00:00Z"
+   ]
+  ]
+ }
+}

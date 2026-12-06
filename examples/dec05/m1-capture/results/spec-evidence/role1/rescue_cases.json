@@ -1,0 +1,190 @@
+{
+ "cases": [
+  {
+   "accepted": false,
+   "alt_choice": 2,
+   "choice": -1,
+   "counter": 1001,
+   "expected_rescue": 1,
+   "margin5": 7.25,
+   "margin5_float32": 7.25,
+   "name": "rescue_plain",
+   "note": "top candidate failed, alternative 2 passes, margin5 above 5.0: a rescue"
+  },
+  {
+   "accepted": false,
+   "alt_choice": 1,
+   "choice": -1,
+   "counter": 1002,
+   "expected_rescue": 1,
+   "margin5": 5.0,
+   "margin5_float32": 5.0,
+   "name": "rescue_at_threshold",
+   "note": "margin5 exactly 5.0 on the float32 value: a rescue (test is >=)"
+  },
+  {
+   "accepted": false,
+   "alt_choice": 5,
+   "choice": -1,
+   "counter": 1003,
+   "expected_rescue": 1,
+   "margin5": 5.000000476837158,
+   "margin5_float32": 5.000000476837158,
+   "name": "rescue_just_above",
+   "note": "float32 just above 5.0"
+  },
+  {
+   "accepted": false,
+   "alt_choice": 3,
+   "choice": -1,
+   "counter": 1004,
+   "expected_rescue": 0,
+   "margin5": 4.999999523162842,
+   "margin5_float32": 4.999999523162842,
+   "name": "no_rescue_just_below",
+   "note": "float32 just below 5.0 (4.9999995): not a rescue"
+  },
+  {
+   "accepted": false,
+   "alt_choice": 3,
+   "choice": -1,
+   "counter": 1005,
+   "expected_rescue": 1,
+   "margin5": 4.9999999,
+   "margin5_float32": 5.0,
+   "name": "rescue_float64_literal_rounds_up",
+   "note": "the float64 literal 4.9999999 is below 5.0 but its float32 value is 5.0: the test is on the float32 value, so a rescue"
+  },
+  {
+   "accepted": false,
+   "alt_choice": -1,
+   "choice": -1,
+   "counter": 1006,
+   "expected_rescue": 0,
+   "margin5": 9.5,
+   "margin5_float32": 9.5,
+   "name": "no_rescue_alt_minus1",
+   "note": "no alternative passes: choice -1 but alt_choice -1"
+  },
+  {
+   "accepted": false,
+   "alt_choice": 4,
+   "choice": -1,
+   "counter": 1007,
+   "expected_rescue": 0,
+   "margin5": 0.04,
+   "margin5_float32": 0.03999999910593033,
+   "name": "no_rescue_low_margin",
+   "note": "the real shape of counter 44407245 (alt_choice 3, margin5 0.0438): not a rescue"
+  },
+  {
+   "accepted": true,
+   "alt_choice": -1,
+   "choice": 0,
+   "counter": 1008,
+   "expected_rescue": 0,
+   "margin5": 12.5,
+   "margin5_float32": 12.5,
+   "name": "accepted_not_rescue",
+   "note": "top candidate passed: choice 0, accepted"
+  },
+  {
+   "accepted": false,
+   "alt_choice": 2,
+   "choice": 0,
+   "counter": 1009,
+   "expected_rescue": 0,
+   "margin5": 3.0,
+   "margin5_float32": 3.0,
+   "name": "choice0_low_margin",
+   "note": "top candidate passed the audit but margin5 < 5.0: not accepted, choice 0, not a rescue even with alt_choice 2"
+  }
+ ],
+ "description": "Rule LA rescue cases for test TS12 (spec 1.2, 6.10): rescue = 1 iff choice == -1 and alt_choice >= 1 and margin5 >= ACCEPT_MARGIN (5.0), tested on the float32 value of margin5 (ANALYSIS-SPEC 3.6 item 4 and 6.2). cases hold synthetic rows and the expected rescue; legacy_files hold rows that refuse the frequency-block with reason legacy_choice; stored_field_mismatch holds the row of the anomaly rescue_field_mismatch; real_dec4merged is the count on the 552 complete groups of the merged Dec-4 pair (column choice_field of regression.json, from keys_dec4merged.csv). Synthetic counters are not real counters.",
+ "float32_above_5": 5.000000476837158,
+ "float32_below_5": 4.999999523162842,
+ "legacy_files": [
+  {
+   "accepted": true,
+   "alt_choice": -1,
+   "choice": 2,
+   "counter": 2001,
+   "expected_refusal": "legacy_choice",
+   "margin5": 9.0,
+   "name": "legacy_choice_gt0",
+   "note": "batch-harness meaning of choice (the accepted candidate rank): the frequency-block is refused"
+  },
+  {
+   "accepted": true,
+   "alt_choice": 1,
+   "choice": -1,
+   "counter": 2002,
+   "expected_refusal": "legacy_choice",
+   "margin5": 9.0,
+   "name": "legacy_accepted_choice_minus1",
+   "note": "accepted true with choice -1 cannot be written by rule LA"
+  },
+  {
+   "accepted": false,
+   "alt_choice": -1,
+   "choice": 1,
+   "counter": 2003,
+   "expected_refusal": "legacy_choice",
+   "margin5": 2.0,
+   "name": "legacy_choice_gt0_not_accepted",
+   "note": "any row with choice > 0 makes the file a legacy file"
+  }
+ ],
+ "real_dec4merged": {
+  "accepted": 506,
+  "accepted_choice_0": 506,
+  "alt_choice_ge1": 1,
+  "choice_0": 548,
+  "choice_gt0": 0,
+  "choice_minus1": 4,
+  "choice_minus1_rows": [
+   {
+    "accepted": false,
+    "alt_choice": -1,
+    "counter": 44406142,
+    "margin5": 0.973311185836792
+   },
+   {
+    "accepted": false,
+    "alt_choice": -1,
+    "counter": 44406809,
+    "margin5": 0.2973693013191223
+   },
+   {
+    "accepted": false,
+    "alt_choice": -1,
+    "counter": 44407005,
+    "margin5": 0.36270591616630554
+   },
+   {
+    "accepted": false,
+    "alt_choice": 3,
+    "counter": 44407245,
+    "margin5": 0.043829113245010376
+   }
+  ],
+  "mixed_rx": [
+   44406706
+  ],
+  "rescue": [],
+  "rescue_count": 0,
+  "rows": 552
+ },
+ "stored_field_mismatch": {
+  "alt_choice": -1,
+  "choice": 0,
+  "counter": 3001,
+  "expected_anomaly": "rescue_field_mismatch",
+  "expected_count_used": 1,
+  "margin5": 9.0,
+  "name": "stored_rescue_differs_from_rule",
+  "note": "the stored field is the count; no status changes",
+  "recomputed_rescue": 0,
+  "stored_rescue": 1
+ }
+}

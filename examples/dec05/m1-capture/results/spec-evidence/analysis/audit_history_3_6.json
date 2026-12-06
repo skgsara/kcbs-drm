@@ -1,0 +1,69 @@
+{
+ "cells": {
+  "edo-6140-20261204T220757Z": {
+   "complete": 341,
+   "decisions_differ": 1,
+   "examples": [
+    {
+     "batch_choice_accepted": [
+      1,
+      true
+     ],
+     "counter": 44406886,
+     "flags_batch": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "flags_percand": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "flags_pergroup": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "margin5": 39.36918880790472,
+     "percand_choice_accepted": [
+      0,
+      true
+     ],
+     "pergroup_choice_accepted": [
+      0,
+      true
+     ]
+    }
+   ],
+   "flag_vectors_differ_batch_vs_percand": 1,
+   "flag_vectors_differ_batch_vs_pergroup": 1,
+   "harness_matches_reference": true,
+   "pergroup_vs_percand_flag_vectors_differ": 0
+  },
+  "jl1edu-6140-20261204T220059Z": {
+   "complete": 249,
+   "decisions_differ": 0,
+   "examples": [],
+   "flag_vectors_differ_batch_vs_percand": 0,
+   "flag_vectors_differ_batch_vs_pergroup": 0,
+   "harness_matches_reference": true,
+   "pergroup_vs_percand_flag_vectors_differ": 0
+  }
+ },
+ "note": "batch = one role0_flags call over all candidates of all groups of the file (the keyed_listen harness); pergroup = one call per group; percand = one call per (group, candidate); complete groups only; harness_matches_reference means the batch decision equals the stored keys.npz choice and accepted for every complete group",
+ "total": {
+  "complete": 590,
+  "differ": 1,
+  "pergroup_vs_percand": 0
+ }
+}
