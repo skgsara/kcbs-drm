@@ -5,16 +5,17 @@
   "scripts/group_key_audit.py": "595ec3b2c2965a975f1bb3e0a1ea10c1504ab3dd9dcdb22672aafd328918c2f6",
   "scripts/group_store.py": "43d2658100adfe4e7a715f9b4253d497ffea2796f53cf16fd9625aa6f8dade55",
   "scripts/group_text_keys.py": "104c501358cec749abf3ff2b2a585662363a4648915e9846360def97146e7b6e",
-  "scripts/keyed_listen.py": "6572edd3eabed863379211e28a82b24bf550a7f40e6efd6e665360a22e60d6a7",
-  "work/evs_traced/EVS_dec_traced": "7d3027dbee47b36ac668b0adadbdf449086929be3055db3a0461df1b06f834ce"
+  "scripts/keyed_listen.py": "6572edd3eabed863379211e28a82b24bf550a7f40e6efd6e665360a22e60d6a7"
  },
  "info_only": {
   "build/apply_kcbs_patch.py": "2870790c4a6ec122a480c290c6e381c734f71ac480d76ab2335f128a94a8bdd9",
   "build/dream-src/dream": "48a9ab710c30291c214a93d5efc33c8d80e43e58396da3deac6549f2d37ce631",
   "scripts/receive_drm_iq.py": "e810ccc1a4f8261e4454611f997d8cb63dc338887841c8cca0f88c649d7301f0",
   "scripts/record_ubersdr_iq.py": "fb2c2a542b6be2de5bd3fa054202a7ab394ef58220a0828d4230462903f9091d",
-  "work/evs_gcc_independent/EVS_dec": "3e81f98289a5083dbacb93ffb23524519974d5a68083f31d0d823c05ede60872"
+  "work/evs_gcc_independent/EVS_dec": "3e81f98289a5083dbacb93ffb23524519974d5a68083f31d0d823c05ede60872",
+  "work/evs_traced/EVS_dec_traced": "7d3027dbee47b36ac668b0adadbdf449086929be3055db3a0461df1b06f834ce",
+  "work/evs_traced/decoder_traced.c": "fc6495f10d27cdda2e3b0a6609928c056cc412009f657fe0d83af30df9b6e556"
  },
- "note": "hard pins are the modules the driver imports or runs in the analysis itself; info_only hashes are printed in report.json and never refuse a run (the canary decides for the cold pass and the timing pass)",
+ "note": "hard pins are the files the analysis itself imports or runs; info_only hashes (the Dream binary, the cold-pass scripts and the two audit decoder files, binary and C source of the TRACED decoder, which are gitignored build products) are printed in report.json and never refuse a run: the canary (cold pass, timing pass, 17-group audit canary) decides",
  "verified_utc": "2026-12-05"
 }

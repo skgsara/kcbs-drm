@@ -15,8 +15,11 @@
   60
  ],
  "block": {
+  "S1_idle": 0,
+  "S1_m8": 495,
   "accepted": 506,
-  "audit_fail": 3,
+  "alt_pass": 1,
+  "audit_fail": 4,
   "choice_hist": [
    548,
    0,
@@ -59,15 +62,16 @@
    0
   ],
   "idle": 0,
-  "margin_fail": 43,
+  "margin_fail": 42,
   "n": 552,
   "prev_used": 416,
+  "rescue": 0,
   "share20": 133
  },
  "labels": {
   "speech": {
    "Waf": [
-    180,
+    240,
     0,
     0,
     0
@@ -79,7 +83,7 @@
     0
    ],
    "Wmf": [
-    2505,
+    2445,
     75,
     0,
     0
@@ -91,16 +95,19 @@
     0
    ],
    "accepted": 506,
-   "audit_fail": 3,
-   "margin_fail": 43,
+   "audit_fail": 4,
+   "margin_fail": 42,
    "n": 552,
    "windows": 6
   }
  },
- "note": "margins are float32 as stored by solve_and_audit; idle groups would count in bin 13 and in share20 (none here)",
+ "note": "margins are float32 as stored by solve_and_audit; idle groups would count in bin 13 and in share20 (none here); audit_fail = the TOP candidate failed the isolated role-0 audit (LA); choice_hist = offline first passing candidate 0..5 then none (alternatives audited offline for the rescue line only)",
  "windows": {
   "2026-12-04T22:00:00Z": {
+   "S1_idle": 0,
+   "S1_m8": 64,
    "accepted": 65,
+   "alt_pass": 0,
    "audit_fail": 1,
    "choice_hist": [
     70,
@@ -148,10 +155,14 @@
    "margin_fail": 5,
    "n": 71,
    "prev_used": 59,
+   "rescue": 0,
    "share20": 18
   },
   "2026-12-04T22:05:00Z": {
+   "S1_idle": 0,
+   "S1_m8": 69,
    "accepted": 72,
+   "alt_pass": 0,
    "audit_fail": 0,
    "choice_hist": [
     85,
@@ -199,10 +210,14 @@
    "margin_fail": 13,
    "n": 85,
    "prev_used": 64,
+   "rescue": 0,
    "share20": 19
   },
   "2026-12-04T22:10:00Z": {
+   "S1_idle": 0,
+   "S1_m8": 74,
    "accepted": 75,
+   "alt_pass": 0,
    "audit_fail": 0,
    "choice_hist": [
     82,
@@ -250,10 +265,14 @@
    "margin_fail": 7,
    "n": 82,
    "prev_used": 53,
+   "rescue": 0,
    "share20": 16
   },
   "2026-12-04T22:15:00Z": {
+   "S1_idle": 0,
+   "S1_m8": 110,
    "accepted": 112,
+   "alt_pass": 0,
    "audit_fail": 2,
    "choice_hist": [
     119,
@@ -301,11 +320,15 @@
    "margin_fail": 7,
    "n": 121,
    "prev_used": 85,
+   "rescue": 0,
    "share20": 33
   },
   "2026-12-04T22:20:00Z": {
+   "S1_idle": 0,
+   "S1_m8": 128,
    "accepted": 131,
-   "audit_fail": 0,
+   "alt_pass": 1,
+   "audit_fail": 1,
    "choice_hist": [
     140,
     0,
@@ -349,13 +372,17 @@
    ],
    "idle": 0,
    "label": "speech",
-   "margin_fail": 10,
+   "margin_fail": 9,
    "n": 141,
    "prev_used": 115,
+   "rescue": 0,
    "share20": 34
   },
   "2026-12-04T22:25:00Z": {
+   "S1_idle": 0,
+   "S1_m8": 50,
    "accepted": 51,
+   "alt_pass": 0,
    "audit_fail": 0,
    "choice_hist": [
     52,
@@ -403,6 +430,7 @@
    "margin_fail": 1,
    "n": 52,
    "prev_used": 40,
+   "rescue": 0,
    "share20": 13
   }
  }

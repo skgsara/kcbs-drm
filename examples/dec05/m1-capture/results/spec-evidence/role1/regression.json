@@ -1,5 +1,5 @@
 {
- "description": "ROLE1-TRUTH-SPEC revision 1, section 7.1 and 7.4 regression numbers. summary_new = spec rules (cluster id masks bit 7 of record byte 0; precedence I V W Uc U NF D N); summary_masked_dfirst = same with D before NF (shows the precedence change alone moves nothing); summary_stage1 = the stage-1 rules (unmasked id, D before NF) on the same keys. Percent fields (*_pct_up) are 100 x value rounded UP to two decimals (A.up2).",
+ "description": "ROLE1-TRUTH-SPEC revision 2, sections 7.1 and 7.4 regression numbers. summary_new = spec rules (cluster id masks bit 7 of record byte 0; precedence I V W Uc U NF D N; audited population accepted AND choice 0); summary_masked_dfirst = same with D before NF (shows the precedence change alone moves nothing); summary_stage1 = the stage-1 rules (unmasked id, D before NF) on the same keys. Percent fields (*_pct_up) are 100 x value rounded UP to two decimals (ceil(v x 10000 - 1e-9) / 100). span12_15 counts, per set, V groups and failing groups (W, Uc, U) that have or lack a block fully inside a parsed record (3.4).",
  "sets": {
   "dec4merged": {
    "alignments": {
@@ -180,6 +180,11 @@
     "mean_groups_per_cluster": 3.7564102564102564,
     "n": 293,
     "span_groups": 1239
+   },
+   "span12_15": {
+    "V_without": 0,
+    "fail_with": 5,
+    "fail_without": 0
    },
    "status_changes_new_vs_masked_dfirst": [],
    "summary_masked_dfirst": {
@@ -408,6 +413,48 @@
      "ub_group_cons_pct_up": 72.87,
      "x_adj": 2,
      "x_cons": 2
+    }
+   },
+   "words_by_stratum": {
+    "M8HI": {
+     "groups": 495,
+     "r0_acelp": 7262,
+     "r0_e8f7": 0,
+     "r0_hq": 132,
+     "r0_tcx20": 31,
+     "r1_acelp": 7263,
+     "r1_e8f7": 0,
+     "r1_hq": 130,
+     "r1_tcx20": 32,
+     "r2_acelp": 7265,
+     "r2_e8f7": 0,
+     "r2_hq": 130,
+     "r2_tcx20": 30,
+     "r3_acelp": 7259,
+     "r3_e8f7": 0,
+     "r3_hq": 137,
+     "r3_tcx20": 29,
+     "words": 29700
+    },
+    "M8LO": {
+     "groups": 11,
+     "r0_acelp": 161,
+     "r0_e8f7": 0,
+     "r0_hq": 4,
+     "r0_tcx20": 0,
+     "r1_acelp": 161,
+     "r1_e8f7": 0,
+     "r1_hq": 4,
+     "r1_tcx20": 0,
+     "r2_acelp": 160,
+     "r2_e8f7": 0,
+     "r2_hq": 5,
+     "r2_tcx20": 0,
+     "r3_acelp": 160,
+     "r3_e8f7": 0,
+     "r3_hq": 5,
+     "r3_tcx20": 0,
+     "words": 660
     }
    }
   },
@@ -685,6 +732,11 @@
     "n": 983,
     "span_groups": 1364
    },
+   "span12_15": {
+    "V_without": 0,
+    "fail_with": 10,
+    "fail_without": 0
+   },
    "status_changes_new_vs_masked_dfirst": [],
    "summary_masked_dfirst": {
     "M8HI": {
@@ -913,6 +965,48 @@
      "x_adj": 2,
      "x_cons": 2
     }
+   },
+   "words_by_stratum": {
+    "M8HI": {
+     "groups": 1163,
+     "r0_acelp": 2994,
+     "r0_e8f7": 0,
+     "r0_hq": 6024,
+     "r0_tcx20": 8427,
+     "r1_acelp": 2989,
+     "r1_e8f7": 0,
+     "r1_hq": 6023,
+     "r1_tcx20": 8433,
+     "r2_acelp": 2991,
+     "r2_e8f7": 0,
+     "r2_hq": 6006,
+     "r2_tcx20": 8448,
+     "r3_acelp": 2984,
+     "r3_e8f7": 0,
+     "r3_hq": 6021,
+     "r3_tcx20": 8440,
+     "words": 69780
+    },
+    "M8LO": {
+     "groups": 20,
+     "r0_acelp": 65,
+     "r0_e8f7": 0,
+     "r0_hq": 57,
+     "r0_tcx20": 178,
+     "r1_acelp": 63,
+     "r1_e8f7": 0,
+     "r1_hq": 59,
+     "r1_tcx20": 178,
+     "r2_acelp": 62,
+     "r2_e8f7": 0,
+     "r2_hq": 56,
+     "r2_tcx20": 182,
+     "r3_acelp": 64,
+     "r3_e8f7": 0,
+     "r3_hq": 56,
+     "r3_tcx20": 180,
+     "words": 1200
+    }
    }
   },
   "dev1246": {
@@ -1076,6 +1170,11 @@
     "mean_groups_per_cluster": 6.021739130434782,
     "n": 554,
     "span_groups": 680
+   },
+   "span12_15": {
+    "V_without": 0,
+    "fail_with": 2,
+    "fail_without": 0
    },
    "status_changes_new_vs_masked_dfirst": [],
    "summary_masked_dfirst": {
@@ -1304,6 +1403,48 @@
      "ub_group_cons_pct_up": 47.07,
      "x_adj": 1,
      "x_cons": 1
+    }
+   },
+   "words_by_stratum": {
+    "M8HI": {
+     "groups": 610,
+     "r0_acelp": 4322,
+     "r0_e8f7": 3,
+     "r0_hq": 2525,
+     "r0_tcx20": 2269,
+     "r1_acelp": 4320,
+     "r1_e8f7": 1,
+     "r1_hq": 2509,
+     "r1_tcx20": 2288,
+     "r2_acelp": 4321,
+     "r2_e8f7": 1,
+     "r2_hq": 2510,
+     "r2_tcx20": 2286,
+     "r3_acelp": 4320,
+     "r3_e8f7": 1,
+     "r3_hq": 2508,
+     "r3_tcx20": 2289,
+     "words": 36600
+    },
+    "M8LO": {
+     "groups": 12,
+     "r0_acelp": 115,
+     "r0_e8f7": 0,
+     "r0_hq": 46,
+     "r0_tcx20": 19,
+     "r1_acelp": 117,
+     "r1_e8f7": 0,
+     "r1_hq": 44,
+     "r1_tcx20": 19,
+     "r2_acelp": 117,
+     "r2_e8f7": 0,
+     "r2_hq": 44,
+     "r2_tcx20": 19,
+     "r3_acelp": 116,
+     "r3_e8f7": 0,
+     "r3_hq": 44,
+     "r3_tcx20": 20,
+     "words": 720
     }
    }
   }

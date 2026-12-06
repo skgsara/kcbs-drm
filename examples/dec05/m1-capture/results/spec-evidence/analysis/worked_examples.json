@@ -123,5 +123,15 @@
    "margin5": "6.708065509796143"
   }
  },
+ "example_LA_alternative_pass": {
+  "accepted": false,
+  "alt_choice": 3,
+  "choice": -1,
+  "counter": 44407245,
+  "margin5": "0.043829113245010376",
+  "note": "top candidate fails the isolated role-0 audit; candidate 3 would pass, but margin5 0.0438 < 5.0, so the batch fallback would not have accepted it either",
+  "rescue": false,
+  "source": "pair run (jl1edu 22:00:59 + edo 22:07:57), complete_in group, context per 3.5"
+ },
  "receipt_map": "K2 (receipt-linear), integer ns"
 }

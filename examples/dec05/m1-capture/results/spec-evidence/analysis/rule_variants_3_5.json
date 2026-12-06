@@ -16,6 +16,7 @@
  "complete_per_cell": [
   {
    "accepted": 225,
+   "accepted_fallback": 225,
    "both": 225,
    "both_diff": [
     [
@@ -30,10 +31,12 @@
    "margin_equal": 228,
    "only_ref": [],
    "only_variant": [],
+   "rescue": [],
    "same_set": 249
   },
   {
    "accepted": 319,
+   "accepted_fallback": 319,
    "both": 318,
    "both_diff": [
     [
@@ -58,10 +61,12 @@
    "only_variant": [
     44406761
    ],
+   "rescue": [],
    "same_set": 340
   },
   {
    "accepted": 78,
+   "accepted_fallback": 78,
    "both": 78,
    "both_diff": [],
    "both_ks0_10": 78,
@@ -69,10 +74,12 @@
    "margin_equal": 80,
    "only_ref": [],
    "only_variant": [],
+   "rescue": [],
    "same_set": 86
   },
   {
    "accepted": 53,
+   "accepted_fallback": 53,
    "both": 53,
    "both_diff": [],
    "both_ks0_10": 53,
@@ -82,10 +89,12 @@
     44407214
    ],
    "only_variant": [],
+   "rescue": [],
    "same_set": 58
   },
   {
    "accepted": 18,
+   "accepted_fallback": 18,
    "both": 18,
    "both_diff": [],
    "both_ks0_10": 18,
@@ -93,10 +102,13 @@
    "margin_equal": 21,
    "only_ref": [],
    "only_variant": [],
+   "rescue": [],
    "same_set": 22
   }
  ],
+ "note": "reference is the stored batch (keyed_listen, accepts the first audit-passing candidate); every variant is the LA rule with the context named in rule_definitions",
  "rule_definitions": {
+  "LA": "every variant here decides with the LA rule: the top candidate must pass the isolated role-0 audit and margin5 >= ACCEPT_MARGIN (or idle); alternatives are audited only to count the old fallback (accepted_with_old_fallback) and rescue_groups",
   "batchfull": "prev_unit and next_unit as keyed_listen.py (batch context)",
   "batchrule": "c-1 with phase 2 present, pass-1 on its present mask",
   "chain": "prev_unit from the final causal result of c-1",
@@ -105,7 +117,7 @@
  },
  "rules": {
   "batchfull": {
-   "accept_set_equal_to_batch": 757,
+   "accept_set_equal_to_batch_as_stored": 757,
    "accepted": 693,
    "accepted_per_cell": [
     225,
@@ -114,6 +126,7 @@
     54,
     18
    ],
+   "accepted_with_old_fallback": 693,
    "both_accepted": 693,
    "key_differences": [
     [
@@ -128,10 +141,11 @@
    "ks16_identical": 692,
    "margin_equal_1e3": 757,
    "only_batch": [],
-   "only_variant": []
+   "only_variant": [],
+   "rescue_groups": []
   },
   "batchrule": {
-   "accept_set_equal_to_batch": 755,
+   "accept_set_equal_to_batch_as_stored": 755,
    "accepted": 693,
    "accepted_per_cell": [
     225,
@@ -140,6 +154,7 @@
     53,
     18
    ],
+   "accepted_with_old_fallback": 693,
    "both_accepted": 692,
    "key_differences": [
     [
@@ -171,10 +186,11 @@
    ],
    "only_variant": [
     44406761
-   ]
+   ],
+   "rescue_groups": []
   },
   "chain": {
-   "accept_set_equal_to_batch": 755,
+   "accept_set_equal_to_batch_as_stored": 755,
    "accepted": 693,
    "accepted_per_cell": [
     225,
@@ -183,6 +199,7 @@
     53,
     18
    ],
+   "accepted_with_old_fallback": 693,
    "both_accepted": 692,
    "key_differences": [
     [
@@ -214,10 +231,11 @@
    ],
    "only_variant": [
     44406761
-   ]
+   ],
+   "rescue_groups": []
   },
   "complete": {
-   "accept_set_equal_to_batch": 755,
+   "accept_set_equal_to_batch_as_stored": 755,
    "accepted": 693,
    "accepted_per_cell": [
     225,
@@ -226,6 +244,7 @@
     53,
     18
    ],
+   "accepted_with_old_fallback": 693,
    "both_accepted": 692,
    "key_differences": [
     [
@@ -257,10 +276,11 @@
    ],
    "only_variant": [
     44406761
-   ]
+   ],
+   "rescue_groups": []
   },
   "none": {
-   "accept_set_equal_to_batch": 754,
+   "accept_set_equal_to_batch_as_stored": 754,
    "accepted": 692,
    "accepted_per_cell": [
     224,
@@ -269,6 +289,7 @@
     53,
     18
    ],
+   "accepted_with_old_fallback": 692,
    "both_accepted": 691,
    "key_differences": [
     [
@@ -301,7 +322,8 @@
    ],
    "only_variant": [
     44406761
-   ]
+   ],
+   "rescue_groups": []
   }
  }
 }

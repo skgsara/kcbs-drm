@@ -1,0 +1,28 @@
+{
+ "what": "LSF stage (lsf_joint.py --roles 2,3, shipped v3 re-ranker) wall seconds from file modification times, development data dev0448, nice 10, one BLAS thread, other jobs sharing 4 cores; the stage seconds are differences of mtimes of live.npz and joint.npz",
+ "acelp_rich_slice": {
+  "source": "dev0448 slice, counters 43679422 + 77 groups (pert/h_base)",
+  "groups": 77,
+  "live_groups": 65,
+  "lsf_joint_s": 77.0,
+  "lsf_s_per_live_group": 1.185,
+  "lsf_records": 55,
+  "note": "the pitch stage failed on this slice (pitch_solve.py IndexError: too many indices for array, 1-dimensional); the LSF stage ran and is what the cost figure is about"
+ },
+ "span_579": {
+  "source": "dev0448 span, counters 43679422..43680000 (564 present groups, pert/h_span, perturbed keys, same cost as base)",
+  "groups": 564,
+  "live_groups": 502,
+  "lsf_joint_s": 157.1,
+  "lsf_s_per_live_group": 0.313,
+  "whole_chain_s": 187.0,
+  "whole_chain_s_per_live_group": 0.373
+ },
+ "reference_first_revision": {
+  "solver_s_per_live_group": 0.376,
+  "wall_total_s": 199.3,
+  "live_groups": 502
+ },
+ "ratio_acelp_rich_to_span_lsf": 3.79,
+ "cost_rule": "the LSF search cost scales with the number of ACELP roles to solve, so the cost per live group is stated as a range: about 0.3 to 0.4 s per live group on a mixed span and about 1.2 s per live group on an ACELP-rich slice; the budget in 7.4 uses the upper end"
+}

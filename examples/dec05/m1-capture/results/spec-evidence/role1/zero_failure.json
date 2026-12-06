@@ -1,6 +1,6 @@
 {
- "description": "One-sided exact 95 percent Clopper-Pearson upper bound u(x, N_c) = scipy.stats.beta.ppf(0.95, x+1, N_c-x), unrounded and rounded UP to two decimals (percent). Minimal N_c for a zero-failure bound: 5 percent 59, 3 percent 99, 2 percent 149, 1 percent 299, 0.5 percent 598.",
- "min_Nc": {
+ "description": "One-sided exact 95 percent Clopper-Pearson upper bound u(x, n) = scipy.stats.beta.ppf(0.95, x+1, n-x), unrounded and rounded UP to two decimals (percent). n is the group count n_crc for the headline (group level) and the text count N_c for the cluster sensitivity line; the function is the same. Smallest n for a zero-failure bound: 5 percent 59, 3 percent 99, 2 percent 149, 1 percent 299, 0.5 percent 598 (rows n = 58 and 298 show the step).",
+ "min_n": {
   "0.5": 598,
   "1": 299,
   "2": 149,
@@ -9,76 +9,94 @@
  },
  "rows": [
   {
-   "N_c": 59,
-   "x0": 0.04950760988822693,
-   "x0_pct_up": 4.96,
-   "x1": 0.0778979215188183,
-   "x1_pct_up": 7.79,
-   "x2": 0.102889162709954,
-   "x2_pct_up": 10.29
+   "bound": 0.0503393383304201,
+   "n": 58,
+   "pct_up": 5.04,
+   "x": 0
   },
   {
-   "N_c": 78,
-   "x0": 0.03767863420096847,
-   "x0_pct_up": 3.77,
-   "x1": 0.05937849206012715,
-   "x1_pct_up": 5.94,
-   "x2": 0.0785210890738215,
-   "x2_pct_up": 7.86
+   "bound": 0.04950760988822693,
+   "n": 59,
+   "pct_up": 4.96,
+   "x": 0
   },
   {
-   "N_c": 92,
-   "x0": 0.032037863175451715,
-   "x0_pct_up": 3.21,
-   "x1": 0.05052636087695896,
-   "x1_pct_up": 5.06,
-   "x2": 0.06685223491363022,
-   "x2_pct_up": 6.69
+   "bound": 0.03767863420096847,
+   "n": 78,
+   "pct_up": 3.77,
+   "x": 0
   },
   {
-   "N_c": 99,
-   "x0": 0.029806673773350886,
-   "x0_pct_up": 2.99,
-   "x1": 0.04702123972814064,
-   "x1_pct_up": 4.71,
-   "x2": 0.06222809568671874,
-   "x2_pct_up": 6.23
+   "bound": 0.032037863175451715,
+   "n": 92,
+   "pct_up": 3.21,
+   "x": 0
   },
   {
-   "N_c": 105,
-   "x0": 0.028127624003676396,
-   "x0_pct_up": 2.82,
-   "x1": 0.04438214017260865,
-   "x1_pct_up": 4.44,
-   "x2": 0.05874508650952865,
-   "x2_pct_up": 5.88
+   "bound": 0.029806673773350886,
+   "n": 99,
+   "pct_up": 2.99,
+   "x": 0
   },
   {
-   "N_c": 149,
-   "x0": 0.019904816220685073,
-   "x0_pct_up": 2.0,
-   "x1": 0.031440810148442036,
-   "x1_pct_up": 3.15,
-   "x2": 0.04164864793729947,
-   "x2_pct_up": 4.17
+   "bound": 0.028127624003676396,
+   "n": 105,
+   "pct_up": 2.82,
+   "x": 0
   },
   {
-   "N_c": 299,
-   "x0": 0.009969146792899267,
-   "x0_pct_up": 1.0,
-   "x1": 0.015766783127611372,
-   "x1_pct_up": 1.58,
-   "x2": 0.020905416104254625,
-   "x2_pct_up": 2.1
+   "bound": 0.019904816220685073,
+   "n": 149,
+   "pct_up": 2.0,
+   "x": 0
   },
   {
-   "N_c": 598,
-   "x0": 0.004997058694246506,
-   "x0_pct_up": 0.5,
-   "x1": 0.00790809456638542,
-   "x1_pct_up": 0.8,
-   "x2": 0.010490331950834113,
-   "x2_pct_up": 1.05
+   "bound": 0.010002432437677691,
+   "n": 298,
+   "pct_up": 1.01,
+   "x": 0
+  },
+  {
+   "bound": 0.009969146792899267,
+   "n": 299,
+   "pct_up": 1.0,
+   "x": 0
+  },
+  {
+   "bound": 0.004997058694246506,
+   "n": 598,
+   "pct_up": 0.5,
+   "x": 0
+  },
+  {
+   "bound": 0.0778979215188183,
+   "n": 59,
+   "pct_up": 7.79,
+   "x": 1
+  },
+  {
+   "bound": 0.05937849206012715,
+   "n": 78,
+   "pct_up": 5.94,
+   "x": 1
+  },
+  {
+   "bound": 0.05052636087695896,
+   "n": 92,
+   "pct_up": 5.06,
+   "x": 1
+  },
+  {
+   "bound": 0.04438214017260865,
+   "n": 105,
+   "pct_up": 4.44,
+   "x": 1
+  },
+  {
+   "bound": 0.015766783127611372,
+   "n": 299,
+   "pct_up": 1.58,
+   "x": 1
   }
  ]
 }

@@ -1,0 +1,20 @@
+{
+ "description": "Same-text M8 spread (spec 3.3): groups whose three blocks all lie fully inside crc_ok records of the same text (SHA-256 of R[2:L+2]) at the same offset 3g - s inside the record form a family; a family with at least 2 groups has spread = max(margin8) - min(margin8). Counts of families with spread above 1e-3.",
+ "sets": {
+  "dec4merged": {
+   "families_with_2plus": 11,
+   "max_spread": 4.244380317628384,
+   "spread_gt_1e3": 2
+  },
+  "dev0448": {
+   "families_with_2plus": 134,
+   "max_spread": 6.794569373130798,
+   "spread_gt_1e3": 34
+  },
+  "dev1246": {
+   "families_with_2plus": 0,
+   "max_spread": 0,
+   "spread_gt_1e3": 0
+  }
+ }
+}

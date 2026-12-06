@@ -17,3 +17,13 @@ numbers), `<spec>-rereview-stage1b.json` (+ `-evidence-stage1b.txt`), `consisten
 (+ `consistency-evidence-stage1b.txt`). Verdicts: all three "freeze with changes", no spec-level blocker; the
 consistency pass found 2 blockers (report.json interface; unowned protocol-7 role-0 codec-gate audit), 10 majors,
 14 minors, and a union of 42 pending decisions. The specs are still WIP: **re-reviewed, not frozen**.
+
+## Stage 1c (2026-12-05 to 2026-12-06, workflow wf_4e1a3233-d8e)
+
+Three revisers folded the 26 cross-spec consistency findings, the stage-1b re-review findings and the Mythos answers
+into the specs against one interface contract (v2, C-1..C-13); fresh reviewers re-checked each spec; a last agent
+checked the contract across the three. Files: `<spec>-reviser-report-stage1c.json`, `<spec>-rereview-stage1c.json`,
+`contract-check-stage1c.json`. Verdicts: all three "freeze with changes", no blocker; the contract check lists
+5 majors (rescue field `choice` versus `alt_choice`, `mixed_rx` definition, refusal granularity for an invalid or
+partial block, `EVS_dec_traced` pin status, the conceal-only half under-sampled while the session line can print
+PASS) and 14 minors, all text-level. The specs are still WIP: **re-reviewed twice, not frozen**.

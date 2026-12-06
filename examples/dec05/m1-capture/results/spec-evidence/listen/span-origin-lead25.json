@@ -1,0 +1,17 @@
+{
+ "c_origin": 43679448,
+ "c_start": 43679422,
+ "floor_s_window_samples_differing_shift_vs_pad": 214135,
+ "lead": 25,
+ "leading_groups_without_unit": 26,
+ "note": "SHIFT = the stream starts at the first transport counter c_origin (what keyed_timeline does; cut offset (c0 - c_origin) * 38400); PAD = lost frames written back to c_start (cut offset (c0 - c_start) * 38400). Measured: the S decode inside the window is sample-identical for the two (leading lost frames leave the decoder in its initial state), but FLOOR(S) drawn with the same seed differs, because slot i of the draw is slot i of the stream and the two streams start at different counters; the same holds for the E tick origin. Hence 7.1 step 2 fixes SHIFT and every index relative to c_origin. Window cut at the PAD offset inside the SHIFT stream is a different window.",
+ "span": "dev0448 counters 43679422..43679600 (first 25 counters have no admitted unit)",
+ "stream_groups_pad": 219,
+ "stream_groups_shift": 193,
+ "window_c0": 43679488,
+ "window_cut_at_c0_minus_c_start_inside_shift_stream_differs_from_correct_cut": true,
+ "window_frames": 480,
+ "window_frames_differing": 0,
+ "window_samples": 307200,
+ "window_samples_differing_shift_vs_pad": 0
+}

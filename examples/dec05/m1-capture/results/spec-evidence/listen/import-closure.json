@@ -1,0 +1,193 @@
+{
+ "what": "Repo modules loaded at run time (sys.modules) by the pinned chain, found with a sitecustomize hook that dumps every loaded file under the repo at process exit; interpreters as in 3.3; development data only",
+ "method": "PYTHONPATH=<hook dir> CLOSURE_OUT=<dir>; one JSON per process; also the script path itself",
+ "processes": [
+  {
+   "run": "solver_chain_and_driver (hidden_listen_v2.py on the 564-group dev0448 span, perturbed keys; hidden_listen_v2.py runs under 3.11, lsf_joint/pitch_solve/gain_solve under 3.13)",
+   "process": "gain_solve.py",
+   "python": "3.13.18",
+   "executable": "/usr/local/bin/python3",
+   "modules": [
+    "examples/dec03/gain-bytes/gain_solve.py",
+    "scripts/group_key_audit.py"
+   ]
+  },
+  {
+   "run": "solver_chain_and_driver (hidden_listen_v2.py on the 564-group dev0448 span, perturbed keys; hidden_listen_v2.py runs under 3.11, lsf_joint/pitch_solve/gain_solve under 3.13)",
+   "process": "hidden_listen_v2.py",
+   "python": "3.11.18",
+   "executable": "/home/user/kcbs-drm/work/venv311/bin/python",
+   "modules": [
+    "examples/dec03/live-v2/hidden_listen_v2.py",
+    "examples/dec03/live/hidden_listen.py",
+    "examples/dec03/syn/syn_listen.py",
+    "scripts/group_key_audit.py",
+    "scripts/group_store.py",
+    "scripts/group_text_keys.py",
+    "scripts/keyed_listen.py"
+   ]
+  },
+  {
+   "run": "solver_chain_and_driver (hidden_listen_v2.py on the 564-group dev0448 span, perturbed keys; hidden_listen_v2.py runs under 3.11, lsf_joint/pitch_solve/gain_solve under 3.13)",
+   "process": "lsf_joint.py",
+   "python": "3.13.18",
+   "executable": "/usr/local/bin/python3",
+   "modules": [
+    "examples/dec03/lsf-pair/lsf_joint.py",
+    "examples/dec03/lsf-pair/lsf_solve.py",
+    "examples/dec03/lsf-pair/lsf_sweep.py",
+    "examples/dec03/lsf-pair/rerank.py",
+    "scripts/group_key_audit.py",
+    "scripts/mask_method_params.py"
+   ]
+  },
+  {
+   "run": "solver_chain_and_driver (hidden_listen_v2.py on the 564-group dev0448 span, perturbed keys; hidden_listen_v2.py runs under 3.11, lsf_joint/pitch_solve/gain_solve under 3.13)",
+   "process": "mk_k3.py",
+   "python": "3.11.18",
+   "executable": "/home/user/kcbs-drm/work/venv311/bin/python",
+   "modules": [
+    "scripts/group_key_audit.py",
+    "scripts/group_store.py",
+    "scripts/group_text_keys.py",
+    "scripts/keyed_listen.py"
+   ]
+  },
+  {
+   "run": "solver_chain_and_driver (hidden_listen_v2.py on the 564-group dev0448 span, perturbed keys; hidden_listen_v2.py runs under 3.11, lsf_joint/pitch_solve/gain_solve under 3.13)",
+   "process": "pitch_solve.py",
+   "python": "3.13.18",
+   "executable": "/usr/local/bin/python3",
+   "modules": [
+    "examples/dec03/pitch-byte/pitch_dev2.py",
+    "examples/dec03/pitch-byte/pitch_solve.py"
+   ]
+  },
+  {
+   "run": "estimator path (projected_octets + MUS.render on 30 groups of dev0448, 3.11)",
+   "process": "e_closure.py",
+   "python": "3.11.18",
+   "executable": "/home/user/kcbs-drm/work/venv311/bin/python",
+   "modules": [
+    "scripts/build_evs_gcc_independent.py",
+    "scripts/check_evs_origin.py",
+    "scripts/compare_evs_group.py",
+    "scripts/estimate_kcbs_music.py",
+    "scripts/estimate_kcbs_speech.py",
+    "scripts/evs_direct_acoustics.py",
+    "scripts/evs_direct_tcx.py",
+    "scripts/group_key_audit.py",
+    "scripts/group_store.py",
+    "scripts/group_text_keys.py",
+    "scripts/kcbs_music_waveform.py",
+    "scripts/keyed_listen.py",
+    "scripts/project_evs_group.py",
+    "scripts/received_evs_packets.py",
+    "scripts/render_continuous.py",
+    "scripts/tail_fill_audit.py"
+   ]
+  }
+ ],
+ "union_of_loaded_repo_modules": [
+  "examples/dec03/gain-bytes/gain_solve.py",
+  "examples/dec03/live-v2/hidden_listen_v2.py",
+  "examples/dec03/live/hidden_listen.py",
+  "examples/dec03/lsf-pair/lsf_joint.py",
+  "examples/dec03/lsf-pair/lsf_solve.py",
+  "examples/dec03/lsf-pair/lsf_sweep.py",
+  "examples/dec03/lsf-pair/rerank.py",
+  "examples/dec03/pitch-byte/pitch_dev2.py",
+  "examples/dec03/pitch-byte/pitch_solve.py",
+  "examples/dec03/syn/syn_listen.py",
+  "scripts/build_evs_gcc_independent.py",
+  "scripts/check_evs_origin.py",
+  "scripts/compare_evs_group.py",
+  "scripts/estimate_kcbs_music.py",
+  "scripts/estimate_kcbs_speech.py",
+  "scripts/evs_direct_acoustics.py",
+  "scripts/evs_direct_tcx.py",
+  "scripts/group_key_audit.py",
+  "scripts/group_store.py",
+  "scripts/group_text_keys.py",
+  "scripts/kcbs_music_waveform.py",
+  "scripts/keyed_listen.py",
+  "scripts/mask_method_params.py",
+  "scripts/project_evs_group.py",
+  "scripts/received_evs_packets.py",
+  "scripts/render_continuous.py",
+  "scripts/tail_fill_audit.py"
+ ],
+ "loaded_and_pinned": [
+  "examples/dec03/gain-bytes/gain_solve.py",
+  "examples/dec03/live-v2/hidden_listen_v2.py",
+  "examples/dec03/live/hidden_listen.py",
+  "examples/dec03/lsf-pair/lsf_joint.py",
+  "examples/dec03/lsf-pair/lsf_solve.py",
+  "examples/dec03/lsf-pair/lsf_sweep.py",
+  "examples/dec03/lsf-pair/rerank.py",
+  "examples/dec03/pitch-byte/pitch_dev2.py",
+  "examples/dec03/pitch-byte/pitch_solve.py",
+  "examples/dec03/syn/syn_listen.py",
+  "scripts/build_evs_gcc_independent.py",
+  "scripts/check_evs_origin.py",
+  "scripts/compare_evs_group.py",
+  "scripts/estimate_kcbs_music.py",
+  "scripts/estimate_kcbs_speech.py",
+  "scripts/evs_direct_acoustics.py",
+  "scripts/evs_direct_tcx.py",
+  "scripts/group_key_audit.py",
+  "scripts/group_store.py",
+  "scripts/group_text_keys.py",
+  "scripts/kcbs_music_waveform.py",
+  "scripts/keyed_listen.py",
+  "scripts/mask_method_params.py",
+  "scripts/project_evs_group.py",
+  "scripts/received_evs_packets.py",
+  "scripts/render_continuous.py",
+  "scripts/tail_fill_audit.py"
+ ],
+ "loaded_and_not_pinned_in_first_revision": [
+  "scripts/build_evs_gcc_independent.py",
+  "scripts/check_evs_origin.py",
+  "scripts/compare_evs_group.py",
+  "scripts/evs_direct_acoustics.py",
+  "scripts/evs_direct_tcx.py",
+  "scripts/received_evs_packets.py",
+  "scripts/render_continuous.py",
+  "scripts/tail_fill_audit.py"
+ ],
+ "not_pinned_after_this_revision": [],
+ "static_closure": {
+  "files": 55,
+  "pinned": 31,
+  "unpinned": 24,
+  "unpinned_listed": [
+   "scripts/build_evs_candidate_decoder.py",
+   "scripts/build_mask_benchmark.py",
+   "scripts/evs_candidates.py",
+   "scripts/evs_core_history.py",
+   "scripts/evs_direct_gains.py",
+   "scripts/evs_direct_gsc_envelope.py",
+   "scripts/evs_direct_subframe_pitch.py",
+   "scripts/evs_direct_tbe.py",
+   "scripts/evs_evidence.py",
+   "scripts/evs_generic_pitch.py",
+   "scripts/evs_gsc_codebooks.py",
+   "scripts/evs_gsc_fields.py",
+   "scripts/evs_hq_neighbors.py",
+   "scripts/evs_intra_word.py",
+   "scripts/evs_transition_glottal.py",
+   "scripts/evs_transition_tags.py",
+   "scripts/evs_voiced_pitch_bounds.py",
+   "scripts/kcbs_glottal_waveform.py",
+   "scripts/kcbs_music_refinement.py",
+   "scripts/parse_text_records.py",
+   "scripts/render_measured_evs.py",
+   "scripts/review_supplied_records.py",
+   "scripts/salvage_msc_packets.py",
+   "scripts/speech_presence_test.py"
+  ],
+  "unpinned_loaded_by_the_dynamic_runs": [],
+  "note": "ast import graph from the pinned .py files, module level and lazy imports alike, so it over-approximates: code paths no pinned call takes are included (for example the --refine-music path of estimate_kcbs_music). The unpinned files here that the dynamic runs never loaded are not part of the executed closure; the generator checks the loaded set at run time (B14) and stops if any repo module outside the pin list is loaded."
+ }
+}

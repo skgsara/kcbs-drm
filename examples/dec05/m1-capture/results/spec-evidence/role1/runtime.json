@@ -1,5 +1,5 @@
 {
- "description": "Runtime of the prototype audit (scratch, numpy 1.26.4, one core, nice -n 10, 4-core shared host): audit_s = classify on the whole set (block table, records, statuses, localisation); localise = one (failing record, suspect group) pair, 8 columns x 65,535 values vectorised over the candidate values; control_s = the planted-error control (60 planted) with its localisation calls. Measurement, not a gate.",
+ "description": "Runtime of the prototype audit (scratch, numpy 1.26.4, one core, nice -n 10, 4-core shared host): audit_s = classify on the whole set (block table, records, statuses, localisation); localise = one (failing record, suspect group) pair, 8 columns x 65,535 values vectorised over the candidate values; control_s = the planted-error control (60 planted) with its localisation calls. Measurement, not a gate. timing_role0_gate.json (revision 2): wall seconds of the role-0 gate of spec 4.5 (one decoder call per accepted group with a transform role-0 word, prototype, nice -n 10, other jobs running). The other timings are those of revision 1 (the audit code is unchanged in the localisation).",
  "timing.json": {
   "dec4merged": {
    "accepted": 506,
@@ -33,6 +33,20 @@
    "control_s": 33.12,
    "localise_s": 33.12,
    "per_call_s": 0.39
+  }
+ },
+ "timing_role0_gate.json": {
+  "dec4merged": {
+   "decode_s": 5,
+   "groups": 506
+  },
+  "dev0448": {
+   "decode_s": 9,
+   "groups": 1183
+  },
+  "dev1246": {
+   "decode_s": 5,
+   "groups": 622
   }
  }
 }

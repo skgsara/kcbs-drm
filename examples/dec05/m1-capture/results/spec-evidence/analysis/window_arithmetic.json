@@ -18,14 +18,62 @@
    "last_counter": 44407515
   }
  },
+ "interior_boundary_gap": {
+  "counters_per_boundary_range": {
+   "guard10_start0": {
+    "max": 10,
+    "min": 9
+   },
+   "guard10_start3": {
+    "max": 13,
+    "min": 12
+   },
+   "guard8_start0": {
+    "max": 8,
+    "min": 8
+   }
+  },
+  "kd_s": 3.72,
+  "note": "counted for 48 positions of the boundary against the 1.2 s counter lattice; the S7 counters of a boundary lie in the last 14.5 s of T(c) before it and may straddle two windows",
+  "rule": "a cell ends GUARD = 10 s before a grid boundary and the next starts at the boundary (0 to 3 s later); counters with T(c) + Kd + 0.8 s past the end of the first cell and T(c) + Kd - 0.8 s before the start of the second are S7"
+ },
  "last_window_tail": {
-  "Kd_prior_ns": 3720000000,
   "block_end_ms": 1796423400000,
-  "counters_whose_cover_fails": 4,
+  "cases": {
+   "kd_3.69_recorder_B1_minus_10_s": {
+    "S7_counters": 12,
+    "kd_s": 3.69
+   },
+   "kd_3.72_recorder_B1_minus_10_s": {
+    "S7_counters": 12,
+    "kd_s": 3.72
+   },
+   "kd_3.75_recorder_B1_minus_10_s": {
+    "S7_counters": 12,
+    "kd_s": 3.75
+   },
+   "recorder_ends_at_B1_minus_0_s": {
+    "S7_counters": 4,
+    "end_offset_s": 0,
+    "kd_s": 3.72
+   },
+   "recorder_ends_at_B1_minus_10_s": {
+    "S7_counters": 12,
+    "end_offset_s": -10,
+    "kd_s": 3.72
+   },
+   "recorder_ends_at_B1_minus_8_s": {
+    "S7_counters": 10,
+    "end_offset_s": -8,
+    "kd_s": 3.72
+   }
+  },
   "cover_tail_ns": 800000000,
-  "first": 44407512,
-  "rule": "covered(c) needs T(c) + Kd + 0.8 s <= end of the clock-map span; with the span ending at B1 the last ceil((Kd + 0.8 s)/1.2 s) counters of the last window are S7",
-  "share_of_window": 0.016
+  "kd_default_s": 3.72,
+  "premise_old_spec_recorder_ends_at_B1": 4,
+  "recorder_rule": "examples/dec03/capture/amend3/record_loop_grid.sh: GUARD = 10 s; every cell stops GUARD s before the next grid boundary (ANCHOR + k * 1200 s) or, for the last cell, before END; dur = stop - now - GUARD; a cell that starts on a boundary is 1190 s long",
+  "rule": "covered(c) needs T(c) + Kd + 0.8 s <= end of the clock-map span; S7 counters of the last window = counters with T(c) + Kd + 0.8 s > end of the last cell",
+  "stated_range_counters": "10 to 12 (recorder ends between B1 - 8 s and B1 - 10 s)"
  },
  "residue_rule": "T(c) mod 300000 takes exactly the 250 values 432 + 1200 j, j = 0..249 (checked over 20000 random counters in 43e6..46e6, rng seed 0)",
  "window_residues_ms_first": 432,

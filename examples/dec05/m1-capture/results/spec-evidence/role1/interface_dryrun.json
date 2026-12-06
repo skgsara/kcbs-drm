@@ -1,0 +1,45 @@
+{
+ "H_c_pct_up": 7.86,
+ "H_g_pct_up": 2.63,
+ "M8HI": {
+  "D": 108,
+  "F": 0,
+  "F_cons": 3,
+  "N": 94,
+  "NF": 0,
+  "Nc_crc": 78,
+  "U": 0,
+  "Uc": 3,
+  "V": 290,
+  "W": 0,
+  "accepted": 495,
+  "audited": 401,
+  "n_crc": 293,
+  "x_cons": 2
+ },
+ "accepted": 506,
+ "cov_pct_up": 59.2,
+ "description": "DRY-1 (spec 6.11): fixture-based dry run through the npz interface. A block output for frequency 6140 (keys_6140.npz, units_6140.npz, units_6140.json, report.json) is built in a temporary directory in the dtypes of ANALYSIS-SPEC 6.2 from inputs_dec4merged.csv and modes_dec4merged.csv (synthetic fields: margin5 = max(margin8, 5.0), all groups accepted, t_complete_ns = T(c) + 3.7 s, prev_used false), read back with the casts of spec 3.1 and audited. status_mismatches_vs_status_csv counts groups whose status or cluster differs from status_dec4merged.csv. No real replay output was used: none exists at this revision.",
+ "npz_dtypes_keys": {
+  "accepted": "bool",
+  "choice": "int16",
+  "counters": "uint32",
+  "ks": "uint8",
+  "margin5": "float32",
+  "margin8": "float32",
+  "prev_used": "bool",
+  "t_complete_ns": "int64"
+ },
+ "npz_dtypes_units": {
+  "counters": "int64",
+  "du": "uint8",
+  "held": "bool",
+  "in_time": "bool",
+  "phases": "uint8"
+ },
+ "status_mismatches_vs_status_csv": 0,
+ "t3_r1_acelp_words": {
+  "M8HI": 7263,
+  "M8LO": 161
+ }
+}

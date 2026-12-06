@@ -1,0 +1,267 @@
+{
+ "verdict": "freeze_with_changes",
+ "summary": "No blocker and no major defect found in LISTEN-SESSION-SPEC.md (sha256 e4e2f4d2...23f8, 1341 lines, uncommitted, HEAD c340c67f). All five stage-1b majors and eleven minors are applied or partly applied and every number I re-ran reproduces: 43 of 43 pin hashes equal disk, spec tables and pins.json; fixture MANIFEST 34 of 34 sha256 verified and its spec sha equals the file; ASCII and no TODO; gate table 11.2 (honest all gates 0.842, literal reading 0.443, G1 x G3 0.902 to 0.475); FC8 aggregation (0.229 vs 0.035 false-fail, session 0.70 vs 0.12); FC11 structures through my own builder plus a 7872-run sweep with 0 failures; FC7 supply (196 eligible, 21 selectable, 16 with gap) and the 1287 = 1500 - 213 reconciliation; LR1 numbers from the rule as written (3.878, 0.947 to 4.197, +0.41 dB); FC18 wrapper invariance (without wrapper 189 slots differ, with wrapper 0, 0 cross-group leaks); decoder-side import closure (19 repo files, all pinned); span-origin shift vs pad (0 vs 270,438 vs 214,135 samples); panel lists 5.1 and 5.2 and allocation examples; the C-10 sentence is byte-equal in L, ANALYSIS 3.6 and ROLE1 1.4 after whitespace normalisation; the session-manifest string, report.json shape, RF scope (role-1 FILL plus role-2 and role-3 SOLVED in M8LO) and every cited ANALYSIS section agree with the siblings on disk. 24 pending markers exist exactly once in the exact format and match the two Appendix E tables. What keeps this from freeze_ready: nine minor text findings listed below; stage 2 (generator, scorer, receiver_m8.py, tests UT1-UT24, checks B1-B18, dry-run kit) does not exist so B and UT claims are specification-level only; spec, siblings and fixtures are uncommitted; the owner and Mythos decisions L1-L13, A1, A2, A4, A14 and X1-X7 are open by design; and FC2-FC6, FC9, FC10, FC13, FC14, FC15 were read but not re-run by me (stated in the evidence file).",
+ "prior_check": [
+  {
+   "review_change": "N1 (M1) span origin ambiguity c_start vs first transport counter",
+   "status": "applied",
+   "note": "4.1 origin rule: c_origin = first counter at or after c_start with an admitted unit, shift not pad, FLOOR draw, E ticks and cut offset counted from c_origin, UT21; I reproduced FC16 (0 samples differ for shift, 270,438 and 214,135 for pad at leads 4 and 25)"
+  },
+  {
+   "review_change": "N2 (M2) pin set not closed under imports, two package versions, incomplete E call",
+   "status": "applied",
+   "note": "43 pin rows (35 + 8 closure rows, receiver_m8.py row filled at freeze), pystoi 0.4.1 and threadpoolctl 3.8.0 recorded, E call written out, B14 and UT22 run-time subset check; my import closure loads 19 repo files, all pinned; all 43 hashes equal disk"
+  },
+  {
+   "review_change": "N3 (M3) role-3 SOLVED slots left untouched in M8LO groups although they rest on role-1 bytes",
+   "status": "applied",
+   "note": "wrapper conceals role-1 FILL and role-2 and role-3 SOLVED in M8LO groups, same scope in ANALYSIS 3.12 and ROLE1 1.5; FC18 reproduced (189 slots differ without wrapper, 0 with, 0 cross-group leaks); X3 marker and cost present"
+  },
+  {
+   "review_change": "N4 (M4) repeat session after DISCARD not blind because key and selection are published",
+   "status": "applied",
+   "note": "9.7 and 9.6 step 8 withhold key.json and selection.json after DISCARD or INCOMPLETE, follow-up uses new SALT and new excerpts, follow_up_reason committed first, attempt 3 refused (UT24); residual weakness only in the reused panel windows (finding 6)"
+  },
+  {
+   "review_change": "N5 (M5) interface with ANALYSIS 6.2 and 6.4: constants in report.json, partial frequencies",
+   "status": "applied",
+   "note": "2.1 row gives report.json = {spec_sha256, constants, pins, canary, frequencies{valid, reasons, partial, stage, outputs, checks, totals}} equal to ANALYSIS 6.2; 2.2 item 1 refuses valid_false and partial, item 3 checks constants, item 4 the session manifest; only the casting sentence is missing (finding 1)"
+  },
+  {
+   "review_change": "N6 (m1) LR1 numbers came from a different rule than the one written",
+   "status": "applied",
+   "note": "numbers regenerated from the written rule (S active frames): gain median 3.88, range 0.95 to 4.20, after-gain +0.41 dB, p90 1.97, clamp and peak cap bind 0 times; I reproduced them and the old figures are labelled as another rule"
+  },
+  {
+   "review_change": "N7 (m2) inline pending markers missing for L2, L5, L6 and convention slips",
+   "status": "applied",
+   "note": "24 markers each exactly once, who token inside each equals its Appendix E row; two cosmetic leftovers on who token and first-use placement (finding 5)"
+  },
+  {
+   "review_change": "N8 (m3) N_BUILD_MIN checked only before replacements",
+   "status": "applied",
+   "note": "re-checked after the last replacement, B18, 6.9 step 4, 9.4 step 1, UT20"
+  },
+  {
+   "review_change": "N9 (m4) undefined LSD, rms reference, kind sort order, keyed_listen.decode",
+   "status": "applied",
+   "note": "LSD formula and function lsd given in 11, 32768 stated as the dBFS reference, kind names sorted as ASCII strings in 9.4, arm decodes call EVS_dec -q -no_delay_cmp 32 directly and keyed_listen.decode is never used"
+  },
+  {
+   "review_change": "N10 (m5) L2 cost text miscounted",
+   "status": "partly",
+   "note": "20 to 40 range and the C_NOT_TESTED consequence of dropping the E half are now stated; the E half of 3 to 4 excerpts per C_TESTED programme is only true for three programmes (2 each with six, up to 8 where one programme is C_NOT_TESTED) and FC11 structure H is labelled with two C_TESTED programmes where its pattern has three (finding 4)"
+  },
+  {
+   "review_change": "N11 (m6) dry-run clause asks for B1-B16 that need manifests and custody",
+   "status": "applied",
+   "note": "13.1 runs B1 to B14 on development data and exercises B15 to B18 as items 4 to 6 (Dec-4 products, temporary git repository with synthetic amendment and custody commits, 9-excerpt synthetic selection)"
+  },
+  {
+   "review_change": "N12 (m7) B16 only compares amendment with custody commit",
+   "status": "applied",
+   "note": "render_log of span render start times (6.7), B16 parts (a), (b), (c) compare the amendment commit with the earliest render and the custody commit; the amendment is still not required to precede the registered replay (finding 7)"
+  },
+  {
+   "review_change": "N13 (m8) rail test of C vs C_TESTED order",
+   "status": "applied",
+   "note": "6.6 rail clause tests C only when the keep masks of S and C differ, evaluated on the final selection"
+  },
+  {
+   "review_change": "N14 (m9) S5 group with no admitted unit contradicts section 0",
+   "status": "applied",
+   "note": "section 0 now says an S5 group with no admitted unit has no transport counter, is padded and concealed as PLC, and padded_groups is counted per excerpt"
+  },
+  {
+   "review_change": "N15 (m10) FC7 input uncommitted, solver cost content dependent, stale sibling note",
+   "status": "applied",
+   "note": "fc7-counter-status.csv is in the fixtures (still uncommitted until the freeze commit), solver cost given as 0.4 to 1.2 s per live group with the 77-group ACELP slice, ANALYSIS 8.4 bullet replaced; FC7 reconciliation arithmetic verified"
+  },
+  {
+   "review_change": "N16 (m11) pilot windows reused across kinds",
+   "status": "applied",
+   "note": "one sentence in 5.2 states the reuse on purpose"
+  },
+  {
+   "review_change": "F1 report.json, units sidecar, valid and partial interface",
+   "status": "applied",
+   "note": "L 2.1 and 2.2 equal ANALYSIS 6.2 and 6.4; cast sentence missing from L"
+  },
+  {
+   "review_change": "F2 role-0 codec gate has no owner",
+   "status": "applied",
+   "note": "L cites ROLE1-TRUTH-SPEC 4.5, which exists on disk (role0_gate), and X1 marks the unowned rest"
+  },
+  {
+   "review_change": "F3 session manifest undefined",
+   "status": "applied",
+   "note": "manifest string equal in ANALYSIS 4.9, ROLE1 3.1 and L 2.1; listen manifest is a subset with omitted reasons (2.3, L13, A2)"
+  },
+  {
+   "review_change": "F4 opposite wording for the 0.17 percent bound",
+   "status": "applied",
+   "note": "one sentence, byte-equal in L section 12, ANALYSIS 3.6 and ROLE1 1.4 after whitespace normalisation"
+  },
+  {
+   "review_change": "F5 unowned plan deliverables",
+   "status": "applied",
+   "note": "X1 marker at section 0 and Appendix E row, text equal to ANALYSIS 0.6"
+  },
+  {
+   "review_change": "F6 M8 gate scope differs across specs",
+   "status": "applied",
+   "note": "L 4.2 item 3, ANALYSIS 3.12 and ROLE1 1.5 all conceal role-1 FILL and role-2 and role-3 SOLVED in M8LO; X3 row present"
+  },
+  {
+   "review_change": "F7 third number fixed to zero",
+   "status": "applied",
+   "note": "N3_committer = 0 and N3_solved read from L solved_slots by role where a kit exists, X2 (Mythos) marker; equal to ANALYSIS 4.4"
+  },
+  {
+   "review_change": "F8 RR can switch fill off while arm S fill is on",
+   "status": "applied",
+   "note": "RR is a report sentence only, session line prints rr_result and rr_sentence read from role1_truth_<kHz>.json, X4 owner; field names equal ROLE1 3.8"
+  },
+  {
+   "review_change": "F9 G1 and G3 relax frozen wording without a pending decision",
+   "status": "applied",
+   "note": "X5 marker plus literal reading and cost in 11.2 (all 8 floor trials a and no identical pair preferred: honest all gates 0.842 to 0.443, G1 x G3 0.902 to 0.475), reproduced; who token owner while the union says both"
+  },
+  {
+   "review_change": "F10 aggregation counts trials not excerpts",
+   "status": "applied",
+   "note": "aggregation per excerpt by construction (one trial per excerpt and alternative, 9.1, 11.3), X6 marker, D9 consistent"
+  },
+  {
+   "review_change": "F11 receiver conformance edits pinned files",
+   "status": "applied",
+   "note": "new module receiver_m8.py wraps scheduler output, no pinned file edited, regeneration script rule if one must change, module pinned at freeze; wording equal to ANALYSIS 3.12"
+  },
+  {
+   "review_change": "F12 disk budget gap",
+   "status": "applied",
+   "note": "7.4 memory-mapped temporary arrays, 15 GB free refusal, 104 kit clips plus 48 pilot clips (64 MB and 29 MB), X7 marker; ANALYSIS 6.4 has the 6 GB OUT rule"
+  },
+  {
+   "review_change": "F13 idle groups three definitions",
+   "status": "applied",
+   "note": "M8-usable = M8HI plus idle, own idle row, equal to ANALYSIS 4.2 and ROLE1"
+  },
+  {
+   "review_change": "F14 dtype differences between producer and consumers",
+   "status": "partly",
+   "note": "dtypes quoted as the replay writes them, but the consumer cast rule (counters int64, margins float64, 5.0 test on the float32 value) stated in ANALYSIS 6.2 is not stated in L 2.1"
+  },
+  {
+   "review_change": "F15 two word-class definitions",
+   "status": "applied",
+   "note": "6.2 clause 6 explains mode_mix other vs frame_policy TCX20/HQ for 0xE8-0xF7 and prints other_e8_f7 per excerpt; scope slightly differs from ANALYSIS 4.3 (finding 3)"
+  },
+  {
+   "review_change": "F16 FC7 counts differ from ANALYSIS fixture",
+   "status": "applied",
+   "note": "reconciliation sentence present and arithmetic correct: 1500 counters, S6 530, S7 152 minus 61 and 152 outside the held range gives 1287"
+  },
+  {
+   "review_change": "F18 sealed-data hygiene sentence missing",
+   "status": "applied",
+   "note": "3.6 Hygiene: generator, scorer and pilot builder never open contrib/kcbsdrm/reference or keys and never recurse over the repo root"
+  },
+  {
+   "review_change": "F19 pending-marker convention",
+   "status": "applied",
+   "note": "all 24 ids marked inline in the exact string format exactly once; X3, A14 and L6 first topical mention precedes the marker line (finding 5)"
+  },
+  {
+   "review_change": "F23 analysis schedule while recorders run",
+   "status": "applied",
+   "note": "7.4 owner schedule: pack night 1 before the night-2 analysis, run the listening generator after the analysis of the blocks it reads; X7"
+  },
+  {
+   "review_change": "F25 stale sibling description",
+   "status": "applied",
+   "note": "ANALYSIS 8.4 bullet replaced; L pins mode_mix.py at 74d2c14e..., equal to disk"
+  }
+ ],
+ "new_findings": [
+  {
+   "severity": "minor",
+   "section": "2.1 (keys and units rows) and contract C-1",
+   "claim": "The consumer casting rule of C-1 is not written in LISTEN: counters cast to int64, margins to float64, the 5.0 test made on the float32 value.",
+   "evidence": "ANALYSIS-SPEC 6.2 lines 19-20 state the cast and the float32 test; grep of LISTEN for cast finds nothing; L only says margin8 is never recomputed and lists the on-disk dtypes uint32 and float32.",
+   "change": "Add one sentence to 2.1: the generator casts counters to int64 and margins to float64 exactly and tests margin8 >= ACCEPT_MARGIN on the float32 value as stored, as in ANALYSIS-SPEC 6.2; add it to UT18 or UT23."
+  },
+  {
+   "severity": "minor",
+   "section": "6.7, 11.6 and contract C-5",
+   "claim": "Mixed-receiver groups are printed per excerpt and as a total over the excerpts only, not per frequency among all complete groups.",
+   "evidence": "6.7 and 11.6 list mixed_rx per excerpt and a total over the excerpts; ANALYSIS prints mixed_receiver per window row (dryrun_table_4_8.csv column mixed_receiver); the contract asks for the count where a reader judges how much of the listened audio rests on merged receivers.",
+   "change": "Print mixed_rx per (block, frequency) over all complete groups beside the excerpt total, read from groups_<kHz>.csv, in selection.json and the session line."
+  },
+  {
+   "severity": "minor",
+   "section": "6.2 clause 6 and ANALYSIS-SPEC 4.3",
+   "claim": "other_e8_f7 has two scopes: L counts words of modes 0xE8-0xF7 over all admitted units of the 8 groups (S5 held units included), ANALYSIS 4.3 counts class other words in S1 and S2 groups per row.",
+   "evidence": "L 6.2 clause 6 and 6.7 versus ANALYSIS-SPEC line 742 (words of class other with a mode byte in 0xE8-0xF7 in S1 and S2 groups, per row).",
+   "change": "State in L that the count is over admitted units of the excerpt groups (S1, S2 and the single S5 group) and that it is not comparable with the per-window ANALYSIS count, or restrict to S1 and S2."
+  },
+  {
+   "severity": "minor",
+   "section": "L2 cost text (Appendix E), section 12 and FC11 structure H",
+   "claim": "E-half size statements and one structure label are inaccurate.",
+   "evidence": "The text gives 3 to 4 E excerpts per C_TESTED programme (true for three programmes); with six C_TESTED programmes of 3 to 4 excerpts the rule RE gives 2 each, and a C_NOT_TESTED programme contributes all its excerpts (up to 8); structure H is labelled with two C_TESTED programmes where my builder gives three; trial totals 40 to 52 and the 20 to 40 E-trial range are right.",
+   "change": "Rewrite the L2 option (a) and section 12 sentence as: E excerpts per programme = 2 to 4 where C_TESTED, all excerpts where C_NOT_TESTED, and relabel structure H."
+  },
+  {
+   "severity": "minor",
+   "section": "Appendix E (who column) and first-use placement of markers",
+   "claim": "Two who tokens differ from the pending union and three markers sit after the first topical mention.",
+   "evidence": "L2 and X5 are owner in L but both in consistency-stage1b pending_union; X3 and A14 are first used in D1 (rules RF and LA) and L6 in D3 (one used slot per label family) before their markers at 4.2 item 3, 2.1 and 6.5.",
+   "change": "Set L2 and X5 to both (or change the union) and move or duplicate the markers to D1 and D3."
+  },
+  {
+   "severity": "minor",
+   "section": "9.7 item 4 and 5.1",
+   "claim": "A follow-up session reuses the same ten development panel windows and identical REF, S_dev and FLOOR(R) audio while key.json of attempt 1 is published after a VALID session, so VF-R and VR of attempt 2 are memory-assisted.",
+   "evidence": "FLOOR(R) is default_rng([SEED, 42, panel_index]) independent of SALT; 9.7 item 4 excludes only registered windows of attempt 1; key.json (arm of every clip) is published after a VALID first session; VF-R 4 and VR 6 are 10 of the 20 validity trials.",
+   "change": "Draw a fresh panel for attempt 2 from the eligible panel starts of 5.1 (exclude attempt 1 windows) or state that the follow-up validity trials on the panel are weakened and the gates read as sanity lines only."
+  },
+  {
+   "severity": "minor",
+   "section": "13.3, 9.6 step 1 and B16",
+   "claim": "Nothing requires Amendment 1 (gate values after the pilot) to precede the registered replay or the listen manifest.",
+   "evidence": "B16 (a) to (c) compare the amendment commit with select start, the earliest render and the custody commit; the replay products and the listen manifest exist before that, so the numbers of excerpts and programmes are known when the gate values are amended.",
+   "change": "Add to B16 or 9.6 that the amendment commit precedes the listen-manifest commit, or state that gate values may not depend on registered supply and that the amendment text says what it used."
+  },
+  {
+   "severity": "minor",
+   "section": "11.3, 11.2 model table and FC16 label",
+   "claim": "Small notation and label slips.",
+   "evidence": "11.3 uses lower case a and s as counts next to the a and b answer letters in the same paragraph; the noise 0.33 quoted against 1/3 in the model table changes numbers by about 0.001; the FC16 span label reads ..600 where the span is ..640.",
+   "change": "Rename the counts n_alt and n_ship (or A and S) in 11.3, quote 1/3 once, fix the FC16 label."
+  },
+  {
+   "severity": "minor",
+   "section": "2.2 item 1 and ROLE1-TRUTH-SPEC 3.1",
+   "claim": "Refusal granularity differs between LISTEN and ROLE1.",
+   "evidence": "LISTEN refuses per block and frequency (valid_false or partial) and keeps the other frequencies; ROLE1 3.1 refuses a whole frequency when any block of it is invalid.",
+   "change": "Say in 2.2 that LISTEN refuses per block and frequency and that a frequency refused by ROLE1 is still listenable in the blocks where it is valid, or align both."
+  }
+ ],
+ "rechecks": [
+  "After the minor edits recompute the spec sha256 and the 43 pin rows, regenerate fixtures MANIFEST.json (34 files) and pins.json, and re-run gate-exact, FC8, FC11 and fc7 scripts against the final text",
+  "When stage 2 exists run B1 to B14 and UT1 to UT24 on dev0448 with the dry-run salt, rebuild twice and compare hashes; run the wrapper test UT23 on synthetic M8LO groups and the FC18 perturbation runs through receiver_m8.py; add the receiver_m8.py sha256 to 3.5 and pins.json",
+  "Re-run the import-closure check with the real generator entry point (the closure must contain listen_session.py and receiver_m8.py imports, B14) and confirm 0 unpinned repo modules",
+  "Run the input stage on the Dec-4 products of ANALYSIS 6.9 (B15): it must pass, and refuse a one-byte change, a LAMBDA_MS mismatch and a partial or valid-false frequency",
+  "Not re-run by me and worth one more independent pass at freeze time: FC2 and FC3 real-gate S versus C numbers, FC4/FC5/FC12 level history, FC6 selectable windows on dev0448, FC9, FC10, FC13 level offsets, FC14 solver timing, FC15 keyed_listen equality",
+  "Re-check once ANALYSIS-SPEC and ROLE1-TRUTH-SPEC are final that their sha256 values, section numbers 3.12, 4.5, 4.9, 6.2 and field names rr_result, rr_sentence, role0_gate still match L (they match at d17734b2... and 0ebc4396...)"
+ ],
+ "pending_audit": "24 inline markers exist exactly once in the exact string format and match the two Appendix E tables: L1 both, L2 owner, L3 both, L4 both, L5 owner, L6 owner, L7 owner, L8 both, L9 owner, L10 owner, L11 owner, L12 Mythos, L13 owner, A1 owner, A2 owner, A4 Mythos, A14 owner, X1 owner, X2 Mythos, X3 both, X4 owner, X5 owner, X6 owner, X7 owner; every row has question, recommendation applied, cost of each option and dependencies; who tokens inside each marker equal their row; compared with the pending union L2 and X5 differ (L says owner, union says both), and X3, A14, L6 are first used before their marker line; A1 A2 A4 A14 equal the ANALYSIS table and X1 X3 X4 X7 equal the ANALYSIS and ROLE1 tables; nothing silently decided that I could find: N_BUILD_MIN 10, void limit 3, E_TARGET 10, RE_MIN 2, LR1 clamp and peak cap, MIN_SEP, P_MAX 6, TOL 1 and the gate values are each either in a marked row (L2, L5, L6, L7, L9, X5) or fixed with a stated reason; the one unmarked choice of weight is the reuse of the panel windows in attempt 2 (finding 6, covered by L11 and L5 but not named).",
+ "escalate": [
+  "Owner and Mythos: decisions L1 to L13, A1, A2, A4, A14 and X1 to X7 remain open by design; the ones that change numbers are A1 (cutoff 4.0 s vs 3.5 s changes S, C, E and the SALT), L2 (size of the E half and the Appendix F plan amendment), L5 (one numbered amendment of gate values after the pilot), L7 (TOL 1 vs 2: false-fail 0.70 vs 0.12 over six halves) and X5 (literal wording of protocol 2 and plan 8: honest listener passes all gates 0.842 vs 0.443)",
+  "Orchestrator: stage 2 does not exist (listen_session.py generator and scorer, receiver_m8.py, tests UT1 to UT24, checks B1 to B18, dry-run kit and B15 to B18 exercise); freeze needs them, plus one freeze commit holding the three specs, the fixtures and pins.json (all uncommitted now)",
+  "Orchestrator: the three specs and the fixture directories under results/spec-evidence are modified in the working tree on branch claude/tender-bell-x2xnof and not committed; data-branch pushes and registered-result changes stay with the owner",
+  "Owner: decide whether a follow-up session reuses the development panel (finding 6) and whether Amendment 1 must precede the listen manifest (finding 7)"
+ ],
+ "evidence_file": "/tmp/claude-0/s/620788846405/scratchpad/rereview-listen-1c/EVIDENCE.txt"
+}

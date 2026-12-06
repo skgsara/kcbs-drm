@@ -1,5 +1,5 @@
 {
- "description": "Loss simulation (throwaway, development data, not evidence): accepted groups of a dev set are dropped with numpy default_rng(20261205 + 100 * scenario_index + trial); iid keeps each accepted group with probability keep; bursty20 is a two-state Markov chain with mean bad run 20 groups and stationary keep fraction keep (spec rules, M8HI population). dev0448 spans 27.4 min (1364 groups), dev1246 13.6 min.",
+ "description": "Loss simulation (throwaway, development data, not evidence): accepted groups of a dev set are dropped with numpy default_rng(20261205 + 100 * scenario_index + trial); iid keeps each accepted group with probability keep; bursty20 is a two-state Markov chain with mean bad run 20 groups and stationary keep fraction keep (spec rules, M8HI population). tier_group is the group-level tier of 6.4 (bounded: n_crc >= 299 and 5 n_crc >= 4 accepted; partial: 59 <= n_crc, otherwise; not measured: n_crc < 59). dev0448 spans 27.4 min (1364 groups), dev1246 13.6 min.",
  "summary": [
   {
    "D_share_of_audited": [
@@ -32,7 +32,14 @@
    ],
    "keep": 1.0,
    "kind": "iid",
+   "n_crc": [
+    983,
+    983
+   ],
    "set": "dev0448",
+   "tiers_group": [
+    "bounded"
+   ],
    "trials": 1
   },
   {
@@ -66,7 +73,14 @@
    ],
    "keep": 0.67,
    "kind": "iid",
+   "n_crc": [
+    314,
+    347
+   ],
    "set": "dev0448",
+   "tiers_group": [
+    "partial"
+   ],
    "trials": 5
   },
   {
@@ -100,7 +114,15 @@
    ],
    "keep": 0.45,
    "kind": "iid",
+   "n_crc": [
+    56,
+    126
+   ],
    "set": "dev0448",
+   "tiers_group": [
+    "not measured",
+    "partial"
+   ],
    "trials": 5
   },
   {
@@ -134,7 +156,14 @@
    ],
    "keep": 0.67,
    "kind": "bursty20",
+   "n_crc": [
+    536,
+    733
+   ],
    "set": "dev0448",
+   "tiers_group": [
+    "bounded"
+   ],
    "trials": 5
   },
   {
@@ -168,7 +197,14 @@
    ],
    "keep": 0.45,
    "kind": "bursty20",
+   "n_crc": [
+    327,
+    452
+   ],
    "set": "dev0448",
+   "tiers_group": [
+    "partial"
+   ],
    "trials": 5
   },
   {
@@ -202,7 +238,14 @@
    ],
    "keep": 1.0,
    "kind": "iid",
+   "n_crc": [
+    554,
+    554
+   ],
    "set": "dev1246",
+   "tiers_group": [
+    "bounded"
+   ],
    "trials": 1
   },
   {
@@ -236,7 +279,14 @@
    ],
    "keep": 0.67,
    "kind": "iid",
+   "n_crc": [
+    159,
+    198
+   ],
    "set": "dev1246",
+   "tiers_group": [
+    "partial"
+   ],
    "trials": 5
   },
   {
@@ -270,7 +320,15 @@
    ],
    "keep": 0.45,
    "kind": "iid",
+   "n_crc": [
+    36,
+    73
+   ],
    "set": "dev1246",
+   "tiers_group": [
+    "not measured",
+    "partial"
+   ],
    "trials": 5
   },
   {
@@ -304,7 +362,15 @@
    ],
    "keep": 0.67,
    "kind": "bursty20",
+   "n_crc": [
+    288,
+    397
+   ],
    "set": "dev1246",
+   "tiers_group": [
+    "bounded",
+    "partial"
+   ],
    "trials": 5
   },
   {
@@ -338,7 +404,15 @@
    ],
    "keep": 0.45,
    "kind": "bursty20",
+   "n_crc": [
+    227,
+    308
+   ],
    "set": "dev1246",
+   "tiers_group": [
+    "bounded",
+    "partial"
+   ],
    "trials": 5
   }
  ],
@@ -357,6 +431,7 @@
    "n_crc": 983,
    "seed": 20261205,
    "set": "dev0448",
+   "tier_group": "bounded",
    "trial": 0,
    "ub_cluster_cons": 0.04438214017260865,
    "x_cons": 1
@@ -375,6 +450,7 @@
    "n_crc": 322,
    "seed": 20261305,
    "set": "dev0448",
+   "tier_group": "partial",
    "trial": 0,
    "ub_cluster_cons": 0.05864463025033958,
    "x_cons": 1
@@ -393,6 +469,7 @@
    "n_crc": 342,
    "seed": 20261306,
    "set": "dev0448",
+   "tier_group": "partial",
    "trial": 1,
    "ub_cluster_cons": 0.054596015041443825,
    "x_cons": 1
@@ -411,6 +488,7 @@
    "n_crc": 314,
    "seed": 20261307,
    "set": "dev0448",
+   "tier_group": "partial",
    "trial": 2,
    "ub_cluster_cons": 0.054596015041443825,
    "x_cons": 1
@@ -429,6 +507,7 @@
    "n_crc": 338,
    "seed": 20261308,
    "set": "dev0448",
+   "tier_group": "partial",
    "trial": 3,
    "ub_cluster_cons": 0.03587403171067115,
    "x_cons": 0
@@ -447,6 +526,7 @@
    "n_crc": 347,
    "seed": 20261309,
    "set": "dev0448",
+   "tier_group": "partial",
    "trial": 4,
    "ub_cluster_cons": 0.057928682117781724,
    "x_cons": 1
@@ -465,6 +545,7 @@
    "n_crc": 126,
    "seed": 20261405,
    "set": "dev0448",
+   "tier_group": "partial",
    "trial": 0,
    "ub_cluster_cons": 0.11055312897984333,
    "x_cons": 1
@@ -483,6 +564,7 @@
    "n_crc": 116,
    "seed": 20261406,
    "set": "dev0448",
+   "tier_group": "partial",
    "trial": 1,
    "ub_cluster_cons": 0.07580765168296455,
    "x_cons": 0
@@ -501,6 +583,7 @@
    "n_crc": 81,
    "seed": 20261407,
    "set": "dev0448",
+   "tier_group": "partial",
    "trial": 2,
    "ub_cluster_cons": 0.16397439474530717,
    "x_cons": 1
@@ -519,6 +602,7 @@
    "n_crc": 56,
    "seed": 20261408,
    "set": "dev0448",
+   "tier_group": "not measured",
    "trial": 3,
    "ub_cluster_cons": 0.11734615615494873,
    "x_cons": 0
@@ -537,6 +621,7 @@
    "n_crc": 120,
    "seed": 20261409,
    "set": "dev0448",
+   "tier_group": "partial",
    "trial": 4,
    "ub_cluster_cons": 0.07046111727016406,
    "x_cons": 0
@@ -555,6 +640,7 @@
    "n_crc": 699,
    "seed": 20261505,
    "set": "dev0448",
+   "tier_group": "bounded",
    "trial": 0,
    "ub_cluster_cons": 0.04480122652379555,
    "x_cons": 1
@@ -573,6 +659,7 @@
    "n_crc": 591,
    "seed": 20261506,
    "set": "dev0448",
+   "tier_group": "bounded",
    "trial": 1,
    "ub_cluster_cons": 0.04438214017260865,
    "x_cons": 1
@@ -591,6 +678,7 @@
    "n_crc": 536,
    "seed": 20261507,
    "set": "dev0448",
+   "tier_group": "bounded",
    "trial": 2,
    "ub_cluster_cons": 0.048462071705057154,
    "x_cons": 1
@@ -609,6 +697,7 @@
    "n_crc": 733,
    "seed": 20261508,
    "set": "dev0448",
+   "tier_group": "bounded",
    "trial": 3,
    "ub_cluster_cons": 0.04438214017260865,
    "x_cons": 1
@@ -627,6 +716,7 @@
    "n_crc": 714,
    "seed": 20261509,
    "set": "dev0448",
+   "tier_group": "bounded",
    "trial": 4,
    "ub_cluster_cons": 0.04438214017260865,
    "x_cons": 1
@@ -645,6 +735,7 @@
    "n_crc": 384,
    "seed": 20261605,
    "set": "dev0448",
+   "tier_group": "partial",
    "trial": 0,
    "ub_cluster_cons": 0.048462071705057154,
    "x_cons": 1
@@ -663,6 +754,7 @@
    "n_crc": 452,
    "seed": 20261606,
    "set": "dev0448",
+   "tier_group": "partial",
    "trial": 1,
    "ub_cluster_cons": 0.0461073499248891,
    "x_cons": 1
@@ -681,6 +773,7 @@
    "n_crc": 327,
    "seed": 20261607,
    "set": "dev0448",
+   "tier_group": "partial",
    "trial": 2,
    "ub_cluster_cons": 0.05523152168719419,
    "x_cons": 1
@@ -699,6 +792,7 @@
    "n_crc": 373,
    "seed": 20261608,
    "set": "dev0448",
+   "tier_group": "partial",
    "trial": 3,
    "ub_cluster_cons": 0.05523152168719419,
    "x_cons": 1
@@ -717,6 +811,7 @@
    "n_crc": 385,
    "seed": 20261609,
    "set": "dev0448",
+   "tier_group": "partial",
    "trial": 4,
    "ub_cluster_cons": 0.047491903920603436,
    "x_cons": 1
@@ -735,6 +830,7 @@
    "n_crc": 554,
    "seed": 20261205,
    "set": "dev1246",
+   "tier_group": "bounded",
    "trial": 0,
    "ub_cluster_cons": 0.05052636087695896,
    "x_cons": 1
@@ -753,6 +849,7 @@
    "n_crc": 193,
    "seed": 20261305,
    "set": "dev1246",
+   "tier_group": "partial",
    "trial": 0,
    "ub_cluster_cons": 0.07309861726047191,
    "x_cons": 1
@@ -771,6 +868,7 @@
    "n_crc": 198,
    "seed": 20261306,
    "set": "dev1246",
+   "tier_group": "partial",
    "trial": 1,
    "ub_cluster_cons": 0.07919781050002477,
    "x_cons": 1
@@ -789,6 +887,7 @@
    "n_crc": 159,
    "seed": 20261307,
    "set": "dev1246",
+   "tier_group": "partial",
    "trial": 2,
    "ub_cluster_cons": 0.06304930167405447,
    "x_cons": 0
@@ -807,6 +906,7 @@
    "n_crc": 161,
    "seed": 20261308,
    "set": "dev1246",
+   "tier_group": "partial",
    "trial": 3,
    "ub_cluster_cons": 0.05396576709737626,
    "x_cons": 0
@@ -825,6 +925,7 @@
    "n_crc": 182,
    "seed": 20261309,
    "set": "dev1246",
+   "tier_group": "partial",
    "trial": 4,
    "ub_cluster_cons": 0.07663999493450441,
    "x_cons": 1
@@ -843,6 +944,7 @@
    "n_crc": 73,
    "seed": 20261405,
    "set": "dev1246",
+   "tier_group": "partial",
    "trial": 0,
    "ub_cluster_cons": 0.16397439474530717,
    "x_cons": 1
@@ -861,6 +963,7 @@
    "n_crc": 64,
    "seed": 20261406,
    "set": "dev1246",
+   "tier_group": "partial",
    "trial": 1,
    "ub_cluster_cons": 0.11292814500684321,
    "x_cons": 0
@@ -879,6 +982,7 @@
    "n_crc": 67,
    "seed": 20261407,
    "set": "dev1246",
+   "tier_group": "partial",
    "trial": 2,
    "ub_cluster_cons": 0.11734615615494873,
    "x_cons": 0
@@ -897,6 +1001,7 @@
    "n_crc": 36,
    "seed": 20261408,
    "set": "dev1246",
+   "tier_group": "not measured",
    "trial": 3,
    "ub_cluster_cons": 0.20581666518655062,
    "x_cons": 0
@@ -915,6 +1020,7 @@
    "n_crc": 59,
    "seed": 20261409,
    "set": "dev1246",
+   "tier_group": "partial",
    "trial": 4,
    "ub_cluster_cons": 0.12212338890652301,
    "x_cons": 0
@@ -933,6 +1039,7 @@
    "n_crc": 397,
    "seed": 20261505,
    "set": "dev1246",
+   "tier_group": "bounded",
    "trial": 0,
    "ub_cluster_cons": 0.052193770838550514,
    "x_cons": 1
@@ -951,6 +1058,7 @@
    "n_crc": 288,
    "seed": 20261506,
    "set": "dev1246",
+   "tier_group": "partial",
    "trial": 1,
    "ub_cluster_cons": 0.05722999982329168,
    "x_cons": 1
@@ -969,6 +1077,7 @@
    "n_crc": 339,
    "seed": 20261507,
    "set": "dev1246",
+   "tier_group": "bounded",
    "trial": 2,
    "ub_cluster_cons": 0.05588199386843552,
    "x_cons": 1
@@ -987,6 +1096,7 @@
    "n_crc": 343,
    "seed": 20261508,
    "set": "dev1246",
+   "tier_group": "bounded",
    "trial": 3,
    "ub_cluster_cons": 0.05722999982329168,
    "x_cons": 1
@@ -1005,6 +1115,7 @@
    "n_crc": 384,
    "seed": 20261509,
    "set": "dev1246",
+   "tier_group": "bounded",
    "trial": 4,
    "ub_cluster_cons": 0.05336787937288497,
    "x_cons": 1
@@ -1023,6 +1134,7 @@
    "n_crc": 249,
    "seed": 20261605,
    "set": "dev1246",
+   "tier_group": "partial",
    "trial": 0,
    "ub_cluster_cons": 0.043098564820088364,
    "x_cons": 0
@@ -1041,6 +1153,7 @@
    "n_crc": 308,
    "seed": 20261606,
    "set": "dev1246",
+   "tier_group": "bounded",
    "trial": 1,
    "ub_cluster_cons": 0.05864463025033958,
    "x_cons": 1
@@ -1059,6 +1172,7 @@
    "n_crc": 227,
    "seed": 20261607,
    "set": "dev1246",
+   "tier_group": "partial",
    "trial": 2,
    "ub_cluster_cons": 0.04643845148393823,
    "x_cons": 0
@@ -1077,6 +1191,7 @@
    "n_crc": 252,
    "seed": 20261608,
    "set": "dev1246",
+   "tier_group": "partial",
    "trial": 3,
    "ub_cluster_cons": 0.038158510711545454,
    "x_cons": 0
@@ -1095,6 +1210,7 @@
    "n_crc": 252,
    "seed": 20261609,
    "set": "dev1246",
+   "tier_group": "partial",
    "trial": 4,
    "ub_cluster_cons": 0.038158510711545454,
    "x_cons": 0

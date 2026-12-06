@@ -1,33 +1,576 @@
 {
- "lines": [
-  "trials 60 per sitting {1: 30, 2: 30} order attempts [706, 628]",
-  "kinds per sitting {1: {'T-C': 7, 'T-E': 10, 'T-E2': 3, 'VF-R': 2, 'VF-S': 2, 'VI': 3, 'VR': 3}, 2: {'T-C': 6, 'T-E': 10, 'T-E2': 4, 'VF-R': 2, 'VF-S': 2, 'VI': 3, 'VR': 3}}",
-  "T-C 13 a-arm first 6",
-  "T-E 20 a-arm first 10",
-  "T-E2 7 a-arm first 3",
-  "VF-S 4 a-arm first 2",
-  "VI 6 a-arm first 3",
-  "VF-R 4 a-arm first 2",
-  "VR 6 a-arm first 3",
-  " prog 0 T-E 7 a-arm first 4",
-  " prog 0 T-E2 7 a-arm first 3",
-  " prog 1 T-C 7 a-arm first 3",
-  " prog 1 T-E 7 a-arm first 3",
-  " prog 2 T-C 6 a-arm first 3",
-  " prog 2 T-E 6 a-arm first 3",
-  "excerpts with both test trials in the same sitting: 0",
-  "VF-S and VI excerpts disjoint: True",
-  "T-E2 reversed relative to T-E in all True",
-  "deterministic: True ; different salt differs: True",
-  "ideal -> VALID {'G1': True, 'G2': True, 'G3': True, 'n1': 8, 'c1': 8, 'vi_pref': 0} verdicts {0: ('C_NOT_TESTED', 'PASS', 'PASS'), 1: ('PASS', 'PASS', 'PASS'), 2: ('PASS', 'PASS', 'PASS')} null_pairs {'n': 1, 'pref': 0}",
-  "alt_better_E -> VALID {'G1': True, 'G2': True, 'G3': True, 'n1': 8, 'c1': 8, 'vi_pref': 0} verdicts {0: ('C_NOT_TESTED', 'FAIL', 'FAIL'), 1: ('PASS', 'FAIL', 'FAIL'), 2: ('PASS', 'FAIL', 'FAIL')} null_pairs {'n': 1, 'pref': 0}",
-  "tie-always -> DISCARD {'G1': False, 'G2': False, 'G3': True, 'n1': 8, 'c1': 0, 'vi_pref': 0}  null_pairs {'n': 1, 'pref': 0}",
-  "random -> DISCARD {'G1': False, 'G2': False, 'G3': False, 'n1': 8, 'c1': 5, 'vi_pref': 4}  null_pairs {'n': 1, 'pref': 1}",
-  "always-first -> DISCARD {'G1': False, 'G2': False, 'G3': False, 'n1': 8, 'c1': 4, 'vi_pref': 6}  null_pairs {'n': 1, 'pref': 1}",
-  "order attempts over 30 salts: median 373.0 max 1168",
-  "N 10 trials 40 per sitting {1: 20, 2: 20} attempts [12, 4]",
-  "N 13 trials 46 per sitting {1: 23, 2: 23} attempts [11, 1]",
-  "N 20 trials 60 per sitting {1: 30, 2: 30} attempts [254, 80]"
- ],
- "what": "FC11 reference trial builder and scorer with simulated listeners (builder_ref.py)"
+ "A_3prog_all_C_tested_7_7_6": {
+  "N": 20,
+  "T_C": 20,
+  "T_E": 10,
+  "VFS_VI_disjoint": true,
+  "deterministic": true,
+  "excerpts_with_both_test_trials_in_one_sitting": 0,
+  "first_share": {
+   "T-C": [
+    10,
+    20
+   ],
+   "T-E": [
+    5,
+    10
+   ],
+   "VF-R": [
+    2,
+    4
+   ],
+   "VF-S": [
+    2,
+    4
+   ],
+   "VI": [
+    3,
+    6
+   ],
+   "VR": [
+    3,
+    6
+   ]
+  },
+  "kinds_per_sitting": {
+   "1": {
+    "T-C": 10,
+    "T-E": 5,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   },
+   "2": {
+    "T-C": 10,
+    "T-E": 5,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   }
+  },
+  "order_attempts_30_salts_max": 202,
+  "order_attempts_30_salts_median": 85.0,
+  "order_attempts_salt_testsalt": [
+   65,
+   38
+  ],
+  "per_sitting": {
+   "1": 25,
+   "2": 25
+  },
+  "salt_dependent": true,
+  "simulated_listeners": {
+   "alt_better_C": "VALID p0:FAIL/PASS/FAIL,p1:FAIL/PASS/FAIL,p2:FAIL/PASS/FAIL",
+   "alt_better_E": "VALID p0:PASS/FAIL/FAIL,p1:PASS/FAIL/FAIL,p2:PASS/FAIL/FAIL",
+   "always-first": "DISCARD",
+   "ideal": "VALID p0:PASS/PASS/PASS,p1:PASS/PASS/PASS,p2:PASS/PASS/PASS",
+   "random": "DISCARD",
+   "tie-always": "DISCARD"
+  },
+  "trials": 50
+ },
+ "B_3prog_one_C_not_tested_7_7_6": {
+  "N": 20,
+  "T_C": 13,
+  "T_E": 11,
+  "VFS_VI_disjoint": true,
+  "deterministic": true,
+  "excerpts_with_both_test_trials_in_one_sitting": 0,
+  "first_share": {
+   "T-C": [
+    6,
+    13
+   ],
+   "T-E": [
+    6,
+    11
+   ],
+   "VF-R": [
+    2,
+    4
+   ],
+   "VF-S": [
+    2,
+    4
+   ],
+   "VI": [
+    3,
+    6
+   ],
+   "VR": [
+    3,
+    6
+   ]
+  },
+  "kinds_per_sitting": {
+   "1": {
+    "T-C": 7,
+    "T-E": 5,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   },
+   "2": {
+    "T-C": 6,
+    "T-E": 6,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   }
+  },
+  "order_attempts_30_salts_max": 46,
+  "order_attempts_30_salts_median": 14.5,
+  "order_attempts_salt_testsalt": [
+   14,
+   6
+  ],
+  "per_sitting": {
+   "1": 22,
+   "2": 22
+  },
+  "salt_dependent": true,
+  "simulated_listeners": {
+   "alt_better_C": "VALID p0:C_NOT_TESTED/PASS/PASS,p1:FAIL/PASS/FAIL,p2:FAIL/PASS/FAIL",
+   "alt_better_E": "VALID p0:C_NOT_TESTED/FAIL/FAIL,p1:PASS/FAIL/FAIL,p2:PASS/FAIL/FAIL",
+   "always-first": "DISCARD",
+   "ideal": "VALID p0:C_NOT_TESTED/PASS/PASS,p1:PASS/PASS/PASS,p2:PASS/PASS/PASS",
+   "random": "DISCARD",
+   "tie-always": "DISCARD"
+  },
+  "trials": 44
+ },
+ "C_3prog_two_C_not_tested_7_7_6": {
+  "N": 20,
+  "T_C": 6,
+  "T_E": 16,
+  "VFS_VI_disjoint": true,
+  "deterministic": true,
+  "excerpts_with_both_test_trials_in_one_sitting": 0,
+  "first_share": {
+   "T-C": [
+    3,
+    6
+   ],
+   "T-E": [
+    9,
+    16
+   ],
+   "VF-R": [
+    2,
+    4
+   ],
+   "VF-S": [
+    2,
+    4
+   ],
+   "VI": [
+    3,
+    6
+   ],
+   "VR": [
+    3,
+    6
+   ]
+  },
+  "kinds_per_sitting": {
+   "1": {
+    "T-C": 3,
+    "T-E": 8,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   },
+   "2": {
+    "T-C": 3,
+    "T-E": 8,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   }
+  },
+  "order_attempts_30_salts_max": 65,
+  "order_attempts_30_salts_median": 12.0,
+  "order_attempts_salt_testsalt": [
+   9,
+   12
+  ],
+  "per_sitting": {
+   "1": 21,
+   "2": 21
+  },
+  "salt_dependent": true,
+  "simulated_listeners": {
+   "alt_better_C": "VALID p0:C_NOT_TESTED/PASS/PASS,p1:C_NOT_TESTED/PASS/PASS,p2:FAIL/PASS/FAIL",
+   "alt_better_E": "VALID p0:C_NOT_TESTED/FAIL/FAIL,p1:C_NOT_TESTED/FAIL/FAIL,p2:PASS/FAIL/FAIL",
+   "always-first": "DISCARD",
+   "ideal": "VALID p0:C_NOT_TESTED/PASS/PASS,p1:C_NOT_TESTED/PASS/PASS,p2:PASS/PASS/PASS",
+   "random": "DISCARD",
+   "tie-always": "DISCARD"
+  },
+  "trials": 42
+ },
+ "D_3prog_all_C_not_tested_7_7_6": {
+  "N": 20,
+  "T_C": 0,
+  "T_E": 20,
+  "VFS_VI_disjoint": true,
+  "deterministic": true,
+  "excerpts_with_both_test_trials_in_one_sitting": 0,
+  "first_share": {
+   "T-C": [
+    0,
+    0
+   ],
+   "T-E": [
+    10,
+    20
+   ],
+   "VF-R": [
+    2,
+    4
+   ],
+   "VF-S": [
+    2,
+    4
+   ],
+   "VI": [
+    3,
+    6
+   ],
+   "VR": [
+    3,
+    6
+   ]
+  },
+  "kinds_per_sitting": {
+   "1": {
+    "T-E": 10,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   },
+   "2": {
+    "T-E": 10,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   }
+  },
+  "order_attempts_30_salts_max": 90,
+  "order_attempts_30_salts_median": 22.0,
+  "order_attempts_salt_testsalt": [
+   23,
+   30
+  ],
+  "per_sitting": {
+   "1": 20,
+   "2": 20
+  },
+  "salt_dependent": true,
+  "simulated_listeners": {
+   "alt_better_C": "VALID p0:C_NOT_TESTED/PASS/PASS,p1:C_NOT_TESTED/PASS/PASS,p2:C_NOT_TESTED/PASS/PASS",
+   "alt_better_E": "VALID p0:C_NOT_TESTED/FAIL/FAIL,p1:C_NOT_TESTED/FAIL/FAIL,p2:C_NOT_TESTED/FAIL/FAIL",
+   "always-first": "DISCARD",
+   "ideal": "VALID p0:C_NOT_TESTED/PASS/PASS,p1:C_NOT_TESTED/PASS/PASS,p2:C_NOT_TESTED/PASS/PASS",
+   "random": "DISCARD",
+   "tie-always": "DISCARD"
+  },
+  "trials": 40
+ },
+ "E_6prog_all_C_tested_4_4_3_3_3_3": {
+  "N": 20,
+  "T_C": 20,
+  "T_E": 12,
+  "VFS_VI_disjoint": true,
+  "deterministic": true,
+  "excerpts_with_both_test_trials_in_one_sitting": 0,
+  "first_share": {
+   "T-C": [
+    11,
+    20
+   ],
+   "T-E": [
+    6,
+    12
+   ],
+   "VF-R": [
+    2,
+    4
+   ],
+   "VF-S": [
+    2,
+    4
+   ],
+   "VI": [
+    3,
+    6
+   ],
+   "VR": [
+    3,
+    6
+   ]
+  },
+  "kinds_per_sitting": {
+   "1": {
+    "T-C": 10,
+    "T-E": 6,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   },
+   "2": {
+    "T-C": 10,
+    "T-E": 6,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   }
+  },
+  "order_attempts_30_salts_max": 60,
+  "order_attempts_30_salts_median": 19.0,
+  "order_attempts_salt_testsalt": [
+   9,
+   7
+  ],
+  "per_sitting": {
+   "1": 26,
+   "2": 26
+  },
+  "salt_dependent": true,
+  "simulated_listeners": {
+   "alt_better_C": "VALID p0:FAIL/PASS/FAIL,p1:FAIL/PASS/FAIL,p2:FAIL/PASS/FAIL,p3:FAIL/PASS/FAIL,p4:FAIL/PASS/FAIL,p5:FAIL/PASS/FAIL",
+   "alt_better_E": "VALID p0:PASS/FAIL/FAIL,p1:PASS/FAIL/FAIL,p2:PASS/FAIL/FAIL,p3:PASS/FAIL/FAIL,p4:PASS/FAIL/FAIL,p5:PASS/FAIL/FAIL",
+   "always-first": "DISCARD",
+   "ideal": "VALID p0:PASS/PASS/PASS,p1:PASS/PASS/PASS,p2:PASS/PASS/PASS,p3:PASS/PASS/PASS,p4:PASS/PASS/PASS,p5:PASS/PASS/PASS",
+   "random": "DISCARD",
+   "tie-always": "DISCARD"
+  },
+  "trials": 52
+ },
+ "F_N10_two_prog_5_5_C_tested": {
+  "N": 10,
+  "T_C": 10,
+  "T_E": 10,
+  "VFS_VI_disjoint": true,
+  "deterministic": true,
+  "excerpts_with_both_test_trials_in_one_sitting": 0,
+  "first_share": {
+   "T-C": [
+    4,
+    10
+   ],
+   "T-E": [
+    6,
+    10
+   ],
+   "VF-R": [
+    2,
+    4
+   ],
+   "VF-S": [
+    2,
+    4
+   ],
+   "VI": [
+    3,
+    6
+   ],
+   "VR": [
+    3,
+    6
+   ]
+  },
+  "kinds_per_sitting": {
+   "1": {
+    "T-C": 5,
+    "T-E": 5,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   },
+   "2": {
+    "T-C": 5,
+    "T-E": 5,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   }
+  },
+  "order_attempts_30_salts_max": 187,
+  "order_attempts_30_salts_median": 16.0,
+  "order_attempts_salt_testsalt": [
+   23,
+   19
+  ],
+  "per_sitting": {
+   "1": 20,
+   "2": 20
+  },
+  "salt_dependent": true,
+  "simulated_listeners": {
+   "alt_better_C": "VALID p0:FAIL/PASS/FAIL,p1:FAIL/PASS/FAIL",
+   "alt_better_E": "VALID p0:PASS/FAIL/FAIL,p1:PASS/FAIL/FAIL",
+   "always-first": "DISCARD",
+   "ideal": "VALID p0:PASS/PASS/PASS,p1:PASS/PASS/PASS",
+   "random": "DISCARD",
+   "tie-always": "DISCARD"
+  },
+  "trials": 40
+ },
+ "G_N13_8_5_C_tested": {
+  "N": 13,
+  "T_C": 13,
+  "T_E": 10,
+  "VFS_VI_disjoint": true,
+  "deterministic": true,
+  "excerpts_with_both_test_trials_in_one_sitting": 0,
+  "first_share": {
+   "T-C": [
+    7,
+    13
+   ],
+   "T-E": [
+    6,
+    10
+   ],
+   "VF-R": [
+    2,
+    4
+   ],
+   "VF-S": [
+    2,
+    4
+   ],
+   "VI": [
+    3,
+    6
+   ],
+   "VR": [
+    3,
+    6
+   ]
+  },
+  "kinds_per_sitting": {
+   "1": {
+    "T-C": 6,
+    "T-E": 5,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   },
+   "2": {
+    "T-C": 7,
+    "T-E": 5,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   }
+  },
+  "order_attempts_30_salts_max": 307,
+  "order_attempts_30_salts_median": 61.0,
+  "order_attempts_salt_testsalt": [
+   28,
+   123
+  ],
+  "per_sitting": {
+   "1": 21,
+   "2": 22
+  },
+  "salt_dependent": true,
+  "simulated_listeners": {
+   "alt_better_C": "VALID p0:FAIL/PASS/FAIL,p1:FAIL/PASS/FAIL",
+   "alt_better_E": "VALID p0:PASS/FAIL/FAIL,p1:PASS/FAIL/FAIL",
+   "always-first": "DISCARD",
+   "ideal": "VALID p0:PASS/PASS/PASS,p1:PASS/PASS/PASS",
+   "random": "DISCARD",
+   "tie-always": "DISCARD"
+  },
+  "trials": 43
+ },
+ "H_6prog_mixed_4_4_3_3_3_3_tested_2": {
+  "N": 20,
+  "T_C": 9,
+  "T_E": 17,
+  "VFS_VI_disjoint": true,
+  "deterministic": true,
+  "excerpts_with_both_test_trials_in_one_sitting": 0,
+  "first_share": {
+   "T-C": [
+    5,
+    9
+   ],
+   "T-E": [
+    9,
+    17
+   ],
+   "VF-R": [
+    2,
+    4
+   ],
+   "VF-S": [
+    2,
+    4
+   ],
+   "VI": [
+    3,
+    6
+   ],
+   "VR": [
+    3,
+    6
+   ]
+  },
+  "kinds_per_sitting": {
+   "1": {
+    "T-C": 5,
+    "T-E": 8,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   },
+   "2": {
+    "T-C": 4,
+    "T-E": 9,
+    "VF-R": 2,
+    "VF-S": 2,
+    "VI": 3,
+    "VR": 3
+   }
+  },
+  "order_attempts_30_salts_max": 20,
+  "order_attempts_30_salts_median": 7.0,
+  "order_attempts_salt_testsalt": [
+   10,
+   7
+  ],
+  "per_sitting": {
+   "1": 23,
+   "2": 23
+  },
+  "salt_dependent": true,
+  "simulated_listeners": {
+   "alt_better_C": "VALID p0:C_NOT_TESTED/PASS/PASS,p1:C_NOT_TESTED/PASS/PASS,p2:FAIL/PASS/FAIL,p3:FAIL/PASS/FAIL,p4:C_NOT_TESTED/PASS/PASS,p5:FAIL/PASS/FAIL",
+   "alt_better_E": "VALID p0:C_NOT_TESTED/FAIL/FAIL,p1:C_NOT_TESTED/FAIL/FAIL,p2:PASS/FAIL/FAIL,p3:PASS/FAIL/FAIL,p4:C_NOT_TESTED/FAIL/FAIL,p5:PASS/FAIL/FAIL",
+   "always-first": "DISCARD",
+   "ideal": "VALID p0:C_NOT_TESTED/PASS/PASS,p1:C_NOT_TESTED/PASS/PASS,p2:PASS/PASS/PASS,p3:PASS/PASS/PASS,p4:C_NOT_TESTED/PASS/PASS,p5:PASS/PASS/PASS",
+   "random": "DISCARD",
+   "tie-always": "DISCARD"
+  },
+  "trials": 46
+ }
 }

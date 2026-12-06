@@ -1,0 +1,178 @@
+{
+ "description": "Evidence fixtures cited by examples/dec05/m1-capture/LISTEN-SESSION-SPEC.md (stage 1c). Development data only; every file was produced by running code in a throwaway prototype of the spec, or is an exact enumeration, and is ASCII. MANIFEST.json does not list itself.",
+ "files": {
+  "allocation-examples.json": {
+   "bytes": 4134,
+   "produced_by": "allocation prototype of 6.5, exact enumeration; unchanged since the stage-1 / stage-1b revision (not re-run at stage 1c)",
+   "sha256": "47320417e3b2cac4eaa158def21521dfcef1ddeb99f8c162f7272e47cb44d94a"
+  },
+  "evs-c-tree.csv": {
+   "bytes": 35942,
+   "produced_by": "pins script (sha256 of the 406 files); recomputed at stage 1c, tree hash equal to stage 1",
+   "sha256": "a2ba043d5d2ec955ceb9f43f4c26de0947c860384648b07b300409b414ed4ca5"
+  },
+  "fc1-class-mix.json": {
+   "bytes": 2620,
+   "produced_by": "unchanged since the stage-1 / stage-1b revision (not re-run at stage 1c)",
+   "sha256": "fd01ca99c2e9058c6a614e7d3b23ace96e9da1d69d370e2f95f6b3e32c162b1e"
+  },
+  "fc10-clip-format.json": {
+   "bytes": 450,
+   "produced_by": "unchanged since the stage-1 / stage-1b revision (not re-run at stage 1c)",
+   "sha256": "da6c9effa085bcb73fdbed21d82de1eacd808e0ed24b9cae5a492d1b150856b4"
+  },
+  "fc11-builder-scorer.json": {
+   "bytes": 9954,
+   "produced_by": "builder_1c.py (sources.json) on the rule RE trial lists; 9.1, 9.4, 11.3",
+   "sha256": "d27c95a21de7e189c8fa46ffee79820329966309073b23fdcb66daa010efcfb4"
+  },
+  "fc13-floor-s.csv": {
+   "bytes": 1523,
+   "produced_by": "unchanged since the stage-1 / stage-1b revision (not re-run at stage 1c)",
+   "sha256": "41d5c24ba19de6c06e0a7a088c4befe26dd8fefad5591f793a70d9653edf2e91"
+  },
+  "fc13-floor-summary.json": {
+   "bytes": 419,
+   "produced_by": "unchanged since the stage-1 / stage-1b revision (not re-run at stage 1c)",
+   "sha256": "d0976d7d1fd6bb2fd112af556ed342efe3a946c447816cc43ed2c5c3816b4ac1"
+  },
+  "fc18-wrapper-invariance-perturbed-solved-groups.json": {
+   "bytes": 1194,
+   "produced_by": "wrapper_inv.py on the runs of run_pert3.sh (sources.json); 4.2 item 3, B13, UT23",
+   "sha256": "c37703bec77fad928267e9cf83ff406d149cbb578f2253f499098c7f6e415866"
+  },
+  "fc18-wrapper-invariance-perturbed-span.json": {
+   "bytes": 787,
+   "produced_by": "wrapper_inv.py on the runs of run_pert2.sh (sources.json); 4.2 item 3, B13",
+   "sha256": "3b64361baa93fd93a07308b98e1b7b8caa25c107cd7ee73c078449574166c355"
+  },
+  "fc2-fc3-null-real-gate.json": {
+   "bytes": 1495,
+   "produced_by": "unchanged since the stage-1 / stage-1b revision (not re-run at stage 1c)",
+   "sha256": "311f7798c7c89a5fc10787d4aa64d693d855801cc792d6b919ab45e09268d5ab"
+  },
+  "fc4-fc5-fc12-level-history.json": {
+   "bytes": 2771,
+   "produced_by": "dry2.py (stage 1b) plus lr1_regen.py (stage 1c); assemble step; the stage-1b LR1 lines were replaced once, no duplicate",
+   "sha256": "46b8a629d5e2c8451779ce1850a07d95b756292f9050f39a319279bacff87f5c"
+  },
+  "fc6-selection.json": {
+   "bytes": 684,
+   "produced_by": "unchanged since the stage-1 / stage-1b revision (not re-run at stage 1c)",
+   "sha256": "4a6d577a0dbae8781887bc527827b0c517ba11d55adf59845a893c1a34a9c48c"
+  },
+  "fc7-counter-status.csv": {
+   "bytes": 20629,
+   "produced_by": "fc7_1c.py (sources.json)",
+   "sha256": "74ab4381a8a19f0a12b56ad696d2725f68018d9b7033ee1b193e5ee387e02679"
+  },
+  "fc7-supply.json": {
+   "bytes": 2097,
+   "produced_by": "fc7_1c.py (sources.json); 6.9, 7.1",
+   "sha256": "fd69d742cac1e497043e3aadff7bfa37d1322a5f1331ba50997dc7baa860d15b"
+  },
+  "fc8-aggregation-rule.csv": {
+   "bytes": 7598,
+   "produced_by": "fc8_1c.py (sources.json), exact binomial and trinomial sums",
+   "sha256": "4f9effe3b03575dbfca76b26b810c63fa1ffb8e0055158a2b5270452b15c7a9f"
+  },
+  "fc8-session-level.json": {
+   "bytes": 2203,
+   "produced_by": "fc8_1c.py (sources.json); 9.1, 11.3, L7",
+   "sha256": "cca306f8a1ca4e66edb8527e79c96be73171da1edd7fb68a161012ab2d301d51"
+  },
+  "gate-exact.json": {
+   "bytes": 5442,
+   "produced_by": "gates_g2.py (sources.json) plus gate_exact.py (stage 1b keys, unchanged); fc8-session-level.json for the TOL 2 block",
+   "sha256": "0cd78214afe23826175b955422a04a36c88ab7056f7168fa15b60e930d292dca"
+  },
+  "import-closure.json": {
+   "bytes": 7496,
+   "produced_by": "closure2.py, e_closure.py, hook_sitecustomize.py (sources.json)",
+   "sha256": "f27dbe9d55afb726e5299ed9c0b94a6a014ab870351e1f866c82bd7b26d88882"
+  },
+  "index.json": {
+   "bytes": 7670,
+   "produced_by": "mk_index_manifest.py (sources.json)",
+   "sha256": "dcd4104e5a4dfdccb89400d0ff684a1d1b503ee0557302aad0aa41fab9175ebe"
+  },
+  "keyed-listen-equality.json": {
+   "bytes": 420,
+   "produced_by": "unchanged since the stage-1 / stage-1b revision (not re-run at stage 1c)",
+   "sha256": "24be31dbd66bc6d142816955a66dc5435e47c03926a0f8bd45b593e1cba8477a"
+  },
+  "lr1-regenerated.json": {
+   "bytes": 717,
+   "produced_by": "lr1_regen.py (sources.json)",
+   "sha256": "93f82fb60d48b155c07a1e2e31c387533db5a6fbd849c26317446b277532be7a"
+  },
+  "panel-eligible-starts.json": {
+   "bytes": 485,
+   "produced_by": "unchanged since the stage-1 / stage-1b revision (not re-run at stage 1c)",
+   "sha256": "9774e235043af858af3b36f253d682dfc9094a6e6f855629902485e2169b6ac3"
+  },
+  "panel-pilot-floor-sdev.csv": {
+   "bytes": 873,
+   "produced_by": "unchanged since the stage-1 / stage-1b revision (not re-run at stage 1c)",
+   "sha256": "be65b333c6700ae6c3e5674284cf9d72fce1d069daf9524d3dc9788c98278bc2"
+  },
+  "panel-pilot-skips.json": {
+   "bytes": 56,
+   "produced_by": "unchanged since the stage-1 / stage-1b revision (not re-run at stage 1c)",
+   "sha256": "a7efd72e2fd109b290a1cf0c1c3f9d9b503040b3fdfb3234132deb69ff85f116"
+  },
+  "panel-pilot.csv": {
+   "bytes": 814,
+   "produced_by": "unchanged since the stage-1 / stage-1b revision (not re-run at stage 1c)",
+   "sha256": "a3926b528964c74bcc4f969936fbc1f1de7a4b1b6e742ea2efced1bc3e00f273"
+  },
+  "panel-registered-skips.json": {
+   "bytes": 97,
+   "produced_by": "unchanged since the stage-1 / stage-1b revision (not re-run at stage 1c)",
+   "sha256": "7fd6841ac4f9dd28a38b30cb5877c54637cca5166f49a1c3ffc86f9f078d25d7"
+  },
+  "panel-registered.csv": {
+   "bytes": 702,
+   "produced_by": "unchanged since the stage-1 / stage-1b revision (not re-run at stage 1c)",
+   "sha256": "1d43024ed85670d0228d877bb8c8c00698e36d79e5493d59dae62ad46c78c0f8"
+  },
+  "pins.json": {
+   "bytes": 10020,
+   "produced_by": "pins_1c.py (sources.json), re-run once at the end of stage 1c; HEAD c340c67f",
+   "sha256": "8ae1fd4a6437d86e2b96fe988a58dd060f0ca6cea54b8659e7dc901c933ed16a"
+  },
+  "role23-role1-dependence.json": {
+   "bytes": 9383,
+   "produced_by": "dep_compare.py and mk_k3.py on the runs of run_pert.sh (sources.json)",
+   "sha256": "8f1cafd7b92ff44e3411a40138add861e9b1055c120950828f1451197356abbc"
+  },
+  "solver-timing-acelp-slice.json": {
+   "bytes": 1396,
+   "produced_by": "file modification times of the runs of run_pert.sh and run_pert2.sh (sources.json)",
+   "sha256": "932bb2ec2f326cb77481b743cce13293cf79d0cb56194ee3f45ce5842226bf98"
+  },
+  "solver-timing.json": {
+   "bytes": 815,
+   "produced_by": "stage-1 run of hidden_listen_v2.py (see how_to_regenerate); unchanged since the stage-1 / stage-1b revision (not re-run at stage 1c)",
+   "sha256": "7887fa5816406ad7fae6beb059b8252ce8ea3d2a867002450d01da371dde19b8"
+  },
+  "sources.json": {
+   "bytes": 120700,
+   "produced_by": "extracted from the scratch directories of the prototypes",
+   "sha256": "8a45b18597d3ee9aa7c964a083281326774a26675eafef93306785474030b59c"
+  },
+  "span-origin-lead25.json": {
+   "bytes": 1220,
+   "produced_by": "span_origin.py (sources.json); 4.1, UT21",
+   "sha256": "93fc1f1fdecfa10bca346518961b8b3e0d996245f2a5edaf8b6014dae0fef4fd"
+  },
+  "span-origin-lead4.json": {
+   "bytes": 1217,
+   "produced_by": "span_origin.py (sources.json); 4.1, UT21",
+   "sha256": "147934818b79d9b5c763d8a30564f245d8195b03cbe1f03cc18988f2eabccc8a"
+  }
+ },
+ "head_at_generation": "c340c67f62ee7829057b3254811ceea86608b3d4",
+ "spec": "examples/dec05/m1-capture/LISTEN-SESSION-SPEC.md",
+ "spec_sha256_at_generation": "e4e2f4d29dd7c8836aa52d1a5a2e0475730eb466c9ef23db0f9bc6950f1923f8"
+}
