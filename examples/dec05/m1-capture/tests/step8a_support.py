@@ -10,7 +10,9 @@ What lives here
     of selectable windows of a programme (n_p) and the gap and fill of each are fixed by construction;
   * rows of units_<kHz>.npz that are not held (a group's `late` rows: a copy after the cutoff, or dropped by a conflict), which real
     data has and the generator must ignore (2.3, 7.1), and mutators of the written units file and groups csv (units_held, units_drop_row,
-    csv_set) that keep the sidecar consistent, so that only the cross-file build check B6 can see them.
+    csv_set) that keep the sidecar consistent, so that only the cross-file build check B6 can see them;
+  * the csv `held` column: equal to `admitted` by default, a superset of it (the phases of the late rows too, as real replay output has it)
+    for a group made with csv_held_late; groups whose keys row and csv accepted bit contradict their status (with_accepted_bit).
 
 Development data only (work/devsets, results/spec-evidence); no registered data, no network, no audio.
 """
@@ -95,15 +97,26 @@ def make_du(modes, phase):
 # group specs: dicts
 #   counter, status 'S1'..'S7', stratum 'hi' | 'lo' | 'idle' (S1 only), modes (60,), phases (held and admitted phases), edge, mixed_rx
 # ----------------------------------------------------------------------------------------------------------------
-def grp(counter, status='S1', stratum='hi', modes=None, phases=None, edge=0, mixed_rx=0, margin8=None, late=()):
+def grp(counter, status='S1', stratum='hi', modes=None, phases=None, edge=0, mixed_rx=0, margin8=None, late=(), csv_held_late=False):
     """late: ((phase, in_time), ...): rows of units_<kHz>.npz that are NOT held (held false, du None, bytes zero): a copy that arrived
-    after the cutoff (in_time false) or was dropped by a conflict (in_time true). They are not admitted units and never in `phases`."""
+    after the cutoff (in_time false) or was dropped by a conflict (in_time true). They are not admitted units and never in `phases`.
+    csv_held_late: the `held` column of groups_<kHz>.csv also has the bits of the late rows (held a superset of admitted, as the replay
+    writes it when a copy exists that was not admitted); False: held equals admitted."""
     if phases is None:
         phases = (0, 1, 2) if status in ('S1', 'S2') else ()
     late = tuple((int(p), bool(t)) for p, t in late)
     assert not {p for p, _ in late} & set(phases), 'a phase is either admitted or a late row'
     return dict(counter=int(counter), status=status, stratum=stratum, modes=modes if modes is not None else modes60(),
-                phases=tuple(phases), edge=edge, mixed_rx=mixed_rx, margin8=margin8, record=None, du=None, late=late)
+                phases=tuple(phases), edge=edge, mixed_rx=mixed_rx, margin8=margin8, record=None, du=None, late=late,
+                csv_held_late=bool(csv_held_late))
+
+
+def with_accepted_bit(g, accepted):
+    """The group dict g (status S1 or S2) with a keys row and a csv accepted column that both say `accepted`, whatever the status of the
+    group: the two files agree with each other and contradict the status written in the csv (S1 iff accepted, build check B6)."""
+    g = dict(g)
+    g['record'] = _record(dict(g, record=None, status='S1' if accepted else 'S2'))
+    return g
 
 
 def _m8(g):
@@ -142,7 +155,8 @@ def group_rows(gs):
     for g in sorted(gs, key=lambda g: g['counter']):
         c = g['counter']
         bits = sum(1 << p for p in g['phases'])
-        base = dict(counter=c, window_ms=(T_REF_MS + 1200 * (c - C_REF)) // W_MS * W_MS, edge=g['edge'], status=g['status'], held=bits,
+        held = bits | (sum(1 << p for p, _ in g['late']) if g.get('csv_held_late') else 0)
+        base = dict(counter=c, window_ms=(T_REF_MS + 1200 * (c - C_REF)) // W_MS * W_MS, edge=g['edge'], status=g['status'], held=held,
                     admitted=bits, mixed_rx=g['mixed_rx'])
         if g['status'] in ('S1', 'S2'):
             r = _record(g)

@@ -465,3 +465,96 @@ def test_6_7_a_programme_with_exactly_three_excerpts_is_not_thin_and_one_with_tw
     assert [final.per_programme[i]['thin'] for i in range(3)] == [False, False, True]
     doc = LS.selection_document(p1, final, inputs, 'a' * 64, None, meas)
     assert [p['thin'] for p in doc['programmes']] == [False, False, True] and [p['n_final'] for p in doc['programmes']] == [8, 7, 2]
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# the unused list by value (6.5 step 7, 6.7), no shortfall line at exactly N_EX, the pins digest
+# ----------------------------------------------------------------------------------------------------------------
+def hour(i):
+    return '2026-12-06T%02d:00:00Z' % (18 + i) if i < 6 else '2026-12-07T%02d:00:00Z' % (i - 6)
+
+
+def unused_night(tmp_path):
+    """The night of the unused list. b1 6140, in file order: A (HQ, 55 min), H (MIX, 99 min, NO selectable window: its counters are S6 rows),
+    B (TCX, 60), C (MIX, 50), D (TCX, 45), E (TCX, 40), F (HQ, 35), G (TCX, 30); five tiles each; b1 3205: a programme of a frequency-block with
+    valid false (frequency_invalid); b2 6140: I (MIX, 10 min, five tiles). The order of step 1 is by minutes: B, A, C, D, E, F, G, I; the
+    reservation takes the first of each family (B, A, C), P_MAX = 6 takes D, E, F, and G and I are beyond_P_MAX. Three excerpts each (18) and
+    one more for the first two of the order of step 1: total 20 = N_EX exactly. programmes[0] of the input is A (HQ, 55 min), so that no
+    unused entry has the label or the minutes of the first programme of the input."""
+    def freq(plan, **kw):
+        gs, pr = [], []
+        for i, label, minutes, n_tiles in plan:
+            c_lo, _ = S.counter_span(hour(i), 1)
+            gs += S.programme_groups(c_lo, 1, S.tiles_n(n_tiles, n_s2=1, a1=2))
+            pr.append(S.programme_entry(hour(i), 1, minutes, label))
+        return dict(gs=gs, programmes=pr, **kw)
+    blocks = {
+        'b1': {3205: freq([(0, TCX, 20.0, 5)], valid=False, reasons=['c1_spread:jl1edu-3205-20261206T180000Z']),
+               6140: freq([(0, HQ, 55.0, 5), (1, MIX, 99.0, 0), (2, TCX, 60.0, 5), (3, MIX, 50.0, 5), (4, TCX, 45.0, 5), (5, TCX, 40.0, 5),
+                           (6, HQ, 35.0, 5), (7, TCX, 30.0, 5)])},
+        'b2': {6140: freq([(0, MIX, 10.0, 5)])},
+    }
+    return S.Night(tmp_path, blocks)
+
+
+def measure_all_good(p1, inputs):
+    return LS.Measurements({(up.index, w.c0): LS.WindowMeasure(s_rms_dbfs=-30.0) for up in p1.used for w in up.chosen + up.pool}, {},
+                           ['2026-12-06T22:00:00Z'])
+
+
+def test_6_7_unused_programmes_are_listed_by_value_with_their_own_label_and_minutes_and_no_shortfall_at_exactly_n_ex(tmp_path):
+    """doc['unused'] compared whole: a programme with no selectable window (no_selectable_window), two beyond P_MAX (beyond_P_MAX, one of them in
+    another block), then the programme of the refused frequency-block (frequency_invalid), in the input order, each with its own block, frequency,
+    start, label and minutes (not those of the first programme of the input, not those of the reserved ones). The total is exactly N_EX = 20: the
+    allocation prints no shortfall line, the session is not supplementary."""
+    night = unused_night(tmp_path)
+    work = tmp_path / 'work'
+    lines = []
+    rc = LSN.run_select(night.repo, night.out, work, work / 'custody.json', measure=measure_all_good, out=lines.append)
+    text = '\n'.join(lines)
+    assert rc == K.EXIT_OK, text
+    doc = json.loads((work / '_internal' / 'selection.json').read_text())
+    assert doc['unused'] == [
+        {'block_id': 'b1', 'frequency_khz': 6140, 'start_utc': hour(1), 'label': MIX, 'minutes': 99.0, 'reason': 'no_selectable_window'},
+        {'block_id': 'b1', 'frequency_khz': 6140, 'start_utc': hour(7), 'label': TCX, 'minutes': 30.0, 'reason': 'beyond_P_MAX'},
+        {'block_id': 'b2', 'frequency_khz': 6140, 'start_utc': hour(0), 'label': MIX, 'minutes': 10.0, 'reason': 'beyond_P_MAX'},
+        {'block_id': 'b1', 'frequency_khz': 3205, 'start_utc': hour(0), 'label': TCX, 'minutes': 20.0, 'reason': 'frequency_invalid'}]
+    # the allocation behind it, by hand: K = 8 + 1 + 1, the order of step 1 and a_p (3 each, then one more for the first two), total 20
+    assert doc['K'] == 10 and doc['total'] == 20 and doc['supplementary'] is False
+    assert [(p['start_utc'], p['label'], p['minutes'], p['a_p'], p['n_selectable'], p['n_final']) for p in doc['programmes']] == [
+        (hour(2), TCX, 60.0, 4, 5, 4), (hour(0), HQ, 55.0, 4, 5, 4), (hour(3), MIX, 50.0, 3, 5, 3), (hour(4), TCX, 45.0, 3, 5, 3),
+        (hour(5), TCX, 40.0, 3, 5, 3), (hour(6), HQ, 35.0, 3, 5, 3)]
+    # the printed report: the allocation line, the unused lines in the same order, and no shortfall line at exactly N_EX
+    assert 'allocation: 6 programmes of K = 10 music programmes, total 20 excerpts (N_EX = 20, N_BUILD_MIN = 10)' in lines
+    assert [l for l in lines if l.startswith('  unused')] == [
+        '  unused  b1 6140 kHz %s  no_selectable_window' % hour(1), '  unused  b1 6140 kHz %s  beyond_P_MAX' % hour(7),
+        '  unused  b2 6140 kHz %s  beyond_P_MAX' % hour(0), '  unused  b1 3205 kHz %s  frequency_invalid' % hour(0)]
+    assert not any('shortfall' in l or 'SUPPLEMENTARY' in l for l in lines), text
+    assert 'final selection: 20 excerpts, 6 programmes' in lines
+
+
+def test_6_5_the_shortfall_line_appears_at_nineteen_and_not_at_twenty():
+    """The boundary of the printed shortfall: the allocation total 19 (one short of N_EX) prints it with the supplementary text, 20 does not."""
+    def lines_for(counts):
+        progs = [S.synth_programme('b1', 6140, hour(i), TCX, 60.0 - i, S.tiles_n(n, n_s2=1, a1=2)) for i, n in enumerate(counts)]
+        p1 = LS.build_pass1(progs)
+        return p1.total, LS.allocation_lines(p1)
+    total, lines = lines_for([4, 3, 3, 3, 3, 3])                 # 3 each = 18, one more for the first programme (4 windows) = 19
+    assert total == 19 and '  shortfall: 19 < N_EX = 20, nothing is relaxed; SUPPLEMENTARY, CONDITION2_LISTEN reads NOT_MEASURED' in lines
+    total, lines = lines_for([4, 4, 3, 3, 3, 3])                 # one more for the second programme as well = 20
+    assert total == 20 and not any('shortfall' in l for l in lines)
+    total, lines = lines_for([8, 8, 8, 8, 8, 8])                 # 3 each = 18, then +1 +1 to the first two: stops at N_EX, never above it
+    assert total == 20 and not any('shortfall' in l for l in lines)
+
+
+def test_6_7_a_pins_digest_given_to_the_command_is_written_to_selection_json(tmp_path):
+    """The digest of the pins (B14, a later unit) is passed through to selection.json unchanged; None when there is none."""
+    night = unused_night(tmp_path)
+    digest = '0123456789abcdef' * 4
+    work = tmp_path / 'work'
+    rc = LSN.run_select(night.repo, night.out, work, work / 'custody.json', measure=measure_all_good, out=lambda l: None, pins_digest=digest)
+    assert rc == K.EXIT_OK
+    assert json.loads((work / '_internal' / 'selection.json').read_text())['pins_digest'] == digest
+    work2 = tmp_path / 'work2'
+    assert LSN.run_select(night.repo, night.out, work2, work2 / 'custody.json', measure=measure_all_good, out=lambda l: None) == K.EXIT_OK
+    assert json.loads((work2 / '_internal' / 'selection.json').read_text())['pins_digest'] is None

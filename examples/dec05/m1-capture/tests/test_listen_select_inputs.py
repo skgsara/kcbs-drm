@@ -15,6 +15,7 @@ spec's words and fixtures (keys-fields-dec4.json, fc19), independent counts, and
 """
 import json
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -410,28 +411,30 @@ def test_UT18_mixed_receiver_all_counts_all_complete_in_groups_not_only_those_of
 # ----------------------------------------------------------------------------------------------------------------
 # the rows of units_<kHz>.npz that are not held (2.3, 7.1): the generator uses exactly the rows with held true
 # ----------------------------------------------------------------------------------------------------------------
-def late_row_groups(with_late):
+def late_row_groups(with_late, held_superset=False):
     """Four tile windows (n_s2 1, a1 2) of the 6 'rows' below, where `with_late` adds to units_<kHz>.npz the rows of copies that are not held:
       tile 1  the S2 group at c_lo + 26 has NO admitted unit (a padded group) and three non-held rows (two after the cutoff, one dropped by a
               conflict: in_time true); the S5 group at c_lo + 28 has one admitted unit and two non-held rows (one in_time);
       tile 2  the S2 group at c_lo + 51 has two admitted units and one non-held row (in_time true);
       a late group S3 at c_lo + 100 and an S6 row at c_lo + 101 with non-held rows only (a counter whose every copy came late);
       and one S1 group before the first tile (c_lo - 3) has no late row (an S1 group has all three phases held).
-    Without `with_late` the same groups have no such rows. Returns (gs, c_lo)."""
+    Without `with_late` the same groups have no such rows. held_superset: the csv `held` column of those five groups also has the bits of
+    their late rows (held a superset of admitted, as the replay writes it). Returns (gs, c_lo)."""
     c_lo, _ = S.counter_span('2026-12-06T18:00:00Z', 1)
     gs = {g['counter']: g for g in S.programme_groups(c_lo, 1, S.tiles_n(4, n_s2=1, a1=2))}
     L = (lambda *rows: rows) if with_late else (lambda *rows: ())
-    gs[c_lo + 26] = S.grp(c_lo + 26, 'S2', phases=(), late=L((0, False), (1, False), (2, True)))
-    gs[c_lo + 28] = S.grp(c_lo + 28, 'S5', phases=(0,), late=L((1, True), (2, False)))
-    gs[c_lo + 51] = S.grp(c_lo + 51, 'S2', phases=(0, 2), late=L((1, True)))
-    gs[c_lo + 100] = S.grp(c_lo + 100, 'S3', late=L((0, False), (1, False), (2, False)))
-    gs[c_lo + 101] = S.grp(c_lo + 101, 'S6', late=L((2, True)))
+    h = held_superset and with_late
+    gs[c_lo + 26] = S.grp(c_lo + 26, 'S2', phases=(), late=L((0, False), (1, False), (2, True)), csv_held_late=h)
+    gs[c_lo + 28] = S.grp(c_lo + 28, 'S5', phases=(0,), late=L((1, True), (2, False)), csv_held_late=h)
+    gs[c_lo + 51] = S.grp(c_lo + 51, 'S2', phases=(0, 2), late=L((1, True)), csv_held_late=h)
+    gs[c_lo + 100] = S.grp(c_lo + 100, 'S3', late=L((0, False), (1, False), (2, False)), csv_held_late=h)
+    gs[c_lo + 101] = S.grp(c_lo + 101, 'S6', late=L((2, True)), csv_held_late=h)
     gs[c_lo - 3] = S.grp(c_lo - 3, 'S1')
     return [gs[c] for c in sorted(gs)], c_lo
 
 
-def late_row_night(tmp_path, with_late):
-    gs, c_lo = late_row_groups(with_late)
+def late_row_night(tmp_path, with_late, held_superset=False):
+    gs, c_lo = late_row_groups(with_late, held_superset)
     night = S.Night(tmp_path, {'b1': {6140: dict(gs=gs, programmes=[S.programme_entry('2026-12-06T18:00:00Z', 1, 60.0, TCX)])}})
     return night, c_lo
 
@@ -488,6 +491,48 @@ def test_B15_the_origin_rule_and_the_windows_do_not_depend_on_late_rows(tmp_path
     assert [(u.span.c_start, u.span.c_stop, u.span.c_origin, u.span.c_last, u.span_s1) for u in pa.used] == [
         (u.span.c_start, u.span.c_stop, u.span.c_origin, u.span.c_last, u.span_s1) for u in pb.used]
     assert pa.used[0].span.c_origin == c_lo - 3
+
+
+def csv_cells(night, khz, columns):
+    """{counter: {column: text}} of groups_<kHz>.csv of the first block of the night."""
+    lines = (night.out / 'b1' / ('groups_%d.csv' % khz)).read_text().rstrip('\n').split('\n')
+    cols = lines[0].split(',')
+    out = {}
+    for line in lines[1:]:
+        f = line.split(',')
+        out[int(f[cols.index('counter')])] = {c: f[cols.index(c)] for c in columns}
+    return out
+
+
+def test_B15_the_csv_held_column_may_be_a_superset_of_admitted_and_the_generator_does_not_read_it(tmp_path):
+    """Real replay output writes `held` as a SUPERSET of `admitted` where a copy exists that was not admitted (a late copy, or one dropped by
+    a conflict); the fixtures' default is held = admitted. Here the csv `held` bits of the five groups with late rows include the late phases
+    (held != admitted in exactly those five rows, each of the five forms: no admitted unit, a partial one, a late-only group of status S3 and
+    S6); the generator (B6: every csv held bit has a row in the units file, the held rows equal the admitted bits) accepts it, and reads nothing
+    from the column: tables, admitted counters, windows, spans and the allocation are those of the night whose csv has held = admitted."""
+    a, b = tmp_path / 'a', tmp_path / 'b'
+    a.mkdir()
+    b.mkdir()
+    sup, c_lo = late_row_night(a, True, held_superset=True)
+    eq, _ = late_row_night(b, True)
+    cs, ce = csv_cells(sup, 6140, ('held', 'admitted')), csv_cells(eq, 6140, ('held', 'admitted'))
+    assert all(v['held'] == v['admitted'] for v in ce.values())
+    differing = {c: (int(v['held']), int(v['admitted'])) for c, v in cs.items() if v['held'] != v['admitted']}
+    assert differing == {c_lo + 26: (7, 0), c_lo + 28: (7, 1), c_lo + 51: (7, 5), c_lo + 100: (7, 0), c_lo + 101: (4, 0)}
+    assert {c: v['admitted'] for c, v in cs.items()} == {c: v['admitted'] for c, v in ce.items()}
+    fs, fe = sup.read().freq_blocks[0], eq.read().freq_blocks[0]
+    assert fs.measured and fe.measured and fs.detail == fe.detail == {}
+    for name in ('counters', 'status', 'edge', 'stratum', 'mixed_rx', 'adm_units', 'words', 'transform', 'r1', 'r2', 'r3', 'e8f7'):
+        assert np.array_equal(getattr(fs.table, name), getattr(fe.table, name)), name
+    assert np.array_equal(fs.admitted_counters, fe.admitted_counters) and fs.admitted_counters[0] == c_lo - 3
+    assert (fs.first_counter, fs.last_counter) == (fe.first_counter, fe.last_counter)
+    ps, pe = LS.run_pass1(sup.read()), LS.run_pass1(eq.read())
+    assert [(w.c0, w.statuses, w.gap_words, w.fill_slots, w.padded_groups, w.words) for up in ps.used for w in up.prog.L] == [
+        (w.c0, w.statuses, w.gap_words, w.fill_slots, w.padded_groups, w.words) for up in pe.used for w in up.prog.L]
+    assert [(u.span, u.span_s1, u.a_p) for u in ps.used] == [(u.span, u.span_s1, u.a_p) for u in pe.used] and ps.total == pe.total
+    # the units file is the same file in both nights (the late rows are in it either way): only the csv differs
+    assert contract.sha256_file(sup.out / 'b1' / 'units_6140.npz') == contract.sha256_file(eq.out / 'b1' / 'units_6140.npz')
+    assert contract.sha256_file(sup.out / 'b1' / 'groups_6140.csv') != contract.sha256_file(eq.out / 'b1' / 'groups_6140.csv')
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -552,6 +597,125 @@ def test_B15_b6_a_csv_held_bit_without_a_row_in_the_units_file_is_refused(tmp_pa
     assert r.run_level and r.reasons == ['manifest_mismatch'] and 'B6' in r.detail['what'] and r.detail['mismatches'] == {'units_held_has_row': [c_lo + 1]}
 
 
+@pytest.mark.parametrize('status,accepted,offset', [('S2', True, 1), ('S1', False, 3)])
+def test_B15_b6_the_status_s1_holds_iff_the_csv_accepted_bit_is_1(tmp_path, status, accepted, offset):
+    """B6: the status S1 holds iff the accepted bit is 1. A group whose keys row and csv accepted column AGREE with each other (so the keys-vs-csv
+    accepted check is silent) but contradict the status the csv writes: an S2 group accepted, an S1 group not accepted. Refused, naming the
+    counter, with no other mismatch."""
+    c_lo, _ = S.counter_span('2026-12-06T18:00:00Z', 1)
+    night, c_lo = b6_night(tmp_path, [], groups={offset: lambda c: S.with_accepted_bit(S.grp(c, status, phases=(0, 1, 2)), accepted)})
+    cells = csv_cells(night, 6140, ('status', 'accepted'))
+    assert cells[c_lo + offset] == {'status': status, 'accepted': '1' if accepted else '0'}, 'the csv does say it'
+    with np.load(night.out / 'b1' / 'keys_6140.npz') as z:
+        assert bool(z['accepted'][int(np.flatnonzero(z['counters'] == c_lo + offset)[0])]) is accepted
+    r = refusal(night)
+    assert r.run_level and r.reasons == ['manifest_mismatch'] and 'B6' in r.detail['what']
+    assert r.detail['mismatches'] == {'status_accepted': [c_lo + offset]}
+
+
+def margin_night(tmp_path, mutate):
+    c_lo, _ = S.counter_span('2026-12-06T18:00:00Z', 1)
+    gs = S.programme_groups(c_lo, 1, {0: S.tile(n_s2=1, a1=2, stratum='idle'), 1: S.tile(n_s2=1, a1=2), 2: S.tile(n_s2=1, a1=2, stratum='lo')})
+    fr = dict(gs=gs, programmes=[S.programme_entry('2026-12-06T18:00:00Z', 1, 60.0, TCX)], mutate=mutate)
+    return S.Night(tmp_path, {'b1': {6140: fr}}), c_lo
+
+
+def test_B15_b6_the_margin8_text_of_the_csv_is_the_float32_value_of_the_keys_file_passes(tmp_path):
+    night, c_lo = margin_night(tmp_path, [])
+    cells = csv_cells(night, 6140, ('margin8', 'prov'))
+    assert cells[c_lo + 3] == {'margin8': '', 'prov': 'idle'}                 # idle: the +inf of the keys file is not written
+    assert cells[c_lo + 28]['margin8'] not in ('', '3.0') and float(cells[c_lo + 28]['margin8']) == 40.0 and float(cells[c_lo + 53]['margin8']) == 3.0
+    fb = night.read().freq_blocks[0]
+    assert fb.measured and fb.detail == {}
+
+
+@pytest.mark.parametrize('what,offset,text', [('a hi group, another number', 28, '41.0'), ('a hi group, the text of M8LO', 28, '3.0'),
+                                             ('a lo group, the text of M8HI', 53, '40.0'), ('an idle group, a finite text', 3, '40.0'),
+                                             ('a hi group, an empty text', 28, ''), ('an S2 group, another number', 1, '0.75')])
+def test_B15_b6_a_csv_margin8_text_that_is_not_the_float32_value_of_the_keys_file_is_refused(tmp_path, what, offset, text):
+    """B6: when the csv has the column margin8, its text is the float32 value of the keys file (the stratum is read from the keys file; the
+    csv text must say the same). Each case rewrites the text of one cell of the csv only: the stratum a reader of the text would derive is
+    the other one in the cases 'the text of M8LO', 'the text of M8HI', 'a finite text' (idle) and 'an empty text'."""
+    c_lo, _ = S.counter_span('2026-12-06T18:00:00Z', 1)
+    night, c_lo = margin_night(tmp_path, [S.csv_set(c_lo + offset, 'margin8', text)])
+    r = refusal(night)
+    assert r.run_level and r.reasons == ['manifest_mismatch'] and 'B6' in r.detail['what'], what
+    assert r.detail['mismatches'] == {'margin8': [c_lo + offset]}, what
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# the shapes of the manifests and of report.json (2.2 items 2 and 4, 2.3)
+# ----------------------------------------------------------------------------------------------------------------
+def test_UT18_session_manifest_with_no_blocks_or_a_block_twice_is_malformed(tmp_path):
+    """4.9: results/session/session-manifest.json has a non-empty blocks list of distinct block ids. A version 1 manifest with blocks [] and one
+    that lists a block twice (each entry well formed) are session_manifest_malformed, not read on."""
+    def variant(tag, edit):
+        d = tmp_path / tag
+        d.mkdir()
+        night = S.Night(d, base_blocks(), commit=False)
+        doc = json.loads(night.session_path.read_text())
+        edit(doc)
+        S.jwrite(night.session_path, doc)
+        night.commit_all()
+        return refusal(night)
+    r = variant('empty', lambda doc: doc.update(blocks=[]))
+    assert r.run_level and r.reasons == ['session_manifest_malformed']
+    r = variant('twice', lambda doc: doc['blocks'].append(dict(doc['blocks'][0])))
+    assert r.run_level and r.reasons == ['session_manifest_malformed']
+    r = variant('twice-first-and-last', lambda doc: doc['blocks'].insert(0, dict(doc['blocks'][-1])))
+    assert r.run_level and r.reasons == ['session_manifest_malformed']
+    # the same manifest with distinct blocks is read (the control of the three variants above)
+    d = tmp_path / 'ok'
+    d.mkdir()
+    assert S.Night(d, base_blocks()).read().head
+
+
+def test_UT18_listen_manifest_with_a_block_listed_twice_or_listed_and_omitted_is_refused(tmp_path):
+    """2.3: every block of the session manifest is listed or omitted, once. A block listed twice in blocks, one listed and omitted, one omitted
+    twice: manifest_mismatch (the block would be read twice, or read although it is omitted); an omitted block the session manifest does not
+    have is not a partition either."""
+    def variant(tag, edit, listen_blocks=None):
+        d = tmp_path / tag
+        d.mkdir()
+        night = S.Night(d, base_blocks(), commit=False, listen_blocks=listen_blocks)
+        doc = json.loads(night.listen_path.read_text())
+        edit(doc)
+        S.jwrite(night.listen_path, doc)
+        night.commit_all()
+        return refusal(night)
+    twice = 'a block is listed twice in listen-manifest.json (blocks and omitted)'
+    r = variant('blocks-twice', lambda doc: doc['blocks'].append(dict(doc['blocks'][0])))
+    assert r.run_level and r.reasons == ['manifest_mismatch'] and r.detail['what'] == twice
+    r = variant('blocks-twice-last', lambda doc: doc['blocks'].insert(0, dict(doc['blocks'][-1])))
+    assert r.run_level and r.reasons == ['manifest_mismatch'] and r.detail['what'] == twice
+    r = variant('listed-and-omitted', lambda doc: doc['omitted'].append({'block_id': 'b1', 'reason': 'also omitted'}))
+    assert r.run_level and r.reasons == ['manifest_mismatch'] and r.detail['what'] == twice
+    r = variant('omitted-twice', lambda doc: doc['omitted'].append(dict(doc['omitted'][0])), listen_blocks=['b1'])
+    assert r.run_level and r.reasons == ['manifest_mismatch'] and r.detail['what'] == twice
+    r = variant('omitted-unknown', lambda doc: doc['omitted'].append({'block_id': 'b9', 'reason': 'not a block of the night'}))
+    assert r.run_level and r.reasons == ['manifest_mismatch'] and 'not a partition' in r.detail['what']
+    assert r.detail['omitted_but_not_in_session'] == ['b9'] and r.detail['neither_listed_nor_omitted'] == []
+
+
+@pytest.mark.parametrize('raw,what', [(b'[]\n', 'report.json is not an object'), (b'[1, 2]\n', 'report.json is not an object'),
+                                      (b'"text"\n', 'report.json is not an object'), (b'null\n', 'report.json is not an object'),
+                                      (b'12\n', 'report.json is not an object'), (b'{not json\n', 'report.json is not readable JSON'),
+                                      (b'{}\n', 'report.json is malformed: report.json lacks spec_sha256')])
+def test_B15_a_report_json_that_is_not_an_object_or_not_json_or_not_a_report_is_refused(tmp_path, raw, what):
+    """2.2 item 4: report.json is read as the object of ANALYSIS-SPEC 6.2. Whatever else it is (a list, a string, null, a number, text that is
+    not JSON, an object without the members of a report) is a run-level manifest_mismatch naming it, even when the manifests name its
+    sha256 (the file the manifests name is the file read)."""
+    night = S.Night(tmp_path, base_blocks())
+    rpath = night.out / 'b2' / 'report.json'
+    rpath.write_bytes(raw)
+    night.report_sha['b2'] = contract.sha256_file(rpath)
+    night.write_session()
+    night.write_listen()
+    night.commit_all()
+    r = refusal(night)
+    assert r.run_level and r.reasons == ['manifest_mismatch'] and r.detail['what'] == what and r.detail['block_id'] == 'b2'
+
+
 # ----------------------------------------------------------------------------------------------------------------
 # 2.2 item 2 and 9.3: the committed manifests and the committed spec; the exit codes of the entry point
 # ----------------------------------------------------------------------------------------------------------------
@@ -573,6 +737,35 @@ def test_UT18_listen_manifest_must_be_committed_and_equal_to_head(tmp_path):
     night.commit_all()
     r = refusal(night)
     assert r.run_level and r.reasons == ['manifest_mismatch'] and 'is missing' in r.detail['what']
+
+
+@pytest.mark.parametrize('which', ['block_manifest', 'session_manifest', 'listen_manifest'])
+def test_UT18_a_manifest_edit_that_is_staged_but_not_committed_is_refused(tmp_path, which):
+    """2.2 item 2: 'committed and equal to HEAD'. An edit that has been added to the index (git add) but not committed is not committed: the
+    working file equals the index and differs from HEAD, and the generator must refuse it with the HEAD comparison, as for an edit left in the
+    working tree. (A comparison of the working file with the index only would accept it: the block manifest would then be refused for its hash,
+    the session and listen manifests not at all, since an appended space is still valid JSON of the same content.)"""
+    night = S.Night(tmp_path, base_blocks())
+    path = {'block_manifest': night.m1 / 'blocks' / 'b1' / 'manifest.json', 'session_manifest': night.session_path,
+            'listen_manifest': night.listen_path}[which]
+    path.write_bytes(path.read_bytes() + b' ')
+    rel = str(path.relative_to(night.repo))
+    S.git(night.repo, 'add', '--', rel)
+    S.git(night.repo, 'diff', '--quiet', '--', rel)                              # the working file equals the index: nothing unstaged
+    with pytest.raises(subprocess.CalledProcessError):
+        S.git(night.repo, 'diff', '--cached', '--quiet', '--', rel)              # and the index differs from HEAD: staged, not committed
+    assert not LI.GitView(night.repo).same_as_head(rel)
+    r = refusal(night)
+    assert r.run_level and r.reasons == ['manifest_mismatch'] and r.detail['what'].endswith('differs from HEAD') and r.detail['path'] == rel
+    # committed, it is the file of HEAD and the generator goes on (to the check of its hash against the other manifests, which now fail for the
+    # block manifest and the session manifest, and pass for the listen manifest, whose sha256 nobody else names)
+    S.git(night.repo, 'commit', '-q', '-m', 'edit')
+    assert LI.GitView(night.repo).same_as_head(rel)
+    if which == 'listen_manifest':
+        assert night.read().head
+    else:
+        r = refusal(night)
+        assert r.run_level and r.reasons == ['manifest_mismatch'] and 'differs from HEAD' not in r.detail['what']
 
 
 def test_UT18_an_omitted_block_needs_a_reason(tmp_path):
@@ -605,12 +798,16 @@ def spec_night(tmp_path, how):
     S.git(night.repo, 'commit', '-q', '-m', 'night')
     if how == 'changed':
         spec.write_bytes(spec.read_bytes() + b'\nan edit after the commit\n')
+    elif how == 'staged':
+        spec.write_bytes(spec.read_bytes() + b'\nan edit after the commit, staged\n')
+        S.git(night.repo, 'add', '--', str(spec.relative_to(night.repo)))
     elif how == 'missing':
         spec.unlink()
     return night
 
 
-@pytest.mark.parametrize('how,what', [('changed', 'differs from HEAD'), ('untracked', 'not committed'), ('missing', 'is missing')])
+@pytest.mark.parametrize('how,what', [('changed', 'differs from HEAD'), ('staged', 'differs from HEAD'), ('untracked', 'not committed'),
+                                      ('missing', 'is missing')])
 def test_UT18_the_spec_must_be_committed_and_the_working_file_must_equal_head(tmp_path, how, what):
     """9.3: spec_sha256 is the sha256 of the spec AS COMMITTED; the generator refuses if the file is not tracked, if the working-tree file differs
     from the blob at HEAD, or if it is missing."""

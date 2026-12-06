@@ -207,6 +207,103 @@ def test_UT21_select_wiring_the_last_counter_of_the_block_is_the_groups_csv_and_
     assert up.span.span_groups == 233 and c_lo + 233 > up.span.c_last
 
 
+# tile kinds (n_s2, a1) in strictly decreasing rank order (6.4): gap = 60 n_s2, fill = a1 (8 - n_s2) for the stratum hi; the keys (-gap, -fill)
+# are all different, so the rank of a tile never depends on the c0 tie-break, and every kind is of the first class (gap >= 60, fill >= 12)
+RANKED_KINDS = [(4, 6), (4, 5), (4, 4), (4, 3), (3, 6), (3, 5), (3, 4), (3, 3), (2, 6), (2, 5), (2, 4), (2, 3), (2, 2), (1, 6), (1, 5), (1, 4)]
+POOL = 4                                   # POOL_MAX of the table of section 6
+
+
+def ranked_tiles(k_of_rank):
+    """{tile index k: tile}: the tile of rank r (RANKED_KINDS[r]) sits at the tile index k_of_rank[r], that is at c_lo + 25 k."""
+    return {k: S.tile(n_s2=RANKED_KINDS[r][0], a1=RANKED_KINDS[r][1]) for r, k in enumerate(k_of_rank)}
+
+
+def span_by_design(c_lo, k_of_rank, a_p):
+    """7.1 step 2 for a programme made of ranked_tiles, worked by hand: the chosen windows are the first a_p of the rank order, the pool the next
+    POOL; c_stop = 5 + the largest c0 of those + 7 (the windows of the tiles after it exist, selectable and later in the rank order, and are
+    not in the span); the tile of the largest c0 ends at its 8th group, which is the last admitted counter (c_last); S1 groups: 8 - n_s2 per tile."""
+    kmax = max(k_of_rank[:a_p + POOL])
+    s1 = sum(8 - RANKED_KINDS[r][0] for r, k in enumerate(k_of_rank) if k <= kmax)
+    return dict(c_stop=c_lo + 25 * kmax + 12, c_last=c_lo + 25 * kmax + 7, span_groups=25 * kmax + 8, span_s1=s1, kmax=kmax)
+
+
+def test_UT21_select_wiring_c_stop_is_over_the_chosen_and_pool_windows_not_over_every_selectable_window(tmp_path):
+    """7.1 step 2: 'the chosen and pool windows', not every window of L_p. L_p is far longer than a_p + POOL_MAX in a real night: sixteen tiles in
+    two windows, a_p = 8, the pool the next four of the rank order, four selectable windows left over, all later in the rank order and the last
+    of them the last tile of the programme. The tiles are laid out so that the rank order is not the order of c0 and every candidate reading of
+    'the windows of the bound' gives a different c_stop:
+        chosen only (ranks 0..7)         largest tile index 9   c_stop = c_lo + 237
+        chosen and pool (ranks 0..11)    largest tile index 12  c_stop = c_lo + 312   (the pool's own largest c0 is at its last rank)
+        the pool one short (ranks 0..10) largest tile index 10  c_stop = c_lo + 262
+        the pool one long (ranks 0..12)  largest tile index 13  c_stop = c_lo + 337
+        every window of L_p              largest tile index 15  c_stop = c_lo + 387
+    and c_hi + 5 = c_lo + 504 and the last counter c_lo + 499 are not binding, so the bound read is the window bound."""
+    k_of_rank = [5, 2, 9, 0, 7, 3, 6, 1, 4, 10, 8, 12, 13, 11, 15, 14]
+    assert sorted(k_of_rank) == list(range(16))
+    c_lo, c_hi = S.counter_span(START, 2)
+    gs = S.programme_groups(c_lo, 2, ranked_tiles(k_of_rank))
+    up = pass1_of(tmp_path, gs, 2)
+    # the fixture is what it was designed to be: the rank order of L_p, a_p, the pool, the windows left over
+    assert [(w.c0 - c_lo) // 25 for w in up.prog.L] == k_of_rank and up.prog.n_p == 16 and up.prog.n_p > up.a_p + POOL
+    assert up.a_p == 8 and sorted(w.rank for w in up.chosen) == list(range(8)) and [w.rank for w in up.pool] == [8, 9, 10, 11]
+    assert sorted((w.c0 - c_lo) // 25 for w in up.chosen) == sorted(k_of_rank[:8]) and [(w.c0 - c_lo) // 25 for w in up.pool] == k_of_rank[8:12]
+    want = span_by_design(c_lo, k_of_rank, 8)
+    assert want == dict(c_stop=c_lo + 312, c_last=c_lo + 307, span_groups=308, span_s1=67, kmax=12)
+    # the span the select phase made
+    assert (up.span.c_start, up.span.c_origin) == (c_lo, c_lo)
+    assert (up.span.c_stop, up.span.c_last, up.span.span_groups, up.span_s1) == (want['c_stop'], want['c_last'], want['span_groups'], want['span_s1'])
+    assert up.span.c_stop == 5 + max(w.c0 for w in up.chosen + up.pool) + 7
+    # strictly below every wider reading, strictly above every narrower one
+    kmax_of = lambda n: max(k_of_rank[:n])  # noqa: E731
+    narrow = [c_lo + 25 * kmax_of(n) + 12 for n in (8, 11)]
+    wide = [c_lo + 25 * kmax_of(n) + 12 for n in (13, 16)]
+    assert narrow == [c_lo + 237, c_lo + 262] and wide == [c_lo + 337, c_lo + 387]
+    assert max(narrow) < up.span.c_stop < min(wide) < c_hi + 5
+    # nothing of the span beyond c_last: the last tiles of the programme (their S1 groups have admitted units) are outside the span and uncounted
+    assert up.prog.ref.last_counter == c_lo + 499 and c_lo + 382 in up.prog.ref.admitted_counters.tolist()
+    all_s1 = sum(8 - RANKED_KINDS[r][0] for r in range(16))
+    assert up.span_s1 < all_s1 == 87
+
+
+def test_UT21_select_wiring_c_stop_over_six_programmes_with_a_p_three_and_four(tmp_path):
+    """The same reading for the a_p of a full night: six programmes of one window and ten tiles each, a_p = 4, 4, 3, 3, 3, 3 (6.5 by hand: three
+    each, then one more for the first two of the order of step 1), a pool of POOL windows and two or three selectable windows left over. The
+    rank order of every programme is a different permutation of its tile indices; the largest tile index is always outside chosen and pool
+    (a c_stop over every selectable window is wrong in each), and in P5 it is a chosen window that holds the largest c0 of the bound."""
+    perms = [[3, 0, 6, 2, 5, 1, 4, 7, 9, 8], [1, 5, 0, 3, 2, 8, 4, 6, 9, 7], [4, 1, 2, 0, 5, 3, 8, 6, 9, 7], [2, 6, 0, 5, 1, 7, 4, 3, 8, 9],
+             [0, 4, 2, 1, 3, 6, 8, 5, 7, 9], [8, 0, 3, 5, 2, 4, 1, 9, 6, 7]]
+    a_ps = [4, 4, 3, 3, 3, 3]
+    labels = [TCX, 'music-HQ-heavy', 'music-mixed', TCX, 'music-HQ-heavy', 'music-mixed']
+    gs, entries, c_los = [], [], []
+    for i, perm in enumerate(perms):
+        assert sorted(perm) == list(range(10))
+        start = '2026-12-06T%02d:00:00Z' % (18 + i)
+        c_lo, _ = S.counter_span(start, 1)
+        gs += S.programme_groups(c_lo, 1, ranked_tiles(perm))
+        entries.append(S.programme_entry(start, 1, 60.0 - 5 * i, labels[i]))             # the order of step 1 is the order of the minutes
+        c_los.append(c_lo)
+    night = S.Night(tmp_path, {'b1': {6140: dict(gs=gs, programmes=entries)}})
+    p1 = LS.run_pass1(night.read())
+    assert [up.index for up in p1.used] == list(range(6)) and [up.prog.start_utc for up in p1.used] == [e['start_utc'] for e in entries]
+    assert [up.a_p for up in p1.used] == a_ps and p1.total == 20
+    first = c_los[0]
+    for up, perm, a_p, c_lo in zip(p1.used, perms, a_ps, c_los):
+        assert [(w.c0 - c_lo) // 25 for w in up.prog.L] == perm and up.prog.n_p == 10 > a_p + POOL
+        assert sorted((w.c0 - c_lo) // 25 for w in up.chosen) == sorted(perm[:a_p]) and [(w.c0 - c_lo) // 25 for w in up.pool] == perm[a_p:a_p + POOL]
+        want = span_by_design(c_lo, perm, a_p)
+        sp = up.span
+        assert (sp.c_stop, sp.c_last, sp.span_groups, up.span_s1) == (want['c_stop'], want['c_last'], want['span_groups'], want['span_s1']), up.index
+        # c_start is c_lo - 25 once that counter is not before the first counter of the groups csv (the csv of the first programme starts at its c_lo)
+        assert sp.c_start == (c_lo if c_lo == first else c_lo - 25) and sp.c_origin == c_lo
+        assert sp.c_stop == 5 + max(w.c0 for w in up.chosen + up.pool) + 7
+        # the narrower and the wider reading of the bound are different counters here
+        assert 5 + max(w.c0 for w in up.prog.L) + 7 > sp.c_stop and want['kmax'] < 9
+    # P5: the chosen windows hold the largest c0 of the bound, so a bound over the pool alone (ranks 3..6, tile index 5) is wrong
+    assert max(perms[5][:3]) == 8 > max(perms[5][3:7]) == 5
+    # the bound of a_p = 4 and a_p = 3 programmes with the same arithmetic
+    assert [span_by_design(c_los[i], perms[i], a_ps[i])['kmax'] for i in range(6)] == [7, 8, 8, 7, 8, 8]
+
+
 @pytest.mark.parametrize('first', ['S2', 'S5'])
 def test_UT21_select_wiring_origin_is_the_first_admitted_counter_whatever_its_status_and_late_rows_are_not_admitted(tmp_path, first):
     """c_start is the FIRST COUNTER OF THE CSV (c_lo - 12, a late group S3 whose unit rows are all not held: one of them in_time, dropped by a

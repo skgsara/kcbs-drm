@@ -12,6 +12,7 @@ FC19  the best case by structure (the informative_C_best_case numbers of fc19-st
 The render phase is not part of this unit: the measurements it produces (S rms, rail flags, null flags, solved counts) are injected here
 as WindowMeasure objects, the interface listen_select.finish_selection takes.
 """
+import copy
 import json
 import re
 import sys
@@ -419,15 +420,26 @@ def test_selection_json_fields_hash_custody_and_printed_lines(tmp_path):
 
 
 def test_selection_json_is_deterministic_and_b1_rereads_the_statuses(tmp_path):
+    """B2 (the part this unit owns): two complete runs of steps 1 to 5 on two separately built nights give the same selection.json, byte for
+    byte (7.3 B2 compares selection.json). render_log.json is the same too. What this test does NOT compare: custody.json and the printed
+    lines, which can differ between two separately built nights through HEAD of each temporary repository (a commit hash carries the commit
+    time) and the paths of each work directory (the same night run twice into two work directories gives identical files and stdout once the
+    work path is normalised)."""
     a, b = tmp_path / 'a', tmp_path / 'b'
-    shas = []
+    shas, logs, customs = [], [], []
     for d in (a, b):
         d.mkdir()
         night = e2e_night(d)
         rc, lines = run_e2e(night, d / 'work', {(5, 0): 'silence'})
         assert rc == K.EXIT_OK
         shas.append(contract.sha256_file(d / 'work' / '_internal' / 'selection.json'))
+        logs.append((d / 'work' / '_internal' / 'render_log.json').read_bytes())
+        customs.append(json.loads((d / 'work' / 'custody.json').read_text()))
     assert shas[0] == shas[1], 'two complete runs of steps 1 to 5 give the same selection.json (B2, the part this unit owns)'
+    assert logs[0] == logs[1]
+    # custody.json carries the sha256 of selection.json and of render_log.json, which are equal; its other fields (HEAD) are not part of B2
+    assert customs[0]['selection_sha256'] == customs[1]['selection_sha256'] == shas[0]
+    assert customs[0]['render_log_sha256'] == customs[1]['render_log_sha256']
     # B1: the statuses in selection.json equal those re-read from groups_<kHz>.csv; one changed status stops the build
     c = tmp_path / 'c'
     c.mkdir()
@@ -441,6 +453,46 @@ def test_selection_json_is_deterministic_and_b1_rereads_the_statuses(tmp_path):
     with pytest.raises(LS.BuildCheckFailed) as e:
         LS.check_b1(doc, night.out)
     assert e.value.check == 'B1'
+
+
+def b1_document(tmp_path):
+    night = e2e_night(tmp_path)
+    inputs = night.read()
+    p1 = LS.run_pass1(inputs)
+    meas = measures(p1)
+    final = LS.finish_selection(p1, meas)
+    doc = LS.selection_document(p1, final, inputs, contract.sha256_bytes(S.SPEC.read_bytes()), None, meas)
+    return night, doc
+
+
+def test_B1_every_one_of_the_eight_statuses_of_every_excerpt_is_compared(tmp_path):
+    """B1: the replay statuses of the 8 groups of EVERY excerpt equal those of the csv. One status of one excerpt changed, at each of the 8
+    positions of each of the 20 excerpts (the first position of the first excerpt, the eighth of the last included), stops the build and names
+    exactly that excerpt with both status lists; the unchanged document passes."""
+    night, doc = b1_document(tmp_path)
+    assert len(doc['excerpts']) == 20 and all(len(x['statuses']) == 8 for x in doc['excerpts'])
+    assert LS.check_b1(doc, night.out) is None
+    for i, x in enumerate(doc['excerpts']):
+        for j in range(8):
+            bad = copy.deepcopy(doc)
+            st = bad['excerpts'][i]['statuses']
+            st[j] = 'S2' if st[j] != 'S2' else 'S1'
+            with pytest.raises(LS.BuildCheckFailed) as e:
+                LS.check_b1(bad, night.out)
+            assert e.value.check == 'B1', (i, j)
+            assert e.value.detail == {'excerpts': [{'id': x['id'], 'c0': x['c0'], 'selection': st, 'csv': x['statuses']}]}, (i, j)
+
+
+def test_B1_a_status_list_of_another_length_or_a_window_at_another_counter_stops_the_build(tmp_path):
+    night, doc = b1_document(tmp_path)
+    for i in (0, len(doc['excerpts']) - 1):
+        for edit in (lambda x: x['statuses'].pop(), lambda x: x['statuses'].append('S1'), lambda x: x['statuses'].pop(0),
+                     lambda x: x.update(c0=x['c0'] + 1), lambda x: x.update(c0=x['c0'] - 1), lambda x: x.update(c0=x['c0'] + 10 ** 6)):
+            bad = copy.deepcopy(doc)
+            edit(bad['excerpts'][i])
+            with pytest.raises(LS.BuildCheckFailed) as e:
+                LS.check_b1(bad, night.out)
+            assert e.value.check == 'B1' and [b['id'] for b in e.value.detail['excerpts']] == [doc['excerpts'][i]['id']]
 
 
 def test_B1_a_replay_file_that_changes_during_the_build_stops_the_command_and_nothing_is_written(tmp_path):
