@@ -1,0 +1,46 @@
+STAGE-1D INDEPENDENT RE-REVIEW OF ROLE1-TRUTH-SPEC.md (tag R)
+spec: /home/user/kcbs-drm/examples/dec05/m1-capture/ROLE1-TRUTH-SPEC.md
+sha256 aef30029c53125b22f76db590981fb5b882c6f2bd2d9768b2948b9cfc58604e6 (re-checked at write time), 1419 lines
+scratch: /tmp/claude-0/s/620788846405/scratchpad/rereview-role1d/ (num1.py af.py audit_i.py run_cmp.py ctrl_i.py spread_i.py sat_i.py dict_i.py dict_j.py + logs)
+Nothing tracked was edited. No sealed path, no quarantine, no clean-room source file was opened.
+
+VERDICT: freeze_with_changes. No blocker, no major. Seven concrete minors (a)-(g) and one cross-spec minor (h), plus two nits. All numbers reproduced.
+
+1. PRIOR CHECK
+1.1 stage-1c re-review (spec-reviews/role1-rereview-stage1c.json): 2 majors + 10 minors, all applied.
+  - major rescue field: rescue = choice == -1 and alt_choice >= 1 and margin5 >= 5.0 on the float32 value; fixture rescue_cases.json present; the legacy_choice trigger in R is broader than ANALYSIS/LISTEN (nit j), harmless.
+  - major RR1 wording and R3 cost: RR1 fires at zero failures for 59 <= n_crc <= 148 (fixture derived.json key rr_zero_failure_boundary reproduced); R3 cost stated in 11.
+1.2 contract-check-stage1c.json, G-findings concerning R: G1 rescue, G2 mixed_rx, G3 A2 per-block, G4 traced decoder INFO, G7 3-point clause and X1, G8 nights per frequency, G10 S7 tail, G11 T8 caption, G13 file names, G14 R7 who, G18 markers, G19 namespaces: applied. G6 (Departures) PARTLY: see finding f.
+1.3 D3-1..D3-11 and C-1..C-13: grep of ANALYSIS-SPEC (sha d9c3501e...) and LISTEN-SESSION-SPEC (sha 243dcfcc...) found no mismatch of text. A2 sentence, C-10 sentence and label caveat are verbatim across the three. Both siblings read rr_result and rr_sentence (C-8). D3-6: the five quoted frozen sentences of R 11.1 exist word for word in docs/M1-protocol-2026-12-05.md and docs/M1-capture-plan-2026-12-05.md (rev 2); no row misattributes; the 299/59/0.80 tiers appear in neither document and R says so.
+1.4 Mythos reply (docs/consult/mythos-specs-reply-2026-12-05.md) Q1/Q2/Q3/Q5 fold-ins present in R.
+
+2. REGRESSION (all run by me)
+  - status regression with audit_i.py: 0 mismatches over 2311 groups.
+  - planted control, all 3 sets: reproduced. saturation and record phases: reproduced. same-text spread: reproduced. T3 exposure: reproduced.
+  - dictionary false-confirm: stable negated-score recipe gives 24/6/1 (a first run with a non-stable argsort gave 7 on dev1246; my error, fixed, see dict_j.py).
+  - audit failures by codec family: 4 groups, 8 ACELP frames, 0 transform frames, 0 flags in the other 548 (af.py, independent decode).
+  - A_g = u(0, V) with n_crc_adj = V + F: 0.31/0.55/1.03 (first attempt used n_crc, my error, fixed).
+  - float32 spelling of all 1610 Dec-4 margins in inputs_dec4merged.csv and keys_dec4merged.csv: 0 bad.
+  - fixtures MANIFEST.json (revision 3): 32 ok / 0 missing / 0 bad. Pins 7/7 equal files. ASCII clean, no TODO.
+  - sentences_dev.json printed: dec4merged RR1 Hg_above_2pct partial tier, dev0448 RR2 bounded, dev1246 RR2 bounded; FB1 text present in each.
+  - iso-merged.npz ks differs from keys table at counter 44407245 (alternative candidate stored by the prototype); R 7.0 says so already.
+
+3. FINDINGS (all minor)
+(a) blocks_measured.m is used in the headline (3.8 lines 454 and 474) but is not defined in R; ANALYSIS 4.9 item 0 defines m as the number of blocks whose manifest lists the frequency. Change: define m in R 3.1.
+(b) 3.1 has no named refusal reason for a mismatch between outputs/sidecar hashes and their files (only manifest_mismatch for blocks). Change: name it or state that manifest_mismatch covers it.
+(c) R 3.1 line 281: block_not_in_manifest on a block directory or a frequency not in session-manifest.json; session-manifest.json has no frequency field, so the frequency clause cannot fire (frequencies come from per-block manifests). Change: drop the frequency clause or say per-block manifest.
+(d) near_fill JSON key (3.8 line 462) has no field list, and the status csv has no byte-position column although 3.8 says the near-fill count source includes byte positions. Change: list the near_fill fields and say where the positions come from.
+(e) TS20 (line 1029) says forbidden words of W2 absent, but FB1 contains the words error-free inside a negation, so the test as worded fails the template. Change: TS20 should say forbidden words absent outside FB1 negation, or W2 should whitelist FB1.
+(f) R 11.1 says its Departures rows are as in the ANALYSIS table; A5, A14, X3 are there (ANALYSIS lines 1563-1570) and R1 too, but X1 and R3 are not. Change: say R 11.1 holds X1 and R3 itself, or add them to ANALYSIS 8.5.
+(g) training-contamination wording: ANALYSIS 3.6 says not on sealed TEST; R 1.4 line 205 says unknown, advice not verified here, and R Q5/7.0 state the general-Korean text training flatly (line 1307). Change: one sentence in all three specs, saying general Korean plus the two DEV captures, overlap with the 1,782 not verified.
+(h) cross-spec: LISTEN-SESSION-SPEC 3.5 (lines 292-293) lists the pin script outputs as 3.1, 3.2, 3.5, ANALYSIS 6.5 and pins.json; R 3.12 (line 552) says the same script writes the R pin table too. Change: add ROLE1-TRUTH-SPEC 3.12 to the LISTEN list and UT19 scope.
+nit (i): rescue_cases.json case no_rescue_float64_literal_rounds_up has expected_rescue 1 although the name says no rescue; check the name or the flag.
+nit (j): legacy_choice trigger broader in R than in ANALYSIS/LISTEN (accepted-true with choice -1); harmless.
+
+4. PENDING AUDIT
+19 ids, 45 markers, each in the exact form [PENDING DECISION <id>: owner|Mythos|both] at first use; the 19-row table of section 11 carries question, recommendation, cost and depends-on; ids consistent with the union (R7 both, A5 both, A15 present, X7 present, R4 merged into A5, X3 both with R5 and R7).
+Table ids (read from section 11 lines 1372-1390): R1 owner, R2 Mythos, R3 owner, A5 both, R5 owner, R6 Mythos, R7 both, R8 owner, R9 owner, R10 owner, R11 owner, A2 owner, A4 Mythos, A14 owner, A15 owner, X1 owner (includes whether a by-construction role-0 gate satisfies protocol 7), X3 both, X4 owner, X7 owner = 19 rows. Mythos-only: R2, R6, A4. Both: A5, R7, X3.
+Nit i detail: the case name no_rescue_float64_literal_rounds_up has expected_rescue 1 and a note saying the float64 literal 4.9999999 has float32 value 5.0 so the rescue test passes; the name says the opposite of the flag.
+
+5. NOT RUN
+sealed data; loss-simulation re-draw; runtime and wall time; Tier C re-decode; role-0 gate power table; DRY-2; refusal paths and exit codes (no implementation exists); commits.

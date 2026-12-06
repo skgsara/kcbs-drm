@@ -1,9 +1,9 @@
 # M1 registered capture - analysis spec: causal replay, three-number coverage scorer, gate drift log
 
-Status: SPEC (stage 1c, revision 2: after the independent stage-1 review of 2026-12-05 (examples/dec05/m1-capture/spec-reviews/
-replay-review-stage1.txt), its re-review (spec-reviews/replay-rereview-stage1b.json), the cross-spec check
-(spec-reviews/consistency-stage1b.json) and the third Mythos consult (docs/consult/mythos-specs-reply-2026-12-05.md)), for freezing
-by a commit that precedes the first registered block being analysed. Nothing in this file has been run on registered data; there
+Status: SPEC (stage 1d, revision 3: after the independent stage-1 review of 2026-12-05 (examples/dec05/m1-capture/spec-reviews/
+replay-review-stage1.txt), its re-reviews (spec-reviews/replay-rereview-stage1b.json and replay-rereview-stage1c.json), the cross-spec
+checks (spec-reviews/consistency-stage1b.json and contract-check-stage1c.json) and the third Mythos consult
+(docs/consult/mythos-specs-reply-2026-12-05.md)), for freezing by a commit that precedes the first registered block being analysed. Nothing in this file has been run on registered data; there
 is none yet. This document specifies; it does not implement. The implementation (stage 2) must reproduce every formula, constant and
 worked example below to the digit, and the tests of section 6.8 are the acceptance bar. Choices that belong to the owner or to
 Mythos are applied here with the recommended option, marked inline at first use as [PENDING DECISION <id>: owner|Mythos|both], and
@@ -14,10 +14,14 @@ Interface with the sibling specs (ROLE1-TRUTH-SPEC.md, LISTEN-SESSION-SPEC.md, s
 S1..S7 are the group statuses of 4.2 (S5 = partial); the margin strata of ROLE1-TRUTH-SPEC are M8HI (margin over all eight columns,
 margin8 >= ACCEPT_MARGIN = 5.0, provenance not idle) and M8LO (margin8 < 5.0); idle-provenance groups form their own row wherever a
 margin stratum is printed (4.2); the role-1 use set is M8HI plus status I (idle), called M8-usable; this spec writes S1_m8 for the
-groups of S1 that are M8-usable (S1_m8 = S1_m8hi + S1_idle). Consumers read the outputs of 6.2 (keys_<kHz>.npz, units_<kHz>.npz and its
-sidecar, groups_<kHz>.csv, coverage and drift files, report.json) and the session manifest of 4.9. A frequency whose report.json
-entry has valid = false or partial = true is not measured: consumers refuse it with the reason valid_false or partial. Consumers cast
-counters to int64 and margins to float64 and test margin >= 5.0 on the float32 value (6.2).
+groups of S1 that are M8-usable (S1_m8 = S1_m8hi + S1_idle). Consumers read the outputs of 6.2 (keys_<kHz>.npz, units_<kHz>.npz and its sidecar, groups_<kHz>.csv, coverage and drift files,
+report.json) and results/session/session-manifest.json of 4.9. The keys file carries choice in {0, -1}, alt_choice and rescue (3.6, 6.2);
+the column mixed_rx of groups_<kHz>.csv is required (3.3, 6.2). A frequency-block whose report.json entry has valid=false or partial=true
+contributes nothing and is listed NOT MEASURED with block id and reasons; the other blocks of the same frequency are summed and the
+frequency line states n of m blocks measured; other frequencies are unaffected; every committed block is listed either way (no omission
+after the numbers are seen) [PENDING DECISION A2: owner]. ROLE1-TRUTH-SPEC 3.1 and LISTEN-SESSION-SPEC 2.2 refuse such a frequency-block
+(reasons valid_false, partial) and continue with the other blocks and frequencies. Consumers cast counters to int64 and margins to
+float64 and test margin >= 5.0 on the float32 value (6.2).
 
 Plan rows this spec closes (docs/M1-capture-plan-2026-12-05.md section 5): "causal replay at a stated playout
 deadline", "three-number coverage scorer per class", "gate drift log (accept rate, margin histogram)". It instantiates
@@ -67,9 +71,9 @@ generating method in section 8.3); this spec cites the fixtures, not any session
 | LAMBDA_SENS_MS | 0, 500, 1000 | margins of the latency sensitivity table (3.7); OUTPUT ONLY, never used to admit a unit or decide a status |
 | S1_MS | 150 | pass-1 budget for the previous-group context (section 3.5) |
 | KD_PRIOR_S | 3.72 | last-resort receiver-to-counter-clock offset, from five Dec-4 cells (section 2.4) |
-| KD_MIN_UNITS | 20 | least number of E-based units for a per-cell Kd (2.4) and for the C1 evaluation of a cell |
+| KD_MIN_UNITS | 20 | least number of E-based units for a per-cell Kd (2.4) and for the check C1 evaluation of a cell |
 | KD_BAND_S | 0.40 | INFO band of check C1 (section 7): abs(Kd_cell - KD_PRIOR_S) beyond it is printed, never gates |
-| SPREAD_MAX_S | 0.10 | C1 validity limit on the spread of K(u) within a cell (section 7) |
+| SPREAD_MAX_S | 0.10 | check C1 validity limit on the spread of K(u) within a cell (section 7); decided by [PENDING DECISION A13: both] alone |
 | OUTLIER_S | 0.25 | a unit whose E-based arrival is further than this from the counter-clock model is re-placed |
 | BREAK_NS | 1000000 | clock-map break threshold (1 ms) |
 | ANCHOR_SAMPLES | 192000 | clock-map anchor spacing (4 s at 48 kHz) |
@@ -78,15 +82,17 @@ generating method in section 8.3); this spec cites the fixtures, not any session
 | MODEL | models/kcbs-text-keys-v1.npz | text-key model (pinned by sha256 in section 6.5) |
 | CELL_WALL_LIMIT_S | 900 | wall limit per cell for the cold pass and for the timing pass (1.3, 2.2); the measured times are 15 s (60 times below) |
 | BLOCK_WALL_LIMIT_S | 10800 | the 3 h stop of a block analysis (6.4) |
-| MIN_FREE_OUT_GB | 6 | refusal R9: the driver does not start with less free space on OUT (6.4, 6.10) |
+| REANALYSIS_MAX | 1 | a frequency-block that stopped partial at that stop may be re-analysed this many times, and the second report never replaces the first (6.4) [PENDING DECISION A15: owner] |
+| MIN_FREE_OUT_GB | 6 | refusal R9: the driver does not start with less free space on OUT (6.4, 6.10) [PENDING DECISION X7: owner] |
 | BIAS_MIN_WORDS | 500 | least Wrx of a word class for which the class-mix bias b_k of 4.6 is tested; below it N1_hat_k is flagged unreliable (reason few_words) |
 | GUARD_S | 10 | recorder stop before a grid boundary or END (examples/dec03/capture/amend3/record_loop_grid.sh GUARD): used ONLY in the statements about the last window and the interior gaps (1.4), never in a computation |
 
 Windows come from the counter clock alone. A group belongs to the window floor(T(c) / W_MS) (1.4); no receiver
 timestamp, Kd or clock map enters that assignment, so no clock error of any size can move a group into another window.
-T_REF_MS is a constant of this spec: it is never re-estimated from registered data, whatever C1 shows (7, C1). The analyst constants
-S1_MS, KD_MIN_UNITS, KD_BAND_S, SPREAD_MAX_S, OUTLIER_S and COVER_LEAD_S/COVER_TAIL_S are backed by development data (2.4, 2.5, 4.2, C1),
+T_REF_MS is a constant of this spec: it is never re-estimated from registered data, whatever check C1 shows (7, check C1). The analyst constants
+S1_MS, KD_MIN_UNITS, KD_BAND_S, OUTLIER_S and COVER_LEAD_S/COVER_TAIL_S are backed by development data (2.4, 2.5, 4.2, check C1),
 are not independently validated and change no key; together with the drift constants of 5.4 they are [PENDING DECISION A11: owner].
+SPREAD_MAX_S = 0.10 s and the void rule of check C1 belong to pending decision A13 and to no other row (7).
 Since W_MS / 1200 = 250 exactly, every window holds 250 counters; with T_REF_MS = 1795934381232 the values T(c) mod 300000 are
 432, 1632, ..., 299232 ms (a fact of the constant, fixture window_arithmetic.json, not a tolerance).
 
@@ -102,28 +108,53 @@ contrib/kcbsdrm/keys, never recurses over the repo root, never writes under exam
 scripts/group_text_keys.py. No wav/flac enters a tracked directory. No decision below depends on the outcome of
 any registered number (section 8.1 lists the decisions and where each is fixed).
 
-0.5 Order of operations on a registered block (fixes what may be looked at before what):
+0.5 Order of operations on a registered block (fixes what may be looked at before what). The whole sequence runs inside the block analysis,
+after the freeze commit; no step of it, the clock checks of step 2b included, is run on a registered cell before that commit
+[PENDING DECISION A3: owner] (recommended: no early run, the plan rule stands; 8.2 OQ8):
 0. The block manifest (1.6) is committed: block span B0 B1 equal to the start_block.sh START and END, the explicit list
    of cell stems with sha256 of wav, receipt and timing file, and the frequencies present. It is made from file names
-   and file hashes only (no decoding, no mode mix). The driver refuses to run without it (6.10).
+   and file hashes only (no decoding, no mode mix). The driver refuses to run without it (6.10). The block is also a line of the
+   recorded-blocks registry results/session/recorded-blocks.txt, appended by start_block.sh at block start (4.9 item 0).
 1. block.json (copy of the manifest, commit ids, V1-V4 results of 1.2, pins, canary result, spec sha256) is written and checked
    against the freeze commit. The canary of 6.5 passes, else the run is refused. No registered decoding yet.
 2. Cold pass per cell (receive_drm_iq.py) and timing pass per cell (section 2.2). Output: transports, E positions; then the per-cell
    state file cells/<stem>/cell.json (cold-pass state, Kd, tiers; 6.2), written after the passes.
-3. labels.json: window labels and programmes, from clear mode bytes of the union transport only (no key, no keying
+2b. Structural checks on the cold-pass and timing-pass artefacts only (section 7, Order): check C5 and check C1 first, then check C6,
+   check C4 and check C3 (report only). They use no label, key or coverage number, and their consequences are applied BEFORE step 3, so
+   that nothing later sees a cell they exclude: a cell flagged and excluded by check C1 is treated like a V1/V2 failure (its units are not
+   read, so it is absent from the union transport that step 3 labels and from the replay; its time is S7 unless another cell covers it);
+   a cell whose E is voided by check C5, or every cell of the block when the check C5 spot check fails, uses tier A3; a frequency voided by
+   check C1 carries valid=false from this step on (its labels, coverage and drift files are still written and repeat valid and the
+   reasons at top level, 6.2).
+3. labels.json: window labels and programmes, from clear mode bytes of the union transport of the cells that remain after step 2b only (no key, no keying
    outcome is read). Written and hashed BEFORE step 4 runs, so selection cannot be steered by outcome.
 4. Causal replay (section 3), then scoring (section 4), then drift log (section 5).
-5. Checks (section 7, scope per check in 7.1): C1 and C5 act on every cell of every block (they are the only ones that change what
-   the report computes); C9 runs on the first block of each frequency; every other check is computed for every block and is report-only.
-   Results are written into report.json, never fed back except where C1 and C5 say so.
-6. Cross-block step (4.9): the session manifest is committed, then aggregate_blocks runs; the ROLE1 audit and the LISTEN generator
-   start only after the session manifest is committed.
+5. The remaining checks (check C2 and check C7 to check C13: they need the replay or the admission step; scope per check in 7.1; check C9
+   runs on the first block of each frequency only): computed after step 4, report only. Results are written into report.json and never fed
+   back; the only checks that change what the report computes are check C1 and check C5, and they ran in step 2b.
+6. Cross-block step (4.9): results/session/session-manifest.json is committed, then aggregate_blocks runs; the ROLE1 audit and the LISTEN
+   generator start only after session-manifest.json is committed [PENDING DECISION A2: owner].
 
 0.6 Scope: what this spec does not cover. The plan and protocol deliverables below belong to no spec in this directory and are
 stage-2 pieces owned by the orchestrator [PENDING DECISION X1: owner]: (a) the condition-1 counter of slots without a named rule
-(decisions.csv plus a counter; plan row 1), (b) the role-0-as-hidden truth runner (plan row 5, protocol 6), which is built on the
-capture format frozen here. The protocol 7 role-0 codec-gate audit (exact TCX20/HQ termination checks on role-0 frames of transform
-groups, run as an audit per group) is owned by ROLE1-TRUTH-SPEC.md section 4.5; this spec does not implement or score it (3.6).
+(the existing scheduled_listen.py decisions.csv plus a counter; plan row 1), (b) the role-0-as-hidden truth runner (plan row 5, protocol 6;
+the existing development script examples/dec05/music/ea/freetruth_role0.py, to be frozen on the capture format frozen here), (c) the protocol 3
+3-point clause ("end-to-end within 3 points of the worse of inside-keyed and estimator-alone"), which protocol 3 retains as a reported metric
+and not as a gate: a report line only, labelled not a gate, and it reads not measured when no estimator-alone number exists (the estimator is
+retired as an M1 gap fill, protocol 4, and no spec of this directory produces an estimator-alone number). The protocol 7 role-0 codec-gate audit (exact TCX20/HQ
+termination checks on role-0 frames of transform groups, run as an audit per group) is owned by ROLE1-TRUTH-SPEC.md section 4.5; this
+spec does not implement or score it (3.6).
+
+0.7 Names (the ids of this document are written so that they never collide). Pending decisions are A1 to A15 and X1 to X4 and X7 (table of 8.5; X5 and X6 concern LISTEN-SESSION-SPEC only); in
+running text they appear inside the marker [PENDING DECISION <id>: who] or as "pending decision <id>", and an id of a sibling spec carries
+the name of the spec (ROLE1 R4, LISTEN L2). Arrival tiers (2.5) are always written tier A1, tier A2, tier A3 and are never pending ids.
+Checks of section 7 are written check C1 to check C13, refusals of 6.10 refusal R1 to refusal R11, tests of 6.8 T1 to T27, items of the
+interface contract C-1 to C-13 (with the hyphen), and the amendment requests of the Departures table of 8.5 A-1, A-2, ... (with the hyphen:
+requests against the frozen protocol and plan, neither pending ids nor the Amendment 1 of LISTEN-SESSION-SPEC 13.3). Two files are never
+called by one name: results/session/session-manifest.json is the manifest of the capture session (4.9: every committed block manifest) and
+results/listen/listen-manifest.json is the manifest of the listening session (LISTEN-SESSION-SPEC 2.3: a subset of the blocks of
+session-manifest.json and every omitted block with its reason); the full file name is written at every use. mixed_rx is the 0/1 column of
+groups_<kHz>.csv and mixed_receiver is the count of groups with mixed_rx = 1 (3.3); no other definition is used for either name.
 
 ## 1. Inputs, layout, cell/block mapping, clock handling
 
@@ -187,7 +218,7 @@ exporter modules run, so an exception in one of them exits with code 1 although 
 | state | artefacts | consequence |
 |---|---|---|
 | ok | rf/msc.bin non-empty with size a multiple of 732, and transport/data_units.npz and transport/provenance.json load (counters, phases, du of shape (N, 716) uint8, equal lengths N >= 0) | the cell has its units. If the exit code was not 0 the cell is also flagged cold_exit_nonzero (printed, no other effect) |
-| no_lock | wav valid (V1, V2 pass) and rf/msc.bin absent or of size 0 | zero units; timing pass skipped; the cell counts as RECORDED (its span is a covered span, so its groups are S6 where no other cell holds them); reported as no_lock; C5 and C1 are "not applicable" for it |
+| no_lock | wav valid (V1, V2 pass) and rf/msc.bin absent or of size 0 | zero units; timing pass skipped; the cell counts as RECORDED (its span is a covered span, so its groups are S6 where no other cell holds them); reported as no_lock; checks C5 and C1 are "not applicable" for it |
 | cold_pass_failed | msc.bin non-empty but the transport is absent or does not load, or msc.bin size is not a multiple of 732, or the cold pass was killed at CELL_WALL_LIMIT_S | zero units; timing pass skipped; counted as RECORDED (S6 where nothing else holds the groups), reported as cold_pass_failed and counted separately from no_lock; never repaired |
 A cell whose wav fails V1 or V2 has no valid recording at all and is excluded (its time is S7 unless another cell covers
 it); that is not a cold-pass state. No cell state stops the block. The Kd of a cell with zero units comes from 2.4
@@ -281,7 +312,8 @@ states any of 6140, 3205 that has no cell ("not recorded"); it never drops a fre
 (5) A manifest that is not tracked by git, or differs from its committed version (git diff against HEAD), makes the
 driver refuse (6.10); block.json records the commit id of the manifest and the HEAD commit id. (6) start_block.sh keeps no record of START
 and END; the orchestrator changes it to write them into OUTDIR/start_end.txt (a stage-2 task of the orchestrator; this spec does not edit
-the script) and the manifest author hashes that file into start_end_sha256, so that B0 = START and B1 = END become a machine check of R1;
+the script, and the registered recording loop is not touched) and to append one line block_id,start_utc,end_utc to
+results/session/recorded-blocks.txt at block start (that registry line is committed with the block start, 4.9 item 0); the manifest author hashes OUTDIR/start_end.txt into start_end_sha256, so that B0 = START and B1 = END become a machine check of refusal R1;
 until then the equality is checked by review at the commit of the manifest. Cells recorded but unusable (no_lock, cold_pass_failed, failed V1
 or V2) stay in the manifest and in the report with their state.
 
@@ -307,8 +339,8 @@ tier A3; provenance stores absolute paths, so both sides are compared after os.p
 A3 for that unit). When all four packets point to one record, rec(u) is that record. The cell is flagged
 `multi_record_units` with the count of units whose entries list more than one distinct record. The smallest-index
 variant rec_min(u) = the smallest index over all packets and copies is NON-causal (it can place a unit before its last
-packet exists) and is used only as a sensitivity report: C4 prints the number of units whose in-time status would
-change under rec_min(u) (the same words in 2.1, C4 and 8.1; T23 tests rec(u) = max over packets of the minimum record per packet,
+packet exists) and is used only as a sensitivity report: check C4 prints the number of units whose in-time status would
+change under rec_min(u) (the same words in 2.1, check C4 and 8.1; T23 tests rec(u) = max over packets of the minimum record per packet,
 multi_dump and rec_min).
 
 2.2 Exact emission position E(r) (tier E). Dream is a causal, deterministic decoder: record r is written at a fixed
@@ -335,8 +367,8 @@ how much of the wav it had read when it wrote each record:
   Why this wording: the real log of the jl1edu 22:00:59 cell opens the wav 4 times; each open reads the 44-byte header,
   then does lseek(WAV, 230400000, SEEK_CUR) = 230400044 (an end-of-file probe) and lseek(WAV, 44, SEEK_SET) = 44 before
   the next open. A parser that let lseek raise pos gives E = 57600000 (end of file) for every record, a silent wrong
-  arrival model that C5 (monotone, E <= sample_pairs, msc identity) alone would not catch (fixture strace_probe.json
-  holds the real pattern, T2 uses it; the added C5 sanity conditions below catch it).
+  arrival model that check C5 (monotone, E <= sample_pairs, msc identity) alone would not catch (fixture strace_probe.json
+  holds the real pattern, T2 uses it; the added check C5 sanity conditions below catch it).
 - E is non-decreasing and E[r] <= sample_pairs; E has more than one distinct value (when it has at least 2 records) and
   E[0] is below 10 percent of sample_pairs (a cell whose lock is acquired later than that falls to tier A3, which is
   conservative; the five Dec-4 cells have 0.2 to 5.4 percent).
@@ -350,10 +382,10 @@ records are emitted in bursts of the 640-pair read quantum, not at a steady 0.4 
 instead of modelled. Fixture timing_E.csv: per cell the record count, first and last E, sha256 of E (int64 little-endian), spacing histogram.
 Prefix-run check (independent of strace): Dream run on a prefix of the wav that ends at E[r] - 640 pairs yields r
 records, at E[r] yields r+1 (record 100 of the jl1edu 22:00:59 cell: E = 2039040; 100 records at 2038400, 101 at
-2039040; the 2037760 prefix also gives 100). This is the spot check of C5 and the fallback if strace is unavailable
+2039040; the 2037760 prefix also gives 100). This is the spot check of check C5 and the fallback if strace is unavailable
 (the fallback is "prefix-check only", not a full E: without strace the cell uses tier A3).
 
-2.3 Arrival of a unit (tier A1/A2). t_a(u) = M_cell(E[rec(u)]) in integer ns, on the cell's own receiver clock, with
+2.3 Arrival of a unit (tier A1 or tier A2). t_a(u) = M_cell(E[rec(u)]) in integer ns, on the cell's own receiver clock, with
 rec(u) of 2.1. The sample whose consumption completes the record is the earliest moment the unit exists at the receiver,
 which is what a live receiver sees up to the processing time of the live decoder and the live transport finalisation
 (neither is measured offline; 2.8 and check C2 report their effect as a sensitivity, it is not hidden in a constant).
@@ -361,11 +393,11 @@ which is what a live receiver sees up to the processing time of the live decoder
 2.4 Counter-clock model, calibration from data only. Under the counter clock a unit (c, p) is on air at
 T(c) + 400*p ms (frame start). Define the unit's offset in integer ns K_ns(u) = t_a(u) - (T(c) + 400 p) * 10^6 where
 t_a(u) is the E-based arrival of 2.3 (before any outlier decision). Let U_E(cell) = the units of the cell with an
-E-based arrival: the cell has a valid E (timing pass void-free, C5 conditions of 2.2 met), a usable clock map (K1 or K2),
+E-based arrival: the cell has a valid E (timing pass void-free, check C5 conditions of 2.2 met), a usable clock map (K1 or K2),
 rec(u) exists and rec(u) < len(E). Per cell Kd_cell = the LOWER MEDIAN of K_ns(u) over ALL units of U_E(cell) (sorted
 ascending, element (n - 1) // 2; integer ns), with NO outlier filter, and only if n >= KD_MIN_UNITS = 20. The outlier flag
-of 2.5 is then evaluated against this Kd (a median is robust to up to 49 percent outliers; C4 reports the outlier count,
-and the same set and the same minimum are used by C1). The model arrival for any unit of the cell:
+of 2.5 is then evaluated against this Kd (a median is robust to up to 49 percent outliers; check C4 reports the outlier count,
+and the same set and the same minimum are used by check C1). The model arrival for any unit of the cell:
 t_m(u) = (T(c) + 400 p) * 10^6 + Kd_cell ns.
 Fallback order for a cell with fewer than 20 units in U_E (including a cell with no units, 1.3): (a) lower median of the
 Kd of the other cells of the same site and frequency in the block that have their own Kd; (b) lower median over all
@@ -388,10 +420,10 @@ index is NOT used anywhere.
 | A1 | cell has valid E and K1 map, E-based arrival within OUTLIER_S of t_m | M_K1(E[rec]) |
 | A2 | cell has valid E and K2 map (no csv), within OUTLIER_S of t_m | M_K2(E[rec]) |
 | A3 | no valid E, or no usable map, or the E-based arrival is an outlier (abs(t_a - t_m) > 0.25 s, integer ns, strictly greater), or rec(u) missing, or rec(u) >= len(E) | t_m(u) |
-A unit is never left unplaced: A3 needs only the counter and a Kd, and Kd always exists (fallback c). Under K1 every
+A unit is never left unplaced: tier A3 needs only the counter and a Kd, and Kd always exists (fallback c). Under K1 every
 sample is placeable (1.5: the segments tile the wav). The counter is CRC-protected data, the outlier test exists because a
 wrong clock map or a wrong record index is more likely than a wrong counter; an outlier is re-placed on the model and
-counted (`n_outlier` per cell; C1 and C4 look at it). If a unit's counter is itself implausible (its model time
+counted (`n_outlier` per cell; checks C1 and C4 look at it). If a unit's counter is itself implausible (its model time
 (T(c) + 400 p) * 10^6 + Kd_cell lies more than 120 s outside the hull of the cell's span, from the start of the first
 segment to the end of the last) it is `implausible`: excluded from the store, counted, and listed in report.json (never
 seen on Dec-4).
@@ -400,24 +432,24 @@ seen on Dec-4).
 check on development data, Dec-4 and Dec-5 scout cells):
 | source | size | enters |
 |---|---|---|
-| E quantum | +0 / -13.3 ms (record written at the end of a 640-pair read) | A1/A2 |
-| K1/K2 map | below 30 us (K2 vs csv on scout cells) | A1/A2 |
-| live vs offline decoder processing and live transport finalisation | not measured offline (finalisation lookahead of the live prototype: up to 1.2 s, live-map README S3) | not in any arrival; its effect on D is the sensitivity table of 2.8 and C2 |
-| counter-clock model (A3), own-cell Kd | +-0.03 s (std of K within a cell 0.022 s) | A3 |
-| A3 with Kd borrowed from another cell | +-0.05 s (std of cell means 0.021 s, range 3.690..3.741) | A3 |
-| A3 with KD_PRIOR_S | +-0.07 s on the five development cells | A3 |
+| E quantum | +0 / -13.3 ms (record written at the end of a 640-pair read) | tier A1, tier A2 |
+| K1/K2 map | below 30 us (K2 vs csv on scout cells) | tier A1, tier A2 |
+| live vs offline decoder processing and live transport finalisation | not measured offline (finalisation lookahead of the live prototype: up to 1.2 s, live-map README S3) | not in any arrival; its effect on D is the sensitivity table of 2.8 and check C2 |
+| counter-clock model (tier A3), own-cell Kd | +-0.03 s (std of K within a cell 0.022 s) | tier A3 |
+| tier A3 with Kd borrowed from another cell | +-0.05 s (std of cell means 0.021 s, range 3.690..3.741) | tier A3 |
+| tier A3 with KD_PRIOR_S | +-0.07 s on the five development cells | tier A3 |
 | inter-site clock offset | 28 ms on Dec-4 (mean arrA - arrB -0.0275 s, std 0.00015 s over 204 shared units) | admission, first-arriving |
 All entries are far below the 4 s admission window; section 2.8 shows how much slack that is.
 
 2.7 What happens to a unit that cannot be placed. By 2.5 none is left unplaced; the failure cases and their effect:
-(1) timing pass void (hash mismatch, strace missing, parse error, failed C5 sanity conditions of 2.2): the whole cell uses
-tier A3 with Kd from siblings or the prior; the cell is listed under `arrival_tier_counts` and C5 reports it. (2) K1 and K2
+(1) timing pass void (hash mismatch, strace missing, parse error, failed check C5 sanity conditions of 2.2): the whole cell uses
+tier A3 with Kd from siblings or the prior; the cell is listed under `arrival_tier_counts` and check C5 reports it. (2) K1 and K2
 both unusable: same. (3) a cell with no valid wav (V1 failure): its units do not exist; its time is S7 (unrecorded)
 unless the other site covers it. (4) implausible counters: dropped and counted. (5) a no_lock or cold_pass_failed cell
 (1.3) has no units at all: nothing to place, its time is S6. The consequence of a lower tier is a larger arrival error of
 at most a few tenths of a second (2.6) against a 4 s window; section 2.8 quantifies that no group changes status for
 errors below 4.25 s on the Dec-4 pair. The driver additionally reports, per block and frequency, the fraction of units
-placed by A3 and the in-time status flips if all E-placed units are replaced by their A3 values (check C13 of section
+placed by tier A3 and the in-time status flips if all E-placed units are replaced by their tier A3 values (check C13 of section
 7, output field a3_flips of report.json), so the choice of tier is never an unreported step.
 
 2.8 Dec-4 sensitivity (FEASIBILITY CHECK ON DEVELOPMENT DATA; fixtures sensitivity_delta.csv and
@@ -462,7 +494,7 @@ solver and the audit rule differ from the batch run (keyed_listen.py, solve_and_
 one event per key (c, p): its FIRST copy, defined as the first row of that key in the file order of
 rx/transport/data_units.npz (the GroupStore rule, scripts/group_store.py read_transport_units; this is a definition, not a
 claim about record order). The driver counts and lists the keys that have more than one row in the file (report.json multi_row_keys: the count and the counters,
-C8) and uses the first row in file order; it makes no assertion against record order, because rec(u) belongs to a key (2.1), not to a
+check C8) and uses the first row in file order; it makes no assertion against record order, because rec(u) belongs to a key (2.1), not to a
 row, so rows cannot be paired with records. All five Dec-4 transports have zero duplicate keys and rows
 sorted by key and by record, so this rule is unexercised on development data (T5 exercises it synthetically). Later copies of
 the key inside the source are ignored whatever their bytes (GroupStore rule, never a conflict). An event is (t_a, receiver, source, 716 bytes) with t_a from section 2. Receiver
@@ -478,7 +510,7 @@ order for ties: jl1edu before edo; then source (cell stem) lexicographic. Events
 - admitted[p] = the events of copies[p] with t_a <= cutoff(c) (integer comparison; equality admits).
 - merged_in[p] by the GroupStore rule on the admitted events: no admitted event: absent; the admitted events from
   different sources are byte-identical: that unit; they differ: CONFLICT, the unit is dropped from the group and a
-  conflict is counted (expected 0; C8). Conflicts are evaluated on ALL copies admitted by the cutoff, including a copy that
+  conflict is counted (expected 0; check C8). Conflicts are evaluated on ALL copies admitted by the cutoff, including a copy that
   arrives after t_complete(c) (the second receiver's copy arrives about 28 ms after the first on Dec-4): a conflict is a
   retrospective integrity rule, not something a live receiver could see in time; it can only remove a unit, and a group
   without conflict is unaffected by it.
@@ -494,13 +526,18 @@ complete a group earlier, never later), the group completes when its last phase 
 and the deadline counts from the first-arriving phase-2 copy. A phase-2 held only by the slower receiver sets t_ref
 to that receiver's arrival (the frozen definition, applied literally).
 Completeness under min_phases = 3 is evaluated on this merged mixed-receiver admitted set: a group is complete_in when all 3 phases
-(12 packets, the "12 units" of the interface contract) are held, each phase possibly from a different receiver, byte-identical where
+(12 packets: 3 phases of 4, which the interface contract writes as 12 data units) are held, each phase possibly from a different receiver, byte-identical where
 both receivers hold it. The audit (3.6) decodes the merged words (du3 = the merged unit bytes), never the words of one receiver. The
 driver prints, per frequency and per window row, mixed_receiver = the complete_in groups that are not complete in time at any single
 site alone, where a site alone means: only the copies of that site's cells, t_ref = that site's earliest phase-2 copy, cutoff = that
 t_ref + D_MS, every phase present and byte-identical among the copies admitted by that cutoff. The same site-alone rule gives N1_site
 (4.4). On the Dec-4 pair (4.8): 249 groups complete in time at jl1edu alone, 341 at edo alone, 552 in the union, of which 1 is
 mixed-receiver; the 39 groups complete at both sites alone are counted once in the union.
+Per group the same definition is the column mixed_rx of groups_<kHz>.csv (1 iff the group is complete_in and not complete at any single
+site alone), a REQUIRED column (6.2): ROLE1-TRUTH-SPEC 3.1 and LISTEN-SESSION-SPEC 2.1 use this definition and this count and refuse a
+groups file without the column (reason missing_column_mixed_rx). mixed_receiver is the count of groups with mixed_rx = 1, printed per
+frequency (the total row of coverage_<kHz>.json), per window row and in the drift rows. A variant such as "the earliest copies of the
+three phases do not all come from one receiver" is a different quantity and is not called mixed_rx or mixed_receiver.
 
 3.4 Forward pass. Groups with complete_in are processed in ascending (t_complete, c). For each group c:
 1. context: prev_unit as in 3.5 (or None);
@@ -518,7 +555,10 @@ prev_unit must satisfy t_complete(c-1) + S1_MS <= t_complete(c). Copies read onl
 "used". A violation is a bug and aborts the run.
 
 3.5 What goes into prev_unit (rule R_complete) [PENDING DECISION A8: Mythos]. The solver takes one optional hint: the last plaintext text unit of the
-previous group, because the text stream continues across groups. Definitions: pass-1 of a group g =
+previous group, because the text stream continues across groups. The replay treats the two hints of the batch harness as follows: prev_unit is
+causal and is what the live receiver has (plan section 5: key with prev_unit only), so it is used, under the readiness test of the table below;
+next_unit (the first unit of the following group) is non-causal and is never used, and the neighbour pass of the batch harness (3.6) is not
+part of the live rule. Definitions: pass-1 of a group g =
 `solve_group(tails_g, model, present=np.ones(3, bool), alternatives=6)` with NO context (no prev_unit, no next_unit,
 never chained from g-1); prev_unit(g) for use by g+1 = `int(units_of(tails_g ^ R1_g['ks'])[2, NUNITS-1])` (the last
 unit, index 7, of phase 2 under pass-1's best key; units_of and NUNITS from scripts/group_text_keys.py).
@@ -579,6 +619,11 @@ Rule LA, applied to every complete_in group:
    ACCEPT_MARGIN). A RESCUE group is NOT accepted, never used by any consumer (keys npz accepted = false), stays in S2 and is printed as
    its own line (rescue in every coverage and drift row, column rescue of groups_<kHz>.csv, words Wresc of 4.3). The offline
    choice_hist of 5.5 is the first passing candidate over 0..5 (or -1: none) for every complete_in group.
+The keys file stores the three fields side by side: choice (0 or -1 only), alt_choice and rescue (uint8, 1 iff the expression above holds).
+ROLE1-TRUTH-SPEC and LISTEN-SESSION-SPEC read these fields, test rescue and never choice > 0 for a rescue, and refuse a keys file that has a
+row with choice > 0 (a legacy batch-format file; reason legacy_choice), which they count nowhere (6.2). On the Dec-4 merged pair (552 keys,
+fixture dryrun_keys.csv) choice is 0 in 548 groups and -1 in 4, no accepted group has choice != 0, rescue is 0 in all 552, and one group has
+alt_choice >= 1 (counter 44407245: alt_choice 3, margin5 0.0438 < 5.0).
 min_phases = 3 holds by construction on the merged set (3.3). The all-eight-column margin is recorded for the drift log and for the
 role-1 use of protocol section 7 (role-1 bytes 12 to 15 are accepted on neither the margin over bytes 0 to 11 nor the role-0 audit, so
 M1 reports their accuracy separately; this replay only carries them; rule RF of 3.12).
@@ -598,6 +643,10 @@ Wording of the audit claim [PENDING DECISION A5: both]. Protocol section 7 calls
 errors in the 1,782 labelled of 2,272 accepted on sealed TEST (one-sided 95 percent bound about 0.17 percent). The wording fixed for
 every output and for the M1 report (one sentence group, quoted verbatim, also in the A5 row of 8.5) is:
 "Outputs say isolated per-candidate role-0 audit. The 0.17 percent bound of protocol 7 (0 errors in 1,782 labelled sealed-TEST groups) was measured with the batch harness (shared decoder state, alternative-candidate fallback, neighbour pass); the live gate is a different decision function; on 757 development groups it differs on 1; no bound is claimed for the live gate until a registered capture measures its own error rate."
+That sentence says 1 because it compares the two decision functions on the same inputs (variant batchfull of 3.5: previous and next group
+context as the batch has it). On the live causal context (previous group only, no next group; the merged pair of 3.10) 3 of the 552 merged
+groups differ in key: counter 44406886 in ks[0..10], and 44406372 and 44407189 in role-1 bytes only (all three among the 506 groups accepted
+by both); that is a different comparison and does not replace the 1 of 757.
 Three further statements go with it: the 1,782 labelled groups
 are not stratified by family (speech versus transform), so the bound is not a transform-group bound; the text model
 models/kcbs-text-keys-v1.npz was trained on general Korean text plus the two DEV captures (examples/dec02/README.md), not on sealed
@@ -622,7 +671,7 @@ alternative audits of top-fail groups) 0.10 to 0.12 s average (57 to 65 s per 55
 rule-LA run that made the fixtures, load average below 1); on the live critical path only pass-2 plus the audit of the top candidate counts
 (pass-1 of c-1 is done 1.2 s earlier; the offline alternative audits of top-fail groups, about 1 percent of the groups, are off the live
 path and outside the p99). The driver records the wall time of pass-2 plus audit per group in runtime.json
-and C10 reports its p99 (INFO; a finding if above 500 ms); no measured value ever enters the cutoff (it would break
+and check C10 reports its p99 (INFO; a finding if above 500 ms); no measured value ever enters the cutoff (it would break
 determinism). If p99 ever exceeded 500 ms the finding is reported, not patched.
 
 3.8 First-arriving receiver and tie order are in 3.2 and 3.3. Per-site lead counts (groups where each site had the
@@ -666,31 +715,42 @@ complete groups; the rule variants are in 3.5):
   548, 3: 1, none: 3.
 Conclusion carried into the registered analysis: the causal gate makes the batch decision on 755 of 757 groups on this data; the two
 flips are margin-threshold effects of the missing next_unit, one in each direction, and the decision function itself differs on 1 key.
-The registered run repeats this comparison on the first block of each frequency (C9) and reports it; it does not gate.
+The registered run repeats this comparison on the first block of each frequency (check C9) and reports it; it does not gate.
 
 3.11 What the replay does not do: no carousel confirmation, no next-group context, no soft combining of bits
 across receivers (only whole-unit merge), no re-keying of a group after its deadline, no use of any reference or
 labelled data, no hidden solver (so N3_solved is not measured here, 4.4). Role-1 fill, solved roles 2/3, estimator and committer are
 policy actions applied by the scheduled receiver to a keyed group; this spec scores which groups they are applied to, not their audio.
 Role-1 fill in M8-usable groups is applied by the LISTEN arm S whatever the ROLE1 read-out rule RR says: RR is a report sentence only
-and does not change the policy table of protocol 1 [PENDING DECISION X4: owner].
+and does not change the policy table of protocol 1 [PENDING DECISION X4: owner]. The sentence RR1 of ROLE1-TRUTH-SPEC 6.9 reads: the audit does not
+support default-on role-1 fill (at least one failure, or the group-level bound above 2.00 percent, which at zero failures happens for n_crc <= 148);
+the protocol 1 policy row is unchanged until the owner amends it (contract C-8). The sentence RR0 (n_crc < 59) reads not measured, so RR1 can fire at zero failures for 59 <= n_crc <= 148, and a grammar_unverified audit leaves the policy unchanged.
 
 3.12 Receiver conformance: the M8 gate wrapper (examples/dec05/m1-capture/receiver_m8.py, stage 2). Protocol section 7 requires the
 full eight-column margin wherever role-1 bytes are used; the shipped receiver (scripts/keyed_listen.py keyed_timeline,
 examples/dec04/scheduler/scheduler.py) fills role-1 slots from every accepted group. Conformance is a receiver change dated 2026-12-05,
-made in a NEW module that wraps the output of the pinned scheduler; no pinned file is edited. If a pinned file must change after all,
-the change is committed BEFORE the freeze commit, with one script that regenerates the pin tables of ANALYSIS-SPEC 6.5,
-LISTEN-SESSION-SPEC 3.1 and pins.json in that commit. Rules:
+made in a NEW module that wraps the output of the pinned scheduler; no file of the pin tables of ANALYSIS-SPEC 6.5 and LISTEN-SESSION-SPEC 3.1
+(scripts/keyed_listen.py, scripts/group_text_keys.py, examples/dec04/scheduler/scheduler.py, mode_mix.py after its comment-only edit, and the
+others listed there) is edited; the wrapper itself is pinned in LISTEN-SESSION-SPEC 3.5 and joins the table of 6.5 in the freeze commit that
+contains it. If a pinned file must change after all, the change is committed BEFORE the freeze commit, with one pin script that regenerates
+the pin tables of ANALYSIS-SPEC 6.5, ROLE1-TRUTH-SPEC 3.12, LISTEN-SESSION-SPEC 3.1 and 3.5 and pins.json in that commit; the copies of the
+pin tables in the three specs and pins.json are generated by that one script at freeze (contract C-3), never edited by hand. Rules:
 - Rule RF [PENDING DECISION X3: both]: role-1 fill with ks[11..15] only in groups that are accepted AND have margin8 >= ACCEPT_MARGIN
   (an idle group has margin +inf and passes; the use set is M8-usable = M8HI plus idle, 4.2); in every other accepted group (M8LO)
   every role-1 fill slot AND every role-2 and role-3 SOLVED slot (the solved words are built from the role-1 fill word) is concealed.
+  Why the solved slots too: the hidden-role LSF solver of the pinned receiver reads ks[11..15] through the role-1 fill word; the LISTEN
+  re-reviewer perturbed role-1 key bytes in the pinned LSF stage and the role-3 key changed in 16 of 27 records and the role-2 key in 9 of 28
+  (spec-reviews/listen-rereview-stage1b.json, finding M3), so a solved slot of an M8LO group still rests on role-1 bytes that the eight-column
+  margin does not cover.
   Recommended: gate both, as the LISTEN post-filter does; the alternative (role-1 slots only) leaves a conformant receiver failing
   LISTEN test B13.
 - Rule LA of 3.6 [PENDING DECISION A14: owner]: the wrapper takes accepted from the replay rule and never recomputes it.
 - Scored counters: R1_8, E3_8 and R23_8 (4.3) are the slots RF leaves usable; the same counters without the 8 are the bytes-0-11 gate alone.
 Gating the inputs of the listener in the wrapper is not a change to listener v3: v3 keeps its pin and receives the same interface (a key
 and an accepted flag per group) with ks[11..15] withheld; test T21 plants distinct bytes in ks[11..15] of M8LO groups and requires
-identical slot decisions with those bytes zeroed, which also shows that v3 reads them by no other path. Figures made before this change
+identical slot decisions with those bytes zeroed (in an M8LO group every slot that could depend on those bytes is concealed in both runs).
+Mythos asked whether v3 reads ks[11..15] by another path: it does, through the hidden-role LSF solver (the perturbation result above), which
+is why the solved slots are gated with the fill slots. Figures made before this change
 (the Dec 4 renders and the 0.699 / 0.750 development scores) used the loose fill (accepted only) and are quoted as such wherever they
 appear; the effect is expected to be small (11 of 506 Dec-4 S1 groups, 2.2 percent, are M8LO). The M8LO counts (S1 minus S1_m8) are
 printed either way. Until the wrapper exists the report prints the sentence "receiver as built: role-1 fill not gated on margin8".
@@ -780,8 +840,10 @@ For a row = a set of windows (window, label class, programme, total) with n_w wi
   0 / E3_8 (word level: committed words / committer-eligible role-1 TCX20 words in S1 groups, and in S1_m8 groups): the committer ships
   OFF, so the numerator is 0 by construction. ACELP role-1 fill, solved roles 2/3 and any estimator are not commits. If the committer
   is ever run as the by-product of plan section 4, only the numerator changes; the denominators are fixed here. N3_solved (the words
-  of hidden roles solved by v3) is NOT MEASURED by the replay, which does not run the hidden solver (3.11): it is read from the LISTEN
-  solver output (solved_slots) where a kit exists. Hidden-role commits in protocol 3 are read as the committer of protocol 5.
+  of hidden roles solved by v3) is NOT MEASURED by the replay, which does not run the hidden solver (3.11). It is reported only as a
+  SAMPLE over the excerpt windows that have a listening kit, as n solved of n eligible slots read from the LISTEN solver output
+  (solved_slots); it is outside every coverage sum, has no field in report.json or in the coverage files (N3_solved: not_measured) and
+  appears only in the LISTEN report line under the key listen.n3_solved_sample. Hidden-role commits in protocol 3 are read as the committer of protocol 5.
   Beside N2 the output prints N2_m8 = S1_m8 / (S1 + S2) and S1_m8 / S1, so the share of received groups whose role-1 bytes are
   usable is visible next to the share that is keyed.
 Honest label of the music rows [PENDING DECISION A4: Mythos]. A window is music only if at least MIN_WORDS = 2000 words (about
@@ -791,9 +853,13 @@ never enters a music row. N1 of a music row is thus received-given-airtime over 
 recognised as music, not over all music on air; the same holds for N2 and N3 of those rows. The caption of every music row (field
 label_caveat, written in the same table cell as the figure) is: "Music figures cover well-received music only: windows with at least
 2,000 received words, in programmes with at least two such windows. Music heard through weaker reception is not in this row; N of M
-music windows qualified." with the numbers per row: M = the non-edge windows of the frequency with transform_share >= 0.50 over their
-held words, whatever their word count or programme membership (mode_mix.windows rows), and N = the windows among them inside a music
-programme (for a programme row, N and M are counted over the same frequency); the music_qualified field carries {n, m}. The report also prints, per frequency and next to every music row, the window
+music windows qualified." with the numbers per row: M = the non-edge windows of the frequency whose held words satisfy transform share >= MUSIC_SHARE = 0.50 by the unrounded counts, exactly as
+mode_mix.label() tests it after its word-count test (the integer form 2 x (hq + tcx20) >= words with words >= 1; the transform_share printed in a
+window row is rounded to 3 decimals and is for display only, so a window with 7494 transform words of 15000, share 0.4996 printed as 0.5, is
+not a music window), whatever the word count of the window or its programme membership (mode_mix.windows rows), and N = the windows among them
+inside a music programme (for a programme row, N and M are counted over the same frequency); the music_qualified field carries {n, m}, which
+ROLE1-TRUTH-SPEC T8 calls windows_qualified (= n: music windows with at least 2000 received words in programmes with at least two such windows)
+and windows_total (= m: all music windows of the cell). The report also prints, per frequency and next to every music row, the window
 count, airtime groups and N1 (integer pair and decimal) of EVERY label class, including too-few-words and speech, so any sentence about
 music quotes them (4.5).
 A ratio with denominator 0 is null (not 0). Informational intervals: Clopper-Pearson 95 percent on N1 and N2 as
@@ -831,7 +897,7 @@ s_k(w) = Wany[k](w) / sum_j Wany[j](w) (the class mix of everything delivered st
 250 x 60 words per window). Its assumption (reception independent of word class) has a check: b_k = s_k(words of S1 and
 S2 groups) - s_k(held words of S5 groups), computed over the row; one rule for the flag: N1_hat_k is reliable = true only if Wrx[k] >= BIAS_MIN_WORDS (500) and |b_k| <= 0.05; a class with
 Wrx[k] < 500 words is flagged unreliable with reason few_words (b_k is still printed), a class with enough words and |b_k| > 0.05 is
-flagged unreliable with reason bias (C11 and T9 use the same rule). Nothing in the pass rules of the protocol depends on N1_hat; protocol condition 3 reads N1 by programme class,
+flagged unreliable with reason bias (check C11 and T9 use the same rule). Nothing in the pass rules of the protocol depends on N1_hat; protocol condition 3 reads N1 by programme class,
 N2_k, N3.
 
 4.7 Toy example (T9 reproduces it; a mini-window of 10 counters, not a real window of 250). Statuses: g0, g1, g2, g3 =
@@ -855,12 +921,12 @@ ACELP. Role-1 words (15 per S1 group): g0 12 ACELP + 3 HQ; g1 15 ACELP; g2 9 ACE
 - Wlate = [60, 0, 0, 0]; Wpart = [60, 0, 0, 0]; Wany = [380, 10, 30, 0] (sum 420); s = [0.9048, 0.0238, 0.0714, 0];
   imputed airtime words per class = 600 s_k = [542.86, 14.29, 42.86, 0]; N1_hat = [260/542.86 = 0.479, 10/14.29 =
   0.700, 30/42.86 = 0.700]; bias b_ACELP = 260/300 - 60/60 = -0.133 (printed); every class has Wrx < BIAS_MIN_WORDS = 500 (260, 10, 30), so all three N1_hat
-  are flagged unreliable with reason few_words (4.6, the one rule shared with C11; the toy's partial groups are all ACELP).
+  are flagged unreliable with reason few_words (4.6, the one rule shared with check C11; the toy's partial groups are all ACELP).
 
 4.8 Dec-4 dry run, expected table for T12 (FEASIBILITY CHECK ON DEVELOPMENT DATA; regenerated by running the reference
 prototype of this spec under rule LA, fixtures dryrun_table_4_8.csv, dryrun_words.json, dryrun_keys.csv, dryrun_drift_reference.json;
 jl1edu 22:00:59 + edo 22:07:57, 6140 kHz, tier E with K2 receipt-linear map, no csv, literal cutoff t_ref + 4000 ms, own Kd per cell
-3.690939 s and 3.718186 s; arrival tier counts 920 and 1313 units, all A2; 552 complete groups keyed in 57 to 65 s). The status counts
+3.690939 s and 3.718186 s; arrival tier counts 920 and 1313 units, all tier A2; 552 complete groups keyed in 57 to 65 s). The status counts
 (506 / 46 / 0 / 0 / 266 / 530 / 152) are the same with a cutoff of t_ref + 3.5 s: every complete group of this pair completes at t_ref
 (lag 0 ms), so no cutoff between t_ref and t_ref + 4 s changes the set (2.8), and they are the same as under the revision-1 fallback
 rule (LA moves 1 group from the margin-failed to the audit-failed count and accepts the same 506). All six windows are labelled speech
@@ -905,35 +971,50 @@ not results about the registered night (speech, 6140 kHz, 30 minutes, two cells)
 span blocks (at least 3 programmes, at least 2 nights, one TCX-heavy and one HQ-heavy programme, HQ share reported per programme
 and per frequency; protocol section 6) are evaluated by a small final step, aggregate_blocks (stage 2), that reads per block and
 frequency the coverage_<kHz>.json, drift_<kHz>.json, labels_<kHz>.json and report.json, and nothing else. WHICH BLOCKS ENTER is fixed
-here: the session manifest.
-0. The session manifest is results/session/session-manifest.json = {version: 1, spec_sha256, blocks: [{block_id, manifest_sha256,
+here: session-manifest.json.
+0. The manifest of the capture session is the file results/session/session-manifest.json = {version: 1, spec_sha256, blocks: [{block_id, manifest_sha256,
    report_sha256}]}, sorted by (UTC date of B0, B0). It lists EVERY committed block manifest under
    examples/dec05/m1-capture/blocks/ (the list is made mechanically from the directory, no block omitted, none added by hand), and it is
-   COMMITTED before aggregate_blocks, the ROLE1 audit and the LISTEN generator run: all three read it and no other block list. No block
-   may be left out after its numbers have been seen. aggregate_blocks refuses (R10, 6.10) when the set of blocks/<block_id>/manifest.json
-   differs from the blocks of the session manifest, when a listed manifest_sha256 or report_sha256 differs from the file on disk, or when
-   a block's report names another spec sha256 than the session manifest. The dry run (--dry-run-dec4) writes its manifest under OUT, never
-   under blocks/, marks its report dry_run = true, and aggregate_blocks refuses such a report.
-   A frequency-block with valid = false or partial = true in its report.json entry is reported as NOT MEASURED, named with block id,
-   frequency and reasons, and contributes to no sum; it is never silently dropped and its block stays in the list [PENDING DECISION A2: owner].
+   COMMITTED before aggregate_blocks, the ROLE1 audit and the LISTEN generator run: all three read it and no other block list (the listening
+   session has its own file listen-manifest.json, a different object: a subset of these blocks and every omitted block with its reason,
+   LISTEN-SESSION-SPEC 2.3). No block may be left out after its numbers have been seen. Registry: results/session/recorded-blocks.txt holds
+   one line block_id,start_utc,end_utc per block, appended by start_block.sh at block start and committed with the block start (an
+   orchestrator edit of start_block.sh in stage 2; the registered recording loop is not touched). session_manifest.py refuses to write
+   session-manifest.json, and aggregate_blocks refuses to run, when a block of the registry has no committed manifest (refusal R10, 6.10), so a
+   recorded block cannot disappear by never receiving a manifest; a committed manifest without a report.json (a block not yet analysed, or
+   refused, 6.10) stops session_manifest.py in the same way. aggregate_blocks refuses (refusal R10, 6.10) when the set of
+   blocks/<block_id>/manifest.json differs from the blocks of session-manifest.json, when a listed manifest_sha256 or report_sha256 differs
+   from the file on disk, or when a block's report names another spec sha256 than session-manifest.json. The dry run (--dry-run-dec4)
+   writes its manifest under OUT, never under blocks/, marks its report dry_run = true, and aggregate_blocks refuses such a report.
+   A frequency-block whose report.json entry has valid=false or partial=true contributes nothing and is listed NOT MEASURED with block id and reasons; the other blocks of the same frequency are summed and the frequency line states n of m blocks measured; other frequencies are unaffected; every committed block is listed either way (no omission after the numbers are seen) [PENDING DECISION A2: owner]. In the line n of m blocks measured, m counts
+   the blocks of session-manifest.json whose manifest lists the frequency and n those among them that are measured for it; a block that
+   does not list the frequency is "not recorded" for it (item 5), not a missing block.
 1. Integer numerators and denominators are summed per frequency and per class (label class, word class, programme class);
    every ratio of the report is computed from the sums. A mean of per-block, per-window or per-night ratios is never used,
    and no ratio is averaged with another.
 2. A session = the blocks whose manifest start_utc (B0) lies on the same UTC calendar date; a "night" in the at-least-2-nights
    condition is a distinct UTC date of B0. The owner confirms this definition [PENDING DECISION A2: owner] (recommended: as written;
-   the alternative "one block = one session" differs only when two blocks start on one date).
+   the alternative "one block = one session" differs only when two blocks start on one date). The night counts of protocol condition 5
+   (at least 2 sessions, nights; at least 3 programmes, one TCX-heavy and one HQ-heavy) are read per frequency over the measured
+   frequency-blocks only: a night counts for a frequency only if a frequency-block of that date is measured for it (valid=true, partial=false);
+   the pooled reading over both frequencies is not printed (protocol 6: counts per frequency, not pooled).
 3. No programme spans blocks: programmes are formed inside one block (the guard times between blocks are not recorded and
    mode_mix.programmes() sees one window list per block, 4.5); a block edge always ends a run. Programme counts add across blocks.
 4. Drift flags are per block (and per drift window inside it, 5.4); across blocks the report lists the flag lines and
    adds only the integer counts of the drift output; no flag is recomputed on a pooled sample.
 5. A frequency is aggregated over the blocks that list it and measure it; the report names every frequency present in any block
-   manifest and prints, per frequency, the blocks included, the blocks where it is absent (1.6: no frequency subset is ever chosen) and
-   the blocks where it is not measured (item 0).
+   manifest and prints, per frequency, the blocks included (the line n of m blocks measured), the blocks where it is absent (1.6: no frequency subset is ever chosen) and
+   the blocks where it is not measured (item 0, with block id and reasons).
 6. Windows, blocks and sessions are summed in ascending order of (UTC date of B0, B0) so the output is deterministic.
-7. The programme and night counts of the M1 conditions are evaluated from the labels_<kHz>.json files of the session
-   (booleans on integer counts, 4.5, never from keying results); the N1/N2/N3 sums are printed as integer pairs and
+7. The programme and night counts of the M1 conditions are evaluated from the labels_<kHz>.json files of the measured frequency-blocks of the
+   session, per frequency (booleans on integer counts, 4.5, never from keying results); the N1/N2/N3 sums are printed as integer pairs and
    decimals, by programme class and word class, without a verdict: protocol condition 3 reads them and that reading is the
    owner's.
+8. Supplementary re-analysis (6.4) [PENDING DECISION A15: owner]: the second report of a block (attempt 2) never takes the place of the first
+   in session-manifest.json; aggregate_blocks reads the first report for every sum and prints the second only as a supplementary line per
+   frequency-block (the stage it reached and, if it finished, its counts) that enters no sum.
+9. Every cross-block output (the aggregate report here, the ROLE1 report, the LISTEN session line) states which blocks entered, per
+   frequency, and lists the blocks not measured with their reasons; a block cannot be left out after its numbers are seen.
 
 ## 5. Gate drift log (reported, not gating)
 
@@ -1028,9 +1109,9 @@ groups of the rescue line), alt_pass, rescue, the fraction with prev context and
 6.1 Driver and modules (names are the plan for stage 2; the outputs below are the contract). Under
 examples/dec05/m1-capture/: analyze_block.py (driver), clockmap.py (1.5), arrival.py (2), replay.py (3), coverage.py (4),
 drift.py (5), canary.py (6.5), receiver_m8.py (3.12), session_manifest.py and aggregate_blocks.py (4.9), tests/. Invocation:
-`work/venv311/bin/python examples/dec05/m1-capture/analyze_block.py --manifest examples/dec05/m1-capture/blocks/<block_id>/manifest.json --block BLOCKDIR --out OUT [--jobs 2] [--keep-strace]`
-and the same with `--dry-run-dec4` for 6.9 (the inputs are the development files of fixture dev_inputs.json, checked by sha256; the
-manifest is built by the driver from them, written to OUT/dry_run_manifest.json and never placed under blocks/; R1 and R3 are evaluated
+`work/venv311/bin/python examples/dec05/m1-capture/analyze_block.py --manifest examples/dec05/m1-capture/blocks/<block_id>/manifest.json --block BLOCKDIR --out OUT [--jobs 2] [--keep-strace] [--attempt 2 --first-report OUT1/report.json]`
+(--attempt 2 only re-runs a block as 6.4 allows and changes no input) and the same with `--dry-run-dec4` for 6.9 (the inputs are the development files of fixture dev_inputs.json, checked by sha256; the
+manifest is built by the driver from them, written to OUT/dry_run_manifest.json and never placed under blocks/; refusals R1 and R3 are evaluated
 against it). There is NO --span and NO --freqs option: the span, the cell list and the frequency list come from
 the committed manifest of 1.6 and nothing else, and the report lists every frequency of the manifest. Only `nice -n 10`, at most 2
 heavy processes.
@@ -1040,20 +1121,20 @@ heavy processes.
 |---|---|
 | block.json | copy of the manifest (1.6) and the commit id of the manifest, HEAD commit id, cell list (stem, site, kHz, wav/receipt/csv sha256, iq_pcm_sha256, V1-V4 results), pins and canary result (6.5), spec sha256. Written before any decoding; it holds no cold-pass or timing-pass state (that is cell.json). |
 | cells/<stem>/rx/, timing/ | cold pass and timing pass products (1.3); timing/timing.json |
-| cells/<stem>/cell.json | written after the cold and timing passes: cold-pass state of 1.3, clock tier K1/K2/K3, Kd_cell and its source (own / sibling / block / prior), n units by arrival tier A1/A2/A3, n_outlier, n_multi_record, tick-minus-record offsets with unit counts, span ns, breaks |
+| cells/<stem>/cell.json | written after the cold and timing passes: cold-pass state of 1.3, clock tier K1/K2/K3, Kd_cell and its source (own / sibling / block / prior), n units by arrival tier (tier A1, tier A2, tier A3), n_outlier, n_multi_record, tick-minus-record offsets with unit counts, span ns, breaks |
 | labels_<kHz>.json | per window the mode_mix row (start_epoch, words, acelp, hq, tcx20, other, transform_share, label), programmes, thresholds, edge flag |
 | groups_<kHz>.csv | one row per counter on air (all 250 per window incl. edge windows) |
-| keys_<kHz>.npz | rows ONLY for complete_in groups, ascending counter: counters (uint32), ks (N,16) uint8, accepted (bool), margin5 and margin8 (float32; +inf for idle provenance, as solve_and_audit stores them), choice (int16, the live decision of rule LA: 0 or -1), alt_choice (int16, offline: the first alternative 1..5 that passes the isolated audit, else -1), t_complete_ns (int64), prev_used (bool). Consumers pad: a transport counter with no row has accepted false and ks all zero (the consumer writes that padding, not the replay); consumers cast counters to int64 and margins to float64 and test margin >= 5.0 on the float32 value. |
-| units_<kHz>.npz and units_<kHz>.json | one row per (counter, phase) that has at least one copy in any source of the frequency, ascending (counter, phase): counters (int64), phases (uint8), du (N,716) uint8 = the merged ADMITTED unit bytes after the cutoff and conflict rule of 3.3 (the bytes of merged_in; all zero for a row that is not held), held (bool: the unit is in merged_in, i.e. present in the admitted set), in_time (bool: at least one copy arrived at or before the cutoff of its group; a group with no phase-2 copy has no cutoff and its rows are in_time false). held implies in_time; the only in_time rows that are not held are units dropped by a conflict (expected 0), so held equals the admitted bit of groups_<kHz>.csv and in_time equals it whenever C8 reports no conflicts. About 38 MB per frequency for a 6 h night. The sidecar units_<kHz>.json (keys sorted, ASCII) carries frequency_khz, cutoff {base: "t_ref", D_MS: 4000, LAMBDA_MS: 0} (the admission rule of 3.3), npz_sha256 (of units_<kHz>.npz), and lists the cell stems of the frequency and, for each, the sha256 of the wav, the receipt, the timing csv (or null), rx/transport/data_units.npz and rx/rf/msc.bin, the manifest commit id and the spec sha256: the sha256 of every input. |
+| keys_<kHz>.npz | rows ONLY for complete_in groups, ascending counter: counters (uint32), ks (N,16) uint8, accepted (bool), margin5 and margin8 (float32; +inf for idle provenance, as solve_and_audit stores them), choice (int16, the live decision of rule LA: 0 or -1 only), alt_choice (int16, offline: the first alternative 1..5 that passes the isolated audit, else -1), rescue (uint8: 1 iff choice == -1 and alt_choice >= 1 and margin5 >= ACCEPT_MARGIN, 3.6 item 4), t_complete_ns (int64), prev_used (bool). Consumers pad: a transport counter with no row has accepted false and ks all zero (the consumer writes that padding, not the replay); consumers cast counters to int64 and margins to float64 and test margin >= 5.0 on the float32 value. A keys file with a row of choice > 0 is a legacy batch-format file: no consumer accepts it as input (refusal, reason legacy_choice) and none counts it; consumers test rescue and never choice > 0. |
+| units_<kHz>.npz and units_<kHz>.json | one row per (counter, phase) that has at least one copy in any source of the frequency, ascending (counter, phase): counters (int64), phases (uint8), du (N,716) uint8 = the merged ADMITTED unit bytes after the cutoff and conflict rule of 3.3 (the bytes of merged_in; all zero for a row that is not held), held (bool: the unit is in merged_in, i.e. present in the admitted set), in_time (bool: at least one copy arrived at or before the cutoff of its group; a group with no phase-2 copy has no cutoff and its rows are in_time false). held implies in_time; the only in_time rows that are not held are units dropped by a conflict (expected 0), so held equals the admitted bit of groups_<kHz>.csv and in_time equals it whenever check C8 reports no conflicts. About 38 MB per frequency for a 6 h night. The sidecar units_<kHz>.json (keys sorted, ASCII) carries frequency_khz, cutoff {base: "t_ref", D_MS: 4000, LAMBDA_MS: 0} (the admission rule of 3.3), npz_sha256 (of units_<kHz>.npz), and lists the cell stems of the frequency and, for each, the sha256 of the wav, the receipt, the timing csv (or null), rx/transport/data_units.npz and rx/rf/msc.bin, the manifest commit id and the spec sha256: the sha256 of every input. |
 | coverage_<kHz>.json | the rows of section 4; top level repeats valid and reasons of the frequency entry of report.json |
 | drift_<kHz>.json | the rows and flags of section 5; top level repeats valid and reasons |
-| report.json | = {spec_sha256, constants: {T_REF_MS: 1795934381232, C_REF: 44000000, W_MS: 300000, D_MS: 4000, LAMBDA_MS: 0, ACCEPT_MARGIN: 5.0}, pins, canary, frequencies: {<kHz>: {valid: bool, reasons: [str], partial: bool, stage: str, outputs: {file: sha256}, checks: {}, totals: {}}}} (sha256 of every output file, no timestamps, no host). valid is true unless a structural check failed (C1: reason c1_spread:<stem>); partial = true when the 3 h stop of 6.4 hit before the frequency finished; stage is one of cold, timing, labels, replay, scoring, drift, done (the last stage reached). checks holds C1-C13 (7), totals the per-frequency counts of section 4 plus arrival tier counts, cold-pass states, multi_row_keys (3.2), label caveat (4.4), the S7 effect on the last window (4.5), a3_flips (C13), dry_run, the as-built receiver sentence (3.12). Top level also: numpy/scipy versions, the --allow-recording-load flag. A partial frequency publishes no keys, units, groups, coverage or drift file. Consumers refuse valid = false (reason valid_false) and partial = true (reason partial). |
+| report.json | = {spec_sha256, constants: {T_REF_MS: 1795934381232, C_REF: 44000000, W_MS: 300000, D_MS: 4000, LAMBDA_MS: 0, ACCEPT_MARGIN: 5.0}, pins, canary, frequencies: {<kHz>: {valid: bool, reasons: [str], partial: bool, stage: str, outputs: {file: sha256}, checks: {}, totals: {}}}} (sha256 of every output file, no timestamps, no host). valid is true unless a structural check failed (check C1: reason c1_spread:<stem>); partial=true when the 3 h stop of 6.4 hit before the frequency finished; stage is one of cold, timing, labels, replay, scoring, drift, done (the last stage reached). checks holds one entry for each of check C1 to check C13 (7), totals the per-frequency counts of section 4 plus arrival tier counts, cold-pass states, multi_row_keys (3.2), label caveat (4.4), the S7 effect on the last window (4.5), a3_flips (check C13), dry_run, the as-built receiver sentence (3.12). Top level also: numpy/scipy versions, the --allow-recording-load flag, attempt (1; 2 for the re-analysis of 6.4) and rerun_of (the sha256 of the first report.json when attempt = 2, else null). A partial frequency publishes no keys, units, groups, coverage or drift file. Consumers refuse a frequency-block with valid=false (reason valid_false) or partial=true (reason partial), per frequency-block and not per frequency (4.9 item 0). |
 | runtime.json | wall times, host info, per-group latency percentiles (the only non-deterministic output) |
 groups_<kHz>.csv columns, in order: counter, window_ms (window start, ms), edge (0/1), status (S1..S7), held (0-7, bit p =
 phase p), admitted (0-7, merged_in phases), copies (three integers a:b:c copies of phases 0/1/2), t_ref_ns, t_complete_ns
 (empty when not complete_in), first_rx (jl1edu/edo/empty), prev_used (0/1), prov (text/idle/empty), margin5, margin8,
-choice (0 or -1, empty when not complete_in), accepted (0/1, in-time only), late_accepted (0/1/empty), covered (0/1), tiers (a string over the three phases, A1/A2/A3 or '-'), then the columns added by revision 2 at the end so the earlier positions stay: alt_choice (-1, 1..5, empty when not complete_in), rescue (0/1), mixed_rx (0/1: complete_in and not complete at any single site alone, 3.3).
-Floats use Python repr; integers are exact; no thousands separators; LF line ends; rows sorted by counter. A margin of an idle group
+choice (0 or -1, empty when not complete_in), accepted (0/1, in-time only), late_accepted (0/1/empty), covered (0/1), tiers (a string over the three phases, each phase written A1, A2 or A3 for the tier names of 2.5, or '-'), then the columns added by revision 2 at the end so the earlier positions stay: alt_choice (-1, 1..5, empty when not complete_in), rescue (0/1), mixed_rx (0/1: complete_in and not complete at any single site alone, 3.3; a REQUIRED column: a consumer that does not find it refuses the groups file, reason missing_column_mixed_rx).
+Floats are written with Python repr; a margin, a float32 value in the npz files, is written as repr(float(x)), the repr of its exact float64 widening (17 significant digits, as 52.61753463745117 in the fixtures canary.json and dryrun_keys.csv; the margins of worked_examples.json use the same spelling), never as numpy's shorter repr of the float32 itself (52.617535), and every comparison is exact after the cast to float64; integers are exact; no thousands separators; LF line ends; rows sorted by counter. A margin of an idle group
 is written as an empty field and prov says idle (5.1). Naming: held in groups_<kHz>.csv and in 4.2 means merged_any (any copy, admitted or
 late); held in units_<kHz>.npz means merged_in (admitted) and equals the csv column admitted.
 coverage_<kHz>.json (keys sorted, indent 1, ASCII): top level {frequency_khz, valid, reasons, span, windows: [row], label_classes: {label:
@@ -1088,21 +1169,28 @@ without strace); parse 0.2 s; PCM sha256 0.3 s (file cached); per-cell total abo
 one process, about 19 min with --jobs 2. Replay: about 0.10 to 0.12 s per keyed group (57 to 65 s per 552 groups, including
 audits); a frequency has 18,000 groups on air in 6 h, of which up to 70 percent complete in an optimistic night (the Dec-4
 pair had 37 percent of airtime complete in its two-site window) -> at most 12,600 groups x 0.11 s = 23 min per frequency;
-two frequencies as two processes about 23 min, one process about 46 min. The batch comparison C9 (first block of each frequency only) adds
+two frequencies as two processes about 23 min, one process about 46 min. The batch comparison check C9 (first block of each frequency only) adds
 about 125 s per 552 groups (measured on the merged pair) -> up to about 48 min per frequency. Scoring and drift: seconds.
-Budget fixed: <= 90 min wall for the block with --jobs 2, EXCLUDING C9, which runs separately (the C10 total excludes it too); the canary of 6.5 adds about 35 s per block. The
+Budget fixed: <= 90 min wall for the block with --jobs 2, EXCLUDING check C9, which runs separately (the check C10 total excludes it too); the canary of 6.5 adds about 35 s per block. The
 budget is for an otherwise IDLE machine: the Dec-4 timings above were taken under a load average of 1.6 to 4 on four cores, and
 each live pure-Python PCMv4 recorder stream costs 0.27 to 0.7 core, so four recorders take 1 to 3 of the 4 cores. The driver
 therefore refuses to start while a recorder process (record_ubersdr_iq.py) is running unless --allow-recording-load is given, and
 records the flag in report.json; whether to allow analysis during recording at all is the owner's decision [PENDING DECISION A7: owner] (recommended: never, the block is analysed after the recorders stop). If the run passes 3 h wall (BLOCK_WALL_LIMIT_S = 10800 s) it is stopped, the
 overrun is reported, NOTHING is aggregated: a frequency that had not finished its replay publishes no keys, units, groups, coverage or
-drift file (partial per-cell products stay in OUT/cells/) and report.json carries partial = true for it, with the stage reached; the other
-frequency is unaffected. A partial frequency is listed as not measured, exactly like valid = false (4.9). Disk: about 15 MB per cell of rx
+drift file (partial per-cell products stay in OUT/cells/) and report.json carries partial=true for it, with the stage reached; the other
+frequency is unaffected. A partial frequency is listed as not measured, exactly like valid=false (4.9). Re-analysis [PENDING DECISION A15: owner]: a frequency-block that stopped
+partial may be re-analysed ONCE (REANALYSIS_MAX = 1), on an otherwise idle machine, and only if partial=true is the only failure of its report (no
+refusal, no pin or canary failure, and no valid=false: a void frequency is a result and is never re-run). The second run is the unchanged driver (same
+spec sha256, constants and pins) with --attempt 2 and the path of the first report; it writes its own OUT, records attempt = 2 and rerun_of = the
+sha256 of the first report.json, and its finished frequencies must hash-match the first run's (a difference is reported). Both reports are published and
+the second never replaces the first: session-manifest.json keeps the first, aggregate_blocks reads the first only for every sum and prints the second as a
+supplementary line (4.9 item 8); letting the second replace the first would be a numbered amendment, the owner's, and is never taken after the numbers
+are seen. Disk: about 15 MB per cell of rx
 products + 3 MB msc.bin, strace.log (10.7 MB) deleted after parsing -> about 1.3 GB for 72 cells, about 1.4 GB per block with units, keys,
 groups and json (cross-spec budget). Memory not measured; the transports are tens of MB.
 Free space and schedule [PENDING DECISION X7: owner]. The raw I/Q of a 6 h block is about 16.8 GB (2.8 GB per hour; two blocks 33.6 GB) on
 a machine with about 47 GB free (the plan assumed 52): about 13.4 GB remain after two raw blocks and about 10.6 GB after the analysis of
-both, close to the watcher alert at 10 GB. The driver therefore refuses to start with less than MIN_FREE_OUT_GB = 6 GB free on OUT (R9,
+both, close to the watcher alert at 10 GB. The driver therefore refuses to start with less than MIN_FREE_OUT_GB = 6 GB free on OUT (refusal R9,
 6.10). A block is analysed only after the recorders of every later block of the session have stopped, or after it is packed; the
 analysis of night 1 is not run during night 2; the owner schedule is to pack night 1 before the night-2 analysis. (The generator of
 LISTEN-SESSION-SPEC has its own free-space rule.)
@@ -1113,8 +1201,8 @@ analysis itself imports or runs; a CANARY, i.e. a run of the real chain on a com
 output hashes, for everything the cold pass and the timing pass execute (the import closure of scripts/receive_drm_iq.py is more
 than thirty scripts and the Dream binary; the canary exercises all of it end to end and replaces pinning each file).
 Hard pins (six files, sha256, verified 2026-12-05; mode_mix.py carries its new value after the comment-only header edit of 0.1, behaviour
-identical, fixture mode_mix_identity.json; receiver_m8.py of 3.12 joins this table in the freeze commit that contains it, and one script
-regenerates the pin tables of this section, of LISTEN-SESSION-SPEC 3.1 and pins.json in that commit):
+identical, fixture mode_mix_identity.json; receiver_m8.py of 3.12 joins this table in the freeze commit that contains it (its pin row is LISTEN-SESSION-SPEC 3.5), and one pin script
+generates the copies of this table in ROLE1-TRUTH-SPEC 3.12 and LISTEN-SESSION-SPEC 3.1 and pins.json at freeze (contract C-3), none by hand):
 | file | sha256 |
 |---|---|
 | scripts/group_text_keys.py | 104c501358cec749abf3ff2b2a585662363a4648915e9846360def97146e7b6e |
@@ -1129,7 +1217,9 @@ scripts/record_ubersdr_iq.py, build/apply_kcbs_patch.py, the Dream binary build/
 its source work/evs_traced/decoder_traced.c (sha256 fc6495f10d27cdda2e3b0a6609928c056cc412009f657fe0d83af30df9b6e556; a gitignored build product rebuilt on 2026-12-05, which is why it is not a
 hard pin: the same reason that demoted the Dream binary). The Dream binary and the TRACED decoder are build products whose hash says
 little (a rebuilt binary can behave identically, an identical hash can come with a changed patch); the canary decides, and the audit
-canary below exercises the TRACED decoder directly. ACCEPT_MARGIN = 5.0 and NUNITS = 8 are
+canary below exercises the TRACED decoder directly. ROLE1-TRUTH-SPEC 3.12 recomputes the six hard pins of this table (a difference is its refusal
+pin_mismatch) and, for its own audit only, the sha256 of the TRACED decoder (a difference is the refusal traced_decoder_changed of that audit alone;
+the block is not invalidated); the traced decoder stays INFO only in this spec and in report.json. ACCEPT_MARGIN = 5.0 and NUNITS = 8 are
 asserted from the imported module. Python work/venv311/bin/python, numpy 1.26.4, scipy 1.13.1 (asserted).
 Canary (OUT/canary/, step 1 of 0.5, before every block; about 35 s): (1) the cold pass (receive_drm_iq.py, default options) and the
 timing pass (2.2, the Dream command of 2.2 under strace) on the development cell
@@ -1137,13 +1227,13 @@ work/streams/probe-2000/iq/jl1edu-6140-20261204T220059Z.wav (sha256 0e4a4a382024
 a file that is not tracked: if it is missing the run is refused) must give rx/transport/data_units.npz with sha256
 90d2bb97d12efb654bd2ee14b2d76eaf923e418fb97879f2061a350fbe14e1a9 and msc.bin with sha256
 9b0e96a678ceb6cff833a16c79ef6e37f86ed49f81d5e9dff628a1fcfc6772cb (reproduced 2026-12-05 by this revision and by the reviewer); (2) the E
-parse of that strace log satisfies the C5 conditions (2994 records, E nondecreasing, 2994 distinct values, E[0] = 119040, E[-1] =
+parse of that strace log satisfies the check C5 conditions (2994 records, E nondecreasing, 2994 distinct values, E[0] = 119040, E[-1] =
 57583360); (3) the AUDIT CANARY: the 17 complete groups listed in canary.json: the 12 groups with indices round(linspace(0, n_complete - 1, 12)) over the
 sorted complete counters of that transport (44406093 ... 44407037; top candidate passes, margin5 12.3 to 55.7) plus 5 edge groups chosen to
 exercise every branch of rule LA that development data has: 44406142 and 44406809 (top candidate fails, no alternative passes), 44406167
 and 44406736 (top fails, alternative 3 passes, margin5 0.19 < 5.0, so no rescue), 44406374 (top passes, margin5 4.857 < 5.0: margin
 rejection). Each is solved without context (solve_group, present all three, alternatives = 6, prev_unit None) and decided by rule LA of 3.6;
-the stored choice, alt_choice, accepted, rescue, margin5, margin8 (Python repr of the float32 value) and ks must be reproduced exactly. A
+the stored choice, alt_choice, accepted, rescue, margin5, margin8 (the text spelling repr(float(x)) of the exact float64 widening of the float32 value, as in canary.json and 6.2; numpy's shorter repr of the float32 is not used; the comparison is exact after the cast) and ks must be reproduced exactly. A
 mismatch of any of the three stops the run before any registered decoding (6.10); the canary result is written into block.json. No
 rescue case (top fails, an alternative passes, margin5 >= 5.0) exists on development data: that branch is covered by test T20 only. The
 canary covers the imported solver, the EVS audit decoder, Dream and the cold pass behaviourally; the hard pins cover what a behavioural
@@ -1160,7 +1250,7 @@ a cell that did not lock (wav valid, no msc.bin, or an empty one) -> `no_lock`: 
 recorded, so its groups are S6 unless another cell holds them; a cell whose msc.bin exists but whose transport is absent or does not
 load, or whose cold pass was killed at CELL_WALL_LIMIT_S -> `cold_pass_failed`: the same consequence, counted separately; msc.bin and
 transport valid with exit code 1 -> the units are used and `cold_exit_nonzero` is printed; a cell whose wav is shorter than the
-receipt says -> `truncated`, excluded like a V1 failure (1.2); a failed strace pass, or one killed at CELL_WALL_LIMIT_S -> tier A3 for that cell (2.2); none of these stops the block, and C5
+receipt says -> `truncated`, excluded like a V1 failure (1.2); a failed strace pass, or one killed at CELL_WALL_LIMIT_S -> tier A3 for that cell (2.2); none of these stops the block, and check C5
 equality of msc.bin hashes is "not applicable" for a cell without a timing pass or without an msc.bin. A pin mismatch, a
 canary failure, a manifest refusal (6.10), a causality assertion, a conflict between the status partition and 250 counters per
 window, or an output that cannot be written stops the run. The 3 h stop rule and its output are in 6.4.
@@ -1173,7 +1263,7 @@ different parameters after seeing a number (re-runs are allowed only to reproduc
 | id | what | pass |
 |---|---|---|
 | T1 | clock map on synthetic csv: linear level + 10 us noise; a 5 ms step at the middle; 6e11 ns x 2.9e7 samples (overflow regression); missing first rows | K1 error < 50 us on both sides of the step, the break found at the step, K2 on the unbroken file equals the float-slope map to 1 us, no int64 overflow |
-| T2 | strace parser on synthetic lines AND on the real probe pattern of fixture strace_probe.json: four successive openat of the wav, each followed by header reads of 12, 4, 4, 2, 2, 4, 4, 2, 2, 4, 4 bytes (44 in all) interleaved with lseek(fd, 0, SEEK_CUR), then lseek(fd, 230400000, SEEK_CUR) = 230400044, two more lseek(fd, 0, SEEK_CUR), lseek(fd, 44, SEEK_SET) = 44, a 4-byte read, lseek(fd, 44, SEEK_SET) = 44, and only after the last open the decode reads; also a read/pread64/lseek mix, partial reads, 732-byte writes to the dump path, writes to other files, a negative-result read and an openat that fails | E equals the constructed truth (the position is the maximum end offset of read and pread64 after the LAST successful openat, lseek never raises it, a new openat resets it); non-732 writes ignored; the naive variant that lets lseek raise the position gives E = sample_pairs for every record and C5 rejects it |
+| T2 | strace parser on synthetic lines AND on the real probe pattern of fixture strace_probe.json: four successive openat of the wav, each followed by header reads of 12, 4, 4, 2, 2, 4, 4, 2, 2, 4, 4 bytes (44 in all) interleaved with lseek(fd, 0, SEEK_CUR), then lseek(fd, 230400000, SEEK_CUR) = 230400044, two more lseek(fd, 0, SEEK_CUR), lseek(fd, 44, SEEK_SET) = 44, a 4-byte read, lseek(fd, 44, SEEK_SET) = 44, and only after the last open the decode reads; also a read/pread64/lseek mix, partial reads, 732-byte writes to the dump path, writes to other files, a negative-result read and an openat that fails | E equals the constructed truth (the position is the maximum end offset of read and pread64 after the LAST successful openat, lseek never raises it, a new openat resets it); non-732 writes ignored; the naive variant that lets lseek raise the position gives E = sample_pairs for every record and check C5 rejects it |
 | T3 | counter clock and windows: T(c) in integer ms for c = 44000000, 44406093; counters with T(c) mod 300000 = 432 and 299232; 250 per window; window of a counter equals the float rule | exact |
 | T4 | admission boundary: arrival = cutoff admitted, cutoff + 1 ns late; phase-2 held by only the slower receiver; second receiver completing a group earlier | statuses as written in 3.3 |
 | T5 | merge: first copy (first row in file order) wins inside a source and a planted duplicate key is counted and listed in multi_row_keys (3.2); cross-source conflict drops the unit, evaluated on all copies admitted by the cutoff (a conflicting copy after t_complete still drops it); mixed-receiver phases; the complete_any set equals GroupStore.from_transports on random transports AFTER removing the units the replay marks implausible (2.7) from both sides | exact set equality modulo implausible units |
@@ -1185,20 +1275,20 @@ different parameters after seeing a number (re-runs are allowed only to reproduc
 | T11 | determinism: the whole driver on a small synthetic block twice (and with --jobs 1 and 2) | identical sha256 of every output except runtime.json |
 | T12 | end-to-end Dec-4 dry run (6.9) | exact equality with the fixtures cited in 4.8, 2.9, 3.5, 3.10 and 5.3 |
 | T13 | programme parity: coverage rows computed with mode_mix.programmes() equal an independent call on the same rows; label of a window with no units | equal |
-| T14 | C13 what-if mode (not the real fallback path, which T24 tests): the K2 map without csv, the arrival of every unit replaced by its counter-clock model value t_m (tier A3, own-cell Kd), and the same with KD_PRIOR_S, each against the E-placed dry run | every group status and every accept equal across the three on the dry run (fixture a3_sensitivity.json: 0 status flips, 0 accept flips, largest shift of t_complete 27 ms with own Kd and 56 ms with KD_PRIOR_S; the in-time set is flat to 4.25 s, 2.8); arrival differences within 0.1 s |
-| T15 | cold-pass states: a cell with no rx/transport directory and no msc.bin (no_lock), a cell with msc.bin of size not a multiple of 732 and no transport (cold_pass_failed), a cell with a valid transport and exit code 1 (ok plus cold_exit_nonzero); an absent transport in the C5 equality | the states of 1.3, C5 "not applicable", S6 for the groups of the span, no exception |
-| T16 | manifest and refusals (6.10): missing manifest, uncommitted manifest, edited manifest, a wav not in the manifest, a manifest cell missing, a hash mismatch, a frequency in BLOCKDIR not in the manifest, canary mismatch, pin mismatch, recorder running, free space below 6 GB (R9) | the driver exits before any decoding with the named refusal; the report lists every manifest frequency |
-| T17 | units npz, its sidecar and keys npz: fields (alt_choice, the sidecar keys frequency_khz, cutoff, npz_sha256), dtypes, row sets, held/in_time/admitted consistency with groups_<kHz>.csv on random blocks; rows of keys only for complete_in groups | exact |
-| T18 | aggregation (4.9): two synthetic blocks, one frequency absent from one of them, one frequency-block with valid = false and one partial, a programme at a block edge | sums of integers, ratios from sums, no programme spans blocks, the absent frequency listed, the valid-false and partial frequency-blocks listed as not measured and in no sum |
+| T14 | check C13 what-if mode (not the real fallback path, which T24 tests): the K2 map without csv, the arrival of every unit replaced by its counter-clock model value t_m (tier A3, own-cell Kd), and the same with KD_PRIOR_S, each against the E-placed dry run | every group status and every accept equal across the three on the dry run (fixture a3_sensitivity.json: 0 status flips, 0 accept flips, largest shift of t_complete 27 ms with own Kd and 56 ms with KD_PRIOR_S; the in-time set is flat to 4.25 s, 2.8); arrival differences within 0.1 s |
+| T15 | cold-pass states: a cell with no rx/transport directory and no msc.bin (no_lock), a cell with msc.bin of size not a multiple of 732 and no transport (cold_pass_failed), a cell with a valid transport and exit code 1 (ok plus cold_exit_nonzero); an absent transport in the check C5 equality | the states of 1.3, check C5 "not applicable", S6 for the groups of the span, no exception |
+| T16 | manifest and refusals (6.10): missing manifest, uncommitted manifest, edited manifest, a wav not in the manifest, a manifest cell missing, a hash mismatch, a frequency in BLOCKDIR not in the manifest, canary mismatch, pin mismatch, recorder running, free space below 6 GB (refusal R9) | the driver exits before any decoding with the named refusal; the report lists every manifest frequency |
+| T17 | units npz, its sidecar and keys npz: fields (choice in {0, -1}, alt_choice int16, rescue uint8 equal to choice == -1 and alt_choice >= 1 and margin5 >= 5.0 on random keys, the sidecar keys frequency_khz, cutoff, npz_sha256), dtypes, row sets, the text spelling repr(float(x)) of margins, held/in_time/admitted consistency with groups_<kHz>.csv on random blocks; rows of keys only for complete_in groups; a keys file with a row of choice > 0 is refused by the reader (legacy_choice) | exact |
+| T18 | aggregation (4.9): two synthetic blocks, one frequency absent from one of them, one frequency-block with valid=false and one partial, a programme at a block edge | sums of integers, ratios from sums, no programme spans blocks, the absent frequency listed, the valid=false and partial=true frequency-blocks listed NOT MEASURED with block id and reasons and in no sum, the other blocks of the same frequency summed with the line n of m blocks measured, the other frequency unaffected, night counts read per frequency over measured frequency-blocks with no pooled reading |
 | T19 | edge windows and the last window: edge windows labelled but not passed to programmes(), the S7 tail of the last window with the recorder ending 8 and 10 s before B1 (10 and 12 groups) and the interior guard gaps | as 1.4 and 4.5, fixture window_arithmetic.json |
 | T20 | rule LA (3.6) with a stub role0_flags: top passes and margin5 >= 5.0 -> accepted, alternatives never audited; top fails and alternative j passes with margin5 >= 5.0 -> rescue, not accepted, alt_choice j, ks = cands[0]; top fails and no alternative passes -> alt_choice -1; top passes and margin5 4.999999 -> margin failure; exactly one decoder item per call; the 17-group audit canary of 6.5 on the canary transport | exact fields and call counts; the rescue branch is tested here only |
-| T21 | receiver_m8 wrapper (3.12): a group set without M8LO groups passes through slot by slot; in an M8LO group every role-1 fill slot and every role-2 and role-3 solved slot is concealed; an idle group is M8-usable; random bytes planted in ks[11..15] of M8LO groups give the same slot decisions as zeros; the hash of every pinned file is unchanged | exact slot equality |
-| T22 | C1 spread and valid false (7): synthetic K sets as in fixture c1_spread.json: a clock step of any size on any share of units never fails, a linear drift of 0.3 s over the cell fails, scatter with sigma 0.10 s fails; k = 1 failing cell of n_eval = 4 voids the frequency, k = 1 of n_eval = 5 flags and excludes the cell, k = 2 of 36 voids; valid = false, reason c1_spread:<stem> in report.json and at top level of the coverage and drift files | exact |
+| T21 | receiver_m8 wrapper (3.12): a group set without M8LO groups passes through slot by slot; in an M8LO group every role-1 fill slot and every role-2 and role-3 solved slot is concealed; an idle group is M8-usable; random bytes planted in ks[11..15] of M8LO groups give the same slot decisions as zeros; the hash of every file of the pin tables of 6.5 and of LISTEN-SESSION-SPEC 3.1 is unchanged | exact slot equality |
+| T22 | check C1 spread and valid=false (7): synthetic K sets as in fixture c1_spread.json: a clock step of any size on any share of units never fails, a linear drift of 0.3 s over the cell fails, scatter with sigma 0.10 s fails; k = 1 failing cell of n_eval = 4 voids the frequency, k = 1 of n_eval = 5 flags and excludes the cell, k = 2 of 36 voids; valid=false, reason c1_spread:<stem> in report.json and at top level of the coverage and drift files | exact |
 | T23 | rec(u) and multi_dump (2.1): rec(u) = max over packets of the minimum record, the rec_min variant, a provenance path under another dump (realpath compared) voids E for the cell, duplicate keys listed in multi_row_keys | exact |
 | T24 | outlier boundary and Kd fallbacks (2.4, 2.5): an arrival exactly 0.25 s from the model stays on E, 0.25 s + 1 ns is re-placed; Kd fallback order sibling cells of the same site and frequency, then block median, then KD_PRIOR_S with flag kd_prior; the boundary 19 / 20 units; the lower median of K and of the absolute deviations; a truncated cell is excluded; a pass killed at CELL_WALL_LIMIT_S gives cold_pass_failed or tier A3 | exact |
-| T25 | the 3 h partial path and disk (6.4): BLOCK_WALL_LIMIT_S shortened in the test, the unfinished frequency has partial = true with its stage and publishes no keys, units, groups, coverage or drift file while the other frequency is complete; free space below MIN_FREE_OUT_GB refuses (R9) before any output | as 6.4 |
-| T26 | session manifest (4.9): a block manifest under blocks/ missing from the session manifest, an extra listed block, a changed manifest_sha256 or report_sha256, another spec sha256, a dry_run report | aggregate_blocks refuses (R10) in each case |
-| T27 | report.json and sidecar contract: the dry-run output read by a reader that checks constants, pins, canary, frequencies[kHz] keys (valid, reasons, partial, stage, outputs, checks, totals), the sidecar fields, the dtype casts (counters int64, margins float64, margin >= 5.0 on the float32 value) and the refusals valid_false and partial (the contract test of C-1 with the ROLE1 and LISTEN readers) | exact |
+| T25 | the 3 h partial path and disk (6.4): BLOCK_WALL_LIMIT_S shortened in the test, the unfinished frequency has partial=true with its stage and publishes no keys, units, groups, coverage or drift file while the other frequency is complete; free space below MIN_FREE_OUT_GB refuses (refusal R9) before any output; a second run with --attempt 2 is refused (refusal R11) unless the first report has partial=true and no other failure and no second report exists, records attempt = 2 and rerun_of, and aggregate_blocks reads the first report only (4.9 item 8) | as 6.4 |
+| T26 | session-manifest.json (4.9): a block manifest under blocks/ missing from session-manifest.json, an extra listed block, a changed manifest_sha256 or report_sha256, another spec sha256, a dry_run report, a block of recorded-blocks.txt without a committed manifest, a committed manifest without a report.json | aggregate_blocks refuses (refusal R10) in each case, and session_manifest.py refuses to write the file in the last two |
+| T27 | report.json and sidecar contract: the dry-run output read by a reader that checks constants, pins, canary, frequencies[kHz] keys (valid, reasons, partial, stage, outputs, checks, totals), the sidecar fields, the dtype casts (counters int64, margins float64, margin >= 5.0 on the float32 value) and the refusals valid_false and partial (per frequency-block), legacy_choice (a keys file with choice > 0) and missing_column_mixed_rx (a groups file without the column) (the contract test of C-1 with the ROLE1 and LISTEN readers) | exact |
 
 6.9 End-to-end Dec-4 dry run (T12). Inputs: transports work/reflabel/keyed/jl1edu-6140-20261204T220059Z/rx and
 work/reflabel/keyed/edo-6140-20261204T220757Z/rx (the cold pass reproduces them byte for byte, 6.4, so using them
@@ -1214,22 +1304,22 @@ and 2 in role-1 bytes only; the drift histograms of dryrun_drift_reference.json;
 is development data and enters no registered number.
 
 6.10 Refusal rules (the driver stops before decoding anything, prints the rule id, and writes no registered number; each is a test in
-T16). R1 the manifest of 1.6 is missing, untracked by git, differs from its committed version, or is malformed (keys, sort order, block_id not
+T16, T25 and T26). Refusal R1: the manifest of 1.6 is missing, untracked by git, differs from its committed version, or is malformed (keys, sort order, block_id not
 equal to the START stamp, B0 not before B1, a cell whose stamp lies outside [B0, B1)); that B0 and B1 equal the START and END arguments
 given to start_block.sh is the manifest author's duty, checked by review at its commit (the script keeps no record of them; once
-the script writes OUTDIR/start_end.txt, 1.6, the driver checks the file against start_end_sha256 and against B0 and B1). R2 a
+the script writes OUTDIR/start_end.txt, 1.6, the driver checks the file against start_end_sha256 and against B0 and B1). Refusal R2: a
 *.wav file in BLOCKDIR whose stem is not in the manifest, or a manifest cell without its wav, or a sha256 of the wav, receipt or timing
-csv that differs from the manifest. R3 a frequency present in BLOCKDIR that is not in frequencies_khz of the manifest. R4 a hard pin of
-6.5 differs from its value (unless the freeze commit changed it, in which case the pins of that commit apply). R5 the canary of 6.5 fails or
-cannot run. R6 the sha256 of this spec file differs from the one recorded in the freeze commit. R7 a recorder process is running and
---allow-recording-load was not given (6.4). R8 numpy or scipy versions differ from 1.26.4 and 1.13.1. R9 free space on OUT is below MIN_FREE_OUT_GB = 6 GB (6.4). R10 (aggregate_blocks
-only) the blocks under examples/dec05/m1-capture/blocks/ differ from the session manifest, a listed sha256 or the spec sha256 differs, or a
-report is a dry run (4.9). A refusal is not a number: the
+csv that differs from the manifest. Refusal R3: a frequency present in BLOCKDIR that is not in frequencies_khz of the manifest. Refusal R4: a hard pin of
+6.5 differs from its value (unless the freeze commit changed it, in which case the pins of that commit apply). Refusal R5: the canary of 6.5 fails or
+cannot run. Refusal R6: the sha256 of this spec file differs from the one recorded in the freeze commit. Refusal R7: a recorder process is running and
+--allow-recording-load was not given (6.4). Refusal R8: numpy or scipy versions differ from 1.26.4 and 1.13.1. Refusal R9: free space on OUT is below MIN_FREE_OUT_GB = 6 GB (6.4). Refusal R10 (session_manifest.py and aggregate_blocks
+only) the blocks under examples/dec05/m1-capture/blocks/ differ from session-manifest.json, a block of results/session/recorded-blocks.txt has no
+committed manifest or a committed manifest has no report.json, a listed sha256 or the spec sha256 differs, or a report is a dry run (4.9). Refusal R11 (analyze_block.py --attempt 2 only): the file given as --first-report is missing, is not the report of this block, names another spec sha256, does not have partial=true for the frequency being re-run or has any other failure (a refusal, valid=false, a pin or canary failure), or the block already has a second report (REANALYSIS_MAX = 1, 6.4 and pending decision A15). A refusal is not a number: the
 block is simply not analysed until the cause is removed and the removal is committed.
 
 ## 7. What only the first registered block can check
 
-Each check below is written now, with its threshold, because each depends on something the development data cannot show:
+Checks are written check C1 to check C13 in running text (0.7); the first column of the table is the check id. Each check below is written now, with its threshold, because each depends on something the development data cannot show:
 3205 kHz (never decoded from a Japanese site: the one scout at 18:00 UTC had no lock), real music, receiver clock
 breaks, late units, multi-segment locks, the real loss rate. Results go into report.json as PASS, FAIL or INFO. Unless a
 line says otherwise a FAIL is reported and changes no number. All are evaluated per frequency (and per cell where stated).
@@ -1237,7 +1327,7 @@ The Dec-4 and scout values quoted in brackets in the table are feasibility check
 the registered night is required to meet.
 | id | exact check | threshold | consequence of FAIL (fixed now) |
 |---|---|---|---|
-| C1 counter clock holds (STRUCTURAL validity check) [PENDING DECISION A13: both] | for every cell with at least KD_MIN_UNITS = 20 units in U_E (the SAME unit set and the same minimum as the Kd of 2.4; a cell with fewer is "not applicable"; n_eval = the applicable cells of the frequency): Kd_cell = lower median of K_ns(u); spread = 1.4826 x the lower median (index (n-1)//2) of the absolute deviations abs(K_ns(u) - Kd_cell), computed from the integers | spread <= SPREAD_MAX_S = 0.10 s per cell (Dec-4: 0.0393 to 0.0395 s, std 0.022 s). INFO, never a FAIL: abs(Kd_cell - KD_PRIOR_S) > KD_BAND_S = 0.40 s is printed with the cell (Dec-4: Kd 3.685 to 3.738 s) | Scope of a failure: k = the cells of the frequency that fail the spread clause. If k >= 2 or 5 k > n_eval (more than 20 percent of the cells), the FREQUENCY is void: its entry in report.json carries valid = false with a reason c1_spread:<stem> for each failing cell, the coverage and drift files repeat valid and reasons at top level, its rows are not aggregated, and consumers refuse it (reason valid_false) and list it as not measured. Otherwise (k = 1 and 5 k <= n_eval) the cell is FLAGGED (checks.C1.flagged_cells) and EXCLUDED exactly like a V1/V2 failure (its units are not read, its span covers nothing: its groups are S7 unless another cell holds them) and the frequency stays valid. Why 0.10 s (fixture c1_spread.json, development data): the five Dec-4 cells sit at 0.039 s, 2.5 times below it; in injected faults a step of the receiver clock inside a cell, of any size (0.05 to 1.0 s) on any share of the units (10 to 75 percent), never raises the spread (0 of 240 cases fail: the median re-centres on the larger side; steps are the job of the break logic of 1.5 and of the 0.25 s outlier rule, C4), a linear drift of the offset of 0.3 s over the cell (250 ppm) does (0.25 s gives 0.092 s) and random scatter with sigma 0.10 s does (0.08 s gives 0.085 s); the limit is 40 times below D = 4 s. The offset test is deliberately not a validity test: Kd is measured per cell and every use of it is relative to the cell (2.4, 2.5, S6/S7), the windows stay on the counter clock, T_REF_MS is never re-estimated and a station-time offset different from Dec-4 (3205 kHz, for example) only moves the fallback Kd, from sibling or block medians as 2.4 says. Only a structural check can set valid = false: C1 (spread) is the only one; the internal assertions of 6.6 stop the run instead of producing a flagged result |
+| C1 counter clock holds (STRUCTURAL validity check) [PENDING DECISION A13: both] | for every cell with at least KD_MIN_UNITS = 20 units in U_E (the SAME unit set and the same minimum as the Kd of 2.4; a cell with fewer is "not applicable"; n_eval = the applicable cells of the frequency): Kd_cell = lower median of K_ns(u); spread = 1.4826 x the lower median (index (n-1)//2) of the absolute deviations abs(K_ns(u) - Kd_cell), computed from the integers | spread <= SPREAD_MAX_S = 0.10 s per cell (Dec-4: 0.0393 to 0.0395 s, std 0.022 s). INFO, never a FAIL: abs(Kd_cell - KD_PRIOR_S) > KD_BAND_S = 0.40 s is printed with the cell (Dec-4: Kd 3.685 to 3.738 s) | Scope of a failure: k = the cells of the frequency that fail the spread clause. If k >= 2 or 5 k > n_eval (more than 20 percent of the cells), the FREQUENCY of this block is void (a frequency-block, 4.9 item 0): its entry in report.json carries valid=false with a reason c1_spread:<stem> for each failing cell, the coverage and drift files repeat valid and reasons at top level, its rows are not aggregated, and consumers refuse it (reason valid_false) and list it as not measured. Otherwise (k = 1 and 5 k <= n_eval) the cell is FLAGGED (checks.C1.flagged_cells) and EXCLUDED exactly like a V1/V2 failure (its units are not read, its span covers nothing: its groups are S7 unless another cell holds them) and the frequency stays valid. Why 0.10 s (fixture c1_spread.json, development data): the five Dec-4 cells sit at 0.039 s, 2.5 times below it; in injected faults a step of the receiver clock inside a cell, of any size (0.05 to 1.0 s) on any share of the units (10 to 75 percent), never raises the spread (0 of 240 cases fail: the median re-centres on the larger side; steps are the job of the break logic of 1.5 and of the 0.25 s outlier rule, check C4), a linear drift of the offset of 0.3 s over the cell (250 ppm) does (0.25 s gives 0.092 s) and random scatter with sigma 0.10 s does (0.08 s gives 0.085 s); the limit is 40 times below D = 4 s. The offset test is deliberately not a validity test: Kd is measured per cell and every use of it is relative to the cell (2.4, 2.5, S6/S7), the windows stay on the counter clock, T_REF_MS is never re-estimated and a station-time offset different from Dec-4 (3205 kHz, for example) only moves the fallback Kd, from sibling or block medians as 2.4 says. Only a structural check can set valid=false: check C1 (spread) is the only one; the internal assertions of 6.6 stop the run instead of producing a flagged result |
 | C2 D is non-binding | late share = (S3 + S4) / (S1 + S2 + S3 + S4) | <= 0.01 | INFO: the driver prints a table for D in {3, 4, 5} s and LAMBDA in LAMBDA_SENS_MS = {0, 0.5, 1} s (cutoff = t_ref + D - LAMBDA): per row the counts of complete_in groups and of late groups (complete_any and not complete_in) from nine runs of the admission step of 3.3, which needs no solver (seconds), plus, from the single literal run (LAMBDA = 0, D = 4 s, the status table of the report), the number of S1 groups whose t_complete lies within LAMBDA of their cutoff, i.e. the S1 groups such a solver budget could remove (an upper bound). The S1/S2 split is NOT recomputed for the other rows (no solver rerun); output only, no consequence for any verdict; D itself is frozen |
 | C3 inter-site lag | per pair of overlapping cells (same band, two sites): median over the shared units of t_a(jl1edu) - t_a(edo) | abs(median) <= 0.5 s (Dec-4: -0.0275 s); above 1.5 s is flagged because D can then bind | INFO |
 | C4 record structure | units with more than one record in provenance; distinct tick-minus-record offsets per cell with their unit counts; number of arrival outliers | 0 multi-record units, 1 offset per cell, outliers <= 0.5 percent of units (Dec-4: 0, 1, 0) | INFO; with multi-record units the driver also reports the in-time flips of the rec_min(u) variant (2.1) |
@@ -1246,24 +1336,24 @@ the registered night is required to meet.
 | C7 gate drift | the F1-F3 evaluation of 5.4 on the block's drift windows and the whole block; plus the pooled accept rate with a 99.9 percent Clopper-Pearson interval against 0.90 | report only | INFO; flags are listed; nothing is excluded |
 | C8 conflicts and implausible counters | conflicting units dropped (GroupStore), late conflicts, implausible counters, multi_row_keys of 3.2 | 0 | INFO, listed by counter |
 | C9 causal against batch (first block of each frequency only) | run the unmodified frozen solve_and_audit (keyed_listen.py path) on the frequency's GroupStore-merged transport, compare accept sets and keys with the replay (rule LA against the batch fallback, as in 3.10); also the number of accepts that change if the float64 solver margin is compared with 5.0 instead of the stored float32 (3.6) | accept-set differences <= 1.0 percent of complete groups and ks[0..10] differences <= 0.5 percent of both-accepted (Dec-4: 0.26 and 0.14 percent); float32/float64 differences 0 (Dec-4: 0) | INFO, both sets of numbers are reported side by side |
-| C10 latency and runtime | p50 and p99 over groups of wall seconds for pass-2 plus the isolated audit of the top candidate (the solver latency); the distribution (p50, p99, max) of t_complete - t_ref in ms over complete_in groups (the completion lag); the number of S1 groups with t_complete inside the last 0.5 s and the last 1.0 s of their cutoff window (what a margin would remove); total wall | solver p99 <= 0.5 s; total <= 90 min with --jobs 2, excluding C9. The transport finalisation lookahead of the live receiver (0.4 to 1.2 s, live-map README) is a documented constant that this replay cannot measure; the LAMBDA rows of C2 price it | INFO; no measured latency enters the cutoff |
+| C10 latency and runtime | p50 and p99 over groups of wall seconds for pass-2 plus the isolated audit of the top candidate (the solver latency); the distribution (p50, p99, max) of t_complete - t_ref in ms over complete_in groups (the completion lag); the number of S1 groups with t_complete inside the last 0.5 s and the last 1.0 s of their cutoff window (what a margin would remove); total wall | solver p99 <= 0.5 s; total <= 90 min with --jobs 2, excluding check C9. The transport finalisation lookahead of the live receiver (0.4 to 1.2 s, live-map README) is a documented constant that this replay cannot measure; the LAMBDA rows of check C2 price it | INFO; no measured latency enters the cutoff |
 | C11 class-mix bias | b_k of 4.6 for every class (tested where Wrx >= BIAS_MIN_WORDS = 500 words; a class below it is flagged few_words) | abs(b_k) <= 0.05 | N1_hat_k is marked unreliable in the output (reason bias or few_words, 4.6), nothing else |
-| C12 labels and selection | counts of windows by label, programmes found per label, recorded minutes; per frequency the window count and N1 of EVERY label class including too-few-words, and for the music rows the numbers N of M music windows qualified (4.4); checks the plan section 3 requirements that a block can meet (programme count, label families, HQ share per programme and frequency) | reported | INFO; aggregate_blocks (4.9) applies the programme and night counts over the blocks of the session manifest, never per block |
-| C13 arrival-tier sensitivity | per frequency: the share of units placed by tier A3 (2.5), and the number of groups whose complete_in or complete_any membership differs when every unit's arrival is replaced by its counter-clock model value t_m (A3 with the cell's own Kd) and the admission and merge step of 3.3 is re-run (a what-if run of that step only, no solver is needed for this count); output field a3_flips of report.json | reported (Dec-4 pair: 0 flips, fixture a3_sensitivity.json; flat to 4.25 s, 2.8) | INFO; the choice of tier is thereby never an unreported step |
-Order: C5, C1, C6, C4, C3 run first (they use no coverage number and need only the cold and timing passes; whether they may
-be run on night 1 before the analysis pieces are committed is [PENDING DECISION A3: owner], recommended: no, the plan rule stands); C2,
-C7-C9, C11-C13 need the replay or the admission step. Only C1 (valid = false, or a flagged and excluded cell) and C5 (tier fall-back)
-change anything the report computes, and both rules are above.
-7.1 Scope of the checks. C1 and C5 act on every cell of every block. C2-C4, C6-C8 and C10-C13 are computed for every block and are
-report-only. C9 runs on the first block of each frequency only (the first by (UTC date of B0, B0) in the session manifest); the C10
-total excludes it. No check result is fed back into any number except as C1 and C5 state.
+| C12 labels and selection | counts of windows by label, programmes found per label, recorded minutes; per frequency the window count and N1 of EVERY label class including too-few-words, and for the music rows the numbers N of M music windows qualified (4.4); checks the plan section 3 requirements that a block can meet (programme count, label families, HQ share per programme and frequency) | reported | INFO; aggregate_blocks (4.9) applies the programme and night counts over the blocks of session-manifest.json, never per block |
+| C13 arrival-tier sensitivity | per frequency: the share of units placed by tier A3 (2.5), and the number of groups whose complete_in or complete_any membership differs when every unit's arrival is replaced by its counter-clock model value t_m (tier A3 with the cell's own Kd) and the admission and merge step of 3.3 is re-run (a what-if run of that step only, no solver is needed for this count); output field a3_flips of report.json | reported (Dec-4 pair: 0 flips, fixture a3_sensitivity.json; flat to 4.25 s, 2.8) | INFO; the choice of tier is thereby never an unreported step |
+Order: check C5, check C1, check C6, check C4 and check C3 run first, in step 2b of 0.5, before the labels and the replay (they use no coverage number and
+need only the cold and timing passes; whether they may be run on night 1 before the analysis pieces are committed is [PENDING DECISION A3: owner],
+recommended: no, the plan rule stands); check C2 and check C7 to check C13 need the replay or the admission step and run after it. Only check C1
+(valid=false, or a flagged and excluded cell) and check C5 (tier fall-back) change anything the report computes, and both rules are above.
+7.1 Scope of the checks. Checks C1 and C5 act on every cell of every block. Checks C2-C4, C6-C8 and C10-C13 are computed for every block and are
+report-only. Check C9 runs on the first block of each frequency only (the first by (UTC date of B0, B0) in session-manifest.json that lists the frequency); the check C10
+total excludes it. No check result is fed back into any number except as checks C1 and C5 state.
 
 ## 8. Decisions, open questions, feasibility results, what is unverified
 
 8.1 Decisions fixed here (each is where it would otherwise be made after seeing data):
 1. Arrival = E-based (strace of the same Dream: position = maximum end offset of read and pread64 after the LAST successful
    openat of the wav; unit record rec(u) = max over its packets of the minimum record per packet, the smallest-index variant rec_min(u)
-   being a sensitivity report only; validated by msc identity, the C5
+   being a sensitivity report only; validated by msc identity, the check C5
    sanity conditions and a prefix spot check) mapped by the clock map; fall back to the counter-clock model with a data-derived
    Kd (lower median over all E-based units of the cell; sibling cells, block, then 3.72 s); an E-based arrival more than 0.25 s
    from the model is re-placed on the model (2.5).
@@ -1290,16 +1380,23 @@ total excludes it. No check result is fed back into any number except as C1 and 
 10. Drift: bins, DEV references, P_REF 0.90 / 0.25, alpha 0.001, floor 0.05 (integer tests), N_MIN 100, hourly drift windows,
     F1-F3 with a fixed pooling, by label class and word class.
 11. Outputs (incl. units_<kHz>.npz and the report.json schema of 6.2), determinism, six hard pins plus canary plus 17-group audit
-    canary, runtime budget (idle machine), tests T1-T27 and checks C1-C13 with thresholds and scopes (7.1); C1 is the only check that
-    can set valid = false.
+    canary, runtime budget (idle machine), tests T1-T27 and checks C1-C13 with thresholds and scopes (7.1); check C1 is the only check that
+    can set valid=false.
 12. Inputs fixed before decoding: a committed block manifest (span, cell list with sha256, frequencies), no --span or --freqs option,
-    refusal rules R1-R10 (6.10); cold-pass state decided by artefacts (1.3); cross-block aggregation by integer sums over the session
-    manifest of every committed block (4.9).
+    refusal rules R1-R11 (6.10); cold-pass state decided by artefacts (1.3); cross-block aggregation by integer sums over
+    session-manifest.json, which lists every committed block manifest, with the recorded-blocks registry and the per-frequency-block
+    not-measured rule (4.9, pending decision A2).
 13. Receiver conformance: rule RF in the new module receiver_m8.py, no pinned file edited (3.12; X3); not a change to listener v3.
-14. C1 scope: the frequency is void iff k >= 2 failing cells or more than 20 percent of its cells, otherwise the cell is flagged and
+14. Check C1 scope: the frequency is void iff k >= 2 failing cells or more than 20 percent of its cells, otherwise the cell is flagged and
     excluded; SPREAD_MAX_S = 0.10 s from fixture c1_spread.json (A13).
 15. Recorder end and gaps: the last window and the interior guard gaps are stated from GUARD = 10 s (1.4); disk, free-space refusal
     and the analysis schedule (6.4, X7).
+16. Keying outputs and readers: the keys file carries choice in {0, -1}, alt_choice and rescue; mixed_rx is a required column of the groups
+    file; the refusals legacy_choice and missing_column_mixed_rx; margins are written as repr(float(x)) of the float64 widening (3.3, 3.6, 6.2).
+17. The 3 h stop: a partial frequency-block is not measured; one re-analysis on an idle machine whose report never replaces the first
+    (6.4, pending decision A15).
+18. Order of the structural checks: check C5 and check C1 first (0.5 step 2b), their consequences applied before labels and replay (7).
+19. Departures from frozen text: the table of 8.5; the amendment requests A-1 to A-7 are committed before any registered block is opened.
 
 8.2 Open questions (owner / Mythos). Each is applied here with its recommendation; the ones that remain with the owner or Mythos are
 repeated with their cost in the table of 8.5, which is the only list of pending items.
@@ -1315,14 +1412,14 @@ airtime. Cost: none, both are printed (N1 and N1_rec); only the headline choice 
 versus 552/1348 = 0.410. [PENDING DECISION A9: owner]
 OQ4 Meaning of "class" in the three numbers. Recommend window label class and programme for N1 (exact), word class for N2/N3,
 and per-word-class N1 only as imputed N1_hat. If Mythos wants a measured per-word-class N1 it does not exist without
-imputation (4.6); the alternative is to drop N1_hat. Cost: none in work; N1_hat adds a number that needs the C11 caveat. [PENDING DECISION A10: Mythos]
+imputation (4.6); the alternative is to drop N1_hat. Cost: none in work; N1_hat adds a number that needs the check C11 caveat. [PENDING DECISION A10: Mythos]
 OQ5 LAMBDA: closed. The cutoff is the literal t_ref + D; a fixed margin is pending decision A1, and the sensitivity table prices it.
 OQ6 Late layer: reported as S3/S4 beside, outside N1-N3 (protocol section 0, frozen), versus folded into N2 as "keyed
 late": the protocol text decides, no pending item. Cost of the alternative: none.
 OQ7 Drift thresholds (5.4): alpha 0.001, effect floor 0.05, N_MIN 100, hourly windows, F3 reference = the causal dry run.
-Recommend as written; they are not gates; the analyst constants of 0.2 (S1_MS, KD_MIN_UNITS, KD_BAND_S, SPREAD_MAX_S, OUTLIER_S, COVER_*)
-are listed with them. Cost of being wrong: noise lines or a missed shift, no effect on any key. [PENDING DECISION A11: owner]
-OQ8 Early clock check on night 1 (C1, C3, C4, C5, C6 need only Dream's cold and timing passes and print clock statistics, no
+Recommend as written; they are not gates; the analyst constants of 0.2 (S1_MS, KD_MIN_UNITS, KD_BAND_S, OUTLIER_S, COVER_*)
+are listed with them (SPREAD_MAX_S is not: it is pending decision A13 alone, 0.2). Cost of being wrong: noise lines or a missed shift, no effect on any key. [PENDING DECISION A11: owner]
+OQ8 Early clock check on night 1 (checks C1, C3, C4, C5, C6 need only Dream's cold and timing passes and print clock statistics, no
 label, key or coverage number). The plan (section 9) forbids decoding a registered block before the analysis pieces are
 committed. Recommend NO early decoding: the rule stands as written. Cost: a clock problem found only at analysis time (a 3205 kHz
 surprise, say) costs at most re-analysis of night 1 (recording is unaffected, analysis re-runs from the wavs in about 45 min);
@@ -1331,8 +1428,8 @@ a narrow reading of the rule. [PENDING DECISION A3: owner]
 OQ9 Edge windows excluded from aggregates (1.4). Alternative: include them with their in-span counters as denominator.
 Recommend excluded; cost at most 2 of 72 windows per frequency (2.8 percent of airtime) missing from the aggregate rows
 (they stay in the per-window table); the last non-edge window, with its S7 tail of 10 to 12 groups, is kept. [PENDING DECISION A12: owner]
-OQ10 If C1 fails on 3205 kHz: T_REF_MS is NEVER re-estimated and windows stay on the counter clock. Only the fallback Kd moves, from
-sibling or block medians as 2.4 already says; the offset clause of C1 is INFO. A failed spread clause voids the frequency only if k >= 2
+OQ10 If check C1 fails on 3205 kHz: T_REF_MS is NEVER re-estimated and windows stay on the counter clock. Only the fallback Kd moves, from
+sibling or block medians as 2.4 already says; the offset clause of check C1 is INFO. A failed spread clause voids the frequency only if k >= 2
 cells or more than 20 percent of its cells fail (otherwise the cell is flagged and excluded); a void frequency can be resumed only by a
 numbered amendment, at that time. [PENDING DECISION A13: both]
 OQ11 Live accept rule (3.6): top candidate only (LA, recommended) or the batch alternative fallback. [PENDING DECISION A14: owner]
@@ -1341,6 +1438,8 @@ OQ13 Owner of the plan and protocol deliverables no spec covers (0.6, 3.6). [PEN
 OQ14 Reading of hidden-role commits (4.4): N3_committer = 0, N3_solved not measured. [PENDING DECISION X2: Mythos]
 OQ15 RR is a report sentence only; arm S keeps role-1 fill in M8-usable groups (3.11). [PENDING DECISION X4: owner]
 OQ16 Disk and schedule (6.4): free-space refusal, pack night 1 before the night-2 analysis. [PENDING DECISION X7: owner]
+OQ17 Re-analysis after the 3 h stop (6.4): once, on an idle machine, the second report never replacing the first (recommended); the alternatives are no
+re-run or letting the second replace the first (a numbered amendment). [PENDING DECISION A15: owner]
 
 8.3 Feasibility results (all FEASIBILITY CHECK ON DEVELOPMENT DATA). Every number is regenerated by running code and committed as a
 small ASCII fixture in examples/dec05/m1-capture/results/spec-evidence/analysis/ (the fixtures: 23 files plus MANIFEST.json, which gives
@@ -1348,7 +1447,7 @@ sha256, size and how each was produced); the prototypes that made them were thro
 so the fixtures are the evidence and stage 2 re-derives them from this spec (T12). The numbers that depend on the audit rule were
 regenerated under rule LA on 2026-12-05. Index (fixture: what it holds, where used):
 1. strace_probe.json, timing_E.csv: the real probe pattern of the Dream wav reads, E of the canary cell, the naive-parse failure; per
-   cell the record count, first and last E, sha256 of E and the spacing histogram of the five Dec-4 cells (2.2, T2, C5).
+   cell the record count, first and last E, sha256 of E and the spacing histogram of the five Dec-4 cells (2.2, T2, check C5).
 2. kd_cells.csv: per-cell Kd, K statistics, record and tick offsets, E counts of the five Dec-4 cells (2.4).
 3. sensitivity_delta.csv, sensitivity_D_lambda.csv: in-time sensitivity to an arrival shift and the D x LAMBDA grid (2.8); flat to 4.25 s.
 4. rule_variants_3_5.json, merged_pair_comparison_3_10.json: the five context rules under LA and the replay against the batch keys.npz
@@ -1361,10 +1460,10 @@ regenerated under rule LA on 2026-12-05. Index (fixture: what it holds, where us
 8. clock_scout.csv: the 22 scout csvs with at least 50 timestamped rows, 20 with a readable receipt, K1 minus K2 (1.5).
 9. worked_examples.json: the arrival example of 2.9, the context examples of 3.5 and the LA alternative-pass example of 3.6.
 10. window_arithmetic.json: T(c) mod 300000 values, window counter ranges, the last-window S7 tail and the interior guard gaps from GUARD = 10 s (0.2, 1.4, 4.5, T19).
-11. canary.json, pins.json: canary hashes, the 17-group audit canary values and the pin values, hard and info-only (6.5).
+11. canary.json, pins.json: canary hashes, the 17-group audit canary values (margins in the spelling repr(float(x)) of the float64 widening, noted in the file, 6.2) and the pin values, hard and info-only (6.5).
 12. mode_mix_identity.json: before/after output hashes of the comment-only edit of mode_mix.py (0.1).
-13. a3_sensitivity.json: the status counts of the dry run under E-placed, all-A3 own-Kd and all-A3 prior-Kd arrivals (2.7, C13, T14).
-14. c1_spread.json: the C1 spread of the five Dec-4 cells and the injection sensitivity behind SPREAD_MAX_S and the void rule (7, C1, T22).
+13. a3_sensitivity.json: the status counts of the dry run under E-placed, all-tier-A3 own-Kd and all-tier-A3 prior-Kd arrivals (2.7, check C13, T14).
+14. c1_spread.json: the check C1 spread of the five Dec-4 cells and the injection sensitivity behind SPREAD_MAX_S and the void rule (7, check C1, T22).
 15. dev_inputs.json: sha256 of the development inputs of the dry run and how they are restored (6.5, 6.9).
 16. MANIFEST.json: file list with sha256 and how each file is produced.
 Other measurements quoted in the text: solver 0.0645 s per solve_group, replay 0.10 to 0.11 s per keyed group (57 to 65 s per 552 groups,
@@ -1378,14 +1477,14 @@ cells are in 1.5 and clock_scout.csv.
 - Arrival tier A1 (E-based arrival through a csv map) has never run end to end on real data: Dec-4 had no csv (tier A2 only),
   the Dec-5 scout cells had no lock (no E). Clock breaks have never been seen in any csv (12 of 12 clean); the break logic is
   tested synthetically only.
-- 3205 kHz has no decoded data from either site; whether its counters follow the 6140 counter clock, and its Kd, are open (C1).
+- 3205 kHz has no decoded data from either site; whether its counters follow the 6140 counter clock, and its Kd, are open (check C1).
 - The late layer (S3, S4) has never been exercised by data (0 late groups on Dec-4); multi-record units and multi-segment
   locks have not been seen (5 cells).
 - The strace parse assumes Dream reads the wav sequentially in 2560-byte reads after its last open and that a record is written
-  after the read that completes it; the live receiver's processing latency is not measured. C5's spot check tests the first
+  after the read that completes it; the live receiver's processing latency is not measured. Check C5's spot check tests the first
   assumption exactly on two records per site, not on every record. The probe pattern (four opens, end-of-file seek) has been seen
   on one real log (the canary cell) and on the four other timing cells; another Dream build could read differently, which the
-  canary and the C5 sanity conditions are there to catch.
+  canary and the check C5 sanity conditions are there to catch.
 - Runtime for a full block is extrapolated from one cell and a 552-group replay; the real fraction of complete groups is unknown.
 - Music: the Dec-4 windows are all speech (HQ 622 and TCX20 122 words in the dry run). The label classes, programme rows,
   N1_hat and its bias check, the TCX20 eligible count E3 and the drift references have never seen real music; the drift
@@ -1393,7 +1492,7 @@ cells are in 1.5 and clock_scout.csv.
 - The drift rule has not fired on any data; its power is analytic only.
 - The analyst constants (recorded-span margins 0.8 s, the 0.25 s outlier limit, the 150 ms S1_MS, the 20-unit minimum for Kd, SPREAD_MAX_S
   0.10 s) come from the prototype and development data and are not independently validated or owner-signed (A11, A13); the outlier rule
-  never fired on Dec-4 and the C1 void rule never on any data (injected faults only, fixture c1_spread.json).
+  never fired on Dec-4 and the check C1 void rule never on any data (injected faults only, fixture c1_spread.json).
 - The live gate (rule LA) has no measured error rate: the 0.17 percent bound belongs to the batch harness (3.6, A5); the rescue branch
   has no case in development data (0 of 757) and is tested synthetically only (T20).
 - The 136 of 552 groups without previous context depend on the loss rate; the share on a real night may differ.
@@ -1414,29 +1513,60 @@ cells are in 1.5 and clock_scout.csv.
   wrapper receiver_m8.py of 3.12 (stage 2, orchestrator; no pinned file edited), and S1_m8 / R1_8 / E3_8 / R23_8 report what such a
   receiver can use; until the wrapper exists the report prints the as-built sentence.
 - Sibling specs LISTEN-SESSION-SPEC and ROLE1-TRUTH-SPEC read the files of 6.2 as written here; the open points between the three
-  specs are listed in the cross-spec report (spec-reviews/consistency-stage1b.json) and in the pending tables of the three specs.
+  specs are listed in the cross-spec reports (spec-reviews/consistency-stage1b.json and contract-check-stage1c.json) and in the pending
+  tables of the three specs; the identity of the one sentence of 4.9 item 0 across the three specs is a text check, not a test.
+- The re-analysis path of 6.4 (pending decision A15), the recorded-blocks registry of 4.9 item 0, the per-frequency-block not-measured rule
+  (pending decision A2) and the refusals legacy_choice and missing_column_mixed_rx are specified and covered by tests on paper only
+  (T17, T18, T25 to T27); start_block.sh does not write the registry or start_end.txt yet (stage 2, orchestrator).
+- The Departures table of 8.5 quotes the frozen sentences word for word (checked against the files by script); which rows are amendments
+  (A-1 to A-7) and which are spec-level choices is this spec's reading, and the owner decides; no amendment is committed yet.
 - The spec is a description; the stage-2 implementation does not exist, so no test above has been run against it.
 
 8.5 Pending decisions (the only list; every item is applied above with the recommended option and marked inline at first use; a frozen spec has an empty table).
-Ids A1-A14 and X1, X2, X3, X4, X7 here are pending decisions (X5 and X6 concern LISTEN-SESSION-SPEC only; the ROLE1 and LISTEN ids are in their own tables; A5 is merged with ROLE1 R4 and A6 with R7); the arrival tiers of 2.3 are always written tier A1, A2 or A3 or sit in a tier column.
+Ids A1-A15 and X1, X2, X3, X4, X7 here are pending decisions (X5 and X6 concern LISTEN-SESSION-SPEC only; the ROLE1 and LISTEN ids are in
+their own tables; A5 is merged with ROLE1 R4 and A6 with ROLE1 R7); arrival tiers are always written tier A1, tier A2, tier A3 and are never
+pending ids (0.7).
 | id | who | question | recommendation (applied) | cost of each option | depends on |
 |---|---|---|---|---|---|
-| A1 | owner | Admission cutoff: the literal t_ref + D (plan section 5 "within D of that moment") or t_ref + D - 0.5 s as a fixed margin for solver and transport finalisation | literal D (cutoff t_ref + 4000 ms); the sensitivity table of 2.8 and C2 prints 0, 0.5 and 1 s | literal: a group whose last phase arrives in the last 0.5 s counts as keyed in time although a live receiver (solver 0.07 to 0.11 s plus finalisation 0.4 to 1.2 s) might miss D; Dec-4 pair: 0 groups, completion lag 0 ms; unknown on the registered night. Margin: departs from the plan text, counts such groups late, lowers S1 by the C2 table value and needs the owner's amendment of the reading of plan section 5 | none |
-| A2 | owner | Which blocks enter the M1 aggregate, and the definition of a session and of cross-block aggregation (4.9): session = blocks whose B0 lies on one UTC date, night = distinct UTC date of B0 | as 4.9: the session manifest lists every committed block manifest (no omission), integer sums per frequency and class, valid-false and partial frequency-blocks reported as not measured and named, no programme spans blocks | other definitions (one block = one session; a night = evening to morning across midnight) change the nights count and which blocks pool; leaving a block or a not-measured frequency-block out after seeing numbers would be a post-data selection (refused by R10); cost is the number of nights and the pooling, no per-block number changes | L13 and R T10 (nights); needs the session manifest of 4.9 (contract C-2) |
+| A1 | owner | Admission cutoff: the literal t_ref + D (plan section 5 "within D of that moment") or t_ref + D - 0.5 s as a fixed margin for solver and transport finalisation | literal D (cutoff t_ref + 4000 ms); the sensitivity table of 2.8 and check C2 prints 0, 0.5 and 1 s | literal: a group whose last phase arrives in the last 0.5 s counts as keyed in time although a live receiver (solver 0.07 to 0.11 s plus finalisation 0.4 to 1.2 s) might miss D; Dec-4 pair: 0 groups, completion lag 0 ms; unknown on the registered night. Margin: departs from the plan text, counts such groups late, lowers S1 by the check C2 table value and needs the owner's amendment of the reading of plan section 5 | none |
+| A2 | owner | Which blocks enter the M1 aggregate; the definition of a session and a night and of cross-block aggregation (4.9); the consequence of a frequency-block with valid=false or partial=true; the per-frequency reading of the condition 5 counts | as 4.9: session-manifest.json lists every committed block manifest (no omission) and the recorded-blocks registry catches a block that never got a manifest; session = blocks whose B0 lies on one UTC date, night = distinct UTC date of B0; integer sums per frequency and class; a frequency-block with valid=false or partial=true contributes nothing and is listed NOT MEASURED with block id and reasons while the other blocks of the frequency are summed (n of m blocks measured) and other frequencies are unaffected; night counts per frequency over measured frequency-blocks, no pooled reading; no programme spans blocks | other definitions (one block = one session; a night = evening to morning across midnight) change the nights count and which blocks pool; voiding the whole frequency for the session when any of its blocks is invalid or partial (the alternative of the stage-1c contract check) prints nothing for that frequency, is simpler and cannot mix a frequency of fewer blocks with one of all blocks, but discards the measured blocks; leaving a block or a not-measured frequency-block out after seeing numbers would be a post-data selection (refused by refusal R10 and the registry); no per-block number changes | LISTEN L13 and ROLE1 T10 (nights); needs session-manifest.json (contract C-2) |
 | A3 | owner | May the clock checks C1, C3-C6 (cold and timing passes only, no label, key or coverage number) be run on night-1 cells before the analysis pieces are committed (plan section 9)? | no: the rule stands | no: a clock problem (3205 kHz) is found at analysis time, at most re-analysis of night 1 (about 45 min, recording unaffected). yes: a clock answer before night 2, at the price of a narrow reading of the rule | A13 |
-| A4 | Mythos | Honest wording of the music rows: N1, N2, N3 of a music row are conditional on the windows being recognisable as music (at least 2000 words received, two same-label windows), 4.4 | the caption of 4.4 in every music row cell, with the per-cell numbers N of M music windows qualified, plus the window count and N1 of every label class (including too-few-words) beside it | any other headline wording changes no number; a headline without the caveat would overstate reception of music; all label-class rows are printed whichever wording is chosen | R T8 carries the same caption |
-| A5 | both | Does the 0.17 percent sealed-TEST bound of protocol 7 transfer to the live gate (rule LA: top candidate, isolated per-candidate audit)? The bound was measured with the batch harness (shared decoder state, alternative-candidate fallback, neighbour pass). Merged with ROLE1 R4 | do not transfer. Outputs say isolated per-candidate role-0 audit. The 0.17 percent bound of protocol 7 (0 errors in 1,782 labelled sealed-TEST groups) was measured with the batch harness (shared decoder state, alternative-candidate fallback, neighbour pass); the live gate is a different decision function; on 757 development groups it differs on 1; no bound is claimed for the live gate until a registered capture measures its own error rate. | no transfer: the M1 report carries no bound for the live gate until the registered capture measures one; transfer as an assumption would put a number measured on another decision function on the live gate; re-measuring on sealed TEST under the live gate costs a sealed-TEST pass by whoever holds the sealed data. Dec-4 evidence: 1 group of 757 (44406886) depends on the harness | A14 |
-| A6 | both | Threshold of the eight-column margin that makes a keyed group usable for role-1 bytes (S1_m8, R1_8, E3_8, R23_8): 5.0 = ACCEPT_MARGIN (merged with ROLE1 R7) | 5.0, the value ROLE1-TRUTH-SPEC and the contract use | 5.0: 495 of 506 Dec-4 dry-run groups; lowering to 2.5 returns 16 audited right keys and 0 wrong in 2.5-5 but needs 299 clusters in that band to bound; a stricter value lowers S1_m8, R1_8, E3_8 and R23_8 only, never S1, N1 or N2 | feeds R5, L8, X3 |
+| A4 | Mythos | Honest wording of the music rows: N1, N2, N3 of a music row are conditional on the windows being recognisable as music (at least 2000 words received, two same-label windows), 4.4 | the caption of 4.4 in every music row cell, with the per-cell numbers N of M music windows qualified, plus the window count and N1 of every label class (including too-few-words) beside it | any other headline wording changes no number; a headline without the caveat would overstate reception of music; all label-class rows are printed whichever wording is chosen | ROLE1 T8 carries the same caption |
+| A5 | both | Does the 0.17 percent sealed-TEST bound of protocol 7 transfer to the live gate (rule LA: top candidate, isolated per-candidate audit)? The bound was measured with the batch harness (shared decoder state, alternative-candidate fallback, neighbour pass). Merged with ROLE1 R4 | do not transfer. Outputs say isolated per-candidate role-0 audit. The 0.17 percent bound of protocol 7 (0 errors in 1,782 labelled sealed-TEST groups) was measured with the batch harness (shared decoder state, alternative-candidate fallback, neighbour pass); the live gate is a different decision function; on 757 development groups it differs on 1; no bound is claimed for the live gate until a registered capture measures its own error rate. That sentence says 1 for the same-input comparison; on the live causal context 3 of the 552 merged Dec-4 groups differ in key (3.6). | no transfer: the M1 report carries no bound for the live gate until the registered capture measures one; transfer as an assumption would put a number measured on another decision function on the live gate; re-measuring on sealed TEST under the live gate costs a sealed-TEST pass by whoever holds the sealed data. Dec-4 evidence: 1 group of 757 (44406886) depends on the harness | A14 |
+| A6 | both | Threshold of the eight-column margin that makes a keyed group usable for role-1 bytes (S1_m8, R1_8, E3_8, R23_8): 5.0 = ACCEPT_MARGIN (merged with ROLE1 R7) | 5.0, the value ROLE1-TRUTH-SPEC and the contract use | 5.0: 495 of 506 Dec-4 dry-run groups; lowering to 2.5 returns 16 audited right keys and 0 wrong in 2.5-5 but needs 299 clusters in that band to bound; a stricter value lowers S1_m8, R1_8, E3_8 and R23_8 only, never S1, N1 or N2 | feeds ROLE1 R5, LISTEN L8 and X3 |
 | A7 | owner | Analysis while recorders run (6.4): allowed with --allow-recording-load or never | never (refusal R7) | never: the block is analysed after the recorders stop (wait of up to a few hours); allowed: 1 to 3 of 4 cores are taken by recorders, analysis slows and may starve a recorder stream | X7 (schedule and disk) |
 | A8 | Mythos | Context rule of the solver: R_complete (hint only from complete_in previous groups) or the batch's own rule | R_complete (3.5) | switching: one dry-run rerun and a shift of margin histograms, no accept change expected on Dec-4 (693 either way; margins equal in 703 versus 727 of 757) | none |
 | A9 | owner | Headline denominator of N1: airtime (250 per window) or recorded airtime | airtime; N1_rec printed beside it | none in work; Dec-4 pair 552/1500 = 0.368 versus 552/1348 = 0.410 | none |
-| A10 | Mythos | Per-word-class N1: only as labelled imputed N1_hat_k with the bias check C11 and the few_words flag, or dropped | keep as imputed, labelled | dropping loses an imputed number; keeping needs the C11 caveat | none |
-| A11 | owner | Drift flag constants (alpha 0.001, floor 0.05, N_MIN 100, hourly windows, reference = causal dry run) and the analyst constants of 0.2 (S1_MS 150 ms, KD_MIN_UNITS 20, KD_BAND_S, SPREAD_MAX_S, OUTLIER_S 0.25 s, COVER_LEAD_S and COVER_TAIL_S 0.8 s); none is a gate on keys | as 5.4 and the table of 0.2 | wrong drift constants cost noise lines or a missed shift, no number changes; wrong analyst constants move a status at the margin (the outlier and cover margins never bound on Dec-4) and are unvalidated on registered data | none |
+| A10 | Mythos | Per-word-class N1: only as labelled imputed N1_hat_k with the bias check C11 and the few_words flag, or dropped | keep as imputed, labelled | dropping loses an imputed number; keeping needs the check C11 caveat | none |
+| A11 | owner | Drift flag constants (alpha 0.001, floor 0.05, N_MIN 100, hourly windows, reference = causal dry run) and the analyst constants of 0.2 (S1_MS 150 ms, KD_MIN_UNITS 20, KD_BAND_S, OUTLIER_S 0.25 s, COVER_LEAD_S and COVER_TAIL_S 0.8 s; SPREAD_MAX_S is decided by A13 alone); none is a gate on keys | as 5.4 and the table of 0.2 | wrong drift constants cost noise lines or a missed shift, no number changes; wrong analyst constants move a status at the margin (the outlier and cover margins never bound on Dec-4) and are unvalidated on registered data | none |
 | A12 | owner | Edge windows excluded from aggregates (1.4) or included with in-span counters; and the last non-edge window kept with its S7 tail (10 to 12 of 250 groups) | edge windows excluded and shown in the per-window table; the last non-edge window kept, its bias stated | at most 2 of 72 windows per frequency (2.8 percent of airtime) missing from aggregate rows; keeping the last window lowers its N1 by 4.0 to 4.8 points, excluding it would drop a further 1 of 72 windows | none |
-| A13 | both | If C1 (spread) fails: void the whole frequency or flag and exclude the cell; cell-level or frequency-level scope; the constant SPREAD_MAX_S = 0.10 s; and the amendment that lets the analysis resume | void the frequency only if at least 2 cells (or more than 20 percent of its cells) fail, otherwise flag and exclude the cell; keep 0.10 s (2.5 times above Dec-4, fixture c1_spread.json); no amendment now (T_REF never re-estimated; only the fallback Kd moves), decide at that time | void on one bad cell: one outlier cell of 36 would void a whole frequency; flag only: a clock model that fails everywhere could go on (the k >= 2 and 20 percent clauses guard it); 0.10 s: a limit below 0.05 s risks false voids on a noisy 3205 kHz cell, above 0.2 s lets a 0.4 s drift through; resuming a void frequency needs a numbered amendment that adds a per-frequency constant after seeing data | A3 |
+| A13 | both | If check C1 (spread) fails: void the whole frequency or flag and exclude the cell; cell-level or frequency-level scope; the constant SPREAD_MAX_S = 0.10 s; and the amendment that lets the analysis resume | void the frequency only if at least 2 cells (or more than 20 percent of its cells) fail, otherwise flag and exclude the cell; keep 0.10 s (2.5 times above Dec-4, fixture c1_spread.json); no amendment now (T_REF never re-estimated; only the fallback Kd moves), decide at that time | void on one bad cell: one outlier cell of 36 would void a whole frequency; flag only: a clock model that fails everywhere could go on (the k >= 2 and 20 percent clauses guard it); 0.10 s: a limit below 0.05 s risks false voids on a noisy 3205 kHz cell, above 0.2 s lets a 0.4 s drift through; resuming a void frequency needs a numbered amendment that adds a per-frequency constant after seeing data | A3 |
 | A14 | owner | Live accept rule: only the TOP candidate may be accepted, after the isolated per-candidate role-0 audit and margin5 >= 5.0 (rule LA), or the batch rule that accepts the first audit-passing candidate whatever its rank | LA; groups where only an alternative passes go to a separate reported rescue line, never accepted, never used (3.6) | LA: costs 0 of 757 accepts on Dec-4 (9 top-audit failures; 5 with a passing alternative, all margin5 < 5.0; rescue 0), the key is always the key the margin was measured on; fallback: would accept an alternative whose margin belongs to another key, which no bound covers | A5 |
-| X1 | owner | Who owns the plan and protocol deliverables no spec covers: the protocol 7 role-0 codec-gate audit, the condition-1 count of slots with no named rule, the role-0-as-hidden truth runner | ROLE1-TRUTH-SPEC 4.5 for the role-0 codec gate (report only); the other two named in 0.6 as stage-2 pieces owned by the orchestrator | new code and tests (about 3 min compute for the gate); without an owner the M1 report lacks a protocol 7 deliverable and two plan rows | none; adds a build step after the ROLE1 audit |
-| X2 | Mythos | Reading of hidden-role commits among keyed groups in protocol 3 when role 2/3 words are solved by v3 | N3_committer = 0 by construction; N3_solved is not measured by the replay and is read from the LISTEN solver output where a kit exists (4.4) | no compute; a stronger reading would need the hidden solver in the replay | none |
-| X3 | both | Scope of the M8 gate: role-1 fill slots only, or also the role-2 and role-3 solved slots built from them (3.12) | gate both; R1_8, E3_8 and R23_8 count the usable slots; implemented in receiver_m8.py without editing a pinned file | more slots concealed in M8LO groups (11 of 506 Dec-4 groups, 330 solvable words of 15180); if only role-1 is gated, LISTEN test B13 fails | L8, R5 |
-| X4 | owner | Does the ROLE1 read-out rule RR1 change the shipped policy and arm S (3.11) | RR is a report sentence only; arm S keeps role-1 fill in M8-usable groups and the session line prints the ROLE1 RR sentence beside it | the Dec-4 merged row would fire RR1 (2.63 percent) while LISTEN measures fill on; the alternative builds arm S with fill off and runs ROLE1 before the kit | R3 |
-| X7 | owner | Disk and schedule: 47 GB free against 52 GB assumed; analysis scratch unbudgeted (6.4) | free-space refusal on OUT (6 GB, R9), a block analysed only after the recorders of every later block have stopped or after it is packed, pack night 1 before the night-2 analysis | without it 10.6 GB remain after both blocks are analysed (watcher alert at 10 GB); the schedule costs the owner a packing step between the nights | A7 |
+| A15 | owner | May a frequency-block that stopped partial at the 3 h wall (6.4) be re-analysed, how often, and may the second report replace the first | once, on an otherwise idle machine, and only if partial=true is the only failure of its report; both reports are published and the second never replaces the first (aggregate_blocks reads the first only and prints the second as a supplementary line, 4.9 item 8); a second run that finishes must hash-match the first run on every frequency the first finished | no re-run: a partial frequency-block stays NOT MEASURED, and a wall-clock event that depends on machine load costs that block's numbers for the frequency; one re-run: a number of the second run is published but counted nowhere unless the owner amends; letting the second replace the first would repair a load-dependent event after the numbers were seen (post-data selection) and needs a numbered amendment | A2, A7 |
+| X1 | owner | Who owns the plan and protocol deliverables no spec covers: the protocol 7 role-0 codec-gate audit, the condition-1 count of slots with no named rule, the role-0-as-hidden truth runner, and the protocol 3 3-point clause (a reported metric, not a gate) | ROLE1-TRUTH-SPEC 4.5 for the role-0 codec gate (report only); the other three named in 0.6 as stage-2 pieces owned by the orchestrator, the 3-point clause as a report line that reads not measured when no estimator-alone number exists | new code and tests (about 3 min compute for the gate); without an owner the M1 report lacks a protocol 7 deliverable, two plan rows and a protocol 3 metric line. The ROLE1 4.5 gate is zero by construction among accepted groups (they passed the isolated audit), so the informative line is the audit failures by codec family; whether that satisfies the protocol 7 sentence run as an audit is part of this decision | none; adds a build step after the ROLE1 audit |
+| X2 | Mythos | Reading of hidden-role commits among keyed groups in protocol 3 when role 2/3 words are solved by v3 | N3_committer = 0 by construction; N3_solved is not measured by the replay and is reported only as a sample over the excerpt windows with a kit (n solved of n eligible slots, outside every coverage sum, key listen.n3_solved_sample in the LISTEN report line, 4.4) | no compute; a stronger reading would need the hidden solver in the replay | none |
+| X3 | both | Scope of the M8 gate: role-1 fill slots only, or also the role-2 and role-3 solved slots built from them (3.12) | gate both; R1_8, E3_8 and R23_8 count the usable slots; implemented in receiver_m8.py without editing a pinned file | more slots concealed in M8LO groups (11 of 506 Dec-4 groups, 330 solvable words of 15180); if only role-1 is gated, LISTEN test B13 fails | LISTEN L8, ROLE1 R5 |
+| X4 | owner | Does the ROLE1 read-out rule RR1 change the shipped policy and arm S (3.11) | RR is a report sentence only; arm S keeps role-1 fill in M8-usable groups and the session line prints the ROLE1 RR sentence beside it | the Dec-4 merged row would fire RR1 (2.63 percent) while LISTEN measures fill on; the alternative builds arm S with fill off and runs ROLE1 before the kit | ROLE1 R3 |
+| X7 | owner | Disk and schedule: 47 GB free against 52 GB assumed; analysis scratch unbudgeted (6.4) | free-space refusal on OUT (6 GB, refusal R9), a block analysed only after the recorders of every later block have stopped or after it is packed, pack night 1 before the night-2 analysis | without it 10.6 GB remain after both blocks are analysed (watcher alert at 10 GB); the schedule costs the owner a packing step between the nights | A7 |
+
+Departures from frozen text (part of 8.5). One row per applied option that departs from a frozen sentence of docs/M1-protocol-2026-12-05.md or
+docs/M1-capture-plan-2026-12-05.md; ROLE1-TRUTH-SPEC section 11 and LISTEN-SESSION-SPEC Appendix E and F point to this table, and no protocol or
+plan file is edited by any of the three specs. The frozen sentences are quoted word for word from the frozen files (checked against them by script; the
+non-ASCII characters of the source are written in ASCII: -> for the arrow, >= for the greater-or-equal sign, x for the multiplication sign; the markdown
+emphasis of the source is kept). A row that finds no departure says so and is not an amendment. Rule for the amendments A-1 to A-7 (requests against the
+frozen text, written with the hyphen, 0.7): each is written down as a numbered amendment and COMMITTED before any registered block is opened; until then
+the applied option is the pending decision named in its row, with the recommended choice applied; in the frozen spec the amendment column carries the
+commit id of each numbered amendment.
+
+| row | frozen sentence (document, section) | applied sentence (where) | amendment |
+|---|---|---|---|
+| A5 | protocol 7: "Bound: **0 errors in the 1,782 labelled** of 2,272 accepted on sealed TEST -> one-sided 95 % bound **~0.17 %**." | The bound is carried only as a statement about the batch harness (3.6, the wording of row A5 above): no bound is claimed for the live gate until a registered capture measures its own error rate | A-1 |
+| A14 | protocol 7: "The frozen per-group gate (`group_text_keys.py`, `ACCEPT_MARGIN=5.0`) is **per-group and history-free**, so batch and live make the same decisions." | The live accept rule is rule LA (3.6): only the top candidate may be accepted, after the isolated per-candidate role-0 audit and margin5 >= 5.0, with no alternative fallback; batch and live differ by design (on 757 development groups the two decisions differ on 1 with the same inputs, 3.6) | A-2 |
+| LISTEN L1 | plan 8: "Every excerpt appears twice: shipped vs conceal-only, shipped vs estimator-alone." | LISTEN-SESSION-SPEC 6.8 and 11.6: a programme with fewer than 3 informative excerpts has no shipped-versus-conceal-only trial, and the trial of each of its excerpts is shipped-versus-estimator-alone; the conceal-only half of that programme reads C_NOT_TESTED and the session line counts it (11.6), and CONDITION2_LISTEN reads NOT_MEASURED (conceal-only half under-sampled: n informative of N_C_MIN) when the informative conceal-only excerpts of the C_TESTED programmes number fewer than N_C_MIN = 20, the excerpt count of protocol 6, with the estimator-half verdicts printed beside it (LISTEN pending decision L1); an excerpt in which shipped and conceal-only are identical is null by construction (4.3) | A-3 |
+| LISTEN L2 | plan 8: "Every excerpt appears twice: shipped vs conceal-only, shipped vs estimator-alone." and "40 test trials + about 20 validity and identical trials = about 60 trials x about 25 s = about 25 min, in **two sittings** (fresh ears)." | LISTEN-SESSION-SPEC 9.1 and Appendix F: every excerpt has one primary trial and extra shipped-versus-estimator-alone trials bring that half to about 10 trials (E_TARGET = 10); 40 to 52 trials in two sittings of 20 to 26; the 20-excerpt minimum of protocol 6 is kept | A-4 |
+| LISTEN L3 | protocol 2: "**Every listen embeds a hidden reference and a deliberately-broken floor anchor** as a validity check." | LISTEN-SESSION-SPEC 5 and D7: the hidden reference and the floor are validity trials on a development-truth panel (the registered broadcast has no true audio) and the floors are frame-loss floors; the report says the trials show that this listener can tell reference from floor on development material through the same chain, not a reference for the broadcast | A-5 |
+| LISTEN X5 | protocol 2: "If the floor anchor is not ranked last, or the reference not near the top, the listen is discarded as too coarse." and plan 8: "If the floor is not rejected or the reference not preferred, the session is discarded as too coarse, exactly as written." | LISTEN-SESSION-SPEC 11.2: the floor gate G1 passes with 7 of 8 floor trials rejected (at least 3 per kind), the identical-pair gate G3 with at most 1 of the 6 designed pairs preferred, and the reference gate G2 (4, 1) is a sanity line; the literal alternative (8 of 8 and 0 of 6, honest-listener pass about 0.47 for G1 and G3 together) is stated beside it | A-6 |
+| LISTEN L4 | protocol 2: "condition 2 is judged **by a blind listening check for the fallback arms**, not by the metrics." | LISTEN-SESSION-SPEC 0.1: one listener who knows the policy and the hypotheses; the arm of each clip and the trial order are hidden, the hypothesis is not; every report sentence says single listener, aware of the hypotheses, and never calls the check blind; a second listener who does not know the arms only by owner decision | A-7 |
+| X3 | protocol 7: "M1 **reports their accuracy separately**, and **requires the full eight-column margin wherever role-1 bytes are used** (the role-1 fill, the committer, role-1 pseudo-hidden truth)." | Rule RF (3.12): role-1 fill and the role-2 and role-3 solved slots built from it are used only in M8-usable groups, by the wrapper receiver_m8.py | none: conformance with the quoted sentence (it covers every use of role-1 bytes, and the solved slots are built from the role-1 fill word); a dated receiver change, not an amendment |
+| ROLE1 R1 | no frozen text: the tiers 299 and 59 and the coverage floor 0.80 of ROLE1-TRUTH-SPEC 5.1 appear in neither the protocol nor the plan | ROLE1-TRUTH-SPEC 5.1: group-level tiers with the cluster level kept as a sensitivity line, and a change-log paragraph, committed with the freeze before any registered block is analysed | none: spec-level choice made before the freeze |
+| A12 | plan 3: "A **music programme** is >= 2 consecutive music-labelled windows (>= 10 min). **Every** window meeting the rule is analysed; none is dropped for outcome." | 1.4: edge windows (only partly inside the pre-fixed span) are labelled and listed in the per-window table, but removed before programmes() is called and from the aggregate rows; the last non-edge window is kept with its S7 tail | none: no window is dropped for outcome (the exclusion is by position, fixed in advance, and an edge window exists only when B0 or B1 is off the 300 s grid); spec-level choice, and if the owner reads the sentence literally the alternative named in A12 (edge windows included) applies instead of an amendment |

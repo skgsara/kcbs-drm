@@ -27,3 +27,19 @@ checked the contract across the three. Files: `<spec>-reviser-report-stage1c.jso
 5 majors (rescue field `choice` versus `alt_choice`, `mixed_rx` definition, refusal granularity for an invalid or
 partial block, `EVS_dec_traced` pin status, the conceal-only half under-sampled while the session line can print
 PASS) and 14 minors, all text-level. The specs are still WIP: **re-reviewed twice, not frozen**.
+
+## Stage 1d (2026-12-06, workflow wf_48230769-37e)
+
+Three revisers applied the 19 contract-check findings (G1-G19) of stage 1c, the stage-1c re-review findings and the
+decisions D3-1..D3-11 (rescue field, `mixed_rx`, per-frequency-block refusal, traced-decoder pin, Departures table,
+unowned deliverables, naming). Fresh reviewers re-checked each spec by re-running code on development data; a last
+agent checked the contract across the three. Files: `<spec>-reviser-report-stage1d.json`,
+`<spec>-rereview-stage1d.json` (+ `-evidence-stage1d.txt`), `contract-check-stage1d.json`
+(+ `contract-check-evidence-stage1d.txt`). Spec sha256 at review: ANALYSIS d9c3501e (1572 lines), ROLE1 aef30029
+(1419 lines), LISTEN 243dcfcc (1453 lines). Verdicts: replay (ANALYSIS) "freeze ready" (open items are pending
+decisions only), role-1 truth and listening session "freeze with changes" (no blocker, no major; eight and a few
+one-line text defects). The contract check: no blocker, stage 2 can start; 2 majors (LISTEN key custody after a failed
+session is stated two opposite ways; no Departures row for L10) and 7 minors, all text-level. Pending union: 44
+distinct decisions, 13 need the owner (as numbered amendment requests or owner action), the rest stay at the
+recommended default. The specs are still WIP: **re-reviewed three times, not frozen** (the freeze waits for the
+owner's answers).

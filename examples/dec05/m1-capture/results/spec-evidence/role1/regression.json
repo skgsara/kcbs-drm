@@ -1,5 +1,5 @@
 {
- "description": "ROLE1-TRUTH-SPEC revision 2, sections 7.1 and 7.4 regression numbers. summary_new = spec rules (cluster id masks bit 7 of record byte 0; precedence I V W Uc U NF D N; audited population accepted AND choice 0); summary_masked_dfirst = same with D before NF (shows the precedence change alone moves nothing); summary_stage1 = the stage-1 rules (unmasked id, D before NF) on the same keys. Percent fields (*_pct_up) are 100 x value rounded UP to two decimals (ceil(v x 10000 - 1e-9) / 100). span12_15 counts, per set, V groups and failing groups (W, Uc, U) that have or lack a block fully inside a parsed record (3.4).",
+ "description": "ROLE1-TRUTH-SPEC revision 3, sections 7.1 and 7.4 regression numbers. summary_new = spec rules (cluster id masks bit 7 of record byte 0; precedence I V W Uc U NF D N; audited population accepted AND choice 0); summary_masked_dfirst = same with D before NF (shows the precedence change alone moves nothing); summary_stage1 = the stage-1 rules (unmasked id, D before NF) on the same keys. Percent fields (*_pct_up) are 100 x value rounded UP to two decimals (ceil(v x 10000 - 1e-9) / 100). span12_15 counts, per set, V groups and failing groups (W, Uc, U) that have or lack a block fully inside a parsed record (3.4).",
  "sets": {
   "dec4merged": {
    "alignments": {
@@ -18,7 +18,46 @@
     "0xa3": 3,
     "0xa4": 1
    },
-   "choice_gt0_accepted": [],
+   "choice_field": {
+    "accepted": 506,
+    "accepted_choice_0": 506,
+    "alt_choice_ge1": 1,
+    "choice_0": 548,
+    "choice_gt0": 0,
+    "choice_minus1": 4,
+    "choice_minus1_rows": [
+     {
+      "accepted": false,
+      "alt_choice": -1,
+      "counter": 44406142,
+      "margin5": 0.973311185836792
+     },
+     {
+      "accepted": false,
+      "alt_choice": -1,
+      "counter": 44406809,
+      "margin5": 0.2973693013191223
+     },
+     {
+      "accepted": false,
+      "alt_choice": -1,
+      "counter": 44407005,
+      "margin5": 0.36270591616630554
+     },
+     {
+      "accepted": false,
+      "alt_choice": 3,
+      "counter": 44407245,
+      "margin5": 0.043829113245010376
+     }
+    ],
+    "mixed_rx": [
+     44406706
+    ],
+    "rescue": [],
+    "rescue_count": 0,
+    "rows": 552
+   },
    "exposure": {
     "M8HI": {
      "D": 1603,
@@ -95,7 +134,7 @@
    "m8lo_groups": [
     [
      44406222,
-     3.3099511861801147,
+     3.3099513053894043,
      "D"
     ],
     [
@@ -105,17 +144,17 @@
     ],
     [
      44406388,
-     4.954240217804909,
+     4.954240322113037,
      "V"
     ],
     [
      44406392,
-     2.3495928049087524,
+     2.349592685699463,
      "N"
     ],
     [
      44406703,
-     2.830177456140518,
+     2.8301775455474854,
      "D"
     ],
     [
@@ -125,17 +164,17 @@
     ],
     [
      44406959,
-     4.983348488807678,
+     4.983348369598389,
      "N"
     ],
     [
      44407020,
-     1.3490881994366646,
+     1.349088191986084,
      "W"
     ],
     [
      44407031,
-     3.3099511861801147,
+     3.3099513053894043,
      "D"
     ],
     [

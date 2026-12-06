@@ -1,0 +1,2246 @@
+{
+ "description": "Input of test TS20 and TS25 (spec 6.10, 3.8, 6.5): the keys of role1_truth_<kHz>.json as a stage-2 run would write them for the three development rows (rows) and four illustrative variants (variants: the fields named in the variant key are changed by hand, everything else is the row of dev0448 or dev1246; they are not measurements). A development row has no session: capture_id is the set name, nights is 1, blocks lists one synthetic block, and the fields that need a session, report.json or the pin table (session_manifest_sha256, block hashes, pins, per_night, t8, rf_conformance, inputs hashes) are null; keys are sorted. Derived from regression.json, derived.json, control.json, role0_gate.json, audit_failures.json and status_<set>.csv (sha256 of the last in status_csv_sha256). The sentences of 6.5, 6.6 and 6.9 are generated from this file and the spec text only: sentences_dev.json.",
+ "rows": {
+  "dec4merged": {
+   "anomalies": [],
+   "blocks": [
+    {
+     "b0_utc_date": null,
+     "block_id": "dec4merged",
+     "manifest_sha256": null,
+     "measured": true,
+     "outputs": {},
+     "partial": false,
+     "reasons": [],
+     "report_sha256": null,
+     "valid": true
+    }
+   ],
+   "blocks_measured": {
+    "m": 1,
+    "n": 1
+   },
+   "bounds": {
+    "A_c": {
+     "pct": 3.82,
+     "value": 0.038158510711545454
+    },
+    "A_g": {
+     "pct": 1.03,
+     "value": 0.010276938938107289
+    },
+    "H_c": {
+     "pct": 7.86,
+     "value": 0.0785210890738215
+    },
+    "H_g": {
+     "pct": 2.63,
+     "value": 0.026249008739585484
+    },
+    "P_c": {
+     "pct": 7.86,
+     "value": 0.0785210890738215
+    },
+    "P_g": {
+     "pct": 1.93,
+     "value": 0.019221461523308985
+    },
+    "S_bound": {
+     "pct": 2.37,
+     "value": 0.02363676512253469
+    },
+    "d_lo": {
+     "pct": 65.96,
+     "value": 0.6595184158503916
+    }
+   },
+   "capture_id": "dec4merged",
+   "control": {
+    "collateral": {
+     "n_unplanted_VD": 354,
+     "to_D": 8,
+     "to_N": 31,
+     "to_U": 9,
+     "to_Uc": 28
+    },
+    "d_hat": 0.7666666666666667,
+    "d_lo": 0.6595184158503916,
+    "flagged_adj": 46,
+    "flagged_cons": 46,
+    "left_VD": 0,
+    "per_kind": {
+     "both_columns": {
+      "N": 4,
+      "flagged_adj": 11,
+      "flagged_cons": 11,
+      "left_VD": 0,
+      "planted": 15
+     },
+     "one_byte": {
+      "N": 3,
+      "flagged_adj": 18,
+      "flagged_cons": 18,
+      "left_VD": 0,
+      "planted": 21
+     },
+     "one_column": {
+      "N": 7,
+      "flagged_adj": 17,
+      "flagged_cons": 17,
+      "left_VD": 0,
+      "planted": 24
+     }
+    },
+    "planted": 60,
+    "status": "passed"
+   },
+   "correlation_caveat": "Groups of one carousel text are not independent evidence: the 293 checked groups hold 78 distinct texts (3.76 groups per text), so this bound counts repeats of a text as separate trials.",
+   "counts": {
+    "I": {
+     "accepted": 0
+    },
+    "M8HI": {
+     "D": 108,
+     "F": 0,
+     "F_cons": 3,
+     "F_nospan": 0,
+     "N": 94,
+     "NF": 0,
+     "N_c": 78,
+     "N_c_adj": 77,
+     "N_c_aud": 78,
+     "U": 0,
+     "Uc": 3,
+     "V": 290,
+     "W": 0,
+     "accepted": 495,
+     "audited": 401,
+     "groups_per_text": 3.76,
+     "n_crc": 293,
+     "n_crc_adj": 290,
+     "x_c": 2,
+     "x_c_adj": 0
+    },
+    "M8LO": {
+     "D": 3,
+     "F": 2,
+     "F_cons": 2,
+     "F_nospan": 0,
+     "N": 2,
+     "NF": 0,
+     "N_c": 6,
+     "N_c_adj": 6,
+     "N_c_aud": 8,
+     "U": 0,
+     "Uc": 0,
+     "V": 4,
+     "W": 2,
+     "accepted": 11,
+     "audited": 9,
+     "groups_per_text": 1.0,
+     "n_crc": 6,
+     "n_crc_adj": 6,
+     "x_c": 2,
+     "x_c_adj": 2
+    }
+   },
+   "coverage": {
+    "audit": {
+     "pct": 59.2,
+     "value": 0.591919191919192
+    },
+    "dictionary_extended": {
+     "pct": 81.02,
+     "value": 0.8101010101010101
+    }
+   },
+   "exposure": {
+    "by_status": {
+     "M8HI": {
+      "D": 1603,
+      "N": 1374,
+      "Uc": 45,
+      "V": 4241
+     },
+     "M8LO": {
+      "D": 41,
+      "N": 30,
+      "V": 60,
+      "W": 30
+     }
+    },
+    "m8lo_share": {
+     "pct": 2.17,
+     "value": 0.021686422413793104
+    },
+    "role1_acelp_words": {
+     "I": 0,
+     "M8HI": 7263,
+     "M8LO": 161,
+     "all": 7424
+    },
+    "role2_acelp_words_M8LO": 160,
+    "role3_acelp_words_M8LO": 160
+   },
+   "fb_statement": null,
+   "frequency_khz": 6140,
+   "gates": {
+    "grammar": {
+     "crc_ok": 124,
+     "parsed": 126,
+     "pass": true
+    },
+    "invariance": {
+     "ids": 78,
+     "pass": true,
+     "texts": 78
+    },
+    "valid": true
+   },
+   "inputs": {
+    "dec4merged": {
+     "block_manifest": null,
+     "groups": null,
+     "keys": null,
+     "report": null,
+     "units": null,
+     "units_sidecar": null
+    }
+   },
+   "interpreter": {
+    "numpy": "1.26.4",
+    "python": "3.11.18",
+    "scipy": "1.13.1"
+   },
+   "measured": true,
+   "mixed_rx": {
+    "count": 1
+   },
+   "model_sha256": "a8bce147e6e51d7f3a2000868b2d01f0604cea92efeb19e109d4f4f1d28f8321",
+   "near_fill": [],
+   "nights": 1,
+   "parameters": {
+    "M8_MIN": 5.0,
+    "PLAUS": -10.0,
+    "coverage_min": 0.8,
+    "grammar_min_crc_ok": 30,
+    "grammar_share_min": 0.9,
+    "invariance_ratio_max": 1.1,
+    "model_sha256": "a8bce147e6e51d7f3a2000868b2d01f0604cea92efeb19e109d4f4f1d28f8321",
+    "near_fill_max": 15,
+    "near_fill_min": 12,
+    "planted_min": 30,
+    "planted_n": 60,
+    "planted_seed": 20261205,
+    "planted_spacing_gt": 4,
+    "rr_hg_max": 0.02,
+    "shuffle_seed": 20261205,
+    "tier_bounded_n_crc": 299,
+    "tier_partial_n_crc": 59,
+    "tierc_acelp_flags": 2,
+    "tierc_tcx20_flags": 1,
+    "tierc_tested_words": 3,
+    "tierc_withdraw_n": 100,
+    "tierc_withdraw_rate": 0.02
+   },
+   "per_night": null,
+   "pins": null,
+   "reasons": [],
+   "rescue": {
+    "choice_minus1": [
+     {
+      "accepted": false,
+      "alt_choice": -1,
+      "counter": 44406142,
+      "margin5": 0.973311185836792
+     },
+     {
+      "accepted": false,
+      "alt_choice": -1,
+      "counter": 44406809,
+      "margin5": 0.2973693013191223
+     },
+     {
+      "accepted": false,
+      "alt_choice": -1,
+      "counter": 44407005,
+      "margin5": 0.36270591616630554
+     },
+     {
+      "accepted": false,
+      "alt_choice": 3,
+      "counter": 44407245,
+      "margin5": 0.043829113245010376
+     }
+    ],
+    "count": 0,
+    "list": []
+   },
+   "rf_conformance": null,
+   "rf_gate": "as_built",
+   "role0_audit_wording": "Outputs say isolated per-candidate role-0 audit. The 0.17 percent bound of protocol 7 (0 errors in 1,782 labelled sealed-TEST groups) was measured with the batch harness (shared decoder state, alternative-candidate fallback, neighbour pass); the live gate is a different decision function; on 757 development groups it differs on 1; no bound is claimed for the live gate until a registered capture measures its own error rate.",
+   "role0_gate": {
+    "I": {
+     "flagged_frames": {},
+     "groups_tested": 0,
+     "groups_with_flag": 0,
+     "words": {}
+    },
+    "M8HI": {
+     "flagged_frames": {},
+     "groups_tested": 23,
+     "groups_with_flag": 0,
+     "words": {
+      "ACELP": 182,
+      "HQ": 132,
+      "TCX20": 31
+     }
+    },
+    "M8LO": {
+     "flagged_frames": {},
+     "groups_tested": 1,
+     "groups_with_flag": 0,
+     "words": {
+      "ACELP": 11,
+      "HQ": 4
+     }
+    },
+    "audit_failed": {
+     "flagged_frames": {
+      "ACELP": 8
+     },
+     "groups_tested": 4,
+     "groups_with_flag": 4,
+     "words": {
+      "ACELP": 60
+     }
+    }
+   },
+   "rr_reason": "Hg_above_2pct",
+   "rr_result": "RR1",
+   "rr_sentence": "The audit does not support default-on role-1 fill from M8HI groups at 6140 kHz (rule RR1, reason: Hg_above_2pct): at least one failure, or the group-level bound above 2.00 percent, which at zero failures happens for n_crc <= 148. The protocol section 1 policy row for role-1 fill is unchanged until the owner amends it (contract C-8).",
+   "session_manifest_sha256": null,
+   "shares": {
+    "D": {
+     "pct": 26.94,
+     "value": 0.26932668329177056
+    },
+    "Uc": {
+     "pct": 0.75,
+     "value": 0.007481296758104738
+    }
+   },
+   "status_csv_sha256": "320450c4c37f365f2645768b5cb190b19961c96cf308f9285499053cef5d09b8",
+   "t8": null,
+   "tier": "partial",
+   "tier_c": {
+    "families": {
+     "ACELP": {
+      "k": 1,
+      "n": 285,
+      "p1_status": "supported"
+     },
+     "TCX20": {
+      "k": 0,
+      "n": 2,
+      "p1_status": "not_tested"
+     }
+    },
+    "fb4": null
+   }
+  },
+  "dev0448": {
+   "anomalies": [],
+   "blocks": [
+    {
+     "b0_utc_date": null,
+     "block_id": "dev0448",
+     "manifest_sha256": null,
+     "measured": true,
+     "outputs": {},
+     "partial": false,
+     "reasons": [],
+     "report_sha256": null,
+     "valid": true
+    }
+   ],
+   "blocks_measured": {
+    "m": 1,
+    "n": 1
+   },
+   "bounds": {
+    "A_c": {
+     "pct": 2.82,
+     "value": 0.028127624003676396
+    },
+    "A_g": {
+     "pct": 0.31,
+     "value": 0.0030584343655724183
+    },
+    "H_c": {
+     "pct": 4.44,
+     "value": 0.04438214017260865
+    },
+    "H_g": {
+     "pct": 1.07,
+     "value": 0.010664879437424734
+    },
+    "P_c": {
+     "pct": 4.44,
+     "value": 0.04438214017260865
+    },
+    "P_g": {
+     "pct": 1.04,
+     "value": 0.010319421862554405
+    },
+    "S_bound": {
+     "pct": 1.01,
+     "value": 0.01003396887889837
+    },
+    "d_lo": {
+     "pct": 89.88,
+     "value": 0.8987641050758384
+    }
+   },
+   "capture_id": "dev0448",
+   "control": {
+    "collateral": {
+     "n_unplanted_VD": 967,
+     "to_D": 33,
+     "to_U": 20,
+     "to_Uc": 36
+    },
+    "d_hat": 0.9666666666666667,
+    "d_lo": 0.8987641050758384,
+    "flagged_adj": 58,
+    "flagged_cons": 58,
+    "left_VD": 0,
+    "per_kind": {
+     "both_columns": {
+      "N": 1,
+      "flagged_adj": 21,
+      "flagged_cons": 21,
+      "left_VD": 0,
+      "planted": 22
+     },
+     "one_byte": {
+      "N": 0,
+      "flagged_adj": 19,
+      "flagged_cons": 19,
+      "left_VD": 0,
+      "planted": 19
+     },
+     "one_column": {
+      "N": 1,
+      "flagged_adj": 18,
+      "flagged_cons": 18,
+      "left_VD": 0,
+      "planted": 19
+     }
+    },
+    "planted": 60,
+    "status": "passed"
+   },
+   "correlation_caveat": "Groups of one carousel text are not independent evidence: the 983 checked groups hold 105 distinct texts (9.37 groups per text), so this bound counts repeats of a text as separate trials.",
+   "counts": {
+    "I": {
+     "accepted": 0
+    },
+    "M8HI": {
+     "D": 33,
+     "F": 0,
+     "F_cons": 5,
+     "F_nospan": 0,
+     "N": 147,
+     "NF": 0,
+     "N_c": 105,
+     "N_c_adj": 105,
+     "N_c_aud": 105,
+     "U": 0,
+     "Uc": 5,
+     "V": 978,
+     "W": 0,
+     "accepted": 1163,
+     "audited": 1016,
+     "groups_per_text": 9.37,
+     "n_crc": 983,
+     "n_crc_adj": 978,
+     "x_c": 1,
+     "x_c_adj": 0
+    },
+    "M8LO": {
+     "D": 0,
+     "F": 5,
+     "F_cons": 5,
+     "F_nospan": 0,
+     "N": 5,
+     "NF": 0,
+     "N_c": 4,
+     "N_c_adj": 4,
+     "N_c_aud": 4,
+     "U": 0,
+     "Uc": 0,
+     "V": 10,
+     "W": 5,
+     "accepted": 20,
+     "audited": 15,
+     "groups_per_text": 3.75,
+     "n_crc": 15,
+     "n_crc_adj": 15,
+     "x_c": 1,
+     "x_c_adj": 1
+    }
+   },
+   "coverage": {
+    "audit": {
+     "pct": 84.53,
+     "value": 0.8452278589853827
+    },
+    "dictionary_extended": {
+     "pct": 87.37,
+     "value": 0.8736027515047291
+    }
+   },
+   "exposure": {
+    "by_status": {
+     "M8HI": {
+      "D": 210,
+      "N": 349,
+      "Uc": 19,
+      "V": 2411
+     },
+     "M8LO": {
+      "N": 15,
+      "V": 30,
+      "W": 18
+     }
+    },
+    "m8lo_share": {
+     "pct": 2.07,
+     "value": 0.020642201834862386
+    },
+    "role1_acelp_words": {
+     "I": 0,
+     "M8HI": 2989,
+     "M8LO": 63,
+     "all": 3052
+    },
+    "role2_acelp_words_M8LO": 62,
+    "role3_acelp_words_M8LO": 64
+   },
+   "fb_statement": null,
+   "frequency_khz": 3205,
+   "gates": {
+    "grammar": {
+     "crc_ok": 423,
+     "parsed": 428,
+     "pass": true
+    },
+    "invariance": {
+     "ids": 108,
+     "pass": true,
+     "texts": 107
+    },
+    "valid": true
+   },
+   "inputs": {
+    "dev0448": {
+     "block_manifest": null,
+     "groups": null,
+     "keys": null,
+     "report": null,
+     "units": null,
+     "units_sidecar": null
+    }
+   },
+   "interpreter": {
+    "numpy": "1.26.4",
+    "python": "3.11.18",
+    "scipy": "1.13.1"
+   },
+   "measured": true,
+   "mixed_rx": {
+    "count": null
+   },
+   "model_sha256": "a8bce147e6e51d7f3a2000868b2d01f0604cea92efeb19e109d4f4f1d28f8321",
+   "near_fill": [],
+   "nights": 1,
+   "parameters": {
+    "M8_MIN": 5.0,
+    "PLAUS": -10.0,
+    "coverage_min": 0.8,
+    "grammar_min_crc_ok": 30,
+    "grammar_share_min": 0.9,
+    "invariance_ratio_max": 1.1,
+    "model_sha256": "a8bce147e6e51d7f3a2000868b2d01f0604cea92efeb19e109d4f4f1d28f8321",
+    "near_fill_max": 15,
+    "near_fill_min": 12,
+    "planted_min": 30,
+    "planted_n": 60,
+    "planted_seed": 20261205,
+    "planted_spacing_gt": 4,
+    "rr_hg_max": 0.02,
+    "shuffle_seed": 20261205,
+    "tier_bounded_n_crc": 299,
+    "tier_partial_n_crc": 59,
+    "tierc_acelp_flags": 2,
+    "tierc_tcx20_flags": 1,
+    "tierc_tested_words": 3,
+    "tierc_withdraw_n": 100,
+    "tierc_withdraw_rate": 0.02
+   },
+   "per_night": null,
+   "pins": null,
+   "reasons": [],
+   "rescue": {
+    "choice_minus1": [],
+    "count": 0,
+    "list": []
+   },
+   "rf_conformance": null,
+   "rf_gate": "as_built",
+   "role0_audit_wording": "Outputs say isolated per-candidate role-0 audit. The 0.17 percent bound of protocol 7 (0 errors in 1,782 labelled sealed-TEST groups) was measured with the batch harness (shared decoder state, alternative-candidate fallback, neighbour pass); the live gate is a different decision function; on 757 development groups it differs on 1; no bound is claimed for the live gate until a registered capture measures its own error rate.",
+   "role0_gate": {
+    "I": {
+     "flagged_frames": {},
+     "groups_tested": 0,
+     "groups_with_flag": 0,
+     "words": {}
+    },
+    "M8HI": {
+     "flagged_frames": {},
+     "groups_tested": 1001,
+     "groups_with_flag": 0,
+     "words": {
+      "ACELP": 564,
+      "HQ": 6024,
+      "TCX20": 8427
+     }
+    },
+    "M8LO": {
+     "flagged_frames": {},
+     "groups_tested": 16,
+     "groups_with_flag": 0,
+     "words": {
+      "ACELP": 5,
+      "HQ": 57,
+      "TCX20": 178
+     }
+    },
+    "audit_failed": null
+   },
+   "rr_reason": null,
+   "rr_result": "RR2",
+   "rr_sentence": "The audit does not contradict default-on role-1 fill from M8HI groups at 3205 kHz: F = 0, H_g = 1.07 % over 983 groups (tier bounded). This is not a bound-based pass.",
+   "session_manifest_sha256": null,
+   "shares": {
+    "D": {
+     "pct": 3.25,
+     "value": 0.03248031496062992
+    },
+    "Uc": {
+     "pct": 0.5,
+     "value": 0.004921259842519685
+    }
+   },
+   "status_csv_sha256": "8ba58e371755f927459d6700aea46dbe80cc26444f30286d40d31759f0e0a6be",
+   "t8": null,
+   "tier": "bounded",
+   "tier_c": {
+    "families": {
+     "ACELP": {
+      "k": 2,
+      "n": 179,
+      "p1_status": "supported"
+     },
+     "TCX20": {
+      "k": 0,
+      "n": 587,
+      "p1_status": "supported"
+     }
+    },
+    "fb4": null
+   }
+  },
+  "dev1246": {
+   "anomalies": [],
+   "blocks": [
+    {
+     "b0_utc_date": null,
+     "block_id": "dev1246",
+     "manifest_sha256": null,
+     "measured": true,
+     "outputs": {},
+     "partial": false,
+     "reasons": [],
+     "report_sha256": null,
+     "valid": true
+    }
+   ],
+   "blocks_measured": {
+    "m": 1,
+    "n": 1
+   },
+   "bounds": {
+    "A_c": {
+     "pct": 3.21,
+     "value": 0.032037863175451715
+    },
+    "A_g": {
+     "pct": 0.55,
+     "value": 0.005402590614205036
+    },
+    "H_c": {
+     "pct": 5.06,
+     "value": 0.05052636087695896
+    },
+    "H_g": {
+     "pct": 0.86,
+     "value": 0.008534053085137267
+    },
+    "P_c": {
+     "pct": 5.06,
+     "value": 0.05052636087695896
+    },
+    "P_g": {
+     "pct": 0.82,
+     "value": 0.008194977476737447
+    },
+    "S_bound": {
+     "pct": 0.89,
+     "value": 0.008852351590867375
+    },
+    "d_lo": {
+     "pct": 87.59,
+     "value": 0.8758127895225639
+    }
+   },
+   "capture_id": "dev1246",
+   "control": {
+    "collateral": {
+     "n_unplanted_VD": 527,
+     "to_D": 37,
+     "to_N": 6,
+     "to_U": 20,
+     "to_Uc": 24
+    },
+    "d_hat": 0.95,
+    "d_lo": 0.8758127895225639,
+    "flagged_adj": 57,
+    "flagged_cons": 57,
+    "left_VD": 0,
+    "per_kind": {
+     "both_columns": {
+      "N": 0,
+      "flagged_adj": 21,
+      "flagged_cons": 21,
+      "left_VD": 0,
+      "planted": 21
+     },
+     "one_byte": {
+      "N": 1,
+      "flagged_adj": 12,
+      "flagged_cons": 12,
+      "left_VD": 0,
+      "planted": 13
+     },
+     "one_column": {
+      "N": 2,
+      "flagged_adj": 24,
+      "flagged_cons": 24,
+      "left_VD": 0,
+      "planted": 26
+     }
+    },
+    "planted": 60,
+    "status": "passed"
+   },
+   "correlation_caveat": "Groups of one carousel text are not independent evidence: the 554 checked groups hold 92 distinct texts (6.03 groups per text), so this bound counts repeats of a text as separate trials.",
+   "counts": {
+    "I": {
+     "accepted": 0
+    },
+    "M8HI": {
+     "D": 23,
+     "F": 0,
+     "F_cons": 1,
+     "F_nospan": 0,
+     "N": 33,
+     "NF": 0,
+     "N_c": 92,
+     "N_c_adj": 92,
+     "N_c_aud": 92,
+     "U": 0,
+     "Uc": 1,
+     "V": 553,
+     "W": 0,
+     "accepted": 610,
+     "audited": 577,
+     "groups_per_text": 6.03,
+     "n_crc": 554,
+     "n_crc_adj": 553,
+     "x_c": 1,
+     "x_c_adj": 0
+    },
+    "M8LO": {
+     "D": 2,
+     "F": 1,
+     "F_cons": 1,
+     "F_nospan": 0,
+     "N": 2,
+     "NF": 0,
+     "N_c": 8,
+     "N_c_adj": 8,
+     "N_c_aud": 10,
+     "U": 0,
+     "Uc": 0,
+     "V": 7,
+     "W": 1,
+     "accepted": 12,
+     "audited": 10,
+     "groups_per_text": 1.0,
+     "n_crc": 8,
+     "n_crc_adj": 8,
+     "x_c": 1,
+     "x_c_adj": 1
+    }
+   },
+   "coverage": {
+    "audit": {
+     "pct": 90.82,
+     "value": 0.9081967213114754
+    },
+    "dictionary_extended": {
+     "pct": 94.6,
+     "value": 0.9459016393442623
+    }
+   },
+   "exposure": {
+    "by_status": {
+     "M8HI": {
+      "D": 227,
+      "N": 251,
+      "Uc": 15,
+      "V": 3827
+     },
+     "M8LO": {
+      "D": 12,
+      "N": 27,
+      "V": 63,
+      "W": 15
+     }
+    },
+    "m8lo_share": {
+     "pct": 2.64,
+     "value": 0.02636916835699797
+    },
+    "role1_acelp_words": {
+     "I": 0,
+     "M8HI": 4320,
+     "M8LO": 117,
+     "all": 4437
+    },
+    "role2_acelp_words_M8LO": 117,
+    "role3_acelp_words_M8LO": 116
+   },
+   "fb_statement": null,
+   "frequency_khz": 6140,
+   "gates": {
+    "grammar": {
+     "crc_ok": 241,
+     "parsed": 242,
+     "pass": true
+    },
+    "invariance": {
+     "ids": 92,
+     "pass": true,
+     "texts": 92
+    },
+    "valid": true
+   },
+   "inputs": {
+    "dev1246": {
+     "block_manifest": null,
+     "groups": null,
+     "keys": null,
+     "report": null,
+     "units": null,
+     "units_sidecar": null
+    }
+   },
+   "interpreter": {
+    "numpy": "1.26.4",
+    "python": "3.11.18",
+    "scipy": "1.13.1"
+   },
+   "measured": true,
+   "mixed_rx": {
+    "count": null
+   },
+   "model_sha256": "a8bce147e6e51d7f3a2000868b2d01f0604cea92efeb19e109d4f4f1d28f8321",
+   "near_fill": [],
+   "nights": 1,
+   "parameters": {
+    "M8_MIN": 5.0,
+    "PLAUS": -10.0,
+    "coverage_min": 0.8,
+    "grammar_min_crc_ok": 30,
+    "grammar_share_min": 0.9,
+    "invariance_ratio_max": 1.1,
+    "model_sha256": "a8bce147e6e51d7f3a2000868b2d01f0604cea92efeb19e109d4f4f1d28f8321",
+    "near_fill_max": 15,
+    "near_fill_min": 12,
+    "planted_min": 30,
+    "planted_n": 60,
+    "planted_seed": 20261205,
+    "planted_spacing_gt": 4,
+    "rr_hg_max": 0.02,
+    "shuffle_seed": 20261205,
+    "tier_bounded_n_crc": 299,
+    "tier_partial_n_crc": 59,
+    "tierc_acelp_flags": 2,
+    "tierc_tcx20_flags": 1,
+    "tierc_tested_words": 3,
+    "tierc_withdraw_n": 100,
+    "tierc_withdraw_rate": 0.02
+   },
+   "per_night": null,
+   "pins": null,
+   "reasons": [],
+   "rescue": {
+    "choice_minus1": [],
+    "count": 0,
+    "list": []
+   },
+   "rf_conformance": null,
+   "rf_gate": "as_built",
+   "role0_audit_wording": "Outputs say isolated per-candidate role-0 audit. The 0.17 percent bound of protocol 7 (0 errors in 1,782 labelled sealed-TEST groups) was measured with the batch harness (shared decoder state, alternative-candidate fallback, neighbour pass); the live gate is a different decision function; on 757 development groups it differs on 1; no bound is claimed for the live gate until a registered capture measures its own error rate.",
+   "role0_gate": {
+    "I": {
+     "flagged_frames": {},
+     "groups_tested": 0,
+     "groups_with_flag": 0,
+     "words": {}
+    },
+    "M8HI": {
+     "flagged_frames": {},
+     "groups_tested": 379,
+     "groups_with_flag": 0,
+     "words": {
+      "ACELP": 887,
+      "HQ": 2525,
+      "TCX20": 2269,
+      "other": 2,
+      "other_e8_f7": 2
+     }
+    },
+    "M8LO": {
+     "flagged_frames": {},
+     "groups_tested": 6,
+     "groups_with_flag": 0,
+     "words": {
+      "ACELP": 25,
+      "HQ": 46,
+      "TCX20": 19
+     }
+    },
+    "audit_failed": null
+   },
+   "rr_reason": null,
+   "rr_result": "RR2",
+   "rr_sentence": "The audit does not contradict default-on role-1 fill from M8HI groups at 6140 kHz: F = 0, H_g = 0.86 % over 554 groups (tier bounded). This is not a bound-based pass.",
+   "session_manifest_sha256": null,
+   "shares": {
+    "D": {
+     "pct": 3.99,
+     "value": 0.03986135181975736
+    },
+    "Uc": {
+     "pct": 0.18,
+     "value": 0.0017331022530329288
+    }
+   },
+   "status_csv_sha256": "898225110f3842190e2eb40706e10b565f86707aeea8114639405e3c9a963fd8",
+   "t8": null,
+   "tier": "bounded",
+   "tier_c": {
+    "families": {
+     "ACELP": {
+      "k": 0,
+      "n": 295,
+      "p1_status": "supported"
+     },
+     "TCX20": {
+      "k": 0,
+      "n": 236,
+      "p1_status": "supported"
+     }
+    },
+    "fb4": null
+   }
+  }
+ },
+ "variants": {
+  "dev0448_codec_gate_fb4": {
+   "anomalies": [],
+   "blocks": [
+    {
+     "b0_utc_date": null,
+     "block_id": "dev0448",
+     "manifest_sha256": null,
+     "measured": true,
+     "outputs": {},
+     "partial": false,
+     "reasons": [],
+     "report_sha256": null,
+     "valid": true
+    }
+   ],
+   "blocks_measured": {
+    "m": 1,
+    "n": 1
+   },
+   "bounds": {
+    "A_c": {
+     "pct": 2.82,
+     "value": 0.028127624003676396
+    },
+    "A_g": {
+     "pct": 0.31,
+     "value": 0.0030584343655724183
+    },
+    "H_c": {
+     "pct": 4.44,
+     "value": 0.04438214017260865
+    },
+    "H_g": {
+     "pct": 1.07,
+     "value": 0.010664879437424734
+    },
+    "P_c": {
+     "pct": 4.44,
+     "value": 0.04438214017260865
+    },
+    "P_g": {
+     "pct": 1.04,
+     "value": 0.010319421862554405
+    },
+    "S_bound": {
+     "pct": 1.01,
+     "value": 0.01003396887889837
+    },
+    "d_lo": {
+     "pct": 89.88,
+     "value": 0.8987641050758384
+    }
+   },
+   "capture_id": "dev0448",
+   "control": {
+    "collateral": {
+     "n_unplanted_VD": 967,
+     "to_D": 33,
+     "to_U": 20,
+     "to_Uc": 36
+    },
+    "d_hat": 0.9666666666666667,
+    "d_lo": 0.8987641050758384,
+    "flagged_adj": 58,
+    "flagged_cons": 58,
+    "left_VD": 0,
+    "per_kind": {
+     "both_columns": {
+      "N": 1,
+      "flagged_adj": 21,
+      "flagged_cons": 21,
+      "left_VD": 0,
+      "planted": 22
+     },
+     "one_byte": {
+      "N": 0,
+      "flagged_adj": 19,
+      "flagged_cons": 19,
+      "left_VD": 0,
+      "planted": 19
+     },
+     "one_column": {
+      "N": 1,
+      "flagged_adj": 18,
+      "flagged_cons": 18,
+      "left_VD": 0,
+      "planted": 19
+     }
+    },
+    "planted": 60,
+    "status": "passed"
+   },
+   "correlation_caveat": "Groups of one carousel text are not independent evidence: the 983 checked groups hold 105 distinct texts (9.37 groups per text), so this bound counts repeats of a text as separate trials.",
+   "counts": {
+    "I": {
+     "accepted": 0
+    },
+    "M8HI": {
+     "D": 33,
+     "F": 0,
+     "F_cons": 5,
+     "F_nospan": 0,
+     "N": 147,
+     "NF": 0,
+     "N_c": 105,
+     "N_c_adj": 105,
+     "N_c_aud": 105,
+     "U": 0,
+     "Uc": 5,
+     "V": 978,
+     "W": 0,
+     "accepted": 1163,
+     "audited": 1016,
+     "groups_per_text": 9.37,
+     "n_crc": 983,
+     "n_crc_adj": 978,
+     "x_c": 1,
+     "x_c_adj": 0
+    },
+    "M8LO": {
+     "D": 0,
+     "F": 5,
+     "F_cons": 5,
+     "F_nospan": 0,
+     "N": 5,
+     "NF": 0,
+     "N_c": 4,
+     "N_c_adj": 4,
+     "N_c_aud": 4,
+     "U": 0,
+     "Uc": 0,
+     "V": 10,
+     "W": 5,
+     "accepted": 20,
+     "audited": 15,
+     "groups_per_text": 3.75,
+     "n_crc": 15,
+     "n_crc_adj": 15,
+     "x_c": 1,
+     "x_c_adj": 1
+    }
+   },
+   "coverage": {
+    "audit": {
+     "pct": 84.53,
+     "value": 0.8452278589853827
+    },
+    "dictionary_extended": {
+     "pct": 87.37,
+     "value": 0.8736027515047291
+    }
+   },
+   "exposure": {
+    "by_status": {
+     "M8HI": {
+      "D": 210,
+      "N": 349,
+      "Uc": 19,
+      "V": 2411
+     },
+     "M8LO": {
+      "N": 15,
+      "V": 30,
+      "W": 18
+     }
+    },
+    "m8lo_share": {
+     "pct": 2.07,
+     "value": 0.020642201834862386
+    },
+    "role1_acelp_words": {
+     "I": 0,
+     "M8HI": 2989,
+     "M8LO": 63,
+     "all": 3052
+    },
+    "role2_acelp_words_M8LO": 62,
+    "role3_acelp_words_M8LO": 64
+   },
+   "fb_statement": null,
+   "frequency_khz": 3205,
+   "gates": {
+    "grammar": {
+     "crc_ok": 423,
+     "parsed": 428,
+     "pass": true
+    },
+    "invariance": {
+     "ids": 108,
+     "pass": true,
+     "texts": 107
+    },
+    "valid": true
+   },
+   "inputs": {
+    "dev0448": {
+     "block_manifest": null,
+     "groups": null,
+     "keys": null,
+     "report": null,
+     "units": null,
+     "units_sidecar": null
+    }
+   },
+   "interpreter": {
+    "numpy": "1.26.4",
+    "python": "3.11.18",
+    "scipy": "1.13.1"
+   },
+   "measured": true,
+   "mixed_rx": {
+    "count": null
+   },
+   "model_sha256": "a8bce147e6e51d7f3a2000868b2d01f0604cea92efeb19e109d4f4f1d28f8321",
+   "near_fill": [],
+   "nights": 1,
+   "parameters": {
+    "M8_MIN": 5.0,
+    "PLAUS": -10.0,
+    "coverage_min": 0.8,
+    "grammar_min_crc_ok": 30,
+    "grammar_share_min": 0.9,
+    "invariance_ratio_max": 1.1,
+    "model_sha256": "a8bce147e6e51d7f3a2000868b2d01f0604cea92efeb19e109d4f4f1d28f8321",
+    "near_fill_max": 15,
+    "near_fill_min": 12,
+    "planted_min": 30,
+    "planted_n": 60,
+    "planted_seed": 20261205,
+    "planted_spacing_gt": 4,
+    "rr_hg_max": 0.02,
+    "shuffle_seed": 20261205,
+    "tier_bounded_n_crc": 299,
+    "tier_partial_n_crc": 59,
+    "tierc_acelp_flags": 2,
+    "tierc_tcx20_flags": 1,
+    "tierc_tested_words": 3,
+    "tierc_withdraw_n": 100,
+    "tierc_withdraw_rate": 0.02
+   },
+   "per_night": null,
+   "pins": null,
+   "reasons": [],
+   "rescue": {
+    "choice_minus1": [],
+    "count": 0,
+    "list": []
+   },
+   "rf_conformance": null,
+   "rf_gate": "as_built",
+   "role0_audit_wording": "Outputs say isolated per-candidate role-0 audit. The 0.17 percent bound of protocol 7 (0 errors in 1,782 labelled sealed-TEST groups) was measured with the batch harness (shared decoder state, alternative-candidate fallback, neighbour pass); the live gate is a different decision function; on 757 development groups it differs on 1; no bound is claimed for the live gate until a registered capture measures its own error rate.",
+   "role0_gate": {
+    "I": {
+     "flagged_frames": {},
+     "groups_tested": 0,
+     "groups_with_flag": 0,
+     "words": {}
+    },
+    "M8HI": {
+     "flagged_frames": {},
+     "groups_tested": 1001,
+     "groups_with_flag": 0,
+     "words": {
+      "ACELP": 564,
+      "HQ": 6024,
+      "TCX20": 8427
+     }
+    },
+    "M8LO": {
+     "flagged_frames": {},
+     "groups_tested": 16,
+     "groups_with_flag": 0,
+     "words": {
+      "ACELP": 5,
+      "HQ": 57,
+      "TCX20": 178
+     }
+    },
+    "audit_failed": null
+   },
+   "rr_reason": "FB4",
+   "rr_result": "RR1",
+   "rr_sentence": "The audit does not support default-on role-1 fill from M8HI groups at 3205 kHz (rule RR1, reason: FB4): at least one failure, or the group-level bound above 2.00 percent, which at zero failures happens for n_crc <= 148. The protocol section 1 policy row for role-1 fill is unchanged until the owner amends it (contract C-8).",
+   "session_manifest_sha256": null,
+   "shares": {
+    "D": {
+     "pct": 3.25,
+     "value": 0.03248031496062992
+    },
+    "Uc": {
+     "pct": 0.5,
+     "value": 0.004921259842519685
+    }
+   },
+   "status_csv_sha256": "8ba58e371755f927459d6700aea46dbe80cc26444f30286d40d31759f0e0a6be",
+   "t8": null,
+   "tier": "bounded",
+   "tier_c": {
+    "families": {
+     "ACELP": {
+      "k": 6,
+      "n": 179,
+      "p1_status": "withdrawn"
+     },
+     "TCX20": {
+      "k": 0,
+      "n": 587,
+      "p1_status": "supported"
+     }
+    },
+    "fb4": {
+     "family": "ACELP",
+     "k": 6,
+     "n": 179,
+     "rate_pct": 3.36
+    }
+   }
+  },
+  "dev0448_invariance_failed_gated_p1_not_tested": {
+   "anomalies": [],
+   "blocks": [
+    {
+     "b0_utc_date": null,
+     "block_id": "dev0448",
+     "manifest_sha256": null,
+     "measured": true,
+     "outputs": {},
+     "partial": false,
+     "reasons": [],
+     "report_sha256": null,
+     "valid": true
+    }
+   ],
+   "blocks_measured": {
+    "m": 1,
+    "n": 1
+   },
+   "bounds": {
+    "A_c": null,
+    "A_g": {
+     "pct": 0.31,
+     "value": 0.0030584343655724183
+    },
+    "H_c": null,
+    "H_g": {
+     "pct": 1.07,
+     "value": 0.010664879437424734
+    },
+    "P_c": null,
+    "P_g": {
+     "pct": 1.04,
+     "value": 0.010319421862554405
+    },
+    "S_bound": {
+     "pct": 1.01,
+     "value": 0.01003396887889837
+    },
+    "d_lo": {
+     "pct": 89.88,
+     "value": 0.8987641050758384
+    }
+   },
+   "capture_id": "dev0448",
+   "control": {
+    "collateral": {
+     "n_unplanted_VD": 967,
+     "to_D": 33,
+     "to_U": 20,
+     "to_Uc": 36
+    },
+    "d_hat": 0.9666666666666667,
+    "d_lo": 0.8987641050758384,
+    "flagged_adj": 58,
+    "flagged_cons": 58,
+    "left_VD": 0,
+    "per_kind": {
+     "both_columns": {
+      "N": 1,
+      "flagged_adj": 21,
+      "flagged_cons": 21,
+      "left_VD": 0,
+      "planted": 22
+     },
+     "one_byte": {
+      "N": 0,
+      "flagged_adj": 19,
+      "flagged_cons": 19,
+      "left_VD": 0,
+      "planted": 19
+     },
+     "one_column": {
+      "N": 1,
+      "flagged_adj": 18,
+      "flagged_cons": 18,
+      "left_VD": 0,
+      "planted": 19
+     }
+    },
+    "planted": 60,
+    "status": "passed"
+   },
+   "correlation_caveat": null,
+   "counts": {
+    "I": {
+     "accepted": 0
+    },
+    "M8HI": {
+     "D": 33,
+     "F": 0,
+     "F_cons": 5,
+     "F_nospan": 0,
+     "N": 147,
+     "NF": 0,
+     "N_c": 105,
+     "N_c_adj": 105,
+     "N_c_aud": 105,
+     "U": 0,
+     "Uc": 5,
+     "V": 978,
+     "W": 0,
+     "accepted": 1163,
+     "audited": 1016,
+     "groups_per_text": 9.37,
+     "n_crc": 983,
+     "n_crc_adj": 978,
+     "x_c": 1,
+     "x_c_adj": 0
+    },
+    "M8LO": {
+     "D": 0,
+     "F": 5,
+     "F_cons": 5,
+     "F_nospan": 0,
+     "N": 5,
+     "NF": 0,
+     "N_c": 4,
+     "N_c_adj": 4,
+     "N_c_aud": 4,
+     "U": 0,
+     "Uc": 0,
+     "V": 10,
+     "W": 5,
+     "accepted": 20,
+     "audited": 15,
+     "groups_per_text": 3.75,
+     "n_crc": 15,
+     "n_crc_adj": 15,
+     "x_c": 1,
+     "x_c_adj": 1
+    }
+   },
+   "coverage": {
+    "audit": {
+     "pct": 84.53,
+     "value": 0.8452278589853827
+    },
+    "dictionary_extended": {
+     "pct": 87.37,
+     "value": 0.8736027515047291
+    }
+   },
+   "exposure": {
+    "by_status": {
+     "M8HI": {
+      "D": 210,
+      "N": 349,
+      "Uc": 19,
+      "V": 2411
+     },
+     "M8LO": {
+      "N": 15,
+      "V": 30,
+      "W": 18
+     }
+    },
+    "m8lo_share": {
+     "pct": 2.07,
+     "value": 0.020642201834862386
+    },
+    "role1_acelp_words": {
+     "I": 0,
+     "M8HI": 2989,
+     "M8LO": 63,
+     "all": 3052
+    },
+    "role2_acelp_words_M8LO": 62,
+    "role3_acelp_words_M8LO": 64
+   },
+   "fb_statement": null,
+   "frequency_khz": 3205,
+   "gates": {
+    "grammar": {
+     "crc_ok": 423,
+     "parsed": 428,
+     "pass": true
+    },
+    "invariance": {
+     "ids": 213,
+     "pass": false,
+     "texts": 107
+    },
+    "valid": true
+   },
+   "inputs": {
+    "dev0448": {
+     "block_manifest": null,
+     "groups": null,
+     "keys": null,
+     "report": null,
+     "units": null,
+     "units_sidecar": null
+    }
+   },
+   "interpreter": {
+    "numpy": "1.26.4",
+    "python": "3.11.18",
+    "scipy": "1.13.1"
+   },
+   "measured": true,
+   "mixed_rx": {
+    "count": null
+   },
+   "model_sha256": "a8bce147e6e51d7f3a2000868b2d01f0604cea92efeb19e109d4f4f1d28f8321",
+   "near_fill": [],
+   "nights": 1,
+   "parameters": {
+    "M8_MIN": 5.0,
+    "PLAUS": -10.0,
+    "coverage_min": 0.8,
+    "grammar_min_crc_ok": 30,
+    "grammar_share_min": 0.9,
+    "invariance_ratio_max": 1.1,
+    "model_sha256": "a8bce147e6e51d7f3a2000868b2d01f0604cea92efeb19e109d4f4f1d28f8321",
+    "near_fill_max": 15,
+    "near_fill_min": 12,
+    "planted_min": 30,
+    "planted_n": 60,
+    "planted_seed": 20261205,
+    "planted_spacing_gt": 4,
+    "rr_hg_max": 0.02,
+    "shuffle_seed": 20261205,
+    "tier_bounded_n_crc": 299,
+    "tier_partial_n_crc": 59,
+    "tierc_acelp_flags": 2,
+    "tierc_tcx20_flags": 1,
+    "tierc_tested_words": 3,
+    "tierc_withdraw_n": 100,
+    "tierc_withdraw_rate": 0.02
+   },
+   "per_night": null,
+   "pins": null,
+   "reasons": [],
+   "rescue": {
+    "choice_minus1": [],
+    "count": 0,
+    "list": []
+   },
+   "rf_conformance": {
+    "id": "RFCONF-EXAMPLE",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "rf_gate": "gated",
+   "role0_audit_wording": "Outputs say isolated per-candidate role-0 audit. The 0.17 percent bound of protocol 7 (0 errors in 1,782 labelled sealed-TEST groups) was measured with the batch harness (shared decoder state, alternative-candidate fallback, neighbour pass); the live gate is a different decision function; on 757 development groups it differs on 1; no bound is claimed for the live gate until a registered capture measures its own error rate.",
+   "role0_gate": {
+    "I": {
+     "flagged_frames": {},
+     "groups_tested": 0,
+     "groups_with_flag": 0,
+     "words": {}
+    },
+    "M8HI": {
+     "flagged_frames": {},
+     "groups_tested": 1001,
+     "groups_with_flag": 0,
+     "words": {
+      "ACELP": 564,
+      "HQ": 6024,
+      "TCX20": 8427
+     }
+    },
+    "M8LO": {
+     "flagged_frames": {},
+     "groups_tested": 16,
+     "groups_with_flag": 0,
+     "words": {
+      "ACELP": 5,
+      "HQ": 57,
+      "TCX20": 178
+     }
+    },
+    "audit_failed": null
+   },
+   "rr_reason": null,
+   "rr_result": "RR2",
+   "rr_sentence": "The audit does not contradict default-on role-1 fill from M8HI groups at 3205 kHz: F = 0, H_g = 1.07 % over 983 groups (tier bounded). This is not a bound-based pass.",
+   "session_manifest_sha256": null,
+   "shares": {
+    "D": {
+     "pct": 3.25,
+     "value": 0.03248031496062992
+    },
+    "Uc": {
+     "pct": 0.5,
+     "value": 0.004921259842519685
+    }
+   },
+   "status_csv_sha256": "8ba58e371755f927459d6700aea46dbe80cc26444f30286d40d31759f0e0a6be",
+   "t8": null,
+   "tier": "bounded",
+   "tier_c": {
+    "families": {
+     "ACELP": {
+      "k": 0,
+      "n": 99,
+      "p1_status": "not_tested"
+     },
+     "TCX20": {
+      "k": 0,
+      "n": 99,
+      "p1_status": "not_tested"
+     }
+    },
+    "fb4": null
+   }
+  },
+  "dev0448_planted_control_failed": {
+   "anomalies": [],
+   "blocks": [
+    {
+     "b0_utc_date": null,
+     "block_id": "dev0448",
+     "manifest_sha256": null,
+     "measured": true,
+     "outputs": {},
+     "partial": false,
+     "reasons": [],
+     "report_sha256": null,
+     "valid": true
+    }
+   ],
+   "blocks_measured": {
+    "m": 1,
+    "n": 1
+   },
+   "bounds": {
+    "A_c": {
+     "pct": 2.82,
+     "value": 0.028127624003676396
+    },
+    "A_g": {
+     "pct": 0.31,
+     "value": 0.0030584343655724183
+    },
+    "H_c": {
+     "pct": 4.44,
+     "value": 0.04438214017260865
+    },
+    "H_g": {
+     "pct": 1.07,
+     "value": 0.010664879437424734
+    },
+    "P_c": {
+     "pct": 4.44,
+     "value": 0.04438214017260865
+    },
+    "P_g": {
+     "pct": 1.04,
+     "value": 0.010319421862554405
+    },
+    "S_bound": {
+     "pct": 1.01,
+     "value": 0.01003396887889837
+    },
+    "d_lo": {
+     "pct": 89.88,
+     "value": 0.8987641050758384
+    }
+   },
+   "capture_id": "dev0448",
+   "control": {
+    "collateral": {
+     "n_unplanted_VD": 967,
+     "to_D": 33,
+     "to_U": 20,
+     "to_Uc": 36
+    },
+    "d_hat": 0.9666666666666667,
+    "d_lo": 0.8987641050758384,
+    "flagged_adj": 58,
+    "flagged_cons": 58,
+    "left_VD": 2,
+    "per_kind": {
+     "both_columns": {
+      "N": 1,
+      "flagged_adj": 21,
+      "flagged_cons": 21,
+      "left_VD": 0,
+      "planted": 22
+     },
+     "one_byte": {
+      "N": 0,
+      "flagged_adj": 19,
+      "flagged_cons": 19,
+      "left_VD": 0,
+      "planted": 19
+     },
+     "one_column": {
+      "N": 1,
+      "flagged_adj": 18,
+      "flagged_cons": 18,
+      "left_VD": 0,
+      "planted": 19
+     }
+    },
+    "planted": 60,
+    "status": "failed"
+   },
+   "correlation_caveat": null,
+   "counts": {
+    "I": {
+     "accepted": 0
+    },
+    "M8HI": {
+     "D": 33,
+     "F": 0,
+     "F_cons": 5,
+     "F_nospan": 0,
+     "N": 147,
+     "NF": 0,
+     "N_c": 105,
+     "N_c_adj": 105,
+     "N_c_aud": 105,
+     "U": 0,
+     "Uc": 5,
+     "V": 978,
+     "W": 0,
+     "accepted": 1163,
+     "audited": 1016,
+     "groups_per_text": 9.37,
+     "n_crc": 983,
+     "n_crc_adj": 978,
+     "x_c": 1,
+     "x_c_adj": 0
+    },
+    "M8LO": {
+     "D": 0,
+     "F": 5,
+     "F_cons": 5,
+     "F_nospan": 0,
+     "N": 5,
+     "NF": 0,
+     "N_c": 4,
+     "N_c_adj": 4,
+     "N_c_aud": 4,
+     "U": 0,
+     "Uc": 0,
+     "V": 10,
+     "W": 5,
+     "accepted": 20,
+     "audited": 15,
+     "groups_per_text": 3.75,
+     "n_crc": 15,
+     "n_crc_adj": 15,
+     "x_c": 1,
+     "x_c_adj": 1
+    }
+   },
+   "coverage": {
+    "audit": {
+     "pct": 84.53,
+     "value": 0.8452278589853827
+    },
+    "dictionary_extended": {
+     "pct": 87.37,
+     "value": 0.8736027515047291
+    }
+   },
+   "exposure": {
+    "by_status": {
+     "M8HI": {
+      "D": 210,
+      "N": 349,
+      "Uc": 19,
+      "V": 2411
+     },
+     "M8LO": {
+      "N": 15,
+      "V": 30,
+      "W": 18
+     }
+    },
+    "m8lo_share": {
+     "pct": 2.07,
+     "value": 0.020642201834862386
+    },
+    "role1_acelp_words": {
+     "I": 0,
+     "M8HI": 2989,
+     "M8LO": 63,
+     "all": 3052
+    },
+    "role2_acelp_words_M8LO": 62,
+    "role3_acelp_words_M8LO": 64
+   },
+   "fb_statement": "The audit failed its own planted-error control at 3205 kHz (2 of 60 planted groups left CRC-verified or dictionary-confirmed); its output is withheld and role-1 key bytes 12-15 were not measured on this capture.",
+   "frequency_khz": 3205,
+   "gates": {
+    "grammar": {
+     "crc_ok": 423,
+     "parsed": 428,
+     "pass": true
+    },
+    "invariance": {
+     "ids": 108,
+     "pass": true,
+     "texts": 107
+    },
+    "valid": true
+   },
+   "inputs": {
+    "dev0448": {
+     "block_manifest": null,
+     "groups": null,
+     "keys": null,
+     "report": null,
+     "units": null,
+     "units_sidecar": null
+    }
+   },
+   "interpreter": {
+    "numpy": "1.26.4",
+    "python": "3.11.18",
+    "scipy": "1.13.1"
+   },
+   "measured": false,
+   "mixed_rx": {
+    "count": null
+   },
+   "model_sha256": "a8bce147e6e51d7f3a2000868b2d01f0604cea92efeb19e109d4f4f1d28f8321",
+   "near_fill": [],
+   "nights": 1,
+   "parameters": {
+    "M8_MIN": 5.0,
+    "PLAUS": -10.0,
+    "coverage_min": 0.8,
+    "grammar_min_crc_ok": 30,
+    "grammar_share_min": 0.9,
+    "invariance_ratio_max": 1.1,
+    "model_sha256": "a8bce147e6e51d7f3a2000868b2d01f0604cea92efeb19e109d4f4f1d28f8321",
+    "near_fill_max": 15,
+    "near_fill_min": 12,
+    "planted_min": 30,
+    "planted_n": 60,
+    "planted_seed": 20261205,
+    "planted_spacing_gt": 4,
+    "rr_hg_max": 0.02,
+    "shuffle_seed": 20261205,
+    "tier_bounded_n_crc": 299,
+    "tier_partial_n_crc": 59,
+    "tierc_acelp_flags": 2,
+    "tierc_tcx20_flags": 1,
+    "tierc_tested_words": 3,
+    "tierc_withdraw_n": 100,
+    "tierc_withdraw_rate": 0.02
+   },
+   "per_night": null,
+   "pins": null,
+   "reasons": [
+    "planted_control_failed"
+   ],
+   "rescue": {
+    "choice_minus1": [],
+    "count": 0,
+    "list": []
+   },
+   "rf_conformance": null,
+   "rf_gate": "as_built",
+   "role0_audit_wording": "Outputs say isolated per-candidate role-0 audit. The 0.17 percent bound of protocol 7 (0 errors in 1,782 labelled sealed-TEST groups) was measured with the batch harness (shared decoder state, alternative-candidate fallback, neighbour pass); the live gate is a different decision function; on 757 development groups it differs on 1; no bound is claimed for the live gate until a registered capture measures its own error rate.",
+   "role0_gate": {
+    "I": {
+     "flagged_frames": {},
+     "groups_tested": 0,
+     "groups_with_flag": 0,
+     "words": {}
+    },
+    "M8HI": {
+     "flagged_frames": {},
+     "groups_tested": 1001,
+     "groups_with_flag": 0,
+     "words": {
+      "ACELP": 564,
+      "HQ": 6024,
+      "TCX20": 8427
+     }
+    },
+    "M8LO": {
+     "flagged_frames": {},
+     "groups_tested": 16,
+     "groups_with_flag": 0,
+     "words": {
+      "ACELP": 5,
+      "HQ": 57,
+      "TCX20": 178
+     }
+    },
+    "audit_failed": null
+   },
+   "rr_reason": null,
+   "rr_result": "RR0",
+   "rr_sentence": "Role-1 accuracy was not measured at 3205 kHz; the policy table for role-1 fill is unchanged and its accuracy is reported as not measured.",
+   "session_manifest_sha256": null,
+   "shares": {
+    "D": {
+     "pct": 3.25,
+     "value": 0.03248031496062992
+    },
+    "Uc": {
+     "pct": 0.5,
+     "value": 0.004921259842519685
+    }
+   },
+   "status_csv_sha256": "8ba58e371755f927459d6700aea46dbe80cc26444f30286d40d31759f0e0a6be",
+   "t8": null,
+   "tier": "not measured",
+   "tier_c": {
+    "families": {
+     "ACELP": {
+      "k": 2,
+      "n": 179,
+      "p1_status": "supported"
+     },
+     "TCX20": {
+      "k": 0,
+      "n": 587,
+      "p1_status": "supported"
+     }
+    },
+    "fb4": null
+   }
+  },
+  "dev1246_not_measured_margin8_missing": {
+   "anomalies": [],
+   "blocks": [
+    {
+     "b0_utc_date": null,
+     "block_id": "dev1246",
+     "manifest_sha256": null,
+     "measured": false,
+     "outputs": {},
+     "partial": false,
+     "reasons": [
+      "margin8_missing"
+     ],
+     "report_sha256": null,
+     "valid": true
+    }
+   ],
+   "blocks_measured": {
+    "m": 1,
+    "n": 0
+   },
+   "bounds": {
+    "A_c": {
+     "pct": 3.21,
+     "value": 0.032037863175451715
+    },
+    "A_g": {
+     "pct": 0.55,
+     "value": 0.005402590614205036
+    },
+    "H_c": {
+     "pct": 5.06,
+     "value": 0.05052636087695896
+    },
+    "H_g": {
+     "pct": 0.86,
+     "value": 0.008534053085137267
+    },
+    "P_c": {
+     "pct": 5.06,
+     "value": 0.05052636087695896
+    },
+    "P_g": {
+     "pct": 0.82,
+     "value": 0.008194977476737447
+    },
+    "S_bound": {
+     "pct": 0.89,
+     "value": 0.008852351590867375
+    },
+    "d_lo": {
+     "pct": 87.59,
+     "value": 0.8758127895225639
+    }
+   },
+   "capture_id": "dev1246",
+   "control": {
+    "collateral": {
+     "n_unplanted_VD": 527,
+     "to_D": 37,
+     "to_N": 6,
+     "to_U": 20,
+     "to_Uc": 24
+    },
+    "d_hat": 0.95,
+    "d_lo": 0.8758127895225639,
+    "flagged_adj": 57,
+    "flagged_cons": 57,
+    "left_VD": 0,
+    "per_kind": {
+     "both_columns": {
+      "N": 0,
+      "flagged_adj": 21,
+      "flagged_cons": 21,
+      "left_VD": 0,
+      "planted": 21
+     },
+     "one_byte": {
+      "N": 1,
+      "flagged_adj": 12,
+      "flagged_cons": 12,
+      "left_VD": 0,
+      "planted": 13
+     },
+     "one_column": {
+      "N": 2,
+      "flagged_adj": 24,
+      "flagged_cons": 24,
+      "left_VD": 0,
+      "planted": 26
+     }
+    },
+    "planted": 60,
+    "status": "passed"
+   },
+   "correlation_caveat": null,
+   "counts": {
+    "I": {
+     "accepted": 0
+    },
+    "M8HI": {
+     "D": 23,
+     "F": 0,
+     "F_cons": 1,
+     "F_nospan": 0,
+     "N": 33,
+     "NF": 0,
+     "N_c": 92,
+     "N_c_adj": 92,
+     "N_c_aud": 92,
+     "U": 0,
+     "Uc": 1,
+     "V": 553,
+     "W": 0,
+     "accepted": 610,
+     "audited": 577,
+     "groups_per_text": 6.03,
+     "n_crc": 554,
+     "n_crc_adj": 553,
+     "x_c": 1,
+     "x_c_adj": 0
+    },
+    "M8LO": {
+     "D": 2,
+     "F": 1,
+     "F_cons": 1,
+     "F_nospan": 0,
+     "N": 2,
+     "NF": 0,
+     "N_c": 8,
+     "N_c_adj": 8,
+     "N_c_aud": 10,
+     "U": 0,
+     "Uc": 0,
+     "V": 7,
+     "W": 1,
+     "accepted": 12,
+     "audited": 10,
+     "groups_per_text": 1.0,
+     "n_crc": 8,
+     "n_crc_adj": 8,
+     "x_c": 1,
+     "x_c_adj": 1
+    }
+   },
+   "coverage": {
+    "audit": {
+     "pct": 90.82,
+     "value": 0.9081967213114754
+    },
+    "dictionary_extended": {
+     "pct": 94.6,
+     "value": 0.9459016393442623
+    }
+   },
+   "exposure": {
+    "by_status": {
+     "M8HI": {
+      "D": 227,
+      "N": 251,
+      "Uc": 15,
+      "V": 3827
+     },
+     "M8LO": {
+      "D": 12,
+      "N": 27,
+      "V": 63,
+      "W": 15
+     }
+    },
+    "m8lo_share": {
+     "pct": 2.64,
+     "value": 0.02636916835699797
+    },
+    "role1_acelp_words": {
+     "I": 0,
+     "M8HI": 4320,
+     "M8LO": 117,
+     "all": 4437
+    },
+    "role2_acelp_words_M8LO": 117,
+    "role3_acelp_words_M8LO": 116
+   },
+   "fb_statement": "Role-1 key bytes 12-15 were not measured on this capture at 6140 kHz (reason: dev1246:margin8_missing). The only protection that protocol section 7 asks for is the full eight-column margin M8 >= 5.0, which is a filter and not a measurement, and the receiver as built does not apply it to role-1 fill or to role-2 and role-3 solved slots. Any claim about role-1 accuracy rests on development data only and cannot bound this capture.",
+   "frequency_khz": 6140,
+   "gates": {
+    "grammar": {
+     "crc_ok": 241,
+     "parsed": 242,
+     "pass": true
+    },
+    "invariance": {
+     "ids": 92,
+     "pass": true,
+     "texts": 92
+    },
+    "valid": true
+   },
+   "inputs": {
+    "dev1246": {
+     "block_manifest": null,
+     "groups": null,
+     "keys": null,
+     "report": null,
+     "units": null,
+     "units_sidecar": null
+    }
+   },
+   "interpreter": {
+    "numpy": "1.26.4",
+    "python": "3.11.18",
+    "scipy": "1.13.1"
+   },
+   "measured": false,
+   "mixed_rx": {
+    "count": null
+   },
+   "model_sha256": "a8bce147e6e51d7f3a2000868b2d01f0604cea92efeb19e109d4f4f1d28f8321",
+   "near_fill": [],
+   "nights": 1,
+   "parameters": {
+    "M8_MIN": 5.0,
+    "PLAUS": -10.0,
+    "coverage_min": 0.8,
+    "grammar_min_crc_ok": 30,
+    "grammar_share_min": 0.9,
+    "invariance_ratio_max": 1.1,
+    "model_sha256": "a8bce147e6e51d7f3a2000868b2d01f0604cea92efeb19e109d4f4f1d28f8321",
+    "near_fill_max": 15,
+    "near_fill_min": 12,
+    "planted_min": 30,
+    "planted_n": 60,
+    "planted_seed": 20261205,
+    "planted_spacing_gt": 4,
+    "rr_hg_max": 0.02,
+    "shuffle_seed": 20261205,
+    "tier_bounded_n_crc": 299,
+    "tier_partial_n_crc": 59,
+    "tierc_acelp_flags": 2,
+    "tierc_tcx20_flags": 1,
+    "tierc_tested_words": 3,
+    "tierc_withdraw_n": 100,
+    "tierc_withdraw_rate": 0.02
+   },
+   "per_night": null,
+   "pins": null,
+   "reasons": [
+    "dev1246:margin8_missing"
+   ],
+   "rescue": {
+    "choice_minus1": [],
+    "count": 0,
+    "list": []
+   },
+   "rf_conformance": null,
+   "rf_gate": "as_built",
+   "role0_audit_wording": "Outputs say isolated per-candidate role-0 audit. The 0.17 percent bound of protocol 7 (0 errors in 1,782 labelled sealed-TEST groups) was measured with the batch harness (shared decoder state, alternative-candidate fallback, neighbour pass); the live gate is a different decision function; on 757 development groups it differs on 1; no bound is claimed for the live gate until a registered capture measures its own error rate.",
+   "role0_gate": {
+    "I": {
+     "flagged_frames": {},
+     "groups_tested": 0,
+     "groups_with_flag": 0,
+     "words": {}
+    },
+    "M8HI": {
+     "flagged_frames": {},
+     "groups_tested": 379,
+     "groups_with_flag": 0,
+     "words": {
+      "ACELP": 887,
+      "HQ": 2525,
+      "TCX20": 2269,
+      "other": 2,
+      "other_e8_f7": 2
+     }
+    },
+    "M8LO": {
+     "flagged_frames": {},
+     "groups_tested": 6,
+     "groups_with_flag": 0,
+     "words": {
+      "ACELP": 25,
+      "HQ": 46,
+      "TCX20": 19
+     }
+    },
+    "audit_failed": null
+   },
+   "rr_reason": null,
+   "rr_result": "RR0",
+   "rr_sentence": "Role-1 accuracy was not measured at 6140 kHz; the policy table for role-1 fill is unchanged and its accuracy is reported as not measured.",
+   "session_manifest_sha256": null,
+   "shares": {
+    "D": {
+     "pct": 3.99,
+     "value": 0.03986135181975736
+    },
+    "Uc": {
+     "pct": 0.18,
+     "value": 0.0017331022530329288
+    }
+   },
+   "status_csv_sha256": "898225110f3842190e2eb40706e10b565f86707aeea8114639405e3c9a963fd8",
+   "t8": null,
+   "tier": "not measured",
+   "tier_c": {
+    "families": {
+     "ACELP": {
+      "k": 0,
+      "n": 295,
+      "p1_status": "supported"
+     },
+     "TCX20": {
+      "k": 0,
+      "n": 236,
+      "p1_status": "supported"
+     }
+    },
+    "fb4": null
+   }
+  }
+ }
+}

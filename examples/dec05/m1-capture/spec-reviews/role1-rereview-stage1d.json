@@ -1,0 +1,124 @@
+{
+ "verdict": "freeze_with_changes",
+ "summary": "No blocker and no major. Every number, status, bound, tier and fixture of ROLE1-TRUTH-SPEC.md (sha aef30029..., 1419 lines) reproduced independently, and every stage-1c finding and every R-relevant G-finding is applied except the Departures pointer (G6), which is partly applied. D3-1..D3-11 and C-1..C-13 match the sibling specs on disk, and the five frozen quotes of 11.1 exist word for word in the protocol and plan. What keeps this from freeze_ready is eight concrete minor text defects that are not pending decisions: (a) blocks_measured.m is undefined in R; (b) no named refusal reason for an outputs or sidecar hash mismatch; (c) the block_not_in_manifest frequency clause cannot fire; (d) the near_fill JSON content is unspecified and the status csv has no byte-position column; (e) TS20 forbidden-words test conflicts with FB1; (f) 11.1 claims X1 and R3 rows are in the ANALYSIS Departures table and they are not; (g) the training-contamination wording differs between ANALYSIS 3.6, R 1.4 and R Q5 and 7.0; (h) LISTEN 3.5 omits R 3.12 from the pin-script copies. Each is a one-line edit. The remaining open items are the 19 pending decisions, all marked at first use and tabled. The evidence file was written at the path given and holds the line references and run list.",
+ "prior_check": [
+  {
+   "review_change": "Stage-1c major 1: rescue field (rescue = choice -1 and alt_choice >= 1 and margin5 >= 5.0 on the float32 value; counted as a separate unaccepted line)",
+   "status": "applied",
+   "note": "R 1.2 states the rule and the float32 test; fixture rescue_cases.json present; I re-ran float32 spelling of all 1610 Dec-4 margins, 0 bad; the legacy_choice trigger is broader in R than in ANALYSIS and LISTEN, harmless (nit)"
+  },
+  {
+   "review_change": "Stage-1c major 2: RR1 wording (fires at zero failures for 59 <= n_crc <= 148) and R3 cost",
+   "status": "applied",
+   "note": "6.9 and the derived.json key rr_zero_failure_boundary reproduced by my own computation; R3 row carries its cost"
+  },
+  {
+   "review_change": "Stage-1c minors 1-10 (all ten)",
+   "status": "applied",
+   "note": "each checked against the revised text; no residue found"
+  },
+  {
+   "review_change": "G1 rescue, G2 mixed_rx, G3 A2 per-block validity, G4 traced decoder INFO, G7 3-point clause and X1, G8 nights per frequency, G10 S7 tail, G11 T8 caption, G13 file names, G14 R7 who, G18 markers, G19 namespaces",
+   "status": "applied",
+   "note": "each found in R and equal to ANALYSIS and LISTEN where they overlap"
+  },
+  {
+   "review_change": "G6 Departures pointer",
+   "status": "partly",
+   "note": "R 11.1 says its rows stand as in the ANALYSIS table; A5, A14, X3 and R1 are there but X1 and R3 are not (finding f)"
+  },
+  {
+   "review_change": "D3-1..D3-11 grep of siblings",
+   "status": "applied",
+   "note": "no mismatch found; D3-3 per-block refusal and the n of m blocks line match ANALYSIS 4.9 item 0 apart from the undefined m in R (finding a); D3-6 quotes of 11.1 checked word for word against the frozen protocol and plan revision 2, all five exist, no row misattributed, tiers 299/59/0.80 are in neither document and R says so"
+  },
+  {
+   "review_change": "C-1..C-13 grep of siblings",
+   "status": "applied",
+   "note": "A2 sentence, C-10 sentence and label caveat verbatim across all three specs; rr_result and rr_sentence read the same way in LISTEN (C-8); mixed_rx, rescue and RF match; the only cross-spec gap is LISTEN 3.5 pin list (finding h)"
+  },
+  {
+   "review_change": "Mythos reply Q1, Q2, Q3, Q5 fold-ins",
+   "status": "applied",
+   "note": "isolated audit, group-level headline, cluster sensitivity, RF conformance and S-against-C option (a) are in R; the Q1 training-model statement is where finding g arises"
+  }
+ ],
+ "new_findings": [
+  {
+   "severity": "minor",
+   "section": "3.1 and 3.8 (blocks_measured)",
+   "claim": "blocks_measured.m is used in the headline line n of m blocks measured but R never defines m",
+   "evidence": "R 3.8 lines 454 and 474 use blocks_measured.n and blocks_measured.m; ANALYSIS 4.9 item 0 defines m as the number of blocks whose manifest lists the frequency; R has no such sentence",
+   "change": "Add to R 3.1 one sentence: m is the number of blocks of the session whose manifest lists the frequency, n those of them with valid=true and partial=false"
+  },
+  {
+   "severity": "minor",
+   "section": "3.1 refusals",
+   "claim": "no named refusal reason when an outputs file or sidecar does not hash to its recorded sha256",
+   "evidence": "R 3.1 names manifest_mismatch only for block manifests and reports (lines 573 and 895 list the reason set); outputs and sidecar files are read by the audit but have no listed reason",
+   "change": "State that manifest_mismatch (exit 2) also covers outputs and sidecar hashes, or add a reason name"
+  },
+  {
+   "severity": "minor",
+   "section": "3.1 line 281",
+   "claim": "block_not_in_manifest clause a frequency that is not in session-manifest.json cannot fire",
+   "evidence": "session-manifest.json carries no frequency field (frequencies live in per-block manifests, as ANALYSIS 4.9 item 0 says), so the frequency half of the clause is unsatisfiable",
+   "change": "Drop the frequency clause or say the frequency is read from the block manifest"
+  },
+  {
+   "severity": "minor",
+   "section": "3.8 near_fill",
+   "claim": "the near_fill JSON key has no field list, and the byte-position source named in 3.8 does not exist",
+   "evidence": "R 3.8 line 462 lists near_fill without content; the status csv columns have no byte-position column although the near-fill count source is described as including positions",
+   "change": "List the near_fill fields (count, groups, byte positions if kept) and name the file that supplies positions, or drop positions from the sentence"
+  },
+  {
+   "severity": "minor",
+   "section": "6.10 TS20 versus FB1",
+   "claim": "TS20 asserts forbidden words of W2 absent but the FB1 sentence contains the forbidden word error-free inside a negation",
+   "evidence": "TS20 (line 1029) says forbidden words of W2 absent; the rendered FB1 in sentences_dev.json reads no reading of it as error-free is permitted, in all three dev rows",
+   "change": "Reword TS20 to forbidden words absent outside the FB1 negation, or add FB1 to the W2 whitelist"
+  },
+  {
+   "severity": "minor",
+   "section": "11.1 Departures",
+   "claim": "11.1 says its rows stand as in the ANALYSIS Departures table but X1 and R3 are not in that table",
+   "evidence": "ANALYSIS 8.5 Departures rows (lines 1563-1570) include A5, A14, X3 and R1 only; R 11.1 carries X1 and R3 rows as if they were there",
+   "change": "Say in 11.1 that X1 and R3 are carried by R alone, or add them to ANALYSIS 8.5"
+  },
+  {
+   "severity": "minor",
+   "section": "1.4, Q5 and 7.0 versus ANALYSIS 3.6",
+   "claim": "the three specs word the training-contamination point differently and R contradicts itself",
+   "evidence": "ANALYSIS 3.6 says not on sealed TEST; R 1.4 line 205 says overlap with the 1,782 is unknown and the Mythos reply is advice not verified here; R line 1307 and 7.0 state the general-Korean plus two-DEV training flatly",
+   "change": "Use one sentence in all three: the text model was trained on general Korean text plus the two DEV captures; overlap with the 1,782 sealed-TEST groups is not verified"
+  },
+  {
+   "severity": "minor",
+   "section": "LISTEN-SESSION-SPEC 3.5 (cross-spec)",
+   "claim": "LISTEN lists the pin script outputs without ROLE1-TRUTH-SPEC 3.12",
+   "evidence": "LISTEN lines 292-293 list this section (3.1, 3.2, 3.5), ANALYSIS 6.5 and pins.json; R line 552 says the same script also writes the R pin table",
+   "change": "Add ROLE1-TRUTH-SPEC 3.12 to the LISTEN list and to the scope of UT19"
+  },
+  {
+   "severity": "minor",
+   "section": "fixtures rescue_cases.json",
+   "claim": "case no_rescue_float64_literal_rounds_up has expected_rescue 1, so name and flag disagree",
+   "evidence": "fixture note says the float64 literal 4.9999999 has float32 value 5.0 so the test passes; the name says no rescue",
+   "change": "Rename the case to rescue_float64_literal_rounds_up or flip the flag; fixture is not frozen yet"
+  }
+ ],
+ "rechecks": [
+  "Ran: audit_i.py status regression over 2311 groups (0 mismatches); planted control all 3 sets; saturation and record phases; same-text spread; T3 exposure; dictionary false-confirm (24/6/1 with the stable recipe); independent audit-failure decode by codec family (4 groups, 8 ACELP frames, 0 transform frames); A_g and bound arithmetic; zero-failure and RR boundary; float32 spelling of 1610 Dec-4 margins; MANIFEST 32 ok 0 missing 0 bad; pins 7 of 7; ASCII and TODO scan; sentences_dev.json rendering of all rows and variants listed.",
+  "Not run: sealed data; loss-simulation re-draw; runtime and wall time; Tier C re-decode; role-0 gate power table; DRY-2; refusal paths and exit codes (no implementation exists yet); sibling-spec edits (none made).",
+  "After the eight minors are edited, re-check R sections 3.1, 3.8, 6.10 TS20 and 11.1 against ANALYSIS 4.9 item 0 and 8.5, rerun MANIFEST and pin checks, and re-hash the spec for the freeze pin."
+ ],
+ "pending_audit": "19 ids and 45 inline markers, all in the exact form [PENDING DECISION id: owner|Mythos|both] at first use; the section 11 table has 19 rows with question, recommendation, cost and depends-on: R1 owner, R2 Mythos, R3 owner, A5 both, R5 owner, R6 Mythos, R7 both, R8 owner, R9 owner, R10 owner, R11 owner, A2 owner, A4 Mythos, A14 owner, A15 owner, X1 owner, X3 both, X4 owner, X7 owner; ids consistent with the union across the three specs (R4 merged into A5, A15 and X7 present); no unmarked owner or Mythos choice found.",
+ "escalate": [
+  "Owner and Mythos (both): A5 whether the 0.17 percent bound transfers to rule LA, X3 scope of the M8 gate for role-2 and role-3 solved slots, R7 M8_MIN 5.0 versus lower.",
+  "Owner: A14 top-candidate-only live accept rule, R1 headline unit and tier thresholds, R3 default-on decision rule and its cost, R5 rule RF, X1 owner of the protocol 7 role-0 codec-gate audit including whether a by-construction role-0 gate satisfies protocol 7, X4 whether RR changes the shipped receiver, A2 which blocks enter the aggregate, A15 partial-block handling, X7 disk and schedule, R8 to R11.",
+  "Mythos: R2 dictionary confirm D out of the headline, R6 single CRC-16 trial per record, A4 music-row wording.",
+  "Orchestrator: align the training-contamination sentence across the three specs (finding g), fix the 11.1 pointer (finding f), and commit the role1 fixtures with rescue_cases.json case renamed (nit)."
+ ],
+ "evidence_file": "/tmp/claude-0/s/620788846405/scratchpad/rereview-role1d/EVIDENCE-ROLE1-REREVIEW-1D.txt"
+}

@@ -114,7 +114,7 @@
    "planted": 60
   }
  },
- "description": "Numbers quoted in ROLE1-TRUTH-SPEC revision 2 that are functions of the other fixtures: tier inputs and outcomes at group level, M8 selectivity, exposure percentages, codec-gate false-alarm rates and withdrawal operating characteristics, role-0 gate visibility, the options of pending decisions R1 to R3 applied to the three development rows. FEASIBILITY CHECKS ON DEVELOPMENT DATA, not results. Percent fields (*_pct_up) are 100 x value rounded UP to two decimals.",
+ "description": "Numbers quoted in ROLE1-TRUTH-SPEC revision 3 that are functions of the other fixtures: tier inputs and outcomes at group level, M8 selectivity, exposure percentages, codec-gate false-alarm rates and withdrawal operating characteristics, role-0 gate visibility, the options of pending decisions R1 to R3 applied to the three development rows. FEASIBILITY CHECKS ON DEVELOPMENT DATA, not results. Percent fields (*_pct_up) are 100 x value rounded UP to two decimals.",
  "exposure": {
   "dec4merged": {
    "D": 1603,
@@ -635,12 +635,12 @@
   },
   "right_2p5_to_5": 16,
   "right_below_2p5": 10,
-  "right_margin_max": 4.954240217804909,
+  "right_margin_max": 4.954240322113037,
   "right_margin_min": 0.16399414092302322,
   "right_total": 26,
   "wrong_2p5_to_5": 0,
   "wrong_below_2p5": 8,
-  "wrong_margin_max": 1.3490881994366646,
+  "wrong_margin_max": 1.349088191986084,
   "wrong_margin_min": 0.23383967578411102,
   "wrong_margins_sorted": [
    0.234,
@@ -825,6 +825,81 @@
   "M8LO|words_ACELP": 41,
   "M8LO|words_HQ": 107,
   "M8LO|words_TCX20": 197
+ },
+ "rr_zero_failure_boundary": {
+  "largest_n_crc_for_RR1_at_zero_failures": 148,
+  "note": "rule RR of spec 6.9 at F = 0: RR0 below 59 checked groups (tier not measured), RR1 (reason Hg_above_2pct) while u(0, n_crc) > 0.02, RR2 from the smallest n_crc with u(0, n_crc) <= 0.02",
+  "rows": [
+   {
+    "F": 0,
+    "H_g_pct_up": 5.04,
+    "H_g_unrounded": 0.0503393383304201,
+    "n_crc": 58,
+    "reason": null,
+    "result": "RR0"
+   },
+   {
+    "F": 0,
+    "H_g_pct_up": 4.96,
+    "H_g_unrounded": 0.04950760988822693,
+    "n_crc": 59,
+    "reason": "Hg_above_2pct",
+    "result": "RR1"
+   },
+   {
+    "F": 0,
+    "H_g_pct_up": 2.99,
+    "H_g_unrounded": 0.029806673773350886,
+    "n_crc": 99,
+    "reason": "Hg_above_2pct",
+    "result": "RR1"
+   },
+   {
+    "F": 0,
+    "H_g_pct_up": 2.96,
+    "H_g_unrounded": 0.02951304960703993,
+    "n_crc": 100,
+    "reason": "Hg_above_2pct",
+    "result": "RR1"
+   },
+   {
+    "F": 0,
+    "H_g_pct_up": 2.01,
+    "H_g_unrounded": 0.02003795168910416,
+    "n_crc": 148,
+    "reason": "Hg_above_2pct",
+    "result": "RR1"
+   },
+   {
+    "F": 0,
+    "H_g_pct_up": 2.0,
+    "H_g_unrounded": 0.019904816220685073,
+    "n_crc": 149,
+    "reason": null,
+    "result": "RR2"
+   },
+   {
+    "F": 0,
+    "H_g_pct_up": 1.98,
+    "H_g_unrounded": 0.01977343816450844,
+    "n_crc": 150,
+    "reason": null,
+    "result": "RR2"
+   },
+   {
+    "F": 0,
+    "H_g_pct_up": 1.0,
+    "H_g_unrounded": 0.009969146792899267,
+    "n_crc": 299,
+    "reason": null,
+    "result": "RR2"
+   }
+  ],
+  "smallest_n_crc_for_RR2_at_zero_failures": 149,
+  "u_0_148": 0.02003795168910416,
+  "u_0_148_pct_up": 2.01,
+  "u_0_149": 0.019904816220685073,
+  "u_0_149_pct_up": 2.0
  },
  "tier_edge_cases": [
   {

@@ -1,26 +1,30 @@
 {
- "date": "2026-12-05",
- "description": "Evidence fixtures cited by ROLE1-TRUTH-SPEC.md revision 2, sections 1, 3 to 9 and 11 (derived.json holds the numbers that are functions of the other fixtures; runtime.json the timings). All numbers are FEASIBILITY CHECKS ON DEVELOPMENT DATA, not results. The stage-2 regression (spec 7.1, TS10) regenerates status_<set>.csv (all 18 columns) byte for byte from inputs_<set>.csv and modes_<set>.csv alone (checked in this revision by the prototype); the codec-gate rows (tierc_*, role0_gate.json) and loss_sim.json need the full data units and regenerate from work/devsets (gitignored) and the merged Dec-4 transport. sentences_dev.json is rendered from the templates of spec 6.5, 6.6 and 6.9 and must be re-rendered when those change.",
+ "date": "2026-12-06",
+ "description": "Evidence fixtures cited by ROLE1-TRUTH-SPEC.md revision 3, sections 1, 3 to 9 and 11 (derived.json holds the numbers that are functions of the other fixtures; runtime.json the timings). All numbers are FEASIBILITY CHECKS ON DEVELOPMENT DATA, not results. The stage-2 regression (spec 7.1, TS10) regenerates status_<set>.csv (all 18 columns) byte for byte from inputs_<set>.csv and modes_<set>.csv alone (checked in this revision by the prototype); the codec-gate rows (tierc_*, role0_gate.json) and loss_sim.json need the full data units and regenerate from work/devsets (gitignored) and the merged Dec-4 transport. Revision 3 adds keys_dec4merged.csv (the replay keys fields of ANALYSIS-SPEC 6.2 for the 552 complete Dec-4 groups), rescue_cases.json, audit_failures.json and role1_truth_dev.json, extends derived.json (rr_zero_failure_boundary), re-renders sentences_dev.json from role1_truth_dev.json and the spec templates (re-render when 6.5, 6.6, 6.9 or 1.4 change), and re-runs the dry run; the Dec-4 margin8 values are the exact float64 widening of the float32 the replay writes.",
  "files": {
+  "audit_failures.json": {
+   "bytes": 1078,
+   "sha256": "e5c52496b7630ead63e236dace55b280cc8ba63f73cd01b00760bbc846c80200"
+  },
   "causal_vs_batch.json": {
    "bytes": 988,
-   "sha256": "5b875bb4c70dadf5f897f678a8928316b1fc47494d0c18a797f2bee48d983aab"
+   "sha256": "55896534157a3dea2a4e2cd131ca3cce04fe15cf9aa42375f0edcf94b8c7a3ef"
   },
   "control.json": {
    "bytes": 5999,
-   "sha256": "06da64cbc645005d3fad825c8218bf76c81d6f8608d2397b3b5e4dd9c87dabac"
+   "sha256": "ab11d53f8f3dce8c02d4f3e22c180807485788ef2611b2298e7d15214b14989a"
   },
   "derived.json": {
-   "bytes": 22208,
-   "sha256": "8254d69c05eca288dd21ed98145adf68e4c7973306a4f30ad4135abac66cb727"
+   "bytes": 23891,
+   "sha256": "d0af43515c8e252f5be674ba0522fd460c98c3545565cb88dd2adfb602d6aa8a"
   },
   "dictionary_false_confirm.json": {
    "bytes": 533,
    "sha256": "8504ad8ce647624fc0f81044ba752c45d989bf4527756194223ff141925030a0"
   },
   "inputs_dec4merged.csv": {
-   "bytes": 81776,
-   "sha256": "ffd31518355922b5d19c9b9dc869b7777dbab6f01ff70b3dc188454fd4e7fffc"
+   "bytes": 81774,
+   "sha256": "7acdba9e4662abb8d8fd49c3d24402fa4fb850e6e08ea04260528ca2ac23fc7d"
   },
   "inputs_dev0448.csv": {
    "bytes": 189987,
@@ -31,8 +35,12 @@
    "sha256": "4efa4df3f89075bec9898acb2df141fea07bf4e21a8b0b33f14aa576e464950f"
   },
   "interface_dryrun.json": {
-   "bytes": 1354,
-   "sha256": "d3cdb8a354e947441cccb0947b4e0a3a416cf5aca0dbd842dd183835a510ae31"
+   "bytes": 4426,
+   "sha256": "11373ab3da621e33235f023a13d751ac67e707e2be3c0b58fb03184a89c20730"
+  },
+  "keys_dec4merged.csv": {
+   "bytes": 49720,
+   "sha256": "6392a27242998b30a423b95b7cafcb8d849ff34a1c47bfc1706f914afb56cd99"
   },
   "loss_sim.json": {
    "bytes": 22627,
@@ -55,12 +63,20 @@
    "sha256": "d27ac38ab9aa756c1d50cbf25a11197a40c4bb223192dca459eff5cd228e432c"
   },
   "regression.json": {
-   "bytes": 29109,
-   "sha256": "8f97462eaca5aba99bc03fdc13a6a95f2ed35232a5fca556bf4fda63f77d0ffc"
+   "bytes": 29886,
+   "sha256": "050e0089031670123b6c5d038e53c72e602c9a42ac792be4091a75c48c13555d"
+  },
+  "rescue_cases.json": {
+   "bytes": 5169,
+   "sha256": "082b0b3a78332ea49bb7398f8634bb7b0b9b9131106058f5986ca02721f1fbbe"
   },
   "role0_gate.json": {
    "bytes": 4184,
    "sha256": "6d3fc711387a37f8f526a96bee701bb81259f4af81af2167f014bc8d7ef51033"
+  },
+  "role1_truth_dev.json": {
+   "bytes": 49260,
+   "sha256": "1f0684139f1a4e55749b22667ffff01b314038aa0c08274caad426e6052639ac"
   },
   "runtime.json": {
    "bytes": 1539,
@@ -68,19 +84,19 @@
   },
   "sametext_spread.json": {
    "bytes": 657,
-   "sha256": "cb11eb0f81f86e94d92058a4f0df46a72b63be9f221a8ad04a6796c87c30891d"
+   "sha256": "662d486a1147c7e4dfde4ddd2ab45153781d9507472d3b3a78fdd40d4ceb1579"
   },
   "sentences_dev.json": {
-   "bytes": 12039,
-   "sha256": "8a8bd5cbe8065347e735d1e96c8e1e51382b5f618ad63236ba2c67d78a4f1591"
+   "bytes": 19483,
+   "sha256": "e58e3d667654ce94036843adda2eb4f434eb04005fb3fe96becc4bd8969787dd"
   },
   "shuffle_test.json": {
    "bytes": 934,
    "sha256": "3c6cd2a930186fac5fe75e38f28041e18cab1f48560079ceb2b2e164bd2db6ed"
   },
   "status_dec4merged.csv": {
-   "bytes": 37399,
-   "sha256": "7b0e98e297e8dff8724fd4278f030f5eb56765f7e292ae1496b651b600c97002"
+   "bytes": 37397,
+   "sha256": "320450c4c37f365f2645768b5cb190b19961c96cf308f9285499053cef5d09b8"
   },
   "status_dev0448.csv": {
    "bytes": 87184,
@@ -117,31 +133,37 @@
  },
  "prototype_scripts_session_scratch_not_committed": {
   "audit.py": "dc3dd3bb049e1f926a4a2184558de9e0f3b9ff9677b5714379994aa68fc8daef",
-  "build2.py": "74a55432dc06ccda81affaad757d33c97fae89471bf2f6ee3079137ca527c066",
-  "build2b.py": "c91ae2c9a309dbe5e608bf5466ca23581b13891180eac6e00bdc8e8e3df66500",
+  "build2.py": "3b448479ef34ba475bb616047dc4ef7a32b939d9d0039e6aed6130e6dddf4996",
+  "build2b.py": "057f407336286a63c4f9de7660788ed06835771c163443de349003147eb21e3d",
+  "build3.py": "b4e5fc8e69c92bb1ffd97c60c0adaf64f6a1e3d3e7c454ca30a152668e0a05de",
+  "check2.py": "1b2ae8a784e2648698ab6a5e1a062d2a5adfffba673244ef06225385c69e4cd9",
+  "check3.py": "cfec565949bf092d50f098e7579590b139f19280005f0980d42fad9c51c92cf1",
   "check_spec.py": "8330a044a21d92af2d2367952beb4ad6e165735db7d2119bf5f1e95970cc2466",
-  "finalize.py": "001b305a1630223c338f03db4af8fdc592a2f6b07e44c538c3aebedd0e9f5664",
-  "iface_dryrun.py": "721337d87e9b23fda3bff36c302a0173c77499a140e0c052a92520eba0a11bb8",
-  "main2.py": "ab2d8ae4a657e20489fa1de97d05b6a336237ee6138fd534982a452a5656e871",
-  "probe1.py": "04b246fd7d661f8083c14c8285175ab695d47c480432bb13b7f0e9fa98fa6ae9",
-  "probe2.py": "ee48bd47dccc31f8cc60022304fc467518d770fabada19729fa81cbe4f176497",
-  "probe2b.py": "25bce152f02931d7fafae209e65c480ebb441d0cb1e53b1b2d3f32bc3b327f2d",
+  "finalize.py": "d7bafe56b04c201132e6e68f9af0a51c9919bef1fdb67ba13819859d95114aa9",
+  "finalize3.py": "cf32565f9d7467d7fa819ea154525b718f735a916400b56182d54b53b8b44ee3",
+  "iface_dryrun.py": "77492cf7252487ec544ef2c6c605b435e98e66906d3064c37ccefa811e5e35df",
+  "iface_dryrun2.py": "2a033e6bd8be16a474cfe4fa60a26a9d5282283f9e92d3bb78db94da1de6dbcf",
+  "main2.py": "a90814dc9a6242559571ed549950ceb37019eabec3d8f2cb61f5c1318160db43",
+  "mk_keys.py": "99a6e414204c2a5e2cbedd10bc811d9f55e8dd41179dd1fb3360e42295d18822",
+  "render3.py": "d6447a91e055d6c68fd3205f9fe2d59349a57622b6dc9bbd5df7652b7c4bbd20",
   "render_sentences.py": "e1266f4ec199818b31195652fda58fc2c13b9d7486e2446bf47b9a5aba73eefb",
-  "role0gate.py": "4de1175c0eb5c0462f912659aad9b376075dfbf70ae521088ae194b4f05707a2",
-  "run_control2.py": "5ff830ca6630d739ce89f9726fb9d2a3dbbfd092e71182d8fdcf85c4f4d1274c",
-  "run_dict2.py": "f3922cf5329f7616f30b028e92440a60b8ebb640902172cf13169a2399fc4854",
-  "run_loss2.py": "b51c0be47ccae126cd8f04e8693e437fbf6397c31424e5a38e208a686de08462",
-  "run_plaus.py": "5faaacc7a612bac8e42bb55b6c4b9b7f3e9265ad491ca0ca4555aea9c9590f68",
-  "run_shuffle.py": "7c871af4e9d6d6970bf648f4434be0f0d746bbd4b9ee3ba964a92362ae0725bd",
-  "run_tierc2.py": "1c035da90830dae03cec25f8ba1027eee9770fc89046d3a03437914d0e26d2c3",
-  "selftest_check.py": "46aac4c02a1919622a1efcb89c22203d1ff4021d99c9e041b2bbee1f10fcf7d2",
-  "sets.py": "6a2e037f4a45323fdfadb1bc632824f2f206e3734dfddfa8ab02aa38a16224e1",
+  "role0gate.py": "9c38e3663d4493670f0265565c2a0a0bc25191caae4cac414a88e8827fad73c0",
+  "run_audit_fail.py": "2f52d83c31ecb3735905084f3820e13b35a9b30f47599f253f7413b77a6ed4f7",
+  "run_control2.py": "d05b1d45be3a8595a3a6918727d8eaa7f8e98853682f16636686cba9d0d4c9fe",
+  "run_dict2.py": "d30c411ace8a2f5471454cd24bb186676a86feda444918f4f42fca76525cd78b",
+  "run_loss2.py": "6c187377b27aac23e9070c5a78567a2f7393b2fd6b5ebbc1249f206fcddf234d",
+  "run_plaus.py": "32c0f0b3f31f64353c9b63f80c5e1e4354149e9fd3b4a8e4a47ddbcc4ea01cad",
+  "run_sametext.py": "d3d4a86853c3b42f9696d9983e0cdc65eedaa94173940b0f274ee5cd76193036",
+  "run_shuffle.py": "0a31882e4105fe5f79d8abe37f83072681ac9273e9e2d671b2592c229cb4965a",
+  "run_tierc2.py": "ff218ae1d1650b3a19147c26561d1f81951738d5c4821abde393f7a26f0e6545",
+  "selftest_check.py": "910177e838ed1caa16fd0f9edebb02fa2d1cc3cf273169fdc1fddf03a41e2fa1",
+  "sets.py": "43ed20fd7164bc4d539584f4ddeed4cfef843f81967143b51e312ff708ed6ff1",
   "tierc.py": "054645ede14bdd6edef1dda1e591fe6f38acf004e0a0322ed4bdcb8fa047ebc0"
  },
- "revision": 2,
+ "revision": 3,
  "sets": {
-  "dec4merged": "GroupStore merge of work/reflabel/keyed/jl1edu-6140-20261204T220059Z/rx/transport and work/reflabel/keyed/edo-6140-20261204T220757Z/rx/transport (552 merged complete groups, 0 conflicting units dropped), keyed with the ANALYSIS-SPEC 3.4-3.6 semantics (R_complete previous-unit hint, no next_unit, isolated per-candidate role-0 audit): 506 accepted; out of sample for the v1 text model",
-  "dev0448": "work/devsets/dev0448.npz (3205 kHz; stored file-exact keys, accepted 1183 of 1319 groups; v1 text model trained on DEV text: in-sample)",
+  "dec4merged": "GroupStore merge of work/reflabel/keyed/jl1edu-6140-20261204T220059Z/rx/transport and work/reflabel/keyed/edo-6140-20261204T220757Z/rx/transport (552 merged complete groups, 0 conflicting units dropped); keys, accepted, margins, choice, alt_choice, rescue and mixed_rx from the ANALYSIS-SPEC 3.4-3.6 replay (keys_dec4merged.csv): 506 accepted; out of sample for the v1 text model",
+  "dev0448": "work/devsets/dev0448.npz (3205 kHz; stored file-exact keys of the batch harness, no choice field, accepted 1183 of 1319 groups; v1 text model trained on DEV text: in-sample)",
   "dev1246": "work/devsets/dev1246.npz (6140 kHz; same, accepted 622 of 679)"
  },
  "software": {
@@ -150,9 +172,11 @@
   "scipy": "1.13.1"
  },
  "source_hashes": {
-  "dec4merged keys (isolated replay npz, session scratch)": "429d6e3f2117abfe754ecef861593b54171ddbee9c89ca4bc1d2b556b3108d92",
-  "dec4merged keys cross-check (ANALYSIS-SPEC writer replay, session scratch): identical accepted set, ks of accepted groups, margin8 and choice in all 552 groups": "8c5b110eb5e2b5936c6f11cdfc0cf02784c9cb60b542062838b54f69aa68f6e9",
+  "dec4merged mixed_rx source (ANALYSIS pair run, session scratch)": "6ffc681a10f80ba82736c73f3c28229bd5613b01ecb410eae56e704560aa51f2",
+  "dec4merged units arrays (isolated replay npz, session scratch)": "429d6e3f2117abfe754ecef861593b54171ddbee9c89ca4bc1d2b556b3108d92",
   "examples/dec05/m1-capture/mode_mix.py": "74d2c14ec72fcea1abd5f0d52adccfdbd989a8c6b7535cddd91a103240d522f3",
+  "examples/dec05/m1-capture/results/spec-evidence/analysis/dryrun_keys.csv": "a80a2d6d3d575736f498a10d54ea4c0758d4f0ce6ed76e36704dba5ab4f7bf24",
+  "examples/dec05/m1-capture/results/spec-evidence/analysis/pins.json": "80d79e3bb105803ae0f707f63b9b879b40ed25e374123f0757ba96cbeaec4228",
   "models/kcbs-text-keys-v1.npz": "a8bce147e6e51d7f3a2000868b2d01f0604cea92efeb19e109d4f4f1d28f8321",
   "scripts/group_key_audit.py": "595ec3b2c2965a975f1bb3e0a1ea10c1504ab3dd9dcdb22672aafd328918c2f6",
   "scripts/group_store.py": "43d2658100adfe4e7a715f9b4253d497ffea2796f53cf16fd9625aa6f8dade55",
@@ -160,7 +184,7 @@
   "scripts/keyed_listen.py": "6572edd3eabed863379211e28a82b24bf550a7f40e6efd6e665360a22e60d6a7",
   "work/devsets/dev0448.npz": "1ad50661478596c03d155dfbe2a4e739546c7e94d29d532569fd765e8e520253",
   "work/devsets/dev1246.npz": "fde67df9c4de9cd9ca629fbcdcf8bd86859c53faf519a238ebb1d04ee058376e",
-  "work/evs_traced/EVS_dec_traced": "7d3027dbee47b36ac668b0adadbdf449086929be3055db3a0461df1b06f834ce"
+  "work/evs_traced/EVS_dec_traced (info only, not a pin)": "7d3027dbee47b36ac668b0adadbdf449086929be3055db3a0461df1b06f834ce"
  },
  "spec": "examples/dec05/m1-capture/ROLE1-TRUTH-SPEC.md"
 }

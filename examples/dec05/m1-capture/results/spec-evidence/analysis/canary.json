@@ -223,6 +223,7 @@
   "data_units_npz": "90d2bb97d12efb654bd2ee14b2d76eaf923e418fb97879f2061a350fbe14e1a9",
   "msc_bin": "9b0e96a678ceb6cff833a16c79ef6e37f86ed49f81d5e9dff628a1fcfc6772cb"
  },
+ "margin_spelling": "every margin5 and margin8 string is repr(float(x)) of the exact float64 widening of the float32 margin (17 significant digits); the canary check parses the string to float64 and compares it exactly to the float32 value after the cast to float64; numpy's shorter repr of the float32 itself (52.617535 for the first group) is not the spelling of this file (ANALYSIS-SPEC 6.2 and 6.5)",
  "records": 2994,
  "reproduced_2026_12_05": {
   "cold_wall_s": 15.2,

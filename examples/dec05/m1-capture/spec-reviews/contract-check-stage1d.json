@@ -1,0 +1,507 @@
+{
+ "summary": "Stage 1d result: no blocker; stage 2 can start now. G1-G19 of stage 1c are all closed in text (G6, G17 and G19 closed with the small residues in F2, F4 and F8). Verified by running read-only scripts (evidence file below): C-10 sentence is one byte-identical variant in all three specs (sha256 prefix 95f4e74adcd4); the D3-3 A2 sentence is byte-identical (48b975752d2f); the label_caveat is byte-identical (51febd05b792); 0 non-ASCII characters; every pending marker in the specs has a table row and vice versa, none out of order; all cross-spec section, test, check, refusal and status references resolve; all 56 pin rows (ANALYSIS 6, ROLE1 7, LISTEN 43) equal the files on disk and no file has two hashes; all 93 fixture MANIFEST.json entries match disk; all 10 Departures-table quotations are found word for word in the frozen protocol or plan. Contract items C-1..C-13 and decisions D3-1..D3-8 and D3-10, D3-11 agree across the three specs (quotes with line numbers are in the evidence file). Two real text conflicts remain, both major but cheap: F1 LISTEN says key.json and selection.json are withheld after a failed session in three places (L11 recommendation, OQ12, section 12) but 9.7 item 1, 9.6 step 8, Appendix D, F.6 and UT24 publish them after any VALID scoring including a FAIL, and D3-9 says withheld after FAILED or DISCARDED; F2 the Departures table has no row for L10 although protocol 3 heading and plan 1 row 3 frozen text call condition 3 a listening check and L10 applies no listening session for the reception gaps. Seven minor items follow (idle groups versus the protocol 7 margin sentence, plan 8 repository sentence missing from the A-4 row, amendment text only drafted for A-4, LISTEN lacks A15, RR1 paraphrase, LISTEN Appendix E wording, small pointer nits). Pending union: 45 table ids, 44 distinct decisions (A6 and R7 are one, R4 is inside A5; the only new id since stage 1c is A15); 10 need the owner as numbered amendments or owner action, 5 more are bounded confirmations at sign-off, the rest may stay at the recommended default. None of the owner items blocks stage 2; they gate the freeze commit and the opening of the first registered block.",
+ "findings": [
+  {
+   "severity": "major",
+   "specs": "LISTEN-SESSION-SPEC (decision D3-9)",
+   "section": "9.7 item 1 line 881, 9.6 step 8 line 873, Appendix D line 1377, F.6, UT24 line 1142 versus L11 row line 1400, OQ12 line 1180, section 12 line 1027",
+   "claim": "Custody of key.json and selection.json after a FAIL is stated two opposite ways: 9.7 item 1 publishes them after any VALID scoring (PASS or FAIL) and withholds only after DISCARD or INCOMPLETE, while the L11 recommended option, OQ12 and section 12 say the key is withheld after a failed session, and D3-9 says they stay withheld until the repeat is scored after a FAILED or DISCARDED first session.",
+   "evidence": "9.7 item 1 reads VALID session (a PASS or a FAIL verdict stands): key.json and selection.json are published with the scorer output; item 2 withholds only DISCARD or INCOMPLETE; UT24 says key and selection withheld after DISCARD and INCOMPLETE; L11 recommendation cell says key and selection withheld after a failed session; section 12 says a failed session that stands and whose key is withheld (9.7); OQ12 says key and selection withheld after a failed session. The same split existed at HEAD 461bb952 (9.7 item 1 line 815, L11 line 1301), so the D3-9 note that the stage 1c text keeps this is not what 9.7 does for a FAIL. A builder of the scorer and of UT24 cannot implement both, and the owner signs the L11 cell.",
+   "change": "Pick one reading and make all places say it. Recommended (keeps 9.7 and the plan 8 rule that every alternative preference is listed by name): in the L11 recommendation cell replace key and selection withheld after a failed session by key and selection withheld after a DISCARD or an INCOMPLETE session and published after a VALID scoring whatever its verdict; in OQ12 replace key and selection withheld after a failed session by key and selection withheld after DISCARD or INCOMPLETE; in section 12 replace a failed session that stands and whose key is withheld (9.7) by a failed session that stands and a follow-up on new excerpts (9.7). If D3-9 is meant literally instead: in 9.7 item 1 keep PASS only, move FAIL to item 2, drop the clause that the committed scorer output carries no trial-level arm for a FAIL (the listed alternative preferences of 11.4 name their arm), and edit 9.6 step 8, Appendix D, F.6, B16 and UT24 to withheld after FAIL, DISCARD and INCOMPLETE until the follow-up is scored or the owner closes the record."
+  },
+  {
+   "severity": "major",
+   "specs": "ANALYSIS-SPEC 8.5 (Departures table), LISTEN-SESSION-SPEC 0 and L10, protocol 3, plan 1",
+   "section": "ANALYSIS 8.5 Departures rows lines 1563-1572; LISTEN lines 63-70 and 1399",
+   "claim": "The applied option of L10 (no listening session for the reception gaps of condition 3: PLC of missing groups S6 S7 and late groups S3 S4 are never in an excerpt and are judged by coverage numbers only) departs from frozen text that calls condition 3 a listening check, yet the Departures table has no row for it and no amendment number.",
+   "evidence": "protocol 3 heading: Gaps defined and measured (condition 3) - a listening check; protocol 8 changelog: conditions 2-3 become listening checks for fallback arms; plan 1 table row 3 reads gap frames scored separately (listening) and the pass rule reported; listening check as 2; plan 8 title says what condition 2 and 3 ask the owner to do. LISTEN 0 says the session covers only the received-unkeyed part of condition 3 and L10 recommends no. D3-6 asks for a row for every applied option that departs from a frozen sentence, found by the checker as well as the listed candidates. ROLE1 11.1 and LISTEN Appendix E say the table is complete.",
+   "change": "Add to the Departures table of ANALYSIS 8.5 after row L4 the row: | LISTEN L10 | protocol 3 heading: Gaps defined and measured (condition 3) - a listening check; plan 1 row 3: gap frames scored separately (listening) and reported; listening check as 2 | LISTEN-SESSION-SPEC 0 and pending L10: only the received-unkeyed part of condition 3 is heard (inside the excerpts); the reception gaps (PLC of missing groups S6 S7, concealment of late groups S3 S4) are covered by the coverage numbers of ANALYSIS-SPEC only, with no listening session | A-8 |. Then change A-1 to A-7 to A-1 to A-8 at ANALYSIS lines 1399, 1522, 1556 and LISTEN lines 1192, 1326, 1423, add A-8 = L10 to the list of rows in LISTEN Appendix E (line 1422), and add the cost sentence of L10 (nothing of S3, S4, S6, S7 audio is heard) to the A-8 row. If the owner reads the frozen sentences as satisfied by the coverage numbers, the row instead reads none: spec-level reading, and L10 stays a bounded confirmation."
+  },
+  {
+   "severity": "minor",
+   "specs": "ANALYSIS-SPEC, ROLE1-TRUTH-SPEC, LISTEN-SESSION-SPEC (protocol 7)",
+   "section": "ANALYSIS 4.2 S1_idle and 3.12; Departures row X3; ROLE1 11.1 row X3; contract C-4",
+   "claim": "Rule RF and the X3 Departures row claim conformance with protocol 7 (full eight-column margin wherever role-1 bytes are used), but idle-provenance groups carry no margin (+inf by the module convention) and are M8-usable, so role-1 fill is used in them without any eight-column margin; the X3 row does not say so.",
+   "evidence": "ANALYSIS 4.2: S1_idle = S1 groups of idle provenance (margin +inf, accepted without a margin); S1_m8 = S1_m8hi + S1_idle; ROLE1 TS11 and LISTEN line 30 use M8-usable = M8HI + idle; protocol 7: requires the full eight-column margin wherever role-1 bytes are used; Dec-4 has 0 idle groups (LISTEN FC19: idle 0). Mythos extra 4 only asked for a separate idle row.",
+   "change": "In the applied-sentence cell of the X3 row of ANALYSIS 8.5 (and the X3 row of ROLE1 11.1) append: ; idle-provenance groups have no margin (margin +inf by the module, accepted without one) and are M8-usable by contract C-4, which reads the sentence as requiring a margin where one exists; 0 idle groups on the Dec-4 pair; if the owner reads it literally, idle groups are concealed for role-1 fill and the wrapper test T21 changes one line."
+  },
+  {
+   "severity": "minor",
+   "specs": "ANALYSIS-SPEC 8.5 row L2 (A-4), LISTEN-SESSION-SPEC Appendix F.6, plan 8",
+   "section": "ANALYSIS 8.5 row LISTEN L2 line 1566; LISTEN F.6 line 1449-1453",
+   "claim": "F.6 says the generator-committed files (listen-manifest.json, custody.json, trial-order.json) and the after-VALID key.json and selection.json are part of request A-4, but the A-4 row of the Departures table quotes only the plan 8 trial-structure sentences and not the plan 8 repository sentence that those commits depart from.",
+   "evidence": "plan 8: Not in the repo: the WAV clips and the answer sheet never enter the repository; they are sent to the owner as files, and only the answers (a small CSV) are committed. Appendix D lists six more committed files under results/listen/.",
+   "change": "In the frozen-sentence cell of the LISTEN L2 row add: and plan 8: Not in the repo: the WAV clips and the answer sheet never enter the repository; they are sent to the owner as files, and only the answers (a small CSV) are committed. In its applied cell add: and LISTEN Appendix F.6: the answers CSV is the only file with listener answers; listen-manifest.json, custody.json and trial-order.json (no audio, no answers) are committed before the sittings, key.json and selection.json after a VALID scoring (9.7)."
+  },
+  {
+   "severity": "minor",
+   "specs": "ANALYSIS-SPEC 8.5",
+   "section": "Departures rule paragraph line 1556",
+   "claim": "Only A-4 has draft amendment text (LISTEN Appendix F); A-1, A-2, A-3, A-5, A-6, A-7 exist only as table rows, yet the rule says each is written down as a numbered amendment and committed before any registered block is opened.",
+   "evidence": "Appendix F is the only drafted amendment; F.5 says the owner writes the approved text into the plan; the other rows give a frozen sentence and an applied sentence but no statement that the applied sentence is the proposed text.",
+   "change": "Append to the rule paragraph: The applied-sentence column of a row is the proposed text of its request (A-4 has the longer draft in LISTEN-SESSION-SPEC Appendix F); the owner approves or declines each row before the freeze commit, writes the approved text into the protocol or plan as its numbered amendment, and the amendment column of the frozen spec carries that commit id."
+  },
+  {
+   "severity": "minor",
+   "specs": "LISTEN-SESSION-SPEC, ANALYSIS-SPEC (decision D3-10)",
+   "section": "LISTEN 2.3 and Appendix E second table; ANALYSIS A15 row",
+   "claim": "ANALYSIS and ROLE1 carry pending decision A15 (single re-analysis after the 3 h stop; the second report never replaces the first) and ROLE1 states that only the report named in session-manifest.json is read, but LISTEN has no A15 row and no sentence saying that a second report of a block enters nothing.",
+   "evidence": "grep: A15 and second report absent from LISTEN-SESSION-SPEC.md; ROLE1 line 279 and row A15 present; LISTEN 2.3 reads report_sha256 from the session manifest.",
+   "change": "Add to LISTEN 2.3 one sentence: The generator reads exactly the report named by report_sha256 in session-manifest.json; a second report of a re-analysed block (ANALYSIS-SPEC pending decision A15) enters nothing here. Add the A15 row to the Appendix E second table with the ANALYSIS recommendation and depends on A2 and A7."
+  },
+  {
+   "severity": "minor",
+   "specs": "ANALYSIS-SPEC 4.4 (decision D3-8)",
+   "section": "line 724 area, sentence RR1 of ROLE1-TRUTH-SPEC 6.9 reads:",
+   "claim": "ANALYSIS says the sentence RR1 of ROLE1-TRUTH-SPEC 6.9 reads and then gives a shortened paraphrase in the D3-8 wording; the ROLE1 sentence has a different frame (from M8HI groups at freq kHz, rule RR1, reason) and the policy clause as a separate sentence.",
+   "evidence": "ROLE1 6.9 lines 982-986 hold the template; ANALYSIS text reads: the audit does not support default-on role-1 fill (at least one failure, or the group-level bound above 2.00 percent, which at zero failures happens for n_crc <= 148); the protocol 1 policy row is unchanged until the owner amends it (contract C-8).",
+   "change": "Replace reads: by says in substance: in ANALYSIS 4.4 so the paraphrase is not read as the exact string that role1_truth_<kHz>.json carries in rr_sentence."
+  },
+  {
+   "severity": "minor",
+   "specs": "LISTEN-SESSION-SPEC Appendix E (decision D3-11, G19)",
+   "section": "Appendix E lines 1384-1425 and line 158",
+   "claim": "The namespace sentence writes refusal R-k, check C-k and contract items C-k, so check ids and contract ids have the same written form, while ANALYSIS 0.7 writes check C1 to check C13, refusal R1 to refusal R11 and contract C-1 to C-13; and the A2 row of the second table asks a narrower question than the ANALYSIS and ROLE1 A2 rows although the table preface says the question is that of ANALYSIS-SPEC.",
+   "evidence": "LISTEN line 1424-1425; ANALYSIS 0.7 lines 148-154; LISTEN line 158 cites ANALYSIS-SPEC C2 without the word check; LISTEN A2 question omits the night definition, cross-block aggregation and the per-frequency reading of the condition 5 counts.",
+   "change": "Replace Refusal ids are always written refusal R-k, check ids check C-k, contract items C-k by Refusal ids are written refusal R1 to refusal R11, check ids check C1 to check C13, contract items C-1 to C-13 with the hyphen; at line 158 write check C2 of ANALYSIS-SPEC; replace the LISTEN A2 question by the ANALYSIS A2 question text."
+  },
+  {
+   "severity": "minor",
+   "specs": "ANALYSIS-SPEC, ROLE1-TRUTH-SPEC",
+   "section": "ANALYSIS T21 line 1285, ANALYSIS row LISTEN L1 line 1565, ROLE1 11.1",
+   "claim": "Three pointer nits: T21 cites the pin tables of LISTEN-SESSION-SPEC 3.1 although the receiver_m8.py row is in 3.5; the L1 Departures row cites a bare (11.6) inside text about LISTEN; ROLE1 11.1 lists no-departure rows X1 and R3 that the ANALYSIS table it points to does not hold.",
+   "evidence": "ANALYSIS lines 1285 and 1565; ROLE1 11.1 rows X1 and R3 (X1 reads none stated: no departure unless the owner reads the sentence as requiring a gate that can fail); ANALYSIS 8.5 has rows A5 A14 L1 L2 L3 X5 L4 X3 R1 A12 only.",
+   "change": "T21: replace LISTEN-SESSION-SPEC 3.1 by LISTEN-SESSION-SPEC 3.1 and 3.5; L1 row: replace the session line counts it (11.6) by the session line counts it (LISTEN-SESSION-SPEC 11.6); ROLE1 11.1: add after the table the sentence Rows X1 and R3 are local no-departure notes of this spec and are not in the table of ANALYSIS-SPEC 8.5 (or add them there as none rows)."
+  }
+ ],
+ "pending_union": [
+  {
+   "id": "A1",
+   "who": "owner",
+   "question": "Admission cutoff: literal t_ref + D or t_ref + D - 0.5 s",
+   "recommendation": "literal D (4000 ms, LAMBDA_MS 0); sensitivity table prints 0, 0.5 and 1 s",
+   "cost": "literal may count a group whose last phase arrives in the last 0.5 s as keyed in time (0 such groups on Dec-4); the margin lowers S1 and departs from plan text",
+   "depends_on": "none"
+  },
+  {
+   "id": "A2",
+   "who": "owner",
+   "question": "Which blocks enter the M1 aggregate; session and night definition; consequence of a valid=false or partial=true frequency-block; condition 5 counts per frequency",
+   "recommendation": "session-manifest.json lists every committed block; a not-measured frequency-block contributes nothing, n of m blocks printed, pooled night count not printed (one sentence identical in the three specs)",
+   "cost": "other definitions change the nights count; leaving a block out after its numbers are seen is post-data selection and refused",
+   "depends_on": "L13; ROLE1 T10; contract C-2"
+  },
+  {
+   "id": "A3",
+   "who": "owner",
+   "question": "May clock checks C1 and C3-C6 run on night-1 cells before the analysis pieces are committed (plan 9)",
+   "recommendation": "no, the rule stands",
+   "cost": "no: a clock problem is found at analysis time, at most re-analysis of night 1 (about 45 min); yes: answer before night 2 but a narrow reading of the plan rule",
+   "depends_on": "A13"
+  },
+  {
+   "id": "A4",
+   "who": "Mythos",
+   "question": "Honest wording of the music rows",
+   "recommendation": "label_caveat in every music cell with N of M music windows qualified; label-class rows printed beside",
+   "cost": "no number changes; a headline without the caveat overstates music reception",
+   "depends_on": "ROLE1 T8 carries the same caption"
+  },
+  {
+   "id": "A5",
+   "who": "both",
+   "question": "Does the 0.17 percent sealed-TEST bound transfer to the live gate (merged with ROLE1 R4)",
+   "recommendation": "no; C-10 sentence verbatim, no bound claimed until a registered capture measures one",
+   "cost": "loses the 0.17 percent headline for the live gate; transfer would claim a bound for a decision function that differs on 1 of 757 same-input and 3 of 552 live-causal groups",
+   "depends_on": "A14; Departures A-1"
+  },
+  {
+   "id": "A6",
+   "who": "both",
+   "question": "Threshold of the eight-column margin for role-1 use (merged with ROLE1 R7)",
+   "recommendation": "5.0 = ACCEPT_MARGIN",
+   "cost": "2.5 returns 16 audited right keys and 0 wrong in 2.5-5 but needs 299 groups in that band to bound; stricter lowers S1_m8 only",
+   "depends_on": "feeds R5, L8, X3"
+  },
+  {
+   "id": "A7",
+   "who": "owner",
+   "question": "Analysis while recorders run",
+   "recommendation": "never (refusal R7)",
+   "cost": "never: wait up to a few hours after recorders stop; allowed: recorders may be slowed or starved",
+   "depends_on": "X7"
+  },
+  {
+   "id": "A8",
+   "who": "Mythos",
+   "question": "Solver context rule",
+   "recommendation": "R_complete",
+   "cost": "switching: one dry-run rerun and a margin histogram shift, no Dec-4 accept change expected",
+   "depends_on": "none"
+  },
+  {
+   "id": "A9",
+   "who": "owner",
+   "question": "Headline denominator of N1",
+   "recommendation": "airtime; N1_rec printed beside",
+   "cost": "no work; Dec-4 0.368 versus 0.410",
+   "depends_on": "none"
+  },
+  {
+   "id": "A10",
+   "who": "Mythos",
+   "question": "Per-word-class N1",
+   "recommendation": "keep as labelled imputed N1_hat_k with check C11",
+   "cost": "dropping loses a number; keeping needs the C11 caveat",
+   "depends_on": "none"
+  },
+  {
+   "id": "A11",
+   "who": "owner",
+   "question": "Drift flag constants and analyst constants (SPREAD_MAX_S excluded, A13 only)",
+   "recommendation": "as 5.4 and the table of 0.2",
+   "cost": "wrong drift constants cost noise lines; wrong analyst constants move a status at the margin; unvalidated on registered data",
+   "depends_on": "none"
+  },
+  {
+   "id": "A12",
+   "who": "owner",
+   "question": "Edge windows excluded or included; last non-edge window kept with S7 tail 10 to 12 groups",
+   "recommendation": "edge windows excluded and listed; last window kept, bias stated",
+   "cost": "at most 2 of 72 windows per frequency (2.8 percent of airtime) out of aggregates; keeping the last window lowers its N1 by 4.0-4.8 points",
+   "depends_on": "none (Departures row: none)"
+  },
+  {
+   "id": "A13",
+   "who": "both",
+   "question": "Scope and rule if check C1 (spread) fails; SPREAD_MAX_S",
+   "recommendation": "void the frequency only if at least 2 cells or more than 20 percent fail, else flag and exclude the cell; 0.10 s; no amendment now",
+   "cost": "void on one cell would void a frequency; flag-only could let a failing clock go; 0.10 s trade-off between false voids and a missed 0.4 s drift",
+   "depends_on": "A3"
+  },
+  {
+   "id": "A14",
+   "who": "owner",
+   "question": "Live accept rule LA: top candidate only, isolated audit, no fallback",
+   "recommendation": "LA; rescues a separate reported unaccepted line",
+   "cost": "costs 0 of 757 accepts on Dec-4; fallback would accept an alternative whose margin belongs to another key; departs from protocol 7 (A-2)",
+   "depends_on": "A5"
+  },
+  {
+   "id": "A15",
+   "who": "owner",
+   "question": "May a frequency-block that stopped partial at the 3 h wall be re-analysed, how often, may the second report replace the first",
+   "recommendation": "once, idle machine, only if partial=true is the sole failure; both reports published, second never replaces first",
+   "cost": "no re-run: block stays NOT MEASURED; replace: post-data selection and an amendment",
+   "depends_on": "A2, A7"
+  },
+  {
+   "id": "L1",
+   "who": "both",
+   "question": "Conceal-only half on transform music",
+   "recommendation": "(a) C_TESTED needs 3 excerpts with fill_slots >= 12 else T-E trials; N_C_MIN = 20 else NOT_MEASURED with E verdicts printed beside",
+   "cost": "C half untested on pure-transform programmes; on TCX or HQ heavy music condition 2 will often read NOT_MEASURED; a lower N_C_MIN departs from protocol 6 (A-3)",
+   "depends_on": "L2, X3, L9; Departures A-3"
+  },
+  {
+   "id": "L2",
+   "who": "both",
+   "question": "Size of the estimator-alone half",
+   "recommendation": "rule RE, E_TARGET 10, 40 to 52 trials; plan amendment drafted in Appendix F (A-4)",
+   "cost": "E halves of 2 to 4 excerpts (power 0.70-0.87 strong, 0.45-0.60 weak); literal plan is 60 trials, 2 to 4 more minutes per sitting",
+   "depends_on": "L1; X6; L7; Appendix F"
+  },
+  {
+   "id": "L3",
+   "who": "both",
+   "question": "Development-panel reference and floor as substitute for a broadcast reference",
+   "recommendation": "yes, option A",
+   "cost": "validity only, not broadcast content; broadcast truth does not exist",
+   "depends_on": "L5; Departures A-5"
+  },
+  {
+   "id": "L4",
+   "who": "both",
+   "question": "One informed listener, a second listener, or more catch trials",
+   "recommendation": "single listener aware of hypotheses, never called blind; second listener only by owner decision, scored separately",
+   "cost": "arm identity audible; second listener costs a person-hour, never pooled",
+   "depends_on": "L11; Departures A-7"
+  },
+  {
+   "id": "L5",
+   "who": "owner",
+   "question": "Pilot on the development panel, one amendment of G1 G2 G3_MAX Q_S Q_R TOL, floor type, G2 value",
+   "recommendation": "pilot after freeze before listen-manifest.json and any registered render; one amendment; frame-loss floors Q_R 0.90 Q_S 0.80; G2 (4, 1)",
+   "cost": "about 10 minutes of owner time and the amendment cannot be repeated; no pilot leaves assumed-model values (honest pass 0.842) and a mis-set gate costs a repeat session",
+   "depends_on": "L3, X5"
+  },
+  {
+   "id": "L6",
+   "who": "owner",
+   "question": "Programme-slot reservation, P_MAX 6, sittings of 20 to 26 trials",
+   "recommendation": "as 6.5 and 9.1",
+   "cost": "reservation may leave a longer programme unused; larger P_MAX thins verdicts; longer sittings add trials",
+   "depends_on": "L2, L13"
+  },
+  {
+   "id": "L7",
+   "who": "owner",
+   "question": "Aggregation tolerance TOL",
+   "recommendation": "TOL = 1 (the agreed plan 8 text)",
+   "cost": "false fail 0.23 per half at n = 7 and 0.70 over six halves; TOL 2 departs from the agreed text",
+   "depends_on": "X6, L2"
+  },
+  {
+   "id": "L8",
+   "who": "both",
+   "question": "Arm S gated on M8 >= 5.0 for role-1 fill and role-2 and role-3 solved slots",
+   "recommendation": "gated by the wrapper",
+   "cost": "ungated S plays role-1 bytes the protocol does not license in M8LO groups (11 of 506 Dec-4)",
+   "depends_on": "X3, A14"
+  },
+  {
+   "id": "L9",
+   "who": "owner",
+   "question": "Session with fewer than 20 excerpts",
+   "recommendation": "NOT_MEASURED (protocol literal); supplementary session allowed",
+   "cost": "short supply can leave condition 2 unmeasured; an amendment would admit a smaller test",
+   "depends_on": "none"
+  },
+  {
+   "id": "L10",
+   "who": "owner",
+   "question": "Does condition 3 need a listening session on missing-group PLC and late groups",
+   "recommendation": "no, coverage numbers only",
+   "cost": "no audio of S3 S4 S6 S7 heard; yes means a second kit type, new selection rule and more trials by numbered amendment; the no departs from protocol 3 heading and plan 1 row 3 (Departures row missing, finding F2)",
+   "depends_on": "none"
+  },
+  {
+   "id": "L11",
+   "who": "owner",
+   "question": "Disposition of a FAIL and of a DISCARD",
+   "recommendation": "FAIL stands; one follow-up in all, new SALT and new excerpts, reason written first; none after a failed validity gate without owner decision; key custody per 9.7 (see finding F1)",
+   "cost": "re-listening, unlimited repeats and same-excerpt repeats are rejected; a coarse listener is not re-run unless the owner says so",
+   "depends_on": "L4, L5, X5"
+  },
+  {
+   "id": "L12",
+   "who": "Mythos",
+   "question": "Level-match E to S per excerpt (LR1)",
+   "recommendation": "match",
+   "cost": "S loses more often (stricter for S); without it E is about 11 dB quieter in 92 percent of dev windows and the E half is easy",
+   "depends_on": "L2"
+  },
+  {
+   "id": "L13",
+   "who": "owner",
+   "question": "One listening session over all registered blocks or one per night",
+   "recommendation": "one session, programmes never pooled across blocks or frequencies",
+   "cost": "per night each session needs 20 excerpts and supply is short; one session pools nights only in the excerpt count",
+   "depends_on": "A2"
+  },
+  {
+   "id": "R1",
+   "who": "owner",
+   "question": "Headline unit and tier thresholds for the role-1 audit",
+   "recommendation": "group-level tiers 299 and 59 with audit coverage 0.80, cluster line as sensitivity, correlation caveat beside every bound; spec-level change committed with the freeze (no frozen sentence)",
+   "cost": "Dec-4 merged bound 2.63 percent; cluster tier was unreachable on a carousel of about 100 texts (floor 2.8 to 3.2 percent)",
+   "depends_on": "R2, R3, R10, A2"
+  },
+  {
+   "id": "R2",
+   "who": "Mythos",
+   "question": "May the dictionary confirm D enter the headline",
+   "recommendation": "no, D supplementary with its share beside every bound",
+   "cost": "with D the Dec-4 group bound falls 2.63 to 1.93 percent while D is 26.94 percent of audited groups with 0.18-1.23 percent false-confirm",
+   "depends_on": "none"
+  },
+  {
+   "id": "R3",
+   "who": "owner",
+   "question": "Decision rule for default-on role-1 fill",
+   "recommendation": "RR as written: F >= 1 or H_g > 2.00 percent or FB4 gives RR1, else RR2, RR0 below n_crc 59; report sentence only, policy row unchanged",
+   "cost": "RR1 fires at zero failures for 59 <= n_crc <= 148 and on the Dec-4 merged row (2.63 percent); a positive acceptance at 1 percent needs 299 groups",
+   "depends_on": "R1, X4"
+  },
+  {
+   "id": "R5",
+   "who": "owner",
+   "question": "Is rule RF a conformance requirement and who builds receiver_m8.py",
+   "recommendation": "yes (protocol 7 already requires it); orchestrator builds it in stage 2; as_built sentence until then",
+   "cost": "M8LO groups (1.70-2.18 percent of accepted) lose role-1 fill and solved slots; not doing it leaves 8 of 34 audited M8LO keys wrong outside every bound",
+   "depends_on": "X3"
+  },
+  {
+   "id": "R6",
+   "who": "Mythos",
+   "question": "Is a single CRC-16 trial per record acceptable evidence",
+   "recommendation": "yes, with the grammar gate 3.10 and the planted control",
+   "cost": "refusing leaves the report descriptive only",
+   "depends_on": "none"
+  },
+  {
+   "id": "R8",
+   "who": "owner",
+   "question": "Live CRC gating of role-1 fill inside the replay",
+   "recommendation": "no",
+   "cost": "gating drops 6.16-19.54 percent (V and D) or 11.42-41.61 percent (V only) of M8HI role-1 words, needs later units, removed 0 observed failures",
+   "depends_on": "R5"
+  },
+  {
+   "id": "R9",
+   "who": "owner",
+   "question": "Run the optional Tier D reference labels",
+   "recommendation": "no new work",
+   "cost": "weakest source, ks[11] and ks[12] only, 2.6 percent failure on Dec-4 labels",
+   "depends_on": "none"
+  },
+  {
+   "id": "R10",
+   "who": "owner",
+   "question": "Pre-fixed gate numbers (grammar 90 percent and 30 crc_ok, cluster ratio 1.10, PLAUS -10, Tier C withdrawal 2.0 percent at n >= 100, flag rule)",
+   "recommendation": "keep as written",
+   "cost": "tighter limits risk withdrawing on noise (0.78 percent at n = 100); looser may read a collapse as keys",
+   "depends_on": "R1"
+  },
+  {
+   "id": "R11",
+   "who": "owner",
+   "question": "Report V as a count of CRC-witnessed role-0 keys",
+   "recommendation": "yes, a T9 line, no change of protocol claim",
+   "cost": "none beyond reading the line",
+   "depends_on": "none"
+  },
+  {
+   "id": "X1",
+   "who": "owner",
+   "question": "Owner of the deliverables no spec covers: protocol 7 role-0 codec-gate audit, condition-1 unnamed-slot count, role-0-as-hidden truth runner, protocol 3 3-point clause",
+   "recommendation": "ROLE1 4.5 for the codec gate (report only); the other three are stage-2 pieces of the orchestrator, the 3-point clause a report line reading not measured when no estimator-alone number exists",
+   "cost": "new code and tests (about 3 min compute for the gate); without an owner M1 lacks a protocol 7 deliverable and two plan rows; the gate is zero by construction among accepted groups, whether that satisfies protocol 7 is part of the decision",
+   "depends_on": "none"
+  },
+  {
+   "id": "X2",
+   "who": "Mythos",
+   "question": "Reading of hidden-role commits in protocol 3 when v3 solves roles 2 and 3",
+   "recommendation": "committer off, N3_committer = 0; N3_solved only as a sample over excerpt windows with a kit, outside every coverage sum",
+   "cost": "no compute; a stronger reading needs the hidden solver in the replay",
+   "depends_on": "none"
+  },
+  {
+   "id": "X3",
+   "who": "both",
+   "question": "Scope of the M8 gate: role-1 fill only or also role-2 and role-3 solved slots",
+   "recommendation": "both (rule RF) in receiver_m8.py without editing a pinned file; a dated receiver change, conformance not amendment",
+   "cost": "more slots concealed in M8LO groups (11 of 506 Dec-4); gating role 1 only fails T21, B13 and UT23",
+   "depends_on": "L8, R5"
+  },
+  {
+   "id": "X4",
+   "who": "owner",
+   "question": "Does the RR read-out rule change the shipped policy or arm S",
+   "recommendation": "no; report sentence only, arm S keeps role-1 fill in M8-usable groups",
+   "cost": "the Dec-4 merged row would fire RR1 while arm S plays fill; the alternative builds S with fill off and runs ROLE1 before the kit",
+   "depends_on": "R3"
+  },
+  {
+   "id": "X5",
+   "who": "both",
+   "question": "Gates G1 and G3 relax the literal wording of protocol 2 and plan 8; G2 as a sanity line",
+   "recommendation": "G1 7 of 8 with 3 per kind, G3 at most one preferred pair of six, G2 (4, 1) sanity; literal alternative stated",
+   "cost": "literal gives honest pass 0.443 instead of 0.842; tolerances let a slightly coarse listener pass (G1 passes a coin-flipper 0.035)",
+   "depends_on": "L5, L11; Departures A-6"
+  },
+  {
+   "id": "X6",
+   "who": "owner",
+   "question": "Aggregate per excerpt or per trial",
+   "recommendation": "per excerpt by construction",
+   "cost": "per trial doubles the weight of two-trial excerpts; per excerpt gives fewer units (n of 1 to 7 per half)",
+   "depends_on": "L7, L2"
+  },
+  {
+   "id": "X7",
+   "who": "owner",
+   "question": "Disk and schedule",
+   "recommendation": "analysis driver refuses below 6 GB free on OUT; listening generator refuses below 15 GB and uses temporary memory-mapped span decodes; a block is analysed after later recorders stop or after packing; pack night 1 before the night-2 analysis",
+   "cost": "without it 10.6 GB remain after both blocks are analysed (watcher alert at 10 GB); costs the owner a packing step",
+   "depends_on": "A7"
+  }
+ ],
+ "owner_needed": [
+  "A5 and A14 (amendment requests A-1 and A-2, protocol 7): recommendation do not transfer the 0.17 percent bound and freeze rule LA with rescue as a separate unaccepted line; cost: the live gate carries no error bound until the registered capture measures one",
+  "L1 (A-3): recommendation drop S-vs-C trials of programmes without 3 informative excerpts and read NOT_MEASURED below N_C_MIN = 20; cost: condition 2 will often read NOT_MEASURED on TCX or HQ heavy music while the E half is still printed",
+  "L2 (A-4, plan 8 amendment drafted in Appendix F): recommendation rule RE with about 10 estimator-alone trials, 40 to 52 trials in all; cost: E halves of 2 to 4 excerpts have limited power; the literal plan is 60 trials",
+  "L3 (A-5), X5 (A-6), L4 (A-7): recommendation accept the development-panel validity trials, the G1 7-of-8 and G3 one-of-six tolerances and a single informed listener never called blind; cost: validity is on development material, a slightly coarse listener can pass, arm identity is audible",
+  "L10 (needs a Departures row, finding F2): recommendation no condition-3 listening session, coverage numbers only; cost: no audio of missing-group PLC or late groups is heard, and it departs from the listening-check wording of protocol 3 and plan 1",
+  "L5: recommendation one pilot on the development panel after the freeze and before any registered render, one numbered amendment of the gate values; cost: about 10 minutes of owner time and the amendment cannot be repeated",
+  "X3 with R5 and L8 (one decision): recommendation gate role-1 fill and role-2 and role-3 solved slots on M8 >= 5.0 in receiver_m8.py as a dated receiver change; cost: 11 of 506 Dec-4 groups lose fill and solved slots, and the wrapper is the orchestrator's stage-2 code",
+  "R1: recommendation group-level tiers 299 and 59 with coverage 0.80 committed with the freeze, cluster line as sensitivity; cost: the headline is a group bound with a correlation caveat (Dec-4 merged 2.63 percent)",
+  "A2: recommendation every committed block listed, not-measured frequency-blocks contribute nothing, counts per frequency; cost: a bad block removes its share of a frequency and cannot be dropped after numbers are seen",
+  "X7: recommendation 6 GB and 15 GB free-space refusals and pack night 1 before the night-2 analysis; cost: one packing step for the owner between the nights",
+  "X1: recommendation ROLE1 4.5 report-only role-0 gate and orchestrator ownership of the other three pieces; cost: the owner must say whether a gate that is zero by construction satisfies the protocol 7 audit sentence",
+  "Bounded confirmations at sign-off: L9 (NOT_MEASURED below 20 excerpts, protocol literal), L11 (FAIL stands, one follow-up, key custody per finding F1), L13 (one session over all blocks), R3 (RR report sentence only, fires at zero failures for 59 to 148 groups), and the owner reading of the idle-provenance sentence in finding F3",
+  "The seven amendment requests (A-1 to A-7, A-8 if finding F2 is accepted) must be approved or declined and committed as numbered amendments with their commit ids before the freeze commit and before any registered block is opened; none blocks stage 2"
+ ],
+ "default_ok": [
+  "A1: literal D, cutoff t_ref + 4000 ms (owner-confirmed D); cost: a group arriving in the last 0.5 s counts as keyed in time, 0 such groups on Dec-4",
+  "A3: the rule stands, no clock check before the analysis pieces are committed; cost: a clock problem is found at analysis time, re-analysis of night 1 about 45 min",
+  "A4: label_caveat in every music cell (Mythos); cost: none on numbers, the caveat prevents overstating music reception",
+  "A6 and R7: M8 threshold 5.0 = ACCEPT_MARGIN, the frozen module constant; cost: 11 of 506 Dec-4 groups M8LO, lowering to 2.5 would need 299 groups to bound",
+  "A7: never analyse while recorders run; cost: wait up to a few hours after the recorders stop",
+  "A8: solver context R_complete (Mythos); cost: switching is one dry-run rerun, no Dec-4 accept change expected",
+  "A9: N1 over airtime with N1_rec beside; cost: none in work, Dec-4 0.368 versus 0.410",
+  "A10: per-word-class N1 kept as labelled imputed (Mythos); cost: needs the check C11 caveat",
+  "A11: drift and analyst constants as 5.4 and 0.2; cost: noise lines or a status moved at the margin, no key number changes",
+  "A12: edge windows excluded and listed, last window kept with its S7 tail; cost: at most 2 of 72 windows (2.8 percent of airtime) missing from aggregate rows",
+  "A13: void a frequency only if at least 2 cells or more than 20 percent fail, SPREAD_MAX_S 0.10 s; cost: a failing clock model could go on if the clauses are too loose",
+  "A15: one re-analysis after the 3 h stop on an idle machine, second report never replaces the first; cost: a partial block stays NOT MEASURED if the owner declines",
+  "R2: dictionary D stays out of the headline (Mythos); cost: the Dec-4 bound stays 2.63 percent instead of 1.93",
+  "R6: single CRC-16 trial per record with grammar gate and planted control (Mythos); cost: refusing would leave the report descriptive",
+  "R8: no live CRC gating of role-1 fill; cost: gating would drop 6 to 42 percent of M8HI role-1 words and removed 0 observed failures",
+  "R9: no Tier D reference-label work; cost: the weakest source is not used",
+  "R10: gate numbers as written; cost: tighter limits risk withdrawing on noise at small n",
+  "R11: V count reported as a T9 line; cost: none",
+  "L6: slot reservation, P_MAX 6, sittings of 20 to 26 trials; cost: a longer programme may go unused, thinner verdicts at larger P_MAX",
+  "L7: TOL = 1, the agreed plan 8 text; cost: false fail 0.23 per half at n = 7",
+  "L12: level-match E to S (Mythos); cost: S loses more often, stricter for S",
+  "X2: committer off, N3_committer = 0, N3_solved only a sample over excerpt windows with a kit (Mythos); cost: no hidden-role solver in the replay",
+  "X4: RR is a report sentence only, arm S keeps role-1 fill in M8-usable groups; cost: the Dec-4 merged row fires RR1 while arm S plays fill",
+  "X6: aggregate per excerpt by construction; cost: fewer units, n of 1 to 7 per half"
+ ],
+ "build_order": [
+  "Step 0 (text, parallel with step 1, before the freeze): apply findings F1 and F2 and the minor edits F3 to F9, re-pin spec_sha256 in the fixtures and refresh the three MANIFEST.json files; gate: scripts check4-6 (C-10, A2 sentence), check22 (markers at first use), check13 (pins) and check20 (manifests) rerun clean, and no new conflict between D3-9 and 9.7",
+  "Step 1 (ANALYSIS clock, arrival, merge, context): clock map, strace parser, counter clock and windows, admission boundary, first-copy-wins merge, context rule, cold-pass states, edge windows and S7 tail, outlier and Kd fallbacks; gate: T1 T2 T3 T4 T5 T6 T15 T19 T23 T24 green",
+  "Step 2 (keys and rule LA): isolated top-candidate audit, keys npz fields choice alt_choice rescue, units npz and sidecar, mixed_rx column; gate: T7 T17 T20 green, and ROLE1 TS12 and TS16 read the same fixture",
+  "Step 3 (receiver_m8.py wrapper, rules RF and LA, before coverage): gate: ANALYSIS T21, LISTEN B13 and UT23 green; the pin row of 3.5 stays empty until the freeze pin script fills it",
+  "Step 4 (taxonomy, word accounting, three numbers, drift, checks C1-C13): gate: T8 T9 T10 T13 green and the Dec-4 dry run T12 reproduces the cited fixtures byte-equal",
+  "Step 5 (driver, determinism, report.json, session manifest, aggregation, 3 h partial path): gate: T11 T16 T18 T22 T25 T26 T27 green, and ROLE1 TS14 TS16 TS17 and LISTEN B15 refuse the same planted valid=false and partial=true frequency-blocks",
+  "Step 6 (ROLE1 audit): CRC truth statuses, strata M8HI M8LO idle, group bound and tiers 299 and 59, RR sentence, role-0 codec gate 4.5; gate: TS1-TS25 green including TS11 TS12 TS19 TS21 and the Dec-4 H_g 2.63 reproduction, run with rf_gate as_built until step 3 is pinned",
+  "Step 7 (orchestrator stage-2 pieces): start_block.sh registry line and the session-manifest builder refusal (A15 and D3-10), condition-1 unnamed-slot counter, role-0-as-hidden truth runner, 3-point clause line (X1); gate: T26 registry refusal test plus new tests for the counter and the clause line",
+  "Step 8 (LISTEN generator in phases select, render, kit, score): gate per phase UT1-UT24 and B1-B18 on fixtures (B14 and UT22 import closure, B16 and B17 custody order, UT12 session line, UT24 attempts), FC checks unchanged, no wav or flac under a tracked directory (B11)",
+  "Step 9 (owner sign-off and freeze): approve or decline A-1 to A-7 (and A-8), commit them as numbered amendments, run the one pin script that fills receiver_m8.py rows in the three tables and pins.json, freeze commit, then the pilot on development material and Amendment 1 before listen-manifest.json and any registered render (B16); gate: owner sign-off and a clean full dry run from the freeze commit (T12, TS17, LISTEN dry run)",
+  "Step 10 (stage 3): registered capture, analysis after the recorders of later blocks stop, ROLE1 audit with rf_gate gated, listening session, report"
+ ],
+ "g_closed": [
+  "G1 rescue and alt_choice fields: closed; ANALYSIS 3.6 item 4, ROLE1 1.2 and TS12 and LISTEN 2.4 state choice in {0,-1}, alt_choice int16, rescue uint8 with the same formula; legacy_choice refusal in all three; Dec-4 feasibility sentence restated",
+  "G2 mixed_rx definition: closed; complete_in and not complete at any single site alone, required column, refusal missing_column_mixed_rx in all three",
+  "G3 block validity consequence: closed; identical A2 sentence (per frequency-block, NOT MEASURED, n of m blocks), ROLE1 TS14 and LISTEN B15 refuse valid_false and partial",
+  "G4 EVS_dec_traced pin: closed; INFO only in ANALYSIS 6.5, ROLE1 3.12 seven rows with traced_decoder_changed of that audit alone, LISTEN keeps its own closed pin set",
+  "G5 CONDITION2_LISTEN with under-sampled conceal-only half: closed; LISTEN 11.6 NOT_MEASURED (conceal-only half under-sampled: n informative of N_C_MIN) at N_C_MIN = 20, B15 and UT12",
+  "G6 Departures from frozen text: closed in form, 10 rows each with a real frozen quotation (script check9), but no row for L10 (finding F2)",
+  "G7 3-point clause and unowned deliverables: closed; ANALYSIS 0.6 and X1 name four deliverables, ROLE1 4.5 owns the codec gate, X1 rows agree",
+  "G8 condition 5 counts per frequency: closed; ANALYSIS 4.9 item 6 and ROLE1 line 300",
+  "G9 LISTEN S7 tail 8 to 10: closed; 10 to 12 groups (10 with an 8 s guard, 12 with a 10 s guard)",
+  "G10 ROLE1 last one or two groups: closed; 10 to 12 groups at ROLE1 lines 340-342",
+  "G11 ROLE1 T8 caption: closed; label_caveat byte-identical in all three, windows_qualified and windows_total defined",
+  "G12 receiver_m8.py pin row cited as 3.1: closed; ANALYSIS and LISTEN cite 3.5",
+  "G13 manifest file names: closed; full names session-manifest.json and listen-manifest.json at every use",
+  "G14 R7 who: closed; both in ROLE1 R7 and ANALYSIS A6",
+  "G15 LISTEN A5 row and marker: closed; Appendix E second table row A5 with marker at first use",
+  "G16 N3_solved sourcing: closed; sample over excerpt windows with a kit, n solved of n eligible, outside every coverage sum, key listen.n3_solved_sample",
+  "G17 plan 8 committed files: closed in text (Appendix F.6 lists generator-committed files by name, answers CSV the only listener input); residue: A-4 Departures row lacks the plan 8 repository sentence (finding F4)",
+  "G18 markers at first use: closed; script check22 finds no id used before its marker outside naming-convention paragraphs",
+  "G19 id namespaces: closed; tier A1-A3, refusal R, check C and contract C-k conventions stated in ANALYSIS 0.7, ROLE1 and LISTEN; nit in LISTEN Appendix E wording (finding F8)"
+ ],
+ "evidence_file": "/tmp/claude-0/s/620788846405/scratchpad/crosscheck-1d/evidence-stage1d.txt"
+}

@@ -18,16 +18,145 @@
   "x_cons": 2
  },
  "accepted": 506,
+ "accepted_choice0": 506,
+ "choice0_not_accepted": 42,
+ "choice_counts": {
+  "-1": 4,
+  "0": 548
+ },
+ "choice_gt0_rows": 0,
+ "choice_minus1_rows": [
+  {
+   "alt_choice": -1,
+   "counter": 44406142,
+   "margin5": 0.973311185836792
+  },
+  {
+   "alt_choice": -1,
+   "counter": 44406809,
+   "margin5": 0.2973693013191223
+  },
+  {
+   "alt_choice": -1,
+   "counter": 44407005,
+   "margin5": 0.36270591616630554
+  },
+  {
+   "alt_choice": 3,
+   "counter": 44407245,
+   "margin5": 0.043829113245010376
+  }
+ ],
  "cov_pct_up": 59.2,
- "description": "DRY-1 (spec 6.11): fixture-based dry run through the npz interface. A block output for frequency 6140 (keys_6140.npz, units_6140.npz, units_6140.json, report.json) is built in a temporary directory in the dtypes of ANALYSIS-SPEC 6.2 from inputs_dec4merged.csv and modes_dec4merged.csv (synthetic fields: margin5 = max(margin8, 5.0), all groups accepted, t_complete_ns = T(c) + 3.7 s, prev_used false), read back with the casts of spec 3.1 and audited. status_mismatches_vs_status_csv counts groups whose status or cluster differs from status_dec4merged.csv. No real replay output was used: none exists at this revision.",
+ "description": "DRY-1 (spec 6.11, test TS17), revision 3: fixture-based dry run through the npz interface. A block output for frequency 6140 (keys_6140.npz with counters, ks, accepted, margin5, margin8, choice, alt_choice, rescue, t_complete_ns and prev_used; units_6140.npz; units_6140.json; groups_6140.csv with counter, prov, margin5, margin8, choice, accepted, alt_choice, rescue, mixed_rx; report.json) is built in a temporary directory, in the dtypes of ANALYSIS-SPEC 6.2, from keys_dec4merged.csv (the real replay fields of the 552 complete groups of the merged Dec-4 pair, including choice, alt_choice, rescue and mixed_rx), inputs_dec4merged.csv and modes_dec4merged.csv (506 accepted groups, 1518 unit rows; synthetic: t_complete_ns = T(c) + 3.7 s, prev_used false, prov text, empty pins). It is read back with the prototype reader of spec 3.1 and the audit and T3 are run. input_refusals_prototype_reader holds the refusals and anomalies that the prototype reader gives on mutated copies of that block (legacy_choice, missing_column_<name>, margin8_missing, valid_false, partial, units_incomplete, counter_overlap, rescue_field_mismatch, and the padding rule); the prototype reader is not the stage-2 code, and the run-level refusals, exit codes and role1_refusal.json are not exercised.",
+ "groups_columns": [
+  "counter",
+  "prov",
+  "margin5",
+  "margin8",
+  "choice",
+  "accepted",
+  "alt_choice",
+  "rescue",
+  "mixed_rx"
+ ],
+ "groups_rows": 552,
+ "input_refusals_prototype_reader": {
+  "accepted_true_with_choice_minus1": [
+   "NOT MEASURED",
+   [
+    "legacy_choice"
+   ]
+  ],
+  "choice_2_in_an_accepted_row": [
+   "NOT MEASURED",
+   [
+    "legacy_choice"
+   ]
+  ],
+  "groups_without_mixed_rx": [
+   "NOT MEASURED",
+   [
+    "missing_column_mixed_rx"
+   ]
+  ],
+  "groups_without_rescue_and_mixed_rx": [
+   "NOT MEASURED",
+   [
+    "missing_column_rescue",
+    "missing_column_mixed_rx"
+   ]
+  ],
+  "keys_without_margin8": [
+   "NOT MEASURED",
+   [
+    "margin8_missing"
+   ]
+  ],
+  "report_partial_true": [
+   "NOT MEASURED",
+   [
+    "partial"
+   ]
+  ],
+  "report_valid_false": [
+   "NOT MEASURED",
+   [
+    "valid_false"
+   ]
+  ],
+  "stored_rescue_1_where_rule_gives_0": {
+   "anomaly_rescue_field_mismatch": [
+    44406093
+   ],
+   "stored_count": 1
+  },
+  "two_blocks_counters_ascending_and_unique": {
+   "overlap": [],
+   "reason": null
+  },
+  "two_blocks_with_overlapping_counters": {
+   "overlap": [
+    44406833,
+    44406834,
+    44406835,
+    44406836,
+    44406837,
+    44406838
+   ],
+   "reason": "counter_overlap"
+  },
+  "units_missing_phase_of_an_accepted_group": {
+   "counters": [
+    44406098
+   ],
+   "reason": "units_incomplete"
+  },
+  "units_row_without_keys_row_padding": {
+   "accepted_after_padding": false,
+   "accepted_total_unchanged": true,
+   "in_block_table": false,
+   "keys_rows": 552,
+   "padded_counter": 99999999,
+   "union_counters": 553,
+   "units_incomplete": []
+  }
+ },
+ "keys_rows": 552,
+ "mixed_rx_count": 1,
+ "mixed_rx_counters": [
+  44406706
+ ],
  "npz_dtypes_keys": {
   "accepted": "bool",
+  "alt_choice": "int16",
   "choice": "int16",
   "counters": "uint32",
   "ks": "uint8",
   "margin5": "float32",
   "margin8": "float32",
   "prev_used": "bool",
+  "rescue": "uint8",
   "t_complete_ns": "int64"
  },
  "npz_dtypes_units": {
@@ -37,9 +166,14 @@
   "in_time": "bool",
   "phases": "uint8"
  },
+ "rescue_field_mismatch_npz_vs_groups_csv": [],
+ "rescue_field_mismatch_npz_vs_rule": [],
+ "rescue_recomputed": 0,
+ "rescue_stored": 0,
  "status_mismatches_vs_status_csv": 0,
  "t3_r1_acelp_words": {
   "M8HI": 7263,
   "M8LO": 161
- }
+ },
+ "units_rows": 1518
 }
