@@ -41,7 +41,14 @@ The rule does not say whether nearness is counted in absolute time or in time of
 - **Absolute time:** for every hour from 16:05 UTC today the nearest round is round 4 (0.00), so nothing is placed tonight.
   For 08:55 UTC tomorrow round 4 (17 h earlier) is nearer than round 3 (24 h earlier), so nothing is placed then either.
 
-Which reading governs changes what is registered. This note does not decide it; the owner is asked. No second block has
-been started.
+Which reading governs changes what is registered, so the owner was asked (2026-12-06, about 16:05 UTC).
 
-This note records a placement question only and enters no reported number.
+## Decision (owner, 2026-12-06, in answer to the question above)
+
+The owner chose the time-of-day reading: block 2 is placed on the hours of round 2 and starts tonight. Block 2: START
+2026-12-06T20:45:00Z, END 23:55 UTC (3 h 10 min, about 9 GB), block id 20261206T204500Z, output directory
+`work/m1-blocks/20261206T204500Z` (gitignored), started by `start_block.sh`, which writes the block record and the registry
+line. Both bands and both sites are recorded regardless. The owner also decided that the build workers are paused while
+the recorders run (decision A7 in its strict form); they resume when the block has ended.
+
+This note records a placement decision only and enters no reported number.
