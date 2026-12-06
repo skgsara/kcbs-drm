@@ -177,3 +177,25 @@ Written after the sections above. Nothing here changes a registered result; no s
 - **Disk:** 45 GB free before block 1 (about 17 GB for six hours); two blocks fit, a second night needs packing or
   removal of block 1 first. A data-branch pack of that size is not possible on GitHub as raw IQ: the pack format is the
   owner's call, asked when a night has data to pack.
+
+## Addendum 2026-12-06, 15:00 UTC: block 1 finished and packed
+
+- **Block 1 (`20261206T085500Z`) ended 14:55:00 UTC; every recorder stopped, no cell open.** Record, with the numbers per channel
+  and the causes of the gaps: `examples/dec05/m1-capture/results/session/block-20261206T085500Z-record.md`. In short: a
+  container restart cost all four channels 1,394 s (11:24:16Z to 11:47:28Z; my watcher had reached its two-hour cap and had
+  not been replaced, and the container is reclaimed when no background task runs); Edogawa dropped every connection
+  from 13:29:17Z to 13:50:28Z; JL1EDU lost about two minutes at five of the 20-minute boundaries. Recorded: JL1EDU about
+  89 to 90 % of the planned 21,600 s, Edogawa about 86.5 %.
+- **Owner decisions today (genuine messages):** "Resume" (restart block 1 with the original START and END); "You can pack and you
+  decide for format and branch". Still unanswered: a second block tonight (about 15:10 to 21:10 UTC; default no) and whether the
+  build may run at lowest priority while recorders run (moot now: no recorder runs).
+- **Data branch `data-dec06-m1-block1`** (orphan), head `71d8721533adc6ac9f6e5095402b9acac3c38e3e`: all 308 cells, lossless FLAC, about
+  11.1 GB, layout of `data-dec04-capture`; verified path by path and size by size against the stage manifests, and three cells
+  restored from GitHub byte for byte. The repository was about 10.8 GiB before it. Tools: `pack_block.py`, `push_stage.py`
+  (two verification rounds; see the record). To restore on a new container: fetch only that branch by name, run
+  `restore.py` per cell, put the `.wav`, `.wav.json` and `.wav.timing.csv` into `work/m1-blocks/20261206T085500Z/`.
+  `work/data-dec06-m1-block1` still holds the local stage (about 11 GB, `.git` only); delete it when the disk is needed.
+- **Watcher lesson:** a `run_in_background` or `Monitor` command is capped (2 h and 30 min); the watcher must be re-armed on each expiry,
+  and `watch.sh` now counts the record loops as well as the recorders (a 8 s hole between cells gave a false alarm).
+- **Build lanes resumed at 14:56 UTC** (lane A from step 4b, lane B from the step 7 verification); results and commits follow.
+  Nothing is frozen; no analysis of block 1 yet.
