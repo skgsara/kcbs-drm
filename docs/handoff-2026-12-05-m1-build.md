@@ -149,3 +149,31 @@ Written after the sections above. Nothing here changes a registered result; no s
   and the first look at a registered block wait for the answers. Stage 2 (the build of the analysis pieces) does not.
 - **Still pending:** scout rounds 3 and 4 (about 08:30 UTC), the registered block, the stage-2 build, the data-branch
   pack go-ahead at the start of a night with data.
+
+## Addendum (2026-12-06, 09:00 UTC): decisions answered, stage-2 build under way, registered block 1 recording
+
+- **Owner answer.** "All recommended" (2026-12-06): amendments A-1 to A-8 are in
+  [`M1-amendments-2026-12-06.md`](M1-amendments-2026-12-06.md); the plan lists the go-aheads as covered (section 10, item 6).
+- **Stage 2 (analysis pieces), accepted by independent re-verification and committed:** steps 1 to 3 (clock, arrival,
+  merge, context; keys and rule LA; `receiver_m8.py`), step 4a (taxonomy, word accounting, three numbers, coverage rows),
+  step 6 (`role1_audit.py`). Records: `examples/dec05/m1-capture/spec-reviews/stage2-steps1-3-review.md`,
+  `stage2-step4a-review.md`, `stage2-step6-review.md`; each lists the spec issues for the freeze commit. **Not yet built or
+  not yet verified:** step 4b (drift log and checks C1-C13), 4c (replay glue and the Dec-4 dry run T12), 5a (driver,
+  `report.json`), 5b (session manifest, aggregation), step 7 (builder snapshot committed as WIP (unreviewed), verifier did
+  not report), step 8 (LISTEN generator: select, render, kit, score). Nothing is frozen.
+- **Build lanes are paused while recorders run** (owner decision A7: never analyse while a recorder runs; I extended it
+  to heavy test runs). Resume with the scripts in the session scratchpad
+  (`/tmp/claude-0/s/620788846405/scratchpad/stage2/wf-steps-4-8.js`, lanes A and B, `resumeFromRunId` wf_cb0ea6bc-6d4 and
+  wf_37dc27b2-c3c); if the scratchpad is gone, rebuild the lanes from the unit list in this addendum.
+- **Scout round 3** (08:30-08:40 UTC, `results/scout-r3.csv`, development data): DRM locked on all four channels; time-weighted
+  data-unit share 0.99 (Edogawa 6140), 0.89 (JL1EDU 6140), 0.89 (Edogawa 3205), 0.26 (JL1EDU 3205); the clear mode-byte
+  words are mostly HQ and TCX20 on both bands, that is, a music-heavy programme. Round 4 is not run (see
+  `results/placement-block1-2026-12-06.md`); 30 of the 40 scout minutes were used.
+- **Registered block 1: `20261206T085500Z`, 08:55:00 to 14:55:00 UTC**, directory `work/m1-blocks/20261206T085500Z`
+  (gitignored), started 08:55:16Z by `start_block.sh`, registry line committed (`results/session/recorded-blocks.txt`).
+  A background watcher and check-ins at about 11:00, 13:00 and 15:00 UTC are scheduled. **Nothing from block 1 may be
+  mode-mixed, decoded or analysed before the analysis pieces are committed and the freeze commit exists** (plan section 9);
+  the file sizes and receipts are the only things looked at.
+- **Disk:** 45 GB free before block 1 (about 17 GB for six hours); two blocks fit, a second night needs packing or
+  removal of block 1 first. A data-branch pack of that size is not possible on GitHub as raw IQ: the pack format is the
+  owner's call, asked when a night has data to pack.
