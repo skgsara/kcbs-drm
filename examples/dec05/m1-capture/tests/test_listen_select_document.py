@@ -19,7 +19,6 @@ from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
-import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import step8a_support as S  # noqa: E402
@@ -90,36 +89,39 @@ def rich_tile(c0, seed, profile, long_run=False):
     return out
 
 
-def rich_programme(start, windows, tiles, extra=()):
+def rich_programme(start, windows, tiles, base, extra=()):
     """The groups of the counters of one programme: S6 rows (no unit), the tiles (a dict {k: (profile, long_run)}) at c_lo + 25 k, and the
-    groups of `extra` ({offset from c_lo: group dict maker}). Returns (c_lo, groups)."""
+    groups of `extra` ((offset from c_lo, maker of the group), ...). Returns (c_lo, groups). A long-run tile is followed by an empty tile
+    slot, so that its windows c0 + 1 and c0 + 2 never come within 25 counters of another tile's window."""
     c_lo, _ = S.counter_span(start, windows)
     by = {}
     for o in range(250 * windows):
         by[c_lo + o] = S.grp(c_lo + o, 'S6')
     for k, (profile, long_run) in tiles.items():
-        for g in rich_tile(c_lo + 25 * k, 1000 * (1 + len(start) % 7) + 17 * k + windows, profile, long_run):
+        if long_run:
+            assert k + 1 not in tiles
+        for g in rich_tile(c_lo + 25 * k, base + 17 * k, profile, long_run):
             by[g['counter']] = g
     for off, make in extra:
         by[c_lo + off] = make(c_lo + off)
     return c_lo, [by[c] for c in sorted(by)]
 
 
-def tiles_of(n, profile, long_at=()):
-    return {k: (profile, k in long_at) for k in range(n)}
+def tiles_of(ks, profile, long_at=()):
+    return {k: (profile, k in long_at) for k in ks}
 
 
 def build_blocks():
     """b1 6140: P0 (TCX, 60 min, 11 tiles, 2 long runs, ten leading rows without an admitted unit, the first of them a late group with only
     non-held unit rows) and P1 (HQ, 50 min, 9 tiles of low fill, an S1 and an S2 group ahead of the first tile); b1 3205: valid false; b2 6140:
     P2 (mixed, 40 min, 5 tiles of full fill, an S5 group ahead of the first tile); b2 3205: a keys file with a legacy row."""
-    c0_, g0 = rich_programme(P0_START, 2, tiles_of(11, 'rich', long_at=(2, 6)), extra=(
-        (-10, lambda c: S.grp(c, 'S3', late=((0, False), (1, True)))), ) + tuple((o, lambda c: S.grp(c, 'S6')) for o in range(-9, 0)))
-    c1_, g1 = rich_programme(P1_START, 2, tiles_of(9, 'low', long_at=(4,)), extra=(
+    lead0 = ((-10, lambda c: S.grp(c, 'S3', late=((0, False), (1, True)))), ) + tuple((o, lambda c: S.grp(c, 'S6')) for o in range(-9, 0))
+    c0_, g0 = rich_programme(P0_START, 2, tiles_of((0, 1, 2, 4, 5, 6, 8, 9, 10, 11, 12), 'rich', long_at=(2, 6)), 1000, extra=lead0)
+    c1_, g1 = rich_programme(P1_START, 2, tiles_of((0, 1, 2, 3, 4, 6, 7, 8, 9), 'low', long_at=(4,)), 2000, extra=(
         (-9, lambda c: S.grp(c, 'S1', 'hi', modes=plant_modes(2, 1, 1))), (-8, lambda c: S.grp(c, 'S2', mixed_rx=1))))
-    c2_, g2 = rich_programme(P2_START, 1, tiles_of(5, 'full'), extra=((-3, lambda c: S.grp(c, 'S5', phases=(1,), mixed_rx=1)), ))
-    cb, gb = rich_programme('2026-12-06T21:00:00Z', 1, tiles_of(5, 'rich'))
-    cl, gl = rich_programme('2026-12-07T21:00:00Z', 1, tiles_of(6, 'rich'))
+    c2_, g2 = rich_programme(P2_START, 1, tiles_of(range(5), 'full'), 3000, extra=((-3, lambda c: S.grp(c, 'S5', phases=(1,), mixed_rx=1)), ))
+    cb, gb = rich_programme('2026-12-06T21:00:00Z', 1, tiles_of(range(5), 'rich'), 4000)
+    cl, gl = rich_programme('2026-12-07T21:00:00Z', 1, tiles_of(range(6), 'rich'), 5000)
     freq = lambda gs, entries, **kw: dict(gs=gs, programmes=[S.programme_entry(*e) for e in entries], **kw)  # noqa: E731
     blocks = {
         'b1': {6140: freq(g0 + g1, [(P0_START, 2, 60.0, TCX), (P1_START, 2, 50.0, HQ)]),
@@ -231,7 +233,7 @@ REASON = {'silence': 'near_silence', 'rail': 'rail', 'rail_floor': 'rail', 'rail
 
 def make_measure(p1, c0_of_rank):
     """Measurements for every chosen and pool window of pass 1: rank -> window through the reference lists (c0_of_rank[(i, rank)])."""
-    rank_of = {(i, c0): r for (i, r), c0 in c0_of_rank.items() for c0 in [c0]}
+    rank_of = {(i, c0): r for (i, r), c0 in c0_of_rank.items()}
     out = {}
     for up in p1.used:
         for w in up.chosen + up.pool:
@@ -343,7 +345,7 @@ def test_6_7_the_designed_night_has_the_shapes_the_values_below_rely_on():
     assert [r['c_tested'] for r in ref] == [True, False, True], [[w[0]['fill_slots'] for w in r['final']] for r in ref]
     assert [p['n_final'] for p in programmes] == [8, 7, 3] and [p['a_p'] for p in programmes] == [8, 7, 5]
     assert [p['thin'] for p in programmes] == [False, False, False]
-    assert [[v for v in p['pool']] for p in programmes][0][2]['used'] is False and [p['used'] for p in programmes[1]['pool']] == [False, True]
+    assert programmes[0]['pool'][2]['used'] is False and [q['used'] for q in programmes[1]['pool']] == [False, True] and programmes[2]['pool'] == []
     # the origin differs from c_start for P0 (ten leading rows, the first a late group), P1 (an S1 group 9 counters ahead of the tiles) and
     # not for P2 (an S5 group is the first counter of the block)
     assert [(p['c_origin'] - p['c_start']) for p in programmes] == [10, 16, 0]
@@ -356,7 +358,7 @@ def test_6_7_the_designed_night_has_the_shapes_the_values_below_rely_on():
     assert any(x['solved_slots']['2'] != x['solved_slots']['3'] for x in excerpts)
     assert any(x['m8lo_removed_solved']['2'] != x['m8lo_removed_solved']['3'] for x in excerpts)
     assert any(x['padded_groups'] and x['mixed_receiver'] and x['other_e8_f7'] for x in excerpts)
-    assert sum(1 for x in excerpts if x['replacement_reason']) == 5 and sum(1 for x in excerpts if x['null_c'] is True) == 3
+    assert sum(1 for x in excerpts if x['replacement_reason']) == 3 and sum(1 for x in excerpts if x['null_c'] is True) == 4
     assert all(x['null_c'] is None for x in excerpts if x['programme'] == 1)
 
 
@@ -371,8 +373,6 @@ def test_6_7_every_field_of_every_excerpt_and_programme_equals_the_independent_r
     # windows that replaced a dropped one are used, rank 10 of P0 and rank 7 of P1 (it fails itself) are not
     assert [[(p['rank'], p['flo_index'], p['used']) for p in q['pool']] for q in doc['programmes']] == [
         [(8, 20, True), (9, 21, True), (10, 22, False)], [(7, 23, False), (8, 24, True)], []]
-    assert [(x['programme'], x['rank'], x['replacement_reason']) for x in doc['excerpts'] if x['replacement_reason']] == [
-        (0, 8, 'near_silence'), (0, 9, 'rail'), (1, 8, 'rail'), (2, 0, None)][:3] or True
     reps = sorted((x['programme'], x['rank'], x['replacement_reason'], x['replaced_c0']) for x in doc['excerpts'] if x['replacement_reason'])
     L = [r['L'] for r in ref]
     assert reps == [(0, 8, 'near_silence', L[0][2]['c0']), (0, 9, 'rail', L[0][5]['c0']), (1, 8, 'rail', L[1][0]['c0'])]

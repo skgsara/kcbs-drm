@@ -7,7 +7,10 @@ What lives here
     repository that tracks the block manifests, session-manifest.json and listen-manifest.json (the tracked-and-unchanged checks of
     2.2 item 2 read git; nothing here touches the real repository);
   * the "tile" programme: 25-group tiles of which the first 8 are one eligible window and the rest are S6 rows, so that the number
-    of selectable windows of a programme (n_p) and the gap and fill of each are fixed by construction.
+    of selectable windows of a programme (n_p) and the gap and fill of each are fixed by construction;
+  * rows of units_<kHz>.npz that are not held (a group's `late` rows: a copy after the cutoff, or dropped by a conflict), which real
+    data has and the generator must ignore (2.3, 7.1), and mutators of the written units file and groups csv (units_held, units_drop_row,
+    csv_set) that keep the sidecar consistent, so that only the cross-file build check B6 can see them.
 
 Development data only (work/devsets, results/spec-evidence); no registered data, no network, no audio.
 """

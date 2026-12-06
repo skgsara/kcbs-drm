@@ -237,6 +237,45 @@ def test_UT3_programmes_of_a_refused_frequency_block_are_unused_and_counted_in_K
                                        'label': FAMILIES[1], 'minutes': 20.0, 'reason': 'frequency_invalid'}]
 
 
+def test_UT3_step_1_ties_fall_to_block_id_ascending_as_text_with_P_MAX_forcing_the_choice():
+    """6.5 step 1: the key is (class of n_p, -minutes, start_utc, block_id, frequency_khz). Eight programmes identical in class, minutes, start_utc,
+    label and frequency, different only in block_id, handed over in a scrambled order: the six used are the first six block ids in the order of the
+    TEXT ('b10' sorts between 'b1' and 'b2'), in that order, and the two last are beyond_P_MAX (listed in input order)."""
+    ids = ['b4', 'b7', 'b2', 'b10', 'b1', 'b6', 'b3', 'b5']
+    progs = [P(b, 6140, '2026-12-06T18:00:00Z', FAMILIES[0], 30.0, 5) for b in ids]
+    al = LS.allocate(progs)
+    assert [p.key[0] for p in al.used] == ['b1', 'b10', 'b2', 'b3', 'b4', 'b5']
+    assert al.unused == [(('b7', 6140, '2026-12-06T18:00:00Z'), 'beyond_P_MAX'), (('b6', 6140, '2026-12-06T18:00:00Z'), 'beyond_P_MAX')]
+    assert al.total == 20 and [al.a_p[p.key] for p in al.used] == [4, 4, 3, 3, 3, 3], 'step 5 gives the two extra excerpts in the order of step 1'
+    # the reserved programme of the family is the first of the order: block 'b1'
+    assert al.reserved == [('b1', 6140, '2026-12-06T18:00:00Z')]
+
+
+def test_UT3_step_1_ties_fall_to_frequency_ascending_when_everything_else_is_equal():
+    """Seven programmes of one block identical but for the frequency: with P_MAX = 6 the largest frequency is the one beyond P_MAX."""
+    freqs = [7000, 3205, 9000, 6140, 4000, 8000, 5000]
+    progs = [P('b1', f, '2026-12-06T18:00:00Z', FAMILIES[1], 20.0, 4) for f in freqs]
+    al = LS.allocate(progs)
+    assert [p.key[1] for p in al.used] == [3205, 4000, 5000, 6140, 7000, 8000]
+    assert al.unused == [(('b1', 9000, '2026-12-06T18:00:00Z'), 'beyond_P_MAX')]
+    assert al.reserved == [('b1', 3205, '2026-12-06T18:00:00Z')]
+
+
+def test_UT3_step_1_block_id_is_compared_before_frequency_and_start_utc_before_block_id():
+    """The five fields in their order: (block, frequency) pairs that disagree in the order of the two fields, and a programme that starts earlier
+    in a later block."""
+    start = '2026-12-06T18:00:00Z'
+    progs = [P('b1', 6140, start, FAMILIES[0], 30.0, 5), P('b2', 3205, start, FAMILIES[0], 30.0, 5), P('b1', 3205, start, FAMILIES[0], 30.0, 5),
+             P('b2', 6140, start, FAMILIES[0], 30.0, 5)]
+    assert [p.key for p in LS.allocate(progs).used] == [('b1', 3205, start), ('b1', 6140, start), ('b2', 3205, start), ('b2', 6140, start)]
+    progs = [P('b1', 6140, '2026-12-06T19:00:00Z', FAMILIES[0], 30.0, 5), P('b2', 6140, '2026-12-06T18:00:00Z', FAMILIES[0], 30.0, 5)]
+    assert [p.key[0] for p in LS.allocate(progs).used] == ['b2', 'b1']
+    # and minutes before start_utc: the longer programme first, whatever the date; a programme with n_p < MIN_PER after one with n_p >= MIN_PER
+    progs = [P('b1', 6140, '2026-12-06T18:00:00Z', FAMILIES[0], 10.0, 5), P('b2', 6140, '2026-12-06T19:00:00Z', FAMILIES[0], 40.0, 5),
+             P('b3', 6140, '2026-12-06T17:00:00Z', FAMILIES[0], 90.0, 2)]
+    assert [p.key[0] for p in LS.allocate(progs).used] == ['b2', 'b1', 'b3']
+
+
 # ----------------------------------------------------------------------------------------------------------------
 # the same three cases through files: replay output -> input stage -> pass 1
 # ----------------------------------------------------------------------------------------------------------------
