@@ -75,3 +75,10 @@ interpreter (`work/venv311`, numpy 1.26.4); the pin script must name it.
 `role1_audit.py` and `test_role1_audit.py`: builder, independent verifier (10 major findings), fixer, second independent
 re-verifier (accept). Record: `stage2-step6-review.md` (mutation 84 of 86 caught, the 2 survivors provably equivalent;
 17 spec issues for the freeze commit, none edited into the specs). 48 tests passed on the committed tree.
+
+## Stage 2, step 4a (2026-12-06, workflow wf_cb0ea6bc-6d4, lane A)
+
+Taxonomy, word accounting, the three numbers, coverage rows and programme parity (`m1lib/taxonomy.py`, `words.py`,
+`coverage.py`): builder, independent verifier, fixer, second independent re-verifier (accept). Record:
+`stage2-step4a-review.md` (198 tests; mutation 51 of 58 caught, 4 equivalent, 1 guarded by step 1, 2 minor gaps; 11 spec
+issues for the freeze commit, none edited into the specs).
