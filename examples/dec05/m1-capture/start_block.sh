@@ -10,6 +10,13 @@
 # It refuses, before waiting and again just before launching, while any record_loop.sh or record_loop_grid.sh
 # process writes into OUTDIR, or any other start_session.sh or start_session_grid.sh waiter is armed for OUTDIR.
 # Loop logs are appended to, so a restart keeps the earlier runs' logs.
+# Block records (ANALYSIS-SPEC 1.6 item 6 and 4.9 item 0, stage-2 edit of 2026-12-06; the loop script is not touched):
+# at block start, after the last busy/waiter check and before any loop is launched, the script writes OUTDIR/start_end.txt
+# (three lines: start_utc=YYYY-MM-DDTHH:MM:SSZ, end_utc=YYYY-MM-DDTHH:MM:SSZ, end_hhmm=HH:MM; START normalised, END resolved on
+# START's date) and appends one line block_id,start_utc,end_utc to examples/dec05/m1-capture/results/session/recorded-blocks.txt
+# (block_id = START as YYYYMMDDTHHMMSSZ). A restart of the same block (same START, same END) rewrites nothing and adds no second
+# line; a start_end.txt or a registry line for the same block_id with other values makes the script refuse before any loop
+# starts. The registry line is committed by explicit path by whoever starts the block.
 set -euo pipefail
 START=$1; END=$2; OUT=$3
 cd "$(dirname "$0")/../../.."
@@ -52,9 +59,24 @@ while [ "$(date -u +%s)" -lt "$start" ]; do sleep 30; done
 [ -z "$(busy)" ] || { echo "refused at $(date -u +%FT%TZ): record loops already write into $OUT: PID $(busy | tr '\n' ' ')" >&2; exit 2; }
 [ -z "$(waiters)" ] || { echo "refused at $(date -u +%FT%TZ): another waiter is armed for $OUT: PID $(waiters | tr '\n' ' ')" >&2; exit 2; }
 mkdir -p "$OUT"
+block_id=$(date -u -d "@$start" +%Y%m%dT%H%M%SZ)
+start_iso=$(date -u -d "@$start" +%FT%TZ); end_iso=$(date -u -d "@$end" +%FT%TZ)
+se=$(printf 'start_utc=%s\nend_utc=%s\nend_hhmm=%s\n' "$start_iso" "$end_iso" "$END")
+if [ -e "$OUT/start_end.txt" ]; then
+  [ "$(cat "$OUT/start_end.txt")" = "$se" ] || { echo "refused: $OUT/start_end.txt belongs to another block (START/END differ)" >&2; exit 2; }
+else
+  printf '%s\n' "$se" > "$OUT/start_end.txt"
+fi
+reg=examples/dec05/m1-capture/results/session/recorded-blocks.txt
+mkdir -p "$(dirname "$reg")"
+if grep -q "^$block_id," "$reg" 2>/dev/null; then
+  grep -qxF "$block_id,$start_iso,$end_iso" "$reg" || { echo "refused: $reg already holds block $block_id with other START/END" >&2; exit 2; }
+else
+  printf '%s,%s,%s\n' "$block_id" "$start_iso" "$end_iso" >> "$reg"
+fi
 for spec in "https://ubersdr.jl1edu.freeddns.org 6140000 jl1edu-6140" "https://ubersdr.jl1edu.freeddns.org 3205000 jl1edu-3205" \
             "https://7l4iou.tunnel.ubersdr.org 6140000 edo-6140" "https://7l4iou.tunnel.ubersdr.org 3205000 edo-3205"; do
   set -- $spec
   setsid nohup bash examples/dec03/capture/amend3/record_loop_grid.sh "$1" "$2" "$3" "$END" "$OUT" "$start" >> "$OUT/$3.loop.log" 2>&1 &
 done
-echo "started $(date -u +%FT%TZ)"
+echo "started $(date -u +%FT%TZ) block $block_id (registry line in $reg: commit it by explicit path)"
