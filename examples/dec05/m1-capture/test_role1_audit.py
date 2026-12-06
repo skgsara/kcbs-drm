@@ -644,7 +644,8 @@ def evaluate(table, **kw):
 def test_TS8():
     # grammar gate: crc_ok >= 30 and 10 crc_ok >= 9 parsed
     for ok, fail, want in ((29, 0, False), (30, 0, True), (30, 3, True), (30, 4, False), (90, 10, True), (89, 11, False),
-                           (36, 4, True), (35, 4, False), (500, 0, True), (0, 0, False)):
+                           (36, 4, True), (35, 4, False), (500, 0, True), (0, 0, False),
+                           (9000, 1000, True), (8999, 1001, False), (9001, 1000, True), (30, 3, True), (30, 4, False)):
         got, parsed = ra.grammar_gate(ok, fail)
         assert got is want and parsed == ok + fail, (ok, fail)
     # invariance gate: 10 ids <= 11 texts
@@ -1010,6 +1011,7 @@ class BlockSpec:
         self.groups_override = {}
         self.sidecar_override = {}
         self.write_labels = None
+        self.group_windows = None               # {counter: (window_ms, edge)}: the groups csv then holds window_ms and edge
         self.constants = dict(ra.EXPECTED_CONSTANTS)
         self.pins = None
         self.spec_sha = SPEC_SHA
@@ -1035,6 +1037,8 @@ class BlockSpec:
         side.update(self.sidecar_override)
         (d / ('units_%d.json' % khz)).write_text(json.dumps(side, sort_keys=True, indent=1) + '\n')
         cols = ['counter', 'prov', 'margin5', 'margin8', 'choice', 'accepted', 'alt_choice', 'rescue', 'mixed_rx']
+        if self.group_windows is not None:
+            cols += ['window_ms', 'edge']
         cols = [c for c in cols if c not in self.groups_drop]
         with open(d / ('groups_%d.csv' % khz), 'w', newline='') as f:
             w = csv.writer(f, lineterminator='\n')
@@ -1046,6 +1050,9 @@ class BlockSpec:
                        'choice': int(k['choice'][i]), 'accepted': int(k['accepted'][i]),
                        'alt_choice': int(k['alt_choice'][i]), 'rescue': int(k['rescue'][i]),
                        'mixed_rx': int(self.mixed[i])}
+                if self.group_windows is not None:
+                    wm, edge = self.group_windows.get(int(k['counters'][i]), (0, False))
+                    row.update({'window_ms': int(wm), 'edge': int(bool(edge))})
                 row.update(self.groups_override.get(int(k['counters'][i]), {}))
                 w.writerow([row[c] for c in cols])
         if self.write_labels is not None:
@@ -1381,6 +1388,32 @@ def test_TS13(tmp_path):
     b.constants['W_MS'] = 600000
     tr = Tree(tmp_path / 'const_blocks', [a, b])
     assert tr.run() == 2 and tr.refusal() == {'reasons': ['constants_mismatch']}
+    # the refusal of two blocks whose constants differ names the difference across blocks (the second block is the one that
+    # differs from the first, which equals the values of 3.1), not a difference from the values of 3.1
+    with pytest.raises(ra.Refusal) as ei:
+        ra.load_session(tr.session, tr.out, tr.blocks_dir)
+    assert ei.value.reasons == ['constants_mismatch'] and ei.value.run_level is True
+    assert ei.value.detail == {'block': 'B-20261213-0', 'what': 'constants differ across blocks'}
+    # a single block that differs from the values of 3.1 names its constants instead
+    one = BlockSpec('B-20261212-0')
+    one.constants['W_MS'] = 600000
+    tr1 = Tree(tmp_path / 'const_one', [one])
+    with pytest.raises(ra.Refusal) as ei:
+        ra.load_session(tr1.session, tr1.out, tr1.blocks_dir)
+    assert ei.value.detail['block'] == 'B-20261212-0' and ei.value.detail['constants'] == dict(
+        ra.EXPECTED_CONSTANTS, W_MS=600000) and 'what' not in ei.value.detail
+    # ACCEPT_MARGIN of the reports must equal the one the pinned module holds (and 5.0): a module that holds another value
+    # refuses a report that states the value of 3.1
+    ok_tree = Tree(tmp_path / 'const_margin', [BlockSpec('B-20261212-0')])
+    saved = ra.accept_margin_of_module
+    try:
+        ra.accept_margin_of_module = lambda: 4.0
+        with pytest.raises(ra.Refusal) as ei:
+            ra.load_session(ok_tree.session, ok_tree.out, ok_tree.blocks_dir)
+        assert ei.value.reasons == ['constants_mismatch'] and ei.value.detail['what'] == 'ACCEPT_MARGIN'
+    finally:
+        ra.accept_margin_of_module = saved
+    assert ra.load_session(ok_tree.session, ok_tree.out, ok_tree.blocks_dir).constants == ra.EXPECTED_CONSTANTS
     # the same two blocks with equal constants are not refused
     a, b = BlockSpec('B-20261212-0', hi=44406700), BlockSpec('B-20261213-0', lo=44406700)
     tr = Tree(tmp_path / 'const_ok', [a, b])
@@ -2037,6 +2070,23 @@ def role0_run(name):
     return gate, extras, dec
 
 
+def e8f7_role0_words(t, stratum):
+    """Spec 4.5 gate e8f7, spelled independently from the mode bytes: among the groups of the stratum with no TCX20 (0xFC-0xFF)
+    or HQ (0xF8-0xFB) word at a present role-0 slot (slot index mod 4 = 0), the number of those role-0 present words whose mode
+    byte is in 0xE8-0xF7."""
+    total = 0
+    strata = t.stratum_names()
+    for i in range(len(t)):
+        if strata[i] != stratum:
+            continue
+        slots = [s for s in range(60) if s % 4 == 0 and t.present[i][s // 20]]
+        modes = [int(t.modes[i][s]) for s in slots]
+        if any(m >= 0xF8 for m in modes):
+            continue
+        total += sum(1 for m in modes if 0xE8 <= m <= 0xF7)
+    return total
+
+
 @need_dev
 def test_TS19():
     rg = J('role0_gate.json')['summary']
@@ -2056,7 +2106,11 @@ def test_TS19():
             assert gate[st]['words'] == {k[len('words_'):]: v for k, v in w.items() if k.startswith('words_')}, (name, st)
             # zero flagged frames in every row: an accepted group passed the same call during acceptance
             assert gate[st]['flagged_frames'] == {} and gate[st]['groups_with_flag'] == 0
-        assert gate['I'] == {'flagged_frames': {}, 'groups_tested': 0, 'groups_with_flag': 0, 'words': {}}
+            # the untested groups and the role-0 words of modes 0xE8-0xF7 in them (4.5, gate e8f7), written to the row
+            assert gate[st]['groups_no_transform_word'] == w['groups_no_transform_word']
+            assert gate[st]['no_transform_e8f7_words'] == extras['no_transform_e8f7_words'][st] == e8f7_role0_words(t, st), (name, st)
+        assert gate['I'] == {'flagged_frames': {}, 'groups_tested': 0, 'groups_with_flag': 0, 'words': {},
+                             'groups_no_transform_word': 0, 'no_transform_e8f7_words': 0}
         assert not [a for a in extras['anomalies'] if a['name'] == 'codec_audit_mismatch']
         # a group is tested iff it holds a TCX20 or HQ role-0 word (role 0 = word index mod 4 = 0)
         modes = t.modes.reshape(len(t), 60)
@@ -2369,6 +2423,15 @@ def out_hashes(results):
 # ----------------------------------------------------------------------------------------------------------------
 # TS23: determinism
 # ----------------------------------------------------------------------------------------------------------------
+def assert_sorted_keys(text):
+    """Every JSON object of text lists its keys in ascending order (checked on the order of the file, not on a re-dump)."""
+    def hook(pairs):
+        keys = [k for k, _v in pairs]
+        assert keys == sorted(keys), keys
+        return dict(pairs)
+    return json.loads(text, object_pairs_hook=hook)
+
+
 def test_TS23(tmp_path):
     import re
     spec = BlockSpec('B-20261212-0', freqs=(KHZ, 6155))
@@ -2398,6 +2461,10 @@ def test_TS23(tmp_path):
         assert not ts.search(raw.decode()), p.name
         if p.suffix == '.json':
             assert raw == ra.dumps_json(json.loads(raw)).encode(), p.name       # sorted keys, indent 1, final newline
+            # the same property spelled without the module: every object of the file lists its keys in sorted order, and the
+            # text is the sorted, indented dump of what it holds
+            assert_sorted_keys(raw.decode())
+            assert raw == (json.dumps(json.loads(raw), sort_keys=True, indent=1, ensure_ascii=True) + '\n').encode(), p.name
     # runtime.json is the only file that may differ: the others do not mention time
     assert 'time' not in ' '.join(json.loads((tr.results / 'role1_truth_6140.json').read_text()))
     # PYTHONHASHSEED and process do not matter: two fresh interpreters with different hash seeds give the same hashes
@@ -2547,6 +2614,16 @@ PARAMETER_KEYS = {'M8_MIN', 'PLAUS', 'coverage_min', 'grammar_min_crc_ok', 'gram
                   'tierc_withdraw_rate'}
 
 
+# section 8 (fixed parameters), value by value; the key names are those of the fixture rows of role1_truth_dev.json
+SPEC_PARAMETERS = {
+    'M8_MIN': 5.0, 'PLAUS': -10.0, 'coverage_min': 0.8, 'grammar_min_crc_ok': 30, 'grammar_share_min': 0.9,
+    'invariance_ratio_max': 1.1, 'model_sha256': 'a8bce147e6e51d7f3a2000868b2d01f0604cea92efeb19e109d4f4f1d28f8321',
+    'near_fill_max': 15, 'near_fill_min': 12, 'planted_min': 30, 'planted_n': 60, 'planted_seed': 20261205,
+    'planted_spacing_gt': 4, 'rr_hg_max': 0.02, 'shuffle_seed': 20261205, 'tier_bounded_n_crc': 299,
+    'tier_partial_n_crc': 59, 'tierc_acelp_flags': 2, 'tierc_tcx20_flags': 1, 'tierc_tested_words': 3,
+    'tierc_withdraw_n': 100, 'tierc_withdraw_rate': 0.02}
+
+
 def sub_keys_38(t):
     """The sub-keys that 3.8 names, checked on one role1_truth json (a measured one in full, a not measured one where its
     values are null)."""
@@ -2576,6 +2653,7 @@ def sub_keys_38(t):
         assert e['differing_positions'] == sorted(e['differing_positions'])
         assert all(0 <= x <= 15 and x != 0xBB for x in e['differing_positions'])
     assert set(t['parameters']) == PARAMETER_KEYS
+    assert t['parameters'] == SPEC_PARAMETERS
     assert t['rf_gate'] in ('as_built', 'gated') and t['rr_result'] in ('RR0', 'RR1', 'RR2')
     assert t['rr_reason'] in (None, 'F_ge_1', 'Hg_above_2pct', 'FB4')
     assert t['rf_conformance'] is None or set(t['rf_conformance']) == {'id', 'sha256'}
@@ -2597,7 +2675,15 @@ def sub_keys_38(t):
             if e is None:                                  # no audit_failed group: the row is absent (null), as in the fixtures
                 assert name == 'audit_failed'
                 continue
-            assert set(e) == {'groups_tested', 'words', 'flagged_frames', 'groups_with_flag'}
+            base_keys = {'groups_tested', 'words', 'flagged_frames', 'groups_with_flag'}
+            if name == 'audit_failed':
+                assert set(e) == base_keys
+            else:
+                # the stratum rows of the fixtures hold the four keys of 3.8; a row written by the audit also holds the two
+                # numbers of 4.5 (the groups not tested for want of a TCX20 or HQ role-0 word, and the role-0 words of
+                # modes 0xE8-0xF7 in them), which the report prints beside the gate
+                assert base_keys <= set(e) <= base_keys | {'groups_no_transform_word', 'no_transform_e8f7_words'}
+                assert ('groups_no_transform_word' in e) == ('no_transform_e8f7_words' in e)
     if t['tier_c'] is not None:
         assert set(t['tier_c']) == {'families', 'fb4'} and set(t['tier_c']['families']) == {'ACELP', 'TCX20'}
         for e in t['tier_c']['families'].values():
@@ -2843,6 +2929,691 @@ def test_TS25(tmp_path):
         assert (len(ns) == 3) == (label == 'edited')
     # without a status table the sections are generated from the JSON alone and say so
     assert 'W groups: none' in ra.render_report_text(fx['rows']['dec4merged'], status_csv=None)
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# properties that the first version of this file left to the module's own arithmetic or did not reach (added after the
+# independent audit of role1_audit.py; each test states what it keeps from changing)
+# ----------------------------------------------------------------------------------------------------------------
+def beta_ub(x, n):
+    """u(x, n) of section 5, spelled with scipy directly: the exact one-sided 95 percent bound, 1 when x >= n."""
+    from scipy.stats import beta
+    return 1.0 if x >= n else float(beta.ppf(0.95, x + 1, n - x))
+
+
+def beta_lb(k, n):
+    """Clopper-Pearson one-sided 95 percent lower bound of 4.1 step 5, 0 for k = 0."""
+    from scipy.stats import beta
+    return 0.0 if k == 0 else float(beta.ppf(0.05, k, n - k + 1))
+
+
+def up_pct(v):
+    """Section 5 rounding: printed percentage UP to two decimals, ceil(v x 10000 - 1e-9) / 100."""
+    return math.ceil(v * 10000 - 1e-9) / 100
+
+
+def same_vp(got, value):
+    """got is {value, pct} of the unrounded value (to 1e-12 relative) with the percentage rounded up."""
+    assert got is not None and close(got['value'], value, 1e-12) and got['pct'] == up_pct(value), (got, value)
+
+
+def test_Uc_needs_a_fully_inside_block_and_U_otherwise():
+    # a real record of length 58: four blocks, the fourth is not fully inside (16 x 4 > 58 + 4)
+    blocks, rec = real_record(58)
+    assert rec.nb == 4 and [ra.fully_inside(k, 58) for k in range(4)] == [True, True, True, False]
+    cluster = expected_cluster(rec.R)
+    # the group of the error owns blocks 0-2 (W); the group that owns only the partial last block is U, not Uc: it is a
+    # suspect of the failing record while another group has the unique repair, but none of its blocks is fully inside
+    lay = Layout(base=7000)
+    lay.group('gA', JUNK, JUNK, FILLB)
+    lay.group('gB', blocks[0], blocks[1], blocks[2], err={12: 0x5A})
+    lay.group('gC', blocks[3], JUNK, JUNK)
+    res = run_audit_table(lay.table())
+    assert [str(s) for s in res.status] == ['N', 'W', 'U']
+    assert res.span.tolist() == [False, True, False]
+    assert str(res.cluster[1]) == str(res.cluster[2]) == cluster          # U takes the cluster of the failing record
+    cs = ra.count_strata(res)['M8HI']
+    assert (cs['W'], cs['U'], cs['Uc'], cs['F'], cs['F_cons'], cs['F_nospan']) == (1, 1, 0, 2, 2, 1)
+    # the same record with the other suspect owning the fully inside block 0: Uc
+    lay = Layout(base=7000)
+    lay.group('gA', JUNK, FILLB, blocks[0])
+    lay.group('gB', blocks[1], blocks[2], blocks[3], err={12: 0x5A})
+    res = run_audit_table(lay.table())
+    assert [str(s) for s in res.status] == ['Uc', 'W'] and res.span.tolist() == [True, True]
+    assert str(res.cluster[0]) == str(res.cluster[1]) == cluster
+    cs = ra.count_strata(res)['M8HI']
+    assert (cs['W'], cs['U'], cs['Uc'], cs['F'], cs['F_cons'], cs['F_nospan']) == (1, 0, 1, 1, 2, 0)
+
+
+def test_cluster_level_bounds_use_their_populations():
+    # H_c = u(x_c, N_c) over the texts of the CRC population; P_c = u(x_c, N_c_aud) over the texts of the audited groups, which
+    # include a text that only a D group of M8HI carries (its seed is a record of M8LO groups)
+    recs = distinct_real_records(6)
+    lay = Layout(base=8000)
+    for j in range(3):                                           # three clean texts in M8HI (V, V, V)
+        r = recs[j][0]
+        rec_groups(r, 'v%d' % j, lay)
+    rec_groups(recs[3][0], 'f', lay, err_group1={12: 0x5A})      # a failing text in M8HI: W, Uc, Uc
+    r = recs[4][0]                                               # a clean text whose three groups are all M8LO
+    lay.group('lo0', FILLB, r[0], r[1], margin8=3.0)
+    lay.group('lo1', r[2], r[3], r[4], margin8=3.0)
+    lay.group('lo2', r[5], JUNK, JUNK, margin8=3.0)
+    lay.group('dd', r[1], JUNK, JUNK)                            # M8HI group holding a block of that text: D
+    res = run_audit_table(lay.table())
+    assert str(res.status[lay.names['dd']]) == 'D' and str(res.status[lay.names['f1']]) == 'W'
+    assert str(res.cluster[lay.names['dd']]) == recs[4][1].cluster
+    hi = ra.count_strata(res)['M8HI']
+    assert (hi['N_c'], hi['x_c'], hi['N_c_aud']) == (4, 1, 5)
+    assert (hi['N_c_adj'], hi['x_c_adj']) == (4, 1)
+    b = ra.bounds_of(hi, 0.9)
+    same_vp(b['H_c'], beta_ub(1, 4))
+    same_vp(b['P_c'], beta_ub(1, 5))
+    same_vp(b['A_c'], beta_ub(1, 4))
+    assert b['H_c']['pct'] != b['P_c']['pct']
+    # the group-level analogues: H_g over n_crc, P_g over the audited groups
+    same_vp(b['H_g'], beta_ub(hi['F_cons'], hi['n_crc']))
+    same_vp(b['P_g'], beta_ub(hi['F_cons'], hi['audited']))
+    same_vp(b['A_g'], beta_ub(hi['F'], hi['n_crc_adj']))
+    assert hi['audited'] == hi['n_crc'] + hi['D'] and hi['D'] == 1
+    # hand-made counts with N_c different from N_c_aud
+    c = dict(hi, N_c=40, x_c=2, N_c_aud=47, N_c_adj=39, x_c_adj=1)
+    b = ra.bounds_of(c, None)
+    same_vp(b['H_c'], beta_ub(2, 40))
+    same_vp(b['P_c'], beta_ub(2, 47))
+    same_vp(b['A_c'], beta_ub(1, 39))
+
+
+@lru_cache(maxsize=None)
+def rr_world():
+    """170 clean records of M8HI (340 V groups) and one failing record whose error group is M8LO (W) while its neighbour is
+    M8HI (Uc): in M8HI F = 0 and F_cons = 1. The groups carry ACELP role-1 words in du for the codec gate."""
+    lay = sections_table(170)
+    blocks, rec = real_record(58)
+    lay.group('xA', JUNK, FILLB, blocks[0])
+    lay.group('xB', blocks[1], blocks[2], blocks[3], margin8=3.0, err={12: 0x5A})
+    t = lay.table()
+    n = len(t)
+    du = np.zeros((n, 3, 716), np.uint8)
+    du[:, :, MP] = 0x60
+    t.du = du
+    t.present = np.ones((n, 3), bool)
+    return lay, t
+
+
+def flag_every_frame(frames, keep):
+    out = np.zeros((frames.shape[0], 33), np.uint8)
+    out[:, 1] = 1
+    return out
+
+
+def test_RR_reads_F_not_F_cons_and_FB4_alone_gives_RR1():
+    lay, t = rr_world()
+    out = ra.evaluate_frequency(freq_input(t), model(), None, False)
+    tr = out.truth
+    hi = tr['counts']['M8HI']
+    assert str(out.status_csv).count(',Uc,') == 1 and tr['counts']['M8LO']['W'] == 1
+    assert (hi['F'], hi['Uc'], hi['F_cons'], hi['V']) == (0, 1, 1, 340)
+    assert tr['measured'] is True and hi['n_crc'] == 341
+    # H_g = u(1, 341) is below 2 percent and F = 0: RR2 (the conservative count F_cons = 1 does not decide RR)
+    assert 0 < tr['bounds']['H_g']['value'] <= 0.02
+    assert tr['rr_result'] == 'RR2' and tr['rr_reason'] is None
+    # the codec gate: a decoder that flags every frame withdraws P1 for ACELP (n = 340 tested V groups, k = 340): FB4 alone
+    # gives RR1 with the reason FB4
+    out = ra.evaluate_frequency(freq_input(t), model(), flag_every_frame, True)
+    tr = out.truth
+    assert tr['tier_c']['fb4'] == {'family': 'ACELP', 'k': 340, 'n': 340, 'rate_pct': 100.0}
+    assert tr['tier_c']['families']['TCX20']['p1_status'] == 'not_tested'
+    assert tr['counts']['M8HI']['F'] == 0 and tr['bounds']['H_g']['value'] <= 0.02
+    assert tr['rr_result'] == 'RR1' and tr['rr_reason'] == 'FB4'
+    assert 'FB4' in ra.fb_sentences(tr) and 'rule RR1, reason: FB4)' in tr['rr_sentence']
+
+
+def spec_plant(table):
+    """4.1 steps 1-3 transcribed from the spec text and nothing else: returns kept indices, kind numbers and the bytes of the
+    modified keys."""
+    f32 = np.float32
+    S = [i for i in range(len(table)) if not math.isinf(float(table.margin8[i])) and f32(table.margin8[i]) >= f32(5.0)]
+    rng = np.random.default_rng(20261205)
+    order = rng.permutation(S)
+    kept = []
+    for i in order:
+        i = int(i)
+        if all(abs(int(table.counters[i]) - int(table.counters[j])) > 4 for j in kept):
+            kept.append(i)
+            if len(kept) == 60:
+                break
+    ks = [bytearray(bytes(r)) for r in table.ks]
+    kinds = []
+
+    def new(old):
+        v = int(rng.integers(0, 256))
+        while v == old:
+            v = int(rng.integers(0, 256))
+        return v
+    for i in kept:
+        t = int(rng.integers(0, 3))
+        kinds.append(t)
+        if t == 0:
+            j = 12 + int(rng.integers(0, 4))
+            ks[i][j] = new(ks[i][j])
+        elif t == 1:
+            col = 6 + int(rng.integers(0, 2))
+            for b in (2 * col, 2 * col + 1):
+                ks[i][b] = new(ks[i][b])
+        else:
+            for b in (12, 13, 14, 15):
+                ks[i][b] = new(ks[i][b])
+    return kept, kinds, ks
+
+
+# sha256 of the modified key bytes (16 bytes per planted group, in kept order) of the three development fixtures, computed
+# once from spec_plant and pinned here: a different draw order, redraw rule, column choice or seed changes them
+PLANTED_KEY_SHA256 = {
+    'dev0448': 'd2dee0f0847320130eb6135c15a32fbcdf7003bc490c9a63d8ff93de239ee01e',
+    'dev1246': '5be7f8419a8737ea0b919b0e3c337d9ade426b84075dacf127a9e735168d0c9d',
+    'dec4merged': 'f3f6136bee8b37bb732ff23c07e30dc707a151bb97fa58e14d8ddc93f8f9c224'}
+
+
+def test_planted_keys_are_the_spec_draws():
+    for name in SETS:
+        t = table_of(name)
+        kept, kinds, ks = spec_plant(t)
+        assert len(kept) == 60
+        assert hashlib.sha256(b''.join(bytes(ks[i]) for i in kept)).hexdigest() == PLANTED_KEY_SHA256[name], name
+        kept2, kinds2, ks2 = ra.plant_errors(t)
+        assert kept2 == kept and [ra.KINDS.index(k) for k in kinds2] == kinds, name
+        assert hashlib.sha256(b''.join(bytes(ks2[i]) for i in kept2)).hexdigest() == PLANTED_KEY_SHA256[name], name
+        assert all(bytes(ks2[i]) == bytes(ks[i]) for i in range(len(t))), name           # the unplanted keys are unchanged too
+        # both_columns changes the four bytes in the order 12, 13, 14, 15: each differs from the original
+        for i, k in zip(kept, kinds):
+            if k == 2:
+                assert all(ks[i][b] != t.ks[i][b] for b in (12, 13, 14, 15))
+
+
+class FakeAudit:
+    """A stand-in for an AuditResult: statuses only (what planted_control reads for a group that does not end W)."""
+
+    def __init__(self, status):
+        self.status = np.array(status, dtype=object)
+        self.repair = [None] * len(status)
+
+
+def test_planted_control_counts_Uc_as_flagged_conservative(monkeypatch):
+    t = sections_table(0, 0, n_junk=800).table()                 # contiguous counters: spacing > 4 keeps about one in seven
+    kept, kinds, ks = ra.plant_errors(t)
+    assert len(kept) == 60 and kinds is not None
+    unplanted = [i for i in range(len(t)) if i not in set(kept)]
+    # planted groups end: 10 U, 4 NF (flagged adjudicated), 5 Uc (false clear), 3 D, 2 V (stayed), 36 N (blind)
+    after = ['N'] * len(t)
+    plan = ['U'] * 10 + ['NF'] * 4 + ['Uc'] * 5 + ['D'] * 3 + ['V'] * 2 + ['N'] * 36
+    for i, st in zip(kept, plan):
+        after[i] = st
+    base = ['N'] * len(t)
+    for i in unplanted[:6]:                                      # six unplanted groups that were V
+        base[i] = 'V'
+    for i, st in zip(unplanted[:6], ['Uc', 'Uc', 'U', 'V', 'V', 'V']):
+        after[i] = st
+    monkeypatch.setattr(ra, 'audit_table', lambda table, model_, plaus=ra.PLAUS, **kw: FakeAudit(after))
+    c = ra.planted_control(t, None, FakeAudit(base))
+    assert c['planted'] == 60 and c['status'] == 'failed' and c['left_VD'] == 5
+    assert (c['flagged_adj'], c['flagged_cons']) == (14, 19)
+    assert c['d_hat'] == 19 / 60 and c['d_hat'] != 14 / 60
+    assert close(c['d_lo'], beta_lb(19, 60), 1e-12) and not close(c['d_lo'], beta_lb(14, 60), 1e-6)
+    assert sum(v['planted'] for v in c['per_kind'].values()) == 60
+    assert sum(v['flagged_adj'] for v in c['per_kind'].values()) == 14
+    assert sum(v['flagged_cons'] for v in c['per_kind'].values()) == 19
+    assert sum(v['N'] for v in c['per_kind'].values()) == 36
+    assert c['collateral'] == {'n_unplanted_VD': 6, 'to_Uc': 2, 'to_U': 1}
+    # nothing left V or D: the control passes, and the S-bound divides by d_lo of the conservative count
+    plan = ['U'] * 10 + ['NF'] * 4 + ['Uc'] * 5 + ['N'] * 41
+    for i, st in zip(kept, plan):
+        after[i] = st
+    c = ra.planted_control(t, None, FakeAudit(base))
+    assert c['status'] == 'passed' and c['left_VD'] == 0 and (c['flagged_adj'], c['flagged_cons']) == (14, 19)
+    assert c['d_hat'] == 19 / 60 and close(c['d_lo'], beta_lb(19, 60), 1e-12)
+    counts = dict(accepted=100, F_cons=2, F=2, n_crc=70, n_crc_adj=70, audited=70, N_c=None, x_c=None, N_c_adj=None,
+                  x_c_adj=None, N_c_aud=None)
+    b = ra.bounds_of(counts, c['d_lo'])
+    same_vp(b['S_bound'], beta_ub(2, 100) / beta_lb(19, 60))
+    same_vp(b['d_lo'], beta_lb(19, 60))
+
+
+def role1_slots():
+    return [s for s in range(60) if s % 4 == 1]
+
+
+def du_of(modes):
+    """The (3, 716) units of a group whose 60 mode bytes are `modes` (the positions of group_key_audit.MODE_POSITIONS)."""
+    du = np.zeros((3, 716), np.uint8)
+    du[:, MP] = np.asarray(modes, np.uint8).reshape(3, 20)
+    return du
+
+
+def flagging(slots):
+    def decode(frames, keep):
+        out = np.zeros((frames.shape[0], 33), np.uint8)
+        for s in slots:
+            out[s, 1] = 1
+        return out
+    return decode
+
+
+def test_tier_c_flag_thresholds():
+    # ACELP needs two flagged role-1 frames and TCX20 one; both need three role-1 words of the family
+    ks16, present = np.zeros(16, np.uint8), np.ones(3, bool)
+    r1 = role1_slots()
+    acelp = np.full(60, 0x60, np.uint8)
+    tcx = acelp.copy()
+    tcx[r1] = 0xFC
+    w, nfl, flagged, tested = ra.tier_c_group(du_of(tcx), ks16, present, 'TCX20', flagging([1]))
+    assert (w, nfl, flagged, tested) == (15, 1, True, True)
+    w, nfl, flagged, tested = ra.tier_c_group(du_of(tcx), ks16, present, 'TCX20', flagging([]))
+    assert (w, nfl, flagged, tested) == (15, 0, False, True)
+    w, nfl, flagged, tested = ra.tier_c_group(du_of(acelp), ks16, present, 'ACELP', flagging([1]))
+    assert (w, nfl, flagged, tested) == (15, 1, False, True)
+    w, nfl, flagged, tested = ra.tier_c_group(du_of(acelp), ks16, present, 'ACELP', flagging([1, 5]))
+    assert (w, nfl, flagged, tested) == (15, 2, True, True)
+    # a flagged role-0 frame is not a role-1 frame: it does not count
+    assert ra.tier_c_group(du_of(acelp), ks16, present, 'ACELP', flagging([0, 4, 8]))[1:] == (0, False, True)
+    # the family of the group decides: ACELP words are not TCX20 words
+    assert ra.tier_c_group(du_of(acelp), ks16, present, 'TCX20', flagging([1]))[0] == 0
+    # three role-1 words are tested (and the decoder is called), two are not (no decoder call)
+    calls = []
+
+    def counting(frames, keep):
+        calls.append(1)
+        return flagging([1, 5, 9])(frames, keep)
+    three = np.zeros(60, np.uint8)
+    three[[1, 5, 9]] = 0x60
+    assert ra.tier_c_group(du_of(three), ks16, present, 'ACELP', counting) == (3, 3, True, True) and len(calls) == 1
+    two = np.zeros(60, np.uint8)
+    two[[1, 5]] = 0x60
+    assert ra.tier_c_group(du_of(two), ks16, present, 'ACELP', counting) == (2, 0, False, False) and len(calls) == 1
+    assert (ra.TIERC_ACELP_FLAGS, ra.TIERC_TCX20_FLAGS, ra.TIERC_TESTED_WORDS) == (2, 1, 3)
+
+
+def test_parameter_table_every_value():
+    assert ra.PARAMS == SPEC_PARAMETERS
+    for name, row in J('role1_truth_dev.json')['rows'].items():
+        assert row['parameters'] == SPEC_PARAMETERS, name
+    tr = evaluate(sections_table(30).table()).truth
+    assert tr['parameters'] == SPEC_PARAMETERS
+    assert json.loads(ra.dumps_json(tr))['parameters'] == SPEC_PARAMETERS
+
+
+def test_dumps_json_sorted_keys_and_layout():
+    obj = {'b': 1, 'a': {'d': 1, 'c': [2, {'z': 1, 'y': 2}]}, 'A': None}
+    want = ('{\n "A": null,\n "a": {\n  "c": [\n   2,\n   {\n    "y": 2,\n    "z": 1\n   }\n  ],\n  "d": 1\n },\n'
+            ' "b": 1\n}\n')
+    assert ra.dumps_json(obj) == want
+    assert_sorted_keys(ra.dumps_json(truth_rows()['dev1246']))
+    assert ra.dumps_json({'k': 'caf\u00e9'}) == '{\n "k": "caf\\u00e9"\n}\n'        # ASCII only
+
+
+# ---- T8 and T8b (6.3, ANALYSIS-SPEC 4.4)
+E0 = 1800000000
+LABEL_CAVEAT_SPEC = ('Music figures cover well-received music only: windows with at least 2,000 received words, in programmes '
+                     'with at least two such windows. Music heard through weaker reception is not in this row; %d of %d music '
+                     'windows qualified.')
+
+
+def t8_window(k, label, words, hq, tcx20, edge=False):
+    return {'start_epoch': E0 + 300 * k, 'label': label, 'words': words, 'hq': hq, 'tcx20': tcx20, 'edge': edge}
+
+
+def t8_labels():
+    """Nine windows of 300 s and two programmes. M (windows_total: non-edge, words >= 1, 2 (hq + tcx20) >= words) is the
+    windows 0, 1, 2, 3, 5; the music windows (the three music labels, non-edge) are 0, 1, 2, 5; the programmes cover the
+    windows 1, 2 and 4, 5, of which 4 is an edge window: N (windows_qualified) is the windows 1, 2, 5."""
+    wins = [t8_window(0, 'music-TCX-heavy', 3000, 100, 1400),             # transform share exactly 0.50: in M
+            t8_window(1, 'music-HQ-heavy', 2000, 1500, 0),
+            t8_window(2, 'music-mixed', 2400, 700, 600),
+            t8_window(3, 'speech', 100, 40, 20),                           # share 0.60, not a music label: in M only
+            t8_window(4, 'music-HQ-heavy', 3000, 3000, 0, edge=True),      # an edge window is in no row and no programme
+            t8_window(5, 'music-TCX-heavy', 1000, 0, 600),
+            t8_window(6, 'speech', 4000, 1000, 0),                         # share 0.25: not in M
+            t8_window(7, 'too-few-words', 0, 0, 0),                        # no words: not in M
+            t8_window(8, 'speech', 1001, 500, 0)]                          # 2 x 500 < 1001: not in M
+    progs = [{'start_utc': utc_text((E0 + 300) * 1000), 'windows': 2},
+             {'start_utc': utc_text((E0 + 1200) * 1000), 'windows': 2}]
+    return {'windows': wins, 'programmes': progs}
+
+
+def t8_expected(statuses):
+    """The counts of a T8 row from the list of statuses of its M8HI groups, by plain counting."""
+    V = statuses.count('V')
+    F = sum(statuses.count(s) for s in ('W', 'U', 'NF'))
+    Uc = statuses.count('Uc')
+    D = statuses.count('D')
+    return {'accepted': len(statuses), 'V': V, 'F': F, 'F_cons': F + Uc, 'n_crc': V + F + Uc, 'D': D}
+
+
+def check_t8_row(row, exp, n, m):
+    assert (row['accepted'], row['V'], row['F'], row['F_cons'], row['n_crc']) == (
+        exp['accepted'], exp['V'], exp['F'], exp['F_cons'], exp['n_crc'])
+    same_vp(row['coverage'], exp['n_crc'] / exp['accepted'])
+    same_vp(row['H_g'], beta_ub(exp['F_cons'], exp['n_crc']))
+    same_vp(row['A_g'], beta_ub(exp['F'], exp['V'] + exp['F']))
+    same_vp(row['P_g'], beta_ub(exp['F_cons'], exp['n_crc'] + exp['D']))
+    want_tier = ('not measured' if exp['n_crc'] < 59 else 'bounded' if exp['n_crc'] >= 299 and 5 * exp['n_crc'] >= 4 *
+                 exp['accepted'] else 'partial')
+    assert row['tier'] == want_tier
+    assert (row['windows_qualified'], row['windows_total']) == (n, m)
+    assert row['label_caveat'] == LABEL_CAVEAT_SPEC % (n, m)
+
+
+def test_T8_rows_and_windows_counts():
+    lay, t, res, clusters, RF, RG = ts5_world()
+    st = lambda name: str(res.status[lay.names[name]])  # noqa: E731
+    assert [st(n) for n in ('A0', 'A2', 'E1', 'G0', 'B0', 'B1', 'C0', 'D0', 'F0')] == [
+        'V', 'V', 'D', 'V', 'Uc', 'W', 'U', 'Uc', 'V']
+    win = lambda k: (E0 + 300 * k) * 1000  # noqa: E731
+    meta = {}
+    for name, k, edge in (('A0', 0, False), ('A2', 0, False), ('E1', 0, False), ('G0', 0, True), ('B0', 1, False),
+                          ('B1', 1, False), ('C0', 2, False), ('D0', 5, False), ('F0', 3, False)):
+        meta[lay.counter(name)] = (win(k), edge)
+    labels = t8_labels()
+    out = ra.t8_rows(t, res, meta, [labels])
+    # music windows 0, 1, 2, 5 (window 3 is speech, window 4 is edge); the group G0 carries the edge flag and is out
+    music = [st(n) for n in ('A0', 'A2', 'E1', 'B0', 'B1', 'C0', 'D0')]
+    assert t8_expected(music) == {'accepted': 7, 'V': 2, 'F': 2, 'F_cons': 4, 'n_crc': 6, 'D': 1}
+    check_t8_row(out['windows'], t8_expected(music), 3, 5)
+    # T8b: the windows inside programmes (1, 2 and 5; window 4 of the second programme is an edge window)
+    prog = [st(n) for n in ('B0', 'B1', 'C0', 'D0')]
+    check_t8_row(out['programmes'], t8_expected(prog), 3, 5)
+    assert out['programmes']['accepted'] == 4 and out['programmes']['V'] == 0
+    # windows_total is independent of the music labels and of the programmes; the edge window is in neither count
+    solo = {'windows': [t8_window(0, 'speech', 100, 40, 20), t8_window(1, 'too-few-words', 5, 3, 0),
+                        t8_window(2, 'music-mixed', 9, 9, 0, edge=True)], 'programmes': []}
+    r = ra.t8_rows(t, res, meta, [solo])
+    assert (r['windows']['windows_total'], r['windows']['windows_qualified'], r['windows']['accepted']) == (2, 0, 0)
+    assert r['windows']['coverage'] is None and r['windows']['label_caveat'] == LABEL_CAVEAT_SPEC % (0, 2)
+    # two measured blocks add: every labels file is read
+    both = ra.t8_rows(t, res, meta, [labels, solo])
+    assert (both['windows']['windows_qualified'], both['windows']['windows_total']) == (3, 7)
+
+
+def test_T8_through_evaluate_and_the_report():
+    lay = sections_table(35, 0, n_junk=250)
+    t = lay.table()
+    meta = {}
+    for j, k, edge in ((0, 0, False), (1, 1, False), (2, 3, False), (3, 0, True)):
+        for p in (0, 1):
+            meta[lay.counter('r%d_%d' % (j, p))] = ((E0 + 300 * k) * 1000, edge)
+    out = ra.evaluate_frequency(freq_input(t, group_meta=meta, labels=[t8_labels()]), model(), None, False)
+    tr = out.truth
+    assert tr['measured'] is True and tr['t8'] is not None
+    # music windows: records 0 and 1 (four V groups); record 2 is in the speech window, record 3 is flagged edge
+    check_t8_row(tr['t8']['windows'], {'accepted': 4, 'V': 4, 'F': 0, 'F_cons': 0, 'n_crc': 4, 'D': 0}, 3, 5)
+    check_t8_row(tr['t8']['programmes'], {'accepted': 2, 'V': 2, 'F': 0, 'F_cons': 0, 'n_crc': 2, 'D': 0}, 3, 5)
+    text = ra.render_report_text(tr, out.status_csv, out.extras)
+    assert 'T8 (music windows): accepted 4, V 4, F_cons 0, n_crc 4, H_g %.2f %%, A_g %.2f %%, P_g %.2f %%, tier not measured' % (
+        up_pct(beta_ub(0, 4)), up_pct(beta_ub(0, 4)), up_pct(beta_ub(0, 4))) in text
+    assert 'T8b (windows inside programmes): accepted 2, V 2, F_cons 0, n_crc 2, ' in text
+    assert '  windows_qualified 3 of windows_total 5' in text
+    assert '  ' + LABEL_CAVEAT_SPEC % (3, 5) in text
+    # without labels the subset is not measured
+    out2 = ra.evaluate_frequency(freq_input(t, group_meta=meta), model(), None, False)
+    assert out2.truth['t8'] is None
+    assert 'T8 Music-programme subset: not measured (labels file absent)' in ra.render_report_text(out2.truth, out2.status_csv)
+
+
+# ---- T9 conflicts, T10 block boundary, T4 bands, T3 idle row, the near-fill note, zero_accepted
+def test_zero_accepted_frequency_is_not_measured():
+    empty = ra.Table(np.zeros(0, np.int64), np.zeros((0, 16), np.uint8), np.zeros(0), np.zeros((0, 3, 16), np.uint8),
+                     np.zeros((0, 60), np.uint8))
+    tr = evaluate(empty).truth
+    assert tr['reasons'] == ['zero_accepted'] and tr['measured'] is False and tr['tier'] == 'not measured'
+    assert tr['rr_result'] == 'RR0' and tr['counts']['M8HI']['accepted'] is None and tr['control'] is None
+    assert all(v is None for v in tr['bounds'].values())
+    assert tr['fb_statement'].startswith('Role-1 key bytes 12-15 were not measured on this capture at 6140 kHz (reason: '
+                                         'zero_accepted).')
+    # and a table with one accepted group is a frequency that is audited (grammar-unverified here), not zero_accepted
+    one = sections_table(0, 0, n_junk=1).table()
+    assert evaluate(one).truth['reasons'] == ['grammar_unverified']
+
+
+def test_block_for_time_and_per_night_boundaries():
+    blocks = [{'block_id': 'a', 'b0_utc_date': '2026-12-04', 'start_ms': 1000, 'end_ms': 2000},
+              {'block_id': 'b', 'b0_utc_date': '2026-12-05', 'start_ms': 2000, 'end_ms': 3000}]
+    assert [ra.block_for_time(blocks, t) for t in (1000, 1999, 2000, 2999, 3000, 5000, 999, 0)] == [0, 0, 1, 1, 1, 1, 0, 0]
+    c = ra.EXPECTED_CONSTANTS
+    t0 = c['T_REF_MS']
+    blocks = [{'block_id': 'a', 'b0_utc_date': '2026-12-04', 'start_ms': t0, 'end_ms': t0 + 100 * 1200},
+              {'block_id': 'b', 'b0_utc_date': '2026-12-05', 'start_ms': t0 + 100 * 1200, 'end_ms': t0 + 200 * 1200}]
+    rows = [{'stratum': 'M8HI', 'counter': str(c['C_REF'] + k), 'status': 'V', 'cluster': 'c%d' % k}
+            for k in (0, 99, 100, 101)]
+    rows.append({'stratum': 'M8LO', 'counter': str(c['C_REF'] + 5), 'status': 'V', 'cluster': 'lo'})
+    out = ra.per_night_rows(rows, blocks, c)
+    assert [(r['night'], r['accepted_M8HI'], r['n_crc'], r['clusters_seen'], r['clusters_first_seen']) for r in out] == [
+        ('2026-12-04', 2, 2, 2, 2), ('2026-12-05', 2, 2, 2, 2)]
+    # the group time 100 groups after the start of block a is exactly the start of block b: it belongs to block b
+    assert ra.group_time_ms(c['C_REF'] + 100, c) == blocks[1]['start_ms']
+
+
+def test_T4_bands_and_the_idle_row_of_T3():
+    lay = sections_table(1, 0, extra_groups=[('m5', JUNK, JUNK, JUNK, 5.0), ('m9', JUNK, JUNK, JUNK, 9.999),
+                                             ('m10', JUNK, JUNK, JUNK, 10.0), ('m19', JUNK, JUNK, JUNK, 19.999),
+                                             ('m20', JUNK, JUNK, JUNK, 20.0), ('m50', JUNK, JUNK, JUNK, 50.0)])
+    t = lay.table()
+    res = run_audit_table(t)
+    row = truth_rows()['dev1246']
+    blocks = [{'start_ms': ra.utc_ms('2026-12-12T00:00:00Z')}]
+    text = ra.render_report_text(row, status_csv=ra.status_csv_text(res), blocks=blocks, constants=dict(ra.EXPECTED_CONSTANTS))
+    body, _ = table_rows(text, 'T4 by M8 band', 3)
+    # [5,10): 5.0 and 9.999; [10,20): 10.0 and 19.999; [20,inf): 20.0 and 50.0 and the two V groups of the record (margin 20.0)
+    assert body == [['[5,10)', '0', '2'], ['[10,20)', '0', '2'], ['[20,inf)', '2', '2']]
+    # T3: the idle row counts the role-1 ACELP words of the idle groups
+    lay = Layout(base=9000)
+    lay.group('hi', JUNK, JUNK, JUNK, margin8=20.0)
+    lay.group('lo', JUNK, JUNK, JUNK, margin8=3.0)
+    lay.group('idle', JUNK, JUNK, JUNK, margin8=float('inf'))
+    t = lay.table()
+    t.modes[0, :] = 0x60                                          # every word ACELP: 15 role-1, 15 role-2, 15 role-3 words
+    t.modes[1, [1, 5, 9, 13, 17, 21, 25, 29]] = 0x60              # 8 role-1 words
+    t.modes[1, [2, 6, 10]] = 0x61                                 # 3 role-2 words
+    t.modes[1, 3] = 0x62                                          # 1 role-3 word
+    t.modes[2, [1, 5, 9]] = 0x63                                  # 3 role-1 words of the idle group
+    t.modes[2, 2] = 0x63                                          # and a role-2 word (counted nowhere in the idle row)
+    res = run_audit_table(t)
+    ex = ra.exposure_of(res)
+    assert ex['role1_acelp_words'] == {'M8HI': 15, 'M8LO': 8, 'I': 3, 'all': 26}
+    assert (ex['role2_acelp_words_M8LO'], ex['role3_acelp_words_M8LO']) == (3, 1)
+    same_vp(ex['m8lo_share'], 8 / 26)
+    truth = json.loads(json.dumps(row))
+    truth['exposure'] = json.loads(json.dumps(ex))
+    text = ra.render_report_text(truth)
+    body, _ = table_rows(text, 'T3 Exposure', 4)
+    assert body == [['M8HI', '15'], ['M8LO', '8'], ['I', '3'], ['all', '26']]
+    assert 'M8LO share of all role-1 fill words: %.2f %%' % up_pct(8 / 26) in text
+
+
+def fake_status_csv(items):
+    """A status csv of (counter, stratum, margin8, status) rows: the columns T4 reads, the others empty."""
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator='\n')
+    w.writerow(ra.STATUS_COLUMNS)
+    for c, st, m8, status in items:
+        row = {k: '' for k in ra.STATUS_COLUMNS}
+        row.update(counter=str(c), stratum=st, margin8=repr(float(m8)), status=status, span12_15='1')
+        w.writerow([row[k] for k in ra.STATUS_COLUMNS])
+    return buf.getvalue()
+
+
+def test_T4_blocks_of_30_minutes_are_anchored_at_the_capture_start():
+    c = ra.EXPECTED_CONSTANTS
+    items = [(c['C_REF'] + n, 'M8HI', 12.0, 'V' if n != 3000 else 'N') for n in (0, 1000, 2000, 3000)]
+    items.append((c['C_REF'] + 1000, 'M8LO', 3.0, 'V'))                 # M8LO is not in T4
+    # the capture starts 700 s before the group of counter C_REF (the earliest block start of the frequency, listed second):
+    # group offsets 700 s, 1900 s, 3100 s and 4300 s fall in the 30-minute blocks 0, 1, 1 and 2
+    t0 = c['T_REF_MS'] - 700000
+    blocks = [{'start_ms': t0 + 9000000}, {'start_ms': t0}]
+    text = ra.render_report_text(truth_rows()['dev1246'], status_csv=fake_status_csv(items), blocks=blocks,
+                                 constants=dict(c))
+    body, after = table_rows(text, 'T4 Representativeness', 3)
+    assert body == [['0', '1', '0'], ['1', '2', '0'], ['2', '0', '1']] and after.startswith('T4 by M8 band')
+    # a width of 30 minutes: offsets 1799 s and 1801 s are in the blocks 0 and 1
+    items = [(c['C_REF'] + n, 'M8HI', 12.0, 'V') for n in (1, 1500)]       # 1.2 s and 1800 s after the start of the capture
+    text = ra.render_report_text(truth_rows()['dev1246'], status_csv=fake_status_csv(items),
+                                 blocks=[{'start_ms': c['T_REF_MS']}], constants=dict(c))
+    body, _ = table_rows(text, 'T4 Representativeness', 2)
+    assert body == [['0', '1', '0'], ['1', '1', '0']]
+
+
+def test_near_fill_note_marks_role0_key_suspects():
+    row = json.loads(json.dumps(truth_rows()['dev1246']))
+    row['near_fill'] = [
+        {'counter': 111, 'phase': 0, 'fill_bytes': 12, 'differing_positions': [11, 13, 14, 15]},
+        {'counter': 222, 'phase': 1, 'fill_bytes': 12, 'differing_positions': [12, 13, 14, 15]},
+        {'counter': 333, 'phase': 2, 'fill_bytes': 13, 'differing_positions': [10, 13, 15]},
+        {'counter': 444, 'phase': 0, 'fill_bytes': 15, 'differing_positions': [15]},
+        {'counter': 555, 'phase': 1, 'fill_bytes': 13, 'differing_positions': [0, 14, 15]}]
+    lines = ra.render_report_text(row).split('\n')
+    i = [j for j, ln in enumerate(lines) if ln.startswith('near-fill list')][0]
+    got = {int(ln.split()[0]): ln.endswith('role-0 key suspect') for ln in lines[i + 2:i + 7]}
+    assert got == {111: True, 222: False, 333: True, 444: False, 555: True}
+
+
+def test_unit_conflicts_are_counted_and_reported(tmp_path):
+    sp = BlockSpec('B-20261212-0')
+    acc = [int(c) for c in sp.keys['counters'][sp.keys['accepted']]]
+    c1, c2, c3 = acc[10], acc[200], acc[300]
+    u = sp.units
+
+    def dup(counter, held, in_time):
+        j = int(np.flatnonzero((u['counters'] == counter) & (u['phases'] == 0))[0])
+        for k in u:
+            u[k] = np.concatenate([u[k], u[k][j:j + 1]])
+        u['held'][-1], u['in_time'][-1] = held, in_time
+    dup(c1, False, True)                  # in time and not held: a conflict
+    dup(c2, False, True)
+    dup(c2, False, True)                  # a second row of the same counter: still one conflicting counter
+    dup(c3, False, False)                 # not in time: not a conflict
+    sp.group_windows = {c: ((E0 + 300 * (i // 60)) * 1000, False) for i, c in enumerate(sorted(int(x) for x in sp.keys['counters']))}
+    sp.write_labels = t8_labels()
+    tr = Tree(tmp_path / 'conf', [sp])
+    assert tr.run() == 0
+    t = tr.truth()
+    assert [a for a in t['anomalies'] if a['name'] == 'unit_conflicts'] == [
+        {'counters': sorted([c1, c2]), 'name': 'unit_conflicts'}]
+    assert t['measured'] is True and t['counts']['M8HI']['accepted'] == 495        # the held duplicates change no count
+    text = (tr.results / ('role1_report_%d.txt' % KHZ)).read_text()
+    assert 'conflicts (units with in_time true and held false): 2' in text
+    assert 'anomaly unit_conflicts: %d, %d' % tuple(sorted([c1, c2])) in text
+    # the base tree has none
+    assert 'conflicts (units with in_time true and held false): 0' in ra.render_report_text(
+        base_truth_json(), extras={'conflicts': 0})
+    # T8 through the files of the tree: groups_<kHz>.csv gives window_ms and edge, labels_<kHz>.json the windows; the row is
+    # regenerated from status_<kHz>.csv and the mapping alone
+    rows = ra.parse_status_csv((tr.results / ('status_%d.csv' % KHZ)).read_text())
+    order = {c: i for i, c in enumerate(sorted(int(x) for x in sp.keys['counters']))}
+    kwin = {c: i // 60 for c, i in order.items()}
+    # the music windows of the labels are 0, 1, 2 and 5 (window 3 is speech, window 4 an edge window of the labels, whose groups
+    # are in no row); the programmes cover the windows 1, 2 and 5
+    music_k, prog_k = {0, 1, 2, 5}, {1, 2, 5}
+    for key, ks_ in (('windows', music_k), ('programmes', prog_k)):
+        sel = [r['status'] for r in rows if r['stratum'] == 'M8HI' and kwin[int(r['counter'])] in ks_]
+        exp = t8_expected(sel)
+        assert exp['accepted'] > 100
+        check_t8_row(t['t8'][key], exp, 3, 5)
+
+
+def test_role0_gate_counts_e8f7_words_of_the_untested_groups():
+    n = 5
+    modes = np.zeros((n, 60), np.uint8) + 0x60
+    modes[0, [0, 4, 8]] = [0xF0, 0xE8, 0xF7]                      # three role-0 words of modes 0xE8-0xF7 (both ends)
+    modes[0, [12, 16]] = 0xE7                                     # one below the range: not counted
+    modes[0, [1, 5, 9]] = 0xF0                                    # role-1 words of those modes are not counted
+    modes[1, 0] = 0xFC                                            # a TCX20 role-0 word: the group is tested
+    modes[1, [4, 8]] = 0xF0                                       # not counted: the group is tested
+    modes[2, [0, 24, 44]] = 0xF0                                  # present = phases 0 and 2: slot 24 is in phase 1, absent
+    modes[3, [0, 4]] = [0xF1, 0xF2]                               # the idle group
+    du = np.zeros((n, 3, 716), np.uint8)
+    for g in range(n):
+        du[g] = du_of(modes[g])
+    present = np.ones((n, 3), bool)
+    present[2] = [True, False, True]
+    t = ra.Table(np.arange(100, 100 + n), np.zeros((n, 16), np.uint8), [20.0, 3.0, 20.0, float('inf'), 20.0],
+                 np.zeros((n, 3, 16), np.uint8), modes, du=du, present=present)
+    gate, extras = ra.role0_gate(t, None, zero_decode)
+    assert gate['M8HI']['groups_tested'] == 0 and gate['M8LO']['groups_tested'] == 1 and gate['I']['groups_tested'] == 0
+    assert (gate['M8HI']['groups_no_transform_word'], gate['M8HI']['no_transform_e8f7_words']) == (3, 5)
+    assert (gate['M8LO']['groups_no_transform_word'], gate['M8LO']['no_transform_e8f7_words']) == (0, 0)
+    assert (gate['I']['groups_no_transform_word'], gate['I']['no_transform_e8f7_words']) == (1, 2)
+    assert extras['no_transform_e8f7_words'] == {'M8HI': 5, 'M8LO': 0, 'I': 2}
+    assert gate['audit_failed'] is None
+    # the number is written to the JSON row and printed with groups_no_transform_word in T11
+    row = json.loads(ra.dumps_json(dict(truth_rows()['dev1246'], role0_gate=gate)))
+    assert row['role0_gate']['M8HI']['no_transform_e8f7_words'] == 5 and row['role0_gate']['I']['no_transform_e8f7_words'] == 2
+    text = ra.render_report_text(row)
+    assert ('groups_no_transform_word (not tested; role-0 words of modes 0xE8-0xF7 in brackets): '
+            'M8HI 3 [5], M8LO 0 [0], I 1 [2]') in text
+    # the fixture rows of the three development sets carry no such key: the report prints nothing for them
+    assert 'groups_no_transform_word' not in ra.render_report_text(truth_rows()['dev1246'])
+
+
+# ---- the wording rules and the fixed sentences hold for the whole report, not only for the sentences of 6.5 to 6.9
+W2_WORDS = ('accurate', 'exact', 'error-free', 'zero errors', 'correct keys', 'guaranteed', 'proved')
+W9_PHRASES = ('of all accepted groups', 'of all groups')
+W2_NEGATION = 'no reading of it as error-free is permitted'          # the one use of a forbidden word: FB1 forbids the reading
+CAV_SPEC = ('Groups of one carousel text are not independent evidence: the %d checked groups hold %d distinct texts (%.2f '
+            'groups per text), so this bound counts repeats of a text as separate trials.')
+SBOUND_SPEC_FRAGMENTS = (
+    'u(F_cons, accepted M8HI) / d_lo', 'joint confidence at least 90 % (two 95 % one-sided pieces)',
+    'It covers wrong keys of the planted kinds that fell into N.',
+    'It assumes that real wrong keys are detected at the planted rate d_lo.',
+    'Planted keys are random in bytes 12-15 and drawn uniformly over M8HI', 'baseline-N groups')
+
+
+def check_whole_report(text, truth):
+    """W2 and W9 over every line of the report text, CAV beside the bounds, the S-bound with its assumption sentence."""
+    low = text.lower().replace(W2_NEGATION, '')
+    for w in W2_WORDS:
+        assert w not in low, w
+    for ph in W9_PHRASES:
+        assert ph not in low, ph
+    if not truth['measured']:
+        return                                   # nothing is bounded: no bound line, no CAV, no S-bound
+    b, hi = truth['bounds'], truth['counts']['M8HI']
+    assert 'H_g (headline) %.2f %%' % b['H_g']['pct'] in text
+    t1 = text[text.index('T1 Population'):text.index('T2 Localisation')]           # the table of the bounds and what follows
+    assert 'H_g (headline)' in t1
+    if truth['gates']['invariance']['pass']:
+        assert truth['correlation_caveat'] == CAV_SPEC % (hi['n_crc'], hi['N_c'], hi['groups_per_text'])
+        assert truth['correlation_caveat'] in text
+        assert truth['correlation_caveat'] in t1                                        # CAV beside the bounds (W3)
+    else:
+        assert truth['correlation_caveat'] is None and CAV_SPEC[:40] not in text
+    if b['S_bound'] is not None:
+        assert 'S-bound %.2f %% (d_lo %.2f %%)' % (b['S_bound']['pct'], b['d_lo']['pct']) in text
+        for frag in SBOUND_SPEC_FRAGMENTS:
+            assert frag in t1, frag                                                     # the S-bound with its assumption sentence
+
+
+def test_whole_report_wording(base_tree):
+    assert ra.FORBIDDEN_WORDS == W2_WORDS and ra.FORBIDDEN_PHRASES == W9_PHRASES
+    rows = list(truth_rows().values()) + list(truth_variants().values())
+    n_cav = n_sb = 0
+    for tr in rows:
+        text = ra.render_report_text(tr)
+        check_whole_report(text, tr)
+        n_cav += bool(tr['correlation_caveat'] and tr['measured'])
+        n_sb += tr['bounds']['S_bound'] is not None and tr['measured']
+    assert n_cav >= 3 and n_sb >= 3                                # the checks above looked at real sentences
+    t = base_tree.truth()
+    text = (base_tree.results / ('role1_report_%d.txt' % KHZ)).read_text()
+    check_whole_report(text, t)
+    assert t['bounds']['S_bound'] is not None and t['correlation_caveat'] == CAV_SPEC % (
+        t['counts']['M8HI']['n_crc'], t['counts']['M8HI']['N_c'], t['counts']['M8HI']['groups_per_text'])
+    # the checks do see a violation: a forbidden word in a table title, a dropped CAV or a dropped assumption sentence
+    cav = t['correlation_caveat']
+    i = text.index(cav, text.index('T1 Population'))                  # the copy of CAV beside the bounds (the other is in HL)
+    for bad in (text.replace('anomalies: none', 'anomalies: none; all keys exact'),
+                text.replace('T1 Population and bounds (', 'T1 Population and bounds of all accepted groups ('),
+                text.replace(cav, ''), text[:i] + text[i + len(cav):], text.replace(ra.SBOUND_SENTENCE, '')):
+        assert bad != text
+        with pytest.raises(AssertionError):
+            check_whole_report(bad, t)
 
 
 # ----------------------------------------------------------------------------------------------------------------

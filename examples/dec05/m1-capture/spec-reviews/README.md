@@ -69,3 +69,9 @@ mutation figures, residual minor test gaps, and the numbered list of spec issues
 the specs yet). Verdicts: step 1 accept, step 2 accept, step 3 accept with changes (five minor test gaps). The full
 tests directory runs 484 passed, 1 skipped on the committed tree. The pinned scheduler builder needs the pinned
 interpreter (`work/venv311`, numpy 1.26.4); the pin script must name it.
+
+## Stage 2, step 6 (2026-12-06, workflow wf_aec32e11-f0b)
+
+`role1_audit.py` and `test_role1_audit.py`: builder, independent verifier (10 major findings), fixer, second independent
+re-verifier (accept). Record: `stage2-step6-review.md` (mutation 84 of 86 caught, the 2 survivors provably equivalent;
+17 spec issues for the freeze commit, none edited into the specs). 48 tests passed on the committed tree.

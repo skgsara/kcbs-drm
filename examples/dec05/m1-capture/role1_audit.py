@@ -1212,9 +1212,10 @@ def has_transform_role0(modes, present):
 
 def role0_gate(table, fail_rows=None, decode=None):
     """The role-0 transform codec gate of 4.5 (report only). table needs du and present. fail_rows: {counters, ks, du,
-    present} of the rows with choice -1 (row audit_failed). Returns (gate dict of the `role0_gate` key of 3.8, extras)
-    where extras holds groups_no_transform_word and the words of modes 0xe8-0xf7 of the groups not tested, the
-    anomalies codec_audit_mismatch and audit_failure_not_reproduced, and the number of decoder calls."""
+    present} of the rows with choice -1 (row audit_failed). Returns (gate dict of the `role0_gate` key of 3.8, extras).
+    Each stratum row of the gate also holds groups_no_transform_word (the groups with no TCX20 or HQ role-0 word, not
+    tested) and no_transform_e8f7_words (the role-0 words of modes 0xE8-0xF7 of those groups, 4.5); extras repeats both
+    and holds the anomalies codec_audit_mismatch and audit_failure_not_reproduced and the number of decoder calls."""
     strata = table.stratum_names()
     gate = {s: {'groups_tested': 0, 'words': {}, 'flagged_frames': {}, 'groups_with_flag': 0} for s in
             ('M8HI', 'M8LO', 'I')}
@@ -1228,7 +1229,7 @@ def role0_gate(table, fail_rows=None, decode=None):
             extras['groups_no_transform_word'][st] += 1
             on = np.repeat(np.asarray(present, bool), 20)
             fam = family_names(table.modes[i])
-            extras['no_transform_e8f7_words'][st] += int(((fam == 'other_e8_f7') & on).sum())
+            extras['no_transform_e8f7_words'][st] += int(((fam == 'other_e8_f7') & on & (ROLE == 0)).sum())
             continue
         r = role0_group(table.du[i], table.ks[i], present, decode)
         extras['calls'] += 1
@@ -1267,6 +1268,8 @@ def role0_gate(table, fail_rows=None, decode=None):
     for s in ('M8HI', 'M8LO', 'I'):
         gate[s]['words'] = dict(sorted(gate[s]['words'].items()))
         gate[s]['flagged_frames'] = dict(sorted(gate[s]['flagged_frames'].items()))
+        gate[s]['groups_no_transform_word'] = extras['groups_no_transform_word'][s]
+        gate[s]['no_transform_e8f7_words'] = extras['no_transform_e8f7_words'][s]
     if failed:
         failed['words'] = dict(sorted(failed['words'].items()))
         failed['flagged_frames'] = dict(sorted(failed['flagged_frames'].items()))
@@ -1988,10 +1991,10 @@ def load_session(manifest_path, out_root, blocks_dir=None):
             raise Refusal('manifest_mismatch', {'what': 'report spec_sha256 differs from session-manifest.json',
                                                 'block': bid})
         consts = report.get('constants')
-        if consts != EXPECTED_CONSTANTS:
-            raise Refusal('constants_mismatch', {'block': bid, 'constants': consts})
         if constants is not None and consts != constants:
             raise Refusal('constants_mismatch', {'block': bid, 'what': 'constants differ across blocks'})
+        if consts != EXPECTED_CONSTANTS:
+            raise Refusal('constants_mismatch', {'block': bid, 'constants': consts})
         constants = consts
         if float(consts['ACCEPT_MARGIN']) != accept_margin_of_module() or float(consts['ACCEPT_MARGIN']) != 5.0:
             raise Refusal('constants_mismatch', {'block': bid, 'what': 'ACCEPT_MARGIN'})
@@ -2531,10 +2534,10 @@ def render_report_text(truth, status_csv=None, extras=None, blocks=None, constan
                            e['groups_with_flag']])
         L += _table('T11 Role-0 transform codec gate (4.5; report only)',
                     ['row', 'groups tested', 'role-0 words decoded', 'flagged frames', 'groups with a flag'], rows11)
-        ex0 = extras.get('role0_extras')
-        if ex0:
-            L.append('groups_no_transform_word: ' + ', '.join('%s %d' % kv for kv in sorted(
-                ex0['groups_no_transform_word'].items())))
+        nt = [(n, r0[n]) for n in ('M8HI', 'M8LO', 'I') if r0.get(n) is not None and 'groups_no_transform_word' in r0[n]]
+        if nt:
+            L.append('groups_no_transform_word (not tested; role-0 words of modes 0xE8-0xF7 in brackets): ' + ', '.join(
+                '%s %d [%d]' % (n, e['groups_no_transform_word'], e['no_transform_e8f7_words']) for n, e in nt))
     L.append('')
     text = '\n'.join(L) + '\n'
     return prefix + text if prefix else text
