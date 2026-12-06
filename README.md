@@ -141,6 +141,11 @@ are on this branch; `block.json` also holds the gaps between all recorded cells 
 - `edo-3205`: 2026-12-06T13:49:19.533906+00:00 to 2026-12-06T13:49:30.886414+00:00 (11.4 s)
 - `edo-3205`: 2026-12-06T13:49:35.646414+00:00 to 2026-12-06T13:49:49.386432+00:00 (13.7 s)
 - `edo-3205`: 2026-12-06T13:50:11.021432+00:00 to 2026-12-06T13:50:22.506418+00:00 (11.5 s)
+- `edo-3205`: 2026-12-06T13:50:23.426418+00:00 to 2026-12-06T13:50:29.526427+00:00 (6.1 s)
+- `edo-3205`: 2026-12-06T13:54:51.526427+00:00 to 2026-12-06T13:55:03.026451+00:00 (11.5 s)
+- `edo-3205`: 2026-12-06T14:13:33.626451+00:00 to 2026-12-06T14:15:02.826491+00:00 (89.2 s)
+- `edo-3205`: 2026-12-06T14:24:44.246491+00:00 to 2026-12-06T14:24:49.266477+00:00 (5.0 s)
+- `edo-3205`: 2026-12-06T14:34:52.266477+00:00 to 2026-12-06T14:35:02.586510+00:00 (10.3 s)
 - `edo-6140`: 2026-12-06T09:14:52.564260+00:00 to 2026-12-06T09:15:03.484408+00:00 (10.9 s)
 - `edo-6140`: 2026-12-06T09:30:07.744408+00:00 to 2026-12-06T09:30:23.264560+00:00 (15.5 s)
 - `edo-6140`: 2026-12-06T09:30:24.504560+00:00 to 2026-12-06T09:30:33.424569+00:00 (8.9 s)
@@ -254,6 +259,10 @@ are on this branch; `block.json` also holds the gaps between all recorded cells 
 - `edo-6140`: 2026-12-06T13:49:19.526406+00:00 to 2026-12-06T13:49:30.846414+00:00 (11.3 s)
 - `edo-6140`: 2026-12-06T13:49:35.653914+00:00 to 2026-12-06T13:49:49.466432+00:00 (13.8 s)
 - `edo-6140`: 2026-12-06T13:50:11.026432+00:00 to 2026-12-06T13:50:22.486418+00:00 (11.5 s)
+- `edo-6140`: 2026-12-06T13:50:23.413918+00:00 to 2026-12-06T13:50:29.506427+00:00 (6.1 s)
+- `edo-6140`: 2026-12-06T13:54:51.506427+00:00 to 2026-12-06T13:55:02.466451+00:00 (11.0 s)
+- `edo-6140`: 2026-12-06T14:14:52.466451+00:00 to 2026-12-06T14:15:02.406491+00:00 (9.9 s)
+- `edo-6140`: 2026-12-06T14:34:52.406491+00:00 to 2026-12-06T14:35:02.466510+00:00 (10.1 s)
 - `jl1edu-3205`: 2026-12-06T09:14:51.623768+00:00 to 2026-12-06T09:15:02.203511+00:00 (10.6 s)
 - `jl1edu-3205`: 2026-12-06T09:32:54.343511+00:00 to 2026-12-06T09:35:01.883121+00:00 (127.5 s)
 - `jl1edu-3205`: 2026-12-06T09:54:51.883121+00:00 to 2026-12-06T09:55:01.722890+00:00 (9.8 s)
@@ -268,6 +277,10 @@ are on this branch; `block.json` also holds the gaps between all recorded cells 
 - `jl1edu-3205`: 2026-12-06T12:48:22.761210+00:00 to 2026-12-06T12:48:29.261301+00:00 (6.5 s)
 - `jl1edu-3205`: 2026-12-06T12:54:54.261301+00:00 to 2026-12-06T12:55:01.781330+00:00 (7.5 s)
 - `jl1edu-3205`: 2026-12-06T13:14:51.781330+00:00 to 2026-12-06T13:15:02.701258+00:00 (10.9 s)
+- `jl1edu-3205`: 2026-12-06T13:33:01.341258+00:00 to 2026-12-06T13:35:01.961222+00:00 (120.6 s)
+- `jl1edu-3205`: 2026-12-06T13:54:51.961222+00:00 to 2026-12-06T13:55:01.360921+00:00 (9.4 s)
+- `jl1edu-3205`: 2026-12-06T14:14:51.360921+00:00 to 2026-12-06T14:15:01.920513+00:00 (10.6 s)
+- `jl1edu-3205`: 2026-12-06T14:33:03.480513+00:00 to 2026-12-06T14:35:02.360451+00:00 (118.9 s)
 - `jl1edu-6140`: 2026-12-06T09:14:51.603768+00:00 to 2026-12-06T09:15:02.363511+00:00 (10.8 s)
 - `jl1edu-6140`: 2026-12-06T09:32:54.343511+00:00 to 2026-12-06T09:35:01.883121+00:00 (127.5 s)
 - `jl1edu-6140`: 2026-12-06T09:54:51.883121+00:00 to 2026-12-06T09:55:01.382890+00:00 (9.5 s)
@@ -281,19 +294,21 @@ are on this branch; `block.json` also holds the gaps between all recorded cells 
 - `jl1edu-6140`: 2026-12-06T12:33:01.161230+00:00 to 2026-12-06T12:35:01.981210+00:00 (120.8 s)
 - `jl1edu-6140`: 2026-12-06T12:52:33.601210+00:00 to 2026-12-06T12:55:02.201330+00:00 (148.6 s)
 - `jl1edu-6140`: 2026-12-06T13:14:52.201330+00:00 to 2026-12-06T13:15:01.901258+00:00 (9.7 s)
+- `jl1edu-6140`: 2026-12-06T13:33:01.341258+00:00 to 2026-12-06T13:35:01.941222+00:00 (120.6 s)
+- `jl1edu-6140`: 2026-12-06T13:54:51.941222+00:00 to 2026-12-06T13:55:01.480922+00:00 (9.5 s)
+- `jl1edu-6140`: 2026-12-06T14:14:51.480922+00:00 to 2026-12-06T14:15:02.140518+00:00 (10.7 s)
+- `jl1edu-6140`: 2026-12-06T14:33:03.480518+00:00 to 2026-12-06T14:35:02.000451+00:00 (118.5 s)
 
 ## Notes
 
 - Recording interrupted on all four channels from 2026-12-06T11:24:16Z to 11:47:28Z: the recording machine was restarted, the recorders lost their connections at 11:24:16Z and the loops were relaunched with the original START and END at 11:47:28Z.
 - Receivers closed several connections earlier in the block (ConnectionClosedError in the per-cell recorder error); the loops reconnected on their own.
-- From 2026-12-06T13:29:17Z the Edogawa receiver (edo-6140 and edo-3205) closed every connection within a few seconds of the grant; the registered loop reconnected every 8 to 10 s, which produced many cells of under two seconds each. JL1EDU was not affected.
+- From 2026-12-06T13:29:17Z until 13:50:28Z the Edogawa receiver (edo-6140 and edo-3205) closed every connection within a few seconds of the grant; the registered loop reconnected every 8 to 10 s, which produced many cells of under two seconds each. The connection held again from 13:50:28Z. JL1EDU was not affected.
+- The block ended 2026-12-06T14:55:00Z; every recorder had stopped and no cell was open when the final pack was made.
 
 ## Cells not on this branch, or with a problem
 
-- `jl1edu-3205-20261206T133500Z`: not closed (empty or unfinished receipt), not on this branch
-- `jl1edu-6140-20261206T133500Z`: not closed (empty or unfinished receipt), not on this branch
-- `edo-3205-20261206T135028Z`: not closed (empty or unfinished receipt), not on this branch
-- `edo-6140-20261206T135028Z`: not closed (empty or unfinished receipt), not on this branch
+- none
 
 ## Cells
 
@@ -408,6 +423,8 @@ are on this branch; `block.json` also holds the gaps between all recorded cells 
 | `edo-6140-20261206T133230Z` | 2026-12-06T13:32:30.334083+00:00 | 0.0 | 0 | `e3b0c44298fc1c14…` | HTTPError: HTTP Error 502: Bad Gateway |
 | `edo-3205-20261206T133500Z` | 2026-12-06T13:35:00.345303+00:00 | 0.18 | 1 | `870960e2dde91bc2…` | ConnectionClosedError: no close frame received or sent |
 | `edo-6140-20261206T133500Z` | 2026-12-06T13:35:00.328689+00:00 | 0.32 | 1 | `2e1d7bcc046c04cf…` | ConnectionClosedError: no close frame received or sent |
+| `jl1edu-3205-20261206T133500Z` | 2026-12-06T13:35:00.549595+00:00 | 1190.0 | 4 | `287ca9adef4005a2…` |  |
+| `jl1edu-6140-20261206T133500Z` | 2026-12-06T13:35:00.550790+00:00 | 1190.0 | 4 | `4dd9f5ed0fab291f…` |  |
 | `edo-3205-20261206T133511Z` | 2026-12-06T13:35:11.256253+00:00 | 1.175 | 1 | `d3710d8ad287d14b…` | ConnectionClosedError: no close frame received or sent |
 | `edo-6140-20261206T133511Z` | 2026-12-06T13:35:11.255167+00:00 | 0.56 | 1 | `d78422f17bf9356f…` | ConnectionClosedError: no close frame received or sent |
 | `edo-3205-20261206T133520Z` | 2026-12-06T13:35:20.123345+00:00 | 0.58 | 1 | `e9b4294dd217e12a…` | ConnectionClosedError: no close frame received or sent |
@@ -590,3 +607,18 @@ are on this branch; `block.json` also holds the gaps between all recorded cells 
 | `edo-6140-20261206T134948Z` | 2026-12-06T13:49:48.099204+00:00 | 21.56 | 1 | `6b01ee8e2a3ea121…` | ConnectionClosedError: no close frame received or sent |
 | `edo-3205-20261206T135021Z` | 2026-12-06T13:50:21.287892+00:00 | 0.92 | 1 | `01e5ffd77964a5e9…` | ConnectionClosedError: no close frame received or sent |
 | `edo-6140-20261206T135021Z` | 2026-12-06T13:50:21.277944+00:00 | 0.9275 | 1 | `060d4009ea59bbff…` | ConnectionClosedError: no close frame received or sent |
+| `edo-3205-20261206T135028Z` | 2026-12-06T13:50:28.424555+00:00 | 262.0 | 1 | `04759809abd1dbf3…` |  |
+| `edo-6140-20261206T135028Z` | 2026-12-06T13:50:28.391840+00:00 | 262.0 | 1 | `228a27b6f2de1564…` |  |
+| `edo-3205-20261206T135500Z` | 2026-12-06T13:55:00.946998+00:00 | 1110.6 | 4 | `732df62f73512e1d…` | ConnectionClosedError: no close frame received or sent |
+| `edo-6140-20261206T135500Z` | 2026-12-06T13:55:00.933872+00:00 | 1190.0 | 4 | `e9a8b67c8fc4b150…` |  |
+| `jl1edu-3205-20261206T135500Z` | 2026-12-06T13:55:00.149937+00:00 | 1190.0 | 4 | `f42704ed93cf0124…` |  |
+| `jl1edu-6140-20261206T135500Z` | 2026-12-06T13:55:00.153740+00:00 | 1190.0 | 4 | `e49f539635f0fcd3…` |  |
+| `edo-3205-20261206T141500Z` | 2026-12-06T14:15:00.964772+00:00 | 581.42 | 2 | `9727155a5d73cfca…` | ConnectionClosedError: no close frame received or sent |
+| `edo-6140-20261206T141500Z` | 2026-12-06T14:15:00.900852+00:00 | 1190.0 | 4 | `375610640ccdf0bc…` |  |
+| `jl1edu-3205-20261206T141500Z` | 2026-12-06T14:15:00.555332+00:00 | 1081.56 | 4 | `a639b80729ce3b2a…` | ConnectionClosedError: no close frame received or sent |
+| `jl1edu-6140-20261206T141500Z` | 2026-12-06T14:15:00.671198+00:00 | 1081.34 | 4 | `1332b7ef55eae51e…` | ConnectionClosedError: no close frame received or sent |
+| `edo-3205-20261206T142447Z` | 2026-12-06T14:24:47.561780+00:00 | 603.0 | 3 | `1dd533cb05bb7eba…` |  |
+| `edo-3205-20261206T143500Z` | 2026-12-06T14:35:00.699670+00:00 | 1115.36 | 4 | `759fd1d172070bee…` | ConnectionClosedError: no close frame received or sent |
+| `edo-6140-20261206T143500Z` | 2026-12-06T14:35:00.875761+00:00 | 1115.495 | 4 | `18ec27fa34005b0d…` | ConnectionClosedError: no close frame received or sent |
+| `jl1edu-3205-20261206T143500Z` | 2026-12-06T14:35:00.694744+00:00 | 1190.0 | 4 | `94388dddac4016ef…` |  |
+| `jl1edu-6140-20261206T143500Z` | 2026-12-06T14:35:00.678837+00:00 | 1190.0 | 4 | `197c4e0a82cf88c1…` |  |

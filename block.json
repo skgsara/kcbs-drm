@@ -9,7 +9,8 @@
   "notes": [
     "Recording interrupted on all four channels from 2026-12-06T11:24:16Z to 11:47:28Z: the recording machine was restarted, the recorders lost their connections at 11:24:16Z and the loops were relaunched with the original START and END at 11:47:28Z.",
     "Receivers closed several connections earlier in the block (ConnectionClosedError in the per-cell recorder error); the loops reconnected on their own.",
-    "From 2026-12-06T13:29:17Z the Edogawa receiver (edo-6140 and edo-3205) closed every connection within a few seconds of the grant; the registered loop reconnected every 8 to 10 s, which produced many cells of under two seconds each. JL1EDU was not affected."
+    "From 2026-12-06T13:29:17Z until 13:50:28Z the Edogawa receiver (edo-6140 and edo-3205) closed every connection within a few seconds of the grant; the registered loop reconnected every 8 to 10 s, which produced many cells of under two seconds each. The connection held again from 13:50:28Z. JL1EDU was not affected.",
+    "The block ended 2026-12-06T14:55:00Z; every recorder had stopped and no cell was open when the final pack was made."
   ],
   "cells": [
     {
@@ -1759,16 +1760,34 @@
     {
       "stem": "jl1edu-3205-20261206T133500Z",
       "channel": "jl1edu-3205",
-      "state": "open",
-      "wav_bytes": 190583084,
-      "staged": false
+      "state": "closed",
+      "wav_bytes": 228480044,
+      "started_utc": "2026-12-06T13:35:00.549595+00:00",
+      "sample_pairs": 57120000,
+      "sample_seconds": 1190.0,
+      "error": null,
+      "target_reached": true,
+      "iq_pcm_sha256": "287ca9adef4005a25db56462115cd332ba4b3f92eba00f7b8b756da0475d4779",
+      "t0": "2026-12-06T13:35:01.961222+00:00",
+      "t0_source": "packet timestamp",
+      "staged": true,
+      "timing_missing": false
     },
     {
       "stem": "jl1edu-6140-20261206T133500Z",
       "channel": "jl1edu-6140",
-      "state": "open",
-      "wav_bytes": 190585964,
-      "staged": false
+      "state": "closed",
+      "wav_bytes": 228480044,
+      "started_utc": "2026-12-06T13:35:00.550790+00:00",
+      "sample_pairs": 57120000,
+      "sample_seconds": 1190.0,
+      "error": null,
+      "target_reached": true,
+      "iq_pcm_sha256": "4dd9f5ed0fab291f56a0d193072b375544ac4a33f01a03ec49fd2a4f5f1bd208",
+      "t0": "2026-12-06T13:35:01.941222+00:00",
+      "t0_source": "packet timestamp",
+      "staged": true,
+      "timing_missing": false
     },
     {
       "stem": "edo-3205-20261206T133511Z",
@@ -4685,22 +4704,248 @@
     {
       "stem": "edo-3205-20261206T135028Z",
       "channel": "edo-3205",
-      "state": "open",
-      "wav_bytes": 12706604,
-      "staged": false
+      "state": "closed",
+      "wav_bytes": 50304044,
+      "started_utc": "2026-12-06T13:50:28.424555+00:00",
+      "sample_pairs": 12576000,
+      "sample_seconds": 262.0,
+      "error": null,
+      "target_reached": true,
+      "iq_pcm_sha256": "04759809abd1dbf319d3b4326195acea705bd025505dee61a5ec61936878c86e",
+      "t0": "2026-12-06T13:50:29.526427+00:00",
+      "t0_source": "packet timestamp",
+      "staged": true,
+      "timing_missing": false
     },
     {
       "stem": "edo-6140-20261206T135028Z",
       "channel": "edo-6140",
-      "state": "open",
-      "wav_bytes": 12710444,
-      "staged": false
+      "state": "closed",
+      "wav_bytes": 50304044,
+      "started_utc": "2026-12-06T13:50:28.391840+00:00",
+      "sample_pairs": 12576000,
+      "sample_seconds": 262.0,
+      "error": null,
+      "target_reached": true,
+      "iq_pcm_sha256": "228a27b6f2de15641c9bd76bcfb1305aa43ddb356d1d366fd8ad152b0fe05730",
+      "t0": "2026-12-06T13:50:29.506427+00:00",
+      "t0_source": "packet timestamp",
+      "staged": true,
+      "timing_missing": false
+    },
+    {
+      "stem": "edo-3205-20261206T135500Z",
+      "channel": "edo-3205",
+      "state": "closed",
+      "wav_bytes": 213235244,
+      "started_utc": "2026-12-06T13:55:00.946998+00:00",
+      "sample_pairs": 53308800,
+      "sample_seconds": 1110.6,
+      "error": "ConnectionClosedError: no close frame received or sent",
+      "target_reached": false,
+      "iq_pcm_sha256": "732df62f73512e1d5f7e2b270a7565839f4789c9af8b8ad908274e8dd7382bce",
+      "t0": "2026-12-06T13:55:03.026451+00:00",
+      "t0_source": "packet timestamp",
+      "staged": true,
+      "timing_missing": false
+    },
+    {
+      "stem": "edo-6140-20261206T135500Z",
+      "channel": "edo-6140",
+      "state": "closed",
+      "wav_bytes": 228480044,
+      "started_utc": "2026-12-06T13:55:00.933872+00:00",
+      "sample_pairs": 57120000,
+      "sample_seconds": 1190.0,
+      "error": null,
+      "target_reached": true,
+      "iq_pcm_sha256": "e9a8b67c8fc4b1502b31d48c2f688468f7aa598c223ad8455cf60e112a31c52f",
+      "t0": "2026-12-06T13:55:02.466451+00:00",
+      "t0_source": "packet timestamp",
+      "staged": true,
+      "timing_missing": false
+    },
+    {
+      "stem": "jl1edu-3205-20261206T135500Z",
+      "channel": "jl1edu-3205",
+      "state": "closed",
+      "wav_bytes": 228480044,
+      "started_utc": "2026-12-06T13:55:00.149937+00:00",
+      "sample_pairs": 57120000,
+      "sample_seconds": 1190.0,
+      "error": null,
+      "target_reached": true,
+      "iq_pcm_sha256": "f42704ed93cf0124384e55e8158015bf4518447e51dd754cae3e3bc732d6782a",
+      "t0": "2026-12-06T13:55:01.360921+00:00",
+      "t0_source": "packet timestamp",
+      "staged": true,
+      "timing_missing": false
+    },
+    {
+      "stem": "jl1edu-6140-20261206T135500Z",
+      "channel": "jl1edu-6140",
+      "state": "closed",
+      "wav_bytes": 228480044,
+      "started_utc": "2026-12-06T13:55:00.153740+00:00",
+      "sample_pairs": 57120000,
+      "sample_seconds": 1190.0,
+      "error": null,
+      "target_reached": true,
+      "iq_pcm_sha256": "e49f539635f0fcd380343fe2960876bab378c16d718fd68a9e0874ec0809016f",
+      "t0": "2026-12-06T13:55:01.480922+00:00",
+      "t0_source": "packet timestamp",
+      "staged": true,
+      "timing_missing": false
+    },
+    {
+      "stem": "edo-3205-20261206T141500Z",
+      "channel": "edo-3205",
+      "state": "closed",
+      "wav_bytes": 111632684,
+      "started_utc": "2026-12-06T14:15:00.964772+00:00",
+      "sample_pairs": 27908160,
+      "sample_seconds": 581.42,
+      "error": "ConnectionClosedError: no close frame received or sent",
+      "target_reached": false,
+      "iq_pcm_sha256": "9727155a5d73cfca02da3fcf62fea3a01f41edbb91621a9b029474f909d70044",
+      "t0": "2026-12-06T14:15:02.826491+00:00",
+      "t0_source": "packet timestamp",
+      "staged": true,
+      "timing_missing": false
+    },
+    {
+      "stem": "edo-6140-20261206T141500Z",
+      "channel": "edo-6140",
+      "state": "closed",
+      "wav_bytes": 228480044,
+      "started_utc": "2026-12-06T14:15:00.900852+00:00",
+      "sample_pairs": 57120000,
+      "sample_seconds": 1190.0,
+      "error": null,
+      "target_reached": true,
+      "iq_pcm_sha256": "375610640ccdf0bc68ca2cc781cb99c3282e2099eb331d0ba39e5d9406de8a4c",
+      "t0": "2026-12-06T14:15:02.406491+00:00",
+      "t0_source": "packet timestamp",
+      "staged": true,
+      "timing_missing": false
+    },
+    {
+      "stem": "jl1edu-3205-20261206T141500Z",
+      "channel": "jl1edu-3205",
+      "state": "closed",
+      "wav_bytes": 207659564,
+      "started_utc": "2026-12-06T14:15:00.555332+00:00",
+      "sample_pairs": 51914880,
+      "sample_seconds": 1081.56,
+      "error": "ConnectionClosedError: no close frame received or sent",
+      "target_reached": false,
+      "iq_pcm_sha256": "a639b80729ce3b2a71bfc7215f25ce7d62cf44c584e0f3d388717409df62fd9e",
+      "t0": "2026-12-06T14:15:01.920513+00:00",
+      "t0_source": "packet timestamp",
+      "staged": true,
+      "timing_missing": false
+    },
+    {
+      "stem": "jl1edu-6140-20261206T141500Z",
+      "channel": "jl1edu-6140",
+      "state": "closed",
+      "wav_bytes": 207617324,
+      "started_utc": "2026-12-06T14:15:00.671198+00:00",
+      "sample_pairs": 51904320,
+      "sample_seconds": 1081.34,
+      "error": "ConnectionClosedError: no close frame received or sent",
+      "target_reached": false,
+      "iq_pcm_sha256": "1332b7ef55eae51e7957a47074e77e0c8405a4618c927d05afb76fa5e5ec4594",
+      "t0": "2026-12-06T14:15:02.140518+00:00",
+      "t0_source": "packet timestamp",
+      "staged": true,
+      "timing_missing": false
+    },
+    {
+      "stem": "edo-3205-20261206T142447Z",
+      "channel": "edo-3205",
+      "state": "closed",
+      "wav_bytes": 115776044,
+      "started_utc": "2026-12-06T14:24:47.561780+00:00",
+      "sample_pairs": 28944000,
+      "sample_seconds": 603.0,
+      "error": null,
+      "target_reached": true,
+      "iq_pcm_sha256": "1dd533cb05bb7eba4296c6c7272c68641846f533f17c99e396885ae91816cf4a",
+      "t0": "2026-12-06T14:24:49.266477+00:00",
+      "t0_source": "packet timestamp",
+      "staged": true,
+      "timing_missing": false
+    },
+    {
+      "stem": "edo-3205-20261206T143500Z",
+      "channel": "edo-3205",
+      "state": "closed",
+      "wav_bytes": 214149164,
+      "started_utc": "2026-12-06T14:35:00.699670+00:00",
+      "sample_pairs": 53537280,
+      "sample_seconds": 1115.36,
+      "error": "ConnectionClosedError: no close frame received or sent",
+      "target_reached": false,
+      "iq_pcm_sha256": "759fd1d172070beeb1a64667125d9e4c221ac93a90c81c3e72b2249f83ad823d",
+      "t0": "2026-12-06T14:35:02.586510+00:00",
+      "t0_source": "packet timestamp",
+      "staged": true,
+      "timing_missing": false
+    },
+    {
+      "stem": "edo-6140-20261206T143500Z",
+      "channel": "edo-6140",
+      "state": "closed",
+      "wav_bytes": 214175084,
+      "started_utc": "2026-12-06T14:35:00.875761+00:00",
+      "sample_pairs": 53543760,
+      "sample_seconds": 1115.495,
+      "error": "ConnectionClosedError: no close frame received or sent",
+      "target_reached": false,
+      "iq_pcm_sha256": "18ec27fa34005b0dfff5f3267d8634b22b8ba462bb5a6cd1e41af7c8053dd895",
+      "t0": "2026-12-06T14:35:02.466510+00:00",
+      "t0_source": "packet timestamp",
+      "staged": true,
+      "timing_missing": false
+    },
+    {
+      "stem": "jl1edu-3205-20261206T143500Z",
+      "channel": "jl1edu-3205",
+      "state": "closed",
+      "wav_bytes": 228480044,
+      "started_utc": "2026-12-06T14:35:00.694744+00:00",
+      "sample_pairs": 57120000,
+      "sample_seconds": 1190.0,
+      "error": null,
+      "target_reached": true,
+      "iq_pcm_sha256": "94388dddac4016ef8f98b82538d31293098e2cf768656e6ab51417bb1a930ba2",
+      "t0": "2026-12-06T14:35:02.360451+00:00",
+      "t0_source": "packet timestamp",
+      "staged": true,
+      "timing_missing": false
+    },
+    {
+      "stem": "jl1edu-6140-20261206T143500Z",
+      "channel": "jl1edu-6140",
+      "state": "closed",
+      "wav_bytes": 228480044,
+      "started_utc": "2026-12-06T14:35:00.678837+00:00",
+      "sample_pairs": 57120000,
+      "sample_seconds": 1190.0,
+      "error": null,
+      "target_reached": true,
+      "iq_pcm_sha256": "197c4e0a82cf88c121ca6f6b13f3dd37a46da9dceb6204deef2bc026ccbcf3a4",
+      "t0": "2026-12-06T14:35:02.000451+00:00",
+      "t0_source": "packet timestamp",
+      "staged": true,
+      "timing_missing": false
     }
   ],
   "coverage": {
     "edo-3205": {
-      "recorded_seconds": 15019.4,
-      "on_branch_seconds": 15019.4,
+      "recorded_seconds": 18691.7,
+      "on_branch_seconds": 18691.7,
       "intervals": [
         {
           "cell": "edo-3205-20261206T085516Z",
@@ -5485,6 +5730,41 @@
           "end_utc": "2026-12-06T13:50:23.426418+00:00",
           "seconds": 0.9,
           "on_branch": true
+        },
+        {
+          "cell": "edo-3205-20261206T135028Z",
+          "start_utc": "2026-12-06T13:50:29.526427+00:00",
+          "end_utc": "2026-12-06T13:54:51.526427+00:00",
+          "seconds": 262.0,
+          "on_branch": true
+        },
+        {
+          "cell": "edo-3205-20261206T135500Z",
+          "start_utc": "2026-12-06T13:55:03.026451+00:00",
+          "end_utc": "2026-12-06T14:13:33.626451+00:00",
+          "seconds": 1110.6,
+          "on_branch": true
+        },
+        {
+          "cell": "edo-3205-20261206T141500Z",
+          "start_utc": "2026-12-06T14:15:02.826491+00:00",
+          "end_utc": "2026-12-06T14:24:44.246491+00:00",
+          "seconds": 581.4,
+          "on_branch": true
+        },
+        {
+          "cell": "edo-3205-20261206T142447Z",
+          "start_utc": "2026-12-06T14:24:49.266477+00:00",
+          "end_utc": "2026-12-06T14:34:52.266477+00:00",
+          "seconds": 603.0,
+          "on_branch": true
+        },
+        {
+          "cell": "edo-3205-20261206T143500Z",
+          "start_utc": "2026-12-06T14:35:02.586510+00:00",
+          "end_utc": "2026-12-06T14:53:37.946510+00:00",
+          "seconds": 1115.4,
+          "on_branch": true
         }
       ],
       "gaps_over_5s": [
@@ -6042,6 +6322,31 @@
           "from_utc": "2026-12-06T13:50:11.021432+00:00",
           "to_utc": "2026-12-06T13:50:22.506418+00:00",
           "seconds": 11.5
+        },
+        {
+          "from_utc": "2026-12-06T13:50:23.426418+00:00",
+          "to_utc": "2026-12-06T13:50:29.526427+00:00",
+          "seconds": 6.1
+        },
+        {
+          "from_utc": "2026-12-06T13:54:51.526427+00:00",
+          "to_utc": "2026-12-06T13:55:03.026451+00:00",
+          "seconds": 11.5
+        },
+        {
+          "from_utc": "2026-12-06T14:13:33.626451+00:00",
+          "to_utc": "2026-12-06T14:15:02.826491+00:00",
+          "seconds": 89.2
+        },
+        {
+          "from_utc": "2026-12-06T14:24:44.246491+00:00",
+          "to_utc": "2026-12-06T14:24:49.266477+00:00",
+          "seconds": 5.0
+        },
+        {
+          "from_utc": "2026-12-06T14:34:52.266477+00:00",
+          "to_utc": "2026-12-06T14:35:02.586510+00:00",
+          "seconds": 10.3
         }
       ],
       "branch_gaps_over_5s": [
@@ -6599,12 +6904,37 @@
           "from_utc": "2026-12-06T13:50:11.021432+00:00",
           "to_utc": "2026-12-06T13:50:22.506418+00:00",
           "seconds": 11.5
+        },
+        {
+          "from_utc": "2026-12-06T13:50:23.426418+00:00",
+          "to_utc": "2026-12-06T13:50:29.526427+00:00",
+          "seconds": 6.1
+        },
+        {
+          "from_utc": "2026-12-06T13:54:51.526427+00:00",
+          "to_utc": "2026-12-06T13:55:03.026451+00:00",
+          "seconds": 11.5
+        },
+        {
+          "from_utc": "2026-12-06T14:13:33.626451+00:00",
+          "to_utc": "2026-12-06T14:15:02.826491+00:00",
+          "seconds": 89.2
+        },
+        {
+          "from_utc": "2026-12-06T14:24:44.246491+00:00",
+          "to_utc": "2026-12-06T14:24:49.266477+00:00",
+          "seconds": 5.0
+        },
+        {
+          "from_utc": "2026-12-06T14:34:52.266477+00:00",
+          "to_utc": "2026-12-06T14:35:02.586510+00:00",
+          "seconds": 10.3
         }
       ]
     },
     "edo-6140": {
-      "recorded_seconds": 14941.3,
-      "on_branch_seconds": 14941.3,
+      "recorded_seconds": 18698.8,
+      "on_branch_seconds": 18698.8,
       "intervals": [
         {
           "cell": "edo-6140-20261206T085516Z",
@@ -7403,6 +7733,34 @@
           "end_utc": "2026-12-06T13:50:23.413918+00:00",
           "seconds": 0.9,
           "on_branch": true
+        },
+        {
+          "cell": "edo-6140-20261206T135028Z",
+          "start_utc": "2026-12-06T13:50:29.506427+00:00",
+          "end_utc": "2026-12-06T13:54:51.506427+00:00",
+          "seconds": 262.0,
+          "on_branch": true
+        },
+        {
+          "cell": "edo-6140-20261206T135500Z",
+          "start_utc": "2026-12-06T13:55:02.466451+00:00",
+          "end_utc": "2026-12-06T14:14:52.466451+00:00",
+          "seconds": 1190.0,
+          "on_branch": true
+        },
+        {
+          "cell": "edo-6140-20261206T141500Z",
+          "start_utc": "2026-12-06T14:15:02.406491+00:00",
+          "end_utc": "2026-12-06T14:34:52.406491+00:00",
+          "seconds": 1190.0,
+          "on_branch": true
+        },
+        {
+          "cell": "edo-6140-20261206T143500Z",
+          "start_utc": "2026-12-06T14:35:02.466510+00:00",
+          "end_utc": "2026-12-06T14:53:37.961510+00:00",
+          "seconds": 1115.5,
+          "on_branch": true
         }
       ],
       "gaps_over_5s": [
@@ -7970,6 +8328,26 @@
           "from_utc": "2026-12-06T13:50:11.026432+00:00",
           "to_utc": "2026-12-06T13:50:22.486418+00:00",
           "seconds": 11.5
+        },
+        {
+          "from_utc": "2026-12-06T13:50:23.413918+00:00",
+          "to_utc": "2026-12-06T13:50:29.506427+00:00",
+          "seconds": 6.1
+        },
+        {
+          "from_utc": "2026-12-06T13:54:51.506427+00:00",
+          "to_utc": "2026-12-06T13:55:02.466451+00:00",
+          "seconds": 11.0
+        },
+        {
+          "from_utc": "2026-12-06T14:14:52.466451+00:00",
+          "to_utc": "2026-12-06T14:15:02.406491+00:00",
+          "seconds": 9.9
+        },
+        {
+          "from_utc": "2026-12-06T14:34:52.406491+00:00",
+          "to_utc": "2026-12-06T14:35:02.466510+00:00",
+          "seconds": 10.1
         }
       ],
       "branch_gaps_over_5s": [
@@ -8537,12 +8915,32 @@
           "from_utc": "2026-12-06T13:50:11.026432+00:00",
           "to_utc": "2026-12-06T13:50:22.486418+00:00",
           "seconds": 11.5
+        },
+        {
+          "from_utc": "2026-12-06T13:50:23.413918+00:00",
+          "to_utc": "2026-12-06T13:50:29.506427+00:00",
+          "seconds": 6.1
+        },
+        {
+          "from_utc": "2026-12-06T13:54:51.506427+00:00",
+          "to_utc": "2026-12-06T13:55:02.466451+00:00",
+          "seconds": 11.0
+        },
+        {
+          "from_utc": "2026-12-06T14:14:52.466451+00:00",
+          "to_utc": "2026-12-06T14:15:02.406491+00:00",
+          "seconds": 9.9
+        },
+        {
+          "from_utc": "2026-12-06T14:34:52.406491+00:00",
+          "to_utc": "2026-12-06T14:35:02.466510+00:00",
+          "seconds": 10.1
         }
       ]
     },
     "jl1edu-3205": {
-      "recorded_seconds": 14790.6,
-      "on_branch_seconds": 14790.6,
+      "recorded_seconds": 19442.1,
+      "on_branch_seconds": 19442.1,
       "intervals": [
         {
           "cell": "jl1edu-3205-20261206T085516Z",
@@ -8662,6 +9060,34 @@
           "end_utc": "2026-12-06T13:33:01.341258+00:00",
           "seconds": 1078.6,
           "on_branch": true
+        },
+        {
+          "cell": "jl1edu-3205-20261206T133500Z",
+          "start_utc": "2026-12-06T13:35:01.961222+00:00",
+          "end_utc": "2026-12-06T13:54:51.961222+00:00",
+          "seconds": 1190.0,
+          "on_branch": true
+        },
+        {
+          "cell": "jl1edu-3205-20261206T135500Z",
+          "start_utc": "2026-12-06T13:55:01.360921+00:00",
+          "end_utc": "2026-12-06T14:14:51.360921+00:00",
+          "seconds": 1190.0,
+          "on_branch": true
+        },
+        {
+          "cell": "jl1edu-3205-20261206T141500Z",
+          "start_utc": "2026-12-06T14:15:01.920513+00:00",
+          "end_utc": "2026-12-06T14:33:03.480513+00:00",
+          "seconds": 1081.6,
+          "on_branch": true
+        },
+        {
+          "cell": "jl1edu-3205-20261206T143500Z",
+          "start_utc": "2026-12-06T14:35:02.360451+00:00",
+          "end_utc": "2026-12-06T14:54:52.360451+00:00",
+          "seconds": 1190.0,
+          "on_branch": true
         }
       ],
       "gaps_over_5s": [
@@ -8734,6 +9160,26 @@
           "from_utc": "2026-12-06T13:14:51.781330+00:00",
           "to_utc": "2026-12-06T13:15:02.701258+00:00",
           "seconds": 10.9
+        },
+        {
+          "from_utc": "2026-12-06T13:33:01.341258+00:00",
+          "to_utc": "2026-12-06T13:35:01.961222+00:00",
+          "seconds": 120.6
+        },
+        {
+          "from_utc": "2026-12-06T13:54:51.961222+00:00",
+          "to_utc": "2026-12-06T13:55:01.360921+00:00",
+          "seconds": 9.4
+        },
+        {
+          "from_utc": "2026-12-06T14:14:51.360921+00:00",
+          "to_utc": "2026-12-06T14:15:01.920513+00:00",
+          "seconds": 10.6
+        },
+        {
+          "from_utc": "2026-12-06T14:33:03.480513+00:00",
+          "to_utc": "2026-12-06T14:35:02.360451+00:00",
+          "seconds": 118.9
         }
       ],
       "branch_gaps_over_5s": [
@@ -8806,12 +9252,32 @@
           "from_utc": "2026-12-06T13:14:51.781330+00:00",
           "to_utc": "2026-12-06T13:15:02.701258+00:00",
           "seconds": 10.9
+        },
+        {
+          "from_utc": "2026-12-06T13:33:01.341258+00:00",
+          "to_utc": "2026-12-06T13:35:01.961222+00:00",
+          "seconds": 120.6
+        },
+        {
+          "from_utc": "2026-12-06T13:54:51.961222+00:00",
+          "to_utc": "2026-12-06T13:55:01.360921+00:00",
+          "seconds": 9.4
+        },
+        {
+          "from_utc": "2026-12-06T14:14:51.360921+00:00",
+          "to_utc": "2026-12-06T14:15:01.920513+00:00",
+          "seconds": 10.6
+        },
+        {
+          "from_utc": "2026-12-06T14:33:03.480513+00:00",
+          "to_utc": "2026-12-06T14:35:02.360451+00:00",
+          "seconds": 118.9
         }
       ]
     },
     "jl1edu-6140": {
-      "recorded_seconds": 14663.2,
-      "on_branch_seconds": 14663.2,
+      "recorded_seconds": 19314.6,
+      "on_branch_seconds": 19314.6,
       "intervals": [
         {
           "cell": "jl1edu-6140-20261206T085516Z",
@@ -8917,6 +9383,34 @@
           "end_utc": "2026-12-06T13:33:01.341258+00:00",
           "seconds": 1079.4,
           "on_branch": true
+        },
+        {
+          "cell": "jl1edu-6140-20261206T133500Z",
+          "start_utc": "2026-12-06T13:35:01.941222+00:00",
+          "end_utc": "2026-12-06T13:54:51.941222+00:00",
+          "seconds": 1190.0,
+          "on_branch": true
+        },
+        {
+          "cell": "jl1edu-6140-20261206T135500Z",
+          "start_utc": "2026-12-06T13:55:01.480922+00:00",
+          "end_utc": "2026-12-06T14:14:51.480922+00:00",
+          "seconds": 1190.0,
+          "on_branch": true
+        },
+        {
+          "cell": "jl1edu-6140-20261206T141500Z",
+          "start_utc": "2026-12-06T14:15:02.140518+00:00",
+          "end_utc": "2026-12-06T14:33:03.480518+00:00",
+          "seconds": 1081.3,
+          "on_branch": true
+        },
+        {
+          "cell": "jl1edu-6140-20261206T143500Z",
+          "start_utc": "2026-12-06T14:35:02.000451+00:00",
+          "end_utc": "2026-12-06T14:54:52.000451+00:00",
+          "seconds": 1190.0,
+          "on_branch": true
         }
       ],
       "gaps_over_5s": [
@@ -8984,6 +9478,26 @@
           "from_utc": "2026-12-06T13:14:52.201330+00:00",
           "to_utc": "2026-12-06T13:15:01.901258+00:00",
           "seconds": 9.7
+        },
+        {
+          "from_utc": "2026-12-06T13:33:01.341258+00:00",
+          "to_utc": "2026-12-06T13:35:01.941222+00:00",
+          "seconds": 120.6
+        },
+        {
+          "from_utc": "2026-12-06T13:54:51.941222+00:00",
+          "to_utc": "2026-12-06T13:55:01.480922+00:00",
+          "seconds": 9.5
+        },
+        {
+          "from_utc": "2026-12-06T14:14:51.480922+00:00",
+          "to_utc": "2026-12-06T14:15:02.140518+00:00",
+          "seconds": 10.7
+        },
+        {
+          "from_utc": "2026-12-06T14:33:03.480518+00:00",
+          "to_utc": "2026-12-06T14:35:02.000451+00:00",
+          "seconds": 118.5
         }
       ],
       "branch_gaps_over_5s": [
@@ -9051,6 +9565,26 @@
           "from_utc": "2026-12-06T13:14:52.201330+00:00",
           "to_utc": "2026-12-06T13:15:01.901258+00:00",
           "seconds": 9.7
+        },
+        {
+          "from_utc": "2026-12-06T13:33:01.341258+00:00",
+          "to_utc": "2026-12-06T13:35:01.941222+00:00",
+          "seconds": 120.6
+        },
+        {
+          "from_utc": "2026-12-06T13:54:51.941222+00:00",
+          "to_utc": "2026-12-06T13:55:01.480922+00:00",
+          "seconds": 9.5
+        },
+        {
+          "from_utc": "2026-12-06T14:14:51.480922+00:00",
+          "to_utc": "2026-12-06T14:15:02.140518+00:00",
+          "seconds": 10.7
+        },
+        {
+          "from_utc": "2026-12-06T14:33:03.480518+00:00",
+          "to_utc": "2026-12-06T14:35:02.000451+00:00",
+          "seconds": 118.5
         }
       ]
     }
