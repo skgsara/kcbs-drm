@@ -62,3 +62,16 @@ table at the end of each spec.
 - The clean-room core was written and implemented by the same agent, so it is not a two-person clean room; whether it
   is legally sufficient, and any licence or relicensing, is yours.
 - Mythos's advice is recorded in `docs/consult/mythos-specs-reply-2026-12-05.md`; it is advice, you decide.
+
+## Owner's answer (recorded 2026-12-06, about 04:50 UTC)
+
+The owner replied: **"All recommended"**. Recorded verbatim; read as approving the recommended option of every item
+above (A-1 to A-8, the other owner items, the defaults, and the go-aheads as stated). The eight amendments are written
+out in [`M1-amendments-2026-12-06.md`](M1-amendments-2026-12-06.md). What follows from the answer:
+
+- The specs' pending markers become "decided: owner, all recommended, 2026-12-06" at the freeze commit (the table of
+  pending decisions of a frozen spec is empty, contract C-13). The freeze waits for the stage-2 pieces and the pin
+  script, as in the build order, not for further answers.
+- The pilot on development material (L5, about 10 minutes of the owner's time) comes after the freeze and before any
+  registered render; the owner will be asked for a time then.
+- Scout rounds 3 and 4 at about 08:30 UTC, then the first registered block placed by the frozen rule.

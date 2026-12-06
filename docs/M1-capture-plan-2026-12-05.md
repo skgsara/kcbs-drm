@@ -220,3 +220,8 @@ after 10–25 idle minutes with no background task; scheduled check-ins alone di
    plan: `examples/dec05/m1-capture/SCOUT.md`.
 4. Still needed later, per host: the yes to any new receiver from the survey.
 5. Still needed at the start of each night: the go-ahead to pack to a named data branch.
+6. Decision list of 2026-12-06 (`M1-owner-decisions-2026-12-06.md`): **"All recommended"** (2026-12-06). Eight numbered
+   amendments to this plan and the protocol (A-1 to A-8, A-4 changes section 8 of this plan) are in
+   [`M1-amendments-2026-12-06.md`](M1-amendments-2026-12-06.md); no other sentence of this plan changes. The go-aheads
+   named there (scout rounds 3 and 4, then the first registered block placed by the frozen rule) were part of that answer.
+   Still needed at the start of each night: the go-ahead to pack to a named data branch.
