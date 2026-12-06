@@ -1,36 +1,47 @@
-# Placement of a second registered block (2026-12-06): nothing placed tonight
+# Placement of a second registered block (2026-12-06)
 
 Rule (SCOUT.md, frozen before any scout data): a registered block is placed on the hours at which at least one band at
 least one site gave 30 percent or more of the possible data units in the nearest scout round; both bands and both sites
-are recorded in the block regardless. Rounds are not extended or repeated to chase a result.
+are recorded in the block regardless. Rounds are not extended or repeated to chase a result. SCOUT.md says the rounds
+show "which band is open at which hour".
 
-Scout round 4 (15:45:42 to 15:56 UTC, `scout-r4.csv`, development data, not registered). It is the last of the four
-rounds (the scout's 40 minutes of connection are now used). Data-unit share of the possible 150 per minute:
+Erratum. The first version of this note (commit 3236c787) said round 2 gave no decodable data and that no channel
+qualified anywhere. That was wrong: it rested on the Edogawa rows of round 2 only. JL1EDU 6140 kHz gave decodable data in
+round 2 (table below). The numbers below are recomputed from `scout-r1.csv` to `scout-r4.csv`.
 
-| channel | seconds received | in-band power (dB over floor) | decode | share |
+## The four rounds (development data, not registered)
+
+Data-unit share of the possible 150 per minute, time-weighted over the segments long enough to decode:
+
+| round (UTC start) | edo-6140 | jl1edu-6140 | edo-3205 | jl1edu-3205 |
 |---|---|---|---|---|
-| edo-6140 | 594 | 14.5 to 14.6 | no lock | 0.00 |
-| jl1edu-6140 | 574 | 10.2 to 12.0 | no lock | 0.00 |
-| edo-3205 | 600 | 0.3 | no lock | 0.00 |
-| jl1edu-3205 | 571 | -0.3 to -0.1 | no lock | 0.00 |
+| r1 2026-12-05 18:00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| r2 2026-12-05 20:40 | no decodable segment (50 s received) | **0.43** | no decodable segment (50 s received) | 0.01 |
+| r3 2026-12-06 08:30 | 0.99 | 0.91 | 0.89 | 0.26 |
+| r4 2026-12-06 15:45 | 0.00 | 0.00 | 0.00 | 0.00 |
 
-No channel reaches 0.30. The 3205 kHz channels show an empty band (in-band power at the floor). The 6140 kHz channels
-show 10 to 15 dB in band at both sites, against 19 to 27 dB in round 3 when KCBS decoded; something occupies the
-band but the receiver does not lock. It is not identified, and nothing was listened to (SCOUT.md measures numbers only).
+In round 2 the 590.9 s of JL1EDU 6140 gave 0.222 (87 s), 0.576 (366 s) and 0.168 (138 s), and its clear mode words were
+139 ACELP, 3,350 HQ and 9,171 TCX20, so the signal there is mostly transform (music-type) content. In-band power does not
+track lock: JL1EDU 6140 was 1.9 to 3.7 dB in band in round 2 with share 0.43, and 10 to 12 dB in band in round 4 with no
+lock; nothing was identified and nothing was listened to (SCOUT.md measures numbers only).
 
-Application of the rule. For every hour from 16:05 UTC today the nearest scout round is round 4, and no channel
-qualifies in it, so **no block is placed tonight and none was started**. Round 2 (20:40 UTC on 2026-12-05) cannot place the
-late evening hours: no segment of it was long enough to decode (about 50 s in total per Edogawa channel, the in-band
-power at 3205 kHz was 27 dB there, and JL1EDU gave no file); it is also farther in time from tonight than round 4.
-The last sentence of the rule (no round reaches 30 percent anywhere) does not apply: round 3 qualified.
+Round 4 (15:45:42 to 15:56 UTC) is the last of the four rounds; the scout's 40 minutes of connection are used.
+`placement-block1-2026-12-06.md` says round 4 was not run; it was run on 2026-12-06 at 15:45 UTC, under the owner's answer of
+2026-12-06 that covered scout rounds 3 and 4.
 
-Open for the owner (this note does not decide it). The rule says "the hours" and "the nearest scout round" without saying
-whether nearness is counted in absolute time or in time of day. Block 1 (08:55 to 14:55 UTC on 2026-12-06) was placed on the
-hours of round 3. A second block on the same hours of 2026-12-07 would be a second night, which the programme rule needs
-(at least two sessions), and round 3 is the only round taken at those hours of the day; but by absolute time round 4 is
-nearer to 08:55 UTC tomorrow than round 3 is. Which reading governs is a placement decision that changes what is registered.
+## Reading of "nearest scout round"
 
-Correction to `placement-block1-2026-12-06.md`: that note said round 4 was not run. It was run on 2026-12-06 at 15:45 UTC,
-under the owner's answer of 2026-12-06 that covered scout rounds 3 and 4.
+The rule does not say whether nearness is counted in absolute time or in time of day.
 
-This note records a placement decision only and enters no reported number.
+- **Time of day** (the reading SCOUT.md's own sentence "which band is open at which hour" suggests): the hours 08:30 to
+  about 09:00 are placed by round 3, the hours around 20:40 by round 2 (JL1EDU 6140 at 0.43), and 15:45 and 18:00 are not
+  placed (round 4 and round 1, both 0.00). Block 1 (08:55 to 14:55 UTC on 2026-12-06) is placed the same way under both readings.
+  A second block starting at 20:45 UTC tonight is placed by round 2; it must end before midnight UTC (`start_block.sh`
+  and the plan: a block never crosses midnight), so it is at most 3 h 15 min.
+- **Absolute time:** for every hour from 16:05 UTC today the nearest round is round 4 (0.00), so nothing is placed tonight.
+  For 08:55 UTC tomorrow round 4 (17 h earlier) is nearer than round 3 (24 h earlier), so nothing is placed then either.
+
+Which reading governs changes what is registered. This note does not decide it; the owner is asked. No second block has
+been started.
+
+This note records a placement question only and enters no reported number.
