@@ -132,23 +132,22 @@ Specs (WIP, to be frozen by one commit): `examples/dec05/m1-capture/ANALYSIS-SPE
 | 4b | gate drift log (`m1lib/drift.py`), checks C1 to C13 (`m1lib/checks.py`) | accepted, committed (173 tests) |
 | 6 | `role1_audit.py` | accepted, committed |
 | 7 | orchestrator pieces X1a to X1c (`m1lib/condition1_counter.py`, `m1lib/role0_hidden_truth.py`, `m1lib/three_point_clause.py`) | accepted, committed (145 tests) |
-| 4c | replay glue (`m1lib/replay.py`, `m1lib/dryrun.py`) and the Dec-4 dry run T12 | UNIT-4C-STATUS |
-| 8a | LISTEN generator, phase select (`listen_session.py`, `m1lib/listen_*.py`) | UNIT-8A-STATUS |
+| 4c | replay glue (`m1lib/replay.py`, `m1lib/dryrun.py`) and the Dec-4 dry run T12 | accepted, committed (273 tests, 1 skip under numpy 2; record `stage2-step4c-review.md`; its minor findings include a Step 5 checklist item: there is no labels-only entry point, so the driver must write and hash `labels.json` before the forward pass, see the record) |
+| 8a | LISTEN generator, phase select (`listen_session.py`, `m1lib/listen_*.py`) | accepted, committed (246 tests after a third, test-only round; record `stage2-step8a-review.md`) |
 | 5a | driver `analyze_block.py`, determinism, `report.json`, refusals R1 to R9 and R11, the 3 h partial path | not started |
 | 5b | `session_manifest.py`, aggregation across blocks (4.9), refusal R10 | not started |
 | 8b to 8d | LISTEN generator: render, kit, score | not started |
 
 How the units were built: `examples/dec05/m1-capture/build-lanes/wf-steps-4-8.js` is the Workflow script (lane A: a4a to a5b;
 lane B: b7, b8a to b8d). **Never run a whole lane: it would rebuild accepted units over their committed code.** Run
-`args {units:['a5a','a5b']}` and `args {units:['b8b','b8c','b8d']}` (plus 4c and 8a if they are still unverified; the script
-has no verify-only mode, so the builder pass of such a unit reads the committed files first and may change them). Edit `REPO`,
+`args {units:['a5a','a5b']}` and `args {units:['b8b','b8c','b8d']}` (4a, 4b, 4c, 6, 7 and 8a are accepted and must not be re-run). Edit `REPO`,
 `SCRATCH` and the branch name in the `RULES` string at its top for the new container. Each unit goes builder, independent
 verifier (read-only, with mutation sampling), fixer, independent re-verifier; agent concurrency is 2 per workflow.
 `build-lanes/render_review.py` turns a finished lane's `journal.jsonl` into a `spec-reviews/stage2-stepNN-review.md` record
 (set `M1_WF_DIR`, edit its `render()` calls; the journals of the earlier container will not exist). The fixer and re-verifier run only if the verifier
 found a blocker or major issue or a missed mutant, and `render_review.py` needs all four results: for a clean first accept write the record by
-hand. A re-run of 4c or 8a rebuilds the unit from the spec over the committed snapshot; to verify only, prepend "The unit already exists
-(committed WIP); read the files, run the gate, change only what the spec requires" to that unit's `body` in the script. A unit is committed
+hand. The lane script does exactly one fix round: if the re-verifier answers accept_with_changes, a further tests-only round and a fresh
+independent re-verifier were run by hand (8a needed one; the generated script is `build-lanes/wf-finish-unit-example.js`). A unit is committed
 (explicit paths) after its re-verifier accepts; an unreviewed snapshot is committed as "WIP (unreviewed)".
 
 Known test state: the full `tests/` run has two known failures, `test_step1_cells` T15 and `test_step1_devdata`, because the
@@ -158,7 +157,7 @@ path. Tests that use inputs a fresh container lacks skip with a reason; skipped 
 ### Then, in this order
 
 1. Block 3 on 2026-12-07 (above), if it can be started in time.
-2. Finish the units above (4c, 8a, then 5a, 5b, 8b to 8d). Run the build whenever no recorder runs.
+2. Finish the units above (5a, 5b, 8b to 8d). Run the build whenever no recorder runs.
 3. **Freeze path.** Settle the numbered spec issues as text changes (the review records list them; plus the five start_block
    points in `spec-reviews/start-block-review-stage2.md`; steps 0 and 9 of `build_order` in
    `spec-reviews/contract-check-stage1d.json`: re-pin `spec_sha256` in the fixtures and refresh the three `MANIFEST.json`, which
