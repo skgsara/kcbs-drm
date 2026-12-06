@@ -28,7 +28,9 @@ status() {
     eval "AGE_$(echo "$ch" | tr - _)=$age"
   done
   FREE_GB=$(df -BG --output=avail "$DIR" | tail -1 | tr -dc 0-9)
-  RECS=$(pgrep -f "[r]ecord_ubersdr_iq.py" | wc -l)
+  # Between two grid cells (about 8 s at each 20-minute boundary) no record_ubersdr_iq.py runs, but the four record_loop_grid.sh
+  # loops are alive and start the next cell: count both, or the boundary gives a false "ALERT recorders none running".
+  RECS=$(pgrep -f "[r]ecord_ubersdr_iq.py|[r]ecord_loop_grid.sh" | wc -l)
   echo "$(date -u +%FT%TZ)${line} free=${FREE_GB}G recorders=${RECS}"
 }
 while :; do
