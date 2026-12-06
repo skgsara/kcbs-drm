@@ -274,6 +274,163 @@ def test_X1a_module_text_is_ascii_without_tabs_or_todo():
 
 
 # ----------------------------------------------------------------------------------------------------------------
+# the cell of every rule, against a hand-written table (independent of C.NAMED_RULES)
+# ----------------------------------------------------------------------------------------------------------------
+ACELP2 = ('acelp', 'inactive')
+NON_ACELP = ('tcx20', 'hq', 'other')
+EVERY_CLASS = ACELP2 + NON_ACELP
+# reason -> (treatment, roles, classes, received, keyed); received and keyed None = either value. Typed from the protocol 1 table,
+# DESIGN.md and ANALYSIS-SPEC 3.12 rule RF, not read from the module.
+CELLS = {
+    'missing': ('conceal', (0, 1, 2, 3), ('',), 0, None),
+    'unkeyed_group': ('conceal', (0, 1, 2, 3), EVERY_CLASS, 1, 0),
+    'role0_keyed': ('exact', (0,), EVERY_CLASS, 1, 1),
+    'role1_fill': ('fill', (1,), ACELP2, 1, 1),
+    'role1_fill_gain': ('fill', (1,), ACELP2, 1, 1),
+    'role1_no_donor': ('conceal', (1,), ACELP2, 1, 1),
+    'role1_tcx20_conceal': ('conceal', (1,), ('tcx20',), 1, 1),
+    'role1_hq_conceal': ('conceal', (1,), ('hq',), 1, 1),
+    'role1_other_conceal': ('conceal', (1,), ('other',), 1, 1),
+    'hidden_tcx20_conceal': ('conceal', (2, 3), ('tcx20',), 1, 1),
+    'hidden_hq_conceal': ('conceal', (2, 3), ('hq',), 1, 1),
+    'hidden_other_conceal': ('conceal', (2, 3), ('other',), 1, 1),
+    'hidden_gate_none': ('conceal', (2, 3), ACELP2, 1, 1),
+    'hidden_group_incomplete': ('conceal', (2, 3), ACELP2, 1, 1),
+    'hidden_unsolved': ('conceal', (2, 3), ACELP2, 1, 1),
+    'hidden_v1_accept': ('solved', (2, 3), ACELP2, 1, 1),
+    'hidden_v3_accept': ('solved', (2, 3), ACELP2, 1, 1),
+    'hidden_all_accept': ('solved', (2, 3), ACELP2, 1, 1),
+    'hidden_v1_reject': ('conceal', (2, 3), ACELP2, 1, 1),
+    'hidden_v3_reject': ('conceal', (2, 3), ACELP2, 1, 1),
+    'm8lo_role1_fill': ('conceal', (1,), ACELP2, 1, 1),
+    'm8lo_role2_solved': ('conceal', (2,), ACELP2, 1, 1),
+    'm8lo_role3_solved': ('conceal', (3,), ACELP2, 1, 1),
+}
+
+
+def test_X1a_every_rule_declares_exactly_its_hand_written_cell():
+    """Over the whole grid of (role 0-3, mode class or blank, received, keyed, treatment) a row is consistent with a rule exactly
+    when it sits in the cell of the hand-written table above: no rule is wider (a role, a class, a received or keyed value too
+    many) and none is narrower. Includes the three M8LO rules of the wrapper, whose cells the policy enumeration does not reach."""
+    assert set(CELLS) == set(C.NAMED_RULES) and len(CELLS) == 23
+    n = 0
+    for reason, (treatment, roles, classes, received, keyed) in CELLS.items():
+        rule = C.NAMED_RULES[reason]
+        for role, cls, rec, key, tr in itertools.product(range(4), EVERY_CLASS + ('',), (0, 1), (0, 1), C.TREATMENTS):
+            row = dict(role=str(role), mode_class=cls, received=str(rec), keyed=str(key), treatment=tr, reason=reason)
+            want = (tr == treatment and role in roles and cls in classes and (received is None or rec == received)
+                    and (keyed is None or key == keyed))
+            assert C.row_consistent(row, rule) is want, (reason, row)
+            n += 1
+    assert n == 23 * 4 * 6 * 2 * 2 * 4
+
+
+@pytest.mark.parametrize('reason,role', [('m8lo_role1_fill', 1), ('m8lo_role2_solved', 2), ('m8lo_role3_solved', 3)])
+def test_X1a_an_m8lo_row_in_another_role_or_family_is_inconsistent_not_unnamed(tmp_path, reason, role):
+    """The row of rule RF sits in its own role only: the same reason on another role, on a TCX20, HQ or other slot, on an unreceived
+    or unkeyed slot, or with a treatment other than conceal is counted as inconsistent information, and never as unnamed."""
+    rows = [mk(0, reason, role=role, cls='acelp'),                        # consistent
+            mk(1, reason, role=role, cls='inactive'),                     # consistent
+            mk(2, reason, role=(role % 3) + 1, cls='acelp'),              # another role
+            mk(3, reason, role=0, cls='acelp'),
+            mk(4, reason, role=role, cls='tcx20'),
+            mk(5, reason, role=role, cls='hq'),
+            mk(6, reason, role=role, cls='other'),
+            mk(7, reason, role=role, cls='acelp', keyed=0),
+            mk(8, reason, role=role, cls='acelp', received=0, keyed=0),
+            mk(9, reason, role=role, cls='acelp', treatment='solved')]
+    res = C.analyse_file(write_csv(tmp_path / 'd.csv', rows))
+    assert res['slots'] == 10 and res['unnamed'] == 0 and res['inconsistent'] == 8
+    assert res['inconsistent_by_reason'] == {reason: 8}
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# row_consistent on flags that are not 0 or 1 (a rule that leaves received or keyed open must still refuse them)
+# ----------------------------------------------------------------------------------------------------------------
+OPEN_RULE = C.Rule('conceal', (0, 1, 2, 3), ('acelp',), None, None, 'test', 'a rule that leaves received and keyed open')
+
+
+@pytest.mark.parametrize('bad', ['2', '-1', '10', 'x', '', ' ', '1.0', '0.5', 'True', None])
+def test_X1a_a_flag_that_is_not_zero_or_one_is_never_consistent(bad):
+    base = dict(role='0', mode_class='acelp', received='1', keyed='1', treatment='conceal', reason='open')
+    assert C.row_consistent(base, OPEN_RULE) is True
+    for good in ('0', '1'):
+        assert C.row_consistent(dict(base, received=good, keyed=good), OPEN_RULE) is True
+    assert C.row_consistent(dict(base, received=bad), OPEN_RULE) is False
+    assert C.row_consistent(dict(base, keyed=bad), OPEN_RULE) is False
+    assert C.row_consistent(dict(base, received=bad, keyed=bad), OPEN_RULE) is False
+    res = C.count_rows([dict(base, received=bad), dict(base, keyed=bad), dict(base)], rules={'open': OPEN_RULE})
+    assert (res['slots'], res['unnamed'], res['inconsistent']) == (3, 0, 2)
+
+
+def test_X1a_a_flag_that_is_not_zero_or_one_is_inconsistent_with_a_named_rule_too():
+    for bad in ('2', 'x', '', '-1'):
+        for reason in ('role0_keyed', 'unkeyed_group', 'missing'):
+            r = C.NAMED_RULES[reason]
+            row = dict(role='0', mode_class='' if reason == 'missing' else 'acelp', received='0' if reason == 'missing' else '1',
+                       keyed='0' if reason != 'role0_keyed' else '1', treatment=r.treatment, reason=reason)
+            assert C.row_consistent(row, r) is True
+            assert C.row_consistent(dict(row, received=bad), r) is False, (reason, bad)
+            assert C.row_consistent(dict(row, keyed=bad), r) is False, (reason, bad)
+
+
+def test_X1a_analyse_file_counts_against_the_rules_it_is_given(tmp_path):
+    """The rules argument reaches the count: a file read against a two-rule table has every other reason unnamed."""
+    p = write_csv(tmp_path / 'd.csv', [mk(0, 'role0_keyed'), mk(1, 'role1_fill', role=1), mk(2, 'role1_fill', role=1)])
+    two = {'role0_keyed': C.NAMED_RULES['role0_keyed']}
+    res = C.analyse_file(p, rules=two)
+    assert (res['unnamed'], res['unnamed_by_reason'], res['named_by_reason']) == (2, {'role1_fill': 2}, {'role0_keyed': 1})
+    assert C.analyse_file(p)['unnamed'] == 0
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# slot gaps, the report line cap and the JSON, on inputs the first tests left open
+# ----------------------------------------------------------------------------------------------------------------
+def test_X1a_slot_gaps_do_not_depend_on_the_order_of_the_rows(tmp_path):
+    """Gaps are the slots missing between the smallest and the largest slot, whatever order the rows are written in."""
+    for order, gaps in (([9, 0, 5, 1, 2], 5), ([0, 1, 2, 5, 9], 5), ([2, 1, 0, 9, 5], 5), ([5, 9, 2, 1, 0], 5),
+                        ([103, 100], 2), ([100, 103], 2), ([7], 0), ([4, 3, 5], 0), ([3, 5, 4], 0), ([50, 0], 49)):
+        res = C.analyse_file(write_csv(tmp_path / 'd.csv', [mk(s, 'role0_keyed') for s in order]))
+        assert res['slot_gaps'] == gaps, order
+        assert res['slots'] == len(order)
+    line = C.report_line(C.analyse_file(write_csv(tmp_path / 'e.csv', [mk(s, 'role0_keyed') for s in (30, 10, 20)])))
+    assert 'slot gaps 18;' in line                                        # 10..30 is 21 slots, 3 present
+
+
+def test_X1a_report_line_lists_the_three_most_frequent_unnamed_reasons_only(tmp_path):
+    """Five distinct unnamed reasons: the line names the three most frequent (ties by name), never more, and says nothing of the
+    rest; with fewer than three it names what there is."""
+    rows, slot = [], 0
+    for reason, n in (('zeta', 1), ('beta', 4), ('delta', 2), ('gamma', 2), ('epsilon', 3)):
+        for _ in range(n):
+            rows.append(mk(slot, reason))
+            slot += 1
+    p = write_csv(tmp_path / 'd.csv', rows)
+    res = C.analyse_file(p)
+    assert res['unnamed'] == 12 and len(res['unnamed_by_reason']) == 5          # the result keeps all five
+    line = C.report_line(res)
+    assert '; unnamed reasons: beta x4, epsilon x3, delta x2; information:' in line
+    for other in ('gamma', 'zeta'):
+        assert other not in line
+    assert line.count(' x') == 3
+    two = C.report_line(C.analyse_file(write_csv(tmp_path / 'e.csv', [mk(0, 'b'), mk(1, 'a'), mk(2, 'a')])))
+    assert '; unnamed reasons: a x2, b x1; information:' in two
+    exactly_three = C.report_line(C.analyse_file(write_csv(tmp_path / 'f.csv', [mk(0, 'c'), mk(1, 'b'), mk(2, 'a')])))
+    assert '; unnamed reasons: a x1, b x1, c x1; information:' in exactly_three
+
+
+def test_X1a_cli_json_keys_are_sorted_at_every_level(tmp_path):
+    bad = write_csv(tmp_path / 'bad.csv', hand_rows())
+    out = tmp_path / 'r.json'
+    assert C.main([str(bad), str(tmp_path / 'absent.csv'), '--json', str(out)]) == 2
+    text = out.read_text()
+    assert text == json.dumps(json.loads(text), sort_keys=True, indent=1) + '\n'
+    entry = json.loads(text)['condition1'][0]
+    assert list(entry) == sorted(entry) and list(entry)[0] == 'by_treatment'
+    assert list(json.loads(text)['condition1'][1]) == ['detail', 'file', 'measured', 'reasons']
+
+
+# ----------------------------------------------------------------------------------------------------------------
 # refusals: the file is NOT MEASURED, nothing is counted
 # ----------------------------------------------------------------------------------------------------------------
 def refusal_of(path):

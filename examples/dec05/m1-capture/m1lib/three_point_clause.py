@@ -25,6 +25,7 @@ Importing this module has no side effects.
 import argparse
 import json
 import math
+import numbers
 import sys
 from decimal import Decimal
 from pathlib import Path
@@ -40,23 +41,35 @@ NOT_MEASURED_TEXT = {
 }
 
 
-def _number(name, value):
-    """(Decimal, None) for a usable number; (None, reason) for a missing or non-finite one. A value that is not a real
-    number (text, bool, a container) is a TypeError: the clause is not measured from a value nobody can read as a number."""
+def _coerce(name, value):
+    """The value as a plain Python int or float (None stays None). Any numbers.Real is accepted, so the numpy scalars
+    (float64, float32, int64 and so on) read like Python numbers; a numpy scalar is reduced to a Python one before repr,
+    because on numpy 2 repr(np.float64(76.0)) is 'np.float64(76.0)'. A value that is not a real number (text, bool,
+    numpy bool, a container, a Decimal) is a TypeError: the clause is not measured from a value nobody can read as a
+    number."""
     if value is None:
-        return None, 'no_%s_number' % name
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    if isinstance(value, bool) or not isinstance(value, numbers.Real):
         raise TypeError('%s must be a number or None, got %r' % (name, value))
-    if isinstance(value, float) and not math.isfinite(value):
+    return int(value) if isinstance(value, numbers.Integral) else float(value)
+
+
+def _number(name, value):
+    """(Decimal, None) for a usable number; (None, reason) for a missing or non-finite one. See _coerce for the refusals."""
+    plain = _coerce(name, value)
+    if plain is None:
+        return None, 'no_%s_number' % name
+    if isinstance(plain, float) and not math.isfinite(plain):
         return None, 'not_finite_%s' % name
-    return Decimal(repr(value)), None
+    return Decimal(repr(plain)), None
 
 
 def clause(end_to_end=None, inside_keyed=None, estimator_alone=None, scale=None):
     """The 3-point clause. Returns a dict: gate False; status NOT MEASURED, WITHIN 3 POINTS or NOT WITHIN 3 POINTS; reasons
-    (reason ids, estimator first); the numbers as given; and, when measured, worse_of (the larger of inside_keyed and
+    (reason ids, estimator first); the numbers as plain Python int or float (a numpy scalar is reduced to one); and, when measured, worse_of (the larger of inside_keyed and
     estimator_alone), difference (end_to_end - worse_of, a decimal string) and abs_difference."""
     given = {'end_to_end': end_to_end, 'inside_keyed': inside_keyed, 'estimator_alone': estimator_alone}
+    given = {name: _coerce(name, given[name]) for name in NAMES}       # plain int/float/None: the line and the JSON stay plain
     nums, reasons = {}, []
     for name in NAMES:
         d, why = _number(name, given[name])
@@ -65,8 +78,8 @@ def clause(end_to_end=None, inside_keyed=None, estimator_alone=None, scale=None)
         else:
             nums[name] = d
     out = {'clause': 'end-to-end within 3 points of the worse of inside-keyed and estimator-alone', 'gate': False,
-           'points': int(POINTS), 'scale': scale, 'end_to_end': end_to_end, 'inside_keyed': inside_keyed,
-           'estimator_alone': estimator_alone}
+           'points': int(POINTS), 'scale': scale, 'end_to_end': given['end_to_end'],
+           'inside_keyed': given['inside_keyed'], 'estimator_alone': given['estimator_alone']}
     if reasons:
         out.update(status='NOT MEASURED', reasons=reasons)
         return out

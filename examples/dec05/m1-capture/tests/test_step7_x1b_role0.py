@@ -669,6 +669,396 @@ def test_X1b_cli_refuses_arguments(tmp_path, monkeypatch, capsys):
 
 
 # ----------------------------------------------------------------------------------------------------------------
+# the summary, the text of a run and the constants, on hand-written inputs
+# ----------------------------------------------------------------------------------------------------------------
+INF = float('inf')
+
+
+def srow(strategy, draw, cls, n, esr, lo, hi, eq_lo):
+    return dict(strategy=strategy, draw=draw, cls=cls, n=n, esr_db=esr, lsd_lo=lo, lsd_hi=hi, eq_esr_db=None, eq_lsd_lo=eq_lo,
+                eq_lsd_hi=None)
+
+
+def test_X1b_summary_is_the_mean_over_draws_of_every_figure_and_inf_stays_inf():
+    """Asymmetric values, so that the mean differs from the largest, the smallest, the median and the first of the draws."""
+    rows = [srow('randomfill_3', 0, 'hq', 10, -10.0, 2.0, 4.0, 10.0), srow('randomfill_3', 1, 'hq', 10, -20.0, 4.0, 8.0, 20.0),
+            srow('randomfill_3', 2, 'hq', 10, -60.0, 9.0, 15.0, 60.0),
+            srow('randomfill_8', 0, 'hq', 10, -50.0, 1.0, 2.0, 5.0), srow('randomfill_8', 1, 'hq', 10, -40.0, 3.0, 4.0, INF),
+            srow('conceal', 0, 'tcx20', 7, 0.0, 9.5, 10.5, INF),
+            srow('exact', 0, 'tcx20', 7, -150.0, 0.0, 0.0, None)]
+    s = R.summarise(rows)
+    assert s['hq']['randomfill_3'] == dict(n=10, draws=3, esr_db=-30.0, lsd_lo=5.0, lsd_hi=9.0, eq_lsd_lo=30.0)
+    assert s['hq']['randomfill_8'] == dict(n=10, draws=2, esr_db=-45.0, lsd_lo=2.0, lsd_hi=3.0, eq_lsd_lo=INF)       # inf stays inf
+    assert s['tcx20']['conceal'] == dict(n=7, draws=1, esr_db=0.0, lsd_lo=9.5, lsd_hi=10.5, eq_lsd_lo=INF)
+    assert s['tcx20']['exact'] == dict(n=7, draws=1, esr_db=-150.0, lsd_lo=0.0, lsd_hi=0.0, eq_lsd_lo=None)           # no calibration
+    assert set(s) == {'hq', 'tcx20'} and set(s['hq']) == {'randomfill_3', 'randomfill_8'}
+    # one draw without a calibration figure makes the mean of the figure unknown, not the mean of the others
+    mixed = [srow('randomfill_1', 0, 'hq', 4, -1.0, 1.0, 1.0, 10.0), srow('randomfill_1', 1, 'hq', 4, -1.0, 1.0, 1.0, None)]
+    assert R.summarise(mixed)['hq']['randomfill_1']['eq_lsd_lo'] is None
+    assert R.summarise([]) == {}
+
+
+def test_X1b_run_summary_is_the_mean_of_the_draws_of_the_run():
+    """Through a run: the rows of the randomfill arms differ from draw to draw (the stand-in decoder reads every byte) and the
+    summary holds the mean of exactly those rows, the active-frame count and the number of draws."""
+    stream, _, _ = toy_stream()
+    res = R.run_truth(stream, noise_pcm, 'toy', arms=('exact', 'conceal', 'randomfill_4'), draws=3, calibrate=False)
+    seen = 0
+    for c, per in res['summary'].items():
+        mine = [r for r in res['rows'] if r['cls'] == c and r['strategy'] == 'randomfill_4']
+        assert [r['draw'] for r in mine] == [0, 1, 2]
+        assert len({r['esr_db'] for r in mine}) == 3 and len({r['lsd_lo'] for r in mine}) == 3     # the draws do differ
+        got = per['randomfill_4']
+        assert got['draws'] == 3 and got['n'] == mine[0]['n']
+        assert got['esr_db'] == pytest.approx(sum(r['esr_db'] for r in mine) / 3, rel=1e-12)
+        assert got['lsd_lo'] == pytest.approx(sum(r['lsd_lo'] for r in mine) / 3, rel=1e-12)
+        assert got['lsd_hi'] == pytest.approx(sum(r['lsd_hi'] for r in mine) / 3, rel=1e-12)
+        assert got['eq_lsd_lo'] is None and per['exact']['draws'] == 1 and per['conceal']['draws'] == 1
+        seen += 1
+    assert seen == 4
+
+
+def hand_result():
+    """A result dict with distinct counts per class, the classes and the strategies in a scrambled insertion order, an unknown
+    equivalent erasure, an infinite one, a class with an empty summary and a class that is absent."""
+    full = lambda n, eq_lo, lo, hi: dict(n=n, draws=1, esr_db=-3.0, lsd_lo=lo, lsd_hi=hi, eq_lsd_lo=eq_lo)      # noqa: E731
+    return {'name': 'hand', 'role0_words': {'tcx20': 11, 'hq': 22, 'acelp': 33, 'other': 44},
+            'summary': {
+                'other': {'conceal': full(5, INF, 12.0, 99.0), 'exact': full(5, 0.0, 0.0, 77.0)},
+                'acelp': {'randomfill_9': full(40, 12.34, 5.678, 88.88), 'exact': full(40, 0.0, 0.0, 66.0),
+                          'randomfill_0': full(40, 61.25, 9.999, 55.5), 'conceal': full(40, INF, 14.0, 44.4)},
+                'tcx20': {'randomfill_4': full(30, None, 3.14159, 33.3), 'exact': full(30, 0.0, 0.0, 22.2)},
+                'hq': {}}}
+
+
+def table_line(strategy, eq, lsd):
+    return '    ' + strategy.ljust(14) + ' ' + eq.rjust(6) + ' | ' + ('%.2f' % lsd).rjust(6)
+
+
+def test_X1b_report_lines_text_classes_in_order_strategies_in_order_and_lsd_lo_in_the_table():
+    """The table prints the equivalent erasure (percent, one decimal) and the raw LSD 50-8000 Hz, never the 8-16 kHz LSD; classes
+    in the order tcx20, hq, acelp, other and strategies in the order of ARMS, whatever order the summary was built in; the header
+    counts are tcx20, hq, acelp, other (distinct numbers here); a class with an empty summary or none is left out."""
+    lines = R.report_lines(hand_result())
+    head = 'role-0-as-hidden truth (protocol 6; report only, not a gate): hand: role-0 words of accepted groups tcx20 11, hq 22, acelp 33, other 44'
+    assert lines == [
+        head,
+        '  [tcx20] role-0-as-hidden over 30 active frames (equivalent erasure % | raw LSD 50-8000 Hz)',
+        table_line('exact', '0.0', 0.0),
+        table_line('randomfill_4', 'n/a', 3.14159),
+        '  [acelp] role-0-as-hidden over 40 active frames (equivalent erasure % | raw LSD 50-8000 Hz)',
+        table_line('exact', '0.0', 0.0),
+        table_line('conceal', 'inf', 14.0),
+        table_line('randomfill_0', '61.2', 9.999),
+        table_line('randomfill_9', '12.3', 5.678),
+        '  [other] role-0-as-hidden over 5 active frames (equivalent erasure % | raw LSD 50-8000 Hz)',
+        table_line('exact', '0.0', 0.0),
+        table_line('conceal', 'inf', 12.0)]
+    # the same lines, typed out once with their exact column positions
+    assert lines[3] == '    randomfill_4      n/a |   3.14'
+    assert lines[8] == '    randomfill_9     12.3 |   5.68'
+    assert lines[7] == '    randomfill_0     61.2 |  10.00'
+    assert lines[6] == '    conceal           inf |  14.00'
+    assert not any('88.88' in x or '99.00' in x or '55.50' in x for x in lines)               # lsd_hi is not in the table
+    for x in lines:
+        x.encode('ascii')
+
+
+def test_X1b_report_lines_counts_are_taken_by_class_name():
+    """Each count goes to the class of its name: tcx20, hq, acelp, other are 1, 2, 3, 4 here."""
+    res = dict(hand_result(), role0_words={'tcx20': 1, 'hq': 2, 'acelp': 3, 'other': 4}, summary={})
+    assert R.report_lines(res) == ['role-0-as-hidden truth (protocol 6; report only, not a gate): hand: role-0 words of accepted '
+                                   'groups tcx20 1, hq 2, acelp 3, other 4']
+
+
+def test_X1b_constants_are_the_documented_ones_and_the_run_carries_them():
+    want = {'rate_hz': 32000, 'frame': 640, 'active_floor_dbfs': -60.0, 'erasure_percent': [0, 2, 5, 10, 25, 50, 75], 'draws': 3,
+            'seed': [20261205, 1, 'draw', 'sum of the code points of the run name'], 'classes': ['tcx20', 'hq', 'acelp', 'other'],
+            'arms': ['exact', 'conceal'] + ['randomfill_%d' % k for k in range(10)]}
+    assert R.constants() == want
+    stream, _, _ = toy_stream()
+    res = R.run_truth(stream, noise_pcm, 'toy', arms=('exact',), draws=1, calibrate=False)
+    assert res['constants'] == want
+    assert (R.RATE_HZ, R.FRAME, R.ACTIVE_FLOOR_DBFS, R.DRAWS, R.SEED, R.SEED_TAG) == (32000, 640, -60.0, 3, 20261205, 1)
+    assert R.ERASURE_PERCENT == (0, 2, 5, 10, 25, 50, 75) and R.METRICS == ('esr_db', 'lsd_lo', 'lsd_hi')
+    assert R.CLASSES == ('tcx20', 'hq', 'acelp', 'other') and R.CLASS_CODE == {'acelp': 0, 'hq': 1, 'tcx20': 2, 'other': 3}
+    assert R.ARMS == tuple(want['arms']) and R.RANDOMFILL_K == tuple(range(10))
+    assert R.KEY_COLS.tolist() == [1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 31]
+
+
+def test_X1b_classes_come_in_the_documented_order_everywhere():
+    """tcx20, hq, acelp, other: the role-0 word counts, the rows of an arm and the calibration curves."""
+    stream, _, _ = toy_stream()
+    assert list(stream.role0_words()) == ['tcx20', 'hq', 'acelp', 'other']
+    res = R.run_truth(stream, slot_noise_pcm, 'toy', arms=('exact', 'conceal'), draws=1, calibrate=True)
+    for arm in ('exact', 'conceal'):
+        assert [r['cls'] for r in res['rows'] if r['strategy'] == arm] == ['tcx20', 'hq', 'acelp', 'other']
+    assert list(res['calibration']) == ['tcx20', 'hq', 'acelp', 'other'] and list(res['role0_words']) == ['tcx20', 'hq', 'acelp', 'other']
+    assert list(res['summary']) == ['tcx20', 'hq', 'acelp', 'other']
+    assert list(res['calibration']['hq']) == ['esr_db', 'lsd_lo', 'lsd_hi']
+    assert all(len(v) == 7 for c in res['calibration'].values() for v in c.values())
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# which decodes an arm set needs
+# ----------------------------------------------------------------------------------------------------------------
+@pytest.mark.parametrize('arms,draws,calibrate,decodes,strategies', [
+    (('conceal',), 3, False, 1, {'conceal'}),
+    (('exact',), 3, False, 1, {'exact'}),
+    ((), 3, False, 1, set()),
+    (('randomfill_3',), 2, False, 1 + 2, {'randomfill_3'}),
+    (('randomfill_3', 'randomfill_9'), 2, False, 1 + 4, {'randomfill_3', 'randomfill_9'}),
+    (('conceal',), 2, True, 1 + 2 * 6, {'conceal'}),
+    (('exact',), 1, True, 1 + 6, {'exact'}),
+    ((), 1, True, 1 + 6, set())])
+def test_X1b_each_arm_alone_scores_only_itself_and_decodes_only_what_it_needs(arms, draws, calibrate, decodes, strategies):
+    """A subset of arms is a run of its own: the truth decode, one decode per randomfill arm and draw, six per draw for the
+    calibration (the 0 percent point needs none). Conceal and exact need nothing beyond the truth."""
+    stream, _, _ = toy_stream()
+    rec = Recorder(noise_pcm)
+    res = R.run_truth(stream, rec, 'toy', arms=arms, draws=draws, calibrate=calibrate)
+    assert len(rec.calls) == decodes
+    assert {r['strategy'] for r in res['rows']} == strategies
+    if 'conceal' in arms:
+        rows = [r for r in res['rows'] if r['strategy'] == 'conceal']
+        assert len(rows) == 4 and all(r['draw'] == 0 and r['lsd_lo'] > 0 and r['esr_db'] == 0.0 for r in rows)
+    if 'exact' in arms:
+        rows = [r for r in res['rows'] if r['strategy'] == 'exact']
+        assert len(rows) == 4 and all(r['lsd_lo'] == 0.0 and r['esr_db'] < -100 for r in rows)
+    if calibrate and 'conceal' in arms:                       # silence is worse than 75 percent random erasure on all three scores
+        for r in res['rows']:
+            assert (r['eq_esr_db'], r['eq_lsd_lo'], r['eq_lsd_hi']) == (INF, INF, INF)
+    if calibrate and 'exact' in arms:
+        for r in res['rows']:
+            assert (r['eq_esr_db'], r['eq_lsd_lo'], r['eq_lsd_hi']) == (0.0, 0.0, 0.0)
+    if not calibrate:
+        assert res['calibration'] is None and all(r['eq_lsd_lo'] is None for r in res['rows'])
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# the equivalent erasure of each score is read on the calibration curve of that score
+# ----------------------------------------------------------------------------------------------------------------
+def test_X1b_equivalent_erasure_of_each_metric_is_read_on_the_curve_of_that_metric():
+    """ESR, LSD 50-8000 Hz and LSD 8-16 kHz each have a calibration curve (mean over two draws) and each row's eq_esr_db,
+    eq_lsd_lo and eq_lsd_hi is read on the curve of its own metric. Curves and rows are re-derived here per word in float64 from
+    the documented draws: a decoder that silences the odd-numbered words of an arm (every randomfill word differs from the truth)
+    and decodes the others as the truth; an erased word decodes to silence, so a word costs its energy (ESR) and its spectral
+    distance to silence (LSD) when it is gone and nothing otherwise."""
+    stream = big_stream()
+    orig = stream.frames.copy()
+    names = {v: k for k, v in R.CLASS_CODE.items()}
+
+    def damaged_odd(frames, keep):
+        out = np.zeros((len(frames), FRAME), np.float64)
+        for i in np.flatnonzero(keep):
+            if not ((i // 4) % 2 == 1 and not np.array_equal(frames[i], orig[i])):
+                out[i] = np.random.default_rng(1000 + i).normal(0.0, 2000.0, FRAME)
+        return np.round(out).astype(np.int16).reshape(-1)
+
+    arms = ('exact', 'conceal', 'randomfill_5')
+    res = R.run_truth(stream, damaged_odd, 'odd', arms=arms, draws=2, calibrate=True)
+    truth = slot_noise_pcm(stream.frames, stream.keep)
+    ps = R.ERASURE_PERCENT
+    erase = [draws_independent('odd', d, len(stream.role0), stream.n)[1] for d in range(2)]
+    distinct = []
+    for c in R.CLASSES:
+        slots = [int(s) for s in stream.role0 if names[int(stream.cls[s])] == c
+                 and float((truth[s * FRAME:(s + 1) * FRAME].astype(np.float64) ** 2).sum()) > FLOOR_ENERGY]
+        assert len(slots) > 50, c
+        frames = [truth[s * FRAME:(s + 1) * FRAME].astype(np.float64) for s in slots]
+        energy = np.array([(f ** 2).sum() for f in frames])
+        lo = np.array([lsd_independent(np.zeros(FRAME), f)[0] for f in frames])
+        hi = np.array([lsd_independent(np.zeros(FRAME), f)[1] for f in frames])
+
+        def scores(gone):
+            return {'esr_db': float(10 * np.log10(energy[gone].sum() + 1e-3) - 10 * np.log10(energy.sum() + 1e-3)),
+                    'lsd_lo': float((lo * gone).sum() / len(slots)), 'lsd_hi': float((hi * gone).sum() / len(slots))}
+
+        curve = {m: [float(np.mean([scores(erase[d][p][slots])[m] for d in range(2)])) for p in ps] for m in R.METRICS}
+        for m in R.METRICS:
+            assert res['calibration'][c][m] == pytest.approx(curve[m], rel=1e-4, abs=1e-6), (c, m)
+        want = {'exact': scores(np.zeros(len(slots), bool)), 'conceal': scores(np.ones(len(slots), bool)),
+                'randomfill_5': scores(np.array([(s // 4) % 2 == 1 for s in slots]))}
+        for r in res['rows']:
+            if r['cls'] != c:
+                continue
+            for m in R.METRICS:
+                assert r[m] == pytest.approx(want[r['strategy']][m], rel=1e-4, abs=1e-5), (c, r['strategy'], m)
+                eq = eq_by_walking(want[r['strategy']][m], ps, curve[m])
+                got = r['eq_' + m]
+                if eq == INF:
+                    assert got == INF, (c, r['strategy'], m)
+                else:
+                    assert got == pytest.approx(eq, rel=0, abs=1e-4), (c, r['strategy'], m, got, eq)
+            if r['strategy'] == 'randomfill_5':
+                assert all(0 < r['eq_' + m] < 100 and r['eq_' + m] != INF for m in R.METRICS)
+                distinct.append((r['eq_esr_db'], r['eq_lsd_lo'], r['eq_lsd_hi']))
+    assert len(distinct) == 4 * 2                   # four classes, two draws
+    for a, b, c3 in distinct:                      # the test can tell the curves apart: the three readings differ
+        assert abs(a - b) > 1e-3 and abs(a - c3) > 1e-3 and abs(b - c3) > 1e-4, (a, b, c3)
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# the decoder wrapper against a stand-in executable (no EVS needed)
+# ----------------------------------------------------------------------------------------------------------------
+FAKE_DECODER = """#!%s
+import json, os, shutil, sys
+import numpy as np
+log = os.environ.get('FAKE_LOG')
+if log:
+    with open(log, 'w') as fh:
+        json.dump(sys.argv[1:], fh)
+    shutil.copy(sys.argv[-2], log + '.stream')
+rc = int(os.environ.get('FAKE_RC', '0'))
+if rc:
+    sys.stderr.write('decoder exploded: bad stream')
+    sys.exit(rc)
+np.arange(int(os.environ['FAKE_SAMPLES']), dtype='<i2').tofile(sys.argv[-1])
+"""
+
+
+def fake_binary(tmp_path):
+    path = tmp_path / 'EVS_dec_fake'
+    path.write_text(FAKE_DECODER % sys.executable)
+    path.chmod(0o755)
+    return path
+
+
+def test_X1b_decoder_wrapper_runs_the_binary_on_the_g192_stream_and_reads_its_pcm(tmp_path, monkeypatch):
+    path = fake_binary(tmp_path)
+    dec = R.evs_decoder(path)
+    assert dec.sha256 == hashlib.sha256(path.read_bytes()).hexdigest()
+    stream, _, _ = toy_stream()
+    n = 40                                                                   # 25600 samples: a ramp that fits int16
+    frames, keep = stream.frames[:n], stream.keep[:n]
+    monkeypatch.setenv('FAKE_SAMPLES', str(n * FRAME))
+    monkeypatch.setenv('FAKE_LOG', str(tmp_path / 'log.json'))
+    pcm = dec(frames, keep)
+    assert pcm.dtype == np.dtype('<i2') and pcm.tolist() == list(range(n * FRAME))
+    args = json.loads((tmp_path / 'log.json').read_text())
+    assert args[:3] == ['-q', '-no_delay_cmp', '32'] and len(args) == 5
+    gka.write_g192(str(tmp_path / 'want.192'), np.ascontiguousarray(frames), keep)
+    assert (tmp_path / 'log.json.stream').read_bytes() == (tmp_path / 'want.192').read_bytes()      # kept frames as given, erased elsewhere
+    R.evs_decoder(path, rate_khz=16)(frames, keep)
+    assert json.loads((tmp_path / 'log.json').read_text())[:3] == ['-q', '-no_delay_cmp', '16']
+
+
+def test_X1b_decoder_wrapper_raises_when_the_binary_fails_or_writes_the_wrong_length(tmp_path, monkeypatch):
+    path = fake_binary(tmp_path)
+    dec = R.evs_decoder(path)
+    stream, _, _ = toy_stream()
+    n = 40                                                                   # 25600 samples: a ramp that fits int16
+    frames, keep = stream.frames[:n], stream.keep[:n]
+    monkeypatch.setenv('FAKE_SAMPLES', str(n * FRAME - 1))                   # one sample short
+    with pytest.raises(RuntimeError, match=r'EVS_dec wrote %d samples for %d frames' % (n * FRAME - 1, n)):
+        dec(frames, keep)
+    monkeypatch.setenv('FAKE_SAMPLES', str(n * FRAME + 1))                   # one sample long
+    with pytest.raises(RuntimeError, match='EVS_dec wrote'):
+        dec(frames, keep)
+    monkeypatch.setenv('FAKE_SAMPLES', str(n * FRAME))
+    assert len(dec(frames, keep)) == n * FRAME
+    monkeypatch.setenv('FAKE_RC', '3')
+    with pytest.raises(RuntimeError, match='EVS_dec failed: decoder exploded'):
+        dec(frames, keep)
+
+
+def test_X1b_decoder_wrapper_does_not_run_the_binary_for_a_stream_without_a_kept_frame(tmp_path, monkeypatch):
+    """EVS_dec writes nothing when it never sees a good frame: the wrapper answers silence of the right length itself."""
+    path = fake_binary(tmp_path)
+    dec = R.evs_decoder(path)
+    monkeypatch.setenv('FAKE_RC', '9')                                       # would raise if the binary were run
+    monkeypatch.setenv('FAKE_LOG', str(tmp_path / 'never.json'))
+    stream, _, _ = toy_stream()
+    pcm = dec(stream.frames[:40], np.zeros(40, bool))
+    assert pcm.dtype == np.dtype('int16') and len(pcm) == 40 * FRAME and not pcm.any()
+    assert not (tmp_path / 'never.json').exists()
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# command line: draws, report name, decoder
+# ----------------------------------------------------------------------------------------------------------------
+def write_toy_devsets(tmp_path, names=('toyA',)):
+    for seed, name in enumerate(names, start=1):
+        counters = np.array([300, 301], np.int64)
+        ks = np.stack([np.arange(16, dtype=np.uint8) + seed, np.arange(16, dtype=np.uint8) * 3 + seed])
+        pl = [plain_group(seed), plain_group(seed + 10)]
+        np.savez(tmp_path / ('%s.npz' % name), counters=counters, du=np.stack([make_du(p, k) for p, k in zip(pl, ks)]), ks=ks,
+                 accepted=np.array([True, True]))
+
+
+def test_X1b_cli_draws_flag_sets_the_number_of_draws_and_the_default_is_three(tmp_path, monkeypatch):
+    fake_evs(monkeypatch)
+    write_toy_devsets(tmp_path)
+    monkeypatch.setattr(R, 'DEVSETS', tmp_path)
+    for flags, want in (([], [0, 1, 2]), (['--draws', '1'], [0]), (['--draws', '2'], [0, 1]), (['--draws', '4'], [0, 1, 2, 3])):
+        out = tmp_path / 'r.json'
+        assert R.main(['--dev', 'toyA', '--arms', 'randomfill_9', '--no-calibration', '--out', str(out)] + flags) == 0
+        run = json.loads(out.read_text())['runs'][0]
+        assert sorted({r['draw'] for r in run['rows']}) == want, flags
+        assert {v['randomfill_9']['draws'] for v in run['summary'].values()} == {len(want)}
+
+
+def test_X1b_cli_block_reads_report_json_of_the_block_directory_by_default(tmp_path, monkeypatch, capsys):
+    fake_evs(monkeypatch)
+    b = Block(tmp_path)
+    out = tmp_path / 'res.json'
+    (b.dir / 'report.json').write_text(json.dumps(b.report))
+    other = tmp_path / 'not_the_report.json'                                  # a report of another run: no frequency 6140 is valid
+    bad = copy.deepcopy(b.report)
+    bad['frequencies']['6140']['valid'] = False
+    other.write_text(json.dumps(bad))
+    assert R.main(['--block', str(b.dir), '--khz', '6140', '--arms', 'exact', '--no-calibration', '--out', str(out)]) == 0
+    run = json.loads(out.read_text())['runs'][0]
+    assert run['measured'] is True and run['name'] == 'block-6140' and run['role0_words'] == {
+        c: sum(1 for cc in (200, 202) for w in range(0, 60, 4) if exp_class(b.plain[cc][w, 0]) == c) for c in R.CLASSES}
+    capsys.readouterr()
+    assert R.main(['--block', str(b.dir), '--khz', '6140', '--report', str(other), '--arms', 'exact', '--no-calibration',
+                   '--out', str(out)]) == 2                                   # the flag wins over the default file
+    assert 'NOT MEASURED (valid_false)' in capsys.readouterr().out
+    # a frequency that the report does not list is refused as absent, for that run only
+    assert R.main(['--block', str(b.dir), '--khz', '3205', '--arms', 'exact', '--no-calibration', '--out', str(out)]) == 2
+    assert capsys.readouterr().out.strip() == 'role-0-as-hidden truth (protocol 6; report only, not a gate): block-3205: NOT MEASURED (frequency_absent)'
+
+
+def test_X1b_cli_passes_the_decoder_flag_to_the_decoder(tmp_path, monkeypatch):
+    seen = []
+
+    def factory(path=None, rate_khz=32):
+        seen.append(path)
+        noise_pcm.sha256 = 'f' * 64
+        return noise_pcm
+    monkeypatch.setattr(R, 'evs_decoder', factory)
+    write_toy_devsets(tmp_path)
+    monkeypatch.setattr(R, 'DEVSETS', tmp_path)
+    args = ['--dev', 'toyA', '--arms', 'exact', '--no-calibration']
+    assert R.main(args) == 0
+    assert R.main(args + ['--decoder', '/some/where/EVS_dec']) == 0
+    assert seen == [None, '/some/where/EVS_dec']
+
+
+def test_X1b_cli_with_a_decoder_flag_runs_that_binary_and_records_its_sha256(tmp_path, monkeypatch):
+    path = fake_binary(tmp_path)
+    write_toy_devsets(tmp_path)
+    monkeypatch.setattr(R, 'DEVSETS', tmp_path)
+    monkeypatch.setenv('FAKE_SAMPLES', str(120 * FRAME))                     # two groups: 120 frames
+    out = tmp_path / 'r.json'
+    assert R.main(['--dev', 'toyA', '--arms', 'exact', '--no-calibration', '--decoder', str(path), '--out', str(out)]) == 0
+    run = json.loads(out.read_text())['runs'][0]
+    assert run['decoder_sha256'] == hashlib.sha256(path.read_bytes()).hexdigest() and run['measured'] is True
+    # the fake decoder writes the same ramp for every stream, so the exact arm scores zero against the truth
+    assert all(r['lsd_lo'] == 0.0 for r in run['rows'])
+
+
+def test_X1b_cli_with_a_decoder_flag_naming_no_file_is_not_measured(tmp_path, monkeypatch, capsys):
+    write_toy_devsets(tmp_path)
+    monkeypatch.setattr(R, 'DEVSETS', tmp_path)
+    out = tmp_path / 'r.json'
+    assert R.main(['--dev', 'toyA', '--decoder', str(tmp_path / 'no_such_EVS_dec'), '--out', str(out)]) == 2
+    assert capsys.readouterr().out.strip() == 'role-0-as-hidden truth (protocol 6; report only, not a gate): NOT MEASURED (decoder_missing)'
+    assert not out.exists()                                                  # nothing is written when no run could start
+
+
+# ----------------------------------------------------------------------------------------------------------------
 # development data: the real decoder against the committed development result
 # ----------------------------------------------------------------------------------------------------------------
 def need_dev1246():

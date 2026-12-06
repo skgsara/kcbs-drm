@@ -334,19 +334,25 @@ def evaluate_row(row):
     return evaluate_counts(row.n, row.accepted, row.share20, row.hist5)
 
 
-def flag_lines(window, evaluation):
-    """The flag lines of one evaluated row: [{window, rule, statistic, p, direction, n, x}] for every rule with flag True, in the
-    order F1, F2, F3. window = start_utc of the drift window or 'block'. x: the count tested (F1 accepted, F2 share20; F3 none)."""
+def flag_lines(window, evaluation, frequency_khz=None):
+    """The flag lines of one evaluated row: [{window, rule, statistic, p, direction, n}] (plus df for F3 and, when frequency_khz is
+    given, frequency = the kHz of the frequency, 5.4: "window, frequency, statistic, p, direction") for every rule with flag True, in
+    the order F1, F2, F3. window = start_utc of the drift window or 'block'. statistic = x / n for F1 and F2, the Pearson chi-square
+    for F3; direction low / high for F1 and F2, None for F3. Without frequency_khz the lines carry no frequency (the frequency is then
+    the one of the file the lines are written to, drift_<kHz>.json)."""
     if evaluation.get('insufficient'):
         return []
     out = []
     for rule in RULES:
         t = evaluation[rule]
         if t['flag']:
-            out.append({'window': window, 'rule': rule, 'statistic': t['statistic'], 'p': t['p'], 'direction': t['direction'],
-                        'n': evaluation['n']})
+            line = {'window': window, 'rule': rule, 'statistic': t['statistic'], 'p': t['p'], 'direction': t['direction'],
+                    'n': evaluation['n']}
             if 'df' in t:
-                out[-1]['df'] = t['df']
+                line['df'] = t['df']
+            if frequency_khz is not None:
+                line['frequency'] = int(frequency_khz)
+            out.append(line)
     return out
 
 
@@ -474,9 +480,10 @@ def reference_json():
             'N_MIN': N_MIN, 'p_flag': P_FLAG, 'share20_margin': SHARE_MARGIN}
 
 
-def drift_report(wdrifts, *, valid, reasons):
+def drift_report(wdrifts, *, valid, reasons, frequency_khz=None):
     """drift_<kHz>.json as a dict (6.2): {valid, reasons, bins, ref, windows: [row], drift_windows: [row + tests + flags], block: row +
-    tests + flags, label_classes: {label: row}, flags: [{window, rule, statistic, p, direction}]}.
+    tests + flags, label_classes: {label: row}, flags: [{window, rule, statistic, p, direction}]}. frequency_khz, when given, is
+    written into every flag line as frequency (flag_lines); the top-level key set does not change.
 
     wdrifts: window_drifts(...). windows has every 300 s window (edge windows included) with start_utc, edge and label; drift_windows
     the UTC hours (an edge hour is marked edge and never evaluated); block is the sum of the non-edge windows; label_classes the
@@ -497,13 +504,13 @@ def drift_report(wdrifts, *, valid, reasons):
             d.update(tests=None, flags=[])
         else:
             ev = evaluate_row(h.row)
-            lines = flag_lines(h.start_utc, ev)
+            lines = flag_lines(h.start_utc, ev, frequency_khz)
             d.update(tests=_tests_json(ev), flags=lines)
             flags.extend(lines)
         hours.append(d)
     blk = block_row(wdrifts)
     ev = evaluate_row(blk)
-    lines = flag_lines('block', ev)
+    lines = flag_lines('block', ev, frequency_khz)
     block = row_dict(blk)
     block.update(tests=_tests_json(ev), flags=lines)
     flags.extend(lines)

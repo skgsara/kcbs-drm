@@ -9,6 +9,7 @@ import io
 import json
 import math
 from copy import deepcopy
+from fractions import Fraction
 
 import numpy as np
 import pytest
@@ -309,6 +310,43 @@ def test_T10_F3_pooling_merges_downward_one_bin_at_a_time_and_updated_expected_c
     assert sum(alive) - 1 == 11                                          # df = 11 as in the fixture
 
 
+def test_T10_F3_pooling_is_strictly_below_5_at_the_exact_boundary_e_i_equal_5_n_1118_does_not_pool_n_1117_does():
+    """q_3 = q_13 = (2 + 0.5) / 559, so e_3 = e_13 = 1118 q = 5 exactly at n = 1118 (an hour-row size): 'if e_i < 5' does not merge
+    them there, and at n = 1117 (e = 4.9955) it does. The expected statistic and df come from the exact-rational oracle."""
+    q = [Fraction(2 * h + 1, 2 * 559) for h in T.REF_HIST5]
+    assert 1118 * q[3] == 1118 * q[13] == 5 and 1117 * q[3] < 5 and 1119 * q[3] > 5               # the boundary lies at n = 1118 only
+    assert [i for i in range(14) for n in (1118,) if n * q[i] == 5] == [3, 13]
+    # 1118 groups: the reference shape (observed = 2h + 1 = n q) with three counts moved from bin 13 to bin 3, so that the pooled and the
+    # unpooled statistics differ
+    at = [2 * h + 1 for h in T.REF_HIST5]
+    at[13] -= 3
+    at[3] += 3
+    assert sum(at) == 1118
+    obs, exp, alive = dr.pool_hist(at, 1118)
+    assert alive == [True] * 14 and obs == at and exp[3] == pytest.approx(5.0, abs=1e-12) and exp[13] == pytest.approx(5.0, abs=1e-12)
+    assert exp[3] >= 5 and exp[13] >= 5                                       # not merged: the float expected counts stay at or above 5
+    cells = T.naive_pool(at, 1118)
+    assert [c[2] for c in cells] == [True] * 14 and cells[3][1] == 5 and cells[13][1] == 5
+    stat, df = T.naive_chi2(at, 1118)
+    t = dr.eval_f3(at)
+    assert df == 13 and t['df'] == 13 and t['statistic'] == pytest.approx(stat, rel=1e-12) and t['tested'] is True
+    assert stat == pytest.approx(float(sum(Fraction((o - 1118 * qi) ** 2) / (1118 * qi) for o, qi in zip(at, q))), rel=1e-12)   # nothing pooled
+    # one group fewer (n = 1117, e_3 = e_13 = 4.9955): both bins merge downward into bins 2 and 12 and df = 11
+    below = list(at)
+    below[7] -= 1
+    obs2, exp2, alive2 = dr.pool_hist(below, 1117)
+    assert alive2[3] is False and alive2[13] is False and sum(alive2) == 12 and obs2[2] == below[2] + below[3] and obs2[12] == below[12] + below[13]
+    cells2 = T.naive_pool(below, 1117)
+    assert alive2 == [c[2] for c in cells2] and obs2 == [c[0] for c in cells2]
+    stat2, df2 = T.naive_chi2(below, 1117)
+    t2 = dr.eval_f3(below)
+    assert df2 == 11 and t2['df'] == 11 and t2['statistic'] == pytest.approx(stat2, rel=1e-12)
+    # one group more (n = 1119, e = 5.0045): not merged either
+    above = list(at)
+    above[7] += 1
+    assert sum(dr.pool_hist(above, 1119)[2]) == 14 and dr.eval_f3(above)['df'] == 13 == T.naive_chi2(above, 1119)[1]
+
+
 def test_T10_F3_a_low_first_bin_merges_upward_into_the_lowest_non_empty_bin_above_it():
     hist = [3, 2, 1, 0, 2, 7, 3, 12, 17, 20, 10, 15, 8, 0]               # n = 100, e_0 = 100 q_0 = 3.49 < 5
     n = sum(hist)
@@ -391,6 +429,13 @@ def test_T10_flag_lines_carry_window_rule_statistic_p_and_direction_in_rule_orde
     assert all(l['n'] == 100 for l in lines)
     quiet = dr.evaluate_counts(552, 506, 133, list(dr.REF_HIST5))
     assert dr.flag_lines('block', quiet) == []
+    # 5.4 names the frequency of a flag line: given, it is written into every line; not given, the key does not exist
+    assert all('frequency' not in l and 'x' not in l for l in lines)
+    with_f = dr.flag_lines('block', ev, 3205)
+    assert [l['frequency'] for l in with_f] == [3205, 3205, 3205] and [{k: v for k, v in l.items() if k != 'frequency'} for l in with_f] == \
+        dr.flag_lines('block', ev)
+    assert [l['df'] for l in with_f if l['rule'] == 'F3'] == [dr.eval_f3([100] + [0] * 13)['df']] and 'df' not in with_f[0]
+    assert dr.flag_lines('block', quiet, 6140) == [] and dr.flag_lines('w', {'n': 9, 'insufficient': True}, 6140) == []
 
 
 # ================================================================================================================ the tables
@@ -508,6 +553,85 @@ def test_T10_drift_windows_are_the_whole_utc_hours_inside_the_block_and_partial_
     assert sum(h['n'] for h in hours if not h['edge']) == sum(w['n'] for w in d['rep']['windows'] if '2026-12-04T22' <= w['start_utc'] < '2026-12-05T00')
 
 
+def _oracle_flags(c):
+    """The rules that would flag a row of counts c (naive_counts) if it were evaluated: the exact-rational binomial p values, the integer
+    floors and the exact-rational pooled chi-square, all written in tests/step4b_support.py without the module under test."""
+    from scipy.stats import chi2
+    n = c['n']
+    if n < 100:
+        return []
+    stat, df = T.naive_chi2(c['hist5'], n)
+    return [r for r, fl in (
+        ('F1', T.exact_two_sided_p(c['accepted'], n, 9, 10) < Fraction(1, 1000) and 2 * abs(10 * c['accepted'] - 9 * n) >= n),
+        ('F2', T.exact_two_sided_p(c['share20'], n, 1, 4) < Fraction(1, 1000) and 5 * abs(4 * c['share20'] - n) >= n),
+        ('F3', df > 0 and float(chi2.sf(stat, df)) < 0.001)) if fl]
+
+
+def _hour_of(d, start_utc):
+    lo = clk.utc_to_ms(start_utc)
+    start_of = _start_of(d)
+    return _truth(d, lambda t: lo <= start_of[t['window']] < lo + 3600000)
+
+
+def test_T10_an_hour_is_whole_only_with_all_12_windows_and_none_of_them_an_edge_window_never_flagged_otherwise():
+    """A block of 22:02 to 00:55 (a start that is not a multiple of 5 minutes): the 22 h hour has all 12 windows but its first window
+    22:00-22:05 is partly outside the block (an edge window), the 23 h hour is whole (control), the 00 h hour has 11 windows (23:55 is
+    not reached, the last window 00:50-00:55 is inside). Every hour holds 1500 or more complete_in groups with an accept rate far from
+    0.90, so an evaluation WOULD flag all three; only the whole hour may carry flag lines."""
+    b0, b1 = clk.utc_to_ms('2026-12-04T22:02:00Z'), clk.utc_to_ms('2026-12-05T00:55:00Z')
+    d = T.random_block(20261206, b0, b1, label_of=lambda i, w: 'speech', p={'S1': 0.5, 'S2': 0.3, 'S5': 0.1, 'S6': 0.1})
+    wins = d['windows']
+    assert len(wins) == 35 and [w.edge for w in wins] == [True] + [False] * 34            # 22:00 (edge) .. 00:50
+    rep = dr.drift_report(dr.window_drifts(d['block'], d['facts'], d['accounts'], d['label_rows']), valid=True, reasons=[])
+    hours = {h['start_utc']: h for h in rep['drift_windows']}
+    assert list(hours) == ['2026-12-04T22:00:00Z', '2026-12-04T23:00:00Z', '2026-12-05T00:00:00Z']
+    h22, h23, h00 = (hours[k] for k in hours)
+    assert (h22['windows'], h23['windows'], h00['windows']) == (12, 12, 11)
+    assert sum(h22['labels'].values()) == 12 and sum(h00['labels'].values()) == 11
+    # (c) the control: 12 windows, none an edge window: whole, evaluated, flagged
+    want23 = T.naive_counts(_hour_of(d, '2026-12-04T23:00:00Z'))
+    assert want23['n'] >= 1000 and _oracle_flags(want23), 'the 23 h hour of the synthetic block must flag'
+    assert h23['edge'] is False and h23['tests']['insufficient'] is False and h23['n'] == want23['n']
+    assert [l['rule'] for l in h23['flags']] == _oracle_flags(want23) and all(l['window'] == h23['start_utc'] for l in h23['flags'])
+    # (a) 12 windows but the first is an edge window: an edge row, its sum includes the edge window, never evaluated, no flag line
+    want22 = T.naive_counts(_hour_of(d, '2026-12-04T22:00:00Z'))
+    assert want22['n'] >= 1000 and _oracle_flags(want22), 'an evaluation of the 22 h hour would flag'
+    assert h22['edge'] is True and h22['tests'] is None and h22['flags'] == []
+    assert h22['n'] == want22['n'] == sum(w['n'] for w in rep['windows'] if w['start_utc'] < '2026-12-04T23')
+    # (b) 11 windows (the block ends at :55): an edge row, never evaluated, no flag line
+    want00 = T.naive_counts(_hour_of(d, '2026-12-05T00:00:00Z'))
+    assert want00['n'] >= 1000 and _oracle_flags(want00), 'an evaluation of the 00 h hour would flag'
+    assert h00['edge'] is True and h00['tests'] is None and h00['flags'] == []
+    assert h00['n'] == want00['n']
+    # no flag line of the report names an edge hour; the lines are those of the whole hour and the block only
+    assert {l['window'] for l in rep['flags']} <= {h23['start_utc'], 'block'}
+    assert [l for l in rep['flags'] if l['window'] == h23['start_utc']] == h23['flags']
+    assert rep['block']['n'] == sum(w['n'] for w in rep['windows'] if not w['edge'])           # the edge window is not in the block row
+
+
+def test_T10_hour_rows_of_hand_made_window_rows_every_member_count_and_edge_combination():
+    """hour_rows on window rows built by hand: (members, edge flags) -> whole iff 12 members and no edge window."""
+    class W:
+        def __init__(self, start_ms, edge):
+            self.start_ms, self.edge = start_ms, edge
+
+    def wd_(start_ms, edge):
+        return dr.WindowDrift(W(start_ms, edge), 'speech', T.utc_text_ms(start_ms), dr.DriftRow(windows=1))
+    hour = 3600000
+    base = clk.utc_to_ms('2026-12-04T22:00:00Z')
+    for n_members in (1, 2, 6, 10, 11, 12):
+        for edge_at in (None, 0, n_members - 1):
+            members = [wd_(base + i * 300000, edge_at is not None and i == edge_at) for i in range(n_members)]
+            (row,) = dr.hour_rows(members)
+            assert row.start_ms == base and row.start_utc == '2026-12-04T22:00:00Z' and sum(row.labels.values()) == n_members
+            assert row.edge is not (n_members == 12 and edge_at is None), (n_members, edge_at)
+    # 12 windows spread over two hours are two edge rows (the clock hour is what counts, not the number of windows)
+    spread = [wd_(base + 1800000 + i * 300000, False) for i in range(12)]
+    rows = dr.hour_rows(spread)
+    assert [(r.start_utc, r.edge, sum(r.labels.values())) for r in rows] == [('2026-12-04T22:00:00Z', True, 6), ('2026-12-04T23:00:00Z', True, 6)]
+    assert base // hour * hour == base
+
+
 def test_T10_flags_of_the_block_and_whole_hours_equal_an_independent_evaluation(blockdata):
     from scipy.stats import chi2
     d = blockdata
@@ -545,6 +669,12 @@ def test_T10_the_flag_list_is_the_flags_of_the_whole_hours_then_the_block_and_th
     assert set(rep) == {'valid', 'reasons', 'bins', 'ref', 'windows', 'drift_windows', 'block', 'label_classes', 'flags'}
     assert rep['bins'] == T.EDGES and rep['ref']['REF_HIST5'] == T.REF_HIST5 and rep['ref']['N_MIN'] == 100
     assert all(set(l) >= {'window', 'rule', 'statistic', 'p', 'direction'} for l in rep['flags'])
+    # with the frequency handed in, every flag line (in the list, in the hours and in the block) carries it and nothing else changes
+    f6140 = dr.drift_report(dr.window_drifts(d['block'], d['facts'], d['accounts'], d['label_rows']), valid=True, reasons=[], frequency_khz=6140)
+    assert rep['flags'] and [l['frequency'] for l in f6140['flags']] == [6140] * len(rep['flags']) and set(f6140) == set(rep)
+    assert all('frequency' in l for h in f6140['drift_windows'] for l in h['flags']) and all('frequency' in l for l in f6140['block']['flags'])
+    assert [{k: v for k, v in l.items() if k != 'frequency'} for l in f6140['flags']] == rep['flags']
+    assert f6140['flags'] == [l for h in f6140['drift_windows'] for l in h['flags']] + f6140['block']['flags']
     # a flag changes no status, no number and no window set: the counts of the windows are the groups' counts whatever the flags say
     assert sum(w['n'] for w in rep['windows']) == sum(1 for t in d['truth'] if t['status'] in ('S1', 'S2'))
 
@@ -632,6 +762,44 @@ def test_T10_row_identities_are_checked_and_a_corrupt_row_is_a_bug_not_data():
     row.alt_pass = 3
     with pytest.raises(dr.DriftError):
         row.check()
+
+
+def test_T10_the_margin_split_identity_every_margin_failure_below_5_0_every_accepted_group_at_or_above_is_checked_alone():
+    """A margin failure (choice 0, not accepted) has margin5 < 5.0, an accepted group has margin5 >= 5.0 or is idle: a count moved across
+    the 5.0 edge inside hist5 leaves every other identity intact (the histogram sums stay n) and only the split identity sees it."""
+    def row_with(m5_fail=None, m5_acc=None):
+        row = dr.DriftRow()
+        if m5_fail is not None:
+            f = _facts(1, accepted=False, choice=0, m5=m5_fail, m8=3.0)
+            row.add_group(_cls(1, f), f)
+        if m5_acc is not None:
+            g = _facts(2, accepted=True, choice=0, m5=m5_acc, m8=30.0)
+            row.add_group(_cls(2, g), g)
+        return row
+    ok = row_with(2.5, 30.0)
+    assert ok.check() is True and ok.hist5.tolist()[2] == 1 and ok.hist5.tolist()[10] == 1
+    # a margin failure whose count sits in an accepted bin (bins 5-13): hist5 still sums to n
+    bad = row_with(2.5)
+    bad.hist5[2] -= 1
+    bad.hist5[6] += 1
+    assert int(bad.hist5.sum()) == bad.n == 1 and bad.margin_fail == 1
+    with pytest.raises(dr.DriftError, match='hist5_split'):
+        bad.check()
+    # an accepted group whose count sits in a rejected bin (bins 0-4)
+    bad = row_with(m5_acc=30.0)
+    bad.hist5[10] -= 1
+    bad.hist5[1] += 1
+    assert int(bad.hist5.sum()) == bad.n == 1 and bad.accepted == 1
+    with pytest.raises(dr.DriftError, match='hist5_split'):
+        bad.check()
+    # the identity is an inequality on the two sides: one failure in a rejected bin and one accepted group in an accepted bin pass,
+    # and so does a row whose rejected bins also hold audit failures
+    mixed = row_with(2.5, 30.0)
+    h = _facts(3, accepted=False, choice=-1, alt=-1, m5=1.5, m8=3.0)
+    mixed.add_group(_cls(3, h), h)
+    assert mixed.check() is True and int(mixed.hist5[:5].sum()) == 2 and int(mixed.hist5[5:].sum()) == 1
+    # a sum of rows keeps the identity (it is exact integer addition)
+    assert (ok + mixed).check() is True
 
 
 def test_T10_label_rows_must_belong_to_the_windows_and_every_label_must_be_a_known_class(blockdata):

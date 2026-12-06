@@ -14,6 +14,7 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -200,3 +201,147 @@ def test_X1c_m1_as_specified_reads_not_measured():
     assert re.search(r'3-point clause .{0,40}end-to-end within 3 points of the worse of inside-keyed and estimator-alone', text)
     res = T.clause(end_to_end=76.0, inside_keyed=30.0, estimator_alone=None)
     assert res['status'] == 'NOT MEASURED' and res['reasons'] == ['no_estimator_alone_number']
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# numpy scalars: a driver that feeds scorer values (numpy float64, float32, int64) must get the same line as Python numbers
+# ----------------------------------------------------------------------------------------------------------------
+NUMPY_KINDS = [np.float64, np.float32, np.float16, np.int64, np.int32, np.int8]
+
+
+@pytest.mark.parametrize('kind', NUMPY_KINDS)
+def test_X1c_numpy_scalars_without_an_estimator_alone_number_read_not_measured(kind):
+    """The M1 situation with numpy figures: end-to-end and inside-keyed are numpy scalars, no estimator-alone number exists. On
+    numpy 2 repr(np.float64(76.0)) is 'np.float64(76.0)', which once raised decimal.InvalidOperation instead of this line."""
+    res = T.clause(end_to_end=kind(76), inside_keyed=kind(30), estimator_alone=None)
+    assert res['status'] == 'NOT MEASURED' and res['reasons'] == ['no_estimator_alone_number'] and res['gate'] is False
+    assert T.report_line(res) == '%s: NOT MEASURED (%s)' % (GATE_WORDS, NOT_MEASURED_ESTIMATOR)
+    assert line(end_to_end=kind(76), inside_keyed=kind(30)) == '%s: NOT MEASURED (%s)' % (GATE_WORDS, NOT_MEASURED_ESTIMATOR)
+    res = T.clause(end_to_end=None, inside_keyed=kind(30), estimator_alone=kind(45))
+    assert res['reasons'] == ['no_end_to_end_number']
+
+
+@pytest.mark.parametrize('kind', NUMPY_KINDS)
+def test_X1c_numpy_scalars_measure_like_python_numbers(kind):
+    """76 against the worse of (30, 45) is 31 points away: NOT WITHIN; 48 is exactly 3 away: WITHIN. The result holds plain
+    Python numbers, so the line shows no 'np.float64(...)' and the JSON dump works."""
+    tail = '' if kind in (np.int64, np.int32, np.int8) else '.0'        # an integer scalar reads as an int, a float scalar as a float
+    r = T.clause(end_to_end=kind(76), inside_keyed=kind(30), estimator_alone=kind(45))
+    assert (r['status'], r['worse_of'], r['difference'], r['abs_difference']) == (
+        'NOT WITHIN 3 POINTS', '45' + tail, '31' + tail, '31' + tail)
+    r = T.clause(end_to_end=kind(48), inside_keyed=kind(30), estimator_alone=kind(45))
+    assert r['status'] == 'WITHIN 3 POINTS' and Fraction(r['difference']) == 3
+    for key in ('end_to_end', 'inside_keyed', 'estimator_alone'):
+        assert type(r[key]) in (int, float), (kind, key, type(r[key]))
+    text = T.report_line(r)
+    assert 'np.' not in text and 'numpy' not in text
+    text.encode('ascii')
+    json.dumps(r)                                                    # the numbers are plain: float32 and int64 are not JSON types
+
+
+def test_X1c_numpy_float_values_are_the_value_of_the_float_and_the_line_matches_python_floats():
+    """float64 is a Python float: the result and the line are equal to those of the Python floats. float32 is read as the double
+    that holds its value (np.float32(0.5) is exactly 0.5)."""
+    py = T.clause(end_to_end=33.0, inside_keyed=28.0, estimator_alone=30.0)
+    assert T.clause(end_to_end=np.float64(33.0), inside_keyed=np.float64(28.0), estimator_alone=np.float64(30.0)) == py
+    f32 = T.clause(end_to_end=np.float32(33.5), inside_keyed=np.float32(28.25), estimator_alone=np.float32(30.25))
+    assert (f32['status'], f32['worse_of'], f32['difference']) == ('NOT WITHIN 3 POINTS', '30.25', '3.25')
+    assert T.report_line(f32) == ('protocol 3 3-point clause (reported metric, not a gate): NOT WITHIN 3 POINTS; end-to-end 33.5, '
+                                  'inside-keyed 28.25, estimator-alone 30.25, worse of the two 30.25, end-to-end minus worse +3.25 points')
+    i64 = T.clause(end_to_end=np.int64(33), inside_keyed=np.int64(28), estimator_alone=np.int64(30))
+    assert i64 == T.clause(end_to_end=33, inside_keyed=28, estimator_alone=30) and i64['status'] == 'WITHIN 3 POINTS'
+
+
+@pytest.mark.parametrize('kind', [np.float64, np.float32, np.float16])
+def test_X1c_numpy_non_finite_is_not_measured(kind):
+    res = T.clause(end_to_end=kind('inf'), inside_keyed=kind(20), estimator_alone=kind(30))
+    assert res['status'] == 'NOT MEASURED' and res['reasons'] == ['not_finite_end_to_end']
+    assert T.clause(end_to_end=kind(20), inside_keyed=kind('nan'), estimator_alone=kind(30))['reasons'] == ['not_finite_inside_keyed']
+    assert T.clause(end_to_end=kind(20), inside_keyed=kind(20), estimator_alone=kind('-inf'))['reasons'] == ['not_finite_estimator_alone']
+    json.dumps(res)
+
+
+@pytest.mark.parametrize('bad', [np.bool_(True), np.bool_(False), np.array(30.0), np.array([30.0]), np.str_('30'), np.bytes_(b'30')])
+def test_X1c_numpy_values_that_are_not_real_numbers_are_refused_like_python_ones(bad):
+    """A numpy bool, array or string is as unreadable as a Python bool, list or string: TypeError, never a status."""
+    for kw in ({'end_to_end': bad, 'inside_keyed': 20.0, 'estimator_alone': 30.0},
+               {'end_to_end': 30.0, 'inside_keyed': bad, 'estimator_alone': 30.0},
+               {'end_to_end': 30.0, 'inside_keyed': 20.0, 'estimator_alone': bad}):
+        with pytest.raises(TypeError):
+            T.clause(**kw)
+    with pytest.raises(TypeError):
+        T.clause(end_to_end=bad, inside_keyed=None, estimator_alone=None)         # refused even when another number is missing
+
+
+def test_X1c_a_decimal_is_not_a_real_number_here():
+    """decimal.Decimal is not a numbers.Real: it stays refused, as it was (the clause reads ints and floats)."""
+    from decimal import Decimal
+    with pytest.raises(TypeError):
+        T.clause(end_to_end=Decimal('33.0'), inside_keyed=28.0, estimator_alone=30.0)
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# details of the line and the result that the first tests left open
+# ----------------------------------------------------------------------------------------------------------------
+def test_X1c_a_difference_of_exactly_zero_prints_no_sign():
+    """No '+' on zero (and no '-0.0'): end-to-end equal to the worse of the two."""
+    r = T.clause(end_to_end=30.0, inside_keyed=28.0, estimator_alone=30.0)
+    assert (r['status'], r['difference'], r['abs_difference']) == ('WITHIN 3 POINTS', '0.0', '0.0')
+    text = T.report_line(r)
+    assert text.endswith('worse of the two 30.0, end-to-end minus worse 0.0 points')
+    assert '+0' not in text and '-0' not in text
+    assert T.report_line(T.clause(end_to_end=30, inside_keyed=30, estimator_alone=12)).endswith('end-to-end minus worse 0 points')
+    assert T.report_line(T.clause(end_to_end=29.5, inside_keyed=28.0, estimator_alone=30.0)).endswith('end-to-end minus worse -0.5 points')
+    assert T.report_line(T.clause(end_to_end=30.5, inside_keyed=28.0, estimator_alone=30.0)).endswith('end-to-end minus worse +0.5 points')
+
+
+def test_X1c_integers_are_numbers_and_stay_integers():
+    """Python ints are accepted (the CLI reads floats, but a driver and a --numbers file hold ints); the figures print as given."""
+    r = T.clause(end_to_end=33, inside_keyed=28, estimator_alone=30)
+    assert (r['status'], r['worse_of'], r['difference'], r['abs_difference']) == ('WITHIN 3 POINTS', '30', '3', '3')
+    assert (r['end_to_end'], r['inside_keyed'], r['estimator_alone']) == (33, 28, 30)
+    assert T.report_line(r) == ('protocol 3 3-point clause (reported metric, not a gate): WITHIN 3 POINTS; end-to-end 33, '
+                                'inside-keyed 28, estimator-alone 30, worse of the two 30, end-to-end minus worse +3 points')
+    r = T.clause(end_to_end=34, inside_keyed=28, estimator_alone=30)
+    assert r['status'] == 'NOT WITHIN 3 POINTS' and r['difference'] == '4'
+    r = T.clause(end_to_end=0, inside_keyed=0, estimator_alone=0)             # zero is a number, not a missing figure
+    assert r['status'] == 'WITHIN 3 POINTS' and r['difference'] == '0'
+    assert T.clause(end_to_end=10 ** 30, inside_keyed=10 ** 30, estimator_alone=10 ** 30 - 3)['status'] == 'WITHIN 3 POINTS'
+    assert T.clause(end_to_end=3, inside_keyed=0, estimator_alone=0.0)['status'] == 'WITHIN 3 POINTS'   # int and float mixed
+
+
+def test_X1c_abs_difference_is_unsigned_and_difference_is_signed():
+    r = T.clause(end_to_end=20.0, inside_keyed=28.0, estimator_alone=30.0)
+    assert (r['difference'], r['abs_difference']) == ('-10.0', '10.0')
+    r = T.clause(end_to_end=34.5, inside_keyed=28.0, estimator_alone=30.0)
+    assert (r['difference'], r['abs_difference']) == ('4.5', '4.5')
+    r = T.clause(end_to_end=-4.0, inside_keyed=-2.5, estimator_alone=-6.0)       # negative scores: the worse is the larger, -2.5
+    assert (r['worse_of'], r['difference'], r['abs_difference']) == ('-2.5', '-1.5', '1.5') and r['status'] == 'WITHIN 3 POINTS'
+
+
+def test_X1c_cli_scale_flag_wins_over_the_numbers_file_and_the_file_wins_over_nothing(capsys, tmp_path):
+    f = tmp_path / 'n.json'
+    f.write_text(json.dumps({'end_to_end': 33.0, 'inside_keyed': 28.0, 'estimator_alone': 30.0, 'scale': 'file scale'}))
+    out = tmp_path / 'o.json'
+    assert T.main(['--numbers', str(f), '--json', str(out)]) == 0
+    assert capsys.readouterr().out.strip().endswith('end-to-end minus worse +3.0 points of file scale')
+    assert json.loads(out.read_text())['scale'] == 'file scale'
+    assert T.main(['--numbers', str(f), '--scale', 'flag scale', '--json', str(out)]) == 0
+    assert capsys.readouterr().out.strip().endswith('end-to-end minus worse +3.0 points of flag scale')
+    assert json.loads(out.read_text())['scale'] == 'flag scale'
+    f.write_text(json.dumps({'end_to_end': 33.0, 'inside_keyed': 28.0, 'estimator_alone': 30.0}))
+    assert T.main(['--numbers', str(f), '--json', str(out)]) == 0
+    assert capsys.readouterr().out.strip().endswith('end-to-end minus worse +3.0 points')
+    assert json.loads(out.read_text())['scale'] is None
+    assert T.main(['--end-to-end', '33', '--inside-keyed', '28', '--estimator-alone', '30', '--scale', 'percent']) == 0
+    assert capsys.readouterr().out.strip().endswith('+3.0 points of percent')
+
+
+def test_X1c_cli_numbers_file_with_integers_and_a_json_ints_result(capsys, tmp_path):
+    f = tmp_path / 'n.json'
+    f.write_text(json.dumps({'end_to_end': 33, 'inside_keyed': 28, 'estimator_alone': 30}))
+    out = tmp_path / 'o.json'
+    assert T.main(['--numbers', str(f), '--json', str(out)]) == 0
+    assert 'WITHIN 3 POINTS' in capsys.readouterr().out
+    data = json.loads(out.read_text())
+    assert data['difference'] == '3' and data['abs_difference'] == '3' and data['end_to_end'] == 33

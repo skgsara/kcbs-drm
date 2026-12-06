@@ -141,10 +141,11 @@ def excluded_cells(checks):
 # ================================================================================================================ C2
 
 def c2_table(sources, s1_counters=None, d_values_s=D_SENS_S, lambda_ms=LAMBDA_SENS_MS):
-    """Check C2: the D x LAMBDA table from nine runs of the admission step (cutoff = t_ref + D - LAMBDA, no solver), the late share of
-    the literal run and, from that single literal run (LAMBDA 0, D = D_MS), the S1 groups whose t_complete lies within LAMBDA of
-    their cutoff (cutoff - t_complete < LAMBDA: such a solver budget would remove them; an upper bound). The S1/S2 split is not
-    recomputed for the other rows. s1_counters: the counters of the S1 groups (None: the field is null)."""
+    """Check C2: the D x LAMBDA table from nine runs of the admission step (cutoff = t_ref + D - LAMBDA, no solver), the late share
+    (S3 + S4) / (S1 + S2 + S3 + S4) = late / (complete_in + late) of the literal run and, from that single literal run (LAMBDA 0,
+    D = D_MS), the S1 groups whose t_complete lies within LAMBDA of their cutoff (cutoff - t_complete < LAMBDA: such a solver budget
+    would remove them; an upper bound). The S1/S2 split is not recomputed for the other rows. s1_counters: the counters of the S1
+    groups (None: the field is null)."""
     sources = list(sources)
     rows = []
     literal = None
@@ -160,9 +161,12 @@ def c2_table(sources, s1_counters=None, d_values_s=D_SENS_S, lambda_ms=LAMBDA_SE
     if literal is None:
         literal = mg.merge_frequency(sources)
     s = mg.summarize(literal)
-    any_, late = s['complete_any'], s['late']
-    out = {'id': 'C2', 'status': INFO, 'rows': rows, 'late_share': cv.ratio(late, any_),
-           'late_share_within_0p01': bool(100 * late <= any_)}
+    # S1 + S2 = complete_in and S3 + S4 = late (complete_any and not complete_in): the denominator of 7 is complete_in + late, which
+    # equals complete_any except where a late conflict drops a unit of a complete_in group (complete_in, not complete_any)
+    late = s['late']
+    den = s['complete_in'] + late
+    out = {'id': 'C2', 'status': INFO, 'rows': rows, 'late_share': cv.ratio(late, den),
+           'late_share_within_0p01': bool(100 * late <= den)}
     if s1_counters is None:
         out['s1_within_lambda'] = None
     else:

@@ -240,6 +240,22 @@ def test_T22_only_check_C1_can_void_a_frequency_and_only_C1_and_C5_change_anythi
     assert ck.validity(_ok_checks()) == (True, [])
 
 
+def test_T22_a_missing_check_C1_is_never_read_as_valid_validity_refuses_it():
+    """validity() decides valid=false for a frequency-block; no result of C1 is not 'no failure' (the structural check did not run)."""
+    with pytest.raises(ValueError, match='C1'):
+        ck.validity({})
+    without = _ok_checks()
+    del without['C1']
+    assert len(without) == 12
+    with pytest.raises(ValueError, match='C1'):
+        ck.validity(without)
+    with pytest.raises(ValueError):
+        ck.assemble(without)
+    with pytest.raises(ValueError):
+        ck.validity({'C2': {'id': 'C2', 'status': 'INFO'}})
+    assert ck.validity(_ok_checks()) == (True, [])
+
+
 def test_T22_the_checks_that_are_info_can_only_say_info_and_a_fail_of_one_is_refused():
     infos = ['C2', 'C3', 'C4', 'C6', 'C7', 'C8', 'C10', 'C12', 'C13']
     for cid in infos:
@@ -374,6 +390,36 @@ def test_C2_late_share_is_tested_at_one_percent_exactly_and_the_s1_within_lambda
     assert ck.within_lambda_count(mg.merge_frequency([src]), set(s1), 1) == 1       # one ns of budget removes only the group at the cutoff
     with pytest.raises(ValueError):
         ck.c2_table([src], s1_counters=[c0 + 999999])                            # an S1 counter that is not a complete_in group
+
+
+def test_C2_the_late_share_denominator_is_S1_S2_S3_S4_complete_in_plus_late_not_complete_any():
+    """7: late share = (S3 + S4) / (S1 + S2 + S3 + S4). S1 + S2 = complete_in, S3 + S4 = complete_any and not complete_in. A late conflict
+    drops a unit of an in-time group from merged_any: the group stays complete_in (S1/S2) but is not complete_any, so the two
+    denominators differ. Here: 98 ordinary groups, 1 in-time group with a late conflict, 1 late group: 99 complete_in, 99 complete_any,
+    1 late; the spec share is 1 / 100 (allowed, exactly 1 percent), 1 / 99 would be above it."""
+    c0 = 44406000
+    A, B = 'jl1edu-6140-20261204T220059Z', 'edo-6140-20261204T220757Z'
+    rows = []
+    for i in range(98):
+        rows += _group_events(c0 + i)
+    rows += _group_events(c0 + 98)                                                     # complete in time at A ...
+    rows += _group_events(c0 + 99, late_phase=0, late_ms=4001)                         # one late group
+    a = T.cell_arrival(A, 'jl1edu', [r + (2,) for r in rows])
+    other = bytearray(H.du_bytes(100 * (c0 + 98) + 1))
+    other[0] ^= 0xFF
+    b = T.cell_arrival(B, 'edo', [(c0 + 98, 1, model_t(c0 + 98, 2) + 5000000 + 5000000000, bytes(other), 2)])      # ... a late copy that differs
+    res = mg.merge_frequency([a, b])
+    g = res.groups[c0 + 98]
+    assert g.complete_in and not g.complete_any and (c0 + 98, 1) in res.late_conflicts
+    s = mg.summarize(res)
+    assert (s['complete_in'], s['complete_any'], s['late']) == (99, 99, 1)             # equal counts, but not the same groups
+    assert res.groups[c0 + 99].complete_any and not res.groups[c0 + 99].complete_in
+    out = ck.c2_table([a, b])
+    assert out['late_share'] == {'num': 1, 'den': 100, 'value': 0.01} and out['late_share_within_0p01'] is True
+    assert 100 * 1 > 99                                                                # over complete_any (99) the same share would be above 1 percent
+    # the table rows keep their own counts (complete_any: groups with all three units held in some copy)
+    lit = {(r['D_s'], r['lambda_ms']): r for r in out['rows']}[(4, 0)]
+    assert (lit['complete_in'], lit['late'], lit['complete_any']) == (99, 1, 99)
 
 
 def test_C2_reproduces_the_fixture_csv_shape_columns_for_a_flat_pair():
@@ -520,6 +566,39 @@ def test_C4_rec_min_sensitivity_counts_the_units_and_groups_whose_in_time_status
     assert freq['rec_min'] == out and freq['multi_record_units'] == 1 and freq['all_within_thresholds'] is False
     # without a multi-record unit the rec_min result is not printed
     assert ck.c4_frequency([cells[1]], out)['rec_min'] is None
+
+
+def test_C4_the_outlier_denominator_is_the_E_based_units_not_all_units_of_the_cell():
+    """A cell with 300 units of which only 10 have an E-based arrival (the other 290 have no record: tier A3) and 1 outlier among the 10:
+    1 of 10 is 10 percent (outliers_ok False); against all 300 units it would be 0.33 percent and pass."""
+    c0 = 44406000
+    kd = 3700000000
+    units = [(c0 + g, p, 100 * g + p) for g in range(100) for p in range(3)]            # 300 units, three phases of 100 groups
+    e_units = [(c0 + g, 0) for g in range(10)]                                          # the 10 units with a record: phase 0 of groups 0..9
+    base = 1796421000000000000
+    E = np.array([T.model_ns(c, p, kd) - base for c, p in e_units], dtype=np.int64)
+    E[5] += 300000000                                                                   # unit 5 is 0.3 s from its model time: an outlier
+    assert (np.diff(E) > 0).all()
+    prov = {}
+    for r, (c, p) in enumerate(e_units):
+        for q in range(4):
+            prov['%d,%d,%d' % (c, p, q)] = [[DUMP, r]]
+    cell, _base = _rec_cell('jl1edu-6140-20261204T220059Z', 'jl1edu', kd, units, E, prov)
+    prep = ar.prepare_cell(cell)
+    assert prep.e_valid and len(prep.rows) == 300 and int(prep.e_mask.sum()) == 10
+    arrival = ar.finish_cell(prep, ar.KdChoice(kd, 'own', []))
+    assert (arrival.n_e_units, arrival.n_outlier, arrival.n_units_in_file) == (10, 1, 300) and len(arrival.t_a) == 300
+    assert arrival.tier.tolist().count(3) == 290 + 1                                     # no record, plus the outlier (re-placed on the model)
+    out = ck.c4_cell_from_cell(prep, arrival)
+    assert (out['n_units'], out['n_outlier']) == (10, 1) and out['outliers_ok'] is False
+    assert 1 * 1000 <= 300 * 5 and not (1 * 1000 <= 10 * 5)                              # the two denominators decide differently
+    # the same cell without the outlier: 0 of 10, fine
+    E2 = E.copy()
+    E2[5] -= 300000000
+    cell2, _ = _rec_cell('jl1edu-6140-20261204T220059Z', 'jl1edu', kd, units, E2, prov)
+    prep2 = ar.prepare_cell(cell2)
+    out2 = ck.c4_cell_from_cell(prep2, ar.finish_cell(prep2, ar.KdChoice(kd, 'own', [])))
+    assert (out2['n_units'], out2['n_outlier'], out2['outliers_ok']) == (10, 0, True)
 
 
 # ================================================================================================================ C5
@@ -789,6 +868,35 @@ def test_C8_lists_conflicts_late_conflicts_implausible_and_multi_row_keys_by_cou
     json.dumps(out, allow_nan=False)
 
 
+def test_C8_all_zero_is_false_when_any_one_of_the_four_counts_is_not_zero_and_each_one_alone_is_counted():
+    c = 44406000
+    good = bytes(H.du_bytes(1))
+    bad = bytearray(good)
+    bad[3] ^= 1
+    A, B = 'jl1edu-6140-20261204T220059Z', 'edo-6140-20261204T220757Z'
+    a_rows = [(c, p, model_t(c, p) + 5, good, 2) for p in range(3)] + [(c + 1, p, model_t(c + 1, p) + 5, good, 2) for p in range(3)]
+    zero = {'conflicts': 0, 'late_conflicts': 0, 'implausible': 0, 'multi_row_keys': 0}
+
+    def run(*, b_rows=(), implausible=(), multi=()):
+        a = T.cell_arrival(A, 'jl1edu', a_rows, implausible=list(implausible), multi_row_keys=list(multi))
+        cells = [a] + ([T.cell_arrival(B, 'edo', list(b_rows))] if b_rows else [])
+        return ck.c8(mg.merge_frequency(cells), cells)
+    clean = run()
+    assert clean['all_zero'] is True and clean['counts'] == zero
+    cases = {
+        'conflicts': run(b_rows=[(c, 0, model_t(c, 0) + 9, bytes(bad), 2)]),
+        'late_conflicts': run(b_rows=[(c + 1, 0, model_t(c + 1, 2) + 5000000000 + 7, bytes(bad), 2)]),
+        'implausible': run(implausible=[(44499999, 2)]),
+        'multi_row_keys': run(multi=[(c, 1, 2)]),
+    }
+    for name, out in cases.items():
+        assert out['counts'] == dict(zero, **{name: 1}), name                    # exactly this one count, nothing else
+        assert out['all_zero'] is False, name                                    # whichever of the four it is, the all-zero expectation fails
+        assert out['status'] == 'INFO'
+    assert cases['multi_row_keys']['multi_row_keys'] == {A: [[c, 1, 2]]} and cases['multi_row_keys']['conflicts'] == []
+    assert cases['implausible']['implausible'] == {A: [[44499999, 2]]} and cases['implausible']['late_conflicts'] == []
+
+
 # ================================================================================================================ C9
 
 def _merge_with_events(seed=3, n=40):
@@ -956,6 +1064,50 @@ def test_C9_float64_comparison_counts_the_accepts_that_would_change():
     res, _held = _merge_with_events()
     out = ck.c9(res, _replay_for(res)[:3] + [keys[0]], StubSolver())
     assert out['float64_vs_float32_accept_differences'] == 1 and out['within']['float64'] is False
+
+
+def test_C9_float64_margin_of_exactly_5_0_accepts_in_float64_too_the_comparison_is_at_or_above():
+    """The gate accepts margin5 >= 5.0. A solver float64 minimum of exactly 5.0 (float32 5.0, accepted) would be accepted in float64 as well:
+    no change. The strictly-above reading would reject it and count a change that does not exist."""
+    exact = T.group_key(1, margin5=5.0, margin5_f64=5.0, accepted=True)
+    assert exact.margin5_f64 == 5.0 and float(exact.margin5) == 5.0 and exact.accepted
+    assert ck.float64_accept_changes([exact]) == 0
+    just_above = T.group_key(2, margin5=5.0, margin5_f64=float(np.nextafter(5.0, 6.0)), accepted=True)
+    just_below = T.group_key(3, margin5=5.0, margin5_f64=float(np.nextafter(5.0, 4.0)), accepted=True)     # float32 rounds it up to 5.0
+    assert ck.float64_accept_changes([just_above]) == 0 and ck.float64_accept_changes([just_below]) == 1
+    # a rejected group with a float64 margin of exactly 5.0 is the other side of the same boundary: the float32 value 4.999999 would be
+    # rejected and the float64 5.0 accepted (cannot occur with float32 = float64 widening, but the comparison is what is tested)
+    rejected = T.group_key(4, margin5=4.999999, margin5_f64=5.0, accepted=False)
+    assert ck.float64_accept_changes([rejected]) == 1
+    assert ck.float64_accept_changes([exact, just_above, just_below, rejected]) == 2
+    res, _held = _merge_with_events()
+    out = ck.c9(res, _replay_for(res)[:3] + [exact], StubSolver())
+    assert out['float64_vs_float32_accept_differences'] == 0 and out['within']['float64'] is True
+
+
+def test_C9_a_group_the_batch_accepts_without_all_three_phases_is_never_an_accept_the_complete_rows_decide():
+    """merged_transport holds every counter with a held unit, partial groups included; the accept sets are taken over the complete rows
+    only (7, 3.10), so a stub batch that 'accepts' an incomplete row changes neither the accept sets nor the counts."""
+    res, _held = _merge_with_events(seed=5, n=60)
+    partial = sorted(c for c, g in res.groups.items() if g.held and not g.complete_any)
+    full = sorted(c for c, g in res.groups.items() if g.complete_in)
+    assert len(partial) >= 3 and len(full) >= 10
+    base = ck.c9(res, _replay_for(res), StubSolver())
+    solver = StubSolver({partial[0]: (True, []), partial[1]: (True, [])})
+    out = ck.c9(res, _replay_for(res), solver)
+    assert (out['batch_accepted'], out['accept_set_only_batch'], out['accept_set_only_replay'], out['accept_set_differences']) == \
+        (base['batch_accepted'], [], [], 0) and out['batch_accepted'] == len(full)
+    assert out['batch_complete'] == base['batch_complete'] == len(full) and out['both_accepted'] == len(full)
+    assert out['accept_diff']['num'] == 0 and out['within']['accept_set'] is True
+    # the solver did mark the incomplete rows accepted (the stub keeps its own flags for them): the rule, not the stub, excludes them
+    counters, _du, present = ck.merged_transport(res)
+    answer = solver(counters, _du, present)
+    for c in partial[:2]:
+        i = int(np.flatnonzero(counters == c)[0])
+        assert bool(answer['accepted'][i]) and not present[i].all()
+    # a complete row that the replay accepted and the batch rejects is still a difference (the filter does not hide real ones)
+    one = ck.c9(res, _replay_for(res), StubSolver({full[0]: (False, []), partial[0]: (True, [])}))
+    assert one['accept_set_only_replay'] == [full[0]] and one['accept_set_only_batch'] == [] and one['accept_set_differences'] == 1
 
 
 def test_C9_refuses_a_solver_that_answers_for_other_counters_and_only_runs_on_the_first_block_of_a_frequency():
@@ -1266,6 +1418,39 @@ def test_C13_the_A3_share_is_the_count_of_tier_3_units_over_all_units_of_the_fre
     n3 = sum(1 for i in range(40) if i % 4 == 0) + sum(1 for i in range(30) if i % 5 == 0)
     assert out['tier_counts'] == {'A1': 30 - 6, 'A2': 40 - 10, 'A3': n3} and out['units'] == 70
     assert out['a3_share'] == {'num': n3, 'den': 70, 'value': n3 / 70}
+
+
+def test_C13_a_context_only_difference_is_reported_prev_context_not_equal_and_solver_inputs_not_identical():
+    """Two consecutive groups c - 1 and c held by one site with E-based arrivals: group c - 1 completes 1.1 s after its model time, so in
+    the base run t_complete(c) - t_complete(c - 1) = 0.1 s < S1_MS (no R_complete hint for c); in the what-if run every arrival is its model
+    value, the gap is 1.2 s and the hint exists. The held bytes and the complete_in membership are the same in both runs, so the context
+    flag of group c is the ONLY difference of the solver input: the claim 'identical solver inputs' must be false for it."""
+    c = 44406010
+    slow_ms = 1100
+
+    def grp(cc, shift_ns=0):
+        return [(cc, p, model_t(cc, p, KD) + 1000000 + (shift_ns if p == 2 else 0), 10 * cc + p, 2) for p in range(3)]
+    src = T.cell_arrival('jl1edu-6140-20261204T220059Z', 'jl1edu', grp(c - 1, slow_ms * 1000000) + grp(c), kd_ns=KD)
+    base = mg.merge_frequency([src])
+    assert base.groups[c - 1].complete_in and base.groups[c].complete_in
+    assert base.groups[c].t_complete - base.groups[c - 1].t_complete == 1200000000 - slow_ms * 1000000 == 100000000 < 150000000
+    assert ck.prev_context_used(base)[c] is False
+    out = ck.c13([src])
+    for name in ('own_kd', 'prior_kd'):
+        r = out[name]
+        # membership and bytes are the same, the context differs for group c alone
+        assert (r['flips'], r['flips_complete_in'], r['flips_complete_any'], r['counters']) == (0, 0, 0, []), name
+        assert r['held_bytes_equal'] is True, name
+        assert r['solver_input_differences'] == {'bytes': [], 'context': [c]}, name
+        assert r['prev_context_equal'] is False, name
+        assert r['solver_inputs_identical'] is False, name
+    assert out['a3_flips'] == 0 and out['own_kd']['max_t_complete_shift_ns'] >= slow_ms * 1000000 - 2000000
+    # control: with no shift the context is the same in both runs and the inputs are identical
+    calm = ck.c13([T.cell_arrival('jl1edu-6140-20261204T220059Z', 'jl1edu', grp(c - 1) + grp(c), kd_ns=KD)])
+    for name in ('own_kd', 'prior_kd'):
+        assert calm[name]['prev_context_equal'] is True and calm[name]['solver_inputs_identical'] is True, name
+        assert calm[name]['solver_input_differences'] == {'bytes': [], 'context': []}
+    json.dumps(out, allow_nan=False)
 
 
 def test_T14_prev_context_availability_follows_rule_R_complete_from_the_merge_alone():
