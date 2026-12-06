@@ -9,7 +9,10 @@ Nothing in the broadcast is decoded with a key from a receiver: the whole chain 
 words (one slot in four) come out exact wherever a group's text tail is recovered; the other 27 masked bytes
 per group are the research frontier. This file is the top-level plan. Depth is in two companion documents:
 
-- [December 5 M1 build handoff](handoff-2026-12-05-m1-build.md) — **start here**: two-receiver merge and soft
+- [Next-session brief, 2026-12-06](next-session-2026-12-06.md) — **start here**: the prompt for a fresh session
+  (goal, standing constraints, state of the M1 capture and build, the next steps in order, how to consult Mythos).
+- [December 5 M1 build handoff](handoff-2026-12-05-m1-build.md) — the working log, with dated addenda up to
+  2026-12-06 night: two-receiver merge and soft
   combining measured, gap-only listen (estimator retired as an M1 gap fill), clean-room core, scout rounds 1–2,
   what is built and what is not. Addendum (later the same day): the three analysis specs were revised twice and
   independently re-reviewed (still WIP, not frozen), Mythos answered five questions on them
@@ -24,6 +27,29 @@ per group are the research frontier. This file is the top-level plan. Depth is i
 - [Upstream hosts desk study](upstream-hosts-2026-12-05.md) — per-project integration, licence and reach
   analysis for KiwiSDR, OpenWebRX+, Dream and DecDRM, with the recommended architecture (one decoder, many
   thin adapters) and order of work.
+
+## M1 status and the way to the report (2026-12-06 night)
+
+M1 is the shippable bar: music covered deliberately, safely and measured, with the registered numbers coming from
+whole pre-fixed capture blocks that are analysed only after the analysis pieces are frozen
+([plan](M1-capture-plan-2026-12-05.md), [protocol](M1-protocol-2026-12-05.md),
+[amendments](M1-amendments-2026-12-06.md), [owner decisions](M1-owner-decisions-2026-12-06.md)).
+
+| step | status |
+|---|---|
+| Protocol, capture plan, three analysis specs (ANALYSIS, ROLE1-TRUTH, LISTEN-SESSION) | protocol frozen; the three specs are WIP, to be frozen by one commit (numbered spec issues are collected in the review records) |
+| Scout (4 rounds, 40 minutes, development data) | **done**: round 3 (08:30 UTC) and round 2 (20:40 UTC) open on 6140 kHz, rounds 1 and 4 (18:00 and 15:45 UTC) closed; placement notes in `examples/dec05/m1-capture/results/` |
+| Registered block 1, 2026-12-06 08:55 to 14:55 UTC | **recorded** (JL1EDU about 89 to 90 %, Edogawa about 86.5 % of the planned time); raw IQ on branch `data-dec06-m1-block1`; not decoded |
+| Registered block 2, 2026-12-06 20:45 to 23:55 UTC (placed by the time-of-day reading of the scout rule, owner decision) | see the next-session brief for whether it was recorded and packed (branch `data-dec06-m1-block2`) |
+| Stage 2: analysis pieces | accepted by independent re-verification and committed: steps 1 to 3 (clock, arrival, merge, context, keys, `receiver_m8.py`), 4a (taxonomy, three numbers, coverage rows), 4b (drift log, checks C1 to C13), 6 (`role1_audit.py`), 7 (orchestrator pieces X1a to X1c). In build or verification at the time of writing: 4c (replay glue, Dec-4 dry run), 8a (LISTEN generator, phase select). Not started: 5a (driver `analyze_block.py`, `report.json`, refusals), 5b (session manifest, aggregation), the rest of step 8 (render, kit, score) |
+| Freeze commit | after the build: settle the numbered spec issues as text changes, pin script, then Amendment 1 (gate values) before any registered render |
+| Pilot (about 10 minutes of the owner's time, development material) | not yet |
+| Stage 3: analysis of the registered blocks, role-1 audit, listening session (owner), report | not before the freeze; 3 h wall limit per block analysis, at least 6 GB free |
+
+Open decisions that are the owner's: the shared-core licence and relicensing question (see the upstream section), the
+sign-off of the freeze commit, and any further capture blocks beyond the two recorded (the programme rule needs
+at least three music programmes in at least two sessions; whether the two blocks give that is only known after
+analysis, and the plan does not allow extending a registered block afterwards).
 
 ## Quality bars, per content class
 
@@ -40,16 +66,17 @@ better, 1.0 = clean) is the speech scale.
 > roles 2–3, the two-signal mode) is **on hold**. Speech and the codec-free/key-free layers are unaffected by this.
 
 > **M1 protocol FROZEN + blind re-listen (owner sign-off, 2026-12-05).** The M1 protocol is frozen:
-> [`M1-protocol-2026-12-05.md`](M1-protocol-2026-12-05.md) (owner signed off 2026-12-05; the registered
-> capture is measured against it next, not yet run). It fixes M1 as a **live receiver at a 3-5 s playout
+> [`M1-protocol-2026-12-05.md`](M1-protocol-2026-12-05.md) (owner signed off 2026-12-05). The registered
+> capture is under way: the scout is finished, block 1 was recorded on 2026-12-06 and block 2 follows that night;
+> nothing registered has been decoded or listened to. It fixes M1 as a **live receiver at a 3-5 s playout
 > latency**, reports coverage as three numbers
 > per class (received, keyed|received, committed|keyed), and -- because the owner's blind re-listen showed both
 > metrics rank the fallback arms opposite to the ear -- makes conditions 2-3 **listening checks** for fallback
 > arms (hidden reference + floor anchor in every listen, tie = pass, fine differences out of scope). The blind
 > re-listen ([`RELISTEN.md`](../examples/dec05/music/listen/RELISTEN.md)) also found the deployable committer
 > gives **no reliable audible benefit over conceal**, so it stays off by default. **The
-> two-receiver merge is built** (item 5); next are the analysis pieces, then the registered capture
-> ([M1 build handoff](handoff-2026-12-05-m1-build.md)).
+> two-receiver merge is built** (item 5); next are the rest of the analysis pieces, the freeze commit, a pilot,
+> then the analysis of the registered blocks ([status below](#m1-status-and-the-way-to-the-report-2026-12-06-night)).
 
 | class | share of frames | bar | where it stands today |
 |---|---|---|---|
