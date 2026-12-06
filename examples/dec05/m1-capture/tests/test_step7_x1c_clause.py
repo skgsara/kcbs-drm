@@ -1,0 +1,202 @@
+"""Step 7, piece X1 (c): the protocol 3 "3-point clause" report line (m1lib/three_point_clause.py).
+
+Spec words under test (ANALYSIS-SPEC 0.6 (c), protocol 3): "end-to-end within 3 points of the worse of inside-keyed and
+estimator-alone", "a reported metric and not a gate: a report line only, labelled not a gate, and it reads not measured when
+no estimator-alone number exists". Every expected value below is a hand-written line or a hand computation (Fraction
+arithmetic on the decimal spelling of the inputs), never taken from the module under test.
+
+Development data: none exists for this piece. No estimator-alone number exists anywhere in the repository on the scale of the
+clause, which is the situation the spec describes; test_X1c_m1_as_specified checks that sentence in the spec text itself.
+"""
+import json
+import re
+import sys
+from fractions import Fraction
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from m1lib import three_point_clause as T  # noqa: E402
+
+M1 = Path(__file__).resolve().parents[1]
+GATE_WORDS = 'protocol 3 3-point clause (reported metric, not a gate)'
+NOT_MEASURED_ESTIMATOR = ('no estimator-alone number (the estimator is retired as an M1 gap fill, protocol 4; '
+                          'no spec of this directory produces one)')
+
+
+def line(**kw):
+    return T.report_line(T.clause(**kw))
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# NOT MEASURED: the spec's named case, and the others
+# ----------------------------------------------------------------------------------------------------------------
+def test_X1c_not_measured_when_no_estimator_alone_number():
+    """The spec: it reads NOT MEASURED when no estimator-alone number exists, whatever the other two numbers are."""
+    for kw in ({}, {'end_to_end': 40.0}, {'inside_keyed': 30.0}, {'end_to_end': 40.0, 'inside_keyed': 30.0}):
+        res = T.clause(**kw)
+        assert res['status'] == 'NOT MEASURED'
+        assert res['reasons'][0] == 'no_estimator_alone_number'      # the estimator is named first
+        assert res['gate'] is False
+    full = line(end_to_end=40.0, inside_keyed=30.0)
+    assert full == '%s: NOT MEASURED (%s)' % (GATE_WORDS, NOT_MEASURED_ESTIMATOR)
+
+
+def test_X1c_not_measured_names_every_missing_number():
+    assert line(estimator_alone=30.0) == '%s: NOT MEASURED (no end-to-end number; no inside-keyed number)' % GATE_WORDS
+    assert line(estimator_alone=30.0, end_to_end=33.0) == '%s: NOT MEASURED (no inside-keyed number)' % GATE_WORDS
+    assert line(estimator_alone=30.0, inside_keyed=20.0) == '%s: NOT MEASURED (no end-to-end number)' % GATE_WORDS
+    assert T.clause(estimator_alone=30.0)['reasons'] == ['no_end_to_end_number', 'no_inside_keyed_number']
+
+
+def test_X1c_a_number_that_is_not_finite_is_not_measured():
+    """A nan or an inf is not a figure the clause can compare (an off-scale equivalent erasure is infinite)."""
+    inf, nan = float('inf'), float('nan')
+    res = T.clause(end_to_end=inf, inside_keyed=20.0, estimator_alone=30.0)
+    assert res['status'] == 'NOT MEASURED' and res['reasons'] == ['not_finite_end_to_end']
+    assert line(end_to_end=inf, inside_keyed=20.0, estimator_alone=30.0) == \
+        '%s: NOT MEASURED (end_to_end is not a finite number)' % GATE_WORDS
+    assert T.clause(end_to_end=20.0, inside_keyed=nan, estimator_alone=30.0)['reasons'] == ['not_finite_inside_keyed']
+    assert T.clause(end_to_end=20.0, inside_keyed=20.0, estimator_alone=-inf)['reasons'] == ['not_finite_estimator_alone']
+
+
+@pytest.mark.parametrize('bad', ['30', True, False, [30.0], {'a': 1}, (1,)])
+def test_X1c_refuses_a_value_that_is_not_a_number(bad):
+    """Text, a bool or a container is not read as a number: TypeError, nothing is reported as measured."""
+    with pytest.raises(TypeError):
+        T.clause(end_to_end=bad, inside_keyed=20.0, estimator_alone=30.0)
+    with pytest.raises(TypeError):
+        T.clause(end_to_end=30.0, inside_keyed=bad, estimator_alone=30.0)
+    with pytest.raises(TypeError):
+        T.clause(end_to_end=30.0, inside_keyed=20.0, estimator_alone=bad)
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# measured: the clause itself
+# ----------------------------------------------------------------------------------------------------------------
+def test_X1c_worked_examples_by_hand():
+    """Worked examples written out by hand. worse = the larger of inside-keyed and estimator-alone; WITHIN iff the end-to-end
+    figure is at most 3 points away from it (boundary included)."""
+    # worse of (28, 30) = 30; 33 is exactly 3 above: within
+    r = T.clause(end_to_end=33.0, inside_keyed=28.0, estimator_alone=30.0)
+    assert (r['status'], r['worse_of'], r['difference']) == ('WITHIN 3 POINTS', '30.0', '3.0')
+    # 33.5 is 3.5 above: not within
+    r = T.clause(end_to_end=33.5, inside_keyed=28.0, estimator_alone=30.0)
+    assert (r['status'], r['worse_of'], r['difference']) == ('NOT WITHIN 3 POINTS', '30.0', '3.5')
+    # the worse one is inside-keyed here: worse of (41, 30) = 41
+    r = T.clause(end_to_end=44.0, inside_keyed=41.0, estimator_alone=30.0)
+    assert (r['status'], r['worse_of'], r['difference']) == ('WITHIN 3 POINTS', '41.0', '3.0')
+    r = T.clause(end_to_end=44.2, inside_keyed=41.0, estimator_alone=30.0)
+    assert r['status'] == 'NOT WITHIN 3 POINTS'
+    # the real situation named in the protocol's source sentence: end-to-end over 75 percent, the others far below
+    r = T.clause(end_to_end=76.0, inside_keyed=30.0, estimator_alone=45.0)
+    assert (r['status'], r['difference']) == ('NOT WITHIN 3 POINTS', '31.0')
+
+
+def test_X1c_the_difference_is_exact_on_the_decimal_spelling():
+    """4.4 - 1.4 is 3.0000000000000004 in binary floating point; the clause is decided on the decimal spelling of the inputs,
+    so a figure exactly 3 points away is WITHIN. Independent oracle: Fraction on the same decimal text."""
+    assert 4.4 - 1.4 > 3 and 8.3 - 5.3 > 3                  # the trap of plain float arithmetic
+    for e2e, worse in ((4.4, 1.4), (8.3, 5.3), (6.9, 3.9), (0.3, -2.7), (100.1, 97.1), (12.7, 9.7)):
+        want = abs(Fraction(repr(e2e)) - Fraction(repr(worse))) <= 3
+        got = T.clause(end_to_end=e2e, inside_keyed=worse - 5.0, estimator_alone=worse)
+        assert want is True
+        assert got['status'] == 'WITHIN 3 POINTS'
+    r = T.clause(end_to_end=4.4000001, inside_keyed=0.0, estimator_alone=1.4)
+    assert r['status'] == 'NOT WITHIN 3 POINTS'
+
+
+def test_X1c_literal_two_sided_reading_and_the_signed_difference():
+    """'Within 3 points of X' is read literally, abs(end_to_end - X) <= 3, so an end-to-end figure far BELOW the worse of the
+    two is NOT WITHIN under this reading; the signed difference is printed so a reader who means the one-sided reading sees the
+    value (spec_issues). This test fixes the reading the module implements."""
+    r = T.clause(end_to_end=20.0, inside_keyed=28.0, estimator_alone=30.0)
+    assert r['status'] == 'NOT WITHIN 3 POINTS' and r['difference'] == '-10.0'
+    assert 'end-to-end minus worse -10.0 points' in T.report_line(r)
+
+
+def test_X1c_report_line_text_when_measured():
+    r = T.clause(end_to_end=33.0, inside_keyed=28.0, estimator_alone=30.0)
+    assert T.report_line(r) == ('protocol 3 3-point clause (reported metric, not a gate): WITHIN 3 POINTS; end-to-end 33.0, '
+                                'inside-keyed 28.0, estimator-alone 30.0, worse of the two 30.0, end-to-end minus worse +3.0 points')
+    r = T.clause(end_to_end=80.0, inside_keyed=28.0, estimator_alone=30.0, scale='lsd equivalent erasure percent')
+    assert T.report_line(r).endswith('end-to-end minus worse +50.0 points of lsd equivalent erasure percent')
+    assert T.report_line(r).startswith(GATE_WORDS + ': NOT WITHIN 3 POINTS;')
+
+
+def test_X1c_it_is_never_a_gate_and_the_line_says_so():
+    """Labelled not a gate in every status, and the result carries gate False; the line is plain ASCII on one line."""
+    cases = [dict(), dict(end_to_end=33.0, inside_keyed=28.0, estimator_alone=30.0),
+             dict(end_to_end=90.0, inside_keyed=28.0, estimator_alone=30.0), dict(end_to_end=float('nan'))]
+    for kw in cases:
+        res = T.clause(**kw)
+        text = T.report_line(res)
+        assert res['gate'] is False
+        assert text.startswith(GATE_WORDS + ':')
+        assert 'not a gate' in text and '\n' not in text
+        text.encode('ascii')
+
+
+def test_X1c_module_text_is_ascii_without_tabs_or_todo():
+    src = (M1 / 'm1lib' / 'three_point_clause.py').read_text(encoding='utf-8')
+    src.encode('ascii')
+    assert '\t' not in src and ('TO' + 'DO') not in src
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# command line
+# ----------------------------------------------------------------------------------------------------------------
+def test_X1c_cli_prints_the_line_and_never_fails_on_a_status(capsys, tmp_path):
+    assert T.main([]) == 0
+    assert capsys.readouterr().out.strip() == '%s: NOT MEASURED (%s; no end-to-end number; no inside-keyed number)' % (
+        GATE_WORDS, NOT_MEASURED_ESTIMATOR)
+    assert T.main(['--end-to-end', '90', '--inside-keyed', '28', '--estimator-alone', '30']) == 0     # a failing status is exit 0
+    assert 'NOT WITHIN 3 POINTS' in capsys.readouterr().out
+    out = tmp_path / 'clause.json'
+    assert T.main(['--end-to-end', '33', '--inside-keyed', '28', '--estimator-alone', '30', '--json', str(out)]) == 0
+    data = json.loads(out.read_text())
+    assert data['status'] == 'WITHIN 3 POINTS' and data['gate'] is False and data['difference'] == '3.0'
+    assert list(data) == sorted(data), 'keys sorted'
+
+
+def test_X1c_cli_numbers_file_and_flags_override(capsys, tmp_path):
+    f = tmp_path / 'n.json'
+    f.write_text(json.dumps({'end_to_end': 33.0, 'inside_keyed': 28.0, 'estimator_alone': None}))
+    assert T.main(['--numbers', str(f)]) == 0
+    assert 'NOT MEASURED' in capsys.readouterr().out                       # a null estimator-alone is no number
+    assert T.main(['--numbers', str(f), '--estimator-alone', '30']) == 0
+    assert 'WITHIN 3 POINTS' in capsys.readouterr().out                    # a flag fills it
+    assert T.main(['--numbers', str(f), '--end-to-end', '50', '--estimator-alone', '30']) == 0
+    assert 'NOT WITHIN 3 POINTS' in capsys.readouterr().out                # a flag overrides the file
+
+
+def test_X1c_cli_refuses_input_that_is_not_a_number(tmp_path):
+    f = tmp_path / 'n.json'
+    f.write_text(json.dumps({'end_to_end': '33', 'inside_keyed': 28.0, 'estimator_alone': 30.0}))
+    with pytest.raises(SystemExit) as e:
+        T.main(['--numbers', str(f)])
+    assert e.value.code == 2
+    f.write_text(json.dumps([1, 2, 3]))
+    with pytest.raises(SystemExit) as e:
+        T.main(['--numbers', str(f)])
+    assert e.value.code == 2
+    with pytest.raises(SystemExit) as e:
+        T.main(['--end-to-end', 'abc'])
+    assert e.value.code == 2
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# the situation of M1: no estimator-alone number exists
+# ----------------------------------------------------------------------------------------------------------------
+def test_X1c_m1_as_specified_reads_not_measured():
+    """ANALYSIS-SPEC 0.6 (c) says the estimator is retired as an M1 gap fill and no spec of this directory produces an
+    estimator-alone number; so the clause of an M1 report is NOT MEASURED. The sentence is read from the spec text, and the line
+    for the M1 situation (no estimator-alone number given) is the one that sentence asks for."""
+    text = ' '.join((M1 / 'ANALYSIS-SPEC.md').read_text(encoding='utf-8').split())
+    assert 'it reads not measured when no estimator-alone number exists' in text
+    assert 'no spec of this directory produces an estimator-alone number' in text
+    assert re.search(r'3-point clause .{0,40}end-to-end within 3 points of the worse of inside-keyed and estimator-alone', text)
+    res = T.clause(end_to_end=76.0, inside_keyed=30.0, estimator_alone=None)
+    assert res['status'] == 'NOT MEASURED' and res['reasons'] == ['no_estimator_alone_number']
