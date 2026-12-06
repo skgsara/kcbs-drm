@@ -87,19 +87,36 @@ docs/consult/. Mythos's advice is input; I decide.
   frozen scout rule (`placement-block2-2026-12-06.md`). The session that wrote this brief records it from its own container
   and the owner authorised packing it to the orphan branch `data-dec06-m1-block2` like block 1. **Do not connect to the
   receivers between 20:40 and 00:05 UTC on 2026-12-06 from another container.** BLOCK2-STATUS-TO-FILL-AT-END-OF-NIGHT
-- **Block 3 (`20261207T085500Z`, 2026-12-07 08:55 to 14:55 UTC), decided by the owner ("Both")** because under amendment A2
-  (session = UTC date of block start, night = distinct UTC date) blocks 1 and 2 are **one session**; condition 5 (at least 3
-  music programmes in at least 2 sessions, one TCX-heavy and one HQ-heavy, counted per frequency) needs a block that starts on
-  a later UTC date. Note `results/placement-block3-2026-12-07.md`. Start it with
-  `bash examples/dec05/m1-capture/start_block.sh 20261207T085500Z 14:55 work/m1-blocks/20261207T085500Z`, armed at most two hours
-  before the start (the waiter is a `run_in_background` command, capped at two hours; the launched record loops are
-  detached), then commit the registry line it writes (`examples/dec05/m1-capture/results/session/recorded-blocks.txt`) by explicit
-  path, and arm `watch.sh` under `Monitor`. For the recording only the recorder environment is needed (see "Fresh container",
-  part A), so a fresh container can be ready in about half an hour. If you cannot be recording by 08:55 UTC, tell me; do not
-  shift the START on your own: a new START is a new placement decision of mine. Pack and push it only after I give the
-  go-ahead for that night, asked when it starts, naming the branch (`data-dec07-m1-block3`) and the size.
-- Registry: `examples/dec05/m1-capture/results/session/recorded-blocks.txt`. The programme rule needs at least 3 music programmes, at
-  least 2 sessions, at least one TCX-heavy and one HQ-heavy. The plan does not allow extending a registered block afterwards;
+- **Block 3 (`20261207T085500Z`, 2026-12-07 08:55 to 14:55 UTC), decided by the owner ("Both")**, because under owner decision
+  A2 (ANALYSIS-SPEC 4.9 items 0 and 2: session = UTC date of block start, night = distinct UTC date) blocks 1 and 2 are **one
+  session**. A second night counts for a frequency only if its frequency-block is analysed valid and not partial; the programme
+  counts (at least 3, at least one TCX-heavy and one HQ-heavy) are summed per frequency over the measured blocks and need not
+  occur in both sessions. Note: `results/placement-block3-2026-12-07.md`. **Exactly one session arms block 3: the session
+  that reads this brief. The earlier session, which records block 2, will not arm it.** If you cannot tell whether another
+  session is also arming it, ask me first (two containers would double-connect to the same receivers).
+  - Approval: the owner's "Both" decision covers block 3 and its connections to the two sites. The first connection to a receiver
+    is the block's own, at START; make no earlier probe.
+  - Before arming (no connection needed): `cat examples/dec05/m1-capture/results/session/recorded-blocks.txt` shows the block 1
+    line (and block 2's if it was recorded); `work/venv-rec/bin/python -I -c "import websockets.sync.client"` runs clean and
+    `work/ext/ka9q_ubersdr/clients/python/pcm_v4.py` exists; `sha256sum examples/dec03/capture/amend3/record_loop_grid.sh` equals
+    its line in `examples/dec03/capture/amend3/MANIFEST.sha256`; `df -BG --output=avail work | tail -1` shows at least 27 G
+    (16.5 GB raw plus the watcher's 10 GB floor); the environment allows `ubersdr.jl1edu.freeddns.org` and
+    `7l4iou.tunnel.ubersdr.org` (read it with get_environment, which is read-only).
+  - Arm one waiter between about 07:15 and 08:30 UTC as a `run_in_background` Bash command with `timeout` 7200000 (the default is
+    30 minutes and would kill it before 08:55; the cap is 2 h): `bash examples/dec05/m1-capture/start_block.sh
+    20261207T085500Z 14:55 work/m1-blocks/20261207T085500Z`. When it exits, read its last line: "started ..." means the four
+    record loops are running and detached; "refused ..." means nothing is recording, so fix the cause and re-run the same command
+    at once (a late start with the original START and END keeps the grid; never change START; report the lost time to me).
+  - Then commit the registry line it wrote (`examples/dec05/m1-capture/results/session/recorded-blocks.txt`) by explicit path and
+    push the working branch. Keep the container busy with the watcher, `bash examples/dec05/m1-capture/watch.sh
+    work/m1-blocks/20261207T085500Z 1796655300` (14:55:00Z) as a `run_in_background` command with `timeout` 7200000, re-armed on
+    each expiry (about three times); a `Monitor` on it with `| grep --line-buffered -E "^(ALERT|DONE)"` is an optional extra.
+  - Ask me for the pack go-ahead in your first message of that day, naming `data-dec07-m1-block3` and the size (about 11 GB of
+    FLAC, about 16.5 GB raw), so the answer exists before 14:55; pack and push only after it. During the block do only light work
+    (the packing prerequisites in Part B); do not restore block raw IQ until block 3 is packed or `df` shows room.
+  - If you cannot be recording by 08:55 UTC, tell me; the late-start rule above applies.
+- Registry: `examples/dec05/m1-capture/results/session/recorded-blocks.txt`. The programme rule (condition 5) needs at least 3 music programmes, at
+  least 2 sessions, at least one TCX-heavy and one HQ-heavy, per frequency (6140 and 3205 kHz, sites pooled, never pooled across frequencies). The plan does not allow extending a registered block afterwards;
   any further block is a new placement decision of mine.
 
 ### The build (stage 2: the analysis pieces; nothing is frozen)
@@ -128,7 +145,10 @@ has no verify-only mode, so the builder pass of such a unit reads the committed 
 `SCRATCH` and the branch name in the `RULES` string at its top for the new container. Each unit goes builder, independent
 verifier (read-only, with mutation sampling), fixer, independent re-verifier; agent concurrency is 2 per workflow.
 `build-lanes/render_review.py` turns a finished lane's `journal.jsonl` into a `spec-reviews/stage2-stepNN-review.md` record
-(set `M1_WF_DIR`, edit its `render()` calls; the journals of the earlier container will not exist). A unit is committed
+(set `M1_WF_DIR`, edit its `render()` calls; the journals of the earlier container will not exist). The fixer and re-verifier run only if the verifier
+found a blocker or major issue or a missed mutant, and `render_review.py` needs all four results: for a clean first accept write the record by
+hand. A re-run of 4c or 8a rebuilds the unit from the spec over the committed snapshot; to verify only, prepend "The unit already exists
+(committed WIP); read the files, run the gate, change only what the spec requires" to that unit's `body` in the script. A unit is committed
 (explicit paths) after its re-verifier accepts; an unreviewed snapshot is committed as "WIP (unreviewed)".
 
 Known test state: the full `tests/` run has two known failures, `test_step1_cells` T15 and `test_step1_devdata`, because the
@@ -144,8 +164,9 @@ path. Tests that use inputs a fresh container lacks skip with a reason; skipped 
    `spec-reviews/contract-check-stage1d.json`: re-pin `spec_sha256` in the fixtures and refresh the three `MANIFEST.json`, which
    every spec text change makes necessary; ANALYSIS-SPEC line 1262 names `work/venv311/bin/python -m pytest`, which is wrong, see
    the interpreter note below). Convert the pending markers to "decided: owner, all recommended, 2026-12-06". **The pin script
-   does not exist yet: write and test it** (contract C-3, ANALYSIS-SPEC 3.12 and 6.5: generated pin tables and `pins.json`, the
-   interpreter named in the session manifest; pin tables are never typed by hand). Write the amendments' commit id (`b117845b`)
+   does not exist yet: write and test it** (contract C-3; the pin tables are ANALYSIS-SPEC 6.5, ROLE1-TRUTH-SPEC 3.12 and LISTEN-SESSION-SPEC 3.1 and 3.5, plus
+   `pins.json`; ANALYSIS-SPEC 3.12 says `receiver_m8.py` joins the table; the interpreter is named in the session manifest; pin tables are
+   never typed by hand). Write the amendments' commit id (`b117845b`)
    into the amendment column of 8.5. A clean full dry run from the freeze commit (T12, TS17, the LISTEN dry run). **Ask me to
    sign off the freeze commit.** Then the pilot (about 10 minutes of my time, on development material), then commit Amendment 1
    (gate values) before `listen-manifest.json` and before any registered render.
@@ -175,29 +196,32 @@ contact with an upstream maintainer and the contents of the first upstream chang
 
 **Part B, build, test and analysis.**
 
-- Interpreters. The `m1-capture` tests run under the **system python3** (3.13.18, numpy 2.5.3, scipy 1.18.1, scikit-learn 1.9.1,
+- Interpreters. First `python3.11 -m venv work/venv311` for the pinned one below. The `m1-capture` tests run under the **system python3** (3.13.18, numpy 2.5.3, scipy 1.18.1, scikit-learn 1.9.1,
   pytest, soundfile 0.14.0, pystoi 0.4.1): `python3 -m pip install scikit-learn==1.9.1 numpy==2.5.3 scipy==1.18.1 soundfile==0.14.0`,
   `python3 -m pip install --no-deps pystoi==0.4.1`, and `nice -n 19 python3 -m pytest examples/dec05/m1-capture/tests`. The pinned
   receiver and scheduler, the solver passes, `scout_report.py` and every registered render run under **`work/venv311/bin/python`**
   (Python 3.11: `numpy==1.26.4 scipy==1.13.1 scikit-learn==1.5.2 soundfile==0.14.0 pystoi==0.4.1 threadpoolctl==3.8.0
   joblib==1.6.0`; there is no pytest in it, and the tests start it as a subprocess). `pack_block.py` needs `soundfile` in the
-  python that runs it.
+  python that runs it, and `restore.py` runs under the system `python3`. If `pytest` is missing there, `python3 -m pip install pytest`.
 - Dream: `bash build/build.sh` (it applies the signalling observer itself). `strace` must be installed (`apt-get install -y
   strace`): the devdata tests skip without it. EVS reference source and binaries: see the December 3 handoff.
 - Pinned runtime files and `work/devsets`: `bash examples/dec03/capture/restore_handoff.sh` (clones `data-dec03-handoff`
-  into `work/`). `work/phase1/streams`: see `handoff-2026-12-05-night.md` "Working notes" and `handoff-2026-12-04.md` "Data".
+  into `work/`). `work/phase1/streams`: after `restore_handoff.sh` (it provides `EVS_cod`), run `python examples/nov30/common/prepare_streams.py
+  work/phase1/streams` (`docs/iq-only-handoff-2026-11-30.md`, "The A1/A2 streams"; it downloads public sources) and check the hashes against
+  LISTEN-SESSION-SPEC 3.1.
 - Dec-4 development cells for the devdata tests and the dry run (T12, unit 4c): they are on `data-dec04-streams`, not on
   `data-dec04-capture`. Fetch that branch by name (partial), run `python restore_probe.py <abs>/work/streams/probe-2000` from the
   branch root (the target must not exist), then `mkdir -p work/dec04-pack/iq-receipts && cp
   work/streams/probe-2000/iq/*.wav.json work/dec04-pack/iq-receipts/`. The keyed transports under `work/reflabel/keyed` are rebuilt
   by the cold pass when absent; **do not restore `data-dec05-reflabel`** (it holds sealed file names).
-- `pack_block.py` needs `work/dec04-pack/restore.py` (sha256 `9361b3db55b2e0998a3e81db4255fcd752e4534328eb7f8923974364eac71afa5`).
+- `pack_block.py` needs `work/dec04-pack/restore.py` (sha256 `9361b3db55b2e099a3e81db4255fcd752e4534328eb7f8923974364eac71afa5`).
   The same file is the top-level `restore.py` of `data-dec06-m1-block1` and of `data-dec04-capture`: copy one of them there.
 - Block raw IQ for the analysis. Fetch only `data-dec06-m1-block1` by name (partial). For each cell directory `<block_id>/<cell>/`
   of its tree (list one level at a time, never recursively): `sha256sum -c MANIFEST.sha256`, then
   `python restore.py <block_id>/<cell> <cell>.wav`, `gunzip -c <block_id>/<cell>/timing.csv.gz > <cell>.wav.timing.csv` and
-  `cp <block_id>/<cell>/receipt.json <cell>.wav.json`, into `work/m1-blocks/<block_id>/`; recreate `start_end.txt` there from
-  `block.json`. Disk: block 1 is about 11.1 GB of FLAC plus about 14.8 GB of WAV (peak about 26 GB); restore cell by cell and
+  `cp <block_id>/<cell>/receipt.json <cell>.wav.json`, into `work/m1-blocks/<block_id>/`; recreate `start_end.txt` there from `block.json`:
+  `printf 'start_utc=%s\nend_utc=%s\nend_hhmm=%s\n'` with the three values of `block.json["start_end"]` (three lines, one trailing newline). The branches
+  `data-dec06-m1-block2` and `data-dec07-m1-block3` follow the same layout if they exist (`git ls-remote --heads origin`). Disk: block 1 is about 11.1 GB of FLAC plus about 14.8 GB of WAV (peak about 26 GB); restore cell by cell and
   delete the fetched copy afterwards (a large `rm -rf` under the workspace may need my say-so, see below). The branch README
   has the same three commands.
 - Never run a plain `git fetch origin`.
@@ -209,10 +233,11 @@ contact with an upstream maintainer and the contents of the first upstream chang
   Monitor filter pipeline that uses `cut` buffers and loses events; use `grep --line-buffered`.
 - Recording: `bash examples/dec05/m1-capture/start_block.sh START_UTC END_HHMM OUTDIR` (never across midnight UTC, at most 6 h; a
   restart with the original START and END keeps the grid; the registry line it writes is committed by explicit path). Watcher:
-  `bash examples/dec05/m1-capture/watch.sh DIR END_EPOCH [LOG]` under Monitor with `| grep --line-buffered -E "^(ALERT|DONE)"`.
+  `bash examples/dec05/m1-capture/watch.sh DIR END_EPOCH [LOG]` as a `run_in_background` command with `timeout` 7200000 (that keeps the
+  container busy; `Monitor` with `| grep --line-buffered -E "^(ALERT|DONE)"` is an optional extra).
   A 6 h block is about 16.5 GB of raw IQ; the watcher alarms below 10 GB free.
 - Packing: `nice -n 19 python3 -I -B examples/dec05/m1-capture/pack_block.py BLOCK_DIR STAGE_DIR --final` then
-  `nice -n 19 python3 -I -B examples/dec05/m1-capture/push_stage.py STAGE_DIR BRANCH` (only with my go-ahead for that push;
+  `nice -n 19 python3 -I -B examples/dec05/m1-capture/push_stage.py STAGE_DIR BRANCH --session-url <your own session URL>` (only with my go-ahead for that push;
   `STAGE_DIR` under `work/`; batches of at most 500 MB, never forced; FLACs of pushed cells are deleted from the stage; verify
   with a partial fetch of a few cells and `restore.py`).
 - The harness may refuse `rm -rf` of a large directory under the workspace as "only a person may approve"; after I had said "you

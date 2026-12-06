@@ -1,6 +1,6 @@
 # Placement of a third registered block (decided 2026-12-06): 08:55 to 14:55 UTC on 2026-12-07
 
-Why. Amendment A2 (owner, "as recommended", 2026-12-06) defines a session as the UTC date of the block start and a night as
+Why. Owner decision A2 (ANALYSIS-SPEC 4.9 items 0 and 2; owner answer "All recommended", 2026-12-06) defines a session as the UTC date of the block start and a night as
 a distinct UTC date. Blocks 1 (2026-12-06T08:55:00Z) and 2 (2026-12-06T20:45:00Z) both start on 2026-12-06, so they are one
 session. Condition 5 (at least 3 music programmes in at least 2 sessions, counted per frequency) needs a block that starts
 on a later UTC date. A statement that block 2 would be "a second night", made to the owner on 2026-12-06 before the second

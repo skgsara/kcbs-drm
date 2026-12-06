@@ -41,14 +41,14 @@ whole pre-fixed capture blocks that are analysed only after the analysis pieces 
 | Scout (4 rounds, 40 minutes, development data) | **done**: round 3 (08:30 UTC) and round 2 (20:40 UTC) open on 6140 kHz, rounds 1 and 4 (18:00 and 15:45 UTC) closed; placement notes in `examples/dec05/m1-capture/results/` |
 | Registered block 1, 2026-12-06 08:55 to 14:55 UTC | **recorded** (JL1EDU about 89 to 90 %, Edogawa about 86.5 % of the planned time); raw IQ on branch `data-dec06-m1-block1`; not decoded |
 | Registered block 2, 2026-12-06 20:45 to 23:55 UTC (placed by the time-of-day reading of the scout rule, owner decision) | planned for the night of 2026-12-06; its outcome and the pack are in the next-session brief |
-| Registered block 3, 2026-12-07 08:55 to 14:55 UTC (owner decision "Both") | planned; needed because under amendment A2 blocks 1 and 2 are one session (same UTC date) and condition 5 needs two |
+| Registered block 3, 2026-12-07 08:55 to 14:55 UTC (owner decision "Both") | planned; needed because under owner decision A2 blocks 1 and 2 are one session (same UTC date) and condition 5 needs two |
 | Stage 2: analysis pieces | accepted by independent re-verification and committed: steps 1 to 3 (clock, arrival, merge, context, keys, `receiver_m8.py`), 4a (taxonomy, three numbers, coverage rows), 4b (drift log, checks C1 to C13), 6 (`role1_audit.py`), 7 (orchestrator pieces X1a to X1c). In build or verification at the time of writing: 4c (replay glue, Dec-4 dry run), 8a (LISTEN generator, phase select). Not started: 5a (driver `analyze_block.py`, `report.json`, refusals), 5b (session manifest, aggregation), the rest of step 8 (render, kit, score) |
 | Freeze commit | after the build: settle the numbered spec issues as text changes, pin script, then Amendment 1 (gate values) before any registered render |
 | Pilot (about 10 minutes of the owner's time, development material) | not yet |
 | Stage 3: analysis of the registered blocks, role-1 audit, listening session (owner), report | not before the freeze; 3 h wall limit per block analysis, at least 6 GB free |
 
 Open decisions that are the owner's: the shared-core licence and relicensing question (see the upstream section), the
-sign-off of the freeze commit, and any capture block beyond the three above. Under amendment A2 a session is the UTC date of a
+sign-off of the freeze commit, and any capture block beyond the three above. Under owner decision A2 a session is the UTC date of a
 block start, so blocks 1 and 2 (both 2026-12-06) are one session and block 3 (2026-12-07) is the second; the programme rule needs at
 least three music programmes in at least two sessions, counted per frequency, and the plan does not allow extending a registered
 block afterwards.
@@ -69,7 +69,7 @@ better, 1.0 = clean) is the speech scale.
 
 > **M1 protocol FROZEN + blind re-listen (owner sign-off, 2026-12-05).** The M1 protocol is frozen:
 > [`M1-protocol-2026-12-05.md`](M1-protocol-2026-12-05.md) (owner signed off 2026-12-05). The registered
-> capture is under way: the scout is finished, block 1 was recorded on 2026-12-06 and block 2 follows that night;
+> capture is under way: the scout is finished, block 1 was recorded on 2026-12-06, block 2 follows that night and block 3 on 2026-12-07;
 > nothing registered has been decoded or listened to. It fixes M1 as a **live receiver at a 3-5 s playout
 > latency**, reports coverage as three numbers
 > per class (received, keyed|received, committed|keyed), and -- because the owner's blind re-listen showed both
