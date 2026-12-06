@@ -4,6 +4,7 @@ planted defect. The files are written by replay.write_outputs from a synthetic b
 computed here from the raw events (step4c_support.oracle_replay and step4a_support.naive_merge), and the dtypes, column order and
 constants of 6.2 are written out again in this file, not read from m1lib.contract."""
 import csv
+import datetime as dt
 import hashlib
 import io
 import json
@@ -12,6 +13,7 @@ import zipfile
 import numpy as np
 import pytest
 
+import mode_mix as MM
 import step4a_support as S
 import step4c_support as T
 from m1lib import clock as clk
@@ -354,6 +356,129 @@ def test_labels_json_lists_every_window_with_the_edge_flag_programmes_and_thresh
     assert doc['thresholds'] == {'MUSIC_SHARE': 0.5, 'FAMILY_SHARE': 0.6, 'MIN_WORDS': 2000, 'MIN_PROGRAMME_WINDOWS': 2,
                                  'WINDOW_S': 300}
     assert doc['units_outside_block'] == 0
+
+
+def utc_of(ms):
+    return dt.datetime.fromtimestamp(ms // 1000, dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+def test_the_coverage_span_member_carries_the_manifest_span_of_the_block(built):
+    """6.2 names the member `span` and gives it no content; the glue writes {start_utc, end_utc, b0_ms, b1_ms} of the block span
+    (spec issue reported in Step 4c). Written out again here from the b0 and b1 the replay was given (edge blocks have b0 and b1 off the
+    300 s grid, so a start taken for an end, or the end of the first window for the end of the block, shows)."""
+    cov = json.loads((built['out'] / 'coverage_6140.json').read_text())
+    b0, b1 = built['b0'], built['b1']
+    assert cov['span'] == {'start_utc': utc_of(b0), 'end_utc': utc_of(b1), 'b0_ms': b0, 'b1_ms': b1}
+    assert b0 < b1 and cov['span']['start_utc'] < cov['span']['end_utc']
+
+
+# ------------------------------------------------------------------------------------------------ programmes (4.5(a)) in labels and coverage
+
+MUSIC_POOLS = {'hq': [0xF8, 0xF9, 0xFB, 0xFC, 0x50], 'speech': [0x50, 0x6A, 0x9F]}
+EVERY_COVERED = [clk.CoverageCell('c', [(0, 4 * 10 ** 18)], 3690939000)]
+
+
+def programme_block(kinds, groups, b0_off_ms, b1_off_ms):
+    """A block over len(kinds) consecutive windows from w0 = 5988072. Window i holds groups[i] complete groups (all three phases, at
+    jl1edu) whose clear mode bytes come from the pool kinds[i]: 'hq' gives about 60 percent HQ, 20 percent TCX20 and 20 percent ACELP
+    words (label music-HQ-heavy), 'speech' only ACELP words. 45 groups are 2700 words, above MIN_WORDS = 2000. b0_off_ms moves B0 into
+    the first window and b1_off_ms moves B1 into the last (both give an edge window). Returns (events, b0, b1, w0)."""
+    w0 = 5988072
+    ev = {}
+    for i, (kind, n) in enumerate(zip(kinds, groups)):
+        for c in S.window_counters_naive(w0 + i)[:n]:
+            ev[c] = S.in_time_events(c, S.JL, seed=i + 1, modes_pool=MUSIC_POOLS[kind])
+    return ev, w0 * S.W_MS + b0_off_ms, (w0 + len(kinds)) * S.W_MS - b1_off_ms, w0
+
+
+def independent_programmes(ev, b0, b1, w0):
+    """What mode_mix says, written from the spec text: the rows of mode_mix.windows() on the units of the events (no conflicts here, so
+    merged_any is every unit), the edge flag of a window set by its position against B0 and B1, the edge rows REMOVED from the list,
+    then mode_mix.programmes() on what is left. Returns (all rows with their edge flag, programmes)."""
+    units = {(c, p): np.frombuffer(ev[c][p][0][2], np.uint8) for c in ev for p in range(3)}
+    rows = MM.windows(units, 300)
+    for r in rows:
+        start, end = r['start_epoch'] * 1000, (r['start_epoch'] + 300) * 1000
+        r['edge'] = bool(start < b0 or end > b1)
+    return rows, MM.programmes([r for r in rows if not r['edge']], 300)
+
+
+LAYOUTS = [
+    pytest.param((['hq', 'hq', 'hq', 'hq'], [60, 45, 60, 70], 60000, 90000, [True, False, False, True], 1), id='edge-N-N-edge-one-programme'),
+    pytest.param((['hq', 'hq', 'speech'], [60, 45, 60], 60000, 0, [True, False, False], 0), id='edge-music-then-one-music-window'),
+    pytest.param((['speech', 'hq', 'hq'], [60, 45, 70], 0, 90000, [False, False, True], 0), id='one-music-window-then-edge-music'),
+]
+
+
+@pytest.fixture(scope='module', params=LAYOUTS)
+def programmes_case(request, tmp_path_factory):
+    kinds, groups, b0_off, b1_off, edges, n_prog = request.param
+    ev, b0, b1, w0 = programme_block(kinds, groups, b0_off, b1_off)
+    sources = S.sources_from_events(ev)
+    res = rp.replay_frequency(sources, b0, b1, EVERY_COVERED, frequency_khz=6140, model=MODEL, solver=T.StubSolver(),
+                              role0_flags=T.StubAudit())
+    out = tmp_path_factory.mktemp('prog')
+    cells = [{'stem': x.stem, 'wav_sha256': '0' * 64, 'receipt_sha256': '1' * 64, 'timing_csv_sha256': None,
+              'data_units_npz_sha256': '2' * 64, 'msc_bin_sha256': '3' * 64} for x in sources]
+    rp.write_outputs(res, out, sidecar_cells=cells, manifest_commit=None, spec_sha256=SPEC_SHA)
+    rows, want = independent_programmes(ev, b0, b1, w0)
+    return dict(ev=ev, res=res, out=out, rows=rows, want=want, w0=w0, b0=b0, b1=b1, edges=edges, n_prog=n_prog, kinds=kinds,
+                groups=groups)
+
+
+def test_the_programme_blocks_are_what_the_cases_say_they_are(programmes_case):
+    c = programmes_case
+    assert [w.edge for w in c['res'].windows] == c['edges']                                    # the edge windows sit where expected
+    assert len(c['want']) == c['n_prog']                                                       # the independent mode_mix call
+    labels = [r['label'] for r in c['rows']]
+    assert labels == ['music-HQ-heavy' if k == 'hq' else 'speech' for k in c['kinds']]          # every window has >= 2000 words
+    assert all(r['words'] >= 2000 for r in c['rows']) and [r['edge'] for r in c['rows']] == c['edges']
+    if c['n_prog']:
+        p = c['want'][0]
+        assert p['windows'] == 2 and p['label'] == 'music-HQ-heavy' and p['start_utc'] == utc_of((c['w0'] + 1) * S.W_MS)
+        assert p['words'] == sum(r['words'] for r in c['rows'] if not r['edge']) == c['rows'][1]['words'] + c['rows'][2]['words']
+        assert 0.6 < p['hq_share_of_transform'] < 0.9
+
+
+def test_labels_json_programmes_equal_mode_mix_on_the_rows_with_the_edge_windows_removed(programmes_case):
+    c = programmes_case
+    doc = json.loads((c['out'] / 'labels_6140.json').read_text())
+    assert doc['programmes'] == c['want']
+    assert json.loads(json.dumps(c['res'].programmes)) == c['want']
+    # the windows of the file are the rows of mode_mix.windows(), edge windows included and flagged
+    for got, want in zip(doc['windows'], c['rows']):
+        for key in ('start_epoch', 'start_utc', 'words', 'acelp', 'hq', 'tcx20', 'other', 'label', 'edge'):
+            assert got[key] == want[key], key
+    # an edge window starts, extends or ends no programme
+    edge_starts = {r['start_utc'] for r in c['rows'] if r['edge']}
+    for p in doc['programmes']:
+        first = clk.utc_to_ms(p['start_utc']) // S.W_MS
+        assert not {utc_of((first + i) * S.W_MS) for i in range(p['windows'])} & edge_starts
+
+
+def test_coverage_json_programme_rows_are_those_of_mode_mix_with_the_status_counts_of_their_windows(programmes_case):
+    c = programmes_case
+    cov = json.loads((c['out'] / 'coverage_6140.json').read_text())
+    assert len(cov['programmes']) == c['n_prog']
+    every = [x for i in range(len(c['kinds'])) for x in S.window_counters_naive(c['w0'] + i)]
+    orc = T.oracle_replay({x: c['ev'].get(x, {0: [], 1: [], 2: []}) for x in every}, every, set(every),
+                          [([(0, 4 * 10 ** 18)], 3690939000)])
+    for got, want in zip(cov['programmes'], c['want']):
+        for key in ('start_utc', 'minutes', 'label', 'hq_share_of_transform'):
+            assert got[key] == want[key], key
+        members = [w for w in cov['windows'] if clk.utc_to_ms(want['start_utc']) <= clk.utc_to_ms(w['start_utc'])
+                   < clk.utc_to_ms(want['start_utc']) + want['windows'] * S.W_MS]
+        assert len(members) == want['windows'] and not any(w['edge'] for w in members)
+        assert got['S'] == {s: sum(w['S'][s] for w in members) for s in ('S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7')}
+        assert got['airtime_groups'] == 250 * want['windows']
+        # the status counts of the programme, from the raw events alone: the counters of its member windows (edge windows are none of them)
+        first = clk.utc_to_ms(want['start_utc']) // S.W_MS
+        counters = [x for i in range(want['windows']) for x in S.window_counters_naive(first + i)]
+        assert got['S'] == {s: sum(1 for x in counters if orc['status'][x] == s) for s in ('S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7')}
+        assert got['S']['S1'] + got['S']['S2'] > 60                                       # the programme holds keyed groups, not only S6
+    # edge windows are in the per-window table only: the totals count the non-edge windows
+    assert cov['total']['windows'] == sum(1 for e in c['edges'] if not e)
+    assert [w['edge'] for w in cov['windows']] == c['edges']
 
 
 def test_coverage_and_drift_files_repeat_valid_and_reasons_and_the_spec_hash(tmp_path):

@@ -5,6 +5,7 @@ a wrong byte string, a wrong hint or a wrong candidate changes the answer. The e
 the spec text on the raw events (step4c_support.oracle_replay), never from the replay, merge, context, keys or taxonomy modules.
 No development data and no network."""
 import dataclasses
+import time
 from collections import Counter
 
 import numpy as np
@@ -360,6 +361,63 @@ def test_a_complete_group_outside_every_window_is_not_keyed_but_still_gives_the_
     assert res.summary()['units_outside_block'] == 3
 
 
+def test_a_late_group_outside_every_window_is_not_keyed_not_scored_but_still_gives_the_hint():
+    """The late-layer twin of the test above (3.9, 4.2-4.4): a complete_any, not complete_in group whose counter lies in no window of
+    the block is neither keyed offline nor given a groups row; it still supplies the hint of its successor (c - 1 is complete_any)."""
+    w = clk.window_index(44406200)
+    first = clk.window_counters(w)[0]
+    ev = {first - 1: late_events(first - 1, 1), first: late_events(first, 2)}
+    res, stub, audit = replay_events(ev, first)
+    assert res.keys == {} and set(res.late_keys) == {first} and res.merge.groups[first - 1].complete_any
+    assert not res.merge.groups[first - 1].complete_in and not res.merge.groups[first].complete_in
+    assert res.late_keys[first].prev_used is True and res.late_contexts[first].reason == 'ready'
+    assert set(res.late_accepted) == {first} and res.summary()['late_keyed'] == 1
+    # the stub saw exactly the pass-1 of the outside group (its tails are the hint source) and the pass-2 of the one group in the window
+    assert [c['kind'] for c in stub.calls] == ['pass1', 'pass2'] and len(audit.calls) >= 1
+    nm = {c: S.naive_merge(ev[c]) for c in ev}                                  # the expected key, from the raw events
+    tails = {c: np.stack([np.frombuffer(nm[c]['anyu'][p], np.uint8)[698:714] for p in range(3)]).tobytes() for c in ev}
+    hint = T._units_of_plain(np.frombuffer(tails[first - 1], np.uint8).reshape(3, 16), T.stub_r2(tails[first - 1], None)['ks'])
+    want = T.oracle_la(b''.join(nm[first]['anyu'][p] for p in range(3)), tails[first], hint)
+    assert bytes(res.late_keys[first].ks) == want['ks'] and res.late_keys[first].accepted is want['accepted']
+    assert res.late_contexts[first].prev_unit == hint
+    rows = {r['counter']: r for r in rp.group_table_rows(res)}
+    assert first - 1 not in rows and rows[first]['status'] == ('S3' if res.late_accepted[first] else 'S4') and len(rows) == 250
+    assert res.units_outside == 3 and res.summary()['units_outside_block'] == 3 and res.outside_complete_in == []
+
+
+@pytest.mark.parametrize('offset_ns,complete_in', [(3600000000, True), (3999999999, True), (4000000000, True), (4000000001, False)])
+def test_the_literal_D_of_4000_ms_and_no_latency_margin_reach_the_replay_with_equality_admitting(offset_ns, complete_in):
+    """3.3 and 3.7 through the glue: phase 0 arrives offset_ns after the first phase-2 copy (t_ref). Units up to and including
+    t_ref + 4000 ms are admitted: no other D (3500, 3999) and no LAMBDA margin (500 ms would put the cutoff at 3500 ms) is in use."""
+    c0 = 44406200
+    ev = S.in_time_events(c0, S.JL, seed=3)
+    t_ref = ev[2][0][0]
+    ev[0] = [(t_ref + offset_ns, s, d) for _t, s, d in ev[0]]
+    res, _stub, _audit = replay_events({c0: ev}, c0)
+    g = res.merge.groups[c0]
+    assert g.t_ref == t_ref and g.cutoff == t_ref + 4000 * 10 ** 6 and g.complete_in is complete_in and g.complete_any
+    assert (c0 in res.keys) is complete_in and (c0 in res.late_keys) is (not complete_in)
+    assert statuses(res)[c0] == ('S1' if complete_in and res.keys[c0].accepted else 'S2' if complete_in else
+                                 ('S3' if res.late_accepted[c0] else 'S4'))
+    if complete_in:
+        assert res.keys[c0].t_complete_ns == t_ref + offset_ns                      # the last admitted unit is the one at the cutoff
+
+
+def test_the_keys_records_are_ascending_by_counter_when_the_forward_order_is_not(tmp_path):
+    """The forward order is (t_complete, c); a group that completes BEFORE its predecessor is keyed first. The records of the keys file
+    are nevertheless ascending by counter (the writer refuses anything else)."""
+    ev, c0 = two_group_block(-2000 * 1000000)
+    res, _stub, _audit = replay_events(ev, c0)
+    assert res.order == [c0, c0 - 1] and list(res.keys) == [c0, c0 - 1]               # the dict follows the forward order
+    assert [k.counter for k in res.key_records()] == [c0 - 1, c0]
+    cells = [{'stem': st.stem, 'wav_sha256': '0' * 64, 'receipt_sha256': '1' * 64, 'timing_csv_sha256': None,
+              'data_units_npz_sha256': '2' * 64, 'msc_bin_sha256': '3' * 64} for st in S.sources_from_events(ev)]
+    rp.write_outputs(res, tmp_path, sidecar_cells=cells, manifest_commit=None, spec_sha256='4' * 64)
+    with np.load(tmp_path / 'keys_6140.npz', allow_pickle=False) as z:
+        assert z['counters'].tolist() == [c0 - 1, c0]
+        assert bytes(z['ks'][0]) == bytes(res.keys[c0 - 1].ks) and bytes(z['ks'][1]) == bytes(res.keys[c0].ks)
+
+
 def test_edge_windows_are_keyed_listed_and_labelled_but_left_out_of_the_rows(tmp_path):
     blk = block_of(3, n_windows=3)
     b0, b1 = blk['b0'] + 60000, blk['b1'] - 90000                              # window 0 and window 2 are edge windows
@@ -395,6 +453,59 @@ def test_latencies_cover_every_keyed_group_and_are_not_part_of_any_record():
     blk = block_of(2)
     res, _stub, _audit = run(blk)
     assert len(res.latencies_s) == len(res.keys) and all(x >= 0 for x in res.latencies_s)
+
+
+class SleepySolver(T.StubSolver):
+    """The stub solver with a wall-clock cost: pass_2_s for a call that carries a hint argument (pass-2), pass_1_s for the others."""
+
+    def __init__(self, pass_2_s, pass_1_s):
+        super().__init__()
+        self.pass_2_s, self.pass_1_s = pass_2_s, pass_1_s
+
+    def __call__(self, tails, model, present=None, alternatives=6, **kw):
+        time.sleep(self.pass_2_s if 'prev_unit' in kw else self.pass_1_s)
+        return super().__call__(tails, model, present=present, alternatives=alternatives, **kw)
+
+
+class SleepyAudit(T.StubAudit):
+    """The stub audit with a wall-clock cost per call: the first call on a group's unit bytes (the top candidate) takes
+    first_base_s + first_step_s * (number of groups seen before it), every later call on the same bytes (an alternative) later_s."""
+
+    def __init__(self, first_base_s, first_step_s, later_s):
+        super().__init__()
+        self.base, self.step, self.later = first_base_s, first_step_s, later_s
+        self.seen = []
+
+    def __call__(self, items, *rest):
+        du = np.ascontiguousarray(items[0][0], np.uint8).tobytes()
+        if du in self.seen:
+            time.sleep(self.later)
+        else:
+            time.sleep(self.base + self.step * len(self.seen))
+            self.seen.append(du)
+        return super().__call__(items, *rest)
+
+
+def test_C10_the_latency_of_a_group_is_pass2_plus_the_audit_of_the_top_candidate_and_nothing_else():
+    """3.4 and 7 (C10): wall seconds of pass-2 PLUS the isolated audit of the top candidate. Pass-1 of the predecessor (a different
+    call, 1.2 s earlier on the live path) and the offline audits of the alternatives are not part of it. Four consecutive groups,
+    one of which fails its top candidate (the oracle says which) so that one alternative is audited offline."""
+    c0 = 44406200
+    ev = {c0 + i: S.in_time_events(c0 + i, S.JL, seed=7 + i) for i in range(4)}
+    w = clk.window_index(c0)
+    orc = T.oracle_replay(ev, list(ev), T.window_set(clk.block_windows(w * S.W_MS, (w + 1) * S.W_MS)),
+                          [([(0, 4 * 10 ** 18)], 3690939000)])
+    assert [len(orc['keys'][c0 + i]['audited']) for i in range(4)] == [1, 2, 1, 1]            # one alternative audit, in group 1
+    assert [orc['keys'][c0 + i]['prev_used'] for i in range(4)] == [False, True, True, True]  # three pass-1 calls
+    pass_2_s, first_base_s, first_step_s, extra_s = 0.010, 0.020, 0.030, 0.400
+    stub = SleepySolver(pass_2_s, pass_1_s=extra_s)
+    audit = SleepyAudit(first_base_s, first_step_s, later_s=extra_s)
+    res, _stub, _audit = replay_events(ev, c0, stub=stub, audit=audit)
+    assert res.order == [c0 + i for i in range(4)] and len(res.latencies_s) == 4
+    assert len(audit.seen) == 4 and [c['kind'] for c in stub.calls].count('pass1') == 3
+    for i, got in enumerate(res.latencies_s):
+        floor = pass_2_s + first_base_s + first_step_s * i                                    # pass-2 plus the top-candidate audit
+        assert floor <= got < floor + 0.5 * extra_s, (i, got, floor)                          # no pass-1 and no alternative audit in it
 
 
 def test_importing_the_replay_module_imports_no_frozen_script():
