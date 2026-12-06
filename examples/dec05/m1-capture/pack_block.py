@@ -66,6 +66,13 @@ def read_cell(wav):
     return 'closed', r
 
 
+def sanitize(text, block, stage):
+    """Error text goes into block.json and the README (a public branch): no local absolute paths."""
+    for path, name in ((str(block), '<block>'), (str(stage), '<stage>'), (str(ROOT), '<repo>')):
+        text = text.replace(path, name)
+    return text
+
+
 def channel_of(stem):
     return stem.rsplit('-', 1)[0]
 
@@ -97,27 +104,34 @@ def union_seconds(spans):
     return total
 
 
+def gaps_of(spans):
+    out, prev_end = [], None
+    for start, end in sorted(spans):
+        if prev_end is not None and (start - prev_end).total_seconds() > GAP_S:
+            out.append(dict(from_utc=prev_end.isoformat(), to_utc=start.isoformat(),
+                            seconds=round((start - prev_end).total_seconds(), 1)))
+        prev_end = max(prev_end, end) if prev_end else end
+    return out
+
+
 def coverage(cells):
     """Per channel: the recorded interval of every closed cell (first sample time + sample_pairs / 48 kHz), whether it
-    is on the branch, the gaps over GAP_S seconds between closed cells, and the union of the recorded seconds."""
+    is on the branch, the union of the recorded seconds, and the gaps over GAP_S seconds between the cells that were
+    recorded and between the cells that are on the branch."""
     out = {}
     for ch in sorted({c['channel'] for c in cells}):
         iv = sorted((c['t0'], c['stem'], c['sample_pairs'], bool(c.get('staged'))) for c in cells
                     if c['channel'] == ch and c['state'] == 'closed' and c['sample_pairs'])
-        rows, gaps, prev_end, spans, spans_on = [], [], None, [], []
+        rows, spans, spans_on = [], [], []
         for start, stem, pairs, on in iv:
             end = start + timedelta(seconds=pairs/RATE)
-            if prev_end is not None and (start - prev_end).total_seconds() > GAP_S:
-                gaps.append(dict(from_utc=prev_end.isoformat(), to_utc=start.isoformat(),
-                                 seconds=round((start - prev_end).total_seconds(), 1)))
             rows.append(dict(cell=stem, start_utc=start.isoformat(), end_utc=end.isoformat(),
                              seconds=round(pairs/RATE, 1), on_branch=on))
             spans.append((start, end))
             if on:
                 spans_on.append((start, end))
-            prev_end = max(prev_end, end) if prev_end else end
         out[ch] = dict(recorded_seconds=round(union_seconds(spans), 1), on_branch_seconds=round(union_seconds(spans_on), 1),
-                       intervals=rows, gaps_over_5s=gaps)
+                       intervals=rows, gaps_over_5s=gaps_of(spans), branch_gaps_over_5s=gaps_of(spans_on))
     return out
 
 
@@ -148,7 +162,10 @@ def main():
     bdir = stage/block_id
     bdir.mkdir(exist_ok=True)
     for left in bdir.glob('.tmp-*'):          # a run that was killed while packing
-        shutil.rmtree(left)
+        if left.is_dir() and not left.is_symlink():
+            shutil.rmtree(left)
+        else:
+            left.unlink()
     cells, failed, packed_now, guard_abort = [], [], 0, None
     for wav in wavs:
         state, r = read_cell(wav)
@@ -158,7 +175,12 @@ def main():
                      sample_seconds=r.get('sample_seconds'), error=r.get('error'),
                      target_reached=r.get('sample_target_reached'), iq_pcm_sha256=r.get('iq_pcm_sha256'))
             if state == 'closed':
-                c['t0'], c['t0_source'] = first_sample_time(r)
+                try:
+                    c['t0'], c['t0_source'] = first_sample_time(r)
+                    int(c['sample_pairs'])
+                except (ValueError, TypeError, KeyError, OSError, OverflowError) as e:
+                    c['state'], state = 'unverifiable', 'unverifiable'
+                    c['pack_error'] = sanitize(f'receipt not usable: {type(e).__name__}: {e}', block, stage)
         c['staged'] = (bdir/wav.stem/'parts.json').exists()
         if state == 'closed' and not c['staged'] and (not a.limit or packed_now < a.limit) and not guard_abort:
             free = shutil.disk_usage(stage).free
@@ -173,7 +195,7 @@ def main():
                     os.rename(tmp, bdir/wav.stem)
                 except (Exception, SystemExit) as e:      # SystemExit: the PCM check of pack_recording
                     shutil.rmtree(tmp, ignore_errors=True)
-                    c['pack_error'] = f'{type(e).__name__}: {e}'
+                    c['pack_error'] = sanitize(f'{type(e).__name__}: {e}', block, stage)
                     failed.append(c)
                 else:
                     c['staged'] = True
@@ -199,10 +221,12 @@ def main():
             rows.append(f'| `{c["stem"]}` | {c["started_utc"]} | {c["sample_seconds"]} | {len(parts)} | '
                         f'`{c["iq_pcm_sha256"][:16]}…` | {(c["error"] or "") + flag} |')
     gaps = '\n'.join(f'- `{ch}`: {g["from_utc"]} to {g["to_utc"]} ({g["seconds"]} s)'
-                     for ch, v in cov.items() for g in v['gaps_over_5s']) or '- none over 5 s'
+                     for ch, v in cov.items() for g in v['branch_gaps_over_5s']) or '- none over 5 s'
     problems = [f'- `{c["stem"]}`: {c["pack_error"]}' for c in failed] + \
                [f'- `{c["stem"]}`: {c["note"]}' for c in cells if c.get('note')] + \
-               [f'- `{c["stem"]}`: receipt present but unverifiable' for c in cells if c['state'] == 'unverifiable']
+               [f'- `{c["stem"]}`: receipt present but unverifiable' for c in cells if c['state'] == 'unverifiable'] + \
+               [f'- `{c["stem"]}`: not closed (empty or unfinished receipt), not on this branch' for c in cells
+                if c['state'] == 'open']
     (stage/'README.md').write_text(README.format(
         block_id=block_id, start=start_end['start_utc'], end=start_end['end_utc'], rows='\n'.join(rows),
         gaps=gaps, notes='\n'.join(f'- {n}' for n in notes) or '- none',
@@ -218,8 +242,9 @@ def main():
                           failed=[c['stem'] for c in failed],
                           timing_missing=[c['stem'] for c in cells if c.get('timing_missing')],
                           guard_abort=guard_abort)))
+    unstaged = [c['stem'] for c in cells if c['state'] == 'closed' and not c.get('staged')]
     bad = (failed or guard_abort or any(c['state'] == 'unverifiable' for c in cells)
-           or any(c.get('timing_missing') for c in cells) or (a.final and open_cells))
+           or any(c.get('timing_missing') for c in cells) or (a.final and (open_cells or unstaged)))
     sys.exit(1 if bad else 0)
 
 
@@ -252,8 +277,8 @@ match the receipt. `MANIFEST.sha256` covers `restore.py`, `.gitignore`, `block.j
 ## Gaps between cells (more than 5 s)
 
 A cell's interval starts at its first packet timestamp minus the sample offset (the connect time where there is no
-timestamp, 1 to 3 s earlier) and lasts `sample_pairs / 48000` s. The block's gaps include the reconnects of the
-receivers and a pause of the recording machine (see the notes).
+timestamp, 1 to 3 s earlier) and lasts `sample_pairs / 48000` s. The gaps listed are those between the cells that
+are on this branch; `block.json` also holds the gaps between all recorded cells (see the notes for what caused them).
 
 {gaps}
 

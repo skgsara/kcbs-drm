@@ -40,7 +40,9 @@ SMALL = ['.gitignore', 'README.md', 'block.json', 'restore.py', 'MANIFEST.sha256
 MIN_FREE = 4 << 30
 MAX_BYTES_LIMIT = 1_500_000_000
 SESSION_URL = 'https://claude.ai/code/session_01Afh4hWcrUnpaq9MP2dKeLN'
-ENV = dict(os.environ, LC_ALL='C', LANG='C')
+ENV = {k: v for k, v in os.environ.items() if k not in ('GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_OBJECT_DIRECTORY')}
+ENV.update(LC_ALL='C', LANG='C')
+CELL_NAME = re.compile(r'^[A-Za-z0-9]+-[0-9]+-[0-9]{8}T[0-9]{6}Z$')
 
 
 def git(stage, *args, check=True):
@@ -51,7 +53,7 @@ def git(stage, *args, check=True):
 
 
 def redact(url):
-    return re.sub(r'//[^/@]*@', '//***@', url)
+    return re.sub(r'^([A-Za-z+.-]+://)[^/]*@', r'\1***@', url)
 
 
 def identity():
@@ -69,12 +71,37 @@ def folder_bytes(folder):
 
 def head_paths(stage, block_id):
     """Paths under <block_id>/ in HEAD's tree (empty when HEAD is unborn)."""
-    r = git(stage, 'ls-tree', '-r', '--name-only', 'HEAD', '--', block_id, check=False)
-    return set(r.stdout.splitlines()) if r.returncode == 0 else set()
+    r = git(stage, '-c', 'core.quotePath=false', 'ls-tree', '-r', '-z', '--name-only', 'HEAD', '--', block_id, check=False)
+    return {p for p in r.stdout.split('\0') if p} if r.returncode == 0 else set()
 
 
 def has_head(stage):
     return git(stage, 'rev-parse', '--verify', '-q', 'HEAD', check=False).returncode == 0
+
+
+def expected_names(cell):
+    """Every file a cell folder must hold in the commit: the names in its MANIFEST.sha256, the manifest itself, and the
+    part files and metadata its parts.json names (a cell folder holds nothing else)."""
+    names = {'MANIFEST.sha256', 'parts.json', 'receipt.json'}
+    names |= {line.split('  ', 1)[1] for line in (cell/'MANIFEST.sha256').read_text().splitlines() if '  ' in line}
+    names |= {p['file'] for p in json.loads((cell/'parts.json').read_text())['parts']}
+    return names
+
+
+def check_cells(block_id, cells, inside, exact):
+    """Problems for the cells whose parts.json is in `inside` (paths of a commit or of the index): a missing file,
+    and, with exact=True, a file the cell does not list."""
+    out = []
+    for d in cells:
+        mine = {p.rsplit('/', 1)[1] for p in inside if p.startswith(f'{block_id}/{d.name}/')}
+        if 'parts.json' not in mine:
+            continue
+        want = expected_names(d)
+        if want - mine:
+            out.append(f'{d.name}: missing {sorted(want - mine)}')
+        if exact and mine - want:
+            out.append(f'{d.name}: unexpected {sorted(mine - want)}')
+    return out
 
 
 def push_head(stage, branch, attempts):
@@ -137,9 +164,19 @@ def main():
         raise SystemExit(f'{bdir}: no such directory')
     url = a.remote or subprocess.run(['git', '-C', str(ROOT), 'remote', 'get-url', 'origin'], check=True,
                                      capture_output=True, text=True).stdout.strip()
-    cells = sorted((d for d in bdir.iterdir() if d.is_dir() and not d.name.startswith('.')
-                    and (d/'parts.json').exists() and (d/'MANIFEST.sha256').exists()),
-                   key=lambda d: (d.name.rsplit('-', 1)[1], d.name))
+    cells = []
+    for d in sorted(bdir.iterdir()):
+        if not d.is_dir() or d.name.startswith('.') or not (d/'parts.json').exists() or not (d/'MANIFEST.sha256').exists():
+            continue
+        try:
+            if not CELL_NAME.match(d.name):
+                raise ValueError('name is not <channel>-<kHz>-<UTC stamp>')
+            expected_names(d)
+        except (ValueError, KeyError, OSError) as e:
+            print(f'skipped {d.name}: {e}', file=sys.stderr)
+            continue
+        cells.append(d)
+    cells.sort(key=lambda d: (d.name.rsplit('-', 1)[1], d.name))
     have_repo = (stage/'.git').exists()
     done = head_paths(stage, block_id) if have_repo else set()
     pending = [d for d in cells if f'{block_id}/{d.name}/parts.json' not in done]
@@ -165,6 +202,8 @@ def main():
     for k, v in dict(**identity(), **{'core.compression': '0', 'pack.compression': '0', 'core.looseCompression': '0',
                                       'gc.auto': '0', 'core.bigFileThreshold': '1m'}).items():
         git(stage, 'config', k, v)
+    if git(stage, 'remote', 'get-url', 'origin', check=False).returncode != 0:
+        git(stage, 'remote', 'add', 'origin', url)
     git(stage, 'remote', 'set-url', 'origin', url)
     if git(stage, 'remote', 'get-url', 'origin').stdout.strip() != url:
         raise SystemExit('could not set the remote URL')
@@ -175,7 +214,12 @@ def main():
         git(stage, 'reset', '-q')
     else:
         git(stage, 'read-tree', '--empty')
+    if not has_head(stage) and not pending:
+        raise SystemExit('nothing to commit: no cell is staged')
     if ahead(stage):                      # commits from an earlier run that never reached the remote go first
+        problems = check_cells(block_id, cells, head_paths(stage, block_id), exact=False)
+        if problems:
+            raise SystemExit('an unpushed commit is incomplete; nothing pushed or deleted: ' + '; '.join(problems))
         push_head(stage, a.branch, a.attempts)
         if not a.keep_flac:
             delete_pushed_flac(stage, block_id, cells)
@@ -185,19 +229,27 @@ def main():
         if shutil.disk_usage(stage).free < MIN_FREE:
             raise SystemExit('less than 4 GiB free: stop before the next batch')
         git(stage, 'add', '-f', '--', *[f for f in SMALL if (stage/f).exists()], *[f'{block_id}/{d.name}' for d in batch])
+        staged = {p for p in git(stage, '-c', 'core.quotePath=false', 'ls-files', '-z', '--', block_id).stdout.split('\0') if p}
+        problems = check_cells(block_id, batch, staged, exact=True)
+        if problems:                      # nothing is committed: the index is reset again at the start of the next run
+            git(stage, 'reset', '-q', check=False)
+            raise SystemExit('the batch does not match the cells\' manifests; nothing committed, pushed or deleted: '
+                             + '; '.join(problems))
         if git(stage, 'diff', '--cached', '--quiet', check=False).returncode != 0:
             msg = (f'Block {block_id}: {len(batch)} cell(s) {batch[0].name} .. {batch[-1].name}'
                    if batch else f'Block {block_id}: README, block.json and manifest update')
             git(stage, 'commit', '-q', '-m', f'{msg}\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n'
                 f'Claude-Session: {a.session_url}')
-            inside = head_paths(stage, block_id)
-            for d in batch:                # everything the cell's parts.json names must be in the commit
-                names = [p['file'] for p in json.loads((d/'parts.json').read_text())['parts']]
-                names += ['parts.json', 'receipt.json', 'MANIFEST.sha256']
-                names += ['timing.csv.gz'] if (d/'timing.csv.gz').exists() else []
-                missing = [n for n in names if f'{block_id}/{d.name}/{n}' not in inside]
-                if missing:
-                    raise SystemExit(f'{d.name}: {missing} are not in the commit; nothing pushed or deleted')
+            problems = check_cells(block_id, batch, head_paths(stage, block_id), exact=True)
+            if problems:                  # a hook changed the index after the check above: undo the commit
+                if git(stage, 'rev-parse', '--verify', '-q', 'HEAD~1', check=False).returncode == 0:
+                    git(stage, 'reset', '-q', '--soft', 'HEAD~1')
+                    git(stage, 'reset', '-q')
+                else:
+                    git(stage, 'update-ref', '-d', 'HEAD')
+                    git(stage, 'read-tree', '--empty')
+                raise SystemExit('the commit does not match the cells\' manifests and was undone; nothing pushed or '
+                                 'deleted: ' + '; '.join(problems))
         push_head(stage, a.branch, a.attempts)
         gone = 0 if a.keep_flac else delete_pushed_flac(stage, block_id, cells)
         print(json.dumps(dict(batch=i, of=len(batches), cells=len(batch), pushed=True, flac_files_deleted=gone,
