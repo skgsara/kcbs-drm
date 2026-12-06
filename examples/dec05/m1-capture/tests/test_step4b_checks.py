@@ -914,6 +914,24 @@ def test_C9_thresholds_at_the_exact_boundaries_by_building_cases_of_100_groups()
     assert role1['ks0_10_differences'] == 0 and role1['ks16_identical'] == 99 and role1['within']['ks0_10'] is True   # byte 11 is role 1
 
 
+def test_C9_ks_threshold_is_0_5_percent_of_both_accepted_on_the_exact_boundary_200_groups():
+    c0 = 44406000
+    rows = []
+    for i in range(200):
+        rows += [(c0 + i, p, model_t(c0 + i, p) + 5000000, H.du_bytes((c0 + i) * 3 + p), 2) for p in range(3)]
+    res = mg.merge_frequency([T.cell_arrival('jl1edu-6140-20261204T220059Z', 'jl1edu', rows)])
+    comp = sorted(res.groups)
+    assert len(comp) == 200
+    one = ck.c9(res, _replay_for(res, flips={comp[7]: [4]}), StubSolver())
+    assert (one['both_accepted'], one['ks0_10_differences']) == (200, 1) and one['within']['ks0_10'] is True       # 1 of 200 = 0.5 percent
+    two = ck.c9(res, _replay_for(res, flips={comp[7]: [4], comp[8]: [0]}), StubSolver())
+    assert two['ks0_10_differences'] == 2 and two['within']['ks0_10'] is False                                       # 1.0 percent
+    # one accept-set difference leaves 199 both-accepted groups: 1 of 199 is above 0.5 percent
+    fewer = ck.c9(res, _replay_for(res, accepted_skip={comp[0]}, flips={comp[7]: [4]}), StubSolver())
+    assert (fewer['both_accepted'], fewer['ks0_10_differences']) == (199, 1) and fewer['within']['ks0_10'] is False
+    assert fewer['within']['accept_set'] is True                                                                     # 1 of 200 = 0.5 percent <= 1.0
+
+
 def test_C9_a_group_the_batch_accepts_that_the_replay_never_keyed_counts_as_an_accept_set_difference():
     c0 = 44406000
     rows = []
@@ -1096,7 +1114,7 @@ def test_C11_runs_on_every_row_of_a_coverage_report_and_names_the_failing_rows()
             want = None if not sum(wrx) or not sum(wpart) else Fraction(wrx[k], sum(wrx)) - Fraction(wpart[k], sum(wpart))
             assert e['bias'] == (None if want is None else float(want))
             assert (e['status'] == 'FAIL') is (e['tested'] and want is not None and abs(want) > Fraction(1, 20))
-    assert all(f.split(':')[0] in rows or f.startswith('label:') for f in res['failing'])
+    assert all(f.rsplit(':', 1)[0] in rows and f.rsplit(':', 1)[1] in ('ACELP', 'HQ', 'TCX20', 'other') for f in res['failing'])
     json.dumps(res, allow_nan=False)
 
 
@@ -1318,3 +1336,26 @@ def test_T14_membership_flips_and_shift_helpers_on_two_runs():
     assert flips == expect
     empty = mg.merge_frequency([T.cell_arrival('jl1edu-6140-20261204T220059Z', 'jl1edu', [(1, 0, 5, 1, 2)])])
     assert ck.max_t_complete_shift_ns(base, empty) is None
+
+
+def test_T14_a_group_complete_any_in_one_run_only_is_a_flip_even_when_complete_in_agrees():
+    c = 44406010
+    t = lambda p: model_t(c, p, KD)
+    late = t(2) + 4500000000
+    full = mg.merge_frequency([T.cell_arrival('jl1edu-6140-20261204T220059Z', 'jl1edu', [(c, 0, late, 1, 2), (c, 1, t(1), 2, 2), (c, 2, t(2), 3, 2)])])
+    gone = mg.merge_frequency([T.cell_arrival('jl1edu-6140-20261204T220059Z', 'jl1edu', [(c, 1, t(1), 2, 2), (c, 2, t(2), 3, 2)])])
+    assert full.groups[c].complete_any and not full.groups[c].complete_in and not gone.groups[c].complete_any
+    assert ck.membership_flips(full, gone) == ([c], [], [c]) and ck.membership_flips(gone, full) == ([c], [], [c])
+    # the what-if of the same units cannot flip complete_any (the held units do not depend on the arrival times): only complete_in can
+    a, b = _two_site_events(n=12)
+    out = ck.c13([a, b])
+    assert out['own_kd']['flips_complete_any'] == 0 and out['prior_kd']['flips_complete_any'] == 0
+
+
+def test_T14_the_whatif_default_is_the_cell_own_kd():
+    a, b = _two_site_events(n=6)
+    default = ck.a3_whatif_sources([a, b])
+    own = ck.a3_whatif_sources([a, b], 'own')
+    assert all(np.array_equal(x.t_a, y.t_a) for x, y in zip(default, own))
+    prior = ck.a3_whatif_sources([a, b], 'prior')
+    assert not np.array_equal(default[0].t_a, prior[0].t_a)             # the Kd of the fixture cells differs from 3.72 s

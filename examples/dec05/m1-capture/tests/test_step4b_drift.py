@@ -266,6 +266,32 @@ def test_T10_F3_reproduces_the_fixture_chi_square_df_and_p_on_the_dry_run():
         assert (t['df'], t['statistic']) == (df, pytest.approx(stat, rel=1e-12))
 
 
+def test_T10_F3_flags_exactly_when_the_chi_square_p_value_is_below_0_001_and_not_below_0_01():
+    """n = 2000 histograms built from the reference shape by moving m counts from bin 7 to bin 8 (df = 13, no pooling): the p value
+    of the independent oracle (exact-rational chi-square, scipy chi2.sf) decides, p = 0.0070 (m = 65) and 0.0011 (m = 71) do not flag,
+    0.00075 (m = 72) does."""
+    from scipy.stats import chi2
+    n = 2000
+    base = [round(n * (h + 0.5) / 559) for h in T.REF_HIST5]
+    base[7] += n - sum(base)
+    assert sum(base) == n
+    seen = {}
+    for m in (0, 65, 70, 71, 72, 73, 80):
+        hist = list(base)
+        hist[7] -= m
+        hist[8] += m
+        stat, df = T.naive_chi2(hist, n)
+        p = float(chi2.sf(float(stat), df))
+        t = dr.eval_f3(hist)
+        assert t['df'] == df == 13 and t['statistic'] == pytest.approx(float(stat), rel=1e-12) and t['p'] == pytest.approx(p, rel=1e-9)
+        assert t['flag'] is (p < 0.001), (m, p)
+        seen[m] = (p, t['flag'])
+    assert 0.001 < seen[65][0] < 0.01 and seen[65][1] is False                 # between 0.001 and 0.01: not flagged
+    assert 0.001 < seen[71][0] < 0.0011 and seen[71][1] is False and 0.0007 < seen[72][0] < 0.001 and seen[72][1] is True
+    ev = dr.evaluate_counts(n, 1800, 500, [h for h in base])
+    assert ev['F3']['flag'] is False and ev['F1']['flag'] is False and ev['F2']['flag'] is False
+
+
 def test_T10_F3_pooling_merges_downward_one_bin_at_a_time_and_updated_expected_counts_decide_the_next_merge():
     ref = fx('dryrun_drift_reference.json')['block']['hist5']
     for n in (100, 121, 141, 552, 3000):
