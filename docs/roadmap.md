@@ -40,16 +40,18 @@ whole pre-fixed capture blocks that are analysed only after the analysis pieces 
 | Protocol, capture plan, three analysis specs (ANALYSIS, ROLE1-TRUTH, LISTEN-SESSION) | protocol frozen; the three specs are WIP, to be frozen by one commit (numbered spec issues are collected in the review records) |
 | Scout (4 rounds, 40 minutes, development data) | **done**: round 3 (08:30 UTC) and round 2 (20:40 UTC) open on 6140 kHz, rounds 1 and 4 (18:00 and 15:45 UTC) closed; placement notes in `examples/dec05/m1-capture/results/` |
 | Registered block 1, 2026-12-06 08:55 to 14:55 UTC | **recorded** (JL1EDU about 89 to 90 %, Edogawa about 86.5 % of the planned time); raw IQ on branch `data-dec06-m1-block1`; not decoded |
-| Registered block 2, 2026-12-06 20:45 to 23:55 UTC (placed by the time-of-day reading of the scout rule, owner decision) | see the next-session brief for whether it was recorded and packed (branch `data-dec06-m1-block2`) |
+| Registered block 2, 2026-12-06 20:45 to 23:55 UTC (placed by the time-of-day reading of the scout rule, owner decision) | planned for the night of 2026-12-06; its outcome and the pack are in the next-session brief |
+| Registered block 3, 2026-12-07 08:55 to 14:55 UTC (owner decision "Both") | planned; needed because under amendment A2 blocks 1 and 2 are one session (same UTC date) and condition 5 needs two |
 | Stage 2: analysis pieces | accepted by independent re-verification and committed: steps 1 to 3 (clock, arrival, merge, context, keys, `receiver_m8.py`), 4a (taxonomy, three numbers, coverage rows), 4b (drift log, checks C1 to C13), 6 (`role1_audit.py`), 7 (orchestrator pieces X1a to X1c). In build or verification at the time of writing: 4c (replay glue, Dec-4 dry run), 8a (LISTEN generator, phase select). Not started: 5a (driver `analyze_block.py`, `report.json`, refusals), 5b (session manifest, aggregation), the rest of step 8 (render, kit, score) |
 | Freeze commit | after the build: settle the numbered spec issues as text changes, pin script, then Amendment 1 (gate values) before any registered render |
 | Pilot (about 10 minutes of the owner's time, development material) | not yet |
 | Stage 3: analysis of the registered blocks, role-1 audit, listening session (owner), report | not before the freeze; 3 h wall limit per block analysis, at least 6 GB free |
 
 Open decisions that are the owner's: the shared-core licence and relicensing question (see the upstream section), the
-sign-off of the freeze commit, and any further capture blocks beyond the two recorded (the programme rule needs
-at least three music programmes in at least two sessions; whether the two blocks give that is only known after
-analysis, and the plan does not allow extending a registered block afterwards).
+sign-off of the freeze commit, and any capture block beyond the three above. Under amendment A2 a session is the UTC date of a
+block start, so blocks 1 and 2 (both 2026-12-06) are one session and block 3 (2026-12-07) is the second; the programme rule needs at
+least three music programmes in at least two sessions, counted per frequency, and the plan does not allow extending a registered
+block afterwards.
 
 ## Quality bars, per content class
 
