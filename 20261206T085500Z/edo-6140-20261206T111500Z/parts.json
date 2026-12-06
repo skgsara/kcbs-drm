@@ -1,0 +1,29 @@
+{
+  "receipt_summary": {
+    "origin": "https://7l4iou.tunnel.ubersdr.org",
+    "frequency_hz": 6140000,
+    "started_utc": "2026-12-06T11:15:00.255034+00:00",
+    "sample_pairs": 26592960,
+    "sample_seconds": 554.02,
+    "iq_pcm_sha256": "b5948723a6289e7474af524a934466c2af960b06915e5a2aca876c702db07c2a",
+    "error": "ConnectionClosedError: no close frame received or sent",
+    "timestamp_jumps_over_one_sample": 5
+  },
+  "part_seconds": 300,
+  "parts": [
+    {
+      "file": "part-01.flac",
+      "first_sample_pair": 0,
+      "sample_pairs": 14400000,
+      "bytes": 43649665,
+      "sha256": "da8430dcdb695da8c855db39e0e90977fbb552156aa8bd55647cabc63f1b1f2b"
+    },
+    {
+      "file": "part-02.flac",
+      "first_sample_pair": 14400000,
+      "sample_pairs": 12192960,
+      "bytes": 37120999,
+      "sha256": "635884d3eae26e75cb92541daf7c56248c5c2aeb9a86b4da1a9456a1bad409d2"
+    }
+  ]
+}
