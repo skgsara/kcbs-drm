@@ -24,7 +24,9 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import step8a_support as S  # noqa: E402
 
+import listen_session as LSN  # noqa: E402
 from m1lib import contract, interface  # noqa: E402
+from m1lib import listen_constants as K  # noqa: E402
 from m1lib import listen_groups as G  # noqa: E402
 from m1lib import listen_inputs as LI  # noqa: E402
 from m1lib import listen_select as LS  # noqa: E402
@@ -403,6 +405,274 @@ def test_UT18_mixed_receiver_all_counts_all_complete_in_groups_not_only_those_of
     assert inp.mixed_receiver_all() == [{'block_id': 'b1', 'frequency_khz': 6140, 'mixed_receiver': 2, 'complete_in': complete}]
     (w0,) = [w for w in G.eligible_windows(inp.freq_blocks[0].table, c_lo, c_lo + 249) if w.c0 == c_lo]
     assert w0.mixed_receiver == 2
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# the rows of units_<kHz>.npz that are not held (2.3, 7.1): the generator uses exactly the rows with held true
+# ----------------------------------------------------------------------------------------------------------------
+def late_row_groups(with_late):
+    """Four tile windows (n_s2 1, a1 2) of the 6 'rows' below, where `with_late` adds to units_<kHz>.npz the rows of copies that are not held:
+      tile 1  the S2 group at c_lo + 26 has NO admitted unit (a padded group) and three non-held rows (two after the cutoff, one dropped by a
+              conflict: in_time true); the S5 group at c_lo + 28 has one admitted unit and two non-held rows (one in_time);
+      tile 2  the S2 group at c_lo + 51 has two admitted units and one non-held row (in_time true);
+      a late group S3 at c_lo + 100 and an S6 row at c_lo + 101 with non-held rows only (a counter whose every copy came late);
+      and one S1 group before the first tile (c_lo - 3) has no late row (an S1 group has all three phases held).
+    Without `with_late` the same groups have no such rows. Returns (gs, c_lo)."""
+    c_lo, _ = S.counter_span('2026-12-06T18:00:00Z', 1)
+    gs = {g['counter']: g for g in S.programme_groups(c_lo, 1, S.tiles_n(4, n_s2=1, a1=2))}
+    L = (lambda *rows: rows) if with_late else (lambda *rows: ())
+    gs[c_lo + 26] = S.grp(c_lo + 26, 'S2', phases=(), late=L((0, False), (1, False), (2, True)))
+    gs[c_lo + 28] = S.grp(c_lo + 28, 'S5', phases=(0,), late=L((1, True), (2, False)))
+    gs[c_lo + 51] = S.grp(c_lo + 51, 'S2', phases=(0, 2), late=L((1, True)))
+    gs[c_lo + 100] = S.grp(c_lo + 100, 'S3', late=L((0, False), (1, False), (2, False)))
+    gs[c_lo + 101] = S.grp(c_lo + 101, 'S6', late=L((2, True)))
+    gs[c_lo - 3] = S.grp(c_lo - 3, 'S1')
+    return [gs[c] for c in sorted(gs)], c_lo
+
+
+def late_row_night(tmp_path, with_late):
+    gs, c_lo = late_row_groups(with_late)
+    night = S.Night(tmp_path, {'b1': {6140: dict(gs=gs, programmes=[S.programme_entry('2026-12-06T18:00:00Z', 1, 60.0, TCX)])}})
+    return night, c_lo
+
+
+def test_B15_rows_of_units_that_are_not_held_are_not_admitted_units(tmp_path):
+    """The units file has one row per (counter, phase) with any copy; only the rows with held true are the admitted units (the csv admitted
+    bits, B6). A table built from a units file with late rows is identical to the one built without them, the origin rule ignores them, and the
+    padded groups and the gap of S5 count admitted units only."""
+    a, b = tmp_path / 'a', tmp_path / 'b'
+    a.mkdir()
+    b.mkdir()
+    with_late, c_lo = late_row_night(a, True)
+    without, _ = late_row_night(b, False)
+    # the late rows are really in the file (3 + 2 + 1 + 3 + 1 = 10 more rows), some of them in_time (a conflict) and some not, none of them held
+    from m1lib import units as U
+    ua = U.read_units_npz(with_late.out / 'b1' / 'units_6140.npz')
+    ub = U.read_units_npz(without.out / 'b1' / 'units_6140.npz')
+    assert ua.n - ub.n == 10 and int(ua.held.sum()) == int(ub.held.sum())
+    assert int((~ua.held).sum()) == 10 and bool(ub.held.all()), 'ten rows of copies that are not held, in the file with late rows only'
+    assert 0 < int(ua.in_time[~ua.held].sum()) < 10, 'some of them in time (dropped by a conflict), some after the cutoff'
+    assert ua.held_bits() == ub.held_bits()
+    fa, fb = with_late.read().freq_blocks[0], without.read().freq_blocks[0]
+    assert fa.measured and fb.measured
+    for name in ('counters', 'status', 'edge', 'stratum', 'mixed_rx', 'adm_units', 'words', 'transform', 'r1', 'r2', 'r3', 'e8f7'):
+        assert np.array_equal(getattr(fa.table, name), getattr(fb.table, name)), name
+    assert np.array_equal(fa.admitted_counters, fb.admitted_counters)
+    assert (fa.first_counter, fa.last_counter) == (fb.first_counter, fb.last_counter)
+    # by value: the admitted units of the groups that have late rows
+    pos = {int(c): i for i, c in enumerate(fa.table.counters.tolist())}
+    assert [int(fa.table.adm_units[pos[c_lo + o]]) for o in (26, 28, 51, 100, 101)] == [0, 1, 2, 0, 0]
+    adm = set(fa.admitted_counters.tolist())
+    assert not {c_lo + 26, c_lo + 100, c_lo + 101} & adm and {c_lo + 28, c_lo + 51} <= adm
+    ws = {w.c0: w for w in G.eligible_windows(fa.table, c_lo, c_lo + 249)}
+    # tile 1: S1 S2 S1 S5 S1 S1 S1 S1: the S2 group has no admitted unit (a padded group: its three late rows are not units), the S5 group has
+    # one admitted unit (its two late rows are not): gap 60 + 20 * 1, words 6 * 60 + 20, of which 6 * 2 are ACELP-class
+    w = ws[c_lo + 25]
+    assert (w.statuses, w.gap_words, w.padded_groups, w.words, w.transform_words, w.fill_slots) == ('12151111', 80, 1, 380, 368, 12)
+    # tile 2: the S2 group at c_lo + 51 has two admitted units (its late row is not one): words 7 * 60 + 2 * 20, no padded group
+    w = ws[c_lo + 50]
+    assert (w.statuses, w.gap_words, w.padded_groups, w.words, w.transform_words) == ('12111111', 60, 0, 460, 446)
+    # the origin: the first admitted counter is the S1 group at c_lo - 3; the late group at c_lo + 100 and the row at c_lo + 101 are no origin
+    assert int(fa.admitted_counters[0]) == c_lo - 3
+
+
+def test_B15_the_origin_rule_and_the_windows_do_not_depend_on_late_rows(tmp_path):
+    a, b = tmp_path / 'a', tmp_path / 'b'
+    a.mkdir()
+    b.mkdir()
+    na, c_lo = late_row_night(a, True)
+    nb, _ = late_row_night(b, False)
+    pa, pb = LS.run_pass1(na.read()), LS.run_pass1(nb.read())
+    assert [(w.c0, w.statuses, w.gap_words, w.fill_slots, w.padded_groups, w.words) for up in pa.used for w in up.prog.L] == [
+        (w.c0, w.statuses, w.gap_words, w.fill_slots, w.padded_groups, w.words) for up in pb.used for w in up.prog.L]
+    assert [(u.span.c_start, u.span.c_stop, u.span.c_origin, u.span.c_last, u.span_s1) for u in pa.used] == [
+        (u.span.c_start, u.span.c_stop, u.span.c_origin, u.span.c_last, u.span_s1) for u in pb.used]
+    assert pa.used[0].span.c_origin == c_lo - 3
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# build check B6 on the units file: held rows equal the admitted bits of the csv
+# ----------------------------------------------------------------------------------------------------------------
+def b6_night(tmp_path, mutate, groups=None):
+    c_lo, _ = S.counter_span('2026-12-06T18:00:00Z', 1)
+    gs = {g['counter']: g for g in S.programme_groups(c_lo, 1, S.tiles_n(4, n_s2=1, a1=2))}
+    gs[c_lo + 1] = S.grp(c_lo + 1, 'S2', phases=(0, 1))                      # an S2 group with two admitted units (csv held = admitted = 3)
+    if groups:
+        gs.update({c_lo + o: g(c_lo + o) for o, g in groups.items()})
+    fr = dict(gs=[gs[c] for c in sorted(gs)], programmes=[S.programme_entry('2026-12-06T18:00:00Z', 1, 60.0, TCX)], mutate=mutate)
+    return S.Night(tmp_path, {'b1': {6140: fr}}), c_lo
+
+
+def test_B15_b6_passes_when_the_units_file_agrees_with_the_csv(tmp_path):
+    night, c_lo = b6_night(tmp_path, [])
+    assert night.read().freq_blocks[0].measured
+
+
+def test_B15_b6_a_held_row_the_csv_does_not_admit_is_refused(tmp_path):
+    """The S2 group at c_lo + 1 has the admitted bits 3 in the csv; its phase 2 row is a not-held row in the file and is changed to held: the
+    held bits of the file (7) disagree with the csv (3)."""
+    c_lo, _ = S.counter_span('2026-12-06T18:00:00Z', 1)
+    night, c_lo = b6_night(tmp_path, [S.units_held(c_lo + 1, 2, True)], groups={1: lambda c: S.grp(c, 'S2', phases=(0, 1), late=((2, True),))})
+    r = refusal(night)
+    assert r.run_level and r.reasons == ['manifest_mismatch'] and 'B6' in r.detail['what'] and r.detail['mismatches'] == {'units_admitted': [c_lo + 1]}
+
+
+def test_B15_b6_a_held_row_the_csv_admits_but_the_file_does_not_hold_is_refused(tmp_path):
+    c_lo, _ = S.counter_span('2026-12-06T18:00:00Z', 1)
+    night, c_lo = b6_night(tmp_path, [S.units_held(c_lo + 1, 1, False)])
+    r = refusal(night)
+    assert r.run_level and r.reasons == ['manifest_mismatch'] and 'B6' in r.detail['what'] and r.detail['mismatches'] == {'units_admitted': [c_lo + 1]}
+
+
+def test_B15_b6_a_counter_held_in_the_file_but_absent_from_the_csv_is_refused(tmp_path):
+    """A held row for a counter with no row in groups_<kHz>.csv."""
+    from m1lib import units as U
+
+    def add_row(out_dir, khz):
+        rows = []
+        u = U.read_units_npz(Path(out_dir) / 'units_6140.npz')
+        for c, p, h, t, du in zip(u.counters.tolist(), u.phases.tolist(), u.held.tolist(), u.in_time.tolist(), u.du):
+            rows.append((c, p, bytes(du) if h else None, t))
+        rows.append((int(u.counters.max()) + 7, 0, bytes([0x11] * 716), True))
+        U.write_units_npz(Path(out_dir) / 'units_6140.npz', rows)
+        sp = Path(out_dir) / 'units_6140.json'
+        d = json.loads(sp.read_text())
+        d['npz_sha256'] = contract.sha256_file(Path(out_dir) / 'units_6140.npz')
+        sp.write_text(contract.dumps_json(d))
+    night, c_lo = b6_night(tmp_path, [add_row])
+    r = refusal(night)
+    assert r.run_level and 'B6' in r.detail['what'] and list(r.detail['mismatches']) == ['units_admitted']
+
+
+def test_B15_b6_a_csv_held_bit_without_a_row_in_the_units_file_is_refused(tmp_path):
+    """The csv says phase 2 of the S2 group at c_lo + 1 is held (held = 7, admitted = 3) but the units file has no row for it: held_has_row."""
+    c_lo, _ = S.counter_span('2026-12-06T18:00:00Z', 1)
+    night, c_lo = b6_night(tmp_path, [S.csv_set(c_lo + 1, 'held', 7)])
+    r = refusal(night)
+    assert r.run_level and r.reasons == ['manifest_mismatch'] and 'B6' in r.detail['what'] and r.detail['mismatches'] == {'units_held_has_row': [c_lo + 1]}
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# 2.2 item 2 and 9.3: the committed manifests and the committed spec; the exit codes of the entry point
+# ----------------------------------------------------------------------------------------------------------------
+def test_UT18_listen_manifest_must_be_committed_and_equal_to_head(tmp_path):
+    a, b = tmp_path / 'a', tmp_path / 'b'
+    a.mkdir()
+    b.mkdir()
+    night = S.Night(a, base_blocks(), untracked_listen=True)
+    r = refusal(night)
+    assert r.run_level and r.reasons == ['manifest_mismatch'] and 'not committed' in r.detail['what'] and r.detail['path'].endswith('listen-manifest.json')
+    night = S.Night(b, base_blocks())
+    night.listen_path.write_bytes(night.listen_path.read_bytes() + b' ')                  # still valid JSON: only the comparison with HEAD sees it
+    r = refusal(night)
+    assert r.run_level and r.reasons == ['manifest_mismatch'] and 'differs from HEAD' in r.detail['what'] and r.detail['path'].endswith('listen-manifest.json')
+    c = tmp_path / 'c'
+    c.mkdir()
+    night = S.Night(c, base_blocks(), commit=False)
+    night.listen_path.unlink()
+    night.commit_all()
+    r = refusal(night)
+    assert r.run_level and r.reasons == ['manifest_mismatch'] and 'is missing' in r.detail['what']
+
+
+def test_UT18_an_omitted_block_needs_a_reason(tmp_path):
+    """2.3: every block of the session manifest is listed or omitted WITH a reason: an empty reason (or none, or not a string) is malformed."""
+    def variant(tag, reason):
+        d = tmp_path / tag
+        d.mkdir()
+        night = S.Night(d, base_blocks(), listen_blocks=['b1'], commit=False)
+        doc = json.loads(night.listen_path.read_text())
+        if reason is KeyError:
+            del doc['omitted'][0]['reason']
+        else:
+            doc['omitted'][0]['reason'] = reason
+        S.jwrite(night.listen_path, doc)
+        night.commit_all()
+        return night
+    for tag, reason in (('empty', ''), ('none', KeyError), ('number', 3), ('null', None)):
+        r = refusal(variant(tag, reason))
+        assert r.run_level and r.reasons == ['manifest_mismatch'] and 'malformed' in r.detail['what'], tag
+    ok = variant('ok', 'recorder stopped')
+    assert ok.read().omitted == [{'block_id': 'b2', 'reason': 'recorder stopped'}]
+
+
+def spec_night(tmp_path, how):
+    night = S.Night(tmp_path, base_blocks(), commit=False)
+    spec = night.m1 / 'LISTEN-SESSION-SPEC.md'
+    S.git(night.repo, 'add', '-A')
+    if how == 'untracked':
+        S.git(night.repo, 'rm', '-q', '--cached', '--', str(spec.relative_to(night.repo)))
+    S.git(night.repo, 'commit', '-q', '-m', 'night')
+    if how == 'changed':
+        spec.write_bytes(spec.read_bytes() + b'\nan edit after the commit\n')
+    elif how == 'missing':
+        spec.unlink()
+    return night
+
+
+@pytest.mark.parametrize('how,what', [('changed', 'differs from HEAD'), ('untracked', 'not committed'), ('missing', 'is missing')])
+def test_UT18_the_spec_must_be_committed_and_the_working_file_must_equal_head(tmp_path, how, what):
+    """9.3: spec_sha256 is the sha256 of the spec AS COMMITTED; the generator refuses if the file is not tracked, if the working-tree file differs
+    from the blob at HEAD, or if it is missing."""
+    night = spec_night(tmp_path, how)
+    git = LI.GitView(night.repo)
+    with pytest.raises(Refusal) as e:
+        LI.listen_spec_sha256(git, night.repo)
+    assert e.value.run_level and e.value.reasons == ['manifest_mismatch'] and what in e.value.detail['what']
+    # and the whole run refuses with the exit code of a refusal, writing nothing
+    lines = []
+    rc = LSN.run_select(night.repo, night.out, tmp_path / 'w', tmp_path / 'c.json', measure=lambda *a: None, out=lines.append)
+    assert rc == K.EXIT_REFUSAL == 2 and any(l.startswith('REFUSED (run level) manifest_mismatch') for l in lines)
+    assert 'nothing is written for the owner' in lines and not (tmp_path / 'w').exists() and not (tmp_path / 'c.json').exists()
+
+
+def test_UT18_the_committed_spec_gives_its_blob_sha256(tmp_path):
+    night = S.Night(tmp_path, base_blocks())
+    assert LI.listen_spec_sha256(LI.GitView(night.repo), night.repo) == contract.sha256_bytes(S.SPEC.read_bytes())
+
+
+def test_UT18_a_run_level_refusal_exits_with_the_refusal_code_through_the_command_line_entry_point(tmp_path):
+    """Exit codes (the spec names none, spec issue): 2 for a refusal of 2.2, through run_select and through main()."""
+    night = S.Night(tmp_path, base_blocks(), untracked_manifest=['b2'])
+    lines = []
+    args = ['select', '--out-root', str(night.out), '--work', str(tmp_path / 'w'), '--repo-root', str(night.repo), '--custody', str(tmp_path / 'c.json')]
+    assert LSN.main(args, out=lines.append) == K.EXIT_REFUSAL == 2
+    assert any('REFUSED (run level) manifest_mismatch' in l and 'not committed' in l for l in lines)
+    assert not (tmp_path / 'w').exists() and not (tmp_path / 'c.json').exists()
+    assert LSN.run_select(night.repo, night.out, tmp_path / 'w', tmp_path / 'c.json', out=lambda l: None) == 2
+
+
+def test_UT18_an_internal_error_is_not_a_refusal_and_writes_nothing(tmp_path):
+    night = S.Night(tmp_path, base_blocks())
+    lines = []
+    args = ['select', '--out-root', str(night.out), '--work', str(tmp_path / 'w'), '--repo-root', str(night.repo), '--custody', str(tmp_path / 'c.json')]
+
+    def boom(p1, inputs):
+        raise ZeroDivisionError('a bug in the render phase')
+    assert LSN.main(args, measure=boom, out=lines.append) == K.EXIT_INTERNAL == 3
+    assert any(l.startswith('INTERNAL ERROR ZeroDivisionError') for l in lines) and not (tmp_path / 'w').exists()
+    assert LSN.main(args, out=lambda l: None) == K.EXIT_NO_RENDER == 5
+
+
+def test_6_1_programme_counter_span_is_the_ceiling_for_starts_that_are_not_window_aligned():
+    """6.1 gives c_lo = C_REF + ceil((start_ms - T_REF_MS) / 1200) for any start_epoch; the programmes of the labels files start on window
+    boundaries (residue 768 of (start_ms - T_REF_MS) mod 1200, where a rounded quotient and the ceiling agree), but a start with other seconds
+    must still give the ceiling: every second over two hours, against the defining inequality (T_REF_MS mod 200 is 32, so no whole-second start is
+    an exact multiple of 1200 ms from T_REF_MS)."""
+    import calendar
+    import time
+    t0 = calendar.timegm(time.strptime('2026-12-06T18:00:00Z', '%Y-%m-%dT%H:%M:%SZ'))
+    residues = set()
+    for k in range(0, 7200):
+        start = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(t0 + k))
+        c_lo, c_hi = LI.programme_counter_span(start, 1)
+        ms = 1000 * (t0 + k)
+        residues.add((ms - 1795934381232) % 1200)
+        # c_lo is the first counter whose time is at or after the start: time(c_lo - 1) < start <= time(c_lo)
+        assert 1795934381232 + 1200 * (c_lo - 44000000 - 1) < ms <= 1795934381232 + 1200 * (c_lo - 44000000), start
+        assert c_hi == c_lo + 249
+    assert any(r < 600 for r in residues) and any(r > 600 for r in residues), 'both sides of the rounding point of a rounded quotient'
+    assert 0 not in residues and 768 in residues
 
 
 # ----------------------------------------------------------------------------------------------------------------

@@ -443,6 +443,35 @@ def test_selection_json_is_deterministic_and_b1_rereads_the_statuses(tmp_path):
     assert e.value.check == 'B1'
 
 
+def test_B1_a_replay_file_that_changes_during_the_build_stops_the_command_and_nothing_is_written(tmp_path):
+    """B1 runs inside the command, after the replacements and before anything is written: the groups csv read again must be the file whose
+    sha256 selection.json records. Here the csv is changed after the input stage read it (as a replay that rewrote its output would)."""
+    night = e2e_night(tmp_path)
+    work = tmp_path / 'work'
+    lines = []
+
+    def measure(p1, inputs):
+        with open(night.out / 'b1' / 'groups_6140.csv', 'ab') as f:
+            f.write(b'\n')
+        return measures(p1, solved=(1, 2))
+    rc = LSN.run_select(night.repo, night.out, work, work / 'custody.json', measure=measure, out=lines.append)
+    text = '\n'.join(lines)
+    assert rc == K.EXIT_REFUSAL == 2, text
+    assert 'build check B1 failed' in text and 'groups csv differs from the sha256 recorded' in text and 'nothing is written for the owner' in lines
+    assert not (work / '_internal' / 'selection.json').exists() and not (work / 'custody.json').exists() and not (work / '_internal' / 'render_log.json').exists()
+    assert not any(l.startswith('selection.json sha256') for l in lines)
+
+
+def test_UT3_the_allocation_lines_flag_thin_below_three_selectable_windows_only():
+    """The printed allocation marks a programme `thin` iff n_p < MIN_PER = 3: n_p = 3 is not thin (the boundary), n_p = 2 is."""
+    p1 = LS.build_pass1(progs_of([(TCX, 30.0, tiles_k(3, **GOOD)), (HQ, 20.0, tiles_k(2, **GOOD)), (MIX, 10.0, tiles_k(4, **GOOD))]))
+    lines = [l for l in LS.allocation_lines(p1) if l.startswith('  programme')]
+    assert [up.prog.n_p for up in p1.used] == [3, 4, 2], 'the programme with n_p < MIN_PER comes last in the order of step 1'
+    for up, line in zip(p1.used, lines):
+        assert ('a_p %d thin' % up.a_p in line) == (up.prog.n_p < 3), line
+    assert sum(1 for l in lines if ' thin' in l) == 1
+
+
 def test_nothing_is_written_when_the_build_stops(tmp_path):
     night = e2e_night(tmp_path)
     work = tmp_path / 'work'

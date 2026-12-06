@@ -144,6 +144,111 @@ def test_UT21_a_window_whose_groups_have_no_unit_counts_them_as_padded_groups():
 
 
 # ----------------------------------------------------------------------------------------------------------------
+# the wiring of the span inputs in the select phase: replay files -> input stage -> pass 1 (7.1 step 2, 4.1 origin rule)
+# ----------------------------------------------------------------------------------------------------------------
+START = '2026-12-06T18:00:00Z'
+TCX = 'music-TCX-heavy'
+
+
+def ref_span(gs, c_lo, c_hi, c0s):
+    """7.1 step 2 and 4.1 from the group dicts the replay files were written from: the counters are those of groups_<kHz>.csv, an admitted
+    unit is a held row (a group dict's `phases`; its `late` rows are not admitted), the origin is the first admitted counter at or after c_start."""
+    counters = sorted(g['counter'] for g in gs)
+    c_start = max(c_lo - 25, counters[0])
+    c_stop = min(c_hi + 5, counters[-1], 5 + max(c0s) + 7)
+    adm = sorted(g['counter'] for g in gs if g['phases'] and c_start <= g['counter'] <= c_stop)
+    s1 = sum(1 for g in gs if g['status'] == 'S1' and adm[0] <= g['counter'] <= adm[-1])
+    return dict(c_start=c_start, c_stop=c_stop, c_origin=adm[0], c_last=adm[-1], span_groups=adm[-1] - adm[0] + 1, span_s1=s1)
+
+
+def pass1_of(tmp_path, gs, windows):
+    night = S.Night(tmp_path, {'b1': {6140: dict(gs=gs, programmes=[S.programme_entry(START, windows, 30.0, TCX)])}})
+    p1 = LS.run_pass1(night.read())
+    assert len(p1.used) == 1
+    return p1.used[0]
+
+
+def check_span(up, gs, c_lo, c_hi):
+    """The span of the used programme against the reference, field by field, and the properties the render phase relies on."""
+    want = ref_span(gs, c_lo, c_hi, [w.c0 for w in up.chosen + up.pool])
+    sp = up.span
+    assert dict(c_start=sp.c_start, c_stop=sp.c_stop, c_origin=sp.c_origin, c_last=sp.c_last, span_groups=sp.span_groups, span_s1=up.span_s1) == want
+    assert all(sp.c_origin <= w.c0 and w.c0 + 7 <= sp.c_last for w in up.chosen + up.pool), 'every chosen and pool window is inside the span'
+    return want
+
+
+def test_UT21_select_wiring_c_stop_counts_the_pool_windows_not_only_the_chosen_ones(tmp_path):
+    """7.1 step 2: c_stop = min(c_hi + 5, last counter, 5 + the largest c0 + 7 over the chosen AND the pool windows). Eleven equal tiles in two
+    windows: a_p = 8, the pool is the three last tiles, so the largest c0 is a POOL window (tile 10) and 5 + c0 + 7 (= c_lo + 262) is the binding
+    bound, well below c_hi + 5 (= c_lo + 504) and the last counter (c_lo + 499). A chosen-only c_stop (c_lo + 187) would cut the pool windows out
+    of the rendered span: a replacement could not be rendered."""
+    c_lo, c_hi = S.counter_span(START, 2)
+    gs = S.programme_groups(c_lo, 2, S.tiles_n(11, n_s2=1, a1=2))
+    up = pass1_of(tmp_path, gs, 2)
+    assert up.a_p == 8 and [w.c0 for w in up.pool] == [c_lo + 25 * k for k in (8, 9, 10)]
+    assert max(w.c0 for w in up.chosen) + 12 < c_hi + 5 and max(w.c0 for w in up.pool) > max(w.c0 for w in up.chosen)
+    want = check_span(up, gs, c_lo, c_hi)
+    assert want['c_stop'] == c_lo + 250 + 12 and up.span.c_stop == c_lo + 262
+    assert up.span.c_last == c_lo + 250 + 7 and up.span.c_origin == up.span.c_start == c_lo
+
+
+def test_UT21_select_wiring_the_last_counter_of_the_block_is_the_groups_csv_and_c_last_the_last_admitted_counter(tmp_path):
+    """A block whose groups csv ends with two S7 rows (no recording) after the last admitted counter: c_stop is the LAST COUNTER OF THE CSV
+    (c_lo + 234, below 5 + c0 + 7 = c_lo + 237 and c_hi + 5 = c_lo + 254), c_last is the last counter with an admitted unit (c_lo + 232), and
+    the stream of the span ends there (span_groups)."""
+    c_lo, c_hi = S.counter_span(START, 1)
+    gs = [g for g in S.programme_groups(c_lo, 1, S.tiles_n(10, n_s2=1, a1=2)) if g['counter'] <= c_lo + 232]
+    gs += [S.grp(c_lo + 233, 'S7'), S.grp(c_lo + 234, 'S7')]
+    up = pass1_of(tmp_path, gs, 1)
+    assert [w.c0 for w in up.pool] == [c_lo + 200, c_lo + 225]
+    want = check_span(up, gs, c_lo, c_hi)
+    assert up.prog.ref.last_counter == c_lo + 234 and up.prog.ref.first_counter == c_lo
+    assert (up.span.c_stop, up.span.c_last) == (c_lo + 234, c_lo + 232) == (want['c_stop'], want['c_last'])
+    assert up.span.span_groups == 233 and c_lo + 233 > up.span.c_last
+
+
+@pytest.mark.parametrize('first', ['S2', 'S5'])
+def test_UT21_select_wiring_origin_is_the_first_admitted_counter_whatever_its_status_and_late_rows_are_not_admitted(tmp_path, first):
+    """c_start is the FIRST COUNTER OF THE CSV (c_lo - 12, a late group S3 whose unit rows are all not held: one of them in_time, dropped by a
+    conflict), then S6 rows; the first counter with an ADMITTED unit (a held row) is an S2 group (three units) or an S5 group (one unit) at
+    c_lo - 6, before the first S1 group of the first tile: c_origin = c_lo - 6, not c_lo (S1 only), not c_lo - 12 (any row of the units file),
+    not c_start. c_start itself is the first counter of the csv, not the first admitted counter."""
+    c_lo, c_hi = S.counter_span(START, 1)
+    lead = [S.grp(c_lo - 12, 'S3', late=((0, False), (1, True), (2, False))), S.grp(c_lo - 11, 'S6'), S.grp(c_lo - 10, 'S6'),
+            S.grp(c_lo - 6, first, phases=(0, 1, 2) if first == 'S2' else (2,))] + [S.grp(c_lo - i, 'S6') for i in range(5, 0, -1)]
+    gs = lead + S.programme_groups(c_lo, 1, S.tiles_n(5, n_s2=1, a1=2))
+    up = pass1_of(tmp_path, gs, 1)
+    want = check_span(up, gs, c_lo, c_hi)
+    assert (up.span.c_start, up.span.c_origin) == (c_lo - 12, c_lo - 6) == (want['c_start'], want['c_origin'])
+    assert up.span.leading_groups_without_unit == 6
+    assert up.prog.ref.first_counter == c_lo - 12 and c_lo - 12 not in up.prog.ref.admitted_counters.tolist()
+    assert up.prog.ref.admitted_counters.tolist()[0] == c_lo - 6
+
+
+def test_UT21_select_wiring_span_s1_counts_the_s1_groups_of_the_span_only(tmp_path):
+    """span_s1 = the S1 groups of the counters c_origin .. c_last, S2 and S5 groups excluded, S1 groups before c_start and after c_stop excluded.
+    Fifteen S1 groups before c_start, an S5 and an S2 group ahead of the tiles (the S5 is the first admitted counter), ten tiles (7 S1 and 1 S2
+    each), an S2 group with one unit as the LAST admitted counter of the span (c_lo + 236, c_stop = c_lo + 237) and five S1 groups after c_stop."""
+    c_lo, c_hi = S.counter_span(START, 1)
+    before = [S.grp(c_lo - 40 + i, 'S1', modes=S.modes60(plant=[(1, S.ACELP)])) for i in range(15)]          # c_lo - 40 .. c_lo - 26
+    mid = [S.grp(c_lo - 25 + i, 'S6') for i in range(18)]                                                      # c_lo - 25 .. c_lo - 8
+    mid += [S.grp(c_lo - 7, 'S5', phases=(0,)), S.grp(c_lo - 6, 'S2')] + [S.grp(c_lo - i, 'S6') for i in range(5, 0, -1)]
+    tiles = {g['counter']: g for g in S.programme_groups(c_lo, 1, S.tiles_n(10, n_s2=1, a1=2))}
+    tiles[c_lo + 236] = S.grp(c_lo + 236, 'S2', phases=(0,))
+    for c in range(c_lo + 240, c_lo + 245):
+        tiles[c] = S.grp(c, 'S1')
+    gs = before + mid + [tiles[c] for c in sorted(tiles)]
+    up = pass1_of(tmp_path, gs, 1)
+    want = check_span(up, gs, c_lo, c_hi)
+    assert want == dict(c_start=c_lo - 25, c_stop=c_lo + 237, c_origin=c_lo - 7, c_last=c_lo + 236, span_groups=244, span_s1=70)
+    assert up.span_s1 == 70 and up.span.span_groups == 244
+    assert sum(1 for g in gs if g['status'] == 'S1') == 90, 'the fixture has 20 S1 groups outside the span'
+    # the S5 group (first admitted counter) and the S2 groups are not S1
+    t = up.prog.ref.table
+    assert int((t.status == 1).sum()) == 90 and int(((t.status == 1) & (t.counters >= up.span.c_origin) & (t.counters <= up.span.c_last)).sum()) == 70
+
+
+# ----------------------------------------------------------------------------------------------------------------
 # FC16 fixtures on dev0448
 # ----------------------------------------------------------------------------------------------------------------
 def _need():
