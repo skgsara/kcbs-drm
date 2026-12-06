@@ -252,6 +252,21 @@ def test_T15_valid_transport_with_exit_code_1_is_ok_with_cold_exit_nonzero(tmp_p
     assert st.state == 'ok' and len(st.transport.counters) == 0
 
 
+def test_T15_load_transport_casts_uint32_counters_to_int64_so_differences_do_not_wrap(tmp_path):
+    """The cold-pass transport stores the counters as an unsigned type; every later subtraction (counter - C_REF, c - 1, window
+    arithmetic) is signed, so the loaded array must be int64 and a counter below a reference must give a negative difference."""
+    rx = _rx(tmp_path, 'u32', msc=b'\x00' * (2 * RECORD_BYTES))
+    (rx / 'transport').mkdir()
+    np.savez(rx / 'transport' / 'data_units.npz', counters=np.array([44_000_000, 44_000_001], dtype=np.uint32),
+             phases=np.array([0, 1], dtype=np.uint8), du=np.zeros((2, 716), dtype=np.uint8))
+    (rx / 'transport' / 'provenance.json').write_text('{}')
+    tr = cl.load_transport(rx)
+    assert tr.counters.dtype == np.int64 and tr.phases.dtype == np.uint8
+    assert tr.counters.tolist() == [44_000_000, 44_000_001]
+    assert (tr.counters - 44_000_001 - 1).tolist() == [-2, -1]              # no uint32 wrap-around below the reference
+    assert cl.cold_pass_state(rx).transport.counters.dtype == np.int64
+
+
 def test_T15_cold_pass_killed_at_the_wall_limit_is_cold_pass_failed(tmp_path):
     """T24: a pass killed at CELL_WALL_LIMIT_S gives cold_pass_failed, even when the artefacts on disk look complete."""
     rx = _rx(tmp_path, 'k', msc=b'\x00' * (3 * RECORD_BYTES), transport=_three_units())

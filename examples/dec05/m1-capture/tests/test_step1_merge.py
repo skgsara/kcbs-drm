@@ -176,6 +176,24 @@ def test_T5_conflict_is_evaluated_on_all_copies_admitted_by_the_cutoff_even_afte
             assert mg.structural_status(g, True) == 'IN'
 
 
+def test_T5_a_complete_in_group_holds_no_admitted_conflict_and_t_complete_is_its_latest_first_copy():
+    """3.3: conflict is evaluated on every copy admitted by the cutoff, so a group with an admitted conflict is not complete_in and a
+    complete_in group has none; its t_complete is the latest of the three earliest admitted copies."""
+    a = src(JL, [(C, 0, T0, 0), (C, 1, T0 + 10 * MS, 1), (C, 2, T0 + 20 * MS, 2)])
+    same = src(EDO, [(C, 1, T0 + 3000 * MS, 1), (C, 0, T0 + 3500 * MS, 0)])              # identical bytes after t_complete: no conflict
+    g = merge([a, same]).groups[C]
+    assert g.complete_in and g.conflict_in == 0 and g.conflict_any == 0 and g.admitted == 0b111
+    assert g.t_complete == T0 + 20 * MS == max(g.first_t)
+    for late_phase, seed in ((0, 90), (1, 91), (2, 92)):                                     # a differing copy inside the cutoff
+        clash = src(EDO, [(C, late_phase, T0 + 3900 * MS, seed)])
+        r = merge([a, clash])
+        g = r.groups[C]
+        assert not g.complete_in and g.t_complete is None and g.conflict_in == 1 << late_phase
+        assert r.conflicts_in == [(C, late_phase)] and g.admitted == 0b111 & ~(1 << late_phase)
+    r = merge([a, src(EDO, [(C, p, T0 + 500 * MS, 50 + p) for p in (0, 1, 2)])])            # all three phases clash
+    assert not r.groups[C].complete_in and r.groups[C].admitted == 0 and len(r.conflicts_in) == 3
+
+
 def test_T5_mixed_receiver_is_in_time_complete_but_not_at_any_single_site():
     # jl1edu: phases 0, 1; edo: phases 1, 2 -> union complete, neither alone
     a = src(JL, [(C, 0, T0, 0), (C, 1, T0 + 10 * MS, 1)])

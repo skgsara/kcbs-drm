@@ -153,6 +153,26 @@ def test_T6_next_unit_and_chaining_are_never_used():
     assert cp.pass1_calls == [C - 1, C]
 
 
+def test_T6_pass1_results_are_cached_per_group_and_never_served_to_another_group():
+    """A pass-1 result depends on the group's own merged bytes only: the cache must be keyed by the group, so that interleaved
+    requests for two groups return each its own result and run the solver once per group."""
+    spec = {C - 1: full(C - 1, T0), C: full(C, T0 + 1200 * MS), C + 1: full(C + 1, T0 + 2400 * MS)}
+    groups = groups_from(spec)
+    solver = StubSolver()
+    cp = cx.ContextProvider(groups, solver=solver)
+
+    def want(c):
+        tails = np.array([np.frombuffer(H.du_bytes(sd)[698:714], np.uint8) for sd in seeds_of(c)], dtype=np.int64)
+        return (((tails.sum(axis=0) * 7 + 3) & 0xFF).astype(np.uint8)).tolist()
+
+    first = {c: cp.pass1(c) for c in (C - 1, C, C + 1)}
+    assert [first[c]['ks'].tolist() for c in (C - 1, C, C + 1)] == [want(C - 1), want(C), want(C + 1)]
+    assert len({tuple(want(c)) for c in (C - 1, C, C + 1)}) == 3          # the three keys differ, so a mix-up would show
+    for c in (C + 1, C - 1, C, C - 1):                                    # interleaved repeats: the same objects, no new solver call
+        assert cp.pass1(c) is first[c]
+    assert cp.pass1_calls == [C - 1, C, C + 1] and len(solver.calls) == 3
+
+
 def test_T6_context_for_requires_a_complete_in_group_and_pass1_likewise():
     groups = groups_from({C - 1: [(0, T0, 1)], C: full(C, T0)})
     cp = cx.ContextProvider(groups, solver=StubSolver())

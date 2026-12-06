@@ -4,7 +4,8 @@ The receiver under test is the real pinned examples/dec04/scheduler/scheduler.py
 (counters 43679422 to 43680000, 564 groups, 502 accepted: the span of the FC18 fixtures of LISTEN-SESSION-SPEC), with the
 output of the real pinned solver chain stored as text in tests/data/step3_solver_records.json (base, and one run per
 perturbation of ks[11..15]: XOR 0x55 in 23 groups ('span'), XOR 0x55 in the 16 groups that carry all 155 SOLVED slots
-('solved'), seeded random bytes in the 23 groups ('rand'), zeros in the 23 groups ('zero')). The solver records are inputs
+('solved'), seeded random bytes in the 23 groups ('rand'), zeros in the 23 groups ('zero'), and seeded random bytes and zeros
+in the 16 SOLVED-bearing groups ('solved_rand', 'solved_zero', for UT23 on groups that carry SOLVED slots)). The solver records are inputs
 of the pinned scheduler; every expected value below comes from the FC18 fixtures (results/spec-evidence/listen/), the spec text,
 slot arithmetic done here, or the pinned solver run as a black box, never from the wrapper's own output.
 
@@ -32,13 +33,16 @@ pytestmark = pytest.mark.skipif(_why is not None, reason=_why or '')
 
 FILL, SOLVED, CONCEAL, EXACT = 'fill', 'solved', 'conceal', 'exact'
 SPAN_RUNS = {'span': ('xor', S.SPAN_POSITIONS), 'solved': ('xor', S.SOLVED_POSITIONS),
-             'rand': ('random', S.SPAN_POSITIONS), 'zero': ('zero', S.SPAN_POSITIONS)}
+             'rand': ('random', S.SPAN_POSITIONS), 'zero': ('zero', S.SPAN_POSITIONS),
+             'solved_rand': ('random', S.SOLVED_POSITIONS), 'solved_zero': ('zero', S.SOLVED_POSITIONS)}
 JOBS = [
     dict(name='base', tag='base', mode='none', positions=[], wrap_m8lo_positions=S.SOLVED_POSITIONS),
     dict(name='span', tag='span', mode='xor', positions=S.SPAN_POSITIONS),
     dict(name='solved', tag='solved', mode='xor', positions=S.SOLVED_POSITIONS),
     dict(name='rand', tag='rand', mode='random', positions=S.SPAN_POSITIONS),
     dict(name='zero', tag='zero', mode='zero', positions=S.SPAN_POSITIONS),
+    dict(name='solved_rand', tag='solved_rand', mode='random', positions=S.SOLVED_POSITIONS),
+    dict(name='solved_zero', tag='solved_zero', mode='zero', positions=S.SOLVED_POSITIONS),
     dict(name='plant', tag='base', mode='none', positions=[], plant_first_fill_group=0xA5),
 ]
 
@@ -226,6 +230,9 @@ def test_B13_fc18_perturbation_runs_with_and_without_the_wrapper(runs, tag, fixt
     assert _cut_by(wp.report) == {S.parse_fc18_key(k): v for k, v in fx['slots_cut_by_wrapper_perturbed']['by'].items()}
     assert int(wb.keep.sum()) == fx['kept_slots_base_wrapped']
     assert int(b.keep.sum()) == fx['kept_slots_base']
+    # fill_m8lo: the role-1 slots of ACELP-coded class of the M8LO groups = what the receiver as built filled there (the fixture's
+    # count), and, being a function of the clear mode bytes, the same in the perturbed run
+    assert wb.report['fill_m8lo'] == wp.report['fill_m8lo'] == fx['role1_fill_slots_in_M8LO_groups']['base']
     # solved slots in M8LO groups (counted from the unwrapped rows by slot arithmetic) and in all
     for run, key in ((b, 'base'), (p, 'perturbed')):
         n_lo = sum(1 for r in run.rows if r[13] == SOLVED and r[2] in m8lo_set)
@@ -331,6 +338,47 @@ def test_UT23_planted_bytes_in_m8lo_groups_give_the_same_slot_decisions_as_zeros
     assert in_lo == {True}                               # and only there: group-local
 
 
+def test_UT23_planted_bytes_in_solved_bearing_m8lo_groups_give_the_same_slot_decisions_as_zeros(runs):
+    """UT23 and B13 'random bytes give the same slot decisions as zeros', on the 16 groups that carry all 155 SOLVED slots (the
+    case in which the solved words, built on the role-1 fill word, move with the planted bytes): zeros, seeded random bytes and
+    XOR 0x55 in ks[11..15] of those groups, and the original bytes, give identical decisions and frames after the wrapper."""
+    m8lo = pert_counters(runs, 'solved')
+    assert m8lo == S.counters_at(runs['base'].K, S.SOLVED_POSITIONS) and len(m8lo) == 16
+    z, r, x, b = (runs[t].K['ks16'] for t in ('solved_zero', 'solved_rand', 'solved', 'base'))
+    pos = S.SOLVED_POSITIONS
+    assert (z[pos, 11:16] == 0).all() and (r[pos, 11:16] != z[pos, 11:16]).any() and (r[pos, 11:16] != x[pos, 11:16]).any()
+    assert (r[pos, 11:16] != b[pos, 11:16]).any() and (z[pos, 11:16] != b[pos, 11:16]).any()
+    # only ks[11..15] of those groups differ from the base run
+    for t in ('solved_zero', 'solved_rand'):
+        diff = runs[t].K['ks16'] != b
+        assert not diff[:, :11].any() and not diff[:, 16:].any()
+        assert [int(c) for c in runs['base'].K['counters'][np.flatnonzero(diff.any(axis=1))].tolist()] == sorted(m8lo)
+    # the groups carry SOLVED slots in the receiver as built, 155 in all
+    assert sum(1 for row in runs['base'].rows if row[13] == SOLVED and row[2] in set(m8lo)) == 155
+    ref, _ = wrapped(runs['solved_zero'], m8lo)
+    for tag in ('solved_rand', 'solved', 'base'):
+        out, _ = wrapped(runs[tag], m8lo)
+        assert out.keep.tobytes() == ref.keep.tobytes(), tag
+        assert out.frames.tobytes() == ref.frames.tobytes(), tag
+        assert decision_view(out.rows) == decision_view(ref.rows), tag
+        assert len(S.differing_slots(out.frames, out.keep, ref.frames, ref.keep)) == 0, tag
+        assert out.report['slots_cut'] > 0 and out.report['m8lo_counters'] == sorted(m8lo), tag
+    # the test is sensitive: the receiver as built differs between random bytes and zeros, in role 1 and in SOLVED slots of roles 2 and
+    # 3, and only inside these groups
+    d = S.differing_slots(runs['solved_rand'].frames, runs['solved_rand'].keep, runs['solved_zero'].frames, runs['solved_zero'].keep)
+    assert len(d) > 0
+    rows_b = {row[0]: row for row in runs['base'].rows}
+    assert {S.slot_identity(runs['base'].first, n)[0] in set(m8lo) for n in d.tolist()} == {True}
+    assert {rows_b[n][3] for n in d.tolist()} >= {1, 2, 3}
+    assert any(runs['solved_zero'].rows[n][13] == SOLVED or runs['solved_rand'].rows[n][13] == SOLVED for n in d.tolist())
+    # the SOLVED slots that the receiver as built keeps change with the planted bytes, so the wrapper has something to remove
+    kept_solved_zero = {row[0] for row in runs['solved_zero'].rows if row[13] == SOLVED}
+    kept_solved_rand = {row[0] for row in runs['solved_rand'].rows if row[13] == SOLVED}
+    assert kept_solved_zero and kept_solved_rand
+    for n in kept_solved_zero | kept_solved_rand:
+        assert not ref.keep[n] and not ref.frames[n].any()
+
+
 def test_UT23_m8lo_groups_have_no_role1_fill_and_no_role23_solved_slot(runs):
     for tag in ('base', 'span', 'solved', 'rand', 'zero'):
         m8lo = pert_counters(runs, 'span') if tag in ('base', 'span', 'rand', 'zero') else pert_counters(runs, 'solved')
@@ -395,6 +443,15 @@ def test_B13_real_margin8_strata_of_the_span_and_the_wrapper_on_them(base):
     assert np.array_equal(base.keep & ~out.keep, exp)
     assert int(exp.sum()) == out.report['slots_cut'] == out.report['m8lo_removed_fill'] + sum(out.report['m8lo_removed_solved'].values())
     assert out.report['m8lo_removed_fill'] > 0
+    # fill_m8lo from the clear mode bytes, counted here (role-1 slots with mode byte 0x50..0x9F of the nine groups)
+    from keyed_listen import words
+    cc, du, _ks, _acc = S.span_arrays()
+    exp_fill = 0
+    for i, x in enumerate(cc.tolist()):
+        if x in lo_set:
+            modes, _ = words(du[i])
+            exp_fill += int(sum(1 for s in range(60) if s % 4 == 1 and 0x50 <= int(modes[s]) < 0xa0))
+    assert exp_fill > 0 and out.report['fill_m8lo'] == exp_fill == out.report['m8lo_removed_fill']
     # everything outside those 9 groups is byte-equal
     other = np.array([S.slot_identity(base.first, n)[0] not in lo_set for n in range(len(base.keep))])
     assert out.frames[other].tobytes() == base.frames[other].tobytes() and out.keep[other].tobytes() == base.keep[other].tobytes()

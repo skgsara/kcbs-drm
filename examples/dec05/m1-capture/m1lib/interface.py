@@ -29,6 +29,7 @@ from . import contract, groups, keys, units
 from .contract import Refusal
 
 ROLE1_GROUPS_REQUIRED = ('counter', 'prov', 'rescue', 'mixed_rx')     # ROLE1-TRUTH-SPEC 3.1
+ROLE1_GROUPS_REQUIRED_WITH_LABELS = ('window_ms', 'edge')              # added when labels_<kHz>.json exists (3.1, T8)
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -208,8 +209,19 @@ def _check_output_hash(out_dir, entry, name):
     return path
 
 
-def read_frequency_block(out_dir, frequency_khz, report, groups_required=ROLE1_GROUPS_REQUIRED):
-    """Read frequency frequency_khz of the block output tree out_dir against its report (a dict).
+def groups_required_for(out_dir, frequency_khz):
+    """The required columns of groups_<kHz>.csv (ROLE1-TRUTH-SPEC 3.1): counter, prov, rescue and mixed_rx always, and
+    window_ms and edge when labels_<kHz>.json exists. The spec does not say where it must exist; the reading here is the
+    literal one, a file of that name in the block output directory next to groups_<kHz>.csv (spec_issues of Step 2)."""
+    required = ROLE1_GROUPS_REQUIRED
+    if _output_path(out_dir, 'labels_%d.json' % int(frequency_khz)).is_file():
+        required = required + ROLE1_GROUPS_REQUIRED_WITH_LABELS
+    return required
+
+
+def read_frequency_block(out_dir, frequency_khz, report, groups_required=None):
+    """Read frequency frequency_khz of the block output tree out_dir against its report (a dict). groups_required None
+    means groups_required_for(out_dir, frequency_khz); a caller may pass its own list of column names.
 
     Returns a FrequencyBlock, or returns None when the report has no entry for the frequency (absent, not a refusal).
     Raises Refusal: run_level (constants_mismatch, manifest_mismatch) or block-level with reasons valid_false, partial
@@ -231,6 +243,8 @@ def read_frequency_block(out_dir, frequency_khz, report, groups_required=ROLE1_G
     units.check_sidecar(side, khz, up)
     if side['spec_sha256'] != report['spec_sha256']:
         raise Refusal(['manifest_mismatch'], {'what': 'sidecar spec_sha256 differs from report.json'}, run_level=True)
+    if groups_required is None:
+        groups_required = groups_required_for(out_dir, khz)
     reasons, detail = [], {}
     ktab = grp = None
     try:

@@ -27,6 +27,14 @@ without margin8 (margin8_missing), a pinned module that is not the pinned file (
 is not 5.0 (constants_mismatch). Decision rows that are not exactly one per slot in slot order, and a kept role-1, 2 or 3
 slot of an M8LO group of a kind rule RF does not name, raise ValueError rather than pass a frame unexamined.
 
+Report counters (LISTEN-SESSION-SPEC 4.2 item 4): S1_m8hi, S1_idle, S1_m8lo and m8lo_counters (the strata of the keyed groups of
+the schedule), m8lo_removed_fill and m8lo_removed_solved ({2: n, 3: n}) (what this call concealed) and fill_m8lo: the number of
+role-1 slots of the M8LO groups of the schedule whose mode class is ACELP or INACTIVE (frame_policy.is_acelp_class; the count that
+LISTEN-SESSION-SPEC 6.3 defines for fill_slots, taken over the M8LO groups). It is read from the mode_class column alone, so it is
+what the ungated receiver would have filled whether or not this call removed anything (a re-wrap of an already gated schedule has
+m8lo_removed_fill 0 and the same fill_m8lo); in a group the pinned receiver keys it equals the number of role-1 FILL slots of the
+ungated schedule. The per-excerpt and per-programme figures of the reports are the generator's, counted over its windows.
+
 What an M8LO group looks like in the output: its role-0 words (EXACT, ks[0..10] only) are untouched and every other slot,
 role 1, 2 and 3, has keep False and a zero 33-byte frame (the frame the pinned keyed_timeline gives an unaccepted group), so no
 byte derived from the withheld ks[11..15] stays anywhere in the group's slots, concealed by this module or already concealed
@@ -129,6 +137,17 @@ def treatments():
         fp = _import_pinned('frame_policy', SCHEDULER_DIR)
         t = (fp.FILL, fp.SOLVED, fp.CONCEAL)
         _cache['treatments'] = t
+    return t
+
+
+def acelp_classes():
+    """The mode classes of the ACELP-coded slots, (ACELP, INACTIVE), as the pinned frame_policy.mode_class names them (the
+    classes frame_policy.is_acelp_class accepts, 0x50-0x9F)."""
+    t = _cache.get('acelp_classes')
+    if t is None:
+        fp = _import_pinned('frame_policy', SCHEDULER_DIR)
+        t = (fp.ACELP, fp.INACTIVE)
+        _cache['acelp_classes'] = t
     return t
 
 
@@ -258,7 +277,7 @@ def facts_from_keys_npz(path, prov=None):
 # ----------------------------------------------------------------------------------------------------------------
 def _columns_index(columns):
     ix = {name: i for i, name in enumerate(columns)}
-    for need in ('slot', 'counter', 'role', 'keyed', 'treatment', 'reason'):
+    for need in ('slot', 'counter', 'role', 'mode_class', 'keyed', 'treatment', 'reason'):
         if need not in ix:
             raise ValueError('row columns lack %r' % need)
     return ix
@@ -303,6 +322,7 @@ def wrap_schedule(frames, keep, rows, facts, columns=ROW_COLUMNS):
     scheduler.COLUMNS); facts: a GroupFacts of the replay. Returns Wrapped(frames, keep, rows, report) with new arrays and
     new row tuples; the inputs are not modified. See the module docstring for what is changed and what never is."""
     FILL, SOLVED, CONCEAL = treatments()
+    acelp = acelp_classes()
     ix = _columns_index(columns)
     facts.check_la()
     keep_in = np.asarray(keep, dtype=bool)
@@ -316,8 +336,9 @@ def wrap_schedule(frames, keep, rows, facts, columns=ROW_COLUMNS):
         raise ValueError('the rows are not one per slot in slot order (%d rows, %d slots)' % (len(slots), keep_in.shape[0]))
     out_keep = keep_in.copy()
     out_frames = frames_in.copy()
-    n_slot, ci, ri, ti, wi = ix['slot'], ix['counter'], ix['role'], ix['treatment'], ix['reason']
+    n_slot, ci, ri, ti, wi, mi = ix['slot'], ix['counter'], ix['role'], ix['treatment'], ix['reason'], ix['mode_class']
     out_rows = []
+    fill_m8lo = 0
     removed_fill = 0
     removed_solved = {2: 0, 3: 0}
     cut_by = {}
@@ -327,6 +348,8 @@ def wrap_schedule(frames, keep, rows, facts, columns=ROW_COLUMNS):
         t = r[ti]
         if strata.get(c) == LO and role != 0:
             n = int(r[n_slot])
+            if role == 1 and r[mi] in acelp:
+                fill_m8lo += 1
             if (role == 1 and t == FILL) or (role in (2, 3) and t == SOLVED):
                 if not out_keep[n]:
                     raise ValueError('slot %d of counter %d is %s but not kept' % (n, c, t))
@@ -356,7 +379,7 @@ def wrap_schedule(frames, keep, rows, facts, columns=ROW_COLUMNS):
         S1_m8hi=sum(1 for s in strata.values() if s == HI),
         S1_idle=sum(1 for s in strata.values() if s == IDLE),
         S1_m8lo=sum(1 for s in strata.values() if s == LO),
-        m8lo_counters=sorted(c for c, s in strata.items() if s == LO),
+        m8lo_counters=sorted(c for c, s in strata.items() if s == LO), fill_m8lo=fill_m8lo,
         m8lo_removed_fill=removed_fill, m8lo_removed_solved=removed_solved,
         slots_cut=sum(cut_by.values()), slots_cut_by=dict(sorted(cut_by.items())))
     return Wrapped(out_frames, out_keep, out_rows, report)

@@ -60,3 +60,12 @@ X3 amendment cell). Those seven edits were checked only mechanically (ASCII, fix
 `pending_union` dumps in this directory still say "both" and are kept verbatim. The analysis and role-1 fixture
 manifests record no spec sha; the freeze commit's pin script decides whether to add one. Pending decisions: 44
 distinct ids, unchanged.
+
+## Stage 2, steps 1 to 3 (2026-12-06, workflow wf_2816fbdd-00f)
+
+Builder, independent verifier, fixer and a second independent verifier for each of: step 1 (clock, arrival, merge,
+context; `m1lib/`), step 2 (keys and rule LA), step 3 (`receiver_m8.py`). Record: `stage2-steps1-3-review.md` (verdicts,
+mutation figures, residual minor test gaps, and the numbered list of spec issues for the freeze commit; none edited into
+the specs yet). Verdicts: step 1 accept, step 2 accept, step 3 accept with changes (five minor test gaps). The full
+tests directory runs 484 passed, 1 skipped on the committed tree. The pinned scheduler builder needs the pinned
+interpreter (`work/venv311`, numpy 1.26.4); the pin script must name it.

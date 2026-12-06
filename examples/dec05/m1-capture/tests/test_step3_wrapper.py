@@ -31,12 +31,15 @@ FILL, SOLVED, CONCEAL, EXACT = 'fill', 'solved', 'conceal', 'exact'
 # ----------------------------------------------------------------------------------------------------------------
 # a hand-worked toy schedule: 60 slots per group, role = slot mod 4
 #   role 0: EXACT (kept)
-#   role 1: FILL when slot mod 8 == 1 (8 slots: 1, 9, ..., 57), reason role1_fill_gain when slot mod 16 == 1, else CONCEAL
+#   role 1: FILL when slot mod 8 == 1 (8 slots: 1, 9, ..., 57), reason role1_fill_gain when slot mod 16 == 1, else CONCEAL;
+#           mode class acelp for slot mod 16 == 1, inactive for slot mod 16 == 9, tcx20 for the 7 other role-1 slots (so a group
+#           has 8 role-1 slots of ACELP-coded class: 4 acelp + 4 inactive, hand-counted)
 #   role 2: SOLVED when slot mod 12 == 2 (5 slots: 2, 14, 26, 38, 50)
 #   role 3: SOLVED when slot mod 12 == 3 (5 slots: 3, 15, 27, 39, 51)
 # a group that is not keyed: every slot CONCEAL 'unkeyed_group'; a counter without units: every slot CONCEAL 'missing'
 # ----------------------------------------------------------------------------------------------------------------
 TOY_FILL_PER_GROUP = 8
+TOY_ACELP_ROLE1_PER_GROUP = 8
 TOY_SOLVED_PER_GROUP = {2: 5, 3: 5}
 
 
@@ -52,12 +55,15 @@ def toy_rows(first, kinds):
             slot = gi * 60 + s
             role = s % 4
             t, why = CONCEAL, 'missing' if kind == 'missing' else 'unkeyed_group'
+            cls = '' if kind == 'missing' else 'acelp'
             if kind == 'keyed':
                 t, why = CONCEAL, 'role1_tcx20_conceal' if role == 1 else 'hidden_unsolved'
+                cls = 'tcx20' if role == 1 else 'acelp'
                 if role == 0:
                     t, why = EXACT, 'role0_keyed'
                 elif role == 1 and s % 8 == 1:
                     t, why = FILL, 'role1_fill_gain' if s % 16 == 1 else 'role1_fill'
+                    cls = 'acelp' if s % 16 == 1 else 'inactive'
                 elif role == 2 and s % 12 == 2:
                     t, why = SOLVED, 'hidden_v3_accept'
                 elif role == 3 and s % 12 == 3:
@@ -68,7 +74,7 @@ def toy_rows(first, kinds):
                 frames[slot] = (slot * 7 + 11 * (t != EXACT) + 1) % 251 + 1
             elif kind == 'keyed':
                 frames[slot] = 200                      # the not-kept frames of an accepted group carry content
-            rows.append((slot, round(slot / 50, 2), c, role, '60' if kind != 'missing' else '', 'acelp',
+            rows.append((slot, round(slot / 50, 2), c, role, '60' if kind != 'missing' else '', cls,
                          int(kind != 'missing'), int(kind == 'keyed'), int(kind == 'keyed'), 0, 0, '', 0, t, why))
     return frames, keep, rows
 
@@ -232,12 +238,60 @@ def test_T21_wrapper_is_idempotent_and_does_not_modify_its_inputs():
 
 def test_T21_gated_scheduler_is_left_unchanged():
     """LISTEN B13: if a pinned scheduler is ever re-pinned with the gate built in (no FILL or SOLVED slot in an M8LO group)
-    the wrapper changes no slot."""
+    the wrapper changes no slot. Here the stand-in is the wrapper's own output (idempotence); the stand-in written by hand,
+    independent of the wrapper, is test_T21_scheduler_with_the_gate_built_in_gives_the_same_slot_decisions."""
     first, frames, keep, rows, facts = toy_case()
     gated = rm.wrap_schedule(frames, keep, rows, facts)          # stand-in: an output that already has the gate built in
     again = rm.wrap_schedule(gated.frames, gated.keep, gated.rows, facts)
     assert again.keep.tobytes() == gated.keep.tobytes() and again.frames.tobytes() == gated.frames.tobytes()
     assert [tuple(r) for r in again.rows] == [tuple(r) for r in gated.rows] and again.report['slots_cut'] == 0
+
+
+def gated_standin(rows, keep, frames, leftover):
+    """The output of a scheduler with the M8 gate built in, written out by hand from the toy (no call of the wrapper): in the
+    M8LO group of toy_case (counter first + 1, slots 60..119) every role-1 FILL and role-2 / role-3 SOLVED row is a CONCEAL row with
+    the reason 'gate_m8lo' and keep False; the frame of every not-kept non-role-0 slot of that group is zero, or, with `leftover`,
+    the content 200 that the pinned policy leaves in the frame of a slot it conceals in an accepted group."""
+    g_rows, g_keep, g_frames = list(rows), keep.copy(), frames.copy()
+    for slot in range(60, 120):
+        r = list(rows[slot])
+        if r[3] == 0:
+            continue
+        if r[13] in (FILL, SOLVED):
+            r[13], r[14] = CONCEAL, 'gate_m8lo'
+            g_rows[slot] = tuple(r)
+            g_keep[slot] = False
+        g_frames[slot] = 200 if leftover else 0
+    return g_frames, g_keep, g_rows
+
+
+@pytest.mark.parametrize('leftover', [False, True])
+def test_T21_scheduler_with_the_gate_built_in_gives_the_same_slot_decisions(tmp_path, leftover):
+    """LISTEN B13, last clause: if the pinned scheduler is re-pinned with the gate built in, the wrapper changes no slot. A slot is
+    its keep flag, its treatment and, if kept, its frame: all three are equal before and after the wrapper. If the gated scheduler
+    leaves content in the frames of its not-kept slots the wrapper zeroes it (documented deviation 1 of the build), which no
+    emitted bit shows: the G.192 streams are equal. Without leftover content the output is byte-identical."""
+    first, frames, keep, rows, facts = toy_case()
+    g_frames, g_keep, g_rows = gated_standin(rows, keep, frames, leftover)
+    out = rm.wrap_schedule(g_frames, g_keep, g_rows, facts)
+    assert out.report['slots_cut'] == 0 and out.report['m8lo_removed_fill'] == 0 and out.report['m8lo_removed_solved'] == {2: 0, 3: 0}
+    assert out.report['m8lo_counters'] == [first + 1] and out.report['fill_m8lo'] == 8
+    assert out.keep.tobytes() == g_keep.tobytes()                                   # every keep decision
+    assert [tuple(r) for r in out.rows] == [tuple(r) for r in g_rows]               # every treatment and reason, as the gate wrote them
+    assert out.frames[g_keep].tobytes() == g_frames[g_keep].tobytes()               # every kept frame
+    differing = np.flatnonzero((out.frames != g_frames).any(axis=1)).tolist()
+    if leftover:
+        # only not-kept, non-role-0 slots of the M8LO group, and every one of them is a slot that had leftover content
+        assert differing and all(60 <= n < 120 and n % 4 != 0 and not g_keep[n] and g_frames[n].tolist() == [200] * 33
+                                 for n in differing)
+        assert not out.frames[60:120][np.arange(60) % 4 != 0].any()
+    else:
+        assert differing == [] and out.frames.tobytes() == g_frames.tobytes()
+    assert S.g192_sha256(out.frames, out.keep, tmp_path) == S.g192_sha256(g_frames, g_keep, tmp_path)
+    # the gated scheduler and the ungated scheduler followed by the wrapper decide the same slots (the whole point of the clause)
+    ref = rm.wrap_schedule(frames, keep, rows, facts)
+    assert out.keep.tobytes() == ref.keep.tobytes() and out.frames[ref.keep].tobytes() == ref.frames[ref.keep].tobytes()
+    assert [r[13] for r in out.rows] == [r[13] for r in ref.rows]
 
 
 def test_T21_planted_key_bytes_of_m8lo_groups_do_not_reach_the_output_toy():
@@ -418,6 +472,222 @@ def test_T21_rows_must_cover_every_slot_exactly_once_in_order():
         rm.wrap_schedule(frames, keep, dup, facts)                              # a slot twice, another missing
     with pytest.raises(ValueError):
         rm.wrap_schedule(frames[:-1], keep[:-1], rows, facts)                   # fewer slots than rows
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# refusals of GroupFacts (shape and order of the replay facts)
+# ----------------------------------------------------------------------------------------------------------------
+@pytest.mark.parametrize('counters', [[2, 1], [1, 2, 2], [1, 3, 2], [5, 4, 3], [7, 7], [1, 2, 3, 4, 5, 4]])
+def test_T21_group_facts_refuses_counters_that_are_not_strictly_ascending(counters):
+    n = len(counters)
+    with pytest.raises(ValueError, match='ascending'):
+        rm.GroupFacts(counters, [True] * n, np.full(n, 9.0, np.float32))
+    # the order is the only thing wrong: the same counters sorted and made distinct are accepted
+    ok = sorted(set(counters))
+    f = rm.GroupFacts(ok, [True] * len(ok), np.full(len(ok), 9.0, np.float32))
+    assert f.counters.tolist() == ok
+
+
+def test_T21_group_facts_accepts_ascending_gaps_and_an_empty_replay():
+    f = rm.GroupFacts([43679000, 43679002, 43679010], [True, False, True], [9.0, 1.0, np.inf])
+    assert [f.lookup(c) for c in (43679000, 43679001, 43679002, 43679010)] == [0, None, 1, 2]
+    assert [f.stratum_of(c) for c in (43679000, 43679001, 43679002, 43679010)] == ['M8HI', None, None, 'idle']
+    e = rm.GroupFacts([], [], [])
+    assert e.lookup(1) is None and e.stratum_of(1) is None and e.counters.shape == (0,)
+    e.check_la()
+    # a single counter needs no order; uint32 counters of a keys file are cast without wrapping near the top of the range
+    assert rm.GroupFacts([4294967295], [True], [9.0]).counters.tolist() == [4294967295]
+    big = rm.GroupFacts(np.array([4294967294, 4294967295], np.uint32), [True, True], [9.0, 9.0])
+    assert big.counters.tolist() == [4294967294, 4294967295]
+
+
+@pytest.mark.parametrize('field', ['accepted', 'margin8', 'choice', 'margin5', 'prov'])
+def test_T21_group_facts_refuses_a_field_whose_length_differs_from_the_counters(field):
+    kw = dict(counters=[1, 2, 3], accepted=[True, True, True], margin8=[9.0, 9.0, 9.0], choice=[0, 0, 0], margin5=[9.0, 9.0, 9.0],
+              prov=['text', 'text', 'text'])
+    rm.GroupFacts(**kw)                                        # as given the fields agree
+    kw[field] = kw[field][:2]
+    with pytest.raises(ValueError, match=field):
+        rm.GroupFacts(**kw)
+    kw[field] = kw[field] + kw[field][:2]                       # four rows against three counters
+    with pytest.raises(ValueError, match=field):
+        rm.GroupFacts(**kw)
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# M8LO group: a FILL or SOLVED row that is not kept is a receiver the wrapper does not know
+# ----------------------------------------------------------------------------------------------------------------
+@pytest.mark.parametrize('s,role,why', [(1, 1, 'role1_fill_gain'), (9, 1, 'role1_fill'), (2, 2, 'hidden_v3_accept'),
+                                        (3, 3, 'hidden_v3_accept'), (50, 2, 'hidden_v3_accept'), (51, 3, 'hidden_v3_accept')])
+def test_T21_m8lo_group_refuses_a_fill_or_solved_row_that_is_not_kept(s, role, why):
+    """The decision rows and the keep array of the pinned scheduler agree: FILL and SOLVED rows are kept. A row that says FILL or
+    SOLVED while keep is False in an M8LO group means rows and keep were not made by the same receiver run; the wrapper does not
+    guess which of the two is true."""
+    first, frames, keep, rows, facts = toy_case()
+    slot = 60 + s                                              # the M8LO group occupies slots 60..119
+    assert rows[slot][3] == role and rows[slot][13] in (FILL, SOLVED) and rows[slot][14] == why and keep[slot]
+    bad_keep = keep.copy()
+    bad_keep[slot] = False
+    with pytest.raises(ValueError, match='not kept'):
+        rm.wrap_schedule(frames, bad_keep, rows, facts)
+    rm.wrap_schedule(frames, keep, rows, facts)                # and the consistent input is accepted
+
+
+def test_T21_fill_row_that_is_not_kept_is_not_examined_outside_m8lo_groups():
+    """The consistency check belongs to the groups the wrapper edits: an M8HI group, an idle group and a group that is not accepted
+    pass through slot by slot whatever their rows say."""
+    first, frames, keep, rows, facts = toy_case()
+    bad_keep = keep.copy()
+    for slot in (1, 2, 3, 120 + 1, 120 + 2, 120 + 3):           # FILL / SOLVED rows of the M8HI group and of the idle group
+        assert rows[slot][13] in (FILL, SOLVED) and keep[slot]
+        bad_keep[slot] = False
+    out = rm.wrap_schedule(frames, bad_keep, rows, facts)
+    assert out.keep[:60].tobytes() == bad_keep[:60].tobytes() and out.keep[120:180].tobytes() == bad_keep[120:180].tobytes()
+    assert out.frames[:60].tobytes() == frames[:60].tobytes() and out.frames[120:180].tobytes() == frames[120:180].tobytes()
+    assert [tuple(r) for r in out.rows[:60]] == [tuple(r) for r in rows[:60]]
+    assert [tuple(r) for r in out.rows[120:180]] == [tuple(r) for r in rows[120:180]]
+
+
+def test_T21_m8lo_group_passes_a_not_kept_slot_of_every_kind_and_cuts_only_what_it_names():
+    """In an M8LO group a not-kept role-1, 2 or 3 row of any treatment other than FILL / SOLVED (CONCEAL here) is not an error: its
+    row is left as it is and its frame is zeroed; only FILL and SOLVED rows change treatment and reason."""
+    first, frames, keep, rows, facts = toy_case()
+    out = rm.wrap_schedule(frames, keep, rows, facts)
+    changed = [n for n in range(60, 120) if tuple(out.rows[n]) != tuple(rows[n])]
+    assert len(changed) == 18 and all(rows[n][13] in (FILL, SOLVED) for n in changed)
+    for n in range(60, 120):
+        if n % 4 != 0 and rows[n][13] == CONCEAL:
+            assert tuple(out.rows[n]) == tuple(rows[n]) and not out.keep[n] and not out.frames[n].any()
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# rule LA: an idle group is exempt from the margin5 consistency check (it is accepted by provenance, ANALYSIS-SPEC 3.6)
+# ----------------------------------------------------------------------------------------------------------------
+def test_T21_check_la_exempts_idle_groups_from_the_margin5_condition_and_nobody_else():
+    low = np.float32(0.0)
+    # idle by the module convention (margin8 +inf): margin5 is not looked at
+    rm.GroupFacts([1], [True], np.array([np.inf], np.float32), margin5=np.array([low], np.float32)).check_la()
+    # idle by the prov column, with a finite margin8: margin5 is not looked at either
+    rm.GroupFacts([1], [True], np.array([2.0], np.float32), prov=['idle'], margin5=np.array([low], np.float32)).check_la()
+    # a non-idle accepted group with the same margin5 is refused, with a text provenance as with none
+    for prov in (None, ['text']):
+        with pytest.raises(WrapperRefusal) as e:
+            rm.GroupFacts([1], [True], np.array([9.0], np.float32), prov=prov, margin5=np.array([low], np.float32)).check_la()
+        assert e.value.reason == 'accepted_below_margin5' and e.value.detail['counters'] == [1]
+    # margin8 +inf with provenance 'text' is not idle (the prov column decides when it is given): margin5 is checked
+    with pytest.raises(WrapperRefusal) as e:
+        rm.GroupFacts([1], [True], np.array([np.inf], np.float32), prov=['text'], margin5=np.array([low], np.float32)).check_la()
+    assert e.value.reason == 'accepted_below_margin5'
+    # in one file: the idle row passes and only the non-idle low row is named
+    with pytest.raises(WrapperRefusal) as e:
+        rm.GroupFacts([1, 2, 3], [True, True, True], np.array([np.inf, 9.0, 9.0], np.float32), choice=[0, 0, 0],
+                      margin5=np.array([low, low, 9.0], np.float32)).check_la()
+    assert e.value.detail['counters'] == [2] and e.value.detail['n'] == 1
+
+
+@pytest.mark.parametrize('column', ['slot', 'counter', 'role', 'mode_class', 'keyed', 'treatment', 'reason'])
+def test_T21_wrap_schedule_refuses_row_columns_that_lack_a_column_it_reads(column):
+    first, frames, keep, rows, facts = toy_case()
+    cols = tuple(c for c in rm.ROW_COLUMNS if c != column)
+    drop = rm.ROW_COLUMNS.index(column)
+    short = [tuple(v for i, v in enumerate(r) if i != drop) for r in rows]
+    with pytest.raises(ValueError, match=column):
+        rm.wrap_schedule(frames, keep, short, facts, columns=cols)
+    # the columns the wrapper does not read may be absent
+    for other in ('t_s', 'mode', 'received', 'live', 'lsf_solved', 'v1_pass', 'v3_conf', 'gain_solved'):
+        cols2 = tuple(c for c in rm.ROW_COLUMNS if c != other)
+        i2 = rm.ROW_COLUMNS.index(other)
+        out = rm.wrap_schedule(frames, keep, [tuple(v for i, v in enumerate(r) if i != i2) for r in rows], facts, columns=cols2)
+        assert out.report['slots_cut'] == 18
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# schedule_wrapped uses the columns of the scheduler it ran
+# ----------------------------------------------------------------------------------------------------------------
+def test_T21_schedule_wrapped_reads_the_rows_with_the_columns_of_the_scheduler_it_ran(monkeypatch):
+    """schedule_wrapped passes scheduler.COLUMNS to the wrapper, not its own copy of them: a stand-in scheduler that returns the
+    rows of the toy schedule with the columns in another order is wrapped correctly."""
+    import types
+    first, frames, keep, rows, facts = toy_case()
+    perm = list(reversed(range(len(rm.ROW_COLUMNS))))
+    cols = tuple(rm.ROW_COLUMNS[i] for i in perm)
+    assert cols != rm.ROW_COLUMNS
+    shuffled = [tuple(r[i] for i in perm) for r in rows]
+    seen = {}
+
+    def fake_schedule(K, cfg, lsf, pitch, gain):
+        seen['args'] = (K, cfg, lsf, pitch, gain)
+        return frames, keep, shuffled
+
+    fake = types.SimpleNamespace(schedule=fake_schedule, COLUMNS=cols)
+    real_import = rm._import_pinned
+    monkeypatch.setattr(rm, '_import_pinned', lambda name, directory: fake if name == 'scheduler' else real_import(name, directory))
+    out = rm.schedule_wrapped('K', 'cfg', facts, 'lsf', 'pitch', 'gain')
+    assert seen['args'] == ('K', 'cfg', 'lsf', 'pitch', 'gain')          # the arguments go through unchanged and in order
+    ref = rm.wrap_schedule(frames, keep, rows, facts)                    # the same schedule in the order of ROW_COLUMNS
+    assert out.keep.tobytes() == ref.keep.tobytes() and out.frames.tobytes() == ref.frames.tobytes()
+    assert out.report == ref.report and out.report['slots_cut'] == 18
+    assert [tuple(r[i] for i in perm) for r in ref.rows] == [tuple(r) for r in out.rows]       # rows keep the scheduler's order
+    # without the scheduler's columns the same rows are not understood (the columns matter)
+    with pytest.raises((ValueError, WrapperRefusal)):
+        rm.wrap_schedule(frames, keep, shuffled, facts)
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# fill_m8lo (LISTEN-SESSION-SPEC 4.2 item 4 and 6.3): role-1 slots of ACELP-coded class in the M8LO groups
+# ----------------------------------------------------------------------------------------------------------------
+def test_T21_fill_m8lo_counts_role1_acelp_and_inactive_slots_of_m8lo_groups_only():
+    first, frames, keep, rows, facts = toy_case()
+    out = rm.wrap_schedule(frames, keep, rows, facts)
+    # hand count of the toy: 4 acelp (slot mod 16 == 1) + 4 inactive (slot mod 16 == 9) role-1 slots in the M8LO group
+    assert out.report['fill_m8lo'] == TOY_ACELP_ROLE1_PER_GROUP == 8
+    # the distractors exist: the M8HI group and the idle group carry the same eight role-1 slots, and every group has 15 acelp
+    # role-2 / role-0 slots; a count over other groups or other roles would be 16 or more
+    for lo, hi in ((0, 60), (120, 180)):
+        assert sum(1 for r in rows[lo:hi] if r[3] == 1 and r[5] in ('acelp', 'inactive')) == 8
+    assert sum(1 for r in rows[60:120] if r[3] != 1 and r[5] == 'acelp') == 45
+    # a group that is not accepted is not an M8LO group: its role-1 rows (all class acelp in the toy) are not counted
+    frames2, keep2, rows2 = toy_rows(first, ['unkeyed', 'keyed'])
+    facts2 = toy_facts(first, {0: (False, 0.0), 1: (True, 99.0)})
+    out2 = rm.wrap_schedule(frames2, keep2, rows2, facts2)
+    assert sum(1 for r in rows2[:60] if r[3] == 1 and r[5] == 'acelp') == 15 and out2.report['fill_m8lo'] == 0
+    # no M8LO group, no count
+    frames3, keep3, rows3 = toy_rows(first, ['keyed', 'keyed'])
+    out3 = rm.wrap_schedule(frames3, keep3, rows3, toy_facts(first, {0: (True, 5.0), 1: (True, np.inf)}))
+    assert out3.report['fill_m8lo'] == 0 and out3.report['slots_cut'] == 0
+
+
+def test_T21_fill_m8lo_does_not_depend_on_what_the_wrapper_removed():
+    """The count is what the ungated receiver would have filled (4.2 item 4): a re-wrap of an already gated schedule removes
+    nothing and reports the same fill_m8lo; a gated scheduler's output gives the same count."""
+    first, frames, keep, rows, facts = toy_case()
+    once = rm.wrap_schedule(frames, keep, rows, facts)
+    twice = rm.wrap_schedule(once.frames, once.keep, once.rows, facts)
+    assert once.report['m8lo_removed_fill'] == 8 and twice.report['m8lo_removed_fill'] == 0
+    assert once.report['fill_m8lo'] == twice.report['fill_m8lo'] == 8
+
+
+def test_T21_fill_m8lo_is_a_count_of_mode_classes_and_roles():
+    first, frames, keep, rows, facts = toy_case()
+    base = rm.wrap_schedule(frames, keep, rows, facts).report
+    assert base['fill_m8lo'] == 8 and base['m8lo_removed_fill'] == 8
+
+    def with_row(slot, cls):
+        rr = list(rows)
+        r = list(rr[slot])
+        r[5] = cls
+        rr[slot] = tuple(r)
+        return rm.wrap_schedule(frames, keep, rr, facts).report
+
+    # a FILL slot of a class that is not ACELP-coded would not be counted (the class decides, not the treatment)
+    for cls in ('tcx20', 'hq', 'other', ''):
+        rep = with_row(61, cls)
+        assert (rep['fill_m8lo'], rep['m8lo_removed_fill']) == (7, 8), cls
+    # a role-1 slot of class acelp that the pinned policy concealed (a 'role1_no_donor' on paper) is counted
+    for cls in ('acelp', 'inactive'):
+        assert rows[65][3] == 1 and rows[65][13] == CONCEAL
+        rep = with_row(65, cls)
+        assert (rep['fill_m8lo'], rep['m8lo_removed_fill']) == (9, 8), cls
 
 
 # ----------------------------------------------------------------------------------------------------------------

@@ -55,7 +55,10 @@ def test_B13_dec4_merged_pair_real_margins_11_of_506_groups_lose_their_role1_fil
         if c in lo:
             modes, _ = words(du[i])
             exp_fill += int(sum(1 for s in range(60) if s % 4 == 1 and 0x50 <= int(modes[s]) < 0xa0))
-    assert exp_fill > 0 and rep['m8lo_removed_fill'] == exp_fill
+    assert exp_fill > 0 and rep['m8lo_removed_fill'] == exp_fill == rep['fill_m8lo']
+    # fill_m8lo is what the ungated receiver filled, so a second pass (nothing left to remove) reports the same count
+    again = rm.wrap_schedule(out.frames, out.keep, out.rows, facts)
+    assert again.report['m8lo_removed_fill'] == 0 and again.report['fill_m8lo'] == exp_fill
     assert int(keep.sum() - out.keep.sum()) == exp_fill
     # the 11 groups keep their 15 exact role-0 words each
     for c in lo:

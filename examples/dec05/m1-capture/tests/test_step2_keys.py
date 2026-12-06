@@ -5,9 +5,13 @@ Expected values come from the spec text, the committed fixtures (results/spec-ev
 the Dec-4 development transports skip with a reason when they are not restored; the tests that need nothing else run
 on stubs.
 """
+import dataclasses
+import hashlib
+import re
 import struct
 import sys
 import time
+import types
 from pathlib import Path
 
 import numpy as np
@@ -542,3 +546,235 @@ def test_T17_reader_rejects_a_nan_margin_and_a_wrong_shape(tmp_path):
     m[0] = np.inf
     _write_raw_keys(p, margin5=m, accepted=np.where(np.arange(6) == 0, arrays['choice'] == 0, arrays['accepted']))
     assert np.isinf(keys.read_keys_npz(p).margin5[0])
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# review round 2: normative sentences that no test pinned (ANALYSIS-SPEC 3.4 item 4, 0.1/6.5, 6.2, 6.5)
+# ----------------------------------------------------------------------------------------------------------------
+def mk_rec(counter, choice, alt, m5, m8=None):
+    """A GroupKey whose accepted and rescue fields are computed here by plain Python on the float32 value, not by
+    keys.rescue_rule: the writer and the reader are then tested against a record that satisfies rule LA, so the only
+    fault a test puts in (an alt_choice outside its domain) is the one that is checked."""
+    m5 = np.float32(m5)
+    m8 = m5 if m8 is None else np.float32(m8)
+    accepted = bool(choice == 0 and f32(float(m5)) >= 5.0)
+    rescue = int(choice == -1 and alt >= 1 and f32(float(m5)) >= 5.0)
+    return keys.GroupKey(counter=counter, ks=bytes([counter % 256] * 16), accepted=accepted, choice=choice,
+                         alt_choice=alt, rescue=rescue, margin5=m5, margin8=m8, margin5_f64=float(m5), prov='text',
+                         prev_used=False, t_complete_ns=counter * 1000, flags=(), ncands=6)
+
+
+# ---- 3.4 item 4: margin_all8 = R2['margin'], the solver's own field, never recomputed ----------------------------
+def test_T7_margin8_is_the_solver_field_and_never_recomputed_from_the_columns():
+    # all eight column margins are 20.0 and the solver's field is 3.0: min(column_margin) would give 20.0
+    rec, _ = run(r2_stub(1, [20.0] * 8, margin8=3.0), [0])
+    assert isinstance(rec.margin8, np.float32) and rec.margin8 == np.float32(3.0)
+    assert float(rec.margin5) == 20.0, 'margin5 is still the minimum over columns 0-5'
+    assert rec.accepted is True, 'margin8 never enters the accept test'
+    # the other direction: a field above every column margin
+    rec, _ = run(r2_stub(1, [20.0, 30.0, 25.0, 40.0, 33.0, 22.0, 9.0, 8.0], margin8=37.5), [0])
+    assert rec.margin8 == np.float32(37.5) and float(rec.margin5) == 20.0
+    # a low margin5 with a high margin8 is a margin failure all the same
+    rec, _ = run(r2_stub(1, [4.0] + [60.0] * 7, margin8=55.0), [0])
+    assert float(rec.margin5) == 4.0 and rec.margin8 == np.float32(55.0) and rec.accepted is False
+    # stored as the float32 value of the field (float64 in, float32 out), +inf kept for an idle group
+    rec, _ = run(r2_stub(1, [20.0] * 8, margin8=4.9999999), [0])
+    assert rec.margin8 == np.float32(5.0) and f32(4.9999999) == 5.0
+    idle = dict(ks=np.frombuffer(cand(0), np.uint8), score=float('inf'), margin=float('inf'), provenance='idle',
+                column_margin=[20.0] * 8, alternatives=[])
+    rec = keys.decide_group(idle, DU3, role0_flags=StubAudit({cand(0): 0}), decoder='d')
+    assert np.isposinf(rec.margin8) and float(rec.margin5) == 20.0
+
+
+def test_T17_margin8_that_differs_from_the_column_minimum_reaches_the_file(tmp_path):
+    rec, _ = run(r2_stub(1, [20.0] * 8, margin8=3.0), [0])
+    p = tmp_path / 'k.npz'
+    keys.write_keys_npz(p, [dataclasses.replace(rec, counter=44406000, t_complete_ns=7)])
+    with np.load(p) as z:
+        assert z['margin8'].tolist() == [3.0] and z['margin5'].tolist() == [20.0]
+    t = keys.read_keys_npz(p)
+    assert t.margin8.tolist() == [3.0] and t.margin5.tolist() == [20.0]
+
+
+# ---- 0.1 and 6.5: ACCEPT_MARGIN == 5.0 and NUNITS == 8 are asserted from the imported module ---------------------
+@pytest.fixture
+def fake_frozen(monkeypatch):
+    """install(accept_margin, nunits) puts a stand-in for scripts/group_text_keys.py into sys.modules and gives keys an
+    empty module cache. monkeypatch puts the real module and the real cache back after the test."""
+    def install(accept_margin, nunits):
+        mod = types.ModuleType('group_text_keys')
+        mod.ACCEPT_MARGIN = accept_margin
+        mod.NUNITS = nunits
+        monkeypatch.setitem(sys.modules, 'group_text_keys', mod)
+        monkeypatch.setattr(keys, '_cache', {})
+        return mod
+    return install
+
+
+@pytest.mark.parametrize('accept_margin, nunits', [
+    (2.5, 8), (4.999999, 8), (5.000001, 8), (10.0, 8),        # ACCEPT_MARGIN is not 5.0
+    (5.0, 7), (5.0, 9),                                       # NUNITS is not 8
+    (2.5, 7),                                                 # both
+])
+def test_T20_frozen_constants_other_than_5_and_8_refuse_the_run(fake_frozen, accept_margin, nunits):
+    fake_frozen(accept_margin, nunits)
+    with pytest.raises(Refusal) as e:
+        keys.frozen_module()
+    assert e.value.reasons == ['constants_mismatch'] and e.value.run_level is True
+    assert e.value.detail == {'ACCEPT_MARGIN': accept_margin, 'NUNITS': nunits}
+    assert 'gtk' not in keys._cache, 'a module that fails the assertion is not kept'
+    with pytest.raises(Refusal) as e:
+        keys.accept_margin()
+    assert e.value.reasons == ['constants_mismatch']
+    # rule LA never runs on the wrong threshold: margin5 3.0 would be accepted under 2.5, so it must refuse
+    stub = StubAudit({cand(0): 0})
+    with pytest.raises(Refusal) as e:
+        keys.decide_group(r2_stub(1, [3.0] * 8), DU3, role0_flags=stub, decoder='d')
+    assert e.value.reasons == ['constants_mismatch'] and e.value.run_level is True
+    with pytest.raises(Refusal):
+        keys.margin_passes(3.0)
+    with pytest.raises(Refusal):
+        keys.rescue_rule(-1, 3, 3.0)
+
+
+def test_T20_stand_in_module_with_the_frozen_values_passes_the_assertion(fake_frozen):
+    # the control of the table above: the same stand-in with 5.0 and 8 is accepted, so the refusals there come from the
+    # two constants and from nothing else
+    mod = fake_frozen(5.0, 8)
+    assert keys.frozen_module() is mod and keys._cache['gtk'] is mod
+    assert keys.accept_margin() == 5.0
+    rec = keys.decide_group(r2_stub(1, [5.0] + [9.0] * 7), DU3, role0_flags=StubAudit({cand(0): 0}), decoder='d')
+    assert rec.accepted is True
+
+
+def test_T20_real_frozen_module_is_untouched_after_the_stand_in_tests():
+    gtk = keys.frozen_module()
+    assert gtk.__file__.endswith('group_text_keys.py') and gtk.ACCEPT_MARGIN == 5.0 and gtk.NUNITS == 8
+
+
+# ---- 6.5: the frozen model is pinned by sha256 ------------------------------------------------------------------
+def _pinned_model_sha_of_the_spec():
+    text = S.SPEC.read_text(encoding='ascii')
+    m = re.search(r'\| models/kcbs-text-keys-v1\.npz \| ([0-9a-f]{64}) \|', text)
+    assert m, 'the pin table of 6.5 lists the model'
+    return m.group(1)
+
+
+def test_model_pin_is_the_spec_value_and_the_model_file_has_it():
+    assert keys.MODEL_SHA256 == _pinned_model_sha_of_the_spec() == \
+        'a8bce147e6e51d7f3a2000868b2d01f0604cea92efeb19e109d4f4f1d28f8321'
+    assert hashlib.sha256(keys.MODEL_PATH.read_bytes()).hexdigest() == keys.MODEL_SHA256
+    assert keys.load_model() is not None                      # verify is the default and passes on the real file
+
+
+def test_model_with_another_sha256_is_refused_with_pin_mismatch(tmp_path, monkeypatch):
+    wrong = tmp_path / 'kcbs-text-keys-v1.npz'
+    junk = b'this is not the pinned model'
+    wrong.write_bytes(junk)
+    monkeypatch.setattr(keys, 'MODEL_PATH', wrong)
+    with pytest.raises(Refusal) as e:                         # verify defaults to True
+        keys.load_model()
+    assert e.value.reasons == ['pin_mismatch'] and e.value.run_level is True
+    assert e.value.detail == {'file': 'models/kcbs-text-keys-v1.npz', 'sha256': hashlib.sha256(junk).hexdigest()}
+    with pytest.raises(Refusal) as e:
+        keys.load_model(verify=True)
+    assert e.value.reasons == ['pin_mismatch']
+    # one flipped bit of the real model file is a different model
+    raw = bytearray((keys.REPO_ROOT / 'models' / 'kcbs-text-keys-v1.npz').read_bytes())
+    raw[len(raw) // 2] ^= 1
+    wrong.write_bytes(bytes(raw))
+    with pytest.raises(Refusal) as e:
+        keys.load_model()
+    assert e.value.reasons == ['pin_mismatch'] and e.value.detail['sha256'] == hashlib.sha256(bytes(raw)).hexdigest()
+
+
+# ---- 3.4 item 4 / 3.6: the audit gets the merged units as they are, phase 0, 1, 2 in this order ----------------------
+def test_T7_every_audit_call_gets_the_merged_units_in_phase_order():
+    du3 = ((np.arange(3 * 716).reshape(3, 716) * 7 + np.arange(3).reshape(3, 1) * 31) % 256).astype(np.uint8)
+    assert not np.array_equal(du3, du3[::-1]) and len({du3[p].tobytes() for p in range(3)}) == 3
+    for given in (du3, np.asfortranarray(du3), du3.copy().tolist()):
+        seen = []
+
+        def spy(items, decoder=None):
+            d, k, present = items[0]
+            seen.append(np.array(d, copy=True))
+            return [1] * len(items)                          # every candidate fails: top and five alternatives audited
+
+        keys.decide_group(r2_stub(6, [12.0] * 8), given, role0_flags=spy, decoder='d')
+        assert len(seen) == 6
+        for d in seen:
+            assert d.dtype == np.uint8 and d.shape == (3, 716)
+            for p in range(3):
+                assert d[p].tobytes() == du3[p].tobytes(), 'row p is phase p'
+            assert not np.array_equal(d, du3[::-1])
+
+
+# ---- 6.2: alt_choice is -1 or 1..5 in the writer and in the reader; the bounds 0 and 6 ---------------------------------
+GOOD_ALT = [-1, 1, 2, 3, 4, 5]
+BAD_ALT = [-2, 0, 6, 7, 300]
+
+
+@pytest.mark.parametrize('m5', [1.0, 9.0])
+@pytest.mark.parametrize('alt', BAD_ALT)
+def test_T17_writer_refuses_alt_choice_outside_minus1_and_1_to_5(tmp_path, alt, m5):
+    # accepted and rescue are the rule's values for this record (m5 below and above 5.0), so only the domain is wrong
+    recs = [mk_rec(1, 0, -1, 9.0), mk_rec(2, -1, alt, m5), mk_rec(3, 0, -1, 9.0)]
+    with pytest.raises(ValueError, match=r'alt_choice is -1 or 1\.\.5'):
+        keys.write_keys_npz(tmp_path / 'k.npz', recs)
+    assert not (tmp_path / 'k.npz').exists()
+
+
+@pytest.mark.parametrize('m5', [1.0, 9.0])
+def test_T17_writer_and_reader_accept_every_alt_choice_of_the_domain(tmp_path, m5):
+    recs = [mk_rec(10 + i, -1, alt, m5) for i, alt in enumerate(GOOD_ALT)] + [mk_rec(20, 0, -1, 9.0)]
+    p = tmp_path / 'k.npz'
+    keys.write_keys_npz(p, recs)
+    t = keys.read_keys_npz(p)
+    assert t.alt_choice.tolist() == GOOD_ALT + [-1] and t.anomalies == {}
+    assert t.rescue.tolist() == [int(alt >= 1 and m5 >= 5.0) for alt in GOOD_ALT] + [0]
+
+
+def _write_alt_row(path, alt, m5):
+    """A keys file written without the writer's validation: three rows, the middle one choice -1 with this alt_choice
+    and the rescue the rule gives, so the alt_choice domain is the only thing wrong with it."""
+    arrays = keys.build_keys_arrays([mk_rec(1, 0, -1, 9.0), mk_rec(2, -1, -1, m5), mk_rec(3, 0, -1, 9.0)])
+    arrays['alt_choice'][1] = alt
+    arrays['rescue'][1] = int(alt >= 1 and f32(m5) >= 5.0)
+    detnpz.write_npz(path, arrays)
+
+
+@pytest.mark.parametrize('m5', [1.0, 9.0])
+@pytest.mark.parametrize('alt', BAD_ALT)
+def test_T17_reader_rejects_alt_choice_outside_minus1_and_1_to_5(tmp_path, alt, m5):
+    p = tmp_path / 'k.npz'
+    _write_alt_row(p, alt, m5)
+    with pytest.raises(ValueError, match='alt_choice outside'):
+        keys.read_keys_npz(p)
+
+
+@pytest.mark.parametrize('alt', GOOD_ALT)
+def test_T17_reader_reads_every_alt_choice_of_the_domain(tmp_path, alt):
+    p = tmp_path / 'k.npz'
+    _write_alt_row(p, alt, 9.0)
+    t = keys.read_keys_npz(p)
+    assert int(t.alt_choice[1]) == alt and t.anomalies == {}
+
+
+# ---- 6.2: a rescue is never an accepted group ---------------------------------------------------------------------------
+def test_T17_accepted_list_never_holds_a_rescue_and_rescue_list_never_an_accepted_group(tmp_path):
+    #            counter choice alt  margin5
+    spec = [(100, 0, -1, 30.0),      # accepted
+            (101, 0, -1, 4.0),       # margin failure
+            (102, -1, 2, 9.0),       # rescue
+            (103, -1, 3, 0.04),      # audit failure, alternative passes, margin too low: not a rescue
+            (104, -1, -1, 50.0),     # audit failure, no alternative
+            (105, 0, -1, 5.0),       # exactly 5.0: accepted
+            (106, -1, 5, 5.0)]       # rescue at exactly 5.0
+    p = tmp_path / 'k.npz'
+    keys.write_keys_npz(p, [mk_rec(*row) for row in spec])
+    t = keys.read_keys_npz(p)
+    assert t.accepted_counters() == [100, 105]
+    assert t.rescue_counters() == [102, 106]
+    assert set(t.accepted_counters()).isdisjoint(t.rescue_counters())
+    assert all(type(c) is int for c in t.accepted_counters() + t.rescue_counters())
+    assert [bool(a) for a in t.accepted] == [True, False, False, False, False, True, False]

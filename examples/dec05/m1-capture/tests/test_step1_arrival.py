@@ -12,7 +12,7 @@ import helpers as H
 from conftest import DEV_CELLS, FIXTURES
 from m1lib import arrival as ar
 from m1lib import clock as clk
-from m1lib.constants import KD_MIN_UNITS, KD_PRIOR_NS, OUTLIER_NS
+from m1lib.constants import C_REF, GROUP_MS, KD_MIN_UNITS, KD_PRIOR_NS, OUTLIER_NS, T_REF_MS
 
 WAV = '/data/iq/jl1edu-6140-20261204T220059Z.wav'
 DUMP = '/out/cells/jl1edu-6140-20261204T220059Z/timing/msc.bin'
@@ -138,6 +138,33 @@ def test_T2_read_rules_partial_negative_eof_pread_and_lseek_in_isolation():
     assert ar.parse_strace(lines, WAV, DUMP).tolist() == [1]
 
 
+def _errno_line(name, args, wav, errno='EAGAIN (Resource temporarily unavailable)'):
+    return f'{PID} {name}(3<{wav}>, {args}) = -1 {errno}'
+
+
+def test_T2_a_failed_read_does_not_move_the_file_offset_even_when_the_offset_is_the_maximum():
+    """2.2: read(WAV, ..., n) = r advances the file offset only for r >= 0. The offset after the first read is the largest pos, so a
+    wrongly applied -1 would lower the offset below pos and the second read would then no longer raise pos."""
+    w = H.strace_write(PID, DUMP, 732)
+    lines = [H.strace_open(PID, WAV), H.strace_read(PID, WAV, 2560), _errno_line('read', '""..., 2560', WAV),
+             H.strace_read(PID, WAV, 2560), w]
+    assert ar.parse_strace(lines, WAV, DUMP).tolist() == [(5120 - 44) // 4]
+    # the failed read in front of any successful one changes nothing either
+    lines = [H.strace_open(PID, WAV), _errno_line('read', '""..., 2560', WAV), H.strace_read(PID, WAV, 2560), w]
+    assert ar.parse_strace(lines, WAV, DUMP).tolist() == [(2560 - 44) // 4]
+
+
+def test_T2_a_failed_pread64_contributes_nothing_and_a_failed_lseek_leaves_the_offset_alone():
+    w = H.strace_write(PID, DUMP, 732)
+    # pread64 = -1 at offset 100000 must not count as off + r (= 99999): pos stays at the read
+    lines = [H.strace_open(PID, WAV), H.strace_read(PID, WAV, 2560), _errno_line('pread64', '""..., 4096, 100000', WAV, 'EIO (Input/output error)'), w]
+    assert ar.parse_strace(lines, WAV, DUMP).tolist() == [(2560 - 44) // 4]
+    # lseek = -1 must not set the file offset to -1: the next read still continues from 2560
+    lines = [H.strace_open(PID, WAV), H.strace_read(PID, WAV, 2560), _errno_line('lseek', '0, SEEK_CUR', WAV, 'ESPIPE (Illegal seek)'),
+             H.strace_read(PID, WAV, 2560), w]
+    assert ar.parse_strace(lines, WAV, DUMP).tolist() == [(5120 - 44) // 4]
+
+
 def test_T2_check_E_conditions_each_refuse():
     sp = 1_000_000
     assert ar.check_E([100, 200, 300], sp, 3) == []
@@ -228,6 +255,18 @@ def test_T23_rec_is_max_over_packets_of_the_minimum_record_per_packet():
     # the causal rec(u) places the unit AFTER the rec_min variant: E is non-decreasing in the record index
     E = np.arange(0, 100) * 640
     assert E[r.rec[0]] > E[r.rec_min[0]]
+
+
+def test_T23_rec_takes_the_EARLIEST_copy_of_each_packet_never_the_latest():
+    """2.1: rec_q is the smallest record index among the entries of (c, p, q). Packet 1 carries the maximum: its earliest copy is
+    record 14 while a later copy is record 20, so a rule that took the latest copy would give rec = 20."""
+    prov = _prov({(100, 0, q): [(DUMPFILE, r) for r in recs] for q, recs in enumerate(([10, 12], [14, 20], [9, 11], [13]))})
+    r = ar.unit_records(prov, np.array([100]), np.array([0]), DUMPFILE)
+    assert r.rec.tolist() == [14] and r.rec_min.tolist() == [9]
+    # the order of the entries inside a packet is irrelevant
+    prov = _prov({(100, 0, q): [(DUMPFILE, r) for r in recs] for q, recs in enumerate(([12, 10], [20, 14], [11, 9], [13]))})
+    r = ar.unit_records(prov, np.array([100]), np.array([0]), DUMPFILE)
+    assert r.rec.tolist() == [14] and r.rec_min.tolist() == [9]
 
 
 def test_T23_all_packets_on_one_record_gives_that_record_and_no_multi_record_unit():
@@ -570,3 +609,84 @@ def test_T24_implausible_hull_boundaries_120_s_outside_the_span_are_exact():
         nudged = implausible(start + 1 if side == 'low' else start - 1)      # unit i is now 1 ns beyond the limit
         assert nudged[i]
         assert on_the_limit.sum() > 0 and (~on_the_limit).sum() > 0
+
+
+def test_T24_hull_of_a_multi_segment_K1_map_runs_from_the_first_segment_start_to_the_LAST_segment_end():
+    """2.5: the hull runs from the start of the first segment to the end of the last. A hull that ended with the first segment would
+    drop as implausible every unit more than 120 s after it, which is most of a cell with a break in its first half."""
+    n = 57_600_000
+    rows, _truth, _step_sample, _base = H.synth_rows(n, step_ns=5_000_000)
+    k1 = clk.MapK1.from_rows(rows, n)
+    assert len(k1.segments) == 2
+    sp = k1.spans()
+    assert clk.clock_hull(k1) == (sp[0][0], sp[-1][1]) and sp[-1][1] - sp[0][1] > 500 * 10 ** 9
+    kd, slack = 3_700_000_000, 120 * 10 ** 9
+    c0 = C_REF + ((sp[0][0] - kd) // 10 ** 6 - T_REF_MS) // GROUP_MS
+    counters = c0 + np.arange(0, 1400)                                     # about 1680 s of units over a 1200 s wav
+    phases = np.zeros(len(counters), dtype=np.uint8)
+    pu = ar.place_units(counters=counters, phases=phases, mask=np.zeros(len(counters), bool), t_e=np.zeros(0, np.int64),
+                        kd_ns=kd, clock=k1)
+    t_m = ar.air_ns(counters, phases) + kd
+    assert np.array_equal(pu.implausible, (t_m < sp[0][0] - slack) | (t_m > sp[-1][1] + slack))
+    inside_second_segment = (t_m > sp[0][1] + slack + 10 ** 9) & (t_m < sp[-1][1])
+    assert inside_second_segment.sum() > 100 and not pu.implausible[inside_second_segment].any()
+    assert pu.implausible.any() and (~pu.implausible).any()
+
+
+def test_T24_implausible_is_decided_on_the_MODEL_time_not_on_the_E_based_arrival():
+    """2.5: 'a unit whose model time lies this far outside the hull'. The unit sits 1 ns beyond the limit on the counter-clock model
+    but its E-based arrival (0.1 s earlier, so not an outlier) lies inside it: it is still implausible."""
+    kd, span, slack = 3_700_000_000, 10 ** 11, 120 * 10 ** 9
+    counters = np.arange(44_406_000, 44_406_010)
+    phases = np.zeros(10, dtype=np.uint8)
+    t_m = ar.air_ns(counters, phases) + kd
+    i = 4
+    start = int(t_m[i]) - span - slack - 1                                  # t_m[i] is 1 ns beyond the high limit
+    mask = np.zeros(10, bool)
+    mask[i] = True
+    t_e = np.array([int(t_m[i]) - 100_000_000], dtype=np.int64)             # E-based arrival 0.1 s earlier: inside the limit, not an outlier
+    pu = ar.place_units(counters=counters, phases=phases, mask=mask, t_e=t_e, kd_ns=kd, clock=clk.MapK2(0, start, span, start + span, span))
+    assert pu.tier[i] == 2 and pu.t_a[i] == t_e[0]
+    assert pu.implausible[i]
+
+
+def test_T24_n_multi_record_counts_the_units_whose_entries_name_more_than_one_record(tmp_path):
+    cell, _base, kd, counters, phases, _air = _chain_cell(tmp_path, n_units=30)
+    assert ar.prepare_cell(cell).n_multi_record == 0                        # one record per unit: none
+    prov = dict(cell.provenance)
+    for i in (4, 9, 17):                                                    # a second copy of packet 2 sits in the next record
+        prov[f'{int(counters[i])},{int(phases[i])},2'] = [[DUMPFILE, i], [DUMPFILE, i + 1]]
+    cell.provenance = prov
+    prep = ar.prepare_cell(cell)
+    assert prep.n_multi_record == 3
+    assert ar.finish_cell(prep, ar.KdChoice(kd, 'own', [])).n_multi_record == 3
+
+
+def test_T24_own_kd_is_taken_over_ALL_E_based_units_even_those_that_become_outliers(tmp_path):
+    """2.4: the cell's own Kd is the lower median of K(u) over every unit with a valid E, before the outlier rule; here half of the
+    units are 0.6 s away from the other half (all of them outliers against one of the two medians)."""
+    cell, base, kd, counters, phases, air = _chain_cell(tmp_path, n_units=40)
+    E = air + kd - base
+    E[:20] -= 600_000_000                                                  # half of the units: K is 0.6 s lower
+    cell.E = E
+    cell.n_msc_records = len(E)
+    prep = ar.prepare_cell(cell)
+    assert len(prep.k_ns) == 40 and prep.own_kd_ns == kd - 600_000_000       # lower median of 20 + 20 values is the lower one
+
+
+def test_T24_own_kd_also_counts_the_units_whose_counters_turn_out_to_be_implausible(tmp_path):
+    """2.4: Kd_cell is the lower median over ALL units of U_E(cell), taken before the implausible rule of 2.5 (which needs Kd itself).
+    25 of 40 units carry a counter 100000 groups (about 33 h) away: they are E-based units like any other, their K is huge and
+    they decide the median; filtering them out would leave 15 units, below KD_MIN_UNITS, and no own Kd at all."""
+    cell, base, kd, counters, phases, air = _chain_cell(tmp_path, n_units=40)
+    far_counters = counters.copy()
+    far_counters[:25] = 44_406_000 + 100_000 + np.arange(25)
+    cell.counters = far_counters
+    cell.provenance = {f'{int(c)},{int(p)},{q}': [[DUMPFILE, i]] for i, (c, p) in enumerate(zip(far_counters, phases)) for q in range(4)}
+    cell.E = air + kd - base                                                # E is that of the ORIGINAL counters
+    prep = ar.prepare_cell(cell)
+    assert prep.e_valid, prep.e_reasons
+    air_far = (T_REF_MS + GROUP_MS * (far_counters - C_REF) + 400 * phases.astype(np.int64)) * 10 ** 6
+    k_expect = sorted((air + kd - air_far).tolist())                       # t_E = base + E = air + kd, at one ns per sample
+    assert len(prep.k_ns) == 40 and sorted(prep.k_ns.tolist()) == k_expect
+    assert prep.own_kd_ns == k_expect[19] and prep.own_kd_ns < -10 ** 14    # the lower median is one of the far units

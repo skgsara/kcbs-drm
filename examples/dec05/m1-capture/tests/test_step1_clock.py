@@ -94,6 +94,17 @@ def test_T1_break_threshold_is_strictly_greater_than_1ms(step, expect_break):
     assert (len(k1.segments) == 2) == expect_break
 
 
+def test_T1_break_threshold_is_literally_1_ms_and_a_1p5_ms_step_is_a_break():
+    """The tests above take BREAK_NS from m1lib, so they would follow a changed constant; this one states the 1 ms of 1.5 itself."""
+    assert BREAK_NS == 1_000_000
+    n = 57_600_000
+    rows, _t, step_sample, _b = H.synth_rows(n, step_ns=1_500_000)
+    k1 = clk.MapK1.from_rows(rows, n)
+    assert [b[0] for b in k1.breaks] == [step_sample]
+    rows, _t, step_sample, _b = H.synth_rows(n, step_ns=900_000)                     # 0.9 ms (+- noise 10 us): below 1 ms, no break
+    assert clk.MapK1.from_rows(rows, n).breaks == []
+
+
 def test_T1_k2_equals_float_slope_map_to_1us_and_exact_integer_formula():
     fs, fns, ls_, lns = 2880, 1_796_421_660_503_163_604, 57_599_760, 1_796_422_860_437_443_745      # receipt of 2.9
     k2 = clk.MapK2(fs, fns, ls_, lns, 57_600_000)
@@ -151,6 +162,39 @@ def test_T1_anchor_levels_use_the_lower_median_and_nearest_packet_tie_rule():
     rows = [(a, 360, base + a * 10 ** 9 // 48000 + 111), (b - 2, 360, base + (b - 2) * 10 ** 9 // 48000 + 999)]
     seg = clk.MapK1.from_rows(rows, 300_000).segments[0]
     assert seg.ls[1] == base + 999
+
+
+@pytest.mark.parametrize('l1,l2,l3', [(1000, 3000, 2000), (3000, 1000, 2000)])
+def test_T1_anchor_median_window_includes_packets_exactly_96000_samples_away(l1, l2, l3):
+    """1.5: the anchor level is the lower median over the packets with abs(s - x) <= MEDIAN_HALF_SAMPLES (inclusive). The packets
+    at x - 96000 (level l1) and x + 96000 (level l2) sit exactly on the boundary; in each of the two orders a window that dropped
+    its left or its right end would move the median (to 1000 for the first order or the second respectively)."""
+    base = 1_796_000_000_000_000_000
+    n = lambda s: s * 10 ** 9 // 48000
+    rows = [(0, 360, base + n(0) + 50), (96_000, 360, base + n(96_000) + l1), (192_000, 360, base + n(192_000) + l3),
+            (288_000, 360, base + n(288_000) + l2), (384_000, 360, base + n(384_000) + 50)]
+    seg = clk.MapK1.from_rows(rows, 400_000).segments[0]
+    assert seg.xs == [0, 192_000, 384_000]
+    assert seg.ls[1] == base + sorted([l1, l2, l3])[1]          # all three packets are inside abs(s - x) <= 96000
+    # one sample further out and a packet leaves the window: the median of the remaining two (lower) is the smaller level
+    rows = [(0, 360, base + n(0) + 50), (95_999, 360, base + n(95_999) + 3000), (192_000, 360, base + n(192_000) + 2000),
+            (288_001, 360, base + n(288_001) + 1000), (384_000, 360, base + n(384_000) + 50)]
+    assert clk.MapK1.from_rows(rows, 400_000).segments[0].ls[1] == base + 2000          # only the packet on x itself is inside
+
+
+def test_T1_anchors_are_the_multiples_strictly_between_the_first_and_the_last_packet_of_a_segment():
+    """1.5: the anchors are f_j, the multiples of ANCHOR_SAMPLES strictly between f_j and e_j, and e_j: no duplicate anchor when the
+    last (or the first) packet of the segment sits on a multiple."""
+    base = 1_796_000_000_000_000_000
+    n = lambda s: s * 10 ** 9 // 48000
+    rows = [(s, 360, base + n(s) + 100) for s in (0, 100_000, 192_000, 300_000, 384_000)]
+    assert clk.MapK1.from_rows(rows, 390_000).segments[0].xs == [0, 192_000, 384_000]            # last packet on 2 x 192000
+    rows = [(s, 360, base + n(s) + 100) for s in (192_000, 250_000, 384_000, 420_000)]            # first packet on a multiple
+    assert clk.MapK1.from_rows(rows, 430_000).segments[0].xs == [192_000, 384_000, 420_000]
+    rows = [(s, 360, base + n(s) + 100) for s in (10, 100_000, 192_001)]                          # multiple 192000 below the last packet
+    assert clk.MapK1.from_rows(rows, 200_000).segments[0].xs == [10, 192_000, 192_001]
+    rows = [(s, 360, base + n(s) + 100) for s in (10, 100_000, 191_999)]                          # last packet below the multiple
+    assert clk.MapK1.from_rows(rows, 200_000).segments[0].xs == [10, 191_999]
 
 
 def test_T1_map_many_equals_scalar_map_on_a_two_segment_map():
@@ -234,6 +278,31 @@ def test_T1_v4_refusals_each_falls_back_to_the_receipt_linear_map():
     assert clk.validate_timing_rows([], n) == (False, ['no_rows'])
 
 
+def _stamped_rows(n_rows, first_stamped, step=240, base=1_796_000_000_000_000_000):
+    return [(i * step, step, (base + (i * step) * 10 ** 9 // 48000) if i >= first_stamped else None) for i in range(n_rows)]
+
+
+def test_T1_V4_99_percent_boundary_is_inclusive():
+    """1.2 V4: at least 99 percent of the rows are timestamped. 99 of 100 passes, 98 of 100 fails."""
+    ok, reasons = clk.validate_timing_rows(_stamped_rows(100, 1), 100 * 240)
+    assert ok and reasons == []
+    ok, reasons = clk.validate_timing_rows(_stamped_rows(100, 2), 100 * 240)
+    assert not ok and reasons == ['timestamped_below_99_percent']
+    ok, reasons = clk.validate_timing_rows(_stamped_rows(1000, 10), 1000 * 240)               # 990 of 1000
+    assert ok and reasons == []
+    ok, reasons = clk.validate_timing_rows(_stamped_rows(1000, 11), 1000 * 240)               # 989 of 1000
+    assert not ok and reasons == ['timestamped_below_99_percent']
+
+
+def test_T1_V4_equal_timestamps_in_one_segment_are_not_strictly_increasing():
+    base = 1_796_000_000_000_000_000
+    rows = [(0, 1, base), (1, 1, base + 20833), (2, 1, base + 20833), (3, 1, base + 62499)]     # packet 3 repeats packet 2's time
+    ok, reasons = clk.validate_timing_rows(rows, 4)
+    assert not ok and reasons == ['timestamps_not_increasing_in_segment']
+    rows = [(0, 1, base), (1, 1, base + 20833), (2, 1, base + 20834), (3, 1, base + 62499)]     # strictly increasing by 1 ns: fine
+    assert clk.validate_timing_rows(rows, 4) == (True, [])
+
+
 def test_T1_receipt_with_a_clock_jump_and_no_csv_has_no_map_only_tier_a3():
     n = 100_000
     sel = clk.select_clock_map(receipt=_receipt(n, jump=BREAK_NS), rows=None, stamp='20261204T220059Z', wav_sample_pairs=n)
@@ -258,6 +327,27 @@ def test_T1_no_receipt_cell_gets_k3_from_the_stamp_and_never_arrival():
 
 
 # ================================================================================================================= T3
+
+def test_T3_constants_table_of_0_2_is_literal():
+    """0.2: the constants table is normative. The values are written out here, not imported from the module under test twice."""
+    from fractions import Fraction
+    from m1lib import constants as K
+    table = {'T_REF_MS': 1795934381232, 'C_REF': 44000000, 'W_MS': 300000, 'D_MS': 4000, 'LAMBDA_MS': 0,
+             'LAMBDA_SENS_MS': (0, 500, 1000), 'S1_MS': 150, 'KD_PRIOR_S': 3.72, 'KD_MIN_UNITS': 20, 'KD_BAND_S': 0.40,
+             'SPREAD_MAX_S': 0.10, 'OUTLIER_S': 0.25, 'BREAK_NS': 1000000, 'ANCHOR_SAMPLES': 192000,
+             'MEDIAN_HALF_SAMPLES': 96000, 'COVER_LEAD_S': 0.8, 'COVER_TAIL_S': 0.8, 'CELL_WALL_LIMIT_S': 900,
+             'BLOCK_WALL_LIMIT_S': 10800, 'GUARD_S': 10, 'IMPLAUSIBLE_SLACK_S': 120}
+    for name, value in table.items():
+        assert getattr(K, name) == value and type(getattr(K, name)) is type(value), name
+    assert K.GROUP_MS == 1200 and K.PHASE_MS == 400 and K.COUNTERS_PER_WINDOW == 250
+    # the integer-ns forms are exactly the table values in ns (decimal fractions taken as exact rationals, no float rounding)
+    ns = lambda x: int(Fraction(str(x)) * 10 ** 9)
+    assert K.D_NS == K.D_MS * 10 ** 6 == 4_000_000_000 and K.S1_NS == 150_000_000
+    assert K.KD_PRIOR_NS == ns(3.72) == 3_720_000_000 and K.OUTLIER_NS == ns(0.25) == 250_000_000
+    assert K.COVER_LEAD_NS == ns(0.8) == 800_000_000 and K.COVER_TAIL_NS == ns(0.8) == 800_000_000
+    assert K.IMPLAUSIBLE_SLACK_NS == 120 * 10 ** 9
+    assert K.SAMPLE_RATE_HZ == 48000 and K.WAV_HEADER_BYTES == 44 and K.DU_BYTES == 716 and K.RECORD_BYTES == 732
+
 
 def test_T3_counter_clock_integer_ms_known_values():
     assert clk.counter_time_ms(44_000_000) == 1_795_934_381_232                      # T_REF_MS

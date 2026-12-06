@@ -300,6 +300,43 @@ def test_T27_missing_column_mixed_rx_is_refused_by_the_reader(tmp_path):
     assert b.refusal().reasons == ['margin8_missing', 'missing_column_rescue', 'missing_column_mixed_rx']
 
 
+def test_T27_window_ms_and_edge_are_required_columns_only_when_labels_json_exists(tmp_path):
+    # ROLE1-TRUTH-SPEC 3.1: counter, prov, rescue and mixed_rx always; window_ms and edge when labels_<kHz>.json exists
+    b = Block(tmp_path)
+    assert interface.groups_required_for(b.dir, 6140) == ('counter', 'prov', 'rescue', 'mixed_rx')
+    b.rewrite_groups(drop=('window_ms', 'edge'))
+    assert b.read().keys.n == 552, 'no labels file: a groups file without window_ms and edge is read'
+    (b.dir / 'labels_6140.json').write_text('{}\n', encoding='ascii')          # its content is read by T8, not here
+    assert interface.groups_required_for(b.dir, 6140) == ('counter', 'prov', 'rescue', 'mixed_rx', 'window_ms', 'edge')
+    e = b.refusal()
+    assert e.reasons == ['missing_column_window_ms', 'missing_column_edge'] and e.run_level is False
+    assert e.detail['file'] == 'groups_6140.csv'
+    # each column on its own
+    for keep, reasons in (('window_ms', ['missing_column_edge']), ('edge', ['missing_column_window_ms'])):
+        c = Block(tmp_path, name='only_' + keep)
+        c.rewrite_groups(drop=tuple(x for x in ('window_ms', 'edge') if x != keep))
+        (c.dir / 'labels_6140.json').write_text('{}\n', encoding='ascii')
+        assert c.refusal().reasons == reasons
+    # the columns present: read as usual with the labels file there
+    d = Block(tmp_path, name='full')
+    (d.dir / 'labels_6140.json').write_text('{}\n', encoding='ascii')
+    assert d.read().keys.n == 552
+    # the labels file of another frequency does not count; the column check is of the frequency read
+    f = Block(tmp_path, name='other_khz')
+    f.rewrite_groups(drop=('window_ms', 'edge'))
+    (f.dir / 'labels_3205.json').write_text('{}\n', encoding='ascii')
+    assert f.read().keys.n == 552
+    # reasons of the always-required columns come first, then the conditional ones, with the keys file reasons before
+    g = Block(tmp_path, name='all')
+    g.rewrite_groups(drop=('mixed_rx', 'window_ms', 'edge'))
+    (g.dir / 'labels_6140.json').write_text('{}\n', encoding='ascii')
+    g.rewrite_keys(margin8=None)
+    assert g.refusal().reasons == ['margin8_missing', 'missing_column_mixed_rx', 'missing_column_window_ms',
+                                   'missing_column_edge']
+    # an explicit list from the caller is honoured as it is
+    assert g.refusal(groups_required=('counter',)).reasons == ['margin8_missing']
+
+
 # ----------------------------------------------------------------------------------------------------------------
 # TS12 - rescue rule LA and the keys fields (fixture rescue_cases.json, keys_dec4merged.csv)
 # ----------------------------------------------------------------------------------------------------------------
