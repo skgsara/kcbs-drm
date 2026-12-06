@@ -86,7 +86,7 @@ docs/consult/. Mythos's advice is input; I decide.
 - **Registered block 2 (`20261206T204500Z`, 2026-12-06 20:45 to 23:55 UTC).** Placed by the owner on the time-of-day reading of the
   frozen scout rule (`placement-block2-2026-12-06.md`). The session that wrote this brief records it from its own container
   and the owner authorised packing it to the orphan branch `data-dec06-m1-block2` like block 1. **Do not connect to the
-  receivers between 20:40 and 00:05 UTC on 2026-12-06 from another container.** BLOCK2-STATUS-TO-FILL-AT-END-OF-NIGHT
+  receivers between 20:40 and 00:05 UTC on 2026-12-06 from another container.** **Status at 19:35 UTC on 2026-12-06: not started yet; the waiter is armed (18:55) and the four record loops start at 20:45:00Z.** The outcome (recorded or not, coverage, packed, branch head) is written to `results/session/block-20261206T204500Z-record.md` and into this paragraph at the end of the night. If this paragraph still says "not started yet", the earlier session did not get to finish: look at `recorded-blocks.txt` (a second line means it started) and `git ls-remote --heads origin data-dec06-m1-block2` (it exists only if packed and pushed).
 - **Block 3 (`20261207T085500Z`, 2026-12-07 08:55 to 14:55 UTC), decided by the owner ("Both")**, because under owner decision
   A2 (ANALYSIS-SPEC 4.9 items 0 and 2: session = UTC date of block start, night = distinct UTC date) blocks 1 and 2 are **one
   session**. A second night counts for a frequency only if its frequency-block is analysed valid and not partial; the programme
