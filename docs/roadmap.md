@@ -40,7 +40,7 @@ whole pre-fixed capture blocks that are analysed only after the analysis pieces 
 | Protocol, capture plan, three analysis specs (ANALYSIS, ROLE1-TRUTH, LISTEN-SESSION) | protocol frozen; the three specs are WIP, to be frozen by one commit (numbered spec issues are collected in the review records) |
 | Scout (4 rounds, 40 minutes, development data) | **done**: round 3 (08:30 UTC) and round 2 (20:40 UTC) open on 6140 kHz, rounds 1 and 4 (18:00 and 15:45 UTC) closed; placement notes in `examples/dec05/m1-capture/results/` |
 | Registered block 1, 2026-12-06 08:55 to 14:55 UTC | **recorded** (JL1EDU about 89 to 90 %, Edogawa about 86.5 % of the planned time); raw IQ on branch `data-dec06-m1-block1`; not decoded |
-| Registered block 2, 2026-12-06 20:45 to 23:55 UTC (placed by the time-of-day reading of the scout rule, owner decision) | planned for the night of 2026-12-06; its outcome and the pack are in the next-session brief |
+| Registered block 2, 2026-12-06 20:45 to 23:55 UTC (placed by the time-of-day reading of the scout rule, owner decision) | **recorded** (JL1EDU 98.8 to 98.9 %, Edogawa 97.8 to 97.9 % of the 11,400 s); raw IQ on branch `data-dec06-m1-block2`; not decoded; record in `examples/dec05/m1-capture/results/session/block-20261206T204500Z-record.md` |
 | Registered block 3, 2026-12-07 08:55 to 14:55 UTC (owner decision "Both") | planned; needed because under owner decision A2 blocks 1 and 2 are one session (same UTC date) and condition 5 needs two |
 | Stage 2: analysis pieces | accepted by independent re-verification and committed: steps 1 to 3 (clock, arrival, merge, context, keys, `receiver_m8.py`), 4a (taxonomy, three numbers, coverage rows), 4b (drift log, checks C1 to C13), 6 (`role1_audit.py`), 7 (orchestrator pieces X1a to X1c). 4c (replay glue, Dec-4 dry run) and 8a (LISTEN generator, phase select) were accepted the same evening. Not started: 5a (driver `analyze_block.py`, `report.json`, refusals), 5b (session manifest, aggregation), the rest of step 8 (render, kit, score) |
 | Freeze commit | after the build: settle the numbered spec issues as text changes, pin script, then Amendment 1 (gate values) before any registered render |
@@ -69,7 +69,7 @@ better, 1.0 = clean) is the speech scale.
 
 > **M1 protocol FROZEN + blind re-listen (owner sign-off, 2026-12-05).** The M1 protocol is frozen:
 > [`M1-protocol-2026-12-05.md`](M1-protocol-2026-12-05.md) (owner signed off 2026-12-05). The registered
-> capture is under way: the scout is finished, block 1 was recorded on 2026-12-06, block 2 follows that night and block 3 on 2026-12-07;
+> capture is under way: the scout is finished, blocks 1 and 2 were recorded on 2026-12-06 and block 3 follows on 2026-12-07;
 > nothing registered has been decoded or listened to. It fixes M1 as a **live receiver at a 3-5 s playout
 > latency**, reports coverage as three numbers
 > per class (received, keyed|received, committed|keyed), and -- because the owner's blind re-listen showed both

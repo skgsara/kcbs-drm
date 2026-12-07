@@ -83,21 +83,27 @@ docs/consult/. Mythos's advice is input; I decide.
   `data-dec06-m1-block1`** (head `71d8721533adc6ac9f6e5095402b9acac3c38e3e`, 308 cells, lossless FLAC, about 11.1 GB; the
   GitHub tree equals the stage manifests path by path and size by size, and three cells were fetched back and restored
   byte for byte). Nothing from it has been decoded.
-- **Registered block 2 (`20261206T204500Z`, 2026-12-06 20:45 to 23:55 UTC).** Placed by the owner on the time-of-day reading of the
-  frozen scout rule (`placement-block2-2026-12-06.md`). The session that wrote this brief records it from its own container
-  and the owner authorised packing it to the orphan branch `data-dec06-m1-block2` like block 1. **Do not connect to the
-  receivers between 20:40 and 00:05 UTC on 2026-12-06 from another container.** BLOCK2-STATUS-TO-FILL-AT-END-OF-NIGHT
+- **Registered block 2 (`20261206T204500Z`, 2026-12-06 20:45 to 23:55 UTC)** recorded and pushed. Placed by the owner on the
+  time-of-day reading of the frozen scout rule (`placement-block2-2026-12-06.md`). The four loops started at 20:45:12Z, ran to the
+  end without a restart or a relaunch (the watcher was re-armed once, at 22:45Z), and the owner's go-ahead covered the pack:
+  JL1EDU 6140 / 3205 kHz recorded 11,268.6 / 11,269.6 s (98.8 / 98.9 %) and Edogawa 6140 / 3205 kHz 11,147.8 / 11,156.5 s
+  (97.8 / 97.9 %) of the 11,400 s planned; both Edogawa channels were out 21:03:07Z to about 21:05:23Z, and every channel has a
+  hole of about 10 s at each 20-minute boundary. Record: `examples/dec05/m1-capture/results/session/block-20261206T204500Z-record.md`.
+  **Raw IQ is on the orphan branch `data-dec06-m1-block2`** (head `6363d19dd634eb599b69d212f5559d9aa443a1de`, 56 cells, 167 FLAC
+  parts, 6,502,765,691 bytes; two independent verifiers checked the whole tree against the manifests and restored four cells byte
+  for byte; the other cells' FLAC hashes were not re-checked). Nothing from it has been decoded or listened to. Under owner
+  decision A2 blocks 1 and 2 are **one session** (same UTC date). Disk for the analysis: about 6.5 GB of FLAC plus about 8.6 GB of WAV.
 - **Block 3 (`20261207T085500Z`, 2026-12-07 08:55 to 14:55 UTC), decided by the owner ("Both")**, because under owner decision
   A2 (ANALYSIS-SPEC 4.9 items 0 and 2: session = UTC date of block start, night = distinct UTC date) blocks 1 and 2 are **one
   session**. A second night counts for a frequency only if its frequency-block is analysed valid and not partial; the programme
   counts (at least 3, at least one TCX-heavy and one HQ-heavy) are summed per frequency over the measured blocks and need not
   occur in both sessions. Note: `results/placement-block3-2026-12-07.md`. **Exactly one session arms block 3: the session
-  that reads this brief. The earlier session, which records block 2, will not arm it.** If you cannot tell whether another
+  that reads this brief. The session that wrote this brief recorded block 2 and has stopped; it will not arm block 3.** If you cannot tell whether another
   session is also arming it, ask me first (two containers would double-connect to the same receivers).
   - Approval: the owner's "Both" decision covers block 3 and its connections to the two sites. The first connection to a receiver
     is the block's own, at START; make no earlier probe.
   - Before arming (no connection needed): `cat examples/dec05/m1-capture/results/session/recorded-blocks.txt` shows the block 1
-    line (and block 2's if it was recorded); `work/venv-rec/bin/python -I -c "import websockets.sync.client"` runs clean and
+    line and block 2's line (two lines in all, both committed); `work/venv-rec/bin/python -I -c "import websockets.sync.client"` runs clean and
     `work/ext/ka9q_ubersdr/clients/python/pcm_v4.py` exists; `sha256sum examples/dec03/capture/amend3/record_loop_grid.sh` equals
     its line in `examples/dec03/capture/amend3/MANIFEST.sha256`; `df -BG --output=avail work | tail -1` shows at least 27 G
     (16.5 GB raw plus the watcher's 10 GB floor); the environment allows `ubersdr.jl1edu.freeddns.org` and
@@ -216,11 +222,12 @@ contact with an upstream maintainer and the contents of the first upstream chang
 - `pack_block.py` needs `work/dec04-pack/restore.py` (sha256 `9361b3db55b2e099a3e81db4255fcd752e4534328eb7f8923974364eac71afa5`).
   The same file is the top-level `restore.py` of `data-dec06-m1-block1` and of `data-dec04-capture`: copy one of them there.
 - Block raw IQ for the analysis. Fetch only `data-dec06-m1-block1` by name (partial). For each cell directory `<block_id>/<cell>/`
-  of its tree (list one level at a time, never recursively): `sha256sum -c MANIFEST.sha256`, then
+  of its tree (list one level at a time, never recursively, and with plain `git ls-tree`, **not `-l`**: in a `blob:none` clone `-l` downloads every
+  blob it lists to learn the sizes, and one verifier pulled 4 GB that way; take sizes from the GitHub trees API if you need them): `sha256sum -c MANIFEST.sha256`, then
   `python restore.py <block_id>/<cell> <cell>.wav`, `gunzip -c <block_id>/<cell>/timing.csv.gz > <cell>.wav.timing.csv` and
   `cp <block_id>/<cell>/receipt.json <cell>.wav.json`, into `work/m1-blocks/<block_id>/`; recreate `start_end.txt` there from `block.json`:
   `printf 'start_utc=%s\nend_utc=%s\nend_hhmm=%s\n'` with the three values of `block.json["start_end"]` (three lines, one trailing newline). The branches
-  `data-dec06-m1-block2` and `data-dec07-m1-block3` follow the same layout if they exist (`git ls-remote --heads origin`). Disk: block 1 is about 11.1 GB of FLAC plus about 14.8 GB of WAV (peak about 26 GB); restore cell by cell and
+  `data-dec06-m1-block2` (it exists) and `data-dec07-m1-block3` (if block 3 was recorded and I approved the push) follow the same layout (`git ls-remote --heads origin`). Disk: block 1 is about 11.1 GB of FLAC plus about 14.8 GB of WAV (peak about 26 GB); restore cell by cell and
   delete the fetched copy afterwards (a large `rm -rf` under the workspace may need my say-so, see below). The branch README
   has the same three commands.
 - Never run a plain `git fetch origin`.
@@ -250,4 +257,4 @@ contact with an upstream maintainer and the contents of the first upstream chang
   frozen), `examples/dec04`, `examples/dec05/music`, `examples/dec05/reflabel`. Core receiver and solvers: `scripts/`, `core/`.
 - Mythos consults and replies: `docs/consult/`. Upstream desk study: `docs/upstream-hosts-2026-12-05.md`.
 
-Last updated: 2026-12-06 18:15 UTC (before block 2 started; the placeholders above are filled at the end of the night).
+Last updated: 2026-12-07 00:30 UTC (block 2 recorded, packed, pushed and verified; build lanes stopped; nothing frozen; block 3 not yet armed).
