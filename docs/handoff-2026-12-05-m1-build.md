@@ -216,3 +216,21 @@ Written after the sections above. Nothing here changes a registered result; no s
   still in `work/m1-blocks/20261206T085500Z/` for the analysis.
 - **Committed:** the step 4b builder snapshot (drift log, checks C1 to C13) as "WIP (unreviewed)", commit 998ff8fe; its independent
   verification has not reported yet.
+
+## Addendum 2026-12-07, 00:30 UTC: block 2 recorded and pushed; wrap-up
+
+- **Block 2 (`20261206T204500Z`, 20:45 to 23:55 UTC) recorded.** The four loops started at 20:45:12Z and ran to the end without a restart
+  (watcher re-armed once at 22:45Z, `DONE` at 23:56:45Z). Recorded seconds of 11,400: JL1EDU 6140 / 3205 kHz 11,268.6 / 11,269.6 (98.8 / 98.9 %),
+  Edogawa 6140 / 3205 kHz 11,147.8 / 11,156.5 (97.8 / 97.9 %); both Edogawa channels were out 21:03:07Z to about 21:05:23Z. 56 cells, all closed.
+  Build workers stayed paused for the whole block (owner decision). Record: `results/session/block-20261206T204500Z-record.md`.
+- **Packed and pushed with the owner's go-ahead ("Yes, same as block 1"):** `pack_block.py --final` (2 min), then `push_stage.py` in 16 batches
+  to the orphan branch `data-dec06-m1-block2`, head `6363d19dd634eb599b69d212f5559d9aa443a1de`, 396 files, 167 FLAC parts, 6,502,765,691 bytes.
+  Two independent read-only verifiers (workflow `wf_6d9feafe-7c3`): the whole tree matches the manifests, `receipt.json` equals the recorder's
+  receipt in all 56 cells, four cells restored byte for byte. Not re-checked: the FLAC hashes of the other 52 cells. Lesson: `git ls-tree -l` in a
+  `blob:none` clone downloads every blob it lists (a verifier pulled 4 GB by mistake); list with plain `git ls-tree`.
+  `work/data-dec06-m1-block2` still holds the local stage (`.git` only, about 6.5 GB); the raw IQ of both blocks is still in `work/m1-blocks/`.
+- **Wrap-up (owner request, 2026-12-06 about 17:50 UTC):** README, roadmap and the next-session brief
+  (`docs/next-session-2026-12-06.md`, with the paste-able prompt) are updated and merged to `main`. The build lanes were not resumed: units 5a, 5b
+  and 8b to 8d are for the next session, as are block 3 (2026-12-07 08:55 to 14:55 UTC, one session arms it), the freeze commit, the pilot and
+  stage 3. Blocks 1 and 2 are one session under owner decision A2.
+
