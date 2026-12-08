@@ -28,6 +28,7 @@ M1 = Path(__file__).resolve().parents[1]
 REPO = M1.parents[2]
 FIXTURES = M1 / 'results' / 'spec-evidence' / 'analysis'
 DEV_INPUTS_PATH = FIXTURES / 'dev_inputs.json'
+CANONICAL_REPO_ROOT = '/home/user/kcbs-drm'
 
 PAIR = ('jl1edu-6140-20261204T220059Z', 'edo-6140-20261204T220757Z')
 FIVE = ('jl1edu-6140-20261204T220059Z', 'edo-6140-20261204T220757Z', 'edo-6140-20261204T214752Z',
@@ -124,10 +125,35 @@ class InputCheck:
         return '; '.join(lines)
 
 
+def _provenance_matches_canonical(path, repo_root, stem, expected_sha):
+    """Accept provenance.json whose sole difference from dev_inputs.json is the absolute checkout path before
+    /work/reflabel/keyed/<stem>/rx/rf/msc.bin."""
+    repo_root = Path(repo_root).resolve()
+    repo_str = str(repo_root)
+    if repo_str == CANONICAL_REPO_ROOT:
+        return False
+    expected_msc = str((repo_root / 'work' / 'reflabel' / 'keyed' / stem / 'rx' / 'rf' / 'msc.bin').resolve())
+    try:
+        raw = path.read_bytes()
+        doc = json.loads(raw.decode('utf-8'))
+    except (OSError, UnicodeDecodeError, ValueError):
+        return False
+    if not isinstance(doc, dict):
+        return False
+    for entries in doc.values():
+        if not isinstance(entries, list):
+            return False
+        for item in entries:
+            if not (isinstance(item, list) and len(item) == 2 and item[0] == expected_msc):
+                return False
+    return contract.sha256_bytes(raw.replace(repo_str.encode('utf-8'), CANONICAL_REPO_ROOT.encode('utf-8'))) == expected_sha
+
+
 def check_inputs(stems, *, repo=None, dev_inputs=None, hash_file=contract.sha256_file):
     """Check every input file of the cells in stems against dev_inputs.json: present, the wav of the listed size, the sha256 equal.
     Nothing is read that is not listed; a missing file is recorded and the others are still checked."""
     cells = dev_inputs if dev_inputs is not None else load_dev_inputs()
+    repo_root = repo or REPO
     out = InputCheck(tuple(stems))
     for stem in stems:
         entry = cells.get(stem)
@@ -144,6 +170,9 @@ def check_inputs(stems, *, repo=None, dev_inputs=None, hash_file=contract.sha256
             got = hash_file(path)
             out.checked += 1
             if got != entry[SHA_KEY[kind]]:
+                if kind == 'provenance_json' and hash_file is contract.sha256_file and _provenance_matches_canonical(
+                        path, repo_root, stem, entry[SHA_KEY[kind]]):
+                    continue
                 out.mismatched.append((stem, kind, str(path), entry[SHA_KEY[kind]], got))
     return out
 
