@@ -27,6 +27,7 @@ from m1lib import listen_inputs as LI
 from m1lib import listen_kit as LK
 from m1lib import listen_pins as LP
 from m1lib import listen_render as LR
+from m1lib import listen_score as LSC
 from m1lib import listen_select as LS
 
 HERE = Path(__file__).resolve().parent
@@ -297,6 +298,55 @@ def run_kit(repo_root, work_dir, custody_path=None, *, session_name='m1', attemp
     return K.EXIT_OK
 
 
+def run_score(key_path, answers_path, out_dir, *, selection_path=None, custody_path=None,
+              repo_root=DEFAULT_REPO_ROOT, trial_order_path=None, out_root=None,
+              role1_dir=None, publish_dir=None, pilot=False, check_git=True,
+              allow_published=False, update_custody=False, no_publish=False,
+              music_qualified_by_freq=None, out=print):
+    """Phase score (11.1-11.8, 13.3 --pilot). Returns exit code."""
+    out('LISTEN generator, phase score%s (%s)' % (' --pilot' if pilot else '', K.SPEC_NAME))
+    for line in K.constants_lines() + LP.extra_constants_lines():
+        out(line)
+    try:
+        if pilot:
+            res = LSC.score_pilot(
+                key_path, answers_path, out_dir=out_dir, trial_order_path=trial_order_path,
+            )
+        else:
+            pub_dir = publish_dir if publish_dir is not None else (None if no_publish else out_dir)
+            res = LSC.score_session(
+                key_path, answers_path, out_dir,
+                selection_path=selection_path,
+                custody_path=custody_path,
+                repo_root=repo_root,
+                trial_order_path=trial_order_path,
+                out_root=out_root,
+                role1_dir=role1_dir,
+                publish_dir=pub_dir,
+                check_git=check_git,
+                allow_published=allow_published,
+                update_custody=update_custody,
+                music_qualified_by_freq=music_qualified_by_freq,
+            )
+    except (contract.Refusal, LS.BuildCheckFailed, FileNotFoundError) as r:
+        if isinstance(r, LS.BuildCheckFailed):
+            out(str(r))
+        elif isinstance(r, contract.Refusal):
+            out('REFUSED (run level) %s %s' % (','.join(r.reasons), _fmt(r.detail)))
+        else:
+            out('REFUSED (run level) missing_file %s' % _fmt({'error': str(r)}))
+        out('nothing is scored for the owner')
+        return K.EXIT_REFUSAL
+
+    for line in res['report_text'].rstrip('\n').splitlines():
+        out(line)
+    if res.get('result_path'):
+        out('written: %s (sha256 %s)' % (res['result_path'], res['result_sha256']))
+    if res.get('published_paths'):
+        out('published: %s' % ', '.join(res['published_paths']))
+    return K.EXIT_OK
+
+
 def _common_select_args(ap):
     ap.add_argument('--out-root', required=True, help='OUTROOT: the replay output tree, OUTROOT/<block_id>/report.json and files')
     ap.add_argument('--work', required=True, help='the session work directory (untracked): selection.json goes to WORK/_internal/')
@@ -341,6 +391,24 @@ def _args_kit(ap):
     ap.add_argument('--cache-dir', default=None, help='optional untracked cache dir for pilot panel rendering')
 
 
+def _args_score(ap):
+    ap.add_argument('--key', required=True, help='path to sealed key.json (or pilot-key.json when --pilot)')
+    ap.add_argument('--answers', required=True, help='path to answers CSV written by listener')
+    ap.add_argument('--out', required=True, help='output directory for listen-result.json (or pilot-result.json)')
+    ap.add_argument('--selection', default=None, help='path to selection.json (default: sibling of key.json)')
+    ap.add_argument('--custody', default=None, help='custody.json path (default: results/listen/custody.json of the repository)')
+    ap.add_argument('--repo-root', default=str(DEFAULT_REPO_ROOT))
+    ap.add_argument('--trial-order', default=None, help='optional explicit trial-order.json path to verify B17')
+    ap.add_argument('--out-root', default=None, help='optional OUTROOT for music_qualified readout from replay')
+    ap.add_argument('--role1-dir', default=None, help='optional ROLE1OUT dir containing role1_truth_<kHz>.json')
+    ap.add_argument('--publish-dir', default=None, help='optional publication directory for key/selection after VALID')
+    ap.add_argument('--no-publish', action='store_true', help='write listen-result.json to --out without publishing key/selection')
+    ap.add_argument('--pilot', action='store_true', help='score section 13.3 pilot sitting (no verdict)')
+    ap.add_argument('--no-git-custody', action='store_true', help='skip git commit verification (unit/offline checks only)')
+    ap.add_argument('--allow-published', action='store_true', help='allow re-scoring when key/selection were already published after VALID')
+    ap.add_argument('--update-custody', action='store_true', help='update custody.json with scoring hashes and disposition metadata')
+
+
 def _run_select_args(a, measure=None, out=print, **extra):
     return run_select(
         a.repo_root, a.out_root, a.work, a.custody,
@@ -379,10 +447,31 @@ def _run_kit_args(a, measure=None, out=print, **extra):
     )
 
 
+def _run_score_args(a, measure=None, out=print, **extra):
+    return run_score(
+        a.key, a.answers, a.out,
+        selection_path=a.selection,
+        custody_path=a.custody,
+        repo_root=a.repo_root,
+        trial_order_path=a.trial_order,
+        out_root=a.out_root,
+        role1_dir=a.role1_dir,
+        publish_dir=a.publish_dir,
+        pilot=bool(a.pilot),
+        check_git=not bool(a.no_git_custody),
+        allow_published=bool(a.allow_published),
+        update_custody=bool(a.update_custody),
+        no_publish=bool(a.no_publish),
+        out=out,
+        **extra,
+    )
+
+
 PHASES = {
     'select': (_args_select, _run_select_args),
     'render': (_args_render, _run_render_args),
     'kit': (_args_kit, _run_kit_args),
+    'score': (_args_score, _run_score_args),
 }
 
 

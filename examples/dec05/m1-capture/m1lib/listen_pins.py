@@ -93,6 +93,7 @@ GENERATOR_OWN_FILES = frozenset({
     K.M1_REL + '/m1lib/listen_panel.py',
     K.M1_REL + '/m1lib/listen_render.py',
     K.M1_REL + '/m1lib/listen_kit.py',
+    K.M1_REL + '/m1lib/listen_score.py',
 })
 
 # Explicit directories checked for tracked/clean state (never the repo root or contrib/ or work/m1-blocks/)
