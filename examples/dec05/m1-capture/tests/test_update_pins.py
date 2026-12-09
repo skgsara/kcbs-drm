@@ -6,6 +6,7 @@ import ast
 import importlib.util
 import json
 import os
+import re
 import shutil
 import stat
 import subprocess
@@ -142,9 +143,9 @@ def _run_cli(python_bin: Path, args: list[str], cwd: Path = REPO_ROOT) -> subpro
 
 def test_real_repo_check_all_in_process():
     summary = up.check_all(REPO_ROOT)
-    assert summary['pin_wrapper'] is False
+    assert summary['pin_wrapper'] is True
     assert summary['targets_checked'] == 11
-    assert summary['pinned_files_checked'] == 50
+    assert summary['pinned_files_checked'] == 51
     assert summary['evs_c_tree_files'] == 406
     lp_doc = json.loads((REPO_ROOT / up.LISTEN_PINS_REL).read_text(encoding='utf-8'))
     assert summary['evs_c_tree_sha256'] == lp_doc['evs_c_tree']['tree_sha256']
@@ -155,7 +156,7 @@ def test_real_repo_cli_check_succeeds_in_both_venvs(py_path: Path):
     assert py_path.is_file()
     res = _run_cli(py_path, ['--check'])
     assert res.returncode == 0, res.stderr
-    assert 'UPDATE_PINS_CHECK_OK targets=11 pin_wrapper=False files=50 evs_c=406' in res.stdout
+    assert 'UPDATE_PINS_CHECK_OK targets=11 pin_wrapper=True files=51 evs_c=406' in res.stdout
 
     # Default mode without --check/--write behaves as --check.
     res_def = _run_cli(py_path, [])
@@ -163,10 +164,10 @@ def test_real_repo_cli_check_succeeds_in_both_venvs(py_path: Path):
     assert 'UPDATE_PINS_CHECK_OK' in res_def.stdout
 
 
-def test_real_repo_pin_wrapper_check_refuses_pre_freeze():
+def test_real_repo_no_pin_wrapper_check_refuses_post_freeze():
     with pytest.raises(up.PinError, match='Pin verification failed'):
-        up.check_all(REPO_ROOT, pin_wrapper=True)
-    res = _run_cli(VENV311_PYTHON, ['--check', '--pin-wrapper'])
+        up.check_all(REPO_ROOT, pin_wrapper=False)
+    res = _run_cli(VENV311_PYTHON, ['--check', '--no-pin-wrapper'])
     assert res.returncode == 1
     assert 'PIN_ERROR:' in res.stderr
 
@@ -177,11 +178,12 @@ def test_real_repo_pin_wrapper_check_refuses_pre_freeze():
 
 def test_sandbox_write_pin_wrapper_idempotent_and_validator_compatible(tmp_path: Path):
     sandbox = _make_sandbox(tmp_path)
+    up.write_all(sandbox, pin_wrapper=False)
     freeze_date = '2026-12-08'
     freeze_head = 'a' * 40
     orig_mode = stat.S_IMODE((sandbox / up.ANALYSIS_SPEC_REL).stat().st_mode)
 
-    # Pre-freeze sandbox check matches REPO_ROOT.
+    # Pre-freeze sandbox check runs cleanly after --no-pin-wrapper.
     assert up.check_all(sandbox)['pin_wrapper'] is False
 
     # Run freeze pin generation via CLI under venv311.
@@ -624,7 +626,9 @@ def _tamper_analysis_row_reorder(sandbox: Path) -> None:
 def _tamper_analysis_date_drift(sandbox: Path) -> None:
     p = sandbox / up.ANALYSIS_SPEC_REL
     txt = p.read_text(encoding='utf-8')
-    _write_bytes_no_symlink(p, txt.replace('verified 2026-12-05;', 'verified 2026-12-01;', 1).encode('utf-8'))
+    new_txt, count = re.subn(r'verified \d{4}-\d{2}-\d{2};', 'verified 2026-12-01;', txt, count=1)
+    assert count == 1
+    _write_bytes_no_symlink(p, new_txt.encode('utf-8'))
 
 
 def _tamper_null_hard_pins_json(sandbox: Path) -> None:
@@ -720,6 +724,7 @@ def test_write_all_rejects_structural_corruption(tmp_path: Path, mutator: Callab
 
 def test_prefreeze_not_yet_pinned_tamper_caught_and_normalized(tmp_path: Path):
     sandbox = _make_sandbox(tmp_path)
+    up.write_all(sandbox, pin_wrapper=False)
     lp_path = sandbox / up.LISTEN_PINS_REL
     doc = json.loads(lp_path.read_text(encoding='utf-8'))
     doc['not_yet_pinned']['reason'] = 'tampered reason'
@@ -740,6 +745,7 @@ def test_prefreeze_not_yet_pinned_tamper_caught_and_normalized(tmp_path: Path):
 
 def test_write_all_preflight_is_atomic_on_later_parse_error(tmp_path: Path):
     sandbox = _make_sandbox(tmp_path)
+    up.write_all(sandbox, pin_wrapper=False)
     before = {rel: (sandbox / rel).read_bytes() for rel in MUTABLE_TARGETS}
 
     # Edit receiver_m8.py AND corrupt the last target (listen MANIFEST JSON)
@@ -759,6 +765,7 @@ def test_write_all_preflight_is_atomic_on_later_parse_error(tmp_path: Path):
 
 def test_write_all_rolls_back_on_midway_write_error(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     sandbox = _make_sandbox(tmp_path)
+    up.write_all(sandbox, pin_wrapper=False)
     before = {rel: (sandbox / rel).read_bytes() for rel in MUTABLE_TARGETS}
 
     orig_atomic = up._atomic_write

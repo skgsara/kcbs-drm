@@ -1,6 +1,7 @@
 {
  "hard_pins": {
   "examples/dec05/m1-capture/mode_mix.py": "74d2c14ec72fcea1abd5f0d52adccfdbd989a8c6b7535cddd91a103240d522f3",
+  "examples/dec05/m1-capture/receiver_m8.py": "2718b57387e9e35a81605e5bfac1ad142b558fee3b305b935ce3f01fa0cee6f5",
   "models/kcbs-text-keys-v1.npz": "a8bce147e6e51d7f3a2000868b2d01f0604cea92efeb19e109d4f4f1d28f8321",
   "scripts/group_key_audit.py": "595ec3b2c2965a975f1bb3e0a1ea10c1504ab3dd9dcdb22672aafd328918c2f6",
   "scripts/group_store.py": "43d2658100adfe4e7a715f9b4253d497ffea2796f53cf16fd9625aa6f8dade55",
@@ -17,5 +18,5 @@
   "work/evs_traced/decoder_traced.c": "fc6495f10d27cdda2e3b0a6609928c056cc412009f657fe0d83af30df9b6e556"
  },
  "note": "hard pins are the files the analysis itself imports or runs; info_only hashes (the Dream binary, the cold-pass scripts and the two audit decoder files, binary and C source of the TRACED decoder, which are gitignored build products) are printed in report.json and never refuse a run: the canary (cold pass, timing pass, 17-group audit canary) decides",
- "verified_utc": "2026-12-05"
+ "verified_utc": "2026-12-09"
 }

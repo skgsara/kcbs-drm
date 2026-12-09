@@ -2521,8 +2521,18 @@ def test_TS24(tmp_path, capsys):
     assert tr.run() == 0 and tr.truth()['rf_gate'] == 'as_built' and tr.truth()['rf_conformance'] is None
     assert tr.run(rf_gate='gated') == 2 and tr.refusal() == {'reasons': ['rf_gate_refused']}
     assert tr.run(rf_gate='gated', conformance_id='TS-RF-1') == 2
-    assert tr.run(rf_gate='gated', conformance_id='TS-RF-1', conformance_sha='a' * 64) == 2        # no pin row yet
-    assert ra.RECEIVER_M8_SHA256 is None
+    assert ra.RECEIVER_M8_SHA256 == sha_of(REPO / ra.RECEIVER_M8_PATH)
+    _orig_rm8 = ra.RECEIVER_M8_SHA256
+    try:
+        ra.RECEIVER_M8_SHA256 = None
+        assert tr.run(rf_gate='gated', conformance_id='TS-RF-1', conformance_sha='a' * 64) == 2
+    finally:
+        ra.RECEIVER_M8_SHA256 = _orig_rm8
+    rroot_real = make_root(tmp_path / 'rfroot_real')
+    rm8_real = rroot_real / ra.RECEIVER_M8_PATH
+    rm8_real.parent.mkdir(parents=True, exist_ok=True)
+    rm8_real.write_bytes((REPO / ra.RECEIVER_M8_PATH).read_bytes())
+    assert tr.run(rf_gate='gated', conformance_id='TS-RF-1', conformance_sha='a' * 64, root=rroot_real, traced_sha=g_sha) == 0
     rroot = make_root(tmp_path / 'rfroot')
     rm8 = rroot / ra.RECEIVER_M8_PATH
     rm8.parent.mkdir(parents=True, exist_ok=True)

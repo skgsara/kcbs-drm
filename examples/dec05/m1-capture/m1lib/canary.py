@@ -31,6 +31,7 @@ REQUIRED_HARD_PINS = (
     'scripts/keyed_listen.py',
     'models/kcbs-text-keys-v1.npz',
     'examples/dec05/m1-capture/mode_mix.py',
+    'examples/dec05/m1-capture/receiver_m8.py',
 )
 
 CANARY_CELL = 'jl1edu-6140-20261204T220059Z'

@@ -772,15 +772,25 @@ def test_UT16_B2_listen_session_render_determinism_jobs_1_vs_2(tmp_path):
     with np.load(tmp_path / 'wtr' / '_internal' / 'clips' / ('p00_c%d.npz' % c_tr), allow_pickle=False) as zc:
         assert zc['s'].size == K.SAMPLES_PER_EXCERPT and zc['e'].size == K.SAMPLES_PER_EXCERPT
 
-    # Strict wrapper pin refusal when --allow-unpinned-wrapper is omitted (M28)
+    # Strict wrapper pin refusal when --allow-unpinned-wrapper is omitted and pins.json lacks wrapper pin (M28)
+    pins_path = night.repo / LP.PINS_JSON_REL
+    orig_pins_bytes = pins_path.read_bytes()
+    unpinned_doc = dict(doc_pins)
+    unpinned_doc['pins'] = [row for row in doc_pins['pins'] if row.get('file') != LP.WRAPPER_REL]
+    unpinned_doc['not_yet_pinned'] = {'file': LP.WRAPPER_REL, 'exists': False, 'reason': 'unpinned test'}
     lines_strict = []
-    rc_strict = LSN.main(
-        ['render', '--out-root', str(night.out), '--work', str(tmp_path / 'wstrict'), '--repo-root', str(night.repo),
-         '--custody', str(tmp_path / 'cstrict.json'),
-         '--driver-python', str(REPO / LP.DRIVER_PY_REL), '--solver-python', str(REPO / LP.SOLVER_PY_REL)],
-        out=lines_strict.append, probe_fn=_ok_probe, free_bytes_fn=lambda _p: 30 * (1024 ** 3),
-    )
+    try:
+        pins_path.write_bytes(json.dumps(unpinned_doc, indent=1).encode('ascii'))
+        rc_strict = LSN.main(
+            ['render', '--out-root', str(night.out), '--work', str(tmp_path / 'wstrict'), '--repo-root', str(night.repo),
+             '--custody', str(tmp_path / 'cstrict.json'),
+             '--driver-python', str(REPO / LP.DRIVER_PY_REL), '--solver-python', str(REPO / LP.SOLVER_PY_REL)],
+            out=lines_strict.append, probe_fn=_ok_probe, free_bytes_fn=lambda _p: 30 * (1024 ** 3),
+        )
+    finally:
+        pins_path.write_bytes(orig_pins_bytes)
     assert rc_strict == K.EXIT_REFUSAL and not (tmp_path / 'wstrict').exists()
+    assert any('receiver_m8.py' in ln or 'wrapper' in ln for ln in lines_strict)
 
     # Disk space refusal (< 15 GiB) stops cleanly before pass 1 / render (M27)
     lines_disk = []

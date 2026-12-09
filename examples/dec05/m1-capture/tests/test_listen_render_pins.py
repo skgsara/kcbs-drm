@@ -45,11 +45,12 @@ def _symlink_mini_repo(tmp_path, *, real_copies=()):
             os.symlink(src, dst)
     w_src = REPO / LP.WRAPPER_REL
     w_dst = mini / LP.WRAPPER_REL
-    w_dst.parent.mkdir(parents=True, exist_ok=True)
-    if LP.WRAPPER_REL in real_set:
-        shutil.copy2(w_src, w_dst)
-    else:
-        os.symlink(w_src, w_dst)
+    if not (w_dst.exists() or w_dst.is_symlink()):
+        w_dst.parent.mkdir(parents=True, exist_ok=True)
+        if LP.WRAPPER_REL in real_set:
+            shutil.copy2(w_src, w_dst)
+        else:
+            os.symlink(w_src, w_dst)
     # pins.json as a real writable copy
     p_dst = mini / LP.PINS_JSON_REL
     p_dst.parent.mkdir(parents=True, exist_ok=True)
@@ -104,13 +105,13 @@ def test_UT19_printed_pins_match_listen_and_role1_and_analysis_spec_tables():
     analysis_table = LP.parse_spec_pin_table(ANALYSIS_SPEC.read_text(encoding='utf-8'))
 
     doc = LP.load_pins_doc(REPO)
-    assert len(doc['pins']) == 43
-    assert len(listen_table) == 43
+    assert len(doc['pins']) == 44
+    assert len(listen_table) == 44
     assert {r['file']: r['sha256'] for r in doc['pins']} == listen_table
 
     # Verify every shared file across LISTEN, ROLE1, and ANALYSIS specs matches byte-for-byte
     shared_analysis = set(analysis_table) & set(listen_table)
-    assert len(shared_analysis) == 5
+    assert len(shared_analysis) == 6
     for rel in shared_analysis:
         assert listen_table[rel] == analysis_table[rel]
     assert set(analysis_table) - set(listen_table) == {'models/kcbs-text-keys-v1.npz'}
@@ -121,10 +122,10 @@ def test_UT19_printed_pins_match_listen_and_role1_and_analysis_spec_tables():
     assert 'work/evs_traced/EVS_dec_traced' in role1_table
     assert 'work/evs_traced/EVS_dec_traced' not in listen_table
 
-    # Pre-freeze dry/dev verification on real disk (wrapper exists, not yet in pins.json)
-    rep = LP.verify_all_pins(REPO, require_wrapper_pin=False)
+    # Post-freeze verification on real disk (receiver_m8.py pinned in specs and pins.json)
+    rep = LP.verify_all_pins(REPO, require_wrapper_pin=True)
     assert rep.pins == listen_table
-    assert rep.wrapper_pinned is False
+    assert rep.wrapper_pinned is True
     assert rep.evs_c_tree_count == 406
     assert rep.evs_c_tree_sha256 in LISTEN_SPEC.read_text(encoding='utf-8')
     assert len(rep.pins_digest) == 64
@@ -157,6 +158,11 @@ def test_UT15_missing_or_modified_pins_refuse_with_no_proxy(tmp_path, mode):
     slv = REPO / LP.SOLVER_PY_REL
     if mode == 'wrapper_unpinned_strict':
         mini = _symlink_mini_repo(tmp_path)
+        pins_file = mini / LP.PINS_JSON_REL
+        pdoc = json.loads(pins_file.read_text(encoding='utf-8'))
+        pdoc['pins'] = [e for e in pdoc['pins'] if e['file'] != LP.WRAPPER_REL]
+        pdoc['not_yet_pinned'] = {'file': LP.WRAPPER_REL, 'exists': False}
+        pins_file.write_text(json.dumps(pdoc, indent=1) + '\n', encoding='utf-8')
         rep_ok = LP.verify_all_pins(
             mini, require_wrapper_pin=False, driver_python=drv, solver_python=slv, probe_fn=_ok_probe,
         )

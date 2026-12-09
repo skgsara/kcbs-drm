@@ -488,14 +488,14 @@ def test_kit_pilot_real_streams_cached(tmp_path):
     lines, lines2 = [], []
     rc = LSN.main(
         ['kit', '--pilot', '--work', str(w_real), '--repo-root', str(REPO),
-         '--cache-dir', str(PILOT_CACHE), '--allow-unpinned-wrapper',
+         '--cache-dir', str(PILOT_CACHE),
          '--driver-python', str(REPO / LP.DRIVER_PY_REL),
          '--solver-python', str(REPO / LP.SOLVER_PY_REL)],
         out=lines.append, probe_fn=_ok_probe, free_bytes_fn=lambda _p: 30 * (1024 ** 3),
     )
     rc2 = LSN.main(
         ['kit', '--pilot', '--work', str(w_real2), '--repo-root', str(REPO),
-         '--cache-dir', str(PILOT_CACHE), '--allow-unpinned-wrapper',
+         '--cache-dir', str(PILOT_CACHE),
          '--driver-python', str(REPO / LP.DRIVER_PY_REL),
          '--solver-python', str(REPO / LP.SOLVER_PY_REL)],
         out=lines2.append, probe_fn=_ok_probe, free_bytes_fn=lambda _p: 30 * (1024 ** 3),
