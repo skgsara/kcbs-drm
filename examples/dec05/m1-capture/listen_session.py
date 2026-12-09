@@ -24,6 +24,8 @@ from pathlib import Path
 from m1lib import contract
 from m1lib import listen_constants as K
 from m1lib import listen_inputs as LI
+from m1lib import listen_pins as LP
+from m1lib import listen_render as LR
 from m1lib import listen_select as LS
 
 HERE = Path(__file__).resolve().parent
@@ -66,21 +68,41 @@ def replacement_lines(final):
 
 
 def run_select(repo_root, out_root, work_dir, custody_path=None, *, session_manifest=None, listen_manifest=None, blocks_dir=None,
-               measure=None, out=print, pins_digest=None, git=None):
-    """Phase select. Returns the exit code. See the module docstring for the codes and the `measure` hook."""
+               measure=None, out=print, pins_digest=None, git=None, render=False, jobs=1,
+               allow_unpinned_wrapper=False, driver_python=None, solver_python=None, probe_fn=None,
+               utc_now=None, solver_runner=None, decoder_fn=None, estimator_fn=None,
+               extra_closure_allowed=(), free_bytes_fn=None):
+    """Phase select (or select+render when render=True). Returns the exit code."""
     repo_root = Path(repo_root)
-    out('LISTEN generator, phase select (%s)' % K.SPEC_NAME)
-    for line in K.constants_lines():
+    out('LISTEN generator, phase %s (%s)' % ('render' if render else 'select', K.SPEC_NAME))
+    for line in K.constants_lines() + LP.extra_constants_lines():
         out(line)
+    pins_report = None
     try:
         git = git or LI.GitView(repo_root)
         spec_sha = LI.listen_spec_sha256(git, repo_root)
+        if render and measure is None:
+            LP.check_no_tracked_audio(repo_root)
+            LP.check_free_space(work_dir, free_bytes_fn=free_bytes_fn)
+            pins_report = LP.verify_all_pins(
+                repo_root, require_wrapper_pin=not allow_unpinned_wrapper,
+                driver_python=driver_python, solver_python=solver_python, probe_fn=probe_fn,
+            )
+            for pline in LP.pins_lines(pins_report):
+                out(pline)
+            if pins_digest is None:
+                pins_digest = pins_report.pins_digest
         inputs = LI.read_inputs(repo_root, out_root, session_manifest, listen_manifest, blocks_dir, git)
-    except contract.Refusal as r:
-        out('REFUSED (run level) %s %s' % (','.join(r.reasons), _fmt(r.detail)))
+        b16 = LP.check_b16_start(repo_root, git=git, listen_manifest_path=listen_manifest)
+    except (contract.Refusal, LS.BuildCheckFailed) as r:
+        if isinstance(r, LS.BuildCheckFailed):
+            out(str(r))
+        else:
+            out('REFUSED (run level) %s %s' % (','.join(r.reasons), _fmt(r.detail)))
         out('nothing is written for the owner')
         return K.EXIT_REFUSAL
     out('spec sha256 (LISTEN-SESSION-SPEC.md at HEAD): %s' % spec_sha)
+    out(b16.message)
     for line in input_lines(inputs):
         out(line)
     p1 = LS.run_pass1(inputs)
@@ -93,9 +115,33 @@ def run_select(repo_root, out_root, work_dir, custody_path=None, *, session_mani
         out('CONDITION2_LISTEN reads "not measured on this capture"; nothing is written for the owner')
         return K.EXIT_NOT_MEASURED
     if measure is None:
-        out('phase render (6.9 step 3) is not available in this build: pass 1 is complete, nothing is written')
-        return K.EXIT_NO_RENDER
-    meas = measure(p1, inputs)
+        if not render:
+            out('phase render (6.9 step 3) is not available in this build: pass 1 is complete, nothing is written')
+            return K.EXIT_NO_RENDER
+        low_s, high_s = LR.estimate_build_budget_s(p1)
+        out('render budget estimate (7.4, 1 core): %.1f s to %.1f s (jobs=%d)' % (low_s, high_s, int(jobs)))
+        measure = LR.make_measure_hook(
+            repo_root, out_root, work_dir, pins_report,
+            jobs=jobs, utc_now=utc_now, solver_runner=solver_runner,
+            decoder_fn=decoder_fn, estimator_fn=estimator_fn,
+            allow_unpinned_wrapper=allow_unpinned_wrapper,
+            extra_closure_allowed=extra_closure_allowed,
+        )
+    try:
+        meas = measure(p1, inputs)
+    except (contract.Refusal, LS.BuildCheckFailed) as r:
+        if isinstance(r, LS.BuildCheckFailed):
+            out(str(r))
+        else:
+            out('REFUSED (run level) %s %s' % (','.join(r.reasons), _fmt(r.detail)))
+        out('nothing is written for the owner')
+        return K.EXIT_REFUSAL
+    except Exception as e:
+        if type(e).__name__ == 'WrapperRefusal' and hasattr(e, 'reasons'):
+            out('REFUSED (run level) %s %s' % (','.join(e.reasons), _fmt(getattr(e, 'detail', {}))))
+            out('nothing is written for the owner')
+            return K.EXIT_REFUSAL
+        raise
     try:
         final = LS.finish_selection(p1, meas)
     except LS.NotMeasured as e:
@@ -116,6 +162,7 @@ def run_select(repo_root, out_root, work_dir, custody_path=None, *, session_mani
     doc = LS.selection_document(p1, final, inputs, spec_sha, pins_digest, meas)
     try:
         LS.check_b1(doc, out_root)
+        LP.check_b16_render_log(b16, final.render_log)
     except LS.BuildCheckFailed as e:
         out(str(e))
         out('nothing is written for the owner')
@@ -138,7 +185,7 @@ def run_select(repo_root, out_root, work_dir, custody_path=None, *, session_mani
 # ----------------------------------------------------------------------------------------------------------------
 # entry point
 # ----------------------------------------------------------------------------------------------------------------
-def _args_select(ap):
+def _common_select_args(ap):
     ap.add_argument('--out-root', required=True, help='OUTROOT: the replay output tree, OUTROOT/<block_id>/report.json and files')
     ap.add_argument('--work', required=True, help='the session work directory (untracked): selection.json goes to WORK/_internal/')
     ap.add_argument('--repo-root', default=str(DEFAULT_REPO_ROOT))
@@ -146,24 +193,57 @@ def _args_select(ap):
     ap.add_argument('--session-manifest', default=None)
     ap.add_argument('--listen-manifest', default=None)
     ap.add_argument('--blocks-dir', default=None)
+    ap.add_argument('--jobs', type=int, choices=(1, 2), default=1)
+    ap.add_argument('--allow-unpinned-wrapper', action='store_true')
+    ap.add_argument('--driver-python', default=None)
+    ap.add_argument('--solver-python', default=None)
 
 
-def _run_select_args(a, measure=None, out=print):
-    return run_select(a.repo_root, a.out_root, a.work, a.custody, session_manifest=a.session_manifest, listen_manifest=a.listen_manifest,
-                      blocks_dir=a.blocks_dir, measure=measure, out=out)
+def _args_select(ap):
+    _common_select_args(ap)
+    ap.add_argument('--render', action='store_true', help='run phase render (6.9 step 3) after pass 1')
 
 
-PHASES = {'select': (_args_select, _run_select_args)}
+def _args_render(ap):
+    _common_select_args(ap)
 
 
-def main(argv=None, measure=None, out=print):
+def _run_select_args(a, measure=None, out=print, **extra):
+    return run_select(
+        a.repo_root, a.out_root, a.work, a.custody,
+        session_manifest=a.session_manifest, listen_manifest=a.listen_manifest,
+        blocks_dir=a.blocks_dir, measure=measure, out=out, render=bool(getattr(a, 'render', False)),
+        jobs=int(getattr(a, 'jobs', 1)), allow_unpinned_wrapper=bool(getattr(a, 'allow_unpinned_wrapper', False)),
+        driver_python=getattr(a, 'driver_python', None), solver_python=getattr(a, 'solver_python', None),
+        **extra,
+    )
+
+
+def _run_render_args(a, measure=None, out=print, **extra):
+    return run_select(
+        a.repo_root, a.out_root, a.work, a.custody,
+        session_manifest=a.session_manifest, listen_manifest=a.listen_manifest,
+        blocks_dir=a.blocks_dir, measure=measure, out=out, render=True,
+        jobs=int(getattr(a, 'jobs', 1)), allow_unpinned_wrapper=bool(getattr(a, 'allow_unpinned_wrapper', False)),
+        driver_python=getattr(a, 'driver_python', None), solver_python=getattr(a, 'solver_python', None),
+        **extra,
+    )
+
+
+PHASES = {
+    'select': (_args_select, _run_select_args),
+    'render': (_args_render, _run_render_args),
+}
+
+
+def main(argv=None, measure=None, out=print, **extra):
     ap = argparse.ArgumentParser(prog='listen_session.py', description=__doc__.split('\n\n')[0])
     sub = ap.add_subparsers(dest='phase', required=True)
     for name, (add_args, _) in PHASES.items():
         add_args(sub.add_parser(name))
     a = ap.parse_args(argv)
     try:
-        return PHASES[a.phase][1](a, measure=measure, out=out)
+        return PHASES[a.phase][1](a, measure=measure, out=out, **extra)
     except Exception as e:  # an internal error is not a refusal: exit 3 with the type and message
         out('INTERNAL ERROR %s: %s' % (type(e).__name__, e))
         return K.EXIT_INTERNAL
