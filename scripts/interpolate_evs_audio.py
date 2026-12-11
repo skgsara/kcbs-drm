@@ -3,6 +3,33 @@
 Give the fully received-frame render first, then the partial-frame listening
 render. Both must start on a role-0 frame, use mono 16 kHz PCM16, and preserve
 the 20 ms frame clock. The output is a listening reconstruction.
+
+The script first blends the two renders in the STFT domain, with a 640-sample window and a
+160-sample hop. The power is weighted 0.85 for the received-frame render and 0.15 for the
+listening render. The phase comes from the same weighted sum of the complex spectra. The
+script then analyses the blend every 5 ms with a 960-sample window. It keeps the magnitude at
+one anchor in each 80 ms cycle of four frames, 15 ms after the role-0 frame starts, and at the
+first and last analysis frames. Between anchors it interpolates the magnitude linearly and
+keeps the phase of the blend. The 15 ms position was selected on the November 19 control.
+The work is done in blocks of 400 cycles (32 s) with a two-cycle overlap. Every 20 ms frame
+that is digital silence in both inputs stays silent, because the receiver silences unknown
+groups.
+
+Inputs: strict is the fully received-frame render. listening is the partial-frame listening
+render. Both must be 16 kHz mono PCM16 WAV files with the same number of samples, and that
+number must be a positive whole number of 20 ms (320-sample) frames. output is the WAV file
+to write. It must differ from both inputs.
+
+Outputs: output is a 16 kHz mono PCM16 WAV with the same number of samples, clipped to the
+PCM16 range. The script prints nothing. An input error is reported by argparse with exit
+status 2.
+
+Used by: README.md, section "November 19 recordings on 6140 kHz", which runs it on
+role0-excerpt.wav and listening-excerpt.wav.
+examples/dec01/direct-acoustics/on-air-level/nov19/README.md, section "Locating the
+historical passage", links lines 1-6 of this script at commit d47857a for its input
+convention.
+Tests: scripts/test_interpolate_evs_audio.py
 """
 import argparse
 from pathlib import Path

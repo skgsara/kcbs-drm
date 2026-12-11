@@ -1,8 +1,61 @@
 """Propose per-group text prefixes from earlier bulletins, then check received records.
 
-An eight-character fragment sets one 16-byte mask. Scoring its other text blocks
-selects a single proposal before reading any received record CRC. Only complete
-records with the expected structure and CRC can contribute mask bytes.
+An eight-character fragment sets one 16-byte mask. Scoring its other text blocks selects
+a single proposal before reading any received record CRC. Only complete records with the
+expected structure and CRC can contribute mask bytes.
+
+This module has no command-line interface. recover_records() does the work:
+1. bulletin_phrases() builds text n-grams of 1, 2, 3, 4 and 8 characters from every row
+   marked ok in the corpus items_*.json files. Each 8-character fragment is one 16-byte
+   UTF-16LE phrase.
+2. A group whose 16 key bytes are all marked in supported keeps its key. Any other group
+   with at least two tails gets at most one proposal from proposal().
+   a. Fill test: each tail is tried as 16 bytes of 0xBB fill. That mask is a candidate if
+      the group's next tail then starts with a record header and at least 2 trigrams of
+      the other tails occur in the corpus, or if the tail is phase 2 of a three-tail group
+      and at least 4 trigrams occur. Here a header has b0 & 0x7f == 5 with length 92, or
+      b0 & 0x7f in 0x20..0x27 with an even length 2..92 (step 3 does not require the even
+      length). Candidates rank by header first, then trigram count. A unique best fill
+      candidate is the proposal.
+   b. Phrase test: otherwise each phrase XOR each tail gives a candidate mask. It is kept
+      when all but at most 3 of the decrypted code units are text units (text_unit from
+      the tail_fill_audit module). Candidates are scored by corpus n-grams of 1 to 4
+      characters, ignoring the artificial eight Hangul fill syllables (U+BBBB). The best
+      score must exceed 30 with three tails or 18 with two; a tied best score gives no
+      proposal.
+   A proposal that disagrees with key bytes already marked in supported is dropped.
+3. Each decrypted tail can start a record. Each protocol record begins on a block
+   boundary. Length is (b0 & 7) * 16 + (b1 & 15). A final record (b0 & 0x20 set) needs
+   b0 & 0x7f in 0x20..0x27 and length 2..92; any other record needs b0 & 0x7f == 5 and
+   length 92. The record spans (length + 4 + 15) // 16 blocks, plus one fill block when
+   it is not final. All of them must be present, so a missing block cannot silently
+   shorten a record or turn unobserved padding into observed zeroes. The bytes must pass
+   parse_record from the parse_text_records module; a RecordError rejects the record.
+
+Inputs (arguments of recover_records):
+tails: dict from tail index (3 * counter + phase) to the 16 received tail bytes.
+counters: group counters, in the row order of keys and supported.
+keys: existing key bytes, 16 per group.
+supported: bool mask of CRC-supported key bytes, 16 per group.
+corpus (optional): directory of items_*.json bulletin files. Each file has an "items"
+list; each item is a list of rows with "text" and "ok". The default is the folder
+contrib/kcbsdrm/reference of the repository. ValueError if no row is marked ok.
+
+Outputs:
+recover_records() returns (records, used). records is a list of dicts with start,
+header_ok, fill_ok and crc_ok (all True), plaintext_hex, text, and source
+"prior_phrases". used maps each counter whose mask decoded a block of an accepted record
+to that 16-byte mask. Nothing is written or printed.
+
+Used by:
+scripts/repeated_text_keys.py calls recover_records() when recover() gets
+phrase_keys=True; scripts/kcbs_decode_audio.py sets that with --phrase-keys.
+README.md, section "Record and decode your own captures", describes --phrase-keys.
+No record under docs/ or examples/ names this script.
+examples/nov28/hq-neighbors/p4-successor/fixtures.json tags supporting text records with
+source_tag "prior_phrases", the label this module writes; that file does not name the
+script.
+Tests: scripts/test_phrase_text_keys.py.
 """
 from pathlib import Path
 import json

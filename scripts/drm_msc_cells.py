@@ -1,4 +1,49 @@
-"""Read deinterleaved Dream MSC observer blocks, combine equalized cells and run the stock 16-QAM decoder."""
+"""Read Dream MSC observer blocks, combine equalized cells and run the stock 16-QAM decoder.
+
+This is a library module with no command line. The observer blocks hold the deinterleaved,
+equalized MSC cells that the MSCObs1 observer patch records at the input of Dream's channel
+decoder. The format is described in examples/nov28/same-6140-1232/diversity/observer/README.md.
+
+read_blocks(raw) parses the bytes of an MSCObs1 trace (cells.bin). The trace starts with the
+8 bytes "MSCObs1\\n". Each block has 28 little-endian int32 header fields, one float64 triple per
+cell (real part, imaginary part, reliability) and ceil(bits / 8) bytes of original hard decisions.
+Block indices must count up from 0. The cell count must be from 1 to 99,999 and the bit count from
+1 to 999,999. A bad or truncated trace raises ValueError. The result is a list of Block objects.
+Block.geometry() returns the header without the callback ordinal (index 0), the receiver frame ID
+(index 10) and the SNR (index 27).
+
+combine(left_block, right_block, cell_shift) combines the cells of two receivers. A cell is usable
+when its values are finite and its reliability is above 0 and below 1e30. Each usable cell gets
+the weight S * r**2 / mean(r**2). S is the block SNR as a power ratio, r is the cell reliability,
+and the mean runs over the usable cells of the block. The observer stores the block SNR in
+millidecibels at header index 27. The right block is rolled by -cell_shift cells first. The result
+is the weighted mean of the two cells, with the square root of the summed weight as its
+reliability. A cell that neither receiver supplies gets reliability 3.4e38, Dream's
+ERASURE_TAG_VALUE.
+
+decode(executable, items) runs the native 16-QAM channel decoder on (block, cells) pairs. It
+sends at most 16 pairs per decoder run to limit the application and subprocess buffers for longer
+observations. For each pair it writes 15 little-endian int32 header values (indices 1 to 4, 6, 7,
+11 and 18 to 25) and the cells as float64 to the decoder's stdin. It splits the decoder's stdout
+by each block's hard-decision length. Header index 5 must be 1, the standard 16-QAM mapping.
+ValueError is raised if it is not, or if the decoder output length differs from the declared
+block sizes. A decoder failure raises subprocess.CalledProcessError.
+
+Inputs: the bytes of an MSCObs1 trace, Block objects, and the path of the decoder executable. The
+decoder is built from examples/nov28/same-6140-1232/diversity/fusion/harness.mk.
+
+Outputs: return values only. The module writes no files and prints nothing.
+
+Used by:
+examples/nov28/same-6140-1232/diversity/fusion/combine.py imports read_blocks, combine and decode
+for the 12:32 UTC development comparison. Its results are in README.md in that folder.
+examples/dec05/soft-combining/PLAN.md, section "Frozen pieces", names drm_msc_cells.combine as
+the combining rule (weights = block SNR times channel gain squared, cell shift 0).
+examples/dec05/soft-combining/soft_dec04.py imports Block, combine and decode. test_soft_dec04.py
+in the same folder imports Block.
+scripts/observe_drm_iq.py imports read_blocks.
+Tests: scripts/test_drm_diversity.py checks read_blocks and combine.
+"""
 from dataclasses import dataclass
 import struct
 import subprocess

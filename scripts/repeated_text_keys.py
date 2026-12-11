@@ -1,11 +1,81 @@
 """Test repeated text segments using key-cancelling byte differences.
 
-Segment hypotheses come from unique fill candidates. Text-only within-group
-XOR invariants must agree before segments are linked. XOR constraints are
-transactional: a contradictory match is rejected. Keys supported only by fill
-or repetition remain candidates; a separate mask marks participation in a
-fully reconstructed header/fill/CRC-valid segment. CRC16 is not authentication.
-No CRC correction search or language-model completion is performed here.
+Segment hypotheses come from unique fill candidates. Text-only within-group XOR invariants
+must agree before segments are linked. XOR constraints are transactional: a contradictory
+match is rejected. Keys supported only by fill or repetition remain candidates; a
+separate mask (crc_supported) marks participation in a fully reconstructed segment that
+is CRC-valid. The header and fill checks are recorded for each segment, but only the CRC
+decides unless --require-fill is given. CRC16 is not authentication. No CRC correction
+search or language-model completion is performed here.
+
+Steps:
+1. Each group whose candidate_mask is all set binds its 16 candidate_ks bytes in an XOR
+   union-find. Conflicting seeds raise ValueError ('conflicting seed keys'). The group's
+   fill tail (tail index 3 * counter + fill_offset // 16) gives two segment hypotheses:
+   one that starts 6 tails before it and one that starts 1 tail after it.
+2. A segment is 7 consecutive tails (112 bytes). Its invariants are the XORs of two
+   16-bit text code units 16 or 32 bytes apart within one group (text bytes 2..93), where
+   the key cancels.
+3. Two segments that start at least 7 tails apart are compared when they share at least
+   8 invariants covering at least 6 of the 16 byte columns. If all shared invariants are
+   equal, their text bytes (2..93) and fill bytes (96..111) are bound as equal plaintext;
+   headers and CRCs may differ between transmissions. A pair that contradicts earlier
+   bindings is rejected and leaves the union-find unchanged.
+4. Every segment with all 7 tails and all 112 key bytes known is decrypted and checked:
+   header_ok (byte 0 is 0x05 or 0x85 and byte 1 & 15 == 12), fill_ok (bytes 96..111 are
+   0xBB) and crc_ok (crc from the tail_fill_audit module over bytes 0..93 equals bytes
+   94..95, big-endian). CRC is the real test: it covers header and text, and a wrong key
+   passes it by chance 1 in 65536. Some message types carry a binary preamble instead of
+   the 0x05/0x85 header or lack the 0xBB fill, so those checks are recorded but do not
+   reject an otherwise CRC-valid segment. With --require-fill, fill_ok is also required.
+   Key bytes under bytes 0..95 of an accepted segment are marked crc_supported.
+5. Complete groups may carry the fixed idle message in place of scrolling records. Both
+   its exact bytes and its transmitted CRC check the prefix (idle_prefixes from the
+   tail_fill_audit module). Such a group gets that key, marked crc_supported. A conflict
+   with an existing CRC-supported prefix raises ValueError.
+6. Only when recover() is called with phrase_keys=True (the command line has no flag for
+   it), phrase_text_keys.recover_records() adds its records and masks, and those key
+   bytes are marked crc_supported.
+
+Inputs:
+groups_npz (positional): group file with counters, candidate_ks, candidate_mask and
+fill_offset (scripts/kcbs_decode_audio.py passes the salvage groups.npz).
+units_npz (positional): data unit file with counters, phases and du; the tail is
+du[698:714] (scripts/kcbs_decode_audio.py passes the salvage data_units.npz).
+--out DIR (required): output directory. It must not exist yet; the script creates it.
+--require-fill: also require the 0xBB fill; stricter, rejects message types without a
+fill trailer.
+
+Outputs:
+DIR/keys.npz: counters (every group with a data unit), ks (16 bytes per group),
+candidate_mask (key bytes with a known value), crc_supported, and verified (equal to
+crc_supported).
+DIR/segments.json: every fully keyed complete segment tested, with start (tail index,
+3 * counter + phase), header_ok, fill_ok, crc_ok and plaintext_hex. An accepted segment
+also has text, because the same entry goes into both JSON files.
+DIR/crc_supported_text.json: the accepted segments with text (bytes 2..93 as UTF-16LE),
+plus the phrase records when phrase_keys is set.
+DIR/report.json: acceptance ('crc only' or 'crc + fill trailer'), phrase_crc_records,
+idle_crc_groups, segment_hypotheses, invariant_pair_comparisons, matched_pairs,
+conflicting_pairs, fully_keyed_complete_segments_tested, crc_supported_segments,
+initial_full_candidate_groups, resulting_full_candidate_groups, crc_supported_key_bytes
+and limitation.
+The report is also printed as JSON.
+
+Used by:
+scripts/kcbs_decode_audio.py runs recover() as stage 3. It writes to keys/ in its output
+directory, or to keys-phrases/ with --phrase-keys.
+No record under docs/ or examples/ names this script.
+README.md, section "Text recovery and validation" (Scrolling text), describes this path
+and the 112-byte layout it checks.
+examples/nov28/release-sample-set/README.md, the v2 to v3 section, item 1 (B1), names two
+census files, widerate/f8min/decode/keys/segments.json and
+widerate/f8min/keys-phrases/segments.json. Their paths match this script's segments.json
+output under kcbs_decode_audio.py. They held tick-addressed tail plaintext and were
+quarantined.
+Tests: scripts/test_november_recovery.py (test_xor_constraints and
+test_repeated_segment_recovery_and_random_control). There is no
+scripts/test_repeated_text_keys.py.
 """
 import argparse
 from collections import Counter

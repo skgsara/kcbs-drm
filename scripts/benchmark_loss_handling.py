@@ -1,4 +1,69 @@
-"""Compare offline frame-loss handling on genuine EVS control encodes."""
+"""Compare offline frame-loss handling on genuine EVS control encodes.
+
+Each control is encoded with the gcc EVS build at 13.2 kbps, -max_band SWB, from 32 kHz
+input. The truth is the decode of every frame. All decodes are at 32 kHz. The loss
+pattern is the role1_donor strategy of partial_frame_quality. Role-0 frames are kept
+whole. In role-1 frames, the 6 unknown keyed bytes (frame bytes 16, 19, ..., 31) are
+copied from the nearest role-0 frame. Roles 2 and 3 are erased. Seven methods then
+handle the erased slots:
+donor_plc decodes that stream as it is, so the decoder conceals roles 2 and 3.
+future_edge fills each role-3 slot from the next cycle's role-0 frame.
+nearest_exact fills roles 2 and 3 from the next cycle's role-0 frame, or else from their
+own cycle's role-0 frame.
+role0_replay also drops role 1 and fills it from its own cycle's role-0 frame. It then
+fills roles 2 and 3 as nearest_exact does.
+nearest_supplied uses replay_nearby() from kcbs_decode_fast.
+packed_atempo and packed_rubberband decode only the kept frames, packed together. FFmpeg
+then stretches the result with atempo=0.5 or rubberband=tempo=0.5:transients=smooth. A
+result more than 100 ms off the expected length is an error. Otherwise it is padded or cut
+to the expected length.
+In future_edge, nearest_exact and role0_replay, only frames kept before filling are used
+as sources, and only cycles whose role-0 frame is kept are filled. A source past the end
+of the stream is skipped, so in future_edge an erased role-3 slot of the last cycle stays
+erased.
+
+Controls. Eight 12 s speech cuts come from --speech at 32 kHz mono. The cuts at 40, 225,
+565 and 910 s are for selection. The cuts at 80, 345, 705 and 1050 s are held out. Three
+synthetic 12 s instrumental controls (seeds 31, 113 and 729) are also held out. Each has
+24 harmonic notes, one every 0.5 s. These labelled stimuli only check loss handling and
+are never used in the RF output.
+
+Scores. Speech: stoi, estoi and rail, the fraction of samples at -32768 or 32767.
+Instrumental: spectral_cosine (the mean cosine similarity of log magnitude spectra in
+100 ms Hann blocks with a 50 ms hop, 60-8000 Hz), rms_change_db and rail. A method that
+fails on any control (ValueError, or a failed FFmpeg stretch) is left out of the summary.
+The selected method has the highest mean eSTOI on the four selection cuts.
+passed_holdout is true when, compared with donor_plc, the selected method has held-out
+eSTOI at least 0.015 higher, held-out STOI at least as high, instrumental similarity at
+most 0.015 lower, and a full-scale fraction of at most 0.001 on every control.
+
+Inputs:
+--speech PATH (required): local speech audio, at least 18 minutes long; never uploaded.
+It must be an existing file. FFmpeg reads its first audio stream.
+--out OUT (required): output directory. It must not exist yet; the script creates it
+and any missing parents. Relative paths for --speech and --out are taken from the current
+directory.
+The script also needs NumPy, pystoi, FFmpeg on the PATH, and the gcc EVS build EVS_cod
+and EVS_dec. partial_frame_quality runs them from work/evs_gcc_independent under the
+repository root, whatever the current directory.
+
+Outputs:
+OUT/controls.json has summary (per method: select_estoi, holdout_estoi, holdout_stoi,
+instrumental_similarity, instrumental_rms_change_db, max_full_scale_fraction), rows (per
+control: case, kind, partition and the scores or error of each method), selected and
+passed_holdout.
+The script prints one line per control: kind, partition, offset or seed, and the
+eSTOI (speech) or spectral_cosine (instrumental) of each method that did not fail,
+rounded to 3 places. It then
+prints selected, passed_holdout and summary as JSON. A temporary controls_* directory
+inside OUT is removed at the end.
+
+Used by:
+README.md, section "Playback controls", gives the command
+python scripts/benchmark_loss_handling.py --speech local_speech.wav --out work/replay_controls
+and says the benchmark needs at least 18 minutes of audio, FFmpeg, pystoi and the built
+codec.
+"""
 import argparse
 import json
 from pathlib import Path

@@ -1,4 +1,39 @@
-"""Attenuate repetitive four-slot loudness variation in the March listening render."""
+"""Attenuate repetitive four-slot loudness variation in the March listening render.
+
+The render is cut into cycles of four 20 ms slots. For each cycle the script measures
+the RMS level of each slot in dB, relative to the mean level of the cycle. A cycle is
+active when its mean slot power is above 0.005 squared, that is an RMS above 0.005 of
+full scale. Cycles are counted in groups of 15 cycles (60 slots). Active cycles in
+groups 0, 2, 4, ... fit the slot profile. Active cycles in groups 1, 3, 5, ... are held
+out to check it. Each of the two sets needs at least 30 active cycles, or the script
+raises ValueError.
+
+The fitted profile is the median level of each slot. Each slot is attenuated by its
+level above the quietest slot, at most 4 dB. No slot is boosted. The gain is interpolated
+between slot centres and repeats every cycle. The correction must reduce the spread
+(maximum minus minimum) of the median slot levels on the held-out cycles, or the script
+raises ValueError. The whole output is then scaled down, if needed, so that its peak is
+at most -1 dBFS.
+
+Inputs:
+source (positional): the unfiltered March render from kcbs_decode_fast.py. It must be a
+mono 16-bit PCM WAV at 16, 32 or 48 kHz. It must start at slot zero and hold whole
+four-slot cycles (a multiple of 4 * rate/50 samples). If not, argparse reports the error
+and the script exits with status 2.
+--out PATH (required): path of the new WAV. It must not exist yet.
+
+Outputs:
+The filtered WAV at --out: mono 16-bit PCM at the input rate, with the same number of
+samples. Nothing is written if a ValueError is raised.
+The script prints JSON with held_out_active_cycles, slot_gain_db (the gain of each slot,
+from -4 to 0 dB), held_out_slot_spread_db_before, held_out_slot_spread_db_after and
+output_peak_dbfs.
+
+Used by:
+No record under docs/ or examples/ cites this script.
+Tests: scripts/test_march_playback.py (test_listening_filter_is_attenuation_only) runs
+reduce_flutter.
+"""
 import argparse
 import json
 from pathlib import Path

@@ -1,8 +1,42 @@
 """Render November runs with each control-confirmed role-1 fill strategy.
 
-Only strategies confirmed on held-out genuine controls by partial_frame_quality.py
-are allowed. Role-0 and the 26 known role-1 bytes are untouched; the 6 unknown
-role-1 keyed bytes are substitutes, and roles 2 and 3 stay explicit losses.
+Only strategies confirmed on held-out genuine controls by partial_frame_quality.py are allowed.
+Role-0 and the 26 known role-1 bytes are untouched. The 6 unknown role-1 keyed bytes are
+substitutes, and roles 2 and 3 stay explicit losses. The script does not check the names it
+gets: it renders every name in confirmed_on_holdout, and a roles123_* name there would also fill
+roles 2 and 3.
+
+The script loads partial_frame_quality.py as a module and uses its apply_strategy and decode.
+The groups are the counters in work/nov25_repeated_text/keys.npz whose crc_supported flags are
+set for all of ks[0..10]. work/nov25_decode_salvaged/groups.npz must hold the data units of
+every such counter. Each run of consecutive counters is one stream with 60 words per counter,
+built as in partial_frame_quality.py. Role-0 keyed bytes are XORed with ks[0..10], and role-1
+payload bytes 0, 3, 6, 9 and 12 with ks[11..15], whose CRC support is not checked. EVS_dec
+decodes each run and strategy at --rate. The random generator is numpy default_rng with seed
+31337.
+
+Inputs:
+--out DIR is required. It is resolved against the repository root and must not exist yet.
+--validation FILE is a report.json of partial_frame_quality.py, resolved against the repository
+root. The default is work/nov25_partial_quality/report.json. The script reads
+summary.confirmed_on_holdout from it.
+--rate HZ is the decoder output rate. The default is 32000.
+The script also reads work/nov25_repeated_text/keys.npz (arrays counters, ks and crc_supported)
+and work/nov25_decode_salvaged/groups.npz (arrays counters and du). It runs
+work/evs_gcc_independent/EVS_dec and needs NumPy.
+
+Outputs:
+If confirmed_on_holdout is empty, the script exits with status 1 and the message "no strategy
+passed the held-out controls", before it creates DIR. Otherwise it creates DIR and a temporary
+rv_* directory inside it, deleted at the end. For each run and strategy it writes
+DIR/NOV25_<strategy>_<kHz>k_<first>-<last>.wav, a 16-bit mono WAV file, where kHz is --rate
+divided by 1000. It prints one JSON line per file: file, strategy, counters, frames_supplied,
+frames_total, seconds and rms. It writes DIR/report.json (strategies, rendered and a note) and
+DIR/calls.json (each decoder command, its return code and the last 400 characters of its
+stderr).
+
+Used by:
+No record under docs/ or examples/ cites this script.
 """
 import argparse
 import importlib.util

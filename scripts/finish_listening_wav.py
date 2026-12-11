@@ -1,4 +1,29 @@
-"""Apply a modest gain and oversampled peak guard to a rendered listening WAV."""
+"""Apply a modest gain and oversampled peak guard to a rendered listening WAV.
+
+The script runs FFmpeg on the source WAV. The filter chain applies the gain, resamples to 4
+times the source rate, runs alimiter (limit 0.73, attack 3 ms, release 25 ms, auto level off,
+latency compensation on) and resamples back to the source rate. The script checks that the
+number of samples did not change. It then sets every silent gap listed in the report to
+zero and writes the result.
+
+Inputs: source is the rendered WAV. It must be mono 16-bit PCM at 16, 32 or 48 kHz.
+--report is the JSON report of that render (required). Its output_seconds must match the
+length of the source, its timeline field must not be empty or false, and each entry of
+silent_gaps gives start_seconds and duration_seconds inside the timeline.
+--out is the WAV file to write (required). It must not exist yet.
+--gain-db is the gain in dB, from -12 to 12 (default 2.2).
+FFmpeg must be on the PATH.
+
+Outputs: --out is a mono 16-bit PCM WAV at the source rate with the same number of samples.
+The script prints nothing. A gain outside -12 to 12 dB is an argparse error with exit
+status 2. Other failures raise an exception, ValueError for a source or report that fails a
+check.
+
+Used by: README.md, section "Render the contributed November recording", as the last step.
+There it reads the --timeline render and its report.json, uses --gain-db 2.2 and writes
+KCBS2_NOV25_UNVERIFIED_QUIET_17m40_32k.wav.
+No record under docs/ or examples/ cites this script.
+"""
 import argparse
 import json
 from pathlib import Path

@@ -3,7 +3,22 @@
     python scripts/du_groups.py data-units.npz groups.npz
 
 Writes counters (N,) and du (N, 3, 716) for every counter with all three phases. Conflicting
-copies of one (counter, phase) are dropped.
+copies of one (counter, phase) are dropped. Identical copies count once. A dropped coordinate
+leaves its counter without a complete group. The script does not check CRCs or headers.
+
+Inputs:
+The first argument is an .npz archive with arrays counters, phases and du, one 716-byte data unit
+per row. A complete group needs phases 0, 1 and 2. The script reads sys.argv directly and has no
+options.
+
+Outputs:
+The second argument is the output .npz path. np.savez_compressed writes counters as uint32 in
+increasing order and du as uint8 with shape (N, 3, 716), indexed by group, phase and byte.
+The script prints "<N> complete groups".
+
+Used by:
+docs/handoff-2026-12-03.md, table "What is new": "Complete three-phase groups from data-unit
+archives".
 """
 import sys
 

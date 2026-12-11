@@ -1,4 +1,55 @@
-"""Check counter-based alignment on a known EVS/loss control and held-out runs."""
+"""Check counter-based alignment on a known EVS/loss control and held-out runs.
+
+The script loads scripts/align_november_evs.py by path and uses its features,
+score_offsets and invoke functions, so the score is the same alignment score. Query
+features are taken at the centre of every fourth 20 ms frame of each run WAV, from frame
+12 on (frames 12, 16, 20, ...). The first 240 ms are skipped. The reference features are
+taken every 10 ms. A query frame maps to reference index (start counter - 43709059) * 120
+plus its own position in 10 ms steps. So all runs share one reference offset, at 1.2 s per
+group, and offsets are searched in 10 ms steps.
+
+Per run: each run is scored alone. The report gives its best offset, its peak score and
+its score at the fixed offset 36.34 s (index 3634).
+
+Held-out test: the first three runs in file name order choose the offset with the highest
+score. The other runs are scored at that offset. The report also gives the test runs' own
+best offset and peak, and the fraction of offsets at which the test runs score at least
+as high as at the chosen offset. The report fixes train_runs at 3 and test_runs at 2.
+
+Positive control: the reference audio is cut at a known offset of 50.0 s plus 1.2 s per
+group after counter 43709059, one cut per run with the run's length. Each cut is encoded
+with EVS at 13.2 kbps from 16 kHz input. Every frame except frames 0, 4, 8, ... is then
+replaced by an erasure. These are the same 75% of slots (roles 1 to 3) that
+scripts/align_november_evs.py erases. The stream is decoded at 16 kHz.
+The control passes when the recovered offset is within 0.15 s of 50.0 s. The report note
+says the dataset is small and exploratory and makes no intelligibility claim.
+
+Inputs:
+--indir DIR (default work/nov25_evs_alignment): directory with the run WAVs
+UNVERIFIED_EVS_<start>-<end>.wav that scripts/align_november_evs.py writes. Each WAV
+must be at 16 kHz. A relative path is taken from the repository root.
+--out DIR (default work/nov25_evs_alignment_validation): output directory, relative to
+the repository root. It must not exist yet; the script creates it and any missing parents.
+--compiler gcc or tcc (default tcc): the EVS build for the positive control. tcc runs
+work/ref/evs/build/EVS_cod.exe and EVS_dec.exe. gcc runs work/evs_gcc_independent/EVS_cod
+and EVS_dec through wsl -d Ubuntu, with paths converted by build_evs_gcc_independent.
+work/live/session_20261125T054037Z/ref_20261125T054037Z.ts is the reference recording.
+FFmpeg converts its first audio stream to 16 kHz mono.
+
+Outputs:
+DIR/report.json has compiler, input_dir, per_run (counter_start, counter_end,
+best_offset_seconds, peak, at_joint_36_34), holdout (train_runs, test_runs,
+train_chosen_offset, train_peak, test_at_train_offset, test_best_offset, test_peak,
+test_offset_fraction_at_least_selected), positive_control (inserted_reference_offset,
+recovered_offset, peak, passed) and the note.
+DIR/calls.json has every FFmpeg, encoder and decoder command with its return code and
+the tail of its stderr.
+The script prints the report as JSON. A temporary directory inside DIR holds the
+intermediate files and is removed at the end.
+
+Used by:
+No record under docs/ or examples/ cites this script.
+"""
 import argparse
 import importlib.util
 import json

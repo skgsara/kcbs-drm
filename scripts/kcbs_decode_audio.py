@@ -22,6 +22,71 @@ Usage:
   python scripts/kcbs_decode_audio.py capture_iq.wav --out work/my_decode
   python scripts/kcbs_decode_audio.py capture.cs8 --sample-rate 912000 --out work/cs8
   python scripts/kcbs_decode_audio.py a_iq.wav b_iq.wav --out work/my_decode --seconds 600
+
+Stage 1 runs demod_iq_window.py on 600 s windows that overlap by 30 s. Stage 2 calls
+salvage_msc_packets. Stage 3 calls repeated_text_keys. Separate-run audio uses the groups
+whose ks[0..15] are all CRC-supported: role 0 takes ks[0..10] and role 1 takes ks[11..15].
+With --fill role1_smooth and more than 60 keyed groups in total, every run uses
+role1_donor instead. With --montage, stage 5 uses kcbs_decode_fast and
+render_supported_nonidle and writes one counter-aligned timeline. In both modes, with
+--allow-candidate-keys and no CRC-supported keyed group, audio uses the fill-crib candidate
+keys whose decrypted group text has at least 13 of 24 characters in the Hangul block.
+A rerun in the same --out reuses finished demod windows. It reuses the salvage and keys
+results when the inputs, the dumps and the options match. Otherwise the earlier products
+move to previous-runs/.
+
+Inputs:
+  inputs           one or more KiwiSDR IQ .wav or interleaved signed .cs8 captures
+  --out DIR        output directory, created if missing (required)
+  --seconds S      limit per input in seconds, 0 = whole file (default 0)
+  --start S        skip this many seconds of each input (default 0)
+  --rate HZ        EVS output rate: 16000, 32000 or 48000 (default 32000)
+  --montage        write one counter-aligned timeline instead of separate runs
+  --merge-gap N    with --montage, bridge up to N unkeyed groups inside one decoder call
+                   (default 4); larger values give longer stretches but more concealment
+  --phrase-keys    propose text masks from the bundled earlier bulletins and accept
+                   records passing their transmitted CRC; keys go to keys-phrases/
+  --allow-candidate-keys
+                   if no key is CRC-verified, decode audio with the candidate keys above;
+                   file names then carry HANGULKEYS (separate runs) or HANGUL_CANDIDATE
+                   (montage), and the audio is weaker evidence
+  --fill NAME      role-1 substitute strategy for separate runs (default role1_smooth):
+                   erase_all, role1_zeros, role1_random, role1_donor, roles123_zeros,
+                   roles123_donor or role1_smooth; montage always uses the adjacent
+                   role-0 donor
+  --sample-rate N  raw CS8 complex samples per second; required for .cs8 (912000 for
+                   0.912 Msps) and refused when no input is .cs8
+  --offset-hz F    CS8 channel minus center, Hz (default 0); raw CS8 only
+  Tools: patched Dream (see above) and work/evs_gcc_independent/EVS_dec. When
+  role1_smooth runs, role1_key_search builds work/evs_gcc_independent/EVS_dec_traced
+  with gcc from work/ref/evs/src/c-code if that binary is missing.
+
+Outputs (under --out):
+  demod/sourceNN_windowNNN/  msc.bin and manifest.json for each demod window
+  salvage/                   groups.npz, data_units.npz, report.json, provenance.json
+  keys/ or keys-phrases/     keys.npz, report.json, segments.json, crc_supported_text.json
+  text/kcbs2_text.txt        the side-channel text of stage 4
+  audio/                     separate runs: run_<first>-<last>.192, .raw and
+                             KCBS2_UNVERIFIED_<fill>_<k>k_<first>-<last>.wav
+  audio/ with --montage      KCBS2_UNVERIFIED_CRC_PREFIX_montage_<k>k_<first>-<last>.wav
+                             (HANGUL_CANDIDATE for candidate keys) and report.json
+  manifest.json              counts, key source, audio files, status and caveats
+  calls.json                 the run log: stage commands and their return codes
+  previous-runs/run-*/       superseded products moved aside
+  .pipeline.lock             lock held during a run; a second writer stops
+  Standard output has the stage lines [1/5] to [5/5] with per-window and per-run
+  details, a JSON summary (complete_groups, key_source, audio_key_groups,
+  korean_validated_text_groups, crc_verified_key_groups, content_seconds,
+  montage_seconds, status), and the text and audio paths. Argument errors exit with
+  status 2. Missing tools, no decoded DRM data or a locked --out stop with status 1.
+
+Used by:
+  README.md, section "Record and decode your own captures" (the .wav and .cs8 commands).
+  docs/next-steps-memo-2026-12-01.md, section 1 "Recommendation". It cites lines 5-13,
+  407-427 and 550 of this file; the code line numbers are those of commit a8bf449.
+  examples/dec01/a3s-fill/protocol.md, sections 2, 4 and 6.
+  examples/dec01/a3s-fill/design_review.json (cites lines 407-427 of commit a8bf449).
+  Tests: scripts/test_aio_pipeline.py
 """
 import argparse
 from contextlib import contextmanager

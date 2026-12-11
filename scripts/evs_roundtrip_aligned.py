@@ -3,6 +3,39 @@
 Delay is found by best cross-correlation lag on the known source, which is valid
 here because the input is known. Scores are reported at that lag. A correct
 reference codec at 13.2 kbps must track its own input closely.
+
+ffmpeg cuts two excerpts from the first audio stream of the recording: speech_a starts at 300 s
+and speech_b at 780 s. Each excerpt is resampled to 16 kHz mono 16-bit PCM and trimmed to its
+first 10 s (160,000 samples). Each excerpt then goes through two builds. The gcc build is
+work/evs_gcc_independent/EVS_cod and EVS_dec, run through wsl -d Ubuntu. The tcc build is
+work/ref/evs/build/EVS_cod.exe and EVS_dec.exe. The encoder runs as EVS_cod -q -max_band SWB
+13200 16 and the decoder as EVS_dec -q 16. Each codec call has a 300 s timeout. Each ffmpeg
+call has a 120 s timeout.
+
+The lag search uses FFT cross-correlation over lags from -1,600 to +1,600 samples (0.1 s at
+16 kHz). The decoded signal is rotated by that lag. The comparison drops 1,600 samples at each
+end. The scores are STOI and extended STOI from pystoi (4 decimals), SNR in dB (2 decimals) and
+the Pearson correlation (4 decimals).
+
+Inputs:
+--out DIR is required. It is the output directory, resolved against the repository root, and
+it must not exist yet.
+The script reads work/live/session_20261125T054037Z/ref_20261125T054037Z.ts and runs the two
+builds above. It needs ffmpeg on the PATH, NumPy, pystoi, and an Ubuntu distribution under WSL
+for the gcc build.
+
+Outputs:
+DIR/speech_a.raw and DIR/speech_b.raw hold the source excerpts. DIR/<excerpt>_<build>.192 holds
+each encoded stream, and DIR/<excerpt>_<build>_<build>.raw holds each decoded signal.
+DIR/report.json holds one result per excerpt and build (excerpt, build, lag_samples, stoi,
+estoi, snr_db and correlation) and a note. The note says that a sound build should show high
+STOI and positive SNR. DIR/calls.json logs each codec command with its return code and the last
+600 characters of its stderr. Both JSON files are written after all four round trips finish.
+The script prints each result as one JSON line. A failed codec call raises RuntimeError.
+A failed ffmpeg call raises subprocess.CalledProcessError.
+
+Used by:
+No record under docs/ or examples/ cites this script.
 """
 import argparse, json, subprocess, sys
 from pathlib import Path

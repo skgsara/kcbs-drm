@@ -1,4 +1,53 @@
-"""Check the contributed March spectral observation against the raw RF dumps, not a labelled feed."""
+"""Check the contributed March spectral observation against raw RF dumps, not a labelled feed.
+
+The contributed dump is first passed to audit() from tail_fill_audit, which writes
+OUT/contrib, including OUT/contrib/groups.npz. That file and the bundled groups file are
+then handled alike. idle_keys() from kcbs_decode_fast gives their counters, keys, data
+units and the value reported as complete_received_groups. assemble_frames() from
+kcbs_decode_fast lays out the frames on a counter timeline that starts at the first
+counter, at 50 frames per second. Only role-0 frames (slots 0, 4, 8, ...) are kept; all
+other slots are erased.
+
+Three variants are decoded at 16 kHz with decode_evs() from kcbs_decode_fast. The keyed
+bytes are frame bytes 1, 4, ..., 31, the payload bytes 0, 3, ..., 30 after the mode byte.
+candidate: the frames as assembled.
+wrong_prefix_control: in the 15 role-0 frames of each group, the keyed bytes are XORed
+with the group's ks[0..10] and with the ks[0..10] of the key row 50 places later,
+wrapping round. This swaps in a wrong key prefix.
+mode_matched_keyed_shuffle: each keyed byte column is shuffled among the role-0 frames
+that have the same mode byte (generator seed 38 plus the mode).
+
+band_summary() measures each variant in the windows 20-80 s and 100-220 s of the
+timeline, with a Hann window. It gives rms_pcm, peak_hz (the strongest frequency in
+100-7000 Hz), narrow_share (the share of the 100-7000 Hz power in 980-1020 Hz) and
+narrow_rms_pcm. A window with less than 1 s of decoded samples raises ValueError. The
+two group files are also compared on the counters they share.
+
+Inputs:
+--contribution PATH (required): the contributed raw RF dump, passed to audit() from
+tail_fill_audit.
+--bundled-groups PATH (required): the groups .npz of the bundled March capture.
+--out OUT (required): output directory. A relative path is taken from the current
+directory. It must not exist yet; the script creates it and any missing parents.
+
+Outputs:
+OUT/contrib/ is the output of audit() from tail_fill_audit, including groups.npz.
+OUT/contributed_ROLE0_UNVERIFIED_16k.wav and OUT/bundled_ROLE0_UNVERIFIED_16k.wav are
+the candidate decodes, mono 16-bit PCM at 16 kHz.
+OUT/report.json has captures, with one entry for contributed and one for bundled. Each
+entry has first_counter, last_counter, supplied_role0_frames, complete_received_groups,
+seconds and spectra (each variant and window). The report then has
+shared_idle_supported_counters, byte_identical (shared counters whose data units match
+byte for byte), first_only_count (counters only in the contributed groups),
+second_only_count (counters only in the bundled groups) and a note
+that there is no satellite audio, feed identity or correspondence check.
+The report is also printed as JSON. Temporary directories inside OUT hold the decoder
+files and are removed after each capture.
+
+Used by:
+README.md, section "Audio evidence and limitations": it names this script as the
+reproduction of the RF-only test of the contributed March spectral result.
+"""
 import argparse
 import json
 from pathlib import Path

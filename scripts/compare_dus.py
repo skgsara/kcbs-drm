@@ -3,6 +3,35 @@
 Generate each data_units.npz independently with salvage_msc_packets.py --transport-only.
 The receipt lists every exact match, disagreement and one-sided coordinate. Phase zero
 carries a counter. Phases one and two use the assignments of each input archive.
+
+Each archive is read with checked_units from project_evs_group. Every row must be a 716-byte
+data unit with a counter from 0 to 0xffffffff and a phase from 0 to 2. Coordinates must be unique.
+The data-unit CRC in the last 2 bytes must pass. The high nibble of byte 1 must equal the phase.
+In phase 0, bytes 664 to 667 must hold the counter (big-endian). Any failure is an input error.
+
+Inputs:
+left: first receiver's data_units.npz, with arrays counters, phases and du.
+right: second receiver's data_units.npz, in the same layout.
+--out: save the JSON receipt to a new file. The file must not exist yet. Default: stdout.
+
+Outputs:
+A JSON receipt with format "drm-du-comparison-v1". It has the SHA-256 and data-unit count of
+each archive, same_archive_bytes, and the counts of shared, matching, differing, left-only and
+right-only data units. Byte totals are 716 bytes per shared coordinate, split into equal and
+differing bytes, and 716 bytes per matching data unit. The field coordinate_order is
+["counter", "phase"]. The receipt also lists matching_coordinates,
+left_only_coordinates and right_only_coordinates.
+Each disagreement has its coordinate, both data-unit SHA-256 values and the differing byte offsets.
+Exit status: 0 for a nonempty overlap with all shared data units equal, 1 for disagreements or an
+empty overlap, and 2 for an input error. An input error prints "<prog>: <error>" to stderr.
+
+Used by:
+examples/nov28/four-frequency/README.md, section "Replaying two wideband Airspy files":
+compare_dus.py left/data_units.npz right/data_units.npz --out comparison.json.
+examples/nov28/iq-holdout/replay-comparison.json is a receipt in the drm-du-comparison-v1 format.
+It does not name this script. examples/nov28/iq-holdout/README.md links that receipt as
+"Byte comparison".
+Tests: scripts/test_compare_dus.py
 """
 import argparse
 from hashlib import sha256

@@ -1,16 +1,66 @@
 """Validate fill-crib keys by Korean text quality, then propagate via the repeat.
 
-A wrong key produces uniform 16-bit values, so each code unit lands inside the
-Hangul syllable block (U+AC00-U+D7A3) with probability 0.171. Requiring a whole
-24-character group to be Hangul/space/punctuation has a false-positive rate near
-1e-16, which is far stronger than a lenient character-range gate. Keys that pass
-are then propagated to their carousel repeats: identical plaintext at two times
-means key(h) = cipher(h) XOR plaintext(g), exactly.
+A wrong key produces uniform 16-bit values, so each code unit lands inside the Hangul
+syllable block (U+AC00-U+D7A3) with probability 0.171. Requiring a whole 24-character
+group to be Hangul/space/punctuation has a false-positive rate near 1e-16, which is far
+stronger than a lenient character-range gate. Keys that pass are then propagated to their
+carousel repeats: identical plaintext at two times means key(h) = cipher(h) XOR
+plaintext(g), exactly.
 
 Every fully reconstructable 112-byte segment is then CRC-16 checked as the final
 independent confirmation. CRC-valid segments are reported separately.
 
 Usage: python scripts/hangul_key_filter.py <salvage dir> --out <dir>
+
+Steps:
+1. Seeds are the groups whose 16 fill-crib key bytes (candidate_ks) are all set in
+   candidate_mask. A seed decrypts the group's three 16-byte tails (du[698:714] of phases
+   0, 1 and 2) into 24 UTF-16LE code units. It passes when at least --min-hangul units are
+   Hangul syllables and at least --min-plausible units are plausible: Hangul syllables,
+   Hangul compatibility Jamo (U+3130-U+318F), printable ASCII, LF, CR, and the symbols
+   U+2103, U+00B0 and U+33A7. With the defaults (18 and 0) only the Hangul count is tested.
+   Under the uniform model above, a wrong key passes 18 of 24 with probability about
+   7e-10 (binomial tail, p = 0.171). This default gate is weaker than the whole-group rule
+   in the first paragraph.
+2. Each keyed group with all three tails proposes a key for each unkeyed group one
+   carousel period away (each period in --periods, forwards and backwards) that also has
+   three tails. Each of the anchor's three tails votes on each of the 16 key bytes, so a
+   single mismatched text byte cannot spoil the key. A tied top vote on any byte leaves the
+   group unkeyed. A derived key must pass the same --min-hangul test. This repeats for at
+   most 6 rounds and stops after a round that adds no key.
+3. Each run of 7 consecutive tails (112 bytes) whose groups all have a key is checked: the
+   CRC-16 (crc from the tail_fill_audit module) over bytes 0..93 must equal bytes 94..95,
+   big-endian. Every group that holds any byte of a CRC-valid segment is marked
+   crc_supported.
+
+Inputs:
+salvage (positional): a salvage directory; a relative path is resolved from the
+repository root. The script reads its groups.npz: counters, du, candidate_ks and
+candidate_mask.
+--out DIR (required): output directory, resolved the same way. It must not exist yet; the
+script creates it.
+--periods (default 323,646): carousel periods in groups, measured from validated
+plaintext. 323 groups gives 96% byte agreement and 646 groups 99.9%.
+--min-hangul (default 18): Hangul syllables required of the 24 code units.
+--min-plausible (default 0): plausible code units required of the 24; 0 disables this
+extra gate.
+
+Outputs:
+DIR/keys.npz: counters, ks (16 bytes per group), candidate_mask (groups with a kept or
+derived key), crc_supported and verified (both the per-group CRC flag, repeated over 16
+columns).
+DIR/crc_supported_text.json: each CRC-valid segment with start (tail index, 3 * counter +
+phase), plaintext_hex, and text (bytes 2..93 as UTF-16LE).
+DIR/report.json: periods, hangul_gate, fill_seeds, seeds_passing, derived,
+groups_with_key, groups_total, coverage, segments_checked, segments_crc_valid,
+distinct_crc_valid_bodies and groups_touched_by_crc.
+Prints the number of seeds before and after the Hangul gate, one line per propagation
+round that derives at least one key, and the report as JSON.
+
+Used by:
+No record under docs/ or examples/ cites this script. README.md, section "Text recovery
+and validation", notes that Hangul density is only a heuristic: the fill word 0xBBBB
+counts as a Hangul syllable.
 """
 import argparse
 import json

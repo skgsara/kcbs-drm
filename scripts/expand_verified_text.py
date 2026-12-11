@@ -1,10 +1,51 @@
 """Expand CRC-supported text cribs across the November data-unit corpus.
 
-Uses only previously CRC-valid 92-byte text bodies as cribs. Requires at least
-24 redundant text bytes to agree under the repeated group key before testing a
-candidate. Headers and CRCs are not guessed or searched. Only complete 96-byte
-segments passing the header and CRC checks contribute new supported key bytes.
-Neither CRC16 nor this model authenticates a message or identifies the codec.
+It uses only previously CRC-valid 92-byte text bodies as cribs. It requires at least 24
+redundant text bytes to agree under the repeated group key before it tests a candidate. Headers
+and CRCs are not guessed or searched. Only complete 96-byte segments that pass the header and
+CRC checks contribute new supported key bytes. Neither CRC16 nor this model authenticates a
+message or identifies the codec.
+
+Each data unit has a 16-byte tail at bytes 698 to 713. The tail of counter c and phase p is tail
+number 3 * c + p. Key byte ks[j] of a counter applies to column j of each of its three tails. A
+96-byte segment covers six consecutive tails: 2 header bytes, the 92-byte body, and a 2-byte
+big-endian CRC of the first 94 bytes. The CRC function comes from the tail_fill_audit module.
+
+The candidate starts are all tail numbers from which a six-tail segment touches at least one
+captured tail. For each start and crib body, propose() puts the body at segment bytes 2 to 93.
+Captured tails just before and after the segment are assumed to hold 0xbb fill. That fill can anchor
+key columns the text does not reach. Derived key bytes must agree with each other and with the
+known key bytes. The redundancy is the number of text observations minus the number of distinct
+key bytes they touch, and it must be at least 24. A candidate that fails either test is dropped
+without a status. A candidate is missing_data if one of its six tails was not captured, and
+missing_key if a key byte is still unknown. The header test needs byte 0 to be 0x05 or 0x85 and
+the low 4 bits of byte 1 to be 12. A failure is bad_header. A CRC mismatch is bad_crc. A segment
+that passes both is crc_supported, and the key bytes under its 96 bytes join the known set. The
+script makes up to 3 passes over all starts and stops after a pass that adds no key byte.
+
+Inputs:
+units_npz is an .npz file with arrays counters, phases and du, one data unit per row.
+keys_npz is an .npz file with arrays counters, ks and crc_supported. The key bytes flagged in
+crc_supported form the starting known set.
+segments_json is a JSON list of rows with plaintext_hex, each a 96-byte segment. Each row must
+pass the CRC, or the script raises ValueError. Bytes 2 to 93 of each row are the crib bodies.
+--out DIR is required and must not exist yet.
+All paths are used as given, relative to the current directory. The script needs NumPy.
+
+Outputs:
+The script creates DIR after the search. It writes DIR/keys.npz with counters (every counter in
+units_npz), ks (16 bytes per counter, 0 where unknown), crc_supported and verified (the same mask
+in both). It writes DIR/segments.json with each accepted segment: start, status, redundancy,
+plaintext_hex and text (the body decoded as UTF-16LE). It writes DIR/report.json with
+crib_text_bodies, candidate_starts, iterations, initial_crc_supported_key_bytes,
+crc_supported_key_bytes, complete_key_groups, role0_key_groups (all of ks[0..10] CRC-supported),
+crc_supported_segment_instances, tested_status_counts and a note, and prints the report. A
+conflict between CRC-supported key bytes, or a reconstruction that disagrees with its crib,
+raises AssertionError.
+
+Used by:
+No record under docs/ or examples/ cites this script.
+Tests: scripts/test_november_recovery.py tests propose().
 """
 import argparse
 import json

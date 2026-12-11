@@ -5,6 +5,44 @@ frame times, after removing each frame's across-band mean. All runs share ONE
 reference offset determined by counter differences. Deliberately wrong keys keep
 the same clear bytes, modes, erasures and group reuse. This is an exploratory
 alignment test, not an intelligibility measurement or codec-identification proof.
+
+The script decodes role-0 frames only. It takes the November 25 groups from counter 43709059
+on whose ks[0..10] are all CRC-supported, and XORs those 11 bytes into the keyed bytes of each
+role-0 frame. Each run of consecutive groups is decoded from scratch as EVS at 16 kHz, with
+the frames of roles 1 to 3 written as erasures. The first 12 frames (240 ms) of each run are
+skipped as decoder startup. The features are 16 log-spaced bands from 200 to 7600 Hz, taken
+with a 640-sample Hann window. The reference is sampled every 10 ms, and the search covers
+every common offset in 10 ms steps. Trial 0 uses the candidate keys. Each control XORs one
+random 11-byte value per group into the keyed bytes (generator seed 261127). The report notes
+that there is no positive alignment control yet.
+
+Inputs:
+--out is the output directory, relative to the repository root (required). It must not exist.
+--controls is the number of wrong-key controls (default 20).
+--compiler selects the EVS decoder build, tcc or gcc (default tcc). tcc runs
+work/ref/evs/build/EVS_dec.exe. gcc runs work/evs_gcc_independent/EVS_dec through
+wsl -d Ubuntu.
+Files read: work/nov25_decode_salvaged/groups.npz has the data units.
+work/nov25_repeated_text/keys.npz has the keys and their CRC support.
+work/live/session_20261125T054037Z/ref_20261125T054037Z.ts is the reference recording,
+which FFmpeg converts to 16 kHz mono.
+
+Outputs:
+<out>/UNVERIFIED_EVS_<first>-<last>.wav for each run, decoded with the candidate keys
+(16 kHz PCM16).
+<out>/scores.npz has the correlation for each trial and offset, and offset_step_seconds 0.01.
+<out>/report.json has the compiler, the reference path and length, the base counter, the
+number of groups and role-0 query frames, the offset range, the candidate and control
+results, and the number of controls that scored at least as high as the candidate.
+<out>/calls.json has every FFmpeg and decoder command with its return code and stderr tail.
+The script prints one JSON line per trial (trial, kind, peak_shape_correlation,
+offset_seconds) and then the report.
+
+Used by: No record under docs/ or examples/ cites this script.
+scripts/validate_november_alignment.py loads this script by path, uses its features,
+score_offsets and invoke functions, and reads the UNVERIFIED_EVS_<first>-<last>.wav files
+it writes.
+Tests: scripts/test_november_recovery.py imports score_offsets.
 """
 import argparse
 import json
