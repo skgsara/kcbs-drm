@@ -141,9 +141,10 @@ Mythos's advice is input; I decide.
   ([`../scripts/README.md`](../scripts/README.md#two-hash-recorded-scripts-edited-for-numpy-2-2026-12-11)). The full
   test suite runs 601 tests with 15 skipped and no error under NumPy 2.5.5. With the owner's agreement, the front
   page's policy section moved to the glossary.
-- The owner decided to keep, not delete, the agent transcripts of the readability session that printed paths under the
-  sealed folders ([`readability-review-2026-12-11.md`](readability-review-2026-12-11.md), status line and "Open items
-  for the owner").
+- The owner decided to keep, not delete, the agent transcripts and workflow outputs of the readability session that
+  hold the printed names of files under the sealed folders
+  ([`readability-review-2026-12-11.md`](readability-review-2026-12-11.md), status line and "Open items for the
+  owner").
 - Open for the owner: [`CREDITS.md`](CREDITS.md) does not yet name the receivers and other sources of the M1 capture
   (its content is the owner's to decide).
 
@@ -217,7 +218,8 @@ from `core/`, which stays frozen under GPL-3.0-only.
 - Scripts that the registered M1 pipeline imports or runs but that are not pinned (status "M1 pipeline" in
   [`../scripts/README.md`](../scripts/README.md#what-may-be-changed), for example `merge_transports.py`) are not
   edited. Do not touch a script whose output is part of a registered result; if you are unsure, leave it.
-- Clean-room files: not read, and not documented beyond their file names.
+- Clean-room files: not read. The spec describes their behaviour only from this repository's documents and from
+  black-box runs, never from their source.
 - Dated records: handoffs, consult briefings and replies, owner-decision files, the M1 protocol, capture plan,
   amendments and specs, block records, review notes, the M1 report and earlier next-session briefs. A short status
   line at the top, marked with the date it was added, is allowed where a reader would otherwise be misled; the docs
@@ -233,7 +235,8 @@ from `core/`, which stays frozen under GPL-3.0-only.
   - the RR1 sentences (D2: printed wherever the role-1 fill policy is documented; role-1 fill is never called
     "supported");
   - the [derived] marks of the report.
-- Anything under `contrib/kcbsdrm/keys` and `contrib/kcbsdrm/reference` (sealed; never open, list, hash or grep).
+- Anything under `contrib/kcbsdrm/keys` and `contrib/kcbsdrm/reference` (sealed; never open, list, hash or grep, and
+  never print a path under them).
 
 ### Checks
 
@@ -243,7 +246,8 @@ from `core/`, which stays frozen under GPL-3.0-only.
 - Test vectors: each vector's expected output is reproduced from its stated source (a generator in `upstream/vectors/`
   or a black-box run), and a second run gives the same bytes.
 - Before and after any change to a script, run its tests. As of commit `2bb2f30`, the full suite
-  (`python -m unittest discover -s scripts`) runs 601 tests with 15 skipped and no error or failure under NumPy 2.5.5.
+  (`work/venv/bin/python -m unittest discover -s scripts`, with the venv of "Fresh container" below) runs 601 tests
+  with 15 skipped and no error or failure under NumPy 2.5.5.
 
 ## Fresh container
 

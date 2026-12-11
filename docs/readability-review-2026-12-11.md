@@ -3,7 +3,8 @@
 Status, added 2026-12-11 after the pass: with the owner's agreement, the 21 NumPy 2 errors were fixed without a change
 of output ([NumPy 2 edit](../scripts/README.md#two-hash-recorded-scripts-edited-for-numpy-2-2026-12-11)), and the
 front page's policy section was replaced by a pointer to the glossary; the front page's new top part is now 128 lines.
-The owner decided to keep the agent transcripts that printed paths under the sealed folders; nothing was deleted.
+The owner decided to keep the agent transcripts and workflow outputs that hold the printed names of files under the
+sealed folders; nothing was deleted.
 
 This is the record of the readability pass that the
 [next-session brief](next-session-readability-2026-12-11.md) asked for. The project terms used here, such as M1, RR1,
