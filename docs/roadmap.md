@@ -9,8 +9,13 @@ Nothing in the broadcast is decoded with a key from a receiver: the whole chain 
 words (one slot in four) come out exact wherever a group's text tail is recovered; the other 27 masked bytes
 per group are the research frontier. This file is the top-level plan. Depth is in two companion documents:
 
-- [Next-session brief, 2026-12-11](next-session-2026-12-11.md) — **start here**: the prompt for a fresh session
-  (M1 Report and Upstream Preparation, goal, standing constraints, complete Stage 3 and VALID listening results, how to consult Mythos).
+- [Next-session brief: readability pass, 2026-12-11](next-session-readability-2026-12-11.md) — **start here**: the
+  prompt for the next session (a readability pass over the docs and code), the road map after it (the D1b (i)
+  amendments, D4, then Upstream Preparation), the standing constraints and how to consult Mythos.
+- [Draft upstream work plan, 2026-12-11](upstream-prep-plan-draft-2026-12-11.md) — not reviewed, not decided; the
+  upstream session reviews it first.
+- [Next-session brief, 2026-12-11](next-session-2026-12-11.md) — superseded; the brief for the session that wrote
+  the M1 Registered Report.
 - [Next-session brief, 2026-12-06](next-session-2026-12-06.md) — archived pre-freeze build brief (kept for its detailed
   fresh-container rebuild recipe).
 - [December 5 M1 build handoff](handoff-2026-12-05-m1-build.md) — the working log, with dated addenda up to
@@ -46,11 +51,11 @@ whole pre-fixed capture blocks that were analysed only after the analysis pieces
 | Replacement block 3 (`20261208T204500Z`, 20:45–23:55 UTC) | **recorded & analysed** (`data-dec08-m1-block3`, 122 staged cells + 2 early pre-native open cells, manifest `13137c8` 124 cells; `3205`: `N1=5.24%`, `N2=89.76%`; `6140`: `N1=13.58%`, `N2=93.02%`; provides night 2 alongside night `2026-12-06`; record `examples/dec05/m1-capture/results/session/block-20261208T204500Z-record.md`) |
 | Stage 2: analysis pieces & freeze commit | **done**: units 1–4c, 5a (`a40b843`), 5b (`b85a63b`), 6, 7, 8a, 8b (`171b7ae`), 8c (`43c983c`), 8d (`c1e4387`), `update_pins.py` (`e5f6b5a`), and freeze commit F2 (`dba4e55`, pinning `receiver_m8.py`) all verified and committed |
 | Pilot (development material, owner) | **done** (`320c6b4`, `answers-pilot.csv` `COMPLETE`, No Amendment 1; `LISTEN-SESSION-SPEC.md` §17 remains `None.`) |
-| Stage 3: replay aggregate, `ROLE1` audit, Step 7 (`X1a`–`X1c`) | **done & archived** under `examples/dec05/m1-capture/results/{analysis,role1,step7}/`: Condition 5 `meets=True` on both `3205 kHz` (`N1=25.36%`, `N2=88.71%`, 8 progs, 43.92% HQ share) and `6140 kHz` (`N1=36.00%`, `N2=89.47%`, 9 progs, 45.40% HQ share), with qualified-music `label_caveat`; `ROLE1` `--rf-gate gated` `tier=partial`, `RR1 (F_ge_1)` fired on both bands (policy row unchanged); `X1a` `0` unnamed/inconsistent across `3,741,240` slots |
+| Stage 3: replay aggregate, `ROLE1` audit, Step 7 (`X1a`–`X1c`) | **done & archived** under `examples/dec05/m1-capture/results/{analysis,role1,step7}/`: Condition 5 `meets=True` on both `3205 kHz` (`N1=25.36%`, `N2=88.71%`, 8 progs, 43.92% HQ share) and `6140 kHz` (`N1=36.00%`, `N2=89.47%`, 9 progs, 45.40% HQ share), with qualified-music `label_caveat`; `ROLE1` `--rf-gate gated` `tier=partial`, `RR1 (F_ge_1)` fired on both bands (policy row unchanged); `X1a` `0` unnamed/inconsistent in every one of the 6 frequency-blocks (`1,693,740` decided slots on 3205 kHz, `2,047,500` on 6140 kHz) |
 | Stage 3: registered listening session (owner) | **done (`status: VALID`)** (`e937902`, `dfc628b` in `examples/dec05/m1-capture/results/listen/`): `G1`–`G3` passed (`0` voids); `20/20` excerpts (`6/6` programmes) PASS E-half (`0` alt preferences); `CONDITION2_LISTEN = NOT_MEASURED (conceal-only half under-sampled: 0 informative of 20)` (`C_TESTED=0`); single informed listener; 63 s inter-sitting gap preserved verbatim in `answers-m1.csv` |
-| M1 Registered Report | **next**: assemble & verify report from committed `examples/dec05/m1-capture/results/` artifacts on `main` (see [next-session-2026-12-11.md](next-session-2026-12-11.md)), then owner sign-off and upstream preparation |
+| M1 Registered Report | **written; owner decisions taken 2026-12-11** ([report](M1-registered-report-2026-12-11.md), [decisions](owner-decisions-2026-12-11.md)). **M1 is recorded as not met on this capture**: conditions 1, 3, 5 and 6 met (6 on the owner's sign-off of the label; its revised wording confirmed 2026-12-11), 4 met vacuously (committer off), condition 2 `NOT_MEASURED` (estimator-alone half PASS, single listener aware of the hypotheses; conceal-only half not tested, because no listened programme had 3 excerpts with at least 12 role-1 fill slots). An independent verifier accepted revision 3 on 2026-12-11 |
 
-Open decisions that are the owner's: sign-off of the M1 Registered Report (including disposition of `CONDITION2_LISTEN = NOT_MEASURED (C_TESTED=0)`, `ROLE1 RR1 (F_ge_1)`, and the 63 s inter-sitting gap note), the shared-core licence and relicensing question (including the clean-room caveat), whether the first upstream PRs are codec-free and key-free, and when upstream maintainers may be contacted or external PRs/issues opened.
+Decided by the owner on 2026-12-11 (report section 10): M1 not met on this capture (D1a); the music path goes on through a prospective amendment that turns role-1 fill and solved role-2/3 slots off inside music, plus the listening-rule amendment it needs, both frozen before a fresh registered capture (D1b (i)); meanwhile the codec-free and key-free upstream preparation goes ahead (D1b (iii), D7), after a readability pass over the docs and code that the owner put first on 2026-12-11 ([brief](next-session-readability-2026-12-11.md)); the role-1 fill row stays unchanged for this registration, and role-1 fill is never called "supported" (D2, RR1); the VALID session stands with the sitting gap recorded (D3); the honest label is signed off, its revised wording confirmed (D5); shared-core licence GPL-2.0-or-later with MIT at the EVS wrapper and KCBX (D6); no maintainer contact before `libkcbs-core` and `kcbsd` are tested, then each contact approved one by one (D8). Still open: whether the two open block-3 cells (and `work/m1-out/`) still exist on the recording machine (D4), and, later, the text of the two D1b (i) amendments and any new capture blocks, each approved separately.
 
 ## Quality bars, per content class
 
@@ -71,11 +76,13 @@ better, 1.0 = clean) is the speech scale.
 > (`dba4e55`), all three registered capture blocks (`20261206T085500Z`, `20261206T204500Z`, and replacement block 3
 > `20261208T204500Z`), cross-block aggregation (`Condition 5 meets=True` on both `3205` and `6140 kHz`), `ROLE1` audit
 > (`RR1 (F_ge_1)` fired on both bands; role-1 fill policy unchanged), Step 7 (`X1a`: `0` unnamed / `0` inconsistent
-> across `3,741,240` slots), and the owner's registered listening session (`status: VALID`, `20/20` shipped preferred on
+> in every frequency-block; `1,693,740` decided slots on 3205 kHz, `2,047,500` on 6140 kHz), and the owner's registered listening session (`status: VALID`, `20/20` shipped preferred on
 > the E half across all 6 listened programmes, `CONDITION2_LISTEN = NOT_MEASURED (C_TESTED=0)`, single informed
 > listener, 63 s inter-sitting gap recorded verbatim) are complete and committed under
-> `examples/dec05/m1-capture/results/`. **M1 Registered Report** assembly from the committed artifacts is next
-> ([status above](#m1-status-and-the-way-to-the-report-2026-12-11)).
+> `examples/dec05/m1-capture/results/`. The [M1 Registered Report](M1-registered-report-2026-12-11.md) records **M1 as
+> not met on this capture** (owner decision D1a, 2026-12-11): condition 2's conceal-only half was not measured. The
+> music path waits for a fresh registration under a prospective amendment; the codec-free and key-free upstream work
+> goes ahead after a readability pass ([status above](#m1-status-and-the-way-to-the-report-2026-12-11)).
 
 | class | share of frames | bar | where it stands today |
 |---|---|---|---|
@@ -192,7 +199,11 @@ For every host, report the service ID, text-checksum results, and the number of 
 audio decoder. The November examples provide reference packets, frame counts and audio for comparison.
 [Reference decodes](november-2026.md)
 
-Open decisions for the owner (full list in the [desk study](upstream-hosts-2026-12-05.md#open-questions-for-user)):
-the shared-core licence (GPL-2.0-or-later vs the repo's GPL-3.0-only, and which authors must consent); whether
-the first PRs are codec-free and key-free; and when maintainers may be contacted (the desk study made no
-contact and opened no issue).
+Owner decisions of 2026-12-11 ([record](owner-decisions-2026-12-11.md); M1 report D6 to D8): the shared core
+(`libkcbs-core`, `libkcbs-keys`, `kcbsd`) is new code under GPL-2.0-or-later (a two-person clean room that keeps
+out `contrib/kcbsdrm` and anything derived from KoryoFront is recommended, report D6, and is followed); the EVS plug-in wrapper and the KCBX wire
+format are MIT; the existing research code stays GPL-3.0-only, except that `scripts/group_text_keys.py` is also
+offered under GPL-2.0-or-later. The first upstream contributions are codec-free and key-free. No maintainer is
+contacted, and no external issue or PR is opened, until the core and `kcbsd` are tested here and a short proposal
+per host is drafted; then each contact is approved by the owner one by one. The remaining questions are in the
+[desk study](upstream-hosts-2026-12-05.md#open-questions-for-user).
