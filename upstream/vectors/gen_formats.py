@@ -7,7 +7,8 @@ folder is run. The vectors are "vectors only" in the sense of upstream/vectors/R
 a verifier reproduces them from the spec with code of its own.
 
 Usage (synthetic; runs nothing outside this folder):
-  python3 gen_formats.py check     build all vectors and print a summary
+  python3 gen_formats.py check     build all vectors, assert the check values, and compare every stored file of the
+                                   five folders with the built one byte for byte
   python3 gen_formats.py write     build them and write words/, g192/, mime/, detect/ and kcbx/
 
 The words, G.192, MIME and detection vectors carry the licence of L1-FORMAT.md and KCBS-ABI.md (GPL-2.0-or-later);
@@ -353,6 +354,8 @@ def kcbx_cases():
     grp_short = kcbx_record(6, group_payload(9000, 0x3, words, states, masks)[:-1], source_id('kcbsd'), 0, 0)
     reader('R19-group-2527-bytes', 'a GROUP payload of 2,527 bytes: dropped and counted', 'stream', grp_short + end,
            res(['K05-end'], dropped_layout=1))
+    reader('R20-datagram-short', 'a datagram of 20 bytes, shorter than a header: dropped and counted', 'datagram',
+           end[:20], res([], dropped_datagrams=1))
 
     names = [name, 'kiwi:example.org:8073/3205', 'ubersdr:edo/6140', '', 'file:zero-481232604']
     ids = [{'name': n, 'fnv1a32': fnv1a32(n.encode('utf-8')), 'source_id': source_id(n)} for n in names]
@@ -387,23 +390,49 @@ def check(sets):
         print('%-7s %d vectors' % (name, len(vs)))
 
 
+def files_of(name, vs):
+    """The bytes of every file of one folder: the vectors and INDEX.json, by file name."""
+    out = {}
+    index = []
+    for v in vs:
+        data = (json.dumps(v, indent=1, ensure_ascii=False) + '\n').encode('utf-8')
+        out[v['id'] + '.json'] = data
+        index.append({'id': v['id'], 'description': v['description'], 'spec': v['spec'],
+                      'sha256': hashlib.sha256(data).hexdigest()})
+    lic = MIT if name == 'kcbx' else GPL
+    out['INDEX.json'] = (json.dumps({'license': lic, 'generator': 'gen_formats.py', 'vectors': index}, indent=1,
+                                    ensure_ascii=False) + '\n').encode('utf-8')
+    return out
+
+
+def compare(sets):
+    """Compare the stored files with the built ones; return the number of files that differ, are missing or extra."""
+    bad = 0
+    for name, vs in sets.items():
+        d = os.path.join(HERE, name)
+        built = files_of(name, vs)
+        stored = set(f for f in os.listdir(d) if f.endswith('.json')) if os.path.isdir(d) else set()
+        differ = 0
+        for fname, data in built.items():
+            path = os.path.join(d, fname)
+            if not os.path.exists(path) or open(path, 'rb').read() != data:
+                differ += 1
+                print('%s/%s: differs from the built file or is missing' % (name, fname))
+        extra = stored - set(built)
+        for fname in sorted(extra):
+            print('%s/%s: stored but not built' % (name, fname))
+        bad += differ + len(extra)
+        print('%-7s %d files compared, %d differ or are missing, %d extra' % (name, len(built), differ, len(extra)))
+    return bad
+
+
 def write(sets):
     for name, vs in sets.items():
         d = os.path.join(HERE, name)
         os.makedirs(d, exist_ok=True)
-        index = []
-        for v in vs:
-            path = os.path.join(d, v['id'] + '.json')
-            data = (json.dumps(v, indent=1, ensure_ascii=False) + '\n').encode('utf-8')
-            with open(path, 'wb') as f:
+        for fname, data in files_of(name, vs).items():
+            with open(os.path.join(d, fname), 'wb') as f:
                 f.write(data)
-            index.append({'id': v['id'], 'description': v['description'], 'spec': v['spec'],
-                          'sha256': hashlib.sha256(data).hexdigest()})
-        lic = MIT if name == 'kcbx' else GPL
-        with open(os.path.join(d, 'INDEX.json'), 'w', encoding='utf-8') as f:
-            json.dump({'license': lic, 'generator': 'gen_formats.py', 'vectors': index}, f, indent=1,
-                      ensure_ascii=False)
-            f.write('\n')
         print('wrote %d vectors to %s' % (len(vs), os.path.relpath(d, HERE)))
 
 
@@ -415,7 +444,8 @@ def main(argv):
     check(sets)
     if argv[1] == 'write':
         write(sets)
-    return 0
+        return 0
+    return 1 if compare(sets) else 0
 
 
 if __name__ == '__main__':

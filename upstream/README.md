@@ -11,7 +11,7 @@ contact needs the owner's approval, one by one.
 
 | Folder | Holds | Licence | State on 2026-12-11 |
 |---|---|---|---|
-| [`spec/`](spec/) | the specification; start at [`spec/README.md`](spec/README.md) | GPL-2.0-or-later, except four MIT files named there | written, under review |
+| [`spec/`](spec/) | the specification; start at [`spec/README.md`](spec/README.md) | GPL-2.0-or-later (the GNU General Public License, version 2 or later), except four MIT files named there | written, under review |
 | [`vectors/`](vectors/) | the test vectors and the programs that make them | by the spec each vector tests; the programs GPL-2.0-or-later | written, under review |
 | `libkcbs-core/` | the library, written from `spec/` and `vectors/` only | GPL-2.0-or-later | not started |
 | `kcbsd/` | the command-line receiver and `kcbs-receiver` | GPL-2.0-or-later | not started |

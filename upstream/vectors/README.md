@@ -11,7 +11,7 @@ JSON (JavaScript Object Notation) files; digests are SHA-256 (Secure Hash Algori
 
 - The programs (`kcbsvec.py`, `gen_vectors.py`, `gen_formats.py`, `oracle_convert.py`, `blackbox.sh`) and this file:
   GPL-2.0-or-later (the GNU General Public License, version 2 or later). Whether the part that makes MIT vectors should
-  itself be MIT is an open question ([`../spec/README.md`](../spec/README.md) section 5.2, item 24).
+  itself be MIT is an open question ([`../spec/README.md`](../spec/README.md) section 5.2, item 26).
 - Each vector file carries the licence of the spec it tests in its `license` key: MIT for `kcbx/` (it tests
   [`KCBX.md`](../spec/KCBX.md)), GPL-2.0-or-later for the rest.
 
@@ -30,9 +30,9 @@ JSON (JavaScript Object Notation) files; digests are SHA-256 (Secure Hash Algori
 Synthetic modes run nothing outside this folder and need only Python 3 and its standard library:
 
 ```
-python3 gen_vectors.py check                 # build cases S01 to S33 and compare the stored files
+python3 gen_vectors.py check                 # build cases S01 to S33 and compare the stored files; check set inputs
 python3 gen_vectors.py inputs SET OUTDIR     # write the input files of set x3, x4, fuzz or pool
-python3 gen_formats.py check                 # build the format vectors and print a summary
+python3 gen_formats.py check                 # build the format vectors and compare the stored files
 python3 gen_formats.py write                 # write words/, g192/, mime/, detect/ and kcbx/
 ```
 
@@ -91,7 +91,7 @@ storage format of MIME type `audio/evs` (`G01` to `G07`, `M01` to `M07`).
 - `K01` to `K07`: one record each. `fields` holds the header fields, `payload_hex` the payload and `record_hex` the
   whole record. A writer must produce `record_hex` from `fields` and the payload; a reader must decode `record_hex` to
   `fields` and the payload. `K06` is a `GROUP` record sent by `kcbsd` under its own source id.
-- `R01` to `R19`: reader cases, by the reader steps of `KCBX.md` section 2. `transport` is `"stream"` or
+- `R01` to `R20`: reader cases, by the reader steps of `KCBX.md` section 2. `transport` is `"stream"` or
   `"datagram"`, and `input_hex` holds the bytes (on a datagram transport, one datagram). `expected` is the reader
   result, with seven keys:
   - `records`: the records delivered in order, each a K vector id, or an object with the header fields and
@@ -110,8 +110,8 @@ storage format of MIME type `audio/evs` (`G01` to `G07`, `M01` to `M07`).
 ### 3.5 Record kinds of the generated sets
 
 The set descriptions name record kinds by letter. Each letter is one record at one slot of the broadcast; slot s has
-phase s mod 3 and counter base + s div 3, and the base differs per run. "Packets" lists the packets whose CRC is right,
-in position order 0 to 3.
+phase s mod 3 and counter base + s div 3, and the base differs per run (per file in `x3` and `x4`). "Packets" lists the
+packets whose CRC is right, in position order 0 to 3.
 
 | Letter | Record |
 |---|---|
@@ -128,7 +128,7 @@ in position order 0 to 3.
 | `h` | packets 0, 1 and 3 good; the bad packet 2 has header byte `0x55` |
 | `O` | a record of 729 bytes |
 | `N` | packets 0 and 3 good, phase nibble 3 |
-| `-` | no record (the slot is missing from the file) |
+| `-` | no record (the slot is missing from the file); written `_` in the input file names of `x3` and `x4` |
 
 - `x3`: every sequence of three letters over all 14 at each of the three slot offsets, one file per sequence; 8,232
   files in 33 runs of up to 250 files, each file with its own counters.
@@ -191,8 +191,11 @@ python3 upstream/vectors/gen_vectors.py check
 ```
 
 `gen_vectors.py check` builds the 33 cases and their intents and compares each stored `l1/` case file with them; it
-exits 0 when none differs. `gen_formats.py check` builds every format vector and checks the CRC-16, CRC-32 and FNV-1a
-check values and the frame counts. `gen_formats.py write` rewrites its five folders byte for byte. The files of
+also rebuilds the inputs of the four sets and compares each run's `inputs_sha256` (`HARNESS.md` section 4.2) with the
+set file. It exits 0 when nothing differs. `gen_formats.py check` builds every format vector, checks the CRC-16, CRC-32
+and FNV-1a check values and the frame counts, and compares every stored file of its five folders, `INDEX.json`
+included, with the built one byte for byte; it exits 0 when none differs. `gen_formats.py write` rewrites the five
+folders. The files of
 `l1/sets/` and `recorded/` come only from the differential mode; their `INDEX.json` digests let a reader check that a
 file is unchanged. The recorded runs of the differential mode are listed in
 [`../spec/PROVENANCE.md`](../spec/PROVENANCE.md), section "Black-box runs".

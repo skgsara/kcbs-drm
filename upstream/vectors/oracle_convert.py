@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Convert the output directory of the salvage oracle (scripts/salvage_msc_packets.py run with --transport-only
---save-packets) into the neutral result form of upstream/spec/HARNESS.md. Reads only the files the oracle writes:
-report.json, data_units.npz and packets.npz. Never imports or reads the oracle itself.
+--save-packets) into the neutral result form of upstream/spec/HARNESS.md. Reads only the files the oracle writes
+(report.json, data_units.npz and packets.npz) and the input dumps, to count records_read. Never imports or reads the
+oracle itself.
 
 Usage as a program: python3 oracle_convert.py OUTDIR INPUT [INPUT ...]  (prints the neutral JSON)."""
 

@@ -29,7 +29,8 @@ Not specified here: the text records in the unit tail, keys and unmasking (layer
 ### 1.2 Terms
 
 - Source: one ordered sequence of records from one receiver: a dump file, or one live input (see `KCBS-ABI.md`).
-- Record: the 728 bytes of one 400 ms DRM logical frame of the KCBS-2 stream (section 2.3).
+- Record: one entry of a source's container (section 3). A normal record is the 728 bytes of one 400 ms DRM logical
+  frame of the KCBS-2 stream (section 2.3); a record of another length is unusable (section 5.2).
 - Packet: 182 bytes of a record (section 2.2). A packet is good when its CRC is right and bad otherwise.
 - Data unit (unit): 716 bytes, the four packet bodies of one record joined (section 2.4).
 - Phase and counter: the place of a unit in its group (0, 1 or 2) and the 32-bit number of the group
@@ -53,9 +54,10 @@ Every rule carries one or more labels:
   `PROVENANCE.md` lists each with its version or hash.
 - [documented beyond permission: where]: taken from a public source that the owner's permission for outside reading
   did not cover. [`README.md`](README.md) section 5.1, item 14, asks the owner about these sources.
-- [observed behaviour: run]: known from runs of the oracle as a black box on inputs built for the purpose (runs B1 to
-  B9), or from agent A's own reading of the bundled dumps (R1). Both are defined in `PROVENANCE.md`, section
-  "Black-box runs"; a vector id (for example S05) names the vector that pins the rule.
+- [observed behaviour: run]: known from runs of the oracle as a black box (runs B1 to B8: B2 on a bundled dump, the
+  others on inputs built for the purpose), from B9, which runs agent A's own model on set `pool` and compares it with
+  the oracle's results of B8, or from agent A's own reading of the bundled dumps (R1). Both are defined in
+  `PROVENANCE.md`, section "Black-box runs"; a vector id (for example S05) names the vector that pins the rule.
 - [design]: a choice made in this spec, not taken from the oracle or a document. No design rule is confirmed by the
   owner yet. [`README.md`](README.md) section 5, "Open questions for the owner", lists the choices that have real
   alternatives (5.1) and gives every other design rule by topic (5.3).
@@ -67,11 +69,11 @@ itself is stated in full here.
 
 ### 2.1 CRC-16
 
-The CRC of packets and units is CRC-16 with polynomial `0x1021` (x^16 + x^12 + x^5 + 1), initial value `0xFFFF`, no
-bit reflection (most significant bit first), and a final XOR with `0xFFFF`. The CRC of the nine ASCII (American
-Standard Code for Information Interchange) bytes `123456789` is `0xD64E`. A stored CRC is two bytes, big-endian.
-[documented: core/SPEC.md section 2.1; ETSI (European Telecommunications Standards Institute) ES 201 980 V4.3.1 clause
-6.6.1.0 and Annex D] [observed behaviour: R1]
+The CRC of packets and units is CRC-16 with polynomial `0x1021` (x^16 + x^12 + x^5 + 1), initial value `0xFFFF`, no bit
+reflection (most significant bit first), and a final exclusive or (XOR) with `0xFFFF`. The CRC of the nine ASCII
+(American Standard Code for Information Interchange) bytes `123456789` is `0xD64E`. A stored CRC is two bytes,
+big-endian. [documented: core/SPEC.md section 2.1; ETSI (European Telecommunications Standards Institute) ES 201 980
+V4.3.1 clause 6.6.1.0 and Annex D] [observed behaviour: R1]
 
 ### 2.2 Packet
 
@@ -83,6 +85,9 @@ offset  size  field
 1       179   body
 180     2     crc   CRC-16 of bytes 0..179
 ```
+
+[documented: ETSI ES 201 980 V4.3.1 clause 6.6.1.0 (a header of 8 bits, a data field, a CRC of 16 bits over both);
+core/SPEC.md section 2.2 (a body of 179 bytes)]
 
 The header bits, most significant first, are: first flag (bit 7), last flag (bit 6), packet id (bits 5-4), padding
 flag (bit 3), continuity index (bits 2-0).
@@ -150,7 +155,7 @@ A reader takes the file from the start:
 
 1. If no bytes are left, the file ends normally. An empty file is valid and holds no records.
    [observed behaviour: B3 (S02)]
-2. If 1 to 3 bytes are left, the file ends in a truncated header.
+2. If 1 to 3 bytes are left, the file ends in a truncated header. [observed behaviour: B3 (S28, S29)]
 3. Otherwise it reads `n`. If `n` is 0 or more than 1,048,576, the file has a bad record length. This check comes
    before the check of the bytes left, so a length of 1,048,577 followed by 10 bytes is a bad record length, also when
    truncated tails are allowed. [observed behaviour: B3 (S24, S25)]
@@ -188,12 +193,12 @@ and 2026-11-28 declared the following. [documented: examples/nov28/standard-serv
 - SDC type 5 (application information), raw entity `08 50 c1 b3 00 00`: short id 0, stream id 0, packet mode, data
   unit indicator 1 (data units), packet id 0, enhancement flag 0, application domain 1, packet length 179, and two
   bytes of application data, both 0.
-- SDC type 1 (label), short id 0: the UTF-8 label `조선중앙제2라지오방송`.
+- SDC type 1 (label), short id 0: the UTF-8 (8-bit Unicode Transformation Format) label `조선중앙제2라지오방송`.
 
 Application domain 1 is the DAB (Digital Audio Broadcasting) domain [documented: docs/upstream-onair-2026-12-11.md]
-[documented beyond permission: ETSI TS 101 968 V1.4.1 clause 4.3.1 Table 2]. A receiver that reads a DAB user
-application type from the application data gets `0x000`, which the DAB registry lists as "reserved for future
-definition" [documented: docs/upstream-hosts-2026-12-05.md] [documented beyond permission: ETSI TS 101 756 V2.5.1
+[documented beyond permission: ETSI TS (technical specification) 101 968 V1.4.1 clause 4.3.1 Table 2]. A receiver that
+reads a DAB user application type from the application data gets `0x000`, which the DAB registry lists as "reserved for
+future definition" [documented: docs/upstream-hosts-2026-12-05.md] [documented beyond permission: ETSI TS 101 756 V2.5.1
 clause 5.10 Table 16]. This is why stock receivers drop the service as unsupported.
 
 On air, a packet is the packet length plus 3 bytes: 179 + 3 = 182, and 728 / 182 = 4 packets per logical frame.
@@ -232,7 +237,7 @@ when no other record of that source comes between them, so a window never holds 
 The records of a dump are consecutive in file order. For live input, `KCBS-ABI.md` section 3.2 says when two pushed
 records are consecutive: a gap in the sequence numbers ends every window. [design]
 
-### 5.1 Facts about one record
+### 5.1 What salvage reads from a record
 
 Salvage reads these facts from a record of 728 bytes; `du` is its four bodies joined (section 2.4).
 
@@ -402,6 +407,7 @@ scripts/group_store.py and core/SPEC.md section 6.2]
 | two or more inputs whose units are not all equal | nothing: the coordinate is left out |
 
 The merged set is sorted by counter, then phase, and is the same whatever the order in which the inputs are given.
+[design]
 
 The merge sees whole units only. It cannot combine the partial packets of different sources, so it can give fewer
 units than packet-level pooling of the same sources. [documented: core/SPEC.md section 6.1 (on five recordings of
@@ -510,11 +516,15 @@ counters `conflicts` and `missing_baseline` are the lengths of the report lists 
 | `complete_groups`, `baseline_groups`, `extra_groups`, `missing_baseline` | section 6.5 |
 | `words_lost`, `words_masked_unknown`, `words_partial` | word states over the groups handed out (section 9.1) [design] |
 
+The groups handed out are the counters at which the pool holds at least one body, quarantined or not: in a live
+context, the held groups once they are final (`KCBS-ABI.md` section 4). A coordinate of such a group with no unit and
+no packet row gives 20 lost words. [design]
+
 ## 12. Limits
 
 - The oracle is the only evidence for sections 5.1 to 5.6 and for the coordinate-wide quarantine of section 6.3.
   Black-box runs B4 and B5 cover every sequence of three records over 14 kinds of record and every sequence of four
-  records over 9 kinds; B6 covers 300 random cases of one to three sources, and B8 and B9 cover 300 random cases of two
-  to four sources that receive the same groups (set `pool`).
+  records over 9 kinds; B6 covers 300 random cases of one to three sources, and B8 covers 300 random cases of two to
+  four sources that receive the same groups (set `pool`), which B9 confirms with agent A's own model.
 - Phase values 3 to 15 are never assigned; nothing gives them a meaning.
 - Aligning a source that has no phase-0 unit by trailer fragments or receive time is not part of these rules.

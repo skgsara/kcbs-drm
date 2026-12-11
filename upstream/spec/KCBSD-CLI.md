@@ -3,7 +3,8 @@
 
 Status: WIP (work in progress, unreviewed).
 
-`kcbsd` is the command-line receiver built on `libkcbs-core`. It reads KCBS-2 records from dump files or from KCBX
+`kcbsd` is the command-line receiver built on `libkcbs-core`. It reads records of KCBS-2, the DRM (Digital Radio
+Mondiale) shortwave service of North Korea's Korean Central Broadcasting Station (KCBS), from dump files or from KCBX
 streams, runs them through the library ([`KCBS-ABI.md`](KCBS-ABI.md)), and writes frames, KCBX groups and the status
 in JSON (JavaScript Object Notation). This file fixes its options, its modes, its outputs and its exit codes, so that a
 host such as OpenWebRX+ or a script can run it without reading its code. `kcbs-receiver` is the same program under
@@ -11,7 +12,7 @@ another name, with the fixed command line that OpenWebRX+ gives the Dream receiv
 ([`KCBS-RECEIVER.md`](KCBS-RECEIVER.md)). The program picks its contract from the name it is called by
 (`KCBS-RECEIVER.md` section 2).
 
-Everything in this file is [design]. Evidence labels are as in [`README.md`](README.md), section "Evidence labels".
+Everything in this file is [design]. Evidence labels are as in [`README.md`](README.md) section 2.
 Terms are as in [`L1-FORMAT.md`](L1-FORMAT.md) section 1.2.
 
 ## 1. Scope
@@ -22,7 +23,7 @@ and the stall deadline, `--verify`, `--help`, `--version`, signals and exit code
 
 Not specified here, and kept for later specs: text output (layer L2); audio output as PCM (pulse-code modulation) and
 the options of the EVS (Enhanced Voice Services) plug-in (layer L3); RSCI input (the receiver status and control
-interface of DRM, Digital Radio Mondiale) and any other input adapter. A build that lacks a later layer does not
+interface of DRM) and any other input adapter. A build that lacks a later layer does not
 accept its options.
 
 ## 2. Command line
@@ -57,7 +58,7 @@ Each `--dump` is one source. `kcbsd` reads it with the rules of `L1-FORMAT.md` s
 
 | Field | Value |
 |---|---|
-| `source_id` | `kcbs_source_id()` of the UTF-8 name `file:` followed by the file's base name (the part after the last `/`); `file:-` for standard input |
+| `source_id` | `kcbs_source_id()` of the UTF-8 (8-bit Unicode Transformation Format) name `file:` followed by the file's base name (the part after the last `/`); `file:-` for standard input |
 | `seq` | the record's index in the file, from 0 |
 | `rx_time_us` | 0 |
 | `freq_hz` | 0 |
@@ -84,20 +85,33 @@ input:
 ADDR may be left out (`tcp::7373`); it is then `127.0.0.1`. `kcbsd` listens on another address only when the command
 line names it.
 
+KCBX senders are trusted for finality. Any sender can build an intact record for any counter, which confirms that
+counter, moves the horizon and can start an epoch (`KCBS-ABI.md` sections 4.2 to 4.4); `kcbsd` does not check that a
+sender is a receiver. An operator who names an address other than a loopback one trusts every host that can reach it.
+
 `kcbsd` reads KCBX by the reader steps of `KCBX.md` section 2 and maps each record as `KCBX.md` section 6 says: `MSC`
 to `kcbs_push_msc()`, `UNIT` to `kcbs_push_unit()`, `END` to `kcbs_end_source()`. A `SERVICE` record is passed to
 `kcbs_is_kcbs2()`, and its result sets `kcbs.service` in the status (`STATUS-JSON.md` section 4). A `HELLO` record sets
-the source's name in the status. A `GROUP` record on input is skipped and counted as an unknown kind. When a byte
-stream ends, every source seen on it that has not sent `END` is ended (`KCBX.md` section 3.6).
+the source's name in the status; `kcbsd` keeps the names of at most 1,024 ids per input, dropping the one named longest
+ago. A `GROUP` record on input, which the reader delivers, is skipped by `kcbsd` and counted in the input's
+`skipped_unknown` (`STATUS-JSON.md` section 4.5). When a byte stream ends, every source seen on it that has not sent
+`END` is ended (`KCBX.md` section 3.6).
+
+In real-time mode, a KCBX source that has sent no `MSC` or `UNIT` record for `--idle-ms` milliseconds of host monotonic
+time (section 6) is ended as for a lost connection: `kcbsd` calls `kcbs_end_source()`, and the status shows `ended`
+`"disconnect"`. A datagram input has no connection whose end could end its sources, so without this rule a sender
+that stops without `END` would keep its slot, and after `max_sources` such senders every new source would be refused.
+A source that sends again after its end starts again (`KCBS-ABI.md` section 3.1).
 
 Records from a remote sender must not stop the run:
 
 - Before a push, `kcbsd` clears bits 3 to 31 of the metadata's `flags`, which a KCBX reader ignores (`KCBX.md` section
   3.1) and the library refuses (`KCBS-ABI.md` section 3.3).
 - A record that the library refuses with `KCBS_E_ARG`, `KCBS_E_UNSUPPORTED` or `KCBS_E_LIMIT` (`KCBS-ABI.md` section
-  11), for example one with `source_id` 0, an empty `MSC` record, or a record from a source beyond `max_sources`, is
-  dropped. It is counted in the `rejected_input` of its source in the status (`STATUS-JSON.md` section 4.4), and a
-  line on standard error names the source and the error, at most once per second per source.
+  11), for example one with `source_id` 0 or one from a source beyond `max_sources`, is dropped. It is counted in the
+  total `kcbs.rejected_input` of the status, and also in the `rejected_input` of its source when the status lists that
+  source (`STATUS-JSON.md` sections 4 and 4.4). A line on standard error names the last source and error and the number
+  of records refused since the previous such line, at most once per second.
 - When the reader stops a byte stream from a connection (`KCBX.md` section 2), `kcbsd` closes that connection, ends
   the sources seen on it as for a lost connection, and writes a line to standard error; the run goes on. A file or
   standard input that the reader stops is an input error (section 9).
@@ -112,7 +126,8 @@ All inputs feed one context, so their records are pooled (`L1-FORMAT.md` section
 In replay mode (section 5) the inputs are read one after another, in the order of the command line: all records of the
 first input, then all of the second, and so on. With at-flush finality, the default in replay (section 6), no group is
 final before the end, so the result equals the batch result over the same inputs (`L1-FORMAT.md` sections 6 and 7),
-which does not depend on their order. With `--finality horizon` in replay, the horizon passes the counters of the first
+which does not depend on their order, except for the container error reported and the source index of a truncated
+tail (`L1-FORMAT.md` section 3). With `--finality horizon` in replay, the horizon passes the counters of the first
 input before the second is read, so the second input's packets for those counters are late (`KCBS-ABI.md` section 5)
 and are not pooled. Horizon replay is for testing the live rules on one input.
 
@@ -125,6 +140,7 @@ In real-time mode the records are pushed in the order they arrive.
 | `--g192 FILE` | no | G.192 frames (`L1-FORMAT.md` sections 10.1 and 10.2) |
 | `--mime FILE` | no | frames in the storage format for MIME type `audio/evs` (`L1-FORMAT.md` sections 10.1 and 10.3) |
 | `--kcbx-out SPEC` | no | KCBX `GROUP` records (section 4.2) |
+| `--kcbx-name NAME` | no | the source name of the KCBX output (section 4.2); default `kcbsd` |
 | `--status-socket PATH` | no | status JSON on a Unix-domain socket server (`STATUS-JSON.md` section 1) |
 | `--status-file FILE` | no | status JSON lines to FILE, `-` for standard output |
 | `--result FILE` | no | the test-harness result of [`HARNESS.md`](HARNESS.md) section 2, `-` for standard output |
@@ -145,12 +161,16 @@ group in real-time mode.
 
 `--kcbx-out SPEC` takes `FILE`, `-`, `tcp:ADDR:PORT` (connect to a listener), `unix:PATH` (connect to a listener) or
 `udp:ADDR:PORT` (send one datagram per record). Every record `kcbsd` sends carries the `source_id` of
-`kcbs_source_id("kcbsd")`, because `kcbsd` forms the groups from all its sources (`KCBX.md` section 3.7). It sends:
+`kcbs_source_id(NAME)`, where NAME is the value of `--kcbx-name` (default `kcbsd`), because `kcbsd` forms the groups
+from all its sources (`KCBX.md` section 3.7). Two instances that send to one reader need different names: a reader
+takes records with the same name as one source (`KCBX.md` section 4). It sends:
 
-1. a `HELLO` record at the start, with `name` `"kcbsd"`, `host` set to the program and version (for example
+1. a `HELLO` record at the start of the output and at the start of every new connection, and on a `udp:` output also
+   every 10 s in real-time mode, with `name` NAME, `host` set to the program and version (for example
    `"kcbsd 1.0.0"`), `freq_hz` 0 and `clock` `"none"`;
 2. one `GROUP` record per `KCBS_EV_GROUP` event, in event order: `counter`, `group_flags`, and the 60 words with their
-   states and known masks; `seq` is the number of `GROUP` records sent before it, from 0; `rx_time_us` is 0;
+   states and known masks; `seq` is the number of `GROUP` records produced before it, sent or dropped, from 0, so that a
+   reader sees a gap where records were dropped; `rx_time_us` is 0;
 3. an `END` record with reason 0 when the run ends normally, or 2 when it ends with an error.
 
 When a connection fails, `kcbsd` tries again every 2 s in real-time mode, and stops with an output error (section 9)
@@ -197,6 +217,8 @@ end by itself, so a run with a socket input ends only by a signal (section 8).
 | `--horizon-groups W` | 4 | `horizon_groups` of the context; horizon mode only |
 | `--max-held-groups M` | 64 in horizon mode, 0 in at-flush mode | `max_held_groups` of the context; a value other than 0 with at-flush is a usage error |
 | `--deadline-ms MS` | 4000 | the stall deadline in milliseconds; real-time mode only; 0 turns it off |
+| `--max-sources N` | 16 | `max_sources` of the context, 1 to 1024 |
+| `--idle-ms MS` | 10000 | a KCBX source with no record for MS milliseconds is ended (section 3.2); real-time mode only; 0 turns it off |
 
 An option given for a mode it does not apply to is a usage error. `kcbsd` opens one context with
 `kcbs_config_default()` and these changes; the other fields keep their defaults.
@@ -221,18 +243,22 @@ vector's `expected` value by the equality rule of `HARNESS.md` section 2: every 
 It runs in replay mode with at-flush finality, and with `--allow-truncated-tail` when the vector's
 `allow_truncated_tail` is true. It takes the synthetic case vectors (`../vectors/l1/S*.json`), whose sources are
 inside the file, and the recorded vectors (`../vectors/recorded/R*.json`), whose dumps are looked up under `--dumps DIR`
-(default: the current directory) by the path the vector names. A recorded vector whose dump is missing or has another
+(default: the current directory) by the path the vector names. Any other file, a set file of `../vectors/l1/sets/`
+included, is a usage error (status 2). A recorded vector whose dump is missing or has another
 SHA-256 digest (Secure Hash Algorithm, 256 bits) is skipped with exit status 0 and the word `skipped` on standard
 error. The output on standard output is one line: `pass`, `fail` or `skipped`, a space and the vector id.
 
 ## 8. Help, version, signals and standard error
 
 - `--help` prints the usage to standard output and exits 0.
-- `--version` prints, as its first line, `kcbsd X.Y.Z; keys: yes|no; evs: yes|no`, where X.Y.Z is the program's
-  version and the two words say whether the build has the key layer and the EVS plug-in loader. The second line is the
-  output of `kcbs_version()`. It exits 0.
+- `--version` prints, as its first line, `kcbsd X.Y.Z; keys: yes|no; evs: yes|no; demod: yes|no`, where X.Y.Z is the
+  program's version. `keys` says whether the build has the key layer. `evs` says whether an EVS plug-in is configured
+  and loads, with a `kcbs_evs_abi()` the program accepts ([`EVS-PLUGIN.md`](EVS-PLUGIN.md) section 1); the options that
+  configure one belong to layer L3, so in v1 it is always `no`. `demod` says whether the build has the DRM demodulator
+  of `kcbs-receiver` (`KCBS-RECEIVER.md` section 2). The second line is the output of `kcbs_version()`. It exits 0.
 - At the end of a run, `kcbsd` prints one summary line to standard error: the number of records read, units, complete
-  groups, records dropped from input queues, records the library refused and KCBX records dropped on output.
+  groups, records dropped from input queues, records the library refused, KCBX records dropped on output, and the five
+  KCBX reader counters (`KCBX.md` section 2) summed over the KCBX inputs.
 - SIGINT and SIGTERM end the run as at the end of input (section 6): `kcbsd` flushes the context, writes the last
   frames, groups and status, sends `END`, removes its status socket and exits 0. A second signal exits at once with
   status 130 for SIGINT and 143 for SIGTERM.
@@ -245,7 +271,7 @@ error. The output on standard output is one line: `pass`, `fail` or `skipped`, a
 |---|---|
 | 0 | the run ended normally, or `--verify` passed or skipped |
 | 1 | `--verify` found a mismatch |
-| 2 | usage error: an unknown option, a bad value or a forbidden combination |
+| 2 | usage error: an unknown option, a bad value or a forbidden combination; also a build without the demodulator called as `kcbs-receiver` or `dream` (`KCBS-RECEIVER.md` section 2) |
 | 3 | input error: an input file that cannot be opened, a dump with a bad record length or an unallowed truncated tail, or a KCBX file or standard input that its reader stops (`KCBX.md` section 2) |
 | 4 | output error: an output that cannot be opened, or one that cannot be written in replay mode |
 | 5 | library error: a call returned `KCBS_E_NOMEM` or `KCBS_E_STATE` |

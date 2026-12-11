@@ -10,12 +10,12 @@ This page and [`kcbx.h`](kcbx.h) are under the MIT licence, so that any host pro
 its own licence. The page is self-contained: it needs no other file of this folder. Where `kcbs.h` shares a field with
 KCBX, `kcbs.h` follows this page.
 
-Every rule on this page is [design] (see [`README.md`](README.md), "Evidence labels"); KCBX has no older
+Every rule on this page is [design] (see [`README.md`](README.md) section 2); KCBX has no older
 implementation to observe. Its vectors are in [`../vectors/kcbx/`](../vectors/kcbx/).
 
-Terms: a record in KCBX is one header and one payload. An MSC (main service channel) record is the 728 bytes that a DRM
-(Digital Radio Mondiale) receiver takes from the main service channel (MSC) for one 400 ms frame of the KCBS-2 data
-stream. A unit is the 716-byte data unit carried by four packets. A source is one receiver, file or stream of records.
+Terms: a record in KCBX is one header and one payload. An MSC record is the 728 bytes that a DRM receiver takes from the
+main service channel (MSC) for one 400 ms frame of the KCBS-2 data stream. A unit is the 716-byte data unit carried by
+four packets. A source is one receiver, file or stream of records.
 
 ## 1. Byte order and framing
 
@@ -43,13 +43,15 @@ Every record starts with a 32-byte header:
 | 28 | 4 | `crc32` | section 5 |
 
 `seq` and `rx_time_us` have the meaning above in `MSC` and `UNIT` records only. In a `GROUP` record, `seq` counts the
-`GROUP` records that the same source sent before it, from 0, and `rx_time_us` is the receive time of the group's last
+`GROUP` records that the same source produced before it, sent or not, from 0, so that a gap shows records a reader
+did not get, and `rx_time_us` is the receive time of the group's last
 record, or 0. In `SERVICE`, `HELLO` and `END` records both are 0 or the values of the source's latest `MSC` or `UNIT`
 record; a reader does not use them.
 
 A reader of version 1 takes each record through these steps, in order:
 
-1. Header. Once the first 32 bytes of a record are there, the reader checks `magic`, `version` (1), `header_bytes` (at
+1. Header. A datagram shorter than 32 bytes is dropped and counted in `dropped_datagrams`. Otherwise, once the first
+   32 bytes of a record are there, the reader checks `magic`, `version` (1), `header_bytes` (at
    least 32) and `payload_bytes` (at most 1,048,592, the largest `MSC` payload: 16 + 1,048,576, sections 3 and 3.2).
    On a byte stream a failed check stops the reader with the error `bad_magic`, `bad_version`, `bad_header_bytes` or
    `bad_payload_bytes`, because the record boundaries are lost. On a datagram transport the datagram is dropped and
@@ -101,8 +103,7 @@ none) and the five counters named above.
 | 8 | 4 | `flags` | bit 0: the receive time comes from a disciplined clock (NTP, the Network Time Protocol, or GPS, the Global Positioning System); bit 1: the source is a recording; bit 2: `seq` does not count lost frames reliably; bits 3 to 31: 0 |
 | 12 | 4 | reserved | 0 |
 
-A reader ignores the reserved fields and flag bits 3 to 31. NTP is the Network Time Protocol and GPS the Global
-Positioning System.
+A reader ignores the reserved fields and flag bits 3 to 31.
 
 ### 3.2 MSC
 
@@ -142,7 +143,7 @@ source sends it at its start and whenever the signalling changes.
 | 16 | 4 | `stream_len_b` | SDC type 0, part B bytes |
 | 20 | 2 | `app_data_len` | n |
 | 22 | n | `app_data` | the application data bytes of SDC type 5 |
-| 22 + n | rest | `label` | the service label in UTF-8, not terminated; may be empty |
+| 22 + n | rest | `label` | the service label in UTF-8 (8-bit Unicode Transformation Format), not terminated; may be empty |
 
 ### 3.5 HELLO
 
@@ -183,8 +184,8 @@ that id with `HELLO`.
 ## 4. Source id
 
 `source_id` is the 32-bit FNV-1a (Fowler-Noll-Vo, variant 1a) hash of the source name, taken as UTF-8 bytes: start from
-`0x811C9DC5`; for each byte, XOR the byte into the hash and multiply by `0x01000193` modulo 2^32. A result of 0 becomes
-1, since 0 means "no source".
+`0x811C9DC5`; for each byte, combine the byte into the hash by exclusive or (XOR) and multiply by `0x01000193` modulo
+2^32. A result of 0 becomes 1, since 0 means "no source".
 
 A source name should say where the records come from. Suggested forms: `kiwi:<host>:<port>/<kHz>`,
 `ubersdr:<site>/<kHz>`, `dream:<host>/<kHz>`, `file:<file name>`. Two sources with the same name are one source to a
@@ -204,7 +205,7 @@ set to zero, followed by the payload. The CRC of the nine ASCII bytes `123456789
 | `MSC` record | `kcbs_push_msc()` with the record bytes |
 | `UNIT` record | `kcbs_push_unit()` with `unit` and `ok_mask` |
 | header and meta block | the fields of `kcbs_meta` with the same names; `kcbs_meta`'s reserved fields are 0 |
-| `SERVICE` record | the fields of `kcbs_sdc_info` with the same names |
+| `SERVICE` record | the fields of `kcbs_sdc_info` with the same names; `service_id` masked to its low 24 bits; `kcbs_sdc_info`'s reserved field is 0 |
 | `END` record | `kcbs_end_source()` |
 | `GROUP` record | a `KCBS_EV_GROUP` event |
 

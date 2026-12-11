@@ -7,7 +7,8 @@ pool) are built from record kinds and seeds and have no intent; the oracle's out
 
 Synthetic modes (they run no tool outside this folder):
   python3 gen_vectors.py check                build the cases and their intents, and compare each stored l1/ case file
-                                              with the case and its intent
+                                              with the case and its intent; rebuild the set inputs and compare their
+                                              digests with the stored set files
   python3 gen_vectors.py inputs SET OUTDIR    write the input files of set x3, x4, fuzz or pool, one folder per
                                               run, and OUTDIR/runs.json (OUTDIR must not exist)
 
@@ -532,6 +533,11 @@ SET_SPEC = {
 }
 
 
+def inputs_digest(files):
+    """SHA-256 of the SHA-256 digests (32 bytes each) of a run's files, joined in file order (HARNESS.md 4.2)."""
+    return hashlib.sha256(b''.join(hashlib.sha256(data).digest() for _, data in files)).hexdigest()
+
+
 def write_inputs(name, outdir):
     os.makedirs(outdir)
     runs = []
@@ -541,7 +547,8 @@ def write_inputs(name, outdir):
         for fname, data in files:
             with open(os.path.join(rdir, fname), 'wb') as f:
                 f.write(data)
-        runs.append(dict({'run': run, 'files': [f for f, _ in files], 'allow_truncated_tail': allow}, **extra))
+        runs.append(dict({'run': run, 'files': [f for f, _ in files], 'allow_truncated_tail': allow}, **extra,
+                         inputs_sha256=inputs_digest(files)))
     with open(os.path.join(outdir, 'runs.json'), 'w') as f:
         json.dump({'set': name, 'runs': runs}, f, indent=1)
         f.write('\n')
@@ -633,6 +640,16 @@ def main(argv):
                     bad += 1
                     print('%s: the stored file differs from the case and its intent' % c['id'])
         print('%d cases built; %d stored files compared, %d differ' % (len(allc), stored, bad))
+        for name in SETS:
+            path = os.path.join(HERE, 'l1', 'sets', name + '.json')
+            if not os.path.exists(path):
+                continue
+            with open(path) as f:
+                stored_runs = {r['run']: r.get('inputs_sha256') for r in json.load(f)['runs']}
+            built = {run: inputs_digest(files) for run, files, _, _ in set_runs(name)}
+            differ = sum(stored_runs.get(r) != d for r, d in built.items()) + len(set(stored_runs) - set(built))
+            bad += differ
+            print('set %s: %d runs built, %d input digests differ from the set file' % (name, len(built), differ))
         return 1 if bad else 0
     if mode == 'inputs':
         write_inputs(argv[2], argv[3])

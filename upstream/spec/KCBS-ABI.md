@@ -58,10 +58,10 @@ to 65536, `max_sources` 1 to 1024, `max_held_groups` 0 or 1 to 1,048,576, `resyn
 `finality` is `KCBS_FINAL_AT_FLUSH` and `max_held_groups` is not 0. A host that wants at-flush mode therefore sets
 `max_held_groups` to 0 after `kcbs_config_default()`. [design]
 
-Every struct that a host passes starts with `struct_size`. For `kcbs_event`, `kcbs_stats`, `kcbs_source_stats` and
-`kcbs_sdc_info`, a `struct_size` below the v1 size gives `KCBS_E_ARG` (for `kcbs_is_kcbs2()`, the result 0); a larger
-one is allowed, and the library fills the v1 fields and leaves the rest as the host set them. `kcbs_close(NULL)` does
-nothing. [design]
+Every struct that a host passes starts with `struct_size`, except `kcbs_meta`, which is fixed at 32 bytes. For
+`kcbs_event`, `kcbs_stats`, `kcbs_source_stats` and `kcbs_sdc_info`, a `struct_size` below the v1 size gives
+`KCBS_E_ARG` (for `kcbs_is_kcbs2()`, the result 0); a larger one is allowed, and the library fills the v1 fields and
+leaves the rest as the host set them. `kcbs_close(NULL)` does nothing. [design]
 
 ## 3. Sources, metadata and sequence numbers
 
@@ -107,6 +107,8 @@ When a record arrives at a source whose last accepted record had sequence `s`:
   consecutive backward records, the source resyncs: its window is cleared, the last of those records is accepted
   as the new start, and `seq_resyncs` grows by 1.
 
+The cases are tried in the order listed, so `seq = s + 2^31`, which is both ahead of `s + 1` and behind `s`, is a gap.
+The run of backward records counts the backward records since the last accepted record; a duplicate does not end it.
 The first record of a source is accepted whatever its `seq`. A host that restarts its frame count calls
 `kcbs_end_source()` first. [design]
 
@@ -135,9 +137,24 @@ Converting to a signed type is not used, because the result is implementation-de
 
 ## 4. Finality
 
-A held group is a counter for which the pool holds something. A group becomes final once; after that its
-outcome is fixed. A counter is closed when its group is final or when a rule below closes it; packets offered to a
-closed counter are late (section 5). The events of a final group come out of `kcbs_poll` (section 7).
+A held group is a counter for which the pool holds something. A group becomes final once while the context
+remembers it (below); after that its outcome is fixed. The events of a final group come out of `kcbs_poll` (section
+7). A counter is closed when one of these holds:
+
+1. horizon mode, H is set, and the counter is W or more behind H (section 4.3);
+2. the counter is at or before the last counter given to `kcbs_finalize_through()` (section 4.5);
+3. the context keeps a tombstone for the counter (section 5.2);
+4. the counter is in the old band of the last epoch, while the context keeps that band (section 4.4).
+
+Packets offered to a closed counter are late (section 5). [design]
+
+These four rules are all the context knows of closed counters, so its memory stays bounded. A group made final by
+`kcbs_flush()` or by the limit of held groups (4.6) while it is less than W behind H, or ahead of H, is closed by its
+tombstone alone, and in at-flush mode every final group is. Once its tombstone is dropped (section 5.2), the context
+no longer knows the group: a later packet for it starts a new held group, which becomes final and is handed out a
+second time. With the default T = 512 this needs 512 groups to become final while H moves less than W counters, which
+a broadcast of one group per 1.2 s does not give; with `tombstone_groups` 0 it happens at the first such packet. The
+library cannot count it, because it no longer knows the group. [design]
 
 ### 4.1 Two modes
 
@@ -160,11 +177,11 @@ A counter c is confirmed by a push when one of these holds:
 4. the push completes the four bodies of (c, 0) in the pool, the coordinate is not quarantined, and the assembled unit
    has a right unit CRC.
 
-Only confirmed counters move the horizon or start an epoch. A damaged packet 3 passes the 16-bit CRC by chance about
-once in 65,536 (2^-16), and then carries an arbitrary counter. A ten-hour night is 90,000 records; if a third of them
-have a damaged packet 3, about 0.46 false counters pass the CRC each night (30,000 / 65,536), so over many nights and
-receivers they do occur. Conditions 1 to 3 look at the record itself, so they work even when its packets are late.
-[design]
+Only confirmed counters move the horizon or start an epoch. A packet 3 whose bytes were changed in transmission passes
+the 16-bit CRC by chance about once in 65,536 (2^-16), and then carries an arbitrary counter. A ten-hour night is 90,000
+records; if a third of them have a packet 3 changed in transmission, about 0.46 false counters pass the CRC each night
+(30,000 / 65,536), so over many nights and receivers they do occur. A push confirms no counter in the old band of an
+epoch (section 4.4). Conditions 1 to 3 look at the record itself, so they work even when its packets are late. [design]
 
 ### 4.3 The horizon
 
@@ -191,6 +208,16 @@ and the last counter given to `kcbs_finalize_through()` (4.5) are dropped, the c
 with c, H becomes c, and `epochs` grows by 1. The record's packets are then offered as usual, so the record that starts
 the epoch is pooled. [design]
 
+At the same time the context keeps the old band: the counters from E - 1 behind the old H to W ahead of it, that is,
+every x with `(x - (H_old - E + 1)) mod 2^32` at most `E - 1 + W`. Receivers lag one another by seconds, so a receiver
+that has not yet seen the restart goes on sending groups of the old count. Without the band, such a group would be
+ahead of the new H by more than E, would move H back to the old count, and the next record of the new count would start
+another epoch, and so on while the receiver lags. A counter in the old band is closed (section 4), so its packets are
+late, and a push confirms no counter in it (section 4.2). The context drops the band at the next epoch, which keeps a
+band of its own; once E groups have become final since the epoch; and when H comes within W of the band's first
+counter (`(H_old - E + 1 - H) mod 2^32` at most W), so that the counters of the new count never fall into the band.
+[design]
+
 E is larger than the backward steps seen in the bundled dumps. Each of them steps back 66 to 243 counters and then
 repeats 54 to 81 earlier groups, byte for byte (`L1-FORMAT.md` section 2.5). With E = 512 such repeats are late
 duplicates. A restart that lands less than E behind H is not detected: its packets are late until the counter passes H
@@ -216,9 +243,10 @@ memory. [design]
 ### 4.7 End of a source and flush
 
 `kcbs_end_source(ctx, id)` clears that source's window and forgets its sequence state and its last rule-A counter. Its
-records in the window that no window has assigned stay unassigned and are not counted anywhere. It makes no group
-final. The source keeps its slot and its counters (section 3.1). `kcbs_flush(ctx)` makes every held group final. A
-context can take pushes after a flush; data for groups already final is late. [design]
+records in the window that no window has assigned stay unassigned and are not counted anywhere. It makes no group final.
+The source keeps its slot and its counters (section 3.1). For an id that holds no slot, or a source that has already
+ended, it returns `KCBS_OK` and does nothing; for id 0 it returns `KCBS_E_ARG`. `kcbs_flush(ctx)` makes every held group
+final. A context can take pushes after a flush; data for groups already final is late. [design]
 
 ### 4.8 Order of work in one push
 
@@ -246,9 +274,9 @@ later records; its packets are then late too. [design]
 
 When a group becomes final, the context keeps a tombstone for it: per phase, the outcome (unit, row, conflict,
 reassembly failure or nothing) and, per packet position, a 64-bit FNV-1a digest of the 179-byte body that was pooled, or
-"empty". FNV-1a (Fowler-Noll-Vo, variant 1a) with 64 bits starts from `0xcbf29ce484222325` and, per byte, XORs the byte
-in and multiplies by `0x100000001b3` modulo 2^64. Tombstones are kept for the last T final groups (by order of
-finality); `tombstone_groups` = 0 keeps none. [design]
+"empty". FNV-1a (Fowler-Noll-Vo, variant 1a) with 64 bits starts from `0xcbf29ce484222325` and, per byte, combines the
+byte in by exclusive or (XOR) and multiplies by `0x100000001b3` modulo 2^64. Tombstones are kept for the last T final
+groups (by order of finality); `tombstone_groups` = 0 keeps none. [design]
 
 A late packet at (c, p, k) is classified:
 
@@ -257,7 +285,7 @@ A late packet at (c, p, k) is classified:
 | duplicate | the tombstone of c holds a digest at (p, k) equal to the packet's, or (c, p) was quarantined | `late_duplicate` |
 | conflict | the tombstone holds a different digest at (p, k) | `late_conflict` |
 | new | the tombstone of c exists and (p, k) was empty | `late_new` |
-| unclassified | no tombstone of c is kept, or c was closed without being held | `late_unclassified` |
+| unclassified | no tombstone of c is kept (c was closed without being held, its tombstone was dropped, or c is in the old band of an epoch) | `late_unclassified` |
 
 A late packet at a quarantined coordinate is a duplicate because in a batch run nothing that arrives changes a
 quarantined coordinate (`L1-FORMAT.md` section 6.3). A duplicate never changes the batch result. [design]
@@ -398,8 +426,8 @@ None of them needs a context. [design]
 |---|---|---|
 | 0 | `KCBS_OK` | success (for `kcbs_poll`: no event) |
 | 1 | `KCBS_EVENT` | `kcbs_poll` filled an event |
-| -1 | `KCBS_E_ARG` | a null pointer, a record length of 0 or above 1,048,576, a `source_id` of 0, an out-of-range limit, at-flush mode with `max_held_groups` other than 0, an `ok_mask` above 15, a `struct_size` below the v1 size (section 2), an unknown id for `kcbs_get_source_stats()` |
-| -2 | `KCBS_E_UNSUPPORTED` | an unknown ABI, flag, finality mode or reserved field |
+| -1 | `KCBS_E_ARG` | a null pointer, a record length of 0 or above 1,048,576, a `source_id` of 0 (also for `kcbs_end_source()`), an out-of-range limit, at-flush mode with `max_held_groups` other than 0, an `ok_mask` above 15, a `struct_size` below the v1 size of `kcbs_event`, `kcbs_stats` or `kcbs_source_stats` (section 2), an unknown id for `kcbs_get_source_stats()` |
+| -2 | `KCBS_E_UNSUPPORTED` | an unknown ABI, flag, finality mode or reserved field, or a `kcbs_config` whose `struct_size` is below the v1 size |
 | -3 | `KCBS_E_NOMEM` | memory could not be allocated (section 1) |
 | -4 | `KCBS_E_LIMIT` | every source slot holds an open source (3.1) |
 | -5 | `KCBS_E_STATE` | a call that the mode does not allow (4.5) |
@@ -409,8 +437,8 @@ is not 728 is unusable (`L1-FORMAT.md` section 5.2). [design]
 
 ## 12. Versioning
 
-`KCBS_ABI_VERSION` is 1. A later version may add fields at the end of `kcbs_config`, `kcbs_stats`, `kcbs_source_stats`
-and `kcbs_event` (each has `struct_size` first), new event types, new counters and new flag bits. It does not change
-the meaning of a v1 field. A frame clock (a counter for phases 1 and 2 inferred from a source's `seq`) is not in v1;
-when it comes, it will be a new flag bit, and a packet placed by it must never quarantine a packet placed by rules A to
-C. [design]
+`KCBS_ABI_VERSION` is 1. A later version may add fields at the end of `kcbs_config`, `kcbs_stats`, `kcbs_source_stats`,
+`kcbs_event` and `kcbs_sdc_info` (each has `struct_size` first), new event types, new counters and new flag bits. It
+does not change the meaning of a v1 field. A frame clock (a counter for phases 1 and 2 inferred from a source's `seq`)
+is not in v1; when it comes, it will be a new flag bit, and a packet placed by it must never quarantine a packet placed
+by rules A to C. [design]

@@ -69,9 +69,9 @@ On failure (a container error of `L1-FORMAT.md` section 3) the result is `{"erro
 
 The equality rule: a result matches a vector's `expected` value when every top-level key present in `expected` is
 present in the result with an equal value. Values are compared as JSON values, so key order and white space do not
-matter. A case vector's `expected` holds all four keys, so the whole result must be equal. A set run's and a recorded
-vector's `expected` hold only `report` and `digests`, so the `units` and `packet_rows` lists are not compared there.
-An `expected` of `{"error": CODE}` matches only the result `{"error": CODE}`. [design]
+matter. A case vector's `expected` holds all four keys, or only `error`; with four keys the whole result must be equal.
+A set run's and a recorded vector's `expected` hold only `report` and `digests`, so the `units` and `packet_rows` lists
+are not compared there. An `expected` of `{"error": CODE}` matches only the result `{"error": CODE}`. [design]
 
 ## 3. Digests
 
@@ -103,7 +103,7 @@ Each file is one JSON object:
 | `expected` | the result of section 2 |
 
 A test writes each source to a file (or passes the bytes directly), in list order, runs the harness and compares its
-result with `expected`. `../vectors/l1/INDEX.json` lists the vectors with the SHA-256 of each file.
+result with `expected`. `../vectors/l1/INDEX.json` lists the vectors with the SHA-256 of each file. [design]
 
 ### 4.2 Generated sets (`../vectors/l1/sets/*.json`)
 
@@ -119,13 +119,17 @@ SET is `x3`, `x4`, `fuzz` or `pool`, and OUTDIR must not exist. The generator wr
 
 ```json
 {"set": "fuzz", "runs": [
-  {"run": "fuzz-1000", "files": ["s0.msc.bin", "s1.msc.bin"], "allow_truncated_tail": true, "seed": 1000}
+  {"run": "fuzz-1000", "files": ["s0.msc.bin", "s1.msc.bin"], "allow_truncated_tail": true, "seed": 1000,
+   "inputs_sha256": "582499240c10074e06f60d13b3ba9223fc91ad9afbc290065d506d04972cec4a"}
 ]}
 ```
 
 The example shows the first of the 300 runs of set `fuzz`.
 
-A test passes the files of a run to the harness in the order of its `files` list, which fixes the `source` index of a
+`inputs_sha256` is the SHA-256 of the SHA-256 digests (32 bytes each) of the run's files, joined in the order of
+`files`. A test first checks it against the same key of the set file, so that a change in the generated inputs (for
+example under another Python version) shows as a changed input, not as a failure of the code under test. It then
+passes the files of the run to the harness in the order of its `files` list, which fixes the `source` index of a
 truncated tail, with the run's `allow_truncated_tail`. The `first` and `count` (sets `x3` and `x4`) or `seed` (`fuzz`
 and `pool`) of a run only say how the generator made it.
 
@@ -138,21 +142,35 @@ Each set file is one JSON object:
 | `spec` | a list of the sections of `L1-FORMAT.md` the set tests |
 | `description` | one or two sentences; the record kinds it names are listed in `../vectors/README.md` section 3.5 |
 | `inputs` | the command that writes the inputs |
-| `runs` | a list of runs, each with `run` (its id, the name of its folder), `allow_truncated_tail`, `first` and `count` or `seed` as in `runs.json`, and `expected` |
+| `runs` | a list of runs, each with `run` (its id, the name of its folder), `allow_truncated_tail`, `first` and `count` or `seed`, and `inputs_sha256` as in `runs.json`, and `expected` |
 
 A run's `expected` holds `report` and `digests` only, or `{"error": CODE}` for a run that ends in a container error.
-The SHA-256 of each set file is in `../vectors/l1/INDEX.json`, under `sets`.
+The SHA-256 of each set file is in `../vectors/l1/INDEX.json`, under `sets`. [design]
 
 ### 4.3 Recorded vectors (`../vectors/recorded/*.json`)
 
-These name a bundled dump of this repository by path and SHA-256 and hold its expected `report` and `digests`. A test
-skips a recorded vector when the dump is absent or its SHA-256 differs. They are never proposed upstream.
+These name bundled dumps of this repository by path and SHA-256 and hold their expected `report` and `digests`. They
+are never proposed upstream, and an implementer's checkout, which holds only `upstream/spec/` and `upstream/vectors/`,
+does not have the dumps. Each file is one JSON object:
+
+| Key | Meaning |
+|---|---|
+| `license` | the SPDX line of the file's licence |
+| `id` | the vector id, for example `R01-2026-03-16T19_49_43Z_3205-000__c000` |
+| `spec` | a list of the sections of `L1-FORMAT.md` the vector tests |
+| `description` | one or two sentences |
+| `allow_truncated_tail` | the switch of section 1; `false` in every recorded vector |
+| `sources` | a list of `{"path", "sha256"}`: the dumps in input order, each path relative to the root of the repository |
+| `expected` | `report` and `digests` of section 2 |
+
+A test skips the vector when any listed dump is absent or its SHA-256 differs; otherwise it compares as for a set run.
+[design]
 
 ### 4.4 Other vectors
 
 The vectors for detection, words, G.192, MIME (Multipurpose Internet Mail Extensions) storage and KCBX have their own
 formats, given in `../vectors/README.md` section 3. Vectors for the live interface, as call scripts, are not written yet
-([`README.md`](README.md) section 5.1, item 11).
+([`README.md`](README.md) section 5.1, item 11). [design]
 
 ## 5. The implementer's provenance file
 

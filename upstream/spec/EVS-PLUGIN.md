@@ -14,9 +14,9 @@ upstream tree, and no plug-in, EVS source or EVS binary is distributed or propos
 host works without a plug-in: it then writes G.192 frames, or frames in the storage format for MIME (Multipurpose
 Internet Mail Extensions) type `audio/evs`, and no audio.
 
-Evidence labels are as in [`README.md`](README.md), section "Evidence labels". The frame facts are [documented: 3GPP
-TS 26.445 V19.1.0, clauses 4.1 and 7.1.2 and Annex A.2.1 Table A.1 (EVS works on 20 ms frames; a 13.2 kbit/s primary
-frame has 264 bits), read for interface facts only, never the EVS reference code]. Everything else is [design].
+Evidence labels are as in [`README.md`](README.md) section 2. The frame facts are [documented: 3GPP TS (technical
+specification) 26.445 V19.1.0, clauses 4.1 and 7.1.2 and Annex A.2.1 Table A.1 (EVS works on 20 ms frames; a 13.2 kbit/s
+primary frame has 264 bits), read for interface facts only, never the EVS reference code]. Everything else is [design].
 
 ## 1. Files and loading
 
@@ -103,8 +103,8 @@ entry, is [`README.md`](README.md) section 5.1, item 19]
 
 ## 7. Build rules for a plug-in
 
-- Compile the wrapper and the 3GPP decoder with floating-point contraction off (`-ffp-contract=off` with GCC and
-  Clang), so that the output does not change with the compiler's use of fused multiply-add.
+- Compile the wrapper and the 3GPP decoder with floating-point contraction off (`-ffp-contract=off` with GCC, the GNU
+  Compiler Collection, and Clang), so that the output does not change with the compiler's use of fused multiply-add.
 - Hide every symbol except the exported functions (`-fvisibility=hidden` and an export list), and link the 3GPP
   decoder into the plug-in, so that its symbols cannot clash with the host's.
 - The wrapper declares the 3GPP functions it calls itself and includes no 3GPP header from this repository, because

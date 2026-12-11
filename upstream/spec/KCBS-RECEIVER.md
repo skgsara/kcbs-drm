@@ -5,10 +5,11 @@ Status: WIP (work in progress, unreviewed).
 
 `kcbs-receiver` is `kcbsd` ([`KCBSD-CLI.md`](KCBSD-CLI.md)) under another name, with a DRM (Digital Radio Mondiale)
 demodulator inside. It takes the command line, the input and the output that OpenWebRX+ gives the Dream receiver, so
-that OpenWebRX+ can run it for KCBS-2 in place of Dream. This file fixes that contract: how it is installed and named,
+that OpenWebRX+ can run it in place of Dream for KCBS-2, the DRM shortwave service of North Korea's Korean Central
+Broadcasting Station (KCBS). This file fixes that contract: how it is installed and named,
 the command line, the sample streams, the status socket, help and version, signals and the network.
 
-Evidence labels are as in [`README.md`](README.md), section "Evidence labels". Facts from this repository's record
+Evidence labels are as in [`README.md`](README.md) section 2. Facts from this repository's record
 of host projects are [documented: docs/upstream-hosts-2026-12-05.md]. Facts from OpenWebRX+
 (`github.com/luarvique/openwebrx` at commit `9bfc9212`: `csdr/module/drm.py`, `csdr/chain/drm.py`, `owrx/feature.py`,
 `owrx/monitor.py`) and from the Dream 2.2.4 fork (`github.com/wwek/dream` at commit `fddf0cc6`: the help text of
@@ -41,6 +42,12 @@ The one program has two contracts and picks one from the base name of its `argv[
 differ: this page writes `--help` to standard error, takes the short options of section 3, and reads I/Q, where
 `kcbsd` reads records. [design]
 
+A build without the demodulator (section 5) cannot keep this contract. Called as `kcbs-receiver` or `dream`, it answers
+`--version` as section 7 says, with `demod: no`, and exits 0; any other command line, `--help` included, writes one
+line to standard error saying that the build has no DRM demodulator and exits with status 2. Its `--help` therefore
+holds no `--status-socket` line, so OpenWebRX+'s feature test (section 1) fails and OpenWebRX+ does not offer it as a
+DRM receiver. [design]
+
 A host can run it in two ways (an open question for the owner, [`README.md`](README.md) section 5.1, item 18):
 
 - A new OpenWebRX+ mode that starts `kcbs-receiver` with this page's command line. This is the integration that
@@ -64,7 +71,8 @@ A host can run it in two ways (an open question for the owner, [`README.md`](REA
 | `--status-socket` | a path; optional |
 
 For testing it also accepts these options of `KCBSD-CLI.md` sections 4 and 6: `--g192`, `--mime`, `--kcbx-out`,
-`--status-file`, `--overwrite`, `--finality horizon`, `--horizon-groups`, `--max-held-groups` and `--deadline-ms`.
+`--kcbx-name` (default `kcbs-receiver`), `--status-file`, `--overwrite`, `--finality horizon`, `--horizon-groups`,
+`--max-held-groups` and `--deadline-ms`.
 None of its outputs may be `-`, because standard output carries the audio. It takes no input option: its only input is
 standard input. Any other option or value, and `-` for an output, is a usage error (exit status 2) with a message on
 standard error that names the option. Options of later layers (the sketch in `docs/upstream-hosts-2026-12-05.md`
@@ -113,19 +121,23 @@ demodulator's values, as `STATUS-JSON.md` section 3 says. Without the option, it
 
 - `--help` writes the usage to standard error and exits 0. It holds a line that contains `--status-socket <s>`, so
   that OpenWebRX+'s feature test passes. [documented beyond permission: the test] [design]
-- `--version` writes, to standard output, the line `kcbs-receiver X.Y.Z; keys: yes|no; evs: yes|no`, then the output
-  of `kcbs_version()`, then the version of the Dream build inside. It exits 0. [documented:
-  docs/upstream-hosts-2026-12-05.md, the first line] [design]
+- `--version` writes, to standard output, the line `kcbs-receiver X.Y.Z; keys: yes|no; evs: yes|no; demod: yes|no`,
+  with the meaning of `KCBSD-CLI.md` section 8, then the output of `kcbs_version()`, then the version of the Dream build
+  inside (`none` in a build without it). It exits 0. `evs: yes` means that a configured EVS plug-in loads, which is
+  what OpenWebRX+'s feature check asks: whether a user EVS build is present. [documented:
+  docs/upstream-hosts-2026-12-05.md, the first line and the OpenWebRX+ entry] [design: the `demod` field]
 - SIGTERM and SIGINT end the run within 1 s: `kcbs-receiver` stops reading, flushes the context, removes its status
-  socket and exits 0. A write to a closed standard output (SIGPIPE) also ends the run, with exit status 0. [design]
+  socket and exits 0. A second SIGINT or SIGTERM exits at once with status 130 or 143, as in `kcbsd`. A write to a
+  closed standard output (SIGPIPE) also ends the run, with exit status 0. [design]
 
 ## 8. Network and files
 
-- `kcbs-receiver` opens no network socket except a KCBX output to a loopback address (`127.0.0.1` or `::1`) when
-  `--kcbx-out` asks for one. Any other address is a usage error. [design, following the loopback rule of
-  docs/upstream-hosts-2026-12-05.md]
+- `kcbs-receiver` opens no network socket except a KCBX output to a loopback address when `--kcbx-out` asks for one:
+  a `tcp:` or `udp:` output only to `127.0.0.1` or `::1`; a `unix:PATH` output and a file are allowed. Any other address
+  is a usage error. [design, following the loopback rule of docs/upstream-hosts-2026-12-05.md]
 - It writes no file except its outputs and its status socket. [design]
 
 ## 9. Exit codes
 
-As in `KCBSD-CLI.md` section 9: 0 normal end, 2 usage error, 3 input error, 4 output error, 5 library error. [design]
+As in `KCBSD-CLI.md` section 9: 0 normal end, 2 usage error or a build without the demodulator (section 2), 3 input
+error, 4 output error, 5 library error, 130 a second SIGINT, 143 a second SIGTERM. [design]

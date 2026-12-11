@@ -136,7 +136,7 @@ was read with lines that match `kcbsdrm/(reference|keys)/` filtered out.
 | `docs/M1-protocol-2026-12-05.md` | section 7 | the registered live receiver's deadline D = 4 s |
 | `docs/upstream-koryofront-licence-2026-12-05.md` | whole | licence background |
 | `docs/consult/README.md` and the two consult files of 2026-12-11 | whole (written by agent A) | `KCBS-ABI.md` |
-| `core/SPEC.md` | whole | facts on the cyclic redundancy check (CRC), packets, records, units, the container, the salvage rules, pooling, quarantine, groups, unit merge and the report; restated in this spec's own structure and words (round 2 rewrote `L1-FORMAT.md` sections 5, 6 and 8 as tables), with no 8-word run shared with it (section "Checks") |
+| `core/SPEC.md` | whole | facts on the cyclic redundancy check (CRC), packets, records, units, the container, the salvage rules, pooling, quarantine, groups, unit merge and the report; restated in this spec's own words and tables (round 2 rewrote `L1-FORMAT.md` sections 5, 6 and 8 as tables), with no 8-word run shared with it (section "Checks"); the section order follows the processing order, which `core/SPEC.md` also follows |
 | `core/PROVENANCE.md` | whole | the earlier clean room's exposures |
 | `dumps/README.md` | whole | the dump container |
 | `README.md` | headings; lines 410-437 and 745-848 | the November 19 recordings; the container and the partial mask |
@@ -158,37 +158,42 @@ listed, hashed or searched.
 
 Agent A also read files of the session's scratch folder: the outside-facts report of the workflow `wf_d3f8ab0a-586`
 (its facts, and in round 2 its source and incident entries, with e-mail addresses filtered out), the text extract of
-G.192, the results of the plan reviews and verifications, and the results of the spec verification round 1.
+G.192, the results of the plan reviews and verifications, and the results of the spec verification rounds 1 and 2.
+In round 3 it also read the contents entries and the text of clause 6.6.1.0 of the text extract of ES 201 980 V4.3.1
+(for the label of `L1-FORMAT.md` section 2.2), which the permission covers, and listed its own `outside` folder with
+the names of the Dream and OpenWebRX+ folders filtered out.
 
 ### Outside sources
 
 The owner allowed outside reading for the spec in one answer, "Standards + Dream keys (Recommended)": the ETSI (European
 Telecommunications Standards Institute) DRM specification, ITU-T G.192 (a recommendation of the standardization sector
-of the International Telecommunication Union) and the 3GPP (3rd Generation Partnership Project) TS 26.445 text, never
-the EVS reference code, plus one public Dream status-socket source, read for its JSON (JavaScript Object Notation) key
-names only (plan, section "Owner decisions on this plan"). The workflow `wf_d3f8ab0a-586` read these sources for
-interface facts, and also read more than the permission covers, as the last column of the table says. The OnAir desk
-study (`wf_318b22e8-925`) read ETSI TS 101 968 for step 1. Facts that this spec takes from reading beyond the permission
-carry the label [documented beyond permission]; [`README.md`](README.md) section 5.1, item 14, asks the owner to confirm
-the reading or to have the facts found again. Agent A read the workflow's report and the text extract of G.192, not the
-sources.
+of the International Telecommunication Union) and the 3GPP (3rd Generation Partnership Project) TS (technical
+specification) 26.445 text, never the EVS reference code, plus one public Dream status-socket source, read for its JSON
+(JavaScript Object Notation) key names only (plan, section "Owner decisions on this plan"). The workflow
+`wf_d3f8ab0a-586` read these sources for interface facts, and also read more than the permission covers, as the last
+column of the table says. The OnAir desk study (`wf_318b22e8-925`) read ETSI TS 101 968 for step 1. Facts that this spec
+takes from reading beyond the permission carry the label [documented beyond permission]; [`README.md`](README.md)
+section 5.1, item 14, asks the owner to confirm the reading or to have the facts found again. Agent A read the
+workflow's report, the text extract of G.192 and, in round 3, clause 6.6.1.0 of the text extract of ES 201 980 V4.3.1;
+no other part of the sources.
 
-| Source | Version and SHA-256 | Parts read | Within the permission |
+| Source | Version and SHA-256 (Secure Hash Algorithm, 256 bits) | Parts read | Within the permission |
 |---|---|---|---|
-| ETSI ES 201 980, DRM system specification, `https://www.etsi.org/deliver/etsi_es/201900_201999/201980/04.03.01_60/es_201980v040301p.pdf` | V4.3.1 (2023-11), `9e7007847704aa3e6cac32eda20bf0ac916602db5afb4faa47b8902b7bd72b76` | clauses 2.1, 3, 4.4 (Table 2), parts of 6.1 to 6.7, 7.2, 7.5.1, 8.1, 8.2 and 8.5; Annexes C, D, J and T; keyword searches | yes |
+| ETSI ES 201 980, DRM system specification, `https://www.etsi.org/deliver/etsi_es/201900_201999/201980/04.03.01_60/es_201980v040301p.pdf` | V4.3.1 (2023-11), `9e7007847704aa3e6cac32eda20bf0ac916602db5afb4faa47b8902b7bd72b76` | the cover, copyright notice, contents and History; clauses 2.1, 3, 4.4 (Table 2), parts of 6.1 to 6.7, 7.2, 7.5.1, 8.1, 8.2 and 8.5; Annexes C, D, J and T; keyword searches | yes |
+| ETSI deliver folders of ES 201 980 and TS 101 756, `https://www.etsi.org/deliver/etsi_es/201900_201999/201980/` and `https://www.etsi.org/deliver/etsi_ts/101700_101799/101756/` | fetched 2026-12-11 | the folder listings only | yes for ES 201 980; no for TS 101 756 |
 | ETSI ES 201 980, V4.2.1 (2021-01) | `aaeac6a68c65f3b41c2f5803e4380f6008ba7a1b92cd4d98ae171f2c9b62af3e` | clauses 6.3.3, 6.4.3.2, 6.4.3.9 and 6.4.3.10; keyword searches | yes |
 | ETSI ES 201 980, V4.1.2 (2017-04) and V2.3.1 (2008-02) | `b9ba8c5f48cdb2db7fd70487a69797d40c7f2361510ee468427ca6428f194cd3`; `02d34068549ad14082ed53ba4943746862c53bbde162659bf2dc2f866ac01541` | keyword searches only | yes |
 | ETSI ES 201 980, V3.1.1 (2009-08) and V1.2.2 (2003-04) | `06b1b87d331aabeb86e8a5987e8145f5f79fe7f4a1e4a902f0cf729c38d87bf3`; `10a14c9818860ab41f504e39a3d66f5db913f9fef28fbd85e1a08d0b0d7f6890` | clauses 6.4.3.2 and 6.4.3.6; in V1.2.2 also reference [11]; keyword searches | yes |
 | ETSI TS 101 756, DAB registered tables, `https://www.etsi.org/deliver/etsi_ts/101700_101799/101756/02.05.01_60/ts_101756v020501p.pdf` | V2.5.1 (2025-06), `91102561f6fe0855e06b02debe3a1ace310faa5c8debf71fee61ca41bb422da3` | copyright notice; clause 5.10, Table 16 | no |
 | ETSI TS 101 756, V2.4.1 (2020-08), V1.8.1 (2015-12), V1.3.1 (2006-02) | `7e75fcecfa6190badb94674b4fdb513038467267ca07fbb53003577f689318a5`; `a361f5bbbbe49a970efa29d7ec29a2b8d91615a98f0de549c4582659f914090a`; `d36f4c1820d5391fda066f937aca4cfdfe0846fae8c186139fb1eaa72d56b83f` | Table 16 (in V2.4.1 the row `0x000`, by keyword search) | no |
 | ETSI TS 101 968, DRM data applications directory, `https://www.etsi.org/deliver/etsi_TS/101900_101999/101968/01.04.01_60/ts_101968v010401p.pdf` | V1.4.1 (2020-11), digest not recorded | clause 4.3.1, Table 2 (read by the OnAir workflow for the desk study) | no, for the spec |
-| 3GPP TS 26.445, EVS detailed algorithmic description, `https://www.3gpp.org/ftp/Specs/archive/26_series/26.445/26445-j10.zip`, and the listing of its archive folder | V19.1.0 (2025-12), digest not recorded; the zip holds specification text and figures, no code | clauses 2, 3.1 (part), 4, 5.6.1, 6.1 (start), parts of 7 with Table 180; Annex A.0 to A.2.6.2; the last rows of Annex B; a full-text search for G.192, BFI (bad frame indicator), NO_DATA and SPEECH_LOST | yes |
+| 3GPP TS 26.445, EVS detailed algorithmic description, `https://www.3gpp.org/ftp/Specs/archive/26_series/26.445/26445-j10.zip`, and the listing of its archive folder | V19.1.0 (2025-12), digest not recorded; the zip holds specification text and figures, no code | the cover and contents; clauses 2, 3.1 (part), 4, 5.6.1, 6.1 (start), parts of 7 with Table 180; Annex A.0 to A.2.6.2 and the start of A.3.1; the last rows of Annex B; a full-text search for G.192, BFI (bad frame indicator), NO_DATA and SPEECH_LOST | yes |
 | ETSI TS 126 445, the ETSI twin of 3GPP TS 26.445, `https://www.etsi.org/deliver/etsi_ts/126400_126499/126445/` | folder listing | the listing only | yes |
-| ITU-T G.192, `https://www.itu.int/rec/T-REC-G.192-199603-I/en`, its index page and its English PDF | (03/96), digest not recorded | foreword, contents, clauses 1 to 3, 4 (introduction) and 4.1, Annex B, Appendix I.2, references | yes |
+| ITU-T G.192, `https://www.itu.int/rec/T-REC-G.192-199603-I/en`, its index page and its English PDF (Portable Document Format) file | (03/96), digest not recorded | foreword, contents, clauses 1 to 3, 4 (introduction) and 4.1, Annex B, Appendix I.2, references | yes |
 | Dream 2.2.4 fork, `https://github.com/wwek/dream` | commit `fddf0cc69d0085d864d35e43e761de76104cfb17` (tag v2.2.4) | `src/util/StatusBroadcast.h` and `src/util/StatusBroadcast.cpp`, both whole (891 lines in the second) | in part: the key names are within it, the rest of the file is not |
-| the same | the same | `src/main.cpp` lines 60-112; the option lines (612-628) and help text (699-740) of `src/util/Settings.cpp`; the version constants of `src/Version.cpp`; `README.md` lines 1-80; the first 12 lines of `debian/changelog`; the subjects and dates of its 78 commits | no |
+| the same | the same | `src/main.cpp` lines 60-112; the option lines (612-628) and help text (699-740) of `src/util/Settings.cpp`; the version constants of `src/Version.cpp`; `README.md` lines 1-80; the first 12 lines of `debian/changelog`; the subjects and dates of its 78 commits; its file tree, checked for files named after KCBS (the Korean Central Broadcasting Station) or EVS | no |
 | Dream upstream, `https://github.com/Drm-tools/dream` | commit `7b38ce59637a588960f7f379ca36f1851f68ce6e` | the file list and the count of matches of `status-socket` (0), to check that it has no status socket | no |
-| OpenWebRX+, `https://github.com/luarvique/openwebrx` | commit `9bfc9212f51c2f6088052a2f114c8e34da4dc908` | `csdr/module/drm.py`, `csdr/chain/drm.py` and `owrx/monitor.py`, whole; the Dream parts of `owrx/feature.py`; `owrx/drm.py` lines 1-40; the DRM panel of `htdocs/lib/MetaPanel.js`, for key names; the top entries and entries 1.2.97 and 1.2.98 of `CHANGELOG.md`; the header of `LICENSE.txt`; the commit subjects and dates of these files | no |
+| OpenWebRX+, `https://github.com/luarvique/openwebrx` | commit `9bfc9212f51c2f6088052a2f114c8e34da4dc908` | `csdr/module/drm.py`, `csdr/chain/drm.py` and `owrx/monitor.py`, whole; the Dream parts of `owrx/feature.py`; `owrx/drm.py` lines 1-40; the DRM panel of `htdocs/lib/MetaPanel.js`, for key names; the top entries and entries 1.2.97 and 1.2.98 of `CHANGELOG.md`; the header of `LICENSE.txt`; the commit subjects and dates of these files; its file tree, checked for KCBS-named files | no |
 | OpenWebRX+ package index, `https://luarvique.github.io/ppa/` and its `bookworm`, `trixie` and `noble` package lists | fetched 2026-12-11 | the list of distributions and the `dream` package entries | no |
 
 The OnAir and UberSDR sources are listed in `docs/upstream-onair-2026-12-11.md`, section "Sources read"; none of them
@@ -202,7 +207,8 @@ files and prints only the exit status and, when the command fails, its exception
 `error:` line of the program's option parser; the plan names only the first two. The oracle is
 `scripts/salvage_msc_packets.py`, SHA-256 `de976480dc1ba2fa6fc10352c1b8bd40a9a3cf7c9fb8a362f05dfa61754bf77e`, run with
 `--transport-only --save-packets --out DIR` and the input files, and `--allow-truncated-tail` where a case asks for it.
-Outputs were converted by `../vectors/oracle_convert.py`, which reads only the files the oracle writes.
+Outputs were converted by `../vectors/oracle_convert.py`, which reads only the files the oracle writes and the input
+dumps (to count `records_read`); it never reads the oracle itself.
 
 Agent A's model is its own implementation of the rules of `L1-FORMAT.md` sections 3 to 7, kept in the session's scratch
 folder and not part of the vectors: `model/l1model.py`, SHA-256
@@ -223,12 +229,21 @@ and compares the converted results; an oracle run with a status other than 0 giv
 | B9 | the model on set `pool` | `python3 model/poolcmp.py`, not an oracle run | 0 of 300 runs differ from the stored expectations of B8 |
 
 The generator at B7 was not kept: it was changed afterwards in its `check` mode only, and that version (SHA-256
-`0843ae28ea7c6646fab1c5a0b66d682bf6206dd0ee4dfb1232b04a92e30d82d2`) gave the same `l1/` files. B8 ran the current
-generator, SHA-256 `9c774e6ee951773a1c9168417f20ecf8fb060265c9454d7ee98c3f1aadec3d2e`, which added cases S30 to S33 and
-set `pool`, renamed S05 and reworded three descriptions. B8 rewrote every file of `l1/`, `l1/sets/` and `recorded/`; the
-files of `x3`, `x4` and `fuzz` changed only in their descriptions, and the recorded files not at all. B9's script
+`0843ae28ea7c6646fab1c5a0b66d682bf6206dd0ee4dfb1232b04a92e30d82d2`) gave the same `l1/` files. B8 ran the generator with
+SHA-256 `9c774e6ee951773a1c9168417f20ecf8fb060265c9454d7ee98c3f1aadec3d2e`, which added cases S30 to S33 and set `pool`,
+renamed S05 and reworded three descriptions. B8 rewrote every file of `l1/`, `l1/sets/` and `recorded/`; the files of
+`x3`, `x4` and `fuzz` changed only in their descriptions, and the recorded files not at all. B9's script
 `model/poolcmp.py` has SHA-256 `70a8b19f9f9aea57465e109d7cd6b5efa1460e86da4225380f47aceeba94dd1a`; it rebuilds the
 inputs with the generator and runs the model on them, with no oracle.
+
+Round 3 changed the vector programs without a new oracle run. The generator (now SHA-256
+`2b4aa21ba91028c2a7444687f35424f3e1dc54135729066c5e2d7b471ef4d3a6`) gives each set run an `inputs_sha256`
+(`HARNESS.md` section 4.2) in its `inputs` mode and compares it in its `check` mode. A one-off script, kept only in the
+scratch folder, added these digests to the four set files and their `l1/INDEX.json` entries: it rebuilt the inputs with
+the generator and wrote the files in the generator's own format, so every `expected` value is still that of B8.
+`gen_formats.py` (now SHA-256 `280b6094499bdda103820b9a8a58c174554d2474ef8e84741503bdbba86146be`) gained the reader
+vector R20 and a `check` mode that compares every stored file; `oracle_convert.py` (now SHA-256
+`1a6f9134b184b7d39981b38a714b51c6dc4e98163c26944129c6d334dadd37cf`) changed in its docstring only.
 
 The recorded vectors give, per dump, 210, 267, 726, 732, 674 and 241 units, and 2,646 units and 865 complete groups
 for all six together.
@@ -252,18 +267,31 @@ every repeated phase-0 unit byte-identical to its first copy.
 
 ## Checks
 
-Checks that agent A ran on the batch of round 2, after B8 and B9, on 2026-12-11. The scripts named are in the
-session's scratch folder.
+Checks that agent A ran on the batch of round 3, after B8 and B9 and after the round-3 program changes, on
+2026-12-11. The scripts named are in the session's scratch folder.
 
 | Check | Command or method | Result |
 |---|---|---|
-| L1 cases | `python3 -B upstream/vectors/gen_vectors.py check` | 33 cases built, 33 stored files compared, 0 differ |
-| Format vectors | `python3 -B upstream/vectors/gen_formats.py check`; then `gen_formats.py write` in a copy of `upstream/vectors/` and `diff -r` with the original | words 5, G.192 7, MIME 7, detection 14 and KCBX 28 vectors, check values right; the copy is identical byte for byte |
-| Index digests | a script that hashes every file listed in an `INDEX.json` | all 101 listed files and the 4 set files match their digests |
-| KCBX reader | `r2/kcbxcheck/reader.py` (SHA-256 `73013724d629ddbd14e2645b1e63ab8f2129aba5499b36b137fcd28833ea8240`), a reader agent A wrote from the steps of `KCBX.md` section 2 alone | all 19 reader vectors reproduced |
-| Headers | each of `kcbs.h`, `kcbx.h` and `kcbs_evs.h` alone and the three together, with GCC 13.3.0 and Clang 18.1.3, `-std=c99` and `-std=c++11`, each with `-Wall -Wextra -pedantic -Werror` | no warning, no error |
+| L1 cases and set inputs | `python3 -I -B upstream/vectors/gen_vectors.py check` | 33 cases built, 33 stored files compared, 0 differ; the inputs of x3 (33 runs), x4 (79), fuzz (300) and pool (300) rebuilt, 0 `inputs_sha256` differ from the set files; status 0 |
+| Format vectors | `python3 -I -B upstream/vectors/gen_formats.py check`, which builds every vector and compares it and each `INDEX.json` with the stored file byte for byte | words 5, G.192 7, MIME 7, detection 14 and KCBX 29 vectors, check values right; 67 files compared (the vectors and five `INDEX.json`), 0 differ, 0 missing, 0 extra; status 0 |
+| Index digests | a script that hashes every file listed in an `INDEX.json` | all 102 listed files and the 4 set files match their digests; no file in a vector folder is unlisted |
+| KCBX reader | `r2/kcbxcheck/reader.py` (SHA-256 `73013724d629ddbd14e2645b1e63ab8f2129aba5499b36b137fcd28833ea8240`), a reader agent A wrote from the steps of `KCBX.md` section 2 alone | all 20 reader vectors reproduced, R20 included |
+| Groups handed out | `model/l1model.py` on dump R01, counted by the definition of `L1-FORMAT.md` section 11 | 210 units, 211 rows, 69 complete groups, 0 reassembly failures, 0 conflicts; 71 counters handed out, as in the example of `STATUS-JSON.md` section 5 (71 groups, 4,260 words) |
+| Headers | each of `kcbs.h`, `kcbx.h` and `kcbs_evs.h` alone and the three together, with GCC (the GNU Compiler Collection) 13.3.0 and Clang 18.1.3, `-std=c99` and `-std=c++11`, each with `-Wall -Wextra -pedantic -Werror` | no warning, no error |
 | Shared wording with `core/SPEC.md` | `r2/ngram.py 8` (SHA-256 `cdd9cb070ca1243e329278121d7bf52b2abfbf125dcc5188f94f3df25cc3ec0e`) over every page and header of `upstream/spec/`, `upstream/README.md` and `upstream/vectors/README.md` | no run of 8 words shared with `core/SPEC.md` |
 | Writing | scripts for line width, links, bold, quote marks, dashes and the first use of abbreviations, then reading | prose lines at most 120 characters, except the two RR1 sentences, which stay on one line each as in the plan; every relative link resolves; no bold; straight quotes; no em dash |
+
+## Verification of the spec batch
+
+| Round | Workflow | Interfaces | L1 and vectors | Writing and clean room |
+|---|---|---|---|---|
+| 1 | `wf_57340be9-b9e` | rejected: 5 must, 14 should, 9 nits | rejected: 2 must, 9 should, 5 nits | rejected: 3 must, 7 should, 10 nits |
+| 2 | `wf_2b769c96-ba5` | accepted: 6 should, 10 nits | accepted: 11 nits | accepted: 4 should, 9 nits |
+
+Commit `7e8435c` applied every finding of round 1. Round 3 applied every finding of round 2 before the batch was
+committed as accepted, as the plan's round 4 did. The design-level findings of round 2 became items 23 and 24 of
+[`README.md`](README.md) section 5.1. One should finding of round 2, on the reading beyond the permission, stays open
+until the owner answers item 14.
 
 ## Design advice weighed
 
@@ -292,7 +320,11 @@ Changed or left:
 - per-source attribution is defined without an order: a source counts for `n_sources` and `units_contributed` when it
   offered any pooled packet at the coordinate, copies included, where the reply offered the lowest source id or no
   comparison;
-- the live call-script vectors are not written yet.
+- the live call-script vectors are not written yet;
+- the advice to check the batch vectors under permutation of their sources is not a rule of the vectors: the batch
+  result depends on the order of the sources for the container error reported and for the source index of a truncated
+  tail (`L1-FORMAT.md` section 3), so a test passes the sources in the stored order, and a check under permutation of
+  the other fields is left to the live call scripts.
 
 The owner decides on each ([`README.md`](README.md) section 5.1, items 3, 4, 11, 15 and 16).
 
@@ -309,6 +341,7 @@ The owner decides on each ([`README.md`](README.md) section 5.1, items 3, 4, 11,
 | `wf_067804f4-3c1` | verification of the consult batch | 1 |
 | `wf_59a3dd27-1b8` | plan round 4 and OnAir record round 2 | 2 |
 | `wf_57340be9-b9e` | verification of the spec batch, round 1: interfaces, L1 and vectors, writing and clean room | 3 |
+| `wf_2b769c96-ba5` | verification of the spec batch, round 2, with the same three lenses | 3 |
 
 ## Accidental exposures
 
@@ -376,7 +409,10 @@ the spec.
   clean-room script. `ls -la` of the scratch folder printed the names of agent A's scratch files. It read the
   outside-facts report and ran `gen_formats.py check`.
 - Verifier of L1 and the vectors, round 1: its first run without `-B` created `upstream/vectors/__pycache__` (ignored by
-  git), which it removed. It hashed the oracle and ran it six times through `blackbox.sh`: on cases S15, S16, S22 and
+  git), which it removed. It later saw a second `upstream/vectors/__pycache__`, dated 14:13:59, probably made by the
+  interfaces verifier, which ran `gen_formats.py` with `-I` but without `-B`; it left that folder in place. The folder
+  was gone by round 2; who removed it is not recorded. A grep of this file with a basic regular expression printed the
+  text `121:w`. It hashed the oracle and ran it six times through `blackbox.sh`: on cases S15, S16, S22 and
   S27 (status 0) and on two new inputs (status 1), which printed their exception lines (a truncated record header and a
   bad record length 0). `oracle_convert.py` printed a traceback of its own lines and of the `json` module after a
   relative path. A search through agent A's search wrapper printed lines of permitted Markdown documents; one names
@@ -397,3 +433,46 @@ the spec.
 - Agent A, round 2: it read the round-1 verification results (sealed-path lines filtered) and the source and incident
   entries of the outside-facts report (e-mail addresses filtered). Nothing else outside the files listed above was
   shown.
+- Verifier of L1 and the vectors, round 2: it ran the oracle six times through `blackbox.sh` with `python3 -B`: on S30,
+  S31 and S32 (status 1; the exception lines named a truncated record header and a bad record length 0) and on S33,
+  S16 and S19 (status 0); it read no standard-error file. Several multi-line outputs went without the sealed-path
+  filter: lines of the ES 201 980 V4.3.1 text extract, listings of its own scratch folders and of two ETSI folders of
+  agent A's `outside` folder, small JSON summaries, and a two-line traceback of agent A's generator, which refuses an
+  existing output folder; none held a sealed path. It listed the top of the `outside` folder with Dream and OpenWebRX+
+  names filtered out and opened no clone folder; it hashed, without reading, the PDFs of ES 201 980 V4.3.1 and TS 101
+  756 V2.5.1. It printed the first 30 lines of agent A's search wrapper, which its task named only as a tool, and the
+  wrapper printed lines of two permitted records, one naming an OnAir source file, which was not opened. One `grep -rn`
+  over `upstream/` and one `grep -l` over the vector files came near the rule against recursive searches; both stayed
+  in agent A's batch. It read `core/SPEC.md` lines 26-248, whose sections 5.4 and 6.2 name the oracle's output members
+  and report keys; `scripts/merge_transports.py` lines 1-28 and 31-45 (four comment lines on the merge rule were
+  printed); `write_g192` by its line range; the line count of `scripts/group_store.py`; keys of
+  `examples/nov28/standard-service-audit/receipt.json` (one text string printed) and the headings and matching lines of
+  that folder's README files; parts of `docs/glossary.md`; and agent A's vector programs after writing its own code. It
+  hashed agent A's scratch scripts without opening them. Its git commands were limited by path; `git log --oneline -3`
+  printed three subjects that name no clean-room script.
+- Verifier of the interfaces, round 2: a grep of `docs/upstream-hosts-2026-12-05.md` without the e-mail filter printed
+  one public support e-mail address from line 258 of that tracked document; it is not reproduced here. It printed the
+  whole of agent A's search wrapper (about 17 lines: a list of paths and the sealed-path filter), which its task named
+  only as a tool. It ran `gen_formats.py check` and `write` in a scratch copy with `-I -B`, without reading the program,
+  after its own KCBX code agreed with the vectors, and hashed agent A's scratch scripts without opening them. It ran no
+  oracle and no clean-room script, and every other multi-line output went through the sealed-path filter.
+- Verifier of writing and the clean room, round 2: several multi-line outputs of `upstream/` pages went without the
+  sealed-path filter (the checks of abbreviations at first use, the `#include` lines of the headers, counts of reference
+  forms); a count over `upstream/` finds no sealed path. To test its traceback search it wrote two invented frame-header
+  lines that name `drm_diversity.py` and `tail_fill_audit.py` to a scratch file and printed them; they come from no
+  transcript, and the file was deleted. From agent A's transcript it printed counts, the kind of the 10 Python files
+  that frame headers name (agent A's scratch scripts and `upstream/vectors/`), and one workflow id with its line number;
+  no frame header of the nine clean-room scripts matched. It read `core/SPEC.md` (headings, lines 79-146 and 308-343;
+  section 4 names the oracle's report keys) and, for n-gram counts, several permitted files without printing their text;
+  `scripts/merge_transports.py` was copied with lines 29-30 removed before any processing, and the copies were deleted.
+  It read the round-1 results and the source and incident entries of the outside-facts report (e-mail addresses
+  filtered), which printed path names in the `outside` folder, none opened. It hashed the oracle, the dumps, the batch
+  programs and agent A's scratch scripts; read line 15 of the two role-1 reports in Python and printed only booleans and
+  lengths; printed seven description lines of `gen_vectors.py` where runs of 6 words matched `core/SPEC.md`; and read
+  `blackbox.sh` in full. It ran no oracle and no generator, and its git commands were limited by path.
+- Agent A, round 3: it read the round-2 verification results (sealed-path lines and e-mail addresses filtered), the
+  source entries of the outside-facts report (e-mail addresses filtered), the lines of
+  `docs/upstream-hosts-2026-12-05.md` on the `--version` line, a listing of its own `outside` folder with Dream and
+  OpenWebRX+ names filtered out, and the contents entries and clause 6.6.1.0 of the ES 201 980 V4.3.1 text extract,
+  which the permission covers. It ran `gen_formats.py` and `gen_vectors.py` in their synthetic modes and the one-off
+  script of section "Black-box runs"; it ran no oracle.
