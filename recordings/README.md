@@ -4,7 +4,7 @@ This folder holds three KiwiSDR IQ recordings of KCBS-2 on 3,205 kHz, made on 20
 
 ## Status
 
-This folder holds dated records: capture data of 2026-03-16. Its files are not edited. No commit has changed them since the first commit of the repository on 2026-11-27.
+This folder holds dated records: capture data of 2026-03-16. The three recordings are not edited. No commit has changed them since the first commit of the repository on 2026-11-27.
 
 - The folder has no child folders. No file here is frozen, registered or pinned by a manifest.
 - Files under `examples/` record the sha256 of each recording: 7 files for each of the two shorter recordings and 19 files for the 19:53:42 recording. [sample-clock/transfer/inputs.json](../examples/receiver-control/fade-recovery/sample-clock/transfer/inputs.json) records all three. [march-signon/reception.json](../examples/dec01/direct-acoustics/march-signon/reception.json) records the 19:53:42 recording.
